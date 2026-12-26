@@ -4,6 +4,7 @@ pub(crate) mod ending;
 pub(crate) mod hand;
 pub(crate) mod hud;
 pub(crate) mod lost;
+pub(crate) mod motion;
 pub(crate) mod pause;
 pub(crate) mod rival;
 mod signs;
