@@ -1,0 +1,26 @@
+{
+"id":"n2-4p-501",
+"kind":"end",
+"n":2,
+"settings":{"forest":100,"majority":[45,2],"sides":"RYGB"},
+"start":{"gold":[0,0,0,0],"killed":[0,0,0,0],"lost":[0,0,0,0],"purse":{"13":[13,10],"22":[16,15],"24":[24,12],"7":[22,16]},"rng":22280671,"side":"R","streak":[0,0,0,0],"tiles":".O .F*3 .E*2 .O RC0 .O .F .E RE .E YC3 .E YO .O*4 .E REkR9 BC0 BOpB9 GC7wG9 .O RE .O RE ~ .O RFwR9 .O*3 RO REkR10 RE RO RFwR9 RT .O","turn":11,"winner":null},
+"legal":[107,"4865da57"],
+"stars":[[21,31,36,39],[7]],
+"steps":[
+{"c":"m 39 4","legal":[93,"de112330"],"tiles":{"39":"RF","4":"REwR9!"}},
+{"c":"p 26","legal":[112,"07e04825"],"purse":{"7":[17,16]},"tiles":{"26":"REpR11"}},
+{"c":"m 21 24","killed":[1,0,0,0],"legal":[103,"679dfda5"],"lost":[0,0,1,0],"purse":{"24":null,"7":[23,16]},"tiles":{"21":"RE","24":"REkR9!"}},
+{"c":"m 31 13","legal":[83,"be287575"],"purse":{"13":null,"7":[26,16]},"tiles":{"13":"REwR9!","15":".O","31":"RF"}},
+{"c":"u 26","legal":[55,"eafe03bf"],"purse":{"7":[21,16]},"tiles":{"26":"REwR11!"}},
+{"c":"m 36 22","legal":[32,"7c2d77c0"],"purse":{"22":null,"7":[25,16]},"tiles":{"22":"REkR10!","23":".OpB9","36":"RE"}},
+{"c":"t 37","legal":[30,"2462ef8a"],"purse":{"7":[22,16]},"tiles":{"37":"RT"}},
+{"c":"t 21","legal":[28,"55563d42"],"purse":{"7":[18,16]},"tiles":{"21":"RT"}},
+{"c":"t 26","legal":[26,"365237e8"],"purse":{"7":[13,16]},"tiles":{"26":"RTwR11!"}},
+{"c":"p 40","legal":[53,"34cc5d2f"],"purse":{"7":[7,16]},"tiles":{"40":"RTpR11"}},
+{"c":"m 40 28","legal":[25,"f6c8f184"],"tiles":{"28":"REpR11!","40":"RT"}},
+{"c":"p 37","legal":[30,"9db9ccf8"],"purse":{"7":[0,16]},"tiles":{"37":"RTpR11"}},
+{"c":"m 37 30","legal":[1,"e00c22e0"],"tiles":{"30":"REpR11!","37":"RT"}},
+{"c":"e","gold":[9,0,0,0],"legal":[0,"811c9dc5"],"lost":[1,0,1,0],"purse":{"7":[8,7]},"rng":-1433214260,"stars":[[],[]],"tiles":{"10":".O","11":"RO","12":".O","14":".O","20":".O","24":"RO","36":"RO","5":".O"},"turn":12,"winner":"R"}
+],
+"shows":{"R-BLD-01 further town, higher price":3,"R-BLD-01/02 built under an own unit":1,"R-CAP-01 attacker gets 25 % of the gold":3,"R-CAP-01 base captured":3,"R-CAP-01 last realm part gone, rest of the purse lost":3,"R-CAP-01 share rounded down":1,"R-CAP-02 realm of forest only dissolves":2,"R-CAP-02 units stay on the dissolved land":1,"R-ECO-01 empty land income":1,"R-ECO-02 base income":1,"R-ECO-03 field income":1,"R-ECO-04 all towns fed":1,"R-ECO-06 owned forest yields nothing":1,"R-FOR-02 forest cleared outside the realm":1,"R-FOR-03 empty tile with a unit is no target":7,"R-FOR-03 forest rolls":17,"R-FOR-03 grows on owned land":3,"R-FOR-03 grows on unowned land":5,"R-FOR-03 grows, drawn among several neighbours":2,"R-FOR-03 grows, one free neighbour, still a second draw":6,"R-FOR-03 roll won, no free neighbour, no second draw":9,"R-STAT-01 all-time gold grows":1,"R-STAT-01 starved unit: a loss, no kill":1,"R-STAT-01 taken unit: one kill, one loss":1,"R-TURN-02 round completed, turn counter grows":1,"R-UNIT-01 further pawn, higher price":3,"R-UNIT-01 recruit on a town or field":2,"R-UNIT-02 knight upkeep paid":1,"R-UNIT-02 pawn upkeep paid":1,"R-UNIT-02 warrior upkeep paid":1,"R-UNIT-03 knight starves":1,"R-UNIT-03 older of one kind starves first":1,"R-UNIT-03 some starve, the rest is fed":1,"R-UNIT-03 too little gold starves knights":1,"R-UNIT-04 claim at 5 steps":1,"R-UNIT-04 move inside the realm":1,"R-UNIT-04 move that claims":5,"R-UNIT-04 way leads past an own unit":4,"R-UNIT-05 pawn enters forest outside":1,"R-UNIT-06 unit on a base taken, base captured too":1,"R-UNIT-06 warrior enters a base":1,"R-UNIT-07 knight enters a base":2,"R-UNIT-07 knight takes a warrior":1,"R-UNIT-08 pawn to warrior, higher price":1,"R-UNIT-10 claims a rival's tile":3,"R-UNIT-10 claims unowned land":2,"R-VIC-01 only one side has a base: victory":1,"R-VIC-01 side loses its last base":3}
+}

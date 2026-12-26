@@ -1,0 +1,310 @@
+//! A state as text, for saved matches and for the levels: a word at the start of each line, then values.
+//! Tiles are ids and spans, `0-12 15`. `@3` is the turn of birth, `!` a unit that has acted.
+
+use std::fmt;
+use std::ops::RangeInclusive;
+use std::str::FromStr;
+
+use crate::board::SIZES;
+use crate::random::Random;
+use crate::state::{Cover, Goal, Purchase, Rank, Side, State, Store, Tile, TileId, Unit};
+
+/// What is wrong in a text, and where.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Mistake {
+    pub line: usize,
+    pub what: String,
+}
+
+impl fmt::Display for Mistake {
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+        write!(f, "line {}: {}", self.line, self.what)
+    }
+}
+
+impl std::error::Error for Mistake {}
+
+const SIDES: [(&str, Side); 4] =
+    [("red", Side::Red), ("yellow", Side::Yellow), ("green", Side::Green), ("blue", Side::Blue)];
+const RANKS: [(&str, Rank); 3] = [("rank1", Rank::One), ("rank2", Rank::Two), ("rank3", Rank::Three)];
+const COVERS: [(&str, Cover); 4] =
+    [("base", Cover::Base), ("panels", Cover::Panels), ("drill", Cover::Drill), ("spires", Cover::Spires)];
+const PURCHASES: [(&str, Purchase); 5] = [
+    ("unit", Purchase::Unit),
+    ("rank2", Purchase::Rank2),
+    ("rank3", Purchase::Rank3),
+    ("panels", Purchase::Panels),
+    ("drill", Purchase::Drill),
+];
+
+const WATER: Tile = Tile { land: false, side: None, cover: Cover::Empty, base_born: None, unit: None };
+
+fn name<T: PartialEq>(names: &[(&'static str, T)], value: T) -> &'static str {
+    names.iter().find(|(_, v)| *v == value).expect("every value has a name").0
+}
+
+/// The value a word stands for, or a mistake that lists the words there are.
+pub(crate) fn named<T: Copy>(names: &[(&str, T)], word: &str) -> Result<T, String> {
+    names.iter().find(|(name, _)| *name == word).map(|(_, value)| *value).ok_or_else(|| {
+        let names: Vec<&str> = names.iter().map(|(name, _)| *name).collect();
+        format!("`{word}` is none of: {}", names.join(", "))
+    })
+}
+
+pub(crate) fn side(word: &str) -> Result<Side, String> {
+    named(&SIDES, word)
+}
+
+pub(crate) fn number<T: FromStr>(word: &str) -> Result<T, String> {
+    word.parse().map_err(|_| format!("`{word}` is not a number that fits here"))
+}
+
+fn numbers<T: FromStr + fmt::Debug, const N: usize>(words: &[&str]) -> Result<[T; N], String> {
+    let list = words.iter().map(|word| number(word)).collect::<Result<Vec<T>, _>>()?;
+    list.try_into().map_err(|_| format!("{N} numbers belong here"))
+}
+
+pub(crate) fn store(words: &[&str]) -> Result<Store, String> {
+    let [ore, energy] = numbers(words)?;
+    Ok(Store { ore, energy })
+}
+
+/// Before the first line: what `docs/rules.md` calls the default.
+pub(crate) fn blank() -> State {
+    State {
+        n: 0,
+        tiles: Vec::new(),
+        stores: Default::default(),
+        turn: 0,
+        side: Side::Red,
+        sides: vec![Side::Red],
+        allow: PURCHASES.map(|(_, purchase)| purchase).to_vec(),
+        spires: 10,
+        goal: Goal::Land { percent: 60, turns: 3 },
+        taken: [0; 4],
+        lost: [0; 4],
+        earned: [0; 4],
+        streak: [0; 4],
+        winner: None,
+        random: Random(0),
+    }
+}
+
+/// One word of a list of tiles.
+struct Entry {
+    tiles: RangeInclusive<TileId>,
+    born: u32,
+    acted: bool,
+}
+
+fn entry(state: &State, word: &str) -> Result<Entry, String> {
+    let (rest, acted) = word.strip_suffix('!').map_or((word, false), |rest| (rest, true));
+    let (ids, born) = rest.split_once('@').unwrap_or((rest, "0"));
+    let (first, last) = ids.split_once('-').unwrap_or((ids, ids));
+    let (first, last): (TileId, TileId) = (number(first)?, number(last)?);
+    if state.tiles.is_empty() {
+        return Err("the line `planet` comes before all tiles".into());
+    }
+    if first > last || last >= state.tiles.len() {
+        return Err(format!("`{ids}`: the tiles of this planet are 0 to {}", state.tiles.len() - 1));
+    }
+    Ok(Entry { tiles: first..=last, born: number(born)?, acted })
+}
+
+/// Changes every tile of a list. `put` says what is wrong with a tile.
+fn each(
+    state: &mut State,
+    words: &[&str],
+    put: impl Fn(&mut Tile, &Entry) -> Result<(), &'static str>,
+) -> Result<(), String> {
+    for word in words {
+        let entry = entry(state, word)?;
+        for at in entry.tiles.clone() {
+            put(&mut state.tiles[at], &entry).map_err(|what| format!("tile {at} {what}"))?;
+        }
+    }
+    Ok(())
+}
+
+/// Reads one line that levels and states share.
+pub(crate) fn read_line(state: &mut State, words: &[&str]) -> Result<(), String> {
+    let (key, rest) = (words[0], &words[1..]);
+    match key {
+        "planet" => {
+            let [n] = numbers(rest)?;
+            if !SIZES.contains(&n) || !state.tiles.is_empty() {
+                return Err("one planet, of size 2 to 12".into());
+            }
+            state.n = n;
+            state.tiles = vec![WATER; 10 * n * n + 2];
+        }
+        "sides" => state.sides = rest.iter().map(|word| side(word)).collect::<Result<_, _>>()?,
+        "allow" if rest == ["nothing"] => state.allow.clear(),
+        "allow" => {
+            state.allow = rest.iter().map(|word| named(&PURCHASES, word)).collect::<Result<_, _>>()?;
+        }
+        "spread" => [state.spires] = numbers(rest)?,
+        "goal" => {
+            state.goal = match rest {
+                ["land", percent, "turns", turns] => {
+                    Goal::Land { percent: number(percent)?, turns: number(turns)? }
+                }
+                ["energy", more] => Goal::Energy(number(more)?),
+                ["ore", more] => Goal::Ore(number(more)?),
+                _ => return Err("a goal is `land 60 turns 3`, `energy 2` or `ore 5`".into()),
+            };
+        }
+        "turn" => match rest {
+            [turn, word] => (state.turn, state.side) = (number(turn)?, side(word)?),
+            _ => return Err("a turn is a number and a side".into()),
+        },
+        "random" => [state.random.0] = numbers(rest)?,
+        "winner" => state.winner = Some(side(&rest.join(" "))?),
+        "taken" => state.taken = numbers(rest)?,
+        "lost" => state.lost = numbers(rest)?,
+        "earned" => state.earned = numbers(rest)?,
+        "streak" => state.streak = numbers(rest)?,
+        "store" => {
+            let at = numbers::<TileId, 1>(&rest[..rest.len().min(1)])?[0];
+            if state.tiles.get(at).is_none_or(|t| t.cover != Cover::Base) {
+                return Err(format!("tile {at} has no base, so it has no store"));
+            }
+            state.stores.insert(at, store(&rest[1..])?);
+        }
+        "land" => each(state, rest, |tile, _| {
+            tile.land = true;
+            Ok(())
+        })?,
+        _ => {
+            if let Ok(cover) = named(&COVERS, key) {
+                return each(state, rest, |tile, entry| match tile {
+                    Tile { land: false, .. } => Err("is not land"),
+                    Tile { side: None, .. } if cover == Cover::Base => Err("is nobody's"),
+                    Tile { cover: Cover::Empty, .. } => {
+                        tile.cover = cover;
+                        tile.base_born = (cover == Cover::Base).then_some(entry.born);
+                        Ok(())
+                    }
+                    _ => Err("holds something already"),
+                });
+            }
+            let side = side(key).map_err(|_| format!("no line starts with `{key}`"))?;
+            if let Some(rank) = rest.first().and_then(|word| named(&RANKS, word).ok()) {
+                return each(state, &rest[1..], |tile, &Entry { born, acted, .. }| match tile {
+                    Tile { land: false, .. } => Err("is not land"),
+                    Tile { unit: Some(_), .. } => Err("holds a unit already"),
+                    _ => {
+                        tile.unit = Some(Unit { side, rank, born, acted });
+                        Ok(())
+                    }
+                });
+            }
+            each(state, rest, |tile, _| match tile {
+                Tile { land: false, .. } => Err("is not land"),
+                Tile { side: Some(_), .. } => Err("has a side already"),
+                _ => {
+                    tile.side = Some(side);
+                    Ok(())
+                }
+            })?;
+        }
+    }
+    Ok(())
+}
+
+/// The lines of a text that say something, as number and words.
+pub(crate) fn lines(text: &str) -> impl Iterator<Item = (usize, Vec<&str>)> {
+    text.lines()
+        .enumerate()
+        .map(|(i, line)| (i + 1, line.split_whitespace().collect::<Vec<_>>()))
+        .filter(|(_, words)| words.first().is_some_and(|word| !word.starts_with('#')))
+}
+
+impl FromStr for State {
+    type Err = Mistake;
+
+    fn from_str(text: &str) -> Result<State, Mistake> {
+        let mut state = blank();
+        for (line, words) in lines(text) {
+            read_line(&mut state, &words).map_err(|what| Mistake { line, what })?;
+        }
+        if state.tiles.is_empty() {
+            return Err(Mistake { line: 1, what: "no line `planet`".into() });
+        }
+        Ok(state)
+    }
+}
+
+/// A line of the tiles that fit, neighbours by number as one span. No tiles, no line.
+fn write_spans(
+    f: &mut fmt::Formatter,
+    key: &str,
+    state: &State,
+    fits: impl Fn(&Tile) -> bool,
+) -> fmt::Result {
+    let mut spans: Vec<(TileId, TileId)> = Vec::new();
+    for at in (0..state.tiles.len()).filter(|&at| fits(&state.tiles[at])) {
+        match spans.last_mut() {
+            Some((_, last)) if *last + 1 == at => *last = at,
+            _ => spans.push((at, at)),
+        }
+    }
+    let word = |(first, last)| match first == last {
+        true => format!("{first}"),
+        false => format!("{first}-{last}"),
+    };
+    write_list(f, key, spans.into_iter().map(word))
+}
+
+fn write_list(f: &mut fmt::Formatter, key: &str, words: impl Iterator<Item = String>) -> fmt::Result {
+    let words: Vec<String> = words.collect();
+    if words.is_empty() { Ok(()) } else { writeln!(f, "{key} {}", words.join(" ")) }
+}
+
+impl fmt::Display for State {
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+        writeln!(f, "planet {}", self.n)?;
+        write_list(f, "sides", self.sides.iter().map(|&s| name(&SIDES, s).into()))?;
+        match self.allow[..] {
+            [] => writeln!(f, "allow nothing")?,
+            _ => write_list(f, "allow", self.allow.iter().map(|&p| name(&PURCHASES, p).into()))?,
+        }
+        writeln!(f, "spread {}", self.spires)?;
+        match self.goal {
+            Goal::Land { percent, turns } => writeln!(f, "goal land {percent} turns {turns}")?,
+            Goal::Energy(more) => writeln!(f, "goal energy {more}")?,
+            Goal::Ore(more) => writeln!(f, "goal ore {more}")?,
+        }
+        writeln!(f, "turn {} {}", self.turn, name(&SIDES, self.side))?;
+        writeln!(f, "random {}", self.random.0)?;
+        write_list(f, "winner", self.winner.iter().map(|&s| name(&SIDES, s).into()))?;
+        write_list(f, "taken", self.taken.iter().map(u32::to_string))?;
+        write_list(f, "lost", self.lost.iter().map(u32::to_string))?;
+        write_list(f, "earned", self.earned.iter().map(i32::to_string))?;
+        write_list(f, "streak", self.streak.iter().map(u32::to_string))?;
+
+        write_spans(f, "land", self, |t| t.land)?;
+        for (word, side) in SIDES {
+            write_spans(f, word, self, |t| t.side == Some(side))?;
+        }
+        let tiles = || self.tiles.iter().enumerate();
+        let bases = tiles().filter_map(|(at, t)| t.base_born.map(|born| format!("{at}@{born}")));
+        write_list(f, "base", bases)?;
+        for (word, cover) in &COVERS[1..] {
+            write_spans(f, word, self, |t| t.cover == *cover)?;
+        }
+        for (side_word, side) in SIDES {
+            for (rank_word, rank) in RANKS {
+                let units = tiles().filter_map(|(at, t)| {
+                    let unit = t.unit.filter(|u| u.side == side && u.rank == rank)?;
+                    Some(format!("{at}@{}{}", unit.born, if unit.acted { "!" } else { "" }))
+                });
+                write_list(f, &format!("{side_word} {rank_word}"), units)?;
+            }
+        }
+        for (at, store) in &self.stores {
+            writeln!(f, "store {at} {} {}", store.ore, store.energy)?;
+        }
+        Ok(())
+    }
+}

@@ -1,0 +1,164 @@
+//! The whole game without a platform. A shell hands touches and time in and gets a picture,
+//! sounds and a text to keep. The web page, the phone apps, the tests and `cargo x look` are all
+//! such shells, so what works in one works in all.
+
+mod controls;
+mod levels;
+mod match_;
+mod place;
+mod play;
+mod save;
+mod scenes;
+mod screen;
+mod sound;
+mod title;
+
+pub use controls::Control;
+pub use kit::{Picture, Tone};
+pub use scenes::scenes;
+pub use screen::Screen;
+
+use place::{Place, Shared};
+
+/// What a shell tells the game. Places are screen pixels from the upper left.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub enum Input {
+    Screen(Screen),
+    /// A finger or the mouse button goes down, moves, goes up. `id` tells fingers apart.
+    Press {
+        id: u32,
+        x: f32,
+        y: f32,
+    },
+    Move {
+        id: u32,
+        x: f32,
+        y: f32,
+    },
+    Release {
+        id: u32,
+        x: f32,
+        y: f32,
+    },
+    /// The system took the finger away.
+    Cancel {
+        id: u32,
+    },
+    /// The mouse rests here without a button.
+    Hover {
+        x: f32,
+        y: f32,
+    },
+    /// Notches of a wheel, up is nearer.
+    Wheel {
+        x: f32,
+        y: f32,
+        notches: f32,
+    },
+    Key(Key),
+    /// The system asks for less motion.
+    Still(bool),
+    /// The game is covered or in the background: nothing is drawn until it is back.
+    Away(bool),
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Key {
+    Left,
+    Right,
+    Up,
+    Down,
+    /// Enter: a tap on what has the focus.
+    Accept,
+    /// Escape or the back gesture of a phone.
+    Back,
+    Undo,
+    /// To the next thing that can be tapped.
+    Next,
+    /// Space: end the turn.
+    End,
+}
+
+/// What a shell shows, plays and keeps after a [`Game::frame`].
+#[derive(Clone, Debug, Default)]
+pub struct Output {
+    /// The picture changed since the last frame.
+    pub fresh: bool,
+    /// Names of sounds to start now.
+    pub sounds: Vec<&'static str>,
+    /// Strength of a tap of the phone's motor, 1 to 3.
+    pub tap: Option<u8>,
+    /// Text to store in place of the last one.
+    pub save: Option<String>,
+    /// Seconds until the game wants the next frame. None: not before the next input.
+    pub next: Option<f64>,
+}
+
+pub struct Game {
+    shared: Shared,
+    place: Box<dyn Place>,
+    picture: Picture,
+}
+
+impl Game {
+    /// `saved` is the last text of [`Output::save`]. What cannot be read counts as nothing.
+    pub fn new(saved: Option<&str>) -> Self {
+        let shared = Shared::new(saved);
+        let place = place::first(&shared);
+        Self::at(shared, place)
+    }
+
+    /// One screen in one state, as `cargo x look` and `?scene=` show it.
+    pub fn scene(name: &str) -> Option<Self> {
+        Some(Self::at(Shared::new(None), scenes::open(name)?))
+    }
+
+    fn at(shared: Shared, place: Box<dyn Place>) -> Self {
+        let picture = shared.screen.picture();
+        Self { shared, place, picture }
+    }
+
+    pub fn input(&mut self, input: Input) {
+        match input {
+            Input::Screen(screen) => {
+                self.picture = screen.picture();
+                self.shared.screen = screen;
+            }
+            Input::Still(still) => self.shared.still = still,
+            Input::Away(away) => self.shared.away = away,
+            _ => {}
+        }
+        self.shared.stale = true;
+        self.place.input(&mut self.shared, input);
+    }
+
+    /// `seconds` since the last frame.
+    pub fn frame(&mut self, seconds: f64) -> Output {
+        if self.shared.away {
+            return Output::default();
+        }
+        let frame = self.place.frame(&mut self.shared, seconds, &mut self.picture);
+        self.shared.stale = false;
+        if let Some(go) = frame.go {
+            self.place = place::open(go, &self.shared);
+            self.shared.stale = true;
+        }
+        let mut output = std::mem::take(&mut self.shared.output);
+        output.fresh = frame.fresh;
+        output.next = if self.shared.stale { Some(0.0) } else { frame.next };
+        output
+    }
+
+    pub fn picture(&self) -> &Picture {
+        &self.picture
+    }
+
+    /// Screen pixels for each pixel of the picture, always a whole number.
+    pub fn scale(&self) -> u32 {
+        self.shared.screen.scale()
+    }
+
+    pub fn controls(&self) -> Vec<Control> {
+        self.place.controls(&self.shared)
+    }
+}

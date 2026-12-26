@@ -1,0 +1,82 @@
+// The web shell: hands touches, keys and time to the game and shows its picture. No game logic here.
+// The other side is crates/web.
+const canvas = document.getElementById('picture'), brush = canvas.getContext('2d', { alpha: false })
+const options = new URLSearchParams(location.search), KEEP = 'krateron'
+const { instance } = await WebAssembly.instantiateStreaming(fetch('krateron.wasm'))
+const game = instance.exports
+
+const read = (at) => new TextDecoder().decode(new Uint8Array(game.memory.buffer, at, game.text_length()))
+const write = (text) => {
+  const bytes = new TextEncoder().encode(text), at = game.text(bytes.length)
+  new Uint8Array(game.memory.buffer, at, bytes.length).set(bytes)
+}
+// Site data can be blocked: then the game runs and forgets.
+const kept = () => { try { return localStorage.getItem(KEEP) ?? '' } catch { return '' } }
+const keep = (text) => { try { localStorage.setItem(KEEP, text) } catch {} }
+
+write(options.get('scene') ?? '')
+const scene = options.has('scene') && game.start_scene()
+if (!scene) { write(kept()); game.start() }
+
+function measure() {
+  const box = getComputedStyle(document.body), side = (name) => parseFloat(box.getPropertyValue(`padding-${name}`)) || 0
+  game.screen(Math.round(innerWidth * devicePixelRatio), Math.round(innerHeight * devicePixelRatio), devicePixelRatio, side('top'), side('right'), side('bottom'), side('left'))
+  wake()
+}
+
+let waiting = 0, last = 0
+/** Draws in the next frame of the browser. The game sleeps until then. */
+function wake() {
+  clearTimeout(waiting)
+  waiting = 0
+  if (!wake.asked) { wake.asked = true; requestAnimationFrame(draw) }
+}
+function draw(now) {
+  wake.asked = false
+  const seconds = Math.min(0.1, (now - last) / 1000)
+  last = now
+  if (game.frame(seconds)) {
+    const width = game.picture_width(), height = game.picture_height(), size = game.scale() / devicePixelRatio
+    if (canvas.width !== width || canvas.height !== height) Object.assign(canvas, { width, height })
+    Object.assign(canvas.style, { width: `${width * size}px`, height: `${height * size}px` })
+    brush.putImageData(new ImageData(new Uint8ClampedArray(game.memory.buffer, game.picture(), width * height * 4), width, height), 0, 0)
+  }
+  const saved = read(game.save())
+  if (saved && !scene) keep(saved)
+  const strength = game.tap()
+  if (strength) navigator.vibrate?.(strength * 8)
+  document.documentElement.dataset.ready = ''
+  const next = game.next()
+  if (next === 0) wake()
+  else if (next > 0) waiting = setTimeout(wake, next * 1000)
+}
+
+const point = (event) => [event.offsetX * devicePixelRatio, event.offsetY * devicePixelRatio]
+const hand = (kind) => (event) => { game.pointer(kind, event.pointerId, ...point(event)); wake() }
+canvas.addEventListener('pointerdown', (event) => { canvas.setPointerCapture(event.pointerId); hand(0)(event) })
+canvas.addEventListener('pointermove', (event) => hand(event.buttons || event.pointerType !== 'mouse' ? 1 : 4)(event))
+canvas.addEventListener('pointerup', hand(2))
+canvas.addEventListener('pointercancel', hand(3))
+canvas.addEventListener('contextmenu', (event) => event.preventDefault())
+canvas.addEventListener('wheel', (event) => {
+  event.preventDefault()
+  game.wheel(...point(event), -event.deltaY / (event.deltaMode ? 3 : 100))
+  wake()
+}, { passive: false })
+
+const KEYS = { ArrowLeft: 0, ArrowRight: 1, ArrowUp: 2, ArrowDown: 3, Enter: 4, Escape: 5, Backspace: 6, Tab: 7, ' ': 8 }
+canvas.addEventListener('keydown', (event) => {
+  const undo = event.key.toLowerCase() === 'z' && (event.ctrlKey || event.metaKey), key = undo ? 6 : KEYS[event.key]
+  if (key === undefined || (event.key === 'Tab' && event.shiftKey)) return
+  event.preventDefault()
+  game.key(key)
+  wake()
+})
+
+const calm = matchMedia('(prefers-reduced-motion: reduce)'), slow = () => { game.still(calm.matches); wake() }
+calm.addEventListener('change', slow)
+document.addEventListener('visibilitychange', () => { game.away(document.hidden); wake() })
+addEventListener('resize', measure)
+slow()
+measure()
+canvas.focus()

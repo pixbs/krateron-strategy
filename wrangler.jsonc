@@ -1,0 +1,9 @@
+{
+  // Files only, no code runs at Cloudflare. .github/workflows/ci.yml uploads them.
+  "name": "krateron",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": true,
+  "assets": { "directory": "./dist" },
+  "previews": {},
+}

@@ -1,0 +1,20 @@
+{
+"id":"n2-2p-590",
+"kind":"end",
+"n":2,
+"settings":{"forest":50,"majority":[33,2],"sides":"RY"},
+"start":{"gold":[0,0,0,0],"killed":[0,0,0,0],"lost":[0,0,0,0],"purse":{"10":[15,11],"41":[0,19]},"rng":1676533028,"side":"R","streak":[0,0,0,0],"tiles":".E .O .E*2 .O*2 ~*3 YOkY7 YC0 RF RE .O RE .E .O*2 .E .O .E*2 .O*3 RE RTpR7 RTwR7 RTpR5 RFwR5 RE .E .O .E .O*3 .E REkR7*2 ~ RC6","turn":7,"winner":null},
+"legal":[105,"fd9e945a"],
+"stars":[[26,27,28,29,38,39],[]],
+"steps":[
+{"c":"m 27 10","legal":[95,"52eb2b33"],"purse":{"10":null,"41":[3,19]},"tiles":{"10":"REwR7!","27":"RT","9":".OkY7"}},
+{"c":"m 28 37","legal":[83,"eff4dd4f"],"tiles":{"28":"RT","37":"REpR5!"}},
+{"c":"m 26 30","legal":[64,"f396377a"],"tiles":{"26":"RT","30":"REpR7!"}},
+{"c":"m 38 9","killed":[1,0,0,0],"legal":[47,"5adf22ae"],"lost":[0,1,0,0],"tiles":{"38":"RE","9":"REkR7!"}},
+{"c":"f 37","legal":[38,"c90cacf1"],"purse":{"41":[0,19]},"tiles":{"37":"RFpR5!"}},
+{"c":"m 29 11","legal":[18,"f749b043"],"tiles":{"11":"RFwR5!","29":"RF"}},
+{"c":"m 39 0","legal":[1,"e00c22e0"],"tiles":{"0":"REkR7!","39":"RE"}},
+{"c":"e","gold":[7,0,0,0],"legal":[0,"811c9dc5"],"lost":[1,1,0,0],"purse":{"41":[6,18]},"rng":-346856376,"stars":[[],[]],"streak":[1,0,0,0],"tiles":{"0":"RE","18":".O","2":".O","20":".O","21":".O","33":".O","38":"RO"},"turn":8,"winner":"R"}
+],
+"shows":{"R-BLD-01/02 built under an own unit":1,"R-BLD-02 further field, higher price":1,"R-BLD-03 own field or town entered, kept":1,"R-CAP-01 attacker gets 25 % of the gold":1,"R-CAP-01 base captured":1,"R-CAP-01 last realm part gone, rest of the purse lost":1,"R-CAP-01 share rounded down":1,"R-CAP-02 realm of forest only dissolves":1,"R-CAP-02 units stay on the dissolved land":1,"R-ECO-01 empty land income":1,"R-ECO-02 base income":1,"R-ECO-03 field income":1,"R-ECO-04 all towns fed":1,"R-FOR-02 forest cleared outside the realm":1,"R-FOR-03 empty tile with a unit is no target":1,"R-FOR-03 forest rolls":14,"R-FOR-03 grows on owned land":1,"R-FOR-03 grows on unowned land":5,"R-FOR-03 grows, drawn among several neighbours":3,"R-FOR-03 grows, one free neighbour, still a second draw":3,"R-FOR-03 roll won, no free neighbour, no second draw":1,"R-STAT-01 all-time gold grows":1,"R-STAT-01 starved unit: a loss, no kill":1,"R-STAT-01 taken unit: one kill, one loss":1,"R-TURN-02 round completed, turn counter grows":1,"R-UNIT-02 knight upkeep paid":1,"R-UNIT-02 pawn upkeep paid":1,"R-UNIT-02 warrior upkeep paid":1,"R-UNIT-03 knight starves":1,"R-UNIT-03 same age, lower tile starves first":1,"R-UNIT-03 some starve, the rest is fed":1,"R-UNIT-03 too little gold starves knights":1,"R-UNIT-04 claim at 5 steps":1,"R-UNIT-04 move inside the realm":2,"R-UNIT-04 move that claims":4,"R-UNIT-04 way leads past an own unit":2,"R-UNIT-05 pawn enters empty land outside":1,"R-UNIT-06 warrior enters a base":1,"R-UNIT-07 knight takes a knight":1,"R-UNIT-10 claims a rival's tile":1,"R-UNIT-10 claims unowned land":3,"R-VIC-01 only one side has a base: victory":1,"R-VIC-01 side loses its last base":1,"R-VIC-02 majority held, streak grows":1}
+}

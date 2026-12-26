@@ -1,0 +1,15 @@
+# Secrets. Nothing that starts with .env is committed.
+.env*
+
+# Local tool state
+.claude/settings.local.json
+.claude/worktrees/
+.wrangler/
+
+# Builds and pictures
+/target/
+/dist/
+/.look/
+/art/planet-js/dump/planet/
+
+.DS_Store

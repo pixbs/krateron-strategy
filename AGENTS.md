@@ -1,0 +1,86 @@
+# Krateron: rules for coding agents
+
+Turn-based strategy on a small planet of ice and basalt, for web, iOS and Android. Written in Rust. The whole game, planet and interface, is one small picture in eight colours that Rust draws by itself. A thin shell for each platform shows it enlarged and hands touches in. No server, no accounts, no tracking.
+
+## Enforced, not asked
+
+1. No tool attribution anywhere: no co-author trailer or "generated with" line in a commit, pull request, issue or comment, no session link, no tool's name in a branch, no bot as author.
+2. A pull request title is a Conventional Commit: `feat: a unit moves`.
+3. A pull request closes one issue: its description starts with `Closes #n`.
+
+The commit hook, `.claude/hooks/guard.js` and the required check `conventions` enforce these. Do not work around them. The repository's rules are set by `scripts/repo/apply-settings.sh` from the files here; a change to them is a pull request.
+Once for each clone: `git config core.hooksPath .githooks`.
+
+## From issue to merge
+
+1. One issue, one agent, one worktree: `git worktree add ../krateron-wt/<issue> -b <type>/<issue>-<slug> origin/main`.
+2. Read the issue and what it names, nothing else. Build only what it lists.
+3. Change only what stands under "Files" in the issue. Others work on the rest right now. Something shared does not fit: a small pull request of its own first.
+4. What can be seen is looked at: `cargo x look <scene>`, phone and desktop. Name the three worst faults, mend them, look once more. Then it is done.
+5. `cargo x check` once, before the push. It is all that `ci` runs.
+6. One pull request: `Closes #n`, up to three lines, the scenes to look at. Then `gh pr merge <n> --squash --auto`. It merges when `ci` and `conventions` are green.
+7. Above about 800 hand-written lines: stop, merge what stands on its own, go on in a second pull request.
+8. `main` is red: that comes before everything else. Mend it or revert.
+
+## Decide, do not ask
+
+Nobody answers questions during the build. Take the simplest way that fits `docs/play.md` and `docs/interface.md`, and write it into the pull request as `Assumed: ...`. New ideas beyond the issue are left out.
+
+## What is fixed
+
+| What | Where |
+|---|---|
+| The rules, and the words for things | `docs/rules.md`, proven by `tests/golden` |
+| What the player sees at each moment, the campaign | `docs/play.md` |
+| The look of the interface, every screen | `docs/interface.md` and its pictures |
+| The look of the planet, tiles and units | `art/basalt/STYLE.md`. Read only the sections its first table names |
+| How the planet is drawn, what is hard | `docs/engine.md` |
+
+Where text and picture disagree, the picture wins.
+
+## Where things go
+
+| Crate | Holds | Knows |
+|---|---|---|
+| `rules` | The rules, the board, levels. No screen, no clock, no random but the state's own | nothing |
+| `rivals` | Who plays against you | rules |
+| `kit` | The picture and its eight tones, letters, signs, columns: the parts of the interface | nothing |
+| `planet` | Draws a scene as a planet, says which tile lies under a finger. Knows no rules | kit |
+| `game` | Screens, one match, saving. The only place where all meet | all above |
+| `web` | The border to the web page in `shell/web` | game |
+| `x` | The commands below | game |
+
+- `art`: style guide, pictures, Blender sources, the first planet in JavaScript. Never needed to build or check the game.
+- Every screen in every state has a name in `crates/game/src/scenes.rs`. A new state gets one. `cargo x look <name>` and `?scene=<name>` on a preview show it.
+
+## Commands
+
+| Command | Does |
+|---|---|
+| `cargo x check` | format, lint, tests: all that the checks run |
+| `cargo x look <scene> [phone\|tablet\|desktop]` | a picture in `.look`, without a browser |
+| `cargo x look all` | every scene |
+| `cargo x web`, `cargo x serve` | the web build, and the web build in a browser. On Windows stop `serve` before the next `cargo x` |
+
+## The style in five lines
+
+- Eight tones, `kit::Tone`. There is no other colour, no blend, no soft edge.
+- A side's colour means that side. Never a button, a warning or an ornament.
+- Planet and interface share one grid of pixels. Lines are one pixel.
+- States change by swapping tones, at once.
+- Few things on screen, no sentence that explains what is seen. One word for one thing: `docs/rules.md`.
+
+## Checks: few and quick
+
+| Runs | When |
+|---|---|
+| `cargo x check` | once before a push, and in `ci` |
+| Phone builds, cold eyes, blind play (`docs/play.md`) | once at the end of a milestone, in the issue that closes it |
+
+- No test for what the types or the golden logs prove already. A test asserts a behaviour the issue lists.
+- All tests together stay under 30 seconds. What is slower goes to the end of a milestone.
+- One look, one round of mending. A strict reviewer always finds more; stop when the issue is met.
+
+## Smallest diff that passes
+
+Only what the issue lists. No function without a caller. A comment is one sentence that says why. No new dependency: what the game needs is small enough to write. No `unsafe` outside the borders to the platforms.

@@ -1,0 +1,224 @@
+//! What a side can do, what comes of it, and why it may be refused.
+
+use crate::ask::{order, range};
+use crate::base::settle;
+use crate::state::{Cover, Purchase, Rank, Side, State, Store, TileId, Unit, realm};
+use crate::turn::end;
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+pub enum Command {
+    Move {
+        from: TileId,
+        to: TileId,
+    },
+    Unit(TileId),
+    /// One rank up for the unit on this tile.
+    Rank(TileId),
+    Panels(TileId),
+    Drill(TileId),
+    End,
+}
+
+/// What happened, in order. The planet plays it, the interface reports it, sounds go with it.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum Event {
+    Taken {
+        at: TileId,
+        unit: Unit,
+        by: Side,
+    },
+    Moved {
+        from: TileId,
+        to: TileId,
+        unit: Unit,
+    },
+    Claimed {
+        at: TileId,
+        side: Side,
+        before: Option<Side>,
+    },
+    Cleared {
+        at: TileId,
+        cover: Cover,
+    },
+    /// `ore` is what the attacker got.
+    BaseTaken {
+        at: TileId,
+        side: Side,
+        by: Side,
+        ore: i32,
+    },
+    /// The realm of a taken base lives on here, with the rest of its store.
+    BaseMoved {
+        from: TileId,
+        to: TileId,
+        side: Side,
+    },
+    BaseFounded {
+        at: TileId,
+        side: Side,
+    },
+    /// The base on `gone` gave way to the one on `at`.
+    Joined {
+        at: TileId,
+        gone: TileId,
+        side: Side,
+    },
+    /// Only spires left: the land is nobody's now.
+    Fell {
+        tiles: Vec<TileId>,
+        side: Side,
+    },
+    Made {
+        at: TileId,
+        what: Purchase,
+        side: Side,
+    },
+    Ranked {
+        at: TileId,
+        rank: Rank,
+        side: Side,
+    },
+    Dark {
+        at: TileId,
+        unit: Unit,
+    },
+    /// A drill without energy.
+    Idle {
+        at: TileId,
+        side: Side,
+    },
+    /// All a turn changed in the store of the base on `at`: income, upkeep and drills together.
+    Income {
+        at: TileId,
+        side: Side,
+        change: Store,
+    },
+    Spread {
+        from: TileId,
+        to: TileId,
+    },
+    Turn {
+        side: Side,
+        turn: u32,
+    },
+    Won {
+        side: Side,
+    },
+}
+
+/// Why a command is not legal. The first that fits, in the order of `tests/golden/README.md`.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Refusal {
+    GameOver,
+    NoSuchTile,
+    NotLand,
+    NoUnit,
+    AlreadyActed,
+    OutOfRange,
+    Occupied,
+    /// The unit there is too strong, or a drill or a base asks for rank 2.
+    Forbidden,
+    NotOwned,
+    NoBase,
+    NotEmpty,
+    MaxRank,
+    /// The level does not have this purchase.
+    NotAllowed,
+    CannotAfford {
+        price: i32,
+        ore: i32,
+    },
+}
+
+/// The new state and what happened.
+pub fn apply(state: &State, command: Command) -> Result<(State, Vec<Event>), Refusal> {
+    if state.winner.is_some() {
+        return Err(Refusal::GameOver);
+    }
+    match command {
+        Command::Move { from, to } => walk(state, from, to),
+        Command::End => Ok(end(state)),
+        Command::Unit(at) | Command::Rank(at) | Command::Panels(at) | Command::Drill(at) => {
+            buy(state, command, at)
+        }
+    }
+}
+
+fn check_land(state: &State, at: TileId) -> Result<(), Refusal> {
+    match state.tiles.get(at) {
+        None => Err(Refusal::NoSuchTile),
+        Some(tile) if !tile.land => Err(Refusal::NotLand),
+        Some(_) => Ok(()),
+    }
+}
+
+fn buy(state: &State, command: Command, at: TileId) -> Result<(State, Vec<Event>), Refusal> {
+    check_land(state, at)?;
+    let realm = realm(state, at).filter(|r| r.side == state.side).ok_or(Refusal::NotOwned)?;
+    let order = order(state, &realm, command, at)?;
+    let mut state = state.clone();
+    let (side, born) = (state.side, state.turn);
+    state.stores.entry(order.base).or_default().ore -= order.price;
+    let tile = &mut state.tiles[at];
+    let mut rise = |rank| {
+        tile.unit = Some(Unit { side, rank, born: tile.unit.map_or(born, |u| u.born), acted: true });
+        Event::Ranked { at, rank, side }
+    };
+    let event = match order.what {
+        Purchase::Rank2 => rise(Rank::Two),
+        Purchase::Rank3 => rise(Rank::Three),
+        what => {
+            match what {
+                Purchase::Panels => tile.cover = Cover::Panels,
+                Purchase::Drill => tile.cover = Cover::Drill,
+                _ => tile.unit = Some(Unit { side, rank: Rank::One, born, acted: false }),
+            }
+            Event::Made { at, what, side }
+        }
+    };
+    Ok((state, vec![event]))
+}
+
+/// The order of the steps is in `docs/rules.md` under Units: it fixes the draws.
+fn walk(state: &State, from: TileId, to: TileId) -> Result<(State, Vec<Event>), Refusal> {
+    let start = state.tiles.get(from).ok_or(Refusal::NoSuchTile)?;
+    let unit = start.unit.filter(|u| u.side == state.side).ok_or(Refusal::NoUnit)?;
+    if unit.acted {
+        return Err(Refusal::AlreadyActed);
+    }
+    check_land(state, to)?;
+    if !range(state, from, unit.side).contains(&to) {
+        return Err(Refusal::OutOfRange);
+    }
+    crate::ask::enter(state, unit, to)?;
+
+    let mut state = state.clone();
+    let mut events = Vec::new();
+    let side = unit.side;
+    if let Some(taken) = state.tiles[to].unit {
+        state.taken[side as usize] += 1;
+        state.lost[taken.side as usize] += 1;
+        events.push(Event::Taken { at: to, unit: taken, by: side });
+    }
+    let unit = Unit { acted: true, ..unit };
+    state.tiles[from].unit = None;
+    let tile = &mut state.tiles[to];
+    tile.unit = Some(unit);
+    events.push(Event::Moved { from, to, unit });
+
+    let (before, cover) = (tile.side, tile.cover);
+    let claims = before != Some(side);
+    if claims {
+        tile.side = Some(side);
+        events.push(Event::Claimed { at: to, side, before });
+    }
+    if cover == Cover::Spires || (claims && matches!(cover, Cover::Panels | Cover::Drill)) {
+        tile.cover = Cover::Empty;
+        events.push(Event::Cleared { at: to, cover });
+    }
+    if claims {
+        settle(&mut state, to, before, &mut events);
+    }
+    Ok((state, events))
+}

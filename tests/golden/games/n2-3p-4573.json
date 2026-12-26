@@ -1,0 +1,16 @@
+{
+"id":"n2-3p-4573",
+"kind":"end",
+"n":2,
+"settings":{"forest":10,"majority":[43,2],"sides":"RYG"},
+"start":{"gold":[0,0,0,0],"killed":[0,0,0,0],"lost":[0,0,0,0],"purse":{"0":[23,18],"22":[4,19],"41":[19,14]},"rng":-1002293197,"side":"R","streak":[0,0,0,0],"tiles":"RC0 RO .O*2 .E .F REwR4 RE RTpR5 RF REpR6 .O*4 GO RE RF RFpR5 REkR4 ~ RE GC0 .O .E ~ .E*2 .F .O*3 .E*3 .O .E .O .E .O ~ YC0","turn":6,"winner":null},
+"legal":[121,"6f8c407e"],
+"stars":[[6,8,10,18,19],[0]],
+"steps":[
+{"c":"m 6 22","legal":[113,"1000ac9d"],"purse":{"0":[24,18],"22":null},"tiles":{"15":".O","22":"REwR4!","6":"RE"}},
+{"c":"m 8 36","legal":[96,"bf484d26"],"tiles":{"36":"REpR5!","8":"RT"}},
+{"c":"m 19 41","legal":[77,"1ad9417c"],"purse":{"0":[28,18],"41":null},"tiles":{"19":"RE","41":"REkR4!"}},
+{"c":"e","gold":[3,0,0,0],"legal":[0,"811c9dc5"],"purse":{"0":[30,24]},"rng":-1762011261,"stars":[[],[]],"tiles":{"33":".O"},"turn":7,"winner":"R"}
+],
+"shows":{"R-CAP-01 attacker gets 25 % of the gold":2,"R-CAP-01 base captured":2,"R-CAP-01 last realm part gone, rest of the purse lost":2,"R-CAP-01 share rounded down":1,"R-CAP-02 realm of forest only dissolves":1,"R-ECO-01 empty land income":1,"R-ECO-02 base income":1,"R-ECO-03 field income":1,"R-ECO-04 all towns fed":1,"R-ECO-06 owned forest yields nothing":1,"R-FOR-03 empty tile with a unit is no target":1,"R-FOR-03 forest rolls":15,"R-FOR-03 grows on unowned land":1,"R-FOR-03 grows, one free neighbour, still a second draw":1,"R-STAT-01 all-time gold grows":1,"R-TURN-02 round completed, turn counter grows":1,"R-UNIT-02 knight upkeep paid":1,"R-UNIT-02 pawn upkeep paid":1,"R-UNIT-02 warrior upkeep paid":1,"R-UNIT-04 claim at 5 steps":1,"R-UNIT-04 move that claims":3,"R-UNIT-04 way leads past an own unit":3,"R-UNIT-05 pawn enters empty land outside":1,"R-UNIT-06 warrior enters a base":1,"R-UNIT-07 knight enters a base":1,"R-UNIT-10 claims a rival's tile":2,"R-UNIT-10 claims unowned land":1,"R-VIC-01 only one side has a base: victory":1,"R-VIC-01 side loses its last base":2}
+}

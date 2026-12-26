@@ -1,0 +1,83 @@
+use kit::{Picture, Tone};
+
+use crate::Scene;
+use crate::lines::Canvas;
+use crate::look::{self, Look};
+use crate::shadow::ShadowMap;
+use crate::sight::Sight;
+use crate::solid::Solids;
+use crate::steps::{self, Field};
+
+/// Keeps its buffers from picture to picture.
+#[derive(Default)]
+pub struct Painter {
+    solids: Solids,
+    sun: ShadowMap,
+    faces: [Vec<Look>; 3],
+    looks: Field<Look>,
+    tones: Field<u8>,
+    inked: Field<u8>,
+    colours: Field<u8>,
+}
+
+impl Painter {
+    pub fn draw(&mut self, scene: &Scene) -> Picture {
+        self.draw_timed(scene, |_| ())
+    }
+
+    /// The same; calls `done` with the name of each step after it.
+    pub fn draw_timed(&mut self, scene: &Scene, mut done: impl FnMut(&'static str)) -> Picture {
+        let sight = Sight::new(scene);
+        self.solids.draw(&sight);
+        done("solids");
+        self.sun.draw(&sight);
+        done("shadow");
+        look::paint(&sight, &self.sun, &self.solids, &mut self.faces, &mut self.looks);
+        done("look");
+        steps::tones(&sight, &self.looks, &mut self.tones);
+        done("tones");
+        steps::ink(&sight, &self.looks, &self.tones, &mut self.inked);
+        done("ink");
+        steps::finish(&sight, &self.looks, &self.inked, &mut self.colours);
+        done("finish");
+
+        let mut canvas = Canvas {
+            near: &self.solids.near,
+            looks: &self.looks,
+            inked: &self.inked,
+            out: &mut self.colours,
+        };
+        if !scene.camera.near || scene.detail.changing() {
+            canvas.net(&sight);
+        }
+        for mesh in scene.layers {
+            canvas.lines(&sight, &mesh.lines);
+        }
+        for mesh in scene.layers {
+            canvas.panes(&sight, &mesh.panes);
+        }
+        done("lines");
+        self.colours.picture()
+    }
+
+    /// The tile whose ground or building the last picture shows at a pixel, counted from the upper left; none for the sky.
+    pub fn pick(&self, x: i32, y: i32) -> Option<u16> {
+        let y = self.looks.height - 1 - y;
+        let look = self.looks.holds(x, y).then(|| self.looks.cells[self.looks.at(x, y)])?;
+        (look.is != 0).then_some(look.tile() as u16)
+    }
+}
+
+impl Field<u8> {
+    fn picture(&self) -> Picture {
+        let (width, height) = (self.width as usize, self.height as usize);
+        let mut picture = Picture::new(width, height, Tone::Night);
+        for (y, row) in picture.tones.chunks_exact_mut(width).enumerate() {
+            let from = self.at(0, self.height - 1 - y as i32);
+            for (tone, colour) in row.iter_mut().zip(&self.cells[from..from + width]) {
+                *tone = Tone::ALL[usize::from(*colour & 7)];
+            }
+        }
+        picture
+    }
+}

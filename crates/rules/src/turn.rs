@@ -1,0 +1,157 @@
+//! The end of a turn: R-TURN-02.
+
+use std::cmp::Reverse;
+
+use crate::act::Event;
+use crate::board::neighbours;
+use crate::state::{Cover, Goal, Realm, Side, State, Store, TileId, living, realms};
+
+/// Energy a drill takes a turn: R-ECO-04.
+pub const DRILL_EATS: i32 = 3;
+/// Ore a running drill gives a turn: R-ECO-04.
+pub const DRILL_GIVES: i32 = 2;
+
+/// What a tile gives a turn by itself: R-ECO-01 to R-ECO-03.
+pub fn income(cover: Cover) -> Store {
+    match cover {
+        Cover::Empty => Store { ore: 0, energy: 1 },
+        Cover::Base => Store { ore: 1, energy: 1 },
+        Cover::Panels => Store { ore: 0, energy: 2 },
+        Cover::Drill | Cover::Spires => Store::default(),
+    }
+}
+
+pub(crate) fn end(state: &State) -> (State, Vec<Event>) {
+    let mut state = state.clone();
+    let mut events = Vec::new();
+    let side = state.side;
+    for realm in realms(&state).iter().filter(|realm| realm.side == side) {
+        if let Some(base) = realm.base {
+            settle(&mut state, realm, base, &mut events);
+        }
+    }
+
+    let order = match living(&state) {
+        none if none.is_empty() => state.sides.clone(),
+        some => some,
+    };
+    let after = order.iter().position(|&s| s == side).unwrap_or(0) + 1;
+    let round_done = after == order.len();
+    if round_done {
+        grow(&mut state, &mut events);
+    }
+    state.winner = winner(&mut state, &events);
+    if round_done {
+        state.turn += 1;
+    }
+    if let Some(side) = state.winner {
+        events.push(Event::Won { side });
+        return (state, events);
+    }
+    state.side = order[after % order.len()];
+    let next = state.side;
+    for unit in state.tiles.iter_mut().filter_map(|t| t.unit.as_mut()).filter(|u| u.side == next) {
+        unit.acted = false;
+    }
+    events.push(Event::Turn { side: next, turn: state.turn });
+    (state, events)
+}
+
+/// Income, then upkeep, then drills.
+fn settle(state: &mut State, realm: &Realm, base: TileId, events: &mut Vec<Event>) {
+    let side = realm.side;
+    let before = state.stores.get(&base).copied().unwrap_or_default();
+    let mut store = before;
+    let mut drills = Vec::new();
+    let mut units = Vec::new();
+    for &at in &realm.tiles {
+        let tile = state.tiles[at];
+        let gain = income(tile.cover);
+        store += gain;
+        state.earned[side as usize] += gain.ore;
+        if tile.cover == Cover::Drill {
+            drills.push(at);
+        }
+        units.extend(tile.unit.filter(|u| u.side == side).map(|unit| (at, unit)));
+    }
+
+    // R-UNIT-03.
+    units.sort_by_key(|&(at, unit)| (Reverse(unit.rank), unit.born, at));
+    for (_, unit) in &units {
+        store -= unit.rank.upkeep();
+    }
+    for (at, unit) in units {
+        if store.ore >= 0 && store.energy >= 0 {
+            break;
+        }
+        store += unit.rank.upkeep();
+        state.tiles[at].unit = None;
+        state.lost[side as usize] += 1;
+        events.push(Event::Dark { at, unit });
+    }
+
+    for at in drills {
+        if store.energy >= DRILL_EATS {
+            store += Store { ore: DRILL_GIVES, energy: -DRILL_EATS };
+            state.earned[side as usize] += DRILL_GIVES;
+        } else {
+            events.push(Event::Idle { at, side });
+        }
+    }
+    state.stores.insert(base, store);
+    store -= before;
+    events.push(Event::Income { at: base, side, change: store });
+}
+
+/// R-FOR-03.
+fn grow(state: &mut State, events: &mut Vec<Event>) {
+    let spires: Vec<TileId> =
+        (0..state.tiles.len()).filter(|&t| state.tiles[t].cover == Cover::Spires).collect();
+    for from in spires {
+        if !state.random.chance(state.spires) {
+            continue;
+        }
+        let free = |t: &TileId| {
+            let tile = state.tiles[*t];
+            tile.land && tile.cover == Cover::Empty && tile.unit.is_none()
+        };
+        let free: Vec<TileId> = neighbours(state.n, from).iter().copied().filter(free).collect();
+        if !free.is_empty() {
+            let to = state.random.pick(&free);
+            state.tiles[to].cover = Cover::Spires;
+            events.push(Event::Spread { from, to });
+        }
+    }
+}
+
+/// R-VIC-01 to R-VIC-03, for the side that ends its turn. `events` are those of this turn.
+fn winner(state: &mut State, events: &[Event]) -> Option<Side> {
+    let side = state.side;
+    let living = living(state);
+    if let Goal::Land { percent, .. } = state.goal {
+        let land = state.tiles.iter().filter(|t| t.land).count();
+        let own = state.tiles.iter().filter(|t| t.side == Some(side)).count();
+        let holds = living.contains(&side) && own * 100 >= percent as usize * land;
+        let streak = &mut state.streak[side as usize];
+        *streak = if holds { *streak + 1 } else { 0 };
+    }
+    if state.sides.len() > 1 && living.len() == 1 {
+        return Some(living[0]);
+    }
+    let mut change = Store::default();
+    let mut dark = false;
+    for event in events {
+        match event {
+            Event::Income { change: part, .. } => change += *part,
+            Event::Dark { .. } => dark = true,
+            _ => {}
+        }
+    }
+    let lit = side == Side::Red && !dark;
+    let met = match state.goal {
+        Goal::Land { turns, .. } => state.streak[side as usize] >= turns.max(1),
+        Goal::Energy(more) => lit && change.energy >= more,
+        Goal::Ore(more) => lit && change.ore >= more,
+    };
+    met.then_some(side)
+}

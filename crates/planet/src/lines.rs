@@ -1,0 +1,235 @@
+//! Lines and windows: exactly one pixel wide, over everything that does not hide them.
+
+use crate::look::{Look, RIM, THERE, WAY};
+use crate::maths::{floor, fract};
+use crate::scene::Part;
+use crate::sight::Sight;
+use crate::steps::{Field, GLACIER, NIGHT, SHADE, SNOW, colour};
+use crate::{Line, Vec3};
+
+/// What the lines are drawn over.
+pub struct Canvas<'a> {
+    pub near: &'a Field<f32>,
+    pub looks: &'a Field<Look>,
+    pub inked: &'a Field<u8>,
+    pub out: &'a mut Field<u8>,
+}
+
+/// An end of a line, in the middle of a pixel.
+#[derive(Clone, Copy)]
+struct End {
+    x: i32,
+    y: i32,
+    /// One over its distance, along the line, how high the sun stands on the ground behind it.
+    values: [f32; 3],
+}
+
+/// Every pixel from one end to the other but the last, as a graphics driver finds them: the lower left one of two that
+/// lie equally near.
+fn steps(a: End, b: End) -> impl Iterator<Item = End> {
+    let (dx, dy) = (b.x - a.x, b.y - a.y);
+    let long = dx.abs().max(dy.abs());
+    let place = move |d: i32, i: i32| {
+        (2 * d * i - long).div_euclid(2 * long) + i32::from((2 * d * i - long).rem_euclid(2 * long) != 0)
+    };
+    (0..long).map(move |i| {
+        let t = i as f32 / long as f32;
+        let values = std::array::from_fn(|k| a.values[k] + (b.values[k] - a.values[k]) * t);
+        End { x: a.x + place(dx, i), y: a.y + place(dy, i), values }
+    })
+}
+
+impl Canvas<'_> {
+    /// The net of tiles from far away: pale on snow, blue on black water, black between two plates of ice. When the eye
+    /// comes near it gets thinner: every other pixel goes, then every other one of the rest, from the corners inwards.
+    pub fn net(&mut self, sight: &Sight) {
+        let camera = sight.camera;
+        for border in &sight.scene.planet.borders {
+            let [one, two] = border.tiles.map(|t| &sight.tiles[usize::from(t)]);
+            // at the rim the lines would lie on each other
+            if one.near || two.near || one.up.dot(one.look).min(two.up.dot(two.look)) < 0.14 {
+                continue;
+            }
+            if border.ends.iter().any(|p| p.unit().dot(camera.sun) < sight.dusk + 0.02) {
+                continue;
+            }
+            let [a, b] = border.ends.map(|p| {
+                let spot = sight.spot(sight.leaning(p, one));
+                [floor(spot.x), floor(spot.y)]
+            });
+            // counted from the middle of the border, so that the dots move with it
+            let mid = [(a[0] + b[0] + 1).div_euclid(2), (a[1] + b[1] + 1).div_euclid(2)];
+            let steep = (b[1] - a[1]).abs() > (b[0] - a[0]).abs();
+            let end = |p: [i32; 2], along| End { x: p[0], y: p[1], values: [0., along, 0.] };
+            let (a, b) = (end(a, -1.), end(b, 1.));
+            for p in steps(a, b).chain([a, b]) {
+                let k = if steep { p.y - mid[1] } else { p.x - mid[0] };
+                let turn = if k & 1 != 0 { 2. } else { f32::from(u8::from(k & 3 != 0)) };
+                if camera.net >= 1. || 1. - p.values[1].abs() < 3. * camera.net - turn {
+                    self.net_pixel(p.x, p.y, border.sea);
+                }
+            }
+        }
+    }
+
+    /// Only on open ground: snow, water, flat ice; not on pans and roofs.
+    fn net_pixel(&mut self, x: i32, y: i32, sea: bool) {
+        if !self.looks.holds(x, y) {
+            return;
+        }
+        let i = self.looks.at(x, y);
+        let l = self.looks.cells[i];
+        if l.is & (THERE | RIM | WAY) != THERE || l.high() > 0.1 || (l.high() < -1.) != sea {
+            return;
+        }
+        self.out.cells[i] = match self.inked.cells[i] & 7 {
+            SHADE if !sea => return, // a black line would tie a tower to its shadow
+            SHADE => NIGHT,
+            SNOW => GLACIER,
+            NIGHT => SHADE,
+            _ => SNOW,
+        };
+    }
+
+    pub fn lines(&mut self, sight: &Sight, lines: &[Line]) {
+        for line in lines.iter().filter(|l| !l.net) {
+            if let Some(below) = line.below {
+                self.line(sight, &Line { colour: below, side: 0, ..*line }, 1);
+                self.line(sight, line, 0);
+            } else if line.glows {
+                self.climbing(sight, line);
+            } else {
+                self.line(sight, line, 0);
+            }
+        }
+        for line in lines.iter().filter(|l| l.net) {
+            self.line(sight, line, 0);
+        }
+        for line in lines.iter().filter(|l| l.net) {
+            if let Some((ends, tone)) = place(sight, line, 0) {
+                for end in ends {
+                    self.dot(sight, line, end, tone);
+                }
+            }
+        }
+    }
+
+    /// The glow climbs a long light on a wall, but not at its ends, where white would look like a gap before the snow.
+    fn climbing(&mut self, sight: &Sight, line: &Line) {
+        let way = line.ends[1] - line.ends[0];
+        let long = way.length();
+        let up = sight.tiles[usize::from(line.tile)].up;
+        if long <= 5. || way.dot(up).abs() <= 0.9 * long {
+            self.line(sight, &Line { glows: false, ..*line }, 0);
+            return;
+        }
+        for (from, to, glows) in [(0., 2.6, false), (2.6, long - 1.2, true), (long - 1.2, long, false)] {
+            let ends = [from, to].map(|s| line.ends[0] + way * (s / long));
+            let along = [line.along[0] + from, line.along[0] + to];
+            self.line(sight, &Line { ends, along, glows, ..*line }, 0);
+        }
+    }
+
+    fn line(&mut self, sight: &Sight, line: &Line, down: i32) {
+        if let Some(([a, b], tone)) = place(sight, line, down) {
+            for p in steps(a, b) {
+                self.dot(sight, line, p, tone);
+            }
+        }
+    }
+
+    fn dot(&mut self, sight: &Sight, line: &Line, p: End, tone: u8) {
+        if !self.near.holds(p.x, p.y) {
+            return;
+        }
+        let [near, along, sun] = p.values;
+        let i = self.near.at(p.x, p.y);
+        if near < self.near.cells[i] || sun < sight.dusk + 0.04 {
+            return;
+        }
+        let scene = sight.scene;
+        let glow = line.glows && scene.glow && fract(along / 34. - scene.time * 0.22) < 0.07;
+        self.out.cells[i] = if glow {
+            SNOW
+        } else if line.mast && self.lost(sight, i) {
+            SHADE
+        } else {
+            tone
+        };
+    }
+
+    /// A mast before something black; not where the mast is there already as a solid.
+    fn lost(&self, sight: &Sight, i: usize) -> bool {
+        let look = self.looks.cells[i];
+        let solid = look.is != 0 && sight.scene.planet.materials[look.material()].part == Part::Mast;
+        !solid && (i - 1..i + 2).filter(|k| self.inked.cells[*k] & 7 == NIGHT).count() > 1
+    }
+
+    pub fn panes(&mut self, sight: &Sight, panes: &[crate::Pane]) {
+        for pane in panes {
+            let tile = &sight.tiles[usize::from(pane.tile)];
+            let t = sight.towards(pane.at);
+            // less than two pixels apart they would be crumbs
+            if !tile.near || tile.scale < 2.2 || pane.normal.dot(t) < 0.05 {
+                continue;
+            }
+            let seen = sight.leaning(pane.at, tile);
+            let (spot, near) = (sight.spot(seen), sight.spot(seen + t * 0.2).near);
+            let (x, y) = (floor(spot.x), floor(spot.y));
+            if self.near.holds(x, y) {
+                let i = self.near.at(x, y);
+                if near >= self.near.cells[i] {
+                    self.out.cells[i] = if pane.normal.dot(sight.camera.right) > 0.1 { NIGHT } else { SNOW };
+                }
+            }
+        }
+    }
+}
+
+/// Both ends of a line in the picture and its colour, or nothing if it is left out as a whole.
+fn place(sight: &Sight, line: &Line, down: i32) -> Option<([End; 2], u8)> {
+    let tile = &sight.tiles[usize::from(line.tile)];
+    if !tile.seen || line.only.hides(tile.near) || line.least > 0. && tile.scale < line.least {
+        return None;
+    }
+    // measured at the tile, so that both ends of a line decide alike. The net goes on to the horizon; in a field it stops
+    // earlier, for there only bits of it would show between the terraces
+    let owned = line.side > 0;
+    let low = match (tile.near, owned) {
+        (false, true) => 0.1,
+        (false, false) => 0.3,
+        (true, true) if line.field => 0.16,
+        (true, true) => -0.05,
+        (true, false) => 0.12,
+    };
+    if line.wall.is_some_and(|w| w.dot(tile.look) < low) {
+        return None;
+    }
+    let flat = line.wall.is_some_and(|w| w.dot(tile.up) > 0.9);
+    let end = |p: Vec3, along: f32| {
+        // beyond the horizon the water line at the foot of a cliff would be single pixels
+        if p.dot(tile.up) < sight.radius - 2. && tile.up.dot(tile.look) < 0. {
+            return None;
+        }
+        let seen = sight.leaning(p, tile);
+        let t = sight.towards(seen);
+        let mut hide = line.hide;
+        if flat {
+            // on ground seen aslant one pixel aside is a good way further back
+            let f = tile.up.dot(t).clamp(0.05, 1.);
+            hide +=
+                ((sight.camera.eye - seen).length() / sight.camera.focal * (1. - f * f).sqrt() / f).min(9.);
+        }
+        let spot = sight.spot(seen);
+        let [x, y] = if line.whole {
+            sight.whole(spot.x - 0.5, spot.y - 0.5, tile)
+        } else {
+            [floor(spot.x), floor(spot.y)]
+        };
+        let sun = sight.behind(seen).dot(sight.camera.sun);
+        Some(End { x, y: y - down, values: [sight.spot(seen + t * hide).near, along, sun] })
+    };
+    let ends = [end(line.ends[0], line.along[0])?, end(line.ends[1], line.along[1])?];
+    let tone = if owned { 3 + line.side } else { colour(line.colour as u8, tile.owner) };
+    Some((ends, tone))
+}

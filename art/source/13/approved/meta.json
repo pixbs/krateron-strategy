@@ -1,0 +1,59 @@
+{
+ "name": "Basalt organ",
+ "grid": 16,
+ "colours": 8,
+ "palette": {
+  "night": "#0c0a1e",
+  "shade": "#363a82",
+  "glacier": "#5f98a8",
+  "snow": "#eff9f7",
+  "red": "#ff3b3b",
+  "yellow": "#ffc22e",
+  "green": "#35cf6e",
+  "blue": "#1f7dff"
+ },
+ "factions": {
+  "red": [
+   "shade",
+   "red"
+  ],
+  "yellow": [
+   "shade",
+   "yellow"
+  ],
+  "green": [
+   "shade",
+   "green"
+  ],
+  "blue": [
+   "shade",
+   "blue"
+  ]
+ },
+ "bg": [
+  "glacier"
+ ],
+ "hero_faction": "red",
+ "concept": "A city grown as hexagonal basalt columns on an ice world: a sheer organ-pipe cliff, broken terraces and a lone stack, split by one line of light that climbs from the bedrock through the ice and over the summit.",
+ "roles": {
+  "land": "snow glacier",
+  "sea": "shade blue glacier",
+  "forest": "night green",
+  "fields": "yellow green",
+  "towns": "night shade snow red",
+  "interface": "night glacier snow"
+ },
+ "triangles": 1120,
+ "height": 20.8,
+ "reach": 9.44,
+ "owner_share": 0.077,
+ "stray_share": 0.017,
+ "used": [
+  "faction",
+  "glacier",
+  "night",
+  "shade",
+  "snow"
+ ],
+ "warnings": []
+}

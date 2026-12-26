@@ -1,0 +1,70 @@
+# How the planet is drawn
+
+Rust draws the planet by itself, on the processor, into a picture of about 140,000 pixels in eight colours. No graphics driver, no shader. So a picture is the same on every machine, and a test or a command makes one without a window.
+
+```
+rules::State -> game::stage -> planet::build -> meshes -> Painter -> kit::Picture
+```
+
+The first planet was a web page, `art/planet-js`, plain JavaScript with WebGL2. The painter equals it: in ten scenes and 48 random views about 1 pixel in 5,000 differs, on the edges of shadows. What the page still has and Rust has not are the builders.
+
+## The painter, done
+
+`Painter::draw(&Scene) -> Picture`, `Painter::pick(x, y) -> tile`. No `unsafe`, no dependency but `kit`.
+
+| Module | Does |
+|---|---|
+| `scene` | The types a builder fills: `Planet`, `Mesh`, `Face`, `Line`, `Pane`, `Material` |
+| `camera` | `View` and `Frame` to `Camera`, in whole pixels. `Detail`: which tiles are drawn for near, and the change between |
+| `sight` | Everything about a tile in this picture |
+| `raster`, `solid` | Triangles; which face each pixel shows; needles |
+| `shadow`, `look` | The view of the sun; the tone of each face that is seen |
+| `steps`, `lines` | Tones, ink, finish, air, night; the thin grid of tiles, lines, windows |
+| `maths` | Own `sin`, `cos`, `power`, `hash`: those of the system differ from machine to machine |
+
+## The builders, one issue each
+
+`build::world` first, the others at the same time. What they owe the painter:
+
+- Units of the tile kit, the planet around 0, north is +y. Radius `130 * sqrt((10n² + 2) / 642)`. The sea lies at height −3.
+- The middle of a tile is up × radius, on the sea up × (radius − 3).
+- Three meshes: ground and buildings; sea; units, marks and borders. At equal distance the later one wins.
+- A face is flat and convex, counter-clockwise from outside. Its light is measured at `mid`: the mean of its points, unless a piece of a larger top names that one's middle (panels, plates of ice). `height` is counted in the frame of its tile.
+- Normals: each part rounded to 1/127, or some faces change at a limit.
+- `number`: tops of one height with different numbers get a joint between them. Pieces of one top on two tiles share a number. For a needle it is place in the bundle << 8 | distance to the snow behind.
+- A border stands once for each pair of tiles: same level, not one zone, not spires beside open ground, not ice beside water.
+- 64 materials and 1,024 tiles at most.
+- What a tile carries stays within 14 units of its middle, seen from above, or it may vanish at the edge of the picture.
+- Only ids of tiles cross between rules and planet, never the number of an edge: the order of neighbours differs.
+
+## Check by picture
+
+- `crates/planet/tests/scenes`: four planets as the original built them (`n.mesh`), ten views of them (`n-name.view`) with their pictures.
+- A builder's faces, compared by material with the list in `n.mesh`: same order, 1e-3 units apart at most.
+- One builder at a time in place of the file's faces: the pictures stay within .05 %. Without any shadow at all only .16 to .57 % differ, so a softer limit proves nothing.
+- More scenes: `node art/planet-js/dump/dump.mjs <folder>`.
+- The original in a browser: serve `art/planet-js`, open `?demo=2`, 3, 4 or 6, with `&family=b-striders` for units.
+
+## Speed
+
+One picture, one thread, release, on an i7-12800H, in milliseconds. First the usual view, then the worst.
+
+| n | Picture | Native, whole planet | Native, near | Browser build, whole | Browser build, near |
+|---|---|---|---|---|---|
+| 2 | 260 × 563 | 2.7 / 3.0 | 3.8 / 4.5 | 4.1 / 4.5 | 5.2 / 5.8 |
+| 3 | 260 × 563 | 4.1 / 4.7 | 5.3 / 5.9 | 5.6 / 6.1 | 7.2 / 7.9 |
+| 4 | 260 × 563 | 5.3 / 6.0 | 6.6 / 7.6 | 6.9 / 8.3 | 9.1 / 10.7 |
+| 6 | 260 × 563 | 5.5 / 6.1 | 8.3 / 9.1 | 7.1 / 7.7 | 11.1 / 12.0 |
+
+- A phone three times slower: about 20 ms native, 27 in a browser at n = 4. Reckoned, no phone was measured.
+- `cargo run --release -p planet --example times` measures again.
+- Saves about half, for later: keep solids and shadows while only the glow moves.
+
+## Still hard
+
+1. **Wires.** The original finds no way around the houses for some borders: 0, 4, 4, 13, 12 lost pieces at n = 2 to 6. Way out: when a drill is built, try all eleven layouts against its borders and keep the best.
+2. **Tall things hide tiles.** A tile right behind a base is hidden from the south. The planet turns by itself to what matters.
+3. **Small tiles.** Under 44 points on a phone from n = 5 on: open nearer.
+4. **Two drawings.** The far one starts between n = 4 and 6, depending on the window. Every new thing needs both.
+5. **Marks on a rival's land** are lines: a face knows only the side of its own tile.
+6. **A tile filled with ice** as a mark was tried and refused: it has the colour of the sky, so the planet was full of holes.

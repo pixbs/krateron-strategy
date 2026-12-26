@@ -1,0 +1,56 @@
+# When a pull request is merged or closed its preview is deleted, and the same address leads to the
+# live version. Cloudflare keeps 100 previews and drops the oldest by itself, so no limit is reached.
+name: preview-close
+
+on:
+  pull_request:
+    types: [closed]
+
+permissions: {}
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+env:
+  ONLINE: ${{ secrets.CLOUDFLARE_API_TOKEN != '' && vars.LIVE_URL != '' }}
+
+jobs:
+  close:
+    if: vars.LIVE_URL != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      statuses: write # the row "Preview" of the closed pull request
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      GH_TOKEN: ${{ github.token }}
+      SHA: ${{ github.event.pull_request.head.sha }}
+      NAME: pr-${{ github.event.pull_request.number }}
+      LIVE: ${{ vars.LIVE_URL }}
+      WRANGLER: wrangler@4.177.0
+    steps:
+      - name: Set up Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+
+      # First the link in the pull request: it must be right even if Cloudflare does not answer.
+      - name: The link opens the live version
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/statuses/$SHA" --silent \
+            -f state=success -f context=Preview -f description="Closed, opens the live game" -f target_url="$LIVE"
+
+      # No checkout: what replaces the build is one line, 302 because a pull request can be reopened.
+      - name: The old address leads to the live version
+        if: env.ONLINE == 'true'
+        run: |
+          mkdir gone && echo "/* $LIVE/:splat 302" > gone/_redirects
+          echo '{ "name": "krateron", "compatibility_date": "2026-12-01", "workers_dev": true, "preview_urls": true, "assets": { "directory": "./gone" }, "previews": {} }' > wrangler.jsonc
+          npx --yes "$WRANGLER" preview delete --name "$NAME" --skip-confirmation || true
+          for try in 1 2 3; do
+            npx --yes "$WRANGLER" preview --name "$NAME" && exit 0
+            sleep $((try * 10))
+          done
+          exit 1

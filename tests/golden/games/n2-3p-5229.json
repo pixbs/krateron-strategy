@@ -1,0 +1,22 @@
+{
+"id":"n2-3p-5229",
+"kind":"thin",
+"n":2,
+"settings":{"forest":25,"majority":[49,1],"sides":"RYG"},
+"start":{"gold":[0,0,0,0],"killed":[0,0,0,0],"lost":[0,0,0,0],"purse":{"11":[14,19],"18":[23,18],"31":[21,14],"35":[9,15],"36":[19,19],"40":[18,11]},"rng":-947322643,"side":"Y","streak":[0,0,0,0],"tiles":"RE .E YEkY6 RE YO*2 RF YFpY6 YT*2 .F YC0 .E RF RE*2 GE*2 GC5kG5 RE*2 .E ROkR6 RE ~ YE ROwR6 YF*2 ~ GF GC0 RF RE GO RC6 YC1 YE YEwY4 YEkY6 RC5 YEkY6","turn":6,"winner":null},
+"legal":[112,"38cd2827"],
+"stars":[[2,7,38,39,41],[11,36]],
+"steps":[
+{"c":"m 39 26","killed":[0,1,0,0],"legal":[103,"6349b10d"],"lost":[1,0,0,0],"tiles":{"26":"YEkY6!","39":"YE"}},
+{"c":"f 41","legal":[101,"d783350d"],"purse":{"11":[10,19]},"tiles":{"41":"YFkY6"}},
+{"c":"m 41 23","legal":[94,"1440d0e9"],"purse":{"11":null,"3":[5,8],"35":[4,7],"36":[29,38]},"rng":884243170,"tiles":{"11":"YE","23":"YEkY6!","3":"RC6","41":"YF"}},
+{"c":"m 7 15","legal":[77,"1d93321d"],"purse":{"14":[2,3],"3":[3,5]},"tiles":{"14":"RC6","15":"YEpY6!","22":".OkR6","7":"YF"}},
+{"c":"m 2 21","legal":[62,"f486ab75"],"tiles":{"2":"YE","21":"YEkY6!"}},
+{"c":"p 37","legal":[78,"38a07b03"],"purse":{"36":[23,38]},"tiles":{"37":"YEpY6"}},
+{"c":"p 2","legal":[97,"a91d8a1b"],"purse":{"36":[16,38]},"tiles":{"2":"YEpY6"}},
+{"c":"m 2 30","legal":[79,"816811b4"],"tiles":{"2":"YE","30":"YEpY6!"}},
+{"c":"p 41","legal":[84,"da12c178"],"purse":{"36":[8,38]},"tiles":{"41":"YFpY6"}},
+{"c":"e","gold":[0,5,0,0],"legal":[0,"811c9dc5"],"purse":{"36":[10,40]},"stars":[[],[]],"streak":[0,1,0,0],"winner":"Y"}
+],
+"shows":{"R-BLD-01/02 built under an own unit":1,"R-BLD-02 further field, higher price":1,"R-BLD-03 rival field destroyed":1,"R-CAP-02 best places tied, one draw":1,"R-CAP-02 new base on empty land":2,"R-CAP-02 one best place, no draw":1,"R-CAP-02 realm of forest only dissolves":1,"R-CAP-02 units stay on the dissolved land":1,"R-CAP-03 a part of forest only takes no share":1,"R-CAP-03 purse shared by two parts":2,"R-CAP-03 realm cut in three":1,"R-CAP-03 realm cut in two":1,"R-CAP-03 share rounded":1,"R-CAP-04 closest base stays":1,"R-CAP-04 two realms merge":1,"R-CAP-05 purses pooled":1,"R-ECO-01 empty land income":1,"R-ECO-02 base income":1,"R-ECO-03 field income":1,"R-ECO-04 all towns fed":1,"R-ECO-06 owned forest yields nothing":1,"R-FOR-02 forest cleared outside the realm":1,"R-STAT-01 all-time gold grows":1,"R-STAT-01 taken unit: one kill, one loss":1,"R-UNIT-01 further pawn, higher price":3,"R-UNIT-01 recruit on a town or field":1,"R-UNIT-02 knight upkeep paid":1,"R-UNIT-02 pawn upkeep paid":1,"R-UNIT-02 warrior upkeep paid":1,"R-UNIT-04 claim at 5 steps":1,"R-UNIT-04 move that claims":5,"R-UNIT-04 way leads past an own unit":2,"R-UNIT-05 pawn enters empty land outside":1,"R-UNIT-05 pawn enters field outside":1,"R-UNIT-07 knight takes a warrior":1,"R-UNIT-10 claims a rival's tile":4,"R-UNIT-10 claims unowned land":1,"R-VIC a win inside a round leaves the turn counter":1,"R-VIC-02 majority held, streak grows":1,"R-VIC-02 majority long enough: victory":1}
+}

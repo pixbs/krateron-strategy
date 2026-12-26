@@ -1,0 +1,82 @@
+//! The places of the game, one at a time on the screen, and what they share.
+
+use kit::{Picture, Tone};
+
+use crate::{Control, Input, Output, Screen, levels, play, title};
+
+/// One place: it takes touches, draws itself and says where to go next.
+pub(crate) trait Place {
+    fn input(&mut self, shared: &mut Shared, input: Input);
+
+    /// Goes on by some seconds. Draws only if something changed or `shared.stale` says so.
+    fn frame(&mut self, shared: &mut Shared, seconds: f64, picture: &mut Picture) -> Frame;
+
+    fn controls(&self, shared: &Shared) -> Vec<Control>;
+}
+
+pub(crate) struct Shared {
+    pub screen: Screen,
+    /// Less motion, by the system or the setting.
+    pub still: bool,
+    pub away: bool,
+    /// Something outside the place changed: it has to be drawn in any case.
+    pub stale: bool,
+    /// Sounds, taps and the text to keep are put here.
+    pub output: Output,
+}
+
+impl Shared {
+    pub fn new(_saved: Option<&str>) -> Self {
+        Self { screen: Screen::default(), still: false, away: false, stale: true, output: Output::default() }
+    }
+}
+
+#[derive(Default)]
+pub(crate) struct Frame {
+    pub fresh: bool,
+    /// Seconds until the next frame is wanted. None: not before an input.
+    pub next: Option<f64>,
+    pub go: Option<Go>,
+}
+
+/// Where a place can lead to.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[expect(dead_code, reason = "the places that lead there come with their issues")]
+pub(crate) enum Go {
+    Title,
+    Levels,
+    /// A level from its start, 0 is the first.
+    Play(usize),
+}
+
+/// Where the game starts.
+pub(crate) fn first(shared: &Shared) -> Box<dyn Place> {
+    open(Go::Title, shared)
+}
+
+pub(crate) fn open(go: Go, _shared: &Shared) -> Box<dyn Place> {
+    match go {
+        Go::Title => Box::new(title::Title),
+        Go::Levels => Box::new(levels::Levels),
+        Go::Play(level) => Box::new(play::Play::start(level)),
+    }
+}
+
+/// A picture that stands still: for scenes of single parts.
+pub(crate) struct Still(pub fn(&mut Picture));
+
+impl Place for Still {
+    fn input(&mut self, _shared: &mut Shared, _input: Input) {}
+
+    fn frame(&mut self, shared: &mut Shared, _seconds: f64, picture: &mut Picture) -> Frame {
+        if shared.stale {
+            picture.tones.fill(Tone::Glacier);
+            (self.0)(picture);
+        }
+        Frame { fresh: shared.stale, ..Frame::default() }
+    }
+
+    fn controls(&self, _shared: &Shared) -> Vec<Control> {
+        Vec::new()
+    }
+}

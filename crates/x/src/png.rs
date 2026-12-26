@@ -1,0 +1,64 @@
+//! Writes a picture as PNG: eight colours, four bits a pixel, not compressed.
+
+use kit::{PALETTE, Picture};
+
+pub fn write(picture: &Picture, enlarge: usize) -> Vec<u8> {
+    let (width, height) = (picture.width * enlarge, picture.height * enlarge);
+    let mut rows = Vec::with_capacity((width / 2 + 2) * height);
+    for y in 0..height {
+        let row = &picture.tones[y / enlarge * picture.width..][..picture.width];
+        rows.push(0);
+        for x in (0..width).step_by(2) {
+            let left = row[x / enlarge] as u8;
+            let right = if x + 1 < width { row[(x + 1) / enlarge] as u8 } else { 0 };
+            rows.push(left << 4 | right);
+        }
+    }
+    let mut out = b"\x89PNG\r\n\x1a\n".to_vec();
+    let mut head = Vec::new();
+    head.extend((width as u32).to_be_bytes());
+    head.extend((height as u32).to_be_bytes());
+    head.extend([4, 3, 0, 0, 0]);
+    chunk(&mut out, b"IHDR", &head);
+    chunk(&mut out, b"PLTE", PALETTE.as_flattened());
+    chunk(&mut out, b"IDAT", &stored(&rows));
+    chunk(&mut out, b"IEND", &[]);
+    out
+}
+
+fn chunk(out: &mut Vec<u8>, name: &[u8; 4], data: &[u8]) {
+    out.extend((data.len() as u32).to_be_bytes());
+    let start = out.len();
+    out.extend(name);
+    out.extend(data);
+    let sum = crc(&out[start..]);
+    out.extend(sum.to_be_bytes());
+}
+
+/// The zlib form without compression: blocks of at most 65,535 bytes as they are.
+fn stored(data: &[u8]) -> Vec<u8> {
+    let mut out = vec![0x78, 0x01];
+    let mut blocks = data.chunks(0xffff).peekable();
+    while let Some(block) = blocks.next() {
+        out.push(u8::from(blocks.peek().is_none()));
+        out.extend((block.len() as u16).to_le_bytes());
+        out.extend((!(block.len() as u16)).to_le_bytes());
+        out.extend(block);
+    }
+    let (mut a, mut b) = (1u32, 0u32);
+    for byte in data {
+        a = (a + u32::from(*byte)) % 65521;
+        b = (b + a) % 65521;
+    }
+    out.extend((b << 16 | a).to_be_bytes());
+    out
+}
+
+fn crc(data: &[u8]) -> u32 {
+    !data.iter().fold(!0, |sum: u32, byte| {
+        (0..8).fold(
+            sum ^ u32::from(*byte),
+            |sum, _| if sum & 1 == 1 { sum >> 1 ^ 0xedb8_8320 } else { sum >> 1 },
+        )
+    })
+}

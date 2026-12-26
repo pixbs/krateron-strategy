@@ -1,0 +1,32 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license-file = "LICENSE"
+publish = false
+
+[workspace.dependencies]
+game = { path = "crates/game" }
+kit = { path = "crates/kit" }
+planet = { path = "crates/planet" }
+rivals = { path = "crates/rivals" }
+rules = { path = "crates/rules" }
+
+[workspace.lints.rust]
+unsafe_code = "deny"
+
+[workspace.lints.clippy]
+all = { level = "deny", priority = -1 }
+
+# Tests replay whole games and draw whole planets: worth a little optimising.
+[profile.dev]
+opt-level = 1
+debug = "line-tables-only"
+
+[profile.release]
+lto = true
+codegen-units = 1
+panic = "abort"

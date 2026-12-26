@@ -1,0 +1,148 @@
+//! The view of the sun: how far towards it the first thing lies, on a grid that covers what the picture shows.
+
+use crate::maths::floor;
+use crate::raster::{Corner, triangle};
+use crate::sight::{Ground, Sight};
+use crate::{Mesh, Vec3};
+
+/// So many more cells than pixels lie on a unit. With fewer the edges of the shadows get ragged.
+const FINER: f32 = 1.2;
+
+#[derive(Default)]
+pub struct ShadowMap {
+    width: i32,
+    height: i32,
+    cells: Vec<f32>,
+    /// Cells per unit.
+    scale: f32,
+    /// The lower left cell, counted from the middle of the planet.
+    from: [f32; 2],
+    right: Vec3,
+    up: Vec3,
+    sun: Vec3,
+}
+
+/// A place as the sun sees it: in cells, and how far towards the sun.
+#[derive(Clone, Copy, Debug, Default)]
+pub struct Sunspot {
+    pub x: f32,
+    pub y: f32,
+    pub high: f32,
+}
+
+impl ShadowMap {
+    pub fn draw(&mut self, sight: &Sight) {
+        let camera = sight.camera;
+        self.scale = camera.scale + FINER;
+        self.sun = camera.sun;
+        self.right = camera.up.cross(camera.sun).unit();
+        self.up = camera.sun.cross(self.right);
+        self.from = [0.; 2];
+
+        let (mut low, mut high) = ([f32::MAX; 2], [f32::MIN; 2]);
+        for tile in sight.tiles.iter().filter(|t| t.seen && self.reaches(sight, t)) {
+            let (spot, reach) = (self.place(tile.mid), tile.reach * self.scale);
+            for (i, v) in [spot.x, spot.y].into_iter().enumerate() {
+                low[i] = low[i].min(v - reach);
+                high[i] = high[i].max(v + reach);
+            }
+        }
+        let size = |i: usize| (high[i] - low[i]).max(2.) as i32;
+        (self.from, self.width, self.height) = (low, size(0), size(1));
+        self.cells.clear();
+        self.cells.resize((self.width * self.height) as usize, f32::MIN);
+
+        for mesh in sight.scene.layers {
+            self.throw(sight, mesh);
+        }
+    }
+
+    /// Whether the sun reaches anything on a tile.
+    fn reaches(&self, sight: &Sight, tile: &Ground) -> bool {
+        tile.up.dot(self.sun) > -tile.reach / sight.radius
+    }
+
+    fn throw(&mut self, sight: &Sight, mesh: &Mesh) {
+        let (width, height) = (self.width as f32, self.height as f32);
+        let throws: Vec<bool> = sight
+            .tiles
+            .iter()
+            .map(|tile| {
+                let (at, reach) = (self.place(tile.mid), tile.reach * self.scale);
+                self.reaches(sight, tile)
+                    && at.x > -reach
+                    && at.x < width + reach
+                    && at.y > -reach
+                    && at.y < height + reach
+            })
+            .collect();
+        for face in &mesh.faces {
+            let tile = usize::from(face.tile);
+            let material = &sight.scene.planet.materials[usize::from(face.material)];
+            // the faces of a closed body that look away from the sun throw its whole shadow
+            let needed = material.soft || material.loose || face.normal.dot(self.sun) < 0.;
+            let silent = material.ghost || material.needle || face.only.hides(sight.tiles[tile].near);
+            if !throws[tile] || !needed || silent {
+                continue;
+            }
+            let points = &mesh.points[face.first as usize..][..usize::from(face.count)];
+            let first = self.corner(points[0].at);
+            let mut last = self.corner(points[1].at);
+            for point in &points[2..] {
+                let next = self.corner(point.at);
+                self.fill([first, last, next]);
+                last = next;
+            }
+        }
+    }
+
+    fn corner(&self, p: Vec3) -> Corner {
+        let Sunspot { x, y, high } = self.place(p);
+        Corner { x, y, value: high }
+    }
+
+    fn fill(&mut self, corners: [Corner; 3]) {
+        let (width, cells) = (self.width as usize, &mut self.cells);
+        triangle(self.width, self.height, corners, |y, x, mut high, step, count| {
+            let from = y as usize * width + x as usize;
+            for cell in &mut cells[from..from + count] {
+                *cell = cell.max(high);
+                high += step;
+            }
+        });
+    }
+
+    pub fn place(&self, p: Vec3) -> Sunspot {
+        Sunspot {
+            x: p.dot(self.right) * self.scale - self.from[0],
+            y: p.dot(self.up) * self.scale - self.from[1],
+            high: p.dot(self.sun),
+        }
+    }
+
+    fn cell(&self, x: i32, y: i32) -> f32 {
+        let (x, y) = (x.clamp(0, self.width - 1), y.clamp(0, self.height - 1));
+        self.cells[(y * self.width + x) as usize]
+    }
+
+    pub fn lit(&self, p: Vec3) -> bool {
+        let at = self.place(p);
+        self.cell(at.x as i32, at.y as i32) <= at.high
+    }
+
+    /// Whether more than half of the light arrives, between the four cells around the place.
+    pub fn mostly_lit(&self, at: Sunspot) -> bool {
+        let (x, y) = (at.x - 0.5, at.y - 0.5);
+        let (i, j) = (floor(x).clamp(0, self.width - 2), floor(y).clamp(0, self.height - 2));
+        let below = (j * self.width + i) as usize;
+        let above = below + self.width as usize;
+        let rows = [&self.cells[below..below + 2], &self.cells[above..above + 2]];
+        let lit = [rows[0][0], rows[0][1], rows[1][0], rows[1][1]].map(|cell| cell <= at.high);
+        if lit[0] == lit[1] && lit[1] == lit[2] && lit[2] == lit[3] {
+            return lit[0];
+        }
+        let (u, v) = (x - i as f32, y - j as f32);
+        let parts = [(1. - u) * (1. - v), u * (1. - v), (1. - u) * v, u * v];
+        lit.iter().zip(parts).filter(|(lit, _)| **lit).map(|(_, part)| part).sum::<f32>() > 0.5
+    }
+}

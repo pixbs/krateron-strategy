@@ -1,0 +1,279 @@
+# The campaign. A word at the start of each line, then values. Lines may come in any order but this:
+# `level` first, `planet` before the tiles, `land` before what lies on it, a side's tiles before its base.
+#
+#   level 3 Fingal                    number and name: a real place with columns of rock
+#   idea, line                        what it teaches, and the one line on screen, 8 words at most
+#   planet 3                          size: 10n² + 2 tiles, ids from 0
+#   allow unit rank2 rank3 panels drill, or: allow nothing
+#   spread 10                         chance in percent that spires spread, per tile and round
+#   goal land 60 turns 3, or: goal energy 2, goal ore 5
+#   stock red 1 5                     ore and energy of each realm of this side, 5 5 if left out
+#   rival yellow greedy hostility 40  still, random, short or greedy; hostility 0 to 100
+#   land 0-12 15                      tiles that are not water
+#   red 7-9 42                        tiles of a side
+#   base, panels, drill, spires       what stands on a tile
+#   red rank1 9                       units
+
+level 1 Stolpen
+idea move
+line Tap the unit. Tap a glowing tile.
+planet 2
+allow nothing
+spread 0
+goal land 100 turns 1
+stock red 0 3
+land 0-4 6
+red 1-2
+base 2
+red rank1 1
+
+level 2 Garni
+idea recruit
+line Tap your base. Add a unit.
+planet 2
+allow unit
+spread 0
+goal land 100 turns 1
+stock red 5 5
+land 0-6 8-9 12 18-19
+red 2 18-19
+base 2
+
+level 3 Fingal
+idea rival
+line Take the blue base. Then every blue tile.
+planet 3
+allow unit
+spread 0
+goal land 100 turns 1
+stock red 1 5
+stock blue 8 5
+rival blue still hostility 0
+land 0-10 13 40 42
+red 8-9 40 42
+blue 1 10 13
+base 10 42
+red rank1 9
+red rank2 8
+
+level 4 Hirtstein
+idea rank-2
+line Rank 2 beats rank 1. Raise your unit.
+planet 3
+allow unit rank2
+spread 0
+goal land 100 turns 1
+stock red 4 6
+stock blue 5 5
+rival blue still hostility 0
+land 0-10 13 28-29 40 42
+red 8-9 40 42
+blue 0-1 10 13
+base 10 42
+red rank1 8
+blue rank1 0 10
+
+level 5 Hofsos
+idea panels
+line Units eat energy. Build panels.
+planet 2
+allow panels
+spread 0
+goal energy 2
+stock red 5 1
+land 0-4 6
+red 0-4 6
+base 1
+red rank1 0
+red rank2 3-4 6
+
+level 6 Detunata
+idea drill
+line A drill turns energy into ore.
+planet 3
+allow unit panels drill
+spread 0
+goal ore 5
+stock red 5 2
+land 0-9 13 40
+red 1 5-8
+base 5
+red rank1 6
+
+level 7 Penghu
+idea spires
+line Spires spread. Walk in to clear them.
+planet 3
+allow unit
+spread 30
+goal land 100 turns 1
+stock red 2 5
+land 0-10 13 28-29 40 42
+red 7-9 42
+base 8
+spires 0-1 4-5 10
+red rank1 7
+
+level 8 Genbudo
+idea rank-3
+line Only rank 3 beats rank 2.
+planet 3
+allow unit rank2 rank3 panels drill
+spread 0
+goal land 100 turns 1
+stock red 5 8
+stock blue 2 60
+rival blue still hostility 0
+land 0-10 13 15 22 28-29 40 42
+red 6-9 29 40 42
+blue 0-2 10 13
+base 10 42
+red rank2 6
+blue rank2 1 10
+
+level 9 Causeway
+idea cut
+line Cut the land. Each half gets poorer.
+planet 4
+allow unit rank2 rank3 panels drill
+spread 0
+goal land 100 turns 1
+stock red 4 8
+stock blue 8 8
+rival blue still hostility 0
+land 0-10 15-16 19-20 22-25 35 39 60-61 148
+red 3-4 8 24 60-61 148
+blue 0-2 5-6 9 15-16 19 25 35 39
+base 35 60
+red rank1 3
+red rank2 24
+blue rank1 2
+
+level 10 Boyabat
+idea rival-moves
+line Now the rival moves too.
+planet 4
+allow unit rank2 rank3 panels drill
+spread 0
+goal land 100 turns 1
+stock red 5 8
+stock blue 1 3
+rival blue random hostility 10
+land 0-11 15-16 19-20 22-25 29 35 60-61
+red 3-4 7-8 24 60-61
+blue 0 25 35
+base 35 60
+red rank1 3 7
+
+level 11 Huasca
+idea hold
+line Hold 60% of the land. Three turns.
+planet 4
+allow unit rank2 rank3 panels drill
+spread 10
+goal land 60 turns 3
+stock red 6 8
+stock blue 2 5
+rival blue random hostility 20
+land 0-13 15-17 19-20 22-25 29 35 45 58 60-61 65
+red 3-4 8 24 58 60-61
+blue 0 15 25 35
+base 35 60
+spires 10 13 17 20
+red rank2 3 24
+
+level 12 Svartifoss
+planet 4
+allow unit rank2 rank3 panels drill
+spread 10
+goal land 60 turns 3
+stock red 10 10
+stock blue 3 5
+rival blue random hostility 30
+land 6 10-14 17-18 26-34 42-44 47 53-54 56-57 59 65 68 70-71 75 84-85 88 90-91 94-95 97-100 109 112-113 115 124-131 134 136 138 140 142-143 145-146 153-155 159-161
+red 27-28 42-44 88 90
+blue 124-130
+base 44 127
+spires 10 12-14 47 53 56-57 59 68 70 75 113 131
+
+level 13 Postpile
+planet 5
+allow unit rank2 rank3 panels drill
+spread 10
+goal land 60 turns 3
+stock red 5 5
+stock yellow 5 5
+rival yellow random hostility 40
+stock green 5 5
+rival green random hostility 40
+land 0-20 22-23 26-28 30-31 33 35-37 40-41 44-45 51-52 56 65-70 72 78-80 88 90-92 96 100 103 105-106 110 117 122 126-127 130 133 135-138 141-142 145-146 148-149 154-155 158-159 163 166 168-169 176-179 185-186 189 196-197 224 235-241 246-248 250-251
+red 13-14 16-17 19 100 103
+yellow 2-3 26-27 30-31 33
+green 6 11 51-52 66-67 70
+base 17 30 66
+spires 12 15 18 20 69 105-106 146 148-149 154-155 158-159 176-179
+
+level 14 Aldeyjar
+planet 5
+allow unit rank2 rank3 panels drill
+spread 10
+goal land 60 turns 3
+stock red 10 10
+stock yellow 3 5
+rival yellow greedy hostility 40
+stock green 3 5
+rival green greedy hostility 40
+land 4-5 9-18 20 33-35 37-38 41-42 45 53-55 58-59 62 67-70 72 75 88-93 96-97 100 105-108 111-112 115-116 118 120-121 123-126 128-129 139-140 143-144 156 161-162 165 184-187 189-191 194 198-204 206-207 209-213 216-225 229-232 234-235 246 249 251
+red 91-93 96-97 223-224
+yellow 106-108 111-112 229-230
+green 11-12 15-16 18 67-68
+base 15 92 107
+spires 53-55 58-59 70 75 118 120-121 125 129 185-186 189-190 202-203 206-207 209 211
+
+level 15 Sheepeater
+planet 4
+allow unit rank2 rank3 panels drill
+spread 10
+goal land 60 turns 3
+stock red 10 10
+stock blue 3 5
+rival blue greedy hostility 20
+land 0-6 13-15 19 22-24 35-36 41 43 45 52-53 55-60 63-64 66-71 82-87 89 104 107-108 111 114-116 126-131 134 136-140 147 149 151 153 156-158
+red 0-2 5-6 15 19
+blue 13-14 68-71 151
+base 1 70
+spires 63-64 66-67 104 108 111 147
+
+level 16 Postpile
+planet 5
+allow unit rank2 rank3 panels drill
+spread 10
+goal land 60 turns 3
+stock red 10 10
+stock yellow 3 5
+rival yellow greedy hostility 40
+stock green 3 5
+rival green greedy hostility 40
+land 0-20 22-23 26-28 30-31 33 35-37 40-41 44-45 51-52 56 65-70 72 78-80 88 90-92 96 100 103 105-106 110 117 122 126-127 130 133 135-138 141-142 145-146 148-149 154-155 158-159 163 166 168-169 176-179 185-186 189 196-197 224 235-241 246-248 250-251
+red 13-14 16-17 19 100 103
+yellow 2-3 26-27 30-31 33
+green 6 11 51-52 66-67 70
+base 17 30 66
+spires 12 15 18 20 69 105-106 146 148-149 154-155 158-159 176-179
+
+level 17 Jusangjeolli
+planet 6
+allow unit rank2 rank3 panels drill
+spread 10
+goal land 60 turns 3
+stock red 5 5
+stock yellow 5 5
+rival yellow greedy hostility 50
+stock green 5 5
+rival green greedy hostility 50
+land 0-2 7-8 13-14 28-29 34 44 47-48 59-60 62-66 68 91-92 94-97 99-100 108-109 113-114 118-119 121-122 124 128-144 146 148-152 154-162 173-174 178-179 183 190-191 196 201 211-229 237-238 242-244 247-248 251-256 260-261 266 272-273 275-277 280 292-298 304-310 312-314 325 329-332 336 341 343 346-347 349 351-352 356
+red 213-214 242-243 247-248 251
+yellow 151-152 156-158 161-162
+green 136-137 140-141 144 330-331
+base 141 157 247
+spires 2 8 13-14 28 34 44 47 121-122 130 215-216 218-227 229 252 312-313

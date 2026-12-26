@@ -1,0 +1,214 @@
+//! Where the viewer stands, and which tiles are drawn for near.
+
+use crate::maths::{cos, hash, power, sin};
+use crate::{Planet, Vec3};
+
+/// Pixels per unit in the close view.
+const NEAR: f64 = 16. / 6.;
+/// Height of the camera above the ground in the close view, degrees.
+const PITCH: f64 = 35.264;
+/// Tangent of half the angle of the lens, which is 25 degrees.
+const HALF_LENS: f64 = 0.221_694_662_642_939_88;
+/// What has to fit around the planet.
+const AIR: f64 = 9.;
+/// From so many pixels per unit the near drawing starts, and it stays until they fall below the second number.
+const FINE: [f64; 2] = [1.8, 1.62];
+/// How far the smallest planet is turned to the side, and how far it moves down for the city on it.
+const SIDE: f64 = 0.62;
+const TALL: f64 = 6.;
+/// So much of the net of tiles has gone when the near drawing starts.
+const THIN: f64 = 0.66;
+/// Seconds in which the change between the two drawings runs over the picture.
+const WAVE: f32 = 0.55;
+/// The sun of the kit: right, up, towards the viewer.
+const SUN: Vec3 = Vec3::new(0.430_108_86, 0.349_681_16, 0.832_305);
+/// For the whole planet it stands 18 degrees beside the viewer, so that the night side is a slim crescent.
+const HIGH: Vec3 = Vec3::new(0.239_773, 0.194_936_93, 0.951_056_5);
+
+/// Longitude and latitude in the middle of the picture in degrees; zoom from 0, the whole planet, to 1.
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
+pub struct View {
+    pub lon: f64,
+    pub lat: f64,
+    pub zoom: f64,
+}
+
+/// Pixels of the picture, and how many of them the interface covers above and below.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct Frame {
+    pub width: usize,
+    pub height: usize,
+    pub above: f64,
+    pub below: f64,
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct Camera {
+    /// Longitude and latitude after snapping: the ground in the middle moves by whole pixels, so nothing crawls.
+    pub at: [f64; 2],
+    pub right: Vec3,
+    pub up: Vec3,
+    pub toward: Vec3,
+    pub eye: Vec3,
+    /// Towards the sun.
+    pub sun: Vec3,
+    pub focal: f32,
+    /// The picture is moved up by so many pixels.
+    pub shift: f32,
+    /// Pixels per unit in the middle of the picture.
+    pub scale: f32,
+    /// Whether this is near enough for the near drawing.
+    pub near: bool,
+    pub(crate) upright: f32,
+    pub(crate) net: f32,
+    pub width: usize,
+    pub height: usize,
+}
+
+impl Camera {
+    /// `last`: the camera of the last picture, from which this one moves in whole pixels.
+    pub fn new(view: View, radius: f32, frame: Frame, last: Option<&Camera>) -> Self {
+        let (w, h, r) = (frame.width as f64, frame.height as f64, f64::from(radius));
+        let side = w.min(h - frame.above - frame.below);
+        let focal = h.min(w * 1.25) / 2. / HALF_LENS;
+        let fit = side * 0.46 / focal;
+        let away = (r + AIR) * (1. + fit * fit).sqrt() / fit - r;
+        let far = NEAR.min(focal / away);
+        let near = NEAR.max((far * 1.6).min(NEAR * 1.34));
+        let scale = far * power(near / far, view.zoom);
+        let t = ((view.zoom - 0.05) / 0.75).clamp(0., 1.);
+        let down = t * t * (3. - 2. * t);
+        let turned = SIDE * ((98. - r) / 50.).clamp(0., 1.);
+        let k = turned + (1. - turned) * down;
+        let tilt = (90. - (90. - PITCH) * k).to_radians();
+        let (s, q) = (sin(tilt), cos(tilt));
+
+        // it moves only when it is well past half a pixel, so nothing trembles
+        let snap = |v: f64, old: f64, step: f64| {
+            if (v - old).abs() < 0.75 * step { old } else { old + ((v - old) / step + 0.5).floor() * step }
+        };
+        let old = last.map_or([0.; 2], |c| c.at);
+        let pixel = (1. / (scale * r)).to_degrees();
+        let lat = snap(view.lat, old[1], pixel / s);
+        let lon = snap(view.lon, old[0], pixel / cos(lat.to_radians()).max(0.05));
+
+        let (a, b) = (lon.to_radians(), lat.to_radians());
+        let c = Vec3::new((cos(b) * sin(a)) as f32, sin(b) as f32, (cos(b) * cos(a)) as f32);
+        let right = Vec3::new(cos(a) as f32, 0., -sin(a) as f32);
+        let north = c.cross(right);
+        let toward = c * s as f32 - north * q as f32;
+        let up = north * s as f32 + c * q as f32;
+        let eye = c * (r * down) as f32 + toward * (r * (1. - down)) as f32 + toward * (focal / scale) as f32;
+        let shift = (frame.below - frame.above) / 2. * (1. - down) + (0.2 * h - 24. * near).max(0.) * down
+            - (1. - down) * turned * TALL * far;
+        let from = (far * 1.06).max(1.3);
+        let light = HIGH + (SUN - HIGH) * k as f32;
+        Self {
+            at: [lon, lat],
+            right,
+            up,
+            toward,
+            eye,
+            sun: (right * light.x + up * light.y + toward * light.z).unit(),
+            focal: focal as f32,
+            shift: (shift + 0.5).floor() as f32,
+            scale: scale as f32,
+            near: scale >= FINE[usize::from(last.is_some_and(|c| c.near))],
+            upright: (((1. - k) * 3.).clamp(0., 1.) * 0.75) as f32,
+            net: (1. - THIN * ((scale - from) / (FINE[0] - from)).clamp(0., 1.)) as f32,
+            width: frame.width,
+            height: frame.height,
+        }
+    }
+
+    /// The pixel of a place, counted from the lower left, and one over its distance.
+    pub(crate) fn place(&self, p: Vec3) -> Spot {
+        let v = p - self.eye;
+        let near = -1. / v.dot(self.toward);
+        let k = self.focal * near;
+        Spot {
+            x: v.dot(self.right) * k + self.width as f32 * 0.5,
+            y: v.dot(self.up) * k + self.height as f32 * 0.5 + self.shift,
+            near,
+        }
+    }
+}
+
+/// A place in the picture. `near` is one over the distance: it is straight along every line of the picture.
+#[derive(Clone, Copy, Debug, Default)]
+pub(crate) struct Spot {
+    pub x: f32,
+    pub y: f32,
+    pub near: f32,
+}
+
+/// Which tiles are drawn for near. The change runs over the picture tile by tile.
+#[derive(Clone, Debug, Default)]
+pub struct Detail {
+    pub near: Vec<bool>,
+    to: bool,
+    time: f32,
+    due: Vec<(usize, f32)>,
+    all: usize,
+}
+
+impl Detail {
+    pub fn new(tiles: usize) -> Self {
+        Self { near: vec![false; tiles], ..Self::default() }
+    }
+
+    /// Call it before each picture. A change starts in the middle on the way down and ends there on the way up;
+    /// tiles outside the picture change at once, and all of them if nothing may move.
+    pub fn follow(&mut self, camera: &Camera, planet: &Planet, moving: bool) {
+        if camera.near == self.to {
+            return;
+        }
+        self.to = camera.near;
+        self.time = 0.;
+        self.due.clear();
+        for (i, tile) in planet.tiles.iter().enumerate().filter(|(i, _)| self.near[*i] != camera.near) {
+            let p = tile.up * planet.radius;
+            let spot = camera.place(p);
+            let (x, y) = (2. * spot.x - camera.width as f32, 2. * spot.y - camera.height as f32);
+            let seen = tile.up.dot((camera.eye - p).unit()) > -0.1
+                && x.abs() < camera.width as f32 + 40.
+                && y.abs() < camera.height as f32 + 40.;
+            if seen && moving {
+                self.due.push((i, (x * x + y * y).sqrt()));
+            }
+        }
+        let most = self.due.iter().fold(1_f32, |m, d| m.max(d.1));
+        for (i, due) in &mut self.due {
+            let way = if self.to { *due } else { most - *due };
+            *due = WAVE * (0.12 * hash(*i as u32, 5) + 0.88 * way / most);
+        }
+        self.all = self.due.len();
+        self.settle();
+    }
+
+    /// Moves the change on; true if the picture has to be drawn again.
+    pub fn step(&mut self, seconds: f32) -> bool {
+        let before = self.due.len();
+        self.time += seconds;
+        self.due.retain(|d| d.1 > self.time);
+        self.settle();
+        before != self.due.len()
+    }
+
+    fn settle(&mut self) {
+        self.near.fill(self.to);
+        for (i, _) in &self.due {
+            self.near[*i] = !self.to;
+        }
+    }
+
+    /// 0 for the drawing from far away, 1 for the near one.
+    pub(crate) fn share(&self) -> f32 {
+        let gone = if self.all == 0 { 1. } else { 1. - self.due.len() as f32 / self.all as f32 };
+        if self.to { gone } else { 1. - gone }
+    }
+
+    pub(crate) fn changing(&self) -> bool {
+        !self.due.is_empty()
+    }
+}

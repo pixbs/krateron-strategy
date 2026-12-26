@@ -1,0 +1,154 @@
+//! What a position is worth to one side, in points. Ten points are one ore.
+
+use std::collections::VecDeque;
+
+use rules::{
+    Cover, DRILL_EATS, DRILL_GIVES, Rank, Realm, STEPS, Side, State, Store, TileId, income, neighbours,
+    realms,
+};
+
+const ORE: i64 = 10;
+/// Ore up to here is worth its full points, more only a fifth: a rich realm spends.
+const RESERVE: i64 = 10;
+/// One ore more a turn: a purchase may take eight turns to pay back.
+const ORE_A_TURN: i64 = 8 * ORE;
+const ENERGY: i64 = 1;
+const ENERGY_A_TURN: i64 = ORE_A_TURN / 4;
+/// One energy less a turn: the store runs dry later.
+const DRAIN: i64 = ORE_A_TURN;
+const TILE: i64 = ENERGY_A_TURN;
+/// What the next upkeep would lack: more than any unit is worth in a turn.
+const LACK: i64 = 10 * ORE;
+/// An own base that a rival can enter.
+const OPEN_BASE: i64 = 15 * ORE;
+const RIVAL_BASE: i64 = 30 * ORE;
+/// Each step too far from any land to claim.
+const IDLE_STEP: i64 = ORE;
+/// At this hostility a rival's loss weighs as much as an own gain.
+const EVEN: i64 = 50;
+
+fn unit(rank: Rank) -> i64 {
+    match rank {
+        Rank::One => 2 * (TILE + ENERGY_A_TURN),
+        Rank::Two => 16 * ORE,
+        Rank::Three => 28 * ORE,
+    }
+}
+
+fn ore(ore: i32) -> i64 {
+    let ore = i64::from(ore);
+    ORE * ore.min(RESERVE) + ORE / 5 * (ore - RESERVE).max(0)
+}
+
+pub(crate) fn value(state: &State, side: Side, hostility: u32) -> i64 {
+    own(state, side) * EVEN - rivals(state, side) * i64::from(hostility)
+}
+
+fn own(state: &State, side: Side) -> i64 {
+    let threats = threats(state, side);
+    let border = border(state, side);
+    let mut points = 0;
+    for realm in realms(state).iter().filter(|realm| realm.side == side) {
+        points += TILE * realm.tiles.len() as i64;
+        let Some(base) = realm.base else { continue };
+        let store = state.stores.get(&base).copied().unwrap_or_default();
+        points += next_turn(state, realm, store);
+        let guard = state.tiles[base].unit;
+        if threats[base].is_some_and(|rank| guard.is_none_or(|u| rank.takes(u.rank))) {
+            points -= OPEN_BASE + ORE * i64::from(store.ore.max(0) / 4);
+        }
+    }
+    for (at, tile) in state.tiles.iter().enumerate() {
+        let Some(own) = tile.unit.filter(|u| u.side == side) else { continue };
+        points += unit(own.rank) - IDLE_STEP * i64::from(border[at].unwrap_or(0).saturating_sub(STEPS));
+        if threats[at].is_some_and(|rank| rank.takes(own.rank)) {
+            points -= unit(own.rank) / 2;
+        }
+    }
+    points
+}
+
+/// The store now and what the end of the turn does to it, without asking who would go dark.
+fn next_turn(state: &State, realm: &Realm, store: Store) -> i64 {
+    let mut change = Store::default();
+    let mut drills = 0;
+    for &at in &realm.tiles {
+        let tile = state.tiles[at];
+        change += income(tile.cover);
+        drills += i32::from(tile.cover == Cover::Drill);
+        if let Some(own) = tile.unit.filter(|u| u.side == realm.side) {
+            change -= own.rank.upkeep();
+        }
+    }
+    let (ore_left, energy_left) = (store.ore + change.ore, store.energy + change.energy);
+    let lack = (-ore_left).max(0) + (-energy_left).max(0);
+    let running = (energy_left.max(0) / DRILL_EATS).min(drills);
+    change += Store { ore: DRILL_GIVES * running, energy: -DRILL_EATS * running };
+    let energy = i64::from(change.energy);
+    ore(store.ore)
+        + ENERGY * i64::from(store.energy)
+        + ORE_A_TURN * i64::from(change.ore)
+        + ENERGY_A_TURN * energy.max(0)
+        + DRAIN * energy.min(0)
+        - LACK * i64::from(lack)
+}
+
+/// Land, units, ore and bases of all others.
+fn rivals(state: &State, side: Side) -> i64 {
+    let other = |at: TileId| state.tiles[at].side.is_some_and(|s| s != side);
+    let mut points = 0;
+    for (at, tile) in state.tiles.iter().enumerate() {
+        if other(at) {
+            points += TILE + if tile.cover == Cover::Base { RIVAL_BASE } else { 0 };
+        }
+        points += tile.unit.filter(|u| u.side != side).map_or(0, |u| unit(u.rank));
+    }
+    let stores = state.stores.iter().filter(|(at, _)| other(**at));
+    points + stores.map(|(_, store)| ore(store.ore)).sum::<i64>()
+}
+
+/// Steps through own land to the nearest own tile beside land to claim.
+fn border(state: &State, side: Side) -> Vec<Option<u32>> {
+    let own = |at: TileId| state.tiles[at].side == Some(side);
+    let mut steps = vec![None; state.tiles.len()];
+    let mut queue = VecDeque::new();
+    for at in (0..steps.len()).filter(|&at| own(at)) {
+        if neighbours(state.n, at).iter().any(|&near| !own(near) && state.tiles[near].land) {
+            steps[at] = Some(0);
+            queue.push_back((at, 0));
+        }
+    }
+    while let Some((at, walked)) = queue.pop_front() {
+        for &near in neighbours(state.n, at) {
+            if own(near) && steps[near].is_none() {
+                steps[near] = Some(walked + 1);
+                queue.push_back((near, walked + 1));
+            }
+        }
+    }
+    steps
+}
+
+/// For each tile the strongest rival of rank 2 or 3 that could end its next move there.
+fn threats(state: &State, side: Side) -> Vec<Option<Rank>> {
+    let mut strongest = vec![None; state.tiles.len()];
+    for (start, tile) in state.tiles.iter().enumerate() {
+        let Some(rival) = tile.unit.filter(|u| u.side != side && u.rank > Rank::One) else { continue };
+        let mut seen = vec![false; state.tiles.len()];
+        seen[start] = true;
+        let mut queue = VecDeque::from([(start, 0)]);
+        while let Some((at, walked)) = queue.pop_front() {
+            for &near in neighbours(state.n, at) {
+                if state.tiles[near].side == Some(rival.side) {
+                    if !seen[near] && walked < STEPS {
+                        seen[near] = true;
+                        queue.push_back((near, walked + 1));
+                    }
+                } else if near != start {
+                    strongest[near] = strongest[near].max(Some(rival.rank));
+                }
+            }
+        }
+    }
+    strongest
+}

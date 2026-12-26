@@ -1,0 +1,19 @@
+{
+"id":"n2-2p-3812",
+"kind":"end",
+"n":2,
+"settings":{"forest":10,"majority":[47,3],"sides":"RY"},
+"start":{"gold":[0,0,0,0],"killed":[0,0,0,0],"lost":[0,0,0,0],"purse":{"16":[13,2],"35":[22,9]},"rng":-617692791,"side":"R","streak":[0,0,0,0],"tiles":".E*2 .T .E .F .E .O .T YOpY6 ~ .E REwR7 .O .E*2 .O YC2 .E .O .E .O REwR5 .E .O ~ RFkR5 RE RFpR7 RE .E .O*5 RC2 RE RO RTwR5 RE ROwR6 YOpY7","turn":7,"winner":null},
+"legal":[146,"86d3c955"],
+"stars":[[11,21,25,27,38,40],[35]],
+"steps":[
+{"c":"u 40","legal":[122,"d3becc49"],"purse":{"35":[18,9]},"tiles":{"40":"ROkR6!"}},
+{"c":"m 27 26","legal":[102,"98bfd0f6"],"tiles":{"26":"REpR7!","27":"RF"}},
+{"c":"m 11 41","killed":[1,0,0,0],"legal":[90,"2d9c7f3e"],"lost":[0,1,0,0],"tiles":{"11":"RE","41":"REwR7!"}},
+{"c":"m 38 16","legal":[68,"c2ae18f9"],"purse":{"16":null,"35":[21,9]},"tiles":{"16":"REwR5!","38":"RT","8":".OpY6"}},
+{"c":"t 39","legal":[66,"6fafcdbf"],"purse":{"35":[18,9]},"tiles":{"39":"RT"}},
+{"c":"m 25 28","legal":[42,"59adf494"],"tiles":{"25":"RF","28":"REkR5!"}},
+{"c":"e","gold":[5,0,0,0],"legal":[0,"811c9dc5"],"purse":{"35":[21,4]},"rng":454154958,"stars":[[],[]],"tiles":{"1":".O","29":".O","36":"RO"},"turn":8,"winner":"R"}
+],
+"shows":{"R-BLD-01 further town, higher price":1,"R-CAP-01 attacker gets 25 % of the gold":1,"R-CAP-01 base captured":1,"R-CAP-01 last realm part gone, rest of the purse lost":1,"R-CAP-01 share rounded down":1,"R-CAP-02 realm of forest only dissolves":1,"R-CAP-02 units stay on the dissolved land":1,"R-ECO-01 empty land income":1,"R-ECO-02 base income":1,"R-ECO-03 field income":1,"R-ECO-04 all towns fed":1,"R-ECO-06 owned forest yields nothing":1,"R-FOR-02 forest cleared outside the realm":1,"R-FOR-03 empty tile with a unit is no target":2,"R-FOR-03 forest rolls":14,"R-FOR-03 grows on owned land":1,"R-FOR-03 grows on unowned land":2,"R-FOR-03 grows, one free neighbour, still a second draw":3,"R-STAT-01 all-time gold grows":1,"R-STAT-01 taken unit: one kill, one loss":1,"R-TURN-02 round completed, turn counter grows":1,"R-UNIT-02 knight upkeep paid":1,"R-UNIT-02 pawn upkeep paid":1,"R-UNIT-02 warrior upkeep paid":1,"R-UNIT-04 move inside the realm":2,"R-UNIT-04 move that claims":2,"R-UNIT-04 way leads past an own unit":2,"R-UNIT-06 warrior enters a base":1,"R-UNIT-06 warrior takes a pawn":1,"R-UNIT-09 warrior to knight, higher price":1,"R-UNIT-10 claims a rival's tile":2,"R-VIC-01 only one side has a base: victory":1,"R-VIC-01 side loses its last base":1}
+}

@@ -1,0 +1,200 @@
+//! Questions about a state. None of them changes it.
+
+use crate::act::{Command, Event, Refusal, apply};
+use crate::board::neighbours;
+use crate::state::{Cover, Purchase, Rank, Realm, STEPS, Side, State, TileId, Unit, realm, realms};
+
+/// Every command the side to move may give, in the order the golden logs use.
+pub fn legal(state: &State) -> Vec<Command> {
+    if state.winner.is_some() {
+        return Vec::new();
+    }
+    let own: Vec<Realm> = realms(state).into_iter().filter(|r| r.side == state.side).collect();
+    let mut list = Vec::new();
+    for at in 0..state.tiles.len() {
+        if state.tiles[at].unit.is_some_and(|u| u.side == state.side) {
+            list.extend(reach(state, at).into_iter().map(|to| Command::Move { from: at, to }));
+        }
+        if let Some(realm) = own.iter().find(|r| r.tiles.binary_search(&at).is_ok()) {
+            let wishes = [Command::Rank, Command::Unit, Command::Panels, Command::Drill];
+            let wishes = wishes.into_iter().map(|wish| wish(at));
+            list.extend(wishes.filter(|&wish| order(state, realm, wish, at).is_ok()));
+        }
+    }
+    list.push(Command::End);
+    list
+}
+
+/// Tiles the unit on this tile may move to, lowest id first. For a rival's unit: on its next turn.
+pub fn reach(state: &State, from: TileId) -> Vec<TileId> {
+    let Some(unit) = state.tiles.get(from).and_then(|t| t.unit) else { return Vec::new() };
+    if unit.acted && unit.side == state.side {
+        return Vec::new();
+    }
+    let mut tiles = range(state, from, unit.side);
+    tiles.retain(|&to| state.tiles[to].land && enter(state, unit, to).is_ok());
+    tiles.sort_unstable();
+    tiles
+}
+
+/// R-UNIT-04, whatever stands there. Water at the shore is in it.
+pub(crate) fn range(state: &State, from: TileId, side: Side) -> Vec<TileId> {
+    let mut seen = vec![false; state.tiles.len()];
+    seen[from] = true;
+    let mut found = vec![(from, 0)];
+    let mut next = 0;
+    while let Some(&(at, walked)) = found.get(next) {
+        next += 1;
+        if at != from && state.tiles[at].side != Some(side) {
+            continue;
+        }
+        for &near in neighbours(state.n, at) {
+            let own = state.tiles[near].side == Some(side);
+            if !seen[near] && (!own || walked < STEPS) {
+                seen[near] = true;
+                found.push((near, walked + 1));
+            }
+        }
+    }
+    found.into_iter().skip(1).map(|(at, _)| at).collect()
+}
+
+/// Whether what stands on the tile lets the unit in.
+pub(crate) fn enter(state: &State, unit: Unit, to: TileId) -> Result<(), Refusal> {
+    if state.tiles[to].unit.is_some_and(|other| other.side == unit.side) {
+        return Err(Refusal::Occupied);
+    }
+    match needs(state, to, unit.side) {
+        Some(rank) if unit.rank < rank => Err(Refusal::Forbidden),
+        _ => Ok(()),
+    }
+}
+
+/// The rank a unit of this side needs to enter this tile, None if it is open to all.
+/// R-UNIT-05 to R-UNIT-07.
+pub fn needs(state: &State, at: TileId, side: Side) -> Option<Rank> {
+    let tile = state.tiles[at];
+    let rival = tile.unit.filter(|u| u.side != side).map(|u| match u.rank {
+        Rank::One => Rank::Two,
+        Rank::Two | Rank::Three => Rank::Three,
+    });
+    let built = matches!(tile.cover, Cover::Drill | Cover::Base) && tile.side != Some(side);
+    rival.max(built.then_some(Rank::Two))
+}
+
+/// Ore for a purchase in the realm of this tile, None where nobody owns it.
+pub fn price(state: &State, what: Purchase, at: TileId) -> Option<i32> {
+    realm(state, at).map(|realm| price_in(state, &realm, what))
+}
+
+/// R-BLD-01, R-BLD-02, R-UNIT-01, R-UNIT-08, R-UNIT-09.
+fn price_in(state: &State, realm: &Realm, what: Purchase) -> i32 {
+    let tiles = || realm.tiles.iter().map(|&t| state.tiles[t]);
+    let covers = |cover| tiles().filter(|t| t.cover == cover).count() as i32;
+    let units = |rank| tiles().filter_map(|t| t.unit).filter(|u| u.rank >= rank).count() as i32;
+    match what {
+        Purchase::Unit => 1 + units(Rank::One),
+        Purchase::Rank2 => 1 + units(Rank::Two),
+        Purchase::Rank3 => 2 + 2 * units(Rank::Three),
+        Purchase::Panels => 1 + covers(Cover::Panels),
+        Purchase::Drill => 2 + covers(Cover::Drill),
+    }
+}
+
+pub(crate) struct Order {
+    pub what: Purchase,
+    pub base: TileId,
+    pub price: i32,
+}
+
+/// Whether the realm, which holds the tile, can buy this there.
+pub(crate) fn order(state: &State, realm: &Realm, command: Command, at: TileId) -> Result<Order, Refusal> {
+    let base = realm.base.ok_or(Refusal::NoBase)?;
+    let tile = state.tiles[at];
+    let what = match command {
+        Command::Panels(_) | Command::Drill(_) if tile.cover != Cover::Empty => {
+            return Err(Refusal::NotEmpty);
+        }
+        Command::Panels(_) => Purchase::Panels,
+        Command::Drill(_) => Purchase::Drill,
+        Command::Unit(_) if tile.unit.is_some() => return Err(Refusal::Occupied),
+        Command::Unit(_) => Purchase::Unit,
+        Command::Rank(_) | Command::Move { .. } | Command::End => {
+            let unit = tile.unit.filter(|u| u.side == state.side).ok_or(Refusal::NoUnit)?;
+            match unit.rank {
+                _ if unit.acted => return Err(Refusal::AlreadyActed),
+                Rank::One => Purchase::Rank2,
+                Rank::Two => Purchase::Rank3,
+                Rank::Three => return Err(Refusal::MaxRank),
+            }
+        }
+    };
+    if !state.allow.contains(&what) {
+        return Err(Refusal::NotAllowed);
+    }
+    let price = price_in(state, realm, what);
+    let ore = state.stores.get(&base).map_or(0, |store| store.ore);
+    if ore < price {
+        return Err(Refusal::CannotAfford { price, ore });
+    }
+    Ok(Order { what, base, price })
+}
+
+/// What is worth a tap now: `docs/play.md`, Four signals.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct Useful {
+    /// Units that can claim, fight or rank up.
+    pub units: Vec<TileId>,
+    /// Bases that can pay for something that makes no unit go dark.
+    pub bases: Vec<TileId>,
+}
+
+pub fn useful(state: &State) -> Useful {
+    let mut useful = Useful::default();
+    if state.winner.is_some() {
+        return useful;
+    }
+    let side = state.side;
+    let gains = |to: &TileId| {
+        let tile = state.tiles[*to];
+        tile.side != Some(side) || tile.unit.is_some()
+    };
+    for at in 0..state.tiles.len() {
+        if state.tiles[at].unit.is_some_and(|u| u.side == side)
+            && (reach(state, at).iter().any(gains) || apply(state, Command::Rank(at)).is_ok())
+        {
+            useful.units.push(at);
+        }
+    }
+    let dark =
+        |state: &State| forecast(state).events.iter().filter(|e| matches!(e, Event::Dark { .. })).count();
+    let dark_now = dark(state);
+    for realm in realms(state).iter().filter(|r| r.side == side) {
+        // Where in the realm a thing is bought changes nothing about its energy: one try is enough.
+        let good = |wish: fn(TileId) -> Command| {
+            let mut tiles = realm.tiles.iter().map(|&at| (at, wish(at)));
+            let first = tiles.find(|&(at, wish)| order(state, realm, wish, at).is_ok());
+            first
+                .and_then(|(_, wish)| apply(state, wish).ok())
+                .is_some_and(|(next, _)| dark(&next) <= dark_now)
+        };
+        if [Command::Unit, Command::Panels, Command::Drill].into_iter().any(good) {
+            useful.bases.extend(realm.base);
+        }
+    }
+    useful
+}
+
+/// The turn ended on a copy: the next stores, who goes dark, which drills stand still.
+/// Where spires spread is in it too, and is not for the player's eyes.
+pub struct Forecast {
+    pub state: State,
+    pub events: Vec<Event>,
+    /// The side to move wins with this turn.
+    pub wins: bool,
+}
+
+pub fn forecast(state: &State) -> Forecast {
+    let (next, events) = apply(state, Command::End).unwrap_or_else(|_| (state.clone(), Vec::new()));
+    Forecast { wins: next.winner == Some(state.side), state: next, events }
+}

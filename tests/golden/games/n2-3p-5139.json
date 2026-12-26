@@ -1,0 +1,32 @@
+{
+"id":"n2-3p-5139",
+"kind":"loose",
+"n":2,
+"settings":{"forest":10,"majority":[56,1],"sides":"RYG"},
+"start":{"gold":[0,0,0,0],"killed":[0,0,0,0],"lost":[0,0,0,0],"purse":{"20":[8,12],"27":[2,2],"4":[24,7],"6":[24,18]},"rng":2144064985,"side":"Y","streak":[0,0,0,0],"tiles":"~ RF RE GF RC1pR2 GOkG2 YC3wY2 ~ RO ~ YE ~ .OpR1 ~ YEpY4 GEwG2 GFwG2 RT GF GOpG3 RC0pR3 .EwY1 GF ~ YF YT YE YC4 ~*2 RF YE RT RE REwR4 YFpY4 ~ YT YE ~ YE RE","turn":4,"winner":null},
+"legal":[32,"b8670b2c"],
+"stars":[[6,14,21,35],[]],
+"steps":[
+{"c":"m 21 20","killed":[0,1,0,0],"legal":[26,"7ab9857f"],"lost":[1,0,0,0],"purse":{"20":[0,0],"33":[8,12]},"rng":-319336498,"tiles":{"20":"YC4wY1!","21":".E","33":"RC4"}},
+{"c":"m 6 8","legal":[26,"cd6987e1"],"tiles":{"6":"YC3","8":"YEwY2!"}},
+{"c":"e","gold":[0,7,0,0],"legal":[32,"4c680a09"],"lost":[1,1,0,0],"purse":{"20":[1,1],"27":[7,5],"6":[25,18]},"rng":-1583007838,"side":"R","stars":[[4,12,34],[4,33]],"tiles":{"20":"YC4","21":".O"},"turn":5},
+{"c":"m 34 20","legal":[24,"9498cb8a"],"purse":{"20":null},"tiles":{"20":"REwR4!","34":"RE"}},
+{"c":"m 4 2","legal":[18,"e61593f0"],"tiles":{"2":"REpR2!","4":"RC1"}},
+{"c":"p 30","legal":[26,"99b418ac"],"purse":{"33":[6,12]},"tiles":{"30":"RFpR5"}},
+{"c":"m 30 21","legal":[22,"79f3a142"],"purse":{"33":null,"4":[30,19]},"tiles":{"21":"REpR5!","30":"RF","33":"RE"}},
+{"c":"m 12 3","legal":[23,"5669301b"],"purse":{"15":[0,0]},"tiles":{"12":".O","15":"GC5wG2","3":"REpR1!"}},
+{"c":"f 3","legal":[21,"734f0d49"],"purse":{"4":[27,19]},"tiles":{"3":"RFpR1!"}},
+{"c":"e","gold":[5,7,0,0],"legal":[56,"d9d741b2"],"purse":{"4":[32,21]},"side":"Y","stars":[[8,14,35],[6,27]],"tiles":{"8":"YEwY2"}},
+{"c":"p 26","legal":[65,"8c58bf46"],"purse":{"27":[4,5]},"tiles":{"26":"YEpY5"}},
+{"c":"m 26 22","legal":[56,"102c2857"],"tiles":{"22":"YEpY5!","26":"YE"}},
+{"c":"m 8 1","legal":[54,"56abfc76"],"tiles":{"1":"YEwY2!","8":"YE"}},
+{"c":"m 35 12","legal":[45,"55e9b7fc"],"tiles":{"12":"YEpY4!","35":"YF"}},
+{"c":"m 14 33","legal":[36,"4015cb8b"],"tiles":{"14":"YE","33":"YEpY4!"}},
+{"c":"p 26","legal":[19,"923b19d7"],"purse":{"27":[0,5]},"tiles":{"26":"YEpY5"}},
+{"c":"m 26 41","legal":[7,"d00e2322"],"purse":{"30":[3,2],"4":[29,19]},"tiles":{"26":"YE","30":"RC5","41":"YEpY5!"}},
+{"c":"p 8","legal":[9,"a91bcb28"],"purse":{"6":[23,18]},"tiles":{"8":"YEpY5"}},
+{"c":"m 8 18","legal":[9,"f26532d2"],"purse":{"16":[0,0]},"tiles":{"16":"GC5wG2","18":"YEpY5!","19":".OpG3","8":"YE"}},
+{"c":"e","gold":[5,13,0,0],"legal":[0,"811c9dc5"],"purse":{"27":[5,10],"6":[24,19]},"stars":[[],[]],"streak":[0,1,0,0],"winner":"Y"}
+],
+"shows":{"R-BLD-01/02 built under an own unit":1,"R-BLD-02 further field, higher price":1,"R-BLD-03 rival field destroyed":4,"R-CAP-01 attacker's realm has no base, no gold":1,"R-CAP-01 base captured":2,"R-CAP-01 base moves, rest of the purse stays":1,"R-CAP-01 last realm part gone, rest of the purse lost":1,"R-CAP-01 share rounds down to 0":1,"R-CAP-02 best places tied, one draw":1,"R-CAP-02 claim without a base founds one, empty purse":1,"R-CAP-02 new base on a field":2,"R-CAP-02 new base on empty land":3,"R-CAP-02 one best place, no draw":4,"R-CAP-02 realm of forest only dissolves":1,"R-CAP-02 realm without a base is hit and founds one":2,"R-CAP-02 units stay on the dissolved land":1,"R-CAP-03 purse shared by two parts":1,"R-CAP-03 realm cut in two":2,"R-CAP-03 share rounded":1,"R-CAP-04 closest base stays":1,"R-CAP-04 two realms merge":1,"R-CAP-05 purses pooled":1,"R-ECO-01 empty land income":5,"R-ECO-02 base income":6,"R-ECO-03 field income":3,"R-ECO-04 all towns fed":3,"R-FOR-02 forest cleared outside the realm":3,"R-FOR-03 empty tile with a unit is no target":1,"R-FOR-03 forest rolls":3,"R-FOR-03 grows on unowned land":1,"R-FOR-03 grows, one free neighbour, still a second draw":1,"R-STAT-01 all-time gold grows":6,"R-STAT-01 starved unit: a loss, no kill":1,"R-STAT-01 taken unit: one kill, one loss":1,"R-TURN-01 side without a base is skipped":1,"R-TURN-01 turn passes to the next side":2,"R-TURN-02 round completed, turn counter grows":1,"R-TURN-02 two or more realms, each paid on its own":2,"R-UI-01 turn starts with units that can act":2,"R-UI-02 turn starts with a base that can buy":2,"R-UNIT-01 further pawn, higher price":4,"R-UNIT-01 recruit on a town or field":1,"R-UNIT-02 pawn upkeep paid":4,"R-UNIT-02 warrior upkeep paid":3,"R-UNIT-03 warrior starves":1,"R-UNIT-04 claim at 5 steps":2,"R-UNIT-04 move inside the realm":1,"R-UNIT-04 move that claims":11,"R-UNIT-04 start outside the own realm":2,"R-UNIT-04 way leads past an own unit":3,"R-UNIT-05 pawn enters empty land outside":2,"R-UNIT-05 pawn enters field outside":3,"R-UNIT-05 pawn enters forest outside":2,"R-UNIT-06 unit on a base taken, base captured too":1,"R-UNIT-06 warrior enters a base":2,"R-UNIT-06 warrior takes a pawn":1,"R-UNIT-10 claims a rival's tile":9,"R-UNIT-10 claims unowned land":2,"R-VIC a win inside a round leaves the turn counter":1,"R-VIC-02 majority held, streak grows":1,"R-VIC-02 majority long enough: victory":1}
+}

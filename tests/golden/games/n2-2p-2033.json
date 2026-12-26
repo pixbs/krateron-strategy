@@ -1,0 +1,21 @@
+{
+"id":"n2-2p-2033",
+"kind":"hunger",
+"n":2,
+"settings":{"forest":10,"majority":[46,1],"sides":"RY"},
+"start":{"gold":[0,0,0,0],"killed":[0,0,0,0],"lost":[0,0,0,0],"purse":{"10":[2,2],"20":[4,2],"36":[1,0],"9":[4,2]},"rng":2041371339,"side":"R","streak":[0,0,0,0],"tiles":".O YEpY11 ~ YTwY10 .E RT YT ~ YEwY11 YC5pY12 RC0 YEwY12 YF RE .F RFkR12 YTpY12 .F .E YE YC4pY12 RT REpR11 RTkR10 RTwR10 .E ~ RT RTpR10 YF ~ YEwY12 ~ YTkY11 YEpY11 RT RC0pR11 YOpY10 REpR12 YE REkR11 .E","turn":12,"winner":null},
+"legal":[82,"f59606a2"],
+"stars":[[15,22,23,24,28,36,38,40],[10]],
+"steps":[
+{"c":"m 23 31","killed":[1,0,0,0],"legal":[79,"f4ef55ed"],"lost":[0,1,0,0],"tiles":{"23":"RT","31":"REkR10!"}},
+{"c":"m 15 25","legal":[89,"9260c5c3"],"purse":{"10":[3,2],"36":null},"tiles":{"15":"RF","25":"REkR12!","36":"REpR11"}},
+{"c":"m 40 11","killed":[2,0,0,0],"legal":[81,"fb3b6639"],"lost":[0,2,0,0],"tiles":{"11":"REkR11!","40":"RE"}},
+{"c":"m 36 4","legal":[71,"24b2a520"],"tiles":{"36":"RE","4":"REpR11!"}},
+{"c":"m 38 13","legal":[56,"07ea61b0"],"tiles":{"13":"REpR12!","38":"RE"}},
+{"c":"m 22 39","legal":[43,"f64a8b87"],"purse":{"29":[0,0]},"tiles":{"22":"RE","29":"YC12","37":".OpY10","39":"REpR11!"}},
+{"c":"m 28 10","legal":[32,"9397d858"],"tiles":{"10":"RC0pR10!","28":"RT"}},
+{"c":"m 24 12","legal":[12,"cf54d468"],"tiles":{"12":"REwR10!","24":"RT"}},
+{"c":"e","gold":[3,0,0,0],"hungry":[21,23,24,27,28,35],"legal":[0,"811c9dc5"],"purse":{"10":[3,1]},"stars":[[],[]],"streak":[1,0,0,0],"winner":"R"}
+],
+"shows":{"R-BLD-03 rival field destroyed":1,"R-CAP-02 new base on a field":1,"R-CAP-02 one best place, no draw":1,"R-CAP-02 realm of forest only dissolves":1,"R-CAP-02 units stay on the dissolved land":1,"R-CAP-03 a part of forest only takes no share":1,"R-CAP-03 purse shared by two parts":1,"R-CAP-03 realm cut in three":1,"R-CAP-03 share rounded":1,"R-CAP-04 closest base stays":1,"R-CAP-04 two realms merge":1,"R-CAP-05 purses pooled":1,"R-ECO-01 empty land income":1,"R-ECO-02 base income":1,"R-ECO-03 field income":1,"R-ECO-04 some towns fed, lowest tiles first":1,"R-ECO-05 units eat first, a town goes hungry":1,"R-STAT-01 all-time gold grows":1,"R-STAT-01 taken unit: one kill, one loss":2,"R-UNIT-02 knight upkeep paid":1,"R-UNIT-02 pawn upkeep paid":1,"R-UNIT-02 warrior upkeep paid":1,"R-UNIT-04 move inside the realm":2,"R-UNIT-04 move that claims":6,"R-UNIT-04 way leads past an own unit":3,"R-UNIT-05 pawn ends on its own town or base":1,"R-UNIT-05 pawn enters empty land outside":2,"R-UNIT-07 knight takes a warrior":2,"R-UNIT-10 claims a rival's tile":4,"R-UNIT-10 claims unowned land":2,"R-VIC a win inside a round leaves the turn counter":1,"R-VIC-02 majority held, streak grows":1,"R-VIC-02 majority long enough: victory":1}
+}

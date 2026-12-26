@@ -1,0 +1,11 @@
+# One line ending everywhere, so the scripts run on every machine.
+* text=auto eol=lf
+
+# Data, not code: collapsed in pull requests and left out of the statistics.
+tests/golden/** linguist-generated
+art/planet-js/** linguist-vendored
+
+*.mesh binary
+*.view binary
+*.blend binary
+*.png binary

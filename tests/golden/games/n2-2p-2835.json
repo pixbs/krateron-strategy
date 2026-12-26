@@ -1,0 +1,25 @@
+{
+"id":"n2-2p-2835",
+"kind":"loose",
+"n":2,
+"settings":{"forest":50,"majority":[47,1],"sides":"RY"},
+"start":{"gold":[0,0,0,0],"killed":[0,0,0,0],"lost":[0,0,0,0],"purse":{"23":[15,0],"37":[24,3]},"rng":-2134592635,"side":"R","streak":[0,0,0,0],"tiles":"RTpR5 RE REpR3 RTkR3 RTpR4 YEkY4 YE*4 YEpY5 RE RF RO YT RF ROwR3 RO .E YEpY5 .EpR1 YFkY4 RT YC0wY4 RTwR5 .EpR1 RE .EwY1 RE RO RT REpR4 .E*2 YE .T YE RC0pR4 .EwY1 RF RE REpR3","turn":5,"winner":null},
+"legal":[171,"fd35acbe"],
+"stars":[[0,2,3,4,16,20,24,25,31,37,41],[37]],
+"steps":[
+{"c":"m 3 23","killed":[1,0,0,0],"legal":[161,"7537bbb6"],"lost":[0,1,0,0],"purse":{"1":[0,0],"19":[15,0],"23":null},"tiles":{"1":"RC5","19":"YC5pY5","23":"REkR3!","3":"RT"}},
+{"c":"m 16 8","legal":[174,"a46c4e45"],"purse":{"1":[24,3],"37":null,"6":[0,0]},"rng":-303026822,"tiles":{"16":"RO","37":"REpR4","6":"YC5","8":"REwR3!"}},
+{"c":"m 24 19","killed":[2,0,0,0],"legal":[162,"7c4a5436"],"lost":[0,2,0,0],"purse":{"1":[27,3],"19":null,"34":[3,0],"36":[9,0]},"rng":1528538991,"tiles":{"19":"REwR5!","24":"RT","34":"YC5","36":"YC5"}},
+{"c":"m 2 9","legal":[149,"23f4eb04"],"purse":{"10":[0,0]},"tiles":{"10":"YC5pY5","2":"RE","9":"REpR3!"}},
+{"c":"u 37","legal":[135,"9e25a304"],"purse":{"1":[23,3]},"tiles":{"37":"REwR4!"}},
+{"c":"u 31","legal":[121,"80b3ab98"],"purse":{"1":[18,3]},"tiles":{"31":"REwR4!"}},
+{"c":"m 25 13","legal":[106,"bf7b5e58"],"tiles":{"13":"REpR1!","25":".E"}},
+{"c":"m 20 32","legal":[101,"5f5ab995"],"tiles":{"20":".E","32":"REpR1!"}},
+{"c":"p 40","legal":[84,"0ea53618"],"purse":{"1":[6,3]},"tiles":{"40":"REpR5"}},
+{"c":"m 4 25","legal":[71,"64b30ed6"],"tiles":{"25":"REpR4!","4":"RT"}},
+{"c":"m 0 20","legal":[52,"24067496"],"tiles":{"0":"RT","20":"REpR5!"}},
+{"c":"m 41 26","legal":[34,"60f6ceeb"],"tiles":{"26":"REpR3!","41":"RE"}},
+{"c":"e","gold":[7,0,0,0],"hungry":[22,24,30],"legal":[0,"811c9dc5"],"purse":{"1":[12,0]},"stars":[[],[]],"streak":[1,0,0,0],"winner":"R"}
+],
+"shows":{"R-CAP-01 attacker gets 25 % of the gold":1,"R-CAP-01 attacker's realm has no base, no gold":1,"R-CAP-01 base captured":2,"R-CAP-01 base moves, rest of the purse stays":1,"R-CAP-01 capture splits the realm, largest part inherits":1,"R-CAP-01 share rounded down":1,"R-CAP-02 best places tied, one draw":2,"R-CAP-02 claim without a base founds one, empty purse":1,"R-CAP-02 new base on empty land":6,"R-CAP-02 one best place, no draw":4,"R-CAP-02 realm without a base is hit and founds one":1,"R-CAP-03 parts of equal size, lowest tile first":1,"R-CAP-03 purse shared by two parts":2,"R-CAP-03 realm cut in two":2,"R-CAP-03 share rounded":1,"R-CAP-04 closest base stays":1,"R-CAP-04 two realms merge":1,"R-CAP-05 purses pooled":1,"R-ECO-01 empty land income":1,"R-ECO-02 base income":1,"R-ECO-03 field income":1,"R-ECO-04 some towns fed, lowest tiles first":1,"R-ECO-05 units eat first, a town goes hungry":1,"R-ECO-06 owned forest yields nothing":1,"R-FOR-02 forest cleared inside the realm":1,"R-STAT-01 all-time gold grows":1,"R-STAT-01 taken unit: one kill, one loss":2,"R-UNIT-01 further pawn, higher price":1,"R-UNIT-02 knight upkeep paid":1,"R-UNIT-02 pawn upkeep paid":1,"R-UNIT-02 warrior upkeep paid":1,"R-UNIT-04 move inside the realm":2,"R-UNIT-04 move that claims":7,"R-UNIT-04 start outside the own realm":2,"R-UNIT-04 way leads past an own unit":5,"R-UNIT-05 pawn enters empty land outside":4,"R-UNIT-06 unit on a base taken, base captured too":2,"R-UNIT-06 warrior enters a base":1,"R-UNIT-06 warrior takes a pawn":1,"R-UNIT-07 knight enters a base":1,"R-UNIT-07 knight takes a warrior":1,"R-UNIT-08 pawn to warrior, higher price":2,"R-UNIT-10 claims a rival's tile":4,"R-UNIT-10 claims unowned land":3,"R-VIC a win inside a round leaves the turn counter":1,"R-VIC-02 majority held, streak grows":1,"R-VIC-02 majority long enough: victory":1}
+}

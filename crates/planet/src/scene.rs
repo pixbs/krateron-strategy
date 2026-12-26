@@ -1,0 +1,194 @@
+//! What the painter is given: a planet of tiles, meshes made of faces, lines and windows, and the moment.
+//! Units are those of the tile kit: a tile is 11.28 from its middle to a corner.
+
+use crate::{Camera, Detail, Vec3};
+
+/// What a builder paints with: the four tones, or the colour of the side that owns the tile.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[repr(u8)]
+pub enum Colour {
+    Night,
+    Shade,
+    Glacier,
+    Snow,
+    Owner,
+}
+
+impl Colour {
+    pub const ALL: [Colour; 5] = [Colour::Night, Colour::Shade, Colour::Glacier, Colour::Snow, Colour::Owner];
+}
+
+/// Parts of a building that change with the distance.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum Part {
+    #[default]
+    Plain,
+    /// Before anything black its line turns blue.
+    Mast,
+    /// Keeps its size in pixels when the planet is far away.
+    Box,
+    /// The owner's light on a roof that has become too small for a rim; only then it is there.
+    Seal,
+}
+
+/// How a face is painted. Where there are two colours, the first is for the light and the second for the shade.
+#[derive(Clone, Copy, Debug)]
+pub struct Material {
+    /// A wall that looks left, a wall that looks right.
+    pub walls: [Colour; 2],
+    pub top: [Colour; 2],
+    /// The line between two tops of one height with different numbers.
+    pub joint: [Colour; 2],
+    /// The line around each top, if `framed`.
+    pub rim: [Colour; 2],
+    pub framed: bool,
+    /// Open ground: a cast shadow keeps its shape on it. Any other top is wholly in light or wholly in shade.
+    pub soft: bool,
+    /// Takes no part in joints and rims: all that leans, hangs or grows.
+    pub loose: bool,
+    /// The same colour in light and in shade.
+    pub shines: bool,
+    /// Now and then a top sinks and takes the colour of a left wall.
+    pub sways: bool,
+    /// Set upright and on whole pixels; the number of the face tells where it stands in its bundle and what is behind it.
+    pub needle: bool,
+    /// Throws no shadow, as needles do.
+    pub ghost: bool,
+    pub part: Part,
+}
+
+/// In which of the two drawings something is there: the near one or the one from far away.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum Only {
+    #[default]
+    Both,
+    Near,
+    Far,
+}
+
+impl Only {
+    pub(crate) fn hides(self, near: bool) -> bool {
+        self == if near { Only::Far } else { Only::Near }
+    }
+}
+
+/// Where a top shows the joints around it.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum Joints {
+    #[default]
+    None,
+    All,
+    /// Only towards another top that shows them, so that they end open in the snow.
+    Inner,
+}
+
+#[derive(Clone, Copy, Debug)]
+pub struct Point {
+    pub at: Vec3,
+    /// Above the ground of its tile; the sea lies at -3.
+    pub height: f32,
+}
+
+/// One flat convex face; its points run counter-clockwise from outside.
+#[derive(Clone, Copy, Debug)]
+pub struct Face {
+    /// The light at this point counts for the whole face.
+    pub mid: Vec3,
+    pub normal: Vec3,
+    /// Place in [`Planet::materials`].
+    pub material: u8,
+    pub tile: u16,
+    /// Tops of one height with different numbers get a joint between them.
+    pub number: u16,
+    pub joints: Joints,
+    /// Its joints show only before the middle of the tile.
+    pub paving: bool,
+    pub only: Only,
+    /// Its first point in [`Mesh::points`], and how many follow.
+    pub first: u32,
+    pub count: u8,
+}
+
+/// A line exactly one pixel wide, seen where nothing hides it.
+#[derive(Clone, Copy, Debug)]
+pub struct Line {
+    pub ends: [Vec3; 2],
+    pub colour: Colour,
+    /// A side, 1 to 4, whose colour it has instead: a border on land that is not its own.
+    pub side: u8,
+    /// A second line one pixel underneath.
+    pub below: Option<Colour>,
+    pub only: Only,
+    pub tile: u16,
+    /// So far something may stand before it.
+    pub hide: f32,
+    /// So many pixels a unit must have, or the line is left out.
+    pub least: f32,
+    /// The way its wall looks: from behind it is left out.
+    pub wall: Option<Vec3>,
+    /// Where it starts and ends on a longer way, for the glow that runs along it.
+    pub along: [f32; 2],
+    pub glows: bool,
+    pub mast: bool,
+    pub field: bool,
+    /// Moves with its tile by whole pixels.
+    pub whole: bool,
+    /// A part of the net of wires, whose joints are all drawn.
+    pub net: bool,
+}
+
+/// One pixel on a wall, only near: white on a dark wall, dark on a blue one.
+#[derive(Clone, Copy, Debug)]
+pub struct Pane {
+    pub at: Vec3,
+    pub normal: Vec3,
+    pub tile: u16,
+}
+
+#[derive(Clone, Debug, Default)]
+pub struct Mesh {
+    pub points: Vec<Point>,
+    pub faces: Vec<Face>,
+    pub lines: Vec<Line>,
+    pub panes: Vec<Pane>,
+}
+
+#[derive(Clone, Copy, Debug)]
+pub struct Tile {
+    pub up: Vec3,
+    /// The middle of its ground: snow or water.
+    pub mid: Vec3,
+    /// 0 for nobody, else a side, 1 to 4.
+    pub owner: u8,
+}
+
+/// Between two tiles, a line seen from far away.
+#[derive(Clone, Copy, Debug)]
+pub struct Border {
+    pub ends: [Vec3; 2],
+    pub tiles: [u16; 2],
+    pub sea: bool,
+}
+
+#[derive(Clone, Debug)]
+pub struct Planet {
+    pub radius: f32,
+    /// At most 1024: a pixel keeps its tile in ten bits.
+    pub tiles: Vec<Tile>,
+    pub borders: Vec<Border>,
+    /// At most 64, for the same reason.
+    pub materials: Vec<Material>,
+}
+
+#[derive(Clone, Copy)]
+pub struct Scene<'a> {
+    pub planet: &'a Planet,
+    /// Ground and buildings; the sea; units and marks. Each is built anew only when it changes.
+    pub layers: [&'a Mesh; 3],
+    pub camera: &'a Camera,
+    pub detail: &'a Detail,
+    /// Seconds.
+    pub time: f32,
+    /// Whether light runs along the lines and the sea sways.
+    pub glow: bool,
+}
