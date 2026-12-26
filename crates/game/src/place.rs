@@ -41,7 +41,7 @@ pub(crate) struct Frame {
 
 /// Where a place can lead to.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-#[expect(dead_code, reason = "the places that lead there come with their issues")]
+#[allow(dead_code, reason = "the places that lead there come with their issues")]
 pub(crate) enum Go {
     Title,
     Levels,

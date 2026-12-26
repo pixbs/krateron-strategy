@@ -4,13 +4,13 @@
 
 mod controls;
 mod levels;
-mod match_;
+pub mod match_;
 mod place;
 mod play;
-mod save;
+pub mod save;
 mod scenes;
 mod screen;
-mod sound;
+pub mod sound;
 mod title;
 
 pub use controls::Control;

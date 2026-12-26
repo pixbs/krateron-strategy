@@ -72,21 +72,21 @@ fn check() -> Outcome {
     cargo(&["test", "--quiet", "--workspace"])
 }
 
-/// Screen pixels, and screen pixels for each point of the system.
+/// The screens of the pictures in `docs/interface`.
 fn screen(size: &str) -> Result<Screen, String> {
-    let (width, height, density) = match size {
-        "phone" => (1170, 2532, 3.0),
-        "tablet" => (1640, 2360, 2.0),
-        "desktop" => (1440, 900, 1.0),
+    let (width, height, density, covered) = match size {
+        "phone" => (780, 1688, 2.0, [47.0, 0.0, 34.0, 0.0]),
+        "tablet" => (1640, 2360, 2.0, [24.0, 0.0, 20.0, 0.0]),
+        "desktop" => (1440, 900, 1.0, [0.0; 4]),
         _ => return Err(format!("no such size: {size}. Known: phone, tablet, desktop")),
     };
-    Ok(Screen { width, height, density, covered: [0.0; 4] })
+    Ok(Screen { width, height, density, covered })
 }
 
 fn look(scene: &str, rest: &[&str]) -> Outcome {
     let size = *rest.first().unwrap_or(&"phone");
     let enlarge =
-        rest.get(1).map_or(Ok(2), |scale| scale.parse()).map_err(|_| "the scale is a whole number")?;
+        rest.get(1).map_or(Ok(3), |scale| scale.parse()).map_err(|_| "the scale is a whole number")?;
     let screen = screen(size)?;
     let wanted = if scene == "all" { scenes() } else { vec![scene] };
     let folder = root().join(".look");

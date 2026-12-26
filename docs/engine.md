@@ -39,7 +39,7 @@ The first planet was a web page, `art/planet-js`, plain JavaScript with WebGL2. 
 
 ## Check by picture
 
-- `crates/planet/tests/scenes`: four planets as the original built them (`n.mesh`), ten views of them (`n-name.view`) with their pictures.
+- `crates/planet/tests/scenes`: what stands on four planets (`n.state`), how the original built them (`n.mesh`), and ten views of them (`n-name.view`) with their pictures.
 - A builder's faces, compared by material with the list in `n.mesh`: same order, 1e-3 units apart at most.
 - One builder at a time in place of the file's faces: the pictures stay within .05 %. Without any shadow at all only .16 to .57 % differ, so a softer limit proves nothing.
 - More scenes: `node art/planet-js/dump/dump.mjs <folder>`.
