@@ -13,7 +13,7 @@ Once for each clone: `git config core.hooksPath .githooks`.
 
 ## From issue to merge
 
-1. One issue, one agent, one worktree: `git worktree add ../krateron-wt/<issue> -b <type>/<issue>-<slug> origin/main`.
+1. One issue, one agent, one worktree: `git worktree add .claude/worktrees/<issue> -b <type>/<issue>-<slug> origin/main`.
 2. Read the issue and what it names, nothing else. Build only what it lists.
 3. Change only what stands under "Files" in the issue. Others work on the rest right now. Something shared does not fit: a small pull request of its own first.
 4. What can be seen is looked at: `cargo x look <scene>`, phone and desktop. Name the three worst faults, mend them, look once more. Then it is done.
@@ -21,10 +21,11 @@ Once for each clone: `git config core.hooksPath .githooks`.
 6. One pull request: `Closes #n`, up to three lines, the scenes to look at. Then `gh pr merge <n> --squash --auto`. It merges when `ci` and `conventions` are green.
 7. Above about 800 hand-written lines: stop, merge what stands on its own, go on in a second pull request.
 8. `main` is red: that comes before everything else. Mend it or revert.
+9. A part, a shared change or a mend of `main` gets a small issue of its own first (`gh issue create`, same milestone), and its pull request closes that one. Only the last part closes the big issue.
 
 ## Decide, do not ask
 
-Nobody answers questions during the build. Take the simplest way that fits `docs/play.md` and `docs/interface.md`, and write it into the pull request as `Assumed: ...`. New ideas beyond the issue are left out.
+Nobody answers questions during the build. A step that is refused is not worked around: note it in the pull request or the report and go on with the next thing. Take the simplest way that fits `docs/play.md` and `docs/interface.md`, and write it into the pull request as `Assumed: ...`. New ideas beyond the issue are left out.
 
 ## What is fixed
 

@@ -8,5 +8,8 @@ publish.workspace = true
 [dependencies]
 kit.workspace = true
 
+[dev-dependencies]
+rules.workspace = true
+
 [lints]
 workspace = true

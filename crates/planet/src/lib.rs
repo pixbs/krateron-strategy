@@ -4,9 +4,9 @@
 //! the faces, `steps` works over the whole picture, `lines` draws what is one pixel wide. Rows are counted from below,
 //! as heights are; only the finished picture starts at the top.
 
-mod build;
+pub mod build;
 mod camera;
-mod control;
+pub mod control;
 mod lines;
 mod look;
 mod maths;

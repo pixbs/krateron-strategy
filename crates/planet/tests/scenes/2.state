@@ -1,0 +1,44 @@
+# One line for each tile, by id: sea, or cover, side (0 nobody, 1 red, 2 yellow, 3 green, 4 blue), rank of the unit (0 none),
+# then the neighbours to which a wire leaves, in the order of the original.
+sea
+empty 0 0
+base 1 0 19
+sea
+empty 1 1
+empty 0 0
+sea
+sea
+empty 0 0
+sea
+sea
+sea
+sea
+sea
+sea
+sea
+sea
+empty 0 0
+spires 0 0
+panels 1 0 2
+panels 1 0
+empty 1 2
+sea
+sea
+sea
+sea
+sea
+sea
+sea
+sea
+sea
+sea
+empty 0 0
+sea
+panels 1 0
+sea
+sea
+sea
+sea
+sea
+sea
+sea

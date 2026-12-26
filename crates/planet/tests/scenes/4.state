@@ -1,0 +1,164 @@
+# One line for each tile, by id: sea, or cover, side (0 nobody, 1 red, 2 yellow, 3 green, 4 blue), rank of the unit (0 none),
+# then the neighbours to which a wire leaves, in the order of the original.
+sea
+sea
+empty 0 0
+spires 0 0
+empty 1 0
+sea
+empty 0 0
+empty 1 2
+drill 1 0 65
+empty 0 0
+empty 1 0
+base 1 0 68
+empty 0 0
+spires 0 0
+empty 0 0
+sea
+sea
+sea
+sea
+sea
+sea
+sea
+empty 0 0
+empty 0 0
+spires 0 0
+sea
+sea
+empty 0 0
+empty 0 0
+sea
+empty 0 0
+empty 0 0
+sea
+empty 0 0
+sea
+sea
+sea
+sea
+sea
+sea
+sea
+sea
+sea
+sea
+empty 0 0
+sea
+sea
+sea
+sea
+sea
+sea
+sea
+sea
+sea
+empty 0 0
+sea
+sea
+empty 4 1
+empty 0 0
+drill 4 0 149
+spires 0 0
+empty 1 1
+panels 1 0
+panels 4 0 147
+empty 0 0
+panels 1 0 8
+empty 0 0
+empty 0 0
+panels 1 0 11
+empty 0 0
+spires 0 0
+empty 0 0
+sea
+sea
+sea
+sea
+sea
+sea
+sea
+sea
+sea
+sea
+sea
+sea
+sea
+sea
+sea
+empty 0 0
+sea
+empty 0 0
+empty 0 0
+empty 0 0
+spires 0 0
+empty 0 0
+empty 0 0
+empty 0 0
+empty 0 0
+empty 0 0
+empty 0 0
+empty 0 0
+empty 0 0
+empty 0 0
+sea
+empty 0 0
+empty 0 0
+empty 0 0
+spires 0 0
+empty 0 0
+empty 0 0
+base 2 0 110
+panels 2 0 109 112
+panels 4 0 149 147
+drill 2 0 110
+empty 2 1
+sea
+sea
+sea
+sea
+sea
+sea
+sea
+sea
+empty 0 0
+sea
+sea
+sea
+sea
+sea
+sea
+sea
+sea
+sea
+empty 0 0
+sea
+sea
+sea
+sea
+empty 0 0
+sea
+empty 0 0
+sea
+empty 0 0
+empty 0 0
+sea
+sea
+sea
+sea
+empty 4 0 63 111
+empty 4 3
+base 4 0 111 59
+sea
+empty 0 0
+empty 0 0
+sea
+sea
+sea
+empty 0 0
+empty 0 0
+empty 0 0
+sea
+sea
+empty 0 0
