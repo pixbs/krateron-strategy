@@ -1,5 +1,8 @@
 // The web shell: hands touches, keys and time to the game and shows its picture. No game logic here.
 // The other side is crates/web.
+import { play } from './sound.js'
+import { show } from './controls.js'
+
 const canvas = document.getElementById('picture'), brush = canvas.getContext('2d', { alpha: false })
 const options = new URLSearchParams(location.search), KEEP = 'krateron'
 const { instance } = await WebAssembly.instantiateStreaming(fetch('krateron.wasm'))
@@ -43,6 +46,9 @@ function draw(now) {
   }
   const saved = read(game.save())
   if (saved && !scene) keep(saved)
+  const sounds = read(game.sounds())
+  if (sounds) play(sounds.split('\n'))
+  show(read(game.controls()), game.scale() / devicePixelRatio)
   const strength = game.tap()
   if (strength) navigator.vibrate?.(strength * 8)
   document.documentElement.dataset.ready = ''

@@ -1,5 +1,7 @@
 # Krateron
 
+![The name as an organ of basalt columns under a small planet](docs/interface/title-desktop.png)
+
 Turn-based strategy on a small planet of ice and basalt. Claim land, lay panels for energy, drill for ore, raise your units and take the other bases. For the web, iOS and Android.
 
 It is in development. The [milestones](https://github.com/pixbs/krateron-strategy/milestones) are the plan, and each step is an issue.
