@@ -1,11 +1,14 @@
-//! Signs over tiles: what calls, what a tap takes, how strong something is.
+//! Signs over tiles: what calls, what a tap takes, how strong something is, where energy is missing.
 
+use std::collections::BTreeSet;
+
+use kit::column::signed;
 use kit::sprite::{Look, Paint, Sheet, Sprite};
-use kit::{Picture, motion};
-use rules::{Cover, Purchase, Rank, State, TileId};
+use kit::{Picture, Tone, motion, text};
+use rules::{Cover, Purchase, Rank, State, TileId, income};
 
 use super::hand::Hand;
-use super::hud::Press;
+use super::hud::{Chosen, Press};
 use super::lost::{self, Loss};
 use super::stage::Stage;
 use crate::match_::{Match, PLAYER, knows};
@@ -14,6 +17,8 @@ use crate::match_::{Match, PLAYER, knows};
 const ABOVE: i32 = 3;
 /// Units above the ground where most needles end.
 const NEEDLES: f64 = 18.;
+/// What spires take. It has no drawing of its own.
+const COST: &str = "cost";
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 enum Moves {
@@ -89,8 +94,8 @@ pub(crate) fn signs(game: &Match, hand: &Hand, pressed: Option<Press>) -> Vec<Si
     }
     let free = |at: &&TileId| !taken.contains(at);
     // Energy is taught with the first thing that gives or takes it.
-    let dark =
-        if allows(&[Purchase::Panels, Purchase::Drill]) { hand.dark(game, pressed) } else { Vec::new() };
+    let energy = allows(&[Purchase::Panels, Purchase::Drill]);
+    let [dark, idle] = if energy { hand.starved(game, pressed) } else { Default::default() };
     let lamps = answers.useful.units.iter().filter(|at| !dark.contains(at));
     signs.extend(dark.iter().filter(free).map(own("dark", Moves::Flickers)));
     signs.extend(lamps.filter(free).map(own("lamp", Moves::Hops)));
@@ -104,7 +109,43 @@ pub(crate) fn signs(game: &Match, hand: &Hand, pressed: Option<Press>) -> Vec<Si
             signs.push(own("rubble", Moves::Not)(&at));
         }
     }
+    // Beside where a unit can go nobody asks what the land gives.
+    let costs = if energy && hand.unit(game).is_none() { costs(game, hand) } else { Vec::new() };
+    let idle = idle.iter().filter(|_| hand.unit(game).is_none()).map(own("energy-out", Moves::Flickers));
+    let more: Vec<Sign> = idle.chain(costs.iter().map(own(COST, Moves::Not))).collect();
+    let more: Vec<Sign> = more.into_iter().filter(|new| !signs.iter().any(|old| old.at == new.at)).collect();
+    if !more.is_empty() {
+        signs.extend(more);
+        // No more than three kinds at one time: what a column says too goes first.
+        for name in ["ore", "rubble", "lamp"] {
+            let kinds: BTreeSet<&str> = signs.iter().map(|sign| sign.name).collect();
+            if kinds.len() > 3 {
+                signs.retain(|sign| sign.name != name);
+            }
+        }
+    }
     signs
+}
+
+/// Own spires that take a tile its energy: those that grew since the last own turn, and all of the chosen realm.
+fn costs(game: &Match, hand: &Hand) -> Vec<TileId> {
+    let tiles = match hand.chosen {
+        Some(Chosen::Tile(at)) => game.answers().holding(at).map_or(&[][..], |holding| &holding.realm.tiles),
+        Some(_) => &[],
+        None => lost::open(game).map_or(&[][..], |lost| &lost.grown),
+    };
+    tiles.iter().copied().filter(|at| game.state().tiles[*at].cover == Cover::Spires).collect()
+}
+
+/// "-1" and the sign of energy on night, as a card tells what a thing takes each turn. In the middle of the tile, for
+/// needles are high enough to hide it.
+fn draw_cost(picture: &mut Picture, energy: &Sprite, [x, y]: [i32; 2]) {
+    let less = signed(income(Cover::Spires).energy - income(Cover::Empty).energy);
+    let (wide, high) = (text::width(&less, false) + energy.width + 5, energy.height + 2);
+    let (x, y) = (x - wide / 2, y - high / 2);
+    picture.fill(x, y, wide, high, Tone::Night);
+    text::line(picture, &less, x + 2, y + 3, false, Tone::Snow);
+    energy.draw(picture, x + wide - energy.width - 2, y + 1, Paint::default());
 }
 
 /// Pixels to the side for the ore over a base, so that no unit behind it and no lamp of one is covered.
@@ -133,6 +174,12 @@ pub(crate) fn draw(
     high: i32,
 ) {
     for sign in signs {
+        if sign.name == COST {
+            if let (Some(place), Some(energy)) = (stage.at(sign.at, 0.), Sheet::Signs.sprite("energy")) {
+                draw_cost(picture, energy, place);
+            }
+            continue;
+        }
         let lift = match (sign.moves, beat) {
             (Moves::Hops, Some(beat)) => high * motion::hop(beat, sign.at as u32),
             (Moves::Flickers, Some(beat)) if !motion::flicker(beat) => continue,
@@ -146,14 +193,21 @@ pub(crate) fn draw(
             continue;
         };
         let paint = Paint { side: sign.side, look: sign.look, ink: None };
-        let x = if sign.name == "ore" { x + aside(stage, state, [x, y], sprite) } else { x };
+        let calls = matches!(sign.name, "ore" | "energy-out");
+        let x = if calls { x + aside(stage, state, [x, y], sprite) } else { x };
+        if sign.name == "energy-out" {
+            // On a card: a white sign is not seen on snow.
+            let (wide, high) = (sprite.width + 6, sprite.height + 4);
+            let (left, top) = (x - sprite.width / 2 - 3, y - ABOVE - sprite.height - 2);
+            picture.fill(left, top, wide, high, Tone::Night);
+            picture.fill(left + 1, top + 1, wide - 2, high - 2, Tone::Snow);
+        }
         sprite.draw(picture, x - sprite.width / 2, y - ABOVE - sprite.height - lift, paint);
     }
 }
 
 #[cfg(test)]
 mod tests {
-    use kit::Tone;
     use rules::{campaign, neighbours};
 
     use super::*;

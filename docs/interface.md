@@ -98,6 +98,8 @@ The smallest column of the 15 screens that were tried is 52 CSS pixels wide.
 | `target` | a tap takes something of the rival | hops |
 | `dark` | this unit goes dark next turn | flickers |
 | `rubble` | here something was lost | no |
+| `energy-out` over a drill | it will stand still, for the energy does not last. Its own light is out, in a rival's turn too | flickers |
+| -1 and `energy` on night, as on a card | what spires on own land take each turn. Over those that grew since the last own turn, until the first own action, and over all of the chosen realm | no |
 
 **Marks on the ground**: ring 3 wide, a tap does something. Two thin rings of night: chosen. A stone of shade: own land to walk to. Border 3 wide instead of 1: the chosen realm.
 
@@ -191,7 +193,7 @@ Everything the game writes. Numbers, signs and shapes do the rest.
 | Levels 1 to 11 | the `line` of each level in `crates/rules/levels/campaign.txt` |
 | Levels 12 to 17 | Hold 60% of the land. Three turns. |
 | Spoken for people who do not see, never drawn | Undo, End turn, Pause, Play, Again, Levels, Unit, Rank up, Panels, Drill, Ore, Energy, Unit lost, Land lost, Base moved, Skills, Learn, Rank 2, Rank 3, Guard, Crossing, Move again, Harvest, Deep drill |
-| Spoken, tiles | land, base, panels, drill, spires, unit, rank 1 to 3; free, yours, yellow, green, blue; can move, can build, can be taken, goes dark, needs rank 2, lost, chosen |
+| Spoken, tiles | land, base, panels, drill, spires, unit, rank 1 to 3; free, yours, yellow, green, blue; can move, can build, can be taken, goes dark, needs rank 2, lost, without energy, takes 1 energy, chosen |
 | Spoken, pipes | learnt, can be learnt, too dear, needs the skill before; yellow has it, green has it, blue has it |
 | Spoken, news | Turn 3; Turn of blue; blue: 7 land, 2 units; lost 1 unit; Goal: 5 of 12 land; End turn wins |
 

@@ -144,7 +144,16 @@ impl Globe {
             self.planet = self.world.planet(&self.ice);
             self.lay();
         }
-        self.moved = moving::ground(&self.ground.mesh, self.built, &self.world, &self.moves);
+        let mut moves = self.moves.clone();
+        for &at in &self.marks.idle {
+            if !moves
+                .iter()
+                .any(|m| matches!(m, Move::Rise { at: on, .. } | Move::Fall { at: on, .. } if *on == at))
+            {
+                moves.push(Move::Fall { at, share: moving::LEAVES });
+            }
+        }
+        self.moved = moving::ground(&self.ground.mesh, self.built, &self.world, &moves);
         let dark = |id: usize| self.moves.contains(&Move::Dark { at: id });
         for (id, tile) in self.planet.tiles.iter_mut().enumerate() {
             tile.owner = if dark(id) { 0 } else { self.world.sites[id].side };

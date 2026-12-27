@@ -160,19 +160,21 @@ impl Hand {
         *self = Hand { chosen: Some(chosen), ..Hand::default() };
     }
 
-    /// What the end of this turn brings, with what is in hand or under the finger already done.
-    pub fn dark(&self, game: &Match, pressed: Option<Press>) -> Vec<TileId> {
+    /// The units that go dark with the end of this turn and the drills that stand still, with what is in hand or under
+    /// the finger already done.
+    pub fn starved(&self, game: &Match, pressed: Option<Press>) -> [Vec<TileId>; 2] {
         let next = match pressed {
             Some(Press::Again(at)) => apply(game.state(), Command::Again(at)).ok().map(|(next, _)| next),
             Some(Press::Buy(what)) => self.bought(game, what),
             _ => self.buying.and_then(|what| self.bought(game, what)),
         };
         let Some(next) = next else {
-            return game.answers().dark.clone();
+            return [game.answers().dark.clone(), game.answers().idle.clone()];
         };
         let Forecast { events, .. } = forecast(&next);
-        let dark = |event| if let Event::Dark { at, .. } = event { Some(at) } else { None };
-        events.into_iter().filter_map(dark).collect()
+        let dark = |event: &Event| if let Event::Dark { at, .. } = event { Some(*at) } else { None };
+        let idle = |event: &Event| if let Event::Idle { at, .. } = event { Some(*at) } else { None };
+        [events.iter().filter_map(dark).collect(), events.iter().filter_map(idle).collect()]
     }
 }
 

@@ -46,6 +46,8 @@ pub struct Lost {
     pub land: Vec<TileId>,
     /// From where to where.
     pub bases: Vec<(TileId, TileId)>,
+    /// Own land that spires grew on.
+    pub grown: Vec<TileId>,
 }
 
 /// All a screen asks about one state, for the side whose turn it is.
@@ -54,6 +56,8 @@ pub struct Answers {
     pub forecast: Forecast,
     /// Units that go dark if the turn ends now.
     pub dark: Vec<TileId>,
+    /// Drills that stand still if the turn ends now.
+    pub idle: Vec<TileId>,
     pub realms: Vec<Holding>,
     /// By tile, None where no unit stands.
     ways: Vec<Option<Ways>>,
@@ -171,7 +175,7 @@ impl Match {
             self.lost = Lost::default();
         }
         if side != PLAYER || command == Command::End {
-            self.lost.add(&events);
+            self.lost.add(&events, &before);
         }
         if command == Command::End {
             self.before = None;
@@ -243,7 +247,7 @@ impl Match {
 }
 
 impl Lost {
-    fn add(&mut self, events: &[Event]) {
+    fn add(&mut self, events: &[Event], before: &State) {
         for event in events {
             match *event {
                 Event::Taken { at, unit, .. } | Event::Dark { at, unit } if unit.side == PLAYER => {
@@ -252,6 +256,7 @@ impl Lost {
                 Event::Claimed { at, before: Some(PLAYER), .. } => self.land.push(at),
                 Event::Fell { ref tiles, side: PLAYER } => self.land.extend(tiles),
                 Event::BaseMoved { from, to, side: PLAYER } => self.bases.push((from, to)),
+                Event::Spread { to, .. } if before.tiles[to].side == Some(PLAYER) => self.grown.push(to),
                 _ => {}
             }
         }
@@ -262,6 +267,7 @@ impl Answers {
     fn new(state: &State) -> Answers {
         let forecast = forecast(state);
         let dark = |event: &Event| if let Event::Dark { at, .. } = event { Some(*at) } else { None };
+        let idle = |event: &Event| if let Event::Idle { at, .. } = event { Some(*at) } else { None };
         let things = things(state);
         let holding = |realm: Realm| {
             let price = |&what| Some((what, price(state, what, realm.tiles[0])?));
@@ -270,6 +276,7 @@ impl Answers {
         Answers {
             useful: useful(state),
             dark: forecast.events.iter().filter_map(dark).collect(),
+            idle: forecast.events.iter().filter_map(idle).collect(),
             forecast,
             realms: realms(state).into_iter().filter(|r| r.side == state.side).map(holding).collect(),
             ways: (0..state.tiles.len()).map(|at| ways(state, at)).collect(),
