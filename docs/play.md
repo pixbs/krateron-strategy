@@ -89,7 +89,7 @@ One camera for every planet. Fixed by pictures, not by numbers.
 |---|---|
 | A match opens | The whole planet for 0.8 s, then down to the own base in 1.2 s. A tap ends the flight |
 | The own turn | Still. It moves for a drag, for a chosen thing that is out of sight, and for the count on End. Then only as far as it must |
-| The rival's turn | As near as this move and the next one fit in one picture, never nearer than Near |
+| The rival's turn | Each side begins at Near. It goes out, half the way, when this move and the next one do not fit in one picture, farther only for a move that needs it, and comes no nearer until the side is done |
 | Whin names a place | Goes there |
 | Two fingers, the wheel | Free between Near and the whole planet |
 | The small planet is tapped | The whole planet, and back |

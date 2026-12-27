@@ -128,6 +128,7 @@ impl Watch {
         if self.side != Some(game.state().side) {
             (self.side, self.time, self.step) = (Some(game.state().side), 0.0, None);
             self.announced = false;
+            stage.next_side();
             self.ear = Ear::default();
         }
         self.time += seconds;
@@ -636,5 +637,40 @@ mod tests {
         }
         assert!((MOVE / 2.0 - FRAME * 2.0..=MOVE).contains(&long), "{long} seconds");
         assert!(!table.game().state().learnt[3].is_empty());
+    }
+
+    #[test]
+    fn in_the_turn_of_a_side_the_planet_begins_near_and_only_goes_out() {
+        let mut game = Match::start(&rules::Free { size: 5, rivals: 3, sharp: 3, planet: 3 }.level());
+        for _ in 0..3 {
+            game.send(Command::End).unwrap();
+            while game.state().side != PLAYER && game.rival().is_some() {}
+        }
+        game.send(Command::End).unwrap();
+        let mut table = Table::new(game);
+        table.frame();
+        let mut last = table.stage().told().zoom;
+        // For each side whether the planet came nearer or not, each time that changed.
+        let mut ways: Vec<(Side, Vec<bool>)> = Vec::new();
+        while table.runs() {
+            let side = table.game().state().side;
+            if ways.last().is_none_or(|(of, _)| *of != side) {
+                ways.push((side, Vec::new()));
+            }
+            table.frame();
+            let zoom = table.stage().told().zoom;
+            let (_, way) = ways.last_mut().unwrap();
+            if zoom != last && table.runs() && way.last() != Some(&(zoom > last)) {
+                way.push(zoom > last);
+            }
+            last = zoom;
+        }
+        assert_eq!(ways.len(), 3);
+        assert!(
+            ways.iter().all(|(_, way)| [&[][..], &[true], &[false], &[true, false]].contains(&&way[..])),
+            "{ways:?}"
+        );
+        assert!(ways.iter().any(|(_, way)| way.first() == Some(&true)), "{ways:?}");
+        assert!(ways.iter().any(|(_, way)| way.last() == Some(&false)), "{ways:?}");
     }
 }
