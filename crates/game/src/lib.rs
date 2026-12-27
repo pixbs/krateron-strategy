@@ -6,7 +6,6 @@ mod ball;
 mod controls;
 mod free;
 mod guide;
-mod levels;
 mod map;
 pub mod match_;
 mod place;
@@ -177,6 +176,10 @@ impl Game {
         let frame = self.place.frame(&mut self.shared, seconds, &mut self.picture);
         self.shared.stale = false;
         if let Some(go) = frame.go {
+            self.shared.last = match go {
+                Go::Play { level, .. } => Some(level),
+                _ => self.shared.save.playing.as_ref().map(|game| game.level()).or(self.shared.last),
+            };
             let waits = self.waits.take().filter(|_| go == Go::Back);
             let next = waits.unwrap_or_else(|| place::open(go, &self.shared));
             let before = std::mem::replace(&mut self.place, next);

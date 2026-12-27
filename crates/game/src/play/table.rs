@@ -34,6 +34,12 @@ impl Table {
         table
     }
 
+    /// Another level begins.
+    pub fn start(&mut self, level: u32) {
+        (self.play, self.claims) = (Play::start(level, false), 0);
+        self.wait();
+    }
+
     /// The level is won and kept, and the end stands on the screen.
     pub fn won(&self, level: u32) -> Option<&State> {
         self.play.ending.as_ref().and_then(|_| self.shared.save.won.get(&level))
@@ -226,7 +232,7 @@ fn level_1_is_won_with_twenty_taps() {
     }
     assert!(table.won(1).is_some());
     assert!(table.taps <= 20, "{} taps", table.taps);
-    table.column("Play");
+    table.start(2);
     table.column("End turn");
     let left = table.game().state().clone();
     table.play = Play::left();

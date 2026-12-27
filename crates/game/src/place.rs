@@ -4,10 +4,11 @@ use kit::{Picture, Tone};
 use planet::Frame as Space;
 use rules::{FREE, Free, Level, campaign};
 
+use crate::match_::Match;
 use crate::play::hud::Zones;
 use crate::play::stage::Room;
 use crate::save::Save;
-use crate::{Control, Input, Output, Screen, free, guide, levels, play, title};
+use crate::{Control, Input, Output, Screen, free, guide, map, play, title};
 
 /// One place: it takes touches, draws itself and says where to go next.
 pub(crate) trait Place {
@@ -63,6 +64,8 @@ pub(crate) struct Shared {
     pub levels: Vec<Level>,
     /// What stays when the app ends. Whoever changes it puts its text into `output.save`.
     pub save: Save,
+    /// The level that was played last, since the app was opened.
+    pub last: Option<u32>,
 }
 
 impl Shared {
@@ -78,6 +81,7 @@ impl Shared {
             stale: true,
             output: Output::default(),
             levels,
+            last: save.playing.as_ref().map(Match::level),
             save,
         };
         let left = new.save.playing.as_ref().map(|game| game.level());
@@ -120,7 +124,7 @@ pub(crate) struct Frame {
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(crate) enum Go {
     Title,
-    /// Where a level is chosen.
+    /// Where a planet is chosen.
     Map,
     /// A planet without a name.
     Free,
@@ -144,28 +148,18 @@ pub(crate) fn open(go: Go, shared: &Shared) -> Box<dyn Place> {
         // A free match leads back to where it was set up.
         Go::Map if shared.free().is_some() => Box::new(free::FreePlay::new(shared)),
         // Without a place that waits, as in a scene, back leads to the map.
-        Go::Map | Go::Back => Box::new(levels::Levels::new(&shared.levels, &shared.save)),
+        Go::Map | Go::Back => Box::new(map::Map::new(shared)),
         Go::Play { level, hard } => Box::new(play::Play::start(level, hard)),
         Go::Left => Box::new(play::Play::left()),
         Go::Guide => Box::new(guide::Guide::default()),
     }
 }
 
-/// Left, top and size of the square a planet lies in: right, left, in hand.
-pub(crate) fn square(zones: &Zones, slot: usize) -> [i32; 3] {
+/// Left, top and size of the square a planet lies in that is alone on the screen.
+pub(crate) fn square(zones: &Zones) -> [i32; 3] {
     let Zones { width, height, top, bottom, upright, .. } = *zones;
-    let part = |size: i32, percent: i32| (size * percent + 50) / 100;
     let size = if upright { (width - 60).min(height - top - bottom - 250) } else { height - 130 };
-    let first = if upright { top + 34 } else { 6 };
-    let small = part(size, if upright { 50 } else { 74 });
-    let y = first + size - part(small, if upright { 20 } else { 80 });
-    match (slot, upright) {
-        (0, true) => [width - part(small, 58), y, small],
-        (0, false) => [width / 2 + part(size, 62), y, small],
-        (1, true) => [-part(small, 42), y, small],
-        (1, false) => [width / 2 - part(size, 62) - small, y, small],
-        _ => [width / 2 - size / 2, first, size],
-    }
+    [width / 2 - size / 2, if upright { top + 34 } else { 6 }, size]
 }
 
 /// The picture of a planet that is seen whole, with a third more above it for what stands there.
@@ -220,8 +214,8 @@ mod tests {
     }
 
     #[test]
-    fn nobody_touches_the_levels_for_ten_minutes() {
-        let mut game = scene("levels");
+    fn nobody_touches_a_planet_that_turns_for_ten_minutes() {
+        let mut game = scene("free");
         game.frame(20.0);
         assert!(drawn(&mut game, 5.0) > 5, "the planet still turns");
         drawn(&mut game, 6.0);
