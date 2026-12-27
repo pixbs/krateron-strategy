@@ -1,11 +1,13 @@
 //! What can be pressed, with a name in words: for screen readers, keyboards and tests.
 
 use kit::{Picture, Tone};
-use rules::{Command, Cover, Goal, Level, Purchase, Rank, Side, State, TileId, apply, campaign, neighbours};
+use rules::{
+    Command, Cover, Goal, Level, Purchase, Rank, Side, State, TileId, apply, campaign, guard, neighbours,
+};
 
 use crate::match_::{Match, PLAYER};
 use crate::place::{Frame, Place, Shared};
-use crate::play::hand::Hand;
+use crate::play::hand::{self, Hand};
 use crate::play::hud::{Chosen, Zones};
 use crate::play::signs::{self, Sign};
 use crate::play::stage::Stage;
@@ -57,7 +59,11 @@ pub(crate) fn stops(game: &Match, hand: &Hand) -> Vec<Stop> {
         state.tiles[*at].unit.is_some_and(|unit| unit.acted) && apply(state, Command::Again(*at)).is_ok()
     };
     let again = (0..state.tiles.len()).filter(done);
-    let on = hand.stops(game).into_iter().chain(calls).chain(chosen).chain(again).map(|at| (at, true));
+    let all = if hand.chosen.is_none() { 0..state.tiles.len() } else { 0..0 };
+    let sites: Vec<TileId> = all.filter(|at| hand::pays(game, *at)).collect();
+    let on =
+        hand.stops(game).into_iter().chain(calls).chain(chosen).chain(again).chain(sites.iter().copied());
+    let on = on.map(|at| (at, true));
     let mut stops: Vec<Stop> = Vec::new();
     for (at, on) in on.chain(tells) {
         if stops.iter().any(|stop| stop.at == at) {
@@ -73,13 +79,24 @@ pub(crate) fn stops(game: &Match, hand: &Hand) -> Vec<Stop> {
             Some("rubble") => "lost",
             Some("energy-out") => "without energy",
             Some("cost") => "takes 1 energy",
+            Some("link") => "joins your land",
+            Some("rank-2" | "rank-3") if state.tiles[at].side == Some(PLAYER) => "guarded",
+            Some("rank-2") if guarded(state, at) => "guarded, needs rank 2",
+            Some("rank-3") if guarded(state, at) => "guarded, needs rank 3",
             Some("rank-2") => "needs rank 2",
             Some("rank-3") => "needs rank 3",
+            _ if sites.contains(&at) => "can build",
             _ => "",
         };
         stops.push(Stop { at, name: listed(&[&tile(state, at), more]), on });
     }
     stops
+}
+
+/// By something of its owner on a tile beside it.
+fn guarded(state: &State, at: TileId) -> bool {
+    let by = |near: &TileId| state.tiles[at].side.and_then(|side| guard(state, *near, side)).is_some();
+    neighbours(state.n, at).iter().any(by)
 }
 
 fn listed(words: &[&str]) -> String {
@@ -148,7 +165,7 @@ fn chosen(game: &Match, hand: &Hand) -> String {
     let fits = |what: &Purchase| match (hand.chosen, what) {
         (Some(Chosen::Unit(_)), Purchase::Rank2) => rank == Some(Rank::One),
         (Some(Chosen::Unit(_)), Purchase::Rank3) => rank == Some(Rank::Two),
-        (Some(Chosen::Tile(_)), Purchase::Unit | Purchase::Panels | Purchase::Drill) => true,
+        (Some(Chosen::Tile(_)), _) => hand::sells(state.tiles[at].cover).contains(&Some(*what)),
         _ => false,
     };
     let prices = game.answers().holding(at).filter(|_| own).map_or(&[][..], |holding| &holding.prices);
@@ -376,6 +393,30 @@ mod tests {
     #[test]
     fn level_3_is_won_with_nothing_but_names() {
         assert!(Blind::new(false).wins());
+    }
+
+    /// Raised twice, and both taken back.
+    #[test]
+    fn towers_are_built_and_undone_with_keys_and_names() {
+        for keys in [true, false] {
+            let mut game = Game::scene("build").unwrap();
+            game.input(Input::Still(true));
+            game.input(Input::Screen(PHONE));
+            let mut blind = Blind { game, keys };
+            blind.wait();
+            blind.press("land, yours, chosen");
+            blind.press("land, yours, can build");
+            blind.press("Tower");
+            blind.press("tower, can build");
+            let said = blind.game.said();
+            assert!(said.contains("\ntower, chosen, High tower 3 ore"), "{said}");
+            assert!(blind.game.controls().iter().any(|control| control.name.ends_with("guarded")));
+            blind.press("High tower");
+            assert!(blind.find("tower, can build").is_none());
+            blind.press("Undo");
+            blind.press("Undo");
+            assert!(blind.find("tower").is_none() && blind.find("land, yours, can build").is_some());
+        }
     }
 
     #[test]

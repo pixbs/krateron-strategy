@@ -2,7 +2,8 @@
 
 use planet::build::marks::Marks;
 use rules::{
-    Command, Cover, Event, Forecast, Level, Purchase, Side, Skill, State, TileId, apply, campaign, forecast,
+    Command, Cover, Event, Forecast, Level, Purchase, Rank, Side, Skill, State, TileId, apply, campaign,
+    forecast, needs, neighbours,
 };
 
 use super::Play;
@@ -29,6 +30,25 @@ fn command(what: Purchase, at: TileId) -> Command {
         Purchase::Tower => Command::Tower(at),
         Purchase::High => Command::High(at),
     }
+}
+
+/// What a tile with this on it sells, each in its place for ever: `docs/interface.md`, "Zones".
+pub(crate) fn sells(cover: Cover) -> [Option<Purchase>; 3] {
+    match cover {
+        Cover::Base => [Some(Purchase::Unit), None, None],
+        Cover::Empty => [Some(Purchase::Tower), Some(Purchase::Panels), Some(Purchase::Drill)],
+        Cover::Tower => [Some(Purchase::High), None, None],
+        Cover::Panels | Cover::Drill | Cover::Spires | Cover::High => [None; 3],
+    }
+}
+
+/// Whether the store has the ore for something that this own tile sells.
+pub(crate) fn pays(game: &Match, at: TileId) -> bool {
+    let state = game.state();
+    let Some(holding) = game.answers().holding(at) else { return false };
+    let ore = holding.realm.base.and_then(|base| state.stores.get(&base)).map_or(0, |store| store.ore);
+    let sells = sells(state.tiles[at].cover);
+    holding.prices.iter().any(|(what, price)| sells.contains(&Some(*what)) && *price <= ore)
 }
 
 impl Hand {
@@ -72,6 +92,21 @@ impl Hand {
         Some(apply(game.state(), command(what, at)).ok()?.0)
     }
 
+    /// The own tiles that the chosen tower guards, or the one that is wanted on the chosen tile, and the rank each asks for.
+    pub fn guards(&self, game: &Match, wanted: Option<Purchase>) -> Vec<(TileId, Rank)> {
+        let Some(at) = self.tile() else { return Vec::new() };
+        let wanted = wanted.filter(|what| matches!(what, Purchase::Tower | Purchase::High));
+        let with = wanted.and_then(|what| self.ghost(game, what));
+        let state = with.as_ref().unwrap_or(game.state());
+        if !matches!(state.tiles[at].cover, Cover::Tower | Cover::High) {
+            return Vec::new();
+        }
+        let own = |at: &TileId| state.tiles[*at].side == Some(PLAYER);
+        let tiles = neighbours(state.n, at).iter().copied().filter(own).chain([at]);
+        // Any side but the player's own is told the same.
+        tiles.filter_map(|at| Some((at, needs(state, at, Side::Blue)?))).collect()
+    }
+
     /// Where a tap does something, for the keys.
     pub fn stops(&self, game: &Match) -> Vec<TileId> {
         let useful = &game.answers().useful;
@@ -104,6 +139,7 @@ impl Hand {
                 marks.chosen = Some(at);
                 marks.realm = game.answers().holding(at).map_or(Vec::new(), |h| h.realm.tiles.clone());
                 marks.rings = self.buying.map_or(Vec::new(), |what| self.places(game, what));
+                marks.guarded = self.guards(game, self.buying).into_iter().map(|(at, _)| at).collect();
             }
             None => {}
         }
@@ -135,14 +171,15 @@ impl Hand {
         let (before, tile) = (self.chosen, &game.state().tiles[at]);
         let own = tile.side == Some(PLAYER) && builds(game);
         let again = game.state().learnt[PLAYER as usize].contains(&Skill::Again);
-        // On a base that a unit stands on the second tap is for the base.
+        // Where a unit stands the second tap is for the tile, if that sells something.
         self.chosen = match before {
             // The unit that was just bought there comes first.
             Some(Chosen::Tile(last)) if last == at => {
                 game.answers().useful.units.contains(&at).then_some(Chosen::Unit(at))
             }
             Some(Chosen::Unit(last)) if last == at => {
-                (own && tile.cover == Cover::Base).then_some(Chosen::Tile(at))
+                let known = |what: &Purchase| knows(game.state(), *what);
+                (own && sells(tile.cover).iter().flatten().any(known)).then_some(Chosen::Tile(at))
             }
             // A unit that is done has nothing to show there, unless it may move again.
             _ if own && tile.cover == Cover::Base && tile.unit.is_some_and(|unit| unit.acted) && !again => {
@@ -168,6 +205,9 @@ impl Hand {
     /// To something that is still ready.
     pub fn go(&mut self, game: &Match, at: TileId) {
         let ready = game.answers().useful.units.contains(&at);
+        // What the base cannot sell is bought on a tile of its land.
+        let land = || game.answers().holding(at)?.realm.tiles.iter().copied().find(|at| pays(game, *at));
+        let at = if ready || pays(game, at) { at } else { land().unwrap_or(at) };
         let chosen = if ready { Chosen::Unit(at) } else { Chosen::Tile(at) };
         *self = Hand { chosen: Some(chosen), ..Hand::default() };
     }
@@ -198,7 +238,7 @@ fn walk(game: &Match, ways: &Ways) -> Vec<TileId> {
 
 /// Whether the level has anything to put on a tile.
 fn builds(game: &Match) -> bool {
-    let things = [Purchase::Unit, Purchase::Panels, Purchase::Drill];
+    let things = [Purchase::Unit, Purchase::Tower, Purchase::High, Purchase::Panels, Purchase::Drill];
     things.iter().any(|what| knows(game.state(), *what))
 }
 
@@ -229,16 +269,24 @@ fn chosen(what: Chosen) -> Hand {
 
 pub(crate) const RED: &str = "red 6 38-42 63\nred rank1 38 39!\nred rank2 63";
 
+const TOWERS: &str = "allow unit rank2 rank3 panels drill tower high\n\
+    red 6 38-42 63 73\nred rank1 38 41!\nred rank2 63";
+
 pub(crate) const SCENES: &[Scene] = &[
     ("turn", || scene(&format!("{RED}\npanels 41"), 3, false, Hand::default())),
     ("unit", || scene(RED, 5, true, chosen(Chosen::Unit(38)))),
     ("fight", || scene(RED, 5, true, chosen(Chosen::Unit(63)))),
     ("dear", || scene(RED, 1, false, chosen(Chosen::Tile(40)))),
     ("done", || scene("red 6 38-42 63\nred rank1 38! 39!\nred rank2 63!", 2, true, Hand::default())),
-    ("build", || {
-        // The third unit is cut off: here a unit costs 3.
-        let red = "red 6 34 38 40-42 63 73\nred rank1 34! 38\nred rank2 63";
-        scene(red, 5, true, Hand { buying: Some(Purchase::Panels), ..chosen(Chosen::Tile(73)) })
+    ("build", || scene(TOWERS, 9, true, chosen(Chosen::Tile(39)))),
+    // The column is held: the ghost stands there, and over each tile what a rival would need.
+    ("tower", || scene(TOWERS, 9, true, Hand { buying: Some(Purchase::Tower), ..chosen(Chosen::Tile(39)) })),
+    ("own-tower", || scene(&format!("{TOWERS}\ntower 39"), 9, true, chosen(Chosen::Tile(39)))),
+    // Rank 1 before a tower and a high tower. Between it and the cut off land lies a tile that joins them.
+    ("guarded", || {
+        let red = "allow unit rank2 rank3 panels drill tower high\n\
+            red 6 38 40-42 63\nblue 37\nred rank1 38 41!\nred rank2 63\ntower 37\nhigh 87";
+        scene(red, 5, true, chosen(Chosen::Unit(38)))
     }),
 ];
 

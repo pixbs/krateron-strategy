@@ -83,7 +83,10 @@ impl Ear {
     pub fn hear(&mut self, events: &[Event]) -> Vec<Sound> {
         let any = |found: fn(&Event) -> bool| events.iter().any(found);
         let base = any(|e| matches!(e, Event::BaseTaken { .. }));
-        let built = |e: &Event| matches!(e, Event::Cleared { cover: Cover::Panels | Cover::Drill, .. });
+        let built = |e: &Event| {
+            let Event::Cleared { cover, .. } = e else { return false };
+            matches!(cover, Cover::Panels | Cover::Drill | Cover::Tower | Cover::High)
+        };
         let taken = events.iter().any(built) || any(|e| matches!(e, Event::Taken { .. }));
         let claimed = any(|e| matches!(e, Event::Claimed { .. }));
         let due = [

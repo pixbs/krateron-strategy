@@ -80,16 +80,19 @@ impl Table {
         panic!("{what:?} is not in hand, but {:?}", self.play.hand.chosen);
     }
 
+    /// Buys what stands on its own tile from then on.
+    fn build(&mut self, name: &str, at: TileId) {
+        // With a unit in hand a tap there would send it.
+        if let Some(Chosen::Unit(unit)) = self.play.hand.chosen.filter(|chosen| *chosen != Chosen::Unit(at)) {
+            self.seek(unit);
+        }
+        self.choose(Chosen::Tile(at));
+        self.column(name);
+    }
+
     /// The taps for a command, and what the rules say it does.
     fn give(&mut self, command: Command) {
         let wanted = apply(self.game().state(), command).expect("the bot gives legal commands").0;
-        let buy = |table: &mut Table, name: &str, at: TileId| {
-            let game = table.game();
-            let base = game.answers().holding(at).and_then(|holding| holding.realm.base);
-            table.choose(Chosen::Tile(base.expect("only a realm with a base buys")));
-            table.column(name);
-            table.send(at);
-        };
         match command {
             Command::Move { from, to } => {
                 self.choose(Chosen::Unit(from));
@@ -99,10 +102,16 @@ impl Table {
                 self.choose(Chosen::Unit(at));
                 self.column("Rank up");
             }
-            Command::Unit(at) => buy(self, "Unit", at),
-            Command::Panels(at) => buy(self, "Panels", at),
-            Command::Drill(at) => buy(self, "Drill", at),
-            Command::Tower(_) | Command::High(_) => unreachable!("no level has towers yet"),
+            Command::Unit(at) => {
+                let base = self.game().answers().holding(at).and_then(|holding| holding.realm.base);
+                self.choose(Chosen::Tile(base.expect("only a realm with a base buys")));
+                self.column("Unit");
+                self.send(at);
+            }
+            Command::Panels(at) => self.build("Panels", at),
+            Command::Drill(at) => self.build("Drill", at),
+            Command::Tower(at) => self.build("Tower", at),
+            Command::High(at) => self.build("High tower", at),
             Command::Learn(..) | Command::Again(_) => unreachable!("no level has skills yet"),
             Command::End => return self.column("End turn"),
         }
