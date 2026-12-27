@@ -23,6 +23,11 @@ impl Play {
     pub fn start(_level: usize) -> Self {
         Self
     }
+
+    /// Goes on with the match in `Shared::save`.
+    pub fn left() -> Self {
+        Self
+    }
 }
 
 impl Place for Play {

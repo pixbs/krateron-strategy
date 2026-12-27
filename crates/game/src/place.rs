@@ -73,6 +73,8 @@ pub(crate) enum Go {
     Levels,
     /// A level from its start, 0 is the first.
     Play(usize),
+    /// The match that was left.
+    Left,
 }
 
 /// Where the game starts.
@@ -85,6 +87,7 @@ pub(crate) fn open(go: Go, shared: &Shared) -> Box<dyn Place> {
         Go::Title => Box::new(title::Title),
         Go::Levels => Box::new(levels::Levels::new(&shared.levels, &shared.save)),
         Go::Play(level) => Box::new(play::Play::start(level)),
+        Go::Left => Box::new(play::Play::left()),
     }
 }
 
