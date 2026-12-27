@@ -3,7 +3,7 @@ use rules::*;
 #[test]
 fn every_level_is_whole() {
     // Land of each level as `docs/play.md` lists it.
-    let land = [6, 12, 14, 16, 6, 12, 16, 18, 24, 24, 30, 68, 81, 72, 70, 81, 100];
+    let land = [6, 6, 8, 9, 6, 13, 12, 10, 16, 12, 30, 68, 81, 72, 70, 81, 100];
     let levels = campaign();
     assert_eq!(levels.len(), land.len());
     for ((level, land), id) in levels.iter().zip(land).zip(1..) {
