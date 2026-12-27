@@ -51,6 +51,8 @@ pub(crate) struct Play {
 
 enum Begin {
     Level(usize),
+    /// The match that was left.
+    Left,
     /// A match for a scene, and what is in hand.
     Scene(Box<Match>),
 }
@@ -59,6 +61,11 @@ impl Play {
     /// A level from its start, 0 is the first.
     pub fn start(level: usize) -> Self {
         Self::new(Begin::Level(level), Hand::default())
+    }
+
+    /// Goes on with the match in `Shared::save`.
+    pub fn left() -> Self {
+        Self::new(Begin::Left, Hand::default())
     }
 
     fn new(begin: Begin, hand: Hand) -> Self {
@@ -82,6 +89,7 @@ impl Play {
         // The planet lies as at the start of its level, however far the match is.
         let first = match self.begin.take() {
             None => return,
+            Some(Begin::Left) => return self.again(shared),
             Some(Begin::Scene(game)) => {
                 let first = game.state().clone();
                 shared.save.playing = Some(*game);
@@ -101,7 +109,7 @@ impl Play {
         }
     }
 
-    /// Another match stands in `Shared::save` after an end.
+    /// The match in `Shared::save` is another one than before.
     fn again(&mut self, shared: &Shared) {
         let Some(game) = &shared.save.playing else { return };
         if let Some(level) = shared.levels.iter().find(|level| level.id == game.level()) {
@@ -581,8 +589,13 @@ mod tests {
         assert!(table.won(1).is_some());
         assert!(table.taps <= 20, "{} taps", table.taps);
         table.column("Play");
-        assert_eq!(table.game().level(), 2);
-        assert!(table.control("End turn").is_some());
+        table.column("End turn");
+        let left = table.game().state().clone();
+        table.play = Play::left();
+        table.wait();
+        assert_eq!((table.game().level(), table.game().state()), (2, &left));
+        table.column("End turn");
+        assert!(table.game().state().turn > left.turn);
     }
 
     /// Saves until it has bought once, then raises, moves and buys until the level is won. Gives how often it bought and raised.
