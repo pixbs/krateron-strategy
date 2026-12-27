@@ -54,10 +54,10 @@ impl Land<'_> {
         }
         if let Some(goal) = self.goal {
             let at = x + shared(goal, each) * step;
-            sign("goal").draw(picture, at - 3, y + 14, Paint::default());
+            sign("goal").draw(picture, at - 3, y + TALL, Paint::default());
             for k in 0..self.turns {
                 let turn = sign(if k < self.held { "turn-held" } else { "turn" });
-                turn.draw(picture, at + 7 + k * 8, y + 15, Paint::default());
+                turn.draw(picture, at + 7 + k * 11, y + 14, Paint::default());
             }
         }
         [x, y, width, TALL]
@@ -106,7 +106,7 @@ pub fn income(picture: &mut Picture, middle: i32, y: i32, kind: &Sprite, wanted:
         let paint = Paint { look, ..Paint::default() };
         kind.draw(picture, left + 10 - kind.width / 2, y + 3, paint);
     }
-    sign("goal").draw(picture, x + width - 4, y + 18, Paint::default());
+    sign("goal").draw(picture, x + width - 4, y + 17, Paint::default());
     [x, y, width, 17]
 }
 

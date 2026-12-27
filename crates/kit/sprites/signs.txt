@@ -107,26 +107,49 @@ nnnnssnnnssnnnnss
 nnnnssnnnssnnnnss
 .......sssssssss.
 
-turn 7 5
-.nnnnn.
-nwwwwwn
-nwwwwwn
-nwwwwwn
-.nnnnn.
+turn 9 7
+nn....nnn
+nwnn..nwn
+nwwwnnnwn
+nwwwwwnwn
+nwwwnnnwn
+nwnn..nwn
+nn....nnn
 
-turn-held 7 5
-.nnnnn.
-nooooon
-nooooon
-nooooon
-.nnnnn.
+turn-held 9 7
+nn....nnn
+nonn..non
+nooonnnon
+nooooonon
+nooonnnon
+nonn..non
+nn....nnn
 
-goal 7 5
-...n...
-..nnn..
-..nnn..
-.nnnnn.
+goal 7 9
 nnnnnnn
+nooooon
+nooooon
+nooooon
+nooooon
+nooooon
+noonoon
+non.non
+nn...nn
+
+ready 7 13
+...n...
+..non..
+.nooon.
+..non..
+...n...
+.......
+..nnn..
+..nnn..
+..nnn..
+.nnnnn.
+.n.n.n.
+n..n..n
+n..n..n
 
 undo 12 10
 ...nn.......

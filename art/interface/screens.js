@@ -20,7 +20,7 @@ const canBuy = (v, state) => { const at = v.roof(find(state, t => t.owner === 1 
 const middle = (p, m, lines, big = false) => { const lh = big ? 26 : 14, x = m.tall ? mid(m) : 64, y = m.h - m.bottom - (m.tall ? (big ? 40 : 40) : 26) - (lines.length - 1)*lh + (m.tall ? 0 : 6); lines.forEach((l, i) => text(p, l, x, y + i*lh, {big, align: m.tall ? .5 : 0})); };
 const undo = (p, m, {off = false, lift} = {}) => column(p, 0, lift ?? (off ? m.down : m.up), "plain", m, {top: "undo", dark: off});
 /** left: units that can still act. buy: only a base can still do something. done: how many of all have acted, 0 to 1. */
-const end = (p, m, {left = 0, done = 0, buy = false, ready = false, win = false, dark = false} = {}) => { const lift = win ? m.up + 10 : ready ? m.up : m.down + Math.round(SINK*done*.7); return column(p, m.end, lift, "plain", m, {top: "end", ring: ready || win, light: ready || win ? 400 : 0, tags: win ? {price: ["Win"]} : dark ? {price: [{sign: "energy-out", big: m.big}]} : left ? {price: [String(left), {sign: "lamp"}]} : buy ? {price: [{sign: "ore"}]} : null}); };
+const end = (p, m, {left = 0, done = 0, buy = false, ready = false, win = false, dark = false} = {}) => { const lift = win ? m.up + 10 : ready ? m.up : m.down + Math.round(SINK*done*.7); return column(p, m.end, lift, "plain", m, {top: "end", ring: ready || win, light: ready || win ? 400 : 0, tags: win ? {price: ["Win"]} : dark ? {price: [{sign: "energy-out", big: m.big}]} : left ? {price: [String(left), {sign: "ready"}]} : buy ? {price: [{sign: "ore"}]} : null}); };
 const card = (p, m, i, name, {cost, have, change, chosen, off, gone, lift}) => { const dear = have !== undefined && cost > have || off; return column(p, m.cards[i], lift ?? (dear ? m.down : m.up), name, m, {dark: dear, chosen, tags: {price: dear && have !== undefined ? [{sign: "ore"}, signed(have - cost)] : gone ? [{sign: "ore"}, String(cost), {sign: "lamp"}] : [{sign: "ore"}, String(cost)], change}}); };
 const energy = n => [signed(n), {sign: "energy", gap: 2}], both = (o, e) => [signed(o), {sign: "ore-small", gap: 1}, ...(e ? [{str: signed(e), gap: 4}, {sign: "energy", gap: 1}] : [])];
 /** A match in the picture: planet, goal, store. */
@@ -122,7 +122,7 @@ const SCREENS = {
   },
   lost(m) {
     const s = play([[-6, -2, 1, 1], [-14, -14, 1, 1], [22, 6, 4], [24, -14, 4], [4, -24, 4, 2]]), v = match(m, s, {money: money(s, 5, 5)}); lamps(v, v, s); const at = find(s, t => t.owner === 4 && t.unit === 2), more = s.tiles.findIndex((t, i) => t.owner === 4 && !t.unit && t.cover === "none"); for (const [i, up] of [[at, 2], [more, -5]]) over(v, v, i, "rubble", {up});
-    undo(v, m, {off: true}); [["unit-2", "-1"], ["land", "-2"]].forEach(([n, k], i) => column(v, m.cards[i], m.up, n, m, {gone: true, tags: {price: [k]}})); end(v, m, {left: 2}); return v;
+    undo(v, m, {off: true}); [["unit-1", "1"], ["plain", "2"]].forEach(([n, k], i) => column(v, m.cards[i], m.up, n, m, {gone: true, top: i ? "rubble" : null, topTone: 1, tags: {price: [{sign: "rubble"}, k]}})); end(v, m, {left: 2}); return v;
   },
   win(m, {ms = 1e4} = {}) {
     const v = copy(once(["win", m.w, m.h].join(), () => view(m.w, m.h, {state: make(3, {start: {lon: 2, lat: 2}, land: [[4, 2, 23]], base: [[-32, 4, 1]], drill: [[-12, 20, 1], [44, -10, 1], [4, -24, 1]], panels: [[-34, -18, 1], [-20, -32, 1], [28, 28, 1], [22, 6, 1], [24, -14, 1], [8, 24, 1]], spires: [[24, -30], [8, 40]], own: [[44, 14, 1, 3], [-6, -2, 1, 1], [28, -10, 1, 2]], all: 1}), above: m.tall ? m.top + 60 : 34, below: m.tall ? m.up + 60 : 34})));

@@ -251,7 +251,9 @@ impl Column {
             rings(picture, x, front, light, &[3, 4, 5]);
         }
         if let Some(sign) = self.sign {
-            let ink = Paint { ink: Some(Tone::Night), ..Paint::default() };
+            // What is lost lies there in shade, as all that stands on such a column.
+            let tone = if self.state == State::Lost { Tone::Shade } else { Tone::Night };
+            let ink = Paint { ink: Some(tone), ..Paint::default() };
             sign.draw(picture, x + 26 - (sign.width + 1) / 2, front - 17 - sign.height / 2, ink);
         }
         if let Some(tag) = &self.tag {

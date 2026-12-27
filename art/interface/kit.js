@@ -48,9 +48,9 @@ const land = (p, mid, y, wide, total, parts, {turn = 1, goal = 0, turns = 0, hel
   const stone = (i, side, up) => { const h = up ? 13 : 9, a = x + i*step, b = y + 13 - h; p.frame(a, b, step + 1, h, 0); p.fill(a + 1, b + 1, step - 1, h - 2, side ? 3 + side : 3); if (!side) return; const c = cuts(side), one = (h - 2 - c)/(c + 1); for (let k = 1; k <= c; k++) p.fill(a + 1, b + 1 + Math.round(k*one) + k - 1, step - 1, 1, 0); };
   const count = parts.map(([, k]) => k ? Math.max(1, Math.floor(k/per)) : 0), [mine, ...others] = count, from = n - others.reduce((a, b) => a + b, 0); for (let i = mine; i < from; i++) stone(i, 0, false);
   const list = []; let at = from; others.forEach((k, j) => { for (let i = 0; i < k; i++) list.push([at++, parts[j + 1][0]]); }); for (let i = 0; i < mine; i++) list.push([i, parts[0][0]]); list.sort((a, b) => (a[1] === turn) - (b[1] === turn)).forEach(([i, side]) => stone(i, side, side === turn));
-  if (goal) { const g = x + Math.ceil(Math.ceil(goal*total)/per)*step; draw(p, sign("goal"), g - 3, y + 14); for (let k = 0; k < turns; k++) draw(p, sign(k < held ? "turn-held" : "turn"), g + 7 + k*8, y + 15); } return {x, w};
+  if (goal) { const g = x + Math.ceil(Math.ceil(goal*total)/per)*step; draw(p, sign("goal"), g - 3, y + 13); for (let k = 0; k < turns; k++) draw(p, sign(k < held ? "turn-held" : "turn"), g + 7 + k*11, y + 14); } return {x, w};
 };
 /** The goal of income: a stone for each piece, lit by what comes in. */
-const income = (p, mid, y, kind, want, have) => { const s = sign(kind), x = mid - Math.floor((want*19 + 1)/2); for (let i = 0; i < want; i++) { plate(p, x + i*19, y, 20, 17, i < have ? "rest" : "off"); draw(p, s, x + i*19 + 10 - Math.floor(s.w/2), y + 3, {map: i < have ? null : OFF}); } draw(p, sign("goal"), x + want*19 - 3, y + 18); };
+const income = (p, mid, y, kind, want, have) => { const s = sign(kind), x = mid - Math.floor((want*19 + 1)/2); for (let i = 0; i < want; i++) { plate(p, x + i*19, y, 20, 17, i < have ? "rest" : "off"); draw(p, s, x + i*19 + 10 - Math.floor(s.w/2), y + 3, {map: i < have ? null : OFF}); } draw(p, sign("goal"), x + want*19 - 3, y + 17); };
 Object.assign(globalThis, {Kit: {Picture, SETS, draw, sign, letter, width, text, row, plate, tag, column, slim, cuts, land, income, rings, DARK, OFF, OUT}});
 })();
