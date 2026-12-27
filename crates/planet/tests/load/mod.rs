@@ -1,5 +1,6 @@
 //! Reads the scenes that were taken from the original, `art/planet-js`: a mesh for each planet, a view for each picture.
 
+use planet::build::world::{self, Kind, Pose, Stand, Unit};
 use planet::*;
 
 /// A planet with its three meshes.
@@ -59,6 +60,35 @@ fn only(near: bool, far: bool) -> Only {
         (_, true) => Only::Far,
         _ => Only::Both,
     }
+}
+
+/// What stands on the tiles of a planet, wires included, from the text of a `.state` file.
+pub fn state(text: &str) -> world::World {
+    let lines: Vec<Vec<&str>> =
+        text.lines().filter(|line| !line.starts_with('#')).map(|line| line.split(' ').collect()).collect();
+    let number = |word: &str| word.parse::<usize>().expect("a number");
+    let stand = |line: &Vec<&str>| {
+        let kind = match line[0] {
+            "sea" => return Stand { kind: Kind::Sea, side: 0, unit: None },
+            "empty" => Kind::Empty,
+            "base" => Kind::Base,
+            "panels" => Kind::Panels,
+            "drill" => Kind::Drill,
+            "spires" => Kind::Spires,
+            other => panic!("nothing is called {other}"),
+        };
+        let rank = number(line[2]) as u8;
+        let unit = (rank > 0).then_some(Unit { rank, pose: Pose::Ready(0) });
+        Stand { kind, side: number(line[1]) as u8, unit }
+    };
+    let stands: Vec<Stand> = lines.iter().map(stand).collect();
+    let n = (2..=8).find(|n| 10 * n * n + 2 == stands.len()).expect("a line for each tile");
+    let mut world = world::World::new(n, &stands);
+    for (id, line) in lines.iter().enumerate() {
+        let gate = |word: &&str| world.tiles[id].beside.iter().position(|k| *k == number(word));
+        world.sites[id].gates = line.iter().skip(3).map(|word| gate(word).expect("a neighbour")).collect();
+    }
+    world
 }
 
 pub fn world(file: &[u8]) -> World {

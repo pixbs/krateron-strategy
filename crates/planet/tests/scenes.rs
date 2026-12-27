@@ -1,5 +1,6 @@
 //! Our pictures beside those of the original, `art/planet-js`, taken with the same meshes, view and time.
 
+#[allow(dead_code)]
 mod load;
 
 use std::path::Path;
