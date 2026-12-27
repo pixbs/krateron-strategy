@@ -3,7 +3,7 @@
 mod skill;
 mod value;
 
-use rules::{Command, Cover, Logic, Random, Rank, Rival, Skill, State, TileId, apply, legal};
+use rules::{Command, Cover, Logic, Random, Rank, Rival, STEPS, Skill, State, TileId, apply, legal};
 
 use crate::value::{EVEN, closes, value};
 
@@ -17,6 +17,8 @@ pub struct Mind {
     rival: Rival,
     random: Random,
     given: usize,
+    /// A unit had something worth its move this turn.
+    moved: bool,
     /// The first skill of the chain it likes, for the whole match.
     chain: Skill,
 }
@@ -29,7 +31,7 @@ impl Mind {
         // One that begins with rank makes its neighbours answer with rank, so fewer than half do.
         let warlike = Random((seed ^ side) as i32).chance(rival.hostility * 3 / 4);
         let chain = if warlike { Skill::Rank2 } else { Skill::Drill };
-        Mind { rival, random: Random((seed ^ turn ^ side) as i32), given: 0, chain }
+        Mind { rival, random: Random((seed ^ turn ^ side) as i32), given: 0, moved: false, chain }
     }
 
     /// The next command, `End` when the turn is over. Each is applied before the next is asked for.
@@ -75,15 +77,17 @@ impl Mind {
         let best = best.1;
         // At full hostility only attacks are scored if there are any.
         let must = self.rival.hostility >= 100 && attacks(state, scores[0].0);
-        if best <= 0 && !must {
-            return Command::End;
-        }
         self.given += 1;
+        if best <= 0 && !must {
+            return around(state, self.rival, &scores, self.moved).unwrap_or(Command::End);
+        }
         let tied: Vec<Command> = scores.iter().filter(|s| s.1 == best).map(|s| s.0).collect();
-        match tied[..] {
+        let command = match tied[..] {
             [only] => only,
             _ => self.random.pick(&tied),
-        }
+        };
+        self.moved |= matches!(command, Command::Move { .. });
+        command
     }
 }
 
@@ -114,6 +118,29 @@ pub fn scores(state: &State, rival: Rival) -> Vec<(Command, i64)> {
             Some((command, score))
         })
         .collect()
+}
+
+/// What a unit does before a tower or Guard it cannot pass: it goes to where the front is open. Where the whole army
+/// would stand still it also takes what is worth as much as it risks.
+fn around(state: &State, rival: Rival, scores: &[(Command, i64)], moved: bool) -> Option<Command> {
+    let fronts = [Rank::One, Rank::Two].map(|rank| value::front(state, rival.side, rank));
+    let cut = |state: &State| value::cut(state, rival.side, rival.hostility);
+    let steps = |&(command, score): &(Command, i64)| {
+        let Command::Move { from, to } = command else { return None };
+        // Nothing holds rank 3 back.
+        let front = fronts.get(state.tiles[from].unit?.rank as usize - 1)?;
+        front.shut[from].filter(|&steps| steps <= STEPS)?;
+        if state.tiles[to].side != Some(rival.side) {
+            if moved {
+                return None;
+            }
+            let (next, _) = apply(state, command).expect("the command is legal");
+            return (score + (cut(&next) - cut(state)).max(0) >= 0).then_some((0, command));
+        }
+        let (now, then) = (front.open[from]?, front.open[to]?);
+        (score >= 0 && now > STEPS && then < now).then_some((then + 1, command))
+    };
+    scores.iter().filter_map(steps).min_by_key(|&(steps, _)| steps).map(|(_, command)| command)
 }
 
 /// None for a tower that closes nothing dear, or that takes energy a unit needs.

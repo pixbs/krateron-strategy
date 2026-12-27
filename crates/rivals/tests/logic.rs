@@ -28,6 +28,26 @@ fn each_logic_plays_its_part() {
     assert_eq!(turn(Logic::Random, 50, 7), turn(Logic::Random, 50, 7));
 }
 
+/// Red stands behind towers and does nothing. Only tile 11 is open to rank 1: far from the unit on 55, and in reach
+/// of the red one on 10.
+#[test]
+fn a_unit_goes_around_towers() {
+    let text = "level 1 Held\nplanet 4\nland 1-2 5-7 9-23 51-52 55-63 65-66 68-70 148\nallow unit
+        rival blue greedy hostility 40\nred 10 12-13 23 58 60-62 65-66 68 70 148
+        blue 1-2 5-7 9 15-22 51-52 55-57 59\nbase 12 17\ntower 13 60 68 148\nhigh 2 19
+        red rank1 23 148\nred rank2 10\nblue rank1 55\nstock blue 0 20";
+    let level = read_levels(text).unwrap().remove(0);
+    let mut state = level.first.clone();
+    while state.turn < 2 {
+        state = apply(&state, Command::End).unwrap().0;
+        let mut mind = Mind::new(&state, level.rivals[0], 1);
+        while state.side == Side::Blue {
+            state = apply(&state, mind.choose(&state)).unwrap().0;
+        }
+    }
+    assert_eq!(state.tiles[11].side, Some(Side::Blue));
+}
+
 #[test]
 fn a_match_from_before_the_towers_plays_the_same() {
     let level = Free { size: 4, rivals: 1, sharp: 3, planet: 1 }.level();
