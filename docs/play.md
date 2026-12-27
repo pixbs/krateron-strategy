@@ -60,7 +60,7 @@ How they are drawn: `docs/interface.md`, "Parts".
 | 2 | A new unit costs ore | 2, 6 | All land | No unit at the start | 2, 2 |
 | 3 | A rival and his base | 3, 8 | No blue tile left | His base was taken | 2, 3 |
 | 4 | Rank 2 beats rank 1 | 3, 9 | No blue tile left | Cannot be won without it | 3, 4 |
-| 5 | Units eat energy, panels give it | 2, 6 | +2 energy a turn, nobody dark | Out of reach without panels | 2, 2 |
+| 5 | Units eat energy, panels give it | 2, 7 | +4 energy a turn, nobody dark | Out of reach without panels. Room for them is only over the neck | 2, 2 |
 | 6 | A drill turns energy into ore | 3, 13 | +5 ore a turn | Needs two running drills | 2, 4 |
 | 7 | Spires spread | 3, 12 | All land | Every spire was entered | 4, 4 |
 | 8 | Rank 3 beats rank 2 | 3, 10 | No blue tile left | His guard fell to rank 3 | 3, 5 |

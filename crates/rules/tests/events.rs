@@ -97,7 +97,9 @@ fn spires_alone_hold_no_base() {
 #[test]
 fn goal_of_energy() {
     let mut state = start(&campaign()[4], 1);
-    for command in [Command::Panels(0), Command::Panels(2), Command::End, Command::Panels(3)] {
+    let [neck, left, right, far] =
+        [(19, 4), (20, 3), (21, 1), (1, 0)].map(|(from, to)| Command::Move { from, to });
+    for command in [neck, left, right, Command::Panels(4), Command::End, far] {
         assert!(!forecast(&state).wins, "too early: {command:?}");
         state = apply(&state, command).unwrap().0;
     }

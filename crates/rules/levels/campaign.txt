@@ -75,17 +75,17 @@ blue rank1 1 4
 
 level 5 Hofsos
 idea panels
-line Units eat energy. Build panels.
+line Units eat energy. Land and panels give it.
 planet 2
 allow panels
 spread 0
-goal energy 2
-stock red 5 1
-land 0-4 19
-red 0-4 19
+goal energy 4
+stock red 3 2
+land 0-1 3-4 19-21
+red 19-21
 base 19
-red rank1 0
-red rank2 1 3-4
+panels 20-21
+red rank2 19-21
 
 level 6 Detunata
 idea drill
