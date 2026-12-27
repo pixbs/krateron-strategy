@@ -141,9 +141,7 @@ pub fn run(words: &[&str]) -> Outcome {
 /// So many planets of each kind of free play, each played once by every pairing.
 fn play_free(planets: u32) -> Outcome {
     let phone = screen("phone")?;
-    println!(
-        "size sides  land     view  | equals win, by seat     | good bot against random, short, greedy: won, usual turns, nothing ready"
-    );
+    println!("size sides  land     view    equals win, by seat  good bot against random, short, greedy");
     let sizes = Free::digits(&[]);
     for (size, rivals) in sizes.flat_map(|size| Free::digits(&[size]).map(move |rivals| (size, rivals))) {
         let level = |sharp: u32, planet: u32| Free { size, rivals, sharp, planet }.level();
