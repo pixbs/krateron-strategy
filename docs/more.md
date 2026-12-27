@@ -1,0 +1,131 @@
+# More to play
+
+What the game gets after 1.0: skills, as a small tree, and five new things they open. The issues of "M5 More to play" build from this page. A rule moves into `docs/rules.md` with the issue that builds it.
+Taken from games where a side learns what it may do: one tree for all sides, paid with the same ore as everything else, a price that grows. Nothing else was taken.
+
+## Where it exists
+
+| Match | Skills |
+|---|---|
+| Levels 1 to 17, the 53 recorded games | none. No line `skills`: no rule, column or sign of this page. `tests/golden` is not touched |
+| Levels 18 to 23, new | those taught so far. One new idea a level |
+| Free play (#37) | all nine, always |
+
+## Words
+
+| Word | What it is |
+|---|---|
+| skill | what a side has learnt. It holds for the whole match, in all its realms |
+| learn | pay ore for a skill |
+| chain, tier | three skills in a row: tier 1, 2, 3. There are three chains |
+| pipe | a skill on the screen, a slim column |
+| guard, crossing, again, harvest, deep drill | the five new things |
+
+## The tree
+
+| Chain | Tier 1 | Tier 2 | Tier 3 |
+|---|---|---|---|
+| Rank | Rank 2 | **Guard** | Rank 3 |
+| Energy | Panels | **Crossing** | **Again** |
+| Ore | Drill | **Harvest** | **Deep drill** |
+
+Four pipes open what 1.0 has. Five are new, in bold. Without a skill a side buys units of rank 1, moves and claims: level 2.
+
+| Id | Rule |
+|---|---|
+| R-SKL-01 | A level may list skills: `skills rank2 guard rank3 panels crossing again drill harvest deep`. A skill is listed only with the one before it in its chain. |
+| R-SKL-02 | What a listed skill opens exists for a side once it has learnt it. What is not listed is as `allow` says. What stands on the map works without the skill. |
+| R-SKL-03 | Learn: a command of the own turn, paid by one own realm that has a base. Tier 2 and 3 need the skill before them. It draws nothing. Undo takes it back. |
+| R-SKL-04 | Price: 4 ore for each tier, +1 for each skill the side has. |
+| R-SKL-05 | A level may give skills at the start: `learnt blue rank2 guard`. A side keeps its skills when it loses its base. |
+| R-SKL-06 | **Guard.** An own tile beside an own unit lets in only a rival's unit that could take that unit (R-UNIT-06, 07): rank 2 past rank 1, rank 3 past all. Several units beside it: the highest rank counts. |
+| R-SKL-07 | **Crossing.** The last step of a move (R-UNIT-04) may go over one tile of water onto a land tile beside that water, own or not. What the unit may enter there does not change. |
+| R-SKL-08 | **Again.** A unit that has used its move gets it back: 3 energy from its realm, +3 for each Again of this realm in this turn. |
+| R-SKL-09 | **Harvest.** A unit that clears spires (R-FOR-02) brings 2 ore to the realm the tile then belongs to. In the order of a move it comes after "cover cleared". |
+| R-SKL-10 | **Deep drill.** A drill that runs gives 3 ore instead of 2. |
+
+## The numbers, reckoned
+
+From `docs/rules.md` and the rival's own bar in `crates/rivals/src/value.rs`: a purchase may take 8 turns to pay back. Energy in ore: a drill makes 2 ore of 4 energy, 3 and the 1 of its tile. So 1 energy is 0.5 ore.
+
+- **Tier 1 costs 4.** A side starts with 5 ore (R-ECO-07). So the first turn is a choice: one skill and one unit (4 + 1), or two units (1 + 2) and 2 ore kept.
+- **+1 for each skill.** The game's own habit, as for drills and units. The same pipe costs 4, 5 or 6: the order is the choice. One chain alone: 4 + 9 + 14 = 27. Three first tiers: 4 + 5 + 6 = 15. All nine: 3 · 24 + (0 + … + 8) = 108.
+- **Nobody learns all in a usual match.** Land feeds about (tiles − units) / 4 drills, 2 ore each. Each costs 1 ore more than the last, so about half of them stand. On n = 5 a side grows from 5 to 63 tiles (60 % of 105) in about 20 turns (levels 14 and 16: 19 and 22). Ore a turn rises from 1 to about 12, near 0.6 · turn: 126, plus 5 at the start, about 130 in all. Eight units cost 1 + … + 8 = 36, six drills 2 + … + 7 = 27, ranks and panels about 20. About 50 ore are left: half the tree. On n = 6 (39 turns) all nine can be had.
+- **Tier 2 comes near turn 6, tier 3 near turn 11.** Drill on turn 1 (4), a drill on turn 2 (2): 3 ore a turn from then, 9 on turn 5. That is a tier 2, one turn later with a unit bought. A tier 3 costs 14 or 15: two turns of income at 7 ore a turn.
+- **Rank 2 first is a rush, and it can be answered.** Rank 2 and one rank up: 4 + 1, the whole first store. Bases lie at most 100° apart: 6 tiles on n = 4 (21 tiles go around), 7 on n = 5 (26). Outside its land a unit gains 1 tile a turn: at a base 4 tiles away on turn 5. The answer is a unit of rank 2 on the own base: 5 + 1 ore. The side that took Drill first has 6 ore on its turn 4 (1 left, +1, −2 for the drill, +3, +3). In time, if it looks.
+- **Guard, 9 or more.** A line held by rank 2 falls only to rank 3. A rival with Rank 2 then needs Guard himself and Rank 3, 9 + 14, and a rank up for 2: 25 ore against 9. Rank 3 takes rank 3, so no line holds for ever.
+- **Harvest gives 2, not 1.** Level 12 has 10 spires on 68 land, and 10 spires seed 1 a round (R-FOR-03). A side reaches about half: 5 tiles. At 2 ore that is 10, more than the price of 9. At 1 ore it is 5: never paid back. One cleared a turn is a drill's ore without its energy.
+- **No farm of spires.** A tile of spires kept on purpose seeds 0.1 a round: 0.2 ore. It costs the tile's 1 energy: 0.5 ore.
+- **Deep drill, 14 or more.** +1 ore for each drill that runs. Two drills: back in 7 turns, inside the bar. One: 14 turns, not worth it. Four: 3.5.
+- **Again costs energy, and more each time.** 3, 6, 9 energy are 1.5, 3, 4.5 ore. A fifth unit in a realm costs 5 ore and 1 energy a turn. So up to three second moves a turn are cheaper than one more unit, the fourth (12 energy, 6 ore) is not. The same 18 energy would run 4 drills: 8 ore. Speed or ore, not both.
+- **Crossing has no price in ore.** Around a bay of one tile the way is 3 tiles or more: it saves a unit 2 turns each time. Its 9 ore are the price of its tier. The measure decides, see "The rival".
+
+All of this is reckoned, not measured. The last issue of the milestone measures it with `cargo x play` and mends the numbers in one place.
+
+## On the screen
+
+No word is written. Everything is made of parts that `docs/interface.md` has.
+
+- **The way in.** Nothing chosen: place 2 carries the column `skills`. `up` when the side can pay for a skill, else `down` with the ore that is missing for the cheapest one. It never hops, and End does not wait for it. The line of a level and "something was lost" stand there before it.
+- **The screen.** The columns sink, nine pipes rise, the planet stays. Three groups of three, 8 apart. In a group the tiers rise like the pipes of an organ: the heights of the levels, with the tier for n.
+- **It fits.** Phone, picture 260 wide: 8 pipes of 24, the one in hand 52, two gaps of 8: 260. The pipe under the finger is `floor(x/w·9)`, 43 CSS pixels each. The tap that learns hits the one in hand: 78.
+- **In hand.** Its sign, and the tag with the price. Too dear: the tag is off and shows the missing ore, a tap shakes it.
+- **Three states**, those of the slim column. Learnt: light 2 wide. Can be learnt: white top. The skill before it is missing: closed.
+- **A tap** on the pipe in hand: learnt at once, light climbs in it. Undo stands at x = 0. A tap on the planet: back.
+- **The planet answers.** While a pipe is in hand the planet shows where it would count, with marks it has, in the tones "out": Guard, the rank needed on own tiles beside own units. Crossing, stones on the far shores. Again, lamps over units that are done. Harvest and Deep drill, `ore` over spires in reach and over drills.
+- **Rivals.** Under a pipe lies a stone for each rival that has it, in his colour with his cuts. In his turn the sign of what he learnt stands on his edge for one move. Guard needs nothing new: tiles a unit cannot enter show the rank it would need.
+- **Again.** A unit that is done, chosen: place 1 carries `again`, the tag shows energy. Too dear: off, with what is missing.
+- **New signs**, two sizes each: `skills`, `guard`, `crossing`, `again`, `harvest`, `deep`. Spoken, never drawn: Skills, Learn, Guard, Crossing, Again, Harvest, Deep drill.
+
+## Six levels
+
+One new idea a level, as in `docs/play.md`. What an earlier level taught is learnt at the start (R-SKL-05), so the new pipe is the only step. On the screen of the levels they are columns 18 to 23.
+
+| # | New idea | Skills listed | Won by | Proof that it was understood |
+|---|---|---|---|---|
+| 18 | Learn | Rank 2, Panels, Drill | No blue tile left | Out of reach without Rank 2 |
+| 19 | Guard | and Guard, Rank 3 | 60 % for 3 turns | Blue has more units of rank 2: never held without Guard |
+| 20 | Harvest | and Harvest | All land | Spires everywhere, 1 ore in the store: three times longer without |
+| 21 | Deep drill | and Deep drill | +7 ore a turn | Land that feeds two drills: 2 · 2 + 1 = 5 without, 2 · 3 + 1 = 7 with |
+| 22 | Crossing | and Crossing | No blue tile left | Blue sits behind one tile of water |
+| 23 | Again | all nine | No blue tile left | Three times longer without |
+
+## The rival
+
+- Learn is a command, `legal` lists it. `Random` takes it like any other.
+- `Short` and `Greedy` look one command ahead, and a state just after learning looks no better. So a skill is scored by what it opens, less its price:
+
+| Skill | Scored as |
+|---|---|
+| Rank 2, Rank 3, Panels, Drill | the best purchase it opens, as scored today |
+| Crossing | the best move it opens |
+| Again | each Again together with the move it buys |
+| Guard | own tiles that rival units in reach could enter now and not then, a tile's points each |
+| Harvest | 2 ore for each tile of spires its units reach in two turns |
+| Deep drill | one ore a turn for each drill that runs |
+
+- A need comes first: a rival's unit that no own unit can take, 3 tiles or nearer to own land, asks for the next skill of the chain of rank.
+- It never learns when the next upkeep would lack. Equal scores: hostility 50 or more takes the chain of rank, less takes ore.
+- Measured when it is built: `Greedy` with skills beats `Greedy` that may not learn in 7 of 10 matches. Every skill is learnt in at least 1 match of 10. None is the first skill in more than 6 of 10: else its price is wrong.
+
+## Left out
+
+| What | Why |
+|---|---|
+| Forks, lines between skills | A chain is read by place and height. Lines cost pixels and explain |
+| A price that grows with land or bases, a skill that makes skills cheaper | One habit for all prices: +1 for each there is |
+| A new kind of unit, a fourth thing to build, a wall | Five columns fit a phone, and each thing keeps its place for ever |
+| A base that guards, units that guard nobody's land | One rule for Guard |
+| Islands only Crossing reaches | The goal counts land. All land stays in reach on foot (#37) |
+| Sides with trees or first skills of their own | A side is a colour |
+| Fog, treaties, fights at a distance, strength in points | Another game |
+| Skills in levels 1 to 17, a switch for them in free play | The recorded games. One kind of free play |
+| The rival that looks ahead (#38), the second campaign (#42) | They stay in "Later". #38 then plans a whole chain |
+
+## Assumed
+
+- Nine skills in three chains of three, and these five new things. The owner asked for a tree and more to do, not for these.
+- The tree has its own screen, reached from the middle place. The gap of a missing thing is not a way in.
+- Free play starts with units of rank 1 only, as the tree asks.
+- Six more columns on the organ of the levels, not a second organ.
+- All work of this milestone starts after 1.0 (#36): it changes files the first four milestones still write.
