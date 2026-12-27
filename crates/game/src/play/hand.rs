@@ -112,6 +112,10 @@ impl Hand {
         if let Some(what) = self.buying.take()
             && self.places(game, what).contains(&at)
         {
+            if what == Purchase::Unit {
+                // Who buys a unit moves it next.
+                self.chosen = Some(Chosen::Unit(at));
+            }
             return Some(command(what, at));
         }
         if let Some((from, PLAYER, _)) = self.unit(game)

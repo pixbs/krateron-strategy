@@ -183,19 +183,19 @@ spires 10 13 17 20
 red rank1 3 24
 
 level 12 Svartifoss
-planet 5
+planet 4
 allow unit rank2 rank3 panels drill
 spread 10
 goal land 60 turns 3
-stock red 10 10
+stock red 2 5
 stock blue 1 5
 rival blue random hostility 30
-land 0-12 15 18 20-21 25-26 29-38 41-42 51-53 56-57 60 66-72 74 76-78 81-82 85-93 96-97 106 111 150 223-224 226 248
-red 5 90-91 224
-blue 0 36 51 56
-base 51 91
-spires 8 18 29-30 68-69 72 76-77 81
-red rank1 5
+land 0-5 8-9 12 15 21 23-26 29 35-36 39 45-46 55 58-62 65 148
+red 4 60-61 148
+blue 0 25 35 39
+base 25 61
+spires 9 23 45-46 55 58
+red rank1 4
 
 level 13 Postpile
 planet 5
