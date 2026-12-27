@@ -26,7 +26,8 @@ pub fn run() -> Outcome {
     cargo(&[&["build", "--target", "wasm32-unknown-unknown"], &build[..]].concat())?;
     let target = std::env::var("CARGO_TARGET_DIR").map_or_else(|_| root().join("target"), PathBuf::from);
     let built = target.join("wasm32-unknown-unknown/release/examples/times.wasm");
-    match Command::new("node").args(["-e", NODE]).arg(built).status() {
+    // At first a browser runs code that is built in haste, half as fast. After a moment it has better code: that counts.
+    match Command::new("node").args(["--no-liftoff", "-e", NODE]).arg(built).status() {
         Ok(status) if status.success() => Ok(()),
         Ok(_) => Err("failed: node".into()),
         Err(why) => Err(format!("node does not start: {why}")),

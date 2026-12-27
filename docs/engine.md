@@ -58,7 +58,9 @@ One picture, one thread, release, on an i7-12800H, in milliseconds. First the us
 
 - A phone three times slower: about 20 ms native, 27 in a browser at n = 4. Reckoned, no phone was measured.
 - `cargo x times` measures again, here and in the browser build under Node, each step and against limits. The best of several rounds counts.
-- Saves about half, for later: keep solids and shadows while only the glow moves.
+- The table is older than #142. That made a picture about a fifth quicker: n = 4 near on an Apple M4 from 3.65 to 2.95 native, from 4.4 to 3.6 in the browser build.
+- While only the glow moves, solids and shadows are kept: 1.5 and 1.9 there.
+- Tried in #142 without gain: sharing the points between faces (finding a corner is cheap, short rows of pixels are not), fewer tiles in the view of the sun. Leaving out faces that look away changes pictures.
 
 ## Still hard
 

@@ -64,12 +64,35 @@ fn main() {
     }
 }
 
+type Steps = Vec<(&'static str, f64)>;
+
+/// The shortest time that each step took in all rounds.
+fn best(painter: &mut Painter, scene: &Scene, only_glow: bool) -> Steps {
+    let round = || {
+        let mut last = outside::now();
+        let mut spent = Vec::new();
+        let done = |step| {
+            let now = outside::now();
+            spent.push((step, now - last));
+            last = now;
+        };
+        std::hint::black_box(painter.draw_timed(scene, only_glow, done));
+        spent
+    };
+    let shorter = |a: Steps, b: Steps| a.iter().zip(b).map(|(a, b)| (a.0, a.1.min(b.1))).collect();
+    std::iter::repeat_with(round).take(ROUNDS).reduce(shorter).unwrap_or_default()
+}
+
+fn sum(steps: &Steps) -> f64 {
+    steps.iter().map(|step| step.1).sum()
+}
+
 fn report(world: &load::World, zoom: f64, most: f64) -> String {
     let [a, b, c] = &world.layers;
     let mut painter = Painter::default();
     let mut detail = Detail::new(world.planet.tiles.len());
-    let mut steps: Vec<(&str, f64)> = Vec::new();
-    let mut whole = Vec::new();
+    let mut steps = Steps::new();
+    let (mut whole, mut glow) = (Vec::new(), 0.);
     for turn in 0..TURNS {
         let view = View { lon: turn as f64 * 360. / TURNS as f64, lat: 20., zoom };
         let camera = Camera::new(view, world.planet.radius, FRAME, None);
@@ -82,31 +105,20 @@ fn report(world: &load::World, zoom: f64, most: f64) -> String {
             time: turn as f32,
             glow: true,
         };
-        let mut best: Vec<(&str, f64)> = Vec::new();
-        for _ in 0..ROUNDS {
-            let mut last = outside::now();
-            let mut spent = Vec::new();
-            let mut done = |step| {
-                let now = outside::now();
-                spent.push((step, now - last));
-                last = now;
-            };
-            std::hint::black_box(painter.draw_timed(&scene, &mut done));
-            best = if best.is_empty() {
-                spent
-            } else {
-                best.iter().zip(spent).map(|(a, b)| (a.0, a.1.min(b.1))).collect()
-            };
-        }
-        whole.push(best.iter().map(|step| step.1).sum::<f64>());
+        let shortest = best(&mut painter, &scene, false);
+        glow += sum(&best(&mut painter, &scene, true)) / TURNS as f64;
+        whole.push(sum(&shortest));
         if steps.is_empty() {
-            steps = best.iter().map(|step| (step.0, 0.)).collect();
+            steps = shortest.iter().map(|step| (step.0, 0.)).collect();
         }
-        steps.iter_mut().zip(best).for_each(|(all, step)| all.1 += step.1 / TURNS as f64);
+        steps.iter_mut().zip(shortest).for_each(|(all, step)| all.1 += step.1 / TURNS as f64);
     }
     whole.sort_by(f64::total_cmp);
     let usual = whole[TURNS / 2];
     let word = if usual > most { "TOO SLOW" } else { "" };
     let steps: String = steps.iter().map(|(step, spent)| format!(" {step} {spent:.2}")).collect();
-    format!("{usual:5.2} ms, worst {:5.2}, most {most:4.1} {word:8} |{steps}", whole[TURNS - 1])
+    format!(
+        "{usual:5.2} ms, worst {:5.2}, most {most:4.1} {word:8} |{steps} | glow alone {glow:.2}",
+        whole[TURNS - 1]
+    )
 }

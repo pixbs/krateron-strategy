@@ -6,9 +6,9 @@ use crate::raster::Weights;
 use crate::scene::{Joints, Part};
 use crate::shadow::{ShadowMap, Sunspot};
 use crate::sight::Sight;
-use crate::solid::{Needle, SMALL, Solids};
+use crate::solid::{Drawn, Needle, SMALL, Solids};
 use crate::steps::Field;
-use crate::{Colour, Face, Vec3};
+use crate::{Colour, Face, Mesh, Vec3};
 
 /// One pixel. `is` holds the tone in its lowest three bits, the way the face looks in the next two, then the marks below.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
@@ -65,12 +65,13 @@ fn pack(height: f32) -> u16 {
     ((height + 64.).clamp(0., 255.) * 256.) as u16
 }
 
-/// Paints every pixel; `faces` keeps what has been painted, one list for each layer.
+/// Paints every pixel; `faces` keeps what has been painted, one list for each layer, and `planes` each triangle.
 pub fn paint(
     sight: &Sight,
     sun: &ShadowMap,
     solids: &Solids,
     faces: &mut [Vec<Look>; 3],
+    planes: &mut Vec<Plane>,
     out: &mut Field<Look>,
 ) {
     let camera = sight.camera;
@@ -79,37 +80,19 @@ pub fn paint(
         list.clear();
         list.resize(mesh.faces.len(), Look::default());
     }
-    let (mut last, mut plane) = (0, Plane::default());
+    planes.clear();
+    planes.resize(solids.drawn.len(), Plane::default());
     for y in 0..camera.height as i32 {
         let from = solids.shows.at(0, y);
-        for (x, i) in (from..from + camera.width).enumerate() {
-            let shown = solids.shows.cells[i];
-            if shown == 0 {
-                continue;
-            }
-            if shown != last {
-                last = shown;
-                let drawn = &solids.drawn[shown as usize - 1];
+        let row = from..from + camera.width;
+        let pixels = solids.shows.cells[row.clone()].iter().zip(&mut out.cells[row]);
+        for (x, (shown, pixel)) in pixels.enumerate().filter(|(_, (shown, _))| **shown != 0) {
+            let plane = &mut planes[*shown as usize - 1];
+            if plane.look.is == 0 {
+                let drawn = &solids.drawn[*shown as usize - 1];
                 let layer = usize::from(drawn.layer);
-                let mesh = sight.scene.layers[layer];
-                let face = &mesh.faces[drawn.face as usize];
-                let look = &mut faces[layer][drawn.face as usize];
-                if look.is == 0 {
-                    let end = face.first as usize + usize::from(face.count);
-                    *look = paint_face(sight, sun, face, mesh.points[end - 1].height);
-                }
-                let first = face.first as usize;
-                let second = first + usize::from(drawn.second);
-                let points = [first, second, second + 1].map(|k| mesh.points[k]);
-                plane = Plane {
-                    look: *look,
-                    weights: Some(Weights::new(drawn.corners)),
-                    near: drawn.corners.map(|c| c.value),
-                    points: points.map(|p| sun.place(p.at + face.normal * 0.18)),
-                    heights: points.map(|p| p.height),
-                    turned: face.normal.dot(camera.sun) > 0.1,
-                    even: points[0].height == points[1].height && points[0].height == points[2].height,
-                };
+                let (mesh, place) = (sight.scene.layers[layer], drawn.face as usize);
+                *plane = Plane::new(sight, sun, mesh, drawn, &mut faces[layer][place]);
             }
             let mut look = plane.look;
             if !plane.even || look.has(OPEN) {
@@ -124,16 +107,16 @@ pub fn paint(
                     look.is |= tone(&sight.scene.planet.materials[look.material()].top, lit) | mark(lit, LIT);
                 }
             }
-            out.cells[i] = look;
+            *pixel = look;
         }
     }
 }
 
 /// A triangle, ready to tell what lies in each of its pixels.
-#[derive(Default)]
-struct Plane {
+#[derive(Clone, Copy, Default)]
+pub struct Plane {
     look: Look,
-    weights: Option<Weights>,
+    weights: Weights,
     near: [f32; 3],
     /// Its corners as the sun sees them, a little above the ground.
     points: [Sunspot; 3],
@@ -143,9 +126,28 @@ struct Plane {
 }
 
 impl Plane {
+    fn new(sight: &Sight, sun: &ShadowMap, mesh: &Mesh, drawn: &Drawn, look: &mut Look) -> Self {
+        let face = &mesh.faces[drawn.face as usize];
+        let first = face.first as usize;
+        if look.is == 0 {
+            *look = paint_face(sight, sun, face, mesh.points[first + usize::from(face.count) - 1].height);
+        }
+        let second = first + usize::from(drawn.second);
+        let points = [first, second, second + 1].map(|k| mesh.points[k]);
+        Self {
+            look: *look,
+            weights: Weights::new(drawn.corners),
+            near: drawn.corners.map(|c| c.value),
+            points: points.map(|p| sun.place(p.at + face.normal * 0.18)),
+            heights: points.map(|p| p.height),
+            turned: face.normal.dot(sight.camera.sun) > 0.1,
+            even: points[0].height == points[1].height && points[0].height == points[2].height,
+        }
+    }
+
     /// The part of each corner in the middle of a pixel, as seen by the eye.
     fn parts(&self, x: i32, y: i32) -> [f32; 3] {
-        let [b, c] = self.weights.map_or([0.; 2], |w| w.at(x, y));
+        let [b, c] = self.weights.at(x, y);
         let parts = [(1. - b - c) * self.near[0], b * self.near[1], c * self.near[2]];
         let whole = 1. / (parts[0] + parts[1] + parts[2]);
         parts.map(|p| p * whole)
