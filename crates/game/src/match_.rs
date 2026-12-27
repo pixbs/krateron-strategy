@@ -72,6 +72,8 @@ pub struct Tally {
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct Lost {
     pub units: Vec<TileId>,
+    /// Those of them that went dark.
+    pub dark: Vec<TileId>,
     pub land: Vec<TileId>,
     /// From where to where.
     pub bases: Vec<(TileId, TileId)>,
@@ -362,6 +364,11 @@ impl Tally {
 impl Lost {
     fn add(&mut self, events: &[Event], before: &State) {
         for event in events {
+            if let Event::Dark { at, unit } = event
+                && unit.side == PLAYER
+            {
+                self.dark.push(*at);
+            }
             match *event {
                 Event::Taken { at, unit, .. } | Event::Dark { at, unit } if unit.side == PLAYER => {
                     self.units.push(at);

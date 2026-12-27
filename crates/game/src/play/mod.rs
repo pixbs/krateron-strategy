@@ -24,7 +24,7 @@ use kit::{Picture, Tone};
 use planet::build::marks::Marks;
 use rules::{Command, Event, Purchase, Side, State, TileId};
 
-use crate::match_::{Match, PLAYER, begin, find};
+use crate::match_::{Match, PLAYER, begin, find, played};
 use crate::place::{self, Frame, Go, Place, Shared};
 use crate::sound::{Ear, Sound};
 use crate::{Control, Input, Key, controls};
@@ -61,6 +61,8 @@ pub(crate) struct Play {
     line: Line,
     small: Small,
     talk: Talk,
+    /// Whin has something to say as soon as nothing moves.
+    waits: bool,
     /// What the player did last, as long as it moves.
     moving: Option<Motion>,
     /// Where the last command drove a rival's base to: the stones of the way lie there until the next one.
@@ -96,6 +98,8 @@ enum Begin {
     Left,
     /// A match for a scene, and what is in hand.
     Scene(Box<Match>),
+    /// The same, and Whin speaks in it.
+    Told(Box<Match>),
 }
 
 impl Play {
@@ -131,6 +135,7 @@ impl Play {
             line: Line::default(),
             small: Small::default(),
             talk: Talk::default(),
+            waits: false,
             moving: None,
             fled: Vec::new(),
             watch: None,
@@ -153,6 +158,10 @@ impl Play {
         let first = match self.begin.take() {
             None => return,
             Some(Begin::Left) => return self.again(shared),
+            Some(Begin::Told(game)) => {
+                shared.save.playing = Some(*game);
+                return self.again(shared);
+            }
             Some(Begin::Scene(game)) => {
                 let first = game.state().clone();
                 shared.save.playing = Some(*game);
@@ -178,7 +187,7 @@ impl Play {
     fn again(&mut self, shared: &Shared) {
         let Some(game) = &shared.save.playing else { return };
         if let Some(level) = find(&shared.levels, game.level()) {
-            self.stage = Some(Stage::new(&level.first));
+            self.stage = Some(Stage::new(&played(level, game.is_hard()).first));
         }
         self.teach = Teach::of(shared);
         (self.small, self.talk) = Default::default();
@@ -284,13 +293,32 @@ impl Play {
     }
 
     fn view<'a>(&self, game: &'a Match) -> View<'a> {
-        let way = if self.covered() || self.arrives() { Way::Taken } else { Way::Open };
+        let way = if self.covered() || self.arrives() || self.waits { Way::Taken } else { Way::Open };
         View { way, ..self.hand.view(game) }
     }
 
     /// The skills or Whin have the screen.
     fn covered(&self) -> bool {
         self.tree.is_there() || self.talk.speaks()
+    }
+
+    /// Whin comes if it is the moment for him, and the planet turns to what he speaks of. True if he does.
+    fn talks(&mut self, shared: &Shared) -> bool {
+        self.waits = false;
+        let Some(stage) = self.stage.as_mut().filter(|stage| !stage.arrives()) else { return false };
+        if self.tree.is_there() || self.talk.speaks() {
+            return false;
+        }
+        let Some(speech) = self.teach.speech(shared) else { return false };
+        let moves = self.moving.is_some() || stage.next() == Some(0.0);
+        if moves || self.talk.is_touched() {
+            self.waits = true;
+            return false;
+        }
+        self.line.answer(None);
+        self.calls = None;
+        self.talk.begin(speech, stage, &Zones::new(&shared.screen));
+        true
     }
 
     fn arrives(&self) -> bool {
@@ -330,7 +358,7 @@ impl Play {
 
     /// What stands in the line now: the last answer, the column under the finger, help, what is chosen.
     fn says(&self, game: &Match) -> Option<Words> {
-        if game.state().side != PLAYER || game.state().winner.is_some() {
+        if game.state().side != PLAYER || game.state().winner.is_some() || self.talk.speaks() {
             return None;
         }
         let pressed = || line::pressed(game, &self.hand, self.hud.pressed());
@@ -598,6 +626,7 @@ fn ghost(stage: &mut Stage, now: &State, with: &State, marks: &Marks, room: Room
 impl Place for Play {
     fn input(&mut self, shared: &mut Shared, input: Input) {
         self.ready(shared);
+        self.talk.count(input);
         if matches!(input, Input::Press { .. } | Input::Key(_)) {
             self.teach.touched();
         }
@@ -627,8 +656,10 @@ impl Place for Play {
                 if self.ending.is_some() && runs {
                     self.again(shared);
                 }
-                if shared.save.playing.as_ref().is_some_and(|game| game.kept().is_empty()) {
+                let fresh = shared.save.playing.as_ref().is_some_and(|game| game.kept().is_empty());
+                if fresh && !self.teach.is_fresh() {
                     self.teach = Teach::of(shared);
+                    self.talk.stop();
                 }
                 return;
             }
@@ -642,8 +673,10 @@ impl Place for Play {
             self.turn(&zones, input);
             return;
         }
-        let Some(stage) = &mut self.stage else { return };
-        if self.talk.input(shared, stage, input) || self.talk.speaks() {
+        if self.talk.speaks() {
+            if let Some(speech) = self.talk.input(shared, input) {
+                self.teach.heard(shared, speech);
+            }
             return;
         }
         let Some(game) = &shared.save.playing else { return };
@@ -717,6 +750,10 @@ impl Place for Play {
         let before = beat(self.time);
         self.time += seconds;
         let mut fresh = self.planet(game, seconds, Room::of(&zones), still);
+        if !paused && !watches && self.talks(shared) {
+            fresh |= self.planet(game, 0.0, Room::of(&zones), still);
+        }
+        fresh |= self.talk.step(seconds, still);
         fresh |= shared.stale || self.changed || self.moved || (!still && beat(self.time) != before);
         self.changed = false;
         let calls = self.call(seconds);
@@ -727,10 +764,10 @@ impl Place for Play {
         if !paused {
             moves |= calls | self.hud.step(&view, &zones, seconds, still);
         }
-        fresh |= self.teach.step(game, seconds);
+        // Who reads him is not lost.
+        fresh |= self.teach.step(game, if self.talk.speaks() { 0.0 } else { seconds });
         if let Some(stage) = &self.stage {
             fresh |= self.small.step(shared, stage, seconds);
-            fresh |= self.talk.step(shared, stage, seconds);
         }
         self.line.step(seconds);
         fresh |= self.line.show(self.says(game));
@@ -751,6 +788,7 @@ impl Place for Play {
                 self.teach.first(game, &mut signs);
                 // Nothing is bought while the pipes stand there, and no more than three things are hinted at.
                 signs.retain(|sign| !self.tree.is_there() || matches!(sign.name, "lamp" | "dark"));
+                signs.retain(|sign| !self.talk.speaks() || self.talk.is_about(sign.at));
                 let hints = self.tree.in_hand().map_or(Vec::new(), |skill| hints::signs(game.state(), skill));
                 for hint in hints {
                     if !signs.iter().any(|sign| sign.at == hint.at) {
@@ -786,7 +824,7 @@ impl Place for Play {
                 }
                 self.hud.draw_columns(picture, &zones);
                 self.tree.draw(picture, game, &zones);
-                self.talk.draw(picture, shared, &zones);
+                self.talk.draw(picture, &zones, still);
                 if let Some(watch) = &self.watch {
                     watch.draw_edge(picture, still);
                     watch.draw_learnt(picture, &zones);
@@ -812,7 +850,7 @@ impl Place for Play {
             _ if self.pause.is_open() => self.pause.controls(shared, &zones),
             _ if let Some(ending) = &self.ending => ending.controls(&zones),
             _ if self.arrives() => Vec::new(),
-            _ if self.talk.speaks() => self.talk.controls(shared, &zones),
+            _ if self.talk.speaks() => self.talk.controls(&zones),
             Some(game) if self.tree.is_open() => {
                 let mut controls = self.tree.controls(game, &zones);
                 controls.extend(self.hud.controls(&self.view(game), &zones));
@@ -863,14 +901,13 @@ impl Place for Play {
             _ if self.pause.is_open() => self.pause.said(shared, &zones),
             _ if let Some(ending) = &self.ending => ending.said(&zones),
             Some(game) => {
-                let level = find(&shared.levels, game.level());
                 let focus = self.focus.and_then(|at| self.controls(shared).get(at).map(|c| c.name.clone()));
                 let focus = focus.unwrap_or_else(|| self.tree.said(game));
                 let mut said = vec![focus];
-                said.extend(controls::said(game, &self.hand, level.and_then(|level| level.line.as_deref())));
-                said.extend(self.line.said(shared));
+                said.extend(controls::said(game, &self.hand));
+                said.extend(self.line.said());
                 said.extend(self.small.said(shared));
-                said.extend(self.talk.said(shared));
+                said.extend(self.talk.said());
                 said
             }
             None => Vec::new(),

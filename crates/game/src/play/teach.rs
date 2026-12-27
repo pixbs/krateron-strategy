@@ -1,17 +1,19 @@
-//! One new idea in each of the first eleven levels: its line, what calls first, help after wrong taps.
+//! What a planet teaches: when Whin speaks and of what, his last word as help, what calls first.
 
-use rules::{Command, Cover, Level, Purchase, Skill, Store, TileId, campaign, neighbours};
+use rules::{
+    Command, Cover, Goal, Level, Purchase, Side, Skill, State, Store, TileId, campaign, neighbours, planets,
+};
 
 use super::hand::Hand;
 use super::hud::Chosen;
-use super::pause::HOLD;
 use super::signs::Sign;
-use super::{Begin, Play};
-use crate::match_::{Match, PLAYER, find};
+use super::talk::Speech;
+use super::{Begin, Play, keep, skills};
+use crate::match_::{Match, PLAYER, find, played};
 use crate::place::{Place, Shared};
 use crate::scenes::Scene;
 
-/// Seconds without a tap until the line comes back.
+/// Seconds without a tap until the last word of Whin stands in the line.
 const QUIET: f64 = 8.0;
 /// Wrong taps in a row until it does.
 const WRONG: u32 = 2;
@@ -28,10 +30,124 @@ pub(crate) enum Missed {
     Column(usize),
 }
 
+/// When Whin speaks: `docs/play.md`, "Whin". `win` belongs to the end.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum Moment {
+    Start,
+    Base,
+    Dark,
+    Warn,
+    Energy,
+    Claim,
+    Ore,
+    Skill,
+    Rival,
+}
+
+impl Moment {
+    /// The most urgent first. The start stands before them all: nothing has happened yet.
+    const ALL: [Moment; 9] = [
+        Moment::Start,
+        Moment::Base,
+        Moment::Dark,
+        Moment::Warn,
+        Moment::Energy,
+        Moment::Claim,
+        Moment::Ore,
+        Moment::Skill,
+        Moment::Rival,
+    ];
+
+    /// As a planet writes it behind `say`.
+    fn word(self) -> &'static str {
+        match self {
+            Moment::Start => "start",
+            Moment::Base => "base",
+            Moment::Dark => "dark",
+            Moment::Warn => "warn",
+            Moment::Energy => "energy",
+            Moment::Claim => "claim",
+            Moment::Ore => "ore",
+            Moment::Skill => "skill",
+            Moment::Rival => "rival",
+        }
+    }
+
+    /// Nobody wins a planet without it, so who has won the one that tells it knows.
+    fn is_sure(self) -> bool {
+        matches!(self, Moment::Start | Moment::Claim | Moment::Ore | Moment::Rival)
+    }
+
+    /// Where it is seen now, None if this is not the moment. All of it comes from the match, so one that was left
+    /// has it again. `first`: how the planet began.
+    fn seen(self, game: &Match, first: &State) -> Option<TileId> {
+        let (state, answers) = (game.state(), game.answers());
+        match self {
+            Moment::Start => {
+                let unit = answers.useful.units.first().copied();
+                unit.or_else(|| Some(skills::payer(game)?.0)).filter(|_| game.kept().is_empty())
+            }
+            Moment::Base => game.lost().bases.last().map(|(_, to)| *to),
+            Moment::Dark => game.lost().dark.first().copied(),
+            Moment::Warn => front(state, strongest(state).filter(|side| is_near(state, *side))?),
+            Moment::Energy => answers.dark.first().copied(),
+            Moment::Claim => match game.kept().last() {
+                Some(Command::Move { to, .. }) => {
+                    Some(*to).filter(|to| first.tiles[*to].side != Some(PLAYER))
+                }
+                _ => None,
+            },
+            Moment::Ore => answers.useful.bases.first().copied(),
+            Moment::Skill => {
+                let (base, ore) = skills::payer(game)?;
+                let price = skills::price(game, skills::cheapest(game)?);
+                (ore >= price).then_some(base)
+            }
+            Moment::Rival => front(state, strongest(state).filter(|_| game.tally().turns > 0)?),
+        }
+    }
+}
+
+fn land(state: &State, side: Side) -> usize {
+    state.tiles.iter().filter(|tile| tile.side == Some(side)).count()
+}
+
+/// The rival with the most land.
+fn strongest(state: &State) -> Option<Side> {
+    state.sides.iter().copied().filter(|side| *side != PLAYER).max_by_key(|side| land(state, *side))
+}
+
+/// He has two thirds of the land he needs, or a turn of the count.
+fn is_near(state: &State, side: Side) -> bool {
+    // R-VIC-03: where the player needs something else, a rival still wins with 60.
+    let percent = if let Goal::Land { percent, .. } = state.goal { percent as usize } else { 60 };
+    let all = state.tiles.iter().filter(|tile| tile.land).count();
+    state.streak[side as usize] > 0 || land(state, side) * 300 >= percent * all * 2
+}
+
+/// His tile with the most of the player's land around it.
+fn front(state: &State, side: Side) -> Option<TileId> {
+    let his = (0..state.tiles.len()).filter(|at| state.tiles[*at].side == Some(side));
+    his.max_by_key(|at| {
+        neighbours(state.n, *at).iter().filter(|at| state.tiles[**at].side == Some(PLAYER)).count()
+    })
+}
+
+/// When he spoke last. He rests until a command was given, or until the next turn.
+#[derive(Clone, Copy)]
+enum Spoke {
+    Start,
+    Turn(u32),
+}
+
 /// What the level teaches, and how the player gets on with it. The default teaches nothing.
 #[derive(Default)]
 pub(crate) struct Teach {
     idea: String,
+    /// Whin speaks here: on the planets of the map.
+    speaks: bool,
+    spoke: Option<Spoke>,
+    /// His last word in this match.
     line: String,
     /// Nothing was done in this level yet.
     fresh: bool,
@@ -50,20 +166,65 @@ impl Teach {
         let Some(level) = find(&shared.levels, game.level()) else {
             return Self::default();
         };
-        let fresh = game.kept().is_empty();
         Self {
-            line: level.line.as_deref().unwrap_or(HOLD).to_owned(),
-            fresh,
-            shown: fresh,
+            fresh: game.kept().is_empty(),
+            speaks: level.gives.is_some(),
             idea: level.idea.clone().unwrap_or_default(),
             ..Self::default()
         }
     }
 
-    /// Any tap or key. Only the line of a level that has just begun outlives it.
+    pub fn is_fresh(&self) -> bool {
+        self.fresh
+    }
+
+    /// What Whin has to say now.
+    pub fn speech(&self, shared: &Shared) -> Option<Speech> {
+        let game = shared.save.playing.as_ref().filter(|game| self.speaks && own_turn(game))?;
+        let rests = self.spoke.is_some_and(|spoke| match spoke {
+            Spoke::Start => game.kept().is_empty(),
+            Spoke::Turn(turn) => turn == game.state().turn,
+        });
+        let level = find(&shared.levels, game.level()).filter(|_| !rests)?;
+        let here = played(level, game.is_hard());
+        let tell = |moment: Moment| {
+            let word = moment.word();
+            let key = if moment == Moment::Start { format!("{word}{}", level.id) } else { word.to_owned() };
+            if shared.save.heard.contains(&key) {
+                return None;
+            }
+            let tells = |level: &&Level| level.says.iter().any(|(at, _)| at == word);
+            let from = Some(here).filter(tells).or_else(|| planets().iter().find(tells))?;
+            if moment.is_sure() && shared.save.has_won(from) {
+                return None;
+            }
+            let at = moment.seen(game, &here.first)?;
+            let pages =
+                from.says.iter().filter(|(at, _)| at == word).map(|(_, words)| words.clone()).collect();
+            let low = matches!(moment, Moment::Base | Moment::Dark);
+            Some(Speech { key, pages, low, at })
+        };
+        Moment::ALL.iter().find_map(|&moment| {
+            let near = || Moment::Warn.seen(game, &here.first).is_some();
+            // Who has not met him yet hears of him and of the goal first.
+            let meets = if moment == Moment::Warn { tell(Moment::Rival).filter(|_| near()) } else { None };
+            meets.or_else(|| tell(moment))
+        })
+    }
+
+    /// He has said it, and his last word is the help from now on.
+    pub fn heard(&mut self, shared: &mut Shared, speech: Speech) {
+        let Some(game) = &shared.save.playing else { return };
+        let turn = Spoke::Turn(game.state().turn);
+        self.spoke = Some(if game.kept().is_empty() { Spoke::Start } else { turn });
+        self.line = speech.pages.last().cloned().unwrap_or_default();
+        shared.save.heard.insert(speech.key);
+        keep(shared);
+    }
+
+    /// Any tap or key.
     pub fn touched(&mut self) {
-        self.quiet = 0.0;
-        self.shown &= self.fresh;
+        (self.quiet, self.shown) = (0.0, false);
     }
 
     /// A command was carried out.
@@ -224,13 +385,13 @@ pub(crate) const SCENES: &[Scene] = &[
 mod tests {
     use std::collections::BTreeSet;
 
-    use kit::Tone;
+    use kit::Picture;
     use rules::legal;
 
     use super::*;
     use crate::play::hud::{Hud, Press, Zones};
     use crate::play::signs;
-    use crate::{Game, Input, Screen};
+    use crate::{Input, Key, Screen};
 
     const PHONE: Screen = Screen { width: 780, height: 1688, density: 2.0, covered: [47.0, 0.0, 34.0, 0.0] };
 
@@ -334,36 +495,202 @@ mod tests {
         }
     }
 
-    /// Taps in the middle of the head of a column.
-    fn press(game: &mut Game, name: &str) {
-        let controls = game.controls();
-        let [x, y, ..] = controls.iter().find(|control| control.name == name).unwrap().place;
-        let (x, y) = ((x + 26) as f32 * 3.0, (y + 12) as f32 * 3.0);
-        game.input(Input::Press { id: 1, x, y });
-        game.input(Input::Release { id: 1, x, y });
-        game.frame(0.0);
-        game.frame(0.0);
+    /// A match on a phone, played by the names of its controls.
+    struct Seat {
+        play: Play,
+        shared: Shared,
+        picture: Picture,
+        /// What he said, and in which turn.
+        told: Vec<(u32, String)>,
+    }
+
+    impl Seat {
+        fn new(play: Play, saved: Option<&str>, level: Option<Level>) -> Self {
+            let mut shared = Shared { screen: PHONE, ..Shared::new(saved) };
+            shared.levels.extend(level);
+            // Things move only in a first match: to draw that takes long.
+            shared.still = saved.is_some();
+            shared.calm = shared.still;
+            let picture = PHONE.picture();
+            let mut new = Self { play, shared, picture, told: Vec::new() };
+            new.rest();
+            new
+        }
+
+        fn game(&self) -> &Match {
+            self.shared.save.playing.as_ref().unwrap()
+        }
+
+        /// What Whin says now.
+        fn whin(&self) -> Option<String> {
+            self.play
+                .said(&self.shared)
+                .into_iter()
+                .find_map(|line| Some(line.strip_prefix("Whin: ")?.into()))
+        }
+
+        fn pass(&mut self, seconds: f64) {
+            for _ in 0..(seconds * 20.0).round() as u32 {
+                self.play.frame(&mut self.shared, 0.05, &mut self.picture);
+                let lines = self.play.line.said();
+                assert!(!self.play.talk.speaks() || lines.is_empty(), "two that speak: {lines:?}");
+                assert!(
+                    !self.play.talk.speaks() || self.play.moving.is_none(),
+                    "he speaks while a unit walks"
+                );
+                if let Some(words) =
+                    self.whin().filter(|words| Some(words) != self.told.last().map(|(_, last)| last))
+                {
+                    self.told.push((self.game().state().turn, words));
+                }
+            }
+        }
+
+        /// Until it is the player's turn, and all that moves had its time.
+        fn rest(&mut self) {
+            self.pass(1.5);
+            while !own_turn(self.game()) && self.game().winner().is_none() {
+                self.pass(0.5);
+            }
+            self.pass(1.5);
+        }
+
+        fn press(&mut self, name: &str) {
+            let controls = self.play.controls(&self.shared);
+            let at = controls.iter().position(|control| control.name == name);
+            let at = at.unwrap_or_else(|| panic!("no {name}"));
+            Place::press(&mut self.play, &mut self.shared, at);
+            self.rest();
+        }
+
+        fn go_on(&mut self) {
+            while self.whin().is_some() {
+                self.press("Go on");
+            }
+        }
+
+        /// A unit takes free land, or else some of the rival's.
+        fn claim(&mut self) {
+            let (state, answers) = (self.game().state(), self.game().answers());
+            let units = answers.useful.units.iter().map(|&unit| (unit, &answers.ways(unit).unwrap().claim));
+            let ways = units.flat_map(|(unit, claim)| claim.iter().map(move |&to| (unit, to)));
+            let (unit, to) = ways.min_by_key(|(_, to)| state.tiles[*to].side.is_some()).unwrap();
+            for at in [unit, to] {
+                self.play.choose(&mut self.shared, at);
+            }
+            self.rest();
+        }
+    }
+
+    /// What Stolpen says at a moment.
+    fn words(moment: &str) -> Vec<String> {
+        let says = planets()[0].says.iter().filter(|(at, _)| at == moment);
+        says.map(|(_, words)| words.clone()).collect()
     }
 
     #[test]
-    fn the_line_goes_with_the_first_command_and_comes_back_after_a_while() {
-        let mut game = Game::scene("level-1").unwrap();
-        game.input(Input::Still(true));
-        game.input(Input::Screen(PHONE));
-        game.frame(0.0);
-        let written = |game: &Game| {
-            let places = (95..115).flat_map(|y| (10..190).map(move |x| (x, y)));
-            places.filter(|&(x, y)| game.picture().at(x, y) == Some(Tone::Night)).count() > 0
+    fn whin_tells_stolpen_while_it_is_played() {
+        // It takes all the land here to win, or the match may end before he is through.
+        let mut stolpen = planets()[0].clone();
+        stolpen.first.goal = Goal::Land { percent: 100, turns: 1 };
+        let mut seat = Seat::new(Play::start(31, false), None, Some(stolpen));
+        for page in words("start") {
+            assert_eq!(seat.whin(), Some(page));
+            assert_eq!(seat.play.controls(&seat.shared).len(), 1, "only he can be pressed");
+            seat.press("Go on");
+        }
+        assert_eq!(seat.whin(), None);
+        assert!(seat.play.controls(&seat.shared).iter().any(|control| control.name == "End turn"));
+        seat.claim();
+        assert_eq!(seat.whin(), words("claim").pop());
+        for _ in 0..2 {
+            seat.go_on();
+            seat.press("End turn");
+        }
+        let turns = [("start", 0), ("claim", 0), ("ore", 1), ("rival", 2)];
+        let told = turns.iter().flat_map(|(at, turn)| words(at).into_iter().map(|page| (*turn, page)));
+        assert_eq!(seat.told, told.collect::<Vec<_>>());
+    }
+
+    const HEARD: &str = "heard start31 claim ore rival warn energy dark base skill\n";
+
+    #[test]
+    fn who_has_heard_it_all_sees_nothing_of_him() {
+        for saved in [HEARD, "best 31 100\nheard warn energy dark base skill\n"] {
+            let mut seat = Seat::new(Play::start(31, false), Some(saved), None);
+            seat.pass(QUIET);
+            seat.claim();
+            while seat.game().winner().is_none() {
+                seat.press("End turn");
+            }
+            assert_eq!(seat.told, []);
+        }
+    }
+
+    #[test]
+    fn a_match_that_was_left_has_him_again() {
+        let mut seat = Seat::new(Play::start(31, false), Some(""), None);
+        seat.press("Go on");
+        let first = |saved: &str| Seat::new(Play::left(), Some(saved), None).whin();
+        assert_eq!(first(&seat.shared.save.to_string()), Some(words("start").remove(0)));
+        seat.go_on();
+        assert!(!words("start").contains(&first(&seat.shared.save.to_string()).unwrap_or_default()));
+        seat.claim();
+        assert_eq!(first(&seat.shared.save.to_string()), words("claim").pop());
+        // Begun anew while he speaks: that land is not there any more.
+        seat.play.input(&mut seat.shared, Input::Key(Key::Back));
+        seat.pass(0.5);
+        seat.press("Again");
+        assert_eq!(seat.game().kept().len(), 0);
+        assert_ne!(seat.whin(), words("claim").pop());
+    }
+
+    #[test]
+    fn his_last_word_helps_after_a_while_and_after_two_wrong_taps() {
+        let mut seat = Seat::new(Play::start(31, false), Some(""), None);
+        while seat.whin().is_some() {
+            // Enter and Space do it too.
+            let key = if seat.told.len() == 1 { Key::Accept } else { Key::End };
+            seat.play.input(&mut seat.shared, Input::Key(key));
+            seat.rest();
+        }
+        assert_eq!(seat.game().kept().len(), 0);
+        let last = words("start").pop().unwrap();
+        let helps = |seat: &Seat| seat.play.line.said().contains(&last);
+        assert!(!helps(&seat));
+        seat.pass(QUIET);
+        assert!(helps(&seat));
+        seat.play.input(&mut seat.shared, Input::Key(Key::Right));
+        seat.pass(0.5);
+        assert!(!helps(&seat));
+        for _ in 0..WRONG {
+            assert!(!helps(&seat));
+            seat.play.input(&mut seat.shared, Input::Key(Key::Right));
+            seat.play.hand(&mut seat.shared, None);
+            seat.pass(0.1);
+        }
+        assert!(helps(&seat));
+    }
+
+    #[test]
+    fn the_most_urgent_comes_first() {
+        let first = |scene: &str, heard: &str| {
+            let mut shared = Shared { screen: PHONE, still: true, ..Shared::new(Some(heard)) };
+            let mut place = crate::scenes::open(scene).unwrap();
+            place.frame(&mut shared, 0.0, &mut PHONE.picture());
+            place.said(&shared).into_iter().find_map(|line| Some(line.strip_prefix("Whin: ")?.to_owned()))
         };
-        assert!(written(&game));
-        press(&mut game, "End turn");
-        assert!(!written(&game));
-        game.frame(QUIET - 1.0);
-        assert!(!written(&game));
-        assert!(game.frame(1.0).fresh);
-        assert!(written(&game));
-        press(&mut game, "End turn");
-        assert!(!written(&game));
+        let begins = |scene, heard, words: &str| {
+            let told = first(scene, heard);
+            assert!(told.as_ref().is_some_and(|told| told.starts_with(words)), "{scene}, {heard}: {told:?}");
+        };
+        begins("talk", "", "I am Whin.");
+        begins("talk-dark", "", "That light is gone.");
+        begins("talk-base", "", "Your base fell.");
+        // The rival is near to the end, but nobody told of him yet.
+        begins("talk-base", "heard base", "Blue takes land too.");
+        begins("talk-base", "heard base rival", "He has almost enough.");
+        begins("talk-base", "best 31 90\nheard base", "He has almost enough.");
     }
 
     fn taught(level: usize) -> (Match, Teach) {
