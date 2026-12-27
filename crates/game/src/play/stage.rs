@@ -5,6 +5,7 @@
 
 use kit::{Picture, Tone, column};
 use planet::build::marks::Marks;
+use planet::build::moving::Move;
 use planet::build::sphere::{Point3, Tile, acos, cross, dot, lerp, mul, radius, sphere, sub, tile_at, unit};
 use planet::build::world::{Kind, Pose, Stand, Unit};
 use planet::{Camera, Control, Frame, Globe, Vec3, View, between};
@@ -123,6 +124,18 @@ impl Stage {
 
     /// What is there now. A unit that is chosen anew is brought into sight with all its rings.
     pub fn show(&mut self, state: &State, marks: &Marks) {
+        let (stands, marks) = self.turned(state, marks);
+        self.globe.show(stands, marks);
+    }
+
+    /// The same on the way to the next state, with what moves.
+    pub fn play(&mut self, state: &State, marks: &Marks, moves: Vec<Move>) {
+        let (stands, marks) = self.turned(state, marks);
+        let moves = moves.into_iter().map(|step| step.turned(|id| self.places[id])).collect();
+        self.globe.play(stands, marks, moves);
+    }
+
+    fn turned(&mut self, state: &State, marks: &Marks) -> (Vec<Stand>, Marks) {
         let stands = self.ids.iter().map(|id| stand(state, *id)).collect();
         let place = |ids: &Vec<TileId>| ids.iter().map(|id| self.places[*id]).collect();
         let turned = Marks {
@@ -138,8 +151,8 @@ impl Stage {
             self.wanted = turned.chosen.iter().chain(&turned.rings).copied().collect();
         }
         self.chosen = chosen;
-        self.globe.show(stands, turned);
         self.stale = true;
+        (stands, turned)
     }
 
     /// As it opens, but so many degrees further round, and only this part of the way nearer: 0 is the whole planet.

@@ -1,5 +1,523 @@
 //! What happened, shown: each event of the rules as a short movement.
+//!
+//! The rules are always ahead. A [`Motion`] only knows the way from one state to the next; whoever taps in between drops
+//! it and shows the next state.
 
+use std::collections::HashMap;
+
+use kit::sprite::Sheet;
+use kit::store::{Stock, store};
+use kit::{Picture, Tone};
+use planet::Frame;
+use planet::build::marks::Marks;
+use planet::build::moving::{LEAVES, Move};
+use planet::build::world::{Pose, Unit};
+use rules::{
+    Command, Cover, Event, Purchase, Rank, STEPS, Side, State, Store, TileId, apply, neighbours, realm,
+};
+
+use super::stage::{Room, Stage};
+use crate::place::Still;
 use crate::scenes::Scene;
 
-pub(crate) const SCENES: &[Scene] = &[];
+/// Pictures a second, and the most of them that a movement may have.
+const BEAT: f64 = 12.;
+const LONGEST: u32 = 12;
+/// Pictures for the whole way of a unit. What it takes breaks while it comes near.
+const WALK: u32 = 6;
+/// Less motion: the end is there at once and flashes for so many pictures.
+const FLASH: u32 = 2;
+
+/// Something that happens to a tile, from one picture to another.
+#[derive(Clone, Debug)]
+struct Act {
+    what: What,
+    from: u32,
+    to: u32,
+}
+
+#[derive(Clone, Debug)]
+enum What {
+    Event(Event),
+    /// What was bought here is taken back.
+    Undone(TileId),
+}
+
+pub(crate) struct Motion {
+    before: State,
+    after: State,
+    acts: Vec<Act>,
+    /// Tiles that flash, for less motion.
+    flash: Vec<TileId>,
+    long: u32,
+    time: f64,
+}
+
+impl Motion {
+    /// `events` lead from `before` to `after`. `still`: less motion.
+    pub fn new(before: &State, after: &State, events: &[Event], still: bool) -> Self {
+        let mut new = Self::from(before, after, still);
+        if still {
+            return new;
+        }
+        let target =
+            events.iter().find_map(|e| if let Event::Moved { to, .. } = e { Some(*to) } else { None });
+        let start = if target.is_some() { WALK } else { 0 };
+        // What meets on a tile comes one after the other, all else at the same time.
+        let mut free: HashMap<TileId, u32> = HashMap::new();
+        for event in events {
+            let (tiles, long) = match event {
+                Event::Moved { to, .. } => (vec![*to], WALK),
+                Event::Taken { at, .. } | Event::Cleared { at, .. } => (vec![*at], 3),
+                Event::BaseTaken { at, .. } | Event::Claimed { at, .. } | Event::Ranked { at, .. } => {
+                    (vec![*at], 4)
+                }
+                Event::Made { at, what: Purchase::Unit, .. } => (vec![*at], 4),
+                Event::Joined { gone, .. } => (vec![*gone], 4),
+                Event::Fell { tiles, .. } => (tiles.clone(), 3),
+                Event::Dark { at, .. } => (vec![*at], 5),
+                Event::BaseMoved { to: at, .. }
+                | Event::BaseFounded { at, .. }
+                | Event::Made { at, .. }
+                | Event::Spread { to: at, .. } => (vec![*at], 6),
+                Event::Idle { .. } | Event::Income { .. } => (Vec::new(), 6),
+                Event::Turn { .. } | Event::Won { .. } => continue,
+            };
+            let strikes = match event {
+                Event::Taken { .. } | Event::BaseTaken { .. } => target.is_some(),
+                Event::Cleared { at, .. } => target == Some(*at),
+                _ => false,
+            };
+            let from = match event {
+                Event::Moved { .. } => 0,
+                _ if strikes => WALK - long,
+                _ => {
+                    let free = tiles.iter().filter_map(|at| free.get(at)).fold(start, |a, b| a.max(*b));
+                    free.min(LONGEST - long)
+                }
+            };
+            let to = from + long;
+            if !strikes {
+                free.extend(tiles.iter().map(|at| (*at, to)));
+            }
+            new.acts.push(Act { what: What::Event(event.clone()), from, to });
+        }
+        new.long = new.acts.iter().map(|act| act.to).max().unwrap_or(0);
+        for act in &mut new.acts {
+            if let What::Event(Event::Idle { .. }) = act.what {
+                act.to = new.long;
+            }
+        }
+        new
+    }
+
+    /// From a state back to the one before it: what was bought sinks, a move is taken back at once.
+    pub fn undo(before: &State, after: &State, still: bool) -> Self {
+        let mut new = Self::from(before, after, still);
+        if still {
+            return new;
+        }
+        let units = |state: &State| state.tiles.iter().filter(|tile| tile.unit.is_some()).count();
+        let sold = units(before) > units(after);
+        for (at, (old, now)) in before.tiles.iter().zip(&after.tiles).enumerate() {
+            let built = matches!(old.cover, Cover::Panels | Cover::Drill) && now.cover == Cover::Empty;
+            if built || sold && old.unit.is_some() && now.unit.is_none() {
+                new.long = 4;
+                new.acts.push(Act { what: What::Undone(at), from: 0, to: new.long });
+            }
+        }
+        new
+    }
+
+    fn from(before: &State, after: &State, still: bool) -> Self {
+        let mut new = Self {
+            before: before.clone(),
+            after: after.clone(),
+            acts: Vec::new(),
+            flash: Vec::new(),
+            long: 0,
+            time: 0.,
+        };
+        if still {
+            let seen = |state: &State, at: TileId| {
+                let tile = state.tiles[at];
+                (tile.side, tile.cover, tile.unit.map(|unit| (unit.side, unit.rank)))
+            };
+            new.flash = (0..after.tiles.len()).filter(|at| seen(before, *at) != seen(after, *at)).collect();
+            new.long = if new.flash.is_empty() { 0 } else { FLASH };
+            new.before = after.clone();
+        }
+        new
+    }
+
+    /// Goes on by some seconds. True if there is a new picture.
+    pub fn step(&mut self, seconds: f64) -> bool {
+        let last = self.picture();
+        self.time += seconds;
+        self.picture() != last
+    }
+
+    fn picture(&self) -> u32 {
+        ((self.time * BEAT + 1e-6) as u32).min(self.long)
+    }
+
+    pub fn over(&self) -> bool {
+        self.picture() == self.long
+    }
+
+    /// Seconds until the next picture.
+    #[allow(dead_code, reason = "whoever plays it comes with an issue of its own")]
+    pub fn next(&self) -> f64 {
+        (f64::from(self.picture()) + 1.) / BEAT - self.time
+    }
+
+    /// Puts the picture of this moment on the stage; after the last one that is the next state and nothing else.
+    pub fn show(&self, stage: &mut Stage, marks: &Marks) {
+        if self.over() {
+            return stage.show(&self.after, marks);
+        }
+        let (state, moves) = self.moment(self.picture());
+        let flash = marks.flash.iter().chain(&self.flash).copied().collect();
+        stage.play(&state, &Marks { flash, ..marks.clone() }, moves);
+    }
+
+    /// What the store of a base shows at this moment: income climbs in it.
+    pub fn store(&self, base: TileId) -> Option<Store> {
+        let mut store = *self.after.stores.get(&base)?;
+        let now = self.picture();
+        for act in &self.acts {
+            if let What::Event(Event::Income { at, change, .. }) = act.what
+                && at == base
+            {
+                let left = |all: i32| all * act.to.saturating_sub(now) as i32 / (act.to - act.from) as i32;
+                store -= Store { ore: left(change.ore), energy: left(change.energy) };
+            }
+        }
+        Some(store)
+    }
+
+    /// What stands there in a picture, and what moves.
+    fn moment(&self, picture: u32) -> (State, Vec<Move>) {
+        let (mut state, mut moves) = (self.before.clone(), Vec::new());
+        for act in self.acts.iter().filter(|act| act.from <= picture) {
+            match &act.what {
+                What::Undone(at) if act.to <= picture => state.tiles[*at] = self.after.tiles[*at],
+                What::Undone(at) => {
+                    let left = 3 - (picture - act.from) as u8;
+                    if self.after.tiles[*at].unit.is_none()
+                        && let Some(unit) = state.tiles[*at].unit.take()
+                    {
+                        moves.push(stand(*at, unit.rank, Pose::Rising(left)));
+                    } else {
+                        moves.push(Move::Rise { at: *at, share: f64::from(left + 1) / 5. });
+                    }
+                }
+                What::Event(event) if act.to <= picture => finish(&mut state, event),
+                What::Event(event) => self.during(&mut state, &mut moves, event, act, picture - act.from),
+            }
+        }
+        (state, moves)
+    }
+
+    /// Picture `i` of an event.
+    fn during(&self, state: &mut State, moves: &mut Vec<Move>, event: &Event, act: &Act, i: u32) {
+        let part = |of: u32| (f64::from(i + 1) / f64::from(of)).min(1.);
+        // The last picture is the one after the movement.
+        let share = part(act.to - act.from + 1);
+        match *event {
+            Event::Moved { from, to, unit } => {
+                state.tiles[from].unit = None;
+                let way = way(&self.before, from, to, unit.side);
+                moves.push(Move::Walk { way, rank: unit.rank as u8, picture: i as u8, share: part(WALK) });
+            }
+            Event::Taken { at, unit, .. } => {
+                state.tiles[at].unit = None;
+                let pose = Pose::Breaking { done: unit.acted, picture: i as u8 };
+                moves.push(stand(at, unit.rank, pose));
+            }
+            Event::Dark { at, unit } => {
+                state.tiles[at].unit = None;
+                let done = unit.acted;
+                let pose =
+                    if i < 2 { Pose::Out { done } } else { Pose::Breaking { done, picture: i as u8 - 2 } };
+                moves.push(stand(at, unit.rank, pose));
+            }
+            Event::Claimed { at, .. } => {
+                finish(state, event);
+                moves.push(Move::Claim { at, share: part(3) });
+            }
+            Event::Cleared { at, .. } | Event::BaseTaken { at, .. } | Event::Joined { gone: at, .. } => {
+                moves.push(Move::Fall { at, share });
+            }
+            Event::BaseMoved { from, to, side } => {
+                // The light is there after half of the time, then the base rises.
+                if i < 3 {
+                    moves.push(Move::Fly { from, to, side: side as u8 + 1, share: 1.3 * part(3) - 0.1 });
+                } else {
+                    finish(state, event);
+                    moves.push(Move::Rise { at: to, share: f64::from(i - 2) / 4. });
+                }
+            }
+            Event::BaseFounded { at, .. } => {
+                if i < 4 {
+                    let tiles = realm(state, at).map(|realm| realm.tiles).unwrap_or_default();
+                    moves.extend(tiles.into_iter().map(|at| Move::Dark { at }));
+                }
+                if i > 1 {
+                    finish(state, event);
+                    moves.push(Move::Rise { at, share: f64::from(i - 1) / 5. });
+                }
+            }
+            Event::Fell { ref tiles, .. } => moves.extend(tiles.iter().map(|at| Move::Dark { at: *at })),
+            Event::Idle { at, .. } => moves.push(Move::Fall { at, share: LEAVES }),
+            Event::Made { at, what: Purchase::Unit, .. } => {
+                moves.push(stand(at, Rank::One, Pose::Rising(i as u8)));
+            }
+            Event::Made { at, .. } | Event::Spread { to: at, .. } => {
+                finish(state, event);
+                moves.push(Move::Rise { at, share });
+            }
+            Event::Ranked { at, rank, .. } => {
+                state.tiles[at].unit = None;
+                moves.push(stand(at, rank, Pose::Growing(i as u8)));
+            }
+            Event::Income { .. } | Event::Turn { .. } | Event::Won { .. } => {}
+        }
+    }
+}
+
+fn stand(at: TileId, rank: Rank, pose: Pose) -> Move {
+    Move::Stand { at, unit: Unit { rank: rank as u8, pose } }
+}
+
+/// What an event leaves on the tiles.
+fn finish(state: &mut State, event: &Event) {
+    let tiles = &mut state.tiles;
+    match *event {
+        Event::Taken { at, .. } | Event::Dark { at, .. } => tiles[at].unit = None,
+        Event::Moved { from, to, unit } => {
+            tiles[from].unit = None;
+            tiles[to].unit = Some(unit);
+        }
+        Event::Claimed { at, side, .. } => tiles[at].side = Some(side),
+        Event::Cleared { at, .. } | Event::BaseTaken { at, .. } | Event::Joined { gone: at, .. } => {
+            tiles[at].cover = Cover::Empty;
+        }
+        Event::BaseMoved { to: at, .. } | Event::BaseFounded { at, .. } => tiles[at].cover = Cover::Base,
+        Event::Fell { ref tiles, .. } => tiles.iter().for_each(|at| state.tiles[*at].side = None),
+        Event::Made { at, what, side } => match what {
+            Purchase::Panels => tiles[at].cover = Cover::Panels,
+            Purchase::Drill => tiles[at].cover = Cover::Drill,
+            _ => tiles[at].unit = Some(rules::Unit { side, rank: Rank::One, born: state.turn, acted: false }),
+        },
+        Event::Ranked { at, rank, .. } => {
+            tiles[at].unit = tiles[at].unit.map(|unit| rules::Unit { rank, acted: true, ..unit });
+        }
+        Event::Spread { to, .. } => tiles[to].cover = Cover::Spires,
+        Event::Idle { .. } | Event::Income { .. } | Event::Turn { .. } | Event::Won { .. } => {}
+    }
+}
+
+/// The shortest way over land of a side; the last tile may be anybody's.
+fn way(state: &State, from: TileId, to: TileId, side: Side) -> Vec<TileId> {
+    let mut last = HashMap::from([(from, from)]);
+    let mut edge = vec![from];
+    for _ in 0..=STEPS {
+        for at in std::mem::take(&mut edge) {
+            for near in neighbours(state.n, at) {
+                if !last.contains_key(near) && (*near == to || state.tiles[*near].side == Some(side)) {
+                    last.insert(*near, at);
+                    edge.push(*near);
+                }
+            }
+        }
+        if last.contains_key(&to) {
+            break;
+        }
+    }
+    let mut way = vec![to];
+    while let Some(at) = last.get(&way[way.len() - 1]).filter(|at| **at != way[way.len() - 1]) {
+        way.push(*at);
+    }
+    way.reverse();
+    way
+}
+
+pub(crate) const SCENES: &[Scene] = &[("events", || Box::new(Still(events)))];
+
+/// What stands around tile 2 of a planet beside red's base on 0, what is done there, and the pictures to show.
+/// Without a command the drill on 2 is taken back.
+type Shown = (&'static str, Option<Command>, [u32; 4]);
+const TAKE: Option<Command> = Some(Command::Move { from: 1, to: 2 });
+const EVENTS: [Shown; 13] = [
+    ("red 1-3\nred rank2 1", Some(Command::Move { from: 1, to: 3 }), [1, 2, 3, 4]),
+    ("red 1\nred rank1 1", TAKE, [5, 6, 7, 10]),
+    ("red 1 2\nstore 0 9 9", Some(Command::Unit(2)), [0, 1, 2, 3]),
+    ("red 1-3 5\npanels 3\nstore 0 9 9", Some(Command::Panels(2)), [0, 2, 3, 5]),
+    ("red 1-3 5\nstore 0 9 9", Some(Command::Drill(2)), [1, 2, 3, 5]),
+    ("red 1-3 5\ndrill 2", None, [0, 1, 2, 3]),
+    ("red 1-3 5\nred rank2 2\nstore 0 9 9", Some(Command::Rank(2)), [0, 1, 2, 3]),
+    ("red 1 5\nyellow 2 3\nbase 3\nred rank2 1\nyellow rank1 2", TAKE, [2, 3, 4, 5]),
+    ("red 1 2\nred rank3 2@0 1@1", Some(Command::End), [0, 2, 3, 4]),
+    ("red 1 5\nyellow 2 3 6 15\nbase 2\nred rank3 1", TAKE, [6, 7, 8, 10]),
+    ("red 1 5\nyellow 2 6 14 15\nbase 15\nred rank1 1", TAKE, [5, 7, 9, 11]),
+    ("red 1 5\nspires 3 13 15\nspread 100", Some(Command::End), [0, 2, 3, 5]),
+    ("red 1-3 5\ndrill 1 2\nstore 0 0 2", Some(Command::End), [0, 2, 4, 6]),
+];
+/// Pixels of a moment, and of the planet it is cut from.
+const CELL: [i32; 2] = [60, 42];
+const WHOLE: usize = 236;
+
+/// A row of moments for each, as many rows side by side as the picture has room for.
+fn events(picture: &mut Picture) {
+    let beside = (picture.width as i32 / (4 * CELL[0])).max(1);
+    for (i, (stands, command, pictures)) in EVENTS.iter().enumerate() {
+        let (stands, spread) = stands.split_once("\nspread").map_or((*stands, " 0"), |(a, b)| (a, b));
+        let sides = if stands.contains("yellow") { "sides red yellow\n" } else { "" };
+        let text = format!(
+            "planet 3\n{sides}spread{spread}\nland 0-8 10 11 13-15 34 36 37 40\nred 0\nbase 0\n{stands}"
+        );
+        let before: State = text.parse().unwrap_or_else(|mistake| panic!("scene {i}: {mistake}"));
+        let (after, events) = command.map_or_else(
+            || {
+                let mut after = before.clone();
+                after.tiles[2].cover = Cover::Empty;
+                (after, Vec::new())
+            },
+            |command| apply(&before, command).unwrap_or_else(|why| panic!("scene {i}: {why:?}")),
+        );
+        let mut stage = Stage::new(&before);
+        let frame = Frame { width: WHOLE, height: WHOLE, above: 0., below: 0. };
+        let room = Room { x: 0, y: 0, frame, point: 1. };
+        stage.step(0., room, true);
+        let [x, y] = stage.at(2, 0.).expect("beside the middle");
+        for (k, at) in pictures.iter().enumerate() {
+            let mut motion = match command {
+                Some(_) => Motion::new(&before, &after, &events, false),
+                None => Motion::undo(&before, &after, false),
+            };
+            motion.step(f64::from(*at) / BEAT);
+            motion.show(&mut stage, &Marks::default());
+            stage.step(0., room, true);
+            let mut whole = Picture::new(WHOLE, WHOLE, Tone::Glacier);
+            stage.draw(&mut whole);
+            let i = i as i32;
+            let to = [(i % beside * 4 + k as i32) * CELL[0], i / beside * CELL[1]];
+            for (dx, dy) in (0..CELL[1] - 1).flat_map(|dy| (0..CELL[0] - 1).map(move |dx| (dx, dy))) {
+                if let Some(tone) = whole.at(x + dx - CELL[0] / 2, y + dy - CELL[1] * 3 / 5) {
+                    picture.set(to[0] + dx, to[1] + dy, tone);
+                }
+            }
+            if let (Some(Command::End), Some(now), Some(old)) =
+                (command, motion.store(0), before.stores.get(&0))
+            {
+                let sign = |name| Sheet::Signs.sprite(name).expect("a scene names what is there");
+                let next = after.stores[&0];
+                let ore = Stock { sign: sign("ore"), broken: None, now: now.ore, next: next.ore - old.ore };
+                store(picture, to[0] + 2, to[1] + 2, false, &[ore]);
+            }
+        }
+    }
+}
+
+#[cfg(test)]
+#[path = "../../tests/golden/mod.rs"]
+mod golden;
+
+#[cfg(test)]
+mod tests {
+    use std::collections::HashSet;
+
+    use super::*;
+
+    /// Every step of every golden game: its number, the state before, the one after, and what happened.
+    fn steps() -> Vec<(State, State, Vec<Event>)> {
+        let mut steps = Vec::new();
+        for (_, level, commands) in golden::games() {
+            let mut state = level.first;
+            for command in commands {
+                let (next, events) = apply(&state, command).unwrap();
+                steps.push((state, next.clone(), events));
+                state = next;
+            }
+        }
+        steps
+    }
+
+    /// What of a state has a movement.
+    fn seen(state: &State) -> impl PartialEq + std::fmt::Debug {
+        let unit = |unit: rules::Unit| (unit.side, unit.rank);
+        state.tiles.iter().map(|tile| (tile.side, tile.cover, tile.unit.map(unit))).collect::<Vec<_>>()
+    }
+
+    #[test]
+    fn each_event_moves_and_leads_to_the_next_state() {
+        let mut kinds = HashSet::new();
+        for (before, after, events) in steps() {
+            let motion = Motion::new(&before, &after, &events, false);
+            assert!(motion.long <= LONGEST, "{events:?}");
+            let (end, moves) = motion.moment(motion.long);
+            assert_eq!((seen(&end), moves), (seen(&after), Vec::new()), "{events:?}");
+            for act in &motion.acts {
+                let What::Event(event) = &act.what else { unreachable!() };
+                kinds.insert(std::mem::discriminant(event));
+                let mut moves = Vec::new();
+                (0..act.to - act.from)
+                    .for_each(|i| motion.during(&mut before.clone(), &mut moves, event, act, i));
+                assert!(!moves.is_empty() || matches!(event, Event::Income { .. }), "{event:?}");
+            }
+        }
+        // All but the turn and the end of the game, which the planet does not show.
+        assert_eq!(kinds.len(), 15);
+    }
+
+    fn picture(stage: &mut Stage) -> Vec<Tone> {
+        let frame = Frame { width: 96, height: 96, above: 0., below: 0. };
+        stage.step(0., Room { x: 0, y: 0, frame, point: 1. }, true);
+        let mut picture = Picture::new(96, 96, Tone::Glacier);
+        stage.draw(&mut picture);
+        picture.tones
+    }
+
+    fn play(mut motion: Motion, stage: &mut Stage) {
+        while !motion.over() {
+            motion.show(stage, &Marks::default());
+            picture(stage);
+            motion.step(1. / BEAT);
+        }
+        motion.show(stage, &Marks::default());
+    }
+
+    #[test]
+    fn a_movement_leaves_no_trace_on_the_planet() {
+        // The first steps with each kind of event on each size of planet: all of them would take a minute.
+        let mut met = HashMap::new();
+        let mut steps = steps();
+        steps.retain(|(before, _, events)| {
+            let mut new = false;
+            for event in events {
+                let count = met.entry((before.n, std::mem::discriminant(event))).or_insert(0);
+                *count += 1;
+                new |= *count <= 4;
+            }
+            new
+        });
+        let threads = std::thread::available_parallelism().map_or(4, usize::from);
+        std::thread::scope(|scope| {
+            for part in steps.chunks(steps.len().div_ceil(threads)) {
+                scope.spawn(move || {
+                    for (before, after, events) in part {
+                        let marks = Marks::default();
+                        let (mut played, mut shown) = (Stage::new(before), Stage::new(before));
+                        play(Motion::new(before, after, events, false), &mut played);
+                        shown.show(after, &marks);
+                        assert!(picture(&mut played) == picture(&mut shown), "{events:?}");
+                        play(Motion::undo(after, before, false), &mut played);
+                        shown.show(before, &marks);
+                        assert!(picture(&mut played) == picture(&mut shown), "back from {events:?}");
+                    }
+                });
+            }
+        });
+    }
+}
