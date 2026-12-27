@@ -57,16 +57,16 @@ How they are drawn: `docs/interface.md`, "Parts".
 | # | New idea | n, land | Won by | Proof that it was understood | Turns, best and usual (bot) |
 |---|---|---|---|---|---|
 | 1 | Move and claim, end turn | 2, 6 | All land | Only moves can do it | 4, 4 |
-| 2 | A new unit costs ore | 2, 12 | All land | No unit at the start | 4, 4 |
-| 3 | A rival and his base | 3, 14 | No blue tile left | His base was taken | 2, 5 |
-| 4 | Rank 2 beats rank 1 | 3, 16 | No blue tile left | Cannot be won without it | 6, 6 |
+| 2 | A new unit costs ore | 2, 6 | All land | No unit at the start | 2, 2 |
+| 3 | A rival and his base | 3, 8 | No blue tile left | His base was taken | 2, 3 |
+| 4 | Rank 2 beats rank 1 | 3, 9 | No blue tile left | Cannot be won without it | 3, 4 |
 | 5 | Units eat energy, panels give it | 2, 6 | +2 energy a turn, nobody dark | Out of reach without panels | 2, 2 |
-| 6 | A drill turns energy into ore | 3, 12 | +5 ore a turn | Needs two running drills | 3, 4 |
-| 7 | Spires spread | 3, 16 | All land | Every spire was entered | 5, 5 |
-| 8 | Rank 3 beats rank 2 | 3, 18 | No blue tile left | His guard fell to rank 3 | 7, 7 |
-| 9 | Cut a realm in two | 4, 24 | No blue tile left | A cut came before the win | 5, 8 |
-| 10 | The rival moves | 4, 24 | No blue tile left | The win | 8, 9 |
-| 11 | Hold the land | 4, 30 | 60 % for 3 turns | Three full pips in a row | 3, 7 |
+| 6 | A drill turns energy into ore | 3, 13 | +5 ore a turn | Needs two running drills | 2, 4 |
+| 7 | Spires spread | 3, 12 | All land | Every spire was entered | 4, 4 |
+| 8 | Rank 3 beats rank 2 | 3, 10 | No blue tile left | His guard fell to rank 3 | 3, 5 |
+| 9 | Cut a realm in two | 4, 16 | No blue tile left | A cut came before the win | 4, 6 |
+| 10 | The rival moves | 4, 12 | No blue tile left | The win | 3, 6 |
+| 11 | Hold the land | 4, 30 | 60 % for 3 turns | Three full pips in a row | 5, 6 |
 
 Then six matches with everything open, 60 % for 3 turns:
 
