@@ -2,14 +2,17 @@
 
 use planet::build::marks::Marks;
 use rules::{
-    Command, Cover, Event, Forecast, Level, Purchase, Rank, Side, Skill, State, TileId, apply, campaign,
-    forecast, needs, neighbours,
+    Command, Cover, Event, Forecast, Level, Purchase, Rank, Side, Skill, State, Tile, TileId, apply,
+    campaign, forecast, needs, neighbours,
 };
 
 use super::Play;
 use super::hud::{Chosen, Press, View, Way};
 use crate::match_::{Match, PLAYER, Ways, knows};
 use crate::scenes::Scene;
+
+/// A pixel of a rival's base counts as many of other tiles.
+pub(crate) const HIS_BASE: usize = 8;
 
 #[derive(Default)]
 pub(crate) struct Hand {
@@ -124,6 +127,19 @@ impl Hand {
             _ if self.chosen.is_none() => [&useful.units[..], &useful.bases].concat(),
             _ => self.offers(game).1,
         }
+    }
+
+    /// How much a pixel of this tile counts for the plate that would hide it: a rival's base most, then the own ones,
+    /// what is chosen, and where a tap takes or buys something.
+    pub fn aims(&self, game: &Match) -> Vec<usize> {
+        let Marks { chosen, rings, hits, .. } = self.marks(game);
+        let aimed = |at: TileId| chosen == Some(at) || rings.contains(&at) || hits.contains(&at);
+        let count = |(at, tile): (TileId, &Tile)| match tile.cover {
+            Cover::Base if tile.side != Some(PLAYER) => HIS_BASE,
+            Cover::Base => 1,
+            _ => usize::from(aimed(at)),
+        };
+        game.state().tiles.iter().enumerate().map(count).collect()
     }
 
     pub fn marks(&self, game: &Match) -> Marks {

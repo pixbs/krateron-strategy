@@ -52,11 +52,12 @@ impl Small {
         true
     }
 
-    pub fn draw(&self, picture: &mut Picture, shared: &Shared, zones: &Zones) {
-        if state(shared).is_some() {
-            let [x, y, _] = circle(zones);
-            ball::draw(picture, &self.spots, [x, y]);
-        }
+    /// Gives where it begins, if it is there.
+    pub fn draw(&self, picture: &mut Picture, shared: &Shared, zones: &Zones) -> Option<i32> {
+        state(shared)?;
+        let [x, y, radius] = circle(zones);
+        ball::draw(picture, &self.spots, [x, y]);
+        Some(x - radius - RING)
     }
 
     /// True if it took the touch: then nobody else gets it. A finger that came down elsewhere is not for it.

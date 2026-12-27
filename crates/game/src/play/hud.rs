@@ -647,15 +647,16 @@ impl Hud {
         moves
     }
 
-    /// The goal, the store and the pause sign.
-    pub fn draw(&self, picture: &mut Picture, view: &View, zones: &Zones) {
+    /// The goal, the store and the pause sign. Gives where the store ends and the pause sign begins.
+    pub fn draw(&self, picture: &mut Picture, view: &View, zones: &Zones) -> [i32; 2] {
         view.draw_goal(picture, zones);
-        draw_store(picture, zones, &view.stocks(zones, self.comes));
+        let [x, _, width, _] = draw_store(picture, zones, &view.stocks(zones, self.comes));
         if view.own_turn() {
             let [x, y, ..] = pause(zones);
             let ink = Paint { ink: Some(Tone::Night), ..Paint::default() };
             zones.sign("pause").draw(picture, x, y, ink);
         }
+        [x + width, pause(zones)[0]]
     }
 
     pub fn draw_columns(&self, picture: &mut Picture, zones: &Zones) {
