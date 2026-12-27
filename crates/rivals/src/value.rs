@@ -3,8 +3,8 @@
 use std::collections::VecDeque;
 
 use rules::{
-    Cover, DRILL_EATS, Rank, Realm, STEPS, Side, Skill, State, Store, TileId, drill_gives, guard, income,
-    needs, neighbours, realm,
+    Cover, DRILL_EATS, Rank, Realm, STEPS, Side, Skill, State, Store, Tile, TileId, drill_gives, guard,
+    income, needs, neighbours, realm,
 };
 
 pub(crate) const ORE: i64 = 10;
@@ -52,13 +52,8 @@ pub(crate) fn value(state: &State, side: Side, hostility: u32) -> i64 {
 
 fn own(state: &State, side: Side) -> i64 {
     let threats = threats(state, side, Rank::Two);
-    let guards = guards(state, side);
-    // Without a guard the way to land is the same for every rank.
-    let all = border(state, side, |_| true);
-    let past = |rank: Rank| border(state, side, |at| guards[at].is_none_or(|guard| rank.takes(guard)));
-    let ways = guards.iter().any(Option::is_some).then(|| [past(Rank::One), past(Rank::Two)]);
     let tiles = state.tiles.iter().filter(|tile| tile.side == Some(side));
-    let mut points = TILE * tiles.count() as i64;
+    let mut points = TILE * tiles.count() as i64 - idle(state, side);
     for (&base, &store) in state.stores.iter().filter(|(at, _)| state.tiles[**at].side == Some(side)) {
         let realm = realm(state, base).expect("a base has a realm");
         points += next_turn(state, &realm, store);
@@ -69,16 +64,38 @@ fn own(state: &State, side: Side) -> i64 {
     }
     for (at, tile) in state.tiles.iter().enumerate() {
         let Some(own) = tile.unit.filter(|u| u.side == side) else { continue };
-        let steps = match (own.rank, &ways) {
-            (Rank::One, Some([way, _])) | (Rank::Two, Some([_, way])) => way[at].or(all[at].map(|_| SHUT)),
-            _ => all[at],
-        };
-        points += unit(own.rank) - IDLE_STEP * i64::from(steps.unwrap_or(0).saturating_sub(STEPS));
+        points += unit(own.rank);
         if threats[at].is_some_and(|rank| rank.takes(own.rank)) {
             points -= unit(own.rank) / 2;
         }
     }
     points
+}
+
+/// What a claim may cost where all else is shut: a rival's land cut in two gets a new base, and once the last open
+/// land is taken every unit has a far way.
+pub(crate) fn cut(state: &State, side: Side, hostility: u32) -> i64 {
+    let other = |tile: &&Tile| tile.cover == Cover::Base && tile.side.is_some_and(|s| s != side);
+    let bases = state.tiles.iter().filter(other).count() as i64;
+    idle(state, side) * EVEN + bases * RIVAL_BASE * i64::from(hostility)
+}
+
+/// What the units lose that stand too far from land to claim.
+fn idle(state: &State, side: Side) -> i64 {
+    let guards = guards(state, side);
+    // Without a guard the way to land is the same for every rank.
+    let all = border(state, side, |_| true);
+    let past = |rank: Rank| border(state, side, |at| guards[at].is_none_or(|guard| rank.takes(guard)));
+    let ways = guards.iter().any(Option::is_some).then(|| [past(Rank::One), past(Rank::Two)]);
+    let far = state.tiles.iter().enumerate().map(|(at, tile)| {
+        let Some(own) = tile.unit.filter(|u| u.side == side) else { return 0 };
+        let steps = match (own.rank, &ways) {
+            (Rank::One, Some([way, _])) | (Rank::Two, Some([_, way])) => way[at].or(all[at].map(|_| SHUT)),
+            _ => all[at],
+        };
+        i64::from(steps.unwrap_or(0).saturating_sub(STEPS))
+    });
+    IDLE_STEP * far.sum::<i64>()
 }
 
 /// The store now and what the end of the turn does to it, without asking who would go dark.
@@ -170,6 +187,22 @@ fn guards(state: &State, side: Side) -> Vec<Option<Rank>> {
         }
     }
     guards
+}
+
+/// The steps from each own tile, for units of one rank.
+pub(crate) struct Front {
+    /// To where they can take something.
+    pub open: Vec<Option<u32>>,
+    /// To where a tower or Guard holds them back.
+    pub shut: Vec<Option<u32>>,
+}
+
+pub(crate) fn front(state: &State, side: Side, rank: Rank) -> Front {
+    let guards = guards(state, side);
+    Front {
+        open: border(state, side, |at| needs(state, at, side).is_none_or(|need| need <= rank)),
+        shut: border(state, side, |at| guards[at].is_some_and(|guard| !rank.takes(guard))),
+    }
 }
 
 /// Steps through own land to the nearest own tile beside land to claim, where it is open.

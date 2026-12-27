@@ -120,6 +120,7 @@ The reckoning behind the prices, from `docs/rules.md` and the rival's own bar in
 - **A tower** counts the own tiles beside it that a rival's unit could enter next turn and not past it: a tile's points each, and more for a base, a drill, panels or a neck. None of these four among them: no tower. A high one the same against rank 2. Never where a unit would go dark for it.
 - The skill Tower waits until nothing else is worth its price, and no ore is saved for it.
 - **A guarded tile counts as closed.** A unit goes to the nearest land its rank gets into. Is there none, a higher rank is worth more.
+- **Before a tower or Guard** a unit with nothing in reach walks to where its rank gets in. If no unit has a move worth it, those before the guard take what is worth as much as it risks: the last open tile, or one that cuts the land behind a tower.
 - It sees a rank 2 or 3 that can come over one tile of water, if that side has Crossing.
 - Measured when it is built: `Greedy` with skills beats `Greedy` that may not learn in 7 of 10 matches. Every skill is learnt in at least 1 match of 10. None is the first skill in more than 6 of 10: else its price is wrong.
 
