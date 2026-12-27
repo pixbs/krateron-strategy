@@ -83,8 +83,8 @@ The smallest column of the 15 screens that were tried is 52 CSS pixels wide.
 - **Signs of the skills**: `skills`, `guard`, `crossing`, `twice`, `harvest`, `deep`, ink. The skill Again has the sign `twice`: `again` is the sign for playing a level again.
 
 **Goal**, two kinds:
-- **Land**, `land`: a stone for each tile, 9 high, or 13 for the side whose turn it is. Own stones on the left, nobody's white, rivals on the right. Too many tiles for stones 3 wide: a stone is 2 or 3 tiles, rounded down, never less than one stone. Where the goal lies a banner hangs from the bar, `goal`, 7 × 9, in the colour of the side. Right of it one small sign of End for each turn the goal must be held, `turn`, 9 × 7, 11 apart: snow, or the side's light when it was held, `turn-held`.
-- **Income**, `income`: as many plates as the goal asks for, 20 × 17, each with the sign. Lit by what comes in each turn. The banner hangs from the last one.
+- **Land**, `land`: a stone for each tile, 9 high, or 13 for the side whose turn it is. Own stones on the left, nobody's white, rivals on the right. Too many tiles for stones 3 wide: a stone is 2 or 3 tiles, rounded down, never less than one stone. Where the goal lies a banner hangs from the bar, `goal`, 7 × 9, in the colour of the side. Is it all land and a rival has some, his stones have to go: no banner, but `target` 2 below the middle of them. Right of it one small sign of End for each turn the goal must be held, `turn`, 9 × 7, 11 apart: snow, or the side's light when it was held, `turn-held`.
+- **Income**, `income`: as many plates as the goal asks for, 20 × 17, each with the sign. Lit by what comes in each turn, so a `+` as in the store stands before them. The banner hangs from the last one.
 
 **Store**, `store`: ore, then energy. Stock in night, next turn in snow. If the energy will not do, its sign is the broken one. It is that of the chosen realm. Nothing chosen: of the only realm; with several realms it is not there.
 

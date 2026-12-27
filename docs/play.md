@@ -33,7 +33,7 @@ How they are drawn: `docs/interface.md`, "Parts".
 | A rival's unit tapped | The tiles it can reach, in its colour. Own units it can take show a target | Its rank |
 | The rival's turn | The camera goes to each move. A line from start to end. Changed tiles flash once | The rival's colour owns the edge of the screen. Buttons are away. A tap makes it faster. 8 seconds at most |
 | Something was lost | It breaks apart. A mark stays until the player acts | At most three chips: unit, land, base moved. A tap goes there |
-| The base moved | It flies in an arc from the old tile to the new one | |
+| The base moved | It flies in an arc from the old tile to the new one. A rival's: the stones of its way lie there until the next command, also to the second base of a land that was cut | |
 | Energy runs out next turn | The very units that will go dark show a cracked light | Energy shows the stock now and next turn. End turn shows the same sign. No question asked |
 
 - Next turn's ore and energy, who goes dark and whether this turn wins come from one place: end the turn on a copy of the state. No second set of formulas.

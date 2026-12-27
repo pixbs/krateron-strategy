@@ -125,7 +125,10 @@ impl Hand {
         let again = game.state().learnt[PLAYER as usize].contains(&Skill::Again);
         // On a base that a unit stands on the second tap is for the base.
         self.chosen = match before {
-            Some(Chosen::Tile(last)) if last == at => None,
+            // The unit that was just bought there comes first.
+            Some(Chosen::Tile(last)) if last == at => {
+                game.answers().useful.units.contains(&at).then_some(Chosen::Unit(at))
+            }
             Some(Chosen::Unit(last)) if last == at => {
                 (own && tile.cover == Cover::Base).then_some(Chosen::Tile(at))
             }

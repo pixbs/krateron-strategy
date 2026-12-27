@@ -52,6 +52,8 @@ pub(crate) struct Play {
     tree: Tree,
     /// What the player did last, as long as it moves.
     moving: Option<Motion>,
+    /// Where the last command drove a rival's base to: the stones of the way lie there until the next one.
+    fled: Vec<(Side, [TileId; 2])>,
     /// It is a rival's turn.
     watch: Option<Watch>,
     /// A rival who is about to win calls, and for how many seconds he does.
@@ -108,6 +110,7 @@ impl Play {
             teach: Teach::default(),
             tree: Tree::default(),
             moving: None,
+            fled: Vec::new(),
             watch: None,
             calls: None,
             looked: None,
@@ -156,6 +159,7 @@ impl Play {
         self.teach = Teach::of(shared);
         self.ending = None;
         self.watch = None;
+        self.fled.clear();
         self.stop();
     }
 
@@ -168,6 +172,7 @@ impl Play {
         let before = game.state().clone();
         let Ok(mut events) = game.send(command) else { return shared.output.sounds.push(Sound::No) };
         self.teach.right();
+        self.fled = fled(command, &events);
         let mut sounds = self.ear.hear(&events);
         if matches!(command, Command::Learn(..)) {
             sounds.push(Sound::Build);
@@ -190,6 +195,7 @@ impl Play {
             Press::Undo => {
                 back = Some(game.state().clone());
                 game.undo();
+                self.fled.clear();
                 self.hand = Hand::default();
                 keep(shared);
                 None
@@ -498,6 +504,16 @@ impl Play {
     }
 }
 
+/// From where to where each base of a rival went, and where a realm that was cut has its second one.
+fn fled(command: Command, events: &[Event]) -> Vec<(Side, [TileId; 2])> {
+    let Command::Move { to: from, .. } = command else { return Vec::new() };
+    let way = |event: &Event| match *event {
+        Event::BaseMoved { to, side, .. } | Event::BaseFounded { at: to, side } => Some((side, [from, to])),
+        _ => None,
+    };
+    events.iter().filter_map(way).filter(|(side, _)| *side != PLAYER).collect()
+}
+
 /// Hands the text to keep to the shell.
 fn keep(shared: &mut Shared) {
     shared.output.save = Some(shared.save.to_string());
@@ -668,6 +684,10 @@ impl Place for Play {
                     hops.is_empty() || sign.name != "ore" && !hops.iter().any(|(at, _)| *at == sign.at)
                 });
                 signs.extend(hops.into_iter().map(|(at, up)| Sign::ore(at, up)));
+                // The base itself flies there first.
+                for &(side, ends) in self.fled.iter().filter(|_| self.moving.is_none()) {
+                    rival::way(picture, stage, side, ends, rival::STONES);
+                }
                 signs::draw(
                     picture,
                     stage,

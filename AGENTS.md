@@ -61,6 +61,7 @@ Where text and picture disagree, the picture wins.
 | `cargo x check` | format, lint, tests: all that the checks run |
 | `cargo x look <scene> [phone\|tablet\|desktop]` | a picture in `.look`, without a browser |
 | `cargo x look all` | every scene |
+| `cargo x tap <level> "x,y ..."` | plays by hand: the picture after these taps and a log of them, in `.look` |
 | `cargo x web`, `cargo x serve` | the web build, and the web build in a browser. On Windows stop `serve` before the next `cargo x` |
 
 ## The style in five lines

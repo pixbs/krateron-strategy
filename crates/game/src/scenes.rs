@@ -208,6 +208,7 @@ fn parts(picture: &mut Picture) {
         sides: &[(0, 12), (1, 9), (2, 7), (3, 14)],
         turn: 0,
         goal: None,
+        hunts: false,
         turns: 0,
         held: 0,
     };
@@ -216,7 +217,8 @@ fn parts(picture: &mut Picture) {
     });
     cells.put(220, 30, |cell| {
         let sides = &[(0, 40), (3, 21)];
-        Land { tiles: 90, sides, turn: 3, goal: Some(54), turns: 3, held: 1 }.draw(cell, 110, 2, 217);
+        Land { tiles: 90, sides, turn: 3, goal: Some(54), hunts: false, turns: 3, held: 1 }
+            .draw(cell, 110, 2, 217);
     });
     cells.put(220, 28, |cell| {
         income(cell, 110, 2, sprite(Sheet::Signs, "ore"), 6, 4);
