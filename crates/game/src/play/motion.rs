@@ -457,8 +457,8 @@ fn events(picture: &mut Picture) {
             |command| apply(&before, command).unwrap_or_else(|why| panic!("scene {i}: {why:?}")),
         );
         let mut stage = Stage::new(&before);
-        let frame = Frame { width: WHOLE, height: WHOLE, above: 0., below: 0. };
-        let room = Room { x: 0, y: 0, frame, point: 1. };
+        let frame = Frame { width: WHOLE, height: WHOLE, above: 0., below: 0., point: 1.5 };
+        let room = Room { x: 0, y: 0, frame };
         stage.step(0., room, true);
         let [x, y] = stage.at(2, 0.).expect("beside the middle");
         for (k, at) in pictures.iter().enumerate() {
@@ -542,8 +542,8 @@ mod tests {
     }
 
     fn picture(stage: &mut Stage) -> Vec<Tone> {
-        let frame = Frame { width: 96, height: 96, above: 0., below: 0. };
-        stage.step(0., Room { x: 0, y: 0, frame, point: 1. }, true);
+        let frame = Frame { width: 96, height: 96, above: 0., below: 0., point: 1.5 };
+        stage.step(0., Room { x: 0, y: 0, frame }, true);
         let mut picture = Picture::new(96, 96, Tone::Glacier);
         stage.draw(&mut picture);
         picture.tones

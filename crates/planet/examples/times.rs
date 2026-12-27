@@ -12,7 +12,7 @@ use planet::*;
 const TURNS: usize = 30;
 /// Each view is drawn so often, and the best time counts: others work on the machine, too.
 const ROUNDS: usize = 5;
-const FRAME: Frame = Frame { width: 260, height: 563, above: 0., below: 0. };
+const FRAME: Frame = Frame { width: 260, height: 563, above: 0., below: 0., point: 2. };
 
 const PLANETS: [(usize, &[u8]); 4] = [
     (2, include_bytes!("../tests/scenes/2.mesh")),

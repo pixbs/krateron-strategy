@@ -6,7 +6,7 @@ use planet::build::sphere::radius;
 use planet::build::world::{Kind, Stand};
 use planet::{Control, Frame, View};
 
-const FRAME: Frame = Frame { width: 260, height: 563, above: 0., below: 0. };
+const FRAME: Frame = Frame { width: 260, height: 563, above: 0., below: 0., point: 2. };
 
 /// One tower on a planet that belongs to one side as a whole, so that no border is lit.
 fn paint(n: usize, high: bool, side: u8, zoom: f64) -> Picture {
@@ -15,7 +15,7 @@ fn paint(n: usize, high: bool, side: u8, zoom: f64) -> Picture {
     stands[id].kind = Kind::Tower { high };
     let mut globe = Globe::new(n, stands);
     let whole = View { lon: 0., lat: 0., zoom: 0. };
-    let view = Control::new(whole, radius(n) as f32, FRAME, 1.).facing(globe.up(id), zoom);
+    let view = Control::new(whole, radius(n) as f32, FRAME).facing(globe.up(id), zoom);
     globe.paint(view, FRAME, 0., false, true)
 }
 

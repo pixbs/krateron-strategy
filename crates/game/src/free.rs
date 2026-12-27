@@ -621,6 +621,7 @@ pub(crate) fn nearer(stage: &mut Stage, picture: &mut Picture, zones: &Zones, fr
             height: pixels(from.frame.height, to.frame.height),
             above: way(from.frame.above, to.frame.above).round(),
             below: way(from.frame.below, to.frame.below).round(),
+            ..to.frame
         },
         ..to
     };

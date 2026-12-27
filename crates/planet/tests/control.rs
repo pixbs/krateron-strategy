@@ -6,10 +6,10 @@ mod load;
 use planet::build::sphere::{radius, sphere};
 use planet::{Camera, Control, Detail, Frame, Painter, Scene, Vec3, View};
 
-const PHONE: Frame = Frame { width: 390, height: 844, above: 80., below: 180. };
+const PHONE: Frame = Frame { width: 390, height: 844, above: 80., below: 180., point: 2. };
 
 fn open(n: usize, view: View) -> Control {
-    Control::new(view, radius(n) as f32, PHONE, 1.)
+    Control::new(view, radius(n) as f32, PHONE)
 }
 
 fn camera(n: usize, control: &Control) -> Camera {
@@ -125,7 +125,10 @@ fn the_way_in_is_smooth() {
         let (_, tilt, _) = see(0);
         assert!(n < 6 || tilt > 89., "the whole planet is seen from {tilt} degrees");
         let (scale, tilt, _) = see(200);
-        assert!((scale - 3.).abs() < 0.01 && (tilt - 62.).abs() < 0.01, "{scale} pixels from {tilt} degrees");
+        // The smallest planet comes nearer until it fills two thirds of this wide picture.
+        let fills = 2. * radius(n) as f32 * scale / PHONE.width as f32;
+        assert!(if n == 2 { fills > 0.67 && fills < 0.7 } else { (scale - 3.).abs() < 0.01 }, "{n}: {scale}");
+        assert!((tilt - 62.).abs() < 0.01, "from {tilt} degrees");
         for step in 0..200 {
             let ((scale, tilt, shift), (nearer, lower, moved)) = (see(step), see(step + 1));
             assert!(nearer >= scale && nearer < scale * 1.02, "size {n}, step {step}: {scale} to {nearer}");
@@ -202,14 +205,14 @@ fn a_tap_on_a_tower_gives_the_tile_it_stands_on() {
     let shot = load::shot(include_bytes!("scenes/2-close.view"));
     let [ground, sea, top] = &world.layers;
     let layers = [ground, sea, top];
-    let (planet, frame) = (&world.planet, shot.frame);
+    let (planet, frame) = (&world.planet, Frame { point: 1., ..shot.frame });
     let camera = Camera::new(shot.view, planet.radius, frame, None);
     let mut detail = Detail::new(planet.tiles.len());
     detail.follow(&camera, planet, false);
     let mut painter = Painter::default();
     painter.draw(&Scene { planet, layers, camera: &camera, detail: &detail, time: 0., glow: false });
 
-    let mut control = Control::new(shot.view, planet.radius, frame, 1.);
+    let mut control = Control::new(shot.view, planet.radius, frame);
     let tiles = sphere(2);
     let mut towers = 0;
     for y in (0..frame.height).step_by(4) {

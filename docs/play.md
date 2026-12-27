@@ -71,7 +71,7 @@ One camera for every planet. Fixed by pictures, not by numbers.
 
 | | |
 |---|---|
-| Near | 3 pixels of the picture to a unit of ground. A tile is about 62 wide: 93 CSS pixels on a phone, 186 on a desktop |
+| Near | 3 pixels of the picture to a unit of ground. A tile is about 62 wide: 93 CSS pixels on a phone, 186 on a desktop. Nearer where it has to be: a tile on sizes 4 to 6 is never less than 93 CSS pixels wide, and sizes 2 and 3 fill two thirds of the free width or height, whichever is less |
 | Tilt | 62° above the ground at the tile in the middle. 90° would be straight from above |
 | Lens | 25°, as before |
 | The tile in the middle | lies 4 % of the height above the middle of the picture. On sizes 2 and 3 in the middle itself: they fit whole |

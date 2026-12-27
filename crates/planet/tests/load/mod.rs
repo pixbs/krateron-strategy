@@ -190,7 +190,7 @@ pub fn shot(file: &[u8]) -> Shot {
         let run = b.u8();
         tones.extend(std::iter::repeat_n(run & 7, usize::from(run >> 3) + 1));
     }
-    let frame = Frame { width, height, above: 0., below: 0. };
+    let frame = Frame { width, height, above: 0., below: 0., point: 2. };
     Shot { view: View { lon, lat, zoom }, frame, time, glow, near, tones }
 }
 

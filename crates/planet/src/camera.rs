@@ -5,6 +5,10 @@ use crate::{Planet, Vec3};
 
 /// Tangent of half the angle of the lens, which is 25 degrees.
 const HALF_LENS: f64 = 0.221_694_662_642_939_88;
+/// So much of the free width or height a planet of size 2 or 3 fills at least.
+const FILLS: f64 = 0.68;
+/// Points of the system to a unit of ground on a larger one: a tile is 93 wide.
+const UNIT: f64 = 4.5;
 /// What has to fit around the planet.
 const AIR: f64 = 9.;
 /// From so many pixels per unit the near drawing starts, and it stays until they fall below the second number.
@@ -36,9 +40,10 @@ pub struct Near {
 }
 
 impl Near {
-    pub fn of(radius: f32) -> Self {
+    pub fn of(radius: f32, frame: Frame) -> Self {
         let whole = radius < 50.; // sizes 2 and 3
-        Self { scale: 3., pitch: 62., rise: if whole { 0. } else { 0.04 } }
+        let least = if whole { FILLS * frame.side() / 2. / f64::from(radius) } else { UNIT / frame.point };
+        Self { scale: least.max(3.), pitch: 62., rise: if whole { 0. } else { 0.04 } }
     }
 }
 
@@ -57,6 +62,15 @@ pub struct Frame {
     pub height: usize,
     pub above: f64,
     pub below: f64,
+    /// Points of the system for each pixel.
+    pub point: f64,
+}
+
+impl Frame {
+    /// The shorter side of what is free.
+    pub(crate) fn side(&self) -> f64 {
+        (self.width as f64).min(self.height as f64 - self.above - self.below)
+    }
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -87,13 +101,13 @@ pub struct Camera {
 impl Camera {
     /// `last`: the camera of the last picture, from which this one moves in whole pixels.
     pub fn new(view: View, radius: f32, frame: Frame, last: Option<&Camera>) -> Self {
-        Self::with(Near::of(radius), view, radius, frame, last)
+        Self::with(Near::of(radius, frame), view, radius, frame, last)
     }
 
     /// The same with another near view, for the pictures of the first planet.
     pub fn with(near: Near, view: View, radius: f32, frame: Frame, last: Option<&Camera>) -> Self {
         let (w, h, r) = (frame.width as f64, frame.height as f64, f64::from(radius));
-        let side = w.min(h - frame.above - frame.below);
+        let side = frame.side();
         let focal = h.min(w * 1.25) / 2. / HALF_LENS;
         let fit = side * 0.46 / focal;
         let away = (r + AIR) * (1. + fit * fit).sqrt() / fit - r;

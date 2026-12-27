@@ -137,7 +137,7 @@ fn a_wood_of_any_size_is_drawn() {
         let ours = world.planet(&[false; 92]);
         let empty = Mesh::default();
         for zoom in [0., 1.] {
-            let frame = Frame { width: 260, height: 260, above: 0., below: 0. };
+            let frame = Frame { width: 260, height: 260, above: 0., below: 0., point: 2. };
             let up = world.tiles[row[0]].ground.up;
             let (lon, lat) = (up[0].atan2(up[2]).to_degrees(), up[1].asin().to_degrees());
             let camera = Camera::new(View { lon, lat, zoom }, ours.radius, frame, None);

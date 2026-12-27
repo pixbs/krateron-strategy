@@ -103,7 +103,7 @@ fn a_planet_of_one_kind_can_be_drawn() {
                 (kind == Kind::Sea, kind != Kind::Sea)
             );
             for zoom in [0., 1.] {
-                let frame = Frame { width: 260, height: 300, above: 0., below: 0. };
+                let frame = Frame { width: 260, height: 300, above: 0., below: 0., point: 2. };
                 let camera = Camera::new(View { lon: 20., lat: 20., zoom }, planet.radius, frame, None);
                 let mut detail = Detail::new(planet.tiles.len());
                 detail.follow(&camera, &planet, false);

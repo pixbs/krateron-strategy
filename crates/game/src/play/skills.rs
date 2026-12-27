@@ -156,12 +156,13 @@ impl Plan {
         // The upper end of the columns.
         let ice = zones.height - column::up(zones.big, zones.bottom) - 36;
         if zones.upright {
-            let low = zones.top + 232;
+            let (low, tier, under) = if zones.low() { (186, 65, 24) } else { (232, 80, 42) };
+            let low = zones.top + low;
             // What is left on a high screen stands half above and half below.
             let low = low + ((ice - low - 185) / 2).max(0);
-            let y = low + 42;
+            let y = low + under;
             let plate = [4, y, zones.width - 8, (ice - 4 - y).min(108)];
-            return Self { left: 33 + (zones.width - 260) / 2, low, tier: 80, plate, back: 0 };
+            return Self { left: 33 + (zones.width - 260) / 2, low, tier, plate, back: 0 };
         }
         let (aside, lower) = ((zones.width - 480).max(0) / 3, (zones.height - 300) / 2);
         let (x, y) = (262 + aside, (ice - 168).clamp(8, 32 + lower.max(0)));
@@ -575,7 +576,11 @@ fn draw_head(picture: &mut Picture, game: &Match, zones: &Zones) {
 /// Where the small scene plays: at the left of the plate, lying above the words.
 fn scene_place(plan: &Plan, zones: &Zones) -> column::Place {
     let [x, y, width, height] = plan.plate;
-    if zones.upright { [x + 1, y + 1, 112, height - 2] } else { [x + 1, y + 1, width - 2, height - 80] }
+    match () {
+        () if zones.low() => [x + 1, y + 1, 72, height - 2],
+        () if zones.upright => [x + 1, y + 1, 112, height - 2],
+        () => [x + 1, y + 1, width - 2, height - 80],
+    }
 }
 
 /// The plate of the one in hand: its name, what it does, and why it cannot be learnt now.
@@ -814,6 +819,7 @@ mod tests {
             (1170, 2532, 3.0, 47.0, 34.0),
             (640, 1136, 2.0, 20.0, 0.0),
             (1640, 2360, 2.0, 24.0, 20.0),
+            (1170, 1490, 2.0, 0.0, 0.0),
             (2360, 1640, 2.0, 24.0, 20.0),
             (2532, 1170, 3.0, 0.0, 21.0),
             (1440, 900, 1.0, 0.0, 0.0),

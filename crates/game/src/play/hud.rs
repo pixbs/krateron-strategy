@@ -56,6 +56,11 @@ impl Zones {
         }
     }
 
+    /// Upright, but too low for what stands one below the other on a phone.
+    pub fn low(&self) -> bool {
+        self.upright && self.height - self.top - self.bottom < 430
+    }
+
     /// The pixel of the picture under a place on the screen.
     pub fn pixel(&self, x: f32, y: f32) -> (i32, i32) {
         ((x / self.scale).floor() as i32, ((y + self.above) / self.scale).floor() as i32)
