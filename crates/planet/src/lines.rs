@@ -1,11 +1,14 @@
-//! Lines and windows: exactly one pixel wide, over everything that does not hide them.
+//! Lines, windows and drawings: made of whole pixels, over everything that does not hide them.
 
 use crate::look::{Look, RIM, THERE, WAY};
 use crate::maths::{floor, fract};
 use crate::scene::Part;
 use crate::sight::Sight;
 use crate::steps::{Field, GLACIER, NIGHT, SHADE, SNOW, colour};
-use crate::{Line, Vec3};
+use crate::{Line, Stamp, Vec3};
+
+/// From so many pixels per unit the near one of two drawings is shown.
+const CLOSE: f32 = 2.2;
 
 /// What the lines are drawn over.
 pub struct Canvas<'a> {
@@ -180,6 +183,35 @@ impl Canvas<'_> {
                 let i = self.near.at(x, y);
                 if near >= self.near.cells[i] {
                     self.out.cells[i] = if pane.normal.dot(sight.camera.right) > 0.1 { NIGHT } else { SNOW };
+                }
+            }
+        }
+    }
+
+    /// The nearest comes last, over those behind it.
+    pub fn stamps(&mut self, sight: &Sight, stamps: &[Stamp]) {
+        let camera = sight.camera;
+        let mut seen: Vec<_> = stamps.iter().map(|stamp| (sight.spot(stamp.at), stamp)).collect();
+        seen.sort_by(|a, b| a.0.near.total_cmp(&b.0.near));
+        for (spot, stamp) in seen {
+            let tile = &sight.tiles[usize::from(stamp.tile)];
+            if tile.up.dot(tile.look) <= 0. {
+                continue;
+            }
+            let drawing = if camera.scale < CLOSE { stamp.far } else { stamp.near };
+            let foot = sight.whole(spot.x, spot.y, tile);
+            let slope = tile.up.dot(camera.toward).max(0.1);
+            for (row, pixels) in drawing.pixels.chunks_exact(drawing.width).enumerate() {
+                let up = drawing.from[1] - row as i32;
+                // as deep in the picture as a thing that stands upright on the spot, and a little before what lies there
+                let back = if up > 0 { up as f32 * 0.7 } else { -up as f32 / slope };
+                let near = 1. / (1. / spot.near - 6. - back / camera.scale);
+                for (x, tone) in (foot[0] + drawing.from[0]..).zip(pixels) {
+                    let (Some(tone), true) = (tone, self.near.holds(x, foot[1] + up)) else { continue };
+                    let i = self.near.at(x, foot[1] + up);
+                    if near >= self.near.cells[i] {
+                        self.out.cells[i] = colour(*tone as u8, tile.owner);
+                    }
                 }
             }
         }

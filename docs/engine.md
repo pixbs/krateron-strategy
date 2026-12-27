@@ -19,7 +19,7 @@ The first planet was a web page, `art/planet-js`, plain JavaScript with WebGL2. 
 | `sight` | Everything about a tile in this picture |
 | `raster`, `solid` | Triangles; which face each pixel shows; needles |
 | `shadow`, `look` | The view of the sun; the tone of each face that is seen |
-| `steps`, `lines` | Tones, ink, finish, air, night; the thin grid of tiles, lines, windows |
+| `steps`, `lines` | Tones, ink, finish, air, night; the thin grid of tiles, lines, windows, drawings that stand on a tile |
 | `maths` | Own `sin`, `cos`, `power`, `hash`: those of the system differ from machine to machine |
 
 ## The builders, one issue each
