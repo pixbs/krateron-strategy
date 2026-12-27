@@ -79,6 +79,15 @@ impl Hand {
         holding.map_or(Vec::new(), |h| h.realm.tiles.iter().copied().filter(fits).collect())
     }
 
+    /// What a tap on one of these tiles buys. A base offers its unit at once, only not on itself: there a second tap
+    /// puts it away, and its column is the way.
+    fn offers(&self, game: &Match) -> (Purchase, Vec<TileId>) {
+        let what = self.buying.unwrap_or(Purchase::Unit);
+        let mut places = self.places(game, what);
+        places.retain(|at| self.buying.is_some() || Some(*at) != self.tile());
+        (what, places)
+    }
+
     /// The state with this bought. On the chosen tile, or for a base on any tile that fits.
     pub fn bought(&self, game: &Match, what: Purchase) -> Option<State> {
         let at = self.places(game, what).first().copied();
@@ -110,11 +119,10 @@ impl Hand {
     /// Where a tap does something, for the keys.
     pub fn stops(&self, game: &Match) -> Vec<TileId> {
         let useful = &game.answers().useful;
-        match (self.unit(game), self.buying) {
-            (Some((_, PLAYER, ways)), _) => [&ways.fight[..], &ways.claim, &walk(game, ways)].concat(),
-            (_, Some(what)) => self.places(game, what),
+        match self.unit(game) {
+            Some((_, PLAYER, ways)) => [&ways.fight[..], &ways.claim, &walk(game, ways)].concat(),
             _ if self.chosen.is_none() => [&useful.units[..], &useful.bases].concat(),
-            _ => Vec::new(),
+            _ => self.offers(game).1,
         }
     }
 
@@ -138,7 +146,7 @@ impl Hand {
             Some(Chosen::Tile(at)) => {
                 marks.chosen = Some(at);
                 marks.realm = game.answers().holding(at).map_or(Vec::new(), |h| h.realm.tiles.clone());
-                marks.rings = self.buying.map_or(Vec::new(), |what| self.places(game, what));
+                marks.rings = self.offers(game).1;
                 marks.guarded = self.guards(game, self.buying).into_iter().map(|(at, _)| at).collect();
             }
             None => {}
@@ -153,9 +161,9 @@ impl Hand {
             *self = Hand::default();
             return None;
         };
-        if let Some(what) = self.buying.take()
-            && self.places(game, what).contains(&at)
-        {
+        let (what, places) = self.offers(game);
+        self.buying = None;
+        if places.contains(&at) {
             if what == Purchase::Unit {
                 // Who buys a unit moves it next.
                 self.chosen = Some(Chosen::Unit(at));
@@ -191,7 +199,7 @@ impl Hand {
         None
     }
 
-    /// A tap on a column. For a base it stays in hand until its tile is found.
+    /// A tap on a column. For a base it stays in hand until its tile is found, which may be the base too.
     pub fn buy(&mut self, game: &Match, what: Purchase) -> Option<Command> {
         let (Chosen::Unit(at) | Chosen::Tile(at)) = self.chosen?;
         if self.tile().is_some() && game.state().tiles[at].cover == Cover::Base {
@@ -274,6 +282,7 @@ pub(crate) const SCENES: &[Scene] = &[
     ("unit", || scene(RED, 5, true, chosen(Chosen::Unit(38)))),
     ("fight", || scene(RED, 5, true, chosen(Chosen::Unit(63)))),
     ("dear", || scene(RED, 1, false, chosen(Chosen::Tile(40)))),
+    ("base", || scene(RED, 9, true, chosen(Chosen::Tile(40)))),
     ("done", || scene("red 6 38-42 63\nred rank1 38! 39!\nred rank2 63!", 2, true, Hand::default())),
     ("build", || scene(TOWERS, 9, true, chosen(Chosen::Tile(39)))),
     // The column is held: the ghost stands there, and over each tile what a rival would need.
@@ -299,6 +308,24 @@ mod tests {
         let game = Match::start(&Level { first, ..campaign().swap_remove(10) });
         let closed = chosen(Chosen::Unit(41)).marks(&game).guarded;
         assert!(closed.iter().any(|at| !neighbours(game.state().n, 41).contains(at)), "{closed:?}");
+    }
+
+    #[test]
+    fn a_base_sells_with_two_taps_but_not_to_who_taps_it_twice() {
+        let first = land("red 6 38-42 63\nred rank1 38! 39!\nred rank2 63!\nstore 40 9 7");
+        let game = Match::start(&Level { first, ..campaign().swap_remove(10) });
+        let mut hand = Hand::default();
+        assert_eq!((hand.tap(&game, Some(40)), hand.tap(&game, Some(40))), (None, None));
+        assert!(hand.chosen.is_none());
+        hand.tap(&game, Some(40));
+        assert_eq!(hand.marks(&game).rings, hand.stops(&game));
+        assert!(!hand.stops(&game).contains(&40));
+        assert_eq!(hand.tap(&game, Some(41)), Some(Command::Unit(41)));
+        assert_eq!(hand.chosen, Some(Chosen::Unit(41)));
+        // The column has the base too.
+        hand.go(&game, 40);
+        assert_eq!(hand.buy(&game, Purchase::Unit), None);
+        assert_eq!(hand.tap(&game, Some(40)), Some(Command::Unit(40)));
     }
 
     #[test]

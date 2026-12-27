@@ -45,7 +45,7 @@ How they are drawn: `docs/interface.md`, "Marks on the ground". Picture: [phone]
 | Whin speaks | The planet turns to what he speaks of. Nothing hops | Columns are away. He stands at the left, his words beside him. A tap goes on |
 | Nothing chosen | Over what is ready something hops, all else is still | End turn is quiet and counts what is still ready. A tap on the count goes to the next one |
 | A unit chosen | Two rings of night around it. Raised, sight, frame, guarded | Its name and one line. One column: rank up, with the price and "instead of moving" as a picture |
-| A base chosen | The realm gets its outline | Its name and one line. One column: unit. Tapped, the tiles it may stand on are raised |
+| A base chosen | The realm gets its outline | Its name and one line. One column: unit, with the price. The tiles it may stand on are raised at once. A tap on one buys it. The base is one of them only after a tap on the column, so that two quick taps buy nothing |
 | An own empty tile chosen | Two rings of night. While a column is pressed, its ghost stands on the tile | Its name and one line. Up to three columns: tower, panels, drill, each with picture, price and what changes a turn |
 | An own tower chosen | Two rings of night, the tiles it guards are hatched | Its name and one line. One column: high tower |
 | Too dear | Nothing hops over the base | The column is down and keeps its price. A tap shakes it, and the line says what is missing |
