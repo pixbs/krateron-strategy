@@ -1,1 +1,241 @@
 //! What stands on which tile, and what belongs together: zones, realms, borders.
+
+use super::chance::hash;
+use super::materials::materials;
+use super::sphere::{Ground, Point3, SEA, Tile, acos, add, dot, mul, sphere, unit};
+use crate::{Border, Planet, Vec3};
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Kind {
+    Sea,
+    /// Land with nothing on it but, perhaps, a unit.
+    Empty,
+    Base,
+    Panels,
+    Drill,
+    Spires,
+}
+
+/// Which drawing of a unit; the number is that of the picture.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Pose {
+    Ready(u8),
+    Done,
+    Walking(u8),
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Unit {
+    /// 1 to 3.
+    pub rank: u8,
+    pub pose: Pose,
+}
+
+/// What the game says about a tile.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Stand {
+    pub kind: Kind,
+    /// 0 for nobody, else a side, 1 to 4.
+    pub side: u8,
+    pub unit: Option<Unit>,
+}
+
+/// What the builders know about a tile beyond its shape.
+#[derive(Clone, Debug)]
+pub struct Site {
+    pub kind: Kind,
+    pub side: u8,
+    pub unit: Option<Unit>,
+    /// Which of the layouts a drill has.
+    pub variant: usize,
+    /// Place in [`World::zones`], for panels and spires.
+    pub zone: Option<usize>,
+    /// How large a drill or a unit stands on it: less than 1 where the tile is small.
+    pub size: f64,
+    /// The borders a wire crosses, as places in [`Tile::beside`].
+    pub gates: Vec<usize>,
+}
+
+/// Tiles of panels or of spires that touch and have one owner.
+#[derive(Clone, Debug)]
+pub struct Zone {
+    pub kind: Kind,
+    pub side: u8,
+    pub tiles: Vec<usize>,
+    /// Around the middle of all its tiles.
+    pub ground: Ground,
+}
+
+#[derive(Clone, Debug)]
+pub struct World {
+    pub n: usize,
+    pub radius: f64,
+    pub tiles: Vec<Tile>,
+    /// One for each tile, by id.
+    pub sites: Vec<Site>,
+    pub zones: Vec<Zone>,
+}
+
+/// How many layouts of a drill there are.
+const LAYOUTS: usize = 11;
+/// So far a honeycomb of panels stays flat enough around the middle of its zone.
+const REACH: f64 = 26.;
+
+impl World {
+    /// `stands` has one entry for each tile of a planet of size n, by id.
+    pub fn new(n: usize, stands: &[Stand]) -> Self {
+        let tiles = sphere(n);
+        assert_eq!(tiles.len(), stands.len(), "a planet of size {n} has other tiles");
+        let site = |(stand, tile): (&Stand, &Tile)| Site {
+            kind: stand.kind,
+            side: if stand.kind == Kind::Sea { 0 } else { stand.side },
+            unit: stand.unit,
+            variant: 0,
+            zone: None,
+            size: (tile.room / 9.4).clamp(0.8, 1.),
+            gates: Vec::new(),
+        };
+        let sites = stands.iter().zip(&tiles).map(site).collect();
+        let mut world = Self { n, radius: tiles[0].ground.radius, tiles, sites, zones: Vec::new() };
+        world.vary();
+        world.join();
+        world
+    }
+
+    /// Where the ground of a tile lies: 0, or that of the sea.
+    pub fn level(&self, id: usize) -> f64 {
+        if self.sites[id].kind == Kind::Sea { SEA } else { 0. }
+    }
+
+    /// The tiles of one owner that touch, from one of them outwards.
+    pub fn realm(&self, id: usize) -> Vec<usize> {
+        let own = |k: usize| self.sites[k].kind != Kind::Sea && self.sites[k].side == self.sites[id].side;
+        self.spread(id, own)
+    }
+
+    fn spread(&self, from: usize, joins: impl Fn(usize) -> bool) -> Vec<usize> {
+        let (mut all, mut seen) = (vec![from], vec![false; self.tiles.len()]);
+        seen[from] = true;
+        let mut next = 0;
+        while next < all.len() {
+            for &k in &self.tiles[all[next]].beside {
+                if !seen[k] && joins(k) {
+                    seen[k] = true;
+                    all.push(k);
+                }
+            }
+            next += 1;
+        }
+        all
+    }
+
+    /// Equal drills do not meet: one after the other takes the layout that is rarest around it so far.
+    fn vary(&mut self) {
+        let mut picked: Vec<Option<usize>> = vec![None; self.tiles.len()];
+        for id in 0..self.tiles.len() {
+            if self.sites[id].kind != Kind::Drill {
+                continue;
+            }
+            let mut near: [f64; LAYOUTS] =
+                std::array::from_fn(|v| hash([id as i32, v as i32, LAYOUTS as i32]));
+            for &k in &self.tiles[id].beside {
+                if let Some(v) = picked[k] {
+                    near[v] += 6.;
+                }
+                for v in self.tiles[k].beside.iter().filter_map(|j| picked[*j]) {
+                    near[v] += 1.;
+                }
+            }
+            let rarest = (0..LAYOUTS).min_by(|a, b| near[*a].total_cmp(&near[*b])).unwrap_or(0);
+            self.sites[id].variant = rarest;
+            picked[id] = Some(rarest);
+        }
+    }
+
+    /// Finds the zones. Spires may spread as far as they like. Panels lie on one flat honeycomb, so a zone that goes too
+    /// far around the planet is cut into patches of a tile and its neighbours.
+    fn join(&mut self) {
+        for id in 0..self.tiles.len() {
+            let Site { kind, side, zone, .. } = self.sites[id];
+            if zone.is_some() || !matches!(kind, Kind::Panels | Kind::Spires) {
+                continue;
+            }
+            let ids = self.spread(id, |k| self.sites[k].kind == kind && self.sites[k].side == side);
+            let mid = self.middle(&ids);
+            let far = |i: &usize| acos(dot(self.tiles[*i].ground.up, mid)) * self.radius >= REACH;
+            if kind == Kind::Spires || !ids.iter().any(far) {
+                self.put(kind, side, ids);
+                continue;
+            }
+            let mut free = ids;
+            while !free.is_empty() {
+                let near = |i: usize| self.tiles[i].beside.iter().copied().filter(|k| free.contains(k));
+                let best =
+                    free.iter().copied().reduce(|a, b| if near(b).count() > near(a).count() { b } else { a });
+                let patch: Vec<usize> = best.into_iter().chain(best.into_iter().flat_map(near)).collect();
+                free.retain(|i| !patch.contains(i));
+                self.put(kind, side, patch);
+            }
+        }
+    }
+
+    fn put(&mut self, kind: Kind, side: u8, tiles: Vec<usize>) {
+        for &i in &tiles {
+            self.sites[i].zone = Some(self.zones.len());
+        }
+        let ground = Ground::new(self.middle(&tiles), self.radius);
+        self.zones.push(Zone { kind, side, tiles, ground });
+    }
+
+    fn middle(&self, ids: &[usize]) -> Point3 {
+        unit(ids.iter().map(|i| self.tiles[*i].ground.up).reduce(add).unwrap_or_default())
+    }
+
+    /// What the painter wants to know. `ice` says which tiles of the sea are frozen: the builder of the sea decides it.
+    pub fn planet(&self, ice: &[bool]) -> Planet {
+        let tile = |t: &Tile| crate::Tile {
+            up: small(t.ground.up),
+            mid: small(mul(t.ground.up, self.radius + self.level(t.id))),
+            owner: self.sites[t.id].side,
+        };
+        Planet {
+            radius: self.radius as f32,
+            tiles: self.tiles.iter().map(tile).collect(),
+            borders: self.borders(ice),
+            materials: materials(),
+        }
+    }
+
+    /// Each border once. None inside a zone, and none where the colours differ anyway: on a coast, around spires,
+    /// between ice and open water.
+    fn borders(&self, ice: &[bool]) -> Vec<Border> {
+        let parts = |a: usize, b: usize| {
+            let (s, t) = (&self.sites[a], &self.sites[b]);
+            self.level(a) == self.level(b)
+                && (s.zone.is_none() || s.zone != t.zone)
+                && (s.kind == Kind::Spires) == (t.kind == Kind::Spires)
+                && ice[a] == ice[b]
+        };
+        let mut out = Vec::new();
+        for t in &self.tiles {
+            let height = self.radius + self.level(t.id);
+            let end = |k: usize| {
+                let u = t.corners[k % t.corners.len()];
+                small(mul(u, height / dot(u, t.ground.up)))
+            };
+            for (k, &other) in t.beside.iter().enumerate().filter(|(_, other)| **other > t.id) {
+                if parts(t.id, other) {
+                    let tiles = [t.id as u16, other as u16];
+                    let sea = self.sites[t.id].kind == Kind::Sea;
+                    out.push(Border { ends: [end(k), end(k + 1)], tiles, sea });
+                }
+            }
+        }
+        out
+    }
+}
+
+/// A point as the painter keeps it.
+pub(super) fn small([x, y, z]: Point3) -> Vec3 {
+    Vec3::new(x as f32, y as f32, z as f32)
+}
