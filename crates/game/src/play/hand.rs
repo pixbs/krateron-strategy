@@ -297,6 +297,14 @@ mod tests {
     use super::*;
 
     #[test]
+    fn what_is_closed_is_marked_beyond_the_own_land() {
+        let first = land("red 6 38-42 63\nred rank1 38! 41\nred rank2 63");
+        let game = Match::start(&Level { first, ..campaign().swap_remove(10) });
+        let closed = chosen(Chosen::Unit(41)).marks(&game).guarded;
+        assert!(closed.iter().any(|at| !neighbours(game.state().n, 41).contains(at)), "{closed:?}");
+    }
+
+    #[test]
     fn a_unit_tells_claims_hits_and_what_is_closed_apart() {
         let first = land(&format!("{RED}\nstore 40 5 7"));
         let game = Match::start(&Level { first, ..campaign().swap_remove(10) });

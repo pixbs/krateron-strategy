@@ -66,38 +66,44 @@ nnwn..n..nwnn
 ....nnwnn....
 .....nnn.....
 
-rank-1 6 9
-nnnnnn
-nwwwwn
-nwnnwn
-nwnnwn
-nwnnwn
-nwnnwn
-nwnnwn
-nwwwwn
-nnnnnn
-
-rank-2 9 9
+rank-1 9 7
 nnnnnnnnn
 nwwwwwwwn
-nwnnwnnwn
-nwnnwnnwn
-nwnnwnnwn
-nwnnwnnwn
+nwwwnwwwn
+nwwnnnwwn
 nwnnwnnwn
 nwwwwwwwn
 nnnnnnnnn
 
-rank-3 12 9
-nnnnnnnnnnnn
-nwwwwwwwwwwn
-nwnnwnnwnnwn
-nwnnwnnwnnwn
-nwnnwnnwnnwn
-nwnnwnnwnnwn
-nwnnwnnwnnwn
-nwwwwwwwwwwn
-nnnnnnnnnnnn
+rank-2 9 11
+nnnnnnnnn
+nwwwwwwwn
+nwwwnwwwn
+nwwnnnwwn
+nwnnwnnwn
+nwwwwwwwn
+nwwwnwwwn
+nwwnnnwwn
+nwnnwnnwn
+nwwwwwwwn
+nnnnnnnnn
+
+rank-3 9 15
+nnnnnnnnn
+nwwwwwwwn
+nwwwnwwwn
+nwwnnnwwn
+nwnnwnnwn
+nwwwwwwwn
+nwwwnwwwn
+nwwnnnwwn
+nwnnwnnwn
+nwwwwwwwn
+nwwwnwwwn
+nwwnnnwwn
+nwnnwnnwn
+nwwwwwwwn
+nnnnnnnnn
 
 rubble 17 8
 ......nn.........

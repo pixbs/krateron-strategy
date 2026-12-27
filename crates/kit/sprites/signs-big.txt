@@ -124,39 +124,15 @@ nnnwwwnn....nn....nnwwwnnn
 ..........nnnnnn..........
 ...........nnnn...........
 
-rank-1 12 18
-nnnnnnnnnnnn
-nnnnnnnnnnnn
-nnwwwwwwwwnn
-nnwwwwwwwwnn
-nnwwnnnnwwnn
-nnwwnnnnwwnn
-nnwwnnnnwwnn
-nnwwnnnnwwnn
-nnwwnnnnwwnn
-nnwwnnnnwwnn
-nnwwnnnnwwnn
-nnwwnnnnwwnn
-nnwwnnnnwwnn
-nnwwnnnnwwnn
-nnwwwwwwwwnn
-nnwwwwwwwwnn
-nnnnnnnnnnnn
-nnnnnnnnnnnn
-
-rank-2 18 18
+rank-1 18 14
 nnnnnnnnnnnnnnnnnn
 nnnnnnnnnnnnnnnnnn
 nnwwwwwwwwwwwwwwnn
 nnwwwwwwwwwwwwwwnn
-nnwwnnnnwwnnnnwwnn
-nnwwnnnnwwnnnnwwnn
-nnwwnnnnwwnnnnwwnn
-nnwwnnnnwwnnnnwwnn
-nnwwnnnnwwnnnnwwnn
-nnwwnnnnwwnnnnwwnn
-nnwwnnnnwwnnnnwwnn
-nnwwnnnnwwnnnnwwnn
+nnwwwwwwnnwwwwwwnn
+nnwwwwwwnnwwwwwwnn
+nnwwwwnnnnnnwwwwnn
+nnwwwwnnnnnnwwwwnn
 nnwwnnnnwwnnnnwwnn
 nnwwnnnnwwnnnnwwnn
 nnwwwwwwwwwwwwwwnn
@@ -164,25 +140,61 @@ nnwwwwwwwwwwwwwwnn
 nnnnnnnnnnnnnnnnnn
 nnnnnnnnnnnnnnnnnn
 
-rank-3 24 18
-nnnnnnnnnnnnnnnnnnnnnnnn
-nnnnnnnnnnnnnnnnnnnnnnnn
-nnwwwwwwwwwwwwwwwwwwwwnn
-nnwwwwwwwwwwwwwwwwwwwwnn
-nnwwnnnnwwnnnnwwnnnnwwnn
-nnwwnnnnwwnnnnwwnnnnwwnn
-nnwwnnnnwwnnnnwwnnnnwwnn
-nnwwnnnnwwnnnnwwnnnnwwnn
-nnwwnnnnwwnnnnwwnnnnwwnn
-nnwwnnnnwwnnnnwwnnnnwwnn
-nnwwnnnnwwnnnnwwnnnnwwnn
-nnwwnnnnwwnnnnwwnnnnwwnn
-nnwwnnnnwwnnnnwwnnnnwwnn
-nnwwnnnnwwnnnnwwnnnnwwnn
-nnwwwwwwwwwwwwwwwwwwwwnn
-nnwwwwwwwwwwwwwwwwwwwwnn
-nnnnnnnnnnnnnnnnnnnnnnnn
-nnnnnnnnnnnnnnnnnnnnnnnn
+rank-2 18 22
+nnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnn
+nnwwwwwwwwwwwwwwnn
+nnwwwwwwwwwwwwwwnn
+nnwwwwwwnnwwwwwwnn
+nnwwwwwwnnwwwwwwnn
+nnwwwwnnnnnnwwwwnn
+nnwwwwnnnnnnwwwwnn
+nnwwnnnnwwnnnnwwnn
+nnwwnnnnwwnnnnwwnn
+nnwwwwwwwwwwwwwwnn
+nnwwwwwwwwwwwwwwnn
+nnwwwwwwnnwwwwwwnn
+nnwwwwwwnnwwwwwwnn
+nnwwwwnnnnnnwwwwnn
+nnwwwwnnnnnnwwwwnn
+nnwwnnnnwwnnnnwwnn
+nnwwnnnnwwnnnnwwnn
+nnwwwwwwwwwwwwwwnn
+nnwwwwwwwwwwwwwwnn
+nnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnn
+
+rank-3 18 30
+nnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnn
+nnwwwwwwwwwwwwwwnn
+nnwwwwwwwwwwwwwwnn
+nnwwwwwwnnwwwwwwnn
+nnwwwwwwnnwwwwwwnn
+nnwwwwnnnnnnwwwwnn
+nnwwwwnnnnnnwwwwnn
+nnwwnnnnwwnnnnwwnn
+nnwwnnnnwwnnnnwwnn
+nnwwwwwwwwwwwwwwnn
+nnwwwwwwwwwwwwwwnn
+nnwwwwwwnnwwwwwwnn
+nnwwwwwwnnwwwwwwnn
+nnwwwwnnnnnnwwwwnn
+nnwwwwnnnnnnwwwwnn
+nnwwnnnnwwnnnnwwnn
+nnwwnnnnwwnnnnwwnn
+nnwwwwwwwwwwwwwwnn
+nnwwwwwwwwwwwwwwnn
+nnwwwwwwnnwwwwwwnn
+nnwwwwwwnnwwwwwwnn
+nnwwwwnnnnnnwwwwnn
+nnwwwwnnnnnnwwwwnn
+nnwwnnnnwwnnnnwwnn
+nnwwnnnnwwnnnnwwnn
+nnwwwwwwwwwwwwwwnn
+nnwwwwwwwwwwwwwwnn
+nnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnn
 
 rubble 34 16
 ............nnnn..................

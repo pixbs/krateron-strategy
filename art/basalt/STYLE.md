@@ -272,7 +272,7 @@ A top that stands *n* px high in the picture is (*n* + .58) × .459 units high.
 | Land | 0 | 0 |
 | Sea | −6.5 | −3.0 |
 
-**The capital is the only tower.** A town's roof reaches 39 % of its summit, the tallest needle 53 %.
+**The capital is the only tower among the houses.** A guard tower stands alone on its tile, see [Tower](#tower). A town's roof reaches 39 % of its summit, the tallest needle 53 %.
 
 ### By hand, in a pixel editor
 
@@ -601,6 +601,22 @@ In the middle a field of blown ice over two tiles. In front of it a crevasse and
 - **Second variant:** one iceberg, a flat uneven table of 16 × 10 px, 2 px high, with blue and pale sides and no black. One small piece lies 6.6 units away on a diagonal.
 - Where the map ends, the water ends in a pale line of 1 px. No plate has its middle within 1.2 units of it. Else black water and black pipes are one blot.
 - **Apart from the rest:** the darkest tile, and the only one below the ground.
+
+### Tower
+
+It guards its tile and those beside it. Not a building but one column that was raised, with the light of its side around it.
+
+| | Tower | High tower |
+|---|---|---|
+| Rings of light | 1, 2.4 units high | 2, the upper one at 13.8 |
+| Height | 12.6 units | 17.2 |
+| Shaft | 2.5 units to each side, between two collars of 3.3 below and 3 above each ring | the same |
+
+- **One ring stops rank 1, two stop rank 1 and 2.** So a player counts rings, not height.
+- It stands a little behind the middle: the place before it stays free for a unit, 11 px to the side, as beside a drill.
+- Five low columns around the foot, 1.3 to 3.4 units. From far away they go, the shaft gets wider, and a ring lies around the snow on top.
+- A ring is 2 px or more on every size. A tower of nobody has rings of `shade`: `glacier` looks like a fifth side.
+- Rings only on towers: the light of a base, a drill and a unit is a line.
 
 ### A tile at the shore
 

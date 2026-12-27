@@ -199,7 +199,7 @@ fn takes(state: &State, rank: Rank) -> String {
     let mut parts = Vec::new();
     match rank {
         Rank::One => {
-            parts.push("free land");
+            parts.push("land");
             if state.tiles.iter().any(|tile| tile.cover == Cover::Spires) {
                 parts.push("spires");
             }
@@ -704,7 +704,7 @@ mod tests {
         game.input(Input::Screen(PHONE));
         game.frame(0.0);
         let told = |game: &Game, name: &str| game.said().lines().any(|line| line.starts_with(name));
-        assert!(told(&game, "Rank 1. Takes free land"));
+        assert!(told(&game, "Rank 1. Takes land"));
         let press = |game: &mut Game, name: &str| {
             let at = game.controls().iter().position(|control| control.name == name).unwrap();
             game.input(Input::Control(at));

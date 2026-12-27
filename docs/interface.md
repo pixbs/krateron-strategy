@@ -127,7 +127,7 @@ The smallest column of the 15 screens that were tried is 52 CSS pixels wide.
 |---|---|---|
 | `lamp`, a stone of the side's light | this unit can do something useful | hops |
 | `ore` over a base | this base can buy something useful | hops |
-| `rank-1` to `rank-3` | rank of the chosen unit. Over a neighbour it cannot enter: the rank it needs | no |
+| `rank-1` to `rank-3` | rank of the chosen unit, one to three chevrons: two bars are the pause. Over a tile it gets to and cannot enter: the rank it needs | no |
 | `target`, a ring with a dot and four marks | a tap takes something of the rival | hops |
 | `link` | this claim joins two own realms | no |
 | `dark` | this unit goes dark next turn | flickers |
@@ -261,7 +261,7 @@ Everything the game writes. Short, small words, two short sentences at most. One
 
 | Chosen or tapped | Name | Line |
 |---|---|---|
-| Own unit | Rank 1 | Takes free land, spires and panels. With towers known also: A tower stops it. |
+| Own unit | Rank 1 | Takes land, spires and panels. With towers known also: A tower stops it. |
 | | Rank 2 | Takes rank 1, drills and bases. With towers known also: A high tower stops it. |
 | | Rank 3 | Takes everything. Eats 2 energy and 1 ore a turn. |
 | Own unit that is done | Rank 2 | Done for this turn. |

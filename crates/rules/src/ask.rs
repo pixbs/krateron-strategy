@@ -48,7 +48,7 @@ pub fn reach(state: &State, from: TileId) -> Vec<TileId> {
 }
 
 /// R-UNIT-04 and R-SKL-07, whatever stands there. Water at the shore is in it.
-pub(crate) fn range(state: &State, from: TileId, side: Side) -> Vec<TileId> {
+pub fn range(state: &State, from: TileId, side: Side) -> Vec<TileId> {
     let mut seen = vec![false; state.tiles.len()];
     seen[from] = true;
     let mut found = vec![(from, 0)];

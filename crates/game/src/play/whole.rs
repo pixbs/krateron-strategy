@@ -384,7 +384,7 @@ fn campaign(screen: Screen, levels: std::ops::RangeInclusive<u32>) {
             if table.won(level).is_some() {
                 break;
             }
-            table.column(if level < 10 { "Again" } else { "Again, ore +5" });
+            table.column(if level < 10 { "Again" } else { "Easier, ore +5" });
         }
         if level < *levels.end() {
             table.start(level + 1);
