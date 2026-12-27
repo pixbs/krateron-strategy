@@ -3,7 +3,7 @@
 use std::collections::VecDeque;
 
 use rules::{
-    Cover, DRILL_EATS, Rank, Realm, STEPS, Side, State, Store, TileId, drill_gives, income, needs,
+    Cover, DRILL_EATS, Rank, Realm, STEPS, Side, Skill, State, Store, TileId, drill_gives, income, needs,
     neighbours, realm,
 };
 
@@ -133,6 +133,7 @@ fn threats(state: &State, side: Side) -> Vec<Option<Rank>> {
     let mut strongest = vec![None; state.tiles.len()];
     for (start, tile) in state.tiles.iter().enumerate() {
         let Some(rival) = tile.unit.filter(|u| u.side != side && u.rank > Rank::One) else { continue };
+        let crosses = state.learnt[rival.side as usize].contains(&Skill::Crossing);
         let mut seen = vec![false; state.tiles.len()];
         seen[start] = true;
         let mut queue = VecDeque::from([(start, 0)]);
@@ -143,10 +144,14 @@ fn threats(state: &State, side: Side) -> Vec<Option<Rank>> {
                         seen[near] = true;
                         queue.push_back((near, walked + 1));
                     }
-                } else if near != start
-                    && needs(state, near, rival.side).is_none_or(|rank| rank <= rival.rank)
-                {
-                    strongest[near] = strongest[near].max(Some(rival.rank));
+                } else {
+                    let over = crosses && !state.tiles[near].land;
+                    let shores = if over { neighbours(state.n, near) } else { &[] };
+                    for &to in shores.iter().chain([&near]).filter(|to| **to != start) {
+                        if needs(state, to, rival.side).is_none_or(|rank| rank <= rival.rank) {
+                            strongest[to] = strongest[to].max(Some(rival.rank));
+                        }
+                    }
                 }
             }
         }

@@ -17,6 +17,8 @@ pub struct Mind {
     rival: Rival,
     random: Random,
     given: usize,
+    /// The first skill of the chain it likes, for the whole match.
+    chain: Skill,
 }
 
 impl Mind {
@@ -24,7 +26,10 @@ impl Mind {
     pub fn new(state: &State, rival: Rival, seed: u32) -> Mind {
         let turn = state.turn.wrapping_mul(0x9e37_79b9);
         let side = (rival.side as u32).wrapping_mul(0x85eb_ca6b);
-        Mind { rival, random: Random((seed ^ turn ^ side) as i32), given: 0 }
+        // One that begins with rank makes its neighbours answer with rank, so fewer than half do.
+        let warlike = Random((seed ^ side) as i32).chance(rival.hostility * 3 / 4);
+        let chain = if warlike { Skill::Rank2 } else { Skill::Drill };
+        Mind { rival, random: Random((seed ^ turn ^ side) as i32), given: 0, chain }
     }
 
     /// The next command, `End` when the turn is over. Each is applied before the next is asked for.
@@ -52,11 +57,16 @@ impl Mind {
             return Command::End;
         }
         let mut scores = scores(state, self.rival);
+        for (command, score) in &mut scores {
+            if let Command::Learn(_, skill) = *command {
+                *score = skill::liked(state, self.chain, skill, *score);
+            }
+        }
         let moves = |command| matches!(command, Command::Move { .. } | Command::Again(_));
         let Some(mut best) = scores.iter().max_by_key(|s| s.1).copied() else { return Command::End };
         // Nothing worth less than a skill that is saved for is bought. Moves go on.
         if !moves(best.0)
-            && let Some(wish) = skill::wish(state, self.rival)
+            && let Some(wish) = skill::wish(state, self.rival, self.chain)
         {
             scores.retain(|&(command, score)| moves(command) || score > wish);
             let Some(left) = scores.iter().max_by_key(|s| s.1).copied() else { return Command::End };
@@ -69,23 +79,10 @@ impl Mind {
             return Command::End;
         }
         self.given += 1;
-        let mut tied: Vec<Command> = scores.iter().filter(|s| s.1 == best).map(|s| s.0).collect();
-        let liked: Vec<Command> = tied.iter().copied().filter(|&c| self.likes(c)).collect();
-        if !liked.is_empty() {
-            tied = liked;
-        }
+        let tied: Vec<Command> = scores.iter().filter(|s| s.1 == best).map(|s| s.0).collect();
         match tied[..] {
             [only] => only,
             _ => self.random.pick(&tied),
-        }
-    }
-
-    /// Of two skills worth the same, a hostile side takes the chain of rank, a peaceful one that of ore.
-    fn likes(&self, command: Command) -> bool {
-        let Command::Learn(_, skill) = command else { return false };
-        match self.rival.hostility >= 50 {
-            true => matches!(skill, Skill::Rank2 | Skill::Guard | Skill::Rank3),
-            false => matches!(skill, Skill::Drill | Skill::Harvest | Skill::Deep),
         }
     }
 }
@@ -226,18 +223,15 @@ mod tests {
             ..state
         };
         for logic in [Logic::Short, Logic::Greedy] {
-            let mut mind = Mind::new(&rich, rival(50, logic), 1);
             let mut state = rich.clone();
-            let mut first = Vec::new();
             for _ in 0..3 {
-                let command = mind.choose(&state);
-                state = apply(&state, command).unwrap().0;
-                first.push(command);
+                let mut mind = Mind::new(&state, rival(50, logic), 1);
+                while state.side == Side::Blue {
+                    state = apply(&state, mind.choose(&state)).unwrap().0;
+                }
+                state = apply(&state, Command::End).unwrap().0;
             }
-            assert!(
-                first.iter().any(|command| matches!(command, Command::Learn(..))),
-                "{logic:?}: {first:?}"
-            );
+            assert!(!state.learnt[Side::Blue as usize].is_empty(), "{logic:?}");
         }
     }
 
@@ -253,12 +247,27 @@ mod tests {
     }
 
     #[test]
-    fn of_equal_skills_hostility_chooses() {
-        let state = level(4, 40, 0, "");
-        let likes = |hostility, skill| {
-            Mind::new(&state, rival(hostility, Logic::Greedy), 1).likes(Command::Learn(0, skill))
+    fn hostility_says_which_skill_comes_first() {
+        let state = apply(&level(4, 40, 0, "stock blue 30 30"), Command::End).unwrap().0;
+        let warlike = |hostility| {
+            let first = |seed| Mind::new(&state, rival(hostility, Logic::Greedy), seed).chain;
+            (0..100).filter(|&seed| first(seed) == Skill::Rank2).count()
         };
-        assert!(likes(50, Skill::Rank2) && !likes(50, Skill::Drill));
-        assert!(likes(49, Skill::Drill) && !likes(49, Skill::Rank2));
+        assert_eq!(warlike(0), 0);
+        assert!(warlike(50) > 20 && warlike(100) > warlike(50));
+        assert_eq!(skill::liked(&state, Skill::Drill, Skill::Deep, 7), 14);
+        assert_eq!(skill::liked(&state, Skill::Drill, Skill::Rank2, 7), 7);
+    }
+
+    #[test]
+    fn a_base_behind_one_tile_of_water_is_open_to_who_crosses() {
+        let text = "level 1 Bay\nplanet 3\nland 1-2 4 8-9 40 42\nskills panels crossing
+            rival blue greedy hostility 50\nred 1-2 4\nblue 8-9 40 42\nbase 1 8\nred rank2 2";
+        let state = read_levels(text).unwrap().remove(0).first;
+        let mut over = state.clone();
+        over.learnt[Side::Red as usize] = vec![Skill::Panels, Skill::Crossing];
+        let worth = |state: &State| value(state, Side::Blue, 0);
+        assert!(reach(&over, 2).contains(&8) && !reach(&state, 2).contains(&8));
+        assert!(worth(&over) < worth(&state));
     }
 }

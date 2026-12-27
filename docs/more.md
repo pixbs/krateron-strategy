@@ -44,13 +44,28 @@ Four pipes open what 1.0 has. Five are new, in bold. Without a skill a side buys
 | R-SKL-09 | **Harvest.** A unit that clears spires (R-FOR-02) brings 2 ore to the realm the tile then belongs to. In the order of a move it comes after "cover cleared". |
 | R-SKL-10 | **Deep drill.** A drill that runs gives 3 ore instead of 2. |
 
-## The numbers, reckoned
+## The numbers
 
-From `docs/rules.md` and the rival's own bar in `crates/rivals/src/value.rs`: a purchase may take 8 turns to pay back. Energy in ore: a drill makes 2 ore of 4 energy, 3 and the 1 of its tile. So 1 energy is 0.5 ore.
+Measured with `cargo x play skills`: 100 free planets of each size, three greedy sides (2026-12-27).
+
+| Measure | Limit | n = 4 | n = 5 | n = 6 |
+|---|---|---|---|---|
+| Skills the winner learns, usual | 3 to 7 on n = 5 | 4 | 6 | 6 |
+| First skill, the most frequent | 60 % of sides at most | Rank 2, 56 % | Rank 2, 55 % | Drill, 56 % |
+| The rarest skill, Again | in 10 % of matches or more | 13 % | 28 % | 43 % |
+| Ore the winner earns, usual | none | 191 | 404 | 696 |
+| Turns, usual | none | 26 | 29 | 32 |
+| Matches won within 100 turns | none | 98 % | 97 % | 76 % |
+| A side that learns against two that may not | 33 % is even | 80 % | 81 % | 79 % |
+
+- **The price was right, the rival's reckoning was not.** He counted ore above 10 at a fifth, so a rich side learnt all nine and lost to one that bought units. Now a skill's price counts in full.
+- **The first skill** was Rank 2 in up to 89 %: one side that begins with it makes its neighbours answer. Now three rivals of eight at hostility 50 like rank, the others ore.
+- **Two greedy rivals are the good bot's equals.** It wins its share against them, not 60 %: `docs/play.md`, check A.
+
+The reckoning behind the prices, from `docs/rules.md` and the rival's own bar in `crates/rivals/src/value.rs`: a purchase may take 8 turns to pay back. Energy in ore: a drill makes 2 ore of 4 energy, 3 and the 1 of its tile. So 1 energy is 0.5 ore.
 
 - **Tier 1 costs 4.** A side starts with 5 ore (R-ECO-07). So the first turn is a choice: one skill and one unit (4 + 1), or two units (1 + 2) and 2 ore kept.
 - **+1 for each skill.** The game's own habit, as for drills and units. The same pipe costs 4, 5 or 6: the order is the choice. One chain alone: 4 + 9 + 14 = 27. Three first tiers: 4 + 5 + 6 = 15. All nine: 3 · 24 + (0 + … + 8) = 108.
-- **Nobody learns all in a usual match.** Land feeds about (tiles − units) / 4 drills, 2 ore each. Each costs 1 ore more than the last, so about half of them stand. On n = 5 a side grows from 5 to 63 tiles (60 % of 105) in about 20 turns (levels 14 and 16: 19 and 22). Ore a turn rises from 1 to about 12, near 0.6 · turn: 126, plus 5 at the start, about 130 in all. Eight units cost 1 + … + 8 = 36, six drills 2 + … + 7 = 27, ranks and panels about 20. About 50 ore are left: half the tree. On n = 6 (39 turns) all nine can be had.
 - **Tier 2 comes near turn 6, tier 3 near turn 11.** Drill on turn 1 (4), a drill on turn 2 (2): 3 ore a turn from then, 9 on turn 5. That is a tier 2, one turn later with a unit bought. A tier 3 costs 14 or 15: two turns of income at 7 ore a turn.
 - **Rank 2 first is a rush, and it can be answered.** Rank 2 and one rank up: 4 + 1, the whole first store. Bases lie at most 100° apart: 6 tiles on n = 4 (21 tiles go around), 7 on n = 5 (26). Outside its land a unit gains 1 tile a turn: at a base 4 tiles away on turn 5. The answer is a unit of rank 2 on the own base: 5 + 1 ore. The side that took Drill first has 6 ore on its turn 4 (1 left, +1, −2 for the drill, +3, +3). In time, if it looks.
 - **Guard, 9 or more.** A line held by rank 2 falls only to rank 3. A rival with Rank 2 then needs Guard himself and Rank 3, 9 + 14, and a rank up for 2: 25 ore against 9. Rank 3 takes rank 3, so no line holds for ever.
@@ -60,15 +75,13 @@ From `docs/rules.md` and the rival's own bar in `crates/rivals/src/value.rs`: a 
 - **Again costs energy, and more each time.** 3, 6, 9 energy are 1.5, 3, 4.5 ore. A fifth unit in a realm costs 5 ore and 1 energy a turn. So up to three second moves a turn are cheaper than one more unit, the fourth (12 energy, 6 ore) is not. The same 18 energy would run 4 drills: 8 ore. Speed or ore, not both.
 - **Crossing has no price in ore.** Around a bay of one tile the way is 3 tiles or more: it saves a unit 2 turns each time. Its 9 ore are the price of its tier. The measure decides, see "The rival".
 
-All of this is reckoned, not measured. The last issue of the milestone measures it with `cargo x play` and mends the numbers in one place.
-
 ## On the screen
 
 No word is written. Everything is made of parts that `docs/interface.md` has.
 
 - **The way in.** Nothing chosen: place 2 carries the column `skills`. `up` when the side can pay for a skill, else `down`, its tag off. It never hops, and End does not wait for it. The line of a level and "something was lost" stand there before it.
 - **The screen.** The columns sink, nine pipes rise, the planet stays. Three groups of three, 8 apart. In a group the tiers rise like the pipes of an organ: the heights of the levels, with the tier for n.
-- **It fits.** Phone, picture 260 wide: 8 pipes of 24, the one in hand 52, two gaps of 8: 260. The pipe under the finger is `floor(x/w·9)`, 43 CSS pixels each. The tap that learns hits the one in hand: 78.
+- **It fits.** Phone, picture 260 wide: 8 pipes of 24, the one in hand 52, two gaps of 8: 260. The finger takes the pipe it sees under it: 36 CSS pixels for a slim one, 78 for the one in hand, which is the one a tap learns.
 - **In hand.** Its sign, and the tag with the price. Too dear: the tag is off, a tap shakes it.
 - **Three states**, those of the slim column. Learnt: light 2 wide. Can be learnt: white top. The skill before it is missing: closed.
 - **A tap** on the pipe in hand: learnt at once, light climbs in it. Undo stands at x = 0. A tap on the planet: back.
@@ -81,14 +94,7 @@ No word is written. Everything is made of parts that `docs/interface.md` has.
 
 One new idea a level, as in `docs/play.md`. What an earlier level taught is learnt at the start (R-SKL-05), so the new pipe is the only step. On the screen of the levels they are columns 18 to 23.
 
-| # | New idea | Skills listed | Won by | Proof that it was understood |
-|---|---|---|---|---|
-| 18 | Learn | Rank 2, Panels, Drill | No blue tile left | Out of reach without Rank 2 |
-| 19 | Guard | and Guard, Rank 3 | 60 % for 3 turns | Blue has more units of rank 2: never held without Guard |
-| 20 | Harvest | and Harvest | All land | Spires everywhere, 1 ore in the store: three times longer without |
-| 21 | Deep drill | and Deep drill | +7 ore a turn | Land that feeds two drills: 2 · 2 + 1 = 5 without, 2 · 3 + 1 = 7 with |
-| 22 | Crossing | and Crossing | No blue tile left | Blue sits behind one tile of water |
-| 23 | Again | all nine | No blue tile left | Three times longer without |
+The table stands in `docs/play.md`, "Campaign", with what the bots measured.
 
 ## The rival
 
@@ -97,15 +103,17 @@ One new idea a level, as in `docs/play.md`. What an earlier level taught is lear
 
 | Skill | Scored as |
 |---|---|
-| Rank 2, Rank 3, Panels, Drill | the best purchase it opens, as scored today |
+| Rank 2, Rank 3, Panels, Drill | all purchases it opens that are worth their price, for 10 ore. Ranks count only with a rival's land within n − 3 tiles |
 | Crossing | the best move it opens |
-| Again | each Again together with the move it buys |
+| Again | each Again the energy pays for, together with the move it buys |
 | Guard | own tiles that rival units in reach could enter now and not then, a tile's points each |
 | Harvest | 2 ore for each tile of spires its units reach in two turns |
 | Deep drill | one ore a turn for each drill that runs |
 
-- A need comes first: a rival's unit that no own unit can take, 3 tiles or nearer to own land, asks for the next skill of the chain of rank.
-- It never learns when the next upkeep would lack. Equal scores: hostility 50 or more takes the chain of rank, less takes ore.
+- A need comes first: a rival's unit of rank 2 or 3 that no own unit can take, 6 tiles or nearer to own land, asks for the next skill of the chain of rank. From 3 tiles the answer came too late: the base fell in 41 of 47 rushes, now in 1 of 20 at most.
+- A rival likes one chain for the whole match: rank as often as three quarters of its hostility say, else ore. The first skill counts twice in that chain. So matches begin in more than one way.
+- It buys nothing worth less than a skill that the next turn can pay for. It never learns when the next upkeep would lack.
+- It sees a rank 2 or 3 that can come over one tile of water, if that side has Crossing.
 - Measured when it is built: `Greedy` with skills beats `Greedy` that may not learn in 7 of 10 matches. Every skill is learnt in at least 1 match of 10. None is the first skill in more than 6 of 10: else its price is wrong.
 
 ## Left out

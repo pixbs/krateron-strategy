@@ -11,8 +11,8 @@ use crate::value::{EVEN, ORE, TILE, value};
 /// A rival's unit of rank 2 or 3 so near to own land asks for an answer. At 3 tiles the answer came too late:
 /// 4 ore are four turns, and it walks a tile a turn.
 const SIGHT: usize = 6;
-/// Higher ranks are worth something only with a rival's land so near.
-const NEAR: usize = 3;
+/// How much more the first skill counts in the chain a rival likes.
+const LIKED: i64 = 2;
 /// More than anything else is worth.
 const NEED: i64 = 1000 * ORE * EVEN;
 /// Ore to try with what a skill opens: up to here ore has its full worth.
@@ -29,8 +29,14 @@ pub(crate) fn learn(state: &State, rival: Rival, base: TileId, skill: Skill) -> 
     Some(need + worth(state, rival, base, skill))
 }
 
+/// The chain a rival likes makes its first skill, so that not every match begins the same.
+pub(crate) fn liked(state: &State, chain: Skill, skill: Skill, score: i64) -> i64 {
+    let first = state.learnt[state.side as usize].is_empty();
+    if first && skill as usize / 3 == chain as usize / 3 { LIKED * score } else { score }
+}
+
 /// The score of the best skill that the next turn can pay and this one cannot.
-pub(crate) fn wish(state: &State, rival: Rival) -> Option<i64> {
+pub(crate) fn wish(state: &State, rival: Rival, chain: Skill) -> Option<i64> {
     let side = state.side;
     let learnt = &state.learnt[side as usize];
     let next = |skill: &Skill| !learnt.contains(skill) && skill.before().is_none_or(|b| learnt.contains(&b));
@@ -46,25 +52,23 @@ pub(crate) fn wish(state: &State, rival: Rival) -> Option<i64> {
             let lacks = skill_price(state, side, skill) - store.ore;
             if lacks > 0 && lacks <= gain {
                 let need = if need == Some(skill) { NEED } else { 0 };
-                best = best.max(Some(need + worth(state, rival, base, skill)));
+                let score = need + worth(state, rival, base, skill);
+                best = best.max(Some(liked(state, chain, skill, score)));
             }
         }
     }
     best
 }
 
-/// What a skill opens less its price, as if the ore for it were there.
+/// What a skill opens less its price. The price counts in full: a rich side would learn all there is,
+/// and lose to one that buys units.
 fn worth(state: &State, rival: Rival, base: TileId, skill: Skill) -> i64 {
     let side = state.side;
     let price = skill_price(state, side, skill);
-    let mut rich = state.clone();
-    let store = rich.stores.entry(base).or_default();
-    store.ore = store.ore.max(price);
-    let mut next = rich.clone();
-    next.stores.entry(base).or_default().ore -= price;
+    let mut next = state.clone();
     next.learnt[side as usize].push(skill);
     let value = |state| value(state, side, rival.hostility);
-    opens(state, rival, base, skill) + value(&next) - value(&rich)
+    opens(state, rival, base, skill) + value(&next) - value(state) - i64::from(price) * ORE * EVEN
 }
 
 /// The best move of a unit that gets its move back, less the energy for it. A walk inside own land is not
@@ -120,7 +124,8 @@ fn opens(state: &State, rival: Rival, base: TileId, skill: Skill) -> i64 {
     let buy = |kind: fn(TileId) -> Command| bought(&free, rival, base, kind);
     match skill {
         Skill::Rank2 | Skill::Rank3
-            if !near(state, NEAR, |at| state.tiles[at].side.is_some_and(|s| s != state.side)) =>
+            // On a larger planet the bases lie farther apart.
+            if !near(state, state.n.saturating_sub(3), |at| state.tiles[at].side.is_some_and(|s| s != state.side)) =>
         {
             0
         }
