@@ -16,7 +16,7 @@ android {
         minSdk = oldest
         targetSdk = 36
         versionCode = 1
-        versionName = "0.1.0"
+        versionName = "1.0.0"
     }
     // The same key on every machine, so a new build installs over the old one. Never used for a store.
     signingConfigs.getByName("debug") {

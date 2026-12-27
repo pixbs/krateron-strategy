@@ -5,6 +5,7 @@ use std::hash::{DefaultHasher, Hash, Hasher};
 use std::io::{BufRead, BufReader, Write};
 use std::net::{TcpListener, TcpStream};
 use std::path::{Path, PathBuf};
+use std::process::Command;
 
 use game::{Game, Input, Screen};
 
@@ -27,11 +28,19 @@ pub fn build() -> Outcome {
     }
     copy(root().join("shell/android/src/main/res/drawable-xxxhdpi/icon.png"), "icon.png")?;
     fs::write(dist.join("share.png"), share()?).map_err(|why| why.to_string())?;
+    fs::write(dist.join("version.txt"), version()?).map_err(|why| why.to_string())?;
     // A preview has no service worker, so that nobody looks at an old build.
     let preview = std::env::var("GITHUB_EVENT_NAME").is_ok_and(|event| event == "pull_request");
     let worker = dist.join("sw.js");
     let done = if preview { fs::remove_file(worker) } else { stamp(&dist, &worker) };
     done.map_err(|why| format!("sw.js: {why}"))
+}
+
+/// The version and the commit that was built.
+fn version() -> Result<String, String> {
+    let commit = Command::new("git").args(["rev-parse", "HEAD"]).current_dir(root()).output();
+    let commit = commit.ok().filter(|commit| commit.status.success()).ok_or("git names no commit")?;
+    Ok(format!("{} {}", env!("CARGO_PKG_VERSION"), String::from_utf8_lossy(&commit.stdout)))
 }
 
 /// The picture for sharing the address: the capital on its planet, over the name.
@@ -48,8 +57,8 @@ fn share() -> Result<Vec<u8>, String> {
 fn stamp(dist: &Path, worker: &Path) -> std::io::Result<()> {
     let mut names = Vec::new();
     list(dist, "", &mut names)?;
-    // The picture for sharing is for others, the game never asks for it.
-    names.retain(|name| name != "sw.js" && name != "share.png");
+    // The game never asks for these two, and a new commit alone is no new game.
+    names.retain(|name| !["sw.js", "share.png", "version.txt"].contains(&name.as_str()));
     names.sort();
     let mut sum = DefaultHasher::new();
     let script = fs::read_to_string(worker)?;
