@@ -306,7 +306,8 @@ fn nothing_stops_whoever_taps_without_looking() {
 
 #[test]
 fn one_tap_is_enough_for_a_unit_and_for_the_base() {
-    let mut table = Table::new(LEVEL);
+    // Here the ore of the start pays for both.
+    let mut table = Table::new(17);
     let base = table.game().answers().realms[0].realm.base.unwrap();
     let unit = table.game().answers().useful.units[0];
     table.seek(unit);
@@ -314,9 +315,8 @@ fn one_tap_is_enough_for_a_unit_and_for_the_base() {
     table.seek(base);
     assert_eq!(table.play.hand.chosen, Some(Chosen::Tile(base)));
     assert!(table.game().state().tiles[unit].unit.is_some());
-    // A unit that was bought there and is done leaves the base to the next tap.
+    // A unit that was just bought is in hand. When it is done the next tap is for the base.
     table.give(Command::Unit(base));
-    table.seek(base);
     assert_eq!(table.play.hand.chosen, Some(Chosen::Unit(base)));
     table.give(Command::Rank(base));
     table.seek(base);
