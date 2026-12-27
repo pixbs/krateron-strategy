@@ -29,15 +29,7 @@ fn level(game: &Value) -> Level {
         text += &format!("store {at} {} {}\n", store[0], store[1]);
     }
     let first = text.parse().unwrap();
-    Level {
-        id: 1,
-        title: String::new(),
-        idea: None,
-        line: None,
-        rivals: Vec::new(),
-        first,
-        ..campaign().swap_remove(0)
-    }
+    Level { id: 1, title: String::new(), idea: None, rivals: Vec::new(), first, ..campaign().swap_remove(0) }
 }
 
 fn tile(code: &str, at: TileId, word: impl Fn(char) -> &'static str) -> String {

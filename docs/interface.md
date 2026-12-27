@@ -4,7 +4,7 @@
 
 Planet and interface are one picture on one grid of pixels. The pictures lie in `docs/interface`, three times as large as they are. All drawings are text files: `crates/kit/sprites/README.md`. Where text and picture disagree, the picture wins.
 
-**Two ages of pictures.** `map`, `match`, `build`, `talk`, `skills`, `win`, `loss` and `guide` show the next version, made with the game's own painter. Their new drawings stand in `art/interface/next`. All others are of 1.0 and 1.1: they count for columns, tags, bar, store and signs, not for the planet behind them.
+The game paints them itself: `cargo x look all phone`, `cargo x look all desktop`, then copy from `.look` what has a picture here, `unit` as `match`. The three strips `motion-*` are by the first model.
 
 All numbers here are pixels of the picture, unless they say otherwise. Names in code marks are those of the first model, `art/interface`.
 

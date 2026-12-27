@@ -4,7 +4,7 @@ The model of 1.0 and 1.1. The drawings for the version after it: the figure Whin
 
 `node art/interface/run.mjs` serves it: open the address it prints, left and right go through the screens, a finger moves the levels.
 
-`node art/interface/run.mjs shoot` draws all pictures in `docs/interface` again, about 15 seconds. With names it draws only those: `shoot turn phone`. **Always give names now**: without them it writes old pictures over the new ones.
+`shoot motion` draws the three strips `docs/interface/motion-*.png` again. All other pictures there are painted by the game: without a name `shoot` writes old ones over them.
 
 Needs Node 22 and Edge or Chrome. All pictures were last drawn on a Mac (as of 2026-12-27).
 

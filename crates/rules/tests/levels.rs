@@ -28,8 +28,6 @@ fn every_level_is_whole() {
         assert_eq!(level.id, id);
         let count = state.tiles.iter().filter(|t| t.land).count();
         assert_eq!(count, land, "level {id}: land");
-        let words = level.line.iter().flat_map(|line| line.split(' ')).count();
-        assert!(words <= 8, "level {id}: the line has {words} words");
 
         // Where Crossing is taught, one tile of water is no end.
         let met = in_reach(&state, state.skills.contains(&Skill::Crossing));

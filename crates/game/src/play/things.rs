@@ -1,26 +1,15 @@
-//! What the planet shows while a skill is in hand, and the scenes of the five new things.
+//! The scenes of the five things that skills bring, and what is seen of them.
 
 use kit::Picture;
-use rules::{Command, Level, Skill, State, TileId, campaign};
+use rules::{Command, Level, TileId, campaign};
 
 use super::Play;
 use super::hand::{self, RED};
 use super::hud::Chosen;
-use super::signs::Sign;
 use crate::match_::Match;
 use crate::place::{Frame, Place, Shared};
 use crate::scenes::Scene;
 use crate::{Control, Input};
-
-/// The planet is away while a skill is in hand: it has nothing to show.
-pub(crate) fn signs(_: &State, _: Skill) -> Vec<Sign> {
-    Vec::new()
-}
-
-/// As [`signs`].
-pub(crate) fn stones(_: &State, _: Skill) -> Vec<TileId> {
-    Vec::new()
-}
 
 const SKILLS: &str = "skills rank2 guard rank3 panels crossing again drill harvest deep";
 
@@ -94,6 +83,7 @@ mod tests {
     use crate::play::hud::{Press, Zones};
     use crate::play::motion::Motion;
     use crate::play::signs;
+    use crate::play::signs::Sign;
     use crate::play::table::Table;
 
     fn table(play: Play) -> Table {
