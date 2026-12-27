@@ -80,7 +80,7 @@ The smallest column of the 15 screens that were tried is 52 CSS pixels wide.
 
 **Whin**: a column at the left with the figure on it, `whin`, `whin-glad` or `whin-low`, and a plate at his right with a beak to him. Four rows at most, 34 letters a row on a phone. While he talks a red `play` in the lower corner of the plate goes on and off once a second: a tap anywhere goes on. On the screens of the end he stands there without it, and the columns beside him.
 
-**Small planet**: every tile a spot. Night: water, bases, the ring around it. Snow: free land. Shade: spires, and land on the dark side. Else the colour of the side. It turns with the view.
+**Small planet**: under the pause sign on sizes 4 to 6, 2 and 3 are seen whole. Away in the pause, on the skills, at the end and while Whin speaks. Every tile a spot. Night: water, bases, the ring around it. Snow: free land. Shade: spires, and land on the dark side. Else the colour of the side. It turns with the view.
 
 **Skills**, [phone](interface/skills-phone.png), [desktop](interface/skills-desktop.png): four chains side by side, 62 apart, tier 1 below, tiers 80 apart (lying 78). A skill is the top of a column with its thing on it, a front of 3 and a plate with its name, joined to the next by a pipe 15 wide.
 
@@ -98,8 +98,8 @@ The smallest column of the 15 screens that were tried is 52 CSS pixels wide.
 
 **Map**, [phone](interface/map-phone.png), [desktop](interface/map-desktop.png): a trunk of light from Tuff to Krateron, upright from below to above, lying from left to right. Systems stand to both sides of it.
 - A system: a sun of snow, an orbit of one dotted or whole line, its planets on the orbit, its name. Closed: all in shade, dots instead of lines.
-- A planet: the ball as the small planet shows it, as it was when it was last won, else as it begins. Its radius 11, 13, 15, 17, 19 for sizes 2 to 6, lying 2 less. Closed: a ball of shade with its night side.
-- Under it two coins, `coin` or `coin-none`, 9 apart, and the sign of what it gives: the side's light when it was given, snow when it can be won, shade when closed.
+- A planet: the ball as the small planet shows it, as it stood at the win with the best score, else as it begins. Its radius 11, 13, 15, 17, 19 for sizes 2 to 6, lying 2 less. Closed: a ball of shade with its night side.
+- Under it its coins, `coin` or `coin-none`, 9 apart: two, from Obsidian on three. The last one is that of hard. Beside them the sign of what it gives: the side's light when it was given, snow when it can be won, shade when closed.
 - A gate: a plate on the trunk, `5 of 7`: planets won of those needed. The next gate only says its number. Up to a gate the trunk is lit, behind it dotted.
 - In hand: two rings of night, 5 and 7 outside the ball. Below, a plate: name, coins, best score, two rows of what waits there, and at the right the thing it gives with its name.
 - Upright the systems stand 68 beside the trunk, rows about 106 apart. More than fits: a finger drags the map, it stops where it is let go. Lying all of it fits at 480.
@@ -121,6 +121,7 @@ The smallest column of the 15 screens that were tried is 52 CSS pixels wide.
 | `ore` over a base | this base can buy something useful | hops |
 | `rank-1` to `rank-3` | rank of the chosen unit. Over a neighbour it cannot enter: the rank it needs | no |
 | `target`, a ring with a dot and four marks | a tap takes something of the rival | hops |
+| `link` | this claim joins two own realms | no |
 | `dark` | this unit goes dark next turn | flickers |
 | `rubble` | here something was lost | no |
 | `energy-out` over a drill | it will stand still, for the energy does not last. Its own light is out, in a rival's turn too | flickers |
@@ -133,6 +134,7 @@ The smallest column of the 15 screens that were tried is 52 CSS pixels wide.
 | Raised: a claim | the tile and all that stands on it 4 units higher, on walls of basalt; a rim 3 wide in the side's colour just inside its edge |
 | Sight: an attack | the same, and from the middle of each edge a tick of the same red, 3 wide, a third of the way to the middle of the tile. `target` over it |
 | Frame: own land to walk to | the six corners in shade, 1 wide, 2.4 units inside the edge |
+| Frame in his colour: where a rival's chosen unit can go | the same corners in the colour of his side. Nothing rises |
 | Guarded | the tile stays down, lines of shade across it, 2.4 units apart. Over it `rank-2` or `rank-3`: what it would need |
 | Chosen | two thin rings of night |
 | The chosen realm | its border 3 wide instead of 1 |
@@ -163,8 +165,8 @@ Phone and desktop for each. Tablet: [turn](interface/turn-tablet.png).
 
 | Screen | What is there | A tap |
 |---|---|---|
-| Title [phone](interface/title-phone.png) [desktop](interface/title-desktop.png) | the name as an organ, the planet that comes next | anywhere: the map. **First start**: after 1.5 s the name sinks by itself and Stolpen stands there |
-| Map [phone](interface/map-phone.png) [desktop](interface/map-desktop.png) | coins, pause, eight systems, the plate of the planet in hand, three columns | a planet: in hand. The one in hand, or play: the match. Hard: the hard match. Free: free play. Drag: moves the map |
+| Title [phone](interface/title-phone.png) [desktop](interface/title-desktop.png) | the name as an organ, the planet that comes next. After Krateron every pipe of the name has its light | anywhere: the map. **First start**: after 1.5 s the name sinks by itself and Stolpen stands there |
+| Map [phone](interface/map-phone.png) [desktop](interface/map-desktop.png) | coins, pause, eight systems, the plate of the planet in hand, three columns | a planet: in hand. The one in hand, or play: the match, and one that was left there goes on. Hard: the hard match. Free: free play. Drag: moves the map |
 | Whin speaks [phone](interface/talk-phone.png) [desktop](interface/talk-desktop.png) | goal, store, pause, the planet where he looks. No other column, nothing hops | anywhere: he goes on, after the last word the turn is there |
 | Free play, scene `free` | open since Svartifoss. The planet, its number on a plate, five columns: map, size 4 to 6, rivals 1 to 3, how sharp they are as rank 1 to 3 in the colour of the first rival, play. The three in the middle rise by 7 with each step. What was not won yet is passed over | one of the three: the next step, after the last the first again. The planet: another one. The number: type one. Play: the match |
 | Number of a planet, scene `free-number` | the digits so far, a line for each that is missing. Ten slim columns, those no number can go on with are closed and 14 lower. First size, rivals, sharpness, then four digits for the planet | a digit: typed. With the seventh the planet is there. The number: the last digit is gone. The planet: back |
@@ -181,9 +183,10 @@ Phone and desktop for each. Tablet: [turn](interface/turn-tablet.png).
 | Win [phone](interface/win-phone.png) [desktop](interface/win-desktop.png) | head, planet, score, coin, what it gives, Whin | again, hard with `+1` coin, map with the ring |
 | Loss [phone](interface/loss-phone.png) [desktop](interface/loss-desktop.png) | head, planet, why, Whin with advice | map, easier with 5 more ore, again with the ring. The match starts at once |
 | Pause [phone](interface/pause-phone.png) [desktop](interface/pause-desktop.png), here without the guide | map, again, guide, sound, motion, speed of the rival, play. Below the name what the goal is | sound and motion: on is `up`, off is 14 lower and dark, signs `sound-off`, `motion-off`. Rival: `fast-1` to `fast-3`, 0, 7 and 14 above the lowest |
-| Guide [phone](interface/guide-phone.png) [desktop](interface/guide-desktop.png) | head, one page: a real scene, its name, which of how many, up to four rows | back, the page before, the next page. A finger to the side turns the page too |
+| Pause on the map | the same without map and again, their places stay empty. Its head is `Krateron` | play: back to the map |
+| Guide [phone](interface/guide-phone.png) [desktop](interface/guide-desktop.png) | head, one page: a real scene, its name, which of how many, up to four rows | back to where it was opened, the page before, the next page. A finger to the side turns the page too |
 | Goal of income, Takachiho [phone](interface/income-phone.png) [desktop](interface/income-desktop.png) | plates instead of the bar of land | as a turn |
-| Stolpen | as every match, but no energy, no pause but the sign: what was not taught is not there | as a turn |
+| Stolpen | as every match, but without energy: what was not taught is not there | as a turn |
 | The way to the skills [phone](interface/skills-column-phone.png) [desktop](interface/skills-column-desktop.png), nothing to pay with [phone](interface/skills-column-low-phone.png) [desktop](interface/skills-column-low-desktop.png) | nothing chosen, in a level with skills: `skills` in place 2. `up` with the price of the cheapest skill that can be learnt. Else `down`, its tones stay, the tag is off | column: the skills, also when it is `down` |
 | Skills [phone](interface/skills-phone.png) [desktop](interface/skills-desktop.png) | ore, head, the tree, the plate of the one in hand, back, learn. The planet is away | a tile: in hand. Learn: learnt, if it can be, else it shakes and the line in the plate says why. Back: the turn, where undo stands |
 | A unit that is done, chosen [phone](interface/again-phone.png) [desktop](interface/again-desktop.png), too dear [phone](interface/again-dear-phone.png) [desktop](interface/again-dear-desktop.png) | with the skill Again: `twice` in place 1, the tag shows energy, the broken one if a unit goes dark for it. Rank up in 2 is dark until the unit may move | column: the unit is ready again. Too dear: `down`, dark, the tag off |
@@ -250,8 +253,8 @@ Everything the game writes. Short, small words, two short sentences at most. One
 
 | Chosen or tapped | Name | Line |
 |---|---|---|
-| Own unit | Rank 1 | Takes free land, spires and panels. |
-| | Rank 2 | Takes rank 1, drills, towers and bases. |
+| Own unit | Rank 1 | Takes free land, spires and panels. With towers known also: A tower stops it. |
+| | Rank 2 | Takes rank 1, drills and bases. With towers known also: A high tower stops it. |
 | | Rank 3 | Takes everything. Eats 2 energy and 1 ore a turn. |
 | Own unit that is done | Rank 2 | Done for this turn. |
 | Own base | Base | Gives 1 ore and 1 energy a turn. Units come from here. |
@@ -268,7 +271,7 @@ Everything the game writes. Short, small words, two short sentences at most. One
 | Out of reach | Too far | A unit walks through your land, then one step out. |
 | Water | Water | Nobody walks here. With Crossing found: Crossing steps over one tile. |
 
-**The skills**: Rank 2: Raise a unit. It takes rank 1, drills, towers and bases. Guard: No equal enters the land beside your units. Rank 3: Raise a unit again. It takes everything, and eats 1 ore a turn. Panels: Build panels. They give 2 energy a turn. Crossing: Units step over one tile of water. Again: A unit moves once more for 3 energy. Drill: Build drills. They turn 3 energy into 2 ore. Harvest: Clearing spires pays 2 ore. Deep drill: Each drill gives 3 ore instead of 2. Tower: Build towers. They stop rank 1, here and beside. High tower: Raise a tower. It stops rank 2 too.
+**The skills**: Rank 2: Raise a unit. It takes rank 1, drills and bases. Guard: No equal enters the land beside your units. Rank 3: Raise a unit again. It takes everything, and eats 1 ore a turn. Panels: Build panels. They give 2 energy a turn. Crossing: Units step over one tile of water. Again: A unit moves once more for 3 energy. Drill: Build drills. They turn 3 energy into 2 ore. Harvest: Clearing spires pays 2 ore. Deep drill: Each drill gives 3 ore instead of 2. Tower: Guards its tile and those beside it, like rank 1. High tower: Raise a tower. Only rank 3 walks past it. The same line stands on the plate of a planet that gives the skill, and in place of a skill for free play: Planets without a name. / Size 6 in free play. / A third rival in free play. / The sharpest rivals in free play.
 
 | Spoken for people who do not see, never drawn | |
 |---|---|
@@ -289,6 +292,6 @@ Numbers of the store and the prices: big on a phone, else small. Heads and names
 - A wall of text: more than two rows in the line, four in the words of Whin. Two plates of words at once in a match.
 - Whin while something moves, or twice about the same.
 - A number nobody can act on.
-- A sign, a word or a column for something no planet has given yet.
+- A sign, a word or a column for something no planet has given yet. Two places may name it: the dark tiles of the skills, and what a planet of the map gives.
 - Two things that call at once: when End burns or Whin speaks, all else is still.
 - A white column before white land without the line of sky around it.
