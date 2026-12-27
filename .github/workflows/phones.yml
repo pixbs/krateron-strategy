@@ -6,7 +6,6 @@ name: phones
 on:
   workflow_dispatch:
   push:
-    branches: [feat/7-android-app]
     tags: ["v*"]
 
 permissions: {}
