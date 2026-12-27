@@ -5,7 +5,7 @@ use std::collections::BTreeSet;
 use kit::column::signed;
 use kit::sprite::{Look, Paint, Sheet, Sprite};
 use kit::{Picture, Tone, motion, text};
-use rules::{Cover, Purchase, Rank, State, TileId, income};
+use rules::{Cover, Purchase, Rank, State, TileId, income, neighbours};
 
 use super::hand::Hand;
 use super::hud::{Chosen, Press};
@@ -89,6 +89,10 @@ pub(crate) fn signs(game: &Match, hand: &Hand, pressed: Option<Press>) -> Vec<Si
             let closed = ways.closed.iter().filter(known);
             signs.extend(closed.map(|(at, needs)| own(rank(*needs), Moves::Not)(at)));
         }
+        if side == PLAYER {
+            let joins = ways.claim.iter().filter(|at| joins(game, **at));
+            signs.extend(joins.map(own("link", Moves::Not)));
+        }
         taken.push(at);
         taken.extend(signs.iter().map(|sign| sign.at));
     }
@@ -96,9 +100,15 @@ pub(crate) fn signs(game: &Match, hand: &Hand, pressed: Option<Press>) -> Vec<Si
     // Energy is taught with the first thing that gives or takes it.
     let energy = allows(&[Purchase::Panels, Purchase::Drill]);
     let [dark, idle] = if energy { hand.starved(game, pressed) } else { Default::default() };
-    let lamps = answers.useful.units.iter().filter(|at| !dark.contains(at));
+    let wanted = if let Some(Press::Buy(what)) = pressed { Some(what) } else { hand.buying };
+    let mut guards = hand.guards(game, wanted);
+    // The tile itself has its rings, and there a sign would hide the ghost.
+    guards.retain(|(at, _)| !dark.contains(at) && hand.chosen != Some(Chosen::Tile(*at)));
+    let guarded = |at: &TileId| guards.iter().any(|(guarded, _)| guarded == at);
+    let lamps = answers.useful.units.iter().filter(|at| !dark.contains(at) && !guarded(at));
     signs.extend(dark.iter().filter(free).map(own("dark", Moves::Flickers)));
     signs.extend(lamps.filter(free).map(own("lamp", Moves::Hops)));
+    signs.extend(guards.iter().map(|(at, needs)| own(rank(*needs), Moves::Not)(at)));
     if hand.chosen.is_none() {
         let bases = answers.useful.bases.iter().filter(|at| !signs.iter().any(|sign| sign.at == **at));
         signs.extend(bases.map(own("ore", Moves::Hops)).collect::<Vec<_>>());
@@ -125,6 +135,14 @@ pub(crate) fn signs(game: &Match, hand: &Hand, pressed: Option<Press>) -> Vec<Si
         }
     }
     signs
+}
+
+/// Whether this tile lies between two own realms.
+fn joins(game: &Match, at: TileId) -> bool {
+    let near =
+        neighbours(game.state().n, at).iter().filter(|at| game.state().tiles[**at].side == Some(PLAYER));
+    let realms = near.filter_map(|at| Some(game.answers().holding(*at)?.realm.tiles[0]));
+    realms.collect::<BTreeSet<_>>().len() > 1
 }
 
 /// Own spires that take a tile its energy: those that grew since the last own turn, and all of the chosen realm.
@@ -208,7 +226,7 @@ pub(crate) fn draw(
 
 #[cfg(test)]
 mod tests {
-    use rules::{campaign, neighbours};
+    use rules::campaign;
 
     use super::*;
     use crate::Screen;

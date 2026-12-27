@@ -174,7 +174,8 @@ impl Motion {
         let units = |state: &State| state.tiles.iter().filter(|tile| tile.unit.is_some()).count();
         let sold = units(before) > units(after);
         for (at, (old, now)) in before.tiles.iter().zip(&after.tiles).enumerate() {
-            let built = matches!(old.cover, Cover::Panels | Cover::Drill) && now.cover == Cover::Empty;
+            let made = matches!(old.cover, Cover::Panels | Cover::Drill | Cover::Tower | Cover::High);
+            let built = made && old.cover != now.cover;
             if built || sold && old.unit.is_some() && now.unit.is_none() {
                 new.long = 4;
                 new.acts.push(Act { what: What::Undone(at), from: 0, to: new.long });
@@ -262,7 +263,8 @@ impl Motion {
                     {
                         moves.push(stand(*at, unit.rank, Pose::Rising(left)));
                     } else {
-                        moves.push(Move::Rise { at: *at, share: f64::from(left + 1) / 5. });
+                        let share = grown(state.tiles[*at].cover, f64::from(left + 1) / 5.);
+                        moves.push(Move::Rise { at: *at, share });
                     }
                 }
                 What::Harvest { .. } => {}
@@ -329,7 +331,7 @@ impl Motion {
             }
             Event::Made { at, .. } | Event::Spread { to: at, .. } => {
                 finish(state, event);
-                moves.push(Move::Rise { at, share });
+                moves.push(Move::Rise { at, share: grown(state.tiles[at].cover, share) });
             }
             Event::Ranked { at, rank, .. } => {
                 state.tiles[at].unit = None;
@@ -342,6 +344,11 @@ impl Motion {
 
 fn stand(at: TileId, rank: Rank, pose: Pose) -> Move {
     Move::Stand { at, unit: Unit { rank: rank as u8, pose } }
+}
+
+/// How much of it stands: a high tower was half of itself before.
+fn grown(cover: Cover, share: f64) -> f64 {
+    if cover == Cover::High { (1. + share) / 2. } else { share }
 }
 
 /// What an event leaves on the tiles.

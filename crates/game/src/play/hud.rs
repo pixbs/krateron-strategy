@@ -11,7 +11,7 @@ use rules::{
     apply, campaign, drill_gives, forecast, income,
 };
 
-use super::hand::Hand;
+use super::hand::{Hand, sells};
 use super::lost::{self, Loss};
 use super::{Play, skills};
 use crate::match_::{Match, PLAYER, knows};
@@ -235,8 +235,8 @@ impl View<'_> {
             Purchase::Rank3 => (Sheet::Units, "unit-3", "Rank up"),
             Purchase::Panels => (Sheet::Tiles, "panels", "Panels"),
             Purchase::Drill => (Sheet::Tiles, "drill", "Drill"),
-            Purchase::Tower => (Sheet::Tiles, "plain", "Tower"),
-            Purchase::High => (Sheet::Tiles, "plain", "High tower"),
+            Purchase::Tower => (Sheet::Figures, "tower", "Tower"),
+            Purchase::High => (Sheet::Figures, "high-tower", "High tower"),
         };
         let missing = now.ore < price && !later;
         let dear = missing || later;
@@ -298,7 +298,7 @@ impl View<'_> {
         })
     }
 
-    /// Unit 1, panels 2, drill 3, rank up in 2: a thing keeps its place for ever.
+    /// What the chosen tile sells, or rank up in 2 for a unit: a thing keeps its place for ever.
     fn purchases(&self, zones: &Zones) -> [Option<Stand>; 3] {
         let state = self.game.state();
         match self.chosen {
@@ -317,9 +317,7 @@ impl View<'_> {
                 [again, self.purchase(zones, what, at, done), None]
             }
             Some(Chosen::Tile(at)) if state.tiles[at].side == Some(PLAYER) => {
-                let build = matches!(state.tiles[at].cover, Cover::Base | Cover::Empty);
-                [(Purchase::Unit, true), (Purchase::Panels, build), (Purchase::Drill, build)]
-                    .map(|(what, fits)| if fits { self.purchase(zones, what, at, false) } else { None })
+                sells(state.tiles[at].cover).map(|what| self.purchase(zones, what?, at, false))
             }
             _ => [None, None, None],
         }
@@ -539,7 +537,14 @@ fn change(state: &State, what: Purchase) -> Store {
             change = Store { ore: drill_gives(state, PLAYER), energy: -DRILL_EATS };
             change -= income(Cover::Empty);
         }
-        Purchase::Tower | Purchase::High => {}
+        Purchase::Tower => {
+            change += income(Cover::Tower);
+            change -= income(Cover::Empty);
+        }
+        Purchase::High => {
+            change += income(Cover::High);
+            change -= income(Cover::Tower);
+        }
     }
     change
 }
@@ -816,13 +821,14 @@ fn red_and_blue(store: &str, units: &str, more: &str) -> String {
     )
 }
 
-const BASE: Option<Chosen> = Some(Chosen::Tile(40));
-
 pub(crate) const SCENES: &[Scene] = &[
+    // The land gives just what the units eat, and the tile of a tower gives nothing any more.
     ("dark", || {
-        let state = red_and_blue("11 1", "red rank1 8\nred rank2 41! 42", "");
-        let hand = Hand { chosen: BASE, buying: Some(Purchase::Drill), ..Hand::default() };
-        Box::new(Play::holding(game(&state, Some(38)), hand))
+        let units = "red rank1 37\nred rank2 8 38! 41! 42";
+        let more = "red 39\nallow unit rank2 rank3 panels drill tower high";
+        let state = red_and_blue("9 0", units, more).replace("drill 37\n", "");
+        let hand = Hand { chosen: Some(Chosen::Tile(39)), buying: Some(Purchase::Tower), ..Hand::default() };
+        Box::new(Play::holding(game(&state, None), hand))
     }),
     ("goal", || {
         let state = "sides red blue\nred 2 3 5 6 8 36-42 66 87\nblue 15 34 35\nbase 34 40\ndrill 37\npanels 6\n\
@@ -874,19 +880,27 @@ mod tests {
 
     #[test]
     fn a_tap_says_what_it_asks_for() {
-        let game = game(&red_and_blue("9 7", READY, ""), Some(38));
-        let view = View { game: &game, chosen: BASE, buying: None, way: Way::Open };
+        let more = "red 39\ntower 6\nallow unit rank2 rank3 panels drill tower high";
+        let game = game(&red_and_blue("12 7", READY, more).replace("panels 6\n", ""), Some(38));
+        let view = |chosen| View { game: &game, chosen, buying: None, way: Way::Open };
+        let (view, land, tower) =
+            (view(Some(Chosen::Tile(40))), view(Some(Chosen::Tile(39))), view(Some(Chosen::Tile(6))));
         let hud = &mut Hud::new();
-        for (place, press) in [
-            ((10, 520), Press::Undo),
-            ((60, 520), Press::Buy(Purchase::Unit)),
-            ((120, 520), Press::Buy(Purchase::Panels)),
-            ((170, 520), Press::Buy(Purchase::Drill)),
-            ((230, 470), Press::End),
-            ((230, 520), Press::Go(42)),
-            ((230, 70), Press::Pause),
+        for (view, place, press) in [
+            (&view, (10, 520), Press::Undo),
+            (&view, (60, 520), Press::Buy(Purchase::Unit)),
+            (&land, (60, 520), Press::Buy(Purchase::Tower)),
+            (&land, (120, 520), Press::Buy(Purchase::Panels)),
+            (&land, (170, 520), Press::Buy(Purchase::Drill)),
+            (&tower, (60, 520), Press::Buy(Purchase::High)),
+            (&view, (230, 470), Press::End),
+            (&view, (230, 520), Press::Go(42)),
+            (&view, (230, 70), Press::Pause),
         ] {
-            assert_eq!(tap(hud, &view, place), Touch::Tap(press), "{place:?}");
+            assert_eq!(tap(hud, view, place), Touch::Tap(press), "{place:?}");
+        }
+        for (view, count) in [(&view, 3), (&land, 5), (&tower, 3)] {
+            assert_eq!(view.stands(&Zones::new(&PHONE)).iter().flatten().count(), count);
         }
         let zones = Zones::new(&PHONE);
         assert_eq!(hud.touch(&view, &zones, Input::Press { id: 1, x: 390.0, y: 800.0 }), Touch::Past);
@@ -907,7 +921,16 @@ mod tests {
         assert_eq!(names(1, unit), ["Undo", "End", "Pause"]);
         assert_eq!(names(2, base), ["Undo", "Unit", "End", "Pause", "Ore"]);
         assert_eq!(names(4, unit), ["Undo", "Rank", "End", "Pause", "Ore"]);
-        assert_eq!(names(5, base), ["Undo", "Panels", "End", "Pause", "Ore", "Energy"]);
+        let land = |game: &Match| {
+            let bare = |at: &TileId| {
+                let tile = game.state().tiles[*at];
+                tile.side == Some(PLAYER) && tile.cover == Cover::Empty && tile.unit.is_none()
+            };
+            Chosen::Tile((0..).find(bare).unwrap())
+        };
+        assert_eq!(names(5, base), ["Undo", "End", "Pause", "Ore", "Energy"]);
+        assert_eq!(names(6, base), ["Undo", "Unit", "End", "Pause", "Ore", "Energy"]);
+        assert_eq!(names(6, land), ["Undo", "Panels", "Drill", "End", "Pause", "Ore", "Energy"]);
     }
 
     #[test]

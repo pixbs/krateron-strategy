@@ -1,6 +1,6 @@
 //! A match on a screen, played with nothing but presses, and the tests of a match that need it.
 
-use rules::{Cover, Rank, neighbours};
+use rules::{Cover, Level, Logic, Rank, Rival, campaign, neighbours};
 
 use super::*;
 use crate::Screen;
@@ -153,7 +153,9 @@ fn sounds(mut state: State, commands: &[Command], claims: &mut usize) -> Vec<Str
                 let foreign = tile.side != Some(side);
                 match tile.cover {
                     Cover::Base if foreign => now.push("base-taken".into()),
-                    Cover::Panels | Cover::Drill if foreign => now.push("take".into()),
+                    Cover::Panels | Cover::Drill | Cover::Tower | Cover::High if foreign => {
+                        now.push("take".into())
+                    }
                     _ if tile.unit.is_some() => now.push("take".into()),
                     _ => {}
                 }
@@ -340,4 +342,30 @@ fn a_move_is_seen_and_the_next_tap_does_not_wait_for_it() {
     input(&mut table, place);
     assert_eq!(table.play.hand.chosen, Some(Chosen::Unit(unit)));
     assert!(table.play.moving.is_none());
+}
+
+#[test]
+fn a_tower_is_built_undone_raised_and_lost_with_a_finger() {
+    let red = "allow unit rank2 rank3 panels drill tower high\nred 6 39-42\n\
+               blue 63 65 66 73 88\nblue rank3 63\nstore 35 9 20";
+    let first = hand::land(&format!("{red}\nstore 40 9 7"));
+    let blue = Rival { side: Side::Blue, hostility: 100, logic: Logic::Greedy };
+    let level = Level { first, rivals: vec![blue], ..campaign().swap_remove(10) };
+    let mut table = Table::on(PHONE, None, Play::scene(Match::start(&level)));
+    let cover = |table: &Table| table.game().state().tiles[39].cover;
+    let build = |table: &mut Table, name: &str| {
+        table.tile(39);
+        table.column(name);
+    };
+    build(&mut table, "Tower");
+    assert_eq!(cover(&table), Cover::Tower);
+    table.column("Undo");
+    assert_eq!(cover(&table), Cover::Empty);
+    build(&mut table, "Tower");
+    build(&mut table, "High tower");
+    assert_eq!(cover(&table), Cover::High);
+    table.column("End turn");
+    let tile = table.game().state().tiles[39];
+    assert_eq!((tile.cover, tile.side), (Cover::Empty, Some(Side::Blue)));
+    assert!(table.heard.iter().any(|name| name == "take half"));
 }
