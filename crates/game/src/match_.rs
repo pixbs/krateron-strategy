@@ -1,1 +1,223 @@
 //! One match: whose turn, undo, rivals, what the screen asks at every moment. Draws nothing.
+
+use std::cell::OnceCell;
+
+use rivals::Mind;
+use rules::{
+    Command, Cover, Event, Forecast, Level, Purchase, Rank, Realm, Refusal, Rival, Side, State, TileId,
+    Useful, apply, forecast, needs, neighbours, price, reach, realms, useful,
+};
+
+/// Who holds the device.
+pub const PLAYER: Side = Side::Red;
+
+pub struct Match {
+    level: u32,
+    rivals: Vec<Rival>,
+    state: State,
+    commands: Vec<Command>,
+    /// How many commands were given before this turn.
+    begun: usize,
+    /// The state before each command of this turn. Empty while a rival thinks.
+    undo: Vec<State>,
+    /// The rival whose turn it is.
+    mind: Option<Mind>,
+    lost: Lost,
+    answers: OnceCell<Answers>,
+}
+
+/// What the player lost since the end of the last own turn, units that went dark at that end included.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct Lost {
+    pub units: Vec<TileId>,
+    pub land: Vec<TileId>,
+    /// From where to where.
+    pub bases: Vec<(TileId, TileId)>,
+}
+
+/// All a screen asks about one state, for the side whose turn it is.
+pub struct Answers {
+    pub useful: Useful,
+    pub forecast: Forecast,
+    /// Units that go dark if the turn ends now.
+    pub dark: Vec<TileId>,
+    pub realms: Vec<Holding>,
+    /// By tile, None where no unit stands.
+    ways: Vec<Option<Ways>>,
+}
+
+/// A realm and what each thing the level allows costs there.
+pub struct Holding {
+    pub realm: Realm,
+    pub prices: Vec<(Purchase, i32)>,
+}
+
+/// Where a unit can go. For a rival's unit: on its next turn.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct Ways {
+    /// Its own land.
+    pub walk: Vec<TileId>,
+    pub claim: Vec<TileId>,
+    /// A unit, a base, panels or a drill of another side is gone after that.
+    pub fight: Vec<TileId>,
+    /// Tiles beside it that stay closed, and the rank they ask for.
+    pub closed: Vec<(TileId, Rank)>,
+}
+
+impl Match {
+    /// The same level begins the same match each time.
+    pub fn start(level: &Level) -> Match {
+        let mut new = Match {
+            level: level.id,
+            rivals: level.rivals.clone(),
+            state: level.first.clone(),
+            commands: Vec::new(),
+            begun: 0,
+            undo: Vec::new(),
+            mind: None,
+            lost: Lost::default(),
+            answers: OnceCell::new(),
+        };
+        new.begin();
+        new
+    }
+
+    /// `Level::id`.
+    pub fn level(&self) -> u32 {
+        self.level
+    }
+
+    pub fn state(&self) -> &State {
+        &self.state
+    }
+
+    pub fn lost(&self) -> &Lost {
+        &self.lost
+    }
+
+    /// Computed at the first question about a state, then kept until it changes.
+    pub fn answers(&self) -> &Answers {
+        self.answers.get_or_init(|| Answers::new(&self.state))
+    }
+
+    /// A command of the side whose turn it is.
+    pub fn send(&mut self, command: Command) -> Result<Vec<Event>, Refusal> {
+        let (next, events) = apply(&self.state, command)?;
+        let side = self.state.side;
+        let before = std::mem::replace(&mut self.state, next);
+        self.answers.take();
+        self.commands.push(command);
+        if side == PLAYER && command == Command::End {
+            self.lost = Lost::default();
+        }
+        if side != PLAYER || command == Command::End {
+            self.lost.add(&events);
+        }
+        if command == Command::End {
+            self.begin();
+        } else if self.mind.is_none() {
+            self.undo.push(before);
+        }
+        Ok(events)
+    }
+
+    /// The next command of the rival whose turn it is, already carried out. None: no rival's turn.
+    pub fn rival(&mut self) -> Option<(Command, Vec<Event>)> {
+        let command = self.mind.as_mut()?.choose(&self.state);
+        let events = self.send(command).expect("a rival gives legal commands");
+        Some((command, events))
+    }
+
+    pub fn can_undo(&self) -> bool {
+        !self.undo.is_empty()
+    }
+
+    /// Takes the last command of this turn back. False if there is none.
+    pub fn undo(&mut self) -> bool {
+        let Some(before) = self.undo.pop() else { return false };
+        self.state = before;
+        self.answers.take();
+        self.commands.pop();
+        true
+    }
+
+    /// The commands to save. The open turn of a rival is left out: it comes again the same.
+    pub(crate) fn kept(&self) -> &[Command] {
+        let end = if self.mind.is_some() { self.begun } else { self.commands.len() };
+        &self.commands[..end]
+    }
+
+    /// A turn starts.
+    fn begin(&mut self) {
+        self.begun = self.commands.len();
+        self.undo.clear();
+        let rival = self.rivals.iter().find(|r| r.side == self.state.side && self.state.winner.is_none());
+        self.mind = rival.map(|&rival| Mind::new(&self.state, rival, self.level));
+    }
+}
+
+impl Lost {
+    fn add(&mut self, events: &[Event]) {
+        for event in events {
+            match *event {
+                Event::Taken { at, unit, .. } | Event::Dark { at, unit } if unit.side == PLAYER => {
+                    self.units.push(at);
+                }
+                Event::Claimed { at, before: Some(PLAYER), .. } => self.land.push(at),
+                Event::Fell { ref tiles, side: PLAYER } => self.land.extend(tiles),
+                Event::BaseMoved { from, to, side: PLAYER } => self.bases.push((from, to)),
+                _ => {}
+            }
+        }
+    }
+}
+
+impl Answers {
+    fn new(state: &State) -> Answers {
+        let forecast = forecast(state);
+        let dark = |event: &Event| if let Event::Dark { at, .. } = event { Some(*at) } else { None };
+        let holding = |realm: Realm| {
+            let price = |&what| Some((what, price(state, what, realm.tiles[0])?));
+            Holding { prices: state.allow.iter().filter_map(price).collect(), realm }
+        };
+        Answers {
+            useful: useful(state),
+            dark: forecast.events.iter().filter_map(dark).collect(),
+            forecast,
+            realms: realms(state).into_iter().filter(|r| r.side == state.side).map(holding).collect(),
+            ways: (0..state.tiles.len()).map(|at| ways(state, at)).collect(),
+        }
+    }
+
+    /// Where the unit on this tile can go, None without a unit.
+    pub fn ways(&self, at: TileId) -> Option<&Ways> {
+        self.ways.get(at)?.as_ref()
+    }
+
+    /// The realm of the side to move that holds this tile.
+    pub fn holding(&self, at: TileId) -> Option<&Holding> {
+        self.realms.iter().find(|h| h.realm.tiles.binary_search(&at).is_ok())
+    }
+}
+
+fn ways(state: &State, from: TileId) -> Option<Ways> {
+    let unit = state.tiles[from].unit?;
+    let mut ways = Ways::default();
+    if unit.acted && unit.side == state.side {
+        return Some(ways);
+    }
+    for to in reach(state, from) {
+        let tile = state.tiles[to];
+        let foreign = tile.side.is_some_and(|side| side != unit.side);
+        let built = matches!(tile.cover, Cover::Base | Cover::Panels | Cover::Drill);
+        let list = match () {
+            () if tile.unit.is_some() || (foreign && built) => &mut ways.fight,
+            () if tile.side == Some(unit.side) => &mut ways.walk,
+            () => &mut ways.claim,
+        };
+        list.push(to);
+    }
+    let closed = |&to: &TileId| Some((to, needs(state, to, unit.side).filter(|&rank| rank > unit.rank)?));
+    ways.closed = neighbours(state.n, from).iter().filter_map(closed).collect();
+    Some(ways)
+}

@@ -1,1 +1,127 @@
 //! The text the game keeps: the match, the levels won, the settings.
+//! A word at the start of each line, then values. `won` and `match` go on to a line with a dot:
+//! without the dot they were cut off and do not count. A line nobody knows is passed over.
+
+use std::collections::BTreeMap;
+use std::fmt;
+
+use rules::{Command, Level, State};
+
+use crate::match_::Match;
+
+#[derive(Default)]
+pub struct Save {
+    pub settings: Settings,
+    /// By `Level::id`: the state it was won with.
+    pub won: BTreeMap<u32, State>,
+    pub playing: Option<Match>,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Settings {
+    pub sound: bool,
+    /// None: as the system wants it.
+    pub motion: Option<bool>,
+    /// Speed of the rival, 1 to 3.
+    pub rival: u8,
+}
+
+impl Default for Settings {
+    fn default() -> Self {
+        Self { sound: true, motion: None, rival: 1 }
+    }
+}
+
+impl Save {
+    /// What cannot be read is left out, the rest is kept.
+    pub fn read(text: &str, levels: &[Level]) -> Save {
+        let mut save = Save::default();
+        let mut open: Option<(&str, &str, Vec<&str>)> = None;
+        for line in text.lines() {
+            let (key, value) = line.split_once(' ').unwrap_or((line, ""));
+            match (key, &mut open) {
+                ("won" | "match", _) => open = Some((key, value, Vec::new())),
+                (".", _) => {
+                    if let Some((key, id, lines)) = open.take() {
+                        save.close(key, id, &lines, levels);
+                    }
+                }
+                (_, Some((_, _, lines))) => lines.push(line),
+                ("sound", _) => save.settings.sound = value != "off",
+                ("motion", _) => save.settings.motion = on(value),
+                ("rival", _) => {
+                    let speed = value.parse().ok().filter(|speed| (1..=3).contains(speed));
+                    save.settings.rival = speed.unwrap_or(Settings::default().rival);
+                }
+                _ => {}
+            }
+        }
+        save
+    }
+
+    fn close(&mut self, key: &str, id: &str, lines: &[&str], levels: &[Level]) {
+        let Some(level) = id.parse().ok().and_then(|id| levels.iter().find(|level| level.id == id)) else {
+            return;
+        };
+        if key == "match" {
+            self.playing = replay(level, lines);
+        } else if let Ok(state) = lines.join("\n").parse() {
+            self.won.insert(level.id, state);
+        }
+    }
+}
+
+fn on(word: &str) -> Option<bool> {
+    match word {
+        "on" => Some(true),
+        "off" => Some(false),
+        _ => None,
+    }
+}
+
+fn replay(level: &Level, lines: &[&str]) -> Option<Match> {
+    let mut game = Match::start(level);
+    for line in lines {
+        game.send(command(line)?).ok()?;
+    }
+    Some(game)
+}
+
+fn command(line: &str) -> Option<Command> {
+    let words: Vec<&str> = line.split(' ').collect();
+    let at = |i: usize| words[i].parse().ok();
+    Some(match words[..] {
+        ["move", _, _] => Command::Move { from: at(1)?, to: at(2)? },
+        ["unit", _] => Command::Unit(at(1)?),
+        ["rank", _] => Command::Rank(at(1)?),
+        ["panels", _] => Command::Panels(at(1)?),
+        ["drill", _] => Command::Drill(at(1)?),
+        ["end"] => Command::End,
+        _ => return None,
+    })
+}
+
+impl fmt::Display for Save {
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+        let word = |on| if on { "on" } else { "off" };
+        writeln!(f, "sound {}", word(self.settings.sound))?;
+        writeln!(f, "motion {}", self.settings.motion.map_or("system", word))?;
+        writeln!(f, "rival {}", self.settings.rival)?;
+        for (level, state) in &self.won {
+            writeln!(f, "won {level}\n{state}.")?;
+        }
+        let Some(game) = &self.playing else { return Ok(()) };
+        writeln!(f, "match {}", game.level())?;
+        for command in game.kept() {
+            match command {
+                Command::Move { from, to } => writeln!(f, "move {from} {to}")?,
+                Command::Unit(at) => writeln!(f, "unit {at}")?,
+                Command::Rank(at) => writeln!(f, "rank {at}")?,
+                Command::Panels(at) => writeln!(f, "panels {at}")?,
+                Command::Drill(at) => writeln!(f, "drill {at}")?,
+                Command::End => writeln!(f, "end")?,
+            }
+        }
+        writeln!(f, ".")
+    }
+}

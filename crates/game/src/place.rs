@@ -1,7 +1,9 @@
 //! The places of the game, one at a time on the screen, and what they share.
 
 use kit::{Picture, Tone};
+use rules::{Level, campaign};
 
+use crate::save::Save;
 use crate::{Control, Input, Output, Screen, levels, play, title};
 
 /// One place: it takes touches, draws itself and says where to go next.
@@ -23,11 +25,26 @@ pub(crate) struct Shared {
     pub stale: bool,
     /// Sounds, taps and the text to keep are put here.
     pub output: Output,
+    #[allow(dead_code, reason = "the places that read it come with their issues")]
+    pub levels: Vec<Level>,
+    /// What stays when the app ends. Whoever changes it puts its text into `output.save`.
+    #[allow(dead_code, reason = "the places that read it come with their issues")]
+    pub save: Save,
 }
 
 impl Shared {
-    pub fn new(_saved: Option<&str>) -> Self {
-        Self { screen: Screen::default(), still: false, away: false, stale: true, output: Output::default() }
+    pub fn new(saved: Option<&str>) -> Self {
+        let levels = campaign();
+        let save = Save::read(saved.unwrap_or_default(), &levels);
+        Self {
+            screen: Screen::default(),
+            still: false,
+            away: false,
+            stale: true,
+            output: Output::default(),
+            levels,
+            save,
+        }
     }
 }
 
