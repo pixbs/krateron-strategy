@@ -133,8 +133,8 @@ Eight systems, 16 planets. Picture: [phone](interface/map-phone.png), [desktop](
 | Amber | Reynisfjara | Energy buys speed | Again | 4, 35 | blue greedy 40, Panels, Crossing, Again; he can learn Rank 2 | the same | He takes two tiles for one | 12 |
 | Galena | Studlagil | Spires are ore | Harvest | 4, 41, a third spires | blue greedy 30, Drill, Harvest | the same | He clears the wood and buys the rest | 13 |
 | Galena | Takachiho | Ore wins, not land | Deep drill | 4, 31 | blue greedy 30, Drill, Harvest, Deep drill; he can learn Rank 2 | 12 ore a turn | Blue has 60 % for 3 turns | 15 |
-| Granite | Detunata | A tower guards | Tower | 4, 32 | blue short 40, Tower | 60 % for 3 turns | Rank 1 stands before the tower while Blue grows | 14 |
-| Granite | Tojinbo | A high tower stops rank 2 | High tower | 4, 36 | blue greedy 40, Tower, High tower | the same | The same, one rank higher | 16 |
+| Granite | Detunata | A tower guards | Tower | 4, 30 | blue short 40, Tower | 60 % for 3 turns | Rank 1 stands before the tower while Blue grows | 11 |
+| Granite | Tojinbo | A high tower stops rank 2 | High tower | 4, 37 | blue greedy 40, Tower, High tower | the same | The same, one rank higher | 12 |
 | Obsidian | Svartifoss | Two rivals, who also fight each other | Free play | 5, 80, a ring around a sea | yellow random 40, green short 40, Drill each | the same | One of them eats the other | 18 |
 | Obsidian | Postpile | A mountain in the middle | Size 6 in free play | 5, 72 | two: short 60, Rank 2 and Panels | the same | The other two meet behind the mountain first | 20 |
 | Gabbro | Aldeyjar | One wide way, one thin | A third rival in free play | 5, 70 | blue greedy 40, Rank 2, Tower | the same | The thin way was left open | 18 |
