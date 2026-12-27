@@ -2,8 +2,11 @@
 //! `cargo x look <name>`, and `?scene=<name>` on every preview. Each module lists its own; the
 //! names are those of the pictures in `docs/interface`.
 
-use kit::sprite::{Look, Paint, Sheet};
-use kit::{Picture, Tone, text};
+use kit::bar::{Land, income};
+use kit::column::{self, Column, Piece, Slim, State, Tag, signed};
+use kit::sprite::{Look, Paint, Sheet, Sprite};
+use kit::store::{Stock, store};
+use kit::{Picture, Tone, motion, text};
 
 use crate::place::{Place, Still};
 use crate::{levels, play, title};
@@ -11,7 +14,12 @@ use crate::{levels, play, title};
 /// A name, and what stands there.
 pub(crate) type Scene = (&'static str, fn() -> Box<dyn Place>);
 
-const PARTS: &[Scene] = &[("palette", || Box::new(Still(palette))), ("letters", || Box::new(Still(letters)))];
+const PARTS: &[Scene] = &[
+    ("palette", || Box::new(Still(palette))),
+    ("letters", || Box::new(Still(letters))),
+    ("parts", || Box::new(Still(parts))),
+    ("motion", || Box::new(Still(moments))),
+];
 
 fn all() -> impl Iterator<Item = &'static Scene> {
     let modules = [
@@ -99,6 +107,163 @@ fn looks(picture: &mut Picture, y: i32) {
     for side in 0..4 {
         put("lamp", Tone::Snow, Paint { side, ..Paint::default() });
     }
+}
+
+/// Small pictures side by side, in as many rows as the picture asks for.
+struct Cells<'a> {
+    picture: &'a mut Picture,
+    x: i32,
+    y: i32,
+    tallest: i32,
+}
+
+impl Cells<'_> {
+    fn put(&mut self, width: i32, height: i32, draw: impl FnOnce(&mut Picture)) {
+        if self.x + width > self.picture.width as i32 {
+            (self.x, self.y, self.tallest) = (0, self.y + self.tallest, 0);
+        }
+        let mut cell = Picture::new(width as usize, height as usize, Tone::Glacier);
+        draw(&mut cell);
+        for y in 0..height {
+            for x in 0..width {
+                if let Some(tone) = cell.at(x, y) {
+                    self.picture.set(self.x + x, self.y + y, tone);
+                }
+            }
+        }
+        self.x += width;
+        self.tallest = self.tallest.max(height);
+    }
+}
+
+fn sprite(sheet: Sheet, name: &str) -> &'static Sprite {
+    sheet.sprite(name).expect("a scene names what is there")
+}
+
+/// Every part in every state. The size of the letters is that of a phone where the picture is upright.
+fn parts(picture: &mut Picture) {
+    let big = picture.height > picture.width;
+    let (down, up) = (column::down(big, 0), column::up(big, 0));
+    let small = |name| Piece::sign(sprite(Sheet::Signs, name));
+    let sized = |name| Piece::sign(sprite(if big { Sheet::SignsBig } else { Sheet::Signs }, name));
+    let price = |number: &str, change: Vec<Piece>| {
+        Some(Tag { price: vec![small("ore"), Piece::text(number)], change })
+    };
+    let energy = |number| vec![Piece::text(signed(number)), small("energy").after(2)];
+    let mine = || {
+        vec![
+            Piece::text("+1"),
+            small("ore-small").after(1),
+            Piece::text("-1").after(4),
+            small("energy").after(1),
+        ]
+    };
+    let only = |price| Some(Tag { price, change: Vec::new() });
+    let tile = |name| Column::new(sprite(Sheet::Tiles, name), big);
+    let unit = |name| Column::new(sprite(Sheet::Units, name), big);
+    let sign = |name| Column { sign: Some(sprite(Sheet::SignsBig, name)), ..tile("plain") };
+    let burning = |side, tag| Column { ring: true, light: up + 10, side, tag, ..sign("end") };
+    let turn = |number: &str| only(vec![small("ore"), Piece::text(number), small("lamp")]);
+    let columns = [
+        (up, Column { tag: price("1", energy(-1)), ..unit("unit-1") }),
+        (up, Column { tag: price("2", energy(3)), ..tile("panels") }),
+        (down, Column { state: State::Dark, tag: price("-2", mine()), ..tile("drill") }),
+        (up, Column { chosen: true, tag: price("3", mine()), ..tile("drill") }),
+        (up, Column { tag: turn("2"), ..unit("unit-2") }),
+        (up, sign("undo")),
+        (down, Column { state: State::Dark, ..sign("undo") }),
+        (up + column::PRESSED, sign("undo")),
+        (up + column::OVER, sign("undo")),
+        (up, Column { state: State::Lost, tag: only(vec![Piece::text("2")]), ..unit("unit-3") }),
+        (down + 5, Column { tag: only(vec![Piece::text("2"), small("lamp")]), ..sign("end") }),
+        (down + 5, Column { tag: only(vec![sized("energy-out")]), ..sign("end") }),
+        (up, burning(0, None)),
+        (up + 10, burning(2, only(vec![Piece::text("Win")]))),
+        (up, Column { tag: only(vec![Piece::small("Sound")]), ..sign("sound") }),
+    ];
+    let mut cells = Cells { picture, x: 0, y: 0, tallest: 0 };
+    for (height, column) in columns {
+        cells.put(column::WIDTH, up + 50, |cell| column.draw(cell, 0, height));
+    }
+    cells.put(108, 60, |cell| {
+        let slim = Slim { width: 24, ..Slim::default() };
+        for (i, slim) in [Slim { light: 60, ..slim }, slim, Slim { closed: true, ..slim }].iter().enumerate()
+        {
+            slim.draw(cell, 6 + 26 * i as i32, 40 + 6 * i as i32);
+        }
+    });
+    let sign = |name| sprite(if big { Sheet::SignsBig } else { Sheet::Signs }, name);
+    let ore = Stock { sign: sign("ore"), broken: None, now: 3, next: 4 };
+    let energy = Stock { sign: sign("energy"), broken: Some(sign("energy-out")), now: 7, next: 2 };
+    cells.put(152, 60, |cell| {
+        store(cell, 4, 6, big, &[ore, energy]);
+        store(cell, 4, 34, big, &[ore, Stock { now: 1, next: -2, ..energy }]);
+    });
+    let land = Land {
+        tiles: 54,
+        sides: &[(0, 12), (1, 9), (2, 7), (3, 14)],
+        turn: 0,
+        goal: None,
+        turns: 0,
+        held: 0,
+    };
+    cells.put(220, 24, |cell| {
+        land.draw(cell, 110, 2, 217);
+    });
+    cells.put(220, 30, |cell| {
+        let sides = &[(0, 40), (3, 21)];
+        Land { tiles: 90, sides, turn: 3, goal: Some(54), turns: 3, held: 1 }.draw(cell, 110, 2, 217);
+    });
+    cells.put(220, 28, |cell| {
+        income(cell, 110, 2, sprite(Sheet::Signs, "ore"), 6, 4);
+    });
+}
+
+/// Rows of moments: a column comes, goes, shakes, light climbs in it, a sign hops, a finger goes along the levels.
+fn moments(picture: &mut Picture) {
+    let up = column::up(false, 0);
+    let plain = Column::new(sprite(Sheet::Tiles, "plain"), false);
+    let mut cells = Cells { picture, x: 0, y: 0, tallest: 0 };
+    type Moment = fn(f64, i32) -> (i32, i32, i32);
+    let rows: [([f64; 4], Moment); 5] = [
+        ([20.0, 50.0, 90.0, 160.0], |ms, up| (0, motion::rise(ms, up + 36) - 36, 0)),
+        ([0.0, 60.0, 90.0, 110.0], |ms, up| (0, motion::sink(ms, up + 36) - 36, 0)),
+        ([0.0, 40.0, 160.0, 240.0], |ms, up| (motion::shake(ms), up - 14, 0)),
+        ([0.0, 20.0, 40.0, 60.0], |ms, up| (0, up + motion::release(ms), 0)),
+        ([100.0, 200.0, 300.0, 400.0], |ms, up| (0, up, motion::climb(ms, up))),
+    ];
+    for (times, moment) in rows {
+        cells.put(240, 84, |cell| {
+            for (i, ms) in times.into_iter().enumerate() {
+                let (aside, height, light) = moment(ms, up);
+                Column { light, ring: light == up, ..plain.clone() }.draw(
+                    cell,
+                    4 + 58 * i as i32 + aside,
+                    height,
+                );
+            }
+        });
+    }
+    cells.put(240, 95, |cell| {
+        let sizes = [2, 2, 3, 3, 2, 3, 3, 3, 4, 4, 4, 4, 5, 5, 4, 5, 6];
+        let height = |i: usize, finger: f64| motion::wave(false, sizes[i], i as f64 - finger);
+        for i in 0..sizes.len() {
+            // From the fourth to the twelfth, five pictures after the finger got there.
+            let now = (0..5).fold(height(i, 3.0), |now, _| motion::follow(now, height(i, 11.0)));
+            let (closed, light) = (i > 11, if i < 3 { 95 } else { 0 });
+            Slim { width: 13, closed, light, side: 0 }.draw(cell, 4 + 13 * i as i32, now.round() as i32);
+        }
+    });
+    cells.put(240, 20, |cell| {
+        for k in 0..12 {
+            let x = 4 + 19 * k as i32;
+            let lift = motion::hop(k, 0);
+            sprite(Sheet::Signs, "lamp").draw(cell, x, 6 - lift, Paint::default());
+            if motion::flicker(k) {
+                sprite(Sheet::Signs, "turn").draw(cell, x + 1, 15, Paint::default());
+            }
+        }
+    });
 }
 
 #[cfg(test)]
