@@ -97,7 +97,7 @@ A side has as many cuts as it has sides before it. The same everywhere.
 | Green | 2 cuts, a sixth each | 2 | 4 |
 | Blue | 3 cuts, an eighth each | 3 | 6 |
 
-Tried with all four in one colour on 54 tiles, n = 4: each can be told apart ([phone](interface/sides-phone.png), [desktop](interface/sides-desktop.png)). Not tried: n = 6, and people who do not see the colours.
+Tried with all four in one colour on 54 tiles, n = 4: each can be told apart ([phone](interface/sides-phone.png), [desktop](interface/sides-desktop.png)). At n = 6 on a phone too: scene `sides`, all four in red. Someone who had not seen it before named all four. Hard there: to count 2 cuts from 3. Not tried: people who do not see the colours.
 
 ## Screens
 
@@ -129,7 +129,7 @@ Phone and desktop for each. Tablet: [turn](interface/turn-tablet.png), [build](i
 - The line of a level stands in the places 1 to 3 until the first tap that does something. It comes back after 8 s without a tap or two wrong taps, if the places are free. Pause shows it always, below the name.
 - Pause on a picture narrower than 312: two rows. Sound, motion and rival stand behind, 84 higher; levels at x = 0, again at 78.
 - A tap counts on a column from 8 above its top down to the lower edge. On pause: 44 × 44 CSS pixels.
-- Keys: Esc pause, Space end, Backspace undo, arrows turn the planet, Tab goes through columns and tiles with a sign, Enter taps. Assumed, not tried.
+- Keys: Esc pause, Space end, Backspace undo, arrows turn the planet, Tab goes through tiles with a sign, a ring or a stone, then through columns, Enter taps. Level 3 is won so in a test.
 
 ## Motion
 
@@ -168,6 +168,8 @@ Everything the game writes. Numbers, signs and shapes do the rest.
 | Levels 1 to 11 | the `line` of each level in `crates/rules/levels/campaign.txt` |
 | Levels 12 to 17 | Hold 60% of the land. Three turns. |
 | Spoken for people who do not see, never drawn | Undo, End turn, Pause, Play, Again, Levels, Unit, Rank up, Panels, Drill, Ore, Energy, Unit lost, Land lost, Base moved |
+| Spoken, tiles | land, base, panels, drill, spires, unit, rank 1 to 3; free, yours, yellow, green, blue; can move, can build, can be taken, goes dark, needs rank 2, lost, chosen |
+| Spoken, news | Turn 3; Turn of blue; blue: 7 land, 2 units; lost 1 unit; Goal: 5 of 12 land; End turn wins |
 
 Numbers of the store and the prices: big on a phone, else small. Heads: always big. Lines: always small. Contrast: night on glacier 6 to 1, snow on glacier 3 to 1, so snow only for numbers of the store.
 

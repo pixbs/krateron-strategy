@@ -48,7 +48,7 @@ function draw(now) {
   if (saved && !scene) keep(saved)
   const sounds = read(game.sounds())
   if (sounds) play(sounds.split('\n'))
-  show(read(game.controls()), game.scale() / devicePixelRatio)
+  show(read(game.controls()), read(game.said()), game.scale() / devicePixelRatio, (line) => { game.control(line); wake() })
   const strength = game.tap()
   if (strength) navigator.vibrate?.(strength * 8)
   document.documentElement.dataset.ready = ''

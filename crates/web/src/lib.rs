@@ -182,3 +182,15 @@ pub extern "C" fn controls() -> *const u8 {
         shell.game.controls().iter().map(line).collect::<Vec<_>>().join("\n")
     }))
 }
+
+/// The control in this line of [`controls`] is pressed.
+#[unsafe(no_mangle)]
+pub extern "C" fn control(line: usize) {
+    input(Input::Control(line));
+}
+
+/// What a screen reader says of this moment, one thing a line.
+#[unsafe(no_mangle)]
+pub extern "C" fn said() -> *const u8 {
+    hand_over(with(|shell| shell.game.said()))
+}

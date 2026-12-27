@@ -318,14 +318,13 @@ impl Ending {
 
     /// The line and the columns, over the planet.
     pub fn draw(&self, picture: &mut Picture, zones: &Zones) {
-        let rest = ["is yours", "is yellow", "is green", "is blue"][self.winner as usize];
         let (middle, y) = ((zones.width + 1) / 2, if zones.upright { zones.top + 58 } else { 10 });
-        let line = format!("{} {rest}", self.name);
+        let line = self.line();
         if text::width(&line, true) <= zones.width - 20 {
             text::centred(picture, &line, middle, y, true, Tone::Night);
         } else {
             text::centred(picture, &self.name, middle, y - 26, true, Tone::Night);
-            text::centred(picture, rest, middle, y, true, Tone::Night);
+            text::centred(picture, self.rest(), middle, y, true, Tone::Night);
         }
         if !self.won() {
             let [x, y, ..] = pause(zones);
@@ -436,6 +435,20 @@ impl Ending {
         shared.save.playing = Some(begun);
         shared.output.save = Some(shared.save.to_string());
         Ended::Begun
+    }
+
+    /// What has the focus, and who has won.
+    pub fn said(&self, zones: &Zones) -> Vec<String> {
+        let now = self.items(zones).iter().position(|(item, _)| self.over == Some(*item));
+        vec![now.map_or(String::new(), |now| self.controls(zones).swap_remove(now).name), self.line()]
+    }
+
+    fn rest(&self) -> &'static str {
+        ["is yours", "is yellow", "is green", "is blue"][self.winner as usize]
+    }
+
+    fn line(&self) -> String {
+        format!("{} {}", self.name, self.rest())
     }
 
     pub fn controls(&self, zones: &Zones) -> Vec<Control> {

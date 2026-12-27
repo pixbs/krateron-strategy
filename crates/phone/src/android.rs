@@ -134,3 +134,20 @@ extern "system" fn Java_co_dimm_krateron_Game_sounds(env: Env, _: Object) -> Obj
 extern "system" fn Java_co_dimm_krateron_Game_save(env: Env, _: Object) -> Object {
     lend_text(env, with(|shell| shell.output.save.take().unwrap_or_default()).into_bytes())
 }
+
+#[unsafe(no_mangle)]
+extern "system" fn Java_co_dimm_krateron_Game_controls(env: Env, _: Object) -> Object {
+    lend_text(env, crate::controls().into_bytes())
+}
+
+/// The control in this line is pressed.
+#[unsafe(no_mangle)]
+extern "system" fn Java_co_dimm_krateron_Game_control(_: Env, _: Object, line: i32) {
+    input(Input::Control(line as usize));
+}
+
+/// What a screen reader says of this moment, one thing a line.
+#[unsafe(no_mangle)]
+extern "system" fn Java_co_dimm_krateron_Game_said(env: Env, _: Object) -> Object {
+    lend_text(env, with(|shell| shell.game.said()).into_bytes())
+}

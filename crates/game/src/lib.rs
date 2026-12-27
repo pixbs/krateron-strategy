@@ -58,6 +58,8 @@ pub enum Input {
         notches: f32,
     },
     Key(Key),
+    /// The control with this place in [`Game::controls`] is pressed, by its name and not by a finger.
+    Control(usize),
     /// The system asks for less motion.
     Still(bool),
     /// The game is covered or in the background: nothing is drawn until it is back.
@@ -134,7 +136,10 @@ impl Game {
             _ => {}
         }
         self.shared.stale = true;
-        self.place.input(&mut self.shared, input);
+        match input {
+            Input::Control(index) => self.place.press(&mut self.shared, index),
+            _ => self.place.input(&mut self.shared, input),
+        }
     }
 
     /// `seconds` since the last frame.
@@ -168,5 +173,11 @@ impl Game {
 
     pub fn controls(&self) -> Vec<Control> {
         self.place.controls(&self.shared)
+    }
+
+    /// What a screen reader says of this moment, one thing a line: first what has the focus of the keys. A line
+    /// that is another one than before is news.
+    pub fn said(&self) -> String {
+        self.place.said(&self.shared).join("\n")
     }
 }

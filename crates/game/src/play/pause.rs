@@ -264,6 +264,12 @@ impl Pause {
         }
     }
 
+    /// What has the focus.
+    pub fn said(&self, shared: &Shared, zones: &Zones) -> Vec<String> {
+        let now = Item::ALL.iter().position(|item| self.over == Some(*item));
+        vec![now.map_or(String::new(), |now| self.controls(shared, zones).swap_remove(now).name)]
+    }
+
     pub fn controls(&self, shared: &Shared, zones: &Zones) -> Vec<Control> {
         let settings = &shared.save.settings;
         let switch = |name, on| format!("{name} {}", if on { "on" } else { "off" });

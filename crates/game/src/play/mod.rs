@@ -7,17 +7,17 @@ pub(crate) mod lost;
 pub(crate) mod motion;
 pub(crate) mod pause;
 pub(crate) mod rival;
-mod signs;
+pub(crate) mod signs;
 pub(crate) mod stage;
 pub(crate) mod teach;
 
 use kit::{Picture, Tone};
 use planet::build::marks::Marks;
-use rules::{Command, Purchase, Side, State};
+use rules::{Command, Purchase, Side, State, TileId};
 
 use crate::match_::{Match, PLAYER};
-use crate::place::{Frame, Go, Place, Shared};
-use crate::{Control, Input, Key};
+use crate::place::{self, Frame, Go, Place, Shared};
+use crate::{Control, Input, Key, controls};
 use ending::{Ended, Ending};
 use hand::Hand;
 use hud::{Chosen, Hud, Press, Touch, Zones};
@@ -78,6 +78,11 @@ impl Play {
     /// Goes on with the match in `Shared::save`.
     pub fn left() -> Self {
         Self::new(Begin::Left, Hand::default())
+    }
+
+    /// A match as it stands.
+    pub fn scene(game: Match) -> Self {
+        Self::new(Begin::Scene(Box::new(game)), Hand::default())
     }
 
     fn new(begin: Begin, hand: Hand) -> Self {
@@ -255,7 +260,11 @@ impl Play {
             Key::Undo if own && game.can_undo() => self.press(shared, Press::Undo),
             Key::End if own => self.press(shared, Press::End),
             Key::Next if own => self.next(shared),
-            Key::Accept if own => self.accept(shared),
+            Key::Accept if own => {
+                if let Some(focus) = self.focus {
+                    Place::press(self, shared, focus);
+                }
+            }
             Key::Accept | Key::End => {
                 if let (Some(watch), Some(stage)) = (&mut self.watch, &mut self.stage) {
                     watch.hurry(stage);
@@ -273,54 +282,35 @@ impl Play {
         }
     }
 
-    /// The columns and the pause sign that can be pressed: where the upper end of each lies on the screen.
-    fn buttons(&self, shared: &Shared) -> Vec<(f32, f32)> {
-        let Some(game) = &shared.save.playing else { return Vec::new() };
-        let zones = Zones::new(&shared.screen);
-        let scale = shared.screen.scale() as f32;
-        let above = zones.height as f32 * scale - shared.screen.height as f32;
-        let controls = self.hud.controls(&self.hand.view(game), &zones);
-        let place = |[x, y, width, _]: [i32; 4]| {
-            ((x + width / 2) as f32 * scale + 0.5, (y + 12) as f32 * scale - above + 0.5)
-        };
-        controls.iter().filter(|control| control.on).map(|control| place(control.place)).collect()
-    }
-
-    /// The focus goes through the tiles where a tap does something, then through the columns.
+    /// The focus goes through the controls that can be pressed: tiles first, then columns.
     fn next(&mut self, shared: &Shared) {
+        let controls = self.controls(shared);
+        let from = self.focus.map_or(0, |last| last + 1);
+        self.focus = (from..controls.len()).chain(0..controls.len()).find(|at| controls[*at].on);
         let (Some(game), Some(stage)) = (&shared.save.playing, &mut self.stage) else { return };
+        let stops = controls::stops(game, &self.hand);
         let zones = Zones::new(&shared.screen);
-        let tiles = self.hand.stops(game);
-        let view = self.hand.view(game);
+        self.hand.focus = self.focus.and_then(|at| stops.get(at)).map(|stop| stop.at);
         // Nothing lies there: no column keeps the pointer.
-        self.hud.touch(&view, &zones, Input::Hover { x: -1.0, y: -1.0 });
-        let next = self.focus.map_or(0, |last| last + 1);
-        self.hand.focus = tiles.get(next).copied();
+        let (mut x, mut y) = (-1.0, -1.0);
         if let Some(at) = self.hand.focus {
             stage.turn_to(at);
+        } else if let Some(at) = self.focus {
+            (x, y) = controls[at].finger(&shared.screen);
         }
-        let buttons = self.buttons(shared);
-        self.focus = (next < tiles.len() + buttons.len()).then_some(next);
-        if let (Some(game), Some(&(x, y))) =
-            (&shared.save.playing, buttons.get(next.wrapping_sub(tiles.len())))
-        {
-            self.hud.touch(&self.hand.view(game), &zones, Input::Hover { x, y });
-        }
+        self.hud.touch(&self.hand.view(game), &zones, Input::Hover { x, y });
         self.changed = true;
     }
 
-    fn accept(&mut self, shared: &mut Shared) {
+    /// A tile is pressed by its name or by a key, wherever it lies.
+    fn choose(&mut self, shared: &mut Shared, at: TileId) {
         let Some(game) = &shared.save.playing else { return };
-        if let Some(at) = self.hand.focus.take() {
-            let command = self.hand.tap(game, Some(at));
-            return self.act(shared, command);
+        if let Some(stage) = &mut self.stage {
+            stage.turn_to(at);
         }
-        let button = self.focus.map(|focus| focus.wrapping_sub(self.hand.stops(game).len()));
-        if let Some((x, y)) = button.and_then(|at| self.buttons(shared).get(at).copied()) {
-            let id = u32::MAX;
-            self.input(shared, Input::Press { id, x, y });
-            self.input(shared, Input::Release { id, x, y });
-        }
+        self.hand.focus = None;
+        let command = self.hand.tap(game, Some(at));
+        self.act(shared, command);
     }
 
     /// The planet of this moment. True if it is another picture than before.
@@ -553,7 +543,41 @@ impl Place for Play {
         match &shared.save.playing {
             _ if self.pause.is_open() => self.pause.controls(shared, &zones),
             _ if let Some(ending) = &self.ending => ending.controls(&zones),
-            Some(game) => self.hud.controls(&self.hand.view(game), &zones),
+            Some(game) => {
+                let tiles =
+                    |stage| controls::tiles(controls::stops(game, &self.hand), game.state().n, stage, &zones);
+                let mut controls = self.stage.as_ref().map_or(Vec::new(), tiles);
+                controls.extend(self.hud.controls(&self.hand.view(game), &zones));
+                controls
+            }
+            None => Vec::new(),
+        }
+    }
+
+    fn press(&mut self, shared: &mut Shared, control: usize) {
+        let playing = shared.save.playing.as_ref().filter(|_| !self.pause.is_open() && self.ending.is_none());
+        let stop = playing.and_then(|game| controls::stops(game, &self.hand).into_iter().nth(control));
+        if let Some(stop) = stop {
+            if stop.on {
+                self.choose(shared, stop.at);
+            }
+        } else {
+            place::touch(self, shared, control);
+        }
+    }
+
+    fn said(&self, shared: &Shared) -> Vec<String> {
+        let zones = Zones::new(&shared.screen);
+        match &shared.save.playing {
+            _ if self.pause.is_open() => self.pause.said(shared, &zones),
+            _ if let Some(ending) = &self.ending => ending.said(&zones),
+            Some(game) => {
+                let level = shared.levels.iter().find(|level| level.id == game.level());
+                let focus = self.focus.and_then(|at| self.controls(shared).get(at).map(|c| c.name.clone()));
+                let mut said = vec![focus.unwrap_or_default()];
+                said.extend(controls::said(game, &self.hand, level.and_then(|level| level.line.as_deref())));
+                said
+            }
             None => Vec::new(),
         }
     }
@@ -561,7 +585,7 @@ impl Place for Play {
 
 #[cfg(test)]
 mod tests {
-    use rules::{Cover, Rank, TileId, neighbours};
+    use rules::{Cover, Rank, neighbours};
 
     use super::*;
     use crate::Screen;

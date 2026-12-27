@@ -14,6 +14,25 @@ pub(crate) trait Place {
     fn frame(&mut self, shared: &mut Shared, seconds: f64, picture: &mut Picture) -> Frame;
 
     fn controls(&self, shared: &Shared) -> Vec<Control>;
+
+    /// One of the controls is pressed by its name.
+    fn press(&mut self, shared: &mut Shared, control: usize) {
+        touch(self, shared, control);
+    }
+
+    /// `Game::said`.
+    fn said(&self, _shared: &Shared) -> Vec<String> {
+        Vec::new()
+    }
+}
+
+/// Presses a control with a finger.
+pub(crate) fn touch(place: &mut (impl Place + ?Sized), shared: &mut Shared, control: usize) {
+    if let Some(control) = place.controls(shared).get(control).filter(|control| control.on) {
+        let (id, (x, y)) = (u32::MAX, control.finger(&shared.screen));
+        place.input(shared, Input::Press { id, x, y });
+        place.input(shared, Input::Release { id, x, y });
+    }
 }
 
 pub(crate) struct Shared {
