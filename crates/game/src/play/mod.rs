@@ -656,7 +656,6 @@ impl Place for Play {
             moves |= calls | self.hud.step(&view, &zones, seconds, still);
         }
         fresh |= self.teach.step(game, seconds);
-        self.hud.hides_turns = self.teach.hides_turns;
         self.hud.comes = self.moving.as_ref().and_then(Motion::comes);
         // His edge grows and his way lies there longer and longer.
         fresh |= moves || watches;

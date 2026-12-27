@@ -62,8 +62,8 @@ The smallest column of the 15 screens that were tried is 52 CSS pixels wide.
 **Tag**, `tag`: a plate 46 wide on the front, 3 below the front corner.
 - Price: ice with a line of night around it, 24 high big, 15 small. Sign and number stand in the middle.
 - What it changes a turn: night, right below, 13 high big, 12 small, always small letters.
-- Off: ground glacier, sign shade. The number is then the ore that is missing: `−2`.
-- Rank up costs ore and the turn of the unit: `2` and the stone of light.
+- Off: ground glacier, sign shade. The number stays the price. What is missing, with a minus, was read as a discount.
+- Rank up costs ore and the turn of the unit: `2` and `spent`, a unit on its knees whose stone of light is out. It is the other half of `ready` on End.
 
 **Slim column**, `slim`: one level. White top, left night, right shade. Won: light 2 wide. Closed: top shade, side night.
 
@@ -76,7 +76,7 @@ The smallest column of the 15 screens that were tried is 52 CSS pixels wide.
 |---|---|---|
 | Learnt | white top, the sign in the side's light, light 2 wide from the lower edge to 2 below the sign | `up` tones, light 2 wide to the top, no tag |
 | Can be learnt | white top, the sign in snow | the ring, the tag with the price |
-| Not now: too dear, or the skill before it is missing | top shade, side night, the sign in glacier | tones "dark", tag off. Too dear: the ore that is missing. Skill missing: the price |
+| Not now: too dear, or the skill before it is missing | top shade, side night, the sign in glacier | tones "dark", the tag off with the price |
 
 - Signs with tones of their own (`rank-2`, `rank-3`, `energy`, `ore`): learnt, their snow is the side's light; not now, snow is glacier and glacier is shade.
 - **A rival's stone**, `stones`: 7 × 9, a line of night around his colour, his cuts across, as in the bar of land. One for each rival that has the skill, 1 apart, their lower edge 3 above the top of a slim pipe, 1 above what stands on the one in hand.
@@ -95,7 +95,7 @@ The smallest column of the 15 screens that were tried is 52 CSS pixels wide.
 | `lamp`, a stone of the side's light | this unit can do something useful | hops |
 | `ore` over a base | this base can buy something useful | hops |
 | `rank-1` to `rank-3` | rank of the chosen unit. Over a neighbour it cannot enter: the rank it needs | no |
-| `target` | a tap takes something of the rival | hops |
+| `target`, a ring with a dot and four marks | a tap takes something of the rival | hops |
 | `dark` | this unit goes dark next turn | flickers |
 | `rubble` | here something was lost | no |
 | `energy-out` over a drill | it will stand still, for the energy does not last. Its own light is out, in a rival's turn too | flickers |
@@ -139,10 +139,11 @@ Phone and desktop for each. Tablet: [turn](interface/turn-tablet.png), [build](i
 | Level 1 [phone](interface/level-1-phone.png) [desktop](interface/level-1-desktop.png) | goal, undo, end, one line. No store, no other column | as above |
 | Level 2 [phone](interface/level-2-phone.png) [desktop](interface/level-2-desktop.png) | also ore and the unit. Prices without the change a turn: energy is not known yet | as above |
 | Level 5 [phone](interface/level-5-phone.png) [desktop](interface/level-5-desktop.png) | also energy and panels, here at its second turn | as above |
+| Level 11 [phone](interface/level-11-phone.png) [desktop](interface/level-11-desktop.png) | the banner and the three signs of End from the first moment, as in the levels after it | as above |
 | Goal of income [phone](interface/income-phone.png) [desktop](interface/income-desktop.png) | plates instead of the bar of land | as above |
-| The way to the skills [phone](interface/skills-column-phone.png) [desktop](interface/skills-column-desktop.png), nothing to pay with [phone](interface/skills-column-low-phone.png) [desktop](interface/skills-column-low-desktop.png) | nothing chosen, in a level with skills: `skills` in place 2. `up` with the price of the cheapest skill that can be learnt. Else `down`, its tones stay, the tag is off and shows the ore that is missing | column: the skills, also when it is `down` |
+| The way to the skills [phone](interface/skills-column-phone.png) [desktop](interface/skills-column-desktop.png), nothing to pay with [phone](interface/skills-column-low-phone.png) [desktop](interface/skills-column-low-desktop.png) | nothing chosen, in a level with skills: `skills` in place 2. `up` with the price of the cheapest skill that can be learnt. Else `down`, its tones stay, the tag is off | column: the skills, also when it is `down` |
 | Skills [phone](interface/skills-phone.png) [desktop](interface/skills-desktop.png), too dear [phone](interface/skills-dear-phone.png) [desktop](interface/skills-dear-desktop.png), three learnt [phone](interface/skills-learnt-phone.png) [desktop](interface/skills-learnt-desktop.png), skill missing [phone](interface/skills-closed-phone.png) [desktop](interface/skills-closed-desktop.png) | goal, store, pause. The planet shows in the tones "out" where the skill in hand counts, the pictures do not: Guard the rank an own tile would ask for, Crossing stones on the far shores, Again the lamp over units that are done, Harvest and Deep drill `ore` over spires in reach and over drills. Nine pipes. No undo, no end | drag or tap: the pipe under the finger, `floor(x/w·9)`, is in hand. The one in hand: learnt, if it can be. Too dear or skill missing: it shakes. The planet: back to the turn, where undo stands |
-| A unit that is done, chosen [phone](interface/again-phone.png) [desktop](interface/again-desktop.png), too dear [phone](interface/again-dear-phone.png) [desktop](interface/again-dear-desktop.png) | with the skill Again: `twice` in place 1, the tag shows energy, the broken one if a unit goes dark for it. Rank up in 2 is dark until the unit may move | column: the unit is ready again. Too dear: `down`, dark, the energy that is missing |
+| A unit that is done, chosen [phone](interface/again-phone.png) [desktop](interface/again-desktop.png), too dear [phone](interface/again-dear-phone.png) [desktop](interface/again-dear-desktop.png) | with the skill Again: `twice` in place 1, the tag shows energy, the broken one if a unit goes dark for it. Rank up in 2 is dark until the unit may move | column: the unit is ready again. Too dear: `down`, dark, the tag off |
 
 - Tag of End: units that can act and `ready`, a unit under its stone of light. No unit left but a base can buy: the sign of ore. A unit goes dark next turn: the broken energy instead of either.
 - End rises by up to 10 while units are done, to `up` when none is left.

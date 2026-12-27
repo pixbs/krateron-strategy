@@ -66,15 +66,15 @@ All of this is reckoned, not measured. The last issue of the milestone measures 
 
 No word is written. Everything is made of parts that `docs/interface.md` has.
 
-- **The way in.** Nothing chosen: place 2 carries the column `skills`. `up` when the side can pay for a skill, else `down` with the ore that is missing for the cheapest one. It never hops, and End does not wait for it. The line of a level and "something was lost" stand there before it.
+- **The way in.** Nothing chosen: place 2 carries the column `skills`. `up` when the side can pay for a skill, else `down`, its tag off. It never hops, and End does not wait for it. The line of a level and "something was lost" stand there before it.
 - **The screen.** The columns sink, nine pipes rise, the planet stays. Three groups of three, 8 apart. In a group the tiers rise like the pipes of an organ: the heights of the levels, with the tier for n.
 - **It fits.** Phone, picture 260 wide: 8 pipes of 24, the one in hand 52, two gaps of 8: 260. The pipe under the finger is `floor(x/w·9)`, 43 CSS pixels each. The tap that learns hits the one in hand: 78.
-- **In hand.** Its sign, and the tag with the price. Too dear: the tag is off and shows the missing ore, a tap shakes it.
+- **In hand.** Its sign, and the tag with the price. Too dear: the tag is off, a tap shakes it.
 - **Three states**, those of the slim column. Learnt: light 2 wide. Can be learnt: white top. The skill before it is missing: closed.
 - **A tap** on the pipe in hand: learnt at once, light climbs in it. Undo stands at x = 0. A tap on the planet: back.
 - **The planet answers.** While a pipe is in hand the planet shows where it would count, with marks it has, in the tones "out": Guard, the rank needed on own tiles beside own units. Crossing, stones on the far shores. Again, lamps over units that are done. Harvest and Deep drill, `ore` over spires in reach and over drills.
 - **Rivals.** Under a pipe lies a stone for each rival that has it, in his colour with his cuts. In his turn the sign of what he learnt stands on his edge for one move. Guard needs nothing new: tiles a unit cannot enter show the rank it would need.
-- **Again.** A unit that is done, chosen: place 1 carries `again`, the tag shows energy. Too dear: off, with what is missing.
+- **Again.** A unit that is done, chosen: place 1 carries `again`, the tag shows energy. Too dear: off.
 - **New signs**, two sizes each: `skills`, `guard`, `crossing`, `again`, `harvest`, `deep`. Spoken, never drawn: Skills, Learn, Guard, Crossing, Again, Harvest, Deep drill.
 
 ## Six levels

@@ -167,7 +167,7 @@ fn parts(picture: &mut Picture) {
     let unit = |name| Column::new(sprite(Sheet::Units, name), big);
     let sign = |name| Column { sign: Some(sprite(Sheet::SignsBig, name)), ..tile("plain") };
     let burning = |side, tag| Column { ring: true, light: up + 10, side, tag, ..sign("end") };
-    let turn = |number: &str| only(vec![small("ore"), Piece::text(number), small("lamp")]);
+    let turn = |number: &str| only(vec![small("ore"), Piece::text(number), small("spent")]);
     let columns = [
         (up, Column { tag: price("1", energy(-1)), ..unit("unit-1") }),
         (up, Column { tag: price("2", energy(3)), ..tile("panels") }),

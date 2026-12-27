@@ -1,6 +1,6 @@
 //! The skills on the screen: nine pipes in three chains, one of them in hand.
 
-use kit::column::{self, Column, Piece, Slim, State as Look, Tag, signed};
+use kit::column::{self, Column, Piece, Slim, State as Look, Tag};
 use kit::sprite::{Look as Tones, Paint, Sheet, Sprite};
 use kit::{Picture, Tone, bar, motion};
 use rules::{Command, Side, Skill, TileId, skill_price};
@@ -326,7 +326,6 @@ impl Tree {
             tag: match (state, climbs) {
                 (_, Some((cost, _))) => tag(cost.to_string()),
                 (State::Learnt, None) => None,
-                (State::Dear(missing), _) => tag(signed(-missing)),
                 _ => tag(price(game, skill).to_string()),
             },
             sunk: height - motion::sink(sinks, height),
