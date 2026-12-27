@@ -189,6 +189,13 @@ impl Stage {
         None
     }
 
+    /// The view goes east by so many degrees, at once.
+    pub fn turn(&mut self, degrees: f64) {
+        let view = self.control.view();
+        self.control.jump(View { lon: (view.lon + degrees + 180.).rem_euclid(360.) - 180., ..view });
+        self.stale = true;
+    }
+
     /// Goes on by some seconds. True if there is a new picture of the planet.
     pub fn step(&mut self, seconds: f64, room: Room, still: bool) -> bool {
         self.stale |= self.still != still;
@@ -569,6 +576,17 @@ mod tests {
         stage.show(&state, &Marks { chosen: Some(unit), rings, side: 1, ..Marks::default() });
         stage.step(0., room(), true);
         assert_eq!(stage.control.view(), before);
+    }
+
+    #[test]
+    fn a_planet_turned_half_twice_lies_as_before() {
+        let mut stage = Stage::new(&campaign()[2].first);
+        stage.step(0., room(), true);
+        let before = stage.control.view().lon;
+        stage.turn(180.);
+        assert!((stage.control.view().lon - before).abs() > 179.);
+        stage.turn(180.);
+        assert!((stage.control.view().lon - before).abs() < 1e-6);
     }
 
     #[test]
