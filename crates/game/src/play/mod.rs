@@ -2,7 +2,6 @@
 
 pub(crate) mod ending;
 pub(crate) mod hand;
-pub(crate) mod hints;
 pub(crate) mod hud;
 pub(crate) mod line;
 pub(crate) mod lost;
@@ -17,6 +16,7 @@ pub(crate) mod stage;
 mod table;
 pub(crate) mod talk;
 pub(crate) mod teach;
+pub(crate) mod things;
 #[cfg(test)]
 mod whole;
 
@@ -268,7 +268,7 @@ impl Play {
         let chosen = matches!(press, Press::Go(_) | Press::Again(_));
         self.act(shared, command);
         if press == Press::Skills {
-            self.hint(shared);
+            self.changed = true;
         }
         if let (Some(before), Some(game)) = (back, &shared.save.playing) {
             self.moving = Some(Motion::undo(&before, game.state(), shared.still));
@@ -326,7 +326,7 @@ impl Play {
             Touched::Past => return false,
             Touched::Held => {}
             Touched::Chose => {
-                self.hint(shared);
+                self.changed = true;
                 shared.output.sounds.push(Sound::Choose);
             }
             Touched::Refused => shared.output.sounds.push(Sound::No),
@@ -339,17 +339,7 @@ impl Play {
         true
     }
 
-    /// Another skill is in hand. A far shore may lie behind the planet, so it turns there.
-    fn hint(&mut self, shared: &Shared) {
-        self.changed = true;
-        let (Some(game), Some(stage)) = (&shared.save.playing, &mut self.stage) else { return };
-        let stones = self.tree.in_hand().map_or(Vec::new(), |skill| hints::stones(game.state(), skill));
-        if let Some(shore) = stones.first() {
-            stage.turn_to(*shore);
-        }
-    }
-
-    /// Back from the pipes, and the planet hints at nothing.
+    /// Back from the pipes.
     fn close(&mut self) {
         self.tree.close();
         self.changed = true;
@@ -364,15 +354,6 @@ impl Play {
         let help = || self.teach.says(self.hand.chosen.is_some()).map(|text| Words::new("", text));
         let chosen = || self.hand.chosen.map(|chosen| line::chosen(game, chosen));
         self.line.note().or_else(pressed).or_else(help).or_else(chosen)
-    }
-
-    /// What the hand marks, and where the skill in hand counts.
-    fn marks(&self, game: &Match) -> Marks {
-        let mut marks = self.hand.marks(game);
-        if let Some(skill) = self.tree.in_hand() {
-            marks.stones.extend(hints::stones(game.state(), skill));
-        }
-        marks
     }
 
     /// What the columns leave is for the planet.
@@ -409,9 +390,6 @@ impl Play {
 
     fn tap(&mut self, shared: &mut Shared, tap: Tap) {
         self.changed |= self.moving.take().is_some();
-        if self.tree.is_open() {
-            return self.close();
-        }
         let (Some(game), Some(stage)) = (&shared.save.playing, &mut self.stage) else { return };
         if game.state().side != PLAYER || game.state().winner.is_some() {
             return;
@@ -533,7 +511,7 @@ impl Play {
     /// The planet of this moment. True if it is another picture than before.
     fn planet(&mut self, game: &Match, seconds: f64, room: Room, still: bool) -> bool {
         self.changed |= self.moving.as_mut().is_some_and(|motion| motion.step(seconds));
-        let marks = self.changed.then(|| self.marks(game));
+        let marks = self.changed.then(|| self.hand.marks(game));
         let Some(stage) = &mut self.stage else { return false };
         let had = self.ghost.is_some();
         if let Some(marks) = marks {
@@ -808,12 +786,6 @@ impl Place for Play {
                 // Nothing is bought while the pipes stand there, and no more than three things are hinted at.
                 signs.retain(|sign| !self.tree.is_there() || matches!(sign.name, "lamp" | "dark"));
                 signs.retain(|sign| !self.talk.speaks() || self.talk.is_about(sign.at));
-                let hints = self.tree.in_hand().map_or(Vec::new(), |skill| hints::signs(game.state(), skill));
-                for hint in hints {
-                    if !signs.iter().any(|sign| sign.at == hint.at) {
-                        signs.push(hint);
-                    }
-                }
                 let motion = self.moving.as_ref().or(self.watch.as_ref().and_then(Watch::motion));
                 let hops = motion.map_or(Vec::new(), Motion::hops);
                 // No other ore calls while one comes.

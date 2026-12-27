@@ -54,10 +54,14 @@ impl Table {
         self.shared.save.playing.as_ref().unwrap()
     }
 
-    /// Until it is the player's turn and nothing moves.
+    /// Until it is the player's turn and nothing moves. Whin is heard out.
     pub fn wait(&mut self) {
         for _ in 0..200 {
-            if self.frame().is_none() {
+            if self.play.talk.speaks() {
+                self.play.input(&mut self.shared, Input::Key(Key::Accept));
+                self.shared.output.sounds.clear();
+            }
+            if self.frame().is_none() && !self.play.talk.speaks() {
                 return;
             }
         }
@@ -186,7 +190,8 @@ fn sounds(mut state: State, commands: &[Command], claims: &mut usize) -> Vec<Str
             Command::End if side == PLAYER && next.side != PLAYER => now.push("tap".into()),
             Command::End => {}
             Command::Again(_) if side == PLAYER => now.push("choose".into()),
-            Command::Again(_) => {}
+            // What a rival learns is only seen, on his edge.
+            Command::Again(_) | Command::Learn(..) if side != PLAYER => {}
             _ => now.push("build".into()),
         }
         if side == PLAYER {

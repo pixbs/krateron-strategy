@@ -84,8 +84,6 @@ pub struct Level {
     pub title: String,
     /// The one new thing it teaches.
     pub idea: Option<String>,
-    /// The one line on screen, 8 words at most.
-    pub line: Option<String>,
     pub rivals: Vec<Rival>,
     /// The first moment, all but the random generator.
     pub first: State,
@@ -228,7 +226,6 @@ fn read_level((head, words): &Line, lines: &[Line], checked: bool) -> Result<Lev
         id: number(id).map_err(mistake(*head))?,
         title: title.join(" "),
         idea: None,
-        line: None,
         rivals: Vec::new(),
         first: blank(),
         gives: None,
@@ -252,7 +249,6 @@ fn read_level((head, words): &Line, lines: &[Line], checked: bool) -> Result<Lev
 fn read_level_line(level: &mut Level, stock: &mut [Store; 4], words: &[&str]) -> Result<(), String> {
     match words {
         ["idea", rest @ ..] => level.idea = Some(rest.join(" ")),
-        ["line", rest @ ..] => level.line = Some(rest.join(" ")),
         ["gives", word] if GIFTS.contains(word) || word.parse::<Skill>().is_ok() => {
             level.gives = Some(word.to_string());
         }

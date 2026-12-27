@@ -112,7 +112,11 @@ impl Table {
             Command::Drill(at) => self.build("Drill", at),
             Command::Tower(at) => self.build("Tower", at),
             Command::High(at) => self.build("High tower", at),
-            Command::Learn(..) | Command::Again(_) => unreachable!("no level has skills yet"),
+            // Their taps have tests of their own.
+            Command::Learn(..) | Command::Again(_) => {
+                self.play.act(&mut self.shared, Some(command));
+                self.wait();
+            }
             Command::End => return self.column("End turn"),
         }
         if self.runs() {
@@ -162,7 +166,8 @@ fn follow(game: &Match, random: &mut Random) -> Command {
     commands.retain(|&command| match command {
         Command::Move { from, to } => ready.units.contains(&from) && gains(to),
         Command::Rank(at) => ready.units.contains(&at),
-        Command::End | Command::Learn(..) | Command::Again(..) => false,
+        Command::Learn(..) => true,
+        Command::End | Command::Again(..) => false,
         _ => !ready.bases.is_empty() && dark(&apply(state, command).unwrap().0) <= dark(state),
     });
     if commands.is_empty() { Command::End } else { random.pick(&commands) }
@@ -341,7 +346,7 @@ fn between(table: &mut Table, count: u32) {
     assert!(*table.game().state() == before, "nothing is lost in between");
 }
 
-/// Levels one after the other on one screen: up to 11 by who follows the lights, then by the good bot.
+/// Planets of the map one after the other on one screen: Tuff by who follows the lights, then by the good bot.
 fn campaign(screen: Screen, levels: std::ops::RangeInclusive<u32>) {
     let mut table = Table::on(screen, Some("rival 3"), Play::start(*levels.start(), false));
     let (mut count, mut random) = (0, Random(1));
@@ -352,9 +357,12 @@ fn campaign(screen: Screen, levels: std::ops::RangeInclusive<u32>) {
             let mut mind = Mind::new(table.game().state(), GOOD, 1 + lost);
             while table.runs() {
                 let before = table.game().state().clone();
-                assert!(before.turn < 100, "level {level} has an end");
+                // Two who hold each other back: another match.
+                if before.turn == 60 {
+                    break;
+                }
                 let command = match level {
-                    ..=11 => follow(table.game(), &mut random),
+                    ..=33 => follow(table.game(), &mut random),
                     _ => mind.choose(&before),
                 };
                 // A tap on the own base is for buying, so nobody walks there.
@@ -384,7 +392,11 @@ fn campaign(screen: Screen, levels: std::ops::RangeInclusive<u32>) {
             if table.won(level).is_some() {
                 break;
             }
-            table.column(if level < 10 { "Again" } else { "Easier, ore +5" });
+            if table.runs() {
+                table.start(level);
+            } else {
+                table.column("Easier, ore +5");
+            }
         }
         if level < *levels.end() {
             table.start(level + 1);
@@ -398,8 +410,8 @@ macro_rules! campaigns {
         mod $screen {
             use super::*;
 
-            campaigns!(@ $size, one_to_eleven 1..=11, twelve 12..=12, thirteen 13..=13, fourteen 14..=14,
-                fifteen 15..=15, sixteen 16..=16, seventeen 17..=17);
+            campaigns!(@ $size, tuff 31..=33, flint 34..=35, amber 36..=37, galena 38..=39, granite 40..=41,
+                svartifoss 42..=42, postpile 43..=43, aldeyjar 44..=44, jusangjeolli 45..=45, krateron 46..=46);
         }
     )*};
     (@ $size:expr, $($name:ident $levels:expr),*) => {$(

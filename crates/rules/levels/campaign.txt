@@ -2,7 +2,7 @@
 # `level` first, `planet` before the tiles, `land` before what lies on it, a side's tiles before its base.
 #
 #   level 3 Fingal                    number and name: a real place with columns of rock
-#   idea, line                        what it teaches, and the one line on screen, 8 words at most
+#   idea                              what it teaches
 #   planet 3                          size: 10n² + 2 tiles, ids from 0
 #   allow unit rank2 rank3 panels drill, or: allow nothing
 #   spread 10                         chance in percent that spires spread, per tile and round
@@ -16,7 +16,6 @@
 
 level 1 Stolpen
 idea move
-line Tap the unit. Tap a glowing tile.
 planet 2
 allow nothing
 spread 0
@@ -29,7 +28,6 @@ red rank1 4
 
 level 2 Garni
 idea recruit
-line Tap your base. Add a unit.
 planet 2
 allow unit
 spread 0
@@ -41,7 +39,6 @@ base 2
 
 level 3 Fingal
 idea rival
-line Take the blue base. Then every blue tile.
 planet 3
 allow unit
 spread 0
@@ -58,7 +55,6 @@ red rank2 40
 
 level 4 Hirtstein
 idea rank-2
-line Rank 2 beats rank 1. Raise your unit.
 planet 3
 allow unit rank2
 spread 0
@@ -75,7 +71,6 @@ blue rank1 1 4
 
 level 5 Hofsos
 idea panels
-line Units eat energy. Land and panels give it.
 planet 2
 allow panels
 spread 0
@@ -89,7 +84,6 @@ red rank2 19-21
 
 level 6 Detunata
 idea drill
-line A drill turns energy into ore.
 planet 3
 allow unit panels drill
 spread 0
@@ -102,7 +96,6 @@ red rank1 7
 
 level 7 Penghu
 idea spires
-line Spires spread. Walk in to clear them.
 planet 3
 allow unit
 spread 30
@@ -116,7 +109,6 @@ red rank1 8
 
 level 8 Genbudo
 idea rank-3
-line Only rank 3 beats rank 2.
 planet 3
 allow unit rank2 rank3 panels drill
 spread 0
@@ -133,7 +125,6 @@ blue rank2 0 4
 
 level 9 Causeway
 idea cut
-line Cut the land. Each half gets poorer.
 planet 4
 allow unit rank2 rank3 panels drill
 spread 0
@@ -151,7 +142,6 @@ blue rank1 5
 
 level 10 Boyabat
 idea rival-moves
-line Now the rival moves too.
 planet 4
 allow unit rank2 rank3 panels drill
 spread 0
@@ -167,7 +157,6 @@ red rank1 4 11
 
 level 11 Huasca
 idea hold
-line Hold 60% of the land. Three turns.
 planet 4
 allow unit rank2 rank3 panels drill
 spread 10
@@ -286,7 +275,6 @@ red rank1 134
 
 level 18 Panska
 idea learn
-line Open the skills. Learn rank 2.
 planet 2
 allow unit
 skills rank2 panels drill
@@ -303,7 +291,6 @@ red rank1 4
 
 level 19 Tojinbo
 idea guard
-line Learn guard. No equal gets past.
 planet 3
 allow unit panels drill
 skills rank2 guard
@@ -325,7 +312,6 @@ blue rank2 0-2 4
 
 level 20 Studlagil
 idea harvest
-line Learn harvest. Spires pay ore.
 planet 3
 allow unit
 skills drill harvest
@@ -341,7 +327,6 @@ red rank3 9
 
 level 21 Takachiho
 idea deep
-line Learn deep drill. Drills give more.
 planet 2
 allow nothing
 skills drill harvest deep
@@ -359,7 +344,6 @@ red rank1 0
 
 level 22 Alcantara
 idea crossing
-line Learn crossing. Step over water.
 planet 3
 allow unit
 skills rank2 panels crossing
@@ -377,7 +361,6 @@ red rank2 9
 
 level 23 Reynisfjara
 idea again
-line Learn again. Energy buys a move.
 planet 3
 allow unit
 skills rank2 guard rank3 panels crossing again drill harvest deep

@@ -277,11 +277,6 @@ impl Tree {
         self.hand.is_some()
     }
 
-    /// The skill in hand, as long as it answers.
-    pub fn in_hand(&self) -> Option<Skill> {
-        self.hand.filter(|_| !self.goes)
-    }
-
     /// The columns of the match have sunk: the planet is away.
     fn covers(&self) -> bool {
         self.goes || self.ms >= SINKS
@@ -717,7 +712,7 @@ mod tests {
         let before = table.game().state().clone();
         let learn = Command::Learn(40, Skill::Drill);
         table.column("Skills");
-        assert_eq!(table.play.tree.in_hand(), Some(Skill::Rank2));
+        assert_eq!(table.play.tree.hand, Some(Skill::Rank2));
         table.skill("Drill");
         table.skill("Drill");
         assert_eq!(table.game().kept(), []);
@@ -770,7 +765,7 @@ mod tests {
             (Key::Down, Skill::Panels),
         ] {
             table.key(key);
-            assert_eq!(table.play.tree.in_hand(), Some(to), "{key:?}");
+            assert_eq!(table.play.tree.hand, Some(to), "{key:?}");
         }
         table.key(Key::Accept);
         assert_eq!(table.game().kept(), [Command::Learn(40, Skill::Panels)]);
