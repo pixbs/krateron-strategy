@@ -6,8 +6,7 @@ use std::collections::VecDeque;
 use rivals::Mind;
 use rules::{
     Command, Cover, Event, Forecast, Level, Purchase, Rank, Realm, Refusal, Rival, Side, Skill, State,
-    TileId, Useful, apply, forecast, learnable, living, needs, neighbours, planets, price, reach, realms,
-    useful,
+    TileId, Useful, apply, forecast, learnable, living, needs, planets, price, range, reach, realms, useful,
 };
 
 use crate::place::Shared;
@@ -164,7 +163,7 @@ pub struct Ways {
     pub claim: Vec<TileId>,
     /// A unit or something built by another side is gone after that.
     pub fight: Vec<TileId>,
-    /// Tiles beside it that stay closed, and the rank they ask for.
+    /// Tiles it gets to that stay closed, and the rank they ask for.
     pub closed: Vec<(TileId, Rank)>,
 }
 
@@ -432,6 +431,6 @@ fn ways(state: &State, from: TileId) -> Option<Ways> {
         list.push(to);
     }
     let closed = |&to: &TileId| Some((to, needs(state, to, unit.side).filter(|&rank| rank > unit.rank)?));
-    ways.closed = neighbours(state.n, from).iter().filter_map(closed).collect();
+    ways.closed = range(state, from, unit.side).iter().filter_map(closed).collect();
     Some(ways)
 }
