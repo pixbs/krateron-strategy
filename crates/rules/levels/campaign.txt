@@ -314,12 +314,12 @@ goal land 60 turns 2
 stock red 9 5
 stock blue 0 60
 rival blue greedy hostility 100
-land 0-2 4 6-9 29 37 40 42
-red 6-9 40 42
+land 0-2 4-7 9 29 37 40 42-43
+red 5-7 9 40 42-43
 blue 0-2 4
 base 1 42
 drill 9
-panels 8 40
+panels 40 43
 red rank2 6-7
 blue rank2 0-2 4
 

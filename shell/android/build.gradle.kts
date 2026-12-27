@@ -15,8 +15,8 @@ android {
         applicationId = "co.dimm.krateron"
         minSdk = oldest
         targetSdk = 36
-        versionCode = 1
-        versionName = "1.0.0"
+        versionCode = 2
+        versionName = "1.1.0"
     }
     // The same key on every machine, so a new build installs over the old one. Never used for a store.
     signingConfigs.getByName("debug") {

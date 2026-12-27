@@ -36,6 +36,8 @@ pub(crate) enum Missed {
 pub(crate) struct Teach {
     idea: String,
     line: String,
+    /// The way to the skills stands where the line would: there the line comes only as help.
+    skills: bool,
     /// Nothing was done in this level yet.
     fresh: bool,
     /// The line is there, as long as its places are free.
@@ -54,13 +56,13 @@ impl Teach {
             return Self::default();
         };
         let fresh = game.kept().is_empty();
-        let idea = level.idea.clone().unwrap_or_default();
+        let skills = !game.state().skills.is_empty();
         Self {
             line: level.line.as_deref().unwrap_or(HOLD).to_owned(),
             fresh,
-            // The way to the skills stands where the line would: there the line comes only as help.
-            shown: fresh && !PIPES.contains(&idea.as_str()),
-            idea,
+            shown: fresh && !skills,
+            skills,
+            idea: level.idea.clone().unwrap_or_default(),
             ..Self::default()
         }
     }
@@ -68,7 +70,7 @@ impl Teach {
     /// Any tap or key. It puts the line away that covers the way to the skills.
     pub fn touched(&mut self) {
         self.quiet = 0.0;
-        self.shown &= !(self.fresh && PIPES.contains(&self.idea.as_str()));
+        self.shown &= !(self.fresh && self.skills);
     }
 
     /// A command was carried out.
