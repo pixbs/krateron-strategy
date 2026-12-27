@@ -445,7 +445,7 @@ fn sky(picture: &Picture) -> Vec<bool> {
 }
 
 /// Left, top and size of the square a planet lies in: right, left, in hand.
-fn square(zones: &Zones, slot: usize) -> [i32; 3] {
+pub(crate) fn square(zones: &Zones, slot: usize) -> [i32; 3] {
     let Zones { width, height, top, bottom, upright, .. } = *zones;
     let part = |size: i32, percent: i32| (size * percent + 50) / 100;
     let size = if upright { (width - 60).min(height - top - bottom - 250) } else { height - 130 };
@@ -462,7 +462,7 @@ fn square(zones: &Zones, slot: usize) -> [i32; 3] {
 }
 
 /// The picture of a planet that is seen whole, with a third more above it for what stands there.
-fn room(size: i32, zones: &Zones) -> Room {
+pub(crate) fn room(size: i32, zones: &Zones) -> Room {
     let above = size / 3;
     let frame =
         Free { width: size as usize, height: (size + above) as usize, above: above.into(), below: 0. };
