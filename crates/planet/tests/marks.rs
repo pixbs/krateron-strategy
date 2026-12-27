@@ -20,7 +20,7 @@ fn borders_equal_the_original_but_for_the_cuts() {
     for n in [2, 3, 4, 6] {
         let (world, theirs) = open(n);
         let mut maker = Maker::default();
-        marks(&world, &mut maker, &Marks::default(), 2.);
+        marks(&world, &mut maker, &Marks::default(), 2., &[]);
         for side in 1..=4 {
             let of = |lines: &[Line]| -> Vec<Line> {
                 lines.iter().filter(|l| world.sites[usize::from(l.tile)].side == side).copied().collect()

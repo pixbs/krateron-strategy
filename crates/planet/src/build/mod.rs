@@ -6,6 +6,7 @@ pub mod land;
 pub mod marks;
 pub mod materials;
 pub mod mesh;
+pub mod moving;
 pub mod net;
 pub mod panels;
 pub mod sea;
@@ -17,21 +18,28 @@ pub mod world;
 use marks::{Marks, marks};
 use materials::Stuff;
 use mesh::{Maker, Top};
+use moving::{Built, Move};
 use net::Net;
 use sphere::{Point3, SEA, inset, mul};
 use world::{Kind, Stand, World, small};
 
-use crate::{Camera, Control, Detail, Frame, Joints, Only, Painter, Planet, Scene, Vec3, View};
+use crate::{Camera, Control, Detail, Frame, Joints, Mesh, Only, Painter, Planet, Scene, Vec3, View};
 
 /// A planet with all that stands on it and the picture of it. Builds and keeps the three layers.
 pub struct Globe {
     stands: Vec<Stand>,
     marks: Marks,
+    moves: Vec<Move>,
+    /// What is shown is on the way from one state to the next.
+    passing: bool,
     world: World,
     net: Net,
     ice: Vec<bool>,
     planet: Planet,
     ground: Maker,
+    built: Built,
+    /// The ground while something rises or falls on it.
+    moved: Option<Mesh>,
     sea: Maker,
     top: Maker,
     /// Pixels per unit for which the top was built; none if it has to be built anew.
@@ -90,12 +98,16 @@ impl Globe {
         Self {
             stands: Vec::new(),
             marks: Marks::default(),
+            moves: Vec::new(),
+            passing: false,
             planet: world.planet(&ice),
             detail: Detail::new(world.tiles.len()),
             world,
             net: Net::default(),
             ice,
             ground: Maker::default(),
+            built: Built::default(),
+            moved: None,
             sea: Maker::default(),
             top: Maker::default(),
             scale: None,
@@ -107,28 +119,50 @@ impl Globe {
     /// What stands there now and what the game says about it. Units and marks are a layer of their own, so the ground is
     /// built anew only if something else changed.
     pub fn show(&mut self, stands: Vec<Stand>, marks: Marks) {
+        self.set(stands, marks, Vec::new(), false);
+    }
+
+    /// The same on the way from one state to the next, with what moves. It leaves no trace: the net of wires goes on from
+    /// what [`Globe::show`] got last.
+    pub fn play(&mut self, stands: Vec<Stand>, marks: Marks, moves: Vec<Move>) {
+        self.set(stands, marks, moves, true);
+    }
+
+    fn set(&mut self, stands: Vec<Stand>, marks: Marks, moves: Vec<Move>, passing: bool) {
         let below = |s: &Stand| (s.kind, s.side);
-        let same = stands.iter().map(below).eq(self.stands.iter().map(below));
+        let same = stands.iter().map(below).eq(self.stands.iter().map(below)) && (passing || !self.passing);
         for (site, stand) in self.world.sites.iter_mut().zip(&stands) {
             site.unit = stand.unit;
         }
-        (self.stands, self.marks, self.scale) = (stands, marks, None);
+        (self.stands, self.marks, self.moves, self.scale) = (stands, marks, moves, None);
+        self.passing = passing;
         if !same {
             self.world = World::new(self.world.n, &self.stands);
             self.planet = self.world.planet(&self.ice);
             self.lay();
         }
+        self.moved = moving::ground(&self.ground.mesh, self.built, &self.world, &self.moves);
+        let dark = |id: usize| self.moves.contains(&Move::Dark { at: id });
+        for (id, tile) in self.planet.tiles.iter_mut().enumerate() {
+            tile.owner = if dark(id) { 0 } else { self.world.sites[id].side };
+        }
     }
 
     /// The ground and what is built on it, in the order of the original.
     fn lay(&mut self) {
-        self.net.plan(&mut self.world);
+        if self.passing {
+            self.net.clone().plan(&mut self.world);
+        } else {
+            self.net.plan(&mut self.world);
+        }
         let (world, maker) = (&self.world, &mut self.ground);
         maker.clear();
         land::land(world, maker);
+        self.built = Built::begin(&maker.mesh);
         city::build(world, maker);
         panels::panels(world, maker);
         spires::spires(world, maker);
+        self.built.end(&maker.mesh);
         net::build(world, maker);
     }
 
@@ -139,11 +173,14 @@ impl Globe {
         if self.scale != Some(camera.scale) {
             self.scale = Some(camera.scale);
             self.top.clear();
-            marks(&self.world, &mut self.top, &self.marks, camera.scale.into());
+            let claimed = |step: &Move| if let Move::Claim { at, .. } = step { Some(*at) } else { None };
+            let open: Vec<usize> = self.moves.iter().filter_map(claimed).collect();
+            marks(&self.world, &mut self.top, &self.marks, camera.scale.into(), &open);
             units::units(&self.world, &mut self.top);
+            moving::top(&self.world, &mut self.top, &self.moves, camera.right);
         }
         let camera = self.camera.insert(camera);
-        let layers = [&self.ground.mesh, &self.sea.mesh, &self.top.mesh];
+        let layers = [self.moved.as_ref().unwrap_or(&self.ground.mesh), &self.sea.mesh, &self.top.mesh];
         self.painter.draw(&Scene { planet: &self.planet, layers, camera, detail: &self.detail, time, glow })
     }
 

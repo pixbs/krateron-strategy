@@ -34,14 +34,15 @@ const COS_30: f64 = 0.866_025_403_784_438_6;
 const WIDE: i32 = 17;
 const FINE: f64 = 8.;
 
-/// Borders and marks. `scale`: pixels per unit, [`crate::Camera::scale`], for all that is wider than one pixel.
-pub fn marks(world: &World, maker: &mut Maker, marks: &Marks, scale: f64) {
+/// Borders and marks. `scale`: pixels per unit, [`crate::Camera::scale`], for all that is wider than one pixel. `open`:
+/// tiles whose border is still on its way.
+pub fn marks(world: &World, maker: &mut Maker, marks: &Marks, scale: f64, open: &[usize]) {
     for &id in &marks.flash {
         let tile = &world.tiles[id];
         let plate: Vec<_> = tile.outline.iter().map(|[x, y]| [*x, *y, HIGH]).collect();
         maker.on(tile).face(&plate, Stuff::Glow, Top::default());
     }
-    for id in (0..world.tiles.len()).filter(|id| world.sites[*id].side > 0) {
+    for id in (0..world.tiles.len()).filter(|id| world.sites[*id].side > 0 && !open.contains(id)) {
         let wide = if marks.realm.contains(&id) { WIDE } else { 1 };
         for i in 0..wide {
             border(world, maker, id, BORDER + f64::from(i) / FINE / scale);
