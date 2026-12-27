@@ -60,6 +60,8 @@ pub(crate) struct Stage {
     picture: Picture,
     /// Nobody has moved the planet yet.
     untouched: bool,
+    /// Degrees further round than it opens, and the part of the way nearer.
+    aside: (f64, f64),
     /// The unit that was chosen in the last state.
     chosen: Option<TileId>,
     /// Tiles of the planet that have to come into sight.
@@ -101,6 +103,7 @@ impl Stage {
             room: None,
             picture: Picture::new(0, 0, Tone::Glacier),
             untouched: true,
+            aside: (0., 1.),
             chosen: None,
             wanted: Vec::new(),
             stale: true,
@@ -129,6 +132,15 @@ impl Stage {
         self.chosen = chosen;
         self.globe.show(stands, turned);
         self.stale = true;
+    }
+
+    /// As it opens, but so many degrees further round, and only this part of the way nearer: 0 is the whole planet.
+    #[allow(dead_code, reason = "the levels come with #23")]
+    pub fn aside(&mut self, east: f64, near: f64) {
+        if self.aside != (east, near) {
+            self.aside = (east, near);
+            self.room = None;
+        }
     }
 
     /// The planet turns by the least that shows what is wanted.
@@ -186,8 +198,9 @@ impl Stage {
             self.stale = true;
             self.control.fit(room.frame, room.point);
             if self.untouched {
-                let zoom = zoom(self.n, room);
-                self.control.jump(self.control.facing(self.middle, zoom));
+                let (east, near) = self.aside;
+                let view = self.control.facing(self.middle, zoom(self.n, room) * near);
+                self.control.jump(View { lon: view.lon + east, ..view });
             }
         }
         self.reveal(room.frame);
@@ -630,5 +643,21 @@ mod tests {
                 assert!(picture.tones.iter().any(|tone| *tone != Tone::Glacier), "n = {n}: nothing but sky");
             }
         }
+    }
+
+    #[test]
+    fn a_planet_seen_aside_comes_back_to_where_it_opens() {
+        let mut stage = Stage::new(&campaign()[16].first);
+        let room = Room::of(&Zones::new(&Screen::default()));
+        stage.step(0., room, true);
+        let opens = stage.control.view();
+        stage.aside(90., 0.);
+        stage.step(0., room, true);
+        let view = stage.control.view();
+        assert!((view.lon - opens.lon - 90.).abs() < 1. && view.zoom == 0., "{view:?}");
+        stage.aside(0., 1.);
+        stage.step(0., room, true);
+        let back = stage.control.view();
+        assert!((back.lon - opens.lon).abs() < 0.1 && (back.lat - opens.lat).abs() < 0.1, "{back:?}");
     }
 }
