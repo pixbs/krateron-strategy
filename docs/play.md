@@ -129,8 +129,8 @@ Eight systems, 16 planets. Picture: [phone](interface/map-phone.png), [desktop](
 | Tuff | Fingal | Ranks, taking a base, a cut | Drill | 3, 26 | blue short 40, Rank 2 | 60 % for 3 turns, or no other base left | Rank 2 takes the base | 12 |
 | Flint | Hirtstein | Land beside a unit is closed | Guard | 4, 31 | blue short 40, Rank 2, Guard | 60 % for 3 turns | Blue closes the middle first | 9 |
 | Flint | Causeway | What cannot be beaten can be starved | Rank 3 | 4, 35 | blue short 60, Rank 2, Guard, Rank 3 | the same | One unit of rank 3 walks through | 7 |
-| Amber | Alcantara | Water is no wall for him | Crossing | 4, 34 | blue short 40, Panels, Crossing | the same | He lands behind the front | 13 |
-| Amber | Reynisfjara | Energy buys speed | Again | 4, 36 | blue greedy 40, Panels, Crossing, Again | the same | He takes two tiles for one | 14 |
+| Amber | Alcantara | Water is no wall for him | Crossing | 4, 33 | blue greedy 40, Panels, Crossing; he can learn Rank 2 | the same | He lands behind the front | 9 |
+| Amber | Reynisfjara | Energy buys speed | Again | 4, 35 | blue greedy 40, Panels, Crossing, Again; he can learn Rank 2 | the same | He takes two tiles for one | 12 |
 | Galena | Studlagil | Spires are ore | Harvest | 4, 41, a third spires | blue greedy 30, Drill, Harvest | the same | He clears the wood and buys the rest | 13 |
 | Galena | Takachiho | Ore wins, not land | Deep drill | 4, 31 | blue greedy 30, Drill, Harvest, Deep drill; he can learn Rank 2 | 12 ore a turn | Blue has 60 % for 3 turns | 15 |
 | Granite | Detunata | A tower guards | Tower | 4, 32 | blue short 40, Tower | 60 % for 3 turns | Rank 1 stands before the tower while Blue grows | 14 |
@@ -273,14 +273,14 @@ In the pause, and from the map. One page for each thing: a small real scene that
 
 | Page | Text | From |
 |---|---|---|
-| Land | A unit takes one tile a turn, beside your land. Walking through your own land is free. | Stolpen |
+| Land | A unit takes one tile a turn, beside your land. On the way it walks up to 4 tiles through your own. | Stolpen |
 | Ore | Your base gives 1 ore a turn, a drill 2. Everything costs more, the more of it you have. | Stolpen |
-| Units | Rank 1 takes free land. Rank 2 takes rank 1, drills, towers and bases. Rank 3 takes all. | Stolpen |
+| Units | Rank 1, one pipe, takes empty land, a rival's too. Rank 2, two pipes, takes rank 1, drills, towers and bases. Rank 3 takes all. | Stolpen |
 | Energy | A free tile gives 1, panels give 2. Units eat 1 or 2, a drill 3. Too little, and units go dark. | Garni |
-| Skills | A planet gives a skill for good. In a match you pay ore to learn it. Each one costs more. | Garni |
+| Skills | A planet you win gives a skill for good. In a match you pay ore to learn it. Each one makes the next dearer. | Garni |
 | Bases | Rank 2 can take a base. A new one is founded where a tile is free. Land that is cut off founds its own. | Fingal |
-| Towers | A tower guards its tile and your tiles beside it, like a unit of rank 1. Rank 2 walks past it. A high tower stops rank 2 as well. | Detunata |
-| Win and lose | Hold 60 of 100 tiles for 3 turns. You lose when a rival does it, or when your last base falls and no tile is free. | Stolpen |
+| Towers | A tower guards its tile and your tiles beside it, like a unit of rank 1. Rank 2 walks past it. A high tower stops rank 2 as well. | Detunata, or Svartifoss or Aldeyjar if that comes first |
+| Win and lose | Hold 60 of 100 tiles, on most planets for 3 turns. Or leave no rival a base. You lose when a rival does it, or when no land is left for your base. | Stolpen |
 
 ## Free play
 

@@ -40,11 +40,6 @@ pub(crate) struct Sign {
 }
 
 impl Sign {
-    /// What a skill would do here, if it were learnt.
-    pub fn out(at: TileId, name: &'static str) -> Self {
-        Self { at, name, side: PLAYER as u8, moves: Moves::Not, look: Look::Out }
-    }
-
     /// The ore of a harvest, so many pixels high in its hop.
     pub fn ore(at: TileId, up: i32) -> Self {
         Self { at, name: "ore", side: PLAYER as u8, moves: Moves::Up(up), look: Look::Plain }

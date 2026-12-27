@@ -1,84 +1,25 @@
-//! Where a skill counts: what the planet shows while its pipe is in hand. And the scenes of the five new things.
+//! What the planet shows while a skill is in hand, and the scenes of the five new things.
 
 use kit::Picture;
-use rules::{Command, Cover, Level, Skill, State, TileId, campaign, needs, reach, realm};
+use rules::{Command, Level, Skill, State, TileId, campaign};
 
 use super::Play;
 use super::hand::{self, RED};
 use super::hud::Chosen;
-use super::signs::{Sign, rank};
-use crate::match_::{Match, PLAYER};
+use super::signs::Sign;
+use crate::match_::Match;
 use crate::place::{Frame, Place, Shared};
 use crate::scenes::Scene;
 use crate::{Control, Input};
 
-/// The same match, with this skill or without it.
-fn with(state: &State, skill: Skill, has: bool) -> State {
-    let mut state = state.clone();
-    let learnt = &mut state.learnt[PLAYER as usize];
-    learnt.retain(|known| *known != skill);
-    learnt.extend(has.then_some(skill));
-    state
+/// The planet is away while a skill is in hand: it has nothing to show.
+pub(crate) fn signs(_: &State, _: Skill) -> Vec<Sign> {
+    Vec::new()
 }
 
-fn units(state: &State) -> impl Iterator<Item = TileId> {
-    let own = |at: &TileId| state.tiles[*at].unit.is_some_and(|unit| unit.side == PLAYER);
-    (0..state.tiles.len()).filter(own)
-}
-
-/// Signs, none that calls: they are out.
-pub(crate) fn signs(state: &State, skill: Skill) -> Vec<Sign> {
-    let own = |at: &TileId| state.tiles[*at].side == Some(PLAYER);
-    match skill {
-        Skill::Guard => {
-            let Some(&rival) = state.sides.iter().find(|side| **side != PLAYER) else { return Vec::new() };
-            let (guarded, open) = (with(state, skill, true), with(state, skill, false));
-            let closed = |at: TileId| {
-                let needed = needs(&guarded, at, rival)?;
-                (Some(needed) > needs(&open, at, rival)).then(|| Sign::out(at, rank(needed)))
-            };
-            (0..state.tiles.len()).filter(own).filter_map(closed).collect()
-        }
-        Skill::Again => {
-            let done = |at: &TileId| {
-                let acted = state.tiles[*at].unit.is_some_and(|unit| unit.acted);
-                acted && realm(state, *at).is_some_and(|realm| realm.base.is_some())
-            };
-            units(state).filter(done).map(|at| Sign::out(at, "lamp")).collect()
-        }
-        Skill::Harvest => {
-            let spires = |at: &TileId| state.tiles[*at].cover == Cover::Spires;
-            all(units(state).flat_map(|unit| reach(state, unit)).filter(spires))
-                .into_iter()
-                .map(|at| Sign::out(at, "ore"))
-                .collect()
-        }
-        Skill::Deep => {
-            let drill = |at: &TileId| own(at) && state.tiles[*at].cover == Cover::Drill;
-            (0..state.tiles.len()).filter(drill).map(|at| Sign::out(at, "ore")).collect()
-        }
-        _ => Vec::new(),
-    }
-}
-
-/// Stones on the shores that only Crossing reaches.
-pub(crate) fn stones(state: &State, skill: Skill) -> Vec<TileId> {
-    if skill != Skill::Crossing {
-        return Vec::new();
-    }
-    let (over, on_foot) = (with(state, skill, true), with(state, skill, false));
-    all(units(state).flat_map(|unit| {
-        let near = reach(&on_foot, unit);
-        reach(&over, unit).into_iter().filter(move |at| !near.contains(at))
-    }))
-}
-
-/// Each tile once.
-fn all(tiles: impl Iterator<Item = TileId>) -> Vec<TileId> {
-    let mut tiles: Vec<TileId> = tiles.collect();
-    tiles.sort_unstable();
-    tiles.dedup();
-    tiles
+/// As [`signs`].
+pub(crate) fn stones(_: &State, _: Skill) -> Vec<TileId> {
+    Vec::new()
 }
 
 const SKILLS: &str = "skills rank2 guard rank3 panels crossing again drill harvest deep";
@@ -145,12 +86,11 @@ pub(crate) const SCENES: &[Scene] = &[
 ];
 #[cfg(test)]
 mod tests {
-    use std::collections::BTreeSet;
-
     use planet::build::moving::Move;
     use rules::{Store, apply};
 
     use super::*;
+    use crate::match_::PLAYER;
     use crate::play::hud::{Press, Zones};
     use crate::play::motion::Motion;
     use crate::play::signs;
@@ -271,25 +211,5 @@ mod tests {
                 format!("{:?}", table.play.hand.view(table.game()).tags(&Zones::new(&table.shared.screen)));
             assert!(tags.contains(&format!("{ore:?}")), "{tags}");
         }
-    }
-
-    #[test]
-    fn a_pipe_in_hand_hints_at_no_more_than_one_thing_more() {
-        let state = |more: &str| game(&format!("{RED}\nland 69 70\n{more}\nstore 40 9 0")).state().clone();
-        for skill in Skill::ALL {
-            let state = state("learnt red drill");
-            let (signs, stones) = (signs(&state, skill), stones(&state, skill));
-            let kinds: BTreeSet<&str> = signs.iter().map(|sign| &sign.name[..3]).collect();
-            // Over units there may be a lamp or the broken one, and no other sign stays.
-            assert!(kinds.len() + usize::from(!stones.is_empty()) <= 1, "{skill:?}");
-            let counts =
-                matches!(skill, Skill::Guard | Skill::Crossing | Skill::Again | Skill::Harvest | Skill::Deep);
-            assert_eq!(!signs.is_empty() || !stones.is_empty(), counts, "{skill:?}");
-        }
-        let state = state("");
-        assert_eq!(at(&signs(&state, Skill::Again), "lamp"), [39]);
-        assert_eq!(at(&signs(&state, Skill::Harvest), "ore"), [66]);
-        assert_eq!(at(&signs(&state, Skill::Deep), "ore"), [6]);
-        assert_eq!(stones(&state, Skill::Crossing), [69, 70]);
     }
 }

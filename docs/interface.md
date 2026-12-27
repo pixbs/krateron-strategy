@@ -91,7 +91,7 @@ The smallest column of the 15 screens that were tried is 52 CSS pixels wide.
 | Not now: too dear, or the one before is missing | tones "dark" | shade on glacier, a line of shade | dark |
 | Not found | a bare dark tile with `guide`, the question mark | the same | dark |
 
-- The one in hand has the ring. A plate shows it: at the left a small real scene, 112 wide, that plays what the skill does in three steps and begins again; at the right its name in big letters and one line. Not found: `Found on {planet}.`
+- The one in hand has the ring. A plate shows it: at the left a small real scene, 112 wide, that plays what the skill does in three steps and begins again; at the right its name in big letters, one line, and in shade why it cannot be learnt now: `Costs 9 ore, you have 7.` `Learn Harvest first.` `Found on planet {name}.` Or `Learnt.`
 - **A rival's stone**, `stones`: 7 × 9, a line of night around his colour, his cuts across, as in the bar of land. One for each rival that has the skill, 1 apart, on the upper edge of its name.
 - Columns: `back`, and at the right the skill itself with the price and the word Learn.
 - **Signs of the skills**, small and big: `skills`, `guard`, `crossing`, `twice`, `harvest`, `deep`, `tower`, `high-tower`, ink; `rank-2`, `rank-3`, `energy`, `ore` for the four things of 1.0. The skill Again has the sign `twice`: `again` is the sign for playing a level again.
