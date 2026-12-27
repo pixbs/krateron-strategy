@@ -127,10 +127,9 @@ extern "system" fn Java_co_dimm_krateron_Game_sounds(env: Env, _: Object) -> Obj
     lend_text(env, with(|shell| shell.output.sound_text()).into_bytes())
 }
 
-/// The text to store. Length 0: nothing new.
 #[unsafe(no_mangle)]
 extern "system" fn Java_co_dimm_krateron_Game_save(env: Env, _: Object) -> Object {
-    lend_text(env, with(|shell| shell.output.save.take().unwrap_or_default()).into_bytes())
+    lend_text(env, crate::save().into_bytes())
 }
 
 #[unsafe(no_mangle)]

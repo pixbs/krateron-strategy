@@ -1,0 +1,45 @@
+// The game in Rust, for shell/ios. Written by hand; the other side is src/ios.rs.
+// All calls come from the main thread. A pointer is valid until the next call.
+
+#include <stdbool.h>
+#include <stddef.h>
+#include <stdint.h>
+
+#pragma clang assume_nonnull begin
+
+/// Makes room for `length` bytes of text, for `game_start` and `game_start_scene`.
+uint8_t *game_text(size_t length);
+/// Bytes of the text that waits, after `game_sounds` and `game_save`.
+size_t game_text_length(void);
+
+/// Starts the game with the saved text.
+void game_start(void);
+/// Starts with the scene of this name. False if there is none.
+bool game_start_scene(void);
+
+/// Pixels, and what the device covers in points.
+void game_screen(uint32_t width, uint32_t height, float density, float top, float right, float bottom, float left);
+/// Kind: 0 press, 1 move, 2 release, 3 cancel. Places in pixels.
+void game_pointer(int32_t kind, uint32_t id, float x, float y);
+void game_still(bool on);
+void game_away(bool on);
+
+/// Goes on by some seconds. True if there is a new picture.
+bool game_frame(double seconds);
+/// Four bytes for each pixel: red, green, blue, 255.
+const uint8_t *game_picture(void);
+size_t game_picture_width(void);
+size_t game_picture_height(void);
+/// Screen pixels for each pixel of the picture.
+uint32_t game_scale(void);
+
+/// Seconds until the next frame, below 0 if only an input wakes the game.
+double game_next(void);
+/// Strength of a tap of the motor, 1 to 3. 0: none.
+uint32_t game_tap(void);
+/// The sounds to start, one a line: a name, and "half" behind it if it is half as loud.
+const uint8_t *game_sounds(void);
+/// The text to store. Length 0: nothing new.
+const uint8_t *game_save(void);
+
+#pragma clang assume_nonnull end

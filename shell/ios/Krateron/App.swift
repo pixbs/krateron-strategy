@@ -1,0 +1,60 @@
+import UIKit
+
+@main
+final class AppDelegate: UIResponder, UIApplicationDelegate {}
+
+/// Starts the game and keeps its text. `-scene <name>` behind the launch command shows one scene.
+final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
+    var window: UIWindow?
+    private var picture: PictureView?
+
+    func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options: UIScene.ConnectionOptions) {
+        guard let scene = scene as? UIWindowScene else { return }
+        let kept = UserDefaults.standard
+        write(kept.string(forKey: "scene") ?? "")
+        let single = kept.string(forKey: "scene") != nil && game_start_scene()
+        if !single {
+            write(kept.string(forKey: "game") ?? "")
+            game_start()
+        }
+        let picture = PictureView { if !single { kept.set($0, forKey: "game") } }
+        self.picture = picture
+        let window = UIWindow(windowScene: scene)
+        window.rootViewController = Controller(picture)
+        window.makeKeyAndVisible()
+        self.window = window
+    }
+
+    func sceneWillEnterForeground(_ scene: UIScene) {
+        game_away(false)
+        picture?.wake()
+    }
+
+    func sceneDidEnterBackground(_ scene: UIScene) {
+        game_away(true)
+    }
+
+    func sceneDidDisconnect(_ scene: UIScene) {
+        picture?.end()
+    }
+}
+
+private final class Controller: UIViewController {
+    private let picture: PictureView
+
+    init(_ picture: PictureView) {
+        self.picture = picture
+        super.init(nibName: nil, bundle: nil)
+    }
+
+    required init?(coder: NSCoder) { nil }
+
+    override func loadView() { view = picture }
+    override var prefersStatusBarHidden: Bool { true }
+}
+
+/// Hands a text to the game.
+private func write(_ text: String) {
+    let bytes = Array(text.utf8)
+    game_text(bytes.count).update(from: bytes, count: bytes.count)
+}
