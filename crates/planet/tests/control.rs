@@ -4,7 +4,7 @@
 mod load;
 
 use planet::build::sphere::{radius, sphere};
-use planet::{Camera, Control, Frame, Painter, Scene, Vec3, View};
+use planet::{Camera, Control, Detail, Frame, Painter, Scene, Vec3, View};
 
 const PHONE: Frame = Frame { width: 390, height: 844, above: 80., below: 180. };
 
@@ -22,11 +22,17 @@ fn under(n: usize, control: &Control, [x, y]: [f32; 2]) -> Option<Vec3> {
     camera(n, control).under(x, y, radius).map(|up| up * radius)
 }
 
-/// The middle of what the interface leaves free, and tiles around it: a tile is 11 units from its middle to a corner.
+/// Where the camera has its middle.
+fn middle(n: usize, control: &Control) -> [f32; 2] {
+    [195., 422. - camera(n, control).shift]
+}
+
+/// The middle, and tiles around it: a tile is 11 units from its middle to a corner.
 fn spots(n: usize, control: &Control) -> [[f32; 2]; 5] {
     let unit = camera(n, control).scale * if n == 2 { 0.6 } else { 1. };
+    let [left, top] = middle(n, control);
     [[0., 5.], [-18., -5.], [4., -10.], [-12., 19.], [16., 17.]]
-        .map(|[x, y]| [195. + x * unit, 372. + y * unit])
+        .map(|[x, y]| [left + x * unit, top + y * unit])
 }
 
 /// Gives the highest latitude of the view on the way.
@@ -66,9 +72,10 @@ fn the_ground_stays_under_the_finger() {
                     let held = under(n, &control, a).unwrap();
                     let highest = drag(&mut control, a, b, 30, 0.5);
                     let there = under(n, &control, b).unwrap();
-                    // the view stops before the poles and never rolls, so no view has the ground around a pole far aside
-                    let aside = there.dot(camera(n, &control).right).abs();
-                    if highest > 83.9 || aside > held.x.hypot(held.z) {
+                    // the view stops before the poles and never rolls, so no view has the ground around a pole far aside,
+                    // and the tiles beside it would whirl
+                    let (aside, ring) = (there.dot(camera(n, &control).right).abs(), held.x.hypot(held.z));
+                    if highest > 83.9 || aside > ring || ring < 17. {
                         continue;
                     }
                     near_poles += usize::from(lat.abs() == 75.);
@@ -104,6 +111,26 @@ fn the_ground_between_two_fingers_and_under_the_wheel_stays() {
             assert!(control.view().zoom > 0.5, "size {n}, {what}: {:?}", control.view());
             let off = (under(n, &control, at).unwrap() - held).length();
             assert!(off < 2., "size {n}, {what}: {off} units off");
+        }
+    }
+}
+
+#[test]
+fn the_way_in_is_smooth() {
+    for n in 2..=6 {
+        let see = |step: i32| {
+            let camera = camera(n, &open(n, View { zoom: f64::from(step) / 200., ..View::default() }));
+            (camera.scale, camera.toward.z.asin().to_degrees(), camera.shift)
+        };
+        let (_, tilt, _) = see(0);
+        assert!(n < 6 || tilt > 89., "the whole planet is seen from {tilt} degrees");
+        let (scale, tilt, _) = see(200);
+        assert!((scale - 3.).abs() < 0.01 && (tilt - 62.).abs() < 0.01, "{scale} pixels from {tilt} degrees");
+        for step in 0..200 {
+            let ((scale, tilt, shift), (nearer, lower, moved)) = (see(step), see(step + 1));
+            assert!(nearer >= scale && nearer < scale * 1.02, "size {n}, step {step}: {scale} to {nearer}");
+            assert!(lower < tilt + 0.05 && lower > tilt - 0.4, "size {n}, step {step}: {tilt} to {lower}");
+            assert!((moved - shift).abs() <= 2., "size {n}, step {step}: {shift} to {moved}");
         }
     }
 }
@@ -162,7 +189,7 @@ fn a_flight_to_a_place_brings_it_to_the_middle() {
             let mut control = open(n, View { lon: 20., lat: 10., zoom: 0. });
             control.fly(control.facing(up, zoom));
             settle(&mut control, 60.);
-            let middle = under(n, &control, [195., 372.]).expect("the planet lies in the middle");
+            let middle = under(n, &control, middle(n, &control)).expect("the planet lies in the middle");
             let apart = (middle - up * radius(n) as f32).length();
             assert!(apart < 1. && control.view().zoom == zoom, "n = {n}, tile {}: {apart}", tile.id);
         }
@@ -173,10 +200,12 @@ fn a_flight_to_a_place_brings_it_to_the_middle() {
 fn a_tap_on_a_tower_gives_the_tile_it_stands_on() {
     let world = load::world(include_bytes!("scenes/2.mesh"));
     let shot = load::shot(include_bytes!("scenes/2-close.view"));
-    let (camera, detail) = load::stand(&shot, &world.planet);
     let [ground, sea, top] = &world.layers;
     let layers = [ground, sea, top];
     let (planet, frame) = (&world.planet, shot.frame);
+    let camera = Camera::new(shot.view, planet.radius, frame, None);
+    let mut detail = Detail::new(planet.tiles.len());
+    detail.follow(&camera, planet, false);
     let mut painter = Painter::default();
     painter.draw(&Scene { planet, layers, camera: &camera, detail: &detail, time: 0., glow: false });
 
@@ -199,7 +228,9 @@ fn a_tap_on_a_tower_gives_the_tile_it_stands_on() {
             // the ground behind the tower is that of the tile it hides
             let nearest = nearest.unwrap();
             if nearest.id != usize::from(tile) {
-                assert!(nearest.beside.contains(&tile.into()), "{tile} hides {}", nearest.id);
+                // at the rim it is as high as two tiles
+                let close = |id: &usize| *id == usize::from(tile) || tiles[*id].beside.contains(&tile.into());
+                assert!(nearest.beside.iter().any(close), "{tile} hides {}", nearest.id);
                 towers += 1;
             }
         }

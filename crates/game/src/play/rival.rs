@@ -519,7 +519,8 @@ mod tests {
         dragged.frame();
         dragged.shared.still = true;
         dragged.finger(120.0);
-        dragged.frame();
+        // the first picture after a turn may be left out
+        (0..2).for_each(|_| dragged.frame());
         let place = |table: &Table| table.play.stage.as_ref().unwrap().at(40, 0.0);
         let before = place(&dragged);
         while dragged.runs() {

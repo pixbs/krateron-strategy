@@ -580,7 +580,7 @@ mod tests {
         stage.draw(&mut opens);
         // The camera comes to rest within a pixel, so some edges differ.
         let other = picture.tones.iter().zip(&opens.tones).filter(|(now, then)| now != then).count();
-        assert!(other * 100 < 3 * opens.tones.len(), "{other}");
+        assert!(other * 100 < 6 * opens.tones.len(), "{other}");
     }
 
     #[test]

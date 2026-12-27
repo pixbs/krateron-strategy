@@ -3,10 +3,6 @@
 use crate::maths::{cos, hash, power, sin};
 use crate::{Planet, Vec3};
 
-/// Pixels per unit in the close view.
-const NEAR: f64 = 16. / 6.;
-/// Height of the camera above the ground in the close view, degrees.
-const PITCH: f64 = 35.264;
 /// Tangent of half the angle of the lens, which is 25 degrees.
 const HALF_LENS: f64 = 0.221_694_662_642_939_88;
 /// What has to fit around the planet.
@@ -24,6 +20,24 @@ const WAVE: f32 = 0.55;
 const SUN: Vec3 = Vec3::new(0.430_108_86, 0.349_681_16, 0.832_305);
 /// For the whole planet it stands 18 degrees beside the viewer, so that the night side is a slim crescent.
 const HIGH: Vec3 = Vec3::new(0.239_773, 0.194_936_93, 0.951_056_5);
+
+/// How the ground is seen from near: the numbers of `docs/play.md`, "View".
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct Near {
+    /// Pixels per unit.
+    pub scale: f64,
+    /// Height of the camera above the ground, degrees.
+    pub pitch: f64,
+    /// So far above the middle of the picture the tile in the middle lies, in heights of the picture.
+    pub rise: f64,
+}
+
+impl Near {
+    pub fn of(radius: f32) -> Self {
+        let whole = radius < 50.; // sizes 2 and 3
+        Self { scale: 3., pitch: 62., rise: if whole { 0. } else { 0.04 } }
+    }
+}
 
 /// Longitude and latitude in the middle of the picture in degrees; zoom from 0, the whole planet, to 1.
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
@@ -68,19 +82,23 @@ pub struct Camera {
 impl Camera {
     /// `last`: the camera of the last picture, from which this one moves in whole pixels.
     pub fn new(view: View, radius: f32, frame: Frame, last: Option<&Camera>) -> Self {
+        Self::with(Near::of(radius), view, radius, frame, last)
+    }
+
+    /// The same with another near view, for the pictures of the first planet.
+    pub fn with(near: Near, view: View, radius: f32, frame: Frame, last: Option<&Camera>) -> Self {
         let (w, h, r) = (frame.width as f64, frame.height as f64, f64::from(radius));
         let side = w.min(h - frame.above - frame.below);
         let focal = h.min(w * 1.25) / 2. / HALF_LENS;
         let fit = side * 0.46 / focal;
         let away = (r + AIR) * (1. + fit * fit).sqrt() / fit - r;
-        let far = NEAR.min(focal / away);
-        let near = NEAR.max((far * 1.6).min(NEAR * 1.34));
-        let scale = far * power(near / far, view.zoom);
+        let far = near.scale.min(focal / away);
+        let scale = far * power(near.scale / far, view.zoom);
         let t = ((view.zoom - 0.05) / 0.75).clamp(0., 1.);
         let down = t * t * (3. - 2. * t);
         let turned = SIDE * ((98. - r) / 50.).clamp(0., 1.);
         let k = turned + (1. - turned) * down;
-        let tilt = (90. - (90. - PITCH) * k).to_radians();
+        let tilt = (90. - (90. - near.pitch) * k).to_radians();
         let (s, q) = (sin(tilt), cos(tilt));
 
         // it moves only when it is well past half a pixel, so nothing trembles
@@ -99,7 +117,7 @@ impl Camera {
         let toward = c * s as f32 - north * q as f32;
         let up = north * s as f32 + c * q as f32;
         let eye = c * (r * down) as f32 + toward * (r * (1. - down)) as f32 + toward * (focal / scale) as f32;
-        let shift = (frame.below - frame.above) / 2. * (1. - down) + (0.2 * h - 24. * near).max(0.) * down
+        let shift = (frame.below - frame.above) / 2. * (1. - down) + near.rise * h * down
             - (1. - down) * turned * TALL * far;
         let from = (far * 1.06).max(1.3);
         let light = HIGH + (SUN - HIGH) * k as f32;
