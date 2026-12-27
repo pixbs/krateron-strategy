@@ -104,8 +104,11 @@ impl Table {
             }
             Command::Unit(at) => {
                 let base = self.game().answers().holding(at).and_then(|holding| holding.realm.base);
-                self.choose(Chosen::Tile(base.expect("only a realm with a base buys")));
-                self.column("Unit");
+                let base = base.expect("only a realm with a base buys");
+                self.choose(Chosen::Tile(base));
+                if at == base {
+                    self.column("Unit");
+                }
                 self.send(at);
             }
             Command::Panels(at) => self.build("Panels", at),

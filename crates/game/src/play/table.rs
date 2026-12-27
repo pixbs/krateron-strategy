@@ -285,7 +285,7 @@ fn win(table: &mut Table, level: usize) -> (u32, u32) {
 }
 
 impl Table {
-    /// First the base, then the column, then a tile with a ring. The first time it is undone and done again.
+    /// First the base, then a tile with a ring, with the column between if only the base is free. The first time it is undone and done again.
     fn column_for(&mut self, base: TileId, name: &str, bought: &mut u32) {
         self.tile(base);
         if self.game().state().tiles[base].unit.is_some() {
@@ -294,7 +294,10 @@ impl Table {
         if self.control(name).is_none() {
             return self.tap(130, 100);
         }
-        self.column(name);
+        let alone = self.play.hand.marks(self.game()).rings.is_empty();
+        if alone {
+            self.column(name);
+        }
         let ring = self.play.hand.marks(self.game()).rings[0];
         let before = self.game().state().clone();
         self.tile(ring);
@@ -309,7 +312,9 @@ impl Table {
             self.column("Undo");
             assert_eq!(*self.game().state(), before);
             self.tile(base);
-            self.column(name);
+            if alone {
+                self.column(name);
+            }
             self.tile(ring);
             assert_eq!(*self.game().state(), after);
             self.tap(130, 100);

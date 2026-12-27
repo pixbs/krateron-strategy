@@ -172,6 +172,9 @@ fn chosen(game: &Match, hand: &Hand) -> String {
     let prices: Vec<String> = prices.map(|(what, ore)| format!("{} {ore} ore", thing(*what))).collect();
     let mut words = vec![tile(state, at), "chosen".into()];
     words.extend(prices);
+    if matches!(hand.chosen, Some(Chosen::Tile(_))) && !hand.stops(game).is_empty() {
+        words.push("choose a tile".into());
+    }
     words.join(", ")
 }
 
@@ -362,7 +365,6 @@ pub(crate) mod tests {
                 }
                 if let Some(base) = self.find("can build") {
                     self.press(&base);
-                    self.press("Unit");
                     if let Some(to) = self.find("land, ") {
                         self.press(&to);
                     }
