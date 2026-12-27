@@ -635,7 +635,8 @@ impl Place for Levels {
         let mut fresh = shared.stale || moved || painted;
         let mut next = (fresh || busy).then_some(0.);
         if !moved && !painted && self.finger.is_none() {
-            if self.ahead(&zones) {
+            // The setup of free play shows no other planet.
+            if self.setup.is_none() && self.ahead(&zones) {
                 next = Some(0.);
             } else if !still {
                 self.time += seconds;
@@ -720,7 +721,6 @@ pub(crate) const SCENES: &[Scene] = &[
     ("levels-won", || scene(13, 10)),
     ("levels-closed", || scene(3, 12)),
     ("levels-last", || scene(22, 22)),
-    ("levels-free", || scene(23, 23)),
     ("free", || free(None)),
     ("free-number", || free(Some(&[5, 2]))),
 ];
