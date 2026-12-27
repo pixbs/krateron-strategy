@@ -3,11 +3,11 @@
 use std::collections::VecDeque;
 
 use rules::{
-    Cover, DRILL_EATS, DRILL_GIVES, Rank, Realm, STEPS, Side, State, Store, TileId, income, neighbours,
-    realms,
+    Cover, DRILL_EATS, Rank, Realm, STEPS, Side, State, Store, TileId, drill_gives, income, needs,
+    neighbours, realm,
 };
 
-const ORE: i64 = 10;
+pub(crate) const ORE: i64 = 10;
 /// Ore up to here is worth its full points, more only a fifth: a rich realm spends.
 const RESERVE: i64 = 10;
 /// One ore more a turn: a purchase may take eight turns to pay back.
@@ -16,7 +16,7 @@ const ENERGY: i64 = 1;
 const ENERGY_A_TURN: i64 = ORE_A_TURN / 4;
 /// One energy less a turn: the store runs dry later.
 const DRAIN: i64 = ORE_A_TURN;
-const TILE: i64 = ENERGY_A_TURN;
+pub(crate) const TILE: i64 = ENERGY_A_TURN;
 /// What the next upkeep would lack: more than any unit is worth in a turn.
 const LACK: i64 = 10 * ORE;
 /// An own base that a rival can enter.
@@ -25,7 +25,7 @@ const RIVAL_BASE: i64 = 30 * ORE;
 /// Each step too far from any land to claim.
 const IDLE_STEP: i64 = ORE;
 /// At this hostility a rival's loss weighs as much as an own gain.
-const EVEN: i64 = 50;
+pub(crate) const EVEN: i64 = 50;
 
 fn unit(rank: Rank) -> i64 {
     match rank {
@@ -47,12 +47,11 @@ pub(crate) fn value(state: &State, side: Side, hostility: u32) -> i64 {
 fn own(state: &State, side: Side) -> i64 {
     let threats = threats(state, side);
     let border = border(state, side);
-    let mut points = 0;
-    for realm in realms(state).iter().filter(|realm| realm.side == side) {
-        points += TILE * realm.tiles.len() as i64;
-        let Some(base) = realm.base else { continue };
-        let store = state.stores.get(&base).copied().unwrap_or_default();
-        points += next_turn(state, realm, store);
+    let tiles = state.tiles.iter().filter(|tile| tile.side == Some(side));
+    let mut points = TILE * tiles.count() as i64;
+    for (&base, &store) in state.stores.iter().filter(|(at, _)| state.tiles[**at].side == Some(side)) {
+        let realm = realm(state, base).expect("a base has a realm");
+        points += next_turn(state, &realm, store);
         let guard = state.tiles[base].unit;
         if threats[base].is_some_and(|rank| guard.is_none_or(|u| rank.takes(u.rank))) {
             points -= OPEN_BASE + ORE * i64::from(store.ore.max(0) / 4);
@@ -83,7 +82,7 @@ fn next_turn(state: &State, realm: &Realm, store: Store) -> i64 {
     let (ore_left, energy_left) = (store.ore + change.ore, store.energy + change.energy);
     let lack = (-ore_left).max(0) + (-energy_left).max(0);
     let running = (energy_left.max(0) / DRILL_EATS).min(drills);
-    change += Store { ore: DRILL_GIVES * running, energy: -DRILL_EATS * running };
+    change += Store { ore: drill_gives(state, realm.side) * running, energy: -DRILL_EATS * running };
     let energy = i64::from(change.energy);
     ore(store.ore)
         + ENERGY * i64::from(store.energy)
@@ -144,7 +143,9 @@ fn threats(state: &State, side: Side) -> Vec<Option<Rank>> {
                         seen[near] = true;
                         queue.push_back((near, walked + 1));
                     }
-                } else if near != start {
+                } else if near != start
+                    && needs(state, near, rival.side).is_none_or(|rank| rank <= rival.rank)
+                {
                     strongest[near] = strongest[near].max(Some(rival.rank));
                 }
             }

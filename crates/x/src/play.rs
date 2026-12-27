@@ -1,13 +1,14 @@
 //! Bots play the levels: check A in `docs/play.md`.
 
-use std::ops::Range;
+use std::collections::VecDeque;
 use std::thread;
+use std::time::{Duration, Instant};
 
 use game::first_view;
 use rivals::Mind;
 use rules::{
-    Command, Cover, Event, Level, Logic, Purchase, Random, Rival, Side, State, TileId, apply, campaign,
-    forecast, legal, neighbours, realm, start, useful,
+    Command, Cover, Event, Level, Logic, Purchase, Random, Rival, Side, Skill, State, TileId, apply,
+    campaign, forecast, legal, neighbours, read_levels, realm, start, useful,
 };
 
 use crate::{Outcome, screen};
@@ -75,11 +76,20 @@ impl Played {
     }
 }
 
+/// `skills` in place of a level: all nine, on a planet of its own for each match.
 pub fn run(words: &[&str]) -> Outcome {
     let number = |word: Option<&&str>| {
         word.map(|word| word.parse::<u32>().ok().filter(|&n| n > 0).ok_or(format!("`{word}` is no number")))
             .transpose()
     };
+    if let ["skills", rest @ ..] = words {
+        let games = number(rest.first())?.unwrap_or(GAMES[1] / 2);
+        for n in [4, 5] {
+            println!("size {n}, all nine skills");
+            print_skills(&Skill::ALL, &[Side::Red, Side::Blue], games, |game| arena(n, game));
+        }
+        return Ok(());
+    }
     let (only, games) = (number(words.first())?, number(words.get(1))?);
     let levels: Vec<Level> =
         campaign().into_iter().filter(|level| only.is_none_or(|id| id == level.id)).collect();
@@ -109,8 +119,143 @@ pub fn run(words: &[&str]) -> Outcome {
                 if faults.is_empty() { "pass".into() } else { format!("fail: {}", faults.join(", ")) },
             );
         }
+        if !level.first.skills.is_empty() {
+            print_skills(&level.first.skills, &level.first.sides, games, |_| level.clone());
+        }
     }
     Ok(())
+}
+
+/// Two sides with the same start, as far apart as the levels have them, 100°. A third is water, all land is
+/// in reach on foot.
+fn arena(n: usize, game: u32) -> Level {
+    let mut random = Random(seed(n as u32, game / 2) as i32);
+    let tiles = 10 * n * n + 2;
+    // A corner has only five neighbours.
+    let inner: Vec<TileId> = (0..tiles).filter(|&at| neighbours(n, at).len() == 6).collect();
+    let first = random.pick(&inner);
+    let mut far = vec![None; tiles];
+    far[first] = Some(0);
+    let mut queue = VecDeque::from([(first, 0)]);
+    while let Some((at, steps)) = queue.pop_front() {
+        for &near in neighbours(n, at) {
+            if far[near].is_none() {
+                far[near] = Some(steps + 1);
+                queue.push_back((near, steps + 1));
+            }
+        }
+    }
+    let there: Vec<TileId> = inner.into_iter().filter(|&at| far[at] == Some(n + 2)).collect();
+    let homes = [first, random.pick(&there)].map(|base| [&[base], neighbours(n, base)].concat());
+    let words = |tiles: &[TileId]| tiles.iter().map(TileId::to_string).collect::<Vec<_>>().join(" ");
+    loop {
+        let water: Vec<bool> = (0..tiles).map(|_| random.chance(35)).collect();
+        let dry = |at: &TileId| !water[*at] || homes.iter().flatten().any(|home| home == at);
+        let mut land = vec![homes[0][0]];
+        let mut next = 0;
+        while let Some(&at) = land.get(next) {
+            next += 1;
+            let new: Vec<TileId> =
+                neighbours(n, at).iter().copied().filter(|near| dry(near) && !land.contains(near)).collect();
+            land.extend(new);
+        }
+        if !land.contains(&homes[1][0]) {
+            continue;
+        }
+        let wild = land.iter().copied().filter(|at| !homes.iter().flatten().any(|home| home == at));
+        let spires: Vec<TileId> = wild.filter(|_| random.chance(10)).collect();
+        let [red, blue] = &homes;
+        // Peaceful, even and hostile in turn.
+        let hostility = [25, 50, 75][game as usize / 2 % 3];
+        let text = format!(
+            "level {n} Arena\nplanet {n}\nallow unit\nskills {}\nrival blue greedy hostility {hostility}
+            land {}\nred {}\nblue {}\nbase {} {}\nred rank1 {}\nblue rank1 {}\nspires {}",
+            Skill::ALL.map(|skill| skill.to_string()).join(" "),
+            words(&land),
+            words(red),
+            words(blue),
+            red[0],
+            blue[0],
+            red[1],
+            blue[1],
+            words(&spires),
+        );
+        return read_levels(&text).expect("a level in words").remove(0);
+    }
+}
+
+/// What greedy sides learn in a level with skills, and whether it pays.
+fn print_skills(skills: &[Skill], sides: &[Side], games: u32, level: impl Fn(u32) -> Level + Sync) {
+    let all = shared(games, |game| duel(&level(game), game, |_| true));
+    let percent = |count: usize, of: usize| count * 100 / of.max(1);
+    println!("       skill     red  rivals  first");
+    for skill in skills {
+        let by = |sides: &[Side]| {
+            let has = |side: &Side| all.iter().filter(|d| d.learnt[*side as usize].contains(skill)).count();
+            percent(sides.iter().map(has).sum(), all.len() * sides.len())
+        };
+        let first = all.iter().flat_map(|duel| &duel.learnt).filter(|l| l.first() == Some(skill)).count();
+        println!(
+            "       {:<8} {:>3} %  {:>3} %  {:>3} %",
+            skill.to_string(),
+            by(&sides[..1]),
+            by(&sides[1..]),
+            percent(first, all.len() * sides.len()),
+        );
+    }
+    // Each side in turn is the one that may learn.
+    let learner = |game: u32| sides[game as usize % sides.len()];
+    let one = shared(games, |game| duel(&level(game), game, |side| side == learner(game)));
+    let won = one.iter().zip(0..).filter(|(duel, game)| duel.winner == Some(learner(*game))).count();
+    println!("       a side that learns wins {} % against those that may not", percent(won, one.len()));
+    // Once more with nothing beside them: only that is the time a player waits.
+    let alone = |(_, state, rival): &(Duration, State, Rival)| {
+        let begun = Instant::now();
+        Mind::new(state, *rival, 0).choose(state);
+        begun.elapsed()
+    };
+    let longest = all.iter().filter_map(|duel| duel.slowest.as_ref()).map(alone).max().unwrap_or_default();
+    println!("       longest choice {:.1} ms", longest.as_secs_f64() * 1000.0);
+}
+
+struct Duel {
+    winner: Option<Side>,
+    /// By side, in the order they were learnt.
+    learnt: [Vec<Skill>; 4],
+    /// The choice that took longest, with all cores at work.
+    slowest: Option<(Duration, State, Rival)>,
+}
+
+/// A match of greedy sides. One that may not learn plays as if there were no skills: units of rank 1.
+fn duel(level: &Level, game: u32, may_learn: impl Fn(Side) -> bool) -> Duel {
+    let seed = seed(level.id, game);
+    let mut state = start(level, seed as i32);
+    let mut duel = Duel { winner: None, learnt: Default::default(), slowest: None };
+    while state.winner.is_none() && state.turn < MOST {
+        let side = state.side;
+        let hostility =
+            level.rivals.iter().find(|rival| rival.side == side).unwrap_or(&level.rivals[0]).hostility;
+        let rival = Rival { side, hostility, ..GOOD };
+        let mut mind = Mind::new(&state, rival, seed);
+        while state.side == side && state.winner.is_none() {
+            let seen = if may_learn(side) { &state } else { &State { skills: Vec::new(), ..state.clone() } };
+            let begun = Instant::now();
+            let command = mind.choose(seen);
+            let took = begun.elapsed();
+            if duel.slowest.as_ref().is_none_or(|slowest| took > slowest.0) {
+                duel.slowest = Some((took, seen.clone(), rival));
+            }
+            if let Command::Learn(_, skill) = command {
+                duel.learnt[side as usize].push(skill);
+            }
+            state = apply(&state, command).expect("the command is legal").0;
+            if command == Command::End {
+                break;
+            }
+        }
+    }
+    duel.winner = state.winner;
+    duel
 }
 
 /// Every bot this level is for, and what is beyond the limits of `docs/play.md`.
@@ -177,34 +322,34 @@ fn in_reach(state: &State) -> (usize, usize) {
 }
 
 /// The games are shared among the cores. Each has a seed of its own, so the split changes nothing.
-fn play(level: &Level, bot: Bot, games: u32) -> Played {
+fn shared<T: Send>(games: u32, play: impl Fn(u32) -> T + Sync) -> Vec<T> {
     let cores = thread::available_parallelism().map_or(1, |cores| cores.get() as u32);
-    let mut all = Played { games, ..Played::default() };
+    let play = &play;
     thread::scope(|scope| {
         let part = |core| core * games / cores..(core + 1) * games / cores;
         let parts: Vec<_> =
-            (0..cores).map(|core| scope.spawn(move || play_part(level, bot, part(core)))).collect();
-        for part in parts {
-            let part = part.join().expect("a bot gives legal commands only");
-            all.won.extend(part.won);
-            all.turns += part.turns;
-            all.empty += part.empty;
-        }
-    });
+            (0..cores).map(|core| scope.spawn(move || part(core).map(play).collect::<Vec<T>>())).collect();
+        parts.into_iter().flat_map(|part| part.join().expect("a bot gives legal commands only")).collect()
+    })
+}
+
+fn seed(id: u32, game: u32) -> u32 {
+    (id << 24 | game).wrapping_mul(0x9e37_79b9)
+}
+
+fn play(level: &Level, bot: Bot, games: u32) -> Played {
+    let mut all = Played { games, ..Played::default() };
+    for one in shared(games, |game| one_game(level, bot, seed(level.id, game))) {
+        all.won.extend(one.won);
+        all.turns += one.turns;
+        all.empty += one.empty;
+    }
     all.won.sort_unstable();
     all
 }
 
-fn play_part(level: &Level, bot: Bot, games: Range<u32>) -> Played {
+fn one_game(level: &Level, bot: Bot, seed: u32) -> Played {
     let mut played = Played::default();
-    for game in games {
-        let seed = (level.id << 24 | game).wrapping_mul(0x9e37_79b9);
-        one_game(level, bot, seed, &mut played);
-    }
-    played
-}
-
-fn one_game(level: &Level, bot: Bot, seed: u32, played: &mut Played) {
     let mut state = start(level, seed as i32);
     let mut random = Random(!seed as i32);
     let mut turns = 0;
@@ -243,6 +388,7 @@ fn one_game(level: &Level, bot: Bot, seed: u32, played: &mut Played) {
     if state.winner == Some(Side::Red) {
         played.won.push(turns);
     }
+    played
 }
 
 /// Something ready, then something it can do, then a place for it: each at random. `End` when nothing is.

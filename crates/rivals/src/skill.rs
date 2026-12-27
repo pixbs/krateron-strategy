@@ -1,0 +1,207 @@
+//! What a skill is worth to a rival: `docs/more.md`, The rival. A state just after learning looks no better,
+//! so a skill is scored by what it opens, less its price.
+
+use rules::{
+    Command, Cover, Event, Rank, Rival, Skill, State, TileId, apply, forecast, neighbours, reach, realm,
+    skill_price,
+};
+
+use crate::value::{EVEN, ORE, TILE, value};
+
+/// A rival's unit of rank 2 or 3 so near to own land asks for an answer. At 3 tiles the answer came too late:
+/// 4 ore are four turns, and it walks a tile a turn.
+const SIGHT: usize = 6;
+/// Higher ranks are worth something only with a rival's land so near.
+const NEAR: usize = 3;
+/// More than anything else is worth.
+const NEED: i64 = 1000 * ORE * EVEN;
+/// Ore to try with what a skill opens: up to here ore has its full worth.
+const TRY: i32 = 10;
+const RANKS: [Skill; 3] = [Skill::Rank2, Skill::Guard, Skill::Rank3];
+
+/// None where the next upkeep would lack.
+pub(crate) fn learn(state: &State, rival: Rival, base: TileId, skill: Skill) -> Option<i64> {
+    let (next, _) = apply(state, Command::Learn(base, skill)).expect("the command is legal");
+    if forecast(&next).events.iter().any(|event| matches!(event, Event::Dark { .. })) {
+        return None;
+    }
+    let need = if needed(state) == Some(skill) { NEED } else { 0 };
+    Some(need + worth(state, rival, base, skill))
+}
+
+/// The score of the best skill that the next turn can pay and this one cannot.
+pub(crate) fn wish(state: &State, rival: Rival) -> Option<i64> {
+    let side = state.side;
+    let learnt = &state.learnt[side as usize];
+    let next = |skill: &Skill| !learnt.contains(skill) && skill.before().is_none_or(|b| learnt.contains(&b));
+    if !state.skills.iter().any(next) {
+        return None;
+    }
+    let after = forecast(state).state;
+    let need = needed(state).filter(|&skill| skill == Skill::Rank2);
+    let mut best = None;
+    for (&base, store) in state.stores.iter().filter(|(at, _)| state.tiles[**at].side == Some(side)) {
+        let gain = after.stores.get(&base).map_or(0, |after| after.ore) - store.ore;
+        for &skill in state.skills.iter().filter(|skill| next(skill)) {
+            let lacks = skill_price(state, side, skill) - store.ore;
+            if lacks > 0 && lacks <= gain {
+                let need = if need == Some(skill) { NEED } else { 0 };
+                best = best.max(Some(need + worth(state, rival, base, skill)));
+            }
+        }
+    }
+    best
+}
+
+/// What a skill opens less its price, as if the ore for it were there.
+fn worth(state: &State, rival: Rival, base: TileId, skill: Skill) -> i64 {
+    let side = state.side;
+    let price = skill_price(state, side, skill);
+    let mut rich = state.clone();
+    let store = rich.stores.entry(base).or_default();
+    store.ore = store.ore.max(price);
+    let mut next = rich.clone();
+    next.stores.entry(base).or_default().ore -= price;
+    next.learnt[side as usize].push(skill);
+    let value = |state| value(state, side, rival.hostility);
+    opens(state, rival, base, skill) + value(&next) - value(&rich)
+}
+
+/// The best move of a unit that gets its move back, less the energy for it. A walk inside own land is not
+/// worth any, but for the one onto a base that needs a guard.
+pub(crate) fn again(state: &State, rival: Rival, at: TileId, now: i64) -> i64 {
+    let (next, _) = apply(state, Command::Again(at)).expect("the command is legal");
+    let mut tiles = reach(&next, at);
+    tiles.retain(|&to| state.tiles[to].side != Some(state.side) || state.tiles[to].cover == Cover::Base);
+    best(&next, rival, tiles.into_iter().map(|to| Command::Move { from: at, to }), now)
+}
+
+/// The most a command makes the position better, 0 where none does.
+fn best(state: &State, rival: Rival, commands: impl Iterator<Item = Command>, now: i64) -> i64 {
+    let better = commands.map(|command| {
+        let (next, _) = apply(state, command).expect("the command is legal");
+        value(&next, state.side, rival.hostility) - now
+    });
+    better.max().unwrap_or(0).max(0)
+}
+
+/// All things of a kind that are worth their price, bought one after the other.
+fn bought(state: &State, rival: Rival, base: TileId, kind: fn(TileId) -> Command) -> i64 {
+    let mut state = state.clone();
+    state.stores.entry(base).or_default().ore = TRY;
+    let tiles = realm(&state, base).map_or(Vec::new(), |realm| realm.tiles);
+    let start = value(&state, state.side, rival.hostility);
+    let mut now = start;
+    loop {
+        let tries = tiles.iter().filter_map(|&at| apply(&state, kind(at)).ok());
+        // Where a thing is built does not change its worth, which unit rises does.
+        let most = if kind(base) == Command::Rank(base) { tiles.len() } else { 1 };
+        let rated = tries.take(most).map(|(next, _)| (value(&next, state.side, rival.hostility), next));
+        match rated.max_by_key(|(value, _)| *value) {
+            Some((value, next)) if value > now => (now, state) = (value, next),
+            _ => return now - start,
+        }
+    }
+}
+
+/// What the skill would open if it were free and every unit had its move.
+/// Deep drill, and what Guard does for units and bases, is in the value of the position already.
+fn opens(state: &State, rival: Rival, base: TileId, skill: Skill) -> i64 {
+    let now = value(state, state.side, rival.hostility);
+    let mut before = state.clone();
+    let own = before.tiles.iter_mut().filter_map(|tile| tile.unit.as_mut());
+    own.filter(|unit| unit.side == state.side).for_each(|unit| unit.acted = false);
+    let mut free = before.clone();
+    free.learnt[state.side as usize].push(skill);
+    let units = |own: bool| {
+        let fits = move |at: &TileId| state.tiles[*at].unit.is_some_and(|u| (u.side == state.side) == own);
+        (0..state.tiles.len()).filter(fits)
+    };
+    let buy = |kind: fn(TileId) -> Command| bought(&free, rival, base, kind);
+    match skill {
+        Skill::Rank2 | Skill::Rank3
+            if !near(state, NEAR, |at| state.tiles[at].side.is_some_and(|s| s != state.side)) =>
+        {
+            0
+        }
+        Skill::Rank2 | Skill::Rank3 => buy(Command::Rank),
+        Skill::Panels => buy(Command::Panels),
+        Skill::Drill => buy(Command::Drill),
+        Skill::Crossing => {
+            let new = units(true).flat_map(|from| {
+                let walks = reach(&before, from);
+                let over = reach(&free, from).into_iter().filter(move |to| !walks.contains(to));
+                over.map(move |to| Command::Move { from, to })
+            });
+            best(&free, rival, new, now)
+        }
+        Skill::Again => {
+            free = state.clone();
+            free.learnt[state.side as usize].push(skill);
+            let mut moves: Vec<i64> = units(true)
+                .filter(|&at| apply(&free, Command::Again(at)).is_ok())
+                .map(|at| again(&free, rival, at, now))
+                .collect();
+            moves.sort_unstable_by(|a, b| b.cmp(a));
+            // The first takes 3 energy, the second 6 more, the third 9.
+            let energy = state.stores.get(&base).map_or(0, |store| store.energy) as usize;
+            let paid = |given: &usize| 3 * given * (given + 1) / 2 <= energy;
+            moves.iter().take((1..=moves.len()).take_while(paid).count()).sum()
+        }
+        Skill::Guard => {
+            let mut open = vec![false; state.tiles.len()];
+            units(false).flat_map(|from| reach(&before, from)).for_each(|to| open[to] = true);
+            units(false).flat_map(|from| reach(&free, from)).for_each(|to| open[to] = false);
+            // Only own land is guarded, so what is open before and closed now is own.
+            open.into_iter().filter(|&open| open).count() as i64 * TILE * EVEN
+        }
+        Skill::Harvest => {
+            let mut near = vec![false; state.tiles.len()];
+            for to in units(true).flat_map(|from| reach(&before, from)) {
+                near[to] = true;
+                neighbours(state.n, to).iter().for_each(|&next| near[next] = true);
+            }
+            let spires = |&at: &TileId| near[at] && state.tiles[at].cover == Cover::Spires;
+            (0..near.len()).filter(spires).count() as i64 * 2 * ORE * EVEN
+        }
+        Skill::Deep => 0,
+    }
+}
+
+/// The next skill of the chain of rank, if near own land is a unit that no own one takes, not even a rank higher.
+pub(crate) fn needed(state: &State) -> Option<Skill> {
+    let learnt = &state.learnt[state.side as usize];
+    let next = RANKS.into_iter().find(|skill| !learnt.contains(skill) && state.skills.contains(skill))?;
+    let units = || state.tiles.iter().filter_map(|tile| tile.unit);
+    let own = units().filter(|unit| unit.side == state.side).map(|unit| unit.rank);
+    let raised = [(Skill::Rank2, Rank::Two), (Skill::Rank3, Rank::Three)];
+    let raised = raised.into_iter().filter(|(skill, _)| learnt.contains(skill)).map(|(_, rank)| rank);
+    let highest = own.chain(raised).max()?;
+
+    let strong = |at: &TileId| {
+        let unit = state.tiles[*at].unit.filter(|unit| unit.side != state.side && unit.rank > Rank::One);
+        unit.is_some_and(|unit| !highest.takes(unit.rank))
+    };
+    near(state, SIGHT, |at| strong(&at)).then_some(next)
+}
+
+/// Whether such a tile lies so many steps from own land or nearer.
+fn near(state: &State, steps: usize, fits: impl Fn(TileId) -> bool) -> bool {
+    let mut near: Vec<TileId> =
+        (0..state.tiles.len()).filter(|&at| state.tiles[at].side == Some(state.side)).collect();
+    let mut seen = vec![false; state.tiles.len()];
+    near.iter().for_each(|&at| seen[at] = true);
+    let mut start = 0;
+    for _ in 0..steps {
+        let end = near.len();
+        for i in start..end {
+            for &next in neighbours(state.n, near[i]) {
+                if !std::mem::replace(&mut seen[next], true) {
+                    near.push(next);
+                }
+            }
+        }
+        start = end;
+    }
+    near.into_iter().any(fits)
+}
