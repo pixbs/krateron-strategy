@@ -666,8 +666,8 @@ Solid on land and on water. Only the planet draws it (`paint.js`), the kit does 
 | Air | One white line of 1 px, 5 px above the land towards the sun, 3 px at its ends. It is open: it spans 230° and never closes over the night side |
 | Night side | Only from far away: one flat `shade`, hard edge, a sickle of 7 to 8 px at the lower left. Nothing shines in it. The owners' light was tried there: only bits of it showed |
 | Sun | With the viewer, from the upper right. From far away 18° beside the line of sight, close up as in the kit |
-| Camera | North is up. From far away it looks straight down, close up 35.264°. Lens 25°. At its closest 2.667 px per unit: a tile looks as drawn |
-| Horizon | One third below the upper edge. No haze: cliffs and masts keep full contrast against the sky |
+| Camera | North is up. From far away it looks straight down. Near: 62° above the ground, lens 25°, 3 px per unit, `docs/play.md`, "View". The kit is drawn at 35.264°: on the planet a tile is wider and what stands on it shorter |
+| Horizon | In sight on every size, so that the ball is seen as a ball. No haze: cliffs and masts keep full contrast against the sky |
 | Heights from far away | Drawn at least .8 of their length up the screen, as on old maps. Else towers show only their roofs |
 | Buildings | Face south, to the viewer. A town just north of a capital gets low houses, or the capital has a second crown |
 | Cities on small tiles | Shrink to fit: a capital to .85, a town to .8 at least |

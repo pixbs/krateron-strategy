@@ -1,8 +1,10 @@
 # The prototype of the interface
 
+The model of 1.0 and 1.1. `next` holds the drawings for the version after it, in the format of `crates/kit/sprites`: `sprites.txt` (the figure Whin, towers, the tops of the skills, coins, small signs), `striders.txt` (the units of the near planet, in the format of `crates/planet/src/shapes/striders.txt`), `preview.png` (all of `sprites.txt` side by side). They were made for the pictures `map`, `match`, `build`, `talk`, `skills`, `win`, `loss` and `guide`, which come from the game's own painter and not from here.
+
 `node art/interface/run.mjs` serves it: open the address it prints, left and right go through the screens, a finger moves the levels.
 
-`node art/interface/run.mjs shoot` draws all pictures in `docs/interface` again, about 15 seconds. Do it after a change to `art/planet-js`, above all to the striders. With names it draws only those: `shoot turn phone`.
+`node art/interface/run.mjs shoot` draws all pictures in `docs/interface` again, about 15 seconds. With names it draws only those: `shoot turn phone`. **Always give names now**: without them it writes old pictures over the new ones.
 
 Needs Node 22 and Edge or Chrome. All pictures were last drawn on a Mac (as of 2026-12-27).
 

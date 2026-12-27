@@ -1,15 +1,15 @@
 # More to play
 
-What the game gets after 1.0: skills, as a small tree, and five new things they open. The issues of "M5 More to play" build from this page. A rule moves into `docs/rules.md` with the issue that builds it.
+The plan of version 1.1: skills, five new things they open, and how their prices were measured. It is built. **Where `docs/rules.md`, `docs/play.md` or `docs/interface.md` say something else, they win**: since then a skill has a name, a line and a picture, a planet gives it for good, and there is a fourth chain, towers.
 Taken from games where a side learns what it may do: one tree for all sides, paid with the same ore as everything else, a price that grows. Nothing else was taken.
 
 ## Where it exists
 
 | Match | Skills |
 |---|---|
-| Levels 1 to 17, the 53 recorded games | none. No line `skills`: no rule, column or sign of this page. `tests/golden` is not touched |
-| Levels 18 to 23, new | those taught so far. One new idea a level |
-| Free play (#37) | all nine, always |
+| The 53 recorded games | none. No line `skills`: no rule, column or sign of this page. `tests/golden` is not touched |
+| The campaign | those red has found |
+| Free play | all, always |
 
 ## Words
 
@@ -18,7 +18,6 @@ Taken from games where a side learns what it may do: one tree for all sides, pai
 | skill | what a side has learnt. It holds for the whole match, in all its realms |
 | learn | pay ore for a skill |
 | chain, tier | three skills in a row: tier 1, 2, 3. There are three chains |
-| pipe | a skill on the screen, a slim column |
 | guard, crossing, again, harvest, deep drill | the five new things |
 
 ## The tree
@@ -77,26 +76,9 @@ The reckoning behind the prices, from `docs/rules.md` and the rival's own bar in
 - **Again costs energy, and more each time.** 3, 6, 9 energy are 1.5, 3, 4.5 ore. A fifth unit in a realm costs 5 ore and 1 energy a turn. So up to three second moves a turn are cheaper than one more unit, the fourth (12 energy, 6 ore) is not. The same 18 energy would run 4 drills: 8 ore. Speed or ore, not both.
 - **Crossing has no price in ore.** Around a bay of one tile the way is 3 tiles or more: it saves a unit 2 turns each time. Its 9 ore are the price of its tier. The measure decides, see "The rival".
 
-## On the screen
+## On the screen, in the campaign
 
-No word is written. Everything is made of parts that `docs/interface.md` has.
-
-- **The way in.** Nothing chosen: place 2 carries the column `skills`. `up` when the side can pay for a skill, else `down`, its tag off. It never hops, and End does not wait for it. The line of a level and "something was lost" stand there before it.
-- **The screen.** The columns sink, nine pipes rise, the planet stays. Three groups of three, 8 apart. In a group the tiers rise like the pipes of an organ: the heights of the levels, with the tier for n.
-- **It fits.** Phone, picture 260 wide: 8 pipes of 24, the one in hand 52, two gaps of 8: 260. The finger takes the pipe it sees under it: 36 CSS pixels for a slim one, 78 for the one in hand, which is the one a tap learns.
-- **In hand.** Its sign, and the tag with the price. Too dear: the tag is off, a tap shakes it.
-- **Three states**, those of the slim column. Learnt: light 2 wide. Can be learnt: white top. The skill before it is missing: closed.
-- **A tap** on the pipe in hand: learnt at once, light climbs in it. Undo stands at x = 0. A tap on the planet: back.
-- **The planet answers.** While a pipe is in hand the planet shows where it would count, with marks it has, in the tones "out": Guard, the rank needed on own tiles beside own units. Crossing, stones on the far shores. Again, lamps over units that are done. Harvest and Deep drill, `ore` over spires in reach and over drills.
-- **Rivals.** Under a pipe lies a stone for each rival that has it, in his colour with his cuts. In his turn the sign of what he learnt stands on his edge for one move. Guard needs nothing new: tiles a unit cannot enter show the rank it would need.
-- **Again.** A unit that is done, chosen: place 1 carries `again`, the tag shows energy. Too dear: off.
-- **New signs**, two sizes each: `skills`, `guard`, `crossing`, `again`, `harvest`, `deep`. Spoken, never drawn: Skills, Learn, Guard, Crossing, Again, Harvest, Deep drill.
-
-## Six levels
-
-One new idea a level, as in `docs/play.md`. What an earlier level taught is learnt at the start (R-SKL-05), so the new pipe is the only step. On the screen of the levels they are columns 18 to 23.
-
-The table stands in `docs/play.md`, "Campaign", with what the bots measured.
+`docs/interface.md`, "Skills", and `docs/play.md`, "The map". The nine pipes and the six levels of 1.1 are gone.
 
 ## The rival
 
@@ -122,20 +104,18 @@ The table stands in `docs/play.md`, "Campaign", with what the bots measured.
 
 | What | Why |
 |---|---|
-| Forks, lines between skills | A chain is read by place and height. Lines cost pixels and explain |
 | A price that grows with land or bases, a skill that makes skills cheaper | One habit for all prices: +1 for each there is |
-| A new kind of unit, a fourth thing to build, a wall | Five columns fit a phone, and each thing keeps its place for ever |
+| Forks | A chain is read from below to above |
+| A new kind of unit | Five columns fit a phone, and each thing keeps its place for ever |
 | A base that guards, units that guard nobody's land | One rule for Guard |
 | Islands only Crossing reaches | The goal counts land. All land stays in reach on foot (#37) |
 | Sides with trees or first skills of their own | A side is a colour |
 | Fog, treaties, fights at a distance, strength in points | Another game |
-| Skills in levels 1 to 17, a switch for them in free play | The recorded games. One kind of free play |
 | The rival that looks ahead (#38), the second campaign (#42) | They stay in "Later". #38 then plans a whole chain |
 
 ## Assumed
 
 - Nine skills in three chains of three, and these five new things. The owner asked for a tree and more to do, not for these.
-- The tree has its own screen, reached from the middle place. The gap of a missing thing is not a way in.
+- The tree has its own screen, reached from the middle place.
 - Free play starts with units of rank 1 only, as the tree asks.
-- Six more columns on the organ of the levels, not a second organ.
 - All work of this milestone starts after 1.0 (#36): it changes files the first four milestones still write.
