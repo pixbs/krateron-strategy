@@ -31,6 +31,10 @@ const STANDS: f64 = 0.8;
 const COMES: f64 = 1.2;
 /// Seconds out to the whole planet, and back.
 const OUT: f64 = 0.3;
+/// Seconds from a rival's last move back to where the player was.
+const BACK: f64 = 0.7;
+/// The planet does not come nearer for a rival's move if it would be by less than this part of the way.
+const CALM: f64 = 0.25;
 /// Not so near is the whole planet.
 const WHOLE: f64 = 0.05;
 /// Points across a tile that a finger hits.
@@ -98,13 +102,18 @@ pub(crate) struct Stage {
     aside: (f64, f64),
     /// The unit that was chosen in the last state.
     chosen: Option<TileId>,
-    /// Tiles of the planet that have to come into sight, and how many of them do where not all fit in.
-    wanted: Vec<usize>,
-    enough: usize,
+    /// Tiles of the planet that have to come into sight: all of the first list that fits in.
+    wanted: Vec<Vec<usize>>,
+    /// The same for a rival's move, and in how many seconds.
+    follows: Option<(Vec<Vec<usize>>, f64)>,
+    /// Where the player left it when it began to follow a rival.
+    left: Option<View>,
+    /// What the rivals took: it goes there, or to where it was left.
+    lost: Option<Vec<usize>>,
+    /// It goes there as soon as no finger is on it, in so many seconds.
+    returns: Option<(View, f64)>,
     /// Drills of the player that lack energy. They stay dark in a rival's turn too.
     pub idle: Vec<TileId>,
-    /// So many times as fast as usual the planet turns there.
-    hurry: u32,
     /// Something changed that the picture does not show yet.
     stale: bool,
     still: bool,
@@ -157,9 +166,11 @@ impl Stage {
             aside: (0., 1.),
             chosen: None,
             wanted: Vec::new(),
-            enough: 0,
+            follows: None,
+            left: None,
+            lost: None,
+            returns: None,
             idle: Vec::new(),
-            hurry: 1,
             stale: true,
             still: false,
             last: Last::Other,
@@ -204,14 +215,13 @@ impl Stage {
         let chosen = marks.chosen.filter(|id| state.tiles[*id].unit.is_some());
         if let Some(unit) = turned.chosen.filter(|_| chosen.is_some() && chosen != self.chosen) {
             // Under the finger nothing turns away.
-            let seen = self.room.is_some_and(|room| {
-                self.globe.clear_view(&self.control, room.frame, &[unit]) == Some(self.control.view())
-            });
+            let rests = self.rests();
+            let seen = self.room.is_some() && self.clear(rests, &[unit]) == Some(rests);
             let his = |id: &&TileId| state.tiles[**id].side.is_some_and(|side| side as u8 + 1 == marks.side);
             let theirs = marks.theirs.iter().filter(|id| !his(id));
             let takes = marks.rings.iter().chain(&marks.hits).chain(theirs).map(|id| self.places[*id]);
-            self.wanted = if seen { Vec::new() } else { [unit].into_iter().chain(takes).collect() };
-            self.enough = 1;
+            let all = [unit].into_iter().chain(takes).collect();
+            self.wanted = if seen { Vec::new() } else { vec![all, vec![unit]] };
         }
         self.chosen = chosen;
         self.stale = true;
@@ -244,7 +254,7 @@ impl Stage {
         } else {
             self.near.take().unwrap_or(View { zoom: 1., ..view })
         };
-        (self.untouched, self.hurry) = (false, 1);
+        self.taken();
         self.control.fly_in(to, OUT);
     }
 
@@ -259,19 +269,88 @@ impl Stage {
         self.arrival.is_some()
     }
 
-    /// The planet turns by the least that shows what is wanted.
-    fn reveal(&mut self, frame: Frame) {
-        let tiles = std::mem::take(&mut self.wanted);
-        if tiles.is_empty() {
+    /// The planet is in the hand of the player: it goes nowhere by itself.
+    fn taken(&mut self) {
+        self.untouched = false;
+        self.wanted.clear();
+        (self.follows, self.left, self.lost, self.returns) = (None, None, None, None);
+    }
+
+    /// Where the planet comes to rest.
+    fn rests(&self) -> View {
+        self.returns.map_or(self.control.heads(), |(view, _)| view)
+    }
+
+    /// The nearest view to this one, and as near, that shows these tiles whole.
+    fn clear(&self, from: View, tiles: &[usize]) -> Option<View> {
+        let Room { frame, point, .. } = self.room?;
+        let control = Control::new(from, radius(self.n) as f32, frame, point);
+        self.globe.clear_view(&control, frame, tiles)
+    }
+
+    fn ups(&self, tiles: &[usize]) -> Vec<Vec3> {
+        tiles.iter().map(|id| self.globe.up(*id)).collect()
+    }
+
+    /// All ways by which the planet turns by itself. Never under a finger: then they wait.
+    fn go(&mut self) {
+        if self.control.held() {
             return;
         }
-        self.untouched = false;
-        let clear = |tiles: &[usize]| self.globe.clear_view(&self.control, frame, tiles);
-        let least = &tiles[..self.enough];
-        match clear(&tiles).or_else(|| if least.len() < tiles.len() { clear(least) } else { None }) {
-            Some(view) => self.control.fly(view),
-            None => self.control.fly_to(&least.iter().map(|id| self.globe.up(*id)).collect::<Vec<_>>()),
+        self.reveal();
+        if let Some((lists, seconds)) = self.follows.take() {
+            self.untouched = false;
+            self.left = self.left.or(Some(self.control.view()));
+            if let Some(view) = self.near_enough(&lists) {
+                self.control.fly_in(view, seconds);
+            } else if let Some(least) = lists.last() {
+                self.control.fly_to(&self.ups(least));
+            }
         }
+        if let Some(lost) = self.lost.take() {
+            let from = self.left.take().unwrap_or(self.control.heads());
+            self.returns = Some((self.at_loss(from, lost), BACK));
+        }
+        if let Some((view, seconds)) = self.returns {
+            if view == self.control.view() {
+                self.returns = None;
+            } else if view != self.control.heads() {
+                self.control.fly_in(view, seconds);
+            }
+        }
+    }
+
+    /// The planet turns by the least that shows what is wanted.
+    fn reveal(&mut self) {
+        let lists = std::mem::take(&mut self.wanted);
+        let Some(least) = lists.last() else { return };
+        let from = self.rests();
+        (self.untouched, self.returns) = (false, None);
+        match lists.iter().find_map(|tiles| self.clear(from, tiles)) {
+            Some(view) => self.control.fly(view),
+            None => self.control.fly_to(&self.ups(least)),
+        }
+    }
+
+    /// As near as the first list that fits lets it be. It stays where it is if that shows them nearly as near.
+    fn near_enough(&self, lists: &[Vec<usize>]) -> Option<View> {
+        let now = self.control.view();
+        let near = View { zoom: 1., ..now };
+        let (tiles, view) =
+            lists.iter().find_map(|tiles| Some((tiles, self.control.sight(near, &self.ups(tiles))?)))?;
+        let stays = now.zoom >= view.zoom - CALM && self.clear(now, tiles) == Some(now);
+        Some(if stays { now } else { self.clear(view, tiles).unwrap_or(view) })
+    }
+
+    /// As near as `from`: what was lost, all of it or as much as fits around the first, else `from` itself.
+    fn at_loss(&self, from: View, mut lost: Vec<usize>) -> View {
+        let Some(first) = lost.first().map(|id| self.globe.up(*id)) else { return from };
+        let far = |id: &usize| first.dot(self.globe.up(*id));
+        lost.sort_by(|a, b| far(b).total_cmp(&far(a)));
+        let less = |count: &usize| (*count > 1).then_some(count / 2);
+        let mut counts = std::iter::successors(Some(lost.len()), less);
+        let clear = counts.find_map(|count| self.clear(from, &lost[..count]));
+        clear.unwrap_or(self.control.facing(first, from.zoom))
     }
 
     /// Fingers, wheel and arrows; places are pixels of the picture. Gives the tile that was tapped.
@@ -291,18 +370,20 @@ impl Stage {
             return None;
         }
         let to = |x: f32, y: f32| (x - room.x as f32, y - room.y as f32);
-        if matches!(input, Input::Press { .. } | Input::Wheel { .. } | Input::Key(_)) {
-            (self.untouched, self.hurry) = (false, 1);
-        }
         match input {
             Input::Press { id, x, y } => {
-                self.lazy = false;
+                (self.untouched, self.lazy) = (false, false);
+                // What a tap has stopped is soon over.
+                self.returns = self.returns.map(|(view, _)| (view, OUT));
                 let (x, y) = to(x, y);
                 self.control.press(id, x, y, !self.mouse);
             }
             Input::Move { id, x, y } => {
                 let (x, y) = to(x, y);
                 self.control.shift(id, x, y);
+                if self.control.dragged() {
+                    self.taken();
+                }
             }
             Input::Release { id, .. } => {
                 let [x, y] = self.control.release(id)?;
@@ -311,13 +392,20 @@ impl Stage {
             Input::Cancel { id } => self.control.cancel(id),
             Input::Hover { .. } => self.mouse = true,
             Input::Wheel { x, y, notches } => {
+                self.taken();
                 let (x, y) = to(x, y);
                 self.control.wheel(x, y, notches);
             }
-            Input::Key(Key::Left) => self.control.turn(-1., 0.),
-            Input::Key(Key::Right) => self.control.turn(1., 0.),
-            Input::Key(Key::Up) => self.control.turn(0., 1.),
-            Input::Key(Key::Down) => self.control.turn(0., -1.),
+            Input::Key(key) => {
+                self.taken();
+                match key {
+                    Key::Left => self.control.turn(-1., 0.),
+                    Key::Right => self.control.turn(1., 0.),
+                    Key::Up => self.control.turn(0., 1.),
+                    Key::Down => self.control.turn(0., -1.),
+                    _ => {}
+                }
+            }
             _ => {}
         }
         None
@@ -351,13 +439,12 @@ impl Stage {
             self.arrival = (part < 1.).then_some(time);
             self.control.jump(self.opens(part * part * (3. - 2. * part)));
         }
-        self.reveal(room.frame);
+        self.go();
         let beat = |time: f64| (time * GLOW + 1e-6).floor();
         let before = beat(self.time);
         self.time += seconds;
         let glows = !still && beat(self.time) != before;
-        // Each of them has to go on, whatever the others say.
-        let turned = (0..self.hurry).fold(false, |turned, _| self.control.step(seconds) || turned);
+        let turned = self.control.step(seconds);
         let other = [self.globe.step(seconds as f32), glows, self.stale].contains(&true);
         let last = std::mem::replace(&mut self.last, Last::Other);
         self.lazy |= last == Last::LeftOut && seconds > SLOW;
@@ -431,6 +518,11 @@ impl Stage {
         self.inside(near.into_iter().map(|[right, down]| [x + right, y + down]).find(hits)?)
     }
 
+    #[cfg(test)]
+    pub fn told(&self) -> View {
+        self.control.view()
+    }
+
     /// How far the planet has to turn until this tile lies in the middle: degrees east and north.
     #[cfg(test)]
     pub fn far(&self, id: TileId) -> [f64; 2] {
@@ -441,14 +533,20 @@ impl Stage {
 
     /// The planet turns by the least that shows this tile.
     pub fn turn_to(&mut self, id: TileId) {
-        self.follow(&[id], 1);
+        self.wanted = vec![vec![self.places[id]]];
+        self.stale = true;
     }
 
-    /// The same for some tiles, so many times as fast.
-    pub fn follow(&mut self, ids: &[TileId], hurry: u32) {
-        self.wanted = ids.iter().map(|id| self.places[*id]).collect();
-        self.enough = ids.len();
-        self.hurry = hurry;
+    /// A rival moves: as near as all tiles of the first list that fits in one picture, in so many seconds.
+    pub fn follow(&mut self, lists: &[Vec<TileId>], seconds: f64) {
+        let place = |ids: &Vec<TileId>| ids.iter().map(|id| self.places[*id]).collect();
+        self.follows = Some((lists.iter().map(place).collect(), seconds));
+        self.stale = true;
+    }
+
+    /// The rivals are done: to what they took, the most important first, else back to where the player left it.
+    pub fn go_back(&mut self, lost: &[TileId]) {
+        self.lost = Some(lost.iter().map(|id| self.places[*id]).collect());
         self.stale = true;
     }
 

@@ -118,6 +118,15 @@ impl Control {
         self.view
     }
 
+    /// A finger is on the planet, and whether it drags it.
+    pub fn held(&self) -> bool {
+        !self.fingers.is_empty()
+    }
+
+    pub fn dragged(&self) -> bool {
+        self.held() && self.press.is_none()
+    }
+
     /// Where it comes to rest if nobody touches it.
     pub fn heads(&self) -> View {
         self.flight.as_ref().map_or(View { zoom: self.goal, ..self.view }, |flight| flight.to)
@@ -144,9 +153,8 @@ impl Control {
         self.fingers.push(Finger { id, at });
         let slop = if finger { TAP } else { CLICK };
         self.press = (self.fingers.len() == 1).then_some(Press { at, slop, stops });
-        if self.press.is_none() {
-            self.flight = None;
-        }
+        // Nothing turns away under a finger that is about to tap.
+        self.flight = None;
         self.trail.clear();
         self.grab();
     }
@@ -161,7 +169,6 @@ impl Control {
                 return;
             }
             self.press = None;
-            self.flight = None;
             self.stay();
         }
         let wider = self.spread() / spread;
@@ -285,7 +292,8 @@ impl Control {
 
     /// Flies the shortest way to a view that has all these places in sight; `tiles`: their directions.
     pub fn fly_to(&mut self, tiles: &[Vec3]) {
-        self.fly(self.sight_of(tiles));
+        let to = self.sight(self.view, tiles).or_else(|| Some(self.facing(between(tiles)?, 0.)));
+        self.fly(to.unwrap_or(self.view));
     }
 
     /// Flies the shortest way to this view, the longer the farther it is.
@@ -298,7 +306,7 @@ impl Control {
 
     /// The same in so many seconds.
     pub fn fly_in(&mut self, to: View, seconds: f64) {
-        if !self.fingers.is_empty() && self.press.is_none() {
+        if self.held() {
             return; // the hand knows better
         }
         let from = self.view;
@@ -336,18 +344,18 @@ impl Control {
         self.rush = 0.;
     }
 
-    /// As near as now if they fit, else farther out, and no farther around than needed.
-    fn sight_of(&self, tiles: &[Vec3]) -> View {
-        let Some(middle) = between(tiles) else { return self.view };
-        let aimed = |zoom: f64| self.facing(middle, zoom);
-        let zooms = (0..=20).map(|i| self.view.zoom * (1. - f64::from(i) / 20.));
-        let to = zooms.map(aimed).find(|v| self.sees(*v, tiles)).unwrap_or(aimed(0.));
+    /// The view that has all these places in sight: as near as `from` if they fit, else farther out, and no farther
+    /// around than needed. None if not even the whole planet has them.
+    pub fn sight(&self, from: View, tiles: &[Vec3]) -> Option<View> {
+        let middle = between(tiles)?;
+        let zooms = (0..=20).map(|i| from.zoom * (1. - f64::from(i) / 20.));
+        let to = zooms.map(|zoom| self.facing(middle, zoom)).find(|v| self.sees(*v, tiles))?;
         let part = |t: f64| View {
-            lon: short(self.view.lon + short(to.lon - self.view.lon) * t),
-            lat: self.view.lat + (to.lat - self.view.lat) * t,
+            lon: short(from.lon + short(to.lon - from.lon) * t),
+            lat: from.lat + (to.lat - from.lat) * t,
             zoom: to.zoom,
         };
-        (0..50).map(|i| part(f64::from(i) / 50.)).find(|v| self.sees(*v, tiles)).unwrap_or(to)
+        (0..50).map(|i| part(f64::from(i) / 50.)).find(|v| self.sees(*v, tiles)).or(Some(to))
     }
 
     /// Whether all these places lie in what the interface leaves free, and not at the rim of the planet.
@@ -495,7 +503,7 @@ impl Control {
             }
             self.carry(self.grip.as_ref().map_or([0.; 2], |grip| grip.at), zoom);
         }
-        if !self.fingers.is_empty() && self.press.is_none() {
+        if self.dragged() {
             self.trail.retain(|t| self.clock - t[0] < 2. * TRAIL);
             self.trail.push([self.clock, self.view.lon, self.view.lat]);
         }

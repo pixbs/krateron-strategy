@@ -200,7 +200,7 @@ Phone and desktop for each. Tablet: [turn](interface/turn-tablet.png).
 
 ## Motion
 
-Only whole pixels, no blur, no fade. 12 pictures a second for what lives, up to 60 for what answers a finger. Tried in a browser at 60: [rise](interface/motion-rise.png), 16, 50, 83, 116, 150 and 220 ms; [win](interface/motion-win.png), every 120 ms.
+Only whole pixels, no blur, no fade. 12 pictures a second for what lives, up to 60 for what answers a finger. Tried in a browser at 60: [rise](interface/motion-rise.png), 16, 50, 83, 116, 150 and 220 ms; [win](interface/motion-win.png), every 120 ms. From the game: [a match opens](interface/motion-open.png), 0.4, 1.2, 1.4, 1.6, 1.8 and 2.1 s.
 
 | What | How | Function |
 |---|---|---|

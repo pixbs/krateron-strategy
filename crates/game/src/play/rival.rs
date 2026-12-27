@@ -10,6 +10,7 @@ use rules::{Command, Event, Goal, Level, Logic, Rank, Rival, Side, Skill, State,
 use super::Play;
 use super::hand;
 use super::hud::Zones;
+use super::lost::Loss;
 use super::motion::Motion;
 use super::skills;
 use super::stage::{Stage, Tap};
@@ -31,8 +32,6 @@ const STONE: f64 = 0.025;
 const WHOLE: f64 = 0.6;
 /// The planet has turned so long after a move began on it. What is taken falls apart right after that.
 const TURNED: f64 = 0.25;
-/// No flight of the camera takes longer.
-const FLIGHT: f64 = 1.2;
 /// So wide is the edge, and it grows by one so many times a second.
 const EDGE: i32 = 4;
 const GROWS: f64 = 12.0;
@@ -46,8 +45,8 @@ struct Step {
     way: Option<[TileId; 2]>,
     /// What he learnt.
     learnt: Option<Skill>,
-    /// What the planet turns to.
-    look: Vec<TileId>,
+    /// What the planet turns to: the first of these lists that fits in.
+    look: Vec<Vec<TileId>>,
     /// Seconds before the first picture of the motion.
     lead: f64,
     long: f64,
@@ -107,12 +106,21 @@ impl Watch {
     fn look(&self, stage: &mut Stage) {
         if let Some(step) = self.step.as_ref().filter(|step| !self.free && !step.look.is_empty()) {
             let left = (step.lead + TURNED - step.time).max(0.01) / step.rate;
-            stage.follow(&step.look, (FLIGHT / left).ceil() as u32);
+            stage.follow(&step.look, left);
         }
     }
 
-    /// Goes on by some seconds: one more command is chosen, and what was chosen is shown. `speed`: 1 to 3, the setting.
+    /// Goes on by some seconds: one more command is chosen, and what was chosen is shown. After the last one the planet
+    /// goes back. `speed`: 1 to 3, the setting.
     pub fn step(&mut self, game: &mut Match, stage: &mut Stage, seconds: f64, speed: u8, still: bool) {
+        self.go(game, stage, seconds, speed, still);
+        if game.state().side == PLAYER && game.winner().is_none() {
+            let of = |loss: Loss| loss.tiles(game.lost());
+            stage.go_back(&[of(Loss::Bases), of(Loss::Units), of(Loss::Land)].concat());
+        }
+    }
+
+    fn go(&mut self, game: &mut Match, stage: &mut Stage, seconds: f64, speed: u8, still: bool) {
         // After a pause it goes on where it stood.
         let seconds = seconds.min(0.1);
         game.think();
@@ -151,6 +159,8 @@ impl Watch {
         while game.ahead().front().is_some_and(|first| !seen(first)) {
             game.rival();
         }
+        // The planet turns for the next move too.
+        while game.ahead().iter().filter(|ahead| seen(ahead)).count() == 1 && game.think() {}
         let quiet: Vec<bool> = {
             let states = std::iter::once(game.state()).chain(game.ahead().iter().map(|ahead| &ahead.next));
             let seen = states.zip(game.ahead()).filter(|(_, ahead)| seen(ahead));
@@ -190,7 +200,9 @@ impl Watch {
         };
         let natural = lead + motion.long();
         let rate = (natural / slot).max(1.0);
-        let look = if count > 1 { Vec::new() } else { look(game.state(), first) };
+        // Quick moves: the planet would jump about if it turned for each of them.
+        let more = (MOVE / slot).ceil() as usize - 1;
+        let look = lists(game, count, more.max(1));
         let long = natural.max(slot * rate);
         self.step = Some(Step {
             motion,
@@ -311,7 +323,25 @@ fn touched(before: &State, ahead: &Ahead) -> Vec<TileId> {
     places(ahead).into_iter().filter(|at| before.tiles[*at].side == Some(PLAYER)).collect()
 }
 
-/// What the player has to see of it.
+/// What the player has to see of the next `count` commands: with the `more` moves after them, with ever fewer of these,
+/// alone, and at least the end of it.
+fn lists(game: &Match, count: usize, more: usize) -> Vec<Vec<TileId>> {
+    let before = std::iter::once(game.state()).chain(game.ahead().iter().map(|ahead| &ahead.next));
+    let mut moves = before.zip(game.ahead()).map(|(state, ahead)| (look(state, ahead), ahead));
+    let ends: Vec<TileId> = moves.by_ref().take(count).flat_map(|(look, _)| look).collect();
+    let from = |ahead: &Ahead| if let Command::Move { from, .. } = ahead.command { Some(from) } else { None };
+    let mut lists = vec![ends.clone()];
+    lists.push(ends.into_iter().chain(from(&game.ahead()[0]).filter(|_| count == 1)).collect());
+    for (look, ahead) in moves.filter(|(_, ahead)| seen(ahead)).take(more) {
+        let last = lists[lists.len() - 1].clone();
+        lists.push(last.into_iter().chain(look).chain(from(ahead)).collect());
+    }
+    lists.retain(|list| !list.is_empty());
+    lists.reverse();
+    lists
+}
+
+/// What the player has to see of one of them.
 fn look(before: &State, ahead: &Ahead) -> Vec<TileId> {
     let mut look = touched(before, ahead);
     if look.is_empty() {
@@ -423,6 +453,10 @@ mod tests {
             self.shared.save.playing.as_ref().unwrap()
         }
 
+        fn stage(&self) -> &Stage {
+            self.play.stage.as_ref().unwrap()
+        }
+
         fn runs(&self) -> bool {
             self.game().state().side != PLAYER
         }
@@ -525,8 +559,58 @@ mod tests {
         let before = place(&dragged);
         while dragged.runs() {
             dragged.frame();
-            assert_eq!(place(&dragged), before);
+            assert!(!dragged.runs() || place(&dragged) == before);
         }
+    }
+
+    #[test]
+    fn the_camera_shows_this_move_and_the_next_and_goes_back() {
+        let mut table = Table::new(attack("red 6 38-42 63\nred rank1 38 39 63\npanels 41\nstore 40 5 7"));
+        table.play.frame(&mut table.shared, 0.0, &mut table.picture);
+        let left = table.stage().told();
+        let free = |[x, y]: [i32; 2]| (0..260).contains(&x) && (52..460).contains(&y);
+        while table.runs() {
+            table.frame();
+            let step = table.play.watch.as_ref().and_then(|watch| watch.step.as_ref());
+            let there = step.filter(|step| step.time > step.lead + TURNED + FRAME);
+            for at in there.map_or(Vec::new(), |step| step.look[0].clone()) {
+                assert!(table.stage().at(at, 0.0).is_some_and(free), "{at} after {} s", table.seconds);
+            }
+        }
+        (0..40).for_each(|_| table.frame());
+        let lost = table.game().lost();
+        assert!(!lost.units.is_empty());
+        for at in lost.units.iter().chain(&lost.land) {
+            assert!(table.stage().at(*at, 0.0).is_some_and(free), "{at} was taken");
+        }
+        assert_eq!(table.stage().told().zoom, left.zoom);
+        let rests = table.stage().told();
+        (0..60).for_each(|_| table.frame());
+        assert_eq!(table.stage().told(), rests, "without a touch it stands still");
+    }
+
+    #[test]
+    fn without_a_loss_it_goes_back_to_where_it_was_left() {
+        let mut table = Table::new(learns());
+        table.play.frame(&mut table.shared, 0.0, &mut table.picture);
+        table.end();
+        (0..40).for_each(|_| table.frame());
+        let stage = table.play.stage.as_mut().unwrap();
+        let left = stage.told();
+        stage.follow(&[vec![0, 1]], 0.1);
+        (0..10).for_each(|_| table.frame());
+        assert_ne!(table.stage().told(), left);
+        table.play.stage.as_mut().unwrap().go_back(&[]);
+        // A tap on the way back is one on what is seen then. After it the planet goes on.
+        table.frame();
+        let (id, x, y) = (1, 300.0, 700.0);
+        table.play.input(&mut table.shared, Input::Press { id, x, y });
+        let held = table.stage().told();
+        (0..10).for_each(|_| table.frame());
+        assert_eq!(table.stage().told(), held, "nothing turns under a finger");
+        table.play.input(&mut table.shared, Input::Cancel { id });
+        (0..10).for_each(|_| table.frame());
+        assert_eq!(table.stage().told(), left);
     }
 
     #[test]
