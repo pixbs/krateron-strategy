@@ -565,6 +565,7 @@ impl Place for Play {
                 signs::draw(
                     picture,
                     stage,
+                    game.state(),
                     &signs,
                     (!still).then_some(beat(self.time) as u32),
                     self.teach.high(),

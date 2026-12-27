@@ -209,6 +209,16 @@ pub(crate) const SCENES: &[Scene] = &[
             Hand { chosen: Some(Chosen::Tile(own(2).0)), buying: Some(Purchase::Unit), ..Hand::default() };
         scene(2, |_| {}, None, hand)
     }),
+    ("behind", || {
+        let behind = |level: &mut Level| {
+            let (base, bare) = own(3);
+            let tiles = &mut level.first.tiles;
+            let unit = tiles.iter_mut().find_map(|tile| tile.unit.take());
+            tiles[bare[0]].unit = unit;
+            level.first.stores.insert(base, Store { ore: 5, energy: 5 });
+        };
+        scene(3, behind, None, Hand::default())
+    }),
     ("level-5", || {
         let hand = Hand { chosen: Some(Chosen::Tile(own(5).0)), ..Hand::default() };
         scene(5, |_| {}, Some(Command::End), hand)

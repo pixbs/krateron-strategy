@@ -677,6 +677,20 @@ mod tests {
     }
 
     #[test]
+    fn the_first_levels_open_with_the_unit_beside_the_base() {
+        for level in &campaign()[..2] {
+            let mut stage = Stage::new(&level.first);
+            stage.step(0., room(), true);
+            let tiles = &level.first.tiles;
+            let base = tiles.iter().position(|tile| tile.cover == Cover::Base).unwrap();
+            for unit in (0..tiles.len()).filter(|id| tiles[*id].unit.is_some()) {
+                let aside = stage.at(unit, 0.).unwrap()[0] - stage.at(base, 0.).unwrap()[0];
+                assert!(aside.abs() > 30, "level {}: {aside}", level.id);
+            }
+        }
+    }
+
+    #[test]
     fn a_turned_planet_has_the_same_neighbours() {
         for level in campaign() {
             let (n, stage) = (level.first.n, Stage::new(&level.first));

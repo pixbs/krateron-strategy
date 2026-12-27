@@ -1,8 +1,8 @@
 //! Signs over tiles: what calls, what a tap takes, how strong something is.
 
-use kit::sprite::{Paint, Sheet};
+use kit::sprite::{Paint, Sheet, Sprite};
 use kit::{Picture, motion};
-use rules::{Purchase, Rank, TileId};
+use rules::{Purchase, Rank, State, TileId};
 
 use super::hand::Hand;
 use super::lost::{self, Loss};
@@ -82,8 +82,31 @@ pub(crate) fn signs(game: &Match, hand: &Hand, pointed: Option<Purchase>) -> Vec
     signs
 }
 
+/// Pixels to the side for the ore over a base, so that no unit behind it and no lamp of one is covered.
+fn aside(stage: &Stage, state: &State, [x, y]: [i32; 2], sprite: &Sprite) -> i32 {
+    let units = (0..state.tiles.len()).filter(|id| state.tiles[*id].unit.is_some());
+    let units: Vec<_> = units.filter_map(|id| Some((stage.top(id)?, stage.at(id, 0.)?))).collect();
+    // A lamp is as high as the ore, and both hop.
+    let high = ABOVE + sprite.height + motion::HOP;
+    let covers = |aside: i32| {
+        units.iter().any(|([middle, head], [_, foot])| {
+            let wide = (foot - head) / 3 + sprite.width / 2 + 1;
+            (x + aside - middle).abs() < wide && y > head - high && y - high < *foot
+        })
+    };
+    let ways = (0..=2 * sprite.width).flat_map(|far| [far, -far]);
+    ways.into_iter().find(|aside| !covers(*aside)).unwrap_or(0)
+}
+
 /// `beat`: the picture of 12 a second. None: nothing moves. `high`: how many times higher a sign hops.
-pub(crate) fn draw(picture: &mut Picture, stage: &Stage, signs: &[Sign], beat: Option<u32>, high: i32) {
+pub(crate) fn draw(
+    picture: &mut Picture,
+    stage: &Stage,
+    state: &State,
+    signs: &[Sign],
+    beat: Option<u32>,
+    high: i32,
+) {
     for sign in signs {
         let lift = match (sign.moves, beat) {
             (Moves::Hops, Some(beat)) => high * motion::hop(beat, sign.at as u32),
@@ -94,6 +117,44 @@ pub(crate) fn draw(picture: &mut Picture, stage: &Stage, signs: &[Sign], beat: O
             continue;
         };
         let paint = Paint { side: sign.side, ..Paint::default() };
+        let x = if sign.name == "ore" { x + aside(stage, state, [x, y], sprite) } else { x };
         sprite.draw(picture, x - sprite.width / 2, y - ABOVE - sprite.height - lift, paint);
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use kit::Tone;
+    use rules::{Cover, campaign, neighbours};
+
+    use super::*;
+    use crate::Screen;
+    use crate::play::hud::Zones;
+    use crate::play::stage::Room;
+
+    #[test]
+    fn the_ore_over_a_base_covers_no_unit_beside_it() {
+        let first = &campaign()[2].first;
+        let base = first.tiles.iter().position(|tile| tile.cover == Cover::Base && tile.side == Some(PLAYER));
+        let (base, unit) = (base.unwrap(), first.tiles.iter().find_map(|tile| tile.unit));
+        let ore = [Sign { at: base, name: "ore", side: PLAYER as u8, moves: Moves::Hops }];
+        for at in neighbours(first.n, base).iter().copied().filter(|at| first.tiles[*at].land) {
+            let mut state = first.clone();
+            state.tiles.iter_mut().for_each(|tile| tile.unit = None);
+            state.tiles[at].unit = unit;
+            let mut stage = Stage::new(&state);
+            let zones = Zones::new(&Screen { width: 780, height: 1688, density: 2., covered: [0.; 4] });
+            stage.step(0., Room::of(&zones), true);
+            let ([x, head], [_, foot]) = (stage.top(at).unwrap(), stage.at(at, 0.).unwrap());
+            for beat in 0..12 {
+                let mut picture = Picture::new(zones.width as usize, foot as usize, Tone::Glacier);
+                draw(&mut picture, &stage, &state, &ore, Some(beat), 1);
+                let covered = (head..foot).any(|y| {
+                    (x - 4..=x + 4)
+                        .any(|x| picture.tones[y as usize * picture.width + x as usize] != Tone::Glacier)
+                });
+                assert!(!covered, "a unit on {at}");
+            }
+        }
     }
 }
