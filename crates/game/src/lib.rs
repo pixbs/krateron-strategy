@@ -17,6 +17,7 @@ pub use controls::Control;
 pub use kit::{Picture, Tone};
 pub use scenes::scenes;
 pub use screen::Screen;
+pub use sound::Sound;
 
 use place::{Place, Shared};
 
@@ -84,8 +85,8 @@ pub enum Key {
 pub struct Output {
     /// The picture changed since the last frame.
     pub fresh: bool,
-    /// Names of sounds to start now.
-    pub sounds: Vec<&'static str>,
+    /// Sounds to start now.
+    pub sounds: Vec<Sound>,
     /// Strength of a tap of the phone's motor, 1 to 3.
     pub tap: Option<u8>,
     /// Text to store in place of the last one.
