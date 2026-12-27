@@ -35,6 +35,8 @@ const OUT: f64 = 0.3;
 const BACK: f64 = 0.7;
 /// The planet does not come nearer for a rival's move if it would be by less than this part of the way.
 const CALM: f64 = 0.25;
+/// Out for a rival's moves is always so near, not a little farther for each of them. Only one that needs more gets more.
+const HALF: f64 = 0.5;
 /// Not so near is the whole planet.
 const WHOLE: f64 = 0.05;
 /// Points across a tile that a finger hits.
@@ -107,6 +109,8 @@ pub(crate) struct Stage {
     wanted: Vec<Vec<usize>>,
     /// The same for a rival's move, and in how many seconds.
     follows: Option<(Vec<Vec<usize>>, f64)>,
+    /// No nearer than this until the rival who moves is done.
+    nearest: f64,
     /// Where the player left it when it began to follow a rival.
     left: Option<View>,
     /// What the rivals took: it goes there, or to where it was left.
@@ -168,6 +172,7 @@ impl Stage {
             chosen: None,
             wanted: Vec::new(),
             follows: None,
+            nearest: 1.,
             left: None,
             lost: None,
             returns: None,
@@ -314,6 +319,7 @@ impl Stage {
             } else if let Some(least) = lists.last() {
                 self.control.fly_to(&self.ups(least));
             }
+            self.nearest = self.nearest.min(self.control.heads().zoom);
         }
         if let Some(lost) = self.lost.take() {
             let from = self.left.take().unwrap_or(self.control.heads());
@@ -340,12 +346,17 @@ impl Stage {
         }
     }
 
-    /// As near as the first list that fits lets it be. It stays where it is if that shows them nearly as near.
+    /// As near as the first list that fits lets it be, and as this side was. It stays where it is if that shows them
+    /// nearly as near.
     fn near_enough(&self, lists: &[Vec<usize>]) -> Option<View> {
         let now = self.control.view();
-        let near = View { zoom: 1., ..now };
-        let (tiles, view) =
-            lists.iter().find_map(|tiles| Some((tiles, self.control.sight(near, &self.ups(tiles))?)))?;
+        let sight = |zoom, tiles: &[usize]| self.control.sight(View { zoom, ..now }, &self.ups(tiles));
+        let fit = || lists.iter().filter_map(|tiles| Some((tiles, sight(self.nearest, tiles)?)));
+        let half = HALF.min(self.nearest);
+        let (tiles, mut view) = fit().find(|(_, view)| view.zoom >= half).or_else(|| fit().next_back())?;
+        if view.zoom < self.nearest {
+            view = sight((view.zoom / HALF).floor() * HALF, tiles).unwrap_or(view);
+        }
         let stays = now.zoom >= view.zoom - CALM && self.clear(now, tiles) == Some(now);
         Some(if stays { now } else { self.clear(view, tiles).unwrap_or(view) })
     }
@@ -552,6 +563,11 @@ impl Stage {
     pub fn turn_to(&mut self, id: TileId) {
         self.wanted = vec![vec![self.places[id]]];
         self.stale = true;
+    }
+
+    /// The next rival begins: near again.
+    pub fn next_side(&mut self) {
+        self.nearest = 1.;
     }
 
     /// A rival moves: as near as all tiles of the first list that fits in one picture, in so many seconds.
