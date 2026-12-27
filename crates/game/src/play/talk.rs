@@ -188,7 +188,7 @@ impl Talk {
 fn place(zones: &Zones, words: &str) -> [i32; 4] {
     let width = width(zones);
     let height = plate::beak_rows(words, width) * text::line_height(false) + 11;
-    let low = zones.height - column::up(zones.big, zones.bottom) - 40;
+    let low = zones.height - column::up(zones.big, zones.bottom) - if zones.low() { 10 } else { 40 };
     [55, low - height, width, height]
 }
 

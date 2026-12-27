@@ -96,8 +96,14 @@ impl Title {
 fn over(zones: &Zones) -> Room {
     let below = if zones.upright { zones.bottom + 150 } else { 96 };
     let (width, height) = (zones.width as usize, zones.height as usize);
-    let frame = Free { width, height, above: f64::from(zones.top + 6), below: below.into() };
-    Room { x: 0, y: 0, frame, point: zones.points.into() }
+    let frame = Free {
+        width,
+        height,
+        above: f64::from(zones.top + 6),
+        below: below.into(),
+        point: zones.points.into(),
+    };
+    Room { x: 0, y: 0, frame }
 }
 
 /// `part` of the way from one room to the other.
@@ -109,9 +115,10 @@ fn between(from: Room, to: Room, part: f64) -> Room {
         height: way(a.height as f64, b.height as f64) as usize,
         above: way(a.above, b.above),
         below: way(a.below, b.below),
+        ..b
     };
     let place = |a: i32, b: i32| way(a.into(), b.into()) as i32;
-    Room { x: place(from.x, to.x), y: place(from.y, to.y), frame, ..to }
+    Room { x: place(from.x, to.x), y: place(from.y, to.y), frame }
 }
 
 impl Place for Title {

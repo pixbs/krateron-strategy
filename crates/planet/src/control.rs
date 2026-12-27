@@ -66,7 +66,6 @@ pub struct Control {
     radius: f32,
     frame: Frame,
     /// Points for each pixel of the picture.
-    point: f64,
     /// Less motion: nothing swings or glides.
     pub still: bool,
     fingers: Vec<Finger>,
@@ -87,12 +86,11 @@ pub struct Control {
 
 impl Control {
     /// `point`: points of the system for each pixel of the picture.
-    pub fn new(view: View, radius: f32, frame: Frame, point: f64) -> Self {
+    pub fn new(view: View, radius: f32, frame: Frame) -> Self {
         Self {
             view,
             radius,
             frame,
-            point,
             still: false,
             fingers: Vec::new(),
             grip: None,
@@ -109,8 +107,8 @@ impl Control {
     }
 
     /// Another size of the picture, or the interface covers another part of it.
-    pub fn fit(&mut self, frame: Frame, point: f64) {
-        (self.frame, self.point) = (frame, point);
+    pub fn fit(&mut self, frame: Frame) {
+        self.frame = frame;
         self.grab();
     }
 
@@ -165,7 +163,7 @@ impl Control {
         finger.at = [x.into(), y.into()];
         let at = finger.at;
         if let Some(press) = &self.press {
-            if far(at, press.at) * self.point < press.slop {
+            if far(at, press.at) * self.frame.point < press.slop {
                 return;
             }
             self.press = None;
@@ -233,7 +231,7 @@ impl Control {
     /// Points per second of the swing in the middle of the picture.
     fn speed(&self) -> f64 {
         let [east, south] = self.gear(0.);
-        (self.swing[0] * east).hypot(self.swing[1] * south) / FADE * self.point
+        (self.swing[0] * east).hypot(self.swing[1] * south) / FADE * self.frame.point
     }
 
     fn middle(&self) -> [f64; 2] {
@@ -277,7 +275,7 @@ impl Control {
     /// An arrow key: the view goes `east` and `north`, each -1 to 1.
     pub fn turn(&mut self, east: f64, north: f64) {
         self.flight = None;
-        let step = NUDGE * self.side();
+        let step = NUDGE * self.frame.side();
         let gear = self.gear(SLIP);
         for (i, way) in [east, north].into_iter().enumerate() {
             let most = step / gear[i];
@@ -383,11 +381,6 @@ impl Control {
         [width as f64 / 2., height as f64 / 2. - f64::from(self.camera(zoom).shift)]
     }
 
-    fn side(&self) -> f64 {
-        let Frame { width, height, above, below } = self.frame;
-        (width as f64).min(height as f64 - above - below)
-    }
-
     /// The camera over longitude and latitude 0: all others are this one, turned.
     fn camera(&self, zoom: f64) -> Camera {
         Camera::new(View { zoom, ..View::default() }, self.radius, self.frame, None)
@@ -446,7 +439,7 @@ impl Control {
         self.view.zoom = zoom;
         let Some(Grip { at, ground }) = self.grip else { return };
         let gear = self.gear(SLIP);
-        let way = far(at, to) + (zoom - from.zoom).abs() * self.side();
+        let way = far(at, to) + (zoom - from.zoom).abs() * self.frame.side();
         let most = HASTE * way / f64::from(self.camera(zoom).scale * self.radius).to_radians();
         let aimed = ground.and_then(|ground| self.aim(self.view, to, ground)).filter(|v| {
             v.lat.abs() <= POLE && (v.lat - from.lat).abs() <= most && short(v.lon - from.lon).abs() <= most

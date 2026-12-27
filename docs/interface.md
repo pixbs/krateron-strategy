@@ -12,7 +12,9 @@ All numbers here are pixels of the picture, unless they say otherwise. Names in 
 
 `W`, `H`: the screen in its own pixels, `dpr` of them to a CSS pixel.
 
-- `k = max(1, min(floor(sqrt(W·H / 140000)), floor(W / 260)))`: so many screen pixels to a pixel of the picture. So there are always about as many pixels to draw, and five columns always fit.
+- `k`: so many screen pixels to a pixel of the picture, as many as the screens allow, at least 1.
+  - Higher than wide: `min(floor(W / 260), floor(H / 370))`. So five columns fit, and the skills with their plate.
+  - Else: `min(floor(sqrt(W·H / 140000)), floor(W / 260))`. So there are about 140,000 pixels, and the store stands beside the goal.
 - The picture is `ceil(W/k) × ceil(H/k)` and hangs on the lower left corner.
 - **Upright**: higher than wide. **Big** letters and signs: upright, and a pixel is smaller than 2 CSS pixels. Else small.
 
@@ -20,11 +22,17 @@ All numbers here are pixels of the picture, unless they say otherwise. Names in 
 |---|---|---|---|
 | Phone 390 × 844, dpr 2 | 3 | 260 × 563 | 78 CSS pixels |
 | Phone 390 × 844, dpr 3 | 4 | 293 × 633 | 69 |
-| Tablet 820 × 1180, dpr 2 | 5 | 328 × 472 | 130 |
+| Window 585 × 745, dpr 2 | 4 | 293 × 373 | 104 |
+| Window 768 × 1024, dpr 2 | 5 | 308 × 410 | 130 |
+| Window 768 × 1024, dpr 1 | 2 | 384 × 512 | 104 |
+| Tablet 820 × 1180, dpr 2 | 6 | 274 × 394 | 156 |
+| Window 1100 × 800, dpr 1 | 2 | 550 × 400 | 104 |
 | Desktop 1440 × 900 | 3 | 480 × 300 | 156 |
 | Desktop 1920 × 1080 | 3 | 640 × 360 | 156 |
 
 The smallest column of the 15 screens that were tried is 52 CSS pixels wide.
+
+- **Low**: upright, and less than 430 pixels between what the device covers. There Whin's words end 10 above `up`, not 40. The tiers of the skills are 65 apart, their plate lies 24 below the lowest, its scene is 72 wide.
 
 ## Zones
 

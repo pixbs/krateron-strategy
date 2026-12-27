@@ -49,7 +49,7 @@ fn every_rank_has_every_pose_on_every_kind_of_tile() {
     }
 }
 
-const FRAME: Frame = Frame { width: 260, height: 563, above: 60., below: 90. };
+const FRAME: Frame = Frame { width: 260, height: 563, above: 60., below: 90., point: 2. };
 
 fn globe(n: usize) -> (World, Vec<Stand>, Globe) {
     let (world, _) = open(n);

@@ -505,13 +505,14 @@ impl Shown {
 
     fn paint(&mut self) -> Picture {
         let [_, _, width, height] = self.place;
-        let frame = Frame { width: width as usize, height: height as usize, above: 0., below: 0. };
+        let frame =
+            Frame { width: width as usize, height: height as usize, above: 0., below: 0., point: 1.5 };
         self.stage.aside(0., near(frame));
         match self.now {
             None => self.stage.show(&self.turns[0].before, &Marks::default()),
             Some((turn, beat)) => self.turns[turn].show(&mut self.stage, beat),
         }
-        self.stage.step(0., Room { x: 0, y: 0, frame, point: 1. }, true);
+        self.stage.step(0., Room { x: 0, y: 0, frame }, true);
         let mut picture = Picture::new(frame.width, frame.height, Tone::Glacier);
         self.stage.draw(&mut picture);
         if let Some((turn, beat)) = self.now {

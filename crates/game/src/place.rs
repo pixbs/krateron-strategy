@@ -165,9 +165,14 @@ pub(crate) fn square(zones: &Zones) -> [i32; 3] {
 /// The picture of a planet that is seen whole, with a third more above it for what stands there.
 pub(crate) fn room(size: i32, zones: &Zones) -> Room {
     let above = size / 3;
-    let frame =
-        Space { width: size as usize, height: (size + above) as usize, above: above.into(), below: 0. };
-    Room { x: 0, y: 0, frame, point: zones.points.into() }
+    let frame = Space {
+        width: size as usize,
+        height: (size + above) as usize,
+        above: above.into(),
+        below: 0.,
+        point: zones.points.into(),
+    };
+    Room { x: 0, y: 0, frame }
 }
 
 /// A picture that stands still: for scenes of single parts.

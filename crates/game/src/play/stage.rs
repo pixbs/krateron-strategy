@@ -55,8 +55,6 @@ pub(crate) struct Room {
     pub x: i32,
     pub y: i32,
     pub frame: Frame,
-    /// Points for each pixel.
-    pub point: f64,
 }
 
 impl Room {
@@ -65,8 +63,9 @@ impl Room {
         let (above, below) =
             if zones.upright { (zones.top + 52, column::up(zones.big, zones.bottom) + 36) } else { (26, 6) };
         let (width, height) = (zones.width as usize, zones.height as usize);
-        let frame = Frame { width, height, above: above.into(), below: below.into() };
-        Self { x: 0, y: 0, frame, point: zones.points.into() }
+        let frame =
+            Frame { width, height, above: above.into(), below: below.into(), point: zones.points.into() };
+        Self { x: 0, y: 0, frame }
     }
 }
 
@@ -148,7 +147,7 @@ impl Stage {
     }
 
     fn with(globe: Globe, n: usize, places: Vec<usize>, ids: Vec<TileId>, middle: Vec3, back: Turn) -> Self {
-        let frame = Frame { width: 1, height: 1, above: 0., below: 0. };
+        let frame = Frame { width: 1, height: 1, above: 0., below: 0., point: 1. };
         let radius = radius(n) as f32;
         Self {
             globe,
@@ -158,7 +157,7 @@ impl Stage {
             middle,
             home: middle,
             back,
-            control: Control::new(View::default(), radius, frame, 1.),
+            control: Control::new(View::default(), radius, frame),
             room: None,
             picture: Picture::new(0, 0, Tone::Glacier),
             seen: View::default(),
@@ -292,8 +291,8 @@ impl Stage {
 
     /// The nearest view to this one, and as near, that shows these tiles whole.
     fn clear(&self, from: View, tiles: &[usize]) -> Option<View> {
-        let Room { frame, point, .. } = self.room?;
-        let control = Control::new(from, radius(self.n) as f32, frame, point);
+        let Room { frame, .. } = self.room?;
+        let control = Control::new(from, radius(self.n) as f32, frame);
         self.globe.clear_view(&control, frame, tiles)
     }
 
@@ -436,7 +435,7 @@ impl Stage {
         if self.room != Some(room) {
             self.room = Some(room);
             self.stale = true;
-            self.control.fit(room.frame, room.point);
+            self.control.fit(room.frame);
             if self.untouched {
                 let (east, near) = self.aside;
                 let view = self.opens(near);
@@ -625,7 +624,7 @@ impl Stage {
         let camera = Camera::new(view, radius, room.frame, None);
         // Straight ahead, for how near the planet is must not hang on where the tile is now.
         let away = (camera.eye - camera.eye.unit() * radius).length();
-        f64::from(apart / beside.len() as f32 * camera.focal / away * radius) * room.point
+        f64::from(apart / beside.len() as f32 * camera.focal / away * radius) * room.frame.point
     }
 }
 
@@ -839,10 +838,15 @@ fn towers(near: f64) -> Box<dyn Place> {
 /// A square for the planet and what stands on it above, its middle in per cent of the picture.
 fn small_room(zones: &Zones, size: i32, x: i32, y: i32) -> Room {
     let above = size / 3;
-    let frame =
-        Frame { width: size as usize, height: (size + above) as usize, above: above.into(), below: 0. };
+    let frame = Frame {
+        width: size as usize,
+        height: (size + above) as usize,
+        above: above.into(),
+        below: 0.,
+        point: zones.points.into(),
+    };
     let (x, y) = (zones.width * x / 100 - size / 2, zones.height * y / 100 - size / 2 - above);
-    Room { x, y, frame, point: zones.points.into() }
+    Room { x, y, frame }
 }
 
 fn choosing() -> Box<dyn Place> {
@@ -953,6 +957,34 @@ mod tests {
             };
             let low = high(true)[0];
             assert!(high(false).iter().all(|y| *y > low), "level {}: a rival lies lower", level.id);
+        }
+    }
+
+    #[test]
+    fn a_planet_is_near_on_every_screen() {
+        let screens = [
+            (780, 1688, 2., [47., 0., 34., 0.]),
+            (1170, 2532, 3., [47., 0., 34., 0.]),
+            (1640, 2360, 2., [24., 0., 20., 0.]),
+            (1440, 900, 1., [0.; 4]),
+            (1920, 1080, 1., [0.; 4]),
+            (1170, 1490, 2., [0.; 4]),
+            (768, 1024, 1., [0.; 4]),
+            (1536, 2048, 2., [0.; 4]),
+            (1100, 800, 1., [0.; 4]),
+            (2200, 1600, 2., [0.; 4]),
+        ];
+        for (width, height, density, covered) in screens {
+            let frame = Room::of(&Zones::new(&Screen { width, height, density, covered })).frame;
+            let free = (frame.width as f64).min(frame.height as f64 - frame.above - frame.below);
+            for n in 2..=6 {
+                let radius = radius(n);
+                let near = Camera::new(View { zoom: 1., ..View::default() }, radius as f32, frame, None);
+                let scale = f64::from(near.scale);
+                let case = format!("size {n} on {width} x {height}: {scale}");
+                assert!(n > 3 || 2. * radius * scale >= free * 2. / 3., "{case}");
+                assert!(n < 4 || 62. / 3. * scale * frame.point >= 92.9, "{case}");
+            }
         }
     }
 
@@ -1131,7 +1163,7 @@ mod tests {
         let state = &campaign()[2].first;
         let mut stage = Stage::new(state);
         stage.step(0., room(), true);
-        let Frame { width, height, above, below } = room().frame;
+        let Frame { width, height, above, below, .. } = room().frame;
         let (x, y) = (width as f32 / 2., (height as f64 + above - below) as f32 / 2.);
         stage.input(Input::Press { id: 1, x, y });
         let tapped = stage.input(Input::Release { id: 1, x, y }).expect("the planet lies in the middle");
@@ -1210,11 +1242,11 @@ mod tests {
             for _ in 0..count {
                 let state = any(&first, n, &mut random);
                 let mut stage = Stage::new(&state);
-                let frame = Frame { width: 130, height: 200, above: 20., below: 40. };
-                stage.step(0., Room { x: -10, y: 30, frame, point: 2. }, random.chance(50));
+                let frame = Frame { width: 130, height: 200, above: 20., below: 40., point: 2. };
+                stage.step(0., Room { x: -10, y: 30, frame }, random.chance(50));
                 stage.show(&state, &Marks { chosen: Some(random.pick(&[0, 7, 20])), ..Marks::default() });
                 stage.input(Input::Wheel { x: 50., y: 90., notches: 3. });
-                stage.step(0.2, Room { x: -10, y: 30, frame, point: 2. }, true);
+                stage.step(0.2, Room { x: -10, y: 30, frame }, true);
                 let mut picture = Picture::new(100, 180, Tone::Glacier);
                 stage.draw(&mut picture);
                 assert!(picture.tones.iter().any(|tone| *tone != Tone::Glacier), "n = {n}: nothing but sky");

@@ -340,8 +340,9 @@ impl Ending {
             height: zones.height as usize,
             above: above.into(),
             below: below.into(),
+            point: zones.points.into(),
         };
-        Room { x: x - width / 2, y: 0, frame, point: zones.points.into() }
+        Room { x: x - width / 2, y: 0, frame }
     }
 
     /// Goes on by some seconds. True if there is a new picture.
