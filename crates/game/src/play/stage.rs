@@ -76,9 +76,15 @@ pub(crate) struct Stage {
     /// What lies in the middle at first, and the bases around it.
     middle: Vec3,
     bases: Vec<Vec3>,
+    /// From the planet back to where the rules have its tiles.
+    back: Turn,
     control: Control,
     room: Option<Room>,
     picture: Picture,
+    /// The view of this picture.
+    seen: View,
+    /// Where to go back to from the whole planet.
+    near: Option<View>,
     /// Nobody has moved the planet yet.
     untouched: bool,
     /// Degrees further round than it opens, and the part of the way nearer.
@@ -106,14 +112,14 @@ pub(crate) struct Stage {
 impl Stage {
     pub fn new(state: &State) -> Self {
         let tiles = sphere(state.n);
-        let Opening { places, middle } = Opening::of(state, &tiles);
+        let Opening { places, middle, back } = Opening::of(state, &tiles);
         let mut ids = vec![0; places.len()];
         places.iter().enumerate().for_each(|(id, place)| ids[*place] = id);
         let stands = ids.iter().map(|id| stand(state, *id)).collect();
         let base = |(_, tile): &(usize, &rules::Tile)| tile.cover == Cover::Base;
         let bases: Vec<usize> =
             state.tiles.iter().enumerate().filter(base).map(|(id, _)| places[id]).collect();
-        let mut new = Self::with(Globe::new(state.n, stands), state.n, places, ids, middle);
+        let mut new = Self::with(Globe::new(state.n, stands), state.n, places, ids, middle, back);
         new.bases = bases.into_iter().map(|place| new.globe.up(place)).collect();
         new
     }
@@ -121,10 +127,12 @@ impl Stage {
     /// The look of a level that cannot be played yet.
     pub fn closed(n: usize) -> Self {
         let ids: Vec<usize> = (0..10 * n * n + 2).collect();
-        Self::with(Globe::closed(n), n, ids.clone(), ids, Vec3::new(0., 0., 1.))
+        let axes = [[1., 0., 0.], [0., 1., 0.], [0., 0., 1.]];
+        let back = Turn { from: axes, to: axes };
+        Self::with(Globe::closed(n), n, ids.clone(), ids, Vec3::new(0., 0., 1.), back)
     }
 
-    fn with(globe: Globe, n: usize, places: Vec<usize>, ids: Vec<TileId>, middle: Vec3) -> Self {
+    fn with(globe: Globe, n: usize, places: Vec<usize>, ids: Vec<TileId>, middle: Vec3, back: Turn) -> Self {
         let frame = Frame { width: 1, height: 1, above: 0., below: 0. };
         let radius = radius(n) as f32;
         Self {
@@ -134,9 +142,12 @@ impl Stage {
             n,
             middle,
             bases: Vec::new(),
+            back,
             control: Control::new(View::default(), radius, frame, 1.),
             room: None,
             picture: Picture::new(0, 0, Tone::Glacier),
+            seen: View::default(),
+            near: None,
             untouched: true,
             aside: (0., 1.),
             chosen: None,
@@ -176,6 +187,9 @@ impl Stage {
             chosen: marks.chosen.map(|id| self.places[id]),
             rings: place(&marks.rings),
             side: marks.side,
+            hits: place(&marks.hits),
+            guarded: place(&marks.guarded),
+            theirs: place(&marks.theirs),
             stones: place(&marks.stones),
             realm: place(&marks.realm),
             flash: place(&marks.flash),
@@ -187,7 +201,10 @@ impl Stage {
             let seen = self.room.is_some_and(|room| {
                 self.globe.clear_view(&self.control, room.frame, &[unit]) == Some(self.control.view())
             });
-            self.wanted = if seen { Vec::new() } else { [&[unit], &turned.rings[..]].concat() };
+            let his = |id: &&TileId| state.tiles[**id].side.is_some_and(|side| side as u8 + 1 == marks.side);
+            let theirs = marks.theirs.iter().filter(|id| !his(id));
+            let takes = marks.rings.iter().chain(&marks.hits).chain(theirs).map(|id| self.places[*id]);
+            self.wanted = if seen { Vec::new() } else { [unit].into_iter().chain(takes).collect() };
         }
         self.chosen = chosen;
         self.stale = true;
@@ -200,6 +217,37 @@ impl Stage {
             self.aside = (east, near);
             self.room = None;
         }
+    }
+
+    /// What lies in the middle of the picture. For tiles where the rules have them, `sphere(n)[id].ground.up`: the
+    /// directions that go right and up in the picture, and that of the middle itself.
+    pub fn view(&self) -> [Vec3; 3] {
+        let (lon, lat) = (self.seen.lon.to_radians(), self.seen.lat.to_radians());
+        let middle = [lat.cos() * lon.sin(), lat.sin(), lat.cos() * lon.cos()];
+        let right = [lon.cos(), 0., -lon.sin()];
+        [right, cross(middle, right), middle].map(|way| small(self.back.of(way)))
+    }
+
+    /// Out to the whole planet, or back to where it was before.
+    pub fn whole(&mut self, out: bool) {
+        let view = self.control.view();
+        let near = self.near.take();
+        let to = if out {
+            self.near = near.or(Some(view));
+            Some(View { zoom: 0., ..view })
+        } else {
+            near
+        };
+        if let Some(to) = to {
+            (self.untouched, self.hurry) = (false, 1);
+            self.control.fly(to);
+        }
+    }
+
+    /// The planet still comes nearer at the start of a match: no column stands. All input is handed to `tap` then. A
+    /// touch ends it there, and that finger gives no tile.
+    pub fn arrives(&self) -> bool {
+        false
     }
 
     /// The planet turns by the least that shows what is wanted.
@@ -299,7 +347,8 @@ impl Stage {
             self.last = Last::Drew;
         }
         let time = (beat(self.time) / GLOW) as f32;
-        self.picture = self.globe.paint(self.control.view(), room.frame, time, !still, still);
+        self.seen = self.control.view();
+        self.picture = self.globe.paint(self.seen, room.frame, time, !still, still);
         self.stale = false;
         true
     }
@@ -423,6 +472,8 @@ fn stand(state: &State, id: TileId) -> Stand {
         Cover::Panels => Kind::Panels,
         Cover::Drill => Kind::Drill,
         Cover::Spires => Kind::Spires,
+        Cover::Tower => Kind::Tower { high: false },
+        Cover::High => Kind::Tower { high: true },
     };
     let pose = |acted| if acted { Pose::Done } else { Pose::Ready(0) };
     let unit = tile.unit.map(|unit| Unit { rank: unit.rank as u8, pose: pose(unit.acted) });
@@ -452,6 +503,7 @@ fn zoom(n: usize, room: Room) -> f64 {
 struct Opening {
     places: Vec<usize>,
     middle: Vec3,
+    back: Turn,
 }
 
 impl Opening {
@@ -484,7 +536,8 @@ impl Opening {
         let fits = turns.iter().filter(|turn| turn.of(middle)[1].abs() < HIGHEST);
         let best = fits.max_by(|a, b| gap(a).total_cmp(&gap(b))).unwrap_or(&turns[0]);
         let places = (0..tiles.len()).map(|id| tile_at(tiles, best.of(up(id)), None).id).collect();
-        Self { places, middle: small(best.of(middle)) }
+        let back = Turn { from: best.to, to: best.from };
+        Self { places, middle: small(best.of(middle)), back }
     }
 }
 
@@ -626,6 +679,23 @@ fn behind() -> Box<dyn Place> {
     Box::new(Planets(vec![(stage, Room::of)]))
 }
 
+/// Red, yellow, green and blue from the left. From above: high towers, the same with a unit, a base with a drill and
+/// spires, towers with a unit, towers. Between them one of each kind is nobody's.
+const TOWERS: &str = "planet 6\nsides red yellow green blue\n\
+    land 11 12 16 17 20 21 23 24 26 127-131 133-147 312-315 325 328 330 331\n\
+    red 139 140 325 328 136 131\nyellow 147 146 135 130\ngreen 26 24 134 128\nblue 23 20 133 127\n\
+    base 139\ndrill 140\nspires 138\nhigh 325 147 26 23 328 146 145 24 20\n\
+    tower 136 135 134 133 131 130 129 128 127\n\
+    red rank1 328\nred rank2 136\nyellow rank2 146!\nyellow rank1 135\n\
+    green rank3 24\ngreen rank1 134!\nblue rank1 20\nblue rank3 133";
+
+fn towers(near: f64) -> Box<dyn Place> {
+    let state = TOWERS.parse().expect("a scene has a state that can be read");
+    let mut stage = Stage::new(&state);
+    stage.aside(0., near);
+    Box::new(Planets(vec![(stage, Room::of)]))
+}
+
 /// A square for the planet and what stands on it above, its middle in per cent of the picture.
 fn small_room(zones: &Zones, size: i32, x: i32, y: i32) -> Room {
     let above = size / 3;
@@ -664,6 +734,8 @@ pub(crate) const SCENES: &[Scene] = &[
     ("planet-17", || level(17)),
     ("planet-behind", behind),
     ("planets", choosing),
+    ("towers", || towers(1.)),
+    ("towers-far", || towers(0.)),
 ];
 
 #[cfg(test)]
@@ -945,5 +1017,28 @@ mod tests {
         stage.step(0., room, true);
         let back = stage.control.view();
         assert!((back.lon - opens.lon).abs() < 0.1 && (back.lat - opens.lat).abs() < 0.1, "{back:?}");
+    }
+
+    #[test]
+    fn the_view_tells_where_each_tile_lies_in_the_picture() {
+        let state = &campaign()[16].first;
+        let mut stage = Stage::new(state);
+        stage.aside(40., 0.);
+        stage.step(0., room(), true);
+        let tiles = sphere(state.n);
+        let [right, up, middle] = stage.view();
+        let along = |id: TileId, way: Vec3| small(tiles[id].ground.up).dot(way);
+        let there: Vec<_> = (0..tiles.len()).filter_map(|id| Some((id, stage.at(id, 0.)?))).collect();
+        let nearest = there.iter().max_by(|(a, _), (b, _)| along(*a, middle).total_cmp(&along(*b, middle)));
+        let Room { frame, .. } = room();
+        let (_, [x, y]) = nearest.expect("the planet is in the picture");
+        assert!((x - frame.width as i32 / 2).abs() < 25);
+        assert!((y - (frame.height as f64 + frame.above - frame.below) as i32 / 2).abs() < 25);
+        for ((a, [ax, ay]), (b, [bx, by])) in there.iter().zip(&there[1..]) {
+            let east = along(*b, right) - along(*a, right);
+            let north = along(*b, up) - along(*a, up);
+            assert!(east.abs() < 0.2 || (east > 0.) == (bx > ax), "{a} and {b}");
+            assert!(north.abs() < 0.2 || (north > 0.) == (by < ay), "{a} and {b}");
+        }
     }
 }

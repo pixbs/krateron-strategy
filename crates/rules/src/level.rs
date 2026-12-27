@@ -39,6 +39,22 @@ pub struct Level {
     pub rivals: Vec<Rival>,
     /// The first moment, all but the random generator.
     pub first: State,
+    /// What the win gives, by its word: a skill or a part of free play.
+    pub gives: Option<String>,
+    /// What the map says. `|` breaks the line.
+    pub card: Option<String>,
+    /// Whin: the moment, then his words. Several of one moment follow each other.
+    pub says: Vec<(String, String)>,
+    /// The good number of turns.
+    pub par: Option<u32>,
+    /// For the first win.
+    pub coins: u32,
+    /// The level of 1.1 whose win counts as a win here.
+    pub was: Option<u32>,
+    /// Lines that take the place of others when it is played hard.
+    pub hard: Vec<String>,
+    /// It is finished: the bots test it.
+    pub checked: bool,
 }
 
 /// The first state of a match. Every `random` is another match.
@@ -65,6 +81,14 @@ pub fn read_levels(text: &str) -> Result<Vec<Level>, Mistake> {
                 line: None,
                 rivals: Vec::new(),
                 first: blank(),
+                gives: None,
+                card: None,
+                says: Vec::new(),
+                par: None,
+                coins: 0,
+                was: None,
+                hard: Vec::new(),
+                checked: false,
             });
             heads.push((line, [Store { ore: 5, energy: 5 }; 4]));
             continue;

@@ -3,6 +3,7 @@
 pub mod chance;
 pub mod city;
 pub mod land;
+pub mod lift;
 pub mod marks;
 pub mod materials;
 pub mod mesh;
@@ -12,6 +13,8 @@ pub mod panels;
 pub mod sea;
 pub mod sphere;
 pub mod spires;
+pub mod ticks;
+pub mod tower;
 pub mod units;
 pub mod world;
 
@@ -170,10 +173,12 @@ impl Globe {
         let (world, maker) = (&self.world, &mut self.ground);
         maker.clear();
         land::land(world, maker);
+        ticks::ticks(world, maker);
         self.built = Built::begin(&maker.mesh);
         city::build(world, maker);
         panels::panels(world, maker);
         spires::spires(world, maker);
+        tower::towers(world, maker);
         self.built.end(&maker.mesh);
         net::build(world, maker);
     }
@@ -193,6 +198,7 @@ impl Globe {
             marks(&self.world, &mut self.top, &self.marks, camera.scale.into(), &open);
             units::units(&self.world, &mut self.top);
             moving::top(&self.world, &mut self.top, &self.moves, camera.right);
+            lift::lift(&mut self.top.mesh, &self.world, &self.marks);
         }
         let camera = self.camera.insert(camera);
         let layers = [self.moved.as_ref().unwrap_or(&self.ground.mesh), &self.sea.mesh, &self.top.mesh];
@@ -237,7 +243,7 @@ impl Globe {
             return self.pixel(id, [x, y, 0.]).map(|[x, y]| [x, y - above]);
         }
         let [x, y] = self.at(id, LOW)?;
-        if !matches!(self.world.sites[id].kind, Kind::Base | Kind::Drill) {
+        if !tall(self.world.sites[id].kind) {
             return Some([x, y]);
         }
         let roof =
@@ -250,7 +256,7 @@ impl Globe {
         self.planet.tiles[id].up
     }
 
-    /// The nearest view, as near as now, that has all these tiles in the picture and no base or drill before them.
+    /// The nearest view, as near as now, that has all these tiles in the picture and no base, drill or tower before them.
     pub fn clear_view(&self, control: &Control, frame: Frame, tiles: &[usize]) -> Option<View> {
         let ups: Vec<Vec3> = tiles.iter().map(|id| self.up(*id)).collect();
         let walls = self.walls(tiles);
@@ -272,14 +278,14 @@ impl Globe {
         })
     }
 
-    /// The sides of the blocks that a base or a drill is from far away, for all that stand near these tiles.
+    /// The sides of the blocks that a base, a drill or a tower is from far away, for all that stand near these tiles.
     fn walls(&self, tiles: &[usize]) -> Vec<Wall> {
         let near = |id: usize| {
             tiles.iter().any(|t| self.up(*t).dot(self.up(id)) * self.planet.radius > self.planet.radius - 25.)
         };
-        let tall = |id: usize| matches!(self.world.sites[id].kind, Kind::Base | Kind::Drill) && near(id);
+        let hides = |id: usize| tall(self.world.sites[id].kind) && near(id);
         let mesh = &self.ground.mesh;
-        let faces = mesh.faces.iter().filter(|f| f.only == Only::Far && tall(f.tile.into()));
+        let faces = mesh.faces.iter().filter(|f| f.only == Only::Far && hides(f.tile.into()));
         let wall = |f: &crate::Face| {
             let points = &mesh.points[f.first as usize..][..f.count.into()];
             Wall { tile: f.tile.into(), normal: f.normal, points: points.iter().map(|p| p.at).collect() }
@@ -294,6 +300,11 @@ impl Globe {
         let free = |p: &Vec3| !walls.iter().any(|wall| wall.tile != id && wall.stops(*p, eye));
         places.filter(free).count() >= ENOUGH
     }
+}
+
+/// Whether what stands there is high enough to hide a tile.
+fn tall(kind: Kind) -> bool {
+    matches!(kind, Kind::Base | Kind::Drill | Kind::Tower { .. })
 }
 
 struct Wall {

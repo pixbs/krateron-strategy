@@ -28,16 +28,24 @@ impl std::error::Error for Mistake {}
 const SIDES: [(&str, Side); 4] =
     [("red", Side::Red), ("yellow", Side::Yellow), ("green", Side::Green), ("blue", Side::Blue)];
 const RANKS: [(&str, Rank); 3] = [("rank1", Rank::One), ("rank2", Rank::Two), ("rank3", Rank::Three)];
-const COVERS: [(&str, Cover); 4] =
-    [("base", Cover::Base), ("panels", Cover::Panels), ("drill", Cover::Drill), ("spires", Cover::Spires)];
-const PURCHASES: [(&str, Purchase); 5] = [
+const COVERS: [(&str, Cover); 6] = [
+    ("base", Cover::Base),
+    ("panels", Cover::Panels),
+    ("drill", Cover::Drill),
+    ("spires", Cover::Spires),
+    ("tower", Cover::Tower),
+    ("high", Cover::High),
+];
+const PURCHASES: [(&str, Purchase); 7] = [
     ("unit", Purchase::Unit),
     ("rank2", Purchase::Rank2),
     ("rank3", Purchase::Rank3),
     ("panels", Purchase::Panels),
     ("drill", Purchase::Drill),
+    ("tower", Purchase::Tower),
+    ("high", Purchase::High),
 ];
-const SKILLS: [(&str, Skill); 9] = [
+const SKILLS: [(&str, Skill); 11] = [
     ("rank2", Skill::Rank2),
     ("guard", Skill::Guard),
     ("rank3", Skill::Rank3),
@@ -47,6 +55,8 @@ const SKILLS: [(&str, Skill); 9] = [
     ("drill", Skill::Drill),
     ("harvest", Skill::Harvest),
     ("deep", Skill::Deep),
+    ("tower", Skill::Tower),
+    ("high", Skill::High),
 ];
 
 const WATER: Tile = Tile { land: false, side: None, cover: Cover::Empty, base_born: None, unit: None };
@@ -117,7 +127,8 @@ pub(crate) fn blank() -> State {
         turn: 0,
         side: Side::Red,
         sides: vec![Side::Red],
-        allow: PURCHASES.map(|(_, purchase)| purchase).to_vec(),
+        // Towers exist only where a level lists them.
+        allow: PURCHASES[..5].iter().map(|(_, purchase)| *purchase).collect(),
         skills: Vec::new(),
         learnt: Default::default(),
         again: Default::default(),

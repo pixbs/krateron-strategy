@@ -7,8 +7,8 @@ use rules::{Level, campaign};
 
 use super::Play;
 use super::hud::Zones;
-use crate::match_::Match;
-use crate::place::{Frame, Place, Shared};
+use crate::match_::{Match, find};
+use crate::place::{Frame, Go, Place, Shared};
 use crate::save::Settings;
 use crate::scenes::Scene;
 use crate::{Control, Input, Key, Sound};
@@ -44,8 +44,8 @@ pub(crate) enum Paused {
     Past,
     /// The match stands still.
     Held,
-    /// To the levels.
-    Levels,
+    /// Out of the match.
+    Go(Go),
 }
 
 /// The columns of the pause. While it is open the match gets no input and no time.
@@ -121,7 +121,7 @@ fn under(shared: &Shared, x: f32, y: f32) -> Option<Item> {
 /// The level of the match that is played.
 fn level(shared: &Shared) -> Option<&Level> {
     let id = shared.save.playing.as_ref()?.level();
-    shared.levels.iter().find(|level| level.id == id)
+    find(&shared.levels, id)
 }
 
 impl Pause {
@@ -190,7 +190,7 @@ impl Pause {
         let still = shared.still;
         let settings = &mut shared.save.settings;
         match item {
-            Item::Levels => return Paused::Levels,
+            Item::Levels => return Paused::Go(Go::Map),
             Item::Play => {
                 self.leaves = Some(0.0);
                 return Paused::Held;

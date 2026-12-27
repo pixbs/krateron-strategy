@@ -70,9 +70,10 @@ canvas.addEventListener('wheel', (event) => {
   wake()
 }, { passive: false })
 
-const KEYS = { ArrowLeft: 0, ArrowRight: 1, ArrowUp: 2, ArrowDown: 3, Enter: 4, Escape: 5, Backspace: 6, Tab: 7, ' ': 8 }
+const KEYS = { ArrowLeft: 0, ArrowRight: 1, ArrowUp: 2, ArrowDown: 3, Enter: 4, Escape: 5, Backspace: 6, Tab: 7, ' ': 8 }, LETTERS = { m: 9, h: 10 }
 canvas.addEventListener('keydown', (event) => {
-  const undo = event.key.toLowerCase() === 'z' && (event.ctrlKey || event.metaKey), key = undo ? 6 : KEYS[event.key]
+  const letter = event.key.toLowerCase(), held = event.ctrlKey || event.metaKey
+  const key = held && letter === 'z' ? 6 : KEYS[event.key] ?? (held || event.altKey ? undefined : LETTERS[letter])
   if (key === undefined || (event.key === 'Tab' && event.shiftKey)) return
   event.preventDefault()
   game.key(key)

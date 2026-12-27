@@ -57,6 +57,9 @@ pub enum Cover {
     Panels,
     Drill,
     Spires,
+    Tower,
+    /// A high tower.
+    High,
 }
 
 /// What a side can buy. A level says which of them exist.
@@ -67,6 +70,9 @@ pub enum Purchase {
     Rank3,
     Panels,
     Drill,
+    Tower,
+    /// A tower made high.
+    High,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

@@ -172,6 +172,7 @@ fn old(command: &Command) -> String {
         Command::Rank(at) => format!("u {at}"),
         Command::Panels(at) => format!("f {at}"),
         Command::Drill(at) => format!("t {at}"),
+        Command::Tower(_) | Command::High(_) => unreachable!("the old game has no towers"),
         Command::Learn(..) | Command::Again(_) => unreachable!("the old game has no skills"),
         Command::End => "e".into(),
     }
@@ -198,6 +199,7 @@ fn check_stars(state: &State, step: &Value, place: &str) {
             Command::Unit(at) | Command::Panels(at) | Command::Drill(at) => {
                 bases.extend(realm(state, at).unwrap().base);
             }
+            Command::Tower(_) | Command::High(_) => unreachable!("the old game has no towers"),
             Command::Learn(..) | Command::Again(_) => unreachable!("the old game has no skills"),
             Command::End => {}
         }

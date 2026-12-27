@@ -95,8 +95,19 @@ pub extern "C" fn wheel(x: f32, y: f32, notches: f32) {
 
 #[unsafe(no_mangle)]
 pub extern "C" fn key(number: u32) {
-    let keys =
-        [Key::Left, Key::Right, Key::Up, Key::Down, Key::Accept, Key::Back, Key::Undo, Key::Next, Key::End];
+    let keys = [
+        Key::Left,
+        Key::Right,
+        Key::Up,
+        Key::Down,
+        Key::Accept,
+        Key::Back,
+        Key::Undo,
+        Key::Next,
+        Key::End,
+        Key::Whole,
+        Key::Hard,
+    ];
     if let Some(key) = keys.get(number as usize) {
         input(Input::Key(*key));
     }

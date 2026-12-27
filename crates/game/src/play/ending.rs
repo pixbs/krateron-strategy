@@ -11,7 +11,7 @@ use rules::{Cover, FREE, Level, Rank, Side, State, TileId, neighbours};
 
 use super::hud::Zones;
 use super::stage::{Room, Stage};
-use crate::match_::{Match, PLAYER};
+use crate::match_::{Match, PLAYER, begin, find};
 use crate::place::{Frame, Go, Place, Shared};
 use crate::scenes::Scene;
 use crate::sound::Sound;
@@ -42,7 +42,7 @@ pub(crate) enum Ended {
     Held,
     /// Another match stands in `shared.save.playing`.
     Begun,
-    Levels,
+    Go(Go),
     Pause,
 }
 
@@ -141,7 +141,7 @@ impl Ending {
         let game = shared.save.playing.as_ref()?;
         let winner = game.winner()?;
         let (level, state) = (game.level(), game.state().clone());
-        let name = shared.levels.iter().find(|known| known.id == level)?.title.clone();
+        let name = find(&shared.levels, level)?.title.clone();
         let free = level >= FREE;
         let last = !free && shared.levels.iter().all(|known| known.id <= level || known.id >= FREE);
         let won = winner == PLAYER;
@@ -418,7 +418,7 @@ impl Ending {
                 let first = if self.won() { Item::Next } else { Item::Again };
                 return self.tap(shared, self.over.unwrap_or(first));
             }
-            Input::Key(Key::Back) => return if self.won() { Ended::Levels } else { Ended::Pause },
+            Input::Key(Key::Back) => return if self.won() { Ended::Go(Go::Map) } else { Ended::Pause },
             _ => return Ended::Past,
         }
         Ended::Held
@@ -426,17 +426,16 @@ impl Ending {
 
     fn tap(&mut self, shared: &mut Shared, item: Item) -> Ended {
         shared.output.sounds.push(Sound::Tap);
-        let place = shared.levels.iter().position(|level| level.id == self.level);
-        let level = place.and_then(|place| shared.levels.get(place + usize::from(item == Item::Next)));
-        let begun = match (item, level) {
-            (Item::Pause, _) => return Ended::Pause,
-            (_, None) => return Ended::Levels,
-            (Item::Easier, Some(level)) => Match::easier(level),
-            (_, Some(level)) => Match::start(level),
+        let hard = shared.save.playing.as_ref().is_some_and(Match::is_hard);
+        let begun = match item {
+            Item::Pause => return Ended::Pause,
+            Item::Next => {
+                let next = shared.levels.iter().skip_while(|level| level.id != self.level).nth(1);
+                next.map(|level| level.id).is_some_and(|next| begin(shared, next, false, false))
+            }
+            Item::Again | Item::Easier => begin(shared, self.level, hard, item == Item::Easier),
         };
-        shared.save.playing = Some(begun);
-        shared.output.save = Some(shared.save.to_string());
-        Ended::Begun
+        if begun { Ended::Begun } else { Ended::Go(Go::Map) }
     }
 
     /// What has the focus, and who has won.
@@ -478,7 +477,7 @@ fn pause(zones: &Zones) -> column::Place {
 
 /// An end that was not played: its level, and the state it came to.
 struct Shown {
-    level: usize,
+    level: u32,
     state: &'static str,
     end: Option<(Ending, Stage)>,
 }
@@ -487,7 +486,8 @@ impl Place for Shown {
     fn input(&mut self, shared: &mut Shared, input: Input) {
         if self.end.is_none() {
             let first = self.state.parse().expect("a scene has a state that can be read");
-            let level = Level { first, ..shared.levels[self.level - 1].clone() };
+            let level = find(&shared.levels, self.level).expect("a scene names a level").clone();
+            let level = Level { first, ..level };
             shared.save.playing = Some(Match::start(&level));
             let stage = Stage::new(&level.first);
             self.end = Ending::of(shared).map(|ending| (ending, stage));
@@ -522,7 +522,7 @@ const LOST: &str = "planet 3\nsides red blue\nwinner blue\nland 2 3 5-9 15 34-43
 
 pub(crate) const SCENES: &[Scene] = &[
     ("win", || Box::new(Shown { level: 1, state: WON, end: None })),
-    ("win-last", || Box::new(Shown { level: rules::campaign().len(), state: WON, end: None })),
+    ("win-last", || Box::new(Shown { level: rules::campaign().len() as u32, state: WON, end: None })),
     ("loss", || Box::new(Shown { level: 10, state: LOST, end: None })),
 ];
 
@@ -578,7 +578,7 @@ mod tests {
 
         let (mut shared, mut ending) = ended(campaign().len(), WON);
         ending.input(&mut shared, Input::Key(Key::Accept));
-        assert_eq!(ending.input(&mut shared, Input::Key(Key::Accept)), Ended::Levels);
+        assert_eq!(ending.input(&mut shared, Input::Key(Key::Accept)), Ended::Go(Go::Map));
     }
 
     #[test]

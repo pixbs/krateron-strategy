@@ -100,7 +100,7 @@ fn colour(character: u8) -> Option<Colour> {
 }
 
 /// The near and the far drawing of a name.
-fn pair(name: &str) -> [&'static Drawing; 2] {
+pub(super) fn pair(name: &str) -> [&'static Drawing; 2] {
     ["near", "far"].map(|size| {
         let is =
             |d: &&(String, Drawing)| d.0.strip_prefix(size).and_then(|n| n.strip_prefix('-')) == Some(name);
@@ -113,7 +113,7 @@ pub(super) fn spot(world: &World, id: usize) -> Point2 {
     let site = &world.sites[id];
     let [east, south] = match site.kind {
         Kind::Drill if WEST.contains(&site.variant) => [-4.1, 5.2],
-        Kind::Drill => [4.1, 5.2],
+        Kind::Drill | Kind::Tower { .. } => [4.1, 5.2],
         Kind::Base => [3., 7.2],
         Kind::Spires => [0., 6.],
         Kind::Sea | Kind::Empty | Kind::Panels => [0., 0.],
@@ -154,10 +154,4 @@ pub(super) fn drawings(Unit { rank, pose }: Unit) -> [&'static Drawing; 2] {
         Pose::Out { done } => format!("{rank}-{}-out", lies(done)),
         Pose::Breaking { done, picture } => format!("{rank}-{}-breaking-{picture}", lies(done)),
     })
-}
-
-/// A stone of shade where a unit would stand.
-pub(super) fn stone(world: &World, maker: &mut Maker, id: usize) {
-    let [near, far] = pair("stone");
-    maker.on(&world.tiles[id]).stamp(spot(world, id), near, far);
 }

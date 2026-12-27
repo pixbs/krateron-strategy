@@ -3,7 +3,7 @@
 use rivals::Mind;
 use rules::{Cover, Logic, Random, Rival, TileId, apply, legal};
 
-use super::tests::{PHONE, Table};
+use super::table::{PHONE, Table};
 use super::*;
 use crate::Screen;
 use crate::save::Save;
@@ -102,6 +102,7 @@ impl Table {
             Command::Unit(at) => buy(self, "Unit", at),
             Command::Panels(at) => buy(self, "Panels", at),
             Command::Drill(at) => buy(self, "Drill", at),
+            Command::Tower(_) | Command::High(_) => unreachable!("no level has towers yet"),
             Command::Learn(..) | Command::Again(_) => unreachable!("no level has skills yet"),
             Command::End => return self.column("End turn"),
         }
@@ -168,7 +169,7 @@ impl Wild {
         }
         let frame = play.frame(shared, seconds, picture);
         if frame.go.is_some() {
-            *play = if shared.save.playing.is_some() { Play::left() } else { Play::start(2) };
+            *play = if shared.save.playing.is_some() { Play::left() } else { Play::start(3, false) };
         }
         self.kept = shared.output.save.take().unwrap_or(std::mem::take(&mut self.kept));
         if frame.go.is_some() { Some(0.0) } else { frame.next }
@@ -317,14 +318,14 @@ fn between(table: &mut Table, count: u32) {
 
 /// Levels one after the other on one screen: up to 11 by who follows the lights, then by the good bot.
 fn campaign(screen: Screen, levels: std::ops::RangeInclusive<u32>) {
-    let mut table = Table::on(screen, Some("rival 3"), Play::start(*levels.start() as usize - 1));
+    let mut table = Table::on(screen, Some("rival 3"), Play::start(*levels.start(), false));
     let (mut count, mut random) = (0, Random(1));
     if *levels.start() == 1 {
         let mut title = Title::new(&table.shared);
         assert!(!title.goes_back() && table.play.goes_back(), "back leaves the app from the title only");
         title.input(&mut table.shared, Input::Press { id: 1, x: 400.0, y: 800.0 });
         let begun = title.frame(&mut table.shared, 0.25, &mut table.picture).go;
-        assert_eq!(begun, Some(Go::Play(0)), "the first start leads into level 1");
+        assert_eq!(begun, Some(Go::Play { level: 1, hard: false }), "the first start leads into level 1");
     }
     for level in levels.clone() {
         for lost in 0.. {

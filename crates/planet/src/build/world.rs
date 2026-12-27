@@ -14,6 +14,9 @@ pub enum Kind {
     Panels,
     Drill,
     Spires,
+    Tower {
+        high: bool,
+    },
 }
 
 /// Which drawing of a unit; the number is that of the picture.

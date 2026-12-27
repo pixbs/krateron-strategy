@@ -72,6 +72,9 @@ fn a_mistake_names_its_line() {
     assert_eq!(with("yellow 1"), "line 8: tile 1 has a side already");
     assert_eq!(with("land 40-42"), "line 8: `40-42`: the tiles of this planet are 0 to 41");
     assert_eq!(with("sprires 3"), "line 8: no line starts with `sprires`");
-    assert_eq!(with("allow tanks"), "line 8: `tanks` is none of: unit, rank2, rank3, panels, drill");
+    assert_eq!(
+        with("allow tanks"),
+        "line 8: `tanks` is none of: unit, rank2, rank3, panels, drill, tower, high"
+    );
     assert_eq!(with("rival green greedy hostility 5"), "line 1: this level has no base for Green");
 }

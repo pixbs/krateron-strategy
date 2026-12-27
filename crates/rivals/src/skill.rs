@@ -169,7 +169,7 @@ fn opens(state: &State, rival: Rival, base: TileId, skill: Skill) -> i64 {
             let spires = |&at: &TileId| near[at] && state.tiles[at].cover == Cover::Spires;
             (0..near.len()).filter(spires).count() as i64 * 2 * ORE * EVEN
         }
-        Skill::Deep => 0,
+        Skill::Deep | Skill::Tower | Skill::High => 0,
     }
 }
 

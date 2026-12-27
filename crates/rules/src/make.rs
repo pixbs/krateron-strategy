@@ -5,7 +5,6 @@ use std::collections::{HashSet, VecDeque};
 use crate::board::neighbours;
 use crate::level::{Level, read_levels};
 use crate::random::Random;
-use crate::skill::Skill;
 use crate::state::TileId;
 
 /// The lowest number of a free planet. No level of the campaign comes near it.
@@ -20,6 +19,9 @@ const LAND: [u32; 5] = [36, 38, 40, 42, 44];
 const WILD: usize = 9;
 /// Groups of spires that are tried, where there is hardly room for them.
 const TRIES: usize = 20;
+
+/// What can be learnt there. Towers are left out: a number stays the same planet.
+const SKILLS: &str = "rank2 guard rank3 panels crossing again drill harvest deep";
 
 /// What the seven digits of a number say.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -72,9 +74,8 @@ impl Free {
         let list =
             |tiles: &mut dyn Iterator<Item = TileId>| tiles.map(|at| format!(" {at}")).collect::<String>();
         let marked = |marks: &[bool]| list(&mut (0..marks.len()).filter(|at| marks[*at]));
-        let skills = Skill::ALL.map(|skill| skill.to_string()).join(" ");
         let mut text = format!(
-            "level {number} {}{}{} {:04}\nplanet {n}\nallow unit\nskills {skills}\nspread 10\ngoal land 60 turns 3\nland{}\nspires{}\n",
+            "level {number} {}{}{} {:04}\nplanet {n}\nallow unit\nskills {SKILLS}\nspread 10\ngoal land 60 turns 3\nland{}\nspires{}\n",
             self.size,
             self.rivals,
             self.sharp,
@@ -321,7 +322,7 @@ mod tests {
                 assert!(bases.all(|base| seen(*base) == one), "{size} {rivals} {planet}");
                 assert_eq!(first.stores.len(), rivals as usize + 1);
                 assert!(first.tiles.iter().filter_map(|tile| tile.unit).all(|unit| unit.rank == Rank::One));
-                assert_eq!(first.skills.len(), Skill::ALL.len());
+                assert_eq!(first.skills.len(), SKILLS.split(' ').count());
             }
         }
     }

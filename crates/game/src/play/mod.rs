@@ -4,13 +4,18 @@ pub(crate) mod ending;
 pub(crate) mod hand;
 pub(crate) mod hints;
 pub(crate) mod hud;
+pub(crate) mod line;
 pub(crate) mod lost;
 pub(crate) mod motion;
 pub(crate) mod pause;
 pub(crate) mod rival;
 pub(crate) mod signs;
 pub(crate) mod skills;
+pub(crate) mod small;
 pub(crate) mod stage;
+#[cfg(test)]
+mod table;
+pub(crate) mod talk;
 pub(crate) mod teach;
 #[cfg(test)]
 mod whole;
@@ -19,20 +24,23 @@ use kit::{Picture, Tone};
 use planet::build::marks::Marks;
 use rules::{Command, Event, Purchase, Side, State, TileId};
 
-use crate::match_::{Match, PLAYER};
+use crate::match_::{Match, PLAYER, begin, find};
 use crate::place::{self, Frame, Go, Place, Shared};
 use crate::sound::{Ear, Sound};
 use crate::{Control, Input, Key, controls};
 use ending::{Ended, Ending};
 use hand::Hand;
 use hud::{Chosen, Hud, Press, Touch, View, Way, Zones};
+use line::Line;
 use lost::Loss;
 use motion::Motion;
 use pause::{Pause, Paused};
 use rival::Watch;
 use signs::Sign;
 use skills::{Touched, Tree};
+use small::Small;
 use stage::{Room, Stage, Tap};
+use talk::Talk;
 use teach::{Missed, Teach};
 
 /// Pictures a second while signs hop.
@@ -50,6 +58,9 @@ pub(crate) struct Play {
     pause: Pause,
     teach: Teach,
     tree: Tree,
+    line: Line,
+    small: Small,
+    talk: Talk,
     /// What the player did last, as long as it moves.
     moving: Option<Motion>,
     /// Where the last command drove a rival's base to: the stones of the way lie there until the next one.
@@ -77,7 +88,10 @@ pub(crate) struct Play {
 }
 
 enum Begin {
-    Level(usize),
+    Level {
+        level: u32,
+        hard: bool,
+    },
     /// The match that was left.
     Left,
     /// A match for a scene, and what is in hand.
@@ -85,9 +99,9 @@ enum Begin {
 }
 
 impl Play {
-    /// A level from its start, 0 is the first.
-    pub fn start(level: usize) -> Self {
-        Self::new(Begin::Level(level), Hand::default())
+    /// A level from its start, by its number.
+    pub fn start(level: u32, hard: bool) -> Self {
+        Self::new(Begin::Level { level, hard }, Hand::default())
     }
 
     /// Goes on with the match in `Shared::save`.
@@ -114,6 +128,9 @@ impl Play {
             pause: Pause::default(),
             teach: Teach::default(),
             tree: Tree::default(),
+            line: Line::default(),
+            small: Small::default(),
+            talk: Talk::default(),
             moving: None,
             fled: Vec::new(),
             watch: None,
@@ -140,13 +157,11 @@ impl Play {
                 shared.save.playing = Some(*game);
                 first
             }
-            Some(Begin::Level(level)) => {
-                let level = &shared.levels[level];
-                shared.save.playing = Some(Match::start(level));
-                let first = level.first.clone();
-                keep(shared);
+            Some(Begin::Level { level, hard }) => {
+                begin(shared, level, hard, false);
                 self.teach = Teach::of(shared);
-                first
+                let Some(game) = &shared.save.playing else { return };
+                game.state().clone()
             }
         };
         let stage = self.stage.insert(Stage::new(&first));
@@ -158,10 +173,11 @@ impl Play {
     /// The match in `Shared::save` is another one than before.
     fn again(&mut self, shared: &Shared) {
         let Some(game) = &shared.save.playing else { return };
-        if let Some(level) = shared.levels.iter().find(|level| level.id == game.level()) {
+        if let Some(level) = find(&shared.levels, game.level()) {
             self.stage = Some(Stage::new(&level.first));
         }
         self.teach = Teach::of(shared);
+        (self.line, self.small, self.talk) = Default::default();
         self.ending = None;
         self.watch = None;
         self.fled.clear();
@@ -263,11 +279,20 @@ impl Play {
 
     fn view<'a>(&self, game: &'a Match) -> View<'a> {
         let way = match () {
-            () if self.tree.is_there() => Way::Taken,
+            () if self.covered() || self.arrives() => Way::Taken,
             () if self.teach.is_first() => Way::Line,
             () => Way::Open,
         };
         View { way, ..self.hand.view(game) }
+    }
+
+    /// The skills or Whin have the screen.
+    fn covered(&self) -> bool {
+        self.tree.is_there() || self.talk.speaks()
+    }
+
+    fn arrives(&self) -> bool {
+        self.stage.as_ref().is_some_and(Stage::arrives)
     }
 
     /// What was done to the pipes. False if it was not for them.
@@ -560,7 +585,7 @@ impl Place for Play {
                 Ended::Past => drop(self.turn(&zones, input)),
                 Ended::Held => {}
                 Ended::Begun => self.again(shared),
-                Ended::Levels => self.go = Some(Go::Levels),
+                Ended::Go(go) => self.go = Some(go),
                 Ended::Pause => self.pause.open(),
             }
             return;
@@ -584,20 +609,38 @@ impl Place for Play {
                 }
                 return;
             }
-            Paused::Levels => {
-                self.go = Some(Go::Levels);
+            Paused::Go(go) => {
+                self.go = Some(go);
                 return;
             }
         }
-        if let Input::Key(key) = input {
-            return self.key(shared, key);
+        if self.arrives() {
+            // A touch only ends it, and the stage does that.
+            self.turn(&zones, input);
+            return;
+        }
+        let Some(stage) = &mut self.stage else { return };
+        if self.talk.input(shared, stage, input) || self.talk.speaks() {
+            return;
         }
         let Some(game) = &shared.save.playing else { return };
-        if self.tree.is_open() {
+        if self.tree.is_open() && !matches!(input, Input::Key(_)) {
             let touched = self.tree.touch(game, &zones, input);
             if self.learn(shared, touched) {
                 return;
             }
+        }
+        if !self.covered()
+            && let Some(stage) = &mut self.stage
+            && (self.line.input(shared, stage, input) || self.small.input(shared, stage, input))
+        {
+            if let Some(watch) = &mut self.watch {
+                watch.touch(stage, input, None);
+            }
+            return;
+        }
+        if let Input::Key(key) = input {
+            return self.key(shared, key);
         }
         let Some(game) = &shared.save.playing else { return };
         match self.hud.touch(&self.view(game), &zones, input) {
@@ -644,7 +687,7 @@ impl Place for Play {
         let acts = !paused && self.moving.is_some();
         let watches = !paused && !acts && self.rival(shared, seconds);
         let Some(game) = &shared.save.playing else {
-            return Frame { go: Some(Go::Levels), ..Frame::default() };
+            return Frame { go: Some(Go::Map), ..Frame::default() };
         };
         let beat = |time: f64| (time * BEAT + 1e-6).floor();
         let before = beat(self.time);
@@ -661,6 +704,11 @@ impl Place for Play {
             moves |= calls | self.hud.step(&view, &zones, seconds, still);
         }
         fresh |= self.teach.step(game, seconds);
+        if let Some(stage) = &self.stage {
+            fresh |= self.line.step(shared, stage, seconds);
+            fresh |= self.small.step(shared, stage, seconds);
+            fresh |= self.talk.step(shared, stage, seconds);
+        }
         self.hud.comes = self.moving.as_ref().and_then(Motion::comes);
         // His edge grows and his way lies there longer and longer.
         fresh |= moves || watches;
@@ -700,17 +748,23 @@ impl Place for Play {
                     stage,
                     game.state(),
                     &signs,
-                    (!still).then_some(beat(self.time) as u32),
+                    (!still && !self.talk.speaks()).then_some(beat(self.time) as u32),
                     self.teach.high(),
                 );
                 if let Some(watch) = &self.watch {
                     watch.draw_way(picture, stage);
                 }
                 self.hud.draw(picture, &view, &zones);
+                if !self.covered() {
+                    self.small.draw(picture, shared, &zones);
+                    self.line.draw(picture, shared, &zones);
+                }
+                self.hud.draw_columns(picture, &zones);
                 self.tree.draw(picture, game, &zones);
-                if self.hud.is_free() && !self.tree.is_there() {
+                if self.hud.is_free() && !self.covered() {
                     self.teach.draw(picture, &zones);
                 }
+                self.talk.draw(picture, shared, &zones);
                 if let Some(watch) = &self.watch {
                     watch.draw_edge(picture, still);
                     watch.draw_learnt(picture, &zones);
@@ -723,8 +777,10 @@ impl Place for Play {
             () => None,
         };
         let planet = self.stage.as_ref().filter(|_| !paused).and_then(Stage::next);
-        let line = if paused { None } else { self.teach.next(game) };
-        let next = [waits, planet, line].into_iter().flatten().reduce(f64::min);
+        let parts =
+            [self.teach.next(game), self.line.next(shared), self.small.next(shared), self.talk.next(shared)];
+        let parts = parts.into_iter().filter(|_| !paused);
+        let next = [waits, planet].into_iter().chain(parts).flatten().reduce(f64::min);
         Frame { fresh, next, go: self.go.take() }
     }
 
@@ -733,6 +789,8 @@ impl Place for Play {
         match &shared.save.playing {
             _ if self.pause.is_open() => self.pause.controls(shared, &zones),
             _ if let Some(ending) = &self.ending => ending.controls(&zones),
+            _ if self.arrives() => Vec::new(),
+            _ if self.talk.speaks() => self.talk.controls(shared, &zones),
             Some(game) if self.tree.is_open() => {
                 let mut controls = self.tree.controls(game, &zones);
                 controls.extend(self.hud.controls(&self.view(game), &zones));
@@ -743,6 +801,10 @@ impl Place for Play {
                     |stage| controls::tiles(controls::stops(game, &self.hand), game.state().n, stage, &zones);
                 let mut controls = self.stage.as_ref().map_or(Vec::new(), tiles);
                 controls.extend(self.hud.controls(&self.view(game), &zones));
+                if !self.covered() {
+                    controls.extend(self.line.controls(shared, &zones));
+                    controls.extend(self.small.controls(shared, &zones));
+                }
                 controls
             }
             None => Vec::new(),
@@ -750,7 +812,8 @@ impl Place for Play {
     }
 
     fn press(&mut self, shared: &mut Shared, control: usize) {
-        let playing = shared.save.playing.as_ref().filter(|_| !self.pause.is_open() && self.ending.is_none());
+        let held = self.pause.is_open() || self.ending.is_some() || self.arrives() || self.talk.speaks();
+        let playing = shared.save.playing.as_ref().filter(|_| !held);
         if let Some(game) = playing.filter(|_| self.tree.is_open()) {
             let touched = self.tree.press(game, control);
             if !self.learn(shared, touched) {
@@ -778,355 +841,17 @@ impl Place for Play {
             _ if self.pause.is_open() => self.pause.said(shared, &zones),
             _ if let Some(ending) = &self.ending => ending.said(&zones),
             Some(game) => {
-                let level = shared.levels.iter().find(|level| level.id == game.level());
+                let level = find(&shared.levels, game.level());
                 let focus = self.focus.and_then(|at| self.controls(shared).get(at).map(|c| c.name.clone()));
                 let focus = focus.unwrap_or_else(|| self.tree.said(game));
                 let mut said = vec![focus];
                 said.extend(controls::said(game, &self.hand, level.and_then(|level| level.line.as_deref())));
+                said.extend(self.line.said(shared));
+                said.extend(self.small.said(shared));
+                said.extend(self.talk.said(shared));
                 said
             }
             None => Vec::new(),
         }
-    }
-}
-
-#[cfg(test)]
-mod tests {
-    use rules::{Cover, Rank, neighbours};
-
-    use super::*;
-    use crate::Screen;
-
-    pub const PHONE: Screen =
-        Screen { width: 780, height: 1688, density: 2.0, covered: [47.0, 0.0, 34.0, 0.0] };
-
-    /// A match on a screen, played with nothing but presses.
-    pub struct Table {
-        pub shared: Shared,
-        pub play: Play,
-        pub picture: Picture,
-        pub taps: u32,
-        /// Every sound since the start, as a border gets it.
-        heard: Vec<String>,
-        claims: usize,
-    }
-
-    impl Table {
-        pub fn new(level: usize) -> Self {
-            Self::on(PHONE, None, Play::start(level - 1))
-        }
-
-        /// On any screen, with a text that was kept.
-        pub fn on(screen: Screen, saved: Option<&str>, play: Play) -> Self {
-            let mut shared = Shared::new(saved);
-            (shared.calm, shared.still) = (true, true);
-            shared.screen = screen;
-            let picture = shared.screen.picture();
-            let mut table = Self { shared, play, picture, taps: 0, heard: Vec::new(), claims: 0 };
-            table.wait();
-            table
-        }
-
-        /// The level is won and kept, and the end stands on the screen.
-        pub fn won(&self, level: u32) -> Option<&State> {
-            self.play.ending.as_ref().and_then(|_| self.shared.save.won.get(&level))
-        }
-
-        /// A unit that still has something to do.
-        fn unit(&self) -> Option<TileId> {
-            self.shared.save.playing.as_ref()?.answers().useful.units.first().copied()
-        }
-
-        pub fn game(&self) -> &Match {
-            self.shared.save.playing.as_ref().unwrap()
-        }
-
-        /// Until it is the player's turn and nothing moves.
-        pub fn wait(&mut self) {
-            for _ in 0..200 {
-                if self.frame().is_none() {
-                    return;
-                }
-            }
-            panic!("something moves for ever");
-        }
-
-        fn frame(&mut self) -> Option<f64> {
-            let next = self.play.frame(&mut self.shared, 0.25, &mut self.picture).next;
-            self.shared.output.settle(true);
-            self.heard.extend(self.shared.output.sound_text().lines().map(String::from));
-            next
-        }
-
-        /// Where a pixel of the picture lies on the screen.
-        pub fn place(&self, [x, y]: [i32; 2]) -> (f32, f32) {
-            Control { name: String::new(), place: [x, y, 1, 1], on: true }.finger(&self.shared.screen)
-        }
-
-        /// At a pixel of the picture.
-        pub fn tap(&mut self, x: i32, y: i32) {
-            let (x, y) = self.place([x, y]);
-            self.play.input(&mut self.shared, Input::Press { id: 1, x, y });
-            self.frame();
-            let (before, heard) =
-                (self.shared.save.playing.as_ref().map(Match::kept).map(<[_]>::len), self.heard.len());
-            let first = self.shared.save.playing.as_ref().map(|game| game.state().clone());
-            self.play.input(&mut self.shared, Input::Release { id: 1, x, y });
-            self.wait();
-            self.taps += 1;
-            // What was done since is heard, all of it and nothing twice.
-            let cut =
-                self.shared.save.playing.as_ref().is_some_and(|game| game.winner() != game.state().winner);
-            if cut {
-                // The turn in which the player's last base fell has no end, so it is not kept.
-                self.claims = 0;
-                return;
-            }
-            if let (Some(before), Some(first), Some(game)) = (before, first, &self.shared.save.playing)
-                && let Some(done) = game.kept().get(before..).filter(|done| !done.is_empty())
-            {
-                assert_eq!(self.heard[heard..], sounds(first, done, &mut self.claims));
-            }
-        }
-
-        pub fn tile(&mut self, at: TileId) {
-            let [x, y] = self.play.stage.as_ref().unwrap().at(at, 0.0).expect("the tile is in sight");
-            self.tap(x, y);
-        }
-
-        pub fn control(&self, name: &str) -> Option<[i32; 4]> {
-            let controls = self.play.controls(&self.shared);
-            controls.into_iter().find(|control| control.name == name && control.on).map(|c| c.place)
-        }
-
-        pub fn column(&mut self, name: &str) {
-            let place = self.control(name).unwrap_or_else(|| panic!("{name} can be pressed"));
-            self.tap(place[0] + place[2] / 2, place[1] + (place[3] / 2).min(12));
-        }
-
-        /// The unit goes where it takes something, else nearer to what is not red.
-        fn go(&mut self, unit: TileId) {
-            self.tile(unit);
-            let state = self.game().state();
-            let ways = self.game().answers().ways(unit).unwrap();
-            let to = ways.fight.first().or_else(|| {
-                let foreign = |at: &TileId| state.tiles[*at].side.is_some_and(|side| side != PLAYER);
-                let far = |to: &&TileId| steps(state, **to, &foreign);
-                ways.claim.iter().min_by_key(far)
-            });
-            if let Some(&to) = to {
-                self.tile(to);
-                if let Some(game) = &self.shared.save.playing {
-                    assert_eq!(game.state().tiles[to].side, Some(PLAYER), "the tap on {to} counts");
-                }
-            }
-        }
-    }
-
-    /// How commands sound, told from the tiles before each of them. `claims`: those of the player's turn so far.
-    fn sounds(mut state: State, commands: &[Command], claims: &mut usize) -> Vec<String> {
-        let (mut heard, mut rival) = (Vec::new(), 0);
-        let mut announced = false;
-        for &command in commands {
-            let side = state.side;
-            let (next, events) = rules::apply(&state, command).unwrap();
-            let any = |found: fn(&Event) -> bool| events.iter().any(found);
-            let dark = any(|e| matches!(e, Event::Dark { .. }));
-            let grown = any(|e| matches!(e, Event::Spread { .. }));
-            let count = if side == PLAYER { &mut *claims } else { &mut rival };
-            let mut now = Vec::new();
-            match command {
-                Command::Move { to, .. } => {
-                    let tile = state.tiles[to];
-                    let foreign = tile.side != Some(side);
-                    match tile.cover {
-                        Cover::Base if foreign => now.push("base-taken".into()),
-                        Cover::Panels | Cover::Drill if foreign => now.push("take".into()),
-                        _ if tile.unit.is_some() => now.push("take".into()),
-                        _ => {}
-                    }
-                    if foreign {
-                        now.push(format!("claim-{}", *count % 5 + 1));
-                        *count += 1;
-                    } else {
-                        now.push("step".into());
-                    }
-                }
-                Command::Rank(_) => now.push("rank".into()),
-                Command::End if dark => now.push("dark".into()),
-                Command::End if side == PLAYER && next.side != PLAYER => now.push("tap".into()),
-                Command::End => {}
-                Command::Again(_) if side == PLAYER => now.push("choose".into()),
-                Command::Again(_) => {}
-                _ => now.push("build".into()),
-            }
-            if side == PLAYER {
-                heard.append(&mut now);
-            } else {
-                // Who does nothing that can be seen is not heard.
-                if !announced && (!now.is_empty() || grown) {
-                    heard.push("rival half".into());
-                    announced = true;
-                }
-                heard.extend(now.iter().map(|name| format!("{name} half")));
-            }
-            if command == Command::End {
-                *count = 0;
-                announced = false;
-                if next.side == PLAYER {
-                    heard.push("turn".into());
-                }
-            }
-            state = next;
-        }
-        if state.winner.is_some_and(|side| side != PLAYER) {
-            heard.push("loss".into());
-        }
-        heard
-    }
-
-    fn steps(state: &State, from: TileId, there: &dyn Fn(&TileId) -> bool) -> usize {
-        let mut seen = vec![from];
-        for next in 0.. {
-            let Some(&at) = seen.get(next) else { break };
-            if there(&at) {
-                return next;
-            }
-            let more = neighbours(state.n, at).iter().filter(|at| state.tiles[**at].land);
-            let more: Vec<TileId> = more.copied().filter(|at| !seen.contains(at)).collect();
-            seen.extend(more);
-        }
-        usize::MAX
-    }
-
-    #[test]
-    fn level_1_is_won_with_twenty_taps() {
-        let mut table = Table::new(1);
-        while table.won(1).is_none() && table.taps < 40 {
-            if let Some(unit) = table.unit() {
-                table.go(unit);
-            }
-            if table.won(1).is_none() {
-                table.column("End turn");
-            }
-        }
-        assert!(table.won(1).is_some());
-        assert!(table.taps <= 20, "{} taps", table.taps);
-        table.column("Play");
-        table.column("End turn");
-        let left = table.game().state().clone();
-        table.play = Play::left();
-        table.wait();
-        assert_eq!((table.game().level(), table.game().state()), (2, &left));
-        table.column("End turn");
-        assert!(table.game().state().turn > left.turn);
-    }
-
-    /// Saves until it has bought once, then raises, moves and buys until the level is won. Gives how often it bought and raised.
-    fn win(table: &mut Table, level: usize) -> (u32, u32) {
-        let (mut bought, mut raised) = (0, 0);
-        while table.won(level as u32).is_none() && table.taps < 200 {
-            let base = table.game().answers().realms[0].realm.base.unwrap();
-            table.column_for(base, "Unit", &mut bought);
-            while let Some(unit) = table.unit().filter(|_| bought > 0) {
-                if table.game().state().tiles[unit].unit.unwrap().rank == Rank::One && raised == 0 {
-                    table.tile(unit);
-                    if table.control("Rank up").is_some() {
-                        table.column("Rank up");
-                        raised += 1;
-                        continue;
-                    }
-                    table.tile(unit);
-                }
-                table.go(unit);
-            }
-            if table.won(level as u32).is_none() {
-                table.column("End turn");
-            }
-        }
-        let end = table.won(level as u32).expect("the level is won");
-        let blue = |tile: &rules::Tile| tile.cover == Cover::Base && tile.side == Some(Side::Blue);
-        assert!(!end.tiles.iter().any(blue));
-        (bought, raised)
-    }
-
-    impl Table {
-        /// First the base, then the column, then a tile with a ring. The first time it is undone and done again.
-        fn column_for(&mut self, base: TileId, name: &str, bought: &mut u32) {
-            self.tile(base);
-            if self.game().state().tiles[base].unit.is_some() {
-                self.tile(base);
-            }
-            if self.control(name).is_none() {
-                return self.tap(130, 100);
-            }
-            self.column(name);
-            let ring = self.play.hand.marks(self.game()).rings[0];
-            let before = self.game().state().clone();
-            self.tile(ring);
-            *bought += 1;
-            // A unit bought onto the last tile of the rival wins.
-            let Some(game) = &self.shared.save.playing else { return };
-            assert!(game.state().tiles[ring].unit.is_some());
-            self.tap(130, 100);
-            assert_eq!(self.play.hand.chosen, None);
-            if *bought == 1 {
-                let after = self.game().state().clone();
-                self.column("Undo");
-                assert_eq!(*self.game().state(), before);
-                self.tile(base);
-                self.column(name);
-                self.tile(ring);
-                assert_eq!(*self.game().state(), after);
-                self.tap(130, 100);
-            }
-        }
-    }
-
-    #[test]
-    fn levels_3_and_4_are_won_with_taps() {
-        let mut table = Table::new(3);
-        let (bought, _) = win(&mut table, 3);
-        assert!(bought > 0);
-        // `Table::tap` has compared all but the last move.
-        let count = |name: &str| table.heard.iter().filter(|heard| *heard == name).count();
-        assert_eq!((count("win"), table.heard.last().unwrap().as_str()), (1, "win"));
-        assert!(["base-taken", "build", "choose", "turn"].iter().all(|name| count(name) > 0));
-        let (_, raised) = win(&mut Table::new(4), 4);
-        assert!(raised > 0);
-    }
-
-    #[test]
-    fn a_move_is_seen_and_the_next_tap_does_not_wait_for_it() {
-        let mut table = Table::new(3);
-        table.shared.still = false;
-        let sees = |table: &mut Table| {
-            (0..20)
-                .take_while(|_| {
-                    table.play.frame(&mut table.shared, 0.1, &mut table.picture);
-                    table.play.moving.is_some()
-                })
-                .count()
-        };
-        let input = |table: &mut Table, [x, y]: [i32; 2]| {
-            let (id, x, y) = (1, x as f32 * 3.0 + 1.0, y as f32 * 3.0);
-            table.play.input(&mut table.shared, Input::Press { id, x, y });
-            table.play.input(&mut table.shared, Input::Release { id, x, y });
-        };
-        let unit = table.unit().unwrap();
-        let to = table.game().answers().ways(unit).unwrap().claim[0];
-        for at in [unit, to] {
-            let place = table.play.stage.as_ref().unwrap().at(at, 0.0).unwrap();
-            input(&mut table, place);
-        }
-        assert!(table.game().state().tiles[to].unit.is_some());
-        assert!((3..=10).contains(&sees(&mut table)));
-        let [x, y, ..] = table.control("Undo").unwrap();
-        input(&mut table, [x + 26, y + 12]);
-        assert!(table.game().state().tiles[unit].unit.is_some());
-        let place = table.play.stage.as_ref().unwrap().at(unit, 0.0).unwrap();
-        input(&mut table, place);
-        assert_eq!(table.play.hand.chosen, Some(Chosen::Unit(unit)));
-        assert!(table.play.moving.is_none());
     }
 }

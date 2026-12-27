@@ -362,6 +362,8 @@ fn finish(state: &mut State, event: &Event) {
         Event::Made { at, what, side } => match what {
             Purchase::Panels => tiles[at].cover = Cover::Panels,
             Purchase::Drill => tiles[at].cover = Cover::Drill,
+            Purchase::Tower => tiles[at].cover = Cover::Tower,
+            Purchase::High => tiles[at].cover = Cover::High,
             _ => tiles[at].unit = Some(rules::Unit { side, rank: Rank::One, born: state.turn, acted: false }),
         },
         Event::Ranked { at, rank, .. } => {

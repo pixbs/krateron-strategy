@@ -5,7 +5,9 @@ use kit::sprite::{Sheet, Sprite};
 use kit::{Picture, Tone, motion, text};
 use rules::{Free, Random};
 
+use crate::place::square;
 use crate::play::hud::Zones;
+use crate::scenes::Scene;
 use crate::{Control, Key};
 
 /// Digits of a number, and how many of them come before the gap.
@@ -248,14 +250,14 @@ impl Setup {
         };
         let mut items: Vec<_> = self.stands(zones).into_iter().map(place).collect();
         items.push((Item::Number, self.plate(zones)));
-        let [x, y, size] = crate::levels::square(zones, 2);
+        let [x, y, size] = square(zones, 2);
         items.push((Item::Planet, [x, y, size, size]));
         items
     }
 
     /// Below the planet, where a level has its name.
     fn plate(&self, zones: &Zones) -> [i32; 4] {
-        let [_, y, size] = crate::levels::square(zones, 2);
+        let [_, y, size] = square(zones, 2);
         let below = if zones.upright { 22 } else { 4 };
         [zones.width / 2 - 60, y + size + below, 120, 28]
     }
@@ -361,6 +363,8 @@ fn sprite(sheet: Sheet, name: &str) -> &'static Sprite {
     sheet.sprite(name).expect("the file has this sprite")
 }
 
+pub(crate) const SCENES: &[Scene] = &[];
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -375,7 +379,7 @@ mod tests {
         shared.still = true;
         shared.save.won = campaign().into_iter().map(|level| (level.id, level.first)).collect();
         let picture = shared.screen.picture();
-        let mut place = open(Go::Levels, &shared);
+        let mut place = open(Go::Map, &shared);
         place.input(&mut shared, Input::Key(Key::Accept));
         (place, shared, picture)
     }
@@ -406,7 +410,7 @@ mod tests {
         let left = Shared::new(Some(&shared.save.to_string()));
         assert_eq!(left.levels.last().unwrap().id, 5_230_470);
         assert_eq!(left.save.playing.unwrap().state().tiles, game.state().tiles);
-        let back = open(Go::Levels, &shared).said(&shared);
+        let back = open(Go::Map, &shared).said(&shared);
         assert_eq!(back, ["Free play, 523 0470"], "the pause leads back to it");
 
         press(&mut play, &mut shared, "End turn");
@@ -414,7 +418,7 @@ mod tests {
             play.frame(&mut shared, 1., &mut picture);
         }
         assert!(shared.save.playing.is_none() && shared.save.won.keys().all(|id| *id < FREE));
-        let next = open(Go::Levels, &shared).said(&shared);
+        let next = open(Go::Map, &shared).said(&shared);
         assert!(next != back && next[0].starts_with("Free play, 523"), "{next:?}");
     }
 
