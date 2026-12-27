@@ -4,7 +4,7 @@ checked
 level 44 Aldeyjar
 gives rivals3
 coins 2
-par 19
+par 17
 was 14
 card A ring around a sea.|One wide way, one thin.
 say start He comes over the wide way. The thin one is yours to close.
@@ -31,11 +31,12 @@ blue rank1 97-98
 hard skills blue rank2 panels crossing tower
 hard learnt blue rank2 panels crossing tower
 hard stock blue 1 8
+hard par 21
 
 level 45 Jusangjeolli
 gives sharp3
 coins 2
-par 20
+par 18
 was 17
 card Three arms meet in one middle.
 say start Who holds the middle holds all three.
@@ -71,3 +72,4 @@ hard base 15 35 98 134
 hard blue rank1 9
 hard stock yellow 20 8
 hard yellow rank1 99 97 101
+hard par 21

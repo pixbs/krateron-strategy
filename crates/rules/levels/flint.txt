@@ -11,7 +11,7 @@ checked
 level 34 Hirtstein
 gives guard
 coins 1
-par 9
+par 8
 was 4
 card Blue closes the land|beside his units.
 say start No equal steps beside his units here. Go where none stands.
@@ -69,3 +69,4 @@ blue rank3 7
 blue rank1 21 23
 hard blue rank3 7 23
 hard blue rank1 21
+hard par 17

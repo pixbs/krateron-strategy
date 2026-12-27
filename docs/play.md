@@ -124,7 +124,7 @@ Eight systems, 16 planets. Picture: [phone](interface/map-phone.png), [desktop](
 
 ## The planets
 
-`has`: learnt by the rival at the start. Rivals and land are a start for the builder, the checks below decide. "Turns": what a good player needs, the `par` of the score (draft, the bot measures it).
+`has`: learnt by the rival at the start. Rivals and land are a start for the builder, the checks below decide. "Turns": the `par` of the score, what a player needs who plays it really well. The bots measure it, hard has its own.
 
 | System | Planet | New idea | It gives | n, land | Rivals: how they play, hostility, has | Won by | How it is lost | Turns |
 |---|---|---|---|---|---|---|---|---|
@@ -229,7 +229,7 @@ The other moments, first heard on the planet named:
 
 Shown when a planet is won: [phone](interface/win-phone.png), [desktop](interface/win-desktop.png). The rules: `docs/rules.md`, R-STAT-03 and 04.
 
-- **Score**: 100, less 4 for each turn over the good number, 3 for each unit lost, 10 for each base lost. Never below 10. The three rows are shown, so the player sees what to do better. The best is kept and stands on the card of the map.
+- **Score**: 100, less 3 for each unit lost, 10 for each base lost, and for turns over the good number a part of 50: twice as many take 50. Never below 10. 100 is for a planet played really well, a first win is worth 60 to 90. The three rows are shown, and Whin says of the one that took most: "In 9 turns it is worth more." Or: "With no unit lost", "With no base lost". The best is kept and stands on the card of the map.
 - **Coins**: 1 for a planet in Tuff, Flint, Amber, Galena and Granite, 2 from Obsidian on. **Hard** gives 1 more. 37 in all. Each is given once.
 - **Easier**, after a loss: the same match with 5 ore more. A hard one stays hard. The win counts like any other.
 - Coins are counted and shown. Nothing can be bought with them yet.
@@ -268,7 +268,7 @@ Opens for a planet when it is won. The same map, every rival one step sharper (r
 | `gives guard` | a skill, or `free`, `size6`, `rivals3`, `sharp3`, `end` |
 | `card <text>` | what the map says. `\|` breaks the line |
 | `say <moment> <text>` | Whin. Several `say start` follow each other |
-| `par 13` | the good number of turns |
+| `par 13` | the good number of turns, `hard par 15` where hard has another |
 | `coins 1` | for the win. Hard is always 1 more |
 | `was 4` | a level of 1.1. Who has won it has won this planet. The list stands under "The planets" |
 | `hard <line>` | played hard, this line takes the place of the line that starts with the same word, for `stock`, `rival`, `learnt` and `skills` with the same side too |
@@ -331,7 +331,7 @@ They cost little and find what is confusing, dead, too long or unfair. No bot pr
 | The good bot with the three skills of Tuff | Flint, Amber, Galena, Granite | wins 60 to 95 %, on the first planet of each 60 % or more |
 | The good bot with all eleven | Obsidian, Gabbro, Krateron | wins 50 to 90 % |
 | The good bot with all eleven | every planet, hard | wins 35 to 75 % |
-| The good bot | everywhere | 45 turns at most. `par` is its usual number of turns, on Garni that of the lights: it never learns Rank 2 there |
+| The good bot | everywhere | 45 turns at most. `par` is the turn in which the fastest quarter of its wins ends, normal and hard. On Garni it never learns Rank 2: there `par` is a turn less than the lights need |
 | The good bot, `cargo x play free`, 200 planets of each kind | free play | wins 60 % or more against sharp 1 and 2, 45 turns at most |
 | First picture | every planet | the own base and unit in it, tiles of 44 CSS pixels or more |
 

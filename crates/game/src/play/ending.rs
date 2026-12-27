@@ -152,6 +152,18 @@ pub(crate) fn gift(word: &str) -> Option<Gift> {
     }
 }
 
+/// What would have given more: the row that took most.
+fn more(score: &Score, par: u32) -> Option<String> {
+    let Score { turns, units, bases } = *score;
+    let what = match turns.less.max(units.less).max(bases.less) {
+        0 => return None,
+        most if most == turns.less => format!("In {par} turns"),
+        most if most == bases.less => "With no base lost".to_owned(),
+        _ => "With no unit lost".to_owned(),
+    };
+    Some(format!("{what} it is worth more."))
+}
+
 /// Why the match is lost, and what to do better: `docs/play.md`, "Whin".
 fn lesson(game: &Match, winner: Side) -> (String, &'static str) {
     let (state, tally) = (game.state(), game.tally());
@@ -259,8 +271,10 @@ impl Ending {
             hard,
             par: level.par,
             gift: win.gives.and_then(gift),
-            // What he says is about the gift: he is silent when it was given before.
-            says: level.par.map(|_| if win.gives.is_some() { says().collect() } else { Vec::new() }),
+            // The rest is about the gift: he does not say it when that was given before.
+            says: level.par.map(|par| {
+                more(&win.score, par).into_iter().chain(says().filter(|_| win.gives.is_some())).collect()
+            }),
             items,
             ..Self::new(level, PLAYER, state)
         }
@@ -735,11 +749,7 @@ impl Place for Shown {
 fn detunata(hard: bool, coins: u32, gives: Option<&'static str>, best: u32) -> Ending {
     let level = find(planets(), 40).expect("a planet of the map");
     let good = Level { par: Some(9), ..level.clone() };
-    let score = Score {
-        turns: Row { count: 11, less: 8 },
-        units: Row { count: 2, less: 6 },
-        bases: Row { count: 0, less: 0 },
-    };
+    let score = Score::new(good.par, 11, 2, 0);
     // What Blue gets when nobody stops him, in the other colour.
     let mut state = idle(level).state().clone();
     for tile in &mut state.tiles {
@@ -767,8 +777,7 @@ fn idle(level: &Level) -> Match {
 
 /// A win where the match began.
 fn quick(level: &Level, gives: Option<&'static str>) -> Ending {
-    let none = Row { count: 0, less: 0 };
-    let score = Score { turns: Row { count: 14, less: 0 }, units: Row { count: 3, less: 9 }, bases: none };
+    let score = Score::new(None, 14, 3, 0);
     let coins = if gives.is_some() { level.coins } else { 0 };
     Ending::won(level, level.first.clone(), Win { score, coins, gives }, false, 91, true)
 }
@@ -780,9 +789,9 @@ fn lost(id: u32) -> Ending {
 }
 
 pub(crate) const SCENES: &[Scene] = &[
-    ("win", || Shown::scene(|| detunata(false, 1, Some("tower"), 86))),
+    ("win", || Shown::scene(|| detunata(false, 1, Some("tower"), 83))),
     ("win-again", || Shown::scene(|| detunata(false, 0, None, 92))),
-    ("win-hard", || Shown::scene(|| detunata(true, 1, None, 86))),
+    ("win-hard", || Shown::scene(|| detunata(true, 1, None, 83))),
     ("win-free", || {
         Shown::scene(|| quick(&rules::Free::of(4_110_007).expect("a free planet").level(), None))
     }),

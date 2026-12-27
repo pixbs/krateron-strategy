@@ -5,7 +5,7 @@ checked
 level 36 Alcantara
 gives crossing
 coins 1
-par 9
+par 7
 was 22
 card Water between the lands.|Blue steps over it.
 say start He crosses one tile of water, you do not yet. A unit on your shore keeps him out.
@@ -32,11 +32,12 @@ hard land 5-13 15-17 19-24 29 32 45-46 55-56 58-62 65-66 68
 hard rival blue greedy hostility 60
 hard red rank1 6
 hard skills red rank2 panels crossing drill
+hard par 8
 
 level 37 Reynisfjara
 gives again
 coins 1
-par 12
+par 10
 was 23
 card Blue moves twice when|he has the energy.
 say start Each second move costs him more. Take his panels and he slows down.
@@ -61,3 +62,4 @@ spires 29 47 51 65
 red rank1 11
 blue rank1 16
 hard stock blue 1 20
+hard par 12
