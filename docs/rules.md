@@ -66,7 +66,7 @@ Inside a realm that has a base, paid from its store. Prices count what stands in
 | R-BLD-05 | High tower on an own tower: 3 ore, +1 for each high tower there is. |
 | R-BLD-06 | A high tower takes 1 energy a turn, together with the units (R-UNIT-02). It never goes dark. If no unit is left and the energy still does not do, the store stays at 0. |
 
-All can be built under an own unit. Towers exist only where a level lists them, in `allow` or in `skills`. The prices of towers are a draft: the bots decide.
+All can be built under an own unit. Towers exist only where a level lists them, in `allow` or in `skills`. The prices of towers are measured: `docs/more.md`, "Towers".
 
 ## Guard
 

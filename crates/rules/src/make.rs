@@ -20,8 +20,8 @@ const WILD: usize = 9;
 /// Groups of spires that are tried, where there is hardly room for them.
 const TRIES: usize = 20;
 
-/// What can be learnt there. Towers are left out: a number stays the same planet.
-const SKILLS: &str = "rank2 guard rank3 panels crossing again drill harvest deep";
+/// What can be learnt there. No draw hangs on it: a number stays the same planet.
+const SKILLS: &str = "rank2 guard rank3 panels crossing again drill harvest deep tower high";
 
 /// What the seven digits of a number say.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -277,6 +277,7 @@ fn ways(n: usize) -> impl Iterator<Item = Vec<TileId>> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::skill::Skill;
     use crate::state::Rank;
 
     #[test]
@@ -322,7 +323,7 @@ mod tests {
                 assert!(bases.all(|base| seen(*base) == one), "{size} {rivals} {planet}");
                 assert_eq!(first.stores.len(), rivals as usize + 1);
                 assert!(first.tiles.iter().filter_map(|tile| tile.unit).all(|unit| unit.rank == Rank::One));
-                assert_eq!(first.skills.len(), SKILLS.split(' ').count());
+                assert_eq!(first.skills, Skill::ALL);
             }
         }
     }
@@ -331,7 +332,10 @@ mod tests {
     #[test]
     fn a_number_gives_the_same_planet_everywhere() {
         let sum = |free: Free| {
-            let text = free.level().first.to_string();
+            let mut first = free.level().first;
+            // The skills are no part of the planet: the towers came later.
+            first.skills.retain(|&skill| skill < Skill::Tower);
+            let text = first.to_string();
             text.bytes().fold(0u32, |sum, byte| (sum ^ u32::from(byte)).wrapping_mul(0x0100_0193))
         };
         let first = Free { size: 4, rivals: 1, sharp: 1, planet: 1 };

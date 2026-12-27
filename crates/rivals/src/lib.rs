@@ -3,9 +3,9 @@
 mod skill;
 mod value;
 
-use rules::{Command, Cover, Logic, Random, Rival, Skill, State, apply, legal};
+use rules::{Command, Cover, Logic, Random, Rank, Rival, Skill, State, TileId, apply, legal};
 
-use crate::value::value;
+use crate::value::{EVEN, closes, value};
 
 /// Keeps a turn short on the largest planets.
 const MOST: usize = 64;
@@ -92,6 +92,8 @@ pub fn scores(state: &State, rival: Rival) -> Vec<(Command, i64)> {
     let legal = legal(state);
     let must = rival.hostility >= 100 && legal.iter().any(|&command| attacks(state, command));
     let now = value(state, state.side, rival.hostility);
+    let builds = legal.iter().any(|command| matches!(command, Command::Tower(_) | Command::High(_)));
+    let threats = if builds { value::threats(state, state.side, Rank::One) } else { Vec::new() };
     legal
         .into_iter()
         .filter(|&command| command != Command::End)
@@ -103,6 +105,7 @@ pub fn scores(state: &State, rival: Rival) -> Vec<(Command, i64)> {
             let score = match command {
                 Command::Learn(base, skill) => skill::learn(state, rival, base, skill)?,
                 Command::Again(at) => skill::again(state, rival, at, now),
+                Command::Tower(at) | Command::High(at) => tower(state, rival, command, at, &threats, now)?,
                 _ => {
                     let (next, _) = apply(state, command).expect("the command is legal");
                     value(&next, state.side, rival.hostility) - now
@@ -111,6 +114,29 @@ pub fn scores(state: &State, rival: Rival) -> Vec<(Command, i64)> {
             Some((command, score))
         })
         .collect()
+}
+
+/// None for a tower that closes nothing dear, or that takes energy a unit needs.
+fn tower(
+    state: &State,
+    rival: Rival,
+    command: Command,
+    at: TileId,
+    threats: &[Option<Rank>],
+    now: i64,
+) -> Option<i64> {
+    let rated = |state: &State, next: State, rank: Rank| {
+        let closed = closes(state, threats, at, rank)?;
+        let worth = value(&next, state.side, rival.hostility) - now + closed * EVEN;
+        (worth > 0 && !skill::lacks(&next)).then_some(worth)
+    };
+    let (next, _) = apply(state, command).expect("the command is legal");
+    if matches!(command, Command::High(_)) {
+        return rated(state, next, Rank::Two);
+    }
+    // A tower alone may do nothing where a high one does.
+    let higher = apply(&next, Command::High(at)).ok().and_then(|(next, _)| rated(state, next, Rank::Two));
+    rated(state, next, Rank::One).max(higher)
 }
 
 /// A move onto a unit or a base of another side.
@@ -124,7 +150,7 @@ fn attacks(state: &State, command: Command) -> bool {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use rules::{Event, Side, Store, TileId, forecast, neighbours, reach, read_levels};
+    use rules::{Event, Side, Store, forecast, neighbours, reach, read_levels};
 
     /// Blue is the rival. Both have a base, the tiles around it and a unit on it.
     fn level(n: usize, red: TileId, blue: TileId, more: &str) -> State {
@@ -257,6 +283,68 @@ mod tests {
         assert!(warlike(50) > 20 && warlike(100) > warlike(50));
         assert_eq!(skill::liked(&state, Skill::Drill, Skill::Deep, 7), 14);
         assert_eq!(skill::liked(&state, Skill::Drill, Skill::Rank2, 7), 7);
+    }
+
+    /// What the rival thinks of each tower that is worth it. Beside its drill stands this unit of red.
+    fn towers(unit: &str, more: &str) -> Vec<(TileId, i64)> {
+        let (drill, stand) = beside_a_drill();
+        let more =
+            format!("skills blue tower high\nlearnt blue tower high\ndrill {drill}\n{unit} {stand}\n{more}");
+        let state = apply(&level(4, 40, 0, &more), Command::End).unwrap().0;
+        let scores = scores(&state, rival(50, Logic::Greedy)).into_iter();
+        scores
+            .filter_map(|(c, score)| if let Command::Tower(at) = c { Some((at, score)) } else { None })
+            .collect()
+    }
+
+    /// A tile of the blue land around tile 0, and one outside it that touches it.
+    fn beside_a_drill() -> (TileId, TileId) {
+        let drill = neighbours(4, 0)[0];
+        let far = steps(4, 0);
+        (drill, neighbours(4, drill).iter().copied().find(|&at| far[at] == 2).unwrap())
+    }
+
+    #[test]
+    fn a_tower_stands_only_where_something_dear_is_open() {
+        let near = towers("red rank2", "stock blue 20 20");
+        let drill = beside_a_drill().0;
+        assert!(!near.is_empty() && near.iter().all(|(_, score)| *score > 0));
+        assert!(near.iter().all(|(at, _)| neighbours(4, *at).contains(&drill)));
+        // No tower stops rank 3, rank 1 does not enter a drill, and one without energy costs a unit.
+        assert_eq!(towers("red rank3", "stock blue 20 20"), []);
+        assert_eq!(towers("red rank1", "stock blue 20 20"), []);
+        let units: Vec<String> = neighbours(4, 0)[1..].iter().map(TileId::to_string).collect();
+        assert_eq!(towers("red rank2", &format!("stock blue 20 0\nblue rank2 {}", units.join(" "))), []);
+    }
+
+    #[test]
+    fn a_unit_goes_where_land_is_not_guarded() {
+        // A thread of land: red with a tower at one end, blue in the middle, free land at the other end.
+        let far = steps(4, 0);
+        let mut way = vec![far.iter().position(|&steps| steps == 10).unwrap()];
+        while let Some(&next) =
+            neighbours(4, way[way.len() - 1]).iter().find(|&&at| far[at] + way.len() == 10)
+        {
+            way.push(next);
+        }
+        let list = |tiles: &[TileId]| tiles.iter().map(TileId::to_string).collect::<Vec<_>>().join(" ");
+        let worth = |tower: &str, rank: u32, at: usize| {
+            let text = format!(
+                "level 1 Thread\nplanet 4\nland {}\nrival blue greedy hostility 50\nred {}\nblue {}
+                base {} {}\n{tower}\nblue rank{rank} {}",
+                list(&way),
+                list(&way[..2]),
+                list(&way[2..10]),
+                way[0],
+                way[5],
+                way[at],
+            );
+            value(&read_levels(&text).unwrap().remove(0).first, Side::Blue, 50)
+        };
+        let tower = format!("tower {}", way[1]);
+        assert!(worth(&tower, 1, 3) > worth(&tower, 1, 2));
+        assert_eq!(worth("", 1, 3), worth("", 1, 2));
+        assert_eq!(worth(&tower, 2, 3), worth(&tower, 2, 2));
     }
 
     #[test]

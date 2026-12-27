@@ -63,6 +63,25 @@ Measured with `cargo x play skills`: 100 free planets of each size, three greedy
 - **Blind play**, levels 18 to 20 and planet 4110007: won in 2, 2, 4 and 12 turns, a skill learnt in turn 1 of each level and in turn 2 of the planet. Taps without an answer: 9 of 89 in the levels, 40 of 165 on the planet, where they were sent several at once while it turned. Limit: 1 in 10.
 - **Two greedy rivals are the good bot's equals.** It wins its share against them, not 60 %: `docs/play.md`, check A.
 
+### Towers
+
+Measured with `cargo test --release -p rivals --test towers -- --ignored --nocapture`: 100 free planets of each size, three greedy sides (2026-12-27).
+
+| Measure | Limit | n = 4 | n = 5 | n = 6 |
+|---|---|---|---|---|
+| Towers the winner has built, usual (a tenth from each end) | 1 to 6 on n = 5 | 0 (0 to 0) | **0 (0 to 3)** | 0 (0 to 6) |
+| Matches with a high tower | 10 % or more | 11 % | 33 % | 39 % |
+| A side with towers against two without | 30 to 55 % | **26 %** | **24 %** | **21 %** |
+| Turns, usual | a quarter more than before at most | 25, before 26 | 29, before 29 | 32, before 32 |
+| Matches without a winner after 100 turns | 10 % at most on n = 4 and 5 | 6 % | 8 % | 22 % |
+| First skill, the most frequent | 60 % of sides at most | Rank 2, 56 % | Rank 2, 52 % | Drill, 52 % |
+
+**In bold: the limit does not hold.** Towers cost a rival more than they bring: their two skills are 13 ore and more, and most units have rank 2 from turn 8, whom only a high tower stops.
+
+- **Prices stay at 2 and 3 ore and 1 energy.** At 1 and 2 ore a side with towers won no more (31 % and 31 % on n = 4 and 5, against 33 % and 30 %), and the usual winner still built none (30 to 40 planets).
+- **Open land in the worth of every position** made a side win 21 % in place of 33 % (n = 4, 30 planets): units stood guard and took no land. So only a tower counts it.
+- **Who saved ore for the skill Tower** won 26 % on n = 4 and 18 % on n = 5 (40 and 20 planets). Now it waits.
+
 The reckoning behind the prices, from `docs/rules.md` and the rival's own bar in `crates/rivals/src/value.rs`: a purchase may take 8 turns to pay back. Energy in ore: a drill makes 2 ore of 4 energy, 3 and the 1 of its tile. So 1 energy is 0.5 ore.
 
 - **Tier 1 costs 4.** A side starts with 5 ore (R-ECO-07). So the first turn is a choice: one skill and one unit (4 + 1), or two units (1 + 2) and 2 ore kept.
@@ -93,10 +112,14 @@ The reckoning behind the prices, from `docs/rules.md` and the rival's own bar in
 | Guard | own tiles that rival units in reach could enter now and not then, a tile's points each |
 | Harvest | 2 ore for each tile of spires its units reach in two turns |
 | Deep drill | one ore a turn for each drill that runs |
+| Tower, High tower | what the best three towers would close, less their price. Tower: the price of the skill High tower too, where only high ones help |
 
 - A need comes first: a rival's unit of rank 2 or 3 that no own unit can take, 6 tiles or nearer to own land, asks for the next skill of the chain of rank. From 3 tiles the answer came too late: the base fell in 41 of 47 rushes, now in 1 of 20 at most.
 - A rival likes one chain for the whole match: rank as often as three quarters of its hostility say, else ore. The first skill counts twice in that chain. So matches begin in more than one way.
 - It buys nothing worth less than a skill that the next turn can pay for. It never learns when the next upkeep would lack.
+- **A tower** counts the own tiles beside it that a rival's unit could enter next turn and not past it: a tile's points each, and more for a base, a drill, panels or a neck. None of these four among them: no tower. A high one the same against rank 2. Never where a unit would go dark for it.
+- The skill Tower waits until nothing else is worth its price, and no ore is saved for it.
+- **A guarded tile counts as closed.** A unit goes to the nearest land its rank gets into. Is there none, a higher rank is worth more.
 - It sees a rank 2 or 3 that can come over one tile of water, if that side has Crossing.
 - Measured when it is built: `Greedy` with skills beats `Greedy` that may not learn in 7 of 10 matches. Every skill is learnt in at least 1 match of 10. None is the first skill in more than 6 of 10: else its price is wrong.
 
