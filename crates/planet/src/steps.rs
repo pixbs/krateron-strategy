@@ -1,5 +1,7 @@
 //! The steps over the whole picture: calm shadows, lines between tops, straight corners, the air and the night side.
 
+use std::ops::Range;
+
 use crate::look::{DARK, HOT, JOINTS, LIT, LOOSE, Look, NEAR, OPEN, RIM, SHINES, TOP, WALL, WAY};
 use crate::maths::{mix, sin};
 use crate::sight::Sight;
@@ -56,12 +58,34 @@ impl<T: Copy> Field<T> {
     }
 
     /// The cells of the picture, row by row.
-    fn rows(&self) -> impl Iterator<Item = (i32, std::ops::Range<usize>)> + use<T> {
+    fn rows(&self) -> impl Iterator<Item = (i32, Range<usize>)> + use<T> {
         let (row, width) = (self.row, self.width as usize);
         (0..self.height).map(move |y| {
             let from = (y as usize + EDGE_ROOM) * row + EDGE_ROOM;
             (y, from..from + width)
         })
+    }
+}
+
+/// A row of the picture with the one above and the one below: so a step finds what lies beside a pixel at once.
+struct Around<'a> {
+    row: &'a [Look],
+    above: &'a [Look],
+    below: &'a [Look],
+}
+
+impl<'a> Around<'a> {
+    fn new(look: &'a [Look], up: usize, row: &Range<usize>) -> Self {
+        let wide = row.len();
+        Self {
+            row: &look[row.start - 1..][..wide + 2],
+            above: &look[row.start + up..][..wide],
+            below: &look[row.start - up..][..wide],
+        }
+    }
+
+    fn at(&self, x: usize) -> (Look, [Look; 4]) {
+        (self.row[x + 1], [self.row[x], self.row[x + 2], self.above[x], self.below[x]])
     }
 }
 
@@ -71,23 +95,27 @@ pub fn tones(sight: &Sight, looks: &Field<Look>, out: &mut Field<u8>) {
     let (look, up) = (&looks.cells, looks.row);
     let breath = if sight.scene.glow { 1.6 * sin(f64::from(sight.scene.time * 1.3)) as f32 } else { 0. };
     for (_, row) in looks.rows() {
-        for i in row {
-            let l = look[i];
+        let around = Around::new(look, up, &row);
+        for (x, (i, out)) in row.clone().zip(&mut out.cells[row]).enumerate() {
+            let (l, beside) = around.at(x);
             if l.is == 0 {
-                out.cells[i] = GLACIER;
+                *out = GLACIER;
                 continue;
             }
             let mut tone = (l.is & 7) as u8;
             let mut lit = l.has(LIT);
             if l.has(OPEN) {
-                let vote = |n: Look| match (n.has(OPEN), n.has(LIT)) {
-                    (false, _) => 0,
-                    (true, lit) => i32::from(lit) * 2 - 1,
-                };
-                let votes = vote(look[i - 1]) + vote(look[i + 1]) + vote(look[i + up]) + vote(look[i - up]);
-                if votes.abs() >= 3 && lit != (votes > 0) {
-                    lit = votes > 0;
-                    tone = sight.scene.planet.materials[l.material()].top[usize::from(!lit)] as u8;
+                let other = beside.iter().fold(0, |other, n| other | (n.is ^ l.is));
+                if other & (OPEN | LIT) != 0 {
+                    let vote = |n: Look| match (n.has(OPEN), n.has(LIT)) {
+                        (false, _) => 0,
+                        (true, lit) => i32::from(lit) * 2 - 1,
+                    };
+                    let votes: i32 = beside.into_iter().map(vote).sum();
+                    if votes.abs() >= 3 && lit != (votes > 0) {
+                        lit = votes > 0;
+                        tone = sight.scene.planet.materials[l.material()].top[usize::from(!lit)] as u8;
+                    }
                 }
             } else if l.way() == WALL && l.has(DARK) && !l.has(LOOSE) {
                 let one = (look[i - 1].is | look[i + 1].is) & HOT != 0;
@@ -96,7 +124,7 @@ pub fn tones(sight: &Sight, looks: &Field<Look>, out: &mut Field<u8>) {
                     tone = SHADE;
                 }
             }
-            out.cells[i] = tone | if lit { BRIGHT } else { 0 };
+            *out = tone | if lit { BRIGHT } else { 0 };
         }
     }
 }
@@ -105,25 +133,22 @@ pub fn tones(sight: &Sight, looks: &Field<Look>, out: &mut Field<u8>) {
 pub fn ink(sight: &Sight, looks: &Field<Look>, tones: &Field<u8>, out: &mut Field<u8>) {
     out.start(looks.width as usize, looks.height as usize, NIGHT);
     for (_, row) in looks.rows() {
-        for i in row {
-            out.cells[i] = if looks.cells[i].is == 0 {
+        let around = Around::new(&looks.cells, looks.row, &row);
+        let pixels = tones.cells[row.clone()].iter().zip(&mut out.cells[row.clone()]);
+        for (x, (i, (tone, out))) in row.zip(pixels).enumerate() {
+            let (l, beside) = around.at(x);
+            // open ground that has only the same around it stays as it is
+            let other = |n: Look| n.number ^ l.number | n.height ^ l.height | !n.is & TOP;
+            let even = beside.into_iter().fold(l.is & RIM, |all, n| all | other(n)) == 0;
+            *out = if l.is == 0 {
                 GLACIER
-            } else if looks.cells[i].has(TOP) && !even(looks, i) {
+            } else if l.has(TOP) && !even {
                 ink_top(sight, looks, tones, i)
             } else {
-                let tone = tones.cells[i] & 7;
-                tone | tone << PLAIN
+                tone & 7 | (tone & 7) << PLAIN
             };
         }
     }
-}
-
-/// Whether a pixel of open ground has only the same around it.
-fn even(looks: &Field<Look>, i: usize) -> bool {
-    let (look, up) = (&looks.cells, looks.row);
-    let c = look[i];
-    let same = |k: usize| look[k].number == c.number && look[k].height == c.height && look[k].has(TOP);
-    !c.has(RIM) && same(i - 1) && same(i + 1) && same(i + up) && same(i - up)
 }
 
 fn ink_top(sight: &Sight, looks: &Field<Look>, tones: &Field<u8>, i: usize) -> u8 {
@@ -188,14 +213,19 @@ pub fn finish(sight: &Sight, looks: &Field<Look>, inked: &Field<u8>, out: &mut F
     let air = Air::new(sight);
     let (half, middle) = (camera.width as f32 * 0.5, camera.height as f32 * 0.5 + camera.shift);
     for (y, row) in looks.rows() {
-        for (x, i) in row.enumerate() {
-            let l = looks.cells[i];
+        let pixels = looks.cells[row.clone()].iter().zip(&inked.cells[row.clone()]);
+        for (x, ((i, (l, ink)), out)) in row.clone().zip(pixels).zip(&mut out.cells[row]).enumerate() {
             if l.is == 0 {
-                out.cells[i] = air.tone(x as i32, y);
+                *out = air.tone(x as i32, y);
                 continue;
             }
             let tile = &sight.tiles[l.tile()];
-            let mut c = straighten(looks, inked, i);
+            // most pixels are such that nothing in `straighten` looks at them
+            let calm = l.is & (NEAR | LOOSE) == NEAR
+                && l.is & (TOP | OPEN) != TOP
+                && ink & EDGE == 0
+                && (ink & 7 != GLACIER || l.is & (WAY | LIT) != 0);
+            let mut c = if calm { ink & 7 } else { straighten(looks, inked, i) };
             if !tile.day {
                 // from far away the night side is one calm crescent; land that ends there goes a little earlier
                 let (dx, dy) = (x as f32 + 0.5 - half, y as f32 + 0.5 - middle);
@@ -205,7 +235,7 @@ pub fn finish(sight: &Sight, looks: &Field<Look>, inked: &Field<u8>, out: &mut F
                     c = SHADE;
                 }
             }
-            out.cells[i] = colour(c, tile.owner);
+            *out = colour(c, tile.owner);
         }
     }
 }

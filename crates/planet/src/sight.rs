@@ -46,7 +46,7 @@ fn heights(scene: &Scene) -> Vec<f32> {
         for face in &mesh.faces {
             let tall = &mut tall[usize::from(face.tile)];
             let points = &mesh.points[face.first as usize..][..usize::from(face.count)];
-            *tall = points.iter().fold(*tall, |tall, p| tall.max(p.height));
+            *tall = points.iter().fold(*tall, |tall, p| if p.height > tall { p.height } else { tall });
         }
         for line in &mesh.lines {
             let tile = usize::from(line.tile);

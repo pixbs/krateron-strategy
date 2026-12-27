@@ -46,6 +46,8 @@ pub struct Globe {
     scale: Option<f32>,
     painter: Painter,
     detail: Detail,
+    /// Some tiles went over to the other drawing since the last picture.
+    changed: bool,
     camera: Option<Camera>,
 }
 
@@ -112,6 +114,7 @@ impl Globe {
             top: Maker::default(),
             scale: None,
             painter: Painter::default(),
+            changed: false,
             camera: None,
         }
     }
@@ -170,6 +173,9 @@ impl Globe {
     pub fn paint(&mut self, view: View, frame: Frame, time: f32, glow: bool, still: bool) -> kit::Picture {
         let camera = Camera::new(view, self.planet.radius, frame, self.camera.as_ref());
         self.detail.follow(&camera, &self.planet, !still && self.camera.is_some());
+        let only_glow = !std::mem::take(&mut self.changed)
+            && self.scale == Some(camera.scale)
+            && self.camera.as_ref() == Some(&camera);
         if self.scale != Some(camera.scale) {
             self.scale = Some(camera.scale);
             self.top.clear();
@@ -181,12 +187,15 @@ impl Globe {
         }
         let camera = self.camera.insert(camera);
         let layers = [self.moved.as_ref().unwrap_or(&self.ground.mesh), &self.sea.mesh, &self.top.mesh];
-        self.painter.draw(&Scene { planet: &self.planet, layers, camera, detail: &self.detail, time, glow })
+        let scene = Scene { planet: &self.planet, layers, camera, detail: &self.detail, time, glow };
+        if only_glow { self.painter.draw_glow(&scene) } else { self.painter.draw(&scene) }
     }
 
     /// Moves the change between the near and the far drawing on; true if it needs a new picture.
     pub fn step(&mut self, seconds: f32) -> bool {
-        self.detail.step(seconds)
+        let changed = self.detail.step(seconds);
+        self.changed |= changed;
+        changed
     }
 
     /// Whether [`Globe::step`] has something to do.

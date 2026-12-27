@@ -2,7 +2,7 @@ use kit::{Picture, Tone};
 
 use crate::Scene;
 use crate::lines::Canvas;
-use crate::look::{self, Look};
+use crate::look::{self, Look, Plane};
 use crate::shadow::ShadowMap;
 use crate::sight::Sight;
 use crate::solid::Solids;
@@ -14,6 +14,7 @@ pub struct Painter {
     solids: Solids,
     sun: ShadowMap,
     faces: [Vec<Look>; 3],
+    planes: Vec<Plane>,
     looks: Field<Look>,
     tones: Field<u8>,
     inked: Field<u8>,
@@ -22,17 +23,30 @@ pub struct Painter {
 
 impl Painter {
     pub fn draw(&mut self, scene: &Scene) -> Picture {
-        self.draw_timed(scene, |_| ())
+        self.draw_timed(scene, false, |_| ())
     }
 
-    /// The same; calls `done` with the name of each step after it.
-    pub fn draw_timed(&mut self, scene: &Scene, mut done: impl FnMut(&'static str)) -> Picture {
+    /// The last scene again, a little later: nothing but its `time` and `glow` is another. Light runs and plates sink, but
+    /// what is solid and its shadows stay, and they are half of the work.
+    pub fn draw_glow(&mut self, scene: &Scene) -> Picture {
+        self.draw_timed(scene, true, |_| ())
+    }
+
+    /// Either of them; calls `done` with the name of each step after it.
+    pub fn draw_timed(
+        &mut self,
+        scene: &Scene,
+        only_glow: bool,
+        mut done: impl FnMut(&'static str),
+    ) -> Picture {
         let sight = Sight::new(scene);
-        self.solids.draw(&sight);
-        done("solids");
-        self.sun.draw(&sight);
-        done("shadow");
-        look::paint(&sight, &self.sun, &self.solids, &mut self.faces, &mut self.looks);
+        if !only_glow {
+            self.solids.draw(&sight);
+            done("solids");
+            self.sun.draw(&sight);
+            done("shadow");
+        }
+        look::paint(&sight, &self.sun, &self.solids, &mut self.faces, &mut self.planes, &mut self.looks);
         done("look");
         steps::tones(&sight, &self.looks, &mut self.tones);
         done("tones");

@@ -8,6 +8,12 @@ use crate::{Mesh, Vec3};
 /// So many more cells than pixels lie on a unit. With fewer the edges of the shadows get ragged.
 const FINER: f32 = 1.2;
 
+/// So many cells of a row are filled at a time, those behind its end without effect: most rows are shorter than ten, and
+/// to stop at the right cell takes longer than to go on.
+const BLOCK: usize = 4;
+/// Farther than anything. Its four bytes are the same, so a map full of it is made at once.
+const NOTHING: f32 = f32::from_bits(0xfefe_fefe);
+
 #[derive(Default)]
 pub struct ShadowMap {
     width: i32,
@@ -50,7 +56,7 @@ impl ShadowMap {
         let size = |i: usize| (high[i] - low[i]).max(2.) as i32;
         (self.from, self.width, self.height) = (low, size(0), size(1));
         self.cells.clear();
-        self.cells.resize((self.width * self.height) as usize, f32::MIN);
+        self.cells.resize((self.width * self.height) as usize + BLOCK, NOTHING);
 
         for mesh in sight.scene.layers {
             self.throw(sight, mesh);
@@ -103,11 +109,16 @@ impl ShadowMap {
 
     fn fill(&mut self, corners: [Corner; 3]) {
         let (width, cells) = (self.width as usize, &mut self.cells);
-        triangle(self.width, self.height, corners, |y, x, mut high, step, count| {
+        triangle(self.width, self.height, corners, |y, x, start, step, count| {
             let from = y as usize * width + x as usize;
-            for cell in &mut cells[from..from + count] {
-                *cell = cell.max(high);
-                high += step;
+            let (blocks, _) = cells[from..from + count.next_multiple_of(BLOCK)].as_chunks_mut::<BLOCK>();
+            let mut at: [f32; BLOCK] = std::array::from_fn(|k| k as f32);
+            for block in blocks {
+                for (cell, at) in block.iter_mut().zip(&mut at) {
+                    let high = start + step * *at;
+                    *cell = if (*at < count as f32) & (high > *cell) { high } else { *cell };
+                    *at += BLOCK as f32;
+                }
             }
         });
     }
