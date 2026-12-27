@@ -291,3 +291,70 @@ gggwsss
 gggssss
 .ggsss.
 ..gss..
+
+skills 11 10
+........nnn
+........nnn
+....nnn.nnn
+....nnn.nnn
+nnn.nnn.nnn
+nnn.nnn.nnn
+nnn.nnn.nnn
+nnn.nnn.nnn
+nnn.nnn.nnn
+nnn.nnn.nnn
+
+guard 9 10
+nnnnnnnnn
+nnnnn...n
+nnnnn...n
+nnnnn...n
+nnnnn...n
+.nnnn..n.
+.nnnn..n.
+..nnn.n..
+...nnn...
+....n....
+
+crossing 11 9
+...nnnnn...
+..nnnnnnn..
+.nnn...nnn.
+.nn.....nn.
+.nn.....nn.
+...........
+nnnn...nnnn
+nnnn.n.nnnn
+nnnn...nnnn
+
+twice 13 7
+.........n...
+..n.....nnn..
+..n....nnnnn.
+nnnnn.nnnnnnn
+..n....nnnnn.
+..n.....nnn..
+.........n...
+
+harvest 11 9
+..n........
+..n........
+..n.n......
+n.n.n......
+n.n.n..nnn.
+nnnnn.nnnnn
+nnnnn.nnnnn
+nnnnn.nnnnn
+nnnnn..nnn.
+
+deep 9 10
+nnnnnnnnn
+nnnnnnnnn
+.........
+...nnn...
+...nnn...
+...nnn...
+.nnnnnnn.
+..nnnnn..
+...nnn...
+....n....

@@ -58,6 +58,30 @@ const heights = (m, x) => SIZES.map((s, i) => m.bottom + (m.tall ? 22 : 12) + s*
 /** Whose planet it is now. Too wide for one line: the name alone above the rest. */
 const heading = (p, m, name, rest) => { const one = name + " " + rest, y = m.tall ? m.top + 58 : 10, o = {big: true, align: .5}; if (width(one, true) <= m.w - 20) return text(p, one, mid(m), y, o); text(p, name, mid(m), y - 26, o); text(p, rest, mid(m), y, o); };
 
+// ---------------------------------------------------------------- skills: nine pipes, three chains of three
+/** The pipes from left to right: the sign on a slim one, and for the four things of 1.0 the tile that stands on the one in hand. */
+const SKILLS = [["rank-2", "unit-2"], ["guard"], ["rank-3", "unit-3"], ["energy", "panels"], ["crossing"], ["twice"], ["ore", "drill"], ["harvest"], ["deep"]];
+/** Where each pipe stands, how wide and how high. hand: the one under the finger. */
+const pipes = (m, hand) => { const sw = Math.min(36, Math.floor((m.w - 68)/8)); let x = Math.floor((m.w - 68 - 8*sw)/2); return SKILLS.map((_, i) => { const w = i === hand ? 52 : sw, at = x; x += w + (i % 3 === 2 ? 8 : 0); return {x: at, w, high: m.bottom + (m.tall ? 30 : 40) + (i % 3 + 1)*(m.tall ? 10 : 7) + (i === hand ? SINK : 0)}; }); };
+/** Above a pipe: a stone for each rival that has the skill, with his cuts, as in the bar of land. y: its lower edge. */
+const stones = (p, x, w, y, sides) => sides.forEach((side, k) => { const a = x + Math.floor((w - sides.length*8 + 1)/2) + k*8, b = y - 9, c = side - 1, one = (7 - c)/(c + 1); p.frame(a, b, 7, 9, NIGHT); p.fill(a + 1, b + 1, 5, 7, 3 + side); for (let j = 1; j <= c; j++) p.fill(a + 1, b + Math.round(j*one) + j, 5, 1, NIGHT); });
+/** The sign on the front of a slim pipe: the side's light when learnt, snow when it can be learnt, glacier when not. */
+const front = (p, s, x, y, state) => draw(p, s, x, y, s.rows.some(r => /[sgw]/.test(r)) ? {map: [{n: "n", s: "s", g: "s", w: "g"}, null, {n: "n", s: "s", g: "g", w: "o"}][state]} : {ink: [2, SNOW, 4][state]});
+/** The screen of the skills. have: the pipes that are learnt. hand: the one under the finger. ore: what the realm has. rivals: [side, his pipes]. */
+const tree = (m, {have = [], hand = 0, ore = 5, rivals = [], state = TURN(), sides} = {}) => {
+  const v = match(m, state, {money: money(state, ore, 7), sides}), price = i => 4*(i % 3 + 1) + have.length, open = i => i % 3 === 0 || have.includes(i - 1); lamps(v, v, state);
+  pipes(m, hand).forEach(({x, w, high}, i) => {
+    const [top, tile] = SKILLS[i], learnt = have.includes(i), can = !learnt && open(i) && price(i) <= ore, dark = !learnt && !can;
+    if (i === hand) column(v, x, high, tile || "plain", m, {top: tile ? null : top, dark, ring: can, light: learnt ? high : 0, tags: learnt ? null : {price: [{sign: "ore"}, dark && open(i) ? signed(ore - price(i)) : String(price(i))]}});
+    else { const g = sign(top), cap = 2*Math.floor((w/2 - .5)/3) + Math.max(3, Math.round(w*.3)); slim(v, x, w, high, {dark, lit: learnt ? 1 : 0, light: (high - cap - 5 - g.h)/(high - cap - 2)}); front(v, g, x + Math.round((w - g.w)/2), v.h - high + cap + 3, learnt ? 2 : can ? 1 : 0); }
+    const on = SETS.tiles[tile || "plain"] || SETS.units[tile]; stones(v, x, w, v.h - high - (i === hand ? on.h + 1 : 3), rivals.filter(([, list]) => list.includes(i)).map(([side]) => side));
+  }); return v;
+};
+/** Nothing chosen: the way to the skills stands in place 2. It is up when a skill can be paid. */
+const opens = (p, m, cost, have) => column(p, m.cards[1], cost <= have ? m.up : m.down, "plain", m, {top: "skills", tags: {state: cost <= have ? "rest" : "off", price: [{sign: "ore"}, cost <= have ? String(cost) : signed(have - cost)]}});
+/** A unit that is done is chosen: Again stands in place 1 and is paid in energy. */
+const again = (m, cost, have) => { const s = TURN(), id = find(s, t => t.owner === 1 && t.unit === 1 && t.idle), v = match(m, s, {marks: {chosen: id}, money: money(s, 3, have)}), dear = cost > have; lamps(v, v, s); over(v, v, id, "rank-1"); undo(v, m); column(v, m.cards[0], dear ? m.down : m.up, "plain", m, {top: "twice", dark: dear, tags: {price: [{sign: "energy"}, dear ? signed(have - cost) : String(cost)]}}); card(v, m, 1, "unit-2", {cost: 2, off: true, change: energy(-1)}); end(v, m, {left: 2, done: 1/3}); return v; };
+
 const SCREENS = {
   /** The name is an organ. Behind it the planet of the next level. */
   title(m, {ms = 1e4} = {}) {
@@ -120,6 +144,18 @@ const SCREENS = {
   "level-2"(m) { const s = level(2), base = find(s, t => t.cover === "base"), free = s.tiles.flatMap((t, i) => t.owner === 1 && !t.unit ? [i] : []), v = match(m, s, {goal: {goal: 1}, sides: [1], money: {ore: [5, 1]}, marks: {chosen: base, ring: free}}); undo(v, m, {off: true}); card(v, m, 0, "unit-1", {cost: 1, have: 5, chosen: true}); end(v, m, {buy: true}); return v; },
   "level-5"(m) { const s = level(5), base = find(s, t => t.cover === "base"), v = match(m, s, {goal: {kind: "energy", want: 2, have: 0}, money: {ore: [6, 1], energy: [0, sums(s, 1).energy]}, marks: {chosen: base}}); undo(v, m, {off: true}); over(v, v, find(s, t => t.unit === 2), "dark"); card(v, m, 1, "panels", {cost: 1, have: 5, change: energy(1)}); end(v, m, {dark: true}); return v; },
   income(m) { const s = level(6, {do: T => { let k = 0; T.forEach(t => { if (t.owner === 1 && t.cover === "none" && !t.unit) t.cover = ["field", "town", "field"][k++] || "none"; }); }}), v = match(m, s, {goal: {kind: "ore", want: 5, have: 3}, money: {ore: [2, 3], energy: [4, 1]}}); lamps(v, v, s); undo(v, m); end(v, m, {left: 1}); return v; },
+  "skills-column"(m) { const s = TURN(), v = match(m, s, {money: money(s, 5, 7)}); lamps(v, v, s); canBuy(v, s); undo(v, m, {off: true}); opens(v, m, 4, 5); end(v, m, {left: 2, done: 1/3}); return v; },
+  "skills-column-low"(m) { const s = TURN(), v = match(m, s, {money: money(s, 2, 7)}); lamps(v, v, s); undo(v, m, {off: true}); opens(v, m, 4, 2); end(v, m, {left: 2, done: 1/3}); return v; },
+  /** Nothing learnt, 5 ore: every first pipe can be learnt. */
+  skills(m, {hand = 0} = {}) { return tree(m, {hand}); },
+  /** Drill is learnt. Harvest in hand costs 9, the realm has 7. */
+  "skills-dear"(m) { return tree(m, {have: [6], hand: 7, ore: 7}); },
+  /** Three learnt, Guard in hand. Yellow and blue have learnt too. */
+  "skills-learnt"(m) { return tree(m, {have: [0, 3, 6], hand: 1, ore: 12, rivals: [[2, [0, 3]], [4, [0, 6, 7]]], sides: [1, 2, 4], state: make(3, {...PLAY, base: [...PLAY.base, [10, 44, 2]], own: [...OWN, [22, 36, 2, 1]]})}); },
+  /** Again in hand, but Crossing is not learnt. */
+  "skills-closed"(m) { return tree(m, {have: [0, 3], hand: 5, ore: 9}); },
+  again(m) { return again(m, 3, 7); },
+  "again-dear"(m) { return again(m, 6, 4); },
   /** Not a screen of the game: all four sides at once, for the check without colour. */
   sides(m) { const s = make(4, {start: {lon: 4, lat: 8}, land: [[4, 4, 54]], base: [[-34, 20, 1], [34, 26, 2], [-30, -24, 3], [34, -18, 4]], own: [[-22, 24, 1], [-34, 6, 1], [-20, 10, 1, 1], [-46, 14, 1], [24, 34, 2], [20, 20, 2, 2], [38, 12, 2], [12, 34, 2], [-20, -16, 3], [-16, -30, 3, 1], [-34, -10, 3], [-8, -20, 3], [22, -12, 4, 3], [26, -28, 4], [42, -4, 4], [12, -18, 4]], spires: [[2, 2]]}), v = match(m, s, {sides: [1, 2, 3, 4]}); lamps(v, v, s); undo(v, m, {off: true}); end(v, m, {left: 1}); return v; },
 };

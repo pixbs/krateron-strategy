@@ -67,6 +67,21 @@ The smallest column of the 15 screens that were tried is 52 CSS pixels wide.
 
 **Slim column**, `slim`: one level. White top, left night, right shade. Won: light 2 wide. Closed: top shade, side night.
 
+**Pipe**, `pipes`, `tree`: one skill, a slim column with its sign on the front, 3 below the top. Nine stand in three groups of three, 8 apart: rank 2, guard, rank 3; panels, crossing, again; drill, harvest, deep drill. Where a level lists fewer, the others leave a gap.
+- A slim pipe is `min(36, floor((w − 68)/8))` wide, the one in hand 52. Phone: 8 · 24 + 52 + 2 · 8 = 260.
+- High: `bottom + 30 + 10·tier` upright, `bottom + 40 + 7·tier` lying. The one in hand 14 more. Phone: 63, 73, 83.
+- The one in hand is a column: for the four things of 1.0 it carries the thing itself (`unit-2`, `unit-3`, `panels`, `drill`), for the five new ones its big sign. A slim one shows `rank-2`, `rank-3`, `energy`, `ore` for those four.
+
+| State | Slim | In hand |
+|---|---|---|
+| Learnt | white top, the sign in the side's light, light 2 wide from the lower edge to 2 below the sign | `up` tones, light 2 wide to the top, no tag |
+| Can be learnt | white top, the sign in snow | the ring, the tag with the price |
+| Not now: too dear, or the skill before it is missing | top shade, side night, the sign in glacier | tones "dark", tag off. Too dear: the ore that is missing. Skill missing: the price |
+
+- Signs with tones of their own (`rank-2`, `rank-3`, `energy`, `ore`): learnt, their snow is the side's light; not now, snow is glacier and glacier is shade.
+- **A rival's stone**, `stones`: 7 × 9, a line of night around his colour, his cuts across, as in the bar of land. One for each rival that has the skill, 1 apart, their lower edge 3 above the top of a slim pipe, 1 above what stands on the one in hand.
+- **Signs of the skills**: `skills`, `guard`, `crossing`, `twice`, `harvest`, `deep`, ink. The skill Again has the sign `twice`: `again` is the sign for playing a level again.
+
 **Goal**, two kinds:
 - **Land**, `land`: a stone for each tile, 9 high, or 13 for the side whose turn it is. Own stones on the left, nobody's white, rivals on the right. Too many tiles for stones 3 wide: a stone is 2 or 3 tiles, rounded down, never less than one stone. A small peak below marks the goal, and one stone for each turn it must be held, lit when it was.
 - **Income**, `income`: as many plates as the goal asks for, 20 × 17, each with the sign. Lit by what comes in each turn.
@@ -123,13 +138,16 @@ Phone and desktop for each. Tablet: [turn](interface/turn-tablet.png), [build](i
 | Level 2 [phone](interface/level-2-phone.png) [desktop](interface/level-2-desktop.png) | also ore and the unit. Prices without the change a turn: energy is not known yet | as above |
 | Level 5 [phone](interface/level-5-phone.png) [desktop](interface/level-5-desktop.png) | also energy and panels, here at its second turn | as above |
 | Goal of income [phone](interface/income-phone.png) [desktop](interface/income-desktop.png) | plates instead of the bar of land | as above |
+| The way to the skills [phone](interface/skills-column-phone.png) [desktop](interface/skills-column-desktop.png), nothing to pay with [phone](interface/skills-column-low-phone.png) [desktop](interface/skills-column-low-desktop.png) | nothing chosen, in a level with skills: `skills` in place 2. `up` with the price of the cheapest skill that can be learnt. Else `down`, its tones stay, the tag is off and shows the ore that is missing | column: the skills, also when it is `down` |
+| Skills [phone](interface/skills-phone.png) [desktop](interface/skills-desktop.png), too dear [phone](interface/skills-dear-phone.png) [desktop](interface/skills-dear-desktop.png), three learnt [phone](interface/skills-learnt-phone.png) [desktop](interface/skills-learnt-desktop.png), skill missing [phone](interface/skills-closed-phone.png) [desktop](interface/skills-closed-desktop.png) | goal, store, pause, the planet as it was. Nine pipes. No undo, no end | drag or tap: the pipe under the finger, `floor(x/w·9)`, is in hand. The one in hand: learnt, if it can be. Too dear or skill missing: it shakes. The planet: back to the turn, where undo stands |
+| A unit that is done, chosen [phone](interface/again-phone.png) [desktop](interface/again-desktop.png), too dear [phone](interface/again-dear-phone.png) [desktop](interface/again-dear-desktop.png) | with the skill Again: `twice` in place 1, the tag shows energy. Rank up in 2 is dark until the unit may move | column: the unit is ready again. Too dear: `down`, dark, the energy that is missing |
 
 - Tag of End: units that can act and the stone of light. No unit left but a base can buy: the sign of ore. A unit goes dark next turn: the broken energy instead of either.
 - End rises by up to 10 while units are done, to `up` when none is left.
 - The line of a level stands in the places 1 to 3 until the first tap that does something. It comes back after 8 s without a tap or two wrong taps, if the places are free. Pause shows it always, below the name.
 - Pause on a picture narrower than 312: two rows. Sound, motion and rival stand behind, 84 higher; levels at x = 0, again at 78.
 - A tap counts on a column from 8 above its top down to the lower edge. On pause: 44 × 44 CSS pixels.
-- Keys: Esc pause, Space end, Backspace undo, arrows turn the planet, Tab goes through tiles with a sign, a ring or a stone, then through columns, Enter taps. Level 3 is won so in a test.
+- Keys: Esc pause, Space end, Backspace undo, arrows turn the planet, Tab goes through tiles with a sign, a ring or a stone, then through columns, Enter taps. Level 3 is won so in a test. On the skills: Tab goes through the pipes, Enter learns, Esc goes back.
 
 ## Motion
 
@@ -145,6 +163,9 @@ Only whole pixels, no blur, no fade. 12 pictures a second for what lives, up to 
 | Lamp, ore, target | 1, 2, 2, 1 pixels up, then 7 pictures still: once a second. Tile × 5 pictures apart, so they do not hop together. The unit under a lamp shows its second pose while the lamp is up | `hop` |
 | `dark` | away in pictures 3 and 5 of 12 | |
 | Levels under a finger | a column wants `bottom + 22 + 13·n + 40·bell` upright, `bottom + 12 + 7·n + 18·bell` lying; n is the size of the planet, `bell = exp(−((i − level)/1.4)²)`. Each picture takes a third of the way that is left: there after about 10 | `heights`, `follow` |
+| Skills | the columns sink, then the pipes rise, 30 ms apart from the left. Back: the other way | `sink`, `rise` |
+| A pipe comes into hand | it is 52 wide and 14 higher with the next picture, the others move aside at once | |
+| Learnt | light climbs in the pipe, 400 ms. When it is at the top the ring goes and the tag sinks, 120 ms. Left alone, its sign takes the side's light | `climb`, `sink` |
 | Nothing left to do | End rises, then light climbs in it, 400 ms, then the ring. Nothing else on the screen moves | `climb` |
 | The goal is met | the realm flashes ring by ring from the base, 83 ms each: its snow takes the side's colour. Again every 2 s | |
 | Win | columns rise from both ends to the middle. Light climbs in each, 400 ms, the next 80 ms later. A tap skips it | `climb` |
@@ -167,8 +188,9 @@ Everything the game writes. Numbers, signs and shapes do the rest.
 | Pause | Sound, Motion, Rival |
 | Levels 1 to 11 | the `line` of each level in `crates/rules/levels/campaign.txt` |
 | Levels 12 to 17 | Hold 60% of the land. Three turns. |
-| Spoken for people who do not see, never drawn | Undo, End turn, Pause, Play, Again, Levels, Unit, Rank up, Panels, Drill, Ore, Energy, Unit lost, Land lost, Base moved |
+| Spoken for people who do not see, never drawn | Undo, End turn, Pause, Play, Again, Levels, Unit, Rank up, Panels, Drill, Ore, Energy, Unit lost, Land lost, Base moved, Skills, Learn, Rank 2, Rank 3, Guard, Crossing, Move again, Harvest, Deep drill |
 | Spoken, tiles | land, base, panels, drill, spires, unit, rank 1 to 3; free, yours, yellow, green, blue; can move, can build, can be taken, goes dark, needs rank 2, lost, chosen |
+| Spoken, pipes | learnt, can be learnt, too dear, needs the skill before; yellow has it, green has it, blue has it |
 | Spoken, news | Turn 3; Turn of blue; blue: 7 land, 2 units; lost 1 unit; Goal: 5 of 12 land; End turn wins |
 
 Numbers of the store and the prices: big on a phone, else small. Heads: always big. Lines: always small. Contrast: night on glacier 6 to 1, snow on glacier 3 to 1, so snow only for numbers of the store.
