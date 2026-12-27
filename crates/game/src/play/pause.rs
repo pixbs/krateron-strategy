@@ -10,7 +10,7 @@ use crate::match_::Match;
 use crate::place::{Frame, Go, Place, Shared};
 use crate::save::Settings;
 use crate::scenes::Scene;
-use crate::{Control, Input, Key};
+use crate::{Control, Input, Key, Sound};
 
 /// What the levels say that teach nothing new.
 pub(super) const HOLD: &str = "Hold 60% of the land. Three turns.";
@@ -184,6 +184,7 @@ impl Pause {
     }
 
     fn tap(&mut self, shared: &mut Shared, item: Item) -> Paused {
+        shared.output.sounds.push(Sound::Tap);
         let before = stand(item, shared, &Zones::new(&shared.screen)).1;
         let still = shared.still;
         let settings = &mut shared.save.settings;

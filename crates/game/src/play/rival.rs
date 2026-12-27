@@ -13,6 +13,7 @@ use super::{Begin, Play};
 use crate::match_::{Ahead, Match, PLAYER};
 use crate::place::{Frame, Place, Shared};
 use crate::scenes::Scene;
+use crate::sound::{Ear, Sound};
 use crate::{Control, Input};
 
 /// Seconds for a move, and for all moves of a side; a little less than the 8 that are promised, for the last picture.
@@ -45,6 +46,7 @@ struct Step {
     /// Seconds before the first picture of the motion.
     lead: f64,
     long: f64,
+    sounds: Vec<Sound>,
     /// How fast its time runs, and its time.
     rate: f64,
     time: f64,
@@ -63,6 +65,11 @@ pub(crate) struct Watch {
     /// The player has turned the planet: it stays with him until his own turn.
     free: bool,
     down: bool,
+    ear: Ear,
+    /// This side was heard to begin. It is not if there is nothing to see.
+    announced: bool,
+    /// Due now.
+    pub sounds: Vec<Sound>,
 }
 
 impl Watch {
@@ -107,6 +114,7 @@ impl Watch {
         self.edge += seconds;
         if self.side != Some(game.state().side) {
             (self.side, self.time, self.step) = (Some(game.state().side), 0.0, None);
+            self.announced = false;
         }
         self.time += seconds;
         // The match may have begun anew behind the pause.
@@ -123,6 +131,7 @@ impl Watch {
         let new = step.motion.step(if over { step.long } else { (step.time - step.lead).max(0.0) - before });
         if new || over || (step.time >= step.lead && !step.shown) {
             step.shown = true;
+            self.sounds.append(&mut step.sounds);
             step.motion.show(stage, &Marks::default());
         }
         if over {
@@ -158,6 +167,10 @@ impl Watch {
         };
         let events: Vec<Event> =
             game.ahead().iter().take(count).flat_map(|ahead| ahead.events.clone()).collect();
+        let sounds = self.ear.hear(&events);
+        if !std::mem::replace(&mut self.announced, true) {
+            self.sounds.push(Sound::Rival);
+        }
         let motion = Motion::new(game.state(), &last.next, &events, still || count > 1);
         let lead = match way {
             Some(_) if still => WHOLE,
@@ -169,7 +182,8 @@ impl Watch {
         let rate = (natural / slot).max(1.0);
         let look = if count > 1 { Vec::new() } else { look(game.state(), first) };
         let long = natural.max(slot * rate);
-        self.step = Some(Step { motion, count, way, look, lead, long, rate, time: 0.0, shown: false });
+        self.step =
+            Some(Step { motion, count, way, look, lead, long, sounds, rate, time: 0.0, shown: false });
         self.look(stage);
     }
 

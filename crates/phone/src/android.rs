@@ -3,7 +3,7 @@
 
 use std::ffi::c_void;
 
-use game::{Input, Key, Screen, Sound};
+use game::{Input, Key, Screen};
 
 use crate::{TEXT, input, with};
 
@@ -121,12 +121,10 @@ extern "system" fn Java_co_dimm_krateron_Game_tap(_: Env, _: Object) -> i32 {
     with(|shell| shell.output.tap.take().map_or(0, i32::from))
 }
 
-/// Names of the sounds to start, one a line.
+/// The sounds to start: `Output::sound_text`.
 #[unsafe(no_mangle)]
 extern "system" fn Java_co_dimm_krateron_Game_sounds(env: Env, _: Object) -> Object {
-    let sounds = with(|shell| std::mem::take(&mut shell.output.sounds));
-    let names: Vec<&str> = sounds.into_iter().map(Sound::name).collect();
-    lend_text(env, names.join("\n").into_bytes())
+    lend_text(env, with(|shell| shell.output.sound_text()).into_bytes())
 }
 
 /// The text to store. Length 0: nothing new.
