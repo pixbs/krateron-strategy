@@ -264,7 +264,8 @@ fn an_easier_match_stays_easier() {
     assert_eq!(more.iter().sum::<i32>(), 5, "only the player gets more: {more:?}");
     let first = ore(&game);
     game.send(legal(game.state())[0]).unwrap();
-    let read = Save::read(&text(game), &levels).playing.unwrap();
+    let save = Save { playing: Some(game), ..Save::default() };
+    let read = Save::read(&save.to_string(), &levels).playing.unwrap();
     assert_eq!(ore(&read), first);
     let mut game = read;
     game.again(&levels[9]);
