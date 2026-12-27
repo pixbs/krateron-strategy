@@ -13,7 +13,7 @@ use crate::scenes::Scene;
 use crate::{Control, Input, Key};
 
 /// What the levels say that teach nothing new.
-const HOLD: &str = "Hold 60% of the land. Three turns.";
+pub(super) const HOLD: &str = "Hold 60% of the land. Three turns.";
 /// Between `down` and `up`.
 const SINK: i32 = 14;
 /// Low enough that nothing of a column is seen.

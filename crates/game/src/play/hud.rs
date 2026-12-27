@@ -332,6 +332,12 @@ impl View<'_> {
         after.or(list.first()).copied()
     }
 
+    /// The prices and changes on the columns.
+    #[cfg(test)]
+    pub fn tags(&self, zones: &Zones) -> Vec<Tag> {
+        self.stands(zones).into_iter().flatten().filter_map(|stand| stand.column.tag).collect()
+    }
+
     fn stands(&self, zones: &Zones) -> [Option<Stand>; 5] {
         if !self.own_turn() {
             return [const { None }; 5];
@@ -344,7 +350,8 @@ impl View<'_> {
     }
 
     /// `calls`: a rival who will win if nobody stops him. His stones stand up, and his turns are lit.
-    fn draw_goal(&self, picture: &mut Picture, zones: &Zones, calls: Option<Side>) {
+    /// `counts`: whether it is seen how many turns the goal has to be held.
+    fn draw_goal(&self, picture: &mut Picture, zones: &Zones, calls: Option<Side>, counts: bool) {
         let state = self.game.state();
         let answers = self.game.answers();
         let (middle, y) = ((zones.width + 1) / 2, zones.goal());
@@ -366,7 +373,7 @@ impl View<'_> {
                     sides: &sides,
                     turn: calls.unwrap_or(state.side) as u8,
                     goal: Some((percent as i32 * tiles + 99) / 100),
-                    turns: if turns > 1 { turns as i32 } else { 0 },
+                    turns: if turns > 1 && counts { turns as i32 } else { 0 },
                     held: held.streak[calls.unwrap_or(PLAYER) as usize] as i32,
                 };
                 land.draw(picture, middle, y, (zones.width - 24).min(217));
@@ -498,6 +505,8 @@ pub(crate) struct Hud {
     over: Option<Spot>,
     /// The rival whose stones stand up in the bar, though it is not his turn.
     pub calls: Option<Side>,
+    /// The goal does not say yet how many turns it has to be held.
+    pub hides_turns: bool,
     /// Columns that were let go or shake, and for how many milliseconds.
     released: Option<(usize, f64)>,
     shaken: Option<(usize, f64)>,
@@ -511,6 +520,7 @@ impl Hud {
             held: None,
             over: None,
             calls: None,
+            hides_turns: false,
             released: None,
             shaken: None,
         }
@@ -550,7 +560,7 @@ impl Hud {
     }
 
     pub fn draw(&self, picture: &mut Picture, view: &View, zones: &Zones) {
-        view.draw_goal(picture, zones, self.calls);
+        view.draw_goal(picture, zones, self.calls, !self.hides_turns);
         draw_store(picture, zones, &view.stocks(zones));
         if view.own_turn() {
             let [x, y, ..] = pause(zones);
@@ -575,6 +585,16 @@ impl Hud {
             let x = zones.column(place) + at(self.shaken).map_or(0, motion::shake);
             Column { light, ring, ..stand.column.clone() }.draw(picture, x, slot.height() + touch);
         }
+    }
+
+    /// Nothing stands in the places 1 to 3, not even on its way.
+    pub fn is_free(&self) -> bool {
+        self.slots[1..4].iter().all(|slot| slot.stand.is_none())
+    }
+
+    /// The column that has just refused a tap.
+    pub fn refused(&self) -> Option<usize> {
+        self.shaken.filter(|(_, ms)| *ms == 0.0).map(|(place, _)| place)
     }
 
     /// The purchase under the finger or the pointer, if it can be paid.
@@ -752,10 +772,6 @@ pub(crate) const SCENES: &[Scene] = &[
         let state = "sides red blue\nred 2 3 5 6 8 36-42 66 87\nblue 15 34 35\nbase 34 40\ndrill 37\npanels 6\n\
                      store 40 6 9\nstreak 2 0 0 0\nred rank1 8! 41! 66!\nred rank2 42!";
         Box::new(edges(state, Some(38), None))
-    }),
-    ("income", || {
-        let state = "sides red\ngoal ore 5\nred 6 8 37 38 40\nbase 40\ndrill 37\nstore 40 3 4\nred rank1 8";
-        Box::new(edges(state, Some(6), None))
     }),
 ];
 

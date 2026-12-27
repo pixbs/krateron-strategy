@@ -25,6 +25,7 @@ use lost::Loss;
 use pause::{Pause, Paused};
 use rival::Watch;
 use stage::{Room, Stage, Tap};
+use teach::{Missed, Teach};
 
 /// Pictures a second while signs hop.
 const BEAT: f64 = 12.0;
@@ -39,6 +40,7 @@ pub(crate) struct Play {
     hand: Hand,
     hud: Hud,
     pause: Pause,
+    teach: Teach,
     /// It is a rival's turn.
     watch: Option<Watch>,
     /// A rival who is about to win calls, and for how many seconds he does.
@@ -85,6 +87,7 @@ impl Play {
             hand,
             hud: Hud::new(),
             pause: Pause::default(),
+            teach: Teach::default(),
             watch: None,
             calls: None,
             looked: None,
@@ -113,6 +116,7 @@ impl Play {
                 shared.save.playing = Some(Match::start(level));
                 let first = level.first.clone();
                 keep(shared);
+                self.teach = Teach::of(shared);
                 first
             }
         };
@@ -128,6 +132,7 @@ impl Play {
         if let Some(level) = shared.levels.iter().find(|level| level.id == game.level()) {
             self.stage = Some(Stage::new(&level.first));
         }
+        self.teach = Teach::of(shared);
         self.ending = None;
         self.watch = None;
         self.stop();
@@ -139,6 +144,7 @@ impl Play {
         self.focus = None;
         let (Some(command), Some(game)) = (command, &mut shared.save.playing) else { return };
         if game.send(command).is_ok() {
+            self.teach.right();
             keep(shared);
         }
     }
@@ -234,7 +240,11 @@ impl Play {
             Tap::Sky => None,
         };
         self.hand.focus = None;
+        let before = self.hand.chosen;
         let command = self.hand.tap(game, tile);
+        if command.is_none() {
+            self.teach.tapped(game, tile, before, self.hand.chosen);
+        }
         self.act(shared, command);
     }
 
@@ -398,6 +408,9 @@ fn ghost(stage: &mut Stage, now: &State, with: &State, marks: &Marks, room: Room
 impl Place for Play {
     fn input(&mut self, shared: &mut Shared, input: Input) {
         self.ready(shared);
+        if matches!(input, Input::Press { .. } | Input::Key(_)) {
+            self.teach.touched();
+        }
         let zones = Zones::new(&shared.screen);
         let open = self.pause.is_open();
         if !open && let Some(ending) = &mut self.ending {
@@ -421,6 +434,9 @@ impl Place for Play {
                 if self.ending.is_some() && runs {
                     self.again(shared);
                 }
+                if shared.save.playing.as_ref().is_some_and(|game| game.kept().is_empty()) {
+                    self.teach = Teach::of(shared);
+                }
                 return;
             }
             Paused::Levels => {
@@ -434,7 +450,11 @@ impl Place for Play {
         let Some(game) = &shared.save.playing else { return };
         match self.hud.touch(&self.hand.view(game), &zones, input) {
             Touch::Tap(press) => self.press(shared, press),
-            Touch::Held => {}
+            Touch::Held => {
+                if let (Input::Release { .. }, Some(place)) = (input, self.hud.refused()) {
+                    self.teach.wrong(Missed::Column(place));
+                }
+            }
             Touch::Past => {
                 let tap = self.turn(&zones, input);
                 if let (Some(watch), Some(stage)) = (&mut self.watch, &mut self.stage) {
@@ -482,6 +502,8 @@ impl Place for Play {
         if !paused {
             moves |= calls | self.hud.step(&view, &zones, seconds, still);
         }
+        fresh |= self.teach.step(game, seconds);
+        self.hud.hides_turns = self.teach.hides_turns;
         // His edge grows and his way lies there longer and longer.
         fresh |= moves || watches;
         self.moved = moves;
@@ -494,12 +516,22 @@ impl Place for Play {
             if paused {
                 self.pause.draw(picture, shared, &zones);
             } else {
-                let signs = signs::signs(game, &self.hand, self.hud.pointed());
-                signs::draw(picture, stage, &signs, (!still).then_some(beat(self.time) as u32));
+                let mut signs = signs::signs(game, &self.hand, self.hud.pointed());
+                self.teach.first(game, &mut signs);
+                signs::draw(
+                    picture,
+                    stage,
+                    &signs,
+                    (!still).then_some(beat(self.time) as u32),
+                    self.teach.high(),
+                );
                 if let Some(watch) = &self.watch {
                     watch.draw_way(picture, stage);
                 }
                 self.hud.draw(picture, &view, &zones);
+                if self.hud.is_free() {
+                    self.teach.draw(picture, &zones);
+                }
                 if let Some(watch) = &self.watch {
                     watch.draw_edge(picture, still);
                 }
@@ -511,7 +543,8 @@ impl Place for Play {
             () => None,
         };
         let planet = self.stage.as_ref().filter(|_| !paused).and_then(Stage::next);
-        let next = [waits, planet].into_iter().flatten().reduce(f64::min);
+        let line = if paused { None } else { self.teach.next(game) };
+        let next = [waits, planet, line].into_iter().flatten().reduce(f64::min);
         Frame { fresh, next, go: self.go.take() }
     }
 

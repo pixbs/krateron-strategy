@@ -1,5 +1,409 @@
-//! One new idea in each of the first eleven levels.
+//! One new idea in each of the first eleven levels: its line, what calls first, help after wrong taps.
 
+use kit::{Picture, Tone, text};
+use rules::{Command, Cover, Level, Purchase, Store, TileId, campaign, neighbours};
+
+use super::hand::Hand;
+use super::hud::{Chosen, Zones};
+use super::pause::HOLD;
+use super::signs::Sign;
+use super::{Begin, Play};
+use crate::match_::{Match, PLAYER};
+use crate::place::{Place, Shared};
 use crate::scenes::Scene;
 
-pub(crate) const SCENES: &[Scene] = &[];
+/// Seconds without a tap until the line comes back.
+const QUIET: f64 = 8.0;
+/// Wrong taps in a row until it does.
+const WRONG: u32 = 2;
+/// Signs hop so many times higher at most.
+const HIGHEST: u32 = 3;
+/// The width of the places 1 to 3.
+const ROOM: i32 = 156;
+
+/// What was tapped and had no answer.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(crate) enum Missed {
+    Tile(TileId),
+    Sky,
+    Column(usize),
+}
+
+/// What the level teaches, and how the player gets on with it. The default teaches nothing.
+#[derive(Default)]
+pub(crate) struct Teach {
+    idea: String,
+    line: String,
+    /// Nothing was done in this level yet.
+    fresh: bool,
+    /// The line is there, as long as its places are free.
+    shown: bool,
+    quiet: f64,
+    wrong: u32,
+    /// The last wrong tap, and how many there were in a row on the same thing.
+    missed: Option<(Missed, u32)>,
+    /// No turn was held yet in the level that teaches it.
+    pub hides_turns: bool,
+}
+
+impl Teach {
+    /// For the match in `Shared::save`, which may have begun long ago.
+    pub fn of(shared: &Shared) -> Self {
+        let Some(game) = &shared.save.playing else { return Self::default() };
+        let Some(level) = shared.levels.iter().find(|level| level.id == game.level()) else {
+            return Self::default();
+        };
+        let fresh = game.kept().is_empty();
+        Self {
+            idea: level.idea.clone().unwrap_or_default(),
+            line: level.line.as_deref().unwrap_or(HOLD).to_owned(),
+            fresh,
+            shown: fresh,
+            hides_turns: level.idea.as_deref() == Some("hold"),
+            ..Self::default()
+        }
+    }
+
+    /// Any tap or key.
+    pub fn touched(&mut self) {
+        self.quiet = 0.0;
+    }
+
+    /// A command was carried out.
+    pub fn right(&mut self) {
+        (self.fresh, self.shown, self.quiet, self.wrong, self.missed) = (false, false, 0.0, 0, None);
+    }
+
+    pub fn wrong(&mut self, what: Missed) {
+        self.wrong += 1;
+        let before = self.missed.filter(|(last, _)| *last == what).map_or(0, |(_, count)| count);
+        self.missed = Some((what, before + 1));
+    }
+
+    /// A tap on the planet that gave no command: it was wrong if it chose nothing that can act either.
+    pub fn tapped(
+        &mut self,
+        game: &Match,
+        tile: Option<TileId>,
+        before: Option<Chosen>,
+        now: Option<Chosen>,
+    ) {
+        let on =
+            |chosen: Option<Chosen>, at| chosen.is_some_and(|(Chosen::Unit(on) | Chosen::Tile(on))| on == at);
+        let done =
+            |at: TileId| game.state().tiles[at].unit.is_some_and(|unit| unit.side == PLAYER && unit.acted);
+        match (tile, now) {
+            (None, _) if before.is_none() => self.wrong(Missed::Sky),
+            (Some(at), None) if !on(before, at) => self.wrong(Missed::Tile(at)),
+            (Some(at), Some(Chosen::Unit(_))) if done(at) => self.wrong(Missed::Tile(at)),
+            _ => {}
+        }
+    }
+
+    /// Goes on by some seconds. True if the line came or a turn was held for the first time.
+    pub fn step(&mut self, game: &Match, seconds: f64) -> bool {
+        if !own_turn(game) {
+            self.quiet = 0.0;
+            return false;
+        }
+        self.quiet += seconds;
+        let before = (self.shown, self.hides_turns);
+        self.shown |= self.quiet >= QUIET || self.wrong >= WRONG;
+        self.hides_turns &= game.answers().forecast.state.streak[PLAYER as usize] == 0;
+        before != (self.shown, self.hides_turns)
+    }
+
+    /// Seconds until the line comes back.
+    pub fn next(&self, game: &Match) -> Option<f64> {
+        let waits = !self.shown && !self.line.is_empty() && own_turn(game);
+        waits.then_some(QUIET - self.quiet)
+    }
+
+    /// How many times higher than else the signs hop.
+    pub fn high(&self) -> i32 {
+        self.missed.map_or(1, |(_, count)| count.min(HIGHEST)) as i32
+    }
+
+    /// Until something was done only that calls which the new idea needs.
+    pub fn first(&self, game: &Match, signs: &mut Vec<Sign>) {
+        let needs = if self.fresh { self.needs(game) } else { Vec::new() };
+        if !needs.is_empty() {
+            signs.retain(|sign| !matches!(sign.name, "lamp" | "ore") || needs.contains(&sign.at));
+        }
+    }
+
+    fn needs(&self, game: &Match) -> Vec<TileId> {
+        let (state, answers) = (game.state(), game.answers());
+        let useful = &answers.useful;
+        let units =
+            |fits: &dyn Fn(TileId) -> bool| useful.units.iter().copied().filter(|&at| fits(at)).collect();
+        match self.idea.as_str() {
+            "move" | "rival" | "cut" | "hold" => useful.units.clone(),
+            "recruit" | "panels" | "drill" => useful.bases.clone(),
+            "rank-2" | "rank-3" => units(&|at| rules::apply(state, Command::Rank(at)).is_ok()),
+            "spires" => {
+                units(&|at| neighbours(state.n, at).iter().any(|&at| state.tiles[at].cover == Cover::Spires))
+            }
+            _ => Vec::new(),
+        }
+    }
+
+    /// The line, one row for each sentence, in the places 1 to 3.
+    pub fn draw(&self, picture: &mut Picture, zones: &Zones) {
+        if !self.shown {
+            return;
+        }
+        let (first, second) = rows(&self.line);
+        let height = text::line_height(false);
+        let last = zones.height - zones.bottom - if zones.upright { 40 } else { 20 };
+        for (row, y) in [(Some(first), if second.is_some() { last - height } else { last }), (second, last)] {
+            let Some(row) = row else { continue };
+            if zones.upright {
+                text::centred(picture, row, (zones.width + 1) / 2, y, false, Tone::Night);
+            } else {
+                text::line(picture, row, 64, y, false, Tone::Night);
+            }
+        }
+    }
+}
+
+fn rows(line: &str) -> (&str, Option<&str>) {
+    match line.split_once(". ") {
+        Some((first, second)) => (&line[..=first.len()], Some(second)),
+        None => text::broken(line, ROOM, false),
+    }
+}
+
+fn own_turn(game: &Match) -> bool {
+    game.state().side == PLAYER && game.state().winner.is_none()
+}
+
+/// A level at a moment of its first turns.
+fn scene(level: usize, change: fn(&mut Level), command: Option<Command>, hand: Hand) -> Box<dyn Place> {
+    let mut level = campaign().swap_remove(level - 1);
+    change(&mut level);
+    let mut game = Match::start(&level);
+    if let Some(command) = command {
+        game.send(command).expect("a scene does what its level allows");
+    }
+    Box::new(Play::new(Begin::Scene(Box::new(game)), hand))
+}
+
+pub(crate) const SCENES: &[Scene] = &[
+    ("level-1", || Box::new(Play::start(0))),
+    ("level-2", || {
+        let hand = Hand { chosen: Some(Chosen::Tile(2)), buying: Some(Purchase::Unit), ..Hand::default() };
+        scene(2, |_| {}, None, hand)
+    }),
+    ("level-5", || {
+        let hand = Hand { chosen: Some(Chosen::Tile(1)), ..Hand::default() };
+        scene(5, |_| {}, Some(Command::End), hand)
+    }),
+    ("income", || {
+        let running = |level: &mut Level| {
+            level.first.tiles[1].cover = Cover::Panels;
+            level.first.tiles[7].cover = Cover::Drill;
+            level.first.stores.insert(5, Store { ore: 4, energy: 4 });
+        };
+        scene(6, running, Some(Command::Panels(8)), Hand::default())
+    }),
+];
+
+#[cfg(test)]
+mod tests {
+    use std::collections::BTreeSet;
+
+    use rules::legal;
+
+    use super::*;
+    use crate::play::{hud::Hud, signs};
+    use crate::{Game, Input, Screen};
+
+    const PHONE: Screen = Screen { width: 780, height: 1688, density: 2.0, covered: [47.0, 0.0, 34.0, 0.0] };
+
+    /// What each level adds: columns, numbers and signs. Nothing of it may be seen before.
+    const NEW: [&[&str]; 10] = [
+        &["Undo", "End turn", "Pause", "lamp"],
+        &["Unit", "Ore", "ore"],
+        &["target"],
+        &["Rank up", "rank-1", "rank-2"],
+        &["Panels", "Energy", "energy", "energy-out", "dark", "Unit lost", "rubble"],
+        &["Drill", "ore-small"],
+        &[],
+        &["rank-3"],
+        &[],
+        &["Land lost", "Base moved"],
+    ];
+
+    /// Everything a moment can show, whatever is in hand.
+    fn seen(game: &Match, all: &mut BTreeSet<String>) {
+        let zones = Zones::new(&PHONE);
+        let tiles = 0..game.state().tiles.len();
+        let chosen =
+            tiles.flat_map(|at| [Chosen::Unit(at), Chosen::Tile(at)]).filter(|chosen| match *chosen {
+                Chosen::Unit(at) => game.state().tiles[at].unit.is_some(),
+                Chosen::Tile(at) => game.state().tiles[at].side == Some(PLAYER),
+            });
+        for chosen in chosen.map(Some).chain([None]) {
+            let hand = Hand { chosen, ..Hand::default() };
+            let view = hand.view(game);
+            let name =
+                |name: &str| name.split(|c: char| c.is_ascii_digit()).next().unwrap().trim().to_owned();
+            all.extend(Hud::new().controls(&view, &zones).iter().map(|control| name(&control.name)));
+            // A sign on a column is known by the name of its drawing.
+            let tags = format!("{:?}", view.tags(&zones));
+            let signs = tags.split("name: \"").skip(1).filter_map(|rest| rest.split('"').next());
+            all.extend(signs.map(str::to_owned));
+            // A column under the finger only changes what an own tile asks for.
+            let tile = matches!(chosen, Some(Chosen::Tile(at)) if game.answers().holding(at).is_some());
+            let allow = if tile { &game.state().allow[..] } else { &[] };
+            for pointed in allow.iter().copied().map(Some).chain([None]) {
+                all.extend(signs::signs(game, &hand, pointed).iter().map(|sign| sign.name.to_owned()));
+            }
+        }
+    }
+
+    #[test]
+    fn nothing_is_seen_before_its_level() {
+        let mut known = BTreeSet::new();
+        for (level, new) in campaign().iter().zip(NEW) {
+            known.extend(new.iter().map(|&name| name.to_owned()));
+            let mut all = BTreeSet::new();
+            for game in 1..=4 {
+                let mut dice = game;
+                let mut game = Match::start(level);
+                // Every fourth command ends the turn, the others are whatever is allowed.
+                for step in 1..60 {
+                    while game.rival().is_some() {}
+                    if game.state().winner.is_some() {
+                        break;
+                    }
+                    seen(&game, &mut all);
+                    let commands = legal(game.state());
+                    dice = (dice * 75 + 74) % 65537;
+                    let any = commands[dice % commands.len()];
+                    game.send(if step % 4 == 0 { Command::End } else { any }).unwrap();
+                }
+            }
+            let early: Vec<_> = all.difference(&known).collect();
+            assert!(early.is_empty(), "level {} shows {early:?}", level.id);
+        }
+    }
+
+    /// Taps in the middle of the head of a column.
+    fn press(game: &mut Game, name: &str) {
+        let controls = game.controls();
+        let [x, y, ..] = controls.iter().find(|control| control.name == name).unwrap().place;
+        let (x, y) = ((x + 26) as f32 * 3.0, (y + 12) as f32 * 3.0);
+        game.input(Input::Press { id: 1, x, y });
+        game.input(Input::Release { id: 1, x, y });
+        game.frame(0.0);
+        game.frame(0.0);
+    }
+
+    #[test]
+    fn the_line_goes_with_the_first_command_and_comes_back_after_a_while() {
+        let mut game = Game::scene("level-1").unwrap();
+        game.input(Input::Still(true));
+        game.input(Input::Screen(PHONE));
+        game.frame(0.0);
+        let written = |game: &Game| {
+            let places = (450..560).flat_map(|y| (60..200).map(move |x| (x, y)));
+            places.filter(|&(x, y)| game.picture().at(x, y) == Some(Tone::Night)).count() > 0
+        };
+        assert!(written(&game));
+        press(&mut game, "End turn");
+        assert!(!written(&game));
+        game.frame(QUIET - 1.0);
+        assert!(!written(&game));
+        assert!(game.frame(1.0).fresh);
+        assert!(written(&game));
+        press(&mut game, "End turn");
+        assert!(!written(&game));
+    }
+
+    fn taught(level: usize) -> (Match, Teach) {
+        let mut shared = Shared::new(None);
+        let start = || Match::start(&campaign()[level - 1]);
+        shared.save.playing = Some(start());
+        let teach = Teach::of(&shared);
+        (start(), teach)
+    }
+
+    #[test]
+    fn every_line_fits_between_undo_and_end() {
+        for line in campaign().iter().filter_map(|level| level.line.as_deref()).chain([HOLD]) {
+            let (first, second) = rows(line);
+            assert!(
+                text::width(first, false).max(second.map_or(0, |row| text::width(row, false))) <= ROOM,
+                "{line}"
+            );
+        }
+    }
+
+    #[test]
+    fn two_wrong_taps_bring_the_line_and_the_same_one_makes_signs_hop_higher() {
+        let (game, mut teach) = taught(1);
+        teach.right();
+        let mut tap = |tile, before, now| {
+            teach.tapped(&game, tile, before, now);
+            teach.step(&game, 0.0);
+            (teach.shown, teach.high())
+        };
+        let unit = Some(Chosen::Unit(1));
+        assert_eq!(tap(Some(1), None, unit), (false, 1));
+        assert_eq!(tap(None, unit, None), (false, 1));
+        assert_eq!(tap(Some(4), unit, None), (false, 1));
+        assert_eq!(tap(Some(4), None, None), (true, 2));
+        assert_eq!(tap(None, None, None), (true, 1));
+        teach.right();
+        assert_eq!((teach.shown, teach.high()), (false, 1));
+    }
+
+    #[test]
+    fn what_the_idea_needs_calls_first() {
+        let calls = |level| {
+            let (game, mut teach) = taught(level);
+            let mut told = || {
+                let mut signs = signs::signs(&game, &Hand::default(), None);
+                teach.first(&game, &mut signs);
+                teach.right();
+                signs.iter().map(|sign| (sign.name, sign.at)).collect::<Vec<_>>()
+            };
+            (told(), told())
+        };
+        assert_eq!(calls(4), (vec![("lamp", 8)], vec![("lamp", 8), ("ore", 42)]));
+        assert_eq!(calls(6), (vec![("ore", 5)], vec![("lamp", 6), ("ore", 5)]));
+        assert_eq!(calls(7), (vec![("lamp", 7)], vec![("lamp", 7), ("ore", 8)]));
+    }
+
+    #[test]
+    fn turns_are_seen_when_the_first_is_held() {
+        let (_, mut teach) = taught(11);
+        assert!(teach.hides_turns);
+        let mut level = campaign().swap_remove(10);
+        for tile in level.first.tiles.iter_mut().filter(|tile| tile.land) {
+            tile.side = Some(PLAYER);
+        }
+        assert!(teach.step(&Match::start(&level), 0.0));
+        assert!(!teach.hides_turns);
+        assert!(!taught(12).1.hides_turns);
+    }
+
+    #[test]
+    fn end_says_win_as_soon_as_the_income_is_enough() {
+        let (mut game, _) = taught(5);
+        let mut won = Vec::new();
+        for _ in 0..8 {
+            won.push(game.answers().forecast.wins);
+            let panels =
+                legal(game.state()).into_iter().find(|command| matches!(command, Command::Panels(_)));
+            game.send(panels.filter(|_| !won[won.len() - 1]).unwrap_or(Command::End)).unwrap();
+            if game.state().winner.is_some() {
+                break;
+            }
+        }
+        assert_eq!(game.state().winner, Some(PLAYER));
+        assert_eq!(won.iter().filter(|wins| **wins).count(), 1);
+    }
+}
