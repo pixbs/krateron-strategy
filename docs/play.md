@@ -91,9 +91,9 @@ Then six short levels that teach the skills, `docs/more.md`. Each begins with a 
 | # | New idea | n, land | Skills listed, learnt at the start | Won by | Proof that it was understood | Turns, best and usual (bot) |
 |---|---|---|---|---|---|---|
 | 18 | Learn | 2, 4 | Rank 2, Panels, Drill. None | No blue tile left | His base needs rank 2 | 2, 2 |
-| 19 | Guard | 3, 10 | and Guard. All but Guard | 60 % for 3 turns | Blue has four of rank 2 against two: never held without | 3, 3 |
+| 19 | Guard | 3, 12 | Rank 2, Guard. Rank 2 | 60 % for 2 turns | Two units step back from the front to claim the last two tiles. Without Guard blue's four walk in | 2, 2 |
 | 20 | Harvest | 3, 19 | Drill, Harvest. Drill | All land | Spires everywhere, 1 ore, one unit that eats the base's ore | 4, 5 |
-| 21 | Deep drill | 2, 6 | Drill, Harvest, Deep drill. All but Deep drill | +7 ore a turn | Two drills and no room for a third: 5 without, 7 with | 1, 1 |
+| 21 | Deep drill | 2, 10 | Drill, Harvest, Deep drill. All but Deep drill | +10 ore a turn | Spires cleared make room and ore for a third drill, energy feeds no fourth: 9 at most without, 10 with | 2, 2 |
 | 22 | Crossing | 3, 7 | Rank 2, Panels, Crossing. All but Crossing | No blue tile left | Blue sits behind one tile of water | 4, 5 |
 | 23 | Again | 3, 13 | all nine. All but Again | No blue tile left | One unit, no ore for a second | 3, 3 |
 
