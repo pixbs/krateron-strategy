@@ -188,7 +188,11 @@ impl Canvas<'_> {
     /// The nearest comes last, over those behind it.
     pub fn stamps(&mut self, sight: &Sight, stamps: &[Stamp]) {
         let camera = sight.camera;
-        let mut seen: Vec<_> = stamps.iter().map(|stamp| (sight.spot(stamp.at), stamp)).collect();
+        let spot = |stamp: &Stamp| {
+            let tile = &sight.tiles[usize::from(stamp.tile)];
+            sight.spot(if tile.raised > 0. { sight.leaning(stamp.at, tile) } else { stamp.at })
+        };
+        let mut seen: Vec<_> = stamps.iter().map(|stamp| (spot(stamp), stamp)).collect();
         seen.sort_by(|a, b| a.0.near.total_cmp(&b.0.near));
         for (spot, stamp) in seen {
             let tile = &sight.tiles[usize::from(stamp.tile)];

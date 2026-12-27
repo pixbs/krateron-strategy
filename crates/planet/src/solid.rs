@@ -142,7 +142,7 @@ pub struct Needle {
 impl Needle {
     pub fn new(sight: &Sight, face: &Face, tile: &Ground) -> Self {
         let (up, camera) = (tile.up, sight.camera);
-        let tall = face.mid.dot(up) - (sight.radius - 0.8);
+        let tall = face.mid.dot(up) - (sight.radius + tile.raised - 0.8);
         let steep = sight.towards(face.mid).dot(up);
         let risen = Self::risen(sight, face, tall, steep, tile.near);
         let bundle = i32::from(face.number >> 8);
@@ -153,6 +153,7 @@ impl Needle {
         let first = face.mid - up * (tall - 0.8) - east * (aside * 1.125) - east.cross(up) * (down * 0.65);
         let foot = first + right * (aside * 1.125) + right.cross(up) * (down * 0.65);
         let one = up + sight.aslant(foot);
+        let [first, foot] = [first, foot].map(|p| sight.leaning(p, tile));
         let high = tall * risen;
         let (start, low, end) = (sight.spot(first), sight.spot(foot), sight.spot(foot + one * high));
         let unit =

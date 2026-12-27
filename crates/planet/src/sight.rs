@@ -23,6 +23,9 @@ pub struct Ground {
     pub seen: bool,
     /// Whether all that it carries lies far from the night side.
     pub day: bool,
+    /// How much higher than usual it stands, and which way that moves it as it is drawn.
+    pub raised: f32,
+    pub lift: Vec3,
 }
 
 pub struct Sight<'a> {
@@ -75,6 +78,25 @@ impl Camera {
     }
 }
 
+impl Camera {
+    /// So far along the ground a point goes for every unit of its height; `n`: its direction, `steep`: how steeply the
+    /// ground there is seen. Every height is drawn at least .8 of its length up the picture, cliffs a little more from far
+    /// away, where heights also lean less to the side.
+    pub(crate) fn slant(&self, n: Vec3, steep: f32, deep: bool) -> Vec3 {
+        let steep = smooth(0.15, 0.5, steep);
+        let (least, part) = if deep {
+            (mix(0.8, 1.15, self.upright / 0.75), steep)
+        } else {
+            (0.8, mix(steep, 1., self.upright))
+        };
+        let rise = (least - n.dot(self.up)).max(0.) * part;
+        let aside = if deep { 0. } else { -n.dot(self.right) * self.upright * 1.3 };
+        let shift = self.up * rise + self.right * aside;
+        // along the ground, so that nothing low comes to lie before something high
+        shift - self.toward * (shift.dot(n) / n.dot(self.toward).max(0.25))
+    }
+}
+
 impl<'a> Sight<'a> {
     pub fn new(scene: &'a Scene<'a>) -> Self {
         let (camera, radius) = (scene.camera, scene.planet.radius);
@@ -120,10 +142,19 @@ impl<'a> Sight<'a> {
                     pixel: [round(spot.x), round(spot.y)],
                     seen: inside && over,
                     day: tile.up.dot(camera.sun) > dusk + 0.12 + 36. / radius,
+                    raised: tile.raised,
+                    lift: Vec3::default(),
                 }
             })
             .collect();
-        Self { scene, camera, radius, dusk, tiles, nearness }
+        let mut sight = Self { scene, camera, radius, dusk, tiles, nearness };
+        for i in 0..sight.tiles.len() {
+            let tile = sight.tiles[i];
+            if tile.raised > 0. {
+                sight.tiles[i].lift = sight.lean(tile.mid + tile.up * tile.raised, &tile) - tile.mid;
+            }
+        }
+        sight
     }
 
     pub fn towards(&self, p: Vec3) -> Vec3 {
@@ -135,31 +166,20 @@ impl<'a> Sight<'a> {
         smooth(self.dusk, self.dusk + 0.12, up.dot(self.camera.sun))
     }
 
-    /// So far along the ground a point goes for every unit of its height; `n`: its direction, `steep`: how steeply the
-    /// ground there is seen. Every height is drawn at least .8 of its length up the picture, cliffs a little more from far
-    /// away, where heights also lean less to the side.
-    fn slant(&self, n: Vec3, steep: f32, deep: bool) -> Vec3 {
-        let camera = self.camera;
-        let steep = smooth(0.15, 0.5, steep);
-        let (least, part) = if deep {
-            (mix(0.8, 1.15, camera.upright / 0.75), steep)
-        } else {
-            (0.8, mix(steep, 1., camera.upright))
-        };
-        let rise = (least - n.dot(camera.up)).max(0.) * part;
-        let aside = if deep { 0. } else { -n.dot(camera.right) * camera.upright * 1.3 };
-        let shift = camera.up * rise + camera.right * aside;
-        // along the ground, so that nothing low comes to lie before something high
-        shift - camera.toward * (shift.dot(n) / n.dot(camera.toward).max(0.25))
-    }
-
     pub fn aslant(&self, p: Vec3) -> Vec3 {
         let n = p.unit();
-        self.slant(n, n.dot(self.towards(p)), false)
+        self.camera.slant(n, n.dot(self.towards(p)), false)
     }
 
-    /// Where a point is drawn.
+    /// Where a point is drawn. A raised tile moves as a whole, or what lies flat on it would sink into it.
     pub fn leaning(&self, p: Vec3, tile: &Ground) -> Vec3 {
+        if tile.raised > 0. && p.dot(tile.up) > self.radius {
+            return self.lean(p - tile.up * tile.raised, tile) + tile.lift;
+        }
+        self.lean(p, tile)
+    }
+
+    fn lean(&self, p: Vec3, tile: &Ground) -> Vec3 {
         let high = p.dot(tile.up) - self.radius;
         if high.abs() < 1e-3 {
             return p;
@@ -167,7 +187,7 @@ impl<'a> Sight<'a> {
         let n = p.unit();
         let steep = n.dot(self.towards(p));
         if high < 0. {
-            return p + self.slant(n, steep, true) * high;
+            return p + self.camera.slant(n, steep, true) * high;
         }
         // from far away less of a height is left towards the rim, and nothing on the night side
         let mut left = 1.;
@@ -179,7 +199,7 @@ impl<'a> Sight<'a> {
             left = self.day(n).min(left);
         }
         if left == 1. {
-            return p + self.slant(n, steep, false) * high;
+            return p + self.camera.slant(n, steep, false) * high;
         }
         let p = p - tile.up * (high * (1. - left));
         p + self.aslant(p) * (high * left)
