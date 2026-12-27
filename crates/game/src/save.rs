@@ -60,11 +60,13 @@ impl Save {
     }
 
     fn close(&mut self, key: &str, id: &str, lines: &[&str], levels: &[Level]) {
+        let (id, easier) = id.strip_suffix(" easier").map_or((id, false), |id| (id, true));
         let Some(level) = id.parse().ok().and_then(|id| levels.iter().find(|level| level.id == id)) else {
             return;
         };
         if key == "match" {
-            self.playing = replay(level, lines);
+            let game = if easier { Match::easier(level) } else { Match::start(level) };
+            self.playing = replay(game, lines);
         } else if let Ok(state) = lines.join("\n").parse() {
             self.won.insert(level.id, state);
         }
@@ -79,8 +81,7 @@ fn on(word: &str) -> Option<bool> {
     }
 }
 
-fn replay(level: &Level, lines: &[&str]) -> Option<Match> {
-    let mut game = Match::start(level);
+fn replay(mut game: Match, lines: &[&str]) -> Option<Match> {
     for line in lines {
         game.send(command(line)?).ok()?;
     }
@@ -111,7 +112,7 @@ impl fmt::Display for Save {
             writeln!(f, "won {level}\n{state}.")?;
         }
         let Some(game) = &self.playing else { return Ok(()) };
-        writeln!(f, "match {}", game.level())?;
+        writeln!(f, "match {}{}", game.level(), if game.is_easier() { " easier" } else { "" })?;
         for command in game.kept() {
             match command {
                 Command::Move { from, to } => writeln!(f, "move {from} {to}")?,
