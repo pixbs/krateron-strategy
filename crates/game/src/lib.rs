@@ -125,7 +125,10 @@ impl Game {
                 self.picture = screen.picture();
                 self.shared.screen = screen;
             }
-            Input::Still(still) => self.shared.still = still,
+            Input::Still(calm) => {
+                self.shared.calm = calm;
+                self.shared.settle();
+            }
             Input::Away(away) => self.shared.away = away,
             _ => {}
         }
@@ -145,6 +148,9 @@ impl Game {
             self.shared.stale = true;
         }
         let mut output = std::mem::take(&mut self.shared.output);
+        if !self.shared.save.settings.sound {
+            output.sounds.clear();
+        }
         output.fresh = frame.fresh;
         output.next = if self.shared.stale { Some(0.0) } else { frame.next };
         output
