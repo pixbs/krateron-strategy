@@ -3,7 +3,7 @@ use rules::*;
 #[test]
 fn every_level_is_whole() {
     // Land of each level as `docs/play.md` lists it.
-    let land = [6, 6, 8, 9, 7, 13, 12, 10, 16, 12, 30, 29, 81, 72, 70, 81, 100];
+    let land = [6, 6, 8, 9, 7, 13, 12, 10, 16, 12, 30, 29, 81, 72, 70, 81, 100, 4, 10, 19, 6, 7, 13];
     let levels = campaign();
     assert_eq!(levels.len(), land.len());
     for ((level, land), id) in levels.iter().zip(land).zip(1..) {
@@ -17,8 +17,14 @@ fn every_level_is_whole() {
         let mut met = vec![*state.stores.keys().next().unwrap()];
         let mut next = 0;
         while next < met.len() {
-            for &near in neighbours(state.n, met[next]) {
-                if state.tiles[near].land && !met.contains(&near) {
+            // Where Crossing is taught, one tile of water is no end.
+            let over = |near: TileId| {
+                let far =
+                    if state.skills.contains(&Skill::Crossing) { neighbours(state.n, near) } else { &[] };
+                far.iter().copied().chain([near]).filter(|&at| state.tiles[at].land).collect::<Vec<_>>()
+            };
+            for near in neighbours(state.n, met[next]).iter().flat_map(|&near| over(near)) {
+                if !met.contains(&near) {
                     met.push(near);
                 }
             }
@@ -34,9 +40,21 @@ fn every_level_is_whole() {
             let built = matches!(tile.cover, Cover::Panels | Cover::Drill);
             assert!(!built || tile.side.is_some(), "level {id}: tile {at} is built and nobody's");
         }
-        if id > 11 {
+        if (12..=17).contains(&id) {
             // The two pips before the third are the warning that a rival wins.
             assert_eq!(state.goal, Goal::Land { percent: 60, turns: 3 }, "level {id}: goal");
+        }
+        // A level of the skills leaves its idea to be learnt, and lists nothing a later one teaches.
+        let ideas = [Skill::Guard, Skill::Harvest, Skill::Deep, Skill::Crossing, Skill::Again];
+        match id.checked_sub(19) {
+            Some(at) => {
+                let (idea, later) = (ideas[at as usize], &ideas[at as usize + 1..]);
+                assert!(state.skills.contains(&idea), "level {id}: {idea} is not listed");
+                assert!(!state.learnt[Side::Red as usize].contains(&idea), "level {id}: {idea} is learnt");
+                assert!(later.iter().all(|skill| !state.skills.contains(skill)), "level {id}: a later skill");
+            }
+            None if id == 18 => assert!(ideas.iter().all(|skill| !state.skills.contains(skill))),
+            None => assert!(state.skills.is_empty(), "level {id}: skills"),
         }
         let useful = useful(&state);
         assert!(!useful.units.is_empty() || !useful.bases.is_empty(), "level {id}: nothing to do");

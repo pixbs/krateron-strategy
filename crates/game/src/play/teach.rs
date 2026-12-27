@@ -1,7 +1,7 @@
 //! One new idea in each of the first eleven levels: its line, what calls first, help after wrong taps.
 
 use kit::{Picture, Tone, text};
-use rules::{Command, Cover, Level, Purchase, Store, TileId, campaign, neighbours};
+use rules::{Command, Cover, Level, Purchase, Skill, Store, TileId, campaign, neighbours};
 
 use super::hand::Hand;
 use super::hud::{Chosen, Zones};
@@ -18,6 +18,8 @@ const QUIET: f64 = 8.0;
 const WRONG: u32 = 2;
 /// Signs hop so many times higher at most.
 const HIGHEST: u32 = 3;
+/// The ideas that begin with a pipe: until it is learnt nothing calls on the planet.
+const PIPES: [&str; 6] = ["learn", "guard", "harvest", "deep", "crossing", "again"];
 /// The width of the places 1 to 3.
 const ROOM: i32 = 156;
 
@@ -52,18 +54,21 @@ impl Teach {
             return Self::default();
         };
         let fresh = game.kept().is_empty();
+        let idea = level.idea.clone().unwrap_or_default();
         Self {
-            idea: level.idea.clone().unwrap_or_default(),
             line: level.line.as_deref().unwrap_or(HOLD).to_owned(),
             fresh,
-            shown: fresh,
+            // The way to the skills stands where the line would: there the line comes only as help.
+            shown: fresh && !PIPES.contains(&idea.as_str()),
+            idea,
             ..Self::default()
         }
     }
 
-    /// Any tap or key.
+    /// Any tap or key. It puts the line away that covers the way to the skills.
     pub fn touched(&mut self) {
         self.quiet = 0.0;
+        self.shown &= !(self.fresh && PIPES.contains(&self.idea.as_str()));
     }
 
     /// A command was carried out.
@@ -128,7 +133,7 @@ impl Teach {
     /// Until something was done only that calls which the new idea needs.
     pub fn first(&self, game: &Match, signs: &mut Vec<Sign>) {
         let needs = if self.fresh { self.needs(game) } else { Vec::new() };
-        if !needs.is_empty() {
+        if !needs.is_empty() || (self.fresh && PIPES.contains(&self.idea.as_str())) {
             signs.retain(|sign| !matches!(sign.name, "lamp" | "ore") || needs.contains(&sign.at));
         }
     }
@@ -225,6 +230,12 @@ pub(crate) const SCENES: &[Scene] = &[
         let hand = Hand { chosen: Some(Chosen::Tile(own(5).0)), ..Hand::default() };
         scene(5, |_| {}, Some(Command::End), hand)
     }),
+    ("level-18", || Box::new(Play::start(17))),
+    ("level-22", || {
+        let unit = (0..92).find(|&at| campaign()[21].first.tiles[at].unit.is_some()).expect("a unit crosses");
+        let hand = Hand { chosen: Some(Chosen::Unit(unit)), ..Hand::default() };
+        scene(22, |_| {}, Some(Command::Learn(own(22).0, Skill::Crossing)), hand)
+    }),
     ("income", || {
         let running = |level: &mut Level| {
             let (base, bare) = own(6);
@@ -320,6 +331,33 @@ mod tests {
                 }
             }
             let early: Vec<_> = all.difference(&known).collect();
+            assert!(early.is_empty(), "level {} shows {early:?}", level.id);
+        }
+    }
+
+    #[test]
+    fn no_level_shows_the_skill_of_a_later_one() {
+        const NEW: [&[&str]; 6] = [
+            &["Skills", "skills"],
+            &["guard"],
+            &["harvest"],
+            &["deep"],
+            &["crossing"],
+            &["again", "Move again"],
+        ];
+        for (level, at) in campaign()[17..].iter().zip(1..) {
+            let mut game = Match::start(level);
+            let mut all = BTreeSet::new();
+            seen(&game, &mut all);
+            // Once more with every pipe learnt that the store pays for.
+            let pipe =
+                |game: &Match| legal(game.state()).into_iter().find(|c| matches!(c, Command::Learn(..)));
+            while let Some(learn) = pipe(&game) {
+                game.send(learn).unwrap();
+            }
+            seen(&game, &mut all);
+            let early: Vec<_> =
+                NEW[at..].iter().flat_map(|new| new.iter()).filter(|new| all.contains(**new)).collect();
             assert!(early.is_empty(), "level {} shows {early:?}", level.id);
         }
     }
