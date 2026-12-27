@@ -53,49 +53,53 @@ allow unit
 skills red rank2
 spread 0
 goal land 60 turns 2
-stock red 7 0
-stock blue 0 5
+stock red 8 1
+stock blue 2 5
 rival blue random hostility 20
 land 1 2 4 5 6 7 10 16 17 19 20 21 23 28 29 30 41 42 43 72 73 88
 red 41 42 72 73 88
 blue 1 5 7 10 16 17 19 20 21 29 43
 base 16 42
 drill 43
-spires 20 21 72 73
+spires 20 21 72 73 88
 red rank1 41 88
 blue rank1 29
 hard learnt red rank2
-hard stock red 1 0
+hard stock red 1 1
 hard stock blue 4 5
 hard blue rank1 5 29
 
 level 33 Fingal
 gives drill
 coins 1
-par 8
+par 6
 was 3
 card Blue has rank 2.|Watch your base.
 say start Rank 2 walks into bases. His can take yours.
 say start Learn it here too, raise a unit, and take his base first.
+say start Your drill turns 3 energy into 2 ore. You know Panels here: each feeds two.
 say base Your base fell. A new one stands, poorer. Guard it.
 say win Three planets sing. The drill is yours, and four ways are open.
 planet 3
 allow unit
-skills red rank2
+skills red rank2 panels
 skills blue rank2
+learnt red panels
 learnt blue rank2
 spread 0
 goal land 60 turns 2
-stock red 7 5
-stock blue 3 5
-rival blue short hostility 40
+stock red 5 0
+stock blue 4 5
+rival blue short hostility 80
 land 0-1 4 6-11 13 15-17 19 22-23 25 29 40-44 46 48 88
-red 9 42-43
+red 9 42-44 88
 blue 0 10 16 4 17
 base 0 9
-red rank1 42
-blue rank1 16
+drill 44
+spires 43 88
+red rank1 42-43 88
+blue rank1 4 16
 hard goal land 60 turns 3
 hard blue 0 4 10 16
+hard blue rank1 16
 hard blue rank2 4
-hard stock red 8 5

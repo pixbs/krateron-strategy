@@ -129,8 +129,8 @@ Eight systems, 16 planets. Picture: [phone](interface/map-phone.png), [desktop](
 | System | Planet | New idea | It gives | n, land | Rivals: how they play, hostility, has | Won by | How it is lost | Turns |
 |---|---|---|---|---|---|---|---|---|
 | Tuff | Stolpen | Land, ore, units | Rank 2 | 2, 14 | blue random 0 | 60 % for 1 turn | Blue has 60 % first | 8 |
-| Tuff | Garni | Energy, upkeep, going dark, the first skill: a drill shuts the only way out, and the land feeds one unit of rank 2 | Panels | 3, 22 | blue random 20, a drill | 60 % for 2 turns | Without Rank 2 nobody gets out. Too many units: they go dark, and Blue takes the land | 7 |
-| Tuff | Fingal | Taking a base, a cut | Drill | 3, 26 | blue short 40, Rank 2 | 60 % for 2 turns, or no other base left | Rank 2 takes the base | 8 |
+| Tuff | Garni | Energy, upkeep, going dark, the first skill: a drill shuts the only way out. Raising a unit eats into the store: in turn 2 the lightning shows who goes dark, unless new land feeds him | Panels | 3, 22 | blue random 20, a drill | 60 % for 2 turns | Without Rank 2 nobody gets out. Too many units: they go dark, and Blue takes the land | 7 |
+| Tuff | Fingal | Taking a base, a cut. Red has Panels and a drill, but land for two of three units: energy is ore | Drill | 3, 26 | blue short 80, Rank 2 | 60 % for 2 turns, or no other base left | Rank 2 takes the base | 6 |
 | Flint | Hirtstein | Land beside a unit is closed | Guard | 4, 31 | blue short 20, Rank 2, Guard | 60 % for 3 turns | Blue closes the middle first | 9 |
 | Flint | Causeway | What cannot be beaten can be starved | Rank 3 | 4, 35 | blue short 60, Rank 2, Guard, Rank 3 | the same | One unit of rank 3 walks through | 7 |
 | Amber | Alcantara | Water is no wall for him | Crossing | 4, 33 | blue short 40, Panels, Crossing; he can learn Rank 2 | the same | He lands behind the front | 9 |
@@ -195,7 +195,7 @@ What he says at a loss is the same everywhere. The first line that fits:
 |---|---|---|---|
 | Stolpen | One base, one rival. Learn to walk here. | I am Whin. I stood here when all planets shared one light. / It broke into four colours. You are the red one. / Tap your unit. The tiles that rise are those it can take. | The first light is back. From now on you can learn Rank 2. |
 | Garni | One gate, little energy. Somebody will go dark. | His drill shuts your only way out. Rank 1 cannot take it. Rank 2 can. / Pay ore to learn Rank 2, then raise a unit. What you learn lasts for this planet. / Units eat energy, land gives it. Raise both, and one goes dark. | Panels slept under this ice. They feed two. Take them with you. |
-| Fingal | Blue has rank 2. Watch your base. | Rank 2 walks into bases. His can take yours. / Learn it here too, raise a unit, and take his base first. | Three planets sing. The drill is yours, and four ways are open. |
+| Fingal | Blue has rank 2. Watch your base. | Rank 2 walks into bases. His can take yours. / Learn it here too, raise a unit, and take his base first. / Your drill turns 3 energy into 2 ore. You know Panels here: each feeds two. | Three planets sing. The drill is yours, and four ways are open. |
 | Hirtstein | Blue closes the land beside his units. | No equal steps beside his units here. Go where none stands. | Guard. Now your land is as hard as his. |
 | Causeway | One rank 3 stands there. Nothing you have beats it. | Do not fight it. It eats 2 energy and 1 ore a turn. Cut the rock behind it. | Rank 3 is yours. Feed it well. |
 | Alcantara | Water between the lands. Blue steps over it. | He crosses one tile of water, you do not yet. A unit on your shore keeps him out. | Crossing. One tile of water is no wall any more. |
@@ -241,7 +241,7 @@ Opens for a planet when it is won. The same map, every rival one step sharper (r
 | Planet | The second time |
 |---|---|
 | Stolpen | Blue starts with two units more |
-| Garni | Red knows Rank 2, but starts with 1 ore. Blue starts with a unit and 4 ore more |
+| Garni | Red knows Rank 2, but starts with 1 ore. Blue starts with a unit and 2 ore more |
 | Fingal | Blue starts with a unit of rank 2 at the neck |
 | Hirtstein | Blue has rank 3 too |
 | Causeway | Two units of rank 3 |
