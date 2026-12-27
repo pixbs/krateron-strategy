@@ -3,14 +3,14 @@
 use kit::column::{self, Column, Piece, Slim, State as Look, Tag};
 use kit::sprite::{Look as Tones, Paint, Sheet, Sprite};
 use kit::{Picture, Tone, bar, motion};
-use rules::{Command, Side, Skill, TileId, skill_price};
+use rules::{Command, Side, Skill, TileId, learnable, skill_price};
 
 use super::Play;
 use super::hand::{self, Hand, RED};
 use super::hud::{Zones, sprite};
 use crate::match_::{Match, PLAYER};
 use crate::scenes::Scene;
-use crate::{Control, Input};
+use crate::{Control, Input, Key};
 
 /// Low enough that nothing of a pipe is seen.
 const AWAY: i32 = -50;
@@ -28,6 +28,11 @@ pub(crate) fn payer(game: &Match) -> Option<(TileId, i32)> {
     bases.map(|base| (base, game.state().stores.get(&base).map_or(0, |store| store.ore))).max_by_key(|b| b.1)
 }
 
+/// What was found and can be learnt here.
+fn found(game: &Match) -> &[Skill] {
+    learnable(game.state(), PLAYER)
+}
+
 pub(crate) fn price(game: &Match, skill: Skill) -> i32 {
     skill_price(game.state(), PLAYER, skill)
 }
@@ -35,7 +40,7 @@ pub(crate) fn price(game: &Match, skill: Skill) -> i32 {
 /// The cheapest skill that is next in its chain, the first of them.
 pub(crate) fn cheapest(game: &Match) -> Option<Skill> {
     let next = |skill: &Skill| !has(game, *skill) && skill.before().is_none_or(|before| has(game, before));
-    game.state().skills.iter().copied().filter(next).min_by_key(|skill| price(game, *skill))
+    found(game).iter().copied().filter(next).min_by_key(|skill| price(game, *skill))
 }
 
 fn has(game: &Match, skill: Skill) -> bool {
@@ -131,7 +136,7 @@ pub(crate) struct Tree {
 impl Tree {
     /// Nothing happens where nothing can be learnt.
     pub fn open(&mut self, game: &Match) {
-        let first = cheapest(game).or(game.state().skills.first().copied());
+        let first = cheapest(game).or(found(game).first().copied());
         *self = Self { hand: first, ..Self::default() };
     }
 
@@ -195,7 +200,7 @@ impl Tree {
 
     /// The pipe that is seen there.
     fn under(&self, game: &Match, zones: &Zones, x: i32) -> Option<Skill> {
-        game.state().skills.iter().copied().find(|skill| {
+        found(game).iter().copied().find(|skill| {
             let (left, width, _) = self.stand(zones, *skill);
             (left..left + width).contains(&x)
         })
@@ -261,14 +266,24 @@ impl Tree {
 
     /// The next pipe comes into hand.
     pub fn next(&mut self, game: &Match) -> Touched {
-        let skills = &game.state().skills;
+        let skills = found(game);
         let next = skills.iter().find(|skill| Some(**skill) > self.hand).or(skills.first());
         next.map_or(Touched::Held, |next| self.take(*next))
     }
 
+    /// An arrow: the pipe beside the one in hand.
+    pub fn go(&mut self, game: &Match, key: Key) -> Touched {
+        let skills = found(game);
+        let to = match key {
+            Key::Left | Key::Down => skills.iter().rev().find(|skill| Some(**skill) < self.hand),
+            _ => skills.iter().find(|skill| Some(**skill) > self.hand),
+        };
+        to.map_or(Touched::Held, |to| self.take(*to))
+    }
+
     /// Presses a pipe by its number among the controls.
     pub fn press(&mut self, game: &Match, control: usize) -> Touched {
-        match game.state().skills.get(control) {
+        match found(game).get(control) {
             Some(skill) if self.hand != Some(*skill) => self.take(*skill),
             Some(_) => self.learn(game),
             None => Touched::Past,
@@ -278,7 +293,7 @@ impl Tree {
     pub fn controls(&self, game: &Match, zones: &Zones) -> Vec<Control> {
         let control =
             |skill: &Skill| Control { name: said(game, *skill), place: self.place(zones, *skill), on: true };
-        if self.is_open() { game.state().skills.iter().map(control).collect() } else { Vec::new() }
+        if self.is_open() { found(game).iter().map(control).collect() } else { Vec::new() }
     }
 
     /// The one in hand, in words.
@@ -287,7 +302,7 @@ impl Tree {
     }
 
     pub fn draw(&self, picture: &mut Picture, game: &Match, zones: &Zones) {
-        for &skill in game.state().skills.iter().filter(|_| self.is_there()) {
+        for &skill in found(game).iter().filter(|_| self.is_there()) {
             let (x, width, height) = self.stand(zones, skill);
             let ms = self.ms - SINKS - motion::RISE_NEXT * f64::from(skill as u8);
             let high = match () {
@@ -428,7 +443,7 @@ mod tests {
 
     use super::*;
     use crate::Key;
-    use crate::play::table::Table;
+    use crate::play::table::{PHONE, Table};
 
     /// The scene on the screen of a phone.
     fn table(ore: i32, more: &str) -> Table {
@@ -464,6 +479,16 @@ mod tests {
             table.play.tree.open(&Match::start(&table.shared.levels[level - 1]));
             assert!(!table.play.tree.is_there(), "level {level}");
         }
+    }
+
+    /// The first planet with skills: they stand in a list of his own there.
+    #[test]
+    fn a_planet_of_the_map_has_the_way_in() {
+        const HEARD: &str = "heard start32 claim ore rival warn energy dark base skill\n";
+        let mut table = Table::on(PHONE, Some(HEARD), Play::start(32, false));
+        assert!(table.shared.save.playing.as_ref().unwrap().state().skills.is_empty());
+        table.column("Skills");
+        assert_eq!(table.in_hand(), "Panels, 4 ore, can be learnt");
     }
 
     #[test]
@@ -522,7 +547,7 @@ mod tests {
                 seen.push(tree.hand.unwrap());
             }
         }
-        let all = &game.state().skills;
+        let all = found(&game);
         let back = all.iter().rev().skip(1);
         assert_eq!(seen, all.iter().chain(back).copied().collect::<Vec<_>>());
         assert_eq!(tree.touch(&game, &zones, Input::Release { id: 1, x: 3.0, y: 1600.0 }), Touched::Held);
@@ -535,6 +560,8 @@ mod tests {
         for _ in 0..3 {
             table.key(Key::Next);
         }
+        table.key(Key::Right);
+        table.key(Key::Left);
         table.key(Key::Accept);
         assert_eq!(table.game().kept(), [Command::Learn(40, Skill::Panels)]);
         table.key(Key::Back);
