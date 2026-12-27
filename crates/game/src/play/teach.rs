@@ -248,7 +248,7 @@ mod tests {
 
     /// What each level adds: columns, numbers and signs. Nothing of it may be seen before.
     const NEW: [&[&str]; 10] = [
-        &["Undo", "End turn", "Pause", "lamp"],
+        &["Undo", "End turn", "Pause", "lamp", "ready"],
         &["Unit", "Ore", "ore"],
         &["target"],
         &["Rank up", "rank-1", "rank-2"],

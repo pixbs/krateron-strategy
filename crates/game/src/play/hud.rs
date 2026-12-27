@@ -226,15 +226,21 @@ impl View<'_> {
     /// What the rival took, until a purchase or an own action wants the place.
     fn loss(&self, zones: &Zones, loss: Loss) -> Option<Stand> {
         let count = loss.tiles(lost::open(self.game)?).len();
-        let (sheet, picture, name, text) = match loss {
-            Loss::Units => (Sheet::Units, "unit-1", "Unit lost", signed(-(count as i32))),
-            Loss::Land => (Sheet::Tiles, "land", "Land lost", signed(-(count as i32))),
-            Loss::Bases => (Sheet::Tiles, "base", "Base moved", count.to_string()),
+        // Rubble and a number, as it lies on the planet: a minus alone was read as a price.
+        let (sheet, picture, name, rubble) = match loss {
+            Loss::Units => (Sheet::Units, "unit-1", "Unit lost", true),
+            Loss::Land => (Sheet::Tiles, "plain", "Land lost", true),
+            Loss::Bases => (Sheet::Tiles, "base", "Base moved", false),
         };
+        let mut price = if rubble { vec![small("rubble")] } else { Vec::new() };
+        price.push(Piece::text(count.to_string()));
+        // Bare land has no picture of its own: the rubble lies on it, as on the planet.
+        let sign = (loss == Loss::Land).then(|| sprite(Sheet::SignsBig, "rubble"));
         (count > 0).then(|| Stand {
             column: Column {
                 state: Look::Lost,
-                tag: Some(Tag { price: vec![Piece::text(text)], change: Vec::new() }),
+                sign,
+                tag: Some(Tag { price, change: Vec::new() }),
                 ..Column::new(sprite(sheet, picture), zones.big)
             },
             height: column::up(zones.big, zones.bottom),
@@ -302,7 +308,7 @@ impl View<'_> {
             () if !answers.dark.is_empty() && self.knows_energy() => {
                 vec![Piece::sign(zones.sign("energy-out"))]
             }
-            () if left > 0 => vec![Piece::text(left.to_string()), small("lamp")],
+            () if left > 0 => vec![Piece::text(left.to_string()), small("ready")],
             () if !nothing => vec![small("ore")],
             () => Vec::new(),
         };

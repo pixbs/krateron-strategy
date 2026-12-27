@@ -83,8 +83,8 @@ The smallest column of the 15 screens that were tried is 52 CSS pixels wide.
 - **Signs of the skills**: `skills`, `guard`, `crossing`, `twice`, `harvest`, `deep`, ink. The skill Again has the sign `twice`: `again` is the sign for playing a level again.
 
 **Goal**, two kinds:
-- **Land**, `land`: a stone for each tile, 9 high, or 13 for the side whose turn it is. Own stones on the left, nobody's white, rivals on the right. Too many tiles for stones 3 wide: a stone is 2 or 3 tiles, rounded down, never less than one stone. A small peak below marks the goal, and one stone for each turn it must be held, lit when it was.
-- **Income**, `income`: as many plates as the goal asks for, 20 × 17, each with the sign. Lit by what comes in each turn.
+- **Land**, `land`: a stone for each tile, 9 high, or 13 for the side whose turn it is. Own stones on the left, nobody's white, rivals on the right. Too many tiles for stones 3 wide: a stone is 2 or 3 tiles, rounded down, never less than one stone. Where the goal lies a banner hangs from the bar, `goal`, 7 × 9, in the colour of the side. Right of it one small sign of End for each turn the goal must be held, `turn`, 9 × 7, 11 apart: snow, or the side's light when it was held, `turn-held`.
+- **Income**, `income`: as many plates as the goal asks for, 20 × 17, each with the sign. Lit by what comes in each turn. The banner hangs from the last one.
 
 **Store**, `store`: ore, then energy. Stock in night, next turn in snow. If the energy will not do, its sign is the broken one. It is that of the chosen realm. Nothing chosen: of the only realm; with several realms it is not there.
 
@@ -130,7 +130,7 @@ Phone and desktop for each. Tablet: [turn](interface/turn-tablet.png), [build](i
 | Nothing left to do [phone](interface/done-phone.png) [desktop](interface/done-desktop.png) | End is `up`, with ring and light, no number | End |
 | The goal is met [phone](interface/goal-phone.png) [desktop](interface/goal-desktop.png) | End 10 above `up`, tag "Win". Own land lights up | End: win |
 | The rival's turn [phone](interface/rival-phone.png) [desktop](interface/rival-desktop.png) | an edge 4 wide in his colour, stones along his way, the tile he took. All columns and pause are away. His stones in the bar stand up | faster. Drag: the camera stops following |
-| Something was lost [phone](interface/lost-phone.png) [desktop](interface/lost-desktop.png) | up to three columns: units, land, base moved, with how many | column: the planet turns there. Away with the first own action |
+| Something was lost [phone](interface/lost-phone.png) [desktop](interface/lost-desktop.png) | up to three columns: units, land, base moved. The tag shows `rubble`, as it lies on the planet, and how many: no minus, no sign of ore, so it is no price. Lost land is a bare top with the big `rubble` in shade. Base moved: only how many | column: the planet turns there. Away with the first own action |
 | Win [phone](interface/win-phone.png) [desktop](interface/win-desktop.png) | a valley of columns with light, play in the middle | play: the next level. After 17: levels |
 | Loss [phone](interface/loss-phone.png) [desktop](interface/loss-desktop.png) | again. From level 10 also again with 5 more ore | the level starts at once |
 | Pause [phone](interface/pause-phone.png) [desktop](interface/pause-desktop.png) | levels, again, sound, motion, speed of the rival, play | sound and motion: on is `up`, off is 14 lower and dark, signs `sound-off`, `motion-off`. Rival: `fast-1` to `fast-3`, 0, 7 and 14 above the lowest |
@@ -142,7 +142,7 @@ Phone and desktop for each. Tablet: [turn](interface/turn-tablet.png), [build](i
 | Skills [phone](interface/skills-phone.png) [desktop](interface/skills-desktop.png), too dear [phone](interface/skills-dear-phone.png) [desktop](interface/skills-dear-desktop.png), three learnt [phone](interface/skills-learnt-phone.png) [desktop](interface/skills-learnt-desktop.png), skill missing [phone](interface/skills-closed-phone.png) [desktop](interface/skills-closed-desktop.png) | goal, store, pause, the planet as it was. Nine pipes. No undo, no end | drag or tap: the pipe under the finger, `floor(x/w·9)`, is in hand. The one in hand: learnt, if it can be. Too dear or skill missing: it shakes. The planet: back to the turn, where undo stands |
 | A unit that is done, chosen [phone](interface/again-phone.png) [desktop](interface/again-desktop.png), too dear [phone](interface/again-dear-phone.png) [desktop](interface/again-dear-desktop.png) | with the skill Again: `twice` in place 1, the tag shows energy. Rank up in 2 is dark until the unit may move | column: the unit is ready again. Too dear: `down`, dark, the energy that is missing |
 
-- Tag of End: units that can act and the stone of light. No unit left but a base can buy: the sign of ore. A unit goes dark next turn: the broken energy instead of either.
+- Tag of End: units that can act and `ready`, a unit under its stone of light. No unit left but a base can buy: the sign of ore. A unit goes dark next turn: the broken energy instead of either.
 - End rises by up to 10 while units are done, to `up` when none is left.
 - The line of a level stands in the places 1 to 3 until the first tap that does something. It comes back after 8 s without a tap or two wrong taps, if the places are free. Pause shows it always, below the name.
 - Pause on a picture narrower than 312: two rows. Sound, motion and rival stand behind, 84 higher; levels at x = 0, again at 78.

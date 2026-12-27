@@ -198,41 +198,85 @@ nnnnnnnnssssnnnnnnssssnnnnnnnnsss.
 ..............ssssssssssssssssss..
 ..............sssssssssssssssss...
 
-turn 14 10
-...nnnnnnnn...
-..nnnnnnnnnn..
-.nwwwwwwwwwwn.
-nnwwwwwwwwwwnn
-nnwwwwwwwwwwnn
-nnwwwwwwwwwwnn
-nnwwwwwwwwwwnn
-.nwwwwwwwwwwn.
-..nnnnnnnnnn..
-...nnnnnnnn...
+turn 18 14
+nnn.........nnnnnn
+nnnn........nnnnnn
+nnwwnnn.....nnwwnn
+nnwwwnnn....nnwwnn
+nnwwwwwwnnnnnnwwnn
+nnwwwwwwwnnnnnwwnn
+nnwwwwwwwwwwnnwwnn
+nnwwwwwwwwwwnnwwnn
+nnwwwwwwwnnnnnwwnn
+nnwwwwwwnnnnnnwwnn
+nnwwwnnn....nnwwnn
+nnwwnnn.....nnwwnn
+nnnn........nnnnnn
+nnn.........nnnnnn
 
-turn-held 14 10
-...nnnnnnnn...
-..nnnnnnnnnn..
-.noooooooooon.
-nnoooooooooonn
-nnoooooooooonn
-nnoooooooooonn
-nnoooooooooonn
-.noooooooooon.
-..nnnnnnnnnn..
-...nnnnnnnn...
+turn-held 18 14
+nnn.........nnnnnn
+nnnn........nnnnnn
+nnonnnn.....nnoonn
+nnoonnnn....nnoonn
+nnooooonnnnnnnoonn
+nnoooooonnnnnnoonn
+nnoooooooooonnoonn
+nnoooooooooonnoonn
+nnoooooonnnnnnoonn
+nnooooonnnnnnnoonn
+nnoonnnn....nnoonn
+nnonnnn.....nnoonn
+nnnn........nnnnnn
+nnn.........nnnnnn
 
-goal 14 10
+goal 14 18
+nnnnnnnnnnnnnn
+nnnnnnnnnnnnnn
+nnoooooooooonn
+nnoooooooooonn
+nnoooooooooonn
+nnoooooooooonn
+nnoooooooooonn
+nnoooooooooonn
+nnoooooooooonn
+nnoooooooooonn
+nnoooooooooonn
+nnoooooooooonn
+nnoooonnoooonn
+nnooonnnnooonn
+nnoonn..nnoonn
+nnonn....nnonn
+nnnn......nnnn
+nnn........nnn
+
+ready 14 26
 ..............
 ......nn......
 .....nnnn.....
+....nnoonn....
+...nnoooonn...
+...nnoooonn...
+....nnoonn....
+.....nnnn.....
+......nn......
+..............
+..............
+..............
+....nnnnnn....
+....nnnnnn....
+....nnnnnn....
 ....nnnnnn....
 ....nnnnnn....
 ....nnnnnn....
 ...nnnnnnnn...
 ..nnnnnnnnnn..
-.nnnnnnnnnnnn.
-nnnnnnnnnnnnnn
+..nn..nn..nn..
+..n...nn...n..
+.n....nn....n.
+nn....nn....nn
+nn....nn....nn
+nn....nn....nn
 
 undo 24 20
 .......nnn..............

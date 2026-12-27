@@ -177,7 +177,7 @@ fn parts(picture: &mut Picture) {
         (up + column::PRESSED, sign("undo")),
         (up + column::OVER, sign("undo")),
         (up, Column { state: State::Lost, tag: only(vec![Piece::text("2")]), ..unit("unit-3") }),
-        (down + 5, Column { tag: only(vec![Piece::text("2"), small("lamp")]), ..sign("end") }),
+        (down + 5, Column { tag: only(vec![Piece::text("2"), small("ready")]), ..sign("end") }),
         (down + 5, Column { tag: only(vec![sized("energy-out")]), ..sign("end") }),
         (up, burning(0, None)),
         (up + 10, burning(2, only(vec![Piece::text("Win")]))),
