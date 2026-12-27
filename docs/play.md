@@ -137,9 +137,9 @@ Eight systems, 16 planets. Picture: [phone](interface/map-phone.png), [desktop](
 | Granite | Tojinbo | A high tower stops rank 2 | High tower | 4, 37 | blue greedy 40, Tower, High tower | the same | The same, one rank higher | 12 |
 | Obsidian | Svartifoss | Two rivals, who also fight each other | Free play | 5, 81, a ring around a sea | yellow short 40, green greedy 20, Drill each; both can learn Rank 2 | the same | One of them eats the other | 29 |
 | Obsidian | Postpile | A mountain in the middle | Size 6 in free play | 5, 72 | yellow greedy 40, green short 60, Rank 2 and Panels each | the same | The other two meet behind the mountain first | 32 |
-| Gabbro | Aldeyjar | One wide way, one thin | A third rival in free play | 5, 70 | blue greedy 40, Rank 2, Tower | the same | The thin way was left open | 18 |
-| Gabbro | Jusangjeolli | Three arms, one middle | The sharpest rivals in free play | 6, 100 | two: greedy 50, one tier 1 each | the same | The middle is lost | 22 |
-| Krateron | Krateron | All four colours, one organ | The end of the story, the title in full light | 6, 120 | yellow, green, blue: greedy 50, one whole chain each | the same | One of three grows too large | 28 |
+| Gabbro | Aldeyjar | One wide way, one thin | A third rival in free play | 5, 65 | blue greedy 40, Rank 2, Tower; a tower shuts his end of the thin way | the same | The thin way was left open | 19 |
+| Gabbro | Jusangjeolli | Three arms, one middle | The sharpest rivals in free play | 6, 85 | two: greedy 50, yellow Rank 2, green Panels | the same | The middle is lost | 20 |
+| Krateron | Krateron | All four colours, one organ | The end of the story, the title in full light | 6, 109 | yellow and green greedy 20, blue greedy 50 with far more ore, one whole chain each | the same | Blue grows too large | 29 |
 
 - Red starts with what the planet needs: ore for one skill and one unit at least. From Flint on Rank 2 is learnt at the start, so that the new idea is the next step.
 - All land is in reach on foot. Each map is the same seen from every base, and every base lies within 50° of the middle, so that the first picture shows them all. What differs is what a side starts with.
@@ -200,7 +200,7 @@ What he says at a loss is the same everywhere. The first line that fits:
 | Postpile | A mountain in the middle, two large rivals. | They start larger than you. The mountain is your wall. | Larger free planets are yours. |
 | Aldeyjar | A ring around a sea. One wide way, one thin. | He comes over the wide way. The thin one is yours to close. | A third rival can join a free planet now. |
 | Jusangjeolli | Three arms meet in one middle. | Who holds the middle holds all three. | The sharpest rivals will play with you now. |
-| Krateron | The great organ. All three wait there. | Here the light broke. Each of them holds a part. / Bring it together, red one. | Listen. / All columns, one light. I can sit down now. |
+| Krateron | The great organ. All three wait there. | Here the light broke. Each of them holds a part. / Bring it together, red one, before Blue does. | Listen. / All columns, one light. I can sit down now. |
 
 The other moments, first heard on the planet named:
 
@@ -244,8 +244,8 @@ Opens for a planet when it is won. The same map, every rival one step sharper (r
 | Svartifoss | Both start with Rank 2 |
 | Postpile | Red starts with 1 ore |
 | Aldeyjar | Blue has Crossing: water closes nothing |
-| Jusangjeolli | A third rival in the middle |
-| Krateron | 60 % for 5 turns |
+| Jusangjeolli | A third rival in the middle, and Yellow starts with more |
+| Krateron | 60 % for 5 turns, and Blue starts with more ore, the other two with less |
 
 ## A level as text
 
