@@ -1,4 +1,4 @@
-//! Choosing a level: 17 pipes under a finger, the planets above them.
+//! Choosing a level: 23 pipes under a finger, the planets above them.
 
 use std::collections::BTreeMap;
 
@@ -615,7 +615,7 @@ pub(crate) const SCENES: &[Scene] = &[
     ("levels", || scene(3, 3)),
     ("levels-won", || scene(13, 10)),
     ("levels-closed", || scene(3, 12)),
-    ("levels-last", || scene(16, 16)),
+    ("levels-last", || scene(22, 22)),
 ];
 
 #[cfg(test)]
@@ -649,9 +649,9 @@ mod tests {
                 passed.push(place.hand);
             }
         }
-        assert_eq!(passed, (0..17).collect::<Vec<_>>());
+        assert_eq!(passed, (0..23).collect::<Vec<_>>());
         place.input(&mut shared, Input::Release { id: 1, x: 0., y });
-        assert_eq!((place.hand, place.at), (16, 16.));
+        assert_eq!((place.hand, place.at), (22, 22.));
     }
 
     #[test]

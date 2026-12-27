@@ -123,7 +123,7 @@ Phone and desktop for each. Tablet: [turn](interface/turn-tablet.png), [build](i
 | Screen | What is there | A tap |
 |---|---|---|
 | Title [phone](interface/title-phone.png) [desktop](interface/title-desktop.png) | the name as an organ, the planet that comes next | anywhere: levels. **First start**: after 1.5 s the name sinks by itself and level 1 stands there |
-| Levels [phone](interface/levels-phone.png) [desktop](interface/levels-desktop.png) | 17 columns, as high as the planet is large. The one in hand is 52 wide and carries play. Three planets: won, this one, closed | drag: the level under the finger, `floor(x/w·17)`. Its column or planet: play. A closed one is dark and has no play |
+| Levels [phone](interface/levels-phone.png) [desktop](interface/levels-desktop.png) | 23 columns, as high as the planet is large. The one in hand is 52 wide and carries play. Three planets: won, this one, closed | drag: the level under the finger, `floor(x/w·17)`. Its column or planet: play. A closed one is dark and has no play |
 | Turn, nothing chosen [phone](interface/turn-phone.png) [desktop](interface/turn-desktop.png) | goal, store, pause, undo, end | a unit, a base, an own empty tile: chosen. The number on End: the next unit that can act. End itself: ends the turn. Drag: turns the planet |
 | Unit chosen [phone](interface/unit-phone.png) [desktop](interface/unit-desktop.png), beside a rival [phone](interface/fight-phone.png) [desktop](interface/fight-desktop.png) | rings, targets, rank up | ring or stone: goes there. Column: rank up. Anywhere else: nothing chosen |
 | Own empty tile chosen [phone](interface/build-phone.png) [desktop](interface/build-desktop.png) | up to three columns | column: bought, it stands there at once. While one is pressed or under the pointer its ghost stands on the tile, tones "out" |
@@ -133,7 +133,7 @@ Phone and desktop for each. Tablet: [turn](interface/turn-tablet.png), [build](i
 | The goal is met [phone](interface/goal-phone.png) [desktop](interface/goal-desktop.png) | End 10 above `up`, tag "Win". Own land lights up | End: win |
 | The rival's turn [phone](interface/rival-phone.png) [desktop](interface/rival-desktop.png) | an edge 4 wide in his colour, stones along his way, the tile he took. All columns and pause are away. His stones in the bar stand up | faster. Drag: the camera stops following |
 | Something was lost [phone](interface/lost-phone.png) [desktop](interface/lost-desktop.png) | up to three columns: units, land, base moved. The tag shows `rubble`, as it lies on the planet, and how many: no minus, no sign of ore, so it is no price. Lost land is a bare top with the big `rubble` in shade. Base moved: only how many | column: the planet turns there. Away with the first own action |
-| Win [phone](interface/win-phone.png) [desktop](interface/win-desktop.png) | a valley of columns with light, play in the middle | play: the next level. After 17: levels |
+| Win [phone](interface/win-phone.png) [desktop](interface/win-desktop.png) | a valley of columns with light, play in the middle | play: the next level. After 23: levels |
 | Loss [phone](interface/loss-phone.png) [desktop](interface/loss-desktop.png) | again. From level 10 also again with 5 more ore | the level starts at once |
 | Pause [phone](interface/pause-phone.png) [desktop](interface/pause-desktop.png) | levels, again, sound, motion, speed of the rival, play | sound and motion: on is `up`, off is 14 lower and dark, signs `sound-off`, `motion-off`. Rival: `fast-1` to `fast-3`, 0, 7 and 14 above the lowest |
 | Level 1 [phone](interface/level-1-phone.png) [desktop](interface/level-1-desktop.png) | goal, undo, end, one line. No store, no other column | as above |
@@ -188,11 +188,13 @@ Everything the game writes. Numbers, signs and shapes do the rest.
 |---|---|
 | Title | KRATERON |
 | Names, level 1 to 17: places with columns of rock | Stolpen, Garni, Fingal, Hirtstein, Hofsos, Detunata, Penghu, Genbudo, Causeway, Boyabat, Huasca, Svartifoss, Postpile, Aldeyjar, Sheepeater, Postpile (the map of 13 again), Jusangjeolli |
+| Names, level 18 to 23 | Panska, Tojinbo, Studlagil, Takachiho, Alcantara, Reynisfjara |
 | End, the goal is met | Win |
 | Win, loss | {name} is yours, {name} is yellow, {name} is green, {name} is blue. Wider than w − 20: the name in a line of its own |
 | Pause | Sound, Motion, Rival |
 | Levels 1 to 11 | the `line` of each level in `crates/rules/levels/campaign.txt` |
 | Levels 12 to 17 | Hold 60% of the land. Three turns. |
+| Levels 18 to 23 | the `line` of each level, as for 1 to 11. It comes only as help: the way to the skills stands in its place |
 | Spoken for people who do not see, never drawn | Undo, End turn, Pause, Play, Again, Levels, Unit, Rank up, Panels, Drill, Ore, Energy, Unit lost, Land lost, Base moved, Skills, Learn, Rank 2, Rank 3, Guard, Crossing, Move again, Harvest, Deep drill |
 | Spoken, tiles | land, base, panels, drill, spires, unit, rank 1 to 3; free, yours, yellow, green, blue; can move, can build, can be taken, goes dark, needs rank 2, lost, without energy, takes 1 energy, chosen |
 | Spoken, pipes | learnt, can be learnt, too dear, needs the skill before; yellow has it, green has it, blue has it |

@@ -86,6 +86,21 @@ Then six matches with everything open, 60 % for 3 turns:
 - Taps a turn grow with the ore of the start and the size of the land. 12 is small and starts with 2 ore: a newcomer needed 8 taps a turn, 12 before.
 - 13 and 16 share a map on purpose: the same place, a sharper rival.
 
+Then six short levels that teach the skills, `docs/more.md`. Each begins with a pipe: until it is learnt nothing calls on the planet, and the way to the skills stands up alone. The line comes only as help.
+
+| # | New idea | n, land | Skills listed, learnt at the start | Won by | Proof that it was understood | Turns, best and usual (bot) |
+|---|---|---|---|---|---|---|
+| 18 | Learn | 2, 4 | Rank 2, Panels, Drill. None | No blue tile left | His base needs rank 2 | 2, 2 |
+| 19 | Guard | 3, 10 | and Guard. All but Guard | 60 % for 3 turns | Blue has four of rank 2 against two: never held without | 3, 3 |
+| 20 | Harvest | 3, 19 | Drill, Harvest. Drill | All land | Spires everywhere, 1 ore, one unit that eats the base's ore | 4, 5 |
+| 21 | Deep drill | 2, 6 | Drill, Harvest, Deep drill. All but Deep drill | +7 ore a turn | Two drills and no room for a third: 5 without, 7 with | 1, 1 |
+| 22 | Crossing | 3, 7 | Rank 2, Panels, Crossing. All but Crossing | No blue tile left | Blue sits behind one tile of water | 4, 5 |
+| 23 | Again | 3, 13 | all nine. All but Again | No blue tile left | One unit, no ore for a second | 3, 3 |
+
+- A level lists the chain of its idea and what its map runs on, as levels 5 to 7 allow only what they teach. Rank 3 is listed only in 23: one pipe is open, the new one.
+- The store holds the price of the pipe, and 1 ore more in 20. 18 holds 16: all three pipes and one rank up, in any order.
+- 22 is the one level with land out of reach on foot.
+
 ## Three checks without a person
 
 They cost little and find what is confusing, dead, too long or unfair. No bot proves fun.
@@ -94,11 +109,12 @@ They cost little and find what is confusing, dead, too long or unfair. No bot pr
 
 | Measure | Pass |
 |---|---|
-| Levels 1 to 11 | wins 95 % or more, usual turns at most twice the table |
+| Levels 1 to 11 and 18 to 23 | wins 95 % or more, usual turns at most twice the table. In 18 to 23 it learns a pipe as soon as it can pay, and moves a unit again when nothing else is ready |
 | The same bot that stops early one time in five | wins 70 % or more |
 | The new idea switched off, levels 2, 4, 5, 6 | never wins. Level 8: three times longer |
+| The new skill not listed and its price gone from the store, levels 18, 19, 21, 22 | never wins. Levels 20 and 23: three times longer |
 | Good bot, 12 to 17 | wins 60 to 100 %, 45 turns at most |
-| Turns with nothing ready at the start | 1 in 10 at most |
+| Turns with nothing ready at the start, no pipe to pay for either | 1 in 10 at most |
 | First picture | every base within 50° of the middle, tiles of 44 px or more |
 
 **B. Cold eyes.** Somebody who knows neither rules nor code gets one picture of 390 × 844 and answers: which is my base, where is the rival, what can act, where may the chosen unit go, how do I win, what would you tap next. Pass: 5 of 6, the first two always. A miss goes to the signal, never to a longer text.

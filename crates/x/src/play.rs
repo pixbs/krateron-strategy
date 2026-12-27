@@ -8,7 +8,7 @@ use game::first_view;
 use rivals::Mind;
 use rules::{
     Command, Cover, Event, Level, Logic, Purchase, Random, Rival, Side, Skill, State, TileId, apply,
-    campaign, forecast, legal, neighbours, read_levels, realm, start, useful,
+    campaign, forecast, legal, neighbours, read_levels, realm, realms, skill_price, start, useful,
 };
 
 use crate::{Outcome, screen};
@@ -23,8 +23,17 @@ const IDEAS: [(u32, Purchase); 5] = [
     (6, Purchase::Drill),
     (8, Purchase::Rank3),
 ];
-/// The one level that can be won without its idea, only much later.
-const SLOW: u32 = 8;
+/// Usual turns of levels 18 to 23, and the skill each teaches. The first teaches to learn at all.
+const SKILLS: [(u32, Option<Skill>); 6] = [
+    (2, None),
+    (3, Some(Skill::Guard)),
+    (5, Some(Skill::Harvest)),
+    (1, Some(Skill::Deep)),
+    (5, Some(Skill::Crossing)),
+    (3, Some(Skill::Again)),
+];
+/// The levels that can be won without their idea, only much later.
+const SLOW: [u32; 3] = [8, 20, 23];
 /// A game that is not won in so many turns is not won.
 const MOST: u32 = 100;
 /// Games for each bot of levels 1 to 11, and of the larger ones, where a game takes a hundred times longer.
@@ -105,7 +114,7 @@ pub fn run(words: &[&str]) -> Outcome {
         let verdict = if view.seen && view.farthest <= 50. && view.tile >= 44. { "pass" } else { "fail" };
         let first = format!("first view: {:.0}° to a base, tile {:.0} points", view.farthest, view.tile);
         println!("       {first:<43}  {verdict}");
-        let games = games.unwrap_or(GAMES[usize::from(level.id as usize > USUAL.len())]);
+        let games = games.unwrap_or(GAMES[usize::from(usual(level.id).is_none())]);
         for (bot, played, faults) in judge(level, games) {
             let turns = |turns: Option<u32>| turns.map_or("-".into(), |turns| turns.to_string());
             println!(
@@ -119,7 +128,7 @@ pub fn run(words: &[&str]) -> Outcome {
                 if faults.is_empty() { "pass".into() } else { format!("fail: {}", faults.join(", ")) },
             );
         }
-        if !level.first.skills.is_empty() {
+        if usual(level.id).is_none() && !level.first.skills.is_empty() {
             print_skills(&level.first.skills, &level.first.sides, games, |_| level.clone());
         }
     }
@@ -258,6 +267,36 @@ fn duel(level: &Level, game: u32, may_learn: impl Fn(Side) -> bool) -> Duel {
     duel
 }
 
+/// Usual turns of a level that teaches, from the tables in `docs/play.md`.
+fn usual(id: u32) -> Option<u32> {
+    let skilled = || SKILLS.get(id.checked_sub(18)? as usize).map(|(usual, _)| *usual);
+    USUAL.get(id as usize - 1).copied().or_else(skilled)
+}
+
+/// The level without its new idea. A skill is not listed, nor those after it, and its price is gone
+/// from the store: learnt, and nothing got.
+fn without(level: &Level) -> Option<Level> {
+    let mut poorer = level.clone();
+    let first = &mut poorer.first;
+    if let Some(&(_, idea)) = IDEAS.iter().find(|(id, _)| *id == level.id) {
+        first.allow.retain(|&what| what != idea);
+        return Some(poorer);
+    }
+    let Some(skill) = SKILLS.get(level.id.checked_sub(18)? as usize)?.1 else {
+        first.skills.clear();
+        return Some(poorer);
+    };
+    let price = skill_price(&level.first, Side::Red, skill);
+    let later = |other: &Skill| *other as usize / 3 == skill as usize / 3 && other.tier() >= skill.tier();
+    first.skills.retain(|other| !later(other));
+    let red: Vec<TileId> =
+        realms(&level.first).iter().filter(|r| r.side == Side::Red).filter_map(|r| r.base).collect();
+    for base in red {
+        first.stores.entry(base).and_modify(|store| store.ore -= price);
+    }
+    Some(poorer)
+}
+
 /// Every bot this level is for, and what is beyond the limits of `docs/play.md`.
 fn judge(level: &Level, games: u32) -> Vec<(Bot, Played, Vec<String>)> {
     let mut faults = Vec::new();
@@ -267,7 +306,7 @@ fn judge(level: &Level, games: u32) -> Vec<(Bot, Played, Vec<String>)> {
         }
     };
     let few = |played: &Played| played.empty * 10 <= played.turns;
-    let Some(&table) = USUAL.get(level.id as usize - 1) else {
+    let Some(table) = usual(level.id) else {
         let good = play(level, Bot::Good, games);
         ask(good.percent() >= 60, "wins under 60 %".into());
         ask(good.usual().is_none_or(|usual| usual <= 45), "usual turns over 45".into());
@@ -285,11 +324,9 @@ fn judge(level: &Level, games: u32) -> Vec<(Bot, Played, Vec<String>)> {
     let fault = (early.percent() < 70).then(|| "wins under 70 %".into());
     rows.push((Bot::Early, early, fault.into_iter().collect()));
 
-    if let Some(&(_, idea)) = IDEAS.iter().find(|(id, _)| *id == level.id) {
-        let mut poorer = level.clone();
-        poorer.first.allow.retain(|&what| what != idea);
+    if let Some(poorer) = without(level) {
         let without = play(&poorer, Bot::Without, games);
-        let fault = if level.id == SLOW {
+        let fault = if SLOW.contains(&level.id) {
             let quick = without.usual().is_some_and(|slow| usual.is_none_or(|usual| slow < 3 * usual));
             quick.then(|| "not three times longer".into())
         } else {
@@ -309,11 +346,16 @@ fn in_reach(state: &State) -> (usize, usize) {
         base || tile.unit.is_some_and(|unit| unit.side == Side::Red)
     };
     let mut met: Vec<TileId> = (0..state.tiles.len()).filter(starts).collect();
+    // Where Crossing is taught, one tile of water is no end.
+    let over = |near: TileId| {
+        let far = if state.skills.contains(&Skill::Crossing) { neighbours(state.n, near) } else { &[] };
+        far.iter().copied().chain([near]).filter(|&at| state.tiles[at].land).collect::<Vec<_>>()
+    };
     let mut next = 0;
     while let Some(&at) = met.get(next) {
         next += 1;
-        for &near in neighbours(state.n, at) {
-            if state.tiles[near].land && !met.contains(&near) {
+        for near in neighbours(state.n, at).iter().flat_map(|&near| over(near)) {
+            if !met.contains(&near) {
                 met.push(near);
             }
         }
@@ -365,7 +407,9 @@ fn one_game(level: &Level, bot: Bot, seed: u32) -> Played {
             }
             turns += 1;
             let ready = useful(&state);
-            played.empty += u32::from(ready.units.is_empty() && ready.bases.is_empty());
+            // A pipe that can be paid for is ready too: the way to the skills stands up.
+            let pipe = legal(&state).iter().any(|command| matches!(command, Command::Learn(..)));
+            played.empty += u32::from(ready.units.is_empty() && ready.bases.is_empty() && !pipe);
         }
         let mut mind = match rival {
             Some(&rival) => Some(rival),
@@ -391,12 +435,28 @@ fn one_game(level: &Level, bot: Bot, seed: u32) -> Played {
     played
 }
 
-/// Something ready, then something it can do, then a place for it: each at random. `End` when nothing is.
+/// A pipe it can pay for comes first. Then something ready, something it can do, a place for it: each at
+/// random. Nothing ready: a unit moves again, if that leaves no unit dark and the unit something to gain.
+/// `End` when nothing is.
 fn follow(state: &State, random: &mut Random) -> Command {
+    let legal = legal(state);
+    let pipes: Vec<Command> = legal.iter().copied().filter(|c| matches!(c, Command::Learn(..))).collect();
+    if !pipes.is_empty() {
+        return random.pick(&pipes);
+    }
     let ready = useful(state);
     let things: Vec<TileId> = ready.units.iter().chain(&ready.bases).copied().collect();
     if things.is_empty() {
-        return Command::End;
+        let dark = |state: &State| {
+            forecast(state).events.iter().filter(|event| matches!(event, Event::Dark { .. })).count()
+        };
+        let gains = |command: &Command| {
+            let Command::Again(at) = *command else { return false };
+            let next = apply(state, *command).expect("the command is legal").0;
+            dark(&next) <= dark(state) && useful(&next).units.contains(&at)
+        };
+        let again: Vec<Command> = legal.into_iter().filter(gains).collect();
+        return if again.is_empty() { Command::End } else { random.pick(&again) };
     }
     let pick = random.pick(&(0..things.len()).collect::<Vec<_>>());
     let at = things[pick];
@@ -441,7 +501,7 @@ mod tests {
     /// The small version of the table.
     #[test]
     fn who_follows_the_lights_wins() {
-        for level in &campaign()[..USUAL.len()] {
+        for level in campaign().iter().filter(|level| usual(level.id).is_some()) {
             let (land, all) = in_reach(&level.first);
             assert_eq!(land, all, "level {}: land in reach", level.id);
             for (bot, _, faults) in judge(level, 20) {
