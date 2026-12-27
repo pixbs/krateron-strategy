@@ -40,7 +40,7 @@ par 7
 was 2
 card One gate, little energy.|Somebody will go dark.
 say start His drill shuts your only way out. Rank 1 cannot take it. Rank 2 can.
-say start Pay ore to learn Rank 2, then raise a unit. Every planet begins with nothing learnt.
+say start Pay ore to learn Rank 2, then raise a unit. What you learn lasts for this planet.
 say start Units eat energy, land gives it. Raise both, and one goes dark.
 say skill You have ore for a skill. The column in the middle opens them.
 say energy Look at the lightning. Next turn it runs out, and a unit goes dark.
@@ -95,6 +95,7 @@ blue 0 10 16 4 17
 base 0 9
 red rank1 42
 blue rank1 16
+hard goal land 60 turns 3
 hard blue 0 4 10 16
 hard blue rank2 4
 hard stock red 8 5

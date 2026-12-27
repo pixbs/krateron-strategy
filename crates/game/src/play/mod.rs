@@ -312,7 +312,6 @@ impl Play {
             self.waits = true;
             return false;
         }
-        self.line.answer(None);
         self.talk.begin(speech, stage, &Zones::new(&shared.screen));
         true
     }

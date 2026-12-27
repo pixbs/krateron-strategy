@@ -134,11 +134,11 @@ fn strongest(state: &State) -> Option<Side> {
     state.sides.iter().copied().filter(|side| *side != PLAYER).max_by_key(|side| land(state, *side))
 }
 
-/// He has two thirds of the land he needs, and no turns to hold it: then `Count` comes too late.
+/// He lacks two tiles or less, and no turns to hold them: then `Count` comes too late.
 fn is_near(state: &State, side: Side) -> bool {
     let Goal::Land { percent, turns: 1 } = state.goal else { return false };
     let all = state.tiles.iter().filter(|tile| tile.land).count();
-    land(state, side) * 300 >= percent as usize * all * 2
+    land(state, side) + 2 >= (percent as usize * all).div_ceil(100)
 }
 
 /// His tile with the most of the player's land around it.

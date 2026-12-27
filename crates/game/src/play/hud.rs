@@ -172,16 +172,14 @@ impl View<'_> {
         self.game.state().side == PLAYER && self.game.state().winner.is_none()
     }
 
-    /// The base of the chosen realm, or of the only one.
+    /// The base of the chosen realm, else the one with the most ore.
     fn base(&self) -> Option<TileId> {
         let answers = self.game.answers();
-        let realm = match (self.chosen, &answers.realms[..]) {
-            (Some(Chosen::Unit(at) | Chosen::Tile(at)), _) => answers.holding(at)?,
-            (None, [only]) => only,
-            (None, _) if self.way == Way::Taken => answers.holding(skills::payer(self.game)?.0)?,
-            (None, _) => return None,
+        let at = match self.chosen {
+            Some(Chosen::Unit(at) | Chosen::Tile(at)) => at,
+            None => skills::payer(self.game)?.0,
         };
-        realm.realm.base
+        answers.holding(at)?.realm.base
     }
 
     /// Its store: now, and what the next turn brings.
