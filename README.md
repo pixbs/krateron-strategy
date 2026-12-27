@@ -1,10 +1,23 @@
 # Krateron
 
-![The name as an organ of basalt columns under a small planet](docs/interface/title-desktop.png)
+![A small planet of ice between two bases, and the columns that end the turn](docs/interface/turn-desktop.png)
 
-Turn-based strategy on a small planet of ice and basalt. Claim land, lay panels for energy, drill for ore, raise your units and take the other bases. For the web, iOS and Android.
+Turn-based strategy on a small planet of ice and basalt. Claim land, lay panels for energy, drill for ore, raise your units and take the other bases. For the web, iOS and Android. No server, no account, no tracking.
 
-It is in development. The [milestones](https://github.com/pixbs/krateron-strategy/milestones) are the plan, and each step is an issue.
+## How to play
+
+1. Tap what hops: it can do something now.
+2. Tap a ring: the unit goes there, and the tile is yours. A tap on your base builds.
+3. Tap the column on the right: the turn ends, the rival moves.
+
+- Rank 2 takes units of rank 1, drills and bases. Rank 3 takes every unit. A rank costs ore and the move.
+- Units and drills use energy, panels and land give it. Without energy a unit goes dark.
+- The bar at the top shows whose the land is, and how much of it wins.
+- Undo takes back everything in your turn, as often as you like.
+
+Seventeen planets. The first eleven bring one new idea each, then come six matches. Drag turns the planet. Keys: arrows, Tab, Enter, Space ends the turn, Backspace undoes, Esc pauses.
+
+The Android app is on the [releases](https://github.com/pixbs/krateron-strategy/releases). For an iPhone it has to be built with Xcode for now.
 
 ## Working on it
 

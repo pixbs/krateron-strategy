@@ -43,6 +43,7 @@ function draw(now) {
     if (canvas.width !== width || canvas.height !== height) Object.assign(canvas, { width, height })
     Object.assign(canvas.style, { width: `${width * size}px`, height: `${height * size}px` })
     brush.putImageData(new ImageData(new Uint8ClampedArray(game.memory.buffer, game.picture(), width * height * 4), width, height), 0, 0)
+    document.documentElement.dataset.ready = ''
   }
   const saved = read(game.save())
   if (saved && !scene) keep(saved)
@@ -51,7 +52,6 @@ function draw(now) {
   show(read(game.controls()), read(game.said()), game.scale() / devicePixelRatio, (line) => { game.control(line); wake() })
   const strength = game.tap()
   if (strength) navigator.vibrate?.(strength * 8)
-  document.documentElement.dataset.ready = ''
   const next = game.next()
   if (next === 0) wake()
   else if (next > 0) waiting = setTimeout(wake, next * 1000)
