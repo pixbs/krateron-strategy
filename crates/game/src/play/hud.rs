@@ -8,7 +8,7 @@ use kit::store::{Stock, store};
 use kit::{Picture, Tone, motion};
 use rules::{
     Command, Cover, DRILL_EATS, Event, Goal, Level, Purchase, Rank, Refusal, Side, State, Store, TileId,
-    apply, campaign, drill_gives, forecast, income,
+    apply, campaign, drill_gives, forecast, income, learnable,
 };
 
 use super::hand::{Hand, sells};
@@ -498,7 +498,7 @@ impl View<'_> {
         let ore = Stock { now: ore.now - climbs, ..ore };
         let mut stocks = Vec::new();
         let state = self.game.state();
-        if !state.allow.is_empty() || !state.skills.is_empty() {
+        if !state.allow.is_empty() || !learnable(state, PLAYER).is_empty() {
             stocks.push(("Ore", ore));
         }
         if self.knows_energy() {

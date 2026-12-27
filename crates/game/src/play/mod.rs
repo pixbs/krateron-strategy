@@ -465,6 +465,10 @@ impl Play {
                 let touched = if key == Key::Next { self.tree.next(game) } else { self.tree.learn(game) };
                 self.learn(shared, touched);
             }
+            Key::Left | Key::Right | Key::Up | Key::Down if self.tree.is_open() => {
+                let touched = self.tree.go(game, key);
+                self.learn(shared, touched);
+            }
             Key::Undo | Key::End if self.tree.is_open() => {}
             Key::Undo if own && game.can_undo() => self.press(shared, Press::Undo),
             Key::End if own => self.press(shared, Press::End),

@@ -4,7 +4,7 @@
 use kit::{Picture, Tone, plate, text};
 use rules::{
     Command, Cover, Event, Goal, Level, Purchase, Rank, Refusal, Side, Skill, State, Tile, TileId, Unit,
-    apply, campaign, drill_gives, guard, needs, neighbours, reach,
+    apply, campaign, drill_gives, guard, learnable, needs, neighbours, reach,
 };
 
 use super::hand::Hand;
@@ -184,7 +184,7 @@ fn has_energy(state: &State) -> bool {
 }
 
 fn has_ore(state: &State) -> bool {
-    !state.allow.is_empty() || !state.skills.is_empty()
+    !state.allow.is_empty() || !learnable(state, PLAYER).is_empty()
 }
 
 /// Whether the player can have a unit of this rank here.
@@ -235,7 +235,7 @@ fn unit(state: &State, rank: Rank) -> String {
 }
 
 fn water(state: &State) -> Words {
-    let crossing = state.skills.contains(&Skill::Crossing);
+    let crossing = learnable(state, PLAYER).contains(&Skill::Crossing);
     let more = if crossing { " Crossing steps over one tile." } else { "" };
     Words::new("Water", format!("Nobody walks here.{more}"))
 }
