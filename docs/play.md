@@ -131,8 +131,8 @@ Eight systems, 16 planets. Picture: [phone](interface/map-phone.png), [desktop](
 | Flint | Causeway | What cannot be beaten can be starved | Rank 3 | 4, 36 | blue short 50, Rank 2, Guard, Rank 3 | the same | One unit of rank 3 walks through | 15 |
 | Amber | Alcantara | Water is no wall for him | Crossing | 4, 34 | blue short 40, Panels, Crossing | the same | He lands behind the front | 13 |
 | Amber | Reynisfjara | Energy buys speed | Again | 4, 36 | blue greedy 40, Panels, Crossing, Again | the same | He takes two tiles for one | 14 |
-| Galena | Studlagil | Spires are ore | Harvest | 4, 40, a third spires | blue short 30, Drill, Harvest | the same | He clears the wood and buys the rest | 13 |
-| Galena | Takachiho | Ore wins, not land | Deep drill | 4, 30 | blue greedy 30, Drill, Harvest, Deep drill | 12 ore a turn | Blue has 60 % for 3 turns | 14 |
+| Galena | Studlagil | Spires are ore | Harvest | 4, 41, a third spires | blue greedy 30, Drill, Harvest | the same | He clears the wood and buys the rest | 13 |
+| Galena | Takachiho | Ore wins, not land | Deep drill | 4, 31 | blue greedy 30, Drill, Harvest, Deep drill; he can learn Rank 2 | 12 ore a turn | Blue has 60 % for 3 turns | 15 |
 | Granite | Detunata | A tower guards | Tower | 4, 32 | blue short 40, Tower | 60 % for 3 turns | Rank 1 stands before the tower while Blue grows | 14 |
 | Granite | Tojinbo | A high tower stops rank 2 | High tower | 4, 36 | blue greedy 40, Tower, High tower | the same | The same, one rank higher | 16 |
 | Obsidian | Svartifoss | Two rivals, who also fight each other | Free play | 5, 80, a ring around a sea | yellow random 40, green short 40, Drill each | the same | One of them eats the other | 18 |
@@ -193,7 +193,7 @@ What he says at a loss is the same everywhere. The first line that fits:
 | Alcantara | Water between the lands. Blue steps over it. | He crosses one tile of water. You walk around, for now. | Crossing. One tile of water is no wall any more. |
 | Reynisfjara | Blue moves twice when he has the energy. | Each second move costs him more. Take his panels and he slows down. | Again. Spend energy, move twice. |
 | Studlagil | Spires all over. Blue lives on them. | He earns 2 ore for each spire he clears. Leave him few. | Harvest. Wild rock pays you now. |
-| Takachiho | Here ore wins. 12 a turn, before Blue has the land. | A drill gives you 2 ore and him 3. You need more of them. | Deep drill. One more ore from each. |
+| Takachiho | Here ore wins. 12 a turn, before Blue has the land. | Ore wins here, not land. Look at the bar: 12 a turn. / A drill gives you 2 and him 3. Six drills do it. / They need energy, so take land from him. | Deep drill. One more ore from each. |
 | Detunata | Blue sits behind a tower. Rank 2 walks past it. | A tower guards its tile and those beside it. Rank 1 stays out. | Now you can hide too. Each tower costs more than the last. |
 | Tojinbo | High towers stop rank 2. Go around them. | A high tower stops all but rank 3. But a tower takes no land. You do. | High tower. Put it where he always comes. |
 | Svartifoss | Yellow and Green. They fight each other too. | Two rivals. Let them meet, and take what stays open. | Planets without a name are open to you. Pick a number. |
@@ -238,7 +238,7 @@ Opens for a planet when it is won. The same map, every rival one step sharper (r
 | Alcantara | The way around is under water |
 | Reynisfjara | Blue starts with 20 energy |
 | Studlagil | Spires spread twice as fast |
-| Takachiho | 15 ore a turn |
+| Takachiho | 15 ore a turn. Blue has Rank 2, Red starts with 5 ore |
 | Detunata | Three towers |
 | Tojinbo | The base has a high tower too |
 | Svartifoss | Both start with Rank 2 |
