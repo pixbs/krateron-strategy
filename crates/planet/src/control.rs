@@ -243,7 +243,7 @@ impl Control {
 
     /// One step nearer, 1, or farther, -1, for a key.
     pub fn zoom(&mut self, way: i32) {
-        self.nearer(self.free(), f64::from(way) * STEP);
+        self.nearer(self.middle_at(self.view.zoom), f64::from(way) * STEP);
     }
 
     fn nearer(&mut self, at: [f64; 2], by: f64) {
@@ -305,10 +305,10 @@ impl Control {
         self.grab();
     }
 
-    /// The view so near that has this ground in the middle of what the interface leaves free.
+    /// The view so near that has this ground in the middle.
     pub fn facing(&self, ground: Vec3, zoom: f64) -> View {
         let near = View { zoom, ..self.view };
-        let to = self.aim(near, self.free(), ground).unwrap_or(near);
+        let to = self.aim(near, self.middle_at(zoom), ground).unwrap_or(near);
         View { lat: to.lat.clamp(-POLE, POLE), ..to }
     }
 
@@ -358,10 +358,10 @@ impl Control {
 
     // ------------------------------------------------------------ the ground under a finger
 
-    /// The middle of what the interface leaves free.
-    fn free(&self) -> [f64; 2] {
-        let Frame { width, height, above, below } = self.frame;
-        [width as f64 / 2., (height as f64 + above - below) / 2.]
+    /// Where the camera has its middle, so near.
+    fn middle_at(&self, zoom: f64) -> [f64; 2] {
+        let Frame { width, height, .. } = self.frame;
+        [width as f64 / 2., height as f64 / 2. - f64::from(self.camera(zoom).shift)]
     }
 
     fn side(&self) -> f64 {

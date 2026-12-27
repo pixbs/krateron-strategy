@@ -96,6 +96,12 @@ impl Table {
     }
 
     pub fn tile(&mut self, at: TileId) {
+        let stage = self.play.stage.as_mut().unwrap();
+        // Near, not every tile of a ring is in the picture.
+        if stage.find(at).is_none() {
+            stage.turn_to(at);
+            self.wait();
+        }
         let [x, y] = self.play.stage.as_ref().unwrap().at(at, 0.0).expect("the tile is in sight");
         self.tap(x, y);
     }

@@ -194,14 +194,27 @@ pub fn shot(file: &[u8]) -> Shot {
     Shot { view: View { lon, lat, zoom }, frame, time, glow, near, tones }
 }
 
+/// The near view of the first planet: 2.667 pixels to a unit, more where the planet is small, from 35.264 degrees.
+fn first(shot: &Shot, planet: &Planet) -> Near {
+    let whole = View { zoom: 0., ..shot.view };
+    let least = Near { scale: 16. / 6., pitch: 35.264, rise: 0. };
+    if shot.view == whole {
+        return least;
+    }
+    let far = Camera::with(least, whole, planet.radius, shot.frame, None).scale;
+    let scale = least.scale.max((f64::from(far) * 1.6).min(least.scale * 1.34));
+    Near { scale, rise: (0.2 - 24. * scale / shot.frame.height as f64).max(0.), ..least }
+}
+
 /// Where the viewer stands and which tiles are near. A shot with tiles of both kinds was taken on the way down from the
 /// whole planet, .3 seconds after the change began.
 pub fn stand(shot: &Shot, planet: &Planet) -> (Camera, Detail) {
     let mut detail = Detail::new(planet.tiles.len());
     let halfway = shot.near.contains(&true) && shot.near.contains(&false);
     let above = View { zoom: 0., ..shot.view };
-    let last = halfway.then(|| Camera::new(above, planet.radius, shot.frame, None));
-    let camera = Camera::new(shot.view, planet.radius, shot.frame, last.as_ref());
+    let near = first(shot, planet);
+    let last = halfway.then(|| Camera::with(near, above, planet.radius, shot.frame, None));
+    let camera = Camera::with(near, shot.view, planet.radius, shot.frame, last.as_ref());
     detail.follow(&camera, planet, halfway);
     if halfway {
         detail.step(0.3);

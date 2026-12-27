@@ -19,7 +19,7 @@ mod solid;
 mod steps;
 
 pub use build::Globe;
-pub use camera::{Camera, Detail, Frame, View};
+pub use camera::{Camera, Detail, Frame, Near, View};
 pub use control::{Control, between};
 pub use maths::Vec3;
 pub use painter::Painter;

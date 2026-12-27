@@ -28,8 +28,6 @@ const GLOW: f64 = 12.;
 const SLOW: f64 = 0.034;
 /// Points across a tile that a finger hits.
 const FINGER: f64 = 44.;
-/// Points across the phone for which `docs/play.md` counts the tiles.
-const PHONE: f64 = 390.;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(crate) enum Tap {
@@ -73,9 +71,9 @@ pub(crate) struct Stage {
     places: Vec<usize>,
     ids: Vec<TileId>,
     n: usize,
-    /// What lies in the middle at first, and the bases around it.
+    /// What lies in the middle of the whole planet, and where a match opens.
     middle: Vec3,
-    bases: Vec<Vec3>,
+    home: Vec3,
     /// From the planet back to where the rules have its tiles.
     back: Turn,
     control: Control,
@@ -91,8 +89,9 @@ pub(crate) struct Stage {
     aside: (f64, f64),
     /// The unit that was chosen in the last state.
     chosen: Option<TileId>,
-    /// Tiles of the planet that have to come into sight.
+    /// Tiles of the planet that have to come into sight, and how many of them do where not all fit in.
     wanted: Vec<usize>,
+    enough: usize,
     /// Drills of the player that lack energy. They stay dark in a rival's turn too.
     pub idle: Vec<TileId>,
     /// So many times as fast as usual the planet turns there.
@@ -112,16 +111,12 @@ pub(crate) struct Stage {
 impl Stage {
     pub fn new(state: &State) -> Self {
         let tiles = sphere(state.n);
-        let Opening { places, middle, back } = Opening::of(state, &tiles);
+        let Opening { places, middle, home, back } = Opening::of(state, &tiles);
         let mut ids = vec![0; places.len()];
         places.iter().enumerate().for_each(|(id, place)| ids[*place] = id);
         let stands = ids.iter().map(|id| stand(state, *id)).collect();
-        let base = |(_, tile): &(usize, &rules::Tile)| tile.cover == Cover::Base;
-        let bases: Vec<usize> =
-            state.tiles.iter().enumerate().filter(base).map(|(id, _)| places[id]).collect();
-        let mut new = Self::with(Globe::new(state.n, stands), state.n, places, ids, middle, back);
-        new.bases = bases.into_iter().map(|place| new.globe.up(place)).collect();
-        new
+        let new = Self::with(Globe::new(state.n, stands), state.n, places, ids, middle, back);
+        Self { home, ..new }
     }
 
     /// The look of a level that cannot be played yet.
@@ -141,7 +136,7 @@ impl Stage {
             ids,
             n,
             middle,
-            bases: Vec::new(),
+            home: middle,
             back,
             control: Control::new(View::default(), radius, frame, 1.),
             room: None,
@@ -152,6 +147,7 @@ impl Stage {
             aside: (0., 1.),
             chosen: None,
             wanted: Vec::new(),
+            enough: 0,
             idle: Vec::new(),
             hurry: 1,
             stale: true,
@@ -163,7 +159,7 @@ impl Stage {
         }
     }
 
-    /// What is there now. A unit that is chosen out of sight is brought into it with all its rings.
+    /// What is there now. A unit that is chosen out of sight is brought into it, with all its rings if they fit in.
     pub fn show(&mut self, state: &State, marks: &Marks) {
         let (stands, marks) = self.turned(state, marks);
         self.globe.show(stands, marks);
@@ -205,6 +201,7 @@ impl Stage {
             let theirs = marks.theirs.iter().filter(|id| !his(id));
             let takes = marks.rings.iter().chain(&marks.hits).chain(theirs).map(|id| self.places[*id]);
             self.wanted = if seen { Vec::new() } else { [unit].into_iter().chain(takes).collect() };
+            self.enough = 1;
         }
         self.chosen = chosen;
         self.stale = true;
@@ -257,9 +254,11 @@ impl Stage {
             return;
         }
         self.untouched = false;
-        match self.globe.clear_view(&self.control, frame, &tiles) {
+        let clear = |tiles: &[usize]| self.globe.clear_view(&self.control, frame, tiles);
+        let least = &tiles[..self.enough];
+        match clear(&tiles).or_else(|| if least.len() < tiles.len() { clear(least) } else { None }) {
             Some(view) => self.control.fly(view),
-            None => self.control.fly_to(&tiles.iter().map(|id| self.globe.up(*id)).collect::<Vec<_>>()),
+            None => self.control.fly_to(&least.iter().map(|id| self.globe.up(*id)).collect::<Vec<_>>()),
         }
     }
 
@@ -321,7 +320,7 @@ impl Stage {
             self.control.fit(room.frame, room.point);
             if self.untouched {
                 let (east, near) = self.aside;
-                let view = self.control.facing(self.middle, self.opens(room) * near);
+                let view = self.opens(near);
                 self.control.jump(View { lon: view.lon + east, ..view });
             }
         }
@@ -421,25 +420,21 @@ impl Stage {
     /// The same for some tiles, so many times as fast.
     pub fn follow(&mut self, ids: &[TileId], hurry: u32) {
         self.wanted = ids.iter().map(|id| self.places[*id]).collect();
+        self.enough = ids.len();
         self.hurry = hurry;
         self.stale = true;
     }
 
-    /// How near it opens: farther off where a base would lie outside.
-    fn opens(&self, room: Room) -> f64 {
-        let most = zoom(self.n, room);
-        let mut steps = (0..50).map(|step| most * (1. - f64::from(step) / 50.));
-        steps
-            .find(|zoom| self.control.sees(self.control.facing(self.middle, *zoom), &self.bases))
-            .unwrap_or(most)
+    /// The way from the whole planet, 0, to where a match opens, 1.
+    fn opens(&self, part: f64) -> View {
+        self.control.facing((self.middle + (self.home - self.middle) * part as f32).unit(), part)
     }
 
     /// Comes nearer to a tile that is too small for a finger, on a planet that was moved away. False if it is large enough, and with a mouse.
     pub fn nearer(&mut self, id: TileId) -> bool {
         let Some(room) = self.room.filter(|_| !self.mouse) else { return false };
         let view = self.control.view();
-        // As near as it opens is near enough, or the first tap of a match would choose nothing.
-        if view.zoom >= self.opens(room) - 1e-6 || self.across(id, view, room) >= FINGER {
+        if self.across(id, view, room) >= FINGER {
             return false;
         }
         let mut steps = (1..=20).map(|step| view.zoom + (1. - view.zoom) * f64::from(step) / 20.);
@@ -481,28 +476,11 @@ fn stand(state: &State, id: TileId) -> Stand {
     Stand { kind, side: tile.side.map_or(0, |side| side as u8 + 1), unit }
 }
 
-/// How near a planet of this size opens. Small tiles get 44 points on a phone; where the planet is
-/// larger than there, its tiles are too, and it opens whole.
-fn zoom(n: usize, room: Room) -> f64 {
-    let nearer: f64 = match n {
-        ..5 => return 0.,
-        5 => 1.15,
-        _ => 1.4,
-    };
-    let radius = radius(n) as f32;
-    let scale = |zoom| {
-        let view = View { zoom, ..View::default() };
-        f64::from(Camera::new(view, radius, room.frame, None).scale)
-    };
-    let wide = room.frame.width.min(room.frame.height) as f64 * room.point;
-    let nearer = (nearer * PHONE / wide).clamp(1., nearer);
-    (nearer.ln() / (scale(1.) / scale(0.)).ln()).min(1.)
-}
-
 /// How a level lies when it opens.
 struct Opening {
     places: Vec<usize>,
     middle: Vec3,
+    home: Vec3,
     back: Turn,
 }
 
@@ -536,8 +514,10 @@ impl Opening {
         let fits = turns.iter().filter(|turn| turn.of(middle)[1].abs() < HIGHEST);
         let best = fits.max_by(|a, b| gap(a).total_cmp(&gap(b))).unwrap_or(&turns[0]);
         let places = (0..tiles.len()).map(|id| tile_at(tiles, best.of(up(id)), None).id).collect();
+        // Sizes 2 and 3 are seen whole.
+        let home = if state.n < 4 || own.is_empty() { middle } else { around(&own) };
         let back = Turn { from: best.to, to: best.from };
-        Self { places, middle: small(best.of(middle)), back }
+        Self { places, middle: small(best.of(middle)), home: small(best.of(home)), back }
     }
 }
 
@@ -572,39 +552,28 @@ fn small([x, y, z]: Point3) -> Vec3 {
     Vec3::new(x as f32, y as f32, z as f32)
 }
 
-/// How a level opens on a screen, for the check of the levels.
+/// How a level is seen on a screen, for the check of the levels.
 pub struct FirstView {
-    /// Degrees from the middle to the farthest base.
+    /// Degrees from the middle of the whole planet to the farthest base.
     pub farthest: f64,
-    /// Points across the smallest tile that has a base, from middle to middle as in `docs/play.md`.
+    /// Points across the smallest tile when it is near, from middle to middle.
     pub tile: f64,
-    /// Whether all bases lie in what the interface leaves free.
+    /// Whether all bases lie in what the interface leaves free of the whole planet.
     pub seen: bool,
 }
 
 pub fn first_view(state: &State, screen: &Screen) -> FirstView {
-    let tiles = sphere(state.n);
     let mut stage = Stage::new(state);
     let room = Room::of(&Zones::new(screen));
     stage.step(0., room, true);
-    let radius = tiles[0].ground.radius;
-    let camera = Camera::new(stage.control.view(), radius as f32, room.frame, None);
-    let bases: Vec<usize> = (0..tiles.len())
-        .filter(|id| state.tiles[*id].cover == Cover::Base)
-        .map(|id| stage.places[id])
-        .collect();
-    let ups: Vec<Vec3> = bases.iter().map(|id| stage.globe.up(*id)).collect();
+    let tiles = 0..state.tiles.len();
+    let bases = tiles.clone().filter(|id| state.tiles[*id].cover == Cover::Base);
+    let ups: Vec<Vec3> = bases.map(|id| stage.globe.up(stage.places[id])).collect();
     let apart = |up: &Vec3| acos(up.dot(stage.middle).into()).to_degrees();
-    let across = |id: &usize| {
-        let (up, beside) = (stage.globe.up(*id), &tiles[*id].beside);
-        let apart: f32 = beside.iter().map(|other| (stage.globe.up(*other) - up).length()).sum();
-        let away = (camera.eye - up * radius as f32).dot(camera.toward);
-        f64::from(apart / beside.len() as f32 * camera.focal / away) * radius * room.point
-    };
     FirstView {
         farthest: ups.iter().map(apart).fold(0., f64::max),
-        tile: bases.iter().map(across).fold(f64::INFINITY, f64::min),
-        seen: stage.control.sees(stage.control.view(), &ups),
+        tile: tiles.map(|id| stage.across(id, stage.opens(1.), room)).fold(f64::INFINITY, f64::min),
+        seen: stage.control.sees(stage.opens(0.), &ups),
     }
 }
 
