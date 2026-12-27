@@ -31,6 +31,8 @@ const SECONDS: [u64; 2] = [50, 20];
 const FREE: u32 = 100;
 /// A rival that weighs its own gain and the loss of others alike.
 const GOOD: Rival = Rival { side: Side::Red, hostility: 50, logic: Logic::Greedy };
+/// How much better a tower makes the position before the good bot builds it: 2 ore. With less it won less often.
+const CLEAR: i64 = 1000;
 /// Units it keeps where it saves for ore or energy.
 const UNITS: usize = 3;
 /// What the planets of Tuff give.
@@ -42,7 +44,7 @@ enum Bot {
     Nobody,
     /// Does what is ready, in random order, until nothing is.
     Lights,
-    /// The greedy rival, but it knows a goal of ore or energy.
+    /// The greedy rival, but it knows a goal of ore or energy, and builds towers last.
     Good,
 }
 
@@ -162,6 +164,8 @@ struct Played {
     empty: u32,
     /// The skill red learnt first, of each match where it learnt.
     first: Vec<Skill>,
+    /// Towers red built, of each match where it learnt to.
+    towers: Vec<u32>,
 }
 
 impl Played {
@@ -173,6 +177,7 @@ impl Played {
             all.turns += one.turns;
             all.empty += one.empty;
             all.first.extend(one.first);
+            all.towers.extend(one.towers);
         }
         all.won.sort_unstable();
         all.lost.sort_unstable();
@@ -203,7 +208,7 @@ fn middle(turns: &[u32]) -> Option<u32> {
 }
 
 /// A system, a planet by name or number, or nothing: all systems that are finished. `free` in place of it:
-/// planets of free play. `skills`: all nine, on a planet of its own for each match.
+/// planets of free play. `skills`: all nine, on a planet of its own for each match. `towers`: what they bring red.
 pub fn run(words: &[&str]) -> Outcome {
     let number = |word: Option<&&str>| {
         word.map(|word| word.parse::<u32>().ok().filter(|&n| n > 0).ok_or(format!("`{word}` is no number")))
@@ -222,6 +227,10 @@ pub fn run(words: &[&str]) -> Outcome {
             Ok(())
         }
         "free" => play_free(games.unwrap_or(2 * FREE)),
+        "towers" => {
+            play_towers(games.unwrap_or(FREE));
+            Ok(())
+        }
         _ => {
             let system = systems().iter().find(|system| system.id == word.to_lowercase());
             let ids = match system {
@@ -526,6 +535,41 @@ fn in_reach(state: &State) -> (usize, usize) {
     (met.len(), state.tiles.iter().filter(|tile| tile.land).count())
 }
 
+/// The good bot on so many free planets of each kind, with the skills of towers and without. Where it does not
+/// learn to build them both are one match, so the last three columns are what the towers change.
+fn play_towers(planets: u32) {
+    println!("size sides  won with, without  learnt  towers  there only with, only without");
+    for (size, rivals) in [(4, 1), (4, 2), (5, 1), (5, 2)] {
+        let pairs = shared(planets, None, |planet| {
+            let mut level = Free { size, rivals, sharp: 3, planet }.level();
+            let with = one_game(&level, Bot::Good, planet, MOST);
+            if with.towers.is_empty() {
+                return (with, None);
+            }
+            level.first.own_skills[Side::Red as usize] = Some(no_towers(&level.first));
+            (with, Some(one_game(&level, Bot::Good, planet, MOST)))
+        });
+        let count = |fits: &dyn Fn(bool, bool) -> bool| {
+            let won = |played: &Played| !played.won.is_empty();
+            let fitting =
+                pairs.iter().filter(|(with, other)| fits(won(with), won(other.as_ref().unwrap_or(with))));
+            fitting.count()
+        };
+        let mut towers: Vec<u32> = pairs.iter().flat_map(|(with, _)| with.towers.clone()).collect();
+        towers.sort_unstable();
+        println!(
+            "{size:>4} {:>5}  {:>6} %, {:>5} %  {:>4} %  {:>6}  {:>15}, {:>12}",
+            rivals + 1,
+            count(&|with, _| with) * 100 / pairs.len(),
+            count(&|_, without| without) * 100 / pairs.len(),
+            towers.len() * 100 / pairs.len(),
+            middle(&towers).unwrap_or(0),
+            count(&|with, without| with && !without),
+            count(&|with, without| without && !with),
+        );
+    }
+}
+
 /// The matches are shared among a few threads. Each has a seed of its own, so the split changes nothing. After
 /// `until` none is begun.
 fn shared<T: Send>(games: u32, until: Option<Instant>, play: impl Fn(u32) -> T + Sync) -> Vec<T> {
@@ -578,13 +622,23 @@ fn one_game(level: &Level, bot: Bot, seed: u32, most: u32) -> Played {
             let command = match &mut mind {
                 Some(mind) => {
                     let planned = rival.is_none().then(|| for_goal(&state)).flatten();
-                    planned.unwrap_or_else(|| mind.choose(&state))
+                    planned.unwrap_or_else(|| match rival {
+                        Some(_) => mind.choose(&state),
+                        None => good(&state, mind),
+                    })
                 }
                 None if bot == Bot::Nobody => Command::End,
                 None => follow(&state, &mut random),
             };
             if let (None, Command::Learn(_, skill), true) = (rival, command, played.first.is_empty()) {
                 played.first.push(skill);
+            }
+            match command {
+                Command::Learn(_, Skill::Tower) if rival.is_none() => played.towers.push(0),
+                Command::Tower(_) if rival.is_none() => {
+                    played.towers.iter_mut().for_each(|built| *built += 1)
+                }
+                _ => {}
             }
             state = apply(&state, command).expect("the command is legal").0;
             if command == Command::End {
@@ -599,6 +653,38 @@ fn one_game(level: &Level, bot: Bot, seed: u32, most: u32) -> Played {
         played.lost.push(turns);
     }
     played
+}
+
+/// What this side can learn, but for towers.
+fn no_towers(state: &State) -> Vec<Skill> {
+    learnable(state, state.side).iter().copied().filter(|&skill| skill < Skill::Tower).collect()
+}
+
+/// The greedy rival without a thought of towers. What it leaves goes into a tower that is clearly worth it, or into
+/// the skill for one that can be built at once.
+fn good(state: &State, mind: &mut Mind) -> Command {
+    let mut plain = state.clone();
+    plain.own_skills[state.side as usize] = Some(no_towers(state));
+    let command = mind.choose(&plain);
+    if command != Command::End {
+        return command;
+    }
+    let tower = |state: &State| {
+        let scores = rivals::scores(state, GOOD).into_iter().filter(|&(_, score)| score > CLEAR);
+        scores
+            .filter(|(c, _)| matches!(c, Command::Tower(_) | Command::High(_)))
+            .max_by_key(|&(_, score)| score)
+    };
+    let learnt = || {
+        let learn =
+            legal(state).into_iter().filter(|c| matches!(c, Command::Learn(_, Skill::Tower | Skill::High)));
+        let towers = learn.filter_map(|command| {
+            let (next, _) = apply(state, command).expect("the command is legal");
+            Some((command, tower(&next)?.1))
+        });
+        towers.max_by_key(|&(_, score)| score)
+    };
+    tower(state).or_else(learnt).map_or(Command::End, |(command, _)| command)
 }
 
 /// The good bot where ore or energy a turn wins: takes land, keeps few units, saves, and builds all that is missing

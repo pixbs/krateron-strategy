@@ -145,7 +145,11 @@ fn price_in(state: &State, realm: &Realm, what: Purchase) -> i32 {
         Purchase::Rank3 => 2 + 2 * units(Rank::Three),
         Purchase::Panels => 1 + covers(Cover::Panels),
         Purchase::Drill => 2 + covers(Cover::Drill),
-        Purchase::Tower => 2 + covers(Cover::Tower) + covers(Cover::High),
+        // The first is free: the way to towers is dear enough.
+        Purchase::Tower => match covers(Cover::Tower) + covers(Cover::High) {
+            0 => 0,
+            towers => 2 + towers,
+        },
         Purchase::High => 3 + covers(Cover::High),
     }
 }

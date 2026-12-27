@@ -250,7 +250,7 @@ Opens for a planet when it is won. The same map, every rival one step sharper (r
 | Studlagil | Spires spread twice as fast |
 | Takachiho | 15 ore a turn. Blue has Rank 2, Red starts with 5 ore |
 | Detunata | Three towers |
-| Tojinbo | The base has a high tower too |
+| Tojinbo | The base has a high tower too. Blue starts with 16 ore |
 | Svartifoss | Both start with Rank 2 |
 | Postpile | Red starts with 1 ore |
 | Aldeyjar | Blue has Crossing: water closes nothing |
