@@ -5,16 +5,17 @@
 use std::collections::BTreeMap;
 use std::fmt;
 
-use rules::{Command, Level, State};
+use rules::{Command, Free, Level, State};
 
 use crate::match_::Match;
 
-#[derive(Default)]
 pub struct Save {
     pub settings: Settings,
     /// By `Level::id`: the state it was won with.
     pub won: BTreeMap<u32, State>,
     pub playing: Option<Match>,
+    /// The planet that comes next in free play.
+    pub free: Free,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -29,6 +30,13 @@ pub struct Settings {
 impl Default for Settings {
     fn default() -> Self {
         Self { sound: true, motion: None, rival: 1 }
+    }
+}
+
+impl Default for Save {
+    fn default() -> Self {
+        let free = Free { size: 4, rivals: 1, sharp: 1, planet: 1 };
+        Self { settings: Settings::default(), won: BTreeMap::new(), playing: None, free }
     }
 }
 
@@ -53,6 +61,10 @@ impl Save {
                     let speed = value.parse().ok().filter(|speed| (1..=3).contains(speed));
                     save.settings.rival = speed.unwrap_or(Settings::default().rival);
                 }
+                ("free", _) => {
+                    let known = value.parse().ok().and_then(Free::of);
+                    save.free = known.unwrap_or(save.free);
+                }
                 _ => {}
             }
         }
@@ -61,12 +73,11 @@ impl Save {
 
     fn close(&mut self, key: &str, id: &str, lines: &[&str], levels: &[Level]) {
         let (id, easier) = id.strip_suffix(" easier").map_or((id, false), |id| (id, true));
-        let Some(level) = id.parse().ok().and_then(|id: u32| levels.iter().find(|level| level.id == id))
-        else {
-            return;
-        };
+        let Ok(id) = id.parse() else { return };
+        let level = levels.iter().find(|level| level.id == id).cloned();
+        let Some(level) = level.or_else(|| Free::of(id).map(Free::level)) else { return };
         if key == "match" {
-            let game = if easier { Match::easier(level) } else { Match::start(level) };
+            let game = if easier { Match::easier(&level) } else { Match::start(&level) };
             self.playing = replay(game, lines);
         } else if let Ok(state) = lines.join("\n").parse() {
             self.won.insert(level.id, state);
@@ -111,6 +122,7 @@ impl fmt::Display for Save {
         writeln!(f, "sound {}", word(self.settings.sound))?;
         writeln!(f, "motion {}", self.settings.motion.map_or("system", word))?;
         writeln!(f, "rival {}", self.settings.rival)?;
+        writeln!(f, "free {}", self.free.number())?;
         for (level, state) in &self.won {
             writeln!(f, "won {level}\n{state}.")?;
         }

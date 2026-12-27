@@ -3,6 +3,7 @@
 //! such shells, so what works in one works in all.
 
 mod controls;
+mod free;
 mod levels;
 pub mod match_;
 mod place;
