@@ -4,7 +4,7 @@ checked
 level 42 Svartifoss
 gives free
 coins 2
-par 16
+par 13
 was 12
 card Yellow and Green.|They fight each other too.
 say start Two rivals. Let them meet, and take what stays open.
@@ -40,11 +40,12 @@ hard skills yellow rank2 drill
 hard learnt yellow rank2 drill
 hard skills green rank2 drill
 hard learnt green rank2 drill
+hard par 29
 
 level 43 Postpile
 gives size6
 coins 2
-par 23
+par 20
 was 13
 card A mountain in the middle,|two large rivals.
 say start They start larger than you. The mountain is your wall.
@@ -82,3 +83,4 @@ hard green rank2 27
 hard green rank1 22
 hard red rank1 97
 hard stock red 1 8
+hard par 33

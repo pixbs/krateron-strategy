@@ -5,7 +5,7 @@ use std::sync::atomic::{AtomicU32, Ordering};
 use std::thread;
 use std::time::{Duration, Instant};
 
-use game::first_view;
+use game::{Score, first_view};
 use rivals::Mind;
 use rules::{
     Command, Cover, Event, Free, Goal, Level, Logic, Purchase, Random, Rival, Side, Skill, State, TileId,
@@ -162,6 +162,8 @@ struct Played {
     turns: u32,
     /// Turns with nothing ready at their start.
     empty: u32,
+    /// What each win is worth, the least first.
+    points: Vec<u32>,
     /// The skill red learnt first, of each match where it learnt.
     first: Vec<Skill>,
     /// Towers red built, of each match where it learnt to.
@@ -176,11 +178,13 @@ impl Played {
             all.lost.extend(one.lost);
             all.turns += one.turns;
             all.empty += one.empty;
+            all.points.extend(one.points);
             all.first.extend(one.first);
             all.towers.extend(one.towers);
         }
         all.won.sort_unstable();
         all.lost.sort_unstable();
+        all.points.sort_unstable();
         all
     }
 
@@ -200,6 +204,11 @@ impl Played {
             Skill::ALL.into_iter().max_by_key(|&skill| count(skill)).filter(|&skill| count(skill) > 0);
         usual.map(|skill| (skill, count(skill) as u32 * 100 / self.games.max(1)))
     }
+}
+
+/// The last of the first quarter of a sorted list.
+fn quarter(turns: &[u32]) -> Option<u32> {
+    turns.get(turns.len() / 4).copied()
 }
 
 /// The one in the middle of a sorted list.
@@ -269,7 +278,9 @@ fn play_planets(levels: &[&Level], games: Option<u32>, seconds: u64) -> Outcome 
         "turns: until the win, for nobody until the loss. open: not over in {OPEN} turns, for nobody in {IDLE}"
     );
     println!("\u{b1}: how far the share may be off. ?: a limit lies within that, more matches would tell\n");
-    println!("planet       level  who plays        matches    won     lost open turns longest first skill");
+    println!(
+        "planet       level  who plays        matches    won     lost open turns longest points best first skill"
+    );
     let mut failed = Vec::new();
     for level in levels {
         let rows = rows(system_of(level), opens(level));
@@ -288,23 +299,26 @@ fn play_planets(levels: &[&Level], games: Option<u32>, seconds: u64) -> Outcome 
                 _ => format!("\u{b1}{}", played.chance(2.)),
             };
             let line = format!(
-                "{:<6} {:<16} {:>7} {won:>4} % {:<3} {lost:>3} % {open:>2} % {:>5} {:>7} {first}",
+                "{:<6} {:<16} {:>7} {won:>4} % {:<3} {lost:>3} % {open:>2} % {:>5} {:>7} {:>6} {:>4} {first}",
                 if row.hard { "hard" } else { "normal" },
                 row.who,
                 played.games,
                 sure,
                 turns(middle(ends)),
                 turns(ends.last().copied()),
+                turns(middle(&played.points)),
+                turns(played.points.last().copied()),
             );
             lines.push((line, row.faults(played, 0), row.is_close(played)));
         }
         let (line, faults) = first_picture(level);
         lines.push((line, faults, false));
-        let good = rows.iter().position(|row| row.bot == Bot::Good).expect("the good bot plays every planet");
-        // Shut in by a drill the good bot never learns rank 2. There the row before it counts: the lights.
-        let usual = middle(&all[good].won).or_else(|| middle(&all[good - 1].won));
-        let (line, faults) = par(level, usual);
-        lines.push((line, faults, false));
+        for (at, row) in rows.iter().enumerate().filter(|(_, row)| row.bot == Bot::Good) {
+            // Shut in by a drill the good bot never learns rank 2. There it is a turn less than the lights need.
+            let lights = || middle(&all[at - 1].won).map(|turns| turns - 1);
+            let (line, faults) = par(&row.level(level), quarter(&all[at].won).or_else(lights));
+            lines.push((format!("{} {line}", if row.hard { "hard" } else { "normal" }), faults, false));
+        }
         for (at, (line, faults, close)) in lines.iter().enumerate() {
             let name = if at == 0 { &level.title } else { "" };
             let sure = if *close { "?" } else { "" };
@@ -312,7 +326,7 @@ fn play_planets(levels: &[&Level], games: Option<u32>, seconds: u64) -> Outcome 
                 [] => format!("pass{sure}"),
                 faults => format!("FAIL{sure} {}", faults.join(", ")),
             };
-            println!("{name:<12} {line:<82} {verdict}");
+            println!("{name:<12} {line:<94} {verdict}");
         }
         println!();
         if lines.iter().any(|(_, faults, _)| !faults.is_empty()) {
@@ -335,15 +349,15 @@ fn first_picture(level: &Level) -> (String, Vec<String>) {
     (format!("first picture: tiles of {:.0} points", view.tile), faults)
 }
 
-/// `par` is the usual number of turns, or one near it: another seed gives another one.
-fn par(level: &Level, usual: Option<u32>) -> (String, Vec<String>) {
+/// `par` is the turn in which the fastest quarter of the wins ends, or one near it: another seed gives another one.
+fn par(level: &Level, fast: Option<u32>) -> (String, Vec<String>) {
     let says = level.par.unwrap_or(0);
-    let faults = match usual {
-        Some(usual) if says.abs_diff(usual) <= 1 + usual / 10 => Vec::new(),
-        Some(usual) => vec![format!("write `par {usual}`")],
+    let faults = match fast {
+        Some(fast) if says.abs_diff(fast) <= fast / 10 => Vec::new(),
+        Some(fast) => vec![format!("write `par {fast}`")],
         None => vec!["the good bot never won".into()],
     };
-    (format!("par {says}, usual turns {}", usual.map_or("-".into(), |usual| usual.to_string())), faults)
+    (format!("par {says}, fast turns {}", fast.map_or("-".into(), |fast| fast.to_string())), faults)
 }
 
 /// So many planets of each kind of free play, each played once by every pairing.
@@ -596,7 +610,7 @@ fn one_game(level: &Level, bot: Bot, seed: u32, most: u32) -> Played {
     let mut played = Played::default();
     let mut state = start(level, seed as i32);
     let mut random = Random(!seed as i32);
-    let mut turns = 0;
+    let (mut turns, mut fell) = (0, 0);
     let red_lives = |state: &State| {
         state.tiles.iter().any(|tile| tile.cover == Cover::Base && tile.side == Some(Side::Red))
     };
@@ -640,7 +654,10 @@ fn one_game(level: &Level, bot: Bot, seed: u32, most: u32) -> Played {
                 }
                 _ => {}
             }
-            state = apply(&state, command).expect("the command is legal").0;
+            let (next, events) = apply(&state, command).expect("the command is legal");
+            let mine = |event: &&Event| matches!(event, Event::BaseTaken { side: Side::Red, .. });
+            fell += events.iter().filter(mine).count() as u32;
+            state = next;
             if command == Command::End {
                 break;
             }
@@ -649,6 +666,8 @@ fn one_game(level: &Level, bot: Bot, seed: u32, most: u32) -> Played {
     played.turns += turns;
     if state.winner == Some(Side::Red) {
         played.won.push(turns);
+        let score = Score::new(level.par, turns, state.lost[Side::Red as usize], fell);
+        played.points.push(score.points());
     } else if state.winner.is_some() || !red_lives(&state) {
         played.lost.push(turns);
     }

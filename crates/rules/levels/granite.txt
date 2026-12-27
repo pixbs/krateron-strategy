@@ -34,11 +34,12 @@ hard stock red 7 5
 hard stock blue 7 8
 hard red rank1 10
 hard blue rank1 16 20 22
+hard par 10
 
 level 41 Tojinbo
 gives high
 coins 1
-par 12
+par 11
 was 19
 card High towers stop rank 2.|Go around them.
 say start A high tower stops all but rank 3. But a tower takes no land. You do.
@@ -64,3 +65,4 @@ red rank1 10
 blue rank1 16 20
 hard high 2 19 23
 hard stock blue 16 8
+hard par 12

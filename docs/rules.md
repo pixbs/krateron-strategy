@@ -140,7 +140,7 @@ Only in a level that lists them. Four chains: `rank2 guard rank3`, `panels cross
 | R-VIC-04 | A planet of the campaign can be lost: a rival wins, or the last own base falls and none can be founded (R-CAP-02). |
 | R-STAT-01 | Counted for the end: rounds, units taken and lost by side, all ore ever earned. |
 | R-STAT-02 | A match is its level and its list of commands. Replaying them gives the same end. |
-| R-STAT-03 | Score of a match that was won: 100, −4 for each turn over the level's `par`, −3 for each own unit lost, those gone dark too, −10 for each own base lost. 10 at least. |
+| R-STAT-03 | Score of a match that was won: 100, less a part of 50 for the turns over the level's `par`: as large a part as they are of `par`, cut toward zero. So twice as many turns take 50. −3 for each own unit lost, those gone dark too, −10 for each own base lost. 10 at least. |
 | R-STAT-04 | Coins: a planet gives its `coins` when it is won for the first time, and 1 more when it is won hard for the first time. They are counted from the wins, never stored. |
 
 ## What a level can set

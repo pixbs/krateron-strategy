@@ -4,7 +4,7 @@ checked
 level 38 Studlagil
 gives harvest
 coins 1
-par 10
+par 9
 was 20
 card Spires all over.|Blue lives on them.
 say start He earns 2 ore for each spire he clears. Leave him few.
@@ -30,6 +30,7 @@ hard spread 20
 hard stock red 9 8
 hard stock blue 2 8
 hard rival blue greedy hostility 50
+hard par 11
 
 level 39 Takachiho
 gives deep
@@ -64,3 +65,4 @@ blue rank1 8
 hard goal ore 15
 hard stock red 5 0
 hard learnt blue rank2 drill harvest deep
+hard par 8

@@ -4,7 +4,7 @@ checked
 level 31 Stolpen
 gives rank2
 coins 1
-par 5
+par 4
 was 1
 card One base, one rival.|Learn to walk here.
 say start I am Whin. I stood here when all planets shared one light.
@@ -32,11 +32,12 @@ hard blue 2 4 19
 hard blue rank1 2 4 19
 hard stock red 8 5
 hard stock blue 0 5
+hard par 2
 
 level 32 Garni
 gives panels
 coins 1
-par 7
+par 6
 was 2
 card One gate, little energy.|Somebody will go dark.
 say start His drill shuts your only way out. Rank 1 cannot take it. Rank 2 can.
@@ -103,3 +104,4 @@ hard goal land 60 turns 3
 hard blue 0 4 10 16
 hard blue rank1 16
 hard blue rank2 4
+hard par 7

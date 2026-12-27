@@ -22,6 +22,7 @@ pub use controls::Control;
 pub use kit::{Picture, Tone};
 pub use play::stage::{FirstView, first_view};
 pub use scenes::scenes;
+pub use score::Score;
 pub use screen::Screen;
 pub use sound::Sound;
 

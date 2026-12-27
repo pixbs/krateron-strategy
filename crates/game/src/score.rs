@@ -26,13 +26,17 @@ pub struct Score {
 }
 
 impl Score {
-    /// `par`: the good number of turns. None: turns take nothing.
     pub(crate) fn of(game: &Match, par: Option<u32>) -> Score {
-        let row = |count: u32, good: u32, each: u32| Row { count, less: count.saturating_sub(good) * each };
+        Score::new(par, game.tally().turns, game.state().lost[PLAYER as usize], game.tally().bases)
+    }
+
+    /// `par`: the good number of turns, twice as many take 50. None: turns take nothing.
+    pub fn new(par: Option<u32>, turns: u32, units: u32, bases: u32) -> Score {
+        let late = par.map_or(0, |par| turns.saturating_sub(par) * 50 / par);
         Score {
-            turns: row(game.tally().turns, par.unwrap_or(u32::MAX), 4),
-            units: row(game.state().lost[PLAYER as usize], 0, 3),
-            bases: row(game.tally().bases, 0, 10),
+            turns: Row { count: turns, less: late },
+            units: Row { count: units, less: units * 3 },
+            bases: Row { count: bases, less: bases * 10 },
         }
     }
 
@@ -86,10 +90,10 @@ mod tests {
         // One unit was taken with the base, one went dark.
         let tally = Tally { turns: 3, bases: 1, dark: 1, bought: [1, 0, 0, 0], ore: 0 };
         assert_eq!(game.tally(), &tally);
-        let score = Score::of(&game, Some(1));
+        let score = Score::of(&game, Some(2));
         let rows = [score.turns, score.units, score.bases].map(|row| (row.count, row.less));
-        assert_eq!(rows, [(3, 8), (2, 6), (1, 10)]);
-        assert_eq!((score.points(), Score::of(&game, None).points()), (76, 84));
+        assert_eq!(rows, [(3, 25), (2, 6), (1, 10)]);
+        assert_eq!((score.points(), Score::of(&game, None).points()), (59, 84));
         let long = Score { turns: Row { count: 60, less: 200 }, ..score };
         assert_eq!(long.points(), 10);
     }

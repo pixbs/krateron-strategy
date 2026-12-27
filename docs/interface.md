@@ -250,7 +250,7 @@ Everything the game writes. Short, small words, two short sentences at most. One
 | Columns outside a match | Play, Hard, Free, Map, Again, Easier, Learn |
 | End, the goal is met | Win |
 | Win, loss | {name} is yours, {name} is yellow, {name} is green, {name} is blue. Wider than w − 20: the name in a line of its own |
-| Score | Turns 11, good is 9. Units lost 2. Bases lost 0. Score. Coin. You get |
+| Score | Turns 11, good is 9. Units lost 2. Bases lost 0. Score. Coin. You get / In 9 turns it is worth more. / With no unit lost it is worth more. / With no base lost it is worth more. |
 | Loss | Blue held 49 of 81 tiles for 3 turns. / Turn 8: rank 2 took your last base. No free tile was left for a new one. |
 | Goal, tapped, and in the pause | Hold 49 of 81 tiles for 3 turns. You hold 27. / Make 12 ore a turn. You make 7. |
 | The turn begins, or a command brought it | Blue wins in 2 turns. Take more land than he can take back. / Enough land. Hold it for 2 more turns, then you win. / Blue lost his base. Good: some of his ore is yours. He founds a new one. / Blue is cut in two. 1 ore more for him. Good if his units starve there. / Your land is cut. Each part has its own base and store. Join them. |

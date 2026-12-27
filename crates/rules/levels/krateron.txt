@@ -4,7 +4,7 @@ checked
 level 46 Krateron
 gives end
 coins 2
-par 29
+par 28
 card The great organ.|All three wait there.
 say start Here the light broke. Each of them holds a part.
 say start Bring it together, red one, before Blue does.
@@ -46,3 +46,4 @@ hard goal land 60 turns 5
 hard stock yellow 1 8
 hard stock green 1 8
 hard stock blue 35 20
+hard par 31
