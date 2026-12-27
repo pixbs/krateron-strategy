@@ -344,7 +344,8 @@ impl Control {
         (0..50).map(|i| part(f64::from(i) / 50.)).find(|v| self.sees(*v, tiles)).unwrap_or(to)
     }
 
-    fn sees(&self, view: View, tiles: &[Vec3]) -> bool {
+    /// Whether all these places lie in what the interface leaves free, and not at the rim of the planet.
+    pub fn sees(&self, view: View, tiles: &[Vec3]) -> bool {
         let camera = Camera::new(view, self.radius, self.frame, None);
         let (w, h) = (self.frame.width as f64, self.frame.height as f64);
         tiles.iter().all(|up| {
@@ -541,7 +542,7 @@ fn direction(view: View) -> Vec3 {
 }
 
 /// The middle of the smallest circle around all these places, nearly.
-fn between(tiles: &[Vec3]) -> Option<Vec3> {
+pub fn between(tiles: &[Vec3]) -> Option<Vec3> {
     let mut middle = *tiles.first()?;
     for i in 1..200 {
         let farthest = tiles.iter().min_by(|a, b| middle.dot(**a).total_cmp(&middle.dot(**b)))?;
