@@ -73,8 +73,9 @@ pub(crate) struct Stage {
     places: Vec<usize>,
     ids: Vec<TileId>,
     n: usize,
-    /// What lies in the middle at first.
+    /// What lies in the middle at first, and the bases around it.
     middle: Vec3,
+    bases: Vec<Vec3>,
     control: Control,
     room: Option<Room>,
     picture: Picture,
@@ -109,7 +110,12 @@ impl Stage {
         let mut ids = vec![0; places.len()];
         places.iter().enumerate().for_each(|(id, place)| ids[*place] = id);
         let stands = ids.iter().map(|id| stand(state, *id)).collect();
-        Self::with(Globe::new(state.n, stands), state.n, places, ids, middle)
+        let base = |(_, tile): &(usize, &rules::Tile)| tile.cover == Cover::Base;
+        let bases: Vec<usize> =
+            state.tiles.iter().enumerate().filter(base).map(|(id, _)| places[id]).collect();
+        let mut new = Self::with(Globe::new(state.n, stands), state.n, places, ids, middle);
+        new.bases = bases.into_iter().map(|place| new.globe.up(place)).collect();
+        new
     }
 
     /// The look of a level that cannot be played yet.
@@ -127,6 +133,7 @@ impl Stage {
             ids,
             n,
             middle,
+            bases: Vec::new(),
             control: Control::new(View::default(), radius, frame, 1.),
             room: None,
             picture: Picture::new(0, 0, Tone::Glacier),
@@ -262,7 +269,7 @@ impl Stage {
             self.control.fit(room.frame, room.point);
             if self.untouched {
                 let (east, near) = self.aside;
-                let view = self.control.facing(self.middle, zoom(self.n, room) * near);
+                let view = self.control.facing(self.middle, self.opens(room) * near);
                 self.control.jump(View { lon: view.lon + east, ..view });
             }
         }
@@ -365,12 +372,21 @@ impl Stage {
         self.stale = true;
     }
 
+    /// How near it opens: farther off where a base would lie outside.
+    fn opens(&self, room: Room) -> f64 {
+        let most = zoom(self.n, room);
+        let mut steps = (0..50).map(|step| most * (1. - f64::from(step) / 50.));
+        steps
+            .find(|zoom| self.control.sees(self.control.facing(self.middle, *zoom), &self.bases))
+            .unwrap_or(most)
+    }
+
     /// Comes nearer to a tile that is too small for a finger, on a planet that was moved away. False if it is large enough, and with a mouse.
     pub fn nearer(&mut self, id: TileId) -> bool {
         let Some(room) = self.room.filter(|_| !self.mouse) else { return false };
         let view = self.control.view();
         // As near as it opens is near enough, or the first tap of a match would choose nothing.
-        if view.zoom >= zoom(self.n, room) - 1e-6 || self.across(id, view, room) >= FINGER {
+        if view.zoom >= self.opens(room) - 1e-6 || self.across(id, view, room) >= FINGER {
             return false;
         }
         let mut steps = (1..=20).map(|step| view.zoom + (1. - view.zoom) * f64::from(step) / 20.);
@@ -648,7 +664,7 @@ pub(crate) const SCENES: &[Scene] = &[
 
 #[cfg(test)]
 mod tests {
-    use rules::{Random, Side, Tile as Ground, start};
+    use rules::{Free, Random, Side, Tile as Ground, start};
 
     use super::*;
 
@@ -717,6 +733,21 @@ mod tests {
             };
             let low = high(true)[0];
             assert!(high(false).iter().all(|y| *y > low), "level {}: a rival lies lower", level.id);
+        }
+    }
+
+    #[test]
+    fn a_free_planet_opens_with_all_bases() {
+        let kinds =
+            Free::digits(&[]).flat_map(|size| Free::digits(&[size]).map(move |rivals| (size, rivals)));
+        for (size, rivals) in kinds {
+            let view = first_view(&Free { size, rivals, sharp: 1, planet: 1 }.level().first, &HAND);
+            let good = view.seen && view.farthest <= REACH && view.tile >= 44.;
+            assert!(
+                good,
+                "size {size}, {rivals} rivals: {:.1} degrees, {:.1} points",
+                view.farthest, view.tile
+            );
         }
     }
 

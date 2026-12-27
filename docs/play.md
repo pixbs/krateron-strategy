@@ -101,6 +101,31 @@ Then six short levels that teach the skills, `docs/more.md`. Each begins with a 
 - The store holds the price of the pipe, and 1 ore more in 20. 18 holds 16: all three pipes and one rank up, in any order.
 - 22 is the one level with land out of reach on foot.
 
+## Free play
+
+A planet from a number, `crates/rules/src/make.rs`. Size, rivals and how sharp they are are its first three digits. The same number is the same planet on every device.
+
+- **Fair.** The ball is turned or mirrored so that one side lies on the next: every side sees the same land, spires, base and unit. What is left is who begins.
+- Bases lie as far apart as all of them fit within 50° of the middle. On size 4 that is too near for four sides: whoever began won 58 %, the one beside it 2 %. So size 4 has two rivals at most.
+- 36 to 44 % of the ball is land. One continent, or in 4 of 10 a strait between the sides with one bridge over the middle. All land is in reach on foot. About one tile in nine is spires, in groups.
+- All nine skills, one unit of rank 1, 5 ore and 5 energy for each side.
+- Sharp 1: random, hostility 30. 2: short, 40. 3: greedy, 50, as good as the good bot, which then wins its share and not 60 %.
+
+200 planets of each kind (bot). Equals: all sides are the good bot, red begins. The rest up to 100 % had no winner after 100 turns.
+
+| Size, sides | Land | Equals win, in the order of their turns | Good bot wins against sharp 1, 2, 3 | Usual turns |
+|---|---|---|---|---|
+| 4, 2 | 59 to 71 | 58, 40 % | 100, 79, 53 % | 15, 23, 21 |
+| 4, 3 | 60 to 72 | 33, 34, 30 % | 100, 71, 30 % | 17, 34, 30 |
+| 5, 2 | 90 to 110 | 64, 27 % | 100, 99, 52 % | 19, 25, 26 |
+| 5, 3 | 90 to 111 | 36, 31, 27 % | 100, 91, 26 % | 22, 35, 35 |
+| 5, 4 | 90 to 112 | 24, 17, 13, 14 % | 99, 75, 19 % | 22, 38, 37 |
+| 6, 2 | 131 to 159 | 51, 27 % | 100, 100, 51 % | 23, 26, 28 |
+| 6, 3 | 130 to 160 | 34, 27, 17 % | 99, 94, 34 % | 24, 32, 38 |
+| 6, 4 | 131 to 161 | 18, 15, 16, 17 % | 99, 78, 19 % | 28, 39, 45 |
+
+- With two sides whoever begins wins more. 1 ore more for the other turns it around, 38 to 49 % on size 5: so all start the same.
+
 ## Three checks without a person
 
 They cost little and find what is confusing, dead, too long or unfair. No bot proves fun.
@@ -114,6 +139,7 @@ They cost little and find what is confusing, dead, too long or unfair. No bot pr
 | The new idea switched off, levels 2, 4, 5, 6 | never wins. Level 8: three times longer |
 | The new skill not listed and its price gone from the store, levels 18, 19, 21, 22 | never wins. Levels 20 and 23: three times longer |
 | Good bot, 12 to 17 | wins 60 to 100 %, 45 turns at most |
+| Good bot, free play: `cargo x play free`, 200 planets of each kind | wins 60 % or more against sharp 1 and 2, 45 turns at most. First picture as below |
 | Turns with nothing ready at the start, no pipe to pay for either | 1 in 10 at most |
 | First picture | every base within 50° of the middle, tiles of 44 px or more |
 

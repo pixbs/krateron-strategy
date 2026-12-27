@@ -7,7 +7,7 @@ use std::time::{Duration, Instant};
 use game::first_view;
 use rivals::Mind;
 use rules::{
-    Command, Cover, Event, Level, Logic, Purchase, Random, Rival, Side, Skill, State, TileId, apply,
+    Command, Cover, Event, Free, Level, Logic, Purchase, Random, Rival, Side, Skill, State, TileId, apply,
     campaign, forecast, legal, neighbours, read_levels, realm, realms, skill_price, start, useful,
 };
 
@@ -85,7 +85,7 @@ impl Played {
     }
 }
 
-/// `skills` in place of a level: all nine, on a planet of its own for each match.
+/// `free` in place of a level: planets of free play. `skills`: all nine, on a planet of its own for each match.
 pub fn run(words: &[&str]) -> Outcome {
     let number = |word: Option<&&str>| {
         word.map(|word| word.parse::<u32>().ok().filter(|&n| n > 0).ok_or(format!("`{word}` is no number")))
@@ -98,6 +98,9 @@ pub fn run(words: &[&str]) -> Outcome {
             print_skills(&Skill::ALL, &[Side::Red, Side::Blue], games, |game| arena(n, game));
         }
         return Ok(());
+    }
+    if let ["free", rest @ ..] = words {
+        return play_free(number(rest.first())?.unwrap_or(2 * GAMES[1]));
     }
     let (only, games) = (number(words.first())?, number(words.get(1))?);
     let levels: Vec<Level> =
@@ -131,6 +134,66 @@ pub fn run(words: &[&str]) -> Outcome {
         if usual(level.id).is_none() && !level.first.skills.is_empty() {
             print_skills(&level.first.skills, &level.first.sides, games, |_| level.clone());
         }
+    }
+    Ok(())
+}
+
+/// So many planets of each kind of free play, each played once by every pairing.
+fn play_free(planets: u32) -> Outcome {
+    let phone = screen("phone")?;
+    println!(
+        "size sides  land     view  | equals win, by seat     | good bot against random, short, greedy: won, usual turns, nothing ready"
+    );
+    let sizes = Free::digits(&[]);
+    for (size, rivals) in sizes.flat_map(|size| Free::digits(&[size]).map(move |rivals| (size, rivals))) {
+        let level = |sharp: u32, planet: u32| Free { size, rivals, sharp, planet }.level();
+        let mut lands = Vec::new();
+        let (mut farthest, mut tile) = (0f64, f64::MAX);
+        for planet in 0..planets {
+            let first = level(3, planet).first;
+            let (land, all) = in_reach(&first);
+            if land != all {
+                return Err(format!("{}: {land} of {all} tiles in reach", level(3, planet).title));
+            }
+            lands.push(all);
+            let view = first_view(&first, &phone);
+            farthest = if view.seen { farthest.max(view.farthest) } else { f64::MAX };
+            tile = tile.min(view.tile);
+        }
+        let ends = shared(planets, |planet| duel(&level(3, planet), planet, |_| true).winner);
+        let sides = level(3, 0).first.sides;
+        let seats: Vec<String> = sides
+            .iter()
+            .map(|side| {
+                let won = ends.iter().filter(|winner| **winner == Some(*side)).count();
+                format!("{} %", won * 100 / ends.len())
+            })
+            .collect();
+        let mut pass = farthest <= 50. && tile >= 44.;
+        let good: Vec<String> = Free::digits(&[size, rivals])
+            .map(|sharp| {
+                let mut all = Played { games: planets, ..Played::default() };
+                for one in shared(planets, |planet| one_game(&level(sharp, planet), Bot::Good, planet)) {
+                    all.won.extend(one.won);
+                    all.turns += one.turns;
+                    all.empty += one.empty;
+                }
+                all.won.sort_unstable();
+                let turns = all.won.get(all.won.len() / 2).copied().unwrap_or(0);
+                // The sharpest are its equals.
+                pass &= (sharp == 3 || all.percent() >= 60) && turns <= 45 && all.empty * 10 <= all.turns;
+                format!("{:>3} %, {turns} turns", all.percent())
+            })
+            .collect();
+        println!(
+            "{size:>4} {:>5}  {:>3}-{:<3} {farthest:>3.0}\u{b0} {tile:.0}  {:<20} {}  {}",
+            rivals + 1,
+            lands.iter().min().unwrap_or(&0),
+            lands.iter().max().unwrap_or(&0),
+            seats.join(" "),
+            good.join("  "),
+            if pass { "pass" } else { "fail" },
+        );
     }
     Ok(())
 }
