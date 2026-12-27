@@ -2,7 +2,7 @@
 
 use crate::act::{Command, Event, Refusal, apply};
 use crate::board::neighbours;
-use crate::skill::{exists, lessons};
+use crate::skill::{Skill, energy, exists, knows, lessons};
 use crate::state::{Cover, Purchase, Rank, Realm, STEPS, Side, State, TileId, Unit, realm, realms};
 
 /// Every command the side to move may give, in the order the golden logs use.
@@ -15,6 +15,7 @@ pub fn legal(state: &State) -> Vec<Command> {
     for at in 0..state.tiles.len() {
         if state.tiles[at].unit.is_some_and(|u| u.side == state.side) {
             list.extend(reach(state, at).into_iter().map(|to| Command::Move { from: at, to }));
+            list.extend(energy(state, at).is_ok().then_some(Command::Again(at)));
         }
         if let Some(realm) = own.iter().find(|r| r.tiles.binary_search(&at).is_ok()) {
             let wishes = [Command::Rank, Command::Unit, Command::Panels, Command::Drill];
@@ -39,7 +40,7 @@ pub fn reach(state: &State, from: TileId) -> Vec<TileId> {
     tiles
 }
 
-/// R-UNIT-04, whatever stands there. Water at the shore is in it.
+/// R-UNIT-04 and R-SKL-07, whatever stands there. Water at the shore is in it.
 pub(crate) fn range(state: &State, from: TileId, side: Side) -> Vec<TileId> {
     let mut seen = vec![false; state.tiles.len()];
     seen[from] = true;
@@ -58,6 +59,20 @@ pub(crate) fn range(state: &State, from: TileId, side: Side) -> Vec<TileId> {
             }
         }
     }
+    if knows(state, side, Skill::Crossing) {
+        for shore in 1..found.len() {
+            let water = found[shore].0;
+            if state.tiles[water].land {
+                continue;
+            }
+            for &far in neighbours(state.n, water) {
+                if !seen[far] && state.tiles[far].land {
+                    seen[far] = true;
+                    found.push((far, STEPS + 1));
+                }
+            }
+        }
+    }
     found.into_iter().skip(1).map(|(at, _)| at).collect()
 }
 
@@ -73,15 +88,21 @@ pub(crate) fn enter(state: &State, unit: Unit, to: TileId) -> Result<(), Refusal
 }
 
 /// The rank a unit of this side needs to enter this tile, None if it is open to all.
-/// R-UNIT-05 to R-UNIT-07.
+/// R-UNIT-05 to R-UNIT-07, R-SKL-06.
 pub fn needs(state: &State, at: TileId, side: Side) -> Option<Rank> {
     let tile = state.tiles[at];
-    let rival = tile.unit.filter(|u| u.side != side).map(|u| match u.rank {
+    let taker = |unit: Unit| match unit.rank {
         Rank::One => Rank::Two,
         Rank::Two | Rank::Three => Rank::Three,
+    };
+    let rival = tile.unit.filter(|u| u.side != side).map(taker);
+    let guarded = tile.side.filter(|&owner| owner != side && knows(state, owner, Skill::Guard));
+    let guard = guarded.and_then(|owner| {
+        let beside = neighbours(state.n, at).iter().filter_map(|&near| state.tiles[near].unit);
+        beside.filter(|u| u.side == owner).map(taker).max()
     });
     let built = matches!(tile.cover, Cover::Drill | Cover::Base) && tile.side != Some(side);
-    rival.max(built.then_some(Rank::Two))
+    rival.max(guard).max(built.then_some(Rank::Two))
 }
 
 /// Ore for a purchase in the realm of this tile, None where nobody owns it.
@@ -121,7 +142,7 @@ pub(crate) fn order(state: &State, realm: &Realm, command: Command, at: TileId) 
         Command::Drill(_) => Purchase::Drill,
         Command::Unit(_) if tile.unit.is_some() => return Err(Refusal::Occupied),
         Command::Unit(_) => Purchase::Unit,
-        Command::Rank(_) | Command::Move { .. } | Command::Learn(..) | Command::End => {
+        Command::Rank(_) | Command::Move { .. } | Command::Learn(..) | Command::Again(_) | Command::End => {
             let unit = tile.unit.filter(|u| u.side == state.side).ok_or(Refusal::NoUnit)?;
             match unit.rank {
                 _ if unit.acted => return Err(Refusal::AlreadyActed),

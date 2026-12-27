@@ -120,6 +120,7 @@ pub(crate) fn blank() -> State {
         allow: PURCHASES.map(|(_, purchase)| purchase).to_vec(),
         skills: Vec::new(),
         learnt: Default::default(),
+        again: Default::default(),
         spires: 10,
         goal: Goal::Land { percent: 60, turns: 3 },
         taken: [0; 4],
@@ -214,6 +215,10 @@ pub(crate) fn read_line(state: &mut State, words: &[&str]) -> Result<(), String>
         "lost" => state.lost = numbers(rest)?,
         "earned" => state.earned = numbers(rest)?,
         "streak" => state.streak = numbers(rest)?,
+        "again" => {
+            let [at, given] = numbers::<u32, 2>(rest)?;
+            state.again.insert(at as TileId, given);
+        }
         "store" => {
             let at = numbers::<TileId, 1>(&rest[..rest.len().min(1)])?[0];
             if state.tiles.get(at).is_none_or(|t| t.cover != Cover::Base) {
@@ -359,6 +364,9 @@ impl fmt::Display for State {
         }
         for (at, store) in &self.stores {
             writeln!(f, "store {at} {} {}", store.ore, store.energy)?;
+        }
+        for (at, given) in &self.again {
+            writeln!(f, "again {at} {given}")?;
         }
         Ok(())
     }
