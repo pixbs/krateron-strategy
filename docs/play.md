@@ -45,7 +45,7 @@ How they are drawn: `docs/interface.md`, "Parts".
 
 - A match opens with the player's base low and the rival's high, both within 50° of the middle.
 - Tiles on a phone 390 px wide, planet 350 px: n = 2 about 93 px, 3: 71, 4: 51, 5: 39, 6: 32. A tap needs 44. So n = 5 opens at zoom 1.15 and n = 6 at 1.4.
-- A tall base hides one or two tiles behind it. The planet turns by itself to what matters: the chosen unit with all its rings, the rival's move, the loss.
+- A tall base hides one or two tiles behind it. The planet turns by itself to what matters: a chosen unit that was out of sight with all its rings, the rival's move, the loss. A unit in sight is chosen without a turn.
 
 ## Campaign
 

@@ -152,7 +152,7 @@ impl Stage {
         }
     }
 
-    /// What is there now. A unit that is chosen anew is brought into sight with all its rings.
+    /// What is there now. A unit that is chosen out of sight is brought into it with all its rings.
     pub fn show(&mut self, state: &State, marks: &Marks) {
         let (stands, marks) = self.turned(state, marks);
         self.globe.show(stands, marks);
@@ -182,8 +182,12 @@ impl Stage {
             idle: self.idle.iter().filter(|id| runs(id)).map(|id| self.places[*id]).collect(),
         };
         let chosen = marks.chosen.filter(|id| state.tiles[*id].unit.is_some());
-        if chosen.is_some() && chosen != self.chosen {
-            self.wanted = turned.chosen.iter().chain(&turned.rings).copied().collect();
+        if let Some(unit) = turned.chosen.filter(|_| chosen.is_some() && chosen != self.chosen) {
+            // Under the finger nothing turns away.
+            let seen = self.room.is_some_and(|room| {
+                self.globe.clear_view(&self.control, room.frame, &[unit]) == Some(self.control.view())
+            });
+            self.wanted = if seen { Vec::new() } else { [&[unit], &turned.rings[..]].concat() };
         }
         self.chosen = chosen;
         self.stale = true;
@@ -798,6 +802,26 @@ mod tests {
         stage.show(&state, &Marks { chosen: Some(unit), rings, side: 1, ..Marks::default() });
         stage.step(0., room(), true);
         assert_eq!(stage.control.view(), before);
+    }
+
+    #[test]
+    fn a_unit_in_sight_is_chosen_without_a_turn() {
+        for (level, number) in campaign().iter().zip(1..) {
+            let state = &level.first;
+            let mut stage = Stage::new(state);
+            stage.step(0., room(), true);
+            let before = stage.control.view();
+            for unit in (0..state.tiles.len()).filter(|id| state.tiles[*id].unit.is_some()) {
+                let place = stage.places[unit];
+                if stage.globe.clear_view(&stage.control, room().frame, &[place]) != Some(before) {
+                    continue;
+                }
+                let rings = neighbours(state.n, unit).to_vec();
+                stage.show(state, &Marks { chosen: Some(unit), rings, side: 1, ..Marks::default() });
+                stage.step(0., room(), true);
+                assert_eq!(stage.control.view(), before, "level {number}");
+            }
+        }
     }
 
     #[test]
