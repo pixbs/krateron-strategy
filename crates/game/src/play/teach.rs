@@ -8,7 +8,7 @@ use super::hud::{Chosen, Zones};
 use super::pause::HOLD;
 use super::signs::Sign;
 use super::{Begin, Play};
-use crate::match_::{Match, PLAYER};
+use crate::match_::{Match, PLAYER, find};
 use crate::place::{Place, Shared};
 use crate::scenes::Scene;
 
@@ -52,7 +52,7 @@ impl Teach {
     /// For the match in `Shared::save`, which may have begun long ago.
     pub fn of(shared: &Shared) -> Self {
         let Some(game) = &shared.save.playing else { return Self::default() };
-        let Some(level) = shared.levels.iter().find(|level| level.id == game.level()) else {
+        let Some(level) = find(&shared.levels, game.level()) else {
             return Self::default();
         };
         let fresh = game.kept().is_empty();
@@ -212,7 +212,7 @@ fn own(level: usize) -> (TileId, Vec<TileId>) {
 }
 
 pub(crate) const SCENES: &[Scene] = &[
-    ("level-1", || Box::new(Play::start(0))),
+    ("level-1", || Box::new(Play::start(1, false))),
     ("level-2", || {
         let hand =
             Hand { chosen: Some(Chosen::Tile(own(2).0)), buying: Some(Purchase::Unit), ..Hand::default() };
@@ -232,7 +232,7 @@ pub(crate) const SCENES: &[Scene] = &[
         let hand = Hand { chosen: Some(Chosen::Tile(own(5).0)), ..Hand::default() };
         scene(5, |_| {}, Some(Command::End), hand)
     }),
-    ("level-18", || Box::new(Play::start(17))),
+    ("level-18", || Box::new(Play::start(18, false))),
     ("level-22", || {
         let unit = (0..92).find(|&at| campaign()[21].first.tiles[at].unit.is_some()).expect("a unit crosses");
         let hand = Hand { chosen: Some(Chosen::Unit(unit)), ..Hand::default() };
@@ -248,7 +248,7 @@ pub(crate) const SCENES: &[Scene] = &[
         scene(6, running, Some(Command::Panels(own(6).1[2])), Hand::default())
     }),
     // The turns to hold stand there from the first moment, as in the levels after it.
-    ("level-11", || Box::new(Play::start(10))),
+    ("level-11", || Box::new(Play::start(11, false))),
 ];
 
 #[cfg(test)]

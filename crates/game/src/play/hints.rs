@@ -154,7 +154,7 @@ mod tests {
     use crate::play::hud::{Press, Zones};
     use crate::play::motion::Motion;
     use crate::play::signs;
-    use crate::play::tests::Table;
+    use crate::play::table::Table;
 
     fn table(play: Play) -> Table {
         let mut table = Table::new(1);
@@ -188,7 +188,7 @@ mod tests {
         let red = "red 6 38-42\nred rank2 42\nblue 88\nblue rank1 88";
         for (learnt, open) in [("rank2", true), ("rank2 guard", false)] {
             let game = game(&format!("{red}\nlearnt red {learnt}\nstore 40 5 7"));
-            assert_eq!(unit(88).marks(&game).rings.contains(&41), open);
+            assert_eq!(unit(88).marks(&game).theirs.contains(&41), open);
         }
     }
 

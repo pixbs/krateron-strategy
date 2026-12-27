@@ -17,6 +17,9 @@ pub enum Command {
     Rank(TileId),
     Panels(TileId),
     Drill(TileId),
+    Tower(TileId),
+    /// The tower on this tile becomes a high one.
+    High(TileId),
     /// Paid by the base on this tile.
     Learn(TileId, Skill),
     /// The unit on this tile gets its move back.
@@ -156,9 +159,12 @@ pub fn apply(state: &State, command: Command) -> Result<(State, Vec<Event>), Ref
         Command::Learn(base, skill) => learn(state, base, skill),
         Command::Again(at) => again(state, at),
         Command::End => Ok(end(state)),
-        Command::Unit(at) | Command::Rank(at) | Command::Panels(at) | Command::Drill(at) => {
-            buy(state, command, at)
-        }
+        Command::Unit(at)
+        | Command::Rank(at)
+        | Command::Panels(at)
+        | Command::Drill(at)
+        | Command::Tower(at)
+        | Command::High(at) => buy(state, command, at),
     }
 }
 

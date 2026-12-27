@@ -56,6 +56,7 @@ pub(crate) fn drawing(skill: Skill) -> (&'static str, Option<&'static Sprite>) {
         Skill::Drill => ("ore", tile("drill")),
         Skill::Harvest => ("harvest", None),
         Skill::Deep => ("deep", None),
+        Skill::Tower | Skill::High => ("guard", None),
     }
 }
 
@@ -70,6 +71,8 @@ fn spoken(skill: Skill) -> &'static str {
         Skill::Drill => "Drill",
         Skill::Harvest => "Harvest",
         Skill::Deep => "Deep drill",
+        Skill::Tower => "Tower",
+        Skill::High => "High tower",
     }
 }
 
@@ -425,7 +428,7 @@ mod tests {
 
     use super::*;
     use crate::Key;
-    use crate::play::tests::Table;
+    use crate::play::table::Table;
 
     /// The scene on the screen of a phone.
     fn table(ore: i32, more: &str) -> Table {
@@ -519,8 +522,9 @@ mod tests {
                 seen.push(tree.hand.unwrap());
             }
         }
-        let back = Skill::ALL.into_iter().rev().skip(1);
-        assert_eq!(seen, Skill::ALL.into_iter().chain(back).collect::<Vec<_>>());
+        let all = &game.state().skills;
+        let back = all.iter().rev().skip(1);
+        assert_eq!(seen, all.iter().chain(back).copied().collect::<Vec<_>>());
         assert_eq!(tree.touch(&game, &zones, Input::Release { id: 1, x: 3.0, y: 1600.0 }), Touched::Held);
     }
 

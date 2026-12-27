@@ -2,15 +2,20 @@
 //! sounds and a text to keep. The web page, the phone apps, the tests and `cargo x look` are all
 //! such shells, so what works in one works in all.
 
+mod ball;
 mod controls;
 mod free;
+mod guide;
 mod levels;
+mod map;
 pub mod match_;
 mod place;
 mod play;
 pub mod save;
 mod scenes;
+mod score;
 mod screen;
+mod shown;
 pub mod sound;
 mod title;
 
@@ -82,6 +87,10 @@ pub enum Key {
     Next,
     /// Space: end the turn.
     End,
+    /// M: out to the whole planet, and back.
+    Whole,
+    /// H: a planet played hard.
+    Hard,
 }
 
 /// What a shell shows, plays and keeps after a [`Game::frame`].

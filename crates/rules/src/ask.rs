@@ -121,6 +121,8 @@ fn price_in(state: &State, realm: &Realm, what: Purchase) -> i32 {
         Purchase::Rank3 => 2 + 2 * units(Rank::Three),
         Purchase::Panels => 1 + covers(Cover::Panels),
         Purchase::Drill => 2 + covers(Cover::Drill),
+        Purchase::Tower => 2,
+        Purchase::High => 3,
     }
 }
 
@@ -140,6 +142,8 @@ pub(crate) fn order(state: &State, realm: &Realm, command: Command, at: TileId) 
         }
         Command::Panels(_) => Purchase::Panels,
         Command::Drill(_) => Purchase::Drill,
+        // The rules of towers are still to come.
+        Command::Tower(_) | Command::High(_) => return Err(Refusal::NotAllowed),
         Command::Unit(_) if tile.unit.is_some() => return Err(Refusal::Occupied),
         Command::Unit(_) => Purchase::Unit,
         Command::Rank(_) | Command::Move { .. } | Command::Learn(..) | Command::Again(_) | Command::End => {

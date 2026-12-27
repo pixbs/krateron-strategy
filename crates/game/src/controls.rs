@@ -95,6 +95,8 @@ fn tile(state: &State, at: TileId) -> String {
         Cover::Panels => "panels",
         Cover::Drill => "drill",
         Cover::Spires => "spires",
+        Cover::Tower => "tower",
+        Cover::High => "high tower",
     };
     let unit = tile.unit.map_or(String::new(), |unit| format!("unit, rank {}", unit.rank as u8));
     let land = if tile.cover == Cover::Empty && tile.unit.is_none() { "land" } else { "" };
@@ -163,6 +165,8 @@ fn thing(what: Purchase) -> &'static str {
         Purchase::Rank2 | Purchase::Rank3 => "Rank up",
         Purchase::Panels => "Panels",
         Purchase::Drill => "Drill",
+        Purchase::Tower => "Tower",
+        Purchase::High => "High tower",
     }
 }
 

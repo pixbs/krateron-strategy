@@ -1,8 +1,11 @@
 //! The places of the game, one at a time on the screen, and what they share.
 
 use kit::{Picture, Tone};
+use planet::Frame as Space;
 use rules::{FREE, Free, Level, campaign};
 
+use crate::play::hud::Zones;
+use crate::play::stage::Room;
 use crate::save::Save;
 use crate::{Control, Input, Output, Screen, levels, play, title};
 
@@ -112,9 +115,13 @@ pub(crate) struct Frame {
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(crate) enum Go {
     Title,
-    Levels,
-    /// A level from its start, 0 is the first.
-    Play(usize),
+    /// Where a level is chosen.
+    Map,
+    /// A level from its start, by its number.
+    Play {
+        level: u32,
+        hard: bool,
+    },
     /// The match that was left.
     Left,
 }
@@ -122,10 +129,35 @@ pub(crate) enum Go {
 pub(crate) fn open(go: Go, shared: &Shared) -> Box<dyn Place> {
     match go {
         Go::Title => Box::new(title::Title::new(shared)),
-        Go::Levels => Box::new(levels::Levels::new(&shared.levels, &shared.save)),
-        Go::Play(level) => Box::new(play::Play::start(level)),
+        Go::Map => Box::new(levels::Levels::new(&shared.levels, &shared.save)),
+        Go::Play { level, hard } => Box::new(play::Play::start(level, hard)),
         Go::Left => Box::new(play::Play::left()),
     }
+}
+
+/// Left, top and size of the square a planet lies in: right, left, in hand.
+pub(crate) fn square(zones: &Zones, slot: usize) -> [i32; 3] {
+    let Zones { width, height, top, bottom, upright, .. } = *zones;
+    let part = |size: i32, percent: i32| (size * percent + 50) / 100;
+    let size = if upright { (width - 60).min(height - top - bottom - 250) } else { height - 130 };
+    let first = if upright { top + 34 } else { 6 };
+    let small = part(size, if upright { 50 } else { 74 });
+    let y = first + size - part(small, if upright { 20 } else { 80 });
+    match (slot, upright) {
+        (0, true) => [width - part(small, 58), y, small],
+        (0, false) => [width / 2 + part(size, 62), y, small],
+        (1, true) => [-part(small, 42), y, small],
+        (1, false) => [width / 2 - part(size, 62) - small, y, small],
+        _ => [width / 2 - size / 2, first, size],
+    }
+}
+
+/// The picture of a planet that is seen whole, with a third more above it for what stands there.
+pub(crate) fn room(size: i32, zones: &Zones) -> Room {
+    let above = size / 3;
+    let frame =
+        Space { width: size as usize, height: (size + above) as usize, above: above.into(), below: 0. };
+    Room { x: 0, y: 0, frame, point: zones.points.into() }
 }
 
 /// A picture that stands still: for scenes of single parts.

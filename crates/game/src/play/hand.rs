@@ -26,6 +26,8 @@ fn command(what: Purchase, at: TileId) -> Command {
         Purchase::Rank2 | Purchase::Rank3 => Command::Rank(at),
         Purchase::Panels => Command::Panels(at),
         Purchase::Drill => Command::Drill(at),
+        Purchase::Tower => Command::Tower(at),
+        Purchase::High => Command::High(at),
     }
 }
 
@@ -88,8 +90,14 @@ impl Hand {
                 marks.chosen = Some(at);
                 if let Some((_, side, ways)) = self.unit(game) {
                     marks.side = side as u8 + 1;
-                    marks.rings = [&ways.claim[..], &ways.fight].concat();
-                    marks.stones = walk(game, ways);
+                    if side == PLAYER {
+                        marks.rings.clone_from(&ways.claim);
+                        marks.hits.clone_from(&ways.fight);
+                        marks.guarded = ways.closed.iter().map(|(at, _)| *at).collect();
+                        marks.stones = walk(game, ways);
+                    } else {
+                        marks.theirs = [&ways.claim[..], &ways.fight, &walk(game, ways)].concat();
+                    }
                 }
             }
             Some(Chosen::Tile(at)) => {
@@ -233,3 +241,29 @@ pub(crate) const SCENES: &[Scene] = &[
         scene(red, 5, true, Hand { buying: Some(Purchase::Panels), ..chosen(Chosen::Tile(73)) })
     }),
 ];
+
+#[cfg(test)]
+mod tests {
+    use rules::needs;
+
+    use super::*;
+
+    #[test]
+    fn a_unit_tells_claims_hits_and_what_is_closed_apart() {
+        let first = land(&format!("{RED}\nstore 40 5 7"));
+        let game = Match::start(&Level { first, ..campaign().swap_remove(10) });
+        let state = game.state();
+        let marks = |at| chosen(Chosen::Unit(at)).marks(&game);
+        let blue = |at: &TileId| state.tiles[*at].side == Some(Side::Blue);
+        let strong = marks(63);
+        assert!(!strong.hits.is_empty() && strong.hits.iter().all(blue));
+        assert!(!strong.rings.is_empty() && !strong.rings.iter().any(|at| strong.hits.contains(at)));
+        let weak = marks(38);
+        assert!(!weak.guarded.is_empty());
+        assert!(weak.guarded.iter().all(|at| needs(state, *at, PLAYER).is_some()));
+        assert!(weak.theirs.is_empty());
+        let his = marks(87);
+        assert!(!his.theirs.is_empty() && his.side == Side::Blue as u8 + 1);
+        assert!([his.rings, his.hits, his.guarded, his.stones].concat().is_empty());
+    }
+}

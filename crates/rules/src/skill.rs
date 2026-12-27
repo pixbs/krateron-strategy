@@ -8,7 +8,7 @@ pub const HARVEST: i32 = 2;
 /// Energy for the first move a realm gives back in a turn, and how much dearer each next one is: R-SKL-08.
 const AGAIN: i32 = 3;
 
-/// In the order of the tree: three chains of three.
+/// In the order of the tree: three chains of three, then one of two.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[repr(u8)]
 pub enum Skill {
@@ -21,10 +21,12 @@ pub enum Skill {
     Drill,
     Harvest,
     Deep,
+    Tower,
+    High,
 }
 
 impl Skill {
-    pub const ALL: [Skill; 9] = [
+    pub const ALL: [Skill; 11] = [
         Skill::Rank2,
         Skill::Guard,
         Skill::Rank3,
@@ -34,6 +36,8 @@ impl Skill {
         Skill::Drill,
         Skill::Harvest,
         Skill::Deep,
+        Skill::Tower,
+        Skill::High,
     ];
 
     /// Its place in its chain, 1 to 3.
@@ -73,6 +77,8 @@ pub(crate) fn exists(state: &State, what: Purchase) -> Result<(), Refusal> {
         Purchase::Rank3 => Some(Skill::Rank3),
         Purchase::Panels => Some(Skill::Panels),
         Purchase::Drill => Some(Skill::Drill),
+        Purchase::Tower => Some(Skill::Tower),
+        Purchase::High => Some(Skill::High),
     };
     match skill.filter(|skill| state.skills.contains(skill)) {
         Some(skill) => taught(state, skill),
@@ -214,6 +220,15 @@ mod tests {
     fn a_state_keeps_its_skills_as_text() {
         let state = first("learnt red drill rank2");
         assert_eq!(state.learnt[0], [Skill::Rank2, Skill::Drill]);
+        assert_eq!(state.to_string().parse(), Ok(state));
+    }
+
+    #[test]
+    fn a_state_keeps_its_towers_as_text() {
+        let state = first("allow unit tower high\nskills tower high\nlearnt red tower\ntower 1\nhigh 3");
+        assert_eq!((state.tiles[1].cover, state.tiles[3].cover), (Cover::Tower, Cover::High));
+        assert_eq!(state.allow, [Purchase::Unit, Purchase::Tower, Purchase::High]);
+        assert_eq!(Skill::High.before(), Some(Skill::Tower));
         assert_eq!(state.to_string().parse(), Ok(state));
     }
 

@@ -95,7 +95,7 @@ pub fn run(words: &[&str]) -> Outcome {
         for size in Free::digits(&[]) {
             println!("size {size}, free planets, three greedy sides");
             let level = |planet| Free { size, rivals: 2, sharp: 3, planet }.level();
-            print_skills(&Skill::ALL, &level(0).first.sides, games, level);
+            print_skills(&level(0).first.skills, &level(0).first.sides, games, level);
         }
         return Ok(());
     }

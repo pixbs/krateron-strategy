@@ -9,11 +9,14 @@ use rules::{
     TileId, Useful, apply, forecast, living, needs, neighbours, price, reach, realms, useful,
 };
 
+use crate::place::Shared;
+
 /// Who holds the device.
 pub const PLAYER: Side = Side::Red;
 
 pub struct Match {
     level: u32,
+    hard: bool,
     easier: bool,
     rivals: Vec<Rival>,
     state: State,
@@ -69,13 +72,30 @@ pub struct Holding {
     pub prices: Vec<(Purchase, i32)>,
 }
 
-/// What the skills of 1.0 open.
-const OPENS: [(Skill, Purchase); 4] = [
+/// What can be bought once a skill is learnt.
+const OPENS: [(Skill, Purchase); 6] = [
     (Skill::Rank2, Purchase::Rank2),
     (Skill::Rank3, Purchase::Rank3),
     (Skill::Panels, Purchase::Panels),
     (Skill::Drill, Purchase::Drill),
+    (Skill::Tower, Purchase::Tower),
+    (Skill::High, Purchase::High),
 ];
+
+/// The level with this number, `Level::id`.
+pub fn find(levels: &[Level], number: u32) -> Option<&Level> {
+    levels.iter().find(|level| level.id == number)
+}
+
+/// Begins a match: it stands in `Shared::save`, and its text is handed out. False if no level has this number.
+/// `easier`: with 5 more ore.
+pub(crate) fn begin(shared: &mut Shared, number: u32, hard: bool, easier: bool) -> bool {
+    let Some(level) = find(&shared.levels, number) else { return false };
+    let game = if easier { Match::easier(level) } else { Match::start(level) };
+    shared.save.playing = Some(Match { hard, ..game });
+    shared.output.save = Some(shared.save.to_string());
+    true
+}
 
 /// Whether this level has the thing, at once or once it is learnt.
 pub fn knows(state: &State, what: Purchase) -> bool {
@@ -97,7 +117,7 @@ pub struct Ways {
     /// Its own land.
     pub walk: Vec<TileId>,
     pub claim: Vec<TileId>,
-    /// A unit, a base, panels or a drill of another side is gone after that.
+    /// A unit or something built by another side is gone after that.
     pub fight: Vec<TileId>,
     /// Tiles beside it that stay closed, and the rank they ask for.
     pub closed: Vec<(TileId, Rank)>,
@@ -108,6 +128,7 @@ impl Match {
     pub fn start(level: &Level) -> Match {
         let mut new = Match {
             level: level.id,
+            hard: false,
             easier: false,
             rivals: level.rivals.clone(),
             state: level.first.clone(),
@@ -137,7 +158,8 @@ impl Match {
     pub fn again(&mut self, level: &Level) {
         if !self.commands.is_empty() {
             let start = if self.easier { Match::easier } else { Match::start };
-            let left = std::mem::replace(self, start(level));
+            let new = Match { hard: self.hard, ..start(level) };
+            let left = std::mem::replace(self, new);
             self.before = Some(Box::new(left));
         }
     }
@@ -145,6 +167,10 @@ impl Match {
     /// `Level::id`.
     pub fn level(&self) -> u32 {
         self.level
+    }
+
+    pub(crate) fn is_hard(&self) -> bool {
+        self.hard
     }
 
     pub(crate) fn is_easier(&self) -> bool {
@@ -315,7 +341,7 @@ fn ways(state: &State, from: TileId) -> Option<Ways> {
     for to in reach(state, from) {
         let tile = state.tiles[to];
         let foreign = tile.side.is_some_and(|side| side != unit.side);
-        let built = matches!(tile.cover, Cover::Base | Cover::Panels | Cover::Drill);
+        let built = !matches!(tile.cover, Cover::Empty | Cover::Spires);
         let list = match () {
             () if tile.unit.is_some() || (foreign && built) => &mut ways.fight,
             () if tile.side == Some(unit.side) => &mut ways.walk,

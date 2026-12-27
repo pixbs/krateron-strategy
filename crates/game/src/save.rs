@@ -7,7 +7,7 @@ use std::fmt;
 
 use rules::{Command, Free, Level, State};
 
-use crate::match_::Match;
+use crate::match_::{Match, find};
 
 pub struct Save {
     pub settings: Settings,
@@ -74,7 +74,7 @@ impl Save {
     fn close(&mut self, key: &str, id: &str, lines: &[&str], levels: &[Level]) {
         let (id, easier) = id.strip_suffix(" easier").map_or((id, false), |id| (id, true));
         let Ok(id) = id.parse() else { return };
-        let level = levels.iter().find(|level| level.id == id).cloned();
+        let level = find(levels, id).cloned();
         let Some(level) = level.or_else(|| Free::of(id).map(Free::level)) else { return };
         if key == "match" {
             let game = if easier { Match::easier(&level) } else { Match::start(&level) };
@@ -109,6 +109,8 @@ fn command(line: &str) -> Option<Command> {
         ["rank", _] => Command::Rank(at(1)?),
         ["panels", _] => Command::Panels(at(1)?),
         ["drill", _] => Command::Drill(at(1)?),
+        ["tower", _] => Command::Tower(at(1)?),
+        ["high", _] => Command::High(at(1)?),
         ["learn", _, skill] => Command::Learn(at(1)?, skill.parse().ok()?),
         ["again", _] => Command::Again(at(1)?),
         ["end"] => Command::End,
@@ -135,6 +137,8 @@ impl fmt::Display for Save {
                 Command::Rank(at) => writeln!(f, "rank {at}")?,
                 Command::Panels(at) => writeln!(f, "panels {at}")?,
                 Command::Drill(at) => writeln!(f, "drill {at}")?,
+                Command::Tower(at) => writeln!(f, "tower {at}")?,
+                Command::High(at) => writeln!(f, "high {at}")?,
                 Command::Learn(at, skill) => writeln!(f, "learn {at} {skill}")?,
                 Command::Again(at) => writeln!(f, "again {at}")?,
                 Command::End => writeln!(f, "end")?,

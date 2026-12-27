@@ -5,9 +5,8 @@ use kit::{Picture, Tone, motion};
 use planet::Frame as Free;
 use rules::campaign;
 
-use crate::levels;
 use crate::match_::PLAYER;
-use crate::place::{Frame, Go, Place, Shared};
+use crate::place::{Frame, Go, Place, Shared, room, square};
 use crate::play::hud::Zones;
 use crate::play::stage::{Room, Stage};
 use crate::scenes::Scene;
@@ -48,9 +47,10 @@ impl Title {
     /// Under the planet of the first level that is not won yet. Nothing is won: the first start.
     pub fn new(shared: &Shared) -> Self {
         let won = &shared.save.won;
-        let next = shared.levels.iter().position(|level| !won.contains_key(&level.id));
-        let to = if won.is_empty() { Go::Play(0) } else { Go::Levels };
-        Self::at(&shared.levels[next.unwrap_or(shared.levels.len() - 1)].first, to)
+        let next = shared.levels.iter().find(|level| !won.contains_key(&level.id));
+        let next = next.or(shared.levels.last()).expect("the campaign has levels");
+        let to = if won.is_empty() { Go::Play { level: next.id, hard: false } } else { Go::Map };
+        Self::at(&next.first, to)
     }
 
     fn at(state: &rules::State, to: Go) -> Self {
@@ -95,11 +95,11 @@ fn over(zones: &Zones) -> Room {
 
 /// Where the next place has the planet, and whether it is seen as near as a match has it.
 fn there(to: Go, zones: &Zones) -> (Room, f64) {
-    if to != Go::Levels {
+    if to != Go::Map {
         return (Room::of(zones), 1.);
     }
-    let [x, y, size] = levels::square(zones, 2);
-    let room = levels::room(size, zones);
+    let [x, y, size] = square(zones, 2);
+    let room = room(size, zones);
     (Room { x, y: y - room.frame.above as i32, ..room }, 0.)
 }
 
@@ -131,7 +131,7 @@ impl Place for Title {
         self.time += seconds * 1000.;
         match &mut self.leaves {
             Some(ms) => *ms += seconds * 1000.,
-            None if self.to != Go::Levels && self.time >= FIRST => self.leaves = Some(0.),
+            None if self.to != Go::Map && self.time >= FIRST => self.leaves = Some(0.),
             None => {}
         }
         if still && self.leaves.is_some() {
@@ -149,7 +149,7 @@ impl Place for Title {
             self.stage.draw(picture);
             self.letters(picture, &zones, still);
         }
-        let first = (self.to != Go::Levels).then_some((FIRST - self.time).max(0.) / 1000.);
+        let first = (self.to != Go::Map).then_some((FIRST - self.time).max(0.) / 1000.);
         let next =
             if moves { Some(0.) } else { [self.stage.next(), first].into_iter().flatten().reduce(f64::min) };
         Frame { fresh, next, go: (part >= 1.).then_some(self.to) }
@@ -157,14 +157,14 @@ impl Place for Title {
 
     fn controls(&self, shared: &Shared) -> Vec<Control> {
         let zones = Zones::new(&shared.screen);
-        let name = if self.to == Go::Levels { "Levels" } else { "Play" };
+        let name = if self.to == Go::Map { "Levels" } else { "Play" };
         vec![Control { name: name.into(), place: [0, 0, zones.width, zones.height], on: true }]
     }
 }
 
 /// Three levels are won, all letters stand.
 fn scene() -> Box<dyn Place> {
-    let title = Title::at(&campaign()[3].first, Go::Levels);
+    let title = Title::at(&campaign()[3].first, Go::Map);
     Box::new(Title { time: RISEN + 400., ..title })
 }
 
@@ -201,7 +201,7 @@ mod tests {
         let mut first = begin("");
         assert_eq!(start(&first.0), Go::Title);
         let (seconds, go) = wait(&mut first, 3.).unwrap();
-        assert_eq!(go, Go::Play(0));
+        assert_eq!(go, Go::Play { level: 1, hard: false });
         assert!((1.5..2.5).contains(&seconds), "{seconds}");
         // The match begins with a new stage: nothing may jump.
         let (shared, _, picture) = first;
@@ -218,7 +218,7 @@ mod tests {
         let mut later = begin(&won());
         assert_eq!(wait(&mut later, 5.), None);
         later.1.input(&mut later.0, Input::Press { id: 0, x: 9., y: 9. });
-        assert_eq!(wait(&mut later, 1.).unwrap().1, Go::Levels);
+        assert_eq!(wait(&mut later, 1.).unwrap().1, Go::Map);
     }
 
     #[test]

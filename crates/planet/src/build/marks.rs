@@ -4,7 +4,7 @@
 use super::materials::Stuff;
 use super::mesh::{Maker, Stroke, Top};
 use super::sphere::{Point2, inset, length, lerp, sub};
-use super::units::stone;
+use super::units::{pair, spot};
 use super::world::World;
 use crate::Colour;
 
@@ -16,6 +16,12 @@ pub struct Marks {
     /// A tap does something: a ring in the colour of `side`.
     pub rings: Vec<usize>,
     pub side: u8,
+    /// A tap takes something of a rival.
+    pub hits: Vec<usize>,
+    /// Beside the chosen unit and closed to it.
+    pub guarded: Vec<usize>,
+    /// Where a rival's chosen unit can go; `side` is his.
+    pub theirs: Vec<usize>,
     /// Own land to walk to: a stone of shade.
     pub stones: Vec<usize>,
     /// The chosen realm: its border is 3 pixels wide.
@@ -51,10 +57,14 @@ pub fn marks(world: &World, maker: &mut Maker, marks: &Marks, scale: f64, open: 
         }
     }
     let look = Stroke { side: marks.side, ..ground() };
-    for (&id, i) in marks.rings.iter().flat_map(|id| (0..WIDE).map(move |i| (id, i))) {
+    // On his own land he only walks.
+    let (walked, taken): (Vec<usize>, Vec<usize>) =
+        marks.theirs.iter().partition(|id| world.sites[**id].side == marks.side);
+    let rings = marks.rings.iter().chain(&marks.hits).chain(&taken);
+    for (&id, i) in rings.flat_map(|id| (0..WIDE).map(move |i| (id, i))) {
         ring(world, maker, id, RING + f64::from(i) / FINE / scale, look);
     }
-    for &id in &marks.stones {
+    for &id in marks.stones.iter().chain(&walked) {
         stone(world, maker, id);
     }
     for (id, pixels) in marks.chosen.iter().flat_map(|id| [(*id, 0.), (*id, 2.2)]) {
@@ -72,6 +82,12 @@ fn ring(world: &World, maker: &mut Maker, id: usize, inside: f64, look: Stroke) 
     let line = inset(&tile.outline, inside);
     let points: Vec<_> = line.iter().chain(&line[..1]).map(|[x, y]| [*x, *y, HIGH]).collect();
     maker.on(tile).line(&points, look);
+}
+
+/// A stone of shade where a unit would stand.
+fn stone(world: &World, maker: &mut Maker, id: usize) {
+    let [near, far] = pair("stone");
+    maker.on(&world.tiles[id]).stamp(spot(world, id), near, far);
 }
 
 /// The piece of a tile in the outline of its realm, each edge with as many cuts as the side has sides before it.

@@ -23,7 +23,7 @@ pub fn income(cover: Cover) -> Store {
         Cover::Empty => Store { ore: 0, energy: 1 },
         Cover::Base => Store { ore: 1, energy: 1 },
         Cover::Panels => Store { ore: 0, energy: 2 },
-        Cover::Drill | Cover::Spires => Store::default(),
+        Cover::Drill | Cover::Spires | Cover::Tower | Cover::High => Store::default(),
     }
 }
 

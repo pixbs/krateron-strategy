@@ -96,7 +96,7 @@ impl Net {
                 }
                 let [x, y] = view(middle(tile, k));
                 let cost = match world.sites[tile.id].kind {
-                    Kind::Empty => BARE * length([x, y]),
+                    Kind::Empty | Kind::Tower { .. } => BARE * length([x, y]),
                     Kind::Panels => FIELD,
                     Kind::Base if chart.built([x, y]) => COVERED,
                     _ => length([x, y + YARD]),
@@ -147,7 +147,7 @@ pub fn build(world: &World, maker: &mut Maker) {
         let site = &world.sites[tile.id];
         let lay: fn(&World, &Tile, &mut Maker) = match site.kind {
             _ if site.gates.is_empty() => continue,
-            Kind::Empty => cross,
+            Kind::Empty | Kind::Tower { .. } => cross,
             Kind::Base | Kind::Drill => around,
             _ => continue,
         };

@@ -237,6 +237,8 @@ impl View<'_> {
             Purchase::Rank3 => (Sheet::Units, "unit-3", "Rank up"),
             Purchase::Panels => (Sheet::Tiles, "panels", "Panels"),
             Purchase::Drill => (Sheet::Tiles, "drill", "Drill"),
+            Purchase::Tower => (Sheet::Tiles, "plain", "Tower"),
+            Purchase::High => (Sheet::Tiles, "plain", "High tower"),
         };
         let missing = now.ore < price && !later;
         let dear = missing || later;
@@ -540,6 +542,7 @@ fn change(state: &State, what: Purchase) -> Store {
             change = Store { ore: drill_gives(state, PLAYER), energy: -DRILL_EATS };
             change -= income(Cover::Empty);
         }
+        Purchase::Tower | Purchase::High => {}
     }
     change
 }
@@ -648,6 +651,7 @@ impl Hud {
         moves
     }
 
+    /// The goal, the store and the pause sign.
     pub fn draw(&self, picture: &mut Picture, view: &View, zones: &Zones) {
         view.draw_goal(picture, zones, self.calls);
         draw_store(picture, zones, &view.stocks(zones, self.comes));
@@ -656,6 +660,9 @@ impl Hud {
             let ink = Paint { ink: Some(Tone::Night), ..Paint::default() };
             zones.sign("pause").draw(picture, x, y, ink);
         }
+    }
+
+    pub fn draw_columns(&self, picture: &mut Picture, zones: &Zones) {
         for (place, slot) in self.slots.iter().enumerate() {
             let Some(stand) = &slot.stand else { continue };
             let at = |movement: Option<(usize, f64)>| {

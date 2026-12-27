@@ -11,7 +11,7 @@ use rules::{Cover, FREE, Free, Level, Side, State, campaign};
 
 use crate::free::{Did, Item, Setup};
 use crate::match_::PLAYER;
-use crate::place::{Frame, Go, Place, Shared};
+use crate::place::{Frame, Go, Place, Shared, room, square};
 use crate::play::hud::Zones;
 use crate::play::stage::{Room, Stage};
 use crate::save::Save;
@@ -519,31 +519,6 @@ fn sky(picture: &Picture) -> Vec<bool> {
     sky
 }
 
-/// Left, top and size of the square a planet lies in: right, left, in hand.
-pub(crate) fn square(zones: &Zones, slot: usize) -> [i32; 3] {
-    let Zones { width, height, top, bottom, upright, .. } = *zones;
-    let part = |size: i32, percent: i32| (size * percent + 50) / 100;
-    let size = if upright { (width - 60).min(height - top - bottom - 250) } else { height - 130 };
-    let first = if upright { top + 34 } else { 6 };
-    let small = part(size, if upright { 50 } else { 74 });
-    let y = first + size - part(small, if upright { 20 } else { 80 });
-    match (slot, upright) {
-        (0, true) => [width - part(small, 58), y, small],
-        (0, false) => [width / 2 + part(size, 62), y, small],
-        (1, true) => [-part(small, 42), y, small],
-        (1, false) => [width / 2 - part(size, 62) - small, y, small],
-        _ => [width / 2 - size / 2, first, size],
-    }
-}
-
-/// The picture of a planet that is seen whole, with a third more above it for what stands there.
-pub(crate) fn room(size: i32, zones: &Zones) -> Room {
-    let above = size / 3;
-    let frame =
-        Space { width: size as usize, height: (size + above) as usize, above: above.into(), below: 0. };
-    Room { x: 0, y: 0, frame, point: zones.points.into() }
-}
-
 /// Pixels a second that the middle of a planet of this size goes.
 fn speed(size: i32) -> f64 {
     TURN.to_radians() * RADIUS * f64::from(size)
@@ -621,7 +596,7 @@ impl Place for Levels {
             *ms = if still { NEARER } else { *ms + seconds * 1000. };
             let ms = *ms;
             self.leave(picture, &zones, ms);
-            let go = (ms >= NEARER).then_some(Go::Play(self.hand));
+            let go = (ms >= NEARER).then_some(Go::Play { level: self.row[self.hand].level.id, hard: false });
             return Frame { fresh: true, next: Some(0.), go };
         }
         let moved = match &mut self.setup {
@@ -773,7 +748,7 @@ mod tests {
         for _ in 0..40 {
             go = go.or(place.frame(&mut shared, 1. / QUICK, &mut picture).go);
         }
-        assert_eq!(go, Some(Go::Play(11)));
+        assert_eq!(go, Some(Go::Play { level: 12, hard: false }));
         let mut stage = Stage::new(&campaign()[11].first);
         stage.step(0., Room::of(&Zones::new(&PHONE)), true);
         let mut opens = PHONE.picture();
