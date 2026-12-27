@@ -7,7 +7,7 @@ use std::str::FromStr;
 
 use crate::board::SIZES;
 use crate::random::Random;
-use crate::skill::Skill;
+use crate::skill::{Skill, learnable};
 use crate::state::{Cover, Goal, Purchase, Rank, Side, State, Store, Tile, TileId, Unit};
 
 /// What is wrong in a text, and where.
@@ -130,6 +130,7 @@ pub(crate) fn blank() -> State {
         // Towers exist only where a level lists them.
         allow: PURCHASES[..5].iter().map(|(_, purchase)| *purchase).collect(),
         skills: Vec::new(),
+        own_skills: Default::default(),
         learnt: Default::default(),
         again: Default::default(),
         spires: 10,
@@ -196,14 +197,17 @@ pub(crate) fn read_line(state: &mut State, words: &[&str]) -> Result<(), String>
         "allow" => {
             state.allow = rest.iter().map(|word| named(&PURCHASES, word)).collect::<Result<_, _>>()?;
         }
-        "skills" => state.skills = skills(rest)?,
+        "skills" => match rest.split_first().and_then(|(word, rest)| Some((side(word).ok()?, rest))) {
+            Some((side, rest)) => state.own_skills[side as usize] = Some(skills(rest)?),
+            None => state.skills = skills(rest)?,
+        },
         "learnt" => {
             let [word, rest @ ..] = rest else { return Err("a side, then its skills".into()) };
-            let learnt = skills(rest)?;
-            if let Some(skill) = learnt.iter().find(|skill| !state.skills.contains(skill)) {
+            let (side, learnt) = (side(word)?, skills(rest)?);
+            if let Some(skill) = learnt.iter().find(|skill| !learnable(state, side).contains(skill)) {
                 return Err(format!("no line `skills` before this one lists `{skill}`"));
             }
-            state.learnt[side(word)? as usize] = learnt;
+            state.learnt[side as usize] = learnt;
         }
         "spread" => [state.spires] = numbers(rest)?,
         "goal" => {
@@ -336,6 +340,13 @@ impl fmt::Display for State {
             _ => write_list(f, "allow", self.allow.iter().map(|&p| name(&PURCHASES, p).into()))?,
         }
         write_list(f, "skills", self.skills.iter().map(Skill::to_string))?;
+        for (word, side) in SIDES {
+            if let Some(own) = &self.own_skills[side as usize] {
+                write!(f, "skills {word}")?;
+                own.iter().try_for_each(|skill| write!(f, " {skill}"))?;
+                writeln!(f)?;
+            }
+        }
         for (word, side) in SIDES {
             let learnt = &self.learnt[side as usize];
             write_list(f, &format!("learnt {word}"), learnt.iter().map(Skill::to_string))?;

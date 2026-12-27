@@ -134,6 +134,7 @@ fn first(game: &Value) -> State {
         sides: text(&settings["sides"]).chars().map(side).collect(),
         allow: vec![Purchase::Unit, Purchase::Rank2, Purchase::Rank3, Purchase::Panels, Purchase::Drill],
         skills: Vec::new(),
+        own_skills: Default::default(),
         learnt: Default::default(),
         again: BTreeMap::new(),
         spires: number(&settings["forest"]) as u32,

@@ -141,7 +141,10 @@ pub struct State {
     pub sides: Vec<Side>,
     pub allow: Vec<Purchase>,
     /// What can be learnt in this level, in the order of the tree. Mostly nothing.
+    /// Ask `learnable`: a side may have a list of its own.
     pub skills: Vec<Skill>,
+    /// By side: the list that takes the place of `skills`, if there is one.
+    pub own_skills: [Option<Vec<Skill>>; 4],
     /// By side: what it has learnt, in the order of the tree.
     pub learnt: [Vec<Skill>; 4],
     /// How many moves each realm gave back in this turn, found by the tile of its base.

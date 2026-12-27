@@ -51,6 +51,11 @@ impl Skill {
     }
 }
 
+/// What this side can learn in this level, in the order of the tree: R-SKL-01.
+pub fn learnable(state: &State, side: Side) -> &[Skill] {
+    state.own_skills[side as usize].as_ref().unwrap_or(&state.skills)
+}
+
 /// Ore for this skill, whichever realm of the side pays: R-SKL-04.
 pub fn skill_price(state: &State, side: Side, skill: Skill) -> i32 {
     4 * skill.tier() + state.learnt[side as usize].len() as i32
@@ -63,7 +68,7 @@ pub(crate) fn knows(state: &State, side: Side, skill: Skill) -> bool {
 /// Whether the side to move can use this skill.
 fn taught(state: &State, skill: Skill) -> Result<(), Refusal> {
     match () {
-        () if !state.skills.contains(&skill) => Err(Refusal::NotAllowed),
+        () if !learnable(state, state.side).contains(&skill) => Err(Refusal::NotAllowed),
         () if !knows(state, state.side, skill) => Err(Refusal::NotLearnt(skill)),
         () => Ok(()),
     }
@@ -80,7 +85,7 @@ pub(crate) fn exists(state: &State, what: Purchase) -> Result<(), Refusal> {
         Purchase::Tower => Some(Skill::Tower),
         Purchase::High => Some(Skill::High),
     };
-    match skill.filter(|skill| state.skills.contains(skill)) {
+    match skill.filter(|skill| learnable(state, state.side).contains(skill)) {
         Some(skill) => taught(state, skill),
         None if state.allow.contains(&what) => Ok(()),
         None => Err(Refusal::NotAllowed),
@@ -89,7 +94,7 @@ pub(crate) fn exists(state: &State, what: Purchase) -> Result<(), Refusal> {
 
 /// Every lesson the base on this tile can pay for.
 pub(crate) fn lessons(state: &State, base: TileId) -> impl Iterator<Item = Skill> {
-    state.skills.iter().copied().filter(move |&skill| lesson(state, base, skill).is_ok())
+    learnable(state, state.side).iter().copied().filter(move |&skill| lesson(state, base, skill).is_ok())
 }
 
 /// The price, if the side to move can learn this from its base on this tile: R-SKL-03.
@@ -101,7 +106,7 @@ fn lesson(state: &State, base: TileId, skill: Skill) -> Result<i32, Refusal> {
     if state.tiles[base].cover != Cover::Base {
         return Err(Refusal::NoBase);
     }
-    if !state.skills.contains(&skill) {
+    if !learnable(state, state.side).contains(&skill) {
         return Err(Refusal::NotAllowed);
     }
     let learnt = &state.learnt[state.side as usize];
@@ -230,6 +235,43 @@ mod tests {
         assert_eq!(state.allow, [Purchase::Unit, Purchase::Tower, Purchase::High]);
         assert_eq!(Skill::High.before(), Some(Skill::Tower));
         assert_eq!(state.to_string().parse(), Ok(state));
+    }
+
+    #[test]
+    fn r_skl_01_a_side_may_have_a_list_of_its_own() {
+        let both = "rival blue still hostility 0\nblue 4-5\nbase 5\nstock blue 30 9\nskills blue tower high";
+        let state = first(both);
+        assert_eq!(learnable(&state, Side::Red), [Skill::Rank2, Skill::Guard, Skill::Rank3, Skill::Drill]);
+        assert_eq!(learnable(&state, Side::Blue), [Skill::Tower, Skill::High]);
+        assert_eq!(apply(&state, Command::Learn(2, Skill::Tower)), Err(Refusal::NotAllowed));
+        let blue = after(&state, &[Command::End]);
+        assert_eq!(apply(&blue, Command::Learn(5, Skill::Rank2)), Err(Refusal::NotAllowed));
+        after(&blue, &[Command::Learn(5, Skill::Tower), Command::Tower(4)]);
+
+        for (lines, written) in [
+            ("skills blue tower high", "skills rank2 guard rank3 drill\nskills blue tower high\n"),
+            ("skills red", "skills rank2 guard rank3 drill\nskills red\n"),
+            ("", "allow unit panels\nskills rank2 guard rank3 drill\nspread"),
+        ] {
+            let state = first(lines);
+            assert!(state.to_string().contains(written), "{state}");
+            assert_eq!(state.to_string().parse(), Ok(state));
+        }
+        let wrong = read_levels(&format!("{LEVEL}\nskills blue tower\nlearnt blue tower high")).unwrap_err();
+        assert_eq!(wrong.what, "no line `skills` before this one lists `high`");
+    }
+
+    #[test]
+    fn r_skl_02_towers_are_learnt_or_allowed() {
+        let state = first("skills tower high");
+        assert_eq!(apply(&state, Command::Tower(0)), Err(Refusal::NotLearnt(Skill::Tower)));
+        let state = after(&state, &[Command::Learn(2, Skill::Tower), Command::Tower(0)]);
+        assert_eq!(apply(&state, Command::High(0)), Err(Refusal::NotLearnt(Skill::High)));
+        after(&state, &[Command::Learn(2, Skill::High), Command::High(0)]);
+
+        let state = first("allow tower high\nskills");
+        after(&state, &[Command::Tower(0), Command::High(0)]);
+        assert_eq!(apply(&first(""), Command::Tower(0)), Err(Refusal::NotAllowed));
     }
 
     #[test]
