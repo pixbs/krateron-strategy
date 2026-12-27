@@ -2,7 +2,7 @@
 checked
 
 level 31 Stolpen
-gives panels
+gives rank2
 coins 1
 par 5
 was 1
@@ -14,7 +14,7 @@ say claim That land is yours now. A unit moves once a turn.
 say ore This base is yours. It gives 1 ore a turn, and ore buys units.
 say rival Blue takes land too. Hold 9 of 14 tiles before he does.
 say warn He has almost enough. Take land from him, now.
-say win The first light is back. Take the panels with you.
+say win The first light is back. Rank 2 goes with you.
 planet 2
 allow unit
 spread 0
@@ -34,34 +34,38 @@ hard stock red 8 5
 hard stock blue 0 5
 
 level 32 Garni
-gives rank2
+gives panels
 coins 1
-par 6
+par 7
 was 2
-card Many units, little energy.|Somebody will go dark.
-say start Blue stands in both your doors. Sit still, and feed what you have.
-say start A unit eats 1 energy a turn. A free tile gives 1, rock gives nothing.
-say start Three eat, two feed. You found panels. Pay ore to learn them, then build.
+card One gate, little energy.|Somebody will go dark.
+say start His drill shuts your only way out. Rank 1 cannot take it. Rank 2 can.
+say start Rank 1 eats 1 energy a turn, rank 2 eats 2. Your land gives 3, rock gives nothing.
+say start Pay ore to learn Rank 2, then raise one unit. Feed two, and one goes dark.
 say skill You have ore for a skill. The column in the middle opens them.
 say energy Look at the lightning. Next turn it runs out, and a unit goes dark.
-say dark That light is gone. Fewer units, or more panels.
-say win Rank 2 slept under this ice. It goes with you.
+say dark That light is gone. Fewer units, or more land.
+say win Panels slept under this ice. They feed two. Take them with you.
 planet 3
 allow unit
-skills red panels
+skills red rank2
 spread 0
 goal land 60 turns 2
-stock red 7 1
-stock blue 2 5
+stock red 7 0
+stock blue 0 5
 rival blue random hostility 20
-land 0 2-11 16 19 22-24 28 30 42-44 88
-red 9 42-44 88
-blue 0 4 7-8 10-11 16 19
-base 0 9
-spires 11 16 19 42 44 88
-red rank1 42 44 88
-blue rank1 7-8
-hard stock red 7 0
+land 1 2 4 5 6 7 10 16 17 19 20 21 23 28 29 30 41 42 43 72 73 88
+red 41 42 72 73 88
+blue 1 5 7 10 16 17 19 20 21 29 43
+base 16 42
+drill 43
+spires 20 21 72 73
+red rank1 41 88
+blue rank1 29
+hard learnt red rank2
+hard stock red 1 0
+hard stock blue 4 5
+hard blue rank1 5 29
 
 level 33 Fingal
 gives drill

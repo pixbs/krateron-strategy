@@ -142,6 +142,12 @@ pub fn knows(state: &State, what: Purchase) -> bool {
     state.allow.contains(&what) || opened(state, PLAYER, what)
 }
 
+/// Energy is taught with the first thing that gives or takes it. In the levels of 1.1 rank 2 came before it.
+pub fn knows_energy(state: &State) -> bool {
+    let bought = [Purchase::Panels, Purchase::Drill].iter().any(|&what| knows(state, what));
+    bought || opened(state, PLAYER, Purchase::Rank2)
+}
+
 /// Whether a skill that this side can learn opens the thing.
 fn opened(state: &State, side: Side, what: Purchase) -> bool {
     OPENS.iter().any(|(by, opens)| *opens == what && learnable(state, side).contains(by))

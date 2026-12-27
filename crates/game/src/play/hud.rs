@@ -14,7 +14,7 @@ use rules::{
 use super::hand::{Hand, sells};
 use super::lost::{self, Loss};
 use super::{Play, skills};
-use crate::match_::{Match, PLAYER, knows};
+use crate::match_::{Match, PLAYER, knows_energy};
 use crate::scenes::Scene;
 use crate::{Control, Input, Screen};
 
@@ -172,15 +172,6 @@ impl View<'_> {
         self.game.state().side == PLAYER && self.game.state().winner.is_none()
     }
 
-    fn allows(&self, what: Purchase) -> bool {
-        knows(self.game.state(), what)
-    }
-
-    /// Energy is taught with the first thing that gives or takes it.
-    fn knows_energy(&self) -> bool {
-        self.allows(Purchase::Panels) || self.allows(Purchase::Drill)
-    }
-
     /// The base of the chosen realm, or of the only one.
     fn base(&self) -> Option<TileId> {
         let answers = self.game.answers();
@@ -256,7 +247,7 @@ impl View<'_> {
         if change.ore != 0 {
             tag.change = vec![Piece::text(signed(change.ore)), small("ore-small").after(1)];
         }
-        if change.energy != 0 && self.knows_energy() {
+        if change.energy != 0 && knows_energy(self.game.state()) {
             let (before, between) = if change.ore == 0 { (3, 2) } else { (4, 1) };
             let short = now.energy + next.energy + change.energy < 0;
             let sign = small(if short { "energy-out" } else { "energy" });
@@ -361,7 +352,7 @@ impl View<'_> {
         };
         let price = match () {
             () if wins => vec![Piece::text("Win")],
-            () if !answers.dark.is_empty() && self.knows_energy() => {
+            () if !answers.dark.is_empty() && knows_energy(self.game.state()) => {
                 vec![Piece::sign(zones.sign("energy-out"))]
             }
             () if left > 0 => vec![Piece::text(left.to_string()), small("ready")],
@@ -506,7 +497,7 @@ impl View<'_> {
         if !state.allow.is_empty() || !learnable(state, PLAYER).is_empty() {
             stocks.push(("Ore", ore));
         }
-        if self.knows_energy() {
+        if knows_energy(self.game.state()) {
             stocks.push(("Energy", energy));
         }
         stocks

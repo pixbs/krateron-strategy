@@ -838,7 +838,7 @@ mod tests {
             (ending.score.unwrap().1.unwrap(), ending.gift.map(|gift| gift.name), words, ending.items)
         };
         let items = |coin| vec![Item::Again, Item::Hard { coin }, Item::Map];
-        assert_eq!(end(false), (Prize::Coins(1), Some("Panels"), 1, items(true)));
+        assert_eq!(end(false), (Prize::Coins(1), Some("Rank 2"), 1, items(true)));
         assert_eq!(end(false), (Prize::Best(100), None, 0, items(true)));
         assert_eq!(end(true), (Prize::Coins(1), None, 0, vec![Item::Again, Item::Map]));
         assert_eq!(end(false), (Prize::Best(100), None, 0, items(false)));

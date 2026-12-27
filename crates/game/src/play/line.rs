@@ -10,7 +10,7 @@ use rules::{
 use super::hand::Hand;
 use super::hud::{Chosen, Press, Zones};
 use crate::controls;
-use crate::match_::{Match, PLAYER, knows};
+use crate::match_::{Match, PLAYER, knows, knows_energy};
 use crate::place::{Shared, Still};
 use crate::scenes::Scene;
 use crate::sound::Sound;
@@ -179,10 +179,6 @@ fn has(state: &State, what: Purchase, cover: Cover) -> bool {
     knows(state, what) || state.tiles.iter().any(|tile| tile.cover == cover)
 }
 
-fn has_energy(state: &State) -> bool {
-    knows(state, Purchase::Panels) || knows(state, Purchase::Drill)
-}
-
 fn has_ore(state: &State) -> bool {
     !state.allow.is_empty() || !learnable(state, PLAYER).is_empty()
 }
@@ -295,7 +291,7 @@ fn ground(state: &State, at: TileId) -> Words {
 
 /// A tile of the player and what stands on it.
 fn own(state: &State, cover: Cover) -> Words {
-    let energy = has_energy(state);
+    let energy = knows_energy(state);
     match cover {
         Cover::Empty | Cover::Spires => {
             let gives = if energy { "Gives 1 energy a turn." } else { "Your units walk here." };

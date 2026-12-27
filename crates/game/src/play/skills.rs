@@ -706,7 +706,7 @@ mod tests {
         const HEARD: &str = "heard start32 claim ore rival warn energy dark base skill\n";
         let mut table = Table::on(PHONE, Some(HEARD), Play::start(32, false));
         table.column("Skills");
-        assert!(table.play.tree.said(table.game()).starts_with("Panels, 4 ore, can be learnt."));
+        assert!(table.play.tree.said(table.game()).starts_with("Rank 2, 4 ore, can be learnt."));
         let missing = "Rank 3, 12 ore, not found. It takes everything, and eats 1 ore a turn. Found on planet Causeway.";
         assert_eq!(table.skill("Rank 3"), missing);
     }
