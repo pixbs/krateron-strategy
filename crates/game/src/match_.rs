@@ -6,7 +6,8 @@ use std::collections::VecDeque;
 use rivals::Mind;
 use rules::{
     Command, Cover, Event, Forecast, Level, Purchase, Rank, Realm, Refusal, Rival, Side, Skill, State,
-    TileId, Useful, apply, forecast, living, needs, neighbours, price, reach, realms, useful,
+    TileId, Useful, apply, forecast, learnable, living, needs, neighbours, planets, price, reach, realms,
+    useful,
 };
 
 use crate::place::Shared;
@@ -14,17 +15,27 @@ use crate::place::Shared;
 /// Who holds the device.
 pub const PLAYER: Side = Side::Red;
 
+/// How a match begins, besides its level.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub(crate) struct Terms {
+    pub hard: bool,
+    /// With 5 more ore for the player.
+    pub easier: bool,
+    /// What the player can learn. None: what the level says.
+    pub found: Option<Vec<Skill>>,
+}
+
 pub struct Match {
     level: u32,
-    hard: bool,
-    easier: bool,
+    terms: Terms,
     rivals: Vec<Rival>,
     state: State,
     commands: Vec<Command>,
     /// How many commands were given before this turn.
     begun: usize,
-    /// The state before each command of this turn. Empty while a rival thinks.
-    undo: Vec<State>,
+    tally: Tally,
+    /// What was there before each command of this turn. Empty while a rival thinks.
+    undo: Vec<(State, Tally)>,
     /// The rival whose turn it is.
     mind: Option<Mind>,
     ahead: VecDeque<Ahead>,
@@ -40,6 +51,21 @@ pub struct Ahead {
     pub events: Vec<Event>,
     /// The state after it.
     pub next: State,
+}
+
+/// What the end tells of a match, besides the units taken and lost that `State` counts.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct Tally {
+    /// The player's turns that are over.
+    pub turns: u32,
+    /// The player's bases that were taken.
+    pub bases: u32,
+    /// The player's units that went dark.
+    pub dark: u32,
+    /// Units bought, by side.
+    pub bought: [u32; 4],
+    /// What the player had not spent when the last own turn ended.
+    pub ore: i32,
 }
 
 /// What the player lost since the end of the last own turn, units that went dark at that end included.
@@ -82,30 +108,47 @@ const OPENS: [(Skill, Purchase); 6] = [
     (Skill::High, Purchase::High),
 ];
 
-/// The level with this number, `Level::id`.
+/// The level with this number, `Level::id`: one of these or a planet of the map.
 pub fn find(levels: &[Level], number: u32) -> Option<&Level> {
-    levels.iter().find(|level| level.id == number)
+    levels.iter().chain(planets()).find(|level| level.id == number)
+}
+
+/// The level as it is played, hard or not.
+pub fn played(level: &Level, hard: bool) -> &Level {
+    level.hard.as_deref().filter(|_| hard).unwrap_or(level)
 }
 
 /// Begins a match: it stands in `Shared::save`, and its text is handed out. False if no level has this number.
 /// `easier`: with 5 more ore.
 pub(crate) fn begin(shared: &mut Shared, number: u32, hard: bool, easier: bool) -> bool {
     let Some(level) = find(&shared.levels, number) else { return false };
-    let game = if easier { Match::easier(level) } else { Match::start(level) };
-    shared.save.playing = Some(Match { hard, ..game });
+    // On a planet of the map the player can learn what was found. The list in its file is the least it needs.
+    let found = level.gives.is_some().then(|| {
+        let mut found = shared.save.found();
+        found.extend(learnable(&played(level, hard).first, PLAYER));
+        found.sort_unstable();
+        found.dedup();
+        found
+    });
+    shared.save.playing = Some(Match::with(level, Terms { hard, easier, found }));
     shared.output.save = Some(shared.save.to_string());
     true
 }
 
-/// Whether this level has the thing, at once or once it is learnt.
+/// Whether this level has the thing for the player, at once or once it is learnt.
 pub fn knows(state: &State, what: Purchase) -> bool {
-    state.allow.contains(&what) || OPENS.iter().any(|(by, opens)| *opens == what && state.skills.contains(by))
+    state.allow.contains(&what) || opened(state, PLAYER, what)
+}
+
+/// Whether a skill that this side can learn opens the thing.
+fn opened(state: &State, side: Side, what: Purchase) -> bool {
+    OPENS.iter().any(|(by, opens)| *opens == what && learnable(state, side).contains(by))
 }
 
 /// What the side to move can buy at all: R-SKL-02.
 fn things(state: &State) -> Vec<Purchase> {
-    let listed = |what: &Purchase| OPENS.iter().any(|(by, opens)| opens == what && state.skills.contains(by));
-    let mut things: Vec<Purchase> = state.allow.iter().copied().filter(|what| !listed(what)).collect();
+    let free = |what: &Purchase| !opened(state, state.side, *what);
+    let mut things: Vec<Purchase> = state.allow.iter().copied().filter(free).collect();
     let learnt = OPENS.iter().filter(|(by, _)| state.learnt[state.side as usize].contains(by));
     things.extend(learnt.map(|(_, opens)| opens));
     things
@@ -126,14 +169,33 @@ pub struct Ways {
 impl Match {
     /// The same level begins the same match each time.
     pub fn start(level: &Level) -> Match {
+        Match::with(level, Terms::default())
+    }
+
+    /// The level with 5 more ore for the player.
+    pub fn easier(level: &Level) -> Match {
+        Match::with(level, Terms { easier: true, ..Terms::default() })
+    }
+
+    pub(crate) fn with(level: &Level, terms: Terms) -> Match {
+        let Level { rivals, first, .. } = played(level, terms.hard);
+        let mut state = first.clone();
+        if terms.easier {
+            let State { tiles, stores, .. } = &mut state;
+            let own = stores.iter_mut().filter(|(at, _)| tiles[**at].side == Some(PLAYER));
+            own.for_each(|(_, store)| store.ore += 5);
+        }
+        if let Some(found) = &terms.found {
+            state.own_skills[PLAYER as usize] = Some(found.clone());
+        }
         let mut new = Match {
             level: level.id,
-            hard: false,
-            easier: false,
-            rivals: level.rivals.clone(),
-            state: level.first.clone(),
+            terms,
+            rivals: rivals.clone(),
+            state,
             commands: Vec::new(),
             begun: 0,
+            tally: Tally::default(),
             undo: Vec::new(),
             mind: None,
             ahead: VecDeque::new(),
@@ -145,21 +207,10 @@ impl Match {
         new
     }
 
-    /// The level with 5 more ore for the player.
-    pub fn easier(level: &Level) -> Match {
-        let mut level = level.clone();
-        let State { tiles, stores, .. } = &mut level.first;
-        let own = stores.iter_mut().filter(|(at, _)| tiles[**at].side == Some(PLAYER));
-        own.for_each(|(_, store)| store.ore += 5);
-        Match { easier: true, ..Match::start(&level) }
-    }
-
     /// From the start of its level. Undo in the first turn leads back to where it was left.
     pub fn again(&mut self, level: &Level) {
         if !self.commands.is_empty() {
-            let start = if self.easier { Match::easier } else { Match::start };
-            let new = Match { hard: self.hard, ..start(level) };
-            let left = std::mem::replace(self, new);
+            let left = std::mem::replace(self, Match::with(level, self.terms.clone()));
             self.before = Some(Box::new(left));
         }
     }
@@ -170,11 +221,11 @@ impl Match {
     }
 
     pub(crate) fn is_hard(&self) -> bool {
-        self.hard
+        self.terms.hard
     }
 
-    pub(crate) fn is_easier(&self) -> bool {
-        self.easier
+    pub(crate) fn terms(&self) -> &Terms {
+        &self.terms
     }
 
     pub fn state(&self) -> &State {
@@ -197,6 +248,10 @@ impl Match {
         &self.lost
     }
 
+    pub fn tally(&self) -> &Tally {
+        &self.tally
+    }
+
     /// Computed at the first question about a state, then kept until it changes.
     pub fn answers(&self) -> &Answers {
         self.answers.get_or_init(|| Answers::new(&self.state))
@@ -207,6 +262,8 @@ impl Match {
         let (next, events) = apply(&self.state, command)?;
         let side = self.state.side;
         let before = std::mem::replace(&mut self.state, next);
+        let tally = self.tally;
+        self.tally.add(command, &events, &before);
         self.answers.take();
         self.commands.push(command);
         if side == PLAYER && command == Command::End {
@@ -219,7 +276,7 @@ impl Match {
             self.before = None;
             self.begin();
         } else if self.mind.is_none() {
-            self.undo.push(before);
+            self.undo.push((before, tally));
         }
         Ok(events)
     }
@@ -259,11 +316,11 @@ impl Match {
 
     /// Takes the last command of this turn back, or a new start. False if there is none.
     pub fn undo(&mut self) -> bool {
-        let Some(before) = self.undo.pop() else {
+        let Some((state, tally)) = self.undo.pop() else {
             let left = self.before.take();
             return left.map(|left| *self = *left).is_some();
         };
-        self.state = before;
+        (self.state, self.tally) = (state, tally);
         self.answers.take();
         self.commands.pop();
         true
@@ -281,6 +338,24 @@ impl Match {
         self.undo.clear();
         let rival = self.rivals.iter().find(|r| r.side == self.state.side && self.state.winner.is_none());
         self.mind = rival.map(|&rival| Mind::new(&self.state, rival, self.level));
+    }
+}
+
+impl Tally {
+    fn add(&mut self, command: Command, events: &[Event], before: &State) {
+        self.bought[before.side as usize] += u32::from(matches!(command, Command::Unit(_)));
+        if before.side == PLAYER && command == Command::End {
+            self.turns += 1;
+            let own = before.stores.iter().filter(|(at, _)| before.tiles[**at].side == Some(PLAYER));
+            self.ore = own.map(|(_, store)| store.ore).sum();
+        }
+        for event in events {
+            match event {
+                Event::BaseTaken { side: PLAYER, .. } => self.bases += 1,
+                Event::Dark { unit, .. } if unit.side == PLAYER => self.dark += 1,
+                _ => {}
+            }
+        }
     }
 }
 

@@ -1,6 +1,6 @@
 mod golden;
 
-use game::match_::{Match, PLAYER};
+use game::match_::{Match, PLAYER, find};
 use game::save::{Save, Settings};
 use rivals::Mind;
 use rules::*;
@@ -14,13 +14,13 @@ fn undo_leads_back_to_the_start_of_the_turn() {
             let turn = turn.strip_suffix(&[Command::End]).unwrap_or(turn);
             let mut states = Vec::new();
             for &command in turn {
-                states.push(playing.state().clone());
+                states.push((playing.state().clone(), *playing.tally()));
                 playing.send(command).unwrap();
             }
             let end = playing.state().clone();
-            for state in states.iter().rev() {
+            for (state, tally) in states.iter().rev() {
                 assert!(playing.undo());
-                assert_eq!(playing.state(), state, "{id}");
+                assert_eq!((playing.state(), playing.tally()), (state, tally), "{id}");
                 taken_back += 1;
             }
             assert!(!playing.can_undo() && !playing.undo(), "{id}: nothing is left");
@@ -85,7 +85,65 @@ fn a_saved_match_goes_on_the_same() {
         while again.rival().is_some() || rest.next().is_some_and(|&command| again.send(command).is_ok()) {}
         assert_eq!(again.state(), game.state());
         assert_eq!(again.lost(), game.lost());
+        assert_eq!(again.tally(), game.tally());
     }
+}
+
+/// The planet with this number.
+fn planet(number: u32) -> &'static Level {
+    find(planets(), number).unwrap()
+}
+
+/// The files in `saves` were written by version 1.1 (c55b738), whose own code won these levels with bots.
+#[test]
+fn a_save_of_1_1_with_free_play_opens() {
+    let levels = campaign();
+    let save = Save::read(include_str!("saves/1.1-free.txt"), &levels);
+    assert_eq!(save.settings, Settings { sound: false, motion: Some(false), rival: 3 });
+    assert_eq!(save.free.number(), 5_220_472);
+    assert!(save.won.keys().copied().eq(1..=23));
+
+    // The match goes on where it was. The list of skills may grow.
+    let mut there: State = include_str!("saves/1.1-free-state.txt").parse().unwrap();
+    let mut game = save.playing.as_ref().unwrap().state().clone();
+    for state in [&mut there, &mut game] {
+        state.skills.clear();
+    }
+    assert_eq!(game, there);
+
+    // Every planet but the last is won, with its coin and all it gives, but no score.
+    let won = |planet: &&Level| save.has_won(planet);
+    assert_eq!(
+        planets().iter().filter(won).map(|planet| planet.id).collect::<Vec<_>>(),
+        (31..=45).collect::<Vec<_>>()
+    );
+    assert!(planets().iter().all(|planet| save.is_open(planet) && save.stands(planet) == &planet.first));
+    assert_eq!((save.coins(), save.best.len(), save.hard.len()), (19, 0, 0));
+    assert_eq!(save.found(), Skill::ALL);
+    let parts: Vec<_> = save.given().into_iter().filter(|word| word.parse::<Skill>().is_err()).collect();
+    assert_eq!(parts, ["free", "size6", "rivals3", "sharp3"]);
+
+    // Kept once more it says the same.
+    let again = Save::read(&save.to_string(), &levels);
+    assert_eq!(again.to_string(), save.to_string());
+    assert_eq!((again.coins(), again.won == save.won), (19, true));
+}
+
+#[test]
+fn a_match_of_1_1_still_wins_the_planet_that_took_its_place() {
+    let levels = campaign();
+    let mut save = Save::read(include_str!("saves/1.1-level.txt"), &levels);
+    assert_eq!((save.coins(), save.has_won(planet(42)), save.is_open(planet(42))), (6, false, false));
+    assert_eq!(save.win(&levels[11]), None, "nobody has won yet");
+    // It was left before the last command.
+    let game = save.playing.as_mut().unwrap();
+    assert_eq!((game.level(), game.state().turn), (12, 7));
+    game.send(Command::End).unwrap();
+    let win = save.win(&levels[11]).unwrap();
+    assert_eq!((win.score.turns.count, win.coins, win.gives), (8, 2, Some("free")));
+    assert!(save.playing.is_none() && save.won.contains_key(&12) && save.has_won(planet(42)));
+    assert_eq!(save.opened, [42, 43, 44], "the seventh planet opens two systems");
+    assert_eq!(save.coins(), 8);
 }
 
 #[test]

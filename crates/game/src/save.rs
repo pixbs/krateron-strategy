@@ -1,21 +1,39 @@
-//! The text the game keeps: the match, the levels won, the settings.
+//! The text the game keeps: the match, the planets won, what was heard, the settings.
 //! A word at the start of each line, then values. `won` and `match` go on to a line with a dot:
 //! without the dot they were cut off and do not count. A line nobody knows is passed over.
 
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use std::fmt;
 
-use rules::{Command, Free, Level, State};
+use rules::{Command, FREE, Free, Level, Skill, State, planets, systems};
 
-use crate::match_::{Match, find};
+use crate::match_::{Match, PLAYER, Terms, find, played};
+use crate::score::Score;
 
 pub struct Save {
     pub settings: Settings,
-    /// By `Level::id`: the state it was won with.
+    /// What Whin has said already, by its word.
+    pub heard: BTreeSet<String>,
+    /// By `Level::id`: the best score, and the best one played hard.
+    pub best: BTreeMap<u32, u32>,
+    pub hard: BTreeMap<u32, u32>,
+    /// By `Level::id`: the state of the best win. The levels of 1.1 stay in it, `has_won` knows their planets.
     pub won: BTreeMap<u32, State>,
+    /// The planets that wins have opened, until the map has shown them. Not in the text.
+    pub opened: Vec<u32>,
     pub playing: Option<Match>,
     /// The planet that comes next in free play.
     pub free: Free,
+}
+
+/// What a win brought.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Win {
+    pub score: Score,
+    /// Only what was not there before.
+    pub coins: u32,
+    /// The word of what was found, if it is new: `Level::gives`.
+    pub gives: Option<&'static str>,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -36,7 +54,16 @@ impl Default for Settings {
 impl Default for Save {
     fn default() -> Self {
         let free = Free { size: 4, rivals: 1, sharp: 1, planet: 1 };
-        Self { settings: Settings::default(), won: BTreeMap::new(), playing: None, free }
+        Self {
+            settings: Settings::default(),
+            heard: BTreeSet::new(),
+            best: BTreeMap::new(),
+            hard: BTreeMap::new(),
+            won: BTreeMap::new(),
+            opened: Vec::new(),
+            playing: None,
+            free,
+        }
     }
 }
 
@@ -65,24 +92,115 @@ impl Save {
                     let known = value.parse().ok().and_then(Free::of);
                     save.free = known.unwrap_or(save.free);
                 }
+                ("heard", _) => save.heard = value.split_whitespace().map(String::from).collect(),
+                ("best", _) => save.best.extend(points(value)),
+                ("hard", _) => save.hard.extend(points(value)),
                 _ => {}
             }
         }
         save
     }
 
-    fn close(&mut self, key: &str, id: &str, lines: &[&str], levels: &[Level]) {
-        let (id, easier) = id.strip_suffix(" easier").map_or((id, false), |id| (id, true));
-        let Ok(id) = id.parse() else { return };
+    fn close(&mut self, key: &str, head: &str, lines: &[&str], levels: &[Level]) {
+        let Some((id, terms)) = terms(head) else { return };
         let level = find(levels, id).cloned();
         let Some(level) = level.or_else(|| Free::of(id).map(Free::level)) else { return };
         if key == "match" {
-            let game = if easier { Match::easier(&level) } else { Match::start(&level) };
-            self.playing = replay(game, lines);
+            self.playing = replay(Match::with(&level, terms), lines);
         } else if let Ok(state) = lines.join("\n").parse() {
             self.won.insert(level.id, state);
         }
     }
+
+    /// Whether this planet is won, by itself or as the level of 1.1 that had its place.
+    pub fn has_won(&self, planet: &Level) -> bool {
+        let has = |id: &u32| self.won.contains_key(id);
+        let scored = [&self.best, &self.hard].iter().any(|list| list.contains_key(&planet.id));
+        scored || has(&planet.id) || planet.was.as_ref().is_some_and(has)
+    }
+
+    /// The planet as the map shows it: as the best match left it, else as it begins.
+    pub fn stands<'a>(&'a self, planet: &'a Level) -> &'a State {
+        self.won.get(&planet.id).unwrap_or(&planet.first)
+    }
+
+    /// Whether this planet of the map can be played: its system is open, and the planet before it is won.
+    pub fn is_open(&self, planet: &Level) -> bool {
+        let won = |id: &u32| find(planets(), *id).is_some_and(|planet| self.has_won(planet));
+        let wins = planets().iter().filter(|planet| self.has_won(planet)).count();
+        let open = systems().iter().any(|system| {
+            let place = system.planets.iter().position(|id| *id == planet.id);
+            place.is_some_and(|at| system.needs <= wins && (at == 0 || won(&system.planets[at - 1])))
+        });
+        open || self.has_won(planet)
+    }
+
+    /// What the won planets gave, each by its word: skills, parts of free play, the end.
+    pub fn given(&self) -> Vec<&'static str> {
+        let won = planets().iter().filter(|planet| self.has_won(planet));
+        won.filter_map(|planet| planet.gives.as_deref()).collect()
+    }
+
+    /// The skills among it, in the order of the tree.
+    pub fn found(&self) -> Vec<Skill> {
+        let mut found: Vec<Skill> = self.given().iter().filter_map(|word| word.parse().ok()).collect();
+        found.sort_unstable();
+        found
+    }
+
+    /// Ends the match on this level, if the player has won it, and keeps all it brought.
+    pub fn win(&mut self, level: &Level) -> Option<Win> {
+        let game = self.playing.take_if(|game| game.winner() == Some(PLAYER))?;
+        let (id, par) = (level.id, played(level, game.is_hard()).par);
+        let score = Score::of(&game, par);
+        if id >= FREE {
+            return Some(Win { score, coins: 0, gives: None });
+        }
+        let open = |save: &Save| -> Vec<u32> {
+            planets().iter().filter(|planet| save.is_open(planet)).map(|planet| planet.id).collect()
+        };
+        let (coins, given, before) = (self.coins(), self.given(), open(self));
+        let best = self.best.get(&id).max(self.hard.get(&id));
+        let better = match par {
+            Some(_) => best.is_none_or(|best| score.points() > *best),
+            // A level of 1.1: the quickest win.
+            None => self.won.get(&id).is_none_or(|before| game.state().turn < before.turn),
+        };
+        if better {
+            self.won.insert(id, game.state().clone());
+        }
+        if par.is_some() {
+            let list = if game.is_hard() { &mut self.hard } else { &mut self.best };
+            let kept = list.entry(id).or_default();
+            *kept = score.points().max(*kept);
+        }
+        self.opened.extend(open(self).iter().filter(|id| !before.contains(id)));
+        let gives = self.given().into_iter().find(|word| !given.contains(word));
+        Some(Win { score, coins: self.coins() - coins, gives })
+    }
+}
+
+/// A planet of the map and its score.
+fn points(value: &str) -> Option<(u32, u32)> {
+    let (id, points) = value.split_once(' ')?;
+    let (id, points) = (id.parse().ok()?, points.parse().ok()?);
+    (find(planets(), id).is_some() && (10..=100).contains(&points)).then_some((id, points))
+}
+
+/// What stands behind `match`: the number of the level, then how the match began.
+fn terms(head: &str) -> Option<(u32, Terms)> {
+    let mut words = head.split(' ');
+    let id = words.next()?.parse().ok()?;
+    let mut terms = Terms::default();
+    while let Some(word) = words.next() {
+        match word {
+            "hard" => terms.hard = true,
+            "easier" => terms.easier = true,
+            "found" => terms.found = Some(words.by_ref().map(str::parse).collect::<Result<_, _>>().ok()?),
+            _ => return None,
+        }
+    }
+    Some((id, terms))
 }
 
 fn on(word: &str) -> Option<bool> {
@@ -125,11 +243,23 @@ impl fmt::Display for Save {
         writeln!(f, "motion {}", self.settings.motion.map_or("system", word))?;
         writeln!(f, "rival {}", self.settings.rival)?;
         writeln!(f, "free {}", self.free.number())?;
+        if !self.heard.is_empty() {
+            writeln!(f, "heard{}", self.heard.iter().map(|word| format!(" {word}")).collect::<String>())?;
+        }
+        for (key, list) in [("best", &self.best), ("hard", &self.hard)] {
+            list.iter().try_for_each(|(planet, points)| writeln!(f, "{key} {planet} {points}"))?;
+        }
         for (level, state) in &self.won {
             writeln!(f, "won {level}\n{state}.")?;
         }
         let Some(game) = &self.playing else { return Ok(()) };
-        writeln!(f, "match {}{}", game.level(), if game.is_easier() { " easier" } else { "" })?;
+        let Terms { hard, easier, found } = game.terms();
+        write!(f, "match {}", game.level())?;
+        write!(f, "{}{}", if *hard { " hard" } else { "" }, if *easier { " easier" } else { "" })?;
+        if let Some(found) = found {
+            write!(f, " found{}", found.iter().map(|skill| format!(" {skill}")).collect::<String>())?;
+        }
+        writeln!(f)?;
         for command in game.kept() {
             match command {
                 Command::Move { from, to } => writeln!(f, "move {from} {to}")?,
@@ -151,7 +281,9 @@ impl fmt::Display for Save {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use rules::{Skill, read_levels};
+    use crate::match_::begin;
+    use crate::place::Shared;
+    use rules::read_levels;
 
     const LEVEL: &str = "level 18 Tree
         planet 2
@@ -195,5 +327,90 @@ mod tests {
         go_on(game);
         assert_eq!(again.state(), game.state());
         assert!(game.state().learnt[0].contains(&Skill::Rank2));
+    }
+
+    #[test]
+    fn a_hard_match_stays_the_same_when_more_is_found() {
+        let mut shared =
+            Shared::new(Some("best 31 100\nbest 32 90\nbest 33 80\nbest 34 70\nheard claim ore\n"));
+        assert!(begin(&mut shared, 34, true, true));
+        let planet = find(&[], 34).unwrap();
+        let hard = planet.hard.as_ref().unwrap();
+        let game = shared.save.playing.as_mut().unwrap();
+        let mut first = hard.first.clone();
+        first.own_skills[0] = Some(vec![Skill::Rank2, Skill::Guard, Skill::Panels, Skill::Drill]);
+        first.stores.get_mut(&60).unwrap().ore += 5;
+        assert_eq!(game.state(), &first);
+        for command in [Command::Learn(60, Skill::Guard), Command::End] {
+            game.send(command).unwrap();
+        }
+        for _ in 0..3 {
+            game.rival().unwrap();
+        }
+        while game.rival().is_some() {}
+
+        shared.save.best.insert(35, 60);
+        let text = shared.save.to_string();
+        assert!(text.contains("\nmatch 34 hard easier found rank2 guard panels drill\n"), "{text}");
+        let mut read = Save::read(&text, &[]);
+        assert_eq!(read.to_string(), text);
+        assert!(read.found().contains(&Skill::Rank3) && read.heard.contains("ore"));
+        let [there, game] = [&mut read, &mut shared.save].map(|save| save.playing.as_mut().unwrap());
+        for _ in 0..2 {
+            assert_eq!((there.state(), there.tally()), (game.state(), game.tally()));
+            for game in [&mut *there, &mut *game] {
+                game.send(Command::End).unwrap();
+                while game.rival().is_some() {}
+            }
+        }
+        there.again(planet);
+        assert_eq!(there.state(), &first);
+    }
+
+    #[test]
+    fn nothing_is_won_twice() {
+        let mut save = Save::default();
+        let win = |save: &mut Save, planet: &Level, hard: bool, lost: u32| {
+            let mut planet = planet.clone();
+            let level = if hard { planet.hard.as_mut().unwrap() } else { &mut planet };
+            level.first.winner = Some(PLAYER);
+            level.first.lost[0] = lost;
+            save.playing = Some(Match::with(&planet, Terms { hard, ..Terms::default() }));
+            save.win(&planet).unwrap()
+        };
+        let mut gifts = Vec::new();
+        for planet in planets() {
+            assert!(save.is_open(planet), "{} is open in its turn", planet.title);
+            let win = win(&mut save, planet, false, 2);
+            assert_eq!((win.score.points(), win.coins), (94, planet.coins));
+            gifts.extend(win.gives);
+        }
+        assert_eq!((gifts.len(), save.coins()), (16, 21));
+        save.opened.sort_unstable();
+        assert!(save.opened.iter().copied().eq(32..=46), "each opened once: {:?}", save.opened);
+        for (hard, lost, coins) in [(true, 3, 1), (true, 0, 0), (false, 1, 0), (false, 9, 0)] {
+            for planet in planets() {
+                let win = win(&mut save, planet, hard, lost);
+                assert_eq!((win.coins, win.gives), (coins, None));
+            }
+        }
+        let read = Save::read(&save.to_string(), &[]);
+        assert_eq!(read.coins(), 37);
+        for planet in planets() {
+            assert_eq!((read.best[&planet.id], read.hard[&planet.id]), (97, 100));
+            assert_eq!(read.stands(planet).lost[0], 0, "as the best match left it");
+        }
+    }
+
+    #[test]
+    fn four_systems_open_after_the_first() {
+        let open = |text: &str| -> Vec<u32> {
+            let save = Save::read(text, &[]);
+            planets().iter().filter(|planet| save.is_open(planet)).map(|planet| planet.id).collect()
+        };
+        assert_eq!(open(""), [31]);
+        assert_eq!(open("best 31 90\n"), [31, 32]);
+        assert_eq!(open("best 31 90\nbest 32 90\nbest 33 90\n"), [31, 32, 33, 34, 36, 38, 40]);
+        assert_eq!(open("best 31 9\nbest 99 90\nbest\nbest 31\n"), [31], "no such score, no such planet");
     }
 }
