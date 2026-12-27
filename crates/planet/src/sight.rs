@@ -57,6 +57,24 @@ fn heights(scene: &Scene) -> Vec<f32> {
     tall
 }
 
+/// The direction of the ground that a ray meets, or of the place where it passes the planet; and whether it meets it.
+fn meet(eye: Vec3, radius: f32, ray: Vec3) -> (Vec3, bool) {
+    let s = -eye.dot(ray);
+    let d = radius * radius - eye.dot(eye) + s * s;
+    ((eye + ray * if d > 0. { s - d.sqrt() } else { s }).unit(), d > 0.)
+}
+
+impl Camera {
+    /// The direction of the ground under a place of the picture, counted from the upper left; none in the sky.
+    pub fn under(&self, x: f32, y: f32, radius: f32) -> Option<Vec3> {
+        let aside = x - self.width as f32 * 0.5;
+        let high = self.height as f32 * 0.5 - y - self.shift;
+        let ray = (self.right * aside + self.up * high - self.toward * self.focal).unit();
+        let (ground, met) = meet(self.eye, radius, ray);
+        met.then_some(ground)
+    }
+}
+
 impl<'a> Sight<'a> {
     pub fn new(scene: &'a Scene<'a>) -> Self {
         let (camera, radius) = (scene.camera, scene.planet.radius);
@@ -182,10 +200,7 @@ impl<'a> Sight<'a> {
 
     /// The direction of the ground that a ray meets, or of the place where it passes the planet.
     pub fn ground(&self, ray: Vec3) -> Vec3 {
-        let eye = self.camera.eye;
-        let s = -eye.dot(ray);
-        let d = self.radius * self.radius - eye.dot(eye) + s * s;
-        (eye + ray * if d > 0. { s - d.sqrt() } else { s }).unit()
+        meet(self.camera.eye, self.radius, ray).0
     }
 
     pub fn spot(&self, p: Vec3) -> Spot {

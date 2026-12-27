@@ -6,7 +6,7 @@
 
 pub mod build;
 mod camera;
-pub mod control;
+mod control;
 mod lines;
 mod look;
 mod maths;
@@ -19,6 +19,7 @@ mod solid;
 mod steps;
 
 pub use camera::{Camera, Detail, Frame, View};
+pub use control::Control;
 pub use maths::Vec3;
 pub use painter::Painter;
 pub use scene::*;
