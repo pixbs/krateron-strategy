@@ -278,11 +278,7 @@ impl Play {
     }
 
     fn view<'a>(&self, game: &'a Match) -> View<'a> {
-        let way = match () {
-            () if self.covered() || self.arrives() => Way::Taken,
-            () if self.teach.is_first() => Way::Line,
-            () => Way::Open,
-        };
+        let way = if self.covered() || self.arrives() { Way::Taken } else { Way::Open };
         View { way, ..self.hand.view(game) }
     }
 
@@ -705,10 +701,10 @@ impl Place for Play {
         }
         fresh |= self.teach.step(game, seconds);
         if let Some(stage) = &self.stage {
-            fresh |= self.line.step(shared, stage, seconds);
             fresh |= self.small.step(shared, stage, seconds);
             fresh |= self.talk.step(shared, stage, seconds);
         }
+        fresh |= self.line.show(self.teach.says(self.hand.chosen.is_some()));
         self.hud.comes = self.moving.as_ref().and_then(Motion::comes);
         // His edge grows and his way lies there longer and longer.
         fresh |= moves || watches;
@@ -757,13 +753,10 @@ impl Place for Play {
                 self.hud.draw(picture, &view, &zones);
                 if !self.covered() {
                     self.small.draw(picture, shared, &zones);
-                    self.line.draw(picture, shared, &zones);
+                    self.line.draw(picture, &zones);
                 }
                 self.hud.draw_columns(picture, &zones);
                 self.tree.draw(picture, game, &zones);
-                if self.hud.is_free() && !self.covered() {
-                    self.teach.draw(picture, &zones);
-                }
                 self.talk.draw(picture, shared, &zones);
                 if let Some(watch) = &self.watch {
                     watch.draw_edge(picture, still);

@@ -1,10 +1,9 @@
 //! One new idea in each of the first eleven levels: its line, what calls first, help after wrong taps.
 
-use kit::{Picture, Tone, text};
 use rules::{Command, Cover, Level, Purchase, Skill, Store, TileId, campaign, neighbours};
 
 use super::hand::Hand;
-use super::hud::{Chosen, Zones};
+use super::hud::Chosen;
 use super::pause::HOLD;
 use super::signs::Sign;
 use super::{Begin, Play};
@@ -20,8 +19,6 @@ const WRONG: u32 = 2;
 const HIGHEST: u32 = 3;
 /// The ideas that begin with a pipe: until it is learnt nothing calls on the planet.
 const PIPES: [&str; 6] = ["learn", "guard", "harvest", "deep", "crossing", "again"];
-/// The width of the places 1 to 3.
-const ROOM: i32 = 156;
 
 /// What was tapped and had no answer.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -36,11 +33,9 @@ pub(crate) enum Missed {
 pub(crate) struct Teach {
     idea: String,
     line: String,
-    /// The way to the skills stands where the line would: there the line comes only as help.
-    skills: bool,
     /// Nothing was done in this level yet.
     fresh: bool,
-    /// The line is there, as long as its places are free.
+    /// The line is there, as long as nothing else is written in its place.
     shown: bool,
     quiet: f64,
     wrong: u32,
@@ -56,21 +51,19 @@ impl Teach {
             return Self::default();
         };
         let fresh = game.kept().is_empty();
-        let skills = !game.state().skills.is_empty();
         Self {
             line: level.line.as_deref().unwrap_or(HOLD).to_owned(),
             fresh,
-            shown: fresh && !skills,
-            skills,
+            shown: fresh,
             idea: level.idea.clone().unwrap_or_default(),
             ..Self::default()
         }
     }
 
-    /// Any tap or key. It puts the line away that covers the way to the skills.
+    /// Any tap or key. Only the line of a level that has just begun outlives it.
     pub fn touched(&mut self) {
         self.quiet = 0.0;
-        self.shown &= !(self.fresh && self.skills);
+        self.shown &= self.fresh;
     }
 
     /// A command was carried out.
@@ -104,11 +97,6 @@ impl Teach {
         }
     }
 
-    /// The line of a level that has just begun keeps its places.
-    pub fn is_first(&self) -> bool {
-        self.fresh && self.shown && !self.line.is_empty()
-    }
-
     /// Goes on by some seconds. True if the line came.
     pub fn step(&mut self, game: &Match, seconds: f64) -> bool {
         if !own_turn(game) {
@@ -123,7 +111,7 @@ impl Teach {
 
     /// Seconds until the line comes back.
     pub fn next(&self, game: &Match) -> Option<f64> {
-        let waits = !self.shown && !self.line.is_empty() && own_turn(game);
+        let waits = self.quiet < QUIET && !self.line.is_empty() && own_turn(game);
         waits.then_some(QUIET - self.quiet)
     }
 
@@ -156,29 +144,10 @@ impl Teach {
         }
     }
 
-    /// The line, one row for each sentence, in the places 1 to 3.
-    pub fn draw(&self, picture: &mut Picture, zones: &Zones) {
-        if !self.shown {
-            return;
-        }
-        let (first, second) = rows(&self.line);
-        let height = text::line_height(false);
-        let last = zones.height - zones.bottom - if zones.upright { 40 } else { 20 };
-        for (row, y) in [(Some(first), if second.is_some() { last - height } else { last }), (second, last)] {
-            let Some(row) = row else { continue };
-            if zones.upright {
-                text::centred(picture, row, (zones.width + 1) / 2, y, false, Tone::Night);
-            } else {
-                text::line(picture, row, 64, y, false, Tone::Night);
-            }
-        }
-    }
-}
-
-fn rows(line: &str) -> (&str, Option<&str>) {
-    match line.split_once(". ") {
-        Some((first, second)) => (&line[..=first.len()], Some(second)),
-        None => text::broken(line, ROOM, false),
+    /// The line, if it is wanted now. `holds`: something is in hand, and that is told first for a while.
+    pub fn says(&self, holds: bool) -> Option<&str> {
+        let wanted = self.shown && (!holds || self.quiet >= QUIET);
+        Some(self.line.as_str()).filter(|line| wanted && !line.is_empty())
     }
 }
 
@@ -255,10 +224,11 @@ pub(crate) const SCENES: &[Scene] = &[
 mod tests {
     use std::collections::BTreeSet;
 
+    use kit::Tone;
     use rules::legal;
 
     use super::*;
-    use crate::play::hud::{Hud, Press};
+    use crate::play::hud::{Hud, Press, Zones};
     use crate::play::signs;
     use crate::{Game, Input, Screen};
 
@@ -382,7 +352,7 @@ mod tests {
         game.input(Input::Screen(PHONE));
         game.frame(0.0);
         let written = |game: &Game| {
-            let places = (450..560).flat_map(|y| (60..200).map(move |x| (x, y)));
+            let places = (95..115).flat_map(|y| (10..190).map(move |x| (x, y)));
             places.filter(|&(x, y)| game.picture().at(x, y) == Some(Tone::Night)).count() > 0
         };
         assert!(written(&game));
@@ -402,17 +372,6 @@ mod tests {
         shared.save.playing = Some(start());
         let teach = Teach::of(&shared);
         (start(), teach)
-    }
-
-    #[test]
-    fn every_line_fits_between_undo_and_end() {
-        for line in campaign().iter().filter_map(|level| level.line.as_deref()).chain([HOLD]) {
-            let (first, second) = rows(line);
-            assert!(
-                text::width(first, false).max(second.map_or(0, |row| text::width(row, false))) <= ROOM,
-                "{line}"
-            );
-        }
     }
 
     #[test]

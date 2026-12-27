@@ -110,8 +110,6 @@ pub(crate) enum Chosen {
 pub(crate) enum Way {
     /// The way to the skills.
     Open,
-    /// The line of the level comes first.
-    Line,
     /// The skills are on the screen, so no column is.
     Taken,
 }
@@ -427,8 +425,7 @@ impl View<'_> {
             Some(_) => self.purchases(zones),
             None => {
                 let [one, two, three] = Loss::ALL.map(|loss| self.loss(zones, loss));
-                let way = if self.way == Way::Open { self.skills(zones) } else { None };
-                [one, two.or(way), three]
+                [one, two.or(self.skills(zones)), three]
             }
         };
         [Some(self.undo(zones)), one, two, three, Some(self.end(zones))]
@@ -681,11 +678,6 @@ impl Hud {
             let x = zones.column(place) + at(self.shaken).map_or(0, motion::shake);
             Column { light, ring, ..stand.column.clone() }.draw(picture, x, slot.height() + touch);
         }
-    }
-
-    /// Nothing stands in the places 1 to 3, not even on its way.
-    pub fn is_free(&self) -> bool {
-        self.slots[1..4].iter().all(|slot| slot.stand.is_none())
     }
 
     /// The column that has just refused a tap.
