@@ -127,8 +127,8 @@ Eight systems, 16 planets. Picture: [phone](interface/map-phone.png), [desktop](
 | Tuff | Stolpen | Land, ore, units | Panels | 2, 14 | blue random 0 | 60 % for 1 turn | Blue has 60 % first | 8 |
 | Tuff | Garni | Energy, upkeep, going dark, the first skill | Rank 2 | 3, 22 | blue random 20 | 60 % for 2 turns | Too many units: they go dark, and Blue takes the land | 10 |
 | Tuff | Fingal | Ranks, taking a base, a cut | Drill | 3, 26 | blue short 40, Rank 2 | 60 % for 3 turns, or no other base left | Rank 2 takes the base | 12 |
-| Flint | Hirtstein | Land beside a unit is closed | Guard | 4, 32 | blue short 40, Rank 2, Guard | 60 % for 3 turns | Blue closes the middle first | 13 |
-| Flint | Causeway | What cannot be beaten can be starved | Rank 3 | 4, 36 | blue short 50, Rank 2, Guard, Rank 3 | the same | One unit of rank 3 walks through | 15 |
+| Flint | Hirtstein | Land beside a unit is closed | Guard | 4, 31 | blue short 40, Rank 2, Guard | 60 % for 3 turns | Blue closes the middle first | 9 |
+| Flint | Causeway | What cannot be beaten can be starved | Rank 3 | 4, 35 | blue short 60, Rank 2, Guard, Rank 3 | the same | One unit of rank 3 walks through | 7 |
 | Amber | Alcantara | Water is no wall for him | Crossing | 4, 33 | blue greedy 40, Panels, Crossing; he can learn Rank 2 | the same | He lands behind the front | 9 |
 | Amber | Reynisfjara | Energy buys speed | Again | 4, 35 | blue greedy 40, Panels, Crossing, Again; he can learn Rank 2 | the same | He takes two tiles for one | 12 |
 | Galena | Studlagil | Spires are ore | Harvest | 4, 41, a third spires | blue greedy 30, Drill, Harvest | the same | He clears the wood and buys the rest | 13 |
@@ -189,7 +189,7 @@ What he says at a loss is the same everywhere. The first line that fits:
 | Garni | Many units, little energy. Somebody will go dark. | A unit eats 1 energy a turn. A free tile gives 1. / You found panels. Pay ore to learn them, then build. | Rank 2 slept under this ice. It goes with you. |
 | Fingal | Blue has rank 2. Watch your base. | Rank 2 walks into bases. His can take yours. / Learn it, raise a unit, and take his first. | Three planets sing. The drill is yours, and four ways are open. |
 | Hirtstein | Blue closes the land beside his units. | No equal steps beside his units here. Go where none stands. | Guard. Now your land is as hard as his. |
-| Causeway | One rank 3 stands there. Nothing you have beats it. | Do not fight it. It eats 2 energy and 1 ore a turn. Cut his land. | Rank 3 is yours. Feed it well. |
+| Causeway | One rank 3 stands there. Nothing you have beats it. | Do not fight it. It eats 2 energy and 1 ore a turn. Cut the rock behind it. | Rank 3 is yours. Feed it well. |
 | Alcantara | Water between the lands. Blue steps over it. | He crosses one tile of water. You walk around, for now. | Crossing. One tile of water is no wall any more. |
 | Reynisfjara | Blue moves twice when he has the energy. | Each second move costs him more. Take his panels and he slows down. | Again. Spend energy, move twice. |
 | Studlagil | Spires all over. Blue lives on them. | He earns 2 ore for each spire he clears. Leave him few. | Harvest. Wild rock pays you now. |
