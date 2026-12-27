@@ -866,7 +866,8 @@ mod tests {
         game.input(Input::Release { id: 1, x, y });
         assert!(game.frame(0.02).next.is_some());
         assert_ne!(*game.picture(), before);
-        game.frame(0.3);
+        // The line has said why.
+        game.frame(3.0);
         assert_eq!(*game.picture(), before);
         assert_eq!(game.controls(), controls);
     }

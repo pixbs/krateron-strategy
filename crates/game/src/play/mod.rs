@@ -31,7 +31,7 @@ use crate::{Control, Input, Key, controls};
 use ending::{Ended, Ending};
 use hand::Hand;
 use hud::{Chosen, Hud, Press, Touch, View, Way, Zones};
-use line::Line;
+use line::{Line, Words};
 use lost::Loss;
 use motion::Motion;
 use pause::{Pause, Paused};
@@ -177,7 +177,7 @@ impl Play {
             self.stage = Some(Stage::new(&level.first));
         }
         self.teach = Teach::of(shared);
-        (self.line, self.small, self.talk) = Default::default();
+        (self.small, self.talk) = Default::default();
         self.ending = None;
         self.watch = None;
         self.fled.clear();
@@ -211,6 +211,7 @@ impl Play {
     fn press(&mut self, shared: &mut Shared, press: Press) {
         let Some(game) = &mut shared.save.playing else { return };
         self.hand.focus = None;
+        self.line.answer(None);
         let mut back = None;
         let command = match press {
             Press::Undo => {
@@ -270,6 +271,7 @@ impl Play {
     /// The pause has opened: nothing stays in hand, for the match may begin anew.
     fn stop(&mut self) {
         self.hand = Hand::default();
+        self.line = Line::default();
         self.hud = Hud::new();
         self.tree = Tree::default();
         self.moving = None;
@@ -320,6 +322,17 @@ impl Play {
     fn close(&mut self) {
         self.tree.close();
         self.changed = true;
+    }
+
+    /// What stands in the line now: the last answer, the column under the finger, help, what is chosen.
+    fn says(&self, game: &Match) -> Option<Words> {
+        if game.state().side != PLAYER || game.state().winner.is_some() {
+            return None;
+        }
+        let pressed = || line::pressed(game, &self.hand, self.hud.pressed());
+        let help = || self.teach.says(self.hand.chosen.is_some()).map(|text| Words::new("", text));
+        let chosen = || self.hand.chosen.map(|chosen| line::chosen(game, chosen));
+        self.line.note().or_else(pressed).or_else(help).or_else(chosen)
     }
 
     /// What the hand marks, and where the skill in hand counts.
@@ -386,6 +399,8 @@ impl Play {
         let Some(game) = &shared.save.playing else { return };
         let before = self.hand.chosen;
         let sends = self.hand.unit(game).is_some_and(|(_, side, _)| side == PLAYER);
+        let ready = |at: &TileId| game.state().tiles[*at].unit.is_some_and(|unit| !unit.acted);
+        let sent = self.hand.unit(game).filter(|_| sends).map(|(from, ..)| from).filter(ready);
         let command = self.hand.tap(game, tile);
         match (before, self.hand.chosen) {
             _ if command.is_some() => {}
@@ -396,8 +411,16 @@ impl Play {
             }
             _ => {}
         }
+        self.line.answer(None);
         if command.is_none() {
-            self.teach.tapped(game, tile, before, self.hand.chosen);
+            let now = self.hand.chosen;
+            self.teach.tapped(game, tile, before, now);
+            // The second tap on a thing only puts it away.
+            let again = |at: &TileId| {
+                now.is_none() && [Some(Chosen::Unit(*at)), Some(Chosen::Tile(*at))].contains(&before)
+            };
+            let tile = tile.filter(|at| !again(at));
+            self.line.answer(tile.and_then(|at| line::tapped(game, sent, at, now.is_some())));
         }
         self.act(shared, command);
     }
@@ -628,7 +651,7 @@ impl Place for Play {
         }
         if !self.covered()
             && let Some(stage) = &mut self.stage
-            && (self.line.input(shared, stage, input) || self.small.input(shared, stage, input))
+            && (self.line.input(shared, input) || self.small.input(shared, stage, input))
         {
             if let Some(watch) = &mut self.watch {
                 watch.touch(stage, input, None);
@@ -645,6 +668,7 @@ impl Place for Play {
                 if let (Input::Release { .. }, Some(place)) = (input, self.hud.refused()) {
                     shared.output.sounds.push(Sound::No);
                     self.teach.wrong(Missed::Column(place));
+                    self.line.answer(line::refused(game, &self.hand, place).map(|words| (words, false)));
                 }
             }
             Touch::Past => {
@@ -704,7 +728,8 @@ impl Place for Play {
             fresh |= self.small.step(shared, stage, seconds);
             fresh |= self.talk.step(shared, stage, seconds);
         }
-        fresh |= self.line.show(self.teach.says(self.hand.chosen.is_some()));
+        self.line.step(seconds);
+        fresh |= self.line.show(self.says(game));
         self.hud.comes = self.moving.as_ref().and_then(Motion::comes);
         // His edge grows and his way lies there longer and longer.
         fresh |= moves || watches;
@@ -771,7 +796,7 @@ impl Place for Play {
         };
         let planet = self.stage.as_ref().filter(|_| !paused).and_then(Stage::next);
         let parts =
-            [self.teach.next(game), self.line.next(shared), self.small.next(shared), self.talk.next(shared)];
+            [self.teach.next(game), self.line.next(), self.small.next(shared), self.talk.next(shared)];
         let parts = parts.into_iter().filter(|_| !paused);
         let next = [waits, planet].into_iter().chain(parts).flatten().reduce(f64::min);
         Frame { fresh, next, go: self.go.take() }
