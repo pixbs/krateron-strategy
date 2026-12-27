@@ -5,6 +5,7 @@ use kit::{Picture, motion};
 use rules::{Purchase, Rank, TileId};
 
 use super::hand::Hand;
+use super::lost::{self, Loss};
 use super::stage::Stage;
 use crate::match_::{Match, PLAYER};
 
@@ -68,6 +69,12 @@ pub(crate) fn signs(game: &Match, hand: &Hand, pointed: Option<Purchase>) -> Vec
     if hand.chosen.is_none() {
         let bases = answers.useful.bases.iter().filter(|at| !signs.iter().any(|sign| sign.at == **at));
         signs.extend(bases.map(own("ore", Moves::Hops)).collect::<Vec<_>>());
+    }
+    let lost = lost::open(game).map_or(Vec::new(), |lost| Loss::ALL.map(|loss| loss.tiles(lost)).concat());
+    for at in lost {
+        if !signs.iter().any(|sign| sign.at == at) {
+            signs.push(own("rubble", Moves::Not)(&at));
+        }
     }
     signs
 }

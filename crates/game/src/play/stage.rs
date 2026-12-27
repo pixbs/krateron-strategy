@@ -75,6 +75,8 @@ pub(crate) struct Stage {
     chosen: Option<TileId>,
     /// Tiles of the planet that have to come into sight.
     wanted: Vec<usize>,
+    /// So many times as fast as usual the planet turns there.
+    hurry: u32,
     /// Something changed that the picture does not show yet.
     stale: bool,
     still: bool,
@@ -115,6 +117,7 @@ impl Stage {
             aside: (0., 1.),
             chosen: None,
             wanted: Vec::new(),
+            hurry: 1,
             stale: true,
             still: false,
             mouse: false,
@@ -185,7 +188,9 @@ impl Stage {
     pub fn tap(&mut self, input: Input) -> Option<Tap> {
         let room = self.room?;
         let to = |x: f32, y: f32| (x - room.x as f32, y - room.y as f32);
-        self.untouched &= !matches!(input, Input::Press { .. } | Input::Wheel { .. } | Input::Key(_));
+        if matches!(input, Input::Press { .. } | Input::Wheel { .. } | Input::Key(_)) {
+            (self.untouched, self.hurry) = (false, 1);
+        }
         match input {
             Input::Press { id, x, y } => {
                 let (x, y) = to(x, y);
@@ -241,7 +246,8 @@ impl Stage {
         self.time += seconds;
         let glows = !still && beat(self.time) != before;
         // Each of them has to go on, whatever the others say.
-        let changed = [self.control.step(seconds), self.globe.step(seconds as f32), glows, self.stale];
+        let turned = (0..self.hurry).fold(false, |turned, _| self.control.step(seconds) || turned);
+        let changed = [turned, self.globe.step(seconds as f32), glows, self.stale];
         if !changed.contains(&true) {
             return false;
         }
@@ -279,7 +285,6 @@ impl Stage {
 
 impl Stage {
     /// Where a tile lies in the last picture, or a place so many units above it. None if it is turned away.
-    #[allow(dead_code, reason = "only the tests of a match ask, until movements do, in issue 20")]
     pub fn at(&self, id: TileId, high: f64) -> Option<[i32; 2]> {
         self.inside(self.globe.at(self.places[id], high)?)
     }
@@ -295,7 +300,13 @@ impl Stage {
 
     /// The planet turns by the least that shows this tile.
     pub fn turn_to(&mut self, id: TileId) {
-        self.wanted = vec![self.places[id]];
+        self.follow(&[id], 1);
+    }
+
+    /// The same for some tiles, so many times as fast.
+    pub fn follow(&mut self, ids: &[TileId], hurry: u32) {
+        self.wanted = ids.iter().map(|id| self.places[*id]).collect();
+        self.hurry = hurry;
         self.stale = true;
     }
 

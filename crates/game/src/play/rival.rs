@@ -1,5 +1,463 @@
-//! The rival's turn.
+//! The rival's turn: the planet turns to each move that touches the player, and none of them takes long.
 
+use std::cmp::Ordering;
+
+use kit::{Picture, Tone};
+use planet::build::marks::Marks;
+use rules::{Command, Event, Goal, Level, Logic, Rank, Rival, Side, State, TileId, Unit, campaign};
+
+use super::hand::{self, Hand};
+use super::motion::Motion;
+use super::stage::{Stage, Tap};
+use super::{Begin, Play};
+use crate::match_::{Ahead, Match, PLAYER};
+use crate::place::{Frame, Place, Shared};
 use crate::scenes::Scene;
+use crate::{Control, Input};
 
-pub(crate) const SCENES: &[Scene] = &[];
+/// Seconds for a move, and for all moves of a side; a little less than the 8 that are promised, for the last picture.
+const MOVE: f64 = 0.9;
+const TURN: f64 = 7.7;
+/// A tap makes it so many times as fast.
+const FASTER: f64 = 3.0;
+/// The most stones of a way, so many pixels apart at least, and the seconds from one to the next. With less motion the way lies there whole.
+const STONES: usize = 12;
+const APART: f64 = 8.0;
+const STONE: f64 = 0.025;
+const WHOLE: f64 = 0.6;
+/// The planet has turned so long after a move began on it. What is taken falls apart right after that.
+const TURNED: f64 = 0.25;
+/// No flight of the camera takes longer.
+const FLIGHT: f64 = 1.2;
+/// So wide is the edge, and it grows by one so many times a second.
+const EDGE: i32 = 4;
+const GROWS: f64 = 12.0;
+
+/// One move on the screen, or some that do not touch the player.
+struct Step {
+    motion: Motion,
+    /// Commands of the rival it stands for.
+    count: usize,
+    /// From where to where a unit goes.
+    way: Option<[TileId; 2]>,
+    /// What the planet turns to.
+    look: Vec<TileId>,
+    /// Seconds before the first picture of the motion.
+    lead: f64,
+    long: f64,
+    /// How fast its time runs, and its time.
+    rate: f64,
+    time: f64,
+    shown: bool,
+}
+
+/// The player looks on.
+#[derive(Default)]
+pub(crate) struct Watch {
+    side: Option<Side>,
+    /// Seconds since this side began, and since the first one did.
+    time: f64,
+    edge: f64,
+    step: Option<Step>,
+    fast: bool,
+    /// The player has turned the planet: it stays with him until his own turn.
+    free: bool,
+    down: bool,
+}
+
+impl Watch {
+    /// The movement that is on the planet now.
+    pub fn motion(&self) -> Option<&Motion> {
+        self.step.as_ref().filter(|step| step.shown).map(|step| &step.motion)
+    }
+
+    /// A touch that went to the planet, and the tap it was.
+    pub fn touch(&mut self, stage: &mut Stage, input: Input, tap: Option<Tap>) {
+        match input {
+            Input::Press { .. } => self.down = true,
+            Input::Release { .. } if tap.is_some() => self.hurry(stage),
+            Input::Release { .. } => self.free |= self.down,
+            Input::Wheel { .. } | Input::Key(_) => self.free = true,
+            _ => {}
+        }
+    }
+
+    pub fn hurry(&mut self, stage: &mut Stage) {
+        if !self.fast {
+            self.fast = true;
+            if let Some(step) = &mut self.step {
+                step.rate *= FASTER;
+            }
+        }
+        self.look(stage);
+    }
+
+    fn look(&self, stage: &mut Stage) {
+        if let Some(step) = self.step.as_ref().filter(|step| !self.free && !step.look.is_empty()) {
+            let left = (step.lead + TURNED - step.time).max(0.01) / step.rate;
+            stage.follow(&step.look, (FLIGHT / left).ceil() as u32);
+        }
+    }
+
+    /// Goes on by some seconds: one more command is chosen, and what was chosen is shown. `speed`: 1 to 3, the setting.
+    pub fn step(&mut self, game: &mut Match, stage: &mut Stage, seconds: f64, speed: u8, still: bool) {
+        // After a pause it goes on where it stood.
+        let seconds = seconds.min(0.1);
+        game.think();
+        self.edge += seconds;
+        if self.side != Some(game.state().side) {
+            (self.side, self.time, self.step) = (Some(game.state().side), 0.0, None);
+        }
+        self.time += seconds;
+        // The match may have begun anew behind the pause.
+        if self.step.as_ref().is_some_and(|step| step.count > game.ahead().len()) {
+            self.step = None;
+        }
+        if self.step.is_none() {
+            self.begin(game, stage, speed, still);
+        }
+        let Some(step) = &mut self.step else { return };
+        step.time += seconds * step.rate;
+        let over = step.time >= step.long - 1e-6;
+        let before = (step.time - seconds * step.rate - step.lead).max(0.0);
+        let new = step.motion.step(if over { step.long } else { (step.time - step.lead).max(0.0) - before });
+        if new || over || (step.time >= step.lead && !step.shown) {
+            step.shown = true;
+            step.motion.show(stage, &Marks::default());
+        }
+        if over {
+            (0..step.count).for_each(|_| drop(game.rival()));
+            self.step = None;
+        }
+    }
+
+    fn begin(&mut self, game: &mut Match, stage: &mut Stage, speed: u8, still: bool) {
+        // What nobody can see takes no time.
+        while game.ahead().front().is_some_and(|first| places(first).is_empty()) {
+            game.rival();
+        }
+        let quiet: Vec<bool> = {
+            let states = std::iter::once(game.state()).chain(game.ahead().iter().map(|ahead| &ahead.next));
+            let seen = states.zip(game.ahead()).filter(|(_, ahead)| !places(ahead).is_empty());
+            seen.map(|(before, ahead)| touched(before, ahead).is_empty()).collect()
+        };
+        if quiet.is_empty() {
+            return;
+        }
+        let slot = MOVE / f64::from(speed) / if self.fast { FASTER } else { 1.0 };
+        let left = (TURN - self.time).max(0.0);
+        let together = quiet.len() as f64 * slot > left && quiet[0];
+        let count = if together { quiet.iter().take_while(|quiet| **quiet).count() } else { 1 };
+        let groups = 1 + quiet.windows(2).filter(|pair| !(pair[0] && pair[1])).count();
+        let steps = if quiet.len() as f64 * slot > left { groups } else { quiet.len() };
+        let slot = slot.min(left / steps as f64).max(0.02);
+        let (first, last) = (&game.ahead()[0], &game.ahead()[count - 1]);
+        let way = match first.command {
+            Command::Move { from, to } if count == 1 => Some([from, to]),
+            _ => None,
+        };
+        let events: Vec<Event> =
+            game.ahead().iter().take(count).flat_map(|ahead| ahead.events.clone()).collect();
+        let motion = Motion::new(game.state(), &last.next, &events, still || count > 1);
+        let lead = match way {
+            Some(_) if still => WHOLE,
+            Some(_) => STONE * STONES as f64,
+            None if count > 1 => 0.0,
+            None => TURNED,
+        };
+        let natural = lead + motion.long();
+        let rate = (natural / slot).max(1.0);
+        let look = if count > 1 { Vec::new() } else { look(game.state(), first) };
+        let long = natural.max(slot * rate);
+        self.step = Some(Step { motion, count, way, look, lead, long, rate, time: 0.0, shown: false });
+        self.look(stage);
+    }
+
+    /// The way of a unit, over the planet.
+    pub fn draw_way(&self, picture: &mut Picture, stage: &Stage) {
+        let (Some(step), Some(side)) = (&self.step, self.side) else { return };
+        let Some(ends) = step.way.map(|ends| ends.map(|at| stage.at(at, 1.0).zip(stage.at(at, 27.0)))) else {
+            return;
+        };
+        let [Some((from, high_from)), Some((to, high_to))] = ends else { return };
+        let laid = if step.lead == WHOLE { STONES } else { (step.time / STONE) as usize + 1 };
+        let far = f64::from(to[0] - from[0]).hypot(f64::from(to[1] - from[1]));
+        let stones = ((far / APART) as usize).clamp(2, STONES);
+        for k in 1..=laid.min(stones) {
+            let t = k as f64 / (stones + 1) as f64;
+            let [x, y] = [0, 1].map(|i| {
+                let between = |a: [i32; 2], b: [i32; 2]| f64::from(a[i]) + f64::from(b[i] - a[i]) * t;
+                let (low, high) = (between(from, to), between(high_from, high_to));
+                (low + (high - low) * t * (1.0 - t) + 0.5).floor() as i32
+            });
+            picture.fill(x - 2, y - 2, 5, 5, Tone::Night);
+            picture.fill(x - 1, y - 1, 3, 3, Tone::side(side as u8));
+        }
+    }
+
+    /// The edge of the screen belongs to the side whose turn it is. Its cuts come again every 52 pixels.
+    pub fn draw_edge(&self, picture: &mut Picture, still: bool) {
+        let Some(side) = self.side else { return };
+        let wide = if still { EDGE } else { ((self.edge * GROWS) as i32).min(EDGE) };
+        let cuts = side as i32;
+        let cut = |along: i32| {
+            let from = along % 52 - 26 + 2 * cuts;
+            (0..4 * cuts).contains(&from) && from % 4 < 2
+        };
+        let (width, height) = (picture.width as i32, picture.height as i32);
+        for y in 0..height {
+            let beside = y.min(height - 1 - y);
+            // Only the edge is walked over, not the picture.
+            let ends = if beside > wide { wide + 1 } else { width - width / 2 };
+            for x in (0..ends).chain(width - ends..width) {
+                let across = x.min(width - 1 - x);
+                let (deep, along) = match across.cmp(&beside) {
+                    Ordering::Less => (across, y),
+                    _ => (beside, x),
+                };
+                if deep <= wide {
+                    let night = deep == wide || cut(along);
+                    picture.set(x, y, if night { Tone::Night } else { Tone::side(side as u8) });
+                }
+            }
+        }
+    }
+}
+
+/// Where a command is seen.
+fn places(ahead: &Ahead) -> Vec<TileId> {
+    let mut places = Vec::new();
+    for event in &ahead.events {
+        match *event {
+            Event::Taken { at, .. }
+            | Event::Moved { to: at, .. }
+            | Event::Claimed { at, .. }
+            | Event::Cleared { at, .. }
+            | Event::BaseTaken { at, .. }
+            | Event::BaseMoved { to: at, .. }
+            | Event::BaseFounded { at, .. }
+            | Event::Joined { gone: at, .. }
+            | Event::Made { at, .. }
+            | Event::Ranked { at, .. }
+            | Event::Dark { at, .. }
+            | Event::Spread { to: at, .. } => places.push(at),
+            Event::Fell { ref tiles, .. } => places.extend(tiles),
+            Event::Idle { .. } | Event::Income { .. } | Event::Turn { .. } | Event::Won { .. } => {}
+        }
+    }
+    places
+}
+
+/// Tiles of the player that a command changes.
+fn touched(before: &State, ahead: &Ahead) -> Vec<TileId> {
+    places(ahead).into_iter().filter(|at| before.tiles[*at].side == Some(PLAYER)).collect()
+}
+
+/// What the player has to see of it.
+fn look(before: &State, ahead: &Ahead) -> Vec<TileId> {
+    let mut look = touched(before, ahead);
+    if look.is_empty() {
+        look = places(ahead);
+    }
+    look.sort_unstable();
+    look.dedup();
+    look
+}
+
+/// A side that will win with its next turn if it keeps its land.
+pub(crate) fn calls(state: &State) -> Option<Side> {
+    let Goal::Land { turns, .. } = state.goal else { return None };
+    let near = |side: &Side| *side != PLAYER && turns > 1 && state.streak[*side as usize] + 1 == turns;
+    state.sides.iter().copied().find(near)
+}
+
+/// A match in which blue has the turn. A still picture shows him when his way lies there and the tile is taken.
+struct Moment {
+    play: Play,
+    begun: bool,
+}
+
+impl Place for Moment {
+    fn input(&mut self, shared: &mut Shared, input: Input) {
+        self.play.input(shared, input);
+    }
+
+    fn frame(&mut self, shared: &mut Shared, seconds: f64, picture: &mut Picture) -> Frame {
+        if shared.still && !self.begun {
+            for _ in 0..7 {
+                self.play.frame(shared, 0.1, picture);
+            }
+        }
+        self.begun = true;
+        self.play.frame(shared, seconds, picture)
+    }
+
+    fn controls(&self, shared: &Shared) -> Vec<Control> {
+        self.play.controls(shared)
+    }
+}
+
+/// Blue has his turn, and nothing but an attack in mind.
+pub(crate) fn attack(red: &str) -> Match {
+    let blue = Rival { side: Side::Blue, hostility: 100, logic: Logic::Greedy };
+    let mut first = hand::land(red);
+    let strong = |unit: Unit| Unit { rank: Rank::Two, ..unit };
+    first.tiles[87].unit = first.tiles[87].unit.map(strong);
+    let level = Level { first, rivals: vec![blue], ..campaign().swap_remove(10) };
+    let mut game = Match::start(&level);
+    game.send(Command::End).expect("the turn can always end");
+    game
+}
+
+pub(crate) const SCENES: &[Scene] = &[("rival", || {
+    let game = attack("red 6 38-42 63\nred rank1 38! 39!\npanels 41\nstore 40 5 7");
+    Box::new(Moment { play: Play::new(Begin::Scene(Box::new(game)), Hand::default()), begun: false })
+})];
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::Screen;
+
+    const FRAME: f64 = 1.0 / 20.0;
+
+    /// A match on the screen of a phone while blue has his turn.
+    struct Table {
+        shared: Shared,
+        play: Play,
+        picture: Picture,
+        seconds: f64,
+    }
+
+    impl Table {
+        fn new(game: Match) -> Self {
+            let mut shared = Shared::new(None);
+            shared.screen =
+                Screen { width: 780, height: 1688, density: 2.0, covered: [47.0, 0.0, 34.0, 0.0] };
+            let picture = shared.screen.picture();
+            let play = Play::new(Begin::Scene(Box::new(game)), Hand::default());
+            Self { shared, play, picture, seconds: 0.0 }
+        }
+
+        fn frame(&mut self) {
+            self.play.frame(&mut self.shared, FRAME, &mut self.picture);
+            self.seconds += FRAME;
+        }
+
+        fn game(&self) -> &Match {
+            self.shared.save.playing.as_ref().unwrap()
+        }
+
+        fn runs(&self) -> bool {
+            self.game().state().side != PLAYER
+        }
+
+        /// A finger goes down on the sky, so far to the right and up.
+        fn finger(&mut self, far: f32) {
+            let (id, x, y) = (1, 300.0, 700.0);
+            self.play.input(&mut self.shared, Input::Press { id, x, y });
+            self.play.input(&mut self.shared, Input::Move { id, x: x + far, y });
+            self.play.input(&mut self.shared, Input::Release { id, x: x + far, y });
+        }
+
+        /// To the end of the turn.
+        fn end(&mut self) {
+            while self.runs() {
+                self.frame();
+            }
+        }
+    }
+
+    /// Two halves of a planet. Along the border blue has units that take whatever stands there.
+    fn war() -> Match {
+        let blue = Rival { side: Side::Blue, hostility: 60, logic: Logic::Greedy };
+        let text = "planet 4\nland 0-161\nsides red blue\nred 0-80\nblue 81-161\nbase 5 150\n\
+            store 5 0 90\nstore 150 90 90\nred rank1 40 44 48 52 56 60 64 68 72 76 80\n\
+            blue rank3 81-100\nblue rank2 101-125";
+        let first = text.parse().expect("the state of the test can be read");
+        let level = Level { first, rivals: vec![blue], ..campaign().swap_remove(10) };
+        let mut game = Match::start(&level);
+        game.send(Command::End).unwrap();
+        game
+    }
+
+    /// The same turn without a screen: how many commands, and the state after it.
+    fn plain(mut game: Match) -> (usize, State) {
+        let mut count = 0;
+        while game.rival().is_some() {
+            count += 1;
+        }
+        (count, game.state().clone())
+    }
+
+    #[test]
+    fn a_long_turn_takes_8_seconds_and_every_loss_is_in_sight() {
+        let (count, end) = plain(war());
+        assert!(count >= 40, "{count} commands");
+        let mut table = Table::new(war());
+        table.frame();
+        // Units that went dark with the player's own end do not count.
+        let losses = |table: &Table| [&table.game().lost().units[..], &table.game().lost().land].concat();
+        let own = losses(&table).len();
+        let mut seen = own;
+        while table.runs() {
+            let before = losses(&table);
+            table.frame();
+            let after = losses(&table);
+            for at in after.into_iter().filter(|at| !before.contains(at)) {
+                let place = table.play.stage.as_ref().unwrap().at(at, 0.0);
+                let free = |[x, y]: [i32; 2]| (0..260).contains(&x) && (52..460).contains(&y);
+                assert!(place.is_some_and(free), "{at} lies at {place:?} after {} s", table.seconds);
+                seen += 1;
+            }
+        }
+        let seen = seen - own;
+        assert!(seen > 10, "{seen} losses");
+        assert!(table.seconds <= 8.0, "{} seconds", table.seconds);
+        assert_eq!(*table.game().state(), end);
+    }
+
+    #[test]
+    fn a_turn_goes_on_after_the_game_was_away() {
+        let (_, end) = plain(war());
+        let mut table = Table::new(war());
+        (0..60).for_each(|_| table.frame());
+        let text = table.shared.save.to_string();
+        // Long away, then back where it stood.
+        table.play.frame(&mut table.shared, 600.0, &mut table.picture);
+        assert!(table.runs());
+        table.end();
+        assert_eq!(*table.game().state(), end);
+        // The kept text knows nothing of the open turn, so all of it comes again.
+        assert!(!text.contains("move"));
+    }
+
+    #[test]
+    fn a_tap_is_faster_and_a_drag_keeps_the_planet() {
+        let turn = || attack("red 6 38-42 63\nred rank1 38 39 63\npanels 41\nstore 40 5 7");
+        let (mut plain, mut tapped) = (Table::new(turn()), Table::new(turn()));
+        [&mut plain, &mut tapped].into_iter().for_each(Table::frame);
+        tapped.finger(0.0);
+        [&mut plain, &mut tapped].into_iter().for_each(Table::end);
+        assert!(tapped.seconds < plain.seconds * 0.6, "{} and {}", tapped.seconds, plain.seconds);
+        let mut dragged = Table::new(war());
+        dragged.frame();
+        dragged.shared.still = true;
+        dragged.finger(120.0);
+        dragged.frame();
+        let place = |table: &Table| table.play.stage.as_ref().unwrap().at(40, 0.0);
+        let before = place(&dragged);
+        while dragged.runs() {
+            dragged.frame();
+            assert_eq!(place(&dragged), before);
+        }
+    }
+
+    #[test]
+    fn who_wins_next_calls_once() {
+        let mut state = hand::land("red 6 38-42\npanels 41\nstore 40 5 7");
+        state.goal = Goal::Land { percent: 60, turns: 3 };
+        assert_eq!(calls(&state), None);
+        state.streak[Side::Blue as usize] = 2;
+        assert_eq!(calls(&state), Some(Side::Blue));
+    }
+}

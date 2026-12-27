@@ -7,10 +7,11 @@ use kit::sprite::{Paint, Sheet, Sprite};
 use kit::store::{Stock, store};
 use kit::{Picture, Tone, motion};
 use rules::{
-    Command, Cover, DRILL_EATS, DRILL_GIVES, Event, Goal, Level, Purchase, Rank, Store, TileId, campaign,
-    forecast, income,
+    Command, Cover, DRILL_EATS, DRILL_GIVES, Event, Goal, Level, Purchase, Rank, Side, Store, TileId,
+    campaign, forecast, income,
 };
 
+use super::lost::{self, Loss};
 use crate::match_::{Match, PLAYER};
 use crate::place::{Frame, Place, Shared};
 use crate::scenes::Scene;
@@ -121,6 +122,8 @@ pub(crate) enum Press {
     /// To the next thing that is still ready.
     Go(TileId),
     Buy(Purchase),
+    /// To what was lost.
+    Look(Loss),
 }
 
 /// Whose a touch is.
@@ -220,6 +223,27 @@ impl View<'_> {
         })
     }
 
+    /// What the rival took, until a purchase or an own action wants the place.
+    fn loss(&self, zones: &Zones, loss: Loss) -> Option<Stand> {
+        let count = loss.tiles(lost::open(self.game)?).len();
+        let (sheet, picture, name, text) = match loss {
+            Loss::Units => (Sheet::Units, "unit-1", "Unit lost", signed(-(count as i32))),
+            Loss::Land => (Sheet::Tiles, "land", "Land lost", signed(-(count as i32))),
+            Loss::Bases => (Sheet::Tiles, "base", "Base moved", count.to_string()),
+        };
+        (count > 0).then(|| Stand {
+            column: Column {
+                state: Look::Lost,
+                tag: Some(Tag { price: vec![Piece::text(text)], change: Vec::new() }),
+                ..Column::new(sprite(sheet, picture), zones.big)
+            },
+            height: column::up(zones.big, zones.bottom),
+            name,
+            press: Some(Press::Look(loss)),
+            front: None,
+        })
+    }
+
     /// Unit 1, panels 2, drill 3, rank up in 2: a thing keeps its place for ever.
     fn purchases(&self, zones: &Zones) -> [Option<Stand>; 3] {
         let state = self.game.state();
@@ -312,11 +336,15 @@ impl View<'_> {
         if !self.own_turn() {
             return [const { None }; 5];
         }
-        let [one, two, three] = self.purchases(zones);
+        let [one, two, three] = match self.chosen {
+            Some(_) => self.purchases(zones),
+            None => Loss::ALL.map(|loss| self.loss(zones, loss)),
+        };
         [Some(self.undo(zones)), one, two, three, Some(self.end(zones))]
     }
 
-    fn draw_goal(&self, picture: &mut Picture, zones: &Zones) {
+    /// `calls`: a rival who will win if nobody stops him. His stones stand up, and his turns are lit.
+    fn draw_goal(&self, picture: &mut Picture, zones: &Zones, calls: Option<Side>) {
         let state = self.game.state();
         let answers = self.game.answers();
         let (middle, y) = ((zones.width + 1) / 2, zones.goal());
@@ -336,10 +364,10 @@ impl View<'_> {
                 let land = Land {
                     tiles,
                     sides: &sides,
-                    turn: state.side as u8,
+                    turn: calls.unwrap_or(state.side) as u8,
                     goal: Some((percent as i32 * tiles + 99) / 100),
                     turns: if turns > 1 { turns as i32 } else { 0 },
-                    held: held.streak[PLAYER as usize] as i32,
+                    held: held.streak[calls.unwrap_or(PLAYER) as usize] as i32,
                 };
                 land.draw(picture, middle, y, (zones.width - 24).min(217));
             }
@@ -468,6 +496,8 @@ pub(crate) struct Hud {
     /// The finger that is down, where it went down, and whether it is still there.
     held: Option<(u32, Spot, bool)>,
     over: Option<Spot>,
+    /// The rival whose stones stand up in the bar, though it is not his turn.
+    pub calls: Option<Side>,
     /// Columns that were let go or shake, and for how many milliseconds.
     released: Option<(usize, f64)>,
     shaken: Option<(usize, f64)>,
@@ -480,6 +510,7 @@ impl Hud {
             slots: std::array::from_fn(|_| slot.clone()),
             held: None,
             over: None,
+            calls: None,
             released: None,
             shaken: None,
         }
@@ -519,7 +550,7 @@ impl Hud {
     }
 
     pub fn draw(&self, picture: &mut Picture, view: &View, zones: &Zones) {
-        view.draw_goal(picture, zones);
+        view.draw_goal(picture, zones, self.calls);
         draw_store(picture, zones, &view.stocks(zones));
         if view.own_turn() {
             let [x, y, ..] = pause(zones);

@@ -1,6 +1,7 @@
 //! One match: whose turn, undo, rivals, what the screen asks at every moment. Draws nothing.
 
 use std::cell::OnceCell;
+use std::collections::VecDeque;
 
 use rivals::Mind;
 use rules::{
@@ -23,10 +24,19 @@ pub struct Match {
     undo: Vec<State>,
     /// The rival whose turn it is.
     mind: Option<Mind>,
+    ahead: VecDeque<Ahead>,
     lost: Lost,
     /// The match that was left for this one, until the first turn is over.
     before: Option<Box<Match>>,
     answers: OnceCell<Answers>,
+}
+
+/// What a rival has chosen but not done yet.
+pub struct Ahead {
+    pub command: Command,
+    pub events: Vec<Event>,
+    /// The state after it.
+    pub next: State,
 }
 
 /// What the player lost since the end of the last own turn, units that went dark at that end included.
@@ -79,6 +89,7 @@ impl Match {
             begun: 0,
             undo: Vec::new(),
             mind: None,
+            ahead: VecDeque::new(),
             lost: Lost::default(),
             before: None,
             answers: OnceCell::new(),
@@ -149,9 +160,31 @@ impl Match {
         Ok(events)
     }
 
+    /// The rival whose turn it is chooses one more command, after those he has chosen. False: his turn has its end.
+    pub fn think(&mut self) -> bool {
+        let Some(mind) = self.mind.as_mut().filter(|_| self.state.winner.is_none()) else { return false };
+        let last = self.ahead.back();
+        if last.is_some_and(|last| last.command == Command::End || last.next.winner.is_some()) {
+            return false;
+        }
+        let state = last.map_or(&self.state, |last| &last.next);
+        let command = mind.choose(state);
+        let (next, events) = apply(state, command).expect("a rival gives legal commands");
+        self.ahead.push_back(Ahead { command, events, next });
+        true
+    }
+
+    /// What the rival will do next, as far as he knows it.
+    pub fn ahead(&self) -> &VecDeque<Ahead> {
+        &self.ahead
+    }
+
     /// The next command of the rival whose turn it is, already carried out. None: no rival's turn.
     pub fn rival(&mut self) -> Option<(Command, Vec<Event>)> {
-        let command = self.mind.as_mut()?.choose(&self.state);
+        if self.ahead.is_empty() {
+            self.think();
+        }
+        let Ahead { command, .. } = self.ahead.pop_front()?;
         let events = self.send(command).expect("a rival gives legal commands");
         Some((command, events))
     }

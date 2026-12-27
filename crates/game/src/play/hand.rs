@@ -174,10 +174,16 @@ fn builds(game: &Match) -> bool {
 const LAND: &str = "planet 3\nland 2 3 5 6 8 15 33-42 63 65 66 68 73 87 88\nsides red blue\nspires 15 66\n\
     blue 35 36 68 87\nbase 35\ndrill 68\npanels 36\nblue rank1 87";
 
+/// This land with what red has on it.
+pub(crate) fn land(red: &str) -> State {
+    let (red, store) = red.rsplit_once('\n').expect("the store is the last line");
+    let text = format!("{LAND}\n{red}\nbase 40\ndrill 6\npanels 42\n{store}");
+    text.parse().expect("a scene has a state that can be read")
+}
+
 /// `bought`: panels that were bought on tile 41 just now, so there is something to undo.
 fn scene(red: &str, ore: i32, bought: bool, hand: Hand) -> Box<dyn Place> {
-    let first = format!("{LAND}\n{red}\nbase 40\ndrill 6\npanels 42\nstore 40 {ore} 7").parse();
-    let first = first.expect("a scene has a state that can be read");
+    let first = land(&format!("{red}\nstore 40 {ore} 7"));
     let mut game = Match::start(&Level { first, ..campaign().swap_remove(10) });
     if bought {
         game.send(Command::Panels(41)).expect("a scene buys what it can pay");
