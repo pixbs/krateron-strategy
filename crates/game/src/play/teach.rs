@@ -189,23 +189,38 @@ fn scene(level: usize, change: fn(&mut Level), command: Option<Command>, hand: H
     Box::new(Play::new(Begin::Scene(Box::new(game)), hand))
 }
 
+/// The player's base and bare tiles in a level, lowest first, so that no scene names a tile by number.
+fn own(level: usize) -> (TileId, Vec<TileId>) {
+    let tiles = &campaign()[level - 1].first.tiles;
+    let mine = |cover| {
+        let fits = |at: &TileId| {
+            let tile = &tiles[*at];
+            tile.side == Some(PLAYER) && tile.cover == cover && tile.unit.is_none()
+        };
+        (0..tiles.len()).filter(fits).collect::<Vec<_>>()
+    };
+    (mine(Cover::Base)[0], mine(Cover::Empty))
+}
+
 pub(crate) const SCENES: &[Scene] = &[
     ("level-1", || Box::new(Play::start(0))),
     ("level-2", || {
-        let hand = Hand { chosen: Some(Chosen::Tile(2)), buying: Some(Purchase::Unit), ..Hand::default() };
+        let hand =
+            Hand { chosen: Some(Chosen::Tile(own(2).0)), buying: Some(Purchase::Unit), ..Hand::default() };
         scene(2, |_| {}, None, hand)
     }),
     ("level-5", || {
-        let hand = Hand { chosen: Some(Chosen::Tile(1)), ..Hand::default() };
+        let hand = Hand { chosen: Some(Chosen::Tile(own(5).0)), ..Hand::default() };
         scene(5, |_| {}, Some(Command::End), hand)
     }),
     ("income", || {
         let running = |level: &mut Level| {
-            level.first.tiles[1].cover = Cover::Panels;
-            level.first.tiles[7].cover = Cover::Drill;
-            level.first.stores.insert(5, Store { ore: 4, energy: 4 });
+            let (base, bare) = own(6);
+            level.first.tiles[bare[0]].cover = Cover::Panels;
+            level.first.tiles[bare[1]].cover = Cover::Drill;
+            level.first.stores.insert(base, Store { ore: 4, energy: 4 });
         };
-        scene(6, running, Some(Command::Panels(8)), Hand::default())
+        scene(6, running, Some(Command::Panels(own(6).1[2])), Hand::default())
     }),
 ];
 
@@ -372,9 +387,17 @@ mod tests {
             };
             (told(), told())
         };
-        assert_eq!(calls(4), (vec![("lamp", 8)], vec![("lamp", 8), ("ore", 42)]));
-        assert_eq!(calls(6), (vec![("ore", 5)], vec![("lamp", 6), ("ore", 5)]));
-        assert_eq!(calls(7), (vec![("lamp", 7)], vec![("lamp", 7), ("ore", 8)]));
+        let at = |level: usize| {
+            let tiles = &campaign()[level - 1].first.tiles;
+            let unit = |at: &TileId| tiles[*at].unit.is_some_and(|unit| unit.side == PLAYER);
+            ((0..tiles.len()).find(unit).unwrap(), own(level).0)
+        };
+        let (unit, base) = at(4);
+        assert_eq!(calls(4), (vec![("lamp", unit)], vec![("lamp", unit), ("ore", base)]));
+        let (unit, base) = at(6);
+        assert_eq!(calls(6), (vec![("ore", base)], vec![("lamp", unit), ("ore", base)]));
+        let (unit, base) = at(7);
+        assert_eq!(calls(7), (vec![("lamp", unit)], vec![("lamp", unit), ("ore", base)]));
     }
 
     #[test]
