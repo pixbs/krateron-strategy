@@ -70,18 +70,19 @@ How they are drawn: `docs/interface.md`, "Parts".
 
 Then six matches with everything open, 60 % for 3 turns:
 
-| # | n, land | Rivals: hostility, how they play | A good bot wins (bot) |
-|---|---|---|---|
-| 12 | 4, 68 | 30, random | always, 12 turns |
-| 13 | 5, 105 | two: 40, random | always, 15 |
-| 14 | 5, 108 | two: 40, greedy | always, 19 |
-| 15 | 4, 68 | 20, greedy | 90 %, 16 |
-| 16 | 5, 105 | two: 40, greedy | 70 %, 22 |
-| 17 | 6, 151 | two: 50, greedy | 73 %, 39 |
+| # | n, land | The place | Rivals: hostility, how they play | A good bot wins (bot) |
+|---|---|---|---|---|
+| 12 | 5, 68 | Two lands, one neck, a wall of spires with a gap | 30, random | 100 %, 12 turns |
+| 13 | 5, 81 | A ring around a sea, spires in all three ways | 40, random and short | 100 %, 16 |
+| 14 | 5, 72 | A mountain of spires in the middle, two large rivals | two: 80, short | 93 %, 23 |
+| 15 | 5, 70 | A ring around a sea, a wide way and a thin one | 25, greedy | 82 %, 16 |
+| 16 | 5, 81 | As 13 | two: 50, greedy | 71 %, 24 |
+| 17 | 6, 100 | Three arms that meet in one middle | two: 50, greedy | 68 %, 21 |
 
-- The bot numbers of 12 to 17 are from maps that still had panels and drills of nobody. Those are gone now, so measure again.
-- From random to greedy is a cliff: a simple player falls from 100 % to 0 to 20 % on the same map. `Logic::Short`, greedy with three commands a turn, is the step between: the simple player wins level 12 in 100 % against random, 75 % against short, 0 % against greedy (12 games each, a direction only).
-- **13 to 16 cannot be won by holding land as they are.** Islands that no unit reaches count as land: only 50, 53, 59 and 50 % can be reached. The maps lose those islands before anybody tunes them.
+- Each map is the same seen from every base, all land can be reached, every base lies within 50° of the middle. What differs is what a side starts with: ore, energy, land, units.
+- From random to greedy is a cliff. Short, greedy with three commands a turn, is the step between. The bot that follows the lights wins 12 in 98 %, 14 in 16 %, 17 never.
+- The ore a greedy rival starts with decides more than his hostility. Tune that first.
+- The warning before a rival wins: two pips, or twice the player's land, two turns before. So it was in every game the bots lost.
 - 13 and 16 share a map on purpose: the same place, a sharper rival.
 
 ## Three checks without a person
