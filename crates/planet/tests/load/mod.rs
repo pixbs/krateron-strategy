@@ -173,7 +173,7 @@ fn mesh(b: &mut Bytes) -> Mesh {
     });
     let count = b.u32() as usize;
     let panes = b.list(count, |b| Pane { at: b.vec3(), normal: b.vec3(), tile: b.u16() });
-    Mesh { points, faces, lines, panes }
+    Mesh { points, faces, lines, panes, stamps: Vec::new() }
 }
 
 pub fn shot(file: &[u8]) -> Shot {

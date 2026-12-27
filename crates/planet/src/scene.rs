@@ -145,12 +145,33 @@ pub struct Pane {
     pub tile: u16,
 }
 
+/// A small drawing in whole pixels, never scaled, turned or mirrored.
+#[derive(Debug)]
+pub struct Drawing {
+    /// Its upper left pixel, right of and above the one it stands on.
+    pub from: [i32; 2],
+    pub width: usize,
+    /// Row by row from the top; none where what lies behind stays.
+    pub pixels: Vec<Option<Colour>>,
+}
+
+/// A drawing that stands upright on its tile and faces the viewer, by day and by night.
+#[derive(Clone, Copy, Debug)]
+pub struct Stamp {
+    /// Where it stands on the ground.
+    pub at: Vec3,
+    pub tile: u16,
+    pub near: &'static Drawing,
+    pub far: &'static Drawing,
+}
+
 #[derive(Clone, Debug, Default)]
 pub struct Mesh {
     pub points: Vec<Point>,
     pub faces: Vec<Face>,
     pub lines: Vec<Line>,
     pub panes: Vec<Pane>,
+    pub stamps: Vec<Stamp>,
 }
 
 #[derive(Clone, Copy, Debug)]

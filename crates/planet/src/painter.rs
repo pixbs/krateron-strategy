@@ -56,6 +56,9 @@ impl Painter {
         for mesh in scene.layers {
             canvas.panes(&sight, &mesh.panes);
         }
+        for mesh in scene.layers {
+            canvas.stamps(&sight, &mesh.stamps);
+        }
         done("lines");
         self.colours.picture()
     }

@@ -3,9 +3,9 @@
 use std::collections::HashMap;
 
 use super::materials::Stuff;
-use super::sphere::{Ground, Point3, Tile, add, length, mul, sub, unit};
+use super::sphere::{Ground, Point2, Point3, Tile, add, length, mul, sub, unit};
 use super::world::small;
-use crate::{Colour, Face, Joints, Line, Mesh, Only, Pane, Point, Vec3};
+use crate::{Colour, Drawing, Face, Joints, Line, Mesh, Only, Pane, Point, Stamp, Vec3};
 
 /// More about a face, above all about a top.
 #[derive(Clone, Copy, Debug, Default)]
@@ -195,6 +195,12 @@ impl Maker {
         self.mesh.panes.push(Pane { at, normal, tile: self.tile });
     }
 
+    /// A drawing that stands on a place of the ground: the one for near, the one for far away.
+    pub fn stamp(&mut self, [x, y]: Point2, near: &'static Drawing, far: &'static Drawing) {
+        let at = small(self.ground.at([x, y, 0.]));
+        self.mesh.stamps.push(Stamp { at, tile: self.tile, near, far });
+    }
+
     /// A direction in the frame of the tile as one in space.
     fn turned(&self, [x, y, z]: Point3) -> Point3 {
         unit(add(add(mul(self.ground.x, x), mul(self.ground.y, y)), mul(self.ground.up, z)))
@@ -213,4 +219,5 @@ fn append(to: &mut Mesh, piece: &Mesh) {
     to.faces.extend(piece.faces.iter().map(|face| Face { first: face.first + shift, ..*face }));
     to.lines.extend_from_slice(&piece.lines);
     to.panes.extend_from_slice(&piece.panes);
+    to.stamps.extend_from_slice(&piece.stamps);
 }
