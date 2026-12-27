@@ -5,7 +5,7 @@ use kit::sprite::Sheet;
 use kit::{Picture, Tone, motion, text};
 use rules::Level;
 
-use super::hud::{Hud, Press, Touch, View, Zones};
+use super::hud::{Hud, Press, Touch, View, Way, Zones};
 use crate::match_::Match;
 use crate::place::{Frame, Go, Place, Shared};
 use crate::save::Settings;
@@ -311,7 +311,7 @@ impl Place for Edges {
             }
         }
         let (Some(hud), Some(game)) = (&mut self.hud, &mut shared.save.playing) else { return };
-        let view = View { game, chosen: None, buying: None };
+        let view = View { game, chosen: None, buying: None, way: Way::Open };
         match hud.touch(&view, &Zones::new(&shared.screen), input) {
             Touch::Tap(Press::Pause) => self.pause.open(),
             Touch::Tap(Press::Undo) => {
@@ -329,7 +329,7 @@ impl Place for Edges {
             self.hud = None;
             self.pause.draw(picture, shared, &zones);
         } else if let Some(game) = &shared.save.playing {
-            let view = View { game, chosen: None, buying: None };
+            let view = View { game, chosen: None, buying: None, way: Way::Open };
             let hud = self.hud.get_or_insert_with(Hud::new);
             moves |= hud.step(&view, &zones, seconds, shared.still);
             hud.draw(picture, &view, &zones);
@@ -341,7 +341,7 @@ impl Place for Edges {
         let zones = Zones::new(&shared.screen);
         match (&self.hud, &shared.save.playing) {
             (Some(hud), Some(game)) if !self.pause.is_open() => {
-                hud.controls(&View { game, chosen: None, buying: None }, &zones)
+                hud.controls(&View { game, chosen: None, buying: None, way: Way::Open }, &zones)
             }
             _ => self.pause.controls(shared, &zones),
         }

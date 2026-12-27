@@ -100,7 +100,7 @@ fn tile(state: &State, at: TileId) -> String {
     listed(&[land, cover, &unit, whose])
 }
 
-fn name(side: Side) -> &'static str {
+pub(crate) fn name(side: Side) -> &'static str {
     ["red", "yellow", "green", "blue"][side as usize]
 }
 

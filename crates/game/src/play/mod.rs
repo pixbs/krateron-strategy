@@ -8,6 +8,7 @@ pub(crate) mod motion;
 pub(crate) mod pause;
 pub(crate) mod rival;
 pub(crate) mod signs;
+pub(crate) mod skills;
 pub(crate) mod stage;
 pub(crate) mod teach;
 #[cfg(test)]
@@ -23,11 +24,12 @@ use crate::sound::{Ear, Sound};
 use crate::{Control, Input, Key, controls};
 use ending::{Ended, Ending};
 use hand::Hand;
-use hud::{Chosen, Hud, Press, Touch, Zones};
+use hud::{Chosen, Hud, Press, Touch, View, Way, Zones};
 use lost::Loss;
 use motion::Motion;
 use pause::{Pause, Paused};
 use rival::Watch;
+use skills::{Touched, Tree};
 use stage::{Room, Stage, Tap};
 use teach::{Missed, Teach};
 
@@ -45,6 +47,7 @@ pub(crate) struct Play {
     hud: Hud,
     pause: Pause,
     teach: Teach,
+    tree: Tree,
     /// What the player did last, as long as it moves.
     moving: Option<Motion>,
     /// It is a rival's turn.
@@ -101,6 +104,7 @@ impl Play {
             hud: Hud::new(),
             pause: Pause::default(),
             teach: Teach::default(),
+            tree: Tree::default(),
             moving: None,
             watch: None,
             calls: None,
@@ -163,6 +167,9 @@ impl Play {
         let Ok(mut events) = game.send(command) else { return shared.output.sounds.push(Sound::No) };
         self.teach.right();
         let mut sounds = self.ear.hear(&events);
+        if matches!(command, Command::Learn(..)) {
+            sounds.push(Sound::Build);
+        }
         // Income is not seen on the planet: nobody waits for it.
         events.retain(|event| !matches!(event, Event::Income { .. }));
         self.moving = Some(Motion::new(&before, game.state(), &events, shared.still));
@@ -202,6 +209,10 @@ impl Play {
                 None
             }
             Press::Buy(what) => self.hand.buy(game, what),
+            Press::Skills => {
+                self.tree.open(game);
+                None
+            }
             Press::Look(loss) => {
                 let next = self.looked.filter(|(last, _)| *last == loss).map_or(0, |(_, count)| count + 1);
                 self.looked = Some((loss, next));
@@ -226,9 +237,31 @@ impl Play {
     fn stop(&mut self) {
         self.hand = Hand::default();
         self.hud = Hud::new();
+        self.tree = Tree::default();
         self.moving = None;
         self.focus = None;
         self.changed = true;
+    }
+
+    fn view<'a>(&self, game: &'a Match) -> View<'a> {
+        let way = match () {
+            () if self.tree.is_there() => Way::Taken,
+            () if self.teach.is_first() => Way::Line,
+            () => Way::Open,
+        };
+        View { way, ..self.hand.view(game) }
+    }
+
+    /// What was done to the pipes. False if it was not for them.
+    fn learn(&mut self, shared: &mut Shared, touched: Touched) -> bool {
+        match touched {
+            Touched::Past => return false,
+            Touched::Held => {}
+            Touched::Chose => shared.output.sounds.push(Sound::Choose),
+            Touched::Refused => shared.output.sounds.push(Sound::No),
+            Touched::Learn(command) => self.act(shared, Some(command)),
+        }
+        true
     }
 
     /// What the columns leave is for the planet.
@@ -265,6 +298,9 @@ impl Play {
 
     fn tap(&mut self, shared: &mut Shared, tap: Tap) {
         self.changed |= self.moving.take().is_some();
+        if self.tree.is_open() {
+            return self.tree.close();
+        }
         let (Some(game), Some(stage)) = (&shared.save.playing, &mut self.stage) else { return };
         if game.state().side != PLAYER || game.state().winner.is_some() {
             return;
@@ -303,6 +339,11 @@ impl Play {
         let Some(game) = &shared.save.playing else { return };
         let own = game.state().side == PLAYER && game.state().winner.is_none();
         match key {
+            Key::Next | Key::Accept if self.tree.is_open() => {
+                let touched = if key == Key::Next { self.tree.next(game) } else { self.tree.learn(game) };
+                self.learn(shared, touched);
+            }
+            Key::Undo | Key::End if self.tree.is_open() => {}
             Key::Undo if own && game.can_undo() => self.press(shared, Press::Undo),
             Key::End if own => self.press(shared, Press::End),
             Key::Next if own => self.next(shared),
@@ -344,7 +385,7 @@ impl Play {
         } else if let Some(at) = self.focus {
             (x, y) = controls[at].finger(&shared.screen);
         }
-        self.hud.touch(&self.hand.view(game), &zones, Input::Hover { x, y });
+        self.hud.touch(&self.view(game), &zones, Input::Hover { x, y });
         self.changed = true;
     }
 
@@ -464,6 +505,9 @@ impl Place for Play {
             }
             return;
         }
+        if !open && self.tree.is_open() && input == Input::Key(Key::Back) {
+            return self.tree.close();
+        }
         match self.pause.input(shared, input) {
             Paused::Past => {}
             Paused::Held => {
@@ -489,7 +533,14 @@ impl Place for Play {
             return self.key(shared, key);
         }
         let Some(game) = &shared.save.playing else { return };
-        match self.hud.touch(&self.hand.view(game), &zones, input) {
+        if self.tree.is_open() {
+            let touched = self.tree.touch(game, &zones, input);
+            if self.learn(shared, touched) {
+                return;
+            }
+        }
+        let Some(game) = &shared.save.playing else { return };
+        match self.hud.touch(&self.view(game), &zones, input) {
             Touch::Tap(press) => self.press(shared, press),
             Touch::Held => {
                 if let (Input::Release { .. }, Some(place)) = (input, self.hud.refused()) {
@@ -542,7 +593,10 @@ impl Place for Play {
         fresh |= shared.stale || self.changed || self.moved || (!still && beat(self.time) != before);
         self.changed = false;
         let calls = self.call(seconds);
-        let view = self.hand.view(game);
+        if !paused {
+            moves |= self.tree.step(seconds, still);
+        }
+        let view = self.view(game);
         if !paused {
             moves |= calls | self.hud.step(&view, &zones, seconds, still);
         }
@@ -562,6 +616,8 @@ impl Place for Play {
             } else {
                 let mut signs = signs::signs(game, &self.hand, self.hud.pointed());
                 self.teach.first(game, &mut signs);
+                // Nothing is bought while the pipes stand there.
+                signs.retain(|sign| !self.tree.is_there() || sign.name != "ore");
                 signs::draw(
                     picture,
                     stage,
@@ -573,11 +629,13 @@ impl Place for Play {
                     watch.draw_way(picture, stage);
                 }
                 self.hud.draw(picture, &view, &zones);
-                if self.hud.is_free() {
+                self.tree.draw(picture, game, &zones);
+                if self.hud.is_free() && !self.tree.is_there() {
                     self.teach.draw(picture, &zones);
                 }
                 if let Some(watch) = &self.watch {
                     watch.draw_edge(picture, still);
+                    watch.draw_learnt(picture, &zones);
                 }
             }
         }
@@ -597,11 +655,16 @@ impl Place for Play {
         match &shared.save.playing {
             _ if self.pause.is_open() => self.pause.controls(shared, &zones),
             _ if let Some(ending) = &self.ending => ending.controls(&zones),
+            Some(game) if self.tree.is_open() => {
+                let mut controls = self.tree.controls(game, &zones);
+                controls.extend(self.hud.controls(&self.view(game), &zones));
+                controls
+            }
             Some(game) => {
                 let tiles =
                     |stage| controls::tiles(controls::stops(game, &self.hand), game.state().n, stage, &zones);
                 let mut controls = self.stage.as_ref().map_or(Vec::new(), tiles);
-                controls.extend(self.hud.controls(&self.hand.view(game), &zones));
+                controls.extend(self.hud.controls(&self.view(game), &zones));
                 controls
             }
             None => Vec::new(),
@@ -610,6 +673,13 @@ impl Place for Play {
 
     fn press(&mut self, shared: &mut Shared, control: usize) {
         let playing = shared.save.playing.as_ref().filter(|_| !self.pause.is_open() && self.ending.is_none());
+        if let Some(game) = playing.filter(|_| self.tree.is_open()) {
+            let touched = self.tree.press(game, control);
+            if !self.learn(shared, touched) {
+                place::touch(self, shared, control);
+            }
+            return;
+        }
         let stop = playing.and_then(|game| controls::stops(game, &self.hand).into_iter().nth(control));
         if let Some(stop) = stop {
             if stop.on {
@@ -628,7 +698,8 @@ impl Place for Play {
             Some(game) => {
                 let level = shared.levels.iter().find(|level| level.id == game.level());
                 let focus = self.focus.and_then(|at| self.controls(shared).get(at).map(|c| c.name.clone()));
-                let mut said = vec![focus.unwrap_or_default()];
+                let focus = focus.unwrap_or_else(|| self.tree.said(game));
+                let mut said = vec![focus];
                 said.extend(controls::said(game, &self.hand, level.and_then(|level| level.line.as_deref())));
                 said
             }

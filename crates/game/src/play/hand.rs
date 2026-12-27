@@ -5,10 +5,9 @@ use rules::{
     Command, Cover, Event, Forecast, Level, Purchase, Side, State, TileId, apply, campaign, forecast,
 };
 
-use super::hud::{Chosen, View};
+use super::hud::{Chosen, View, Way};
 use super::{Begin, Play};
-use crate::match_::{Match, PLAYER, Ways};
-use crate::place::Place;
+use crate::match_::{Match, PLAYER, Ways, knows};
 use crate::scenes::Scene;
 
 #[derive(Default)]
@@ -36,7 +35,7 @@ impl Hand {
             let (Chosen::Unit(at) | Chosen::Tile(at)) = *chosen;
             game.state().tiles[at].side == Some(PLAYER)
         };
-        View { game, chosen: self.chosen.filter(own), buying: self.buying }
+        View { game, chosen: self.chosen.filter(own), buying: self.buying, way: Way::Open }
     }
 
     /// The chosen unit, whose it is and where it can go.
@@ -177,7 +176,7 @@ fn walk(game: &Match, ways: &Ways) -> Vec<TileId> {
 /// Whether the level has anything to put on a tile.
 fn builds(game: &Match) -> bool {
     let things = [Purchase::Unit, Purchase::Panels, Purchase::Drill];
-    game.state().allow.iter().any(|what| things.contains(what))
+    things.iter().any(|what| knows(game.state(), *what))
 }
 
 /// The land of the pictures in `docs/interface`: red with a base, a drill and panels against blue.
@@ -192,7 +191,7 @@ pub(crate) fn land(red: &str) -> State {
 }
 
 /// `bought`: panels that were bought on tile 41 just now, so there is something to undo.
-fn scene(red: &str, ore: i32, bought: bool, hand: Hand) -> Box<dyn Place> {
+pub(crate) fn scene(red: &str, ore: i32, bought: bool, hand: Hand) -> Box<Play> {
     let first = land(&format!("{red}\nstore 40 {ore} 7"));
     let mut game = Match::start(&Level { first, ..campaign().swap_remove(10) });
     if bought {
@@ -205,7 +204,7 @@ fn chosen(what: Chosen) -> Hand {
     Hand { chosen: Some(what), ..Hand::default() }
 }
 
-const RED: &str = "red 6 38-42 63\nred rank1 38 39!\nred rank2 63";
+pub(crate) const RED: &str = "red 6 38-42 63\nred rank1 38 39!\nred rank2 63";
 
 pub(crate) const SCENES: &[Scene] = &[
     ("turn", || scene(&format!("{RED}\npanels 41"), 3, false, Hand::default())),

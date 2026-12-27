@@ -2,14 +2,17 @@
 
 use std::cmp::Ordering;
 
+use kit::sprite::Paint;
 use kit::{Picture, Tone};
 use planet::build::marks::Marks;
-use rules::{Command, Event, Goal, Level, Logic, Rank, Rival, Side, State, TileId, Unit, campaign};
+use rules::{Command, Event, Goal, Level, Logic, Rank, Rival, Side, Skill, State, TileId, Unit, campaign};
 
-use super::hand::{self, Hand};
+use super::Play;
+use super::hand;
+use super::hud::Zones;
 use super::motion::Motion;
+use super::skills;
 use super::stage::{Stage, Tap};
-use super::{Begin, Play};
 use crate::match_::{Ahead, Match, PLAYER};
 use crate::place::{Frame, Place, Shared};
 use crate::scenes::Scene;
@@ -41,6 +44,8 @@ struct Step {
     count: usize,
     /// From where to where a unit goes.
     way: Option<[TileId; 2]>,
+    /// What he learnt.
+    learnt: Option<Skill>,
     /// What the planet turns to.
     look: Vec<TileId>,
     /// Seconds before the first picture of the motion.
@@ -142,12 +147,12 @@ impl Watch {
 
     fn begin(&mut self, game: &mut Match, stage: &mut Stage, speed: u8, still: bool) {
         // What nobody can see takes no time.
-        while game.ahead().front().is_some_and(|first| places(first).is_empty()) {
+        while game.ahead().front().is_some_and(|first| !seen(first)) {
             game.rival();
         }
         let quiet: Vec<bool> = {
             let states = std::iter::once(game.state()).chain(game.ahead().iter().map(|ahead| &ahead.next));
-            let seen = states.zip(game.ahead()).filter(|(_, ahead)| !places(ahead).is_empty());
+            let seen = states.zip(game.ahead()).filter(|(_, ahead)| seen(ahead));
             seen.map(|(before, ahead)| touched(before, ahead).is_empty()).collect()
         };
         if quiet.is_empty() {
@@ -163,6 +168,10 @@ impl Watch {
         let (first, last) = (&game.ahead()[0], &game.ahead()[count - 1]);
         let way = match first.command {
             Command::Move { from, to } if count == 1 => Some([from, to]),
+            _ => None,
+        };
+        let learnt = match first.command {
+            Command::Learn(_, skill) if count == 1 => Some(skill),
             _ => None,
         };
         let events: Vec<Event> =
@@ -182,8 +191,19 @@ impl Watch {
         let rate = (natural / slot).max(1.0);
         let look = if count > 1 { Vec::new() } else { look(game.state(), first) };
         let long = natural.max(slot * rate);
-        self.step =
-            Some(Step { motion, count, way, look, lead, long, sounds, rate, time: 0.0, shown: false });
+        self.step = Some(Step {
+            motion,
+            count,
+            way,
+            learnt,
+            look,
+            lead,
+            long,
+            sounds,
+            rate,
+            time: 0.0,
+            shown: false,
+        });
         self.look(stage);
     }
 
@@ -207,6 +227,20 @@ impl Watch {
             picture.fill(x - 2, y - 2, 5, 5, Tone::Night);
             picture.fill(x - 1, y - 1, 3, 3, Tone::side(side as u8));
         }
+    }
+
+    /// On his edge, in the middle below, the sign of what he learns now.
+    pub fn draw_learnt(&self, picture: &mut Picture, zones: &Zones) {
+        let (Some(side), Some(skill)) = (self.side, self.step.as_ref().and_then(|step| step.learnt)) else {
+            return;
+        };
+        let sign = zones.sign(skills::drawing(skill).0);
+        let (width, height) = (sign.width + 10, zones.bottom + EDGE + sign.height + 8);
+        let (x, y) = ((zones.width - width) / 2, zones.height - height);
+        picture.fill(x, y, width, height, Tone::Night);
+        picture.fill(x + 1, y + 1, width - 2, height - 2, Tone::Snow);
+        picture.fill(x + 1, y + sign.height + 8, width - 2, height, Tone::side(side as u8));
+        sign.draw(picture, x + 5, y + 5, Paint::default());
     }
 
     /// The edge of the screen belongs to the side whose turn it is. Its cuts come again every 52 pixels.
@@ -236,6 +270,11 @@ impl Watch {
             }
         }
     }
+}
+
+/// The planet shows it, or the edge.
+fn seen(ahead: &Ahead) -> bool {
+    matches!(ahead.command, Command::Learn(..)) || !places(ahead).is_empty()
 }
 
 /// Where a command is seen.
@@ -323,10 +362,28 @@ pub(crate) fn attack(red: &str) -> Match {
     game
 }
 
-pub(crate) const SCENES: &[Scene] = &[("rival", || {
-    let game = attack("red 6 38-42 63\nred rank1 38! 39!\npanels 41\nstore 40 5 7");
-    Box::new(Moment { play: Play::new(Begin::Scene(Box::new(game)), Hand::default()), begun: false })
-})];
+/// Blue has his turn, and learns first of all.
+pub(crate) fn learns() -> Match {
+    let first = hand::land("red 6 38-42 63\nskills rank2 panels drill\nstore 35 6 5\nstore 40 5 7");
+    let blue = Rival { side: Side::Blue, hostility: 0, logic: Logic::Random };
+    let level = |id| Level { id, first: first.clone(), rivals: vec![blue], ..campaign().swap_remove(10) };
+    let begun = |id| {
+        let mut game = Match::start(&level(id));
+        game.send(Command::End).expect("the turn can always end");
+        game.think();
+        matches!(game.ahead()[0].command, Command::Learn(..)).then_some(game)
+    };
+    (0..500).find_map(begun).expect("one of many rivals learns first")
+}
+
+fn moment(game: Match) -> Box<dyn Place> {
+    Box::new(Moment { play: Play::scene(game), begun: false })
+}
+
+pub(crate) const SCENES: &[Scene] = &[
+    ("rival", || moment(attack("red 6 38-42 63\nred rank1 38! 39!\npanels 41\nstore 40 5 7"))),
+    ("skills-rival", || moment(learns())),
+];
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -348,7 +405,7 @@ mod tests {
             shared.screen =
                 Screen { width: 780, height: 1688, density: 2.0, covered: [47.0, 0.0, 34.0, 0.0] };
             let picture = shared.screen.picture();
-            let play = Play::new(Begin::Scene(Box::new(game)), Hand::default());
+            let play = Play::scene(game);
             Self { shared, play, picture, seconds: 0.0 }
         }
 
@@ -473,5 +530,21 @@ mod tests {
         assert_eq!(calls(&state), None);
         state.streak[Side::Blue as usize] = 2;
         assert_eq!(calls(&state), Some(Side::Blue));
+    }
+
+    #[test]
+    fn what_a_rival_learns_stands_on_his_edge_for_one_move() {
+        let mut table = Table::new(learns());
+        table.frame();
+        let mut long = FRAME;
+        while table.runs() {
+            table.frame();
+            let step = table.play.watch.as_ref().and_then(|watch| watch.step.as_ref());
+            if step.is_some_and(|step| step.learnt.is_some()) && table.game().state().learnt[3].is_empty() {
+                long += FRAME;
+            }
+        }
+        assert!((MOVE / 2.0 - FRAME * 2.0..=MOVE).contains(&long), "{long} seconds");
+        assert!(!table.game().state().learnt[3].is_empty());
     }
 }

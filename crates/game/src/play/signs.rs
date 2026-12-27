@@ -7,7 +7,7 @@ use rules::{Purchase, Rank, TileId};
 use super::hand::Hand;
 use super::lost::{self, Loss};
 use super::stage::Stage;
-use crate::match_::{Match, PLAYER};
+use crate::match_::{Match, PLAYER, knows};
 
 /// So far above what stands on the tile.
 const ABOVE: i32 = 3;
@@ -43,7 +43,7 @@ pub(crate) fn signs(game: &Match, hand: &Hand, pointed: Option<Purchase>) -> Vec
     if state.side != PLAYER || state.winner.is_some() || answers.forecast.wins {
         return Vec::new();
     }
-    let allows = |list: &[Purchase]| state.allow.iter().any(|what| list.contains(what));
+    let allows = |list: &[Purchase]| list.iter().any(|what| knows(state, *what));
     let own = |name, moves| move |at: &TileId| Sign { at: *at, name, side: PLAYER as u8, moves };
     let mut signs = Vec::new();
     let mut taken = Vec::new();
