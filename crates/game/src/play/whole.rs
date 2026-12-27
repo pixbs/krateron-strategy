@@ -48,7 +48,7 @@ impl Table {
                     && (4..zones.height - 4).contains(&y)
                     && !columns.iter().any(under)
             };
-            if let Some([x, y]) = stage.find(at).filter(free) {
+            if let Some([x, y]) = self.find(at).filter(free) {
                 return self.tap(x, y);
             }
             let [east, north] = stage.far(at).map(|way| way.clamp(-60.0, 60.0) as i32);
@@ -227,8 +227,7 @@ impl Wild {
     fn deed(&mut self) {
         let sight = |table: &Table| {
             let game = table.shared.save.playing.as_ref()?;
-            let stage = table.play.stage.as_ref()?;
-            Some(table.play.hand.stops(game).into_iter().filter_map(|at| stage.find(at)).collect::<Vec<_>>())
+            Some(table.play.hand.stops(game).into_iter().filter_map(|at| table.find(at)).collect::<Vec<_>>())
         };
         let (one, other) = (self.anywhere(), self.anywhere());
         match self.below(12) {

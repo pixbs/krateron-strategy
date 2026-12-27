@@ -19,6 +19,8 @@ pub struct Painter {
     tones: Field<u8>,
     inked: Field<u8>,
     colours: Field<u8>,
+    /// The pixels of what stands upright and the tile of each, the nearest last.
+    stood: Vec<(usize, u16)>,
 }
 
 impl Painter {
@@ -55,11 +57,13 @@ impl Painter {
         steps::finish(&sight, &self.looks, &self.inked, &mut self.colours);
         done("finish");
 
+        self.stood.clear();
         let mut canvas = Canvas {
             near: &self.solids.near,
             looks: &self.looks,
             inked: &self.inked,
             out: &mut self.colours,
+            stood: &mut self.stood,
         };
         if !scene.camera.near || scene.detail.changing() {
             canvas.net(&sight);
@@ -82,6 +86,13 @@ impl Painter {
         let y = self.looks.height - 1 - y;
         let look = self.looks.holds(x, y).then(|| self.looks.cells[self.looks.at(x, y)])?;
         (look.is != 0).then_some(look.tile() as u16)
+    }
+
+    /// The tile of the unit whose body the last picture shows at a pixel.
+    pub fn body(&self, x: i32, y: i32) -> Option<u16> {
+        let y = self.looks.height - 1 - y;
+        let at = self.looks.holds(x, y).then(|| self.looks.at(x, y))?;
+        self.stood.iter().rev().find(|(stood, _)| *stood == at).map(|(_, tile)| *tile)
     }
 }
 

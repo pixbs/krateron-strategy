@@ -265,6 +265,11 @@ impl Globe {
         self.painter.pick(x, y).map(usize::from)
     }
 
+    /// The tile of the unit whose body is seen at a pixel of the last picture.
+    pub fn body(&self, x: i32, y: i32) -> Option<usize> {
+        self.painter.body(x, y).map(usize::from)
+    }
+
     /// Where the middle of a tile lies in the last picture, or a place so many units above it. None if it is turned away.
     pub fn at(&self, id: usize, high: f64) -> Option<[i32; 2]> {
         self.pixel(id, [0., 0., high])
