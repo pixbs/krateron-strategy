@@ -62,7 +62,7 @@ Inside a realm that has a base, paid from its store. Prices count what stands in
 | R-BLD-01 | Drill on an own empty tile: 2 ore, +1 for each drill there is. |
 | R-BLD-02 | Panels on an own empty tile: 1 ore, +1 for each tile of panels there is. |
 | R-BLD-03 | A unit that enters panels, a drill or a tower of another side, or of nobody, leaves the tile empty. Its own stay. |
-| R-BLD-04 | Tower on an own empty tile: 2 ore, +1 for each tower there is, high ones too. |
+| R-BLD-04 | Tower on an own empty tile: free where the realm has none, else 2 ore, +1 for each tower there is, high ones too. |
 | R-BLD-05 | High tower on an own tower: 3 ore, +1 for each high tower there is. |
 | R-BLD-06 | A high tower takes 1 energy a turn, together with the units (R-UNIT-02). It never goes dark. If no unit is left and the energy still does not do, the store stays at 0. |
 

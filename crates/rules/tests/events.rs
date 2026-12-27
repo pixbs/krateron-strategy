@@ -146,11 +146,11 @@ fn after(state: &State, command: Command) -> State {
 }
 
 #[test]
-fn r_bld_04_05_each_tower_makes_the_next_one_dearer() {
-    let mut state = towers("red 0-8\nyellow 9\nbase 0\nred rank1 1\nstore 0 14 0");
+fn r_bld_04_05_the_first_tower_is_free_each_makes_the_next_one_dearer() {
+    let mut state = towers("red 0-8\nyellow 9\nbase 0\nred rank1 1\nstore 0 12 0");
     let side = Side::Red;
     for (command, what, price) in [
-        (Command::Tower(1), Purchase::Tower, 2),
+        (Command::Tower(1), Purchase::Tower, 0),
         (Command::High(1), Purchase::High, 3),
         (Command::Tower(2), Purchase::Tower, 3),
         (Command::High(2), Purchase::High, 4),
@@ -292,7 +292,7 @@ fn a_tower_is_useful_where_it_shuts_a_rival_out() {
     let near = (2..10).find(|at| neighbours(3, 1).contains(at)).unwrap();
     assert_eq!(ready(&format!("yellow rank1 {near}")), Useful { land: vec![1], ..Useful::default() });
     assert_eq!(ready(&format!("yellow rank2 {near}")), Useful::default());
-    assert_eq!(ready(&format!("yellow rank1 {near}\nstore 0 1 9")), Useful::default());
+    assert_eq!(ready(&format!("yellow rank1 {near}\nstore 0 0 9")).land, [1], "the first is free");
 }
 
 #[test]

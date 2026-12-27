@@ -59,3 +59,4 @@ high 2 19
 red rank1 10
 blue rank1 16 20
 hard high 2 19 23
+hard stock blue 16 8

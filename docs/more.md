@@ -78,7 +78,16 @@ Measured with `cargo test --release -p rivals --test towers -- --ignored --nocap
 
 **In bold: the limit does not hold.** Towers cost a rival more than they bring: their two skills are 13 ore and more, and most units have rank 2 from turn 8, whom only a high tower stops.
 
-- **Prices stay at 2 and 3 ore and 1 energy.** At 1 and 2 ore a side with towers won no more (31 % and 31 % on n = 4 and 5, against 33 % and 30 %), and the usual winner still built none (30 to 40 planets).
+- **The first tower of a realm is free** (R-BLD-04), so trying the skill costs its own price only. It does not make towers pay. `cargo x play towers`: the good bot with their skills and without, 100 free planets of each kind, n = 4 and 5, one and two rivals, sharp 3:
+
+| Price | Learnt in | Won only with towers | Won only without | All, with and without |
+|---|---|---|---|---|
+| as before | 49 of 400 | 2 | 13 | 44.0 %, 46.8 % |
+| the skill Tower at 2 ore | 64 | 2 | 12 | 46.8 %, 49.2 % |
+| **the first tower free** | 86 | 5 | 12 | 45.8 %, 47.5 % |
+
+- **The skill is not what is too dear.** With both skills for nothing the bot still won less with towers, in each of twelve ways to choose the place: by 1 to 21 points (60 to 200 pairs each). Only skills and towers all for nothing won more: 55 % against 43 % (120 pairs). A tower that guards two tiles far, at the prices of before: 45 to 51 % against 52 % (120 to 200 pairs), no better.
+- **Other prices stay at 2 and 3 ore and 1 energy.** At 1 and 2 ore a side with towers won no more (31 % and 31 % on n = 4 and 5, against 33 % and 30 %), and the usual winner still built none (30 to 40 planets).
 - **Open land in the worth of every position** made a side win 21 % in place of 33 % (n = 4, 30 planets): units stood guard and took no land. So only a tower counts it.
 - **Who saved ore for the skill Tower** won 26 % on n = 4 and 18 % on n = 5 (40 and 20 planets). Now it waits.
 
