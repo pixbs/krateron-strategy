@@ -2,6 +2,7 @@
 //! stands here, the calls of one system in a file of its own. All calls come from one thread.
 
 mod android;
+mod ios;
 
 use std::cell::RefCell;
 
@@ -73,4 +74,9 @@ fn controls() -> String {
         format!("{left} {top} {width} {height} {} {}", u8::from(control.on), control.name)
     };
     with(|shell| shell.game.controls().iter().map(line).collect::<Vec<_>>().join("\n"))
+}
+
+/// The text to store. Empty: nothing new.
+fn save() -> String {
+    with(|shell| shell.output.save.take().unwrap_or_default())
 }

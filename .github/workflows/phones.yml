@@ -1,11 +1,12 @@
 # The phone builds. They take long, so they run by hand at the end of a milestone, and on tags.
-#   By hand: the app and a picture of it are kept with the run for 7 days.
-#   Tag v*: the app is put on the release of the tag as well.
+#   By hand: the Android app and a picture of each app are kept with the run for 7 days.
+#   Tag v*: the Android app is put on the release of the tag as well.
 name: phones
 
 on:
   workflow_dispatch:
   push:
+    branches: [feat/16-iphone-app]
     tags: ["v*"]
 
 permissions: {}
@@ -62,6 +63,51 @@ jobs:
         with:
           name: android-look
           path: shell/android/build/look
+          retention-days: 7
+
+  ios:
+    runs-on: xcode-27
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    env:
+      XCODEGEN: 2.49.1
+      XCODEGEN_SHA256: 85a9fc411a8d0c1679093b9cd56f6cc4d6b360758eb8a0819cc730e10730f63b
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install Rust
+        run: |
+          rustup toolchain install
+          rustup target add aarch64-apple-ios-sim
+
+      - name: Write the project
+        working-directory: shell/ios
+        run: |
+          curl -fsSLo "$RUNNER_TEMP/xcodegen.zip" "https://github.com/yonaskolb/XcodeGen/releases/download/$XCODEGEN/xcodegen.zip"
+          echo "$XCODEGEN_SHA256  $RUNNER_TEMP/xcodegen.zip" | shasum -a 256 -c
+          unzip -q "$RUNNER_TEMP/xcodegen.zip" -d "$RUNNER_TEMP"
+          "$RUNNER_TEMP/xcodegen/bin/xcodegen"
+
+      # Without an Apple account there is no signature, so it is for the simulator only.
+      - name: Build
+        working-directory: shell/ios
+        run: |
+          xcodebuild -quiet -project Krateron.xcodeproj -scheme Krateron -configuration Release \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath build CODE_SIGNING_ALLOWED=NO
+
+      - name: Start it in the simulator
+        run: bash shell/ios/look.sh
+
+      - name: Keep its picture
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ios-look
+          path: shell/ios/build/look
           retention-days: 7
 
   release:
