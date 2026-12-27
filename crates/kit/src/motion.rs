@@ -41,9 +41,12 @@ pub fn climb(ms: f64, height: i32) -> i32 {
     whole(f64::from(height) * part(ms, 400.0))
 }
 
+/// Pixels a sign hops at most.
+pub const HOP: i32 = 2;
+
 /// Pixels upwards in a picture. `id` keeps signs from hopping all at once.
 pub fn hop(picture: u32, id: u32) -> i32 {
-    const UP: [i32; 5] = [0, 1, 2, 2, 1];
+    const UP: [i32; 5] = [0, 1, HOP, HOP, 1];
     UP.get(((picture % 12 + id % 12 * 5) % 12) as usize).copied().unwrap_or(0)
 }
 
