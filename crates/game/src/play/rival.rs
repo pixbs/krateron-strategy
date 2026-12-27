@@ -233,7 +233,7 @@ impl Watch {
         let (Some(side), Some(skill)) = (self.side, self.step.as_ref().and_then(|step| step.learnt)) else {
             return;
         };
-        let sign = zones.sign(skills::drawing(skill).0);
+        let sign = zones.sign(skills::drawing(skill));
         let (width, height) = (sign.width + 10, zones.bottom + EDGE + sign.height + 8);
         let (x, y) = ((zones.width - width) / 2, zones.height - height);
         picture.fill(x, y, width, height, Tone::Night);

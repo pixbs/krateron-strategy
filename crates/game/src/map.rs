@@ -479,7 +479,7 @@ fn sprite(sheet: Sheet, name: &str) -> &'static Sprite {
 /// The small sign of what a planet gives: that of the skill, or of free play. The end has none.
 fn sign(level: &Level) -> Option<&'static Sprite> {
     let word = level.gives.as_deref().filter(|word| *word != "end")?;
-    let name = word.parse::<Skill>().map_or("planets", |skill| drawing(skill).0);
+    let name = word.parse::<Skill>().map_or("planets", drawing);
     Some(sprite(Sheet::Signs, name))
 }
 

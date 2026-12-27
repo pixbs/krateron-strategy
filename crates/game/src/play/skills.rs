@@ -1,26 +1,30 @@
-//! The skills on the screen: nine pipes in three chains, one of them in hand.
+//! The skills: four chains of tiles, and a plate that shows what the one in hand does. They cover the planet.
 
-use kit::column::{self, Column, Piece, Slim, State as Look, Tag};
-use kit::sprite::{Look as Tones, Paint, Sheet, Sprite};
-use kit::{Picture, Tone, bar, motion};
-use rules::{Command, Side, Skill, TileId, learnable, skill_price};
+use kit::column::{self, Column, Piece, State as Look, Tag};
+use kit::plate::{framed, plate};
+use kit::sprite::Sheet;
+use kit::store::{Stock, store};
+use kit::{Picture, Tone, bar, motion, text};
+use rules::{Command, Side, Skill, TileId, learnable, planets, skill_price};
 
 use super::Play;
+use super::ending::{Gift, gift};
 use super::hand::{self, Hand, RED};
 use super::hud::{Zones, sprite};
 use crate::match_::{Match, PLAYER};
 use crate::scenes::Scene;
+use crate::shown::Shown;
 use crate::{Control, Input, Key};
 
-/// Low enough that nothing of a pipe is seen.
+/// Low enough that nothing of a column is seen.
 const AWAY: i32 = -50;
-/// Between two chains.
-const GAP: i32 = 8;
-/// What the one in hand stands higher.
-const HIGHER: i32 = 14;
-/// Milliseconds until all columns have sunk, and all pipes.
+/// Milliseconds until all columns have sunk, and until light has climbed to the next tile.
 const SINKS: f64 = 120.0;
 const CLIMBS: f64 = 400.0;
+/// Skills in a chain, pixels between two chains, and from the front corner of a tile to its name.
+const CHAIN: usize = 3;
+const APART: i32 = 62;
+const NAME: i32 = 6;
 
 /// The base that pays, and its ore: the richest one.
 pub(crate) fn payer(game: &Match) -> Option<(TileId, i32)> {
@@ -47,197 +51,363 @@ fn has(game: &Match, skill: Skill) -> bool {
     game.state().learnt[PLAYER as usize].contains(&skill)
 }
 
-/// How it is drawn: its small sign, and the thing of 1.0 it opens.
-pub(crate) fn drawing(skill: Skill) -> (&'static str, Option<&'static Sprite>) {
-    let unit = |name| Some(sprite(Sheet::Units, name));
-    let tile = |name| Some(sprite(Sheet::Tiles, name));
+/// Its sign.
+pub(crate) fn drawing(skill: Skill) -> &'static str {
     match skill {
-        Skill::Rank2 => ("rank-2", unit("unit-2")),
-        Skill::Guard => ("guard", None),
-        Skill::Rank3 => ("rank-3", unit("unit-3")),
-        Skill::Panels => ("energy", tile("panels")),
-        Skill::Crossing => ("crossing", None),
-        Skill::Again => ("twice", None),
-        Skill::Drill => ("ore", tile("drill")),
-        Skill::Harvest => ("harvest", None),
-        Skill::Deep => ("deep", None),
-        Skill::Tower => ("tower", None),
-        Skill::High => ("high-tower", None),
+        Skill::Rank2 => "rank-2",
+        Skill::Guard => "guard",
+        Skill::Rank3 => "rank-3",
+        Skill::Panels => "energy",
+        Skill::Crossing => "crossing",
+        Skill::Again => "twice",
+        Skill::Drill => "ore",
+        Skill::Harvest => "harvest",
+        Skill::Deep => "deep",
+        Skill::Tower => "tower",
+        Skill::High => "high-tower",
     }
 }
 
-fn spoken(skill: Skill) -> &'static str {
-    match skill {
-        Skill::Rank2 => "Rank 2",
-        Skill::Guard => "Guard",
-        Skill::Rank3 => "Rank 3",
-        Skill::Panels => "Panels",
-        Skill::Crossing => "Crossing",
-        Skill::Again => "Move again",
-        Skill::Drill => "Drill",
-        Skill::Harvest => "Harvest",
-        Skill::Deep => "Deep drill",
-        Skill::Tower => "Tower",
-        Skill::High => "High tower",
-    }
+/// Its thing, its name and what it does, as the planet that gives it says it.
+fn about(skill: Skill) -> Gift {
+    gift(&skill.to_string()).expect("every skill is given by a planet")
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 enum State {
     Learnt,
     Open,
-    /// So much ore is missing.
+    /// The ore that is there is not enough.
     Dear(i32),
-    /// The skill before it is missing.
-    Closed,
+    /// This one comes first.
+    Closed(Skill),
+    /// No planet has given it yet.
+    Missing,
+}
+
+impl State {
+    /// Its thing is seen in all its tones.
+    fn is_lit(self) -> bool {
+        matches!(self, Self::Learnt | Self::Open)
+    }
 }
 
 fn state(game: &Match, skill: Skill) -> State {
-    let missing = price(game, skill) - payer(game).map_or(0, |(_, ore)| ore);
+    let ore = payer(game).map_or(0, |(_, ore)| ore);
     match skill.before() {
         _ if has(game, skill) => State::Learnt,
-        Some(before) if !has(game, before) => State::Closed,
-        _ if missing > 0 => State::Dear(missing),
+        _ if !found(game).contains(&skill) => State::Missing,
+        Some(before) if !has(game, before) => State::Closed(before),
+        _ if ore < price(game, skill) => State::Dear(ore),
         _ => State::Open,
+    }
+}
+
+/// Why it cannot be learnt now.
+fn why(game: &Match, skill: Skill) -> Option<String> {
+    match state(game, skill) {
+        State::Learnt | State::Open => None,
+        State::Dear(ore) => Some(format!("Costs {} ore, you have {ore}.", price(game, skill))),
+        State::Closed(before) => Some(format!("Learn {} first.", about(before).name)),
+        State::Missing => {
+            let word = skill.to_string();
+            let gives = planets().iter().find(|planet| planet.gives.as_ref() == Some(&word))?;
+            Some(format!("Found on planet {}.", gives.title))
+        }
     }
 }
 
 /// What a touch did.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(crate) enum Touched {
-    /// It is not for the pipes.
+    /// They do not know this part.
     Past,
     Held,
-    /// Another pipe is in hand.
+    /// Another one is in hand.
     Chose,
     /// This cannot be learnt now.
     Refused,
     Learn(Command),
+    Back,
 }
 
-/// Where a pipe stands: from the left, its width, its height.
-type Stand = (i32, i32, i32);
+/// A part under the finger.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum Spot {
+    Tile(Skill),
+    Back,
+    Learn,
+}
 
-/// The pipes as they move, and the finger on them. The default is not on the screen.
+/// Where all stands, from `docs/interface.md`.
+struct Plan {
+    /// The middle of the first chain, and the front corner of its lowest tile.
+    left: i32,
+    low: i32,
+    /// From one tile of a chain to the next.
+    tier: i32,
+    plate: column::Place,
+    /// Where the column back stands.
+    back: i32,
+}
+
+impl Plan {
+    fn new(zones: &Zones) -> Self {
+        // The upper end of the columns.
+        let ice = zones.height - column::up(zones.big, zones.bottom) - 36;
+        if zones.upright {
+            let low = zones.top + 232;
+            // What is left on a high screen stands half above and half below.
+            let low = low + ((ice - low - 185) / 2).max(0);
+            let y = low + 42;
+            let plate = [4, y, zones.width - 8, (ice - 4 - y).min(108)];
+            return Self { left: 33 + (zones.width - 260) / 2, low, tier: 80, plate, back: 0 };
+        }
+        let (aside, lower) = ((zones.width - 480).max(0) / 3, (zones.height - 300) / 2);
+        let (x, y) = (262 + aside, (ice - 168).clamp(8, 32 + lower.max(0)));
+        Self {
+            left: 34 + aside,
+            low: (262 + lower).min(zones.height - zones.bottom - 24),
+            tier: 78,
+            plate: [x, y, zones.width - 6 - x, (ice - 4 - y).min(164)],
+            back: x,
+        }
+    }
+
+    /// The middle of a tile, and its front corner.
+    fn tile(&self, skill: Skill) -> (i32, i32) {
+        let chain = (skill as usize / CHAIN) as i32;
+        (self.left + chain * APART, self.low - (skill.tier() - 1) * self.tier)
+    }
+
+    /// Where a finger hits a tile: with its name, as wide as the chain.
+    fn place(&self, skill: Skill) -> column::Place {
+        let (middle, front) = self.tile(skill);
+        [middle - APART / 2, front - 40, APART, 64]
+    }
+}
+
+/// A column that comes and goes.
+#[derive(Default)]
+struct Lift {
+    column: Option<Column>,
+    from: i32,
+    to: i32,
+    /// Milliseconds since it set out.
+    ms: f64,
+}
+
+impl Lift {
+    fn away() -> Self {
+        Self { from: AWAY, to: AWAY, ..Self::default() }
+    }
+
+    fn height(&self) -> i32 {
+        let way = self.to - self.from;
+        if way > 0 { self.from + motion::rise(self.ms, way) } else { self.to + motion::sink(self.ms, -way) }
+    }
+
+    /// Goes on. None: it sinks as it is. `later`: so long after the others it comes. True while it moves.
+    fn step(&mut self, wanted: Option<(Column, i32)>, ms: f64, later: f64) -> bool {
+        let to = wanted.as_ref().map_or(AWAY, |(_, height)| *height);
+        if to != self.to {
+            let late = if self.height() == AWAY { later } else { 0.0 };
+            (self.from, self.to, self.ms) = (self.height(), to, -late);
+        }
+        self.ms += ms;
+        let moves = self.height() != to;
+        if wanted.is_some() || !moves {
+            self.column = wanted.map(|(column, _)| column);
+        }
+        moves
+    }
+
+    fn draw(&self, picture: &mut Picture, x: i32, touch: i32) {
+        if let Some(column) = &self.column {
+            column.draw(picture, x, self.height() + touch);
+        }
+    }
+}
+
+/// The tree as it moves, and the finger on it. The default is not on the screen.
 #[derive(Default)]
 pub(crate) struct Tree {
-    /// The pipe in hand, as long as there are pipes.
+    /// The skill in hand, as long as there is a tree.
     hand: Option<Skill>,
-    /// They sink.
+    /// It goes.
     goes: bool,
-    /// Milliseconds since they were called, or began to sink.
+    /// Milliseconds since it was called, or began to go.
     ms: f64,
-    /// The finger that is down, and whether it has only touched the one in hand.
-    held: Option<(u32, bool)>,
+    /// The finger that is down, what it touched, and whether it is still there.
+    held: Option<(u32, Spot, bool)>,
+    /// The column under the mouse.
+    over: Option<Spot>,
     /// The one in hand was learnt just now: what it cost, and for how many milliseconds light climbs.
     learnt: Option<(i32, f64)>,
     shaken: Option<f64>,
+    back: Lift,
+    learn: Lift,
+    /// The small scene, and what it is about.
+    shown: Option<(Skill, Shown)>,
+    moves: bool,
 }
 
 impl Tree {
     /// Nothing happens where nothing can be learnt.
     pub fn open(&mut self, game: &Match) {
-        let first = cheapest(game).or(found(game).first().copied());
-        *self = Self { hand: first, ..Self::default() };
+        *self = Self::with(cheapest(game).or(found(game).first().copied()));
+    }
+
+    fn with(hand: Option<Skill>) -> Self {
+        Self { hand, back: Lift::away(), learn: Lift::away(), ..Self::default() }
     }
 
     pub fn close(&mut self) {
-        (self.goes, self.ms, self.held) = (true, 0.0, None);
+        (self.goes, self.ms, self.held, self.over) = (true, 0.0, None, None);
     }
 
-    /// The pipes answer.
+    /// It answers.
     pub fn is_open(&self) -> bool {
         self.hand.is_some() && !self.goes
     }
 
-    /// There is something of the pipes on the screen.
+    /// The screen is its own.
     pub fn is_there(&self) -> bool {
         self.hand.is_some()
     }
 
-    /// The skill in hand, as long as the pipes answer.
+    /// The skill in hand, as long as it answers.
     pub fn in_hand(&self) -> Option<Skill> {
         self.hand.filter(|_| !self.goes)
     }
 
-    /// Goes on by some seconds. True while something moves.
-    pub fn step(&mut self, seconds: f64, still: bool) -> bool {
-        if self.hand.is_none() {
-            return false;
-        }
-        let ms = seconds * 1000.0;
-        self.ms = if still { f64::INFINITY } else { self.ms + ms };
+    /// The columns of the match have sunk: the planet is away.
+    fn covers(&self) -> bool {
+        self.goes || self.ms >= SINKS
+    }
+
+    /// Goes on by some seconds. True if there is something new to draw.
+    pub fn step(&mut self, game: &Match, zones: &Zones, seconds: f64, still: bool) -> bool {
+        let Some(skill) = self.hand else { return false };
+        let ms = if still { f64::INFINITY } else { seconds * 1000.0 };
+        self.ms += ms;
         if self.goes && self.ms >= SINKS {
             *self = Self::default();
             return true;
         }
-        self.shaken = self.shaken.map(|before| before + ms).filter(|ms| *ms < 240.0);
-        let climbs = |(cost, before): (i32, f64)| (cost, if still { f64::INFINITY } else { before + ms });
-        self.learnt = self.learnt.map(climbs).filter(|(_, ms)| *ms < CLIMBS + SINKS);
-        let risen = SINKS + motion::RISE_NEXT * 8.0 + 160.0;
-        self.goes || self.ms < risen || self.shaken.is_some() || self.learnt.is_some()
-    }
-
-    /// Where a skill stands when nothing moves.
-    fn stand(&self, zones: &Zones, skill: Skill) -> Stand {
-        let slim = ((zones.width - 68) / 8).min(36);
-        let (place, hand) = (skill as i32, self.hand.map_or(0, |hand| hand as i32));
-        let left = (zones.width - column::WIDTH - 2 * GAP - 8 * slim).div_euclid(2);
-        let wider = if place > hand { column::WIDTH - slim } else { 0 };
-        let (least, each) = if zones.upright { (30, 10) } else { (40, 7) };
-        let high = zones.bottom + least + each * skill.tier();
-        let x = left + place * slim + place / 3 * GAP + wider;
-        if place == hand { (x, column::WIDTH, high + HIGHER) } else { (x, slim, high) }
-    }
-
-    /// Where a finger hits it.
-    fn place(&self, zones: &Zones, skill: Skill) -> column::Place {
-        let (x, width, high) = self.stand(zones, skill);
-        if self.hand == Some(skill) {
-            return column::place(&zones.floor(), x, high);
+        let later = |before: f64| before + seconds * 1000.0;
+        self.shaken = self.shaken.map(later).filter(|ms| *ms < 240.0);
+        self.learnt = self.learnt.map(|(cost, before)| (cost, before + ms)).filter(|(_, ms)| *ms < CLIMBS);
+        let stands = !self.goes && self.covers();
+        let back = Column {
+            sign: Some(sprite(Sheet::SignsBig, "back")),
+            ..Column::new(sprite(Sheet::Tiles, "plain"), zones.big)
+        };
+        let back = (back, column::up(zones.big, zones.bottom));
+        let learn = self.column(game, zones, skill).filter(|_| stands);
+        let moves = self.back.step(stands.then_some(back), ms, 0.0)
+            | self.learn.step(learn, ms, motion::RISE_NEXT)
+            | (self.shaken.is_some() || self.learnt.is_some() || !stands);
+        if self.shown.as_ref().is_none_or(|(of, _)| *of != skill) {
+            self.shown = Some((skill, Shown::skill(skill)));
         }
-        [x, zones.height - high - 8, width, high + 8]
+        let place = scene_place(&Plan::new(zones), zones);
+        let shown = self.shown.as_mut().is_some_and(|(_, shown)| shown.step(seconds, place, still));
+        let fresh = shown || moves || self.moves;
+        self.moves = moves;
+        fresh
     }
 
-    /// The pipe that is seen there.
-    fn under(&self, game: &Match, zones: &Zones, x: i32) -> Option<Skill> {
-        found(game).iter().copied().find(|skill| {
-            let (left, width, _) = self.stand(zones, *skill);
-            (left..left + width).contains(&x)
+    /// Seconds until there is something new. None: it stands still.
+    pub fn next(&self) -> Option<f64> {
+        let shown = || self.shown.as_ref().and_then(|(_, shown)| shown.next());
+        self.hand.and_then(|_| if self.moves { Some(1.0 / 60.0) } else { shown() })
+    }
+
+    /// The column at the right with its height: the skill itself, its price and the word. Not for one that is learnt.
+    fn column(&self, game: &Match, zones: &Zones, skill: Skill) -> Option<(Column, i32)> {
+        let state = state(game, skill);
+        let opens = match (state, self.learnt) {
+            (State::Learnt, None) => return None,
+            (State::Learnt, _) => true,
+            _ => state == State::Open,
+        };
+        let cost = self.learnt.map_or_else(|| price(game, skill), |(cost, _)| cost);
+        let height = if opens { column::up } else { column::down }(zones.big, zones.bottom);
+        let column = Column {
+            state: if opens { Look::Ready } else { Look::Dark },
+            ring: opens,
+            light: if opens { height } else { 0 },
+            tag: Some(Tag {
+                price: vec![Piece::sign(sprite(Sheet::Signs, "ore")), Piece::text(cost.to_string())],
+                change: vec![Piece::small("Learn")],
+            }),
+            ..top(state, skill, zones.big)
+        };
+        Some((column, height))
+    }
+
+    fn spot(&self, game: &Match, zones: &Zones, (x, y): (i32, i32)) -> Option<Spot> {
+        let on = |[left, top, width, height]: column::Place| {
+            (left..left + width).contains(&x) && (top..top + height).contains(&y)
+        };
+        let plan = Plan::new(zones);
+        let tile = Skill::ALL.into_iter().find(|skill| on(plan.place(*skill))).map(Spot::Tile);
+        tile.or_else(|| {
+            self.columns(game, zones).into_iter().find(|(_, place)| on(*place)).map(|(spot, _)| spot)
         })
     }
 
+    /// The columns that can be tapped, and where.
+    fn columns(&self, game: &Match, zones: &Zones) -> Vec<(Spot, column::Place)> {
+        let floor = zones.floor();
+        let back = column::place(&floor, Plan::new(zones).back, column::up(zones.big, zones.bottom));
+        let learn = self.hand.filter(|skill| state(game, *skill) != State::Learnt);
+        let learn = learn
+            .and_then(|skill| self.column(game, zones, skill))
+            .map(|(_, height)| (Spot::Learn, column::place(&floor, zones.width - column::WIDTH, height)));
+        [(Spot::Back, back)].into_iter().chain(learn).collect()
+    }
+
+    /// Nothing goes past it: the planet is away.
     pub fn touch(&mut self, game: &Match, zones: &Zones, input: Input) -> Touched {
         match input {
-            Input::Press { id, x, y } => {
-                let (x, y) = zones.pixel(x, y);
-                let Some(skill) = self.under(game, zones, x) else { return Touched::Past };
-                if y < self.place(zones, skill)[1] {
-                    return Touched::Past;
-                }
-                if self.held.is_some() {
-                    return Touched::Held;
-                }
-                self.held = Some((id, self.hand == Some(skill)));
-                self.take(skill)
+            Input::Press { id, x, y } if self.held.is_none() => {
+                self.over = None;
+                let Some(spot) = self.spot(game, zones, zones.pixel(x, y)) else { return Touched::Held };
+                self.held = Some((id, spot, true));
+                self.moves = true;
+                if let Spot::Tile(skill) = spot { self.take(skill) } else { Touched::Held }
             }
-            Input::Move { id, x, y } if self.held.is_some_and(|(finger, _)| finger == id) => {
-                let (x, _) = zones.pixel(x, y);
-                let skill = self.under(game, zones, x);
-                if skill != self.hand {
-                    self.held = Some((id, false));
+            Input::Move { id, x, y } => {
+                let under = self.spot(game, zones, zones.pixel(x, y));
+                if let Some((_, spot, on)) = self.held.as_mut().filter(|(finger, ..)| *finger == id) {
+                    *on = under == Some(*spot);
+                    self.moves = true;
                 }
-                skill.map_or(Touched::Held, |skill| self.take(skill))
+                Touched::Held
             }
-            Input::Release { id, x, y } => match self.held.take_if(|(finger, _)| *finger == id) {
-                Some((_, true)) if self.under(game, zones, zones.pixel(x, y).0) == self.hand => {
-                    self.learn(game)
+            Input::Release { id, x, y } => {
+                let under = self.spot(game, zones, zones.pixel(x, y));
+                let held = self.held.take_if(|(finger, ..)| *finger == id);
+                self.moves |= held.is_some();
+                match held.map(|(_, spot, _)| spot).filter(|spot| Some(*spot) == under) {
+                    Some(Spot::Back) => Touched::Back,
+                    Some(Spot::Learn) => self.learn(game),
+                    _ => Touched::Held,
                 }
-                Some(_) => Touched::Held,
-                None => Touched::Past,
-            },
-            Input::Cancel { id } if self.held.take_if(|(finger, _)| *finger == id).is_some() => Touched::Held,
-            _ => Touched::Past,
+            }
+            Input::Cancel { id } => {
+                self.moves |= self.held.take_if(|(finger, ..)| *finger == id).is_some();
+                Touched::Held
+            }
+            Input::Hover { x, y } => {
+                let over = self.spot(game, zones, zones.pixel(x, y));
+                self.moves |= over != self.over;
+                self.over = over;
+                Touched::Held
+            }
+            _ => Touched::Held,
         }
     }
 
@@ -258,136 +428,175 @@ impl Tree {
                 self.learnt = Some((price(game, skill), 0.0));
                 Touched::Learn(Command::Learn(base, skill))
             }
-            State::Dear(_) | State::Closed => {
+            _ => {
                 self.shaken = Some(0.0);
                 Touched::Refused
             }
         }
     }
 
-    /// The next pipe comes into hand.
-    pub fn next(&mut self, game: &Match) -> Touched {
-        let skills = found(game);
-        let next = skills.iter().find(|skill| Some(**skill) > self.hand).or(skills.first());
-        next.map_or(Touched::Held, |next| self.take(*next))
+    /// The next one comes into hand, after the last the first.
+    pub fn next_skill(&mut self) -> Touched {
+        let place = self.hand.map_or(0, |skill| skill as usize + 1);
+        self.take(Skill::ALL[place % Skill::ALL.len()])
     }
 
-    /// An arrow: the pipe beside the one in hand.
-    pub fn go(&mut self, game: &Match, key: Key) -> Touched {
-        let skills = found(game);
-        let to = match key {
-            Key::Left | Key::Down => skills.iter().rev().find(|skill| Some(**skill) < self.hand),
-            _ => skills.iter().find(|skill| Some(**skill) > self.hand),
+    /// An arrow: the tile beside, above or below the one in hand.
+    pub fn go(&mut self, key: Key) -> Touched {
+        let Some(hand) = self.hand else { return Touched::Held };
+        let (chain, tier) = (hand as usize / CHAIN, hand as usize % CHAIN);
+        let (chain, tier) = match key {
+            Key::Left => (chain.checked_sub(1), Some(tier)),
+            Key::Right => (Some(chain + 1), Some(tier)),
+            Key::Up => (Some(chain), Some(tier + 1).filter(|tier| *tier < CHAIN)),
+            _ => (Some(chain), tier.checked_sub(1)),
         };
-        to.map_or(Touched::Held, |to| self.take(*to))
+        // The last chain is shorter: from the side its highest tile is the nearest.
+        let last = Skill::ALL.len() - 1;
+        let to = chain.zip(tier).map(|(chain, tier)| (chain, chain * CHAIN + tier));
+        let to = to.filter(|(chain, to)| chain * CHAIN <= last && (*to <= last || key == Key::Right));
+        to.map_or(Touched::Held, |(_, to)| self.take(Skill::ALL[to.min(last)]))
     }
 
-    /// Presses a pipe by its number among the controls.
+    /// Presses a part by its number among the controls.
     pub fn press(&mut self, game: &Match, control: usize) -> Touched {
-        match found(game).get(control) {
-            Some(skill) if self.hand != Some(*skill) => self.take(*skill),
-            Some(_) => self.learn(game),
+        match Skill::ALL.get(control) {
+            Some(skill) => self.take(*skill),
+            None if control == Skill::ALL.len() => Touched::Back,
+            None if control == Skill::ALL.len() + 1 => self.learn(game),
             None => Touched::Past,
         }
     }
 
     pub fn controls(&self, game: &Match, zones: &Zones) -> Vec<Control> {
-        let control =
-            |skill: &Skill| Control { name: said(game, *skill), place: self.place(zones, *skill), on: true };
-        if self.is_open() { found(game).iter().map(control).collect() } else { Vec::new() }
+        let plan = Plan::new(zones);
+        let tile = |skill| Control { name: said(game, skill), place: plan.place(skill), on: true };
+        let opens = self.hand.is_some_and(|skill| state(game, skill) == State::Open);
+        let column = |(spot, place)| match spot {
+            Spot::Learn => Control { name: "Learn".into(), place, on: opens },
+            _ => Control { name: "Back".into(), place, on: true },
+        };
+        let columns = self.columns(game, zones).into_iter().map(column);
+        Skill::ALL.into_iter().map(tile).chain(columns).collect()
     }
 
-    /// The one in hand, in words.
+    /// The one in hand, in words, and what stands on the plate.
     pub fn said(&self, game: &Match) -> String {
-        self.hand.map_or(String::new(), |skill| said(game, skill))
+        let words = |skill| {
+            let why = why(game, skill).map_or(String::new(), |why| format!(" {why}"));
+            format!("{}. {}{why}", said(game, skill), about(skill).line)
+        };
+        self.hand.map_or(String::new(), words)
     }
 
     pub fn draw(&self, picture: &mut Picture, game: &Match, zones: &Zones) {
-        for &skill in found(game).iter().filter(|_| self.is_there()) {
-            let (x, width, height) = self.stand(zones, skill);
-            let ms = self.ms - SINKS - motion::RISE_NEXT * f64::from(skill as u8);
-            let high = match () {
-                () if self.goes => AWAY + motion::sink(self.ms, height - AWAY),
-                () if ms <= 0.0 => continue,
-                () => AWAY + motion::rise(ms, height - AWAY),
-            };
-            let above = if Some(skill) == self.hand {
-                self.draw_hand(picture, game, zones, (x, width, high))
-            } else {
-                draw_slim(picture, game, skill, (x, width, high))
-            };
-            draw_stones(picture, game, skill, x + (width + 1) / 2, above);
+        let Some(hand) = self.hand.filter(|_| self.covers()) else { return };
+        let plan = Plan::new(zones);
+        picture.tones.fill(Tone::Glacier);
+        draw_head(picture, game, zones);
+        for chain in Skill::ALL.chunks(CHAIN) {
+            self.draw_chain(picture, game, &plan, chain);
         }
+        draw_plate(picture, game, zones, &plan, hand);
+        if let Some((_, shown)) = &self.shown {
+            shown.draw(picture);
+        }
+        let touch = |spot| match self.held {
+            Some((_, held, true)) if held == spot => column::PRESSED,
+            None if self.over == Some(spot) => column::OVER,
+            _ => 0,
+        };
+        self.back.draw(picture, plan.back, touch(Spot::Back));
+        let x = zones.width - column::WIDTH + self.shaken.map_or(0, motion::shake);
+        self.learn.draw(picture, x, touch(Spot::Learn));
     }
 
-    /// The one in hand is a whole column. Gives how high it ends with what stands on it.
-    fn draw_hand(&self, picture: &mut Picture, game: &Match, zones: &Zones, stand: Stand) -> i32 {
-        let Some(skill) = self.hand else { return 0 };
-        let (x, _, height) = stand;
-        let (sign, thing) = drawing(skill);
-        let state = state(game, skill);
-        let climbs = self.learnt.filter(|_| state == State::Learnt);
-        let tag = |text| Some(Tag { price: vec![ore(), Piece::text(text)], change: Vec::new() });
-        let sinks = climbs.map_or(0.0, |(_, ms)| (ms - CLIMBS).max(0.0));
-        let plain = Column::new(thing.unwrap_or(sprite(Sheet::Tiles, "plain")), zones.big);
-        let pressed = state == State::Open && self.held.is_some_and(|(_, taps)| taps);
-        let touch = if pressed { column::PRESSED } else { 0 };
-        let above = height + touch + plain.stands.height + 1;
-        Column {
-            sign: thing.is_none().then(|| sprite(Sheet::SignsBig, sign)),
-            state: if matches!(state, State::Dear(_) | State::Closed) { Look::Dark } else { Look::Ready },
-            ring: state == State::Open || climbs.is_some_and(|(_, ms)| ms < CLIMBS),
-            light: match (state, climbs) {
-                (_, Some((_, ms))) => motion::climb(ms, height),
-                (State::Learnt, None) => height,
-                _ => 0,
-            },
-            tag: match (state, climbs) {
-                (_, Some((cost, _))) => tag(cost.to_string()),
-                (State::Learnt, None) => None,
-                _ => tag(price(game, skill).to_string()),
-            },
-            sunk: height - motion::sink(sinks, height),
-            ..plain
+    /// The pipe with its light, then the tiles from the last to the first, each with its name.
+    fn draw_chain(&self, picture: &mut Picture, game: &Match, plan: &Plan, chain: &[Skill]) {
+        let (Some(&first), Some(&last)) = (chain.first(), chain.last()) else { return };
+        let ((x, low), (_, high)) = (plan.tile(first), plan.tile(last));
+        picture.fill(x - 7, high, 9, low - high, Tone::Night);
+        picture.fill(x + 2, high, 6, low - high, Tone::Shade);
+        if let Some(&skill) = chain.iter().rev().find(|skill| has(game, **skill)) {
+            let front = plan.tile(skill).1;
+            let climbs = self.learnt.filter(|_| self.hand == Some(skill));
+            let light = front - climbs.map_or(plan.tier, |(_, ms)| motion::climb(ms, plan.tier));
+            picture.fill(x - 1, light.max(high), 2, low - light.max(high), Tone::side(PLAYER as u8));
         }
-        .draw(picture, x + self.shaken.map_or(0, motion::shake), height + touch);
-        above
+        for &skill in chain.iter().rev() {
+            let ((x, front), state) = (plan.tile(skill), state(game, skill));
+            let ring = self.hand == Some(skill);
+            Column { ring, ..top(state, skill, true) }.top(picture, x - column::WIDTH / 2, front);
+            let (ground, ink, line) = match state {
+                State::Learnt => (Tone::Night, Tone::Snow, Tone::Night),
+                State::Open => (Tone::Snow, Tone::Night, Tone::Night),
+                _ => (Tone::Glacier, Tone::Shade, Tone::Shade),
+            };
+            let name = about(skill).name;
+            let wide = text::width(name, false) + 8;
+            framed(picture, [x - wide / 2, front + NAME, wide, 15], ground, line);
+            text::centred(picture, name, x, front + NAME + 3, false, ink);
+            // A stone for each rival that has it, on the right end of the name.
+            let sides = rivals(game, skill);
+            let left = x - wide / 2 + wide - 8 * sides.len() as i32;
+            for (place, side) in sides.into_iter().enumerate() {
+                bar::stone(picture, [left + place as i32 * 8, front + NAME - 8, 7, 9], Some(side as u8));
+            }
+        }
     }
 }
 
-fn ore() -> Piece {
-    Piece::sign(sprite(Sheet::Signs, "ore"))
+/// Its thing on a tile, or the question mark on a bare one.
+fn top(state: State, skill: Skill, big: bool) -> Column {
+    let missing = state == State::Missing;
+    let stands = if missing { sprite(Sheet::Tiles, "plain") } else { about(skill).stands };
+    Column {
+        sign: missing.then(|| sprite(Sheet::SignsBig, "guide")),
+        state: if state.is_lit() { Look::Ready } else { Look::Dark },
+        ..Column::new(stands, big)
+    }
 }
 
-/// A slim pipe with its sign on the front. Gives how high its stones lie.
-fn draw_slim(picture: &mut Picture, game: &Match, skill: Skill, (x, width, height): Stand) -> i32 {
-    let (name, thing) = drawing(skill);
-    let sign = sprite(Sheet::Signs, name);
-    let state = state(game, skill);
-    let (look, ink) = match state {
-        State::Learnt => (Tones::Learnt, Tone::side(PLAYER as u8)),
-        State::Open => (Tones::Plain, Tone::Snow),
-        State::Dear(_) | State::Closed => (Tones::Closed, Tone::Glacier),
+/// The ore of the base that pays, and the head.
+fn draw_head(picture: &mut Picture, game: &Match, zones: &Zones) {
+    let y = if zones.upright { zones.top + 4 } else { 7 };
+    let mut right = 10;
+    if let Some((base, now)) = payer(game) {
+        let next = game.answers().forecast.state.stores.get(&base).map_or(0, |store| store.ore) - now;
+        let ore = Stock { sign: zones.sign("ore"), broken: None, now, next };
+        let [x, _, width, _] = store(picture, right, y, zones.big, &[ore]);
+        right = x + width;
+    }
+    let (x, y) =
+        if zones.upright { (zones.width - 10 - text::width("Skills", true), y + 2) } else { (right + 9, y) };
+    text::line(picture, "Skills", x, y, true, Tone::Night);
+}
+
+/// Where the small scene plays: at the left of the plate, lying above the words.
+fn scene_place(plan: &Plan, zones: &Zones) -> column::Place {
+    let [x, y, width, height] = plan.plate;
+    if zones.upright { [x + 1, y + 1, 112, height - 2] } else { [x + 1, y + 1, width - 2, height - 80] }
+}
+
+/// The plate of the one in hand: its name, what it does, and why it cannot be learnt now.
+fn draw_plate(picture: &mut Picture, game: &Match, zones: &Zones, plan: &Plan, skill: Skill) {
+    let [x, y, width, _] = plan.plate;
+    let [left, top, wide, high] = scene_place(plan, zones);
+    plate(picture, plan.plate);
+    let (at, mut row) = if zones.upright {
+        picture.fill(left + wide, top, 1, high, Tone::Night);
+        (left + wide + 8, y + 9)
+    } else {
+        picture.fill(left, top + high, wide, 1, Tone::Night);
+        (x + 8, top + high + 7)
     };
-    // The upper edge of the front, as the slim column has it.
-    let front = height - 2 * ((width - 1) / 6) - ((3 * width + 5) / 10).max(3);
-    let light = if state == State::Learnt { front - 5 - sign.height } else { 0 };
-    let closed = matches!(state, State::Dear(_) | State::Closed);
-    Slim { width, closed, light, side: PLAYER as u8 }.draw(picture, x, height);
-    // Signs of ink are one tone, those of 1.0 have their own.
-    let paint = Paint { side: PLAYER as u8, look, ink: thing.is_none().then_some(ink) };
-    let y = picture.height as i32 - front + 3;
-    sign.draw(picture, x + (width - sign.width + 1) / 2, y, paint);
-    height + 3
-}
-
-/// A stone for each rival that has it, above a pipe.
-fn draw_stones(picture: &mut Picture, game: &Match, skill: Skill, middle: i32, above: i32) {
-    let sides = rivals(game, skill);
-    let left = middle - (sides.len() as i32 * 8) / 2;
-    let y = picture.height as i32 - above - 9;
-    for (place, &side) in sides.iter().enumerate() {
-        bar::stone(picture, [left + place as i32 * 8, y, 7, 9], Some(side as u8));
+    let (about, room) = (about(skill), x + width - 8 - at);
+    text::line(picture, about.name, at, row, true, Tone::Night);
+    row += 25;
+    row += text::words(picture, about.line, at, row, room, Tone::Night) * text::line_height(false);
+    let learnt = has(game, skill).then(|| "Learnt.".to_owned());
+    if let Some(why) = learnt.or_else(|| why(game, skill)) {
+        text::words(picture, &why, at, row, room, Tone::Shade);
     }
 }
 
@@ -397,18 +606,19 @@ fn rivals(game: &Match, skill: Skill) -> Vec<Side> {
     state.sides.iter().copied().filter(learnt).collect()
 }
 
-/// A pipe in words: "Guard, 11 ore, can be learnt, blue has it".
+/// A skill in words: "Guard, 11 ore, can be learnt, blue has it".
 fn said(game: &Match, skill: Skill) -> String {
-    let (cost, state) = (price(game, skill), state(game, skill));
+    let state = state(game, skill);
     let what = match state {
         State::Learnt => "learnt",
         State::Open => "can be learnt",
         State::Dear(_) => "too dear",
-        State::Closed => "needs the skill before",
+        State::Closed(_) => "needs the skill before",
+        State::Missing => "not found",
     };
-    let mut words = vec![spoken(skill).to_owned()];
+    let mut words = vec![about(skill).name.to_owned()];
     if state != State::Learnt {
-        words.push(format!("{cost} ore"));
+        words.push(format!("{} ore", price(game, skill)));
     }
     words.push(what.into());
     words.extend(
@@ -417,58 +627,61 @@ fn said(game: &Match, skill: Skill) -> String {
     words.join(", ")
 }
 
-/// The land of the pictures, with skills. `more`: what was learnt. `hand`: the pipe in it.
+const ALL: &str = "skills rank2 guard rank3 panels crossing again drill harvest deep tower high";
+
+/// The land of the pictures, with skills. `more`: what was found and learnt. `hand`: the skill in it.
 fn scene(ore: i32, more: &str, hand: Option<Skill>) -> Box<Play> {
-    let skills = "skills rank2 guard rank3 panels crossing again drill harvest deep";
-    let mut play = hand::scene(&format!("{RED}\npanels 41\n{skills}\n{more}"), ore, false, Hand::default());
-    play.tree.hand = hand;
+    let mut play = hand::scene(&format!("{RED}\npanels 41\n{more}"), ore, false, Hand::default());
+    play.tree = Tree::with(hand);
     play
 }
 
 pub(crate) const SCENES: &[Scene] = &[
-    ("skills-column", || scene(5, "", None)),
-    ("skills-column-low", || scene(2, "", None)),
-    ("skills", || scene(5, "", Some(Skill::Rank2))),
-    ("skills-dear", || scene(7, "learnt red drill", Some(Skill::Harvest))),
-    ("skills-learnt", || {
-        let yellow = "sides red yellow blue\nyellow 2 3\nbase 2\nyellow rank1 3\nlearnt yellow rank2 panels";
-        let learnt = "learnt red rank2 panels drill\nlearnt blue rank2 drill harvest";
-        scene(12, &format!("{yellow}\n{learnt}"), Some(Skill::Guard))
+    ("skills-column", || scene(5, ALL, None)),
+    ("skills-column-low", || scene(2, ALL, None)),
+    ("skills", || {
+        let found = "skills red rank2 guard panels drill harvest tower\nlearnt red rank2 panels";
+        scene(11, found, Some(Skill::Guard))
     }),
-    ("skills-closed", || scene(9, "learnt red rank2 panels", Some(Skill::Again))),
+    ("skills-first", || scene(5, "skills red panels", Some(Skill::Rank2))),
+    ("skills-all", || {
+        let yellow = "sides red yellow blue\nyellow 2 3\nbase 2\nyellow rank1 3";
+        let learnt = "learnt red rank2 guard rank3 panels crossing drill harvest deep tower\n\
+            learnt yellow rank2 panels\nlearnt blue rank2 guard drill harvest";
+        scene(23, &format!("{yellow}\n{ALL}\n{learnt}"), Some(Skill::Again))
+    }),
+    ("skills-dear", || scene(7, &format!("{ALL}\nlearnt red drill"), Some(Skill::Harvest))),
 ];
 
 #[cfg(test)]
 mod tests {
-    use rules::apply;
+    use rules::{Level, apply, campaign};
 
     use super::*;
-    use crate::Key;
     use crate::play::table::{PHONE, Table};
+    use crate::{Key, Screen};
 
     /// The scene on the screen of a phone.
     fn table(ore: i32, more: &str) -> Table {
         let mut table = Table::new(1);
-        table.play = *scene(ore, more, None);
+        table.play = *scene(ore, &format!("{ALL}\n{more}"), None);
         table.wait();
         table
     }
 
     impl Table {
-        fn pipe(&mut self, name: &str) {
+        /// Taps a tile of the tree and gives what is said of it.
+        fn skill(&mut self, name: &str) -> String {
             let controls = self.play.tree.controls(self.game(), &Zones::new(&self.shared.screen));
-            let pipe = controls.iter().find(|control| control.name.starts_with(name)).expect("it is there");
-            let [x, y, width, _] = pipe.place;
-            self.tap(x + width / 2, y + 20);
+            let tile = controls.iter().find(|control| control.name.starts_with(name)).expect("it is there");
+            let [x, y, width, height] = tile.place;
+            self.tap(x + width / 2, y + height / 2);
+            self.play.tree.said(self.game())
         }
 
         fn key(&mut self, key: Key) {
             crate::place::Place::input(&mut self.play, &mut self.shared, Input::Key(key));
             self.wait();
-        }
-
-        fn in_hand(&self) -> String {
-            self.play.tree.said(self.game())
         }
     }
 
@@ -487,29 +700,30 @@ mod tests {
     fn a_planet_of_the_map_has_the_way_in() {
         const HEARD: &str = "heard start32 claim ore rival warn energy dark base skill\n";
         let mut table = Table::on(PHONE, Some(HEARD), Play::start(32, false));
-        assert!(table.shared.save.playing.as_ref().unwrap().state().skills.is_empty());
         table.column("Skills");
-        assert_eq!(table.in_hand(), "Panels, 4 ore, can be learnt");
+        assert!(table.play.tree.said(table.game()).starts_with("Panels, 4 ore, can be learnt."));
+        let missing = "Rank 3, 12 ore, not found. It takes everything, and eats 1 ore a turn. Found on planet Causeway.";
+        assert_eq!(table.skill("Rank 3"), missing);
     }
 
     #[test]
-    fn two_taps_learn_and_undo_takes_it_back() {
+    fn learn_learns_and_undo_takes_it_back() {
         let mut table = table(5, "");
         let before = table.game().state().clone();
         let learn = Command::Learn(40, Skill::Drill);
         table.column("Skills");
-        assert_eq!(table.in_hand(), "Rank 2, 4 ore, can be learnt");
-        table.pipe("Drill");
+        assert_eq!(table.play.tree.in_hand(), Some(Skill::Rank2));
+        table.skill("Drill");
+        table.skill("Drill");
         assert_eq!(table.game().kept(), []);
-        table.pipe("Drill");
+        table.column("Learn");
         assert_eq!(table.game().kept(), [learn]);
         assert_eq!(*table.game().state(), apply(&before, learn).unwrap().0);
-        assert_eq!(table.in_hand(), "Drill, learnt");
-        table.pipe("Drill");
-        assert_eq!(table.game().kept(), [learn]);
-        assert!(table.control("Undo").is_none() && table.control("End turn").is_none());
-        // The sky leads back.
-        table.tap(130, 120);
+        assert!(table.skill("Drill").starts_with("Drill, learnt."));
+        for gone in ["Learn", "Undo", "End turn", "Pause"] {
+            assert!(table.control(gone).is_none(), "{gone}");
+        }
+        table.column("Back");
         let drills = |table: &Table| table.game().answers().realms[0].prices.iter().any(|p| p.1 == 3);
         assert!(drills(&table));
         table.column("Undo");
@@ -518,51 +732,41 @@ mod tests {
     }
 
     #[test]
-    fn what_cannot_be_learnt_shakes() {
+    fn what_cannot_be_learnt_says_why() {
         let mut table = table(7, "learnt red drill");
         table.column("Skills");
-        for (name, said) in [
-            ("Harvest", "Harvest, 9 ore, too dear"),
-            ("Deep drill", "Deep drill, 13 ore, needs the skill before"),
+        for (name, why) in [
+            ("Harvest, 9 ore, too dear", "Costs 9 ore, you have 7."),
+            ("Deep drill, 13 ore, needs the skill before", "Learn Harvest first."),
         ] {
-            table.pipe(name);
-            assert_eq!(table.in_hand(), said);
-            let touched = table.play.tree.learn(table.shared.save.playing.as_ref().unwrap());
-            assert_eq!(touched, Touched::Refused);
-            table.pipe(name);
+            let said = table.skill(name);
+            assert!(said.starts_with(name) && said.ends_with(why), "{said}");
+            assert_eq!(table.play.tree.learn(table.shared.save.playing.as_ref().unwrap()), Touched::Refused);
         }
         assert_eq!(table.game().kept(), []);
     }
 
     #[test]
-    fn a_drag_goes_through_all_pipes_and_learns_none() {
-        let game = table(5, "").shared.save.playing.unwrap();
-        let mut table = Table::new(1);
-        let (zones, tree) = (Zones::new(&table.shared.screen), &mut table.play.tree);
-        tree.open(&game);
-        let mut seen = vec![tree.hand.unwrap()];
-        tree.touch(&game, &zones, Input::Press { id: 1, x: 3.0, y: 1600.0 });
-        for x in (0..780).chain((0..780).rev()) {
-            let input = Input::Move { id: 1, x: x as f32, y: 900.0 };
-            if tree.touch(&game, &zones, input) == Touched::Chose {
-                seen.push(tree.hand.unwrap());
-            }
-        }
-        let all = found(&game);
-        let back = all.iter().rev().skip(1);
-        assert_eq!(seen, all.iter().chain(back).copied().collect::<Vec<_>>());
-        assert_eq!(tree.touch(&game, &zones, Input::Release { id: 1, x: 3.0, y: 1600.0 }), Touched::Held);
-    }
-
-    #[test]
-    fn keys_go_through_the_pipes_learn_and_go_back() {
+    fn arrows_go_through_the_tree_enter_learns_and_escape_goes_back() {
         let mut table = table(5, "");
         table.column("Skills");
-        for _ in 0..3 {
-            table.key(Key::Next);
+        for (key, to) in [
+            (Key::Left, Skill::Rank2),
+            (Key::Up, Skill::Guard),
+            (Key::Up, Skill::Rank3),
+            (Key::Up, Skill::Rank3),
+            (Key::Right, Skill::Again),
+            (Key::Right, Skill::Deep),
+            (Key::Right, Skill::High),
+            (Key::Right, Skill::High),
+            (Key::Up, Skill::High),
+            (Key::Next, Skill::Rank2),
+            (Key::Right, Skill::Panels),
+            (Key::Down, Skill::Panels),
+        ] {
+            table.key(key);
+            assert_eq!(table.play.tree.in_hand(), Some(to), "{key:?}");
         }
-        table.key(Key::Right);
-        table.key(Key::Left);
         table.key(Key::Accept);
         assert_eq!(table.game().kept(), [Command::Learn(40, Skill::Panels)]);
         table.key(Key::Back);
@@ -586,8 +790,13 @@ mod tests {
     #[test]
     fn every_movement_has_an_end() {
         let game = table(5, "").shared.save.playing.unwrap();
-        let mut tree = Tree::default();
-        let ends = |tree: &mut Tree| assert!((0..60).any(|_| !tree.step(1.0 / 60.0, false)));
+        let (mut tree, zones) = (Tree::default(), Zones::new(&PHONE));
+        let ends = |tree: &mut Tree| {
+            assert!((0..60).any(|_| {
+                tree.step(&game, &zones, 1.0 / 60.0, false);
+                !tree.moves
+            }));
+        };
         tree.open(&game);
         ends(&mut tree);
         assert!(matches!(tree.learn(&game), Touched::Learn(_)));
@@ -595,5 +804,58 @@ mod tests {
         tree.close();
         ends(&mut tree);
         assert!(!tree.is_there());
+    }
+
+    /// Phones, tablets and windows: nothing lies on something else, and the longest words fit on the plate.
+    #[test]
+    fn all_stands_apart_on_every_screen() {
+        let screens = [
+            (780, 1688, 2.0, 47.0, 34.0),
+            (1170, 2532, 3.0, 47.0, 34.0),
+            (640, 1136, 2.0, 20.0, 0.0),
+            (1640, 2360, 2.0, 24.0, 20.0),
+            (2360, 1640, 2.0, 24.0, 20.0),
+            (2532, 1170, 3.0, 0.0, 21.0),
+            (1440, 900, 1.0, 0.0, 0.0),
+            (1920, 1080, 1.0, 0.0, 0.0),
+        ];
+        let game = |more: &str| {
+            let first = hand::land(&format!("{RED}\n{more}\nstore 40 0 0"));
+            Match::start(&Level { first, ..campaign().swap_remove(10) })
+        };
+        let (poor, new) = (game(ALL), game("skills red panels"));
+        for (width, height, density, above, below) in screens {
+            let zones = Zones::new(&Screen { width, height, density, covered: [above, 0.0, below, 0.0] });
+            let (plan, wide) = (Plan::new(&zones), zones.width);
+            let [x, y, plate, high] = plan.plate;
+            let ice = zones.height - column::up(zones.big, zones.bottom) - 36;
+            let ((_, low), (_, top)) = (plan.tile(Skill::Rank2), plan.tile(Skill::Deep));
+            let names = |skill: Skill| {
+                let (middle, half) = (plan.tile(skill).0, text::width(about(skill).name, false) / 2 + 4);
+                (middle - half, middle + half)
+            };
+            let case = format!("{wide} x {} {:?}, {low} {top}", zones.height, plan.plate);
+            assert!(
+                names(Skill::Rank2).0 >= 0 && names(Skill::High).1 <= if zones.upright { wide } else { x },
+                "{case}"
+            );
+            assert!(names(Skill::Harvest).1 <= names(Skill::High).0, "{case}");
+            assert!(top - 51 >= zones.top, "{case}");
+            assert!(y >= if zones.upright { low + 21 } else { 0 } && y + high < ice, "{case}");
+            assert!(low + 21 <= zones.height - zones.bottom && x + plate <= wide, "{case}");
+            let [_, _, scene, tall] = scene_place(&plan, &zones);
+            let (room, rest) =
+                if zones.upright { (plate - scene - 18, high - 34) } else { (plate - 16, high - tall - 34) };
+            for (game, skill) in
+                [&poor, &new].into_iter().flat_map(|game| Skill::ALL.map(|skill| (game, skill)))
+            {
+                let why = why(game, skill).map_or(0, |why| text::rows(&why, room));
+                let rows = text::rows(about(skill).line, room) + why;
+                assert!(
+                    tall > 40 && rows * text::line_height(false) <= rest,
+                    "{case}: {skill} {rows} {rest}"
+                );
+            }
+        }
     }
 }
