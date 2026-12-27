@@ -27,7 +27,7 @@ const COVERED: f64 = 40.;
 const KEPT: f64 = 0.01;
 
 /// What stays of the net from move to move. A new planet needs a new one.
-#[derive(Default)]
+#[derive(Clone, Default)]
 pub struct Net {
     /// The layout of each drill, as long as it stands.
     layouts: HashMap<usize, Layout>,
@@ -35,6 +35,7 @@ pub struct Net {
     crossed: HashSet<(usize, usize)>,
 }
 
+#[derive(Clone)]
 struct Layout {
     number: usize,
     /// The borders it was last tried against.
