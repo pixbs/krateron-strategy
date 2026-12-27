@@ -1,12 +1,13 @@
 # Krateron. The form of the lines: `map.txt`.
+checked
 
 level 46 Krateron
 gives end
 coins 2
-par 28
+par 29
 card The great organ.|All three wait there.
 say start Here the light broke. Each of them holds a part.
-say start Bring it together, red one.
+say start Bring it together, red one, before Blue does.
 say win Listen.
 say win All columns, one light. I can sit down now.
 planet 6
@@ -23,20 +24,25 @@ spread 10
 goal land 60 turns 3
 stock red 8 8
 stock yellow 5 8
-rival yellow greedy hostility 50
+rival yellow greedy hostility 20
 stock green 5 8
-rival green greedy hostility 50
-stock blue 5 8
+rival green greedy hostility 20
+stock blue 25 16
 rival blue greedy hostility 50
-land 1-5 7-14 16-26 28-32 34-36 38-53 55-56 60-61 70-74 76-87 89-96 98-105 112 117 121 127-131 133-135 137-152 154-156 158-168 180 184 187 312-314 324-325 327-328 338 340-341
-red 71-72 76-78 81-82
-yellow 2-3 34-35 39-40 43
-green 21 24 138-139 142-143 145
-blue 99 102 154-155 159-160 163
-base 39 77 142 159
-spires 5 11-14 19 22 47-48 74 80 84 92-93 103 105 127-128 167-168
-red rank1 71
-yellow rank1 2
-green rank1 24
-blue rank1 99
+land 1-5 8-11 13-17 22 24-26 29 31-32 34-35 38-40 42-44 46-47 50-52 55-58 60-69 71-73 76-78 81 85 91-104 106-109 112-115 117-125 128-130 133-136 138-147 313-315 318 320
+red 55-56 60-61 64
+yellow 91-93 96-97
+green 117-118 121-122 124
+blue 133-134 138-139 142
+base 60 92 121 138
+spires 1-5 9-10 14 16 35 39 43-44 57 66 100 102 108 119 135 144
+red rank1 55
+yellow rank1 91
+green rank1 124
+blue rank1 133 139 142
+panels 96
+drill 122
 hard goal land 60 turns 5
+hard stock yellow 1 8
+hard stock green 1 8
+hard stock blue 35 20
