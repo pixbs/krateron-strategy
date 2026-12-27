@@ -20,6 +20,9 @@ One word for one thing, in the code, the interface and the issues.
 | ore | gold | pays for everything |
 | realm | territory | own tiles that touch. Shares one base and one store |
 | goes dark | starves | a unit without energy loses its light and is gone |
+| skill | none | what a side has learnt. It holds for the whole match, in all its realms |
+| learn | none | pay ore for a skill |
+| chain, tier | none | three skills in a row: tier 1, 2, 3 |
 
 Nobody's land is bare snow or spires. A map never holds panels or drills without an owner.
 
@@ -83,6 +86,18 @@ Both can be built under an own unit.
 
 Order inside one move: rival unit gone, unit moved, tile claimed, cover cleared, share of the ore paid, base gone, the loser's parts settled, then the mover's realm. The random draws follow this order.
 
+## Skills
+
+Only in a level that lists them. Three chains, tier 1 to 3: `rank2 guard rank3`, `panels crossing again`, `drill harvest deep`.
+
+| Id | Rule |
+|---|---|
+| R-SKL-01 | A level may list skills. A skill is listed only with the one before it in its chain. |
+| R-SKL-02 | Rank 2, rank 3, panels and drill, where listed, can be bought by a side once it has learnt them. What is not listed is as `allow` says. What stands on the map works without the skill. |
+| R-SKL-03 | Learn: a command of the own turn, paid by one own realm that has a base. Tier 2 and 3 need the skill before them. It draws nothing. Undo takes it back. |
+| R-SKL-04 | Price: 4 ore for each tier, +1 for each skill the side has. |
+| R-SKL-05 | A level may give skills at the start. A side keeps its skills when it loses its base. |
+
 ## Bases and realms
 
 | Id | Rule |
@@ -106,6 +121,9 @@ Order inside one move: rival unit gone, unit moved, tile claimed, cover cleared,
 ## What a level can set
 
 Size of the planet, tiles, the store of each side (`stock`), which actions exist (`allow`, for all sides), the chance of spires, the goal, how each rival plays. Nothing else bends the rules.
+
+- `skills rank2 guard panels`: what can be learnt here (R-SKL-01). No such line: no skills.
+- `learnt blue rank2 guard`: what a side has at the start (R-SKL-05). It stands after `skills`.
 
 ## Where an engine goes wrong
 

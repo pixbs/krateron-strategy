@@ -2,6 +2,7 @@
 
 use crate::act::{Command, Event, Refusal, apply};
 use crate::board::neighbours;
+use crate::skill::{exists, lessons};
 use crate::state::{Cover, Purchase, Rank, Realm, STEPS, Side, State, TileId, Unit, realm, realms};
 
 /// Every command the side to move may give, in the order the golden logs use.
@@ -19,6 +20,7 @@ pub fn legal(state: &State) -> Vec<Command> {
             let wishes = [Command::Rank, Command::Unit, Command::Panels, Command::Drill];
             let wishes = wishes.into_iter().map(|wish| wish(at));
             list.extend(wishes.filter(|&wish| order(state, realm, wish, at).is_ok()));
+            list.extend(lessons(state, at).map(|skill| Command::Learn(at, skill)));
         }
     }
     list.push(Command::End);
@@ -119,7 +121,7 @@ pub(crate) fn order(state: &State, realm: &Realm, command: Command, at: TileId) 
         Command::Drill(_) => Purchase::Drill,
         Command::Unit(_) if tile.unit.is_some() => return Err(Refusal::Occupied),
         Command::Unit(_) => Purchase::Unit,
-        Command::Rank(_) | Command::Move { .. } | Command::End => {
+        Command::Rank(_) | Command::Move { .. } | Command::Learn(..) | Command::End => {
             let unit = tile.unit.filter(|u| u.side == state.side).ok_or(Refusal::NoUnit)?;
             match unit.rank {
                 _ if unit.acted => return Err(Refusal::AlreadyActed),
@@ -129,9 +131,7 @@ pub(crate) fn order(state: &State, realm: &Realm, command: Command, at: TileId) 
             }
         }
     };
-    if !state.allow.contains(&what) {
-        return Err(Refusal::NotAllowed);
-    }
+    exists(state, what)?;
     let price = price_in(state, realm, what);
     let ore = state.stores.get(&base).map_or(0, |store| store.ore);
     if ore < price {

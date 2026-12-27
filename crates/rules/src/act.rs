@@ -2,6 +2,7 @@
 
 use crate::ask::{order, range};
 use crate::base::settle;
+use crate::skill::{Skill, learn};
 use crate::state::{Cover, Purchase, Rank, Side, State, Store, TileId, Unit, realm};
 use crate::turn::end;
 
@@ -16,6 +17,8 @@ pub enum Command {
     Rank(TileId),
     Panels(TileId),
     Drill(TileId),
+    /// Paid by the base on this tile.
+    Learn(TileId, Skill),
     End,
 }
 
@@ -123,8 +126,12 @@ pub enum Refusal {
     NoBase,
     NotEmpty,
     MaxRank,
-    /// The level does not have this purchase.
+    /// The level does not have this purchase or this skill.
     NotAllowed,
+    /// The side has this skill already.
+    Learnt,
+    /// This skill has to be learnt first.
+    NotLearnt(Skill),
     CannotAfford {
         price: i32,
         ore: i32,
@@ -138,6 +145,7 @@ pub fn apply(state: &State, command: Command) -> Result<(State, Vec<Event>), Ref
     }
     match command {
         Command::Move { from, to } => walk(state, from, to),
+        Command::Learn(base, skill) => learn(state, base, skill),
         Command::End => Ok(end(state)),
         Command::Unit(at) | Command::Rank(at) | Command::Panels(at) | Command::Drill(at) => {
             buy(state, command, at)
@@ -145,7 +153,7 @@ pub fn apply(state: &State, command: Command) -> Result<(State, Vec<Event>), Ref
     }
 }
 
-fn check_land(state: &State, at: TileId) -> Result<(), Refusal> {
+pub(crate) fn check_land(state: &State, at: TileId) -> Result<(), Refusal> {
     match state.tiles.get(at) {
         None => Err(Refusal::NoSuchTile),
         Some(tile) if !tile.land => Err(Refusal::NotLand),
