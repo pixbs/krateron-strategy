@@ -2,11 +2,11 @@
 //! so a skill is scored by what it opens, less its price.
 
 use rules::{
-    Command, Cover, Event, Rank, Rival, Skill, State, TileId, apply, forecast, neighbours, reach, realm,
-    skill_price,
+    Command, Cover, Event, Purchase, Rank, Rival, Skill, State, TileId, apply, forecast, learnable,
+    neighbours, price, reach, realm, skill_price,
 };
 
-use crate::value::{EVEN, ORE, TILE, value};
+use crate::value::{EVEN, ORE, TILE, closes, threats, value};
 
 /// A rival's unit of rank 2 or 3 so near to own land asks for an answer. At 3 tiles the answer came too late:
 /// 4 ore are four turns, and it walks a tile a turn.
@@ -22,11 +22,18 @@ const RANKS: [Skill; 3] = [Skill::Rank2, Skill::Guard, Skill::Rank3];
 /// None where the next upkeep would lack.
 pub(crate) fn learn(state: &State, rival: Rival, base: TileId, skill: Skill) -> Option<i64> {
     let (next, _) = apply(state, Command::Learn(base, skill)).expect("the command is legal");
-    if forecast(&next).events.iter().any(|event| matches!(event, Event::Dark { .. })) {
+    if lacks(&next) {
         return None;
     }
     let need = if needed(state) == Some(skill) { NEED } else { 0 };
-    Some(need + worth(state, rival, base, skill))
+    let worth = worth(state, rival, base, skill);
+    // The first tower waits until nothing else is worth its price: who saved for it lost.
+    Some(if skill == Skill::Tower { worth.min(EVEN) } else { need + worth })
+}
+
+/// Whether a unit goes dark at the end of this turn.
+pub(crate) fn lacks(state: &State) -> bool {
+    forecast(state).events.iter().any(|event| matches!(event, Event::Dark { .. }))
 }
 
 /// The chain a rival likes makes its first skill, so that not every match begins the same.
@@ -40,7 +47,7 @@ pub(crate) fn wish(state: &State, rival: Rival, chain: Skill) -> Option<i64> {
     let side = state.side;
     let learnt = &state.learnt[side as usize];
     let next = |skill: &Skill| !learnt.contains(skill) && skill.before().is_none_or(|b| learnt.contains(&b));
-    if !state.skills.iter().any(next) {
+    if !learnable(state, side).iter().any(next) {
         return None;
     }
     let after = forecast(state).state;
@@ -48,7 +55,7 @@ pub(crate) fn wish(state: &State, rival: Rival, chain: Skill) -> Option<i64> {
     let mut best = None;
     for (&base, store) in state.stores.iter().filter(|(at, _)| state.tiles[**at].side == Some(side)) {
         let gain = after.stores.get(&base).map_or(0, |after| after.ore) - store.ore;
-        for &skill in state.skills.iter().filter(|skill| next(skill)) {
+        for &skill in learnable(state, side).iter().filter(|skill| next(skill) && **skill != Skill::Tower) {
             let lacks = skill_price(state, side, skill) - store.ore;
             if lacks > 0 && lacks <= gain {
                 let need = if need == Some(skill) { NEED } else { 0 };
@@ -111,7 +118,8 @@ fn bought(state: &State, rival: Rival, base: TileId, kind: fn(TileId) -> Command
 /// What the skill would open if it were free and every unit had its move.
 /// Deep drill, and what Guard does for units and bases, is in the value of the position already.
 fn opens(state: &State, rival: Rival, base: TileId, skill: Skill) -> i64 {
-    let now = value(state, state.side, rival.hostility);
+    let side = state.side;
+    let now = value(state, side, rival.hostility);
     let mut before = state.clone();
     let own = before.tiles.iter_mut().filter_map(|tile| tile.unit.as_mut());
     own.filter(|unit| unit.side == state.side).for_each(|unit| unit.acted = false);
@@ -169,14 +177,47 @@ fn opens(state: &State, rival: Rival, base: TileId, skill: Skill) -> i64 {
             let spires = |&at: &TileId| near[at] && state.tiles[at].cover == Cover::Spires;
             (0..near.len()).filter(spires).count() as i64 * 2 * ORE * EVEN
         }
-        Skill::Deep | Skill::Tower | Skill::High => 0,
+        Skill::Tower => {
+            // Mostly it is the way to the high ones, so their skill is paid for too.
+            let next = i64::from(skill_price(state, side, Skill::High) + 1) * ORE * EVEN;
+            let high = guarded(state, base, Rank::Two) - next;
+            high.max(guarded(state, base, Rank::One))
+        }
+        Skill::High => guarded(state, base, Rank::Two),
+        Skill::Deep => 0,
     }
+}
+
+/// How many towers a rival thinks of before it learns to build them.
+const PLACES: usize = 3;
+
+/// What the best few towers of this rank would close, less their price.
+fn guarded(state: &State, base: TileId, rank: Rank) -> i64 {
+    let mut threats = threats(state, state.side, Rank::One);
+    let realm = realm(state, base).map_or(Vec::new(), |realm| realm.tiles);
+    let ore = |what| i64::from(price(state, what, base).unwrap_or(0)) * ORE;
+    // Its tile gives no energy any more, and a high one takes some.
+    let price = match rank {
+        Rank::One => ore(Purchase::Tower) + TILE,
+        _ => ore(Purchase::Tower) + ore(Purchase::High) + 2 * TILE,
+    };
+    let mut closed = 0;
+    for _ in 0..PLACES {
+        let places = realm.iter().filter(|&&at| matches!(state.tiles[at].cover, Cover::Empty | Cover::Tower));
+        let rated = places.filter_map(|&at| Some((closes(state, &threats, at, rank)?, at)));
+        let Some((most, at)) = rated.max().filter(|(most, _)| *most > price) else { break };
+        closed += most - price;
+        neighbours(state.n, at).iter().chain([&at]).for_each(|&near| threats[near] = None);
+    }
+    closed * EVEN
 }
 
 /// The next skill of the chain of rank, if near own land is a unit that no own one takes, not even a rank higher.
 pub(crate) fn needed(state: &State) -> Option<Skill> {
     let learnt = &state.learnt[state.side as usize];
-    let next = RANKS.into_iter().find(|skill| !learnt.contains(skill) && state.skills.contains(skill))?;
+    let next = RANKS
+        .into_iter()
+        .find(|skill| !learnt.contains(skill) && learnable(state, state.side).contains(skill))?;
     let units = || state.tiles.iter().filter_map(|tile| tile.unit);
     let own = units().filter(|unit| unit.side == state.side).map(|unit| unit.rank);
     let raised = [(Skill::Rank2, Rank::Two), (Skill::Rank3, Rank::Three)];

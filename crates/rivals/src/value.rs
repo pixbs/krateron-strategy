@@ -3,8 +3,8 @@
 use std::collections::VecDeque;
 
 use rules::{
-    Cover, DRILL_EATS, Rank, Realm, STEPS, Side, Skill, State, Store, TileId, drill_gives, income, needs,
-    neighbours, realm,
+    Cover, DRILL_EATS, Rank, Realm, STEPS, Side, Skill, State, Store, TileId, drill_gives, guard, income,
+    needs, neighbours, realm,
 };
 
 pub(crate) const ORE: i64 = 10;
@@ -24,6 +24,12 @@ const OPEN_BASE: i64 = 15 * ORE;
 const RIVAL_BASE: i64 = 30 * ORE;
 /// Each step too far from any land to claim.
 const IDLE_STEP: i64 = ORE;
+/// Steps for a unit that finds no land to claim, because all of it is guarded.
+const SHUT: u32 = STEPS + 5;
+/// What a rival can enter next turn, beside a base: a drill, panels, a neck that holds the land together.
+const OPEN_DRILL: i64 = 8 * ORE;
+const OPEN_PANELS: i64 = 4 * ORE;
+const OPEN_NECK: i64 = 4 * ORE;
 /// At this hostility a rival's loss weighs as much as an own gain.
 pub(crate) const EVEN: i64 = 50;
 
@@ -45,8 +51,12 @@ pub(crate) fn value(state: &State, side: Side, hostility: u32) -> i64 {
 }
 
 fn own(state: &State, side: Side) -> i64 {
-    let threats = threats(state, side);
-    let border = border(state, side);
+    let threats = threats(state, side, Rank::Two);
+    let guards = guards(state, side);
+    // Without a guard the way to land is the same for every rank.
+    let all = border(state, side, |_| true);
+    let past = |rank: Rank| border(state, side, |at| guards[at].is_none_or(|guard| rank.takes(guard)));
+    let ways = guards.iter().any(Option::is_some).then(|| [past(Rank::One), past(Rank::Two)]);
     let tiles = state.tiles.iter().filter(|tile| tile.side == Some(side));
     let mut points = TILE * tiles.count() as i64;
     for (&base, &store) in state.stores.iter().filter(|(at, _)| state.tiles[**at].side == Some(side)) {
@@ -59,7 +69,11 @@ fn own(state: &State, side: Side) -> i64 {
     }
     for (at, tile) in state.tiles.iter().enumerate() {
         let Some(own) = tile.unit.filter(|u| u.side == side) else { continue };
-        points += unit(own.rank) - IDLE_STEP * i64::from(border[at].unwrap_or(0).saturating_sub(STEPS));
+        let steps = match (own.rank, &ways) {
+            (Rank::One, Some([way, _])) | (Rank::Two, Some([_, way])) => way[at].or(all[at].map(|_| SHUT)),
+            _ => all[at],
+        };
+        points += unit(own.rank) - IDLE_STEP * i64::from(steps.unwrap_or(0).saturating_sub(STEPS));
         if threats[at].is_some_and(|rank| rank.takes(own.rank)) {
             points -= unit(own.rank) / 2;
         }
@@ -106,13 +120,65 @@ fn rivals(state: &State, side: Side) -> i64 {
     points + stores.map(|(_, store)| ore(store.ore)).sum::<i64>()
 }
 
-/// Steps through own land to the nearest own tile beside land to claim.
-fn border(state: &State, side: Side) -> Vec<Option<u32>> {
+/// The points of what a tower with this rank would close on this tile: each own tile beside it that a rival
+/// could enter now and not then. None where nothing dear is among them: a base, a drill, panels, a neck.
+pub(crate) fn closes(state: &State, threats: &[Option<Rank>], at: TileId, rank: Rank) -> Option<i64> {
+    let side = state.tiles[at].side?;
+    let (mut dear, mut points) = (false, 0);
+    for &near in neighbours(state.n, at).iter().chain([&at]) {
+        let tile = state.tiles[near];
+        if tile.side != Some(side) || threats[near].is_none_or(|threat| threat > rank) {
+            continue;
+        }
+        let more = match tile.cover {
+            Cover::Base => OPEN_BASE,
+            Cover::Drill => OPEN_DRILL,
+            Cover::Panels => OPEN_PANELS,
+            Cover::Empty if neck(state, side, near) => OPEN_NECK,
+            _ => 0,
+        };
+        dear |= more > 0;
+        points += TILE + more;
+    }
+    dear.then_some(points)
+}
+
+/// Whether the own land around this tile falls apart without it.
+fn neck(state: &State, side: Side, at: TileId) -> bool {
+    let own: Vec<TileId> = neighbours(state.n, at)
+        .iter()
+        .copied()
+        .filter(|&near| state.tiles[near].side == Some(side))
+        .collect();
+    let pairs = own.iter().enumerate().map(|(i, &one)| {
+        own[i + 1..].iter().filter(|other| neighbours(state.n, one).contains(other)).count()
+    });
+    // They lie in a ring, so each two that touch make one part less.
+    own.len() > pairs.sum::<usize>() + 1
+}
+
+/// How strongly each tile of the others is guarded.
+fn guards(state: &State, side: Side) -> Vec<Option<Rank>> {
+    let mut guards = vec![None; state.tiles.len()];
+    for (at, tile) in state.tiles.iter().enumerate() {
+        let Some(owner) = tile.side.filter(|&owner| owner != side) else { continue };
+        let Some(rank) = guard(state, at, owner) else { continue };
+        for &near in neighbours(state.n, at).iter().chain([&at]) {
+            if state.tiles[near].side == Some(owner) {
+                guards[near] = guards[near].max(Some(rank));
+            }
+        }
+    }
+    guards
+}
+
+/// Steps through own land to the nearest own tile beside land to claim, where it is open.
+fn border(state: &State, side: Side, open: impl Fn(TileId) -> bool) -> Vec<Option<u32>> {
     let own = |at: TileId| state.tiles[at].side == Some(side);
     let mut steps = vec![None; state.tiles.len()];
     let mut queue = VecDeque::new();
     for at in (0..steps.len()).filter(|&at| own(at)) {
-        if neighbours(state.n, at).iter().any(|&near| !own(near) && state.tiles[near].land) {
+        if neighbours(state.n, at).iter().any(|&near| !own(near) && state.tiles[near].land && open(near)) {
             steps[at] = Some(0);
             queue.push_back((at, 0));
         }
@@ -128,11 +194,12 @@ fn border(state: &State, side: Side) -> Vec<Option<u32>> {
     steps
 }
 
-/// For each tile the strongest rival of rank 2 or 3 that could end its next move there.
-fn threats(state: &State, side: Side) -> Vec<Option<Rank>> {
+/// For each own tile, and each with an own unit, the strongest rival of this rank or more that could
+/// end its next move there.
+pub(crate) fn threats(state: &State, side: Side, weakest: Rank) -> Vec<Option<Rank>> {
     let mut strongest = vec![None; state.tiles.len()];
     for (start, tile) in state.tiles.iter().enumerate() {
-        let Some(rival) = tile.unit.filter(|u| u.side != side && u.rank > Rank::One) else { continue };
+        let Some(rival) = tile.unit.filter(|u| u.side != side && u.rank >= weakest) else { continue };
         let crosses = state.learnt[rival.side as usize].contains(&Skill::Crossing);
         let mut seen = vec![false; state.tiles.len()];
         seen[start] = true;
@@ -147,9 +214,16 @@ fn threats(state: &State, side: Side) -> Vec<Option<Rank>> {
                 } else {
                     let over = crosses && !state.tiles[near].land;
                     let shores = if over { neighbours(state.n, near) } else { &[] };
-                    for &to in shores.iter().chain([&near]).filter(|to| **to != start) {
+                    let ours = |to: TileId| {
+                        let tile = state.tiles[to];
+                        tile.side == Some(side) || tile.unit.is_some_and(|u| u.side == side)
+                    };
+                    let weaker = |to: &TileId| strongest[*to] < Some(rival.rank);
+                    let new: Vec<TileId> =
+                        shores.iter().chain([&near]).copied().filter(|to| ours(*to) && weaker(to)).collect();
+                    for to in new {
                         if needs(state, to, rival.side).is_none_or(|rank| rank <= rival.rank) {
-                            strongest[to] = strongest[to].max(Some(rival.rank));
+                            strongest[to] = Some(rival.rank);
                         }
                     }
                 }
