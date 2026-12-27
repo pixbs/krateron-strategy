@@ -1,0 +1,13 @@
+{
+  "name": "Krateron",
+  "short_name": "Krateron",
+  "description": "Turn-based strategy on a small planet of ice and basalt.",
+  "start_url": "./",
+  "display": "fullscreen",
+  "background_color": "#5f98a8",
+  "theme_color": "#5f98a8",
+  "icons": [
+    { "src": "icon.png", "sizes": "432x432", "type": "image/png", "purpose": "any" },
+    { "src": "icon.png", "sizes": "432x432", "type": "image/png", "purpose": "maskable" }
+  ]
+}
