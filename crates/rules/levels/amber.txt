@@ -8,7 +8,7 @@ coins 1
 par 9
 was 22
 card Water between the lands.|Blue steps over it.
-say start He crosses one tile of water. You walk around, for now.
+say start He crosses one tile of water, you do not yet. A unit on your shore keeps him out.
 say win Crossing. One tile of water is no wall any more.
 planet 4
 allow unit
@@ -20,19 +20,18 @@ spread 10
 goal land 60 turns 3
 stock red 7 8
 stock blue 5 8
-rival blue greedy hostility 40
+rival blue short hostility 40
 land 5-13 15-17 19-24 29 32 45-46 55-56 58-62 65-66 68 148
 red 5-6 9 12 45-46
 blue 15-17 19-23 29 32
 base 9 16
 spires 56 66
 red rank1 6 45
-blue rank1 19 22
+blue rank1 19-20 22
 hard land 5-13 15-17 19-24 29 32 45-46 55-56 58-62 65-66 68
-hard skills red rank2 panels crossing drill
-hard stock blue 5 8
+hard rival blue greedy hostility 60
 hard red rank1 6
-hard blue rank1 19-20 22
+hard skills red rank2 panels crossing drill
 
 level 37 Reynisfjara
 gives again

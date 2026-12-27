@@ -688,9 +688,11 @@ impl Place for Play {
             return;
         }
         if self.talk.speaks() {
+            let beside = self.talk.is_beside(&zones, input);
             if let Some(speech) = self.talk.input(shared, input) {
-                // What he speaks of is pressed through his last word.
-                let at = Some(speech.at).filter(|at| self.under(shared, &zones, input) == Some(*at));
+                // A tap on what he speaks of ends his last word and chooses it.
+                let on = |at: &TileId| beside && self.under(shared, &zones, input) == Some(*at);
+                let at = Some(speech.at).filter(on);
                 self.teach.heard(shared, speech);
                 if at.is_some() {
                     self.hand(shared, at);

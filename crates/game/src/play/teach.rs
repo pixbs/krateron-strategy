@@ -656,6 +656,23 @@ mod tests {
     }
 
     #[test]
+    fn a_tap_on_what_he_speaks_of_ends_his_words_and_chooses_it() {
+        let mut seat = Seat::new(Play::start(31, false), Some(""), None);
+        while seat.whin() != words("start").pop() {
+            seat.press("Go on");
+            seat.rest();
+        }
+        let unit = seat.game().answers().useful.units[0];
+        let [x, y] = seat.play.stage.as_ref().unwrap().top(unit).unwrap().map(|at| (at * 3 + 4) as f32);
+        for input in [Input::Press { id: 1, x, y }, Input::Release { id: 1, x, y }] {
+            seat.play.input(&mut seat.shared, input);
+        }
+        assert_eq!(seat.play.hand.chosen, Some(Chosen::Unit(unit)));
+        seat.rest();
+        assert_eq!(seat.whin(), None);
+    }
+
+    #[test]
     fn a_match_that_was_left_has_him_again() {
         let mut seat = Seat::new(Play::start(31, false), Some(""), None);
         seat.press("Go on");

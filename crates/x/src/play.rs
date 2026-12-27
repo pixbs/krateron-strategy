@@ -57,8 +57,8 @@ struct Row {
     wins: RangeInclusive<u32>,
 }
 
-/// Who plays a planet of this system.
-fn rows(system: &str) -> Vec<Row> {
+/// Who plays a planet of this system. `opens`: it is the first one there.
+fn rows(system: &str, opens: bool) -> Vec<Row> {
     let row = |who, bot, hard, skills, wins| Row { who, bot, hard, skills, wins };
     let mut rows = vec![row("nobody", Bot::Nobody, false, None, 0..=0)];
     match system {
@@ -67,7 +67,17 @@ fn rows(system: &str) -> Vec<Row> {
             row("good", Bot::Good, false, None, 0..=100),
         ]),
         "flint" | "amber" | "galena" | "granite" => {
-            rows.push(row("good, 3 skills", Bot::Good, false, Some(&TUFF), 60..=95));
+            // A newcomer may choose any of the four that Tuff opens: there who only follows the lights wins too.
+            rows.push(row(
+                "good, 3 skills",
+                Bot::Good,
+                false,
+                Some(&TUFF),
+                if opens { 60..=100 } else { 60..=95 },
+            ));
+            if opens {
+                rows.push(row("lights", Bot::Lights, false, Some(&TUFF), 30..=95));
+            }
         }
         _ => rows.push(row("good, all skills", Bot::Good, false, Some(&Skill::ALL), 50..=90)),
     }
@@ -229,6 +239,11 @@ fn finished() -> Vec<&'static Level> {
     planets().iter().filter(|level| level.checked).collect()
 }
 
+/// Whether this is one of the planets that open together after Tuff.
+fn opens(level: &Level) -> bool {
+    systems().iter().any(|system| system.needs == 3 && system.planets[0] == level.id)
+}
+
 fn system_of(level: &Level) -> &'static str {
     let system = systems().iter().find(|system| system.planets.contains(&level.id));
     system.map_or("", |system| &system.id)
@@ -248,7 +263,7 @@ fn play_planets(levels: &[&Level], games: Option<u32>, seconds: u64) -> Outcome 
     println!("planet       level  who plays        matches    won     lost open turns longest first skill");
     let mut failed = Vec::new();
     for level in levels {
-        let rows = rows(system_of(level));
+        let rows = rows(system_of(level), opens(level));
         let until = Instant::now() + Duration::from_secs(seconds);
         let all = measure(level, &rows, games.unwrap_or(GAMES), games.is_none().then_some(until));
         let mut lines = Vec::new();
@@ -726,7 +741,7 @@ mod tests {
         let until = Instant::now() + Duration::from_secs(6);
         let mut all_faults = Vec::new();
         for level in finished() {
-            let mut rows = rows(system_of(level));
+            let mut rows = rows(system_of(level), opens(level));
             rows.retain(|row| level.first.n < 5 || row.bot == Bot::Nobody);
             let all = measure(level, &rows, if level.first.n < 5 { 8 } else { 1 }, Some(until));
             for (row, played) in rows.iter().zip(&all).filter(|(_, played)| played.games > 0) {
@@ -750,7 +765,7 @@ mod tests {
             red rank1 0\nblue rank1 41\n{more}"
         );
         let level = read_levels(&text).unwrap().remove(0);
-        let rows = rows("flint");
+        let rows = rows("flint", false);
         let all = measure(&level, &rows[..2], 8, None);
         [0, 1].map(|at| rows[at].faults(&all[at], 0))
     }
@@ -778,7 +793,7 @@ mod tests {
                 red rank1 0\nblue rank3 37-40\nstock red 9 20\nstock blue 90 90\ngoal {goal}\nrival blue still hostility 0"
             );
             let level = read_levels(&text).unwrap().remove(0);
-            let played = measure(&level, &rows("flint")[1..2], 8, None).remove(0);
+            let played = measure(&level, &rows("flint", false)[1..2], 8, None).remove(0);
             assert_eq!(played.won.len(), 8, "{goal}: {played:?}");
         }
     }
