@@ -12,13 +12,16 @@ use std::path::{Path, PathBuf};
 use std::process::{Command, ExitCode};
 
 use game::{Game, Input, Screen, scenes};
+use rules::{Level, planets};
 
 const HELP: &str = "cargo x check                         all that the checks run: format, lint, tests
 cargo x check long                    for the end of a milestone: the campaign on every screen
 cargo x look <scene> [size] [scale]   a picture of a scene in .look; size: phone, tablet, desktop
 cargo x look all [size]               every scene
-cargo x play [level] [games]          bots play the levels
-cargo x tap <level> <taps>            plays by hand from the terminal
+cargo x play [planet] [matches]       bots play a system, a planet or all that are finished: is it fair?
+cargo x play free|skills [matches]    the same for free play, and for what its rivals learn
+THREADS=8 cargo x play ...            with more threads than 3
+cargo x tap <planet> [hard] <taps>    plays by hand from the terminal
 cargo x times                         milliseconds for each step of a picture
 cargo x sounds                        writes the sound files
 cargo x web                           the web build, in dist
@@ -72,6 +75,12 @@ fn check() -> Outcome {
     cargo(&["fmt", "--all", "--check"])?;
     cargo(&["clippy", "--quiet", "--workspace", "--all-targets", "--", "-D", "warnings"])?;
     cargo(&["test", "--quiet", "--workspace"])
+}
+
+/// A planet of the map by its name or number.
+fn planet(word: &str) -> Option<&'static Level> {
+    let is_it = |level: &&Level| level.title.eq_ignore_ascii_case(word) || level.id.to_string() == word;
+    planets().iter().find(is_it)
 }
 
 /// The screens of the pictures in `docs/interface`.

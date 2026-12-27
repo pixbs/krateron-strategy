@@ -1,5 +1,7 @@
-//! Bots play the levels: check A in `docs/play.md`.
+//! Bots play the planets: check A in `docs/play.md`.
 
+use std::ops::RangeInclusive;
+use std::sync::atomic::{AtomicU32, Ordering};
 use std::thread;
 use std::time::{Duration, Instant};
 
@@ -7,135 +9,313 @@ use game::first_view;
 use rivals::Mind;
 use rules::{
     Command, Cover, Event, Free, Level, Logic, Purchase, Random, Rival, Side, Skill, State, TileId, apply,
-    campaign, forecast, legal, neighbours, realm, realms, skill_price, start, useful,
+    forecast, learnable, legal, neighbours, planets, realm, start, systems, useful,
 };
 
-use crate::{Outcome, screen};
+use crate::{Outcome, planet, screen};
 
-/// Usual turns of levels 1 to 11, from the table in `docs/play.md`.
-const USUAL: [u32; 11] = [4, 4, 5, 6, 2, 4, 5, 7, 8, 9, 7];
-/// The new idea of a level, as the purchase that is switched off.
-const IDEAS: [(u32, Purchase); 5] = [
-    (2, Purchase::Unit),
-    (4, Purchase::Rank2),
-    (5, Purchase::Panels),
-    (6, Purchase::Drill),
-    (8, Purchase::Rank3),
-];
-/// Usual turns of levels 18 to 23, and the skill each teaches. The first teaches to learn at all.
-const SKILLS: [(u32, Option<Skill>); 6] = [
-    (2, None),
-    (2, Some(Skill::Guard)),
-    (5, Some(Skill::Harvest)),
-    (2, Some(Skill::Deep)),
-    (5, Some(Skill::Crossing)),
-    (3, Some(Skill::Again)),
-];
-/// The levels that can be won without their idea, only much later.
-const SLOW: [u32; 3] = [8, 20, 23];
-/// A game that is not won in so many turns is not won.
+/// A match that is not over in so many turns stays open: on the map, and among greedy sides and in free play.
+const OPEN: u32 = 60;
 const MOST: u32 = 100;
-/// Games for each bot of levels 1 to 11, and of the larger ones, where a game takes a hundred times longer.
-const GAMES: [u32; 2] = [1000, 100];
+/// Who does nothing loses in so many turns.
+const IDLE: u32 = 40;
+/// The good bot needs so many turns at most.
+const LONG: u32 = 45;
+/// Matches for each row, as far as the time goes.
+const GAMES: u32 = 200;
+/// Threads, if `THREADS` does not say more: others measure on the same machine.
+const THREADS: usize = 3;
+/// Seconds for what is asked for, and for each planet where nothing is.
+const SECONDS: [u64; 2] = [50, 20];
+/// Matches of each kind of free play.
+const FREE: u32 = 100;
 /// A rival that weighs its own gain and the loss of others alike.
 const GOOD: Rival = Rival { side: Side::Red, hostility: 50, logic: Logic::Greedy };
+/// What the planets of Tuff give.
+const TUFF: [Skill; 3] = [Skill::Rank2, Skill::Panels, Skill::Drill];
 
 #[derive(Clone, Copy, PartialEq, Eq)]
 enum Bot {
+    /// Only ends its turns.
+    Nobody,
     /// Does what is ready, in random order, until nothing is.
     Lights,
-    /// The same, and before each command it ends the turn one time in five.
-    Early,
-    /// Follows the lights in a level without its new idea.
-    Without,
     /// The greedy rival.
     Good,
 }
 
-impl Bot {
-    fn name(self) -> &'static str {
-        match self {
-            Bot::Lights => "lights",
-            Bot::Early => "early",
-            Bot::Without => "without",
-            Bot::Good => "good",
+/// One row of the table in `docs/play.md`.
+struct Row {
+    who: &'static str,
+    bot: Bot,
+    hard: bool,
+    /// What red can learn. None: what the file says.
+    skills: Option<&'static [Skill]>,
+    /// The share of matches it has to win.
+    wins: RangeInclusive<u32>,
+}
+
+/// Who plays a planet of this system.
+fn rows(system: &str) -> Vec<Row> {
+    let row = |who, bot, hard, skills, wins| Row { who, bot, hard, skills, wins };
+    let mut rows = vec![row("nobody", Bot::Nobody, false, None, 0..=0)];
+    match system {
+        "tuff" => rows.extend([
+            row("lights", Bot::Lights, false, None, 80..=97),
+            row("good", Bot::Good, false, None, 0..=100),
+        ]),
+        "flint" | "amber" | "galena" | "granite" => {
+            rows.push(row("good, 3 skills", Bot::Good, false, Some(&TUFF), 60..=95));
         }
+        _ => rows.push(row("good, all skills", Bot::Good, false, Some(&Skill::ALL), 50..=90)),
+    }
+    rows.push(row("nobody", Bot::Nobody, true, None, 0..=0));
+    rows.push(row("good, all skills", Bot::Good, true, Some(&Skill::ALL), 35..=75));
+    rows
+}
+
+/// Every row plays its first match, then each its second, until all are played or the time is over. So what stops
+/// early is no worse chosen, only less sure.
+fn measure(level: &Level, rows: &[Row], games: u32, until: Option<Instant>) -> Vec<Played> {
+    let levels: Vec<Level> = rows.iter().map(|row| row.level(level)).collect();
+    // Who does nothing meets the same end nearly every time: a quarter of the matches will do.
+    let plays = |row: usize, game: u32| rows[row].bot != Bot::Nobody || game.is_multiple_of(4);
+    let jobs: Vec<(usize, u32)> = (0..games)
+        .flat_map(|game| (0..rows.len()).map(move |row| (row, game)))
+        .filter(|&(row, game)| plays(row, game))
+        .collect();
+    let ends = shared(jobs.len() as u32, until, |job| {
+        let (row, game) = jobs[job as usize];
+        let most = if rows[row].bot == Bot::Nobody { IDLE } else { OPEN };
+        one_game(&levels[row], rows[row].bot, seed(level.id, game), most)
+    });
+    let mut parts: Vec<Vec<Played>> = rows.iter().map(|_| Vec::new()).collect();
+    for ((row, _), end) in jobs.into_iter().zip(ends) {
+        parts[row].push(end);
+    }
+    parts.into_iter().map(Played::of).collect()
+}
+
+impl Row {
+    /// The planet as this row plays it.
+    fn level(&self, level: &Level) -> Level {
+        let mut level = if self.hard { level.hard.as_deref().unwrap_or(level) } else { level }.clone();
+        if let Some(skills) = self.skills {
+            level.first.own_skills[Side::Red as usize] = Some(skills.to_vec());
+        }
+        level
+    }
+
+    /// What is beyond the limits, and by how much. `slack`: so many of a hundred more are let through where a
+    /// share is asked for.
+    fn faults(&self, played: &Played, slack: u32) -> Vec<String> {
+        let mut faults = Vec::new();
+        if self.bot == Bot::Nobody {
+            let late = 100 - played.percent(&played.lost);
+            if late > 0 {
+                faults.push(format!("{late} % not lost by turn {IDLE}"));
+            }
+            return faults;
+        }
+        let (won, least, most) = (played.percent(&played.won), *self.wins.start(), *self.wins.end());
+        if won + slack < least {
+            faults.push(format!("wins {} % too few", least - won));
+        }
+        if won > most + slack {
+            faults.push(format!("wins {} % too many", won - most));
+        }
+        if let Some(turns) = middle(&played.won).filter(|&turns| self.bot == Bot::Good && turns > LONG) {
+            faults.push(format!("{turns} turns, {LONG} at most"));
+        }
+        faults
+    }
+
+    /// A limit is so near that chance alone could cross it.
+    fn is_close(&self, played: &Played) -> bool {
+        let near = |limit: u32| {
+            (1..100).contains(&limit) && { played.percent(&played.won).abs_diff(limit) <= played.chance(2.) }
+        };
+        near(*self.wins.start()) || near(*self.wins.end())
     }
 }
 
 #[derive(Debug, Default, PartialEq, Eq)]
 struct Played {
-    /// Turns of the red side, of each game that was won.
-    won: Vec<u32>,
     games: u32,
+    /// Turns of the red side, of each match that was won and of each that was lost, the shortest first.
+    won: Vec<u32>,
+    lost: Vec<u32>,
     turns: u32,
     /// Turns with nothing ready at their start.
     empty: u32,
+    /// The skill red learnt first, of each match where it learnt.
+    first: Vec<Skill>,
 }
 
 impl Played {
-    fn percent(&self) -> u32 {
-        self.won.len() as u32 * 100 / self.games.max(1)
+    fn of(ends: Vec<Played>) -> Played {
+        let mut all = Played { games: ends.len() as u32, ..Played::default() };
+        for one in ends {
+            all.won.extend(one.won);
+            all.lost.extend(one.lost);
+            all.turns += one.turns;
+            all.empty += one.empty;
+            all.first.extend(one.first);
+        }
+        all.won.sort_unstable();
+        all.lost.sort_unstable();
+        all
     }
 
-    /// The game in the middle, None where that one is not won.
-    fn usual(&self) -> Option<u32> {
-        self.won.get((self.games as usize).saturating_sub(1) / 2).copied()
+    /// How far a share of so many matches can be off by chance, at the limits: `times` the usual error.
+    fn chance(&self, times: f64) -> u32 {
+        (times * 50. / f64::from(self.games.max(1)).sqrt()).ceil() as u32
+    }
+
+    fn percent<T>(&self, of: &[T]) -> u32 {
+        of.len() as u32 * 100 / self.games.max(1)
+    }
+
+    /// The skill most matches began with, and in how many.
+    fn usual_first(&self) -> Option<(Skill, u32)> {
+        let count = |skill: Skill| self.first.iter().filter(|&&first| first == skill).count();
+        let usual =
+            Skill::ALL.into_iter().max_by_key(|&skill| count(skill)).filter(|&skill| count(skill) > 0);
+        usual.map(|skill| (skill, count(skill) as u32 * 100 / self.games.max(1)))
     }
 }
 
-/// `free` in place of a level: planets of free play. `skills`: all nine, on a planet of its own for each match.
+/// The one in the middle of a sorted list.
+fn middle(turns: &[u32]) -> Option<u32> {
+    turns.get(turns.len() / 2).copied()
+}
+
+/// A system, a planet by name or number, or nothing: all systems that are finished. `free` in place of it:
+/// planets of free play. `skills`: all nine, on a planet of its own for each match.
 pub fn run(words: &[&str]) -> Outcome {
     let number = |word: Option<&&str>| {
         word.map(|word| word.parse::<u32>().ok().filter(|&n| n > 0).ok_or(format!("`{word}` is no number")))
             .transpose()
     };
-    if let ["skills", rest @ ..] = words {
-        let games = number(rest.first())?.unwrap_or(GAMES[1]);
-        for size in Free::digits(&[]) {
-            println!("size {size}, free planets, three greedy sides");
-            let level = |planet| Free { size, rivals: 2, sharp: 3, planet }.level();
-            print_skills(&level(0).first.skills, &level(0).first.sides, games, level);
+    let Some((&word, rest)) = words.split_first() else { return play_planets(&finished(), None, SECONDS[1]) };
+    let games = number(rest.first())?;
+    match word {
+        "skills" => {
+            for size in Free::digits(&[]) {
+                println!("size {size}, free planets, three greedy sides");
+                let level = |planet| Free { size, rivals: 2, sharp: 3, planet }.level();
+                let first = level(0).first;
+                print_skills(&first.skills, &first.sides, games.unwrap_or(FREE), level);
+            }
+            Ok(())
         }
+        "free" => play_free(games.unwrap_or(2 * FREE)),
+        _ => {
+            let system = systems().iter().find(|system| system.id == word.to_lowercase());
+            let ids = match system {
+                Some(system) => system.planets.clone(),
+                None => vec![planet(word).ok_or(format!("no such system or planet: {word}"))?.id],
+            };
+            let wanted: Vec<&Level> = planets().iter().filter(|level| ids.contains(&level.id)).collect();
+            play_planets(&wanted, games, SECONDS[0] / wanted.len() as u64)
+        }
+    }
+}
+
+/// The planets of the systems whose file says `checked`.
+fn finished() -> Vec<&'static Level> {
+    planets().iter().filter(|level| level.checked).collect()
+}
+
+fn system_of(level: &Level) -> &'static str {
+    let system = systems().iter().find(|system| system.planets.contains(&level.id));
+    system.map_or("", |system| &system.id)
+}
+
+/// The table: a row for each who plays, then the first picture and `par`. A planet takes so many seconds at most,
+/// or as long as the asked number of matches does.
+fn play_planets(levels: &[&Level], games: Option<u32>, seconds: u64) -> Outcome {
+    if levels.is_empty() {
+        println!("no system says `checked` yet");
         return Ok(());
     }
-    if let ["free", rest @ ..] = words {
-        return play_free(number(rest.first())?.unwrap_or(2 * GAMES[1]));
-    }
-    let (only, games) = (number(words.first())?, number(words.get(1))?);
-    let levels: Vec<Level> =
-        campaign().into_iter().filter(|level| only.is_none_or(|id| id == level.id)).collect();
-    if levels.is_empty() {
-        return Err("no such level".into());
-    }
-    println!("level  bot      won    best usual worst  nothing ready");
-    for level in &levels {
-        let (land, all) = in_reach(&level.first);
-        let verdict = if land == all { "pass" } else { "fail" };
-        println!("{:>5}  {:<43}  {verdict}", level.id, format!("land in reach: {land} of {all}"));
-        let view = first_view(&level.first, &screen("phone")?);
-        let verdict = if view.seen && view.farthest <= 50. && view.tile >= 44. { "pass" } else { "fail" };
-        let first = format!("first view: {:.0}° to a base, tile {:.0} points", view.farthest, view.tile);
-        println!("       {first:<43}  {verdict}");
-        let games = games.unwrap_or(GAMES[usize::from(usual(level.id).is_none())]);
-        for (bot, played, faults) in judge(level, games) {
+    println!(
+        "turns: until the win, for nobody until the loss. open: not over in {OPEN} turns, for nobody in {IDLE}"
+    );
+    println!("\u{b1}: how far the share may be off. ?: a limit lies within that, more matches would tell\n");
+    println!("planet       level  who plays        matches    won     lost open turns longest first skill");
+    let mut failed = Vec::new();
+    for level in levels {
+        let rows = rows(system_of(level));
+        let until = Instant::now() + Duration::from_secs(seconds);
+        let all = measure(level, &rows, games.unwrap_or(GAMES), games.is_none().then_some(until));
+        let mut lines = Vec::new();
+        for (row, played) in rows.iter().zip(&all) {
+            let (won, lost) = (played.percent(&played.won), played.percent(&played.lost));
+            let open = 100 - played.percent(&[&played.won[..], &played.lost].concat());
+            let ends = if row.bot == Bot::Nobody { &played.lost } else { &played.won };
             let turns = |turns: Option<u32>| turns.map_or("-".into(), |turns| turns.to_string());
-            println!(
-                "       {:<7} {:>3} %  {:>5} {:>5} {:>5}  {:>11} %  {}",
-                bot.name(),
-                played.percent(),
-                turns(played.won.first().copied()),
-                turns(played.usual()),
-                turns(played.won.last().copied()),
-                played.empty * 100 / played.turns.max(1),
-                if faults.is_empty() { "pass".into() } else { format!("fail: {}", faults.join(", ")) },
+            let first =
+                played.usual_first().map_or("-".into(), |(skill, share)| format!("{skill} {share} %"));
+            let sure = match row.bot {
+                Bot::Nobody => String::new(),
+                _ => format!("\u{b1}{}", played.chance(2.)),
+            };
+            let line = format!(
+                "{:<6} {:<16} {:>7} {won:>4} % {:<3} {lost:>3} % {open:>2} % {:>5} {:>7} {first}",
+                if row.hard { "hard" } else { "normal" },
+                row.who,
+                played.games,
+                sure,
+                turns(middle(ends)),
+                turns(ends.last().copied()),
             );
+            lines.push((line, row.faults(played, 0), row.is_close(played)));
         }
-        if usual(level.id).is_none() && !level.first.skills.is_empty() {
-            print_skills(&level.first.skills, &level.first.sides, games, |_| level.clone());
+        let (line, faults) = first_picture(level);
+        lines.push((line, faults, false));
+        let good = rows.iter().position(|row| row.bot == Bot::Good).expect("the good bot plays every planet");
+        let (line, faults) = par(level, middle(&all[good].won));
+        lines.push((line, faults, false));
+        for (at, (line, faults, close)) in lines.iter().enumerate() {
+            let name = if at == 0 { &level.title } else { "" };
+            let sure = if *close { "?" } else { "" };
+            let verdict = match &faults[..] {
+                [] => format!("pass{sure}"),
+                faults => format!("FAIL{sure} {}", faults.join(", ")),
+            };
+            println!("{name:<12} {line:<82} {verdict}");
+        }
+        println!();
+        if lines.iter().any(|(_, faults, _)| !faults.is_empty()) {
+            failed.push(level.title.as_str());
         }
     }
-    Ok(())
+    println!("{} of {} planets pass", levels.len() - failed.len(), levels.len());
+    if failed.is_empty() { Ok(()) } else { Err(format!("FAIL: {}", failed.join(", "))) }
+}
+
+fn first_picture(level: &Level) -> (String, Vec<String>) {
+    let view = first_view(&level.first, &screen("phone").expect("a phone is known"));
+    let mut faults = Vec::new();
+    if !view.seen {
+        faults.push("a base is out of sight".into());
+    }
+    if view.tile < 44. {
+        faults.push(format!("{:.0} points too small", (44. - view.tile).ceil()));
+    }
+    (format!("first picture: tiles of {:.0} points", view.tile), faults)
+}
+
+/// `par` is the usual number of turns, or one near it: another seed gives another one.
+fn par(level: &Level, usual: Option<u32>) -> (String, Vec<String>) {
+    let says = level.par.unwrap_or(0);
+    let faults = match usual {
+        Some(usual) if says.abs_diff(usual) <= 1 + usual / 10 => Vec::new(),
+        Some(usual) => vec![format!("write `par {usual}`")],
+        None => vec!["the good bot never won".into()],
+    };
+    (format!("par {says}, usual turns {}", usual.map_or("-".into(), |usual| usual.to_string())), faults)
 }
 
 /// So many planets of each kind of free play, each played once by every pairing.
@@ -158,7 +338,7 @@ fn play_free(planets: u32) -> Outcome {
             farthest = if view.seen { farthest.max(view.farthest) } else { f64::MAX };
             tile = tile.min(view.tile);
         }
-        let ends = shared(planets, |planet| duel(&level(3, planet), planet, |_| true).winner);
+        let ends = shared(planets, None, |planet| duel(&level(3, planet), planet, |_| true).winner);
         let sides = level(3, 0).first.sides;
         let seats: Vec<String> = sides
             .iter()
@@ -170,17 +350,14 @@ fn play_free(planets: u32) -> Outcome {
         let mut pass = farthest <= 50. && tile >= 44.;
         let good: Vec<String> = Free::digits(&[size, rivals])
             .map(|sharp| {
-                let mut all = Played { games: planets, ..Played::default() };
-                for one in shared(planets, |planet| one_game(&level(sharp, planet), Bot::Good, planet)) {
-                    all.won.extend(one.won);
-                    all.turns += one.turns;
-                    all.empty += one.empty;
-                }
-                all.won.sort_unstable();
-                let turns = all.won.get(all.won.len() / 2).copied().unwrap_or(0);
+                let all = Played::of(shared(planets, None, |planet| {
+                    one_game(&level(sharp, planet), Bot::Good, planet, MOST)
+                }));
+                let turns = middle(&all.won).unwrap_or(0);
                 // The sharpest are its equals.
-                pass &= (sharp == 3 || all.percent() >= 60) && turns <= 45 && all.empty * 10 <= all.turns;
-                format!("{:>3} %, {turns} turns", all.percent())
+                pass &=
+                    (sharp == 3 || all.percent(&all.won) >= 60) && turns <= 45 && all.empty * 10 <= all.turns;
+                format!("{:>3} %, {turns} turns", all.percent(&all.won))
             })
             .collect();
         println!(
@@ -198,7 +375,7 @@ fn play_free(planets: u32) -> Outcome {
 
 /// What greedy sides learn in a level with skills, and whether it pays: the limits of `docs/more.md`.
 fn print_skills(skills: &[Skill], sides: &[Side], games: u32, level: impl Fn(u32) -> Level + Sync) {
-    let all = shared(games, |game| duel(&level(game), game, |_| true));
+    let all = shared(games, None, |game| duel(&level(game), game, |_| true));
     let percent = |count: usize, of: usize| count * 100 / of.max(1);
     let mut faults = Vec::new();
     println!("       skill     in matches  first");
@@ -236,7 +413,7 @@ fn print_skills(skills: &[Skill], sides: &[Side], games: u32, level: impl Fn(u32
     );
     // Each side in turn is the one that may learn.
     let learner = |game: u32| sides[game as usize % sides.len()];
-    let one = shared(games, |game| duel(&level(game), game, |side| side == learner(game)));
+    let one = shared(games, None, |game| duel(&level(game), game, |side| side == learner(game)));
     let won = one.iter().zip(0..).filter(|(duel, game)| duel.winner == Some(learner(*game))).count();
     println!("       a side that learns wins {} % against those that may not", percent(won, one.len()));
     // Once more with nothing beside them: only that is the time a player waits.
@@ -276,7 +453,8 @@ fn duel(level: &Level, game: u32, may_learn: impl Fn(Side) -> bool) -> Duel {
         let rival = Rival { side, hostility, ..GOOD };
         let mut mind = Mind::new(&state, rival, seed);
         while state.side == side && state.winner.is_none() {
-            let seen = if may_learn(side) { &state } else { &State { skills: Vec::new(), ..state.clone() } };
+            let none = || State { skills: Vec::new(), own_skills: Default::default(), ..state.clone() };
+            let seen = if may_learn(side) { &state } else { &none() };
             let begun = Instant::now();
             let command = mind.choose(seen);
             let took = begun.elapsed();
@@ -299,76 +477,6 @@ fn duel(level: &Level, game: u32, may_learn: impl Fn(Side) -> bool) -> Duel {
     duel
 }
 
-/// Usual turns of a level that teaches, from the tables in `docs/play.md`.
-fn usual(id: u32) -> Option<u32> {
-    let skilled = || SKILLS.get(id.checked_sub(18)? as usize).map(|(usual, _)| *usual);
-    USUAL.get(id as usize - 1).copied().or_else(skilled)
-}
-
-/// The level without its new idea. A skill is not listed, nor those after it, and its price is gone
-/// from the store: learnt, and nothing got.
-fn without(level: &Level) -> Option<Level> {
-    let mut poorer = level.clone();
-    let first = &mut poorer.first;
-    if let Some(&(_, idea)) = IDEAS.iter().find(|(id, _)| *id == level.id) {
-        first.allow.retain(|&what| what != idea);
-        return Some(poorer);
-    }
-    let Some(skill) = SKILLS.get(level.id.checked_sub(18)? as usize)?.1 else {
-        first.skills.clear();
-        return Some(poorer);
-    };
-    let price = skill_price(&level.first, Side::Red, skill);
-    let later = |other: &Skill| *other as usize / 3 == skill as usize / 3 && other.tier() >= skill.tier();
-    first.skills.retain(|other| !later(other));
-    let red: Vec<TileId> =
-        realms(&level.first).iter().filter(|r| r.side == Side::Red).filter_map(|r| r.base).collect();
-    for base in red {
-        first.stores.entry(base).and_modify(|store| store.ore = (store.ore - price).max(0));
-    }
-    Some(poorer)
-}
-
-/// Every bot this level is for, and what is beyond the limits of `docs/play.md`.
-fn judge(level: &Level, games: u32) -> Vec<(Bot, Played, Vec<String>)> {
-    let mut faults = Vec::new();
-    let mut ask = |good: bool, fault: String| {
-        if !good {
-            faults.push(fault);
-        }
-    };
-    let few = |played: &Played| played.empty * 10 <= played.turns;
-    let Some(table) = usual(level.id) else {
-        let good = play(level, Bot::Good, games);
-        ask(good.percent() >= 60, "wins under 60 %".into());
-        ask(good.usual().is_none_or(|usual| usual <= 45), "usual turns over 45".into());
-        ask(few(&good), "nothing ready over 10 %".into());
-        return vec![(Bot::Good, good, faults)];
-    };
-    let lights = play(level, Bot::Lights, games);
-    ask(lights.percent() >= 95, "wins under 95 %".into());
-    ask(lights.usual().is_none_or(|usual| usual <= 2 * table), format!("usual turns over {}", 2 * table));
-    ask(few(&lights), "nothing ready over 10 %".into());
-    let usual = lights.usual();
-    let mut rows = vec![(Bot::Lights, lights, std::mem::take(&mut faults))];
-
-    let early = play(level, Bot::Early, games);
-    let fault = (early.percent() < 70).then(|| "wins under 70 %".into());
-    rows.push((Bot::Early, early, fault.into_iter().collect()));
-
-    if let Some(poorer) = without(level) {
-        let without = play(&poorer, Bot::Without, games);
-        let fault = if SLOW.contains(&level.id) {
-            let quick = without.usual().is_some_and(|slow| usual.is_none_or(|usual| slow < 3 * usual));
-            quick.then(|| "not three times longer".into())
-        } else {
-            (!without.won.is_empty()).then(|| "won without the idea".into())
-        };
-        rows.push((Bot::Without, without, fault.into_iter().collect()));
-    }
-    rows
-}
-
 /// Land a unit of the player can walk to from the first moment on, and all land.
 fn in_reach(state: &State) -> (usize, usize) {
     let buys = state.allow.contains(&Purchase::Unit);
@@ -380,7 +488,11 @@ fn in_reach(state: &State) -> (usize, usize) {
     let mut met: Vec<TileId> = (0..state.tiles.len()).filter(starts).collect();
     // Where Crossing is taught, one tile of water is no end.
     let over = |near: TileId| {
-        let far = if state.skills.contains(&Skill::Crossing) { neighbours(state.n, near) } else { &[] };
+        let far = if learnable(state, Side::Red).contains(&Skill::Crossing) {
+            neighbours(state.n, near)
+        } else {
+            &[]
+        };
         far.iter().copied().chain([near]).filter(|&at| state.tiles[at].land).collect::<Vec<_>>()
     };
     let mut next = 0;
@@ -395,34 +507,29 @@ fn in_reach(state: &State) -> (usize, usize) {
     (met.len(), state.tiles.iter().filter(|tile| tile.land).count())
 }
 
-/// The games are shared among the cores. Each has a seed of its own, so the split changes nothing.
-fn shared<T: Send>(games: u32, play: impl Fn(u32) -> T + Sync) -> Vec<T> {
-    let cores = thread::available_parallelism().map_or(1, |cores| cores.get() as u32);
-    let play = &play;
-    thread::scope(|scope| {
-        let part = |core| core * games / cores..(core + 1) * games / cores;
-        let parts: Vec<_> =
-            (0..cores).map(|core| scope.spawn(move || part(core).map(play).collect::<Vec<T>>())).collect();
+/// The matches are shared among a few threads. Each has a seed of its own, so the split changes nothing. After
+/// `until` none is begun.
+fn shared<T: Send>(games: u32, until: Option<Instant>, play: impl Fn(u32) -> T + Sync) -> Vec<T> {
+    let threads = std::env::var("THREADS").ok().and_then(|threads| threads.parse().ok()).unwrap_or(THREADS);
+    let next = AtomicU32::new(0);
+    let work = || {
+        let numbers = std::iter::repeat_with(|| next.fetch_add(1, Ordering::Relaxed));
+        let more = |game: &u32| *game < games && until.is_none_or(|until| Instant::now() < until);
+        numbers.take_while(more).map(|game| (game, play(game))).collect::<Vec<_>>()
+    };
+    let mut all: Vec<(u32, T)> = thread::scope(|scope| {
+        let parts: Vec<_> = (0..threads.max(1)).map(|_| scope.spawn(work)).collect();
         parts.into_iter().flat_map(|part| part.join().expect("a bot gives legal commands only")).collect()
-    })
+    });
+    all.sort_unstable_by_key(|(game, _)| *game);
+    all.into_iter().map(|(_, one)| one).collect()
 }
 
 fn seed(id: u32, game: u32) -> u32 {
     (id << 24 | game).wrapping_mul(0x9e37_79b9)
 }
 
-fn play(level: &Level, bot: Bot, games: u32) -> Played {
-    let mut all = Played { games, ..Played::default() };
-    for one in shared(games, |game| one_game(level, bot, seed(level.id, game))) {
-        all.won.extend(one.won);
-        all.turns += one.turns;
-        all.empty += one.empty;
-    }
-    all.won.sort_unstable();
-    all
-}
-
-fn one_game(level: &Level, bot: Bot, seed: u32) -> Played {
+fn one_game(level: &Level, bot: Bot, seed: u32, most: u32) -> Played {
     let mut played = Played::default();
     let mut state = start(level, seed as i32);
     let mut random = Random(!seed as i32);
@@ -434,7 +541,7 @@ fn one_game(level: &Level, bot: Bot, seed: u32) -> Played {
         let side = state.side;
         let rival = level.rivals.iter().find(|rival| rival.side == side);
         if rival.is_none() {
-            if turns == MOST {
+            if turns == most {
                 break;
             }
             turns += 1;
@@ -451,9 +558,12 @@ fn one_game(level: &Level, bot: Bot, seed: u32) -> Played {
         loop {
             let command = match &mut mind {
                 Some(mind) => mind.choose(&state),
-                None if bot == Bot::Early && random.chance(20) => Command::End,
+                None if bot == Bot::Nobody => Command::End,
                 None => follow(&state, &mut random),
             };
+            if let (None, Command::Learn(_, skill), true) = (rival, command, played.first.is_empty()) {
+                played.first.push(skill);
+            }
             state = apply(&state, command).expect("the command is legal").0;
             if command == Command::End {
                 break;
@@ -463,6 +573,8 @@ fn one_game(level: &Level, bot: Bot, seed: u32) -> Played {
     played.turns += turns;
     if state.winner == Some(Side::Red) {
         played.won.push(turns);
+    } else if state.winner.is_some() || !red_lives(&state) {
+        played.lost.push(turns);
     }
     played
 }
@@ -529,28 +641,55 @@ fn of_base(state: &State, base: TileId) -> Vec<Vec<Command>> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use rules::read_levels;
 
-    /// The small version of the table.
+    /// The small version of the table: who breaks a finished planet hears of it. How fair it is, is measured by
+    /// hand. On the larger planets a match takes too long for more than one look at who does nothing.
     #[test]
-    fn who_follows_the_lights_wins() {
-        for level in campaign().iter().filter(|level| usual(level.id).is_some()) {
-            let (land, all) = in_reach(&level.first);
-            assert_eq!(land, all, "level {}: land in reach", level.id);
-            for (bot, _, faults) in judge(level, 20) {
-                // Level 11 misses the limits until #29 tunes it.
-                assert!(
-                    faults.is_empty() || level.id == 11,
-                    "level {}, {}: {faults:?}",
-                    level.id,
-                    bot.name()
+    fn finished_planets_can_be_won_and_lost() {
+        let until = Instant::now() + Duration::from_secs(6);
+        let mut all_faults = Vec::new();
+        for level in finished() {
+            let mut rows = rows(system_of(level));
+            rows.retain(|row| level.first.n < 5 || row.bot == Bot::Nobody);
+            let all = measure(level, &rows, if level.first.n < 5 { 8 } else { 1 }, Some(until));
+            for (row, played) in rows.iter().zip(&all).filter(|(_, played)| played.games > 0) {
+                let faults = row.faults(played, played.chance(3.));
+                all_faults.extend(
+                    faults
+                        .iter()
+                        .map(|fault| format!("{}, {}, hard {}: {fault}", level.title, row.who, row.hard)),
                 );
             }
+            let (_, faults) = first_picture(level);
+            all_faults.extend(faults.iter().map(|fault| format!("{}, first picture: {fault}", level.title)));
         }
+        assert!(all_faults.is_empty(), "{all_faults:#?}");
+    }
+
+    /// Two bases on a planet of 42 tiles, all of it land. What fails, for nobody and for the good bot.
+    fn faults(more: &str) -> [Vec<String>; 2] {
+        let text = format!(
+            "level 1 Made up\nplanet 2\nland 0-41\nallow unit\nred 0-5\nblue 36-41\nbase 0 41
+            red rank1 0\nblue rank1 41\n{more}"
+        );
+        let level = read_levels(&text).unwrap().remove(0);
+        let rows = rows("flint");
+        let all = measure(&level, &rows[..2], 8, None);
+        [0, 1].map(|at| rows[at].faults(&all[at], 0))
     }
 
     #[test]
-    fn the_same_seed_plays_the_same() {
-        let level = &campaign()[9];
-        assert_eq!(play(level, Bot::Early, 10), play(level, Bot::Early, 10));
+    fn a_planet_that_cannot_be_lost_fails() {
+        let [nobody, _] = faults("goal land 60 turns 1\nrival blue still hostility 0");
+        assert_eq!(nobody, ["100 % not lost by turn 40"]);
+    }
+
+    #[test]
+    fn a_planet_that_cannot_be_won_fails() {
+        let [nobody, good] =
+            faults("goal ore 1000\nstock blue 90 90\nblue rank3 37-40\nrival blue greedy hostility 90");
+        assert!(nobody.is_empty(), "{nobody:?}");
+        assert_eq!(good, ["wins 60 % too few"]);
     }
 }

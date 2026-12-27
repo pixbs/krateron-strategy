@@ -4,7 +4,7 @@ use std::fs;
 
 use game::{Game, Input, Output, Sound};
 
-use crate::{Outcome, png, root, screen};
+use crate::{Outcome, planet, png, root, screen};
 
 /// Each pixel of the game is so many in the written picture, and taps are counted in those.
 const ENLARGE: usize = 2;
@@ -12,10 +12,14 @@ const ENLARGE: usize = 2;
 const CALM: f64 = 1.;
 
 pub fn run(words: &[&str]) -> Outcome {
-    let Some((level, taps)) = words.split_first() else {
-        return Err("cargo x tap <level> <x,y a tap | x,y-x,y a drag | +seconds a wait> ...".into());
+    let Some((level, rest)) = words.split_first() else {
+        return Err("cargo x tap <planet> [hard] <x,y a tap | x,y-x,y a drag | +seconds a wait> ...".into());
     };
-    let mut hand = Hand::new(level)?;
+    let (hard, taps) = match rest {
+        ["hard", taps @ ..] => (true, taps),
+        taps => (false, taps),
+    };
+    let mut hand = Hand::new(level, hard)?;
     let deeds: Vec<&str> = taps.iter().flat_map(|word| word.split_whitespace()).collect();
     for (count, deed) in deeds.iter().enumerate() {
         // A wait right after a tap is a look at what it sets off.
@@ -24,7 +28,7 @@ pub fn run(words: &[&str]) -> Outcome {
     }
     let folder = root().join(".look");
     fs::create_dir_all(&folder).map_err(|why| why.to_string())?;
-    let name = format!("tap-{level}-{}", deeds.len());
+    let name = format!("tap-{level}{}-{}", if hard { "-hard" } else { "" }, deeds.len());
     let write = |ending: &str, data: &[u8]| {
         fs::write(folder.join(format!("{name}.{ending}")), data).map_err(|why| why.to_string())
     };
@@ -42,11 +46,17 @@ struct Hand {
 }
 
 impl Hand {
-    fn new(level: &str) -> Result<Self, String> {
-        let number = level.parse().map_err(|_| format!("no such level: {level}"))?;
-        let known = rules::campaign().into_iter().find(|known| known.id == number);
-        let known = known.or_else(|| rules::Free::of(number).map(rules::Free::level));
-        let mut game = Game::level(&known.ok_or(format!("no such level: {level}"))?, false);
+    /// A planet of the map, a level of 1.1 or a free planet.
+    fn new(word: &str, hard: bool) -> Result<Self, String> {
+        let number = word.parse().ok();
+        let old = || rules::campaign().into_iter().find(|level| Some(level.id) == number);
+        let free = || rules::Free::of(number?).map(rules::Free::level);
+        let level = planet(word).cloned().or_else(old).or_else(free);
+        let mut level = level.ok_or(format!("no such planet: {word}"))?;
+        if hard {
+            level = *level.hard.ok_or(format!("{word} is not played hard"))?;
+        }
+        let mut game = Game::level(&level, hard);
         game.input(Input::Still(true));
         game.input(Input::Screen(screen("phone")?));
         let mut hand = Self { game, log: Vec::new(), counts: [0; 3] };
