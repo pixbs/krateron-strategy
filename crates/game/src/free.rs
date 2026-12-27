@@ -5,7 +5,7 @@ use kit::column::{self, Column, Piece, Slim, Tag};
 use kit::sprite::{Sheet, Sprite};
 use kit::{Picture, Tone, motion, text};
 use planet::Frame as Space;
-use rules::{Free, Random};
+use rules::{Free, Random, planets};
 
 use crate::place::{Frame, Go, Place, Shared, room, square};
 use crate::play::hud::Zones;
@@ -16,6 +16,8 @@ use crate::{Control, Input, Key, Sound};
 /// Digits of a number, and how many of them come before the gap.
 const LONG: usize = 7;
 const FIRST: usize = 3;
+/// The parts of free play, by the words of the planets that give them: `Level::gives`.
+const PARTS: [&str; 4] = ["free", "size6", "rivals3", "sharp3"];
 /// Milliseconds until the old columns are gone.
 pub(crate) const SUNK: f64 = 120.;
 /// So far below the edge a column has nothing left to see.
@@ -80,11 +82,17 @@ pub(crate) struct Setup {
     ms: f64,
     before: Vec<Stand>,
     focus: Option<Item>,
+    /// What the won planets gave: `Save::given`.
+    given: Vec<&'static str>,
+    /// What the last tap asked for and is not there yet, by its word.
+    missing: Option<&'static str>,
 }
 
 impl Setup {
+    /// With all parts.
     pub fn new(free: Free) -> Self {
-        Self { free, typed: None, ms: SUNK, before: Vec::new(), focus: None }
+        let given = PARTS.to_vec();
+        Self { free, typed: None, ms: SUNK, before: Vec::new(), focus: None, given, missing: None }
     }
 
     /// As a scene has it: with these digits typed.
@@ -117,16 +125,32 @@ impl Setup {
         Did::Chose
     }
 
+    /// The part that is not there yet and that this digit needs next.
+    fn lacks(&self, typed: &[u32], digit: u32) -> Option<&'static str> {
+        let part = part(typed.len(), digit);
+        (!self.given.contains(&part)).then_some(part)
+    }
+
+    /// Whether the number can go on with this digit now.
+    fn takes(&self, typed: &[u32], digit: u32) -> bool {
+        fits(typed, digit) && self.lacks(typed, digit).is_none()
+    }
+
     fn tap(&mut self, item: Item, zones: &Zones) -> Did {
         let Free { size, rivals, sharp, .. } = self.free;
-        // The next value, and after the last one the first again.
+        self.missing = None;
+        // The next value that is there, and after the last one the first again.
         let turn = |value: u32, before: &[u32]| {
-            let digits = Free::digits(before);
-            if value < *digits.end() { value + 1 } else { *digits.start() }
+            let there = || Free::digits(before).filter(|digit| self.takes(before, *digit));
+            there().find(|digit| *digit > value).or(there().next()).unwrap_or(value)
         };
         match item {
             Item::Levels => return Did::Levels,
-            Item::Play => return Did::Play,
+            Item::Play => {
+                let digits = [size, rivals, sharp];
+                self.missing = (0..FIRST).find_map(|at| self.lacks(&digits[..at], digits[at]));
+                return if self.missing.is_some() { Did::Closed } else { Did::Play };
+            }
             Item::Size => {
                 self.free.size = turn(size, &[]);
                 self.free.rivals = rivals.min(*Free::digits(&[self.free.size]).end());
@@ -144,9 +168,12 @@ impl Setup {
                 }
             },
             Item::Digit(digit) => {
-                let Some(typed) = self.typed.as_mut().filter(|typed| fits(typed, digit)) else {
+                let typed = self.typed.as_deref().unwrap_or_default();
+                if !self.takes(typed, digit) {
+                    self.missing = self.lacks(typed, digit).filter(|_| fits(typed, digit));
                     return Did::Closed;
-                };
+                }
+                let typed = self.typed.get_or_insert_default();
                 typed.push(digit);
                 if typed.len() < LONG {
                     return Did::Chose;
@@ -160,6 +187,7 @@ impl Setup {
     }
 
     fn key(&mut self, key: Key, zones: &Zones) -> Did {
+        self.missing = None;
         let items: Vec<Item> = self.items(zones).into_iter().map(|(item, _)| item).collect();
         let now = items.iter().position(|item| Some(*item) == self.focus);
         let go = |way: usize| Some(items[now.map_or(0, |now| (now + way) % items.len())]);
@@ -193,7 +221,7 @@ impl Setup {
             let low = up - 2 * STEP;
             let left = (zones.width - 10 * width) / 2;
             let stand = |digit: u32| {
-                let closed = !fits(typed, digit);
+                let closed = !self.takes(typed, digit);
                 Stand {
                     item: Item::Digit(digit),
                     x: left + digit as i32 * width,
@@ -265,7 +293,18 @@ impl Setup {
     fn plate(&self, zones: &Zones) -> [i32; 4] {
         let [_, y, size] = square(zones, 2);
         let below = if zones.upright { 22 } else { 4 };
-        [zones.width / 2 - 60, y + size + below, 120, 28]
+        let (width, height) = match self.words() {
+            Some(words) => (120.max(text::width(&words, false) + 14), 40),
+            None => (120, 28),
+        };
+        [(zones.width - width) / 2, y + size + below, width, height]
+    }
+
+    /// Which planet gives what is missing.
+    fn words(&self) -> Option<String> {
+        let part = self.missing?;
+        let planet = planets().iter().find(|planet| planet.gives.as_deref() == Some(part))?;
+        Some(format!("Win {} first.", planet.title))
     }
 
     /// The number, with a line for each digit that is missing.
@@ -287,6 +326,9 @@ impl Setup {
         let inner = if self.focus == Some(Item::Number) { 2 } else { 1 };
         picture.fill(x + inner, y + inner, width - 2 * inner, height - 2 * inner, Tone::Snow);
         text::centred(picture, &self.number(), zones.width / 2, y + 6, true, Tone::Night);
+        if let Some(words) = self.words() {
+            text::centred(picture, &words, zones.width / 2, y + 28, false, Tone::Night);
+        }
     }
 
     /// `leaves`: milliseconds since the columns go for the match.
@@ -340,6 +382,7 @@ impl Setup {
             Item::Digit(digit) => digit.to_string(),
         };
         let on = |item| match (item, &self.typed) {
+            // One that is not there yet can be pressed: it says what gives it.
             (Item::Digit(digit), Some(typed)) => fits(typed, digit),
             _ => true,
         };
@@ -349,8 +392,8 @@ impl Setup {
             .collect()
     }
 
-    fn said(&self) -> String {
-        format!("Free play, {}", self.number())
+    fn said(&self) -> Vec<String> {
+        [format!("Free play, {}", self.number())].into_iter().chain(self.words()).collect()
     }
 }
 
@@ -399,7 +442,8 @@ impl FreePlay {
     pub fn new(shared: &Shared) -> Self {
         let playing = shared.save.playing.as_ref().map(|game| game.level());
         let left = shared.free().filter(|free| playing == Some(free.number()));
-        Self::of(Setup::new(left.unwrap_or(shared.save.free)))
+        let given = shared.save.given();
+        Self::of(Setup { given, ..Setup::new(left.unwrap_or(shared.save.free)) })
     }
 
     fn of(setup: Setup) -> Self {
@@ -552,7 +596,7 @@ impl Place for FreePlay {
     }
 
     fn said(&self, _shared: &Shared) -> Vec<String> {
-        vec![self.setup.said()]
+        self.setup.said()
     }
 }
 
@@ -646,6 +690,17 @@ fn fits(typed: &[u32], digit: u32) -> bool {
     typed.len() < LONG && Free::digits(typed).contains(&digit)
 }
 
+/// The word of the part of free play that a digit at this place of a number belongs to.
+fn part(place: usize, digit: u32) -> &'static str {
+    let [free, size, rivals, sharp] = PARTS;
+    match (place, digit) {
+        (0, 6) => size,
+        (1, 3) => rivals,
+        (2, 3) => sharp,
+        _ => free,
+    }
+}
+
 /// As it is read to somebody else.
 pub(crate) fn title(free: Free) -> String {
     let number = free.number();
@@ -662,6 +717,10 @@ pub(crate) const SHOWN: Free = Free { size: 5, rivals: 2, sharp: 3, planet: 471 
 pub(crate) const SCENES: &[Scene] = &[
     ("free", || Box::new(FreePlay::of(Setup::new(SHOWN)))),
     ("free-number", || Box::new(FreePlay::of(Setup::typing(SHOWN, &[5, 2])))),
+    ("free-closed", || {
+        let missing = Some("sharp3");
+        Box::new(FreePlay::of(Setup { given: vec!["free"], missing, ..Setup::typing(SHOWN, &[5, 2]) }))
+    }),
 ];
 
 #[cfg(test)]
@@ -749,5 +808,90 @@ mod tests {
             press(&mut place, &mut shared, name);
         }
         press(&mut place, &mut shared, "Number 412 0001");
+    }
+
+    /// The names of the controls after one was pressed again and again, without what comes twice.
+    fn around(place: &mut Box<dyn Place>, shared: &mut Shared, what: &str) -> Vec<String> {
+        let mut seen = Vec::new();
+        loop {
+            let names = place.controls(shared).into_iter().map(|control| control.name);
+            let now = names.into_iter().find(|name| name.starts_with(what)).unwrap();
+            if seen.contains(&now) {
+                return seen;
+            }
+            press(place, shared, &now);
+            seen.push(now);
+        }
+    }
+
+    /// Free play with the wins of the planets up to this one. Without `itself` that one is not won.
+    fn after(title: &str, itself: bool) -> (Box<dyn Place>, Shared) {
+        let (_, mut shared, _) = begin();
+        shared.save.won.clear();
+        let last = planets().iter().position(|planet| planet.title == title).unwrap();
+        for planet in &planets()[..last + usize::from(itself)] {
+            shared.save.best.insert(planet.id, 60);
+        }
+        (open(Go::Free, &shared), shared)
+    }
+
+    /// Types a number. What is said at the first digit that is refused, else at the end.
+    fn typed(title: &str, itself: bool, number: &str) -> Vec<String> {
+        let (mut place, mut shared) = after(title, itself);
+        press(&mut place, &mut shared, "Number 411 0001");
+        for digit in number.split("").filter(|digit| !digit.is_empty()) {
+            press(&mut place, &mut shared, digit);
+            if place.said(&shared).len() > 1 {
+                break;
+            }
+        }
+        place.said(&shared)
+    }
+
+    #[test]
+    fn svartifoss_opens_free_play() {
+        let (mut place, mut shared) = after("Svartifoss", false);
+        press(&mut place, &mut shared, "Play");
+        assert_eq!(place.said(&shared), ["Free play, 411 0001", "Win Svartifoss first."]);
+        assert_eq!(around(&mut place, &mut shared, "Size"), ["Size 4"]);
+        assert_eq!(place.said(&shared), ["Free play, 411 0001"], "the words go with the next tap");
+        assert_eq!(typed("Svartifoss", false, "4"), ["Free play, --- ----", "Win Svartifoss first."]);
+
+        let (mut place, mut shared) = after("Svartifoss", true);
+        assert_eq!(around(&mut place, &mut shared, "Size"), ["Size 4", "Size 5"]);
+        press(&mut place, &mut shared, "Size 4");
+        assert_eq!(around(&mut place, &mut shared, "Rivals"), ["Rivals 1", "Rivals 2"]);
+        assert_eq!(around(&mut place, &mut shared, "Sharp"), ["Sharp 1", "Sharp 2"]);
+        assert_eq!(typed("Svartifoss", true, "5220471"), ["Free play, 522 0471"]);
+    }
+
+    #[test]
+    fn postpile_gives_size_6() {
+        assert_eq!(typed("Postpile", false, "6"), ["Free play, --- ----", "Win Postpile first."]);
+        assert_eq!(typed("Postpile", true, "6220471"), ["Free play, 622 0471"]);
+        let (mut place, mut shared) = after("Postpile", true);
+        assert_eq!(around(&mut place, &mut shared, "Size"), ["Size 4", "Size 5", "Size 6"]);
+    }
+
+    #[test]
+    fn aldeyjar_gives_a_third_rival() {
+        assert_eq!(typed("Aldeyjar", false, "53"), ["Free play, 5-- ----", "Win Aldeyjar first."]);
+        assert_eq!(typed("Aldeyjar", true, "5320471"), ["Free play, 532 0471"]);
+        for (itself, rivals) in [(false, 2), (true, 3)] {
+            let (mut place, mut shared) = after("Aldeyjar", itself);
+            press(&mut place, &mut shared, "Size 4");
+            assert_eq!(around(&mut place, &mut shared, "Rivals").len(), rivals);
+        }
+    }
+
+    #[test]
+    fn jusangjeolli_gives_the_sharpest_rivals() {
+        let refused = ["Free play, 52- ----", "Win Jusangjeolli first."];
+        assert_eq!(typed("Jusangjeolli", false, "523"), refused);
+        assert_eq!(typed("Jusangjeolli", true, "5230471"), ["Free play, 523 0471"]);
+        for (itself, sharp) in [(false, 2), (true, 3)] {
+            let (mut place, mut shared) = after("Jusangjeolli", itself);
+            assert_eq!(around(&mut place, &mut shared, "Sharp").len(), sharp);
+        }
     }
 }
