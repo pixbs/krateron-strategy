@@ -4,6 +4,7 @@ use std::collections::BTreeMap;
 
 use crate::board::neighbours;
 use crate::random::Random;
+use crate::skill::Skill;
 
 /// Number of a tile, from 0. The same in the rules and on the planet.
 pub type TileId = usize;
@@ -133,6 +134,10 @@ pub struct State {
     /// The sides of this match in turn order.
     pub sides: Vec<Side>,
     pub allow: Vec<Purchase>,
+    /// What can be learnt in this level, in the order of the tree. Mostly nothing.
+    pub skills: Vec<Skill>,
+    /// By side: what it has learnt, in the order of the tree.
+    pub learnt: [Vec<Skill>; 4],
     /// Chance in percent that spires spread, per tile and round.
     pub spires: u32,
     pub goal: Goal,

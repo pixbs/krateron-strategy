@@ -98,6 +98,7 @@ fn command(line: &str) -> Option<Command> {
         ["rank", _] => Command::Rank(at(1)?),
         ["panels", _] => Command::Panels(at(1)?),
         ["drill", _] => Command::Drill(at(1)?),
+        ["learn", _, skill] => Command::Learn(at(1)?, skill.parse().ok()?),
         ["end"] => Command::End,
         _ => return None,
     })
@@ -121,9 +122,56 @@ impl fmt::Display for Save {
                 Command::Rank(at) => writeln!(f, "rank {at}")?,
                 Command::Panels(at) => writeln!(f, "panels {at}")?,
                 Command::Drill(at) => writeln!(f, "drill {at}")?,
+                Command::Learn(at, skill) => writeln!(f, "learn {at} {skill}")?,
                 Command::End => writeln!(f, "end")?,
             }
         }
         writeln!(f, ".")
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use rules::{Skill, read_levels};
+
+    const LEVEL: &str = "level 18 Tree
+        planet 2
+        allow unit
+        skills rank2 guard panels
+        goal land 100 turns 3
+        stock red 9 9
+        rival blue random hostility 0
+        land 0-20
+        red 0-3
+        blue 15-18
+        base 2 16
+        red rank1 1";
+
+    #[test]
+    fn a_skill_is_undone_and_saved() {
+        let levels = read_levels(LEVEL).unwrap();
+        let mut game = Match::start(&levels[0]);
+        let first = game.state().clone();
+        game.send(Command::Learn(2, Skill::Rank2)).unwrap();
+        assert_eq!(game.state().stores[&2].ore, 5);
+        assert!(game.undo());
+        assert_eq!(game.state(), &first);
+
+        let go_on = |game: &mut Match| {
+            for command in [Command::Rank(1), Command::End, Command::Unit(3), Command::End] {
+                game.send(command).unwrap();
+                while game.rival().is_some() {}
+            }
+        };
+        game.send(Command::Learn(2, Skill::Rank2)).unwrap();
+        let mut save = Save { playing: Some(game), ..Save::default() };
+        let mut again = Save::read(&save.to_string(), &levels).playing.unwrap();
+        let game = save.playing.as_mut().unwrap();
+        assert_eq!(again.state(), game.state());
+        go_on(&mut again);
+        go_on(game);
+        assert_eq!(again.state(), game.state());
+        assert_eq!(game.state().learnt[0], [Skill::Rank2]);
     }
 }

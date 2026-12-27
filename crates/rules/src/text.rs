@@ -7,6 +7,7 @@ use std::str::FromStr;
 
 use crate::board::SIZES;
 use crate::random::Random;
+use crate::skill::Skill;
 use crate::state::{Cover, Goal, Purchase, Rank, Side, State, Store, Tile, TileId, Unit};
 
 /// What is wrong in a text, and where.
@@ -36,6 +37,17 @@ const PURCHASES: [(&str, Purchase); 5] = [
     ("panels", Purchase::Panels),
     ("drill", Purchase::Drill),
 ];
+const SKILLS: [(&str, Skill); 9] = [
+    ("rank2", Skill::Rank2),
+    ("guard", Skill::Guard),
+    ("rank3", Skill::Rank3),
+    ("panels", Skill::Panels),
+    ("crossing", Skill::Crossing),
+    ("again", Skill::Again),
+    ("drill", Skill::Drill),
+    ("harvest", Skill::Harvest),
+    ("deep", Skill::Deep),
+];
 
 const WATER: Tile = Tile { land: false, side: None, cover: Cover::Empty, base_born: None, unit: None };
 
@@ -59,6 +71,33 @@ pub(crate) fn number<T: FromStr>(word: &str) -> Result<T, String> {
     word.parse().map_err(|_| format!("`{word}` is not a number that fits here"))
 }
 
+impl fmt::Display for Skill {
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+        f.write_str(name(&SKILLS, *self))
+    }
+}
+
+impl FromStr for Skill {
+    type Err = String;
+
+    fn from_str(word: &str) -> Result<Skill, String> {
+        named(&SKILLS, word)
+    }
+}
+
+/// Skills in the order of the tree, each with the one before it in its chain: R-SKL-01.
+fn skills(words: &[&str]) -> Result<Vec<Skill>, String> {
+    let mut skills = words.iter().map(|word| word.parse()).collect::<Result<Vec<Skill>, _>>()?;
+    skills.sort_unstable();
+    skills.dedup();
+    for skill in &skills {
+        if let Some(before) = skill.before().filter(|before| !skills.contains(before)) {
+            return Err(format!("`{skill}` comes only with `{before}`"));
+        }
+    }
+    Ok(skills)
+}
+
 fn numbers<T: FromStr + fmt::Debug, const N: usize>(words: &[&str]) -> Result<[T; N], String> {
     let list = words.iter().map(|word| number(word)).collect::<Result<Vec<T>, _>>()?;
     list.try_into().map_err(|_| format!("{N} numbers belong here"))
@@ -79,6 +118,8 @@ pub(crate) fn blank() -> State {
         side: Side::Red,
         sides: vec![Side::Red],
         allow: PURCHASES.map(|(_, purchase)| purchase).to_vec(),
+        skills: Vec::new(),
+        learnt: Default::default(),
         spires: 10,
         goal: Goal::Land { percent: 60, turns: 3 },
         taken: [0; 4],
@@ -142,6 +183,15 @@ pub(crate) fn read_line(state: &mut State, words: &[&str]) -> Result<(), String>
         "allow" if rest == ["nothing"] => state.allow.clear(),
         "allow" => {
             state.allow = rest.iter().map(|word| named(&PURCHASES, word)).collect::<Result<_, _>>()?;
+        }
+        "skills" => state.skills = skills(rest)?,
+        "learnt" => {
+            let [word, rest @ ..] = rest else { return Err("a side, then its skills".into()) };
+            let learnt = skills(rest)?;
+            if let Some(skill) = learnt.iter().find(|skill| !state.skills.contains(skill)) {
+                return Err(format!("no line `skills` before this one lists `{skill}`"));
+            }
+            state.learnt[side(word)? as usize] = learnt;
         }
         "spread" => [state.spires] = numbers(rest)?,
         "goal" => {
@@ -268,6 +318,11 @@ impl fmt::Display for State {
         match self.allow[..] {
             [] => writeln!(f, "allow nothing")?,
             _ => write_list(f, "allow", self.allow.iter().map(|&p| name(&PURCHASES, p).into()))?,
+        }
+        write_list(f, "skills", self.skills.iter().map(Skill::to_string))?;
+        for (word, side) in SIDES {
+            let learnt = &self.learnt[side as usize];
+            write_list(f, &format!("learnt {word}"), learnt.iter().map(Skill::to_string))?;
         }
         writeln!(f, "spread {}", self.spires)?;
         match self.goal {
