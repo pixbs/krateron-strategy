@@ -144,6 +144,7 @@ Eight systems, 16 planets. Picture: [phone](interface/map-phone.png), [desktop](
 - Red starts with what the planet needs: ore for one skill and one unit at least. From Flint on Rank 2 is learnt at the start, so that the new idea is the next step.
 - All land is in reach on foot. Each map is the same seen from every base, and every base lies within 50° of the middle, so that the first picture shows them all. What differs is what a side starts with.
 - The maps of 1.1 may be used again: Hirtstein that of level 11, Causeway 9, Svartifoss 13, Postpile 14, Aldeyjar 15, Jusangjeolli 17.
+- Who has won a level of 1.1 has won the planet that took its name, `was`: Stolpen 1, Garni 2, Fingal 3, Hirtstein 4, Detunata 6, Causeway 9, Svartifoss 12, Postpile 13, Aldeyjar 14, Jusangjeolli 17, Tojinbo 19, Studlagil 20, Takachiho 21, Alcantara 22, Reynisfjara 23. Krateron is new for all. Such a win has its coin but no score, and its planet looks as it begins.
 
 ## Whin
 
@@ -220,6 +221,7 @@ Shown when a planet is won: [phone](interface/win-phone.png), [desktop](interfac
 
 - **Score**: 100, less 4 for each turn over the good number, 3 for each unit lost, 10 for each base lost. Never below 10. The three rows are shown, so the player sees what to do better. The best is kept and stands on the card of the map.
 - **Coins**: 1 for a planet in Tuff, Flint, Amber, Galena and Granite, 2 from Obsidian on. **Hard** gives 1 more. 37 in all. Each is given once.
+- **Easier**, after a loss: the same match with 5 ore more. A hard one stays hard. The win counts like any other.
 - Coins are counted and shown. Nothing can be bought with them yet.
 
 ## Hard
@@ -258,9 +260,9 @@ Opens for a planet when it is won. The same map, every rival one step sharper (r
 | `say <moment> <text>` | Whin. Several `say start` follow each other |
 | `par 13` | the good number of turns |
 | `coins 1` | for the win. Hard is always 1 more |
-| `was 11` | a level of 1.1. Who has won it has won this planet |
+| `was 4` | a level of 1.1. Who has won it has won this planet. The list stands under "The planets" |
 | `hard <line>` | played hard, this line takes the place of the line that starts with the same word, for `stock`, `rival`, `learnt` and `skills` with the same side too |
-| `skills blue rank2 guard` | what one side can learn. Red's list comes from the save |
+| `skills blue rank2 guard` | what one side can learn. Red's list in the file is the least the planet needs, and what red has `learnt` must stand in it. In the game all that was found takes its place |
 
 - New planets have new numbers, 31 to 46. **The 23 levels of 1.1 stay in `campaign.txt`**, so that an old save opens and an old match goes on. Nobody sees them on the map.
 - A match keeps what red had found when it began. So it plays the same again.

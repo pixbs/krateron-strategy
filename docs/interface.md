@@ -98,8 +98,8 @@ The smallest column of the 15 screens that were tried is 52 CSS pixels wide.
 
 **Map**, [phone](interface/map-phone.png), [desktop](interface/map-desktop.png): a trunk of light from Tuff to Krateron, upright from below to above, lying from left to right. Systems stand to both sides of it.
 - A system: a sun of snow, an orbit of one dotted or whole line, its planets on the orbit, its name. Closed: all in shade, dots instead of lines.
-- A planet: the ball as the small planet shows it, as it was when it was last won, else as it begins. Its radius 11, 13, 15, 17, 19 for sizes 2 to 6, lying 2 less. Closed: a ball of shade with its night side.
-- Under it two coins, `coin` or `coin-none`, 9 apart, and the sign of what it gives: the side's light when it was given, snow when it can be won, shade when closed.
+- A planet: the ball as the small planet shows it, as it stood at the win with the best score, else as it begins. Its radius 11, 13, 15, 17, 19 for sizes 2 to 6, lying 2 less. Closed: a ball of shade with its night side.
+- Under it its coins, `coin` or `coin-none`, 9 apart: two, from Obsidian on three. The last one is that of hard. Beside them the sign of what it gives: the side's light when it was given, snow when it can be won, shade when closed.
 - A gate: a plate on the trunk, `5 of 7`: planets won of those needed. The next gate only says its number. Up to a gate the trunk is lit, behind it dotted.
 - In hand: two rings of night, 5 and 7 outside the ball. Below, a plate: name, coins, best score, two rows of what waits there, and at the right the thing it gives with its name.
 - Upright the systems stand 68 beside the trunk, rows about 106 apart. More than fits: a finger drags the map, it stops where it is let go. Lying all of it fits at 480.
@@ -134,6 +134,7 @@ The smallest column of the 15 screens that were tried is 52 CSS pixels wide.
 | Raised: a claim | the tile and all that stands on it 4 units higher, on walls of basalt; a rim 3 wide in the side's colour just inside its edge |
 | Sight: an attack | the same, and from the middle of each edge a tick of the same red, 3 wide, a third of the way to the middle of the tile. `target` over it |
 | Frame: own land to walk to | the six corners in shade, 1 wide, 2.4 units inside the edge |
+| Frame in his colour: where a rival's chosen unit can go | the same corners in the colour of his side. Nothing rises |
 | Guarded | the tile stays down, lines of shade across it, 2.4 units apart. Over it `rank-2` or `rank-3`: what it would need |
 | Chosen | two thin rings of night |
 | The chosen realm | its border 3 wide instead of 1 |
@@ -164,8 +165,8 @@ Phone and desktop for each. Tablet: [turn](interface/turn-tablet.png).
 
 | Screen | What is there | A tap |
 |---|---|---|
-| Title [phone](interface/title-phone.png) [desktop](interface/title-desktop.png) | the name as an organ, the planet that comes next | anywhere: the map. **First start**: after 1.5 s the name sinks by itself and Stolpen stands there |
-| Map [phone](interface/map-phone.png) [desktop](interface/map-desktop.png) | coins, pause, eight systems, the plate of the planet in hand, three columns | a planet: in hand. The one in hand, or play: the match. Hard: the hard match. Free: free play. Drag: moves the map |
+| Title [phone](interface/title-phone.png) [desktop](interface/title-desktop.png) | the name as an organ, the planet that comes next. After Krateron every pipe of the name has its light | anywhere: the map. **First start**: after 1.5 s the name sinks by itself and Stolpen stands there |
+| Map [phone](interface/map-phone.png) [desktop](interface/map-desktop.png) | coins, pause, eight systems, the plate of the planet in hand, three columns | a planet: in hand. The one in hand, or play: the match, and one that was left there goes on. Hard: the hard match. Free: free play. Drag: moves the map |
 | Whin speaks [phone](interface/talk-phone.png) [desktop](interface/talk-desktop.png) | goal, store, pause, the planet where he looks. No other column, nothing hops | anywhere: he goes on, after the last word the turn is there |
 | Free play, scene `free` | open since Svartifoss. The planet, its number on a plate, five columns: map, size 4 to 6, rivals 1 to 3, how sharp they are as rank 1 to 3 in the colour of the first rival, play. The three in the middle rise by 7 with each step. What was not won yet is passed over | one of the three: the next step, after the last the first again. The planet: another one. The number: type one. Play: the match |
 | Number of a planet, scene `free-number` | the digits so far, a line for each that is missing. Ten slim columns, those no number can go on with are closed and 14 lower. First size, rivals, sharpness, then four digits for the planet | a digit: typed. With the seventh the planet is there. The number: the last digit is gone. The planet: back |
@@ -182,7 +183,8 @@ Phone and desktop for each. Tablet: [turn](interface/turn-tablet.png).
 | Win [phone](interface/win-phone.png) [desktop](interface/win-desktop.png) | head, planet, score, coin, what it gives, Whin | again, hard with `+1` coin, map with the ring |
 | Loss [phone](interface/loss-phone.png) [desktop](interface/loss-desktop.png) | head, planet, why, Whin with advice | map, easier with 5 more ore, again with the ring. The match starts at once |
 | Pause [phone](interface/pause-phone.png) [desktop](interface/pause-desktop.png), here without the guide | map, again, guide, sound, motion, speed of the rival, play. Below the name what the goal is | sound and motion: on is `up`, off is 14 lower and dark, signs `sound-off`, `motion-off`. Rival: `fast-1` to `fast-3`, 0, 7 and 14 above the lowest |
-| Guide [phone](interface/guide-phone.png) [desktop](interface/guide-desktop.png) | head, one page: a real scene, its name, which of how many, up to four rows | back, the page before, the next page. A finger to the side turns the page too |
+| Pause on the map | the same without map and again, their places stay empty. Its head is `Krateron` | play: back to the map |
+| Guide [phone](interface/guide-phone.png) [desktop](interface/guide-desktop.png) | head, one page: a real scene, its name, which of how many, up to four rows | back to where it was opened, the page before, the next page. A finger to the side turns the page too |
 | Goal of income, Takachiho [phone](interface/income-phone.png) [desktop](interface/income-desktop.png) | plates instead of the bar of land | as a turn |
 | Stolpen | as every match, but without energy: what was not taught is not there | as a turn |
 | The way to the skills [phone](interface/skills-column-phone.png) [desktop](interface/skills-column-desktop.png), nothing to pay with [phone](interface/skills-column-low-phone.png) [desktop](interface/skills-column-low-desktop.png) | nothing chosen, in a level with skills: `skills` in place 2. `up` with the price of the cheapest skill that can be learnt. Else `down`, its tones stay, the tag is off | column: the skills, also when it is `down` |
