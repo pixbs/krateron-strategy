@@ -107,3 +107,18 @@ extern "C" fn game_sounds() -> *const u8 {
 extern "C" fn game_save() -> *const u8 {
     hand_over(crate::save())
 }
+
+#[unsafe(no_mangle)]
+extern "C" fn game_controls() -> *const u8 {
+    hand_over(crate::controls())
+}
+
+#[unsafe(no_mangle)]
+extern "C" fn game_control(line: usize) {
+    input(Input::Control(line));
+}
+
+#[unsafe(no_mangle)]
+extern "C" fn game_said() -> *const u8 {
+    hand_over(with(|shell| shell.game.said()))
+}

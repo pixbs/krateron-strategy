@@ -9,7 +9,7 @@
 
 /// Makes room for `length` bytes of text, for `game_start` and `game_start_scene`.
 uint8_t *game_text(size_t length);
-/// Bytes of the text that waits, after `game_sounds` and `game_save`.
+/// Bytes of the text that waits, after a call that gives text.
 size_t game_text_length(void);
 
 /// Starts the game with the saved text.
@@ -41,5 +41,12 @@ uint32_t game_tap(void);
 const uint8_t *game_sounds(void);
 /// The text to store. Length 0: nothing new.
 const uint8_t *game_save(void);
+
+/// What can be pressed, one a line: left, top, width, height in pixels of the picture, 1 if it is on, name.
+const uint8_t *game_controls(void);
+/// The control in this line is pressed.
+void game_control(size_t line);
+/// What a screen reader says of this moment, one thing a line.
+const uint8_t *game_said(void);
 
 #pragma clang assume_nonnull end
