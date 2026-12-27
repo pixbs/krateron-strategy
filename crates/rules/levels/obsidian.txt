@@ -1,0 +1,74 @@
+# Obsidian. The form of the lines: `map.txt`.
+
+level 42 Svartifoss
+gives free
+coins 2
+par 18
+was 12
+card Yellow and Green.|They fight each other too.
+say start Two rivals. Let them meet, and take what stays open.
+say win Planets without a name are open to you. Pick a number.
+planet 5
+allow unit
+skills red rank2 panels drill
+skills yellow drill
+skills green drill
+learnt red rank2
+learnt yellow drill
+learnt green drill
+spread 10
+goal land 60 turns 3
+stock red 8 8
+stock yellow 5 8
+rival yellow random hostility 40
+stock green 5 8
+rival green short hostility 40
+land 0-6 10-11 14-15 17-24 26-38 41-42 45 48 51-54 58 66-75 81 87 89-94 96-108 111-112 115 118 222-224 226 233
+red 97-98 100-101
+yellow 67 70-71 73
+green 27-28 30-31
+base 31 71 101
+spires 0-1 4-6 10 18-20 42 112 226
+red rank1 97
+yellow rank1 67
+green rank1 27
+hard skills yellow rank2 drill
+hard learnt yellow rank2 drill
+hard skills green rank2 drill
+hard learnt green rank2 drill
+
+level 43 Postpile
+gives size6
+coins 2
+par 20
+was 13
+card A mountain in the middle,|two large rivals.
+say start They start larger than you. The mountain is your wall.
+say win Larger free planets are yours.
+planet 5
+allow unit
+skills red rank2 panels drill
+skills yellow rank2 panels
+skills green rank2 panels
+learnt red rank2
+learnt yellow rank2 panels
+learnt green rank2 panels
+spread 10
+goal land 60 turns 3
+stock red 8 8
+stock yellow 5 8
+rival yellow short hostility 60
+stock green 5 8
+rival green short hostility 60
+land 1-4 6-19 21-24 26-34 37 41-42 45-46 52-54 66-75 89 91-94 96-104 107 111-112 115-116 223-226
+red 97-98 100-101
+yellow 52-53 66-68 70-74
+green 22-23 26-28 30-34
+base 31 71 101
+spires 7-9 12-13 16 42 45 112 115 223 226
+yellow rank2 67
+yellow rank1 72
+green rank2 30
+green rank1 22
+red rank1 97
+hard stock red 1 8

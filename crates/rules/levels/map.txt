@@ -1,0 +1,40 @@
+# The systems, in the order of the map. A system: its file, its name, how many planets must be won before
+# it opens. Then the numbers of its planets, in the order they open.
+#
+# The planets of a system stand in its own file, `flint.txt` for `system flint`. A planet is a level:
+# the lines at the top of `campaign.txt`, and these.
+#
+#   checked                           at the top of a system's file: its planets are finished, the bots test them
+#   gives guard                       what the win gives: a skill, or free, size6, rivals3, sharp3, end
+#   coins 1                           for the win; hard is always 1 more
+#   par 13                            the good number of turns
+#   was 4                             a level of 1.1: who has won it has won this planet
+#   card Two rows of text.|30 letters each.     what the map says, | breaks the line
+#   say start I am Whin.              Whin, 136 letters at most; several of one moment follow each other. Moments:
+#                                     start claim ore skill energy dark rival base warn win
+#   skills blue rank2 guard           what one side can learn; it stands before that side's `learnt`.
+#                                     Red's is what is found for certain: in the game all that was found takes its place
+#   tower 12 14, high 15              towers on a tile
+#   hard goal land 60 turns 5         played hard, this line takes the place of the line that starts with the same
+#                                     word. Where a side, a rank or a moment comes next, that is the same too:
+#                                     `hard blue rank1 4` leaves the tiles of blue and its other units as they are.
+#                                     No such line: it is one more. All hard lines may stand in any order
+#
+# Played hard, every rival is one step sharper by itself. A `hard rival` line is taken as it stands.
+
+system tuff Tuff needs 0
+planets 31 32 33
+system flint Flint needs 3
+planets 34 35
+system amber Amber needs 3
+planets 36 37
+system galena Galena needs 3
+planets 38 39
+system granite Granite needs 3
+planets 40 41
+system obsidian Obsidian needs 7
+planets 42 43
+system gabbro Gabbro needs 7
+planets 44 45
+system krateron Krateron needs 13
+planets 46
