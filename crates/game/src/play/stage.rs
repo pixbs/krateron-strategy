@@ -1,1 +1,634 @@
 //! The planet of a match: from a state of the rules to the picture.
+//!
+//! Its tiles are those of the rules, but turned: the player's base lies low and that of a rival high. So `Stage` has two
+//! numbers for a tile, and only here they meet.
+
+use kit::{Picture, Tone, column};
+use planet::build::marks::Marks;
+use planet::build::sphere::{Point3, Tile, acos, cross, dot, lerp, mul, radius, sphere, sub, tile_at, unit};
+use planet::build::world::{Kind, Pose, Stand, Unit};
+use planet::{Camera, Control, Frame, Globe, Vec3, View, between};
+use rules::{Cover, Level, State, TileId, campaign};
+
+use super::hud::Zones;
+use crate::match_::{Match, PLAYER};
+use crate::place::{self, Place, Shared};
+use crate::scenes::Scene;
+use crate::{Control as Button, Input, Key, Screen};
+
+/// No base lies farther from the middle of the first view, in degrees.
+const REACH: f64 = 50.;
+/// The view turns no farther north or south for the middle of a level.
+const HIGHEST: f64 = 0.7;
+/// Pictures a second while only light runs.
+const GLOW: f64 = 12.;
+/// Points across the phone for which `docs/play.md` counts the tiles.
+const PHONE: f64 = 390.;
+
+/// The part of the picture that a planet is drawn into, and what the interface covers of it.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub(crate) struct Room {
+    /// Of its upper left pixel. It may lie outside of the picture.
+    pub x: i32,
+    pub y: i32,
+    pub frame: Frame,
+    /// Points for each pixel.
+    pub point: f64,
+}
+
+impl Room {
+    /// What a match leaves free: `docs/interface.md`, "Zones".
+    pub fn of(zones: &Zones) -> Self {
+        let (above, below) =
+            if zones.upright { (zones.top + 52, column::up(zones.big, zones.bottom) + 36) } else { (26, 6) };
+        let (width, height) = (zones.width as usize, zones.height as usize);
+        let frame = Frame { width, height, above: above.into(), below: below.into() };
+        Self { x: 0, y: 0, frame, point: zones.points.into() }
+    }
+}
+
+pub(crate) struct Stage {
+    globe: Globe,
+    /// The tile of the planet for each tile of the rules, and back.
+    places: Vec<usize>,
+    ids: Vec<TileId>,
+    n: usize,
+    /// What lies in the middle at first.
+    middle: Vec3,
+    control: Control,
+    room: Option<Room>,
+    picture: Picture,
+    /// Nobody has moved the planet yet.
+    untouched: bool,
+    /// The unit that was chosen in the last state.
+    chosen: Option<TileId>,
+    /// Tiles of the planet that have to come into sight.
+    wanted: Vec<usize>,
+    /// Something changed that the picture does not show yet.
+    stale: bool,
+    still: bool,
+    /// The shell tells of a pointer without a button: a mouse, more exact than a finger.
+    mouse: bool,
+    time: f64,
+}
+
+impl Stage {
+    pub fn new(state: &State) -> Self {
+        let tiles = sphere(state.n);
+        let Opening { places, middle } = Opening::of(state, &tiles);
+        let mut ids = vec![0; places.len()];
+        places.iter().enumerate().for_each(|(id, place)| ids[*place] = id);
+        let stands = ids.iter().map(|id| stand(state, *id)).collect();
+        Self::with(Globe::new(state.n, stands), state.n, places, ids, middle)
+    }
+
+    /// The look of a level that cannot be played yet.
+    pub fn closed(n: usize) -> Self {
+        let ids: Vec<usize> = (0..10 * n * n + 2).collect();
+        Self::with(Globe::closed(n), n, ids.clone(), ids, Vec3::new(0., 0., 1.))
+    }
+
+    fn with(globe: Globe, n: usize, places: Vec<usize>, ids: Vec<TileId>, middle: Vec3) -> Self {
+        let frame = Frame { width: 1, height: 1, above: 0., below: 0. };
+        let radius = radius(n) as f32;
+        Self {
+            globe,
+            places,
+            ids,
+            n,
+            middle,
+            control: Control::new(View::default(), radius, frame, 1.),
+            room: None,
+            picture: Picture::new(0, 0, Tone::Glacier),
+            untouched: true,
+            chosen: None,
+            wanted: Vec::new(),
+            stale: true,
+            still: false,
+            mouse: false,
+            time: 0.,
+        }
+    }
+
+    /// What is there now. A unit that is chosen anew is brought into sight with all its rings.
+    pub fn show(&mut self, state: &State, marks: &Marks) {
+        let stands = self.ids.iter().map(|id| stand(state, *id)).collect();
+        let place = |ids: &Vec<TileId>| ids.iter().map(|id| self.places[*id]).collect();
+        let turned = Marks {
+            chosen: marks.chosen.map(|id| self.places[id]),
+            rings: place(&marks.rings),
+            side: marks.side,
+            stones: place(&marks.stones),
+            realm: place(&marks.realm),
+            flash: place(&marks.flash),
+        };
+        let chosen = marks.chosen.filter(|id| state.tiles[*id].unit.is_some());
+        if chosen.is_some() && chosen != self.chosen {
+            self.wanted = turned.chosen.iter().chain(&turned.rings).copied().collect();
+        }
+        self.chosen = chosen;
+        self.globe.show(stands, turned);
+        self.stale = true;
+    }
+
+    /// The planet turns by the least that shows what is wanted.
+    fn reveal(&mut self, frame: Frame) {
+        let tiles = std::mem::take(&mut self.wanted);
+        if tiles.is_empty() {
+            return;
+        }
+        self.untouched = false;
+        match self.globe.clear_view(&self.control, frame, &tiles) {
+            Some(view) => self.control.fly(view),
+            None => self.control.fly_to(&tiles.iter().map(|id| self.globe.up(*id)).collect::<Vec<_>>()),
+        }
+    }
+
+    /// Fingers, wheel and arrows; places are pixels of the picture. Gives the tile that was tapped.
+    pub fn input(&mut self, input: Input) -> Option<TileId> {
+        let room = self.room?;
+        let to = |x: f32, y: f32| (x - room.x as f32, y - room.y as f32);
+        self.untouched &= !matches!(input, Input::Press { .. } | Input::Wheel { .. } | Input::Key(_));
+        match input {
+            Input::Press { id, x, y } => {
+                let (x, y) = to(x, y);
+                self.control.press(id, x, y, !self.mouse);
+            }
+            Input::Move { id, x, y } => {
+                let (x, y) = to(x, y);
+                self.control.shift(id, x, y);
+            }
+            Input::Release { id, .. } => {
+                let [x, y] = self.control.release(id)?;
+                return self.globe.pick(x, y).map(|place| self.ids[place]);
+            }
+            Input::Cancel { id } => self.control.cancel(id),
+            Input::Hover { .. } => self.mouse = true,
+            Input::Wheel { x, y, notches } => {
+                let (x, y) = to(x, y);
+                self.control.wheel(x, y, notches);
+            }
+            Input::Key(Key::Left) => self.control.turn(-1., 0.),
+            Input::Key(Key::Right) => self.control.turn(1., 0.),
+            Input::Key(Key::Up) => self.control.turn(0., 1.),
+            Input::Key(Key::Down) => self.control.turn(0., -1.),
+            _ => {}
+        }
+        None
+    }
+
+    /// Goes on by some seconds. True if there is a new picture of the planet.
+    pub fn step(&mut self, seconds: f64, room: Room, still: bool) -> bool {
+        self.stale |= self.still != still;
+        (self.still, self.control.still) = (still, still);
+        if self.room != Some(room) {
+            self.room = Some(room);
+            self.stale = true;
+            self.control.fit(room.frame, room.point);
+            if self.untouched {
+                let zoom = zoom(self.n, room);
+                self.control.jump(self.control.facing(self.middle, zoom));
+            }
+        }
+        self.reveal(room.frame);
+        let beat = |time: f64| (time * GLOW + 1e-6).floor();
+        let before = beat(self.time);
+        self.time += seconds;
+        let glows = !still && beat(self.time) != before;
+        // Each of them has to go on, whatever the others say.
+        let changed = [self.control.step(seconds), self.globe.step(seconds as f32), glows, self.stale];
+        if !changed.contains(&true) {
+            return false;
+        }
+        let time = (beat(self.time) / GLOW) as f32;
+        self.picture = self.globe.paint(self.control.view(), room.frame, time, !still, still);
+        self.stale = false;
+        true
+    }
+
+    /// Copies the planet into the picture.
+    pub fn draw(&self, picture: &mut Picture) {
+        let Some(Room { x, y, .. }) = self.room else { return };
+        let from = (-x).max(0) as usize;
+        let to = self.picture.width.min((picture.width as i32 - x).max(0) as usize);
+        if from >= to {
+            return;
+        }
+        for (i, row) in self.picture.tones.chunks_exact(self.picture.width).enumerate() {
+            let y = y + i as i32;
+            if (0..picture.height as i32).contains(&y) {
+                let start = y as usize * picture.width + (x + from as i32) as usize;
+                picture.tones[start..start + to - from].copy_from_slice(&row[from..to]);
+            }
+        }
+    }
+
+    /// Seconds until the next step is wanted; none if nothing moves by itself.
+    pub fn next(&self) -> Option<f64> {
+        if self.stale || self.control.moves() || self.globe.changes() {
+            return Some(0.);
+        }
+        (!self.still).then(|| ((self.time * GLOW + 1e-6).floor() + 1.) / GLOW - self.time)
+    }
+}
+
+fn stand(state: &State, id: TileId) -> Stand {
+    let tile = &state.tiles[id];
+    let kind = match tile.cover {
+        _ if !tile.land => Kind::Sea,
+        Cover::Empty => Kind::Empty,
+        Cover::Base => Kind::Base,
+        Cover::Panels => Kind::Panels,
+        Cover::Drill => Kind::Drill,
+        Cover::Spires => Kind::Spires,
+    };
+    let pose = |acted| if acted { Pose::Done } else { Pose::Ready(0) };
+    let unit = tile.unit.map(|unit| Unit { rank: unit.rank as u8, pose: pose(unit.acted) });
+    // A unit shows the colour of its tile; it always stands on land of its own side.
+    Stand { kind, side: tile.side.map_or(0, |side| side as u8 + 1), unit }
+}
+
+/// How near a planet of this size opens. Small tiles get 44 points on a phone; where the planet is
+/// larger than there, its tiles are too, and it opens whole.
+fn zoom(n: usize, room: Room) -> f64 {
+    let nearer: f64 = match n {
+        ..5 => return 0.,
+        5 => 1.15,
+        _ => 1.4,
+    };
+    let radius = radius(n) as f32;
+    let scale = |zoom| {
+        let view = View { zoom, ..View::default() };
+        f64::from(Camera::new(view, radius, room.frame, None).scale)
+    };
+    let wide = room.frame.width.min(room.frame.height) as f64 * room.point;
+    let nearer = (nearer * PHONE / wide).clamp(1., nearer);
+    (nearer.ln() / (scale(1.) / scale(0.)).ln()).min(1.)
+}
+
+/// How a level lies when it opens.
+struct Opening {
+    places: Vec<usize>,
+    middle: Vec3,
+}
+
+impl Opening {
+    fn of(state: &State, tiles: &[Tile]) -> Self {
+        let up = |id: TileId| tiles[id].ground.up;
+        let all = |is: &dyn Fn(&rules::Tile) -> bool| -> Vec<Point3> {
+            (0..tiles.len()).filter(|id| is(&state.tiles[*id])).map(up).collect()
+        };
+        let base = |tile: &rules::Tile| tile.cover == Cover::Base;
+        let own = all(&|tile| base(tile) && tile.side == Some(PLAYER));
+        let rivals = all(&|tile| base(tile) && tile.side != Some(PLAYER));
+        let (bases, land) = (all(&base), all(&|tile| tile.land));
+        // Between all bases. A single one lies low, and all land around the middle, as far as that goes.
+        let around = |places: &[Point3]| {
+            let places: Vec<Vec3> = places.iter().map(|p| small(*p)).collect();
+            between(&places).map_or([0., 0., 1.], |m| unit([m.x.into(), m.y.into(), m.z.into()]))
+        };
+        let mut middle = around(if bases.len() > 1 { &bases } else { &land });
+        while bases.iter().any(|b| dot(*b, middle) < REACH.to_radians().cos()) && bases.len() == 1 {
+            middle = unit(lerp(middle, bases[0], 0.1));
+        }
+        // Of all ways to lay the tiles on tiles again the one with the player lowest below the lowest rival.
+        let height = |turn: &Turn, p: Point3| turn.of(p)[1] - turn.of(middle)[1];
+        let gap = |turn: &Turn| {
+            let low = own.iter().map(|p| height(turn, *p)).fold(f64::INFINITY, f64::min).min(0.);
+            let high = rivals.iter().map(|p| height(turn, *p)).fold(f64::INFINITY, f64::min);
+            if rivals.is_empty() { -low } else { high - low }
+        };
+        let turns = Turn::all(tiles);
+        let fits = turns.iter().filter(|turn| turn.of(middle)[1].abs() < HIGHEST);
+        let best = fits.max_by(|a, b| gap(a).total_cmp(&gap(b))).unwrap_or(&turns[0]);
+        let places = (0..tiles.len()).map(|id| tile_at(tiles, best.of(up(id)), None).id).collect();
+        Self { places, middle: small(best.of(middle)) }
+    }
+}
+
+/// A turn of the planet that lays each tile on a tile: one of the 60 of an icosahedron.
+struct Turn {
+    from: [Point3; 3],
+    to: [Point3; 3],
+}
+
+impl Turn {
+    fn all(tiles: &[Tile]) -> Vec<Turn> {
+        let corners: Vec<Point3> =
+            tiles.iter().filter(|tile| tile.beside.len() == 5).map(|tile| tile.ground.up).collect();
+        let axes = |a: Point3, b: Point3| {
+            let ahead = unit(sub(b, mul(a, dot(a, b))));
+            [a, ahead, cross(a, ahead)]
+        };
+        let pairs = corners.iter().flat_map(|a| corners.iter().map(move |b| (*a, *b)));
+        // A corner sees five others at 63 degrees, five at 117 and one behind the planet.
+        let to: Vec<_> =
+            pairs.filter(|(a, b)| (0.1..0.9).contains(&dot(*a, *b))).map(|(a, b)| axes(a, b)).collect();
+        to.iter().map(|axes| Turn { from: to[0], to: *axes }).collect()
+    }
+
+    fn of(&self, p: Point3) -> Point3 {
+        let parts = self.from.map(|axis| dot(axis, p));
+        std::array::from_fn(|k| (0..3).map(|i| self.to[i][k] * parts[i]).sum())
+    }
+}
+
+fn small([x, y, z]: Point3) -> Vec3 {
+    Vec3::new(x as f32, y as f32, z as f32)
+}
+
+/// How a level opens on a screen, for the check of the levels.
+pub struct FirstView {
+    /// Degrees from the middle to the farthest base.
+    pub farthest: f64,
+    /// Points across the smallest tile that has a base, from middle to middle as in `docs/play.md`.
+    pub tile: f64,
+    /// Whether all bases lie in what the interface leaves free.
+    pub seen: bool,
+}
+
+pub fn first_view(state: &State, screen: &Screen) -> FirstView {
+    let tiles = sphere(state.n);
+    let mut stage = Stage::new(state);
+    let room = Room::of(&Zones::new(screen));
+    stage.step(0., room, true);
+    let radius = tiles[0].ground.radius;
+    let camera = Camera::new(stage.control.view(), radius as f32, room.frame, None);
+    let bases: Vec<usize> = (0..tiles.len())
+        .filter(|id| state.tiles[*id].cover == Cover::Base)
+        .map(|id| stage.places[id])
+        .collect();
+    let ups: Vec<Vec3> = bases.iter().map(|id| stage.globe.up(*id)).collect();
+    let apart = |up: &Vec3| acos(up.dot(stage.middle).into()).to_degrees();
+    let across = |id: &usize| {
+        let (up, beside) = (stage.globe.up(*id), &tiles[*id].beside);
+        let apart: f32 = beside.iter().map(|other| (stage.globe.up(*other) - up).length()).sum();
+        let away = (camera.eye - up * radius as f32).dot(camera.toward);
+        f64::from(apart / beside.len() as f32 * camera.focal / away) * radius * room.point
+    };
+    FirstView {
+        farthest: ups.iter().map(apart).fold(0., f64::max),
+        tile: bases.iter().map(across).fold(f64::INFINITY, f64::min),
+        seen: stage.control.sees(stage.control.view(), &ups),
+    }
+}
+
+/// Planets and nothing else: a level at its start, or the looks for choosing one.
+struct Planets(Vec<Shown>);
+
+type Shown = (Stage, fn(&Zones) -> Room);
+
+impl Place for Planets {
+    fn input(&mut self, shared: &mut Shared, input: Input) {
+        let zones = Zones::new(&shared.screen);
+        let at = |x, y| {
+            let (x, y) = zones.pixel(x, y);
+            (x as f32, y as f32)
+        };
+        let input = match input {
+            Input::Press { id, x, y } => {
+                let (x, y) = at(x, y);
+                Input::Press { id, x, y }
+            }
+            Input::Move { id, x, y } => {
+                let (x, y) = at(x, y);
+                Input::Move { id, x, y }
+            }
+            Input::Wheel { x, y, notches } => {
+                let (x, y) = at(x, y);
+                Input::Wheel { x, y, notches }
+            }
+            other => other,
+        };
+        for (stage, _) in &mut self.0 {
+            stage.input(input);
+        }
+    }
+
+    fn frame(&mut self, shared: &mut Shared, seconds: f64, picture: &mut Picture) -> place::Frame {
+        let zones = Zones::new(&shared.screen);
+        let mut fresh = shared.stale;
+        for (stage, room) in &mut self.0 {
+            fresh |= stage.step(seconds, room(&zones), shared.still);
+        }
+        if fresh {
+            picture.tones.fill(Tone::Glacier);
+            self.0.iter().for_each(|(stage, _)| stage.draw(picture));
+        }
+        let next = self.0.iter().filter_map(|(stage, _)| stage.next()).reduce(f64::min);
+        place::Frame { fresh, next, go: None }
+    }
+
+    fn controls(&self, _shared: &Shared) -> Vec<Button> {
+        Vec::new()
+    }
+}
+
+/// Two bases as in level 3, and red's unit behind the blue one.
+const BEHIND: &str = "planet 3\nland 0-91\nsides red blue\nred 42 19\nblue 10\nbase 42 10\nred rank1 19";
+
+fn level(id: usize) -> Box<dyn Place> {
+    Box::new(Planets(vec![(Stage::new(&campaign()[id - 1].first), Room::of)]))
+}
+
+/// A unit that is chosen behind the base of the player.
+fn behind() -> Box<dyn Place> {
+    let state = BEHIND.parse().expect("a scene has a state that can be read");
+    let level = Level { first: state, ..campaign().swap_remove(9) };
+    let game = Match::start(&level);
+    let mut stage = Stage::new(game.state());
+    let unit = game.state().tiles.iter().position(|tile| tile.unit.is_some()).unwrap_or(0);
+    let rings = game.answers().ways(unit).map_or(Vec::new(), |ways| [&ways.claim[..], &ways.fight].concat());
+    stage
+        .show(game.state(), &Marks { chosen: Some(unit), rings, side: PLAYER as u8 + 1, ..Marks::default() });
+    Box::new(Planets(vec![(stage, Room::of)]))
+}
+
+/// A square for the planet and what stands on it above, its middle in per cent of the picture.
+fn small_room(zones: &Zones, size: i32, x: i32, y: i32) -> Room {
+    let above = size / 3;
+    let frame =
+        Frame { width: size as usize, height: (size + above) as usize, above: above.into(), below: 0. };
+    let (x, y) = (zones.width * x / 100 - size / 2, zones.height * y / 100 - size / 2 - above);
+    Room { x, y, frame, point: zones.points.into() }
+}
+
+fn choosing() -> Box<dyn Place> {
+    let first = |id: usize| Stage::new(&campaign()[id - 1].first);
+    Box::new(Planets(vec![
+        (first(11), |zones| small_room(zones, zones.width.min(zones.height) * 6 / 10, 50, 40)),
+        (first(3), |zones| small_room(zones, zones.width.min(zones.height) / 3, 5, 75)),
+        (Stage::closed(4), |zones| small_room(zones, zones.width.min(zones.height) / 3, 95, 75)),
+    ]))
+}
+
+pub(crate) const SCENES: &[Scene] = &[
+    ("planet-1", || level(1)),
+    ("planet-2", || level(2)),
+    ("planet-3", || level(3)),
+    ("planet-4", || level(4)),
+    ("planet-5", || level(5)),
+    ("planet-6", || level(6)),
+    ("planet-7", || level(7)),
+    ("planet-8", || level(8)),
+    ("planet-9", || level(9)),
+    ("planet-10", || level(10)),
+    ("planet-11", || level(11)),
+    ("planet-12", || level(12)),
+    ("planet-13", || level(13)),
+    ("planet-14", || level(14)),
+    ("planet-15", || level(15)),
+    ("planet-16", || level(16)),
+    ("planet-17", || level(17)),
+    ("planet-behind", behind),
+    ("planets", choosing),
+];
+
+#[cfg(test)]
+mod tests {
+    use rules::{Random, Side, Tile as Ground, neighbours, start};
+
+    use super::*;
+
+    const HAND: Screen = Screen { width: 780, height: 1688, density: 2., covered: [47., 0., 34., 0.] };
+
+    fn room() -> Room {
+        Room::of(&Zones::new(&HAND))
+    }
+
+    fn behind() -> State {
+        BEHIND.parse().unwrap()
+    }
+
+    #[test]
+    fn every_level_opens_with_all_bases_and_tiles_for_a_finger() {
+        for level in campaign() {
+            let view = first_view(&level.first, &HAND);
+            assert!(view.seen, "level {}: a base is out of sight", level.id);
+            assert!(view.farthest <= REACH, "level {}: a base at {:.1} degrees", level.id, view.farthest);
+            assert!(view.tile >= 44., "level {}: a tile of {:.1} points", level.id, view.tile);
+            let view =
+                first_view(&level.first, &Screen { width: 1440, height: 900, density: 1., covered: [0.; 4] });
+            assert!(view.seen && view.tile >= 44., "level {}: {:.1} points on a desk", level.id, view.tile);
+            let stage = Stage::new(&level.first);
+            let high = |own: bool| {
+                let base = |(_, tile): &(usize, &Ground)| {
+                    tile.cover == Cover::Base && (tile.side == Some(PLAYER)) == own
+                };
+                let all = level.first.tiles.iter().enumerate().filter(base);
+                all.map(|(id, _)| stage.globe.up(stage.places[id]).y).collect::<Vec<_>>()
+            };
+            let low = high(true)[0];
+            assert!(high(false).iter().all(|y| *y > low), "level {}: a rival lies lower", level.id);
+        }
+    }
+
+    #[test]
+    fn a_turned_planet_has_the_same_neighbours() {
+        for level in campaign() {
+            let (n, stage) = (level.first.n, Stage::new(&level.first));
+            for (place, tile) in sphere(n).iter().enumerate() {
+                let id = stage.ids[place];
+                assert_eq!(stage.places[id], place);
+                assert!(tile.beside.iter().all(|k| neighbours(n, id).contains(&stage.ids[*k])));
+            }
+        }
+    }
+
+    #[test]
+    fn a_unit_behind_a_base_comes_into_sight() {
+        let state = behind();
+        let unit = state.tiles.iter().position(|tile| tile.unit.is_some()).unwrap();
+        let rings = neighbours(3, unit).to_vec();
+        let mut stage = Stage::new(&state);
+        stage.step(0., room(), true);
+        let before = stage.control.view();
+        let here = |stage: &Stage| {
+            let tiles: Vec<usize> = rings.iter().chain([&unit]).map(|id| stage.places[*id]).collect();
+            stage.globe.clear_view(&stage.control, room().frame, &tiles)
+        };
+        assert_ne!(here(&stage), Some(before), "something is hidden at first");
+        stage.show(&state, &Marks { chosen: Some(unit), rings: rings.clone(), side: 1, ..Marks::default() });
+        assert!(stage.step(0., room(), true));
+        assert_eq!(here(&stage), Some(stage.control.view()), "nothing is hidden any more");
+        // Chosen still: the hand may turn it away.
+        stage.control.jump(before);
+        stage.show(&state, &Marks { chosen: Some(unit), rings, side: 1, ..Marks::default() });
+        stage.step(0., room(), true);
+        assert_eq!(stage.control.view(), before);
+    }
+
+    #[test]
+    fn a_tap_gives_the_tile_of_the_rules() {
+        let state = &campaign()[2].first;
+        let mut stage = Stage::new(state);
+        stage.step(0., room(), true);
+        let Frame { width, height, above, below } = room().frame;
+        let (x, y) = (width as f32 / 2., (height as f64 + above - below) as f32 / 2.);
+        stage.input(Input::Press { id: 1, x, y });
+        let tapped = stage.input(Input::Release { id: 1, x, y }).expect("the planet lies in the middle");
+        assert!(stage.globe.up(stage.places[tapped]).dot(stage.middle) > 0.9);
+    }
+
+    #[test]
+    fn a_picture_is_drawn_only_when_something_changed() {
+        let state = behind();
+        let mut stage = Stage::new(&state);
+        assert!(stage.step(0., room(), true));
+        assert!(!stage.step(1., room(), true));
+        assert_eq!(stage.next(), None, "less motion: not even light");
+        stage.show(&state, &Marks::default());
+        assert!(stage.step(0., room(), true));
+        stage.step(0., room(), false);
+        let drawn = (0..600).filter(|_| stage.step(1. / 60., room(), false)).count();
+        assert!((119..=121).contains(&drawn), "{drawn} pictures of light in ten seconds");
+        assert!(stage.next().is_some_and(|next| next > 0. && next <= 1. / GLOW));
+    }
+
+    /// Any state, also one that no match reaches. Of few kinds, so that some are nothing but sea or bases.
+    fn any(first: &State, n: usize, random: &mut Random) -> State {
+        let covers = [Cover::Empty, Cover::Base, Cover::Panels, Cover::Drill, Cover::Spires];
+        let few = random.pick(&[1, 2, 5]);
+        let land = random.pick(&[0, 10, 50, 90, 100]);
+        let tiles = (0..10 * n * n + 2)
+            .map(|_| {
+                let side = random.pick(&Side::ALL);
+                let side = random.chance(60).then_some(side);
+                let unit = side.filter(|_| random.chance(30)).map(|side| {
+                    let rank = random.pick(&[rules::Rank::One, rules::Rank::Two, rules::Rank::Three]);
+                    rules::Unit { side, rank, born: 0, acted: random.chance(50) }
+                });
+                let cover = random.pick(&covers[..few]);
+                let tile = Ground { land: true, side, cover, base_born: None, unit };
+                if random.chance(land) {
+                    tile
+                } else {
+                    Ground { land: false, side: None, cover: Cover::Empty, unit: None, ..tile }
+                }
+            })
+            .collect();
+        State { n, tiles, ..first.clone() }
+    }
+
+    #[test]
+    fn random_states_are_drawn() {
+        let first = start(&campaign()[0], 1);
+        let mut random = Random(17);
+        // Eight of each size are quick; `STATES=500` in release takes a minute.
+        let count = std::env::var("STATES").map_or(8, |count| count.parse().unwrap());
+        for n in 2..=8 {
+            for _ in 0..count {
+                let state = any(&first, n, &mut random);
+                let mut stage = Stage::new(&state);
+                let frame = Frame { width: 130, height: 200, above: 20., below: 40. };
+                stage.step(0., Room { x: -10, y: 30, frame, point: 2. }, random.chance(50));
+                stage.show(&state, &Marks { chosen: Some(random.pick(&[0, 7, 20])), ..Marks::default() });
+                stage.input(Input::Wheel { x: 50., y: 90., notches: 3. });
+                stage.step(0.2, Room { x: -10, y: 30, frame, point: 2. }, true);
+                let mut picture = Picture::new(100, 180, Tone::Glacier);
+                stage.draw(&mut picture);
+                assert!(picture.tones.iter().any(|tone| *tone != Tone::Glacier), "n = {n}: nothing but sky");
+            }
+        }
+    }
+}

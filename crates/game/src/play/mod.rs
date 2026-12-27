@@ -8,7 +8,7 @@ pub(crate) mod motion;
 pub(crate) mod pause;
 pub(crate) mod rival;
 mod signs;
-mod stage;
+pub(crate) mod stage;
 pub(crate) mod teach;
 
 use kit::Picture;
