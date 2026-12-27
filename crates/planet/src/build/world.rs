@@ -213,6 +213,7 @@ impl World {
             up: small(t.ground.up),
             mid: small(mul(t.ground.up, self.radius + self.level(t.id))),
             owner: self.sites[t.id].side,
+            raised: 0.,
         };
         Planet {
             radius: self.radius as f32,

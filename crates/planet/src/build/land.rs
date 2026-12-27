@@ -14,7 +14,7 @@ use crate::maths::{cos, sin};
 use crate::{Colour, Joints, Only};
 
 /// The pipes end under water.
-const FOOT: f64 = SEA - 0.4;
+pub(super) const FOOT: f64 = SEA - 0.4;
 /// No groove cuts further into the land.
 const DEEP: f64 = 1.2;
 /// So much black water lies between a cliff and the ice.
@@ -59,7 +59,7 @@ fn wet(world: &World, id: usize) -> bool {
 
 /// A point of the ground at another height, straight towards the middle of the planet or away from it: there the walls
 /// of two tiles meet at every height.
-fn at(tile: &Tile, [x, y]: Point2, z: f64) -> Point3 {
+pub(super) fn at(tile: &Tile, [x, y]: Point2, z: f64) -> Point3 {
     let k = 1. + z / tile.ground.radius;
     [x * k, y * k, z]
 }
