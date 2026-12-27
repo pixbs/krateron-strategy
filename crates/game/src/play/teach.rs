@@ -200,7 +200,8 @@ fn own(level: usize) -> (TileId, Vec<TileId>) {
     let mine = |cover| {
         let fits = |at: &TileId| {
             let tile = &tiles[*at];
-            tile.side == Some(PLAYER) && tile.cover == cover && tile.unit.is_none()
+            let free = tile.unit.is_none() || cover == Cover::Base;
+            tile.side == Some(PLAYER) && tile.cover == cover && free
         };
         (0..tiles.len()).filter(fits).collect::<Vec<_>>()
     };
@@ -440,9 +441,12 @@ mod tests {
         let mut won = Vec::new();
         for _ in 0..8 {
             won.push(game.answers().forecast.wins);
-            let panels =
-                legal(game.state()).into_iter().find(|command| matches!(command, Command::Panels(_)));
-            game.send(panels.filter(|_| !won[won.len() - 1]).unwrap_or(Command::End)).unwrap();
+            let more = |command: &Command| match *command {
+                Command::Move { to, .. } => game.state().tiles[to].side.is_none(),
+                command => matches!(command, Command::Panels(_)),
+            };
+            let more = legal(game.state()).into_iter().find(more);
+            game.send(more.filter(|_| !won[won.len() - 1]).unwrap_or(Command::End)).unwrap();
             if game.state().winner.is_some() {
                 break;
             }
