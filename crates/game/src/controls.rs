@@ -1,7 +1,7 @@
 //! What can be pressed, with a name in words: for screen readers, keyboards and tests.
 
 use kit::{Picture, Tone};
-use rules::{Cover, Goal, Level, Purchase, Rank, Side, State, TileId, campaign, neighbours};
+use rules::{Command, Cover, Goal, Level, Purchase, Rank, Side, State, TileId, apply, campaign, neighbours};
 
 use crate::match_::{Match, PLAYER};
 use crate::place::{Frame, Place, Shared};
@@ -52,7 +52,12 @@ pub(crate) fn stops(game: &Match, hand: &Hand) -> Vec<Stop> {
         signs.iter().partition(|sign| matches!(sign.name, "lamp" | "ore" | "dark"));
     let calls = calls.iter().map(|sign| sign.at).filter(|at| Some(*at) != chosen);
     let tells = tells.iter().map(|sign| (sign.at, false));
-    let on = hand.stops(game).into_iter().chain(calls).chain(chosen).map(|at| (at, true));
+    // A unit that is done, but could move again.
+    let done = |at: &TileId| {
+        state.tiles[*at].unit.is_some_and(|unit| unit.acted) && apply(state, Command::Again(*at)).is_ok()
+    };
+    let again = (0..state.tiles.len()).filter(done);
+    let on = hand.stops(game).into_iter().chain(calls).chain(chosen).chain(again).map(|at| (at, true));
     let mut stops: Vec<Stop> = Vec::new();
     for (at, on) in on.chain(tells) {
         if stops.iter().any(|stop| stop.at == at) {

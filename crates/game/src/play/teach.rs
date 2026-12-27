@@ -246,7 +246,8 @@ mod tests {
     use rules::legal;
 
     use super::*;
-    use crate::play::{hud::Hud, signs};
+    use crate::play::hud::{Hud, Press};
+    use crate::play::signs;
     use crate::{Game, Input, Screen};
 
     const PHONE: Screen = Screen { width: 780, height: 1688, density: 2.0, covered: [47.0, 0.0, 34.0, 0.0] };
@@ -288,7 +289,11 @@ mod tests {
             let tile = matches!(chosen, Some(Chosen::Tile(at)) if game.answers().holding(at).is_some());
             let allow = if tile { &game.state().allow[..] } else { &[] };
             for pointed in allow.iter().copied().map(Some).chain([None]) {
-                all.extend(signs::signs(game, &hand, pointed).iter().map(|sign| sign.name.to_owned()));
+                all.extend(
+                    signs::signs(game, &hand, pointed.map(Press::Buy))
+                        .iter()
+                        .map(|sign| sign.name.to_owned()),
+                );
             }
         }
     }

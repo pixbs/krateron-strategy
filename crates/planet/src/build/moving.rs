@@ -22,7 +22,8 @@ pub enum Move {
     Claim { at: usize, share: f64 },
     /// The light of a side flies from tile to tile.
     Fly { from: usize, to: usize, side: u8, share: f64 },
-    /// A unit that is not in the stands, on its way over these tiles. The last one need not be its own.
+    /// A unit that is not in the stands, on its way over these tiles. The last one need not be its own. Where two of
+    /// them do not touch it goes over in an arc.
     Walk { way: Vec<usize>, rank: u8, picture: u8, share: f64 },
     /// A unit that is not in the stands.
     Stand { at: usize, unit: Unit },
@@ -324,8 +325,14 @@ pub(super) fn top(world: &World, maker: &mut Maker, moves: &[Move], right: Vec3)
                 let (from, to) = (feet[i], feet[(i + 1).min(way.len() - 1)]);
                 let left = small(to).dot(right) < small(from).dot(right);
                 let picture = if left { 5 - picture % 6 } else { picture % 6 };
-                let [near, far] = units::drawings(Unit { rank: *rank, pose: Pose::Walking(picture) });
-                let at = small(lerp(from, to, gone - i as f64));
+                let flies = way.get(i + 1).is_some_and(|to| !world.tiles[way[i]].beside.contains(to));
+                let pose = if flies { Pose::Ready(0) } else { Pose::Walking(picture) };
+                let [near, far] = units::drawings(Unit { rank: *rank, pose });
+                let part = gone - i as f64;
+                let ends = [i, (i + 1).min(way.len() - 1)].map(|i| world.tiles[way[i]].ground.up);
+                let up = if flies { arc(world, ends, part) } else { 0. };
+                let at = lerp(from, to, part);
+                let at = small(add(at, mul(unit(at), up)));
                 maker.mesh.stamps.push(Stamp { at, tile: way[i] as u16, near, far });
             }
             Move::Stand { at, unit } => units::unit(world, maker, *at, *unit),
@@ -351,10 +358,15 @@ fn claim(world: &World, maker: &mut Maker, id: usize, share: f64) {
     maker.on(tile).face(&plate, Stuff::Glow, Top::default());
 }
 
+/// How high something is that flies from one place to another.
+fn arc(world: &World, [from, to]: [Point3; 2], t: f64) -> f64 {
+    let high = 8. + length(add(from, mul(to, -1.))) * world.radius * 0.3;
+    4. * high * t * (1. - t)
+}
+
 fn fly(world: &World, maker: &mut Maker, ends: [usize; 2], side: u8, share: f64) {
     let [from, to] = ends.map(|id| world.tiles[id].ground.up);
-    let high = 8. + length(add(from, mul(to, -1.))) * world.radius * 0.3;
-    let place = |t: f64| (unit(lerp(from, to, t)), 4. * high * t * (1. - t) + 1.);
+    let place = |t: f64| (unit(lerp(from, to, t)), arc(world, [from, to], t) + 1.);
     let look = Stroke { side, hide: 2., ..Stroke::default() };
     for i in 0..PIECES {
         let [a, b] = [i, i + 1].map(|i| (share - TAIL * i as f64 / PIECES as f64).clamp(0., 1.));

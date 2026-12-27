@@ -29,6 +29,7 @@ fn all() -> impl Iterator<Item = &'static Scene> {
         play::stage::SCENES,
         play::hud::SCENES,
         play::hand::SCENES,
+        play::hints::SCENES,
         play::skills::SCENES,
         play::motion::SCENES,
         play::rival::SCENES,

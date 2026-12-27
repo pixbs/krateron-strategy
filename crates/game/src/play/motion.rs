@@ -7,13 +7,14 @@ use std::collections::HashMap;
 
 use kit::sprite::Sheet;
 use kit::store::{Stock, store};
-use kit::{Picture, Tone};
+use kit::{Picture, Tone, motion};
 use planet::Frame;
 use planet::build::marks::Marks;
 use planet::build::moving::{LEAVES, Move};
 use planet::build::world::{Pose, Unit};
 use rules::{
-    Command, Cover, Event, Purchase, Rank, STEPS, Side, State, Store, TileId, apply, neighbours, realm,
+    Command, Cover, Event, HARVEST, Purchase, Rank, STEPS, Side, Skill, State, Store, TileId, apply,
+    neighbours, realm,
 };
 
 use super::stage::{Room, Stage};
@@ -27,6 +28,8 @@ const LONGEST: u32 = 12;
 const WALK: u32 = 6;
 /// Less motion: the end is there at once and flashes for so many pictures.
 const FLASH: u32 = 2;
+/// One hop of the ore that a harvest brings.
+const HOP: u32 = 5;
 
 /// Something that happens to a tile, from one picture to another.
 #[derive(Clone, Debug)]
@@ -41,6 +44,12 @@ enum What {
     Event(Event),
     /// What was bought here is taken back.
     Undone(TileId),
+    /// Spires that are cleared bring ore to this base.
+    Harvest {
+        at: TileId,
+        base: TileId,
+        ore: i32,
+    },
 }
 
 pub(crate) struct Motion {
@@ -62,6 +71,7 @@ impl Motion {
             let left =
                 |at: &TileId| events.iter().any(|e| matches!(e, Event::Moved { from, .. } if from == at));
             new.flash.retain(|at| !left(at));
+            new.harvest(before.side, events, 0, FLASH);
             return new;
         }
         let target =
@@ -106,6 +116,7 @@ impl Motion {
             }
             new.acts.push(Act { what: What::Event(event.clone()), from, to });
         }
+        new.harvest(before.side, events, WALK, WALK + HOP);
         new.long = new.acts.iter().map(|act| act.to).max().unwrap_or(0);
         for act in &mut new.acts {
             if let What::Event(Event::Idle { .. }) = act.what {
@@ -113,6 +124,45 @@ impl Motion {
             }
         }
         new
+    }
+
+    fn harvest(&mut self, side: Side, events: &[Event], from: u32, to: u32) {
+        if !self.after.learnt[side as usize].contains(&Skill::Harvest) {
+            return;
+        }
+        let spires =
+            |e: &Event| if let Event::Cleared { at, cover: Cover::Spires } = e { Some(*at) } else { None };
+        for at in events.iter().filter_map(spires) {
+            if let Some(base) = realm(&self.after, at).and_then(|realm| realm.base) {
+                self.acts.push(Act { what: What::Harvest { at, base, ore: HARVEST }, from, to });
+            }
+        }
+    }
+
+    /// Where ore hops over a tile at this moment, and how high.
+    pub fn hops(&self) -> Vec<(TileId, i32)> {
+        let now = self.picture();
+        let hop = |act: &Act| match act.what {
+            What::Harvest { at, .. } if (act.from..act.to).contains(&now) && !self.over() => {
+                Some((at, if self.flash.is_empty() { motion::hop(now - act.from, 0) } else { 0 }))
+            }
+            _ => None,
+        };
+        self.acts.iter().filter_map(hop).collect()
+    }
+
+    #[cfg(test)]
+    pub fn moves(&self) -> Vec<Move> {
+        self.moment(self.picture()).1
+    }
+
+    /// The base to which ore still comes, and how much of it.
+    pub fn comes(&self) -> Option<(TileId, i32)> {
+        let left = |act: &Act| act.to.saturating_sub(self.picture().max(act.from)) as i32;
+        self.acts.iter().find_map(|act| match act.what {
+            What::Harvest { base, ore, .. } => Some((base, ore * left(act) / (act.to - act.from) as i32)),
+            _ => None,
+        })
     }
 
     /// From a state back to the one before it: what was bought sinks, a move is taken back at once.
@@ -215,6 +265,7 @@ impl Motion {
                         moves.push(Move::Rise { at: *at, share: f64::from(left + 1) / 5. });
                     }
                 }
+                What::Harvest { .. } => {}
                 What::Event(event) if act.to <= picture => finish(&mut state, event),
                 What::Event(event) => self.during(&mut state, &mut moves, event, act, picture - act.from),
             }
@@ -321,11 +372,12 @@ fn finish(state: &mut State, event: &Event) {
     }
 }
 
-/// The shortest way over land of a side; the last tile may be anybody's.
+/// The shortest way over land of a side; the last tile may be anybody's, and lie behind one tile of water.
 fn way(state: &State, from: TileId, to: TileId, side: Side) -> Vec<TileId> {
     let mut last = HashMap::from([(from, from)]);
     let mut edge = vec![from];
-    for _ in 0..=STEPS {
+    let mut shores = vec![from];
+    for _ in 0..STEPS {
         for at in std::mem::take(&mut edge) {
             for near in neighbours(state.n, at) {
                 if !last.contains_key(near) && (*near == to || state.tiles[*near].side == Some(side)) {
@@ -337,6 +389,12 @@ fn way(state: &State, from: TileId, to: TileId, side: Side) -> Vec<TileId> {
         if last.contains_key(&to) {
             break;
         }
+        shores.extend(&edge);
+    }
+    if !last.contains_key(&to) {
+        let water = |at: &TileId| !state.tiles[*at].land && neighbours(state.n, *at).contains(&to);
+        let shore = shores.into_iter().find(|at| neighbours(state.n, *at).iter().any(water));
+        last.extend(shore.map(|shore| (to, shore)));
     }
     let mut way = vec![to];
     while let Some(at) = last.get(&way[way.len() - 1]).filter(|at| **at != way[way.len() - 1]) {

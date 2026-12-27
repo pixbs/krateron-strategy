@@ -2,10 +2,10 @@
 
 use planet::build::marks::Marks;
 use rules::{
-    Command, Cover, Event, Forecast, Level, Purchase, Side, State, TileId, apply, campaign, forecast,
+    Command, Cover, Event, Forecast, Level, Purchase, Side, Skill, State, TileId, apply, campaign, forecast,
 };
 
-use super::hud::{Chosen, View, Way};
+use super::hud::{Chosen, Press, View, Way};
 use super::{Begin, Play};
 use crate::match_::{Match, PLAYER, Ways, knows};
 use crate::scenes::Scene;
@@ -122,14 +122,15 @@ impl Hand {
         }
         let (before, tile) = (self.chosen, &game.state().tiles[at]);
         let own = tile.side == Some(PLAYER) && builds(game);
+        let again = game.state().learnt[PLAYER as usize].contains(&Skill::Again);
         // On a base that a unit stands on the second tap is for the base.
         self.chosen = match before {
             Some(Chosen::Tile(last)) if last == at => None,
             Some(Chosen::Unit(last)) if last == at => {
                 (own && tile.cover == Cover::Base).then_some(Chosen::Tile(at))
             }
-            // A unit that is done has nothing to show there.
-            _ if own && tile.cover == Cover::Base && tile.unit.is_some_and(|unit| unit.acted) => {
+            // A unit that is done has nothing to show there, unless it may move again.
+            _ if own && tile.cover == Cover::Base && tile.unit.is_some_and(|unit| unit.acted) && !again => {
                 Some(Chosen::Tile(at))
             }
             _ if tile.unit.is_some() => Some(Chosen::Unit(at)),
@@ -156,9 +157,14 @@ impl Hand {
         *self = Hand { chosen: Some(chosen), ..Hand::default() };
     }
 
-    /// What the end of this turn brings, with what is in hand or under the finger already bought.
-    pub fn dark(&self, game: &Match, pointed: Option<Purchase>) -> Vec<TileId> {
-        let Some(next) = pointed.or(self.buying).and_then(|what| self.bought(game, what)) else {
+    /// What the end of this turn brings, with what is in hand or under the finger already done.
+    pub fn dark(&self, game: &Match, pressed: Option<Press>) -> Vec<TileId> {
+        let next = match pressed {
+            Some(Press::Again(at)) => apply(game.state(), Command::Again(at)).ok().map(|(next, _)| next),
+            Some(Press::Buy(what)) => self.bought(game, what),
+            _ => self.buying.and_then(|what| self.bought(game, what)),
+        };
+        let Some(next) = next else {
             return game.answers().dark.clone();
         };
         let Forecast { events, .. } = forecast(&next);
