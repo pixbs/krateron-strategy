@@ -1,37 +1,78 @@
-//! Milliseconds for a picture and each of its steps: `cargo run --release -p planet --example times`.
+//! Milliseconds for a picture and each of its steps, beside the most it may take. `cargo x times` runs it here and, as
+//! a browser would, under Node.
+#![allow(unsafe_code)]
+
 #[allow(dead_code)]
 #[path = "../tests/load/mod.rs"]
 mod load;
 
-use std::time::Instant;
-
 use planet::*;
 
-/// Views around the whole planet, each drawn once.
-const TURNS: usize = 60;
+/// Views around the whole planet.
+const TURNS: usize = 30;
+/// Each view is drawn so often, and the best time counts: others work on the machine, too.
+const ROUNDS: usize = 5;
+const FRAME: Frame = Frame { width: 260, height: 563, above: 0., below: 0. };
+
+const PLANETS: [(usize, &[u8]); 4] = [
+    (2, include_bytes!("../tests/scenes/2.mesh")),
+    (3, include_bytes!("../tests/scenes/3.mesh")),
+    (4, include_bytes!("../tests/scenes/4.mesh")),
+    (6, include_bytes!("../tests/scenes/6.mesh")),
+];
+/// The most for each planet, whole and near: here, then in the browser build.
+const MOST: [[[f64; 2]; 4]; 2] =
+    [[[3., 4.], [4., 5.], [5., 5.], [5., 7.]], [[4.5, 6.], [6., 7.5], [7., 8.], [7., 10.]]];
+
+#[cfg(not(target_arch = "wasm32"))]
+mod outside {
+    use std::sync::LazyLock;
+    use std::time::Instant;
+
+    pub fn now() -> f64 {
+        static START: LazyLock<Instant> = LazyLock::new(Instant::now);
+        START.elapsed().as_secs_f64() * 1000.
+    }
+
+    pub fn say(line: &str) {
+        println!("{line}");
+    }
+}
+
+/// `crates/x/src/times.rs` holds the other side.
+#[cfg(target_arch = "wasm32")]
+mod outside {
+    #[link(wasm_import_module = "node")]
+    unsafe extern "C" {
+        pub safe fn now() -> f64;
+        safe fn print(text: *const u8, length: usize);
+    }
+
+    pub fn say(line: &str) {
+        print(line.as_ptr(), line.len());
+    }
+}
 
 fn main() {
-    let folder = std::path::PathBuf::from(concat!(env!("CARGO_MANIFEST_DIR"), "/tests/scenes"));
-    for n in [2, 3, 4, 6] {
-        let world =
-            load::world(&std::fs::read(folder.join(format!("{n}.mesh"))).expect("a mesh of the original"));
-        for (width, height) in [(480, 300), (260, 563)] {
-            for zoom in [0., 1.] {
-                report(&world, Frame { width, height, above: 0., below: 0. }, zoom, n);
-            }
+    let most = MOST[usize::from(cfg!(target_arch = "wasm32"))];
+    for ((n, mesh), most) in PLANETS.into_iter().zip(most) {
+        let world = load::world(mesh);
+        for ((zoom, view), most) in [(0., "whole"), (1., "near ")].into_iter().zip(most) {
+            let line = report(&world, zoom, most);
+            outside::say(&format!("n{n} {view} {line}"));
         }
     }
 }
 
-fn report(world: &load::World, frame: Frame, zoom: f64, n: usize) {
+fn report(world: &load::World, zoom: f64, most: f64) -> String {
+    let [a, b, c] = &world.layers;
     let mut painter = Painter::default();
     let mut detail = Detail::new(world.planet.tiles.len());
-    let [a, b, c] = &world.layers;
     let mut steps: Vec<(&str, f64)> = Vec::new();
     let mut whole = Vec::new();
     for turn in 0..TURNS {
         let view = View { lon: turn as f64 * 360. / TURNS as f64, lat: 20., zoom };
-        let camera = Camera::new(view, world.planet.radius, frame, None);
+        let camera = Camera::new(view, world.planet.radius, FRAME, None);
         detail.follow(&camera, &world.planet, false);
         let scene = Scene {
             planet: &world.planet,
@@ -41,29 +82,31 @@ fn report(world: &load::World, frame: Frame, zoom: f64, n: usize) {
             time: turn as f32,
             glow: true,
         };
-        let start = Instant::now();
-        let mut last = start;
-        let picture = painter.draw_timed(&scene, |step| {
-            let spent = last.elapsed().as_secs_f64() * 1000. / TURNS as f64;
-            match steps.iter_mut().find(|s| s.0 == step) {
-                Some(s) => s.1 += spent,
-                None => steps.push((step, spent)),
-            }
-            last = Instant::now();
-        });
-        std::hint::black_box(picture);
-        whole.push(start.elapsed().as_secs_f64() * 1000.);
+        let mut best: Vec<(&str, f64)> = Vec::new();
+        for _ in 0..ROUNDS {
+            let mut last = outside::now();
+            let mut spent = Vec::new();
+            let mut done = |step| {
+                let now = outside::now();
+                spent.push((step, now - last));
+                last = now;
+            };
+            std::hint::black_box(painter.draw_timed(&scene, &mut done));
+            best = if best.is_empty() {
+                spent
+            } else {
+                best.iter().zip(spent).map(|(a, b)| (a.0, a.1.min(b.1))).collect()
+            };
+        }
+        whole.push(best.iter().map(|step| step.1).sum::<f64>());
+        if steps.is_empty() {
+            steps = best.iter().map(|step| (step.0, 0.)).collect();
+        }
+        steps.iter_mut().zip(best).for_each(|(all, step)| all.1 += step.1 / TURNS as f64);
     }
     whole.sort_by(f64::total_cmp);
-    print!(
-        "n{n} {:3}x{:3} zoom {zoom}  {:5.2} ms, worst {:5.2} |",
-        frame.width,
-        frame.height,
-        whole[TURNS / 2],
-        whole[TURNS - 1]
-    );
-    for (step, spent) in steps {
-        print!(" {step} {spent:.2}");
-    }
-    println!();
+    let usual = whole[TURNS / 2];
+    let word = if usual > most { "TOO SLOW" } else { "" };
+    let steps: String = steps.iter().map(|(step, spent)| format!(" {step} {spent:.2}")).collect();
+    format!("{usual:5.2} ms, worst {:5.2}, most {most:4.1} {word:8} |{steps}", whole[TURNS - 1])
 }
