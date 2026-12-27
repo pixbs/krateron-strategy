@@ -14,6 +14,7 @@ One word for one thing, in the code, the interface and the issues.
 | base | `C` capital | the seat of a realm. One per realm |
 | panels | `F` field | give energy |
 | drill | `T` town | turns energy into ore |
+| tower, high tower | none | a guard that never moves |
 | spires | `O` forest | wild rock. Belongs to nobody's plan, spreads by itself |
 | unit, rank 1, 2, 3 | `p w k` | what moves and claims |
 | energy | wheat | feeds units and drills |
@@ -22,9 +23,12 @@ One word for one thing, in the code, the interface and the issues.
 | goes dark | starves | a unit without energy loses its light and is gone |
 | skill | none | what a side has learnt. It holds for the whole match, in all its realms |
 | learn | none | pay ore for a skill |
-| chain, tier | none | three skills in a row: tier 1, 2, 3 |
+| chain, tier | none | skills in a row: tier 1, 2, 3 |
+| guarded | none | land a unit or a tower keeps closed (R-GRD-01) |
+| score, coins | none | how well a match was won, and what it is worth |
+| hard | none | a planet once more, sharper |
 
-Nobody's land is bare snow or spires. A map never holds panels or drills without an owner.
+Nobody's land is bare snow or spires. A map never holds panels, drills or towers without an owner.
 
 ## Turn
 
@@ -46,7 +50,7 @@ Per realm, at the end of its side's turn.
 | R-ECO-03 | Panels: +2 energy. |
 | R-ECO-04 | Drill: −3 energy, +2 ore. Drills run whole, lowest tile id first, while the energy lasts. A drill without energy gives nothing and stays. With 7 energy, 2 of 3 drills run: 4 ore, 6 energy used. |
 | R-ECO-05 | Units take their energy before drills. |
-| R-ECO-06 | Spires give nothing. |
+| R-ECO-06 | Spires give nothing. Towers too. |
 | R-ECO-07 | A side starts with 5 ore and 5 energy, unless the level says otherwise. |
 
 ## Build
@@ -57,9 +61,22 @@ Inside a realm that has a base, paid from its store. Prices count what stands in
 |---|---|
 | R-BLD-01 | Drill on an own empty tile: 2 ore, +1 for each drill there is. |
 | R-BLD-02 | Panels on an own empty tile: 1 ore, +1 for each tile of panels there is. |
-| R-BLD-03 | A unit that enters panels or a drill of another side, or of nobody, leaves the tile empty. Its own stay. |
+| R-BLD-03 | A unit that enters panels, a drill or a tower of another side, or of nobody, leaves the tile empty. Its own stay. |
+| R-BLD-04 | Tower on an own empty tile: 2 ore, +1 for each tower there is, high ones too. |
+| R-BLD-05 | High tower on an own tower: 3 ore, +1 for each high tower there is. |
+| R-BLD-06 | A high tower takes 1 energy a turn, together with the units (R-UNIT-02). It never goes dark. If no unit is left and the energy still does not do, the store stays at 0. |
 
-Both can be built under an own unit.
+All can be built under an own unit. Towers exist only where a level lists them, in `allow` or in `skills`. The prices of towers are a draft: the bots decide.
+
+## Guard
+
+| Id | Rule |
+|---|---|
+| R-GRD-01 | A guarded tile lets in only a rival's unit that is stronger than its guard. The strongest guard counts. |
+| R-GRD-02 | A tower guards like rank 1: its own tile and each tile of its side beside it. Rank 2 walks past. |
+| R-GRD-03 | A high tower guards the same tiles like rank 2. Only rank 3 walks past. |
+| R-GRD-04 | With the skill Guard a unit guards the tiles of its side beside it, with its own rank (R-SKL-06). The same word, the same rule: a tower is a unit that never moves. |
+| R-GRD-05 | Nobody's tower guards nothing. A tower takes no land, cannot be moved and is not counted as a unit. |
 
 ## Spires
 
@@ -67,7 +84,7 @@ Both can be built under an own unit.
 |---|---|
 | R-FOR-01 | Nothing can be built on spires. |
 | R-FOR-02 | A unit that ends its move on spires clears them, inside its realm too. One that walks past does not. |
-| R-FOR-03 | Once a round, each tile of spires has a chance (level setting, 10 % by default) to seed one empty neighbour, owned or not, without a unit on it. The list is fixed before growth starts, lowest id first. Each tile draws once, even with no free neighbour; if it wins and has one, it draws again to pick. |
+| R-FOR-03 | Once a round, each tile of spires has a chance (level setting, 10 % by default) to seed one empty neighbour, never one with a tower, owned or not, without a unit on it. The list is fixed before growth starts, lowest id first. Each tile draws once, even with no free neighbour; if it wins and has one, it draws again to pick. |
 
 ## Units
 
@@ -78,8 +95,8 @@ Both can be built under an own unit.
 | R-UNIT-03 | If the store cannot pay, units go dark one by one until it can pay both: rank 3 first, then 2, then 1; older first; then the lower tile id. With ore in debt all go dark. A unit outside its own land takes nothing and never goes dark. |
 | R-UNIT-04 | One move a turn: up to 4 steps through own land, then 1 step onto any other land tile. Units never block the way, only the target tile. |
 | R-UNIT-05 | Outside its own land rank 1 may enter empty land, spires and panels. |
-| R-UNIT-06 | Rank 2 also enters drills and bases, and takes units of rank 1. |
-| R-UNIT-07 | Rank 3 takes every unit. |
+| R-UNIT-06 | Rank 2 also enters drills, towers and bases, and takes units of rank 1. |
+| R-UNIT-07 | Rank 3 also enters high towers, and takes every unit. |
 | R-UNIT-08 | Rank 1 to 2: 1 ore, +1 for each unit of rank 2 or 3 in the realm. Needs the move and uses it up. |
 | R-UNIT-09 | Rank 2 to 3: 2 ore, +2 for each unit of rank 3 in the realm. Needs the move and uses it up. |
 | R-UNIT-10 | The tile a unit ends on becomes its side's. |
@@ -88,12 +105,12 @@ Order inside one move: rival unit gone, unit moved, tile claimed, cover cleared,
 
 ## Skills
 
-Only in a level that lists them. Three chains, tier 1 to 3: `rank2 guard rank3`, `panels crossing again`, `drill harvest deep`.
+Only in a level that lists them. Four chains: `rank2 guard rank3`, `panels crossing again`, `drill harvest deep`, `tower high`.
 
 | Id | Rule |
 |---|---|
-| R-SKL-01 | A level may list skills. A skill is listed only with the one before it in its chain. |
-| R-SKL-02 | Rank 2, rank 3, panels and drill, where listed, can be bought by a side once it has learnt them. What is not listed is as `allow` says. What stands on the map works without the skill. |
+| R-SKL-01 | A level may list skills, for all sides or for one. A skill is listed only with the one before it in its chain. |
+| R-SKL-02 | Rank 2, rank 3, panels, drill, tower and high tower, where listed, can be bought by a side once it has learnt them. What is not listed is as `allow` says. What stands on the map works without the skill. |
 | R-SKL-03 | Learn: a command of the own turn, paid by one own realm that has a base. Tier 2 and 3 need the skill before them. It draws nothing. Undo takes it back. |
 | R-SKL-04 | Price: 4 ore for each tier, +1 for each skill the side has. |
 | R-SKL-05 | A level may give skills at the start. A side keeps its skills when it loses its base. |
@@ -108,7 +125,7 @@ Only in a level that lists them. Three chains, tier 1 to 3: `rank2 guard rank3`,
 | Id | Rule |
 |---|---|
 | R-CAP-01 | A base that is entered is gone. The attacker's realm gets a quarter of its ore, rounded down, nothing from a debt. The rest stays with the loser's realm at its new base. |
-| R-CAP-02 | A realm without a base founds one: on the empty tile whose farthest own tile is nearest, then the same on drills, then on panels. A tie is drawn. Only spires left: the realm falls to nobody, its store is lost, its units stay. |
+| R-CAP-02 | A realm without a base founds one: on the empty tile whose farthest own tile is nearest, then the same on drills, then on panels, then on towers. A tie is drawn. Only spires left: the realm falls to nobody, its store is lost, its units stay. |
 | R-CAP-03 | A realm cut in parts shares ore and energy by tiles, cut toward zero, debts too. The part with the base keeps the remainder. Parts settle largest first, then lowest tile id. A part that falls to nobody takes no share. |
 | R-CAP-04 | Realms of one side that join keep one base: the one nearest to the claimed tile, then the older, then the one of the larger realm before joining, then the lower tile id. |
 | R-CAP-05 | Joined realms pool their stores. |
@@ -119,16 +136,22 @@ Only in a level that lists them. Three chains, tier 1 to 3: `rank2 guard rank3`,
 |---|---|
 | R-VIC-01 | Only one side has a base at the end of a turn: it wins. Checked only in levels that started with two sides or more. |
 | R-VIC-02 | A side that holds the share of land the level asks for (60 % by default) at the end of its own turn, for so many of its turns in a row (3 by default), wins. |
-| R-VIC-03 | A level may ask for something else: so much more energy or ore a turn with no unit going dark. Checked at the end of the player's turn. |
+| R-VIC-03 | A level may ask for something else: so much more energy or ore a turn with no unit going dark. Checked at the end of the player's turn. A rival wins there as in R-VIC-02, with 60 % for 3 turns. |
+| R-VIC-04 | A planet of the campaign can be lost: a rival wins, or the last own base falls and none can be founded (R-CAP-02). |
 | R-STAT-01 | Counted for the end: rounds, units taken and lost by side, all ore ever earned. |
 | R-STAT-02 | A match is its level and its list of commands. Replaying them gives the same end. |
+| R-STAT-03 | Score of a match that was won: 100, −4 for each turn over the level's `par`, −3 for each own unit lost, those gone dark too, −10 for each own base lost. 10 at least. |
+| R-STAT-04 | Coins: a planet gives its `coins` when it is won for the first time, and 1 more when it is won hard for the first time. They are counted from the wins, never stored. |
 
 ## What a level can set
 
 Size of the planet, tiles, the store of each side (`stock`), which actions exist (`allow`, for all sides), the chance of spires, the goal, how each rival plays. Nothing else bends the rules.
 
 - `skills rank2 guard panels`: what can be learnt here (R-SKL-01). No such line: no skills.
+- `skills blue rank2 guard`: the same for one side. In the campaign red can learn what it has found: the game writes that line when a match begins.
 - `learnt blue rank2 guard`: what a side has at the start (R-SKL-05). It stands after `skills`.
+- `tower 12 14`, `high 15`: towers on the map, as `panels` and `drill`.
+- `gives`, `coins`, `par`, `card`, `say`, `was`, `hard`: `docs/play.md`, "A level as text". They change nothing in the rules but which level is played.
 
 ## Where an engine goes wrong
 

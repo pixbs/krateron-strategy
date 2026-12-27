@@ -1,117 +1,294 @@
 # What the player sees and learns
 
-The last game failed here: a first level of 362 tiles, the rival on the far side of the planet, five kinds of action at once, dead buttons. This page is the answer. Numbers marked "bot" were measured with the real rules.
+Version 1.1 showed a planet from far away and said almost nothing. It was hard to see, and nobody told why one wins or loses. So the game comes near, and it speaks. Numbers marked "bot" were measured with the real rules.
 
-## Four signals
+**The story in one breath.** One light ran through all planets, and every column sang. It broke into four colours. The player leads the red one from planet to planet. Each planet gives one thing back.
 
-The same everywhere. Each has motion or shape, never colour alone.
+## The loop
+
+What the player has to understand, in this order, by playing it.
+
+| What | Where it is seen |
+|---|---|
+| Land. A unit takes one tile a turn | The tile turns red, the bar at the top grows |
+| Ore. The base gives it, drills give more | The store, with what comes next turn |
+| Units. Each costs 1 ore more than the last | The tag of the column |
+| Energy. Free land gives it, units eat it. Too little, and units go dark | The store, a cracked light over the unit |
+| Bases. Rank 2 walks into one. The player's can fall too | Whin, "something was lost" |
+| The end. Who holds 60 of 100 tiles for 3 turns has won, whoever it is | The bar and the count under it |
+
+**Every planet can be lost**, the first one too. Two ways: a rival holds enough land for long enough, or the last own base falls and no tile is free for a new one.
+
+## Signals
+
+The same everywhere. Each has motion or shape, never colour alone. **What can be done stands up**, on the planet as in the interface.
 
 | Signal | Looks like | Means |
 |---|---|---|
 | Ready | The unit stands high on its needles, a stone of light hops over it. Over a base that can buy, ore hops | This can do something useful now |
 | Done | It sits on its knees and is still, only the foot of its light burns | Nothing more this turn |
-| Ring | A ring 3 px wide in the side's colour, just inside the edge of the tile | Tap here and it happens |
-| Target | The sign of a target hops over it | Tap here and something of the rival is gone |
+| Raised | The tile stands up on walls of basalt, with a rim in the side's colour | Tap here and it is yours |
+| Sight | Raised, and six ticks run from its edges inward. The sign of a target hops over it | Tap here and something of the rival is gone |
+| Frame | The six corners of the tile in shade | Own land: the unit can walk here |
+| Guarded | The tile stays down, hatched in shade. Over it the rank it needs | A unit or a tower guards it. A tap says which |
 
-How they are drawn: `docs/interface.md`, "Parts".
+How they are drawn: `docs/interface.md`, "Marks on the ground". Picture: [phone](interface/match-phone.png), [desktop](interface/match-desktop.png).
 
-- **Useful** is stricter than legal. A unit is ready when it can claim, fight or rank up. Walking inside its own land is legal but not ready: a still dot. A base is ready when a purchase it can pay makes no unit go dark next turn. `useful` in the rules answers both.
+- **Useful** is stricter than legal. A unit is ready when it can claim, fight or rank up. Walking inside its own land is legal but not ready. A base is ready when a purchase it can pay makes no unit go dark next turn. `useful` in the rules answers both.
+- A claim that joins two own realms has the sign `link` over the tile. Units do not merge.
 - At most three kinds of hint at one time.
-- Tiles a unit cannot enter show the rank it would need, when it stands beside them.
 
 ## Every moment of a turn
 
 | Moment | On the planet | In the interface |
 |---|---|---|
-| Nothing chosen | Over what is ready something hops, all else is still | End turn is quiet and counts the units that are still ready. A tap on the count goes to the next one |
-| A unit chosen | It lifts. Rings where it can claim, targets where it can fight, a dot on own land | Its rank, and one button: rank up, with the price and "instead of moving" as a picture |
-| A base or an own empty tile chosen | The realm gets its outline. Free tiles get a ring. A ghost of the chosen thing stands on the tile | Ore and energy of this realm. Up to three cards: unit, panels, drill, each with picture, price and what changes a turn |
-| Too dear | Nothing hops over the base | The card is off and keeps its price. A tap shakes it. No message |
-| A purchase would starve a unit | That unit shows a cracked light | The energy of next turn is below zero on the card. Still allowed |
+| Whin speaks | The planet turns to what he speaks of. Nothing hops | Columns are away. He stands at the left, his words beside him. A tap goes on |
+| Nothing chosen | Over what is ready something hops, all else is still | End turn is quiet and counts what is still ready. A tap on the count goes to the next one |
+| A unit chosen | Two rings of night around it. Raised, sight, frame, guarded | Its name and one line. One column: rank up, with the price and "instead of moving" as a picture |
+| A base chosen | The realm gets its outline | Its name and one line. One column: unit. Tapped, the tiles it may stand on are raised |
+| An own empty tile chosen | Two rings of night. While a column is pressed, its ghost stands on the tile | Its name and one line. Up to three columns: tower, panels, drill, each with picture, price and what changes a turn |
+| An own tower chosen | Two rings of night, the tiles it guards are hatched | Its name and one line. One column: high tower |
+| Too dear | Nothing hops over the base | The column is down and keeps its price. A tap shakes it, and the line says what is missing |
+| A purchase would starve a unit | That unit shows a cracked light | The energy of next turn is below zero on the tag, the line says how many units go dark. Still allowed |
+| A tap that does nothing | | One line says why: guarded, too far, water, done for this turn |
 | Nothing left to do | The planet is calm | End turn fills with light. It is the only thing that moves |
 | The goal is met | The own land lights up from the base outwards | The same button says Win |
-| A rival's unit tapped | The tiles it can reach, in its colour. Own units it can take show a target | Its rank |
-| The rival's turn | The camera goes to each move. A line from start to end. Changed tiles flash once | The rival's colour owns the edge of the screen. Buttons are away. A tap makes it faster. 8 seconds at most |
-| Something was lost | It breaks apart. A mark stays until the player acts | At most three chips: unit, land, base moved. A tap goes there |
+| A rival's thing tapped | The tiles his unit can reach, framed in his colour. Own units it can take show a target | Its name, and what takes it |
+| The rival's turn | The camera goes to each move. A line from start to end. Changed tiles flash once | The rival's colour owns the edge of the screen. Columns are away. A tap makes it faster. 8 seconds at most |
+| Something was lost | It breaks apart. A mark stays until the player acts | At most three columns: units, land, base moved. A tap goes there |
 | The base moved | It flies in an arc from the old tile to the new one. A rival's: the stones of its way lie there until the next command, also to the second base of a land that was cut | |
 | Energy runs out next turn | The very units that will go dark show a cracked light | Energy shows the stock now and next turn. End turn shows the same sign. No question asked |
 
 - Next turn's ore and energy, who goes dark and whether this turn wins come from one place: end the turn on a copy of the state. No second set of formulas.
-- Always there: the goal, undo, end turn. On a phone under the thumb.
+- Always there: the goal, undo, end turn. On a phone under the thumb. A tap on the goal says it in words.
 - No confirm window anywhere. Undo and the light of the button replace it.
-- A line of help comes only after 8 seconds without a tap or two wrong taps.
+- 8 seconds without a tap, or two wrong taps: the last thing Whin said stands in the line again.
+- One line, two short sentences at most. All lines: `docs/interface.md`, "Words".
 
 ## View
 
-- A match opens with the player's base low and the rival's high, both within 50° of the middle.
-- Tiles on a phone 390 px wide, planet 350 px: n = 2 about 93 px, 3: 71, 4: 51, 5: 39, 6: 32. A tap needs 44. So n = 5 opens at zoom 1.15 and n = 6 at 1.4.
-- A tall base hides one or two tiles behind it. The planet turns by itself to what matters: a chosen unit that was out of sight with all its rings, the rival's move, the loss. A unit in sight is chosen without a turn.
+One camera for every planet. Fixed by pictures, not by numbers.
 
-## Campaign
+| | |
+|---|---|
+| Near | 3 pixels of the picture to a unit of ground. A tile is about 62 wide: 93 CSS pixels on a phone, 186 on a desktop |
+| Tilt | 62° above the ground at the tile in the middle. 90° would be straight from above |
+| Lens | 25°, as before |
+| The tile in the middle | lies 4 % of the height above the middle of the picture. On sizes 2 and 3 in the middle itself: they fit whole |
 
-- One new idea a level. What was not taught does not exist yet: no button, no number, no thing on the map. Ore appears in level 2, energy in level 5.
-- One line of text, 8 words at most. The word tutorial is never used.
-- Losing: again, at once, in under a second. Who has no base left has lost, though two rivals go on: nobody watches their war. From level 10 on also easier: 5 more ore.
-- Levels are in `crates/rules/levels/campaign.txt`, every tile listed. Shape and size are tested, beauty is not.
+| Tried | Why not |
+|---|---|
+| 35°, the camera of 1.1 | A base hides two rows, a third of the picture is sky |
+| 45° and 52° | The row behind the chosen unit is too thin for a finger |
+| 70° | Flat again: towers and units are dots seen from above |
+| 2.5 pixels to a unit | Units are as small as before |
+| 4 pixels to a unit | Fewer than two rings of tiles around the unit are seen |
+| Lens 40° and 55° | Tiles at the edge are stretched, no more land is seen |
 
-| # | New idea | n, land | Won by | Proof that it was understood | Turns, best and usual (bot) |
-|---|---|---|---|---|---|
-| 1 | Move and claim, end turn | 2, 6 | All land | Only moves can do it | 4, 4 |
-| 2 | A new unit costs ore | 2, 6 | All land | No unit at the start | 2, 2 |
-| 3 | A rival and his base | 3, 8 | No blue tile left | His base was taken | 2, 3 |
-| 4 | Rank 2 beats rank 1 | 3, 9 | No blue tile left | Cannot be won without it | 3, 4 |
-| 5 | Units eat energy, panels give it | 2, 7 | +4 energy a turn, nobody dark | Out of reach without panels. Room for them is only over the neck | 2, 2 |
-| 6 | A drill turns energy into ore | 3, 13 | +5 ore a turn | Needs two running drills | 2, 4 |
-| 7 | Spires spread | 3, 12 | All land | Every spire was entered | 4, 4 |
-| 8 | Rank 3 beats rank 2 | 3, 10 | No blue tile left | His guard fell to rank 3 | 3, 5 |
-| 9 | Cut a realm in two | 4, 16 | No blue tile left | A cut came before the win | 4, 6 |
-| 10 | The rival moves | 4, 12 | No blue tile left | The win | 3, 6 |
-| 11 | Hold the land | 4, 30 | 60 % for 3 turns | Three full pips in a row | 5, 6 |
+| Moment | The camera |
+|---|---|
+| A match opens | The whole planet for 0.8 s, then down to the own base in 1.2 s. A tap ends the flight |
+| The own turn | Still. It moves for a drag, for a chosen thing that is out of sight, and for the count on End. Then only as far as it must |
+| The rival's turn | As near as this move and the next one fit in one picture, never nearer than Near |
+| Whin names a place | Goes there |
+| Two fingers, the wheel | Free between Near and the whole planet |
+| The small planet is tapped | The whole planet, and back |
 
-Then six matches with everything open, 60 % for 3 turns:
+- **The small planet** stands under the pause sign: the same side of the ball, every tile a spot in the colour of its side, bases dark. So the player knows where the rest is.
+- Near, white tiles have no border between them. Small ticks at their corners show where one ends.
+- A picture must not take longer than in 1.1: `cargo run --release -p planet --example times`. On this camera (as of 2026-12-27, one Mac): size 4 3.0 ms, size 6 4.0 ms, as before.
 
-| # | n, land | The place | Rivals: hostility, how they play | A good bot wins (bot) |
+## The map
+
+Eight systems, 16 planets. Picture: [phone](interface/map-phone.png), [desktop](interface/map-desktop.png).
+
+- **Tuff** first, one planet after the other. Then **four systems are open at once**, in any order. 7 planets won open Obsidian and Gabbro, 13 open Krateron. So four of the eight planets in the middle are enough to go on.
+- Inside a system one planet opens the next.
+- Every planet shows what it gives before it is played, and that it was given after.
+
+**One tree, not two.** A planet gives a skill for good. A match pays ore to learn it. The campaign fills the tree, a match climbs it. The rival on a planet already has what the planet gives: the player meets it, beats it, takes it home. Each of the four systems in the middle is one chain of the tree.
+
+| Chain | System | Tier 1 | Tier 2 | Tier 3 |
 |---|---|---|---|---|
-| 12 | 4, 29 | Two lands, one neck, spires on the far coasts | 30, random | 100 %, 10 turns |
-| 13 | 5, 81 | A ring around a sea, spires in all three ways | 40, random and short | 100 %, 16 |
-| 14 | 5, 72 | A mountain of spires in the middle, two large rivals | two: 80, short | 93 %, 23 |
-| 15 | 5, 70 | A ring around a sea, a wide way and a thin one | 25, greedy | 82 %, 16 |
-| 16 | 5, 81 | As 13 | two: 50, greedy | 71 %, 24 |
-| 17 | 6, 100 | Three arms that meet in one middle | two: 50, greedy | 68 %, 21 |
+| Units | Flint | Rank 2, from Garni | Guard, from Hirtstein | Rank 3, from Causeway |
+| Energy | Amber | Panels, from Stolpen | Crossing, from Alcantara | Again, from Reynisfjara |
+| Ore | Galena | Drill, from Fingal | Harvest, from Studlagil | Deep drill, from Takachiho |
+| Towers | Granite | Tower, from Detunata | High tower, from Tojinbo | none |
 
-- Each map is the same seen from every base, all land can be reached, every base lies within 50° of the middle. What differs is what a side starts with: ore, energy, land, units.
-- From random to greedy is a cliff. Short, greedy with three commands a turn, is the step between. The bot that follows the lights wins 12 in 93 %, 14 in 16 %, 17 never.
-- The ore a greedy rival starts with decides more than his hostility. Tune that first.
-- The warning before a rival wins: two pips, or twice the player's land, two turns before. So it was in every game the bots lost.
-- Taps a turn grow with the ore of the start and the size of the land. 12 is small and starts with 2 ore: a newcomer needed 8 taps a turn, 12 before.
-- 13 and 16 share a map on purpose: the same place, a sharper rival.
+- On every planet red can learn what it has found, nothing else. Played again later, a planet has more to learn.
+- What was not found does not exist yet: no column, no number. On the screen of the skills it is a dark tile with its name and the planet that gives it.
 
-Then six short levels that teach the skills, `docs/more.md`. Each begins with a pipe: until it is learnt nothing calls on the planet, and the way to the skills stands up alone. The line comes only as help, on a free planet too.
+## The planets
 
-| # | New idea | n, land | Skills listed, learnt at the start | Won by | Proof that it was understood | Turns, best and usual (bot) |
-|---|---|---|---|---|---|---|
-| 18 | Learn | 2, 4 | Rank 2, Panels, Drill. None | No blue tile left | His base needs rank 2 | 2, 2 |
-| 19 | Guard | 3, 13 | Rank 2, Guard. Rank 2 | 60 % for 2 turns | Two units leave the front to claim the last two tiles. The front tile beside neither falls, the two beside them stand. Without Guard all three fall | 2, 2 |
-| 20 | Harvest | 3, 19 | Drill, Harvest. Drill | All land | Spires everywhere, 1 ore, one unit that eats the base's ore | 4, 5 |
-| 21 | Deep drill | 2, 10 | Drill, Harvest, Deep drill. All but Deep drill | +10 ore a turn | Spires cleared make room and ore for a third drill, energy feeds no fourth: 9 at most without, 10 with | 2, 2 |
-| 22 | Crossing | 3, 7 | Rank 2, Panels, Crossing. All but Crossing | No blue tile left | Blue sits behind one tile of water | 4, 5 |
-| 23 | Again | 3, 13 | all nine. All but Again | No blue tile left | One unit, no ore for a second | 3, 3 |
+`has`: learnt by the rival at the start. Rivals and land are a start for the builder, the checks below decide. "Turns": what a good player needs, the `par` of the score (draft, the bot measures it).
 
-- A level lists the chain of its idea and what its map runs on, as levels 5 to 7 allow only what they teach. Rank 3 is listed only in 23: one pipe is open, the new one.
-- The store holds the price of the pipe, and 1 ore more in 20. 18 holds 16: all three pipes and one rank up, in any order.
-- 22 is the one level with land out of reach on foot.
+| System | Planet | New idea | It gives | n, land | Rivals: how they play, hostility, has | Won by | How it is lost | Turns |
+|---|---|---|---|---|---|---|---|---|
+| Tuff | Stolpen | Land, ore, units | Panels | 2, 14 | blue random 0 | 60 % for 1 turn | Blue has 60 % first | 8 |
+| Tuff | Garni | Energy, upkeep, going dark, the first skill | Rank 2 | 3, 22 | blue random 20 | 60 % for 2 turns | Too many units: they go dark, and Blue takes the land | 10 |
+| Tuff | Fingal | Ranks, taking a base, a cut | Drill | 3, 26 | blue short 40, Rank 2 | 60 % for 3 turns, or no other base left | Rank 2 takes the base | 12 |
+| Flint | Hirtstein | Land beside a unit is closed | Guard | 4, 32 | blue short 40, Rank 2, Guard | 60 % for 3 turns | Blue closes the middle first | 13 |
+| Flint | Causeway | What cannot be beaten can be starved | Rank 3 | 4, 36 | blue short 50, Rank 2, Guard, Rank 3 | the same | One unit of rank 3 walks through | 15 |
+| Amber | Alcantara | Water is no wall for him | Crossing | 4, 34 | blue short 40, Panels, Crossing | the same | He lands behind the front | 13 |
+| Amber | Reynisfjara | Energy buys speed | Again | 4, 36 | blue greedy 40, Panels, Crossing, Again | the same | He takes two tiles for one | 14 |
+| Galena | Studlagil | Spires are ore | Harvest | 4, 40, a third spires | blue short 30, Drill, Harvest | the same | He clears the wood and buys the rest | 13 |
+| Galena | Takachiho | Ore wins, not land | Deep drill | 4, 30 | blue greedy 30, Drill, Harvest, Deep drill | 12 ore a turn | Blue has 60 % for 3 turns | 14 |
+| Granite | Detunata | A tower guards | Tower | 4, 32 | blue short 40, Tower | 60 % for 3 turns | Rank 1 stands before the tower while Blue grows | 14 |
+| Granite | Tojinbo | A high tower stops rank 2 | High tower | 4, 36 | blue greedy 40, Tower, High tower | the same | The same, one rank higher | 16 |
+| Obsidian | Svartifoss | Two rivals, who also fight each other | Free play | 5, 80, a ring around a sea | yellow random 40, green short 40, Drill each | the same | One of them eats the other | 18 |
+| Obsidian | Postpile | A mountain in the middle | Size 6 in free play | 5, 72 | two: short 60, Rank 2 and Panels | the same | The other two meet behind the mountain first | 20 |
+| Gabbro | Aldeyjar | One wide way, one thin | A third rival in free play | 5, 70 | blue greedy 40, Rank 2, Tower | the same | The thin way was left open | 18 |
+| Gabbro | Jusangjeolli | Three arms, one middle | The sharpest rivals in free play | 6, 100 | two: greedy 50, one tier 1 each | the same | The middle is lost | 22 |
+| Krateron | Krateron | All four colours, one organ | The end of the story, the title in full light | 6, 120 | yellow, green, blue: greedy 50, one whole chain each | the same | One of three grows too large | 28 |
+
+- Red starts with what the planet needs: ore for one skill and one unit at least. From Flint on Rank 2 is learnt at the start, so that the new idea is the next step.
+- All land is in reach on foot. Each map is the same seen from every base, and every base lies within 50° of the middle, so that the first picture shows them all. What differs is what a side starts with.
+- The maps of 1.1 may be used again: Hirtstein that of level 11, Causeway 9, Svartifoss 13, Postpile 14, Aldeyjar 15, Jusangjeolli 17.
+
+## Whin
+
+The figure who speaks. An old strider with broken pipes, snow on the brow and one eye that belongs to no side. Whinstone is an old word for basalt. Three faces: `whin`, `whin-glad`, `whin-low`. Picture: [phone](interface/talk-phone.png), [desktop](interface/talk-desktop.png).
+
+- He is dry and short. Two sentences at a time, no exclamation mark, no praise for nothing.
+- He speaks at a moment, about what is on the screen just then. Each moment once, never twice in a row, never while something moves.
+- What was heard is kept. On a planet that was won he is silent at the start.
+- Everything he taught can be read again in the guide.
+
+| Moment, `say` | When |
+|---|---|
+| `start` | the flight down has ended. Up to three talks one after the other |
+| `claim` | the first tile was taken |
+| `ore` | the base can pay for something for the first time |
+| `skill` | a skill can be paid for the first time |
+| `energy` | next turn there is too little energy |
+| `dark` | a unit went dark |
+| `rival` | the first turn of a rival is over |
+| `base` | an own base has fallen |
+| `warn` | a rival has two thirds of the land he needs, or a turn of the count |
+| `win` | on the screen of the end |
+
+What he says at a loss is the same everywhere. The first line that fits:
+
+| What the match shows | Whin |
+|---|---|
+| Two own units or more went dark | Your units starved. Count the energy before you buy. |
+| The last base fell | He came past rank 1. Keep a rank 2 beside the base, or strike first. |
+| The winner bought more units | He had more units. Each one takes a tile a turn. |
+| 5 ore or more were left | You kept your ore. In the store it does nothing. |
+| else | He was faster. Look at the small planet and take the empty side first. |
+
+### His words
+
+`card` stands on the map. Numbers of tiles are those of the finished map.
+
+| Planet | Card | `start` | `win` |
+|---|---|---|---|
+| Stolpen | One base, one rival. Learn to walk here. | I am Whin. I stood here when all planets shared one light. / It broke into four colours. You are the red one. / Tap your unit. The tiles that rise are those it can take. | The first light is back. Take the panels with you. |
+| Garni | Many units, little energy. Somebody will go dark. | A unit eats 1 energy a turn. A free tile gives 1. / You found panels. Pay ore to learn them, then build. | Rank 2 slept under this ice. It goes with you. |
+| Fingal | Blue has rank 2. Watch your base. | Rank 2 walks into bases. His can take yours. / Learn it, raise a unit, and take his first. | Three planets sing. The drill is yours, and four ways are open. |
+| Hirtstein | Blue closes the land beside his units. | No equal steps beside his units here. Go where none stands. | Guard. Now your land is as hard as his. |
+| Causeway | One rank 3 stands there. Nothing you have beats it. | Do not fight it. It eats 2 energy and 1 ore a turn. Cut his land. | Rank 3 is yours. Feed it well. |
+| Alcantara | Water between the lands. Blue steps over it. | He crosses one tile of water. You walk around, for now. | Crossing. One tile of water is no wall any more. |
+| Reynisfjara | Blue moves twice when he has the energy. | Each second move costs him more. Take his panels and he slows down. | Again. Spend energy, move twice. |
+| Studlagil | Spires all over. Blue lives on them. | He earns 2 ore for each spire he clears. Leave him few. | Harvest. Wild rock pays you now. |
+| Takachiho | Here ore wins. 12 a turn, before Blue has the land. | A drill gives you 2 ore and him 3. You need more of them. | Deep drill. One more ore from each. |
+| Detunata | Blue sits behind a tower. Rank 2 walks past it. | A tower guards its tile and those beside it. Rank 1 stays out. | Now you can hide too. Each tower costs more than the last. |
+| Tojinbo | High towers stop rank 2. Go around them. | A high tower stops all but rank 3. But a tower takes no land. You do. | High tower. Put it where he always comes. |
+| Svartifoss | Yellow and Green. They fight each other too. | Two rivals. Let them meet, and take what stays open. | Planets without a name are open to you. Pick a number. |
+| Postpile | A mountain in the middle, two large rivals. | They start larger than you. The mountain is your wall. | Larger free planets are yours. |
+| Aldeyjar | A ring around a sea. One wide way, one thin. | He comes over the wide way. The thin one is yours to close. | A third rival can join a free planet now. |
+| Jusangjeolli | Three arms meet in one middle. | Who holds the middle holds all three. | The sharpest rivals will play with you now. |
+| Krateron | The great organ. All three wait there. | Here the light broke. Each of them holds a part. / Bring it together, red one. | Listen. / All columns, one light. I can sit down now. |
+
+The other moments, first heard on the planet named:
+
+| Moment | Planet | Whin |
+|---|---|---|
+| `claim` | Stolpen | That land is yours now. A unit moves once a turn. |
+| `ore` | Stolpen | Your base gives 1 ore a turn. Tap it and buy a unit. |
+| `rival` | Stolpen | Blue takes land too. Hold 9 of 14 tiles before he does. |
+| `warn` | Stolpen | He has almost enough. Take land from him, now. |
+| `skill` | Garni | You have ore for a skill. The column in the middle opens them. |
+| `energy` | Garni | Look at the lightning. Next turn it runs out, and a unit goes dark. |
+| `dark` | Garni | That light is gone. Fewer units, or more panels. |
+| `base` | Fingal | Your base fell. A new one stands, poorer. Guard it. |
+
+## Score and coins
+
+Shown when a planet is won: [phone](interface/win-phone.png), [desktop](interface/win-desktop.png). The rules: `docs/rules.md`, R-STAT-03 and 04.
+
+- **Score**: 100, less 4 for each turn over the good number, 3 for each unit lost, 10 for each base lost. Never below 10. The three rows are shown, so the player sees what to do better. The best is kept and stands on the card of the map.
+- **Coins**: 1 for a planet in Tuff, Flint, Amber, Galena and Granite, 2 from Obsidian on. **Hard** gives 1 more. 37 in all. Each is given once.
+- Coins are counted and shown. Nothing can be bought with them yet.
+
+## Hard
+
+Opens for a planet when it is won. The same map, every rival one step sharper (random, short, greedy; a greedy one gets hostility +20), and one thing that is new:
+
+| Planet | The second time |
+|---|---|
+| Stolpen | Blue starts with two units more |
+| Garni | Red starts without energy |
+| Fingal | Blue starts with a unit of rank 2 at the neck |
+| Hirtstein | Blue has rank 3 too |
+| Causeway | Two units of rank 3 |
+| Alcantara | The way around is under water |
+| Reynisfjara | Blue starts with 20 energy |
+| Studlagil | Spires spread twice as fast |
+| Takachiho | 15 ore a turn |
+| Detunata | Three towers |
+| Tojinbo | The base has a high tower too |
+| Svartifoss | Both start with Rank 2 |
+| Postpile | Red starts with 1 ore |
+| Aldeyjar | Blue has Crossing: water closes nothing |
+| Jusangjeolli | A third rival in the middle |
+| Krateron | 60 % for 5 turns |
+
+## A level as text
+
+`crates/rules/levels/map.txt` holds the systems, `crates/rules/levels/<system>.txt` the levels of one. All lines of 1.1 stay, these are new:
+
+| Line | Means |
+|---|---|
+| `system flint Flint needs 3` | in `map.txt`: file, name, how many planets must be won. Then `planets 34 35`, in the order they open |
+| `gives guard` | a skill, or `free`, `size6`, `rivals3`, `sharp3`, `end` |
+| `card <text>` | what the map says. `\|` breaks the line |
+| `say <moment> <text>` | Whin. Several `say start` follow each other |
+| `par 13` | the good number of turns |
+| `coins 1` | for the win. Hard is always 1 more |
+| `was 11` | a level of 1.1. Who has won it has won this planet |
+| `hard <line>` | played hard, this line takes the place of the line that starts with the same word, for `stock`, `rival`, `learnt` and `skills` with the same side too |
+| `skills blue rank2 guard` | what one side can learn. Red's list comes from the save |
+
+- New planets have new numbers, 31 to 46. **The 23 levels of 1.1 stay in `campaign.txt`**, so that an old save opens and an old match goes on. Nobody sees them on the map.
+- A match keeps what red had found when it began. So it plays the same again.
+
+## The guide
+
+In the pause, and from the map. One page for each thing: a small real scene that moves, a name, two or three lines. Picture: [phone](interface/guide-phone.png), [desktop](interface/guide-desktop.png). A page is there from the moment its thing was met.
+
+| Page | Text | From |
+|---|---|---|
+| Land | A unit takes one tile a turn, beside your land. Walking through your own land is free. | Stolpen |
+| Ore | Your base gives 1 ore a turn, a drill 2. Everything costs more, the more of it you have. | Stolpen |
+| Units | Rank 1 takes free land. Rank 2 takes rank 1, drills, towers and bases. Rank 3 takes all. | Stolpen |
+| Energy | A free tile gives 1, panels give 2. Units eat 1 or 2, a drill 3. Too little, and units go dark. | Garni |
+| Skills | A planet gives a skill for good. In a match you pay ore to learn it. Each one costs more. | Garni |
+| Bases | Rank 2 can take a base. A new one is founded where a tile is free. Land that is cut off founds its own. | Fingal |
+| Towers | A tower guards its tile and your tiles beside it, like a unit of rank 1. Rank 2 walks past it. A high tower stops rank 2 as well. | Detunata |
+| Win and lose | Hold 60 of 100 tiles for 3 turns. You lose when a rival does it, or when your last base falls and no tile is free. | Stolpen |
 
 ## Free play
 
-A planet from a number, `crates/rules/src/make.rs`. Size, rivals and how sharp they are are its first three digits. The same number is the same planet on every device.
+A planet from a number, `crates/rules/src/make.rs`. Size, rivals and how sharp they are are its first three digits. The same number is the same planet on every device. Svartifoss opens it with size 4 and 5, one or two rivals, sharp 1 and 2. Postpile, Aldeyjar and Jusangjeolli give the rest. Who had it in 1.1 keeps all of it.
 
 - **Fair.** The ball is turned or mirrored so that one side lies on the next: every side sees the same land, spires, base and unit. What is left is who begins.
 - Bases lie as far apart as all of them fit within 50° of the middle. On size 4 that is too near for four sides: whoever began won 58 %, the one beside it 2 %. So size 4 has two rivals at most.
 - 36 to 44 % of the ball is land. One continent, or in 4 of 10 a strait between the sides with one bridge over the middle. All land is in reach on foot. About one tile in nine is spires, in groups.
-- All nine skills, one unit of rank 1, 5 ore and 5 energy for each side.
+- All eleven skills for every side, also those red has not found. One unit of rank 1, 5 ore and 5 energy for each side.
 - Sharp 1: random, hostility 30. 2: short, 40. 3: greedy, 50, as good as the good bot, which then wins its share and not 60 %.
 
-200 planets of each kind (bot). Equals: all sides are the good bot, red begins. The rest up to 100 % had no winner after 100 turns.
+200 planets of each kind (bot, in 1.1 without towers). Equals: all sides are the good bot, red begins. The rest up to 100 % had no winner after 100 turns.
 
 | Size, sides | Land | Equals win, in the order of their turns | Good bot wins against sharp 1, 2, 3 | Usual turns |
 |---|---|---|---|---|
@@ -130,29 +307,33 @@ A planet from a number, `crates/rules/src/make.rs`. Size, rivals and how sharp t
 
 They cost little and find what is confusing, dead, too long or unfair. No bot proves fun.
 
-**A. Follow the lights.** A bot does only what is ready, in random order, and ends the turn when nothing is. `cargo x play`, no pictures, seconds.
+**A. Bots.** `cargo x play`, no pictures, seconds.
+
+| Who plays | Where | Pass |
+|---|---|---|
+| Nobody: red only ends its turns | every planet | loses, in 40 turns at most. So each can be lost |
+| Follows the lights: only what is ready, in random order, learns as soon as it can pay | Stolpen, Garni, Fingal | wins 80 to 97 % |
+| The good bot with the three skills of Tuff | Flint, Amber, Galena, Granite | wins 60 to 95 % |
+| The good bot with all eleven | Obsidian, Gabbro, Krateron | wins 50 to 90 % |
+| The good bot with all eleven | every planet, hard | wins 35 to 75 % |
+| The good bot | everywhere | 45 turns at most. `par` is its usual number of turns |
+| The good bot, `cargo x play free`, 200 planets of each kind | free play | wins 60 % or more against sharp 1 and 2, 45 turns at most |
+| First picture | every planet | the own base and unit in it, tiles of 44 CSS pixels or more |
+
+- From random to greedy is a cliff. Short, greedy with three commands a turn, is the step between.
+- The ore a greedy rival starts with decides more than his hostility. Tune that first.
+
+**B. Cold eyes.** Somebody who knows neither rules nor code gets one picture of 390 × 844 and answers: which is my base, where is the rival, what can act, where may the chosen unit go, where may it not go and why, how do I win, how could I lose, what would you tap next. Pass: 7 of 8, the first two always. On the map: what is open, what does this planet give, where are my coins.
+
+**C. Blind play with a diary.** The same kind of player starts the game for the first time, plays the three planets of Tuff and one more of their own choice by picture and tap, and writes one line a turn: I want … because …
 
 | Measure | Pass |
 |---|---|
-| Levels 1 to 11 and 18 to 23 | wins 95 % or more, usual turns at most twice the table. In 18 to 23 it learns a pipe as soon as it can pay, and moves a unit again when nothing else is ready |
-| The same bot that stops early one time in five | wins 70 % or more |
-| The new idea switched off, levels 2, 4, 5, 6 | never wins. Level 8: three times longer |
-| The new skill not listed and its price gone from the store, levels 18, 19, 21, 22 | never wins. Levels 20 and 23: three times longer |
-| Good bot, 12 to 17 | wins 60 to 100 %, 45 turns at most |
-| Good bot, free play: `cargo x play free`, 200 planets of each kind | wins 60 % or more against sharp 1 and 2, 45 turns at most. First picture as below |
-| Turns with nothing ready at the start, no pipe to pay for either | 1 in 10 at most |
-| First picture | every base within 50° of the middle, tiles of 44 px or more |
-
-**B. Cold eyes.** Somebody who knows neither rules nor code gets one picture of 390 × 844 and answers: which is my base, where is the rival, what can act, where may the chosen unit go, how do I win, what would you tap next. Pass: 5 of 6, the first two always. A miss goes to the signal, never to a longer text.
-
-**C. Blind play with a diary.** The same kind of player plays levels 1 to 5 and 12 by picture and tap, and writes one line a turn: I want … because …
-
-| Measure | Pass |
-|---|---|
-| Level 1 | won in 20 taps |
+| Stolpen | won or lost in 40 taps, and the diary says why |
 | Refused taps | 1 in 10 at most |
-| The new idea | used by turn 2 |
+| The new idea of a planet | used by turn 3 |
+| After Tuff | says in own words: how one wins, how one loses, what ore and energy are for |
 | Something worth seeing | in every second turn |
 | The diary | names a goal on the map in 8 of 10 turns |
 
-A runs in `ci` once it exists. B and C run once at the end of a milestone, never on a pull request.
+A runs in `ci`. B and C run once at the end of a milestone, never on a pull request.

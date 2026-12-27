@@ -71,7 +71,7 @@ Where text and picture disagree, the picture wins.
 - A side's colour means that side. Never a button, a warning or an ornament.
 - Planet and interface share one grid of pixels. Lines are one pixel.
 - States change by swapping tones, at once.
-- Few things on screen, no sentence that explains what is seen. One word for one thing: `docs/rules.md`.
+- Few things on screen. What is chosen has a name and one short line, a figure speaks when something new happens: `docs/play.md`. Never a wall of text. One word for one thing: `docs/rules.md`.
 
 ## Checks: few and quick
 
