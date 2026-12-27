@@ -546,6 +546,17 @@ impl Hud {
         }
     }
 
+    /// The purchase under the finger or the pointer, if it can be paid.
+    #[allow(dead_code, reason = "the hand shows it on its tile, in issue 19")]
+    pub fn pointed(&self) -> Option<Purchase> {
+        let held = self.held.map(|(_, spot, on)| on.then_some(spot));
+        let place = held.unwrap_or(self.over)?.place()?;
+        match self.slots[place].stand.as_ref()?.press {
+            Some(Press::Buy(what)) => Some(what),
+            _ => None,
+        }
+    }
+
     /// Hands a touch in, before anything else gets it.
     pub fn touch(&mut self, view: &View, zones: &Zones, input: Input) -> Touch {
         let under = |x, y| spot(view, zones, zones.pixel(x, y));

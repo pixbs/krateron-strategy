@@ -44,6 +44,10 @@ pub struct Globe {
 /// How far inside the edge of a tile its places lie that count as seen or hidden, and how many of the seven suffice.
 const INSIDE: f64 = 2.;
 const ENOUGH: usize = 4;
+/// A tile that leans farther away than this, as a sine, is too flat to point at.
+const FACING: f32 = 0.22;
+/// Units above the ground of what is flat, such as panels.
+const LOW: f64 = 3.;
 /// Views that are tried for one that hides nothing: so many degrees apart, so far away.
 const STEP: f64 = 4.;
 const STEPS: i32 = 15;
@@ -156,6 +160,34 @@ impl Globe {
     /// The tile at a pixel of the last picture.
     pub fn pick(&self, x: i32, y: i32) -> Option<usize> {
         self.painter.pick(x, y).map(usize::from)
+    }
+
+    /// Where the middle of a tile lies in the last picture, or a place so many units above it. None if it is turned away.
+    pub fn at(&self, id: usize, high: f64) -> Option<[i32; 2]> {
+        self.pixel(id, [0., 0., high])
+    }
+
+    fn pixel(&self, id: usize, place: Point3) -> Option<[i32; 2]> {
+        let camera = self.camera.as_ref()?;
+        if self.up(id).dot(camera.toward) < FACING {
+            return None;
+        }
+        let spot = camera.place(small(self.world.tiles[id].ground.at(place)));
+        Some([spot.x, camera.height as f32 - spot.y].map(|v| (v + 0.5).floor() as i32))
+    }
+
+    /// The highest pixel of what stands on a tile: of its unit first, for that is what one looks for.
+    pub fn top(&self, id: usize) -> Option<[i32; 2]> {
+        if let Some(([x, y], above)) = units::head(&self.world, id, self.detail.near[id]) {
+            return self.pixel(id, [x, y, 0.]).map(|[x, y]| [x, y - above]);
+        }
+        let [x, y] = self.at(id, LOW)?;
+        if !matches!(self.world.sites[id].kind, Kind::Base | Kind::Drill) {
+            return Some([x, y]);
+        }
+        let roof =
+            (0..y).find(|y| [-6, -3, 0, 3, 6].iter().any(|aside| self.pick(x + aside, *y) == Some(id)));
+        Some([x, roof.unwrap_or(y)])
     }
 
     /// The direction of a tile.

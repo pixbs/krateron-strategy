@@ -8,7 +8,7 @@ use planet::build::marks::Marks;
 use planet::build::sphere::{Point3, Tile, acos, cross, dot, lerp, mul, radius, sphere, sub, tile_at, unit};
 use planet::build::world::{Kind, Pose, Stand, Unit};
 use planet::{Camera, Control, Frame, Globe, Vec3, View, between};
-use rules::{Cover, Level, State, TileId, campaign};
+use rules::{Cover, Level, State, TileId, campaign, neighbours};
 
 use super::hud::Zones;
 use crate::match_::{Match, PLAYER};
@@ -22,8 +22,16 @@ const REACH: f64 = 50.;
 const HIGHEST: f64 = 0.7;
 /// Pictures a second while only light runs.
 const GLOW: f64 = 12.;
+/// Points across a tile that a finger hits.
+const FINGER: f64 = 44.;
 /// Points across the phone for which `docs/play.md` counts the tiles.
 const PHONE: f64 = 390.;
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(crate) enum Tap {
+    Sky,
+    Tile(TileId),
+}
 
 /// The part of the picture that a planet is drawn into, and what the interface covers of it.
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -158,6 +166,11 @@ impl Stage {
 
     /// Fingers, wheel and arrows; places are pixels of the picture. Gives the tile that was tapped.
     pub fn input(&mut self, input: Input) -> Option<TileId> {
+        if let Some(Tap::Tile(id)) = self.tap(input) { Some(id) } else { None }
+    }
+
+    /// The same, but a tap on the sky is told apart from no tap.
+    pub fn tap(&mut self, input: Input) -> Option<Tap> {
         let room = self.room?;
         let to = |x: f32, y: f32| (x - room.x as f32, y - room.y as f32);
         self.untouched &= !matches!(input, Input::Press { .. } | Input::Wheel { .. } | Input::Key(_));
@@ -172,7 +185,7 @@ impl Stage {
             }
             Input::Release { id, .. } => {
                 let [x, y] = self.control.release(id)?;
-                return self.globe.pick(x, y).map(|place| self.ids[place]);
+                return Some(self.globe.pick(x, y).map_or(Tap::Sky, |place| Tap::Tile(self.ids[place])));
             }
             Input::Cancel { id } => self.control.cancel(id),
             Input::Hover { .. } => self.mouse = true,
@@ -242,6 +255,56 @@ impl Stage {
             return Some(0.);
         }
         (!self.still).then(|| ((self.time * GLOW + 1e-6).floor() + 1.) / GLOW - self.time)
+    }
+}
+
+#[allow(dead_code, reason = "the hand calls them, in issue 19")]
+impl Stage {
+    /// Where a tile lies in the last picture, or a place so many units above it. None if it is turned away.
+    pub fn at(&self, id: TileId, high: f64) -> Option<[i32; 2]> {
+        self.inside(self.globe.at(self.places[id], high)?)
+    }
+
+    /// The highest pixel of what stands on a tile.
+    pub fn top(&self, id: TileId) -> Option<[i32; 2]> {
+        self.inside(self.globe.top(self.places[id])?)
+    }
+
+    fn inside(&self, [x, y]: [i32; 2]) -> Option<[i32; 2]> {
+        self.room.map(|room| [x + room.x, y + room.y])
+    }
+
+    /// The planet turns by the least that shows this tile.
+    pub fn turn_to(&mut self, id: TileId) {
+        self.wanted = vec![self.places[id]];
+        self.stale = true;
+    }
+
+    /// Comes nearer to a tile that is too small for a finger. False if it is large enough, and with a mouse.
+    pub fn nearer(&mut self, id: TileId) -> bool {
+        let Some(room) = self.room.filter(|_| !self.mouse) else { return false };
+        let view = self.control.view();
+        if self.across(id, view, room) >= FINGER {
+            return false;
+        }
+        let mut steps = (1..=20).map(|step| view.zoom + (1. - view.zoom) * f64::from(step) / 20.);
+        let zoom = steps.find(|zoom| self.across(id, View { zoom: *zoom, ..view }, room) >= FINGER);
+        self.untouched = false;
+        let up = self.globe.up(self.places[id]);
+        self.control.fly(self.control.facing(up, zoom.unwrap_or(1.)));
+        true
+    }
+
+    /// Points across a tile, from middle to middle as in `docs/play.md`.
+    fn across(&self, id: TileId, view: View, room: Room) -> f64 {
+        let up = |id: TileId| self.globe.up(self.places[id]);
+        let beside = neighbours(self.n, id);
+        let apart: f32 = beside.iter().map(|other| (up(*other) - up(id)).length()).sum();
+        let radius = radius(self.n) as f32;
+        let camera = Camera::new(view, radius, room.frame, None);
+        // Straight ahead, for how near the planet is must not hang on where the tile is now.
+        let away = (camera.eye - camera.eye.unit() * radius).length();
+        f64::from(apart / beside.len() as f32 * camera.focal / away * radius) * room.point
     }
 }
 
@@ -499,7 +562,7 @@ pub(crate) const SCENES: &[Scene] = &[
 
 #[cfg(test)]
 mod tests {
-    use rules::{Random, Side, Tile as Ground, neighbours, start};
+    use rules::{Random, Side, Tile as Ground, start};
 
     use super::*;
 
@@ -507,6 +570,41 @@ mod tests {
 
     fn room() -> Room {
         Room::of(&Zones::new(&HAND))
+    }
+
+    #[test]
+    fn a_tile_is_found_again_where_it_lies() {
+        let level = &campaign()[10].first;
+        let mut stage = Stage::new(level);
+        stage.step(0., room(), true);
+        let press = |stage: &mut Stage, [x, y]: [i32; 2]| {
+            stage.tap(Input::Press { id: 1, x: x as f32, y: y as f32 });
+            stage.tap(Input::Release { id: 1, x: x as f32, y: y as f32 })
+        };
+        let flat = |id: &TileId| matches!(level.tiles[*id].cover, Cover::Empty) && level.tiles[*id].land;
+        let hits = |stage: &mut Stage, id: TileId| {
+            stage.at(id, 0.).map(|place| press(stage, place) == Some(Tap::Tile(id)))
+        };
+        let seen: Vec<bool> =
+            (0..level.tiles.len()).filter(flat).filter_map(|id| hits(&mut stage, id)).collect();
+        let found = seen.iter().filter(|hit| **hit).count();
+        assert!(found > 10 && found * 10 >= seen.len() * 8, "{found} of {}", seen.len());
+        assert_eq!(press(&mut stage, [2, 100]), Some(Tap::Sky));
+        stage.tap(Input::Press { id: 1, x: 130., y: 250. });
+        stage.tap(Input::Move { id: 1, x: 160., y: 250. });
+        assert_eq!(stage.tap(Input::Release { id: 1, x: 160., y: 250. }), None);
+    }
+
+    #[test]
+    fn a_small_tile_comes_nearer_once() {
+        let mut stage = Stage::new(&campaign()[16].first);
+        stage.step(0., room(), true);
+        let base = campaign()[16].first.tiles.iter().position(|tile| tile.cover == Cover::Base).unwrap();
+        stage.control.jump(View { zoom: 0., ..stage.control.view() });
+        assert!(stage.nearer(base));
+        stage.step(0., room(), true);
+        assert!(!stage.nearer(base));
+        assert!(stage.at(base, 0.).is_some());
     }
 
     fn behind() -> State {
