@@ -5,7 +5,7 @@ checked
 level 40 Detunata
 gives tower
 coins 1
-par 11
+par 7
 was 6
 card Blue sits behind a tower.|Rank 2 walks past it.
 say start A tower guards its tile and those beside it. Rank 1 stays out.
@@ -18,8 +18,8 @@ learnt red rank2
 learnt blue tower
 spread 10
 goal land 60 turns 3
-stock red 7 5
-stock blue 7 8
+stock red 9 8
+stock blue 3 8
 rival blue short hostility 40
 land 1-3 5-13 15-17 19-24 26 29 32 36 39 45-46 55 68
 red 10 12-13
@@ -27,9 +27,13 @@ blue 1-3 15-17 19-23
 base 12 17
 spires 32 46
 tower 2 23
-red rank1 10
-blue rank1 16 20 22
+red rank1 10 13
+blue rank1 16 20
 hard tower 2 16 23
+hard stock red 7 5
+hard stock blue 7 8
+hard red rank1 10
+hard blue rank1 16 20 22
 
 level 41 Tojinbo
 gives high

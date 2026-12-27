@@ -45,8 +45,6 @@ use teach::{Missed, Teach};
 
 /// Pictures a second while signs hop.
 const BEAT: f64 = 12.0;
-/// From when to when a rival calls who is about to win, in seconds of the player's turn.
-const CALLS: [f64; 2] = [0.3, 1.3];
 
 /// The match in `Shared::save`, as it is seen and played.
 pub(crate) struct Play {
@@ -69,8 +67,6 @@ pub(crate) struct Play {
     fled: Vec<(Side, [TileId; 2])>,
     /// It is a rival's turn.
     watch: Option<Watch>,
-    /// A rival who is about to win calls, and for how many seconds he does.
-    calls: Option<(Side, f64)>,
     /// What was lost and looked at last, and how often in a row.
     looked: Option<(Loss, usize)>,
     /// For what the player does.
@@ -139,7 +135,6 @@ impl Play {
             moving: None,
             fled: Vec::new(),
             watch: None,
-            calls: None,
             looked: None,
             ear: Ear::default(),
             ending: None,
@@ -205,12 +200,13 @@ impl Play {
         let (Some(command), Some(game)) = (command, &mut shared.save.playing) else { return };
         let before = game.state().clone();
         let Ok(mut events) = game.send(command) else { return shared.output.sounds.push(Sound::No) };
-        self.teach.right();
+        self.teach.right(&mut shared.save.heard, command);
         self.fled = fled(command, &events);
         let mut sounds = self.ear.hear(&events);
         if matches!(command, Command::Learn(..)) {
             sounds.push(Sound::Build);
         }
+        self.line.answer(line::brought(game, &events).map(|words| (words, true)));
         // Income is not seen on the planet: nobody waits for it.
         events.retain(|event| !matches!(event, Event::Income { .. }));
         self.moving = Some(Motion::new(&before, game.state(), &events, shared.still));
@@ -262,6 +258,7 @@ impl Play {
                 let next = self.looked.filter(|(last, _)| *last == loss).map_or(0, |(_, count)| count + 1);
                 self.looked = Some((loss, next));
                 let tiles = loss.tiles(game.lost());
+                self.line.answer(Some((line::lost(loss, tiles.len()), true)));
                 if let (Some(stage), false) = (&mut self.stage, tiles.is_empty()) {
                     stage.turn_to(tiles[next % tiles.len()]);
                 }
@@ -315,8 +312,6 @@ impl Play {
             self.waits = true;
             return false;
         }
-        self.line.answer(None);
-        self.calls = None;
         self.talk.begin(speech, stage, &Zones::new(&shared.screen));
         true
     }
@@ -427,6 +422,14 @@ impl Play {
         }
         self.hand.focus = None;
         self.hand(shared, tile);
+    }
+
+    /// The tile below a finger that lifts.
+    fn under(&self, shared: &Shared, zones: &Zones, input: Input) -> Option<TileId> {
+        let Input::Release { x, y, .. } = input else { return None };
+        let (game, stage) = (shared.save.playing.as_ref()?, self.stage.as_ref()?);
+        let (x, y) = zones.pixel(x, y);
+        means(game, stage, &self.hand, &self.teach, stage.under([x, y])?)
     }
 
     /// The hand taps a tile, or the sky.
@@ -582,17 +585,9 @@ impl Play {
         if game.winner().is_none() {
             shared.output.sounds.push(Sound::Turn);
         }
-        self.calls = rival::calls(game.state()).map(|side| (side, 0.0));
+        self.line.answer(line::news(game).map(|words| (words, true)));
         keep(shared);
         false
-    }
-
-    /// Once, after the stones of the player stand.
-    fn call(&mut self, seconds: f64) -> bool {
-        self.calls =
-            self.calls.map(|(side, time)| (side, time + seconds)).filter(|(_, time)| *time < CALLS[1]);
-        self.hud.calls = self.calls.filter(|(_, time)| *time >= CALLS[0]).map(|(side, _)| side);
-        self.calls.is_some()
     }
 }
 
@@ -692,8 +687,15 @@ impl Place for Play {
             return;
         }
         if self.talk.speaks() {
+            let beside = self.talk.is_beside(&zones, input);
             if let Some(speech) = self.talk.input(shared, input) {
+                // A tap on what he speaks of ends his last word and chooses it.
+                let on = |at: &TileId| beside && self.under(shared, &zones, input) == Some(*at);
+                let at = Some(speech.at).filter(on);
                 self.teach.heard(shared, speech);
+                if at.is_some() {
+                    self.hand(shared, at);
+                }
             }
             return;
         }
@@ -774,13 +776,12 @@ impl Place for Play {
         fresh |= self.talk.step(seconds, still);
         fresh |= shared.stale || self.changed || self.moved || (!still && beat(self.time) != before);
         self.changed = false;
-        let calls = self.call(seconds);
         if !paused {
             fresh |= self.tree.step(game, &zones, seconds, still);
         }
         let view = self.view(game);
         if !paused {
-            moves |= calls | self.hud.step(&view, &zones, seconds, still);
+            moves |= self.hud.step(&view, &zones, seconds, still);
         }
         // Who reads him is not lost.
         fresh |= self.teach.step(game, if self.talk.speaks() { 0.0 } else { seconds });

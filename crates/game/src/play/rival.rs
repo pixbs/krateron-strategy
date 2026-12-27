@@ -5,7 +5,9 @@ use std::cmp::Ordering;
 use kit::sprite::Paint;
 use kit::{Picture, Tone};
 use planet::build::marks::Marks;
-use rules::{Command, Event, Goal, Level, Logic, Rank, Rival, Side, Skill, State, TileId, Unit, campaign};
+use rules::{
+    Command, Event, Goal, Level, Logic, RIVAL_WINS, Rank, Rival, Side, Skill, State, TileId, Unit, campaign,
+};
 
 use super::Play;
 use super::hand;
@@ -353,11 +355,12 @@ fn look(before: &State, ahead: &Ahead) -> Vec<TileId> {
     look
 }
 
-/// A side that will win with its next turn if it keeps its land.
-pub(crate) fn calls(state: &State) -> Option<Side> {
-    let Goal::Land { turns, .. } = state.goal else { return None };
-    let near = |side: &Side| *side != PLAYER && turns > 1 && state.streak[*side as usize] + 1 == turns;
-    state.sides.iter().copied().find(near)
+/// The rival who holds enough land and is nearest to the win, and in how many of his turns he has it.
+pub(crate) fn counts(state: &State) -> Option<(Side, u32)> {
+    let turns = if let Goal::Land { turns, .. } = state.goal { turns } else { RIVAL_WINS.1 };
+    let left = |side: &Side| turns.saturating_sub(state.streak[*side as usize]);
+    let rivals = state.sides.iter().filter(|side| **side != PLAYER && left(side) < turns);
+    rivals.map(|side| (*side, left(side))).min_by_key(|(_, left)| *left)
 }
 
 /// A match in which blue has the turn. A still picture shows him when his way lies there and the tile is taken.
@@ -615,12 +618,12 @@ mod tests {
     }
 
     #[test]
-    fn who_wins_next_calls_once() {
+    fn whose_turns_run_is_known() {
         let mut state = hand::land("red 6 38-42\npanels 41\nstore 40 5 7");
         state.goal = Goal::Land { percent: 60, turns: 3 };
-        assert_eq!(calls(&state), None);
+        assert_eq!(counts(&state), None);
         state.streak[Side::Blue as usize] = 2;
-        assert_eq!(calls(&state), Some(Side::Blue));
+        assert_eq!(counts(&state), Some((Side::Blue, 1)));
     }
 
     #[test]

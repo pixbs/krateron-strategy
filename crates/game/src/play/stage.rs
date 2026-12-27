@@ -406,8 +406,7 @@ impl Stage {
             }
             Input::Release { id, .. } => {
                 let [x, y] = self.control.release(id)?;
-                let tile = self.globe.pick(x, y).map(|place| self.ids[place]);
-                return Some(Tap { spot: [x + room.x, y + room.y], tile });
+                return self.under([x + room.x, y + room.y]);
             }
             Input::Cancel { id } => self.control.cancel(id),
             Input::Hover { .. } => self.mouse = true,
@@ -517,6 +516,13 @@ impl Stage {
     /// Where a tile lies in the last picture, or a place so many units above it. None if it is turned away.
     pub fn at(&self, id: TileId, high: f64) -> Option<[i32; 2]> {
         self.inside(self.globe.at(self.places[id], high)?)
+    }
+
+    /// What a tap at this pixel of the picture would mean.
+    pub fn under(&self, [x, y]: [i32; 2]) -> Option<Tap> {
+        let room = self.room?;
+        let tile = self.globe.pick(x - room.x, y - room.y).map(|place| self.ids[place]);
+        Some(Tap { spot: [x, y], tile })
     }
 
     /// The highest pixel of what stands on a tile.

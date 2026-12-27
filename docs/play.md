@@ -15,7 +15,7 @@ What the player has to understand, in this order, by playing it.
 | Units. Each costs 1 ore more than the last | The tag of the column |
 | Energy. Free land gives it, units eat it. Too little, and units go dark | The store, a cracked light over the unit |
 | Bases. Rank 2 walks into one. The player's can fall too | Whin, "something was lost" |
-| The end. Who holds 60 of 100 tiles for 3 turns has won, whoever it is | The bar and the count under it |
+| The end. Who holds the land up to the flag for 3 turns has won, whoever it is | The bar and the count under it, one for each side |
 
 **Every planet can be lost**, the first one too. Two ways: a rival holds enough land for long enough, or the last own base falls and no tile is free for a new one.
 
@@ -55,7 +55,10 @@ How they are drawn: `docs/interface.md`, "Marks on the ground". Picture: [phone]
 | The goal is met | The own land lights up from the base outwards | The same button says Win |
 | A rival's thing tapped | The tiles his unit can reach, framed in his colour. Own units it can take show a target | Its name, and what takes it |
 | The rival's turn | The camera goes to each move. A line from start to end. Changed tiles flash once | The rival's colour owns the edge of the screen. Columns are away. A tap makes it faster. 8 seconds at most |
-| Something was lost | It breaks apart. A mark stays until the player acts | At most three columns: units, land, base moved. A tap goes there |
+| Something was lost | It breaks apart. A mark stays until the player acts | At most three columns: units, land, base moved. A tap goes there and the line says what it was |
+| A rival holds enough land | | A flag in his colour hangs from the bar, counted from his end, with his turns beside it, for as long as he holds it. Whin says each turn how many are left. In free play the line does |
+| The player holds enough land | | The line: hold it for 2 more turns. The first time Whin explains the signs behind the flag |
+| A base founds itself | It rises from the ground, stones lie on its way | The line says why, and whether it is good or bad: his base fell, his land is cut in two, yours is |
 | The base moved | It flies in an arc from the old tile to the new one. A rival's: the stones of its way lie there until the next command, also to the second base of a land that was cut | |
 | Energy runs out next turn | The very units that will go dark show a cracked light | Energy shows the stock now and next turn. End turn shows the same sign. No question asked |
 
@@ -102,6 +105,7 @@ One camera for every planet. Fixed by pictures, not by numbers.
 
 Eight systems, 16 planets. Picture: [phone](interface/map-phone.png), [desktop](interface/map-desktop.png).
 
+- Where the map goes on beyond its window a point of snow stands at that edge.
 - **Tuff** first, one planet after the other. Then **four systems are open at once**, in any order. 7 planets won open Obsidian and Gabbro, 13 open Krateron. So four of the eight planets in the middle are enough to go on.
 - Inside a system one planet opens the next.
 - Every planet shows what it gives before it is played, and that it was given after.
@@ -126,17 +130,17 @@ Eight systems, 16 planets. Picture: [phone](interface/map-phone.png), [desktop](
 |---|---|---|---|---|---|---|---|---|
 | Tuff | Stolpen | Land, ore, units | Rank 2 | 2, 14 | blue random 0 | 60 % for 1 turn | Blue has 60 % first | 8 |
 | Tuff | Garni | Energy, upkeep, going dark, the first skill: a drill shuts the only way out, and the land feeds one unit of rank 2 | Panels | 3, 22 | blue random 20, a drill | 60 % for 2 turns | Without Rank 2 nobody gets out. Too many units: they go dark, and Blue takes the land | 7 |
-| Tuff | Fingal | Taking a base, a cut | Drill | 3, 26 | blue short 40, Rank 2 | 60 % for 3 turns, or no other base left | Rank 2 takes the base | 12 |
-| Flint | Hirtstein | Land beside a unit is closed | Guard | 4, 31 | blue short 40, Rank 2, Guard | 60 % for 3 turns | Blue closes the middle first | 9 |
+| Tuff | Fingal | Taking a base, a cut | Drill | 3, 26 | blue short 40, Rank 2 | 60 % for 2 turns, or no other base left | Rank 2 takes the base | 8 |
+| Flint | Hirtstein | Land beside a unit is closed | Guard | 4, 31 | blue short 20, Rank 2, Guard | 60 % for 3 turns | Blue closes the middle first | 9 |
 | Flint | Causeway | What cannot be beaten can be starved | Rank 3 | 4, 35 | blue short 60, Rank 2, Guard, Rank 3 | the same | One unit of rank 3 walks through | 7 |
-| Amber | Alcantara | Water is no wall for him | Crossing | 4, 33 | blue greedy 40, Panels, Crossing; he can learn Rank 2 | the same | He lands behind the front | 9 |
+| Amber | Alcantara | Water is no wall for him | Crossing | 4, 33 | blue short 40, Panels, Crossing; he can learn Rank 2 | the same | He lands behind the front | 9 |
 | Amber | Reynisfjara | Energy buys speed | Again | 4, 35 | blue greedy 40, Panels, Crossing, Again; he can learn Rank 2 | the same | He takes two tiles for one | 12 |
-| Galena | Studlagil | Spires are ore | Harvest | 4, 41, a third spires | blue greedy 30, Drill, Harvest | the same | He clears the wood and buys the rest | 13 |
+| Galena | Studlagil | Spires are ore | Harvest | 4, 41, a third spires | blue short 50, Drill, Harvest | the same | He clears the wood and buys the rest | 10 |
 | Galena | Takachiho | Ore wins, not land | Deep drill | 4, 31 | blue greedy 30, Drill, Harvest, Deep drill; he can learn Rank 2 | 12 ore a turn | Blue has 60 % for 3 turns | 15 |
-| Granite | Detunata | A tower guards | Tower | 4, 30 | blue short 40, Tower | 60 % for 3 turns | Rank 1 stands before the tower while Blue grows | 11 |
+| Granite | Detunata | A tower guards | Tower | 4, 30 | blue short 40, Tower | 60 % for 3 turns | Rank 1 stands before the tower while Blue grows | 7 |
 | Granite | Tojinbo | A high tower stops rank 2 | High tower | 4, 37 | blue greedy 40, Tower, High tower | the same | The same, one rank higher | 12 |
-| Obsidian | Svartifoss | Two rivals, who also fight each other | Free play | 5, 81, a ring around a sea | yellow short 40, green greedy 20, Drill each; both can learn Rank 2 | the same | One of them eats the other | 29 |
-| Obsidian | Postpile | A mountain in the middle | Size 6 in free play | 5, 72 | yellow greedy 40, green short 60, Rank 2 and Panels each | the same | The other two meet behind the mountain first | 32 |
+| Obsidian | Svartifoss | Two rivals, who also fight each other | Free play | 5, 81, a ring around a sea | yellow short 40, green greedy 20, Drill each; both can learn Rank 2 | 50 % for 3 turns | One of them eats the other | 16 |
+| Obsidian | Postpile | A mountain in the middle | Size 6 in free play | 5, 72 | yellow short 40, green short 60, Rank 2 and Panels each | 50 % for 3 turns | The other two meet behind the mountain first | 23 |
 | Gabbro | Aldeyjar | One wide way, one thin | A third rival in free play | 5, 65 | blue greedy 40, Rank 2, Tower; a tower shuts his end of the thin way | the same | The thin way was left open | 19 |
 | Gabbro | Jusangjeolli | Three arms, one middle | The sharpest rivals in free play | 6, 85 | two: greedy 50, yellow Rank 2, green Panels | the same | The middle is lost | 20 |
 | Krateron | Krateron | All four colours, one organ | The end of the story, the title in full light | 6, 109 | yellow and green greedy 20, blue greedy 50 with far more ore, one whole chain each | the same | Blue grows too large | 29 |
@@ -152,7 +156,9 @@ The figure who speaks. An old strider with broken pipes, snow on the brow and on
 
 - He is dry and short. Two sentences at a time, no exclamation mark, no praise for nothing.
 - He speaks at a moment, about what is on the screen just then. Each moment once, never twice in a row, never while something moves.
-- What was heard is kept. On a planet that was won he is silent at the start.
+- What was heard is kept. On a planet that was won he is silent at the start. A win of 1.1 does not count for that: who comes from there has not met what it teaches now, and the map puts the first such planet in hand.
+- What the player did unasked, a skill learnt, a unit bought, he does not explain any more.
+- A tap on what his last word speaks of ends it and chooses that thing.
 - A planet without words for a moment takes those of the first planet that has them.
 - Everything he taught can be read again in the guide.
 
@@ -166,7 +172,9 @@ The figure who speaks. An old strider with broken pipes, snow on the brow and on
 | `dark` | a unit went dark |
 | `rival` | the first turn of a rival is over |
 | `base` | an own base has fallen |
-| `warn` | a rival has two thirds of the land he needs, or a turn of the count |
+| `count` | a rival holds enough land: every turn, before all else. `{who}` and `{when}` are filled in |
+| `hold` | the own land is enough and has to be held |
+| `warn` | a rival lacks two tiles or less, where the goal has not to be held |
 | `win` | on the screen of the end |
 
 What he says at a loss is the same everywhere. The first line that fits:
@@ -185,12 +193,12 @@ What he says at a loss is the same everywhere. The first line that fits:
 
 | Planet | Card | `start` | `win` |
 |---|---|---|---|
-| Stolpen | One base, one rival. Learn to walk here. | I am Whin. I stood here when all planets shared one light. / It broke into four colours. You are the red one. / Tap your unit. The tiles that rise are those it can take. | The first light is back. Rank 2 goes with you. |
-| Garni | One gate, little energy. Somebody will go dark. | His drill shuts your only way out. Rank 1 cannot take it. Rank 2 can. / Rank 1 eats 1 energy a turn, rank 2 eats 2. Your land gives 3, rock gives nothing. / Pay ore to learn Rank 2, then raise one unit. Feed two, and one goes dark. | Panels slept under this ice. They feed two. Take them with you. |
-| Fingal | Blue has rank 2. Watch your base. | Rank 2 walks into bases. His can take yours. / Learn it, raise a unit, and take his first. | Three planets sing. The drill is yours, and four ways are open. |
+| Stolpen | One base, one rival. Learn to walk here. | I am Whin. I stood here when all planets shared one light. / It broke into four colours. You are the red one. / Tap your unit. The tiles that rise are those it can take. | The first light is back. From now on you can learn Rank 2. |
+| Garni | One gate, little energy. Somebody will go dark. | His drill shuts your only way out. Rank 1 cannot take it. Rank 2 can. / Pay ore to learn Rank 2, then raise a unit. What you learn lasts for this planet. / Units eat energy, land gives it. Raise both, and one goes dark. | Panels slept under this ice. They feed two. Take them with you. |
+| Fingal | Blue has rank 2. Watch your base. | Rank 2 walks into bases. His can take yours. / Learn it here too, raise a unit, and take his base first. | Three planets sing. The drill is yours, and four ways are open. |
 | Hirtstein | Blue closes the land beside his units. | No equal steps beside his units here. Go where none stands. | Guard. Now your land is as hard as his. |
 | Causeway | One rank 3 stands there. Nothing you have beats it. | Do not fight it. It eats 2 energy and 1 ore a turn. Cut the rock behind it. | Rank 3 is yours. Feed it well. |
-| Alcantara | Water between the lands. Blue steps over it. | He crosses one tile of water. You walk around, for now. | Crossing. One tile of water is no wall any more. |
+| Alcantara | Water between the lands. Blue steps over it. | He crosses one tile of water, you do not yet. A unit on your shore keeps him out. | Crossing. One tile of water is no wall any more. |
 | Reynisfjara | Blue moves twice when he has the energy. | Each second move costs him more. Take his panels and he slows down. | Again. Spend energy, move twice. |
 | Studlagil | Spires all over. Blue lives on them. | He earns 2 ore for each spire he clears. Leave him few. | Harvest. Wild rock pays you now. |
 | Takachiho | Here ore wins. 12 a turn, before Blue has the land. | Ore wins here, not land. Look at the bar: 12 a turn. / A drill gives you 2 and him 3. Six drills do it. / They need energy, so take land from him. | Deep drill. One more ore from each. |
@@ -213,6 +221,8 @@ The other moments, first heard on the planet named:
 | `skill` | Garni | You have ore for a skill. The column in the middle opens them. |
 | `energy` | Garni | Look at the lightning. Next turn it runs out, and a unit goes dark. |
 | `dark` | Garni | That light is gone. Fewer units, or more land. |
+| `count` | Garni | Blue wins in 2 turns. Take more land than he can take back. |
+| `hold` | Garni | That is enough land. Now hold it until every sign behind the flag is lit. |
 | `base` | Fingal | Your base fell. A new one stands, poorer. Guard it. |
 
 ## Score and coins
@@ -280,7 +290,7 @@ In the pause, and from the map. One page for each thing: a small real scene that
 | Skills | A planet you win gives a skill for good. In a match you pay ore to learn it. Each one makes the next dearer. | Garni |
 | Bases | Rank 2 can take a base. A new one is founded where a tile is free. Land that is cut off founds its own. | Fingal |
 | Towers | A tower guards its tile and your tiles beside it, like a unit of rank 1. Rank 2 walks past it. A high tower stops rank 2 as well. | Detunata, or Svartifoss or Aldeyjar if that comes first |
-| Win and lose | Hold 60 of 100 tiles, on most planets for 3 turns. Or leave no rival a base. You lose when a rival does it, or when no land is left for your base. | Stolpen |
+| Win and lose | Hold land up to the flag, on most planets for 3 turns. Or leave no rival a base. You lose when a rival does it, or when no land is left for your base. | Stolpen |
 
 ## Free play
 
@@ -317,7 +327,8 @@ They cost little and find what is confusing, dead, too long or unfair. No bot pr
 |---|---|---|
 | Nobody: red only ends its turns | every planet | loses, in 40 turns at most. So each can be lost |
 | Follows the lights: only what is ready, in random order, learns as soon as it can pay | Stolpen, Garni, Fingal | wins 80 to 97 % |
-| The good bot with the three skills of Tuff | Flint, Amber, Galena, Granite | wins 60 to 95 % |
+| The same, with the three skills of Tuff | the first planet of Flint, Amber, Galena, Granite: a newcomer may choose any | wins 30 to 95 % |
+| The good bot with the three skills of Tuff | Flint, Amber, Galena, Granite | wins 60 to 95 %, on the first planet of each 60 % or more |
 | The good bot with all eleven | Obsidian, Gabbro, Krateron | wins 50 to 90 % |
 | The good bot with all eleven | every planet, hard | wins 35 to 75 % |
 | The good bot | everywhere | 45 turns at most. `par` is its usual number of turns, on Garni that of the lights: it never learns Rank 2 there |
@@ -339,5 +350,20 @@ They cost little and find what is confusing, dead, too long or unfair. No bot pr
 | After Tuff | says in own words: how one wins, how one loses, what ore and energy are for |
 | Something worth seeing | in every second turn |
 | The diary | names a goal on the map in 8 of 10 turns |
+
+### What they found
+
+2026-12-27, three players who saw only pictures. The third played after the mending.
+
+| | First two | Third |
+|---|---|---|
+| Tuff | won, 34 to 54 taps a planet | won, 37 to 54 |
+| The planet of their choice | Alcantara, lost in turn 4, "out of nowhere" | Studlagil, 23 of the 25 tiles in turn 6, when the 60 taps were over |
+| Refused taps, taps that did nothing | 6 of 378 | 3 of 189 |
+| The count | "I had to guess what the signs are" | "Hold it for 1 more turn. Clear" |
+| Would play on | yes, but not after one more loss without a warning | yes, a few more |
+
+- Limits not held: Tuff needs up to 54 taps, not 40. The three did not see how one loses before it happened to them.
+- By hand, on the same rules: Studlagil won in turn 8, Svartifoss in turn 12.
 
 A runs in `ci`. B and C run once at the end of a milestone, never on a pull request.

@@ -247,6 +247,6 @@ fn a_mistake_on_the_map_names_file_and_line() {
     );
     assert_eq!(
         with("say never Hm."),
-        "tuff.txt, line 16: Whin speaks at one of: start, claim, ore, skill, energy, dark, rival, base, warn, win"
+        "tuff.txt, line 16: Whin speaks at one of: start, claim, ore, skill, energy, dark, rival, base, warn, count, hold, win"
     );
 }

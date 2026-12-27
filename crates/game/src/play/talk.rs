@@ -160,6 +160,14 @@ impl Talk {
         self.speech.clone()
     }
 
+    /// Whether a finger lifts beside his plate.
+    pub fn is_beside(&self, zones: &Zones, input: Input) -> bool {
+        let Input::Release { x, y, .. } = input else { return false };
+        let ((x, y), [left, top, width, height]) =
+            (zones.pixel(x, y), self.words().map_or([0; 4], |words| place(zones, words)));
+        !((left..left + width).contains(&x) && (top..top + height).contains(&y))
+    }
+
     /// Seconds until the next step is wanted.
     pub fn next(&self, shared: &Shared) -> Option<f64> {
         match () {

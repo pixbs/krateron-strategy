@@ -13,7 +13,7 @@ pub const DRILL_EATS: i32 = 3;
 pub const DRILL_GIVES: i32 = 2;
 
 /// Percent of the land and own turns in a row, for a rival where the goal is ore or energy: R-VIC-03.
-const RIVAL_WINS: (u32, u32) = (60, 3);
+pub const RIVAL_WINS: (u32, u32) = (60, 3);
 
 /// Ore a running drill of this side gives a turn: R-SKL-10.
 pub fn drill_gives(state: &State, side: Side) -> i32 {

@@ -33,6 +33,8 @@ const TRUNK: [[i32; 2]; 2] = [[95, 490], [90, 420]];
 const LONG: [i32; 2] = [588, 480];
 /// From one coin to the next.
 const COIN: i32 = 9;
+/// Pixels from the tip to the foot of the point that says there is more.
+const POINT: i32 = 6;
 /// Milliseconds the light takes along the trunk, and then into a system.
 const LIGHT: f64 = 400.;
 /// So far below the edge a column has nothing left to see.
@@ -301,7 +303,7 @@ fn next(shared: &Shared) -> usize {
         return *new;
     }
     let last = shared.last.and_then(place);
-    let ready = |i: &usize| save.is_open(&planets()[*i]) && !save.has_won(&planets()[*i]);
+    let ready = |i: &usize| save.is_open(&planets()[*i]) && !save.has_played(&planets()[*i]);
     let near = (0..planets().len()).filter(ready).min_by_key(|i| i.abs_diff(last.unwrap_or(0)));
     near.or(last).unwrap_or(planets().len() - 1)
 }
@@ -772,6 +774,17 @@ impl Map {
         let [_, from, width, height] = plan.window;
         picture.fill(0, 0, width, top, Tone::Glacier);
         picture.fill(0, from + height, width, zones.height - from - height, Tone::Glacier);
+        // More of the map lies on: a point where it can be pulled from.
+        if self.at.unwrap_or(0.) < f64::from(plan.most) {
+            for i in 0..POINT {
+                let [x, y, wide, high] = if plan.upright {
+                    [plan.middle - i, top - 2 - POINT + i, 2 * i + 1, 1]
+                } else {
+                    [width - 2 - i, plan.middle - i, 1, 2 * i + 1]
+                };
+                picture.fill(x, y, wide, high, Tone::Snow);
+            }
+        }
     }
 
     fn draw(&self, picture: &mut Picture, shared: &Shared, zones: &Zones, plan: &Plan) {

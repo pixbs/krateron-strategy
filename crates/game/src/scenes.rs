@@ -225,13 +225,14 @@ fn columns(picture: &mut Picture) {
         hunts: false,
         turns: 0,
         held: 0,
+        rival: None,
     };
     cells.put(220, 24, |cell| {
         land.draw(cell, 110, 2, 217);
     });
     cells.put(220, 30, |cell| {
         let sides = &[(0, 40), (3, 21)];
-        Land { tiles: 90, sides, turn: 3, goal: Some(54), hunts: false, turns: 3, held: 1 }
+        Land { tiles: 90, sides, turn: 3, goal: Some(54), hunts: false, turns: 3, held: 1, rival: None }
             .draw(cell, 110, 2, 217);
     });
     cells.put(220, 28, |cell| {

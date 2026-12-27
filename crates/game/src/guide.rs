@@ -65,7 +65,7 @@ const PAGES: [Page; 8] = [
     },
     Page {
         name: "Win and lose",
-        text: "Hold 60 of 100 tiles, on most planets for 3 turns. Or leave no rival a base. \
+        text: "Hold land up to the flag, on most planets for 3 turns. Or leave no rival a base. \
                You lose when a rival does it, or when no land is left for your base.",
         from: &[31],
     },
@@ -401,7 +401,7 @@ mod tests {
             ]
         );
         assert_eq!(eats(Rank::Two), eats(Rank::Three));
-        assert_eq!(numbers("Win and lose"), [60, 100, 3]);
+        assert_eq!(numbers("Win and lose"), [3]);
         let goal = Goal::Land { percent: 60, turns: 3 };
         let usual = planets().iter().filter(|planet| planet.first.goal == goal);
         assert!(usual.count() * 2 > planets().len(), "most planets");

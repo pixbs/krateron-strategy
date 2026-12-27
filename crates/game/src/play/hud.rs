@@ -7,8 +7,8 @@ use kit::sprite::{Paint, Sheet, Sprite};
 use kit::store::{Stock, store};
 use kit::{Picture, Tone, motion};
 use rules::{
-    Command, Cover, DRILL_EATS, Event, Goal, Level, Purchase, Rank, Refusal, Side, State, Store, TileId,
-    apply, campaign, drill_gives, forecast, income, learnable,
+    Command, Cover, DRILL_EATS, Event, Goal, Level, Purchase, Rank, Refusal, State, Store, TileId, apply,
+    campaign, drill_gives, forecast, income, learnable,
 };
 
 use super::hand::{Hand, sells};
@@ -172,16 +172,14 @@ impl View<'_> {
         self.game.state().side == PLAYER && self.game.state().winner.is_none()
     }
 
-    /// The base of the chosen realm, or of the only one.
+    /// The base of the chosen realm, else the one with the most ore.
     fn base(&self) -> Option<TileId> {
         let answers = self.game.answers();
-        let realm = match (self.chosen, &answers.realms[..]) {
-            (Some(Chosen::Unit(at) | Chosen::Tile(at)), _) => answers.holding(at)?,
-            (None, [only]) => only,
-            (None, _) if self.way == Way::Taken => answers.holding(skills::payer(self.game)?.0)?,
-            (None, _) => return None,
+        let at = match self.chosen {
+            Some(Chosen::Unit(at) | Chosen::Tile(at)) => at,
+            None => skills::payer(self.game)?.0,
         };
-        realm.realm.base
+        answers.holding(at)?.realm.base
     }
 
     /// Its store: now, and what the next turn brings.
@@ -426,8 +424,7 @@ impl View<'_> {
         [Some(self.undo(zones)), one, two, three, Some(self.end(zones))]
     }
 
-    /// `calls`: a rival who will win if nobody stops him. His stones stand up, and his turns are lit.
-    fn draw_goal(&self, picture: &mut Picture, zones: &Zones, calls: Option<Side>) {
+    fn draw_goal(&self, picture: &mut Picture, zones: &Zones) {
         let state = self.game.state();
         let answers = self.game.answers();
         let (middle, y) = ((zones.width + 1) / 2, zones.goal());
@@ -449,11 +446,13 @@ impl View<'_> {
                 let land = Land {
                     tiles,
                     sides: &sides,
-                    turn: calls.unwrap_or(state.side) as u8,
+                    turn: state.side as u8,
                     goal: Some((percent as i32 * tiles + 99) / 100),
                     hunts,
                     turns: if turns > 1 { turns as i32 } else { 0 },
-                    held: held.streak[calls.unwrap_or(PLAYER) as usize] as i32,
+                    held: held.streak[PLAYER as usize] as i32,
+                    rival: super::rival::counts(state)
+                        .map(|(side, left)| (side as u8, (turns - left) as i32)),
                 };
                 land.draw(picture, middle, y, (zones.width - 24).min(217));
             }
@@ -595,7 +594,6 @@ pub(crate) struct Hud {
     held: Option<(u32, Spot, bool)>,
     over: Option<Spot>,
     /// The rival whose stones stand up in the bar, though it is not his turn.
-    pub calls: Option<Side>,
     /// Ore that is still on its way to a base.
     pub comes: Option<(TileId, i32)>,
     /// Columns that were let go or shake, and for how many milliseconds.
@@ -610,7 +608,6 @@ impl Hud {
             slots: std::array::from_fn(|_| slot.clone()),
             held: None,
             over: None,
-            calls: None,
             comes: None,
             released: None,
             shaken: None,
@@ -652,7 +649,7 @@ impl Hud {
 
     /// The goal, the store and the pause sign.
     pub fn draw(&self, picture: &mut Picture, view: &View, zones: &Zones) {
-        view.draw_goal(picture, zones, self.calls);
+        view.draw_goal(picture, zones);
         draw_store(picture, zones, &view.stocks(zones, self.comes));
         if view.own_turn() {
             let [x, y, ..] = pause(zones);

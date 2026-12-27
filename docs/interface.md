@@ -116,7 +116,7 @@ The smallest column of the 15 screens that were tried is 52 CSS pixels wide.
 **The end**, [won](interface/win-phone.png), [lost](interface/loss-phone.png): the head, the planet as it is now, then plates. Won: three rows with what they took from 100, the score, the coin; a second plate with what the planet gives. Lost: why, in one sentence. Below stands Whin with one thing to do better.
 
 **Goal**, two kinds:
-- **Land**, `land`: a stone for each tile, 9 high, or 13 for the side whose turn it is. Own stones on the left, nobody's white, rivals on the right. Too many tiles for stones 3 wide: a stone is 2 or 3 tiles, rounded down, never less than one stone. Where the goal lies a banner hangs from the bar, `goal`, 7 × 9, in the colour of the side. Is it all land and a rival has some, his stones have to go: no banner, but `target` 2 below the middle of them. Right of it one small sign of End for each turn the goal must be held, `turn`, 9 × 7, 11 apart: snow, or the side's light when it was held, `turn-held`.
+- **Land**, `land`: a stone for each tile, 9 high, or 13 for the side whose turn it is. Own stones on the left, nobody's white, rivals on the right. Too many tiles for stones 3 wide: a stone is 2 or 3 tiles, rounded down, never less than one stone. Where the goal lies a banner hangs from the bar, `goal`, 7 × 9, in the colour of the side. Is it all land and a rival has some, his stones have to go: no banner, but `target` 2 below the middle of them. Right of it one small sign of End for each turn the goal must be held, `turn`, 9 × 7, 11 apart: snow, or the side's light when it was held, `turn-held`. A rival who holds enough has the same banner in his colour, counted from his end of the bar, his turns left of it.
 - **Income**, `income`: as many plates as the goal asks for, 20 × 17, each with the sign. Lit by what comes in each turn, so a `+` as in the store stands before them. The banner hangs from the last one.
 
 **Store**, `store`: ore, then energy. Stock in night, next turn in snow. If the energy will not do, its sign is the broken one. It is that of the chosen realm. Nothing chosen: of the only realm; with several realms it is not there.
@@ -253,6 +253,8 @@ Everything the game writes. Short, small words, two short sentences at most. One
 | Score | Turns 11, good is 9. Units lost 2. Bases lost 0. Score. Coin. You get |
 | Loss | Blue held 49 of 81 tiles for 3 turns. / Turn 8: rank 2 took your last base. No free tile was left for a new one. |
 | Goal, tapped, and in the pause | Hold 49 of 81 tiles for 3 turns. You hold 27. / Make 12 ore a turn. You make 7. |
+| The turn begins, or a command brought it | Blue wins in 2 turns. Take more land than he can take back. / Enough land. Hold it for 2 more turns, then you win. / Blue lost his base. Good: some of his ore is yours. He founds a new one. / Blue is cut in two. 1 ore more for him. Good if his units starve there. / Your land is cut. Each part has its own base and store. Join them. |
+| Unit lost, Land lost, Base moved, tapped | 2 tiles were yours a turn ago. / 1 unit is gone. / 1 base fell. A new one stands here. |
 | Pause | Sound, Motion, Rival, Guide |
 | Map, closed | Win {name} first. / Win 7 planets. You have 5. |
 | Guide | `docs/play.md`, "The guide" |
