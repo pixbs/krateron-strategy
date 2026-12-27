@@ -135,8 +135,8 @@ Eight systems, 16 planets. Picture: [phone](interface/map-phone.png), [desktop](
 | Galena | Takachiho | Ore wins, not land | Deep drill | 4, 31 | blue greedy 30, Drill, Harvest, Deep drill; he can learn Rank 2 | 12 ore a turn | Blue has 60 % for 3 turns | 15 |
 | Granite | Detunata | A tower guards | Tower | 4, 30 | blue short 40, Tower | 60 % for 3 turns | Rank 1 stands before the tower while Blue grows | 11 |
 | Granite | Tojinbo | A high tower stops rank 2 | High tower | 4, 37 | blue greedy 40, Tower, High tower | the same | The same, one rank higher | 12 |
-| Obsidian | Svartifoss | Two rivals, who also fight each other | Free play | 5, 80, a ring around a sea | yellow random 40, green short 40, Drill each | the same | One of them eats the other | 18 |
-| Obsidian | Postpile | A mountain in the middle | Size 6 in free play | 5, 72 | two: short 60, Rank 2 and Panels | the same | The other two meet behind the mountain first | 20 |
+| Obsidian | Svartifoss | Two rivals, who also fight each other | Free play | 5, 81, a ring around a sea | yellow short 40, green greedy 20, Drill each; both can learn Rank 2 | the same | One of them eats the other | 29 |
+| Obsidian | Postpile | A mountain in the middle | Size 6 in free play | 5, 72 | yellow greedy 40, green short 60, Rank 2 and Panels each | the same | The other two meet behind the mountain first | 32 |
 | Gabbro | Aldeyjar | One wide way, one thin | A third rival in free play | 5, 70 | blue greedy 40, Rank 2, Tower | the same | The thin way was left open | 18 |
 | Gabbro | Jusangjeolli | Three arms, one middle | The sharpest rivals in free play | 6, 100 | two: greedy 50, one tier 1 each | the same | The middle is lost | 22 |
 | Krateron | Krateron | All four colours, one organ | The end of the story, the title in full light | 6, 120 | yellow, green, blue: greedy 50, one whole chain each | the same | One of three grows too large | 28 |
