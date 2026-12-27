@@ -8,6 +8,8 @@ publish.workspace = true
 [dependencies]
 game.workspace = true
 kit.workspace = true
+rivals.workspace = true
+rules.workspace = true
 
 [lints]
 workspace = true
