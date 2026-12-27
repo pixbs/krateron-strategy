@@ -26,6 +26,13 @@ const GLOW: f64 = 12.;
 /// Seconds from a picture to the next step, on a device that is too slow to draw each picture: two steps of a usual
 /// screen are missed.
 const SLOW: f64 = 0.034;
+/// Seconds in which a match opens: the whole planet stands there, then it comes near.
+const STANDS: f64 = 0.8;
+const COMES: f64 = 1.2;
+/// Seconds out to the whole planet, and back.
+const OUT: f64 = 0.3;
+/// Not so near is the whole planet.
+const WHOLE: f64 = 0.05;
 /// Points across a tile that a finger hits.
 const FINGER: f64 = 44.;
 
@@ -83,6 +90,8 @@ pub(crate) struct Stage {
     seen: View,
     /// Where to go back to from the whole planet.
     near: Option<View>,
+    /// Seconds since the match opened, as long as the planet comes nearer.
+    arrival: Option<f64>,
     /// Nobody has moved the planet yet.
     untouched: bool,
     /// Degrees further round than it opens, and the part of the way nearer.
@@ -143,6 +152,7 @@ impl Stage {
             picture: Picture::new(0, 0, Tone::Glacier),
             seen: View::default(),
             near: None,
+            arrival: None,
             untouched: true,
             aside: (0., 1.),
             chosen: None,
@@ -225,26 +235,28 @@ impl Stage {
         [right, cross(middle, right), middle].map(|way| small(self.back.of(way)))
     }
 
-    /// Out to the whole planet, or back to where it was before.
-    pub fn whole(&mut self, out: bool) {
-        let view = self.control.view();
-        let near = self.near.take();
-        let to = if out {
-            self.near = near.or(Some(view));
-            Some(View { zoom: 0., ..view })
+    /// Out to the whole planet, and from there back to where it was before.
+    pub fn whole(&mut self) {
+        let view = self.control.heads();
+        let to = if view.zoom > WHOLE {
+            self.near = Some(view);
+            View { zoom: 0., ..view }
         } else {
-            near
+            self.near.take().unwrap_or(View { zoom: 1., ..view })
         };
-        if let Some(to) = to {
-            (self.untouched, self.hurry) = (false, 1);
-            self.control.fly(to);
-        }
+        (self.untouched, self.hurry) = (false, 1);
+        self.control.fly_in(to, OUT);
+    }
+
+    /// The match opens: the whole planet first. With less motion it is near at once.
+    pub fn arrive(&mut self) {
+        self.arrival = Some(0.);
     }
 
     /// The planet still comes nearer at the start of a match: no column stands. All input is handed to `tap` then. A
     /// touch ends it there, and that finger gives no tile.
     pub fn arrives(&self) -> bool {
-        false
+        self.arrival.is_some()
     }
 
     /// The planet turns by the least that shows what is wanted.
@@ -270,6 +282,14 @@ impl Stage {
     /// The same, but a tap on the sky is told apart from no tap.
     pub fn tap(&mut self, input: Input) -> Option<Tap> {
         let room = self.room?;
+        if self.arrives() {
+            if matches!(input, Input::Press { .. } | Input::Wheel { .. } | Input::Key(_)) {
+                self.arrival = None;
+                self.control.jump(self.opens(1.));
+            }
+            self.mouse |= matches!(input, Input::Hover { .. });
+            return None;
+        }
         let to = |x: f32, y: f32| (x - room.x as f32, y - room.y as f32);
         if matches!(input, Input::Press { .. } | Input::Wheel { .. } | Input::Key(_)) {
             (self.untouched, self.hurry) = (false, 1);
@@ -324,6 +344,13 @@ impl Stage {
                 self.control.jump(View { lon: view.lon + east, ..view });
             }
         }
+        if let Some(time) = self.arrival {
+            // The first picture of a planet takes long: that is no part of the way.
+            let time = if still { STANDS + COMES } else { time + seconds.min(0.1) };
+            let part = ((time - STANDS) / COMES).clamp(0., 1.);
+            self.arrival = (part < 1.).then_some(time);
+            self.control.jump(self.opens(part * part * (3. - 2. * part)));
+        }
         self.reveal(room.frame);
         let beat = |time: f64| (time * GLOW + 1e-6).floor();
         let before = beat(self.time);
@@ -371,7 +398,7 @@ impl Stage {
 
     /// Seconds until the next step is wanted; none if nothing moves by itself.
     pub fn next(&self) -> Option<f64> {
-        if self.stale || self.control.moves() || self.globe.changes() {
+        if self.stale || self.arrives() || self.control.moves() || self.globe.changes() {
             return Some(0.);
         }
         (!self.still).then(|| ((self.time * GLOW + 1e-6).floor() + 1.) / GLOW - self.time)
@@ -804,6 +831,60 @@ mod tests {
                 assert!(way.dot(north) > 0.5, "level {}: a rival lies aside", level.id);
             }
         }
+    }
+
+    #[test]
+    fn a_match_shows_the_whole_planet_and_comes_down_until_a_finger_ends_it() {
+        let mut stage = Stage::new(&campaign()[16].first);
+        stage.arrive();
+        let steps = |stage: &mut Stage, seconds: f64| {
+            (0..(seconds * 20.) as u32).for_each(|_| _ = stage.step(0.05, room(), false));
+        };
+        steps(&mut stage, 0.75);
+        assert_eq!((stage.arrives(), stage.control.view()), (true, stage.opens(0.)));
+        steps(&mut stage, 1.3);
+        assert_eq!((stage.arrives(), stage.control.view()), (false, stage.opens(1.)));
+
+        let (x, y) = (130., 259.);
+        stage.arrive();
+        steps(&mut stage, 1.3);
+        assert!((0.1..0.9).contains(&stage.control.view().zoom));
+        assert_eq!(stage.tap(Input::Press { id: 1, x, y }), None);
+        assert_eq!((stage.arrives(), stage.control.view()), (false, stage.opens(1.)));
+        stage.tap(Input::Move { id: 1, x: x + 40., y });
+        assert_eq!(stage.tap(Input::Release { id: 1, x, y }), None, "that finger gives no tile");
+        steps(&mut stage, 0.1);
+        assert_eq!(stage.control.view(), stage.opens(1.));
+        stage.tap(Input::Press { id: 1, x, y });
+        assert!(matches!(stage.tap(Input::Release { id: 1, x, y }), Some(Tap::Tile(_))));
+
+        stage.arrive();
+        stage.step(0., room(), true);
+        assert_eq!((stage.arrives(), stage.control.view()), (false, stage.opens(1.)), "less motion");
+    }
+
+    #[test]
+    fn the_whole_planet_is_out_and_back_in_a_third_of_a_second() {
+        let mut stage = Stage::new(&campaign()[16].first);
+        stage.step(0., room(), false);
+        let steps = |stage: &mut Stage| {
+            (0..19).for_each(|_| _ = stage.step(1. / 60., room(), false));
+            assert!(!stage.control.moves());
+            stage.control.view().zoom
+        };
+        let near = stage.control.view();
+        stage.whole();
+        assert_eq!(steps(&mut stage), 0.);
+        stage.whole();
+        steps(&mut stage);
+        assert_eq!(stage.control.view(), near);
+        // Nearer by hand meanwhile: out again, not back.
+        stage.whole();
+        steps(&mut stage);
+        stage.tap(Input::Wheel { x: 130., y: 259., notches: 3. });
+        (0..60).for_each(|_| _ = stage.step(1. / 60., room(), false));
+        stage.whole();
+        assert_eq!(steps(&mut stage), 0.);
     }
 
     #[test]

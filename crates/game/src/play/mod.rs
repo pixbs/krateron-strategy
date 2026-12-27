@@ -148,6 +148,7 @@ impl Play {
     }
 
     fn ready(&mut self, shared: &mut Shared) {
+        let opens = matches!(self.begin, Some(Begin::Level { .. }));
         // The planet lies as at the start of its level, however far the match is.
         let first = match self.begin.take() {
             None => return,
@@ -165,6 +166,9 @@ impl Play {
             }
         };
         let stage = self.stage.insert(Stage::new(&first));
+        if opens {
+            stage.arrive();
+        }
         if let Some(Chosen::Tile(at)) = self.hand.chosen {
             stage.turn_to(at);
         }

@@ -606,7 +606,7 @@ pub(crate) fn eased(ms: f64) -> f64 {
     part * part * (3. - 2. * part)
 }
 
-/// The planet in hand on its way to where the match has it, `ms` after it was chosen. `time`: seconds it turned.
+/// The planet in hand on its way to where the match opens, `ms` after it was chosen. `time`: seconds it turned.
 pub(crate) fn nearer(stage: &mut Stage, picture: &mut Picture, zones: &Zones, ms: f64, time: f64) {
     let part = eased(ms);
     let [x, y, size] = square(zones, 2);
@@ -625,7 +625,7 @@ pub(crate) fn nearer(stage: &mut Stage, picture: &mut Picture, zones: &Zones, ms
     let left = way(x.into(), to.x.into()).round() as i32;
     let top = way(f64::from(y) - from.frame.above, to.y.into()).round() as i32;
     let east = (time * TURN + 180.).rem_euclid(360.) - 180.;
-    stage.aside(east * (1. - part), part);
+    stage.aside(east * (1. - part), 0.);
     Shot::take(stage, shown).draw(picture, left, top + shown.frame.above as i32);
 }
 
