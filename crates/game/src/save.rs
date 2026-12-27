@@ -61,7 +61,8 @@ impl Save {
 
     fn close(&mut self, key: &str, id: &str, lines: &[&str], levels: &[Level]) {
         let (id, easier) = id.strip_suffix(" easier").map_or((id, false), |id| (id, true));
-        let Some(level) = id.parse().ok().and_then(|id| levels.iter().find(|level| level.id == id)) else {
+        let Some(level) = id.parse().ok().and_then(|id: u32| levels.iter().find(|level| level.id == id))
+        else {
             return;
         };
         if key == "match" {
