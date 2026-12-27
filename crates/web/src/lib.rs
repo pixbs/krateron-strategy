@@ -4,7 +4,7 @@
 
 use std::cell::RefCell;
 
-use game::{Game, Input, Key, Output, Screen, Sound};
+use game::{Game, Input, Key, Output, Screen};
 
 struct Shell {
     game: Game,
@@ -155,14 +155,10 @@ pub extern "C" fn tap() -> u32 {
     with(|shell| shell.output.tap.take().map_or(0, u32::from))
 }
 
-/// Names of the sounds to start, one a line.
+/// The sounds to start: `Output::sound_text`.
 #[unsafe(no_mangle)]
 pub extern "C" fn sounds() -> *const u8 {
-    hand_over(with(|shell| {
-        let sounds: Vec<&str> =
-            std::mem::take(&mut shell.output.sounds).into_iter().map(Sound::name).collect();
-        sounds.join("\n")
-    }))
+    hand_over(with(|shell| shell.output.sound_text()))
 }
 
 /// The text to store. Length 0: nothing new.

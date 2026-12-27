@@ -90,6 +90,8 @@ pub struct Output {
     pub fresh: bool,
     /// Sounds to start now.
     pub sounds: Vec<Sound>,
+    /// Sounds of a rival, half as loud.
+    pub soft: Vec<Sound>,
     /// Strength of a tap of the phone's motor, 1 to 3.
     pub tap: Option<u8>,
     /// Text to store in place of the last one.
@@ -154,9 +156,7 @@ impl Game {
             self.shared.stale = true;
         }
         let mut output = std::mem::take(&mut self.shared.output);
-        if !self.shared.save.settings.sound {
-            output.sounds.clear();
-        }
+        output.settle(self.shared.save.settings.sound);
         output.fresh = frame.fresh;
         output.next = if self.shared.stale { Some(0.0) } else { frame.next };
         output

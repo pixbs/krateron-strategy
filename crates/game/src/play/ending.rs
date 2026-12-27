@@ -424,6 +424,7 @@ impl Ending {
     }
 
     fn tap(&mut self, shared: &mut Shared, item: Item) -> Ended {
+        shared.output.sounds.push(Sound::Tap);
         let place = shared.levels.iter().position(|level| level.id == self.level);
         let level = place.and_then(|place| shared.levels.get(place + usize::from(item == Item::Next)));
         let begun = match (item, level) {
