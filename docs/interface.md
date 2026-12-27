@@ -167,7 +167,7 @@ Everything the game writes. Numbers, signs and shapes do the rest.
 | Pause | Sound, Motion, Rival |
 | Levels 1 to 11 | the `line` of each level in `crates/rules/levels/campaign.txt` |
 | Levels 12 to 17 | Hold 60% of the land. Three turns. |
-| Spoken for people who do not see, never drawn | Undo, End turn, Pause, Play, Again, Levels, Unit, Rank up, Panels, Drill, Ore, Energy |
+| Spoken for people who do not see, never drawn | Undo, End turn, Pause, Play, Again, Levels, Unit, Rank up, Panels, Drill, Ore, Energy, Unit lost, Land lost, Base moved |
 
 Numbers of the store and the prices: big on a phone, else small. Heads: always big. Lines: always small. Contrast: night on glacier 6 to 1, snow on glacier 3 to 1, so snow only for numbers of the store.
 

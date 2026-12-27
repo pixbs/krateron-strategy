@@ -58,6 +58,10 @@ impl Motion {
     pub fn new(before: &State, after: &State, events: &[Event], still: bool) -> Self {
         let mut new = Self::from(before, after, still);
         if still {
+            // Where a unit only left nothing is to be seen.
+            let left =
+                |at: &TileId| events.iter().any(|e| matches!(e, Event::Moved { from, .. } if from == at));
+            new.flash.retain(|at| !left(at));
             return new;
         }
         let target =
@@ -165,10 +169,9 @@ impl Motion {
         self.picture() == self.long
     }
 
-    /// Seconds until the next picture.
-    #[allow(dead_code, reason = "whoever plays it comes with an issue of its own")]
-    pub fn next(&self) -> f64 {
-        (f64::from(self.picture()) + 1.) / BEAT - self.time
+    /// Seconds it takes in all.
+    pub fn long(&self) -> f64 {
+        f64::from(self.long) / BEAT
     }
 
     /// Puts the picture of this moment on the stage; after the last one that is the next state and nothing else.

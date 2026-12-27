@@ -13,7 +13,7 @@ pub(crate) mod teach;
 
 use kit::{Picture, Tone};
 use planet::build::marks::Marks;
-use rules::{Command, Purchase, State};
+use rules::{Command, Purchase, Side, State};
 
 use crate::match_::{Match, PLAYER};
 use crate::place::{Frame, Go, Place, Shared};
@@ -21,11 +21,15 @@ use crate::{Control, Input, Key};
 use ending::{Ended, Ending};
 use hand::Hand;
 use hud::{Chosen, Hud, Press, Touch, Zones};
+use lost::Loss;
 use pause::{Pause, Paused};
+use rival::Watch;
 use stage::{Room, Stage, Tap};
 
 /// Pictures a second while signs hop.
 const BEAT: f64 = 12.0;
+/// From when to when a rival calls who is about to win, in seconds of the player's turn.
+const CALLS: [f64; 2] = [0.3, 1.3];
 
 /// The match in `Shared::save`, as it is seen and played.
 pub(crate) struct Play {
@@ -35,6 +39,12 @@ pub(crate) struct Play {
     hand: Hand,
     hud: Hud,
     pause: Pause,
+    /// It is a rival's turn.
+    watch: Option<Watch>,
+    /// A rival who is about to win calls, and for how many seconds he does.
+    calls: Option<(Side, f64)>,
+    /// What was lost and looked at last, and how often in a row.
+    looked: Option<(Loss, usize)>,
     /// Somebody has won.
     ending: Option<Ending>,
     /// The planet with a thing on it that is not bought yet.
@@ -75,6 +85,9 @@ impl Play {
             hand,
             hud: Hud::new(),
             pause: Pause::default(),
+            watch: None,
+            calls: None,
+            looked: None,
             ending: None,
             ghost: None,
             changed: true,
@@ -116,6 +129,7 @@ impl Play {
             self.stage = Some(Stage::new(&level.first));
         }
         self.ending = None;
+        self.watch = None;
         self.stop();
     }
 
@@ -156,6 +170,15 @@ impl Play {
                 None
             }
             Press::Buy(what) => self.hand.buy(game, what),
+            Press::Look(loss) => {
+                let next = self.looked.filter(|(last, _)| *last == loss).map_or(0, |(_, count)| count + 1);
+                self.looked = Some((loss, next));
+                let tiles = loss.tiles(game.lost());
+                if let (Some(stage), false) = (&mut self.stage, tiles.is_empty()) {
+                    stage.turn_to(tiles[next % tiles.len()]);
+                }
+                None
+            }
         };
         self.act(shared, command);
     }
@@ -223,9 +246,17 @@ impl Play {
             Key::End if own => self.press(shared, Press::End),
             Key::Next if own => self.next(shared),
             Key::Accept if own => self.accept(shared),
+            Key::Accept | Key::End => {
+                if let (Some(watch), Some(stage)) = (&mut self.watch, &mut self.stage) {
+                    watch.hurry(stage);
+                }
+            }
             Key::Left | Key::Right | Key::Up | Key::Down => {
                 if let Some(stage) = &mut self.stage {
                     stage.input(Input::Key(key));
+                    if let Some(watch) = &mut self.watch {
+                        watch.touch(stage, Input::Key(key), None);
+                    }
                 }
             }
             _ => {}
@@ -287,7 +318,10 @@ impl Play {
         let Some(stage) = &mut self.stage else { return false };
         let had = self.ghost.is_some();
         if self.changed {
-            stage.show(game.state(), &self.hand.marks(game));
+            match self.watch.as_ref().and_then(Watch::motion) {
+                Some(motion) => motion.show(stage, &Marks::default()),
+                None => stage.show(game.state(), &self.hand.marks(game)),
+            }
             self.ghost = None;
         }
         let what = self.hud.pointed().or(self.hand.buying);
@@ -306,17 +340,33 @@ impl Play {
         true
     }
 
-    /// The rival's next command, one in each frame.
-    fn rival(&mut self, shared: &mut Shared) -> bool {
-        let Some(game) = &mut shared.save.playing else { return false };
-        if game.rival().is_none() {
+    /// The rival's turn goes on. True while it is his.
+    fn rival(&mut self, shared: &mut Shared, seconds: f64) -> bool {
+        let (Some(game), Some(stage)) = (&mut shared.save.playing, &mut self.stage) else { return false };
+        let his = |game: &Match| game.state().side != PLAYER && game.state().winner.is_none();
+        if !his(game) {
+            self.watch = None;
             return false;
         }
-        self.changed = true;
-        if game.state().side == PLAYER || game.state().winner.is_some() {
-            keep(shared);
+        let watch = self.watch.get_or_insert_default();
+        watch.step(game, stage, seconds, shared.save.settings.rival, shared.still);
+        if his(game) {
+            return true;
         }
-        true
+        self.watch = None;
+        self.looked = None;
+        self.changed = true;
+        self.calls = rival::calls(game.state()).map(|side| (side, 0.0));
+        keep(shared);
+        false
+    }
+
+    /// Once, after the stones of the player stand.
+    fn call(&mut self, seconds: f64) -> bool {
+        self.calls =
+            self.calls.map(|(side, time)| (side, time + seconds)).filter(|(_, time)| *time < CALLS[1]);
+        self.hud.calls = self.calls.filter(|(_, time)| *time >= CALLS[0]).map(|(side, _)| side);
+        self.calls.is_some()
     }
 }
 
@@ -386,7 +436,10 @@ impl Place for Play {
             Touch::Tap(press) => self.press(shared, press),
             Touch::Held => {}
             Touch::Past => {
-                if let Some(tap) = self.turn(&zones, input) {
+                let tap = self.turn(&zones, input);
+                if let (Some(watch), Some(stage)) = (&mut self.watch, &mut self.stage) {
+                    watch.touch(stage, input, tap);
+                } else if let Some(tap) = tap {
                     self.tap(shared, tap);
                 }
             }
@@ -414,7 +467,7 @@ impl Place for Play {
             }
             return Frame { fresh, next: ending.next(shared, stage), go: self.go.take() };
         }
-        let thinks = !paused && self.rival(shared);
+        let watches = !paused && self.rival(shared, seconds);
         let Some(game) = &shared.save.playing else {
             return Frame { go: Some(Go::Levels), ..Frame::default() };
         };
@@ -424,11 +477,13 @@ impl Place for Play {
         let mut fresh = self.planet(game, seconds, Room::of(&zones), still);
         fresh |= shared.stale || self.changed || self.moved || (!still && beat(self.time) != before);
         self.changed = false;
+        let calls = self.call(seconds);
         let view = self.hand.view(game);
         if !paused {
-            moves |= self.hud.step(&view, &zones, seconds, still);
+            moves |= calls | self.hud.step(&view, &zones, seconds, still);
         }
-        fresh |= moves;
+        // His edge grows and his way lies there longer and longer.
+        fresh |= moves || watches;
         self.moved = moves;
         if fresh && let Some(stage) = &self.stage {
             picture.tones.fill(Tone::Glacier);
@@ -441,12 +496,18 @@ impl Place for Play {
             } else {
                 let signs = signs::signs(game, &self.hand, self.hud.pointed());
                 signs::draw(picture, stage, &signs, (!still).then_some(beat(self.time) as u32));
+                if let Some(watch) = &self.watch {
+                    watch.draw_way(picture, stage);
+                }
                 self.hud.draw(picture, &view, &zones);
+                if let Some(watch) = &self.watch {
+                    watch.draw_edge(picture, still);
+                }
             }
         }
         let waits = match () {
-            () if thinks || !paused && game.state().winner.is_some() => Some(0.0),
-            () if moves => Some(1.0 / 60.0),
+            () if !paused && game.state().winner.is_some() => Some(0.0),
+            () if moves || watches => Some(1.0 / 60.0),
             () => None,
         };
         let planet = self.stage.as_ref().filter(|_| !paused).and_then(Stage::next);
@@ -467,7 +528,7 @@ impl Place for Play {
 
 #[cfg(test)]
 mod tests {
-    use rules::{Cover, Rank, Side, TileId, neighbours};
+    use rules::{Cover, Rank, TileId, neighbours};
 
     use super::*;
     use crate::Screen;
