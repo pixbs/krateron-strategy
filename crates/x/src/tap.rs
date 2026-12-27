@@ -43,14 +43,15 @@ struct Hand {
 
 impl Hand {
     fn new(level: &str) -> Result<Self, String> {
-        let known = rules::campaign().iter().any(|known| known.id.to_string() == level)
-            || level.parse().is_ok_and(|number| rules::Free::of(number).is_some());
-        let mut game = Game::new(Some(&format!("match {level}\n.\n")));
+        let number = level.parse().map_err(|_| format!("no such level: {level}"))?;
+        let known = rules::campaign().into_iter().find(|known| known.id == number);
+        let known = known.or_else(|| rules::Free::of(number).map(rules::Free::level));
+        let mut game = Game::level(&known.ok_or(format!("no such level: {level}"))?, false);
         game.input(Input::Still(true));
         game.input(Input::Screen(screen("phone")?));
         let mut hand = Self { game, log: Vec::new(), counts: [0; 3] };
         hand.rest();
-        if known { Ok(hand) } else { Err(format!("no such level: {level}")) }
+        Ok(hand)
     }
 
     fn play(&mut self, deed: &str, watched: bool) -> Outcome {
