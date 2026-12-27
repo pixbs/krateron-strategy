@@ -93,14 +93,14 @@ fn over(zones: &Zones) -> Room {
     Room { x: 0, y: 0, frame, point: zones.points.into() }
 }
 
-/// Where the next place has the planet, and whether it is seen as near as a match has it.
-fn there(to: Go, zones: &Zones) -> (Room, f64) {
+/// Where the next place has the whole planet.
+fn there(to: Go, zones: &Zones) -> Room {
     if to != Go::Map {
-        return (Room::of(zones), 1.);
+        return Room::of(zones);
     }
     let [x, y, size] = square(zones, 2);
     let room = room(size, zones);
-    (Room { x, y: y - room.frame.above as i32, ..room }, 0.)
+    Room { x, y: y - room.frame.above as i32, ..room }
 }
 
 /// `part` of the way from one room to the other.
@@ -138,9 +138,9 @@ impl Place for Title {
             self.leaves = Some(AWAY);
         }
         let part = (self.leaves.unwrap_or(0.) / AWAY).min(1.);
-        let (to, near) = there(self.to, &zones);
+        let to = there(self.to, &zones);
         let part = part * part * (3. - 2. * part);
-        self.stage.aside(0., near * part);
+        self.stage.aside(0., 0.);
         let turned = self.stage.step(seconds, between(over(&zones), to, part), still);
         let moves = self.leaves.is_some() || !still && before < RISEN + 400.;
         let fresh = shared.stale || turned || moves;
@@ -206,7 +206,8 @@ mod tests {
         // The match begins with a new stage: nothing may jump.
         let (shared, _, picture) = first;
         let mut stage = Stage::new(&shared.levels[0].first);
-        stage.step(0., Room::of(&Zones::new(&shared.screen)), true);
+        stage.arrive();
+        stage.step(0., Room::of(&Zones::new(&shared.screen)), false);
         let mut opened = shared.screen.picture();
         stage.draw(&mut opened);
         let differ = picture.tones.iter().zip(&opened.tones).filter(|(a, b)| a != b).count();

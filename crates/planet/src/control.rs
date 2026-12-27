@@ -118,6 +118,11 @@ impl Control {
         self.view
     }
 
+    /// Where it comes to rest if nobody touches it.
+    pub fn heads(&self) -> View {
+        self.flight.as_ref().map_or(View { zoom: self.goal, ..self.view }, |flight| flight.to)
+    }
+
     /// Whether [`Control::step`] has to be called for the next picture.
     pub fn moves(&self) -> bool {
         !self.fingers.is_empty()
@@ -283,8 +288,16 @@ impl Control {
         self.fly(self.sight_of(tiles));
     }
 
-    /// Flies the shortest way to this view.
+    /// Flies the shortest way to this view, the longer the farther it is.
     pub fn fly(&mut self, to: View) {
+        let from = self.view;
+        let turn = acos(direction(from).dot(direction(to)).into()).to_degrees();
+        let way = (turn / 90.).hypot((to.zoom - from.zoom) * 0.8);
+        self.fly_in(to, 0.7 + 0.5 * way.min(1.));
+    }
+
+    /// The same in so many seconds.
+    pub fn fly_in(&mut self, to: View, seconds: f64) {
         if !self.fingers.is_empty() && self.press.is_none() {
             return; // the hand knows better
         }
@@ -292,10 +305,8 @@ impl Control {
         if self.still || from == to {
             return self.jump(to);
         }
-        let turn = acos(direction(from).dot(direction(to)).into()).to_degrees();
-        let way = (turn / 90.).hypot((to.zoom - from.zoom) * 0.8);
         self.rest();
-        self.flight = Some(Flight { from, to, done: 0., seconds: 0.7 + 0.5 * way.min(1.) });
+        self.flight = Some(Flight { from, to, done: 0., seconds });
     }
 
     /// This view at once.

@@ -575,7 +575,8 @@ mod tests {
         }
         assert_eq!(go, Some(Go::Play { level: 12, hard: false }));
         let mut stage = Stage::new(&campaign()[11].first);
-        stage.step(0., Room::of(&Zones::new(&PHONE)), true);
+        stage.arrive();
+        stage.step(0., Room::of(&Zones::new(&PHONE)), false);
         let mut opens = PHONE.picture();
         stage.draw(&mut opens);
         // The camera comes to rest within a pixel, so some edges differ.

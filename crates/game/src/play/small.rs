@@ -27,8 +27,6 @@ pub(crate) struct Small {
     spots: Vec<Spot>,
     /// The finger that came down on it.
     held: Option<u32>,
-    /// The planet is seen whole.
-    whole: bool,
 }
 
 #[derive(PartialEq)]
@@ -84,8 +82,7 @@ impl Small {
             _ => return false,
         };
         if taps {
-            self.whole = !self.whole;
-            stage.whole(self.whole);
+            stage.whole();
         }
         true
     }
