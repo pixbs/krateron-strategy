@@ -54,7 +54,10 @@ pub(crate) fn signs(game: &Match, hand: &Hand, pointed: Option<Purchase>) -> Vec
         if allows(&[Purchase::Rank2, Purchase::Rank3]) {
             let own_rank = state.tiles[at].unit.map(|unit| own(rank(unit.rank), Moves::Not)(&at));
             signs.extend(own_rank);
-            signs.extend(ways.closed.iter().map(|(at, needs)| own(rank(*needs), Moves::Not)(at)));
+            // Nor is rank 3 where it cannot be had.
+            let known = |(_, needs): &&(TileId, Rank)| *needs < Rank::Three || allows(&[Purchase::Rank3]);
+            let closed = ways.closed.iter().filter(known);
+            signs.extend(closed.map(|(at, needs)| own(rank(*needs), Moves::Not)(at)));
         }
         taken.push(at);
         taken.extend(signs.iter().map(|sign| sign.at));
@@ -79,11 +82,11 @@ pub(crate) fn signs(game: &Match, hand: &Hand, pointed: Option<Purchase>) -> Vec
     signs
 }
 
-/// `beat`: the picture of 12 a second. None: nothing moves.
-pub(crate) fn draw(picture: &mut Picture, stage: &Stage, signs: &[Sign], beat: Option<u32>) {
+/// `beat`: the picture of 12 a second. None: nothing moves. `high`: how many times higher a sign hops.
+pub(crate) fn draw(picture: &mut Picture, stage: &Stage, signs: &[Sign], beat: Option<u32>, high: i32) {
     for sign in signs {
         let lift = match (sign.moves, beat) {
-            (Moves::Hops, Some(beat)) => motion::hop(beat, sign.at as u32),
+            (Moves::Hops, Some(beat)) => high * motion::hop(beat, sign.at as u32),
             (Moves::Flickers, Some(beat)) if !motion::flicker(beat) => continue,
             _ => 0,
         };
