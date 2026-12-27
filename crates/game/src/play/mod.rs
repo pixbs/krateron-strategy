@@ -336,6 +336,10 @@ impl Play {
             }
             Touched::Refused => shared.output.sounds.push(Sound::No),
             Touched::Learn(command) => self.act(shared, Some(command)),
+            Touched::Back => {
+                shared.output.sounds.push(Sound::Tap);
+                self.close();
+            }
         }
         true
     }
@@ -462,11 +466,11 @@ impl Play {
         let own = game.state().side == PLAYER && game.state().winner.is_none();
         match key {
             Key::Next | Key::Accept if self.tree.is_open() => {
-                let touched = if key == Key::Next { self.tree.next(game) } else { self.tree.learn(game) };
+                let touched = if key == Key::Next { self.tree.next_skill() } else { self.tree.learn(game) };
                 self.learn(shared, touched);
             }
             Key::Left | Key::Right | Key::Up | Key::Down if self.tree.is_open() => {
-                let touched = self.tree.go(game, key);
+                let touched = self.tree.go(key);
                 self.learn(shared, touched);
             }
             Key::Undo | Key::End if self.tree.is_open() => {}
@@ -762,7 +766,7 @@ impl Place for Play {
         self.changed = false;
         let calls = self.call(seconds);
         if !paused {
-            moves |= self.tree.step(seconds, still);
+            fresh |= self.tree.step(game, &zones, seconds, still);
         }
         let view = self.view(game);
         if !paused {
@@ -841,8 +845,13 @@ impl Place for Play {
             () => None,
         };
         let planet = self.stage.as_ref().filter(|_| !paused).and_then(Stage::next);
-        let parts =
-            [self.teach.next(game), self.line.next(), self.small.next(shared), self.talk.next(shared)];
+        let parts = [
+            self.tree.next(),
+            self.teach.next(game),
+            self.line.next(),
+            self.small.next(shared),
+            self.talk.next(shared),
+        ];
         let parts = parts.into_iter().filter(|_| !paused);
         let next = [waits, planet].into_iter().chain(parts).flatten().reduce(f64::min);
         Frame { fresh, next, go: self.go.take() }
@@ -855,11 +864,7 @@ impl Place for Play {
             _ if let Some(ending) = &self.ending => ending.controls(&zones),
             _ if self.arrives() => Vec::new(),
             _ if self.talk.speaks() => self.talk.controls(&zones),
-            Some(game) if self.tree.is_open() => {
-                let mut controls = self.tree.controls(game, &zones);
-                controls.extend(self.hud.controls(&self.view(game), &zones));
-                controls
-            }
+            Some(game) if self.tree.is_open() => self.tree.controls(game, &zones),
             Some(game) => {
                 let tiles =
                     |stage| controls::tiles(controls::stops(game, &self.hand), game.state().n, stage, &zones);

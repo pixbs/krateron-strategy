@@ -101,11 +101,11 @@ pub(crate) struct Ending {
 
 /// What a planet gives, as its plate shows it.
 pub(crate) struct Gift {
-    stands: &'static Sprite,
+    pub stands: &'static Sprite,
     sign: Option<&'static Sprite>,
     side: Side,
     pub name: &'static str,
-    line: &'static str,
+    pub line: &'static str,
 }
 
 fn sprite(sheet: Sheet, name: &str) -> &'static Sprite {

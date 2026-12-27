@@ -42,8 +42,9 @@ const EDGE: u32 = 3;
 const FLASH: u32 = 3;
 /// When a unit has arrived.
 const ARRIVED: u32 = 6;
-/// So far above what stands on the tile.
+/// So far above what stands on the tile, and how high the plate is.
 const ABOVE: i32 = 3;
+const HIGH: i32 = 15;
 
 /// What is shown: a state, the tile in the middle, up to three commands.
 struct Play {
@@ -317,7 +318,7 @@ impl Turn {
             }
             Command::Move { to, .. } => (to, ARRIVED),
             Command::Learn(base, skill) => {
-                let mut words = vec![(String::new(), drawing(skill).0)];
+                let mut words = vec![(String::new(), drawing(skill))];
                 if play.tells.contains(&base) {
                     words.extend(spoken(self.change()));
                 }
@@ -527,18 +528,17 @@ impl Shown {
             }
         }
         if let Some((_, to, rank)) = turn.refused.filter(|_| beat >= EDGE)
-            && let (Some([x, y]), Some(sign)) =
-                (self.stage.at(to, 0.), Sheet::Signs.sprite(signs::rank(rank)))
+            && let Some([x, y]) = self.stage.at(to, 0.)
         {
-            let paint = Paint { side: turn.before.side as u8, ..Paint::default() };
-            sign.draw(picture, x - sign.width / 2, y - sign.height / 2 - hop(EDGE), paint);
+            // By its name too: two bars alone are read as a pause.
+            let needs = (format!("Rank {}", rank as u8), signs::rank(rank));
+            plate(picture, &[needs], [x, y + HIGH / 2 - hop(EDGE)]);
         }
     }
 }
 
 /// Numbers and signs on a plate, as a column has them. `x` is the middle, `y` the lower edge.
 fn plate(picture: &mut Picture, words: &[(String, &'static str)], [x, y]: [i32; 2]) {
-    const HIGH: i32 = 15;
     let parts = || words.iter().filter_map(|(word, sign)| Some((word, Sheet::Signs.sprite(sign)?)));
     let gap = |word: &str| if word.is_empty() { 0 } else { text::width(word, false) + 2 };
     let wide: i32 = parts().map(|(word, sign)| gap(word) + sign.width + 4).sum::<i32>() + 2;
