@@ -4,7 +4,7 @@
 
 `node art/interface/run.mjs shoot` draws all pictures in `docs/interface` again, about 15 seconds. Do it after a change to `art/planet-js`, above all to the striders. With names it draws only those: `shoot turn phone`.
 
-Needs Node 22 and Edge or Chrome.
+Needs Node 22 and Edge or Chrome. Pictures were made on Windows. A Mac draws the planet with other pixels: there, name the screens to draw.
 
 | File | What |
 |---|---|
