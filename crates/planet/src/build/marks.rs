@@ -4,7 +4,7 @@
 use super::materials::Stuff;
 use super::mesh::{Maker, Stroke, Top};
 use super::sphere::{Point2, inset, length, lerp, sub};
-use super::units::{pair, spot};
+use super::units::{sizes, spot};
 use super::world::World;
 use crate::Colour;
 
@@ -86,8 +86,7 @@ fn ring(world: &World, maker: &mut Maker, id: usize, inside: f64, look: Stroke) 
 
 /// A stone of shade where a unit would stand.
 fn stone(world: &World, maker: &mut Maker, id: usize) {
-    let [near, far] = pair("stone");
-    maker.on(&world.tiles[id]).stamp(spot(world, id), near, far);
+    maker.on(&world.tiles[id]).stamp(spot(world, id), sizes("stone"));
 }
 
 /// The piece of a tile in the outline of its realm, each edge with as many cuts as the side has sides before it.

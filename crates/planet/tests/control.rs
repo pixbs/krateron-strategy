@@ -242,3 +242,18 @@ fn a_tap_on_a_tower_gives_the_tile_it_stands_on() {
     control.shift(1, 106., 100.);
     assert_eq!(control.release(1), None, "a mouse that moved 6 points");
 }
+
+#[test]
+fn the_size_of_a_unit_changes_later_going_out_than_going_in() {
+    let at = |scale: f64, last: Option<&Camera>| {
+        let radius = radius(6) as f32;
+        let whole = Camera::new(View::default(), radius, PHONE, None).scale;
+        let zoom = (scale / f64::from(whole)).ln() / (3. / f64::from(whole)).ln();
+        Camera::new(View { zoom, ..View::default() }, radius, PHONE, last)
+    };
+    let [near, large] = [at(2.6, None), at(2.75, None)];
+    assert_eq!([near.size, large.size], [1, 0]);
+    assert_eq!(at(2.6, Some(&near)).size, 1);
+    assert_eq!(at(2.6, Some(&large)).size, 0);
+    assert_eq!([at(2.45, Some(&large)).size, at(2.1, Some(&large)).size], [1, 2]);
+}

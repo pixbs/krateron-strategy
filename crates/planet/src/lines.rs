@@ -7,9 +7,6 @@ use crate::sight::Sight;
 use crate::steps::{Field, GLACIER, NIGHT, SHADE, SNOW, colour};
 use crate::{Line, Stamp, Vec3};
 
-/// From so many pixels per unit the near one of two drawings is shown.
-const CLOSE: f32 = 2.2;
-
 /// What the lines are drawn over.
 pub struct Canvas<'a> {
     pub near: &'a Field<f32>,
@@ -198,7 +195,7 @@ impl Canvas<'_> {
             if tile.up.dot(tile.look) <= 0. {
                 continue;
             }
-            let drawing = if camera.scale < CLOSE { stamp.far } else { stamp.near };
+            let drawing = stamp.sizes[camera.size];
             let foot = sight.whole(spot.x, spot.y, tile);
             let slope = tile.up.dot(camera.toward).max(0.1);
             for (row, pixels) in drawing.pixels.chunks_exact(drawing.width).enumerate() {

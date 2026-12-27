@@ -327,13 +327,13 @@ pub(super) fn top(world: &World, maker: &mut Maker, moves: &[Move], right: Vec3)
                 let picture = if left { 5 - picture % 6 } else { picture % 6 };
                 let flies = way.get(i + 1).is_some_and(|to| !world.tiles[way[i]].beside.contains(to));
                 let pose = if flies { Pose::Ready(0) } else { Pose::Walking(picture) };
-                let [near, far] = units::drawings(Unit { rank: *rank, pose });
+                let sizes = units::drawings(Unit { rank: *rank, pose });
                 let part = gone - i as f64;
                 let ends = [i, (i + 1).min(way.len() - 1)].map(|i| world.tiles[way[i]].ground.up);
                 let up = if flies { arc(world, ends, part) } else { 0. };
                 let at = lerp(from, to, part);
                 let at = small(add(at, mul(unit(at), up)));
-                maker.mesh.stamps.push(Stamp { at, tile: way[i] as u16, near, far });
+                maker.mesh.stamps.push(Stamp { at, tile: way[i] as u16, sizes });
             }
             Move::Stand { at, unit } => units::unit(world, maker, *at, *unit),
             Move::Rise { .. } | Move::Fall { .. } | Move::Dark { .. } => {}

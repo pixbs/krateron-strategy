@@ -161,8 +161,8 @@ pub struct Stamp {
     /// Where it stands on the ground.
     pub at: Vec3,
     pub tile: u16,
-    pub near: &'static Drawing,
-    pub far: &'static Drawing,
+    /// Large, near and far: [`crate::Camera::size`] says which one is seen.
+    pub sizes: [&'static Drawing; 3],
 }
 
 #[derive(Clone, Debug, Default)]
