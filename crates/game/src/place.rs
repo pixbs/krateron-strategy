@@ -80,10 +80,10 @@ pub(crate) fn first(shared: &Shared) -> Box<dyn Place> {
     open(Go::Title, shared)
 }
 
-pub(crate) fn open(go: Go, _shared: &Shared) -> Box<dyn Place> {
+pub(crate) fn open(go: Go, shared: &Shared) -> Box<dyn Place> {
     match go {
         Go::Title => Box::new(title::Title),
-        Go::Levels => Box::new(levels::Levels),
+        Go::Levels => Box::new(levels::Levels::new(&shared.levels, &shared.save)),
         Go::Play(level) => Box::new(play::Play::start(level)),
     }
 }
