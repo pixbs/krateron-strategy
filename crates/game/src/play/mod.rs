@@ -808,10 +808,12 @@ impl Place for Play {
                 if let Some(watch) = &self.watch {
                     watch.draw_way(picture, stage);
                 }
-                self.hud.draw(picture, &view, &zones);
+                let [left, right] = self.hud.draw(picture, &view, &zones);
                 if !self.covered() {
-                    self.small.draw(picture, shared, &zones);
-                    self.line.draw(picture, &zones);
+                    let right = self.small.draw(picture, shared, &zones).unwrap_or(right);
+                    let aims = self.hand.aims(game);
+                    let seen = |spot| stage.under(spot).and_then(|tap| tap.tile).map_or(0, |at| aims[at]);
+                    self.line.draw(picture, &zones, [left, right], &seen);
                 }
                 self.hud.draw_columns(picture, &zones);
                 self.tree.draw(picture, game, &zones);

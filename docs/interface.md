@@ -84,7 +84,7 @@ The smallest column of the 15 screens that were tried is 52 CSS pixels wide.
 
 **Plate**: snow with a line of night around it, never a shadow, never a round corner. Words on it are night, 6 or more from its edge. It carries words, never a button.
 
-**Line**: a plate with the name of what is chosen, underlined, and one line, at most two rows on a phone and three lying. It comes and goes with the choice, at once. A tap that does nothing gets one too, for 3 s or until the next tap.
+**Line**: a plate with the name of what is chosen, underlined, and one line, at most two rows on a phone and three lying. It comes and goes with the choice, at once. It never lies over a rival's base, but for the roof: if it would, it stands upright beside the store, three rows or more if it has to, else above the columns. A tap that does nothing gets one too, for 3 s or until the next tap.
 
 **Whin**: a column at the left with the figure on it, `whin`, `whin-glad` or `whin-low`, and a plate at his right with a beak to him. Four rows at most, 34 letters a row on a phone. While he talks a red `play` in the lower corner of the plate goes on and off once a second: a tap anywhere goes on. On the screens of the end he stands there without it, and the columns beside him.
 

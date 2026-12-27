@@ -1,13 +1,14 @@
 //! The line below the store: what the chosen thing is, and why a tap did nothing.
 //! Its words: `docs/interface.md`, "Words". It names nothing this planet does not have.
 
+use kit::column;
 use kit::{Picture, Tone, plate, text};
 use rules::{
     Command, Cover, Event, Goal, Level, Purchase, Rank, Refusal, Side, Skill, State, Tile, TileId, Unit,
     apply, campaign, drill_gives, guard, learnable, needs, neighbours, reach,
 };
 
-use super::hand::Hand;
+use super::hand::{HIS_BASE, Hand};
 use super::hud::{Chosen, Press, Zones};
 use super::lost::Loss;
 use super::rival;
@@ -18,8 +19,16 @@ use crate::scenes::Scene;
 use crate::sound::Sound;
 use crate::{Control, Input};
 
+type Seen<'a> = &'a dyn Fn([i32; 2]) -> usize;
+
 /// From the edge of the plate to its words.
 const MARGIN: i32 = 7;
+/// Beside the store the plate is no narrower than this.
+const NARROW: i32 = 110;
+/// So much of a rival's base is its roof: who sees the rest knows it.
+const ROOF: usize = 200 * HIS_BASE;
+/// From the upper edge of the columns to above what stands on them.
+const THINGS: i32 = 48;
 /// Seconds the reason of a tap that did nothing stays.
 const STAYS: f64 = 3.0;
 
@@ -75,9 +84,10 @@ impl Line {
         new
     }
 
-    pub fn draw(&self, picture: &mut Picture, zones: &Zones) {
+    /// `sky`: from the store to what stands to its right. `seen`: how much a pixel counts that the plate would hide.
+    pub fn draw(&self, picture: &mut Picture, zones: &Zones, sky: [i32; 2], seen: Seen) {
         if let Some(words) = &self.shown {
-            draw(picture, place(zones), words);
+            draw(picture, clear(zones, sky, seen, words), words);
         }
     }
 
@@ -135,6 +145,28 @@ fn place(zones: &Zones) -> [i32; 3] {
     if zones.upright { [4, zones.top + 56, 190] } else { [4, 24, 178] }
 }
 
+/// Its usual place, else beside the store: what hides less of `seen`. If both hide more than a roof, also above the
+/// columns, where mostly own land lies.
+fn clear(zones: &Zones, [left, right]: [i32; 2], seen: Seen, words: &Words) -> [i32; 3] {
+    let usual @ [x, _, width] = place(zones);
+    let beside = [left + 6, zones.top + 27, (right - left - 12).min(width)];
+    let above = zones.height - column::up(zones.big, zones.bottom) - THINGS - height(words, width);
+    let hides = |at: &[i32; 3]| hides(*at, seen, words);
+    let fits = zones.upright && beside[2] >= NARROW;
+    let best = if fits && hides(&beside) < hides(&usual) { beside } else { usual };
+    if hides(&best) > ROOF {
+        [best, [x, above, width]].into_iter().min_by_key(hides).unwrap_or(best)
+    } else {
+        best
+    }
+}
+
+/// What the plate hides if it stands there.
+fn hides([x, y, width]: [i32; 3], seen: Seen, words: &Words) -> usize {
+    let spots = (y..y + height(words, width)).flat_map(|y| (x..x + width).map(move |x| [x, y]));
+    spots.map(seen).sum()
+}
+
 /// Where a finger hits the goal: above the pause sign.
 fn goal_place(zones: &Zones) -> [i32; 4] {
     let width = (zones.width - 24).min(217);
@@ -153,18 +185,28 @@ fn even(words: &str, room: i32) -> String {
     [apart, halves].into_iter().find(fits).unwrap_or(words.to_owned())
 }
 
+/// From the upper edge of the plate to its text.
+fn above(name: &str) -> i32 {
+    if name.is_empty() { MARGIN } else { 21 }
+}
+
+/// Of the plate with these words.
+fn height(Words { name, text }: &Words, width: i32) -> i32 {
+    let room = width - 2 * MARGIN;
+    above(name) + text::rows(&even(text, room), room) * text::line_height(false) + 3
+}
+
 /// The plate with these words. Gives its height.
-fn draw(picture: &mut Picture, [x, y, width]: [i32; 3], Words { name, text }: &Words) -> i32 {
+fn draw(picture: &mut Picture, [x, y, width]: [i32; 3], words: &Words) -> i32 {
+    let (Words { name, text }, height) = (words, height(words, width));
     let room = width - 2 * MARGIN;
     let text = even(text, room);
-    let (above, below) = if name.is_empty() { (MARGIN, 3) } else { (21, 3) };
-    let height = above + text::rows(&text, room) * text::line_height(false) + below;
     plate::plate(picture, [x, y, width, height]);
     if !name.is_empty() {
         text::line(picture, name, x + MARGIN, y + 6, false, Tone::Night);
         picture.fill(x + MARGIN, y + 17, text::width(name, false), 1, Tone::Night);
     }
-    text::words(picture, &text, x + MARGIN, y + above, room, Tone::Night);
+    text::words(picture, &text, x + MARGIN, y + above(name), room, Tone::Night);
     height
 }
 
@@ -648,6 +690,7 @@ mod tests {
     use rules::{legal, planets};
 
     use super::*;
+    use crate::play::stage::{Room, Stage};
     use crate::{Game, Screen};
 
     const PHONE: Screen = Screen { width: 780, height: 1688, density: 2.0, covered: [47.0, 0.0, 34.0, 0.0] };
@@ -669,6 +712,37 @@ mod tests {
                 text::width(name, false) > room || text::rows(text, room) > most + i32::from(name.is_empty())
             };
             assert_eq!(texts.iter().filter(long).collect::<Vec<_>>(), Vec::<&Words>::new());
+        }
+    }
+
+    /// As a match opens, and with his base brought into sight.
+    #[test]
+    fn it_leaves_the_base_of_a_rival_free() {
+        let low = [(1170, 1490, 2.), (1640, 2360, 2.), (1536, 2048, 2.)];
+        for (width, height, density) in [(1440, 900, 1.), (1100, 800, 1.)].into_iter().chain(low) {
+            let zones = Zones::new(&Screen { width, height, density, covered: [0.; 4] });
+            for planet in planets().iter().filter(|planet| [3, 4].contains(&planet.first.n)) {
+                let state = &planet.first;
+                let base = |at: &TileId| {
+                    state.tiles[*at].cover == Cover::Base && state.tiles[*at].side != Some(PLAYER)
+                };
+                for rival in (0..state.tiles.len()).filter(base) {
+                    let mut stage = Stage::new(state);
+                    stage.step(0., Room::of(&zones), true);
+                    if state.n == 4 {
+                        stage.turn_to(rival);
+                        stage.step(0., Room::of(&zones), true);
+                        stage.step(0., Room::of(&zones), true);
+                    }
+                    let his = |spot| stage.under(spot).is_some_and(|tap| tap.tile == Some(rival));
+                    let seen = |spot| usize::from(his(spot)) * HIS_BASE;
+                    let sky = [112, zones.width - if state.n == 4 { 51 } else { 20 }];
+                    for words in all() {
+                        let hidden = hides(clear(&zones, sky, &seen, &words), &seen, &words);
+                        assert!(hidden <= ROOF, "{} on {width} x {height}: {words:?}", planet.id);
+                    }
+                }
+            }
         }
     }
 
