@@ -18,6 +18,7 @@ mod sight;
 mod solid;
 mod steps;
 
+pub use build::Globe;
 pub use camera::{Camera, Detail, Frame, View};
 pub use control::{Control, between};
 pub use maths::Vec3;

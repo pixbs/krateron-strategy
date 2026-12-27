@@ -26,6 +26,7 @@ fn all() -> impl Iterator<Item = &'static Scene> {
         PARTS,
         title::SCENES,
         levels::SCENES,
+        play::stage::SCENES,
         play::hud::SCENES,
         play::hand::SCENES,
         play::motion::SCENES,

@@ -13,3 +13,215 @@ pub mod sphere;
 pub mod spires;
 pub mod units;
 pub mod world;
+
+use marks::{Marks, marks};
+use materials::Stuff;
+use mesh::{Maker, Top};
+use net::Net;
+use sphere::{Point3, SEA, inset, mul};
+use world::{Kind, Stand, World, small};
+
+use crate::{Camera, Control, Detail, Frame, Joints, Only, Painter, Planet, Scene, Vec3, View};
+
+/// A planet with all that stands on it and the picture of it. Builds and keeps the three layers.
+pub struct Globe {
+    stands: Vec<Stand>,
+    marks: Marks,
+    world: World,
+    net: Net,
+    ice: Vec<bool>,
+    planet: Planet,
+    ground: Maker,
+    sea: Maker,
+    top: Maker,
+    /// Pixels per unit for which the top was built; none if it has to be built anew.
+    scale: Option<f32>,
+    painter: Painter,
+    detail: Detail,
+    camera: Option<Camera>,
+}
+
+/// How far inside the edge of a tile its places lie that count as seen or hidden, and how many of the seven suffice.
+const INSIDE: f64 = 2.;
+const ENOUGH: usize = 4;
+/// Views that are tried for one that hides nothing: so many degrees apart, so far away.
+const STEP: f64 = 4.;
+const STEPS: i32 = 15;
+
+impl Globe {
+    /// `stands` has one entry for each tile of a planet of size n, by id. Land and sea stay as they are here.
+    pub fn new(n: usize, stands: Vec<Stand>) -> Self {
+        let world = World::new(n, &stands);
+        let mut sea = Maker::default();
+        let ice = sea::sea(&world, &mut sea);
+        let mut globe = Self::empty(world, ice);
+        globe.sea = sea;
+        globe.stands = stands;
+        globe.lay();
+        globe
+    }
+
+    /// A planet nobody has seen yet: dark, nothing but its tiles.
+    pub fn closed(n: usize) -> Self {
+        let tiles = 10 * n * n + 2;
+        let stands = vec![Stand { kind: Kind::Sea, side: 0, unit: None }; tiles];
+        let mut globe = Self::empty(World::new(n, &stands), vec![true; tiles]);
+        for tile in &globe.world.tiles {
+            // Frozen all over: between two plates on the water the painter draws the border black.
+            let deep = globe.world.radius + SEA;
+            let plate: Vec<Point3> = tile
+                .outline
+                .iter()
+                .map(|p| mul(*p, deep / globe.world.radius))
+                .map(|[x, y]| [x, y, SEA])
+                .collect();
+            let number = globe.sea.number();
+            let top = Top { number, joints: Joints::All, mid: Some([0., 0., SEA]), ..Top::default() };
+            globe.sea.on(tile).face(&plate, Stuff::Plate, top);
+        }
+        globe
+    }
+
+    fn empty(world: World, ice: Vec<bool>) -> Self {
+        Self {
+            stands: Vec::new(),
+            marks: Marks::default(),
+            planet: world.planet(&ice),
+            detail: Detail::new(world.tiles.len()),
+            world,
+            net: Net::default(),
+            ice,
+            ground: Maker::default(),
+            sea: Maker::default(),
+            top: Maker::default(),
+            scale: None,
+            painter: Painter::default(),
+            camera: None,
+        }
+    }
+
+    /// What stands there now and what the game says about it. Units and marks are a layer of their own, so the ground is
+    /// built anew only if something else changed.
+    pub fn show(&mut self, stands: Vec<Stand>, marks: Marks) {
+        let below = |s: &Stand| (s.kind, s.side);
+        let same = stands.iter().map(below).eq(self.stands.iter().map(below));
+        for (site, stand) in self.world.sites.iter_mut().zip(&stands) {
+            site.unit = stand.unit;
+        }
+        (self.stands, self.marks, self.scale) = (stands, marks, None);
+        if !same {
+            self.world = World::new(self.world.n, &self.stands);
+            self.planet = self.world.planet(&self.ice);
+            self.lay();
+        }
+    }
+
+    /// The ground and what is built on it, in the order of the original.
+    fn lay(&mut self) {
+        self.net.plan(&mut self.world);
+        let (world, maker) = (&self.world, &mut self.ground);
+        maker.clear();
+        land::land(world, maker);
+        city::build(world, maker);
+        panels::panels(world, maker);
+        spires::spires(world, maker);
+        net::build(world, maker);
+    }
+
+    /// The picture of a view. `glow`: whether light runs and the sea sways. `still`: nothing changes little by little.
+    pub fn paint(&mut self, view: View, frame: Frame, time: f32, glow: bool, still: bool) -> kit::Picture {
+        let camera = Camera::new(view, self.planet.radius, frame, self.camera.as_ref());
+        self.detail.follow(&camera, &self.planet, !still && self.camera.is_some());
+        if self.scale != Some(camera.scale) {
+            self.scale = Some(camera.scale);
+            self.top.clear();
+            marks(&self.world, &mut self.top, &self.marks, camera.scale.into());
+            units::units(&self.world, &mut self.top);
+        }
+        let camera = self.camera.insert(camera);
+        let layers = [&self.ground.mesh, &self.sea.mesh, &self.top.mesh];
+        self.painter.draw(&Scene { planet: &self.planet, layers, camera, detail: &self.detail, time, glow })
+    }
+
+    /// Moves the change between the near and the far drawing on; true if it needs a new picture.
+    pub fn step(&mut self, seconds: f32) -> bool {
+        self.detail.step(seconds)
+    }
+
+    /// Whether [`Globe::step`] has something to do.
+    pub fn changes(&self) -> bool {
+        self.detail.changing()
+    }
+
+    /// The tile at a pixel of the last picture.
+    pub fn pick(&self, x: i32, y: i32) -> Option<usize> {
+        self.painter.pick(x, y).map(usize::from)
+    }
+
+    /// The direction of a tile.
+    pub fn up(&self, id: usize) -> Vec3 {
+        self.planet.tiles[id].up
+    }
+
+    /// The nearest view, as near as now, that has all these tiles in the picture and no base or drill before them.
+    pub fn clear_view(&self, control: &Control, frame: Frame, tiles: &[usize]) -> Option<View> {
+        let ups: Vec<Vec3> = tiles.iter().map(|id| self.up(*id)).collect();
+        let walls = self.walls(tiles);
+        let from = control.view();
+        let mut ways: Vec<[i32; 2]> =
+            (-STEPS..=STEPS).flat_map(|i| (-STEPS..=STEPS).map(move |j| [i, j])).collect();
+        ways.sort_by_key(|[i, j]| i * i + j * j);
+        let level = crate::maths::cos(from.lat.to_radians()).max(0.2);
+        let view = |[i, j]: [i32; 2]| View {
+            lon: from.lon + f64::from(i) * STEP / level,
+            lat: (from.lat + f64::from(j) * STEP).clamp(-80., 80.),
+            ..from
+        };
+        ways.into_iter().map(view).find(|view| {
+            control.sees(*view, &ups) && {
+                let eye = Camera::new(*view, self.planet.radius, frame, None).eye;
+                tiles.iter().all(|id| self.shows(eye, *id, &walls))
+            }
+        })
+    }
+
+    /// The sides of the blocks that a base or a drill is from far away, for all that stand near these tiles.
+    fn walls(&self, tiles: &[usize]) -> Vec<Wall> {
+        let near = |id: usize| {
+            tiles.iter().any(|t| self.up(*t).dot(self.up(id)) * self.planet.radius > self.planet.radius - 25.)
+        };
+        let tall = |id: usize| matches!(self.world.sites[id].kind, Kind::Base | Kind::Drill) && near(id);
+        let mesh = &self.ground.mesh;
+        let faces = mesh.faces.iter().filter(|f| f.only == Only::Far && tall(f.tile.into()));
+        let wall = |f: &crate::Face| {
+            let points = &mesh.points[f.first as usize..][..f.count.into()];
+            Wall { tile: f.tile.into(), normal: f.normal, points: points.iter().map(|p| p.at).collect() }
+        };
+        faces.map(wall).collect()
+    }
+
+    fn shows(&self, eye: Vec3, id: usize, walls: &[Wall]) -> bool {
+        let tile = &self.world.tiles[id];
+        let ring = inset(&tile.outline, INSIDE);
+        let places = ring.iter().chain([&[0.; 2]]).map(|[x, y]| small(tile.ground.at([*x, *y, 0.1])));
+        let free = |p: &Vec3| !walls.iter().any(|wall| wall.tile != id && wall.stops(*p, eye));
+        places.filter(free).count() >= ENOUGH
+    }
+}
+
+struct Wall {
+    tile: usize,
+    normal: Vec3,
+    points: Vec<Vec3>,
+}
+
+impl Wall {
+    /// Whether it stands between a place and the eye.
+    fn stops(&self, place: Vec3, eye: Vec3) -> bool {
+        let way = eye - place;
+        let t = (self.points[0] - place).dot(self.normal) / way.dot(self.normal);
+        let hit = place + way * t;
+        let ends = self.points.iter().zip(self.points.iter().cycle().skip(1));
+        t > 0. && t < 1. && ends.clone().all(|(a, b)| (*b - *a).cross(hit - *a).dot(self.normal) >= 0.)
+    }
+}

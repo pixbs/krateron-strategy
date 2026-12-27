@@ -3,13 +3,14 @@
 use std::ops::Range;
 use std::thread;
 
+use game::first_view;
 use rivals::Mind;
 use rules::{
     Command, Cover, Event, Level, Logic, Purchase, Random, Rival, Side, State, TileId, apply, campaign,
     forecast, legal, neighbours, realm, start, useful,
 };
 
-use crate::Outcome;
+use crate::{Outcome, screen};
 
 /// Usual turns of levels 1 to 11, from the table in `docs/play.md`.
 const USUAL: [u32; 11] = [4, 4, 5, 6, 2, 4, 5, 7, 8, 9, 7];
@@ -90,6 +91,10 @@ pub fn run(words: &[&str]) -> Outcome {
         let (land, all) = in_reach(&level.first);
         let verdict = if land == all { "pass" } else { "fail" };
         println!("{:>5}  {:<43}  {verdict}", level.id, format!("land in reach: {land} of {all}"));
+        let view = first_view(&level.first, &screen("phone")?);
+        let verdict = if view.seen && view.farthest <= 50. && view.tile >= 44. { "pass" } else { "fail" };
+        let first = format!("first view: {:.0}° to a base, tile {:.0} points", view.farthest, view.tile);
+        println!("       {first:<43}  {verdict}");
         let games = games.unwrap_or(GAMES[usize::from(level.id as usize > USUAL.len())]);
         for (bot, played, faults) in judge(level, games) {
             let turns = |turns: Option<u32>| turns.map_or("-".into(), |turns| turns.to_string());
