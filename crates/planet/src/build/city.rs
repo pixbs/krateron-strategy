@@ -24,10 +24,7 @@ pub fn build(world: &World, maker: &mut Maker) {
         let key = format!("city {} {} {:?} {} {coast}", world.n, tile.id, site.kind, site.variant);
         match site.kind {
             Kind::Base => maker.keep(&key, |maker| {
-                let model = &MODELS[0];
-                // A tile that is too small for it gets it a little smaller.
-                let size = fit(tile, if coast { model.widest } else { model.reach }, 0.85);
-                near(maker.on(tile), tile, model, size, Stuff::Seal);
+                near(maker.on(tile), tile, &MODELS[0], base_size(world, tile), Stuff::Seal);
                 far_base(maker, tile);
             }),
             Kind::Drill => maker.keep(&key, |maker| {
@@ -40,18 +37,68 @@ pub fn build(world: &World, maker: &mut Maker) {
     }
 }
 
+/// A tile that is too small for a base gets it a little smaller.
+fn base_size(world: &World, tile: &Tile) -> f64 {
+    let coast = tile.beside.iter().any(|k| world.level(*k) < 0.);
+    fit(tile, if coast { MODELS[0].widest } else { MODELS[0].reach }, 0.85)
+}
+
+/// The ground around a house, as a wire finds it. Lengths run as in [`seen`].
+pub(super) struct Yard {
+    /// Where the light of the house touches the ground.
+    pub foot: Point2,
+    /// What is built, from above, each with its height.
+    pub solids: Vec<(Vec<Point2>, f64)>,
+}
+
+/// How many layouts of a drill there are.
+pub(super) fn layouts() -> usize {
+    MODELS.len() - 1
+}
+
+/// A drill has the same light near and far, a base has not.
+pub(super) fn yard(world: &World, id: usize, layout: usize, only: Only) -> Yard {
+    let (tile, site) = (&world.tiles[id], &world.sites[id]);
+    let base = site.kind == Kind::Base;
+    if base && only == Only::Far {
+        let k = far_size(tile);
+        let solid = |b: &Block| {
+            let (x, y, right, back) = (b.x * k, b.y * k, (b.x + b.w) * k, (b.y + b.d) * k);
+            (vec![[x, y], [right, y], [right, back], [x, back]], b.z)
+        };
+        return Yard { foot: vein(k), solids: BASE.iter().map(solid).collect() };
+    }
+    let model = &MODELS[if base { 0 } else { 1 + layout }];
+    let size = if base { base_size(world, tile) } else { site.size };
+    let lights = || model.lines.iter().filter(|line| line.look.glows).map(|line| &line.points);
+    // A vein in the ice ends at the wall where the light goes up.
+    let vein = lights().filter_map(|points| points.last()).rfind(|p| p[2] < LOW);
+    let foot = vein.or(lights().map(|points| &points[0]).find(|p| p[2] < LOW));
+    let solid = |shape: &Shape| {
+        let points: Vec<Point3> = shape.points.iter().map(|p| stand(*p, size)).collect();
+        let high = points.iter().map(|p| p[2]).fold(0., f64::max);
+        // The light may run under a bridge.
+        let built = shape.stuff != Stuff::Deck && high > 0.3;
+        built.then(|| (points.iter().map(|p| view(*p)).collect(), high))
+    };
+    Yard {
+        foot: view(stand(*foot.expect("a house has a light"), size)),
+        solids: model.faces.iter().filter_map(solid).collect(),
+    }
+}
+
 fn fit(tile: &Tile, reach: f64, least: f64) -> f64 {
     ((tile.room - 0.1) / reach).clamp(least, 1.)
 }
 
 /// To the right and away from the viewer in the main picture, as a place on the tile.
-fn seen([u, v]: Point2, z: f64) -> Point3 {
+pub(super) fn seen([u, v]: Point2, z: f64) -> Point3 {
     let cos30 = 3_f64.sqrt() / 2.;
     [u * cos30 - v * 0.5, u * 0.5 + v * cos30, z]
 }
 
 /// And back.
-fn view([x, y, _]: Point3) -> Point2 {
+pub(super) fn view([x, y, _]: Point3) -> Point2 {
     let cos30 = 3_f64.sqrt() / 2.;
     [x * cos30 + y * 0.5, y * cos30 - x * 0.5]
 }
@@ -371,17 +418,26 @@ const BASE: [Block; 5] = [
     Block { blue: true, owned: Some(2), ..block(-0.6, -5.2, 3, 2.2, 5.) },
 ];
 
-fn far_base(maker: &mut Maker, tile: &Tile) {
+fn far_size(tile: &Tile) -> f64 {
     let corner = |b: &Block| length([b.x.abs().max((b.x + b.w).abs()), b.y.abs().max((b.y + b.d).abs())]);
-    let k = fit(tile, BASE.iter().map(corner).fold(0., f64::max), 0.8);
+    fit(tile, BASE.iter().map(corner).fold(0., f64::max), 0.8)
+}
+
+/// Where the light of a base touches the ground far away.
+fn vein(k: f64) -> Point2 {
+    [-3.75 * k, BASE[0].y * k - 0.05]
+}
+
+fn far_base(maker: &mut Maker, tile: &Tile) {
+    let k = far_size(tile);
     let all = BASE.map(|b| Block { x: b.x * k, y: b.y * k, w: b.w * k, d: b.d * k, ..b });
     for block in &all {
         block.draw(maker, &all);
     }
     let [cliff, _, summit, ..] = all;
     // The light climbs the cliff, wide, and goes on to the summit a little further left.
-    let (x, left, wide) = (-3.75 * k, -4.8 * k, 1.3);
-    let (y, back) = (cliff.y - 0.05, summit.y - 0.05);
+    let ([x, y], left, wide) = (vein(k), -4.8 * k, 1.3);
+    let back = summit.y - 0.05;
     let (l, r) = ([x - wide / 2., y], [x + wide / 2., y]);
     let vein = [seen(l, 0.), seen(r, 0.), seen(r, cliff.z), seen(l, cliff.z)];
     maker.face(&vein, Stuff::Glow, Top { only: Only::Far, ..Top::default() });
