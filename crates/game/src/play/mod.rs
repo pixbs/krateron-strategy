@@ -13,7 +13,7 @@ pub(crate) mod teach;
 
 use kit::{Picture, Tone};
 use planet::build::marks::Marks;
-use rules::{Command, Purchase, Side, State, TileId};
+use rules::{Command, Event, Purchase, Side, State, TileId};
 
 use crate::match_::{Match, PLAYER};
 use crate::place::{self, Frame, Go, Place, Shared};
@@ -22,6 +22,7 @@ use ending::{Ended, Ending};
 use hand::Hand;
 use hud::{Chosen, Hud, Press, Touch, Zones};
 use lost::Loss;
+use motion::Motion;
 use pause::{Pause, Paused};
 use rival::Watch;
 use stage::{Room, Stage, Tap};
@@ -41,6 +42,8 @@ pub(crate) struct Play {
     hud: Hud,
     pause: Pause,
     teach: Teach,
+    /// What the player did last, as long as it moves.
+    moving: Option<Motion>,
     /// It is a rival's turn.
     watch: Option<Watch>,
     /// A rival who is about to win calls, and for how many seconds he does.
@@ -93,6 +96,7 @@ impl Play {
             hud: Hud::new(),
             pause: Pause::default(),
             teach: Teach::default(),
+            moving: None,
             watch: None,
             calls: None,
             looked: None,
@@ -146,9 +150,14 @@ impl Play {
     /// Gives a command of the player. Without one only the hand has changed.
     fn act(&mut self, shared: &mut Shared, command: Option<Command>) {
         self.changed = true;
+        self.moving = None;
         self.focus = None;
         let (Some(command), Some(game)) = (command, &mut shared.save.playing) else { return };
-        if game.send(command).is_ok() {
+        let before = game.state().clone();
+        if let Ok(mut events) = game.send(command) {
+            // Income is not seen on the planet: nobody waits for it.
+            events.retain(|event| !matches!(event, Event::Income { .. }));
+            self.moving = Some(Motion::new(&before, game.state(), &events, shared.still));
             self.teach.right();
             keep(shared);
         }
@@ -157,8 +166,10 @@ impl Play {
     fn press(&mut self, shared: &mut Shared, press: Press) {
         let Some(game) = &mut shared.save.playing else { return };
         self.hand.focus = None;
+        let mut back = None;
         let command = match press {
             Press::Undo => {
+                back = Some(game.state().clone());
                 game.undo();
                 self.hand = Hand::default();
                 keep(shared);
@@ -192,12 +203,16 @@ impl Play {
             }
         };
         self.act(shared, command);
+        if let (Some(before), Some(game)) = (back, &shared.save.playing) {
+            self.moving = Some(Motion::undo(&before, game.state(), shared.still));
+        }
     }
 
     /// The pause has opened: nothing stays in hand, for the match may begin anew.
     fn stop(&mut self) {
         self.hand = Hand::default();
         self.hud = Hud::new();
+        self.moving = None;
         self.focus = None;
         self.changed = true;
     }
@@ -235,6 +250,7 @@ impl Play {
     }
 
     fn tap(&mut self, shared: &mut Shared, tap: Tap) {
+        self.changed |= self.moving.take().is_some();
         let (Some(game), Some(stage)) = (&shared.save.playing, &mut self.stage) else { return };
         if game.state().side != PLAYER || game.state().winner.is_some() {
             return;
@@ -317,13 +333,16 @@ impl Play {
     fn planet(&mut self, game: &Match, seconds: f64, room: Room, still: bool) -> bool {
         let Some(stage) = &mut self.stage else { return false };
         let had = self.ghost.is_some();
+        self.changed |= self.moving.as_mut().is_some_and(|motion| motion.step(seconds));
         if self.changed {
-            match self.watch.as_ref().and_then(Watch::motion) {
-                Some(motion) => motion.show(stage, &Marks::default()),
-                None => stage.show(game.state(), &self.hand.marks(game)),
+            match (&self.moving, self.watch.as_ref().and_then(Watch::motion)) {
+                (Some(motion), _) => motion.show(stage, &self.hand.marks(game)),
+                (_, Some(motion)) => motion.show(stage, &Marks::default()),
+                _ => stage.show(game.state(), &self.hand.marks(game)),
             }
             self.ghost = None;
         }
+        self.moving = self.moving.take().filter(|motion| !motion.over());
         let what = self.hud.pointed().or(self.hand.buying);
         let with = what.and_then(|what| Some((what, self.hand.ghost(game, what)?)));
         let Some((what, with)) = with else {
@@ -465,7 +484,7 @@ impl Place for Play {
         // While the pause is open no time goes by in the match.
         let seconds = if paused { 0.0 } else { seconds };
         // The last move is seen before the end begins.
-        if self.ending.is_none() && !self.changed {
+        if self.ending.is_none() && !self.changed && self.moving.is_none() {
             self.ending = Ending::of(shared);
         }
         if !paused && let (Some(ending), Some(stage)) = (&mut self.ending, &mut self.stage) {
@@ -477,7 +496,9 @@ impl Place for Play {
             }
             return Frame { fresh, next: ending.next(shared, stage), go: self.go.take() };
         }
-        let watches = !paused && self.rival(shared, seconds);
+        // After its last picture comes the rival or the end.
+        let acts = !paused && self.moving.is_some();
+        let watches = !paused && !acts && self.rival(shared, seconds);
         let Some(game) = &shared.save.playing else {
             return Frame { go: Some(Go::Levels), ..Frame::default() };
         };
@@ -529,7 +550,7 @@ impl Place for Play {
         }
         let waits = match () {
             () if !paused && game.state().winner.is_some() => Some(0.0),
-            () if moves || watches => Some(1.0 / 60.0),
+            () if moves || watches || acts => Some(1.0 / 60.0),
             () => None,
         };
         let planet = self.stage.as_ref().filter(|_| !paused).and_then(Stage::next);
@@ -784,5 +805,39 @@ mod tests {
         assert!(bought > 0);
         let (_, raised) = win(4);
         assert!(raised > 0);
+    }
+
+    #[test]
+    fn a_move_is_seen_and_the_next_tap_does_not_wait_for_it() {
+        let mut table = Table::new(3);
+        table.shared.still = false;
+        let sees = |table: &mut Table| {
+            (0..20)
+                .take_while(|_| {
+                    table.play.frame(&mut table.shared, 0.1, &mut table.picture);
+                    table.play.moving.is_some()
+                })
+                .count()
+        };
+        let input = |table: &mut Table, [x, y]: [i32; 2]| {
+            let (id, x, y) = (1, x as f32 * 3.0 + 1.0, y as f32 * 3.0);
+            table.play.input(&mut table.shared, Input::Press { id, x, y });
+            table.play.input(&mut table.shared, Input::Release { id, x, y });
+        };
+        let unit = table.unit().unwrap();
+        let to = table.game().answers().ways(unit).unwrap().claim[0];
+        for at in [unit, to] {
+            let place = table.play.stage.as_ref().unwrap().at(at, 0.0).unwrap();
+            input(&mut table, place);
+        }
+        assert!(table.game().state().tiles[to].unit.is_some());
+        assert!((3..=10).contains(&sees(&mut table)));
+        let [x, y, ..] = table.control("Undo").unwrap();
+        input(&mut table, [x + 26, y + 12]);
+        assert!(table.game().state().tiles[unit].unit.is_some());
+        let place = table.play.stage.as_ref().unwrap().at(unit, 0.0).unwrap();
+        input(&mut table, place);
+        assert_eq!(table.play.hand.chosen, Some(Chosen::Unit(unit)));
+        assert!(table.play.moving.is_none());
     }
 }
