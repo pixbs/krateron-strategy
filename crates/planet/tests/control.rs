@@ -1,0 +1,197 @@
+//! What hands do with the planet, seen through the camera.
+
+#[allow(dead_code)]
+mod load;
+
+use planet::build::sphere::{radius, sphere};
+use planet::{Camera, Control, Frame, Painter, Scene, Vec3, View};
+
+const PHONE: Frame = Frame { width: 390, height: 844, above: 80., below: 180. };
+
+fn open(n: usize, view: View) -> Control {
+    Control::new(view, radius(n) as f32, PHONE, 1.)
+}
+
+fn camera(n: usize, control: &Control) -> Camera {
+    Camera::new(control.view(), radius(n) as f32, PHONE, None)
+}
+
+/// The ground under a place, in units from the middle of the planet.
+fn under(n: usize, control: &Control, [x, y]: [f32; 2]) -> Option<Vec3> {
+    let radius = radius(n) as f32;
+    camera(n, control).under(x, y, radius).map(|up| up * radius)
+}
+
+/// The middle of what the interface leaves free, and tiles around it: a tile is 11 units from its middle to a corner.
+fn spots(n: usize, control: &Control) -> [[f32; 2]; 5] {
+    let unit = camera(n, control).scale * if n == 2 { 0.6 } else { 1. };
+    [[0., 5.], [-18., -5.], [4., -10.], [-12., 19.], [16., 17.]]
+        .map(|[x, y]| [195. + x * unit, 372. + y * unit])
+}
+
+/// Gives the highest latitude of the view on the way.
+fn drag(control: &mut Control, a: [f32; 2], b: [f32; 2], steps: usize, seconds: f64) -> f64 {
+    let mut highest = 0_f64;
+    control.press(1, a[0], a[1], true);
+    for i in 1..=steps {
+        let t = i as f32 / steps as f32;
+        control.shift(1, a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t);
+        control.step(seconds / steps as f64);
+        highest = highest.max(control.view().lat.abs());
+    }
+    highest
+}
+
+/// Until nothing moves; the seconds it took.
+fn settle(control: &mut Control, rate: f64) -> f64 {
+    let mut seconds = 0.;
+    while control.moves() {
+        control.step(1. / rate);
+        seconds += 1. / rate;
+        assert!(seconds < 3., "it never stops");
+    }
+    seconds
+}
+
+#[test]
+fn the_ground_stays_under_the_finger() {
+    let mut near_poles = 0;
+    for n in 2..=6 {
+        for zoom in [0., 0.25, 0.5, 0.75, 1.] {
+            for lat in [-75., -50., 0., 50., 75.] {
+                let start = || open(n, View { lon: 170., lat, zoom });
+                let spots = spots(n, &start());
+                for (a, b) in spots.iter().flat_map(|a| spots.iter().map(move |b| (*a, *b))) {
+                    let mut control = start();
+                    let held = under(n, &control, a).unwrap();
+                    let highest = drag(&mut control, a, b, 30, 0.5);
+                    let there = under(n, &control, b).unwrap();
+                    // the view stops before the poles and never rolls, so no view has the ground around a pole far aside
+                    let aside = there.dot(camera(n, &control).right).abs();
+                    if highest > 83.9 || aside > held.x.hypot(held.z) {
+                        continue;
+                    }
+                    near_poles += usize::from(lat.abs() == 75.);
+                    let off = (there - held).length();
+                    assert!(
+                        off < 4.,
+                        "size {n}, zoom {zoom}, latitude {lat}, {a:?} to {b:?}: {off} units off"
+                    );
+                }
+            }
+        }
+    }
+    assert!(near_poles > 500, "{near_poles} drags near the poles");
+}
+
+#[test]
+fn the_ground_between_two_fingers_and_under_the_wheel_stays() {
+    for n in 2..=6 {
+        let start = || open(n, View { lon: 20., lat: 10., zoom: 0.3 });
+        let at = spots(n, &start())[4];
+        let held = under(n, &start(), at).unwrap();
+        let mut pinch = start();
+        pinch.press(1, at[0] - 40., at[1], true);
+        pinch.press(2, at[0] + 40., at[1], true);
+        for i in 1..=20 {
+            pinch.shift(1, at[0] - 40. - i as f32, at[1]);
+            pinch.shift(2, at[0] + 40. + i as f32, at[1]);
+        }
+        let mut wheel = start();
+        wheel.wheel(at[0], at[1], 2.);
+        settle(&mut wheel, 60.);
+        for (control, what) in [(pinch, "fingers"), (wheel, "wheel")] {
+            assert!(control.view().zoom > 0.5, "size {n}, {what}: {:?}", control.view());
+            let off = (under(n, &control, at).unwrap() - held).length();
+            assert!(off < 2., "size {n}, {what}: {off} units off");
+        }
+    }
+}
+
+#[test]
+fn a_swing_is_the_same_at_60_and_120_pictures() {
+    let swing = |rate: f64| {
+        let mut control = open(4, View::default());
+        drag(&mut control, [150., 372.], [240., 372.], (0.2 * rate) as usize, 0.2);
+        let left = control.view();
+        control.release(1);
+        let seconds = settle(&mut control, rate);
+        (left.lon - control.view().lon, seconds)
+    };
+    let ((far, seconds), (far_too, seconds_too)) = (swing(60.), swing(120.));
+    assert!(far > 20., "{far}");
+    assert!((0.7..1.5).contains(&seconds), "{seconds}");
+    assert!((far - far_too).abs() < 0.03 * far, "{far} and {far_too} degrees");
+    assert!((seconds - seconds_too).abs() < 0.05, "{seconds} and {seconds_too}");
+}
+
+#[test]
+fn a_flight_shows_both_bases() {
+    for n in 2..=6 {
+        for zoom in [0., 1.] {
+            for turn in 0..8 {
+                // two places 100 degrees apart, the first at the back
+                let (s, c) = (f32::to_radians(45. * turn as f32)).sin_cos();
+                let (far, near) = (f32::to_radians(100.)).sin_cos();
+                let bases = [Vec3::new(0., 0., -1.), Vec3::new(far * s, far * c, -near)];
+                let mut control = open(n, View { lon: 10., lat: 5., zoom });
+                control.fly_to(&bases);
+                let mut jump = open(n, View { lon: 10., lat: 5., zoom });
+                jump.jump_to(&bases);
+                let seconds = settle(&mut control, 60.);
+                assert_eq!(control.view(), jump.view());
+                assert!(seconds < 1.3);
+                let camera = camera(n, &control);
+                let sky = |up: Vec3| up.dot((camera.eye - up * radius(n) as f32).unit());
+                for base in bases {
+                    assert!(sky(base) > 0.15, "size {n}, zoom {zoom}, turn {turn}: {:?}", control.view());
+                }
+                control.fly_to(&bases);
+                assert!(!control.moves(), "what is in sight needs no flight");
+            }
+        }
+    }
+}
+
+#[test]
+fn a_tap_on_a_tower_gives_the_tile_it_stands_on() {
+    let world = load::world(include_bytes!("scenes/2.mesh"));
+    let shot = load::shot(include_bytes!("scenes/2-close.view"));
+    let (camera, detail) = load::stand(&shot, &world.planet);
+    let [ground, sea, top] = &world.layers;
+    let layers = [ground, sea, top];
+    let (planet, frame) = (&world.planet, shot.frame);
+    let mut painter = Painter::default();
+    painter.draw(&Scene { planet, layers, camera: &camera, detail: &detail, time: 0., glow: false });
+
+    let mut control = Control::new(shot.view, planet.radius, frame, 1.);
+    let tiles = sphere(2);
+    let mut towers = 0;
+    for y in (0..frame.height).step_by(4) {
+        for x in (0..frame.width).step_by(4) {
+            let (x, y) = (x as f32 + 0.5, y as f32 + 0.5);
+            control.press(1, x, y, true);
+            control.shift(1, x + 6., y - 6.);
+            let [i, j] = control.release(1).expect("a finger that moved 8 points");
+            let (Some(tile), Some(behind)) = (painter.pick(i, j), camera.under(x, y, planet.radius)) else {
+                continue;
+            };
+            let nearest = tiles.iter().max_by(|a, b| {
+                let close = |t: &planet::build::sphere::Tile| planet.tiles[t.id].up.dot(behind);
+                close(a).total_cmp(&close(b))
+            });
+            // the ground behind the tower is that of the tile it hides
+            let nearest = nearest.unwrap();
+            if nearest.id != usize::from(tile) {
+                assert!(nearest.beside.contains(&tile.into()), "{tile} hides {}", nearest.id);
+                towers += 1;
+            }
+        }
+    }
+    assert!(towers > 50, "{towers}");
+    assert_eq!(control.view(), shot.view, "taps do not turn the planet");
+
+    control.press(1, 100., 100., false);
+    control.shift(1, 106., 100.);
+    assert_eq!(control.release(1), None, "a mouse that moved 6 points");
+}
