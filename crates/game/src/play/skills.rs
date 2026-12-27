@@ -61,7 +61,8 @@ pub(crate) fn drawing(skill: Skill) -> (&'static str, Option<&'static Sprite>) {
         Skill::Drill => ("ore", tile("drill")),
         Skill::Harvest => ("harvest", None),
         Skill::Deep => ("deep", None),
-        Skill::Tower | Skill::High => ("guard", None),
+        Skill::Tower => ("tower", None),
+        Skill::High => ("high-tower", None),
     }
 }
 

@@ -84,7 +84,7 @@ impl Zones {
         if self.upright { self.top + 30 } else { 7 }
     }
 
-    pub(super) fn sign(&self, name: &str) -> &'static Sprite {
+    pub fn sign(&self, name: &str) -> &'static Sprite {
         sprite(if self.big { Sheet::SignsBig } else { Sheet::Signs }, name)
     }
 }
