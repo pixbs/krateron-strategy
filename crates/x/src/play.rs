@@ -8,8 +8,8 @@ use std::time::{Duration, Instant};
 use game::first_view;
 use rivals::Mind;
 use rules::{
-    Command, Cover, Event, Free, Level, Logic, Purchase, Random, Rival, Side, Skill, State, TileId, apply,
-    forecast, learnable, legal, neighbours, planets, realm, start, systems, useful,
+    Command, Cover, Event, Free, Goal, Level, Logic, Purchase, Random, Rival, Side, Skill, State, TileId,
+    apply, forecast, learnable, legal, neighbours, planets, realm, start, systems, useful,
 };
 
 use crate::{Outcome, planet, screen};
@@ -31,6 +31,8 @@ const SECONDS: [u64; 2] = [50, 20];
 const FREE: u32 = 100;
 /// A rival that weighs its own gain and the loss of others alike.
 const GOOD: Rival = Rival { side: Side::Red, hostility: 50, logic: Logic::Greedy };
+/// Units it keeps where it saves for ore or energy.
+const UNITS: usize = 3;
 /// What the planets of Tuff give.
 const TUFF: [Skill; 3] = [Skill::Rank2, Skill::Panels, Skill::Drill];
 
@@ -40,7 +42,7 @@ enum Bot {
     Nobody,
     /// Does what is ready, in random order, until nothing is.
     Lights,
-    /// The greedy rival.
+    /// The greedy rival, but it knows a goal of ore or energy.
     Good,
 }
 
@@ -557,7 +559,10 @@ fn one_game(level: &Level, bot: Bot, seed: u32, most: u32) -> Played {
         .map(|rival| Mind::new(&state, rival, seed));
         loop {
             let command = match &mut mind {
-                Some(mind) => mind.choose(&state),
+                Some(mind) => {
+                    let planned = rival.is_none().then(|| for_goal(&state)).flatten();
+                    planned.unwrap_or_else(|| mind.choose(&state))
+                }
                 None if bot == Bot::Nobody => Command::End,
                 None => follow(&state, &mut random),
             };
@@ -577,6 +582,73 @@ fn one_game(level: &Level, bot: Bot, seed: u32, most: u32) -> Played {
         played.lost.push(turns);
     }
     played
+}
+
+/// The good bot where ore or energy a turn wins: takes land, keeps few units, saves, and builds all that is missing
+/// in one turn. None where land wins.
+fn for_goal(state: &State) -> Option<Command> {
+    let (build, skill): (fn(TileId) -> Command, Skill) = match state.goal {
+        Goal::Land { .. } => return None,
+        Goal::Ore(_) => (Command::Drill, Skill::Drill),
+        Goal::Energy(_) => (Command::Panels, Skill::Panels),
+    };
+    // The place for it that lies farthest from the others.
+    let place = |state: &State| {
+        let legal = legal(state);
+        let places = (0..state.tiles.len()).filter(|&at| legal.contains(&build(at)));
+        places.max_by_key(|&at| to_rival(state, at)).map(build)
+    };
+    let first = place(state);
+    let (mut next, mut more) = (state.clone(), first);
+    while let Some(command) = more {
+        next = apply(&next, command).expect("the command is legal").0;
+        if forecast(&next).wins {
+            return first;
+        }
+        more = place(&next);
+    }
+    let moves = rivals::scores(state, GOOD).into_iter().filter(|(c, _)| matches!(c, Command::Move { .. }));
+    if let Some((command, _)) = moves.filter(|&(_, score)| score > 0).max_by_key(|&(_, score)| score) {
+        return Some(command);
+    }
+    // What is bought now has to live on what the land gives.
+    let lives = |&command: &Command| {
+        let events = forecast(&apply(state, command).expect("the command is legal").0).events;
+        let energy = events.iter().map(|event| match event {
+            Event::Income { change, .. } => change.energy,
+            _ => 0,
+        });
+        energy.sum::<i32>() >= 0
+    };
+    let own = state.tiles.iter().filter_map(|tile| tile.unit).filter(|unit| unit.side == state.side).count();
+    let legal = legal(state);
+    let units = (0..state.tiles.len()).filter(|&at| legal.contains(&Command::Unit(at)));
+    let unit = units.min_by_key(|&at| to_rival(state, at)).map(Command::Unit).filter(lives);
+    let command = unit
+        .filter(|_| own < UNITS)
+        .or_else(|| legal.iter().copied().find(|c| matches!(c, Command::Learn(_, what) if *what == skill)))
+        .or_else(|| first.filter(lives));
+    Some(command.unwrap_or(Command::End))
+}
+
+/// Steps to the next tile of another side.
+fn to_rival(state: &State, at: TileId) -> usize {
+    let mut seen = vec![at];
+    let (mut from, mut steps) = (0, 0);
+    while from < seen.len() {
+        for at in from..std::mem::replace(&mut from, seen.len()) {
+            if state.tiles[seen[at]].side.is_some_and(|side| side != state.side) {
+                return steps;
+            }
+            for &next in neighbours(state.n, seen[at]) {
+                if !seen.contains(&next) {
+                    seen.push(next);
+                }
+            }
+        }
+        steps += 1;
+    }
+    steps
 }
 
 /// A pipe it can pay for comes first. Then something ready, something it can do, a place for it: each at
@@ -691,5 +763,19 @@ mod tests {
             faults("goal ore 1000\nstock blue 90 90\nblue rank3 37-40\nrival blue greedy hostility 90");
         assert!(nobody.is_empty(), "{nobody:?}");
         assert_eq!(good, ["wins 60 % too few"]);
+    }
+
+    /// Blue cannot be beaten there, only the goal wins.
+    #[test]
+    fn the_good_bot_plays_for_ore_and_energy() {
+        for goal in ["ore 15", "energy 30"] {
+            let text = format!(
+                "level 1 Made up\nplanet 2\nland 0-41\nallow unit\nred 0-20\nblue 36-41\nbase 0 41
+                red rank1 0\nblue rank3 37-40\nstock red 9 20\nstock blue 90 90\ngoal {goal}\nrival blue still hostility 0"
+            );
+            let level = read_levels(&text).unwrap().remove(0);
+            let played = measure(&level, &rows("flint")[1..2], 8, None).remove(0);
+            assert_eq!(played.won.len(), 8, "{goal}: {played:?}");
+        }
     }
 }

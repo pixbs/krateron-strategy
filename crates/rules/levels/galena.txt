@@ -31,7 +31,7 @@ hard spread 20
 level 39 Takachiho
 gives deep
 coins 1
-par 15
+par 6
 was 21
 card Here ore wins. 12 a turn,|before Blue has the land.
 say start Ore wins here, not land. Look at the bar: 12 a turn.
