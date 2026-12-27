@@ -3,7 +3,7 @@ use rules::*;
 #[test]
 fn every_level_is_whole() {
     // Land of each level as `docs/play.md` lists it.
-    let land = [6, 12, 14, 16, 6, 12, 16, 18, 24, 24, 30, 68, 105, 108, 68, 105, 151];
+    let land = [6, 12, 14, 16, 6, 12, 16, 18, 24, 24, 30, 68, 81, 72, 70, 81, 100];
     let levels = campaign();
     assert_eq!(levels.len(), land.len());
     for ((level, land), id) in levels.iter().zip(land).zip(1..) {
@@ -14,7 +14,6 @@ fn every_level_is_whole() {
         let words = level.line.iter().flat_map(|line| line.split(' ')).count();
         assert!(words <= 8, "level {id}: the line has {words} words");
 
-        // Some maps have islands nobody can reach, so only the bases are asked for.
         let mut met = vec![*state.stores.keys().next().unwrap()];
         let mut next = 0;
         while next < met.len() {
@@ -25,7 +24,7 @@ fn every_level_is_whole() {
             }
             next += 1;
         }
-        assert!(state.stores.keys().all(|at| met.contains(at)), "level {id}: a base out of reach");
+        assert_eq!(met.len(), land, "level {id}: land in reach of the first base");
 
         for realm in realms(&state) {
             let bases = realm.tiles.iter().filter(|&&t| state.tiles[t].cover == Cover::Base).count();
@@ -34,6 +33,10 @@ fn every_level_is_whole() {
         for (at, tile) in state.tiles.iter().enumerate() {
             let built = matches!(tile.cover, Cover::Panels | Cover::Drill);
             assert!(!built || tile.side.is_some(), "level {id}: tile {at} is built and nobody's");
+        }
+        if id > 11 {
+            // The two pips before the third are the warning that a rival wins.
+            assert_eq!(state.goal, Goal::Land { percent: 60, turns: 3 }, "level {id}: goal");
         }
         let useful = useful(&state);
         assert!(!useful.units.is_empty() || !useful.bases.is_empty(), "level {id}: nothing to do");
