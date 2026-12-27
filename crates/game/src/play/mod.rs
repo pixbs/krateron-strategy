@@ -446,6 +446,9 @@ impl Play {
         let Some(stage) = &mut self.stage else { return false };
         let had = self.ghost.is_some();
         if let Some(marks) = marks {
+            if game.state().side == PLAYER {
+                stage.idle.clone_from(&game.answers().idle);
+            }
             match (&self.moving, self.watch.as_ref().and_then(Watch::motion)) {
                 (Some(motion), _) => motion.show(stage, &marks),
                 (_, Some(motion)) => motion.show(stage, &Marks::default()),

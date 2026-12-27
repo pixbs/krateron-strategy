@@ -22,6 +22,8 @@ pub struct Marks {
     pub realm: Vec<usize>,
     /// Its ground takes the colour of its owner.
     pub flash: Vec<usize>,
+    /// What is built here stands without its light.
+    pub idle: Vec<usize>,
 }
 
 /// So high above the ground they lie.

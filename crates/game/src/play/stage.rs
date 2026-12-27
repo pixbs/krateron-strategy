@@ -86,6 +86,8 @@ pub(crate) struct Stage {
     chosen: Option<TileId>,
     /// Tiles of the planet that have to come into sight.
     wanted: Vec<usize>,
+    /// Drills of the player that lack energy. They stay dark in a rival's turn too.
+    pub idle: Vec<TileId>,
     /// So many times as fast as usual the planet turns there.
     hurry: u32,
     /// Something changed that the picture does not show yet.
@@ -132,6 +134,7 @@ impl Stage {
             aside: (0., 1.),
             chosen: None,
             wanted: Vec::new(),
+            idle: Vec::new(),
             hurry: 1,
             stale: true,
             still: false,
@@ -157,6 +160,10 @@ impl Stage {
 
     fn turned(&mut self, state: &State, marks: &Marks) -> (Vec<Stand>, Marks) {
         let stands = self.ids.iter().map(|id| stand(state, *id)).collect();
+        let runs = |id: &TileId| {
+            let tile = &state.tiles[*id];
+            tile.cover == Cover::Drill && tile.side == Some(PLAYER)
+        };
         let place = |ids: &Vec<TileId>| ids.iter().map(|id| self.places[*id]).collect();
         let turned = Marks {
             chosen: marks.chosen.map(|id| self.places[id]),
@@ -165,6 +172,7 @@ impl Stage {
             stones: place(&marks.stones),
             realm: place(&marks.realm),
             flash: place(&marks.flash),
+            idle: self.idle.iter().filter(|id| runs(id)).map(|id| self.places[*id]).collect(),
         };
         let chosen = marks.chosen.filter(|id| state.tiles[*id].unit.is_some());
         if chosen.is_some() && chosen != self.chosen {

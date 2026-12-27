@@ -71,6 +71,8 @@ pub(crate) fn stops(game: &Match, hand: &Hand) -> Vec<Stop> {
             Some("dark") => "goes dark",
             Some("target") => "can be taken",
             Some("rubble") => "lost",
+            Some("energy-out") => "without energy",
+            Some("cost") => "takes 1 energy",
             Some("rank-2") => "needs rank 2",
             Some("rank-3") => "needs rank 3",
             _ => "",

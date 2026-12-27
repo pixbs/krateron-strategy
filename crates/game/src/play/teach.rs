@@ -260,7 +260,7 @@ mod tests {
         &["Rank up", "rank-1", "rank-2"],
         &["Panels", "Energy", "energy", "energy-out", "dark", "Unit lost", "rubble"],
         &["Drill", "ore-small"],
-        &[],
+        &["cost"],
         &["rank-3"],
         &[],
         &["Land lost", "Base moved"],
