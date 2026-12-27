@@ -6,6 +6,7 @@ mod ask;
 mod base;
 mod board;
 mod level;
+mod make;
 mod random;
 mod skill;
 mod state;
@@ -16,6 +17,7 @@ pub use act::{Command, Event, Refusal, apply};
 pub use ask::{Forecast, Useful, forecast, legal, needs, price, reach, useful};
 pub use board::neighbours;
 pub use level::{Level, Logic, Rival, campaign, read_levels, start};
+pub use make::{FREE, Free};
 pub use random::Random;
 pub use skill::{HARVEST, Skill, skill_price};
 pub use state::{
