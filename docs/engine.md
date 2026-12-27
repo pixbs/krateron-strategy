@@ -47,19 +47,19 @@ The first planet was a web page, `art/planet-js`, plain JavaScript with WebGL2. 
 
 ## Speed
 
-One picture, one thread, release, on an i7-12800H, in milliseconds. First the usual view, then the worst.
+One picture, one thread, release, on an Apple M4 with other work on it (as of 2026-12-27), in milliseconds. First the usual view, then the worst. Near is the camera of `docs/play.md`, "View".
 
 | n | Picture | Native, whole planet | Native, near | Browser build, whole | Browser build, near |
 |---|---|---|---|---|---|
-| 2 | 260 × 563 | 2.7 / 3.0 | 3.8 / 4.5 | 4.1 / 4.5 | 5.2 / 5.8 |
-| 3 | 260 × 563 | 4.1 / 4.7 | 5.3 / 5.9 | 5.6 / 6.1 | 7.2 / 7.9 |
-| 4 | 260 × 563 | 5.3 / 6.0 | 6.6 / 7.6 | 6.9 / 8.3 | 9.1 / 10.7 |
-| 6 | 260 × 563 | 5.5 / 6.1 | 8.3 / 9.1 | 7.1 / 7.7 | 11.1 / 12.0 |
+| 2 | 260 × 563 | 1.7 / 1.8 | 1.7 / 1.9 | 2.2 / 2.4 | 2.1 / 2.3 |
+| 3 | 260 × 563 | 2.2 / 2.4 | 2.6 / 2.8 | 2.7 / 3.2 | 3.3 / 3.7 |
+| 4 | 260 × 563 | 3.0 / 3.3 | 3.6 / 3.9 | 3.7 / 4.0 | 4.6 / 5.2 |
+| 6 | 260 × 563 | 2.4 / 2.6 | 5.0 / 5.2 | 2.8 / 3.4 | 5.2 / 5.5 |
 
-- A phone three times slower: about 20 ms native, 27 in a browser at n = 4. Reckoned, no phone was measured.
+- No phone was measured. Reckoned at three times an i7-12800H, on the camera of 1.1: about 20 ms native, 27 in a browser at n = 4.
 - `cargo x times` measures again, here and in the browser build under Node, each step and against limits. The best of several rounds counts.
-- The table is older than #142. That made a picture about a fifth quicker: n = 4 near on an Apple M4 from 3.65 to 2.95 native, from 4.4 to 3.6 in the browser build.
-- While only the glow moves, solids and shadows are kept: 1.5 and 1.9 there.
+- All the pictures of `cargo x times` together take 1 % fewer instructions than on the camera of 1.1, which stood at 35.264° and 2.667 pixels.
+- While only the glow moves, solids and shadows are kept: at n = 4 near 1.8 native, 2.4 in the browser build.
 - After 30 seconds without an input nothing moves by itself and no picture is drawn, until the next input: `Shared::quiet`.
 - A device that misses two steps of the screen for a picture, more than 34 ms, leaves out every second one while the planet turns: `Stage::step`.
 - A rival chooses one command between two pictures. That takes half a millisecond at most on an Apple M4, level 15 and 16.
@@ -69,7 +69,7 @@ One picture, one thread, release, on an i7-12800H, in milliseconds. First the us
 
 1. **Wires.** The original finds no way around the houses for some borders: 0, 4, 4, 13, 12 lost pieces at n = 2 to 6. Way out: when a drill is built, try all eleven layouts against its borders and keep the best.
 2. **Tall things hide tiles.** A tile right behind a base is hidden from the south. The planet turns by itself to what matters.
-3. **Small tiles.** Under 44 points on a phone from n = 5 on: open nearer.
+3. **Small tiles.** On the whole planet they are under 44 points on a phone from n = 5 on. A tap there comes nearer first.
 4. **Two drawings.** The far one starts between n = 4 and 6, depending on the window. Every new thing needs both.
 5. **Marks on a rival's land** are lines: a face knows only the side of its own tile.
 6. **A tile filled with ice** as a mark was tried and refused: it has the colour of the sky, so the planet was full of holes.

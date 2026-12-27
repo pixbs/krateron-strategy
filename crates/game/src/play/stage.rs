@@ -434,7 +434,7 @@ impl Stage {
     pub fn nearer(&mut self, id: TileId) -> bool {
         let Some(room) = self.room.filter(|_| !self.mouse) else { return false };
         let view = self.control.view();
-        if self.across(id, view, room) >= FINGER {
+        if view.zoom >= 1. || self.across(id, view, room) >= FINGER {
             return false;
         }
         let mut steps = (1..=20).map(|step| view.zoom + (1. - view.zoom) * f64::from(step) / 20.);
@@ -675,11 +675,15 @@ fn small_room(zones: &Zones, size: i32, x: i32, y: i32) -> Room {
 }
 
 fn choosing() -> Box<dyn Place> {
-    let first = |id: usize| Stage::new(&campaign()[id - 1].first);
+    let whole = |mut stage: Stage| {
+        stage.aside(0., 0.);
+        stage
+    };
+    let first = |id: usize| whole(Stage::new(&campaign()[id - 1].first));
     Box::new(Planets(vec![
         (first(11), |zones| small_room(zones, zones.width.min(zones.height) * 6 / 10, 50, 40)),
         (first(3), |zones| small_room(zones, zones.width.min(zones.height) / 3, 5, 75)),
-        (Stage::closed(4), |zones| small_room(zones, zones.width.min(zones.height) / 3, 95, 75)),
+        (whole(Stage::closed(4)), |zones| small_room(zones, zones.width.min(zones.height) / 3, 95, 75)),
     ]))
 }
 
@@ -759,7 +763,7 @@ mod tests {
     }
 
     #[test]
-    fn every_level_opens_with_all_bases_and_tiles_for_a_finger() {
+    fn every_level_shows_all_bases_from_afar_and_tiles_for_a_finger_when_near() {
         for level in campaign() {
             let view = first_view(&level.first, &HAND);
             assert!(view.seen, "level {}: a base is out of sight", level.id);
@@ -782,7 +786,28 @@ mod tests {
     }
 
     #[test]
-    fn a_free_planet_opens_with_all_bases() {
+    fn a_match_opens_near_on_the_own_base_with_the_rivals_above() {
+        for level in campaign().iter().filter(|level| level.first.n > 3) {
+            let mut stage = Stage::new(&level.first);
+            stage.step(0., room(), true);
+            assert_eq!(stage.control.view().zoom, 1.);
+            let base = |own: bool| {
+                let is = move |tile: &Ground| tile.cover == Cover::Base && (tile.side == Some(PLAYER)) == own;
+                (0..level.first.tiles.len()).filter(move |id| is(&level.first.tiles[*id]))
+            };
+            let [x, y] = stage.at(base(true).next().unwrap(), 0.).unwrap();
+            assert!((x - 130).abs() < 3 && (y - 259).abs() < 3, "level {}: {x}, {y}", level.id);
+            let home = stage.home;
+            for rival in base(false).map(|id| stage.globe.up(stage.places[id])) {
+                let way = (rival - home * rival.dot(home)).unit();
+                let north = (Vec3::new(0., 1., 0.) - home * home.y).unit();
+                assert!(way.dot(north) > 0.5, "level {}: a rival lies aside", level.id);
+            }
+        }
+    }
+
+    #[test]
+    fn a_free_planet_does_too() {
         let kinds =
             Free::digits(&[]).flat_map(|size| Free::digits(&[size]).map(move |rivals| (size, rivals)));
         for (size, rivals) in kinds {
