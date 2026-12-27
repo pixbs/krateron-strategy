@@ -13,6 +13,7 @@ pub const PLAYER: Side = Side::Red;
 
 pub struct Match {
     level: u32,
+    easier: bool,
     rivals: Vec<Rival>,
     state: State,
     commands: Vec<Command>,
@@ -71,6 +72,7 @@ impl Match {
     pub fn start(level: &Level) -> Match {
         let mut new = Match {
             level: level.id,
+            easier: false,
             rivals: level.rivals.clone(),
             state: level.first.clone(),
             commands: Vec::new(),
@@ -85,10 +87,20 @@ impl Match {
         new
     }
 
+    /// The level with 5 more ore for the player.
+    pub fn easier(level: &Level) -> Match {
+        let mut level = level.clone();
+        let State { tiles, stores, .. } = &mut level.first;
+        let own = stores.iter_mut().filter(|(at, _)| tiles[**at].side == Some(PLAYER));
+        own.for_each(|(_, store)| store.ore += 5);
+        Match { easier: true, ..Match::start(&level) }
+    }
+
     /// From the start of its level. Undo in the first turn leads back to where it was left.
     pub fn again(&mut self, level: &Level) {
         if !self.commands.is_empty() {
-            let left = std::mem::replace(self, Match::start(level));
+            let start = if self.easier { Match::easier } else { Match::start };
+            let left = std::mem::replace(self, start(level));
             self.before = Some(Box::new(left));
         }
     }
@@ -96,6 +108,10 @@ impl Match {
     /// `Level::id`.
     pub fn level(&self) -> u32 {
         self.level
+    }
+
+    pub(crate) fn is_easier(&self) -> bool {
+        self.easier
     }
 
     pub fn state(&self) -> &State {

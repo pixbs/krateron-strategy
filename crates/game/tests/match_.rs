@@ -254,3 +254,20 @@ fn undo_takes_a_new_start_back_until_the_first_turn_ends() {
     game.send(Command::End).unwrap();
     assert!(!game.can_undo());
 }
+
+#[test]
+fn an_easier_match_stays_easier() {
+    let levels = campaign();
+    let ore = |game: &Match| game.state().stores.values().map(|store| store.ore).collect::<Vec<_>>();
+    let (usual, mut game) = (Match::start(&levels[9]), Match::easier(&levels[9]));
+    let more: Vec<i32> = ore(&game).iter().zip(ore(&usual)).map(|(more, usual)| more - usual).collect();
+    assert_eq!(more.iter().sum::<i32>(), 5, "only the player gets more: {more:?}");
+    let first = ore(&game);
+    game.send(legal(game.state())[0]).unwrap();
+    let save = Save { playing: Some(game), ..Save::default() };
+    let read = Save::read(&save.to_string(), &levels).playing.unwrap();
+    assert_eq!(ore(&read), first);
+    let mut game = read;
+    game.again(&levels[9]);
+    assert_eq!(ore(&game), first);
+}
