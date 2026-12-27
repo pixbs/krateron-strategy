@@ -421,11 +421,10 @@ impl Play {
         if game.state().side != PLAYER || game.state().winner.is_some() {
             return;
         }
-        let tile = match tap {
-            Tap::Tile(at) if stage.nearer(at) => return,
-            Tap::Tile(at) => Some(at),
-            Tap::Sky => None,
-        };
+        let tile = means(game, stage, &self.hand, &self.teach, tap);
+        if tile.is_some_and(|at| stage.nearer(at)) {
+            return;
+        }
         self.hand.focus = None;
         self.hand(shared, tile);
     }
@@ -607,6 +606,16 @@ fn fled(command: Command, events: &[Event]) -> Vec<(Side, [TileId; 2])> {
 }
 
 /// Hands the text to keep to the shell.
+/// The tile a tap means: that of the ready unit seen there, else the ground.
+fn means(game: &Match, stage: &Stage, hand: &Hand, teach: &Teach, tap: Tap) -> Option<TileId> {
+    let mut signs = signs::signs(game, hand, None);
+    teach.first(game, &mut signs);
+    // Behind the body of the chosen unit may lie where it is to go.
+    let goes = tap.tile.is_some_and(|at| hand.stops(game).contains(&at));
+    let hides = |at: &TileId| goes && hand.chosen == Some(Chosen::Unit(*at));
+    signs::ready(stage, game, &signs, teach.high(), tap.spot).filter(|at| !hides(at)).or(tap.tile)
+}
+
 fn keep(shared: &mut Shared) {
     shared.output.save = Some(shared.save.to_string());
 }

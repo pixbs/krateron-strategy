@@ -13,6 +13,7 @@ pub struct Canvas<'a> {
     pub looks: &'a Field<Look>,
     pub inked: &'a Field<u8>,
     pub out: &'a mut Field<u8>,
+    pub stood: &'a mut Vec<(usize, u16)>,
 }
 
 /// An end of a line, in the middle of a pixel.
@@ -212,6 +213,7 @@ impl Canvas<'_> {
                     let i = self.near.at(x, foot[1] + up);
                     if near >= self.near.cells[i] {
                         self.out.cells[i] = colour(*tone as u8, tile.owner);
+                        self.stood.push((i, stamp.tile));
                     }
                 }
             }

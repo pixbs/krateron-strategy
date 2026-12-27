@@ -102,14 +102,23 @@ impl Table {
     }
 
     pub fn tile(&mut self, at: TileId) {
-        let stage = self.play.stage.as_mut().unwrap();
         // Near, not every tile of a ring is in the picture.
-        if stage.find(at).is_none() {
-            stage.turn_to(at);
+        if self.find(at).is_none() {
+            self.play.stage.as_mut().unwrap().turn_to(at);
             self.wait();
         }
-        let [x, y] = self.play.stage.as_ref().unwrap().at(at, 0.0).expect("the tile is in sight");
+        let [x, y] = self.find(at).expect("the tile is in sight");
         self.tap(x, y);
+    }
+
+    /// A pixel where a tap means this tile, as near to its middle as can be. None if it is hidden.
+    pub fn find(&self, at: TileId) -> Option<[i32; 2]> {
+        let Play { stage, hand, teach, .. } = &self.play;
+        let stage = stage.as_ref()?;
+        let means = |spot: &[i32; 2]| {
+            means(self.game(), stage, hand, teach, Tap { spot: *spot, tile: Some(at) }) == Some(at)
+        };
+        stage.spots(at).into_iter().find(means)
     }
 
     pub fn control(&self, name: &str) -> Option<[i32; 4]> {
@@ -374,4 +383,43 @@ fn a_tower_is_built_undone_raised_and_lost_with_a_finger() {
     let tile = table.game().state().tiles[39];
     assert_eq!((tile.cover, tile.side), (Cover::Empty, Some(Side::Blue)));
     assert!(table.heard.iter().any(|name| name == "take half"));
+}
+
+#[test]
+fn a_tap_on_the_body_or_the_sign_of_a_ready_unit_chooses_it() {
+    let level = campaign().swap_remove(2);
+    let unit = level.first.tiles.iter().find_map(|tile| tile.unit.filter(|_| tile.side == Some(PLAYER)));
+    let bases = (0..level.first.tiles.len()).filter(|at| level.first.tiles[*at].cover == Cover::Base);
+    let mut hidden = 0;
+    for base in bases {
+        let land = |at: &TileId| level.first.tiles[*at].land && level.first.tiles[*at].cover != Cover::Base;
+        for at in neighbours(level.first.n, base).iter().copied().filter(land) {
+            let mut first = level.first.clone();
+            first.tiles.iter_mut().for_each(|tile| tile.unit = None);
+            (first.tiles[at].unit, first.tiles[at].side) = (unit, Some(PLAYER));
+            let mut table =
+                Table::on(PHONE, None, Play::scene(Match::start(&Level { first, ..level.clone() })));
+            table.play.stage.as_mut().unwrap().turn_to(base);
+            table.wait();
+            let stage = table.play.stage.as_ref().unwrap();
+            let ([x, top], [_, foot]) = (stage.top(at).unwrap(), stage.at(at, 0.).unwrap());
+            let mut spots = vec![[x, top - 6]];
+            spots.extend((top..foot).map(|y| [x, y]).filter(|spot| stage.body(*spot) == Some(at)));
+            let roof = stage.top(base).unwrap();
+            for [x, y] in spots {
+                let ground = table.play.stage.as_mut().unwrap();
+                ground.input(Input::Press { id: 1, x: x as f32, y: y as f32 });
+                let other = ground.input(Input::Release { id: 1, x: x as f32, y: y as f32 }) != Some(at);
+                hidden += u32::from(other);
+                table.tap(x, y);
+                assert_eq!(table.play.hand.chosen, Some(Chosen::Unit(at)), "{at} beside {base}: {x} {y}");
+                table.play.hand = Hand::default();
+            }
+            if table.game().state().tiles[base].side == Some(PLAYER) {
+                table.tap(roof[0], roof[1] + 6);
+                assert_eq!(table.play.hand.chosen, Some(Chosen::Tile(base)), "{base} beside {at}");
+            }
+        }
+    }
+    assert!(hidden > 0, "some ground behind belongs to another tile");
 }

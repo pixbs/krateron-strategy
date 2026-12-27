@@ -41,9 +41,11 @@ const WHOLE: f64 = 0.05;
 const FINGER: f64 = 44.;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub(crate) enum Tap {
-    Sky,
-    Tile(TileId),
+pub(crate) struct Tap {
+    /// The pixel of the picture.
+    pub spot: [i32; 2],
+    /// Whose ground or building is there; none for the sky.
+    pub tile: Option<TileId>,
 }
 
 /// The part of the picture that a planet is drawn into, and what the interface covers of it.
@@ -362,7 +364,7 @@ impl Stage {
 
     /// Fingers, wheel and arrows; places are pixels of the picture. Gives the tile that was tapped.
     pub fn input(&mut self, input: Input) -> Option<TileId> {
-        if let Some(Tap::Tile(id)) = self.tap(input) { Some(id) } else { None }
+        self.tap(input)?.tile
     }
 
     /// The same, but a tap on the sky is told apart from no tap.
@@ -394,7 +396,8 @@ impl Stage {
             }
             Input::Release { id, .. } => {
                 let [x, y] = self.control.release(id)?;
-                return Some(self.globe.pick(x, y).map_or(Tap::Sky, |place| Tap::Tile(self.ids[place])));
+                let tile = self.globe.pick(x, y).map(|place| self.ids[place]);
+                return Some(Tap { spot: [x + room.x, y + room.y], tile });
             }
             Input::Cancel { id } => self.control.cancel(id),
             Input::Hover { .. } => self.mouse = true,
@@ -511,19 +514,26 @@ impl Stage {
         self.inside(self.globe.top(self.places[id])?)
     }
 
+    /// The tile of the unit whose body is seen at a pixel.
+    pub fn body(&self, [x, y]: [i32; 2]) -> Option<TileId> {
+        let room = self.room?;
+        self.globe.body(x - room.x, y - room.y).map(|place| self.ids[place])
+    }
+
     fn inside(&self, [x, y]: [i32; 2]) -> Option<[i32; 2]> {
         self.room.map(|room| [x + room.x, y + room.y])
     }
 
-    /// A pixel where a tap finds this tile, as near to its middle as can be. None if it is hidden.
+    /// The pixels where the ground of a tile is seen, the nearest to its middle first.
     #[cfg(test)]
-    pub fn find(&self, id: TileId) -> Option<[i32; 2]> {
-        let [x, y] = self.globe.at(self.places[id], 0.0)?;
+    pub fn spots(&self, id: TileId) -> Vec<[i32; 2]> {
+        let Some([x, y]) = self.globe.at(self.places[id], 0.0) else { return Vec::new() };
         let near = (-24..=24).flat_map(|down| (-24..=24).map(move |right| [right, down]));
         let mut near: Vec<[i32; 2]> = near.collect();
         near.sort_by_key(|[right, down]| right * right + down * down);
         let hits = |&[x, y]: &[i32; 2]| self.globe.pick(x, y) == Some(self.places[id]);
-        self.inside(near.into_iter().map(|[right, down]| [x + right, y + down]).find(hits)?)
+        let seen = near.into_iter().map(|[right, down]| [x + right, y + down]).filter(hits);
+        seen.filter_map(|spot| self.inside(spot)).collect()
     }
 
     #[cfg(test)]
@@ -895,13 +905,13 @@ mod tests {
         };
         let flat = |id: &TileId| matches!(level.tiles[*id].cover, Cover::Empty) && level.tiles[*id].land;
         let hits = |stage: &mut Stage, id: TileId| {
-            stage.at(id, 0.).map(|place| press(stage, place) == Some(Tap::Tile(id)))
+            stage.at(id, 0.).map(|place| press(stage, place).and_then(|tap| tap.tile) == Some(id))
         };
         let seen: Vec<bool> =
             (0..level.tiles.len()).filter(flat).filter_map(|id| hits(&mut stage, id)).collect();
         let found = seen.iter().filter(|hit| **hit).count();
         assert!(found > 10 && found * 10 >= seen.len() * 8, "{found} of {}", seen.len());
-        assert_eq!(press(&mut stage, [2, 100]), Some(Tap::Sky));
+        assert_eq!(press(&mut stage, [2, 100]).map(|tap| tap.tile), Some(None));
         stage.tap(Input::Press { id: 1, x: 130., y: 250. });
         stage.tap(Input::Move { id: 1, x: 160., y: 250. });
         assert_eq!(stage.tap(Input::Release { id: 1, x: 160., y: 250. }), None);
@@ -990,7 +1000,7 @@ mod tests {
         steps(&mut stage, 0.1);
         assert_eq!(stage.control.view(), stage.opens(1.));
         stage.tap(Input::Press { id: 1, x, y });
-        assert!(matches!(stage.tap(Input::Release { id: 1, x, y }), Some(Tap::Tile(_))));
+        assert!(matches!(stage.tap(Input::Release { id: 1, x, y }), Some(Tap { tile: Some(_), .. })));
 
         stage.arrive();
         stage.step(0., room(), true);

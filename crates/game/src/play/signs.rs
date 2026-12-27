@@ -177,6 +177,26 @@ fn aside(stage: &Stage, state: &State, [x, y]: [i32; 2], sprite: &Sprite) -> i32
     ways.into_iter().find(|aside| !covers(*aside)).unwrap_or(0)
 }
 
+/// The unit that is ready and whose sign or body is seen at a pixel. `high`: how many times higher a sign hops.
+pub(crate) fn ready(
+    stage: &Stage,
+    game: &Match,
+    signs: &[Sign],
+    high: i32,
+    spot @ [x, y]: [i32; 2],
+) -> Option<TileId> {
+    let units = &game.answers().useful.units;
+    let shows = |sign: &&Sign| {
+        let (Some([middle, top]), Some(sprite)) = (stage.top(sign.at), Sheet::Signs.sprite(sign.name)) else {
+            return false;
+        };
+        let tall = ABOVE + sprite.height + high * motion::HOP + 1;
+        (x - middle).abs() <= sprite.width / 2 + 1 && (top - tall..top).contains(&y)
+    };
+    let sign = signs.iter().rev().filter(|sign| units.contains(&sign.at)).find(shows);
+    sign.map(|sign| sign.at).or_else(|| stage.body(spot).filter(|at| units.contains(at)))
+}
+
 /// `beat`: the picture of 12 a second. None: nothing moves. `high`: how many times higher a sign hops.
 pub(crate) fn draw(
     picture: &mut Picture,
