@@ -556,7 +556,8 @@ impl Play {
             return false;
         }
         stage.step(seconds, room, still);
-        let marks = self.hand.marks(game);
+        let mut marks = self.hand.marks(game);
+        marks.guarded = self.hand.guards(game, Some(what)).into_iter().map(|(at, _)| at).collect();
         self.ghost = Some((what, ghost(stage, game.state(), &with, &marks, room, still)));
         true
     }

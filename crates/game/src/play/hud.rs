@@ -341,7 +341,7 @@ impl View<'_> {
         let (down, up) = (column::down(zones.big, zones.bottom), column::up(zones.big, zones.bottom));
         let left = useful.units.len() as i32;
         let wins = answers.forecast.wins;
-        let nothing = left == 0 && useful.bases.is_empty();
+        let nothing = left == 0 && useful.bases.is_empty() && useful.land.is_empty();
         let units = self.game.state().tiles.iter().filter_map(|tile| tile.unit);
         let all = units.filter(|unit| unit.side == PLAYER).count() as i32;
         let height = match () {
@@ -374,10 +374,11 @@ impl View<'_> {
         }
     }
 
-    /// The unit after the chosen one that can still act, or a base that can buy.
+    /// The unit after the chosen one that can still act, a base that can sell, or land to build on.
     fn next_ready(&self) -> Option<TileId> {
         let useful = &self.game.answers().useful;
-        let list = if useful.units.is_empty() { &useful.bases } else { &useful.units };
+        let lists = [&useful.units, &useful.bases, &useful.land];
+        let list = lists.into_iter().find(|list| !list.is_empty())?;
         let after = match self.chosen {
             Some(Chosen::Unit(at) | Chosen::Tile(at)) => list.iter().find(|&&ready| ready > at),
             None => None,

@@ -9,7 +9,7 @@ use game::first_view;
 use rivals::Mind;
 use rules::{
     Command, Cover, Event, Free, Goal, Level, Logic, Purchase, Random, Rival, Side, Skill, State, TileId,
-    apply, forecast, learnable, legal, neighbours, planets, realm, start, systems, useful,
+    Useful, apply, forecast, learnable, legal, neighbours, planets, realm, start, systems, useful,
 };
 
 use crate::{Outcome, planet, screen};
@@ -552,7 +552,7 @@ fn one_game(level: &Level, bot: Bot, seed: u32, most: u32) -> Played {
             let ready = useful(&state);
             // A pipe that can be paid for is ready too: the way to the skills stands up.
             let pipe = legal(&state).iter().any(|command| matches!(command, Command::Learn(..)));
-            played.empty += u32::from(ready.units.is_empty() && ready.bases.is_empty() && !pipe);
+            played.empty += u32::from(ready == Useful::default() && !pipe);
         }
         let mut mind = match rival {
             Some(&rival) => Some(rival),
@@ -663,7 +663,9 @@ fn follow(state: &State, random: &mut Random) -> Command {
         return random.pick(&pipes);
     }
     let ready = useful(state);
-    let things: Vec<TileId> = ready.units.iter().chain(&ready.bases).copied().collect();
+    // It builds no towers.
+    let land = ready.land.iter().filter(|at| of_base(state, **at).iter().any(|kind| !kind.is_empty()));
+    let things: Vec<TileId> = ready.units.iter().chain(&ready.bases).chain(land).copied().collect();
     if things.is_empty() {
         let dark = |state: &State| {
             forecast(state).events.iter().filter(|event| matches!(event, Event::Dark { .. })).count()

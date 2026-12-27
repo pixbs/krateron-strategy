@@ -130,7 +130,7 @@ fn useful_is_stricter_than_legal() {
     assert_eq!(apply(&hungry, Command::Panels(4)), Err(Refusal::NotAllowed));
 
     let ranks = state(&format!("allow panels rank2\n{full}"));
-    assert_eq!(useful(&ranks), Useful { units: vec![1, 2], bases: vec![2] });
+    assert_eq!(useful(&ranks), Useful { units: vec![1, 2], land: vec![1], ..Useful::default() });
     assert_eq!(price(&ranks, Purchase::Rank2, 1), Some(2));
     assert_eq!(needs(&ranks, 3, Side::Yellow), Some(Rank::Three));
     assert_eq!(needs(&ranks, 4, Side::Yellow), None);
@@ -284,4 +284,24 @@ fn a_tower_alone_makes_no_base_call() {
     let state = towers("red 0-9\nbase 0\nstore 0 9 9");
     assert!(legal(&state).contains(&Command::Tower(1)));
     assert_eq!(useful(&state), Useful::default());
+}
+
+#[test]
+fn a_tower_is_useful_where_it_shuts_a_rival_out() {
+    let ready = |lines: &str| useful(&towers(&format!("red 0-1\nyellow 2-9\nbase 0\nstore 0 9 9\n{lines}")));
+    let near = (2..10).find(|at| neighbours(3, 1).contains(at)).unwrap();
+    assert_eq!(ready(&format!("yellow rank1 {near}")), Useful { land: vec![1], ..Useful::default() });
+    assert_eq!(ready(&format!("yellow rank2 {near}")), Useful::default());
+    assert_eq!(ready(&format!("yellow rank1 {near}\nstore 0 1 9")), Useful::default());
+}
+
+#[test]
+fn a_base_calls_only_for_a_unit_that_starves_nobody() {
+    let ready = |energy: u32| {
+        useful(&state(&format!(
+            "planet 2\nallow unit panels\nland 1-4\nred 1-4\nbase 2\nred rank2 1 3\nstore 2 9 {energy}"
+        )))
+    };
+    assert_eq!(ready(9).bases, [2]);
+    assert_eq!((ready(0).bases, ready(0).land), (vec![], vec![1]));
 }
