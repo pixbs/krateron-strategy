@@ -7,7 +7,7 @@ use std::hash::Hash;
 use super::materials::Stuff;
 use super::mesh::{Maker, Top};
 use super::sphere::{Point2, Point3, Tile, add, dot, length, lerp, mul, split, sub, tile_at, unit};
-use super::world::{Kind, Site, World, Zone, small};
+use super::world::{Kind, World, Zone, small};
 use crate::{Colour, Line, Only};
 
 const ROOT3: f64 = 1.732_050_807_568_877_2;
@@ -120,9 +120,14 @@ fn lay(world: &World, zone: &Zone, maker: &mut Maker) {
 
     // Moved sideways to where most of the large pans find room. Their line lies where the near one does.
     let low = (f64::from(first) + 0.5 - LARGE / 2.) * ROW;
-    let shifted = |k: i32| Comb::new(&field, LARGE, [f64::from(k) * WIDE * LARGE / 8., low], 2.05 * LARGE, 2);
-    let most = (0..8).map(shifted).reduce(|a, b| if b.pans.len() > a.pans.len() { b } else { a });
-    let Some(mut far) = most else { return };
+    let shifted = |k: i32, least: usize| {
+        Comb::new(&field, LARGE, [f64::from(k) * WIDE * LARGE / 8., low], 2.05 * LARGE, least)
+    };
+    let most = |least: usize| {
+        let all = (0..8).map(|k| shifted(k, least));
+        all.reduce(|a, b| if b.pans.len() > a.pans.len() { b } else { a }).filter(|far| !far.pans.is_empty())
+    };
+    let Some(mut far) = most(2).or_else(|| most(1)) else { return };
     let row = |j: i32| j.rem_euclid(3) as usize;
     for pan in &far.pans {
         field.top(maker, pan, FLUSH, FAR[row(pan.place.1)], Only::Far);
@@ -373,8 +378,10 @@ struct Heat<'a, 'b> {
     known: HashMap<(Place, bool), Option<usize>>,
     lit: Vec<Lit>,
     doors: Vec<Door<'a>>,
-    /// The ways from the doors to the corners close by, with their cost.
-    links: Vec<(usize, usize, f64)>,
+    /// Ways that do not follow the honeycomb, with their cost.
+    links: Vec<([Node; 2], f64)>,
+    /// Those between two corners that the light takes.
+    leaps: Vec<[usize; 2]>,
 }
 
 impl<'a, 'b> Heat<'a, 'b> {
@@ -389,13 +396,13 @@ impl<'a, 'b> Heat<'a, 'b> {
         let doors = own
             .flat_map(|tile| gates(world, tile.id).into_iter().map(move |gate| door(tile, gate)))
             .collect();
-        Self { field, comb, only, corners, known, lit, doors, links: Vec::new() }
+        Self { field, comb, only, corners, known, lit, doors, links: Vec::new(), leaps: Vec::new() }
     }
 
     /// `heated` tells which rows have a line.
     fn lay(mut self, maker: &mut Maker, heated: impl Fn(i32) -> bool) {
         let mut runs: Vec<Vec<usize>> = Vec::new();
-        for (k, pan) in self.comb.pans.iter().enumerate().filter(|(_, pan)| heated(pan.place.1)) {
+        for (k, pan) in self.comb.pans.iter().enumerate() {
             let (i, j) = pan.place;
             match runs.last_mut() {
                 Some(run) if run.last().is_some_and(|k| self.comb.pans[*k].place == (i - 1, j)) => {
@@ -404,28 +411,35 @@ impl<'a, 'b> Heat<'a, 'b> {
                 _ => runs.push(vec![k]),
             }
         }
-        let mut lines = Vec::new();
-        for run in &runs {
-            let mut line = Vec::new();
-            for (n, k) in run.iter().enumerate() {
-                let (i, j) = self.comb.pans[*k].place;
-                if n > 0 {
-                    line.extend(self.corner((i, j - 1), true));
-                }
-                line.extend(self.corner((i, j), false));
-            }
-            line.windows(2).for_each(|pair| self.light(pair[0], pair[1], true));
-            lines.push(line);
+        let row = |run: &Vec<usize>| heated(self.comb.pans[run[0]].place.1);
+        let longest = runs.iter().max_by_key(|run| run.len()).cloned();
+        runs.retain(row);
+        let mut lines = self.lines(&runs);
+        self.link();
+        let doors: Vec<_> = (0..self.doors.len()).map(|n| vec![Node::Door(n)]).collect();
+        if runs.is_empty() && (doors.len() < 2 || self.net(&doors, 0.).is_none()) {
+            // A field too small for such a row has its light in the longest one.
+            runs.extend(longest);
+            lines = self.lines(&runs);
         }
         lines.sort_by_key(|line| std::cmp::Reverse(line.len()));
 
-        self.link();
         let trunk = self.trunk(&runs);
         let rows = lines.iter().map(|line| line.iter().map(|k| Node::Corner(*k)).collect());
-        let doors = (0..self.doors.len()).map(|n| vec![Node::Door(n)]);
-        for step in join(&rows.chain(doors).collect::<Vec<_>>(), |node| self.ways(node, trunk)) {
+        let groups: Vec<Vec<Node>> = rows.chain(doors).collect();
+        let steps = self.net(&groups, trunk).or_else(|| {
+            self.leap(&lines);
+            self.net(&groups, trunk)
+        });
+        for step in steps.into_iter().flatten() {
             match step {
-                (Node::Corner(a), Node::Corner(b)) => self.light(a, b, false),
+                (Node::Corner(a), Node::Corner(b)) => {
+                    if !self.light(a, b, false) {
+                        self.leaps.push([a, b]);
+                        self.corners[a].joints += 1;
+                        self.corners[b].joints += 1;
+                    }
+                }
                 (Node::Door(n), Node::Corner(k)) | (Node::Corner(k), Node::Door(n)) => {
                     self.doors[n].ends.push(k);
                     self.corners[k].joints += 1;
@@ -436,6 +450,33 @@ impl<'a, 'b> Heat<'a, 'b> {
         self.lower();
         self.trim(&lines);
         self.draw(maker, &runs);
+    }
+
+    /// Lights the fronts of some rows, and gives the corners along each.
+    fn lines(&mut self, runs: &[Vec<usize>]) -> Vec<Vec<usize>> {
+        let mut lines = Vec::new();
+        for run in runs {
+            let mut line = Vec::new();
+            for (n, k) in run.iter().enumerate() {
+                let (i, j) = self.comb.pans[*k].place;
+                if n > 0 {
+                    line.extend(self.corner((i, j - 1), true));
+                }
+                line.extend(self.corner((i, j), false));
+            }
+            for pair in line.windows(2) {
+                self.light(pair[0], pair[1], true);
+            }
+            lines.push(line);
+        }
+        lines
+    }
+
+    /// The steps that join some groups, or nothing if one stays alone.
+    fn net(&mut self, groups: &[Vec<Node>], trunk: f64) -> Option<Vec<(Node, Node)>> {
+        let steps = join(groups, |node| self.ways(node, trunk));
+        let joined = |group: &Vec<Node>| steps.iter().any(|(_, to)| group.contains(to));
+        groups.iter().skip(1).all(joined).then_some(steps)
     }
 
     /// The front or the back corner of a place.
@@ -474,14 +515,33 @@ impl<'a, 'b> Heat<'a, 'b> {
         ways.into_iter().filter_map(|(to, places)| Some((self.corner(to, !back)?, places))).collect()
     }
 
-    fn light(&mut self, a: usize, b: usize, row: bool) {
+    /// Tells whether there is a side between two corners.
+    fn light(&mut self, a: usize, b: usize, row: bool) -> bool {
         if self.lit.iter().any(|lit| lit.ends == [a, b] || lit.ends == [b, a]) {
-            return;
+            return true;
         }
-        let Some((_, places)) = self.beside(a).into_iter().find(|(k, _)| *k == b) else { return };
+        let Some((_, places)) = self.beside(a).into_iter().find(|(k, _)| *k == b) else { return false };
         self.lit.push(Lit { ends: [a, b], places, row });
         self.corners[a].joints += 1;
         self.corners[b].joints += 1;
+        true
+    }
+
+    /// Lets the light go straight from every door and line to the first line, at a cost that makes it the last choice.
+    fn leap(&mut self, lines: &[Vec<usize>]) {
+        let Some((first, others)) = lines.split_first() else { return };
+        let corners = &self.corners;
+        let ends = |from: Vec<(Node, Point2)>| {
+            let all = from.into_iter().flat_map(|(node, p)| {
+                first.iter().map(move |k| ([node, Node::Corner(*k)], 1000. + long(sub(corners[*k].at, p))))
+            });
+            all.min_by(|a, b| a.1.total_cmp(&b.1))
+        };
+        let doors = self.doors.iter().enumerate().map(|(n, door)| vec![(Node::Door(n), door.flat)]);
+        let lines =
+            others.iter().map(|line| line.iter().map(|k| (Node::Corner(*k), corners[*k].at)).collect());
+        let leaps: Vec<_> = doors.chain(lines).filter_map(ends).collect();
+        self.links.extend(leaps);
     }
 
     /// Finds the ways from each door to corners close by: rather straight on, and over snow.
@@ -516,7 +576,7 @@ impl<'a, 'b> Heat<'a, 'b> {
                 })
             };
             let ways = all.into_iter().filter(|(_, _, to)| free(*to)).take(4);
-            self.links.extend(ways.map(|(k, cost, _)| (n, k, cost)));
+            self.links.extend(ways.map(|(k, cost, _)| ([Node::Door(n), Node::Corner(k)], cost)));
         }
     }
 
@@ -536,13 +596,12 @@ impl<'a, 'b> Heat<'a, 'b> {
     /// Where the light can go on from a node, and at what cost: a step away from the trunk costs more than its length, a
     /// way beside a terrace as well.
     fn ways(&mut self, node: Node, trunk: f64) -> Vec<(Node, f64)> {
-        let k = match node {
-            Node::Door(n) => {
-                let own = self.links.iter().filter(|link| link.0 == n);
-                return own.map(|(_, k, cost)| (Node::Corner(*k), *cost)).collect();
-            }
-            Node::Corner(k) => k,
+        let there = |([a, b], cost): &([Node; 2], f64)| {
+            let to = if *a == node { *b } else { *a };
+            (*a == node || *b == node).then_some((to, *cost))
         };
+        let links: Vec<_> = self.links.iter().filter_map(there).collect();
+        let Node::Corner(k) = node else { return links };
         let beside = self.beside(k);
         let cost = |(to, places): (usize, [Place; 2])| {
             let (a, b) = (self.corners[k].at, self.corners[to].at);
@@ -550,8 +609,7 @@ impl<'a, 'b> Heat<'a, 'b> {
             let aside = ((a[0] + b[0]) / 2. - trunk).abs();
             (Node::Corner(to), long(sub(a, b)) * (1. + 0.02 * aside) + 0.6 * terraces)
         };
-        let doors = self.links.iter().filter(|link| link.1 == k).map(|(n, _, cost)| (Node::Door(*n), *cost));
-        beside.into_iter().map(cost).chain(doors).collect()
+        beside.into_iter().map(cost).chain(links).collect()
     }
 
     /// Brings down the pans beside a way of the light, and those that would hide it as far as needed.
@@ -625,6 +683,10 @@ impl<'a, 'b> Heat<'a, 'b> {
             let ends = [self.spot(a, step), self.spot(b, step)];
             self.wire(maker, [self.corners[a].up, self.corners[b].up], ends, self.corners[a].tile, step);
         }
+        for [a, b] in std::mem::take(&mut self.leaps) {
+            let ends = [self.spot(a, 0), self.spot(b, 0)];
+            self.wire(maker, [self.corners[a].up, self.corners[b].up], ends, self.corners[a].tile, 0);
+        }
         for door in std::mem::take(&mut self.doors) {
             for k in door.ends {
                 let to = self.spot(k, 0);
@@ -651,7 +713,7 @@ impl<'a, 'b> Heat<'a, 'b> {
             let levels: Vec<u8> = (0..3).filter(|step| corner.levels[usize::from(*step)]).collect();
             for pair in levels.windows(2) {
                 let ends = [pair[0], pair[1]].map(|step| self.point(corner.up, corner.tile, step));
-                wire(maker, self.field.world, corner.tile, ends, self.only);
+                wire(maker, self.field.world, self.field.zone.side, corner.tile, ends, self.only);
             }
         }
     }
@@ -668,14 +730,14 @@ impl<'a, 'b> Heat<'a, 'b> {
 
     /// A straight piece between two directions, cut where it crosses from one tile to the next.
     fn wire(&self, maker: &mut Maker, [u, v]: [Point3; 2], ends: [Point3; 2], by: &'a Tile, step: u8) {
-        let world = self.field.world;
+        let (world, side) = (self.field.world, self.field.zone.side);
         match self.field.cut(by, u, v)[..] {
             [(s, _, mid), (t, _, _)] => {
                 let mid = self.point(mid, s, step);
-                wire(maker, world, s, [ends[0], mid], self.only);
-                wire(maker, world, t, [mid, ends[1]], self.only);
+                wire(maker, world, side, s, [ends[0], mid], self.only);
+                wire(maker, world, side, t, [mid, ends[1]], self.only);
             }
-            [(tile, ..)] => wire(maker, world, tile, ends, self.only),
+            [(tile, ..)] => wire(maker, world, side, tile, ends, self.only),
             _ => {}
         }
     }
@@ -698,9 +760,8 @@ pub(super) fn gate(world: &World, tile: &Tile, k: usize) -> (Point3, Point3) {
     (up, lying(world, up, tile, 0.))
 }
 
-/// Lays a piece of the net between two points in space.
-pub(super) fn wire(maker: &mut Maker, world: &World, tile: &Tile, ends: [Point3; 2], only: Only) {
-    let Site { kind, side, .. } = world.sites[tile.id];
+/// Lays a piece of the net of a side between two points in space.
+pub(super) fn wire(maker: &mut Maker, world: &World, side: u8, tile: &Tile, ends: [Point3; 2], only: Only) {
     maker.mesh.lines.push(Line {
         ends: ends.map(small),
         colour: Colour::Owner,
@@ -714,7 +775,7 @@ pub(super) fn wire(maker: &mut Maker, world: &World, tile: &Tile, ends: [Point3;
         along: [0.; 2],
         glows: false,
         mast: false,
-        field: kind == Kind::Panels,
+        field: world.sites[tile.id].kind == Kind::Panels,
         whole: false,
         net: true,
     });
@@ -729,7 +790,7 @@ pub(super) fn join<T: Copy + Eq + Hash>(
     let Some((first, others)) = groups.split_first() else { return Vec::new() };
     let mut goals: HashMap<T, &Vec<T>> =
         others.iter().flat_map(|group| group.iter().map(move |node| (*node, group))).collect();
-    let (mut costs, mut from, mut open) = (HashMap::new(), HashMap::<T, T>::new(), Queue(Vec::new()));
+    let (mut costs, mut from, mut open) = (HashMap::new(), HashMap::<T, T>::new(), Queue::default());
     let (mut steps, mut joined) = (Vec::new(), first.clone());
     loop {
         // From now on these belong to what is joined, and the search goes on from there.
@@ -768,10 +829,16 @@ pub(super) fn join<T: Copy + Eq + Hash>(
 }
 
 /// Gives the cheapest entry first. Not the heap of the standard library: which of two equal ways wins is seen.
-struct Queue<T>(Vec<(f64, T)>);
+pub(super) struct Queue<T>(Vec<(f64, T)>);
+
+impl<T> Default for Queue<T> {
+    fn default() -> Self {
+        Self(Vec::new())
+    }
+}
 
 impl<T: Copy> Queue<T> {
-    fn push(&mut self, cost: f64, what: T) {
+    pub(super) fn push(&mut self, cost: f64, what: T) {
         let mut i = self.0.len();
         self.0.push((cost, what));
         while i > 0 && self.0[(i - 1) / 2].0 > self.0[i].0 {
@@ -780,7 +847,7 @@ impl<T: Copy> Queue<T> {
         }
     }
 
-    fn pop(&mut self) -> Option<(f64, T)> {
+    pub(super) fn pop(&mut self) -> Option<(f64, T)> {
         let all = &mut self.0;
         let top = (!all.is_empty()).then(|| all.swap_remove(0));
         let (mut i, mut k) = (0, 1);
