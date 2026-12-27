@@ -18,7 +18,9 @@ object Game {
 
     /** Kind: 0 press, 1 move, 2 release, 3 cancel. */
     external fun pointer(kind: Int, id: Int, x: Float, y: Float)
-    external fun back()
+
+    /** False if the game has no use for it. */
+    external fun back(): Boolean
     external fun still(on: Boolean)
     external fun away(on: Boolean)
 

@@ -35,8 +35,7 @@ class Main : Activity() {
     }
 
     private fun back() {
-        Game.back()
-        picture.wake()
+        if (Game.back()) picture.wake() else moveTaskToBack(true)
     }
 
     @Deprecated("Called up to Android 12")

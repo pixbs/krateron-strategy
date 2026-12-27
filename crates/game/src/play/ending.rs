@@ -86,10 +86,10 @@ fn sprite(sheet: Sheet, name: &str) -> &'static Sprite {
     sheet.sprite(name).expect("the file has this sprite")
 }
 
-/// The part of the picture that is left for the planet.
+/// The part of the picture that is left for the planet: a base at its upper edge stays below the line.
 pub(crate) fn room(zones: &Zones) -> Room {
     let (above, below) =
-        if zones.upright { (zones.top + 60, column::up(zones.big, zones.bottom) + 60) } else { (34, 34) };
+        if zones.upright { (zones.top + 104, column::up(zones.big, zones.bottom) + 60) } else { (34, 34) };
     let (width, height) = (zones.width as usize, zones.height as usize);
     let frame = Free { width, height, above: above.into(), below: below.into() };
     Room { frame, ..Room::of(zones) }
@@ -139,7 +139,7 @@ impl Ending {
     /// The end of the match that is played, None as long as nobody has won. A win is saved here.
     pub fn of(shared: &mut Shared) -> Option<Self> {
         let game = shared.save.playing.as_ref()?;
-        let winner = game.state().winner?;
+        let winner = game.winner()?;
         let (level, state) = (game.level(), game.state().clone());
         let name = shared.levels.iter().find(|known| known.id == level)?.title.clone();
         let last = shared.levels.last()?.id == level;
@@ -599,6 +599,14 @@ mod tests {
         assert_eq!(found[1], found[0] + 5);
         let (_, ending) = ended(9, LOST);
         assert!(ending.controls(&Zones::new(&PHONE)).iter().all(|control| control.name != "Again, ore +5"));
+    }
+
+    #[test]
+    fn who_has_no_base_has_lost_though_two_rivals_go_on() {
+        let state = "planet 3\nsides red yellow blue\nland 6 8 15 34 35 37 38 40-42 68\nred 68\nspires 68\n\
+                     yellow 6 8\nblue 15 34 35\nbase 34 6\nturn 9 yellow";
+        let (shared, ending) = ended(16, state);
+        assert_eq!(ending.line(), format!("{} is blue", shared.levels[15].title));
     }
 
     #[test]

@@ -3,11 +3,12 @@
 use kit::column::{self, Column, Piece, State as Look, Tag};
 use kit::sprite::Sheet;
 use kit::{Picture, Tone, motion, text};
-use rules::Level;
+use rules::{Level, campaign};
 
-use super::hud::{Hud, Press, Touch, View, Way, Zones};
+use super::Play;
+use super::hud::Zones;
 use crate::match_::Match;
-use crate::place::{Frame, Go, Place, Shared};
+use crate::place::{Frame, Place, Shared};
 use crate::save::Settings;
 use crate::scenes::Scene;
 use crate::{Control, Input, Key, Sound};
@@ -287,70 +288,32 @@ impl Pause {
     }
 }
 
-/// The edges of a match and its pause, on an empty sky.
-#[derive(Default)]
-struct Edges {
-    hud: Option<Hud>,
-    pause: Pause,
-    go: Option<Go>,
-}
+/// A match with its pause, and settings that show all there is.
+struct Shown(Play);
 
-impl Place for Edges {
+impl Place for Shown {
     fn input(&mut self, shared: &mut Shared, input: Input) {
         if shared.save.playing.is_none() {
-            shared.save.playing = Some(Match::start(&shared.levels[10]));
             shared.save.settings = Settings { sound: true, motion: Some(true), rival: 2 };
             shared.settle();
         }
-        match self.pause.input(shared, input) {
-            Paused::Past => {}
-            Paused::Held => return,
-            Paused::Levels => {
-                self.go = Some(Go::Levels);
-                return;
-            }
-        }
-        let (Some(hud), Some(game)) = (&mut self.hud, &mut shared.save.playing) else { return };
-        let view = View { game, chosen: None, buying: None, way: Way::Open };
-        match hud.touch(&view, &Zones::new(&shared.screen), input) {
-            Touch::Tap(Press::Pause) => self.pause.open(),
-            Touch::Tap(Press::Undo) => {
-                game.undo();
-            }
-            _ => {}
-        }
+        self.0.input(shared, input);
     }
 
     fn frame(&mut self, shared: &mut Shared, seconds: f64, picture: &mut Picture) -> Frame {
-        let zones = Zones::new(&shared.screen);
-        let mut moves = self.pause.step(seconds, shared.still);
-        picture.tones.fill(Tone::Glacier);
-        if self.pause.is_open() {
-            self.hud = None;
-            self.pause.draw(picture, shared, &zones);
-        } else if let Some(game) = &shared.save.playing {
-            let view = View { game, chosen: None, buying: None, way: Way::Open };
-            let hud = self.hud.get_or_insert_with(Hud::new);
-            moves |= hud.step(&view, &zones, seconds, shared.still);
-            hud.draw(picture, &view, &zones);
-        }
-        Frame { fresh: true, next: moves.then_some(1.0 / 60.0), go: self.go.take() }
+        self.0.frame(shared, seconds, picture)
     }
 
     fn controls(&self, shared: &Shared) -> Vec<Control> {
-        let zones = Zones::new(&shared.screen);
-        match (&self.hud, &shared.save.playing) {
-            (Some(hud), Some(game)) if !self.pause.is_open() => {
-                hud.controls(&View { game, chosen: None, buying: None, way: Way::Open }, &zones)
-            }
-            _ => self.pause.controls(shared, &zones),
-        }
+        self.0.controls(shared)
     }
 }
 
 pub(crate) const SCENES: &[Scene] = &[("pause", || {
+    let mut play = Play::scene(Match::start(&campaign().swap_remove(10)));
     // Open for long: nothing rises any more.
-    Box::new(Edges { pause: Pause { open: true, ms: f64::INFINITY, ..Pause::default() }, ..Edges::default() })
+    play.pause = Pause { open: true, ms: f64::INFINITY, ..Pause::default() };
+    Box::new(Shown(play))
 })];
 
 #[cfg(test)]
@@ -416,15 +379,14 @@ mod tests {
     #[test]
     fn again_asks_nothing_and_undo_brings_the_match_back() {
         let mut shared = Shared::new(None);
-        let mut edges = Edges::default();
-        edges.input(&mut shared, Input::Screen(PHONE));
-        shared.screen = PHONE;
+        let mut pause = Pause::default();
+        shared.save.playing = Some(Match::start(&shared.levels[10]));
         let game = shared.save.playing.as_mut().unwrap();
         let first = rules::legal(game.state())[0];
         game.send(first).unwrap();
         let left = game.state().clone();
-        assert_eq!(edges.pause.input(&mut shared, Input::Key(Key::Back)), Paused::Held);
-        assert_eq!(edges.pause.tap(&mut shared, Item::Again), Paused::Held);
+        assert_eq!(pause.input(&mut shared, Input::Key(Key::Back)), Paused::Held);
+        assert_eq!(pause.tap(&mut shared, Item::Again), Paused::Held);
         let game = shared.save.playing.as_mut().unwrap();
         assert_eq!(game.state(), &shared.levels[10].first);
         assert!(game.undo());

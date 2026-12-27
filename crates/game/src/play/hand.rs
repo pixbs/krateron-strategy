@@ -5,8 +5,8 @@ use rules::{
     Command, Cover, Event, Forecast, Level, Purchase, Side, Skill, State, TileId, apply, campaign, forecast,
 };
 
+use super::Play;
 use super::hud::{Chosen, Press, View, Way};
-use super::{Begin, Play};
 use crate::match_::{Match, PLAYER, Ways, knows};
 use crate::scenes::Scene;
 
@@ -212,7 +212,7 @@ pub(crate) fn scene(red: &str, ore: i32, bought: bool, hand: Hand) -> Box<Play> 
     if bought {
         game.send(Command::Panels(41)).expect("a scene buys what it can pay");
     }
-    Box::new(Play::new(Begin::Scene(Box::new(game)), hand))
+    Box::new(Play::holding(game, hand))
 }
 
 fn chosen(what: Chosen) -> Hand {

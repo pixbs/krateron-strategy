@@ -68,8 +68,10 @@ extern "system" fn Java_co_dimm_krateron_Game_pointer(_: Env, _: Object, kind: i
 }
 
 #[unsafe(no_mangle)]
-extern "system" fn Java_co_dimm_krateron_Game_back(_: Env, _: Object) {
+extern "system" fn Java_co_dimm_krateron_Game_back(_: Env, _: Object) -> bool {
+    let goes = with(|shell| shell.game.goes_back());
     input(Input::Key(Key::Back));
+    goes
 }
 
 #[unsafe(no_mangle)]

@@ -11,10 +11,10 @@ use rules::{
     apply, campaign, drill_gives, forecast, income,
 };
 
+use super::hand::Hand;
 use super::lost::{self, Loss};
-use super::skills;
+use super::{Play, skills};
 use crate::match_::{Match, PLAYER, knows};
-use crate::place::{Frame, Place, Shared};
 use crate::scenes::Scene;
 use crate::{Control, Input, Screen};
 
@@ -796,38 +796,9 @@ fn spot(view: &View, zones: &Zones, (x, y): (i32, i32)) -> Option<Spot> {
     (view.own_turn() && inside(finger(pause(zones), zones.points))).then_some(Spot::Pause)
 }
 
-/// The edges alone, on an empty sky.
-struct Edges {
-    game: Match,
-    chosen: Option<Chosen>,
-    buying: Option<Purchase>,
-    hud: Hud,
-}
-
-impl Place for Edges {
-    fn input(&mut self, shared: &mut Shared, input: Input) {
-        let view = View { game: &self.game, chosen: self.chosen, buying: self.buying, way: Way::Open };
-        self.hud.touch(&view, &Zones::new(&shared.screen), input);
-    }
-
-    fn frame(&mut self, shared: &mut Shared, seconds: f64, picture: &mut Picture) -> Frame {
-        let zones = Zones::new(&shared.screen);
-        let view = View { game: &self.game, chosen: self.chosen, buying: self.buying, way: Way::Open };
-        let moves = self.hud.step(&view, &zones, seconds, shared.still);
-        picture.tones.fill(Tone::Glacier);
-        self.hud.draw(picture, &view, &zones);
-        Frame { fresh: true, next: moves.then_some(1.0 / 60.0), go: None }
-    }
-
-    fn controls(&self, shared: &Shared) -> Vec<Control> {
-        let view = View { game: &self.game, chosen: self.chosen, buying: self.buying, way: Way::Open };
-        self.hud.controls(&view, &Zones::new(&shared.screen))
-    }
-}
-
 /// The states of the pictures in `docs/interface`, on a planet of their own.
 /// `bought`: panels that were bought there just now, so there is something to undo.
-fn edges(state: &str, bought: Option<TileId>, chosen: Option<Chosen>) -> Edges {
+fn game(state: &str, bought: Option<TileId>) -> Match {
     let level = campaign().swap_remove(10);
     let first = format!("planet 3\nland 2 3 5-9 15 34-43 66 68 73 87 88\n{state}");
     let first = first.parse().expect("a scene has a state that can be read");
@@ -835,7 +806,7 @@ fn edges(state: &str, bought: Option<TileId>, chosen: Option<Chosen>) -> Edges {
     if let Some(at) = bought {
         game.send(Command::Panels(at)).expect("a scene buys what it can pay");
     }
-    Edges { game, chosen, buying: None, hud: Hud::new() }
+    game
 }
 
 /// Red with three units, one of them done, against blue. `store` is that of red.
@@ -851,12 +822,13 @@ const BASE: Option<Chosen> = Some(Chosen::Tile(40));
 pub(crate) const SCENES: &[Scene] = &[
     ("dark", || {
         let state = red_and_blue("11 1", "red rank1 8\nred rank2 41! 42", "");
-        Box::new(Edges { buying: Some(Purchase::Drill), ..edges(&state, Some(38), BASE) })
+        let hand = Hand { chosen: BASE, buying: Some(Purchase::Drill), ..Hand::default() };
+        Box::new(Play::holding(game(&state, Some(38)), hand))
     }),
     ("goal", || {
         let state = "sides red blue\nred 2 3 5 6 8 36-42 66 87\nblue 15 34 35\nbase 34 40\ndrill 37\npanels 6\n\
                      store 40 6 9\nstreak 2 0 0 0\nred rank1 8! 41! 66!\nred rank2 42!";
-        Box::new(edges(state, Some(38), None))
+        Box::new(Play::scene(game(state, Some(38))))
     }),
 ];
 
@@ -902,8 +874,8 @@ mod tests {
 
     #[test]
     fn a_tap_says_what_it_asks_for() {
-        let edges = edges(&red_and_blue("9 7", READY, ""), Some(38), BASE);
-        let view = View { game: &edges.game, chosen: edges.chosen, buying: None, way: Way::Open };
+        let game = game(&red_and_blue("9 7", READY, ""), Some(38));
+        let view = View { game: &game, chosen: BASE, buying: None, way: Way::Open };
         let hud = &mut Hud::new();
         for (place, press) in [
             ((10, 520), Press::Undo),
@@ -940,8 +912,8 @@ mod tests {
 
     #[test]
     fn end_rises_then_light_climbs_then_the_ring() {
-        let edges = edges(&red_and_blue("2 7", "red rank1 8! 41!\nred rank2 42!", ""), Some(38), None);
-        let view = View { game: &edges.game, chosen: None, buying: None, way: Way::Open };
+        let game = game(&red_and_blue("2 7", "red rank1 8! 41!\nred rank2 42!", ""), Some(38));
+        let view = View { game: &game, chosen: None, buying: None, way: Way::Open };
         let (mut hud, zones) = (Hud::new(), Zones::new(&PHONE));
         let mut seen = Vec::new();
         for _ in 0..3 {

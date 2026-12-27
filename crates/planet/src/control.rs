@@ -298,11 +298,6 @@ impl Control {
         self.flight = Some(Flight { from, to, done: 0., seconds: 0.7 + 0.5 * way.min(1.) });
     }
 
-    /// The same view at once, for less motion.
-    pub fn jump_to(&mut self, tiles: &[Vec3]) {
-        self.jump(self.sight_of(tiles));
-    }
-
     /// This view at once.
     pub fn jump(&mut self, to: View) {
         self.view = to;
