@@ -6,6 +6,7 @@ final class PictureView: UIView {
     private let sounds = Sounds()
     private let keep: (String) -> Void
     private var last = 0.0
+    private lazy var controls = Controls(self) { [unowned self] in wake() }
     private lazy var link = CADisplayLink(target: self, selector: #selector(step))
 
     init(keep: @escaping (String) -> Void) {
@@ -23,6 +24,11 @@ final class PictureView: UIView {
     }
 
     required init?(coder: NSCoder) { nil }
+
+    override var accessibilityElements: [Any]? {
+        get { controls.read() }
+        set {}
+    }
 
     @objc func wake() {
         NSObject.cancelPreviousPerformRequests(withTarget: self, selector: #selector(wake), object: nil)
@@ -53,6 +59,7 @@ final class PictureView: UIView {
             let styles: [UIImpactFeedbackGenerator.FeedbackStyle] = [.light, .medium, .heavy]
             UIImpactFeedbackGenerator(style: styles[tap - 1]).impactOccurred()
         }
+        controls.update()
         let next = game_next()
         if next == 0 { wake() } else if next > 0 { perform(#selector(wake), with: nil, afterDelay: next) }
     }
@@ -110,6 +117,6 @@ final class PictureView: UIView {
 }
 
 /// The text that the game just handed over.
-private func read(_ text: UnsafePointer<UInt8>) -> String {
+func read(_ text: UnsafePointer<UInt8>) -> String {
     String(decoding: UnsafeBufferPointer(start: text, count: game_text_length()), as: UTF8.self)
 }
