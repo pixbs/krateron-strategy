@@ -144,7 +144,7 @@ Tried and left out: the whole tile in the side's colour. It hides what stands th
 
 **Towers**: a shaft on low steps, one ring of the side's light around it. High tower: twice as high, two rings. As many rings as the rank it stops. Drawn as `tower` and `high-tower` on a column.
 
-**Units near** are drawn a third time, half as large again as the near drawing of 1.1, light 2 wide: `art/interface/next/striders.txt`.
+**Units near** are drawn a third time, half as large again as the near drawing of 1.1, light 2 wide: `large` in `crates/planet/shapes/striders.txt`.
 
 ## The four sides without colour
 

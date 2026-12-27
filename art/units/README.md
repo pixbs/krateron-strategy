@@ -8,6 +8,7 @@ What they look like and why: section 13 of `../basalt/STYLE.md`.
 | `striders.blend` | Twelve models: 2 sizes, 3 ranks, 2 poses. 1 unit is 1 pixel. Only the front view counts (numpad 1) |
 | `export.py` | Reads the `.blend`, writes `../planet-js/units-b-striders.json`: adds the rim of snow, the rise and the walk |
 | `ranks.png`, `tiles.png`, `phone.png`, `walk.png` | All ranks and poses; on every kind of tile, near and far; n = 2 and 4 on a phone; walking |
+| `walk-large.png` | The large ones: six steps, ready, done. They have no model, their source is `crates/planet/shapes/striders.txt` |
 
 ```sh
 blender --background --factory-startup --python-exit-code 3 --python build.py
