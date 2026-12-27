@@ -2,7 +2,7 @@
 
 use crate::ask::{order, range};
 use crate::base::settle;
-use crate::skill::{Skill, learn};
+use crate::skill::{HARVEST, Skill, again, knows, learn};
 use crate::state::{Cover, Purchase, Rank, Side, State, Store, TileId, Unit, realm};
 use crate::turn::end;
 
@@ -19,6 +19,8 @@ pub enum Command {
     Drill(TileId),
     /// Paid by the base on this tile.
     Learn(TileId, Skill),
+    /// The unit on this tile gets its move back.
+    Again(TileId),
     End,
 }
 
@@ -118,9 +120,11 @@ pub enum Refusal {
     NotLand,
     NoUnit,
     AlreadyActed,
+    /// The unit has its move still.
+    NotActed,
     OutOfRange,
     Occupied,
-    /// The unit there is too strong, or a drill or a base asks for rank 2.
+    /// The unit there or beside it is too strong, or a drill or a base asks for rank 2.
     Forbidden,
     NotOwned,
     NoBase,
@@ -136,6 +140,10 @@ pub enum Refusal {
         price: i32,
         ore: i32,
     },
+    LacksEnergy {
+        price: i32,
+        energy: i32,
+    },
 }
 
 /// The new state and what happened.
@@ -146,6 +154,7 @@ pub fn apply(state: &State, command: Command) -> Result<(State, Vec<Event>), Ref
     match command {
         Command::Move { from, to } => walk(state, from, to),
         Command::Learn(base, skill) => learn(state, base, skill),
+        Command::Again(at) => again(state, at),
         Command::End => Ok(end(state)),
         Command::Unit(at) | Command::Rank(at) | Command::Panels(at) | Command::Drill(at) => {
             buy(state, command, at)
@@ -227,6 +236,14 @@ fn walk(state: &State, from: TileId, to: TileId) -> Result<(State, Vec<Event>), 
     }
     if claims {
         settle(&mut state, to, before, &mut events);
+    }
+    // R-SKL-09. Only now it is sure which realm the tile belongs to.
+    if cover == Cover::Spires
+        && knows(&state, side, Skill::Harvest)
+        && let Some(base) = realm(&state, to).and_then(|realm| realm.base)
+    {
+        state.stores.entry(base).or_default().ore += HARVEST;
+        state.earned[side as usize] += HARVEST;
     }
     Ok((state, events))
 }

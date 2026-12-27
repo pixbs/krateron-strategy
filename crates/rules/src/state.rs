@@ -138,6 +138,8 @@ pub struct State {
     pub skills: Vec<Skill>,
     /// By side: what it has learnt, in the order of the tree.
     pub learnt: [Vec<Skill>; 4],
+    /// How many moves each realm gave back in this turn, found by the tile of its base.
+    pub again: BTreeMap<TileId, u32>,
     /// Chance in percent that spires spread, per tile and round.
     pub spires: u32,
     pub goal: Goal,

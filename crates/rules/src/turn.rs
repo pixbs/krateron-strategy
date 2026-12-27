@@ -4,12 +4,18 @@ use std::cmp::Reverse;
 
 use crate::act::Event;
 use crate::board::neighbours;
+use crate::skill::{Skill, knows};
 use crate::state::{Cover, Goal, Realm, Side, State, Store, TileId, living, realms};
 
 /// Energy a drill takes a turn: R-ECO-04.
 pub const DRILL_EATS: i32 = 3;
 /// Ore a running drill gives a turn: R-ECO-04.
 pub const DRILL_GIVES: i32 = 2;
+
+/// Ore a running drill of this side gives a turn: R-SKL-10.
+pub fn drill_gives(state: &State, side: Side) -> i32 {
+    DRILL_GIVES + i32::from(knows(state, side, Skill::Deep))
+}
 
 /// What a tile gives a turn by itself: R-ECO-01 to R-ECO-03.
 pub fn income(cover: Cover) -> Store {
@@ -25,6 +31,7 @@ pub(crate) fn end(state: &State) -> (State, Vec<Event>) {
     let mut state = state.clone();
     let mut events = Vec::new();
     let side = state.side;
+    state.again.clear();
     for realm in realms(&state).iter().filter(|realm| realm.side == side) {
         if let Some(base) = realm.base {
             settle(&mut state, realm, base, &mut events);
@@ -90,10 +97,11 @@ fn settle(state: &mut State, realm: &Realm, base: TileId, events: &mut Vec<Event
         events.push(Event::Dark { at, unit });
     }
 
+    let gives = drill_gives(state, side);
     for at in drills {
         if store.energy >= DRILL_EATS {
-            store += Store { ore: DRILL_GIVES, energy: -DRILL_EATS };
-            state.earned[side as usize] += DRILL_GIVES;
+            store += Store { ore: gives, energy: -DRILL_EATS };
+            state.earned[side as usize] += gives;
         } else {
             events.push(Event::Idle { at, side });
         }

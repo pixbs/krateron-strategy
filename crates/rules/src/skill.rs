@@ -1,7 +1,12 @@
-//! What a side can learn: R-SKL-01 to R-SKL-05.
+//! What a side can learn: R-SKL-01 to R-SKL-10.
 
 use crate::act::{Event, Refusal, check_land};
-use crate::state::{Cover, Purchase, Side, State, TileId};
+use crate::state::{Cover, Purchase, Side, State, TileId, realm};
+
+/// Ore for spires that are cleared: R-SKL-09.
+pub(crate) const HARVEST: i32 = 2;
+/// Energy for the first move a realm gives back in a turn, and how much dearer each next one is: R-SKL-08.
+const AGAIN: i32 = 3;
 
 /// In the order of the tree: three chains of three.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
@@ -47,6 +52,19 @@ pub fn skill_price(state: &State, side: Side, skill: Skill) -> i32 {
     4 * skill.tier() + state.learnt[side as usize].len() as i32
 }
 
+pub(crate) fn knows(state: &State, side: Side, skill: Skill) -> bool {
+    state.learnt[side as usize].contains(&skill)
+}
+
+/// Whether the side to move can use this skill.
+fn taught(state: &State, skill: Skill) -> Result<(), Refusal> {
+    match () {
+        () if !state.skills.contains(&skill) => Err(Refusal::NotAllowed),
+        () if !knows(state, state.side, skill) => Err(Refusal::NotLearnt(skill)),
+        () => Ok(()),
+    }
+}
+
 /// Whether the side to move can buy this at all: R-SKL-02.
 pub(crate) fn exists(state: &State, what: Purchase) -> Result<(), Refusal> {
     let skill = match what {
@@ -57,8 +75,7 @@ pub(crate) fn exists(state: &State, what: Purchase) -> Result<(), Refusal> {
         Purchase::Drill => Some(Skill::Drill),
     };
     match skill.filter(|skill| state.skills.contains(skill)) {
-        Some(skill) if state.learnt[state.side as usize].contains(&skill) => Ok(()),
-        Some(skill) => Err(Refusal::NotLearnt(skill)),
+        Some(skill) => taught(state, skill),
         None if state.allow.contains(&what) => Ok(()),
         None => Err(Refusal::NotAllowed),
     }
@@ -104,10 +121,34 @@ pub(crate) fn learn(state: &State, base: TileId, skill: Skill) -> Result<(State,
     Ok((state, Vec::new()))
 }
 
+/// The base that gives the unit on this tile its move back, and the energy it takes: R-SKL-08.
+pub(crate) fn energy(state: &State, at: TileId) -> Result<(TileId, i32), Refusal> {
+    check_land(state, at)?;
+    let unit = state.tiles[at].unit.filter(|u| u.side == state.side).ok_or(Refusal::NoUnit)?;
+    taught(state, Skill::Again)?;
+    if !unit.acted {
+        return Err(Refusal::NotActed);
+    }
+    let base = realm(state, at).and_then(|realm| realm.base).ok_or(Refusal::NoBase)?;
+    let price = AGAIN * (1 + state.again.get(&base).map_or(0, |&given| given as i32));
+    let energy = state.stores.get(&base).map_or(0, |store| store.energy);
+    if energy < price { Err(Refusal::LacksEnergy { price, energy }) } else { Ok((base, price)) }
+}
+
+/// Nothing on the planet changes but the unit's move, so there is no event.
+pub(crate) fn again(state: &State, at: TileId) -> Result<(State, Vec<Event>), Refusal> {
+    let (base, price) = energy(state, at)?;
+    let mut state = state.clone();
+    state.stores.entry(base).or_default().energy -= price;
+    *state.again.entry(base).or_default() += 1;
+    state.tiles[at].unit.iter_mut().for_each(|unit| unit.acted = false);
+    Ok((state, Vec::new()))
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::{Command, State, Store, apply, campaign, legal, read_levels};
+    use crate::{Command, Rank, State, Store, apply, campaign, forecast, legal, needs, reach, read_levels};
 
     const LEVEL: &str = "level 1 Tree
         planet 2
@@ -196,6 +237,121 @@ mod tests {
             assert!(!legal(&state).iter().any(|command| matches!(command, Command::Learn(..))));
             let text = state.to_string();
             assert!(!text.contains("skills") && !text.contains("learnt"));
+        }
+    }
+
+    /// A level that lists all nine. Tiles 0, 1 4, 2 5 7 and 3 6 8 9 are the rows of a triangle.
+    fn tree(lines: &str) -> State {
+        let text = format!(
+            "level 1 Tree
+            planet 3
+            skills rank2 guard rank3 panels crossing again drill harvest deep
+            {lines}"
+        );
+        read_levels(&text).unwrap().remove(0).first
+    }
+
+    const CROSSING: &str = "learnt red panels crossing";
+    const AGAIN: &str = "learnt red panels crossing again";
+
+    #[test]
+    fn a_guard_closes_the_tiles_beside_it() {
+        let map = "rival blue still hostility 0\nland 0-15\nred 0-1 4\nred rank2 1\nred rank3 4
+            blue 2 5-6 8\nbase 0 8";
+        let state = tree(&format!("{map}\nblue rank2 6\nblue rank1 8\nlearnt blue rank2 guard"));
+        assert_eq!(needs(&state, 5, Side::Red), Some(Rank::Three), "the higher of two");
+        assert_eq!(needs(&state, 3, Side::Red), None, "nobody's land");
+        assert_eq!(needs(&state, 5, Side::Blue), None, "own land");
+        let enter = |from| Command::Move { from, to: 5 };
+        assert_eq!(apply(&state, enter(1)), Err(Refusal::Forbidden));
+        assert!(!legal(&state).contains(&enter(1)));
+        after(&state, &[enter(4)]);
+
+        let weak = tree(&format!("{map}\nblue rank1 6\nlearnt blue rank2 guard"));
+        assert_eq!(needs(&weak, 5, Side::Red), Some(Rank::Two));
+        let without = tree(&format!("{map}\nblue rank2 6\nlearnt red rank2 guard"));
+        assert_eq!(needs(&without, 5, Side::Red), None);
+    }
+
+    #[test]
+    fn the_last_step_goes_over_one_tile_of_water() {
+        let map = "rival blue still hostility 0\nland 0-1 6-7 9 40\nred 0-1 6\nblue 7\nbase 0
+            stock blue 0 0\ndrill 7";
+        // Blue needs a base, far from all this.
+        let map = format!("{map}\nland 60\nblue 60\nbase 60");
+        let state = tree(&format!("{map}\nred rank1 1\n{CROSSING}"));
+        // Over 5 to 6. Not on from there to 40, not over 5 and 8 to 9, and no drill for rank 1.
+        assert_eq!(reach(&state, 1), [0, 6]);
+        after(&state, &[Command::Move { from: 1, to: 6 }]);
+        assert_eq!(reach(&tree(&format!("{map}\nred rank2 1\n{CROSSING}")), 1), [0, 6, 7]);
+        assert_eq!(reach(&tree(&format!("{map}\nred rank2 1\nlearnt blue panels crossing")), 1), [0]);
+    }
+
+    #[test]
+    fn a_move_given_back_costs_more_each_time() {
+        let map = "land 0-9\nred 0-1\nbase 0\nstock red 5 20\nred rank1 1";
+        let mut state = tree(&format!("{map}\n{AGAIN}"));
+        assert_eq!(apply(&state, Command::Again(1)), Err(Refusal::NotActed));
+        let mut at = 1;
+        for (to, energy) in [(0, 17), (1, 11), (0, 2)] {
+            state = after(&state, &[Command::Move { from: at, to }, Command::Again(to)]);
+            assert_eq!(state.stores[&0].energy, energy);
+            assert_eq!(state.to_string().parse(), Ok(state.clone()));
+            at = to;
+        }
+        state = after(&state, &[Command::Move { from: 0, to: 1 }]);
+        assert_eq!(apply(&state, Command::Again(1)), Err(Refusal::LacksEnergy { price: 12, energy: 2 }));
+        assert!(!legal(&state).contains(&Command::Again(1)));
+
+        // The next turn: 2, and what two tiles give and one unit eats.
+        state = after(&state, &[Command::End, Command::Move { from: 1, to: 0 }]);
+        assert!(legal(&state).contains(&Command::Again(0)));
+        assert_eq!(after(&state, &[Command::Again(0)]).stores[&0].energy, 0);
+
+        let acted = |lines| tree(&format!("land 0-9\nred 0-1 6\nbase 0\nred rank1 1! 6!\n{lines}"));
+        assert_eq!(apply(&acted(AGAIN), Command::Again(6)), Err(Refusal::NoBase));
+        let without = apply(&acted(CROSSING), Command::Again(1));
+        assert_eq!(without, Err(Refusal::NotLearnt(Skill::Again)));
+    }
+
+    #[test]
+    fn realms_that_join_add_up_what_they_gave_back() {
+        let state = tree(&format!("land 0-9\nred 0-1 6\nbase 0 6\nstock red 5 9\nred rank1 1! 6!\n{AGAIN}"));
+        let state = after(&state, &[Command::Again(1), Command::Again(6)]);
+        let state = after(&state, &[Command::Move { from: 1, to: 5 }]);
+        let [store] = state.stores.values().collect::<Vec<_>>()[..] else { panic!("one realm") };
+        assert_eq!(store.energy, 12);
+        assert_eq!(after(&state, &[Command::Again(5)]).stores.values().next().unwrap().energy, 3);
+    }
+
+    #[test]
+    fn cleared_spires_bring_ore() {
+        let map = "land 0-9\nred 0-1 4\nbase 0\nred rank1 1\nspires 2 4";
+        let (with, without) =
+            (tree(&format!("{map}\nlearnt red drill harvest")), tree(&format!("{map}\nlearnt red drill")));
+        for (to, ore) in [(2, 7), (4, 7), (7, 5)] {
+            let go = [Command::Move { from: 1, to }];
+            assert_eq!(after(&with, &go).stores[&0].ore, ore, "to {to}");
+            assert_eq!(after(&without, &go).stores[&0].ore, 5, "to {to}, without");
+            assert_eq!(after(&with, &go).random, after(&without, &go).random);
+        }
+
+        // Over water the tile belongs to a new realm: its ore, not that of the old one.
+        let island = "land 0-1 6\nred 0-1\nbase 0\nred rank1 1\nspires 6";
+        let state = tree(&format!("{island}\nlearnt red panels crossing drill harvest"));
+        let state = after(&state, &[Command::Move { from: 1, to: 6 }]);
+        assert_eq!((state.stores[&0].ore, state.stores[&6].ore), (5, 2));
+    }
+
+    #[test]
+    fn a_deep_drill_gives_three() {
+        let map = "land 0-9\nred 0-2 4\nbase 0\nstock red 0 6\ndrill 1-2 4";
+        for (learnt, ore) in [("drill harvest deep", 6), ("drill harvest", 4)] {
+            let state = tree(&format!("{map}\nlearnt red {learnt}"));
+            // The base gives 1 ore, and 1 energy more: 7 for the drills.
+            let next = forecast(&state).state;
+            assert_eq!(next.stores[&0], Store { ore: 1 + ore, energy: 1 });
+            assert_eq!(next.earned[0], 1 + ore);
         }
     }
 }

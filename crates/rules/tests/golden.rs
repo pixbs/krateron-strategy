@@ -135,6 +135,7 @@ fn first(game: &Value) -> State {
         allow: vec![Purchase::Unit, Purchase::Rank2, Purchase::Rank3, Purchase::Panels, Purchase::Drill],
         skills: Vec::new(),
         learnt: Default::default(),
+        again: BTreeMap::new(),
         spires: number(&settings["forest"]) as u32,
         goal: Goal::Land {
             percent: number(&settings["majority"][0]) as u32,
@@ -171,7 +172,7 @@ fn old(command: &Command) -> String {
         Command::Rank(at) => format!("u {at}"),
         Command::Panels(at) => format!("f {at}"),
         Command::Drill(at) => format!("t {at}"),
-        Command::Learn(..) => unreachable!("the old game has no skills"),
+        Command::Learn(..) | Command::Again(_) => unreachable!("the old game has no skills"),
         Command::End => "e".into(),
     }
 }
@@ -197,7 +198,7 @@ fn check_stars(state: &State, step: &Value, place: &str) {
             Command::Unit(at) | Command::Panels(at) | Command::Drill(at) => {
                 bases.extend(realm(state, at).unwrap().base);
             }
-            Command::Learn(..) => unreachable!("the old game has no skills"),
+            Command::Learn(..) | Command::Again(_) => unreachable!("the old game has no skills"),
             Command::End => {}
         }
     }

@@ -22,4 +22,4 @@ pub use state::{
     Cover, Goal, Purchase, Rank, Realm, STEPS, Side, State, Store, Tile, TileId, Unit, realm, realms,
 };
 pub use text::Mistake;
-pub use turn::{DRILL_EATS, DRILL_GIVES, income};
+pub use turn::{DRILL_EATS, DRILL_GIVES, drill_gives, income};

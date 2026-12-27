@@ -92,6 +92,9 @@ fn join(state: &mut State, at: TileId, events: &mut Vec<Event>) {
     for gone in bases.into_iter().filter(|&base| base != stays) {
         let store = state.stores.remove(&gone).unwrap_or_default();
         *state.stores.entry(stays).or_default() += store;
+        if let Some(given) = state.again.remove(&gone) {
+            *state.again.entry(stays).or_default() += given;
+        }
         clear(state, gone);
         events.push(Event::Joined { at: stays, gone, side });
     }

@@ -84,7 +84,7 @@ Both can be built under an own unit.
 | R-UNIT-09 | Rank 2 to 3: 2 ore, +2 for each unit of rank 3 in the realm. Needs the move and uses it up. |
 | R-UNIT-10 | The tile a unit ends on becomes its side's. |
 
-Order inside one move: rival unit gone, unit moved, tile claimed, cover cleared, share of the ore paid, base gone, the loser's parts settled, then the mover's realm. The random draws follow this order.
+Order inside one move: rival unit gone, unit moved, tile claimed, cover cleared, share of the ore paid, base gone, the loser's parts settled, then the mover's realm, then the ore of Harvest. The random draws follow this order.
 
 ## Skills
 
@@ -97,6 +97,11 @@ Only in a level that lists them. Three chains, tier 1 to 3: `rank2 guard rank3`,
 | R-SKL-03 | Learn: a command of the own turn, paid by one own realm that has a base. Tier 2 and 3 need the skill before them. It draws nothing. Undo takes it back. |
 | R-SKL-04 | Price: 4 ore for each tier, +1 for each skill the side has. |
 | R-SKL-05 | A level may give skills at the start. A side keeps its skills when it loses its base. |
+| R-SKL-06 | Guard. An own tile beside an own unit lets in only a rival's unit that could take that unit (R-UNIT-06, R-UNIT-07): rank 2 past rank 1, rank 3 past all. Several units beside it: the highest rank counts. |
+| R-SKL-07 | Crossing. The last step of a move (R-UNIT-04) may go over one tile of water onto a land tile beside that water, own or not. What the unit may enter there does not change. |
+| R-SKL-08 | Again. A unit that has used its move gets it back: 3 energy from its realm, +3 for each Again of this realm in this turn. Realms that join add up what they gave. |
+| R-SKL-09 | Harvest. A unit that clears spires (R-FOR-02) brings 2 ore to the realm the tile then belongs to. It counts as ore earned (R-STAT-01). |
+| R-SKL-10 | Deep drill. A drill that runs gives 3 ore instead of 2. |
 
 ## Bases and realms
 
