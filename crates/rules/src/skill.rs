@@ -4,7 +4,7 @@ use crate::act::{Event, Refusal, check_land};
 use crate::state::{Cover, Purchase, Side, State, TileId, realm};
 
 /// Ore for spires that are cleared: R-SKL-09.
-pub(crate) const HARVEST: i32 = 2;
+pub const HARVEST: i32 = 2;
 /// Energy for the first move a realm gives back in a turn, and how much dearer each next one is: R-SKL-08.
 const AGAIN: i32 = 3;
 

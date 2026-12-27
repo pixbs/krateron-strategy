@@ -146,6 +146,11 @@ impl Tree {
         self.hand.is_some()
     }
 
+    /// The skill in hand, as long as the pipes answer.
+    pub fn in_hand(&self) -> Option<Skill> {
+        self.hand.filter(|_| !self.goes)
+    }
+
     /// Goes on by some seconds. True while something moves.
     pub fn step(&mut self, seconds: f64, still: bool) -> bool {
         if self.hand.is_none() {

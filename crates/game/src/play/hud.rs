@@ -7,8 +7,8 @@ use kit::sprite::{Paint, Sheet, Sprite};
 use kit::store::{Stock, store};
 use kit::{Picture, Tone, motion};
 use rules::{
-    Command, Cover, DRILL_EATS, DRILL_GIVES, Event, Goal, Level, Purchase, Rank, Side, Store, TileId,
-    campaign, forecast, income,
+    Command, Cover, DRILL_EATS, Event, Goal, Level, Purchase, Rank, Refusal, Side, State, Store, TileId,
+    apply, campaign, drill_gives, forecast, income,
 };
 
 use super::lost::{self, Loss};
@@ -135,6 +135,8 @@ pub(crate) enum Press {
     /// To the next thing that is still ready.
     Go(TileId),
     Buy(Purchase),
+    /// The unit there gets its move back.
+    Again(TileId),
     /// To what was lost.
     Look(Loss),
     Skills,
@@ -176,8 +178,8 @@ impl View<'_> {
         self.allows(Purchase::Panels) || self.allows(Purchase::Drill)
     }
 
-    /// The store of the chosen realm, or of the only one: now, and what the next turn brings.
-    fn stock(&self) -> Option<(Store, Store)> {
+    /// The base of the chosen realm, or of the only one.
+    fn base(&self) -> Option<TileId> {
         let answers = self.game.answers();
         let realm = match (self.chosen, &answers.realms[..]) {
             (Some(Chosen::Unit(at) | Chosen::Tile(at)), _) => answers.holding(at)?,
@@ -185,15 +187,47 @@ impl View<'_> {
             (None, _) if self.way == Way::Taken => answers.holding(skills::payer(self.game)?.0)?,
             (None, _) => return None,
         };
-        let base = realm.realm.base?;
+        realm.realm.base
+    }
+
+    /// Its store: now, and what the next turn brings.
+    fn stock(&self) -> Option<(Store, Store)> {
+        let (answers, base) = (self.game.answers(), self.base()?);
         let now = *self.game.state().stores.get(&base)?;
         let mut next = *answers.forecast.state.stores.get(&base)?;
         next -= now;
         Some((now, next))
     }
 
-    /// A thing in this realm: on ice what it costs, or what is missing.
-    fn purchase(&self, zones: &Zones, what: Purchase, at: TileId) -> Option<Stand> {
+    /// For a unit that is done: the energy that its move costs once more, or what is missing.
+    fn again(&self, zones: &Zones, at: TileId) -> Option<Stand> {
+        let state = self.game.state();
+        let all = |state: &State| state.stores.values().map(|store| store.energy).sum::<i32>();
+        let (dear, dark, text) = match apply(state, Command::Again(at)) {
+            Ok((next, _)) => {
+                let dark = forecast(&next).events.iter().any(|event| matches!(event, Event::Dark { .. }));
+                (false, dark, (all(state) - all(&next)).to_string())
+            }
+            Err(Refusal::LacksEnergy { price, energy }) => (true, false, signed(energy - price)),
+            Err(_) => return None,
+        };
+        let sign = small(if dark { "energy-out" } else { "energy" });
+        Some(Stand {
+            column: Column {
+                sign: Some(sprite(Sheet::SignsBig, "twice")),
+                state: if dear { Look::Dark } else { Look::Ready },
+                tag: Some(Tag { price: vec![sign, Piece::text(text)], change: Vec::new() }),
+                ..plain(zones)
+            },
+            height: if dear { column::down } else { column::up }(zones.big, zones.bottom),
+            name: "Move again",
+            press: (!dear).then_some(Press::Again(at)),
+            front: None,
+        })
+    }
+
+    /// A thing in this realm: on ice what it costs, or what is missing. `later`: not before the unit may move.
+    fn purchase(&self, zones: &Zones, what: Purchase, at: TileId, later: bool) -> Option<Stand> {
         let holding = self.game.answers().holding(at)?;
         let price = holding.prices.iter().find(|(known, _)| *known == what)?.1;
         let (now, next) = self.stock()?;
@@ -204,17 +238,18 @@ impl View<'_> {
             Purchase::Panels => (Sheet::Tiles, "panels", "Panels"),
             Purchase::Drill => (Sheet::Tiles, "drill", "Drill"),
         };
-        let dear = now.ore < price;
+        let missing = now.ore < price && !later;
+        let dear = missing || later;
         let mut tag = Tag { price: vec![small("ore")], change: Vec::new() };
-        if dear {
+        if missing {
             tag.price.push(Piece::text(signed(now.ore - price)));
         } else {
             tag.price.push(Piece::text(price.to_string()));
-            if matches!(what, Purchase::Rank2 | Purchase::Rank3) {
+            if matches!(what, Purchase::Rank2 | Purchase::Rank3) && !later {
                 tag.price.push(small("lamp"));
             }
         }
-        let change = change(what);
+        let change = change(self.game.state(), what);
         if change.ore != 0 {
             tag.change = vec![Piece::text(signed(change.ore)), small("ore-small").after(1)];
         }
@@ -270,18 +305,23 @@ impl View<'_> {
         let state = self.game.state();
         match self.chosen {
             Some(Chosen::Unit(at)) => {
-                let unit = state.tiles[at].unit.filter(|unit| unit.side == PLAYER && !unit.acted);
+                let unit = state.tiles[at].unit.filter(|unit| unit.side == PLAYER);
+                let done = unit.is_some_and(|unit| unit.acted);
+                let again = if done { self.again(zones, at) } else { None };
+                if done && again.is_none() {
+                    return [None, None, None];
+                }
                 let what = match unit.map(|unit| unit.rank) {
                     Some(Rank::One) => Purchase::Rank2,
                     Some(Rank::Two) => Purchase::Rank3,
-                    _ => return [None, None, None],
+                    _ => return [again, None, None],
                 };
-                [None, self.purchase(zones, what, at), None]
+                [again, self.purchase(zones, what, at, done), None]
             }
             Some(Chosen::Tile(at)) if state.tiles[at].side == Some(PLAYER) => {
                 let build = matches!(state.tiles[at].cover, Cover::Base | Cover::Empty);
                 [(Purchase::Unit, true), (Purchase::Panels, build), (Purchase::Drill, build)]
-                    .map(|(what, fits)| if fits { self.purchase(zones, what, at) } else { None })
+                    .map(|(what, fits)| if fits { self.purchase(zones, what, at, false) } else { None })
             }
             _ => [None, None, None],
         }
@@ -443,11 +483,12 @@ impl View<'_> {
         if state.side == PLAYER {
             return sum(&self.game.answers().forecast.events);
         }
-        sum(&forecast(&rules::State { side: PLAYER, ..state.clone() }).events)
+        sum(&forecast(&State { side: PLAYER, ..state.clone() }).events)
     }
 
     /// What the level has taught of the store: spoken names and numbers.
-    fn stocks(&self, zones: &Zones) -> Vec<(&'static str, Stock)> {
+    /// `comes`: ore that is still on its way to a base.
+    fn stocks(&self, zones: &Zones, comes: Option<(TileId, i32)>) -> Vec<(&'static str, Stock)> {
         let Some((now, next)) = self.stock().filter(|_| self.own_turn()) else { return Vec::new() };
         let ore = Stock { sign: zones.sign("ore"), broken: None, now: now.ore, next: next.ore };
         let energy = Stock {
@@ -456,6 +497,8 @@ impl View<'_> {
             now: now.energy,
             next: next.energy,
         };
+        let climbs = comes.filter(|(base, _)| self.base() == Some(*base)).map_or(0, |(_, ore)| ore);
+        let ore = Stock { now: ore.now - climbs, ..ore };
         let mut stocks = Vec::new();
         let state = self.game.state();
         if !state.allow.is_empty() || !state.skills.is_empty() {
@@ -479,7 +522,7 @@ fn plain(zones: &Zones) -> Column {
 }
 
 /// What a thing changes each turn while all of it runs.
-fn change(what: Purchase) -> Store {
+fn change(state: &State, what: Purchase) -> Store {
     let mut change = Store::default();
     let mut eats = |now: Rank, before: Option<Rank>| {
         change -= now.upkeep();
@@ -494,7 +537,7 @@ fn change(what: Purchase) -> Store {
             change -= income(Cover::Empty);
         }
         Purchase::Drill => {
-            change = Store { ore: DRILL_GIVES, energy: -DRILL_EATS };
+            change = Store { ore: drill_gives(state, PLAYER), energy: -DRILL_EATS };
             change -= income(Cover::Empty);
         }
     }
@@ -553,6 +596,8 @@ pub(crate) struct Hud {
     pub calls: Option<Side>,
     /// The goal does not say yet how many turns it has to be held.
     pub hides_turns: bool,
+    /// Ore that is still on its way to a base.
+    pub comes: Option<(TileId, i32)>,
     /// Columns that were let go or shake, and for how many milliseconds.
     released: Option<(usize, f64)>,
     shaken: Option<(usize, f64)>,
@@ -567,6 +612,7 @@ impl Hud {
             over: None,
             calls: None,
             hides_turns: false,
+            comes: None,
             released: None,
             shaken: None,
         }
@@ -607,7 +653,7 @@ impl Hud {
 
     pub fn draw(&self, picture: &mut Picture, view: &View, zones: &Zones) {
         view.draw_goal(picture, zones, self.calls, !self.hides_turns);
-        draw_store(picture, zones, &view.stocks(zones));
+        draw_store(picture, zones, &view.stocks(zones, self.comes));
         if view.own_turn() {
             let [x, y, ..] = pause(zones);
             let ink = Paint { ink: Some(Tone::Night), ..Paint::default() };
@@ -645,12 +691,14 @@ impl Hud {
 
     /// The purchase under the finger or the pointer, if it can be paid.
     pub fn pointed(&self) -> Option<Purchase> {
+        if let Some(Press::Buy(what)) = self.pressed() { Some(what) } else { None }
+    }
+
+    /// What the column under the finger or the pointer would do.
+    pub fn pressed(&self) -> Option<Press> {
         let held = self.held.map(|(_, spot, on)| on.then_some(spot));
         let place = held.unwrap_or(self.over)?.place()?;
-        match self.slots[place].stand.as_ref()?.press {
-            Some(Press::Buy(what)) => Some(what),
-            _ => None,
-        }
+        self.slots[place].stand.as_ref()?.press
     }
 
     /// Hands a touch in, before anything else gets it.
@@ -716,7 +764,7 @@ impl Hud {
             let place = finger(pause(zones), zones.points);
             controls.push(Control { name: "Pause".into(), place, on: true });
         }
-        let stocks = view.stocks(zones);
+        let stocks = view.stocks(zones, self.comes);
         let mut left = 10;
         for (i, (name, Stock { now, next, .. })) in stocks.iter().enumerate() {
             let [x, y, width, height] = draw_store(&mut zones.floor(), zones, &stocks[..=i]);

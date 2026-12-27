@@ -2,6 +2,7 @@
 
 pub(crate) mod ending;
 pub(crate) mod hand;
+pub(crate) mod hints;
 pub(crate) mod hud;
 pub(crate) mod lost;
 pub(crate) mod motion;
@@ -29,6 +30,7 @@ use lost::Loss;
 use motion::Motion;
 use pause::{Pause, Paused};
 use rival::Watch;
+use signs::Sign;
 use skills::{Touched, Tree};
 use stage::{Room, Stage, Tap};
 use teach::{Missed, Teach};
@@ -209,6 +211,8 @@ impl Play {
                 None
             }
             Press::Buy(what) => self.hand.buy(game, what),
+            // It stays in hand: now it can go.
+            Press::Again(at) => Some(Command::Again(at)),
             Press::Skills => {
                 self.tree.open(game);
                 None
@@ -223,8 +227,11 @@ impl Play {
                 None
             }
         };
-        let chosen = matches!(press, Press::Go(_));
+        let chosen = matches!(press, Press::Go(_) | Press::Again(_));
         self.act(shared, command);
+        if press == Press::Skills {
+            self.hint(shared);
+        }
         if let (Some(before), Some(game)) = (back, &shared.save.playing) {
             self.moving = Some(Motion::undo(&before, game.state(), shared.still));
         }
@@ -257,11 +264,39 @@ impl Play {
         match touched {
             Touched::Past => return false,
             Touched::Held => {}
-            Touched::Chose => shared.output.sounds.push(Sound::Choose),
+            Touched::Chose => {
+                self.hint(shared);
+                shared.output.sounds.push(Sound::Choose);
+            }
             Touched::Refused => shared.output.sounds.push(Sound::No),
             Touched::Learn(command) => self.act(shared, Some(command)),
         }
         true
+    }
+
+    /// Another skill is in hand. A far shore may lie behind the planet, so it turns there.
+    fn hint(&mut self, shared: &Shared) {
+        self.changed = true;
+        let (Some(game), Some(stage)) = (&shared.save.playing, &mut self.stage) else { return };
+        let stones = self.tree.in_hand().map_or(Vec::new(), |skill| hints::stones(game.state(), skill));
+        if let Some(shore) = stones.first() {
+            stage.turn_to(*shore);
+        }
+    }
+
+    /// Back from the pipes, and the planet hints at nothing.
+    fn close(&mut self) {
+        self.tree.close();
+        self.changed = true;
+    }
+
+    /// What the hand marks, and where the skill in hand counts.
+    fn marks(&self, game: &Match) -> Marks {
+        let mut marks = self.hand.marks(game);
+        if let Some(skill) = self.tree.in_hand() {
+            marks.stones.extend(hints::stones(game.state(), skill));
+        }
+        marks
     }
 
     /// What the columns leave is for the planet.
@@ -299,7 +334,7 @@ impl Play {
     fn tap(&mut self, shared: &mut Shared, tap: Tap) {
         self.changed |= self.moving.take().is_some();
         if self.tree.is_open() {
-            return self.tree.close();
+            return self.close();
         }
         let (Some(game), Some(stage)) = (&shared.save.playing, &mut self.stage) else { return };
         if game.state().side != PLAYER || game.state().winner.is_some() {
@@ -400,14 +435,15 @@ impl Play {
 
     /// The planet of this moment. True if it is another picture than before.
     fn planet(&mut self, game: &Match, seconds: f64, room: Room, still: bool) -> bool {
+        self.changed |= self.moving.as_mut().is_some_and(|motion| motion.step(seconds));
+        let marks = self.changed.then(|| self.marks(game));
         let Some(stage) = &mut self.stage else { return false };
         let had = self.ghost.is_some();
-        self.changed |= self.moving.as_mut().is_some_and(|motion| motion.step(seconds));
-        if self.changed {
+        if let Some(marks) = marks {
             match (&self.moving, self.watch.as_ref().and_then(Watch::motion)) {
-                (Some(motion), _) => motion.show(stage, &self.hand.marks(game)),
+                (Some(motion), _) => motion.show(stage, &marks),
                 (_, Some(motion)) => motion.show(stage, &Marks::default()),
-                _ => stage.show(game.state(), &self.hand.marks(game)),
+                _ => stage.show(game.state(), &marks),
             }
             self.ghost = None;
         }
@@ -506,7 +542,7 @@ impl Place for Play {
             return;
         }
         if !open && self.tree.is_open() && input == Input::Key(Key::Back) {
-            return self.tree.close();
+            return self.close();
         }
         match self.pause.input(shared, input) {
             Paused::Past => {}
@@ -602,6 +638,7 @@ impl Place for Play {
         }
         fresh |= self.teach.step(game, seconds);
         self.hud.hides_turns = self.teach.hides_turns;
+        self.hud.comes = self.moving.as_ref().and_then(Motion::comes);
         // His edge grows and his way lies there longer and longer.
         fresh |= moves || watches;
         self.moved = moves;
@@ -614,10 +651,23 @@ impl Place for Play {
             if paused {
                 self.pause.draw(picture, shared, &zones);
             } else {
-                let mut signs = signs::signs(game, &self.hand, self.hud.pointed());
+                let mut signs = signs::signs(game, &self.hand, self.hud.pressed());
                 self.teach.first(game, &mut signs);
-                // Nothing is bought while the pipes stand there.
-                signs.retain(|sign| !self.tree.is_there() || sign.name != "ore");
+                // Nothing is bought while the pipes stand there, and no more than three things are hinted at.
+                signs.retain(|sign| !self.tree.is_there() || matches!(sign.name, "lamp" | "dark"));
+                let hints = self.tree.in_hand().map_or(Vec::new(), |skill| hints::signs(game.state(), skill));
+                for hint in hints {
+                    if !signs.iter().any(|sign| sign.at == hint.at) {
+                        signs.push(hint);
+                    }
+                }
+                let motion = self.moving.as_ref().or(self.watch.as_ref().and_then(Watch::motion));
+                let hops = motion.map_or(Vec::new(), Motion::hops);
+                // No other ore calls while one comes.
+                signs.retain(|sign| {
+                    hops.is_empty() || sign.name != "ore" && !hops.iter().any(|(at, _)| *at == sign.at)
+                });
+                signs.extend(hops.into_iter().map(|(at, up)| Sign::ore(at, up)));
                 signs::draw(
                     picture,
                     stage,
@@ -791,7 +841,7 @@ mod tests {
             }
         }
 
-        fn tile(&mut self, at: TileId) {
+        pub fn tile(&mut self, at: TileId) {
             let [x, y] = self.play.stage.as_ref().unwrap().at(at, 0.0).expect("the tile is in sight");
             self.tap(x, y);
         }
@@ -858,6 +908,8 @@ mod tests {
                 Command::End if dark => now.push("dark".into()),
                 Command::End if side == PLAYER && next.side != PLAYER => now.push("tap".into()),
                 Command::End => {}
+                Command::Again(_) if side == PLAYER => now.push("choose".into()),
+                Command::Again(_) => {}
                 _ => now.push("build".into()),
             }
             if side == PLAYER {

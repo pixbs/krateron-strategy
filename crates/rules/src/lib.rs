@@ -17,7 +17,7 @@ pub use ask::{Forecast, Useful, forecast, legal, needs, price, reach, useful};
 pub use board::neighbours;
 pub use level::{Level, Logic, Rival, campaign, read_levels, start};
 pub use random::Random;
-pub use skill::{Skill, skill_price};
+pub use skill::{HARVEST, Skill, skill_price};
 pub use state::{
     Cover, Goal, Purchase, Rank, Realm, STEPS, Side, State, Store, Tile, TileId, Unit, realm, realms,
 };
