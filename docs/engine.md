@@ -57,7 +57,7 @@ One picture, one thread, release, on an i7-12800H, in milliseconds. First the us
 | 6 | 260 × 563 | 5.5 / 6.1 | 8.3 / 9.1 | 7.1 / 7.7 | 11.1 / 12.0 |
 
 - A phone three times slower: about 20 ms native, 27 in a browser at n = 4. Reckoned, no phone was measured.
-- `cargo run --release -p planet --example times` measures again.
+- `cargo x times` measures again, here and in the browser build under Node, each step and against limits. The best of several rounds counts.
 - Saves about half, for later: keep solids and shadows while only the glow moves.
 
 ## Still hard
