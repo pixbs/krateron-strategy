@@ -547,7 +547,6 @@ impl Hud {
     }
 
     /// The purchase under the finger or the pointer, if it can be paid.
-    #[allow(dead_code, reason = "the hand shows it on its tile, in issue 19")]
     pub fn pointed(&self) -> Option<Purchase> {
         let held = self.held.map(|(_, spot, on)| on.then_some(spot));
         let place = held.unwrap_or(self.over)?.place()?;
@@ -709,15 +708,6 @@ const READY: &str = "red rank1 8 41!\nred rank2 42";
 const BASE: Option<Chosen> = Some(Chosen::Tile(40));
 
 pub(crate) const SCENES: &[Scene] = &[
-    ("turn", || Box::new(edges(&red_and_blue("3 7", READY, "panels 38"), None, None))),
-    ("unit", || Box::new(edges(&red_and_blue("5 7", READY, ""), Some(38), Some(Chosen::Unit(8))))),
-    ("fight", || Box::new(edges(&red_and_blue("5 7", READY, ""), Some(38), Some(Chosen::Unit(42))))),
-    ("build", || {
-        // The third unit is cut off: here a unit costs 3.
-        let state = "sides red blue\nred 6 8 15 37 38 40-42\nblue 34 35 66 68\nbase 34 40\ndrill 37\npanels 6\n\
-                     store 40 5 7\nred rank1 8 15!\nred rank2 42";
-        Box::new(Edges { buying: Some(Purchase::Panels), ..edges(state, Some(38), Some(Chosen::Tile(41))) })
-    }),
     ("dear", || Box::new(edges(&red_and_blue("3 7", READY, ""), Some(38), BASE))),
     ("dark", || {
         let state = red_and_blue("11 1", "red rank1 8\nred rank2 41! 42", "");
