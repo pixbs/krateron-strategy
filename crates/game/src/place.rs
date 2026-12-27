@@ -77,14 +77,9 @@ pub(crate) enum Go {
     Left,
 }
 
-/// Where the game starts.
-pub(crate) fn first(shared: &Shared) -> Box<dyn Place> {
-    open(Go::Title, shared)
-}
-
 pub(crate) fn open(go: Go, shared: &Shared) -> Box<dyn Place> {
     match go {
-        Go::Title => Box::new(title::Title),
+        Go::Title => Box::new(title::Title::new(shared)),
         Go::Levels => Box::new(levels::Levels::new(&shared.levels, &shared.save)),
         Go::Play(level) => Box::new(play::Play::start(level)),
         Go::Left => Box::new(play::Play::left()),

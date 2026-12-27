@@ -106,7 +106,7 @@ impl Game {
     /// `saved` is the last text of [`Output::save`]. What cannot be read counts as nothing.
     pub fn new(saved: Option<&str>) -> Self {
         let shared = Shared::new(saved);
-        let place = place::first(&shared);
+        let place = place::open(title::start(&shared), &shared);
         Self::at(shared, place)
     }
 
