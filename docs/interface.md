@@ -251,8 +251,8 @@ Everything the game writes. Short, small words, two short sentences at most. One
 
 | Chosen or tapped | Name | Line |
 |---|---|---|
-| Own unit | Rank 1 | Takes free land, spires and panels. |
-| | Rank 2 | Takes rank 1, drills, towers and bases. |
+| Own unit | Rank 1 | Takes free land, spires and panels. With towers known also: A tower stops it. |
+| | Rank 2 | Takes rank 1, drills and bases. With towers known also: A high tower stops it. |
 | | Rank 3 | Takes everything. Eats 2 energy and 1 ore a turn. |
 | Own unit that is done | Rank 2 | Done for this turn. |
 | Own base | Base | Gives 1 ore and 1 energy a turn. Units come from here. |
@@ -269,7 +269,7 @@ Everything the game writes. Short, small words, two short sentences at most. One
 | Out of reach | Too far | A unit walks through your land, then one step out. |
 | Water | Water | Nobody walks here. With Crossing found: Crossing steps over one tile. |
 
-**The skills**: Rank 2: Raise a unit. It takes rank 1, drills, towers and bases. Guard: No equal enters the land beside your units. Rank 3: Raise a unit again. It takes everything, and eats 1 ore a turn. Panels: Build panels. They give 2 energy a turn. Crossing: Units step over one tile of water. Again: A unit moves once more for 3 energy. Drill: Build drills. They turn 3 energy into 2 ore. Harvest: Clearing spires pays 2 ore. Deep drill: Each drill gives 3 ore instead of 2. Tower: Build towers. They stop rank 1, here and beside. High tower: Raise a tower. It stops rank 2 too.
+**The skills**: Rank 2: Raise a unit. It takes rank 1, drills and bases. Guard: No equal enters the land beside your units. Rank 3: Raise a unit again. It takes everything, and eats 1 ore a turn. Panels: Build panels. They give 2 energy a turn. Crossing: Units step over one tile of water. Again: A unit moves once more for 3 energy. Drill: Build drills. They turn 3 energy into 2 ore. Harvest: Clearing spires pays 2 ore. Deep drill: Each drill gives 3 ore instead of 2. Tower: Guards its tile and those beside it, like rank 1. High tower: Raise a tower. Only rank 3 walks past it. The same line stands on the plate of a planet that gives the skill, and in place of a skill for free play: Planets without a name. / Size 6 in free play. / A third rival in free play. / The sharpest rivals in free play.
 
 | Spoken for people who do not see, never drawn | |
 |---|---|
@@ -290,6 +290,6 @@ Numbers of the store and the prices: big on a phone, else small. Heads and names
 - A wall of text: more than two rows in the line, four in the words of Whin. Two plates of words at once in a match.
 - Whin while something moves, or twice about the same.
 - A number nobody can act on.
-- A sign, a word or a column for something no planet has given yet.
+- A sign, a word or a column for something no planet has given yet. Two places may name it: the dark tiles of the skills, and what a planet of the map gives.
 - Two things that call at once: when End burns or Whin speaks, all else is still.
 - A white column before white land without the line of sky around it.

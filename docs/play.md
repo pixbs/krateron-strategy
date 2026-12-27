@@ -206,7 +206,7 @@ The other moments, first heard on the planet named:
 | Moment | Planet | Whin |
 |---|---|---|
 | `claim` | Stolpen | That land is yours now. A unit moves once a turn. |
-| `ore` | Stolpen | Your base gives 1 ore a turn. Tap it and buy a unit. |
+| `ore` | Stolpen | This base is yours. It gives 1 ore a turn, and ore buys units. |
 | `rival` | Stolpen | Blue takes land too. Hold 9 of 14 tiles before he does. |
 | `warn` | Stolpen | He has almost enough. Take land from him, now. |
 | `skill` | Garni | You have ore for a skill. The column in the middle opens them. |
