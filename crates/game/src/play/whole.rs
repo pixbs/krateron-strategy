@@ -87,7 +87,7 @@ impl Table {
             Command::Unit(at) => buy(self, "Unit", at),
             Command::Panels(at) => buy(self, "Panels", at),
             Command::Drill(at) => buy(self, "Drill", at),
-            Command::Learn(..) => unreachable!("no level has skills yet"),
+            Command::Learn(..) | Command::Again(_) => unreachable!("no level has skills yet"),
             Command::End => return self.column("End turn"),
         }
         if self.runs() {
