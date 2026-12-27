@@ -4,11 +4,15 @@ import UIKit
 @MainActor
 final class Controls: NSObject {
     private final class Control: UIAccessibilityElement {
-        var press = {}
+        var line = 0
+        var wake = {}
 
         // Always true: at false VoiceOver would touch the picture at this place instead.
         override func accessibilityActivate() -> Bool {
-            if !accessibilityTraits.contains(.notEnabled) { press() }
+            if !accessibilityTraits.contains(.notEnabled) {
+                game_control(line)
+                wake()
+            }
             return true
         }
     }
@@ -24,28 +28,23 @@ final class Controls: NSObject {
         self.wake = wake
     }
 
-    /// The controls of this moment. A line keeps its element, so VoiceOver keeps its place.
+    /// The controls of this moment. What stays in its place keeps its element, so VoiceOver stays on it.
     func read() -> [UIAccessibilityElement] {
         text = Krateron.read(game_controls())
-        let lines = text.split(separator: "\n")
         let size = CGFloat(game_scale()) / view.traitCollection.displayScale
-        while controls.count < lines.count {
-            let line = controls.count
-            let control = Control(accessibilityContainer: view)
-            control.press = { [wake] in
-                game_control(line)
-                wake()
-            }
-            controls.append(control)
-        }
-        controls.removeLast(controls.count - lines.count)
-        for (control, line) in zip(controls, lines) {
+        var before = controls
+        controls = text.split(separator: "\n").enumerated().map { at, line in
             let words = line.split(separator: " ", maxSplits: 5)
-            let place = words[..<4].map { CGFloat(Int($0) ?? 0) * size }
-            control.accessibilityFrameInContainerSpace = CGRect(
-                x: place[0], y: place[1], width: place[2], height: place[3])
+            let numbers = words[..<4].map { CGFloat(Int($0) ?? 0) * size }
+            let place = CGRect(x: numbers[0], y: numbers[1], width: numbers[2], height: numbers[3])
+            let same = before.firstIndex { $0.accessibilityFrameInContainerSpace == place }
+            let control = same.map { before.remove(at: $0) } ?? Control(accessibilityContainer: view)
+            control.line = at
+            control.wake = wake
+            control.accessibilityFrameInContainerSpace = place
             control.accessibilityTraits = words[4] == "1" ? .button : [.button, .notEnabled]
             control.accessibilityLabel = String(words[5])
+            return control
         }
         return controls
     }
