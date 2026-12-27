@@ -16,11 +16,21 @@ fn read(name: &str) -> Vec<u8> {
 
 /// Our panels of a planet, all that the original built, and where its panels begin.
 fn open(n: usize) -> (Mesh, load::World, usize) {
-    let state = String::from_utf8(read(&format!("{n}.state"))).unwrap();
-    let mut maker = Maker::default();
-    panels(&load::state(&state), &mut maker);
-    let theirs = load::world(&read(&format!("{n}.mesh")));
     let pan = |material: u8| material == Stuff::Melt.place() || material == Stuff::Algae.place();
+    let world = load::state(&String::from_utf8(read(&format!("{n}.state"))).unwrap());
+    let mut maker = Maker::default();
+    panels(&world, &mut maker);
+    let theirs = load::world(&read(&format!("{n}.mesh")));
+    // From far away the original leaves some fields of one tile without light, or without anything. Ours never are.
+    let (faces, lines) = (&theirs.layers[0].faces, &theirs.layers[0].lines);
+    for tile in world.zones.iter().filter(|zone| zone.tiles.len() == 1).map(|zone| zone.tiles[0] as u16) {
+        if !lines.iter().any(|line| line.field && line.net && line.tile == tile && line.only == Only::Far) {
+            maker.mesh.lines.retain(|line| line.tile != tile || line.only != Only::Far);
+        }
+        if !faces.iter().any(|face| face.tile == tile && face.only == Only::Far && pan(face.material)) {
+            maker.mesh.faces.retain(|face| face.tile != tile || face.only != Only::Far);
+        }
+    }
     let first = theirs.layers[0].faces.iter().position(|face| pan(face.material)).unwrap();
     (maker.mesh, theirs, first)
 }
@@ -30,7 +40,7 @@ fn fields_equal_the_original() {
     for n in [2, 3, 4, 6] {
         let (ours, theirs, first) = open(n);
         let theirs = &theirs.layers[0];
-        let mut shift = None;
+        let mut last = None;
         for (k, (a, b)) in ours.faces.iter().zip(&theirs.faces[first..]).enumerate() {
             let what = format!("planet {n}, face {k}");
             assert_eq!(
@@ -39,13 +49,8 @@ fn fields_equal_the_original() {
                 "{what}"
             );
             assert!((a.mid - b.mid).length() < 1e-3, "{what}: its light");
-            if a.number > 0 {
-                assert_eq!(
-                    *shift.get_or_insert(b.number - a.number),
-                    b.number - a.number,
-                    "{what}: its number"
-                );
-            }
+            let whole = last.replace(a.number) == Some(a.number);
+            assert_eq!(whole, k > 0 && theirs.faces[first + k - 1].number == b.number, "{what}: its number");
             for i in 0..u32::from(a.count) {
                 let (p, q) = (ours.points[(a.first + i) as usize], theirs.points[(b.first + i) as usize]);
                 assert!(
@@ -132,10 +137,11 @@ fn fields_of_every_size_can_be_drawn() {
                     .any(|face| usize::from(face.tile) == id && face.only == Only::Near && face.number > 0);
                 assert_eq!(near, site.kind == Kind::Panels, "{what}: pans on {id}");
             }
-            // Alone, the tile at a corner may be too small for a row with light, as in the original.
-            let gate = |p: &Vec3| (*p - border).length() < 0.1;
-            let there = lines.iter().any(|line| line.only == Only::Near && line.ends.iter().any(gate));
-            assert!(there || count == 1, "{what}: the light reaches the border");
+            for only in [Only::Near, Only::Far] {
+                let gate = |p: &Vec3| (*p - border).length() < 0.1;
+                let there = lines.iter().any(|line| line.only == only && line.ends.iter().any(gate));
+                assert!(there, "{what}: the light reaches the border, {only:?}");
+            }
         }
     }
 }
