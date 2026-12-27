@@ -14,6 +14,7 @@ use std::process::{Command, ExitCode};
 use game::{Game, Input, Screen, scenes};
 
 const HELP: &str = "cargo x check                         all that the checks run: format, lint, tests
+cargo x check long                    for the end of a milestone: the campaign on every screen
 cargo x look <scene> [size] [scale]   a picture of a scene in .look; size: phone, tablet, desktop
 cargo x look all [size]               every scene
 cargo x play [level] [games]          bots play the levels
@@ -31,6 +32,7 @@ fn main() -> ExitCode {
     let words: Vec<&str> = words.iter().map(String::as_str).collect();
     let outcome = match words[..] {
         ["check"] => check(),
+        ["check", "long"] => cargo(&["test", "--quiet", "--release", "--workspace", "--", "--ignored"]),
         ["look", scene, ref rest @ ..] => look(scene, rest),
         ["play", ref rest @ ..] => play::run(rest),
         ["tap", ref rest @ ..] => tap::run(rest),

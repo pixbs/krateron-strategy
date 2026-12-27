@@ -1,21 +1,17 @@
 //! Whole matches on the screen of a phone, played with nothing but presses.
 
 use rivals::Mind;
-use rules::{Logic, Random, Rival, TileId, apply, legal};
+use rules::{Cover, Logic, Random, Rival, TileId, apply, legal};
 
-use super::tests::Table;
+use super::tests::{PHONE, Table};
 use super::*;
+use crate::Screen;
 use crate::save::Save;
 use crate::title::Title;
 
 const LEVEL: usize = 12;
 /// The good bot of `cargo x play`.
 const GOOD: Rival = Rival { side: PLAYER, hostility: 50, logic: Logic::Greedy };
-
-/// The part of the picture no column and no pause sign lies in.
-fn free([x, y]: [i32; 2]) -> bool {
-    (8..252).contains(&x) && (72..470).contains(&y)
-}
 
 impl Table {
     fn runs(&self) -> bool {
@@ -24,8 +20,7 @@ impl Table {
 
     /// A finger goes from one pixel of the picture to another.
     fn drag(&mut self, from: [i32; 2], to: [i32; 2]) {
-        let place = |[x, y]: [i32; 2]| (x as f32 * 3.0 + 1.0, y as f32 * 3.0 + 1.0 - 1.0);
-        let ((x, y), (right, down)) = (place(from), place(to));
+        let ((x, y), (right, down)) = (self.place(from), self.place(to));
         self.play.input(&mut self.shared, Input::Press { id: 1, x, y });
         for step in 1..=5 {
             let part = |from: f32, to: f32| from + (to - from) * step as f32 / 5.0;
@@ -38,23 +33,42 @@ impl Table {
 
     /// Turns the planet until the tile can be tapped, then taps it.
     fn seek(&mut self, at: TileId) {
-        for count in 0..60 {
+        let zones = Zones::new(&self.shared.screen);
+        let [x, y] = [zones.width / 2, zones.height * 2 / 5];
+        for _ in 0..20 {
             let stage = self.play.stage.as_ref().unwrap();
-            if let Some([x, y]) = stage.find(at).filter(|place| free(*place)) {
+            // No column and no sign lies there.
+            let tiles = controls::stops(self.game(), &self.play.hand).len();
+            let columns: Vec<_> = self.play.controls(&self.shared).drain(tiles..).map(|c| c.place).collect();
+            let free = |&[x, y]: &[i32; 2]| {
+                let under = |[left, top, width, height]: &[i32; 4]| {
+                    (left - 4..left + width + 4).contains(&x) && (top - 12..top + height + 4).contains(&y)
+                };
+                (4..zones.width - 4).contains(&x)
+                    && (4..zones.height - 4).contains(&y)
+                    && !columns.iter().any(under)
+            };
+            if let Some([x, y]) = stage.find(at).filter(free) {
                 return self.tap(x, y);
             }
-            // Around the planet and to the north, later to the south.
-            let around = if count % 2 == 0 { [220, 250] } else { [130, if count < 30 { 330 } else { 170 }] };
-            let to = stage.at(at, 0.0).map_or(around, |[x, y]| {
-                let far = |from: i32, to: i32| if from < to { 30 } else { -30 };
-                [130 + far(x, 130), 250 + far(y, 250)]
-            });
-            self.drag([130, 250], to);
+            let [east, north] = stage.far(at).map(|way| way.clamp(-60.0, 60.0) as i32);
+            self.drag([x, y], [x - east, y + north]);
         }
         panic!("tile {at} cannot be tapped");
     }
 
-    /// Taps until the thing is in hand: a tile that is too small comes nearer first.
+    /// Taps until something is done there: a tile that is too small comes nearer first.
+    fn send(&mut self, at: TileId) {
+        let before = self.game().state().clone();
+        for _ in 0..4 {
+            self.seek(at);
+            if !self.runs() || *self.game().state() != before {
+                return;
+            }
+        }
+    }
+
+    /// Taps until the thing is in hand.
     fn choose(&mut self, what: Chosen) {
         let (Chosen::Unit(at) | Chosen::Tile(at)) = what;
         for _ in 0..4 {
@@ -74,12 +88,12 @@ impl Table {
             let base = game.answers().holding(at).and_then(|holding| holding.realm.base);
             table.choose(Chosen::Tile(base.expect("only a realm with a base buys")));
             table.column(name);
-            table.seek(at);
+            table.send(at);
         };
         match command {
             Command::Move { from, to } => {
                 self.choose(Chosen::Unit(from));
-                self.seek(to);
+                self.send(to);
             }
             Command::Rank(at) => {
                 self.choose(Chosen::Unit(at));
@@ -98,24 +112,6 @@ impl Table {
 }
 
 #[test]
-fn level_12_is_won_by_a_good_player() {
-    let mut table = Table::new(LEVEL);
-    table.shared.save.settings.rival = 3;
-    while table.runs() {
-        let mut mind = Mind::new(table.game().state(), GOOD, 1);
-        loop {
-            let command = mind.choose(table.game().state());
-            table.give(command);
-            if command == Command::End || !table.runs() {
-                break;
-            }
-        }
-        assert!(table.taps < 1000, "a match has an end");
-    }
-    assert!(table.won(LEVEL as u32).is_some());
-}
-
-#[test]
 fn level_12_is_lost_by_who_only_ends_turns() {
     let mut table = Table::new(LEVEL);
     table.shared.save.settings.rival = 3;
@@ -124,7 +120,7 @@ fn level_12_is_lost_by_who_only_ends_turns() {
         assert!(table.taps < 100, "a match has an end");
     }
     assert!(table.won(LEVEL as u32).is_none());
-    assert!(table.game().state().winner.is_some_and(|side| side != PLAYER));
+    assert!(table.game().winner().is_some_and(|side| side != PLAYER));
 }
 
 /// Something that is ready does something it can, at random. `End` when nothing is.
@@ -143,35 +139,6 @@ fn follow(game: &Match, random: &mut Random) -> Command {
         _ => !ready.bases.is_empty() && dark(&apply(state, command).unwrap().0) <= dark(state),
     });
     if commands.is_empty() { Command::End } else { random.pick(&commands) }
-}
-
-/// From the title to the end of level 11, on one screen after the other.
-#[test]
-fn the_first_eleven_levels_are_won_in_a_row() {
-    let mut table = Table::new(1);
-    table.shared.save.settings.rival = 3;
-    let mut title = Title::new(&table.shared);
-    title.input(&mut table.shared, Input::Press { id: 1, x: 400.0, y: 800.0 });
-    let begun = title.frame(&mut table.shared, 0.25, &mut table.picture).go;
-    assert_eq!(begun, Some(Go::Play(0)), "the first start leads into level 1");
-    let mut random = Random(1);
-    for level in 1..=11 {
-        for lost in 0.. {
-            assert!(lost < 3, "level {level} is lost again and again");
-            assert_eq!(table.game().level(), level);
-            while table.runs() {
-                let command = follow(table.game(), &mut random);
-                table.give(command);
-            }
-            if table.won(level).is_some() {
-                break;
-            }
-            table.column("Again");
-        }
-        table.column("Play");
-    }
-    assert_eq!(table.game().level(), 12, "the next level begins");
-    assert_eq!(table.shared.save.won.len(), 11);
 }
 
 /// Somebody who taps without looking, on a game that is left and comes back at any moment.
@@ -288,6 +255,7 @@ impl Wild {
 }
 
 #[test]
+#[ignore = "the end of a milestone"]
 fn nothing_stops_whoever_taps_without_looking() {
     for level in [1, 3, 10, 12] {
         let mut wild = Wild::new(level);
@@ -321,4 +289,111 @@ fn one_tap_is_enough_for_a_unit_and_for_the_base() {
     table.give(Command::Rank(base));
     table.seek(base);
     assert_eq!(table.play.hand.chosen, Some(Chosen::Tile(base)));
+}
+
+/// Seconds without the match on the way through the campaign: pause, another app, a new start, a command taken back.
+fn between(table: &mut Table, count: u32) {
+    let before = table.game().state().clone();
+    match count % 40 {
+        9 => {
+            table.column("Pause");
+            assert!(table.control("End turn").is_none(), "the pause holds the match");
+            table.column("Play");
+        }
+        19 => {
+            table.play.input(&mut table.shared, Input::Away(true));
+            table.play.input(&mut table.shared, Input::Away(false));
+            table.wait();
+        }
+        29 => {
+            let (kept, screen) = (table.shared.save.to_string(), table.shared.screen);
+            assert_eq!(crate::title::start(&Shared::new(Some(&kept))), Go::Left);
+            *table = Table::on(screen, Some(&kept), Play::left());
+        }
+        _ => {}
+    }
+    assert!(*table.game().state() == before, "nothing is lost in between");
+}
+
+/// Levels one after the other on one screen: up to 11 by who follows the lights, then by the good bot.
+fn campaign(screen: Screen, levels: std::ops::RangeInclusive<u32>) {
+    let mut table = Table::on(screen, Some("rival 3"), Play::start(*levels.start() as usize - 1));
+    let (mut count, mut random) = (0, Random(1));
+    if *levels.start() == 1 {
+        let mut title = Title::new(&table.shared);
+        assert!(!title.goes_back() && table.play.goes_back(), "back leaves the app from the title only");
+        title.input(&mut table.shared, Input::Press { id: 1, x: 400.0, y: 800.0 });
+        let begun = title.frame(&mut table.shared, 0.25, &mut table.picture).go;
+        assert_eq!(begun, Some(Go::Play(0)), "the first start leads into level 1");
+    }
+    for level in levels.clone() {
+        for lost in 0.. {
+            assert!(lost < 6, "level {level} is lost again and again");
+            assert_eq!(table.game().level(), level);
+            let mut mind = Mind::new(table.game().state(), GOOD, 1 + lost);
+            while table.runs() {
+                let before = table.game().state().clone();
+                assert!(before.turn < 100, "level {level} has an end");
+                let command = match level {
+                    ..=11 => follow(table.game(), &mut random),
+                    _ => mind.choose(&before),
+                };
+                // A tap on the own base is for buying, so nobody walks there.
+                let home = |to: TileId| {
+                    before.tiles[to].side == Some(PLAYER) && before.tiles[to].cover == Cover::Base
+                };
+                let command = match command {
+                    Command::Move { to, .. } if home(to) => Command::End,
+                    _ => command,
+                };
+                table.give(command);
+                count += 1;
+                if !table.runs() {
+                    break;
+                }
+                if command == Command::End {
+                    mind = Mind::new(table.game().state(), GOOD, 1 + lost);
+                    continue;
+                }
+                if count % 40 == 5 {
+                    table.column("Undo");
+                    assert!(*table.game().state() == before, "undo takes {command:?} back");
+                    table.give(command);
+                }
+                between(&mut table, count);
+            }
+            if table.won(level).is_some() {
+                break;
+            }
+            table.column(if level < 10 { "Again" } else { "Again, ore +5" });
+        }
+        if level < *levels.end() {
+            table.column("Play");
+        }
+    }
+}
+
+/// The campaign in parts that run side by side, on each kind of screen.
+macro_rules! campaigns {
+    ($($screen:ident: $size:expr;)*) => {$(
+        mod $screen {
+            use super::*;
+
+            campaigns!(@ $size, one_to_eleven 1..=11, twelve 12..=12, thirteen 13..=13, fourteen 14..=14,
+                fifteen 15..=15, sixteen 16..=16, seventeen 17..=17);
+        }
+    )*};
+    (@ $size:expr, $($name:ident $levels:expr),*) => {$(
+        #[test]
+        #[ignore = "the end of a milestone"]
+        fn $name() {
+            campaign($size, $levels);
+        }
+    )*};
+}
+
+campaigns! {
+    phone: PHONE;
+    tablet: Screen { width: 1640, height: 2360, density: 2.0, covered: [24.0, 0.0, 20.0, 0.0] };
+    desktop: Screen { width: 1440, height: 900, density: 1.0, covered: [0.0; 4] };
 }

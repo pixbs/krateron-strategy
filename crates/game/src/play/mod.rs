@@ -97,7 +97,12 @@ impl Play {
 
     /// A match as it stands.
     pub fn scene(game: Match) -> Self {
-        Self::new(Begin::Scene(Box::new(game)), Hand::default())
+        Self::holding(game, Hand::default())
+    }
+
+    /// The same with something in hand.
+    fn holding(game: Match, hand: Hand) -> Self {
+        Self::new(Begin::Scene(Box::new(game)), hand)
     }
 
     fn new(begin: Begin, hand: Hand) -> Self {
@@ -476,7 +481,7 @@ impl Play {
     /// The rival's turn goes on. True while it is his.
     fn rival(&mut self, shared: &mut Shared, seconds: f64) -> bool {
         let (Some(game), Some(stage)) = (&mut shared.save.playing, &mut self.stage) else { return false };
-        let his = |game: &Match| game.state().side != PLAYER && game.state().winner.is_none();
+        let his = |game: &Match| game.state().side != PLAYER && game.winner().is_none();
         if !his(game) {
             self.watch = None;
             return false;
@@ -490,7 +495,7 @@ impl Play {
         self.watch = None;
         self.looked = None;
         self.changed = true;
-        if game.state().winner.is_none() {
+        if game.winner().is_none() {
             shared.output.sounds.push(Sound::Turn);
         }
         self.calls = rival::calls(game.state()).map(|side| (side, 0.0));
@@ -570,7 +575,7 @@ impl Place for Play {
                     self.stop();
                 }
                 self.changed = true;
-                let runs = shared.save.playing.as_ref().is_some_and(|game| game.state().winner.is_none());
+                let runs = shared.save.playing.as_ref().is_some_and(|game| game.winner().is_none());
                 if self.ending.is_some() && runs {
                     self.again(shared);
                 }
@@ -713,7 +718,7 @@ impl Place for Play {
             }
         }
         let waits = match () {
-            () if !paused && game.state().winner.is_some() => Some(0.0),
+            () if !paused && game.winner().is_some() => Some(0.0),
             () if moves || watches || acts => Some(1.0 / 60.0),
             () => None,
         };
@@ -763,6 +768,10 @@ impl Place for Play {
         }
     }
 
+    fn goes_back(&self) -> bool {
+        true
+    }
+
     fn said(&self, shared: &Shared) -> Vec<String> {
         let zones = Zones::new(&shared.screen);
         match &shared.save.playing {
@@ -788,7 +797,10 @@ mod tests {
     use super::*;
     use crate::Screen;
 
-    /// A match on the screen of a phone, played with nothing but presses.
+    pub const PHONE: Screen =
+        Screen { width: 780, height: 1688, density: 2.0, covered: [47.0, 0.0, 34.0, 0.0] };
+
+    /// A match on a screen, played with nothing but presses.
     pub struct Table {
         pub shared: Shared,
         pub play: Play,
@@ -801,13 +813,16 @@ mod tests {
 
     impl Table {
         pub fn new(level: usize) -> Self {
-            let mut shared = Shared::new(None);
-            shared.still = true;
-            shared.screen =
-                Screen { width: 780, height: 1688, density: 2.0, covered: [47.0, 0.0, 34.0, 0.0] };
+            Self::on(PHONE, None, Play::start(level - 1))
+        }
+
+        /// On any screen, with a text that was kept.
+        pub fn on(screen: Screen, saved: Option<&str>, play: Play) -> Self {
+            let mut shared = Shared::new(saved);
+            (shared.calm, shared.still) = (true, true);
+            shared.screen = screen;
             let picture = shared.screen.picture();
-            let mut table =
-                Self { shared, play: Play::start(level - 1), picture, taps: 0, heard: Vec::new(), claims: 0 };
+            let mut table = Self { shared, play, picture, taps: 0, heard: Vec::new(), claims: 0 };
             table.wait();
             table
         }
@@ -843,10 +858,14 @@ mod tests {
             next
         }
 
+        /// Where a pixel of the picture lies on the screen.
+        pub fn place(&self, [x, y]: [i32; 2]) -> (f32, f32) {
+            Control { name: String::new(), place: [x, y, 1, 1], on: true }.finger(&self.shared.screen)
+        }
+
         /// At a pixel of the picture.
         pub fn tap(&mut self, x: i32, y: i32) {
-            let above = 563.0 * 3.0 - 1688.0;
-            let (x, y) = (x as f32 * 3.0 + 1.0, y as f32 * 3.0 + 1.0 - above);
+            let (x, y) = self.place([x, y]);
             self.play.input(&mut self.shared, Input::Press { id: 1, x, y });
             self.frame();
             let (before, heard) =
@@ -856,6 +875,13 @@ mod tests {
             self.wait();
             self.taps += 1;
             // What was done since is heard, all of it and nothing twice.
+            let cut =
+                self.shared.save.playing.as_ref().is_some_and(|game| game.winner() != game.state().winner);
+            if cut {
+                // The turn in which the player's last base fell has no end, so it is not kept.
+                self.claims = 0;
+                return;
+            }
             if let (Some(before), Some(first), Some(game)) = (before, first, &self.shared.save.playing)
                 && let Some(done) = game.kept().get(before..).filter(|done| !done.is_empty())
             {
@@ -874,8 +900,8 @@ mod tests {
         }
 
         pub fn column(&mut self, name: &str) {
-            let [x, y, ..] = self.control(name).unwrap_or_else(|| panic!("{name} can be pressed"));
-            self.tap(x + 26, y + 12);
+            let place = self.control(name).unwrap_or_else(|| panic!("{name} can be pressed"));
+            self.tap(place[0] + place[2] / 2, place[1] + (place[3] / 2).min(12));
         }
 
         /// The unit goes where it takes something, else nearer to what is not red.

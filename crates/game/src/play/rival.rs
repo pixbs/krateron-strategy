@@ -120,6 +120,7 @@ impl Watch {
         if self.side != Some(game.state().side) {
             (self.side, self.time, self.step) = (Some(game.state().side), 0.0, None);
             self.announced = false;
+            self.ear = Ear::default();
         }
         self.time += seconds;
         // The match may have begun anew behind the pause.

@@ -59,6 +59,7 @@ Where text and picture disagree, the picture wins.
 | Command | Does |
 |---|---|
 | `cargo x check` | format, lint, tests: all that the checks run |
+| `cargo x check long` | the campaign from the first start to the last win on phone, tablet and desktop, and taps without looking: a minute |
 | `cargo x look <scene> [phone\|tablet\|desktop]` | a picture in `.look`, without a browser |
 | `cargo x look all` | every scene |
 | `cargo x tap <level> "x,y ..."` | plays by hand: the picture after these taps and a log of them, in `.look` |
@@ -77,7 +78,7 @@ Where text and picture disagree, the picture wins.
 | Runs | When |
 |---|---|
 | `cargo x check` | once before a push, and in `ci` |
-| Phone builds, cold eyes, blind play (`docs/play.md`) | once at the end of a milestone, in the issue that closes it |
+| `cargo x check long`, phone builds, cold eyes, blind play (`docs/play.md`) | once at the end of a milestone, in the issue that closes it |
 
 - No test for what the types or the golden logs prove already. A test asserts a behaviour the issue lists.
 - All tests together stay under 30 seconds. What is slower goes to the end of a milestone.

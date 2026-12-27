@@ -51,7 +51,7 @@ How they are drawn: `docs/interface.md`, "Parts".
 
 - One new idea a level. What was not taught does not exist yet: no button, no number, no thing on the map. Ore appears in level 2, energy in level 5.
 - One line of text, 8 words at most. The word tutorial is never used.
-- Losing: again, at once, in under a second. From level 10 on also easier: 5 more ore.
+- Losing: again, at once, in under a second. Who has no base left has lost, though two rivals go on: nobody watches their war. From level 10 on also easier: 5 more ore.
 - Levels are in `crates/rules/levels/campaign.txt`, every tile listed. Shape and size are tested, beauty is not.
 
 | # | New idea | n, land | Won by | Proof that it was understood | Turns, best and usual (bot) |

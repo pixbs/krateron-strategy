@@ -345,6 +345,14 @@ impl Stage {
         self.inside(near.into_iter().map(|[right, down]| [x + right, y + down]).find(hits)?)
     }
 
+    /// How far the planet has to turn until this tile lies in the middle: degrees east and north.
+    #[cfg(test)]
+    pub fn far(&self, id: TileId) -> [f64; 2] {
+        let (up, view) = (self.globe.up(self.places[id]), self.control.view());
+        let (lon, lat) = (f64::from(up.x.atan2(up.z)).to_degrees(), f64::from(up.y.asin()).to_degrees());
+        [(lon - view.lon + 180.0).rem_euclid(360.0) - 180.0, lat - view.lat]
+    }
+
     /// The planet turns by the least that shows this tile.
     pub fn turn_to(&mut self, id: TileId) {
         self.follow(&[id], 1);

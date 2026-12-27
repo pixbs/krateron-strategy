@@ -178,6 +178,11 @@ impl Game {
         self.place.controls(&self.shared)
     }
 
+    /// Whether [`Key::Back`] does something here. If not, the back gesture of a phone leaves the app.
+    pub fn goes_back(&self) -> bool {
+        self.place.goes_back()
+    }
+
     /// What a screen reader says of this moment, one thing a line: first what has the focus of the keys. A line
     /// that is another one than before is news.
     pub fn said(&self) -> String {

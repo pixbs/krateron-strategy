@@ -6,7 +6,7 @@ use std::collections::VecDeque;
 use rivals::Mind;
 use rules::{
     Command, Cover, Event, Forecast, Level, Purchase, Rank, Realm, Refusal, Rival, Side, Skill, State,
-    TileId, Useful, apply, forecast, needs, neighbours, price, reach, realms, useful,
+    TileId, Useful, apply, forecast, living, needs, neighbours, price, reach, realms, useful,
 };
 
 /// Who holds the device.
@@ -153,6 +153,18 @@ impl Match {
 
     pub fn state(&self) -> &State {
         &self.state
+    }
+
+    /// Who has won. A player without a base gets no turn any more and never comes back: that is a loss, and nobody has
+    /// to watch the rivals until one of them is left.
+    pub fn winner(&self) -> Option<Side> {
+        let State { winner, sides, tiles, .. } = &self.state;
+        let living = living(&self.state);
+        if winner.is_some() || sides.len() < 2 || living.contains(&PLAYER) {
+            return *winner;
+        }
+        let land = |side: &Side| tiles.iter().filter(|tile| tile.side == Some(*side)).count();
+        living.into_iter().max_by_key(land)
     }
 
     pub fn lost(&self) -> &Lost {

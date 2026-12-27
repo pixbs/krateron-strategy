@@ -20,6 +20,11 @@ pub(crate) trait Place {
         touch(self, shared, control);
     }
 
+    /// `Game::goes_back`.
+    fn goes_back(&self) -> bool {
+        false
+    }
+
     /// `Game::said`.
     fn said(&self, _shared: &Shared) -> Vec<String> {
         Vec::new()
@@ -51,7 +56,6 @@ pub(crate) struct Shared {
     pub stale: bool,
     /// Sounds, taps and the text to keep are put here.
     pub output: Output,
-    #[allow(dead_code, reason = "the places that read it come with their issues")]
     pub levels: Vec<Level>,
     /// What stays when the app ends. Whoever changes it puts its text into `output.save`.
     pub save: Save,
@@ -97,7 +101,6 @@ pub(crate) struct Frame {
 
 /// Where a place can lead to.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-#[allow(dead_code, reason = "the places that lead there come with their issues")]
 pub(crate) enum Go {
     Title,
     Levels,

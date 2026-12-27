@@ -137,7 +137,8 @@ fn a_flight_shows_both_bases() {
                 let mut control = open(n, View { lon: 10., lat: 5., zoom });
                 control.fly_to(&bases);
                 let mut jump = open(n, View { lon: 10., lat: 5., zoom });
-                jump.jump_to(&bases);
+                jump.still = true;
+                jump.fly_to(&bases);
                 let seconds = settle(&mut control, 60.);
                 assert_eq!(control.view(), jump.view());
                 assert!(seconds < 1.3);

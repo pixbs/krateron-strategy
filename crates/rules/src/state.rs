@@ -195,7 +195,7 @@ pub(crate) fn flood(state: &State, at: TileId, seen: &mut [bool]) -> Option<Real
 }
 
 /// The sides that still have a base, in turn order: R-TURN-01.
-pub(crate) fn living(state: &State) -> Vec<Side> {
+pub fn living(state: &State) -> Vec<Side> {
     let has_base = |side| state.tiles.iter().any(|t| t.cover == Cover::Base && t.side == Some(side));
     state.sides.iter().copied().filter(|&side| has_base(side)).collect()
 }

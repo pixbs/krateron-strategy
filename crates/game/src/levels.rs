@@ -486,14 +486,6 @@ fn sprite(sheet: Sheet, name: &str) -> &'static Sprite {
     sheet.sprite(name).expect("the file has this sprite")
 }
 
-/// Keeps how a level was won, unless it was won in as few turns before.
-#[allow(dead_code, reason = "the end of a match comes with #26")]
-pub(crate) fn keep(won: &mut BTreeMap<u32, State>, id: u32, end: &State) {
-    if won.get(&id).is_none_or(|before| end.turn < before.turn) {
-        won.insert(id, end.clone());
-    }
-}
-
 impl Place for Levels {
     fn input(&mut self, shared: &mut Shared, input: Input) {
         let zones = Zones::new(&shared.screen);
@@ -707,17 +699,6 @@ mod tests {
         let [x, y, size] = square(&zones, 0);
         tap(&mut place, (x + size / 3, y + size / 2), &mut shared);
         assert_eq!(place.hand, 4);
-    }
-
-    #[test]
-    fn only_a_quicker_win_is_kept() {
-        let mut won = BTreeMap::new();
-        let ends = [7, 9, 7, 5].map(|turn| State { turn, ..campaign()[0].first.clone() });
-        let kept = ends.map(|end| {
-            keep(&mut won, 1, &end);
-            won[&1].turn
-        });
-        assert_eq!(kept, [7, 7, 7, 5]);
     }
 
     #[test]

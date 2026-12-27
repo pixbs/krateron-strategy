@@ -19,7 +19,7 @@ pub use level::{Level, Logic, Rival, campaign, read_levels, start};
 pub use random::Random;
 pub use skill::{HARVEST, Skill, skill_price};
 pub use state::{
-    Cover, Goal, Purchase, Rank, Realm, STEPS, Side, State, Store, Tile, TileId, Unit, realm, realms,
+    Cover, Goal, Purchase, Rank, Realm, STEPS, Side, State, Store, Tile, TileId, Unit, living, realm, realms,
 };
 pub use text::Mistake;
 pub use turn::{DRILL_EATS, DRILL_GIVES, drill_gives, income};
