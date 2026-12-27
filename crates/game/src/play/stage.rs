@@ -143,7 +143,6 @@ impl Stage {
     }
 
     /// As it opens, but so many degrees further round, and only this part of the way nearer: 0 is the whole planet.
-    #[allow(dead_code, reason = "the levels come with #23")]
     pub fn aside(&mut self, east: f64, near: f64) {
         if self.aside != (east, near) {
             self.aside = (east, near);
