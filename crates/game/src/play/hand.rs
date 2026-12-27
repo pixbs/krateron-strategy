@@ -205,9 +205,6 @@ impl Hand {
     /// To something that is still ready.
     pub fn go(&mut self, game: &Match, at: TileId) {
         let ready = game.answers().useful.units.contains(&at);
-        // What the base cannot sell is bought on a tile of its land.
-        let land = || game.answers().holding(at)?.realm.tiles.iter().copied().find(|at| pays(game, *at));
-        let at = if ready || pays(game, at) { at } else { land().unwrap_or(at) };
         let chosen = if ready { Chosen::Unit(at) } else { Chosen::Tile(at) };
         *self = Hand { chosen: Some(chosen), ..Hand::default() };
     }

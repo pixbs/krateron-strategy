@@ -423,3 +423,22 @@ fn a_tap_on_the_body_or_the_sign_of_a_ready_unit_chooses_it() {
     }
     assert!(hidden > 0, "some ground behind belongs to another tile");
 }
+
+#[test]
+fn a_pressed_tower_hatches_what_it_will_guard() {
+    let first = hand::land("allow tower\nred 6 39-42\nblue 63\nstore 40 9 7");
+    let level = Level { first, ..campaign().swap_remove(10) };
+    let mut table = Table::on(PHONE, None, Play::scene(Match::start(&level)));
+    table.tile(39);
+    let [x, y, wide, _] = table.control("Tower").unwrap();
+    let (x, y) = table.place([x + wide / 2, y + 12]);
+    table.play.input(&mut table.shared, Input::Press { id: 1, x, y });
+    table.wait();
+    let (what, pressed) = table.play.ghost.take().expect("the tower stands on its tile");
+    let (game, hand) = (table.shared.save.playing.as_ref().unwrap(), &table.play.hand);
+    let with = hand.ghost(game, what).unwrap();
+    let room = Room::of(&Zones::new(&table.shared.screen));
+    let stage = table.play.stage.as_mut().unwrap();
+    let bare = ghost(stage, game.state(), &with, &hand.marks(game), room, true);
+    assert!(pressed.tones != bare.tones);
+}

@@ -34,7 +34,7 @@ The same everywhere. Each has motion or shape, never colour alone. **What can be
 
 How they are drawn: `docs/interface.md`, "Marks on the ground". Picture: [phone](interface/match-phone.png), [desktop](interface/match-desktop.png).
 
-- **Useful** is stricter than legal. A unit is ready when it can claim, fight or rank up. Walking inside its own land is legal but not ready. A base is ready when a purchase it can pay makes no unit go dark next turn. `useful` in the rules answers both.
+- **Useful** is stricter than legal. A unit is ready when it can claim, fight or rank up. Walking inside its own land is legal but not ready. A base is ready when it can sell a unit and no unit goes dark next turn. Where no base is ready, land is: for panels or a drill that make no unit go dark, or a tower that shuts out a rival's unit of rank 1. Then nothing hops, but End turn does not fill yet. `useful` in the rules answers all three.
 - A claim that joins two own realms has the sign `link` over the tile. Units do not merge.
 - At most three kinds of hint at one time.
 

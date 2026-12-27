@@ -195,8 +195,11 @@ pub(crate) fn order(state: &State, realm: &Realm, command: Command, at: TileId) 
 pub struct Useful {
     /// Units that can claim, fight or rank up.
     pub units: Vec<TileId>,
-    /// Bases that can pay for something that makes no unit go dark.
+    /// Bases that can sell a unit that makes no unit go dark.
     pub bases: Vec<TileId>,
+    /// Where no base calls: an own tile for something that is built there. Panels or a drill that make no unit go dark,
+    /// or a tower that shuts a rival's unit out.
+    pub land: Vec<TileId>,
 }
 
 pub fn useful(state: &State) -> Useful {
@@ -222,17 +225,32 @@ pub fn useful(state: &State) -> Useful {
     for realm in realms(state).iter().filter(|r| r.side == side) {
         // Where in the realm a thing is bought changes nothing about its energy: one try is enough.
         let good = |wish: fn(TileId) -> Command| {
-            let mut tiles = realm.tiles.iter().map(|&at| (at, wish(at)));
-            let first = tiles.find(|&(at, wish)| order(state, realm, wish, at).is_ok());
-            first
-                .and_then(|(_, wish)| apply(state, wish).ok())
-                .is_some_and(|(next, _)| dark(&next) <= dark_now)
+            let at = realm.tiles.iter().copied().find(|&at| order(state, realm, wish(at), at).is_ok())?;
+            let (next, _) = apply(state, wish(at)).ok()?;
+            (dark(&next) <= dark_now).then_some(at)
         };
-        if [Command::Unit, Command::Panels, Command::Drill].into_iter().any(good) {
+        if good(Command::Unit).is_some() {
             useful.bases.extend(realm.base);
+        } else {
+            let built = good(Command::Panels).or_else(|| good(Command::Drill));
+            useful.land.extend(built.or_else(|| shuts(state, realm)));
         }
     }
     useful
+}
+
+/// Where a tower can be built that closes a tile of the realm to a rival's unit. It stops only rank 1.
+fn shuts(state: &State, realm: &Realm) -> Option<TileId> {
+    let builds = |at: &TileId| order(state, realm, Command::Tower(*at), *at).is_ok();
+    let mut places = realm.tiles.iter().copied().filter(builds).peekable();
+    places.peek()?;
+    let rival = |at: &TileId| {
+        state.tiles[*at].unit.is_some_and(|unit| unit.side != realm.side && unit.rank == Rank::One)
+    };
+    let open: Vec<TileId> =
+        (0..state.tiles.len()).filter(rival).flat_map(|from| reach(state, from)).collect();
+    let own = |at: &TileId| realm.tiles.contains(at) && open.contains(at);
+    places.find(|at| own(at) || neighbours(state.n, *at).iter().any(own))
 }
 
 /// The turn ended on a copy: the next stores, who goes dark, which drills stand still.
