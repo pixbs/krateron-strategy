@@ -277,7 +277,9 @@ fn play_planets(levels: &[&Level], games: Option<u32>, seconds: u64) -> Outcome 
         let (line, faults) = first_picture(level);
         lines.push((line, faults, false));
         let good = rows.iter().position(|row| row.bot == Bot::Good).expect("the good bot plays every planet");
-        let (line, faults) = par(level, middle(&all[good].won));
+        // Shut in by a drill the good bot never learns rank 2. There the row before it counts: the lights.
+        let usual = middle(&all[good].won).or_else(|| middle(&all[good - 1].won));
+        let (line, faults) = par(level, usual);
         lines.push((line, faults, false));
         for (at, (line, faults, close)) in lines.iter().enumerate() {
             let name = if at == 0 { &level.title } else { "" };

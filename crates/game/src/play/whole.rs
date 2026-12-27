@@ -141,8 +141,8 @@ fn the_first_start_leads_over_stolpen_to_the_map_and_to_garni() {
         assert!(blind.wins("Stolpen"));
         blind.press("Map");
         let said = blind.game.said();
-        assert!(said.starts_with("Garni, open, gives Rank 2"), "{said}");
-        for name in ["Stolpen, won, gives Panels", "Fingal, closed, gives Drill", "Coins, 1 of 37"] {
+        assert!(said.starts_with("Garni, open, gives Panels"), "{said}");
+        for name in ["Stolpen, won, gives Rank 2", "Fingal, closed, gives Drill", "Coins, 1 of 37"] {
             assert!(blind.game.controls().iter().any(|control| control.name == name), "{name}");
         }
         blind.press("Play");

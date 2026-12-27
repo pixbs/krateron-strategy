@@ -19,6 +19,8 @@ pub struct Save {
     pub hard: BTreeMap<u32, u32>,
     /// By `Level::id`: the state of the best win. The levels of 1.1 stay in it, `has_won` knows their planets.
     pub won: BTreeMap<u32, State>,
+    /// Skills that were found where another planet gives them now: nobody loses one when a gift moves.
+    pub kept: BTreeSet<Skill>,
     /// The planets that wins have opened, until the map has shown them. Not in the text.
     pub opened: Vec<u32>,
     pub playing: Option<Match>,
@@ -60,6 +62,7 @@ impl Default for Save {
             best: BTreeMap::new(),
             hard: BTreeMap::new(),
             won: BTreeMap::new(),
+            kept: BTreeSet::new(),
             opened: Vec::new(),
             playing: None,
             free,
@@ -72,6 +75,7 @@ impl Save {
     pub fn read(text: &str, levels: &[Level]) -> Save {
         let mut save = Save::default();
         let mut open: Option<(&str, &str, Vec<&str>)> = None;
+        let mut found = None;
         for line in text.lines() {
             let (key, value) = line.split_once(' ').unwrap_or((line, ""));
             match (key, &mut open) {
@@ -92,12 +96,23 @@ impl Save {
                     let known = value.parse().ok().and_then(Free::of);
                     save.free = known.unwrap_or(save.free);
                 }
+                ("found", _) => found = Some(value),
                 ("heard", _) => save.heard = value.split_whitespace().map(String::from).collect(),
                 ("best", _) => save.best.extend(points(value)),
                 ("hard", _) => save.hard.extend(points(value)),
                 _ => {}
             }
         }
+        save.kept = match found {
+            Some(words) => words.split_whitespace().filter_map(|word| word.parse().ok()).collect(),
+            // Without that line it is from the time when these two gave the other's skill.
+            None => {
+                let gave = [(31, Skill::Panels), (32, Skill::Rank2)];
+                let won =
+                    gave.iter().filter(|(id, _)| find(&[], *id).is_some_and(|planet| save.has_won(planet)));
+                won.map(|(_, skill)| *skill).collect()
+            }
+        };
         save
     }
 
@@ -143,9 +158,8 @@ impl Save {
 
     /// The skills among it, in the order of the tree.
     pub fn found(&self) -> Vec<Skill> {
-        let mut found: Vec<Skill> = self.given().iter().filter_map(|word| word.parse().ok()).collect();
-        found.sort_unstable();
-        found
+        let given = self.given().into_iter().filter_map(|word| word.parse().ok());
+        given.chain(self.kept.iter().copied()).collect::<BTreeSet<Skill>>().into_iter().collect()
     }
 
     /// Ends the match on this level, if the player has won it, and keeps all it brought.
@@ -246,6 +260,10 @@ impl fmt::Display for Save {
         if !self.heard.is_empty() {
             writeln!(f, "heard{}", self.heard.iter().map(|word| format!(" {word}")).collect::<String>())?;
         }
+        let found = self.found();
+        if !found.is_empty() {
+            writeln!(f, "found{}", found.iter().map(|skill| format!(" {skill}")).collect::<String>())?;
+        }
         for (key, list) in [("best", &self.best), ("hard", &self.hard)] {
             list.iter().try_for_each(|(planet, points)| writeln!(f, "{key} {planet} {points}"))?;
         }
@@ -283,7 +301,7 @@ mod tests {
     use super::*;
     use crate::match_::begin;
     use crate::place::Shared;
-    use rules::{Side, read_levels};
+    use rules::{Side, campaign, read_levels};
 
     const LEVEL: &str = "level 18 Tree
         planet 2
@@ -398,6 +416,21 @@ mod tests {
             assert_eq!((read.best[&planet.id], read.hard[&planet.id]), (97, 100));
             assert_eq!(read.stands(planet).lost[0], 0, "as the best match left it");
         }
+    }
+
+    #[test]
+    fn nobody_loses_a_skill_whose_planet_gives_another_now() {
+        use Skill::{Panels, Rank2};
+        let found = |text: &str| Save::read(text, &campaign()).found();
+        let state = &planets()[0].first;
+        for won in ["best 31 90\n", "hard 31 90\n", &format!("won 1\n{state}.\n")] {
+            assert_eq!(found(won), [Rank2, Panels], "{won}");
+            assert_eq!(found(&Save::read(won, &campaign()).to_string()), [Rank2, Panels], "kept: {won}");
+        }
+        assert_eq!(found("best 31 90\nbest 32 90\n"), [Rank2, Panels]);
+        assert_eq!(found(""), []);
+        let new = Save { best: [(31, 90)].into(), ..Save::default() };
+        assert_eq!(found(&new.to_string()), [Rank2], "who begins now finds the panels on Garni");
     }
 
     #[test]
