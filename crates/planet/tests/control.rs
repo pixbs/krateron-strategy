@@ -154,6 +154,21 @@ fn a_flight_shows_both_bases() {
 }
 
 #[test]
+fn a_flight_to_a_place_brings_it_to_the_middle() {
+    for (n, zoom) in [(2, 0.), (4, 0.), (6, 0.45), (6, 1.)] {
+        for tile in sphere(n).iter().filter(|t| t.ground.up[1].abs() < 0.7) {
+            let up = Vec3::new(tile.ground.up[0] as f32, tile.ground.up[1] as f32, tile.ground.up[2] as f32);
+            let mut control = open(n, View { lon: 20., lat: 10., zoom: 0. });
+            control.fly(control.facing(up, zoom));
+            settle(&mut control, 60.);
+            let middle = under(n, &control, [195., 372.]).expect("the planet lies in the middle");
+            let apart = (middle - up * radius(n) as f32).length();
+            assert!(apart < 1. && control.view().zoom == zoom, "n = {n}, tile {}: {apart}", tile.id);
+        }
+    }
+}
+
+#[test]
 fn a_tap_on_a_tower_gives_the_tile_it_stands_on() {
     let world = load::world(include_bytes!("scenes/2.mesh"));
     let shot = load::shot(include_bytes!("scenes/2-close.view"));

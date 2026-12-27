@@ -280,10 +280,15 @@ impl Control {
 
     /// Flies the shortest way to a view that has all these places in sight; `tiles`: their directions.
     pub fn fly_to(&mut self, tiles: &[Vec3]) {
+        self.fly(self.sight_of(tiles));
+    }
+
+    /// Flies the shortest way to this view.
+    pub fn fly(&mut self, to: View) {
         if !self.fingers.is_empty() && self.press.is_none() {
             return; // the hand knows better
         }
-        let (from, to) = (self.view, self.sight_of(tiles));
+        let from = self.view;
         if self.still || from == to {
             return self.jump(to);
         }
@@ -298,10 +303,18 @@ impl Control {
         self.jump(self.sight_of(tiles));
     }
 
-    fn jump(&mut self, to: View) {
+    /// This view at once.
+    pub fn jump(&mut self, to: View) {
         self.view = to;
         self.rest();
         self.grab();
+    }
+
+    /// The view so near that has this ground in the middle of what the interface leaves free.
+    pub fn facing(&self, ground: Vec3, zoom: f64) -> View {
+        let near = View { zoom, ..self.view };
+        let to = self.aim(near, self.free(), ground).unwrap_or(near);
+        View { lat: to.lat.clamp(-POLE, POLE), ..to }
     }
 
     /// Ends all that the planet does by itself.
@@ -320,11 +333,7 @@ impl Control {
     /// As near as now if they fit, else farther out, and no farther around than needed.
     fn sight_of(&self, tiles: &[Vec3]) -> View {
         let Some(middle) = between(tiles) else { return self.view };
-        let aimed = |zoom: f64| {
-            let near = View { zoom, ..self.view };
-            let to = self.aim(near, self.free(), middle).unwrap_or(near);
-            View { lat: to.lat.clamp(-POLE, POLE), ..to }
-        };
+        let aimed = |zoom: f64| self.facing(middle, zoom);
         let zooms = (0..=20).map(|i| self.view.zoom * (1. - f64::from(i) / 20.));
         let to = zooms.map(aimed).find(|v| self.sees(*v, tiles)).unwrap_or(aimed(0.));
         let part = |t: f64| View {
@@ -335,7 +344,8 @@ impl Control {
         (0..50).map(|i| part(f64::from(i) / 50.)).find(|v| self.sees(*v, tiles)).unwrap_or(to)
     }
 
-    fn sees(&self, view: View, tiles: &[Vec3]) -> bool {
+    /// Whether all these places lie in what the interface leaves free, and not at the rim of the planet.
+    pub fn sees(&self, view: View, tiles: &[Vec3]) -> bool {
         let camera = Camera::new(view, self.radius, self.frame, None);
         let (w, h) = (self.frame.width as f64, self.frame.height as f64);
         tiles.iter().all(|up| {
@@ -532,7 +542,7 @@ fn direction(view: View) -> Vec3 {
 }
 
 /// The middle of the smallest circle around all these places, nearly.
-fn between(tiles: &[Vec3]) -> Option<Vec3> {
+pub fn between(tiles: &[Vec3]) -> Option<Vec3> {
     let mut middle = *tiles.first()?;
     for i in 1..200 {
         let farthest = tiles.iter().min_by(|a, b| middle.dot(**a).total_cmp(&middle.dot(**b)))?;

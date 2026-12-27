@@ -19,7 +19,7 @@ mod solid;
 mod steps;
 
 pub use camera::{Camera, Detail, Frame, View};
-pub use control::Control;
+pub use control::{Control, between};
 pub use maths::Vec3;
 pub use painter::Painter;
 pub use scene::*;
