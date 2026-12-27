@@ -55,14 +55,7 @@ pub fn flicker(picture: u32) -> bool {
     !matches!(picture % 12, 3 | 5)
 }
 
-/// How high a column of the levels wants to stand above what the device covers. `size` makes it
-/// higher, and so does the finger: it is `away` columns from here.
-pub fn wave(upright: bool, size: i32, away: f64) -> f64 {
-    let (least, each, bell) = if upright { (22.0, 13.0, 40.0) } else { (12.0, 7.0, 18.0) };
-    least + each * f64::from(size) + bell * (-(away / 1.4).powi(2)).exp()
-}
-
-/// Where such a column stands in the next of 60 pictures a second.
+/// Where something that goes a third of the way in each picture is in the next one, 60 a second.
 pub fn follow(now: f64, wanted: f64) -> f64 {
     if (wanted - now).abs() < 1.0 { wanted } else { now + (wanted - now) * 0.33 }
 }

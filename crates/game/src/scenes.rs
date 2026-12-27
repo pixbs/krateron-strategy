@@ -9,7 +9,7 @@ use kit::store::{Stock, store};
 use kit::{Picture, Tone, motion, plate, text};
 
 use crate::place::{Place, Still};
-use crate::{ball, controls, free, guide, levels, map, play, score, shown, title};
+use crate::{ball, controls, free, guide, map, play, score, shown, title};
 
 /// A name, and what stands there.
 pub(crate) type Scene = (&'static str, fn() -> Box<dyn Place>);
@@ -26,7 +26,6 @@ fn all() -> impl Iterator<Item = &'static Scene> {
     let modules = [
         PARTS,
         title::SCENES,
-        levels::SCENES,
         map::SCENES,
         free::SCENES,
         guide::SCENES,
@@ -333,7 +332,7 @@ fn parts(picture: &mut Picture) {
 /// The signs that came with Whin, shown in [`parts`].
 const NEW: [&str; 8] = ["coin", "coin-none", "tower", "high-tower", "hard", "back", "guide", "link"];
 
-/// Rows of moments: a column comes, goes, shakes, light climbs in it, a sign hops, a finger goes along the levels.
+/// Rows of moments: a column comes, goes, shakes, light climbs in it, a sign hops.
 fn moments(picture: &mut Picture) {
     let up = column::up(false, 0);
     let plain = Column::new(sprite(Sheet::Tiles, "plain"), false);
@@ -358,16 +357,6 @@ fn moments(picture: &mut Picture) {
             }
         });
     }
-    cells.put(240, 95, |cell| {
-        let sizes = [2, 2, 3, 3, 2, 3, 3, 3, 4, 4, 4, 4, 5, 5, 4, 5, 6];
-        let height = |i: usize, finger: f64| motion::wave(false, sizes[i], i as f64 - finger);
-        for i in 0..sizes.len() {
-            // From the fourth to the twelfth, five pictures after the finger got there.
-            let now = (0..5).fold(height(i, 3.0), |now, _| motion::follow(now, height(i, 11.0)));
-            let (closed, light) = (i > 11, if i < 3 { 95 } else { 0 });
-            Slim { width: 13, closed, light, side: 0 }.draw(cell, 4 + 13 * i as i32, now.round() as i32);
-        }
-    });
     cells.put(240, 20, |cell| {
         for k in 0..12 {
             let x = 4 + 19 * k as i32;

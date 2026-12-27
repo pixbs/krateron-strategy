@@ -3,10 +3,11 @@
 use kit::sprite::{Paint, Sheet};
 use kit::{Picture, Tone, motion};
 use planet::Frame as Free;
-use rules::campaign;
+use rules::planets;
 
+use crate::map::{self, Map};
 use crate::match_::PLAYER;
-use crate::place::{Frame, Go, Place, Shared, room, square};
+use crate::place::{Frame, Go, Place, Shared, room};
 use crate::play::hud::Zones;
 use crate::play::stage::{Room, Stage};
 use crate::scenes::Scene;
@@ -31,6 +32,10 @@ const AWAY: f64 = 400.;
 
 pub(crate) struct Title {
     stage: Stage,
+    /// The place of its planet on the map.
+    map: Map,
+    /// The campaign is done: every pipe has its light.
+    done: bool,
     /// Where it leads.
     to: Go,
     /// Milliseconds since it stands here, and since it began to leave.
@@ -44,20 +49,17 @@ pub(crate) fn start(shared: &Shared) -> Go {
 }
 
 impl Title {
-    /// Under the planet of the first level that is not won yet. Nothing is won: the first start.
+    /// Under the planet that comes next. Nothing is won: the first start.
     pub fn new(shared: &Shared) -> Self {
-        let won = &shared.save.won;
-        let next = shared.levels.iter().find(|level| !won.contains_key(&level.id));
-        let next = next.or(shared.levels.last()).expect("the campaign has levels");
-        let to = if won.is_empty() { Go::Play { level: next.id, hard: false } } else { Go::Map };
-        Self::at(&next.first, to)
+        let first = !planets().iter().any(|planet| shared.save.has_won(planet));
+        let to = if first { Go::Play { level: planets()[0].id, hard: false } } else { Go::Map };
+        let map = Map::new(shared);
+        let stage = Stage::new(map.rests(&Zones::new(&shared.screen)).0);
+        let done = shared.save.given().contains(&"end");
+        Self { stage, map, done, to, time: 0., leaves: None }
     }
 
-    fn at(state: &rules::State, to: Go) -> Self {
-        Self { stage: Stage::new(state), to, time: 0., leaves: None }
-    }
-
-    /// The letters, and light that climbs in the A.
+    /// The letters, and light that climbs in the A, at the end in all.
     fn letters(&self, picture: &mut Picture, zones: &Zones, still: bool) {
         let left = (zones.width - WIDTH).div_euclid(2);
         let floor = zones.bottom + if zones.upright { 40 } else { 16 };
@@ -76,10 +78,15 @@ impl Title {
                     picture.fill(x + column, y + letter.height, 1, high - letter.height, tone);
                 }
             }
-            if name == "A" {
-                let light = motion::climb(time - RISEN, way - letter.height);
-                let top = (zones.height - light).max(y + letter.height);
-                picture.fill(x + 3, top, 2, zones.height - top, Tone::side(PLAYER as u8));
+            let after = RISEN + if self.done { i as f64 * motion::CLIMB_NEXT } else { 0. };
+            let light = motion::climb(time - after, way - letter.height);
+            let top = (zones.height - light).max(y + letter.height);
+            let foot = |column: i32| letter.tone(column, letter.height - 1, Paint::default());
+            let pipe =
+                |column: &i32| foot(*column) == Some(Tone::Night) && foot(column - 1) != Some(Tone::Night);
+            let lit = if self.done { usize::MAX } else { usize::from(name == "A") };
+            for pipe in (0..letter.width).filter(pipe).take(lit) {
+                picture.fill(x + pipe + 3, top, 2, zones.height - top, Tone::side(PLAYER as u8));
             }
         }
     }
@@ -91,16 +98,6 @@ fn over(zones: &Zones) -> Room {
     let (width, height) = (zones.width as usize, zones.height as usize);
     let frame = Free { width, height, above: f64::from(zones.top + 6), below: below.into() };
     Room { x: 0, y: 0, frame, point: zones.points.into() }
-}
-
-/// Where the next place has the whole planet.
-fn there(to: Go, zones: &Zones) -> Room {
-    if to != Go::Map {
-        return Room::of(zones);
-    }
-    let [x, y, size] = square(zones, 2);
-    let room = room(size, zones);
-    Room { x, y: y - room.frame.above as i32, ..room }
 }
 
 /// `part` of the way from one room to the other.
@@ -138,11 +135,18 @@ impl Place for Title {
             self.leaves = Some(AWAY);
         }
         let part = (self.leaves.unwrap_or(0.) / AWAY).min(1.);
-        let to = there(self.to, &zones);
+        // Where the next place has the whole planet.
+        let to = if self.to == Go::Map {
+            let (_, [x, y, size]) = self.map.rests(&zones);
+            let room = room(size, &zones);
+            Room { x, y: y - room.frame.above as i32, ..room }
+        } else {
+            Room::of(&zones)
+        };
         let part = part * part * (3. - 2. * part);
         self.stage.aside(0., 0.);
         let turned = self.stage.step(seconds, between(over(&zones), to, part), still);
-        let moves = self.leaves.is_some() || !still && before < RISEN + 400.;
+        let moves = self.leaves.is_some() || !still && before < RISEN + 400. + 7. * motion::CLIMB_NEXT;
         let fresh = shared.stale || turned || moves;
         if fresh {
             picture.tones.fill(Tone::Glacier);
@@ -157,18 +161,18 @@ impl Place for Title {
 
     fn controls(&self, shared: &Shared) -> Vec<Control> {
         let zones = Zones::new(&shared.screen);
-        let name = if self.to == Go::Map { "Levels" } else { "Play" };
+        let name = if self.to == Go::Map { "Map" } else { "Play" };
         vec![Control { name: name.into(), place: [0, 0, zones.width, zones.height], on: true }]
     }
 }
 
-/// Three levels are won, all letters stand.
-fn scene() -> Box<dyn Place> {
-    let title = Title::at(&campaign()[3].first, Go::Map);
-    Box::new(Title { time: RISEN + 400., ..title })
+/// So many planets are won, all letters stand.
+fn scene(won: usize) -> Box<dyn Place> {
+    let title = Title::new(&map::shown(won, 0));
+    Box::new(Title { time: RISEN + 400. + 7. * motion::CLIMB_NEXT, ..title })
 }
 
-pub(crate) const SCENES: &[Scene] = &[("title", scene)];
+pub(crate) const SCENES: &[Scene] = &[("title", || scene(3)), ("title-done", || scene(16))];
 
 #[cfg(test)]
 mod tests {
@@ -193,19 +197,19 @@ mod tests {
     }
 
     fn won() -> String {
-        format!("won 1\n{}.\n", campaign()[0].first)
+        format!("won 31\n{}.\n", planets()[0].first)
     }
 
     #[test]
-    fn the_first_start_leads_into_level_1_by_itself() {
+    fn the_first_start_leads_to_stolpen_by_itself() {
         let mut first = begin("");
         assert_eq!(start(&first.0), Go::Title);
         let (seconds, go) = wait(&mut first, 3.).unwrap();
-        assert_eq!(go, Go::Play { level: 1, hard: false });
+        assert_eq!(go, Go::Play { level: 31, hard: false });
         assert!((1.5..2.5).contains(&seconds), "{seconds}");
         // The match begins with a new stage: nothing may jump.
         let (shared, _, picture) = first;
-        let mut stage = Stage::new(&shared.levels[0].first);
+        let mut stage = Stage::new(&planets()[0].first);
         stage.arrive();
         stage.step(0., Room::of(&Zones::new(&shared.screen)), false);
         let mut opened = shared.screen.picture();

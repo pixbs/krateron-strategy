@@ -6,8 +6,8 @@ use rules::{Cover, Logic, Random, Rival, TileId, apply, legal};
 use super::table::{PHONE, Table};
 use super::*;
 use crate::Screen;
+use crate::controls::tests::Blind;
 use crate::save::Save;
-use crate::title::Title;
 
 const LEVEL: usize = 12;
 /// The good bot of `cargo x play`.
@@ -131,6 +131,23 @@ fn level_12_is_lost_by_who_only_ends_turns() {
     }
     assert!(table.won(LEVEL as u32).is_none());
     assert!(table.game().winner().is_some_and(|side| side != PLAYER));
+}
+
+/// The title by itself, Whin, Stolpen, its win, the map, Garni: with the names of the controls and with keys.
+#[test]
+fn the_first_start_leads_over_stolpen_to_the_map_and_to_garni() {
+    for keys in [false, true] {
+        let mut blind = Blind::new(crate::Game::new(None), keys);
+        assert!(blind.wins("Stolpen"));
+        blind.press("Map");
+        let said = blind.game.said();
+        assert!(said.starts_with("Garni, open, gives Rank 2"), "{said}");
+        for name in ["Stolpen, won, gives Panels", "Fingal, closed, gives Drill", "Coins, 1 of 37"] {
+            assert!(blind.game.controls().iter().any(|control| control.name == name), "{name}");
+        }
+        blind.press("Play");
+        assert!(blind.find("End turn").is_some(), "the match stands there");
+    }
 }
 
 /// Something that is ready does something it can, at random. `End` when nothing is.
@@ -329,13 +346,6 @@ fn between(table: &mut Table, count: u32) {
 fn campaign(screen: Screen, levels: std::ops::RangeInclusive<u32>) {
     let mut table = Table::on(screen, Some("rival 3"), Play::start(*levels.start(), false));
     let (mut count, mut random) = (0, Random(1));
-    if *levels.start() == 1 {
-        let mut title = Title::new(&table.shared);
-        assert!(!title.goes_back() && table.play.goes_back(), "back leaves the app from the title only");
-        title.input(&mut table.shared, Input::Press { id: 1, x: 400.0, y: 800.0 });
-        let begun = title.frame(&mut table.shared, 0.25, &mut table.picture).go;
-        assert_eq!(begun, Some(Go::Play { level: 1, hard: false }), "the first start leads into level 1");
-    }
     for level in levels.clone() {
         for lost in 0.. {
             assert!(lost < 6, "level {level} is lost again and again");
@@ -378,7 +388,7 @@ fn campaign(screen: Screen, levels: std::ops::RangeInclusive<u32>) {
             table.column(if level < 10 { "Again" } else { "Again, ore +5" });
         }
         if level < *levels.end() {
-            table.column("Play");
+            table.start(level + 1);
         }
     }
 }

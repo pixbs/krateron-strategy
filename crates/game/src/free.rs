@@ -1,5 +1,5 @@
 //! Free play: a planet from size, rivals, how sharp they are, and the number that holds all of it. What it shares
-//! with the place where a level is chosen stands here too.
+//! with the map stands here too.
 
 use kit::column::{self, Column, Piece, Slim, Tag};
 use kit::sprite::{Sheet, Sprite};
@@ -25,9 +25,9 @@ const GONE: i32 = 50;
 /// Between two values of a setting.
 const STEP: i32 = 7;
 /// Degrees a second: once around in a minute.
-pub(crate) const TURN: f64 = 6.;
+const TURN: f64 = 6.;
 /// Radius of a planet that is seen whole, as a part of the square it lies in.
-const RADIUS: f64 = 0.46;
+pub(crate) const RADIUS: f64 = 0.46;
 /// Milliseconds until the chosen planet lies as the match opens.
 pub(crate) const NEARER: f64 = 600.;
 /// Points a finger may move and it is still a tap.
@@ -35,7 +35,7 @@ const SLACK: f32 = 8.;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 enum Item {
-    Levels,
+    Map,
     Size,
     Rivals,
     Sharp,
@@ -56,7 +56,7 @@ enum Did {
     /// There is another planet now.
     Other,
     Play,
-    Levels,
+    Map,
 }
 
 #[derive(Clone)]
@@ -145,7 +145,7 @@ impl Setup {
             there().find(|digit| *digit > value).or(there().next()).unwrap_or(value)
         };
         match item {
-            Item::Levels => return Did::Levels,
+            Item::Map => return Did::Map,
             Item::Play => {
                 let digits = [size, rivals, sharp];
                 self.missing = (0..FIRST).find_map(|at| self.lacks(&digits[..at], digits[at]));
@@ -205,7 +205,7 @@ impl Setup {
             }
             Key::Undo if self.typed.is_some() => return self.tap(Item::Number, zones),
             Key::Back if self.typed.is_some() => return self.tap(Item::Planet, zones),
-            Key::Back => return Did::Levels,
+            Key::Back => return Did::Map,
             _ => return Did::Nothing,
         }
         Did::Chose
@@ -242,7 +242,7 @@ impl Setup {
         let last = zones.width - column::WIDTH;
         let steps = |value: u32| low + STEP * value as i32;
         [
-            (Item::Levels, 0, low, Column { sign: Some(sprite(Sheet::SignsBig, "planets")), ..plain() }),
+            (Item::Map, 0, low, Column { sign: Some(sprite(Sheet::SignsBig, "planets")), ..plain() }),
             (
                 Item::Size,
                 middle - 78,
@@ -284,14 +284,14 @@ impl Setup {
         };
         let mut items: Vec<_> = self.stands(zones).into_iter().map(place).collect();
         items.push((Item::Number, self.plate(zones)));
-        let [x, y, size] = square(zones, 2);
+        let [x, y, size] = square(zones);
         items.push((Item::Planet, [x, y, size, size]));
         items
     }
 
     /// Below the planet, where a level has its name.
     fn plate(&self, zones: &Zones) -> [i32; 4] {
-        let [_, y, size] = square(zones, 2);
+        let [_, y, size] = square(zones);
         let below = if zones.upright { 22 } else { 4 };
         let (width, height) = match self.words() {
             Some(words) => (120.max(text::width(&words, false) + 14), 40),
@@ -371,7 +371,7 @@ impl Setup {
 
     fn controls(&self, zones: &Zones) -> Vec<Control> {
         let name = |item| match item {
-            Item::Levels => "Levels".into(),
+            Item::Map => "Map".into(),
             Item::Size => format!("Size {}", self.free.size),
             Item::Rivals => format!("Rivals {}", self.free.rivals),
             Item::Sharp => format!("Sharp {}", self.free.sharp),
@@ -469,7 +469,7 @@ impl FreePlay {
                 self.finger = None;
                 self.leaves = Some(0.);
             }
-            Did::Levels => {
+            Did::Map => {
                 shared.output.sounds.push(Sound::Tap);
                 // From here on the way out of a match leads to the map again.
                 shared.set_free(None);
@@ -519,7 +519,7 @@ impl FreePlay {
     fn draw(&self, picture: &mut Picture, zones: &Zones) {
         picture.tones.fill(Tone::Glacier);
         if let Some(shot) = self.turned.as_ref().map(|(_, shot)| shot).or(self.shot.as_ref()) {
-            let [x, y, _] = square(zones, 2);
+            let [x, y, _] = square(zones);
             shot.draw(picture, x, y);
         }
         let held = self.finger.as_ref().filter(|finger| !finger.drags);
@@ -566,15 +566,17 @@ impl Place for FreePlay {
         if let Some(ms) = self.leaves {
             let ms = if still { NEARER } else { ms + seconds * 1000. };
             self.leaves = Some(ms);
-            let time = self.time;
+            let east = (self.time * TURN + 180.).rem_euclid(360.) - 180.;
+            let stage = self.stage();
+            stage.aside(east * (1. - eased(ms)), 0.);
             picture.tones.fill(Tone::Glacier);
-            nearer(self.stage(), picture, &zones, ms, time);
+            nearer(stage, picture, &zones, square(&zones), ms);
             self.setup.draw(picture, &zones, None, Some(ms));
             let level = self.setup.free.number();
             let go = (ms >= NEARER).then_some(Go::Play { level, hard: false });
             return Frame { fresh: true, next: Some(0.), go };
         }
-        let [.., size] = square(&zones, 2);
+        let [.., size] = square(&zones);
         let moved = self.setup.step(seconds, still);
         let painted = self.prepare(size, &zones);
         let mut fresh = shared.stale || moved || painted;
@@ -606,10 +608,10 @@ pub(crate) fn eased(ms: f64) -> f64 {
     part * part * (3. - 2. * part)
 }
 
-/// The planet in hand on its way to where the match opens, `ms` after it was chosen. `time`: seconds it turned.
-pub(crate) fn nearer(stage: &mut Stage, picture: &mut Picture, zones: &Zones, ms: f64, time: f64) {
+/// The planet on its way from its square to where the match opens, `ms` after play was tapped.
+pub(crate) fn nearer(stage: &mut Stage, picture: &mut Picture, zones: &Zones, from: [i32; 3], ms: f64) {
     let part = eased(ms);
-    let [x, y, size] = square(zones, 2);
+    let [x, y, size] = from;
     let (from, to) = (room(size, zones), Room::of(zones));
     let way = |a: f64, b: f64| a + (b - a) * part;
     let pixels = |a: usize, b: usize| way(a as f64, b as f64).round() as usize;
@@ -624,8 +626,6 @@ pub(crate) fn nearer(stage: &mut Stage, picture: &mut Picture, zones: &Zones, ms
     };
     let left = way(x.into(), to.x.into()).round() as i32;
     let top = way(f64::from(y) - from.frame.above, to.y.into()).round() as i32;
-    let east = (time * TURN + 180.).rem_euclid(360.) - 180.;
-    stage.aside(east * (1. - part), 0.);
     Shot::take(stage, shown).draw(picture, left, top + shown.frame.above as i32);
 }
 
@@ -672,7 +672,7 @@ fn sky(picture: &Picture) -> Vec<bool> {
 }
 
 /// Pixels a second that the middle of a planet of this size goes.
-pub(crate) fn speed(size: i32) -> f64 {
+fn speed(size: i32) -> f64 {
     TURN.to_radians() * RADIUS * f64::from(size)
 }
 
@@ -779,11 +779,12 @@ mod tests {
     }
 
     #[test]
-    fn the_last_pipe_leads_there_and_the_first_column_back() {
+    fn the_map_leads_there_and_the_first_column_back() {
         let (mut place, mut shared, mut picture) = begin();
+        shared.save.best.insert(42, 80);
         press(&mut place, &mut shared, "Another planet");
         let chosen = place.said(&shared);
-        for (name, to) in [("Levels", Go::Map), ("Play", Go::Free), ("Levels", Go::Map)] {
+        for (name, to) in [("Map", Go::Map), ("Free", Go::Free), ("Map", Go::Map)] {
             press(&mut place, &mut shared, name);
             let go = place.frame(&mut shared, 0.2, &mut picture).go;
             assert_eq!(go, Some(to));
@@ -791,7 +792,6 @@ mod tests {
             place.frame(&mut shared, 1., &mut picture);
             assert_eq!(place.said(&shared) == chosen, to == Go::Free, "{:?}", place.said(&shared));
         }
-        assert_eq!(place.controls(&shared).len(), 24);
     }
 
     #[test]

@@ -4,18 +4,21 @@ use std::f64::consts::TAU;
 
 use kit::column::{self, Column, Piece, State as Look, Tag};
 use kit::sprite::{Look as Tones, Paint, Sheet, Sprite};
-use kit::{Picture, Tone, plate, text};
+use kit::{Picture, Tone, motion, plate, text};
 use rules::{Cover, Level, Skill, State, System, Tile, TileId, neighbours, planets, systems};
 
 use crate::ball::{self, Ball, Spot};
-use crate::match_::PLAYER;
-use crate::place::{Frame, Place, Shared};
+use crate::free::{Finger, NEARER, RADIUS, SUNK, eased, inside, nearer};
+use crate::match_::{PLAYER, played};
+use crate::place::{Frame, Go, Place, Shared};
 use crate::play::ending::gift;
 use crate::play::hud::Zones;
+use crate::play::pause::{Pause, Paused};
 use crate::play::skills::drawing;
+use crate::play::stage::Stage;
 use crate::save::Save;
 use crate::scenes::Scene;
-use crate::{Control, Input};
+use crate::{Control, Input, Key, Sound};
 
 /// Where each system stands: left of the trunk or above it, on it, right or below, and how far along it. Upright in
 /// pixels above the plate, lying in pixels of a picture that is 480 wide.
@@ -30,13 +33,25 @@ const TRUNK: [[i32; 2]; 2] = [[95, 490], [90, 420]];
 const LONG: [i32; 2] = [588, 480];
 /// From one coin to the next.
 const COIN: i32 = 9;
-/// The columns.
+/// Milliseconds the light takes along the trunk, and then into a system.
+const LIGHT: f64 = 400.;
+/// So far below the edge a column has nothing left to see.
+const GONE: i32 = 50;
+/// Pixels for a notch of a wheel.
+const NOTCH: f32 = 32.;
+
+/// What can be tapped.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 enum Item {
+    Planet(usize),
     Free,
     Hard,
     Play,
+    Pause,
 }
+
+/// As Tab goes through them.
+const COLUMNS: [Item; 4] = [Item::Play, Item::Hard, Item::Free, Item::Pause];
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd)]
 enum Stands {
@@ -49,7 +64,9 @@ enum Stands {
 
 struct World {
     level: &'static Level,
+    /// Its system, and its place in it.
     system: usize,
+    place: usize,
     stands: Stands,
     /// As its ball shows it.
     state: State,
@@ -59,14 +76,45 @@ struct World {
     words: String,
 }
 
+/// What the last win opened, and for how many milliseconds it has been shown.
+struct News {
+    planets: Vec<usize>,
+    ms: f64,
+}
+
+struct Leaves {
+    go: Go,
+    /// The planet that comes near.
+    stage: Option<Stage>,
+    ms: f64,
+}
+
 pub(crate) struct Map {
     worlds: Vec<World>,
     coins: u32,
     free: bool,
-    /// The planet in hand.
+    /// The planet in hand, and the one the map comes from.
     hand: usize,
+    from: usize,
+    /// How far the map is pulled, where it goes by itself, and parts of a picture that are left over.
+    at: Option<f64>,
+    to: Option<f64>,
+    rest: f64,
     /// Drawn once for each shape of the screen.
     balls: Option<(bool, Vec<Vec<Spot>>)>,
+    news: Option<News>,
+    /// Milliseconds since the columns began to rise.
+    ms: f64,
+    /// The finger, what it holds, and how far the map was pulled then.
+    finger: Option<(Finger, Option<Item>, f64)>,
+    /// Under the pointer or with the focus of the keys.
+    over: Option<Item>,
+    shaken: Option<(Item, f64)>,
+    /// How to open what was tapped.
+    missing: Option<String>,
+    pause: Pause,
+    leaves: Option<Leaves>,
+    go: Option<Go>,
 }
 
 /// Where everything stands on a screen while the map is not pulled.
@@ -206,6 +254,25 @@ fn lit(upright: bool, wins: usize) -> i32 {
     closed.map_or(TRUNK[which][1], |gate| GATES[which][gate])
 }
 
+impl News {
+    /// The systems that opened.
+    fn systems(&self) -> impl Iterator<Item = usize> {
+        worlds()
+            .enumerate()
+            .filter(|(i, (.., place))| *place == 0 && self.planets.contains(i))
+            .map(|(_, one)| one.1)
+    }
+
+    /// Until this planet has its colours.
+    fn long(&self, place: usize) -> f64 {
+        if place == 0 { 2. * LIGHT } else { LIGHT }
+    }
+
+    fn done(&self) -> bool {
+        self.ms >= 2. * LIGHT
+    }
+}
+
 /// How a closed planet of this system can be opened.
 fn how(save: &Save, system: &System, place: usize) -> String {
     let wins = planets().iter().filter(|planet| save.has_won(planet)).count();
@@ -221,8 +288,27 @@ fn first(id: u32) -> String {
     format!("Win {title} first.")
 }
 
+/// The first planet that can be won next: what the last win opened, else the nearest to the one played last.
+fn next(shared: &Shared) -> usize {
+    let save = &shared.save;
+    let place = |id: u32| planets().iter().position(|planet| planet.id == id);
+    if let Some(left) = save.playing.as_ref().and_then(|game| place(game.level())) {
+        return left;
+    }
+    let opened: Vec<usize> = save.opened.iter().filter_map(|id| place(*id)).collect();
+    let system = |i: &&usize| systems().iter().any(|system| system.planets[0] == planets()[**i].id);
+    if let Some(new) = opened.iter().find(system).or(opened.first()) {
+        return *new;
+    }
+    let last = shared.last.and_then(place);
+    let ready = |i: &usize| save.is_open(&planets()[*i]) && !save.has_won(&planets()[*i]);
+    let near = (0..planets().len()).filter(ready).min_by_key(|i| i.abs_diff(last.unwrap_or(0)));
+    near.or(last).unwrap_or(planets().len() - 1)
+}
+
 impl Map {
-    fn new(save: &Save) -> Self {
+    pub fn new(shared: &Shared) -> Self {
+        let save = &shared.save;
         let world = |(level, system, place): (&'static Level, usize, usize)| {
             let stands = match () {
                 () if save.hard.contains_key(&level.id) => Stands::Hard,
@@ -235,15 +321,41 @@ impl Map {
                 _ => level.card.clone().unwrap_or_default(),
             };
             let score = save.best.get(&level.id).max(save.hard.get(&level.id)).copied();
-            World { level, system, stands, state: save.stands(level).clone(), score, words }
+            World { level, system, place, stands, state: save.stands(level).clone(), score, words }
         };
+        let hand = next(shared);
+        let place = |id: &u32| planets().iter().position(|planet| planet.id == *id);
+        let news: Vec<usize> = save.opened.iter().filter_map(place).collect();
+        let from = shared.last.as_ref().and_then(place).filter(|_| !news.is_empty());
         Self {
             worlds: worlds().map(world).collect(),
             coins: save.coins(),
             free: save.given().contains(&"free"),
-            hand: 0,
+            hand,
+            from: from.unwrap_or(hand),
+            at: None,
+            to: None,
+            rest: 0.,
             balls: None,
+            news: (!news.is_empty()).then_some(News { planets: news, ms: 0. }),
+            ms: 0.,
+            finger: None,
+            over: None,
+            shaken: None,
+            missing: None,
+            pause: Pause::default(),
+            leaves: None,
+            go: None,
         }
+    }
+
+    /// The planet in hand as it stands on the map, and the square it lies in as `place::square` gives one.
+    pub fn rests(&self, zones: &Zones) -> (&State, [i32; 3]) {
+        let plan = Plan::new(zones);
+        let at = self.at.unwrap_or(plan.bring(0., self.worlds[self.hand].system));
+        let ([x, y, radius], [right, down]) = (plan.planets[self.hand], plan.pulled(at));
+        let size = (f64::from(radius) / RADIUS).round() as i32;
+        (&self.worlds[self.hand].state, [x + right - size / 2, y + down - size / 2, size])
     }
 
     fn wins(&self) -> usize {
@@ -256,6 +368,7 @@ impl Map {
             Item::Free => self.free,
             Item::Hard => self.worlds[self.hand].stands >= Stands::Won,
             Item::Play => self.worlds[self.hand].stands > Stands::Closed,
+            Item::Planet(_) | Item::Pause => true,
         }
     }
 
@@ -270,6 +383,163 @@ impl Map {
         (x, height(zones.big, zones.bottom))
     }
 
+    /// Where a finger hits it.
+    fn place(&self, item: Item, zones: &Zones, plan: &Plan) -> [i32; 4] {
+        match item {
+            Item::Planet(planet) => {
+                let [x, y, radius] = plan.planets[planet];
+                let [right, down] = plan.pulled(self.at.unwrap_or(0.));
+                [x + right - radius, y + down - radius, 2 * radius + 1, 2 * radius + 19]
+            }
+            Item::Pause => {
+                let sign = zones.sign("pause");
+                let [x, y] = pause(zones);
+                column::finger([x, y, sign.width, sign.height], zones.points)
+            }
+            _ => {
+                let (x, height) = self.stand(item, zones);
+                column::place(&Picture::new(0, zones.height as usize, Tone::Glacier), x, height)
+            }
+        }
+    }
+
+    fn under(&self, zones: &Zones, plan: &Plan, spot: (i32, i32)) -> Option<Item> {
+        if let Some(item) = COLUMNS.into_iter().find(|item| inside(self.place(*item, zones, plan), spot)) {
+            return Some(item);
+        }
+        if inside(plan.plate, spot) || !inside(plan.window, spot) {
+            return None;
+        }
+        // Its coins belong to a planet too.
+        let [right, down] = plan.pulled(self.at.unwrap_or(0.));
+        let away = |[x, y, radius]: [i32; 3]| {
+            let below = spot.1 - y - down;
+            let below = if below > 0 { (below - 14).max(0) } else { below };
+            f64::from(spot.0 - x - right).hypot(below.into()) - f64::from(radius)
+        };
+        let reach = |radius: i32| (22. / f64::from(zones.points) - f64::from(radius)).max(8.);
+        (0..plan.planets.len())
+            .filter(|planet| away(plan.planets[*planet]) <= reach(plan.planets[*planet][2]))
+            .min_by(|a, b| away(plan.planets[*a]).total_cmp(&away(plan.planets[*b])))
+            .map(Item::Planet)
+    }
+
+    fn choose(&mut self, planet: usize, plan: &Plan, shared: &mut Shared) {
+        self.hand = planet;
+        self.missing = None;
+        self.to = self.at.map(|at| plan.bring(at, self.worlds[planet].system));
+        shared.output.sounds.push(Sound::Choose);
+    }
+
+    fn tap(&mut self, item: Item, zones: &Zones, shared: &mut Shared) {
+        self.missing = None;
+        let level = self.worlds[self.hand].level;
+        match item {
+            Item::Planet(planet) if planet != self.hand => {
+                return self.choose(planet, &Plan::new(zones), shared);
+            }
+            Item::Planet(_) => return self.tap(Item::Play, zones, shared),
+            Item::Pause => self.pause.open_on_map(),
+            _ if !self.can(item) => {
+                self.missing = match item {
+                    Item::Free => {
+                        planets().iter().find(|p| p.gives.as_deref() == Some("free")).map(|p| first(p.id))
+                    }
+                    Item::Hard if self.can(Item::Play) => Some(first(level.id)),
+                    _ => None,
+                };
+                self.shaken = Some((item, 0.));
+                shared.output.sounds.push(Sound::No);
+                return;
+            }
+            Item::Free => self.leaves = Some(Leaves { go: Go::Free, stage: None, ms: 0. }),
+            Item::Hard | Item::Play => {
+                let hard = item == Item::Hard;
+                let left = shared.save.playing.as_ref().filter(|game| {
+                    game.level() == level.id && game.winner().is_none() && (!hard || game.is_hard())
+                });
+                let (go, state) = match left {
+                    Some(game) => (Go::Left, game.state()),
+                    None => (Go::Play { level: level.id, hard }, &played(level, hard).first),
+                };
+                self.leaves = Some(Leaves { go, stage: Some(Stage::new(state)), ms: 0. });
+            }
+        }
+        shared.output.sounds.push(Sound::Tap);
+        self.finger = None;
+    }
+
+    /// The nearest planet in a direction, rather straight on than to the side.
+    fn beside(&self, plan: &Plan, [right, down]: [i32; 2]) -> Option<usize> {
+        let [x, y, _] = plan.planets[self.hand];
+        let far = |planet: &usize| {
+            let (a, b) = (plan.planets[*planet][0] - x, plan.planets[*planet][1] - y);
+            let (along, aside) = (a * right + b * down, (a * down).abs() + (b * right).abs());
+            (along > 5).then_some(along + 2 * aside)
+        };
+        (0..plan.planets.len()).filter(|planet| far(planet).is_some()).min_by_key(far)
+    }
+
+    fn key(&mut self, key: Key, zones: &Zones, shared: &mut Shared) {
+        let plan = Plan::new(zones);
+        let mut go = |way| {
+            self.over = None;
+            if let Some(planet) = self.beside(&plan, way) {
+                self.choose(planet, &plan, shared);
+            }
+        };
+        match key {
+            Key::Left => go([-1, 0]),
+            Key::Right => go([1, 0]),
+            Key::Up => go([0, -1]),
+            Key::Down => go([0, 1]),
+            Key::Next => {
+                let now = COLUMNS.iter().position(|item| self.over == Some(*item));
+                self.over = Some(COLUMNS[now.map_or(0, |now| (now + 1) % COLUMNS.len())]);
+            }
+            Key::Accept => {
+                let focus = self.over.filter(|item| COLUMNS.contains(item));
+                self.tap(focus.unwrap_or(Item::Play), zones, shared);
+            }
+            Key::Hard => self.tap(Item::Hard, zones, shared),
+            Key::Back => self.go = Some(Go::Title),
+            Key::Undo | Key::End | Key::Whole => {}
+        }
+    }
+
+    /// Goes on by some milliseconds. True if something moved.
+    fn step(&mut self, ms: f64, still: bool, plan: &Plan) -> bool {
+        let at = *self.at.get_or_insert_with(|| {
+            self.to = Some(plan.bring(0., self.worlds[self.hand].system));
+            plan.bring(0., self.worlds[self.from].system)
+        });
+        if still {
+            let moved =
+                self.ms.is_finite() || self.to.is_some() || self.shaken.is_some() || self.news.is_some();
+            (self.at, self.ms) = (Some(self.to.take().unwrap_or(at)), f64::INFINITY);
+            (self.shaken, self.news) = (None, None);
+            return moved;
+        }
+        let rises = self.ms < 160. + 2. * motion::RISE_NEXT;
+        self.ms += ms;
+        let shakes = self.shaken.is_some();
+        self.shaken = self.shaken.map(|(item, before)| (item, before + ms)).filter(|(_, ms)| *ms < 240.);
+        let goes = self.to.is_some();
+        if let Some(to) = self.to {
+            self.rest += ms * 0.06;
+            let steps = (self.rest + 1e-6).floor().min(60.);
+            self.rest = (self.rest - steps).clamp(0., 1.);
+            let at = (0..steps as u32).fold(at, |at, _| motion::follow(at, to));
+            self.at = Some(at);
+            self.to = self.to.filter(|to| *to != at);
+        } else if let Some(news) = &mut self.news {
+            news.ms += ms;
+            self.news.take_if(|news| news.done());
+            return true;
+        }
+        rises || shakes || goes
+    }
+
     fn balls(&mut self, plan: &Plan) {
         if self.balls.as_ref().is_some_and(|(upright, _)| *upright == plan.upright) {
             return;
@@ -282,17 +552,31 @@ impl Map {
         self.balls = Some((plan.upright, self.worlds.iter().zip(&plan.planets).map(ball).collect()));
     }
 
+    /// Whether this planet still waits for its colours, and this system for its light.
+    fn waits(&self, place: usize, one: impl Fn(&usize) -> bool) -> bool {
+        self.news.as_ref().is_some_and(|news| news.planets.iter().any(one) && news.ms < news.long(place))
+    }
+
     fn draw_map(&self, picture: &mut Picture, plan: &Plan, at: f64) {
         let ([right, down], upright, wins) = (plan.pulled(at), plan.upright, self.wins());
         let which = usize::from(!upright);
         let spot = |[x, y]: [i32; 2]| [x + right, y + down];
         let along = |along: i32| spot(plan.along(along));
-        let end = lit(upright, wins);
+        // How far the light of the news has come: along the trunk, and into the systems.
+        let new: Vec<usize> = self.news.iter().flat_map(News::systems).collect();
+        let part =
+            |after: f64| self.news.as_ref().map_or(1., |news| ((news.ms - after) / LIGHT).clamp(0., 1.));
+        let mut end = lit(upright, wins);
+        if let Some(system) = new.first() {
+            let gate = gates().iter().position(|needs| *needs == systems()[*system].needs);
+            let from = gate.map_or(end, |gate| GATES[which][gate]);
+            end = from + (f64::from(end - from) * part(0.)).round() as i32;
+        }
         line(picture, along(end), along(TRUNK[which][1]), Tone::Shade, true);
         line(picture, along(TRUNK[which][0]), along(end), Tone::side(PLAYER as u8), false);
         for (system, one) in systems().iter().enumerate() {
             let [x, y] = spot(plan.systems[system]);
-            let open = wins >= one.needs;
+            let open = wins >= one.needs && !new.contains(&system);
             let ink = if open { Tone::Night } else { Tone::Shade };
             let ([wide, high], middle) = (orbit(upright, system).map(|r| r as i32), spot([plan.middle; 2]));
             if one.planets.len() == 1 {
@@ -306,7 +590,12 @@ impl Map {
                 } else {
                     ([x, middle[1]], [x, y + (middle[1] - y).signum() * high])
                 };
-                line(picture, from, to, if open { Tone::side(PLAYER as u8) } else { Tone::Shade }, !open);
+                line(picture, from, to, Tone::Shade, true);
+                if wins >= one.needs {
+                    let part = if open { 1. } else { part(LIGHT) };
+                    let way = |i: usize| from[i] + (f64::from(to[i] - from[i]) * part).round() as i32;
+                    line(picture, from, [way(0), way(1)], Tone::side(PLAYER as u8), false);
+                }
             }
             circle(
                 picture,
@@ -325,6 +614,7 @@ impl Map {
             picture.fill(x - wide / 2, row - 2, wide, 13, Tone::Glacier);
             text::centred(picture, &one.title, x, row, false, ink);
         }
+        self.draw_news(picture, plan, [right, down]);
         for planet in 0..self.worlds.len() {
             self.draw_planet(picture, planet, plan, [right, down]);
         }
@@ -334,6 +624,22 @@ impl Map {
             let (wide, [x, y]) = (text::width(&words, false) + 10, along(at));
             plate::framed(picture, [x - wide / 2, y - 8, wide, 16], Tone::Glacier, Tone::Night);
             text::centred(picture, &words, x, y - 4, false, Tone::Night);
+        }
+    }
+
+    /// Light runs along the orbit from a planet that was won to the next one.
+    fn draw_news(&self, picture: &mut Picture, plan: &Plan, [right, down]: [i32; 2]) {
+        let Some(news) = &self.news else { return };
+        for world in news.planets.iter().map(|planet| &self.worlds[*planet]).filter(|world| world.place > 0) {
+            let [x, y] = plan.systems[world.system];
+            let [from, to] =
+                [world.place - 1, world.place].map(|place| turn(plan.upright, world.system, place));
+            let end = from + (to - from) * (news.ms / LIGHT).min(1.);
+            for step in 0..=100 {
+                let degrees = from + (end - from) * f64::from(step) / 100.;
+                let [x, y] = on_orbit(plan.upright, world.system, [x + right, y + down], degrees);
+                picture.set(x, y, Tone::side(PLAYER as u8));
+            }
         }
     }
 
@@ -347,7 +653,7 @@ impl Map {
             let wide = f64::from(around * around - row * row).sqrt() as i32;
             picture.fill(x - wide, y + row, 2 * wide + 1, 1, Tone::Glacier);
         }
-        let closed = world.stands == Stands::Closed;
+        let closed = world.stands == Stands::Closed || self.waits(world.place, |new| *new == planet);
         match &self.balls {
             Some((_, balls)) if !closed => ball::draw(picture, &balls[planet], [x, y]),
             _ => ball::draw(picture, &ball::closed(radius), [x, y]),
@@ -390,7 +696,8 @@ impl Map {
         }
         text::line(picture, &world.level.title, x + 8, y + 7, true, Tone::Night);
         self.draw_coins(picture, world, [x + 13 + text::width(&world.level.title, true), y + 12], 12);
-        text::words(picture, &world.words, x + 8, y + 31, plan.words(world.level), Tone::Night);
+        let words = self.missing.as_ref().unwrap_or(&world.words);
+        text::words(picture, words, x + 8, y + 31, plan.words(world.level), Tone::Night);
         let Some(gift) = world.level.gives.as_deref().and_then(gift) else { return };
         let broad = plan.broad();
         let left = x + width - if broad { 104 } else { 60 };
@@ -424,12 +731,28 @@ impl Map {
         zones.sign("pause").draw(picture, x, y, Paint::default());
     }
 
-    fn draw_columns(&self, picture: &mut Picture, zones: &Zones) {
-        for (item, sign, word) in
+    /// `sinks`: milliseconds since they began to go.
+    fn draw_columns(&self, picture: &mut Picture, zones: &Zones, sinks: Option<f64>) {
+        for (i, (item, sign, word)) in
             [(Item::Free, "planets", "Free"), (Item::Hard, "hard", "Hard"), (Item::Play, "play", "Play")]
+                .into_iter()
+                .enumerate()
         {
-            let ((x, high), can) = (self.stand(item, zones), self.can(item));
+            let (x, rests) = self.stand(item, zones);
+            let way = rests + GONE;
+            let mut high = match sinks {
+                Some(ms) => motion::sink(ms, way) - GONE,
+                None => motion::rise(self.ms - i as f64 * motion::RISE_NEXT, way) - GONE,
+            };
+            let can = self.can(item);
+            high += match &self.finger {
+                Some((finger, held, _)) if can && !finger.drags && *held == Some(item) => column::PRESSED,
+                _ if self.over == Some(item) => column::OVER,
+                _ => 0,
+            };
             let ring = can && item == Item::Play;
+            let shake =
+                self.shaken.filter(|(shaken, _)| *shaken == item).map_or(0, |(_, ms)| motion::shake(ms));
             Column {
                 sign: Some(sprite(Sheet::SignsBig, sign)),
                 state: if can { Look::Ready } else { Look::Dark },
@@ -438,19 +761,68 @@ impl Map {
                 tag: Some(Tag { price: vec![Piece::small(word)], change: Vec::new() }),
                 ..Column::new(sprite(Sheet::Tiles, "plain"), zones.big)
             }
-            .draw(picture, x, high);
+            .draw(picture, x + shake, high);
         }
     }
 
-    fn draw(&self, picture: &mut Picture, zones: &Zones, plan: &Plan) {
+    /// The map from below `top` down to its plate.
+    fn draw_ground(&self, picture: &mut Picture, zones: &Zones, plan: &Plan, top: i32) {
         picture.tones.fill(Tone::Glacier);
-        self.draw_map(picture, plan, plan.bring(0., self.worlds[self.hand].system));
-        let [_, top, width, height] = plan.window;
+        self.draw_map(picture, plan, self.at.unwrap_or(0.));
+        let [_, from, width, height] = plan.window;
         picture.fill(0, 0, width, top, Tone::Glacier);
-        picture.fill(0, top + height, width, zones.height - top - height, Tone::Glacier);
+        picture.fill(0, from + height, width, zones.height - from - height, Tone::Glacier);
+    }
+
+    fn draw(&self, picture: &mut Picture, shared: &Shared, zones: &Zones, plan: &Plan) {
+        if self.pause.is_open() {
+            let head = zones.top + if zones.upright { 40 } else { 32 };
+            self.draw_ground(picture, zones, plan, head);
+            return self.pause.draw(picture, shared, zones);
+        }
+        self.draw_ground(picture, zones, plan, plan.window[1]);
         self.draw_head(picture, zones);
         self.draw_plate(picture, plan);
-        self.draw_columns(picture, zones);
+        self.draw_columns(picture, zones, None);
+    }
+
+    /// The columns sink, and the planet in hand comes to where the match has it. Gives where it leads once it is there.
+    fn leave(&mut self, ms: f64, picture: &mut Picture, zones: &Zones, plan: &Plan) -> Option<Go> {
+        let mut leaves = self.leaves.take()?;
+        leaves.ms += ms;
+        let (ms, go) = (leaves.ms, leaves.go);
+        if ms < SUNK || leaves.stage.is_none() {
+            self.draw_ground(picture, zones, plan, plan.window[1]);
+        } else {
+            picture.tones.fill(Tone::Glacier);
+        }
+        if let Some(stage) = &mut leaves.stage {
+            // A match that was left opens near.
+            stage.aside(0., if go == Go::Left { eased(ms) } else { 0. });
+            nearer(stage, picture, zones, self.rests(zones).1, ms);
+        }
+        self.draw_columns(picture, zones, Some(ms));
+        let long = if leaves.stage.is_some() { NEARER } else { SUNK };
+        self.leaves = Some(leaves);
+        (ms >= long).then_some(go)
+    }
+
+    fn name(&self, item: Item) -> String {
+        let Item::Planet(planet) = item else { return format!("{item:?}") };
+        let world = &self.worlds[planet];
+        let stands = match world.stands {
+            Stands::Closed => "closed",
+            Stands::Open => "open",
+            Stands::Won => "won",
+            Stands::Hard => "won hard",
+        };
+        let gives = world.level.gives.as_deref().and_then(gift);
+        let gives = gives.map_or(String::new(), |gift| format!(", gives {}", gift.name));
+        format!("{}, {stands}{gives}", world.level.title)
+    }
+
+    fn items(&self) -> impl Iterator<Item = Item> {
+        (0..self.worlds.len()).map(Item::Planet).chain(COLUMNS)
     }
 }
 
@@ -520,25 +892,121 @@ fn sun(picture: &mut Picture, [x, y]: [i32; 2], open: bool) {
 }
 
 impl Place for Map {
-    fn input(&mut self, _shared: &mut Shared, _input: Input) {}
-
-    fn frame(&mut self, shared: &mut Shared, _seconds: f64, picture: &mut Picture) -> Frame {
-        if shared.stale {
-            let zones = Zones::new(&shared.screen);
-            let plan = Plan::new(&zones);
-            self.balls(&plan);
-            self.draw(picture, &zones, &plan);
+    fn input(&mut self, shared: &mut Shared, input: Input) {
+        let zones = Zones::new(&shared.screen);
+        if self.pause.is_open() {
+            if let Paused::Go(go) = self.pause.input(shared, input) {
+                self.go = Some(go);
+            }
+            return;
         }
-        Frame { fresh: shared.stale, ..Frame::default() }
+        if self.leaves.is_some() {
+            return;
+        }
+        let plan = Plan::new(&zones);
+        match input {
+            Input::Screen(_) => (self.at, self.to) = (None, None),
+            Input::Press { id, x, y } if self.finger.is_none() => {
+                let from = zones.pixel(x, y);
+                let held = self.under(&zones, &plan, from);
+                self.over = None;
+                // A touch holds the map, and what is new stands there at once.
+                (self.to, self.news) = (None, None);
+                self.finger = Some((Finger { id, from, drags: false }, held, self.at.unwrap_or(0.)));
+            }
+            Input::Move { id, x, y } => {
+                let Some((finger, _, at)) = self.finger.as_mut().filter(|(finger, ..)| finger.id == id)
+                else {
+                    return;
+                };
+                let (x, y) = zones.pixel(x, y);
+                finger.go((x, y), &zones);
+                if finger.drags && inside(plan.window, finger.from) {
+                    let way = if plan.upright { y - finger.from.1 } else { finger.from.0 - x };
+                    self.at = Some((*at + f64::from(way)).clamp(0., plan.most.into()));
+                }
+            }
+            Input::Release { id, .. } | Input::Cancel { id } => {
+                let Some((finger, held, _)) = self.finger.take_if(|(finger, ..)| finger.id == id) else {
+                    return;
+                };
+                if let Some(item) = held.filter(|_| !finger.drags && matches!(input, Input::Release { .. })) {
+                    self.tap(item, &zones, shared);
+                }
+            }
+            Input::Hover { x, y } => self.over = self.under(&zones, &plan, zones.pixel(x, y)),
+            Input::Wheel { notches, .. } => {
+                let way = f64::from(if plan.upright { notches } else { -notches } * NOTCH);
+                self.to = self.at.map(|at| (self.to.unwrap_or(at) + way).clamp(0., plan.most.into()));
+            }
+            Input::Key(key) => self.key(key, &zones, shared),
+            _ => {}
+        }
     }
 
-    fn controls(&self, _shared: &Shared) -> Vec<Control> {
-        Vec::new()
+    fn frame(&mut self, shared: &mut Shared, seconds: f64, picture: &mut Picture) -> Frame {
+        shared.save.opened.clear();
+        let (zones, still) = (Zones::new(&shared.screen), shared.still);
+        let (plan, ms) = (Plan::new(&zones), seconds * 1000.);
+        self.balls(&plan);
+        if self.leaves.is_some() {
+            let ms = if still { NEARER } else { ms };
+            let go = self.leave(ms, picture, &zones, &plan);
+            return Frame { fresh: true, next: Some(0.), go };
+        }
+        let paused = self.pause.is_open() && self.pause.step(seconds, still);
+        let moves = !self.pause.is_open() && self.step(ms, still, &plan) || paused;
+        let fresh = shared.stale || moves;
+        if fresh {
+            self.draw(picture, shared, &zones, &plan);
+        }
+        Frame { fresh, next: moves.then_some(0.), go: self.go.take() }
+    }
+
+    fn goes_back(&self) -> bool {
+        true
+    }
+
+    fn controls(&self, shared: &Shared) -> Vec<Control> {
+        let zones = Zones::new(&shared.screen);
+        if self.pause.is_open() {
+            return self.pause.controls(shared, &zones);
+        }
+        let plan = Plan::new(&zones);
+        let control = |item| {
+            let on = matches!(item, Item::Planet(_)) || self.can(item);
+            Control { name: self.name(item), place: self.place(item, &zones, &plan), on }
+        };
+        let coins = format!("Coins, {} of {}", self.coins, all_coins());
+        let coins = Control { name: coins, place: [10, zones.top + 4, 40, 24], on: false };
+        self.items().map(control).chain([coins]).collect()
+    }
+
+    fn press(&mut self, shared: &mut Shared, control: usize) {
+        if self.pause.is_open() {
+            return crate::place::touch(self, shared, control);
+        }
+        // Not by its place: it may lie outside of what is seen.
+        let item = self.items().nth(control).filter(|item| self.can(*item));
+        if let Some(item) = item.filter(|_| self.leaves.is_none()) {
+            self.tap(item, &Zones::new(&shared.screen), shared);
+        }
+    }
+
+    fn said(&self, shared: &Shared) -> Vec<String> {
+        if self.pause.is_open() {
+            return self.pause.said(shared, &Zones::new(&shared.screen));
+        }
+        let world = &self.worlds[self.hand];
+        let focus = self.over.filter(|item| COLUMNS.contains(item));
+        let words = self.missing.as_ref().unwrap_or(&world.words).replace('|', " ");
+        let score = world.score.map(|score| format!("Score {score}"));
+        [self.name(focus.unwrap_or(Item::Planet(self.hand))), words].into_iter().chain(score).collect()
     }
 }
 
 /// A game in which so many planets are won, the first of them hard too.
-fn shown(won: usize, hard: usize) -> Shared {
+pub(crate) fn shown(won: usize, hard: usize) -> Shared {
     let mut shared = Shared::new(None);
     let save = &mut shared.save;
     for (i, planet) in planets()[..won].iter().enumerate() {
@@ -581,7 +1049,7 @@ fn end(level: &Level) -> State {
 
 /// The same with this planet in hand, by its place in the list.
 fn scene(won: usize, hard: usize, hand: usize) -> Box<dyn Place> {
-    Box::new(Map { hand, ..Map::new(&shown(won, hard).save) })
+    Box::new(Map { hand, from: hand, ..Map::new(&shown(won, hard)) })
 }
 
 /// Tuff is won, and one planet of Flint and of Amber: `docs/interface/map-phone.png`.
@@ -591,7 +1059,7 @@ fn scene_map() -> Box<dyn Place> {
         list.remove(&35);
     }
     shared.save.won.remove(&35);
-    Box::new(Map { hand: 9, ..Map::new(&shared.save) })
+    Box::new(Map { hand: 9, from: 9, ..Map::new(&shared) })
 }
 
 pub(crate) const SCENES: &[Scene] = &[
@@ -605,25 +1073,180 @@ pub(crate) const SCENES: &[Scene] = &[
 mod tests {
     use super::*;
     use crate::Screen;
+    use crate::play::stage::Room;
 
-    const SCREENS: [Screen; 4] = [
-        Screen { width: 780, height: 1688, density: 2., covered: [47., 0., 34., 0.] },
-        Screen { width: 640, height: 1136, density: 2., covered: [0.; 4] },
-        Screen { width: 1440, height: 900, density: 1., covered: [0.; 4] },
-        Screen { width: 2796, height: 1290, density: 3., covered: [0., 59., 21., 59.] },
-    ];
+    const PHONE: Screen = Screen { width: 780, height: 1688, density: 2., covered: [47., 0., 34., 0.] };
+    const SMALL: Screen = Screen { width: 640, height: 1136, density: 2., covered: [0.; 4] };
+    const DESKTOP: Screen = Screen { width: 1440, height: 900, density: 1., covered: [0.; 4] };
+    const LOW: Screen = Screen { width: 2796, height: 1290, density: 3., covered: [0., 59., 21., 59.] };
+    const SCREENS: [Screen; 4] = [PHONE, SMALL, DESKTOP, LOW];
+
+    fn begin(mut shared: Shared, screen: Screen) -> (Map, Shared, Picture) {
+        shared.screen = screen;
+        let (mut map, mut picture) = (Map::new(&shared), screen.picture());
+        map.frame(&mut shared, 1., &mut picture);
+        map.frame(&mut shared, 1., &mut picture);
+        (map, shared, picture)
+    }
+
+    /// A finger on a pixel of the picture.
+    fn tap(map: &mut Map, shared: &mut Shared, [x, y]: [i32; 2]) {
+        let place = Control { name: String::new(), place: [x, y, 1, 1], on: true };
+        let (x, y) = place.finger(&shared.screen);
+        map.input(shared, Input::Press { id: 1, x, y });
+        map.input(shared, Input::Release { id: 1, x, y });
+    }
+
+    /// Where a planet is seen.
+    fn middle(map: &Map, shared: &Shared, planet: usize) -> [i32; 2] {
+        let plan = Plan::new(&Zones::new(&shared.screen));
+        let ([x, y, _], [right, down]) = (plan.planets[planet], plan.pulled(map.at.unwrap()));
+        [x + right, y + down]
+    }
+
+    fn go(map: &mut Map, shared: &mut Shared, picture: &mut Picture) -> Option<Go> {
+        (0..60).find_map(|_| map.frame(shared, 0.02, picture).go)
+    }
+
+    #[test]
+    fn a_tap_takes_a_planet_in_hand_and_the_next_one_plays_it() {
+        for screen in SCREENS {
+            let (mut map, mut shared, mut picture) = begin(shown(4, 0), screen);
+            assert_eq!(map.hand, 4, "the first open one that is not won");
+            for planet in [3, 4] {
+                let at = middle(&map, &shared, planet);
+                tap(&mut map, &mut shared, at);
+                assert_eq!((map.hand, map.leaves.is_none()), (planet, true), "{screen:?}");
+                map.frame(&mut shared, 1., &mut picture);
+            }
+            let at = middle(&map, &shared, 4);
+            tap(&mut map, &mut shared, at);
+            let level = planets()[4].id;
+            assert_eq!(go(&mut map, &mut shared, &mut picture), Some(Go::Play { level, hard: false }));
+        }
+    }
+
+    #[test]
+    fn a_match_that_was_left_goes_on_and_any_other_begins() {
+        let mut left = shown(4, 0);
+        crate::match_::begin(&mut left, planets()[2].id, false, false);
+        let (mut map, mut shared, mut picture) = begin(left, PHONE);
+        assert_eq!(map.hand, 2);
+        map.input(&mut shared, Input::Key(Key::Accept));
+        assert_eq!(go(&mut map, &mut shared, &mut picture), Some(Go::Left));
+        let (mut map, mut shared, mut picture) = begin(shared, PHONE);
+        map.input(&mut shared, Input::Key(Key::Hard));
+        let hard = Go::Play { level: planets()[2].id, hard: true };
+        assert_eq!(go(&mut map, &mut shared, &mut picture), Some(hard));
+    }
+
+    #[test]
+    fn what_is_closed_shakes_and_says_how_to_open_it() {
+        let (mut map, mut shared, _) = begin(shown(3, 0), DESKTOP);
+        for (planet, item, words) in [
+            (12, Item::Play, "Win 7 planets. You have 3."),
+            (4, Item::Play, "Win Hirtstein first."),
+            (3, Item::Hard, "Win Hirtstein first."),
+            (3, Item::Free, "Win Svartifoss first."),
+        ] {
+            map.hand = planet;
+            map.tap(item, &Zones::new(&DESKTOP), &mut shared);
+            assert!(map.leaves.is_none() && map.shaken.is_some_and(|(shaken, _)| shaken == item));
+            assert_eq!(map.said(&shared)[1], words);
+        }
+    }
+
+    #[test]
+    fn what_a_win_opened_is_shown_once() {
+        for (won, opened, hand) in [(1, vec![32], 1), (3, vec![34, 36, 38, 40], 3), (7, vec![39, 42, 44], 11)]
+        {
+            let mut shared = shown(won, 0);
+            shared.save.opened = opened;
+            shared.last = Some(planets()[won - 1].id);
+            shared.screen = PHONE;
+            let (mut map, mut picture) = (Map::new(&shared), PHONE.picture());
+            assert_eq!(map.hand, hand);
+            map.frame(&mut shared, 0., &mut picture);
+            assert!(map.news.is_some() && map.waits(0, |new| *new == hand));
+            for _ in 0..120 {
+                map.frame(&mut shared, 0.02, &mut picture);
+            }
+            assert!(map.news.is_none() && shared.save.opened.is_empty());
+            assert_eq!(map.frame(&mut shared, 1., &mut picture).next, None, "it sleeps");
+        }
+    }
+
+    #[test]
+    fn a_finger_drags_it_and_it_stops_where_it_is_let_go() {
+        let (mut map, mut shared, mut picture) = begin(shown(0, 0), SMALL);
+        let mut drag = |map: &mut Map, from: f32, to: f32| {
+            map.input(&mut shared, Input::Press { id: 1, x: 320., y: from });
+            map.input(&mut shared, Input::Move { id: 1, x: 320., y: to });
+            map.input(&mut shared, Input::Release { id: 1, x: 320., y: to });
+            let at = map.at;
+            map.frame(&mut shared, 1., &mut picture);
+            assert_eq!((map.at, map.hand), (at, 0));
+            at.unwrap()
+        };
+        assert_eq!(drag(&mut map, 300., 400.), 50.);
+        let most = f64::from(Plan::new(&Zones::new(&SMALL)).most);
+        assert_eq!((drag(&mut map, 100., 1100.), drag(&mut map, 700., 500.)), (most, most - 100.));
+        assert_eq!(Plan::new(&Zones::new(&DESKTOP)).most, 0, "lying all of it fits");
+    }
+
+    #[test]
+    fn arrows_lead_to_every_planet_and_the_way_out_is_the_title() {
+        for screen in SCREENS {
+            let (mut map, mut shared, mut picture) = begin(shown(3, 0), screen);
+            let plan = Plan::new(&Zones::new(&screen));
+            let mut seen = vec![0];
+            for next in 0.. {
+                let Some(&planet) = seen.get(next) else { break };
+                map.hand = planet;
+                for way in [[-1, 0], [1, 0], [0, -1], [0, 1]] {
+                    seen.extend(map.beside(&plan, way).filter(|planet| !seen.contains(planet)));
+                }
+            }
+            assert_eq!(seen.len(), planets().len(), "{screen:?}");
+            map.input(&mut shared, Input::Key(Key::Back));
+            assert_eq!(map.frame(&mut shared, 0., &mut picture).go, Some(Go::Title));
+        }
+    }
+
+    #[test]
+    fn the_match_begins_on_the_planet_in_hand() {
+        for left in [false, true] {
+            let mut shared = shown(1, 0);
+            if left {
+                crate::match_::begin(&mut shared, planets()[1].id, false, false);
+            }
+            let (mut map, mut shared, mut picture) = begin(shared, PHONE);
+            map.input(&mut shared, Input::Key(Key::Accept));
+            assert!(go(&mut map, &mut shared, &mut picture).is_some());
+            let mut stage = Stage::new(&planets()[1].first);
+            if !left {
+                stage.arrive();
+            }
+            stage.step(0., Room::of(&Zones::new(&PHONE)), false);
+            let mut opens = PHONE.picture();
+            stage.draw(&mut opens);
+            let other = picture.tones.iter().zip(&opens.tones).filter(|(now, then)| now != then).count();
+            // The camera comes to rest within a pixel, so some edges differ.
+            assert!(other * 100 < 4 * opens.tones.len(), "{other}");
+        }
+    }
 
     /// The name with its coins beside what it gives, and no more than two rows.
     #[test]
     fn the_plate_has_room_for_every_planet() {
         for screen in SCREENS {
-            let map = Map::new(&shown(16, 0).save);
+            let (map, ..) = begin(shown(16, 0), screen);
             let plan = Plan::new(&Zones::new(&screen));
-            for (world, (.., place)) in map.worlds.iter().zip(worlds()) {
+            for world in &map.worlds {
                 let room = plan.words(world.level);
                 let head = text::width(&world.level.title, true) + 5 + 12 * (world.level.coins as i32 + 1);
                 assert!(head <= room, "{} {head} of {room} at {screen:?}", world.level.title);
-                let how = how(&Shared::new(None).save, &systems()[world.system], place.max(1));
+                let how = how(&Shared::new(None).save, &systems()[world.system], world.place.max(1));
                 for words in [world.level.card.as_deref().unwrap_or_default(), &how] {
                     assert!(text::rows(words, room) <= 2, "{words}");
                 }

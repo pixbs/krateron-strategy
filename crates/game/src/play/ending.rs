@@ -42,8 +42,6 @@ enum Item {
     Hard {
         coin: bool,
     },
-    /// The next level of 1.1.
-    Next,
     /// Another free planet.
     Other,
     Map,
@@ -254,11 +252,7 @@ impl Ending {
         // Again is hard already after a hard one.
         items.extend(level.hard.is_some().then_some(Item::Hard { coin }));
         items.extend((level.id >= FREE).then_some(Item::Other));
-        items.push(match level.par {
-            None if level.id < FREE => Item::Next,
-            _ if last => Item::Title,
-            _ => Item::Map,
-        });
+        items.push(if last { Item::Title } else { Item::Map });
         let says = || level.says.iter().filter(|(moment, _)| moment == "win").map(|(_, words)| words.clone());
         Self {
             score: Some((win.score, level.par.map(|_| prize))),
@@ -584,10 +578,6 @@ impl Ending {
         let begun = match item {
             Item::Map => false,
             Item::Title => return Ended::Go(Go::Title),
-            Item::Next => {
-                let next = shared.levels.iter().skip_while(|level| level.id != self.level).nth(1);
-                next.map(|level| level.id).is_some_and(|next| begin(shared, next, false, false))
-            }
             Item::Other => {
                 let next = rules::Free::of(self.level);
                 let next = next.map(|free| rules::Free { planet: (free.planet + 1) % 10_000, ..free });
@@ -644,7 +634,6 @@ impl Item {
             Item::Easier => "Easier, ore +5",
             Item::Hard { coin: true } => "Hard, coin +1",
             Item::Hard { coin: false } => "Hard",
-            Item::Next => "Play",
             Item::Other => "Another planet",
             Item::Map => "Map",
             Item::Title => "Krateron",
@@ -656,7 +645,7 @@ impl Item {
             Item::Again => ("again", "Again"),
             Item::Easier => ("again", "Easier"),
             Item::Hard { .. } => ("hard", "Hard"),
-            Item::Next | Item::Title => ("play", "Play"),
+            Item::Title => ("play", "Play"),
             Item::Other => ("play", "Next"),
             Item::Map => ("planets", "Map"),
         };
@@ -865,8 +854,7 @@ mod tests {
         assert!(shared.save.playing.as_ref().unwrap().is_hard());
 
         let mut ending = ended(&mut shared, &campaign()[0], false, PLAYER);
-        assert_eq!(press(&mut ending, &mut shared, Item::Next), Ended::Begun);
-        assert_eq!(shared.save.playing.unwrap().level(), 2);
+        assert_eq!(press(&mut ending, &mut shared, Item::Map), Ended::Go(Go::Map), "a level of 1.1 too");
     }
 
     #[test]

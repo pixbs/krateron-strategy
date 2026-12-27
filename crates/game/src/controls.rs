@@ -279,40 +279,36 @@ pub(crate) const SCENES: &[Scene] = &[("sides", || {
 })];
 
 #[cfg(test)]
-mod tests {
+pub(crate) mod tests {
     use super::*;
     use crate::{Game, Key};
 
     const PHONE: Screen = Screen { width: 780, height: 1688, density: 2.0, covered: [47.0, 0.0, 34.0, 0.0] };
 
-    /// Someone who plays level 3 without seeing it: with keys, or with the names of the controls.
-    struct Blind {
-        game: Game,
+    /// Someone who plays without seeing it: with keys, or with the names of the controls.
+    pub struct Blind {
+        pub game: Game,
         keys: bool,
     }
 
     impl Blind {
-        fn new(keys: bool) -> Self {
-            let won = |level: usize| format!("won {}\n{}.\n", level, campaign()[level - 1].first);
-            let mut game = Game::new(Some(&(won(1) + &won(2))));
+        pub fn new(mut game: Game, keys: bool) -> Self {
             game.input(Input::Still(true));
             game.input(Input::Screen(PHONE));
             let mut blind = Self { game, keys };
             blind.wait();
-            blind.press("Levels");
-            assert_eq!(blind.game.said(), "Level 3, Fingal, open");
-            blind.press("Play");
             blind
         }
 
-        /// Until nothing moves.
+        /// Until nothing moves and Whin is silent.
         fn wait(&mut self) {
-            for _ in 0..400 {
-                if self.game.frame(0.1).next.is_none() {
-                    return;
-                }
+            let speaks = |blind: &Self| blind.find("Go on").is_some();
+            let rests = (0..400).any(|_| self.game.frame(0.1).next.is_none() || speaks(self));
+            assert!(rests, "something moves for ever");
+            if speaks(self) {
+                self.game.input(if self.keys { Input::Key(Key::Accept) } else { Input::Control(0) });
+                self.wait();
             }
-            panic!("something moves for ever");
         }
 
         fn key(&mut self, key: Key) {
@@ -330,18 +326,18 @@ mod tests {
         }
 
         /// The first control whose name has these words.
-        fn find(&self, words: &str) -> Option<String> {
+        pub fn find(&self, words: &str) -> Option<String> {
             self.names().into_iter().find(|name| name.contains(words))
         }
 
-        fn press(&mut self, name: &str) {
+        pub fn press(&mut self, name: &str) {
             if !self.keys {
                 let known = |control: &Control| control.on && control.name == name;
                 let at = self.game.controls().iter().position(known);
                 self.game.input(Input::Control(at.unwrap_or_else(|| panic!("there is {name}"))));
                 return self.wait();
             }
-            let places = ["Levels", "Play"].contains(&name);
+            let places = ["Map", "Play"].contains(&name);
             for _ in 0..if places { 0 } else { 60 } {
                 if self.game.said().lines().next() == Some(name) {
                     break;
@@ -351,18 +347,16 @@ mod tests {
             self.key(Key::Accept);
         }
 
-        fn won(&self) -> bool {
-            self.game.said().contains("Fingal is yours")
-        }
-
-        fn wins(&mut self) -> bool {
+        /// Wins the match on this planet.
+        pub fn wins(&mut self, planet: &str) -> bool {
+            let yours = format!("{planet} is yours");
             for _ in 0..30 {
                 while let Some(unit) = self.find("can move") {
                     self.press(&unit);
                     let to = ["base, blue", "can be taken", "land, blue", "land, free", "land, yours"];
                     let Some(to) = to.iter().find_map(|words| self.find(words)) else { break };
                     self.press(&to);
-                    if self.won() {
+                    if self.game.said().contains(&yours) {
                         return true;
                     }
                 }
@@ -372,8 +366,13 @@ mod tests {
                     if let Some(to) = self.find("land, ") {
                         self.press(&to);
                     }
+                    // The new one is in hand and can go on at once.
+                    let goes = self.find("unit, rank 1, chosen").and_then(|_| self.find("land, free"));
+                    if let Some(to) = goes {
+                        self.press(&to);
+                    }
                 }
-                if self.won() {
+                if self.game.said().contains(&yours) {
                     return true;
                 }
                 let turn = self.game.said();
@@ -386,23 +385,19 @@ mod tests {
 
     #[test]
     fn level_3_is_won_with_keys_alone() {
-        assert!(Blind::new(true).wins());
+        assert!(Blind::new(Game::level(&campaign()[2], false), true).wins("Fingal"));
     }
 
     #[test]
     fn level_3_is_won_with_nothing_but_names() {
-        assert!(Blind::new(false).wins());
+        assert!(Blind::new(Game::level(&campaign()[2], false), false).wins("Fingal"));
     }
 
     /// Raised twice, and both taken back.
     #[test]
     fn towers_are_built_and_undone_with_keys_and_names() {
         for keys in [true, false] {
-            let mut game = Game::scene("build").unwrap();
-            game.input(Input::Still(true));
-            game.input(Input::Screen(PHONE));
-            let mut blind = Blind { game, keys };
-            blind.wait();
+            let mut blind = Blind::new(Game::scene("build").unwrap(), keys);
             blind.press("land, yours, chosen");
             blind.press("land, yours, can build");
             blind.press("Tower");
