@@ -1,5 +1,7 @@
 //! What a planet teaches: when Whin speaks and of what, his last word as help, what calls first.
 
+use std::collections::BTreeSet;
+
 use rules::{
     Command, Cover, Goal, Level, Purchase, Side, Skill, State, Store, TileId, campaign, neighbours, planets,
 };
@@ -8,7 +10,7 @@ use super::hand::Hand;
 use super::hud::Chosen;
 use super::signs::Sign;
 use super::talk::Speech;
-use super::{Begin, Play, keep, skills};
+use super::{Begin, Play, keep, line, rival, skills};
 use crate::match_::{Match, PLAYER, find, played};
 use crate::place::{Place, Shared};
 use crate::scenes::Scene;
@@ -34,10 +36,12 @@ pub(crate) enum Missed {
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 enum Moment {
     Start,
+    Count,
     Base,
     Dark,
     Warn,
     Energy,
+    Hold,
     Claim,
     Ore,
     Skill,
@@ -46,12 +50,14 @@ enum Moment {
 
 impl Moment {
     /// The most urgent first. The start stands before them all: nothing has happened yet.
-    const ALL: [Moment; 9] = [
+    const ALL: [Moment; 11] = [
         Moment::Start,
+        Moment::Count,
         Moment::Base,
         Moment::Dark,
         Moment::Warn,
         Moment::Energy,
+        Moment::Hold,
         Moment::Claim,
         Moment::Ore,
         Moment::Skill,
@@ -64,8 +70,10 @@ impl Moment {
             Moment::Start => "start",
             Moment::Base => "base",
             Moment::Dark => "dark",
+            Moment::Count => "count",
             Moment::Warn => "warn",
             Moment::Energy => "energy",
+            Moment::Hold => "hold",
             Moment::Claim => "claim",
             Moment::Ore => "ore",
             Moment::Skill => "skill",
@@ -89,14 +97,15 @@ impl Moment {
             }
             Moment::Base => game.lost().bases.last().map(|(_, to)| *to),
             Moment::Dark => game.lost().dark.first().copied(),
+            Moment::Count => front(state, rival::counts(state)?.0),
             Moment::Warn => front(state, strongest(state).filter(|side| is_near(state, *side))?),
             Moment::Energy => answers.dark.first().copied(),
-            Moment::Claim => match game.kept().last() {
-                Some(Command::Move { to, .. }) => {
-                    Some(*to).filter(|to| first.tiles[*to].side != Some(PLAYER))
-                }
-                _ => None,
-            },
+            Moment::Hold => {
+                let holds = |state: &State| state.streak[PLAYER as usize] > 0;
+                let first = !holds(state) && holds(&answers.forecast.state) && !answers.forecast.wins;
+                state.stores.keys().copied().find(|at| first && state.tiles[*at].side == Some(PLAYER))
+            }
+            Moment::Claim => went(game).filter(|to| first.tiles[*to].side != Some(PLAYER)),
             Moment::Ore => answers.useful.bases.first().copied(),
             Moment::Skill => {
                 let (base, ore) = skills::payer(game)?;
@@ -105,6 +114,14 @@ impl Moment {
             }
             Moment::Rival => front(state, strongest(state).filter(|_| game.tally().turns > 0)?),
         }
+    }
+}
+
+/// Where the player's last command brought a unit.
+fn went(game: &Match) -> Option<TileId> {
+    match game.kept().last() {
+        Some(Command::Move { to, .. }) => Some(*to),
+        _ => None,
     }
 }
 
@@ -117,12 +134,11 @@ fn strongest(state: &State) -> Option<Side> {
     state.sides.iter().copied().filter(|side| *side != PLAYER).max_by_key(|side| land(state, *side))
 }
 
-/// He has two thirds of the land he needs, or a turn of the count.
+/// He has two thirds of the land he needs, and no turns to hold it: then `Count` comes too late.
 fn is_near(state: &State, side: Side) -> bool {
-    // R-VIC-03: where the player needs something else, a rival still wins with 60.
-    let percent = if let Goal::Land { percent, .. } = state.goal { percent as usize } else { 60 };
+    let Goal::Land { percent, turns: 1 } = state.goal else { return false };
     let all = state.tiles.iter().filter(|tile| tile.land).count();
-    state.streak[side as usize] > 0 || land(state, side) * 300 >= percent * all * 2
+    land(state, side) * 300 >= percent as usize * all * 2
 }
 
 /// His tile with the most of the player's land around it.
@@ -190,17 +206,26 @@ impl Teach {
         let tell = |moment: Moment| {
             let word = moment.word();
             let key = if moment == Moment::Start { format!("{word}{}", level.id) } else { word.to_owned() };
-            if shared.save.heard.contains(&key) {
+            // His turns are counted each time, all else is said once.
+            if moment != Moment::Count && shared.save.heard.contains(&key) {
                 return None;
             }
             let tells = |level: &&Level| level.says.iter().any(|(at, _)| at == word);
-            let from = Some(here).filter(tells).or_else(|| planets().iter().find(tells))?;
-            if moment.is_sure() && shared.save.has_won(from) {
+            let from = Some(here)
+                .filter(tells)
+                .or_else(|| planets().iter().find(tells).filter(|_| moment != Moment::Rival))?;
+            if moment.is_sure() && shared.save.has_played(from) {
                 return None;
             }
             let at = moment.seen(game, &here.first)?;
-            let pages =
-                from.says.iter().filter(|(at, _)| at == word).map(|(_, words)| words.clone()).collect();
+            let says = from.says.iter().filter(|(at, _)| at == word);
+            let pages = match rival::counts(game.state()).filter(|_| moment == Moment::Count) {
+                Some((side, left)) => {
+                    let (who, when) = (line::owner(side), line::within(left));
+                    says.map(|(_, words)| words.replace("{who}", &who).replace("{when}", &when)).collect()
+                }
+                None => says.map(|(_, words)| words.clone()).collect(),
+            };
             let low = matches!(moment, Moment::Base | Moment::Dark);
             Some(Speech { key, pages, low, at })
         };
@@ -227,8 +252,13 @@ impl Teach {
         (self.quiet, self.shown) = (0.0, false);
     }
 
-    /// A command was carried out.
-    pub fn right(&mut self) {
+    /// A command was carried out. What was done by oneself nobody has to be told.
+    pub fn right(&mut self, heard: &mut BTreeSet<String>, command: Command) {
+        match command {
+            Command::Learn(..) => drop(heard.insert(Moment::Skill.word().into())),
+            Command::Unit { .. } => drop(heard.insert(Moment::Ore.word().into())),
+            _ => {}
+        }
         (self.fresh, self.shown, self.quiet, self.wrong, self.missed) = (false, false, 0.0, 0, None);
     }
 
@@ -383,8 +413,6 @@ pub(crate) const SCENES: &[Scene] = &[
 
 #[cfg(test)]
 mod tests {
-    use std::collections::BTreeSet;
-
     use kit::Picture;
     use rules::legal;
 
@@ -686,11 +714,7 @@ mod tests {
         };
         begins("talk", "", "I am Whin.");
         begins("talk-dark", "", "That light is gone.");
-        begins("talk-base", "", "Your base fell.");
-        // The rival is near to the end, but nobody told of him yet.
-        begins("talk-base", "heard base", "Blue takes land too.");
-        begins("talk-base", "heard base rival", "He has almost enough.");
-        begins("talk-base", "best 31 90\nheard base", "He has almost enough.");
+        begins("talk-base", "", "Blue wins next turn.");
     }
 
     fn taught(level: usize) -> (Match, Teach) {
@@ -704,7 +728,7 @@ mod tests {
     #[test]
     fn two_wrong_taps_bring_the_line_and_the_same_one_makes_signs_hop_higher() {
         let (game, mut teach) = taught(1);
-        teach.right();
+        teach.right(&mut BTreeSet::new(), Command::End);
         let mut tap = |tile, before, now| {
             teach.tapped(&game, tile, before, now);
             teach.step(&game, 0.0);
@@ -716,7 +740,7 @@ mod tests {
         assert_eq!(tap(Some(4), unit, None), (false, 1));
         assert_eq!(tap(Some(4), None, None), (true, 2));
         assert_eq!(tap(None, None, None), (true, 1));
-        teach.right();
+        teach.right(&mut BTreeSet::new(), Command::End);
         assert_eq!((teach.shown, teach.high()), (false, 1));
     }
 
@@ -727,7 +751,7 @@ mod tests {
             let mut told = || {
                 let mut signs = signs::signs(&game, &Hand::default(), None);
                 teach.first(&game, &mut signs);
-                teach.right();
+                teach.right(&mut BTreeSet::new(), Command::End);
                 signs.iter().map(|sign| (sign.name, sign.at)).collect::<Vec<_>>()
             };
             (told(), told())

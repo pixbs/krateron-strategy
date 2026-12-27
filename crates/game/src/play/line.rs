@@ -9,6 +9,8 @@ use rules::{
 
 use super::hand::Hand;
 use super::hud::{Chosen, Press, Zones};
+use super::lost::Loss;
+use super::rival;
 use crate::controls;
 use crate::match_::{Match, PLAYER, knows, knows_energy};
 use crate::place::{Shared, Still};
@@ -247,7 +249,7 @@ fn taken(state: &State, at: TileId, it: &str) -> String {
 }
 
 /// `Blue`.
-fn owner(side: Side) -> String {
+pub(crate) fn owner(side: Side) -> String {
     let name = controls::name(side);
     name[..1].to_uppercase() + &name[1..]
 }
@@ -338,6 +340,63 @@ fn thing(state: &State, what: Purchase) -> Words {
 
 fn again(energy: i32) -> Words {
     Words::new("Move again", format!("A unit moves once more for {energy} energy."))
+}
+
+/// So many turns from now.
+pub(crate) fn within(turns: u32) -> String {
+    if turns == 1 { "next turn".into() } else { format!("in {turns} turns") }
+}
+
+/// At the start of the player's turn: whose turns run, and that the own land was cut.
+pub(crate) fn news(game: &Match) -> Option<Words> {
+    let state = game.state();
+    let warns = rival::counts(state).map(|(side, left)| {
+        let name = format!("{} wins {}", owner(side), within(left));
+        Words::new(name, "Take more land than he can take back.")
+    });
+    let cut = || game.lost().cut.map(|_| Words::new("Your land is cut", CUT));
+    warns.or_else(cut).or_else(|| holds(game))
+}
+
+const CUT: &str = "Each part has its own base and store. Join them.";
+
+/// The player has enough land, and it has to be held.
+fn holds(game: &Match) -> Option<Words> {
+    let Goal::Land { turns, .. } = game.state().goal else { return None };
+    let held = game.answers().forecast.state.streak[PLAYER as usize];
+    let left = turns.checked_sub(held).filter(|left| held > 0 && *left > 0)?;
+    let more = if left == 1 { "1 more turn".into() } else { format!("{left} more turns") };
+    Some(Words::new("Enough land", format!("Hold it for {more}, then you win.")))
+}
+
+/// What the player's own command brought that needs a word: a base that founds itself, enough land.
+pub(crate) fn brought(game: &Match, events: &[Event]) -> Option<Words> {
+    let base = events.iter().find_map(|event| match *event {
+        Event::BaseMoved { side, .. } if side != PLAYER => Some(Words::new(
+            format!("{} lost his base", owner(side)),
+            "Good: some of his ore is yours. He founds a new one.",
+        )),
+        Event::BaseFounded { side, .. } if side != PLAYER => Some(Words::new(
+            format!("{} is cut in two", owner(side)),
+            if knows_energy(game.state()) {
+                "1 ore more for him. Good if his units starve there."
+            } else {
+                "Bad for you: the new base gives him 1 ore more."
+            },
+        )),
+        _ => None,
+    });
+    base.or_else(|| holds(game))
+}
+
+/// What a column of losses counts.
+pub(crate) fn lost(loss: Loss, count: usize) -> Words {
+    let (name, one, more) = match loss {
+        Loss::Units => ("Unit lost", "unit is gone.", "units are gone."),
+        Loss::Land => ("Land lost", "tile was yours a turn ago.", "tiles were yours a turn ago."),
+        Loss::Bases => ("Base moved", "base fell. A new one stands here.", "bases fell. New ones stand."),
+    };
+    Words::new(name, format!("{count} {}", if count == 1 { one } else { more }))
 }
 
 fn starves(units: usize) -> Words {
@@ -516,6 +575,13 @@ fn all() -> Vec<Words> {
     }
     all.extend(things.map(|what| thing(&state, what)));
     all.extend([again(3), starves(1), starves(12), dear(14, "ore", 12), dear(3, "energy", 1)]);
+    all.push(Words::new("Yellow wins next turn", "Take more land than he can take back."));
+    all.push(Words::new("Yellow is cut in two", "1 ore more for him. Good if his units starve there."));
+    all.push(Words::new("Yellow lost his base", "Good: some of his ore is yours. He founds a new one."));
+    all.push(Words::new("Your land is cut", CUT));
+    all.extend(
+        [Loss::Units, Loss::Land, Loss::Bases].into_iter().flat_map(|loss| [lost(loss, 1), lost(loss, 12)]),
+    );
     // Yellow has tile 41, and something that guards it on 42.
     state.learnt[Side::Yellow as usize] = vec![Skill::Guard];
     for at in [HERE, 42] {

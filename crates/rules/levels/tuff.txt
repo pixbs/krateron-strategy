@@ -14,7 +14,7 @@ say claim That land is yours now. A unit moves once a turn.
 say ore This base is yours. It gives 1 ore a turn, and ore buys units.
 say rival Blue takes land too. Hold 9 of 14 tiles before he does.
 say warn He has almost enough. Take land from him, now.
-say win The first light is back. Rank 2 goes with you.
+say win The first light is back. From now on you can learn Rank 2.
 planet 2
 allow unit
 spread 0
@@ -40,11 +40,13 @@ par 7
 was 2
 card One gate, little energy.|Somebody will go dark.
 say start His drill shuts your only way out. Rank 1 cannot take it. Rank 2 can.
-say start Rank 1 eats 1 energy a turn, rank 2 eats 2. Your land gives 3, rock gives nothing.
-say start Pay ore to learn Rank 2, then raise one unit. Feed two, and one goes dark.
+say start Pay ore to learn Rank 2, then raise a unit. Every planet begins with nothing learnt.
+say start Units eat energy, land gives it. Raise both, and one goes dark.
 say skill You have ore for a skill. The column in the middle opens them.
 say energy Look at the lightning. Next turn it runs out, and a unit goes dark.
 say dark That light is gone. Fewer units, or more land.
+say count {who} wins {when}. Take more land than he can take back.
+say hold That is enough land. Now hold it until every sign behind the flag is lit.
 say win Panels slept under this ice. They feed two. Take them with you.
 planet 3
 allow unit
@@ -74,7 +76,7 @@ par 8
 was 3
 card Blue has rank 2.|Watch your base.
 say start Rank 2 walks into bases. His can take yours.
-say start Learn it, raise a unit, and take his first.
+say start Learn it here too, raise a unit, and take his base first.
 say base Your base fell. A new one stands, poorer. Guard it.
 say win Three planets sing. The drill is yours, and four ways are open.
 planet 3
@@ -83,7 +85,7 @@ skills red rank2
 skills blue rank2
 learnt blue rank2
 spread 0
-goal land 60 turns 3
+goal land 60 turns 2
 stock red 7 5
 stock blue 3 5
 rival blue short hostility 40

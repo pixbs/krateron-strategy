@@ -76,6 +76,8 @@ pub struct Lost {
     pub land: Vec<TileId>,
     /// From where to where.
     pub bases: Vec<(TileId, TileId)>,
+    /// The base of a part that was cut off.
+    pub cut: Option<TileId>,
     /// Own land that spires grew on.
     pub grown: Vec<TileId>,
 }
@@ -381,6 +383,7 @@ impl Lost {
                 Event::Claimed { at, before: Some(PLAYER), .. } => self.land.push(at),
                 Event::Fell { ref tiles, side: PLAYER } => self.land.extend(tiles),
                 Event::BaseMoved { from, to, side: PLAYER } => self.bases.push((from, to)),
+                Event::BaseFounded { at, side: PLAYER } => self.cut = Some(at),
                 Event::Spread { to, .. } if before.tiles[to].side == Some(PLAYER) => self.grown.push(to),
                 _ => {}
             }

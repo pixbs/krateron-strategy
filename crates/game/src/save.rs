@@ -130,8 +130,12 @@ impl Save {
     /// Whether this planet is won, by itself or as the level of 1.1 that had its place.
     pub fn has_won(&self, planet: &Level) -> bool {
         let has = |id: &u32| self.won.contains_key(id);
-        let scored = [&self.best, &self.hard].iter().any(|list| list.contains_key(&planet.id));
-        scored || has(&planet.id) || planet.was.as_ref().is_some_and(has)
+        self.has_played(planet) || has(&planet.id) || planet.was.as_ref().is_some_and(has)
+    }
+
+    /// Whether it was won in this game: who comes from 1.1 has not met what it teaches now.
+    pub fn has_played(&self, planet: &Level) -> bool {
+        [&self.best, &self.hard].iter().any(|list| list.contains_key(&planet.id))
     }
 
     /// The planet as the map shows it: as the best match left it, else as it begins.

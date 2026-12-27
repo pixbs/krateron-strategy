@@ -22,6 +22,8 @@ pub struct Land<'a> {
     /// So many turns the goal has to be held, and was.
     pub turns: i32,
     pub held: i32,
+    /// A side that holds the goal as well, and for how many turns: its mark counts from the other end.
+    pub rival: Option<(u8, i32)>,
 }
 
 impl Land<'_> {
@@ -65,6 +67,15 @@ impl Land<'_> {
             for k in 0..self.turns {
                 let turn = sign(if k < self.held { "turn-held" } else { "turn" });
                 turn.draw(picture, at + 7 + k * 11, y + 14, Paint::default());
+            }
+            if let Some((side, held)) = self.rival {
+                let (at, paint) =
+                    (x + (stones - shared(goal, each)) * step, Paint { side, ..Paint::default() });
+                sign("goal").draw(picture, at - 3, y + TALL, paint);
+                for k in 0..self.turns {
+                    let turn = sign(if k < held { "turn-held" } else { "turn" });
+                    turn.draw(picture, at - 7 - turn.width - k * 11, y + 14, paint);
+                }
             }
         }
         [x, y, width, TALL]
@@ -129,7 +140,16 @@ mod tests {
 
     #[test]
     fn who_has_a_tile_has_a_stone() {
-        let land = |sides| Land { tiles: 102, sides, turn: 0, goal: None, hunts: false, turns: 0, held: 0 };
+        let land = |sides| Land {
+            tiles: 102,
+            sides,
+            turn: 0,
+            goal: None,
+            hunts: false,
+            turns: 0,
+            held: 0,
+            rival: None,
+        };
         assert_eq!(land(&[(0, 100), (1, 1), (3, 1)]).counts(3, 34), [32, 1, 1]);
         assert_eq!(land(&[(0, 50), (1, 0), (3, 2)]).counts(3, 34), [16, 0, 1]);
     }

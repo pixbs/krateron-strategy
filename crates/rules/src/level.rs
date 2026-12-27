@@ -27,8 +27,8 @@ const LOGICS: [(&str, Logic); 4] =
 /// What a planet gives that is no skill: parts of free play, and the end of the story.
 const GIFTS: [&str; 5] = ["free", "size6", "rivals3", "sharp3", "end"];
 /// When Whin speaks.
-const MOMENTS: [&str; 10] =
-    ["start", "claim", "ore", "skill", "energy", "dark", "rival", "base", "warn", "win"];
+const MOMENTS: [&str; 12] =
+    ["start", "claim", "ore", "skill", "energy", "dark", "rival", "base", "warn", "count", "hold", "win"];
 
 /// By name: the map, then the planets of each system.
 const FILES: [(&str, &str); 9] = [

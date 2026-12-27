@@ -301,7 +301,7 @@ fn next(shared: &Shared) -> usize {
         return *new;
     }
     let last = shared.last.and_then(place);
-    let ready = |i: &usize| save.is_open(&planets()[*i]) && !save.has_won(&planets()[*i]);
+    let ready = |i: &usize| save.is_open(&planets()[*i]) && !save.has_played(&planets()[*i]);
     let near = (0..planets().len()).filter(ready).min_by_key(|i| i.abs_diff(last.unwrap_or(0)));
     near.or(last).unwrap_or(planets().len() - 1)
 }
