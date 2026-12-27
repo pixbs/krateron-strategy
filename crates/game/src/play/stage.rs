@@ -23,6 +23,9 @@ const REACH: f64 = 50.;
 const HIGHEST: f64 = 0.7;
 /// Pictures a second while only light runs.
 const GLOW: f64 = 12.;
+/// Seconds from a picture to the next step, on a device that is too slow to draw each picture: two steps of a usual
+/// screen are missed.
+const SLOW: f64 = 0.034;
 /// Points across a tile that a finger hits.
 const FINGER: f64 = 44.;
 /// Points across the phone for which `docs/play.md` counts the tiles.
@@ -56,6 +59,14 @@ impl Room {
     }
 }
 
+/// What a step did, if the next one follows at once.
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum Last {
+    Other,
+    Drew,
+    LeftOut,
+}
+
 pub(crate) struct Stage {
     globe: Globe,
     /// The tile of the planet for each tile of the rules, and back.
@@ -80,6 +91,10 @@ pub(crate) struct Stage {
     /// Something changed that the picture does not show yet.
     stale: bool,
     still: bool,
+    /// What the last step did while the planet turned.
+    last: Last,
+    /// The screen shows few pictures, even if none is drawn: nothing is won by leaving one out.
+    lazy: bool,
     /// The shell tells of a pointer without a button: a mouse, more exact than a finger.
     mouse: bool,
     time: f64,
@@ -120,6 +135,8 @@ impl Stage {
             hurry: 1,
             stale: true,
             still: false,
+            last: Last::Other,
+            lazy: false,
             mouse: false,
             time: 0.,
         }
@@ -193,6 +210,7 @@ impl Stage {
         }
         match input {
             Input::Press { id, x, y } => {
+                self.lazy = false;
                 let (x, y) = to(x, y);
                 self.control.press(id, x, y, !self.mouse);
             }
@@ -247,9 +265,19 @@ impl Stage {
         let glows = !still && beat(self.time) != before;
         // Each of them has to go on, whatever the others say.
         let turned = (0..self.hurry).fold(false, |turned, _| self.control.step(seconds) || turned);
-        let changed = [turned, self.globe.step(seconds as f32), glows, self.stale];
-        if !changed.contains(&true) {
+        let other = [self.globe.step(seconds as f32), glows, self.stale].contains(&true);
+        let last = std::mem::replace(&mut self.last, Last::Other);
+        self.lazy |= last == Last::LeftOut && seconds > SLOW;
+        if !turned && !other {
             return false;
+        }
+        // There is no clock in here: how long a picture takes is seen from when the next step comes.
+        if turned && last == Last::Drew && seconds > SLOW && !self.lazy {
+            (self.last, self.stale) = (Last::LeftOut, true);
+            return false;
+        }
+        if self.control.moves() {
+            self.last = Last::Drew;
         }
         let time = (beat(self.time) / GLOW) as f32;
         self.picture = self.globe.paint(self.control.view(), room.frame, time, !still, still);
@@ -761,6 +789,28 @@ mod tests {
         let drawn = (0..600).filter(|_| stage.step(1. / 60., room(), false)).count();
         assert!((119..=121).contains(&drawn), "{drawn} pictures of light in ten seconds");
         assert!(stage.next().is_some_and(|next| next > 0. && next <= 1. / GLOW));
+    }
+
+    /// Of a hundred steps with a finger that turns the planet, how many have a picture, if a step after a picture takes
+    /// `drew` seconds and any other `idle`.
+    fn turning(drew: f64, idle: f64) -> usize {
+        let mut stage = Stage::new(&behind());
+        stage.step(0., room(), true);
+        stage.input(Input::Press { id: 1, x: 100., y: 200. });
+        let mut before = false;
+        let mut picture = |i| {
+            stage.input(Input::Move { id: 1, x: 120. + i as f32, y: 200. });
+            before = stage.step(if before { drew } else { idle }, room(), true);
+            before
+        };
+        (0..100).filter(|i| picture(*i)).count()
+    }
+
+    #[test]
+    fn a_slow_device_leaves_out_every_second_picture() {
+        assert_eq!(turning(1. / 60., 1. / 60.), 100, "quick enough");
+        assert_eq!(turning(0.05, 1. / 60.), 50, "too slow");
+        assert_eq!(turning(0.05, 0.05), 99, "the screen itself is slow");
     }
 
     /// Any state, also one that no match reaches. Of few kinds, so that some are nothing but sea or bases.

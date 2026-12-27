@@ -132,11 +132,12 @@ impl Game {
             }
             Input::Still(calm) => {
                 self.shared.calm = calm;
-                self.shared.settle();
             }
             Input::Away(away) => self.shared.away = away,
             _ => {}
         }
+        self.shared.quiet = 0.0;
+        self.shared.settle();
         self.shared.stale = true;
         match input {
             Input::Control(index) => self.place.press(&mut self.shared, index),
@@ -149,6 +150,8 @@ impl Game {
         if self.shared.away {
             return Output::default();
         }
+        self.shared.quiet += seconds;
+        self.shared.settle();
         let frame = self.place.frame(&mut self.shared, seconds, &mut self.picture);
         self.shared.stale = false;
         if let Some(go) = frame.go {

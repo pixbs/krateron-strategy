@@ -82,7 +82,7 @@ fn stand(item: Item, shared: &Shared, zones: &Zones) -> (i32, i32, Column) {
         Item::Levels => (0, front, (0, "planets"), None),
         Item::Again => (if two { 78 } else { 52 }, front, (0, "again"), None),
         Item::Sound => (first, back, switch(settings.sound, ["sound", "sound-off"]), Some("Sound")),
-        Item::Motion => (first + 52, back, switch(!shared.still, ["motion", "motion-off"]), Some("Motion")),
+        Item::Motion => (first + 52, back, switch(shared.motion(), ["motion", "motion-off"]), Some("Motion")),
         Item::Rival => {
             let sign = ["fast-1", "fast-2", "fast-3"][speed];
             (first + 104, back, (SINK - 7 * speed as i32, sign), Some("Rival"))
@@ -277,7 +277,7 @@ impl Pause {
         let control = |item| {
             let name = match item {
                 Item::Sound => switch("Sound", settings.sound),
-                Item::Motion => switch("Motion", !shared.still),
+                Item::Motion => switch("Motion", shared.motion()),
                 Item::Rival => format!("Rival {}", settings.rival),
                 Item::Levels | Item::Again | Item::Play => format!("{item:?}"),
             };
