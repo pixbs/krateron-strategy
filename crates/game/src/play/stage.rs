@@ -264,9 +264,9 @@ impl Stage {
     }
 }
 
-#[allow(dead_code, reason = "the hand calls them, in issue 19")]
 impl Stage {
     /// Where a tile lies in the last picture, or a place so many units above it. None if it is turned away.
+    #[allow(dead_code, reason = "only the tests of a match ask, until movements do, in issue 20")]
     pub fn at(&self, id: TileId, high: f64) -> Option<[i32; 2]> {
         self.inside(self.globe.at(self.places[id], high)?)
     }
