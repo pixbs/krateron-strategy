@@ -1,1 +1,481 @@
-//! The base and the drills.
+//! The base and the drills. Near they are models out of the tile kit, `shapes/cities.txt`; from far away each is a few
+//! striped blocks at the same places. The frame of a tile is that of the kit, so every one looks south as in its picture.
+
+use std::sync::LazyLock;
+
+use super::materials::Stuff;
+use super::mesh::{Maker, Stroke, Top};
+use super::sphere::{Point2, Point3, Tile, add, length, lerp, mul, sides};
+use super::world::{Kind, World};
+use crate::{Colour, Joints, Only};
+
+/// One pixel of the main picture of the kit.
+const PIXEL: f64 = 0.375;
+/// So high above the ground the light lies.
+const LIE: f64 = 0.06;
+/// What stays lower lies on the ground: it ends at the border of the tile and keeps its height on a small one.
+const LOW: f64 = 0.1;
+
+/// Builds all bases and drills of a planet.
+pub fn build(world: &World, maker: &mut Maker) {
+    for tile in &world.tiles {
+        let site = &world.sites[tile.id];
+        let coast = tile.beside.iter().any(|k| world.level(*k) < 0.);
+        let key = format!("city {} {} {:?} {} {coast}", world.n, tile.id, site.kind, site.variant);
+        match site.kind {
+            Kind::Base => maker.keep(&key, |maker| {
+                let model = &MODELS[0];
+                // A tile that is too small for it gets it a little smaller.
+                let size = fit(tile, if coast { model.widest } else { model.reach }, 0.85);
+                near(maker.on(tile), tile, model, size, Stuff::Seal);
+                far_base(maker, tile);
+            }),
+            Kind::Drill => maker.keep(&key, |maker| {
+                let model = &MODELS[1 + site.variant];
+                near(maker.on(tile), tile, model, site.size, Stuff::Box);
+                far_drill(maker, model, site.size);
+            }),
+            _ => {}
+        }
+    }
+}
+
+fn fit(tile: &Tile, reach: f64, least: f64) -> f64 {
+    ((tile.room - 0.1) / reach).clamp(least, 1.)
+}
+
+/// To the right and away from the viewer in the main picture, as a place on the tile.
+fn seen([u, v]: Point2, z: f64) -> Point3 {
+    let cos30 = 3_f64.sqrt() / 2.;
+    [u * cos30 - v * 0.5, u * 0.5 + v * cos30, z]
+}
+
+/// And back.
+fn view([x, y, _]: Point3) -> Point2 {
+    let cos30 = 3_f64.sqrt() / 2.;
+    [x * cos30 + y * 0.5, y * cos30 - x * 0.5]
+}
+
+fn middle(points: &[Point2]) -> Point2 {
+    points.iter().fold([0.; 2], |sum, p| add(sum, mul(*p, 1. / points.len() as f64)))
+}
+
+// ---- the shapes
+
+/// The base, then the layouts of a drill.
+static MODELS: LazyLock<Vec<Model>> = LazyLock::new(|| read(include_str!("../../shapes/cities.txt")));
+
+#[derive(Default)]
+struct Model {
+    /// How far its roofs reach from the middle, and how far all of it, with what leans and lies around.
+    reach: f64,
+    widest: f64,
+    points: Vec<Point3>,
+    faces: Vec<Shape>,
+    roofs: Vec<Roofs>,
+    lines: Vec<Trace>,
+    windows: Vec<(Point3, Point3)>,
+}
+
+struct Shape {
+    stuff: Stuff,
+    /// Of the top it belongs to, 0 for a wall.
+    number: usize,
+    points: Vec<Point3>,
+}
+
+/// The roofs of one height of a house, as places in [`Model::faces`].
+struct Roofs {
+    house: usize,
+    owned: Option<usize>,
+    faces: Vec<usize>,
+}
+
+struct Trace {
+    look: Stroke,
+    points: Vec<Point3>,
+}
+
+/// The head of the file says what its lines mean.
+fn read(text: &str) -> Vec<Model> {
+    let mut models: Vec<Model> = Vec::new();
+    for line in text.lines().filter(|line| !line.starts_with('#')) {
+        let words: Vec<&str> = line.split(' ').collect();
+        if words[0] == "shape" {
+            let [reach, widest] = [words[1], words[2]].map(units);
+            models.push(Model { reach, widest, ..Model::default() });
+            continue;
+        }
+        let model = models.last_mut().expect("a file begins with a shape");
+        let points = |words: &[&str]| words.iter().map(|word| model.points[place(word)]).collect();
+        match words[0] {
+            "p" => {
+                let point = |three: &[&str]| [units(three[0]), units(three[1]), units(three[2])];
+                model.points = words[1..].chunks(3).map(point).collect();
+            }
+            "f" => {
+                let (stuff, number) = (stuff(words[1]), place(words[2]));
+                model.faces.push(Shape { stuff, number, points: points(&words[3..]) });
+            }
+            "r" => model.roofs.push(Roofs {
+                house: place(words[1]),
+                owned: words[2].parse().ok(),
+                faces: words[3..].iter().map(|word| place(word)).collect(),
+            }),
+            "l" => {
+                let wall = words[5].split_once(',').map(|(x, y)| [units(x), units(y), 0.]);
+                let (colour, glows) = (colour(words[1]).expect("a line has a colour"), words[4] == "glows");
+                // A mast is the only black line that belongs to no wall.
+                let mast = colour == Colour::Night && wall.is_none();
+                let hide = if mast { 3. } else { units(words[3]) };
+                let below = self::colour(words[2]);
+                let look =
+                    Stroke { colour, below, hide, glows, wall, mast, only: Only::Near, ..Stroke::default() };
+                model.lines.push(Trace { look, points: points(&words[6..]) });
+            }
+            "w" => {
+                let wall = [units(words[1]), units(words[2]), 0.];
+                model.windows.extend(words[3..].iter().map(|word| (model.points[place(word)], wall)));
+            }
+            other => panic!("no line of a shape begins with {other}"),
+        }
+    }
+    models
+}
+
+fn units(word: &str) -> f64 {
+    word.parse::<f64>().expect("a length") / 1000.
+}
+
+fn place(word: &str) -> usize {
+    word.parse().expect("a whole number")
+}
+
+fn colour(word: &str) -> Option<Colour> {
+    Some(match word {
+        "night" => Colour::Night,
+        "glacier" => Colour::Glacier,
+        "snow" => Colour::Snow,
+        "owner" => Colour::Owner,
+        _ => return None,
+    })
+}
+
+fn stuff(word: &str) -> Stuff {
+    match word {
+        "rock" => Stuff::Rock,
+        "cap" => Stuff::Cap,
+        "glow" => Stuff::Glow,
+        "fault" => Stuff::Fault,
+        "core" => Stuff::Core,
+        "crack" => Stuff::Crack,
+        "mast" => Stuff::Mast,
+        "deck" => Stuff::Deck,
+        "leaner" => Stuff::Leaner,
+        "stump" => Stuff::Stump,
+        other => panic!("nothing is made of {other}"),
+    }
+}
+
+// ---- near
+
+/// Where a point of a model lies on a tile that gets it `size` times as large.
+fn stand([x, y, z]: Point3, size: f64) -> Point3 {
+    [x * size, y * size, if z < LOW { z } else { z * size }]
+}
+
+/// Sets a model down on its tile. `seal` is what its owner's roofs carry.
+fn near(maker: &mut Maker, tile: &Tile, model: &Model, size: f64, seal: Stuff) {
+    let only = Only::Near;
+    let mut numbers = vec![0; model.faces.iter().map(|f| f.number + 1).max().unwrap_or(1)];
+    for shape in &model.faces {
+        let number = &mut numbers[shape.number];
+        if shape.number > 0 && *number == 0 {
+            *number = maker.number();
+        }
+        let owned = shape.stuff == Stuff::Cap;
+        let stuff = if owned && seal == Stuff::Box { Stuff::Rim } else { shape.stuff };
+        let joints = if *number > 0 { Joints::All } else { Joints::None };
+        let top = Top { number: *number, only, ..Top::default() };
+        let points: Vec<Point3> = shape.points.iter().map(|p| stand(*p, size)).collect();
+        maker.face(&points, stuff, Top { joints, ..top });
+        if owned {
+            // The owner's roof is a box of 4 x 2 pixels, level on the screen: a column's own outline would get a nub
+            // or a notch wherever it does not meet the pixels as in the kit.
+            let [u, v] = middle(&points.iter().map(|p| view(*p)).collect::<Vec<_>>());
+            let (w, d) = (2. * PIXEL, 2. * PIXEL * (3_f64.sqrt() / 2.));
+            let corners = [[u - w, v - d], [u + w, v - d], [u + w, v + d], [u - w, v + d]];
+            maker.face(&corners.map(|p| seen(p, points[0][2] + 0.03)), seal, top);
+        }
+    }
+    for Trace { look, points } in &model.lines {
+        let mut points: Vec<Point3> = points.iter().map(|p| stand(*p, size)).collect();
+        if points[points.len() - 1][2] > LOW {
+            if look.glows && points[0][2] < LOW {
+                points[0][2] = LIE;
+            }
+            maker.line(&points, *look);
+        } else if !look.glows {
+            // A light on the ground is a wire, and those come with the net.
+            for part in points.windows(2).filter_map(|pair| cut(pair[0], pair[1], &tile.outline)) {
+                maker.line(&part, *look);
+            }
+        }
+    }
+    for (at, wall) in &model.windows {
+        maker.window(stand(*at, size), *wall);
+    }
+}
+
+/// The part of a line on the ground that lies on the tile.
+fn cut(p: Point3, q: Point3, outline: &[Point2]) -> Option<[Point3; 2]> {
+    let (mut from, mut to) = (0_f64, 1_f64);
+    for (a, b) in sides(outline) {
+        let out = |p: Point3| (b[1] - a[1]) * (p[0] - a[0]) - (b[0] - a[0]) * (p[1] - a[1]);
+        let (u, v) = (out(p), out(q));
+        if u > 0. && v > 0. {
+            return None;
+        }
+        if u > 0. {
+            from = from.max(u / (u - v));
+        } else if v > 0. {
+            to = to.min(u / (u - v));
+        }
+    }
+    (from < to).then(|| [lerp(p, q, from), lerp(p, q, to)])
+}
+
+// ---- from far away
+
+/// A column that is wide enough for two pixels.
+const WIDE: f64 = 2.1;
+/// The corners at the back are cut by one pixel.
+const CUT: f64 = 0.8;
+/// Everything is so much taller than near.
+const TALL: f64 = 1.25;
+/// The ground of a column of the kit.
+const COLUMN: f64 = 15. * PIXEL * PIXEL / 0.57735;
+
+/// Columns under a white roof: a front row, black and blue in turn, and a back row that stands half a column aside, so
+/// that no side is one straight edge. Lengths run as in [`seen`].
+#[derive(Clone, Copy)]
+struct Block {
+    house: usize,
+    /// Its front left corner.
+    x: f64,
+    y: f64,
+    w: f64,
+    d: f64,
+    z: f64,
+    /// How many columns its front has.
+    pipes: usize,
+    /// Whether the left one is blue.
+    blue: bool,
+    /// -1 if the back row stands further left, 1 further right, 0 for one row.
+    lean: f64,
+    /// The column with the owner's roof.
+    owned: Option<usize>,
+}
+
+impl Block {
+    fn holds(&self, [x, y]: Point2) -> bool {
+        x > self.x - LOW && x < self.x + self.w + LOW && y > self.y - LOW && y < self.y + self.d + LOW
+    }
+
+    /// `all` are the blocks of the whole city.
+    fn draw(&self, maker: &mut Maker, all: &[Block]) {
+        let Block { x, y, w, d, z, pipes, blue, lean, owned, .. } = *self;
+        let (right, back, two) = (x + w, y + d, lean != 0.);
+        let step = if two { y + d / 2. } else { y };
+        let (l, r) = (x + lean * WIDE / 2., right + lean * WIDE / 2.);
+        let cut = if two { CUT } else { 0. };
+        let far = Top { only: Only::Far, ..Top::default() };
+        let roof = Top { number: maker.number(), ..far };
+        let wide = w / pipes as f64;
+        let wall = |maker: &mut Maker, a: Point2, b: Point2, stuff| {
+            maker.face(&[seen(a, -LOW), seen(b, -LOW), seen(b, z), seen(a, z)], stuff, far);
+        };
+        for i in 0..pipes {
+            let stuff = if (i % 2 == 1) != blue { Stuff::Flute } else { Stuff::Reed };
+            wall(maker, [x + i as f64 * wide, y], [x + (i + 1) as f64 * wide, y], stuff);
+        }
+        wall(maker, [r, step], [r, back - cut], Stuff::Flute);
+        wall(maker, [l, back - cut], [l, step], Stuff::Reed);
+        let corners =
+            [[r, step], [r, back - cut], [r - cut, back], [l + cut, back], [l, back - cut], [l, step]];
+        maker.face(&corners.map(|p| seen(p, z)), Stuff::Reed, roof);
+        if two {
+            wall(maker, [right, y], [right, step], Stuff::Flute);
+            wall(maker, [x, step], [x, y], Stuff::Reed);
+            if lean < 0. {
+                wall(maker, [l, step], [x, step], Stuff::Reed);
+            } else {
+                wall(maker, [right, step], [r, step], Stuff::Flute);
+            }
+            let front = [[x, y], [right, y], [right, step], [x, step]];
+            maker.face(&front.map(|p| seen(p, z)), Stuff::Reed, roof);
+        }
+        if let Some(i) = owned {
+            let a = x + i as f64 * wide;
+            let (n, m) = if two { (y + 0.3, step + 0.3) } else { (y, back) };
+            let own = Top { number: maker.number(), ..far };
+            let corners = [[a, n], [a + wide, n], [a + wide, m], [a, m]];
+            maker.face(&corners.map(|p| seen(p, z + 0.05)), Stuff::Glow, own);
+        }
+        let line = Stroke { only: Only::Far, ..Stroke::default() };
+        if two && pipes > 2 && owned.is_none() {
+            // A joint between the two rows of a large roof.
+            let ends = [[x.max(l) + CUT, step], [right.min(r) - CUT, step]];
+            let look = Stroke { colour: Colour::Glacier, least: 1.35, ..line };
+            maker.line(&ends.map(|p| seen(p, z)), look);
+        }
+        // A blue edge around the white roof, but not where a wall stands behind it.
+        let mut edge = |p: Point2, q: Point2| {
+            let mid = mul(add(p, q), 0.5);
+            if !all.iter().any(|b| b.z > z - LOW && !std::ptr::eq(b, self) && b.holds(mid)) {
+                maker.line(&[seen(p, z), seen(q, z)], Stroke { colour: Colour::Shade, hide: 1., ..line });
+            }
+        };
+        for pair in corners.windows(2) {
+            edge(pair[0], pair[1]);
+        }
+        if lean < 0. {
+            edge([right, y], [right, step]);
+            edge([right, step], [r, step]);
+        } else if two {
+            edge([l, step], [x, step]);
+            edge([x, step], [x, y]);
+        }
+    }
+}
+
+/// The light on its last piece: over the roof to the foot of the mast and up to its tip. `high` is the mast without it.
+fn sweep(maker: &mut Maker, from: Point2, to: Point2, z: f64, high: f64) {
+    let light = Stroke { only: Only::Far, hide: 1.6, ..Stroke::default() };
+    maker.line(&[seen(from, z), seen(to, z)], light);
+    let mast = Stroke { colour: Colour::Night, mast: true, ..light };
+    maker.line(&[seen(to, z), seen(to, z + high)], mast);
+    maker.line(&[seen(to, z + high), seen(to, z + high + 1.15)], light);
+}
+
+const fn block(x: f64, y: f64, pipes: usize, d: f64, z: f64) -> Block {
+    Block { house: 0, x, y, w: pipes as f64 * WIDE, d, z, pipes, blue: false, lean: 0., owned: None }
+}
+
+/// The cliff, its terrace, the summit, the calm block on the right and the low houses before it.
+const BASE: [Block; 5] = [
+    Block { blue: true, owned: Some(4), ..block(-9., -3., 5, 2.2, 15.) },
+    Block { blue: true, ..block(-9., -0.8, 1, 3., 15.) },
+    Block { lean: -1., ..block(-6.9, -0.8, 4, 4.4, 21.) },
+    Block { lean: -1., owned: Some(2), ..block(1.5, -3., 3, 4.4, 10.) },
+    Block { blue: true, owned: Some(2), ..block(-0.6, -5.2, 3, 2.2, 5.) },
+];
+
+fn far_base(maker: &mut Maker, tile: &Tile) {
+    let corner = |b: &Block| length([b.x.abs().max((b.x + b.w).abs()), b.y.abs().max((b.y + b.d).abs())]);
+    let k = fit(tile, BASE.iter().map(corner).fold(0., f64::max), 0.8);
+    let all = BASE.map(|b| Block { x: b.x * k, y: b.y * k, w: b.w * k, d: b.d * k, ..b });
+    for block in &all {
+        block.draw(maker, &all);
+    }
+    let [cliff, _, summit, ..] = all;
+    // The light climbs the cliff, wide, and goes on to the summit a little further left.
+    let (x, left, wide) = (-3.75 * k, -4.8 * k, 1.3);
+    let (y, back) = (cliff.y - 0.05, summit.y - 0.05);
+    let (l, r) = ([x - wide / 2., y], [x + wide / 2., y]);
+    let vein = [seen(l, 0.), seen(r, 0.), seen(r, cliff.z), seen(l, cliff.z)];
+    maker.face(&vein, Stuff::Glow, Top { only: Only::Far, ..Top::default() });
+    let way =
+        [seen([x, y], LIE), seen([x, y], cliff.z), seen([left, back], cliff.z), seen([left, back], summit.z)];
+    climb(maker, &way);
+    sweep(maker, [left, back], [left + 1.8, summit.y + summit.d - 0.3], summit.z, 3.);
+}
+
+fn climb(maker: &mut Maker, way: &[Point3]) {
+    maker.line(way, Stroke { only: Only::Far, hide: 1.6, glows: true, ..Stroke::default() });
+}
+
+/// The light climbs the front of the main house and goes on over the roof to the mast.
+fn far_drill(maker: &mut Maker, model: &Model, size: f64) {
+    let line = |is: fn(&Stroke) -> bool| {
+        let line = model.lines.iter().find(|line| is(&line.look)).expect("a drill has a light and a mast");
+        [0, 1].map(|i| stand(line.points[i], size))
+    };
+    let foot = view(line(|look| look.glows)[0]);
+    let mast = line(|look| look.mast);
+    let all = blocks(model, size, foot);
+    for block in &all {
+        block.draw(maker, &all);
+    }
+    let main = all[0];
+    let x = foot[0].clamp(main.x + WIDE / 2., main.x + main.w - WIDE / 2.);
+    let y = main.y - 0.05;
+    climb(maker, &[seen([x, y], LIE), seen([x, y], main.z)]);
+    let end = (x + view(mast[0])[0] - foot[0]).clamp(main.x + CUT, main.x + main.w - CUT);
+    sweep(maker, [x, y], [end, main.y + main.d - 0.3], main.z, (mast[1][2] - mast[0][2]) * 0.7);
+}
+
+/// The houses of a drill as blocks, one for each height. A block stands where its roofs stand near and is about as wide,
+/// but less deep, so that it shows more front than roof. `foot`: where the light touches the front of the main house.
+fn blocks(model: &Model, size: f64, foot: Point2) -> Vec<Block> {
+    let mut all: Vec<Block> = Vec::new();
+    for Roofs { house, owned, faces } in &model.roofs {
+        let flat = |face: &usize| -> Vec<Point2> {
+            model.faces[*face].points.iter().map(|p| view(stand(*p, size))).collect()
+        };
+        let points: Vec<Point2> = faces.iter().flat_map(flat).collect();
+        let least = |i: usize| points.iter().map(|p| p[i]).fold(f64::INFINITY, f64::min);
+        let (x0, y0) = (least(0), least(1));
+        let x1 = points.iter().map(|p| p[0]).fold(f64::NEG_INFINITY, f64::max);
+        let mid = middle(&points);
+        let pipes = ((x1 - x0) * 0.85 / WIDE).round().max(2.);
+        let w = pipes * WIDE;
+        let mut block = Block {
+            house: *house,
+            x: mid[0] - w / 2.,
+            // Its front lies where the fronts of the columns lie on the average.
+            y: mid[1] - faces.len() as f64 * COLUMN * size * size / w / 2.,
+            w,
+            d: if all.is_empty() { 3. } else { 2.6 },
+            z: model.faces[faces[0]].points[0][2] * size * TALL,
+            pipes: pipes as usize,
+            blue: false,
+            lean: 0.,
+            owned: None,
+        };
+        if let Some(on) = all.iter().find(|b| b.house == *house) {
+            let (right, left) = (x1 - on.x - on.w, on.x - x0);
+            if on.y - y0 > right.max(left) {
+                // A lower part of a house leans on the higher one, before it ...
+                block.x = block.x.clamp(on.x - 0.5, on.x + on.w - w + 0.5);
+                block.y = block.y.min(on.y - 1.5);
+                block.d = on.y - block.y;
+            } else {
+                // ... or beside it.
+                let pipes = (right.max(left) / WIDE).round().max(1.);
+                (block.pipes, block.w) = (pipes as usize, pipes * WIDE);
+                block.blue = right <= left || on.pipes % 2 == 1;
+                block.x = if right > left { on.x + on.w } else { on.x - block.w };
+                block.y = on.y;
+            }
+        } else {
+            // The middle of the roofs at the back, 1, or at the front, -1.
+            let row = |side: f64| {
+                let mids = faces.iter().map(|face| middle(&flat(face)));
+                middle(&mids.filter(|p| side * (p[1] - mid[1]) > 0.).collect::<Vec<_>>())[0]
+            };
+            block.lean = if row(1.) > row(-1.) { 1. } else { -1. };
+            if all.is_empty() {
+                // The wire comes to the foot of the light.
+                block.x = block.x.clamp(foot[0] - w + WIDE / 2., foot[0] - WIDE / 2.);
+                block.y = foot[1] + 0.15;
+            }
+        }
+        block.owned = owned.map(|face| {
+            let column = ((middle(&flat(&face))[0] - block.x) / WIDE).floor();
+            column.clamp(0., (block.pipes - 1) as f64) as usize
+        });
+        all.push(block);
+    }
+    all
+}
