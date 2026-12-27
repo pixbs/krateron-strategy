@@ -208,7 +208,7 @@ impl View<'_> {
                 let dark = forecast(&next).events.iter().any(|event| matches!(event, Event::Dark { .. }));
                 (false, dark, (all(state) - all(&next)).to_string())
             }
-            Err(Refusal::LacksEnergy { price, energy }) => (true, false, signed(energy - price)),
+            Err(Refusal::LacksEnergy { price, .. }) => (true, false, price.to_string()),
             Err(_) => return None,
         };
         let sign = small(if dark { "energy-out" } else { "energy" });
@@ -241,13 +241,11 @@ impl View<'_> {
         let missing = now.ore < price && !later;
         let dear = missing || later;
         let mut tag = Tag { price: vec![small("ore")], change: Vec::new() };
-        if missing {
-            tag.price.push(Piece::text(signed(now.ore - price)));
-        } else {
-            tag.price.push(Piece::text(price.to_string()));
-            if matches!(what, Purchase::Rank2 | Purchase::Rank3) && !later {
-                tag.price.push(small("lamp"));
-            }
+        // Always the price: the ore that is missing, with its minus, was read as a discount.
+        tag.price.push(Piece::text(price.to_string()));
+        if matches!(what, Purchase::Rank2 | Purchase::Rank3) && !later {
+            // The unit is done after it: its stone of light is out.
+            tag.price.push(small("spent"));
         }
         let change = change(self.game.state(), what);
         if change.ore != 0 {
@@ -404,7 +402,7 @@ impl View<'_> {
         let price = skills::price(self.game, skills::cheapest(self.game)?);
         let (_, ore) = skills::payer(self.game)?;
         let dear = ore < price;
-        let text = if dear { signed(ore - price) } else { price.to_string() };
+        let text = price.to_string();
         Some(Stand {
             column: Column {
                 sign: Some(sprite(Sheet::SignsBig, "skills")),
@@ -435,8 +433,7 @@ impl View<'_> {
     }
 
     /// `calls`: a rival who will win if nobody stops him. His stones stand up, and his turns are lit.
-    /// `counts`: whether it is seen how many turns the goal has to be held.
-    fn draw_goal(&self, picture: &mut Picture, zones: &Zones, calls: Option<Side>, counts: bool) {
+    fn draw_goal(&self, picture: &mut Picture, zones: &Zones, calls: Option<Side>) {
         let state = self.game.state();
         let answers = self.game.answers();
         let (middle, y) = ((zones.width + 1) / 2, zones.goal());
@@ -461,7 +458,7 @@ impl View<'_> {
                     turn: calls.unwrap_or(state.side) as u8,
                     goal: Some((percent as i32 * tiles + 99) / 100),
                     hunts,
-                    turns: if turns > 1 && counts { turns as i32 } else { 0 },
+                    turns: if turns > 1 { turns as i32 } else { 0 },
                     held: held.streak[calls.unwrap_or(PLAYER) as usize] as i32,
                 };
                 land.draw(picture, middle, y, (zones.width - 24).min(217));
@@ -597,8 +594,6 @@ pub(crate) struct Hud {
     over: Option<Spot>,
     /// The rival whose stones stand up in the bar, though it is not his turn.
     pub calls: Option<Side>,
-    /// The goal does not say yet how many turns it has to be held.
-    pub hides_turns: bool,
     /// Ore that is still on its way to a base.
     pub comes: Option<(TileId, i32)>,
     /// Columns that were let go or shake, and for how many milliseconds.
@@ -614,7 +609,6 @@ impl Hud {
             held: None,
             over: None,
             calls: None,
-            hides_turns: false,
             comes: None,
             released: None,
             shaken: None,
@@ -655,7 +649,7 @@ impl Hud {
     }
 
     pub fn draw(&self, picture: &mut Picture, view: &View, zones: &Zones) {
-        view.draw_goal(picture, zones, self.calls, !self.hides_turns);
+        view.draw_goal(picture, zones, self.calls);
         draw_store(picture, zones, &view.stocks(zones, self.comes));
         if view.own_turn() {
             let [x, y, ..] = pause(zones);

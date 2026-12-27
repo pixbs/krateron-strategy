@@ -147,7 +147,6 @@ pub(crate) const SCENES: &[Scene] = &[
 mod tests {
     use std::collections::BTreeSet;
 
-    use kit::column::signed;
     use planet::build::moving::Move;
     use rules::{Store, apply};
 
@@ -229,7 +228,7 @@ mod tests {
         let zones = Zones::new(&dear.shared.screen);
         let tags = format!("{:?}", dear.play.hand.view(dear.game()).tags(&zones));
         assert!(dear.control("Move again").is_none());
-        assert!(tags.contains(&format!("{:?}", signed(-2))), "{tags}");
+        assert!(tags.contains("\"6\""), "{tags}");
     }
 
     #[test]

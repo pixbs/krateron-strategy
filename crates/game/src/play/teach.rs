@@ -42,8 +42,6 @@ pub(crate) struct Teach {
     wrong: u32,
     /// The last wrong tap, and how many there were in a row on the same thing.
     missed: Option<(Missed, u32)>,
-    /// No turn was held yet in the level that teaches it.
-    pub hides_turns: bool,
 }
 
 impl Teach {
@@ -59,7 +57,6 @@ impl Teach {
             line: level.line.as_deref().unwrap_or(HOLD).to_owned(),
             fresh,
             shown: fresh,
-            hides_turns: level.idea.as_deref() == Some("hold"),
             ..Self::default()
         }
     }
@@ -105,17 +102,16 @@ impl Teach {
         self.fresh && self.shown && !self.line.is_empty()
     }
 
-    /// Goes on by some seconds. True if the line came or a turn was held for the first time.
+    /// Goes on by some seconds. True if the line came.
     pub fn step(&mut self, game: &Match, seconds: f64) -> bool {
         if !own_turn(game) {
             self.quiet = 0.0;
             return false;
         }
         self.quiet += seconds;
-        let before = (self.shown, self.hides_turns);
+        let before = self.shown;
         self.shown |= self.quiet >= QUIET || self.wrong >= WRONG;
-        self.hides_turns &= game.answers().forecast.state.streak[PLAYER as usize] == 0;
-        before != (self.shown, self.hides_turns)
+        before != self.shown
     }
 
     /// Seconds until the line comes back.
@@ -237,6 +233,8 @@ pub(crate) const SCENES: &[Scene] = &[
         };
         scene(6, running, Some(Command::Panels(own(6).1[2])), Hand::default())
     }),
+    // The turns to hold stand there from the first moment, as in the levels after it.
+    ("level-11", || Box::new(Play::start(10))),
 ];
 
 #[cfg(test)]
@@ -257,7 +255,7 @@ mod tests {
         &["Undo", "End turn", "Pause", "lamp", "ready"],
         &["Unit", "Ore", "ore"],
         &["target"],
-        &["Rank up", "rank-1", "rank-2"],
+        &["Rank up", "rank-1", "rank-2", "spent"],
         &["Panels", "Energy", "energy", "energy-out", "dark", "Unit lost", "rubble"],
         &["Drill", "ore-small"],
         &[],
@@ -419,19 +417,6 @@ mod tests {
         assert_eq!(calls(6).0, [("lamp", unit), ("ore", base)]);
         let (unit, base) = at(7);
         assert_eq!(calls(7), (vec![("lamp", unit)], vec![("lamp", unit), ("ore", base)]));
-    }
-
-    #[test]
-    fn turns_are_seen_when_the_first_is_held() {
-        let (_, mut teach) = taught(11);
-        assert!(teach.hides_turns);
-        let mut level = campaign().swap_remove(10);
-        for tile in level.first.tiles.iter_mut().filter(|tile| tile.land) {
-            tile.side = Some(PLAYER);
-        }
-        assert!(teach.step(&Match::start(&level), 0.0));
-        assert!(!teach.hides_turns);
-        assert!(!taught(12).1.hides_turns);
     }
 
     #[test]

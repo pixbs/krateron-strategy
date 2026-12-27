@@ -26,7 +26,7 @@ How they are drawn: `docs/interface.md`, "Parts".
 | Nothing chosen | Over what is ready something hops, all else is still | End turn is quiet and counts the units that are still ready. A tap on the count goes to the next one |
 | A unit chosen | It lifts. Rings where it can claim, targets where it can fight, a dot on own land | Its rank, and one button: rank up, with the price and "instead of moving" as a picture |
 | A base or an own empty tile chosen | The realm gets its outline. Free tiles get a ring. A ghost of the chosen thing stands on the tile | Ore and energy of this realm. Up to three cards: unit, panels, drill, each with picture, price and what changes a turn |
-| Too dear | Nothing hops over the base | The card is off, and shows how much ore is missing. A tap shakes it. No message |
+| Too dear | Nothing hops over the base | The card is off and keeps its price. A tap shakes it. No message |
 | A purchase would starve a unit | That unit shows a cracked light | The energy of next turn is below zero on the card. Still allowed |
 | Nothing left to do | The planet is calm | End turn fills with light. It is the only thing that moves |
 | The goal is met | The own land lights up from the base outwards | The same button says Win |
