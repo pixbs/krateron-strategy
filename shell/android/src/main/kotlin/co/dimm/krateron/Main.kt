@@ -1,0 +1,62 @@
+package co.dimm.krateron
+
+import android.animation.ValueAnimator
+import android.app.Activity
+import android.media.AudioManager
+import android.os.Build
+import android.os.Bundle
+import android.view.WindowInsets
+import android.window.OnBackInvokedDispatcher
+
+/** Starts the game and keeps its text. `am start -n co.dimm.krateron/.Main --es scene <name>` shows one scene. */
+class Main : Activity() {
+    private lateinit var picture: PictureView
+    private lateinit var sounds: Sounds
+
+    override fun onCreate(state: Bundle?) {
+        super.onCreate(state)
+        val kept = getSharedPreferences("krateron", MODE_PRIVATE)
+        Game.write(intent.getStringExtra("scene").orEmpty())
+        val scene = intent.hasExtra("scene") && Game.startScene()
+        if (!scene) {
+            Game.write(kept.getString("game", "").orEmpty())
+            Game.start()
+        }
+        sounds = Sounds(this)
+        picture = PictureView(this, sounds) { if (!scene) kept.edit().putString("game", it).apply() }
+        setContentView(picture)
+        window.setDecorFitsSystemWindows(false)
+        // The line for gestures stays: with all bars hidden the first back gesture would only bring them back.
+        window.insetsController?.hide(WindowInsets.Type.statusBars())
+        volumeControlStream = AudioManager.STREAM_MUSIC
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            onBackInvokedDispatcher.registerOnBackInvokedCallback(OnBackInvokedDispatcher.PRIORITY_DEFAULT, ::back)
+        }
+    }
+
+    private fun back() {
+        Game.back()
+        picture.wake()
+    }
+
+    @Deprecated("Called up to Android 12")
+    override fun onBackPressed() = back()
+
+    override fun onStart() {
+        super.onStart()
+        Game.still(!ValueAnimator.areAnimatorsEnabled())
+        Game.away(false)
+        picture.wake()
+    }
+
+    override fun onStop() {
+        Game.away(true)
+        super.onStop()
+    }
+
+    override fun onDestroy() {
+        picture.rest()
+        sounds.release()
+        super.onDestroy()
+    }
+}
