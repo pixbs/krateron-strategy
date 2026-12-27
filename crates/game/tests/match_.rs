@@ -233,3 +233,24 @@ fn what_was_lost_is_known_until_the_turn_ends() {
     game.send(Command::End).unwrap();
     assert_eq!(game.lost(), &Default::default());
 }
+
+#[test]
+fn undo_takes_a_new_start_back_until_the_first_turn_ends() {
+    let level = &campaign()[1];
+    let mut game = Match::start(level);
+    game.again(level);
+    assert!(!game.can_undo(), "nothing was left behind");
+    game.send(Command::End).unwrap();
+    let first = legal(game.state())[0];
+    game.send(first).unwrap();
+    let left = game.state().clone();
+    game.again(level);
+    assert_eq!(game.state(), &level.first);
+    game.send(legal(game.state())[0]).unwrap();
+    assert!(game.undo() && game.can_undo() && game.undo());
+    assert_eq!(game.state(), &left);
+    assert!(game.can_undo(), "the old turn can still be taken back");
+    game.again(level);
+    game.send(Command::End).unwrap();
+    assert!(!game.can_undo());
+}

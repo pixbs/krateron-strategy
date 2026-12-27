@@ -18,8 +18,10 @@ pub(crate) trait Place {
 
 pub(crate) struct Shared {
     pub screen: Screen,
-    /// Less motion, by the system or the setting.
+    /// Less motion, by the setting or, as long as nobody touched it, by the system.
     pub still: bool,
+    /// What the system asks for.
+    pub calm: bool,
     pub away: bool,
     /// Something outside the place changed: it has to be drawn in any case.
     pub stale: bool,
@@ -28,7 +30,6 @@ pub(crate) struct Shared {
     #[allow(dead_code, reason = "the places that read it come with their issues")]
     pub levels: Vec<Level>,
     /// What stays when the app ends. Whoever changes it puts its text into `output.save`.
-    #[allow(dead_code, reason = "the places that read it come with their issues")]
     pub save: Save,
 }
 
@@ -36,15 +37,23 @@ impl Shared {
     pub fn new(saved: Option<&str>) -> Self {
         let levels = campaign();
         let save = Save::read(saved.unwrap_or_default(), &levels);
-        Self {
+        let mut new = Self {
             screen: Screen::default(),
             still: false,
+            calm: false,
             away: false,
             stale: true,
             output: Output::default(),
             levels,
             save,
-        }
+        };
+        new.settle();
+        new
+    }
+
+    /// After the system or the player changed the motion.
+    pub fn settle(&mut self) {
+        self.still = self.save.settings.motion.map_or(self.calm, |motion| !motion);
     }
 }
 
@@ -95,5 +104,23 @@ impl Place for Still {
 
     fn controls(&self, _shared: &Shared) -> Vec<Control> {
         Vec::new()
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn motion_follows_the_system_until_it_is_touched() {
+        let mut game = crate::Game::new(None);
+        game.input(Input::Still(true));
+        assert!(game.shared.still);
+        for (word, still) in [("on", false), ("off", true)] {
+            let mut game = crate::Game::new(Some(&format!("motion {word}")));
+            assert_eq!(game.shared.still, still);
+            game.input(Input::Still(!still));
+            assert_eq!(game.shared.still, still);
+        }
     }
 }

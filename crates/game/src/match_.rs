@@ -23,6 +23,8 @@ pub struct Match {
     /// The rival whose turn it is.
     mind: Option<Mind>,
     lost: Lost,
+    /// The match that was left for this one, until the first turn is over.
+    before: Option<Box<Match>>,
     answers: OnceCell<Answers>,
 }
 
@@ -76,10 +78,19 @@ impl Match {
             undo: Vec::new(),
             mind: None,
             lost: Lost::default(),
+            before: None,
             answers: OnceCell::new(),
         };
         new.begin();
         new
+    }
+
+    /// From the start of its level. Undo in the first turn leads back to where it was left.
+    pub fn again(&mut self, level: &Level) {
+        if !self.commands.is_empty() {
+            let left = std::mem::replace(self, Match::start(level));
+            self.before = Some(Box::new(left));
+        }
     }
 
     /// `Level::id`.
@@ -114,6 +125,7 @@ impl Match {
             self.lost.add(&events);
         }
         if command == Command::End {
+            self.before = None;
             self.begin();
         } else if self.mind.is_none() {
             self.undo.push(before);
@@ -129,12 +141,15 @@ impl Match {
     }
 
     pub fn can_undo(&self) -> bool {
-        !self.undo.is_empty()
+        !self.undo.is_empty() || self.before.is_some()
     }
 
-    /// Takes the last command of this turn back. False if there is none.
+    /// Takes the last command of this turn back, or a new start. False if there is none.
     pub fn undo(&mut self) -> bool {
-        let Some(before) = self.undo.pop() else { return false };
+        let Some(before) = self.undo.pop() else {
+            let left = self.before.take();
+            return left.map(|left| *self = *left).is_some();
+        };
         self.state = before;
         self.answers.take();
         self.commands.pop();
