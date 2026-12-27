@@ -1,4 +1,4 @@
-//! Land beside the original.
+//! Land and sea beside the original.
 
 #[allow(dead_code)]
 mod load;
@@ -7,6 +7,7 @@ use kit::Tone;
 use planet::build::land::land;
 use planet::build::materials::Stuff;
 use planet::build::mesh::Maker;
+use planet::build::sea::sea;
 use planet::build::world::{Kind, Stand, World};
 use planet::{Camera, Detail, Face, Frame, Line, Mesh, Painter, Planet, Scene, Vec3, View};
 
@@ -17,11 +18,12 @@ fn file(name: String) -> Vec<u8> {
     std::fs::read(std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/scenes").join(name)).unwrap()
 }
 
-/// The planet and its land.
-fn build(world: &World) -> (Planet, Mesh) {
-    let mut ground = Maker::default();
+/// The planet, its land and its sea.
+fn build(world: &World) -> (Planet, Mesh, Mesh) {
+    let (mut ground, mut water) = (Maker::default(), Maker::default());
     land(world, &mut ground);
-    (world.planet(&vec![false; world.tiles.len()]), ground.mesh)
+    let ice = sea(world, &mut water);
+    (world.planet(&ice), ground.mesh, water.mesh)
 }
 
 /// The original goes on with buildings, so only the start of its lists is compared.
@@ -51,11 +53,14 @@ fn faces_and_lines_equal_the_original() {
     for n in [2, 3, 4, 6] {
         let world = load::state(&String::from_utf8(file(format!("{n}.state"))).unwrap());
         let theirs = load::world(&file(format!("{n}.mesh")));
-        let (_, ground) = build(&world);
+        let (planet, ground, water) = build(&world);
         compare(&ground, &theirs.layers[0], &format!("land {n}"));
+        compare(&water, &theirs.layers[1], &format!("sea {n}"));
+        assert_eq!(water.faces.len(), theirs.layers[1].faces.len(), "sea {n}");
         let own = [Stuff::Ice, Stuff::Clear, Stuff::LandCrust, Stuff::LandLit].map(Stuff::place);
         let left = theirs.layers[0].faces[ground.faces.len()..].iter().filter(|f| own.contains(&f.material));
         assert_eq!(left.count(), 0, "land {n}");
+        assert_eq!(planet.borders.len(), theirs.planet.borders.len(), "{n}: other tiles are frozen");
     }
 }
 
@@ -65,22 +70,21 @@ fn draw(planet: &Planet, layers: [&Mesh; 3], (camera, detail): &(Camera, Detail)
 }
 
 #[test]
-fn pictures_stay_the_same_with_our_land() {
+fn pictures_stay_the_same_with_our_land_and_sea() {
     for (n, views) in
         [(2, ["whole", "close"]), (3, ["whole", "close"]), (4, ["whole", "close"]), (6, ["wide", "close"])]
     {
         let world = load::state(&String::from_utf8(file(format!("{n}.state"))).unwrap());
         let mut theirs = load::world(&file(format!("{n}.mesh")));
-        let (_, ground) = build(&world);
+        let (planet, ground, water) = build(&world);
         let all = &mut theirs.layers[0];
         all.faces.splice(..ground.faces.len(), ground.faces);
         all.points.splice(..ground.points.len(), ground.points);
         all.lines.splice(..ground.lines.len(), ground.lines);
         for view in views {
             let shot = load::shot(&file(format!("{n}-{view}.view")));
-            let seen = load::stand(&shot, &theirs.planet);
-            let [land, sea, top] = &theirs.layers;
-            let tones = draw(&theirs.planet, [land, sea, top], &seen, shot.time);
+            let seen = load::stand(&shot, &planet);
+            let tones = draw(&planet, [&theirs.layers[0], &water, &theirs.layers[2]], &seen, shot.time);
             let differ = tones.iter().zip(&shot.tones).filter(|(a, b)| a != b).count();
             let differ = 100. * differ as f64 / tones.len() as f64;
             assert!(differ <= 0.05, "{n}-{view}: {differ:.3} % of the pixels differ from the original");
@@ -89,19 +93,24 @@ fn pictures_stay_the_same_with_our_land() {
 }
 
 #[test]
-fn a_planet_of_nothing_but_land_can_be_drawn() {
+fn a_planet_of_one_kind_can_be_drawn() {
     for n in 2..=8 {
-        let world = World::new(n, &vec![Stand { kind: Kind::Empty, side: 0, unit: None }; 10 * n * n + 2]);
-        let (planet, ground) = build(&world);
-        for zoom in [0., 1.] {
-            let frame = Frame { width: 260, height: 300, above: 0., below: 0. };
-            let camera = Camera::new(View { lon: 20., lat: 20., zoom }, planet.radius, frame, None);
-            let mut detail = Detail::new(planet.tiles.len());
-            detail.follow(&camera, &planet, false);
-            let empty = Mesh::default();
-            let tones = draw(&planet, [&ground, &empty, &empty], &(camera, detail), 1.);
-            let middle = &tones[260 * 140 + 100..][..60];
-            assert!(middle.contains(&(Tone::Snow as u8)), "{n}, {zoom}: snow in the middle");
+        for kind in [Kind::Sea, Kind::Empty] {
+            let world = World::new(n, &vec![Stand { kind, side: 0, unit: None }; 10 * n * n + 2]);
+            let (planet, ground, water) = build(&world);
+            assert_eq!(
+                (ground.faces.is_empty(), water.faces.is_empty()),
+                (kind == Kind::Sea, kind != Kind::Sea)
+            );
+            for zoom in [0., 1.] {
+                let frame = Frame { width: 260, height: 300, above: 0., below: 0. };
+                let camera = Camera::new(View { lon: 20., lat: 20., zoom }, planet.radius, frame, None);
+                let mut detail = Detail::new(planet.tiles.len());
+                detail.follow(&camera, &planet, false);
+                let tones = draw(&planet, [&ground, &water, &Mesh::default()], &(camera, detail), 1.);
+                let mid = tones[260 * 140 + 100..][..60].iter().filter(|t| **t == Tone::Snow as u8).count();
+                assert_eq!(mid > 0, kind != Kind::Sea, "{n}, {kind:?}, {zoom}: snow in the middle");
+            }
         }
     }
 }
