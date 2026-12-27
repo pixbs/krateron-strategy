@@ -15,10 +15,12 @@ pub fn build() -> Outcome {
     let copy = |from: PathBuf, name: &str| {
         fs::copy(&from, dist.join(name)).map(drop).map_err(|why| format!("{}: {why}", from.display()))
     };
-    fs::create_dir_all(&dist).map_err(|why| why.to_string())?;
+    fs::create_dir_all(dist.join("sounds")).map_err(|why| why.to_string())?;
     copy(target.join("wasm32-unknown-unknown/release/web.wasm"), "krateron.wasm")?;
-    for file in fs::read_dir(root().join("shell/web")).map_err(|why| why.to_string())?.flatten() {
-        copy(file.path(), &file.file_name().to_string_lossy())?;
+    for (from, to) in [("shell/web", ""), ("shell/sounds", "sounds/")] {
+        for file in fs::read_dir(root().join(from)).map_err(|why| why.to_string())?.flatten() {
+            copy(file.path(), &format!("{to}{}", file.file_name().to_string_lossy()))?;
+        }
     }
     Ok(())
 }
