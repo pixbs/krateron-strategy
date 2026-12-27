@@ -7,7 +7,7 @@ use kit::sprite::{Paint, Sheet, Sprite};
 use kit::{Picture, Tone, motion, text};
 use planet::Frame as Free;
 use planet::build::marks::Marks;
-use rules::{Cover, Level, Rank, Side, State, TileId, neighbours};
+use rules::{Cover, FREE, Level, Rank, Side, State, TileId, neighbours};
 
 use super::hud::Zones;
 use super::stage::{Room, Stage};
@@ -142,10 +142,11 @@ impl Ending {
         let winner = game.winner()?;
         let (level, state) = (game.level(), game.state().clone());
         let name = shared.levels.iter().find(|known| known.id == level)?.title.clone();
-        let last = shared.levels.last()?.id == level;
+        let free = level >= FREE;
+        let last = !free && shared.levels.iter().all(|known| known.id <= level || known.id >= FREE);
         let won = winner == PLAYER;
         if won {
-            if shared.save.won.get(&level).is_none_or(|before| state.turn < before.turn) {
+            if !free && shared.save.won.get(&level).is_none_or(|before| state.turn < before.turn) {
                 shared.save.won.insert(level, state.clone());
             }
             shared.save.playing = None;

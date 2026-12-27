@@ -1,7 +1,7 @@
 //! The places of the game, one at a time on the screen, and what they share.
 
 use kit::{Picture, Tone};
-use rules::{Level, campaign};
+use rules::{FREE, Free, Level, campaign};
 
 use crate::save::Save;
 use crate::{Control, Input, Output, Screen, levels, play, title};
@@ -56,6 +56,7 @@ pub(crate) struct Shared {
     pub stale: bool,
     /// Sounds, taps and the text to keep are put here.
     pub output: Output,
+    /// The campaign, and behind it the free planet that is played.
     pub levels: Vec<Level>,
     /// What stays when the app ends. Whoever changes it puts its text into `output.save`.
     pub save: Save,
@@ -76,8 +77,16 @@ impl Shared {
             levels,
             save,
         };
+        let left = new.save.playing.as_ref().map(|game| game.level());
+        new.set_free(left.and_then(Free::of));
         new.settle();
         new
+    }
+
+    /// Puts this free planet behind the campaign, or none.
+    pub fn set_free(&mut self, free: Option<Free>) {
+        self.levels.retain(|level| level.id < FREE);
+        self.levels.extend(free.map(Free::level));
     }
 
     /// Whether things move, by the setting or, as long as nobody touched it, by the system.
