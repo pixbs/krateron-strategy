@@ -82,7 +82,7 @@ fn shared(number: i32, by: i32) -> i32 {
 }
 
 /// A side has as many cuts as it has sides before it: so it is known without its colour.
-fn stone(picture: &mut Picture, [x, y, width, height]: Place, side: Option<u8>) {
+pub fn stone(picture: &mut Picture, [x, y, width, height]: Place, side: Option<u8>) {
     picture.fill(x, y, width, height, Tone::Night);
     let ground = side.map_or(Tone::Snow, Tone::side);
     picture.fill(x + 1, y + 1, width - 2, height - 2, ground);

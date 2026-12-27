@@ -12,7 +12,8 @@ use rules::{
 };
 
 use super::lost::{self, Loss};
-use crate::match_::{Match, PLAYER};
+use super::skills;
+use crate::match_::{Match, PLAYER, knows};
 use crate::place::{Frame, Place, Shared};
 use crate::scenes::Scene;
 use crate::{Control, Input, Screen};
@@ -71,7 +72,7 @@ impl Zones {
     }
 
     /// A picture of this height without a pixel, for what only asks where a part stands.
-    fn floor(&self) -> Picture {
+    pub(super) fn floor(&self) -> Picture {
         Picture::new(0, self.height as usize, Tone::Glacier)
     }
 
@@ -83,12 +84,12 @@ impl Zones {
         if self.upright { self.top + 30 } else { 7 }
     }
 
-    fn sign(&self, name: &str) -> &'static Sprite {
+    pub(super) fn sign(&self, name: &str) -> &'static Sprite {
         sprite(if self.big { Sheet::SignsBig } else { Sheet::Signs }, name)
     }
 }
 
-fn sprite(sheet: Sheet, name: &str) -> &'static Sprite {
+pub(super) fn sprite(sheet: Sheet, name: &str) -> &'static Sprite {
     sheet.sprite(name).expect("the file has this sprite")
 }
 
@@ -104,6 +105,17 @@ pub(crate) enum Chosen {
     Tile(TileId),
 }
 
+/// What the middle place is for as long as nothing is chosen, in a level with skills.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(crate) enum Way {
+    /// The way to the skills.
+    Open,
+    /// The line of the level comes first.
+    Line,
+    /// The skills are on the screen, so no column is.
+    Taken,
+}
+
 /// The moment that is shown.
 #[derive(Clone, Copy)]
 pub(crate) struct View<'a> {
@@ -111,6 +123,7 @@ pub(crate) struct View<'a> {
     pub chosen: Option<Chosen>,
     /// The column in hand while its tile is still looked for.
     pub buying: Option<Purchase>,
+    pub way: Way,
 }
 
 /// What a tap on the edges asks for.
@@ -124,6 +137,7 @@ pub(crate) enum Press {
     Buy(Purchase),
     /// To what was lost.
     Look(Loss),
+    Skills,
 }
 
 /// Whose a touch is.
@@ -154,7 +168,7 @@ impl View<'_> {
     }
 
     fn allows(&self, what: Purchase) -> bool {
-        self.game.state().allow.contains(&what)
+        knows(self.game.state(), what)
     }
 
     /// Energy is taught with the first thing that gives or takes it.
@@ -168,6 +182,7 @@ impl View<'_> {
         let realm = match (self.chosen, &answers.realms[..]) {
             (Some(Chosen::Unit(at) | Chosen::Tile(at)), _) => answers.holding(at)?,
             (None, [only]) => only,
+            (None, _) if self.way == Way::Taken => answers.holding(skills::payer(self.game)?.0)?,
             (None, _) => return None,
         };
         let base = realm.realm.base?;
@@ -344,13 +359,37 @@ impl View<'_> {
         self.stands(zones).into_iter().flatten().filter_map(|stand| stand.column.tag).collect()
     }
 
+    /// The way to the skills, with the price of the cheapest. Nothing to pay with does not close it.
+    fn skills(&self, zones: &Zones) -> Option<Stand> {
+        let price = skills::price(self.game, skills::cheapest(self.game)?);
+        let (_, ore) = skills::payer(self.game)?;
+        let dear = ore < price;
+        let text = if dear { signed(ore - price) } else { price.to_string() };
+        Some(Stand {
+            column: Column {
+                sign: Some(sprite(Sheet::SignsBig, "skills")),
+                state: if dear { Look::Waits } else { Look::Ready },
+                tag: Some(Tag { price: vec![small("ore"), Piece::text(text)], change: Vec::new() }),
+                ..plain(zones)
+            },
+            height: if dear { column::down } else { column::up }(zones.big, zones.bottom),
+            name: "Skills",
+            press: Some(Press::Skills),
+            front: None,
+        })
+    }
+
     fn stands(&self, zones: &Zones) -> [Option<Stand>; 5] {
-        if !self.own_turn() {
+        if !self.own_turn() || self.way == Way::Taken {
             return [const { None }; 5];
         }
         let [one, two, three] = match self.chosen {
             Some(_) => self.purchases(zones),
-            None => Loss::ALL.map(|loss| self.loss(zones, loss)),
+            None => {
+                let [one, two, three] = Loss::ALL.map(|loss| self.loss(zones, loss));
+                let way = if self.way == Way::Open { self.skills(zones) } else { None };
+                [one, two.or(way), three]
+            }
         };
         [Some(self.undo(zones)), one, two, three, Some(self.end(zones))]
     }
@@ -418,7 +457,8 @@ impl View<'_> {
             next: next.energy,
         };
         let mut stocks = Vec::new();
-        if !self.game.state().allow.is_empty() {
+        let state = self.game.state();
+        if !state.allow.is_empty() || !state.skills.is_empty() {
             stocks.push(("Ore", ore));
         }
         if self.knows_energy() {
@@ -721,13 +761,13 @@ struct Edges {
 
 impl Place for Edges {
     fn input(&mut self, shared: &mut Shared, input: Input) {
-        let view = View { game: &self.game, chosen: self.chosen, buying: self.buying };
+        let view = View { game: &self.game, chosen: self.chosen, buying: self.buying, way: Way::Open };
         self.hud.touch(&view, &Zones::new(&shared.screen), input);
     }
 
     fn frame(&mut self, shared: &mut Shared, seconds: f64, picture: &mut Picture) -> Frame {
         let zones = Zones::new(&shared.screen);
-        let view = View { game: &self.game, chosen: self.chosen, buying: self.buying };
+        let view = View { game: &self.game, chosen: self.chosen, buying: self.buying, way: Way::Open };
         let moves = self.hud.step(&view, &zones, seconds, shared.still);
         picture.tones.fill(Tone::Glacier);
         self.hud.draw(picture, &view, &zones);
@@ -735,7 +775,7 @@ impl Place for Edges {
     }
 
     fn controls(&self, shared: &Shared) -> Vec<Control> {
-        let view = View { game: &self.game, chosen: self.chosen, buying: self.buying };
+        let view = View { game: &self.game, chosen: self.chosen, buying: self.buying, way: Way::Open };
         self.hud.controls(&view, &Zones::new(&shared.screen))
     }
 }
@@ -818,7 +858,7 @@ mod tests {
     #[test]
     fn a_tap_says_what_it_asks_for() {
         let edges = edges(&red_and_blue("9 7", READY, ""), Some(38), BASE);
-        let view = View { game: &edges.game, chosen: edges.chosen, buying: None };
+        let view = View { game: &edges.game, chosen: edges.chosen, buying: None, way: Way::Open };
         let hud = &mut Hud::new();
         for (place, press) in [
             ((10, 520), Press::Undo),
@@ -840,7 +880,7 @@ mod tests {
         let levels = campaign();
         let names = |level: usize, chosen: fn(&Match) -> Chosen| {
             let game = Match::start(&levels[level - 1]);
-            let view = View { game: &game, chosen: Some(chosen(&game)), buying: None };
+            let view = View { game: &game, chosen: Some(chosen(&game)), buying: None, way: Way::Open };
             let controls = Hud::new().controls(&view, &Zones::new(&PHONE));
             let first = |control: Control| control.name.split(' ').next().unwrap().to_owned();
             controls.into_iter().map(first).collect::<Vec<_>>()
@@ -856,7 +896,7 @@ mod tests {
     #[test]
     fn end_rises_then_light_climbs_then_the_ring() {
         let edges = edges(&red_and_blue("2 7", "red rank1 8! 41!\nred rank2 42!", ""), Some(38), None);
-        let view = View { game: &edges.game, chosen: None, buying: None };
+        let view = View { game: &edges.game, chosen: None, buying: None, way: Way::Open };
         let (mut hud, zones) = (Hud::new(), Zones::new(&PHONE));
         let mut seen = Vec::new();
         for _ in 0..3 {

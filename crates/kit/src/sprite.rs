@@ -51,6 +51,9 @@ pub enum Look {
     Out,
     Off,
     OffOnNight,
+    /// On a slim column: its skill is learnt, or cannot be learnt now.
+    Learnt,
+    Closed,
 }
 
 impl Look {
@@ -64,6 +67,8 @@ impl Look {
             Look::Out => [S, S, G, W, S],
             Look::Off => [S, S, G, G, S],
             Look::OffOnNight => [N, N, S, S, S],
+            Look::Learnt => [N, S, G, Tone::side(side), Tone::side(side)],
+            Look::Closed => [N, S, S, G, S],
         };
         Some(tones[column])
     }

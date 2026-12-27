@@ -5,8 +5,8 @@ use std::collections::VecDeque;
 
 use rivals::Mind;
 use rules::{
-    Command, Cover, Event, Forecast, Level, Purchase, Rank, Realm, Refusal, Rival, Side, State, TileId,
-    Useful, apply, forecast, needs, neighbours, price, reach, realms, useful,
+    Command, Cover, Event, Forecast, Level, Purchase, Rank, Realm, Refusal, Rival, Side, Skill, State,
+    TileId, Useful, apply, forecast, needs, neighbours, price, reach, realms, useful,
 };
 
 /// Who holds the device.
@@ -59,10 +59,32 @@ pub struct Answers {
     ways: Vec<Option<Ways>>,
 }
 
-/// A realm and what each thing the level allows costs there.
+/// A realm and what each thing the side can buy costs there.
 pub struct Holding {
     pub realm: Realm,
     pub prices: Vec<(Purchase, i32)>,
+}
+
+/// What the skills of 1.0 open.
+const OPENS: [(Skill, Purchase); 4] = [
+    (Skill::Rank2, Purchase::Rank2),
+    (Skill::Rank3, Purchase::Rank3),
+    (Skill::Panels, Purchase::Panels),
+    (Skill::Drill, Purchase::Drill),
+];
+
+/// Whether this level has the thing, at once or once it is learnt.
+pub fn knows(state: &State, what: Purchase) -> bool {
+    state.allow.contains(&what) || OPENS.iter().any(|(by, opens)| *opens == what && state.skills.contains(by))
+}
+
+/// What the side to move can buy at all: R-SKL-02.
+fn things(state: &State) -> Vec<Purchase> {
+    let listed = |what: &Purchase| OPENS.iter().any(|(by, opens)| opens == what && state.skills.contains(by));
+    let mut things: Vec<Purchase> = state.allow.iter().copied().filter(|what| !listed(what)).collect();
+    let learnt = OPENS.iter().filter(|(by, _)| state.learnt[state.side as usize].contains(by));
+    things.extend(learnt.map(|(_, opens)| opens));
+    things
 }
 
 /// Where a unit can go. For a rival's unit: on its next turn.
@@ -240,9 +262,10 @@ impl Answers {
     fn new(state: &State) -> Answers {
         let forecast = forecast(state);
         let dark = |event: &Event| if let Event::Dark { at, .. } = event { Some(*at) } else { None };
+        let things = things(state);
         let holding = |realm: Realm| {
             let price = |&what| Some((what, price(state, what, realm.tiles[0])?));
-            Holding { prices: state.allow.iter().filter_map(price).collect(), realm }
+            Holding { prices: things.iter().filter_map(price).collect(), realm }
         };
         Answers {
             useful: useful(state),

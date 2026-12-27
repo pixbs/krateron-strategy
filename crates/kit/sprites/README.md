@@ -42,3 +42,5 @@ Other tones for the same sprite, no second drawing:
 | out | s | s | g | w | s | what is not there yet, or no more. Only the top, the side stays |
 | off | s | s | g | g | s | a sign on a plate that is off |
 | off on night | n | n | s | s | s | a sign below that plate |
+| learnt | n | s | g | o | o | a sign on a slim pipe, the skill is learnt |
+| closed | n | s | s | g | s | the same, it cannot be learnt now |

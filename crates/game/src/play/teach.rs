@@ -100,6 +100,11 @@ impl Teach {
         }
     }
 
+    /// The line of a level that has just begun keeps its places.
+    pub fn is_first(&self) -> bool {
+        self.fresh && self.shown && !self.line.is_empty()
+    }
+
     /// Goes on by some seconds. True if the line came or a turn was held for the first time.
     pub fn step(&mut self, game: &Match, seconds: f64) -> bool {
         if !own_turn(game) {

@@ -188,6 +188,8 @@ pub enum State {
     Dark,
     /// What stands on it is no more.
     Lost,
+    /// It can be pressed, but not paid: only its tag is off.
+    Waits,
 }
 
 #[derive(Clone, Debug)]
@@ -205,6 +207,8 @@ pub struct Column {
     pub light: i32,
     pub side: u8,
     pub tag: Option<Tag>,
+    /// How far the tag has sunk.
+    pub sunk: i32,
     /// Whether the screen has big letters.
     pub big: bool,
 }
@@ -220,6 +224,7 @@ impl Column {
             light: 0,
             side: 0,
             tag: None,
+            sunk: 0,
             big,
         }
     }
@@ -237,7 +242,7 @@ impl Column {
             }
         }
         match self.state {
-            State::Ready => {}
+            State::Ready | State::Waits => {}
             State::Dark => self.fade(picture, x, front, Look::Dark, "side-dark"),
             State::Lost => self.fade(picture, x, front, Look::Out, "plain"),
         }
@@ -257,7 +262,8 @@ impl Column {
             sign.draw(picture, x + 26 - (sign.width + 1) / 2, front - 17 - sign.height / 2, ink);
         }
         if let Some(tag) = &self.tag {
-            tag.draw(picture, x + 26, front + 3, self.big, self.state == State::Dark, self.side);
+            let off = matches!(self.state, State::Dark | State::Waits);
+            tag.draw(picture, x + 26, front + 3 + self.sunk, self.big, off, self.side);
         }
     }
 
