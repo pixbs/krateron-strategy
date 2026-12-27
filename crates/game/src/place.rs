@@ -7,7 +7,7 @@ use rules::{FREE, Free, Level, campaign};
 use crate::play::hud::Zones;
 use crate::play::stage::Room;
 use crate::save::Save;
-use crate::{Control, Input, Output, Screen, guide, levels, play, title};
+use crate::{Control, Input, Output, Screen, free, guide, levels, play, title};
 
 /// One place: it takes touches, draws itself and says where to go next.
 pub(crate) trait Place {
@@ -92,6 +92,11 @@ impl Shared {
         self.levels.extend(free.map(Free::level));
     }
 
+    /// The free planet behind the campaign.
+    pub fn free(&self) -> Option<Free> {
+        self.levels.last().and_then(|level| Free::of(level.id))
+    }
+
     /// Whether things move, by the setting or, as long as nobody touched it, by the system.
     pub fn motion(&self) -> bool {
         self.save.settings.motion.unwrap_or(!self.calm)
@@ -117,6 +122,8 @@ pub(crate) enum Go {
     Title,
     /// Where a level is chosen.
     Map,
+    /// A planet without a name.
+    Free,
     /// A level from its start, by its number.
     Play {
         level: u32,
@@ -133,6 +140,9 @@ pub(crate) enum Go {
 pub(crate) fn open(go: Go, shared: &Shared) -> Box<dyn Place> {
     match go {
         Go::Title => Box::new(title::Title::new(shared)),
+        Go::Free => Box::new(free::FreePlay::new(shared)),
+        // A free match leads back to where it was set up.
+        Go::Map if shared.free().is_some() => Box::new(free::FreePlay::new(shared)),
         // Without a place that waits, as in a scene, back leads to the map.
         Go::Map | Go::Back => Box::new(levels::Levels::new(&shared.levels, &shared.save)),
         Go::Play { level, hard } => Box::new(play::Play::start(level, hard)),

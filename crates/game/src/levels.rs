@@ -1,33 +1,24 @@
-//! Choosing a level: 23 pipes under a finger and one for free play, the planets above them.
+//! Choosing a level: 23 pipes under a finger and one that leads to free play, the planets above them.
 
 use std::collections::BTreeMap;
 
 use kit::column::{self, Column};
 use kit::sprite::{Sheet, Sprite};
 use kit::{Picture, Tone, motion, text};
-use planet::Frame as Space;
 use planet::build::marks::Marks;
 use rules::{Cover, FREE, Free, Level, Side, State, campaign};
 
-use crate::free::{Did, Item, Setup};
+use crate::free::{Finger, NEARER, SHOWN, SUNK, Setup, Shot, TURN, eased, inside, nearer, speed};
 use crate::match_::PLAYER;
 use crate::place::{Frame, Go, Place, Shared, room, square};
 use crate::play::hud::Zones;
-use crate::play::stage::{Room, Stage};
+use crate::play::stage::Stage;
 use crate::save::Save;
 use crate::scenes::Scene;
 use crate::{Control, Input, Key, Sound};
 
 /// Pictures a second of what follows a finger.
 const QUICK: f64 = 60.;
-/// Degrees a second: once around in a minute.
-const TURN: f64 = 6.;
-/// Radius of a planet that is seen whole, as a part of the square it lies in.
-const RADIUS: f64 = 0.46;
-/// Milliseconds until the chosen planet lies as the match opens.
-const NEARER: f64 = 600.;
-/// Points a finger may move and it is still a tap.
-const SLACK: f32 = 8.;
 /// So far below the edge a column has nothing left to see.
 const GONE: i32 = 50;
 
@@ -39,21 +30,6 @@ struct Seen {
     stage: Option<Stage>,
     /// How it looks at first, beside the one in hand and in hand.
     shots: [Option<Shot>; 2],
-}
-
-/// A planet that is painted once and kept.
-struct Shot {
-    /// Of the square, and what stands out above it.
-    size: i32,
-    above: i32,
-    picture: Picture,
-    sky: Vec<bool>,
-}
-
-struct Finger {
-    id: u32,
-    from: (i32, i32),
-    drags: bool,
 }
 
 pub(crate) struct Levels {
@@ -78,8 +54,6 @@ pub(crate) struct Levels {
     begun: bool,
     /// The finger moved since the last picture.
     busy: bool,
-    /// The columns of free play, when its pipe was tapped.
-    setup: Option<Setup>,
 }
 
 impl Levels {
@@ -88,18 +62,7 @@ impl Levels {
         let place = |id: u32| levels.iter().position(|level| level.id == id);
         let next = || levels.iter().position(|level| !save.won.contains_key(&level.id));
         let hand = save.playing.as_ref().and_then(|left| place(left.level())).or_else(next);
-        // A free match leads back to where it was set up, with the next planet if it was won.
-        let played = levels.last().and_then(|level| Free::of(level.id));
-        let left =
-            played.filter(|free| save.playing.as_ref().is_some_and(|game| game.level() == free.number()));
-        let free = left.unwrap_or(save.free);
-        let levels: Vec<Level> = levels.iter().filter(|level| level.id < FREE).cloned().collect();
-        let mut new = Self::at(&levels, &save.won, hand.unwrap_or(levels.len()), free);
-        if played.is_some() {
-            new.hand = levels.len();
-            new.setup = Some(Setup::new(free));
-        }
-        new
+        Self::at(levels, &save.won, hand.unwrap_or(levels.len()), save.free)
     }
 
     fn at(levels: &[Level], won: &BTreeMap<u32, State>, hand: usize, free: Free) -> Self {
@@ -128,7 +91,6 @@ impl Levels {
             leaves: None,
             begun: false,
             busy: false,
-            setup: None,
         }
     }
 
@@ -154,54 +116,18 @@ impl Levels {
             return;
         }
         shared.output.sounds.push(Sound::Tap);
-        let free = Free::of(seen.level.id);
-        if let (Some(free), None) = (free, &self.setup) {
-            self.setup = Some(Setup::new(free));
+        if seen.level.id < FREE {
+            seen.begin();
+        } else {
             self.turned = [None, None, None];
-            return;
         }
-        seen.begin();
-        shared.set_free(free);
-        // What comes next is kept with the match that begins.
-        shared.save.free = free.map_or(shared.save.free, Setup::next);
         self.finger = None;
         self.leaves = Some(0.);
-    }
-
-    /// What a tap or a key did in free play.
-    fn did(&mut self, did: Did, shared: &mut Shared) {
-        let Some(setup) = &self.setup else { return };
-        match did {
-            Did::Nothing => {}
-            Did::Closed => shared.output.sounds.push(Sound::No),
-            Did::Chose => shared.output.sounds.push(Sound::Choose),
-            Did::Other => {
-                shared.output.sounds.push(Sound::Choose);
-                let free = setup.free;
-                let Some(seen) = self.row.last_mut() else { return };
-                *seen = Seen { level: free.level(), open: true, won: None, stage: None, shots: [None, None] };
-                self.turned = [None, None, None];
-                self.time = 0.;
-            }
-            Did::Play => self.play(shared),
-            Did::Levels => {
-                shared.output.sounds.push(Sound::Tap);
-                self.setup = None;
-                self.highs.fill(-f64::from(GONE));
-            }
-        }
-    }
-
-    /// What of free play lies under a place.
-    fn item(&self, zones: &Zones, spot: (i32, i32)) -> Option<Item> {
-        let items = self.setup.as_ref()?.items(zones);
-        items.into_iter().find(|(_, place)| inside(*place, spot)).map(|(item, _)| item)
     }
 
     /// The level of a slot: right, left, in hand.
     fn slot(&self, slot: usize) -> Option<usize> {
         match slot {
-            0 | 1 if self.setup.is_some() => None,
             0 => Some(self.hand + 1).filter(|level| *level < self.row.len()),
             1 => self.hand.checked_sub(1),
             _ => Some(self.hand),
@@ -241,14 +167,6 @@ impl Levels {
     }
 
     fn tap(&mut self, zones: &Zones, spot: (i32, i32), shared: &mut Shared) {
-        if self.setup.is_some() {
-            let item = self.item(zones, spot);
-            if let (Some(setup), Some(item)) = (&mut self.setup, item) {
-                let did = setup.tap(item, zones);
-                self.did(did, shared);
-            }
-            return;
-        }
         let planet = (0..3).rev().find(|slot| {
             let [x, y, size] = square(zones, *slot);
             let (across, down) = (2 * (spot.0 - x) - size, 2 * (spot.1 - y) - size);
@@ -343,14 +261,6 @@ impl Levels {
         }
         let [_, y, size] = square(zones, 2);
         let below = if zones.upright { 24 } else { 6 };
-        if let Some(setup) = &self.setup {
-            let held = self.finger.as_ref().filter(|finger| !finger.drags);
-            setup.draw(picture, zones, held.and_then(|finger| self.item(zones, finger.from)), None);
-            if let Some(ms) = setup.sinks().filter(|_| setup.begins()) {
-                self.columns(picture, zones, Some(ms));
-            }
-            return;
-        }
         let title = &self.row[self.hand].level.title;
         text::centred(picture, title, zones.width / 2, y + size + below, true, Tone::Night);
         self.columns(picture, zones, None);
@@ -390,24 +300,7 @@ impl Levels {
 
     /// The columns sink, the planets beside it go aside, and this one comes to where the match has it.
     fn leave(&mut self, picture: &mut Picture, zones: &Zones, ms: f64) {
-        let part = (ms / NEARER).min(1.);
-        let part = part * part * (3. - 2. * part);
-        let [x, y, size] = square(zones, 2);
-        let (from, to) = (room(size, zones), Room::of(zones));
-        let way = |a: f64, b: f64| a + (b - a) * part;
-        let pixels = |a: usize, b: usize| way(a as f64, b as f64).round() as usize;
-        let shown = Room {
-            frame: Space {
-                width: pixels(from.frame.width, to.frame.width),
-                height: pixels(from.frame.height, to.frame.height),
-                above: way(from.frame.above, to.frame.above).round(),
-                below: way(from.frame.below, to.frame.below).round(),
-            },
-            ..to
-        };
-        let left = way(x.into(), to.x.into()).round() as i32;
-        let top = way(f64::from(y) - from.frame.above, to.y.into()).round() as i32;
-        let east = (self.time * TURN + 180.).rem_euclid(360.) - 180.;
+        let part = eased(ms);
         picture.tones.fill(Tone::Glacier);
         for (slot, aside) in [(0, 1.), (1, -1.)] {
             let Some(level) = self.slot(slot) else { continue };
@@ -418,13 +311,20 @@ impl Levels {
             }
         }
         if let Some(stage) = &mut self.row[self.hand].stage {
-            stage.aside(east * (1. - part), part);
-            Shot::take(stage, shown).draw(picture, left, top + shown.frame.above as i32);
+            nearer(stage, picture, zones, ms, self.time);
         }
-        match &self.setup {
-            Some(setup) => setup.draw(picture, zones, None, Some(ms)),
-            None => self.columns(picture, zones, Some(ms)),
+        self.columns(picture, zones, Some(ms));
+    }
+
+    /// The columns sink, and the planet of free play stays where it is.
+    fn free(&self, picture: &mut Picture, zones: &Zones, free: Free, ms: f64) {
+        picture.tones.fill(Tone::Glacier);
+        if let Some(shot) = &self.row[self.hand].shots[1] {
+            let [x, y, _] = square(zones, 2);
+            shot.draw(picture, x, y);
         }
+        Setup::new(free).draw_number(picture, zones);
+        self.columns(picture, zones, Some(ms));
     }
 }
 
@@ -477,59 +377,8 @@ impl Seen {
     }
 }
 
-impl Shot {
-    fn take(stage: &mut Stage, room: Room) -> Shot {
-        stage.step(0., room, true);
-        let mut picture = Picture::new(room.frame.width, room.frame.height, Tone::Glacier);
-        stage.draw(&mut picture);
-        let sky = sky(&picture);
-        Shot { size: picture.width as i32, above: room.frame.above as i32, picture, sky }
-    }
-
-    /// `x`, `y`: of the square.
-    fn draw(&self, picture: &mut Picture, x: i32, y: i32) {
-        for (i, tone) in self.picture.tones.iter().enumerate().filter(|(i, _)| !self.sky[*i]) {
-            let (across, down) = ((i % self.picture.width) as i32, (i / self.picture.width) as i32);
-            picture.set(x + across, y - self.above + down, *tone);
-        }
-    }
-}
-
-/// Which pixels are the sky around a planet: all of its tone that lead to the edge.
-fn sky(picture: &Picture) -> Vec<bool> {
-    let (wide, high) = (picture.width, picture.height);
-    let mut sky = vec![false; wide * high];
-    let edge =
-        |i: &usize| i.is_multiple_of(wide) || i % wide == wide - 1 || i / wide == 0 || i / wide == high - 1;
-    let mut open: Vec<usize> = (0..sky.len()).filter(edge).collect();
-    while let Some(i) = open.pop() {
-        if sky[i] || picture.tones[i] != Tone::Glacier {
-            continue;
-        }
-        sky[i] = true;
-        let (x, y) = (i % wide, i / wide);
-        let beside = [
-            (x > 0, i.wrapping_sub(1)),
-            (x + 1 < wide, i + 1),
-            (y > 0, i.wrapping_sub(wide)),
-            (y + 1 < high, i + wide),
-        ];
-        open.extend(beside.into_iter().filter(|(there, _)| *there).map(|(_, i)| i));
-    }
-    sky
-}
-
-/// Pixels a second that the middle of a planet of this size goes.
-fn speed(size: i32) -> f64 {
-    TURN.to_radians() * RADIUS * f64::from(size)
-}
-
 fn whole(high: f64) -> i32 {
     high.round() as i32
-}
-
-fn inside([left, top, width, height]: [i32; 4], (x, y): (i32, i32)) -> bool {
-    (left..left + width).contains(&x) && (top..top + height).contains(&y)
 }
 
 fn sprite(sheet: Sheet, name: &str) -> &'static Sprite {
@@ -550,9 +399,8 @@ impl Place for Levels {
             Input::Move { id, x, y } => {
                 let Some(finger) = self.finger.as_mut().filter(|finger| finger.id == id) else { return };
                 let (x, y) = zones.pixel(x, y);
-                let far = (x - finger.from.0).abs().max((y - finger.from.1).abs());
-                finger.drags |= far as f32 * zones.points > SLACK;
-                if finger.drags && self.setup.is_none() {
+                finger.go((x, y), &zones);
+                if finger.drags {
                     self.busy = true;
                     let (count, last) = (self.row.len() as f64, self.row.len() - 1);
                     let along = (f64::from(x) + 0.5) / f64::from(zones.width) * count;
@@ -567,11 +415,6 @@ impl Place for Levels {
                     self.tap(&zones, finger.from, shared);
                 }
             }
-            Input::Key(key) if let Some(setup) = &mut self.setup => {
-                let did = setup.key(key, &zones);
-                self.did(did, shared);
-            }
-            Input::Hover { .. } | Input::Wheel { .. } if self.setup.is_some() => {}
             Input::Hover { x, y } => {
                 self.over = self.column(&zones, zones.pixel(x, y)) == Some(self.hand);
             }
@@ -594,15 +437,17 @@ impl Place for Levels {
         let (zones, still) = (Zones::new(&shared.screen), shared.still);
         if let Some(ms) = &mut self.leaves {
             *ms = if still { NEARER } else { *ms + seconds * 1000. };
-            let ms = *ms;
-            self.leave(picture, &zones, ms);
-            let go = (ms >= NEARER).then_some(Go::Play { level: self.row[self.hand].level.id, hard: false });
+            let (ms, level) = (*ms, self.row[self.hand].level.id);
+            let go = if let Some(free) = Free::of(level) {
+                self.free(picture, &zones, free, ms);
+                (ms >= SUNK).then_some(Go::Free)
+            } else {
+                self.leave(picture, &zones, ms);
+                (ms >= NEARER).then_some(Go::Play { level, hard: false })
+            };
             return Frame { fresh: true, next: Some(0.), go };
         }
-        let moved = match &mut self.setup {
-            Some(setup) => setup.step(seconds, still),
-            None => self.follow(&zones, seconds, still),
-        };
+        let moved = self.follow(&zones, seconds, still);
         let first = !std::mem::replace(&mut self.begun, true);
         // To build a planet takes as long as a few pictures: it waits until the finger rests.
         let busy = std::mem::take(&mut self.busy);
@@ -610,8 +455,7 @@ impl Place for Levels {
         let mut fresh = shared.stale || moved || painted;
         let mut next = (fresh || busy).then_some(0.);
         if !moved && !painted && self.finger.is_none() {
-            // The setup of free play shows no other planet.
-            if self.setup.is_none() && self.ahead(&zones) {
+            if self.ahead(&zones) {
                 next = Some(0.);
             } else if !still {
                 self.time += seconds;
@@ -626,9 +470,6 @@ impl Place for Levels {
     }
 
     fn said(&self, _shared: &Shared) -> Vec<String> {
-        if let Some(setup) = &self.setup {
-            return vec![setup.said()];
-        }
         let Seen { level, open, won, .. } = &self.row[self.hand];
         let state = if won.is_some() {
             "won"
@@ -645,9 +486,6 @@ impl Place for Levels {
 
     fn controls(&self, shared: &Shared) -> Vec<Control> {
         let zones = Zones::new(&shared.screen);
-        if let Some(setup) = &self.setup {
-            return setup.controls(&zones);
-        }
         let control = |(level, seen): (usize, &Seen)| Control {
             name: if level == self.hand { "Play".into() } else { seen.level.title.clone() },
             place: self.place(&zones, level),
@@ -661,19 +499,7 @@ impl Place for Levels {
 fn scene(won: usize, hand: usize) -> Box<dyn Place> {
     let levels = campaign();
     let ends = levels[..won].iter().map(|level| (level.id, end(level))).collect();
-    Box::new(Levels::at(&levels, &ends, hand, FIRST))
-}
-
-/// What the scenes and the tests set up.
-const FIRST: Free = Free { size: 5, rivals: 2, sharp: 3, planet: 471 };
-
-/// Free play is set up, or a number is typed in and has these digits so far.
-fn free(typed: Option<&[u32]>) -> Box<dyn Place> {
-    let levels = campaign();
-    let ends = levels.iter().map(|level| (level.id, end(level))).collect();
-    let mut place = Levels::at(&levels, &ends, levels.len(), FIRST);
-    place.setup = Some(Setup::typing(FIRST, typed));
-    Box::new(place)
+    Box::new(Levels::at(&levels, &ends, hand, SHOWN))
 }
 
 /// An end as a player could leave it: all land red, with panels and drills on it.
@@ -696,13 +522,12 @@ pub(crate) const SCENES: &[Scene] = &[
     ("levels-won", || scene(13, 10)),
     ("levels-closed", || scene(3, 12)),
     ("levels-last", || scene(22, 22)),
-    ("free", || free(None)),
-    ("free-number", || free(Some(&[5, 2]))),
 ];
 
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::play::stage::Room;
     use crate::{Game, Screen};
 
     const PHONE: Screen = Screen { width: 1170, height: 2532, density: 3., covered: [47., 0., 34., 0.] };
@@ -712,7 +537,7 @@ mod tests {
         let ends = levels[..won].iter().map(|level| (level.id, end(level))).collect();
         let mut shared = Shared::new(None);
         shared.screen = PHONE;
-        (Levels::at(&levels, &ends, hand, FIRST), shared, PHONE.picture())
+        (Levels::at(&levels, &ends, hand, SHOWN), shared, PHONE.picture())
     }
 
     #[test]
