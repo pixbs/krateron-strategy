@@ -140,22 +140,18 @@ impl Ending {
     pub fn of(shared: &mut Shared) -> Option<Self> {
         let game = shared.save.playing.as_ref()?;
         let winner = game.winner()?;
-        let (level, state) = (game.level(), game.state().clone());
-        let name = find(&shared.levels, level)?.title.clone();
-        let free = level >= FREE;
-        let last = !free && shared.levels.iter().all(|known| known.id <= level || known.id >= FREE);
+        let (level, state) = (find(&shared.levels, game.level())?, game.state().clone());
+        let last = shared.levels.iter().rfind(|known| known.id < FREE);
+        let last = last.is_some_and(|last| last.id == level.id);
         let won = winner == PLAYER;
         if won {
-            if !free && shared.save.won.get(&level).is_none_or(|before| state.turn < before.turn) {
-                shared.save.won.insert(level, state.clone());
-            }
-            shared.save.playing = None;
+            shared.save.win(level);
             shared.output.save = Some(shared.save.to_string());
         }
         shared.output.sounds.push(if won { Sound::Win } else { Sound::Loss });
         Some(Self {
-            level,
-            name,
+            level: level.id,
+            name: level.title.clone(),
             winner,
             rings: if won { rings(&state) } else { Vec::new() },
             state,
