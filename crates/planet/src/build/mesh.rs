@@ -195,10 +195,10 @@ impl Maker {
         self.mesh.panes.push(Pane { at, normal, tile: self.tile });
     }
 
-    /// A drawing that stands on a place of the ground: the one for near, the one for far away.
-    pub fn stamp(&mut self, [x, y]: Point2, near: &'static Drawing, far: &'static Drawing) {
+    /// A drawing that stands on a place of the ground: large, near and far.
+    pub fn stamp(&mut self, [x, y]: Point2, sizes: [&'static Drawing; 3]) {
         let at = small(self.ground.at([x, y, 0.]));
-        self.mesh.stamps.push(Stamp { at, tile: self.tile, near, far });
+        self.mesh.stamps.push(Stamp { at, tile: self.tile, sizes });
     }
 
     /// A direction in the frame of the tile as one in space.

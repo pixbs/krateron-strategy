@@ -99,9 +99,9 @@ fn colour(character: u8) -> Option<Colour> {
     b"nsgwo".iter().position(|c| *c == character).map(|i| Colour::ALL[i])
 }
 
-/// The near and the far drawing of a name.
-pub(super) fn pair(name: &str) -> [&'static Drawing; 2] {
-    ["near", "far"].map(|size| {
+/// The large, the near and the far drawing of a name.
+pub(super) fn sizes(name: &str) -> [&'static Drawing; 3] {
+    ["near", "near", "far"].map(|size| {
         let is =
             |d: &&(String, Drawing)| d.0.strip_prefix(size).and_then(|n| n.strip_prefix('-')) == Some(name);
         &DRAWINGS.iter().find(is).expect("a drawing of this name").1
@@ -123,9 +123,8 @@ pub(super) fn spot(world: &World, id: usize) -> Point2 {
 }
 
 /// Where the feet of a unit stand on its tile, and how many pixels above them its drawing begins.
-pub(super) fn head(world: &World, id: usize, near: bool) -> Option<(Point2, i32)> {
-    let [close, away] = drawings(world.sites[id].unit?);
-    Some((spot(world, id), if near { close } else { away }.from[1]))
+pub(super) fn head(world: &World, id: usize, size: usize) -> Option<(Point2, i32)> {
+    Some((spot(world, id), drawings(world.sites[id].unit?)[size].from[1]))
 }
 
 /// Every unit on its tile.
@@ -138,14 +137,13 @@ pub fn units(world: &World, maker: &mut Maker) {
 }
 
 pub(super) fn unit(world: &World, maker: &mut Maker, id: usize, unit: Unit) {
-    let [near, far] = drawings(unit);
-    maker.on(&world.tiles[id]).stamp(spot(world, id), near, far);
+    maker.on(&world.tiles[id]).stamp(spot(world, id), drawings(unit));
 }
 
-/// The near and the far drawing of a unit.
-pub(super) fn drawings(Unit { rank, pose }: Unit) -> [&'static Drawing; 2] {
+/// The large, the near and the far drawing of a unit.
+pub(super) fn drawings(Unit { rank, pose }: Unit) -> [&'static Drawing; 3] {
     let lies = |done| if done { "done" } else { "ready" };
-    pair(&match pose {
+    sizes(&match pose {
         Pose::Ready(i) => format!("{rank}-ready-{i}"),
         Pose::Done => format!("{rank}-done-0"),
         Pose::Walking(i) => format!("{rank}-walk-{i}"),

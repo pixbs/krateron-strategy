@@ -91,7 +91,7 @@ fn a_stamp_is_there_by_day_and_night_but_not_behind_the_planet() {
     let bare = draw(Vec::new());
     let mut seen = [0; 2];
     for (id, tile) in world.planet.tiles.iter().enumerate() {
-        let picture = draw(vec![Stamp { at: tile.mid, tile: id as u16, near: &STONE, far: &STONE }]);
+        let picture = draw(vec![Stamp { at: tile.mid, tile: id as u16, sizes: [&STONE; 3] }]);
         let there = picture.tones != bare.tones;
         let front = tile.up.dot((camera.eye - tile.mid).unit()) > 0.;
         assert!(front || !there, "tile {id} lies behind the planet");

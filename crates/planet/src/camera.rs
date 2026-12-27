@@ -9,6 +9,9 @@ const HALF_LENS: f64 = 0.221_694_662_642_939_88;
 const AIR: f64 = 9.;
 /// From so many pixels per unit the near drawing starts, and it stays until they fall below the second number.
 const FINE: [f64; 2] = [1.8, 1.62];
+/// The same for the large drawings of units, and from where their near ones start.
+const LARGE: [f64; 2] = [2.7, 2.5];
+const CLOSE: f64 = 2.2;
 /// How far the smallest planet is turned to the side, and how far it moves down for the city on it.
 const SIDE: f64 = 0.62;
 const TALL: f64 = 6.;
@@ -73,6 +76,8 @@ pub struct Camera {
     pub scale: f32,
     /// Whether this is near enough for the near drawing.
     pub near: bool,
+    /// Which drawing of a unit is seen: 0 the large one, 1 the near one, 2 the far one.
+    pub size: usize,
     pub(crate) upright: f32,
     pub(crate) net: f32,
     pub width: usize,
@@ -132,6 +137,11 @@ impl Camera {
             shift: (shift + 0.5).floor() as f32,
             scale: scale as f32,
             near: scale >= FINE[usize::from(last.is_some_and(|c| c.near))],
+            size: match scale {
+                s if s >= LARGE[usize::from(last.is_some_and(|c| c.size == 0))] => 0,
+                s if s >= CLOSE => 1,
+                _ => 2,
+            },
             upright: (((1. - k) * 3.).clamp(0., 1.) * 0.75) as f32,
             net: (1. - THIN * ((scale - from) / (FINE[0] - from)).clamp(0., 1.)) as f32,
             width: frame.width,

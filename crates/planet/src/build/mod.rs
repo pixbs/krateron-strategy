@@ -239,7 +239,8 @@ impl Globe {
 
     /// The highest pixel of what stands on a tile: of its unit first, for that is what one looks for.
     pub fn top(&self, id: usize) -> Option<[i32; 2]> {
-        if let Some(([x, y], above)) = units::head(&self.world, id, self.detail.near[id]) {
+        let size = self.camera.as_ref()?.size;
+        if let Some(([x, y], above)) = units::head(&self.world, id, size) {
             return self.pixel(id, [x, y, 0.]).map(|[x, y]| [x, y - above]);
         }
         let [x, y] = self.at(id, LOW)?;
