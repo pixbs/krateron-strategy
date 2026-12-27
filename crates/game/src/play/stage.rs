@@ -582,7 +582,7 @@ impl Stage {
             ..from
         };
         let to = ways.into_iter().map(view).find(fits).unwrap_or_else(|| self.control.facing(up, from.zoom));
-        (self.untouched, self.hurry, self.stale) = (false, 1, true);
+        (self.untouched, self.stale) = (false, true);
         self.control.fly(to);
     }
 
