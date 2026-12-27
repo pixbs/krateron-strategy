@@ -3,11 +3,12 @@
 use kit::column::{self, Column, Piece, State as Look, Tag};
 use kit::sprite::Sheet;
 use kit::{Picture, Tone, motion, text};
-use rules::{Level, campaign};
+use rules::{Goal, Level, campaign};
 
 use super::Play;
+use super::hand::Hand;
 use super::hud::Zones;
-use crate::match_::{Match, find};
+use crate::match_::{Match, PLAYER, find};
 use crate::place::{Frame, Go, Place, Shared};
 use crate::save::Settings;
 use crate::scenes::Scene;
@@ -19,11 +20,14 @@ pub(super) const HOLD: &str = "Hold 60% of the land. Three turns.";
 const SINK: i32 = 14;
 /// Low enough that nothing of a column is seen.
 const AWAY: i32 = -50;
+/// So many pixels wide all columns fit side by side.
+const ONE_ROW: i32 = 7 * column::WIDTH;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 enum Item {
     Levels,
     Again,
+    Guide,
     Sound,
     Motion,
     Rival,
@@ -32,9 +36,11 @@ enum Item {
 
 impl Item {
     /// From left to right, as they rise and as Tab goes through them.
-    const ALL: [Item; 6] = [Item::Levels, Item::Again, Item::Sound, Item::Motion, Item::Rival, Item::Play];
+    const ALL: [Item; 7] =
+        [Item::Levels, Item::Again, Item::Guide, Item::Sound, Item::Motion, Item::Rival, Item::Play];
     /// Those that stand behind come first.
-    const DRAWN: [Item; 6] = [Item::Sound, Item::Motion, Item::Rival, Item::Levels, Item::Again, Item::Play];
+    const DRAWN: [Item; 7] =
+        [Item::Sound, Item::Motion, Item::Rival, Item::Levels, Item::Again, Item::Guide, Item::Play];
 }
 
 /// What the place does after an input.
@@ -65,23 +71,20 @@ pub(crate) struct Pause {
 
 /// Left edge, height of a column that is up or neither, and its look.
 fn stand(item: Item, shared: &Shared, zones: &Zones) -> (i32, i32, Column) {
-    let (width, middle) = (zones.width, (zones.width + 1) / 2);
-    let two = width < 312;
+    let width = zones.width;
+    let two = width < ONE_ROW;
     let low = zones.bottom + if two { 12 } else { 0 } + if zones.upright { 8 } else { 0 };
     let up = column::up(zones.big, zones.bottom);
     let back = if two { low + 84 } else { up };
     let front = if two { low } else { column::down(zones.big, zones.bottom) };
-    let first = match () {
-        () if two => 52,
-        () if zones.upright => 104 + (width - 312 + 1) / 2,
-        () => middle - 78,
-    };
+    let first = if two { 52 } else { 156 + (width - ONE_ROW) / 2 };
     let settings = &shared.save.settings;
     let switch = |on, names: [&'static str; 2]| if on { (0, names[0]) } else { (SINK, names[1]) };
     let speed = usize::from(settings.rival.clamp(1, 3)) - 1;
     let (x, height, (sunk, sign), word) = match item {
         Item::Levels => (0, front, (0, "planets"), None),
-        Item::Again => (if two { 78 } else { 52 }, front, (0, "again"), None),
+        Item::Again => (52, front, (0, "again"), None),
+        Item::Guide => (104, front, (0, "guide"), None),
         Item::Sound => (first, back, switch(settings.sound, ["sound", "sound-off"]), Some("Sound")),
         Item::Motion => (first + 52, back, switch(shared.motion(), ["motion", "motion-off"]), Some("Motion")),
         Item::Rival => {
@@ -122,6 +125,32 @@ fn under(shared: &Shared, x: f32, y: f32) -> Option<Item> {
 fn level(shared: &Shared) -> Option<&Level> {
     let id = shared.save.playing.as_ref()?.level();
     find(&shared.levels, id)
+}
+
+/// What wins this match, and how much of it the player has.
+fn goal(game: &Match) -> [String; 2] {
+    let state = game.state();
+    let comes = || Hand::default().view(game).comes();
+    match state.goal {
+        Goal::Land { percent, turns } => {
+            let land = state.tiles.iter().filter(|tile| tile.land).count();
+            let own = state.tiles.iter().filter(|tile| tile.side == Some(PLAYER)).count();
+            let wanted = (percent as usize * land).div_ceil(100);
+            let long = if turns > 1 { format!(" for {turns} turns") } else { String::new() };
+            [format!("Hold {wanted} of {land} tiles{long}."), format!("You hold {own}.")]
+        }
+        Goal::Ore(wanted) => [format!("Make {wanted} ore a turn."), format!("You make {}.", comes().ore)],
+        Goal::Energy(wanted) => {
+            [format!("Make {wanted} energy a turn."), format!("You make {}.", comes().energy)]
+        }
+    }
+}
+
+/// The goal in one row, or in two where it is wider than `room`.
+fn rows(game: &Match, room: i32) -> Vec<String> {
+    let goal = goal(game);
+    let row = goal.join(" ");
+    if text::width(&row, false) <= room { vec![row] } else { goal.into() }
 }
 
 impl Pause {
@@ -191,6 +220,7 @@ impl Pause {
         let settings = &mut shared.save.settings;
         match item {
             Item::Levels => return Paused::Go(Go::Map),
+            Item::Guide => return Paused::Go(Go::Guide),
             Item::Play => {
                 self.leaves = Some(0.0);
                 return Paused::Held;
@@ -235,11 +265,11 @@ impl Pause {
         let (name, line) = if zones.upright { (zones.top + 14, zones.top + 44) } else { (8, 32) };
         if let Some(level) = level(shared) {
             text::centred(picture, &level.title, middle, name, true, Tone::Night);
-            let (first, second) =
-                text::broken(level.line.as_deref().unwrap_or(HOLD), zones.width - 20, false);
-            text::centred(picture, first, middle, line, false, Tone::Night);
-            if let Some(second) = second {
-                text::centred(picture, second, middle, line + text::line_height(false), false, Tone::Night);
+        }
+        if let Some(game) = &shared.save.playing {
+            for (row, words) in rows(game, zones.width - 20).iter().enumerate() {
+                let y = line + row as i32 * text::line_height(false);
+                text::centred(picture, words, middle, y, false, Tone::Night);
             }
         }
         for item in Item::DRAWN {
@@ -280,7 +310,7 @@ impl Pause {
                 Item::Sound => switch("Sound", settings.sound),
                 Item::Motion => switch("Motion", shared.motion()),
                 Item::Rival => format!("Rival {}", settings.rival),
-                Item::Levels | Item::Again | Item::Play => format!("{item:?}"),
+                Item::Levels | Item::Again | Item::Guide | Item::Play => format!("{item:?}"),
             };
             Control { name, place: place(item, shared, zones), on: true }
         };
@@ -338,7 +368,8 @@ mod tests {
         let control = game.controls().into_iter().find(|control| control.name.starts_with(name)).unwrap();
         let [x, y, width, height] = control.place;
         // The upper part: what stands in front hides the lower one.
-        let (x, y) = (((x + width / 2) * 3) as f32, ((y + height.min(40) / 2) * 3) as f32);
+        let scale = game.scale() as i32;
+        let (x, y) = (((x + width / 2) * scale) as f32, ((y + height.min(40) / 2) * scale) as f32);
         game.input(Input::Press { id: 1, x, y });
         game.input(Input::Release { id: 1, x, y });
     }
@@ -350,7 +381,7 @@ mod tests {
             (0..times).for_each(|_| game.input(Input::Key(key)));
             game.frame(0.02).save.unwrap_or_default()
         };
-        press(Key::Next, 3);
+        press(Key::Next, 4);
         assert!(press(Key::Accept, 1).starts_with("sound off\nmotion on\nrival 2\n"));
         press(Key::Next, 1);
         assert!(press(Key::Accept, 1).starts_with("sound off\nmotion off\nrival 2\n"));
@@ -363,16 +394,62 @@ mod tests {
 
     #[test]
     fn a_finger_finds_each_column() {
-        for screen in [PHONE, Screen { width: 1440, height: 900, density: 1.0, covered: [0.0; 4] }] {
+        let screen = |width, height, density| Screen { width, height, density, covered: [0.0; 4] };
+        for screen in [PHONE, screen(1440, 900, 1.0), screen(640, 1136, 2.0), screen(400, 300, 1.0)] {
             let mut game = paused(screen);
             for name in ["Sound", "Motion", "Rival"] {
                 tap(&mut game, name);
             }
-            assert_eq!(names(&game), ["Levels", "Again", "Sound off", "Motion off", "Rival 3", "Play"]);
+            assert_eq!(
+                names(&game),
+                ["Levels", "Again", "Guide", "Sound off", "Motion off", "Rival 3", "Play"]
+            );
             tap(&mut game, "Play");
             game.frame(0.2);
             tap(&mut game, "Pause");
-            assert_eq!(names(&game)[2], "Sound off");
+            assert_eq!(names(&game)[3], "Sound off");
+        }
+    }
+
+    #[test]
+    fn the_guide_leads_back_to_the_match_as_it_was() {
+        let mut game = paused(PHONE);
+        let turn = |game: &mut Game| {
+            game.input(Input::Press { id: 1, x: 390.0, y: 800.0 });
+            game.input(Input::Move { id: 1, x: 200.0, y: 760.0 });
+            game.input(Input::Release { id: 1, x: 200.0, y: 760.0 });
+        };
+        tap(&mut game, "Play");
+        game.frame(0.2);
+        turn(&mut game);
+        game.frame(1.0);
+        tap(&mut game, "Pause");
+        game.frame(1.0);
+        let (picture, controls) = (game.picture().clone(), names(&game));
+        tap(&mut game, "Guide");
+        game.frame(0.1);
+        game.frame(1.0);
+        assert_eq!((names(&game), game.said()), (vec!["Back".to_owned()], "Guide".to_owned()));
+        assert!(game.picture().tones != picture.tones);
+        tap(&mut game, "Back");
+        game.frame(1.0);
+        game.frame(1.0);
+        assert_eq!(names(&game), controls);
+        assert!(game.picture().tones == picture.tones);
+    }
+
+    #[test]
+    fn the_goal_is_told_in_real_numbers() {
+        let levels = campaign();
+        let row = |level: usize| goal(&Match::start(&levels[level])).join(" ");
+        assert_eq!(row(10), "Hold 18 of 30 tiles for 3 turns. You hold 9.");
+        assert_eq!(row(0), "Hold 6 of 6 tiles. You hold 2.");
+        assert!(row(5).starts_with("Make 5 ore a turn. You make "), "{}", row(5));
+        // On the narrowest picture there is.
+        let largest = rules::Free { size: 6, rivals: 3, sharp: 1, planet: 1 }.level();
+        for level in levels.iter().chain([&largest]) {
+            let rows = rows(&Match::start(level), 240);
+            assert!(rows.iter().all(|row| text::width(row, false) <= 240), "{rows:?}");
         }
     }
 

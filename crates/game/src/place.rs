@@ -7,7 +7,7 @@ use rules::{FREE, Free, Level, campaign};
 use crate::play::hud::Zones;
 use crate::play::stage::Room;
 use crate::save::Save;
-use crate::{Control, Input, Output, Screen, levels, play, title};
+use crate::{Control, Input, Output, Screen, guide, levels, play, title};
 
 /// One place: it takes touches, draws itself and says where to go next.
 pub(crate) trait Place {
@@ -124,14 +124,20 @@ pub(crate) enum Go {
     },
     /// The match that was left.
     Left,
+    /// The guide. The place it was opened from waits as it is.
+    Guide,
+    /// To the place that waits.
+    Back,
 }
 
 pub(crate) fn open(go: Go, shared: &Shared) -> Box<dyn Place> {
     match go {
         Go::Title => Box::new(title::Title::new(shared)),
-        Go::Map => Box::new(levels::Levels::new(&shared.levels, &shared.save)),
+        // Without a place that waits, as in a scene, back leads to the map.
+        Go::Map | Go::Back => Box::new(levels::Levels::new(&shared.levels, &shared.save)),
         Go::Play { level, hard } => Box::new(play::Play::start(level, hard)),
         Go::Left => Box::new(play::Play::left()),
+        Go::Guide => Box::new(guide::Guide::default()),
     }
 }
 

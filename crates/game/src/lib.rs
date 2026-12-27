@@ -26,7 +26,7 @@ pub use scenes::scenes;
 pub use screen::Screen;
 pub use sound::Sound;
 
-use place::{Place, Shared};
+use place::{Go, Place, Shared};
 use rules::Level;
 
 /// What a shell tells the game. Places are screen pixels from the upper left.
@@ -114,6 +114,8 @@ pub struct Output {
 pub struct Game {
     shared: Shared,
     place: Box<dyn Place>,
+    /// Where the guide was opened, as long as it is.
+    waits: Option<Box<dyn Place>>,
     picture: Picture,
 }
 
@@ -135,13 +137,13 @@ impl Game {
         let mut shared = Shared::new(None);
         shared.levels.push(level.clone());
         match_::begin(&mut shared, level.id, hard, false);
-        let place = place::open(place::Go::Left, &shared);
+        let place = place::open(Go::Left, &shared);
         Self::at(shared, place)
     }
 
     fn at(shared: Shared, place: Box<dyn Place>) -> Self {
         let picture = shared.screen.picture();
-        Self { shared, place, picture }
+        Self { shared, place, waits: None, picture }
     }
 
     pub fn input(&mut self, input: Input) {
@@ -175,7 +177,10 @@ impl Game {
         let frame = self.place.frame(&mut self.shared, seconds, &mut self.picture);
         self.shared.stale = false;
         if let Some(go) = frame.go {
-            self.place = place::open(go, &self.shared);
+            let waits = self.waits.take().filter(|_| go == Go::Back);
+            let next = waits.unwrap_or_else(|| place::open(go, &self.shared));
+            let before = std::mem::replace(&mut self.place, next);
+            self.waits = (go == Go::Guide).then_some(before);
             self.shared.stale = true;
         }
         let mut output = std::mem::take(&mut self.shared.output);

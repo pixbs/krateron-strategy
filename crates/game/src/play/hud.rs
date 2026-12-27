@@ -468,7 +468,7 @@ impl View<'_> {
     }
 
     /// What the next end of the player's turn brings to all realms together.
-    fn comes(&self) -> Store {
+    pub(super) fn comes(&self) -> Store {
         let state = self.game.state();
         let sum = |events: &[Event]| {
             let mut all = Store::default();
