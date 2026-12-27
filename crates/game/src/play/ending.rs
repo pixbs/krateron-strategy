@@ -100,11 +100,11 @@ pub(crate) struct Ending {
 }
 
 /// What a planet gives, as its plate shows it.
-struct Gift {
+pub(crate) struct Gift {
     stands: &'static Sprite,
     sign: Option<&'static Sprite>,
     side: Side,
-    name: &'static str,
+    pub name: &'static str,
     line: &'static str,
 }
 
@@ -113,7 +113,7 @@ fn sprite(sheet: Sheet, name: &str) -> &'static Sprite {
 }
 
 /// By the word in `Level::gives`. The end gives nothing to use.
-fn gift(word: &str) -> Option<Gift> {
+pub(crate) fn gift(word: &str) -> Option<Gift> {
     let thing = |sheet, stands, name, line| {
         Some(Gift { stands: sprite(sheet, stands), sign: None, side: PLAYER, name, line })
     };
@@ -406,7 +406,7 @@ impl Ending {
             text::words(picture, &self.why, plan.x + 9, plan.first + 7, room, Tone::Night);
         }
         if let Some(gift) = self.gift.as_ref().filter(|_| all) {
-            gift.draw(picture, &plan, zones.big);
+            gift.draw(picture, &plan);
         }
         let up = column::up(zones.big, zones.bottom);
         if let Some(says) = &self.says {
@@ -682,15 +682,17 @@ impl Gift {
         PLATE.max(self.stands.height + 6)
     }
 
-    fn draw(&self, picture: &mut Picture, plan: &Plan, big: bool) {
+    /// The thing on its column. `front` is the row of its front corner.
+    pub fn top(&self, picture: &mut Picture, x: i32, front: i32) {
+        let column = Column { sign: self.sign, side: self.side as u8, ..Column::new(self.stands, false) };
+        column.top(picture, x, front);
+    }
+
+    fn draw(&self, picture: &mut Picture, plan: &Plan) {
         let Plan { x, width, second: y, .. } = *plan;
         let high = self.high();
         plate::plate(picture, [x, y, width, high]);
-        Column { sign: self.sign, side: self.side as u8, ..Column::new(self.stands, big) }.top(
-            picture,
-            x + 5,
-            y + high - 9,
-        );
+        self.top(picture, x + 5, y + high - 9);
         let y = y + (high - PLATE) / 2;
         text::line(picture, self.name, x + 66, y + 7, true, Tone::Night);
         text::words(picture, self.line, x + 66, y + 32, width - 74, Tone::Night);
