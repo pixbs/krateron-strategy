@@ -298,6 +298,17 @@ impl Stage {
         self.room.map(|room| [x + room.x, y + room.y])
     }
 
+    /// A pixel where a tap finds this tile, as near to its middle as can be. None if it is hidden.
+    #[cfg(test)]
+    pub fn find(&self, id: TileId) -> Option<[i32; 2]> {
+        let [x, y] = self.globe.at(self.places[id], 0.0)?;
+        let near = (-24..=24).flat_map(|down| (-24..=24).map(move |right| [right, down]));
+        let mut near: Vec<[i32; 2]> = near.collect();
+        near.sort_by_key(|[right, down]| right * right + down * down);
+        let hits = |&[x, y]: &[i32; 2]| self.globe.pick(x, y) == Some(self.places[id]);
+        self.inside(near.into_iter().map(|[right, down]| [x + right, y + down]).find(hits)?)
+    }
+
     /// The planet turns by the least that shows this tile.
     pub fn turn_to(&mut self, id: TileId) {
         self.follow(&[id], 1);
@@ -310,11 +321,12 @@ impl Stage {
         self.stale = true;
     }
 
-    /// Comes nearer to a tile that is too small for a finger. False if it is large enough, and with a mouse.
+    /// Comes nearer to a tile that is too small for a finger, on a planet that was moved away. False if it is large enough, and with a mouse.
     pub fn nearer(&mut self, id: TileId) -> bool {
         let Some(room) = self.room.filter(|_| !self.mouse) else { return false };
         let view = self.control.view();
-        if self.across(id, view, room) >= FINGER {
+        // As near as it opens is near enough, or the first tap of a match would choose nothing.
+        if view.zoom >= zoom(self.n, room) - 1e-6 || self.across(id, view, room) >= FINGER {
             return false;
         }
         let mut steps = (1..=20).map(|step| view.zoom + (1. - view.zoom) * f64::from(step) / 20.);

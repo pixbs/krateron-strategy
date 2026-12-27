@@ -755,18 +755,12 @@ fn red_and_blue(store: &str, units: &str, more: &str) -> String {
     )
 }
 
-const READY: &str = "red rank1 8 41!\nred rank2 42";
 const BASE: Option<Chosen> = Some(Chosen::Tile(40));
 
 pub(crate) const SCENES: &[Scene] = &[
-    ("dear", || Box::new(edges(&red_and_blue("3 7", READY, ""), Some(38), BASE))),
     ("dark", || {
         let state = red_and_blue("11 1", "red rank1 8\nred rank2 41! 42", "");
         Box::new(Edges { buying: Some(Purchase::Drill), ..edges(&state, Some(38), BASE) })
-    }),
-    ("done", || {
-        let state = red_and_blue("2 7", "red rank1 8! 41!\nred rank2 42!", "");
-        Box::new(edges(&state, Some(38), None))
     }),
     ("goal", || {
         let state = "sides red blue\nred 2 3 5 6 8 36-42 66 87\nblue 15 34 35\nbase 34 40\ndrill 37\npanels 6\n\
@@ -779,6 +773,7 @@ pub(crate) const SCENES: &[Scene] = &[
 mod tests {
     use super::*;
 
+    const READY: &str = "red rank1 8 41!\nred rank2 42";
     const PHONE: Screen = Screen { width: 780, height: 1688, density: 2.0, covered: [47.0, 0.0, 34.0, 0.0] };
 
     fn scene(name: &str) -> crate::Game {

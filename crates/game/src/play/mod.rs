@@ -10,6 +10,8 @@ pub(crate) mod rival;
 pub(crate) mod signs;
 pub(crate) mod stage;
 pub(crate) mod teach;
+#[cfg(test)]
+mod whole;
 
 use kit::{Picture, Tone};
 use planet::build::marks::Marks;
@@ -643,18 +645,18 @@ mod tests {
     use crate::Screen;
 
     /// A match on the screen of a phone, played with nothing but presses.
-    struct Table {
-        shared: Shared,
-        play: Play,
-        picture: Picture,
-        taps: u32,
+    pub struct Table {
+        pub shared: Shared,
+        pub play: Play,
+        pub picture: Picture,
+        pub taps: u32,
         /// Every sound since the start, as a border gets it.
         heard: Vec<String>,
         claims: usize,
     }
 
     impl Table {
-        fn new(level: usize) -> Self {
+        pub fn new(level: usize) -> Self {
             let mut shared = Shared::new(None);
             shared.still = true;
             shared.screen =
@@ -667,7 +669,7 @@ mod tests {
         }
 
         /// The level is won and kept, and the end stands on the screen.
-        fn won(&self, level: u32) -> Option<&State> {
+        pub fn won(&self, level: u32) -> Option<&State> {
             self.play.ending.as_ref().and_then(|_| self.shared.save.won.get(&level))
         }
 
@@ -676,12 +678,12 @@ mod tests {
             self.shared.save.playing.as_ref()?.answers().useful.units.first().copied()
         }
 
-        fn game(&self) -> &Match {
+        pub fn game(&self) -> &Match {
             self.shared.save.playing.as_ref().unwrap()
         }
 
         /// Until it is the player's turn and nothing moves.
-        fn wait(&mut self) {
+        pub fn wait(&mut self) {
             for _ in 0..200 {
                 if self.frame().is_none() {
                     return;
@@ -691,14 +693,14 @@ mod tests {
         }
 
         fn frame(&mut self) -> Option<f64> {
-            let next = self.play.frame(&mut self.shared, 0.1, &mut self.picture).next;
+            let next = self.play.frame(&mut self.shared, 0.25, &mut self.picture).next;
             self.shared.output.settle(true);
             self.heard.extend(self.shared.output.sound_text().lines().map(String::from));
             next
         }
 
         /// At a pixel of the picture.
-        fn tap(&mut self, x: i32, y: i32) {
+        pub fn tap(&mut self, x: i32, y: i32) {
             let above = 563.0 * 3.0 - 1688.0;
             let (x, y) = (x as f32 * 3.0 + 1.0, y as f32 * 3.0 + 1.0 - above);
             self.play.input(&mut self.shared, Input::Press { id: 1, x, y });
@@ -722,12 +724,12 @@ mod tests {
             self.tap(x, y);
         }
 
-        fn control(&self, name: &str) -> Option<[i32; 4]> {
+        pub fn control(&self, name: &str) -> Option<[i32; 4]> {
             let controls = self.play.controls(&self.shared);
             controls.into_iter().find(|control| control.name == name && control.on).map(|c| c.place)
         }
 
-        fn column(&mut self, name: &str) {
+        pub fn column(&mut self, name: &str) {
             let [x, y, ..] = self.control(name).unwrap_or_else(|| panic!("{name} can be pressed"));
             self.tap(x + 26, y + 12);
         }
@@ -804,6 +806,9 @@ mod tests {
                 }
             }
             state = next;
+        }
+        if state.winner.is_some_and(|side| side != PLAYER) {
+            heard.push("loss".into());
         }
         heard
     }

@@ -75,7 +75,7 @@ impl Hand {
     pub fn stops(&self, game: &Match) -> Vec<TileId> {
         let useful = &game.answers().useful;
         match (self.unit(game), self.buying) {
-            (Some((_, PLAYER, ways)), _) => [&ways.fight[..], &ways.claim, &ways.walk].concat(),
+            (Some((_, PLAYER, ways)), _) => [&ways.fight[..], &ways.claim, &walk(game, ways)].concat(),
             (_, Some(what)) => self.places(game, what),
             _ if self.chosen.is_none() => [&useful.units[..], &useful.bases].concat(),
             _ => Vec::new(),
@@ -90,7 +90,7 @@ impl Hand {
                 if let Some((_, side, ways)) = self.unit(game) {
                     marks.side = side as u8 + 1;
                     marks.rings = [&ways.claim[..], &ways.fight].concat();
-                    marks.stones.clone_from(&ways.walk);
+                    marks.stones = walk(game, ways);
                 }
             }
             Some(Chosen::Tile(at)) => {
@@ -129,6 +129,10 @@ impl Hand {
             Some(Chosen::Unit(last)) if last == at => {
                 (own && tile.cover == Cover::Base).then_some(Chosen::Tile(at))
             }
+            // A unit that is done has nothing to show there.
+            _ if own && tile.cover == Cover::Base && tile.unit.is_some_and(|unit| unit.acted) => {
+                Some(Chosen::Tile(at))
+            }
             _ if tile.unit.is_some() => Some(Chosen::Unit(at)),
             _ => own.then_some(Chosen::Tile(at)),
         };
@@ -162,6 +166,12 @@ impl Hand {
         let dark = |event| if let Event::Dark { at, .. } = event { Some(at) } else { None };
         events.into_iter().filter_map(dark).collect()
     }
+}
+
+/// Own tiles a tap sends a unit to. Not the base: whoever taps it wants to buy, and there the unit would be out of sight.
+fn walk(game: &Match, ways: &Ways) -> Vec<TileId> {
+    let base = |at: &TileId| game.state().tiles[*at].cover == Cover::Base;
+    ways.walk.iter().copied().filter(|at| !(builds(game) && base(at))).collect()
 }
 
 /// Whether the level has anything to put on a tile.
@@ -201,6 +211,8 @@ pub(crate) const SCENES: &[Scene] = &[
     ("turn", || scene(&format!("{RED}\npanels 41"), 3, false, Hand::default())),
     ("unit", || scene(RED, 5, true, chosen(Chosen::Unit(38)))),
     ("fight", || scene(RED, 5, true, chosen(Chosen::Unit(63)))),
+    ("dear", || scene(RED, 1, false, chosen(Chosen::Tile(40)))),
+    ("done", || scene("red 6 38-42 63\nred rank1 38! 39!\nred rank2 63!", 2, true, Hand::default())),
     ("build", || {
         // The third unit is cut off: here a unit costs 3.
         let red = "red 6 34 38 40-42 63 73\nred rank1 34! 38\nred rank2 63";
