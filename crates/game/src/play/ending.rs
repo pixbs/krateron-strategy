@@ -521,7 +521,7 @@ const LOST: &str = "planet 3\nsides red blue\nwinner blue\nland 2 3 5-9 15 34-43
 
 pub(crate) const SCENES: &[Scene] = &[
     ("win", || Box::new(Shown { level: 1, state: WON, end: None })),
-    ("win-last", || Box::new(Shown { level: 17, state: WON, end: None })),
+    ("win-last", || Box::new(Shown { level: rules::campaign().len(), state: WON, end: None })),
     ("loss", || Box::new(Shown { level: 10, state: LOST, end: None })),
 ];
 
@@ -575,7 +575,7 @@ mod tests {
         assert_eq!(press(&mut ending, &mut shared, Item::Next), Ended::Begun);
         assert_eq!(shared.save.playing.unwrap().level(), 2);
 
-        let (mut shared, mut ending) = ended(17, WON);
+        let (mut shared, mut ending) = ended(campaign().len(), WON);
         ending.input(&mut shared, Input::Key(Key::Accept));
         assert_eq!(ending.input(&mut shared, Input::Key(Key::Accept)), Ended::Levels);
     }
