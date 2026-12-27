@@ -1,5 +1,6 @@
 //! Units: striders, drawings in whole pixels that always face the viewer. `shapes/striders.txt` is made from
-//! `art/planet-js/units-b-striders.json`: a head `name width height x y`, then the rows; `x` and `y` say where the upper
+//! `art/planet-js/units-b-striders.json`, the large ones by hand and their walk by the rules of `art/units/export.py`
+//! with steps of 3 pixels: a head `name width height x y`, then the rows; `x` and `y` say where the upper
 //! left pixel is, right of and above the feet. The characters are those of `crates/kit/sprites`.
 
 use std::sync::LazyLock;
@@ -22,7 +23,13 @@ static DRAWINGS: LazyLock<Vec<(String, Drawing)>> = LazyLock::new(|| {
 });
 
 /// Where the columns of a unit are cut from each other.
-const CUTS: [(&str, &[usize]); 12] = [
+const CUTS: [(&str, &[usize]); 18] = [
+    ("large-1-ready", &[9]),
+    ("large-2-ready", &[12]),
+    ("large-3-ready", &[12, 25]),
+    ("large-1-done", &[12]),
+    ("large-2-done", &[14]),
+    ("large-3-done", &[14, 27]),
     ("near-1-ready", &[6]),
     ("near-2-ready", &[8]),
     ("near-3-ready", &[8, 17]),
@@ -101,7 +108,7 @@ fn colour(character: u8) -> Option<Colour> {
 
 /// The large, the near and the far drawing of a name.
 pub(super) fn sizes(name: &str) -> [&'static Drawing; 3] {
-    ["near", "near", "far"].map(|size| {
+    ["large", "near", "far"].map(|size| {
         let is =
             |d: &&(String, Drawing)| d.0.strip_prefix(size).and_then(|n| n.strip_prefix('-')) == Some(name);
         &DRAWINGS.iter().find(is).expect("a drawing of this name").1

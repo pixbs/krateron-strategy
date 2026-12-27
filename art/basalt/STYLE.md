@@ -711,7 +711,7 @@ Plus at rest, under the pointer, pressed, off. On the far right minus has the fo
 **Striders:** basalt columns that pulled themselves out of the rock and walk on needles. One joint is lit in the side's colour. Pictures, Blender source and exporter: `units/`.
 
 - **A unit is a drawing in whole px, not a model that turns.** It always faces the viewer and stands upright on the screen, as the sun and the needles of the spires do. So it looks the same from every side.
-- **Two sizes, never scaled.** Near from 2.2 px per unit of ground, far below.
+- **Three sizes, never scaled.** Large from 2.7 px per unit of ground, half as large again as near and with needles of 2 px; near from 2.2; far below.
 - **Rank is the number of horns.** The lit splinter is the first. Each rank adds a black horn and two needles beside it. So the light keeps its place.
 
 | Rank | Horns | Needles | Rock, near | Height, near | Rock, far | Height, far |
@@ -720,7 +720,7 @@ Plus at rest, under the pointer, pressed, off. On the far right minus has the fo
 | 2 | 2, the lit one higher | 5 | 14 | 21 | 9 | 14 |
 | 3 | 3, the lit one in the middle and highest | 7 | 20 | 27 | 13 | 18 |
 
-- **The light is a line of 1 px** between two black walls. It never lies on snow, never gets 2 px wide, and there is only one.
+- **The light is a line of 1 px** between two black walls. It never lies on snow, and there is only one. Large it is 2 px wide.
 - Rock and needles are `night`. The right edge and the roof of each column are 1 px of `shade`.
 - **A rim of 1 px `snow` goes all around, needles too.** On snow nobody sees it. On panels, spires and black walls it is what keeps the unit readable. Only units have it.
 - No cast shadow. Beside the black body it looks like a tail.
