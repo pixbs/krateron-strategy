@@ -283,7 +283,7 @@ mod tests {
     use super::*;
     use crate::match_::begin;
     use crate::place::Shared;
-    use rules::read_levels;
+    use rules::{Side, read_levels};
 
     const LEVEL: &str = "level 18 Tree
         planet 2
@@ -339,13 +339,11 @@ mod tests {
         let game = shared.save.playing.as_mut().unwrap();
         let mut first = hard.first.clone();
         first.own_skills[0] = Some(vec![Skill::Rank2, Skill::Guard, Skill::Panels, Skill::Drill]);
-        first.stores.get_mut(&60).unwrap().ore += 5;
+        let base = *first.stores.keys().find(|base| first.tiles[**base].side == Some(Side::Red)).unwrap();
+        first.stores.get_mut(&base).unwrap().ore += 5;
         assert_eq!(game.state(), &first);
-        for command in [Command::Learn(60, Skill::Guard), Command::End] {
+        for command in [Command::Learn(base, Skill::Guard), Command::End] {
             game.send(command).unwrap();
-        }
-        for _ in 0..3 {
-            game.rival().unwrap();
         }
         while game.rival().is_some() {}
 
