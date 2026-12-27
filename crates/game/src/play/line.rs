@@ -21,7 +21,7 @@ const MARGIN: i32 = 7;
 /// Seconds the reason of a tap that did nothing stays.
 const STAYS: f64 = 3.0;
 
-/// A name, and what it is good for. The line of a level has no name.
+/// A name, and what it is good for. The last word of Whin has no name.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub(crate) struct Words {
     name: String,
@@ -114,15 +114,13 @@ impl Line {
         if on { vec![goal] } else { Vec::new() }
     }
 
-    /// `Game::said`, behind what the match says. The match itself says the line of a level in its first turn.
-    pub fn said(&self, shared: &Shared) -> Vec<String> {
-        let first = shared.save.playing.as_ref().is_some_and(|game| game.state().turn == 0);
-        let shown = self.shown.iter().filter(|words| !words.name.is_empty() || !first);
+    /// `Game::said`, behind what the match says.
+    pub fn said(&self) -> Vec<String> {
         let said = |Words { name, text }: &Words| match name.as_str() {
             "" => text.clone(),
             name => format!("{name}. {text}"),
         };
-        shown.map(said).collect()
+        self.shown.iter().map(said).collect()
     }
 }
 
@@ -585,24 +583,28 @@ pub(crate) const SCENES: &[Scene] = &[
 
 #[cfg(test)]
 mod tests {
-    use rules::legal;
+    use rules::{legal, planets};
 
     use super::*;
-    use crate::play::pause::HOLD;
     use crate::{Game, Screen};
 
     const PHONE: Screen = Screen { width: 780, height: 1688, density: 2.0, covered: [47.0, 0.0, 34.0, 0.0] };
 
     #[test]
     fn every_text_fits() {
-        let levels = campaign();
-        let lines = levels.iter().filter_map(|level| level.line.as_deref()).chain([HOLD]);
-        let texts: Vec<Words> = lines.map(|line| Words::new("", line)).chain(all()).collect();
+        // The last word of each moment can stand here, without a name: that leaves one more row.
+        let last = |says: &[(String, String)]| {
+            let next = says[1..].iter().map(|(moment, _)| Some(moment)).chain([None]);
+            let ends =
+                says.iter().zip(next).filter(|((moment, _), next)| *next != Some(moment) && moment != "win");
+            ends.map(|((_, words), _)| Words::new("", words)).collect::<Vec<_>>()
+        };
+        let texts: Vec<Words> = planets().iter().flat_map(|planet| last(&planet.says)).chain(all()).collect();
         for (width, height, most) in [(780, 1688, 2), (1440, 900, 3)] {
             let zones = Zones::new(&Screen { width, height, ..PHONE });
             let room = place(&zones)[2] - 2 * MARGIN;
             let long = |Words { name, text }: &&Words| {
-                text::width(name, false) > room || text::rows(text, room) > most
+                text::width(name, false) > room || text::rows(text, room) > most + i32::from(name.is_empty())
             };
             assert_eq!(texts.iter().filter(long).collect::<Vec<_>>(), Vec::<&Words>::new());
         }

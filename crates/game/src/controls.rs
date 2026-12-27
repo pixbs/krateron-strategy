@@ -143,14 +143,13 @@ pub(crate) fn tiles(stops: Vec<Stop>, n: usize, stage: &Stage, zones: &Zones) ->
 }
 
 /// What a screen reader says of a match, one thing a line: what is chosen, the turn, what the rivals have and
-/// what was lost, the goal, the line of the level.
-pub(crate) fn said(game: &Match, hand: &Hand, line: Option<&str>) -> Vec<String> {
+/// what was lost, the goal.
+pub(crate) fn said(game: &Match, hand: &Hand) -> Vec<String> {
     let state = game.state();
     if state.side != PLAYER {
         return vec![String::new(), format!("Turn of {}", name(state.side))];
     }
-    let first = line.filter(|_| state.turn == 0).unwrap_or_default();
-    vec![chosen(game, hand), format!("Turn {}", state.turn + 1), news(game), goal(game), first.into()]
+    vec![chosen(game, hand), format!("Turn {}", state.turn + 1), news(game), goal(game)]
 }
 
 /// The tile in hand and what can be bought there.
