@@ -9,7 +9,7 @@ use kit::store::{Stock, store};
 use kit::{Picture, Tone, motion, text};
 
 use crate::place::{Place, Still};
-use crate::{levels, play, title};
+use crate::{controls, levels, play, title};
 
 /// A name, and what stands there.
 pub(crate) type Scene = (&'static str, fn() -> Box<dyn Place>);
@@ -35,6 +35,7 @@ fn all() -> impl Iterator<Item = &'static Scene> {
         play::pause::SCENES,
         play::ending::SCENES,
         play::teach::SCENES,
+        controls::SCENES,
     ];
     modules.into_iter().flatten()
 }

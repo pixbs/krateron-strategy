@@ -35,6 +35,13 @@ object Game {
     external fun sounds(): ByteBuffer
     external fun save(): ByteBuffer
 
+    /** What can be pressed, one a line: left, top, width, height, on, name. [control] presses the one in this line. */
+    external fun controls(): ByteBuffer
+    external fun control(line: Int)
+
+    /** What a screen reader says of this moment, one thing a line. */
+    external fun said(): ByteBuffer
+
     fun write(text: String) {
         val bytes = text.toByteArray()
         text(bytes.size).put(bytes)

@@ -1,9 +1,374 @@
 //! What can be pressed, with a name in words: for screen readers, keyboards and tests.
 
+use kit::{Picture, Tone};
+use rules::{Cover, Goal, Level, Purchase, Rank, Side, State, TileId, campaign, neighbours};
+
+use crate::match_::{Match, PLAYER};
+use crate::place::{Frame, Place, Shared};
+use crate::play::hand::Hand;
+use crate::play::hud::{Chosen, Zones};
+use crate::play::signs::{self, Sign};
+use crate::play::stage::Stage;
+use crate::play::{Play, lost};
+use crate::scenes::Scene;
+use crate::{Input, Screen};
+
 #[derive(Clone, Debug, PartialEq)]
 pub struct Control {
     pub name: String,
     /// Left, top, width, height in pixels of the picture.
     pub place: [i32; 4],
     pub on: bool,
+}
+
+impl Control {
+    /// Where a finger presses it, in screen pixels. What stands in front hides the lower end of a column.
+    pub(crate) fn finger(&self, screen: &Screen) -> (f32, f32) {
+        let [x, y, width, height] = self.place;
+        let scale = screen.scale() as f32;
+        let above = (screen.height as f32 / scale).ceil() * scale - screen.height as f32;
+        let (x, y) = (x + width / 2, y + (height / 2).min(12));
+        (x as f32 * scale + 0.5, y as f32 * scale - above + 0.5)
+    }
+}
+
+/// A tile with a sign, a ring or a stone.
+pub(crate) struct Stop {
+    pub at: TileId,
+    name: String,
+    /// A tap does something.
+    pub on: bool,
+}
+
+/// First where the hand can act, then what else can be chosen, then what only tells something.
+pub(crate) fn stops(game: &Match, hand: &Hand) -> Vec<Stop> {
+    let state = game.state();
+    if state.side != PLAYER || state.winner.is_some() {
+        return Vec::new();
+    }
+    let signs = signs::signs(game, hand, None);
+    let chosen = hand.chosen.map(|(Chosen::Unit(at) | Chosen::Tile(at))| at);
+    let (calls, tells): (Vec<&Sign>, Vec<&Sign>) =
+        signs.iter().partition(|sign| matches!(sign.name, "lamp" | "ore" | "dark"));
+    let calls = calls.iter().map(|sign| sign.at).filter(|at| Some(*at) != chosen);
+    let tells = tells.iter().map(|sign| (sign.at, false));
+    let on = hand.stops(game).into_iter().chain(calls).chain(chosen).map(|at| (at, true));
+    let mut stops: Vec<Stop> = Vec::new();
+    for (at, on) in on.chain(tells) {
+        if stops.iter().any(|stop| stop.at == at) {
+            continue;
+        }
+        let sign = signs.iter().find(|sign| sign.at == at).map(|sign| sign.name);
+        let more = match sign {
+            _ if chosen == Some(at) => "chosen",
+            Some("lamp") => "can move",
+            Some("ore") => "can build",
+            Some("dark") => "goes dark",
+            Some("target") => "can be taken",
+            Some("rubble") => "lost",
+            Some("rank-2") => "needs rank 2",
+            Some("rank-3") => "needs rank 3",
+            _ => "",
+        };
+        stops.push(Stop { at, name: listed(&[&tile(state, at), more]), on });
+    }
+    stops
+}
+
+fn listed(words: &[&str]) -> String {
+    words.iter().filter(|word| !word.is_empty()).copied().collect::<Vec<_>>().join(", ")
+}
+
+/// What stands on a tile and whose it is: "unit, rank 1", "base, blue", "land, free".
+fn tile(state: &State, at: TileId) -> String {
+    let tile = &state.tiles[at];
+    let cover = match tile.cover {
+        Cover::Empty => "",
+        Cover::Base => "base",
+        Cover::Panels => "panels",
+        Cover::Drill => "drill",
+        Cover::Spires => "spires",
+    };
+    let unit = tile.unit.map_or(String::new(), |unit| format!("unit, rank {}", unit.rank as u8));
+    let land = if tile.cover == Cover::Empty && tile.unit.is_none() { "land" } else { "" };
+    let whose = match tile.side {
+        None => "free",
+        Some(PLAYER) if land.is_empty() => "",
+        Some(PLAYER) => "yours",
+        Some(side) => name(side),
+    };
+    listed(&[land, cover, &unit, whose])
+}
+
+fn name(side: Side) -> &'static str {
+    ["red", "yellow", "green", "blue"][side as usize]
+}
+
+/// The tiles as controls. One that is turned away waits at the left edge.
+pub(crate) fn tiles(stops: Vec<Stop>, n: usize, stage: &Stage, zones: &Zones) -> Vec<Control> {
+    let place = |at: TileId| {
+        let Some([x, y]) = stage.at(at, 0.0) else { return [0, zones.height / 2, 12, 12] };
+        let far = |[a, b]: [i32; 2]| (a - x).abs().max((b - y).abs());
+        let beside = neighbours(n, at).iter().filter_map(|at| stage.at(*at, 0.0));
+        let size = beside.map(far).max().unwrap_or(0).max(12);
+        [x - size / 2, y - size / 2, size, size]
+    };
+    stops.into_iter().map(|stop| Control { place: place(stop.at), name: stop.name, on: stop.on }).collect()
+}
+
+/// What a screen reader says of a match, one thing a line: what is chosen, the turn, what the rivals have and
+/// what was lost, the goal, the line of the level.
+pub(crate) fn said(game: &Match, hand: &Hand, line: Option<&str>) -> Vec<String> {
+    let state = game.state();
+    if state.side != PLAYER {
+        return vec![String::new(), format!("Turn of {}", name(state.side))];
+    }
+    let first = line.filter(|_| state.turn == 0).unwrap_or_default();
+    vec![chosen(game, hand), format!("Turn {}", state.turn + 1), news(game), goal(game), first.into()]
+}
+
+/// The tile in hand and what can be bought there.
+fn chosen(game: &Match, hand: &Hand) -> String {
+    let Some(Chosen::Unit(at) | Chosen::Tile(at)) = hand.chosen else { return String::new() };
+    if let Some(what) = hand.buying {
+        return format!("{}: choose a tile", thing(what));
+    }
+    let state = game.state();
+    let own = state.tiles[at].side == Some(PLAYER);
+    let rank = state.tiles[at].unit.map(|unit| unit.rank);
+    let fits = |what: &Purchase| match (hand.chosen, what) {
+        (Some(Chosen::Unit(_)), Purchase::Rank2) => rank == Some(Rank::One),
+        (Some(Chosen::Unit(_)), Purchase::Rank3) => rank == Some(Rank::Two),
+        (Some(Chosen::Tile(_)), Purchase::Unit | Purchase::Panels | Purchase::Drill) => true,
+        _ => false,
+    };
+    let prices = game.answers().holding(at).filter(|_| own).map_or(&[][..], |holding| &holding.prices);
+    let prices = prices.iter().filter(|(what, _)| fits(what));
+    let prices: Vec<String> = prices.map(|(what, ore)| format!("{} {ore} ore", thing(*what))).collect();
+    let mut words = vec![tile(state, at), "chosen".into()];
+    words.extend(prices);
+    words.join(", ")
+}
+
+fn thing(what: Purchase) -> &'static str {
+    match what {
+        Purchase::Unit => "Unit",
+        Purchase::Rank2 | Purchase::Rank3 => "Rank up",
+        Purchase::Panels => "Panels",
+        Purchase::Drill => "Drill",
+    }
+}
+
+fn many(count: usize, what: &str) -> String {
+    let more = if count == 1 || what == "land" { "" } else { "s" };
+    format!("{count} {what}{more}")
+}
+
+fn news(game: &Match) -> String {
+    let state = game.state();
+    let mut parts = Vec::new();
+    for &side in state.sides.iter().filter(|side| **side != PLAYER) {
+        let own = || state.tiles.iter().filter(|tile| tile.side == Some(side));
+        let units = own().filter(|tile| tile.unit.is_some()).count();
+        let units = many(units, "unit");
+        parts.push(format!("{}: {} land, {units}", name(side), own().count()));
+    }
+    if let Some(lost) = lost::open(game) {
+        let counts = [("unit", lost.units.len()), ("land", lost.land.len()), ("base", lost.bases.len())];
+        let counts = counts.iter().filter(|(_, count)| *count > 0);
+        parts.extend(counts.map(|(what, count)| format!("lost {}", many(*count, what))));
+    }
+    parts.join(". ")
+}
+
+fn goal(game: &Match) -> String {
+    let state = game.state();
+    let answers = game.answers();
+    let goal = match state.goal {
+        Goal::Land { percent, turns } => {
+            let land = state.tiles.iter().filter(|tile| tile.land).count();
+            let own = state.tiles.iter().filter(|tile| tile.side == Some(PLAYER)).count();
+            let wanted = (percent as usize * land).div_ceil(100);
+            let held = answers.forecast.state.streak[PLAYER as usize].min(turns);
+            let turns = if turns > 1 { format!(", held {held} of {turns} turns") } else { String::new() };
+            format!("Goal: {own} of {wanted} land{turns}")
+        }
+        Goal::Ore(wanted) => format!("Goal: {wanted} ore more in one turn"),
+        Goal::Energy(wanted) => format!("Goal: {wanted} energy more in one turn"),
+    };
+    if answers.forecast.wins { format!("{goal}. End turn wins") } else { goal }
+}
+
+/// Four sides on the largest planet, all in one colour: they are told apart without it.
+struct Grey(Box<dyn Place>);
+
+impl Place for Grey {
+    fn input(&mut self, shared: &mut Shared, input: Input) {
+        self.0.input(shared, input);
+    }
+
+    fn frame(&mut self, shared: &mut Shared, seconds: f64, picture: &mut Picture) -> Frame {
+        let frame = self.0.frame(shared, seconds, picture);
+        for tone in picture.tones.iter_mut().filter(|tone| (0..4).any(|side| **tone == Tone::side(side))) {
+            *tone = Tone::side(0);
+        }
+        frame
+    }
+
+    fn controls(&self, shared: &Shared) -> Vec<Control> {
+        self.0.controls(shared)
+    }
+}
+
+pub(crate) const SCENES: &[Scene] = &[("sides", || {
+    // The sides grow around one tile, each from its own neighbour of it.
+    let beside = neighbours(6, 139);
+    let mut taken: Vec<(TileId, usize)> = (0..4).map(|side| (beside[side * 5 / 3], side)).collect();
+    for next in 0..80 {
+        let (at, side) = taken[next];
+        for &at in neighbours(6, at) {
+            if !taken.iter().any(|(known, _)| *known == at) {
+                taken.push((at, side));
+            }
+        }
+    }
+    let mut state = String::from("planet 6\nsides red yellow green blue\nland");
+    taken.iter().for_each(|(at, _)| state += &format!(" {at}"));
+    for (side, name) in Side::ALL.map(name).iter().enumerate() {
+        let own: Vec<_> = taken.iter().filter(|(_, whose)| *whose == side).map(|(at, _)| at).collect();
+        state += &format!("\n{name}");
+        own.iter().for_each(|at| state += &format!(" {at}"));
+        state += &format!("\nbase {}\n{name} rank1 {}\n{name} rank2 {}", own[1], own[4], own[9]);
+        state += &format!("\npanels {} {}\ndrill {}", own[6], own[12], own[8]);
+    }
+    let first = state.parse().expect("a scene has a state that can be read");
+    Box::new(Grey(Box::new(Play::scene(Match::start(&Level { first, ..campaign().swap_remove(16) })))))
+})];
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::{Game, Key};
+
+    const PHONE: Screen = Screen { width: 780, height: 1688, density: 2.0, covered: [47.0, 0.0, 34.0, 0.0] };
+
+    /// Someone who plays level 3 without seeing it: with keys, or with the names of the controls.
+    struct Blind {
+        game: Game,
+        keys: bool,
+    }
+
+    impl Blind {
+        fn new(keys: bool) -> Self {
+            let won = |level: usize| format!("won {}\n{}.\n", level, campaign()[level - 1].first);
+            let mut game = Game::new(Some(&(won(1) + &won(2))));
+            game.input(Input::Still(true));
+            game.input(Input::Screen(PHONE));
+            let mut blind = Self { game, keys };
+            blind.wait();
+            blind.press("Levels");
+            assert_eq!(blind.game.said(), "Level 3, Fingal, open");
+            blind.press("Play");
+            blind
+        }
+
+        /// Until nothing moves.
+        fn wait(&mut self) {
+            for _ in 0..400 {
+                if self.game.frame(0.1).next.is_none() {
+                    return;
+                }
+            }
+            panic!("something moves for ever");
+        }
+
+        fn key(&mut self, key: Key) {
+            self.game.input(Input::Key(key));
+            self.wait();
+        }
+
+        fn names(&self) -> Vec<String> {
+            self.game
+                .controls()
+                .into_iter()
+                .filter(|control| control.on)
+                .map(|control| control.name)
+                .collect()
+        }
+
+        /// The first control whose name has these words.
+        fn find(&self, words: &str) -> Option<String> {
+            self.names().into_iter().find(|name| name.contains(words))
+        }
+
+        fn press(&mut self, name: &str) {
+            if !self.keys {
+                let known = |control: &Control| control.on && control.name == name;
+                let at = self.game.controls().iter().position(known);
+                self.game.input(Input::Control(at.unwrap_or_else(|| panic!("there is {name}"))));
+                return self.wait();
+            }
+            let places = ["Levels", "Play"].contains(&name);
+            for _ in 0..if places { 0 } else { 60 } {
+                if self.game.said().lines().next() == Some(name) {
+                    break;
+                }
+                self.key(Key::Next);
+            }
+            self.key(Key::Accept);
+        }
+
+        fn won(&self) -> bool {
+            self.game.said().contains("Fingal is yours")
+        }
+
+        fn wins(&mut self) -> bool {
+            for _ in 0..30 {
+                while let Some(unit) = self.find("can move") {
+                    self.press(&unit);
+                    let to = ["base, blue", "can be taken", "land, blue", "land, free", "land, yours"];
+                    let Some(to) = to.iter().find_map(|words| self.find(words)) else { break };
+                    self.press(&to);
+                    if self.won() {
+                        return true;
+                    }
+                }
+                if let Some(base) = self.find("can build") {
+                    self.press(&base);
+                    self.press("Unit");
+                    if let Some(to) = self.find("land, ") {
+                        self.press(&to);
+                    }
+                }
+                if self.won() {
+                    return true;
+                }
+                let turn = self.game.said();
+                self.press("End turn");
+                assert_ne!(self.game.said(), turn, "the end of a turn is said");
+            }
+            false
+        }
+    }
+
+    #[test]
+    fn level_3_is_won_with_keys_alone() {
+        assert!(Blind::new(true).wins());
+    }
+
+    #[test]
+    fn level_3_is_won_with_nothing_but_names() {
+        assert!(Blind::new(false).wins());
+    }
+
+    #[test]
+    fn with_less_motion_every_scene_comes_to_rest() {
+        for name in crate::scenes() {
+            let mut game = Game::scene(name).unwrap();
+            game.input(Input::Still(true));
+            game.input(Input::Screen(PHONE));
+            let rests = (0..100).any(|_| game.frame(0.1).next.is_none());
+            assert!(rests, "{name}");
+        }
+    }
 }

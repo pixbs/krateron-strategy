@@ -574,6 +574,18 @@ impl Place for Levels {
         Frame { fresh, next, go: None }
     }
 
+    fn said(&self, _shared: &Shared) -> Vec<String> {
+        let Seen { level, open, won, .. } = &self.row[self.hand];
+        let state = if won.is_some() {
+            "won"
+        } else if *open {
+            "open"
+        } else {
+            "closed"
+        };
+        vec![format!("Level {}, {}, {state}", level.id, level.title)]
+    }
+
     fn controls(&self, shared: &Shared) -> Vec<Control> {
         let zones = Zones::new(&shared.screen);
         let control = |(level, seen): (usize, &Seen)| Control {

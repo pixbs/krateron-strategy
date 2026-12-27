@@ -24,6 +24,15 @@ class PictureView(context: Context, private val sounds: Sounds, private val keep
     private var bitmap: Bitmap? = null
     private var last = 0L
     private val waker = Runnable { wake() }
+    private val controls = Controls(this, ::wake)
+
+    init {
+        contentDescription = "Krateron"
+    }
+
+    override fun getAccessibilityNodeProvider() = controls
+
+    override fun dispatchHoverEvent(event: MotionEvent) = controls.explore(event) || super.dispatchHoverEvent(event)
 
     fun wake() {
         rest()
@@ -40,6 +49,7 @@ class PictureView(context: Context, private val sounds: Sounds, private val keep
         val seconds = ((now - last) / 1e9).coerceAtMost(0.1)
         last = now
         if (Game.frame(seconds)) take()
+        controls.update()
         Game.read(Game.save()).let { if (it.isNotEmpty()) keep(it) }
         Game.read(Game.sounds()).let { if (it.isNotEmpty()) sounds.play(it.split('\n')) }
         when (Game.tap()) {
