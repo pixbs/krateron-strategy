@@ -27,6 +27,7 @@ pub use screen::Screen;
 pub use sound::Sound;
 
 use place::{Place, Shared};
+use rules::Level;
 
 /// What a shell tells the game. Places are screen pixels from the upper left.
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -127,6 +128,15 @@ impl Game {
     /// One screen in one state, as `cargo x look` and `?scene=` show it.
     pub fn scene(name: &str) -> Option<Self> {
         Some(Self::at(Shared::new(None), scenes::open(name)?))
+    }
+
+    /// A match of this level from its start, whether or not the game leads to it.
+    pub fn level(level: &Level, hard: bool) -> Self {
+        let mut shared = Shared::new(None);
+        shared.levels.push(level.clone());
+        match_::begin(&mut shared, level.id, hard, false);
+        let place = place::open(place::Go::Left, &shared);
+        Self::at(shared, place)
     }
 
     fn at(shared: Shared, place: Box<dyn Place>) -> Self {
