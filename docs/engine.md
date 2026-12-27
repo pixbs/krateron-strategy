@@ -60,6 +60,9 @@ One picture, one thread, release, on an i7-12800H, in milliseconds. First the us
 - `cargo x times` measures again, here and in the browser build under Node, each step and against limits. The best of several rounds counts.
 - The table is older than #142. That made a picture about a fifth quicker: n = 4 near on an Apple M4 from 3.65 to 2.95 native, from 4.4 to 3.6 in the browser build.
 - While only the glow moves, solids and shadows are kept: 1.5 and 1.9 there.
+- After 30 seconds without an input nothing moves by itself and no picture is drawn, until the next input: `Shared::quiet`.
+- A device that misses two steps of the screen for a picture, more than 34 ms, leaves out every second one while the planet turns: `Stage::step`.
+- A rival chooses one command between two pictures. That takes half a millisecond at most on an Apple M4, level 15 and 16.
 - Tried in #142 without gain: sharing the points between faces (finding a corner is cheap, short rows of pixels are not), fewer tiles in the view of the sun. Leaving out faces that look away changes pictures.
 
 ## Still hard

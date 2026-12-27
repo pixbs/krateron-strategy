@@ -35,10 +35,15 @@ pub(crate) fn touch(place: &mut (impl Place + ?Sized), shared: &mut Shared, cont
     }
 }
 
+/// After so many seconds without an input the light stops and nothing moves by itself, until the next one.
+const REST: f64 = 30.0;
+
 pub(crate) struct Shared {
     pub screen: Screen,
-    /// Less motion, by the setting or, as long as nobody touched it, by the system.
+    /// Less motion, by the setting, by the system, or because nobody has touched the game for a while.
     pub still: bool,
+    /// Seconds since the last input.
+    pub quiet: f64,
     /// What the system asks for.
     pub calm: bool,
     pub away: bool,
@@ -59,6 +64,7 @@ impl Shared {
         let mut new = Self {
             screen: Screen::default(),
             still: false,
+            quiet: 0.0,
             calm: false,
             away: false,
             stale: true,
@@ -70,9 +76,14 @@ impl Shared {
         new
     }
 
-    /// After the system or the player changed the motion.
+    /// Whether things move, by the setting or, as long as nobody touched it, by the system.
+    pub fn motion(&self) -> bool {
+        self.save.settings.motion.unwrap_or(!self.calm)
+    }
+
+    /// After the system or the player changed the motion, or time went by.
     pub fn settle(&mut self) {
-        self.still = self.save.settings.motion.map_or(self.calm, |motion| !motion);
+        self.still = !self.motion() || self.quiet >= REST;
     }
 }
 
@@ -127,6 +138,51 @@ impl Place for Still {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::{Game, Screen, scenes};
+
+    /// Pictures that are drawn in so many seconds, by a shell that wakes the game when it wants to.
+    fn drawn(game: &mut Game, seconds: f64) -> usize {
+        let (mut time, mut pictures, mut wait) = (0.0, 0, 0.0);
+        while time < seconds {
+            let output = game.frame(wait);
+            pictures += usize::from(output.fresh);
+            let Some(next) = output.next else { break };
+            wait = next.clamp(1.0 / 60.0, 0.1);
+            time += wait;
+        }
+        pictures
+    }
+
+    fn scene(name: &str) -> Game {
+        let mut game = Game::scene(name).unwrap();
+        game.input(Input::Screen(Screen { width: 780, height: 1688, density: 2.0, covered: [0.0; 4] }));
+        game
+    }
+
+    #[test]
+    fn nobody_touches_the_levels_for_ten_minutes() {
+        let mut game = scene("levels");
+        game.frame(20.0);
+        assert!(drawn(&mut game, 5.0) > 5, "the planet still turns");
+        drawn(&mut game, 6.0);
+        assert_eq!(drawn(&mut game, 570.0), 0);
+        assert_eq!(game.frame(0.0).next, None, "it sleeps");
+        game.input(Input::Hover { x: 1.0, y: 1.0 });
+        assert!(drawn(&mut game, 5.0) > 5, "an input wakes it");
+        game.input(Input::Away(true));
+        let output = game.frame(1.0);
+        assert!(!output.fresh && output.next.is_none(), "in the background");
+    }
+
+    #[test]
+    fn every_scene_goes_to_rest() {
+        for name in scenes() {
+            let mut game = scene(name);
+            game.frame(31.0);
+            drawn(&mut game, 10.0);
+            assert_eq!(game.frame(0.0).next, None, "{name}");
+        }
+    }
 
     #[test]
     fn motion_follows_the_system_until_it_is_touched() {
