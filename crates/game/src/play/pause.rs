@@ -428,7 +428,8 @@ mod tests {
         tap(&mut game, "Guide");
         game.frame(0.1);
         game.frame(1.0);
-        assert_eq!((names(&game), game.said()), (vec!["Back".to_owned()], "Guide".to_owned()));
+        assert_eq!(names(&game), ["Back", "Page before", "Next page"]);
+        assert!(game.said().starts_with("Guide\n"));
         assert!(game.picture().tones != picture.tones);
         tap(&mut game, "Back");
         game.frame(1.0);

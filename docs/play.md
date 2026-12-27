@@ -273,14 +273,14 @@ In the pause, and from the map. One page for each thing: a small real scene that
 
 | Page | Text | From |
 |---|---|---|
-| Land | A unit takes one tile a turn, beside your land. Walking through your own land is free. | Stolpen |
+| Land | A unit takes one tile a turn, beside your land. On the way it walks up to 4 tiles through your own. | Stolpen |
 | Ore | Your base gives 1 ore a turn, a drill 2. Everything costs more, the more of it you have. | Stolpen |
-| Units | Rank 1 takes free land. Rank 2 takes rank 1, drills, towers and bases. Rank 3 takes all. | Stolpen |
+| Units | Rank 1, one pipe, takes empty land, a rival's too. Rank 2, two pipes, takes rank 1, drills, towers and bases. Rank 3 takes all. | Stolpen |
 | Energy | A free tile gives 1, panels give 2. Units eat 1 or 2, a drill 3. Too little, and units go dark. | Garni |
-| Skills | A planet gives a skill for good. In a match you pay ore to learn it. Each one costs more. | Garni |
+| Skills | A planet you win gives a skill for good. In a match you pay ore to learn it. Each one makes the next dearer. | Garni |
 | Bases | Rank 2 can take a base. A new one is founded where a tile is free. Land that is cut off founds its own. | Fingal |
-| Towers | A tower guards its tile and your tiles beside it, like a unit of rank 1. Rank 2 walks past it. A high tower stops rank 2 as well. | Detunata |
-| Win and lose | Hold 60 of 100 tiles for 3 turns. You lose when a rival does it, or when your last base falls and no tile is free. | Stolpen |
+| Towers | A tower guards its tile and your tiles beside it, like a unit of rank 1. Rank 2 walks past it. A high tower stops rank 2 as well. | Detunata, or Svartifoss or Aldeyjar if that comes first |
+| Win and lose | Hold 60 of 100 tiles, on most planets for 3 turns. Or leave no rival a base. You lose when a rival does it, or when no land is left for your base. | Stolpen |
 
 ## Free play
 
