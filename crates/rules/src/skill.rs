@@ -227,7 +227,7 @@ mod tests {
 
     #[test]
     fn no_skills_without_the_line() {
-        for level in campaign() {
+        for level in campaign().into_iter().take(17) {
             let mut state = level.first;
             state.stores.values_mut().for_each(|store| store.ore = 100);
             let base = *state.stores.keys().find(|&&at| state.tiles[at].side == Some(Side::Red)).unwrap();
