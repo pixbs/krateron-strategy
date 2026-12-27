@@ -1,9 +1,17 @@
 # Flint. The form of the lines: `map.txt`.
+#
+# Hirtstein: a middle of seven tiles, and one unit of rank 2 in it guards them all. Two ways lead around, each
+# past a lake.
+# Causeway: a strip of rock, one tile wide, behind the rank 3. Rock feeds nobody: cut there, the strip is no
+# realm any more, and the rank 3 stands on nobody's land. Its first step out makes a realm of one tile, 1 energy
+# for the 2 it eats, and it goes dark.
+
+checked
 
 level 34 Hirtstein
 gives guard
 coins 1
-par 13
+par 9
 was 4
 card Blue closes the land|beside his units.
 say start No equal steps beside his units here. Go where none stands.
@@ -14,28 +22,28 @@ skills red rank2 panels drill
 skills blue rank2 guard
 learnt red rank2
 learnt blue rank2 guard
-spread 10
+spread 5
 goal land 60 turns 3
 stock red 8 8
-stock blue 5 8
+stock blue 0 5
 rival blue short hostility 40
-land 0-13 15-17 19-20 22-25 29 35 45 58 60-61 65
-red 3-4 7-8 22 24 58 60-61
-blue 0 15 25 35
-base 35 60
-spires 10 13 17 20
-red rank1 3 24
-blue rank1 0
+land 1-3 5-25 29 35 45 58 60 61 65
+red 9-13
+blue 1-3 6 7 16 19 20 22 23
+base 10 20
+spires 12 13 17 21
+red rank1 9 11
+blue rank2 2
 hard skills blue rank2 guard rank3
 hard learnt blue rank2 guard rank3
 
 level 35 Causeway
 gives rank3
 coins 1
-par 15
+par 7
 was 9
 card One rank 3 stands there.|Nothing you have beats it.
-say start Do not fight it. It eats 2 energy and 1 ore a turn. Cut his land.
+say start Do not fight it. It eats 2 energy and 1 ore a turn. Cut the rock behind it.
 say win Rank 3 is yours. Feed it well.
 planet 4
 allow unit
@@ -46,13 +54,15 @@ learnt blue rank2 guard rank3
 spread 0
 goal land 60 turns 3
 stock red 12 8
-stock blue 5 8
-rival blue short hostility 50
-land 1-5 8-9 15-16 24 29 35 45 60-61 148
-red 3-4 8 24 60-61 148
-blue 1 5 9 15-16 29 35 45
-base 35 60
-red rank1 3
-red rank2 24
-blue rank3 5
-hard blue rank3 5 9
+stock blue 0 4
+rival blue short hostility 60
+land 0 2 4 5 7-21 23-26 29 32 35 45 46 55 58 60-62 65 68
+red 0 5 8-13 15
+blue 2 7 16-21 23 29 32 55 58
+base 9 23
+spires 2 7 19
+red rank1 5 12
+blue rank3 7
+blue rank1 21 23
+hard blue rank3 7 23
+hard blue rank1 21
