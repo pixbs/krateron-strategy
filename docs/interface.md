@@ -80,7 +80,7 @@ The smallest column of the 15 screens that were tried is 52 CSS pixels wide.
 
 **Whin**: a column at the left with the figure on it, `whin`, `whin-glad` or `whin-low`, and a plate at his right with a beak to him. Four rows at most, 34 letters a row on a phone. While he talks a red `play` in the lower corner of the plate goes on and off once a second: a tap anywhere goes on. On the screens of the end he stands there without it, and the columns beside him.
 
-**Small planet**: every tile a spot. Night: water, bases, the ring around it. Snow: free land. Shade: spires, and land on the dark side. Else the colour of the side. It turns with the view.
+**Small planet**: under the pause sign on sizes 4 to 6, 2 and 3 are seen whole. Away in the pause, on the skills, at the end and while Whin speaks. Every tile a spot. Night: water, bases, the ring around it. Snow: free land. Shade: spires, and land on the dark side. Else the colour of the side. It turns with the view.
 
 **Skills**, [phone](interface/skills-phone.png), [desktop](interface/skills-desktop.png): four chains side by side, 62 apart, tier 1 below, tiers 80 apart (lying 78). A skill is the top of a column with its thing on it, a front of 3 and a plate with its name, joined to the next by a pipe 15 wide.
 
@@ -121,6 +121,7 @@ The smallest column of the 15 screens that were tried is 52 CSS pixels wide.
 | `ore` over a base | this base can buy something useful | hops |
 | `rank-1` to `rank-3` | rank of the chosen unit. Over a neighbour it cannot enter: the rank it needs | no |
 | `target`, a ring with a dot and four marks | a tap takes something of the rival | hops |
+| `link` | this claim joins two own realms | no |
 | `dark` | this unit goes dark next turn | flickers |
 | `rubble` | here something was lost | no |
 | `energy-out` over a drill | it will stand still, for the energy does not last. Its own light is out, in a rival's turn too | flickers |
@@ -183,7 +184,7 @@ Phone and desktop for each. Tablet: [turn](interface/turn-tablet.png).
 | Pause [phone](interface/pause-phone.png) [desktop](interface/pause-desktop.png), here without the guide | map, again, guide, sound, motion, speed of the rival, play. Below the name what the goal is | sound and motion: on is `up`, off is 14 lower and dark, signs `sound-off`, `motion-off`. Rival: `fast-1` to `fast-3`, 0, 7 and 14 above the lowest |
 | Guide [phone](interface/guide-phone.png) [desktop](interface/guide-desktop.png) | head, one page: a real scene, its name, which of how many, up to four rows | back, the page before, the next page. A finger to the side turns the page too |
 | Goal of income, Takachiho [phone](interface/income-phone.png) [desktop](interface/income-desktop.png) | plates instead of the bar of land | as a turn |
-| Stolpen | as every match, but no energy, no pause but the sign: what was not taught is not there | as a turn |
+| Stolpen | as every match, but without energy: what was not taught is not there | as a turn |
 | The way to the skills [phone](interface/skills-column-phone.png) [desktop](interface/skills-column-desktop.png), nothing to pay with [phone](interface/skills-column-low-phone.png) [desktop](interface/skills-column-low-desktop.png) | nothing chosen, in a level with skills: `skills` in place 2. `up` with the price of the cheapest skill that can be learnt. Else `down`, its tones stay, the tag is off | column: the skills, also when it is `down` |
 | Skills [phone](interface/skills-phone.png) [desktop](interface/skills-desktop.png) | ore, head, the tree, the plate of the one in hand, back, learn. The planet is away | a tile: in hand. Learn: learnt, if it can be, else it shakes and the line in the plate says why. Back: the turn, where undo stands |
 | A unit that is done, chosen [phone](interface/again-phone.png) [desktop](interface/again-desktop.png), too dear [phone](interface/again-dear-phone.png) [desktop](interface/again-dear-desktop.png) | with the skill Again: `twice` in place 1, the tag shows energy, the broken one if a unit goes dark for it. Rank up in 2 is dark until the unit may move | column: the unit is ready again. Too dear: `down`, dark, the tag off |

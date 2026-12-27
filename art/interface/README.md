@@ -1,6 +1,6 @@
 # The prototype of the interface
 
-The model of 1.0 and 1.1. `next` holds the drawings for the version after it, in the format of `crates/kit/sprites`: `sprites.txt` (the figure Whin, towers, the tops of the skills, coins, small signs), `striders.txt` (the units of the near planet, in the format of `crates/planet/src/shapes/striders.txt`), `preview.png` (all of `sprites.txt` side by side). They were made for the pictures `map`, `match`, `build`, `talk`, `skills`, `win`, `loss` and `guide`, which come from the game's own painter and not from here.
+The model of 1.0 and 1.1. `next` holds the drawings for the version after it, in the format of `crates/kit/sprites`: `sprites.txt` (the figure Whin, towers, the tops of the skills, coins, small signs), `striders.txt` (the units of the near planet, in the format of `crates/planet/shapes/striders.txt`), `preview.png` (all of `sprites.txt` side by side). They were made for the pictures `map`, `match`, `build`, `talk`, `skills`, `win`, `loss` and `guide`, which come from the game's own painter and not from here.
 
 `node art/interface/run.mjs` serves it: open the address it prints, left and right go through the screens, a finger moves the levels.
 

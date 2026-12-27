@@ -152,6 +152,7 @@ The figure who speaks. An old strider with broken pipes, snow on the brow and on
 - He is dry and short. Two sentences at a time, no exclamation mark, no praise for nothing.
 - He speaks at a moment, about what is on the screen just then. Each moment once, never twice in a row, never while something moves.
 - What was heard is kept. On a planet that was won he is silent at the start.
+- A planet without words for a moment takes those of the first planet that has them.
 - Everything he taught can be read again in the guide.
 
 | Moment, `say` | When |
@@ -251,6 +252,7 @@ Opens for a planet when it is won. The same map, every rival one step sharper (r
 | Line | Means |
 |---|---|
 | `system flint Flint needs 3` | in `map.txt`: file, name, how many planets must be won. Then `planets 34 35`, in the order they open |
+| `checked` | at the top of a system's file: its planets are finished, the bots test them in `cargo x check` |
 | `gives guard` | a skill, or `free`, `size6`, `rivals3`, `sharp3`, `end` |
 | `card <text>` | what the map says. `\|` breaks the line |
 | `say <moment> <text>` | Whin. Several `say start` follow each other |
