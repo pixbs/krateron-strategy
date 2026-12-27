@@ -1,5 +1,6 @@
 // The game in Rust, for shell/ios. Written by hand; the other side is src/ios.rs.
 // All calls come from the main thread. A pointer is valid until the next call.
+
 #include <stdbool.h>
 #include <stddef.h>
 #include <stdint.h>

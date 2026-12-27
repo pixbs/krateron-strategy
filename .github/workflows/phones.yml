@@ -6,7 +6,6 @@ name: phones
 on:
   workflow_dispatch:
   push:
-    branches: [feat/16-iphone-app]
     tags: ["v*"]
 
 permissions: {}
