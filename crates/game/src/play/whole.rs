@@ -1,11 +1,12 @@
 //! Whole matches on the screen of a phone, played with nothing but presses.
 
 use rivals::Mind;
-use rules::{Logic, Random, Rival, TileId, apply};
+use rules::{Logic, Random, Rival, TileId, apply, legal};
 
 use super::tests::Table;
 use super::*;
 use crate::save::Save;
+use crate::title::Title;
 
 const LEVEL: usize = 12;
 /// The good bot of `cargo x play`.
@@ -124,6 +125,53 @@ fn level_12_is_lost_by_who_only_ends_turns() {
     }
     assert!(table.won(LEVEL as u32).is_none());
     assert!(table.game().state().winner.is_some_and(|side| side != PLAYER));
+}
+
+/// Something that is ready does something it can, at random. `End` when nothing is.
+fn follow(game: &Match, random: &mut Random) -> Command {
+    let state = game.state();
+    let ready = &game.answers().useful;
+    let gains = |to: TileId| state.tiles[to].side != Some(PLAYER) || state.tiles[to].unit.is_some();
+    let dark = |state: &State| {
+        rules::forecast(state).events.iter().filter(|event| matches!(event, Event::Dark { .. })).count()
+    };
+    let mut commands = legal(state);
+    commands.retain(|&command| match command {
+        Command::Move { from, to } => ready.units.contains(&from) && gains(to),
+        Command::Rank(at) => ready.units.contains(&at),
+        Command::End | Command::Learn(..) | Command::Again(..) => false,
+        _ => !ready.bases.is_empty() && dark(&apply(state, command).unwrap().0) <= dark(state),
+    });
+    if commands.is_empty() { Command::End } else { random.pick(&commands) }
+}
+
+/// From the title to the end of level 11, on one screen after the other.
+#[test]
+fn the_first_eleven_levels_are_won_in_a_row() {
+    let mut table = Table::new(1);
+    table.shared.save.settings.rival = 3;
+    let mut title = Title::new(&table.shared);
+    title.input(&mut table.shared, Input::Press { id: 1, x: 400.0, y: 800.0 });
+    let begun = title.frame(&mut table.shared, 0.25, &mut table.picture).go;
+    assert_eq!(begun, Some(Go::Play(0)), "the first start leads into level 1");
+    let mut random = Random(1);
+    for level in 1..=11 {
+        for lost in 0.. {
+            assert!(lost < 3, "level {level} is lost again and again");
+            assert_eq!(table.game().level(), level);
+            while table.runs() {
+                let command = follow(table.game(), &mut random);
+                table.give(command);
+            }
+            if table.won(level).is_some() {
+                break;
+            }
+            table.column("Again");
+        }
+        table.column("Play");
+    }
+    assert_eq!(table.game().level(), 12, "the next level begins");
+    assert_eq!(table.shared.save.won.len(), 11);
 }
 
 /// Somebody who taps without looking, on a game that is left and comes back at any moment.
@@ -268,6 +316,8 @@ fn one_tap_is_enough_for_a_unit_and_for_the_base() {
     assert!(table.game().state().tiles[unit].unit.is_some());
     // A unit that was bought there and is done leaves the base to the next tap.
     table.give(Command::Unit(base));
+    table.seek(base);
+    assert_eq!(table.play.hand.chosen, Some(Chosen::Unit(base)));
     table.give(Command::Rank(base));
     table.seek(base);
     assert_eq!(table.play.hand.chosen, Some(Chosen::Tile(base)));

@@ -195,8 +195,14 @@ fn goal(game: &Match) -> String {
             let own = state.tiles.iter().filter(|tile| tile.side == Some(PLAYER)).count();
             let wanted = (percent as usize * land).div_ceil(100);
             let held = answers.forecast.state.streak[PLAYER as usize].min(turns);
+            let rival =
+                state.tiles.iter().filter(|tile| tile.side.is_some_and(|side| side != PLAYER)).count();
             let turns = if turns > 1 { format!(", held {held} of {turns} turns") } else { String::new() };
-            format!("Goal: {own} of {wanted} land{turns}")
+            if percent == 100 && rival > 0 {
+                format!("Goal: take the last {rival} land of the rival")
+            } else {
+                format!("Goal: {own} of {wanted} land{turns}")
+            }
         }
         Goal::Ore(wanted) => format!("Goal: {wanted} ore more in one turn"),
         Goal::Energy(wanted) => format!("Goal: {wanted} energy more in one turn"),

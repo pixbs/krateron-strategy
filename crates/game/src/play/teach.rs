@@ -144,7 +144,7 @@ impl Teach {
             |fits: &dyn Fn(TileId) -> bool| useful.units.iter().copied().filter(|&at| fits(at)).collect();
         match self.idea.as_str() {
             "move" | "rival" | "cut" | "hold" => useful.units.clone(),
-            "recruit" | "panels" | "drill" => useful.bases.clone(),
+            "recruit" | "panels" => useful.bases.clone(),
             "rank-2" | "rank-3" => units(&|at| rules::apply(state, Command::Rank(at)).is_ok()),
             "spires" => {
                 units(&|at| neighbours(state.n, at).iter().any(|&at| state.tiles[at].cover == Cover::Spires))
@@ -415,7 +415,8 @@ mod tests {
         let (unit, base) = at(4);
         assert_eq!(calls(4), (vec![("lamp", unit)], vec![("lamp", unit), ("ore", base)]));
         let (unit, base) = at(6);
-        assert_eq!(calls(6), (vec![("ore", base)], vec![("lamp", unit), ("ore", base)]));
+        // End counts the unit, so it calls too.
+        assert_eq!(calls(6).0, [("lamp", unit), ("ore", base)]);
         let (unit, base) = at(7);
         assert_eq!(calls(7), (vec![("lamp", unit)], vec![("lamp", unit), ("ore", base)]));
     }

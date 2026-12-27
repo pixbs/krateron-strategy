@@ -2,7 +2,7 @@
 
 use crate::column::{Place, plate};
 use crate::sprite::{Look, Paint, Sheet, Sprite};
-use crate::{Picture, Tone};
+use crate::{Picture, Tone, text};
 
 const STONE: i32 = 9;
 /// The stones of the side whose turn it is.
@@ -17,6 +17,8 @@ pub struct Land<'a> {
     pub turn: u8,
     /// So many tiles are wanted. None: no mark below the bar.
     pub goal: Option<i32>,
+    /// Wanted is that the others have none: the mark is a target, below their stones.
+    pub hunts: bool,
     /// So many turns the goal has to be held, and was.
     pub turns: i32,
     pub held: i32,
@@ -52,7 +54,12 @@ impl Land<'_> {
                 at += count;
             }
         }
-        if let Some(goal) = self.goal {
+        if self.hunts {
+            let target = sign("target");
+            let at = x + stones * step - (others * step + target.width) / 2;
+            let paint = Paint { side: self.sides[0].0, ..Paint::default() };
+            target.draw(picture, at, y + TALL + 2, paint);
+        } else if let Some(goal) = self.goal {
             let at = x + shared(goal, each) * step;
             sign("goal").draw(picture, at - 3, y + TALL, Paint::default());
             for k in 0..self.turns {
@@ -107,6 +114,8 @@ pub fn income(picture: &mut Picture, middle: i32, y: i32, kind: &Sprite, wanted:
         kind.draw(picture, left + 10 - kind.width / 2, y + 3, paint);
     }
     sign("goal").draw(picture, x + width - 4, y + 17, Paint::default());
+    // It is what comes each turn, as in the store, and not what is there.
+    text::line(picture, "+", x - 14, y + 1, true, Tone::Snow);
     [x, y, width, 17]
 }
 
@@ -120,7 +129,7 @@ mod tests {
 
     #[test]
     fn who_has_a_tile_has_a_stone() {
-        let land = |sides| Land { tiles: 102, sides, turn: 0, goal: None, turns: 0, held: 0 };
+        let land = |sides| Land { tiles: 102, sides, turn: 0, goal: None, hunts: false, turns: 0, held: 0 };
         assert_eq!(land(&[(0, 100), (1, 1), (3, 1)]).counts(3, 34), [32, 1, 1]);
         assert_eq!(land(&[(0, 50), (1, 0), (3, 2)]).counts(3, 34), [16, 0, 1]);
     }

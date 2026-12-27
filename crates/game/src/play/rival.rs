@@ -25,7 +25,7 @@ const TURN: f64 = 7.7;
 /// A tap makes it so many times as fast.
 const FASTER: f64 = 3.0;
 /// The most stones of a way, so many pixels apart at least, and the seconds from one to the next. With less motion the way lies there whole.
-const STONES: usize = 12;
+pub(super) const STONES: usize = 12;
 const APART: f64 = 8.0;
 const STONE: f64 = 0.025;
 const WHOLE: f64 = 0.6;
@@ -210,23 +210,9 @@ impl Watch {
     /// The way of a unit, over the planet.
     pub fn draw_way(&self, picture: &mut Picture, stage: &Stage) {
         let (Some(step), Some(side)) = (&self.step, self.side) else { return };
-        let Some(ends) = step.way.map(|ends| ends.map(|at| stage.at(at, 1.0).zip(stage.at(at, 27.0)))) else {
-            return;
-        };
-        let [Some((from, high_from)), Some((to, high_to))] = ends else { return };
+        let Some(ends) = step.way else { return };
         let laid = if step.lead == WHOLE { STONES } else { (step.time / STONE) as usize + 1 };
-        let far = f64::from(to[0] - from[0]).hypot(f64::from(to[1] - from[1]));
-        let stones = ((far / APART) as usize).clamp(2, STONES);
-        for k in 1..=laid.min(stones) {
-            let t = k as f64 / (stones + 1) as f64;
-            let [x, y] = [0, 1].map(|i| {
-                let between = |a: [i32; 2], b: [i32; 2]| f64::from(a[i]) + f64::from(b[i] - a[i]) * t;
-                let (low, high) = (between(from, to), between(high_from, high_to));
-                (low + (high - low) * t * (1.0 - t) + 0.5).floor() as i32
-            });
-            picture.fill(x - 2, y - 2, 5, 5, Tone::Night);
-            picture.fill(x - 1, y - 1, 3, 3, Tone::side(side as u8));
-        }
+        way(picture, stage, side, ends, laid);
     }
 
     /// On his edge, in the middle below, the sign of what he learns now.
@@ -275,6 +261,24 @@ impl Watch {
 /// The planet shows it, or the edge.
 fn seen(ahead: &Ahead) -> bool {
     matches!(ahead.command, Command::Learn(..)) || !places(ahead).is_empty()
+}
+
+/// Stones from one tile to another in the colour of a side, `laid` of them at most.
+pub(super) fn way(picture: &mut Picture, stage: &Stage, side: Side, ends: [TileId; 2], laid: usize) {
+    let ends = ends.map(|at| stage.at(at, 1.0).zip(stage.at(at, 27.0)));
+    let [Some((from, high_from)), Some((to, high_to))] = ends else { return };
+    let far = f64::from(to[0] - from[0]).hypot(f64::from(to[1] - from[1]));
+    let stones = ((far / APART) as usize).clamp(2, STONES);
+    for k in 1..=laid.min(stones) {
+        let t = k as f64 / (stones + 1) as f64;
+        let [x, y] = [0, 1].map(|i| {
+            let between = |a: [i32; 2], b: [i32; 2]| f64::from(a[i]) + f64::from(b[i] - a[i]) * t;
+            let (low, high) = (between(from, to), between(high_from, high_to));
+            (low + (high - low) * t * (1.0 - t) + 0.5).floor() as i32
+        });
+        picture.fill(x - 2, y - 2, 5, 5, Tone::Night);
+        picture.fill(x - 1, y - 1, 3, 3, Tone::side(side as u8));
+    }
 }
 
 /// Where a command is seen.

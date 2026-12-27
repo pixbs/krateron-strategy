@@ -451,6 +451,8 @@ impl View<'_> {
                     (side as u8, own as i32)
                 };
                 let sides: Vec<(u8, i32)> = state.sides.iter().map(own).collect();
+                // Who has all but the rival's land wins without the rest: it is about him.
+                let hunts = percent == 100 && sides.iter().skip(1).any(|(_, own)| *own > 0);
                 // On the own turn this turn counts already: what is lit is what End would leave.
                 let held = if self.own_turn() { &answers.forecast.state } else { state };
                 let land = Land {
@@ -458,6 +460,7 @@ impl View<'_> {
                     sides: &sides,
                     turn: calls.unwrap_or(state.side) as u8,
                     goal: Some((percent as i32 * tiles + 99) / 100),
+                    hunts,
                     turns: if turns > 1 && counts { turns as i32 } else { 0 },
                     held: held.streak[calls.unwrap_or(PLAYER) as usize] as i32,
                 };
