@@ -125,7 +125,7 @@ Only in a level that lists them. Four chains: `rank2 guard rank3`, `panels cross
 | Id | Rule |
 |---|---|
 | R-CAP-01 | A base that is entered is gone. The attacker's realm gets a quarter of its ore, rounded down, nothing from a debt. The rest stays with the loser's realm at its new base. |
-| R-CAP-02 | A realm without a base founds one: on the empty tile whose farthest own tile is nearest, then the same on drills, then on panels, then on towers. A tie is drawn. Only spires left: the realm falls to nobody, its store is lost, its units stay. |
+| R-CAP-02 | A realm without a base founds one: on the empty tile whose farthest own tile is nearest, then the same on drills, then on panels, then on towers, high ones alike. A tie is drawn. Only spires left: the realm falls to nobody, its store is lost, its units stay. |
 | R-CAP-03 | A realm cut in parts shares ore and energy by tiles, cut toward zero, debts too. The part with the base keeps the remainder. Parts settle largest first, then lowest tile id. A part that falls to nobody takes no share. |
 | R-CAP-04 | Realms of one side that join keep one base: the one nearest to the claimed tile, then the older, then the one of the larger realm before joining, then the lower tile id. |
 | R-CAP-05 | Joined realms pool their stores. |
@@ -148,7 +148,7 @@ Only in a level that lists them. Four chains: `rank2 guard rank3`, `panels cross
 Size of the planet, tiles, the store of each side (`stock`), which actions exist (`allow`, for all sides), the chance of spires, the goal, how each rival plays. Nothing else bends the rules.
 
 - `skills rank2 guard panels`: what can be learnt here (R-SKL-01). No such line: no skills.
-- `skills blue rank2 guard`: the same for one side. In the campaign red can learn what it has found: the game writes that line when a match begins.
+- `skills blue rank2 guard`: the same for one side, in place of the line for all. `skills blue` alone: it can learn nothing. In the campaign red can learn what it has found: the game writes that line when a match begins.
 - `learnt blue rank2 guard`: what a side has at the start (R-SKL-05). It stands after `skills`.
 - `tower 12 14`, `high 15`: towers on the map, as `panels` and `drill`.
 - `gives`, `coins`, `par`, `card`, `say`, `was`, `hard`: `docs/play.md`, "A level as text". They change nothing in the rules but which level is played.

@@ -135,3 +135,153 @@ fn useful_is_stricter_than_legal() {
     assert_eq!(needs(&ranks, 3, Side::Yellow), Some(Rank::Three));
     assert_eq!(needs(&ranks, 4, Side::Yellow), None);
 }
+
+/// Tiles 0, 1 4, 2 5 7 and 3 6 8 9 are the rows of a triangle.
+fn towers(lines: &str) -> State {
+    state(&format!("planet 3\nsides red yellow\nallow tower high\nland 0-9\n{lines}"))
+}
+
+fn after(state: &State, command: Command) -> State {
+    apply(state, command).unwrap_or_else(|refusal| panic!("{command:?}: {refusal:?}")).0
+}
+
+#[test]
+fn r_bld_04_05_each_tower_makes_the_next_one_dearer() {
+    let mut state = towers("red 0-8\nyellow 9\nbase 0\nred rank1 1\nstore 0 14 0");
+    let side = Side::Red;
+    for (command, what, price) in [
+        (Command::Tower(1), Purchase::Tower, 2),
+        (Command::High(1), Purchase::High, 3),
+        (Command::Tower(2), Purchase::Tower, 3),
+        (Command::High(2), Purchase::High, 4),
+    ] {
+        assert!(legal(&state).contains(&command));
+        let (next, events) = apply(&state, command).unwrap();
+        let (Command::Tower(at) | Command::High(at)) = command else { unreachable!() };
+        assert_eq!(events, [Event::Made { at, what, side }]);
+        assert_eq!(state.stores[&0].ore - next.stores[&0].ore, price, "{command:?}");
+        state = next;
+    }
+    assert_eq!((state.tiles[1].cover, state.tiles[1].unit.is_some()), (Cover::High, true));
+    let refused = |command| apply(&state, command).unwrap_err();
+    assert_eq!(refused(Command::Tower(3)), Refusal::CannotAfford { price: 4, ore: 2 });
+    assert_eq!(refused(Command::Tower(1)), Refusal::NotEmpty);
+    assert_eq!(refused(Command::High(1)), Refusal::NoTower);
+    assert_eq!(refused(Command::High(3)), Refusal::NoTower);
+    assert_eq!(refused(Command::Tower(9)), Refusal::NotOwned);
+}
+
+#[test]
+fn r_bld_06_r_eco_06_a_high_tower_eats_and_never_goes_dark() {
+    // The base gives 1, the high towers take 2, the tower gives nothing.
+    let state = towers("sides red\nred 0-2 4\nbase 0\nhigh 1-2\ntower 4\nred rank1 0\nstore 0 0 2");
+    let forecast = forecast(&state);
+    assert_eq!(forecast.state.stores[&0], Store { ore: 1, energy: 0 });
+    assert!(forecast.state.tiles[0].unit.is_some());
+
+    let next = after(&after(&state, Command::End), Command::End);
+    assert_eq!(next.stores[&0], Store { ore: 2, energy: 0 });
+    assert!(next.tiles[0].unit.is_none(), "units pay first");
+    assert_eq!((next.tiles[1].cover, next.tiles[2].cover), (Cover::High, Cover::High));
+}
+
+#[test]
+fn r_bld_03_r_unit_06_07_a_tower_that_is_entered_is_gone() {
+    let entered = |rank: &str, whose: &str, cover: &str| {
+        let state = towers(&format!("red 0\nyellow 9 {whose}\nbase 0 9\n{cover} 1\nred {rank} 0"));
+        apply(&state, Command::Move { from: 0, to: 1 }).map(|(next, events)| {
+            assert_eq!(next.tiles[1].cover, Cover::Empty);
+            events.into_iter().find(|e| matches!(e, Event::Cleared { .. })).unwrap()
+        })
+    };
+    for whose in ["", "1"] {
+        assert_eq!(entered("rank1", whose, "tower"), Err(Refusal::Forbidden));
+        assert_eq!(entered("rank2", whose, "tower"), Ok(Event::Cleared { at: 1, cover: Cover::Tower }));
+        assert_eq!(entered("rank2", whose, "high"), Err(Refusal::Forbidden));
+        assert_eq!(entered("rank3", whose, "high"), Ok(Event::Cleared { at: 1, cover: Cover::High }));
+    }
+    let own = towers("red 0-1\nbase 0\ntower 1\nred rank1 0");
+    assert_eq!(after(&own, Command::Move { from: 0, to: 1 }).tiles[1].cover, Cover::Tower);
+}
+
+#[test]
+fn r_grd_01_02_03_a_tower_guards_its_tile_and_those_beside_it() {
+    let map = "red 0\nyellow 1-2 4-5 7\nbase 0 2\nred rank1 0";
+    let asks = |state: &State, tiles: [TileId; 5]| tiles.map(|at| needs(state, at, Side::Red));
+    let (none, two, three) = (None, Some(Rank::Two), Some(Rank::Three));
+
+    let tower = towers(&format!("{map}\ntower 4"));
+    // 3 lies beside no tower, 2 is a base.
+    assert_eq!(asks(&tower, [4, 1, 5, 7, 3]), [two, two, two, two, none]);
+    assert_eq!(needs(&tower, 1, Side::Yellow), none, "own land");
+    let step = Command::Move { from: 0, to: 1 };
+    assert_eq!(apply(&tower, step), Err(Refusal::Forbidden));
+    assert_eq!(reach(&tower, 0), []);
+    let ranked = towers(&format!("{}\ntower 4", map.replace("rank1", "rank2")));
+    after(&ranked, step);
+
+    let high = towers(&format!("{map}\nhigh 4\ntower 7"));
+    assert_eq!(asks(&high, [4, 1, 5, 7, 2]), [three, three, three, three, two], "the strongest counts");
+}
+
+#[test]
+fn r_grd_04_units_and_towers_guard_by_one_rule() {
+    let map = "skills rank2 guard\nlearnt yellow rank2 guard\nred 0\nyellow 1-2 4-5 7\nbase 0 2";
+    let state = towers(&format!("{map}\ntower 4\nyellow rank1 5\nyellow rank2 7"));
+    let guards = [4, 5, 7, 1].map(|from| guard(&state, from, Side::Yellow));
+    assert_eq!(guards, [Some(Rank::One), Some(Rank::One), Some(Rank::Two), None]);
+    // 1 lies beside the tower and rank 1, 4 beside rank 2.
+    assert_eq!([1, 4].map(|at| needs(&state, at, Side::Red)), [Some(Rank::Two), Some(Rank::Three)]);
+}
+
+#[test]
+fn r_grd_05_a_tower_of_nobody_guards_nothing() {
+    let state = towers("red 0\nyellow 1-2 5\nbase 0 2\nhigh 4");
+    assert_eq!([1, 5].map(|at| needs(&state, at, Side::Red)), [None, None]);
+    assert_eq!(needs(&state, 4, Side::Red), Some(Rank::Three));
+}
+
+#[test]
+fn r_for_03_spires_do_not_seed_a_tower() {
+    for (cover, spreads) in [("", true), ("tower 39", false), ("high 39", false)] {
+        let state = state(&format!("planet 2\nspread 100\nland 0 39-40\nred 0\nbase 0\nspires 40\n{cover}"));
+        let events = apply(&state, Command::End).unwrap().1;
+        assert_eq!(events.contains(&Event::Spread { from: 40, to: 39 }), spreads, "{cover}");
+    }
+}
+
+#[test]
+fn r_cap_02_a_new_base_takes_a_tower_last() {
+    let taken = |covers: &str| {
+        let state = towers(&format!("red 0\nyellow 1 2 5\nbase 0 1\nred rank3 0\n{covers}"));
+        let events = apply(&state, Command::Move { from: 0, to: 1 }).unwrap().1;
+        let moved = |e: &Event| if let Event::BaseMoved { to, .. } = e { Some(*to) } else { None };
+        events.iter().find_map(moved).unwrap()
+    };
+    assert_eq!(taken("tower 2\npanels 5"), 5);
+    assert_eq!(taken("high 5\nspires 2"), 5);
+}
+
+#[test]
+fn r_vic_03_a_rival_wins_by_land_where_the_goal_is_ore() {
+    let map = "goal ore 99\nspread 0\nred 0\nyellow 1-6\nbase 0 1\nstore 0 0 9\nstore 1 0 9";
+    let mut state = towers(map);
+    for turn in 0..3 {
+        assert_eq!((state.winner, state.streak), (None, [0, turn, 0, 0]));
+        state = after(&after(&state, Command::End), Command::End);
+    }
+    assert_eq!(state.winner, Some(Side::Yellow));
+
+    let mut state = towers(&map.replace("yellow 1-6", "yellow 1").replace("red 0", "red 0 2-9"));
+    for _ in 0..8 {
+        state = after(&state, Command::End);
+    }
+    assert_eq!(state.winner, None, "red has its own goal");
+}
+
+#[test]
+fn a_tower_alone_makes_no_base_call() {
+    let state = towers("red 0-9\nbase 0\nstore 0 9 9");
+    assert!(legal(&state).contains(&Command::Tower(1)));
+    assert_eq!(useful(&state), Useful::default());
+}

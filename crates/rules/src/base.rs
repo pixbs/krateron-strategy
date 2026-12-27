@@ -125,14 +125,15 @@ fn found(state: &mut State, realm: &Realm, events: &mut Vec<Event>) -> Option<Ti
 
 /// The tiles in the middle of the realm, all equally good.
 fn sites(state: &State, realm: &Realm) -> Vec<TileId> {
-    let on = |cover| realm.tiles.iter().copied().filter(move |&t| state.tiles[t].cover == cover).peekable();
-    let places = [Cover::Empty, Cover::Drill, Cover::Panels]
-        .into_iter()
-        .map(on)
-        .find_map(|mut tiles| tiles.peek().is_some().then_some(tiles));
+    let on = |covers: &[Cover]| -> Vec<TileId> {
+        realm.tiles.iter().copied().filter(|&t| covers.contains(&state.tiles[t].cover)).collect()
+    };
+    let covers: [&[Cover]; 4] =
+        [&[Cover::Empty], &[Cover::Drill], &[Cover::Panels], &[Cover::Tower, Cover::High]];
+    let places = covers.into_iter().map(on).find(|tiles| !tiles.is_empty()).unwrap_or_default();
     let farthest =
         |from| steps(state.n, from, |t| state.tiles[t].side == Some(realm.side)).into_iter().flatten().max();
-    let rated: Vec<_> = places.into_iter().flatten().map(|t| (farthest(t), t)).collect();
+    let rated: Vec<_> = places.into_iter().map(|t| (farthest(t), t)).collect();
     let best = rated.iter().map(|r| r.0).min();
     rated.into_iter().filter(|r| Some(r.0) == best).map(|r| r.1).collect()
 }

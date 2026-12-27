@@ -18,7 +18,14 @@ pub fn legal(state: &State) -> Vec<Command> {
             list.extend(energy(state, at).is_ok().then_some(Command::Again(at)));
         }
         if let Some(realm) = own.iter().find(|r| r.tiles.binary_search(&at).is_ok()) {
-            let wishes = [Command::Rank, Command::Unit, Command::Panels, Command::Drill];
+            let wishes = [
+                Command::Rank,
+                Command::Unit,
+                Command::Panels,
+                Command::Drill,
+                Command::Tower,
+                Command::High,
+            ];
             let wishes = wishes.into_iter().map(|wish| wish(at));
             list.extend(wishes.filter(|&wish| order(state, realm, wish, at).is_ok()));
             list.extend(lessons(state, at).map(|skill| Command::Learn(at, skill)));
@@ -87,22 +94,39 @@ pub(crate) fn enter(state: &State, unit: Unit, to: TileId) -> Result<(), Refusal
     }
 }
 
+/// The rank with which this side guards its tiles beside this one, by what it has here:
+/// R-GRD-02 to R-GRD-05, R-SKL-06.
+pub fn guard(state: &State, from: TileId, side: Side) -> Option<Rank> {
+    let tile = state.tiles[from];
+    let tower = match tile.cover {
+        Cover::Tower => Some(Rank::One),
+        Cover::High => Some(Rank::Two),
+        _ => None,
+    };
+    let unit = tile.unit.filter(|unit| unit.side == side && knows(state, side, Skill::Guard));
+    tower.filter(|_| tile.side == Some(side)).max(unit.map(|unit| unit.rank))
+}
+
 /// The rank a unit of this side needs to enter this tile, None if it is open to all.
-/// R-UNIT-05 to R-UNIT-07, R-SKL-06.
+/// R-UNIT-05 to R-UNIT-07, R-GRD-01.
 pub fn needs(state: &State, at: TileId, side: Side) -> Option<Rank> {
     let tile = state.tiles[at];
-    let taker = |unit: Unit| match unit.rank {
+    let taker = |rank| match rank {
         Rank::One => Rank::Two,
         Rank::Two | Rank::Three => Rank::Three,
     };
-    let rival = tile.unit.filter(|u| u.side != side).map(taker);
-    let guarded = tile.side.filter(|&owner| owner != side && knows(state, owner, Skill::Guard));
-    let guard = guarded.and_then(|owner| {
-        let beside = neighbours(state.n, at).iter().filter_map(|&near| state.tiles[near].unit);
-        beside.filter(|u| u.side == owner).map(taker).max()
-    });
-    let built = matches!(tile.cover, Cover::Drill | Cover::Base) && tile.side != Some(side);
-    rival.max(guard).max(built.then_some(Rank::Two))
+    let rival = tile.unit.filter(|u| u.side != side).map(|u| taker(u.rank));
+    let guarded = tile
+        .side
+        .filter(|&owner| owner != side)
+        .and_then(|owner| neighbours(state.n, at).iter().filter_map(|&near| guard(state, near, owner)).max());
+    let built = match tile.cover {
+        _ if tile.side == Some(side) => None,
+        Cover::Drill | Cover::Base | Cover::Tower => Some(Rank::Two),
+        Cover::High => Some(Rank::Three),
+        Cover::Empty | Cover::Panels | Cover::Spires => None,
+    };
+    rival.max(guarded.map(taker)).max(built)
 }
 
 /// Ore for a purchase in the realm of this tile, None where nobody owns it.
@@ -110,7 +134,7 @@ pub fn price(state: &State, what: Purchase, at: TileId) -> Option<i32> {
     realm(state, at).map(|realm| price_in(state, &realm, what))
 }
 
-/// R-BLD-01, R-BLD-02, R-UNIT-01, R-UNIT-08, R-UNIT-09.
+/// R-BLD-01, R-BLD-02, R-BLD-04, R-BLD-05, R-UNIT-01, R-UNIT-08, R-UNIT-09.
 fn price_in(state: &State, realm: &Realm, what: Purchase) -> i32 {
     let tiles = || realm.tiles.iter().map(|&t| state.tiles[t]);
     let covers = |cover| tiles().filter(|t| t.cover == cover).count() as i32;
@@ -121,8 +145,8 @@ fn price_in(state: &State, realm: &Realm, what: Purchase) -> i32 {
         Purchase::Rank3 => 2 + 2 * units(Rank::Three),
         Purchase::Panels => 1 + covers(Cover::Panels),
         Purchase::Drill => 2 + covers(Cover::Drill),
-        Purchase::Tower => 2,
-        Purchase::High => 3,
+        Purchase::Tower => 2 + covers(Cover::Tower) + covers(Cover::High),
+        Purchase::High => 3 + covers(Cover::High),
     }
 }
 
@@ -137,13 +161,14 @@ pub(crate) fn order(state: &State, realm: &Realm, command: Command, at: TileId) 
     let base = realm.base.ok_or(Refusal::NoBase)?;
     let tile = state.tiles[at];
     let what = match command {
-        Command::Panels(_) | Command::Drill(_) if tile.cover != Cover::Empty => {
+        Command::Panels(_) | Command::Drill(_) | Command::Tower(_) if tile.cover != Cover::Empty => {
             return Err(Refusal::NotEmpty);
         }
         Command::Panels(_) => Purchase::Panels,
         Command::Drill(_) => Purchase::Drill,
-        // The rules of towers are still to come.
-        Command::Tower(_) | Command::High(_) => return Err(Refusal::NotAllowed),
+        Command::Tower(_) => Purchase::Tower,
+        Command::High(_) if tile.cover != Cover::Tower => return Err(Refusal::NoTower),
+        Command::High(_) => Purchase::High,
         Command::Unit(_) if tile.unit.is_some() => return Err(Refusal::Occupied),
         Command::Unit(_) => Purchase::Unit,
         Command::Rank(_) | Command::Move { .. } | Command::Learn(..) | Command::Again(_) | Command::End => {

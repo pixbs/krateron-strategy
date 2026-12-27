@@ -12,18 +12,22 @@ pub const DRILL_EATS: i32 = 3;
 /// Ore a running drill gives a turn: R-ECO-04.
 pub const DRILL_GIVES: i32 = 2;
 
+/// Percent of the land and own turns in a row, for a rival where the goal is ore or energy: R-VIC-03.
+const RIVAL_WINS: (u32, u32) = (60, 3);
+
 /// Ore a running drill of this side gives a turn: R-SKL-10.
 pub fn drill_gives(state: &State, side: Side) -> i32 {
     DRILL_GIVES + i32::from(knows(state, side, Skill::Deep))
 }
 
-/// What a tile gives a turn by itself: R-ECO-01 to R-ECO-03.
+/// What a tile gives a turn by itself: R-ECO-01 to R-ECO-03, R-ECO-06. A high tower takes: R-BLD-06.
 pub fn income(cover: Cover) -> Store {
     match cover {
         Cover::Empty => Store { ore: 0, energy: 1 },
         Cover::Base => Store { ore: 1, energy: 1 },
         Cover::Panels => Store { ore: 0, energy: 2 },
-        Cover::Drill | Cover::Spires | Cover::Tower | Cover::High => Store::default(),
+        Cover::High => Store { ore: 0, energy: -1 },
+        Cover::Drill | Cover::Spires | Cover::Tower => Store::default(),
     }
 }
 
@@ -69,6 +73,7 @@ fn settle(state: &mut State, realm: &Realm, base: TileId, events: &mut Vec<Event
     let side = realm.side;
     let before = state.stores.get(&base).copied().unwrap_or_default();
     let mut store = before;
+    let mut high = 0;
     let mut drills = Vec::new();
     let mut units = Vec::new();
     for &at in &realm.tiles {
@@ -76,8 +81,10 @@ fn settle(state: &mut State, realm: &Realm, base: TileId, events: &mut Vec<Event
         let gain = income(tile.cover);
         store += gain;
         state.earned[side as usize] += gain.ore;
-        if tile.cover == Cover::Drill {
-            drills.push(at);
+        match tile.cover {
+            Cover::Drill => drills.push(at),
+            Cover::High => high -= gain.energy,
+            _ => {}
         }
         units.extend(tile.unit.filter(|u| u.side == side).map(|unit| (at, unit)));
     }
@@ -96,6 +103,8 @@ fn settle(state: &mut State, realm: &Realm, base: TileId, events: &mut Vec<Event
         state.lost[side as usize] += 1;
         events.push(Event::Dark { at, unit });
     }
+    // R-BLD-06: what high towers take makes no debt.
+    store.energy += (-store.energy).clamp(0, high);
 
     let gives = drill_gives(state, side);
     for at in drills {
@@ -136,12 +145,19 @@ fn grow(state: &mut State, events: &mut Vec<Event>) {
 fn winner(state: &mut State, events: &[Event]) -> Option<Side> {
     let side = state.side;
     let living = living(state);
-    if let Goal::Land { percent, .. } = state.goal {
+    let share = match state.goal {
+        Goal::Land { percent, turns } => Some((percent, turns)),
+        _ if side != Side::Red => Some(RIVAL_WINS),
+        _ => None,
+    };
+    let mut held = false;
+    if let Some((percent, turns)) = share {
         let land = state.tiles.iter().filter(|t| t.land).count();
         let own = state.tiles.iter().filter(|t| t.side == Some(side)).count();
         let holds = living.contains(&side) && own * 100 >= percent as usize * land;
         let streak = &mut state.streak[side as usize];
         *streak = if holds { *streak + 1 } else { 0 };
+        held = *streak >= turns.max(1);
     }
     if state.sides.len() > 1 && living.len() == 1 {
         return Some(living[0]);
@@ -157,7 +173,8 @@ fn winner(state: &mut State, events: &[Event]) -> Option<Side> {
     }
     let lit = side == Side::Red && !dark;
     let met = match state.goal {
-        Goal::Land { turns, .. } => state.streak[side as usize] >= turns.max(1),
+        _ if held => true,
+        Goal::Land { .. } => false,
         Goal::Energy(more) => lit && change.energy >= more,
         Goal::Ore(more) => lit && change.ore >= more,
     };

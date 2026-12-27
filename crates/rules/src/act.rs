@@ -127,11 +127,13 @@ pub enum Refusal {
     NotActed,
     OutOfRange,
     Occupied,
-    /// The unit there or beside it is too strong, or a drill or a base asks for rank 2.
+    /// What stands there or guards it asks for a higher rank: `needs`.
     Forbidden,
     NotOwned,
     NoBase,
     NotEmpty,
+    /// Only a tower becomes a high one.
+    NoTower,
     MaxRank,
     /// The level does not have this purchase or this skill.
     NotAllowed,
@@ -195,6 +197,8 @@ fn buy(state: &State, command: Command, at: TileId) -> Result<(State, Vec<Event>
             match what {
                 Purchase::Panels => tile.cover = Cover::Panels,
                 Purchase::Drill => tile.cover = Cover::Drill,
+                Purchase::Tower => tile.cover = Cover::Tower,
+                Purchase::High => tile.cover = Cover::High,
                 _ => tile.unit = Some(Unit { side, rank: Rank::One, born, acted: false }),
             }
             Event::Made { at, what, side }
@@ -236,7 +240,8 @@ fn walk(state: &State, from: TileId, to: TileId) -> Result<(State, Vec<Event>), 
         tile.side = Some(side);
         events.push(Event::Claimed { at: to, side, before });
     }
-    if cover == Cover::Spires || (claims && matches!(cover, Cover::Panels | Cover::Drill)) {
+    let built = matches!(cover, Cover::Panels | Cover::Drill | Cover::Tower | Cover::High);
+    if cover == Cover::Spires || (claims && built) {
         tile.cover = Cover::Empty;
         events.push(Event::Cleared { at: to, cover });
     }
