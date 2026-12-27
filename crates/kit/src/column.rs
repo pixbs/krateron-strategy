@@ -1,6 +1,7 @@
 //! Columns and their tags: the parts everything stands on. A height is that of the front corner of
 //! the top above the lower edge, so whoever draws a column says how far it is up.
 
+use crate::plate::framed;
 use crate::sprite::{Look, Paint, Sheet, Sprite};
 use crate::{Picture, Tone, text};
 
@@ -147,11 +148,9 @@ impl Row<'_> {
     }
 }
 
-/// A plate with a line of night around it.
-pub(crate) fn plate(picture: &mut Picture, [x, y, width, height]: Place, off: bool) {
-    picture.fill(x, y, width, height, Tone::Night);
-    let ground = if off { Tone::Glacier } else { Tone::Snow };
-    picture.fill(x + 1, y + 1, width - 2, height - 2, ground);
+/// The plate of a tag.
+pub(crate) fn plate(picture: &mut Picture, place: Place, off: bool) {
+    framed(picture, place, if off { Tone::Glacier } else { Tone::Snow }, Tone::Night);
 }
 
 /// What stands on the front of a column.
@@ -232,9 +231,24 @@ impl Column {
     pub fn draw(&self, picture: &mut Picture, x: i32, height: i32) {
         let floor = picture.height as i32;
         let front = floor - height;
-        let y = front - self.stands.height + 2;
+        sky(picture, self.stands, x, front - self.stands.height + 2);
+        self.stand(picture, x, front, floor, false);
+        if let Some(tag) = &self.tag {
+            let off = matches!(self.state, State::Dark | State::Waits);
+            tag.draw(picture, x + 26, front + 3 + self.sunk, self.big, off, self.side);
+        }
+    }
+
+    /// Only the top with a front of 3, as the skills have it. `front` is the row of its front corner.
+    /// Without the tag, and with a slimmer ring.
+    pub fn top(&self, picture: &mut Picture, x: i32, front: i32) {
+        self.stand(picture, x, front, front + 5, true);
+    }
+
+    /// All but the tag, its front down to the row `floor`. `slim`: as [`Column::top`] has it.
+    fn stand(&self, picture: &mut Picture, x: i32, front: i32, floor: i32, slim: bool) {
         let side = Paint { side: self.side, ..Paint::default() };
-        sky(picture, self.stands, x, y);
+        let y = front - self.stands.height + 2;
         self.stands.draw(picture, x, y, side);
         for i in 0..WIDTH {
             if let Some(tone) = self.stands.tone(i, self.stands.height - 1, side) {
@@ -243,8 +257,18 @@ impl Column {
         }
         match self.state {
             State::Ready | State::Waits => {}
-            State::Dark => self.fade(picture, x, front, Look::Dark, "side-dark"),
-            State::Lost => self.fade(picture, x, front, Look::Out, "plain"),
+            State::Dark if slim => {
+                self.stands.draw(picture, x, y, Paint { look: Look::Dark, ..side });
+                // Its strips begin in a fold under the ice: so the pictures of the skills have it.
+                for i in 0..WIDTH {
+                    let up = (26 - (i - 26).abs()) / 3;
+                    if let Some(tone) = tile("side-dark").tone(i, 0, side) {
+                        picture.fill(x + i, front + 2 - up, 1, 3 + up, tone);
+                    }
+                }
+            }
+            State::Dark => self.fade(picture, x, front, floor, Look::Dark, "side-dark"),
+            State::Lost => self.fade(picture, x, front, floor, Look::Out, "plain"),
         }
         let light = Tone::side(self.side);
         let top = (front + 1).max(floor - self.light);
@@ -253,7 +277,7 @@ impl Column {
             rings(picture, x, front, Tone::Night, &[3, 5]);
         }
         if self.ring {
-            rings(picture, x, front, light, &[3, 4, 5]);
+            rings(picture, x, front, light, if slim { &[2, 3] } else { &[3, 4, 5] });
         }
         if let Some(sign) = self.sign {
             // What is lost lies there in shade, as all that stands on such a column.
@@ -261,14 +285,10 @@ impl Column {
             let ink = Paint { ink: Some(tone), ..Paint::default() };
             sign.draw(picture, x + 26 - (sign.width + 1) / 2, front - 17 - sign.height / 2, ink);
         }
-        if let Some(tag) = &self.tag {
-            let off = matches!(self.state, State::Dark | State::Waits);
-            tag.draw(picture, x + 26, front + 3 + self.sunk, self.big, off, self.side);
-        }
     }
 
     /// The other tones for all that stands on it, and below the ice the side of another tile.
-    fn fade(&self, picture: &mut Picture, x: i32, front: i32, look: Look, side: &str) {
+    fn fade(&self, picture: &mut Picture, x: i32, front: i32, floor: i32, look: Look, side: &str) {
         self.stands.draw(picture, x, front - self.stands.height + 2, Paint { look, ..Paint::default() });
         let (plain, below) = (tile("plain"), tile(side));
         for i in 0..WIDTH {
@@ -276,7 +296,7 @@ impl Column {
             let low = (0..plain.height - 1).rev().find(ice).unwrap_or(0);
             if let Some(tone) = below.tone(i, below.height - 1, Paint::default()) {
                 let y = front - plain.height + 3 + low;
-                picture.fill(x + i, y, 1, picture.height as i32 - y, tone);
+                picture.fill(x + i, y, 1, floor - y, tone);
             }
         }
     }

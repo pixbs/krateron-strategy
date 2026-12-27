@@ -6,7 +6,7 @@ use kit::bar::{Land, income};
 use kit::column::{self, Column, Piece, Slim, State, Tag, signed};
 use kit::sprite::{Look, Paint, Sheet, Sprite};
 use kit::store::{Stock, store};
-use kit::{Picture, Tone, motion, text};
+use kit::{Picture, Tone, motion, plate, text};
 
 use crate::place::{Place, Still};
 use crate::{ball, controls, free, guide, levels, map, play, score, shown, title};
@@ -18,6 +18,7 @@ const PARTS: &[Scene] = &[
     ("palette", || Box::new(Still(palette))),
     ("letters", || Box::new(Still(letters))),
     ("parts", || Box::new(Still(parts))),
+    ("columns", || Box::new(Still(columns))),
     ("motion", || Box::new(Still(moments))),
 ];
 
@@ -83,11 +84,11 @@ fn letters(picture: &mut Picture) {
     looks(picture, y);
 }
 
-/// All sprites of a sheet side by side, in as many rows as the picture asks for. Gives the next free row.
+/// All sprites of a sheet but those of [`parts`] side by side, in as many rows as the picture asks for. Gives the next free row.
 fn rows(picture: &mut Picture, sheet: Sheet, gap: i32, mut y: i32) -> i32 {
     let tallest = sheet.sprites().iter().map(|sprite| sprite.height).max().unwrap_or(0);
     let mut x = 4;
-    for sprite in sheet.sprites() {
+    for sprite in sheet.sprites().iter().filter(|sprite| !NEW.contains(&sprite.name)) {
         if x + sprite.width > picture.width as i32 - 4 {
             (x, y) = (4, y + tallest + 2);
         }
@@ -122,6 +123,19 @@ fn looks(picture: &mut Picture, y: i32) {
     }
 }
 
+/// A small picture in the picture.
+fn cell(picture: &mut Picture, [left, top, width, height]: column::Place, draw: impl FnOnce(&mut Picture)) {
+    let mut cell = Picture::new(width as usize, height as usize, Tone::Glacier);
+    draw(&mut cell);
+    for y in 0..height {
+        for x in 0..width {
+            if let Some(tone) = cell.at(x, y) {
+                picture.set(left + x, top + y, tone);
+            }
+        }
+    }
+}
+
 /// Small pictures side by side, in as many rows as the picture asks for.
 struct Cells<'a> {
     picture: &'a mut Picture,
@@ -135,15 +149,7 @@ impl Cells<'_> {
         if self.x + width > self.picture.width as i32 {
             (self.x, self.y, self.tallest) = (0, self.y + self.tallest, 0);
         }
-        let mut cell = Picture::new(width as usize, height as usize, Tone::Glacier);
-        draw(&mut cell);
-        for y in 0..height {
-            for x in 0..width {
-                if let Some(tone) = cell.at(x, y) {
-                    self.picture.set(self.x + x, self.y + y, tone);
-                }
-            }
-        }
+        cell(self.picture, [self.x, self.y, width, height], draw);
         self.x += width;
         self.tallest = self.tallest.max(height);
     }
@@ -153,8 +159,8 @@ fn sprite(sheet: Sheet, name: &str) -> &'static Sprite {
     sheet.sprite(name).expect("a scene names what is there")
 }
 
-/// Every part in every state. The size of the letters is that of a phone where the picture is upright.
-fn parts(picture: &mut Picture) {
+/// Columns, store and goals in every state. The size of the letters is that of a phone where the picture is upright.
+fn columns(picture: &mut Picture) {
     let big = picture.height > picture.width;
     let (down, up) = (column::down(big, 0), column::up(big, 0));
     let small = |name| Piece::sign(sprite(Sheet::Signs, name));
@@ -233,6 +239,99 @@ fn parts(picture: &mut Picture) {
         income(cell, 110, 2, sprite(Sheet::Signs, "ore"), 6, 4);
     });
 }
+
+/// Plates, words, Whin, the tops of the skills and the new signs, where they can as in the pictures
+/// `win`, `talk` and `skills`.
+fn parts(picture: &mut Picture) {
+    let upright = picture.height > picture.width;
+    let figure = |name| Column::new(sprite(Sheet::Figures, name), upright);
+    let tile = |name| Column::new(sprite(Sheet::Tiles, name), upright);
+    let sign = |name| Some(sprite(Sheet::SignsBig, name));
+
+    let width = picture.width as i32;
+    let up = column::up(upright, if upright { 23 } else { 0 });
+    let high = up + 83;
+    let top = if upright { 400 } else { picture.height as i32 - high };
+    cell(picture, [0, top, width, high], |cell| {
+        figure("whin-glad").draw(cell, 0, up);
+        let say = "Now you can hide too. Each tower costs more than the last.";
+        plate::beak(cell, [55, high - up - 40, if upright { width - 61 } else { 204 }], say, false);
+        let tag = |word, change| Some(Tag { price: vec![Piece::small(word)], change });
+        let coin = vec![Piece::text("+1"), Piece::sign(sprite(Sheet::Signs, "coin")).after(2)];
+        let foot = |name, tag| Column { sign: sign(name), tag, ..tile("plain") };
+        foot("again", tag("Again", Vec::new())).draw(cell, width - 156, up - 5);
+        foot("hard", tag("Hard", coin)).draw(cell, width - 104, up - 5);
+        Column { ring: true, light: up, ..foot("planets", tag("Map", Vec::new())) }.draw(
+            cell,
+            width - 52,
+            up,
+        );
+    });
+
+    let unit = Column::new(sprite(Sheet::Units, "unit-2"), upright);
+    let missing = Column { state: State::Dark, sign: sign("guide"), ..tile("plain") };
+    let skills = [
+        ("Rank 2", unit, Tone::Night, Tone::Snow, Tone::Night),
+        ("Guard", Column { ring: true, ..figure("skill-guard") }, Tone::Snow, Tone::Night, Tone::Night),
+        (
+            "Harvest",
+            Column { state: State::Dark, ..figure("skill-harvest") },
+            Tone::Glacier,
+            Tone::Shade,
+            Tone::Shade,
+        ),
+        ("Rank 3", missing, Tone::Glacier, Tone::Shade, Tone::Shade),
+    ];
+    for (i, (name, top, ground, ink, line)) in skills.into_iter().enumerate() {
+        let (middle, front) = (33 + 62 * i as i32, 52);
+        top.top(picture, middle - 26, front);
+        let wide = text::width(name, false) + 8;
+        plate::framed(picture, [middle - wide / 2, front + 6, wide, 15], ground, line);
+        text::centred(picture, name, middle, front + 9, false, ink);
+    }
+
+    let tops = ["tower", "high-tower", "skill-crossing", "skill-again", "skill-deep"];
+    for (i, name) in tops.into_iter().enumerate() {
+        figure(name).top(picture, 52 * i as i32, 140);
+    }
+
+    let [x, y] = if upright { [4, 150] } else { [252, 4] };
+    plate::plate(picture, [x, y, 224, 62]);
+    let tower = sprite(Sheet::Figures, "tower");
+    tower.draw(picture, x + 5, y + 58 - tower.height, Paint::default());
+    text::line(picture, "Tower", x + 66, y + 7, true, Tone::Night);
+    text::words(
+        picture,
+        "Guards its tile and those|beside it, like rank 1.",
+        x + 66,
+        y + 32,
+        158,
+        Tone::Night,
+    );
+
+    let [x, front] = if upright { [0, 307] } else { [264, 160] };
+    figure("whin").top(picture, x, front);
+    let say = "This base is yours. It gives 1 ore a turn, and ore buys units.";
+    plate::beak(picture, [x + 55, front - 40, 152], say, true);
+    let [x, front] = if upright { [208, 307] } else { [264, 248] };
+    figure("whin-low").top(picture, x, front);
+
+    let [left, mut y] = if upright { [4, 316] } else { [322, 126] };
+    for (sheet, names, gap) in
+        [(Sheet::Signs, &NEW[..], 5), (Sheet::SignsBig, &NEW[..4], 5), (Sheet::SignsBig, &NEW[4..], 5)]
+    {
+        let (mut x, tallest) = (left, if sheet == Sheet::Signs { 12 } else { 24 });
+        for name in names {
+            let sign = sprite(sheet, name);
+            sign.draw(picture, x, y + tallest - sign.height, Paint::default());
+            x += sign.width + gap;
+        }
+        y += tallest + 4;
+    }
+}
+
+/// The signs that came with Whin, shown in [`parts`].
+const NEW: [&str; 8] = ["coin", "coin-none", "tower", "high-tower", "hard", "back", "guide", "link"];
 
 /// Rows of moments: a column comes, goes, shakes, light climbs in it, a sign hops, a finger goes along the levels.
 fn moments(picture: &mut Picture) {

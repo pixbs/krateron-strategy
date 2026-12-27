@@ -5,6 +5,7 @@ pub mod bar;
 pub mod column;
 pub mod motion;
 mod picture;
+pub mod plate;
 pub mod sprite;
 pub mod store;
 pub mod text;

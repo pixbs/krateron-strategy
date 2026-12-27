@@ -9,6 +9,8 @@ use crate::{Picture, Tone};
 pub enum Sheet {
     Letters,
     LettersBig,
+    /// What stands on a column besides tiles and units: Whin, the towers, the tops of the skills.
+    Figures,
     Signs,
     SignsBig,
     Tiles,
@@ -17,9 +19,10 @@ pub enum Sheet {
 }
 
 /// In the order of [`Sheet`].
-const FILES: [&str; 7] = [
+const FILES: [&str; 8] = [
     include_str!("../sprites/letters.txt"),
     include_str!("../sprites/letters-big.txt"),
+    include_str!("../sprites/figures.txt"),
     include_str!("../sprites/signs.txt"),
     include_str!("../sprites/signs-big.txt"),
     include_str!("../sprites/tiles.txt"),
@@ -27,7 +30,7 @@ const FILES: [&str; 7] = [
     include_str!("../sprites/units.txt"),
 ];
 
-static SHEETS: LazyLock<[Vec<Sprite>; 7]> =
+static SHEETS: LazyLock<[Vec<Sprite>; 8]> =
     LazyLock::new(|| FILES.map(|file| parse(file).expect("the tests read every file")));
 
 impl Sheet {

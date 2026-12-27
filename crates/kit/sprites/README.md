@@ -25,10 +25,13 @@ nwwwwwn
 | `signs.txt` | signs of the interface | hand |
 | `letters-big.txt`, `signs-big.txt` | the same twice as large, stairs of 1 pixel. 26 high, 2 pixels between letters | `sprites.mjs` |
 | `tiles.txt` | tops of columns, 52 wide, from the approved tiles | `sprites.mjs` |
+| `figures.txt` | what stands on a column besides: Whin in three moods, the towers, the tops of the skills. 52 wide, the last two rows as in `tiles.txt` | hand |
 | `units.txt` | the three striders, each on a plain tile | `sprites.mjs`, from `art/planet-js/units-b-striders.json` |
 | `title.txt` | K R A T E O N, 24 wide | `sprites.mjs` |
 
 Never change a made file by hand: `node art/interface/sprites.mjs` writes it again.
+
+But `coin`, `coin-none`, `hard`, `back` and `guide` in `signs-big.txt` have stairs of 2, as in the pictures of `docs/interface`. `sprites.mjs` makes them rounder: put them back after a run.
 
 - **One tone.** Letters and signs of only `n` are ink: whoever draws names the tone.
 - **Tops of columns.** The front corner of the top lies in the row before the last. The last row is the side: repeat it down to the lower edge. The same for `title`.

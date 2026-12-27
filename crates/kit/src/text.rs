@@ -55,6 +55,37 @@ pub fn broken(text: &str, room: i32, big: bool) -> (&str, Option<&str>) {
         .map_or((text, None), |(first, second)| (first, Some(second)))
 }
 
+/// The rows of a text in small letters: broken at blanks where it is wider than `room`, and at every `|`.
+fn split(text: &str, room: i32) -> Vec<&str> {
+    let mut rows = Vec::new();
+    for part in text.split('|') {
+        let (mut from, mut to) = (0, 0);
+        for end in part.match_indices(' ').map(|(at, _)| at).chain([part.len()]) {
+            if to > from && width(&part[from..end], false) > room {
+                rows.push(&part[from..to]);
+                from = to + 1;
+            }
+            to = end;
+        }
+        rows.push(&part[from..]);
+    }
+    rows
+}
+
+/// How many rows [`words`] takes.
+pub fn rows(text: &str, room: i32) -> i32 {
+    split(text, room).len() as i32
+}
+
+/// A text in small letters, as many rows as it needs. `y` is the top of the first capitals. Gives how many rows it took.
+pub fn words(picture: &mut Picture, text: &str, x: i32, y: i32, room: i32, tone: Tone) -> i32 {
+    let rows = split(text, room);
+    for (row, text) in rows.iter().enumerate() {
+        line(picture, text, x, y + row as i32 * line_height(false), false, tone);
+    }
+    rows.len() as i32
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -78,5 +109,12 @@ mod tests {
         assert_eq!(broken(text, width(text, false), false), (text, None));
         assert_eq!(broken(text, 150, false), ("Hold 60% of the", Some("land. Three turns.")));
         assert_eq!(broken("Huasca", 10, true), ("Huasca", None));
+    }
+    #[test]
+    fn words_break_at_blanks_and_bars() {
+        let text = "Guards its tile and those|beside it.";
+        assert_eq!(split(text, 400), ["Guards its tile and those", "beside it."]);
+        assert_eq!(split(text, 100), ["Guards its tile", "and those", "beside it."]);
+        assert_eq!(split("Causeway is open", 10), ["Causeway", "is", "open"]);
     }
 }
