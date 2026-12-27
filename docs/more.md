@@ -60,6 +60,8 @@ Measured with `cargo x play skills`: 100 free planets of each size, three greedy
 
 - **The price was right, the rival's reckoning was not.** He counted ore above 10 at a fifth, so a rich side learnt all nine and lost to one that bought units. Now a skill's price counts in full.
 - **The first skill** was Rank 2 in up to 89 %: one side that begins with it makes its neighbours answer. Now three rivals of eight at hostility 50 like rank, the others ore.
+- **Cold eyes** on the screen of the skills: 5 of 5. What was not seen: the way back out.
+- **Blind play**, levels 18 to 20 and planet 4110007: won in 2, 2, 4 and 12 turns, a skill learnt in turn 1 of each level and in turn 2 of the planet. Taps without an answer: 9 of 89 in the levels, 40 of 165 on the planet, where they were sent several at once while it turned. Limit: 1 in 10.
 - **Two greedy rivals are the good bot's equals.** It wins its share against them, not 60 %: `docs/play.md`, check A.
 
 The reckoning behind the prices, from `docs/rules.md` and the rival's own bar in `crates/rivals/src/value.rs`: a purchase may take 8 turns to pay back. Energy in ore: a drill makes 2 ore of 4 energy, 3 and the 1 of its tile. So 1 energy is 0.5 ore.

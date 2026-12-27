@@ -15,7 +15,7 @@ Turn-based strategy on a small planet of ice and basalt. Claim land, lay panels 
 - The bar at the top shows whose the land is, and how much of it wins.
 - Undo takes back everything in your turn, as often as you like.
 
-Seventeen planets. The first eleven bring one new idea each, then come six matches. Drag turns the planet. Keys: arrows, Tab, Enter, Space ends the turn, Backspace undoes, Esc pauses.
+Twenty-three planets. Eleven bring one new idea each, then come six matches, then six planets that teach the skills. After that play free: size, rivals and how sharp they are make a new planet, and its number gives a friend the same one. Drag turns the planet. Keys: arrows, Tab, Enter, Space ends the turn, Backspace undoes, Esc pauses.
 
 The Android app is on the [releases](https://github.com/pixbs/krateron-strategy/releases). For an iPhone it has to be built with Xcode for now.
 

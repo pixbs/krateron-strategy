@@ -43,7 +43,8 @@ struct Hand {
 
 impl Hand {
     fn new(level: &str) -> Result<Self, String> {
-        let known = rules::campaign().iter().any(|known| known.id.to_string() == level);
+        let known = rules::campaign().iter().any(|known| known.id.to_string() == level)
+            || level.parse().is_ok_and(|number| rules::Free::of(number).is_some());
         let mut game = Game::new(Some(&format!("match {level}\n.\n")));
         game.input(Input::Still(true));
         game.input(Input::Screen(screen("phone")?));

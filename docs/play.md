@@ -86,12 +86,12 @@ Then six matches with everything open, 60 % for 3 turns:
 - Taps a turn grow with the ore of the start and the size of the land. 12 is small and starts with 2 ore: a newcomer needed 8 taps a turn, 12 before.
 - 13 and 16 share a map on purpose: the same place, a sharper rival.
 
-Then six short levels that teach the skills, `docs/more.md`. Each begins with a pipe: until it is learnt nothing calls on the planet, and the way to the skills stands up alone. The line comes only as help.
+Then six short levels that teach the skills, `docs/more.md`. Each begins with a pipe: until it is learnt nothing calls on the planet, and the way to the skills stands up alone. The line comes only as help, on a free planet too.
 
 | # | New idea | n, land | Skills listed, learnt at the start | Won by | Proof that it was understood | Turns, best and usual (bot) |
 |---|---|---|---|---|---|---|
 | 18 | Learn | 2, 4 | Rank 2, Panels, Drill. None | No blue tile left | His base needs rank 2 | 2, 2 |
-| 19 | Guard | 3, 12 | Rank 2, Guard. Rank 2 | 60 % for 2 turns | Two units step back from the front to claim the last two tiles. Without Guard blue's four walk in | 2, 2 |
+| 19 | Guard | 3, 13 | Rank 2, Guard. Rank 2 | 60 % for 2 turns | Two units leave the front to claim the last two tiles. The front tile beside neither falls, the two beside them stand. Without Guard all three fall | 2, 2 |
 | 20 | Harvest | 3, 19 | Drill, Harvest. Drill | All land | Spires everywhere, 1 ore, one unit that eats the base's ore | 4, 5 |
 | 21 | Deep drill | 2, 10 | Drill, Harvest, Deep drill. All but Deep drill | +10 ore a turn | Spires cleared make room and ore for a third drill, energy feeds no fourth: 9 at most without, 10 with | 2, 2 |
 | 22 | Crossing | 3, 7 | Rank 2, Panels, Crossing. All but Crossing | No blue tile left | Blue sits behind one tile of water | 4, 5 |
@@ -115,14 +115,14 @@ A planet from a number, `crates/rules/src/make.rs`. Size, rivals and how sharp t
 
 | Size, sides | Land | Equals win, in the order of their turns | Good bot wins against sharp 1, 2, 3 | Usual turns |
 |---|---|---|---|---|
-| 4, 2 | 59 to 71 | 58, 40 % | 100, 79, 53 % | 15, 23, 21 |
-| 4, 3 | 60 to 72 | 33, 34, 30 % | 100, 71, 30 % | 17, 34, 30 |
-| 5, 2 | 90 to 110 | 64, 27 % | 100, 99, 52 % | 19, 25, 26 |
-| 5, 3 | 90 to 111 | 36, 31, 27 % | 100, 91, 26 % | 22, 35, 35 |
-| 5, 4 | 90 to 112 | 24, 17, 13, 14 % | 99, 75, 19 % | 22, 38, 37 |
-| 6, 2 | 131 to 159 | 51, 27 % | 100, 100, 51 % | 23, 26, 28 |
-| 6, 3 | 130 to 160 | 34, 27, 17 % | 99, 94, 34 % | 24, 32, 38 |
-| 6, 4 | 131 to 161 | 18, 15, 16, 17 % | 99, 78, 19 % | 28, 39, 45 |
+| 4, 2 | 59 to 71 | 50, 47 % | 100, 97, 54 % | 14, 17, 19 |
+| 4, 3 | 60 to 72 | 32, 39, 27 % | 100, 68, 34 % | 15, 28, 26 |
+| 5, 2 | 90 to 110 | 52, 34 % | 100, 99, 53 % | 18, 21, 23 |
+| 5, 3 | 90 to 111 | 48, 25, 25 % | 100, 91, 40 % | 19, 33, 30 |
+| 5, 4 | 90 to 112 | 21, 17, 12, 14 % | 99, 70, 18 % | 22, 40, 36 |
+| 6, 2 | 131 to 159 | 51, 38 % | 100, 97, 52 % | 21, 24, 25 |
+| 6, 3 | 130 to 160 | 27, 26, 19 % | 99, 81, 30 % | 24, 30, 32 |
+| 6, 4 | 131 to 161 | 16, 20, 14, 12 % | 98, 68, 14 % | 28, 39, 45 |
 
 - With two sides whoever begins wins more. 1 ore more for the other turns it around, 38 to 49 % on size 5: so all start the same.
 

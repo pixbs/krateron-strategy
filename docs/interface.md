@@ -196,7 +196,7 @@ Everything the game writes. Numbers, signs and shapes do the rest.
 | Pause | Sound, Motion, Rival |
 | Levels 1 to 11 | the `line` of each level in `crates/rules/levels/campaign.txt` |
 | Levels 12 to 17 | Hold 60% of the land. Three turns. |
-| Levels 18 to 23 | the `line` of each level, as for 1 to 11. It comes only as help: the way to the skills stands in its place |
+| Levels 18 to 23 | the `line` of each level, as for 1 to 11. It comes only as help: the way to the skills stands in its place. So on a free planet, with the line of 12 to 17 |
 | Spoken for people who do not see, never drawn | Undo, End turn, Pause, Play, Again, Levels, Unit, Rank up, Panels, Drill, Ore, Energy, Unit lost, Land lost, Base moved, Skills, Learn, Rank 2, Rank 3, Guard, Crossing, Move again, Harvest, Deep drill, Free play, Size, Rivals, Sharp, Number, Another planet, Back |
 | Spoken, tiles | land, base, panels, drill, spires, unit, rank 1 to 3; free, yours, yellow, green, blue; can move, can build, can be taken, goes dark, needs rank 2, lost, without energy, takes 1 energy, chosen |
 | Spoken, pipes | learnt, can be learnt, too dear, needs the skill before; yellow has it, green has it, blue has it |
