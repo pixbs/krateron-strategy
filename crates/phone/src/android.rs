@@ -1,0 +1,136 @@
+//! The calls of `shell/android/src/main/kotlin/co/dimm/krateron/Game.kt`, through JNI.
+#![allow(unsafe_code)]
+
+use std::ffi::c_void;
+
+use game::{Input, Key, Screen, Sound};
+
+use crate::{TEXT, input, with};
+
+/// `JNIEnv *`: a pointer to the table of functions of the Java machine.
+type Env = *const *const *const c_void;
+type Object = *mut c_void;
+type NewDirectByteBuffer = extern "system" fn(Env, *mut c_void, i64) -> Object;
+/// Its place in the table, from the JNI specification.
+const NEW_DIRECT_BYTE_BUFFER: usize = 229;
+
+/// Lets Kotlin read and write these bytes in place. It is done with them before the next call.
+fn lend(env: Env, bytes: &mut [u8]) -> Object {
+    // SAFETY: the machine hands in `env`, and its table has this function at this place.
+    let lend = unsafe {
+        std::mem::transmute::<*const c_void, NewDirectByteBuffer>(*(*env).add(NEW_DIRECT_BYTE_BUFFER))
+    };
+    lend(env, bytes.as_mut_ptr().cast(), bytes.len() as i64)
+}
+
+fn lend_text(env: Env, text: Vec<u8>) -> Object {
+    TEXT.with_borrow_mut(|buffer| {
+        *buffer = text;
+        lend(env, buffer)
+    })
+}
+
+/// Makes room for `length` bytes of text.
+#[unsafe(no_mangle)]
+extern "system" fn Java_co_dimm_krateron_Game_text(env: Env, _: Object, length: i32) -> Object {
+    lend_text(env, vec![0; length as usize])
+}
+
+#[unsafe(no_mangle)]
+extern "system" fn Java_co_dimm_krateron_Game_start(_: Env, _: Object) {
+    crate::start();
+}
+
+#[unsafe(no_mangle)]
+extern "system" fn Java_co_dimm_krateron_Game_startScene(_: Env, _: Object) -> bool {
+    crate::start_scene()
+}
+
+#[unsafe(no_mangle)]
+extern "system" fn Java_co_dimm_krateron_Game_screen(
+    _: Env,
+    _: Object,
+    width: i32,
+    height: i32,
+    density: f32,
+    top: f32,
+    right: f32,
+    bottom: f32,
+    left: f32,
+) {
+    let (width, height) = (width as u32, height as u32);
+    input(Input::Screen(Screen { width, height, density, covered: [top, right, bottom, left] }));
+}
+
+#[unsafe(no_mangle)]
+extern "system" fn Java_co_dimm_krateron_Game_pointer(_: Env, _: Object, kind: i32, id: i32, x: f32, y: f32) {
+    crate::pointer(kind, id as u32, x, y);
+}
+
+#[unsafe(no_mangle)]
+extern "system" fn Java_co_dimm_krateron_Game_back(_: Env, _: Object) {
+    input(Input::Key(Key::Back));
+}
+
+#[unsafe(no_mangle)]
+extern "system" fn Java_co_dimm_krateron_Game_still(_: Env, _: Object, on: bool) {
+    input(Input::Still(on));
+}
+
+#[unsafe(no_mangle)]
+extern "system" fn Java_co_dimm_krateron_Game_away(_: Env, _: Object, on: bool) {
+    input(Input::Away(on));
+}
+
+#[unsafe(no_mangle)]
+extern "system" fn Java_co_dimm_krateron_Game_frame(_: Env, _: Object, seconds: f64) -> bool {
+    crate::frame(seconds)
+}
+
+#[unsafe(no_mangle)]
+extern "system" fn Java_co_dimm_krateron_Game_picture(env: Env, _: Object) -> Object {
+    crate::SHELL.with_borrow_mut(|shell| match shell {
+        Some(shell) => lend(env, &mut shell.rgba),
+        None => std::ptr::null_mut(),
+    })
+}
+
+#[unsafe(no_mangle)]
+extern "system" fn Java_co_dimm_krateron_Game_pictureWidth(_: Env, _: Object) -> i32 {
+    with(|shell| shell.game.picture().width as i32)
+}
+
+#[unsafe(no_mangle)]
+extern "system" fn Java_co_dimm_krateron_Game_pictureHeight(_: Env, _: Object) -> i32 {
+    with(|shell| shell.game.picture().height as i32)
+}
+
+#[unsafe(no_mangle)]
+extern "system" fn Java_co_dimm_krateron_Game_scale(_: Env, _: Object) -> i32 {
+    with(|shell| shell.game.scale() as i32)
+}
+
+/// Seconds until the next frame, below 0 if only an input wakes the game.
+#[unsafe(no_mangle)]
+extern "system" fn Java_co_dimm_krateron_Game_next(_: Env, _: Object) -> f64 {
+    with(|shell| shell.output.next.unwrap_or(-1.0))
+}
+
+#[unsafe(no_mangle)]
+extern "system" fn Java_co_dimm_krateron_Game_tap(_: Env, _: Object) -> i32 {
+    with(|shell| shell.output.tap.take().map_or(0, i32::from))
+}
+
+/// Names of the sounds to start, one a line.
+#[unsafe(no_mangle)]
+extern "system" fn Java_co_dimm_krateron_Game_sounds(env: Env, _: Object) -> Object {
+    let sounds = with(|shell| std::mem::take(&mut shell.output.sounds));
+    let names: Vec<&str> = sounds.into_iter().map(Sound::name).collect();
+    lend_text(env, names.join("\n").into_bytes())
+}
+
+/// The text to store. Length 0: nothing new.
+#[unsafe(no_mangle)]
+extern "system" fn Java_co_dimm_krateron_Game_save(env: Env, _: Object) -> Object {
+    lend_text(env, with(|shell| shell.output.save.take().unwrap_or_default()).into_bytes())
+}

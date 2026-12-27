@@ -1,0 +1,67 @@
+//! The border to the phone apps: numbers in, numbers out, no generated glue. What both phones need
+//! stands here, the calls of one system in a file of its own. All calls come from one thread.
+
+mod android;
+
+use std::cell::RefCell;
+
+use game::{Game, Input, Output};
+
+struct Shell {
+    game: Game,
+    output: Output,
+    rgba: Vec<u8>,
+}
+
+thread_local! {
+    static SHELL: RefCell<Option<Shell>> = const { RefCell::new(None) };
+    /// Text crosses here, in both directions.
+    static TEXT: RefCell<Vec<u8>> = const { RefCell::new(Vec::new()) };
+}
+
+fn with<T: Default>(work: impl FnOnce(&mut Shell) -> T) -> T {
+    SHELL.with_borrow_mut(|shell| shell.as_mut().map(work).unwrap_or_default())
+}
+
+fn input(input: Input) {
+    with(|shell| shell.game.input(input));
+}
+
+fn text() -> String {
+    TEXT.with_borrow(|buffer| String::from_utf8_lossy(buffer).into_owned())
+}
+
+fn begin(game: Game) {
+    SHELL.set(Some(Shell { game, output: Output::default(), rgba: Vec::new() }));
+}
+
+/// Starts the game with the saved text in the buffer.
+fn start() {
+    let saved = text();
+    begin(Game::new((!saved.is_empty()).then_some(&saved)));
+}
+
+/// Starts with the scene named in the buffer. False if there is none.
+fn start_scene() -> bool {
+    Game::scene(&text()).map(begin).is_some()
+}
+
+fn pointer(kind: i32, id: u32, x: f32, y: f32) {
+    input(match kind {
+        0 => Input::Press { id, x, y },
+        1 => Input::Move { id, x, y },
+        2 => Input::Release { id, x, y },
+        _ => Input::Cancel { id },
+    });
+}
+
+/// Goes on by some seconds. True if there is a new picture.
+fn frame(seconds: f64) -> bool {
+    with(|shell| {
+        shell.output = shell.game.frame(seconds);
+        if shell.output.fresh {
+            shell.game.picture().rgba(&mut shell.rgba);
+        }
+        shell.output.fresh
+    })
+}
