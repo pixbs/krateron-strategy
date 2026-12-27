@@ -1,0 +1,67 @@
+# Gabbro. The form of the lines: `map.txt`.
+
+level 44 Aldeyjar
+gives rivals3
+coins 2
+par 18
+was 14
+card A ring around a sea.|One wide way, one thin.
+say start He comes over the wide way. The thin one is yours to close.
+say win A third rival can join a free planet now.
+planet 5
+allow unit
+skills red rank2 panels drill
+skills blue rank2 tower
+learnt red rank2
+learnt blue rank2 tower
+spread 10
+goal land 60 turns 3
+stock red 8 8
+stock blue 5 8
+rival blue greedy hostility 40
+land 0 5-6 10-12 15-21 23-25 28-29 31-32 34-38 41-42 45 48 50-53 56-57 60-61 66-72 76-77 81-82 85-93 96-97 100 103 105-106 111 150 223-226 248
+red 5 90-91 224
+blue 0 36 51 56
+base 51 91
+spires 12 15 31-32 72 77
+red rank1 5
+blue rank1 0
+hard skills blue rank2 panels crossing tower
+hard learnt blue rank2 panels crossing tower
+
+level 45 Jusangjeolli
+gives sharp3
+coins 2
+par 22
+was 17
+card Three arms meet in one middle.
+say start Who holds the middle holds all three.
+say win The sharpest rivals will play with you now.
+planet 6
+allow unit
+skills red rank2 panels drill
+skills yellow rank2
+skills green panels
+learnt red rank2
+learnt yellow rank2
+learnt green panels
+spread 10
+goal land 60 turns 3
+stock red 8 8
+stock yellow 5 8
+rival yellow greedy hostility 50
+stock green 5 8
+rival green greedy hostility 50
+land 2-4 9-10 13-22 24 29-47 55-57 60-61 64 67 71-75 78-79 91-94 96-105 112 117 128-146 154-156 159-160 163 166 312-315 317-318 320 330-331
+red 134-135 139-140 143
+yellow 96-98 100-101
+green 35-36 40-41 44
+base 40 97 139
+spires 39 56 60-61 93 138 155 159-160 314 317-318
+red rank1 134
+yellow rank1 96
+green rank1 35
+hard rival blue greedy hostility 50
+hard blue 9-10 14-16 19-20
+hard base 15 40 97 139
+hard blue rank1 9

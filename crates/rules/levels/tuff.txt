@@ -1,0 +1,86 @@
+# Tuff. The form of the lines: `map.txt`.
+
+level 31 Stolpen
+gives panels
+coins 1
+par 8
+was 1
+card One base, one rival.|Learn to walk here.
+say start I am Whin. I stood here when all planets shared one light.
+say start It broke into four colours. You are the red one.
+say start Tap your unit. The tiles that rise are those it can take.
+say claim That land is yours now. A unit moves once a turn.
+say ore This base is yours. It gives 1 ore a turn, and ore buys units.
+say rival Blue takes land too. Hold 9 of 14 tiles before he does.
+say warn He has almost enough. Take land from him, now.
+say win The first light is back. Take the panels with you.
+planet 2
+allow unit
+spread 0
+goal land 60 turns 1
+stock red 2 5
+stock blue 5 5
+rival blue random hostility 0
+land 0-6 8-9 12
+red 0 9 12
+blue 1-2 8
+base 8 12
+red rank1 9
+blue rank1 2
+hard blue rank1 1-2 8
+
+level 32 Garni
+gives rank2
+coins 1
+par 10
+was 2
+card Many units, little energy.|Somebody will go dark.
+say start A unit eats 1 energy a turn. A free tile gives 1.
+say start You found panels. Pay ore to learn them, then build.
+say skill You have ore for a skill. The column in the middle opens them.
+say energy Look at the lightning. Next turn it runs out, and a unit goes dark.
+say dark That light is gone. Fewer units, or more panels.
+say win Rank 2 slept under this ice. It goes with you.
+planet 3
+allow unit
+skills red panels
+spread 0
+goal land 60 turns 2
+stock red 7 5
+stock blue 5 5
+rival blue random hostility 20
+land 0-1 4 7-9 22 28-29
+red 7-9
+blue 0-1 4
+base 1 8
+red rank1 7
+blue rank1 4
+hard stock red 7 0
+
+level 33 Fingal
+gives drill
+coins 1
+par 12
+was 3
+card Blue has rank 2.|Watch your base.
+say start Rank 2 walks into bases. His can take yours.
+say start Learn it, raise a unit, and take his first.
+say base Your base fell. A new one stands, poorer. Guard it.
+say win Three planets sing. The drill is yours, and four ways are open.
+planet 3
+allow unit
+skills red rank2 panels
+skills blue rank2
+learnt blue rank2
+spread 0
+goal land 60 turns 3
+stock red 7 5
+stock blue 5 5
+rival blue short hostility 40
+land 0-2 4-7 9 29 37 40 42-43
+red 40 42-43
+blue 0-1 4
+base 1 42
+red rank1 40
+blue rank1 4
+hard blue rank2 7

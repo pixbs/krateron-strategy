@@ -1,5 +1,22 @@
 use rules::*;
 
+/// How many tiles of land a walk from the first base meets. `crosses`: also over one tile of water.
+fn in_reach(state: &State, crosses: bool) -> usize {
+    let mut met = vec![*state.stores.keys().next().unwrap()];
+    let mut next = 0;
+    while next < met.len() {
+        let near = neighbours(state.n, met[next]);
+        let over = near.iter().filter(|_| crosses).flat_map(|&at| neighbours(state.n, at));
+        for &at in near.iter().chain(over).filter(|&&at| state.tiles[at].land) {
+            if !met.contains(&at) {
+                met.push(at);
+            }
+        }
+        next += 1;
+    }
+    met.len()
+}
+
 #[test]
 fn every_level_is_whole() {
     // Land of each level as `docs/play.md` lists it.
@@ -14,23 +31,9 @@ fn every_level_is_whole() {
         let words = level.line.iter().flat_map(|line| line.split(' ')).count();
         assert!(words <= 8, "level {id}: the line has {words} words");
 
-        let mut met = vec![*state.stores.keys().next().unwrap()];
-        let mut next = 0;
-        while next < met.len() {
-            // Where Crossing is taught, one tile of water is no end.
-            let over = |near: TileId| {
-                let far =
-                    if state.skills.contains(&Skill::Crossing) { neighbours(state.n, near) } else { &[] };
-                far.iter().copied().chain([near]).filter(|&at| state.tiles[at].land).collect::<Vec<_>>()
-            };
-            for near in neighbours(state.n, met[next]).iter().flat_map(|&near| over(near)) {
-                if !met.contains(&near) {
-                    met.push(near);
-                }
-            }
-            next += 1;
-        }
-        assert_eq!(met.len(), land, "level {id}: land in reach of the first base");
+        // Where Crossing is taught, one tile of water is no end.
+        let met = in_reach(&state, state.skills.contains(&Skill::Crossing));
+        assert_eq!(met, land, "level {id}: land in reach of the first base");
 
         for realm in realms(&state) {
             let bases = realm.tiles.iter().filter(|&&t| state.tiles[t].cover == Cover::Base).count();
@@ -77,4 +80,173 @@ fn a_mistake_names_its_line() {
         "line 8: `tanks` is none of: unit, rank2, rank3, panels, drill, tower, high"
     );
     assert_eq!(with("rival green greedy hostility 5"), "line 1: this level has no base for Green");
+}
+
+/// Steps from a tile to every tile.
+fn steps(n: usize, from: TileId) -> Vec<usize> {
+    let mut far = vec![usize::MAX; 10 * n * n + 2];
+    let mut met = vec![from];
+    far[from] = 0;
+    let mut next = 0;
+    while next < met.len() {
+        for &near in neighbours(n, met[next]) {
+            if far[near] == usize::MAX {
+                far[near] = far[met[next]] + 1;
+                met.push(near);
+            }
+        }
+        next += 1;
+    }
+    far
+}
+
+/// How many degrees the farthest base lies from the point that is best between them.
+fn around_the_middle(state: &State) -> f64 {
+    let n = state.n;
+    let corners: Vec<TileId> = (0..state.tiles.len()).filter(|&at| neighbours(n, at).len() == 5).collect();
+    let far: Vec<Vec<usize>> = corners.iter().map(|&corner| steps(n, corner)).collect();
+    // A tile lies between the corners of its face. The angle of two corners follows from the steps.
+    let dot = |a: TileId, b: TileId| {
+        let mut sum = 0.0;
+        for (i, one) in far.iter().enumerate().filter(|(_, far)| far[a] < n) {
+            for other in far.iter().filter(|far| far[b] < n) {
+                let corner = [1.0, 0.2f64.sqrt(), -(0.2f64.sqrt()), -1.0][other[corners[i]] / n];
+                sum += ((n - one[a]) * (n - other[b])) as f64 * corner;
+            }
+        }
+        sum
+    };
+    let near = |a, b| dot(a, b) / (dot(a, a) * dot(b, b)).sqrt();
+    let bases: Vec<TileId> = state.stores.keys().copied().collect();
+    let table: Vec<Vec<f64>> = bases.iter().map(|&a| bases.iter().map(|&b| near(a, b)).collect()).collect();
+    // The point goes a little toward the farthest base, again and again.
+    let mut pull = vec![1.0; bases.len()];
+    let mut least = 0.0;
+    for _ in 0..1000 {
+        let to = table.iter().map(|row| row.iter().zip(&pull).map(|(near, pull)| near * pull).sum::<f64>());
+        let to: Vec<f64> = to.collect();
+        let length = to.iter().zip(&pull).map(|(to, pull)| to * pull).sum::<f64>().sqrt();
+        let farthest = (0..to.len()).min_by(|&a, &b| to[a].total_cmp(&to[b])).unwrap();
+        least = to[farthest] / length;
+        pull[farthest] += 1.0;
+    }
+    least.min(1.0).acos().to_degrees()
+}
+
+#[test]
+fn every_planet_is_whole_normal_and_hard() {
+    let numbers: Vec<u32> = systems().iter().flat_map(|system| system.planets.clone()).collect();
+    assert!(numbers.iter().copied().eq(31..=46));
+    assert!(planets().iter().map(|planet| planet.id).eq(numbers));
+    for planet in planets() {
+        let hard = planet.hard.as_deref().expect("every planet can be played hard");
+        for (level, name) in [(planet, planet.title.clone()), (hard, format!("{}, hard", planet.title))] {
+            let state = &level.first;
+            // The way around may be under water when red has Crossing for certain.
+            let crosses = level.hard.is_none() && learnable(state, Side::Red).contains(&Skill::Crossing);
+            let land = state.tiles.iter().filter(|tile| tile.land).count();
+            assert_eq!(in_reach(state, crosses), land, "{name}: land in reach");
+            let realms = realms(state);
+            assert!(realms.iter().all(|realm| realm.base.is_some()), "{name}: a realm without a base");
+            assert_eq!(realms.len(), state.stores.len(), "{name}: bases in one realm");
+            let angle = around_the_middle(state);
+            assert!(angle <= 50.0, "{name}: a base lies {angle}° from the middle");
+            assert_eq!(state.to_string().parse().as_ref(), Ok(state), "{name}");
+        }
+    }
+}
+
+#[test]
+fn what_planets_give_and_say_fits() {
+    let gives: Vec<&str> = planets().iter().map(|planet| planet.gives.as_deref().unwrap()).collect();
+    for skill in Skill::ALL {
+        assert_eq!(gives.iter().filter(|gift| **gift == skill.to_string()).count(), 1, "{skill}");
+    }
+    let mut was: Vec<u32> = planets().iter().filter_map(|planet| planet.was).collect();
+    let count = was.len();
+    was.sort_unstable();
+    was.dedup();
+    assert_eq!(was.len(), count, "two planets were the same level");
+    assert!(was.iter().all(|was| campaign().iter().any(|level| level.id == *was)));
+    // All there are, with one more for each planet won hard.
+    assert_eq!(planets().iter().map(|planet| planet.coins + 1).sum::<u32>(), 37);
+    for planet in planets() {
+        assert!(planet.par.is_some(), "{}", planet.title);
+        let rows: Vec<&str> = planet.card.as_deref().unwrap().split('|').collect();
+        assert!(rows.len() <= 2 && rows.iter().all(|row| row.len() <= 30), "{rows:?}");
+        for moment in ["start", "win"] {
+            assert!(planet.says.iter().any(|(at, _)| at == moment), "{}: {moment}", planet.title);
+        }
+        for (_, words) in &planet.says {
+            assert!((1..=136).contains(&words.chars().count()), "{}: {words}", planet.title);
+        }
+    }
+}
+
+#[test]
+fn every_system_can_be_opened() {
+    let mut open: Vec<&System> = Vec::new();
+    loop {
+        let won: usize = open.iter().map(|system| system.planets.len()).sum();
+        let next = systems().iter().filter(|system| system.needs <= won).collect::<Vec<_>>();
+        if next.len() == open.len() {
+            break;
+        }
+        open = next;
+    }
+    assert_eq!(open.len(), systems().len());
+}
+
+const SMALL: &str = "level 1 One\nplanet 2\nland 0-9\nspread 10\nred 0-1\nblue 3-5\nbase 0 4\nred rank1 1\n\
+                     blue rank1 3\nblue rank2 5\nstock red 1 1\nstock blue 2 2\nrival blue greedy hostility 90\n\
+                     say start Go.\nsay win Good.\n";
+
+#[test]
+fn a_hard_line_takes_the_place_of_its_like() {
+    let read = |lines: &str| read_levels(&format!("{SMALL}{lines}")).unwrap().remove(0);
+    assert!(read("").hard.is_none());
+    let level = read(
+        "hard blue rank1 4\nhard stock blue 9 9\nhard say win Hm.\nhard base 0 4 8\nhard green 7-8\n\
+         hard rival green short hostility 5\n",
+    );
+    let hard = level.hard.unwrap();
+    let ranks = |state: &State| [3, 4, 5].map(|at| state.tiles[at].unit.map(|unit| unit.rank));
+    assert_eq!(ranks(&level.first), [Some(Rank::One), None, Some(Rank::Two)]);
+    assert_eq!(ranks(&hard.first), [None, Some(Rank::One), Some(Rank::Two)]);
+    assert_eq!(hard.first.stores[&0], Store { ore: 1, energy: 1 });
+    assert_eq!(hard.first.stores[&4], Store { ore: 9, energy: 9 });
+    assert_eq!(hard.says, [("start".into(), "Go.".into()), ("win".into(), "Hm.".into())]);
+    // Blue is one step sharper by itself, the line of Green is taken as it stands.
+    let rival = |side, logic, hostility| Rival { side, logic, hostility };
+    assert_eq!(level.rivals, [rival(Side::Blue, Logic::Greedy, 90)]);
+    assert_eq!(hard.rivals, [rival(Side::Blue, Logic::Greedy, 100), rival(Side::Green, Logic::Short, 5)]);
+}
+
+#[test]
+fn a_mistake_on_the_map_names_file_and_line() {
+    let map = "system tuff Tuff needs 0\nplanets 1\n";
+    let read = |map: &str, tuff: &str| read_map(&[("map", map), ("tuff", tuff)]).map(|(_, planets)| planets);
+    let of = |map: &str, tuff: &str| read(map, tuff).unwrap_err();
+    assert!(!read(map, SMALL).unwrap()[0].checked);
+    assert!(read(map, &format!("# Tuff\nchecked\n{SMALL}")).unwrap()[0].checked);
+    assert_eq!(
+        of("planets 1", SMALL),
+        "map.txt, line 1: a system is `system flint Flint needs 3`, then `planets 34 35`"
+    );
+    assert_eq!(of(&map.replace("tuff", "ruff"), SMALL), "map.txt, line 2: there is no file `ruff.txt`");
+    assert_eq!(of(&map.replace('1', "1 2"), SMALL), "map.txt, line 2: `tuff.txt` holds other planets");
+    let with = |line: &str| of(map, &format!("{SMALL}{line}"));
+    assert_eq!(with("hard"), "tuff.txt, line 16: after `hard` comes a whole line");
+    assert_eq!(
+        with("par 3\nhard land 0-99"),
+        "tuff.txt, line 17: `0-99`: the tiles of this planet are 0 to 41"
+    );
+    assert_eq!(
+        with("gives gold"),
+        "tuff.txt, line 16: a planet gives a skill or one of: free, size6, rivals3, sharp3, end"
+    );
+    assert_eq!(
+        with("say never Hm."),
+        "tuff.txt, line 16: Whin speaks at one of: start, claim, ore, skill, energy, dark, rival, base, warn, win"
+    );
 }

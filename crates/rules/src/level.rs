@@ -1,6 +1,10 @@
-//! The levels of the campaign, from `levels/campaign.txt`.
+//! The planets of the eight systems, from `levels/map.txt` and a file for each system, and the levels of 1.1,
+//! from `levels/campaign.txt`.
+
+use std::sync::OnceLock;
 
 use crate::random::Random;
+use crate::skill::Skill;
 use crate::state::{Cover, Side, State, Store};
 use crate::text::{Mistake, blank, lines, named, number, read_line, side, store};
 
@@ -20,12 +24,58 @@ pub enum Logic {
 const LOGICS: [(&str, Logic); 4] =
     [("still", Logic::Still), ("random", Logic::Random), ("short", Logic::Short), ("greedy", Logic::Greedy)];
 
+/// What a planet gives that is no skill: parts of free play, and the end of the story.
+const GIFTS: [&str; 5] = ["free", "size6", "rivals3", "sharp3", "end"];
+/// When Whin speaks.
+const MOMENTS: [&str; 10] =
+    ["start", "claim", "ore", "skill", "energy", "dark", "rival", "base", "warn", "win"];
+
+/// By name: the map, then the planets of each system.
+const FILES: [(&str, &str); 9] = [
+    ("map", include_str!("../levels/map.txt")),
+    ("tuff", include_str!("../levels/tuff.txt")),
+    ("flint", include_str!("../levels/flint.txt")),
+    ("amber", include_str!("../levels/amber.txt")),
+    ("galena", include_str!("../levels/galena.txt")),
+    ("granite", include_str!("../levels/granite.txt")),
+    ("obsidian", include_str!("../levels/obsidian.txt")),
+    ("gabbro", include_str!("../levels/gabbro.txt")),
+    ("krateron", include_str!("../levels/krateron.txt")),
+];
+
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Rival {
     pub side: Side,
     /// 0 never attacks, 100 always does.
     pub hostility: u32,
     pub logic: Logic,
+}
+
+impl Rival {
+    /// One step sharper, for a planet played hard.
+    fn sharpen(&mut self) {
+        self.logic = match self.logic {
+            Logic::Still => Logic::Random,
+            Logic::Random => Logic::Short,
+            Logic::Short => Logic::Greedy,
+            Logic::Greedy => {
+                self.hostility = (self.hostility + 20).min(100);
+                Logic::Greedy
+            }
+        };
+    }
+}
+
+/// Planets that open one after the other.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct System {
+    /// The name of its file.
+    pub id: String,
+    pub title: String,
+    /// So many planets must be won before it opens.
+    pub needs: usize,
+    /// Their numbers, in the order they open.
+    pub planets: Vec<u32>,
 }
 
 #[derive(Clone, Debug)]
@@ -51,8 +101,8 @@ pub struct Level {
     pub coins: u32,
     /// The level of 1.1 whose win counts as a win here.
     pub was: Option<u32>,
-    /// Lines that take the place of others when it is played hard.
-    pub hard: Vec<String>,
+    /// The same planet as it is played hard, its rivals one step sharper.
+    pub hard: Option<Box<Level>>,
     /// It is finished: the bots test it.
     pub checked: bool,
 }
@@ -66,48 +116,155 @@ pub fn campaign() -> Vec<Level> {
     read_levels(include_str!("../levels/campaign.txt")).expect("a test reads the campaign")
 }
 
-/// The levels of a text. Its form is told at the top of `levels/campaign.txt`.
-pub fn read_levels(text: &str) -> Result<Vec<Level>, Mistake> {
-    let mut levels: Vec<Level> = Vec::new();
-    // For each level the line it starts in and the store of each side: R-ECO-07.
-    let mut heads = Vec::new();
-    for (line, words) in lines(text) {
-        let mistake = |what| Mistake { line, what };
-        if let ["level", id, ref title @ ..] = words[..] {
-            levels.push(Level {
-                id: number(id).map_err(mistake)?,
+/// The eight systems, in the order of the map.
+pub fn systems() -> &'static [System] {
+    &map().0
+}
+
+/// The planets of all systems, in the order of the map.
+pub fn planets() -> &'static [Level] {
+    &map().1
+}
+
+fn map() -> &'static (Vec<System>, Vec<Level>) {
+    static MAP: OnceLock<(Vec<System>, Vec<Level>)> = OnceLock::new();
+    MAP.get_or_init(|| read_map(&FILES).unwrap_or_else(|mistake| panic!("{mistake}")))
+}
+
+/// The systems and planets of these files, each a name and a text. A mistake names its file and line.
+pub fn read_map(files: &[(&str, &str)]) -> Result<(Vec<System>, Vec<Level>), String> {
+    let text = |name: &str| {
+        let file = files.iter().find(|(file, _)| *file == name);
+        file.map(|(_, text)| *text).ok_or_else(|| format!("there is no file `{name}.txt`"))
+    };
+    let (mut systems, mut planets) = (Vec::<System>::new(), Vec::new());
+    for (line, words) in lines(text("map")?) {
+        let mistake = |what| format!("map.txt, {}", Mistake { line, what });
+        match (&words[..], systems.last_mut()) {
+            (["system", id, title @ .., "needs", needs], _) => systems.push(System {
+                id: id.to_string(),
                 title: title.join(" "),
-                idea: None,
-                line: None,
-                rivals: Vec::new(),
-                first: blank(),
-                gives: None,
-                card: None,
-                says: Vec::new(),
-                par: None,
-                coins: 0,
-                was: None,
-                hard: Vec::new(),
-                checked: false,
-            });
-            heads.push((line, [Store { ore: 5, energy: 5 }; 4]));
-            continue;
+                needs: number(needs).map_err(mistake)?,
+                planets: Vec::new(),
+            }),
+            (["planets", ids @ ..], Some(system)) => {
+                let ids = ids.iter().map(|id| number(id)).collect::<Result<_, _>>();
+                system.planets = ids.map_err(mistake)?;
+                let levels = read_levels(text(&system.id).map_err(mistake)?)
+                    .map_err(|what| format!("{}.txt, {what}", system.id))?;
+                if !levels.iter().map(|level| level.id).eq(system.planets.iter().copied()) {
+                    return Err(mistake(format!("`{}.txt` holds other planets", system.id)));
+                }
+                planets.extend(levels);
+            }
+            _ => {
+                return Err(mistake("a system is `system flint Flint needs 3`, then `planets 34 35`".into()));
+            }
         }
-        let (Some(level), Some((_, stock))) = (levels.last_mut(), heads.last_mut()) else {
-            return Err(mistake("the first line is `level`, a number and a title".into()));
-        };
-        read_level_line(level, stock, &words).map_err(mistake)?;
     }
-    for (level, (line, stock)) in levels.iter_mut().zip(heads) {
-        fill(&mut level.first, stock).map_err(|what| Mistake { line, what })?;
+    Ok((systems, planets))
+}
+
+/// A line that says something: its number and its words.
+type Line<'a> = (usize, Vec<&'a str>);
+
+/// The levels of a text. Its form is told at the top of `levels/campaign.txt` and `levels/map.txt`.
+pub fn read_levels(text: &str) -> Result<Vec<Level>, Mistake> {
+    let mut levels = Vec::new();
+    let mut lines = lines(text).peekable();
+    let checked = lines.next_if(|(_, words)| words[..] == ["checked"]).is_some();
+    while let Some(head) = lines.next() {
+        let (mut plain, mut hard) = (Vec::new(), Vec::new());
+        while let Some((line, mut words)) = lines.next_if(|(_, words)| words[0] != "level") {
+            if words[0] != "hard" {
+                plain.push((line, words));
+            } else if words.len() > 1 {
+                hard.push((line, words.split_off(1)));
+            } else {
+                return Err(Mistake { line, what: "after `hard` comes a whole line".into() });
+            }
+        }
+        let mut level = read_level(&head, &plain, checked)?;
+        if !hard.is_empty() {
+            let mut harder = read_level(&head, &replace(plain, &hard), checked)?;
+            let told = |rival: &Rival| {
+                hard.iter().any(|(_, words)| words[0] == "rival" && side(words[1]) == Ok(rival.side))
+            };
+            harder.rivals.iter_mut().filter(|rival| !told(rival)).for_each(Rival::sharpen);
+            level.hard = Some(Box::new(harder));
+        }
+        levels.push(level);
     }
     Ok(levels)
+}
+
+/// The lines of a level played hard, in an order that can be read.
+fn replace<'a>(mut lines: Vec<Line<'a>>, hard: &[Line<'a>]) -> Vec<Line<'a>> {
+    lines.retain(|(_, words)| hard.iter().all(|(_, other)| subject(other) != subject(words)));
+    lines.extend_from_slice(hard);
+    lines.sort_by_key(|(_, words)| match words[..] {
+        ["planet", ..] => 0,
+        ["land" | "skills", ..] => 1,
+        [word, ..] if side(word).is_ok() && subject(words).1.is_none() => 2,
+        _ => 3,
+    });
+    lines
+}
+
+/// What a line is about: its first word, and the side, rank or moment behind it.
+fn subject<'a>(words: &[&'a str]) -> (&'a str, Option<&'a str>) {
+    let first = words[0];
+    let is_part =
+        |word: &&str| first == "say" || side(word).is_ok() || side(first).is_ok() && word.starts_with("rank");
+    (first, words.get(1).copied().filter(is_part))
+}
+
+fn read_level((head, words): &Line, lines: &[Line], checked: bool) -> Result<Level, Mistake> {
+    let mistake = |line: usize| move |what| Mistake { line, what };
+    let ["level", id, title @ ..] = &words[..] else {
+        return Err(mistake(*head)("the first line is `level`, a number and a title".into()));
+    };
+    let mut level = Level {
+        id: number(id).map_err(mistake(*head))?,
+        title: title.join(" "),
+        idea: None,
+        line: None,
+        rivals: Vec::new(),
+        first: blank(),
+        gives: None,
+        card: None,
+        says: Vec::new(),
+        par: None,
+        coins: 0,
+        was: None,
+        hard: None,
+        checked,
+    };
+    // The store of each side: R-ECO-07.
+    let mut stock = [Store { ore: 5, energy: 5 }; 4];
+    for (line, words) in lines {
+        read_level_line(&mut level, &mut stock, words).map_err(mistake(*line))?;
+    }
+    fill(&mut level.first, stock).map_err(mistake(*head))?;
+    Ok(level)
 }
 
 fn read_level_line(level: &mut Level, stock: &mut [Store; 4], words: &[&str]) -> Result<(), String> {
     match words {
         ["idea", rest @ ..] => level.idea = Some(rest.join(" ")),
         ["line", rest @ ..] => level.line = Some(rest.join(" ")),
+        ["gives", word] if GIFTS.contains(word) || word.parse::<Skill>().is_ok() => {
+            level.gives = Some(word.to_string());
+        }
+        ["gives", ..] => return Err(format!("a planet gives a skill or one of: {}", GIFTS.join(", "))),
+        ["card", rest @ ..] => level.card = Some(rest.join(" ")),
+        ["say", moment, rest @ ..] if MOMENTS.contains(moment) => {
+            level.says.push((moment.to_string(), rest.join(" ")));
+        }
+        ["say", ..] => return Err(format!("Whin speaks at one of: {}", MOMENTS.join(", "))),
+        ["par", turns] => level.par = Some(number(turns)?),
+        ["coins", coins] => level.coins = number(coins)?,
+        ["was", id] => level.was = Some(number(id)?),
         ["stock", word, rest @ ..] => stock[side(word)? as usize] = store(rest)?,
         ["rival", word, logic, "hostility", hostility] => {
             let side = side(word)?;
