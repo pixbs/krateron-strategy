@@ -1,37 +1,53 @@
-//! The win and the loss.
+//! The end of a match. A win: how well it went, a coin and what the planet gives. A loss: why.
 
-use std::f64::consts::TAU;
-
-use kit::column::{self, Column, Piece, Slim, State as Look, Tag, finger};
+use kit::column::{self, Column, Piece, Tag};
 use kit::sprite::{Paint, Sheet, Sprite};
-use kit::{Picture, Tone, motion, text};
+use kit::{Picture, Tone, motion, plate, text};
 use planet::Frame as Free;
 use planet::build::marks::Marks;
-use rules::{Cover, FREE, Level, Rank, Side, State, TileId, neighbours};
+use rules::{Command, Cover, FREE, Goal, Level, Side, State, planets};
 
 use super::hud::Zones;
 use super::stage::{Room, Stage};
-use crate::match_::{Match, PLAYER, begin, find};
+use crate::match_::{Match, PLAYER, begin, find, played};
 use crate::place::{Frame, Go, Place, Shared};
+use crate::save::Win;
 use crate::scenes::Scene;
+use crate::score::{Row, Score};
 use crate::sound::Sound;
 use crate::{Control, Input, Key};
 
-/// Milliseconds until the light of the realm reaches the next tiles.
-const RING: f64 = 83.0;
-/// Milliseconds in which the planet turns once.
-const TURN: f64 = 16_000.0;
 /// Low enough that nothing of a column is seen.
 const AWAY: i32 = -70;
-/// From this level on a loss offers more ore.
-const EASIER: u32 = 10;
+/// Milliseconds until the columns stand and the first row comes.
+const STAND: f64 = 250.0;
+/// Milliseconds from one row to the next.
+const ROW: f64 = 250.0;
+/// Milliseconds the coin falls, `motion::sink`, and from how high.
+const FALL: f64 = 120.0;
+const HIGH: i32 = 40;
+/// Milliseconds the sign that a tap goes on is there, then away.
+const BLINK: f64 = 500.0;
+/// Between two plates.
+const GAP: i32 = 4;
+/// How high the plate of the score is, and that of the gift at least.
+const PLATE: i32 = 62;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 enum Item {
-    Next,
     Again,
+    /// The same match with more ore.
     Easier,
-    Pause,
+    /// With one more coin, if it was not won so before.
+    Hard {
+        coin: bool,
+    },
+    /// The next level of 1.1.
+    Next,
+    /// Another free planet.
+    Other,
+    Map,
+    Title,
 }
 
 /// What the match does after an input.
@@ -46,342 +62,483 @@ pub(crate) enum Ended {
     Pause,
 }
 
-/// The end of a match, over the planet as it stood then.
+/// What stands beside the score.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum Prize {
+    Coins(u32),
+    /// No coin twice: the best score so far.
+    Best(u32),
+}
+
+/// The end of a match, below the planet as it stands then.
 pub(crate) struct Ending {
     /// `Level::id`.
     level: u32,
+    hard: bool,
     name: String,
     winner: Side,
     state: State,
-    /// The own land by its way from a base.
-    rings: Vec<Vec<TileId>>,
-    /// The ring that is lit. None: the planet has not been told yet.
-    lit: Option<usize>,
-    /// The last level is won.
-    last: bool,
-    /// Milliseconds since it began, and how long the planet has turned.
+    /// Won: how it went. Without a prize the rows only count.
+    score: Option<(Score, Option<Prize>)>,
+    /// The good number of turns.
+    par: Option<u32>,
+    gift: Option<Gift>,
+    /// Lost: why.
+    why: String,
+    /// What Whin says, one after the other. None: he is not here.
+    says: Option<Vec<String>>,
+    said: usize,
+    /// From left to right, the last one has the ring.
+    items: Vec<Item>,
+    /// Whether the planet has been told.
+    told: bool,
+    /// Milliseconds since it began, and since the columns can come.
     ms: f64,
-    turned: f64,
-    turns: bool,
+    stood: f64,
     held: Option<(u32, Item, bool)>,
     over: Option<Item>,
 }
 
-/// A column and where it stands.
-struct Stand {
-    x: i32,
-    height: i32,
-    /// How many columns begin before it.
-    after: usize,
-    look: Shape,
-    item: Option<Item>,
-}
-
-enum Shape {
-    Wide(Column),
-    Slim(Slim),
+/// What a planet gives, as its plate shows it.
+struct Gift {
+    stands: &'static Sprite,
+    sign: Option<&'static Sprite>,
+    side: Side,
+    name: &'static str,
+    line: &'static str,
 }
 
 fn sprite(sheet: Sheet, name: &str) -> &'static Sprite {
     sheet.sprite(name).expect("the file has this sprite")
 }
 
-/// The part of the picture that is left for the planet: a base at its upper edge stays below the line.
-pub(crate) fn room(zones: &Zones) -> Room {
-    let (above, below) =
-        if zones.upright { (zones.top + 104, column::up(zones.big, zones.bottom) + 60) } else { (34, 34) };
-    let (width, height) = (zones.width as usize, zones.height as usize);
-    let frame = Free { width, height, above: above.into(), below: below.into() };
-    Room { frame, ..Room::of(zones) }
-}
-
-/// What the player has built and raised: a base, then in turns panels, a drill, a unit.
-fn built(state: &State) -> Vec<&'static Sprite> {
-    let own = || state.tiles.iter().filter(|tile| tile.side == Some(PLAYER));
-    let covers = |cover, name| (sprite(Sheet::Tiles, name), own().filter(|tile| tile.cover == cover).count());
-    let units = |rank, name| {
-        let units = own().filter_map(|tile| tile.unit).filter(|unit| unit.side == PLAYER);
-        (sprite(Sheet::Units, name), units.filter(|unit| unit.rank == rank).count())
+/// By the word in `Level::gives`. The end gives nothing to use.
+fn gift(word: &str) -> Option<Gift> {
+    let thing = |sheet, stands, name, line| {
+        Some(Gift { stands: sprite(sheet, stands), sign: None, side: PLAYER, name, line })
     };
-    let kinds = [covers(Cover::Panels, "panels"), covers(Cover::Drill, "drill")];
-    let ranks = [units(Rank::Three, "unit-3"), units(Rank::Two, "unit-2"), units(Rank::One, "unit-1")];
-    let mut raised =
-        (0..4).flat_map(|round| ranks.iter().filter(move |(_, count)| *count > round).map(|(name, _)| *name));
-    let mut list = vec![sprite(Sheet::Tiles, "base")];
-    for round in 0..4 {
-        list.extend(kinds.iter().filter(|(_, count)| *count > round).map(|(name, _)| *name));
-        list.extend(raised.next());
+    let part = |sheet: Sheet, sign, name, line| {
+        let gift = thing(Sheet::Tiles, "plain", name, line)?;
+        Some(Gift { sign: Some(sprite(sheet, sign)), ..gift })
+    };
+    match word {
+        "rank2" => {
+            thing(Sheet::Units, "unit-2", "Rank 2", "Raise a unit. It takes rank 1, drills and bases.")
+        }
+        "guard" => {
+            thing(Sheet::Figures, "skill-guard", "Guard", "No equal enters the land beside your units.")
+        }
+        "rank3" => thing(Sheet::Units, "unit-3", "Rank 3", "It takes everything, and eats 1 ore a turn."),
+        "panels" => thing(Sheet::Tiles, "panels", "Panels", "Build panels. They give 2 energy a turn."),
+        "crossing" => {
+            thing(Sheet::Figures, "skill-crossing", "Crossing", "Units step over one tile of water.")
+        }
+        "again" => thing(Sheet::Figures, "skill-again", "Again", "A unit moves once more for 3 energy."),
+        "drill" => thing(Sheet::Tiles, "drill", "Drill", "Build drills. They turn 3 energy into 2 ore."),
+        "harvest" => thing(Sheet::Figures, "skill-harvest", "Harvest", "Clearing spires pays 2 ore."),
+        "deep" => thing(Sheet::Figures, "skill-deep", "Deep drill", "Each drill gives 3 ore instead of 2."),
+        "tower" => {
+            thing(Sheet::Figures, "tower", "Tower", "Guards its tile and those beside it, like rank 1.")
+        }
+        "high" => {
+            thing(Sheet::Figures, "high-tower", "High tower", "Raise a tower. Only rank 3 walks past it.")
+        }
+        "free" => part(Sheet::SignsBig, "planets", "Free", "Planets without a name."),
+        "size6" => part(Sheet::LettersBig, "6", "Size 6", "Size 6 in free play."),
+        "rivals3" => part(Sheet::LettersBig, "3", "3 rivals", "A third rival in free play."),
+        "sharp3" => {
+            let gift = thing(Sheet::Units, "unit-3", "Sharp", "The sharpest rivals in free play.")?;
+            Some(Gift { side: Side::Blue, ..gift })
+        }
+        _ => None,
     }
-    list
 }
 
-/// The own land, by its way from the nearest base.
-fn rings(state: &State) -> Vec<Vec<TileId>> {
-    let own = |at: &TileId| state.tiles[*at].side == Some(PLAYER);
-    let base = |at: &TileId| own(at) && state.tiles[*at].cover == Cover::Base;
-    let mut seen = vec![false; state.tiles.len()];
-    let mut rings = Vec::new();
-    let mut ring: Vec<TileId> = (0..state.tiles.len()).filter(base).collect();
-    while !ring.is_empty() {
-        ring.iter().for_each(|&at| seen[at] = true);
-        let mut next = Vec::new();
-        for near in ring.iter().flat_map(|&at| neighbours(state.n, at)) {
-            if own(near) && !std::mem::replace(&mut seen[*near], true) {
-                next.push(*near);
-            }
+/// Why the match is lost, and what to do better: `docs/play.md`, "Whin".
+fn lesson(game: &Match, winner: Side) -> (String, &'static str) {
+    let (state, tally) = (game.state(), game.tally());
+    let alive = state.tiles.iter().any(|tile| tile.side == Some(PLAYER) && tile.cover == Cover::Base);
+    let why = if alive {
+        let name = ["Red", "Yellow", "Green", "Blue"][winner as usize];
+        let (percent, turns) = match state.goal {
+            Goal::Land { percent, turns } => (percent, turns),
+            // R-VIC-03.
+            Goal::Energy(_) | Goal::Ore(_) => (60, 3),
+        };
+        let land = state.tiles.iter().filter(|tile| tile.land).count();
+        let wanted = (percent as usize * land).div_ceil(100);
+        let long = if turns > 1 { format!(" for {turns} turns") } else { String::new() };
+        format!("{name} held {wanted} of {land} tiles{long}.")
+    } else {
+        // The land that fell with the base belongs to nobody. Who took it stands on the last one that has a side.
+        let taken = game.lost().land.iter().rfind(|at| state.tiles[**at].side.is_some());
+        let rank = taken.and_then(|at| state.tiles[*at].unit).map_or(2, |unit| unit.rank as u32);
+        format!("Turn {}: rank {rank} took your last base.|No free tile was left for a new one.", tally.turns)
+    };
+    let better = match () {
+        () if tally.dark >= 2 => "Your units starved. Count the energy before you buy.",
+        () if !alive => "He came past rank 1. Keep a rank 2 beside the base, or strike first.",
+        () if tally.bought[winner as usize] > tally.bought[PLAYER as usize] => {
+            "He had more units. Each one takes a tile a turn."
         }
-        rings.push(std::mem::replace(&mut ring, next));
-    }
-    rings
+        () if tally.ore >= 5 => "You kept your ore. In the store it does nothing.",
+        () => "He was faster. Look at the small planet and take the empty side first.",
+    };
+    (why, better)
+}
+
+/// Where the parts stand: `docs/interface/win-phone.png` and `win-desktop.png`.
+struct Plan {
+    /// Of the plates.
+    x: i32,
+    width: i32,
+    /// The upper edge of the first plate, and of the second.
+    first: i32,
+    second: i32,
+    /// Whether the name has a line of its own.
+    two: bool,
+    /// The lower edge of what Whin says.
+    low: i32,
+    /// The middle of the planet and its size.
+    planet: [i32; 3],
 }
 
 impl Ending {
+    fn new(level: &Level, winner: Side, state: State) -> Self {
+        Self {
+            level: level.id,
+            hard: false,
+            name: level.title.clone(),
+            winner,
+            state,
+            score: None,
+            par: None,
+            gift: None,
+            why: String::new(),
+            says: None,
+            said: 0,
+            items: Vec::new(),
+            told: false,
+            ms: 0.0,
+            stood: 0.0,
+            held: None,
+            over: None,
+        }
+    }
+
     /// The end of the match that is played, None as long as nobody has won. A win is saved here.
     pub fn of(shared: &mut Shared) -> Option<Self> {
         let game = shared.save.playing.as_ref()?;
-        let winner = game.winner()?;
-        let (level, state) = (find(&shared.levels, game.level())?, game.state().clone());
-        let last = shared.levels.iter().rfind(|known| known.id < FREE);
-        let last = last.is_some_and(|last| last.id == level.id);
-        let won = winner == PLAYER;
-        if won {
-            shared.save.win(level);
-            shared.output.save = Some(shared.save.to_string());
+        let (winner, hard) = (game.winner()?, game.is_hard());
+        let level = find(&shared.levels, game.level())?;
+        if winner != PLAYER {
+            shared.output.sounds.push(Sound::Loss);
+            return Some(Self::lost(level, game, winner));
         }
-        shared.output.sounds.push(if won { Sound::Win } else { Sound::Loss });
-        Some(Self {
-            level: level.id,
-            name: level.title.clone(),
-            winner,
-            rings: if won { rings(&state) } else { Vec::new() },
-            state,
-            lit: None,
-            last: won && last,
-            ms: 0.0,
-            turned: 0.0,
-            turns: won,
-            held: None,
-            over: None,
-        })
+        let state = game.state().clone();
+        let win = shared.save.win(level)?;
+        let best = if hard { &shared.save.hard } else { &shared.save.best };
+        let best = best.get(&level.id).copied().unwrap_or_default();
+        let ending = Self::won(level, state, win, hard, best, !shared.save.hard.contains_key(&level.id));
+        shared.output.save = Some(shared.save.to_string());
+        shared.output.sounds.push(Sound::Win);
+        Some(ending)
     }
 
-    fn won(&self) -> bool {
-        self.winner == PLAYER
-    }
-
-    /// The columns from left to right.
-    fn stands(&self, zones: &Zones) -> Vec<Stand> {
-        match () {
-            () if self.last => self.organ(zones),
-            () if self.won() => self.valley(zones),
-            () => self.dark(zones),
+    /// `best`: the score that is kept. `coin`: whether a hard win still gives one.
+    fn won(level: &Level, state: State, win: Win, hard: bool, best: u32, coin: bool) -> Self {
+        let level = played(level, hard);
+        let prize = if win.coins > 0 { Prize::Coins(win.coins) } else { Prize::Best(best) };
+        let last = win.gives == Some("end");
+        let mut items = vec![Item::Again];
+        // Again is hard already after a hard one.
+        items.extend(level.hard.is_some().then_some(Item::Hard { coin }));
+        items.extend((level.id >= FREE).then_some(Item::Other));
+        items.push(match level.par {
+            None if level.id < FREE => Item::Next,
+            _ if last => Item::Title,
+            _ => Item::Map,
+        });
+        let says = || level.says.iter().filter(|(moment, _)| moment == "win").map(|(_, words)| words.clone());
+        Self {
+            score: Some((win.score, level.par.map(|_| prize))),
+            hard,
+            par: level.par,
+            gift: win.gives.and_then(gift),
+            // What he says is about the gift: he is silent when it was given before.
+            says: level.par.map(|_| if win.gives.is_some() { says().collect() } else { Vec::new() }),
+            items,
+            ..Self::new(level, PLAYER, state)
         }
     }
 
-    fn plain(&self, zones: &Zones) -> Column {
-        Column::new(sprite(Sheet::Tiles, "plain"), zones.big)
+    fn lost(level: &Level, game: &Match, winner: Side) -> Self {
+        let (why, better) = lesson(game, winner);
+        Self {
+            hard: game.is_hard(),
+            why,
+            says: Some(vec![better.to_owned()]),
+            items: vec![Item::Map, Item::Easier, Item::Again],
+            ..Self::new(level, winner, game.state().clone())
+        }
     }
 
-    fn carries(&self, zones: &Zones, sign: &str) -> Column {
-        Column { sign: Some(sprite(Sheet::SignsBig, sign)), ..self.plain(zones) }
+    /// Whether Whin has more to say: then a tap goes on, and no column stands.
+    fn talks(&self) -> bool {
+        self.says.as_ref().is_some_and(|says| self.said + 1 < says.len())
     }
 
-    /// The lowest column of a win.
-    fn low(zones: &Zones) -> i32 {
-        if zones.upright { column::down(zones.big, zones.bottom) - 10 } else { zones.bottom + 18 }
-    }
-
-    /// Play in the middle, and on both sides what was built, higher and higher.
-    fn valley(&self, zones: &Zones) -> Vec<Stand> {
-        let built = built(&self.state);
-        // The places left, below 0, and right of play in the order of what was built.
-        let (rises, order): (&[i32], &[i32]) = if zones.upright {
-            (&[0, 22, 62], &[2, -1, -2, 1])
-        } else {
-            (&[0, 8, 24, 52, 92], &[4, -3, -4, -2, 3, 1, 2, -1])
-        };
-        let most = rises.len() as i32 - 1;
-        let stand = |place: i32| {
-            let away = place.unsigned_abs() as usize;
-            let column = match order.iter().position(|&other| other == place) {
-                None => Column { ring: true, ..self.carries(zones, "play") },
-                Some(i) => built.get(i).map_or(self.plain(zones), |thing| Column::new(thing, zones.big)),
-            };
-            Stand {
-                x: (zones.width + 1) / 2 - 26 + place * column::WIDTH,
-                height: Self::low(zones) + rises[away],
-                after: most as usize - away,
-                look: Shape::Wide(column),
-                item: (place == 0).then_some(Item::Next),
-            }
-        };
-        (-most..=most).map(stand).collect()
-    }
-
-    /// All levels, each with its light.
-    fn organ(&self, zones: &Zones) -> Vec<Stand> {
-        let width = (zones.width - column::WIDTH) / 16;
-        let left = (zones.width - column::WIDTH - 16 * width) / 2;
-        let most = if zones.upright { 62 } else { 92 };
-        let stand = |i: i32| {
-            let away = (i - 8).abs();
-            let (look, item) = if away == 0 {
-                let play = Column { ring: true, ..self.carries(zones, "play") };
-                (Shape::Wide(play), Some(Item::Next))
-            } else {
-                (Shape::Slim(Slim { width, ..Slim::default() }), None)
-            };
-            Stand {
-                x: left + i * width + if i > 8 { column::WIDTH - width } else { 0 },
-                // A slim one is as high as its back, play as its front.
-                height: Self::low(zones) + 26 + most * away * away / 64,
-                after: 8 - away as usize,
-                look,
-                item,
-            }
-        };
-        (0..17).map(stand).collect()
-    }
-
-    /// Dark columns, again in the middle.
-    fn dark(&self, zones: &Zones) -> Vec<Stand> {
-        let most = (zones.width + 103) / 104;
-        let up = column::up(zones.big, zones.bottom);
-        let stand = |i: i32| {
-            let (height, column, item) = match i {
-                0 => (up, Column { ring: true, ..self.carries(zones, "again") }, Some(Item::Again)),
-                1 if self.level >= EASIER => {
-                    let more = vec![Piece::sign(sprite(Sheet::Signs, "ore")), Piece::text("+5")];
-                    let tag = Some(Tag { price: more, change: Vec::new() });
-                    (up, Column { tag, ..self.carries(zones, "again") }, Some(Item::Easier))
-                }
-                _ => {
-                    let height = zones.bottom + [2, 9, 4, 12, 0, 7, 3][(i + 7).rem_euclid(7) as usize] + 4;
-                    (height, Column { state: Look::Dark, ..self.plain(zones) }, None)
-                }
-            };
-            Stand {
-                x: (zones.width + 1) / 2 - 26 + i * column::WIDTH,
-                height,
-                after: (i + most) as usize,
-                look: Shape::Wide(column),
-                item,
-            }
-        };
-        (-most..=most).map(stand).collect()
+    /// When all rows stand, the coin falls. When it lies there, the rest comes.
+    fn coin(&self) -> f64 {
+        if self.score.is_some() { STAND + 3.0 * ROW } else { STAND }
     }
 
     /// Milliseconds until all stands there.
-    fn long(&self, zones: &Zones) -> f64 {
-        let after = self.stands(zones).iter().map(|stand| stand.after).max().unwrap_or(0) as f64;
-        let risen = 160.0 + motion::RISE_NEXT * after;
-        let light = if self.won() { motion::CLIMB_NEXT * after + 400.0 } else { 0.0 };
-        (risen + light).max(RING * self.rings.len() as f64)
+    fn long(&self) -> f64 {
+        self.coin() + if self.score.is_some() { FALL } else { 0.0 }
+    }
+
+    fn plan(&self, zones: &Zones) -> Plan {
+        let up = column::up(zones.big, zones.bottom);
+        let low = zones.height - up - 40;
+        let gift = self.gift.as_ref().map_or(PLATE, Gift::high);
+        let (x, width) =
+            if zones.upright { (4, zones.width - 8) } else { (zones.width / 2 - 26, zones.width / 2 + 20) };
+        let two = text::width(&self.line(), true) > if zones.upright { zones.width - 20 } else { width };
+        let head = if two { 26 } else { 0 };
+        if zones.upright {
+            // Four rows of Whin have room below the plates.
+            let second = low - 68 - gift;
+            let first = if self.gift.is_some() { second - GAP - PLATE } else { low - 166 };
+            let (top, bottom) = (zones.top + 27 + head, first - 13);
+            let size = (bottom - top).min(194);
+            return Plan {
+                x,
+                width,
+                first,
+                second,
+                two,
+                low,
+                planet: [zones.width / 2, (top + bottom) / 2, size],
+            };
+        }
+        let first = 34 + head;
+        let size = low - 78;
+        Plan {
+            x,
+            width,
+            first,
+            second: first + PLATE + GAP,
+            two,
+            low,
+            planet: [zones.width / 4 - 8, 31 + size / 2, size],
+        }
+    }
+
+    /// All of the picture, so nothing is cut off while the camera goes out. The planet lies in what is left free.
+    fn room(&self, zones: &Zones) -> Room {
+        let [x, y, size] = self.plan(zones).planet;
+        let (above, below) = (y - size / 2, zones.height - y - (size + 1) / 2);
+        // As much on both sides of the planet.
+        let width = 2 * x.max(zones.width - x);
+        let frame = Free {
+            width: width as usize,
+            height: zones.height as usize,
+            above: above.into(),
+            below: below.into(),
+        };
+        Room { x: x - width / 2, y: 0, frame, point: zones.points.into() }
     }
 
     /// Goes on by some seconds. True if there is a new picture.
     pub fn step(&mut self, seconds: f64, shared: &Shared, stage: &mut Stage) -> bool {
         let zones = Zones::new(&shared.screen);
-        let long = self.long(&zones);
-        let rises = self.ms <= long;
-        let over = (self.ms + seconds * 1000.0 - long).clamp(0.0, seconds * 1000.0);
-        self.ms = if shared.still { f64::INFINITY } else { self.ms + seconds * 1000.0 };
-        let ring = (self.ms / RING) as usize;
-        let ring = ring.min(self.rings.len());
-        if self.lit != Some(ring) {
-            self.lit = Some(ring);
-            let flash = self.rings.get(ring).cloned().unwrap_or_default();
-            stage.show(&self.state, &Marks { flash, ..Marks::default() });
+        let blink = self.blinks();
+        let rises = self.ms <= self.long() || self.stood <= STAND;
+        let ms = if shared.still { f64::INFINITY } else { seconds * 1000.0 };
+        self.ms += ms;
+        if !self.talks() {
+            self.stood += ms;
         }
-        self.turns &= !shared.still && self.turned < TURN;
-        if self.turns {
-            // Slow at both ends.
-            let way = |ms: f64| (ms / TURN) - (ms / TURN * TAU).sin() / TAU;
-            let before = way(self.turned);
-            self.turned = (self.turned + over).min(TURN);
-            stage.turn((way(self.turned) - before) * 360.0);
+        if !self.told {
+            stage.show(&self.state, &Marks::default());
+            stage.step(0.0, self.room(&zones), shared.still);
+            stage.out();
+            self.told = true;
         }
-        stage.step(seconds, room(&zones), shared.still) || rises
+        stage.step(seconds, self.room(&zones), shared.still) || rises || blink != self.blinks()
+    }
+
+    /// Whether the sign that a tap goes on is there now.
+    fn blinks(&self) -> bool {
+        self.talks() && (self.ms.is_infinite() || ((self.ms / BLINK) as u64).is_multiple_of(2))
     }
 
     /// Seconds until the next step is wanted.
     pub fn next(&self, shared: &Shared, stage: &Stage) -> Option<f64> {
-        match () {
-            () if self.ms <= self.long(&Zones::new(&shared.screen)) => Some(1.0 / 60.0),
-            () if self.turns => Some(1.0 / 30.0),
-            () => stage.next(),
+        if self.ms <= self.long() || !self.talks() && self.stood <= STAND {
+            return Some(1.0 / 60.0);
+        }
+        let blink = (self.talks() && !shared.still).then(|| (BLINK - self.ms % BLINK) / 1000.0);
+        stage.next().into_iter().chain(blink).reduce(f64::min)
+    }
+
+    /// All but the planet, over it.
+    pub fn draw(&self, picture: &mut Picture, zones: &Zones) {
+        let plan = self.plan(zones);
+        let y = if zones.upright { zones.top + 2 } else { 10 };
+        let line = self.line();
+        let lines = if plan.two { vec![self.name.as_str(), self.rest()] } else { vec![line.as_str()] };
+        for (line, y) in lines.into_iter().zip([y, y + 26]) {
+            if zones.upright {
+                text::centred(picture, line, zones.width / 2, y, true, Tone::Night);
+            } else {
+                text::line(picture, line, plan.x, y, true, Tone::Night);
+            }
+        }
+        let all = self.ms > self.long();
+        if let Some((score, prize)) = &self.score {
+            self.draw_score(picture, &plan, score, *prize);
+        } else {
+            let room = plan.width - 18;
+            let high = text::rows(&self.why, room) * text::line_height(false) + 12;
+            plate::plate(picture, [plan.x, plan.first, plan.width, high]);
+            text::words(picture, &self.why, plan.x + 9, plan.first + 7, room, Tone::Night);
+        }
+        if let Some(gift) = self.gift.as_ref().filter(|_| all) {
+            gift.draw(picture, &plan, zones.big);
+        }
+        let up = column::up(zones.big, zones.bottom);
+        if let Some(says) = &self.says {
+            let face = if self.score.is_some() { "whin-glad" } else { "whin-low" };
+            let height = AWAY + motion::rise(self.ms, up - AWAY);
+            Column::new(sprite(Sheet::Figures, face), zones.big).draw(picture, 0, height);
+            if let Some(words) = says.get(self.said).filter(|_| all) {
+                let width = if zones.upright { zones.width - 61 } else { 204 };
+                plate::beak(picture, [55, plan.low, width], words, self.blinks());
+            }
+        }
+        for (i, (item, x, height)) in self.stands(zones).into_iter().enumerate() {
+            let touch = match self.held {
+                Some((_, held, true)) if item == held => column::PRESSED,
+                _ if self.over == Some(item) => column::OVER,
+                _ => 0,
+            };
+            let at = AWAY + motion::rise(self.stood - motion::RISE_NEXT * i as f64, height - AWAY) + touch;
+            item.column(zones, i + 1 == self.items.len(), up).draw(picture, x, at);
         }
     }
 
-    /// The line and the columns, over the planet.
-    pub fn draw(&self, picture: &mut Picture, zones: &Zones) {
-        let (middle, y) = ((zones.width + 1) / 2, if zones.upright { zones.top + 58 } else { 10 });
-        let line = self.line();
-        if text::width(&line, true) <= zones.width - 20 {
-            text::centred(picture, &line, middle, y, true, Tone::Night);
-        } else {
-            text::centred(picture, &self.name, middle, y - 26, true, Tone::Night);
-            text::centred(picture, self.rest(), middle, y, true, Tone::Night);
-        }
-        if !self.won() {
-            let [x, y, ..] = pause(zones);
-            let ink = Paint { ink: Some(Tone::Night), ..Paint::default() };
-            pause_sign(zones).draw(picture, x, y, ink);
-        }
-        for Stand { x, height, after, look, item } in self.stands(zones) {
-            let risen = self.ms - motion::RISE_NEXT * after as f64;
-            let touch = match self.held {
-                _ if item.is_none() => 0,
-                Some((_, held, true)) if item == Some(held) => column::PRESSED,
-                _ if self.over == item => column::OVER,
-                _ => 0,
+    /// Three rows with what they took from 100, the score, and the coin or the best.
+    fn draw_score(&self, picture: &mut Picture, plan: &Plan, score: &Score, prize: Option<Prize>) {
+        let Plan { x, width, first: y, .. } = *plan;
+        plate::plate(picture, [x, y, width, PLATE]);
+        let edge = if prize.is_some() { x + width - 110 } else { x + width - 9 };
+        let mut points = 100;
+        for (i, (what, row)) in self.rows(score).into_iter().enumerate() {
+            let since = self.ms - STAND - ROW * i as f64;
+            if since < 0.0 {
+                break;
+            }
+            let y = y + 9 + 17 * i as i32;
+            text::line(picture, &what, x + 9, y, false, Tone::Night);
+            let less = if prize.is_none() {
+                row.count.to_string()
+            } else if row.less > 0 {
+                format!("-{}", row.less)
+            } else {
+                "0".to_owned()
             };
-            let at = AWAY + motion::rise(risen, height - AWAY) + touch;
-            // The light climbs when the outermost column stands.
-            let climbed = self.ms - 160.0 - motion::CLIMB_NEXT * after as f64;
-            let light = if self.won() { motion::climb(climbed, height) } else { 0 };
-            match look {
-                Shape::Wide(column) if item.is_some() => column.draw(picture, x, at),
-                Shape::Wide(column) => Column { light, ..column }.draw(picture, x, at),
-                Shape::Slim(slim) => {
-                    Slim { light, ..slim }.draw(picture, x, at);
+            text::line(picture, &less, edge - text::width(&less, false), y, false, Tone::Night);
+            points -= (f64::from(row.less) * (since / ROW).min(1.0)) as i32;
+        }
+        let Some(prize) = prize else { return };
+        for at in [102, 51] {
+            picture.fill(x + width - at, y, 1, PLATE, Tone::Night);
+        }
+        let mut cell = |middle: i32, word: &str, number: Option<i32>| {
+            text::centred(picture, word, middle, y + 9, false, Tone::Night);
+            if let Some(number) = number {
+                text::centred(picture, &number.to_string(), middle, y + 27, true, Tone::Night);
+            }
+        };
+        cell(x + width - 76, "Score", Some(points.max(10)));
+        let middle = x + width - 25;
+        match prize {
+            Prize::Best(best) => cell(middle, "Best", Some(best as i32)),
+            Prize::Coins(coins) => {
+                cell(middle, if coins == 1 { "Coin" } else { "Coins" }, None);
+                let (falls, step) = (self.ms - self.coin(), 19);
+                for i in 0..coins as i32 {
+                    let left = middle - 11 - step * (coins as i32 - 1) / 2 + step * i;
+                    if falls < 0.0 {
+                        sprite(Sheet::SignsBig, "coin-none").draw(picture, left, y + 26, Paint::default());
+                    } else {
+                        let high = motion::sink(falls, HIGH);
+                        sprite(Sheet::SignsBig, "coin").draw(picture, left, y + 26 - high, Paint::default());
+                    }
                 }
             }
         }
     }
 
+    /// The words of each row, and what it counts.
+    fn rows(&self, score: &Score) -> [(String, Row); 3] {
+        let Score { turns, units, bases } = *score;
+        // Without a score the numbers stand at the right.
+        let number = |count: u32| if self.par.is_some() { format!(" {count}") } else { String::new() };
+        let good = self.par.map_or(String::new(), |par| format!(", good is {par}"));
+        [
+            (format!("Turns{}{good}", number(turns.count)), turns),
+            (format!("Units lost{}", number(units.count)), units),
+            (format!("Bases lost{}", number(bases.count)), bases),
+        ]
+    }
+
+    /// The columns from left to right: where each stands and how high.
+    fn stands(&self, zones: &Zones) -> Vec<(Item, i32, i32)> {
+        let up = column::up(zones.big, zones.bottom);
+        let count = self.items.len();
+        let stand = |(i, item): (usize, &Item)| {
+            let x = zones.width - (count - i) as i32 * column::WIDTH;
+            (*item, x, if i + 1 == count { up } else { up - 5 })
+        };
+        self.items.iter().enumerate().map(stand).filter(|_| !self.talks()).collect()
+    }
+
     fn items(&self, zones: &Zones) -> Vec<(Item, column::Place)> {
-        let floor = Picture::new(0, zones.height as usize, Tone::Glacier);
-        let columns = self.stands(zones).into_iter();
-        let mut items: Vec<_> = columns
-            .filter_map(|stand| Some((stand.item?, column::place(&floor, stand.x, stand.height))))
-            .collect();
-        if !self.won() {
-            items.push((Item::Pause, finger(pause(zones), zones.points)));
-        }
-        items
+        let stands = self.stands(zones).into_iter();
+        stands.map(|(item, x, height)| (item, column::place(&zones.floor(), x, height))).collect()
     }
 
     pub fn input(&mut self, shared: &mut Shared, input: Input) -> Ended {
         let zones = Zones::new(&shared.screen);
+        if matches!(input, Input::Press { .. } | Input::Key(_)) {
+            if self.ms <= self.long() {
+                // The first tap shows all at once and does nothing else.
+                self.ms = self.long() + 1.0;
+                if !self.talks() {
+                    self.stood = STAND + 1.0;
+                }
+                return Ended::Held;
+            }
+            if self.talks() {
+                self.said += 1;
+                return Ended::Held;
+            }
+        }
         let items = self.items(&zones);
+        // A finger on two of them means the one in front.
         let under = |x, y| {
             let (x, y) = zones.pixel(x, y);
             let inside = |&&(_, [left, top, width, height]): &&(Item, column::Place)| {
                 (left..left + width).contains(&x) && (top..top + height).contains(&y)
             };
-            items.iter().find(inside).map(|(item, _)| *item)
+            items.iter().rfind(inside).map(|(item, _)| *item)
         };
-        let long = self.long(&zones);
-        if self.ms <= long && matches!(input, Input::Press { .. } | Input::Key(_)) {
-            // The first tap shows all at once and does nothing else.
-            self.ms = long + 1.0;
-            return Ended::Held;
-        }
         match input {
             Input::Press { id, x, y } => {
                 self.over = None;
-                self.turns = false;
                 match under(x, y) {
                     Some(item) if self.held.is_none() => self.held = Some((id, item, true)),
                     Some(_) => {}
@@ -411,10 +568,12 @@ impl Ending {
                 self.over = Some(items[now.map_or(0, |now| (now + 1) % items.len())].0);
             }
             Input::Key(Key::Accept) => {
-                let first = if self.won() { Item::Next } else { Item::Again };
-                return self.tap(shared, self.over.unwrap_or(first));
+                let last = self.items[self.items.len() - 1];
+                return self.tap(shared, self.over.unwrap_or(last));
             }
-            Input::Key(Key::Back) => return if self.won() { Ended::Go(Go::Map) } else { Ended::Pause },
+            Input::Key(Key::Back) => {
+                return if self.score.is_some() { Ended::Go(Go::Map) } else { Ended::Pause };
+            }
             _ => return Ended::Past,
         }
         Ended::Held
@@ -422,22 +581,46 @@ impl Ending {
 
     fn tap(&mut self, shared: &mut Shared, item: Item) -> Ended {
         shared.output.sounds.push(Sound::Tap);
-        let hard = shared.save.playing.as_ref().is_some_and(Match::is_hard);
         let begun = match item {
-            Item::Pause => return Ended::Pause,
+            Item::Map => false,
+            Item::Title => return Ended::Go(Go::Title),
             Item::Next => {
                 let next = shared.levels.iter().skip_while(|level| level.id != self.level).nth(1);
                 next.map(|level| level.id).is_some_and(|next| begin(shared, next, false, false))
             }
-            Item::Again | Item::Easier => begin(shared, self.level, hard, item == Item::Easier),
+            Item::Other => {
+                let next = rules::Free::of(self.level);
+                let next = next.map(|free| rules::Free { planet: (free.planet + 1) % 10_000, ..free });
+                shared.set_free(next);
+                next.is_some_and(|next| begin(shared, next.number(), false, false))
+            }
+            Item::Hard { .. } => begin(shared, self.level, true, false),
+            Item::Again | Item::Easier => begin(shared, self.level, self.hard, item == Item::Easier),
         };
         if begun { Ended::Begun } else { Ended::Go(Go::Map) }
     }
 
-    /// What has the focus, and who has won.
+    /// What has the focus, then all that stands there to read.
     pub fn said(&self, zones: &Zones) -> Vec<String> {
         let now = self.items(zones).iter().position(|(item, _)| self.over == Some(*item));
-        vec![now.map_or(String::new(), |now| self.controls(zones).swap_remove(now).name), self.line()]
+        let mut said = vec![now.map_or(String::new(), |now| self.controls(zones).swap_remove(now).name)];
+        said.push(self.line());
+        if let Some((score, prize)) = &self.score {
+            let rows = self.rows(score).map(|(what, row)| match prize {
+                Some(_) => format!("{what}."),
+                None => format!("{what} {}.", row.count),
+            });
+            said.push(rows.join(" "));
+            said.extend(prize.map(|prize| match prize {
+                Prize::Coins(coins) => format!("Score {}. Coins {coins}.", score.points()),
+                Prize::Best(best) => format!("Score {}. Best {best}.", score.points()),
+            }));
+        } else {
+            said.push(self.why.replace('|', " "));
+        }
+        said.extend(self.gift.as_ref().map(|gift| format!("You get {}. {}", gift.name, gift.line)));
+        said.extend(self.says.as_ref().and_then(|says| says.get(self.said)).cloned());
+        said
     }
 
     fn rest(&self) -> &'static str {
@@ -449,52 +632,98 @@ impl Ending {
     }
 
     pub fn controls(&self, zones: &Zones) -> Vec<Control> {
-        let name = |item| match item {
-            Item::Next => "Play",
-            Item::Again => "Again",
-            Item::Easier => "Again, ore +5",
-            Item::Pause => "Pause",
-        };
         let items = self.items(zones).into_iter();
-        items.map(|(item, place)| Control { name: name(item).into(), place, on: true }).collect()
+        items.map(|(item, place)| Control { name: item.name().into(), place, on: true }).collect()
     }
 }
 
-fn pause_sign(zones: &Zones) -> &'static Sprite {
-    sprite(if zones.big { Sheet::SignsBig } else { Sheet::Signs }, "pause")
+impl Item {
+    fn name(self) -> &'static str {
+        match self {
+            Item::Again => "Again",
+            Item::Easier => "Easier, ore +5",
+            Item::Hard { coin: true } => "Hard, coin +1",
+            Item::Hard { coin: false } => "Hard",
+            Item::Next => "Play",
+            Item::Other => "Another planet",
+            Item::Map => "Map",
+            Item::Title => "Krateron",
+        }
+    }
+
+    fn column(self, zones: &Zones, last: bool, light: i32) -> Column {
+        let (sign, word) = match self {
+            Item::Again => ("again", "Again"),
+            Item::Easier => ("again", "Easier"),
+            Item::Hard { .. } => ("hard", "Hard"),
+            Item::Next | Item::Title => ("play", "Play"),
+            Item::Other => ("play", "Next"),
+            Item::Map => ("planets", "Map"),
+        };
+        let small = |name| Piece::sign(sprite(Sheet::Signs, name));
+        let change = match self {
+            Item::Easier => vec![Piece::text("+5"), small("ore-small").after(1)],
+            Item::Hard { coin: true } => vec![Piece::text("+1"), small("coin").after(2)],
+            _ => Vec::new(),
+        };
+        Column {
+            sign: Some(sprite(Sheet::SignsBig, sign)),
+            tag: (self != Item::Title).then(|| Tag { price: vec![Piece::small(word)], change }),
+            ring: last,
+            light: if last { light } else { 0 },
+            ..Column::new(sprite(Sheet::Tiles, "plain"), zones.big)
+        }
+    }
 }
 
-/// Where the pause sign stands, as in a match.
-fn pause(zones: &Zones) -> column::Place {
-    let sign = pause_sign(zones);
-    let y = if zones.upright { zones.top + 30 } else { 7 } + if zones.big { 0 } else { 1 };
-    [zones.width - 10 - sign.width, y, sign.width, sign.height]
+impl Gift {
+    /// Its plate is as high as what stands on it.
+    fn high(&self) -> i32 {
+        PLATE.max(self.stands.height + 6)
+    }
+
+    fn draw(&self, picture: &mut Picture, plan: &Plan, big: bool) {
+        let Plan { x, width, second: y, .. } = *plan;
+        let high = self.high();
+        plate::plate(picture, [x, y, width, high]);
+        Column { sign: self.sign, side: self.side as u8, ..Column::new(self.stands, big) }.top(
+            picture,
+            x + 5,
+            y + high - 9,
+        );
+        let y = y + (high - PLATE) / 2;
+        text::line(picture, self.name, x + 66, y + 7, true, Tone::Night);
+        text::words(picture, self.line, x + 66, y + 32, width - 74, Tone::Night);
+    }
 }
 
-/// An end that was not played: its level, and the state it came to.
+/// An end nobody has to play up to.
 struct Shown {
-    level: u32,
-    state: &'static str,
+    make: fn() -> Ending,
     end: Option<(Ending, Stage)>,
+}
+
+impl Shown {
+    fn scene(make: fn() -> Ending) -> Box<dyn Place> {
+        Box::new(Shown { make, end: None })
+    }
+
+    fn end(&mut self) -> &mut (Ending, Stage) {
+        self.end.get_or_insert_with(|| {
+            let ending = (self.make)();
+            let stage = Stage::new(&ending.state);
+            (ending, stage)
+        })
+    }
 }
 
 impl Place for Shown {
     fn input(&mut self, shared: &mut Shared, input: Input) {
-        if self.end.is_none() {
-            let first = self.state.parse().expect("a scene has a state that can be read");
-            let level = find(&shared.levels, self.level).expect("a scene names a level").clone();
-            let level = Level { first, ..level };
-            shared.save.playing = Some(Match::start(&level));
-            let stage = Stage::new(&level.first);
-            self.end = Ending::of(shared).map(|ending| (ending, stage));
-        }
-        if let Some((ending, _)) = &mut self.end {
-            ending.input(shared, input);
-        }
+        self.end().0.input(shared, input);
     }
 
     fn frame(&mut self, shared: &mut Shared, seconds: f64, picture: &mut Picture) -> Frame {
-        let Some((ending, stage)) = &mut self.end else { return Frame::default() };
+        let (ending, stage) = self.end();
         let fresh = ending.step(seconds, shared, stage) || shared.stale;
         if fresh {
             picture.tones.fill(Tone::Glacier);
@@ -510,38 +739,94 @@ impl Place for Shown {
     }
 }
 
-const WON: &str = "planet 3\nsides red\nwinner red\nland 2 3 5-9 15 34-43 66 68 73 87 88\n\
-                   red 2 3 5-9 15 34-43 66 68 73 87 88\nbase 40\ndrill 37 9 87\n\
-                   panels 6 38 34 36 66 73\nspires 5 88\nred rank3 15\nred rank2 42\nred rank1 8";
-const LOST: &str = "planet 3\nsides red blue\nwinner blue\nland 2 3 5-9 15 34-43 66 68 73 87 88\n\
-                    blue 6 8 15 34 35 37 38 40-42 68\nbase 34\nspires 5 88\nblue rank2 41";
+/// Detunata, won in 11 turns with two units lost.
+fn detunata(hard: bool, coins: u32, gives: Option<&'static str>, best: u32) -> Ending {
+    let level = find(planets(), 40).expect("a planet of the map");
+    let good = Level { par: Some(9), ..level.clone() };
+    let score = Score {
+        turns: Row { count: 11, less: 8 },
+        units: Row { count: 2, less: 6 },
+        bases: Row { count: 0, less: 0 },
+    };
+    // What Blue gets when nobody stops him, in the other colour.
+    let mut state = idle(level).state().clone();
+    for tile in &mut state.tiles {
+        let sides = [tile.side.as_mut(), tile.unit.as_mut().map(|unit| &mut unit.side)];
+        sides
+            .into_iter()
+            .flatten()
+            .for_each(|side| *side = if *side == PLAYER { Side::Blue } else { PLAYER });
+    }
+    // As the hard one says it: it has no harder one.
+    let good = Level { hard: good.hard.filter(|_| !hard), ..good };
+    Ending::won(&good, state, Win { score, coins, gives }, hard, best, !hard)
+}
+
+/// A match in which the player does nothing. On every planet that is a loss long before the last turn here.
+fn idle(level: &Level) -> Match {
+    let mut game = Match::start(level);
+    while game.winner().is_none() && game.state().turn < 40 {
+        if game.rival().is_none() {
+            game.send(Command::End).expect("the turn can always end");
+        }
+    }
+    game
+}
+
+/// A win where the match began.
+fn quick(level: &Level, gives: Option<&'static str>) -> Ending {
+    let none = Row { count: 0, less: 0 };
+    let score = Score { turns: Row { count: 14, less: 0 }, units: Row { count: 3, less: 9 }, bases: none };
+    let coins = if gives.is_some() { level.coins } else { 0 };
+    Ending::won(level, level.first.clone(), Win { score, coins, gives }, false, 91, true)
+}
+
+fn lost(id: u32) -> Ending {
+    let level = find(planets(), id).expect("a planet of the map");
+    let game = idle(level);
+    Ending::lost(level, &game, game.winner().unwrap_or(Side::Blue))
+}
 
 pub(crate) const SCENES: &[Scene] = &[
-    ("win", || Box::new(Shown { level: 1, state: WON, end: None })),
-    ("win-last", || Box::new(Shown { level: rules::campaign().len() as u32, state: WON, end: None })),
-    ("loss", || Box::new(Shown { level: 10, state: LOST, end: None })),
+    ("win", || Shown::scene(|| detunata(false, 1, Some("tower"), 86))),
+    ("win-again", || Shown::scene(|| detunata(false, 0, None, 92))),
+    ("win-hard", || Shown::scene(|| detunata(true, 1, None, 86))),
+    ("win-free", || {
+        Shown::scene(|| quick(&rules::Free::of(4_110_007).expect("a free planet").level(), None))
+    }),
+    ("win-last", || Shown::scene(|| quick(planets().last().expect("Krateron"), Some("end")))),
+    ("loss", || Shown::scene(|| lost(40))),
+    ("loss-base", || Shown::scene(|| lost(33))),
 ];
 
 #[cfg(test)]
 mod tests {
-    use rules::campaign;
+    use rules::{Free, campaign, read_levels};
 
     use super::*;
     use crate::Screen;
 
     const PHONE: Screen = Screen { width: 780, height: 1688, density: 2.0, covered: [47.0, 0.0, 34.0, 0.0] };
+    const DESKTOP: Screen = Screen { width: 1440, height: 900, density: 1.0, covered: [0.0; 4] };
 
-    /// A level that has just ended so.
-    fn ended(level: usize, state: &str) -> (Shared, Ending) {
-        let mut shared = Shared::new(None);
+    fn planet(id: u32) -> &'static Level {
+        find(planets(), id).unwrap()
+    }
+
+    /// The match on this level ends as it began, and this side has won.
+    fn ended(shared: &mut Shared, level: &Level, hard: bool, winner: Side) -> Ending {
         shared.screen = PHONE;
-        let level = Level { first: state.parse().unwrap(), ..campaign().swap_remove(level - 1) };
-        shared.save.playing = Some(Match::start(&level));
-        let ending = Ending::of(&mut shared).unwrap();
-        (shared, ending)
+        assert!(begin(shared, level.id, hard, false));
+        let first = State { winner: Some(winner), ..level.first.clone() };
+        let level = Level { first, hard: None, ..level.clone() };
+        let terms = shared.save.playing.as_ref().unwrap().terms().clone();
+        shared.save.playing = Some(Match::with(&level, terms));
+        Ending::of(shared).unwrap()
     }
 
     fn press(ending: &mut Ending, shared: &mut Shared, item: Item) -> Ended {
+        ending.ms = 10_000.0;
+        ending.stood = 10_000.0;
         let items = ending.items(&Zones::new(&PHONE));
         let [x, y, width, _] = items.iter().find(|(known, _)| *known == item).unwrap().1;
         // Three screen pixels for each of the picture, whose first row lies above the screen.
@@ -551,75 +836,131 @@ mod tests {
     }
 
     #[test]
-    fn a_win_is_saved_at_once_and_only_a_quicker_one_after_it() {
-        let (mut shared, _) = ended(1, &format!("{WON}\nturn 7 red"));
-        assert_eq!(shared.save.won[&1].turn, 7);
-        assert!(shared.output.save.as_ref().unwrap().starts_with(&shared.save.to_string()));
-        assert!(shared.save.playing.is_none());
-        for (turn, kept) in [(9, 7), (4, 4)] {
-            let first = format!("{WON}\nturn {turn} red").parse().unwrap();
-            shared.save.playing = Some(Match::start(&Level { first, ..campaign().swap_remove(0) }));
-            Ending::of(&mut shared).unwrap();
-            assert_eq!(shared.save.won[&1].turn, kept);
-        }
+    fn a_coin_and_a_gift_come_once_and_a_hard_win_brings_the_second_coin() {
+        let mut shared = Shared::new(None);
+        let level = planet(31);
+        let mut end = |hard| {
+            let ending = ended(&mut shared, level, hard, PLAYER);
+            assert!(shared.output.save.as_ref().unwrap().starts_with(&shared.save.to_string()));
+            let words = ending.says.as_ref().unwrap().len();
+            (ending.score.unwrap().1.unwrap(), ending.gift.map(|gift| gift.name), words, ending.items)
+        };
+        let items = |coin| vec![Item::Again, Item::Hard { coin }, Item::Map];
+        assert_eq!(end(false), (Prize::Coins(1), Some("Panels"), 1, items(true)));
+        assert_eq!(end(false), (Prize::Best(100), None, 0, items(true)));
+        assert_eq!(end(true), (Prize::Coins(1), None, 0, vec![Item::Again, Item::Map]));
+        assert_eq!(end(false), (Prize::Best(100), None, 0, items(false)));
     }
 
     #[test]
-    fn the_first_tap_skips_the_show_and_the_second_plays_the_next_level() {
-        let (mut shared, mut ending) = ended(1, WON);
-        assert_eq!(press(&mut ending, &mut shared, Item::Next), Ended::Past, "it only skips");
-        assert!(ending.ms > ending.long(&Zones::new(&PHONE)));
+    fn the_first_tap_shows_all_and_the_second_goes_on() {
+        let mut shared = Shared::new(None);
+        let mut ending = ended(&mut shared, planet(31), false, PLAYER);
+        assert_eq!(ending.input(&mut shared, Input::Press { id: 1, x: 0.0, y: 0.0 }), Ended::Held);
+        assert!(ending.ms > ending.long());
+        assert_eq!(press(&mut ending, &mut shared, Item::Map), Ended::Go(Go::Map));
+        assert_eq!(press(&mut ending, &mut shared, Item::Hard { coin: true }), Ended::Begun);
+        assert!(shared.save.playing.as_ref().unwrap().is_hard());
+
+        let mut ending = ended(&mut shared, &campaign()[0], false, PLAYER);
         assert_eq!(press(&mut ending, &mut shared, Item::Next), Ended::Begun);
         assert_eq!(shared.save.playing.unwrap().level(), 2);
-
-        let (mut shared, mut ending) = ended(campaign().len(), WON);
-        ending.input(&mut shared, Input::Key(Key::Accept));
-        assert_eq!(ending.input(&mut shared, Input::Key(Key::Accept)), Ended::Go(Go::Map));
     }
 
     #[test]
-    fn a_loss_begins_again_and_from_level_10_on_with_more_ore() {
+    fn a_loss_begins_again_as_it_was_or_with_more_ore() {
         let ore = |shared: &Shared| {
             let state = shared.save.playing.as_ref().unwrap().state().clone();
-            let own = |at: &TileId| state.tiles[*at].side == Some(PLAYER);
-            state.stores.iter().filter(|(at, _)| own(at)).map(|(_, store)| store.ore).sum::<i32>()
+            let own = state.stores.iter().filter(|(at, _)| state.tiles[**at].side == Some(PLAYER));
+            own.map(|(_, store)| store.ore).sum::<i32>()
         };
         let mut found = Vec::new();
         for item in [Item::Again, Item::Easier] {
-            let (mut shared, mut ending) = ended(10, LOST);
-            assert!(shared.save.won.is_empty());
-            ending.ms = 10_000.0;
+            let mut shared = Shared::new(None);
+            let mut ending = ended(&mut shared, planet(31), true, Side::Blue);
+            assert!(shared.save.coins() == 0 && !shared.save.has_won(planet(31)));
             assert_eq!(press(&mut ending, &mut shared, item), Ended::Begun);
-            assert!(shared.save.playing.as_ref().unwrap().state().winner.is_none());
+            let game = shared.save.playing.as_ref().unwrap();
+            assert!(game.is_hard() && game.winner().is_none());
             found.push(ore(&shared));
         }
         assert_eq!(found[1], found[0] + 5);
-        let (_, ending) = ended(9, LOST);
-        assert!(ending.controls(&Zones::new(&PHONE)).iter().all(|control| control.name != "Again, ore +5"));
+    }
+
+    #[test]
+    fn a_loss_by_land_and_one_by_the_last_base_say_why() {
+        // Red stands beside blue, or alone on an island.
+        let lost = |own: u32| {
+            let level = format!(
+                "level 1 Row\nplanet 3\nspread 0\ngoal land 60 turns 3\nrival blue short hostility 40\n\
+                 land 0-19 {own}\nred {own}\nblue 13 15-18\nbase {own} 18\nblue rank2 13"
+            );
+            let game = idle(&read_levels(&level).unwrap()[0]);
+            (lesson(&game, game.winner().unwrap()), game)
+        };
+        let ((why, better), game) = lost(14);
+        assert_eq!(why, "Turn 1: rank 2 took your last base.|No free tile was left for a new one.");
+        assert_eq!((game.tally().turns, game.tally().bases), (1, 1));
+        assert!(better.starts_with("He came past rank 1."));
+
+        let ((why, better), game) = lost(88);
+        let state = game.state();
+        let blue = state.tiles.iter().filter(|tile| tile.side == Some(Side::Blue)).count();
+        assert_eq!(why, "Blue held 13 of 21 tiles for 3 turns.");
+        assert!(blue >= 13 && state.streak[Side::Blue as usize] == 3, "{blue}");
+        assert!(better.starts_with("He had more units."));
+        assert!(game.tally().bought[Side::Blue as usize] > 0);
     }
 
     #[test]
     fn who_has_no_base_has_lost_though_two_rivals_go_on() {
         let state = "planet 3\nsides red yellow blue\nland 6 8 15 34 35 37 38 40-42 68\nred 68\nspires 68\n\
                      yellow 6 8\nblue 15 34 35\nbase 34 6\nturn 9 yellow";
-        let (shared, ending) = ended(16, state);
-        assert_eq!(ending.line(), format!("{} is blue", shared.levels[15].title));
+        let mut shared = Shared::new(None);
+        let level = Level { first: state.parse().unwrap(), ..campaign().swap_remove(15) };
+        shared.save.playing = Some(Match::start(&level));
+        assert_eq!(Ending::of(&mut shared).unwrap().line(), format!("{} is blue", level.title));
     }
 
     #[test]
-    fn the_planet_turns_once_and_all_is_still_with_less_motion() {
-        let (mut shared, mut ending) = ended(1, WON);
-        let mut stage = Stage::new(&ending.state);
-        ending.step(0.0, &shared, &mut stage);
-        assert_eq!(ending.lit, Some(0), "the base is lit first");
-        for _ in 0..20 {
-            ending.step(1.0, &shared, &mut stage);
+    fn a_free_planet_leads_to_another_one() {
+        let mut shared = Shared::new(None);
+        let free = Free::of(4_119_999).unwrap();
+        shared.set_free(Some(free));
+        let mut ending = ended(&mut shared, &free.level(), false, PLAYER);
+        assert!(ending.says.is_none() && ending.score.unwrap().1.is_none());
+        assert_eq!(press(&mut ending, &mut shared, Item::Other), Ended::Begun);
+        assert_eq!(shared.save.playing.unwrap().level(), 4_110_000);
+    }
+
+    #[test]
+    fn krateron_says_two_things_then_leads_to_the_title() {
+        let mut shared = Shared::new(None);
+        let mut ending = ended(&mut shared, planet(46), false, PLAYER);
+        let zones = Zones::new(&PHONE);
+        assert!(ending.controls(&zones).is_empty());
+        ending.input(&mut shared, Input::Key(Key::Accept));
+        assert_eq!(ending.said(&zones).last().unwrap(), "Listen.");
+        ending.input(&mut shared, Input::Key(Key::Accept));
+        assert!(ending.said(&zones).last().unwrap().starts_with("All columns"));
+        assert_eq!(ending.input(&mut shared, Input::Key(Key::Accept)), Ended::Go(Go::Title));
+    }
+
+    #[test]
+    fn whin_has_room_below_every_gift() {
+        for level in planets() {
+            let ending = quick(level, level.gives.as_deref());
+            assert!(ending.gift.is_some() || level.id == 46, "{}", level.title);
+            for (screen, width) in [(PHONE, 199), (DESKTOP, 204)] {
+                let plan = ending.plan(&Zones::new(&screen));
+                let gift = ending.gift.as_ref().map_or(PLATE, Gift::high);
+                for words in ending.says.iter().flatten() {
+                    let high = plate::beak_rows(words, width) * text::line_height(false) + 11;
+                    assert!(plan.low - high >= plan.second + gift, "{}: {words}", level.title);
+                }
+                let lines = ending.gift.as_ref().map_or(0, |gift| text::rows(gift.line, plan.width - 74));
+                assert!(lines <= 2, "{}", level.title);
+            }
         }
-        assert!(!ending.turns && ending.turned == TURN);
-        shared.still = true;
-        let (_, mut ending) = ended(1, WON);
-        let mut stage = Stage::new(&ending.state);
-        assert!(ending.step(0.0, &shared, &mut stage));
-        assert!(!ending.step(1.0, &shared, &mut stage) && ending.next(&shared, &stage).is_none());
     }
 }

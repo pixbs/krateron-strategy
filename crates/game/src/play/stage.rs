@@ -248,6 +248,13 @@ impl Stage {
         self.control.fly_in(to, OUT);
     }
 
+    /// Out to the whole planet, wherever it was.
+    pub fn out(&mut self) {
+        if self.control.heads().zoom > WHOLE {
+            self.whole();
+        }
+    }
+
     /// The match opens: the whole planet first. With less motion it is near at once.
     pub fn arrive(&mut self) {
         self.arrival = Some(0.);
@@ -324,6 +331,7 @@ impl Stage {
     }
 
     /// The view goes east by so many degrees, at once.
+    #[cfg(test)]
     pub fn turn(&mut self, degrees: f64) {
         let view = self.control.view();
         self.control.jump(View { lon: (view.lon + degrees + 180.).rem_euclid(360.) - 180., ..view });
