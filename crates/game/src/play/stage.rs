@@ -275,8 +275,7 @@ impl Stage {
             return false;
         }
         let mut steps = (1..=20).map(|step| view.zoom + (1. - view.zoom) * f64::from(step) / 20.);
-        let zoom =
-            steps.find(|zoom| self.across(id, View { zoom: *zoom, ..view }, room) >= FINGER);
+        let zoom = steps.find(|zoom| self.across(id, View { zoom: *zoom, ..view }, room) >= FINGER);
         self.untouched = false;
         let up = self.globe.up(self.places[id]);
         self.control.fly(self.control.facing(up, zoom.unwrap_or(1.)));
