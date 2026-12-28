@@ -3,6 +3,7 @@
 
 pub mod bar;
 pub mod column;
+pub mod key;
 pub mod motion;
 mod picture;
 pub mod plate;
