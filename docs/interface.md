@@ -69,7 +69,7 @@ All numbers here are pixels of the picture, unless they say otherwise. Names in 
 | The keyboard is on it | a second line inside |
 
 - Sign beside the word on the main keys, above it on units, bases and things, beside word and price on what can be bought. Beside each other they are 5 apart; too narrow for that: the sign above the word. Too narrow for the word: the sign alone.
-- A key takes no finger before it has stood there for 300 ms, End turn, Undo and Win for 600: who taps on through a talk, or taps twice, presses nothing unseen.
+- A key takes no finger before it has stood there for 300 ms, End turn, Undo, Win and what costs ore for 600: who taps on through a talk, or taps twice, presses nothing unseen.
 - In the row of a match a key keeps its place until the turn ends. What is done leaves its place free.
 - A price is ore, that of Move again is energy. With several bases each key has the ore of its base instead of a word, scene `bases`. Easier has the ore it adds: `+5`.
 

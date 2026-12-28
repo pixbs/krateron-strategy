@@ -624,11 +624,12 @@ impl Stage {
         self.control.facing(self.middle, part.min(self.control.most()))
     }
 
-    /// Comes nearer to a tile that is too small for a finger, on a planet that was moved away. False if it is large enough, and with a mouse.
+    /// Comes nearer to a tile that is too small for a finger, from the whole planet and only from there: else the
+    /// planet grows from tap to tap. False if it is large enough, and with a mouse.
     pub fn nearer(&mut self, id: TileId) -> bool {
         let Some(room) = self.room.filter(|_| !self.mouse) else { return false };
         let view = self.control.view();
-        if view.zoom >= 1. || self.across(id, view, room) >= FINGER {
+        if view.zoom > WHOLE || self.across(id, view, room) >= FINGER {
             return false;
         }
         let mut steps = (1..=20).map(|step| view.zoom + (1. - view.zoom) * f64::from(step) / 20.);

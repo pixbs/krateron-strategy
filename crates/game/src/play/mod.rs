@@ -447,7 +447,9 @@ impl Play {
             return;
         }
         let tile = means(game, stage, &self.hand, &self.teach, tap);
-        if tile.is_some_and(|at| stage.nearer(at)) {
+        // What is in hand goes where it can go: that tap is no look at the planet.
+        let goes = |at| self.hand.chosen.is_some() && self.hand.stops(game).contains(&at);
+        if tile.is_some_and(|at| !goes(at) && stage.nearer(at)) {
             return;
         }
         self.hand.focus = None;

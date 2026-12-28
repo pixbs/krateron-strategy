@@ -137,7 +137,7 @@ pub(crate) struct View<'a> {
 /// So many keys have a place in the row of a match, lying.
 pub(crate) const MOST: usize = 12;
 /// Milliseconds a key stands there before it takes a finger: who taps on through a talk, or taps twice, does not
-/// press what he has not seen. For the keys that end a turn or take one back it is twice that.
+/// press what he has not seen. For the keys that pay, end a turn or take one back it is twice that.
 const SEEN: f64 = 300.0;
 
 /// What a tap on a key asks for.
@@ -564,7 +564,11 @@ impl Hud {
 
     /// Nobody can have seen this key yet.
     fn is_fresh(&self, press: Press) -> bool {
-        let long = if matches!(press, Press::End | Press::Undo | Press::Win) { 2.0 * SEEN } else { SEEN };
+        let long = if matches!(press, Press::End | Press::Undo | Press::Win | Press::Buy(_)) {
+            2.0 * SEEN
+        } else {
+            SEEN
+        };
         self.since.iter().any(|(last, since)| *last == press && self.now < since + long)
     }
 
