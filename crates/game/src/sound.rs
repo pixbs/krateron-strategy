@@ -12,7 +12,7 @@ const EVENTS: usize = 2;
 /// How much higher or lower in percent the sounds of a touch come, one after the other.
 const PITCHES: [i8; 9] = [0, 3, -4, 5, -2, 2, -5, 4, -3];
 /// Who has a voice, its name in the files, and how many notes it has, from low to high.
-const VOICES: [(Who, &str, u8); 7] = [
+const VOICES: [(Who, &str, u8); 9] = [
     (Who::Ring, "ring", HEIGHTS),
     (Who::Hood, "hood", HEIGHTS),
     (Who::Pilot, "pilot", HEIGHTS + 1),
@@ -20,12 +20,14 @@ const VOICES: [(Who, &str, u8); 7] = [
     (Who::Knight, "knight", HEIGHTS),
     (Who::Lid, "lid", 14),
     (Who::Hat, "hat", HEIGHTS),
+    (Who::Cap, "cap", HEIGHTS + 1),
+    (Who::Ticket, "ticket", HEIGHTS + 1),
 ];
 /// How many heights a voice has. The siren has each twice: it glides down, and up. The machine has two tones for
 /// seven of its own.
 const HEIGHTS: u8 = 12;
-/// The key of the radio, the last note of the pilot.
-const CLICK: u8 = HEIGHTS;
+/// The last note of some, no letter: the key of the radio, the stamp of the officer, the bell of the ticket machine.
+const MARK: u8 = HEIGHTS;
 /// Which of five notes a letter has, from a to z. Any will do, but always the same.
 const LETTERS: &[u8; 26] = b"00214002412341300222424134";
 
@@ -144,8 +146,15 @@ impl Ear {
 fn note(who: Who, mood: Mood, text: &str, index: usize) -> Option<Sound> {
     VOICES.iter().find(|voice| voice.0 == who)?;
     let letter = text.chars().nth(index)?.to_ascii_lowercase();
-    if who == Who::Pilot && (index == 0 || index + 1 == text.chars().count()) {
-        return Some(Sound::Voice(who, CLICK));
+    let last = index + 1 == text.chars().count();
+    let marks = match who {
+        Who::Pilot => index == 0 || last,
+        Who::Cap => ".?!".contains(letter),
+        Who::Ticket => last,
+        _ => false,
+    };
+    if marks {
+        return Some(Sound::Voice(who, MARK));
     }
     if who == Who::Lid {
         let word = text.chars().take(index).filter(|is| *is == ' ').count();
@@ -294,7 +303,7 @@ mod tests {
     #[test]
     fn the_radio_clicks_when_it_begins_and_when_it_ends() {
         let text = "Hold the light.";
-        let click = Some(Sound::Voice(Who::Pilot, super::CLICK));
+        let click = Some(Sound::Voice(Who::Pilot, super::MARK));
         let clicks = |at: &usize| super::note(Who::Pilot, Mood::Glad, text, *at) == click;
         assert_eq!((0..text.len()).filter(clicks).collect::<Vec<_>>(), [0, text.len() - 1]);
     }
@@ -321,6 +330,17 @@ mod tests {
         };
         assert_eq!(tones(Mood::Calm), ["voice-lid-7", "voice-lid-8"]);
         assert_eq!(tones(Mood::Low), ["voice-lid-1", "voice-lid-2"]);
+    }
+
+    #[test]
+    fn a_stamp_falls_at_each_full_stop_and_a_bell_rings_at_the_end() {
+        let text = "Two stamps. Next.";
+        let marks = |who| {
+            let is =
+                |at: &usize| super::note(who, Mood::Calm, text, *at) == Some(Sound::Voice(who, super::MARK));
+            (0..text.len()).filter(is).collect::<Vec<_>>()
+        };
+        assert_eq!((marks(Who::Cap), marks(Who::Ticket)), (vec![10, 16], vec![16]));
     }
 
     #[test]

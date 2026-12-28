@@ -22,6 +22,8 @@ pub enum Who {
     Knight,
     Lid,
     Hat,
+    Cap,
+    Ticket,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -124,6 +126,7 @@ struct Figure {
     lifted: i32,
     /// It sits low in the face, like a mouth: angry, its ends hang.
     mouth: bool,
+    ink: Tone,
     /// The pattern of the voice: 0 to 1 for a column and a time.
     wave: fn(f64, f64) -> f64,
     /// Calm: which of all poses. Glad and low: which of the loop.
@@ -131,7 +134,7 @@ struct Figure {
 }
 
 /// In the order of [`Who`].
-static FIGURES: [Figure; 7] = [
+static FIGURES: [Figure; 9] = [
     Figure {
         poses: LazyLock::new(|| Poses::unpack(include_bytes!("../sprites/characters/ring.bin"))),
         rest: 6,
@@ -142,6 +145,7 @@ static FIGURES: [Figure; 7] = [
         upright: false,
         lifted: 0,
         mouth: false,
+        ink: Tone::Snow,
         wave: ring_wave,
         moves: ring_moves,
     },
@@ -155,6 +159,7 @@ static FIGURES: [Figure; 7] = [
         upright: false,
         lifted: 5,
         mouth: false,
+        ink: Tone::Snow,
         wave: pilot_wave,
         moves: pilot_moves,
     },
@@ -168,6 +173,7 @@ static FIGURES: [Figure; 7] = [
         upright: false,
         lifted: 3,
         mouth: false,
+        ink: Tone::Snow,
         wave: hood_wave,
         moves: hood_moves,
     },
@@ -181,6 +187,7 @@ static FIGURES: [Figure; 7] = [
         upright: false,
         lifted: 0,
         mouth: false,
+        ink: Tone::Snow,
         wave: siren_wave,
         moves: siren_moves,
     },
@@ -194,6 +201,7 @@ static FIGURES: [Figure; 7] = [
         upright: true,
         lifted: 0,
         mouth: false,
+        ink: Tone::Snow,
         wave: knight_wave,
         moves: knight_moves,
     },
@@ -207,6 +215,7 @@ static FIGURES: [Figure; 7] = [
         upright: false,
         lifted: 0,
         mouth: false,
+        ink: Tone::Snow,
         wave: lid_wave,
         moves: lid_moves,
     },
@@ -220,8 +229,37 @@ static FIGURES: [Figure; 7] = [
         upright: false,
         lifted: 0,
         mouth: true,
+        ink: Tone::Snow,
         wave: hat_wave,
         moves: hat_moves,
+    },
+    Figure {
+        poses: LazyLock::new(|| Poses::unpack(include_bytes!("../sprites/characters/cap.bin"))),
+        rest: 2,
+        half: 15,
+        high: 13.0,
+        bend: 5.0,
+        seed: 5,
+        upright: false,
+        lifted: 0,
+        mouth: true,
+        ink: Tone::Snow,
+        wave: cap_wave,
+        moves: cap_moves,
+    },
+    Figure {
+        poses: LazyLock::new(|| Poses::unpack(include_bytes!("../sprites/characters/ticket.bin"))),
+        rest: 2,
+        half: 30,
+        high: 10.0,
+        bend: 6.0,
+        seed: 6,
+        upright: true,
+        lifted: 0,
+        mouth: false,
+        ink: Tone::Night,
+        wave: ticket_wave,
+        moves: ticket_moves,
     },
 ];
 
@@ -376,6 +414,45 @@ fn hat_moves(play: &mut Play, now: &Now) -> usize {
     }
 }
 
+/// An office: neat, every second line, in short even bursts.
+fn cap_wave(q: f64, t: f64) -> f64 {
+    let line = if q.rem_euclid(2.0) == 0.0 { 1.0 } else { 0.22 };
+    line * (0.55 + 0.45 * ((t * 6.0).floor() * 2.1 + q * 0.18).sin().abs())
+}
+
+/// The cap floats a little higher on some words: low and higher × five turns.
+fn cap_moves(play: &mut Play, now: &Now) -> usize {
+    if now.mood != Mood::Calm {
+        // Glad and low go as with the pilot.
+        return pilot_moves(play, now);
+    }
+    let higher = now.speech.loud.is_some() && now.speech.words.is_multiple_of(3);
+    officer_turns(play, now, 1.1, (now.seconds * 0.45).sin() * 1.3) + if higher { 5 } else { 0 }
+}
+
+/// Printed: what was said stays on the paper and runs down with it, and every seventh line is a gap.
+fn ticket_wave(q: f64, t: f64) -> f64 {
+    let line = q - (t * 16.0).floor();
+    (0.25 + 0.75 * chance(line * 1.7)) * if line.rem_euclid(7.0) == 0.0 { 0.1 } else { 1.0 }
+}
+
+/// The paper swings while the machine turns above it: to one side and to the other × five turns.
+fn ticket_moves(play: &mut Play, now: &Now) -> usize {
+    if now.mood != Mood::Calm {
+        // Glad and low go as with the pilot.
+        return pilot_moves(play, now);
+    }
+    let swings = (now.seconds / if now.speech.loud.is_some() { 0.35 } else { 1.2 }) as usize % 2;
+    officer_turns(play, now, 1.2, (now.seconds * 0.4).sin() * 1.2) + swings * 5
+}
+
+/// One of the five turns of the uniform, a new one every `turn` seconds of speech, or as it `sways` in silence.
+fn officer_turns(play: &mut Play, now: &Now, turn: f64, sways: f64) -> usize {
+    let speaks = now.speech.loud.is_some();
+    let to = if speaks { pick(now.seconds / turn, 5) } else { (whole(sways) + 2) as usize };
+    play.lean(2, to, if speaks { 2 } else { 5 })
+}
+
 /// Where a character is in its movement.
 #[derive(Clone, Debug, Default)]
 struct Play {
@@ -474,8 +551,8 @@ impl Character {
         }
         figure.waves(self.pose, now, |column, row| {
             let inside = (0..WIDTH).contains(&column) && (0..HEIGHT).contains(&row);
-            if inside && STANDS.contains(&pixels[(row * WIDTH + column) as usize]) {
-                picture.set(x + column, y + row, Tone::Snow);
+            if inside && stands(pixels[(row * WIDTH + column) as usize]) {
+                picture.set(x + column, y + row, figure.ink);
             }
         });
     }
@@ -640,7 +717,7 @@ impl Figure {
 }
 
 /// What the numbers in a pose are: `crates/kit/sprites/README.md`.
-const TONES: [Option<Tone>; 9] = [
+const TONES: [Option<Tone>; 11] = [
     Some(Tone::Night),
     Some(Tone::Shade),
     Some(Tone::Glacier),
@@ -650,12 +727,17 @@ const TONES: [Option<Tone>; 9] = [
     Some(Tone::Night),
     Some(Tone::Shade),
     Some(Tone::Snow),
+    None,
+    Some(Tone::Snow),
 ];
-/// The open air and the glass: where the wave may stand.
-const STANDS: std::ops::RangeInclusive<u8> = 5..=7;
 const LAMP: u8 = 8;
 /// As in the pose before.
 const SAME: u8 = 9;
+
+/// The open air, the glass and the paper: where the wave may stand.
+fn stands(number: u8) -> bool {
+    matches!(number, 5..=7 | 10)
+}
 
 struct Poses {
     /// The step on the way into each mood but calm, and how many poses its loop has after it.
@@ -714,7 +796,7 @@ mod tests {
     fn every_file_is_whole() {
         for (number, figure) in FIGURES.iter().enumerate() {
             let poses = &figure.poses;
-            assert!(poses.pixels.iter().all(|is| *is <= LAMP), "figure {number}");
+            assert!(poses.pixels.iter().all(|is| *is <= 10 && *is != SAME), "figure {number}");
             assert!(poses.steps.iter().all(|(step, n)| step + n < poses.waves.len()), "figure {number}");
         }
     }
