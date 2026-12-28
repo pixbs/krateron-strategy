@@ -122,6 +122,7 @@ pub(crate) struct Ending {
 
 /// What a planet gives, as its plate shows it.
 pub(crate) struct Gift {
+    #[allow(dead_code, reason = "the map shows it")]
     pub stands: &'static Sprite,
     pub name: &'static str,
     pub line: &'static str,
