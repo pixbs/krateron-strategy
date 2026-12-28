@@ -69,8 +69,10 @@ pub(super) fn left(who: Figure) -> i32 {
 /// His plate from there: `low` is the row below it. `play`: the sign that a tap goes on.
 pub(super) fn speech(picture: &mut Picture, say: &Say, low: i32, width: i32, play: bool) {
     let (x, y) = (left(say.who), low - high(&say.words, width));
-    let plate = if wide(say.who).is_some() { plate::beak } else { plate::speech };
-    plate(picture, [x, low, width], &say.words, play);
+    plate::speech(picture, [x, low, width], &say.words, usize::MAX, play);
+    if wide(say.who).is_some() {
+        plate::beak(picture, [x - plate::BEAK, y + 16], false);
+    }
     let name = name(say.who);
     plate::framed(picture, [x + 4, y - ABOVE, text::width(name, false) + 8, 13], Tone::Night, Tone::Night);
     text::line(picture, name, x + 8, y - ABOVE + 2, false, Tone::Snow);

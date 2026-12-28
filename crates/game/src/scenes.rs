@@ -296,6 +296,13 @@ fn columns(picture: &mut Picture) {
     });
 }
 
+/// A plate of words with its beak at the left.
+fn spoken(picture: &mut Picture, [x, low, width]: [i32; 3], words: &str, play: bool) {
+    plate::speech(picture, [x, low, width], words, usize::MAX, play);
+    let top = low - plate::beak_rows(words, width) * text::line_height(false) - 11;
+    plate::beak(picture, [x - plate::BEAK, top + 16], false);
+}
+
 /// Plates, words, Whin, the tops of the skills and the new signs, where they can as in the pictures
 /// `win`, `talk` and `skills`.
 fn parts(picture: &mut Picture) {
@@ -311,7 +318,7 @@ fn parts(picture: &mut Picture) {
     cell(picture, [0, top, width, high], |cell| {
         figure("whin-glad").draw(cell, 0, up);
         let say = "Now you can hide too. Each tower costs more than the last.";
-        plate::beak(cell, [55, high - up - 40, if upright { width - 61 } else { 204 }], say, false);
+        spoken(cell, [55, high - up - 40, if upright { width - 61 } else { 204 }], say, false);
         let tag = |word, change| Some(Tag { price: vec![Piece::small(word)], change });
         let coin = vec![Piece::text("+1"), Piece::sign(sprite(Sheet::Signs, "coin")).after(2)];
         let foot = |name, tag| Column { sign: sign(name), tag, ..tile("plain") };
@@ -368,7 +375,7 @@ fn parts(picture: &mut Picture) {
     let [x, front] = if upright { [0, 307] } else { [264, 160] };
     figure("whin").top(picture, x, front);
     let say = "This base is yours. It gives 1 ore a turn, and ore buys units.";
-    plate::beak(picture, [x + 55, front - 40, 152], say, true);
+    spoken(picture, [x + 55, front - 40, 152], say, true);
     let [x, front] = if upright { [208, 307] } else { [264, 248] };
     figure("whin-low").top(picture, x, front);
 
