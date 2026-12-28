@@ -8,7 +8,10 @@ use crate::Output;
 /// No more at once.
 const MOST: usize = 2;
 /// Who has a voice, its name in the files, and how many notes it has, from low to high.
-const VOICES: [(Who, &str, u8); 2] = [(Who::Ring, "ring", 12), (Who::Hood, "hood", 12)];
+const VOICES: [(Who, &str, u8); 3] =
+    [(Who::Ring, "ring", 12), (Who::Hood, "hood", 12), (Who::Pilot, "pilot", 13)];
+/// The key of the radio, the last note of the pilot.
+const CLICK: u8 = 12;
 /// Which of five notes a letter has, from a to z. Any will do, but always the same.
 const LETTERS: &[u8; 26] = b"00214002412341300222424134";
 
@@ -125,8 +128,11 @@ impl Ear {
 
 /// The note `who` gives to the letter at `index` of a text, if that one is heard.
 fn note(who: Who, mood: Mood, text: &str, index: usize) -> Option<Sound> {
-    let notes = VOICES.iter().find(|voice| voice.0 == who)?.2;
+    VOICES.iter().find(|voice| voice.0 == who)?;
     let letter = text.chars().nth(index)?.to_ascii_lowercase();
+    if who == Who::Pilot && (index == 0 || index + 1 == text.chars().count()) {
+        return Some(Sound::Voice(who, CLICK));
+    }
     let own = LETTERS.get((letter as usize).wrapping_sub('a' as usize))? - b'0';
     if !"aeiouy".contains(letter) && !index.is_multiple_of(3) {
         return None;
@@ -150,7 +156,7 @@ fn note(who: Who, mood: Mood, text: &str, index: usize) -> Option<Sound> {
         _ => 0,
     };
     let note = first + i32::from(own) + (bow * far).round() as i32 + moved;
-    Some(Sound::Voice(who, note.clamp(0, i32::from(notes) - 1) as u8))
+    Some(Sound::Voice(who, note.clamp(0, 11) as u8))
 }
 
 impl Output {
@@ -235,6 +241,14 @@ mod tests {
         assert_eq!(sentence(Mood::Calm).len(), 8);
         assert!(sum(Mood::Glad) > sum(Mood::Calm) && sum(Mood::Surprised) > sum(Mood::Calm));
         assert!(sum(Mood::Calm) > sum(Mood::Angry) && sum(Mood::Angry) > sum(Mood::Low));
+    }
+
+    #[test]
+    fn the_radio_clicks_when_it_begins_and_when_it_ends() {
+        let text = "Hold the light.";
+        let click = Some(Sound::Voice(Who::Pilot, super::CLICK));
+        let clicks = |at: &usize| super::note(Who::Pilot, Mood::Glad, text, *at) == click;
+        assert_eq!((0..text.len()).filter(clicks).collect::<Vec<_>>(), [0, text.len() - 1]);
     }
 
     #[test]
