@@ -24,9 +24,11 @@ const PLANETS: [(usize, &[u8]); 4] = [
     (4, include_bytes!("../tests/scenes/4.mesh")),
     (6, include_bytes!("../tests/scenes/6.mesh")),
 ];
-/// The most for each planet, whole and near: here, then in the browser build.
-const MOST: [[[f64; 2]; 4]; 2] =
-    [[[3., 4.], [4., 5.], [5., 5.], [5., 7.]], [[4.5, 6.], [6., 7.5], [7., 8.], [7., 10.]]];
+/// The most for each planet, whole, near and nearest: here, then in the browser build.
+const MOST: [[[f64; 3]; 4]; 2] = [
+    [[3., 4., 5.], [4., 5., 6.], [5., 5., 7.], [5., 7., 8.]],
+    [[4.5, 6., 7.5], [6., 7.5, 9.], [7., 8., 10.], [7., 10., 12.]],
+];
 
 #[cfg(not(target_arch = "wasm32"))]
 mod outside {
@@ -61,7 +63,9 @@ fn main() {
     let most = MOST[usize::from(cfg!(target_arch = "wasm32"))];
     for ((n, mesh), most) in PLANETS.into_iter().zip(most) {
         let world = load::world(mesh);
-        for ((zoom, view), most) in [(0., "whole"), (1., "near ")].into_iter().zip(most) {
+        let nearest = Control::new(View::default(), world.planet.radius, FRAME).most();
+        let zooms = [(0., "whole  "), (1., "near   "), (nearest, "nearest")];
+        for ((zoom, view), most) in zooms.into_iter().zip(most) {
             let line = report(&world, zoom, most, |turn| [turn * 360., 20.]);
             outside::say(&format!("n{n} {view} {line}"));
         }

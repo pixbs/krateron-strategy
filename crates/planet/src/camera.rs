@@ -12,12 +12,20 @@ const UNIT: f64 = 4.5;
 /// What has to fit around the planet.
 const AIR: f64 = 9.;
 /// From so many pixels per unit the near drawing starts, and it stays until they fall below the second number.
-const FINE: [f64; 2] = [1.8, 1.62];
+const FINE: [f64; 2] = [1.3, 1.2];
+const FIRST: [f64; 2] = [1.8, 1.62];
 /// The same for the large drawings of units, and from where their near ones start.
 const LARGE: [f64; 2] = [2.7, 2.5];
-const CLOSE: f64 = 2.2;
-/// How far the smallest planet is turned to the side, and how far it moves down for the city on it.
+const CLOSE: f64 = 1.4;
+/// The large ones are drawn for so many pixels per unit.
+const LARGEST: f32 = 3.2;
+/// Near is at least so many times nearer than the whole planet, and the nearest view so many times nearer than Near.
+const STEP: f64 = 1.5;
+const NEAREST: f64 = 3.;
+/// How far the light goes from the whole planet to that of the kit: on the smallest planet, and at least.
 const SIDE: f64 = 0.62;
+const LEAST: f64 = 0.35;
+/// How far the smallest of the first planets moves down for the city on it.
 const TALL: f64 = 6.;
 /// So much of the net of tiles has gone when the near drawing starts.
 const THIN: f64 = 0.66;
@@ -37,17 +45,33 @@ pub struct Near {
     pub pitch: f64,
     /// So far above the middle of the picture the tile in the middle lies, in heights of the picture.
     pub rise: f64,
+    /// Pixels per unit where it comes no nearer.
+    pub nearest: f64,
+    /// The first planet: from straight above the whole ball the camera sinks to `pitch` as it comes near, and the near
+    /// drawing starts later.
+    pub sinks: bool,
 }
 
 impl Near {
     pub fn of(radius: f32, frame: Frame) -> Self {
         let whole = radius < 50.; // sizes 2 and 3
         let least = if whole { FILLS * frame.side() / 2. / f64::from(radius) } else { UNIT / frame.point };
-        Self { scale: least.max(3.), pitch: 62., rise: if whole { 0. } else { 0.04 } }
+        let least = least.max(3.);
+        let scale = least.max(STEP * fit(radius, frame));
+        Self { scale, pitch: 90., rise: 0., nearest: NEAREST * least, sinks: false }
     }
 }
 
-/// Longitude and latitude in the middle of the picture in degrees; zoom from 0, the whole planet, to 1.
+/// Pixels per unit at which the whole planet fills what is free.
+pub(crate) fn fit(radius: f32, frame: Frame) -> f64 {
+    let (r, focal) = (f64::from(radius), frame.focal());
+    let fit = frame.side() * 0.46 / focal;
+    let away = (r + AIR) * (1. + fit * fit).sqrt() / fit - r;
+    focal / away
+}
+
+/// Longitude and latitude in the middle of the picture in degrees; zoom 0 is the whole planet, 1 is [`Near`], and
+/// it goes on beyond that.
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
 pub struct View {
     pub lon: f64,
@@ -70,6 +94,10 @@ impl Frame {
     /// The shorter side of what is free.
     pub(crate) fn side(&self) -> f64 {
         (self.width as f64).min(self.height as f64 - self.above - self.below)
+    }
+
+    fn focal(&self) -> f64 {
+        (self.height as f64).min(self.width as f64 * 1.25) / 2. / HALF_LENS
     }
 }
 
@@ -106,16 +134,13 @@ impl Camera {
 
     /// The same with another near view, for the pictures of the first planet.
     pub fn with(near: Near, view: View, radius: f32, frame: Frame, last: Option<&Camera>) -> Self {
-        let (w, h, r) = (frame.width as f64, frame.height as f64, f64::from(radius));
-        let side = frame.side();
-        let focal = h.min(w * 1.25) / 2. / HALF_LENS;
-        let fit = side * 0.46 / focal;
-        let away = (r + AIR) * (1. + fit * fit).sqrt() / fit - r;
-        let far = near.scale.min(focal / away);
+        let (h, r, focal) = (frame.height as f64, f64::from(radius), frame.focal());
+        let far = near.scale.min(fit(radius, frame));
         let scale = far * power(near.scale / far, view.zoom);
         let t = ((view.zoom - 0.05) / 0.75).clamp(0., 1.);
-        let down = t * t * (3. - 2. * t);
-        let turned = SIDE * ((98. - r) / 50.).clamp(0., 1.);
+        let down = if near.sinks { t * t * (3. - 2. * t) } else { 0. };
+        let least = if near.sinks { 0. } else { LEAST };
+        let turned = (SIDE * ((98. - r) / 50.).clamp(0., 1.)).max(least);
         let k = turned + (1. - turned) * down;
         let tilt = (90. - (90. - near.pitch) * k).to_radians();
         let (s, q) = (sin(tilt), cos(tilt));
@@ -137,8 +162,10 @@ impl Camera {
         let up = north * s as f32 + c * q as f32;
         let eye = c * (r * down) as f32 + toward * (r * (1. - down)) as f32 + toward * (focal / scale) as f32;
         let shift = (frame.below - frame.above) / 2. * (1. - down) + near.rise * h * down
-            - (1. - down) * turned * TALL * far;
-        let from = (far * 1.06).max(1.3);
+            - if near.sinks { (1. - down) * turned * TALL * far } else { 0. };
+        let fine = if near.sinks { FIRST } else { FINE };
+        let from = (far * 1.06).max(fine[0] - 0.5);
+        let gone = if from < fine[0] { ((scale - from) / (fine[0] - from)).clamp(0., 1.) } else { 1. };
         let light = HIGH + (SUN - HIGH) * k as f32;
         Self {
             at: [lon, lat],
@@ -150,17 +177,22 @@ impl Camera {
             focal: focal as f32,
             shift: (shift + 0.5).floor() as f32,
             scale: scale as f32,
-            near: scale >= FINE[usize::from(last.is_some_and(|c| c.near))],
+            near: scale >= fine[usize::from(last.is_some_and(|c| c.near))],
             size: match scale {
                 s if s >= LARGE[usize::from(last.is_some_and(|c| c.size == 0))] => 0,
                 s if s >= CLOSE => 1,
                 _ => 2,
             },
             upright: (((1. - k) * 3.).clamp(0., 1.) * 0.75) as f32,
-            net: (1. - THIN * ((scale - from) / (FINE[0] - from)).clamp(0., 1.)) as f32,
+            net: (1. - THIN * gone) as f32,
             width: frame.width,
             height: frame.height,
         }
+    }
+
+    /// Nearer than the largest drawing of a unit each of its pixels becomes a square of so many.
+    pub(crate) fn times(&self) -> i32 {
+        if self.size == 0 { ((self.scale / LARGEST + 0.5) as i32).clamp(1, 3) } else { 1 }
     }
 
     /// The pixel of a place, counted from the lower left, and one over its distance.

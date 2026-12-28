@@ -104,9 +104,12 @@ pub fn cos(v: f64) -> f64 {
     sin(v + std::f64::consts::FRAC_PI_2)
 }
 
-/// `base` to the power of `t` from 0 to 1, by roots, for the same reason as [`sin`].
+/// `base` to the power of `t` from 0 on, by roots, for the same reason as [`sin`].
 pub fn power(base: f64, t: f64) -> f64 {
-    let (mut root, mut left, mut out) = (base, t.clamp(0., 1.), 1.);
+    if t > 1. {
+        return base * power(base, t - 1.);
+    }
+    let (mut root, mut left, mut out) = (base, t.max(0.), 1.);
     if left == 1. {
         return base;
     }

@@ -75,7 +75,7 @@ fn the_ground_stays_under_the_finger() {
                     // the view stops before the poles and never rolls, so no view has the ground around a pole far aside,
                     // and the tiles beside it would whirl
                     let (aside, ring) = (there.dot(camera(n, &control).right).abs(), held.x.hypot(held.z));
-                    if highest > 83.9 || aside > ring || ring < 17. {
+                    if highest > 83.9 || aside > ring || ring < 18. {
                         continue;
                     }
                     near_poles += usize::from(lat.abs() == 75.);
@@ -116,26 +116,59 @@ fn the_ground_between_two_fingers_and_under_the_wheel_stays() {
 }
 
 #[test]
-fn the_way_in_is_smooth() {
+fn nearer_only_makes_the_planet_larger() {
     for n in 2..=6 {
-        let see = |step: i32| {
-            let camera = camera(n, &open(n, View { zoom: f64::from(step) / 200., ..View::default() }));
-            (camera.scale, camera.toward.z.asin().to_degrees(), camera.shift)
-        };
-        let (_, tilt, _) = see(0);
-        assert!(n < 6 || tilt > 89., "the whole planet is seen from {tilt} degrees");
-        let (scale, tilt, _) = see(200);
-        // The smallest planet comes nearer until it fills two thirds of this wide picture.
-        let fills = 2. * radius(n) as f32 * scale / PHONE.width as f32;
-        assert!(if n == 2 { fills > 0.67 && fills < 0.7 } else { (scale - 3.).abs() < 0.01 }, "{n}: {scale}");
-        assert!((tilt - 62.).abs() < 0.01, "from {tilt} degrees");
-        for step in 0..200 {
-            let ((scale, tilt, shift), (nearer, lower, moved)) = (see(step), see(step + 1));
-            assert!(nearer >= scale && nearer < scale * 1.02, "size {n}, step {step}: {scale} to {nearer}");
-            assert!(lower < tilt + 0.05 && lower > tilt - 0.4, "size {n}, step {step}: {tilt} to {lower}");
-            assert!((moved - shift).abs() <= 2., "size {n}, step {step}: {shift} to {moved}");
+        let control = open(n, View::default());
+        let see = |part: f64| camera(n, &open(n, View { zoom: control.most() * part, ..View::default() }));
+        let near = camera(n, &open(n, View { zoom: 1., ..View::default() }));
+        let mut last = see(0.);
+        // Near is 3 pixels to a unit, and more on a small planet that nearly fits whole.
+        let nearest = see(1.).scale;
+        assert!(
+            nearest > 8.99 && nearest / near.scale < 3.01 && near.scale / last.scale > 1.49,
+            "{n}: {nearest}"
+        );
+        for step in 0..=300 {
+            let camera = see(f64::from(step) / 300.);
+            assert!(camera.scale >= last.scale && camera.scale < last.scale * 1.02, "size {n}, step {step}");
+            assert_eq!(camera.toward, last.toward, "no tilt");
+            // The middle of the ball lies in the middle of what is free.
+            let way = camera.eye * -1.;
+            assert!(way.dot(camera.right).abs() < 0.01 && way.dot(camera.up).abs() < 0.01);
+            assert_eq!(camera.shift, 50.);
+            last = camera;
         }
     }
+}
+
+#[test]
+fn a_tap_at_the_nearest_view_hits_the_tile_under_the_finger() {
+    let world = load::world(include_bytes!("scenes/4.mesh"));
+    let [a, b, c] = &world.layers;
+    let mut control = open(4, View { lon: 30., lat: 20., zoom: 0. });
+    control.wheel(195., 372., 30.);
+    settle(&mut control, 60.);
+    assert_eq!(control.view().zoom, control.most());
+    let camera = camera(4, &control);
+    let mut detail = Detail::new(world.planet.tiles.len());
+    detail.follow(&camera, &world.planet, false);
+    let mut painter = Painter::default();
+    let layers = [a, b, c];
+    let scene =
+        Scene { planet: &world.planet, layers, camera: &camera, detail: &detail, time: 0., glow: false };
+    painter.draw(&scene);
+    let mut hits = 0;
+    for (id, tile) in world.planet.tiles.iter().enumerate() {
+        let way = tile.up * world.planet.radius - camera.eye;
+        let near = -camera.focal / way.dot(camera.toward);
+        let x = 195. + way.dot(camera.right) * near;
+        let y = 422. - way.dot(camera.up) * near - camera.shift;
+        if tile.up.dot(camera.toward) > 0.5 && (0. ..390.).contains(&x) && (0. ..844.).contains(&y) {
+            assert_eq!(painter.pick(x as i32, y as i32), Some(id as u16), "tile {id}");
+            hits += 1;
+        }
+    }
+    assert!(hits > 3, "{hits} tiles");
 }
 
 #[test]
@@ -250,13 +283,14 @@ fn a_tap_on_a_tower_gives_the_tile_it_stands_on() {
 fn the_size_of_a_unit_changes_later_going_out_than_going_in() {
     let at = |scale: f64, last: Option<&Camera>| {
         let radius = radius(6) as f32;
-        let whole = Camera::new(View::default(), radius, PHONE, None).scale;
-        let zoom = (scale / f64::from(whole)).ln() / (3. / f64::from(whole)).ln();
-        Camera::new(View { zoom, ..View::default() }, radius, PHONE, last)
+        let frame = Frame { width: 260, ..PHONE };
+        let see = |zoom| Camera::new(View { zoom, ..View::default() }, radius, frame, last);
+        let whole = f64::from(see(0.).scale);
+        see((scale / whole).ln() / (3. / whole).ln())
     };
     let [near, large] = [at(2.6, None), at(2.75, None)];
     assert_eq!([near.size, large.size], [1, 0]);
     assert_eq!(at(2.6, Some(&near)).size, 1);
     assert_eq!(at(2.6, Some(&large)).size, 0);
-    assert_eq!([at(2.45, Some(&large)).size, at(2.1, Some(&large)).size], [1, 2]);
+    assert_eq!([at(2.45, Some(&large)).size, at(1.35, Some(&large)).size], [1, 2]);
 }

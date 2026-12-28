@@ -197,7 +197,7 @@ pub fn shot(file: &[u8]) -> Shot {
 /// The near view of the first planet: 2.667 pixels to a unit, more where the planet is small, from 35.264 degrees.
 fn first(shot: &Shot, planet: &Planet) -> Near {
     let whole = View { zoom: 0., ..shot.view };
-    let least = Near { scale: 16. / 6., pitch: 35.264, rise: 0. };
+    let least = Near { scale: 16. / 6., pitch: 35.264, rise: 0., nearest: 16. / 6., sinks: true };
     if shot.view == whole {
         return least;
     }

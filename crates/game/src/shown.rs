@@ -497,8 +497,9 @@ impl Shown {
 
     fn paint(&mut self) -> Picture {
         let [_, _, width, height] = self.place;
-        let frame =
-            Frame { width: width as usize, height: height as usize, above: 0., below: 0., point: 1.5 };
+        // What matters lies in the middle and below it.
+        let below = f64::from(height) * 0.24;
+        let frame = Frame { width: width as usize, height: height as usize, above: 0., below, point: 1.5 };
         self.stage.aside(0., near(frame));
         match self.now {
             None => self.stage.show(&self.turns[0].before, &Marks::default()),

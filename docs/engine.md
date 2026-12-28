@@ -73,6 +73,6 @@ One picture, one thread, release, on an Apple M4 with other work on it (as of 20
 1. **Wires.** The original finds no way around the houses for some borders: 0, 4, 4, 13, 12 lost pieces at n = 2 to 6. Way out: when a drill is built, try all eleven layouts against its borders and keep the best.
 2. **Tall things hide tiles.** A tile right behind a base is hidden from the south. The planet turns by itself to what matters.
 3. **Small tiles.** On the whole planet they are under 44 points on a phone from n = 5 on. A tap there comes nearer first.
-4. **Two drawings.** The far one starts between n = 4 and 6, depending on the window. Every new thing needs both.
+4. **Two drawings.** The near one starts at 1.3 pixels a unit, so a match shows the far one only on size 6, on the smallest pictures. Every new thing needs both.
 5. **Marks on a rival's land** are lines: a face knows only the side of its own tile.
 6. **A tile filled with ice** as a mark was tried and refused: it has the colour of the sky, so the planet was full of holes.

@@ -8,7 +8,7 @@ use kit::{Picture, Tone, motion, plate, text};
 use rules::{Cover, Galaxy, Level, Skill, State, Tile, TileId, galaxies, neighbours, planets};
 
 use crate::ball::{self, Ball, Spot};
-use crate::free::{Finger, NEARER, RADIUS, SUNK, eased, inside, nearer, races};
+use crate::free::{Finger, NEARER, RADIUS, SUNK, inside, nearer, races};
 use crate::match_::{PLAYER, played};
 use crate::place::{Frame, Go, Place, Shared};
 use crate::play::ending::gift;
@@ -760,8 +760,6 @@ impl Map {
             picture.tones.fill(Tone::Glacier);
         }
         if let Some(stage) = &mut leaves.stage {
-            // A match that was left opens near.
-            stage.aside(0., if go == Go::Left { eased(ms) } else { 0. });
             nearer(stage, picture, zones, self.rests(zones), ms);
         }
         self.draw_columns(picture, zones, Some(ms));
@@ -1194,9 +1192,6 @@ mod tests {
             map.input(&mut shared, Input::Key(Key::Accept));
             assert!(go(&mut map, &mut shared, &mut picture).is_some());
             let mut stage = Stage::new(&planets()[1].first);
-            if !left {
-                stage.arrive();
-            }
             stage.step(0., Room::of(&Zones::new(&PHONE)), false);
             let mut opens = PHONE.picture();
             stage.draw(&mut opens);

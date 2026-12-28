@@ -73,7 +73,7 @@ fn the_figures_of_a_squad_keep_their_shape_while_the_planet_turns() {
     let mut globe = Globe::of(4, stands, Races::default()).with_squads();
     // its pixels, counted from the middle of its tile, which lies far from the middle of the picture
     let mut shape = |step: i32| {
-        let view = View { lon: f64::from(step) * 0.1 - 18.8, lat: -20., zoom: 1. };
+        let view = View { lon: f64::from(step) * 0.1 - 18.8, lat: -48., zoom: 1. };
         globe.paint(view, FRAME, 0., false, true);
         let [x, y] = globe.at(front, 0.).unwrap();
         let around = (-60..60).flat_map(|down| (-60..60).map(move |right| [right, down]));
