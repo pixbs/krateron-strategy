@@ -274,25 +274,27 @@ With three sides nobody gets half of the land before another one falls: the shar
 
 ### Granite, the desert fortress
 
-Opens after any two of Galena, Amber and Flint. `granite.txt`.
+Opens after any two of Galena, Amber and Flint. `granite.txt`. The commander asks for a real attack. Rank 3 is never needed here, who left out the galaxy that gives it can win all three. Each planet has one line of the ring, all words stand in `docs/story.md`; on The heart that line is about the energy.
 
 | Planet | New idea | It gives | n, land | Rivals: how they play, hostility, has | Won by | How it is lost | Turns |
 |---|---|---|---|---|---|---|---|
-| 40 The outer wall | A tower guards | Tower | 4, 30 | blue short 40, Tower | 60 % for 3 turns | Rank 1 stands before the tower while Blue grows | 8 |
-| 44 The back door | One wide way, one thin | Nothing | 5, 65 | blue greedy 40, Rank 2, Tower; a tower shuts his end of the thin way | 60 % for 3 turns | The thin way was left open | 19 |
-| 41 The heart (final) | A high tower stops rank 2 | High tower | 4, 37 | blue greedy 40, Tower, High tower | 60 % for 3 turns | Rank 2 stands before the tower while Blue grows | 12 |
+| 40 The outer wall | A tower guards its tile and those beside it. Two towers close the middle and one end, the other end is open | Tower | 4, 36 | blue short 40, two towers | 60 % for 3 turns | Red stands before the wall while Blue comes out through the gap | 10 |
+| 44 The back door | A ring around a sea. Two towers close the wide way, nobody guards the thin one, and it ends at the base | Nothing | 5, 39 | blue greedy 40, two towers | 60 % for 3 turns | Red holds the wide way only, 15 tiles of the 24 needed | 10 |
+| 41 The heart (final) | A high tower stops every rank, but eats 3 energy. Three of them eat 9, the land they guard gives 7: who takes the land outside puts them out | High tower | 4, 34, the base in the middle | blue greedy 40, Rank 2, three high towers | 72 % for 3 turns, one tile more than lies outside | Blue keeps his three panels, buys Rank 2 and takes the land outside | 16 |
 
-| Planet | Card | `start` | `win` |
-|---|---|---|---|
-| 40 | Blue sits behind a tower. Rank 2 walks past it. | A tower guards its tile and those beside it. Rank 1 stays out. | Now you can hide too. Each tower costs more than the last. |
-| 44 | A ring around a sea. One wide way, one thin. | He comes over the wide way. The thin one is yours to close. | Both ways are yours, the wide one and the thin one. |
-| 41 | High towers stop rank 2. Go around them. | A high tower stops all but rank 3. But a tower takes no land. You do. | High tower. Put it where he always comes. |
+| Planet | Card | The ring says |
+|---|---|---|
+| 40 | Walls all along, one gap. Find it, and you are inside. | A tower guards its tile and those beside it. Look for a gap. |
+| 44 | Walls guard the wide way in. Nobody guards the thin one. | That is why we came. He wants a real attack, and this side is open. |
+| 41 | High towers eat energy. The panels outside feed them. | A high tower stops every rank, but it eats 3 energy. Take the panels outside, and it stops nobody. |
 
 | Planet | Hard, the second time |
 |---|---|
-| 40 | Blue starts with 5 ore |
-| 44 | Blue has Crossing: water closes nothing |
-| 41 | The base has a high tower too. Blue starts with 16 ore |
+| 40 | Blue can learn Rank 2 and starts with 2 ore more, Red with 2 less |
+| 44 | Blue has Rank 2. Both sides start with less ore |
+| 41 | Blue has Rank 2 from the start and 1 ore more, Red has 1 less |
+
+- Blue builds no towers here, only those of the map stand. So no planet can be closed for good: 40 and 44 have more open land than the 60 %, and in The heart the towers go out.
 
 ## Who speaks
 
