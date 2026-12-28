@@ -229,6 +229,7 @@ impl Stage {
         let place = |ids: &Vec<TileId>| ids.iter().map(|id| self.places[*id]).collect();
         let turned = Marks {
             chosen: marks.chosen.map(|id| self.places[id]),
+            named: marks.named.map(|id| self.places[id]),
             rings: place(&marks.rings),
             side: marks.side,
             hits: place(&marks.hits),

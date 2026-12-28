@@ -19,6 +19,8 @@ pub(crate) struct Hand {
     pub buying: Option<Purchase>,
     /// The tile the keys are on.
     pub focus: Option<TileId>,
+    /// The tile whose key is under the finger or the pointer.
+    pub named: Option<TileId>,
 }
 
 fn command(what: Purchase, at: TileId) -> Command {
@@ -158,6 +160,7 @@ impl Hand {
             None => {}
         }
         marks.chosen = self.focus.or(marks.chosen);
+        marks.named = self.named;
         marks
     }
 

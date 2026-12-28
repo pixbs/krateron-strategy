@@ -150,7 +150,7 @@ All numbers here are pixels of the picture, unless they say otherwise. Names in 
 | Frame: own land to walk to | the six corners in shade, 1 wide, 2.4 units inside the edge |
 | Frame in his colour: where a rival's chosen unit can go | the same corners in the colour of his side. Nothing rises |
 | Guarded | the tile stays down, lines of shade across it, 2.4 units apart. Over it `need-2` or `need-3`: what it would need |
-| Chosen | two thin rings of night |
+| Chosen, or the key that chooses it is under the finger or the pointer | two thin rings of night |
 | The chosen realm | its border 3 wide instead of 1 |
 | Corners of white tiles | three ticks of glacier, 2.6 units long, where three tiles meet. Only near |
 

@@ -617,6 +617,11 @@ impl Hud {
         if let Some(Press::Buy(what)) = self.pressed() { Some(what) } else { None }
     }
 
+    /// The tile that the key under the finger or the pointer would choose.
+    pub fn named(&self) -> Option<TileId> {
+        if let Some(Press::Go(at)) = self.pressed() { Some(at) } else { None }
+    }
+
     /// What the key under the finger or the pointer would do.
     pub fn pressed(&self) -> Option<Press> {
         self.held.map_or(self.over, |(_, press, on)| on.then_some(press))
@@ -750,6 +755,12 @@ pub(crate) const SCENES: &[Scene] = &[
         let hand = Hand { chosen: Some(Chosen::Tile(39)), buying: Some(Purchase::Tower), ..Hand::default() };
         Box::new(Play::holding(game(&state, None), hand))
     }),
+    // Two units of rank 1: the pointer is on the key of the second one.
+    ("named", || {
+        let mut play = Play::scene(game(&red_and_blue("5 7", "red rank1 8 41\nred rank2 42", ""), None));
+        play.hud.over = Some(Press::Go(41));
+        Box::new(play)
+    }),
     ("goal", || Box::new(Play::scene(met()))),
     ("goal-on", || {
         let mut game = met();
@@ -819,6 +830,22 @@ mod tests {
         game.frame(3.0);
         assert_eq!(*game.picture(), before);
         assert_eq!(game.controls(), controls);
+    }
+
+    #[test]
+    fn the_tile_of_the_key_under_a_finger_has_a_frame() {
+        let game = game(&red_and_blue("5 7", "red rank1 8 41", ""), None);
+        let (zones, mut hud) = (Zones::new(&PHONE), Hud::default());
+        let mut hand = Hand::default();
+        let keys = hand.view(&game).hits(&zones);
+        for at in [8, 41] {
+            let [x, y, ..] = keys.iter().find(|(press, _)| *press == Press::Go(at)).unwrap().1;
+            hud.point(&hand.view(&game), &zones, Some((x + 5, y + 5)));
+            hand.named = hud.named();
+            assert_eq!(hand.marks(&game).named, Some(at));
+        }
+        hud.point(&hand.view(&game), &zones, None);
+        assert_eq!(hud.named(), None);
     }
 
     #[test]
