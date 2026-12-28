@@ -11,6 +11,7 @@ publish = false
 [workspace.dependencies]
 game = { path = "crates/game" }
 kit = { path = "crates/kit" }
+music = { path = "crates/music" }
 planet = { path = "crates/planet" }
 rivals = { path = "crates/rivals" }
 rules = { path = "crates/rules" }
@@ -25,6 +26,10 @@ all = { level = "deny", priority = -1 }
 [profile.dev]
 opt-level = 1
 debug = "line-tables-only"
+
+# A song is millions of samples.
+[profile.dev.package.music]
+opt-level = 3
 
 [profile.release]
 lto = true
