@@ -165,7 +165,7 @@ type Place = (f64, f64, f64);
 /// On open land.
 const OPEN: [Place; 3] = [(0.07, -4.03, -16.), (-4.48, 0.71, -46.), (3.71, 2.58, 30.)];
 /// Before the shaft of a tower, so that its rings stay in sight.
-const TOWER: [Place; 3] = [(2.5, -7.5, 0.), (5., -2., 46.), (-3., -5.5, -30.)];
+const TOWER: [Place; 3] = [(3.5, -6.5, 0.), (6.5, 0.5, 30.), (-4.5, -5.5, -30.)];
 /// For each race in the order of [`Race`], basalt first. Where the houses leave room: no head behind a wall, no light
 /// behind a figure if it can be. The test in `tests/units.rs` says when one stands in a wall.
 const BASES: [[Place; 3]; 6] = [

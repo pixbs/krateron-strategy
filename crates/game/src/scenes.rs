@@ -97,7 +97,7 @@ const BUILT: Rows = [-10., 19.];
 
 /// The three ranks, every other one done.
 fn open_land(side: u8, row: u8) -> (Kind, Unit) {
-    let pose = if (side + row) % 2 == 0 { Pose::Done } else { Pose::Ready(0) };
+    let pose = if (side + row).is_multiple_of(2) { Pose::Done } else { Pose::Ready(0) };
     (Kind::Empty, Unit { rank: row, pose })
 }
 
