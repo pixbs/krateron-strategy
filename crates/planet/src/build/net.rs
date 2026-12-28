@@ -70,7 +70,13 @@ impl Net {
             }
             let gates = world.sites[id].gates.clone();
             let number = match self.layouts.get(&id) {
-                Some(old) if old.gates == gates || !self.ways(world, id, old.number).lost => old.number,
+                // Whoever takes a drill gives it a layout of his race.
+                Some(old)
+                    if old.number < layouts(world.sites[id].race)
+                        && (old.gates == gates || !self.ways(world, id, old.number).lost) =>
+                {
+                    old.number
+                }
                 _ => self.layout(world, id),
             };
             self.layouts.insert(id, Layout { number, gates });
@@ -126,7 +132,7 @@ impl Net {
 
     /// Tries all layouts of a drill. The best has short ways to its borders and does not stand beside its like.
     fn layout(&self, world: &World, id: usize) -> usize {
-        let (beside, all) = (&world.tiles[id].beside, layouts());
+        let (beside, all) = (&world.tiles[id].beside, layouts(world.sites[id].race));
         let bad = |layout: usize| {
             let like = |k: &&usize| self.layouts.get(k).is_some_and(|other| other.number == layout);
             let near = beside.iter().filter(like).count();
@@ -240,6 +246,8 @@ struct Keep {
 const TIGHT: Keep = Keep { side: 0., depth: 0., near: 2.2, door: 2.2, edge: 0.2, lead: 2, step: 0.5 };
 /// Partly behind a wall: the last choice, where a house stands on the edge of a small tile.
 const BEHIND: Keep = Keep { side: -0.5, depth: -0.5, edge: 0.05, ..TIGHT };
+/// Below the edge of a dish that hangs over the snow.
+const BELOW: Keep = Keep { side: -1.8, depth: -1.8, ..BEHIND };
 /// The first is the rule. Where it leaves no way, the next one counts.
 const KEEP_DRILL: [Keep; 4] = [
     Keep { side: 0.95, depth: 1.3, near: 2.2, door: 0., edge: 0.9, lead: 2, step: 1. },
@@ -247,8 +255,12 @@ const KEEP_DRILL: [Keep; 4] = [
     TIGHT,
     BEHIND,
 ];
-const KEEP_BASE: [Keep; 3] =
-    [Keep { side: 0.45, depth: 0.45, near: 1.3, door: 0., edge: 0.9, lead: 3, step: 1. }, TIGHT, BEHIND];
+const KEEP_BASE: [Keep; 4] = [
+    Keep { side: 0.45, depth: 0.45, near: 1.3, door: 0., edge: 0.9, lead: 3, step: 1. },
+    TIGHT,
+    BEHIND,
+    BELOW,
+];
 
 /// The ground of a tile from above, in cells: how high it is built on, or too close to that.
 struct Chart {
@@ -570,5 +582,28 @@ impl<'a> Map<'a> {
         way.push(door);
         way.dedup_by(|a, b| length(sub(*a, *b)) < 1e-6);
         Some(Found { way, places, cost })
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::build::world::{Race, Stand};
+
+    #[test]
+    fn a_wire_finds_the_light_of_each_race_from_every_border() {
+        const N: usize = 6;
+        for (name, race) in Race::ALL {
+            for (kind, keeps) in [(Kind::Base, &KEEP_BASE), (Kind::Drill, &KEEP_DRILL)] {
+                let stands = vec![Stand { kind, side: 1, unit: None }; 10 * N * N + 2];
+                let mut world = World::of(N, &stands, [race; 4]);
+                for id in (0..world.tiles.len()).step_by(19) {
+                    world.sites[id].gates = (0..world.tiles[id].beside.len()).collect();
+                    let yard = yard(&world, id, 0, Only::Near);
+                    let roads = roads(&world, &world.tiles[id], &yard, keeps);
+                    assert!(!roads.lost, "{name}, {kind:?} on tile {id}: a wire ends at a wall");
+                }
+            }
+        }
     }
 }

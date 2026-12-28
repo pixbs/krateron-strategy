@@ -5,8 +5,10 @@ mod load;
 
 use std::collections::HashMap;
 
-use planet::build::city;
 use planet::build::mesh::Maker;
+use planet::build::sphere::{dot, inset, sides};
+use planet::build::world::{Kind, Race, Stand, World};
+use planet::build::{Globe, city};
 use planet::*;
 
 fn file(name: &str) -> Vec<u8> {
@@ -123,5 +125,44 @@ fn pictures_with_our_cities_equal_the_original() {
         let differ = picture.tones.iter().zip(&shot.tones).filter(|(a, b)| **a as u8 != **b).count();
         let differ = 100. * differ as f64 / shot.tones.len() as f64;
         assert!(differ <= 0.05, "{name}: {differ:.3} % of the pixels differ from the original");
+    }
+}
+
+#[test]
+fn nothing_of_the_five_races_hangs_over_the_edge_of_its_tile() {
+    for (name, race) in &Race::ALL[1..] {
+        for kind in [Kind::Base, Kind::Drill] {
+            // Its smallest tiles are smaller than on any planet of the game.
+            let world = World::of(8, &[Stand { kind, side: 1, unit: None }; 642], [*race; 4]);
+            let mut maker = Maker::default();
+            city::build(&world, &mut maker);
+            for face in &maker.mesh.faces {
+                let tile = &world.tiles[usize::from(face.tile)];
+                let edge = inset(&tile.outline, -0.02);
+                for point in corners(&maker.mesh, face) {
+                    let at = [point.at.x, point.at.y, point.at.z].map(f64::from);
+                    let (x, y) = (dot(at, tile.ground.x), dot(at, tile.ground.y));
+                    let on = |(a, b): ([f64; 2], [f64; 2])| {
+                        (b[0] - a[0]) * (y - a[1]) >= (b[1] - a[1]) * (x - a[0])
+                    };
+                    assert!(sides(&edge).all(on), "{name}, {kind:?}, tile {}", tile.id);
+                }
+            }
+        }
+    }
+}
+
+#[test]
+fn a_sign_stands_above_the_line_of_the_tether() {
+    let mut stands = vec![Stand { kind: Kind::Empty, side: 0, unit: None }; 162];
+    stands[80] = Stand { kind: Kind::Base, side: 1, unit: None };
+    let mut globe = Globe::of(4, stands, [Race::Tether; 4]);
+    let up = globe.up(80);
+    let (lon, lat) = (f64::from(up.x.atan2(up.z)).to_degrees(), f64::from(up.y.asin()).to_degrees());
+    for lower in [0., 25., 45.] {
+        let frame = Frame { width: 195, height: 422, above: 60., below: 60., point: 2. };
+        globe.paint(View { lon, lat: lat - lower, zoom: 1. }, frame, 0., false, true);
+        let ([_, sign], [_, crown]) = (globe.top(80).unwrap(), globe.at(80, 22.).unwrap());
+        assert!(sign < crown, "{lower} degrees further down: {sign}, {crown}");
     }
 }

@@ -1,12 +1,13 @@
-//! The base and the drills. Near they are models out of the tile kit, `shapes/cities.txt`; from far away each is a few
-//! striped blocks at the same places. The frame of a tile is that of the kit, so every one looks south as in its picture.
+//! The base and the drills. Near they are models out of the tile kit, `shapes/cities.txt`, those of the five races out of
+//! `shapes/races.txt`; from far away those of basalt are a few striped blocks at the same places. The frame of a tile is
+//! that of the kit, so every one looks south as in its picture.
 
 use std::sync::LazyLock;
 
 use super::materials::Stuff;
 use super::mesh::{Maker, Stroke, Top};
 use super::sphere::{Point2, Point3, Tile, add, length, lerp, mul, sides};
-use super::world::{Kind, World};
+use super::world::{Kind, Race, Site, World};
 use crate::{Colour, Joints, Only};
 
 /// One pixel of the main picture of the kit.
@@ -23,25 +24,40 @@ pub fn build(world: &World, maker: &mut Maker) {
         let coast = tile.beside.iter().any(|k| world.level(*k) < 0.);
         let key =
             format!("city {} {} {:?} {:?} {} {coast}", world.n, tile.id, site.race, site.kind, site.variant);
-        match site.kind {
-            Kind::Base => maker.keep(&key, |maker| {
-                near(maker.on(tile), tile, &MODELS[0], base_size(world, tile), Stuff::Seal);
-                far_base(maker, tile);
-            }),
-            Kind::Drill => maker.keep(&key, |maker| {
-                let model = &MODELS[1 + site.variant];
-                near(maker.on(tile), tile, model, site.size, Stuff::Box);
-                far_drill(maker, model, site.size);
-            }),
-            _ => {}
+        if !matches!(site.kind, Kind::Base | Kind::Drill) {
+            continue;
         }
+        maker.keep(&key, |maker| {
+            let (model, size) = (model(site, site.variant), size(world, tile, site.variant));
+            let seal = if site.kind == Kind::Base { Stuff::Seal } else { Stuff::Box };
+            near(maker.on(tile), tile, model, size, seal, Only::Near);
+            match (site.race, site.kind) {
+                (Race::Basalt, Kind::Base) => far_base(maker, tile),
+                (Race::Basalt, _) => far_drill(maker, model, size),
+                _ => near(maker, tile, model, size, seal, Only::Far),
+            }
+        });
     }
 }
 
-/// A tile that is too small for a base gets it a little smaller.
-fn base_size(world: &World, tile: &Tile) -> f64 {
-    let coast = tile.beside.iter().any(|k| world.level(*k) < 0.);
-    fit(tile, if coast { MODELS[0].widest } else { MODELS[0].reach }, 0.85)
+/// `layout` counts for the drills of basalt only.
+fn model(site: &Site, layout: usize) -> &'static Model {
+    let drill = usize::from(site.kind == Kind::Drill);
+    match site.race {
+        Race::Basalt => &MODELS[drill * (1 + layout)],
+        race => &RACES[(race as usize - 1) * 2 + drill],
+    }
+}
+
+/// A tile that is too small for a house gets it a little smaller. Nothing of the five races hangs over its edge.
+fn size(world: &World, tile: &Tile, layout: usize) -> f64 {
+    let (site, coast) = (&world.sites[tile.id], tile.beside.iter().any(|k| world.level(*k) < 0.));
+    let model = model(site, layout);
+    match (site.race, site.kind) {
+        (Race::Basalt, Kind::Drill) => site.size,
+        (Race::Basalt, _) => fit(tile, if coast { model.widest } else { model.reach }, 0.85),
+        _ => fit(tile, model.reach, 0.75),
+    }
 }
 
 /// The ground around a house, as a wire finds it. Lengths run as in [`seen`].
@@ -53,15 +69,14 @@ pub(super) struct Yard {
 }
 
 /// How many layouts of a drill there are.
-pub(super) fn layouts() -> usize {
-    MODELS.len() - 1
+pub(super) fn layouts(race: Race) -> usize {
+    if race == Race::Basalt { MODELS.len() - 1 } else { 1 }
 }
 
-/// A drill has the same light near and far, a base has not.
+/// All have the same light near and far but the base of basalt.
 pub(super) fn yard(world: &World, id: usize, layout: usize, only: Only) -> Yard {
     let (tile, site) = (&world.tiles[id], &world.sites[id]);
-    let base = site.kind == Kind::Base;
-    if base && only == Only::Far {
+    if site.kind == Kind::Base && site.race == Race::Basalt && only == Only::Far {
         let k = far_size(tile);
         let solid = |b: &Block| {
             let (x, y, right, back) = (b.x * k, b.y * k, (b.x + b.w) * k, (b.y + b.d) * k);
@@ -69,8 +84,7 @@ pub(super) fn yard(world: &World, id: usize, layout: usize, only: Only) -> Yard 
         };
         return Yard { foot: vein(k), solids: BASE.iter().map(solid).collect() };
     }
-    let model = &MODELS[if base { 0 } else { 1 + layout }];
-    let size = if base { base_size(world, tile) } else { site.size };
+    let (model, size) = (model(site, layout), size(world, tile, layout));
     let lights = || model.lines.iter().filter(|line| line.look.glows).map(|line| &line.points);
     // A vein in the ice ends at the wall where the light goes up.
     let vein = lights().filter_map(|points| points.last()).rfind(|p| p[2] < LOW);
@@ -112,6 +126,8 @@ fn middle(points: &[Point2]) -> Point2 {
 
 /// The base, then the layouts of a drill.
 static MODELS: LazyLock<Vec<Model>> = LazyLock::new(|| read(include_str!("../../shapes/cities.txt")));
+/// A base and a drill for each of the five races.
+static RACES: LazyLock<Vec<Model>> = LazyLock::new(|| read(include_str!("../../shapes/races.txt")));
 
 #[derive(Default)]
 struct Model {
@@ -162,7 +178,8 @@ fn read(text: &str) -> Vec<Model> {
                 model.points = words[1..].chunks(3).map(point).collect();
             }
             "f" => {
-                let (stuff, number) = (stuff(words[1]), place(words[2]));
+                let stuff = Stuff::named(words[1]).expect("a material");
+                let number = place(words[2]);
                 model.faces.push(Shape { stuff, number, points: points(&words[3..]) });
             }
             "r" => model.roofs.push(Roofs {
@@ -173,8 +190,8 @@ fn read(text: &str) -> Vec<Model> {
             "l" => {
                 let wall = words[5].split_once(',').map(|(x, y)| [units(x), units(y), 0.]);
                 let (colour, glows) = (colour(words[1]).expect("a line has a colour"), words[4] == "glows");
-                // A mast is the only black line that belongs to no wall.
-                let mast = colour == Colour::Night && wall.is_none();
+                // Of basalt a mast is the only black line that belongs to no wall.
+                let mast = colour == Colour::Night && wall.is_none() && words[4] != "paint";
                 let hide = if mast { 3. } else { units(words[3]) };
                 let below = self::colour(words[2]);
                 let look =
@@ -202,27 +219,16 @@ fn place(word: &str) -> usize {
 fn colour(word: &str) -> Option<Colour> {
     Some(match word {
         "night" => Colour::Night,
+        "shade" => Colour::Shade,
         "glacier" => Colour::Glacier,
         "snow" => Colour::Snow,
         "owner" => Colour::Owner,
+        "dusk" => Colour::Dusk,
+        "steel" => Colour::Steel,
+        "pale" => Colour::Pale,
+        "frost" => Colour::Frost,
         _ => return None,
     })
-}
-
-fn stuff(word: &str) -> Stuff {
-    match word {
-        "rock" => Stuff::Rock,
-        "cap" => Stuff::Cap,
-        "glow" => Stuff::Glow,
-        "fault" => Stuff::Fault,
-        "core" => Stuff::Core,
-        "crack" => Stuff::Crack,
-        "mast" => Stuff::Mast,
-        "deck" => Stuff::Deck,
-        "leaner" => Stuff::Leaner,
-        "stump" => Stuff::Stump,
-        other => panic!("nothing is made of {other}"),
-    }
 }
 
 // ---- near
@@ -233,18 +239,22 @@ fn stand([x, y, z]: Point3, size: f64) -> Point3 {
 }
 
 /// Sets a model down on its tile. `seal` is what its owner's roofs carry.
-fn near(maker: &mut Maker, tile: &Tile, model: &Model, size: f64, seal: Stuff) {
-    let only = Only::Near;
-    let mut numbers = vec![0; model.faces.iter().map(|f| f.number + 1).max().unwrap_or(1)];
+fn near(maker: &mut Maker, tile: &Tile, model: &Model, size: f64, seal: Stuff, only: Only) {
+    // Of each top its number and the middle of its first piece, whose light counts for all.
+    let mut tops = vec![(0, None); model.faces.iter().map(|f| f.number + 1).max().unwrap_or(1)];
     for shape in &model.faces {
-        let number = &mut numbers[shape.number];
+        let (number, mid) = &mut tops[shape.number];
+        let top = Top { mid: *mid, only, ..Top::default() };
         if shape.number > 0 && *number == 0 {
             *number = maker.number();
+            let share = 1. / shape.points.len() as f64;
+            let middle = shape.points.iter().fold([0.; 3], |sum, p| add(sum, mul(stand(*p, size), share)));
+            *mid = Some(middle);
         }
         let owned = shape.stuff == Stuff::Cap;
         let stuff = if owned && seal == Stuff::Box { Stuff::Rim } else { shape.stuff };
         let joints = if *number > 0 { Joints::All } else { Joints::None };
-        let top = Top { number: *number, only, ..Top::default() };
+        let top = Top { number: *number, ..top };
         let points: Vec<Point3> = shape.points.iter().map(|p| stand(*p, size)).collect();
         maker.face(&points, stuff, Top { joints, ..top });
         if owned {
@@ -257,20 +267,22 @@ fn near(maker: &mut Maker, tile: &Tile, model: &Model, size: f64, seal: Stuff) {
         }
     }
     for Trace { look, points } in &model.lines {
+        let look = Stroke { only, ..*look };
         let mut points: Vec<Point3> = points.iter().map(|p| stand(*p, size)).collect();
         if points[points.len() - 1][2] > LOW {
             if look.glows && points[0][2] < LOW {
                 points[0][2] = LIE;
             }
-            maker.line(&points, *look);
+            maker.line(&points, look);
         } else if !look.glows {
             // A light on the ground is a wire, and those come with the net.
             for part in points.windows(2).filter_map(|pair| cut(pair[0], pair[1], &tile.outline)) {
-                maker.line(&part, *look);
+                maker.line(&part, look);
             }
         }
     }
-    for (at, wall) in &model.windows {
+    // From far away there are none.
+    for (at, wall) in model.windows.iter().filter(|_| only == Only::Near) {
         maker.window(stand(*at, size), *wall);
     }
 }

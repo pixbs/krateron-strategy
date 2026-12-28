@@ -1,6 +1,6 @@
 //! All materials in one table with a name for each, in the order in which the original numbers them.
 
-use crate::Colour::{Frost, Glacier, Night, Owner, Pale, Shade, Snow, Steel};
+use crate::Colour::{Dusk, Frost, Glacier, Night, Owner, Pale, Shade, Snow, Steel};
 use crate::{Colour, Material, Part};
 
 /// A wall that looks left, a wall that looks right, a top in the shade, a top in the light.
@@ -34,6 +34,11 @@ const fn loose(colour: Colour) -> Material {
     Material { loose: true, ..all(colour) }
 }
 
+/// Of the houses of the five races: they lean and bend, so no line runs along their tops.
+const fn house(left: Colour, right: Colour, dark: Colour, lit: Colour) -> Material {
+    Material { loose: true, ..tones(left, right, dark, lit) }
+}
+
 macro_rules! table {
     ($($(#[$note:meta])* $name:ident: $material:expr,)*) => {
         #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -43,6 +48,15 @@ macro_rules! table {
         /// For [`crate::Planet::materials`]. Place 0 is nobody's, as in the original, which counts from 1.
         pub fn materials() -> Vec<Material> {
             vec![all(Night), $($material,)*]
+        }
+
+        impl Stuff {
+            /// The word for it in the files of shapes is its name in small letters.
+            pub fn named(word: &str) -> Option<Self> {
+                [$((stringify!($name), Self::$name)),*]
+                    .into_iter()
+                    .find_map(|(name, stuff)| name.eq_ignore_ascii_case(word).then_some(stuff))
+            }
         }
     };
 }
@@ -119,4 +133,30 @@ table! {
     Pale: loose(Pale),
     White: loose(Snow),
     Milk: loose(Frost),
+    // The houses of the five races, `shapes/races.txt`. First the snow on their flat tops: the only thing on them that
+    // gets a line where it stands before other snow.
+    Cover: tones(Snow, Snow, Snow, Snow),
+    /// Thin: in the shade the house shows.
+    Dusting: tones(Pale, Pale, Pale, Snow),
+    // What has one tone from every side.
+    Ink: loose(Night),
+    Slate: loose(Shade),
+    Chill: loose(Glacier),
+    /// It lies on a house where that is no flat top.
+    Snow: loose(Snow),
+    Gloom: loose(Dusk),
+    Slot: house(Night, Shade, Shade, Shade),
+    Shaft: house(Night, Shade, Night, Shade),
+    Stair: house(Night, Shade, Steel, Steel),
+    Cornice: house(Night, Dusk, Dusk, Dusk),
+    Hatch: house(Shade, Shade, Frost, Frost),
+    Flight: house(Dusk, Dusk, Pale, Pale),
+    Footing: house(Dusk, Steel, Steel, Steel),
+    Ring: house(Dusk, Steel, Steel, Pale),
+    Brim: house(Steel, Pale, Pale, Pale),
+    Crag: house(Steel, Frost, Steel, Frost),
+    // Below snow, so that only their walls are seen.
+    Slab: house(Night, Frost, Snow, Snow),
+    Boulder: house(Dusk, Shade, Snow, Snow),
+    Bastion: house(Dusk, Pale, Snow, Snow),
 }

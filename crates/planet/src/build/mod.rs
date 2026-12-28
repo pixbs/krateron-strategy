@@ -304,8 +304,7 @@ impl Globe {
         if !tall(self.world.sites[id].kind) {
             return Some([x, y]);
         }
-        let roof =
-            (0..y).find(|y| [-6, -3, 0, 3, 6].iter().any(|aside| self.pick(x + aside, *y) == Some(id)));
+        let roof = (0..y).find(|y| (-6..=6).any(|aside| self.pick(x + aside, *y) == Some(id)));
         Some([x, roof.unwrap_or(y)])
     }
 

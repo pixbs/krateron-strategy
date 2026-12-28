@@ -256,7 +256,8 @@ fn paint_face(sight: &Sight, sun: &ShadowMap, face: &Face, height: f32) -> Look 
             | mark(dark || face.joints == Joints::Inner, DARK),
         number: face.number,
         height: pack(height),
-        from: face.tile | u16::from(face.material) << 10,
+        // Six bits are left for the material. Those behind the first 64 are loose: nobody asks for them again.
+        from: face.tile | if face.material < 64 { u16::from(face.material) << 10 } else { 0 },
     }
 }
 
