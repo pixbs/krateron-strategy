@@ -66,44 +66,44 @@ nnwn..n..nwnn
 ....nnwnn....
 .....nnn.....
 
-rank-1 9 7
-nnnnnnnnn
-nwwwwwwwn
-nwwwnwwwn
-nwwnnnwwn
-nwnnwnnwn
-nwwwwwwwn
-nnnnnnnnn
+rank-1 11 11
+...nnnnn...
+..nooooon..
+.nooonooon.
+noooonoooon
+noooonoooon
+noooonoooon
+noooonoooon
+noooonoooon
+.nooonooon.
+..nooooon..
+...nnnnn...
 
-rank-2 9 11
-nnnnnnnnn
-nwwwwwwwn
-nwwwnwwwn
-nwwnnnwwn
-nwnnwnnwn
-nwwwwwwwn
-nwwwnwwwn
-nwwnnnwwn
-nwnnwnnwn
-nwwwwwwwn
-nnnnnnnnn
+rank-2 11 11
+...nnnnn...
+..nooooon..
+.noononoon.
+nooononooon
+nooononooon
+nooononooon
+nooononooon
+nooononooon
+.noononoon.
+..nooooon..
+...nnnnn...
 
-rank-3 9 15
-nnnnnnnnn
-nwwwwwwwn
-nwwwnwwwn
-nwwnnnwwn
-nwnnwnnwn
-nwwwwwwwn
-nwwwnwwwn
-nwwnnnwwn
-nwnnwnnwn
-nwwwwwwwn
-nwwwnwwwn
-nwwnnnwwn
-nwnnwnnwn
-nwwwwwwwn
-nnnnnnnnn
+rank-3 11 11
+...nnnnn...
+..nooooon..
+.nonononon.
+noonononoon
+noonononoon
+noonononoon
+noonononoon
+noonononoon
+.nonononon.
+..nooooon..
+...nnnnn...
 
 rubble 17 8
 ......nn.........
@@ -144,35 +144,35 @@ noonoon
 non.non
 nn...nn
 
-ready 7 13
-...n...
-..non..
-.nooon.
-..non..
-...n...
-.......
-..nnn..
-..nnn..
-..nnn..
-.nnnnn.
-.n.n.n.
-n..n..n
-n..n..n
+ready 9 13
+...nnn...
+..nooon..
+.noonoon.
+.noonoon.
+.noonoon.
+..nooon..
+...nnn...
+...nnn...
+..nnnnn..
+.nnnnnnn.
+nnnnnnnnn
+nnnnnnnnn
+nnnnnnnnn
 
 spent 9 13
 .........
 .........
-....n....
-...n.n...
-..n...n..
-...n.n...
-....n....
-.........
+...nnn...
+..nnnnn..
+.nnnonnn.
+.nnnonnn.
+.nnnonnn.
+..nnnnn..
 ...nnn...
 ...nnn...
+..nnnnn..
 .nnnnnnn.
-nn..n..nn
-n...n...n
+nnnnnnnnn
 
 undo 10 10
 ...n......
@@ -486,32 +486,38 @@ nwwwwwwnwwwwwwn
 .nnwwnn.nnwwnn.
 ...nn.....nn...
 
-key-rank-1 10 4
-....nn....
-..nnnnnn..
-nnnn..nnnn
-nn......nn
+key-rank-1 9 9
+..nnnnn..
+.nnn.nnn.
+nnnn.nnnn
+nnnn.nnnn
+nnnn.nnnn
+nnnn.nnnn
+nnnn.nnnn
+.nnn.nnn.
+..nnnnn..
 
-key-rank-2 10 7
-....nn....
-..nnnnnn..
-nnnn..nnnn
-nn..nn..nn
-..nnnnnn..
-nnnn..nnnn
-nn......nn
+key-rank-2 9 9
+..nnnnn..
+.nn.n.nn.
+nnn.n.nnn
+nnn.n.nnn
+nnn.n.nnn
+nnn.n.nnn
+nnn.n.nnn
+.nn.n.nn.
+..nnnnn..
 
-key-rank-3 10 10
-....nn....
-..nnnnnn..
-nnnn..nnnn
-nn..nn..nn
-..nnnnnn..
-nnnn..nnnn
-nn..nn..nn
-..nnnnnn..
-nnnn..nnnn
-nn......nn
+key-rank-3 9 9
+..nnnnn..
+.n.n.n.n.
+nn.n.n.nn
+nn.n.n.nn
+nn.n.n.nn
+nn.n.n.nn
+nn.n.n.nn
+.n.n.n.n.
+..nnnnn..
 
 base 10 10
 ....nn....
