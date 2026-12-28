@@ -32,7 +32,6 @@ use ending::{Ended, Ending};
 use hand::Hand;
 use hud::{Chosen, Hud, MOST, Press, Touch, View, Way, Zones};
 use line::{Line, Words};
-use lost::Loss;
 use motion::Motion;
 use pause::{Pause, Paused};
 use rival::Watch;
@@ -67,8 +66,6 @@ pub(crate) struct Play {
     fled: Vec<(Side, [TileId; 2])>,
     /// It is a rival's turn.
     watch: Option<Watch>,
-    /// What was lost and looked at last, and how often in a row.
-    looked: Option<(Loss, usize)>,
     /// The player has tapped since the turn began: the goal and what was lost no longer show themselves.
     tapped: bool,
     /// For what the player does.
@@ -140,7 +137,6 @@ impl Play {
             moving: None,
             fled: Vec::new(),
             watch: None,
-            looked: None,
             tapped,
             ear: Ear::default(),
             ending: None,
@@ -301,18 +297,6 @@ impl Play {
                 self.tree.open(game);
                 None
             }
-            Press::Look(loss) => {
-                let next = self.looked.filter(|(last, _)| *last == loss).map_or(0, |(_, count)| count + 1);
-                self.looked = Some((loss, next));
-                let tiles = loss.tiles(game.lost());
-                self.line.answer(Some((line::lost(loss, game.lost()), true)));
-                if let (Some(stage), false) = (&mut self.stage, tiles.is_empty()) {
-                    let at = tiles[next % tiles.len()];
-                    stage.turn_to(at);
-                    self.hand.focus = Some(at);
-                }
-                None
-            }
         };
         let chosen = matches!(press, Press::Go(_) | Press::Again(_));
         self.act(shared, command);
@@ -412,7 +396,7 @@ impl Play {
         let goal = || first().then(|| line::goal(game));
         let chosen = || match self.hand.chosen {
             Some(chosen) => Some(line::chosen(game, chosen)),
-            None => line::dark(game),
+            None => line::lost(game).or_else(|| line::dark(game)),
         };
         self.line.note().or_else(pressed).or_else(offer).or_else(help).or_else(goal).or_else(chosen)
     }
@@ -650,7 +634,6 @@ impl Play {
             return true;
         }
         self.watch = None;
-        self.looked = None;
         self.tapped = false;
         self.changed = true;
         if game.winner().is_none() {

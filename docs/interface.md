@@ -213,7 +213,7 @@ Phone and desktop for each. Tablet: [turn](interface/turn-tablet.png).
 | Nothing left to do [phone](interface/done-phone.png) [desktop](interface/done-desktop.png) | End turn is white, the row is empty | End turn |
 | The goal is met [phone](interface/goal-phone.png) [desktop](interface/goal-desktop.png) | the key Win, the only white one. End turn stays where it is. Own land lights up. The plate says so until the first own action, not again in this match: [two turns later](interface/goal-on-phone.png), [desktop](interface/goal-on-desktop.png) | Win: the match is won. End turn: plays on |
 | The rival's turn [phone](interface/rival-phone.png) [desktop](interface/rival-desktop.png) | an edge 4 wide in his colour, stones along his way, the tile he took. The plate says that they move, the main key is Faster | Faster or the planet: faster. Drag: the camera stops following |
-| Something was lost [phone](interface/lost-phone.png) [desktop](interface/lost-desktop.png) | up to three keys with `rubble` in the row, behind what can act: -1 unit, -3 tiles, -1 base. Until the first tap a border 3 wide in the colour of who has it now, around each tile that was taken | key: the planet turns there, two rings of night lie around the tile, the plate says what it was. Away with the first own action |
+| Something was lost [phone](interface/lost-phone.png) [desktop](interface/lost-desktop.png) | the plate says all of it in one, `rubble` over each tile. Until the first tap a border 3 wide in the colour of who has it now, around each tile that was taken | a tile with `rubble`: the plate says what stood there and who took it. A choice has its own words, after Close the losses are back. Away with the first own action |
 | Win [phone](interface/win-phone.png) [desktop](interface/win-desktop.png) | planet, receipt | again, hard, map as the next step. Anywhere while it is printed: all of it. The planet: turns |
 | Loss [phone](interface/loss-phone.png) [desktop](interface/loss-desktop.png) | planet, receipt | map, easier with 5 more ore, again as the next step. The match starts at once |
 | Pause [phone](interface/pause-phone.png) [desktop](interface/pause-desktop.png) | the planet, and keys: Sound on, Motion on, Speed 2, which is the speed of the rivals, Map, Again, Guide, Play. The plate: name of the planet, what the goal is, how much of it there is | Sound and Motion: the word and the sign say off, `sound-off`, `motion-off`. Rival: 1 to 3, `fast-1` to `fast-3`. The key flaps over. Play: the match goes on |
@@ -272,15 +272,15 @@ Everything the game writes. Short, small words, two short sentences at most. One
 | Planets | what one finds there, `docs/play.md`, "The planets". Their cards and all that the ring says stand there and in `crates/rules/levels` |
 | Keys outside a match | Play, Hard, Free, Free play, Galaxies, Back, Map, Again, Easier. Free play: Size, Rivals, Sharp, New, Find, Undo |
 | Free play, the plate | Planet 523 0471. This number is always this planet. / Planet 52- ----. First its size. / Then how many rivals. / Then how sharp they are. / Then any four digits. / Win The best view first. |
-| Keys of a match | End turn, Close, Undo, Faster, Rank 1 to 3, Base, Build, Skills, Unit, Tower, High tower, Panels, Drill, Move again, -2 units, -3 tiles, -1 base. Skills: Back, Learn. Guide: Back, Before, Next |
+| Keys of a match | End turn, Close, Undo, Faster, Rank 1 to 3, Base, Build, Skills, Unit, Tower, High tower, Panels, Drill, Move again. Skills: Back, Learn. Guide: Back, Before, Next |
 | The goal is met | Win. The plate: You can win. Win now, or play on until the whole planet is yours. |
 | The turn of a rival | Blue. They move now. |
 | Win, loss | {name} is yours, {name} is yellow, {name} is green, {name} is blue. Wider than w − 20: the name in a line of its own |
 | Score | Turns 11, good is 9. Units lost 2. Bases lost 0. Score. Coin. You get / In 9 turns it is worth more. / With no unit lost it is worth more. / With no base lost it is worth more. |
 | Loss | Blue held 49 of 81 tiles for 3 turns. / Turn 8: rank 2 took your last base. No free tile was left for a new one. |
 | Goal, tapped, in the pause, and by itself in the first turn until the first tap, scene `aim` | Hold 49 of 81 tiles for 3 turns. You hold 27. / Make 12 ore a turn. You make 7. In the pause what you have is a row of its own |
-| The turn begins, or a command brought it | Blue wins in 2 turns. Take more land than they can take back. / Unit taken. Blue's rank 2 took 1 unit. / Unit went dark. 1 unit had no energy. / Units lost. Blue's rank 2 took 2 units. 1 had no energy. / Enough land. Hold it for 2 more turns, then you win. / Blue lost a base. Good: some of their ore is yours. They found a new one. / Blue is cut in two. 1 ore more for them. Good if their units starve there. / Your land is cut. Each part has its own base and store. Join them. |
-| Unit lost, Land lost, Base moved, tapped | 2 tiles were yours a turn ago. / The words for units as at the start of the turn. / 1 base fell. A new one stands here. |
+| The turn begins, or a command brought it | Blue wins in 2 turns. Take more land than they can take back. / You lost. 1 unit, 2 tiles and 1 base. Blue's rank 2 took them. / 1 unit. It had no energy. / 3 units and 2 tiles. Blue's rank 2 took them. 1 had no energy. / Enough land. Hold it for 2 more turns, then you win. / Blue lost a base. Good: some of their ore is yours. They found a new one. / Blue is cut in two. 1 ore more for them. Good if their units starve there. / Your land is cut. Each part has its own base and store. Join them. |
+| A tile where something was lost, tapped | Blue, rank 2. It took your rank 1. Rank 2 takes it. / Blue's rank 2 took your rank 1 and panels. / Your unit had no energy. / Your base fell. A new one stands here. / It was yours a turn ago. |
 | Pause | Sound on, Sound off, Motion on, Motion off, Speed 1 to Speed 3, Map, Again, Guide, Play |
 | Map | 2 of 4 planets are yours. Tap a planet. / 9 of 21 planets are yours. Tap a galaxy. / You get. / You have |
 | Map, closed | Win {name} first. / Win 2 of Galena, Amber, Flint. You have 1. Below a sun: Win Tuff, Win 2 of 3 |
@@ -312,7 +312,7 @@ Everything the game writes. Short, small words, two short sentences at most. One
 
 | Spoken for people who do not see, never drawn | |
 |---|---|
-| Things | Close, Undo, End turn, Win, Faster, Pause, Move again, Unit, Rank up, Ore, Energy, Unit lost, Land lost, Base moved, Skills, Size, Rivals, Sharp, Number, Another planet, Back, Coins, 3 of 37 |
+| Things | Close, Undo, End turn, Win, Faster, Pause, Move again, Unit, Rank up, Ore, Energy, Skills, Size, Rivals, Sharp, Number, Another planet, Back, Coins, 3 of 37 |
 | Tiles | land, base, panels, drill, tower, high tower, spires, unit, rank 1 to 3; free, yours, yellow, green, blue; can move, can build, can be taken, guarded, needs rank 2, nobody gets in, goes dark, lost, without energy, takes 1 energy, chosen |
 | Skills | learnt, can be learnt, too dear, needs the skill before, not found; yellow has it, green has it, blue has it |
 | Planets | open, won, won hard, closed; gives {what} |
