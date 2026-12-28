@@ -104,7 +104,9 @@ fn a_planet_of_one_kind_can_be_drawn() {
             );
             for zoom in [0., 1.] {
                 let frame = Frame { width: 260, height: 300, above: 0., below: 0., point: 2. };
-                let camera = Camera::new(View { lon: 20., lat: 20., zoom }, planet.radius, frame, None);
+                // Near, the ground north of the view lies in the middle, and at 50 degrees a floe swims on size 2.
+                let lat = 20. - 20. * zoom;
+                let camera = Camera::new(View { lon: 20., lat, zoom }, planet.radius, frame, None);
                 let mut detail = Detail::new(planet.tiles.len());
                 detail.follow(&camera, &planet, false);
                 let tones = draw(&planet, [&ground, &water, &Mesh::default()], &(camera, detail), 1.);

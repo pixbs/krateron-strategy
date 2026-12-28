@@ -277,7 +277,7 @@ impl Stage {
             self.near.take().unwrap_or(View { zoom: 1., ..view })
         };
         self.taken();
-        self.control.fly_in(to, OUT);
+        self.control.fly_in(self.control.bound(to), OUT);
     }
 
     /// Out to the whole planet, wherever it was.
@@ -563,9 +563,9 @@ impl Stage {
     /// How far the planet has to turn until this tile lies in the middle: degrees east and north.
     #[cfg(test)]
     pub fn far(&self, id: TileId) -> [f64; 2] {
-        let (up, view) = (self.globe.up(self.places[id]), self.control.view());
-        let (lon, lat) = (f64::from(up.x.atan2(up.z)).to_degrees(), f64::from(up.y.asin()).to_degrees());
-        [(lon - view.lon + 180.0).rem_euclid(360.0) - 180.0, lat - view.lat]
+        let view = self.control.view();
+        let to = self.control.facing(self.globe.up(self.places[id]), view.zoom);
+        [(to.lon - view.lon + 180.0).rem_euclid(360.0) - 180.0, to.lat - view.lat]
     }
 
     /// The planet turns by the least that shows this tile.
@@ -610,10 +610,9 @@ impl Stage {
         };
         let mut ways: Vec<[i32; 2]> = (-20..=20).flat_map(|i| (-20..=20).map(move |j| [i, j])).collect();
         ways.sort_by_key(|[i, j]| i * i + j * j);
-        let view = |[i, j]: [i32; 2]| View {
-            lon: (from.lon + f64::from(i) * 3. + 180.).rem_euclid(360.) - 180.,
-            lat: (from.lat + f64::from(j) * 3.).clamp(-80., 80.),
-            ..from
+        let view = |[i, j]: [i32; 2]| {
+            let lon = (from.lon + f64::from(i) * 3. + 180.).rem_euclid(360.) - 180.;
+            self.control.bound(View { lon, lat: from.lat + f64::from(j) * 3., ..from })
         };
         let to = ways.into_iter().map(view).find(fits).unwrap_or_else(|| self.control.facing(up, from.zoom));
         (self.untouched, self.stale) = (false, true);
@@ -647,9 +646,8 @@ impl Stage {
         let apart: f32 = beside.iter().map(|other| (up(*other) - up(id)).length()).sum();
         let radius = radius(self.n) as f32;
         let camera = Camera::new(view, radius, room.frame, None);
-        // Straight ahead, for how near the planet is must not hang on where the tile is now.
-        let away = (camera.eye - camera.eye.unit() * radius).length();
-        f64::from(apart / beside.len() as f32 * camera.focal / away * radius) * room.frame.point
+        // In the middle, for how near the planet is must not hang on where the tile is now.
+        f64::from(apart / beside.len() as f32 * radius) * camera.stride[0] * room.frame.point
     }
 }
 
@@ -1360,6 +1358,7 @@ mod tests {
         stage.aside(0., 1.);
         stage.step(0., room, true);
         let back = stage.control.view();
-        assert!((back.lon - opens.lon).abs() < 0.1 && (back.lat - opens.lat).abs() < 0.1, "{back:?}");
+        // Near, the same ground is seen from 30 degrees south of it.
+        assert!((back.lon - opens.lon).abs() < 0.1 && (opens.lat - back.lat - 30.).abs() < 0.5, "{back:?}");
     }
 }

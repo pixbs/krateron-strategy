@@ -5,7 +5,7 @@ use crate::build::sphere::{acos, atan2};
 use crate::maths::{cos, sin};
 use crate::{Camera, Frame, Near, Vec3, View, camera};
 
-/// Highest latitude of the view.
+/// Highest latitude of the ground in the middle of what is free.
 const POLE: f64 = 84.;
 /// Where the ground cannot stay under the finger, the planet turns at most 1 / SLIP times as fast as at the equator.
 const SLIP: f64 = 0.35;
@@ -248,15 +248,15 @@ impl Control {
 
     /// Up is nearer. The ground under the pointer stays.
     pub fn wheel(&mut self, x: f32, y: f32, notches: f32) {
-        self.nearer([x.into(), y.into()], f64::from(notches) * NOTCH);
+        self.nearer(Some([x.into(), y.into()]), f64::from(notches) * NOTCH);
     }
 
-    /// One step nearer, 1, or farther, -1, for a key.
+    /// One step nearer, 1, or farther, -1, for a key. The planet does not turn.
     pub fn zoom(&mut self, way: i32) {
-        self.nearer(self.middle_at(self.view.zoom), f64::from(way) * STEP);
+        self.nearer(None, f64::from(way) * STEP);
     }
 
-    fn nearer(&mut self, at: [f64; 2], by: f64) {
+    fn nearer(&mut self, at: Option<[f64; 2]>, by: f64) {
         if !self.fingers.is_empty() {
             return;
         }
@@ -270,9 +270,9 @@ impl Control {
         } else if by > 0. && self.goal > most - 0.02 {
             self.goal = most;
         }
-        self.grip = Some(Grip { at, ground: self.ground(at) });
+        self.grip = at.map(|at| Grip { at, ground: self.ground(at) });
         if self.still {
-            self.carry(at, self.goal);
+            self.carry(at.unwrap_or_default(), self.goal);
         }
     }
 
@@ -326,11 +326,16 @@ impl Control {
         self.grab();
     }
 
-    /// The view so near that has this ground in the middle.
+    /// The view so near that has this ground in the middle of what is free.
     pub fn facing(&self, ground: Vec3, zoom: f64) -> View {
         let near = View { zoom, ..self.view };
-        let to = self.aim(near, self.middle_at(zoom), ground).unwrap_or(near);
-        View { lat: to.lat.clamp(-POLE, POLE), ..to }
+        self.bound(self.aim(near, self.free(), ground).unwrap_or(near))
+    }
+
+    /// The same view, but not over a pole.
+    pub fn bound(&self, view: View) -> View {
+        let rises = self.camera(view.zoom).rises;
+        View { lat: view.lat.clamp(-POLE - rises, POLE - rises), ..view }
     }
 
     /// Ends all that the planet does by itself.
@@ -352,10 +357,12 @@ impl Control {
         let middle = between(tiles)?;
         let zooms = (0..=20).map(|i| from.zoom * (1. - f64::from(i) / 20.));
         let to = zooms.map(|zoom| self.facing(middle, zoom)).find(|v| self.sees(*v, tiles))?;
-        let part = |t: f64| View {
-            lon: short(from.lon + short(to.lon - from.lon) * t),
-            lat: from.lat + (to.lat - from.lat) * t,
-            zoom: to.zoom,
+        let part = |t: f64| {
+            self.bound(View {
+                lon: short(from.lon + short(to.lon - from.lon) * t),
+                lat: from.lat + (to.lat - from.lat) * t,
+                zoom: to.zoom,
+            })
         };
         (0..50).map(|i| part(f64::from(i) / 50.)).find(|v| self.sees(*v, tiles)).or(Some(to))
     }
@@ -380,10 +387,10 @@ impl Control {
 
     // ------------------------------------------------------------ the ground under a finger
 
-    /// Where the camera has its middle, so near.
-    fn middle_at(&self, zoom: f64) -> [f64; 2] {
-        let Frame { width, height, .. } = self.frame;
-        [width as f64 / 2., height as f64 / 2. - f64::from(self.camera(zoom).shift)]
+    /// The middle of what the interface leaves free.
+    fn free(&self) -> [f64; 2] {
+        let Frame { width, height, above, below, .. } = self.frame;
+        [width as f64 / 2., height as f64 / 2. - ((below - above) / 2. + 0.5).floor()]
     }
 
     /// The camera over longitude and latitude 0: all others are this one, turned.
@@ -423,17 +430,19 @@ impl Control {
         let lat = [rise - lean, 180. - rise - lean]
             .map(short)
             .into_iter()
-            .min_by(|a, b| (a - from.lat).abs().total_cmp(&(b - from.lat).abs()))?;
+            .map(|lat| (lat, (lat - self.bound(View { lat, ..from }).lat).abs(), (lat - from.lat).abs()))
+            .min_by(|a, b| a.1.total_cmp(&b.1).then(a.2.total_cmp(&b.2)))?
+            .0;
         let [sb, cb] = turned(lat).map(f64::from);
         let lon = atan2(ground.x.into(), ground.z.into()) - atan2(x, z * cb - y * sb);
         Some(View { lon: short(lon.to_degrees()), lat, ..from })
     }
 
-    /// Pixels that a degree of longitude and one of latitude go in the middle of the picture.
+    /// Pixels that a degree of longitude and one of latitude go in the middle of what is free.
     fn gear(&self, least: f64) -> [f64; 2] {
         let camera = self.camera(self.view.zoom);
-        let size = f64::from(camera.scale * self.radius).to_radians();
-        [size * cos(self.view.lat.to_radians()).max(least), size * f64::from(camera.toward.z)]
+        let [east, north] = camera.stride.map(|stride| (stride * f64::from(self.radius)).to_radians());
+        [east * cos((self.view.lat + camera.rises).to_radians()).max(least), north]
     }
 
     /// Takes hold of the ground under the fingers.
@@ -448,19 +457,23 @@ impl Control {
     fn carry(&mut self, to: [f64; 2], zoom: f64) {
         let from = self.view;
         self.view.zoom = zoom;
-        let Some(Grip { at, ground }) = self.grip else { return };
+        let Some(Grip { at, ground }) = self.grip else {
+            self.view = self.bound(self.view);
+            return;
+        };
         let gear = self.gear(SLIP);
         let way = far(at, to) + (zoom - from.zoom).abs() * self.frame.side();
         let most = HASTE * way / f64::from(self.camera(zoom).scale * self.radius).to_radians();
         let aimed = ground.and_then(|ground| self.aim(self.view, to, ground)).filter(|v| {
-            v.lat.abs() <= POLE && (v.lat - from.lat).abs() <= most && short(v.lon - from.lon).abs() <= most
+            self.bound(*v) == *v && (v.lat - from.lat).abs() <= most && short(v.lon - from.lon).abs() <= most
         });
         if let Some(view) = aimed {
             self.view = view;
             self.grip = Some(Grip { at: to, ground });
         } else {
             self.view.lon = short(from.lon - (to[0] - at[0]) / gear[0]);
-            self.view.lat = (from.lat + (to[1] - at[1]) / gear[1]).clamp(-POLE, POLE);
+            self.view.lat = from.lat + (to[1] - at[1]) / gear[1];
+            self.view = self.bound(self.view);
             self.grip = Some(Grip { at: to, ground: self.ground(to) });
         }
     }
@@ -470,7 +483,8 @@ impl Control {
     /// Goes this part of what the swing has left.
     fn swung(&mut self, part: f64) {
         self.view.lon = short(self.view.lon + self.swing[0] * part);
-        self.view.lat = (self.view.lat + self.swing[1] * part).clamp(-POLE, POLE);
+        self.view.lat += self.swing[1] * part;
+        self.view = self.bound(self.view);
         self.swing = self.swing.map(|left| left * (1. - part));
         if self.speed() < HALT {
             self.swing = [0.; 2];
