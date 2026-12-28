@@ -1,6 +1,8 @@
 //! The words on the plate above the keys: what the chosen thing is, and why a tap did nothing.
 //! Its words: `docs/interface.md`, "Words". It names nothing this planet does not have.
 
+use std::collections::BTreeSet;
+
 use kit::{Picture, plate};
 use rules::{
     Command, Cover, DRILL_EATS, Event, Figure, Goal, HIGH_EATS, Level, Purchase, Rank, Refusal, Side, Skill,
@@ -14,7 +16,7 @@ use super::hud::{Chosen, Press, Zones};
 use super::lost::Loss;
 use super::rival;
 use crate::controls;
-use crate::match_::{Match, PLAYER, knows, knows_energy};
+use crate::match_::{Lost, Match, PLAYER, knows, knows_energy};
 use crate::place::{Shared, Still};
 use crate::scenes::Scene;
 use crate::sound::Sound;
@@ -361,8 +363,7 @@ pub(crate) fn news(game: &Match) -> Option<Words> {
         Words::new(name, "Take more land than they can take back.")
     });
     let cut = || game.lost().cut.map(|_| Words::new("Your land is cut", CUT));
-    let gone =
-        || Some(game.lost().units.len()).filter(|count| *count > 0).map(|count| lost(Loss::Units, count));
+    let gone = || (!game.lost().units.is_empty()).then(|| lost(Loss::Units, game.lost()));
     warns.or_else(cut).or_else(gone).or_else(|| holds(game))
 }
 
@@ -402,10 +403,34 @@ pub(crate) fn brought(game: &Match, events: &[Event]) -> Option<Words> {
     base.or_else(|| holds(game))
 }
 
-/// What a key of losses counts.
-pub(crate) fn lost(loss: Loss, count: usize) -> Words {
+/// Why units are gone: by whom they were taken, or that they had no energy.
+fn gone(lost: &Lost) -> Words {
+    let (taken, dark) = (lost.takers.len(), lost.dark.len());
+    let units = |count: usize| format!("{count} {}", if count == 1 { "unit" } else { "units" });
+    let who = match &lost.takers[..] {
+        [first, more @ ..] if more.iter().all(|unit| unit.side == first.side) => {
+            format!("{}'s rank", owner(first.side))
+        }
+        _ => "Rank".into(),
+    };
+    let ranks: BTreeSet<u8> = lost.takers.iter().map(|unit| unit.rank as u8).collect();
+    let ranks: Vec<String> = ranks.iter().map(u8::to_string).collect();
+    let took = format!("{who} {} took {}.", ranks.join(" and "), units(taken));
+    match (taken, dark) {
+        (_, 0) => Words::new(if taken == 1 { "Unit taken" } else { "Units taken" }, took),
+        (0, _) => Words::new(
+            if dark == 1 { "Unit went dark" } else { "Units went dark" },
+            format!("{} had no energy.", units(dark)),
+        ),
+        _ => Words::new("Units lost", format!("{took} {dark} had no energy.")),
+    }
+}
+
+/// What a key of losses tells.
+pub(crate) fn lost(loss: Loss, lost: &Lost) -> Words {
+    let count = loss.tiles(lost).len();
     let (name, one, more) = match loss {
-        Loss::Units => ("Unit lost", "unit is gone.", "units are gone."),
+        Loss::Units => return gone(lost),
         Loss::Land => ("Land lost", "tile was yours a turn ago.", "tiles were yours a turn ago."),
         Loss::Bases => ("Base moved", "base fell. A new one stands here.", "bases fell. New ones stand."),
     };
@@ -598,9 +623,15 @@ fn all() -> Vec<Words> {
     all.push(Words::new("Yellow lost a base", "Good: some of their ore is yours. They found a new one."));
     all.push(Words::new("Your land is cut", CUT));
     all.push(offer());
-    all.extend(
-        [Loss::Units, Loss::Land, Loss::Bases].into_iter().flat_map(|loss| [lost(loss, 1), lost(loss, 12)]),
-    );
+    let by = |side, rank| Unit { side, rank, born: 0, acted: true };
+    let (yellow, green) = (by(Side::Yellow, Rank::Two), by(Side::Green, Rank::Three));
+    for (takers, dark) in [(vec![yellow], 0), (vec![], 1), (vec![], 12), (vec![yellow, green], 12)] {
+        all.push(gone(&Lost { takers, dark: vec![HERE; dark], ..Lost::default() }));
+    }
+    for count in [1, 12] {
+        let what = Lost { land: vec![HERE; count], bases: vec![(HERE, HERE); count], ..Lost::default() };
+        all.extend([lost(Loss::Land, &what), lost(Loss::Bases, &what)]);
+    }
     // Yellow has tile 41, and a tower that guards it on 42.
     for at in [HERE, 42] {
         state.tiles[at] = Tile { side: Some(Side::Yellow), ..state.tiles[at] };

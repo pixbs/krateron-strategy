@@ -7,8 +7,8 @@ use planet::build::world::Races;
 use rivals::Mind;
 use rules::{
     Command, Cover, Event, Forecast, Level, Purchase, Rank, Realm, Refusal, Rival, Side, Skill, State,
-    TileId, Useful, apply, forecast, go_on, is_whole, learnable, living, needs, planets, price, range, reach,
-    realms, useful,
+    TileId, Unit, Useful, apply, forecast, go_on, is_whole, learnable, living, needs, planets, price, range,
+    reach, realms, useful,
 };
 
 use crate::free::races;
@@ -84,6 +84,8 @@ pub struct Lost {
     pub units: Vec<TileId>,
     /// Those of them that went dark.
     pub dark: Vec<TileId>,
+    /// Who took each of the others.
+    pub takers: Vec<Unit>,
     pub land: Vec<TileId>,
     /// From where to where.
     pub bases: Vec<(TileId, TileId)>,
@@ -429,11 +431,15 @@ impl Tally {
 
 impl Lost {
     fn add(&mut self, events: &[Event], before: &State) {
+        let taker = events.iter().find_map(|event| match event {
+            Event::Moved { unit, .. } => Some(*unit),
+            _ => None,
+        });
         for event in events {
-            if let Event::Dark { at, unit } = event
-                && unit.side == PLAYER
-            {
-                self.dark.push(*at);
+            match event {
+                Event::Dark { at, unit } if unit.side == PLAYER => self.dark.push(*at),
+                Event::Taken { unit, .. } if unit.side == PLAYER => self.takers.extend(taker),
+                _ => {}
             }
             match *event {
                 Event::Taken { at, unit, .. } | Event::Dark { at, unit } if unit.side == PLAYER => {

@@ -291,7 +291,7 @@ impl Play {
                 let next = self.looked.filter(|(last, _)| *last == loss).map_or(0, |(_, count)| count + 1);
                 self.looked = Some((loss, next));
                 let tiles = loss.tiles(game.lost());
-                self.line.answer(Some((line::lost(loss, tiles.len()), true)));
+                self.line.answer(Some((line::lost(loss, game.lost()), true)));
                 if let (Some(stage), false) = (&mut self.stage, tiles.is_empty()) {
                     let at = tiles[next % tiles.len()];
                     stage.turn_to(at);
