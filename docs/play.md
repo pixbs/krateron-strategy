@@ -221,23 +221,27 @@ Opens after Obsidian. `amber.txt`.
 
 | Planet | New idea | It gives | n, land | Rivals: how they play, hostility, has | Won by | How it is lost | Turns |
 |---|---|---|---|---|---|---|---|
-| 51 The arrival | A draft, the map of 33 | Nothing | 3, 26 | blue short 80, Rank 2 | 60 % for 2 turns, or no other base left | Rank 2 takes the base | 6 |
-| 36 Counter 1 | Water is no wall for him | Nothing | 4, 33 | blue short 40, Panels, Crossing; he can learn Rank 2 | 60 % for 3 turns | He lands behind the front | 9 |
-| 37 Counter 2 | Energy buys speed | Nothing | 4, 35 | blue greedy 40, Panels, Crossing, Again; he can learn Rank 2 | 60 % for 3 turns | He takes two tiles for one | 12 |
-| 35 The last gate (final) | What cannot be beaten can be starved | Rank 3 | 4, 35 | blue short 60, Rank 2, Rank 3 | 60 % for 3 turns | One unit of rank 3 walks through | 7 |
+| 51 The arrival | A line of panels bars the way and feeds the three drills behind it | Nothing | 3, 28 | blue short 40, Panels, Drill; he can learn Rank 2 | 60 % for 2 turns | Who does not cross the line at once stands before a full one | 6 |
+| 36 Counter 1 | One rival with two bases, red between them | Nothing | 4, 33 | blue short 40; he can learn Rank 2, Panels, Drill. Each base has 8 ore | 60 % for 3 turns | Red fights on both sides at once | 10 |
+| 37 Counter 2 | The same turned around: red has two bases, Blue stands between | Nothing | 4, 31 | blue short 40, 12 ore; he can learn Rank 2, Panels, Drill | 60 % for 3 turns | One half falls, then the other | 7 |
+| 35 The last gate (final) | What cannot be beaten can be starved | Rank 3 | 4, 35 | blue short 20, Rank 2, Rank 3 | 60 % for 3 turns | One unit of rank 3 walks through | 10 |
 
-| Planet | Card | `start` | `win` |
-|---|---|---|---|
-| 51 | A station on the way. One base, one rival. | Rank 2 walks into bases. His can take yours. | You may go on. Two counters are open. |
-| 36 | Water between the lands. Blue steps over it. | He crosses one tile of water, you do not yet. A unit on your shore keeps him out. | The shore is yours. One counter less. |
-| 37 | Blue moves twice when he has the energy. | Each second move costs him more. Take his panels and he slows down. | He was quick, you were there first. One counter less. |
-| 35 | One rank 3 stands there. Nothing you have beats it. | Do not fight it. It eats 2 energy and 1 ore a turn. Cut the rock behind it. | Rank 3 is yours. Feed it well. |
+The two counters are one joke told from both sides, so either may come first. A base gives 1 ore a turn, and a unit costs more by the units of its own land: two halves grow faster than one whole. Where they join, one base goes.
+
+| Planet | Card | The ring says of the new idea |
+|---|---|---|
+| 51 | The way on goes through here. A line of panels bars it. | The panels on the line feed his drills. Take them, and his drills stand still. |
+| 36 | A stamp from counter 1. One officer at two desks. | He has two bases, and each has its own ore. Close one, then the other. |
+| 37 | A stamp from counter 2. You stand in line twice. | Two bases give twice the ore. Do not join our land: then only one base stays. |
+| 35 | The gate to the next planets. One rank 3 stands in the way. | Do not fight the rank 3. It eats 2 energy and 1 ore a turn. Cut the rock behind it. |
+
+All other words: `docs/story.md`. At the counters `ticket` speaks, on 51 and 35 `officer`.
 
 | Planet | Hard, the second time |
 |---|---|
-| 51 | Blue starts with a unit of rank 2 at the neck |
-| 36 | The way around is under water |
-| 37 | Blue starts with 20 energy |
+| 51 | Two more units stand on the line |
+| 36 | Each desk has two units |
+| 37 | Blue has Rank 2, and starts with 14 ore |
 | 35 | Two units of rank 3, and Blue starts with 2 ore |
 
 ### Flint, the white shell

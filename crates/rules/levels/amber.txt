@@ -1,128 +1,159 @@
 # Amber, the tether. The form of the lines: `map.txt`.
+# 36: Blue has two bases, and red stands between. 37 turns it around. A base gives 1 ore, a unit is dear by the units
+# of its own land: two halves grow faster than one whole.
 # 35: a strip of rock, one tile wide, behind the rank 3. Rock feeds nobody: cut there, the strip is no
 # realm any more, and the rank 3 stands on nobody's land. Its first step out makes a realm of one tile, 1 energy
 # for the 2 it eats, and it goes dark.
+checked
 
-# A draft: the map of 33.
+say loss officer calm: Your visit is over. Please tell us how we did.
+
 level 51 The arrival
 coins 1
 par 6
-card A station on the way.|One base, one rival.
-say start Rank 2 walks into bases. His can take yours.
-say win You may go on. Two counters are open.
+card The way on goes through here.|A line of panels bars it.
+say start officer calm: Welcome to the station. Your permit, please.
+say start ring calm: We only want to pass through.
+say start officer calm: Then you need the permit for passing through.
+say start hood glad: I have a library card.
+say start ring calm: The panels on the line feed his drills. Take them, and his drills stand still.
+say claim officer alarm: Please wait behind the line. Behind the line!
+say win officer surprised: You cannot just walk in here.
+say win ring calm: We just did.
+say win officer calm: Then please go to a counter. Any counter.
 planet 3
 allow unit
-skills red rank2 panels
-skills blue rank2
-learnt red panels
-learnt blue rank2
+skills red rank2 panels drill
+skills blue rank2 panels drill
+learnt red rank2
+learnt blue panels drill
+race blue tether
 spread 0
 goal land 60 turns 2
-stock red 5 0
-stock blue 4 5
-rival blue short hostility 80
-land 0-1 4 6-11 13 15-17 19 22-23 25 29 40-44 46 48 88
-red 9 42-44 88
-blue 0 10 16 4 17
+stock red 5 4
+stock blue 0 0
+rival blue short hostility 40
+land 0-10 13 16 19 22-30 40 42-43 46 88
+red 7-9 29 42-43
+blue 0-2 5 10 16 19 22-23 28
 base 0 9
-drill 44
-spires 43 88
-red rank1 42-43 88
-blue rank1 4 16
-hard goal land 60 turns 3
-hard blue 0 4 10 16
-hard blue rank1 16
-hard blue rank2 4
-hard par 7
+panels 2 5 23 28
+drill 10 16 19
+red rank1 7 29
+blue rank1 1 22
+hard rival blue greedy hostility 20
+hard blue rank1 1 2 22 23
+hard par 6
 
 level 36 Counter 1
 coins 1
-par 7
+par 10
 was 22
-card Water between the lands.|Blue steps over it.
-say start He crosses one tile of water, you do not yet. A unit on your shore keeps him out.
-say win The shore is yours. One counter less.
+card A stamp from counter 1.|One officer at two desks.
+say start ticket calm: This is counter 1. We only stamp what counter 2 has stamped.
+say start ring worried: And what does counter 2 stamp?
+say start ticket calm: Only what we have stamped.
+say start ring calm: He has two bases, and each has its own ore. Close one, then the other.
+say win ticket low: Here is your stamp. Please do not tell counter 2.
+say win hood glad: I took a pen.
+say win ring angry: Put it back.
+say win hood low: Both pens?
 planet 4
 allow unit
 skills red rank2 panels drill
-skills blue rank2 panels crossing
+skills blue rank2 panels drill
 learnt red rank2
-learnt blue panels crossing
-spread 10
+race blue tether
+spread 0
 goal land 60 turns 3
-stock red 7 8
-stock blue 5 8
+stock red 5 6
+stock blue 8 8
 rival blue short hostility 40
-land 5-13 15-17 19-24 29 32 45-46 55-56 58-62 65-66 68 148
-red 5-6 9 12 45-46
-blue 15-17 19-23 29 32
-base 9 16
-spires 56 66
-red rank1 6 45
-blue rank1 19-20 22
-hard land 5-13 15-17 19-24 29 32 45-46 55-56 58-62 65-66 68
-hard rival blue greedy hostility 60
-hard red rank1 6
-hard skills red rank2 panels crossing drill
+land 0-11 15-16 19-20 22-26 29 35-36 39 45 58-62 65 148
+red 1-3 6-7 19-20 22
+blue 0 4 15 24-26 29 35 39 58-61 148
+base 2 15 24
+red rank1 1 3 20
+blue rank1 26 59
+hard rival blue greedy hostility 0
+hard stock red 12 8
+hard stock blue 5 8
+hard blue rank1 26 35 59 61
 hard par 8
 
 level 37 Counter 2
 coins 1
-par 10
+par 7
 was 23
-card Blue moves twice when|he has the energy.
-say start Each second move costs him more. Take his panels and he slows down.
-say win He was quick, you were there first. One counter less.
+card A stamp from counter 2.|You stand in line twice.
+say start ticket calm: This is counter 2. Did counter 1 send you?
+say start hood calm: Yes.
+say start ticket thinking: Counter 1 has never sent anybody.
+say start ring calm: Two bases give twice the ore. Do not join our land: then only one base stays.
+say win ticket surprised: You took the whole counter. There is no form for that.
+say win hood glad: Then make one.
+say win ticket glad: A new form. I have waited years for this.
 planet 4
 allow unit
-skills red rank2 panels crossing drill
-skills blue rank2 panels crossing again
+skills red rank2 panels drill
+skills blue rank2 panels drill
 learnt red rank2
-learnt blue panels crossing again
-spread 10
+race blue tether
+spread 0
 goal land 60 turns 3
-stock red 8 8
-stock blue 1 0
-rival blue greedy hostility 40
-land 1-3 5-24 29 32-34 46-47 51 55 65 68-70
-red 9-14 68 70
-blue 1-3 15-17 19-20 22
-base 10 20
-panels 1-3 15 19 22
-spires 29 47 51 65
-red rank1 11
-blue rank1 16
-hard stock blue 1 20
-hard par 12
+stock red 3 8
+stock blue 12 6
+rival blue short hostility 40
+land 0 4-5 8-9 11 15-17 19-26 29 32 35-36 45-46 55 58-62 65 68
+red 5 8 36 45-46 62 65 68
+blue 15-17 19-24 32 55
+base 5 8 20
+red rank1 45 65
+blue rank1 15 19 22 24
+hard rival blue greedy hostility 40
+hard learnt blue rank2
+hard stock blue 14 6
+hard par 8
 
 level 35 The last gate
 gives rank3
 coins 1
-par 7
+par 10
 was 9
-card One rank 3 stands there.|Nothing you have beats it.
-say start Do not fight it. It eats 2 energy and 1 ore a turn. Cut the rock behind it.
-say win Rank 3 is yours. Feed it well.
+card The gate to the next planets.|One rank 3 stands in the way.
+say start officer calm: Two stamps, very good. The gate opens for you in forty years.
+say start hood calm: I have time.
+say start ring angry: We do not. The gate is worked from the main base here. Take it, and open it yourself.
+say start ring calm: Do not fight the rank 3. It eats 2 energy and 1 ore a turn. Cut the rock behind it.
+say claim officer alarm: You are number 9,214. Please wait for your number.
+say win officer surprised: You opened it yourself. Then I only have to check your form.
+say win officer worried: Oh. This is the wrong form.
+say win hood worried: Ring, breathe.
+say win ring angry: I do not breathe.
+say win officer calm: You get the right one at counter 1.
+say win ring calm: The gate is open. Lead us through, before there is another form.
 planet 4
 allow unit
 skills red rank2 panels drill
 skills blue rank2 rank3
 learnt red rank2
 learnt blue rank2 rank3
+race blue tether
 spread 0
 goal land 60 turns 3
-stock red 12 8
+stock red 5 8
 stock blue 0 4
-rival blue short hostility 60
-land 0 2 4 5 7-21 23-26 29 32 35 45 46 55 58 60-62 65 68
+rival blue short hostility 20
+land 0 2 4-5 7-21 23-26 29 32 35 45-46 55 58 60-62 65 68
 red 0 5 8-13 15
 blue 2 7 16-21 23 29 32 55 58
 base 9 23
 spires 2 7 19
 red rank1 5 12
 blue rank3 7
-blue rank1 21 23
+hard rival blue greedy hostility 60
+hard stock red 12 8
+hard stock blue 2 4
 hard blue rank3 7 23
 hard blue rank1 21
-hard stock blue 2 4
-hard par 12
+hard par 11
