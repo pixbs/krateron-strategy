@@ -136,7 +136,7 @@ const SKILLS: [Play; 10] = [
     },
     Play {
         state: "0-3 5-8 15 19 22 24\nsides red blue\nallow tower\nred 2 3 7 8 19 22 24\nblue 0 1 5 6 15\n\
-            base 8 0\nstore 8 9 9\nblue rank1 6",
+            base 8 0\nstore 8 9 9\nblue rank2 6",
         middle: 2,
         commands: &[Command::Tower(2), Command::End, walk(6, 7)],
         tells: &[],
@@ -144,7 +144,7 @@ const SKILLS: [Play; 10] = [
     },
     Play {
         state: "0-3 5-8 15 19 22 24\nsides red blue\nallow tower high\nred 2 3 7 8 19 22 24\nblue 0 1 5 6 15\n\
-            base 8 0\nstore 8 9 9\ntower 2\nblue rank2 6",
+            base 8 0\nstore 8 9 9\ntower 2\nblue rank3 6",
         middle: 2,
         commands: &[Command::High(2), Command::End, walk(6, 7)],
         tells: &[],
@@ -207,7 +207,7 @@ const PAGES: [Play; 8] = [
     // Towers
     Play {
         state: "0-3 5-8 15 19 22 24\nturn 1 blue\nred 2 3 7 8 19 22 24\nblue 0 1 5 6 15\nbase 0 8\n\
-            tower 22\nhigh 7\nblue rank1 15\nblue rank2 1",
+            store 8 9 9\ntower 22\nhigh 7\nblue rank2 15\nblue rank3 1",
         middle: 2,
         commands: &[walk(15, 19), walk(1, 2), walk(1, 19)],
         tells: &[],
@@ -237,8 +237,8 @@ struct Turn {
     before: State,
     after: State,
     events: Vec<Event>,
-    /// Who was not let in, where, and the rank he needs.
-    refused: Option<(TileId, TileId, Rank)>,
+    /// Who was not let in, where, and the rank he needs: None lets nobody in.
+    refused: Option<(TileId, TileId, Option<Rank>)>,
     tags: Vec<Tag>,
     /// This land flashes.
     flash: Vec<TileId>,
@@ -257,7 +257,7 @@ impl Turn {
         match (apply(&new.before, command), command) {
             (Ok((after, events)), _) => (new.after, new.events) = (after, events),
             (Err(Refusal::Forbidden), Command::Move { from, to }) => {
-                new.refused = needs(&new.before, to, new.before.side).map(|rank| (from, to, rank));
+                new.refused = Some((from, to, needs(&new.before, to, new.before.side)));
                 if let Some(owner) = new.before.tiles[to].side {
                     let guards = |at: &&TileId| guard(&new.before, **at, owner).is_some();
                     let beside = neighbours(new.before.n, to).iter().filter(guards).copied();
@@ -525,7 +525,10 @@ impl Shown {
             && let Some([x, y]) = self.stage.at(to, 0.)
         {
             // By its name too: two bars alone are read as a pause.
-            let needs = (format!("Rank {}", rank as u8), signs::rank(rank));
+            let needs = match rank {
+                Some(rank) => (format!("Rank {}", rank as u8), signs::rank(rank)),
+                None => ("Nobody".into(), "high-tower"),
+            };
             plate(picture, &[needs], [x, y + HIGH / 2 - hop(EDGE)]);
         }
     }
@@ -625,20 +628,21 @@ mod tests {
 
     #[test]
     fn each_scene_plays_to_its_end_by_the_rules() {
-        let stops = |play: &Play| -> Vec<Option<Rank>> {
+        let stops = |play: &Play| -> Vec<Option<Option<Rank>>> {
             Shown::of(play).turns.iter().map(|turn| turn.refused.map(|(_, _, rank)| rank)).collect()
         };
-        let (two, three) = (Some(Rank::Two), Some(Rank::Three));
+        let (three, nobody) = (Some(Some(Rank::Three)), Some(None));
         for (skill, play) in Skill::ALL.into_iter().zip(&SKILLS) {
             let expected = match skill {
-                Skill::Tower => vec![None, None, two],
-                Skill::High => vec![None, None, three],
+                Skill::Tower => vec![None, None, three],
+                Skill::High => vec![None, None, nobody],
                 _ => vec![None; play.commands.len()],
             };
             assert_eq!(stops(play), expected, "{skill}");
         }
         for (page, play) in PAGES.iter().enumerate() {
-            let expected = if page == 6 { vec![two, three, None] } else { vec![None; play.commands.len()] };
+            let expected =
+                if page == 6 { vec![three, nobody, None] } else { vec![None; play.commands.len()] };
             assert_eq!(stops(play), expected, "page {page}");
         }
         for (i, play) in plays().enumerate() {

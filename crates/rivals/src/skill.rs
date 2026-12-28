@@ -173,10 +173,10 @@ fn opens(state: &State, rival: Rival, base: TileId, skill: Skill) -> i64 {
         Skill::Tower => {
             // Mostly it is the way to the high ones, so their skill is paid for too.
             let next = i64::from(skill_price(state, side, Skill::High) + 1) * ORE * EVEN;
-            let high = guarded(state, base, Rank::Two) - next;
-            high.max(guarded(state, base, Rank::One))
+            let high = guarded(state, base, Rank::Three) - next;
+            high.max(guarded(state, base, Rank::Two))
         }
-        Skill::High => guarded(state, base, Rank::Two),
+        Skill::High => guarded(state, base, Rank::Three),
         Skill::Deep => 0,
     }
 }
@@ -191,7 +191,7 @@ fn guarded(state: &State, base: TileId, rank: Rank) -> i64 {
     let ore = |what| i64::from(price(state, what, base).unwrap_or(0)) * ORE;
     // Its tile gives no energy any more, and a high one takes some.
     let price = match rank {
-        Rank::One => ore(Purchase::Tower) + TILE,
+        Rank::Two => ore(Purchase::Tower) + TILE,
         _ => ore(Purchase::Tower) + ore(Purchase::High) + 2 * TILE,
     };
     let mut closed = 0;

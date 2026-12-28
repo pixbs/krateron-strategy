@@ -3,7 +3,7 @@
 use planet::build::marks::Marks;
 use rules::{
     Command, Cover, Event, Forecast, Level, Purchase, Rank, Side, Skill, State, Tile, TileId, apply,
-    campaign, forecast, needs, neighbours,
+    campaign, forecast, guard, needs, neighbours,
 };
 
 use super::Play;
@@ -105,18 +105,18 @@ impl Hand {
     }
 
     /// The own tiles that the chosen tower guards, or the one that is wanted on the chosen tile, and the rank each asks for.
-    pub fn guards(&self, game: &Match, wanted: Option<Purchase>) -> Vec<(TileId, Rank)> {
+    pub fn guards(&self, game: &Match, wanted: Option<Purchase>) -> Vec<(TileId, Option<Rank>)> {
         let Some(at) = self.tile() else { return Vec::new() };
         let wanted = wanted.filter(|what| matches!(what, Purchase::Tower | Purchase::High));
         let with = wanted.and_then(|what| self.ghost(game, what));
         let state = with.as_ref().unwrap_or(game.state());
-        if !matches!(state.tiles[at].cover, Cover::Tower | Cover::High) {
+        if guard(state, at, PLAYER).is_none() {
             return Vec::new();
         }
         let own = |at: &TileId| state.tiles[*at].side == Some(PLAYER);
         let tiles = neighbours(state.n, at).iter().copied().filter(own).chain([at]);
         // Any side but the player's own is told the same.
-        tiles.filter_map(|at| Some((at, needs(state, at, Side::Blue)?))).collect()
+        tiles.map(|at| (at, needs(state, at, Side::Blue))).collect()
     }
 
     /// Where a tap does something, for the keys.
@@ -293,6 +293,15 @@ pub(crate) const RED: &str = "red 6 38-42 63\nred rank1 38 39!\nred rank2 63";
 const TOWERS: &str = "allow unit rank2 rank3 panels drill tower high\n\
     red 6 38-42 63 73\nred rank1 38 41!\nred rank2 63";
 
+/// A high tower of blue, and what else it has.
+fn before_towers(blue: &str, hand: Hand) -> Box<Play> {
+    let red = format!(
+        "allow unit rank2 rank3 panels drill tower high\n\
+         red 6 38 40-42 63\nblue 37\nred rank1 38 41!\nred rank2 63\nhigh 37\n{blue}"
+    );
+    scene(&red, 5, true, hand)
+}
+
 pub(crate) const SCENES: &[Scene] = &[
     ("turn", || scene(&format!("{RED}\npanels 41"), 3, false, Hand::default())),
     ("unit", || scene(RED, 5, true, chosen(Chosen::Unit(38)))),
@@ -304,12 +313,10 @@ pub(crate) const SCENES: &[Scene] = &[
     // The column is held: the ghost stands there, and over each tile what a rival would need.
     ("tower", || scene(TOWERS, 9, true, Hand { buying: Some(Purchase::Tower), ..chosen(Chosen::Tile(39)) })),
     ("own-tower", || scene(&format!("{TOWERS}\ntower 39"), 9, true, chosen(Chosen::Tile(39)))),
-    // Rank 1 before a tower and a high tower. Between it and the cut off land lies a tile that joins them.
-    ("guarded", || {
-        let red = "allow unit rank2 rank3 panels drill tower high\n\
-            red 6 38 40-42 63\nblue 37\nred rank1 38 41!\nred rank2 63\ntower 37\nhigh 87";
-        scene(red, 5, true, chosen(Chosen::Unit(38)))
-    }),
+    // Rank 1 before a high tower and a tower. Between it and the cut off land lies a tile that joins them.
+    ("guarded", || before_towers("tower 87\nstore 35 5 7", chosen(Chosen::Unit(38)))),
+    // The same high tower without energy.
+    ("guarded-out", || before_towers("store 35 5 0", Hand::default())),
 ];
 
 #[cfg(test)]
@@ -356,7 +363,7 @@ mod tests {
         assert!(!strong.rings.is_empty() && !strong.rings.iter().any(|at| strong.hits.contains(at)));
         let weak = marks(38);
         assert!(!weak.guarded.is_empty());
-        assert!(weak.guarded.iter().all(|at| needs(state, *at, PLAYER).is_some()));
+        assert!(weak.guarded.iter().all(|at| needs(state, *at, PLAYER) != Some(Rank::One)));
         assert!(weak.theirs.is_empty());
         let his = marks(87);
         assert!(!his.theirs.is_empty() && his.side == Side::Blue as u8 + 1);

@@ -181,8 +181,8 @@ pub struct Ways {
     pub claim: Vec<TileId>,
     /// A unit or something built by another side is gone after that.
     pub fight: Vec<TileId>,
-    /// Tiles it gets to that stay closed, and the rank they ask for.
-    pub closed: Vec<(TileId, Rank)>,
+    /// Tiles it gets to that stay closed, and the rank they ask for: None lets nobody in.
+    pub closed: Vec<(TileId, Option<Rank>)>,
 }
 
 impl Match {
@@ -496,7 +496,10 @@ fn ways(state: &State, from: TileId) -> Option<Ways> {
         };
         list.push(to);
     }
-    let closed = |&to: &TileId| Some((to, needs(state, to, unit.side).filter(|&rank| rank > unit.rank)?));
+    let closed = |&to: &TileId| {
+        let need = needs(state, to, unit.side);
+        need.is_none_or(|rank| rank > unit.rank).then_some((to, need))
+    };
     ways.closed = range(state, from, unit.side).iter().filter_map(closed).collect();
     Some(ways)
 }

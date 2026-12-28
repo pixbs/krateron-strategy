@@ -4,8 +4,8 @@
 use kit::column;
 use kit::{Picture, Tone, plate, text};
 use rules::{
-    Command, Cover, Event, Goal, Level, Purchase, Rank, Refusal, Side, Skill, State, Tile, TileId, Unit,
-    apply, campaign, drill_gives, guard, learnable, needs, neighbours, reach,
+    Command, Cover, Event, Goal, HIGH_EATS, Level, Purchase, Rank, Refusal, Side, Skill, State, Tile, TileId,
+    Unit, apply, campaign, drill_gives, guard, learnable, needs, neighbours, range,
 };
 
 use super::hand::{HIS_BASE, Hand};
@@ -258,6 +258,7 @@ fn takes(state: &State, rank: Rank) -> String {
             }
             parts.push("bases");
         }
+        Rank::Three if has(state, Purchase::High, Cover::High) => parts.push("all but a high tower"),
         Rank::Three => parts.push("everything"),
     }
     list(&parts)
@@ -266,9 +267,8 @@ fn takes(state: &State, rank: Rank) -> String {
 /// An own unit that can still act.
 fn unit(state: &State, rank: Rank) -> String {
     let tower = match rank {
-        Rank::One if has(state, Purchase::Tower, Cover::Tower) => " A tower stops it.",
-        Rank::Two if has(state, Purchase::High, Cover::High) => " A high tower stops it.",
-        Rank::Three => " Eats 2 energy and 1 ore a turn.",
+        Rank::One | Rank::Two if has(state, Purchase::Tower, Cover::Tower) => " A tower stops it.",
+        Rank::Three => " Eats 2 energy and 1 ore.",
         _ => "",
     };
     format!("Takes {}.{tower}", takes(state, rank))
@@ -283,7 +283,8 @@ fn water(state: &State) -> Words {
 /// Which rank of the player takes what lies there.
 fn taken(state: &State, at: TileId, it: &str) -> String {
     match needs(state, at, PLAYER) {
-        None => format!("Any unit takes {it}."),
+        None => format!("Nobody takes {it} while the high tower has energy."),
+        Some(Rank::One) => format!("Any unit takes {it}."),
         Some(rank) if !has_rank(state, rank) => "Too strong for your units.".into(),
         Some(Rank::Three) => format!("Only rank 3 takes {it}."),
         Some(rank) => format!("Rank {} takes {it}.", rank as u8),
@@ -356,8 +357,11 @@ fn own(state: &State, cover: Cover) -> Words {
             let ore = drill_gives(state, PLAYER);
             Words::new("Drill", format!("Turns 3 energy into {ore} ore a turn."))
         }
-        Cover::Tower => Words::new("Tower", "Stops rank 1, here and beside it."),
-        Cover::High => Words::new("High tower", "Stops rank 1 and 2, here and beside it. Eats 1 energy."),
+        Cover::Tower => Words::new("Tower", "Stops rank 1 and 2, here and beside it."),
+        Cover::High => Words::new(
+            "High tower",
+            format!("Stops all, here and beside it. Needs {HIGH_EATS} energy a turn."),
+        ),
     }
 }
 
@@ -366,16 +370,13 @@ fn thing(state: &State, what: Purchase) -> Words {
     let (name, text) = match what {
         Purchase::Unit => ("Unit", unit(state, Rank::One)),
         Purchase::Rank2 => ("Rank 2", format!("Raise a unit. It takes {}.", takes(state, Rank::Two))),
-        Purchase::Rank3 => ("Rank 3", "Takes everything, and eats 1 ore a turn.".to_owned()),
+        Purchase::Rank3 => ("Rank 3", format!("Takes {}, and eats 1 ore a turn.", takes(state, Rank::Three))),
         Purchase::Panels => ("Panels", "Build panels. They give 2 energy a turn.".to_owned()),
         Purchase::Drill => {
             ("Drill", format!("Build drills. They turn 3 energy into {} ore.", drill_gives(state, PLAYER)))
         }
-        Purchase::Tower => ("Tower", "Guards its tile and those beside it, like rank 1.".to_owned()),
-        Purchase::High if has_rank(state, Rank::Three) => {
-            ("High tower", "Raise a tower. Only rank 3 walks past it.".to_owned())
-        }
-        Purchase::High => ("High tower", "Raise a tower. It stops rank 2 too.".to_owned()),
+        Purchase::Tower => ("Tower", "Stops rank 1 and 2, on its tile and beside it.".to_owned()),
+        Purchase::High => ("High tower", "Raise a tower. It stops all, while you have energy.".to_owned()),
     };
     Words::new(name, text)
 }
@@ -514,8 +515,11 @@ fn guarded(state: &State, at: TileId, rank: Rank) -> Option<Words> {
     let guards = neighbours(state.n, at).iter().filter_map(|&near| Some((guard(state, near, side)?, near)));
     let (_, near) = guards.max_by_key(|(strong, _)| *strong).filter(|(strong, _)| *strong >= rank)?;
     let by = if state.tiles[near].cover == Cover::High { "A high tower" } else { "A tower" };
-    let need = needs(state, at, PLAYER).filter(|rank| has_rank(state, *rank));
-    let need = need.map_or(String::new(), |rank| format!(" Needs rank {}.", rank as u8));
+    let need = match needs(state, at, PLAYER) {
+        None => " Nobody gets in while it has energy.".into(),
+        Some(rank) if has_rank(state, rank) => format!(" Needs rank {}.", rank as u8),
+        Some(_) => String::new(),
+    };
     Some(Words::new("Guarded", format!("{by} stands beside it.{need}")))
 }
 
@@ -526,9 +530,7 @@ pub(crate) fn tapped(game: &Match, from: Option<TileId>, at: TileId, holds: bool
     if let Some((from, unit)) = from.and_then(|from| Some((from, state.tiles[from].unit?)))
         && state.tiles[at].land
     {
-        let mut strong = state.clone();
-        strong.tiles[from].unit = Some(Unit { rank: Rank::Three, ..unit });
-        let near = reach(&strong, from).contains(&at);
+        let near = range(state, from, unit.side).contains(&at);
         if near && let Some(words) = guarded(state, at, unit.rank) {
             return Some((words, false));
         }
@@ -679,7 +681,7 @@ pub(crate) const SCENES: &[Scene] = &[
 
 #[cfg(test)]
 mod tests {
-    use rules::{Say, legal, planets};
+    use rules::{Say, legal, planets, reach};
 
     use super::*;
     use crate::play::stage::{Room, Stage};
@@ -768,8 +770,8 @@ mod tests {
         );
         assert_eq!(told(None, 35), name("Blue base", true));
         assert_eq!(about(state, 39), Words::new("Rank 1", "Done for this turn."));
-        assert_eq!(guarded(state, 35, Rank::One).unwrap().text, "A tower stands beside it. Needs rank 2.");
-        assert_eq!(guarded(state, 35, Rank::Two), None);
+        assert_eq!(guarded(state, 35, Rank::One).unwrap().text, "A tower stands beside it. Needs rank 3.");
+        assert_eq!(guarded(state, 35, Rank::Three), None);
         // What the tap has chosen speaks for itself.
         assert_eq!(tapped(&game, None, 87, true), None);
     }

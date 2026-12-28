@@ -65,7 +65,7 @@ Inside a realm that has a base, paid from its store. Prices count what stands in
 | R-BLD-03 | A unit that enters panels, a drill or a tower of another side, or of nobody, leaves the tile empty. Its own stay. |
 | R-BLD-04 | Tower on an own empty tile: free where the realm has none, else 2 ore, +1 for each tower there is, high ones too. |
 | R-BLD-05 | High tower on an own tower: 3 ore, +1 for each high tower there is. |
-| R-BLD-06 | A high tower takes 1 energy a turn, together with the units (R-UNIT-02). It never goes dark. If no unit is left and the energy still does not do, the store stays at 0. |
+| R-BLD-06 | A high tower takes 3 energy a turn, together with the units (R-UNIT-02). It never goes dark, but without energy it stops nothing (R-GRD-06). If no unit is left and the energy still does not do, the store stays at 0. |
 
 All can be built under an own unit. Towers exist only where a level lists them, in `allow` or in `skills`. The prices of towers are measured: `docs/more.md`, "Towers".
 
@@ -73,10 +73,11 @@ All can be built under an own unit. Towers exist only where a level lists them, 
 
 | Id | Rule |
 |---|---|
-| R-GRD-01 | A guarded tile lets in only a rival's unit that is stronger than its guard. The strongest guard counts. |
-| R-GRD-02 | A tower guards like rank 1: its own tile and each tile of its side beside it. Rank 2 walks past. |
-| R-GRD-03 | A high tower guards the same tiles like rank 2. Only rank 3 walks past. |
+| R-GRD-01 | A guarded tile lets in only a rival's unit that its guard does not stop. The strongest guard counts. |
+| R-GRD-02 | A tower stops rank 1 and 2: on its own tile and on each tile of its side beside it. Rank 3 walks past. |
+| R-GRD-03 | A high tower stops all three ranks on the same tiles. Nobody walks past. |
 | R-GRD-05 | Nobody's tower guards nothing. A tower takes no land, cannot be moved and is not counted as a unit. |
+| R-GRD-06 | A high tower guards only while the store of its realm holds energy. At 0 it stops nothing, not even as a plain tower, until there is energy again. |
 
 ## Spires
 
@@ -95,8 +96,8 @@ All can be built under an own unit. Towers exist only where a level lists them, 
 | R-UNIT-03 | If the store cannot pay, units go dark one by one until it can pay both: rank 3 first, then 2, then 1; older first; then the lower tile id. With ore in debt all go dark. A unit outside its own land takes nothing and never goes dark. |
 | R-UNIT-04 | One move a turn: up to 4 steps through own land, then 1 step onto any other land tile. Units never block the way, only the target tile. |
 | R-UNIT-05 | Outside its own land rank 1 may enter empty land, spires and panels. |
-| R-UNIT-06 | Rank 2 also enters drills, towers and bases, and takes units of rank 1. |
-| R-UNIT-07 | Rank 3 also enters high towers, and takes every unit. |
+| R-UNIT-06 | Rank 2 also enters drills and bases, takes units of rank 1, and enters a tower that guards nothing: nobody's, or a high one without energy. |
+| R-UNIT-07 | Rank 3 also enters towers, and takes every unit. A high tower with energy lets nobody in. |
 | R-UNIT-08 | Rank 1 to 2: 1 ore, +1 for each unit of rank 2 or 3 in the realm. Needs the move and uses it up. |
 | R-UNIT-09 | Rank 2 to 3: 2 ore, +2 for each unit of rank 3 in the realm. Needs the move and uses it up. |
 | R-UNIT-10 | The tile a unit ends on becomes its side's. |

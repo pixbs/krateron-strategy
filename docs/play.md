@@ -32,7 +32,7 @@ The same everywhere. Each has motion or shape, never colour alone. **What can be
 | Raised | The tile stands up on walls of basalt, with a rim in the side's colour | Tap here and it is yours |
 | Sight | Raised, and six ticks run from its edges inward. The sign of a target hops over it | Tap here and something of the rival is gone |
 | Frame | The six corners of the tile in shade | Own land: the unit can walk here |
-| Guarded | The tile stays down, hatched in shade. Over it the rank it needs | A tower guards it. A tap says which |
+| Guarded | The tile stays down, hatched in shade. Over it the rank it needs, or a high tower where nobody gets in | A tower guards it. A tap says which |
 
 How they are drawn: `docs/interface.md`, "Marks on the ground". Picture: [phone](interface/match-phone.png), [desktop](interface/match-desktop.png).
 
@@ -177,7 +177,7 @@ Opens after Tuff. `obsidian.txt`.
 | 47 The meeting | A draft, the map of 33 | Nothing | 3, 26 | blue short 80, Rank 2 | 60 % for 2 turns, or no other base left | Rank 2 takes the base | 6 |
 | 34 The lookout | None for now: a plain fight for the middle | Nothing | 4, 31 | blue short 20, Rank 2 | 60 % for 3 turns | Blue closes the middle first | 9 |
 | 48 The quiet planet | A draft, the map of 38 | Nothing | 4, 41, a third spires | blue short 50, Drill, Harvest | 60 % for 3 turns | He clears the wood and buys the rest | 10 |
-| 49 The stolen base (final) | A draft, the map of 40 | Free play | 4, 30 | blue short 40, Tower | 60 % for 3 turns | Rank 1 stands before the tower while Blue grows | 7 |
+| 49 The stolen base (final) | A draft, the map of 40 | Free play | 4, 30 | blue short 40, Tower | 60 % for 3 turns | Rank 1 stands before the tower while Blue grows | 8 |
 
 | Planet | Card | `start` | `win` |
 |---|---|---|---|
@@ -191,7 +191,7 @@ Opens after Tuff. `obsidian.txt`.
 | 47 | Blue starts with a unit of rank 2 at the neck |
 | 34 | Blue has Rank 3 too, and starts with 2 ore |
 | 48 | Spires spread twice as fast |
-| 49 | Three towers |
+| 49 | Blue starts with 5 ore |
 
 ### Galena, the saucer
 
@@ -275,7 +275,7 @@ Opens after any two of Galena, Amber and Flint. `granite.txt`.
 
 | Planet | New idea | It gives | n, land | Rivals: how they play, hostility, has | Won by | How it is lost | Turns |
 |---|---|---|---|---|---|---|---|
-| 40 The outer wall | A tower guards | Tower | 4, 30 | blue short 40, Tower | 60 % for 3 turns | Rank 1 stands before the tower while Blue grows | 7 |
+| 40 The outer wall | A tower guards | Tower | 4, 30 | blue short 40, Tower | 60 % for 3 turns | Rank 1 stands before the tower while Blue grows | 8 |
 | 44 The back door | One wide way, one thin | Nothing | 5, 65 | blue greedy 40, Rank 2, Tower; a tower shuts his end of the thin way | 60 % for 3 turns | The thin way was left open | 19 |
 | 41 The heart (final) | A high tower stops rank 2 | High tower | 4, 37 | blue greedy 40, Tower, High tower | 60 % for 3 turns | Rank 2 stands before the tower while Blue grows | 12 |
 
@@ -287,7 +287,7 @@ Opens after any two of Galena, Amber and Flint. `granite.txt`.
 
 | Planet | Hard, the second time |
 |---|---|
-| 40 | Three towers |
+| 40 | Blue starts with 5 ore |
 | 44 | Blue has Crossing: water closes nothing |
 | 41 | The base has a high tower too. Blue starts with 16 ore |
 
@@ -376,11 +376,11 @@ In the pause, and from the map. One page for each thing: a small real scene that
 |---|---|---|
 | Land | A unit takes one tile a turn, beside your land. On the way it walks up to 4 tiles through your own. | First steps |
 | Ore | Your base gives 1 ore a turn, a drill 2. Everything costs more, the more of it you have. | First steps |
-| Units | Rank 1, one pipe, takes empty land, a rival's too. Rank 2, two pipes, takes rank 1, drills, towers and bases. Rank 3 takes all. | First steps |
+| Units | Rank 1, one pipe, takes empty land, a rival's too. Rank 2, two pipes, takes rank 1, drills and bases. Rank 3 takes towers too, and every unit. | First steps |
 | Energy | A free tile gives 1, panels give 2. Units eat 1 or 2, a drill 3. Too little, and units go dark. | The closed gate |
 | Skills | A planet you win gives a skill for good. In a match you pay ore to learn it. Each one makes the next dearer. | The closed gate |
 | Bases | Rank 2 can take a base. A new one is founded where a tile is free. Land that is cut off founds its own. | The other leader |
-| Towers | A tower guards its tile and your tiles beside it, like a unit of rank 1. Rank 2 walks past it. A high tower stops rank 2 as well. | 40 or 44, or free play |
+| Towers | A tower guards its tile and your tiles beside it: rank 1 and 2 stay out. A high tower stops all, for 3 energy a turn. With no energy left it stops nobody. | 40 or 44, or free play |
 | Win and lose | Hold land up to the flag, on most planets for 3 turns. Or leave no rival a base. You lose when a rival does it, or when no land is left for your base. | First steps |
 
 ## Free play

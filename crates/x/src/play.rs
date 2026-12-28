@@ -57,6 +57,8 @@ enum Bot {
     Lights,
     /// The greedy rival, but it knows a goal of ore or energy, and builds towers last.
     Good,
+    /// The greedy rival, as all others are.
+    Greedy,
 }
 
 /// One row of the table in `docs/play.md`.
@@ -178,6 +180,8 @@ struct Played {
     first: Vec<Skill>,
     /// Towers red built, of each match where it learnt to.
     towers: Vec<u32>,
+    /// Matches where a high tower stood.
+    high: u32,
 }
 
 impl Played {
@@ -191,6 +195,7 @@ impl Played {
             all.points.extend(one.points);
             all.first.extend(one.first);
             all.towers.extend(one.towers);
+            all.high += one.high;
         }
         all.won.sort_unstable();
         all.lost.sort_unstable();
@@ -555,9 +560,13 @@ fn in_reach(state: &State) -> (usize, usize) {
 }
 
 /// The good bot on so many free planets of each kind, with the skills of towers and without. Where it does not
-/// learn to build them both are one match, so the last three columns are what the towers change.
+/// learn to build them both are one match, so the columns up to `without` are what the towers change.
+/// Then greedy sides alone. Open: not over in 100 turns.
 fn play_towers(planets: u32) {
-    println!("size sides  won with, without  learnt  towers  there only with, only without");
+    println!(
+        "size sides  won with, without  learnt  towers  there only with, only without  \
+         open with, without  greedy alone: open, with a high tower"
+    );
     for (size, rivals) in [(4, 1), (4, 2), (5, 1), (5, 2)] {
         let pairs = shared(planets, None, |planet| {
             let mut level = Free { size, rivals, sharp: 3, planet }.level();
@@ -574,10 +583,20 @@ fn play_towers(planets: u32) {
                 pairs.iter().filter(|(with, other)| fits(won(with), won(other.as_ref().unwrap_or(with))));
             fitting.count()
         };
+        let open = |played: &Played| played.won.is_empty() && played.lost.is_empty();
+        let opens = |with: bool| {
+            pairs
+                .iter()
+                .filter(|(one, other)| open(if with { one } else { other.as_ref().unwrap_or(one) }))
+                .count()
+        };
+        let greedy = shared(planets, None, |planet| {
+            one_game(&Free { size, rivals, sharp: 3, planet }.level(), Bot::Greedy, planet, MOST)
+        });
         let mut towers: Vec<u32> = pairs.iter().flat_map(|(with, _)| with.towers.clone()).collect();
         towers.sort_unstable();
         println!(
-            "{size:>4} {:>5}  {:>6} %, {:>5} %  {:>4} %  {:>6}  {:>15}, {:>12}",
+            "{size:>4} {:>5}  {:>6} %, {:>5} %  {:>4} %  {:>6}  {:>15}, {:>12}  {:>9}, {:>7}  {:>19}, {:>17}",
             rivals + 1,
             count(&|with, _| with) * 100 / pairs.len(),
             count(&|_, without| without) * 100 / pairs.len(),
@@ -585,6 +604,10 @@ fn play_towers(planets: u32) {
             middle(&towers).unwrap_or(0),
             count(&|with, without| with && !without),
             count(&|with, without| without && !with),
+            opens(true),
+            opens(false),
+            greedy.iter().filter(|played| open(played)).count(),
+            greedy.iter().filter(|played| played.high > 0).count(),
         );
     }
 }
@@ -634,16 +657,17 @@ fn one_game(level: &Level, bot: Bot, seed: u32, most: u32) -> Played {
         }
         let mut mind = match rival {
             Some(&rival) => Some(rival),
-            None => (bot == Bot::Good).then_some(GOOD),
+            None => matches!(bot, Bot::Good | Bot::Greedy).then_some(GOOD),
         }
         .map(|rival| Mind::new(&state, rival, seed));
         loop {
             let command = match &mut mind {
                 Some(mind) => {
-                    let planned = rival.is_none().then(|| for_goal(&state)).flatten();
-                    planned.unwrap_or_else(|| match rival {
-                        Some(_) => mind.choose(&state),
-                        None => good(&state, mind),
+                    let good_bot = rival.is_none() && bot == Bot::Good;
+                    let planned = good_bot.then(|| for_goal(&state)).flatten();
+                    planned.unwrap_or_else(|| match good_bot {
+                        true => good(&state, mind),
+                        false => mind.choose(&state),
                     })
                 }
                 None if bot == Bot::Nobody => Command::End,
@@ -657,6 +681,7 @@ fn one_game(level: &Level, bot: Bot, seed: u32, most: u32) -> Played {
                 Command::Tower(_) if rival.is_none() => {
                     played.towers.iter_mut().for_each(|built| *built += 1)
                 }
+                Command::High(_) => played.high = 1,
                 _ => {}
             }
             let (next, events) = apply(&state, command).expect("the command is legal");

@@ -6,7 +6,10 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::fmt;
 
 use planet::build::world::{Race, Races};
-use rules::{Command, FREE, Free, GIFTS, Galaxy, Level, Skill, State, galaxies, planets};
+use rules::{
+    Command, Cover, FREE, Free, GIFTS, Galaxy, Level, Purchase, Side, Skill, State, galaxies, learnable,
+    planets,
+};
 
 use crate::match_::{Match, PLAYER, Terms, find, played};
 use crate::score::Score;
@@ -83,18 +86,19 @@ impl Save {
         let mut save = Save::default();
         let mut open: Option<(&str, &str, Vec<&str>)> = None;
         let mut found = None;
-        let (mut old, mut before) = (true, true);
+        // The rules the match was played by. Before the line there were none but the first.
+        let (mut rules, mut before) = (1, true);
         for line in text.lines() {
             let (key, value) = line.split_once(' ').unwrap_or((line, ""));
             match (key, &mut open) {
                 ("won" | "match", _) => open = Some((key, value, Vec::new())),
                 (".", _) => {
                     if let Some((key, id, lines)) = open.take() {
-                        save.close(key, id, &lines, levels, old);
+                        save.close(key, id, &lines, levels, rules);
                     }
                 }
                 (_, Some((_, _, lines))) => lines.push(line),
-                ("rules", _) => old = false,
+                ("rules", _) => rules = value.parse().unwrap_or(rules),
                 ("map", _) => before = false,
                 ("open", _) => {
                     save.open = value.split(' ').filter_map(|id| id.parse().ok()).collect();
@@ -160,12 +164,13 @@ impl Save {
         }
     }
 
-    fn close(&mut self, key: &str, head: &str, lines: &[&str], levels: &[Level], old: bool) {
+    fn close(&mut self, key: &str, head: &str, lines: &[&str], levels: &[Level], rules: u32) {
         let Some((id, terms)) = terms(head) else { return };
         let level = find(levels, id).cloned();
         let Some(level) = level.or_else(|| Free::of(id).map(Free::level)) else { return };
         if key == "match" {
-            let lines = if old && had_guard(id, lines) { &[] } else { lines };
+            let anew = rules < 2 && had_guard(id, lines) || rules < 3 && had_towers(&level, lines);
+            let lines = if anew { &[] } else { lines };
             self.playing = replay(Match::with(&level, terms), lines);
         } else if let Ok(state) = lines.join("\n").replace(GUARD, "").parse() {
             self.won.insert(level.id, state);
@@ -305,6 +310,15 @@ fn had_guard(id: u32, lines: &[&str]) -> bool {
     [23, 34, 35, 46].contains(&id) || Free::of(id).is_some() || lines.iter().any(|line| line.ends_with(GUARD))
 }
 
+/// Whether a tower stood in this match, or may have: until `rules 3` it did not stop rank 2.
+fn had_towers(level: &Level, lines: &[&str]) -> bool {
+    let first = &level.first;
+    Side::ALL.iter().any(|&side| learnable(first, side).contains(&Skill::Tower))
+        || first.allow.contains(&Purchase::Tower)
+        || first.tiles.iter().any(|tile| matches!(tile.cover, Cover::Tower | Cover::High))
+        || lines.iter().any(|line| line.starts_with("tower"))
+}
+
 /// What stands behind `match`: the number of the level, then how the match began.
 fn terms(head: &str) -> Option<(u32, Terms)> {
     let head = head.replace(GUARD, "");
@@ -374,7 +388,7 @@ impl fmt::Display for Save {
         writeln!(f, "motion {}", self.settings.motion.map_or("system", word))?;
         writeln!(f, "rival {}", self.settings.rival)?;
         writeln!(f, "free {}", self.free.number())?;
-        writeln!(f, "rules 2")?;
+        writeln!(f, "rules 3")?;
         writeln!(f, "map 2")?;
         if !self.open.is_empty() {
             writeln!(f, "open{}", self.open.iter().map(|id| format!(" {id}")).collect::<String>())?;
@@ -527,7 +541,7 @@ mod tests {
     }
 
     #[test]
-    fn a_match_with_guard_begins_anew() {
+    fn a_match_by_other_rules_begins_anew() {
         let kept = |head: &str, lines: &str| {
             let save = Save::read(&format!("best 31 90\n{head}\n{lines}end\n.\n"), &[]);
             assert_eq!(save.best[&31], 90);
@@ -537,7 +551,9 @@ mod tests {
         assert_eq!(kept(red, ""), 1, "nobody has learnt it");
         assert_eq!(kept(red, "learn 0 guard\n"), 0, "learnt by red");
         assert_eq!(kept("match 34 found rank2", ""), 0, "blue began with it");
-        assert_eq!(kept("rules 2\nmatch 34 found rank2", ""), 1, "a match of today");
+        assert_eq!(kept("rules 2\nmatch 34 found rank2", ""), 1, "a match without Guard");
+        assert_eq!(kept("rules 2\nmatch 40 found rank2", ""), 0, "towers did not stop rank 2");
+        assert_eq!(kept("rules 3\nmatch 40 found rank2", ""), 1, "a match of today");
         assert_eq!(kept("match 4110001", ""), 0, "a rival may have learnt it");
     }
 

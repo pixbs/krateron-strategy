@@ -136,6 +136,7 @@ The smallest column of the 15 screens that were tried is 52 CSS pixels wide.
 | `dark` | this unit goes dark next turn | flickers |
 | `rubble` | here something was lost | no |
 | `energy-out` over a drill | it will stand still, for the energy does not last. Its own light is out, in a rival's turn too | flickers |
+| `energy-out` over a high tower | it stops nothing: the player's own once the turn has ended, a rival's now | flickers |
 | -1 and `energy` on night, as on a card | what spires on own land take each turn. Over those that grew since the last own turn, until the first own action, and over all of the chosen realm | no |
 
 **Marks on the ground**, near and on the whole planet:
@@ -153,7 +154,7 @@ The smallest column of the 15 screens that were tried is 52 CSS pixels wide.
 
 Tried and left out: the whole tile in the side's colour. It hides what stands there and reads as own land already.
 
-**Towers**: a shaft on low steps, one ring of the side's light around it. High tower: twice as high, two rings. As many rings as the rank it stops. Drawn as `tower` and `high-tower` on a column.
+**Towers**: a shaft on low steps, one ring of the side's light around it. High tower: twice as high, two rings. One ring more stops one rank more. Drawn as `tower` and `high-tower` on a column.
 
 **Units near** are drawn a third time, half as large again as the near drawing of 1.1, light 2 wide: `large` in `crates/planet/shapes/striders.txt`.
 
@@ -267,29 +268,29 @@ Everything the game writes. Short, small words, two short sentences at most. One
 | Chosen or tapped | Name | Line |
 |---|---|---|
 | Own unit | Rank 1 | Takes land, spires and panels. With towers known also: A tower stops it. |
-| | Rank 2 | Takes rank 1, drills and bases. With towers known also: A high tower stops it. |
-| | Rank 3 | Takes everything. Eats 2 energy and 1 ore a turn. |
+| | Rank 2 | Takes rank 1, drills and bases. With towers known also: A tower stops it. |
+| | Rank 3 | Takes everything, with high towers known: Takes all but a high tower. Eats 2 energy and 1 ore. |
 | Own unit that is done | Rank 2 | Done for this turn. |
 | Own base | Base | Gives 1 ore and 1 energy a turn. Units come from here. |
 | Own empty tile | Empty land | Gives 1 energy a turn. With towers known also: A tower here guards the land beside it. |
 | Own panels, drill | Panels, Drill | Give 2 energy a turn. / Turns 3 energy into 2 ore a turn. |
-| Own tower | Tower, High tower | Stops rank 1, here and beside it. / Stops rank 1 and 2, here and beside it. Eats 1 energy. |
+| Own tower | Tower, High tower | Stops rank 1 and 2, here and beside it. / Stops all, here and beside it. Needs 3 energy a turn. |
 | Spires | Spires | Give nothing and spread. Walk in to clear them. |
 | A rival's unit | Blue, rank 2 | Only rank 3 takes it. |
 | A rival's base, drill, panels, tower | Blue base | Rank 2 takes it, and a quarter of its ore. |
 | A column that is pressed | the thing | what the skill of the same name says below |
 | Too dear | Too dear | Costs 4 ore, you have 2. |
 | It would starve somebody | Too little energy | 2 units go dark at the end of this turn. |
-| Guarded | Guarded | A high tower stands beside it. Needs rank 3. |
+| Guarded | Guarded | A tower stands beside it. Needs rank 3. / A high tower stands beside it. Nobody gets in while it has energy. |
 | Out of reach | Too far | A unit walks through your land, then one step out. |
 | Water | Water | Nobody walks here. With Crossing found: Crossing steps over one tile. |
 
-**The skills**: Rank 2: Raise a unit. It takes rank 1, drills and bases. Rank 3: Raise a unit again. It takes everything, and eats 1 ore a turn. Panels: Build panels. They give 2 energy a turn. Crossing: Units step over one tile of water. Again: A unit moves once more for 3 energy. Drill: Build drills. They turn 3 energy into 2 ore. Harvest: Clearing spires pays 2 ore. Deep drill: Each drill gives 3 ore instead of 2. Tower: Guards its tile and those beside it, like rank 1. High tower: Raise a tower. Only rank 3 walks past it. The same line stands on the plate of a planet that gives the skill, and in place of a skill for free play: Planets without a name. / Size 6 in free play. / A third rival in free play. / The sharpest rivals in free play.
+**The skills**: Rank 2: Raise a unit. It takes rank 1, drills and bases. Rank 3: Raise a unit again. It takes everything, and eats 1 ore a turn. Panels: Build panels. They give 2 energy a turn. Crossing: Units step over one tile of water. Again: A unit moves once more for 3 energy. Drill: Build drills. They turn 3 energy into 2 ore. Harvest: Clearing spires pays 2 ore. Deep drill: Each drill gives 3 ore instead of 2. Tower: Stops rank 1 and 2, on its tile and beside it. High tower: Raise a tower. It stops all, while you have energy. The same line stands on the plate of a planet that gives the skill, and in place of a skill for free play: Planets without a name. / Size 6 in free play. / A third rival in free play. / The sharpest rivals in free play.
 
 | Spoken for people who do not see, never drawn | |
 |---|---|
 | Things | Undo, End turn, Pause, Unit, Rank up, Ore, Energy, Unit lost, Land lost, Base moved, Skills, Size, Rivals, Sharp, Number, Another planet, Back, Coins, 3 of 37 |
-| Tiles | land, base, panels, drill, tower, high tower, spires, unit, rank 1 to 3; free, yours, yellow, green, blue; can move, can build, can be taken, guarded, needs rank 2, goes dark, lost, without energy, takes 1 energy, chosen |
+| Tiles | land, base, panels, drill, tower, high tower, spires, unit, rank 1 to 3; free, yours, yellow, green, blue; can move, can build, can be taken, guarded, needs rank 2, nobody gets in, goes dark, lost, without energy, takes 1 energy, chosen |
 | Skills | learnt, can be learnt, too dear, needs the skill before, not found; yellow has it, green has it, blue has it |
 | Planets | open, won, won hard, closed; gives {what} |
 | News | Turn 3; Turn of blue; blue: 7 land, 2 units; lost 1 unit; Goal: 5 of 12 land; End turn wins. All that the ring says |

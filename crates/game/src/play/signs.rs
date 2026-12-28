@@ -5,7 +5,7 @@ use std::collections::BTreeSet;
 use kit::column::signed;
 use kit::sprite::{Look, Paint, Sheet, Sprite};
 use kit::{Picture, Tone, motion, text};
-use rules::{Cover, Purchase, Rank, State, TileId, income, neighbours};
+use rules::{Cover, Purchase, Rank, State, TileId, income, lit, neighbours};
 
 use super::hand::Hand;
 use super::hud::{Chosen, Press};
@@ -54,6 +54,11 @@ pub(crate) fn rank(rank: Rank) -> &'static str {
     }
 }
 
+/// Over a closed tile the rank that gets in, or the high tower that lets nobody.
+fn asks(need: Option<Rank>) -> &'static str {
+    need.map_or("high-tower", rank)
+}
+
 /// All signs of a moment. `pressed`: the column under the finger.
 pub(crate) fn signs(game: &Match, hand: &Hand, pressed: Option<Press>) -> Vec<Sign> {
     let (state, answers) = (game.state(), game.answers());
@@ -80,9 +85,11 @@ pub(crate) fn signs(game: &Match, hand: &Hand, pressed: Option<Press>) -> Vec<Si
             let own_rank = state.tiles[at].unit.map(|unit| own(rank(unit.rank), Moves::Not)(&at));
             signs.extend(own_rank);
             // Nor is rank 3 where it cannot be had.
-            let known = |(_, needs): &&(TileId, Rank)| *needs < Rank::Three || allows(&[Purchase::Rank3]);
+            let known = |(_, need): &&(TileId, Option<Rank>)| {
+                *need != Some(Rank::Three) || allows(&[Purchase::Rank3])
+            };
             let closed = ways.closed.iter().filter(known);
-            signs.extend(closed.map(|(at, needs)| own(rank(*needs), Moves::Not)(at)));
+            signs.extend(closed.map(|(at, need)| own(asks(*need), Moves::Not)(at)));
         }
         if side == PLAYER {
             let joins = ways.claim.iter().filter(|at| joins(game, **at));
@@ -103,7 +110,7 @@ pub(crate) fn signs(game: &Match, hand: &Hand, pressed: Option<Press>) -> Vec<Si
     let lamps = answers.useful.units.iter().filter(|at| !dark.contains(at) && !guarded(at));
     signs.extend(dark.iter().filter(free).map(own("dark", Moves::Flickers)));
     signs.extend(lamps.filter(free).map(own("lamp", Moves::Hops)));
-    signs.extend(guards.iter().map(|(at, needs)| own(rank(*needs), Moves::Not)(at)));
+    signs.extend(guards.iter().map(|(at, need)| own(asks(*need), Moves::Not)(at)));
     if hand.chosen.is_none() {
         let bases = answers.useful.bases.iter().filter(|at| !signs.iter().any(|sign| sign.at == **at));
         signs.extend(bases.map(own("ore", Moves::Hops)).collect::<Vec<_>>());
@@ -117,6 +124,17 @@ pub(crate) fn signs(game: &Match, hand: &Hand, pressed: Option<Press>) -> Vec<Si
     // Beside where a unit can go nobody asks what the land gives.
     let costs = if energy && hand.unit(game).is_none() { costs(game, hand) } else { Vec::new() };
     let idle = idle.iter().filter(|_| hand.unit(game).is_none()).map(own("energy-out", Moves::Flickers));
+    // A high tower that stops nothing: the player's own once the turn has ended, a rival's now.
+    let out = state.tiles.iter().enumerate().filter_map(|(at, tile)| {
+        let side = tile.side.filter(|_| tile.cover == Cover::High)?;
+        let (then, seen) = match side {
+            PLAYER => (&answers.forecast.state, hand.unit(game).is_none()),
+            _ => (state, true),
+        };
+        let sign = Sign { side: side as u8, ..own("energy-out", Moves::Flickers)(&at) };
+        (seen && !lit(then, at)).then_some(sign)
+    });
+    let idle = idle.chain(out);
     let more: Vec<Sign> = idle.chain(costs.iter().map(own(COST, Moves::Not))).collect();
     let more: Vec<Sign> = more.into_iter().filter(|new| !signs.iter().any(|old| old.at == new.at)).collect();
     if !more.is_empty() {
