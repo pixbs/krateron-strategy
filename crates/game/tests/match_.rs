@@ -138,7 +138,7 @@ fn a_match_of_1_1_still_wins_the_planet_that_took_its_place() {
     // It was left before the last command.
     let game = save.playing.as_mut().unwrap();
     assert_eq!((game.level(), game.state().turn), (12, 7));
-    game.send(Command::End).unwrap();
+    game.win().unwrap();
     let win = save.win(&levels[11]).unwrap();
     assert_eq!((win.score.turns.count, win.coins, win.gives), (8, 2, Some("free")));
     assert!(save.playing.is_none() && save.won.contains_key(&12) && save.has_won(planet(42)));
@@ -258,4 +258,144 @@ fn an_easier_match_stays_easier() {
     let mut game = read;
     game.again(&levels[9]);
     assert_eq!(ore(&game), first);
+}
+
+fn text(game: Match) -> String {
+    Save { playing: Some(game), ..Save::default() }.to_string()
+}
+
+/// What such a text brings back.
+fn opened(text: &str, level: &Level) -> Match {
+    Save::read(text, std::slice::from_ref(level)).playing.unwrap()
+}
+
+/// The points of a win.
+fn points(mut game: Match) -> u32 {
+    game.win().expect("the goal is met");
+    let level = planet(game.level());
+    Save { playing: Some(game), ..Save::default() }.win(level).unwrap().score.points()
+}
+
+/// Ends the player's turn, then that of every rival, who does nothing.
+fn pass(game: &mut Match) {
+    game.send(Command::End).unwrap();
+    while game.state().side != PLAYER {
+        game.send(Command::End).unwrap();
+    }
+}
+
+/// Tojinbo without a rival who acts, played late and up to the first moment in which the goal is met.
+fn tojinbo(turns: u32) -> (Level, Match) {
+    let mut level = planet(41).clone();
+    level.rivals.clear();
+    level.first.goal = Goal::Land { percent: 60, turns };
+    let mut game = Match::start(&level);
+    // So late that each turn more costs points.
+    (0..12).for_each(|_| pass(&mut game));
+    let me = Rival { side: PLAYER, hostility: 0, logic: Logic::Greedy };
+    let mut mind = Mind::new(game.state(), me, 5);
+    while !forecast(game.state()).wins {
+        match mind.choose(game.state()) {
+            Command::End => {
+                pass(&mut game);
+                mind = Mind::new(game.state(), me, 5);
+            }
+            command => drop(game.send(command).unwrap()),
+        }
+    }
+    (level, game)
+}
+
+#[test]
+fn turns_after_the_goal_was_met_cost_nothing() {
+    let (level, game) = tojinbo(3);
+    let (first, met) = (game.tally().turns + 1, text(game));
+    let at_once = points(opened(&met, &level));
+    assert!((11..100).contains(&at_once), "{at_once}");
+
+    let mut later = opened(&met, &level);
+    (0..2).for_each(|_| pass(&mut later));
+    let later = opened(&text(later), &level);
+    assert_eq!((later.tally().met, later.tally().turns), (Some(first), first + 1));
+    assert_eq!(points(later), at_once);
+
+    let mut undone = opened(&met, &level);
+    undone.send(legal(undone.state())[0]).unwrap();
+    assert!(undone.undo());
+    assert_eq!(points(undone), at_once);
+}
+
+#[test]
+fn an_undo_that_takes_the_goal_back_takes_the_turn_back() {
+    let (level, game) = tojinbo(1);
+    let met = text(game);
+    let at_once = points(opened(&met, &level));
+    let mut game = opened(&met, &level);
+    assert!(game.undo() && game.win().is_none());
+    pass(&mut game);
+    assert_eq!(game.tally().met, None);
+    let last = met.lines().rev().nth(1).unwrap();
+    let [_, from, to] = last.split(' ').collect::<Vec<_>>()[..] else { panic!("{last}") };
+    game.send(Command::Move { from: from.parse().unwrap(), to: to.parse().unwrap() }).unwrap();
+    assert!(points(game) < at_once);
+}
+
+/// All of Fingal is red but one tile beside a unit.
+fn fingal() -> (Match, Command) {
+    let mut level = planet(33).clone();
+    level.rivals.clear();
+    let State { tiles, stores, .. } = &mut level.first;
+    for tile in tiles.iter_mut().filter(|tile| tile.side == Some(Side::Blue) || tile.side.is_none()) {
+        *tile = Tile {
+            side: tile.land.then_some(PLAYER),
+            cover: Cover::Empty,
+            base_born: None,
+            unit: None,
+            ..*tile
+        };
+    }
+    stores.retain(|at, _| tiles[*at].side == Some(PLAYER) && tiles[*at].cover == Cover::Base);
+    let (from, to) = (0..tiles.len())
+        .filter(|&at| tiles[at].unit.is_some())
+        .flat_map(|from| neighbours(3, from).iter().map(move |&to| (from, to)))
+        .find(|&(_, to)| tiles[to].land && tiles[to].unit.is_none() && tiles[to].cover == Cover::Empty)
+        .unwrap();
+    tiles[to].side = None;
+    (Match::start(&level), Command::Move { from, to })
+}
+
+#[test]
+fn the_last_tile_ends_the_match() {
+    let (mut game, last) = fingal();
+    // The last rival is gone: red may play on, and is asked again each turn.
+    for turn in 1..=2 {
+        assert!(!game.send(Command::End).unwrap().contains(&Event::Won { side: PLAYER }));
+        assert_eq!((game.state().side, game.winner(), game.tally().turns), (PLAYER, None, turn));
+    }
+    assert!(game.send(last).unwrap().contains(&Event::Won { side: PLAYER }));
+    assert_eq!((game.winner(), game.tally().met, game.tally().turns), (Some(PLAYER), Some(1), 3));
+}
+
+#[test]
+fn enough_ore_is_an_offer_too() {
+    let mut level = planet(39).clone();
+    level.first.goal = Goal::Ore(1);
+    level.rivals.clear();
+    let mut game = Match::start(&level);
+    pass(&mut game);
+    assert_eq!((game.winner(), game.tally().met), (None, Some(1)));
+    // A save from before one could go on says `end` for the win itself.
+    let old = text(game).replace("on\nend\n.", "end\n.");
+    assert_eq!(opened(&old, &level).winner(), Some(PLAYER));
+}
+
+#[test]
+fn a_rival_who_meets_his_goal_wins() {
+    let mut level = planet(41).clone();
+    level.rivals.clear();
+    level.first.goal = Goal::Land { percent: 20, turns: 1 };
+    let mut game = Match::start(&level);
+    game.send(Command::End).unwrap();
+    game.send(Command::End).unwrap();
+    assert_eq!(game.winner(), Some(Side::Blue));
 }

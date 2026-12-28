@@ -32,6 +32,20 @@ pub fn income(cover: Cover) -> Store {
 }
 
 pub(crate) fn end(state: &State) -> (State, Vec<Event>) {
+    finish(state, false)
+}
+
+/// The end of a turn of red that does not take the win: R-VIC-05.
+pub fn go_on(state: &State) -> (State, Vec<Event>) {
+    finish(state, true)
+}
+
+/// All land is red, in a level that started with two sides or more: R-VIC-06.
+pub fn is_whole(state: &State) -> bool {
+    state.sides.len() > 1 && state.tiles.iter().all(|tile| !tile.land || tile.side == Some(Side::Red))
+}
+
+fn finish(state: &State, goes_on: bool) -> (State, Vec<Event>) {
     let mut state = state.clone();
     let mut events = Vec::new();
     let side = state.side;
@@ -51,7 +65,7 @@ pub(crate) fn end(state: &State) -> (State, Vec<Event>) {
     if round_done {
         grow(&mut state, &mut events);
     }
-    state.winner = winner(&mut state, &events);
+    state.winner = winner(&mut state, &events).filter(|&side| !(goes_on && side == Side::Red));
     if round_done {
         state.turn += 1;
     }

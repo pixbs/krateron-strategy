@@ -199,7 +199,11 @@ impl Play {
         self.focus = None;
         let (Some(command), Some(game)) = (command, &mut shared.save.playing) else { return };
         let before = game.state().clone();
-        let Ok(mut events) = game.send(command) else { return shared.output.sounds.push(Sound::No) };
+        // Until the win has a key of its own, the end of the turn takes it.
+        let won = if command == Command::End { game.win() } else { None };
+        let Ok(mut events) = won.map_or_else(|| game.send(command), Ok) else {
+            return shared.output.sounds.push(Sound::No);
+        };
         self.teach.right(&mut shared.save.heard, command);
         self.fled = fled(command, &events);
         let mut sounds = self.ear.hear(&events);

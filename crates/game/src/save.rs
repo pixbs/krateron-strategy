@@ -230,8 +230,15 @@ fn on(word: &str) -> Option<bool> {
 }
 
 fn replay(mut game: Match, lines: &[&str]) -> Option<Match> {
-    for line in lines {
-        game.send(command(line)?).ok()?;
+    for &line in lines {
+        match line {
+            // In 1.1 the last tile did not end the match.
+            _ if game.state().winner.is_some() => break,
+            // As in every save before `on` came: it wins where the goal is met.
+            "end" if game.win().is_some() => {}
+            "on" => drop(game.send(Command::End).ok()?),
+            _ => drop(game.send(command(line)?).ok()?),
+        }
     }
     Some(game)
 }
@@ -282,7 +289,7 @@ impl fmt::Display for Save {
             write!(f, " found{}", found.iter().map(|skill| format!(" {skill}")).collect::<String>())?;
         }
         writeln!(f)?;
-        for command in game.kept() {
+        for (i, command) in game.kept().iter().enumerate() {
             match command {
                 Command::Move { from, to } => writeln!(f, "move {from} {to}")?,
                 Command::Unit(at) => writeln!(f, "unit {at}")?,
@@ -293,7 +300,7 @@ impl fmt::Display for Save {
                 Command::High(at) => writeln!(f, "high {at}")?,
                 Command::Learn(at, skill) => writeln!(f, "learn {at} {skill}")?,
                 Command::Again(at) => writeln!(f, "again {at}")?,
-                Command::End => writeln!(f, "end")?,
+                Command::End => writeln!(f, "{}", if game.has_passed(i) { "on" } else { "end" })?,
             }
         }
         writeln!(f, ".")

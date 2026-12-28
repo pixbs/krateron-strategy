@@ -54,7 +54,8 @@ How they are drawn: `docs/interface.md`, "Marks on the ground". Picture: [phone]
 | A purchase would starve a unit | That unit shows a cracked light | The energy of next turn is below zero on the tag, the line says how many units go dark. Still allowed |
 | A tap that does nothing | | One line says why: guarded, too far, water, done for this turn |
 | Nothing left to do | The planet is calm | End turn fills with light. It is the only thing that moves |
-| The goal is met | The own land lights up from the base outwards | The same button says Win |
+| The goal is met | The own land lights up from the base outwards | The same button says Win, and wins. The rules let him play on (R-VIC-05), a key for each of the two is still to come |
+| All land is his | | The match is won with the last tile, no button is needed |
 | A rival's thing tapped | The tiles his unit can reach, framed in his colour. Own units it can take show a target | Its name, and what takes it |
 | The rival's turn | The camera goes to each move. A line from start to end. Changed tiles flash once | The rival's colour owns the edge of the screen. Columns are away. A tap makes it faster. 8 seconds at most |
 | Something was lost | It breaks apart. A mark stays until the player acts | At most three columns: units, land, base moved. A tap goes there and the line says what it was |
@@ -231,7 +232,7 @@ The other moments, first heard on the planet named:
 
 Shown when a planet is won: [phone](interface/win-phone.png), [desktop](interface/win-desktop.png). The rules: `docs/rules.md`, R-STAT-03 and 04.
 
-- **Score**: 100, less 3 for each unit lost, 10 for each base lost, and for turns over the good number a part of 50: twice as many take 50. Never below 10. 100 is for a planet played really well, a first win is worth 60 to 90. The three rows are shown, and Whin says of the one that took most: "In 9 turns it is worth more." Or: "With no unit lost", "With no base lost". The best is kept and stands on the card of the map.
+- **Score**: 100, less 3 for each unit lost, 10 for each base lost, and for turns over the good number a part of 50: twice as many take 50. Never below 10. Who meets the goal and plays on pays for no turn after that one, but for each unit and base he still loses. 100 is for a planet played really well, a first win is worth 60 to 90. The three rows are shown, and Whin says of the one that took most: "In 9 turns it is worth more." Or: "With no unit lost", "With no base lost". The best is kept and stands on the card of the map.
 - **Coins**: 1 for a planet in Tuff, Flint, Amber, Galena and Granite, 2 from Obsidian on. **Hard** gives 1 more. 37 in all. Each is given once.
 - **Easier**, after a loss: the same match with 5 ore more. A hard one stays hard. The win counts like any other.
 - Coins are counted and shown. Nothing can be bought with them yet.
