@@ -7,7 +7,7 @@ Taken from games where a side learns what it may do: one tree for all sides, pai
 
 | Match | Skills |
 |---|---|
-| The 53 recorded games | none. No line `skills`: no rule, column or sign of this page. `tests/golden` is not touched |
+| The 53 recorded games | none. No line `skills`: no rule, key or sign of this page. `tests/golden` is not touched |
 | The campaign | those red has found |
 | Free play | all, always |
 
@@ -28,8 +28,9 @@ Taken from games where a side learns what it may do: one tree for all sides, pai
 | Rank | Rank 2 | none | Rank 3 |
 | Energy | Panels | **Crossing** | **Again** |
 | Ore | Drill | **Harvest** | **Deep drill** |
+| Towers | Tower | High tower | none |
 
-Four pipes open what 1.0 has. Four are new, in bold. A fifth, with which units closed the land beside them, was too strong and went out again (#322): now only towers do. Rank 3 follows Rank 2 and keeps the price of tier 3. Without a skill a side buys units of rank 1, moves and claims: level 2.
+Four skills open what 1.0 has. Four are new, in bold. A fifth, with which units closed the land beside them, was too strong and went out again (#322): now only towers do. Rank 3 follows Rank 2 and keeps the price of tier 3. Without a skill a side buys units of rank 1, moves and claims: level 2.
 
 | Id | Rule |
 |---|---|
@@ -151,7 +152,7 @@ The reckoning behind the prices, from `docs/rules.md` and the rival's own bar in
 |---|---|
 | A price that grows with land or bases, a skill that makes skills cheaper | One habit for all prices: +1 for each there is |
 | Forks | A chain is read from below to above |
-| A new kind of unit | Five columns fit a phone, and each thing keeps its place for ever |
+| A new kind of unit | A phone has room for few keys |
 | Units or bases that guard land | Only towers do (#322) |
 | Islands only Crossing reaches | The goal counts land. All land stays in reach on foot (#37) |
 | Sides with trees or first skills of their own | A side is a colour |
@@ -161,6 +162,6 @@ The reckoning behind the prices, from `docs/rules.md` and the rival's own bar in
 ## Assumed
 
 - The chains, and these four new things. The owner asked for a tree and more to do, not for these.
-- The tree has its own screen, reached from the middle place.
+- The tree has its own screen, reached by the key Skills.
 - Free play starts with units of rank 1 only, as the tree asks.
 - All work of this milestone starts after 1.0 (#36): it changes files the first four milestones still write.
