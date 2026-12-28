@@ -133,25 +133,25 @@ A block for each galaxy, and in it all that belongs to its planets. `has`: learn
 
 ### Tuff, home
 
-Open from the start. One planet after the other. `tuff.txt`.
+Open from the start. One planet after the other. Blue is the other half of basalt. The last win ends with the message of Hood, and that opens Obsidian. `tuff.txt`.
 
 | Planet | New idea | It gives | n, land | Rivals: how they play, hostility, has | Won by | How it is lost | Turns |
 |---|---|---|---|---|---|---|---|
-| 31 First steps | Land, ore, units | Rank 2 | 2, 14 | blue random 0 | 60 % for 1 turn | Blue has 60 % first | 8 |
-| 32 The closed gate | Energy, upkeep, going dark, the first skill: a drill shuts the only way out. Raising a unit eats into the store: in turn 2 the lightning shows who goes dark, unless new land feeds him | Panels | 3, 22 | blue random 20, a drill | 60 % for 2 turns | Without Rank 2 nobody gets out. Too many units: they go dark, and Blue takes the land | 7 |
+| 31 First steps | Land, ore, units | Rank 2 | 2, 14 | blue random 0 | 60 % for 1 turn | Blue has 60 % first | 4 |
+| 32 The closed gate | Energy, upkeep, going dark, the first skill: a drill shuts the only way out. Raising a unit eats into the store: in turn 2 the lightning shows who goes dark, unless new land feeds him | Panels | 3, 22 | blue random 20, a drill | 60 % for 2 turns | Without Rank 2 nobody gets out. Too many units: they go dark, and Blue takes the land | 6 |
 | 33 The other leader (final) | Taking a base, a cut. Red has Panels and a drill, but land for two of three units: energy is ore | Drill | 3, 26 | blue short 80, Rank 2 | 60 % for 2 turns, or no other base left | Rank 2 takes the base | 6 |
 
 | Planet | Card | `start` | `win` |
 |---|---|---|---|
-| 31 | One base, one rival. Learn to walk here. | All planets once shared one light. / It broke into four colours. You are the red one. / Tap your unit. The tiles that rise are those it can take. | The first light is back. From now on you can learn Rank 2. |
-| 32 | One gate, little energy. Somebody will go dark. | His drill shuts your only way out. Rank 1 cannot take it. Rank 2 can. / Pay ore to learn Rank 2, then raise a unit. What you learn lasts for this planet. / Units eat energy, land gives it. Raise both, and one goes dark. | Panels slept under this ice. They feed two. Take them with you. |
-| 33 | Blue has rank 2. Watch your base. | Rank 2 walks into bases. His can take yours. / Learn it here too, raise a unit, and take his base first. / Your drill turns 3 energy into 2 ore. You know Panels here: each feeds two. | Three planets sing. The drill is yours, and the way on is open. |
+| 31 | Half your people left. Win the first planet back. | Good, you are awake. I am Ring. I help you lead our people. / Half of them follow another leader now. Look for the blue light. / This is your unit. Tap it. The tiles that rise are those it can take. | The first planet is back. From now on you can learn Rank 2. / Two to go. Now they know that we are coming. |
+| 32 | Their drill shuts the gate. Panels sleep under the ice. | Their drill shuts your only way out. Rank 1 cannot take it. Rank 2 can. / Pay ore to learn Rank 2, then raise a unit. What you learn lasts for this planet. / Units eat energy, land gives it. Raise both, and one goes dark. | Panels slept under this ice. They feed two. Take them with you. / Some of their units came over to us. They are tired of this. |
+| 33 | Their leader has a base here. Take it, or lose yours. | Their leader has the main base here. Rank 2 walks into bases. Theirs into yours too. / Learn it here too, raise a unit, and take their base first. / Your drill turns 3 energy into 2 ore. You know Panels here: each feeds two. | Basalt is one people again. The drill is yours. / Their leader asked for work. I said: count the spires. / A message. Somebody called Hood. He says it is urgent, and very sad. |
 
 | Planet | Hard, the second time |
 |---|---|
-| 31 | Blue starts with two units more |
+| 31 | Blue starts with two units more, but no ore. Red has 7 ore more |
 | 32 | Red knows Rank 2, but starts with 1 ore. Blue starts with a unit and 2 ore more |
-| 33 | Blue starts with a unit of rank 2 at the neck |
+| 33 | Blue starts with a unit of rank 2 at the neck, and 60 % has to be held for 3 turns |
 
 The other moments, first heard here:
 
@@ -159,8 +159,8 @@ The other moments, first heard here:
 |---|---|---|
 | `claim` | 31 | That land is yours now. A unit moves once a turn. |
 | `ore` | 31 | This base is yours. It gives 1 ore a turn, and ore buys units. |
-| `rival` | 31 | Blue takes land too. Hold 9 of 14 tiles before he does. |
-| `warn` | 31 | He has almost enough. Take land from him, now. |
+| `rival` | 31 | Blue takes land too. Hold 9 of 14 tiles before they do. |
+| `warn` | 31 | They have almost enough. Take land from them, now. |
 | `skill` | 32 | You have ore for a skill. The column in the middle opens them. |
 | `energy` | 32 | Look at the lightning. Next turn it runs out, and a unit goes dark. |
 | `dark` | 32 | That light is gone. Fewer units, or more land. |

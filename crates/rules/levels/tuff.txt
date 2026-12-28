@@ -6,15 +6,16 @@ gives rank2
 coins 1
 par 4
 was 1
-card One base, one rival.|Learn to walk here.
-say start All planets once shared one light.
-say start It broke into four colours. You are the red one.
-say start Tap your unit. The tiles that rise are those it can take.
-say claim That land is yours now. A unit moves once a turn.
-say ore This base is yours. It gives 1 ore a turn, and ore buys units.
-say rival Blue takes land too. Hold 9 of 14 tiles before he does.
-say warn He has almost enough. Take land from him, now.
-say win The first light is back. From now on you can learn Rank 2.
+card Half your people left.|Win the first planet back.
+say start ring calm: Good, you are awake. I am Ring. I help you lead our people.
+say start ring low: Half of them follow another leader now. Look for the blue light.
+say start ring calm: This is your unit. Tap it. The tiles that rise are those it can take.
+say claim ring calm: That land is yours now. A unit moves once a turn.
+say ore ring calm: This base is yours. It gives 1 ore a turn, and ore buys units.
+say rival ring thinking: Blue takes land too. Hold 9 of 14 tiles before they do.
+say warn ring alarm: They have almost enough. Take land from them, now.
+say win ring glad: The first planet is back. From now on you can learn Rank 2.
+say win ring calm: Two to go. Now they know that we are coming.
 planet 2
 allow unit
 spread 0
@@ -39,16 +40,17 @@ gives panels
 coins 1
 par 6
 was 2
-card One gate, little energy.|Somebody will go dark.
-say start His drill shuts your only way out. Rank 1 cannot take it. Rank 2 can.
-say start Pay ore to learn Rank 2, then raise a unit. What you learn lasts for this planet.
-say start Units eat energy, land gives it. Raise both, and one goes dark.
+card Their drill shuts the gate.|Panels sleep under the ice.
+say start ring calm: Their drill shuts your only way out. Rank 1 cannot take it. Rank 2 can.
+say start ring calm: Pay ore to learn Rank 2, then raise a unit. What you learn lasts for this planet.
+say start ring calm: Units eat energy, land gives it. Raise both, and one goes dark.
 say skill You have ore for a skill. The column in the middle opens them.
 say energy Look at the lightning. Next turn it runs out, and a unit goes dark.
-say dark That light is gone. Fewer units, or more land.
+say dark ring low: That light is gone. Fewer units, or more land.
 say count {who} wins {when}. Take more land than he can take back.
-say hold That is enough land. Now hold it until every sign behind the flag is lit.
-say win Panels slept under this ice. They feed two. Take them with you.
+say hold ring calm: That is enough land. Now hold it until every sign behind the flag is lit.
+say win ring glad: Panels slept under this ice. They feed two. Take them with you.
+say win ring thinking: Some of their units came over to us. They are tired of this.
 planet 3
 allow unit
 skills red rank2
@@ -75,12 +77,14 @@ gives drill
 coins 1
 par 6
 was 3
-card Blue has rank 2.|Watch your base.
-say start Rank 2 walks into bases. His can take yours.
-say start Learn it here too, raise a unit, and take his base first.
-say start Your drill turns 3 energy into 2 ore. You know Panels here: each feeds two.
-say base Your base fell. A new one stands, poorer. Guard it.
-say win Three planets sing. The drill is yours, and the way on is open.
+card Their leader has a base here.|Take it, or lose yours.
+say start ring worried: Their leader has the main base here. Rank 2 walks into bases. Theirs into yours too.
+say start ring thinking: Learn it here too, raise a unit, and take their base first.
+say start ring calm: Your drill turns 3 energy into 2 ore. You know Panels here: each feeds two.
+say base ring surprised: Your base fell. A new one stands, poorer. Guard it.
+say win ring glad: Basalt is one people again. The drill is yours.
+say win ring calm: Their leader asked for work. I said: count the spires.
+say win ring surprised: A message. Somebody called Hood. He says it is urgent, and very sad.
 planet 3
 allow unit
 skills red rank2 panels
