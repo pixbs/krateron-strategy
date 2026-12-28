@@ -8,6 +8,7 @@ mod free;
 mod guide;
 mod map;
 pub mod match_;
+mod near;
 mod place;
 mod play;
 pub mod save;

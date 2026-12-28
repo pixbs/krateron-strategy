@@ -119,14 +119,23 @@ The smallest column of the 15 screens that were tried is 52 CSS pixels wide.
 - Columns: `back`, and at the right the skill itself with the price and the word Learn.
 - **Signs of the skills**, small and big: `skills`, `crossing`, `twice`, `harvest`, `deep`, `tower`, `high-tower`, `key-rank-2`, `key-rank-3`, ink; `energy`, `ore` for the other two things of 1.0. The skill Again has the sign `twice`: `again` is the sign for playing a level again.
 
-**Map**, [phone](interface/map-phone.png), [desktop](interface/map-desktop.png): a trunk of light from Tuff to Granite, upright from below to above, lying from left to right. The galaxies stand on it one after the other, 192 apart, lying 166.
-- A galaxy: a sun of snow with its name below, an orbit of one dotted or whole line, its planets on the orbit. The entrance stands where the light comes in, the final planet where it goes on, the others at the sides. Closed: all in shade, dots instead of lines.
-- A planet: the ball, every tile a spot in the colour of its side, water and bases night, as it stood at the win with the best score, else as it begins. Its radius 11, 13, 15, 17, 19 for sizes 2 to 6, lying 2 less. Closed: a ball of shade with its night side. The final one has a ring of snow, 5 outside the ball.
-- Under it its coins, `coin` or `coin-none`, 9 apart: two, three in Flint and on 44. The last one is that of hard. Beside them the sign of what it gives, if anything: the side's light when it was given, snow when it can be won, shade when closed.
-- The way to a galaxy is lit once it is open, else dotted.
-- In hand: two rings of night, 5 and 7 outside the ball, 7 and 9 on the final one. Below, a plate: name, coins, best score, two rows of what waits there, and at the right the thing it gives with its name.
-- More than fits: a finger drags the map, it stops where it is let go. The galaxy of the planet in hand is always in sight.
-- Columns: free play at x = 0, hard and play at the right. What is not open is dark, a tap shakes it and the plate says how to open it.
+**Map**: one space, seen from three distances. Pictures: [sun](interface/map-phone.png), [planet](interface/map-planet-phone.png), [galaxies](interface/map-galaxies-phone.png), and the same with `-desktop`. `crates/game/src/space.rs` holds the places, `map.rs` the rest.
+
+| Where | What is seen | Keys, the main one last |
+|---|---|---|
+| Galaxies | all suns, those opened later farther on, upright from below to above, lying from left to right. Name, `2 of 4`, or `Win Tuff` while it is closed | Free play once it was given, the galaxy that was seen last |
+| Sun | its planets on their orbits, each with name and best score. Four corners around the one that comes next | Galaxies, the name of that planet |
+| Planet | large, it turns, a finger turns it. Name, coins, best score, what it gives, what waits there | Back, Hard once it is won, Play once it is open |
+
+- The ground is night with 150 stars. Some blink, they move a twentieth of what is near.
+- A sun: a disc of snow, 17, with two flat rings, glacier 21 and shade 26.
+- An orbit for each step of a galaxy: the entrance inside, planets in any order on one orbit, the final one outside. Once around in 150 s, all together, so nobody meets. Closed: dots.
+- A planet beside its sun: the ball, every tile a spot in the colour of its side, water and bases night, as it stood at the win with the best score, else as it begins. Radius 10 and its size, lying 8. It turns and lingers where its land is. Closed: a ball of shade. The final one has a ring, 6 outside the ball.
+- Names stand above a planet in the upper half and below it in the lower half, upright in two rows where they are wider than 70. No name lies over another one, a planet or a sun: a test goes once around.
+- A line leads from a galaxy to each one it helps to open: dashes of glacier once it is won, else dots of shade.
+- A planet that is near has a radius of about a third of the width, less where the height has no room. Its name in big letters below, then its coins: `coin` or `coin-none`, the last one is that of hard.
+- What can be said stands above the keys, lying at the upper right, straight on the night: a name in snow, words in glacier.
+- A closed galaxy shakes when it is tapped, and says what opens it. A closed planet comes near too and says it there.
 
 **The end**, [won](interface/win-phone.png), [lost](interface/loss-phone.png): space with stars, the planet as it is now, before it a receipt. Lines of the story are said first, then the receipt is printed and the keys stand there.
 - Planet: 2 s after the last touch it turns by itself, 3 degrees a second where its land is, 25 on the other side. A finger turns it. Lying it stands at the right as long as somebody speaks, then it goes to the left.
@@ -194,7 +203,7 @@ Phone and desktop for each. Tablet: [turn](interface/turn-tablet.png).
 | Screen | What is there | A tap |
 |---|---|---|
 | Title [phone](interface/title-phone.png) [desktop](interface/title-desktop.png) | the name as an organ, the planet that comes next. After the last galaxy every pipe of the name has its light | anywhere: the map. **First start**: after 1.5 s the name sinks by itself and First steps stands there |
-| Map [phone](interface/map-phone.png) [desktop](interface/map-desktop.png) | coins, pause, six galaxies, the plate of the planet in hand, three columns | a planet: in hand. The one in hand, or play: the match, and one that was left there goes on. Hard: the hard match. Free: free play. Drag: moves the map |
+| Map [phone](interface/map-phone.png) [desktop](interface/map-desktop.png) | coins, pause, and one of the three distances. From the title the next planet is near, after a match one flies out from its planet to the sun | a galaxy, a planet: one distance nearer. Galaxies, Back: one out. Play: the match, and one that was left there goes on. Hard: the hard match. Free play: free play. Drag on a planet that is near: it turns. During a flight: it is over |
 | The ring speaks [phone](interface/talk-phone.png) [desktop](interface/talk-desktop.png) | goal, store, pause, the planet where it looks. No other column, nothing hops | anywhere: first all letters, then the next plate, after the last one the turn is there |
 | Free play, scene `free` | open since The stolen base. The planet, its number on a plate, five columns: map, size 4 to 6, rivals 1 to 3, how sharp they are as rank 1 to 3 in the colour of the first rival, play. The three in the middle rise by 7 with each step. What was not won yet is passed over | one of the three: the next step, after the last the first again. The planet: another one. The number: type one. Play: the match |
 | Number of a planet, scene `free-number` | the digits so far, a line for each that is missing. Ten slim columns, those no number can go on with are closed and 14 lower. First size, rivals, sharpness, then four digits for the planet | a digit: typed. With the seventh the planet is there. The number: the last digit is gone. The planet: back |
@@ -223,7 +232,7 @@ Phone and desktop for each. Tablet: [turn](interface/turn-tablet.png).
 - After 8 s without a tap or two wrong taps the last word of the ring stands on the plate, until the next tap.
 - Pause on a picture narrower than 364: two rows. Sound, motion and rival stand behind, 84 higher; map at x = 0, again at 52, guide at 104.
 - A key is never smaller than a finger, 44 × 44 CSS pixels. Everywhere no key is, drag, wheel and two fingers move the planet. A tap counts on a column from 8 above its top down to the lower edge. On pause: 44 × 44 CSS pixels.
-- Keys: Esc pause, Space end, Backspace undo, arrows turn the planet, M the whole planet and back, Tab goes through tiles that are raised, framed or have a sign, then through keys, Enter taps. First steps is won so in a test. The ring: Enter or Space goes on. On the skills: arrows go through the tree, Enter learns, Esc goes back. On the map: arrows go to the next planet in that direction, Enter plays, H plays hard.
+- Keys: Esc pause, Space end, Backspace undo, arrows turn the planet, M the whole planet and back, Tab goes through tiles that are raised, framed or have a sign, then through keys, Enter taps. First steps is won so in a test. The ring: Enter or Space goes on. On the skills: arrows go through the tree, Enter learns, Esc goes back. On the map: arrows go to the next galaxy or planet, on a planet that is near they turn it. Enter does what the main key does, H plays hard, Esc and Backspace go out, from the galaxies to the title.
 
 ## Motion
 
@@ -242,8 +251,8 @@ Only whole pixels, no blur, no fade. 12 pictures a second for what lives, up to 
 | A tile is raised | 2 units with the next picture, 4 after 83 ms, all together. Down at once | |
 | A match opens | on the whole planet, and the keys flap in | |
 | Somebody speaks | the figure rises from the edge, then the plate stands there and the letters come. It sinks into the edge again. The keys are away | `rise`, `sink` |
-| The map | it follows the finger. A tap on a planet: it goes there, each picture a third of the way that is left | `follow` |
-| A galaxy opens | after the win: the map goes there, light runs along the trunk to it in 800 ms, then its planets turn from shade to their colours. Inside a galaxy light runs along the orbit in 400 ms | `climb` |
+| The map | a flight to a planet 700 ms, to a sun or all galaxies 800 ms, slow at both ends. A match opens and closes with the light of day, a disc of glacier that grows from the planet or shrinks to it, 600 and 400 ms | `flap` for the keys |
+| A galaxy opens | after the win: out to the sun, then out until all suns are seen, over, and down to the new one, 1.5 s | |
 | Skills | the keys and the planet go, the tree stands there at once. Back: the other way | `sink`, `rise` |
 | A real scene in a plate | three steps of 0.8 s, 1.6 s still, again | |
 | Learnt | light climbs from its name to the next tile, 400 ms. Then the ring goes and the column of learn sinks | `climb`, `sink` |
@@ -256,7 +265,7 @@ Only whole pixels, no blur, no fade. 12 pictures a second for what lives, up to 
 | Title | the letters rise 160 ms, 50 ms apart | `rise` |
 | Screens | one sinks, the other rises. The planet stays | |
 
-**Less motion**, by the setting or the system: nothing hops, flickers or climbs, keys and columns stand at once in their place, the camera jumps, the way of the rival lies there whole for 600 ms. The map still follows the finger, at once.
+**Less motion**, by the setting or the system: nothing hops, flickers or climbs, keys and columns stand at once in their place, the camera jumps, the way of the rival lies there whole for 600 ms. On the map every flight is over at once, and nothing goes around.
 
 ## Words
 
@@ -267,7 +276,7 @@ Everything the game writes. Short, small words, two short sentences at most. One
 | Title | KRATERON |
 | Galaxies | Tuff, Obsidian, Galena, Amber, Flint, Granite: kinds of rock, placeholders for the races of `docs/story.md` |
 | Planets | what one finds there, `docs/play.md`, "The planets". Their cards and all that the ring says stand there and in `crates/rules/levels` |
-| Columns outside a match | Play, Hard, Free, Map, Again, Easier, Learn |
+| Columns and keys outside a match | Play, Hard, Free, Free play, Galaxies, Back, Map, Again, Easier, Learn |
 | Keys of a match | End turn, Undo, Faster, Rank 1 to 3, Base, Build, Skills, Unit, Tower, High tower, Panels, Drill, Move again, 2 units, 3 tiles, 1 base |
 | End turn, the goal is met | Win |
 | The turn of a rival | Blue. He moves now. |
@@ -278,7 +287,8 @@ Everything the game writes. Short, small words, two short sentences at most. One
 | The turn begins, or a command brought it | Blue wins in 2 turns. Take more land than he can take back. / Enough land. Hold it for 2 more turns, then you win. / Blue lost his base. Good: some of his ore is yours. He founds a new one. / Blue is cut in two. 1 ore more for him. Good if his units starve there. / Your land is cut. Each part has its own base and store. Join them. |
 | Unit lost, Land lost, Base moved, tapped | 2 tiles were yours a turn ago. / 1 unit is gone. / 1 base fell. A new one stands here. |
 | Pause | Sound, Motion, Rival, Guide |
-| Map, closed | Win {name} first. / Win 7 planets. You have 5. |
+| Map | 2 of 4 planets are yours. Tap a planet. / 9 of 21 planets are yours. Tap a galaxy. / You get. / You have |
+| Map, closed | Win {name} first. / Win 2 of Galena, Amber, Flint. You have 1. Below a sun: Win Tuff, Win 2 of 3 |
 | Guide | `docs/play.md`, "The guide" |
 
 **The plate**: name, then what it is good for.

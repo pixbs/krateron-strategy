@@ -102,11 +102,12 @@ Until 2026-12-27 a match was played at Near from 62° above the ground. The appr
 
 Six galaxies, 21 planets. Picture: [phone](interface/map-phone.png), [desktop](interface/map-desktop.png). The names of the galaxies are placeholders, their stories stand in `docs/story.md`.
 
-- Where the map goes on beyond its window a point of snow stands at that edge.
+- One space, three distances: all galaxies, one sun, one planet. A tap goes nearer, one key goes out, each step is one flight. `docs/interface.md`, "Map".
+- From the title the next planet is near: two taps to its match. After a match the map shows its sun, and after a win that opens a galaxy that one.
 - **Tuff** first, one planet after the other. It opens Obsidian, and that opens Galena, Amber and Flint, in any order. Any two of these three open Granite.
-- A galaxy: an entrance, two planets in any order, a final one. Galena and Granite have no entrance. The final planet has a ring. Who has won it has won the galaxy.
+- A galaxy: an entrance, two planets in any order, a final one. Galena and Granite have no entrance. The final planet has a ring and the outermost orbit. Who has won it has won the galaxy.
 - A closed planet says what must be won first.
-- A planet that gives something shows it before it is played, and that it was given after. The others show only their coins.
+- A planet that gives something shows it before it is played, and that it was given after. The others show only their coins, once they are near.
 - A save from the map of eight systems keeps all that was found, open or earned.
 
 **One tree, not two.** A planet gives a skill for good. A match pays ore to learn it. The campaign fills the tree, a match climbs it.

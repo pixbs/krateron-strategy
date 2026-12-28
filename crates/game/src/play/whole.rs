@@ -158,6 +158,7 @@ fn the_first_start_leads_over_the_first_planet_to_the_map_and_the_second() {
         ] {
             assert!(blind.game.controls().iter().any(|control| control.name == name), "{name}");
         }
+        blind.press("The closed gate");
         blind.press("Play");
         assert!(blind.find("End turn").is_some(), "the match stands there");
     }

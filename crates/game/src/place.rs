@@ -126,6 +126,10 @@ pub(crate) enum Go {
     Title,
     /// Where a planet is chosen.
     Map,
+    /// The same, with the planet that comes next near.
+    Near,
+    /// The same, with all galaxies.
+    Far,
     /// A planet without a name.
     Free,
     /// A level from its start, by its number.
@@ -149,6 +153,8 @@ pub(crate) fn open(go: Go, shared: &Shared) -> Box<dyn Place> {
         Go::Map if shared.free().is_some() => Box::new(free::FreePlay::new(shared)),
         // Without a place that waits, as in a scene, back leads to the map.
         Go::Map | Go::Back => Box::new(map::Map::new(shared)),
+        Go::Near => Box::new(map::Map::near(shared)),
+        Go::Far => Box::new(map::Map::far(shared)),
         Go::Play { level, hard } => Box::new(play::Play::start(level, hard)),
         Go::Left => Box::new(play::Play::left()),
         Go::Guide => Box::new(guide::Guide::default()),

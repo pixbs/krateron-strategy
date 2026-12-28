@@ -1,6 +1,6 @@
 //! The end of a match: the planet as it is now, and before it a receipt. First whoever has a story line says it.
 
-use kit::column::{self, Column};
+use kit::column;
 use kit::key::{self, Touch};
 use kit::sprite::{Paint, Sheet, Sprite};
 use kit::{Picture, Tone, motion, text};
@@ -122,8 +122,6 @@ pub(crate) struct Ending {
 /// What a planet gives, as its plate shows it.
 pub(crate) struct Gift {
     pub stands: &'static Sprite,
-    sign: Option<&'static Sprite>,
-    side: Side,
     pub name: &'static str,
     pub line: &'static str,
 }
@@ -134,13 +132,7 @@ fn sprite(sheet: Sheet, name: &str) -> &'static Sprite {
 
 /// By the word in `Level::gives`. The end gives nothing to use.
 pub(crate) fn gift(word: &str) -> Option<Gift> {
-    let thing = |sheet, stands, name, line| {
-        Some(Gift { stands: sprite(sheet, stands), sign: None, side: PLAYER, name, line })
-    };
-    let part = |sheet: Sheet, sign, name, line| {
-        let gift = thing(Sheet::Tiles, "plain", name, line)?;
-        Some(Gift { sign: Some(sprite(sheet, sign)), ..gift })
-    };
+    let thing = |sheet, stands, name, line| Some(Gift { stands: sprite(sheet, stands), name, line });
     match word {
         "rank2" => {
             thing(Sheet::Units, "unit-2", "Rank 2", "Raise a unit. It takes rank 1, drills and bases.")
@@ -161,19 +153,16 @@ pub(crate) fn gift(word: &str) -> Option<Gift> {
             "High tower",
             "Raise a tower. It stops all, while you have energy.",
         ),
-        "free" => part(Sheet::SignsBig, "planets", "Free", "Planets without a name."),
-        "size6" => part(Sheet::LettersBig, "6", "Size 6", "Size 6 in free play."),
-        "rivals3" => part(Sheet::LettersBig, "3", "3 rivals", "A third rival in free play."),
-        "sharp3" => {
-            let gift = thing(Sheet::Units, "unit-3", "Sharp", "The sharpest rivals in free play.")?;
-            Some(Gift { side: Side::Blue, ..gift })
-        }
+        "free" => thing(Sheet::Tiles, "plain", "Free", "Planets without a name."),
+        "size6" => thing(Sheet::Tiles, "plain", "Size 6", "Size 6 in free play."),
+        "rivals3" => thing(Sheet::Tiles, "plain", "3 rivals", "A third rival in free play."),
+        "sharp3" => thing(Sheet::Units, "unit-3", "Sharp", "The sharpest rivals in free play."),
         _ => None,
     }
 }
 
 /// The sign of what a planet gives, in one tone.
-fn flat(word: &str) -> &'static str {
+pub(crate) fn flat(word: &str) -> &'static str {
     match word {
         "rank2" => "key-rank-2",
         "rank3" | "sharp3" => "key-rank-3",
@@ -864,14 +853,6 @@ impl Item {
             Item::Other => ("next", "Next"),
             Item::Map => ("map", "Map"),
         }
-    }
-}
-
-impl Gift {
-    /// The thing on its column. `front` is the row of its front corner.
-    pub fn top(&self, picture: &mut Picture, x: i32, front: i32) {
-        let column = Column { sign: self.sign, side: self.side as u8, ..Column::new(self.stands, false) };
-        column.top(picture, x, front);
     }
 }
 

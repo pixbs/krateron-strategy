@@ -113,6 +113,8 @@ pub(crate) struct Stage {
     untouched: bool,
     /// Degrees further round than it opens, and the part of the way nearer.
     aside: (f64, f64),
+    /// Degrees further up than it opens.
+    north: f64,
     /// The unit that was chosen in the last state.
     chosen: Option<TileId>,
     /// Tiles of the planet that have to come into sight: all of the first list that fits in.
@@ -183,6 +185,7 @@ impl Stage {
             near: None,
             untouched: true,
             aside: (0., 0.),
+            north: 0.,
             chosen: None,
             wanted: Vec::new(),
             follows: None,
@@ -252,6 +255,14 @@ impl Stage {
     pub fn aside(&mut self, east: f64, near: f64) {
         if self.aside != (east, near) {
             self.aside = (east, near);
+            self.room = None;
+        }
+    }
+
+    /// The same, but so many degrees further up.
+    pub fn tilt(&mut self, north: f64) {
+        if self.north != north {
+            self.north = north;
             self.room = None;
         }
     }
@@ -448,7 +459,7 @@ impl Stage {
             if self.untouched {
                 let (east, near) = self.aside;
                 let view = self.opens(near);
-                self.control.jump(View { lon: view.lon + east, ..view });
+                self.control.jump(View { lon: view.lon + east, lat: view.lat + self.north, ..view });
             }
         }
         self.go();
