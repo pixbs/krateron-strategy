@@ -138,7 +138,7 @@ Examples of the thinking. None of them is in the rules of the game, drawn or app
 |---|---|---|---|
 | `night` | `#0c0a1e` | 3.5 | Walls that look left. Deep water. Masts. Windows on blue walls |
 | `shade` | `#363a82` | 27.9 | Walls that look right. Cast shadows on the ground. Bare rock. Sunken ice |
-| `glacier` | `#5f98a8` | 59.6 | The sky. Roofs in shadow. Joints between roofs. Clear ice |
+| `glacier` | `#5f98a8` | 59.6 | The sky. Roofs in shadow. Joints between roofs. Ice on the water |
 | `snow` | `#eff9f7` | 97.2 | All tops in light. Windows on black walls. The rim of an owner's roof |
 
 ### Four tones for the five races
@@ -150,7 +150,7 @@ Examples of the thinking. None of them is in the rules of the game, drawn or app
 | `pale` | `#8fbac4` | 72.9 | `shade` |
 | `frost` | `#c3dcdf` | 86.1 | `shade` |
 
-Only on buildings of the five races, `source/races`. Interface, ground, spires, units and basalt keep theirs.
+Only on buildings of the five races, `source/races`, and `frost` on clear ice too: so a filled hexagon of `glacier` on land is always a panel. Interface, all other ground, spires, units and basalt keep theirs.
 
 ### The four owners
 
@@ -169,7 +169,7 @@ Only on buildings of the five races, `source/races`. Interface, ground, spires, 
 - **An owner's colour means owner, and it is light.** A lit joint, a wire, the tip of a mast, a roof in a white rim. Never a wall, a floor, a crop, an ornament. Else the map lies about who owns what.
 - **Put light on `night` or `shade`, or inside white. Never on `glacier`.** Red and blue are as light as `glacier`: there the light goes out.
 - **All owners share one dark tone, `shade`.** No dark red, no dark green.
-- **`glacier` is the sky.** So a pale shape before the sky looks like a hole. Keep it to joints, shadowed roofs and small fields of ice.
+- **`glacier` is the sky.** So a pale shape before the sky looks like a hole. Keep it to joints and shadowed roofs.
 - **What belongs to nobody has no light.** The joint is closed, `night` like any groove. An owner's roof is plain snow. Never `glacier`: a pale joint in a wall is a cut one can look through.
 - **Keep the hex values.** Tried and refused for `shade`: grey-blue `#2b4170`, the look of the refused building, and purple `#4a3f92`.
 
@@ -387,8 +387,6 @@ Nothing dug is in the set. These rules come from trials on all six turns.
 | Outer right corner of a house | `night` | All that is built, but not the capital |
 | Paving | `glacier` | One cell deep, before the straight front of the capital only. Around small blocks it turns into bubbles |
 | Joint between plates of ice | `snow` on land, `night` on water | Land, sea |
-| Open joint beside the ice | `glacier`, ends after one cell | Land. So the ice frays out and does not stop like a carpet |
-| Crevasse | `shade` | Land |
 | Mast | `night`, tip in the owner's colour | Capital 3 (10, 5 and 4 px long, one tip), town 1 (8 px) |
 | Bridge | `snow` over `night` | Capital |
 | Light | owner | Capital, town, field |
@@ -464,7 +462,7 @@ Right. One piece of light joins the capital, a town, a field and a single house.
 6. **One wire leaves the foot of a light,** and it touches the house nowhere else. Its first level piece may lie right under the wall, 3 px at most, on one side of the upright only. Everywhere else 1 px of snow or more lies between wire and wall: light along an edge means a field.
 7. **A second border gets a branch, not a second arm.** The first wire runs on to its border, and the branch leaves it sideways, like a river: 6 px or more below the foot, or on the level row to the left or right border. Two arms that part at one point are a walking man, also below a straight trunk; the lit tip of the mast is his head. On a turned tile they are a cross or two rails. Light also forks in the light of a field and in the middle of an empty tile.
 8. 1 px wide, near and far. It is drawn last, over everything on the ground.
-9. Over snow and dark rock, not across pale ice, where the light goes out. Empty land with a wire on it gets no ice and no crevasse.
+9. Over snow and dark rock, not across pale ice, where the light goes out. Empty land with a wire on it gets no ice.
 10. Never through a wood, the sea or the land of another owner.
 
 | To | Drawing |
@@ -580,17 +578,16 @@ Each from the front, turned by two sixths, from above.
 
 ![Land beside the capital](look/land.png)
 
-In the middle a field of blown ice over two tiles. In front of it a crevasse and, on the left, the shore. On the right the shadow of the capital.
+In the middle a field of blown ice over two tiles, on the left the shore, on the right the shadow of the capital. The picture is older: ice is `frost` now, and there is no crevasse.
 
 - **Idea:** empty snow. It is the stage for everything else.
 - Flat, at height 0, up to the border. Neither line nor gap marks a border.
 - **Ice:** the wind blows plates of ice free. They belong to the world, not to the tile: a field of ice runs on over the borders. About 16 % of open land is ice. One land tile in three is pure snow.
 - Never one or two plates alone: they look like a stamp. A plate shows only if a neighbour is ice too, and at least 5 of the 19 cells within two steps.
 - No ice within 2.6 units of a building, a field, a wood, the shore or the end of the map. Buildings stand on clean snow, and pale ice never opens a hole at the edge.
-- **Second variant:** one crevasse, a blue line of 1 px along the joints of the plates, 13 units long. It runs away from the viewer and stays inside the tile. It is a crack in the ice, not a dead wire.
+- **Ice is `frost`,** its joints `snow`. No line runs on beside it and none lies elsewhere on the floor: a player took dark plates for panels.
 - No raised slabs, no outline around single plates, no Y of three joints, no branch.
 - **Apart from the rest:** the lightest and calmest tile, without any black.
-- Known mistake: the crevasse in the picture reads as the digit 3. Look at the shape of each one you place.
 
 ### Sea
 
@@ -652,7 +649,7 @@ For a harbour. None is approved yet, one was tried ([section 16](#16-what-breaks
 | Smallest shape | A column, 5 px | 2 units wide. What is thinner becomes a line of 1 px, or goes |
 | Stays | Everything | Blocks, cliffs, cast shadows, masts, the pans of a field as hexagons, owner's roofs (colour fills the whole roof), light, still 1 px |
 | Edge of a white roof on snow | `shade` | `shade` too. In `glacier` the roof is a bubble |
-| Goes | | Windows, white rims, most joints, steps below 1.3 units. On the whole planet also masts, bridge, paving, crevasses, icebergs |
+| Goes | | Windows, white rims, most joints, steps below 1.3 units. On the whole planet also masts, bridge, paving, icebergs |
 
 The change comes at once, without a fade.
 
@@ -1129,7 +1126,7 @@ Raise `VARIANTS` in its file and branch on `t.variant` in `build(t)`. Another la
 
 ### Traps
 
-- **Set by hand, never by chance:** heights, windows, light, owner's roofs, masts, needles, and the breath of columns that carry a light or a window. By chance: the rest of the breath, sides of a tile, ice, crevasse, iceberg. Do not hunt for a lucky seed: `wide` in `house`, `breath` in `Stand`.
+- **Set by hand, never by chance:** heights, windows, light, owner's roofs, masts, needles, and the breath of columns that carry a light or a window. By chance: the rest of the breath, sides of a tile, ice, iceberg. Do not hunt for a lucky seed: `wide` in `house`, `breath` in `Stand`.
 - `wide` and `breath` count for each side: .5 makes a column 1 px wider and moves its back wall too. A front row made narrower loses most of its white roof.
 - **Do not draw a wire with `vein`.** Along the foot of a wall and over a step of 2.4 units or more it draws nothing, without a warning. Over a lower step it jumps onto the edge of the roof and leaves a red spur. On a turned tile it wobbles, over water it lays snow. Take `wire`. Never draw the owner's colour with `stroke` or `dot` of `lab.py`: over another tile it shows the wrong owner.
 - On turns 1 and 5 a column stands right before a lit joint, and the light comes and goes by rounding. `fault` in `town.py` moves it .5 px out of the wall. A light of your own needs the same.

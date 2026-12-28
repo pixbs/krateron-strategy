@@ -37,6 +37,9 @@ fn planets_equal_the_original() {
         assert_eq!(ours.radius, theirs.planet.radius);
         same(&ours.tiles, &theirs.planet.tiles, "tile");
         same(&ours.borders, &theirs.planet.borders, "border");
+        // Our ice is lighter than its panels.
+        let mut theirs = theirs;
+        theirs.planet.materials[usize::from(Stuff::Clear.place())].top[0] = Colour::Frost;
         // The reader puts an empty one in place 0.
         // Those of the other races come after its own.
         let all = theirs.planet.materials.len();

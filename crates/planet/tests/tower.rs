@@ -23,7 +23,7 @@ fn paint(n: usize, high: bool, side: u8, zoom: f64, aside: f64) -> Picture {
 }
 
 fn is_side(tone: Tone) -> bool {
-    Tone::ALL[4..].contains(&tone)
+    Tone::ALL[4..8].contains(&tone)
 }
 
 /// How many pieces of light lie in a row.

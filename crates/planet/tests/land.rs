@@ -9,7 +9,7 @@ use planet::build::materials::Stuff;
 use planet::build::mesh::Maker;
 use planet::build::sea::sea;
 use planet::build::world::{Kind, Stand, World};
-use planet::{Camera, Detail, Face, Frame, Line, Mesh, Painter, Planet, Scene, Vec3, View};
+use planet::{Camera, Colour, Detail, Face, Frame, Line, Mesh, Painter, Planet, Scene, Vec3, View};
 
 /// Units.
 const APART: f32 = 1e-3;
@@ -26,14 +26,34 @@ fn build(world: &World) -> (Planet, Mesh, Mesh) {
     (world.planet(&ice), ground.mesh, water.mesh)
 }
 
+/// The original without the lines on its ground: the joints that run out beside the ice, and the crevasses.
+fn bare(theirs: &Mesh, planet: &Planet) -> Mesh {
+    let mut bare = Mesh::default();
+    for face in theirs.faces.iter().filter(|face| face.material != Stuff::LandCrust.place()) {
+        let first = bare.points.len() as u32;
+        bare.points.extend(&theirs.points[face.first as usize..][..usize::from(face.count)]);
+        bare.faces.push(Face { first, ..*face });
+    }
+    let crevasse = |line: &&Line| {
+        let up = planet.tiles[usize::from(line.tile)].up;
+        line.colour == Colour::Glacier && line.wall.is_some_and(|wall| wall.dot(up) > 0.9)
+    };
+    bare.lines = theirs.lines.iter().filter(|line| !crevasse(line)).copied().collect();
+    bare.panes.clone_from(&theirs.panes);
+    bare
+}
+
 /// The original goes on with buildings, so only the start of its lists is compared.
 fn compare(ours: &Mesh, theirs: &Mesh, what: &str) {
+    // Without the joints fewer numbers are given away: what has one number there has one here.
+    let mut numbers = std::collections::HashMap::new();
     let near = |a: Vec3, b: Vec3, apart: f32| (a - b).dot(a - b).sqrt() <= apart;
     assert!(ours.faces.len() <= theirs.faces.len() && ours.lines.len() <= theirs.lines.len(), "{what}");
     for (i, (a, b)) in ours.faces.iter().zip(&theirs.faces).enumerate() {
         // A normal is kept in steps of 1/127, and where it lies between two the last bit decides.
         assert!(near(a.mid, b.mid, APART) && near(a.normal, b.normal, 0.01), "{what}: face {i}");
-        let same = Face { mid: a.mid, normal: a.normal, ..*b };
+        let number = *numbers.entry(b.number).or_insert(a.number);
+        let same = Face { mid: a.mid, normal: a.normal, number, ..*b };
         assert_eq!(format!("{a:?}"), format!("{same:?}"), "{what}: face {i}");
     }
     for (i, (a, b)) in ours.points.iter().zip(&theirs.points).enumerate() {
@@ -54,11 +74,12 @@ fn faces_and_lines_equal_the_original() {
         let world = load::state(&String::from_utf8(file(format!("{n}.state"))).unwrap());
         let theirs = load::world(&file(format!("{n}.mesh")));
         let (planet, ground, water) = build(&world);
-        compare(&ground, &theirs.layers[0], &format!("land {n}"));
+        let land = bare(&theirs.layers[0], &planet);
+        compare(&ground, &land, &format!("land {n}"));
         compare(&water, &theirs.layers[1], &format!("sea {n}"));
         assert_eq!(water.faces.len(), theirs.layers[1].faces.len(), "sea {n}");
-        let own = [Stuff::Ice, Stuff::Clear, Stuff::LandCrust, Stuff::LandLit].map(Stuff::place);
-        let left = theirs.layers[0].faces[ground.faces.len()..].iter().filter(|f| own.contains(&f.material));
+        let own = [Stuff::Ice, Stuff::Clear, Stuff::LandLit].map(Stuff::place);
+        let left = land.faces[ground.faces.len()..].iter().filter(|f| own.contains(&f.material));
         assert_eq!(left.count(), 0, "land {n}");
         assert_eq!(planet.borders.len(), theirs.planet.borders.len(), "{n}: other tiles are frozen");
     }
@@ -77,6 +98,7 @@ fn pictures_stay_the_same_with_our_land_and_sea() {
         let world = load::state(&String::from_utf8(file(format!("{n}.state"))).unwrap());
         let mut theirs = load::world(&file(format!("{n}.mesh")));
         let (planet, ground, water) = build(&world);
+        theirs.layers[0] = bare(&theirs.layers[0], &planet);
         let all = &mut theirs.layers[0];
         all.faces.splice(..ground.faces.len(), ground.faces);
         all.points.splice(..ground.points.len(), ground.points);
@@ -85,7 +107,12 @@ fn pictures_stay_the_same_with_our_land_and_sea() {
             let shot = load::shot(&file(format!("{n}-{view}.view")));
             let seen = load::stand(&shot, &planet);
             let tones = draw(&planet, [&theirs.layers[0], &water, &theirs.layers[2]], &seen, shot.time);
-            let differ = tones.iter().zip(&shot.tones).filter(|(a, b)| a != b).count();
+            // Its ice is darker, and has lines beside it, also in the shade.
+            let ice = |ours: u8, theirs: u8| {
+                let ground = [Tone::Frost, Tone::Snow, Tone::Shade].map(|tone| tone as u8);
+                ground.contains(&ours) && theirs == Tone::Glacier as u8
+            };
+            let differ = tones.iter().zip(&shot.tones).filter(|(a, b)| a != b && !ice(**a, **b)).count();
             let differ = 100. * differ as f64 / tones.len() as f64;
             assert!(differ <= 0.05, "{n}-{view}: {differ:.3} % of the pixels differ from the original");
         }

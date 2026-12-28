@@ -70,7 +70,7 @@ Where text and picture disagree, the picture wins.
 ## The style in five lines
 
 - Twelve tones, `kit::Tone`. There is no other colour, no blend, no soft edge.
-- Dusk, steel, pale and frost stand only on buildings of the five races. Interface, ground, spires, units and basalt keep the other eight.
+- Dusk, steel, pale and frost stand only on buildings of the five races, frost on bare ice too. Interface, other ground, spires, units and basalt keep the other eight.
 - A side's colour means that side. Never a button, a warning or an ornament.
 - Planet and interface share one grid of pixels. Lines are one pixel.
 - States change by swapping tones, at once.
