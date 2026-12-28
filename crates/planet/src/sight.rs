@@ -1,4 +1,4 @@
-//! Where things are drawn: heights lean up the picture, so that towers show more than their roofs from above.
+//! Where things are drawn: all that stands goes straight out of its ground.
 
 use crate::camera::Spot;
 use crate::maths::{cos, mix, round, sin, smooth};
@@ -78,25 +78,6 @@ impl Camera {
     }
 }
 
-impl Camera {
-    /// So far along the ground a point goes for every unit of its height; `n`: its direction, `steep`: how steeply the
-    /// ground there is seen. Every height is drawn at least .8 of its length up the picture, cliffs a little more from far
-    /// away, where heights also lean less to the side.
-    pub(crate) fn slant(&self, n: Vec3, steep: f32, deep: bool) -> Vec3 {
-        let steep = smooth(0.15, 0.5, steep);
-        let (least, part) = if deep {
-            (mix(0.8, 1.15, self.upright / 0.75), steep)
-        } else {
-            (0.8, mix(steep, 1., self.upright))
-        };
-        let rise = (least - n.dot(self.up)).max(0.) * part;
-        let aside = if deep { 0. } else { -n.dot(self.right) * self.upright * 1.3 };
-        let shift = self.up * rise + self.right * aside;
-        // along the ground, so that nothing low comes to lie before something high
-        shift - self.toward * (shift.dot(n) / n.dot(self.toward).max(0.25))
-    }
-}
-
 impl<'a> Sight<'a> {
     pub fn new(scene: &'a Scene<'a>) -> Self {
         let (camera, radius) = (scene.camera, scene.planet.radius);
@@ -166,11 +147,6 @@ impl<'a> Sight<'a> {
         smooth(self.dusk, self.dusk + 0.12, up.dot(self.camera.sun))
     }
 
-    pub fn aslant(&self, p: Vec3) -> Vec3 {
-        let n = p.unit();
-        self.camera.slant(n, n.dot(self.towards(p)), false)
-    }
-
     /// Where a point is drawn. A raised tile moves as a whole, or what lies flat on it would sink into it.
     pub fn leaning(&self, p: Vec3, tile: &Ground) -> Vec3 {
         if tile.raised > 0. && p.dot(tile.up) > self.radius {
@@ -181,28 +157,21 @@ impl<'a> Sight<'a> {
 
     fn lean(&self, p: Vec3, tile: &Ground) -> Vec3 {
         let high = p.dot(tile.up) - self.radius;
-        if high.abs() < 1e-3 {
+        if high < 1e-3 {
             return p;
         }
         let n = p.unit();
-        let steep = n.dot(self.towards(p));
-        if high < 0. {
-            return p + self.camera.slant(n, steep, true) * high;
-        }
         // from far away less of a height is left towards the rim, and nothing on the night side
         let mut left = 1.;
         if self.camera.upright > 0. {
             let rim = 0.65 * (1. - ((98. - self.radius) / 50.).clamp(0., 1.));
+            let steep = n.dot(self.towards(p));
             left -= self.camera.upright / 0.75 * mix(rim, 0., smooth(0.1, 0.5, steep));
         }
         if !tile.day {
             left = self.day(n).min(left);
         }
-        if left == 1. {
-            return p + self.camera.slant(n, steep, false) * high;
-        }
-        let p = p - tile.up * (high * (1. - left));
-        p + self.aslant(p) * (high * left)
+        p - tile.up * (high * (1. - left))
     }
 
     /// The whole pixels of a place, counted from the middle of its tile: so all that a tile carries keeps its shape

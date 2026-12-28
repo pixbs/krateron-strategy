@@ -92,6 +92,22 @@ fn a_raised_tile_has_no_hole_and_no_ground_of_another_tile() {
 }
 
 #[test]
+fn a_tap_finds_a_raised_tile_where_it_is_seen() {
+    let (_, stands, mut globe) = globe(3);
+    for id in (0..stands.len()).filter(|id| stands[*id].kind == Kind::Empty) {
+        let marks = Marks { rings: vec![id], side: 1, ..Marks::default() };
+        for (east, north) in [(0., 0.), (25., 0.), (-25., 0.), (0., 20.), (0., -30.)] {
+            let above = above(&globe, id);
+            let view = View { lon: above.lon + east, lat: (above.lat + north).clamp(-80., 80.), ..above };
+            tiles(&mut globe, &stands, view, marks.clone());
+            let [x, y] = globe.at(id, 0.).unwrap();
+            let inside = (0..FRAME.width as i32).contains(&x) && (0..FRAME.height as i32).contains(&y);
+            assert!(!inside || globe.pick(x, y) == Some(id), "{id} from {east}, {north}: {x}, {y}");
+        }
+    }
+}
+
+#[test]
 fn what_is_closed_or_only_walked_on_stays_down() {
     let (_, stands, mut globe) = globe(3);
     let land: Vec<usize> = (0..stands.len()).filter(|id| stands[*id].kind != Kind::Sea).collect();
