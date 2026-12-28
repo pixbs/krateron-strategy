@@ -101,18 +101,18 @@ The smallest column of the 15 screens that were tried is 52 CSS pixels wide.
 | Not now: too dear, or the one before is missing | tones "dark" | shade on glacier, a line of shade | dark |
 | Not found | a bare dark tile with `guide`, the question mark | the same | dark |
 
-- The one in hand has the ring. A plate shows it: at the left a small real scene, 112 wide, that plays what the skill does in three steps and begins again; at the right its name in big letters, one line, and in shade why it cannot be learnt now: `Costs 9 ore, you have 7.` `Learn Harvest first.` `Found on planet {name}.` Or `Learnt.`
+- The one in hand has the ring. A plate shows it: at the left a small real scene, 112 wide, that plays what the skill does in three steps and begins again; at the right its name in big letters, one line, and in shade why it cannot be learnt now: `Costs 9 ore, you have 7.` `Learn Harvest first.` `On {name}.` Or `Learnt.`
 - **A rival's stone**, `stones`: 7 × 9, a line of night around his colour, his cuts across, as in the bar of land. One for each rival that has the skill, 1 apart, on the upper edge of its name.
 - Columns: `back`, and at the right the skill itself with the price and the word Learn.
 - **Signs of the skills**, small and big: `skills`, `crossing`, `twice`, `harvest`, `deep`, `tower`, `high-tower`, ink; `rank-2`, `rank-3`, `energy`, `ore` for the four things of 1.0. The skill Again has the sign `twice`: `again` is the sign for playing a level again.
 
-**Map**, [phone](interface/map-phone.png), [desktop](interface/map-desktop.png): a trunk of light from Tuff to Krateron, upright from below to above, lying from left to right. Systems stand to both sides of it.
-- A system: a sun of snow, an orbit of one dotted or whole line, its planets on the orbit, its name. Closed: all in shade, dots instead of lines.
-- A planet: the ball as the small planet shows it, as it stood at the win with the best score, else as it begins. Its radius 11, 13, 15, 17, 19 for sizes 2 to 6, lying 2 less. Closed: a ball of shade with its night side.
-- Under it its coins, `coin` or `coin-none`, 9 apart: two, from Obsidian on three. The last one is that of hard. Beside them the sign of what it gives: the side's light when it was given, snow when it can be won, shade when closed.
-- A gate: a plate on the trunk, `5 of 7`: planets won of those needed. The next gate only says its number. Up to a gate the trunk is lit, behind it dotted.
-- In hand: two rings of night, 5 and 7 outside the ball. Below, a plate: name, coins, best score, two rows of what waits there, and at the right the thing it gives with its name.
-- Upright the systems stand 68 beside the trunk, rows about 106 apart. More than fits: a finger drags the map, it stops where it is let go. Lying all of it fits at 480.
+**Map**, [phone](interface/map-phone.png), [desktop](interface/map-desktop.png): a trunk of light from Tuff to Granite, upright from below to above, lying from left to right. The galaxies stand on it one after the other, 192 apart, lying 166.
+- A galaxy: a sun of snow with its name below, an orbit of one dotted or whole line, its planets on the orbit. The entrance stands where the light comes in, the final planet where it goes on, the others at the sides. Closed: all in shade, dots instead of lines.
+- A planet: the ball as the small planet shows it, as it stood at the win with the best score, else as it begins. Its radius 11, 13, 15, 17, 19 for sizes 2 to 6, lying 2 less. Closed: a ball of shade with its night side. The final one has a ring of snow, 5 outside the ball.
+- Under it its coins, `coin` or `coin-none`, 9 apart: two, three in Flint and on 44. The last one is that of hard. Beside them the sign of what it gives, if anything: the side's light when it was given, snow when it can be won, shade when closed.
+- The way to a galaxy is lit once it is open, else dotted.
+- In hand: two rings of night, 5 and 7 outside the ball, 7 and 9 on the final one. Below, a plate: name, coins, best score, two rows of what waits there, and at the right the thing it gives with its name.
+- More than fits: a finger drags the map, it stops where it is let go. The galaxy of the planet in hand is always in sight.
 - Columns: free play at x = 0, hard and play at the right. What is not open is dark, a tap shakes it and the plate says how to open it.
 
 **The end**, [won](interface/win-phone.png), [lost](interface/loss-phone.png): the head, the planet as it is now, then plates. Won: three rows with what they took from 100, the score, the coin; a second plate with what the planet gives. Lost: why, in one sentence. Below stands the ring with one thing to do better, on planets with a story after one line of the rival.
@@ -175,10 +175,10 @@ Phone and desktop for each. Tablet: [turn](interface/turn-tablet.png).
 
 | Screen | What is there | A tap |
 |---|---|---|
-| Title [phone](interface/title-phone.png) [desktop](interface/title-desktop.png) | the name as an organ, the planet that comes next. After Krateron every pipe of the name has its light | anywhere: the map. **First start**: after 1.5 s the name sinks by itself and Stolpen stands there |
-| Map [phone](interface/map-phone.png) [desktop](interface/map-desktop.png) | coins, pause, eight systems, the plate of the planet in hand, three columns | a planet: in hand. The one in hand, or play: the match, and one that was left there goes on. Hard: the hard match. Free: free play. Drag: moves the map |
+| Title [phone](interface/title-phone.png) [desktop](interface/title-desktop.png) | the name as an organ, the planet that comes next. After the last galaxy every pipe of the name has its light | anywhere: the map. **First start**: after 1.5 s the name sinks by itself and First steps stands there |
+| Map [phone](interface/map-phone.png) [desktop](interface/map-desktop.png) | coins, pause, six galaxies, the plate of the planet in hand, three columns | a planet: in hand. The one in hand, or play: the match, and one that was left there goes on. Hard: the hard match. Free: free play. Drag: moves the map |
 | The ring speaks [phone](interface/talk-phone.png) [desktop](interface/talk-desktop.png) | goal, store, pause, the planet where it looks. No other column, nothing hops | anywhere: first all letters, then the next plate, after the last one the turn is there |
-| Free play, scene `free` | open since Svartifoss. The planet, its number on a plate, five columns: map, size 4 to 6, rivals 1 to 3, how sharp they are as rank 1 to 3 in the colour of the first rival, play. The three in the middle rise by 7 with each step. What was not won yet is passed over | one of the three: the next step, after the last the first again. The planet: another one. The number: type one. Play: the match |
+| Free play, scene `free` | open since The stolen base. The planet, its number on a plate, five columns: map, size 4 to 6, rivals 1 to 3, how sharp they are as rank 1 to 3 in the colour of the first rival, play. The three in the middle rise by 7 with each step. What was not won yet is passed over | one of the three: the next step, after the last the first again. The planet: another one. The number: type one. Play: the match |
 | Number of a planet, scene `free-number` | the digits so far, a line for each that is missing. Ten slim columns, those no number can go on with are closed and 14 lower. First size, rivals, sharpness, then four digits for the planet | a digit: typed. With the seventh the planet is there. The number: the last digit is gone. The planet: back |
 | Turn, nothing chosen [phone](interface/turn-phone.png) [desktop](interface/turn-desktop.png) | goal, store, pause, small planet, undo, end | a unit, a base, an own empty tile: chosen. The goal: said in words. The number on End: the next unit that can act. End itself: ends the turn. Drag: turns the planet. The small planet: the whole planet and back |
 | Unit chosen [phone](interface/match-phone.png) [desktop](interface/match-desktop.png) | raised tiles, sights, frames, guarded tiles, the line, rank up | raised or framed: goes there. Column: rank up. Guarded or too far: the line says why. Anywhere else: nothing chosen |
@@ -196,7 +196,7 @@ Phone and desktop for each. Tablet: [turn](interface/turn-tablet.png).
 | Pause on the map | the same without map and again, their places stay empty. Its head is `Krateron` | play: back to the map |
 | Guide [phone](interface/guide-phone.png) [desktop](interface/guide-desktop.png) | head, one page: a real scene, its name, which of how many, up to four rows | back to where it was opened, the page before, the next page. A finger to the side turns the page too |
 | Goal of income, Takachiho [phone](interface/income-phone.png) [desktop](interface/income-desktop.png) | plates instead of the bar of land | as a turn |
-| Stolpen | as every match, but without energy: what was not taught is not there | as a turn |
+| First steps | as every match, but without energy: what was not taught is not there | as a turn |
 | The way to the skills [phone](interface/skills-column-phone.png) [desktop](interface/skills-column-desktop.png), nothing to pay with [phone](interface/skills-column-low-phone.png) [desktop](interface/skills-column-low-desktop.png) | nothing chosen, in a level with skills: `skills` in place 2. `up` with the price of the cheapest skill that can be learnt. Else `down`, its tones stay, the tag is off | column: the skills, also when it is `down` |
 | Skills [phone](interface/skills-phone.png) [desktop](interface/skills-desktop.png) | ore, head, the tree, the plate of the one in hand, back, learn. The planet is away | a tile: in hand. Learn: learnt, if it can be, else it shakes and the line in the plate says why. Back: the turn, where undo stands |
 | A unit that is done, chosen [phone](interface/again-phone.png) [desktop](interface/again-desktop.png), too dear [phone](interface/again-dear-phone.png) [desktop](interface/again-dear-desktop.png) | with the skill Again: `twice` in place 1, the tag shows energy, the broken one if a unit goes dark for it. Rank up in 2 is dark until the unit may move | column: the unit is ready again. Too dear: `down`, dark, the tag off |
@@ -206,7 +206,7 @@ Phone and desktop for each. Tablet: [turn](interface/turn-tablet.png).
 - After 8 s without a tap or two wrong taps the last word of the ring stands in the line, until the next tap.
 - Pause on a picture narrower than 364: two rows. Sound, motion and rival stand behind, 84 higher; map at x = 0, again at 52, guide at 104.
 - A tap counts on a column from 8 above its top down to the lower edge. On pause: 44 × 44 CSS pixels.
-- Keys: Esc pause, Space end, Backspace undo, arrows turn the planet, M the whole planet and back, Tab goes through tiles that are raised, framed or have a sign, then through columns, Enter taps. Stolpen is won so in a test. The ring: Enter or Space goes on. On the skills: arrows go through the tree, Enter learns, Esc goes back. On the map: arrows go to the next planet in that direction, Enter plays, H plays hard.
+- Keys: Esc pause, Space end, Backspace undo, arrows turn the planet, M the whole planet and back, Tab goes through tiles that are raised, framed or have a sign, then through columns, Enter taps. First steps is won so in a test. The ring: Enter or Space goes on. On the skills: arrows go through the tree, Enter learns, Esc goes back. On the map: arrows go to the next planet in that direction, Enter plays, H plays hard.
 
 ## Motion
 
@@ -225,7 +225,7 @@ Only whole pixels, no blur, no fade. 12 pictures a second for what lives, up to 
 | A match opens | the whole planet 0.8 s, then down in 1.2 s, slow at both ends. Then the columns rise | |
 | Somebody speaks | the figure rises from the edge, then the plate stands there and the letters come. It sinks into the edge again. The columns have sunk | `rise`, `sink` |
 | The map | it follows the finger. A tap on a planet: it goes there, each picture a third of the way that is left | `follow` |
-| A system opens | after the win: the map goes there, light runs along the trunk and into the systems, 400 ms each, then their planets turn from shade to their colours | `climb` |
+| A galaxy opens | after the win: the map goes there, light runs along the trunk to it in 800 ms, then its planets turn from shade to their colours. Inside a galaxy light runs along the orbit in 400 ms | `climb` |
 | Skills | the columns sink, the planet goes, the tree stands there at once. Back: the other way | `sink`, `rise` |
 | A real scene in a plate | three steps of 0.8 s, 1.6 s still, again | |
 | Learnt | light climbs from its name to the next tile, 400 ms. Then the ring goes and the column of learn sinks | `climb`, `sink` |
@@ -247,8 +247,8 @@ Everything the game writes. Short, small words, two short sentences at most. One
 | Where | Words |
 |---|---|
 | Title | KRATERON |
-| Systems | Tuff, Flint, Amber, Galena, Granite, Obsidian, Gabbro, Krateron: kinds of rock, and the last one |
-| Planets | places with columns of rock, `docs/play.md`, "The planets". Their cards and all that the ring says stand there and in `crates/rules/levels` |
+| Galaxies | Tuff, Obsidian, Galena, Amber, Flint, Granite: kinds of rock, placeholders for the races of `docs/story.md` |
+| Planets | what one finds there, `docs/play.md`, "The planets". Their cards and all that the ring says stand there and in `crates/rules/levels` |
 | Columns outside a match | Play, Hard, Free, Map, Again, Easier, Learn |
 | End, the goal is met | Win |
 | Win, loss | {name} is yours, {name} is yellow, {name} is green, {name} is blue. Wider than w − 20: the name in a line of its own |

@@ -1,15 +1,47 @@
-# Amber. The form of the lines: `map.txt`.
+# Amber, the tether. The form of the lines: `map.txt`.
+# 35: a strip of rock, one tile wide, behind the rank 3. Rock feeds nobody: cut there, the strip is no
+# realm any more, and the rank 3 stands on nobody's land. Its first step out makes a realm of one tile, 1 energy
+# for the 2 it eats, and it goes dark.
 
-checked
+# A draft: the map of 33.
+level 51 The arrival
+coins 1
+par 6
+card A station on the way.|One base, one rival.
+say start Rank 2 walks into bases. His can take yours.
+say win You may go on. Two counters are open.
+planet 3
+allow unit
+skills red rank2 panels
+skills blue rank2
+learnt red panels
+learnt blue rank2
+spread 0
+goal land 60 turns 2
+stock red 5 0
+stock blue 4 5
+rival blue short hostility 80
+land 0-1 4 6-11 13 15-17 19 22-23 25 29 40-44 46 48 88
+red 9 42-44 88
+blue 0 10 16 4 17
+base 0 9
+drill 44
+spires 43 88
+red rank1 42-43 88
+blue rank1 4 16
+hard goal land 60 turns 3
+hard blue 0 4 10 16
+hard blue rank1 16
+hard blue rank2 4
+hard par 7
 
-level 36 Alcantara
-gives crossing
+level 36 Counter 1
 coins 1
 par 7
 was 22
 card Water between the lands.|Blue steps over it.
 say start He crosses one tile of water, you do not yet. A unit on your shore keeps him out.
-say win Crossing. One tile of water is no wall any more.
+say win The shore is yours. One counter less.
 planet 4
 allow unit
 skills red rank2 panels drill
@@ -34,14 +66,13 @@ hard red rank1 6
 hard skills red rank2 panels crossing drill
 hard par 8
 
-level 37 Reynisfjara
-gives again
+level 37 Counter 2
 coins 1
 par 10
 was 23
 card Blue moves twice when|he has the energy.
 say start Each second move costs him more. Take his panels and he slows down.
-say win Again. Spend energy, move twice.
+say win He was quick, you were there first. One counter less.
 planet 4
 allow unit
 skills red rank2 panels crossing drill
@@ -62,4 +93,36 @@ spires 29 47 51 65
 red rank1 11
 blue rank1 16
 hard stock blue 1 20
+hard par 12
+
+level 35 The last gate
+gives rank3
+coins 1
+par 7
+was 9
+card One rank 3 stands there.|Nothing you have beats it.
+say start Do not fight it. It eats 2 energy and 1 ore a turn. Cut the rock behind it.
+say win Rank 3 is yours. Feed it well.
+planet 4
+allow unit
+skills red rank2 panels drill
+skills blue rank2 rank3
+learnt red rank2
+learnt blue rank2 rank3
+spread 0
+goal land 60 turns 3
+stock red 12 8
+stock blue 0 4
+rival blue short hostility 60
+land 0 2 4 5 7-21 23-26 29 32 35 45 46 55 58 60-62 65 68
+red 0 5 8-13 15
+blue 2 7 16-21 23 29 32 55 58
+base 9 23
+spires 2 7 19
+red rank1 5 12
+blue rank3 7
+blue rank1 21 23
+hard blue rank3 7 23
+hard blue rank1 21
+hard stock blue 2 4
 hard par 12

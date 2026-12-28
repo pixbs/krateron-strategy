@@ -1,8 +1,6 @@
-# Granite. The form of the lines: `map.txt`.
+# Granite, the desert fortress. The form of the lines: `map.txt`.
 
-checked
-
-level 40 Detunata
+level 40 The outer wall
 gives tower
 coins 1
 par 7
@@ -36,7 +34,38 @@ hard red rank1 10
 hard blue rank1 16 20 22
 hard par 10
 
-level 41 Tojinbo
+level 44 The back door
+coins 2
+par 17
+was 14
+card A ring around a sea.|One wide way, one thin.
+say start He comes over the wide way. The thin one is yours to close.
+say win Both ways are yours, the wide one and the thin one.
+planet 5
+allow unit
+skills red rank2 panels drill
+skills blue rank2 tower
+learnt red rank2
+learnt blue rank2 tower
+spread 10
+goal land 60 turns 3
+stock red 8 8
+stock blue 5 8
+rival blue greedy hostility 40
+land 0-3 6 9 14 17-32 36-37 41-42 45-46 48 50 77 81-87 93-95 97-107 164 183 222-223 225-227 229-233
+red 26-28 30-31
+blue 97-98 100-101 103
+base 27 101
+tower 14
+spires 0 20 32 50 84 93 183
+red rank1 28
+blue rank1 97-98
+hard skills blue rank2 panels crossing tower
+hard learnt blue rank2 panels crossing tower
+hard stock blue 1 8
+hard par 21
+
+level 41 The heart
 gives high
 coins 1
 par 11

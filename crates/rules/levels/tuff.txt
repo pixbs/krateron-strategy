@@ -1,7 +1,7 @@
-# Tuff. The form of the lines: `map.txt`.
+# Tuff, home. The form of the lines: `map.txt`.
 checked
 
-level 31 Stolpen
+level 31 First steps
 gives rank2
 coins 1
 par 4
@@ -34,7 +34,7 @@ hard stock red 8 5
 hard stock blue 0 5
 hard par 2
 
-level 32 Garni
+level 32 The closed gate
 gives panels
 coins 1
 par 6
@@ -70,7 +70,7 @@ hard stock red 1 1
 hard stock blue 4 5
 hard blue rank1 5 29
 
-level 33 Fingal
+level 33 The other leader
 gives drill
 coins 1
 par 6
@@ -80,7 +80,7 @@ say start Rank 2 walks into bases. His can take yours.
 say start Learn it here too, raise a unit, and take his base first.
 say start Your drill turns 3 energy into 2 ore. You know Panels here: each feeds two.
 say base Your base fell. A new one stands, poorer. Guard it.
-say win Three planets sing. The drill is yours, and four ways are open.
+say win Three planets sing. The drill is yours, and the way on is open.
 planet 3
 allow unit
 skills red rank2 panels

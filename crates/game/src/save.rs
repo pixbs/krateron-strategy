@@ -6,7 +6,7 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::fmt;
 
 use planet::build::world::{Race, Races};
-use rules::{Command, FREE, Free, Level, Skill, State, planets, systems};
+use rules::{Command, FREE, Free, GIFTS, Galaxy, Level, Skill, State, galaxies, planets};
 
 use crate::match_::{Match, PLAYER, Terms, find, played};
 use crate::score::Score;
@@ -22,6 +22,10 @@ pub struct Save {
     pub won: BTreeMap<u32, State>,
     /// Skills that were found where another planet gives them now: nobody loses one when a gift moves.
     pub kept: BTreeSet<Skill>,
+    /// The same for parts of free play and the end of the story.
+    pub parts: BTreeSet<&'static str>,
+    /// The planets that were open on the map before the galaxies and stay so.
+    pub open: BTreeSet<u32>,
     /// The planets that wins have opened, until the map has shown them. Not in the text.
     pub opened: Vec<u32>,
     pub playing: Option<Match>,
@@ -64,6 +68,8 @@ impl Default for Save {
             hard: BTreeMap::new(),
             won: BTreeMap::new(),
             kept: BTreeSet::new(),
+            parts: BTreeSet::new(),
+            open: BTreeSet::new(),
             opened: Vec::new(),
             playing: None,
             free,
@@ -77,7 +83,7 @@ impl Save {
         let mut save = Save::default();
         let mut open: Option<(&str, &str, Vec<&str>)> = None;
         let mut found = None;
-        let mut old = true;
+        let (mut old, mut before) = (true, true);
         for line in text.lines() {
             let (key, value) = line.split_once(' ').unwrap_or((line, ""));
             match (key, &mut open) {
@@ -89,6 +95,10 @@ impl Save {
                 }
                 (_, Some((_, _, lines))) => lines.push(line),
                 ("rules", _) => old = false,
+                ("map", _) => before = false,
+                ("open", _) => {
+                    save.open = value.split(' ').filter_map(|id| id.parse().ok()).collect();
+                }
                 ("sound", _) => save.settings.sound = value != "off",
                 ("motion", _) => save.settings.motion = on(value),
                 ("rival", _) => {
@@ -106,6 +116,8 @@ impl Save {
                 _ => {}
             }
         }
+        let words = || found.iter().flat_map(|words| words.split_whitespace());
+        save.parts = GIFTS.into_iter().filter(|part| words().any(|word| word == *part)).collect();
         save.kept = match found {
             Some(words) => words.split_whitespace().filter_map(|word| word.parse().ok()).collect(),
             // Without that line it is from the time when these two gave the other's skill.
@@ -116,7 +128,36 @@ impl Save {
                 won.map(|(_, skill)| *skill).collect()
             }
         };
+        if before {
+            save.take_over();
+        }
         save
+    }
+
+    /// From the map of eight systems: what its planets gave and which of them were open.
+    fn take_over(&mut self) {
+        let won: Vec<u32> = EIGHT
+            .iter()
+            .flat_map(|(_, planets)| planets.iter().map(|(id, _)| *id))
+            .filter(|id| match find(planets(), *id) {
+                Some(planet) => self.has_won(planet),
+                None => self.best.contains_key(id) || self.hard.contains_key(id),
+            })
+            .collect();
+        for (needs, planets) in EIGHT {
+            let mut open = needs <= won.len();
+            for (id, gift) in planets {
+                if won.contains(id) {
+                    match gift.parse() {
+                        Ok(skill) => drop(self.kept.insert(skill)),
+                        Err(_) => self.parts.extend(GIFTS.into_iter().find(|part| part == gift)),
+                    }
+                } else if open && find(rules::planets(), *id).is_some() {
+                    self.open.insert(*id);
+                }
+                open &= won.contains(id);
+            }
+        }
     }
 
     fn close(&mut self, key: &str, head: &str, lines: &[&str], levels: &[Level], old: bool) {
@@ -147,21 +188,48 @@ impl Save {
         self.won.get(&planet.id).unwrap_or(&planet.first)
     }
 
-    /// Whether this planet of the map can be played: its system is open, and the planet before it is won.
+    /// Whether this planet of the map can be played: those before it are won, or its galaxy is open.
     pub fn is_open(&self, planet: &Level) -> bool {
-        let won = |id: &u32| find(planets(), *id).is_some_and(|planet| self.has_won(planet));
-        let wins = planets().iter().filter(|planet| self.has_won(planet)).count();
-        let open = systems().iter().any(|system| {
-            let place = system.planets.iter().position(|id| *id == planet.id);
-            place.is_some_and(|at| system.needs <= wins && (at == 0 || won(&system.planets[at - 1])))
-        });
-        open || self.has_won(planet)
+        let galaxy = || galaxies().iter().find(|galaxy| galaxy.planets.contains(&planet.id));
+        let open = match &planet.after[..] {
+            [] => galaxy().is_some_and(|galaxy| self.galaxies_won(galaxy) >= galaxy.needs),
+            after => after.iter().all(|id| self.has_won_number(*id)),
+        };
+        open || self.open.contains(&planet.id) || self.has_won(planet)
     }
 
-    /// What the won planets gave, each by its word: skills, parts of free play, the end.
+    /// How many of the galaxies that open this one are won.
+    pub fn galaxies_won(&self, galaxy: &Galaxy) -> usize {
+        let won = |one: &&Galaxy| galaxy.after.contains(&one.id) && self.has_won_number(one.last());
+        galaxies().iter().filter(won).count()
+    }
+
+    fn has_won_number(&self, id: u32) -> bool {
+        find(planets(), id).is_some_and(|planet| self.has_won(planet))
+    }
+
+    /// What the won planets gave, each by its word: skills, parts of free play. The end comes with the last galaxy.
     pub fn given(&self) -> Vec<&'static str> {
         let won = planets().iter().filter(|planet| self.has_won(planet));
-        won.filter_map(|planet| planet.gives.as_deref()).collect()
+        let mut given: Vec<_> = won.filter_map(|planet| planet.gives.as_deref()).collect();
+        let end = galaxies().iter().all(|galaxy| self.has_won_number(galaxy.last()));
+        let more = self.parts.iter().copied().chain(end.then_some("end"));
+        for word in more {
+            if !given.contains(&word) {
+                given.push(word);
+            }
+        }
+        given
+    }
+
+    /// The coins of a planet that is not on the map now.
+    pub fn coins_kept(&self) -> u32 {
+        let (id, coins) = AWAY;
+        let [best, hard] = [&self.best, &self.hard].map(|list| list.contains_key(&id));
+        if find(planets(), id).is_some() {
+            return 0;
+        }
+        u32::from(best || hard) * coins + u32::from(hard)
     }
 
     /// The skills among it, in the order of the tree.
@@ -182,6 +250,7 @@ impl Save {
             planets().iter().filter(|planet| save.is_open(planet)).map(|planet| planet.id).collect()
         };
         let (coins, given, before) = (self.coins(), self.given(), open(self));
+        let found = self.found();
         let best = self.best.get(&id).max(self.hard.get(&id));
         let better = match par {
             Some(_) => best.is_none_or(|best| score.points() > *best),
@@ -197,7 +266,9 @@ impl Save {
             *kept = score.points().max(*kept);
         }
         self.opened.extend(open(self).iter().filter(|id| !before.contains(id)));
-        let gives = self.given().into_iter().find(|word| !given.contains(word));
+        let gives = self.given().into_iter().find(|word| {
+            !given.contains(word) && word.parse().ok().is_none_or(|skill: Skill| !found.contains(&skill))
+        });
         Some(Win { score, coins: self.coins() - coins, gives })
     }
 }
@@ -206,8 +277,24 @@ impl Save {
 fn points(value: &str) -> Option<(u32, u32)> {
     let (id, points) = value.split_once(' ')?;
     let (id, points) = (id.parse().ok()?, points.parse().ok()?);
-    (find(planets(), id).is_some() && (10..=100).contains(&points)).then_some((id, points))
+    ((id == AWAY.0 || find(planets(), id).is_some()) && (10..=100).contains(&points)).then_some((id, points))
 }
+
+/// The planet that waits for a later galaxy, and its coins.
+const AWAY: (u32, u32) = (46, 2);
+
+/// The map before the line `map`: how many planets had to be won for a system, its planets in the order they
+/// opened, and what each gave.
+const EIGHT: [(usize, &[(u32, &str)]); 8] = [
+    (0, &[(31, "rank2"), (32, "panels"), (33, "drill")]),
+    (3, &[(34, ""), (35, "rank3")]),
+    (3, &[(36, "crossing"), (37, "again")]),
+    (3, &[(38, "harvest"), (39, "deep")]),
+    (3, &[(40, "tower"), (41, "high")]),
+    (7, &[(42, "free"), (43, "size6")]),
+    (7, &[(44, "rivals3"), (45, "sharp3")]),
+    (13, &[(46, "end")]),
+];
 
 /// A skill of the time before the line `rules`. No level has it any more.
 const GUARD: &str = " guard";
@@ -288,12 +375,18 @@ impl fmt::Display for Save {
         writeln!(f, "rival {}", self.settings.rival)?;
         writeln!(f, "free {}", self.free.number())?;
         writeln!(f, "rules 2")?;
+        writeln!(f, "map 2")?;
+        if !self.open.is_empty() {
+            writeln!(f, "open{}", self.open.iter().map(|id| format!(" {id}")).collect::<String>())?;
+        }
         if !self.heard.is_empty() {
             writeln!(f, "heard{}", self.heard.iter().map(|word| format!(" {word}")).collect::<String>())?;
         }
-        let found = self.found();
+        let skills = self.found().into_iter().map(|skill| skill.to_string());
+        let parts = self.given().into_iter().filter(|word| GIFTS.contains(word)).map(String::from);
+        let found: Vec<String> = skills.chain(parts).collect();
         if !found.is_empty() {
-            writeln!(f, "found{}", found.iter().map(|skill| format!(" {skill}")).collect::<String>())?;
+            writeln!(f, "found {}", found.join(" "))?;
         }
         for (key, list) in [("best", &self.best), ("hard", &self.hard)] {
             list.iter().try_for_each(|(planet, points)| writeln!(f, "{key} {planet} {points}"))?;
@@ -466,9 +559,11 @@ mod tests {
             assert_eq!((win.score.points(), win.coins), (94, planet.coins));
             gifts.extend(win.gives);
         }
-        assert_eq!((gifts.len(), save.coins()), (15, 21));
+        assert_eq!((gifts.len(), save.coins()), (12, 25));
         save.opened.sort_unstable();
-        assert!(save.opened.iter().copied().eq(32..=46), "each opened once: {:?}", save.opened);
+        let all = (32..=45).chain(47..=52);
+        assert!(save.opened.iter().copied().eq(all), "each opened once: {:?}", save.opened);
+        assert!(save.given().contains(&"end"), "every galaxy is won");
         for (hard, lost, coins) in [(true, 3, 1), (true, 0, 0), (false, 1, 0), (false, 9, 0)] {
             for planet in planets() {
                 let win = win(&mut save, planet, hard, lost);
@@ -476,7 +571,7 @@ mod tests {
             }
         }
         let read = Save::read(&save.to_string(), &[]);
-        assert_eq!(read.coins(), 37);
+        assert_eq!(read.coins(), 46);
         for planet in planets() {
             assert_eq!((read.best[&planet.id], read.hard[&planet.id]), (97, 100));
             assert_eq!(read.stands(planet).lost[0], 0, "as the best match left it");
@@ -498,15 +593,55 @@ mod tests {
         assert_eq!(found(&new.to_string()), [Rank2], "who begins now finds the panels on Garni");
     }
 
+    /// The planets of the map that can be played.
+    fn open(save: &Save) -> Vec<u32> {
+        planets().iter().filter(|planet| save.is_open(planet)).map(|planet| planet.id).collect()
+    }
+
     #[test]
-    fn four_systems_open_after_the_first() {
-        let open = |text: &str| -> Vec<u32> {
-            let save = Save::read(text, &[]);
-            planets().iter().filter(|planet| save.is_open(planet)).map(|planet| planet.id).collect()
+    fn a_galaxy_opens_the_next_and_two_of_three_the_last() {
+        let open = |won: &[u32]| {
+            let won: String = won.iter().map(|id| format!("best {id} 90\n")).collect();
+            open(&Save::read(&format!("map 2\n{won}"), &[]))
         };
-        assert_eq!(open(""), [31]);
-        assert_eq!(open("best 31 90\n"), [31, 32]);
-        assert_eq!(open("best 31 90\nbest 32 90\nbest 33 90\n"), [31, 32, 33, 34, 36, 38, 40]);
-        assert_eq!(open("best 31 9\nbest 99 90\nbest\nbest 31\n"), [31], "no such score, no such planet");
+        assert_eq!(open(&[]), [31]);
+        assert_eq!(open(&[31]), [31, 32]);
+        let home = [31, 32, 33];
+        assert_eq!(open(&home), [31, 32, 33, 47]);
+        assert_eq!(open(&[&home[..], &[47]].concat()), [31, 32, 33, 47, 34, 48], "two in any order");
+        assert_eq!(open(&[&home[..], &[47, 48]].concat()), [31, 32, 33, 47, 34, 48]);
+        let keep = [&home[..], &[47, 48, 34, 49]].concat();
+        assert_eq!(open(&keep), [31, 32, 33, 47, 34, 48, 49, 38, 39, 51, 52]);
+        let one = [&keep[..], &[38, 39, 50]].concat();
+        assert!(!open(&one).contains(&40));
+        let two = [&one[..], &[52, 42, 43, 45]].concat();
+        assert!(open(&two).ends_with(&[40, 44]) && !open(&two).contains(&36));
+        assert_eq!(Save::read("best 31 9\nbest 99 90\nbest\nbest 31\n", &[]).best.len(), 0, "no such one");
+    }
+
+    /// Saves from the map of eight systems.
+    #[test]
+    fn nothing_is_lost_when_the_galaxies_come() {
+        let old = |won: &[u32]| -> String { won.iter().map(|id| format!("best {id} 90\n")).collect() };
+        let twice = |text: &str| Save::read(&Save::read(text, &[]).to_string(), &[]);
+        // After Tuff four systems were open.
+        let save = twice(&old(&[31, 32, 33]));
+        assert_eq!(open(&save), [31, 32, 33, 47, 34, 38, 36, 40]);
+        // Seven planets won, one of them hard, and Free play found.
+        let won = [31, 32, 33, 36, 37, 38, 39, 42];
+        let text = format!("rules 2\nfound rank2 crossing\n{}hard 39 80\n", old(&won));
+        let save = twice(&text);
+        assert!([34, 40, 43, 44].iter().all(|id| open(&save).contains(id)), "{:?}", open(&save));
+        use Skill::{Again, Crossing, Deep, Drill, Harvest, Panels, Rank2};
+        let mut skills = save.found();
+        skills.sort_unstable();
+        let mut all = [Rank2, Panels, Drill, Crossing, Again, Harvest, Deep];
+        all.sort_unstable();
+        assert_eq!(skills, all);
+        assert!(save.given().contains(&"free") && save.given().contains(&"size6"));
+        assert_eq!(save.coins(), 10);
+        // The planet that is not on the map any more.
+        let save = twice(&format!("{}hard 46 70\n", old(&[46])));
+        assert_eq!((save.coins(), save.given()), (3, vec!["end"]));
     }
 }

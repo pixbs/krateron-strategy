@@ -760,6 +760,7 @@ mod tests {
         shared.screen = Screen { width: 1170, height: 2532, density: 3., covered: [47., 0., 34., 0.] };
         shared.still = true;
         shared.save.won = campaign().into_iter().map(|level| (level.id, level.first)).collect();
+        shared.save.parts = rules::GIFTS.into();
         let picture = shared.screen.picture();
         (open(Go::Free, &shared), shared, picture)
     }
@@ -832,7 +833,7 @@ mod tests {
     #[test]
     fn the_map_leads_there_and_the_first_column_back() {
         let (mut place, mut shared, mut picture) = begin();
-        shared.save.best.insert(42, 80);
+        shared.save.best.insert(49, 80);
         press(&mut place, &mut shared, "Another planet");
         let chosen = place.said(&shared);
         for (name, to) in [("Map", Go::Map), ("Free", Go::Free), ("Map", Go::Map)] {
@@ -879,6 +880,7 @@ mod tests {
     fn after(title: &str, itself: bool) -> (Box<dyn Place>, Shared) {
         let (_, mut shared, _) = begin();
         shared.save.won.clear();
+        shared.save.parts.clear();
         let last = planets().iter().position(|planet| planet.title == title).unwrap();
         for planet in &planets()[..last + usize::from(itself)] {
             shared.save.best.insert(planet.id, 60);
@@ -900,48 +902,51 @@ mod tests {
     }
 
     #[test]
-    fn svartifoss_opens_free_play() {
-        let (mut place, mut shared) = after("Svartifoss", false);
+    fn the_stolen_base_opens_free_play() {
+        let (mut place, mut shared) = after("The stolen base", false);
         press(&mut place, &mut shared, "Play");
-        assert_eq!(place.said(&shared), ["Free play, 411 0001", "Win Svartifoss first."]);
+        assert_eq!(place.said(&shared), ["Free play, 411 0001", "Win The stolen base first."]);
         assert_eq!(around(&mut place, &mut shared, "Size"), ["Size 4"]);
         assert_eq!(place.said(&shared), ["Free play, 411 0001"], "the words go with the next tap");
-        assert_eq!(typed("Svartifoss", false, "4"), ["Free play, --- ----", "Win Svartifoss first."]);
+        assert_eq!(
+            typed("The stolen base", false, "4"),
+            ["Free play, --- ----", "Win The stolen base first."]
+        );
 
-        let (mut place, mut shared) = after("Svartifoss", true);
+        let (mut place, mut shared) = after("The stolen base", true);
         assert_eq!(around(&mut place, &mut shared, "Size"), ["Size 4", "Size 5"]);
         press(&mut place, &mut shared, "Size 4");
         assert_eq!(around(&mut place, &mut shared, "Rivals"), ["Rivals 1", "Rivals 2"]);
         assert_eq!(around(&mut place, &mut shared, "Sharp"), ["Sharp 1", "Sharp 2"]);
-        assert_eq!(typed("Svartifoss", true, "5220471"), ["Free play, 522 0471"]);
+        assert_eq!(typed("The stolen base", true, "5220471"), ["Free play, 522 0471"]);
     }
 
     #[test]
-    fn postpile_gives_size_6() {
-        assert_eq!(typed("Postpile", false, "6"), ["Free play, --- ----", "Win Postpile first."]);
-        assert_eq!(typed("Postpile", true, "6220471"), ["Free play, 622 0471"]);
-        let (mut place, mut shared) = after("Postpile", true);
+    fn the_garden_gives_size_6() {
+        assert_eq!(typed("The garden", false, "6"), ["Free play, --- ----", "Win The garden first."]);
+        assert_eq!(typed("The garden", true, "6220471"), ["Free play, 622 0471"]);
+        let (mut place, mut shared) = after("The garden", true);
         assert_eq!(around(&mut place, &mut shared, "Size"), ["Size 4", "Size 5", "Size 6"]);
     }
 
     #[test]
-    fn aldeyjar_gives_a_third_rival() {
-        assert_eq!(typed("Aldeyjar", false, "53"), ["Free play, 5-- ----", "Win Aldeyjar first."]);
-        assert_eq!(typed("Aldeyjar", true, "5320471"), ["Free play, 532 0471"]);
+    fn the_terrace_gives_a_third_rival() {
+        assert_eq!(typed("The terrace", false, "53"), ["Free play, 5-- ----", "Win The terrace first."]);
+        assert_eq!(typed("The terrace", true, "5320471"), ["Free play, 532 0471"]);
         for (itself, rivals) in [(false, 2), (true, 3)] {
-            let (mut place, mut shared) = after("Aldeyjar", itself);
+            let (mut place, mut shared) = after("The terrace", itself);
             press(&mut place, &mut shared, "Size 4");
             assert_eq!(around(&mut place, &mut shared, "Rivals").len(), rivals);
         }
     }
 
     #[test]
-    fn jusangjeolli_gives_the_sharpest_rivals() {
-        let refused = ["Free play, 52- ----", "Win Jusangjeolli first."];
-        assert_eq!(typed("Jusangjeolli", false, "523"), refused);
-        assert_eq!(typed("Jusangjeolli", true, "5230471"), ["Free play, 523 0471"]);
+    fn the_best_view_gives_the_sharpest_rivals() {
+        let refused = ["Free play, 52- ----", "Win The best view first."];
+        assert_eq!(typed("The best view", false, "523"), refused);
+        assert_eq!(typed("The best view", true, "5230471"), ["Free play, 523 0471"]);
         for (itself, sharp) in [(false, 2), (true, 3)] {
-            let (mut place, mut shared) = after("Jusangjeolli", itself);
+            let (mut place, mut shared) = after("The best view", itself);
             assert_eq!(around(&mut place, &mut shared, "Sharp").len(), sharp);
         }
     }

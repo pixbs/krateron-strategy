@@ -1,11 +1,11 @@
-//! The map: the systems of the campaign on a trunk of light, their planets, and what each of them gives.
+//! The map: the galaxies of the campaign on a trunk of light, their planets, and what each of them gives.
 
 use std::f64::consts::TAU;
 
 use kit::column::{self, Column, Piece, State as Look, Tag};
 use kit::sprite::{Look as Tones, Paint, Sheet, Sprite};
 use kit::{Picture, Tone, motion, plate, text};
-use rules::{Cover, Level, Skill, State, System, Tile, TileId, neighbours, planets, systems};
+use rules::{Cover, Galaxy, Level, Skill, State, Tile, TileId, galaxies, neighbours, planets};
 
 use crate::ball::{self, Ball, Spot};
 use crate::free::{Finger, NEARER, RADIUS, SUNK, eased, inside, nearer, races};
@@ -20,22 +20,16 @@ use crate::save::Save;
 use crate::scenes::Scene;
 use crate::{Control, Input, Key, Sound};
 
-/// Where each system stands: left of the trunk or above it, on it, right or below, and how far along it. Upright in
-/// pixels above the plate, lying in pixels of a picture that is 480 wide.
-const UPRIGHT: [[i32; 2]; 8] =
-    [[0, 66], [-1, 164], [1, 164], [-1, 271], [1, 271], [-1, 405], [1, 405], [0, 537]];
-const LYING: [[i32; 2]; 8] =
-    [[0, 54], [-1, 152], [1, 152], [-1, 250], [1, 250], [-1, 354], [1, 354], [0, 446]];
-/// The gates, and where the trunk begins and ends.
-const GATES: [[i32; 3]; 2] = [[125, 309, 475], [121, 303, 392]];
-const TRUNK: [[i32; 2]; 2] = [[95, 490], [90, 420]];
-/// So long is the map from its first pixel to its last.
-const LONG: [i32; 2] = [588, 480];
+/// Pixels from the end of the map to the middle of the first galaxy, and from one to the next. Upright, lying.
+const FIRST: [i32; 2] = [90, 78];
+const NEXT: [i32; 2] = [192, 166];
+/// The two radii of an orbit.
+const ORBIT: [[f64; 2]; 2] = [[52., 50.], [48., 48.]];
 /// From one coin to the next.
 const COIN: i32 = 9;
 /// Pixels from the tip to the foot of the point that says there is more.
 const POINT: i32 = 6;
-/// Milliseconds the light takes along the trunk, and then into a system.
+/// Milliseconds the light takes to a planet. To a galaxy it takes twice as long.
 const LIGHT: f64 = 400.;
 /// So far below the edge a column has nothing left to see.
 const GONE: i32 = 50;
@@ -66,9 +60,7 @@ enum Stands {
 
 struct World {
     level: &'static Level,
-    /// Its system, and its place in it.
-    system: usize,
-    place: usize,
+    galaxy: usize,
     stands: Stands,
     /// As its ball shows it.
     state: State,
@@ -94,6 +86,7 @@ struct Leaves {
 pub(crate) struct Map {
     worlds: Vec<World>,
     coins: u32,
+    all_coins: u32,
     free: bool,
     /// The planet in hand, and the one the map comes from.
     hand: usize,
@@ -125,57 +118,40 @@ struct Plan {
     /// What is seen of the map, and the plate of the planet in hand.
     window: [i32; 4],
     plate: [i32; 4],
-    /// The trunk: where it lies, and a place along it.
+    /// Where the trunk lies, and the suns on it.
     middle: i32,
-    systems: Vec<[i32; 2]>,
+    suns: Vec<[i32; 2]>,
     /// The middle of each planet and its radius.
     planets: Vec<[i32; 3]>,
     /// How far the map can be pulled.
     most: i32,
 }
 
-/// The two radii of the orbit of a system.
-fn orbit(upright: bool, system: usize) -> [f64; 2] {
-    match (upright, system) {
-        (true, 0) => [46., 28.],
-        (true, _) => [40., 22.],
-        (false, 0) => [34., 26.],
-        (false, _) => [30., 20.],
+/// Where a planet stands on the orbit of its galaxy, in degrees, clockwise from the right: the entrance where the light
+/// comes in, the final planet where it goes on, the others at the sides.
+fn turn(upright: bool, level: &Level) -> f64 {
+    let (first, sides, last) = if upright { (90., [180., 0.], -90.) } else { (180., [-90., 90.], 0.) };
+    let galaxy = &galaxies()[of(level)];
+    let begins = |level: &&Level| level.after.is_empty() && galaxy.planets.contains(&level.id);
+    let entrance = planets().iter().find(begins).filter(|_| planets().iter().filter(begins).count() == 1);
+    let is_entrance = |id: &u32| entrance.is_some_and(|entrance| entrance.id == *id);
+    let mut between = galaxy.planets.iter().filter(|id| **id != galaxy.last() && !is_entrance(id));
+    match between.position(|id| *id == level.id) {
+        Some(at) => sides[at % 2],
+        None if level.id == galaxy.last() => last,
+        None => first,
     }
 }
 
-/// Where a planet stands on the orbit of its system, in degrees, clockwise from the right.
-fn turn(upright: bool, system: usize, place: usize) -> f64 {
-    let all = match (upright, system) {
-        (true, 0) => [200., 90., -20.],
-        (true, 1 | 3 | 5) => [205., 62., 0.],
-        (true, _) => [118., -25., 0.],
-        (false, 0) => [195., 95., -35.],
-        (false, _) => [188., -8., 0.],
-    };
-    all[place]
-}
-
-fn on_orbit(upright: bool, system: usize, [x, y]: [i32; 2], degrees: f64) -> [i32; 2] {
-    let ([wide, high], (sin, cos)) = (orbit(upright, system), degrees.to_radians().sin_cos());
+fn on_orbit(upright: bool, [x, y]: [i32; 2], degrees: f64) -> [i32; 2] {
+    let ([wide, high], (sin, cos)) = (ORBIT[usize::from(!upright)], degrees.to_radians().sin_cos());
     [x + (wide * cos).round() as i32, y + (high * sin).round() as i32]
 }
 
-/// The planets of the map with their systems and their places in them.
-fn worlds() -> impl Iterator<Item = (&'static Level, usize, usize)> {
-    let places = systems()
-        .iter()
-        .enumerate()
-        .flat_map(|(system, one)| (0..one.planets.len()).map(move |place| (system, place)));
-    planets().iter().zip(places).map(|(level, (system, place))| (level, system, place))
-}
-
-/// How many planets must be won for each gate.
-fn gates() -> [usize; 3] {
-    let mut needs: Vec<usize> =
-        systems().iter().map(|system| system.needs).filter(|needs| *needs > 0).collect();
-    needs.dedup();
-    needs.try_into().expect("the map has three gates")
+/// The galaxy of a planet of the map.
+fn of(level: &Level) -> usize {
+    let holds = |galaxy: &Galaxy| galaxy.planets.contains(&level.id);
+    galaxies().iter().position(holds).expect("every planet of the map has a galaxy")
 }
 
 impl Plan {
@@ -191,36 +167,20 @@ impl Plan {
             ([0, 20, width, y - 20], [60, y, width - 174, 60])
         };
         let middle = if upright { width / 2 } else { window[1] + (window[3] - 9) / 2 };
-        let mut plan = Self { upright, window, plate, middle, systems: vec![], planets: vec![], most: 0 };
-        let beside = if upright { 68 } else { (49 + (window[3] - 217) / 2).clamp(35, 60) };
-        plan.systems = (if upright { UPRIGHT } else { LYING })
-            .map(|[side, along]| {
-                let [x, y] = plan.along(along);
-                if upright { [x + side * beside, y] } else { [x, y + side * beside] }
-            })
-            .into();
-        let planet = |(level, system, place): (&Level, usize, usize)| {
-            let [x, y] = plan.systems[system];
-            if systems()[system].planets.len() == 1 {
-                return [x, y, if upright { 26 } else { 22 }];
-            }
-            let [x, y] = on_orbit(upright, system, [x, y], turn(upright, system, place));
+        let mut plan = Self { upright, window, plate, middle, suns: vec![], planets: vec![], most: 0 };
+        let which = usize::from(!upright);
+        let along = |i: usize| FIRST[which] + i as i32 * NEXT[which];
+        let end = window[1] + window[3];
+        let sun = |i| if upright { [middle, end - along(i)] } else { [along(i), middle] };
+        plan.suns = (0..galaxies().len()).map(sun).collect();
+        let planet = |level: &Level| {
+            let [x, y] = on_orbit(upright, plan.suns[of(level)], turn(upright, level));
             [x, y, 2 * level.first.n as i32 + if upright { 7 } else { 5 }]
         };
-        plan.planets = worlds().map(planet).collect();
-        let long = LONG[usize::from(!upright)] - if upright { window[3] } else { width };
+        plan.planets = planets().iter().map(planet).collect();
+        let long = along(galaxies().len() - 1) + FIRST[which] - if upright { window[3] } else { width };
         plan.most = long.max(0);
         plan
-    }
-
-    /// A place on the trunk.
-    fn along(&self, along: i32) -> [i32; 2] {
-        let [_, top, width, height] = self.window;
-        if self.upright {
-            [self.middle, top + height - along]
-        } else {
-            [along * width.max(480) / 480, self.middle]
-        }
     }
 
     /// Whether the plate has room for words beside what the planet gives.
@@ -240,34 +200,35 @@ impl Plan {
         if self.upright { [0, at] } else { [-at, 0] }
     }
 
-    /// Pulled by the least that shows all of a system.
-    fn bring(&self, at: f64, system: usize) -> f64 {
-        let ([x, y], [_, top, width, height]) = (self.systems[system], self.window);
-        let (least, most) =
-            if self.upright { (top + 46 - y, top + height - 60 - y) } else { (x + 54 - width, x - 54) };
-        at.max(least.into()).min(most.into()).clamp(0., self.most.into())
+    /// Pulled by the least that shows this planet and, where there is room, its whole galaxy.
+    fn bring(&self, at: f64, planet: usize) -> f64 {
+        let [_, top, width, height] = self.window;
+        let sun = self.suns[of(&planets()[planet])];
+        let [x, y, radius] = self.planets[planet];
+        let pull = |at: f64, [x, y]: [i32; 2], before: i32, behind: i32| {
+            let (least, most) = if self.upright {
+                (top + before - y, top + height - behind - y)
+            } else {
+                (x + behind - width, x - before)
+            };
+            at.max(least.into()).min(most.into())
+        };
+        let at = pull(at, sun, FIRST[usize::from(!self.upright)] - 14, FIRST[usize::from(!self.upright)]);
+        pull(at, [x, y], radius + 10, radius + 24).clamp(0., self.most.into())
     }
-}
-
-/// Where the light ends that so many wins bring: at the first gate that is closed.
-fn lit(upright: bool, wins: usize) -> i32 {
-    let which = usize::from(!upright);
-    let closed = gates().iter().position(|needs| *needs > wins);
-    closed.map_or(TRUNK[which][1], |gate| GATES[which][gate])
 }
 
 impl News {
-    /// The systems that opened.
-    fn systems(&self) -> impl Iterator<Item = usize> {
-        worlds()
-            .enumerate()
-            .filter(|(i, (.., place))| *place == 0 && self.planets.contains(i))
-            .map(|(_, one)| one.1)
+    /// Whether this galaxy has just opened.
+    fn opens(&self, galaxy: usize) -> bool {
+        let begins = |level: &Level| level.after.is_empty() && of(level) == galaxy;
+        self.planets.iter().any(|planet| begins(&planets()[*planet]))
     }
 
-    /// Until this planet has its colours.
-    fn long(&self, place: usize) -> f64 {
-        if place == 0 { 2. * LIGHT } else { LIGHT }
+    /// Whether this planet still waits for its colours.
+    fn hides(&self, planet: usize) -> bool {
+        let long = if planets()[planet].after.is_empty() { 2. * LIGHT } else { LIGHT };
+        self.planets.contains(&planet) && self.ms < long
     }
 
     fn done(&self) -> bool {
@@ -275,13 +236,24 @@ impl News {
     }
 }
 
-/// How a closed planet of this system can be opened.
-fn how(save: &Save, system: &System, place: usize) -> String {
-    let wins = planets().iter().filter(|planet| save.has_won(planet)).count();
-    if wins < system.needs {
-        return format!("Win {} planets.|You have {wins}.", system.needs);
+/// How a closed planet can be opened.
+fn how(save: &Save, level: &Level) -> String {
+    let galaxy = &galaxies()[of(level)];
+    let title = |id: &u32| planets().iter().find(|planet| planet.id == *id).map(|planet| &planet.title[..]);
+    if !level.after.is_empty() {
+        let won = |id: &&u32| planets().iter().any(|planet| planet.id == **id && save.has_won(planet));
+        let missing: Vec<&str> = level.after.iter().filter(|id| !won(id)).filter_map(title).collect();
+        return format!("Win {} first.", missing.join(" and "));
     }
-    first(system.planets[place - 1])
+    let before: Vec<&Galaxy> = galaxies().iter().filter(|one| galaxy.after.contains(&one.id)).collect();
+    match before[..] {
+        [one] => first(one.last()),
+        _ => {
+            let names: Vec<&str> = before.iter().map(|one| one.title.as_str()).collect();
+            let (needs, won) = (galaxy.needs, save.galaxies_won(galaxy));
+            format!("Win {needs} of {}.|You have {won}.", names.join(", "))
+        }
+    }
 }
 
 /// What has to be won, by the number of the planet.
@@ -298,8 +270,8 @@ fn next(shared: &Shared) -> usize {
         return left;
     }
     let opened: Vec<usize> = save.opened.iter().filter_map(|id| place(*id)).collect();
-    let system = |i: &&usize| systems().iter().any(|system| system.planets[0] == planets()[**i].id);
-    if let Some(new) = opened.iter().find(system).or(opened.first()) {
+    let begins = |i: &&usize| planets()[**i].after.is_empty();
+    if let Some(new) = opened.iter().find(begins).or(opened.first()) {
         return *new;
     }
     let last = shared.last.and_then(place);
@@ -311,7 +283,7 @@ fn next(shared: &Shared) -> usize {
 impl Map {
     pub fn new(shared: &Shared) -> Self {
         let save = &shared.save;
-        let world = |(level, system, place): (&'static Level, usize, usize)| {
+        let world = |level: &'static Level| {
             let stands = match () {
                 () if save.hard.contains_key(&level.id) => Stands::Hard,
                 () if save.has_won(level) => Stands::Won,
@@ -319,19 +291,20 @@ impl Map {
                 () => Stands::Closed,
             };
             let words = match stands {
-                Stands::Closed => how(save, &systems()[system], place),
+                Stands::Closed => how(save, level),
                 _ => level.card.clone().unwrap_or_default(),
             };
             let score = save.best.get(&level.id).max(save.hard.get(&level.id)).copied();
-            World { level, system, place, stands, state: save.stands(level).clone(), score, words }
+            World { level, galaxy: of(level), stands, state: save.stands(level).clone(), score, words }
         };
         let hand = next(shared);
         let place = |id: &u32| planets().iter().position(|planet| planet.id == *id);
         let news: Vec<usize> = save.opened.iter().filter_map(place).collect();
         let from = shared.last.as_ref().and_then(place).filter(|_| !news.is_empty());
         Self {
-            worlds: worlds().map(world).collect(),
+            worlds: planets().iter().map(world).collect(),
             coins: save.coins(),
+            all_coins: planets().iter().map(|planet| planet.coins + 1).sum::<u32>() + save.coins_kept(),
             free: save.given().contains(&"free"),
             hand,
             from: from.unwrap_or(hand),
@@ -360,14 +333,10 @@ impl Map {
     /// The square it lies in as `place::square` gives one.
     pub fn rests(&self, zones: &Zones) -> [i32; 3] {
         let plan = Plan::new(zones);
-        let at = self.at.unwrap_or(plan.bring(0., self.worlds[self.hand].system));
+        let at = self.at.unwrap_or(plan.bring(0., self.hand));
         let ([x, y, radius], [right, down]) = (plan.planets[self.hand], plan.pulled(at));
         let size = (f64::from(radius) / RADIUS).round() as i32;
         [x + right - size / 2, y + down - size / 2, size]
-    }
-
-    fn wins(&self) -> usize {
-        self.worlds.iter().filter(|world| world.stands >= Stands::Won).count()
     }
 
     /// Whether this column can do something.
@@ -435,7 +404,7 @@ impl Map {
     fn choose(&mut self, planet: usize, plan: &Plan, shared: &mut Shared) {
         self.hand = planet;
         self.missing = None;
-        self.to = self.at.map(|at| plan.bring(at, self.worlds[planet].system));
+        self.to = self.at.map(|at| plan.bring(at, planet));
         shared.output.sounds.push(Sound::Choose);
     }
 
@@ -521,8 +490,8 @@ impl Map {
     /// Goes on by some milliseconds. True if something moved.
     fn step(&mut self, ms: f64, still: bool, plan: &Plan) -> bool {
         let at = *self.at.get_or_insert_with(|| {
-            self.to = Some(plan.bring(0., self.worlds[self.hand].system));
-            plan.bring(0., self.worlds[self.from].system)
+            self.to = Some(plan.bring(0., self.hand));
+            plan.bring(0., self.from)
         });
         if still {
             let moved =
@@ -563,93 +532,56 @@ impl Map {
         self.balls = Some((plan.upright, self.worlds.iter().zip(&plan.planets).map(ball).collect()));
     }
 
-    /// Whether this planet still waits for its colours, and this system for its light.
-    fn waits(&self, place: usize, one: impl Fn(&usize) -> bool) -> bool {
-        self.news.as_ref().is_some_and(|news| news.planets.iter().any(one) && news.ms < news.long(place))
+    /// Whether something of this galaxy can be played.
+    fn lit(&self, galaxy: usize) -> bool {
+        self.worlds.iter().any(|world| world.galaxy == galaxy && world.stands > Stands::Closed)
     }
 
     fn draw_map(&self, picture: &mut Picture, plan: &Plan, at: f64) {
-        let ([right, down], upright, wins) = (plan.pulled(at), plan.upright, self.wins());
-        let which = usize::from(!upright);
-        let spot = |[x, y]: [i32; 2]| [x + right, y + down];
-        let along = |along: i32| spot(plan.along(along));
-        // How far the light of the news has come: along the trunk, and into the systems.
-        let new: Vec<usize> = self.news.iter().flat_map(News::systems).collect();
-        let part =
-            |after: f64| self.news.as_ref().map_or(1., |news| ((news.ms - after) / LIGHT).clamp(0., 1.));
-        let mut end = lit(upright, wins);
-        if let Some(system) = new.first() {
-            let gate = gates().iter().position(|needs| *needs == systems()[*system].needs);
-            let from = gate.map_or(end, |gate| GATES[which][gate]);
-            end = from + (f64::from(end - from) * part(0.)).round() as i32;
-        }
-        line(picture, along(end), along(TRUNK[which][1]), Tone::Shade, true);
-        line(picture, along(TRUNK[which][0]), along(end), Tone::side(PLAYER as u8), false);
-        for (system, one) in systems().iter().enumerate() {
-            let [x, y] = spot(plan.systems[system]);
-            let open = wins >= one.needs && !new.contains(&system);
-            let ink = if open { Tone::Night } else { Tone::Shade };
-            let ([wide, high], middle) = (orbit(upright, system).map(|r| r as i32), spot([plan.middle; 2]));
-            if one.planets.len() == 1 {
-                let radius = plan.planets[plan.planets.len() - 1][2];
-                text::centred(picture, &one.title, x, y - radius - 20, false, ink);
-                continue;
-            }
-            if system > 0 {
-                let (from, to) = if upright {
-                    ([middle[0], y + 14], [x + (middle[0] - x).signum() * wide, y])
-                } else {
-                    ([x, middle[1]], [x, y + (middle[1] - y).signum() * high])
-                };
+        let ([right, down], upright) = (plan.pulled(at), plan.upright);
+        let moved = |[x, y]: [i32; 2]| [x + right, y + down];
+        let light = Tone::side(PLAYER as u8);
+        let orbit = ORBIT[usize::from(!upright)];
+        for (galaxy, one) in galaxies().iter().enumerate() {
+            let sun = moved(plan.suns[galaxy]);
+            let news = self.news.as_ref().filter(|news| news.opens(galaxy));
+            if let Some(before) = galaxy.checked_sub(1) {
+                // The light goes from the end of one galaxy to the next.
+                let ways = if upright { [-90., 90.] } else { [0., 180.] };
+                let from = on_orbit(upright, moved(plan.suns[before]), ways[0]);
+                let to = on_orbit(upright, sun, ways[1]);
                 line(picture, from, to, Tone::Shade, true);
-                if wins >= one.needs {
-                    let part = if open { 1. } else { part(LIGHT) };
-                    let way = |i: usize| from[i] + (f64::from(to[i] - from[i]) * part).round() as i32;
-                    line(picture, from, [way(0), way(1)], Tone::side(PLAYER as u8), false);
+                let part = news.map_or(1., |news| (news.ms / LIGHT / 2.).min(1.));
+                let way = |i: usize| from[i] + (f64::from(to[i] - from[i]) * part).round() as i32;
+                if self.lit(galaxy) {
+                    line(picture, from, [way(0), way(1)], light, false);
                 }
             }
-            circle(
-                picture,
-                [x, y],
-                orbit(upright, system),
-                if open { Tone::Snow } else { Tone::Shade },
-                !open,
-            );
-            sun(picture, [x, y], open);
-            let row = match (upright, system) {
-                (true, _) => y - 44,
-                (false, 2 | 4 | 6) => y + 42,
-                (false, _) => y - 40,
-            };
-            let wide = text::width(&one.title, false) + 8;
-            picture.fill(x - wide / 2, row - 2, wide, 13, Tone::Glacier);
-            text::centred(picture, &one.title, x, row, false, ink);
+            let open = self.lit(galaxy) && news.is_none();
+            circle(picture, sun, orbit, if open { Tone::Snow } else { Tone::Shade }, !open);
+            draw_sun(picture, sun, open);
+            let ink = if open { Tone::Night } else { Tone::Shade };
+            text::centred(picture, &one.title, sun[0], sun[1] + 18, false, ink);
         }
         self.draw_news(picture, plan, [right, down]);
         for planet in 0..self.worlds.len() {
             self.draw_planet(picture, planet, plan, [right, down]);
         }
-        let closed = gates().into_iter().zip(GATES[which]).filter(|(needs, _)| *needs > wins);
-        for (i, (needs, at)) in closed.enumerate() {
-            let words = if i == 0 { format!("{wins} of {needs}") } else { needs.to_string() };
-            let (wide, [x, y]) = (text::width(&words, false) + 10, along(at));
-            plate::framed(picture, [x - wide / 2, y - 8, wide, 16], Tone::Glacier, Tone::Night);
-            text::centred(picture, &words, x, y - 4, false, Tone::Night);
-        }
     }
 
-    /// Light runs along the orbit from a planet that was won to the next one.
+    /// Light runs along the orbit from the planets that were won to the one they open.
     fn draw_news(&self, picture: &mut Picture, plan: &Plan, [right, down]: [i32; 2]) {
         let Some(news) = &self.news else { return };
-        for world in news.planets.iter().map(|planet| &self.worlds[*planet]).filter(|world| world.place > 0) {
-            let [x, y] = plan.systems[world.system];
-            let [from, to] =
-                [world.place - 1, world.place].map(|place| turn(plan.upright, world.system, place));
-            let end = from + (to - from) * (news.ms / LIGHT).min(1.);
-            for step in 0..=100 {
-                let degrees = from + (end - from) * f64::from(step) / 100.;
-                let [x, y] = on_orbit(plan.upright, world.system, [x + right, y + down], degrees);
-                picture.set(x, y, Tone::side(PLAYER as u8));
+        for level in news.planets.iter().map(|planet| self.worlds[*planet].level) {
+            let [x, y] = plan.suns[of(level)];
+            for before in planets().iter().filter(|before| level.after.contains(&before.id)) {
+                let [from, to] = [before, level].map(|level| turn(plan.upright, level));
+                let way = (to - from + 540.) % 360. - 180.;
+                for step in 0..=100 {
+                    let degrees = from + way * (news.ms / LIGHT).min(1.) * f64::from(step) / 100.;
+                    let [x, y] = on_orbit(plan.upright, [x + right, y + down], degrees);
+                    picture.set(x, y, Tone::side(PLAYER as u8));
+                }
             }
         }
     }
@@ -659,24 +591,32 @@ impl Map {
         let world = &self.worlds[planet];
         let [x, y, radius] = plan.planets[planet];
         let (x, y) = (x + right, y + down);
-        let around = radius + 4;
+        // The final one has a ring of its own, inside those of the hand.
+        let ring = if is_final(world.level) { 2 } else { 0 };
+        let around = radius + 4 + ring;
         for row in -around..=around {
             let wide = f64::from(around * around - row * row).sqrt() as i32;
             picture.fill(x - wide, y + row, 2 * wide + 1, 1, Tone::Glacier);
         }
-        let closed = world.stands == Stands::Closed || self.waits(world.place, |new| *new == planet);
+        let closed =
+            world.stands == Stands::Closed || self.news.as_ref().is_some_and(|news| news.hides(planet));
         match &self.balls {
             Some((_, balls)) if !closed => ball::draw(picture, &balls[planet], [x, y]),
             _ => ball::draw(picture, &ball::closed(radius), [x, y]),
         }
+        if is_final(world.level) {
+            let tone = if closed { Tone::Shade } else { Tone::Snow };
+            circle(picture, [x, y], [f64::from(radius + 5); 2], tone, false);
+        }
         let hand = planet == self.hand;
         for far in [5, 7].into_iter().filter(|_| hand) {
-            circle(picture, [x, y], [f64::from(radius + far); 2], Tone::Night, false);
+            circle(picture, [x, y], [f64::from(radius + far + ring); 2], Tone::Night, false);
         }
         let sign = sign(world.level);
         let coins = world.level.coins as i32 * COIN + 11;
         let wide = coins + sign.map_or(0, |sign| 3 + sign.width);
-        let (left, top) = (x - wide / 2, y + radius + if hand { 10 } else { 6 });
+        let (left, top) = (x - wide / 2, y + radius + ring + if hand { 10 } else { 6 });
+        picture.fill(left - 2, top - 1, wide + 4, 14, Tone::Glacier);
         self.draw_coins(picture, world, [left, top], COIN);
         if let Some(sign) = sign {
             let (ink, look) = match world.stands {
@@ -705,8 +645,9 @@ impl Map {
         if let Some(score) = world.score {
             tab(picture, [x, y], None, &format!("Score {score}"));
         }
-        text::line(picture, &world.level.title, x + 8, y + 7, true, Tone::Night);
-        self.draw_coins(picture, world, [x + 13 + text::width(&world.level.title, true), y + 12], 12);
+        let (title, big) = (&world.level.title, fits(world.level, plan.words(world.level), true));
+        text::line(picture, title, x + 8, y + if big { 7 } else { 13 }, big, Tone::Night);
+        self.draw_coins(picture, world, [x + 13 + text::width(title, big), y + 12], 12);
         let words = self.missing.as_ref().unwrap_or(&world.words);
         text::words(picture, words, x + 8, y + 31, plan.words(world.level), Tone::Night);
         let Some(gift) = world.level.gives.as_deref().and_then(gift) else { return };
@@ -727,7 +668,7 @@ impl Map {
 
     /// The coins there are, and the pause sign.
     fn draw_head(&self, picture: &mut Picture, zones: &Zones) {
-        let (all, coins) = (all_coins(), self.coins);
+        let (all, coins) = (self.all_coins, self.coins);
         let coin = zones.sign("coin");
         if zones.big {
             coin.draw(picture, 10, zones.top + 4, Paint::default());
@@ -840,7 +781,8 @@ impl Map {
         };
         let gives = world.level.gives.as_deref().and_then(gift);
         let gives = gives.map_or(String::new(), |gift| format!(", gives {}", gift.name));
-        format!("{}, {stands}{gives}", world.level.title)
+        let last = if is_final(world.level) { ", final" } else { "" };
+        format!("{}{last}, {stands}{gives}", world.level.title)
     }
 
     fn items(&self) -> impl Iterator<Item = Item> {
@@ -848,9 +790,14 @@ impl Map {
     }
 }
 
-/// All coins there are.
-fn all_coins() -> u32 {
-    planets().iter().map(|planet| planet.coins + 1).sum()
+/// Whether its name in big or small letters and its coins have room beside each other.
+fn fits(level: &Level, room: i32, big: bool) -> bool {
+    text::width(&level.title, big) + 5 + 12 * (level.coins as i32 + 1) <= room
+}
+
+/// Whether this planet ends the story of its galaxy.
+fn is_final(level: &Level) -> bool {
+    galaxies()[of(level)].last() == level.id
 }
 
 /// The upper left corner of the pause sign.
@@ -894,7 +841,7 @@ fn circle(picture: &mut Picture, [x, y]: [i32; 2], [wide, high]: [f64; 2], tone:
 }
 
 /// A stone of snow with twelve rays. One that is out is only the stone.
-fn sun(picture: &mut Picture, [x, y]: [i32; 2], open: bool) {
+fn draw_sun(picture: &mut Picture, [x, y]: [i32; 2], open: bool) {
     let mut stone = |wide: i32, flat: i32, high: i32, tone| {
         for row in -high..=high {
             let half = wide - 2 * (row.abs() - flat).max(0);
@@ -999,7 +946,7 @@ impl Place for Map {
             let on = matches!(item, Item::Planet(_)) || self.can(item);
             Control { name: self.name(item), place: self.place(item, &zones, &plan), on }
         };
-        let coins = format!("Coins, {} of {}", self.coins, all_coins());
+        let coins = format!("Coins, {} of {}", self.coins, self.all_coins);
         let coins = Control { name: coins, place: [10, zones.top + 4, 40, 24], on: false };
         self.items().map(control).chain([coins]).collect()
     }
@@ -1074,21 +1021,21 @@ fn scene(won: usize, hard: usize, hand: usize) -> Box<dyn Place> {
     Box::new(Map { hand, from: hand, ..Map::new(&shown(won, hard)) })
 }
 
-/// Tuff is won, and one planet of Flint and of Amber: `docs/interface/map-phone.png`.
+/// Two galaxies are won, and one planet each of the next two.
 fn scene_map() -> Box<dyn Place> {
-    let mut shared = shown(6, 2);
-    for list in [&mut shared.save.best, &mut shared.save.hard] {
-        list.remove(&35);
+    let mut shared = shown(11, 2);
+    for id in [39, 50] {
+        shared.save.best.remove(&id);
+        shared.save.won.remove(&id);
     }
-    shared.save.won.remove(&35);
-    Box::new(Map { hand: 9, from: 9, ..Map::new(&shared) })
+    Box::new(Map { hand: 11, from: 11, ..Map::new(&shared) })
 }
 
 pub(crate) const SCENES: &[Scene] = &[
     ("map", scene_map),
     ("map-first", || scene(0, 0, 0)),
-    ("map-closed", || scene(3, 1, 12)),
-    ("map-all", || scene(16, 12, 15)),
+    ("map-closed", || scene(3, 1, 18)),
+    ("map-all", || scene(planets().len(), 12, planets().len() - 1)),
 ];
 
 #[cfg(test)]
@@ -1133,6 +1080,7 @@ mod tests {
     #[test]
     fn a_tap_takes_a_planet_in_hand_and_the_next_one_plays_it() {
         for screen in SCREENS {
+            // The first planet of the keep is won.
             let (mut map, mut shared, mut picture) = begin(shown(4, 0), screen);
             assert_eq!(map.hand, 4, "the first open one that is not won");
             for planet in [3, 4] {
@@ -1166,10 +1114,11 @@ mod tests {
     fn what_is_closed_shakes_and_says_how_to_open_it() {
         let (mut map, mut shared, _) = begin(shown(3, 0), DESKTOP);
         for (planet, item, words) in [
-            (12, Item::Play, "Win 7 planets. You have 3."),
-            (4, Item::Play, "Win Hirtstein first."),
-            (3, Item::Hard, "Win Hirtstein first."),
-            (3, Item::Free, "Win Svartifoss first."),
+            (18, Item::Play, "Win 2 of Galena, Amber, Flint. You have 0."),
+            (7, Item::Play, "Win The stolen base first."),
+            (6, Item::Play, "Win The lookout and The quiet planet first."),
+            (3, Item::Hard, "Win The meeting first."),
+            (3, Item::Free, "Win The stolen base first."),
         ] {
             map.hand = planet;
             map.tap(item, &Zones::new(&DESKTOP), &mut shared);
@@ -1180,8 +1129,7 @@ mod tests {
 
     #[test]
     fn what_a_win_opened_is_shown_once() {
-        for (won, opened, hand) in [(1, vec![32], 1), (3, vec![34, 36, 38, 40], 3), (7, vec![39, 42, 44], 11)]
-        {
+        for (won, opened, hand) in [(1, vec![32], 1), (3, vec![47], 3), (7, vec![38, 39, 51, 52], 7)] {
             let mut shared = shown(won, 0);
             shared.save.opened = opened;
             shared.last = Some(planets()[won - 1].id);
@@ -1189,7 +1137,7 @@ mod tests {
             let (mut map, mut picture) = (Map::new(&shared), PHONE.picture());
             assert_eq!(map.hand, hand);
             map.frame(&mut shared, 0., &mut picture);
-            assert!(map.news.is_some() && map.waits(0, |new| *new == hand));
+            assert!(map.news.is_some() && map.news.as_ref().unwrap().hides(hand));
             for _ in 0..120 {
                 map.frame(&mut shared, 0.02, &mut picture);
             }
@@ -1212,8 +1160,8 @@ mod tests {
         };
         assert_eq!(drag(&mut map, 300., 400.), 50.);
         let most = f64::from(Plan::new(&Zones::new(&SMALL)).most);
+        drag(&mut map, 100., 1100.);
         assert_eq!((drag(&mut map, 100., 1100.), drag(&mut map, 700., 500.)), (most, most - 100.));
-        assert_eq!(Plan::new(&Zones::new(&DESKTOP)).most, 0, "lying all of it fits");
     }
 
     #[test]
@@ -1262,13 +1210,12 @@ mod tests {
     #[test]
     fn the_plate_has_room_for_every_planet() {
         for screen in SCREENS {
-            let (map, ..) = begin(shown(16, 0), screen);
+            let (map, ..) = begin(shown(planets().len(), 0), screen);
             let plan = Plan::new(&Zones::new(&screen));
             for world in &map.worlds {
                 let room = plan.words(world.level);
-                let head = text::width(&world.level.title, true) + 5 + 12 * (world.level.coins as i32 + 1);
-                assert!(head <= room, "{} {head} of {room} at {screen:?}", world.level.title);
-                let how = how(&Shared::new(None).save, &systems()[world.system], world.place.max(1));
+                assert!(fits(world.level, room, false), "{} {room} at {screen:?}", world.level.title);
+                let how = how(&Shared::new(None).save, world.level);
                 for words in [world.level.card.as_deref().unwrap_or_default(), &how] {
                     assert!(text::rows(words, room) <= 2, "{words}");
                 }

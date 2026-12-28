@@ -179,7 +179,7 @@ fn scene(won: usize) -> Box<dyn Place> {
     Box::new(Title { time: RISEN + 400. + 7. * motion::CLIMB_NEXT, ..title })
 }
 
-pub(crate) const SCENES: &[Scene] = &[("title", || scene(3)), ("title-done", || scene(16))];
+pub(crate) const SCENES: &[Scene] = &[("title", || scene(3)), ("title-done", || scene(planets().len()))];
 
 #[cfg(test)]
 mod tests {

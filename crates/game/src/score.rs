@@ -54,7 +54,9 @@ impl Save {
     pub fn coins(&self) -> u32 {
         let first = |planet: &&Level| self.has_won(planet);
         let hard = planets().iter().filter(|planet| self.hard.contains_key(&planet.id)).count();
-        planets().iter().filter(first).map(|planet| planet.coins).sum::<u32>() + hard as u32
+        planets().iter().filter(first).map(|planet| planet.coins).sum::<u32>()
+            + hard as u32
+            + self.coins_kept()
     }
 }
 

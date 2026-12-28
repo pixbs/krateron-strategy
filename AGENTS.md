@@ -63,7 +63,7 @@ Where text and picture disagree, the picture wins.
 | `cargo x check long` | the campaign from the first start to the last win on phone, tablet and desktop, and taps without looking: a minute |
 | `cargo x look <scene> [phone\|tablet\|desktop]` | a picture in `.look`, without a browser |
 | `cargo x look all` | every scene |
-| `cargo x play <system\|planet>` | bots play it, normal and hard: what passes, what fails and by how much, `par`. Under a minute on 3 threads; `THREADS=8` before it for more. A number behind it: so many matches, however long. No word: all planets whose file says `checked` |
+| `cargo x play <galaxy\|planet>` | bots play it, normal and hard: what passes, what fails and by how much, `par`. Under a minute on 3 threads; `THREADS=8` before it for more. A number behind it: so many matches, however long. No word: all planets whose file says `checked` |
 | `cargo x tap <planet> [hard] "x,y ..."` | plays by hand: the picture after these taps and a log of them, in `.look` |
 | `cargo x web`, `cargo x serve` | the web build, and the web build in a browser. On Windows stop `serve` before the next `cargo x` |
 

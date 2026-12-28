@@ -1,7 +1,6 @@
-# Galena. The form of the lines: `map.txt`.
-checked
+# Galena, the saucer. The form of the lines: `map.txt`.
 
-level 38 Studlagil
+level 38 The field
 gives harvest
 coins 1
 par 9
@@ -32,8 +31,7 @@ hard stock blue 2 8
 hard rival blue greedy hostility 50
 hard par 11
 
-level 39 Takachiho
-gives deep
+level 39 The workshop
 coins 1
 par 6
 was 21
@@ -41,7 +39,7 @@ card Here ore wins. 12 a turn,|before Blue has the land.
 say start Ore wins here, not land. Look at the bar: 12 a turn.
 say start A drill gives you 2 and him 3. Six drills do it.
 say start They need energy, so take land from him.
-say win Deep drill. One more ore from each.
+say win The workshop is yours. One more ore from each drill would be fine.
 planet 4
 allow unit
 skills red rank2 panels drill harvest
@@ -66,3 +64,36 @@ hard goal ore 15
 hard stock red 5 0
 hard learnt blue rank2 drill harvest deep
 hard par 8
+
+# A draft: the map of 34.
+level 50 The main building
+gives deep
+coins 1
+par 9
+card The main building|stands in the middle.
+say start He holds the middle with rank 2. Take the land around it.
+say win Deep drill. One more ore from each.
+planet 4
+allow unit
+skills red rank2 panels drill
+skills blue rank2
+learnt red rank2
+learnt blue rank2
+spread 5
+goal land 60 turns 3
+stock red 7 8
+stock blue 0 5
+rival blue short hostility 20
+land 1-3 5-25 29 35 45 58 60 61 65
+red 9-13
+blue 1-3 6 7 16 19 20 22 23
+base 10 20
+spires 12 13 17 21
+red rank1 9 11 12
+blue rank2 2
+hard rival blue greedy hostility 40
+hard stock red 8 8
+hard stock blue 2 5
+hard red rank1 9 11
+hard skills blue rank2 rank3
+hard learnt blue rank2 rank3
