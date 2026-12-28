@@ -3,12 +3,13 @@
 
 use kit::character::Who;
 
-use crate::sounds::{RATE, SCALE, fade, tone};
+use crate::sounds::{RATE, SCALE, fade, hiss, sine, tone};
 
 /// The note as it sounds, counted from the lowest.
 pub fn score(who: Who, note: u8) -> Vec<f64> {
     match who {
         Who::Ring => ring(note),
+        Who::Hood => hood(note),
         who => unreachable!("{who:?} has no voice in game::sound"),
     }
 }
@@ -30,6 +31,17 @@ fn echo(tape: &mut [f64], every: f64, first: f64, less: f64) {
     }
 }
 
+/// Keeps what lies around `pitch`, the less of the rest the sharper it is.
+fn band(tape: &mut [f64], pitch: f64, sharp: f64) {
+    let speed = 2.0 * sine(pitch / RATE / 2.0);
+    let (mut low, mut kept) = (0.0, 0.0);
+    for sample in tape {
+        low += speed * kept;
+        kept += speed * (*sample - low - kept / sharp);
+        *sample = kept / sharp;
+    }
+}
+
 /// Glass: a clear tone and two faint ones above it, over at once, with an echo. 248 to 1100 Hz in the one scale.
 fn ring(note: u8) -> Vec<f64> {
     let mut tape = tape(0.37);
@@ -45,5 +57,22 @@ fn ring(note: u8) -> Vec<f64> {
         );
     }
     echo(&mut tape, 0.16, 0.35, 0.32);
+    tape
+}
+
+/// A whisper: breath through a mouth that is wider open the higher the note, a low hum under it, and once an echo.
+fn hood(note: u8) -> Vec<f64> {
+    let mut tape = tape(0.33);
+    let higher = |step: f64| (0..note).fold(1.0, |ratio, _| ratio * step);
+    hiss(&mut tape, 0.0, 0.12, 0.0, |t| (t / 0.014).min(1.0) * fade(t / 0.1 * 4.0));
+    band(&mut tape, 480.0 * higher(1.15), 5.5);
+    tone(
+        &mut tape,
+        0.0,
+        0.14,
+        |_| 70.0 * higher(1.05),
+        |t| 0.06 * (t / 0.02).min(1.0) * fade(t / 0.13 * 4.0),
+    );
+    echo(&mut tape, 0.19, 0.5, 0.42);
     tape
 }

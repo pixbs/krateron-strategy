@@ -227,7 +227,7 @@ pub fn tone(
 }
 
 /// Adds a hiss. `tilt` 1 keeps its low part, -1 its high part.
-fn hiss(tape: &mut [f64], at: f64, length: f64, tilt: f64, strength: impl Fn(f64) -> f64) {
+pub fn hiss(tape: &mut [f64], at: f64, length: f64, tilt: f64, strength: impl Fn(f64) -> f64) {
     let (mut seed, mut last) = (0x2545_f491_u32, 0.0);
     for (step, sample) in
         tape.iter_mut().skip((at * RATE) as usize).take((length * RATE) as usize).enumerate()
@@ -240,7 +240,7 @@ fn hiss(tape: &mut [f64], at: f64, length: f64, tilt: f64, strength: impl Fn(f64
 }
 
 /// The sine of so many turns.
-fn sine(turns: f64) -> f64 {
+pub fn sine(turns: f64) -> f64 {
     let turn = turns - (turns + 0.5).floor();
     let fold = if turn > 0.25 {
         0.5 - turn
