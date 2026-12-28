@@ -18,6 +18,7 @@ const PARTS: &[Scene] = &[
     ("palette", || Box::new(Still(palette))),
     ("letters", || Box::new(Still(letters))),
     ("parts", || Box::new(Still(parts))),
+    ("signs", || Box::new(Still(flat_signs))),
     ("columns", || Box::new(Still(columns))),
     ("motion", || Box::new(Still(moments))),
 ];
@@ -91,7 +92,9 @@ fn letters(picture: &mut Picture) {
 fn rows(picture: &mut Picture, sheet: Sheet, gap: i32, mut y: i32) -> i32 {
     let tallest = sheet.sprites().iter().map(|sprite| sprite.height).max().unwrap_or(0);
     let mut x = 4;
-    for sprite in sheet.sprites().iter().filter(|sprite| !NEW.contains(&sprite.name)) {
+    for sprite in
+        sheet.sprites().iter().filter(|sprite| !NEW.contains(&sprite.name) && !FLAT.contains(&sprite.name))
+    {
         if x + sprite.width > picture.width as i32 - 4 {
             (x, y) = (4, y + tallest + 2);
         }
@@ -336,6 +339,60 @@ fn parts(picture: &mut Picture) {
 
 /// The signs that came with Whin, shown in [`parts`].
 const NEW: [&str; 8] = ["coin", "coin-none", "tower", "high-tower", "hard", "back", "guide", "link"];
+
+/// The signs in one tone, in both sizes and in the tone of the word beside them: on snow and on shade.
+fn flat_signs(picture: &mut Picture) {
+    let (width, half) = (picture.width as i32, picture.height as i32 / 2);
+    for (top, ground, ink) in [(0, Tone::Snow, Tone::Night), (half, Tone::Shade, Tone::Snow)] {
+        picture.fill(0, top, width, half + 1, ground);
+        let mut y = top + 8;
+        for (sheet, side) in [(Sheet::Signs, 10), (Sheet::SignsBig, 20)] {
+            let mut x = 8;
+            for name in FLAT {
+                if x + side > width - 8 {
+                    (x, y) = (8, y + side + 6);
+                }
+                let sign = sprite(sheet, name);
+                let paint = Paint { ink: Some(ink), ..Paint::default() };
+                sign.draw(picture, x + (side - sign.width) / 2, y + (side - sign.height) / 2, paint);
+                x += side + 7;
+            }
+            y += side + 10;
+        }
+    }
+}
+
+/// The signs of keys and words, shown in [`flat_signs`].
+const FLAT: [&str; 28] = [
+    "key-rank-1",
+    "key-rank-2",
+    "key-rank-3",
+    "base",
+    "tower",
+    "high-tower",
+    "panels",
+    "drill",
+    "guard",
+    "crossing",
+    "twice",
+    "harvest",
+    "deep",
+    "free",
+    "end",
+    "undo",
+    "win",
+    "play",
+    "again",
+    "hard",
+    "map",
+    "galaxies",
+    "back",
+    "next",
+    "sound",
+    "sound-off",
+    "pause",
+    "coin-flat",
+];
 
 /// Rows of moments: a column comes, goes, shakes, light climbs in it, a sign hops.
 fn moments(picture: &mut Picture) {
