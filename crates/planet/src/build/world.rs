@@ -4,7 +4,7 @@ use super::chance::hash;
 use super::materials::materials;
 use super::sphere::{Ground, Point3, SEA, Tile, acos, add, dot, mul, sphere, unit};
 use super::units::Feet;
-use crate::{Border, Planet, Vec3};
+use crate::{Blanket, Border, Planet, Vec3};
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Kind {
@@ -130,6 +130,7 @@ pub struct World {
     /// One for each tile, by id.
     pub sites: Vec<Site>,
     pub zones: Vec<Zone>,
+    pub blanket: Blanket,
 }
 
 /// How many layouts of a drill there are.
@@ -159,7 +160,14 @@ impl World {
             gates: Vec::new(),
         };
         let sites = stands.iter().zip(&tiles).map(site).collect();
-        let mut world = Self { n, radius: tiles[0].ground.radius, tiles, sites, zones: Vec::new() };
+        let mut world = Self {
+            n,
+            radius: tiles[0].ground.radius,
+            tiles,
+            sites,
+            zones: Vec::new(),
+            blanket: Blanket::Snow,
+        };
         world.vary();
         world.join();
         world
@@ -266,7 +274,7 @@ impl World {
             radius: self.radius as f32,
             tiles: self.tiles.iter().map(tile).collect(),
             borders: self.borders(ice),
-            materials: materials(),
+            materials: materials().into_iter().map(|m| m.under(self.blanket)).collect(),
         }
     }
 

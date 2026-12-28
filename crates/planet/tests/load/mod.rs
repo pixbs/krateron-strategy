@@ -125,6 +125,7 @@ fn material(b: &mut Bytes) -> Material {
         sways: mark(16),
         needle: mark(64),
         ghost: mark(128),
+        bare: None,
         part: [Part::Plain, Part::Mast, Part::Box, Part::Seal][usize::from(part)],
     }
 }

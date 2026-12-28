@@ -8,7 +8,7 @@ use planet::build::marks::Marks;
 use planet::build::moving::Move;
 use planet::build::sphere::{Point3, Tile, acos, cross, dot, lerp, mul, radius, sphere, sub, tile_at, unit};
 use planet::build::world::{Kind, Pose, Race, Races, Stand, Unit};
-use planet::{Camera, Control, Frame, Globe, Vec3, View, between};
+use planet::{Blanket, Camera, Control, Frame, Globe, Vec3, View, between};
 use rules::{Cover, Level, State, TileId, campaign, neighbours};
 
 use super::hud::Zones;
@@ -130,12 +130,17 @@ impl Stage {
     }
 
     pub fn of(state: &State, races: Races) -> Self {
+        Self::covered(Blanket::Snow, state, races)
+    }
+
+    /// The same where something else than snow covers the planet.
+    fn covered(blanket: Blanket, state: &State, races: Races) -> Self {
         let tiles = sphere(state.n);
         let Opening { places, middle } = Opening::of(state, &tiles);
         let mut ids = vec![0; places.len()];
         places.iter().enumerate().for_each(|(id, place)| ids[*place] = id);
         let stands = ids.iter().map(|id| stand(state, *id)).collect();
-        Self::with(Globe::of(state.n, stands, races), state.n, places, ids, middle)
+        Self::with(Globe::covered(blanket, state.n, stands, races), state.n, places, ids, middle)
     }
 
     /// The look of a level that cannot be played yet.
@@ -829,14 +834,15 @@ const ROOMS: [fn(&Zones) -> Room; 6] =
 
 /// For each race, in the order of `Race::ALL`, a planet of these sides around one tile. The first of them gets that tile
 /// as its base, so that all planets lie the same way.
-fn races(near: f64, text: fn(usize, [usize; 7]) -> String) -> Box<dyn Place> {
+fn races(blanket: Blanket, near: f64, text: fn(usize, [usize; 7]) -> String) -> Box<dyn Place> {
     let base = 80;
     let around = neighbours(4, base);
     let land: String = around.iter().flat_map(|at| neighbours(4, *at)).map(|at| format!(" {at}")).collect();
     let [a, b, c, d, e, f] = around[..] else { unreachable!("a tile with six neighbours") };
     let show = |(i, (_, race)): (usize, &(&str, Race))| -> Shown {
         let text = format!("planet 4\nland{land}\n{}", text(i, [base, a, b, c, d, e, f]));
-        let mut stage = Stage::of(&text.parse().expect("a scene has a state that can be read"), [*race; 4]);
+        let state = text.parse().expect("a scene has a state that can be read");
+        let mut stage = Stage::covered(blanket, &state, [*race; 4]);
         stage.aside(0., near);
         (stage, ROOMS[i])
     };
@@ -945,9 +951,10 @@ pub(crate) const SCENES: &[Scene] = &[
     ("planet-17", || level(17)),
     ("planet-behind", behind),
     ("planets", choosing),
-    ("races", || races(0.7, one_side)),
-    ("races-far", || races(0., one_side)),
-    ("races-sides", || races(0.7, four_sides)),
+    ("races", || races(Blanket::Snow, 0.7, one_side)),
+    ("races-far", || races(Blanket::Snow, 0., one_side)),
+    ("races-sides", || races(Blanket::Snow, 0.7, four_sides)),
+    ("races-bare", || races(Blanket::Nothing, 0.7, one_side)),
     ("fields", || fields(0.9)),
     ("fields-far", || fields(0.)),
     ("nearest", nearest),

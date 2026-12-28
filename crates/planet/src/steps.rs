@@ -152,7 +152,7 @@ pub fn tones(sight: &Sight, looks: &Field<Look>, out: &mut Field<u8>) {
     }
 }
 
-/// Joints between tops, the line where a higher top meets white below it, rims.
+/// Joints between tops, the line where a higher top meets white or bare ground below it, rims.
 pub fn ink(sight: &Sight, looks: &Field<Look>, tones: &Field<u8>, out: &mut Field<u8>) {
     out.start(looks.width as usize, looks.height as usize, NIGHT);
     for (_, row) in looks.rows() {
@@ -196,9 +196,10 @@ fn ink_top(sight: &Sight, looks: &Field<Look>, tones: &Field<u8>, i: usize) -> u
                 ink = materials[paler.material()].joint[usize::from(!lit)] as u8;
             }
         }
-        if plain == SNOW && step >= if c.has(NEAR) { 0.3 } else { 1.6 } {
-            edge = true;
-            ink = if c.has(NEAR) && step > 1.6 { SHADE } else { GLACIER };
+        let bare = plain == SHADE && materials[c.material()].uncovered();
+        if (plain == SNOW || bare) && step >= if c.has(NEAR) { 0.3 } else { 1.6 } {
+            edge = !bare;
+            ink = if c.has(NEAR) && step > 1.6 && !bare { SHADE } else { GLACIER };
         }
     }
 

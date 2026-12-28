@@ -1,5 +1,6 @@
 //! All materials in one table with a name for each, in the order in which the original numbers them.
 
+use super::world::Race;
 use crate::Colour::{Dusk, Frost, Glacier, Night, Owner, Pale, Shade, Snow, Steel};
 use crate::{Colour, Material, Part};
 
@@ -16,6 +17,7 @@ const fn tones(left: Colour, right: Colour, dark: Colour, lit: Colour) -> Materi
         shines: false,
         sways: false,
         needle: false,
+        bare: None,
         ghost: false,
         part: Part::Plain,
     }
@@ -37,6 +39,11 @@ const fn loose(colour: Colour) -> Material {
 /// Of the houses of the five races: they lean and bend, so no line runs along their tops.
 const fn house(left: Colour, right: Colour, dark: Colour, lit: Colour) -> Material {
     Material { loose: true, ..tones(left, right, dark, lit) }
+}
+
+/// Snow lies on it. `bare` is its top without.
+const fn covered(bare: Colour, material: Material) -> Material {
+    Material { bare: Some(bare), ..material }
 }
 
 const fn figure(material: Material) -> Material {
@@ -66,6 +73,15 @@ macro_rules! table {
 }
 
 impl Stuff {
+    /// The same where nothing covers the houses of a race: what lies on them has the tone of the race.
+    pub fn without_snow(self, race: Race) -> Self {
+        match (self, race) {
+            (Self::Cover | Self::Snow, Race::Shell | Race::Saucer) => Self::Milk,
+            (Self::Cover | Self::Snow, Race::Fortress | Race::Tether) => Self::Pale,
+            _ => self,
+        }
+    }
+
     /// Its place in [`materials`].
     pub fn place(self) -> u8 {
         self as u8 + 1
@@ -74,28 +90,28 @@ impl Stuff {
 
 table! {
     /// A basalt column under snow.
-    Rock: tones(Night, Shade, Glacier, Snow),
+    Rock: covered(Shade, tones(Night, Shade, Glacier, Snow)),
     /// The snow plain, where cast shadows are deep.
-    Ice: Material { soft: true, ..tones(Night, Shade, Shade, Snow) },
+    Ice: covered(Shade, Material { soft: true, ..tones(Night, Shade, Shade, Snow) }),
     /// Plates that the wind blew clear of snow.
-    Clear: Material { soft: true, joint: [Snow, Shade], ..tones(Night, Shade, Shade, Glacier) },
+    Clear: covered(Shade, Material { soft: true, joint: [Snow, Shade], ..tones(Night, Shade, Shade, Glacier) }),
     /// Basalt without snow.
     Bare: tones(Night, Shade, Shade, Shade),
     /// The owner's roof inside a rim of snow. From higher up it is a white roof with a seal on it.
-    Cap: Material { framed: true, ..shines(Owner) },
+    Cap: covered(Shade, Material { framed: true, ..shines(Owner) }),
     Seal: Material { part: Part::Seal, ..shines(Owner) },
     Glow: shines(Owner),
     Fault: shines(Owner),
     Core: shines(Snow),
     Crack: Material { loose: true, ..tones(Shade, Night, Shade, Shade) },
     Mast: Material { part: Part::Mast, ..loose(Night) },
-    Deck: Material { loose: true, ..tones(Night, Night, Snow, Snow) },
-    Leaner: Material { loose: true, ..tones(Shade, Shade, Snow, Snow) },
-    Cliff: Material { loose: true, ..tones(Night, Shade, Glacier, Snow) },
+    Deck: covered(Shade, Material { loose: true, ..tones(Night, Night, Snow, Snow) }),
+    Leaner: covered(Shade, Material { loose: true, ..tones(Shade, Shade, Snow, Snow) }),
+    Cliff: covered(Shade, Material { loose: true, ..tones(Night, Shade, Glacier, Snow) }),
     /// Open water.
     Deep: Material { soft: true, joint: [Night, Night], ..all(Night) },
     /// A plate that is still under snow; joints run out into it.
-    LandCrust: Material { soft: true, ..tones(Night, Shade, Shade, Snow) },
+    LandCrust: covered(Shade, Material { soft: true, ..tones(Night, Shade, Shade, Snow) }),
     /// Basalt in the shade, wherever it looks.
     LandDark: loose(Night),
     /// Basalt in the light, wherever it looks.
@@ -110,11 +126,11 @@ table! {
     Plate: Material { joint: [Night, Night], ..tones(Night, Night, Night, Shade) },
     Berg: tones(Shade, Glacier, Glacier, Snow),
     /// Dark melt water in a pan with a rim of snow.
-    Melt: Material { framed: true, rim: [Snow, Glacier], ..tones(Night, Shade, Night, Shade) },
+    Melt: covered(Shade, Material { framed: true, rim: [Snow, Glacier], ..tones(Night, Shade, Night, Shade) }),
     /// Pale growth in such a pan.
-    Algae: Material { framed: true, rim: [Snow, Glacier], ..tones(Night, Shade, Shade, Glacier) },
+    Algae: covered(Shade, Material { framed: true, rim: [Snow, Glacier], ..tones(Night, Shade, Shade, Glacier) }),
     /// The wall of a terrace that is seen edge-on.
-    Frost: tones(Shade, Glacier, Glacier, Snow),
+    Frost: covered(Shade, tones(Shade, Glacier, Glacier, Snow)),
     /// The black side of a needle.
     Needle: Material { needle: true, ..loose(Night) },
     /// Its blue side.
@@ -124,13 +140,13 @@ table! {
     /// The broken end of the pillar that fell against the cliff.
     Stump: Material { loose: true, ..tones(Shade, Shade, Glacier, Glacier) },
     /// The snow around the owner's roof on a drill, white in the shade too.
-    Rim: Material { joint: [Snow, Snow], ..tones(Night, Shade, Snow, Snow) },
+    Rim: covered(Shade, Material { joint: [Snow, Snow], ..tones(Night, Shade, Snow, Snow) }),
     /// The owner's roof on a drill.
     Box: Material { framed: true, rim: [Owner, Owner], part: Part::Box, ..shines(Owner) },
     /// Black columns of a base or a drill seen from far away.
-    Reed: Material { loose: true, ..tones(Night, Night, Shade, Snow) },
+    Reed: covered(Shade, Material { loose: true, ..tones(Night, Night, Shade, Snow) }),
     /// Blue ones.
-    Flute: Material { loose: true, ..tones(Shade, Shade, Shade, Snow) },
+    Flute: covered(Shade, Material { loose: true, ..tones(Shade, Shade, Shade, Snow) }),
     MarkRim: Material { ghost: true, ..loose(Shade) },
     /// These four are the same from every side.
     Steel: loose(Steel),
@@ -139,15 +155,15 @@ table! {
     Milk: loose(Frost),
     // The houses of the five races, `shapes/races.txt`. First the snow on their flat tops: the only thing on them that
     // gets a line where it stands before other snow.
-    Cover: tones(Snow, Snow, Snow, Snow),
+    Cover: covered(Shade, tones(Snow, Snow, Snow, Snow)),
     /// Thin: in the shade the house shows.
-    Dusting: tones(Pale, Pale, Pale, Snow),
+    Dusting: covered(Pale, tones(Pale, Pale, Pale, Snow)),
     // What has one tone from every side.
     Ink: loose(Night),
     Slate: loose(Shade),
     Chill: loose(Glacier),
     /// It lies on a house where that is no flat top.
-    Snow: loose(Snow),
+    Snow: covered(Shade, loose(Snow)),
     Gloom: loose(Dusk),
     Slot: house(Night, Shade, Shade, Shade),
     Shaft: house(Night, Shade, Night, Shade),
@@ -160,9 +176,9 @@ table! {
     Brim: house(Steel, Pale, Pale, Pale),
     Crag: house(Steel, Frost, Steel, Frost),
     // Below snow, so that only their walls are seen.
-    Slab: house(Night, Frost, Snow, Snow),
-    Boulder: house(Dusk, Shade, Snow, Snow),
-    Bastion: house(Dusk, Pale, Snow, Snow),
+    Slab: covered(Frost, house(Night, Frost, Snow, Snow)),
+    Boulder: covered(Pale, house(Dusk, Shade, Snow, Snow)),
+    Bastion: covered(Pale, house(Dusk, Pale, Snow, Snow)),
     /// The cloth of a squad.
     Coat: figure(tones(Night, Shade, Shade, Shade)),
     /// Its white armour. Like all that is small or lies on the coat it throws no shadow of its own.
