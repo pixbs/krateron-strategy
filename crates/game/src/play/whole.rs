@@ -397,6 +397,10 @@ fn campaign(screen: Screen, levels: &[u32]) {
                     continue;
                 }
                 if count % 40 == 5 {
+                    // What is still in hand has Close in the place of Undo.
+                    if table.play.hand.chosen.is_some() {
+                        table.press("Close");
+                    }
                     table.press("Undo");
                     assert!(*table.game().state() == before, "undo takes {command:?} back");
                     table.give(command);
