@@ -3,7 +3,8 @@
 use std::cmp::Reverse;
 
 use kit::column;
-use kit::key::{Key as Cap, State, Touch};
+use kit::key::{Form, Key as Cap, Touch};
+use kit::plate::Told;
 use kit::{Picture, Tone, plate, text};
 
 use crate::match_::find;
@@ -85,16 +86,16 @@ fn met(save: &Save) -> Vec<usize> {
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 enum Item {
-    Back,
     Before,
     Next,
+    Back,
 }
 
 impl Item {
-    const ALL: [Item; 3] = [Item::Back, Item::Before, Item::Next];
+    const ALL: [Item; 3] = [Item::Before, Item::Next, Item::Back];
 
     fn place(self, zones: &Zones) -> column::Place {
-        places(zones, Main::Outside(3), Row::None, "").main[self as usize]
+        places(zones, Main::Outside(3), Row::None, &Told::default()).main[self as usize]
     }
 
     fn at(zones: &Zones, (x, y): (i32, i32)) -> Option<Item> {
@@ -105,12 +106,12 @@ impl Item {
     }
 
     fn draw(self, picture: &mut Picture, zones: &Zones, touch: Touch) {
-        let (sign, word, state) = match self {
-            Item::Back => ("back", "Back", State::Ready),
-            Item::Before => ("before", "Before", State::Ready),
-            Item::Next => ("play", "Next", State::Next),
+        let (sign, word, form) = match self {
+            Item::Back => ("", "Back", Form::Star),
+            Item::Before => ("before", "Before", Form::Beside),
+            Item::Next => ("play", "Next", Form::Beside),
         };
-        Cap { sign, word, state, touch, ..Cap::default() }.draw(picture, self.place(zones));
+        Cap { sign, word, form, touch, ..Cap::default() }.draw(picture, self.place(zones));
     }
 }
 
@@ -133,9 +134,10 @@ impl Plan {
     fn of(zones: &Zones) -> Self {
         let Zones { width, top, upright, .. } = *zones;
         let [keys, high, ..] = Item::Back.place(zones);
+        let keys = keys - 6;
         // Lying, the keys stand to the right of the page.
         let (middle, head, side, low) = if upright {
-            (width / 2, top + 4, width - 16, high - 6)
+            (width / 2, top + 4, width - 16, high - 8)
         } else {
             (keys / 2, 4, keys - 20, zones.height - 10.max(zones.bottom))
         };
@@ -220,11 +222,11 @@ impl Guide {
         let ([x, _, width, _], y) = (plan.page, plan.words);
         // Lying, the scene goes on behind the words.
         picture.fill(plan.scene[0], y, plan.scene[2], plan.scene[3] / 5, Tone::Snow);
-        text::line(picture, page.name, x + MARGIN, y + 10, false, Tone::Night);
+        text::line(picture, page.name, x + MARGIN, y + MARGIN, false, Tone::Night);
         let count = self.count(shared);
         let right = x + width - MARGIN - text::width(&count, false);
-        text::line(picture, &count, right, y + 10, false, Tone::Shade);
-        text::words(picture, page.text, x + MARGIN, y + 24, width - 2 * MARGIN, Tone::Shade);
+        text::line(picture, &count, right, y + MARGIN, false, Tone::Shade);
+        text::words(picture, page.text, x + MARGIN, y + MARGIN + 14, width - 2 * MARGIN, Tone::Shade);
         let held = self.finger.as_ref().and_then(|finger| finger.on);
         for item in Item::ALL {
             let touch = match () {
@@ -433,9 +435,9 @@ mod tests {
         assert_eq!(go(&drag(120., 110., 0.)), "Units, 3 of 4", "too short");
         assert_eq!(go(&drag(120., 160., 90.)), "Units, 3 of 4", "down, not to the side");
         assert_eq!(go(&[Input::Key(Key::Left); 3]), "Win and lose, 4 of 4", "round");
-        crate::place::touch(&mut guide, &mut shared, 2);
-        assert_eq!(guide.said(&shared)[1], "Land, 1 of 4");
         crate::place::touch(&mut guide, &mut shared, 1);
+        assert_eq!(guide.said(&shared)[1], "Land, 1 of 4");
+        crate::place::touch(&mut guide, &mut shared, 0);
         assert_eq!(guide.said(&shared)[1], "Win and lose, 4 of 4");
         guide.input(&mut shared, Input::Key(Key::Back));
         assert_eq!(guide.go, Some(Go::Back));

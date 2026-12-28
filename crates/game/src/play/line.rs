@@ -3,7 +3,8 @@
 
 use std::collections::BTreeSet;
 
-use kit::{Picture, plate};
+use kit::Picture;
+use kit::plate::Told;
 use rules::{
     Command, Cover, DRILL_EATS, Event, Figure, Goal, HIGH_EATS, Level, Purchase, Rank, Refusal, Side, Skill,
     State, Store, Tile, TileId, Unit, apply, campaign, drill_gives, guard, income, learnable, needs,
@@ -88,10 +89,11 @@ impl Line {
         self.shown.as_ref() == Some(words)
     }
 
-    /// `place`: where a plate with this text stands.
-    pub fn draw(&self, picture: &mut Picture, place: impl FnOnce(&str) -> [i32; 4]) {
+    /// `place`: where a plate with these words stands.
+    pub fn draw(&self, picture: &mut Picture, place: impl FnOnce(&Told) -> [i32; 4]) {
         if let Some(Words { name, text, changes }) = &self.shown {
-            plate::tell(picture, place(text), name, text, changes);
+            let told = Told { name, words: text, changes };
+            told.draw(picture, place(&told));
         }
     }
 
@@ -758,10 +760,11 @@ fn all() -> Vec<Words> {
 /// As many plates as there is room for, from the one after those of the pages before.
 fn page(picture: &mut Picture, page: usize) {
     let (width, height) = (picture.width as i32, picture.height as i32);
-    let wide = if height > width { width - 16 } else { 110 };
+    let wide = if height > width { width - 28 } else { 128 };
     let [mut x, mut y, mut at] = [4, 4, 0];
     for words in all() {
-        let high = plate::height(&words.text, wide);
+        let told = Told { name: &words.name, words: &words.text, changes: &words.changes };
+        let [broad, high] = told.size(wide);
         if y + high > height {
             (x, y) = (x + wide + 4, 4);
         }
@@ -769,7 +772,7 @@ fn page(picture: &mut Picture, page: usize) {
             (x, y, at) = (4, 4, at + 1);
         }
         if at == page as i32 {
-            plate::tell(picture, [x, y, wide, high], &words.name, &words.text, &words.changes);
+            told.draw(picture, [x, y, broad, high]);
         }
         y += high + 4;
     }

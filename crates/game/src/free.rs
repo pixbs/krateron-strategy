@@ -2,7 +2,8 @@
 //! with the map stands here too.
 
 use kit::key::{Form, Key as Cap, State, Touch};
-use kit::{Picture, Tone, motion, plate};
+use kit::plate::Told;
+use kit::{Picture, Tone, motion};
 use planet::Frame as Space;
 use planet::build::world::{Race, Races};
 use rules::{Free, Level, Random, planets};
@@ -225,31 +226,30 @@ impl Setup {
         Did::Chose
     }
 
-    /// The main keys, the one at the right last, and those above them.
+    /// The main keys, the star last if there is one, and those above them.
     fn keys(&self) -> [Vec<(Item, Cap<'static>)>; 2] {
         let main = |sign, word| Cap { sign, word, ..Cap::default() };
-        let thing = |sign, word| Cap { form: Form::Above, ..main(sign, word) };
         let figure = |value: u32| FIGURES[value as usize];
         let Some(typed) = &self.typed else {
             let Free { size, rivals, sharp, .. } = self.free;
             return [
                 vec![
                     (Item::Map, main("map", "Map")),
-                    (Item::Play, Cap { state: State::Next, ..main("play", "Play") }),
+                    (Item::Number, main("next", "Find")),
+                    (Item::Play, Cap { form: Form::Star, state: State::Next, ..main("", "Play") }),
                 ],
                 vec![
-                    (Item::Size, thing(figure(size), "Size")),
-                    (Item::Rivals, thing(figure(rivals), "Rivals")),
-                    (Item::Sharp, thing(figure(sharp), "Sharp")),
-                    (Item::Planet, thing("again", "New")),
-                    (Item::Number, thing("next", "Find")),
+                    (Item::Size, main(figure(size), "Size")),
+                    (Item::Rivals, main(figure(rivals), "Rivals")),
+                    (Item::Sharp, main(figure(sharp), "Sharp")),
+                    (Item::Planet, main("again", "New")),
                 ],
             ];
         };
         let ready = |is: bool| if is { State::Ready } else { State::Dear };
         let digit = |digit| {
             let state = ready(self.takes(typed, digit));
-            (Item::Digit(digit), Cap { state, ..thing(figure(digit), "") })
+            (Item::Digit(digit), Cap { state, ..main(figure(digit), "") })
         };
         [
             vec![
@@ -262,23 +262,9 @@ impl Setup {
 
     /// The places of these keys and of the plate.
     fn laid(&self, zones: &Zones) -> Laid {
-        let words = self.words();
-        let [main, mut row] = self.keys();
-        let count = if zones.upright { 5 } else { row.len() as i32 };
-        let mut all = places(zones, Main::Match(2), Row::Things(count), &words);
-        if self.typed.is_none() {
-            if let ([first, second, .., last], false) = (&mut all.row[..], zones.upright) {
-                // The fifth has a line of its own.
-                last[2] = second[0] + second[2] - first[0];
-                row[4].1.form = Form::Beside;
-            }
-        } else if zones.upright {
-            // Two lines of five.
-            let lift = all.main[0][1] - all.row[0][1];
-            let above = all.row.iter().map(|[x, y, width, high]| [*x, y - lift, *width, *high]);
-            all.row = above.chain(all.row.iter().copied()).collect();
-            all.plate[1] -= lift;
-        }
+        let ([main, row], name, words) = (self.keys(), self.name(), self.words());
+        let told = Told { name: &name, words: &words, ..Told::default() };
+        let all = places(zones, Main::Outside(3), Row::Comb(row.len() as i32), &told);
         let put = |keys: Vec<(Item, Cap<'static>)>, places: Vec<[i32; 4]>| {
             keys.into_iter().zip(places).map(|((item, key), place)| (item, key, place)).collect()
         };
@@ -313,6 +299,10 @@ impl Setup {
         self.first().unwrap_or(words.into())
     }
 
+    fn name(&self) -> String {
+        format!("Planet {}", self.number())
+    }
+
     /// The number, with a line for each digit that is missing.
     fn number(&self) -> String {
         match &self.typed {
@@ -327,7 +317,7 @@ impl Setup {
 
     fn draw(&self, picture: &mut Picture, zones: &Zones, pressed: Option<Item>) {
         let laid = self.laid(zones);
-        plate::tell(picture, laid.plate, &format!("Planet {}", self.number()), &self.words(), &[]);
+        Told { name: &self.name(), words: &self.words(), ..Told::default() }.draw(picture, laid.plate);
         for (i, (item, key, [x, y, width, high])) in laid.main.iter().rev().chain(&laid.row).enumerate() {
             let touch = match Some(*item) {
                 item if item == pressed => Touch::Pressed,
@@ -337,8 +327,8 @@ impl Setup {
             };
             let shaken = self.shaken.filter(|(shaken, _)| shaken == item);
             let aside = shaken.map_or(0, |(_, since)| motion::shake(self.ms - since));
-            let (key, place) = (Cap { touch, ..*key }, [x + aside, *y, *width, *high]);
-            motion::flap(picture, place, self.flaps.ms(i, self.ms), |picture| key.draw(picture, place));
+            let key = Cap { touch, dark: true, ms: self.ms, ..*key };
+            key.appear(picture, [x + aside, *y, *width, *high], self.flaps.ms(i, self.ms));
         }
     }
 
@@ -672,7 +662,7 @@ const HERE: Camera = Camera { at: [0.; 2], zoom: 1. };
 
 /// Left, top and size of the square the planet lies in: over the plate and beside the keys, as on the map.
 fn square(zones: &Zones) -> [i32; 3] {
-    let plate = places(zones, Main::Match(2), Row::Things(5), " ").plate;
+    let plate = places(zones, Main::Outside(3), Row::Comb(4), &Told { words: " ", ..Told::default() }).plate;
     let sky = Sky::new(zones, plate[1]);
     let (size, [x, y]) = (near::size(sky.grand), sky.middle());
     [x - size / 2, y - size / 2, size]

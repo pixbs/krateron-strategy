@@ -2,6 +2,7 @@
 
 use kit::column;
 use kit::key::{self, Touch};
+use kit::plate::Told;
 use kit::sprite::{Paint, Sheet, Sprite};
 use kit::{Picture, Tone, motion, text};
 use planet::Frame as Free;
@@ -503,14 +504,15 @@ impl Ending {
     }
 
     fn keys(&self, zones: &Zones) -> Vec<[i32; 4]> {
-        places(zones, Main::Outside(self.items.len() as i32), Row::None, "").main
+        places(zones, Main::Outside(self.items.len() as i32), Row::None, &Told::default()).main
     }
 
     fn paper(&self, zones: &Zones) -> Paper {
         let keys = self.keys(zones);
-        let [left, top, ..] = keys[0];
+        let least = |side: usize| keys.iter().map(|place| place[side]).min().expect("an end has keys");
+        let (left, top) = (least(0), least(1));
         let (x, width, low, most) = if zones.upright {
-            (left, zones.width - 2 * left, top - 8, top - 48)
+            (12, zones.width - 24, top - 12, top - 52)
         } else {
             // Wider only for the longest names: they have two rows.
             let name = self.lines[0].said();
@@ -660,10 +662,21 @@ impl Ending {
             };
             let state = if i == last { key::State::Next } else { key::State::Ready };
             let (sign, word) = item.look();
-            let form = if *item == Item::Easier { key::Form::Gift(EASIER) } else { key::Form::Beside };
-            let key = key::Key { sign, word, form, state, touch };
+            let more = format!("{word} +{EASIER}");
+            let word = if *item == Item::Easier { &more } else { word };
+            let form = if i == last { key::Form::Star } else { key::Form::Beside };
+            let key = key::Key {
+                sign,
+                word,
+                form,
+                state,
+                touch,
+                dark: true,
+                ms: seconds * 1000.0,
+                ..Default::default()
+            };
             let ms = self.ms - motion::FLAP_NEXT * (last - i) as f64;
-            motion::flap(picture, place, ms, |picture| key.draw(picture, place));
+            key.appear(picture, place, ms);
         }
     }
 
