@@ -5,9 +5,7 @@ use std::f64::consts::TAU;
 use kit::{Picture, Tone};
 use rules::{Galaxy, Level, galaxies, planets};
 
-use crate::place::{Laid, Main, Place, Row, places};
 use crate::play::hud::Zones;
-use crate::scenes::Scene;
 
 /// Seconds a planet takes around its sun.
 const ROUND: f64 = 150.;
@@ -53,12 +51,13 @@ impl Flight {
 /// Everything in its place on this screen.
 pub(crate) struct Space {
     upright: bool,
-    /// Of what the keys and the words leave free.
+    /// What the keys and the words leave free: left, top, width, height.
+    pub window: [i32; 4],
     middle: [f64; 2],
     /// The radii of the outermost orbit.
     field: [f64; 2],
     /// The radius of a planet that is near.
-    grand: f64,
+    pub grand: f64,
     small: f64,
     suns: Vec<[f64; 2]>,
     all: Camera,
@@ -116,6 +115,7 @@ impl Space {
         wide = wide.min(high * 2.);
         let mut new = Self {
             upright,
+            window,
             middle: [left + width / 2., top + height / 2.],
             field: [wide, high],
             grand: (width * 0.37).min((height - 70.) * 0.44),
@@ -178,7 +178,7 @@ impl Space {
     }
 
     /// The radii of the orbit of a planet.
-    fn orbit(&self, planet: usize) -> [f64; 2] {
+    pub fn orbit(&self, planet: usize) -> [f64; 2] {
         self.field.map(|far| far * self.orbits[planet][0])
     }
 
@@ -189,8 +189,12 @@ impl Space {
         [x + wide * cos, y + high * sin]
     }
 
+    pub fn sun(&self, galaxy: usize) -> [f64; 2] {
+        self.suns[galaxy]
+    }
+
     /// The radius of a planet beside its sun.
-    fn size(&self, planet: usize) -> f64 {
+    pub fn size(&self, planet: usize) -> f64 {
         self.small + planets()[planet].first.n as f64
     }
 
@@ -225,6 +229,15 @@ impl Space {
         Camera { at: way(part), zoom }
     }
 
+    pub fn is_upright(&self) -> bool {
+        self.upright
+    }
+
+    /// The pixel where stands what one looks at.
+    pub fn middle(&self) -> [i32; 2] {
+        self.middle.map(|far| far.round() as i32)
+    }
+
     /// The pixel where this place is seen.
     pub fn seen(&self, camera: &Camera, [x, y]: [f64; 2]) -> [i32; 2] {
         let pixel = |i: usize, far: f64| (self.middle[i] + (far - camera.at[i]) * camera.zoom).round() as i32;
@@ -232,7 +245,7 @@ impl Space {
     }
 
     /// How far a sun of this size reaches with its rings.
-    fn glow(&self, zoom: f64) -> f64 {
+    pub fn glow(&self, zoom: f64) -> f64 {
         DISC.min(self.field[0] * 0.17) * zoom.max(0.24) * 1.5
     }
 
@@ -308,7 +321,7 @@ fn draw_sun(picture: &mut Picture, at: [i32; 2], glow: f64) {
     disc(picture, at, glow / 1.5, Tone::Snow);
 }
 
-fn disc(picture: &mut Picture, [x, y]: [i32; 2], radius: f64, tone: Tone) {
+pub(crate) fn disc(picture: &mut Picture, [x, y]: [i32; 2], radius: f64, tone: Tone) {
     let most = radius * (radius + 0.8);
     let high = (most.sqrt() as i32).min(picture.width as i32 + picture.height as i32);
     for row in -high..=high {
@@ -317,7 +330,13 @@ fn disc(picture: &mut Picture, [x, y]: [i32; 2], radius: f64, tone: Tone) {
     }
 }
 
-fn circle(picture: &mut Picture, [x, y]: [i32; 2], [wide, high]: [f64; 2], tone: Tone, dots: bool) {
+pub(crate) fn circle(
+    picture: &mut Picture,
+    [x, y]: [i32; 2],
+    [wide, high]: [f64; 2],
+    tone: Tone,
+    dots: bool,
+) {
     let steps = (wide.max(high) * 6.6).ceil() as i32;
     for i in (0..steps).filter(|i| !dots || i % 9 < 4) {
         let (sin, cos) = (f64::from(i) * TAU / f64::from(steps)).sin_cos();
@@ -333,30 +352,6 @@ fn line(picture: &mut Picture, [x, y]: [i32; 2], to: [i32; 2], tone: Tone, long:
         picture.set(x + across * i / steps.max(1), y + down * i / steps.max(1), tone);
     }
 }
-
-/// Space without its planets, the first galaxy won, the second open, seen from where `camera` says.
-fn sky(picture: &mut Picture, zones: &Zones, camera: fn(&Space) -> Camera) {
-    let space = Space::new(zones, places(zones, Main::Outside(1), Row::None, "").plate[1]);
-    let sun = |galaxy| Sun { open: galaxy < 2, won: galaxy == 0, aside: 0 };
-    space.draw(picture, &camera(&space), 0., sun);
-}
-
-/// A third of the way from the last planet of the first galaxy to the second one.
-fn flies(space: &Space) -> Camera {
-    let end = within(0).last().unwrap_or(0);
-    let near =
-        Flight { from: space.stand(At::Planet(end), 0.), to: At::Sun(of(end)), ms: f64::MAX, over: false };
-    let over = Flight { from: space.flies(&near, 0.), to: At::Sun(1), ms: 0., over: true };
-    space.flies(&Flight { ms: over.long() * 0.2, ..over }, 0.)
-}
-
-pub(crate) const SCENES: &[Scene] = &[
-    ("sky-galaxies", || {
-        Box::new(Laid(|picture, zones| sky(picture, zones, |space| space.stand(At::Galaxies, 0.))))
-    }),
-    ("sky-sun", || Box::new(Laid(|picture, zones| sky(picture, zones, |space| space.stand(At::Sun(1), 0.))))),
-    ("sky-flight", || Box::new(Laid(|picture, zones| sky(picture, zones, flies))) as Box<dyn Place>),
-];
 
 #[cfg(test)]
 mod tests {

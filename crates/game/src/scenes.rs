@@ -18,7 +18,7 @@ use planet::{Globe, View};
 
 use crate::place::{Frame, Laid, Main, Place, Row, Shared, Still, places};
 use crate::play::hud::Zones;
-use crate::{Control, Input, ball, controls, free, guide, map, play, score, shown, space, title};
+use crate::{Control, Input, ball, controls, free, guide, map, play, score, shown, title};
 
 /// A name, and what stands there.
 pub(crate) type Scene = (&'static str, fn() -> Box<dyn Place>);
@@ -57,7 +57,6 @@ fn all() -> impl Iterator<Item = &'static Scene> {
         PARTS,
         title::SCENES,
         map::SCENES,
-        space::SCENES,
         free::SCENES,
         guide::SCENES,
         ball::SCENES,

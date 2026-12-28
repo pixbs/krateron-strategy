@@ -494,7 +494,7 @@ impl FreePlay {
                 // From here on the way out of a match leads to the map again.
                 shared.set_free(None);
                 shared.save.free = free;
-                self.go = Some(Go::Map);
+                self.go = Some(Go::Far);
             }
         }
     }
@@ -836,7 +836,7 @@ mod tests {
         shared.save.best.insert(49, 80);
         press(&mut place, &mut shared, "Another planet");
         let chosen = place.said(&shared);
-        for (name, to) in [("Map", Go::Map), ("Free", Go::Free), ("Map", Go::Map)] {
+        for (name, to) in [("Map", Go::Far), ("Free play", Go::Free), ("Map", Go::Far)] {
             press(&mut place, &mut shared, name);
             let go = place.frame(&mut shared, 0.2, &mut picture).go;
             assert_eq!(go, Some(to));

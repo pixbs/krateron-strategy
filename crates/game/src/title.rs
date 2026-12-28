@@ -52,7 +52,7 @@ impl Title {
     /// Under the planet that comes next. Nothing is won: the first start.
     pub fn new(shared: &Shared) -> Self {
         let first = !planets().iter().any(|planet| shared.save.has_won(planet));
-        let to = if first { Go::Play { level: planets()[0].id, hard: false } } else { Go::Map };
+        let to = if first { Go::Play { level: planets()[0].id, hard: false } } else { Go::Near };
         let map = Map::new(shared);
         let stage = map.stage();
         let done = shared.save.given().contains(&"end");
@@ -135,7 +135,7 @@ impl Place for Title {
         self.time += seconds * 1000.;
         match &mut self.leaves {
             Some(ms) => *ms += seconds * 1000.,
-            None if self.to != Go::Map && self.time >= FIRST => self.leaves = Some(0.),
+            None if self.to != Go::Near && self.time >= FIRST => self.leaves = Some(0.),
             None => {}
         }
         if still && self.leaves.is_some() {
@@ -143,7 +143,7 @@ impl Place for Title {
         }
         let part = (self.leaves.unwrap_or(0.) / AWAY).min(1.);
         // Where the next place has the whole planet.
-        let to = if self.to == Go::Map {
+        let to = if self.to == Go::Near {
             let [x, y, size] = self.map.rests(&zones);
             let room = room(size, &zones);
             Room { x, y: y - room.frame.above as i32, ..room }
@@ -160,7 +160,7 @@ impl Place for Title {
             self.stage.draw(picture);
             self.letters(picture, &zones, still);
         }
-        let first = (self.to != Go::Map).then_some((FIRST - self.time).max(0.) / 1000.);
+        let first = (self.to != Go::Near).then_some((FIRST - self.time).max(0.) / 1000.);
         let next =
             if moves { Some(0.) } else { [self.stage.next(), first].into_iter().flatten().reduce(f64::min) };
         Frame { fresh, next, go: (part >= 1.).then_some(self.to) }
@@ -168,7 +168,7 @@ impl Place for Title {
 
     fn controls(&self, shared: &Shared) -> Vec<Control> {
         let zones = Zones::new(&shared.screen);
-        let name = if self.to == Go::Map { "Map" } else { "Play" };
+        let name = if self.to == Go::Near { "Map" } else { "Play" };
         vec![Control { name: name.into(), place: [0, 0, zones.width, zones.height], on: true }]
     }
 }
@@ -229,7 +229,7 @@ mod tests {
         let mut later = begin(&won());
         assert_eq!(wait(&mut later, 5.), None);
         later.1.input(&mut later.0, Input::Press { id: 0, x: 9., y: 9. });
-        assert_eq!(wait(&mut later, 1.).unwrap().1, Go::Map);
+        assert_eq!(wait(&mut later, 1.).unwrap().1, Go::Near);
     }
 
     #[test]
