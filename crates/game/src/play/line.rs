@@ -364,6 +364,11 @@ pub(crate) fn news(game: &Match) -> Option<Words> {
     warns.or_else(cut).or_else(|| holds(game))
 }
 
+/// The goal is met.
+pub(crate) fn offer() -> Words {
+    Words::new("You can win", "Win now, or play on until the whole planet is yours.")
+}
+
 const CUT: &str = "Each part has its own base and store. Join them.";
 
 /// The player has enough land, and it has to be held.
@@ -585,6 +590,7 @@ fn all() -> Vec<Words> {
     all.push(Words::new("Yellow is cut in two", "1 ore more for him. Good if his units starve there."));
     all.push(Words::new("Yellow lost his base", "Good: some of his ore is yours. He founds a new one."));
     all.push(Words::new("Your land is cut", CUT));
+    all.push(offer());
     all.extend(
         [Loss::Units, Loss::Land, Loss::Bases].into_iter().flat_map(|loss| [lost(loss, 1), lost(loss, 12)]),
     );

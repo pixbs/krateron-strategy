@@ -233,7 +233,7 @@ fn goal(game: &Match) -> String {
         Goal::Ore(wanted) => format!("Goal: {wanted} ore more in one turn"),
         Goal::Energy(wanted) => format!("Goal: {wanted} energy more in one turn"),
     };
-    if answers.forecast.wins { format!("{goal}. End turn wins") } else { goal }
+    if answers.forecast.wins { format!("{goal}. You can win") } else { goal }
 }
 
 /// Four sides on the largest planet, all in one colour: they are told apart without it.
@@ -385,7 +385,7 @@ pub(crate) mod tests {
                     return true;
                 }
                 let turn = self.game.said();
-                self.press("End turn");
+                self.press(if self.find("Win").is_some() { "Win" } else { "End turn" });
                 assert_ne!(self.game.said(), turn, "the end of a turn is said");
             }
             false

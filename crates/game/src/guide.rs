@@ -65,8 +65,8 @@ const PAGES: [Page; 8] = [
     },
     Page {
         name: "Win and lose",
-        text: "Hold land up to the flag, on most planets for 3 turns. Or leave no rival a base. \
-               You lose when a rival does it, or when no land is left for your base.",
+        text: "Hold land up to the flag, mostly for 3 turns, or leave no rival a base: then win or play \
+               on. You lose when a rival does it, or when no base is left to you.",
         from: &[31],
     },
 ];

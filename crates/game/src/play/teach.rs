@@ -9,6 +9,7 @@ use rules::{
 
 use super::hand::Hand;
 use super::hud::{Chosen, Press};
+use super::line::Words;
 use super::signs::Sign;
 use super::talk::Speech;
 use super::{Begin, Play, keep, line, rival, skills};
@@ -204,6 +205,8 @@ pub(crate) struct Teach {
     wrong: u32,
     /// The last wrong tap, and how many there were in a row on the same thing.
     missed: Option<(Missed, u32)>,
+    /// The win was offered, and the player has done something else.
+    passed: bool,
 }
 
 impl Teach {
@@ -302,6 +305,17 @@ impl Teach {
             _ => {}
         }
         (self.fresh, self.shown, self.quiet, self.wrong, self.missed) = (false, false, 0.0, 0, None);
+    }
+
+    /// The player has done something. `offered`: the win was there to take.
+    pub fn goes_on(&mut self, offered: bool) {
+        self.passed |= offered;
+    }
+
+    /// That the match can be won now, until the first thing the player does after it.
+    pub fn offer(&self, game: &Match) -> Option<Words> {
+        let new = !self.passed && game.tally().met.is_none();
+        (new && game.answers().forecast.wins).then(line::offer)
     }
 
     pub fn wrong(&mut self, what: Missed) {
@@ -467,7 +481,7 @@ mod tests {
 
     /// What each level adds: keys, numbers and signs. Nothing of it may be seen before.
     const NEW: [&[&str]; 10] = [
-        &["Undo", "End turn", "Pause", "lamp"],
+        &["Undo", "End turn", "Win", "Pause", "lamp"],
         &["Unit", "Ore", "ore"],
         &["target"],
         &["Rank up", "rank-1", "rank-2"],
@@ -874,7 +888,7 @@ mod tests {
     }
 
     #[test]
-    fn end_says_win_as_soon_as_the_income_is_enough() {
+    fn the_win_is_offered_as_soon_as_the_income_is_enough() {
         let (mut game, _) = taught(5);
         let mut won = Vec::new();
         for _ in 0..8 {

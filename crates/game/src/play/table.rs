@@ -136,6 +136,11 @@ impl Table {
         self.tap(place[0] + place[2] / 2, place[1] + (place[3] / 2).min(12));
     }
 
+    /// Ends the match if it can be won, else the turn.
+    pub fn end(&mut self) {
+        self.column(if self.control("Win").is_some() { "Win" } else { "End turn" });
+    }
+
     /// The unit goes where it takes something, else nearer to what is not red.
     fn go(&mut self, unit: TileId) {
         self.tile(unit);
@@ -164,9 +169,13 @@ impl Table {
 fn sounds(mut state: State, commands: &[Command], claims: &mut usize) -> Vec<String> {
     let (mut heard, mut rival) = (Vec::new(), 0);
     let mut announced = false;
-    for &command in commands {
+    for (i, &command) in commands.iter().enumerate() {
         let side = state.side;
-        let (next, events) = rules::apply(&state, command).unwrap();
+        let (mut next, mut events) = rules::apply(&state, command).unwrap();
+        // The match went on, so the win was left.
+        if next.winner.is_some() && i + 1 < commands.len() {
+            (next, events) = rules::go_on(&state);
+        }
         let any = |found: fn(&Event) -> bool| events.iter().any(found);
         let dark = any(|e| matches!(e, Event::Dark { .. }));
         let grown = any(|e| matches!(e, Event::Spread { .. }));
@@ -247,7 +256,7 @@ fn level_1_is_won_with_twenty_taps() {
             table.go(unit);
         }
         if table.won(1).is_none() {
-            table.column("End turn");
+            table.end();
         }
     }
     assert!(table.won(1).is_some());
@@ -271,7 +280,8 @@ fn the_first_planet_is_won_with_keys_and_a_finger() {
         let zones = Zones::new(&screen);
         while table.won(31).is_none() && table.taps < 300 {
             let hits = table.play.hand.view(table.game()).hits(&zones);
-            let choose = hits.iter().find(|(press, _)| matches!(press, Press::Go(_)));
+            let win = hits.iter().find(|(press, _)| *press == Press::Win);
+            let choose = win.or(hits.iter().find(|(press, _)| matches!(press, Press::Go(_))));
             let (press, [x, y, ..]) = *choose.or(hits.first()).expect("something can always be done");
             table.tap(x + 5, y + 5);
             let Press::Go(at) = press else { continue };
@@ -306,7 +316,7 @@ fn win(table: &mut Table, level: usize) -> (u32, u32) {
             table.go(unit);
         }
         if table.won(level as u32).is_none() {
-            table.column("End turn");
+            table.end();
         }
     }
     let end = table.won(level as u32).expect("the level is won");
