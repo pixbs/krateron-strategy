@@ -542,6 +542,15 @@ impl Stage {
         self.inside(self.globe.top(self.places[id])?)
     }
 
+    /// Left, top, right and bottom of each figure of the unit on a tile.
+    pub fn figures(&self, id: TileId) -> Vec<[i32; 4]> {
+        let Some(room) = self.room else { return Vec::new() };
+        let inside = |[left, top, right, bottom]: [i32; 4]| {
+            [left + room.x, top + room.y, right + room.x, bottom + room.y]
+        };
+        self.globe.figures(self.places[id]).into_iter().map(inside).collect()
+    }
+
     /// The tile of the unit whose body is seen at a pixel.
     pub fn body(&self, [x, y]: [i32; 2]) -> Option<TileId> {
         let room = self.room?;
