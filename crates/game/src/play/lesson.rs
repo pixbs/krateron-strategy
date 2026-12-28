@@ -250,7 +250,7 @@ const WIDE: i32 = 112;
 const EDGE: i32 = 5;
 const SCENE: [i32; 2] = [88, 70];
 /// The strip with `New`, on the upper edge.
-const STRIP: [i32; 2] = [29, 16];
+const STRIP: [i32; 2] = [34, 16];
 
 /// The lesson of a match. The default has none.
 #[derive(Default)]
@@ -357,12 +357,12 @@ impl Lessons {
         let [left, top, ..] = place;
         let [wide, high] = STRIP;
         // Its lower corners lie behind the plate.
-        plate::cut(picture, [left, top - high + 3, wide, high], Tone::Night, 2);
+        plate::cut(picture, [left - 1, top - high + 3, wide, high], Tone::Night, 2);
         text::line(picture, "New", left + 5, top - high + 5, false, Tone::Snow);
         plate::bare(picture, place);
         now.scene.draw(picture);
         text::line(picture, &name, x, y, false, Tone::Night);
-        text::words(picture, &text, x, y + 12, room, Tone::Shade);
+        text::words(picture, &text, x, y + 14, room, Tone::Shade);
     }
 }
 
@@ -379,7 +379,7 @@ fn laid(lesson: Lesson, zones: &Zones, [x, low, width]: [i32; 3]) -> (Place, Pla
         );
     }
     let room = WIDE - 2 * (EDGE + 3);
-    let rest = 2 * EDGE + 19 + text::rows(&lesson.words().text, room) * text::line_height(false);
+    let rest = 2 * EDGE + 21 + text::rows(&lesson.words().text, room) * text::line_height(false);
     let low = zones.height - 10.max(zones.bottom);
     // On a phone that lies the scene is lower, so that the strip stays below the store.
     let high = high.min(low - rest - STRIP[1] - 24);
@@ -530,7 +530,7 @@ mod tests {
                 let ([_, top, _, height], scene, [_, y, room]) =
                     laid(lesson, &zones, [8, 200, zones.width - 16]);
                 let words = lesson.words();
-                let end = y + 12 + text::rows(&words.text, room) * text::line_height(false);
+                let end = y + 14 + text::rows(&words.text, room) * text::line_height(false);
                 assert!(end <= top + height && text::width(&words.name, false) <= room, "{lesson:?}: {end}");
                 assert!(scene[3] >= 40 && top > 30, "{lesson:?}: {scene:?}");
             }
