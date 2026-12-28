@@ -1,0 +1,529 @@
+//! The figures that speak: drawn poses, and over them a sound wave drawn live. Where they come from, and why each
+//! number is what it is: `art/source/characters/README.md`.
+//!
+//! A new one is its file of poses (`crates/kit/sprites/characters.mjs`), its `_wave`, its `_moves` and a line in
+//! [`Who`] and [`FIGURES`].
+
+use std::sync::LazyLock;
+
+use crate::{Picture, Tone};
+
+pub const WIDTH: i32 = 104;
+pub const HEIGHT: i32 = 128;
+const PIXELS: usize = (WIDTH * HEIGHT) as usize;
+
+/// In the order of [`FIGURES`].
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Who {
+    Ring,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Mood {
+    Calm,
+    Glad,
+    Low,
+    Thinking,
+    Surprised,
+    Worried,
+    Angry,
+    Alarm,
+}
+
+impl Mood {
+    pub const ALL: [Mood; 8] = [
+        Mood::Calm,
+        Mood::Glad,
+        Mood::Low,
+        Mood::Thinking,
+        Mood::Surprised,
+        Mood::Worried,
+        Mood::Angry,
+        Mood::Alarm,
+    ];
+
+    /// Seconds from one letter to the next.
+    fn pace(self) -> f64 {
+        [0.055, 0.048, 0.075, 0.072, 0.05, 0.054, 0.066, 0.043][self as usize]
+    }
+}
+
+/// How far somebody is with a text.
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
+pub struct Speech {
+    /// So many letters stand there.
+    pub letters: usize,
+    /// So many words are begun: a head nods on some.
+    pub words: usize,
+    /// 0 to 1, how loud just now. None: silent, before the text and after it.
+    pub loud: Option<f64>,
+}
+
+impl Speech {
+    /// `seconds` after the text began. A full stop gives a breath.
+    pub fn of(text: &str, mood: Mood, seconds: f64) -> Speech {
+        let mut speech = Speech::default();
+        let (mut at, mut before) = (0.0, ' ');
+        for letter in text.chars() {
+            at += mood.pace() * if letter == ' ' { 0.4 } else { 1.0 };
+            if (before, letter) == ('.', ' ') {
+                at += 0.45;
+            }
+            if at <= seconds {
+                speech.letters += 1;
+                speech.words += usize::from(before == ' ');
+                let sounds = seconds - at < 0.16 && letter != '.';
+                speech.loud = Some(if sounds { 0.35 + 0.65 * chance((seconds * 10.0).floor()) } else { 0.0 });
+            }
+            before = letter;
+        }
+        if seconds < 0.0 || seconds >= at + 0.25 {
+            speech.loud = None;
+        } else {
+            speech.loud = speech.loud.or(Some(0.0));
+        }
+        speech
+    }
+}
+
+/// What a character is drawn from.
+#[derive(Clone, Copy, Debug)]
+pub struct Now {
+    /// Any clock that goes on.
+    pub seconds: f64,
+    pub mood: Mood,
+    pub speech: Speech,
+    /// Movement off: one pose for each mood, and the wave stands.
+    pub still: bool,
+}
+
+/// What makes one character different from the others.
+struct Figure {
+    poses: LazyLock<Poses>,
+    /// The calm pose while nothing moves.
+    rest: usize,
+    /// The wave goes so many columns to each side, `high` up and down in its middle, and its ends rise by `bend`.
+    half: i32,
+    high: f64,
+    bend: f64,
+    /// Moves the pattern along the wave.
+    seed: i32,
+    /// The wave stands on end: it cannot bend, its weight moves up and down instead.
+    upright: bool,
+    /// So many pixels higher while low, or it would lie on the edge of the glass.
+    lifted: i32,
+    /// The pattern of the voice: 0 to 1 for a column and a time.
+    wave: fn(f64, f64) -> f64,
+    /// Calm: which of all poses. Glad and low: which of the loop.
+    moves: fn(&mut Play, &Now) -> usize,
+}
+
+/// In the order of [`Who`].
+static FIGURES: [Figure; 1] = [Figure {
+    poses: LazyLock::new(|| Poses::unpack(include_bytes!("../sprites/characters/ring.bin"))),
+    rest: 6,
+    half: 25,
+    high: 16.0,
+    bend: 7.0,
+    seed: 3,
+    upright: false,
+    lifted: 0,
+    wave: ring_wave,
+    moves: ring_moves,
+}];
+
+/// A clear tone: round standing waves.
+fn ring_wave(q: f64, t: f64) -> f64 {
+    (q * 0.42 - t * 7.0).sin().abs() * (0.45 + 0.55 * (q * 0.13 + t * 2.6).sin().abs())
+}
+
+/// It tilts, and its marks turn: five tilts × three turns.
+fn ring_moves(play: &mut Play, now: &Now) -> usize {
+    let speaks = now.speech.loud.is_some();
+    let turns = |play: &mut Play, every| {
+        play.turn += usize::from(play.count.is_multiple_of(every));
+        play.turn % 3
+    };
+    match now.mood {
+        Mood::Glad => {
+            let up = (now.seconds / if speaks { 0.45 } else { 1.4 }) as usize % 2;
+            up * 3 + turns(play, if speaks { 1 } else { 3 })
+        }
+        Mood::Low => swing(now.seconds / if speaks { 0.8 } else { 1.8 }, 3),
+        _ => {
+            let to = if speaks { pick(now.seconds / 0.9, 5) } else { 2 };
+            let lean = play.lean(2, to, 2);
+            lean * 3 + turns(play, if speaks { 2 } else { 6 })
+        }
+    }
+}
+
+/// Where a character is in its movement.
+#[derive(Clone, Debug, Default)]
+struct Play {
+    /// Poses so far.
+    count: usize,
+    turn: usize,
+    /// None: the mood has just begun.
+    lean: Option<usize>,
+}
+
+impl Play {
+    /// From `first` one step nearer to `to` with every so many poses: it never jumps.
+    fn lean(&mut self, first: usize, to: usize, every: usize) -> usize {
+        let is = self.lean.unwrap_or(first);
+        let next = if self.count.is_multiple_of(every) {
+            is + usize::from(is < to) - usize::from(is > to)
+        } else {
+            is
+        };
+        self.lean = Some(next);
+        next
+    }
+}
+
+/// One of `n` by chance, the same for a whole `beat`.
+fn pick(beat: f64, n: usize) -> usize {
+    (chance(beat.floor()) * n as f64) as usize
+}
+
+/// 0 to `n` - 1 and back again, one with each beat.
+fn swing(beat: f64, n: usize) -> usize {
+    let k = beat as usize % (2 * n - 2);
+    k.min(2 * n - 2 - k)
+}
+
+/// 0 to 1, always the same for the same `k`.
+fn chance(k: f64) -> f64 {
+    let v = (k * 12.9898).sin() * 43758.5453;
+    v - v.floor()
+}
+
+/// Halves go up, as in the model.
+fn whole(pixels: f64) -> i32 {
+    (pixels + 0.5).floor() as i32
+}
+
+/// A pose changes after so many seconds, or later.
+const POSE: f64 = 0.09;
+/// The moment and the loudness at which the wave stands while nothing moves: all three humps of thinking are up, the
+/// alarm is on.
+const STILL: (f64, f64) = (4.25, 0.75);
+
+#[derive(Clone, Debug)]
+pub struct Character {
+    who: Who,
+    mood: Option<Mood>,
+    /// The poses between two moods, the last one first.
+    way: Vec<usize>,
+    pose: usize,
+    /// Which [`POSE`] of the clock it shows.
+    beat: Option<i64>,
+    /// When it began to speak, if it has.
+    began: Option<f64>,
+    spoke: bool,
+    play: Play,
+}
+
+impl Character {
+    pub fn new(who: Who) -> Character {
+        Character {
+            who,
+            mood: None,
+            way: Vec::new(),
+            pose: 0,
+            beat: None,
+            began: None,
+            spoke: false,
+            play: Play::default(),
+        }
+    }
+
+    /// With its upper left corner at `x`, `y`. It is [`WIDTH`] × [`HEIGHT`] and stands on its lower edge.
+    pub fn draw(&mut self, picture: &mut Picture, x: i32, y: i32, now: &Now) {
+        let figure = &FIGURES[self.who as usize];
+        self.go(figure, now);
+        let pixels = figure.poses.pixels(self.pose);
+        let lamp = lamp(now);
+        for (row, line) in (y..).zip(pixels.as_chunks::<{ WIDTH as usize }>().0) {
+            for (column, number) in (x..).zip(line) {
+                let tone =
+                    if *number == LAMP && !lamp { Some(Tone::Shade) } else { TONES[usize::from(*number)] };
+                if let Some(tone) = tone {
+                    picture.set(column, row, tone);
+                }
+            }
+        }
+        figure.waves(self.pose, now, |column, row| {
+            let inside = (0..WIDTH).contains(&column) && (0..HEIGHT).contains(&row);
+            if inside && STANDS.contains(&pixels[(row * WIDTH + column) as usize]) {
+                picture.set(x + column, y + row, Tone::Snow);
+            }
+        });
+    }
+
+    /// Takes the next pose if it is time for one.
+    fn go(&mut self, figure: &Figure, now: &Now) {
+        let speaks = now.speech.loud.is_some();
+        if speaks && !self.spoke {
+            self.began = Some(now.seconds);
+        }
+        self.spoke = speaks;
+        let beat = (now.seconds / POSE) as i64;
+        if now.still {
+            self.way.clear();
+            self.mood = Some(now.mood);
+            self.pose = figure.poses.steps(now.mood).map_or(figure.rest, |(step, _)| step + 2);
+        } else if self.beat != Some(beat) {
+            self.pose = self.next(figure, now);
+        }
+        self.beat = Some(beat);
+    }
+
+    /// From one mood to the next through the step between them.
+    fn next(&mut self, figure: &Figure, now: &Now) -> usize {
+        self.play.count += 1;
+        let poses = &figure.poses;
+        if let Some(before) = self.mood.replace(now.mood)
+            && before != now.mood
+        {
+            let step = |mood| poses.steps(mood).map(|(step, _)| [step; 2]);
+            self.way = [step(now.mood), step(before)].into_iter().flatten().flatten().collect();
+            self.play.lean = None;
+        }
+        if let Some(pose) = self.way.pop() {
+            return pose;
+        }
+        let Some((step, n)) = poses.steps(now.mood) else { return (figure.moves)(&mut self.play, now) };
+        let t = now.seconds;
+        let speaks = now.speech.loud.is_some();
+        let beat = |fast, slow| t / if speaks { fast } else { slow };
+        let of_loop = match now.mood {
+            Mood::Calm | Mood::Glad | Mood::Low => (figure.moves)(&mut self.play, now),
+            Mood::Thinking => swing(beat(0.7, 1.1), n),
+            Mood::Surprised if self.began.is_none_or(|began| t - began < 0.55) => 0,
+            Mood::Surprised if n > 2 => (t * 5.0) as usize,
+            Mood::Surprised => 1,
+            Mood::Worried if n > 2 => (t * 9.0) as usize,
+            Mood::Worried => beat(1.0 / 9.0, 1.0 / 5.0) as usize,
+            Mood::Angry => swing(beat(0.26, 0.9), n),
+            Mood::Alarm if n > 5 => (t * 9.0) as usize,
+            Mood::Alarm => swing(beat(1.0 / 11.0, 1.0 / 7.0), n),
+        };
+        step + 1 + of_loop % n
+    }
+}
+
+/// Whether the lamps are on: with each letter, and mostly while it is silent.
+fn lamp(now: &Now) -> bool {
+    match now.speech.loud {
+        _ if now.still => true,
+        _ if now.mood == Mood::Alarm => now.seconds * 6.5 % 2.0 < 1.0,
+        Some(loud) => loud > 0.25,
+        None => now.seconds % 2.0 < 1.3,
+    }
+}
+
+/// One column of the wave.
+enum Column {
+    /// So high to both sides of a middle that lies so much lower.
+    Swing(f64, f64),
+    /// The upper and the lower line of an O.
+    Round(f64),
+}
+
+impl Figure {
+    /// Every pixel of the wave, from the upper left corner of the figure.
+    fn waves(&self, pose: usize, now: &Now, mut put: impl FnMut(i32, i32)) {
+        let (t, loud) = if now.still { (STILL.0, Some(STILL.1)) } else { (now.seconds, now.speech.loud) };
+        let (fast, high, bend) = match now.mood {
+            Mood::Glad => (1.15, 1.1, 1.0),
+            Mood::Low => (0.55, 0.62, -1.0),
+            _ => (1.0, 1.0, 0.0),
+        };
+        let swings = high * loud.map_or(0.05, |loud| 0.18 + 0.95 * loud);
+        let aside = if self.upright { -bend * self.bend } else { 0.0 };
+        let lifted = if now.mood == Mood::Low { self.lifted } else { 0 };
+        let (x, y, slope) = self.poses.waves[pose];
+        let mut round = 0;
+        for i in -self.half..=self.half {
+            let (d, q) = (f64::from(i) / f64::from(self.half), f64::from(i + self.seed));
+            let edge = 1.0 - (f64::from(i) - aside).abs() / (f64::from(self.half + 1) + aside.abs());
+            let swing = self.high * 1.5 * edge.max(0.0).powf(0.7) * (self.wave)(q, t * fast) * swings;
+            let middle = whole(f64::from(i) * slope) - lifted;
+            let mut dot =
+                |k| if self.upright { put(x + middle + k, y + i) } else { put(x + i, y + middle + k) };
+            let column = match now.mood {
+                Mood::Calm | Mood::Glad | Mood::Low if self.upright => Column::Swing(swing, 0.0),
+                Mood::Calm | Mood::Glad | Mood::Low => Column::Swing(swing, -bend * self.bend * d * d),
+                mood => self.form(mood, d, q, t, swing, loud),
+            };
+            match column {
+                Column::Swing(high, lower) => {
+                    let (high, lower) = (whole(high), whole(if self.upright { lower * 0.25 } else { lower }));
+                    (lower - high..=lower + high).for_each(&mut dot);
+                    // Closes the O.
+                    (1 - round..round).for_each(&mut dot);
+                    round = 0;
+                }
+                Column::Round(high) => {
+                    let high = whole(high);
+                    for k in high.min(round)..=high.max(round - 1) {
+                        dot(k);
+                        dot(-k);
+                    }
+                    round = high;
+                }
+            }
+        }
+    }
+
+    /// The moods that have a form of their own.
+    fn form(&self, mood: Mood, d: f64, q: f64, t: f64, swing: f64, loud: Option<f64>) -> Column {
+        let (speaks, loud) = (loud.is_some(), loud.unwrap_or(0.0));
+        match mood {
+            // Three humps, one after the other.
+            Mood::Thinking => {
+                let hump = |(middle, late): (f64, f64)| {
+                    (-((d - middle) / 0.13).powi(2)).exp() * (t * 3.6 - late).sin().max(0.0)
+                };
+                let hump = [(-0.5, 0.0), (0.0, 1.15), (0.5, 2.3)].map(hump).into_iter().fold(0.0, f64::max);
+                Column::Swing(hump * (self.high * (0.34 + 0.5 * loud) + swing * 0.4), 0.0)
+            }
+            Mood::Surprised => {
+                let wide = 0.46 + 0.08 * loud;
+                if d.abs() >= wide {
+                    return Column::Swing(0.0, 0.0);
+                }
+                Column::Round((1.0 - (d / wide).powi(2)).sqrt() * self.high * (0.62 + 0.38 * loud))
+            }
+            // It trembles as a whole.
+            Mood::Worried => {
+                let trembles = (0.7 + 0.6 * loud) * (q * 0.8 + t * 31.0).sin();
+                Column::Swing(swing * 0.5, self.bend * 0.45 * d * d + trembles)
+            }
+            // A V like drawn brows, with teeth.
+            Mood::Angry => {
+                let tooth = q.rem_euclid(5.0) / 4.0 * self.high * (1.0 - d.abs()) * (0.1 + 0.75 * loud);
+                Column::Swing(swing * 0.35 + tooth, self.bend * (0.3 - 1.15 * d.abs()))
+            }
+            // Full swing, on and off.
+            _ => {
+                let on = if (t * 6.5) as i64 % 2 == 1 { 0.95 } else { 0.2 };
+                let rough = 0.35 + 0.65 * (q * 1.1 + t * 20.0).sin().abs();
+                let high = (1.0 - d.abs()).powf(0.45) * self.high * on * rough;
+                Column::Swing(if speaks { high } else { high * 0.45 }, 0.0)
+            }
+        }
+    }
+}
+
+/// What the numbers in a pose are: `crates/kit/sprites/README.md`.
+const TONES: [Option<Tone>; 9] = [
+    Some(Tone::Night),
+    Some(Tone::Shade),
+    Some(Tone::Glacier),
+    Some(Tone::Snow),
+    None,
+    None,
+    Some(Tone::Night),
+    Some(Tone::Shade),
+    Some(Tone::Snow),
+];
+/// The open air and the glass: where the wave may stand.
+const STANDS: std::ops::RangeInclusive<u8> = 5..=7;
+const LAMP: u8 = 8;
+/// As in the pose before.
+const SAME: u8 = 9;
+
+struct Poses {
+    /// The step on the way into each mood but calm, and how many poses its loop has after it.
+    steps: [(usize, usize); 7],
+    /// For each pose the middle of the wave and its slope.
+    waves: Vec<(i32, i32, f64)>,
+    pixels: Vec<u8>,
+}
+
+impl Poses {
+    fn steps(&self, mood: Mood) -> Option<(usize, usize)> {
+        (mood as usize).checked_sub(1).map(|i| self.steps[i])
+    }
+
+    fn pixels(&self, pose: usize) -> &[u8] {
+        &self.pixels[pose * PIXELS..][..PIXELS]
+    }
+
+    fn unpack(file: &[u8]) -> Poses {
+        let n = usize::from(file[0]);
+        let (steps, rest) = file[1..].split_at(14);
+        let (waves, runs) = rest.split_at(4 * n);
+        let mut runs = runs.iter().copied();
+        let mut pixels = vec![SAME; n * PIXELS];
+        let mut at = 0;
+        while let Some(run) = runs.next() {
+            if at % PIXELS == 0 && at > 0 {
+                pixels.copy_within(at - PIXELS..at, at);
+            }
+            let long = match run & 15 {
+                0 => 16 + usize::from(runs.next().unwrap_or(0)),
+                short => usize::from(short),
+            };
+            if run >> 4 != SAME {
+                pixels[at..at + long].fill(run >> 4);
+            }
+            at += long;
+        }
+        Poses {
+            steps: std::array::from_fn(|i| (steps[2 * i].into(), steps[2 * i + 1].into())),
+            waves: (waves.as_chunks().0.iter())
+                .map(|[x, y, low, high]| {
+                    ((*x).into(), (*y).into(), f64::from(i16::from_le_bytes([*low, *high])) / 1000.0)
+                })
+                .collect(),
+            pixels,
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn every_file_is_whole() {
+        for (number, figure) in FIGURES.iter().enumerate() {
+            let poses = &figure.poses;
+            assert!(poses.pixels.iter().all(|is| *is <= LAMP), "figure {number}");
+            assert!(poses.steps.iter().all(|(step, n)| step + n < poses.waves.len()), "figure {number}");
+        }
+    }
+
+    #[test]
+    fn a_mood_begins_and_ends_with_its_step() {
+        let mut ring = Character::new(Who::Ring);
+        let mut picture = Picture::new(104, 128, Tone::Glacier);
+        let mut poses = Vec::new();
+        for i in 0..15 {
+            let mood = [Mood::Glad, Mood::Low, Mood::Calm][i / 5];
+            let now = Now { seconds: i as f64 * 0.1, mood, speech: Speech::default(), still: false };
+            ring.draw(&mut picture, 0, 0, &now);
+            poses.push(ring.pose);
+        }
+        let [(glad, _), (low, _), ..] = FIGURES[0].poses.steps;
+        assert!(poses[0] > glad && poses[0] < low);
+        assert_eq!(poses[5..9], [glad, glad, low, low]);
+        assert!(poses[9] > low);
+        assert_eq!(poses[10..12], [low, low]);
+        assert!(poses[12..].iter().all(|pose| *pose < glad));
+    }
+
+    #[test]
+    fn a_text_comes_letter_by_letter() {
+        let said = |seconds| Speech::of("One. Two", Mood::Calm, seconds);
+        assert_eq!(said(-1.0), Speech::default());
+        assert_eq!((said(0.1).letters, said(0.1).words), (1, 1));
+        assert!(said(0.1).loud > Some(0.3));
+        assert_eq!((said(0.6).letters, said(0.6).loud), (4, Some(0.0)));
+        assert_eq!((said(2.0).letters, said(2.0).words, said(2.0).loud), (8, 2, None));
+    }
+}

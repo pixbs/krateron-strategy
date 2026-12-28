@@ -3,13 +3,14 @@
 //! names are those of the pictures in `docs/interface`.
 
 use kit::bar::{Land, income};
+use kit::character::{self, Character, Mood, Now, Speech, Who};
 use kit::column::{self, Column, Piece, Slim, State, Tag, signed};
 use kit::sprite::{Look, Paint, Sheet, Sprite};
 use kit::store::{Stock, store};
 use kit::{Picture, Tone, motion, plate, text};
 
-use crate::place::{Place, Still};
-use crate::{ball, controls, free, guide, map, play, score, shown, title};
+use crate::place::{Frame, Place, Shared, Still};
+use crate::{Control, Input, ball, controls, free, guide, map, play, score, shown, title};
 
 /// A name, and what stands there.
 pub(crate) type Scene = (&'static str, fn() -> Box<dyn Place>);
@@ -21,6 +22,7 @@ const PARTS: &[Scene] = &[
     ("signs", || Box::new(Still(flat_signs))),
     ("columns", || Box::new(Still(columns))),
     ("motion", || Box::new(Still(moments))),
+    ("character-ring", || Moods::of(Who::Ring)),
 ];
 
 fn all() -> impl Iterator<Item = &'static Scene> {
@@ -126,6 +128,45 @@ fn looks(picture: &mut Picture, y: i32) {
     }
     for side in 0..4 {
         put("lamp", Tone::Snow, Paint { side, ..Paint::default() });
+    }
+}
+
+/// A character in its eight moods, in the order of [`Mood::ALL`]. It speaks, pauses and begins again.
+struct Moods {
+    figures: [Character; 8],
+    seconds: f64,
+}
+
+impl Moods {
+    fn of(who: Who) -> Box<dyn Place> {
+        Box::new(Moods { figures: Mood::ALL.map(|_| Character::new(who)), seconds: 0.0 })
+    }
+}
+
+impl Place for Moods {
+    fn input(&mut self, _shared: &mut Shared, _input: Input) {}
+
+    fn frame(&mut self, shared: &mut Shared, seconds: f64, picture: &mut Picture) -> Frame {
+        self.seconds += seconds;
+        if shared.still && !shared.stale {
+            return Frame::default();
+        }
+        picture.tones.fill(Tone::Glacier);
+        let (width, height) = (picture.width as i32, picture.height as i32);
+        let columns = if width < 4 * character::WIDTH { 2 } else { 4 };
+        let (wide, high) = (width / columns, height / (8 / columns));
+        for (i, (figure, mood)) in (0..).zip(self.figures.iter_mut().zip(Mood::ALL)) {
+            let speech = Speech::of("Take land from him, now. Then guard it.", mood, self.seconds % 6.0);
+            let (x, y) = (i % columns * wide, i / columns * high);
+            let left = x + (wide - character::WIDTH) / 2;
+            let now = Now { seconds: self.seconds, mood, speech, still: shared.still };
+            figure.draw(picture, left, y + high - character::HEIGHT, &now);
+        }
+        Frame { fresh: true, next: (!shared.still).then_some(1.0 / 12.0), ..Frame::default() }
+    }
+
+    fn controls(&self, _shared: &Shared) -> Vec<Control> {
+        Vec::new()
     }
 }
 
