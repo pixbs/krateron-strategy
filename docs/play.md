@@ -2,9 +2,9 @@
 
 Version 1.1 showed a planet from far away and said almost nothing. It was hard to see, and nobody told why one wins or loses. So the game comes near, and it speaks. Numbers marked "bot" were measured with the real rules.
 
-**The story in one breath.** One light ran through all planets, and every column sang. It broke into four colours. The player leads the red one from planet to planet. Each planet gives one thing back.
+**The story in one breath.** Half of basalt follows another leader. The player leads the rest: wins the first planet back, makes basalt one people again, then goes on through five more galaxies, with Ring and later Hood beside them. One planet is one match.
 
-The campaign to come, six short stories, who says what and why a planet is fought for: [story.md](story.md).
+The campaign, six short stories, who says what and why a planet is fought for: [story.md](story.md).
 
 ## The loop
 
@@ -300,9 +300,9 @@ Opens after any two of Galena, Amber and Flint. `granite.txt`. The commander ask
 
 ## Who speaks
 
-The ring, and in the stories of `docs/story.md` two or three figures in turns. Each line has one who says it and a mood. They stand in the same place: one sinks, the next rises, and his name stands on the plate. Who has no own drawing yet has the closest one. Which drawing stands for whom is in one place, `crates/game/src/play/figure.rs`.
+The ring, and in the stories of `docs/story.md` two or three figures in turns. Each line has one who says it and a mood. They stand in the same place: one sinks, the next rises, and his name stands on the plate. All of them have an own drawing. Which drawing stands for whom is in one place, `crates/game/src/play/figure.rs`.
 
-The ring is a ring of light on a stand, and its voice is the wave in it. What it is: `docs/story.md`. Eight moods, by the moment: `skill` thinking, `energy` worried, `dark` angry, `base` surprised, `warn` and `count` alarm, a win glad, a loss low, all else calm. Picture: [phone](interface/talk-phone.png), [desktop](interface/talk-desktop.png).
+The ring is a ring of light on a stand, and its voice is the wave in it. Eight moods, by the moment: `skill` thinking, `energy` worried, `dark` angry, `base` surprised, `warn` and `count` alarm, a win glad, a loss low, all else calm. Picture: [phone](interface/talk-phone.png), [desktop](interface/talk-desktop.png).
 
 - It is dry and short. Two sentences at a time, no exclamation mark, no praise for nothing.
 - They speak at a moment, about what is on the screen just then. Each moment once, never twice in a row, never while something moves.

@@ -46,7 +46,7 @@ Where text and picture disagree, the picture wins.
 |---|---|---|
 | `rules` | The rules, the board, levels. No screen, no clock, no random but the state's own | nothing |
 | `rivals` | Who plays against you | rules |
-| `kit` | The picture and its twelve tones, letters, signs, columns: the parts of the interface | nothing |
+| `kit` | The picture and its twelve tones, letters, signs, keys, plates: the parts of the interface | nothing |
 | `planet` | Draws a scene as a planet, says which tile lies under a finger. Knows no rules | kit |
 | `game` | Screens, one match, saving. The only place where all meet | all above |
 | `web` | The border to the web page in `shell/web` | game |
@@ -60,7 +60,7 @@ Where text and picture disagree, the picture wins.
 | Command | Does |
 |---|---|
 | `cargo x check` | format, lint, tests: all that the checks run |
-| `cargo x check long` | the campaign from the first start to the last win on phone, tablet and desktop, and taps without looking: a minute |
+| `cargo x check long` | the campaign from the first start to the last win on phone, tablet and desktop, and taps without looking: a minute. Not the measure of towers, some 15 minutes: `cargo test --release -p rivals --test towers -- --ignored --nocapture` |
 | `cargo x look <scene> [phone\|tablet\|desktop]` | a picture in `.look`, without a browser |
 | `cargo x look all` | every scene |
 | `cargo x play <galaxy\|planet>` | bots play it, normal and hard: what passes, what fails and by how much, `par`. Under a minute on 3 threads; `THREADS=8` before it for more. A number behind it: so many matches, however long. No word: all planets whose file says `checked` |

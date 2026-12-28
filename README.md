@@ -1,21 +1,26 @@
 # Krateron
 
-![A small planet of ice between two bases, and the columns that end the turn](docs/interface/turn-desktop.png)
+![A small planet of ice between two bases, the keys below it](docs/interface/turn-desktop.png)
 
 Turn-based strategy on a small planet of ice and basalt. Claim land, lay panels for energy, drill for ore, raise your units and take the other bases. For the web, iOS and Android. No server, no account, no tracking.
 
 ## How to play
 
-1. Tap what hops: it can do something now.
-2. Tap a ring: the unit goes there, and the tile is yours. A tap on your base builds.
-3. Tap the column on the right: the turn ends, the rival moves.
+A unit is a squad of three.
 
-- Rank 2 takes units of rank 1, drills and bases. Rank 3 takes every unit. A rank costs ore and the move.
+1. Tap what a light hops over: it can do something now.
+2. Tap a raised tile: your unit goes there, and the tile is yours.
+3. Tap your base to buy a unit, or an empty tile of yours to build.
+4. Tap End turn: the rivals move.
+
+- Rank 2 takes units of rank 1, drills and bases. Rank 3 takes towers too, and every unit. You learn a rank first, then pay ore and the move to raise a unit.
 - Units and drills use energy, panels and land give it. Without energy a unit goes dark.
 - The bar at the top shows whose the land is, and how much of it wins.
 - Undo takes back everything in your turn, as often as you like.
 
-Twenty-three planets. Eleven bring one new idea each, then come six matches, then six planets that teach the skills. After that play free: size, rivals and how sharp they are make a new planet, and its number gives a friend the same one. Drag turns the planet. Keys: arrows, Tab, Enter, Space ends the turn, Backspace undoes, Esc pauses.
+Six galaxies with 21 planets. Most are won by holding land, some by making ore or energy. A planet you win can give a skill for good. You lead basalt, against its other half and then five more races. Ring guides you. Hood, a machine, officers, a lady and a commander have their say.
+
+After The stolen base free play opens: size, rivals and how sharp they are make a new planet, and its number gives a friend the same one. Drag turns the planet. Keys: arrows, M, Tab, Enter, Space ends the turn, Backspace undoes, Esc pauses.
 
 The Android app is on the [releases](https://github.com/pixbs/krateron-strategy/releases). For an iPhone it has to be built with Xcode for now.
 

@@ -36,7 +36,7 @@ fn main() -> ExitCode {
     let words: Vec<&str> = words.iter().map(String::as_str).collect();
     let outcome = match words[..] {
         ["check"] => check(),
-        ["check", "long"] => cargo(&["test", "--quiet", "--release", "--workspace", "--", "--ignored"]),
+        ["check", "long"] => cargo(&["test", "--quiet", "--release", "--workspace", "--", "--ignored", "--skip", "towers_on_free_planets"]),
         ["look", scene, ref rest @ ..] => look(scene, rest),
         ["play", ref rest @ ..] => play::run(rest),
         ["tap", ref rest @ ..] => tap::run(rest),

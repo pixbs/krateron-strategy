@@ -623,10 +623,11 @@ It guards its tile and those beside it. Not a building but one column that was r
 | Height | 12.6 units | 17.2 |
 | Shaft | 2.5 units to each side, between two collars of 3.3 below and 3 above each ring | the same |
 
-- **One ring stops rank 1, two stop rank 1 and 2.** So a player counts rings, not height.
+- **A tower stops rank 1 and 2, a high one all three while there is energy.** So a player counts rings, not height.
 - It stands a little behind the middle: the place before it stays free for a unit, 11 px to the side, as beside a drill.
-- Five low columns around the foot, 1.3 to 3.4 units. From far away they go, the shaft gets wider, and a ring lies around the snow on top.
-- A ring is 2 px or more on every size. A tower of nobody has rings of `shade`: `glacier` looks like a fifth side.
+- Five low columns around the foot, 1.3 to 3.4 units. From far away they go and the shaft gets wider.
+- The roof tells it from above, near and far, from the rim inwards: light, snow and, on a high tower, light again in the middle.
+- A ring is 2 px or more on every size. A tower of nobody has rings and roof of `shade`: `glacier` looks like a fifth side.
 - Rings only on towers: the light of a base, a drill and a unit is a line.
 
 ### A tile at the shore
