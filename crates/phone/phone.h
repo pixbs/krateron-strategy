@@ -39,6 +39,8 @@ double game_next(void);
 uint32_t game_tap(void);
 /// The sounds to start, one a line: a name, and "half" behind it if it is half as loud.
 const uint8_t *game_sounds(void);
+/// The song that sounds now, its name and its length in seconds: "thaw 144". Length 0: no music.
+const uint8_t *game_music(void);
 /// The text to store. Length 0: nothing new.
 const uint8_t *game_save(void);
 

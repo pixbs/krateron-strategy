@@ -172,6 +172,12 @@ pub extern "C" fn sounds() -> *const u8 {
     hand_over(with(|shell| shell.output.sound_text()))
 }
 
+/// The song that sounds now: `Output::song_text`. Length 0: no music.
+#[unsafe(no_mangle)]
+pub extern "C" fn music() -> *const u8 {
+    hand_over(with(|shell| shell.output.song_text()))
+}
+
 /// The text to store. Length 0: nothing new.
 #[unsafe(no_mangle)]
 pub extern "C" fn save() -> *const u8 {

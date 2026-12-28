@@ -389,6 +389,23 @@ A race is how the base, the drills and the panels of a side look. Nothing else: 
 
 How each is told from the others: `docs/interface.md`, "The six races".
 
+## Music
+
+Seven songs, one at a time, without an end: `crates/game/src/music.rs`.
+
+| Where | Song |
+|---|---|
+| Title, map, all galaxies, the choice of free play, and the guide opened from there | Orbit |
+| A match against basalt, or without a rival | Thaw |
+| Against the stealth keep | Cloak |
+| Against the saucer | Routine |
+| Against the tether | Hold |
+| Against the white shell | Even |
+| Against the desert fortress | Welcome |
+
+- The race of the first rival counts, in free play too. The song stays in the pause, at the end, and in the guide opened from the match.
+- "Sound off" is off for the music too.
+
 ## The guide
 
 In the pause, and from the map. One page for each thing: a small real scene that moves, a name, two or three lines. Picture: [phone](interface/guide-phone.png), [desktop](interface/guide-desktop.png). A page is there from the moment its thing was met.

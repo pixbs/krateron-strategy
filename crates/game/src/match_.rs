@@ -3,7 +3,7 @@
 use std::cell::OnceCell;
 use std::collections::VecDeque;
 
-use planet::build::world::Races;
+use planet::build::world::{Race, Races};
 use rivals::Mind;
 use rules::{
     Command, Cover, Event, Forecast, Level, Purchase, Rank, Realm, Refusal, Rival, Side, Skill, State,
@@ -260,6 +260,11 @@ impl Match {
 
     pub(crate) fn races(&self) -> Races {
         self.terms.races
+    }
+
+    /// The race of the first rival. Without one the planet is all basalt.
+    pub(crate) fn opponent(&self) -> Race {
+        self.rivals.first().map_or(Race::Basalt, |rival| self.terms.races[rival.side as usize])
     }
 
     /// Who has won. A player without a base gets no turn any more and never comes back: that is a loss, and nobody has
