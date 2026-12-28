@@ -17,6 +17,7 @@ pub fn score(who: Who, note: u8) -> Vec<f64> {
         Who::Hat => hat(note),
         Who::Cap => cap(note),
         Who::Ticket => ticket(note),
+        Who::Harp => harp(note),
     }
 }
 
@@ -231,5 +232,26 @@ fn ticket(note: u8) -> Vec<f64> {
         tone(&mut tape, 0.0, 0.03, |_| 550.0 * higher * above, |t| 0.2 / above * fade(t / 0.028 * 6.0));
     }
     tone(&mut tape, 0.0, 0.05, |_| 118.0, |t| 0.11 * (t / 0.002).min(1.0) * fade(t / 0.045 * 6.0));
+    tape
+}
+
+/// A plucked string: a nail, the string and its octave, and once an echo. 220 to 990 Hz in the one scale.
+fn harp(note: u8) -> Vec<f64> {
+    let mut tape = tape(0.36);
+    let step = usize::from(note);
+    let pitch = 220.0 * f64::from(1 << (step / 5)) * SCALE[step % 5];
+    // The odd tones of a triangle, and the octave.
+    for (ratio, share, length) in [(1.0, 1.0, 0.65), (2.0, 0.31, 0.28), (3.0, 0.11, 0.65), (5.0, 0.04, 0.65)]
+    {
+        tone(
+            &mut tape,
+            0.0,
+            0.36,
+            |_| pitch * ratio,
+            |t| share * (t / 0.002).min(1.0) * fade(t / length * 6.5),
+        );
+    }
+    hiss(&mut tape, 0.0, 0.01, 0.0, |t| 0.2 * fade(t / 0.008 * 6.0));
+    echo(&mut tape, 0.21, 0.4, 0.36);
     tape
 }

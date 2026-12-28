@@ -5,24 +5,26 @@ import { inflateRawSync } from 'node:zlib'
 
 const [W, H] = [104, 128]
 const MOODS = ['glad', 'low', 'think', 'surprise', 'worry', 'angry', 'alarm']
-const [NOTHING, OPEN, SAME] = [4, 5, 9]
+const [NOTHING, OPEN, STRING, SAME] = [4, 5, 6, 9]
 /** A byte of `poses.json`: its number here. */
-const NUMBER = { 0: 0, 2: 1, 4: 2, 7: 3, 15: NOTHING, 16: 6, 18: 7, 39: 8, 23: 10 }
-/** Whose wave stands in the open: the ring's inside it, the siren's and the cap's everywhere. */
-const AIR = { ring: inside, siren: everywhere, cap: everywhere }
+const NUMBER = { 0: 0, 2: 1, 4: 2, 7: 3, 15: NOTHING, 16: 6, 18: 7, 39: 8, 20: 2, 23: 10 }
+/** Whose wave stands in the open: the ring's and the harp's inside them, the siren's and the cap's everywhere. */
+const AIR = { ring: inside, siren: everywhere, cap: everywhere, harp: inside }
 
 function everywhere(pose) {
   return pose.map((is) => (is === NOTHING ? OPEN : is))
 }
 
-/** The air around the middle of the wave, up to what is drawn. */
+/** The air around the middle of the wave, up to what is drawn. Strings do not end it. */
 function inside(pose, [x, y]) {
   const open = [y * W + x]
+  const strings = new Set()
   while (open.length) {
     const at = open.pop()
-    if (pose[at] !== NOTHING) continue
-    pose[at] = OPEN
-    if (at % W === 0 || at % W === W - 1 || at < W || at >= W * (H - 1)) throw new Error('the ring has a gap')
+    if (pose[at] === NOTHING) pose[at] = OPEN
+    else if (pose[at] === STRING && !strings.has(at)) strings.add(at)
+    else continue
+    if (at % W === 0 || at % W === W - 1 || at < W || at >= W * (H - 1)) throw new Error('it has a gap')
     open.push(at - 1, at + 1, at - W, at + W)
   }
   return pose
