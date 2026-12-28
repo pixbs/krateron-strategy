@@ -161,7 +161,7 @@ The other moments, first heard here:
 | `ore` | 31 | This base is yours. It gives 1 ore a turn, and ore buys units. |
 | `rival` | 31 | Blue takes land too. Hold 9 of 14 tiles before they do. |
 | `warn` | 31 | They have almost enough. Take land from them, now. |
-| `skill` | 32 | You have ore for a skill. The column in the middle opens them. |
+| `skill` | 32 | You have ore for a skill. The key Skills opens them. |
 | `energy` | 32 | Look at the lightning. Next turn it runs out, and a unit goes dark. |
 | `dark` | 32 | That light is gone. Fewer units, or more land. |
 | `count` | 32 | Blue wins in 2 turns. Take more land than he can take back. |

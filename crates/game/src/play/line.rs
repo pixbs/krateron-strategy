@@ -1,14 +1,15 @@
-//! The line below the store: what the chosen thing is, and why a tap did nothing.
+//! The words on the plate above the keys: what the chosen thing is, and why a tap did nothing.
 //! Its words: `docs/interface.md`, "Words". It names nothing this planet does not have.
 
-use kit::column;
-use kit::{Picture, Tone, plate, text};
+use kit::{Picture, plate};
 use rules::{
-    Command, Cover, Event, Goal, HIGH_EATS, Level, Purchase, Rank, Refusal, Side, Skill, State, Tile, TileId,
-    Unit, apply, campaign, drill_gives, guard, learnable, needs, neighbours, range,
+    Command, Cover, DRILL_EATS, Event, Figure, Goal, HIGH_EATS, Level, Purchase, Rank, Refusal, Side, Skill,
+    State, Store, Tile, TileId, Unit, apply, campaign, drill_gives, guard, income, learnable, needs,
+    neighbours, range,
 };
 
-use super::hand::{HIS_BASE, Hand};
+use super::figure;
+use super::hand::Hand;
 use super::hud::{Chosen, Press, Zones};
 use super::lost::Loss;
 use super::rival;
@@ -19,29 +20,26 @@ use crate::scenes::Scene;
 use crate::sound::Sound;
 use crate::{Control, Input};
 
-type Seen<'a> = &'a dyn Fn([i32; 2]) -> usize;
-
-/// From the edge of the plate to its words.
-const MARGIN: i32 = 7;
-/// Beside the store the plate is no narrower than this.
-const NARROW: i32 = 110;
-/// So much of a rival's base is its roof: who sees the rest knows it.
-const ROOF: usize = 200 * HIS_BASE;
-/// From the upper edge of the columns to above what stands on them.
-const THINGS: i32 = 48;
 /// Seconds the reason of a tap that did nothing stays.
 const STAYS: f64 = 3.0;
 
-/// A name, and what it is good for. The last word of the ring has no name.
+/// A name, and what it is good for.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub(crate) struct Words {
     name: String,
     text: String,
+    /// What a thing changes a turn: numbers with their signs.
+    changes: Vec<(i32, &'static str)>,
 }
 
 impl Words {
     pub fn new(name: impl Into<String>, text: impl Into<String>) -> Self {
-        Self { name: name.into(), text: text.into() }
+        Self { name: name.into(), text: text.into(), changes: Vec::new() }
+    }
+
+    /// The help of the guide, in its own words.
+    pub fn help(text: &str) -> Self {
+        Self::new(figure::name(Figure::GUIDE), text)
     }
 }
 
@@ -84,10 +82,10 @@ impl Line {
         new
     }
 
-    /// `sky`: from the store to what stands to its right. `seen`: how much a pixel counts that the plate would hide.
-    pub fn draw(&self, picture: &mut Picture, zones: &Zones, sky: [i32; 2], seen: Seen) {
-        if let Some(words) = &self.shown {
-            draw(picture, clear(zones, sky, seen, words), words);
+    /// `place`: where a plate with this text stands.
+    pub fn draw(&self, picture: &mut Picture, place: impl FnOnce(&str) -> [i32; 4]) {
+        if let Some(Words { name, text, changes }) = &self.shown {
+            plate::tell(picture, place(text), name, text, changes);
         }
     }
 
@@ -128,11 +126,7 @@ impl Line {
 
     /// `Game::said`, behind what the match says.
     pub fn said(&self) -> Vec<String> {
-        let said = |Words { name, text }: &Words| match name.as_str() {
-            "" => text.clone(),
-            name => format!("{name}. {text}"),
-        };
-        self.shown.iter().map(said).collect()
+        self.shown.iter().map(|Words { name, text, .. }| format!("{name}. {text}")).collect()
     }
 }
 
@@ -140,74 +134,10 @@ fn own_turn(game: &Match) -> bool {
     game.state().side == PLAYER && game.state().winner.is_none()
 }
 
-/// The left upper corner of the line and its width.
-fn place(zones: &Zones) -> [i32; 3] {
-    if zones.upright { [4, zones.top + 56, 190] } else { [4, 24, 178] }
-}
-
-/// Its usual place, else beside the store: what hides less of `seen`. If both hide more than a roof, also above the
-/// columns, where mostly own land lies.
-fn clear(zones: &Zones, [left, right]: [i32; 2], seen: Seen, words: &Words) -> [i32; 3] {
-    let usual @ [x, _, width] = place(zones);
-    let beside = [left + 6, zones.top + 27, (right - left - 12).min(width)];
-    let above = zones.height - column::up(zones.big, zones.bottom) - THINGS - height(words, width);
-    let hides = |at: &[i32; 3]| hides(*at, seen, words);
-    let fits = zones.upright && beside[2] >= NARROW;
-    let best = if fits && hides(&beside) < hides(&usual) { beside } else { usual };
-    if hides(&best) > ROOF {
-        [best, [x, above, width]].into_iter().min_by_key(hides).unwrap_or(best)
-    } else {
-        best
-    }
-}
-
-/// What the plate hides if it stands there.
-fn hides([x, y, width]: [i32; 3], seen: Seen, words: &Words) -> usize {
-    let spots = (y..y + height(words, width)).flat_map(|y| (x..x + width).map(move |x| [x, y]));
-    spots.map(seen).sum()
-}
-
-/// Where a finger hits the goal: above the pause sign.
+/// Where a finger hits the goal: the bar and what hangs below it.
 fn goal_place(zones: &Zones) -> [i32; 4] {
-    let width = (zones.width - 24).min(217);
-    [(zones.width - width) / 2, zones.top, width, 24]
-}
-
-/// The second sentence begins a row of its own where that takes no more rows. Else two rows are as even as they can be.
-fn even(words: &str, room: i32) -> String {
-    let rows = text::rows(words, room);
-    let apart = words.replacen(". ", ".|", 1);
-    let halves = match text::broken(words, room, false) {
-        (first, Some(second)) => format!("{first}|{second}"),
-        (all, None) => all.to_owned(),
-    };
-    let fits = |text: &String| text != words && text::rows(text, room) <= rows;
-    [apart, halves].into_iter().find(fits).unwrap_or(words.to_owned())
-}
-
-/// From the upper edge of the plate to its text.
-fn above(name: &str) -> i32 {
-    if name.is_empty() { MARGIN } else { 21 }
-}
-
-/// Of the plate with these words.
-fn height(Words { name, text }: &Words, width: i32) -> i32 {
-    let room = width - 2 * MARGIN;
-    above(name) + text::rows(&even(text, room), room) * text::line_height(false) + 3
-}
-
-/// The plate with these words. Gives its height.
-fn draw(picture: &mut Picture, [x, y, width]: [i32; 3], words: &Words) -> i32 {
-    let (Words { name, text }, height) = (words, height(words, width));
-    let room = width - 2 * MARGIN;
-    let text = even(text, room);
-    plate::plate(picture, [x, y, width, height]);
-    if !name.is_empty() {
-        text::line(picture, name, x + MARGIN, y + 6, false, Tone::Night);
-        picture.fill(x + MARGIN, y + 17, text::width(name, false), 1, Tone::Night);
-    }
-    text::words(picture, &text, x + MARGIN, y + above(name), room, Tone::Night);
-    height
+    let [x, y, width] = zones.bar();
+    [x, y - 4, width, 24]
 }
 
 /// `a, b and c`.
@@ -365,7 +295,7 @@ fn own(state: &State, cover: Cover) -> Words {
     }
 }
 
-/// A thing on a column.
+/// A thing on a key.
 fn thing(state: &State, what: Purchase) -> Words {
     let (name, text) = match what {
         Purchase::Unit => ("Unit", unit(state, Rank::One)),
@@ -378,7 +308,40 @@ fn thing(state: &State, what: Purchase) -> Words {
         Purchase::Tower => ("Tower", "Stops rank 1 and 2, on its tile and beside it.".to_owned()),
         Purchase::High => ("High tower", "Raise a tower. It stops all, while you have energy.".to_owned()),
     };
-    Words::new(name, text)
+    let Store { ore, energy } = change(state, what);
+    let energy = if knows_energy(state) { energy } else { 0 };
+    Words { changes: vec![(ore, "ore"), (energy, "energy")], ..Words::new(name, text) }
+}
+
+/// What a thing changes each turn while all of it runs.
+fn change(state: &State, what: Purchase) -> Store {
+    let mut change = Store::default();
+    let mut eats = |now: Rank, before: Option<Rank>| {
+        change -= now.upkeep();
+        change += before.map(Rank::upkeep).unwrap_or_default();
+    };
+    match what {
+        Purchase::Unit => eats(Rank::One, None),
+        Purchase::Rank2 => eats(Rank::Two, Some(Rank::One)),
+        Purchase::Rank3 => eats(Rank::Three, Some(Rank::Two)),
+        Purchase::Panels => {
+            change += income(Cover::Panels);
+            change -= income(Cover::Empty);
+        }
+        Purchase::Drill => {
+            change = Store { ore: drill_gives(state, PLAYER), energy: -DRILL_EATS };
+            change -= income(Cover::Empty);
+        }
+        Purchase::Tower => {
+            change += income(Cover::Tower);
+            change -= income(Cover::Empty);
+        }
+        Purchase::High => {
+            change += income(Cover::High);
+            change -= income(Cover::Tower);
+        }
+    }
+    change
 }
 
 fn again(energy: i32) -> Words {
@@ -432,7 +395,7 @@ pub(crate) fn brought(game: &Match, events: &[Event]) -> Option<Words> {
     base.or_else(|| holds(game))
 }
 
-/// What a column of losses counts.
+/// What a key of losses counts.
 pub(crate) fn lost(loss: Loss, count: usize) -> Words {
     let (name, one, more) = match loss {
         Loss::Units => ("Unit lost", "unit is gone.", "units are gone."),
@@ -459,7 +422,18 @@ pub(crate) fn chosen(game: &Match, chosen: Chosen) -> Words {
     }
 }
 
-/// The column under the finger or the pointer, or the one that still looks for its tile.
+/// Nothing is chosen, and units will starve.
+pub(crate) fn dark(game: &Match) -> Option<Words> {
+    let count = game.answers().dark.len();
+    (count > 0 && knows_energy(game.state())).then(|| starves(count))
+}
+
+/// The turn of a rival.
+pub(crate) fn his(state: &State) -> Words {
+    Words::new(owner(state.side), "He moves now.")
+}
+
+/// The key under the finger or the pointer, or the one that still looks for its tile.
 pub(crate) fn pressed(game: &Match, hand: &Hand, press: Option<Press>) -> Option<Words> {
     let words = match (press, hand.buying) {
         (Some(Press::Buy(what)), _) => thing(game.state(), what),
@@ -479,30 +453,22 @@ fn energy(state: &State) -> i32 {
     state.stores.values().map(|store| store.energy).sum()
 }
 
-/// Why the column in this place, 1 to 3, did nothing.
-pub(crate) fn refused(game: &Match, hand: &Hand, place: usize) -> Option<Words> {
+/// Why this key did nothing.
+pub(crate) fn refused(game: &Match, hand: &Hand, press: Press) -> Option<Words> {
     let state = game.state();
-    let (Chosen::Unit(at) | Chosen::Tile(at)) = hand.chosen?;
-    let tile = state.tiles[at];
-    let what = match (hand.chosen?, place) {
-        (Chosen::Unit(_), 1) => {
-            let Err(Refusal::LacksEnergy { price, energy }) = apply(state, Command::Again(at)) else {
-                return None;
-            };
-            return Some(dear(price, "energy", energy));
+    match press {
+        Press::Again(at) => match apply(state, Command::Again(at)) {
+            Err(Refusal::LacksEnergy { price, energy }) => Some(dear(price, "energy", energy)),
+            _ => None,
+        },
+        Press::Buy(what) => {
+            let (Chosen::Unit(at) | Chosen::Tile(at)) = hand.chosen?;
+            let holding = game.answers().holding(at)?;
+            let price = holding.prices.iter().find(|(known, _)| *known == what)?.1;
+            Some(dear(price, "ore", state.stores.get(&holding.realm.base?)?.ore))
         }
-        (Chosen::Unit(_), _) if tile.unit?.acted => return Some(about(state, at)),
-        (Chosen::Unit(_), _) if tile.unit?.rank == Rank::One => Purchase::Rank2,
-        (Chosen::Unit(_), _) => Purchase::Rank3,
-        (_, 1) if tile.cover == Cover::Tower => Purchase::High,
-        (_, 1) if tile.cover == Cover::Empty && knows(state, Purchase::Tower) => Purchase::Tower,
-        (_, 1) => Purchase::Unit,
-        (_, 2) => Purchase::Panels,
-        _ => Purchase::Drill,
-    };
-    let holding = game.answers().holding(at)?;
-    let price = holding.prices.iter().find(|(known, _)| *known == what)?.1;
-    Some(dear(price, "ore", state.stores.get(&holding.realm.base?)?.ore))
+        _ => None,
+    }
 }
 
 fn far() -> Words {
@@ -653,11 +619,10 @@ fn all() -> Vec<Words> {
 /// As many plates as there is room for, from the one after those of the pages before.
 fn page(picture: &mut Picture, page: usize) {
     let (width, height) = (picture.width as i32, picture.height as i32);
-    let wide = if height > width { 190 } else { 178 };
+    let wide = if height > width { width - 16 } else { 110 };
     let [mut x, mut y, mut at] = [4, 4, 0];
     for words in all() {
-        // The first time only to learn how high it is.
-        let high = draw(&mut Picture::new(0, 0, Tone::Glacier), [x, y, wide], &words);
+        let high = plate::height(&words.text, wide);
         if y + high > height {
             (x, y) = (x + wide + 4, 4);
         }
@@ -665,9 +630,9 @@ fn page(picture: &mut Picture, page: usize) {
             (x, y, at) = (4, 4, at + 1);
         }
         if at == page as i32 {
-            draw(picture, [x, y, wide], &words);
+            plate::tell(picture, [x, y, wide, high], &words.name, &words.text, &words.changes);
         }
-        y += high + 3;
+        y += high + 4;
     }
 }
 
@@ -681,64 +646,12 @@ pub(crate) const SCENES: &[Scene] = &[
 
 #[cfg(test)]
 mod tests {
-    use rules::{Say, legal, planets, reach};
+    use rules::{legal, reach};
 
     use super::*;
-    use crate::play::stage::{Room, Stage};
     use crate::{Game, Screen};
 
     const PHONE: Screen = Screen { width: 780, height: 1688, density: 2.0, covered: [47.0, 0.0, 34.0, 0.0] };
-
-    #[test]
-    fn every_text_fits() {
-        // The last word of each moment can stand here, without a name: that leaves one more row.
-        let last = |says: &[Say]| {
-            let guide: Vec<_> = says.iter().filter(|say| say.who.is_guide()).collect();
-            let ends = guide.chunk_by(|a, b| a.moment == b.moment).filter_map(|says| says.last());
-            let ends = ends.filter(|say| !["win", "loss"].contains(&say.moment.as_str()));
-            ends.map(|say| Words::new("", &say.words)).collect::<Vec<_>>()
-        };
-        let texts: Vec<Words> = planets().iter().flat_map(|planet| last(&planet.says)).chain(all()).collect();
-        for (width, height, most) in [(780, 1688, 2), (1440, 900, 3)] {
-            let zones = Zones::new(&Screen { width, height, ..PHONE });
-            let room = place(&zones)[2] - 2 * MARGIN;
-            let long = |Words { name, text }: &&Words| {
-                text::width(name, false) > room || text::rows(text, room) > most + i32::from(name.is_empty())
-            };
-            assert_eq!(texts.iter().filter(long).collect::<Vec<_>>(), Vec::<&Words>::new());
-        }
-    }
-
-    /// As a match opens, and with his base brought into sight.
-    #[test]
-    fn it_leaves_the_base_of_a_rival_free() {
-        let low = [(1170, 1490, 2.), (1640, 2360, 2.), (1536, 2048, 2.)];
-        for (width, height, density) in [(1440, 900, 1.), (1100, 800, 1.)].into_iter().chain(low) {
-            let zones = Zones::new(&Screen { width, height, density, covered: [0.; 4] });
-            for planet in planets().iter().filter(|planet| [3, 4].contains(&planet.first.n)) {
-                let state = &planet.first;
-                let base = |at: &TileId| {
-                    state.tiles[*at].cover == Cover::Base && state.tiles[*at].side != Some(PLAYER)
-                };
-                for rival in (0..state.tiles.len()).filter(base) {
-                    let mut stage = Stage::new(state);
-                    stage.step(0., Room::of(&zones), true);
-                    if state.n == 4 {
-                        stage.turn_to(rival);
-                        stage.step(0., Room::of(&zones), true);
-                        stage.step(0., Room::of(&zones), true);
-                    }
-                    let his = |spot| stage.under(spot).is_some_and(|tap| tap.tile == Some(rival));
-                    let seen = |spot| usize::from(his(spot)) * HIS_BASE;
-                    let sky = [112, zones.width - if state.n == 4 { 51 } else { 20 }];
-                    for words in all() {
-                        let hidden = hides(clear(&zones, sky, &seen, &words), &seen, &words);
-                        assert!(hidden <= ROOF, "{} on {width} x {height}: {words:?}", planet.id);
-                    }
-                }
-            }
-        }
-    }
 
     /// Red with a rank 1 on tile 38 and a rank 2 on 63 against blue, whose base on 35 has the tower on 36 beside it.
     fn table() -> Match {
@@ -777,12 +690,12 @@ mod tests {
     }
 
     #[test]
-    fn a_column_that_refuses_says_what_is_missing() {
+    fn a_key_that_refuses_says_what_is_missing() {
         let game = table();
         let hand = |chosen| Hand { chosen: Some(chosen), ..Hand::default() };
-        let text = |chosen, place| refused(&game, &hand(chosen), place).unwrap().text;
-        assert_eq!(text(Chosen::Tile(40), 1), "Costs 4 ore, you have 1.");
-        assert_eq!(text(Chosen::Unit(63), 2), "Costs 2 ore, you have 1.");
+        let text = |chosen, what| refused(&game, &hand(chosen), Press::Buy(what)).unwrap().text;
+        assert_eq!(text(Chosen::Tile(40), Purchase::Unit), "Costs 4 ore, you have 1.");
+        assert_eq!(text(Chosen::Unit(63), Purchase::Rank3), "Costs 2 ore, you have 1.");
         let buying = Hand { buying: Some(Purchase::Unit), ..hand(Chosen::Tile(40)) };
         assert_eq!(pressed(&game, &buying, None).unwrap().name, "Unit");
         assert_eq!(pressed(&game, &hand(Chosen::Tile(40)), None), None);
@@ -814,7 +727,7 @@ mod tests {
                     tiles.flat_map(|at| [about(state, at), ground(state, at)]).collect();
                 told.extend(state.allow.iter().map(|what| thing(state, *what)));
                 told.push(goal(&game));
-                for Words { name, text } in told {
+                for Words { name, text, .. } in told {
                     for (word, from) in NEW {
                         let early = number < from && (name.contains(word) || text.contains(word));
                         assert!(!early, "level {number}: {name}: {text}");

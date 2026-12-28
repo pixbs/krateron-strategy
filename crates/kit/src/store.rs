@@ -15,17 +15,16 @@ pub struct Stock {
 
 /// From `x` to the right, `y` is the top of small signs. Gives its place.
 pub fn store(picture: &mut Picture, x: i32, y: i32, big: bool, stocks: &[Stock]) -> Place {
-    let (height, y, gap, apart) = if big { (24, y - 3, 5, 14) } else { (12, y - 1, 4, 12) };
+    let (height, y) = if big { (24, y - 3) } else { (12, y - 1) };
     let mut right = x;
     for (i, stock) in stocks.iter().enumerate() {
         let broken = stock.broken.filter(|_| stock.now + stock.next < 0);
-        let pieces = [
-            Piece::sign(broken.unwrap_or(stock.sign)),
-            Piece::text(stock.now.to_string()),
-            Piece::text(signed(stock.next)).after(gap).tone(Tone::Snow),
-        ];
-        let row = Row { pieces: &pieces, big, tone: Tone::Night, paint: Paint::default() };
-        right += if i == 0 { 0 } else { apart };
+        let mut pieces = vec![Piece::sign(broken.unwrap_or(stock.sign)), Piece::text(stock.now.to_string())];
+        if stock.next != 0 {
+            pieces.push(Piece::text(signed(stock.next)).after(2).tone(Tone::Shade));
+        }
+        let row = Row { pieces: &pieces, big: false, tone: Tone::Night, paint: Paint::default() };
+        right += if i == 0 { 0 } else { 10 };
         row.draw(picture, right, y, height);
         right += row.width();
     }

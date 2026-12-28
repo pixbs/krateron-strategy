@@ -7,7 +7,7 @@ use super::{Play, rival};
 use crate::match_::{Lost, Match, PLAYER};
 use crate::scenes::Scene;
 
-/// Each has its column and its place.
+/// Each has its key.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(crate) enum Loss {
     Units,

@@ -3,7 +3,7 @@
 //! Its tiles are those of the rules, but turned: the player's base lies low and that of a rival high. So `Stage` has two
 //! numbers for a tile, and only here they meet.
 
-use kit::{Picture, Tone, column};
+use kit::{Picture, Tone};
 use planet::build::marks::Marks;
 use planet::build::moving::Move;
 use planet::build::sphere::{Point3, Tile, acos, cross, dot, lerp, mul, radius, sphere, sub, tile_at, unit};
@@ -14,6 +14,7 @@ use rules::{Cover, Level, State, TileId, campaign, neighbours};
 use super::hud::Zones;
 use crate::match_::{Match, PLAYER};
 use crate::place::{self, Place, Shared};
+use crate::place::{Main, Places, Row, places};
 use crate::scenes::Scene;
 use crate::{Control as Button, Input, Key, Screen};
 
@@ -57,14 +58,31 @@ pub(crate) struct Room {
 }
 
 impl Room {
-    /// What a match leaves free: `docs/interface.md`, "Zones".
+    /// What bar and keys of a match leave free: the planet stands in the middle of it.
     pub fn of(zones: &Zones) -> Self {
-        let (above, below) =
-            if zones.upright { (zones.top + 52, column::up(zones.big, zones.bottom) + 36) } else { (26, 6) };
-        let (width, height) = (zones.width as usize, zones.height as usize);
-        let frame =
-            Frame { width, height, above: above.into(), below: below.into(), point: zones.points.into() };
-        Self { x: 0, y: 0, frame }
+        let Places { main, row, .. } = places(zones, Main::Match(1), Row::Things(1), "");
+        let (width, height) = (zones.width, zones.height);
+        // Lying the keys stand beside it: as far to the left as its picture is wider than the screen.
+        let ([x, ..], [_, y, ..]) = (main[0], row[0]);
+        let (above, below, aside) = if zones.upright {
+            (zones.top + 54, height - y, 0)
+        } else {
+            let high = (height - 32).min(x - 6);
+            (26, 6, (width - 2 * (x - 6) + high).clamp(0, width / 4))
+        };
+        let frame = Frame {
+            width: (width + aside) as usize,
+            height: height as usize,
+            above: above.into(),
+            below: below.into(),
+            point: zones.points.into(),
+        };
+        Self { x: -aside, y: 0, frame }
+    }
+
+    /// Width and height of the screen that this room fills.
+    pub fn screen(&self) -> (usize, usize) {
+        ((self.frame.width as i32 + self.x) as usize, self.frame.height)
     }
 }
 
@@ -1070,7 +1088,10 @@ mod tests {
         let desktop = Screen { width: 1440, height: 900, density: 1., covered: [0.; 4] };
         for screen in [phone, desktop] {
             let room = Room::of(&Zones::new(&screen));
-            let Frame { width, height, above, below, .. } = room.frame;
+            let Frame { height, above, below, .. } = room.frame;
+            // Its middle may lie to the left of that of the screen, for the keys.
+            let width = room.screen().0 as i32;
+            let across = f64::from(width + room.x) / 2.;
             let (middle, free) =
                 (above + (height as f64 - above - below) / 2., height as f64 - above - below);
             for size in [2, 4, 6] {
@@ -1080,7 +1101,7 @@ mod tests {
                 assert_eq!(stage.control.view(), stage.opens(0.));
                 let sky = |x: i32, y: i32| stage.under([x, y]).is_none_or(|tap| tap.tile.is_none());
                 let ball: Vec<[i32; 2]> = (0..height as i32)
-                    .flat_map(|y| (0..width as i32).map(move |x| [x, y]))
+                    .flat_map(|y| (0..width).map(move |x| [x, y]))
                     .filter(|[x, y]| !sky(*x, *y))
                     .collect();
                 let ends = |k: usize| {
@@ -1089,10 +1110,10 @@ mod tests {
                 };
                 let ([left, right], [top, low]) = (ends(0), ends(1));
                 let case = format!("size {}: {left} to {right}, {top} to {low}", level.first.n);
-                assert!(left > 0. && right < width as f64 - 1., "{case}");
+                assert!(left > 0. && right < f64::from(width - 1), "{case}");
                 assert!(top >= above && low < height as f64 - below, "{case}");
-                assert!(low - top > free.min(width as f64) * 0.7, "{case}");
-                assert!(((left + right) / 2. - width as f64 / 2.).abs() < 12., "{case}");
+                assert!(low - top > free.min(f64::from(width)) * 0.7, "{case}");
+                assert!(((left + right) / 2. - across).abs() < 12., "{case}");
                 assert!(((top + low) / 2. - middle).abs() < 12., "{case}");
             }
         }

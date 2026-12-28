@@ -394,7 +394,6 @@ fn columns(picture: &mut Picture) {
     let land = Land {
         tiles: 54,
         sides: &[(0, 12), (1, 9), (2, 7), (3, 14)],
-        turn: 0,
         goal: None,
         hunts: false,
         turns: 0,
@@ -402,12 +401,12 @@ fn columns(picture: &mut Picture) {
         rival: None,
     };
     cells.put(220, 24, |cell| {
-        land.draw(cell, 110, 2, 217);
+        land.draw(cell, [2, 4, 216]);
     });
     cells.put(220, 30, |cell| {
         let sides = &[(0, 40), (3, 21)];
-        Land { tiles: 90, sides, turn: 3, goal: Some(54), hunts: false, turns: 3, held: 1, rival: None }
-            .draw(cell, 110, 2, 217);
+        Land { tiles: 90, sides, goal: Some(54), hunts: false, turns: 3, held: 1, rival: None }
+            .draw(cell, [2, 4, 216]);
     });
     cells.put(220, 28, |cell| {
         income(cell, 110, 2, sprite(Sheet::Signs, "ore"), 6, 4);

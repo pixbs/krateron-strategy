@@ -1,20 +1,23 @@
-//! The edges of the screen during a turn: columns, store, goal.
-//! What can be done stands up, what cannot is sunk and dark, what waits for a tap burns.
+//! What stands on the screen during a turn: stock, goal and pause above, keys below.
+//! A key is there only while it can be used. All in the hand of the player decides which ones.
 
 use kit::bar::{self, Land};
-use kit::column::{self, Column, Piece, State as Look, Tag, finger, signed};
+use kit::column::{Place, finger, signed};
+use kit::key::{Form, Key, State as Look, Touch as Held};
+use kit::motion::Flaps;
 use kit::sprite::{Paint, Sheet, Sprite};
 use kit::store::{Stock, store};
 use kit::{Picture, Tone, motion};
 use rules::{
-    Command, Cover, DRILL_EATS, Event, Goal, Level, Purchase, Rank, Refusal, State, Store, TileId, apply,
-    campaign, drill_gives, forecast, income, learnable,
+    Command, Event, Goal, Level, Purchase, Rank, Refusal, State, Store, TileId, apply, campaign, forecast,
+    learnable,
 };
 
 use super::hand::{Hand, sells};
 use super::lost::{self, Loss};
 use super::{Play, skills};
 use crate::match_::{Match, PLAYER, knows_energy};
+use crate::place::{Main, Places, Row, places};
 use crate::scenes::Scene;
 use crate::{Control, Input, Screen};
 
@@ -66,27 +69,22 @@ impl Zones {
         ((x / self.scale).floor() as i32, ((y + self.above) / self.scale).floor() as i32)
     }
 
-    /// Undo, the places 1 to 3, End.
-    fn column(&self, place: usize) -> i32 {
-        let first = if self.upright { (self.width - 156 + 1) / 2 } else { 64 };
-        match place {
-            0 => 0,
-            4 => self.width - column::WIDTH,
-            _ => first + (place as i32 - 1) * column::WIDTH,
-        }
-    }
-
     /// A picture of this height without a pixel, for what only asks where a part stands.
     pub(super) fn floor(&self) -> Picture {
         Picture::new(0, self.height as usize, Tone::Glacier)
     }
 
-    fn goal(&self) -> i32 {
-        self.top + 4
+    fn store(&self) -> i32 {
+        match () {
+            () if !self.upright => 7,
+            () if self.big => self.top + 9,
+            () => self.top + 13,
+        }
     }
 
-    fn store(&self) -> i32 {
-        if self.upright { self.top + 30 } else { 7 }
+    /// Left, top and width of the bar of land.
+    pub(super) fn bar(&self) -> [i32; 3] {
+        if self.upright { [8, self.top + 32, self.width - 16] } else { [128, 9, self.width - 260] }
     }
 
     pub fn sign(&self, name: &str) -> &'static Sprite {
@@ -98,10 +96,6 @@ pub(super) fn sprite(sheet: Sheet, name: &str) -> &'static Sprite {
     sheet.sprite(name).expect("the file has this sprite")
 }
 
-fn small(name: &str) -> Piece {
-    Piece::sign(sprite(Sheet::Signs, name))
-}
-
 /// What the player has in hand.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(crate) enum Chosen {
@@ -110,12 +104,11 @@ pub(crate) enum Chosen {
     Tile(TileId),
 }
 
-/// What the middle place is for as long as nothing is chosen, in a level with skills.
+/// Whether the keys have the screen.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(crate) enum Way {
-    /// The way to the skills.
     Open,
-    /// The skills are on the screen, so no column is.
+    /// The skills or somebody who speaks are there, so no key is.
     Taken,
 }
 
@@ -124,18 +117,20 @@ pub(crate) enum Way {
 pub(crate) struct View<'a> {
     pub game: &'a Match,
     pub chosen: Option<Chosen>,
-    /// The column in hand while its tile is still looked for.
+    /// The key in hand while its tile is still looked for.
     pub buying: Option<Purchase>,
     pub way: Way,
 }
 
-/// What a tap on the edges asks for.
+/// What a tap on a key asks for.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(crate) enum Press {
     Undo,
     End,
     Pause,
-    /// To the next thing that is still ready.
+    /// The turn of a rival goes by faster.
+    Faster,
+    /// This is chosen: a unit that can act, a base that can buy, a tile to build on.
     Go(TileId),
     Buy(Purchase),
     /// The unit there gets its move back.
@@ -148,28 +143,73 @@ pub(crate) enum Press {
 /// Whose a touch is.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(crate) enum Touch {
-    /// It has nothing to do with the edges.
+    /// It has nothing to do with the keys.
     Past,
-    /// The edges have it, there is nothing to do.
+    /// A key has it, there is nothing to do.
     Held,
     Tap(Press),
 }
 
-/// A column that is wanted, and what a tap on it does.
-#[derive(Clone)]
+/// A key that is wanted, and what a tap on it does.
+#[derive(Clone, Debug)]
 struct Stand {
-    column: Column,
-    height: i32,
+    sign: &'static str,
+    word: String,
+    form: Form,
+    look: Look,
+    /// For people who do not see it.
     name: &'static str,
-    /// None: it is too dear, or there is nothing to undo.
-    press: Option<Press>,
-    /// A tap on its front.
-    front: Option<Press>,
+    press: Press,
+}
+
+impl Stand {
+    fn new(sign: &'static str, name: &'static str, press: Press) -> Self {
+        Self { sign, word: name.into(), form: Form::Beside, look: Look::Ready, name, press }
+    }
+
+    /// With its sign above the word.
+    fn thing(sign: &'static str, word: impl Into<String>, name: &'static str, press: Press) -> Self {
+        Self { word: word.into(), form: Form::Above, ..Self::new(sign, name, press) }
+    }
+
+    fn on(&self) -> bool {
+        self.look != Look::Dear
+    }
+}
+
+/// All keys of a moment: the main ones, the last of them at the right, and the row above them.
+#[derive(Default)]
+struct Keys {
+    main: Vec<Stand>,
+    row: Vec<Stand>,
+}
+
+impl Keys {
+    fn places(&self, zones: &Zones, words: &str) -> Places {
+        let count = self.row.len() as i32;
+        let row = match self.row.first().map(|stand| stand.form) {
+            None => Row::None,
+            Some(Form::Above) => Row::Things(count),
+            Some(_) => Row::Buys(count),
+        };
+        places(zones, Main::Match(self.main.len() as i32), row, words)
+    }
+
+    /// Each with its place, the main key first.
+    fn laid(&self, zones: &Zones) -> Vec<(&Stand, Place)> {
+        let places = self.places(zones, "");
+        let main = self.main.iter().zip(places.main).rev();
+        main.chain(self.row.iter().zip(places.row)).collect()
+    }
 }
 
 impl View<'_> {
     fn own_turn(&self) -> bool {
-        self.game.state().side == PLAYER && self.game.state().winner.is_none()
+        self.game.state().side == PLAYER && self.runs()
+    }
+
+    fn runs(&self) -> bool {
+        self.game.state().winner.is_none()
     }
 
     /// The base of the chosen realm, else the one with the most ore.
@@ -182,254 +222,157 @@ impl View<'_> {
         answers.holding(at)?.realm.base
     }
 
-    /// Its store: now, and what the next turn brings.
+    /// Its store: now, and what the next turn brings. In a rival's turn nobody can count on that.
     fn stock(&self) -> Option<(Store, Store)> {
+        let state = self.game.state();
+        if state.side != PLAYER {
+            let own = |at: &&TileId| state.tiles[**at].side == Some(PLAYER);
+            let stores = state.stores.iter().filter(|(at, _)| own(at)).map(|(_, store)| *store);
+            return Some((stores.max_by_key(|store| store.ore)?, Store::default()));
+        }
         let (answers, base) = (self.game.answers(), self.base()?);
-        let now = *self.game.state().stores.get(&base)?;
+        let now = *state.stores.get(&base)?;
         let mut next = *answers.forecast.state.stores.get(&base)?;
         next -= now;
         Some((now, next))
     }
 
-    /// For a unit that is done: the energy that its move costs once more, or what is missing.
-    fn again(&self, zones: &Zones, at: TileId) -> Option<Stand> {
+    /// For a unit that is done: the energy that its move costs once more.
+    fn again(&self, at: TileId) -> Option<Stand> {
         let state = self.game.state();
         let all = |state: &State| state.stores.values().map(|store| store.energy).sum::<i32>();
-        let (dear, dark, text) = match apply(state, Command::Again(at)) {
-            Ok((next, _)) => {
-                let dark = forecast(&next).events.iter().any(|event| matches!(event, Event::Dark { .. }));
-                (false, dark, (all(state) - all(&next)).to_string())
-            }
-            Err(Refusal::LacksEnergy { price, .. }) => (true, false, price.to_string()),
+        let (look, price) = match apply(state, Command::Again(at)) {
+            Ok((next, _)) => (Look::Ready, all(state) - all(&next)),
+            Err(Refusal::LacksEnergy { price, .. }) => (Look::Dear, price),
             Err(_) => return None,
         };
-        let sign = small(if dark { "energy-out" } else { "energy" });
-        Some(Stand {
-            column: Column {
-                sign: Some(sprite(Sheet::SignsBig, "twice")),
-                state: if dear { Look::Dark } else { Look::Ready },
-                tag: Some(Tag { price: vec![sign, Piece::text(text)], change: Vec::new() }),
-                ..plain(zones)
-            },
-            height: if dear { column::down } else { column::up }(zones.big, zones.bottom),
-            name: "Move again",
-            press: (!dear).then_some(Press::Again(at)),
-            front: None,
-        })
+        let stand = Stand::new("twice", "Move again", Press::Again(at));
+        Some(Stand { form: Form::Energy(price), look, ..stand })
     }
 
-    /// A thing in this realm: on ice what it costs, or what is missing. `later`: not before the unit may move.
-    fn purchase(&self, zones: &Zones, what: Purchase, at: TileId, later: bool) -> Option<Stand> {
+    /// A thing in this realm and what it costs.
+    fn purchase(&self, what: Purchase, at: TileId) -> Option<Stand> {
         let holding = self.game.answers().holding(at)?;
         let price = holding.prices.iter().find(|(known, _)| *known == what)?.1;
-        let (now, next) = self.stock()?;
-        let (sheet, picture, name) = match what {
-            Purchase::Unit => (Sheet::Units, "unit-1", "Unit"),
-            Purchase::Rank2 => (Sheet::Units, "unit-2", "Rank up"),
-            Purchase::Rank3 => (Sheet::Units, "unit-3", "Rank up"),
-            Purchase::Panels => (Sheet::Tiles, "panels", "Panels"),
-            Purchase::Drill => (Sheet::Tiles, "drill", "Drill"),
-            Purchase::Tower => (Sheet::Figures, "tower", "Tower"),
-            Purchase::High => (Sheet::Figures, "high-tower", "High tower"),
+        let (now, _) = self.stock()?;
+        let (sign, word, name) = match what {
+            Purchase::Unit => ("key-rank-1", "Unit", "Unit"),
+            Purchase::Rank2 => ("key-rank-2", "Rank 2", "Rank up"),
+            Purchase::Rank3 => ("key-rank-3", "Rank 3", "Rank up"),
+            Purchase::Panels => ("panels", "Panels", "Panels"),
+            Purchase::Drill => ("drill", "Drill", "Drill"),
+            Purchase::Tower => ("tower", "Tower", "Tower"),
+            Purchase::High => ("high-tower", "High tower", "High tower"),
         };
-        let missing = now.ore < price && !later;
-        let dear = missing || later;
-        let mut tag = Tag { price: vec![small("ore")], change: Vec::new() };
-        // Always the price: the ore that is missing, with its minus, was read as a discount.
-        tag.price.push(Piece::text(price.to_string()));
-        if matches!(what, Purchase::Rank2 | Purchase::Rank3) && !later {
-            // The unit is done after it: its head is dark.
-            tag.price.push(small("spent"));
-        }
-        let change = change(self.game.state(), what);
-        if change.ore != 0 {
-            tag.change = vec![Piece::text(signed(change.ore)), small("ore-small").after(1)];
-        }
-        if change.energy != 0 && knows_energy(self.game.state()) {
-            let (before, between) = if change.ore == 0 { (3, 2) } else { (4, 1) };
-            let short = now.energy + next.energy + change.energy < 0;
-            let sign = small(if short { "energy-out" } else { "energy" });
-            tag.change.extend([Piece::text(signed(change.energy)).after(before), sign.after(between)]);
-        }
-        Some(Stand {
-            column: Column {
-                state: if dear { Look::Dark } else { Look::Ready },
-                chosen: self.buying == Some(what),
-                tag: Some(tag),
-                ..Column::new(sprite(sheet, picture), zones.big)
-            },
-            height: if dear { column::down } else { column::up }(zones.big, zones.bottom),
-            name,
-            press: (!dear).then_some(Press::Buy(what)),
-            front: None,
-        })
+        let look = if now.ore < price { Look::Dear } else { Look::Ready };
+        let stand = Stand::new(sign, name, Press::Buy(what));
+        Some(Stand { word: word.into(), form: Form::Price(price), look, ..stand })
     }
 
-    /// What the rival took, until a purchase or an own action wants the place.
-    fn loss(&self, zones: &Zones, loss: Loss) -> Option<Stand> {
-        let count = loss.tiles(lost::open(self.game)?).len();
-        // Rubble and a number, as it lies on the planet: a minus alone was read as a price.
-        let (sheet, picture, name, rubble) = match loss {
-            Loss::Units => (Sheet::Units, "unit-1", "Unit lost", true),
-            Loss::Land => (Sheet::Tiles, "plain", "Land lost", true),
-            Loss::Bases => (Sheet::Tiles, "base", "Base moved", false),
-        };
-        let mut price = if rubble { vec![small("rubble")] } else { Vec::new() };
-        price.push(Piece::text(count.to_string()));
-        // Bare land has no picture of its own: the rubble lies on it, as on the planet.
-        let sign = (loss == Loss::Land).then(|| sprite(Sheet::SignsBig, "rubble"));
-        (count > 0).then(|| Stand {
-            column: Column {
-                state: Look::Lost,
-                sign,
-                tag: Some(Tag { price, change: Vec::new() }),
-                ..Column::new(sprite(sheet, picture), zones.big)
-            },
-            height: column::up(zones.big, zones.bottom),
-            name,
-            press: Some(Press::Look(loss)),
-            front: None,
-        })
-    }
-
-    /// What the chosen tile sells, or rank up in 2 for a unit: a thing keeps its place for ever.
-    fn purchases(&self, zones: &Zones) -> [Option<Stand>; 3] {
+    /// What the chosen tile sells, or what a unit can get.
+    fn purchases(&self, chosen: Chosen) -> Vec<Stand> {
         let state = self.game.state();
-        match self.chosen {
-            Some(Chosen::Unit(at)) => {
-                let unit = state.tiles[at].unit.filter(|unit| unit.side == PLAYER);
-                let done = unit.is_some_and(|unit| unit.acted);
-                let again = if done { self.again(zones, at) } else { None };
-                if done && again.is_none() {
-                    return [None, None, None];
+        match chosen {
+            Chosen::Unit(at) => match state.tiles[at].unit.filter(|unit| unit.side == PLAYER) {
+                Some(unit) if unit.acted => self.again(at).into_iter().collect(),
+                Some(unit) if unit.rank == Rank::One => {
+                    self.purchase(Purchase::Rank2, at).into_iter().collect()
                 }
-                let what = match unit.map(|unit| unit.rank) {
-                    Some(Rank::One) => Purchase::Rank2,
-                    Some(Rank::Two) => Purchase::Rank3,
-                    _ => return [again, None, None],
-                };
-                [again, self.purchase(zones, what, at, done), None]
-            }
-            Some(Chosen::Tile(at)) if state.tiles[at].side == Some(PLAYER) => {
-                sells(state.tiles[at].cover).map(|what| self.purchase(zones, what?, at, false))
-            }
-            _ => [None, None, None],
-        }
-    }
-
-    fn undo(&self, zones: &Zones) -> Stand {
-        let can = self.game.can_undo();
-        Stand {
-            column: Column {
-                sign: Some(sprite(Sheet::SignsBig, "undo")),
-                state: if can { Look::Ready } else { Look::Dark },
-                ..plain(zones)
+                Some(unit) if unit.rank == Rank::Two => {
+                    self.purchase(Purchase::Rank3, at).into_iter().collect()
+                }
+                _ => Vec::new(),
             },
-            height: if can { column::up } else { column::down }(zones.big, zones.bottom),
-            name: "Undo",
-            press: can.then_some(Press::Undo),
-            front: None,
-        }
-    }
-
-    /// Rises while units are done, burns when nothing is left or the goal is met.
-    fn end(&self, zones: &Zones) -> Stand {
-        let answers = self.game.answers();
-        let useful = &answers.useful;
-        let (down, up) = (column::down(zones.big, zones.bottom), column::up(zones.big, zones.bottom));
-        let left = useful.units.len() as i32;
-        let wins = answers.forecast.wins;
-        let nothing = left == 0 && useful.bases.is_empty() && useful.land.is_empty();
-        let units = self.game.state().tiles.iter().filter_map(|tile| tile.unit);
-        let all = units.filter(|unit| unit.side == PLAYER).count() as i32;
-        let height = match () {
-            () if wins => up + 10,
-            () if nothing => up,
-            () if all == 0 => down,
-            () => down + (98 * (all - left) + 5 * all) / (10 * all),
-        };
-        let price = match () {
-            () if wins => vec![Piece::text("Win")],
-            () if !answers.dark.is_empty() && knows_energy(self.game.state()) => {
-                vec![Piece::sign(zones.sign("energy-out"))]
+            Chosen::Tile(at) if state.tiles[at].side == Some(PLAYER) => {
+                let sold = sells(state.tiles[at].cover).into_iter().flatten();
+                sold.filter_map(|what| self.purchase(what, at)).collect()
             }
-            () if left > 0 => vec![Piece::text(left.to_string()), small("ready")],
-            () if !nothing => vec![small("ore")],
-            () => Vec::new(),
-        };
-        let burns = wins || nothing;
-        Stand {
-            column: Column {
-                sign: Some(sprite(Sheet::SignsBig, "end")),
-                ring: burns,
-                tag: (!price.is_empty()).then_some(Tag { price, change: Vec::new() }),
-                ..plain(zones)
-            },
-            height,
-            name: "End turn",
-            press: Some(Press::End),
-            front: if burns { None } else { self.next_ready().map(Press::Go) },
+            Chosen::Tile(_) => Vec::new(),
         }
     }
 
-    /// The unit after the chosen one that can still act, a base that can sell, or land to build on.
-    fn next_ready(&self) -> Option<TileId> {
+    /// Nothing is chosen: all that can act and buy, then what was lost and the way to the skills. `most`: so many
+    /// have a place.
+    fn things(&self, most: usize) -> Vec<Stand> {
         let useful = &self.game.answers().useful;
-        let lists = [&useful.units, &useful.bases, &useful.land];
-        let list = lists.into_iter().find(|list| !list.is_empty())?;
-        let after = match self.chosen {
-            Some(Chosen::Unit(at) | Chosen::Tile(at)) => list.iter().find(|&&ready| ready > at),
-            None => None,
+        let rank = |at: &TileId| {
+            let (sign, word) = match self.game.state().tiles[*at].unit.map(|unit| unit.rank) {
+                Some(Rank::Three) => ("key-rank-3", "Rank 3"),
+                Some(Rank::Two) => ("key-rank-2", "Rank 2"),
+                _ => ("key-rank-1", "Rank 1"),
+            };
+            Stand::thing(sign, word, "Unit", Press::Go(*at))
         };
-        after.or(list.first()).copied()
-    }
-
-    /// The prices and changes on the columns.
-    #[cfg(test)]
-    pub fn tags(&self, zones: &Zones) -> Vec<Tag> {
-        self.stands(zones).into_iter().flatten().filter_map(|stand| stand.column.tag).collect()
-    }
-
-    /// The way to the skills, with the price of the cheapest. Nothing to pay with does not close it.
-    fn skills(&self, zones: &Zones) -> Option<Stand> {
-        let price = skills::price(self.game, skills::cheapest(self.game)?);
-        let (_, ore) = skills::payer(self.game)?;
-        let dear = ore < price;
-        let text = price.to_string();
-        Some(Stand {
-            column: Column {
-                sign: Some(sprite(Sheet::SignsBig, "skills")),
-                state: if dear { Look::Waits } else { Look::Ready },
-                tag: Some(Tag { price: vec![small("ore"), Piece::text(text)], change: Vec::new() }),
-                ..plain(zones)
-            },
-            height: if dear { column::down } else { column::up }(zones.big, zones.bottom),
-            name: "Skills",
-            press: Some(Press::Skills),
-            front: None,
-        })
-    }
-
-    fn stands(&self, zones: &Zones) -> [Option<Stand>; 5] {
-        if !self.own_turn() || self.way == Way::Taken {
-            return [const { None }; 5];
-        }
-        let [one, two, three] = match self.chosen {
-            Some(_) => self.purchases(zones),
-            None => {
-                let [one, two, three] = Loss::ALL.map(|loss| self.loss(zones, loss));
-                [one, two.or(self.skills(zones)), three]
+        let base = |at: &TileId| Stand::thing("base", "Base", "Base", Press::Go(*at));
+        let land = |at: &TileId| Stand::thing("panels", "Build", "Build", Press::Go(*at));
+        let mut row: Vec<Stand> = useful.units.iter().map(rank).collect();
+        row.extend(useful.bases.iter().map(base));
+        row.extend(useful.land.iter().map(land));
+        let mut more = Vec::new();
+        if let Some(lost) = lost::open(self.game) {
+            for loss in Loss::ALL {
+                let (count, [one, many], name) = match loss {
+                    Loss::Units => (lost.units.len(), ["unit", "units"], "Unit lost"),
+                    Loss::Land => (lost.land.len(), ["tile", "tiles"], "Land lost"),
+                    Loss::Bases => (lost.bases.len(), ["base", "bases"], "Base moved"),
+                };
+                let word = format!("{count} {}", if count == 1 { one } else { many });
+                more.extend((count > 0).then(|| Stand::thing("rubble", word, name, Press::Look(loss))));
             }
+        }
+        if skills::cheapest(self.game).is_some() {
+            more.push(Stand::thing("skills", "Skills", "Skills", Press::Skills));
+        }
+        row.truncate(most - more.len());
+        row.extend(more);
+        row
+    }
+
+    /// Whether nothing is left that calls.
+    pub fn is_done(&self) -> bool {
+        let useful = &self.game.answers().useful;
+        useful.units.is_empty() && useful.bases.is_empty() && useful.land.is_empty()
+    }
+
+    fn keys(&self, zones: &Zones) -> Keys {
+        if self.way == Way::Taken || !self.runs() {
+            return Keys::default();
+        }
+        if !self.own_turn() {
+            return Keys { main: vec![Stand::new("twice", "Faster", Press::Faster)], row: Vec::new() };
+        }
+        let row = match self.chosen {
+            Some(chosen) => self.purchases(chosen),
+            None => self.things(if zones.upright { 7 } else { 12 }),
         };
-        [Some(self.undo(zones)), one, two, three, Some(self.end(zones))]
+        // Until the win has a key of its own the end of the turn takes it.
+        let (sign, word) =
+            if self.game.answers().forecast.wins { ("win", "Win") } else { ("end", "End turn") };
+        let next = word == "Win" || self.is_done();
+        let look = if next { Look::Next } else { Look::Ready };
+        let end = Stand { word: word.into(), look, ..Stand::new(sign, "End turn", Press::End) };
+        let undo = self.game.can_undo().then(|| Stand::new("undo", "Undo", Press::Undo));
+        Keys { main: undo.into_iter().chain([end]).collect(), row }
+    }
+
+    /// Where these words stand: above the keys.
+    pub fn plate(&self, zones: &Zones, words: &str) -> Place {
+        self.keys(zones).places(zones, words).plate
+    }
+
+    /// Where a finger hits a key.
+    #[cfg(test)]
+    pub fn hits(&self, zones: &Zones) -> Vec<(Press, Place)> {
+        self.keys(zones).laid(zones).into_iter().map(|(stand, place)| (stand.press, place)).collect()
     }
 
     fn draw_goal(&self, picture: &mut Picture, zones: &Zones) {
         let state = self.game.state();
         let answers = self.game.answers();
-        let (middle, y) = ((zones.width + 1) / 2, zones.goal());
+        let place @ [x, y, width] = zones.bar();
         let plates = |picture: &mut Picture, name, wanted, comes| {
-            bar::income(picture, middle, y, sprite(Sheet::Signs, name), wanted, comes);
+            let y = if zones.upright { y } else { y - 5 };
+            bar::income(picture, x + width / 2, y, sprite(Sheet::Signs, name), wanted, comes);
         };
         match state.goal {
             Goal::Land { percent, turns } => {
@@ -446,15 +389,14 @@ impl View<'_> {
                 let land = Land {
                     tiles,
                     sides: &sides,
-                    turn: state.side as u8,
                     goal: Some((percent as i32 * tiles + 99) / 100),
                     hunts,
-                    turns: if turns > 1 { turns as i32 } else { 0 },
+                    turns: turns as i32,
                     held: held.streak[PLAYER as usize] as i32,
                     rival: super::rival::counts(state)
                         .map(|(side, left)| (side as u8, (turns - left) as i32)),
                 };
-                land.draw(picture, middle, y, (zones.width - 24).min(217));
+                land.draw(picture, place);
             }
             Goal::Ore(wanted) => plates(picture, "ore", wanted, self.comes().ore),
             Goal::Energy(wanted) => plates(picture, "energy", wanted, self.comes().energy),
@@ -482,7 +424,7 @@ impl View<'_> {
     /// What the level has taught of the store: spoken names and numbers.
     /// `comes`: ore that is still on its way to a base.
     fn stocks(&self, zones: &Zones, comes: Option<(TileId, i32)>) -> Vec<(&'static str, Stock)> {
-        let Some((now, next)) = self.stock().filter(|_| self.own_turn()) else { return Vec::new() };
+        let Some((now, next)) = self.stock().filter(|_| self.runs()) else { return Vec::new() };
         let ore = Stock { sign: zones.sign("ore"), broken: None, now: now.ore, next: next.ore };
         let energy = Stock {
             sign: zones.sign("energy"),
@@ -505,219 +447,131 @@ impl View<'_> {
 }
 
 /// Draws the store and gives its place.
-fn draw_store(picture: &mut Picture, zones: &Zones, stocks: &[(&str, Stock)]) -> column::Place {
+fn draw_store(picture: &mut Picture, zones: &Zones, stocks: &[(&str, Stock)]) -> Place {
     let stocks: Vec<Stock> = stocks.iter().map(|(_, stock)| *stock).collect();
     store(picture, 10, zones.store(), zones.big, &stocks)
 }
 
-fn plain(zones: &Zones) -> Column {
-    Column::new(sprite(Sheet::Tiles, "plain"), zones.big)
-}
-
-/// What a thing changes each turn while all of it runs.
-fn change(state: &State, what: Purchase) -> Store {
-    let mut change = Store::default();
-    let mut eats = |now: Rank, before: Option<Rank>| {
-        change -= now.upkeep();
-        change += before.map(Rank::upkeep).unwrap_or_default();
-    };
-    match what {
-        Purchase::Unit => eats(Rank::One, None),
-        Purchase::Rank2 => eats(Rank::Two, Some(Rank::One)),
-        Purchase::Rank3 => eats(Rank::Three, Some(Rank::Two)),
-        Purchase::Panels => {
-            change += income(Cover::Panels);
-            change -= income(Cover::Empty);
-        }
-        Purchase::Drill => {
-            change = Store { ore: drill_gives(state, PLAYER), energy: -DRILL_EATS };
-            change -= income(Cover::Empty);
-        }
-        Purchase::Tower => {
-            change += income(Cover::Tower);
-            change -= income(Cover::Empty);
-        }
-        Purchase::High => {
-            change += income(Cover::High);
-            change -= income(Cover::Tower);
-        }
-    }
-    change
-}
-
-/// Low enough that nothing of a column is seen.
-const AWAY: i32 = -50;
-
-/// How a column gets from where it stood to where it is wanted.
-#[derive(Clone)]
-struct Slot {
-    /// What stands there, or did until it sank.
-    stand: Option<Stand>,
-    from: i32,
-    to: i32,
-    ms: f64,
-    /// Milliseconds since it was to burn.
-    burns: Option<f64>,
-}
-
-impl Slot {
-    fn height(&self) -> i32 {
-        if self.to > self.from {
-            self.from + motion::rise(self.ms, self.to - self.from)
-        } else {
-            self.to + motion::sink(self.ms, self.from - self.to)
-        }
-    }
-
-    /// The light, and whether the ring is there: End rises, then light climbs, then the ring.
-    fn light(&self) -> (i32, bool) {
-        self.burns.map_or((0, false), |ms| (motion::climb(ms - 160.0, self.to), ms >= 560.0))
-    }
-}
-
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-enum Spot {
-    Column { place: usize, front: bool },
-    Pause,
-}
-
-impl Spot {
-    fn place(self) -> Option<usize> {
-        if let Spot::Column { place, .. } = self { Some(place) } else { None }
-    }
-}
-
-/// The columns as they move, and the finger on them.
+/// The finger on the keys, and how they move.
+#[derive(Default)]
 pub(crate) struct Hud {
-    slots: [Slot; 5],
     /// The finger that is down, where it went down, and whether it is still there.
-    held: Option<(u32, Spot, bool)>,
-    over: Option<Spot>,
-    /// The rival whose stones stand up in the bar, though it is not his turn.
+    held: Option<(u32, Press, bool)>,
+    over: Option<Press>,
+    /// The keyboard has put it there, not the pointer.
+    focus: bool,
     /// Ore that is still on its way to a base.
     pub comes: Option<(TileId, i32)>,
-    /// Columns that were let go or shake, and for how many milliseconds.
-    released: Option<(usize, f64)>,
-    shaken: Option<(usize, f64)>,
+    /// A key that shakes, and for how many milliseconds.
+    shaken: Option<(Press, f64)>,
+    flaps: Flaps<Option<Press>>,
+    /// Milliseconds.
+    now: f64,
+}
+
+/// The main key, Undo and the row have their own numbers, so that Undo moves none of them.
+fn number(at: usize, keys: &Keys) -> usize {
+    if at < keys.main.len() { at } else { at - keys.main.len() + 2 }
 }
 
 impl Hud {
-    pub fn new() -> Self {
-        let slot = Slot { stand: None, from: AWAY, to: AWAY, ms: 0.0, burns: None };
-        Self {
-            slots: std::array::from_fn(|_| slot.clone()),
-            held: None,
-            over: None,
-            comes: None,
-            released: None,
-            shaken: None,
-        }
-    }
-
     /// Goes on by some seconds. True while something moves.
     pub fn step(&mut self, view: &View, zones: &Zones, seconds: f64, still: bool) -> bool {
-        let ms = seconds * 1000.0;
-        let mut coming = 0.0;
-        let mut moves = false;
-        for (slot, wanted) in self.slots.iter_mut().zip(view.stands(zones)) {
-            slot.ms += ms;
-            let to = wanted.as_ref().map_or(AWAY, |stand| stand.height);
-            if to != slot.to {
-                let new = slot.stand.is_none();
-                (slot.from, slot.to) = (slot.height(), to);
-                slot.ms = if new { -coming } else { 0.0 };
-                coming += if new { motion::RISE_NEXT } else { 0.0 };
-            }
-            let burns = wanted.as_ref().is_some_and(|stand| stand.column.ring);
-            slot.burns = burns.then(|| slot.burns.map_or(0.0, |before| before + ms));
-            if still {
-                slot.from = slot.to;
-                slot.burns = slot.burns.map(|_| f64::INFINITY);
-            }
-            let stands = slot.height() == slot.to;
-            if wanted.is_some() || stands {
-                slot.stand = wanted;
-            }
-            moves |= !stands || (burns && !slot.light().1);
+        self.now += seconds * 1000.0;
+        let keys = view.keys(zones);
+        let mut wanted = vec![None; 2];
+        wanted.resize(2 + keys.row.len(), None);
+        for (i, stand) in keys.main.iter().rev().chain(&keys.row).enumerate() {
+            wanted[number(i, &keys)] = Some(stand.press);
         }
-        for (movement, long) in [(&mut self.released, 60.0), (&mut self.shaken, 240.0)] {
-            *movement = movement.map(|(place, before)| (place, before + ms)).filter(|(_, ms)| *ms < long);
-            moves |= movement.is_some();
-        }
-        moves
+        // Nothing is under the pointer any more if another key stands there.
+        self.over = self.over.filter(|over| *over == Press::Pause || wanted.contains(&Some(*over)));
+        self.flaps.turn(self.now, still, wanted);
+        self.shaken = self.shaken.map(|(press, ms)| (press, ms + seconds * 1000.0)).filter(|s| s.1 < 240.0);
+        self.flaps.moves(self.now) || self.shaken.is_some()
     }
 
-    /// The goal, the store and the pause sign. Gives where the store ends and the pause sign begins.
-    pub fn draw(&self, picture: &mut Picture, view: &View, zones: &Zones) -> [i32; 2] {
+    /// The goal, the store and the pause sign.
+    pub fn draw(&self, picture: &mut Picture, view: &View, zones: &Zones) {
         view.draw_goal(picture, zones);
-        let [x, _, width, _] = draw_store(picture, zones, &view.stocks(zones, self.comes));
-        if view.own_turn() {
+        draw_store(picture, zones, &view.stocks(zones, self.comes));
+        if view.runs() {
             let [x, y, ..] = pause(zones);
             let ink = Paint { ink: Some(Tone::Night), ..Paint::default() };
             zones.sign("pause").draw(picture, x, y, ink);
         }
-        [x + width, pause(zones)[0]]
     }
 
-    pub fn draw_columns(&self, picture: &mut Picture, zones: &Zones) {
-        for (place, slot) in self.slots.iter().enumerate() {
-            let Some(stand) = &slot.stand else { continue };
-            let at = |movement: Option<(usize, f64)>| {
-                movement.filter(|(moved, _)| *moved == place).map(|(_, ms)| ms)
+    pub fn draw_keys(&self, picture: &mut Picture, view: &View, zones: &Zones) {
+        let keys = view.keys(zones);
+        for (i, (stand, [x, y, width, height])) in keys.laid(zones).into_iter().enumerate() {
+            let held = self.held.is_some_and(|(_, press, on)| on && press == stand.press);
+            let touch = match () {
+                () if held => Held::Pressed,
+                // It waits for its tile.
+                () if view.buying.is_some_and(|what| stand.press == Press::Buy(what)) => Held::Pressed,
+                () if self.over != Some(stand.press) => Held::None,
+                () if self.focus => Held::Focus,
+                () => Held::Over,
             };
-            let pressed = self.held.is_some_and(|(_, spot, on)| on && spot.place() == Some(place));
-            let over = self.over.is_some_and(|spot| spot.place() == Some(place));
-            let touch = match at(self.released) {
-                _ if stand.press.is_none() => 0,
-                _ if pressed => column::PRESSED,
-                Some(ms) => motion::release(ms),
-                None if over => column::OVER,
-                None => 0,
-            };
-            let (light, ring) = slot.light();
-            let x = zones.column(place) + at(self.shaken).map_or(0, motion::shake);
-            Column { light, ring, ..stand.column.clone() }.draw(picture, x, slot.height() + touch);
+            let Stand { sign, form, look, .. } = *stand;
+            let key = Key { sign, word: &stand.word, form, state: look, touch };
+            let aside = self.shaken.filter(|(press, _)| *press == stand.press);
+            let place = [x + aside.map_or(0, |(_, ms)| motion::shake(ms)), y, width, height];
+            let ms = self.flaps.ms(number(i, &keys), self.now);
+            motion::flap(picture, place, ms, |picture| key.draw(picture, place));
         }
     }
 
-    /// The column that has just refused a tap.
-    pub fn refused(&self) -> Option<usize> {
-        self.shaken.filter(|(_, ms)| *ms == 0.0).map(|(place, _)| place)
+    /// The key that has just refused a tap.
+    pub fn refused(&self) -> Option<Press> {
+        self.shaken.filter(|(_, ms)| *ms == 0.0).map(|(press, _)| press)
     }
 
-    /// The purchase under the finger or the pointer, if it can be paid.
+    /// The purchase under the finger or the pointer.
     pub fn pointed(&self) -> Option<Purchase> {
         if let Some(Press::Buy(what)) = self.pressed() { Some(what) } else { None }
     }
 
-    /// What the column under the finger or the pointer would do.
+    /// What the key under the finger or the pointer would do.
     pub fn pressed(&self) -> Option<Press> {
-        let held = self.held.map(|(_, spot, on)| on.then_some(spot));
-        let place = held.unwrap_or(self.over)?.place()?;
-        self.slots[place].stand.as_ref()?.press
+        self.held.map_or(self.over, |(_, press, on)| on.then_some(press))
+    }
+
+    /// The keyboard is on this pixel, or on no key.
+    pub fn point(&mut self, view: &View, zones: &Zones, at: Option<(i32, i32)>) {
+        self.over = at.and_then(|at| under(view, zones, at)).map(|(press, _)| press);
+        self.focus = true;
     }
 
     /// Hands a touch in, before anything else gets it.
     pub fn touch(&mut self, view: &View, zones: &Zones, input: Input) -> Touch {
-        let under = |x, y| spot(view, zones, zones.pixel(x, y));
+        let under = |x, y| under(view, zones, zones.pixel(x, y));
         match input {
             Input::Press { id, x, y } => {
                 self.over = None;
-                let Some(spot) = under(x, y) else { return Touch::Past };
-                self.held = self.held.or(Some((id, spot, true)));
+                let Some((press, _)) = under(x, y) else { return Touch::Past };
+                self.held = self.held.or(Some((id, press, true)));
                 Touch::Held
             }
             Input::Move { id, x, y } => match &mut self.held {
-                Some((finger, spot, on)) if *finger == id => {
-                    *on = under(x, y) == Some(*spot);
+                Some((finger, press, on)) if *finger == id => {
+                    *on = under(x, y).is_some_and(|(now, _)| now == *press);
                     Touch::Held
                 }
                 _ => Touch::Past,
             },
             Input::Release { id, x, y } => match self.held {
-                Some((finger, spot, _)) if finger == id => {
+                Some((finger, press, _)) if finger == id => {
                     self.held = None;
-                    if under(x, y) == Some(spot) { self.tap(view, zones, spot) } else { Touch::Held }
+                    match under(x, y).filter(|(now, _)| *now == press) {
+                        Some((_, true)) => Touch::Tap(press),
+                        Some((_, false)) => {
+                            self.shaken = Some((press, 0.0));
+                            Touch::Held
+                        }
+                        None => Touch::Held,
+                    }
                 }
                 _ => Touch::Past,
             },
@@ -726,37 +580,26 @@ impl Hud {
                 Touch::Held
             }
             Input::Hover { x, y } => {
-                self.over = under(x, y);
+                (self.over, self.focus) = (under(x, y).map(|(press, _)| press), false);
                 if self.over.is_some() { Touch::Held } else { Touch::Past }
             }
             _ => Touch::Past,
         }
     }
 
-    fn tap(&mut self, view: &View, zones: &Zones, spot: Spot) -> Touch {
-        let Spot::Column { place, front } = spot else { return Touch::Tap(Press::Pause) };
-        let Some(stand) = &view.stands(zones)[place] else { return Touch::Held };
-        match stand.press {
-            Some(press) => {
-                self.released = Some((place, 0.0));
-                Touch::Tap(stand.front.filter(|_| front).unwrap_or(press))
-            }
-            None => {
-                // Undo has nothing to say when there is nothing to undo.
-                self.shaken = (place != 0).then_some((place, 0.0));
-                Touch::Held
-            }
-        }
-    }
-
+    /// The keys that only choose a tile are left out: the tile has a name of its own.
     pub fn controls(&self, view: &View, zones: &Zones) -> Vec<Control> {
-        let columns = view.stands(zones).into_iter().enumerate().filter_map(|(place, stand)| {
-            let stand = stand?;
-            let place = column::place(&zones.floor(), zones.column(place), stand.height);
-            Some(Control { name: stand.name.into(), place, on: stand.press.is_some() })
-        });
-        let mut controls: Vec<Control> = columns.collect();
-        if view.own_turn() {
+        let keys = view.keys(zones);
+        let mut keys = keys.laid(zones);
+        // As they stand: the main key last.
+        if !keys.is_empty() {
+            keys.rotate_left(1);
+        }
+        let keys = keys.into_iter().filter(|(stand, _)| !matches!(stand.press, Press::Go(_)));
+        let control =
+            |(stand, place): (&Stand, _)| Control { name: stand.name.into(), place, on: stand.on() };
+        let mut controls: Vec<Control> = keys.map(control).collect();
+        if view.runs() {
             let place = finger(pause(zones), zones.points);
             controls.push(Control { name: "Pause".into(), place, on: true });
         }
@@ -773,26 +616,21 @@ impl Hud {
 }
 
 /// Where the pause sign stands.
-fn pause(zones: &Zones) -> column::Place {
+fn pause(zones: &Zones) -> Place {
     let sign = zones.sign("pause");
     let y = zones.store() + if zones.big { 0 } else { 1 };
     [zones.width - 10 - sign.width, y, sign.width, sign.height]
 }
 
-/// What lies there, by where the columns are wanted and not where they are on their way.
-fn spot(view: &View, zones: &Zones, (x, y): (i32, i32)) -> Option<Spot> {
-    let inside = |[left, top, width, height]: column::Place| {
+/// The key that lies there, and whether it can be used.
+fn under(view: &View, zones: &Zones, (x, y): (i32, i32)) -> Option<(Press, bool)> {
+    let inside = |[left, top, width, height]: Place| {
         (left..left + width).contains(&x) && (top..top + height).contains(&y)
     };
-    for (place, stand) in view.stands(zones).into_iter().enumerate() {
-        let Some(stand) = stand else { continue };
-        let left = zones.column(place);
-        if inside(column::place(&zones.floor(), left, stand.height)) {
-            let front = stand.front.is_some() && inside(column::front(&zones.floor(), left, stand.height));
-            return Some(Spot::Column { place, front });
-        }
-    }
-    (view.own_turn() && inside(finger(pause(zones), zones.points))).then_some(Spot::Pause)
+    let keys = view.keys(zones);
+    let key = keys.laid(zones).into_iter().find(|(_, place)| inside(*place));
+    let pause = (view.runs() && inside(finger(pause(zones), zones.points))).then_some((Press::Pause, true));
+    key.map(|(stand, _)| (stand.press, stand.on())).or(pause)
 }
 
 /// The states of the pictures in `docs/interface`, on a planet of their own.
@@ -834,7 +672,10 @@ pub(crate) const SCENES: &[Scene] = &[
 
 #[cfg(test)]
 mod tests {
+    use rules::{Cover, planets};
+
     use super::*;
+    use crate::play::stage::{Room, Stage};
 
     const READY: &str = "red rank1 8 41!\nred rank2 42";
     const PHONE: Screen = Screen { width: 780, height: 1688, density: 2.0, covered: [47.0, 0.0, 34.0, 0.0] };
@@ -847,15 +688,19 @@ mod tests {
         game
     }
 
-    fn tap(hud: &mut Hud, view: &View, (x, y): (i32, i32)) -> Touch {
+    fn tap(hud: &mut Hud, view: &View, wanted: Press) -> Touch {
         let zones = Zones::new(&PHONE);
+        let hits = view.hits(&zones);
+        let place =
+            hits.iter().find(|(press, _)| *press == wanted).map_or(pause(&zones), |(_, place)| *place);
+        let [x, y, ..] = place.map(|pixels| pixels + 5);
         let (x, y) = (x as f32 * zones.scale + 1.0, y as f32 * zones.scale - zones.above + 1.0);
         assert_eq!(hud.touch(view, &zones, Input::Press { id: 1, x, y }), Touch::Held);
         hud.touch(view, &zones, Input::Release { id: 1, x, y })
     }
 
     #[test]
-    fn a_column_that_is_too_dear_shakes_and_does_nothing_else() {
+    fn a_key_that_is_too_dear_shakes_and_does_nothing_else() {
         let mut game = scene("dear");
         let (before, controls) = (game.picture().clone(), game.controls());
         let unit = controls.iter().find(|control| control.name == "Unit").unwrap();
@@ -863,11 +708,10 @@ mod tests {
         let [x, y, ..] = unit.place.map(|pixels| (pixels * 3 + 30) as f32);
         game.input(Input::Press { id: 1, x, y });
         game.frame(0.02);
-        assert_eq!(*game.picture(), before);
         game.input(Input::Release { id: 1, x, y });
         assert!(game.frame(0.02).next.is_some());
         assert_ne!(*game.picture(), before);
-        // The line has said why.
+        // The plate has said why.
         game.frame(3.0);
         assert_eq!(*game.picture(), before);
         assert_eq!(game.controls(), controls);
@@ -878,26 +722,30 @@ mod tests {
         let more = "red 39\ntower 6\nallow unit rank2 rank3 panels drill tower high";
         let game = game(&red_and_blue("12 7", READY, more).replace("panels 6\n", ""), Some(38));
         let view = |chosen| View { game: &game, chosen, buying: None, way: Way::Open };
-        let (view, land, tower) =
-            (view(Some(Chosen::Tile(40))), view(Some(Chosen::Tile(39))), view(Some(Chosen::Tile(6))));
-        let hud = &mut Hud::new();
-        for (view, place, press) in [
-            (&view, (10, 520), Press::Undo),
-            (&view, (60, 520), Press::Buy(Purchase::Unit)),
-            (&land, (60, 520), Press::Buy(Purchase::Tower)),
-            (&land, (120, 520), Press::Buy(Purchase::Panels)),
-            (&land, (170, 520), Press::Buy(Purchase::Drill)),
-            (&tower, (60, 520), Press::Buy(Purchase::High)),
-            (&view, (230, 470), Press::End),
-            (&view, (230, 520), Press::Go(42)),
-            (&view, (230, 70), Press::Pause),
+        let (nothing, view, land, tower) = (
+            view(None),
+            view(Some(Chosen::Tile(40))),
+            view(Some(Chosen::Tile(39))),
+            view(Some(Chosen::Tile(6))),
+        );
+        let hud = &mut Hud::default();
+        for (view, press) in [
+            (&view, Press::Undo),
+            (&view, Press::Buy(Purchase::Unit)),
+            (&land, Press::Buy(Purchase::Tower)),
+            (&land, Press::Buy(Purchase::Panels)),
+            (&land, Press::Buy(Purchase::Drill)),
+            (&tower, Press::Buy(Purchase::High)),
+            (&nothing, Press::Go(42)),
+            (&view, Press::End),
+            (&view, Press::Pause),
         ] {
-            assert_eq!(tap(hud, view, place), Touch::Tap(press), "{place:?}");
-        }
-        for (view, count) in [(&view, 3), (&land, 5), (&tower, 3)] {
-            assert_eq!(view.stands(&Zones::new(&PHONE)).iter().flatten().count(), count);
+            assert_eq!(tap(hud, view, press), Touch::Tap(press));
         }
         let zones = Zones::new(&PHONE);
+        for (view, count) in [(&view, 3), (&land, 5), (&tower, 3)] {
+            assert_eq!(view.hits(&zones).len(), count);
+        }
         assert_eq!(hud.touch(&view, &zones, Input::Press { id: 1, x: 390.0, y: 800.0 }), Touch::Past);
     }
 
@@ -907,15 +755,15 @@ mod tests {
         let names = |level: usize, chosen: fn(&Match) -> Chosen| {
             let game = Match::start(&levels[level - 1]);
             let view = View { game: &game, chosen: Some(chosen(&game)), buying: None, way: Way::Open };
-            let controls = Hud::new().controls(&view, &Zones::new(&PHONE));
+            let controls = Hud::default().controls(&view, &Zones::new(&PHONE));
             let first = |control: Control| control.name.split(' ').next().unwrap().to_owned();
             controls.into_iter().map(first).collect::<Vec<_>>()
         };
         let base = |game: &Match| Chosen::Tile(game.answers().realms[0].realm.base.unwrap());
         let unit = |game: &Match| Chosen::Unit(game.answers().useful.units[0]);
-        assert_eq!(names(1, unit), ["Undo", "End", "Pause"]);
-        assert_eq!(names(2, base), ["Undo", "Unit", "End", "Pause", "Ore"]);
-        assert_eq!(names(4, unit), ["Undo", "Rank", "End", "Pause", "Ore"]);
+        assert_eq!(names(1, unit), ["End", "Pause"]);
+        assert_eq!(names(2, base), ["Unit", "End", "Pause", "Ore"]);
+        assert_eq!(names(4, unit), ["Rank", "End", "Pause", "Ore"]);
         let land = |game: &Match| {
             let bare = |at: &TileId| {
                 let tile = game.state().tiles[*at];
@@ -923,23 +771,47 @@ mod tests {
             };
             Chosen::Tile((0..).find(bare).unwrap())
         };
-        assert_eq!(names(5, base), ["Undo", "End", "Pause", "Ore", "Energy"]);
-        assert_eq!(names(6, base), ["Undo", "Unit", "End", "Pause", "Ore", "Energy"]);
-        assert_eq!(names(6, land), ["Undo", "Panels", "Drill", "End", "Pause", "Ore", "Energy"]);
+        assert_eq!(names(5, base), ["End", "Pause", "Ore", "Energy"]);
+        assert_eq!(names(6, base), ["Unit", "End", "Pause", "Ore", "Energy"]);
+        assert_eq!(names(6, land), ["Panels", "Drill", "End", "Pause", "Ore", "Energy"]);
     }
 
     #[test]
-    fn end_rises_then_light_climbs_then_the_ring() {
-        let game = game(&red_and_blue("2 7", "red rank1 8! 41!\nred rank2 42!", ""), Some(38));
-        let view = View { game: &game, chosen: None, buying: None, way: Way::Open };
-        let (mut hud, zones) = (Hud::new(), Zones::new(&PHONE));
-        let mut seen = Vec::new();
-        for _ in 0..3 {
-            let moves = hud.step(&view, &zones, 0.3, false);
-            let (light, ring) = hud.slots[4].light();
-            seen.push((moves, light, ring));
+    fn the_end_of_the_turn_is_the_next_step_when_nothing_is_left() {
+        let look = |ore: i32, units: &str| {
+            let game = game(&red_and_blue(&format!("{ore} 7"), units, "allow unit"), None);
+            let view = View { game: &game, chosen: None, buying: None, way: Way::Open };
+            let keys = view.keys(&Zones::new(&PHONE));
+            (keys.row.len(), keys.main.last().unwrap().look)
+        };
+        let done = "red rank1 8! 41!\nred rank2 42!";
+        assert_eq!(look(2, done), (0, Look::Next));
+        assert_eq!(look(9, done), (1, Look::Ready));
+        assert_eq!(look(2, READY), (2, Look::Ready));
+    }
+
+    #[test]
+    fn no_key_lies_over_a_base_or_a_unit_when_a_match_opens() {
+        let desktop = Screen { width: 1440, height: 900, density: 1.0, covered: [0.0; 4] };
+        let tablet = Screen { width: 2048, height: 1536, density: 2.0, covered: [0.0; 4] };
+        for screen in [PHONE, desktop, tablet] {
+            let zones = Zones::new(&screen);
+            for level in planets() {
+                let game = Match::start(level);
+                let hits = Hand::default().view(&game).hits(&zones);
+                let mut stage = Stage::new(&level.first);
+                stage.step(0.0, Room::of(&zones), true);
+                let tiles = level.first.tiles.iter().enumerate();
+                for (at, _) in tiles.filter(|(_, tile)| tile.unit.is_some() || tile.cover == Cover::Base) {
+                    let spots = [stage.top(at), stage.at(at, 0.0)].into_iter().flatten();
+                    for [x, y] in spots {
+                        let hides = |(_, [left, top, width, height]): &(Press, Place)| {
+                            (*left..left + width).contains(&x) && (*top..top + height).contains(&y)
+                        };
+                        assert!(!hits.iter().any(hides), "{at} on planet {} at {x} {y}", level.id);
+                    }
+                }
+            }
         }
-        assert_eq!(seen, [(true, 0, false), (true, 28, false), (false, 80, true)]);
-        assert_eq!(hud.slots[4].height(), 80);
     }
 }

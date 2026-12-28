@@ -8,7 +8,7 @@ use rules::{
 };
 
 use super::hand::Hand;
-use super::hud::Chosen;
+use super::hud::{Chosen, Press};
 use super::signs::Sign;
 use super::talk::Speech;
 use super::{Begin, Play, keep, line, rival, skills};
@@ -30,7 +30,7 @@ const PIPES: [&str; 5] = ["learn", "harvest", "deep", "crossing", "again"];
 pub(crate) enum Missed {
     Tile(TileId),
     Sky,
-    Column(usize),
+    Key(Press),
 }
 
 /// When somebody speaks: `docs/play.md`, "Who speaks". `win` and `loss` belong to the end.
@@ -459,20 +459,20 @@ mod tests {
     use rules::{Figure, legal, read_levels};
 
     use super::*;
-    use crate::play::hud::{Hud, Press, Zones};
+    use crate::play::hud::{Hud, Zones};
     use crate::play::{begin, signs};
     use crate::{Input, Key, Screen};
 
     const PHONE: Screen = Screen { width: 780, height: 1688, density: 2.0, covered: [47.0, 0.0, 34.0, 0.0] };
 
-    /// What each level adds: columns, numbers and signs. Nothing of it may be seen before.
+    /// What each level adds: keys, numbers and signs. Nothing of it may be seen before.
     const NEW: [&[&str]; 10] = [
-        &["Undo", "End turn", "Pause", "lamp", "ready"],
+        &["Undo", "End turn", "Pause", "lamp"],
         &["Unit", "Ore", "ore"],
         &["target"],
-        &["Rank up", "rank-1", "rank-2", "spent"],
+        &["Rank up", "rank-1", "rank-2"],
         &["Panels", "Energy", "energy", "energy-out", "dark", "Unit lost", "rubble"],
-        &["Drill", "ore-small"],
+        &["Drill"],
         &["cost"],
         &["rank-3"],
         &[],
@@ -493,12 +493,8 @@ mod tests {
             let view = hand.view(game);
             let name =
                 |name: &str| name.split(|c: char| c.is_ascii_digit()).next().unwrap().trim().to_owned();
-            all.extend(Hud::new().controls(&view, &zones).iter().map(|control| name(&control.name)));
-            // A sign on a column is known by the name of its drawing.
-            let tags = format!("{:?}", view.tags(&zones));
-            let signs = tags.split("name: \"").skip(1).filter_map(|rest| rest.split('"').next());
-            all.extend(signs.map(str::to_owned));
-            // A column under the finger only changes what an own tile asks for.
+            all.extend(Hud::default().controls(&view, &zones).iter().map(|control| name(&control.name)));
+            // A key under the finger only changes what an own tile asks for.
             let tile = matches!(chosen, Some(Chosen::Tile(at)) if game.answers().holding(at).is_some());
             let allow = if tile { &game.state().allow[..] } else { &[] };
             for pointed in allow.iter().copied().map(Some).chain([None]) {
@@ -737,7 +733,7 @@ mod tests {
         }
         assert_eq!(seat.game().kept().len(), 0);
         let last = words("start").pop().unwrap();
-        let helps = |seat: &Seat| seat.play.line.said().contains(&last);
+        let helps = |seat: &Seat| seat.play.line.said().iter().any(|said| said.ends_with(&last));
         assert!(!helps(&seat));
         seat.pass(QUIET);
         assert!(helps(&seat));

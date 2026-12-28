@@ -783,10 +783,7 @@ mod tests {
         table.play = *hand::scene(red, 4, false, Hand::default());
         table.wait();
         assert!(table.control("Skills").is_some());
-        let zones = Zones::new(&table.shared.screen);
-        let up = column::up(zones.big, zones.bottom);
-        let end = column::place(&zones.floor(), zones.width - column::WIDTH, up);
-        assert_eq!(table.control("End turn"), Some(end));
+        assert!(table.play.hand.view(table.game()).is_done());
     }
 
     #[test]

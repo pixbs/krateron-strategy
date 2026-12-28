@@ -70,11 +70,12 @@ pub(crate) const SCENES: &[Scene] = &[
 #[cfg(test)]
 mod tests {
     use planet::build::moving::Move;
-    use rules::{Store, apply};
+    use rules::{Purchase, Store, apply};
 
     use super::*;
     use crate::match_::PLAYER;
-    use crate::play::hud::{Press, Zones};
+    use crate::play::hud::Press;
+    use crate::play::line::{self, Words};
     use crate::play::motion::Motion;
     use crate::play::signs;
     use crate::play::signs::Sign;
@@ -135,10 +136,9 @@ mod tests {
         assert!(table.game().state().tiles[39].unit.unwrap().acted);
 
         let dear = self::table(again("again 40 1\nstore 40 5 4"));
-        let zones = Zones::new(&dear.shared.screen);
-        let tags = format!("{:?}", dear.play.hand.view(dear.game()).tags(&zones));
         assert!(dear.control("Move again").is_none());
-        assert!(tags.contains("\"6\""), "{tags}");
+        let words = line::refused(dear.game(), &dear.play.hand, Press::Again(39));
+        assert_eq!(words, Some(Words::new("Too dear", "Costs 6 energy, you have 4.")));
     }
 
     #[test]
@@ -173,13 +173,13 @@ mod tests {
 
     #[test]
     fn a_drill_says_what_it_gives_now() {
-        for (learnt, ore) in [("drill", "+2"), ("drill harvest deep", "+3")] {
+        for (learnt, ore) in [("drill", 2), ("drill harvest deep", 3)] {
             let mut play = scene(&format!("{RED}\nlearnt red {learnt}\nstore 40 9 7"), None);
             play.hand.chosen = Some(Chosen::Tile(41));
             let table = table(play);
-            let tags =
-                format!("{:?}", table.play.hand.view(table.game()).tags(&Zones::new(&table.shared.screen)));
-            assert!(tags.contains(&format!("{ore:?}")), "{tags}");
+            let words = line::pressed(table.game(), &table.play.hand, Some(Press::Buy(Purchase::Drill)));
+            let words = format!("{words:?}");
+            assert!(words.contains(&format!("({ore}, \"ore\")")), "{words}");
         }
     }
 }
