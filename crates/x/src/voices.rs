@@ -12,7 +12,7 @@ pub fn score(who: Who, note: u8) -> Vec<f64> {
         Who::Hood => hood(note),
         Who::Pilot => pilot(note),
         Who::Siren => siren(note),
-        who => unreachable!("{who:?} has no voice in game::sound"),
+        Who::Knight => knight(note),
     }
 }
 
@@ -130,5 +130,23 @@ fn siren(note: u8) -> Vec<f64> {
             |t: f64| (t / 0.008).min(1.0) * (1.0 - t / LONG) * through(pitch(t), 1150.0, 0.8) / above;
         tone(&mut tape, 0.0, LONG, pitch, strength);
     }
+    tape
+}
+
+/// Iron, struck low, with a short echo as inside a helm. 56 to 143 Hz, and the same an octave below.
+fn knight(note: u8) -> Vec<f64> {
+    let mut tape = tape(0.3);
+    let low = 28.0 * steps(note);
+    // As a mouth opens and closes: no blow is like the one beside it.
+    let open = [336.0, 735.0, 987.0, 430.0, 600.0][usize::from(note % 5)];
+    for above in (1..=40).filter(|above| low * f64::from(*above) < 1_500.0 * 2.0) {
+        let (pitch, own) = (low * f64::from(above), if above % 4 == 2 { 3.0 } else { 1.0 });
+        let share = own / f64::from(above) * through(pitch, open, 1.6);
+        tone(&mut tape, 0.0, 0.12, |_| pitch, |t| share * (t / 0.005).min(1.0) * fade(t / 0.12 * 6.0));
+    }
+    for ring in [2350.0, 2600.0, 2890.0] {
+        tone(&mut tape, 0.0, 0.02, |_| ring, |t| 0.05 * (t / 0.002).min(1.0) * fade(t / 0.004));
+    }
+    echo(&mut tape, 0.034, 0.6, 0.55);
     tape
 }
