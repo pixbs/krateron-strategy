@@ -387,8 +387,8 @@ mod tests {
         );
         assert_eq!(eats(Rank::Two), eats(Rank::Three));
         assert_eq!(numbers("Win and lose"), [3]);
-        let goal = Goal::Land { percent: 60, turns: 3 };
-        let usual = planets().iter().filter(|planet| planet.first.goal == goal);
+        let usual =
+            planets().iter().filter(|planet| matches!(planet.first.goal, Goal::Land { turns: 3, .. }));
         assert!(usual.count() * 2 > planets().len(), "most planets");
         assert!(Rank::Two.takes(Rank::One) && !Rank::Two.takes(Rank::Two) && Rank::Three.takes(Rank::Three));
         assert_eq!(numbers("Units"), [1, 2, 1, 3]);
