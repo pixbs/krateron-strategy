@@ -10,7 +10,7 @@ use super::chance::hash;
 use super::materials::Stuff;
 use super::mesh::{Maker, Stroke, Top};
 use super::panels::{FLAT, Field, PX, depth, gate, gates, join, long, lying, wire};
-use super::sphere::{Point2, Point3, Tile, add, lerp, mul, split, sub};
+use super::sphere::{Point2, Point3, Tile, add, cross, dot, lerp, mul, split, sub, unit};
 use crate::{Colour, Only};
 
 pub(super) mod fortress;
@@ -332,11 +332,20 @@ impl<'a> Lay<'a> {
         self.field.over(tile, self.ground([x, y]), z * HIGH)
     }
 
-    /// A face; its points run clockwise from outside.
+    /// A face of a body without a hole; its points run clockwise from outside. Four that do not lie in one plane are two
+    /// faces.
     fn face(&self, maker: &mut Maker, points: &[[f64; 3]], stuff: Stuff) {
         let tile = self.tile(points);
         let points: Vec<Point3> = points.iter().rev().map(|p| self.over(tile, *p)).collect();
-        maker.on(tile).face(&points, stuff, Top { only: self.plan.only, ..Top::default() });
+        let top = Top { only: self.plan.only, shut: true, ..Top::default() };
+        let maker = maker.on(tile);
+        match points[..] {
+            [a, b, c, d] if bent([a, b, c, d]) => {
+                maker.face(&[a, b, c], stuff, top);
+                maker.face(&[a, c, d], stuff, top);
+            }
+            _ => maker.face(&points, stuff, top),
+        }
     }
 
     /// A piece that lies on the ground, cut at the borders of tiles, where the ground bends.
@@ -372,6 +381,11 @@ impl<'a> Lay<'a> {
 
 fn around(points: &[Point2]) -> impl Iterator<Item = [Point2; 2]> {
     points.iter().enumerate().map(|(k, p)| [*p, points[(k + 1) % points.len()]])
+}
+
+fn bent([a, b, c, d]: [Point3; 4]) -> bool {
+    let across = unit(cross(sub(c, a), sub(d, b)));
+    dot(across, sub(b, a)).abs() > 0.01
 }
 
 /// A rectangle, clockwise from above.

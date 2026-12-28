@@ -77,10 +77,10 @@ impl Solids {
             let face = &mesh.faces[i];
             if self.place(sight, mesh, face, &sight.tiles[usize::from(face.tile)]) {
                 let last = self.corners.len() - 1;
-                // the parts of a figure are small: with two triangles in one there are half as many short rows
-                let step = 1 + usize::from(figures);
+                // the parts of figures and fields are small: with two triangles in one there are half as many short rows
+                let step = 1 + usize::from(figures || face.shut);
                 for k in (1..last).step_by(step) {
-                    self.fill(layer, i, k, figures && k + 1 < last);
+                    self.fill(layer, i, k, step == 2 && k + 1 < last);
                 }
             }
         }
@@ -102,6 +102,9 @@ impl Solids {
         }
         if material.part == Part::Figure {
             return self.stand(sight, points, face, tile);
+        }
+        if face.shut && sight.looks_away(face, tile) {
+            return false;
         }
         if material.part == Part::Seal && !small {
             return false;

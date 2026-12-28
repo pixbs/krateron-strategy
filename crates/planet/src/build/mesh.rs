@@ -16,6 +16,8 @@ pub struct Top {
     pub joints: Joints,
     pub paving: bool,
     pub only: Only,
+    /// As in [`Face`].
+    pub shut: bool,
     /// Whose light counts for the whole face, if not that of its own middle.
     pub mid: Option<Point3>,
 }
@@ -141,6 +143,7 @@ impl Maker {
             joints: top.joints,
             paving: top.paving,
             only: top.only,
+            shut: top.shut,
             first: self.mesh.points.len() as u32,
             count: at.len() as u8,
         });

@@ -157,6 +157,8 @@ pub struct Face {
     /// Its joints show only before the middle of the tile.
     pub paving: bool,
     pub only: Only,
+    /// It belongs to a body without a hole, so it is never seen from behind; four corners lie in one plane.
+    pub shut: bool,
     /// Its first point in [`Mesh::points`], and how many follow.
     pub first: u32,
     pub count: u8,
