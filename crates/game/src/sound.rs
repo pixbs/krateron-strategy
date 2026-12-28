@@ -8,10 +8,16 @@ use crate::Output;
 /// No more at once.
 const MOST: usize = 2;
 /// Who has a voice, its name in the files, and how many notes it has, from low to high.
-const VOICES: [(Who, &str, u8); 3] =
-    [(Who::Ring, "ring", 12), (Who::Hood, "hood", 12), (Who::Pilot, "pilot", 13)];
+const VOICES: [(Who, &str, u8); 4] = [
+    (Who::Ring, "ring", HEIGHTS),
+    (Who::Hood, "hood", HEIGHTS),
+    (Who::Pilot, "pilot", HEIGHTS + 1),
+    (Who::Siren, "siren", 2 * HEIGHTS),
+];
+/// How many heights a voice has. The siren has each twice: it glides down, and up.
+const HEIGHTS: u8 = 12;
 /// The key of the radio, the last note of the pilot.
-const CLICK: u8 = 12;
+const CLICK: u8 = HEIGHTS;
 /// Which of five notes a letter has, from a to z. Any will do, but always the same.
 const LETTERS: &[u8; 26] = b"00214002412341300222424134";
 
@@ -156,7 +162,9 @@ fn note(who: Who, mood: Mood, text: &str, index: usize) -> Option<Sound> {
         _ => 0,
     };
     let note = first + i32::from(own) + (bow * far).round() as i32 + moved;
-    Some(Sound::Voice(who, note.clamp(0, 11) as u8))
+    let note = note.clamp(0, i32::from(HEIGHTS) - 1) as u8;
+    let rises = who == Who::Siren && !matches!(mood, Mood::Low | Mood::Worried | Mood::Angry);
+    Some(Sound::Voice(who, if rises { note + HEIGHTS } else { note }))
 }
 
 impl Output {
@@ -249,6 +257,13 @@ mod tests {
         let click = Some(Sound::Voice(Who::Pilot, super::CLICK));
         let clicks = |at: &usize| super::note(Who::Pilot, Mood::Glad, text, *at) == click;
         assert_eq!((0..text.len()).filter(clicks).collect::<Vec<_>>(), [0, text.len() - 1]);
+    }
+
+    #[test]
+    fn the_siren_glides_with_the_mood() {
+        let note = |mood| super::note(Who::Siren, mood, "a", 0);
+        assert_eq!(note(Mood::Calm), Some(Sound::Voice(Who::Siren, 16)));
+        assert_eq!(note(Mood::Low), Some(Sound::Voice(Who::Siren, 0)));
     }
 
     #[test]
