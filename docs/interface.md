@@ -275,7 +275,7 @@ Everything the game writes. Short, small words, two short sentences at most. One
 | Score | Turns 11, good is 9. Units lost 2. Bases lost 0. Score. Coin. You get / In 9 turns it is worth more. / With no unit lost it is worth more. / With no base lost it is worth more. |
 | Loss | Blue held 49 of 81 tiles for 3 turns. / Turn 8: rank 2 took your last base. No free tile was left for a new one. |
 | Goal, tapped, and in the pause | Hold 49 of 81 tiles for 3 turns. You hold 27. / Make 12 ore a turn. You make 7. In the pause what you have is a row of its own |
-| The turn begins, or a command brought it | Blue wins in 2 turns. Take more land than they can take back. / Enough land. Hold it for 2 more turns, then you win. / Blue lost a base. Good: some of their ore is yours. They found a new one. / Blue is cut in two. 1 ore more for them. Good if their units starve there. / Your land is cut. Each part has its own base and store. Join them. |
+| The turn begins, or a command brought it | Blue wins in 2 turns. Take more land than they can take back. / Unit lost. 1 unit is gone. / Enough land. Hold it for 2 more turns, then you win. / Blue lost a base. Good: some of their ore is yours. They found a new one. / Blue is cut in two. 1 ore more for them. Good if their units starve there. / Your land is cut. Each part has its own base and store. Join them. |
 | Unit lost, Land lost, Base moved, tapped | 2 tiles were yours a turn ago. / 1 unit is gone. / 1 base fell. A new one stands here. |
 | Pause | Sound on, Sound off, Motion on, Motion off, Speed 1 to Speed 3, Map, Again, Guide, Play |
 | Map | 2 of 4 planets are yours. Tap a planet. / 9 of 21 planets are yours. Tap a galaxy. / You get. / You have |

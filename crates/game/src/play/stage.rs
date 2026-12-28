@@ -663,7 +663,8 @@ fn stand(state: &State, id: TileId) -> Stand {
         Cover::Tower => Kind::Tower { high: false },
         Cover::High => Kind::Tower { high: true },
     };
-    let pose = |acted| if acted { Pose::Done } else { Pose::Ready };
+    // Only the side whose turn it is can be done: the others show whose they are.
+    let pose = |acted| if acted && tile.side == Some(state.side) { Pose::Done } else { Pose::Ready };
     let unit = tile.unit.map(|unit| Unit { rank: unit.rank as u8, pose: pose(unit.acted) });
     // A unit shows the colour of its tile; it always stands on land of its own side.
     Stand { kind, side: tile.side.map_or(0, |side| side as u8 + 1), unit }
@@ -999,6 +1000,28 @@ mod tests {
 
     fn room() -> Room {
         Room::of(&Zones::new(&HAND))
+    }
+
+    #[test]
+    fn only_the_side_whose_turn_it_is_has_squads_that_are_done() {
+        let has = |state: &State, side| {
+            state.tiles.iter().any(|tile| tile.unit.is_some() && tile.side == Some(side))
+        };
+        let both = |state: &State| has(state, PLAYER) && has(state, Side::Blue);
+        let mut state = rules::planets().iter().map(|level| level.first.clone()).find(both).unwrap();
+        let mut acted = |side| {
+            let units = state.tiles.iter_mut().filter_map(|tile| tile.unit.as_mut());
+            units.for_each(|unit| unit.acted = true);
+            state.side = side;
+            let poses = (0..state.tiles.len()).filter_map(|id| {
+                let pose = stand(&state, id).unit?.pose;
+                Some((state.tiles[id].side == Some(side), pose == Pose::Done))
+            });
+            poses.collect::<Vec<_>>()
+        };
+        for side in [PLAYER, Side::Blue] {
+            assert!(acted(side).iter().all(|(own, done)| own == done));
+        }
     }
 
     #[test]

@@ -28,7 +28,7 @@ The same everywhere. Each has motion or shape, never colour alone. **What can be
 | Signal | Looks like | Means |
 |---|---|---|
 | Ready | The squad stands, breathes and looks around, a stone of light hops over it. Over a base that can buy, ore hops | This can do something useful now |
-| Done | All three are on their knees and still, their heads are dark, only the lines of the rank burn | Nothing more this turn |
+| Done | All three are on their knees and still, their heads are dark, only the lines of the rank burn. Only squads of the side whose turn it is: all others stand, in their colour | Nothing more this turn |
 | Raised | The tile stands up on walls of basalt, with a rim in the side's colour | Tap here and it is yours |
 | Sight | Raised, and six ticks run from its edges inward. The sign of a target hops over it | Tap here and something of the rival is gone |
 | Frame | The six corners of the tile in shade | Own land: the unit can walk here |
@@ -58,7 +58,7 @@ How they are drawn: `docs/interface.md`, "Marks on the ground". Picture: [phone]
 | All land is his | | The match is won with the last tile, no button is needed |
 | A rival's thing tapped | The tiles his unit can reach, framed in his colour. Own units it can take show a target | Its name, and what takes it |
 | The rival's turn | The camera goes to each move. A line from start to end. Changed tiles flash once | The rival's colour owns the edge of the screen. The only key is Faster. 8 seconds at most |
-| Something was lost | It breaks apart. A mark stays until the player acts | At most three keys: units, land, base moved. A tap goes there and the line says what it was |
+| Something was lost | It breaks apart. A mark stays until the player acts | At most three keys: units, land, base moved. A tap goes there and the line says what it was. Units that are gone are said at once, without a tap |
 | A rival holds enough land | | A flag in his colour hangs from the bar, counted from his end, with his turns beside it, for as long as he holds it. The ring says each turn how many are left. In free play the line does |
 | The player holds enough land | | The line: hold it for 2 more turns. The first time the ring explains the signs behind the flag |
 | A base founds itself | It rises from the ground, stones lie on its way | The line says why, and whether it is good or bad: his base fell, his land is cut in two, yours is |

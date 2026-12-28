@@ -71,6 +71,7 @@ mod tests {
     use super::*;
     use crate::play::hand::Hand;
     use crate::play::hud::Chosen;
+    use crate::play::line;
     use crate::play::signs::signs;
 
     #[test]
@@ -79,6 +80,7 @@ mod tests {
         assert!(open(&game).is_none(), "the rival still moves");
         while game.rival().is_some() {}
         assert_eq!(Loss::ALL.map(|loss| loss.tiles(open(&game).unwrap()).len()), [1, 1, 0]);
+        assert_eq!(line::news(&game), Some(line::lost(Loss::Units, 1)));
         let unit = game.answers().useful.units[0];
         let to = game.answers().ways(unit).unwrap().claim[0];
         game.send(Command::Move { from: unit, to }).unwrap();

@@ -739,6 +739,7 @@ Plus at rest, under the pointer, pressed, off. On the far right minus has the fo
 
 - **A figure is a solid that turns with the planet**, but it always stands upright on the screen and is moved by whole px, so it keeps its shape. From far away it is drawn larger.
 - **The head is a disc in the side's colour** that always faces the viewer, 7 px wide or more. It says whose unit it is and what it does.
+- A head before another one of its colour has an edge of `night`.
 - **Rank is the armour, and the lines on the head.** So it is read near by the shape and far away by the head.
 
 | Rank | Armour | Lines on the head | Height with the head |
@@ -754,7 +755,7 @@ Plus at rest, under the pointer, pressed, off. On the far right minus has the fo
 | Pose | Shape | Head |
 |---|---|---|
 | Ready | Stands loose, breathes, looks around. Now and then the first one lifts his spear | The side's colour, its lines `night` |
-| Done | All three on their knees, still | `night`, its lines in the side's colour |
+| Done | All three on their knees, still | `night`, its lines in the side's colour and two pixels shorter than on a bright head |
 | On the way | They run, 6 to 8 pictures at 12 a second, and leap over water | as ready |
 | Lost | The coat falls empty, the head drops and goes out, all sinks into the snow | `shade`, no lines |
 

@@ -353,7 +353,7 @@ pub(crate) fn within(turns: u32) -> String {
     if turns == 1 { "next turn".into() } else { format!("in {turns} turns") }
 }
 
-/// At the start of the player's turn: whose turns run, and that the own land was cut.
+/// At the start of the player's turn: whose turns run, that the own land was cut, and that units are gone.
 pub(crate) fn news(game: &Match) -> Option<Words> {
     let state = game.state();
     let warns = rival::counts(state).map(|(side, left)| {
@@ -361,7 +361,9 @@ pub(crate) fn news(game: &Match) -> Option<Words> {
         Words::new(name, "Take more land than they can take back.")
     });
     let cut = || game.lost().cut.map(|_| Words::new("Your land is cut", CUT));
-    warns.or_else(cut).or_else(|| holds(game))
+    let gone =
+        || Some(game.lost().units.len()).filter(|count| *count > 0).map(|count| lost(Loss::Units, count));
+    warns.or_else(cut).or_else(gone).or_else(|| holds(game))
 }
 
 /// The goal is met.
