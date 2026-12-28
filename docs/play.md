@@ -273,6 +273,7 @@ Opens for a planet when it is won. The same map, every rival one step sharper (r
 | `par 13` | the good number of turns, `hard par 15` where hard has another |
 | `coins 1` | for the win. Hard is always 1 more |
 | `was 4` | a level of 1.1. Who has won it has won this planet. The list stands under "The planets" |
+| `race yellow saucer` | how the base, the drills and the panels of a side look: `shell`, `saucer`, `keep`, `fortress`, `tether`. No line: `basalt`. Rules, prices and rivals are the same for all |
 | `hard <line>` | played hard, this line takes the place of the line that starts with the same word, for `stock`, `rival`, `learnt` and `skills` with the same side too |
 | `skills blue rank2 guard` | what one side can learn. Red's list in the file is the least the planet needs, and what red has `learnt` must stand in it. In the game all that was found takes its place |
 
@@ -302,6 +303,7 @@ A planet from a number, `crates/rules/src/make.rs`. Size, rivals and how sharp t
 - Bases lie as far apart as all of them fit within 50° of the middle. On size 4 that is too near for four sides: whoever began won 58 %, the one beside it 2 %. So size 4 has two rivals at most.
 - 36 to 44 % of the ball is land. One continent, or in 4 of 10 a strait between the sides with one bridge over the middle. All land is in reach on foot. About one tile in nine is spires, in groups.
 - All eleven skills for every side, also those red has not found. One unit of rank 1, 5 ore and 5 energy for each side.
+- Red is basalt. Each rival gets one of the other five races from the number of the planet, no two the same: `races` in `crates/game/src/free.rs`. A race is a look. What is taken gets the look of its new side, a kept match keeps its races.
 - Sharp 1: random, hostility 30. 2: short, 40. 3: greedy, 50, as good as the good bot, which then wins its share and not 60 %.
 
 200 planets of each kind (bot, in 1.1 without towers). Equals: all sides are the good bot, red begins. The rest up to 100 % had no winner after 100 turns.

@@ -3,12 +3,14 @@
 use std::cell::OnceCell;
 use std::collections::VecDeque;
 
+use planet::build::world::Races;
 use rivals::Mind;
 use rules::{
     Command, Cover, Event, Forecast, Level, Purchase, Rank, Realm, Refusal, Rival, Side, Skill, State,
     TileId, Useful, apply, forecast, learnable, living, needs, planets, price, range, reach, realms, useful,
 };
 
+use crate::free::races;
 use crate::place::Shared;
 
 /// Who holds the device.
@@ -22,6 +24,8 @@ pub(crate) struct Terms {
     pub easier: bool,
     /// What the player can learn. None: what the level says.
     pub found: Option<Vec<Skill>>,
+    /// How each side looks.
+    pub races: Races,
 }
 
 pub struct Match {
@@ -133,7 +137,8 @@ pub(crate) fn begin(shared: &mut Shared, number: u32, hard: bool, easier: bool) 
         found.dedup();
         found
     });
-    shared.save.playing = Some(Match::with(level, Terms { hard, easier, found }));
+    let races = races(played(level, hard));
+    shared.save.playing = Some(Match::with(level, Terms { hard, easier, found, races }));
     shared.output.save = Some(shared.save.to_string());
     true
 }
@@ -178,12 +183,12 @@ pub struct Ways {
 impl Match {
     /// The same level begins the same match each time.
     pub fn start(level: &Level) -> Match {
-        Match::with(level, Terms::default())
+        Match::with(level, Terms { races: races(level), ..Terms::default() })
     }
 
     /// The level with 5 more ore for the player.
     pub fn easier(level: &Level) -> Match {
-        Match::with(level, Terms { easier: true, ..Terms::default() })
+        Match::with(level, Terms { easier: true, races: races(level), ..Terms::default() })
     }
 
     pub(crate) fn with(level: &Level, terms: Terms) -> Match {
@@ -239,6 +244,10 @@ impl Match {
 
     pub fn state(&self) -> &State {
         &self.state
+    }
+
+    pub(crate) fn races(&self) -> Races {
+        self.terms.races
     }
 
     /// Who has won. A player without a base gets no turn any more and never comes back: that is a loss, and nobody has

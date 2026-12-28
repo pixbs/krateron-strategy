@@ -19,6 +19,41 @@ pub enum Kind {
     },
 }
 
+/// How the base, the drills and the panels of a side look, and nothing else.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
+pub enum Race {
+    #[default]
+    Basalt,
+    Shell,
+    Saucer,
+    Keep,
+    Fortress,
+    Tether,
+}
+
+/// The race of each side, from side 1 on.
+pub type Races = [Race; 4];
+
+impl Race {
+    /// All of them, with the words that files have for them.
+    pub const ALL: [(&str, Race); 6] = [
+        ("basalt", Race::Basalt),
+        ("shell", Race::Shell),
+        ("saucer", Race::Saucer),
+        ("keep", Race::Keep),
+        ("fortress", Race::Fortress),
+        ("tether", Race::Tether),
+    ];
+
+    pub fn named(word: &str) -> Option<Race> {
+        Self::ALL.iter().find(|(name, _)| *name == word).map(|(_, race)| *race)
+    }
+
+    pub fn name(self) -> &'static str {
+        Self::ALL[self as usize].0
+    }
+}
+
 /// Which drawing of a unit; the number is that of the picture.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Pose {
@@ -61,6 +96,8 @@ pub struct Stand {
 pub struct Site {
     pub kind: Kind,
     pub side: u8,
+    /// That of its side, basalt where it is nobody's.
+    pub race: Race,
     pub unit: Option<Unit>,
     /// Which of the layouts a drill has.
     pub variant: usize,
@@ -98,13 +135,19 @@ const LAYOUTS: usize = 11;
 const REACH: f64 = 26.;
 
 impl World {
-    /// `stands` has one entry for each tile of a planet of size n, by id.
+    /// `stands` has one entry for each tile of a planet of size n, by id. All sides are basalt.
     pub fn new(n: usize, stands: &[Stand]) -> Self {
+        Self::of(n, stands, Races::default())
+    }
+
+    /// The same with a race for each side.
+    pub fn of(n: usize, stands: &[Stand], races: Races) -> Self {
         let tiles = sphere(n);
         assert_eq!(tiles.len(), stands.len(), "a planet of size {n} has other tiles");
         let site = |(stand, tile): (&Stand, &Tile)| Site {
             kind: stand.kind,
             side: if stand.kind == Kind::Sea { 0 } else { stand.side },
+            race: usize::from(stand.side).checked_sub(1).map_or(Race::Basalt, |side| races[side]),
             unit: stand.unit,
             variant: 0,
             zone: None,

@@ -7,7 +7,7 @@ use kit::{Picture, Tone, column};
 use planet::build::marks::Marks;
 use planet::build::moving::Move;
 use planet::build::sphere::{Point3, Tile, acos, cross, dot, lerp, mul, radius, sphere, sub, tile_at, unit};
-use planet::build::world::{Kind, Pose, Stand, Unit};
+use planet::build::world::{Kind, Pose, Race, Races, Stand, Unit};
 use planet::{Camera, Control, Frame, Globe, Vec3, View, between};
 use rules::{Cover, Level, State, TileId, campaign, neighbours};
 
@@ -132,13 +132,18 @@ pub(crate) struct Stage {
 }
 
 impl Stage {
+    /// All sides are basalt.
     pub fn new(state: &State) -> Self {
+        Self::of(state, Races::default())
+    }
+
+    pub fn of(state: &State, races: Races) -> Self {
         let tiles = sphere(state.n);
         let Opening { places, middle, home, back } = Opening::of(state, &tiles);
         let mut ids = vec![0; places.len()];
         places.iter().enumerate().for_each(|(id, place)| ids[*place] = id);
         let stands = ids.iter().map(|id| stand(state, *id)).collect();
-        let new = Self::with(Globe::new(state.n, stands), state.n, places, ids, middle, back);
+        let new = Self::with(Globe::of(state.n, stands, races), state.n, places, ids, middle, back);
         Self { home, ..new }
     }
 
@@ -850,6 +855,42 @@ const TOWERS: &str = "planet 6\nsides red yellow green blue\n\
     red rank1 328\nred rank2 136\nyellow rank2 146!\nyellow rank1 135\n\
     green rank3 24\ngreen rank1 134!\nblue rank1 20\nblue rank3 133";
 
+/// One of six equal parts of the picture.
+fn sixth(zones: &Zones, i: i32) -> Room {
+    let across = if zones.upright { 2 } else { 3 };
+    let (width, height) = (zones.width / across, zones.height * across / 6);
+    let point = zones.points.into();
+    let frame = Frame { width: width as usize, height: height as usize, above: 0., below: 0., point };
+    Room { x: i % across * width, y: i / across * height, frame }
+}
+
+/// For each race, in the order of `Race::ALL`, a planet with a base, a drill beside it and three tiles of panels. None is
+/// red: all planets lie the same way.
+fn races() -> Box<dyn Place> {
+    const ROOMS: [fn(&Zones) -> Room; 6] = [
+        |z| sixth(z, 0),
+        |z| sixth(z, 1),
+        |z| sixth(z, 2),
+        |z| sixth(z, 3),
+        |z| sixth(z, 4),
+        |z| sixth(z, 5),
+    ];
+    let base = 80;
+    let around = neighbours(4, base);
+    let land: String = around.iter().flat_map(|at| neighbours(4, *at)).map(|at| format!(" {at}")).collect();
+    let [drill, _, a, b, c, d] = around[..] else { unreachable!("a tile with six neighbours") };
+    let show = |(i, (_, race)): (usize, &(&str, Race))| -> Shown {
+        let side = ["yellow", "green", "blue"][i % 3];
+        let text = format!(
+            "planet 4\nland{land}\n{side} {base} {drill} {a} {b} {c} {d}\nbase {base}\ndrill {drill}\npanels {a} {c} {d}"
+        );
+        let mut stage = Stage::of(&text.parse().expect("a scene has a state that can be read"), [*race; 4]);
+        stage.aside(0., 0.7);
+        (stage, ROOMS[i])
+    };
+    Box::new(Planets(Race::ALL.iter().enumerate().map(show).collect()))
+}
+
 fn towers(near: f64) -> Box<dyn Place> {
     let state = TOWERS.parse().expect("a scene has a state that can be read");
     let mut stage = Stage::new(&state);
@@ -904,6 +945,7 @@ pub(crate) const SCENES: &[Scene] = &[
     ("planet-17", || level(17)),
     ("planet-behind", behind),
     ("planets", choosing),
+    ("races", races),
     ("towers", || towers(1.)),
     ("towers-far", || towers(0.)),
 ];

@@ -63,7 +63,9 @@ const AROUND: [Place; 7] = [(0, 0), (1, 0), (-1, 0), (0, 1), (0, -1), (1, -1), (
 pub fn panels(world: &World, maker: &mut Maker) {
     for zone in world.zones.iter().filter(|zone| zone.kind == Kind::Panels) {
         let gates: Vec<_> = zone.tiles.iter().map(|id| (id, gates(world, *id))).collect();
-        maker.keep(&format!("panels {} {} {gates:?}", world.n, zone.side), |maker| lay(world, zone, maker));
+        let race = world.sites[zone.tiles[0]].race;
+        let key = format!("panels {} {} {race:?} {gates:?}", world.n, zone.side);
+        maker.keep(&key, |maker| lay(world, zone, maker));
     }
 }
 

@@ -15,6 +15,7 @@
 #   skills blue rank2 guard           what one side can learn; it stands before that side's `learnt`.
 #                                     Red's is what is found for certain: in the game all that was found takes its place
 #   tower 12 14, high 15              towers on a tile
+#   race yellow saucer                how a side looks: shell, saucer, keep, fortress or tether. No line: basalt
 #   hard goal land 60 turns 5         played hard, this line takes the place of the line that starts with the same
 #                                     word. Where a side, a rank or a moment comes next, that is the same too:
 #                                     `hard blue rank1 4` leaves the tiles of blue and its other units as they are.

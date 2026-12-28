@@ -8,7 +8,7 @@ use kit::{Picture, Tone, motion, plate, text};
 use rules::{Cover, Level, Skill, State, System, Tile, TileId, neighbours, planets, systems};
 
 use crate::ball::{self, Ball, Spot};
-use crate::free::{Finger, NEARER, RADIUS, SUNK, eased, inside, nearer};
+use crate::free::{Finger, NEARER, RADIUS, SUNK, eased, inside, nearer, races};
 use crate::match_::{PLAYER, played};
 use crate::place::{Frame, Go, Place, Shared};
 use crate::play::ending::gift;
@@ -351,13 +351,19 @@ impl Map {
         }
     }
 
-    /// The planet in hand as it stands on the map, and the square it lies in as `place::square` gives one.
-    pub fn rests(&self, zones: &Zones) -> (&State, [i32; 3]) {
+    /// The planet in hand as it stands on the map.
+    pub fn stage(&self) -> Stage {
+        let World { level, state, .. } = &self.worlds[self.hand];
+        Stage::of(state, races(level))
+    }
+
+    /// The square it lies in as `place::square` gives one.
+    pub fn rests(&self, zones: &Zones) -> [i32; 3] {
         let plan = Plan::new(zones);
         let at = self.at.unwrap_or(plan.bring(0., self.worlds[self.hand].system));
         let ([x, y, radius], [right, down]) = (plan.planets[self.hand], plan.pulled(at));
         let size = (f64::from(radius) / RADIUS).round() as i32;
-        (&self.worlds[self.hand].state, [x + right - size / 2, y + down - size / 2, size])
+        [x + right - size / 2, y + down - size / 2, size]
     }
 
     fn wins(&self) -> usize {
@@ -460,11 +466,14 @@ impl Map {
                 let left = shared.save.playing.as_ref().filter(|game| {
                     game.level() == level.id && game.winner().is_none() && (!hard || game.is_hard())
                 });
-                let (go, state) = match left {
-                    Some(game) => (Go::Left, game.state()),
-                    None => (Go::Play { level: level.id, hard }, &played(level, hard).first),
+                let (go, state, races) = match left {
+                    Some(game) => (Go::Left, game.state(), game.races()),
+                    None => {
+                        let first = played(level, hard);
+                        (Go::Play { level: level.id, hard }, &first.first, races(first))
+                    }
                 };
-                self.leaves = Some(Leaves { go, stage: Some(Stage::new(state)), ms: 0. });
+                self.leaves = Some(Leaves { go, stage: Some(Stage::of(state, races)), ms: 0. });
             }
         }
         shared.output.sounds.push(Sound::Tap);
@@ -812,7 +821,7 @@ impl Map {
         if let Some(stage) = &mut leaves.stage {
             // A match that was left opens near.
             stage.aside(0., if go == Go::Left { eased(ms) } else { 0. });
-            nearer(stage, picture, zones, self.rests(zones).1, ms);
+            nearer(stage, picture, zones, self.rests(zones), ms);
         }
         self.draw_columns(picture, zones, Some(ms));
         let long = if leaves.stage.is_some() { NEARER } else { SUNK };
