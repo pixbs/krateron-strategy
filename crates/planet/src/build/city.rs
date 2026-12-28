@@ -705,7 +705,8 @@ fn far_keep(draw: &mut Sketch, base: bool) {
     }
 }
 
-/// Two pale steps with a cut of light between them, the left one with a tower.
+/// A base is two pale steps with a cut of light between them, the left one with a tower. A drill is one low square around
+/// a dark court with a pool of light.
 fn far_fortress(draw: &mut Sketch, base: bool) {
     let walls = Stuff::Bastion;
     if base {
@@ -719,10 +720,18 @@ fn far_fortress(draw: &mut Sketch, base: bool) {
         draw.block(Stuff::Slot, Stuff::LandLit, [[2., -2.4], [5., -1.5], [0.6, 6.4], [-3.4, 6.8]], 3.);
         draw.climb(&[([3.3, -1.9], 3.), ([-1.2, 6.4], 3.1)]);
     } else {
-        draw.block(walls, Stuff::Pale, [[-3.2, -6.8], [0.8, -4.4], [-1.4, -0.4], [-5.6, -2.8]], 4.5);
-        draw.block(walls, Stuff::Milk, [[-5.6, -2.8], [-1.4, -0.4], [-3.4, 3.2], [-7.6, 0.8]], 8.);
-        draw.block(walls, Stuff::Pale, [[3.8, -2.6], [7.8, -0.4], [5.2, 4.], [1.6, 1.8]], 6.5);
-        draw.climb(&[([1.4, 0.2], 0.1), ([0.2, 2.6], 1.)]);
+        // Along the front and into the depth, as in the near model.
+        let at = |t: f64, u: f64| [0.78 * t - 0.45 * u - 2.4, 0.45 * t + 0.78 * u - 5.8];
+        let square = |[a, b]: Point2, [c, d]: Point2| [at(a, c), at(b, c), at(b, d), at(a, d)];
+        draw.block(Stuff::Slot, Stuff::Slate, square([2.6, 9.], [1., 7.8]), 1.2);
+        draw.block(walls, Stuff::Milk, square([0., 2.6], [0., 10.4]), 4.4);
+        draw.block(walls, Stuff::Milk, square([2.6, 9.], [7.8, 10.4]), 5.2);
+        draw.block(walls, Stuff::Pale, square([9., 11.6], [0., 10.4]), 3.5);
+        draw.block(walls, Stuff::Pale, square([2.6, 4.6], [0., 2.2]), 2.6);
+        draw.block(walls, Stuff::Pale, square([6.6, 9.], [0., 2.2]), 2.6);
+        draw.block(walls, Stuff::Milk, square([8.2, 11.2], [6.9, 9.9]), 9.);
+        draw.block(Stuff::Glow, Stuff::Glow, square([4.1, 6.9], [3.2, 6.]), 1.3);
+        draw.climb(&[(at(5.5, 0.9), 1.3), (at(5.5, 3.4), 1.3)]);
     }
 }
 
