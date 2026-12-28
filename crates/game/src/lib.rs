@@ -8,6 +8,7 @@ mod free;
 mod guide;
 mod map;
 pub mod match_;
+mod music;
 mod near;
 mod place;
 mod play;
@@ -22,6 +23,7 @@ mod title;
 
 pub use controls::Control;
 pub use kit::{Picture, Tone};
+pub use music::Song;
 pub use play::stage::{FirstView, first_view};
 pub use scenes::scenes;
 pub use score::Score;
@@ -112,6 +114,8 @@ pub struct Output {
     pub speaker: Option<Who>,
     /// The note of a letter that appeared, beside the other sounds.
     pub voice: Option<Sound>,
+    /// The song that sounds now, in every frame. None: no music.
+    pub song: Option<Song>,
     /// Strength of a tap of the phone's motor, 1 to 3.
     pub tap: Option<u8>,
     /// Text to store in place of the last one.
@@ -128,19 +132,23 @@ pub struct Game {
     picture: Picture,
     /// Pictures that had a sound.
     heard: usize,
+    /// A match has the screen, or the guide that was opened from it.
+    in_match: bool,
+    song: Song,
 }
 
 impl Game {
     /// `saved` is the last text of [`Output::save`]. What cannot be read counts as nothing.
     pub fn new(saved: Option<&str>) -> Self {
         let shared = Shared::new(saved);
-        let place = place::open(title::start(&shared), &shared);
-        Self::at(shared, place)
+        let start = title::start(&shared);
+        let place = place::open(start, &shared);
+        Self::at(shared, place, start == Go::Left)
     }
 
     /// One screen in one state, as `cargo x look` and `?scene=` show it.
     pub fn scene(name: &str) -> Option<Self> {
-        Some(Self::at(Shared::new(None), scenes::open(name)?))
+        Some(Self::at(Shared::new(None), scenes::open(name)?, true))
     }
 
     /// A match of this level from its start, whether or not the game leads to it.
@@ -149,12 +157,29 @@ impl Game {
         shared.levels.push(level.clone());
         match_::begin(&mut shared, level.id, hard, false);
         let place = place::open(Go::Left, &shared);
-        Self::at(shared, place)
+        Self::at(shared, place, true)
     }
 
-    fn at(shared: Shared, place: Box<dyn Place>) -> Self {
+    /// `in_match`: a match has the screen as soon as there is one.
+    fn at(shared: Shared, place: Box<dyn Place>, in_match: bool) -> Self {
         let picture = shared.screen.picture();
-        Self { shared, place, waits: None, picture, heard: 0 }
+        let song = Song::default();
+        let mut new = Self { shared, place, waits: None, picture, heard: 0, in_match, song };
+        new.listen();
+        new
+    }
+
+    /// Which song belongs here. A match that is won is no longer kept: its song stays until the place is left.
+    fn listen(&mut self) {
+        if !self.in_match {
+            self.song = Song::Orbit;
+        } else if let Some(game) = &self.shared.save.playing {
+            self.song = Song::of(game.opponent());
+        }
+    }
+
+    fn song(&self) -> Option<Song> {
+        self.shared.save.settings.sound.then_some(self.song)
     }
 
     pub fn input(&mut self, input: Input) {
@@ -181,18 +206,25 @@ impl Game {
     /// `seconds` since the last frame.
     pub fn frame(&mut self, seconds: f64) -> Output {
         if self.shared.away {
-            return Output::default();
+            return Output { song: self.song(), ..Output::default() };
         }
         self.shared.quiet += seconds;
         self.shared.settle();
         let frame = self.place.frame(&mut self.shared, seconds, &mut self.picture);
         self.shared.stale = false;
+        // Before the next place is open: a match begins with its first frame.
+        self.listen();
         if let Some(go) = frame.go {
             self.shared.last = match go {
                 Go::Play { level, .. } => Some(level),
                 _ => self.shared.save.playing.as_ref().map(|game| game.level()).or(self.shared.last),
             };
             let waits = self.waits.take().filter(|_| go == Go::Back);
+            self.in_match = match go {
+                Go::Play { .. } | Go::Left => true,
+                Go::Guide => self.in_match,
+                _ => self.in_match && waits.is_some(),
+            };
             let next = waits.unwrap_or_else(|| place::open(go, &self.shared));
             let before = std::mem::replace(&mut self.place, next);
             self.waits = (go == Go::Guide).then_some(before);
@@ -204,6 +236,7 @@ impl Game {
             output.vary(self.heard);
             self.heard += 1;
         }
+        output.song = self.song();
         output.fresh = frame.fresh;
         output.next = if self.shared.stale { Some(0.0) } else { frame.next };
         output

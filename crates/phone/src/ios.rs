@@ -104,6 +104,11 @@ extern "C" fn game_sounds() -> *const u8 {
 }
 
 #[unsafe(no_mangle)]
+extern "C" fn game_music() -> *const u8 {
+    hand_over(with(|shell| shell.output.song_text()))
+}
+
+#[unsafe(no_mangle)]
 extern "C" fn game_save() -> *const u8 {
     hand_over(crate::save())
 }

@@ -129,6 +129,12 @@ extern "system" fn Java_co_dimm_krateron_Game_sounds(env: Env, _: Object) -> Obj
     lend_text(env, with(|shell| shell.output.sound_text()).into_bytes())
 }
 
+/// The song that sounds now: `Output::song_text`.
+#[unsafe(no_mangle)]
+extern "system" fn Java_co_dimm_krateron_Game_music(env: Env, _: Object) -> Object {
+    lend_text(env, with(|shell| shell.output.song_text()).into_bytes())
+}
+
 #[unsafe(no_mangle)]
 extern "system" fn Java_co_dimm_krateron_Game_save(env: Env, _: Object) -> Object {
     lend_text(env, crate::save().into_bytes())
