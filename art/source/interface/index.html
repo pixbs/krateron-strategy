@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Krateron interface</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{display:flex;flex-direction:column;background:#0c0a1e;color:#eff9f7;font:500 14px/1 system-ui,sans-serif;overflow:hidden;overscroll-behavior:none}
+nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding:4px 8px;flex:none}
+nav div{display:flex}
+
+nav button{font:inherit;color:#5f98a8;background:none;border:0;padding:0 9px;height:36px;cursor:pointer;touch-action:manipulation}
+nav button:hover{color:#eff9f7}
+nav button[aria-pressed=true]{color:#0c0a1e;background:#eff9f7}
+nav button:focus-visible{outline:2px solid #5f98a8;outline-offset:-2px}
+main{flex:1;min-height:0;display:grid;place-items:center;overflow:hidden}
+canvas{display:block;touch-action:none;user-select:none;-webkit-user-select:none}
+@media(max-width:700px){nav{padding:4px;gap:2px}nav button{padding:0 7px}}@media(max-width:480px){nav .size{display:none}}
+</style>
+</head>
+<body>
+<nav>
+<div><button data-kind="view" data-to="match">Turn</button><button data-kind="view" data-to="goal">Goal</button><button data-kind="view" data-to="map">Planets</button><button data-kind="view" data-to="win">Win</button></div>
+<div class="size"><button data-kind="size" data-to="wide">Desktop</button><button data-kind="size" data-to="phone">Phone</button></div>
+
+</nav>
+<main><canvas aria-label="The game"></canvas></main>
+<script src="data.js"></script>
+<script src="kit.js"></script>
+<script src="icons.js"></script>
+<script src="app.js"></script>
+<script src="guide.js"></script>
+<script src="dial.js"></script>
+<script>start()</script>
+</body>
+</html>

@@ -1,0 +1,1261 @@
+diff -ruN a/crates/concept/Cargo.toml b/crates/concept/Cargo.toml
+--- a/crates/concept/Cargo.toml	1970-01-01 01:00:00.000000000 +0100
++++ b/crates/concept/Cargo.toml	2026-12-28 05:15:34.729040800 +0100
+@@ -0,0 +1,12 @@
++[package]
++name = "concept"
++version.workspace = true
++edition.workspace = true
++license-file.workspace = true
++publish.workspace = true
++
++[lib]
++crate-type = ["cdylib"]
++
++[dependencies]
++game.workspace = true
+diff -ruN a/crates/concept/src/lib.rs b/crates/concept/src/lib.rs
+--- a/crates/concept/src/lib.rs	1970-01-01 01:00:00.000000000 +0100
++++ b/crates/concept/src/lib.rs	2026-12-28 05:15:34.747410700 +0100
+@@ -0,0 +1,75 @@
++//! Numbers in, numbers out. `page/index.html` is the other side.
++#![allow(unsafe_code)]
++
++use std::cell::RefCell;
++
++use game::concept::Concept;
++
++thread_local! {
++    static IT: RefCell<Option<Concept>> = const { RefCell::new(None) };
++    static OUT: RefCell<Vec<u8>> = const { RefCell::new(Vec::new()) };
++}
++
++fn with<T>(work: impl FnOnce(&mut Concept) -> T) -> T {
++    IT.with_borrow_mut(|it| work(it.get_or_insert_with(Concept::new)))
++}
++
++fn out(bytes: Vec<u8>) -> *const u8 {
++    OUT.with_borrow_mut(|buffer| {
++        *buffer = bytes;
++        buffer.as_ptr()
++    })
++}
++
++macro_rules! border {
++    ($($name:ident($($arg:ident: $kind:ty),*) $(-> $back:ty)? = $work:expr;)*) => {
++        $(#[unsafe(no_mangle)] pub extern "C" fn $name($($arg: $kind),*) $(-> $back)? { with($work) })*
++    };
++}
++
++#[unsafe(no_mangle)]
++pub extern "C" fn length() -> usize {
++    OUT.with_borrow(Vec::len)
++}
++
++fn spot(at: Option<[i32; 2]>) -> i32 {
++    at.map_or(-1, |[x, y]| (x + 4096) << 16 | (y + 4096))
++}
++
++border! {
++    open(id: u32, hard: bool, middle: bool) = |it| it.open(id, hard, middle);
++    finish() = |it| it.finish();
++    room(w: u32, h: u32, above: f64, below: f64, point: f64) = |it| it.room(w as usize, h as usize, above, below, point);
++    pointer(kind: u32, id: u32, x: f32, y: f32) -> i32 = |it| it.pointer(kind, id, x, y);
++    under(x: i32, y: i32) -> i32 = |it| it.under(x, y);
++    wheel(x: f32, y: f32, notches: f32) = |it| it.wheel(x, y, notches);
++    tap(at: i32) = |it| it.tap(at);
++    choose(at: u32) = |it| it.choose(at as usize);
++    focus(at: i32) = |it| it.focus(at);
++    ghost(what: u32) = |it| it.ghost(what);
++    buy(what: u32) -> bool = |it| it.buy(what);
++    drop_at(what: u32, at: u32) -> bool = |it| it.drop(what, at as usize);
++    drag(what: u32) -> *const u8 = |it| out(it.drag(what).into_bytes());
++    refuse(what: u32) = |it| it.refuse(what);
++    end() = |it| it.end();
++    win() = |it| it.win();
++    ripe() = |it| it.ripe();
++    undo() = |it| it.undo();
++    goal() = |it| it.goal();
++    hush() = |it| it.hush();
++    whole() = |it| it.whole();
++    front() = |it| it.front();
++    circle(part: u32) -> f32 = |it| it.circle()[part as usize % 3];
++    hurry() = |it| it.hurry();
++    step(seconds: f64) -> bool = |it| it.step(seconds);
++    tones() -> *const u8 = |it| it.tones().as_ptr().cast();
++    at(id: u32, high: f64) -> i32 = |it| spot(it.at(id as usize, high));
++    top(id: u32) -> i32 = |it| spot(it.top(id as usize));
++    info() -> *const u8 = |it| out(it.info().into_bytes());
++    score() -> *const u8 = |it| out(it.score().into_bytes());
++    sounds() -> *const u8 = |it| out(std::mem::take(&mut it.sounds).join("\n").into_bytes());
++    keep() = |it| it.keep();
++    planets() -> *const u8 = |_it| out(Concept::planets().into_bytes());
++    ball(id: u32, radius: i32, turn: f32, closed: bool) -> *const u8 = |it| out(it.ball(id, radius, turn, closed));
++    globe(id: u32, side: u32, turn: f64, tilt: f64) -> *const u8 = |it| out(it.globe(id, side as usize, turn, tilt));
++}
+diff -ruN a/crates/game/src/lib.rs b/crates/game/src/lib.rs
+--- a/crates/game/src/lib.rs	2026-12-28 05:15:34.514724500 +0100
++++ b/crates/game/src/lib.rs	2026-12-28 05:15:34.611682700 +0100
+@@ -20,6 +20,7 @@
+ 
+ pub use controls::Control;
+ pub use kit::{Picture, Tone};
++pub use play::concept;
+ pub use play::stage::{FirstView, first_view};
+ pub use scenes::scenes;
+ pub use score::Score;
+diff -ruN a/crates/game/src/match_.rs b/crates/game/src/match_.rs
+--- a/crates/game/src/match_.rs	2026-12-28 05:15:34.478191500 +0100
++++ b/crates/game/src/match_.rs	2026-12-28 05:15:34.575327100 +0100
+@@ -253,6 +253,18 @@
+         living.into_iter().max_by_key(land)
+     }
+ 
++    /// Whether red goes on although it could win.
++    pub(crate) fn play_on(&mut self, on: bool) {
++        self.state.plays_on = on;
++        self.answers.take();
++    }
++
++    /// All land is red.
++    pub(crate) fn crown(&mut self) {
++        self.state.winner = Some(PLAYER);
++        self.answers.take();
++    }
++
+     pub fn lost(&self) -> &Lost {
+         &self.lost
+     }
+diff -ruN a/crates/game/src/play/concept.rs b/crates/game/src/play/concept.rs
+--- a/crates/game/src/play/concept.rs	1970-01-01 01:00:00.000000000 +0100
++++ b/crates/game/src/play/concept.rs	2026-12-28 05:15:34.603515300 +0100
+@@ -0,0 +1,785 @@
++//! The border of the interface concepts: the real match, planet and words, without the interface of the game.
++//! JavaScript draws the interface. Numbers and short JSON texts cross here.
++
++use kit::Tone;
++use planet::build::marks::Marks;
++use planet::{Frame, Vec3};
++use rules::{
++    Command, Cover, Event, Goal, Level, Logic, Purchase, Rank, Rival, Side, Skill, State, TileId, apply, living, planets, systems,
++};
++
++use super::hand::{Hand, sells};
++use super::hud::{Chosen, Press, change};
++use super::line::{self, Words};
++use super::lost::Loss;
++use super::motion::Motion;
++use super::rival::{self, Watch};
++use super::stage::{Room, Stage};
++use crate::Input;
++use crate::ball::{self, Ball};
++use crate::match_::{Match, PLAYER, Terms, find, played};
++use crate::score::Score;
++use crate::sound::{Ear, Sound};
++
++/// The planet that is played: High towers.
++const LEVEL: u32 = 41;
++/// Won before, and with which score.
++const WON: [(u32, u32); 7] = [(31, 94), (32, 88), (33, 79), (34, 91), (36, 83), (40, 86), (0, 0)];
++
++struct Seen {
++    id: u32,
++    state: State,
++    ball: Ball,
++    view: [Vec3; 3],
++}
++
++pub struct Concept {
++    /// The turn in which red could win for the first time. The score counts no turn after it.
++    met: Option<u32>,
++    id: u32,
++    hard: bool,
++    game: Match,
++    hand: Hand,
++    stage: Stage,
++    watch: Option<Watch>,
++    moving: Option<Motion>,
++    ear: Ear,
++    changed: bool,
++    room: Room,
++    note: Option<Words>,
++    pub sounds: Vec<String>,
++    ghost: Option<Purchase>,
++    /// Marks for a thing that is dragged.
++    drag: Option<Purchase>,
++    seen: Vec<Seen>,
++    /// Planets that were built once stay, so that a second look costs nothing.
++    heroes: Vec<(u32, Stage)>,
++}
++
++/// What red has found so far, without what needs a screen of its own.
++fn terms() -> Terms {
++    Terms { found: Some(vec![Skill::Rank2, Skill::Panels, Skill::Drill, Skill::Tower]), ..Terms::default() }
++}
++
++fn things(word: u32) -> Purchase {
++    [
++        Purchase::Unit,
++        Purchase::Rank2,
++        Purchase::Rank3,
++        Purchase::Panels,
++        Purchase::Drill,
++        Purchase::Tower,
++        Purchase::High,
++    ][word as usize % 7]
++}
++
++fn order(what: Purchase, at: TileId) -> Command {
++    match what {
++        Purchase::Unit => Command::Unit(at),
++        Purchase::Rank2 | Purchase::Rank3 => Command::Rank(at),
++        Purchase::Panels => Command::Panels(at),
++        Purchase::Drill => Command::Drill(at),
++        Purchase::Tower => Command::Tower(at),
++        Purchase::High => Command::High(at),
++    }
++}
++
++/// Both sides are moved by the machine, blue badly, for so many rounds or until red has so many tiles.
++fn play(mut game: Match, rounds: u32, red: usize) -> Match {
++    let own = Rival { side: PLAYER, hostility: 50, logic: Logic::Greedy };
++    while game.winner().is_none() && game.state().turn < rounds {
++        let side = game.state().side;
++        let land = game.state().tiles.iter().filter(|t| t.side == Some(PLAYER)).count();
++        if side == PLAYER && land >= red {
++            break;
++        }
++        let who = if side == PLAYER { own } else { Rival { side, hostility: 10, logic: Logic::Random } };
++        let mut mind = rivals::Mind::new(game.state(), who, 7);
++        while game.state().side == side && game.winner().is_none() {
++            let command = mind.choose(game.state());
++            game.send(command).expect("legal");
++        }
++    }
++    game
++}
++
++fn level(id: u32) -> &'static Level {
++    find(&[], id).expect("a planet of the map")
++}
++
++/// A planet as its winner left it. Where the machine lost, the colours change sides.
++fn won(id: u32) -> State {
++    let mut state = play(Match::with(level(id), Terms::default()), 60, 999).state().clone();
++    if state.winner != Some(PLAYER) {
++        for tile in &mut state.tiles {
++            let sides = [tile.side.as_mut(), tile.unit.as_mut().map(|unit| &mut unit.side)];
++            for side in sides.into_iter().flatten() {
++                *side = if *side == PLAYER { Side::Blue } else { PLAYER };
++            }
++        }
++    }
++    state
++}
++
++fn list(ids: &[TileId]) -> String {
++    format!("[{}]", ids.iter().map(ToString::to_string).collect::<Vec<_>>().join(","))
++}
++
++fn text(words: &str) -> String {
++    format!("\"{}\"", words.replace('"', "'"))
++}
++
++fn say(words: Option<Words>) -> String {
++    words.map_or("null".into(), |w| format!("[{},{}]", text(&w.name), text(&w.text)))
++}
++
++impl Concept {
++    pub fn new() -> Self {
++        let game = Self::first();
++        let stage = Stage::new(game.state());
++        let frame = Frame { width: 260, height: 563, above: 50., below: 50., point: 1.5 };
++        let mut new = Self {
++            met: None,
++            id: LEVEL,
++            hard: false,
++            game,
++            hand: Hand::default(),
++            stage,
++            watch: None,
++            moving: None,
++            ear: Ear::default(),
++            changed: true,
++            room: Room { x: 0, y: 0, frame },
++            note: None,
++            sounds: Vec::new(),
++            ghost: None,
++            drag: None,
++            seen: Vec::new(),
++            heroes: Vec::new(),
++        };
++        for level in planets() {
++            let done = WON.iter().any(|(id, _)| *id == level.id);
++            new.see(level.id, if done { won(level.id) } else { level.first.clone() });
++        }
++        new
++    }
++
++    fn see(&mut self, id: u32, state: State) {
++        let ball = Ball::new(state.n);
++        let view = ball::opens(&state, &ball);
++        self.seen.retain(|seen| seen.id != id);
++        self.seen.push(Seen { id, state, ball, view });
++    }
++
++    /// In the middle of the match, a few turns before red has enough land.
++    fn first() -> Match {
++        let mut first = play(Match::with(level(LEVEL), terms()), 30, 17).state().clone();
++        let red = first.stores.iter_mut().filter(|(at, _)| first.tiles[**at].side == Some(PLAYER));
++        red.for_each(|(_, store)| (store.ore, store.energy) = (store.ore.max(7), store.energy.clamp(6, 9)));
++        let blue = first.stores.iter_mut().filter(|(at, _)| first.tiles[**at].side != Some(PLAYER));
++        blue.for_each(|(_, store)| store.ore = store.ore.min(6));
++        // What a planet has by then: something of everything, and it did not go without loss.
++        first.learnt[0] = vec![Skill::Rank2, Skill::Panels, Skill::Drill, Skill::Tower];
++        let free = |t: &rules::Tile| t.side == Some(PLAYER) && t.cover == Cover::Empty && t.unit.is_none();
++        for cover in [Cover::Panels, Cover::Drill, Cover::Tower] {
++            if let Some(tile) = first.tiles.iter_mut().filter(|t| free(t)).nth(1) {
++                tile.cover = cover;
++            }
++        }
++        (first.turn, first.lost[0]) = (9, 1);
++        Match::with(&Level { first, ..level(LEVEL).clone() }, terms())
++    }
++
++    /// Any planet from its start, with all that can be learnt there. `middle`: the one that is prepared.
++    pub fn open(&mut self, id: u32, hard: bool, middle: bool) {
++        (self.id, self.hard) = (id, hard);
++        self.game = if middle {
++            Self::first()
++        } else {
++            let mut first = played(level(id), hard).first.clone();
++            first.learnt[0] = rules::learnable(&first, PLAYER).to_vec();
++            let more = Level { first, rivals: played(level(id), hard).rivals.clone(), ..level(id).clone() };
++            Match::start(&more)
++        };
++        self.game.play_on(true);
++        self.reset();
++        self.stage.arrive();
++        if let Some(at) = self.game.answers().useful.units.first() {
++            self.stage.turn_to(*at);
++        }
++    }
++
++    /// The same match on the turn in which red can win for the first time.
++    pub fn ripe(&mut self) {
++        self.open(LEVEL, false, true);
++        self.game.play_on(false);
++        let own = Rival { side: PLAYER, hostility: 50, logic: Logic::Greedy };
++        let ripe = |game: &Match| game.state().side == PLAYER && rules::forecast(game.state()).wins;
++        while self.game.winner().is_none() && !ripe(&self.game) {
++            let side = self.game.state().side;
++            let who = if side == PLAYER { own } else { Rival { side, hostility: 10, logic: Logic::Random } };
++            let mut mind = rivals::Mind::new(self.game.state(), who, 7);
++            while self.game.state().side == side && self.game.winner().is_none() && !ripe(&self.game) {
++                let command = mind.choose(self.game.state());
++                self.game.send(command).expect("legal");
++            }
++        }
++        self.game.play_on(true);
++        self.reset();
++        self.stage.arrive();
++    }
++
++    /// Red takes the win that is there.
++    pub fn win(&mut self) {
++        if self.own() && self.could() {
++            self.game.play_on(false);
++            self.end();
++        }
++    }
++
++    fn could(&self) -> bool {
++        let mut state = self.game.state().clone();
++        state.plays_on = false;
++        rules::forecast(&state).wins
++    }
++
++    /// The match is played to its end by the machine.
++    pub fn finish(&mut self) {
++        let mut game = std::mem::replace(&mut self.game, Match::with(level(31), Terms::default()));
++        game.play_on(false);
++        self.game = play(game, 60, 999);
++        self.reset();
++    }
++
++    /// Looks whether the goal is met now. What an undo takes back was not met.
++    fn mark(&mut self) {
++        let turn = self.game.state().turn;
++        if self.met.is_none_or(|met| met == turn) && self.own() {
++            self.met = self.could().then_some(turn);
++        }
++    }
++
++    fn reset(&mut self) {
++        self.met = None;
++        self.mark();
++        self.hand = Hand::default();
++        self.stage = Stage::new(self.game.state());
++        (self.watch, self.moving, self.note, self.ghost, self.drag) = (None, None, None, None, None);
++        self.changed = true;
++    }
++
++    pub fn room(&mut self, width: usize, height: usize, above: f64, below: f64, point: f64) {
++        self.room.frame = Frame { width, height, above, below, point };
++    }
++
++    fn own(&self) -> bool {
++        self.game.state().side == PLAYER && self.game.winner().is_none()
++    }
++
++    fn sound(&mut self, sound: Sound) {
++        self.sounds.push(sound.name().into());
++    }
++
++    fn act(&mut self, command: Command) -> bool {
++        let before = self.game.state().clone();
++        let Ok(events) = self.game.send(command) else {
++            self.sound(Sound::No);
++            return false;
++        };
++        let heard = self.ear.hear(&events);
++        self.sounds.extend(heard.iter().map(|sound| sound.name().to_string()));
++        let built = events.iter().any(|e| matches!(e, Event::Dark { .. }));
++        if command == Command::End && !built {
++            self.sound(Sound::Tap);
++        }
++        self.moving = Some(Motion::new(&before, self.game.state(), &events, false));
++        self.note = line::brought(&self.game, &events);
++        self.mark();
++        if self.game.state().tiles.iter().all(|tile| !tile.land || tile.side == Some(PLAYER)) {
++            self.game.crown();
++        }
++        self.changed = true;
++        (self.ghost, self.drag) = (None, None);
++        true
++    }
++
++    /// 0 press, 1 move, 2 release, 3 cancel, 4 hover. Gives the tile that was tapped, -2 for the sky, -1 for no tap.
++    pub fn pointer(&mut self, kind: u32, id: u32, x: f32, y: f32) -> i32 {
++        let input = match kind {
++            0 => Input::Press { id, x, y },
++            1 => Input::Move { id, x, y },
++            2 => Input::Release { id, x, y },
++            3 => Input::Cancel { id },
++            _ => Input::Hover { x, y },
++        };
++        let tap = self.stage.tap(input);
++        if let Some(watch) = &mut self.watch {
++            watch.touch(&mut self.stage, input, tap);
++            return -1;
++        }
++        let Some(tap) = tap else { return -1 };
++        self.means(tap.tile, tap.spot)
++    }
++
++    fn means(&self, tile: Option<TileId>, spot: [i32; 2]) -> i32 {
++        let stops = self.hand.stops(&self.game);
++        let body = self.stage.body(spot);
++        let tile = tile.filter(|at| self.hand.chosen.is_some() && stops.contains(at)).or(body).or(tile);
++        tile.map_or(-2, |at| at as i32)
++    }
++
++    /// The tile under a pixel.
++    pub fn under(&self, x: i32, y: i32) -> i32 {
++        self.stage.under([x, y]).and_then(|tap| tap.tile).map_or(-1, |at| at as i32)
++    }
++
++    pub fn wheel(&mut self, x: f32, y: f32, notches: f32) {
++        self.stage.tap(Input::Wheel { x, y, notches });
++    }
++
++    /// The hand taps a tile, or the sky.
++    pub fn tap(&mut self, at: i32) {
++        if !self.own() {
++            return;
++        }
++        self.moving = None;
++        let tile = usize::try_from(at).ok();
++        let before = self.hand.chosen;
++        let from = self.hand.unit(&self.game).filter(|(_, side, _)| *side == PLAYER).map(|(from, ..)| from);
++        self.hand.focus = None;
++        self.ghost = None;
++        let command = self.hand.tap(&self.game, tile);
++        self.note = None;
++        self.changed = true;
++        if let Some(command) = command {
++            self.act(command);
++            return;
++        }
++        let now = self.hand.chosen;
++        if now.is_some() && now != before {
++            self.sound(Sound::Choose);
++        } else if from.is_some() && tile.is_some() && tile != from {
++            self.sound(Sound::No);
++        } else {
++            self.sound(Sound::Tap);
++        }
++        let again =
++            |at: &TileId| now.is_none() && [Some(Chosen::Unit(*at)), Some(Chosen::Tile(*at))].contains(&before);
++        if let Some(at) = tile.filter(|at| !again(at)) {
++            self.note = line::tapped(&self.game, from, at, now.is_some()).map(|(words, _)| words);
++        }
++    }
++
++    /// Chooses what stands there, and the planet shows it.
++    pub fn choose(&mut self, at: usize) {
++        if self.own() {
++            self.moving = None;
++            self.hand.go(&self.game, at);
++            (self.note, self.ghost, self.changed) = (None, None, true);
++            self.stage.turn_to(at);
++        }
++    }
++
++    /// The tile a key or a dial is on. Below 0: none.
++    pub fn focus(&mut self, at: i32) {
++        self.hand.focus = usize::try_from(at).ok();
++        if let Some(at) = self.hand.focus {
++            self.stage.turn_to(at);
++        }
++        self.changed = true;
++    }
++
++    /// Shows a thing on the chosen tile before it is bought. 9: none.
++    pub fn ghost(&mut self, what: u32) {
++        let next = (what < 7).then(|| things(what));
++        self.changed |= next != self.ghost;
++        self.ghost = next;
++    }
++
++    /// Buys on the chosen tile. A base sells its unit to a tile that is still to be tapped.
++    pub fn buy(&mut self, what: u32) -> bool {
++        let what = things(what);
++        self.moving = None;
++        self.ghost = None;
++        match self.hand.buy(&self.game, what) {
++            Some(command) => self.act(command),
++            None => {
++                self.changed = true;
++                self.sound(Sound::Choose);
++                true
++            }
++        }
++    }
++
++    /// Buys on any tile, or sends a unit.
++    pub fn drop(&mut self, what: u32, at: usize) -> bool {
++        self.hand = Hand::default();
++        self.act(order(things(what), at))
++    }
++
++    /// Tiles where a thing may stand; they rise until `drag(9)`.
++    pub fn drag(&mut self, what: u32) -> String {
++        self.drag = (what < 7).then(|| things(what));
++        self.changed = true;
++        list(&self.fits())
++    }
++
++    fn fits(&self) -> Vec<TileId> {
++        let Some(what) = self.drag else { return Vec::new() };
++        let state = self.game.state();
++        (0..state.tiles.len()).filter(|at| apply(state, order(what, *at)).is_ok()).collect()
++    }
++
++    /// Why a thing cannot be bought.
++    pub fn refuse(&mut self, what: u32) {
++        let place = match things(what) {
++            Purchase::Panels | Purchase::Rank2 | Purchase::Rank3 => 2,
++            Purchase::Drill => 3,
++            _ => 1,
++        };
++        self.note = line::refused(&self.game, &self.hand, place);
++        self.sound(Sound::No);
++    }
++
++    pub fn end(&mut self) {
++        if self.own() {
++            self.moving = None;
++            self.hand = Hand::default();
++            self.act(Command::End);
++        }
++    }
++
++    pub fn undo(&mut self) {
++        if self.own() && self.game.can_undo() {
++            let before = self.game.state().clone();
++            self.game.undo();
++            self.mark();
++            self.hand = Hand::default();
++            self.note = None;
++            self.moving = Some(Motion::undo(&before, self.game.state(), false));
++            self.changed = true;
++            self.sound(Sound::Tap);
++        }
++    }
++
++    pub fn goal(&mut self) {
++        self.note = Some(line::goal(&self.game));
++        self.sound(Sound::Tap);
++    }
++
++    pub fn hush(&mut self) {
++        self.note = None;
++    }
++
++    /// The view a turn begins with: what is ready and the own base in the middle.
++    pub fn front(&mut self) {
++        let useful = &self.game.answers().useful;
++        let tiles = [&useful.units[..], &useful.bases].concat();
++        self.stage.between(&tiles);
++    }
++
++    pub fn circle(&self) -> [f32; 3] {
++        self.stage.circle()
++    }
++
++    pub fn whole(&mut self) {
++        self.stage.whole();
++    }
++
++    pub fn hurry(&mut self) {
++        if let Some(watch) = &mut self.watch {
++            watch.hurry(&mut self.stage);
++        }
++    }
++
++    /// True if there is a new picture of the planet.
++    pub fn step(&mut self, seconds: f64) -> bool {
++        if self.stage.arrives() {
++            return self.stage.step(seconds, self.room, false);
++        }
++        let done = self.moving.as_ref().is_none_or(Motion::over);
++        if done && self.game.state().side != PLAYER && self.game.winner().is_none() {
++            self.moving = None;
++            let watch = self.watch.get_or_insert_default();
++            watch.step(&mut self.game, &mut self.stage, seconds, 1, false);
++            self.sounds.extend(watch.sounds.drain(..).map(|sound| format!("{} half", sound.name())));
++            if self.game.state().side == PLAYER || self.game.winner().is_some() {
++                self.watch = None;
++                self.changed = true;
++                self.ear = Ear::default();
++                if self.game.winner().is_none() {
++                    self.sound(Sound::Turn);
++                    self.mark();
++                    self.note = line::news(&self.game);
++                }
++            }
++        }
++        if self.watch.is_none() {
++            self.changed |= self.moving.as_mut().is_some_and(|motion| motion.step(seconds));
++            if self.changed {
++                let mut marks = self.hand.marks(&self.game);
++                if self.drag.is_some() {
++                    marks = Marks { rings: self.fits(), side: 1, ..Marks::default() };
++                }
++                if self.own() {
++                    self.stage.idle.clone_from(&self.game.answers().idle);
++                }
++                let ghost = self.ghost.and_then(|what| self.hand.ghost(&self.game, what));
++                match (&self.moving, &ghost) {
++                    (Some(motion), _) => motion.show(&mut self.stage, &marks),
++                    (_, Some(with)) => {
++                        let guards = self.hand.guards(&self.game, self.ghost);
++                        marks.guarded = guards.into_iter().map(|(at, _)| at).collect();
++                        self.stage.show(with, &marks);
++                    }
++                    _ => self.stage.show(self.game.state(), &marks),
++                }
++                self.changed = false;
++            }
++            self.moving = self.moving.take().filter(|motion| !motion.over());
++        }
++        self.stage.step(seconds, self.room, false)
++    }
++
++    pub fn tones(&self) -> &[Tone] {
++        self.stage.tones()
++    }
++
++    pub fn at(&self, id: usize, high: f64) -> Option<[i32; 2]> {
++        self.stage.at(id, high)
++    }
++
++    pub fn top(&self, id: usize) -> Option<[i32; 2]> {
++        self.stage.top(id)
++    }
++
++    /// Everything an interface shows of this moment.
++    pub fn info(&self) -> String {
++        let (state, own) = (self.game.state(), self.own());
++        let count = |side: Side| state.tiles.iter().filter(|t| t.side == Some(side)).count();
++        let land = state.tiles.iter().filter(|t| t.land).count();
++        let (need, hold) = match state.goal {
++            Goal::Land { percent, turns } => ((percent as usize * land).div_ceil(100), turns),
++            _ => (0, 0),
++        };
++        let mut out = format!(
++            "{{\"turn\":{},\"own\":{own},\"side\":{},\"winner\":{},\"land\":{land},\"need\":{need},\"hold\":{hold},\"red\":{},\"blue\":{},\"held\":{},\"his\":{},\"arrives\":{}",
++            state.turn,
++            state.side as u8,
++            self.game.winner().map_or(-1, |side| side as i32),
++            count(PLAYER),
++            count(Side::Blue),
++            state.streak[0],
++            state.streak[3],
++            self.stage.arrives(),
++        );
++        out += &format!(",\"moving\":{}", self.moving.is_some());
++        out += &format!(",\"note\":{}", say(self.note.clone()));
++        if let Some((side, turns)) = rival::counts(state) {
++            out += &format!(",\"warns\":[{},{turns}]", side as u8);
++        }
++        if !own {
++            let mut stores = state.stores.iter().filter(|(at, _)| state.tiles[**at].side == Some(PLAYER));
++            if let Some((_, store)) = stores.next() {
++                out += &format!(",\"ore\":{},\"energy\":{},\"dore\":0,\"denergy\":0", store.ore, store.energy);
++            }
++            return out + ",\"options\":[],\"ready\":[],\"bases\":[],\"stops\":[],\"dark\":[]}";
++        }
++        let answers = self.game.answers();
++        let at = match self.hand.chosen {
++            Some(Chosen::Unit(at) | Chosen::Tile(at)) => Some(at),
++            None => None,
++        };
++        let holding = at
++            .and_then(|at| answers.holding(at))
++            .or_else(|| answers.realms.iter().max_by_key(|h| h.realm.tiles.len()));
++        let with = self.ghost.and_then(|what| self.hand.bought(&self.game, what));
++        let mut ore = 0;
++        if let Some(base) = holding.and_then(|h| h.realm.base) {
++            let now = with.as_ref().unwrap_or(state).stores.get(&base).copied().unwrap_or_default();
++            let next = match &with {
++                Some(with) => rules::forecast(with).state.stores.get(&base).copied(),
++                None => answers.forecast.state.stores.get(&base).copied(),
++            }
++            .unwrap_or_default();
++            ore = state.stores.get(&base).map_or(0, |store| store.ore);
++            out += &format!(
++                ",\"ore\":{},\"energy\":{},\"dore\":{},\"denergy\":{},\"base\":{base}",
++                now.ore,
++                now.energy,
++                next.ore - now.ore,
++                next.energy - now.energy
++            );
++        }
++        let [dark, _] = self.hand.starved(&self.game, self.ghost.map(Press::Buy));
++        out += &format!(
++            ",\"ranks\":{},\"wins\":{},\"undo\":{},\"ready\":{},\"bases\":{},\"dark\":{},\"stops\":{}",
++            list(&answers.useful.units.iter().map(|at| state.tiles[*at].unit.map_or(0, |u| u.rank as usize)).collect::<Vec<_>>()),
++            self.could(),
++            self.game.can_undo(),
++            list(&answers.useful.units),
++            list(&answers.useful.bases),
++            list(&dark),
++            list(&self.hand.stops(&self.game)),
++        );
++        let words = line::pressed(&self.game, &self.hand, self.ghost.map(Press::Buy))
++            .or_else(|| self.hand.chosen.map(|chosen| line::chosen(&self.game, chosen)));
++        out += &format!(",\"words\":{}", say(words));
++        // What can be bought now, or anywhere.
++        let price = |what: Purchase| holding?.prices.iter().find(|(known, _)| *known == what).map(|(_, price)| *price);
++        let option = |what: Purchase, may: bool| {
++            let price = price(what)?;
++            let change = change(state, what);
++            let on = may && price <= ore;
++            Some(format!(
++                "{{\"what\":{},\"price\":{price},\"dore\":{},\"denergy\":{},\"on\":{on}}}",
++                (0..7).find(|n| things(*n) == what).unwrap_or(0),
++                change.ore,
++                change.energy
++            ))
++        };
++        let mut options = Vec::new();
++        if let Some(at) = at {
++            let tile = state.tiles[at];
++            out += &format!(",\"chosen\":{at},\"unit\":{}", matches!(self.hand.chosen, Some(Chosen::Unit(_))));
++            match (self.hand.chosen, tile.unit) {
++                (Some(Chosen::Unit(_)), Some(unit)) if unit.side == PLAYER => {
++                    out += &format!(",\"rank\":{},\"acted\":{}", unit.rank as u8, unit.acted);
++                    if let Some((_, _, ways)) = self.hand.unit(&self.game) {
++                        let closed: Vec<TileId> = ways.closed.iter().map(|(at, _)| *at).collect();
++                        let ranks: Vec<usize> = ways.closed.iter().map(|(_, rank)| *rank as usize).collect();
++                        out += &format!(
++                            ",\"hits\":{},\"closed\":{},\"needs\":{}",
++                            list(&ways.fight),
++                            list(&closed),
++                            list(&ranks)
++                        );
++                    }
++                    let next = match unit.rank {
++                        Rank::One => Some(Purchase::Rank2),
++                        Rank::Two => Some(Purchase::Rank3),
++                        Rank::Three => None,
++                    };
++                    options.extend(next.and_then(|what| option(what, !unit.acted)));
++                }
++                (Some(Chosen::Tile(_)), _) if tile.side == Some(PLAYER) => {
++                    options.extend(sells(tile.cover).into_iter().flatten().filter_map(|what| option(what, true)));
++                }
++                _ => {}
++            }
++        }
++        let all = [Purchase::Unit, Purchase::Rank2, Purchase::Tower, Purchase::Panels, Purchase::Drill];
++        let shop: Vec<String> = all.into_iter().filter_map(|what| option(what, true)).collect();
++        out += &format!(",\"options\":[{}],\"shop\":[{}]", options.join(","), shop.join(","));
++        let lost = self.game.lost();
++        out += &format!(
++            ",\"lost\":[{},{}]}}",
++            Loss::Units.tiles(lost).len(),
++            Loss::Land.tiles(lost).len()
++        );
++        out
++    }
++
++    /// Of the match that was won.
++    pub fn score(&self) -> String {
++        let par = played(level(self.id), self.hard).par;
++        let game = &self.game;
++        let turns = self.met.unwrap_or(game.state().turn.max(game.tally().turns));
++        let score = Score::new(par, turns, game.state().lost[PLAYER as usize], game.tally().bases);
++        format!(
++            "{{\"par\":{},\"turns\":[{},{}],\"units\":[{},{}],\"bases\":[{},{}],\"score\":{}}}",
++            par.unwrap_or(0),
++            score.turns.count,
++            score.turns.less,
++            score.units.count,
++            score.units.less,
++            score.bases.count,
++            score.bases.less,
++            score.points()
++        )
++    }
++
++    /// The match goes to the map.
++    pub fn keep(&mut self) {
++        if self.game.winner() == Some(PLAYER) && !living(self.game.state()).is_empty() {
++            self.see(self.id, self.game.state().clone());
++            self.heroes.retain(|(id, _)| *id != self.id);
++        }
++    }
++
++    pub fn planets() -> String {
++        let one = |id: &u32| {
++            let level = planets().iter().find(|p| p.id == *id).expect("a planet");
++            let score = WON.iter().find(|(known, _)| known == id).map_or(0, |(_, score)| *score);
++            let start: Vec<String> =
++                level.says.iter().filter(|(moment, _)| moment == "start").map(|(_, words)| text(words)).collect();
++            let say = level.says.iter().find(|(moment, _)| moment == "win").map_or("", |(_, words)| words);
++            format!(
++                "{{\"id\":{id},\"name\":{},\"card\":{},\"gives\":{},\"coins\":{},\"n\":{},\"par\":{},\"best\":{score},\"rivals\":{},\"land\":{},\"start\":[{}],\"win\":{}}}",
++                text(&level.title),
++                text(level.card.as_deref().unwrap_or("")),
++                text(level.gives.as_deref().unwrap_or("")),
++                level.coins,
++                level.first.n,
++                level.par.unwrap_or(0),
++                level.rivals.len(),
++                level.first.tiles.iter().filter(|t| t.land).count(),
++                start.join(","),
++                text(say)
++            )
++        };
++        let system = |s: &rules::System| {
++            let planets: Vec<String> = s.planets.iter().map(one).collect();
++            format!("{{\"name\":{},\"needs\":{},\"planets\":[{}]}}", text(&s.title), s.needs, planets.join(","))
++        };
++        format!("[{}]", systems().iter().map(system).collect::<Vec<_>>().join(","))
++    }
++
++    /// A small planet, turned by so many radians about its own upright. Rows of `2·side+1` tones, 255 is nothing.
++    pub fn ball(&self, id: u32, radius: i32, turn: f32, closed: bool) -> Vec<u8> {
++        let side = radius + 4;
++        let wide = (2 * side + 1) as usize;
++        let mut out = vec![255; wide * wide];
++        let Some(seen) = self.seen.iter().find(|seen| seen.id == id) else { return out };
++        let spots = if closed {
++            ball::closed(radius)
++        } else {
++            let [right, up, middle] = seen.view;
++            let (s, c) = turn.sin_cos();
++            let view = [right * c - middle * s, up, middle * c + right * s];
++            seen.ball.spots(&seen.state, view, radius)
++        };
++        for (x, y, tone) in spots {
++            if x.abs() <= side && y.abs() <= side {
++                out[(y + side) as usize * wide + (x + side) as usize] = tone as u8;
++            }
++        }
++        out
++    }
++
++    /// The real planet, whole, so many degrees round.
++    pub fn globe(&mut self, id: u32, side: usize, turn: f64, tilt: f64) -> Vec<u8> {
++        if !self.heroes.iter().any(|(known, _)| *known == id) {
++            let Some(seen) = self.seen.iter().find(|seen| seen.id == id) else { return Vec::new() };
++            let mut stage = Stage::new(&seen.state);
++            stage.show(&seen.state, &Marks::default());
++            self.heroes.push((id, stage));
++        }
++        let Some((_, stage)) = self.heroes.iter_mut().find(|(known, _)| *known == id) else { return Vec::new() };
++        stage.aside(turn, 0.);
++        stage.tilt(tilt);
++        let frame = Frame { width: side, height: side, above: 0., below: 0., point: 1.5 };
++        stage.step(0.01, Room { x: 0, y: 0, frame }, false);
++        stage.tones().iter().map(|tone| *tone as u8).collect()
++    }
++
++    pub fn rested(&self, at: usize) -> bool {
++        self.game.state().tiles[at].cover == Cover::Base
++    }
++}
++
++impl Default for Concept {
++    fn default() -> Self {
++        Self::new()
++    }
++}
+diff -ruN a/crates/game/src/play/hud.rs b/crates/game/src/play/hud.rs
+--- a/crates/game/src/play/hud.rs	2026-12-28 05:15:34.481159000 +0100
++++ b/crates/game/src/play/hud.rs	2026-12-28 05:15:34.578853400 +0100
+@@ -515,7 +515,7 @@
+ }
+ 
+ /// What a thing changes each turn while all of it runs.
+-fn change(state: &State, what: Purchase) -> Store {
++pub(crate) fn change(state: &State, what: Purchase) -> Store {
+     let mut change = Store::default();
+     let mut eats = |now: Rank, before: Option<Rank>| {
+         change -= now.upkeep();
+diff -ruN a/crates/game/src/play/line.rs b/crates/game/src/play/line.rs
+--- a/crates/game/src/play/line.rs	2026-12-28 05:15:34.482203200 +0100
++++ b/crates/game/src/play/line.rs	2026-12-28 05:15:34.601929500 +0100
+@@ -35,8 +35,8 @@
+ /// A name, and what it is good for. The last word of Whin has no name.
+ #[derive(Clone, Debug, PartialEq, Eq)]
+ pub(crate) struct Words {
+-    name: String,
+-    text: String,
++    pub name: String,
++    pub text: String,
+ }
+ 
+ impl Words {
+@@ -544,7 +544,7 @@
+ }
+ 
+ /// What wins, in real numbers.
+-fn goal(game: &Match) -> Words {
++pub(crate) fn goal(game: &Match) -> Words {
+     let state = game.state();
+     let income = game.answers().forecast.events.iter().filter_map(|event| match event {
+         Event::Income { change, .. } => Some(*change),
+diff -ruN a/crates/game/src/play/mod.rs b/crates/game/src/play/mod.rs
+--- a/crates/game/src/play/mod.rs	2026-12-28 05:15:34.483215800 +0100
++++ b/crates/game/src/play/mod.rs	2026-12-28 05:15:34.586373400 +0100
+@@ -1,5 +1,6 @@
+ //! A match on the screen. Each part of it has its own file.
+ 
++pub mod concept;
+ pub(crate) mod ending;
+ pub(crate) mod hand;
+ pub(crate) mod hud;
+diff -ruN a/crates/game/src/play/stage.rs b/crates/game/src/play/stage.rs
+--- a/crates/game/src/play/stage.rs	2026-12-28 05:15:34.490822300 +0100
++++ b/crates/game/src/play/stage.rs	2026-12-28 05:15:34.579856500 +0100
+@@ -27,8 +27,8 @@
+ /// screen are missed.
+ const SLOW: f64 = 0.034;
+ /// Seconds in which a match opens: the whole planet stands there, then it comes near.
+-const STANDS: f64 = 0.8;
+-const COMES: f64 = 1.2;
++const STANDS: f64 = 0.2;
++const COMES: f64 = 0.3;
+ /// Seconds out to the whole planet, and back.
+ const OUT: f64 = 0.3;
+ /// Seconds from a rival's last move back to where the player was.
+@@ -103,6 +103,8 @@
+     untouched: bool,
+     /// Degrees further round than it opens, and the part of the way nearer.
+     aside: (f64, f64),
++    /// Degrees further north than it opens.
++    north: f64,
+     /// The unit that was chosen in the last state.
+     chosen: Option<TileId>,
+     /// Tiles of the planet that have to come into sight: all of the first list that fits in.
+@@ -168,7 +170,8 @@
+             near: None,
+             arrival: None,
+             untouched: true,
+-            aside: (0., 1.),
++            aside: (0., 0.),
++            north: 0.,
+             chosen: None,
+             wanted: Vec::new(),
+             follows: None,
+@@ -235,6 +238,24 @@
+     }
+ 
+     /// As it opens, but so many degrees further round, and only this part of the way nearer: 0 is the whole planet.
++    /// Goes to what lies between these tiles, as near as a match opens.
++    pub fn between(&mut self, tiles: &[TileId]) {
++        let ups: Vec<Vec3> = tiles.iter().map(|id| self.globe.up(self.places[*id])).collect();
++        if let Some(middle) = between(&ups) {
++            self.untouched = false;
++            self.stale = true;
++            self.control.fly(self.control.facing(middle, 1.));
++        }
++    }
++
++    pub fn tilt(&mut self, north: f64) {
++        if self.north != north {
++            self.north = north;
++            self.room = None;
++        }
++    }
++
++    /// See `aside`.
+     pub fn aside(&mut self, east: f64, near: f64) {
+         if self.aside != (east, near) {
+             self.aside = (east, near);
+@@ -383,7 +404,7 @@
+         if self.arrives() {
+             if matches!(input, Input::Press { .. } | Input::Wheel { .. } | Input::Key(_)) {
+                 self.arrival = None;
+-                self.control.jump(self.opens(1.));
++                self.control.jump(self.opens(0.));
+             }
+             self.mouse |= matches!(input, Input::Hover { .. });
+             return None;
+@@ -449,7 +470,8 @@
+             if self.untouched {
+                 let (east, near) = self.aside;
+                 let view = self.opens(near);
+-                self.control.jump(View { lon: view.lon + east, ..view });
++                let lat = (view.lat + self.north).clamp(-80., 80.);
++                self.control.jump(View { lon: view.lon + east, lat, ..view });
+             }
+         }
+         if let Some(time) = self.arrival {
+@@ -457,7 +479,7 @@
+             let time = if still { STANDS + COMES } else { time + seconds.min(0.1) };
+             let part = ((time - STANDS) / COMES).clamp(0., 1.);
+             self.arrival = (part < 1.).then_some(time);
+-            self.control.jump(self.opens(part * part * (3. - 2. * part)));
++            self.control.jump(self.opens(0.));
+         }
+         self.go();
+         let beat = |time: f64| (time * GLOW + 1e-6).floor();
+@@ -486,6 +508,25 @@
+         true
+     }
+ 
++    /// The circle of the planet in the last picture: its middle from the upper left, and its radius.
++    pub fn circle(&self) -> [f32; 3] {
++        let Some(room) = self.room else { return [0.; 3] };
++        let radius = radius(self.n) as f32;
++        let camera = Camera::new(self.seen, radius, room.frame, None);
++        let to = camera.eye * -1.;
++        let (x, y, deep) = (to.dot(camera.right), to.dot(camera.up), -to.dot(camera.toward));
++        let aside = (x * x + y * y).sqrt();
++        let (lean, half) = ((aside / deep).atan(), (radius / to.length()).asin());
++        let (near, far) = ((lean - half).tan() * camera.focal, (lean + half).tan() * camera.focal);
++        let out = if aside > 0. { (near + far) / 2. / aside } else { 0. };
++        let (w, h) = (room.frame.width as f32, room.frame.height as f32);
++        [w / 2. + x * out, h / 2. - y * out - camera.shift, (far - near) / 2.]
++    }
++
++    pub fn tones(&self) -> &[Tone] {
++        &self.picture.tones
++    }
++
+     /// Copies the planet into the picture.
+     pub fn draw(&self, picture: &mut Picture) {
+         let Some(Room { x, y, .. }) = self.room else { return };
+@@ -573,7 +614,7 @@
+ 
+     /// The next rival begins: near again.
+     pub fn next_side(&mut self) {
+-        self.nearest = 1.;
++        self.nearest = self.control.heads().zoom;
+     }
+ 
+     /// A rival moves: as near as all tiles of the first list that fits in one picture, in so many seconds.
+diff -ruN a/crates/planet/src/camera.rs b/crates/planet/src/camera.rs
+--- a/crates/planet/src/camera.rs	2026-12-28 05:15:33.755100200 +0100
++++ b/crates/planet/src/camera.rs	2026-12-28 05:15:34.676337100 +0100
+@@ -12,10 +12,10 @@
+ /// What has to fit around the planet.
+ const AIR: f64 = 9.;
+ /// From so many pixels per unit the near drawing starts, and it stays until they fall below the second number.
+-const FINE: [f64; 2] = [1.8, 1.62];
++const FINE: [f64; 2] = [1.3, 1.2];
+ /// The same for the large drawings of units, and from where their near ones start.
+ const LARGE: [f64; 2] = [2.7, 2.5];
+-const CLOSE: f64 = 2.2;
++const CLOSE: f64 = 1.4;
+ /// How far the smallest planet is turned to the side, and how far it moves down for the city on it.
+ const SIDE: f64 = 0.62;
+ const TALL: f64 = 6.;
+@@ -43,7 +43,7 @@
+     pub fn of(radius: f32, frame: Frame) -> Self {
+         let whole = radius < 50.; // sizes 2 and 3
+         let least = if whole { FILLS * frame.side() / 2. / f64::from(radius) } else { UNIT / frame.point };
+-        Self { scale: least.max(3.), pitch: 62., rise: if whole { 0. } else { 0.04 } }
++        Self { scale: least.max(3.), pitch: 62., rise: 0. }
+     }
+ }
+ 
+@@ -115,8 +115,9 @@
+         let scale = far * power(near.scale / far, view.zoom);
+         let t = ((view.zoom - 0.05) / 0.75).clamp(0., 1.);
+         let down = t * t * (3. - 2. * t);
+-        let turned = SIDE * ((98. - r) / 50.).clamp(0., 1.);
+-        let k = turned + (1. - turned) * down;
++        // The planet is always seen from the same height: nearer only makes it larger.
++        let turned = (SIDE * ((98. - r) / 50.).clamp(0., 1.)).max(0.35);
++        let k = turned;
+         let tilt = (90. - (90. - near.pitch) * k).to_radians();
+         let (s, q) = (sin(tilt), cos(tilt));
+ 
+@@ -136,7 +137,7 @@
+         let toward = c * s as f32 - north * q as f32;
+         let up = north * s as f32 + c * q as f32;
+         let eye = c * (r * down) as f32 + toward * (r * (1. - down)) as f32 + toward * (focal / scale) as f32;
+-        let shift = (frame.below - frame.above) / 2. * (1. - down) + near.rise * h * down
++        let shift = (frame.below - frame.above) / 2. + near.rise * h * down
+             - (1. - down) * turned * TALL * far;
+         let from = (far * 1.06).max(1.3);
+         let light = HIGH + (SUN - HIGH) * k as f32;
+diff -ruN a/crates/planet/src/control.rs b/crates/planet/src/control.rs
+--- a/crates/planet/src/control.rs	2026-12-28 05:15:33.711870600 +0100
++++ b/crates/planet/src/control.rs	2026-12-28 05:15:34.682348100 +0100
+@@ -172,7 +172,7 @@
+         let wider = self.spread() / spread;
+         let mut zoom = self.view.zoom;
+         if self.fingers.len() > 1 && wider.is_finite() && wider > 0. {
+-            zoom = (zoom + wider.ln() / self.range()).clamp(0., 1.);
++            zoom = (zoom + wider.ln() / self.range()).clamp(0., self.most());
+             self.goal = zoom;
+         }
+         self.carry(self.middle(), zoom);
+@@ -262,8 +262,8 @@
+         }
+         self.flight = None;
+         self.swing = [0.; 2];
+-        self.goal = (self.goal + by).clamp(0., 1.);
+-        if self.goal < 0.02 || self.goal > 0.98 {
++        self.goal = (self.goal + by).clamp(0., self.most());
++        if self.goal < 0.02 || (self.goal - 1.).abs() < 0.02 {
+             self.goal = self.goal.round();
+         }
+         self.grip = Some(Grip { at, ground: self.ground(at) });
+@@ -386,6 +386,11 @@
+         Camera::new(View { zoom, ..View::default() }, self.radius, self.frame, None)
+     }
+ 
++    /// Nearer than near: three times as large.
++    fn most(&self) -> f64 {
++        1. + 3f64.ln() / self.range()
++    }
++
+     /// The logarithm of near by far scale: turns the spread of two fingers into zoom.
+     fn range(&self) -> f64 {
+         f64::from(self.camera(1.).scale / self.camera(0.).scale).ln().max(0.3)
+@@ -489,7 +494,7 @@
+             // a spring without swing, so that new steps join smoothly
+             let (left, q) = (self.view.zoom - self.goal, (-SPRING * seconds).exp());
+             let k = (self.rush + SPRING * left) * seconds;
+-            let mut zoom = (self.goal + (left + k) * q).clamp(0., 1.);
++            let mut zoom = (self.goal + (left + k) * q).clamp(0., self.most());
+             self.rush = (self.rush - SPRING * k) * q;
+             if (zoom - self.goal).abs() < 0.002 && self.rush.abs() < 0.05 {
+                 (zoom, self.rush) = (self.goal, 0.);
+diff -ruN a/crates/planet/src/lines.rs b/crates/planet/src/lines.rs
+--- a/crates/planet/src/lines.rs	2026-12-28 05:15:33.740393200 +0100
++++ b/crates/planet/src/lines.rs	2026-12-28 05:15:34.680347700 +0100
+@@ -203,12 +203,16 @@
+             let drawing = stamp.sizes[camera.size];
+             let foot = sight.whole(spot.x, spot.y, tile);
+             let slope = tile.up.dot(camera.toward).max(0.1);
+-            for (row, pixels) in drawing.pixels.chunks_exact(drawing.width).enumerate() {
+-                let up = drawing.from[1] - row as i32;
++            // Nearer than the largest drawing: each of its pixels becomes a square.
++            let m = if camera.size == 0 { ((camera.scale / 3.2 + 0.5) as i32).clamp(1, 3) } else { 1 };
++            for (step, row) in (0..drawing.height() as i32 * m).map(|step| (step, (step / m) as usize)) {
++                let pixels = &drawing.pixels[row * drawing.width..(row + 1) * drawing.width];
++                let up = drawing.from[1] * m + m - 1 - step;
+                 // as deep in the picture as a thing that stands upright on the spot, and a little before what lies there
+                 let back = if up > 0 { up as f32 * 0.7 } else { -up as f32 / slope };
+                 let near = 1. / (1. / spot.near - 6. - back / camera.scale);
+-                for (x, tone) in (foot[0] + drawing.from[0]..).zip(pixels) {
++                let wide = (0..pixels.len() as i32 * m).map(|x| &pixels[(x / m) as usize]);
++                for (x, tone) in (foot[0] + drawing.from[0] * m..).zip(wide) {
+                     let (Some(tone), true) = (tone, self.near.holds(x, foot[1] + up)) else { continue };
+                     let i = self.near.at(x, foot[1] + up);
+                     if near >= self.near.cells[i] {
+diff -ruN a/crates/planet/src/maths.rs b/crates/planet/src/maths.rs
+--- a/crates/planet/src/maths.rs	2026-12-28 05:15:33.742391900 +0100
++++ b/crates/planet/src/maths.rs	2026-12-28 05:15:34.667759800 +0100
+@@ -106,6 +106,9 @@
+ 
+ /// `base` to the power of `t` from 0 to 1, by roots, for the same reason as [`sin`].
+ pub fn power(base: f64, t: f64) -> f64 {
++    if t > 1. {
++        return base * power(base, t - 1.);
++    }
+     let (mut root, mut left, mut out) = (base, t.clamp(0., 1.), 1.);
+     if left == 1. {
+         return base;
+diff -ruN a/crates/planet/src/scene.rs b/crates/planet/src/scene.rs
+--- a/crates/planet/src/scene.rs	2026-12-28 05:15:33.752100600 +0100
++++ b/crates/planet/src/scene.rs	2026-12-28 05:15:34.670630000 +0100
+@@ -155,6 +155,12 @@
+     pub pixels: Vec<Option<Colour>>,
+ }
+ 
++impl Drawing {
++    pub fn height(&self) -> usize {
++        self.pixels.len() / self.width.max(1)
++    }
++}
++
+ /// A drawing that stands upright on its tile and faces the viewer, by day and by night.
+ #[derive(Clone, Copy, Debug)]
+ pub struct Stamp {
+diff -ruN a/crates/rules/src/state.rs b/crates/rules/src/state.rs
+--- a/crates/rules/src/state.rs	2026-12-28 05:15:34.102935500 +0100
++++ b/crates/rules/src/state.rs	2026-12-28 05:15:34.625273800 +0100
+@@ -158,6 +158,8 @@
+     pub earned: [i32; 4],
+     pub streak: [u32; 4],
+     pub winner: Option<Side>,
++    /// Red has said nothing yet: it wins by its word or with all land, and no rival can end it by being gone.
++    pub plays_on: bool,
+     pub random: Random,
+ }
+ 
+diff -ruN a/crates/rules/src/text.rs b/crates/rules/src/text.rs
+--- a/crates/rules/src/text.rs	2026-12-28 05:15:34.094739600 +0100
++++ b/crates/rules/src/text.rs	2026-12-28 05:15:34.626781200 +0100
+@@ -140,6 +140,7 @@
+         earned: [0; 4],
+         streak: [0; 4],
+         winner: None,
++        plays_on: false,
+         random: Random(0),
+     }
+ }
+diff -ruN a/crates/rules/src/turn.rs b/crates/rules/src/turn.rs
+--- a/crates/rules/src/turn.rs	2026-12-28 05:15:34.099287700 +0100
++++ b/crates/rules/src/turn.rs	2026-12-28 05:15:34.627791000 +0100
+@@ -159,6 +159,9 @@
+         *streak = if holds { *streak + 1 } else { 0 };
+         held = *streak >= turns.max(1);
+     }
++    if state.plays_on && (side == Side::Red || living[..] == [Side::Red]) {
++        return None;
++    }
+     if state.sides.len() > 1 && living.len() == 1 {
+         return Some(living[0]);
+     }
