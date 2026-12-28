@@ -3,6 +3,7 @@ import AVFoundation
 /// The files of shell/sounds, ready to play by name.
 @MainActor
 final class Sounds {
+    let music = Music()
     private static let most = 3
     private var loaded: [String: AVAudioPlayer] = [:]
     /// Who plays now, the oldest first.
@@ -74,6 +75,7 @@ final class Sounds {
             player.volume = line.contains(" half") ? 0.5 : 1
             player.currentTime = 0
             player.play()
+            if name == "win" || name == "loss" { music.stepBack(player.duration) }
         }
     }
 }

@@ -54,6 +54,7 @@ final class PictureView: UIView {
         let saved = read(game_save())
         if !saved.isEmpty { keep(saved) }
         sounds.play(read(game_sounds()).split(separator: "\n"))
+        sounds.music.play(read(game_music()))
         let tap = Int(game_tap())
         if tap > 0 {
             let styles: [UIImpactFeedbackGenerator.FeedbackStyle] = [.light, .medium, .heavy]
