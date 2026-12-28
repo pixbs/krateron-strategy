@@ -10,6 +10,7 @@ pub fn score(who: Who, note: u8) -> Vec<f64> {
     match who {
         Who::Ring => ring(note),
         Who::Hood => hood(note),
+        Who::Pilot => pilot(note),
         who => unreachable!("{who:?} has no voice in game::sound"),
     }
 }
@@ -74,5 +75,30 @@ fn hood(note: u8) -> Vec<f64> {
         |t| 0.06 * (t / 0.02).min(1.0) * fade(t / 0.13 * 4.0),
     );
     echo(&mut tape, 0.19, 0.5, 0.42);
+    tape
+}
+
+/// A radio: a rough tone in a narrow band, crackle in front of it and under it. The last note is the click of the key.
+fn pilot(note: u8) -> Vec<f64> {
+    let mut tape = tape(0.17);
+    if note == 12 {
+        hiss(&mut tape, 0.0, 0.07, 0.0, |t| (t / 0.004).min(1.0) * fade(t / 0.06 * 6.0));
+    } else {
+        let pitch = (0..note).fold(120.0, |pitch, _| pitch * 1.065);
+        for order in 1..=20 {
+            let above = f64::from(order);
+            tone(
+                &mut tape,
+                0.0,
+                0.12,
+                |_| pitch * above,
+                |t| 0.6 / above * (t / 0.006).min(1.0) * fade(t / 0.1 * 4.0),
+            );
+        }
+        band(&mut tape, [620.0, 1750.0, 800.0, 2350.0, 1100.0][usize::from(note) % 5], 2.2);
+        hiss(&mut tape, 0.0, 0.03, 0.0, |t| 0.3 * (t / 0.003).min(1.0) * fade(t / 0.028 * 6.0));
+        hiss(&mut tape, 0.0, 0.17, 0.0, |_| 0.035);
+    }
+    band(&mut tape, 1140.0, 0.5);
     tape
 }
