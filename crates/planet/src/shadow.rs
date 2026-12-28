@@ -2,7 +2,7 @@
 
 use crate::maths::floor;
 use crate::raster::{Corner, quad, triangle};
-use crate::scene::Part;
+use crate::scene::Run;
 use crate::sight::{Ground, Sight};
 use crate::{Head, Mesh, Point, Vec3};
 
@@ -119,19 +119,20 @@ impl ShadowMap {
                     && at.y < height + reach
             })
             .collect();
-        for face in &mesh.faces {
-            let tile = usize::from(face.tile);
+        let thrown = |run: &&Run| {
+            run.figure == figures && throws[run.tile] && !run.only.hides(sight.tiles[run.tile].near)
+        };
+        let runs = mesh.runs(&sight.scene.planet.materials).iter().filter(thrown);
+        for face in runs.flat_map(|run| &mesh.faces[run.first..][..run.count]) {
             let material = &sight.scene.planet.materials[usize::from(face.material)];
-            let figure = material.part == Part::Figure;
             // the faces of a closed body that look away from the sun throw its whole shadow
             let needed = material.soft || material.loose || face.normal.dot(self.sun) < 0.;
-            let silent = material.ghost || material.needle || face.only.hides(sight.tiles[tile].near);
-            if figure != figures || !throws[tile] || !needed || silent {
+            if !needed || material.ghost || material.needle {
                 continue;
             }
             let points = &mesh.points[face.first as usize..][..usize::from(face.count)];
-            let place = |p: &Point| if figure { sight.grown(p.at, face.mid) } else { p.at };
-            if let (true, [a, b, c, d]) = (figure, points) {
+            let place = |p: &Point| if figures { sight.grown(p.at, face.mid) } else { p.at };
+            if let (true, [a, b, c, d]) = (figures, points) {
                 let corners = [a, b, c, d].map(|p| self.corner(place(p)));
                 quad(self.width, self.height, corners, fill(self.width, &mut self.cells));
                 continue;

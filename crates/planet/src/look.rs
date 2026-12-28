@@ -85,8 +85,11 @@ pub fn paint(
     let camera = sight.camera;
     out.start(camera.width, camera.height, Look::default());
     for (list, mesh) in faces.iter_mut().zip(sight.scene.layers) {
-        list.clear();
         list.resize(mesh.faces.len(), Look::default());
+    }
+    // Only what is drawn is looked up.
+    for drawn in &solids.drawn {
+        faces[usize::from(drawn.layer)][drawn.face as usize] = Look::default();
     }
     planes.clear();
     planes.resize(solids.drawn.len(), Plane::default());

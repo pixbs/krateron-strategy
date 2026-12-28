@@ -1,6 +1,8 @@
 //! What the painter is given: a planet of tiles, meshes made of faces, lines and windows, and the moment.
 //! Units are those of the tile kit: a tile is 11.28 from its middle to a corner.
 
+use std::sync::OnceLock;
+
 use crate::{Camera, Detail, Vec3};
 
 /// What a builder paints with: the four tones of basalt, the colour of the side that owns the tile, or the four tones of
@@ -251,6 +253,31 @@ impl Head {
     pub(crate) const LEAST: f32 = 3.2;
 }
 
+/// Faces one after the other that stand on one tile and are seen from equally far away.
+#[derive(Debug)]
+pub(crate) struct Run {
+    pub tile: usize,
+    pub only: Only,
+    pub first: usize,
+    pub count: usize,
+    /// How high they reach above the ground.
+    pub tall: f32,
+    /// They belong to a figure of a squad.
+    pub figure: bool,
+}
+
+/// The runs of a mesh, found when it is first drawn: a picture steps over all it does not show. A copy finds its own, as
+/// it may be changed.
+#[derive(Debug, Default)]
+pub struct Runs(OnceLock<Vec<Run>>);
+
+impl Clone for Runs {
+    fn clone(&self) -> Self {
+        Self::default()
+    }
+}
+
+/// Once it is drawn it stays as it is.
 #[derive(Clone, Debug, Default)]
 pub struct Mesh {
     pub points: Vec<Point>,
@@ -259,6 +286,33 @@ pub struct Mesh {
     pub panes: Vec<Pane>,
     pub stamps: Vec<Stamp>,
     pub heads: Vec<Head>,
+    pub runs: Runs,
+}
+
+impl Mesh {
+    pub(crate) fn runs(&self, materials: &[Material]) -> &[Run] {
+        let figure = |face: &Face| materials[usize::from(face.material)].part == Part::Figure;
+        let key = |face: &Face| (face.tile, face.only, figure(face));
+        self.runs.0.get_or_init(|| {
+            let mut first = 0;
+            let run = |faces: &[Face]| {
+                let points =
+                    faces.iter().flat_map(|f| &self.points[f.first as usize..][..usize::from(f.count)]);
+                let tall = points.fold(0_f32, |tall, p| if p.height > tall { p.height } else { tall });
+                let Face { tile, only, .. } = faces[0];
+                first += faces.len();
+                Run {
+                    tile: tile.into(),
+                    only,
+                    first: first - faces.len(),
+                    count: faces.len(),
+                    tall,
+                    figure: figure(&faces[0]),
+                }
+            };
+            self.faces.chunk_by(|a, b| key(a) == key(b)).map(run).collect()
+        })
+    }
 }
 
 #[derive(Clone, Copy, Debug)]
