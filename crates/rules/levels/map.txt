@@ -17,7 +17,7 @@
 #   card Two rows of text.|30 letters each.     what the map says, | breaks the line
 #   say start hood calm: Psst.        who speaks, his mood, then 136 letters at most. Several of one moment follow
 #                                     each other. Without a name it is ring.
-#                                     Who: ring hood machine officer lady commander
+#                                     Who: ring hood machine officer ticket lady commander
 #                                     Moods: calm glad low thinking surprised worried angry alarm
 #                                     Moments: start claim ore skill energy dark rival base falls warn holds count
 #                                     hold win. Only ring speaks at warn, count and hold
