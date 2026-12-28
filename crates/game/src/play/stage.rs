@@ -633,7 +633,7 @@ impl Stage {
         }
         let mut steps = (1..=20).map(|step| view.zoom + (1. - view.zoom) * f64::from(step) / 20.);
         let zoom = steps.find(|zoom| self.across(id, View { zoom: *zoom, ..view }, room) >= FINGER);
-        self.untouched = false;
+        self.taken();
         let up = self.globe.up(self.places[id]);
         self.control.fly(self.control.facing(up, zoom.unwrap_or(1.)));
         true
@@ -1052,7 +1052,11 @@ mod tests {
         let mut stage = Stage::new(&campaign()[16].first);
         stage.step(0., room(), true);
         let base = campaign()[16].first.tiles.iter().position(|tile| tile.cover == Cover::Base).unwrap();
-        stage.control.jump(View { zoom: 0., ..stage.control.view() });
+        // The planet has just gone back after the turn of a rival.
+        let view = stage.control.view();
+        stage.left = Some(View { lon: view.lon + 30., zoom: 0., ..view });
+        stage.go_back(&[]);
+        stage.step(0., room(), true);
         assert!(stage.nearer(base));
         stage.step(0., room(), true);
         assert!(!stage.nearer(base));
