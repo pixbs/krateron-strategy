@@ -217,7 +217,7 @@ fn paint_face(sight: &Sight, sun: &ShadowMap, face: &Face, height: f32) -> Look 
     };
     let mut lit = light && to_sun > 0.1;
     let mut tone_ = if white {
-        Colour::Snow as u16
+        m.rim[0] as u16
     } else if small && shines {
         Colour::Owner as u16
     } else {

@@ -69,9 +69,43 @@ pub struct Material {
     pub sways: bool,
     /// Set upright and on whole pixels; the number of the face tells where it stands in its bundle and what is behind it.
     pub needle: bool,
+    /// Its top where nothing covers it. None if the snow in its tones is paint.
+    pub bare: Option<Colour>,
     /// Throws no shadow, as needles do.
     pub ghost: bool,
     pub part: Part,
+}
+
+/// What lies on open ground and on the tops of buildings.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Blanket {
+    Snow,
+    /// In the light and in the shade.
+    Tones([Colour; 2]),
+    /// The ground and basalt are bare, a house of the five races has the tone of its race.
+    Nothing,
+}
+
+impl Material {
+    pub fn under(self, blanket: Blanket) -> Self {
+        let Some(bare) = self.bare else { return self };
+        // between two bare tops a line of their tone would be lost
+        let (tones, lines) = match blanket {
+            Blanket::Snow => return self,
+            Blanket::Tones(tones) => (tones, tones),
+            // a cast shadow still has to show on the ground
+            Blanket::Nothing => ([bare, if self.soft { Colour::Night } else { bare }], [Colour::Night; 2]),
+        };
+        let pair = |now: [Colour; 2], new| if now[0] == Colour::Snow { new } else { now };
+        let walls = self.walls.map(|wall| if wall == Colour::Snow { tones[0] } else { wall });
+        let (joint, rim) = (pair(self.joint, lines), pair(self.rim, lines));
+        Self { walls, top: pair(self.top, tones), joint, rim, ..self }
+    }
+
+    /// Whether the snow that may lie on its top is gone.
+    pub fn uncovered(&self) -> bool {
+        !self.framed && self.bare == Some(self.top[0])
+    }
 }
 
 /// In which of the two drawings something is there: the near one or the one from far away.

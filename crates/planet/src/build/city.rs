@@ -8,7 +8,7 @@ use super::materials::Stuff;
 use super::mesh::{Maker, Stroke, Top};
 use super::sphere::{Point2, Point3, Tile, add, length, lerp, mul, sides};
 use super::world::{Kind, Race, Site, World};
-use crate::{Colour, Joints, Only};
+use crate::{Blanket, Colour, Joints, Only};
 
 /// One pixel of the main picture of the kit.
 const PIXEL: f64 = 0.375;
@@ -43,7 +43,18 @@ pub fn build(world: &World, maker: &mut Maker) {
                 Race::Fortress => far_fortress(draw, base),
                 Race::Tether => far_tether(draw, base),
             }
+            if world.blanket == Blanket::Nothing {
+                without_snow(maker, site.race);
+            }
         });
+    }
+}
+
+/// What lies on the house gets the tone of its race.
+fn without_snow(maker: &mut Maker, race: Race) {
+    for stuff in [Stuff::Cover, Stuff::Snow] {
+        let lies = maker.mesh.faces.iter_mut().filter(|face| face.material == stuff.place());
+        lies.for_each(|face| face.material = stuff.without_snow(race).place());
     }
 }
 

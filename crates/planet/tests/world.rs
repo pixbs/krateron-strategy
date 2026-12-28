@@ -3,12 +3,12 @@
 #[allow(dead_code)]
 mod load;
 
-use planet::Mesh;
 use planet::build::chance::Random;
-use planet::build::materials::Stuff;
+use planet::build::materials::{Stuff, materials};
 use planet::build::mesh::{Maker, Top};
 use planet::build::sphere::{SEA, sphere};
 use planet::build::world::{Kind, Pose, Race, Stand, Unit, World};
+use planet::{Blanket, Colour, Material, Mesh};
 
 /// What stands on a planet of the original, and what it built from that.
 fn open(n: usize) -> (World, load::World) {
@@ -40,8 +40,21 @@ fn planets_equal_the_original() {
         // The reader puts an empty one in place 0.
         // Those of the other races come after its own.
         let all = theirs.planet.materials.len();
-        same(&ours.materials[1..all], &theirs.planet.materials[1..], "material");
+        // It has no word for what is bare.
+        let ours: Vec<_> = ours.materials.iter().map(|m| Material { bare: None, ..*m }).collect();
+        same(&ours[1..all], &theirs.planet.materials[1..], "material");
     }
+}
+
+#[test]
+fn a_planet_says_what_lies_on_a_top() {
+    let top = |stuff: Stuff, blanket| materials()[usize::from(stuff.place())].under(blanket).top;
+    let sand = Blanket::Tones([Colour::Pale, Colour::Steel]);
+    assert_eq!(top(Stuff::Rock, Blanket::Snow), [Colour::Snow, Colour::Glacier]);
+    assert_eq!(top(Stuff::Rock, sand), [Colour::Pale, Colour::Steel]);
+    assert_eq!(top(Stuff::Rock, Blanket::Nothing), [Colour::Shade; 2]);
+    // paint stays
+    assert_eq!(top(Stuff::White, Blanket::Nothing), [Colour::Snow; 2]);
 }
 
 #[test]
