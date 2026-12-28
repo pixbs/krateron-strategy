@@ -17,7 +17,7 @@ The first planet was a web page, `art/planet-js`, plain JavaScript with WebGL2. 
 | `scene` | The types a builder fills: `Planet`, `Mesh`, `Face`, `Line`, `Pane`, `Material` |
 | `camera` | `View` and `Frame` to `Camera`, in whole pixels. `Detail`: which tiles are drawn for near, and the change between |
 | `sight` | Everything about a tile in this picture |
-| `raster`, `solid` | Triangles; which face each pixel shows; needles |
+| `raster`, `solid` | Triangles; which face each pixel shows; needles, figures of a squad |
 | `shadow`, `look` | The view of the sun; the tone of each face that is seen |
 | `steps`, `lines` | Tones, ink, finish, air, night; the thin grid of tiles, lines, windows, drawings that stand on a tile |
 | `maths` | Own `sin`, `cos`, `power`, `hash`: those of the system differ from machine to machine |
@@ -36,6 +36,7 @@ The first planet was a web page, `art/planet-js`, plain JavaScript with WebGL2. 
 - 64 materials and 1,024 tiles at most.
 - Twelve tones: `Colour` has four of basalt, the owner's, and dusk, steel, pale, frost. The last four only on buildings of the five races: ground, spires, units and basalt keep theirs. On the night side dusk turns `night`, steel turns `dusk`, all others `shade`.
 - A tone takes four bits in `Look::is` and in the steps, so sixteen is the most. `Look::is` has no bit left.
+- A face with `Part::Figure` belongs to a figure of a squad, `mid` is the place of its feet. The painter moves the figure by whole pixels, makes it larger from far away, leaves out what looks away and asks once whether it stands in the shade. Nothing changes its pixels later, on the night side neither. In `Look::is` it is `LOOSE` and `JOINTS` together.
 - What a tile carries stays within 14 units of its middle, seen from above, or it may vanish at the edge of the picture.
 - Only ids of tiles cross between rules and planet, never the number of an edge: the order of neighbours differs.
 

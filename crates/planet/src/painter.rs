@@ -92,6 +92,10 @@ impl Painter {
     pub fn body(&self, x: i32, y: i32) -> Option<u16> {
         let y = self.looks.height - 1 - y;
         let at = self.looks.holds(x, y).then(|| self.looks.at(x, y))?;
+        let look = self.looks.cells[at];
+        if look.is_figure() {
+            return Some(look.tile() as u16);
+        }
         self.stood.iter().rev().find(|(stood, _)| *stood == at).map(|(_, tile)| *tile)
     }
 }

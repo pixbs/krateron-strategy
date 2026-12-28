@@ -2,11 +2,11 @@
 
 use crate::camera::Spot;
 use crate::maths::{fract, mix, round, smooth};
-use crate::raster::{Corner, triangle};
+use crate::raster::{Corner, quad, triangle};
 use crate::scene::Part;
 use crate::sight::{Ground, Sight};
 use crate::steps::Field;
-use crate::{Face, Mesh, Vec3};
+use crate::{Face, Mesh, Point, Vec3};
 
 /// Below so many pixels per unit there is no room for a rim of snow around a roof.
 pub const SMALL: f32 = 2.3;
@@ -28,6 +28,8 @@ pub struct Solids {
     pub shows: Field<u32>,
     pub drawn: Vec<Drawn>,
     corners: Vec<Corner>,
+    /// The one whose faces are drawn right now.
+    figure: Option<Figure>,
 }
 
 impl Solids {
@@ -36,12 +38,18 @@ impl Solids {
         self.near.start(width, height, 0.);
         self.shows.start(width, height, 0);
         self.drawn.clear();
+        self.figure = None;
         for (layer, mesh) in sight.scene.layers.iter().enumerate() {
             for (i, face) in mesh.faces.iter().enumerate() {
                 let tile = &sight.tiles[usize::from(face.tile)];
                 if tile.seen && !face.only.hides(tile.near) && self.place(sight, mesh, face, tile) {
-                    for k in 1..self.corners.len() - 1 {
-                        self.fill(layer, i, k);
+                    let last = self.corners.len() - 1;
+                    // the parts of a figure are small: with two triangles in one there are half as many short rows
+                    let step = 1 + usize::from(
+                        sight.scene.planet.materials[usize::from(face.material)].part == Part::Figure,
+                    );
+                    for k in (1..last).step_by(step) {
+                        self.fill(layer, i, k, step == 2 && k + 1 < last);
                     }
                 }
             }
@@ -62,6 +70,9 @@ impl Solids {
             self.corners.extend(points.iter().map(|p| needle.corner(sight, face, tile, p.at)));
             return true;
         }
+        if material.part == Part::Figure {
+            return self.stand(sight, points, face, tile);
+        }
         if material.part == Part::Seal && !small {
             return false;
         }
@@ -81,12 +92,25 @@ impl Solids {
         true
     }
 
-    fn fill(&mut self, layer: usize, face: usize, second: usize) {
+    /// The same for a face of a figure, which is left out if it looks away.
+    fn stand(&mut self, sight: &Sight, points: &[Point], face: &Face, tile: &Ground) -> bool {
+        if self.figure.as_ref().is_none_or(|figure| figure.feet != face.mid) {
+            self.figure = Some(Figure::new(sight, face.mid, tile));
+        }
+        let Some(figure) = self.figure.as_ref().filter(|figure| face.normal.dot(figure.seen) > 0.) else {
+            return false;
+        };
+        self.corners.extend(points.iter().map(|p| figure.corner(sight, p.at, tile.up)));
+        true
+    }
+
+    fn fill(&mut self, layer: usize, face: usize, second: usize, four: bool) {
         let corners = [self.corners[0], self.corners[second], self.corners[second + 1]];
         let id = self.drawn.len() as u32 + 1;
         let mut there = false;
         let (near, shows) = (&mut self.near, &mut self.shows);
-        triangle(near.width, near.height, corners, |y, x, mut value, step, count| {
+        let (width, height) = (near.width, near.height);
+        let row = |y, x, mut value: f32, step, count| {
             let from = near.at(x, y);
             let row = near.cells[from..from + count].iter_mut().zip(&mut shows.cells[from..from + count]);
             for (cell, shown) in row {
@@ -97,7 +121,13 @@ impl Solids {
                 }
                 value += step;
             }
-        });
+        };
+        if four {
+            let [a, b, c] = corners;
+            quad(width, height, [a, b, c, self.corners[second + 2]], row);
+        } else {
+            triangle(width, height, corners, row);
+        }
         if there {
             self.drawn.push(Drawn { corners, layer: layer as u8, face: face as u32, second: second as u8 });
         }
@@ -106,6 +136,42 @@ impl Solids {
 
 fn corner(spot: Spot) -> Corner {
     Corner { x: spot.x, y: spot.y, value: spot.near }
+}
+
+/// How a figure of a squad is drawn: all of it moves with its feet, from one whole pixel to another.
+struct Figure {
+    feet: Vec3,
+    /// Its feet as they are drawn, and the way from there to a whole pixel.
+    on: Vec3,
+    aside: [f32; 2],
+    /// How much of its height is lost.
+    lost: f32,
+    /// The way to the viewer, as if nothing were lost.
+    seen: Vec3,
+}
+
+impl Figure {
+    fn new(sight: &Sight, feet: Vec3, tile: &Ground) -> Self {
+        let on = sight.leaning(feet, tile);
+        let spot = sight.spot(on);
+        let whole = sight.whole(spot.x, spot.y, tile);
+        // it stands up on the night side, too
+        let left = sight.left(feet, true);
+        let towards = sight.towards(feet);
+        Self {
+            feet,
+            on,
+            aside: [whole[0] as f32 - spot.x, whole[1] as f32 - spot.y],
+            lost: 1. - left,
+            seen: towards + tile.up * (towards.dot(tile.up) * (1. / left - 1.)),
+        }
+    }
+
+    fn corner(&self, sight: &Sight, p: Vec3, up: Vec3) -> Corner {
+        let d = (p - self.feet) * sight.big;
+        let spot = sight.spot(self.on + d - up * (d.dot(up) * self.lost));
+        Corner { x: spot.x + self.aside[0], y: spot.y + self.aside[1], value: spot.near }
+    }
 }
 
 /// Pixels from the middle of the foot of a needle to its front edge, seen from above.

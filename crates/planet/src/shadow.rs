@@ -1,9 +1,10 @@
 //! The view of the sun: how far towards it the first thing lies, on a grid that covers what the picture shows.
 
 use crate::maths::floor;
-use crate::raster::{Corner, triangle};
+use crate::raster::{Corner, quad, triangle};
+use crate::scene::Part;
 use crate::sight::{Ground, Sight};
-use crate::{Mesh, Vec3};
+use crate::{Mesh, Point, Vec3};
 
 /// So many more cells than pixels lie on a unit. With fewer the edges of the shadows get ragged.
 const FINER: f32 = 1.2;
@@ -34,6 +35,22 @@ pub struct Sunspot {
     pub x: f32,
     pub y: f32,
     pub high: f32,
+}
+
+/// Fills a row of a map so many cells wide.
+fn fill(width: i32, cells: &mut [f32]) -> impl FnMut(i32, i32, f32, f32, usize) {
+    move |y, x, start, step, count| {
+        let from = y as usize * width as usize + x as usize;
+        let (blocks, _) = cells[from..from + count.next_multiple_of(BLOCK)].as_chunks_mut::<BLOCK>();
+        let mut at: [f32; BLOCK] = std::array::from_fn(|k| k as f32);
+        for block in blocks {
+            for (cell, at) in block.iter_mut().zip(&mut at) {
+                let high = start + step * *at;
+                *cell = if (*at < count as f32) & (high > *cell) { high } else { *cell };
+                *at += BLOCK as f32;
+            }
+        }
+    }
 }
 
 impl ShadowMap {
@@ -92,11 +109,17 @@ impl ShadowMap {
                 continue;
             }
             let points = &mesh.points[face.first as usize..][..usize::from(face.count)];
-            let first = self.corner(points[0].at);
-            let mut last = self.corner(points[1].at);
+            let figure = material.part == Part::Figure;
+            let place = |p: &Point| if figure { sight.grown(p.at, face.mid) } else { p.at };
+            if let (true, [a, b, c, d]) = (figure, points) {
+                let corners = [a, b, c, d].map(|p| self.corner(place(p)));
+                quad(self.width, self.height, corners, fill(self.width, &mut self.cells));
+                continue;
+            }
+            let (first, mut last) = (self.corner(place(&points[0])), self.corner(place(&points[1])));
             for point in &points[2..] {
-                let next = self.corner(point.at);
-                self.fill([first, last, next]);
+                let next = self.corner(place(point));
+                triangle(self.width, self.height, [first, last, next], fill(self.width, &mut self.cells));
                 last = next;
             }
         }
@@ -105,22 +128,6 @@ impl ShadowMap {
     fn corner(&self, p: Vec3) -> Corner {
         let Sunspot { x, y, high } = self.place(p);
         Corner { x, y, value: high }
-    }
-
-    fn fill(&mut self, corners: [Corner; 3]) {
-        let (width, cells) = (self.width as usize, &mut self.cells);
-        triangle(self.width, self.height, corners, |y, x, start, step, count| {
-            let from = y as usize * width + x as usize;
-            let (blocks, _) = cells[from..from + count.next_multiple_of(BLOCK)].as_chunks_mut::<BLOCK>();
-            let mut at: [f32; BLOCK] = std::array::from_fn(|k| k as f32);
-            for block in blocks {
-                for (cell, at) in block.iter_mut().zip(&mut at) {
-                    let high = start + step * *at;
-                    *cell = if (*at < count as f32) & (high > *cell) { high } else { *cell };
-                    *at += BLOCK as f32;
-                }
-            }
-        });
     }
 
     pub fn place(&self, p: Vec3) -> Sunspot {

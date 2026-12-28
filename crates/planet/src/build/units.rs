@@ -1,14 +1,19 @@
-//! Units: striders, drawings in whole pixels that always face the viewer. `shapes/striders.txt` is made from
+//! Squads: three figures each, solids. `shapes/squads.txt` is made from `art/source/squads/figure.json` by `shapes.py`
+//! beside it: a line for each face with its tone, its part, the ranks that have it, and its points in pixels of the main
+//! picture: forward, to his left, up.
+//!
+//! Striders, the units of a match: drawings in whole pixels that always face the viewer. `shapes/striders.txt` is made from
 //! `art/planet-js/units-b-striders.json`, the large ones by hand and their walk by the rules of `art/units/export.py`
 //! with steps of 3 pixels: a head `name width height x y`, then the rows; `x` and `y` say where the upper
 //! left pixel is, right of and above the feet. The characters are those of `crates/kit/sprites`.
 
 use std::sync::LazyLock;
 
-use super::mesh::Maker;
-use super::sphere::Point2;
+use super::materials::Stuff;
+use super::mesh::{Maker, Top};
+use super::sphere::{Point2, Point3};
 use super::world::{Kind, Pose, Unit, World};
-use crate::{Colour, Drawing};
+use crate::{Colour, Drawing, Only};
 
 /// Cosine and sine of 30 degrees, by which the frame of a tile is turned from the east.
 const TURN: [f64; 2] = [0.866_025_403_784_438_6, 0.5];
@@ -145,6 +150,76 @@ pub fn units(world: &World, maker: &mut Maker) {
 
 pub(super) fn unit(world: &World, maker: &mut Maker, id: usize, unit: Unit) {
     maker.on(&world.tiles[id]).stamp(spot(world, id), drawings(unit));
+}
+
+/// Units for a pixel of `squads.txt`, on the ground and in height.
+const PIXEL: [f64; 2] = [0.375, 0.459_28];
+/// Where the three stand, in pixels forward and to the left, and cosine and sine of how far each is turned to the left:
+/// -16, -46 and 30 degrees.
+const PLACES: [([f64; 2], [f64; 2]); 3] = [
+    ([9.4, -5.2], [0.961_262, -0.275_637]),
+    ([-7.6, -9.4], [0.694_658, -0.719_34]),
+    ([-1., 12.], [0.866_025, 0.5]),
+];
+
+struct Side {
+    stuff: Stuff,
+    only: Only,
+    ranks: &'static str,
+    points: Vec<Point3>,
+}
+
+static FIGURE: LazyLock<Vec<Side>> =
+    LazyLock::new(|| include_str!("../../shapes/squads.txt").lines().map(side).collect());
+
+fn side(line: &'static str) -> Side {
+    let mut words = line.split(' ');
+    let [tone, part, ranks] = std::array::from_fn(|_| words.next().expect("tone, part and ranks"));
+    let stuff = match tone {
+        "coat" => Stuff::Coat,
+        "shell" => Stuff::Armour,
+        "black" => Stuff::Black,
+        "boot" => Stuff::Boot,
+        "light" => Stuff::Light,
+        "white" => Stuff::Shield,
+        _ => panic!("no tone is called {tone}"),
+    };
+    // from far away these are less than a pixel
+    let only = if matches!(part, "left-foot" | "right-foot" | "arm") { Only::Near } else { Only::Both };
+    let point = |word: &str| {
+        let mut numbers = word.split(',').map(|n| n.parse().expect("a number"));
+        std::array::from_fn(|_| numbers.next().expect("three numbers"))
+    };
+    Side { stuff, only, ranks, points: words.map(point).collect() }
+}
+
+/// Every unit as a squad on its tile, looking to the front right.
+pub fn squads(world: &World, maker: &mut Maker) {
+    for (id, site) in world.sites.iter().enumerate() {
+        let Some(Unit { rank, .. }) = site.unit else { continue };
+        let [x, y] = spot(world, id);
+        maker.on(&world.tiles[id]).keep(&format!("squad {id} {rank} {x} {y}"), |maker| {
+            for place in PLACES {
+                figure(maker, [x, y], place, char::from(b'0' + rank));
+            }
+        });
+    }
+}
+
+fn figure(maker: &mut Maker, [x, y]: Point2, ([forward, left], [c, s]): ([f64; 2], [f64; 2]), rank: char) {
+    let [flat, high] = PIXEL;
+    let ahead = |[f, l]: Point2| [TURN[0] * f + TURN[1] * l, TURN[0] * l - TURN[1] * f].map(|v| v * flat);
+    let foot = ahead([forward, left]);
+    let foot = [x + foot[0], y + foot[1]];
+    for side in FIGURE.iter().filter(|side| side.ranks.contains(rank)) {
+        let place = |[f, l, up]: &Point3| {
+            let [east, north] = ahead([f * c - l * s, f * s + l * c]);
+            [foot[0] + east, foot[1] + north, up * high]
+        };
+        let points: Vec<Point3> = side.points.iter().map(place).collect();
+        let top = Top { only: side.only, mid: Some([foot[0], foot[1], 0.]), ..Top::default() };
+        maker.face(&points, side.stuff, top);
+    }
 }
 
 /// The large, the near and the far drawing of a unit.

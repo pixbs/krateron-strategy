@@ -44,6 +44,8 @@ pub enum Part {
     Box,
     /// The owner's light on a roof that has become too small for a rim; only then it is there.
     Seal,
+    /// A figure of a squad: it moves by whole pixels and is lit as one. `mid` of its faces is the place of its feet.
+    Figure,
 }
 
 /// How a face is painted. Where there are two colours, the first is for the light and the second for the shade.

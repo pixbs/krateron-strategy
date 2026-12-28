@@ -6,6 +6,10 @@
 #[path = "../tests/load/mod.rs"]
 mod load;
 
+use planet::build::materials::materials;
+use planet::build::mesh::Maker;
+use planet::build::units::{squads, units};
+use planet::build::world::{Kind, Pose, Unit};
 use planet::*;
 
 /// Views around the whole planet.
@@ -58,10 +62,44 @@ fn main() {
     for ((n, mesh), most) in PLANETS.into_iter().zip(most) {
         let world = load::world(mesh);
         for ((zoom, view), most) in [(0., "whole"), (1., "near ")].into_iter().zip(most) {
-            let line = report(&world, zoom, most);
+            let line = report(&world, zoom, most, |turn| [turn * 360., 20.]);
             outside::say(&format!("n{n} {view} {line}"));
         }
     }
+    let crowds = [("striders", crowd(units)), ("squads  ", crowd(squads))];
+    for ((zoom, view), most) in [(0., "whole"), (1., "near ")].into_iter().zip(most[2]) {
+        for (name, world) in &crowds {
+            let line = report(world, zoom, most, |turn| [10. * turn - 5., -5.]);
+            outside::say(&format!("n4 {view} {UNITS} {name} {line}"));
+        }
+    }
+}
+
+/// So many units side by side, all in one picture: the most a match shows.
+const UNITS: usize = 12;
+
+/// The planet of size 4 with these units and no others.
+fn crowd(build: fn(&build::world::World, &mut Maker)) -> load::World {
+    let mut world = load::world(PLANETS[2].1);
+    let mut state = load::state(include_str!("../tests/scenes/4.state"));
+    let far = |id: &usize| (state.tiles[*id].ground.up[2] * -1e6) as i64;
+    let mut open: Vec<usize> =
+        (0..state.tiles.len()).filter(|id| state.sites[*id].kind != Kind::Sea).collect();
+    open.sort_by_key(far);
+    state.sites.iter_mut().for_each(|site| site.unit = None);
+    for (i, id) in open.into_iter().take(UNITS).enumerate() {
+        state.sites[id].unit = Some(Unit { rank: i as u8 % 3 + 1, pose: Pose::Ready(0) });
+    }
+    let mut maker = Maker::default();
+    build(&state, &mut maker);
+    world.layers[2].stamps.clear();
+    let (all, new) = (&mut world.layers[2], maker.mesh);
+    let shift = all.points.len() as u32;
+    all.points.extend(new.points);
+    all.faces.extend(new.faces.into_iter().map(|face| Face { first: face.first + shift, ..face }));
+    all.stamps.extend(new.stamps);
+    world.planet.materials = materials();
+    world
 }
 
 type Steps = Vec<(&'static str, f64)>;
@@ -87,14 +125,16 @@ fn sum(steps: &Steps) -> f64 {
     steps.iter().map(|step| step.1).sum()
 }
 
-fn report(world: &load::World, zoom: f64, most: f64) -> String {
+/// `at`: longitude and latitude for each part of the way through all views.
+fn report(world: &load::World, zoom: f64, most: f64, at: impl Fn(f64) -> [f64; 2]) -> String {
     let [a, b, c] = &world.layers;
     let mut painter = Painter::default();
     let mut detail = Detail::new(world.planet.tiles.len());
     let mut steps = Steps::new();
     let (mut whole, mut glow) = (Vec::new(), 0.);
     for turn in 0..TURNS {
-        let view = View { lon: turn as f64 * 360. / TURNS as f64, lat: 20., zoom };
+        let [lon, lat] = at(turn as f64 / TURNS as f64);
+        let view = View { lon, lat, zoom };
         let camera = Camera::new(view, world.planet.radius, FRAME, None);
         detail.follow(&camera, &world.planet, false);
         let scene = Scene {

@@ -35,6 +35,8 @@ pub struct Globe {
     races: Races,
     marks: Marks,
     moves: Vec<Move>,
+    /// Units are squads, not striders.
+    squads: bool,
     /// What is shown is on the way from one state to the next.
     passing: bool,
     world: World,
@@ -88,6 +90,11 @@ impl Globe {
         globe
     }
 
+    /// The same with squads for units.
+    pub fn with_squads(self) -> Self {
+        Self { squads: true, ..self }
+    }
+
     /// A planet nobody has seen yet: dark, nothing but its tiles.
     pub fn closed(n: usize) -> Self {
         let tiles = 10 * n * n + 2;
@@ -115,6 +122,7 @@ impl Globe {
             races: Races::default(),
             marks: Marks::default(),
             moves: Vec::new(),
+            squads: false,
             passing: false,
             planet: world.planet(&ice),
             detail: Detail::new(world.tiles.len()),
@@ -242,7 +250,8 @@ impl Globe {
             let claimed = |step: &Move| if let Move::Claim { at, .. } = step { Some(*at) } else { None };
             let open: Vec<usize> = self.moves.iter().filter_map(claimed).collect();
             marks(&self.world, &mut self.top, &self.marks, camera.scale.into(), &open);
-            units::units(&self.world, &mut self.top);
+            let units = if self.squads { units::squads } else { units::units };
+            units(&self.world, &mut self.top);
             moving::top(&self.world, &mut self.top, &self.moves, camera.right);
             lift::lift(&mut self.top.mesh, &self.planet.tiles);
         }
