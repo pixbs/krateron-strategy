@@ -52,6 +52,7 @@ class PictureView(context: Context, private val sounds: Sounds, private val keep
         controls.update()
         Game.read(Game.save()).let { if (it.isNotEmpty()) keep(it) }
         Game.read(Game.sounds()).let { if (it.isNotEmpty()) sounds.play(it.split('\n')) }
+        sounds.music.play(Game.read(Game.music()))
         when (Game.tap()) {
             1 -> VibrationEffect.EFFECT_TICK
             2 -> VibrationEffect.EFFECT_CLICK

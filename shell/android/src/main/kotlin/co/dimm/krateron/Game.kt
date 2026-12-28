@@ -35,6 +35,13 @@ object Game {
     external fun next(): Double
     external fun tap(): Int
     external fun sounds(): ByteBuffer
+
+    /** The song that sounds now, its name and its length in seconds: `thaw 144`. Empty: no music. */
+    external fun music(): ByteBuffer
+
+    /** Makes the song whose name was written: 16 bit, 32,000 samples a second, left and right in turn, one round long.
+     *  It takes a moment. Another thread may call it, with a text of its own. The samples last as long as that thread. */
+    external fun song(): ByteBuffer
     external fun save(): ByteBuffer
 
     /** What can be pressed, one a line: left, top, width, height, on, name. [control] presses the one in this line. */
