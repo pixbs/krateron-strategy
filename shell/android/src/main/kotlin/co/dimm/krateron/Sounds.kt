@@ -12,7 +12,7 @@ class Sounds(context: Context) {
         .map { it.removeSuffix(".wav") }.associateWith { load(pool, it) }
 
     /** Who speaks has streams of their own: a letter never ends a sound of the match. */
-    private val speech = pool(6)
+    private val speech = pool(8)
     private val notes = mutableMapOf<String, Int>()
 
     private fun pool(most: Int) = SoundPool.Builder()
