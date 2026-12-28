@@ -12,7 +12,7 @@ const EVENTS: usize = 2;
 /// How much higher or lower in percent the sounds of a touch come, one after the other.
 const PITCHES: [i8; 9] = [0, 3, -4, 5, -2, 2, -5, 4, -3];
 /// Who has a voice, its name in the files, and how many notes it has, from low to high.
-const VOICES: [(Who, &str, u8); 9] = [
+const VOICES: [(Who, &str, u8); 10] = [
     (Who::Ring, "ring", HEIGHTS),
     (Who::Hood, "hood", HEIGHTS),
     (Who::Pilot, "pilot", HEIGHTS + 1),
@@ -22,6 +22,7 @@ const VOICES: [(Who, &str, u8); 9] = [
     (Who::Hat, "hat", HEIGHTS),
     (Who::Cap, "cap", HEIGHTS + 1),
     (Who::Ticket, "ticket", HEIGHTS + 1),
+    (Who::Harp, "harp", HEIGHTS),
 ];
 /// How many heights a voice has. The siren has each twice: it glides down, and up. The machine has two tones for
 /// seven of its own.
@@ -182,7 +183,13 @@ fn note(who: Who, mood: Mood, text: &str, index: usize) -> Option<Sound> {
         Mood::Alarm => [0, 2][index / 3 % 2],
         _ => 0,
     };
-    let note = first + i32::from(own) + (bow * far).round() as i32 + moved;
+    // The harp runs up or down three notes in every mood, from a lower one, or the runs would end at its highest.
+    let (first, run) = match who {
+        Who::Harp if bow > 0.0 => (first * 4 / 7, 3.0 * far),
+        Who::Harp => (first * 4 / 7, 3.0 * (1.0 - far)),
+        _ => (first, bow * far),
+    };
+    let note = first + i32::from(own) + run.round() as i32 + moved;
     let note = note.clamp(0, i32::from(HEIGHTS) - 1) as u8;
     let rises = who == Who::Siren && !matches!(mood, Mood::Low | Mood::Worried | Mood::Angry);
     Some(Sound::Voice(who, if rises { note + HEIGHTS } else { note }))
@@ -341,6 +348,13 @@ mod tests {
             (0..text.len()).filter(is).collect::<Vec<_>>()
         };
         assert_eq!((marks(Who::Cap), marks(Who::Ticket)), (vec![10, 16], vec![16]));
+    }
+
+    #[test]
+    fn the_harp_runs_up_or_down_with_the_mood() {
+        let run = |mood| [0, 28].map(|at| super::note(Who::Harp, mood, &"a".repeat(29), at));
+        let notes = |from, to| [from, to].map(|note| Some(Sound::Voice(Who::Harp, note)));
+        assert_eq!((run(Mood::Glad), run(Mood::Low)), (notes(3, 6), notes(3, 0)));
     }
 
     #[test]

@@ -24,6 +24,7 @@ pub enum Who {
     Hat,
     Cap,
     Ticket,
+    Harp,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -134,7 +135,7 @@ struct Figure {
 }
 
 /// In the order of [`Who`].
-static FIGURES: [Figure; 9] = [
+static FIGURES: [Figure; 10] = [
     Figure {
         poses: LazyLock::new(|| Poses::unpack(include_bytes!("../sprites/characters/ring.bin"))),
         rest: 6,
@@ -260,6 +261,20 @@ static FIGURES: [Figure; 9] = [
         ink: Tone::Night,
         wave: ticket_wave,
         moves: ticket_moves,
+    },
+    Figure {
+        poses: LazyLock::new(|| Poses::unpack(include_bytes!("../sprites/characters/harp.bin"))),
+        rest: 2,
+        half: 18,
+        high: 20.0,
+        bend: 7.0,
+        seed: 9,
+        upright: false,
+        lifted: 0,
+        mouth: false,
+        ink: Tone::Snow,
+        wave: harp_wave,
+        moves: harp_moves,
     },
 ];
 
@@ -427,7 +442,7 @@ fn cap_moves(play: &mut Play, now: &Now) -> usize {
         return pilot_moves(play, now);
     }
     let higher = now.speech.loud.is_some() && now.speech.words.is_multiple_of(3);
-    officer_turns(play, now, 1.1, (now.seconds * 0.45).sin() * 1.3) + if higher { 5 } else { 0 }
+    five_turns(play, now, 1.1, (now.seconds * 0.45).sin() * 1.3) + if higher { 5 } else { 0 }
 }
 
 /// Printed: what was said stays on the paper and runs down with it, and every seventh line is a gap.
@@ -443,11 +458,33 @@ fn ticket_moves(play: &mut Play, now: &Now) -> usize {
         return pilot_moves(play, now);
     }
     let swings = (now.seconds / if now.speech.loud.is_some() { 0.35 } else { 1.2 }) as usize % 2;
-    officer_turns(play, now, 1.2, (now.seconds * 0.4).sin() * 1.2) + swings * 5
+    five_turns(play, now, 1.2, (now.seconds * 0.4).sin() * 1.2) + swings * 5
 }
 
-/// One of the five turns of the uniform, a new one every `turn` seconds of speech, or as it `sways` in silence.
-fn officer_turns(play: &mut Play, now: &Now, turn: f64, sways: f64) -> usize {
+/// Strings that are plucked and ring out: three columns are one, the middle one full.
+fn harp_wave(q: f64, t: f64) -> f64 {
+    let string = (q / 3.0).floor();
+    let plucks = t * 2.6 + chance(string * 7.3);
+    let column = if q.rem_euclid(3.0) == 0.0 { 1.0 } else { 0.3 };
+    column * (1.0 - plucks.fract()).powf(1.6) * (0.45 + 0.55 * chance(string + plucks.floor() * 3.7))
+}
+
+/// The harp turns on its foot, and leans on some words: upright and leaning × five turns.
+fn harp_moves(play: &mut Play, now: &Now) -> usize {
+    let speaks = now.speech.loud.is_some();
+    let beat = |fast, slow| now.seconds / if speaks { fast } else { slow };
+    match now.mood {
+        Mood::Glad => swing(beat(0.18, 0.6), 5),
+        Mood::Low => swing(beat(0.8, 2.0), 3),
+        _ => {
+            let leans = speaks && now.speech.words.is_multiple_of(4);
+            five_turns(play, now, 1.2, (now.seconds * 0.5).sin() * 1.4) + if leans { 5 } else { 0 }
+        }
+    }
+}
+
+/// One of the five turns of a figure, a new one every `turn` seconds of speech, or as it `sways` in silence.
+fn five_turns(play: &mut Play, now: &Now, turn: f64, sways: f64) -> usize {
     let speaks = now.speech.loud.is_some();
     let to = if speaks { pick(now.seconds / turn, 5) } else { (whole(sways) + 2) as usize };
     play.lean(2, to, if speaks { 2 } else { 5 })
