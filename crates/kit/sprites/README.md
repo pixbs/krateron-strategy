@@ -68,7 +68,8 @@ Other tones for the same sprite, no second drawing:
 |---|---|
 | 0 1 2 3 | night, shade, glacier, snow |
 | 4 | nothing |
-| 5 | nothing, the wave may stand here: inside the ring, all around the siren |
+| 5 | nothing, the wave may stand here: inside the ring, all around the siren and the cap |
 | 6 7 | glass, night and shade: the wave may stand here |
 | 8 | a lamp: snow, or shade while it is off |
 | 9 | as in the pose before |
+| 10 | paper, snow: the wave may stand here |

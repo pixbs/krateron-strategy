@@ -7,9 +7,13 @@ const [W, H] = [104, 128]
 const MOODS = ['glad', 'low', 'think', 'surprise', 'worry', 'angry', 'alarm']
 const [NOTHING, OPEN, SAME] = [4, 5, 9]
 /** A byte of `poses.json`: its number here. */
-const NUMBER = { 0: 0, 2: 1, 4: 2, 7: 3, 15: NOTHING, 16: 6, 18: 7, 39: 8 }
-/** Whose wave stands in the open: the ring's inside it, the siren's everywhere. */
-const AIR = { ring: inside, siren: (pose) => pose.map((is) => (is === NOTHING ? OPEN : is)) }
+const NUMBER = { 0: 0, 2: 1, 4: 2, 7: 3, 15: NOTHING, 16: 6, 18: 7, 39: 8, 23: 10 }
+/** Whose wave stands in the open: the ring's inside it, the siren's and the cap's everywhere. */
+const AIR = { ring: inside, siren: everywhere, cap: everywhere }
+
+function everywhere(pose) {
+  return pose.map((is) => (is === NOTHING ? OPEN : is))
+}
 
 /** The air around the middle of the wave, up to what is drawn. */
 function inside(pose, [x, y]) {

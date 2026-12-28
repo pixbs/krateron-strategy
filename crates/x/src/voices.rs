@@ -15,6 +15,8 @@ pub fn score(who: Who, note: u8) -> Vec<f64> {
         Who::Knight => knight(note),
         Who::Lid => lid(note),
         Who::Hat => hat(note),
+        Who::Cap => cap(note),
+        Who::Ticket => ticket(note),
     }
 }
 
@@ -188,5 +190,46 @@ fn hat(note: u8) -> Vec<f64> {
             |t| share * (t / 0.01).min(1.0) * fade(t / LONG * 4.0),
         );
     }
+    tape
+}
+
+/// An officer: dry, through the nose, a hard edge in front. 125 to 277 Hz. The last note is the stamp.
+fn cap(note: u8) -> Vec<f64> {
+    if note == 12 {
+        let mut tape = tape(0.23);
+        tone(&mut tape, 0.1, 0.12, |t| 95.0 - 330.0 * t, |t| (t / 0.002).min(1.0) * fade(t / 0.12 * 6.0));
+        hiss(&mut tape, 0.1, 0.03, 0.0, |t| 0.5 * fade(t / 0.025 * 6.0));
+        return tape;
+    }
+    let mut tape = tape(0.09);
+    let low = (0..note).fold(125.0, |pitch, _| pitch * 1.075);
+    for above in (1..).map(f64::from).take_while(|above| low * above < HIGHEST) {
+        tone(&mut tape, 0.0, 0.08, |_| low * above, |t| (t / 0.004).min(1.0) * fade(t / 0.08 * 5.0) / above);
+    }
+    band(&mut tape, [900.0, 1660.0, 760.0, 2140.0, 1250.0][usize::from(note) % 5], 3.2);
+    hiss(&mut tape, 0.0, 0.02, -1.0, |t| 0.12 * fade(t / 0.018 * 6.0));
+    band(&mut tape, 1500.0, 0.6);
+    tape
+}
+
+/// A printer: three needles on the paper, a beep and the feed under them. The last note is its bell.
+fn ticket(note: u8) -> Vec<f64> {
+    if note == 12 {
+        let mut tape = tape(0.55);
+        for (pitch, strength) in [(1975.0, 1.0), (3990.0, 0.35)] {
+            tone(&mut tape, 0.0, 0.55, |_| pitch, |t| strength * (t / 0.002).min(1.0) * fade(t / 0.75 * 6.5));
+        }
+        return tape;
+    }
+    let higher = (0..note).fold(0.7, |ratio, _| ratio * 1.07);
+    let mut tape = tape(0.075);
+    for needle in 0..3 {
+        hiss(&mut tape, f64::from(needle) * 0.0165, 0.012, 0.0, |t| 2.4 * fade(t / 0.011 * 5.0));
+    }
+    band(&mut tape, 2400.0 * higher, 4.0);
+    for above in [1.0, 3.0, 5.0] {
+        tone(&mut tape, 0.0, 0.03, |_| 550.0 * higher * above, |t| 0.2 / above * fade(t / 0.028 * 6.0));
+    }
+    tone(&mut tape, 0.0, 0.05, |_| 118.0, |t| 0.11 * (t / 0.002).min(1.0) * fade(t / 0.045 * 6.0));
     tape
 }
