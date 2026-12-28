@@ -197,13 +197,24 @@ impl Play {
         self.changed = true;
         self.moving = None;
         self.focus = None;
-        let (Some(command), Some(game)) = (command, &mut shared.save.playing) else { return };
-        let before = game.state().clone();
-        // Until the win has a key of its own, the end of the turn takes it.
-        let won = if command == Command::End { game.win() } else { None };
-        let Ok(mut events) = won.map_or_else(|| game.send(command), Ok) else {
+        if let Some(command) = command {
+            self.give(shared, command, |game| game.send(command).ok());
+        }
+    }
+
+    /// `take`: how the match takes the command, None if it does not.
+    fn give(
+        &mut self,
+        shared: &mut Shared,
+        command: Command,
+        take: impl FnOnce(&mut Match) -> Option<Vec<Event>>,
+    ) {
+        let Some(game) = &mut shared.save.playing else { return };
+        let (before, offered) = (game.state().clone(), game.answers().forecast.wins);
+        let Some(mut events) = take(game) else {
             return shared.output.sounds.push(Sound::No);
         };
+        self.teach.goes_on(offered);
         self.teach.right(&mut shared.save.heard, command);
         self.fled = fled(command, &events);
         let mut sounds = self.ear.hear(&events);
@@ -229,6 +240,7 @@ impl Play {
         let command = match press {
             Press::Undo => {
                 back = Some(game.state().clone());
+                self.teach.goes_on(game.answers().forecast.wins);
                 game.undo();
                 self.fled.clear();
                 self.hand = Hand::default();
@@ -238,6 +250,10 @@ impl Play {
             Press::End => {
                 self.hand = Hand::default();
                 Some(Command::End)
+            }
+            Press::Win => {
+                self.hand = Hand::default();
+                None
             }
             Press::Faster => {
                 self.hurry();
@@ -275,6 +291,9 @@ impl Play {
         };
         let chosen = matches!(press, Press::Go(_) | Press::Again(_));
         self.act(shared, command);
+        if press == Press::Win {
+            self.give(shared, Command::End, Match::win);
+        }
         if press == Press::Skills {
             self.changed = true;
         }
@@ -358,12 +377,13 @@ impl Play {
             return Some(line::his(game.state()));
         }
         let pressed = || line::pressed(game, &self.hand, self.hud.pressed());
+        let offer = || self.teach.offer(game).filter(|_| self.hand.chosen.is_none());
         let help = || self.teach.says(self.hand.chosen.is_some()).map(Words::help);
         let chosen = || match self.hand.chosen {
             Some(chosen) => Some(line::chosen(game, chosen)),
             None => line::dark(game),
         };
-        self.line.note().or_else(pressed).or_else(help).or_else(chosen)
+        self.line.note().or_else(pressed).or_else(offer).or_else(help).or_else(chosen)
     }
 
     /// The rival goes on faster.

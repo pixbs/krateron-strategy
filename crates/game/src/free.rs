@@ -821,7 +821,7 @@ mod tests {
         let back = open(Go::Map, &shared).said(&shared);
         assert_eq!(back, ["Free play, 523 0470"], "the pause leads back to it");
 
-        press(&mut play, &mut shared, "End turn");
+        press(&mut play, &mut shared, "Win");
         for _ in 0..10 {
             play.frame(&mut shared, 1., &mut picture);
         }

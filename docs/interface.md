@@ -48,7 +48,7 @@ The smallest column of the 15 screens that were tried is 52 CSS pixels wide.
 | Main keys: End turn at the right for ever, Undo at its left | 8 before each edge, 42 high, 34 on a low screen, 6 apart. Undo 80 wide | 110 wide, 10 before the right edge and above the lower one, 38 high. Undo 34 wide |
 | Row | 6 above the main keys, 50 high, 40 on a low screen. Units and bases: at least four places, seven at most. What can be bought: at least two | from y = 128, 36 high. Units and bases two beside each other, from seven on four, twelve at most. What can be bought: one below the other |
 | Plate | 6 above the highest key | y = 34, above the row |
-| Win, not there yet | y = top + 58, w − 16 wide, 38 high | 10 before the left and above the lower edge, 110 × 38 |
+| Win, while the goal is met | y = top + 58, w − 16 wide, 38 high | 10 before the left and above the lower edge, 110 × 38 |
 | Who speaks | 104 × 128 at the lower left corner. The plate from x = 109 to 4 before the edge, its beak at the height of the wave, 83 from below. | the same, the plate 152 wide |
 | Planet | its middle is the middle of what is free between bar and row | the same, beside the keys |
 
@@ -205,7 +205,7 @@ Phone and desktop for each. Tablet: [turn](interface/turn-tablet.png).
 | Base chosen, too dear [phone](interface/dear-phone.png) [desktop](interface/dear-desktop.png) | the plate, raised tiles if there is ore, the key Unit | a raised tile: a unit is bought there, and it is chosen at once. Key: it stays pressed, and the base is raised too. The base again: nothing chosen. Too dear: the key shakes, the plate says what is missing |
 | A purchase leaves a unit dark [phone](interface/dark-phone.png) [desktop](interface/dark-desktop.png) | `dark` over each unit that will go, the plate says how many. Nothing chosen: the same | still allowed |
 | Nothing left to do [phone](interface/done-phone.png) [desktop](interface/done-desktop.png) | End turn is white, the row is empty | End turn |
-| The goal is met [phone](interface/goal-phone.png) [desktop](interface/goal-desktop.png) | End turn is white and says Win. Own land lights up | it: win |
+| The goal is met [phone](interface/goal-phone.png) [desktop](interface/goal-desktop.png) | the key Win, the only white one. End turn stays where it is. Own land lights up. The plate says so until the first own action, not again in this match: [two turns later](interface/goal-on-phone.png), [desktop](interface/goal-on-desktop.png) | Win: the match is won. End turn: plays on |
 | The rival's turn [phone](interface/rival-phone.png) [desktop](interface/rival-desktop.png) | an edge 4 wide in his colour, stones along his way, the tile he took. The plate says that he moves, the main key is Faster | Faster or the planet: faster. Drag: the camera stops following |
 | Something was lost [phone](interface/lost-phone.png) [desktop](interface/lost-desktop.png) | up to three keys with `rubble` in the row, behind what can act: 1 unit, 3 tiles, 1 base | key: the planet turns there, the plate says what it was. Away with the first own action |
 | Win [phone](interface/win-phone.png) [desktop](interface/win-desktop.png) | planet, receipt | again, hard, map as the next step. Anywhere while it is printed: all of it. The planet: turns |
@@ -269,7 +269,7 @@ Everything the game writes. Short, small words, two short sentences at most. One
 | Planets | what one finds there, `docs/play.md`, "The planets". Their cards and all that the ring says stand there and in `crates/rules/levels` |
 | Columns outside a match | Play, Hard, Free, Map, Again, Easier, Learn |
 | Keys of a match | End turn, Undo, Faster, Rank 1 to 3, Base, Build, Skills, Unit, Tower, High tower, Panels, Drill, Move again, 2 units, 3 tiles, 1 base |
-| End turn, the goal is met | Win |
+| The goal is met | Win. The plate: You can win. Win now, or play on until the whole planet is yours. |
 | The turn of a rival | Blue. He moves now. |
 | Win, loss | {name} is yours, {name} is yellow, {name} is green, {name} is blue. Wider than w − 20: the name in a line of its own |
 | Score | Turns 11, good is 9. Units lost 2. Bases lost 0. Score. Coin. You get / In 9 turns it is worth more. / With no unit lost it is worth more. / With no base lost it is worth more. |
@@ -307,11 +307,11 @@ Everything the game writes. Short, small words, two short sentences at most. One
 
 | Spoken for people who do not see, never drawn | |
 |---|---|
-| Things | Undo, End turn, Faster, Pause, Move again, Unit, Rank up, Ore, Energy, Unit lost, Land lost, Base moved, Skills, Size, Rivals, Sharp, Number, Another planet, Back, Coins, 3 of 37 |
+| Things | Undo, End turn, Win, Faster, Pause, Move again, Unit, Rank up, Ore, Energy, Unit lost, Land lost, Base moved, Skills, Size, Rivals, Sharp, Number, Another planet, Back, Coins, 3 of 37 |
 | Tiles | land, base, panels, drill, tower, high tower, spires, unit, rank 1 to 3; free, yours, yellow, green, blue; can move, can build, can be taken, guarded, needs rank 2, nobody gets in, goes dark, lost, without energy, takes 1 energy, chosen |
 | Skills | learnt, can be learnt, too dear, needs the skill before, not found; yellow has it, green has it, blue has it |
 | Planets | open, won, won hard, closed; gives {what} |
-| News | Turn 3; Turn of blue; blue: 7 land, 2 units; lost 1 unit; Goal: 5 of 12 land; End turn wins. All that the ring says |
+| News | Turn 3; Turn of blue; blue: 7 land, 2 units; lost 1 unit; Goal: 5 of 12 land; You can win. All that the ring says |
 
 Prices on columns: big on a phone, else small. Heads: big. Numbers of the store, keys and plates: small. Lines: always small. Contrast: night on glacier 6 to 1, snow on glacier 3 to 1, so no words in snow there.
 
@@ -325,5 +325,5 @@ Prices on columns: big on a phone, else small. Heads: big. Numbers of the store,
 - The ring while something moves, or twice about the same.
 - A number nobody can act on.
 - A sign, a word or a key for something no planet has given yet. Two places may name it: the dark tiles of the skills, and what a planet of the map gives.
-- Two things that call at once: when End turn is the next step or the ring speaks, all else is still.
+- Two things that call at once: when Win or End turn is the next step or the ring speaks, all else is still.
 - A white column before white land without the line of sky around it.

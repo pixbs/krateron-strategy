@@ -44,21 +44,21 @@ How they are drawn: `docs/interface.md`, "Marks on the ground". Picture: [phone]
 
 | Moment | On the planet | In the interface |
 |---|---|---|
-| The ring speaks | The planet turns to what it speaks of. Nothing hops | Columns are away. It stands at the left, its words beside it. A tap shows all letters, the next one goes on |
-| Nothing chosen | Over what is ready something hops, all else is still | End turn is quiet and counts what is still ready. A tap on the count goes to the next one |
-| A unit chosen | Two rings of night around it. Raised, sight, frame, guarded | Its name and one line. One column: rank up, with the price and "instead of moving" as a picture |
-| A base chosen | The realm gets its outline | Its name and one line. One column: unit, with the price. The tiles it may stand on are raised at once. A tap on one buys it. The base is one of them only after a tap on the column, so that two quick taps buy nothing |
-| An own empty tile chosen | Two rings of night. While a column is pressed, its ghost stands on the tile | Its name and one line. Up to three columns: tower, panels, drill, each with picture, price and what changes a turn |
-| An own tower chosen | Two rings of night, the tiles it guards are hatched | Its name and one line. One column: high tower |
-| Too dear | Nothing hops over the base | The column is down and keeps its price. A tap shakes it, and the line says what is missing |
+| The ring speaks | The planet turns to what it speaks of. Nothing hops | Keys are away. It stands at the left, its words beside it. A tap shows all letters, the next one goes on |
+| Nothing chosen | Over what is ready something hops, all else is still | End turn is quiet. A key for each unit that can act and each base that can buy, `Build` if only land can. A tap on one chooses it |
+| A unit chosen | Two rings of night around it. Raised, sight, frame, guarded | Its name and one line. One key: rank up, with the price |
+| A base chosen | The realm gets its outline | Its name and one line. One key: unit, with the price. The tiles it may stand on are raised at once. A tap on one buys it. The base is one of them only after a tap on the key, so that two quick taps buy nothing |
+| An own empty tile chosen | Two rings of night. While a key is pressed, its ghost stands on the tile | Its name and one line. Up to three keys: tower, panels, drill, each with picture and price. While one is pressed the plate says what changes a turn |
+| An own tower chosen | Two rings of night, the tiles it guards are hatched | Its name and one line. One key: high tower |
+| Too dear | Nothing hops over the base | The key is flat and keeps its price. A tap shakes it, and the line says what is missing |
 | A purchase would starve a unit | That unit shows a cracked light | The energy of next turn is below zero on the tag, the line says how many units go dark. Still allowed |
 | A tap that does nothing | | One line says why: guarded, too far, water, done for this turn |
 | Nothing left to do | The planet is calm | End turn fills with light. It is the only thing that moves |
-| The goal is met | The own land lights up from the base outwards | The same button says Win, and wins. The rules let him play on (R-VIC-05), a key for each of the two is still to come |
+| The goal is met | The own land lights up from the base outwards | A key Win of its own, away from End turn, as long as the goal is met: R-VIC-05. It is the only next step. The plate says `You can win` until the first own action, one time in a match. End turn plays on |
 | All land is his | | The match is won with the last tile, no button is needed |
 | A rival's thing tapped | The tiles his unit can reach, framed in his colour. Own units it can take show a target | Its name, and what takes it |
-| The rival's turn | The camera goes to each move. A line from start to end. Changed tiles flash once | The rival's colour owns the edge of the screen. Columns are away. A tap makes it faster. 8 seconds at most |
-| Something was lost | It breaks apart. A mark stays until the player acts | At most three columns: units, land, base moved. A tap goes there and the line says what it was |
+| The rival's turn | The camera goes to each move. A line from start to end. Changed tiles flash once | The rival's colour owns the edge of the screen. The only key is Faster. 8 seconds at most |
+| Something was lost | It breaks apart. A mark stays until the player acts | At most three keys: units, land, base moved. A tap goes there and the line says what it was |
 | A rival holds enough land | | A flag in his colour hangs from the bar, counted from his end, with his turns beside it, for as long as he holds it. The ring says each turn how many are left. In free play the line does |
 | The player holds enough land | | The line: hold it for 2 more turns. The first time the ring explains the signs behind the flag |
 | A base founds itself | It rises from the ground, stones lie on its way | The line says why, and whether it is good or bad: his base fell, his land is cut in two, yours is |
@@ -381,7 +381,7 @@ In the pause, and from the map. One page for each thing: a small real scene that
 | Skills | A planet you win gives a skill for good. In a match you pay ore to learn it. Each one makes the next dearer. | The closed gate |
 | Bases | Rank 2 can take a base. A new one is founded where a tile is free. Land that is cut off founds its own. | The other leader |
 | Towers | A tower guards its tile and your tiles beside it: rank 1 and 2 stay out. A high tower stops all, for 3 energy a turn. With no energy left it stops nobody. | 40 or 44, or free play |
-| Win and lose | Hold land up to the flag, on most planets for 3 turns. Or leave no rival a base. You lose when a rival does it, or when no land is left for your base. | First steps |
+| Win and lose | Hold land up to the flag, mostly for 3 turns, or leave no rival a base: then win or play on. You lose when a rival does it, or when no base is left to you. | First steps |
 
 ## Free play
 

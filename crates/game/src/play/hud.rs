@@ -87,6 +87,16 @@ impl Zones {
         if self.upright { [8, self.top + 32, self.width - 16] } else { [128, 9, self.width - 260] }
     }
 
+    /// The key Win, away from the end of the turn: below the bar of land, or in the lower left corner.
+    fn win(&self) -> Place {
+        let high = 38.max((44.0 / self.points).ceil() as i32);
+        if self.upright {
+            [8, self.top + 58, self.width - 16, high]
+        } else {
+            [10, self.height - 10.max(self.bottom) - high, 110, high]
+        }
+    }
+
     pub fn sign(&self, name: &str) -> &'static Sprite {
         sprite(if self.big { Sheet::SignsBig } else { Sheet::Signs }, name)
     }
@@ -127,6 +137,8 @@ pub(crate) struct View<'a> {
 pub(crate) enum Press {
     Undo,
     End,
+    /// The goal is met, and that is enough.
+    Win,
     Pause,
     /// The turn of a rival goes by faster.
     Faster,
@@ -181,6 +193,7 @@ impl Stand {
 #[derive(Default)]
 struct Keys {
     main: Vec<Stand>,
+    win: Option<Stand>,
     row: Vec<Stand>,
 }
 
@@ -199,7 +212,8 @@ impl Keys {
     fn laid(&self, zones: &Zones) -> Vec<(&Stand, Place)> {
         let places = self.places(zones, "");
         let main = self.main.iter().zip(places.main).rev();
-        main.chain(self.row.iter().zip(places.row)).collect()
+        let win = self.win.iter().map(|stand| (stand, zones.win()));
+        main.chain(win).chain(self.row.iter().zip(places.row)).collect()
     }
 }
 
@@ -339,20 +353,18 @@ impl View<'_> {
             return Keys::default();
         }
         if !self.own_turn() {
-            return Keys { main: vec![Stand::new("twice", "Faster", Press::Faster)], row: Vec::new() };
+            return Keys { main: vec![Stand::new("twice", "Faster", Press::Faster)], ..Keys::default() };
         }
         let row = match self.chosen {
             Some(chosen) => self.purchases(chosen),
             None => self.things(if zones.upright { 7 } else { 12 }),
         };
-        // Until the win has a key of its own the end of the turn takes it.
-        let (sign, word) =
-            if self.game.answers().forecast.wins { ("win", "Win") } else { ("end", "End turn") };
-        let next = word == "Win" || self.is_done();
-        let look = if next { Look::Next } else { Look::Ready };
-        let end = Stand { word: word.into(), look, ..Stand::new(sign, "End turn", Press::End) };
+        let wins = self.game.answers().forecast.wins;
+        let win = wins.then(|| Stand { look: Look::Next, ..Stand::new("win", "Win", Press::Win) });
+        let look = if !wins && self.is_done() { Look::Next } else { Look::Ready };
+        let end = Stand { look, ..Stand::new("end", "End turn", Press::End) };
         let undo = self.game.can_undo().then(|| Stand::new("undo", "Undo", Press::Undo));
-        Keys { main: undo.into_iter().chain([end]).collect(), row }
+        Keys { main: undo.into_iter().chain([end]).collect(), win, row }
     }
 
     /// Where these words stand: above the keys.
@@ -469,9 +481,14 @@ pub(crate) struct Hud {
     now: f64,
 }
 
-/// The main key, Undo and the row have their own numbers, so that Undo moves none of them.
+/// The main key, Undo, Win and the row have their own numbers, so that none moves another.
 fn number(at: usize, keys: &Keys) -> usize {
-    if at < keys.main.len() { at } else { at - keys.main.len() + 2 }
+    let (main, win) = (keys.main.len(), usize::from(keys.win.is_some()));
+    match at {
+        _ if at < main => at,
+        _ if at < main + win => 2,
+        _ => at - main - win + 3,
+    }
 }
 
 impl Hud {
@@ -479,9 +496,8 @@ impl Hud {
     pub fn step(&mut self, view: &View, zones: &Zones, seconds: f64, still: bool) -> bool {
         self.now += seconds * 1000.0;
         let keys = view.keys(zones);
-        let mut wanted = vec![None; 2];
-        wanted.resize(2 + keys.row.len(), None);
-        for (i, stand) in keys.main.iter().rev().chain(&keys.row).enumerate() {
+        let mut wanted = vec![None; 3 + keys.row.len()];
+        for (i, stand) in keys.main.iter().rev().chain(&keys.win).chain(&keys.row).enumerate() {
             wanted[number(i, &keys)] = Some(stand.press);
         }
         // Nothing is under the pointer any more if another key stands there.
@@ -663,12 +679,27 @@ pub(crate) const SCENES: &[Scene] = &[
         let hand = Hand { chosen: Some(Chosen::Tile(39)), buying: Some(Purchase::Tower), ..Hand::default() };
         Box::new(Play::holding(game(&state, None), hand))
     }),
-    ("goal", || {
-        let state = "sides red blue\nred 2 3 5 6 8 36-42 66 87\nblue 15 34 35\nbase 34 40\ndrill 37\npanels 6\n\
-                     store 40 6 9\nstreak 2 0 0 0\nred rank1 8! 41! 66!\nred rank2 42!";
-        Box::new(Play::scene(game(state, Some(38))))
+    ("goal", || Box::new(Play::scene(met()))),
+    ("goal-on", || {
+        let mut game = met();
+        for _ in 0..2 {
+            game.send(Command::End).expect("the player goes on");
+            while game.rival().is_some() {}
+            // Blue has taken a tile, red takes one for it.
+            let claims = |from: &TileId| Some((*from, *game.answers().ways(*from)?.claim.first()?));
+            let (from, to) = game.answers().useful.units.iter().find_map(claims).expect("land is left");
+            game.send(Command::Move { from, to }).expect("the unit can go there");
+        }
+        Box::new(Play::scene(game))
     }),
 ];
+
+/// The goal is met in this turn.
+fn met() -> Match {
+    let state = "sides red blue\nred 2 3 5 6 8 36-42 66 87\nblue 15 34 35\nbase 34 40\ndrill 37\npanels 6\n\
+                 store 40 6 9\nstreak 2 0 0 0\nred rank1 8! 41! 66!\nred rank2 42!";
+    game(state, Some(38))
+}
 
 #[cfg(test)]
 mod tests {
@@ -676,6 +707,7 @@ mod tests {
 
     use super::*;
     use crate::play::stage::{Room, Stage};
+    use crate::play::table::Table;
 
     const READY: &str = "red rank1 8 41!\nred rank2 42";
     const PHONE: Screen = Screen { width: 780, height: 1688, density: 2.0, covered: [47.0, 0.0, 34.0, 0.0] };
@@ -788,6 +820,34 @@ mod tests {
         assert_eq!(look(2, done), (0, Look::Next));
         assert_eq!(look(9, done), (1, Look::Ready));
         assert_eq!(look(2, READY), (2, Look::Ready));
+    }
+
+    #[test]
+    fn nobody_wins_by_the_end_of_a_turn_and_playing_on_costs_nothing() {
+        // Without a unit nothing is lost either.
+        let first = "sides red blue\ngoal land 40 turns 1\nred 2 3 5 6 8 36-42 66 87\nblue 15 34 35\n\
+                     base 34 40\npanels 6\nstore 40 6 9";
+        let open = || {
+            let mut table = Table::on(PHONE, None, Play::scene(game(first, None)));
+            // One turn is good, so that each one more takes something.
+            table.shared.levels.iter_mut().for_each(|level| level.par = Some(1));
+            table
+        };
+        let offers =
+            |table: &Table| table.play.line.said().iter().any(|said| said.starts_with("You can win"));
+        let mut at_once = open();
+        assert!(offers(&at_once));
+        at_once.column("Win");
+        assert_eq!(at_once.shared.save.best.values().collect::<Vec<_>>(), [&100]);
+
+        let mut later = open();
+        for _ in 0..3 {
+            later.column("End turn");
+            assert_eq!(later.game().winner(), None);
+            assert!(later.control("Win").is_some() && !offers(&later));
+        }
+        later.column("Win");
+        assert_eq!(later.shared.save.best, at_once.shared.save.best);
     }
 
     #[test]

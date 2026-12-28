@@ -122,7 +122,7 @@ impl Table {
                 self.play.act(&mut self.shared, Some(command));
                 self.wait();
             }
-            Command::End => return self.column("End turn"),
+            Command::End => return self.end(),
         }
         if self.runs() {
             assert!(*self.game().state() == wanted, "{command:?} is done");
