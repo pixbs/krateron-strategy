@@ -5,7 +5,7 @@ use std::f64::consts::PI;
 use kit::plate::Told;
 use kit::{Picture, Tone, key};
 use planet::Frame as Space;
-use rules::{FREE, Free, Level, campaign};
+use rules::{FREE, Free, Level, Skill, campaign};
 
 use crate::match_::Match;
 use crate::play::hud::Zones;
@@ -142,8 +142,8 @@ pub(crate) enum Go {
     },
     /// The match that was left.
     Left,
-    /// The guide. The place it was opened from waits as it is.
-    Guide,
+    /// The guide, at the page of a skill or at the newest one. The place it was opened from waits as it is.
+    Guide(Option<Skill>),
     /// To the place that waits.
     Back,
 }
@@ -160,7 +160,7 @@ pub(crate) fn open(go: Go, shared: &Shared) -> Box<dyn Place> {
         Go::Far => Box::new(map::Map::far(shared)),
         Go::Play { level, hard } => Box::new(play::Play::start(level, hard)),
         Go::Left => Box::new(play::Play::left()),
-        Go::Guide => Box::new(guide::Guide::default()),
+        Go::Guide(thing) => Box::new(guide::Guide::at(thing)),
     }
 }
 

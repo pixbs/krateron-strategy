@@ -221,7 +221,7 @@ impl Pause {
         let settings = &mut shared.save.settings;
         match item {
             Item::Map => return Paused::Go(Go::Map),
-            Item::Guide => return Paused::Go(Go::Guide),
+            Item::Guide => return Paused::Go(Go::Guide(None)),
             Item::Play => {
                 *self = Pause::default();
                 return Paused::Held;
