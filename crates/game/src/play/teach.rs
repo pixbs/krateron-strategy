@@ -765,7 +765,7 @@ mod tests {
             let told = first(scene, heard);
             assert!(told.as_ref().is_some_and(|told| told.starts_with(words)), "{scene}, {heard}: {told:?}");
         };
-        begins("talk", "", "All planets once");
+        begins("talk", "", &words("start")[0]);
         begins("talk-dark", "", "That light is gone.");
         begins("talk-base", "", "Blue wins next turn.");
     }
