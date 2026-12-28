@@ -91,6 +91,12 @@ impl Maker {
         self
     }
 
+    /// The same tile from the ground of one who is on his way, which goes over its border little by little.
+    pub(super) fn from(&mut self, ground: Ground) -> &mut Self {
+        self.ground = ground;
+        self
+    }
+
     /// A new number for a top. Pieces of one top on two tiles share one.
     pub fn number(&mut self) -> u16 {
         self.number = self.number % 65_000 + 1;

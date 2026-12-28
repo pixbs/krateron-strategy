@@ -12,6 +12,7 @@ pub mod moving;
 pub mod net;
 pub mod panels;
 mod plans;
+pub mod run;
 pub mod sea;
 pub mod sphere;
 pub mod spires;
@@ -172,6 +173,15 @@ impl Globe {
         let below = |s: &Stand| (s.kind, s.side);
         let same = stands.iter().map(below).eq(self.stands.iter().map(below)) && (passing || !self.passing);
         self.acts.change([&self.stands, &stands], &moves);
+        for step in self.moves.iter().filter(|_| self.squads) {
+            if let Move::Walk { way, rank, goes, .. } = step
+                && let Some(to) = way.last()
+                && stands[*to].unit.is_some()
+                && self.stands[*to].unit.is_none()
+            {
+                self.acts.come(*to, run::came(&self.world, &self.moves, way, *rank, *goes));
+            }
+        }
         for (site, stand) in self.world.sites.iter_mut().zip(&stands) {
             site.unit = stand.unit;
         }
