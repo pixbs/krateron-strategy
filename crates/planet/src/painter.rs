@@ -103,7 +103,7 @@ impl Field<u8> {
         for (y, row) in picture.tones.chunks_exact_mut(width).enumerate() {
             let from = self.at(0, self.height - 1 - y as i32);
             for (tone, colour) in row.iter_mut().zip(&self.cells[from..from + width]) {
-                *tone = Tone::ALL[usize::from(*colour & 7)];
+                *tone = steps::tone(*colour);
             }
         }
         picture

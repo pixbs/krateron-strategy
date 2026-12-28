@@ -3,7 +3,8 @@
 
 use crate::{Camera, Detail, Vec3};
 
-/// What a builder paints with: the four tones, or the colour of the side that owns the tile.
+/// What a builder paints with: the four tones of basalt, the colour of the side that owns the tile, or the four tones of
+/// the five races. The number of a tone is its place in the palette.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 #[repr(u8)]
 pub enum Colour {
@@ -12,10 +13,24 @@ pub enum Colour {
     Glacier,
     Snow,
     Owner,
+    Dusk = 8,
+    Steel,
+    Pale,
+    Frost,
 }
 
 impl Colour {
-    pub const ALL: [Colour; 5] = [Colour::Night, Colour::Shade, Colour::Glacier, Colour::Snow, Colour::Owner];
+    pub const ALL: [Colour; 9] = [
+        Colour::Night,
+        Colour::Shade,
+        Colour::Glacier,
+        Colour::Snow,
+        Colour::Owner,
+        Colour::Dusk,
+        Colour::Steel,
+        Colour::Pale,
+        Colour::Frost,
+    ];
 }
 
 /// Parts of a building that change with the distance.

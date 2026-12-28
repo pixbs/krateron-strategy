@@ -1,10 +1,10 @@
 //! Lines, windows and drawings: made of whole pixels, over everything that does not hide them.
 
-use crate::look::{Look, RIM, THERE, WAY};
+use crate::look::{Look, RIM, WAY};
 use crate::maths::{floor, fract};
 use crate::scene::Part;
 use crate::sight::Sight;
-use crate::steps::{Field, GLACIER, NIGHT, SHADE, SNOW, colour};
+use crate::steps::{Field, GLACIER, NIGHT, SHADE, SNOW, TONE, colour};
 use crate::{Line, Stamp, Vec3};
 
 /// What the lines are drawn over.
@@ -80,10 +80,10 @@ impl Canvas<'_> {
         }
         let i = self.looks.at(x, y);
         let l = self.looks.cells[i];
-        if l.is & (THERE | RIM | WAY) != THERE || l.high() > 0.1 || (l.high() < -1.) != sea {
+        if l.is == 0 || l.is & (RIM | WAY) != 0 || l.high() > 0.1 || (l.high() < -1.) != sea {
             return;
         }
-        self.out.cells[i] = match self.inked.cells[i] & 7 {
+        self.out.cells[i] = match self.inked.cells[i] & TONE {
             SHADE if !sea => return, // a black line would tie a tower to its shadow
             SHADE => NIGHT,
             SNOW => GLACIER,
@@ -163,7 +163,7 @@ impl Canvas<'_> {
     fn lost(&self, sight: &Sight, i: usize) -> bool {
         let look = self.looks.cells[i];
         let solid = look.is != 0 && sight.scene.planet.materials[look.material()].part == Part::Mast;
-        !solid && (i - 1..i + 2).filter(|k| self.inked.cells[*k] & 7 == NIGHT).count() > 1
+        !solid && (i - 1..i + 2).filter(|k| self.inked.cells[*k] & TONE == NIGHT).count() > 1
     }
 
     pub fn panes(&mut self, sight: &Sight, panes: &[crate::Pane]) {

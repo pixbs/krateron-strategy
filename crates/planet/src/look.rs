@@ -10,7 +10,8 @@ use crate::solid::{Drawn, Needle, SMALL, Solids};
 use crate::steps::Field;
 use crate::{Colour, Face, Mesh, Vec3};
 
-/// One pixel. `is` holds the tone in its lowest three bits, the way the face looks in the next two, then the marks below.
+/// One pixel. `is` holds the tone in its lowest four bits, the way the face looks in the next two, then the marks below.
+/// Only the sky is 0: every top has a mark, every other face a way.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub struct Look {
     pub is: u16,
@@ -22,22 +23,22 @@ pub struct Look {
     pub from: u16,
 }
 
-pub const WALL: u16 = 1 << 3;
-pub const SLOPE: u16 = 2 << 3;
-pub const WAY: u16 = 3 << 3;
-pub const LIT: u16 = 1 << 5;
-pub const JOINTS: u16 = 1 << 6;
-pub const TOP: u16 = 1 << 7;
-pub const OPEN: u16 = 1 << 8;
-pub const RIM: u16 = 1 << 9;
-pub const SHINES: u16 = 1 << 10;
-pub const LOOSE: u16 = 1 << 11;
-pub const NEAR: u16 = 1 << 12;
-pub const HOT: u16 = 1 << 13;
+/// The bits of the tone.
+pub const TONE: u16 = 15;
+pub const WALL: u16 = 1 << 4;
+pub const SLOPE: u16 = 2 << 4;
+pub const WAY: u16 = 3 << 4;
+pub const LIT: u16 = 1 << 6;
+pub const JOINTS: u16 = 1 << 7;
+pub const TOP: u16 = 1 << 8;
+pub const OPEN: u16 = 1 << 9;
+pub const RIM: u16 = 1 << 10;
+pub const SHINES: u16 = 1 << 11;
+pub const LOOSE: u16 = 1 << 12;
+pub const NEAR: u16 = 1 << 13;
+pub const HOT: u16 = 1 << 14;
 /// A dark wall, or a top whose joints end open.
-pub const DARK: u16 = 1 << 14;
-/// Set wherever there is anything but the sky.
-pub const THERE: u16 = 1 << 15;
+pub const DARK: u16 = 1 << 15;
 
 impl Look {
     pub fn has(self, mark: u16) -> bool {
@@ -103,7 +104,7 @@ pub fn paint(
                 }
                 if look.has(OPEN) {
                     let lit = plane.turned && sun.mostly_lit(plane.sunspot(parts));
-                    look.is &= !(LIT | 7);
+                    look.is &= !(LIT | TONE);
                     look.is |= tone(&sight.scene.planet.materials[look.material()].top, lit) | mark(lit, LIT);
                 }
             }
@@ -241,8 +242,7 @@ fn paint_face(sight: &Sight, sun: &ShadowMap, face: &Face, height: f32) -> Look 
     }
     let dark = way == WALL && !m.loose && !shines;
     Look {
-        is: THERE
-            | tone_
+        is: tone_
             | way
             | mark(lit, LIT)
             | mark(joints, JOINTS)

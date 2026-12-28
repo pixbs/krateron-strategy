@@ -1,4 +1,4 @@
-//! Draws the planet: a [`Scene`] of meshes goes in, a picture in eight colours comes out.
+//! Draws the planet: a [`Scene`] of meshes goes in, a picture in twelve colours comes out.
 //!
 //! The steps, one module each: `solid` finds the face that each pixel shows, `shadow` looks from the sun, `look` paints
 //! the faces, `steps` works over the whole picture, `lines` draws what is one pixel wide. Rows are counted from below,

@@ -1,6 +1,7 @@
-//! One small picture in eight colours. Planet and interface share it, so they share its pixels.
+//! One small picture in twelve colours. Planet and interface share it, so they share its pixels.
 
-/// The four tones and the four sides: `art/basalt/STYLE.md`, section 4. There is no other colour.
+/// The four tones of basalt, the four sides, and four tones only for buildings of the five races: `art/basalt/STYLE.md`,
+/// section 4. There is no other colour.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 #[repr(u8)]
 pub enum Tone {
@@ -12,10 +13,14 @@ pub enum Tone {
     Yellow,
     Green,
     Blue,
+    Dusk,
+    Steel,
+    Pale,
+    Frost,
 }
 
 impl Tone {
-    pub const ALL: [Tone; 8] = [
+    pub const ALL: [Tone; 12] = [
         Tone::Night,
         Tone::Shade,
         Tone::Glacier,
@@ -24,6 +29,10 @@ impl Tone {
         Tone::Yellow,
         Tone::Green,
         Tone::Blue,
+        Tone::Dusk,
+        Tone::Steel,
+        Tone::Pale,
+        Tone::Frost,
     ];
 
     /// The colour of a side: 0 red, 1 yellow, 2 green, 3 blue.
@@ -33,7 +42,7 @@ impl Tone {
 }
 
 /// Red, green, blue of each [`Tone`].
-pub const PALETTE: [[u8; 3]; 8] = [
+pub const PALETTE: [[u8; 3]; 12] = [
     [0x0c, 0x0a, 0x1e],
     [0x36, 0x3a, 0x82],
     [0x5f, 0x98, 0xa8],
@@ -42,6 +51,10 @@ pub const PALETTE: [[u8; 3]; 8] = [
     [0xff, 0xc2, 0x2e],
     [0x35, 0xcf, 0x6e],
     [0x1f, 0x7d, 0xff],
+    [0x21, 0x1f, 0x50],
+    [0x4a, 0x68, 0x96],
+    [0x8f, 0xba, 0xc4],
+    [0xc3, 0xdc, 0xdf],
 ];
 
 /// Tones row by row, from the upper left.

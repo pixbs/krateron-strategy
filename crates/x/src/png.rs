@@ -1,4 +1,4 @@
-//! Writes a picture as PNG: eight colours, four bits a pixel, not compressed.
+//! Writes a picture as PNG: twelve colours, four bits a pixel, not compressed.
 
 use kit::{PALETTE, Picture};
 
