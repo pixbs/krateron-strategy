@@ -16,6 +16,8 @@ const PIXELS: usize = (WIDTH * HEIGHT) as usize;
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Who {
     Ring,
+    Pilot,
+    Hood,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -119,18 +121,44 @@ struct Figure {
 }
 
 /// In the order of [`Who`].
-static FIGURES: [Figure; 1] = [Figure {
-    poses: LazyLock::new(|| Poses::unpack(include_bytes!("../sprites/characters/ring.bin"))),
-    rest: 6,
-    half: 25,
-    high: 16.0,
-    bend: 7.0,
-    seed: 3,
-    upright: false,
-    lifted: 0,
-    wave: ring_wave,
-    moves: ring_moves,
-}];
+static FIGURES: [Figure; 3] = [
+    Figure {
+        poses: LazyLock::new(|| Poses::unpack(include_bytes!("../sprites/characters/ring.bin"))),
+        rest: 6,
+        half: 25,
+        high: 16.0,
+        bend: 7.0,
+        seed: 3,
+        upright: false,
+        lifted: 0,
+        wave: ring_wave,
+        moves: ring_moves,
+    },
+    Figure {
+        poses: LazyLock::new(|| Poses::unpack(include_bytes!("../sprites/characters/pilot.bin"))),
+        rest: 2,
+        half: 33,
+        high: 13.0,
+        bend: 5.0,
+        seed: 5,
+        upright: false,
+        lifted: 5,
+        wave: pilot_wave,
+        moves: pilot_moves,
+    },
+    Figure {
+        poses: LazyLock::new(|| Poses::unpack(include_bytes!("../sprites/characters/hood.bin"))),
+        rest: 8,
+        half: 18,
+        high: 7.0,
+        bend: 3.0,
+        seed: 2,
+        upright: false,
+        lifted: 3,
+        wave: hood_wave,
+        moves: hood_moves,
+    },
+];
 
 /// A clear tone: round standing waves.
 fn ring_wave(q: f64, t: f64) -> f64 {
@@ -156,6 +184,45 @@ fn ring_moves(play: &mut Play, now: &Now) -> usize {
             lean * 3 + turns(play, if speaks { 2 } else { 6 })
         }
     }
+}
+
+/// A radio: dense, and cut off at the top.
+fn pilot_wave(q: f64, t: f64) -> f64 {
+    (0.16 + chance(q * 3.7 + (t * 11.0).floor() * 5.3)).min(0.72)
+}
+
+/// Its head turns and nods on some words: level and nodding × five turns.
+fn pilot_moves(play: &mut Play, now: &Now) -> usize {
+    let speaks = now.speech.loud.is_some();
+    let beat = |fast, slow| now.seconds / if speaks { fast } else { slow };
+    match now.mood {
+        Mood::Glad => swing(beat(0.13, 0.5), 5),
+        Mood::Low => swing(beat(0.7, 1.9), 3),
+        _ => {
+            let sways = whole((now.seconds * 0.6).sin() * 1.4) + 2;
+            let to = if speaks { pick(now.seconds / 0.9, 5) } else { sways as usize };
+            let nods = speaks && now.speech.words % 3 == 1;
+            play.lean(2, to, if speaks { 2 } else { 4 }) + if nods { 5 } else { 0 }
+        }
+    }
+}
+
+/// A whisper: single needles, silence between them.
+fn hood_wave(q: f64, t: f64) -> f64 {
+    let high = chance(q * 2.3 + (t * 8.0).floor() * 3.1);
+    if high > 0.56 { high } else { high * 0.16 }
+}
+
+/// Its cloth moves in the wind, its face turns in the shadow: three turns × eight steps of the wind.
+fn hood_moves(play: &mut Play, now: &Now) -> usize {
+    let every = if now.mood == Mood::Low { 4 } else { 2 };
+    play.turn += usize::from(play.count.is_multiple_of(every));
+    let wind = play.turn % 8;
+    if now.mood != Mood::Calm {
+        return wind;
+    }
+    let to = if now.speech.loud.is_some() { pick(now.seconds / 1.4, 3) } else { 1 };
+    play.lean(1, to, 3) * 8 + wind
 }
 
 /// Where a character is in its movement.
