@@ -4,6 +4,8 @@ Version 1.1 showed a planet from far away and said almost nothing. It was hard t
 
 **The story in one breath.** One light ran through all planets, and every column sang. It broke into four colours. The player leads the red one from planet to planet. Each planet gives one thing back.
 
+The campaign to come, six short stories, who says what and why a planet is fought for: [story.md](story.md).
+
 ## The loop
 
 What the player has to understand, in this order, by playing it.
