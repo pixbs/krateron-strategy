@@ -233,10 +233,9 @@ pub struct Head {
 impl Head {
     /// In units.
     pub(crate) const RADIUS: f32 = 1.12;
-    /// In pixels, or its lines run together.
-    pub(crate) const LEAST: f32 = 3.2;
-    /// The same on the whole planet, where a tile is small and only the head tells the rank.
-    pub(crate) const FAR: f32 = 4.2;
+    /// In pixels: twelve across, so that a line is never thinner than two. On the whole planet too, where a tile is small
+    /// and only the head tells the rank.
+    pub(crate) const LEAST: f32 = 5.85;
 }
 
 /// Faces one after the other that stand on one tile and are seen from equally far away.

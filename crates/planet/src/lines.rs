@@ -214,13 +214,14 @@ impl Canvas<'_> {
                 State::Fallen => [SHADE, SHADE],
                 State::New => [SNOW, SNOW],
             };
-            let radius = radius * head.wide;
-            let snow = y - floor(radius + 0.15);
-            let y = y - floor((2. * radius + 1.) * head.sunk + 0.5);
+            let (wide, thick) = size(radius * head.wide);
+            let snow = y - wide / 2;
+            let y = y - floor(wide as f32 * head.sunk + 0.5);
             // on the colour of its side, as on land that is just taken or on the head behind it, it would be gone without
             // an edge
             let done = head.state == State::Done;
-            for ([right, up], _) in disc(radius + 1., head.rank, done).filter(|_| head.state == State::Ready)
+            for ([right, up], _) in
+                disc((wide + 2, thick), head.rank, done).filter(|_| head.state == State::Ready)
             {
                 let (x, y) = (x + right, y + up);
                 if self.near.holds(x, y) && near >= self.near.cells[self.near.at(x, y)] {
@@ -231,7 +232,9 @@ impl Canvas<'_> {
                     }
                 }
             }
-            for ([right, up], on) in disc(radius, head.rank, done).filter(|([_, up], _)| y + up >= snow) {
+            for ([right, up], on) in
+                disc((wide, thick), head.rank, done).filter(|([_, up], _)| y + up >= snow)
+            {
                 let (x, y) = (x + right, y + up);
                 if !self.near.holds(x, y) {
                     continue;
@@ -254,17 +257,36 @@ impl Canvas<'_> {
 /// So much nearer than its neck a head lies: his own mantle and spear do not cut it.
 const BEFORE: f32 = 6.;
 
-/// The pixels of a disc, right of and above its middle, and whether one belongs to a line of its rank. The lines follow
-/// the round and end a pixel inside it. `done`: two pixels, or three lines on a dark head look like those on a bright one.
-fn disc(radius: f32, rank: u8, done: bool) -> impl Iterator<Item = ([i32; 2], bool)> {
-    let (reach, last) = (floor(radius + 0.15), i32::from(rank) - 1);
-    let all = (-reach..=reach).flat_map(move |y| (-reach..=reach).map(move |x| [x, y]));
-    all.filter(move |[x, y]| ((x * x + y * y) as f32).sqrt() <= radius + 0.15).map(move |[x, y]| {
-        let round = floor((radius * radius - (x * x) as f32).max(0.).sqrt() - 1.);
-        // on the smallest head three short lines would look like two
-        let high = if radius > Head::LEAST { round.max(1) } else { 2 };
-        let high = if done { (high - 1).max(1) } else { high };
-        ([x, y], x.abs() <= last && (x + last) % 2 == 0 && y.abs() <= high)
+/// Pixels across a head and across a line on it: between a sixth and an eighth of the head at every size, so that it
+/// always looks the same. Both are odd or both even, or no line would lie in the middle.
+fn size(radius: f32) -> (i32, i32) {
+    let raw = 2. * radius + 0.3;
+    let line = floor(raw / 7. + 0.5).max(1);
+    let wide = floor(raw + 0.5).clamp(6 * line, 8 * line);
+    (if (wide - line) % 2 == 0 { wide } else { (wide + 1).min(8 * line - line % 2) }, line)
+}
+
+/// The pixels of a disc, right of and above its middle, and whether one belongs to a line of its rank. The lines are as
+/// far from each other as they are wide, follow the round and end within it. `done`: a little shorter, or three lines
+/// on a dark head look like those on a bright one.
+fn disc((wide, line): (i32, i32), rank: u8, done: bool) -> impl Iterator<Item = ([i32; 2], bool)> {
+    let (low, high) = (-(wide / 2), (wide - 1) / 2);
+    // of an even disc the middle lies between two pixels
+    let mid = (low + high) as f32 / 2.;
+    let radius = wide as f32 / 2.;
+    let all = (low..=high).flat_map(move |y| (low..=high).map(move |x| [x, y]));
+    let away = move |v: i32| v as f32 - mid;
+    let last = i32::from(rank) - 1;
+    all.filter(move |[x, y]| away(*x).hypot(away(*y)) <= radius).map(move |[x, y]| {
+        let on = (0..=last).any(|k| {
+            let at = ((2 * k - last) * line) as f32;
+            let half = line as f32 / 2.;
+            let far = at.abs() + half - 0.5;
+            let long =
+                (radius * radius - far * far).max(0.).sqrt() - 0.6 * line as f32 - if done { 1. } else { 0. };
+            (away(x) - at).abs() < half && away(y).abs() <= long.max(1.)
+        });
+        ([x, y], on)
     })
 }
 
@@ -314,4 +336,27 @@ fn place(sight: &Sight, line: &Line, down: i32) -> Option<([End; 2], u8)> {
     let ends = [end(line.ends[0], line.along[0])?, end(line.ends[1], line.along[1])?];
     let tone = if owned { 3 + line.side } else { colour(line.colour as u8, tile.owner) };
     Some((ends, tone))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_rank_looks_the_same_on_a_head_of_any_size() {
+        for step in 0..150 {
+            let (wide, thick) = size(Head::LEAST + step as f32 * 0.1);
+            assert!((6 * thick..=8 * thick).contains(&wide) && thick >= 2, "{wide} wide, lines of {thick}");
+            for rank in 1..=3 {
+                let row: Vec<bool> = disc((wide, thick), rank, false)
+                    .filter(|([_, up], _)| *up == 0)
+                    .map(|(_, on)| on)
+                    .collect();
+                let runs: Vec<usize> = row.chunk_by(|a, b| a == b).map(<[bool]>::len).collect();
+                assert_eq!(runs.len(), 2 * usize::from(rank) + 1, "{wide} wide, rank {rank}: {runs:?}");
+                assert_eq!(runs[0], runs[runs.len() - 1], "{wide} wide, rank {rank}: not in the middle");
+                assert!(runs[1..runs.len() - 1].iter().all(|run| *run == thick as usize), "{runs:?}");
+            }
+        }
+    }
 }
