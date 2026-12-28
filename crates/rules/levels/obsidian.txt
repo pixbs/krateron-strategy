@@ -29,7 +29,7 @@ race blue keep
 rival blue short hostility 40
 goal land 60 turns 3
 stock red 8 5
-stock blue 1 5
+stock blue 0 5
 land 0-3 6 8-10 13 16 22-25 29-30 40 42-43 46
 red 0-1 10 16 22
 blue 8-9 29 42-43

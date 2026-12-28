@@ -175,6 +175,8 @@ impl Save {
             if moved {
                 terms.races = races(&level);
             }
+            // With `rules 5` these three start gentler.
+            let moved = moved || rules < 5 && !terms.hard && [31, 33, 47].contains(&id);
             let anew = moved || rules < 2 && had_guard(id, lines) || rules < 3 && had_towers(&level, lines);
             let lines = if anew { &[] } else { lines };
             self.playing = replay(Match::with(&level, terms), lines);
@@ -394,7 +396,7 @@ impl fmt::Display for Save {
         writeln!(f, "motion {}", self.settings.motion.map_or("system", word))?;
         writeln!(f, "rival {}", self.settings.rival)?;
         writeln!(f, "free {}", self.free.number())?;
-        writeln!(f, "rules 4")?;
+        writeln!(f, "rules 5")?;
         writeln!(f, "map 2")?;
         if !self.open.is_empty() {
             writeln!(f, "open{}", self.open.iter().map(|id| format!(" {id}")).collect::<String>())?;
@@ -580,6 +582,10 @@ mod tests {
             assert_eq!((old.best[&31], old.hard[&31], old.found()), (90, 80, vec![Skill::Rank2]));
             assert_eq!(read(4, planet.id).playing.unwrap().kept().len(), 1, "{}", planet.title);
         }
+        let text = |rules: u32, id: u32| format!("rules {rules}\nmatch {id}\nend\n.\n");
+        let kept = |rules, id| Save::read(&text(rules, id), &[]).playing.unwrap().kept().len();
+        assert_eq!([31, 32, 33, 47].map(|id| kept(4, id)), [0, 1, 0, 0], "three start gentler");
+        assert_eq!([31, 33, 47].map(|id| kept(5, id)), [1; 3]);
         assert_eq!(read(3, 4110001).playing.unwrap().kept().len(), 1, "free planets are the same");
     }
 

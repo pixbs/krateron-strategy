@@ -17,6 +17,8 @@ use crate::{Outcome, planet, screen};
 /// A match that is not over in so many turns stays open: on the map, and among greedy sides and in free play.
 const OPEN: u32 = 60;
 const MOST: u32 = 100;
+/// Turns that somebody new loses to learning.
+const LEARNING: u32 = 2;
 /// Who does nothing loses in so many turns.
 const IDLE: u32 = 40;
 /// The good bot needs so many turns at most.
@@ -55,6 +57,8 @@ enum Bot {
     Nobody,
     /// Does what is ready, in random order, until nothing is.
     Lights,
+    /// The same, after so many turns lost to learning.
+    Late,
     /// The greedy rival, but it knows a goal of ore or energy, and builds towers last.
     Good,
     /// The greedy rival, as all others are.
@@ -77,10 +81,12 @@ fn rows(galaxy: &str, opens: bool) -> Vec<Row> {
     let row = |who, bot, hard, skills, wins| Row { who, bot, hard, skills, wins };
     let mut rows = vec![row("nobody", Bot::Nobody, false, None, 0..=0)];
     if galaxy == "tuff" {
-        rows.extend([
-            row("lights", Bot::Lights, false, None, 80..=97),
-            row("good", Bot::Good, false, None, 0..=100),
-        ]);
+        // A newcomer wins here, on the first planet also after a slow start.
+        rows.push(row("lights", Bot::Lights, false, None, 95..=100));
+        if opens {
+            rows.push(row("lights, late", Bot::Late, false, None, 90..=100));
+        }
+        rows.push(row("good", Bot::Good, false, None, 0..=100));
     } else {
         // All other gifts lie in galaxies of which one may be left out.
         rows.push(row(
@@ -92,7 +98,8 @@ fn rows(galaxy: &str, opens: bool) -> Vec<Row> {
         ));
         if opens {
             // Who only follows the lights gets into a galaxy too.
-            rows.push(row("lights", Bot::Lights, false, Some(&HOME), 30..=95));
+            let wins = if galaxy == "obsidian" { 80..=100 } else { 30..=95 };
+            rows.push(row("lights", Bot::Lights, false, Some(&HOME), wins));
         }
     }
     rows.push(row("nobody", Bot::Nobody, true, None, 0..=0));
@@ -670,7 +677,7 @@ fn one_game(level: &Level, bot: Bot, seed: u32, most: u32) -> Played {
                         false => mind.choose(&state),
                     })
                 }
-                None if bot == Bot::Nobody => Command::End,
+                None if bot == Bot::Nobody || bot == Bot::Late && turns <= LEARNING => Command::End,
                 None => follow(&state, &mut random),
             };
             if let (None, Command::Learn(_, skill), true) = (rival, command, played.first.is_empty()) {
