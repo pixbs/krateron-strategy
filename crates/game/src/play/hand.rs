@@ -57,17 +57,7 @@ pub(crate) fn pays(game: &Match, at: TileId) -> bool {
 
 impl Hand {
     pub fn view<'a>(&self, game: &'a Match) -> View<'a> {
-        let own = |chosen: &Chosen| {
-            let (Chosen::Unit(at) | Chosen::Tile(at)) = *chosen;
-            game.state().tiles[at].side == Some(PLAYER)
-        };
-        View {
-            game,
-            chosen: self.chosen.filter(own),
-            buying: self.buying,
-            way: Way::Open,
-            kept: [None; MOST],
-        }
+        View { game, chosen: self.chosen, buying: self.buying, way: Way::Open, kept: [None; MOST] }
     }
 
     /// The chosen unit, whose it is and where it can go.

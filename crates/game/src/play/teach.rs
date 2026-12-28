@@ -513,7 +513,7 @@ mod tests {
 
     /// What each level adds: keys, numbers and signs. Nothing of it may be seen before.
     const NEW: [&[&str]; 10] = [
-        &["Undo", "End turn", "Win", "Pause", "lamp"],
+        &["Close", "Undo", "End turn", "Win", "Pause", "lamp"],
         &["Unit", "Ore", "ore"],
         &["target"],
         &["Rank up", "rank-1", "rank-2", "need-2"],

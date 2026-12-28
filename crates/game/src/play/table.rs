@@ -452,6 +452,37 @@ fn a_move_is_seen_and_the_next_tap_does_not_wait_for_it() {
 }
 
 #[test]
+fn close_lets_go_and_takes_nothing_back() {
+    let mut table = Table::new(3);
+    let unit = table.unit().unwrap();
+    let to = table.game().answers().ways(unit).unwrap().claim[0];
+    table.tile(unit);
+    table.tile(to);
+    let moved = table.game().state().clone();
+    let base = moved.tiles.iter().position(|tile| tile.cover == Cover::Base && tile.side == Some(PLAYER));
+    let foe = moved.tiles.iter().position(|tile| tile.unit.is_some_and(|unit| unit.side != PLAYER));
+    for at in [base, foe].into_iter().flatten() {
+        table.tile(at);
+        assert!(table.play.hand.chosen.is_some() && table.control("Undo").is_none());
+        let [x, y, ..] = table.control("Close").unwrap();
+        let (x, y) = table.place([x + 26, y + 12]);
+        for _ in 0..2 {
+            table.play.input(&mut table.shared, Input::Press { id: 1, x, y });
+            table.frame();
+            table.play.input(&mut table.shared, Input::Release { id: 1, x, y });
+            table.frame();
+        }
+        assert_eq!((table.play.hand.chosen, table.game().state()), (None, &moved));
+    }
+    table.tile(to);
+    assert!(table.play.hand.chosen.is_some());
+    table.play.input(&mut table.shared, Input::Key(Key::Undo));
+    assert_eq!((table.play.hand.chosen, table.game().state()), (None, &moved));
+    table.play.input(&mut table.shared, Input::Key(Key::Undo));
+    assert!(table.game().state().tiles[unit].unit.is_some());
+}
+
+#[test]
 fn a_tower_is_built_undone_lost_and_raised_with_a_finger() {
     let red = "allow unit rank2 rank3 panels drill tower high\nred 6 39-42\n\
                blue 63 65 66 73 88\nblue rank3 63\nstore 35 9 20";
