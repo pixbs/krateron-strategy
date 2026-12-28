@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The characters of Krateron</title>
+<style>
+:root{--night:#0c0a1e;--sky:#5f98a8;--snow:#eff9f7}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--snow);color:var(--night);font:17px/1.5 "Inter Tight",Inter,system-ui,sans-serif;overflow-x:clip}
+canvas{display:block;image-rendering:pixelated;width:100%}
+nav{position:sticky;top:0;z-index:2;background:var(--night);display:flex;gap:4px;padding-inline:12px}
+button{font:inherit;font-size:16px;font-weight:600;min-height:56px;padding:0 20px;border:0;background:none;color:var(--snow);cursor:pointer}
+#moods{display:flex;margin-left:auto}#moods button{padding:0 14px}nav button[aria-pressed=true]{background:var(--sky);color:var(--night)}
+nav button[aria-selected=true]{background:var(--snow);color:var(--night)}
+:focus-visible{outline:3px solid var(--night);outline-offset:-5px}nav :focus-visible{outline-color:var(--snow)}nav [aria-selected=true]:focus-visible{outline-color:var(--night)}
+.big{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;padding:12px}
+figure{margin:0;position:relative;width:calc((100% - 24px)/3);background:var(--sky)}
+h2{position:absolute;left:16px;top:12px;margin:0;font-size:22px;line-height:1.2;font-weight:650;pointer-events:none}
+.phones{display:grid;grid-template-columns:repeat(auto-fit,390px);justify-content:center;gap:24px;padding:40px 16px 72px}
+#turn canvas{cursor:grab;touch-action:pan-y}#turn canvas:active{cursor:grabbing}
+figure button{position:absolute;right:0;top:0;color:var(--night);min-height:48px;padding:0 16px}
+#turn p{margin:0;padding:20px 16px 0;text-align:center}
+[hidden]{display:none!important}
+@media(max-width:960px){nav{flex-wrap:wrap}#moods{width:100%;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}#moods button{padding:0 4px;min-height:44px;font-size:15px}}
+@media(max-width:700px){nav{padding-inline:0}figure{width:calc((100% - 12px)/2)}h2{left:10px;top:8px;font-size:18px}#turn figure{width:100%}}
+@media(max-width:800px){.phones{grid-template-columns:minmax(0,390px);padding-inline:0}}
+</style></head><body>
+<nav role="tablist"><button type="button" role="tab" id="tab-game" aria-controls="game" aria-selected="true">Moving</button><button type="button" role="tab" id="tab-turn" aria-controls="turn" aria-selected="false">3D</button><div id="moods" role="group" aria-label="Mood"></div></nav>
+<main id="game" role="tabpanel" aria-labelledby="tab-game"><div class="big" id="big"></div><div class="phones" id="phones"></div></main>
+<main id="turn" role="tabpanel" aria-labelledby="tab-turn" hidden><p id="hint">Drag to turn.</p><div class="big" id="models"></div></main>
+<script>{
+const HEX=['#0c0a1e','#211f50','#363a82','#4a6896','#5f98a8','#8fbac4','#c3dcdf','#eff9f7'],RGB=HEX.map(h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16)));
+const FONT=/*FONT*/;
+const SCENES=/*SCENE*/;
+const MOVE=/*MOVE*/,W=104,H=128,N=W*H,TICK=90;
+const SAY={
+ calm:{name:'Calm',text:'Tap your unit. The tiles that rise are those it can take.',pace:.055,scene:0,up:1,bow:-.05,stop:-.14,gl:1.28,loud:1},
+ glad:{name:'Glad',text:'Now you can hide too. Each tower costs more than the last.',pace:.048,scene:1,up:1.2,bow:.16,stop:.12,gl:1.5,loud:1},
+ low:{name:'Low',text:'He had more units. Each one takes a tile a turn.',pace:.075,scene:2,up:.78,bow:-.2,stop:-.14,gl:.72,loud:.85},
+ think:{name:'Thinking',text:'Two rivals. Let them meet, and take what stays open.',pace:.072,scene:0,up:.93,bow:.08,stop:.16,gl:1.12,loud:.8},
+ surprise:{name:'Surprised',text:'Your base fell. A new one stands, poorer. Guard it.',pace:.05,scene:0,up:1.42,bow:-.34,stop:.2,gl:1.8,loud:1.1},
+ worry:{name:'Worried',text:'Look at the lightning. Next turn it runs out, and a unit goes dark.',pace:.054,scene:0,up:1.1,bow:.04,stop:.1,gl:.9,shake:.09,loud:.75},
+ angry:{name:'Angry',text:'That light is gone. Fewer units, or more land.',pace:.066,scene:0,up:.84,bow:-.06,stop:-.2,gl:.8,loud:1.35},
+ alarm:{name:'Alarm',text:'He has almost enough. Take land from him, now.',pace:.043,scene:0,up:1.3,bow:.1,stop:.08,gl:1.6,swing:.16,loud:1.3}};let mood='calm';
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches,$=i=>document.getElementById(i);
+const unpack=async z=>new Uint8Array(await new Response(new Blob([Uint8Array.from(atob(z),c=>c.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());
+const cw=c=>FONT[c][0],SPACE=/*GAP*/;
+const width=w=>[...w].reduce((a,c)=>a+cw(c)+SPACE,0);
+function rows(text,max){const out=[];let r='';for(const w of text.split(' ')){if(r&&width(r+' '+w)>max){out.push(r);r=w}else r=r?r+' '+w:w}out.push(r);return out}
+function plate(g,x,y,w,text,n,beak,done,t){const R=rows(text,w-14),h=R.length*14+10;
+  g.fillStyle=HEX[0];g.fillRect(x,y,w,h);g.fillStyle=HEX[7];g.fillRect(x+1,y+1,w-2,h-2);
+  if(beak[0]==='left')for(let i=0;i<5;i++){const a=beak[1]+i,b=i<3?i+1:5-i;g.fillStyle=HEX[0];g.fillRect(x-b,y+a,b+1,1);g.fillStyle=HEX[7];g.fillRect(x-b+1,y+a,b,1)}
+  else if(beak[0]==='down'){const b=beak[1];for(let i=0;i<4;i++){g.fillStyle=HEX[0];g.fillRect(b-3+i,y+h-1+i,7-2*i,1);if(i<3){g.fillStyle=HEX[7];g.fillRect(b-2+i,y+h-1+i,5-2*i,1)}}}
+  g.fillStyle=HEX[0];let k=0;R.forEach((r,j)=>{let X=x+7;for(const c of r){if(k++<n)FONT[c][1].forEach((m,yy)=>{for(let i=0;i<cw(c);i++)if(m>>i&1)g.fillRect(X+i,y+5+j*14+yy,1,1)});X+=cw(c)+SPACE}k++});
+  if(done&&t%1<.55){g.fillStyle='#ff3b3b';for(let i=0;i<4;i++)g.fillRect(x+w-9+i,y+h-10+i,1,7-2*i)}
+  return h}
+
+// each letter has its moment; a full stop gives a breath
+for(const k in SAY){const m=SAY[k];let t=0;m.at=[...m.text].map((c,i)=>{t+=c===' '?m.pace*.4:m.pace;if(c===' '&&m.text[i-1]==='.')t+=.45;return t});m.end=t+.25}
+const ease=x=>{x=x<0?0:x>1?1:x;return x*x*(3-2*x)},hash=k=>{const v=Math.sin(k*12.9898)*43758.5453;return v-Math.floor(v)};
+
+// how each one moves, calm, glad and low, and the pattern of its voice: v(column, time) gives 0 to 1
+const step=(a,b)=>a+Math.sign(b-a),pick=(p,s,n,every)=>{const k=Math.floor(s.t/every);if(k!==p.k){p.k=k;p.to=Math.floor(Math.random()*n)}return p.to??0},saw=(k,n)=>{const m=k%(2*n-2);return m<n?m:2*n-2-m},A=Math.abs,sn=Math.sin;
+const BOTS=[
+ // a clear tone: round standing waves
+ {n:'ring',name:'Ring',w:{half:25,amp:16,on:'air',seed:3,bend:7},v:(q,t)=>A(sn(q*.42-t*7))*(.45+.55*A(sn(q*.13+t*2.6))),
+  f(p,s){p.y??=2;if(p.c%(s.on?2:6)===0)p.s=(p.s??0)+1;const to=s.on?pick(p,s,5,.9):2;if(p.c%2===0)p.y=step(p.y,to);return p.y*3+(p.s??0)%3},
+  glad(p,s){if(p.c%(s.on?1:3)===0)p.s=(p.s??0)+1;return(Math.floor(s.t/(s.on?.45:1.4))%2)*3+(p.s??0)%3},low:(p,s)=>saw(Math.floor(s.t/(s.on?.8:1.8)),3)},
+ // a siren: bursts that travel out of the horn
+ {n:'siren',name:'Siren',w:{half:52,amp:15,on:'any',seed:7,bend:10},v:(q,t)=>A(sn(q*.9+t*17))*(.14+.86*Math.max(0,sn(q*.115-t*9))),
+  f(p,s){p.y??=3;const to=s.on?pick(p,s,7,.8):3+Math.round(sn(s.t*.5));if(p.c%(s.on?1:4)===0)p.y=step(p.y,to);return p.y},
+  glad:(p,s)=>saw(Math.floor(s.t/(s.on?.11:.4)),5),low:(p,s)=>saw(Math.floor(s.t/(s.on?.5:1.5)),3)},
+ // iron: few broad heavy blows
+ {n:'knight',name:'Knight',w:{half:31,amp:7,on:'glass',seed:4,up:1,bend:9},v:(q,t)=>Math.pow(A(sn(q*.33+Math.floor(t*7)*1.9)),.6)*(.55+.45*A(sn(q*1.6))),
+  f(p,s){p.y??=2;const to=s.on?pick(p,s,5,1.3):2+Math.round(sn(s.t*.45)*1.2);if(p.c%(s.on?2:5)===0)p.y=step(p.y,to);return p.y+(s.on&&s.word%3===0?5:0)},
+  glad(p,s){p.y??=1;const to=s.on?pick(p,s,3,.7):1;if(p.c%2===0)p.y=step(p.y,to);return Math.min(2,p.y)+(s.on&&s.word%2===0?3:0)},low:(p,s)=>saw(Math.floor(s.t/(s.on?1:2.4)),3)},
+ // a radio: dense noise, cut off at the top
+ {n:'pilot',name:'Pilot',w:{half:33,amp:13,on:'glass',seed:5,bend:5,low:-5},v:(q,t)=>Math.min(.72,.16+hash(q*3.7+Math.floor(t*11)*5.3)),
+  f(p,s){p.y??=2;const to=s.on?pick(p,s,5,.9):2+Math.round(sn(s.t*.6)*1.4);if(p.c%(s.on?2:4)===0)p.y=step(p.y,to);return p.y+(s.on&&s.word%3===1?5:0)},
+  glad:(p,s)=>saw(Math.floor(s.t/(s.on?.13:.5)),5),low:(p,s)=>saw(Math.floor(s.t/(s.on?.7:1.9)),3)},
+ // a whisper: single needles, silence between them
+ {n:'hood',name:'Hood',w:{half:18,amp:7,on:'glass',seed:2,bend:3,low:-3},v:(q,t)=>{const h=hash(q*2.3+Math.floor(t*8)*3.1);return h>.56?h:h*.16},
+  f(p,s){p.y??=1;const to=s.on?pick(p,s,3,1.4):1;if(p.c%3===0)p.y=step(p.y,to);if(p.c%2===0)p.w=(p.w??0)+1;return p.y*8+(p.w??0)%8},
+  glad(p){p.w=(p.w??0)+(p.c%2===0?1:0);return p.w%8},low(p){p.w=(p.w??0)+(p.c%4===0?1:0);return p.w%8}}];
+const WAVE={
+ // three humps that come one after the other
+ think:(b,d,q,t,h,s)=>{let e=0;[-.5,0,.5].forEach((c,k)=>{e=Math.max(e,Math.exp(-(((d-c)/.13)**2))*Math.max(0,sn(t*3.6-k*1.15)))});return{h:e*b.w.amp*(.34+.5*s.talk)+h*e*.4,o:0}},
+ // the line opens into an O
+ surprise:(b,d,q,t,h,s)=>{const r=.46+.08*s.talk;return A(d)<r?{h:0,ring:Math.sqrt(1-(d/r)**2)*b.w.amp*(.62+.38*s.talk)}:{h:0,o:0}},
+ // it trembles and hangs a little
+ worry:(b,d,q,t,h,s)=>({h:h*.5,o:b.w.bend*.45*d*d+(.7+.6*s.talk)*sn(q*.8+t*31)}),
+ // a V like drawn brows, sharp teeth
+ angry:(b,d,q,t,h,s)=>({h:h*.35+(((q%5)+5)%5)/4*b.w.amp*(1-A(d))*(.1+.75*s.talk),o:-b.w.bend*1.15*A(d)+b.w.bend*.3}),
+ // full swing, on and off
+ alarm:(b,d,q,t,h,s)=>({h:Math.pow(1-A(d),.45)*b.w.amp*(Math.floor(t*6.5)%2?.95:.2)*(.35+.65*A(sn(q*1.1+t*20)))*(s.on?1:.45),o:0})};
+// how fast each plays its poses
+const PLAY={think:(s,n)=>saw(Math.floor(s.t/(s.on?.7:1.1)),Math.max(2,n)),surprise:(s,n)=>s.u<.55?0:n>2?Math.floor(s.t*5)%n:1,worry:(s,n)=>n>2?Math.floor(s.t*9)%n:Math.floor(s.t*(s.on?9:5))%n,angry:(s,n)=>saw(Math.floor(s.t/(s.on?.26:.9)),Math.max(2,n)),alarm:(s,n)=>n>5?Math.floor(s.t*9)%n:saw(Math.floor(s.t*(s.on?11:7)),n)};
+// from one mood to the next through the steps between them
+function pose(b,p,s){p.c=(p.c??0)+1;p.m??=mood;if(p.m!==mood){p.q=[];if(p.m!=='calm')p.q.push(b.at[p.m][0],b.at[p.m][0]);if(mood!=='calm')p.q.push(b.at[mood][0],b.at[mood][0]);p.m=mood;p.y=p.k=undefined;p.to=undefined}
+  if(p.q?.length)return p.q.shift();if(mood==='calm')return b.f(p,s);const[k,n]=b.at[mood];return k+1+(((PLAY[mood]?PLAY[mood](s,n):b[mood](p,s))%n)+n)%n}
+const REST={ring:6,siren:3,knight:2,pilot:2,hood:8};
+BOTS.forEach(async b=>{const m=MOVE[b.n],a=await unpack(m.z);b.frames=Array.from({length:m.n},(_,i)=>a.subarray(i*N,i*N+N));b.an=m.an;b.at=m.at;draw(true)});
+
+const buf=document.createElement('canvas');buf.width=W;buf.height=H;const bg=buf.getContext('2d');
+function robot(g,b,s,p,x0,y0){if(!b.frames)return;const k=still?(mood==='calm'?REST[b.n]:b.at[mood][0]+2):pose(b,p,s),F=b.frames[k],[mx,my,sl]=b.an[k],d=bg.createImageData(W,H),D=d.data,w=b.w;
+  const lamp=mood==='alarm'&&!still?s.t*6.5%2<1:still||s.on?s.talk>.25||still:s.t%2<1.3;
+  for(let i=0;i<N;i++){let v=F[i]&15;if(v===15)continue;if(F[i]&32&&!lamp)v=2;const c=RGB[v],j=i*4;D[j]=c[0];D[j+1]=c[1];D[j+2]=c[2];D[j+3]=255}
+  // the wave: every column 1 px, high in the middle, nothing at the edges
+  // glad: its ends rise and it swings higher; low: its ends hang and it sinks
+  const l=still?.9:(s.on?.18+.95*s.talk:.05)*(mood==='low'?.62:mood==='glad'?1.1:1),tt=still?1.3:s.t*(mood==='low'?.55:mood==='glad'?1.15:1),bend=mood==='glad'?1:mood==='low'?-1:0,sh=w.up?-bend*w.bend:0,Wv=WAVE[mood],sag=mood==='low'?w.low||0:0;let ring0=0;
+  const put=(i,k)=>{const x=w.up?mx+k:mx+i,y=w.up?my+i:my+k;if(x<0||y<0||x>=W||y>=H)return;const a=F[y*W+x],air=(a&15)===15,gl=a&16;if(w.on==='glass'?!gl:w.on==='air'?!air:!(gl||air))return;const j=(y*W+x)*4;D[j]=RGB[7][0];D[j+1]=RGB[7][1];D[j+2]=RGB[7][2];D[j+3]=255};
+  for(let i=-w.half;i<=w.half;i++){const r=(i-sh)/(w.half+1+Math.abs(sh)),e=Math.max(0,1-Math.abs(r)),q=i+w.seed,raw=w.amp*1.5*Math.pow(e,.7)*b.v(q,tt)*l,base=Math.round(i*sl)+sag;
+    if(Wv){const f=Wv(b,i/w.half,q,tt,raw,still?{t:1.3,talk:.7,on:true}:s);if(f.ring){const a=Math.round(f.ring),z=Math.min(a,ring0);for(let k=z;k<=a;k++){put(i,base+k);put(i,base-k)}for(let k=a;k<ring0;k++){put(i,base+k);put(i,base-k)}ring0=a;continue}
+      ring0=0;const h=Math.round(f.h),o=base+(w.up?Math.round((f.o||0)*.25):Math.round(f.o||0));for(let k=-h;k<=h;k++)put(i,o+k);continue}
+    const h=Math.round(raw),o=base-(w.up?0:Math.round(bend*w.bend*(i/w.half)**2));for(let k=-h;k<=h;k++)put(i,o+k)}
+  bg.putImageData(d,0,0);g.drawImage(buf,x0,y0)}
+// what is said at a moment u of the speech
+function voice(t,u){const{text,at,end}=SAY[mood],on=u>=0&&u<end;let n=0;while(n<at.length&&at[n]<=u)n++;const talk=on&&n&&u-at[n-1]<.16&&text[n-1]!=='.'?.35+.65*hash(Math.floor(t*10)):0;return{t,u,on,talk,n,word:text.slice(0,n).split(' ').length}}
+
+const t0=performance.now(),time=()=>(performance.now()-t0)/1000;let since=0,tab='game';const V=[];function view(cv,w,h,z,paint){cv.width=w*z;cv.height=h*z;const o=document.createElement('canvas');o.width=w;o.height=h;const g=o.getContext('2d'),G=cv.getContext('2d');const v={cv,go(t){paint(g,t);G.imageSmoothingEnabled=false;G.drawImage(o,0,0,w*z,h*z)}};V.push(v);cv._v=v;return v}
+const sky=(g,w,h)=>{g.fillStyle=HEX[4];g.fillRect(0,0,w,h)},fig=(b,x='')=>'<figure><canvas '+x+' role="img" aria-label="'+b.name+'"></canvas><h2>'+b.name+'</h2></figure>';
+$('big').innerHTML=BOTS.map(b=>fig(b).replace('</figure>','<button type="button" aria-label="Hear '+b.name+'">Hear</button></figure>')).join('');$('phones').innerHTML=BOTS.map(b=>'<canvas role="img" aria-label="'+b.name+' speaking in a phone screen"></canvas>').join('');
+const im=SCENES.map(s=>{const i=new Image();i.onload=()=>draw(true);i.src=s;return i});
+BOTS.forEach((b,i)=>{const p={},q={},C=.9;
+  view($('big').children[i].firstChild,W,H+14,6,(g,t)=>{sky(g,W,H+14);const L=SAY[mood].end+2.6,u=b.heard!==undefined?t-b.heard:quiet?-1:(t+i*1.37)%L;robot(g,b,voice(t+i,u),p,0,14)});
+  // on the phone it rises from the lower edge, speaks, looks on, and sinks again
+  view($('phones').children[i],260,563,3,(g,t)=>{const M=SAY[mood],T=C+M.end+4.6,u=still?99:Math.max(0,t-since-i*.25)%T,up=still?1:ease(u/.5)*(1-ease((u-(T-.9))/.45)),s=voice(t,u-C);sky(g,260,563);const sc=im[M.scene];if(sc.complete)g.drawImage(sc,0,0);
+    if(up>0)robot(g,b,s,q,0,563-H+Math.round(H*(1-up)));if(still||(u>.65&&u<T-1))plate(g,109,563-H+34,147,M.text,still?999:s.n,['left',22],still||u-C>M.end,t)})});
+
+// the voices, made in the browser: one short sound for a letter
+const F0={a:800,e:1750,i:2350,o:620,u:480,y:2100},form=c=>F0[c]??1300+1700*hash(c.charCodeAt(0));
+function say(b,ac,out,t0,m){const M=SAY[m],up=M.up,N=M.text.length,now=t0+.05;
+  const G=(v,to)=>{const g=ac.createGain();g.gain.value=v;g.connect(to);return g},flt=(type,f,q,to)=>{const x=ac.createBiquadFilter();x.type=type;x.frequency.value=f;x.Q.value=q;x.connect(to);return x};
+  const env=(t,v,a,d,to)=>{const g=ac.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+a);g.gain.exponentialRampToValueAtTime(.0005,t+a+d);g.connect(to);return g};
+  const osc=(type,f,t,d,to,f2)=>{const o=ac.createOscillator();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);o.connect(to);o.start(t);o.stop(t+d+.05);return o};
+  const nb=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate),nd=nb.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;const noise=(t,d,to)=>{const s=ac.createBufferSource();s.buffer=nb;s.loop=true;s.connect(to);s.start(t,Math.random());s.stop(t+d)};
+  const echo=(time,fb,wet,to)=>{const i=G(1,to),d=ac.createDelay(1),f=G(fb,d);d.delayTime.value=time;i.connect(d);d.connect(f);d.connect(G(wet,to));return i};
+  out=G({ring:.5,siren:1.35,knight:1.35,pilot:1.8,hood:1.25}[b.n]*M.loud,out);const n=b.n,bus=n==='ring'?echo(.16,.32,.35,out):n==='knight'?echo(.034,.55,.6,flt('lowpass',1500,.7,out)):n==='hood'?echo(.19,.42,.5,out):n==='pilot'?flt('highpass',480,.8,flt('lowpass',2700,.9,out)):flt('bandpass',1150,.8,out);
+  if(n==='pilot'){noise(now,M.end+.1,G(.035,bus));for(const k of[0,M.end])noise(now+k,.07,env(now+k,.5,.004,.06,bus))}
+  [...M.text.toLowerCase()].forEach((c,i)=>{if(!/[a-z]/.test(c))return;const t=now+M.at[i],bow=1+M.bow*(i/N)+(M.text[i+1]==='.'?M.stop:0)+(M.shake||0)*sn(i*2.7)+(M.swing||0)*(Math.floor(i/3)%2?1:-1),p=up*bow*(1+.22*(hash(c.charCodeAt(0)*1.7)-.5)),vow=c in F0;
+    if(n==='ring'){if(!vow&&i%3)return;const f=[1,1.125,1.25,1.5,1.667][Math.floor(hash(c.charCodeAt(0))*5)]*440*up*bow*(m==='low'?.75:1);osc('sine',f,t,.42,env(t,.34,.006,.4,bus));osc('sine',f*2.01,t,.2,env(t,.09,.004,.18,bus));osc('sine',f*3.02,t,.1,env(t,.04,.003,.08,bus))}
+    else if(n==='siren'){const f=270*p;osc('sawtooth',f,t,M.pace*1.5,env(t,vow?.75:.42,.008,M.pace*1.5,bus),f*M.gl)}
+    else if(n==='knight'){const f=96*p,e=env(t,vow?.5:.3,.005,.11,flt('bandpass',form(c)*.42,1.6,bus));osc('square',f,t,.12,e);osc('sawtooth',f*.5,t,.12,e);noise(t,.02,env(t,.12,.002,.016,flt('bandpass',2600,5,bus)))}
+    else if(n==='pilot'){const f=158*p;osc('sawtooth',f,t,M.pace*1.6,env(t,vow?.9:.4,.006,M.pace*1.6,flt('bandpass',form(c),2.2,bus)));if(!vow)noise(t,.03,env(t,.3,.003,.028,bus))}
+    else{noise(t,.12,env(t,vow?1.1:.6,.014,.1,flt('bandpass',form(c)*(m==='low'?.8:1),5.5,bus)));if(vow)osc('sine',88*p,t,.14,env(t,.13,.02,.13,bus))}});
+  return M.end+.05}
+let ac,master,quiet=false,ends;const hearBtn=i=>$('big').children[i].querySelector('button');
+function hush(){if(master){const m=master;m.gain.setTargetAtTime(0,ac.currentTime,.02);setTimeout(()=>m.disconnect(),200);master=null}clearTimeout(ends);quiet=false;BOTS.forEach((b,i)=>{b.heard=undefined;hearBtn(i).textContent='Hear'})}
+function hear(i){const b=BOTS[i],was=b.heard!==undefined;hush();if(was)return;ac??=new(window.AudioContext||window.webkitAudioContext)();ac.resume();master=ac.createGain();master.gain.value=.55;const c=ac.createDynamicsCompressor();master.connect(c);c.connect(ac.destination);
+  const d=say(b,ac,master,ac.currentTime,mood);quiet=true;b.heard=time()+.05;hearBtn(i).textContent='Stop';ends=setTimeout(hush,(d+.7)*1000)}
+BOTS.forEach((b,i)=>hearBtn(i).onclick=()=>hear(i));
+$('moods').innerHTML=Object.keys(SAY).map(k=>'<button type="button" id="mood-'+k+'" aria-pressed="'+(k===mood)+'">'+SAY[k].name+'</button>').join('');
+for(const m in SAY)$('mood-'+m).onclick=()=>{hush();mood=m;since=time();for(const k in SAY)$('mood-'+k).setAttribute('aria-pressed',k===m);draw(true)};
+
+// 3D: views from all sides, taken from the same models
+const turn=[];let loaded=false;
+$('models').innerHTML=BOTS.map(b=>fig(b,'tabindex="0"').replace('</figure>','<button type="button" aria-label="Tilt '+b.name+'">Tilt</button></figure>')).join('');
+BOTS.forEach((b,i)=>{const f=$('models').children[i],cv=f.firstChild,m={b,k:0,tilt:1,free:!still,x:0,y:0};turn.push(m);cv.width=W*6;cv.height=(H+14)*6;
+  const o=document.createElement('canvas');o.width=W;o.height=H+14;const g=o.getContext('2d');
+  m.paint=()=>{if(!m.f)return;const F=m.f[m.tilt*48+((Math.round(m.k)%48)+48)%48],d=bg.createImageData(W,H);for(let j=0;j<N;j++){if(F[j]===15)continue;const c=RGB[F[j]];d.data[j*4]=c[0];d.data[j*4+1]=c[1];d.data[j*4+2]=c[2];d.data[j*4+3]=255}
+    bg.putImageData(d,0,0);sky(g,W,H+14);g.drawImage(buf,0,14);const G=cv.getContext('2d');G.imageSmoothingEnabled=false;G.drawImage(o,0,0,cv.width,cv.height)};
+  let at=null;cv.onpointerdown=e=>{m.free=false;at={x:e.clientX,y:e.clientY,k:m.k,t:m.tilt};cv.setPointerCapture(e.pointerId)};
+  cv.onpointermove=e=>{if(!at)return;const w=cv.clientWidth;m.k=at.k+(e.clientX-at.x)/w*34;if(e.pointerType==='mouse')m.tilt=Math.max(0,Math.min(2,at.t+Math.round((e.clientY-at.y)/w*4)));m.paint()};
+  cv.onpointerup=cv.onpointercancel=()=>{at=null};
+  cv.onkeydown=e=>{const a={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!a)return;e.preventDefault();m.free=false;m.k+=a[0];m.tilt=Math.max(0,Math.min(2,m.tilt+a[1]));m.paint()};
+  f.querySelector('button').onclick=()=>{m.free=false;m.tilt=(m.tilt+1)%3;m.paint()}});
+async function load(){if(loaded)return;loaded=true;await Promise.all(turn.map(async m=>{try{const j=await(await fetch('turn/'+m.b.n+'.json')).json(),a=await unpack(j.z);m.f=Array.from({length:j.yaws*j.pits},(_,i)=>a.subarray(i*N,i*N+N));m.paint()}catch{loaded=false;$('hint').textContent='The models did not load. Open the tab again.'}}))}
+
+function show(n){tab=n;hush();$('moods').hidden=n!=='game';for(const k of['game','turn']){$(k).hidden=k!==n;$('tab-'+k).setAttribute('aria-selected',k===n)}if(n==='turn')load();else draw(true)}
+for(const k of['game','turn'])$('tab-'+k).onclick=()=>{show(k);scrollTo(0,0);try{history.replaceState(null,'','#'+k)}catch{}};
+addEventListener('hashchange',()=>show(location.hash==='#turn'?'turn':'game'));
+let n=0;function draw(all){if(tab!=='game')return;const t=time();for(const v of V)if(all||v.seen)v.go(t)}
+const io=new IntersectionObserver(es=>es.forEach(e=>e.target._v.seen=e.isIntersecting),{rootMargin:'80px'});V.forEach(v=>io.observe(v.cv));
+show(location.hash==='#turn'?'turn':'game');
+if(!still)setInterval(()=>{if(tab==='game')draw();else if(++n%2===0)for(const m of turn)if(m.free&&m.f){m.k+=.5;m.paint()}},TICK);
+}</script></body></html>
