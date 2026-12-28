@@ -1,9 +1,11 @@
+import { stepBack } from './music.js'
+
 // The files of shell/sounds. A browser makes no sound before the first touch, so nothing is loaded before it.
 // The notes of a voice, "voice-" in front, are loaded when the game says who will speak: not at all with sound off.
 const NAMES = 'tap no choose step claim-1 claim-2 claim-3 claim-4 claim-5 build rank take dark base-taken turn rival win loss'
 // No more at once, and in milliseconds how late a sound may come: after that it is left out.
 const MOST = 3, LATE = 50
-let context
+export let context
 const wanted = new Set(NAMES.split(' ')), loaded = {}, voices = []
 
 // The silent switch of an iPhone counts, and music of another app goes on.
@@ -66,6 +68,7 @@ export function play(lines) {
       if (document.hidden || performance.now() - asked >= LATE) return
       if (name.startsWith('voice-')) speak(buffer)
       else start(buffer, how[0] === 'half' ? 0.5 : 1, (Number(how.at(-1)) || 100) / 100)
+      if (name === 'win' || name === 'loss') stepBack(buffer.duration, context)
     }, () => {})
   }
 }
