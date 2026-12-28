@@ -60,10 +60,14 @@ pub(crate) fn open(name: &str) -> Option<Box<dyn Place>> {
     all().find(|(known, _)| *known == name).map(|(_, open)| open())
 }
 
+/// A row for basalt, one for the sides, one for the five races.
 fn palette(picture: &mut Picture) {
-    let (width, height) = (picture.width as i32 / 8, picture.height as i32 / 4);
-    for (i, tone) in Tone::ALL.into_iter().enumerate() {
-        picture.fill(i as i32 * width, height, width - 1, height, tone);
+    let (width, height) = (picture.width as i32 / 4, picture.height as i32 / 4);
+    for (i, tone) in (0..).zip(Tone::ALL) {
+        let (x, y) = (i % 4 * width, height / 2 + i / 4 * height);
+        picture.fill(x + 4, y, width - 8, height - 24, Tone::Night);
+        picture.fill(x + 5, y + 1, width - 10, height - 26, tone);
+        text::centred(picture, &format!("{tone:?}"), x + width / 2, y + height - 20, false, Tone::Night);
     }
 }
 

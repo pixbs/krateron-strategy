@@ -1,6 +1,6 @@
 # How the planet is drawn
 
-Rust draws the planet by itself, on the processor, into a picture of about 140,000 pixels in eight colours. No graphics driver, no shader. So a picture is the same on every machine, and a test or a command makes one without a window.
+Rust draws the planet by itself, on the processor, into a picture of about 140,000 pixels in twelve colours. No graphics driver, no shader. So a picture is the same on every machine, and a test or a command makes one without a window.
 
 ```
 rules::State -> game::stage -> planet::build -> meshes -> Painter -> kit::Picture
@@ -34,6 +34,8 @@ The first planet was a web page, `art/planet-js`, plain JavaScript with WebGL2. 
 - `number`: tops of one height with different numbers get a joint between them. Pieces of one top on two tiles share a number. For a needle it is place in the bundle << 8 | distance to the snow behind.
 - A border stands once for each pair of tiles: same level, not one zone, not spires beside open ground, not ice beside water.
 - 64 materials and 1,024 tiles at most.
+- Twelve tones: `Colour` has four of basalt, the owner's, and dusk, steel, pale, frost. The last four only on buildings of the five races: ground, spires, units and basalt keep theirs. On the night side dusk turns `night`, steel turns `dusk`, all others `shade`.
+- A tone takes four bits in `Look::is` and in the steps, so sixteen is the most. `Look::is` has no bit left.
 - What a tile carries stays within 14 units of its middle, seen from above, or it may vanish at the edge of the picture.
 - Only ids of tiles cross between rules and planet, never the number of an edge: the order of neighbours differs.
 

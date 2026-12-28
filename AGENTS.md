@@ -1,6 +1,6 @@
 # Krateron: rules for coding agents
 
-Turn-based strategy on a small planet of ice and basalt, for web, iOS and Android. Written in Rust. The whole game, planet and interface, is one small picture in eight colours that Rust draws by itself. A thin shell for each platform shows it enlarged and hands touches in. No server, no accounts, no tracking.
+Turn-based strategy on a small planet of ice and basalt, for web, iOS and Android. Written in Rust. The whole game, planet and interface, is one small picture in twelve colours that Rust draws by itself. A thin shell for each platform shows it enlarged and hands touches in. No server, no accounts, no tracking.
 
 ## Enforced, not asked
 
@@ -46,7 +46,7 @@ Where text and picture disagree, the picture wins.
 |---|---|---|
 | `rules` | The rules, the board, levels. No screen, no clock, no random but the state's own | nothing |
 | `rivals` | Who plays against you | rules |
-| `kit` | The picture and its eight tones, letters, signs, columns: the parts of the interface | nothing |
+| `kit` | The picture and its twelve tones, letters, signs, columns: the parts of the interface | nothing |
 | `planet` | Draws a scene as a planet, says which tile lies under a finger. Knows no rules | kit |
 | `game` | Screens, one match, saving. The only place where all meet | all above |
 | `web` | The border to the web page in `shell/web` | game |
@@ -69,7 +69,8 @@ Where text and picture disagree, the picture wins.
 
 ## The style in five lines
 
-- Eight tones, `kit::Tone`. There is no other colour, no blend, no soft edge.
+- Twelve tones, `kit::Tone`. There is no other colour, no blend, no soft edge.
+- Dusk, steel, pale and frost stand only on buildings of the five races. Interface, ground, spires, units and basalt keep the other eight.
 - A side's colour means that side. Never a button, a warning or an ornament.
 - Planet and interface share one grid of pixels. Lines are one pixel.
 - States change by swapping tones, at once.

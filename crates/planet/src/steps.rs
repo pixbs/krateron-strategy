@@ -2,7 +2,9 @@
 
 use std::ops::Range;
 
-use crate::look::{DARK, HOT, JOINTS, LIT, LOOSE, Look, NEAR, OPEN, RIM, SHINES, TOP, WALL, WAY};
+use kit::Tone;
+
+use crate::look::{self, DARK, HOT, JOINTS, LIT, LOOSE, Look, NEAR, OPEN, RIM, SHINES, TOP, WALL, WAY};
 use crate::maths::{mix, sin};
 use crate::sight::Sight;
 use crate::{Colour, Vec3};
@@ -12,12 +14,15 @@ pub const SHADE: u8 = Colour::Shade as u8;
 pub const GLACIER: u8 = Colour::Glacier as u8;
 pub const SNOW: u8 = Colour::Snow as u8;
 pub const OWNER: u8 = Colour::Owner as u8;
+const DUSK: u8 = Colour::Dusk as u8;
+const STEEL: u8 = Colour::Steel as u8;
 
+/// The bits of a tone.
+pub const TONE: u8 = look::TONE as u8;
 /// Behind a tone: whether it is in the light.
-const BRIGHT: u8 = 1 << 3;
-/// Behind an inked tone: the tone without ink, three bits further, and whether this is a line around a higher top.
-const PLAIN: u8 = 3;
-const EDGE: u8 = 1 << 6;
+const BRIGHT: u8 = 1 << 4;
+/// Behind an inked tone: whether this is a line on snow around a higher top.
+const EDGE: u8 = 1 << 4;
 
 /// The number of the palette for a tone, on the ground of an owner: 0 for nobody.
 pub fn colour(tone: u8, owner: u8) -> u8 {
@@ -25,6 +30,24 @@ pub fn colour(tone: u8, owner: u8) -> u8 {
         (OWNER, 0) => GLACIER,
         (OWNER, side) => 3 + side,
         _ => tone,
+    }
+}
+
+/// The tone with this number of the palette. Not `Tone::ALL`: a look into a list for each pixel costs 3 % of a picture.
+pub fn tone(colour: u8) -> Tone {
+    match colour {
+        1 => Tone::Shade,
+        2 => Tone::Glacier,
+        3 => Tone::Snow,
+        4 => Tone::Red,
+        5 => Tone::Yellow,
+        6 => Tone::Green,
+        7 => Tone::Blue,
+        8 => Tone::Dusk,
+        9 => Tone::Steel,
+        10 => Tone::Pale,
+        11 => Tone::Frost,
+        _ => Tone::Night,
     }
 }
 
@@ -102,7 +125,7 @@ pub fn tones(sight: &Sight, looks: &Field<Look>, out: &mut Field<u8>) {
                 *out = GLACIER;
                 continue;
             }
-            let mut tone = (l.is & 7) as u8;
+            let mut tone = (l.is & look::TONE) as u8;
             let mut lit = l.has(LIT);
             if l.has(OPEN) {
                 let other = beside.iter().fold(0, |other, n| other | (n.is ^ l.is));
@@ -145,7 +168,7 @@ pub fn ink(sight: &Sight, looks: &Field<Look>, tones: &Field<u8>, out: &mut Fiel
             } else if l.has(TOP) && !even {
                 ink_top(sight, looks, tones, i)
             } else {
-                tone & 7 | (tone & 7) << PLAIN
+                tone & TONE
             };
         }
     }
@@ -155,7 +178,7 @@ fn ink_top(sight: &Sight, looks: &Field<Look>, tones: &Field<u8>, i: usize) -> u
     let (look, up) = (&looks.cells, looks.row);
     let materials = &sight.scene.planet.materials;
     let c = look[i];
-    let plain = tones.cells[i] & 7;
+    let plain = tones.cells[i] & TONE;
     let lit = tones.cells[i] & BRIGHT != 0;
     let mut ink = plain;
     let mut edge = false;
@@ -169,7 +192,7 @@ fn ink_top(sight: &Sight, looks: &Field<Look>, tones: &Field<u8>, i: usize) -> u
         if joined && a.number != c.number && step.abs() < 0.3 {
             let (one, two) = (a.has(JOINTS), c.has(JOINTS));
             if one && two || (one || two) && !a.has(DARK) && !c.has(DARK) {
-                let paler = if plain == SNOW || tones.cells[n] & 7 != SNOW { c } else { a };
+                let paler = if plain == SNOW || tones.cells[n] & TONE != SNOW { c } else { a };
                 ink = materials[paler.material()].joint[usize::from(!lit)] as u8;
             }
         }
@@ -203,7 +226,7 @@ fn ink_top(sight: &Sight, looks: &Field<Look>, tones: &Field<u8>, i: usize) -> u
             ink = pale;
         }
     }
-    ink | plain << PLAIN | if edge { EDGE } else { 0 }
+    ink | if edge { EDGE } else { 0 }
 }
 
 /// Straight roof corners, no single pixels, the sky and the night side. Gives numbers of the palette.
@@ -224,15 +247,15 @@ pub fn finish(sight: &Sight, looks: &Field<Look>, inked: &Field<u8>, out: &mut F
             let calm = l.is & (NEAR | LOOSE) == NEAR
                 && l.is & (TOP | OPEN) != TOP
                 && ink & EDGE == 0
-                && (ink & 7 != GLACIER || l.is & (WAY | LIT) != 0);
-            let mut c = if calm { ink & 7 } else { straighten(looks, inked, i) };
+                && (ink & TONE != GLACIER || l.is & (WAY | LIT) != 0);
+            let mut c = if calm { ink & TONE } else { straighten(looks, inked, i) };
             if !tile.day {
                 // from far away the night side is one calm crescent; land that ends there goes a little earlier
                 let (dx, dy) = (x as f32 + 0.5 - half, y as f32 + 0.5 - middle);
                 let ray = (camera.right * dx + camera.up * dy - camera.toward * camera.focal).unit();
                 let least = sight.dusk + if c == SNOW { 0.06 } else { 0. };
                 if sight.ground(ray).dot(camera.sun) < least {
-                    c = SHADE;
+                    c = dark(c);
                 }
             }
             *out = colour(c, tile.owner);
@@ -240,9 +263,18 @@ pub fn finish(sight: &Sight, looks: &Field<Look>, inked: &Field<u8>, out: &mut F
     }
 }
 
+/// The night side is one flat blue. Only the tones of the five races stay darker than it, so that their dark walls show.
+fn dark(tone: u8) -> u8 {
+    match tone {
+        DUSK => NIGHT,
+        STEEL => DUSK,
+        _ => SHADE,
+    }
+}
+
 fn straighten(looks: &Field<Look>, inked: &Field<u8>, i: usize) -> u8 {
     let (look, up) = (&looks.cells, looks.row);
-    let tone = |k: usize| inked.cells[k] & 7;
+    let tone = |k: usize| inked.cells[k] & TONE;
     let l = look[i];
     let (u, d) = (look[i + up], look[i - up]);
     let roof = |k: usize, like: Look| {
@@ -260,7 +292,7 @@ fn straighten(looks: &Field<Look>, inked: &Field<u8>, i: usize) -> u8 {
         && roof(i - 2 * up, d)
     {
         // then the line around it runs straight on
-        c = inked.cells[i] >> PLAIN & 7;
+        c = SNOW;
     }
     if !l.has(NEAR) {
         if l.way() == WALL && !l.has(SHINES) && u.has(TOP) && d.has(TOP) && (u.high() - d.high()).abs() < 1.3
@@ -369,5 +401,28 @@ impl Air {
         }
         let beside = [(x - 1, y), (x + 1, y), (x, y + 1), (x, y - 1)];
         if beside.iter().any(|(x, y)| self.over(*x, *y)[0] <= 0.) { SNOW } else { GLACIER }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use kit::PALETTE;
+
+    use super::*;
+
+    #[test]
+    fn tones_of_the_races_reach_the_palette_and_are_darker_at_night() {
+        let light = |tone: u8| PALETTE[usize::from(tone)].map(u32::from).iter().sum::<u32>();
+        assert!(Tone::ALL.iter().all(|t| tone(*t as u8) == *t));
+        let new = [
+            (Colour::Dusk, Tone::Dusk),
+            (Colour::Steel, Tone::Steel),
+            (Colour::Pale, Tone::Pale),
+            (Colour::Frost, Tone::Frost),
+        ];
+        for (painted, shown) in new {
+            assert!((0..5).all(|owner| colour(painted as u8, owner) == shown as u8), "{shown:?}");
+            assert!(light(dark(painted as u8)) < light(shown as u8), "{shown:?} at night");
+        }
     }
 }

@@ -141,6 +141,17 @@ Examples of the thinking. None of them is in the rules of the game, drawn or app
 | `glacier` | `#5f98a8` | 59.6 | The sky. Roofs in shadow. Joints between roofs. Clear ice |
 | `snow` | `#eff9f7` | 97.2 | All tops in light. Windows on black walls. The rim of an owner's roof |
 
+### Four tones for the five races
+
+| Name | Hex | Lightness, 0 to 100 | On the night side |
+|---|---|---|---|
+| `dusk` | `#211f50` | 14.9 | `night` |
+| `steel` | `#4a6896` | 43.6 | `dusk` |
+| `pale` | `#8fbac4` | 72.9 | `shade` |
+| `frost` | `#c3dcdf` | 86.1 | `shade` |
+
+Only on buildings of the five races, `source/races`. Interface, ground, spires, units and basalt keep theirs.
+
 ### The four owners
 
 | Name | Hex | Contrast on `night` | on `shade` | on `glacier` | on `snow` |
@@ -154,7 +165,7 @@ Examples of the thinking. None of them is in the rules of the game, drawn or app
 
 ### Rules
 
-- **Eight colours, nothing between them.** No fifth tone, gradient, dither, blend, transparency or soft edge. A tone in between makes the hard faces soft. One blended pixel shows another hand.
+- **Twelve colours, nothing between them.** Basalt has eight: no fifth tone there. No gradient, dither, blend, transparency or soft edge. A tone in between makes the hard faces soft. One blended pixel shows another hand.
 - **An owner's colour means owner, and it is light.** A lit joint, a wire, the tip of a mast, a roof in a white rim. Never a wall, a floor, a crop, an ornament. Else the map lies about who owns what.
 - **Put light on `night` or `shade`, or inside white. Never on `glacier`.** Red and blue are as light as `glacier`: there the light goes out.
 - **All owners share one dark tone, `shade`.** No dark red, no dark green.
@@ -692,7 +703,7 @@ Solid on land and on water. Only the planet draws it (`paint.js`), the kit does 
 
 ![The night side](look/night-side.png)
 
-The night side, eight times enlarged: one flat blue. The grid ends before it.
+The night side, eight times enlarged: one flat blue. Only `dusk` and `steel` stay darker, section 4. The grid ends before it.
 
 Towns, fields and woods of the planet are those of section 10.
 
@@ -805,7 +816,7 @@ Shape
 
 Tone and line
 
-- [ ] Eight colours, no other px.
+- [ ] Eight colours, no other px. A building of the five races: twelve.
 - [ ] Walls are black left and blue right, on every turn.
 - [ ] Every roof is one tone. Every cast shadow falls to the upper left, on the tile's own snow.
 - [ ] Every line is 1 px wide. Only the capital's fault is wider.
