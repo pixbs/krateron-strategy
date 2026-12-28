@@ -9,6 +9,7 @@ use crate::sounds::{RATE, SCALE, fade, tone};
 pub fn score(who: Who, note: u8) -> Vec<f64> {
     match who {
         Who::Ring => ring(note),
+        who => unreachable!("{who:?} has no voice in game::sound"),
     }
 }
 

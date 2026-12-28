@@ -214,7 +214,8 @@ impl Place for Moods {
 
     fn frame(&mut self, shared: &mut Shared, seconds: f64, picture: &mut Picture) -> Frame {
         const TEXT: &str = "Take land from him, now. Then guard it.";
-        const LASTS: f64 = 6.0;
+        // All eight moods before a quiet game stands still.
+        const LASTS: f64 = 3.7;
         if self.seconds == 0.0 {
             shared.output.will_speak(self.who);
         }
