@@ -104,6 +104,8 @@ pub struct Output {
     pub sounds: Vec<Sound>,
     /// Sounds of a rival, half as loud.
     pub soft: Vec<Sound>,
+    /// How much higher or lower in percent the sounds of a touch are this time.
+    pub pitch: i8,
     /// Who is about to speak: their voice is to be loaded.
     pub speaker: Option<Who>,
     /// The note of a letter that appeared, beside the other sounds.
@@ -122,6 +124,8 @@ pub struct Game {
     /// Where the guide was opened, as long as it is.
     waits: Option<Box<dyn Place>>,
     picture: Picture,
+    /// Pictures that had a sound.
+    heard: usize,
 }
 
 impl Game {
@@ -148,7 +152,7 @@ impl Game {
 
     fn at(shared: Shared, place: Box<dyn Place>) -> Self {
         let picture = shared.screen.picture();
-        Self { shared, place, waits: None, picture }
+        Self { shared, place, waits: None, picture, heard: 0 }
     }
 
     pub fn input(&mut self, input: Input) {
@@ -194,6 +198,10 @@ impl Game {
         }
         let mut output = std::mem::take(&mut self.shared.output);
         output.settle(self.shared.save.settings.sound);
+        if !output.sounds.is_empty() || !output.soft.is_empty() {
+            output.vary(self.heard);
+            self.heard += 1;
+        }
         output.fresh = frame.fresh;
         output.next = if self.shared.stale { Some(0.0) } else { frame.next };
         output

@@ -6,7 +6,11 @@ use rules::{Cover, Event};
 use crate::Output;
 
 /// No more at once.
-const MOST: usize = 2;
+const MOST: usize = 3;
+/// No more of them for what happens in one picture.
+const EVENTS: usize = 2;
+/// How much higher or lower in percent the sounds of a touch come, one after the other.
+const PITCHES: [i8; 9] = [0, 3, -4, 5, -2, 2, -5, 4, -3];
 /// Who has a voice, its name in the files, and how many notes it has, from low to high.
 const VOICES: [(Who, &str, u8); 5] = [
     (Who::Ring, "ring", HEIGHTS),
@@ -129,7 +133,7 @@ impl Ear {
         if any(|e| matches!(e, Event::Turn { .. })) {
             self.claims = 0;
         }
-        due.into_iter().filter(|(due, _)| *due).map(|(_, sound)| sound).take(MOST).collect()
+        due.into_iter().filter(|(due, _)| *due).map(|(_, sound)| sound).take(EVENTS).collect()
     }
 }
 
@@ -179,6 +183,11 @@ impl Output {
         self.voice = (before..now).rev().find_map(|index| note(who, mood, text, index)).or(self.voice);
     }
 
+    /// What comes with every touch never sounds twice the same. `count`: the pictures with a sound before this one.
+    pub(crate) fn vary(&mut self, count: usize) {
+        self.pitch = PITCHES[count % PITCHES.len()];
+    }
+
     /// Off means off, for the motor too. It answers only what the player did.
     pub(crate) fn settle(&mut self, on: bool) {
         self.sounds.truncate(if on { MOST } else { 0 });
@@ -195,11 +204,18 @@ impl Output {
         self.tap = self.sounds.iter().filter_map(strength).max();
     }
 
-    /// For a border: one name a line. Behind it "half" if it is half as loud, "load" if it is only to be loaded. They
-    /// are gone after that. The names of voices begin with "voice-": those sound beside the others and never end one.
+    /// For a border: one name a line. Behind it "half" if it is half as loud, "load" if it is only to be loaded, and
+    /// a number if it is higher or lower: 103 is 3 percent higher. They are gone after that. The names of voices begin with "voice-": those sound beside the others and never end one.
     pub fn sound_text(&mut self) -> String {
-        let loud = std::mem::take(&mut self.sounds).into_iter().map(Sound::name);
-        let soft = std::mem::take(&mut self.soft).into_iter().map(|sound| format!("{} half", sound.name()));
+        let pitch = self.pitch;
+        let varied = move |sound: Sound, how: &str| match sound {
+            Sound::Tap | Sound::Step | Sound::Choose if pitch != 0 => {
+                format!("{}{how} {}", sound.name(), 100 + i32::from(pitch))
+            }
+            _ => sound.name() + how,
+        };
+        let loud = std::mem::take(&mut self.sounds).into_iter().map(|sound| varied(sound, ""));
+        let soft = std::mem::take(&mut self.soft).into_iter().map(|sound| varied(sound, " half"));
         let speaker = self.speaker.take();
         let load = Sound::voices()
             .filter(|sound| matches!(sound, Sound::Voice(who, _) if Some(*who) == speaker))
@@ -282,6 +298,19 @@ mod tests {
             heard.starts_with("tap\nwin\nvoice-ring-1 load\n") && heard.ends_with("\nvoice-ring-5"),
             "{heard}"
         );
+    }
+
+    #[test]
+    fn a_touch_never_sounds_twice_the_same() {
+        let heard = |count| {
+            let mut output =
+                Output { sounds: vec![Sound::Tap, Sound::Win], soft: vec![Sound::Step], ..Output::default() };
+            output.vary(count);
+            output.sound_text()
+        };
+        assert_eq!(heard(0), "tap\nwin\nstep half");
+        assert_eq!(heard(1), "tap 103\nwin\nstep half 103");
+        assert!((0..20).all(|count| heard(count) != heard(count + 1)));
     }
 
     #[test]

@@ -7,7 +7,7 @@ import android.media.SoundPool
 /** The files of shell/sounds, ready to play by name. */
 class Sounds(context: Context) {
     private val assets = context.assets
-    private val pool = pool(2)
+    private val pool = pool(3)
     private val loaded = assets.list("").orEmpty().filter { it.endsWith(".wav") && !it.startsWith("voice-") }
         .map { it.removeSuffix(".wav") }.associateWith { load(pool, it) }
 
@@ -22,15 +22,17 @@ class Sounds(context: Context) {
 
     private fun load(pool: SoundPool, name: String) = assets.openFd("$name.wav").use { pool.load(it, 1) }
 
-    /** Lines of the game: a name, behind it "half" if it is half as loud, "load" if it is for later. */
+    /** Lines of the game: a name, behind it "half" if it is half as loud, "load" if it is for later,
+     *  and a number if it is higher or lower: 103 is 3 percent higher. */
     fun play(lines: List<String>) {
         for (line in lines) {
             val name = line.substringBefore(' ')
-            val volume = if (line.endsWith(" half")) 0.5f else 1f
+            val volume = if (" half" in line) 0.5f else 1f
+            val rate = (line.substringAfterLast(' ').toIntOrNull() ?: 100) / 100f
             when {
                 line.endsWith(" load") -> notes.getOrPut(name) { load(speech, name) }
                 name.startsWith("voice-") -> notes[name]?.let { speech.play(it, 1f, 1f, 1, 0, 1f) }
-                else -> loaded[name]?.let { pool.play(it, volume, volume, 1, 0, 1f) }
+                else -> loaded[name]?.let { pool.play(it, volume, volume, 1, 0, rate) }
             }
         }
     }
