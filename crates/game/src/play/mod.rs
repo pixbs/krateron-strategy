@@ -846,7 +846,7 @@ impl Place for Play {
                 self.talk.draw(picture, &zones, still);
                 if let Some(watch) = &self.watch {
                     watch.draw_edge(picture, still);
-                    let [_, plate, ..] = view.plate(&zones, "He moves now.");
+                    let [_, plate, ..] = view.plate(&zones, "They move now.");
                     watch.draw_learnt(picture, &zones, plate);
                 }
             }

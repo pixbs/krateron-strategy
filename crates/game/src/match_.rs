@@ -16,6 +16,8 @@ use crate::place::Shared;
 
 /// Who holds the device.
 pub const PLAYER: Side = Side::Red;
+/// Ore that Easier adds.
+pub(crate) const EASIER: i32 = 5;
 
 /// How a match begins, besides its level.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
@@ -202,7 +204,7 @@ impl Match {
         if terms.easier {
             let State { tiles, stores, .. } = &mut state;
             let own = stores.iter_mut().filter(|(at, _)| tiles[**at].side == Some(PLAYER));
-            own.for_each(|(_, store)| store.ore += 5);
+            own.for_each(|(_, store)| store.ore += EASIER);
         }
         if let Some(found) = &terms.found {
             state.own_skills[PLAYER as usize] = Some(found.clone());

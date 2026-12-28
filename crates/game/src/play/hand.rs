@@ -292,6 +292,15 @@ pub(crate) const SCENES: &[Scene] = &[
     ("fight", || scene(RED, 5, true, chosen(Chosen::Unit(63)))),
     ("dear", || scene(RED, 1, false, chosen(Chosen::Tile(40)))),
     ("base", || scene(RED, 9, true, chosen(Chosen::Tile(40)))),
+    // The land is cut: two bases, each with its own ore.
+    ("bases", || {
+        scene(
+            "red 6 8 37 39 40 42 63 65 73\nred rank1 37 39\nred rank2 63\nbase 73\nstore 73 6 5",
+            15,
+            false,
+            Hand::default(),
+        )
+    }),
     ("done", || scene("red 6 38-42 63\nred rank1 38! 39!\nred rank2 63!", 2, true, Hand::default())),
     ("build", || scene(TOWERS, 9, true, chosen(Chosen::Tile(39)))),
     // The key is held: the ghost stands there, and over each tile what a rival would need.

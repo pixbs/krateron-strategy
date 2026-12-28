@@ -202,7 +202,7 @@ impl Keys {
         let count = self.row.len() as i32;
         let row = match self.row.first().map(|stand| stand.form) {
             None => Row::None,
-            Some(Form::Above) => Row::Things(count),
+            Some(Form::Above | Form::Holds(_)) => Row::Things(count),
             Some(_) => Row::Buys(count),
         };
         places(zones, Main::Match(self.main.len() as i32), row, words)
@@ -317,7 +317,13 @@ impl View<'_> {
             };
             Stand::thing(sign, word, "Unit", Press::Go(*at))
         };
-        let base = |at: &TileId| Stand::thing("base", "Base", "Base", Press::Go(*at));
+        // Each base has a store of its own: with more than one the ore tells them apart.
+        let many = useful.bases.len() > 1;
+        let base = |at: &TileId| {
+            let stand = Stand::thing("base", "Base", "Base", Press::Go(*at));
+            let ore = self.game.state().stores.get(at).filter(|_| many).map(|store| store.ore);
+            Stand { form: ore.map_or(stand.form, Form::Holds), ..stand }
+        };
         let land = |at: &TileId| Stand::thing("panels", "Build", "Build", Press::Go(*at));
         let mut row: Vec<Stand> = useful.units.iter().map(rank).collect();
         row.extend(useful.bases.iter().map(base));
