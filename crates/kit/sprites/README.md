@@ -28,6 +28,7 @@ nwwwwwn
 | `figures.txt` | what stands on a column besides: Whin in three moods, the towers, the tops of the skills. 52 wide, the last two rows as in `tiles.txt` | hand |
 | `units.txt` | the three striders, each on a plain tile | `sprites.mjs`, from `art/planet-js/units-b-striders.json` |
 | `title.txt` | K R A T E O N, 24 wide | `sprites.mjs` |
+| `characters/*.bin` | the poses of a figure that speaks, 104 × 128. Not text: see below | `characters.mjs`, from `art/source/characters/poses.json` |
 
 Never change a made file by hand: `node art/interface/sprites.mjs` writes it again.
 
@@ -53,3 +54,21 @@ Other tones for the same sprite, no second drawing:
 | off on night | n | n | s | s | s | a sign below that plate |
 | learnt | n | s | g | o | o | a sign on a slim pipe, the skill is learnt |
 | closed | n | s | s | g | s | the same, it cannot be learnt now |
+
+## Poses of a character
+
+`node crates/kit/sprites/characters.mjs ring` writes `characters/ring.bin`. `crates/kit/src/character.rs` reads it. Bytes, one part after the other:
+
+1. How many poses.
+2. For glad, low, thinking, surprised, worried, angry, alarm: the pose on the way in, and how many the loop after it has. All before the first are calm.
+3. For each pose the middle of the wave, x and y, and its slope in thousandths, two bytes, the low one first.
+4. The pixels of all poses as runs, row by row. A byte is number × 16 + length. Length 0: the next byte + 16 is the length.
+
+| Number | Pixel |
+|---|---|
+| 0 1 2 3 | night, shade, glacier, snow |
+| 4 | nothing |
+| 5 | nothing, the wave may stand here: inside the ring, all around the siren |
+| 6 7 | glass, night and shade: the wave may stand here |
+| 8 | a lamp: snow, or shade while it is off |
+| 9 | as in the pose before |
