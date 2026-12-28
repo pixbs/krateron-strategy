@@ -139,7 +139,7 @@ fn corner(spot: Spot) -> Corner {
 }
 
 /// How a figure of a squad is drawn: all of it moves with its feet, from one whole pixel to another.
-struct Figure {
+pub struct Figure {
     feet: Vec3,
     /// Its feet as they are drawn, and the way from there to a whole pixel.
     on: Vec3,
@@ -151,7 +151,7 @@ struct Figure {
 }
 
 impl Figure {
-    fn new(sight: &Sight, feet: Vec3, tile: &Ground) -> Self {
+    pub fn new(sight: &Sight, feet: Vec3, tile: &Ground) -> Self {
         let on = sight.leaning(feet, tile);
         let spot = sight.spot(on);
         let whole = sight.whole(spot.x, spot.y, tile);
@@ -167,7 +167,7 @@ impl Figure {
         }
     }
 
-    fn corner(&self, sight: &Sight, p: Vec3, up: Vec3) -> Corner {
+    pub fn corner(&self, sight: &Sight, p: Vec3, up: Vec3) -> Corner {
         let d = (p - self.feet) * sight.big;
         let spot = sight.spot(self.on + d - up * (d.dot(up) * self.lost));
         Corner { x: spot.x + self.aside[0], y: spot.y + self.aside[1], value: spot.near }

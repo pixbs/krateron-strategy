@@ -4,7 +4,7 @@ use crate::maths::floor;
 use crate::raster::{Corner, quad, triangle};
 use crate::scene::Part;
 use crate::sight::{Ground, Sight};
-use crate::{Mesh, Point, Vec3};
+use crate::{Head, Mesh, Point, Vec3};
 
 /// So many more cells than pixels lie on a unit. With fewer the edges of the shadows get ragged.
 const FINER: f32 = 1.2;
@@ -121,6 +121,26 @@ impl ShadowMap {
                 let next = self.corner(place(point));
                 triangle(self.width, self.height, [first, last, next], fill(self.width, &mut self.cells));
                 last = next;
+            }
+        }
+        for head in mesh.heads.iter().filter(|head| throws[usize::from(head.tile)]) {
+            self.round(sight, head);
+        }
+    }
+
+    /// A head throws a round shadow, as a ball does.
+    fn round(&mut self, sight: &Sight, head: &Head) {
+        let radius = Head::RADIUS * sight.big;
+        let up = sight.tiles[usize::from(head.tile)].up;
+        let at = self.place(sight.grown(head.neck, head.feet) + up * radius);
+        let reach = radius * self.scale;
+        let mut row = fill(self.width, &mut self.cells);
+        for y in floor(at.y - reach + 0.5).max(0)..floor(at.y + reach + 0.5).min(self.height) {
+            let half = (reach * reach - (y as f32 + 0.5 - at.y).powi(2)).max(0.).sqrt();
+            let from = floor(at.x - half + 0.5).max(0);
+            let to = floor(at.x + half + 0.5).min(self.width);
+            if from < to {
+                row(y, from, at.high, 0., (to - from) as usize);
             }
         }
     }

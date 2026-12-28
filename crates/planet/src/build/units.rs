@@ -13,7 +13,7 @@ use super::materials::Stuff;
 use super::mesh::{Maker, Top};
 use super::sphere::{Point2, Point3};
 use super::world::{Kind, Pose, Unit, World};
-use crate::{Colour, Drawing, Only};
+use crate::{Colour, Drawing, Only, State};
 
 /// Cosine and sine of 30 degrees, by which the frame of a tile is turned from the east.
 const TURN: [f64; 2] = [0.866_025_403_784_438_6, 0.5];
@@ -154,6 +154,8 @@ pub(super) fn unit(world: &World, maker: &mut Maker, id: usize, unit: Unit) {
 
 /// Units for a pixel of `squads.txt`, on the ground and in height.
 const PIXEL: [f64; 2] = [0.375, 0.459_28];
+/// How high the neck of a figure ends, in pixels.
+const NECK: f64 = 15.2;
 /// Where the three stand, in pixels forward and to the left, and cosine and sine of how far each is turned to the left:
 /// -16, -46 and 30 degrees.
 const PLACES: [([f64; 2], [f64; 2]); 3] = [
@@ -196,21 +198,34 @@ fn side(line: &'static str) -> Side {
 /// Every unit as a squad on its tile, looking to the front right.
 pub fn squads(world: &World, maker: &mut Maker) {
     for (id, site) in world.sites.iter().enumerate() {
-        let Some(Unit { rank, .. }) = site.unit else { continue };
+        let Some(Unit { rank, pose }) = site.unit else { continue };
+        let state = match pose {
+            Pose::Done => State::Done,
+            Pose::Out { .. } | Pose::Breaking { .. } => State::Fallen,
+            _ => State::Ready,
+        };
         let [x, y] = spot(world, id);
-        maker.on(&world.tiles[id]).keep(&format!("squad {id} {rank} {x} {y}"), |maker| {
+        maker.on(&world.tiles[id]).keep(&format!("squad {id} {rank} {state:?} {x} {y}"), |maker| {
             for place in PLACES {
-                figure(maker, [x, y], place, char::from(b'0' + rank));
+                figure(maker, [x, y], place, rank, state);
             }
         });
     }
 }
 
-fn figure(maker: &mut Maker, [x, y]: Point2, ([forward, left], [c, s]): ([f64; 2], [f64; 2]), rank: char) {
+fn figure(
+    maker: &mut Maker,
+    [x, y]: Point2,
+    ([forward, left], [c, s]): ([f64; 2], [f64; 2]),
+    rank: u8,
+    state: State,
+) {
     let [flat, high] = PIXEL;
     let ahead = |[f, l]: Point2| [TURN[0] * f + TURN[1] * l, TURN[0] * l - TURN[1] * f].map(|v| v * flat);
     let foot = ahead([forward, left]);
     let foot = [x + foot[0], y + foot[1]];
+    maker.head(foot, NECK * high, rank, state);
+    let rank = char::from(b'0' + rank);
     for side in FIGURE.iter().filter(|side| side.ranks.contains(rank)) {
         let place = |[f, l, up]: &Point3| {
             let [east, north] = ahead([f * c - l * s, f * s + l * c]);

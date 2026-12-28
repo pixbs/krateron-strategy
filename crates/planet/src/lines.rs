@@ -4,8 +4,9 @@ use crate::look::{Look, RIM, WAY};
 use crate::maths::{floor, fract};
 use crate::scene::Part;
 use crate::sight::Sight;
+use crate::solid::Figure;
 use crate::steps::{Field, GLACIER, NIGHT, SHADE, SNOW, TONE, colour};
-use crate::{Line, Stamp, Vec3};
+use crate::{Colour, Head, Line, Stamp, State, Vec3};
 
 /// What the lines are drawn over.
 pub struct Canvas<'a> {
@@ -222,6 +223,61 @@ impl Canvas<'_> {
             }
         }
     }
+
+    /// The heads of figures, the nearest last.
+    pub fn heads(&mut self, sight: &Sight, heads: &[Head]) {
+        // all of one size, so that each is as round as the next
+        let unit = sight.camera.scale * sight.big;
+        let radius = (Head::RADIUS * unit).max(LEAST);
+        let mut seen: Vec<_> = heads
+            .iter()
+            .filter(|head| sight.tiles[usize::from(head.tile)].seen)
+            .map(|head| {
+                let up = sight.tiles[usize::from(head.tile)].up;
+                let figure = Figure::new(sight, head.feet, &sight.tiles[usize::from(head.tile)]);
+                let [low, high] = [0., 1.].map(|z| figure.corner(sight, head.neck + up * z, up));
+                // from above it is as short as the neck below it
+                let rise = (radius - 0.8) / unit;
+                let mid = [low.x + (high.x - low.x) * rise, low.y + (high.y - low.y) * rise].map(floor);
+                (1. / (1. / low.value - BEFORE * sight.big), mid, head)
+            })
+            .collect();
+        seen.sort_by(|a, b| a.0.total_cmp(&b.0));
+        for (near, [x, y], head) in seen {
+            let side = colour(Colour::Owner as u8, sight.tiles[usize::from(head.tile)].owner);
+            let [plain, line] = match head.state {
+                State::Ready => [side, NIGHT],
+                State::Done => [NIGHT, side],
+                State::Fallen => [SHADE, SHADE],
+            };
+            for ([right, up], on) in disc(radius, head.rank) {
+                let (x, y) = (x + right, y + up);
+                if self.near.holds(x, y) && near >= self.near.cells[self.near.at(x, y)] {
+                    let i = self.near.at(x, y);
+                    self.out.cells[i] = if on { line } else { plain };
+                    self.stood.push((i, head.tile));
+                }
+            }
+        }
+    }
+}
+
+/// So many pixels at least from the middle of a head to its edge, or its lines run together.
+const LEAST: f32 = 3.2;
+/// So much nearer than its neck a head lies: his own mantle and spear do not cut it.
+const BEFORE: f32 = 6.;
+
+/// The pixels of a disc, right of and above its middle, and whether one belongs to a line of its rank. The lines follow
+/// the round and end a pixel inside it.
+fn disc(radius: f32, rank: u8) -> impl Iterator<Item = ([i32; 2], bool)> {
+    let (reach, last) = (floor(radius + 0.15), i32::from(rank) - 1);
+    let all = (-reach..=reach).flat_map(move |y| (-reach..=reach).map(move |x| [x, y]));
+    all.filter(move |[x, y]| ((x * x + y * y) as f32).sqrt() <= radius + 0.15).map(move |[x, y]| {
+        let round = floor((radius * radius - (x * x) as f32).max(0.).sqrt() - 1.);
+        // on the smallest head three short lines would look like two
+        let high = if radius > LEAST { round.max(1) } else { 2 };
+        ([x, y], x.abs() <= last && (x + last) % 2 == 0 && y.abs() <= high)
+    })
 }
 
 /// Both ends of a line in the picture and its colour, or nothing if it is left out as a whole.
