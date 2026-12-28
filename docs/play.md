@@ -286,7 +286,7 @@ Opens after any two of Galena, Amber and Flint. `granite.txt`. The commander ask
 |---|---|---|
 | 40 | Walls all along, one gap. Find it, and you are inside. | A tower guards its tile and those beside it. Look for a gap. |
 | 44 | Walls guard the wide way in. Nobody guards the thin one. | That is why we came. He wants a real attack, and this side is open. |
-| 41 | High towers eat energy. The panels outside feed them. | A high tower stops every rank, but it eats 3 energy. Take the panels outside, and it goes out. |
+| 41 | High towers eat energy. The panels outside feed them. | A high tower stops all ranks, but eats 3 energy. Without the panels it goes out. |
 
 | Planet | Hard, the second time |
 |---|---|
