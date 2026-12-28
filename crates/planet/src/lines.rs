@@ -217,17 +217,21 @@ impl Canvas<'_> {
             let radius = radius * head.wide;
             let snow = y - floor(radius + 0.15);
             let y = y - floor((2. * radius + 1.) * head.sunk + 0.5);
-            // on the colour of its side, as on land that is just taken, it would be gone without an edge
-            for ([right, up], _) in disc(radius + 1., head.rank).filter(|_| head.state == State::Ready) {
+            // on the colour of its side, as on land that is just taken or on the head behind it, it would be gone without
+            // an edge
+            let done = head.state == State::Done;
+            for ([right, up], _) in disc(radius + 1., head.rank, done).filter(|_| head.state == State::Ready)
+            {
                 let (x, y) = (x + right, y + up);
                 if self.near.holds(x, y) && near >= self.near.cells[self.near.at(x, y)] {
                     let i = self.near.at(x, y);
-                    if self.out.cells[i] == side && !self.looks.cells[i].is_figure() {
+                    let head = || self.stood.iter().any(|(stood, _)| *stood == i);
+                    if self.out.cells[i] == side && (!self.looks.cells[i].is_figure() || head()) {
                         self.out.cells[i] = NIGHT;
                     }
                 }
             }
-            for ([right, up], on) in disc(radius, head.rank).filter(|([_, up], _)| y + up >= snow) {
+            for ([right, up], on) in disc(radius, head.rank, done).filter(|([_, up], _)| y + up >= snow) {
                 let (x, y) = (x + right, y + up);
                 if !self.near.holds(x, y) {
                     continue;
@@ -251,14 +255,15 @@ impl Canvas<'_> {
 const BEFORE: f32 = 6.;
 
 /// The pixels of a disc, right of and above its middle, and whether one belongs to a line of its rank. The lines follow
-/// the round and end a pixel inside it.
-fn disc(radius: f32, rank: u8) -> impl Iterator<Item = ([i32; 2], bool)> {
+/// the round and end a pixel inside it. `done`: two pixels, or three lines on a dark head look like those on a bright one.
+fn disc(radius: f32, rank: u8, done: bool) -> impl Iterator<Item = ([i32; 2], bool)> {
     let (reach, last) = (floor(radius + 0.15), i32::from(rank) - 1);
     let all = (-reach..=reach).flat_map(move |y| (-reach..=reach).map(move |x| [x, y]));
     all.filter(move |[x, y]| ((x * x + y * y) as f32).sqrt() <= radius + 0.15).map(move |[x, y]| {
         let round = floor((radius * radius - (x * x) as f32).max(0.).sqrt() - 1.);
         // on the smallest head three short lines would look like two
         let high = if radius > Head::LEAST { round.max(1) } else { 2 };
+        let high = if done { (high - 1).max(1) } else { high };
         ([x, y], x.abs() <= last && (x + last) % 2 == 0 && y.abs() <= high)
     })
 }
