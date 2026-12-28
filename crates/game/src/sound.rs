@@ -8,11 +8,12 @@ use crate::Output;
 /// No more at once.
 const MOST: usize = 2;
 /// Who has a voice, its name in the files, and how many notes it has, from low to high.
-const VOICES: [(Who, &str, u8); 4] = [
+const VOICES: [(Who, &str, u8); 5] = [
     (Who::Ring, "ring", HEIGHTS),
     (Who::Hood, "hood", HEIGHTS),
     (Who::Pilot, "pilot", HEIGHTS + 1),
     (Who::Siren, "siren", 2 * HEIGHTS),
+    (Who::Knight, "knight", HEIGHTS),
 ];
 /// How many heights a voice has. The siren has each twice: it glides down, and up.
 const HEIGHTS: u8 = 12;
