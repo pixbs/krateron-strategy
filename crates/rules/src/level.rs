@@ -39,15 +39,18 @@ pub enum Figure {
     Hood,
     Machine,
     Officer,
+    /// The officer behind a counter.
+    Ticket,
     Lady,
     Commander,
 }
 
-const FIGURES: [(&str, Figure); 6] = [
+const FIGURES: [(&str, Figure); 7] = [
     ("ring", Figure::Ring),
     ("hood", Figure::Hood),
     ("machine", Figure::Machine),
     ("officer", Figure::Officer),
+    ("ticket", Figure::Ticket),
     ("lady", Figure::Lady),
     ("commander", Figure::Commander),
 ];

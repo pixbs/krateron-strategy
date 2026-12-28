@@ -26,7 +26,7 @@ fn known(who: Figure) -> (&'static str, Who) {
         Figure::Ring => ("Ring", Who::Ring),
         Figure::Hood => ("Hood", Who::Hood),
         Figure::Machine => ("Machine", Who::Siren),
-        Figure::Officer => ("Officer", Who::Pilot),
+        Figure::Officer | Figure::Ticket => ("Officer", Who::Pilot),
         Figure::Lady => ("Lady", Who::Siren),
         Figure::Commander => ("Commander", Who::Knight),
     }

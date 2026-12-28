@@ -359,7 +359,7 @@ Shown when a planet is won: [phone](interface/win-phone.png), [desktop](interfac
 | `checked` | at the top of a galaxy's file: its planets are finished, the bots test them in `cargo x check` |
 | `gives tower` | what the win gives, if anything: a skill, or `free`, `size6`, `rivals3`, `sharp3`, `end` |
 | `card <text>` | what the map says. `\|` breaks the line |
-| `say <moment> <who> <mood>: <text>` | who: `ring`, `hood`, `machine`, `officer`, `lady`, `commander`. Moods: `calm`, `glad`, `low`, `thinking`, `surprised`, `worried`, `angry`, `alarm`. Without both it is the ring. Several of one moment follow each other. `say begin` and `say loss` stand at the top of a galaxy's file |
+| `say <moment> <who> <mood>: <text>` | who: `ring`, `hood`, `machine`, `officer`, `ticket` (the officer behind a counter), `lady`, `commander`. Moods: `calm`, `glad`, `low`, `thinking`, `surprised`, `worried`, `angry`, `alarm`. Without both it is the ring. Several of one moment follow each other. `say begin` and `say loss` stand at the top of a galaxy's file |
 | `par 13` | the good number of turns, `hard par 15` where hard has another |
 | `coins 1` | for the win. Hard is always 1 more |
 | `was 4` | a level of 1.1. Who has won it has won this planet. The list stands under "The planets" |
