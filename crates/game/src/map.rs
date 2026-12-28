@@ -304,7 +304,7 @@ impl Map {
         Self {
             worlds: planets().iter().map(world).collect(),
             coins: save.coins(),
-            all_coins: planets().iter().map(|planet| planet.coins + 1).sum::<u32>() + save.coins_kept(),
+            all_coins: save.all_coins(),
             free: save.given().contains(&"free"),
             hand,
             from: from.unwrap_or(hand),

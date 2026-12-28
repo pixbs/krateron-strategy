@@ -58,6 +58,11 @@ impl Save {
             + hard as u32
             + self.coins_kept()
     }
+
+    /// As many as there can be: one more for each hard win.
+    pub fn all_coins(&self) -> u32 {
+        planets().iter().map(|planet| planet.coins + 1).sum::<u32>() + self.coins_kept()
+    }
 }
 
 #[cfg(test)]
