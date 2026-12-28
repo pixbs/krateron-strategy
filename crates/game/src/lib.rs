@@ -16,6 +16,7 @@ mod score;
 mod screen;
 mod shown;
 pub mod sound;
+mod space;
 mod title;
 
 pub use controls::Control;
