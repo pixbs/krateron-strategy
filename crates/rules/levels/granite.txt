@@ -86,7 +86,7 @@ race blue fortress
 say start commander calm: The heart of the fortress. Nobody has ever stood in there.
 say start commander worried: Are you rested? Did you sleep well? I want this to be fair.
 say start ring calm: He means you. I think you are ready.
-say start ring thinking: A high tower stops every rank, but it eats 3 energy. Take the panels outside, and it stops nobody.
+say start ring thinking: A high tower stops every rank, but it eats 3 energy. Take the panels outside, and it goes out.
 say win commander glad: You are in. This is the best day in a hundred years.
 say win commander calm: I have a few questions. This is page one of ninety.
 say win hood alarm: Run.
