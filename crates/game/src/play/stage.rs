@@ -399,12 +399,19 @@ impl Stage {
         None
     }
 
-    /// The view goes east by so many degrees, at once.
-    #[cfg(test)]
-    pub fn turn(&mut self, degrees: f64) {
+    /// The view goes east and north by so many degrees, at once.
+    pub fn turn(&mut self, [east, north]: [f64; 2]) {
         let view = self.control.view();
-        self.control.jump(View { lon: (view.lon + degrees + 180.).rem_euclid(360.) - 180., ..view });
-        self.stale = true;
+        let lon = (view.lon + east + 180.).rem_euclid(360.) - 180.;
+        self.control.jump(View { lon, lat: view.lat + north, ..view });
+        (self.untouched, self.stale) = (false, true);
+    }
+
+    /// Degrees east and north from what lies in the middle of all land and bases.
+    pub fn away(&self) -> [f64; 2] {
+        let (view, [x, y, z]) =
+            (self.control.view(), [self.middle.x, self.middle.y, self.middle.z].map(f64::from));
+        [view.lon - x.atan2(z).to_degrees(), view.lat - y.clamp(-1., 1.).asin().to_degrees()]
     }
 
     /// Goes on by some seconds. True if there is a new picture of the planet.
@@ -1199,9 +1206,9 @@ mod tests {
         let mut stage = Stage::new(&campaign()[2].first);
         stage.step(0., room(), true);
         let before = stage.control.view().lon;
-        stage.turn(180.);
+        stage.turn([180., 0.]);
         assert!((stage.control.view().lon - before).abs() > 179.);
-        stage.turn(180.);
+        stage.turn([180., 0.]);
         assert!((stage.control.view().lon - before).abs() < 1e-6);
     }
 

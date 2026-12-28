@@ -13,9 +13,8 @@ const SINKS: f64 = 120.0;
 const RISES: f64 = 160.0;
 /// Seconds from one picture to the next while somebody stands there: as many as a drawing has poses.
 const MOVES: f64 = 1.0 / 12.0;
-/// From the upper edge of a drawing to the middle of the wave of the ring, and to its upper rim at its highest.
+/// From the upper edge of a drawing to the middle of the wave of the ring.
 const WAVE: i32 = 45;
-const RIM: i32 = 7;
 /// From the edges of the screen to a plate.
 const EDGE: i32 = 4;
 /// So far a name stands out above its plate.
@@ -42,25 +41,12 @@ pub(super) fn name(who: Figure) -> &'static str {
     known(who).0
 }
 
-/// Whether the plate stands over the drawing and the columns beside it. Lying, the planet needs that room.
-fn is_over(zones: &Zones, end: bool) -> bool {
-    end && zones.upright
-}
-
-/// Where the plate stands. `end`: at the end of a match, where columns stand beside the drawing.
-pub(super) fn place(zones: &Zones, say: &Say, end: bool) -> Place {
+/// Where the plate stands: beside the drawing.
+pub(super) fn place(zones: &Zones, say: &Say) -> Place {
     let [left, top] = stands(zones);
-    let over = is_over(zones, end);
-    let x = if over { EDGE } else { left + character::WIDTH + plate::BEAK };
-    let width = match () {
-        () if zones.upright => zones.width - EDGE - x,
-        () if end => 204,
-        () => 152,
-    };
+    let x = left + character::WIDTH + plate::BEAK;
+    let width = if zones.upright { zones.width - EDGE - x } else { 152 };
     let high = plate::beak_rows(&say.words, width) * text::line_height(false) + 11;
-    if over {
-        return [x, top + RIM - plate::BEAK - high, width, high];
-    }
     // Beside the wave, but never on what the device covers.
     let y = (top + WAVE - 16).min(zones.height - zones.bottom - EDGE - high);
     [x, y, width, high]
@@ -68,7 +54,7 @@ pub(super) fn place(zones: &Zones, say: &Say, end: bool) -> Place {
 
 /// The upper edge of all that stands there while this is said.
 pub(super) fn top(zones: &Zones, say: &Say) -> i32 {
-    stands(zones)[1].min(place(zones, say, false)[1] - ABOVE)
+    stands(zones)[1].min(place(zones, say)[1] - ABOVE)
 }
 
 /// Who speaks now and who spoke before: one sinks, then the next one rises, then the letters come.
@@ -207,17 +193,12 @@ impl Turns {
     }
 
     /// The plate at its [`place`]. `play`: the sign that a tap goes on, once all letters are there.
-    pub fn say(&self, picture: &mut Picture, zones: &Zones, say: &Say, end: bool, play: bool) {
-        let ([x, y, width, high], over) = (place(zones, say, end), is_over(zones, end));
-        let [left, top] = stands(zones);
+    pub fn say(&self, picture: &mut Picture, zones: &Zones, say: &Say, play: bool) {
+        let [x, y, width, high] = place(zones, say);
+        let [_, top] = stands(zones);
         let letters = speech(say, self.said).letters;
         plate::speech(picture, [x, y + high, width], &say.words, letters, play && !self.tells());
-        let tip = if over {
-            [left + character::WIDTH / 2, y + high - 1 + plate::BEAK]
-        } else {
-            [x - plate::BEAK, top + WAVE]
-        };
-        plate::beak(picture, tip, over);
+        plate::beak(picture, [x - plate::BEAK, top + WAVE], false);
         let name = name(say.who);
         plate::framed(
             picture,

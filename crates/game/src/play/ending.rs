@@ -1,38 +1,45 @@
-//! The end of a match. A win: how well it went, a coin and what the planet gives. A loss: why.
+//! The end of a match: the planet as it is now, and before it a receipt. First whoever has a story line says it.
 
-use kit::column::{self, Column, Piece, Tag};
+use kit::column::{self, Column};
+use kit::key::{self, Touch};
 use kit::sprite::{Paint, Sheet, Sprite};
-use kit::{Picture, Tone, motion, plate, text};
+use kit::{Picture, Tone, motion, text};
 use planet::Frame as Free;
 use planet::build::marks::Marks;
-use rules::{Command, Cover, FREE, Figure, Goal, Level, Mood, Say, Side, State, planets};
+use rules::{Command, Cover, FREE, Figure, Goal, Level, Mood, Say, Side, State, galaxies, planets};
 
 use super::figure::{self, Turns};
 use super::hud::Zones;
 use super::stage::{Room, Stage};
+use crate::ball;
 use crate::match_::{Match, PLAYER, begin, find, played};
-use crate::place::{Frame, Go, Place, Shared};
+use crate::place::{Frame, Go, Main, Place, Row, Shared, places};
 use crate::save::Win;
 use crate::scenes::Scene;
-use crate::score::{Row, Score};
+use crate::score::Score;
 use crate::sound::Sound;
 use crate::{Control, Input, Key};
 
-/// Low enough that nothing of a column is seen.
-const AWAY: i32 = -70;
-/// Milliseconds until the columns stand and the first row comes.
-const STAND: f64 = 250.0;
-/// Milliseconds from one row to the next.
-const ROW: f64 = 250.0;
-/// Milliseconds the coin falls, `motion::sink`, and from how high.
-const FALL: f64 = 120.0;
-const HIGH: i32 = 40;
-/// Milliseconds the sign that a tap goes on is there, then away.
-const BLINK: f64 = 500.0;
-/// Between two plates.
-const GAP: i32 = 4;
-/// How high the plate of the score is, and that of the gift at least.
-const PLATE: i32 = 62;
+/// From the edges of the receipt to what is printed.
+const EDGE: i32 = 16;
+/// Between two things, and the least where that does not fit.
+const GAP: i32 = 13;
+const TIGHT: i32 = 7;
+/// From a sign to its words.
+const SIGN: i32 = 20;
+/// Letters and figures, small and big.
+const SMALL: i32 = 9;
+const BIG: i32 = 18;
+/// How wide a receipt is where the screen lies, at least.
+const WIDE: i32 = 216;
+/// Milliseconds until the paper comes, and from one line to the next.
+const WAIT: f64 = 700.0;
+const LINE: f64 = 400.0;
+/// Seconds after a touch until the planet turns by itself, and how many degrees a second then.
+const REST: f64 = 2.0;
+const TURNS: f64 = 14.0;
+/// Seconds between two pictures of the stars and of the sign that a tap goes on.
+const BEAT: f64 = 0.5;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 enum Item {
@@ -61,40 +68,53 @@ pub(crate) enum Ended {
     Pause,
 }
 
-/// What stands beside the score.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-enum Prize {
-    Coins(u32),
-    /// No coin twice: the best score so far.
-    Best(u32),
+/// One thing on the receipt.
+#[derive(Clone, Debug, PartialEq, Eq)]
+enum Line {
+    /// Whose planet it is.
+    Name(String),
+    /// What was counted, and what it took.
+    Count(String, String),
+    Rule,
+    Score(u32),
+    /// Its sign, name, number and words. What is empty is not there.
+    Thing {
+        sign: &'static str,
+        name: String,
+        number: String,
+        words: String,
+    },
 }
 
-/// The end of a match, below the planet as it stands then.
+/// The end of a match.
 pub(crate) struct Ending {
     /// `Level::id`.
     level: u32,
     hard: bool,
-    name: String,
-    winner: Side,
+    won: bool,
     state: State,
-    /// Won: how it went. Without a prize the rows only count.
-    score: Option<(Score, Option<Prize>)>,
-    /// The good number of turns.
-    par: Option<u32>,
-    gift: Option<Gift>,
-    /// Lost: why.
-    why: String,
-    /// What is said, one after the other. None: nobody is here.
-    says: Option<Vec<Say>>,
+    /// What the receipt says.
+    lines: Vec<Line>,
+    /// What is said before it, one after the other, and how much of it is over.
+    says: Vec<Say>,
     said: usize,
     turns: Turns,
-    /// From left to right, the last one has the ring.
+    /// The last one who spoke sinks.
+    goes: bool,
+    /// From left to right, the last one is the next step.
     items: Vec<Item>,
     /// Whether the planet has been told.
     told: bool,
-    /// Milliseconds since it began, and since the columns can come.
+    /// Seconds since it began, and since a finger was on the planet.
+    seconds: f64,
+    idle: f64,
+    /// The finger that turns the planet.
+    grip: Option<u32>,
+    /// The part of a degree the planet has still to turn.
+    part: f64,
+    /// Milliseconds since the keys stand, and how many lines were heard.
     ms: f64,
-    stood: f64,
+    heard: usize,
     held: Option<(u32, Item, bool)>,
     over: Option<Item>,
 }
@@ -151,9 +171,21 @@ pub(crate) fn gift(word: &str) -> Option<Gift> {
     }
 }
 
-/// What the guide says of himself, on every planet.
-fn guide(mood: Mood, words: String) -> Say {
-    Say { moment: String::new(), who: Figure::GUIDE, mood, words }
+/// The sign of what a planet gives, in one tone.
+fn flat(word: &str) -> &'static str {
+    match word {
+        "rank2" => "key-rank-2",
+        "rank3" | "sharp3" => "key-rank-3",
+        "panels" => "panels",
+        "crossing" => "crossing",
+        "again" => "twice",
+        "drill" => "drill",
+        "harvest" => "harvest",
+        "deep" => "deep",
+        "tower" => "tower",
+        "high" => "high-tower",
+        _ => "free",
+    }
 }
 
 /// What would have given more: the row that took most.
@@ -201,40 +233,193 @@ fn lesson(game: &Match, winner: Side) -> (String, &'static str) {
     (why, better)
 }
 
-/// Where the parts stand: `docs/interface/win-phone.png` and `win-desktop.png`.
-struct Plan {
-    /// Of the plates.
+/// Where the receipt lies and what stands on it.
+struct Paper {
     x: i32,
     width: i32,
-    /// The upper edge of the first plate, and of the second.
-    first: i32,
-    second: i32,
-    /// Whether the name has a line of its own.
-    two: bool,
-    small: bool,
-    /// The middle of the planet and its size.
-    planet: [i32; 3],
+    /// Its lower edge.
+    low: i32,
+    /// The upper edge of each line, from the first one, and its height.
+    lines: Vec<[i32; 2]>,
+    /// All of it.
+    high: i32,
+}
+
+impl Paper {
+    /// How long each line is printed, in lines.
+    fn long(high: i32) -> f64 {
+        match high {
+            ..3 => 0.2,
+            3..=30 => 1.0,
+            _ => 1.3,
+        }
+    }
+
+    /// Milliseconds until all is printed.
+    fn ends(&self) -> f64 {
+        WAIT + LINE * (self.lines.iter().map(|[_, high]| Self::long(*high)).sum::<f64>() + 0.5)
+    }
+
+    /// How many lines are there, and how much of the paper.
+    fn comes(&self, ms: f64) -> (usize, i32) {
+        if ms >= self.ends() {
+            return (self.lines.len(), self.high);
+        }
+        let (mut left, mut count, mut out) = ((ms - WAIT) / LINE, 0, 0.0);
+        if left <= 0.0 {
+            return (0, 0);
+        }
+        for [y, high] in &self.lines {
+            if left <= 0.0 {
+                break;
+            }
+            count += 1;
+            out = f64::from(*y) + f64::from(*high) * (left * 1.6).min(1.0);
+            left -= Self::long(*high);
+        }
+        let below = f64::from(EDGE) * (left * 2.0).clamp(0.0, 1.0);
+        (count, (f64::from(EDGE) + out + below) as i32)
+    }
+}
+
+impl Line {
+    fn thing(sign: &'static str, name: &str, words: &str) -> Self {
+        Line::Thing { sign, name: name.into(), number: String::new(), words: words.into() }
+    }
+
+    fn high(&self, room: i32) -> i32 {
+        let row = text::line_height(false);
+        match self {
+            Line::Name(name) => (BIG + 5) * whose(name, room).len() as i32 - 5,
+            Line::Score(_) => BIG,
+            Line::Count(..) => SMALL,
+            Line::Rule => 1,
+            Line::Thing { words, .. } if words.is_empty() => SMALL,
+            Line::Thing { sign, name, words, .. } => {
+                let rows = text::rows(words, room - side(sign)) * row;
+                if name.is_empty() { rows + SMALL - row } else { SMALL + rows }
+            }
+        }
+    }
+
+    fn draw(&self, picture: &mut Picture, [x, y, room]: [i32; 3]) {
+        let mut right = |words: &str, big: bool| {
+            text::line(picture, words, x + room - text::width(words, big), y, big, Tone::Night);
+        };
+        match self {
+            Line::Name(name) => {
+                for (row, name) in (0..).zip(whose(name, room)) {
+                    text::line(picture, name, x, y + (BIG + 5) * row, true, Tone::Night);
+                }
+            }
+            Line::Count(what, less) => {
+                right(less, false);
+                text::line(picture, what, x, y, false, Tone::Night);
+            }
+            Line::Rule => picture.fill(x, y, room, 1, Tone::Night),
+            Line::Score(score) => {
+                right(&score.to_string(), true);
+                text::line(picture, "Score", x, y + 5, false, Tone::Night);
+            }
+            Line::Thing { sign, name, number, words } => {
+                right(number, false);
+                let left = x + side(sign);
+                if !sign.is_empty() {
+                    let sign = sprite(Sheet::Signs, sign);
+                    let paint = Paint { ink: Some(Tone::Night), ..Paint::default() };
+                    sign.draw(picture, x + 6 - sign.width / 2, y + 5 - sign.height / 2, paint);
+                }
+                text::line(picture, name, left, y, false, Tone::Night);
+                if !words.is_empty() {
+                    let y = if name.is_empty() { y } else { y + text::line_height(false) };
+                    let tone = if sign.is_empty() { Tone::Night } else { Tone::Shade };
+                    text::words(picture, words, left, y, room + x - left, tone);
+                }
+            }
+        }
+    }
+
+    fn said(&self) -> String {
+        match self {
+            Line::Name(name) => name.clone(),
+            Line::Count(what, less) => format!("{what}: {less}."),
+            Line::Rule => String::new(),
+            Line::Score(score) => format!("Score {score}."),
+            Line::Thing { name, number, words, .. } => {
+                let parts = [name, number, words].into_iter().filter(|part| !part.is_empty());
+                parts.map(|part| part.replace('|', " ")).collect::<Vec<_>>().join(". ")
+            }
+        }
+    }
+
+    /// Only what matters is heard.
+    fn sound(&self) -> Option<Sound> {
+        match self {
+            Line::Name(_) => Some(Sound::Step),
+            Line::Score(_) => Some(Sound::Claim(2)),
+            Line::Thing { number, .. } if !number.is_empty() => Some(Sound::Claim(4)),
+            Line::Thing { name, .. } if !name.is_empty() => Some(Sound::Rank),
+            _ => None,
+        }
+    }
+}
+
+/// The name of a planet and whose it is, in one row or, where that is too wide, in two or three.
+fn whose(name: &str, room: i32) -> Vec<&str> {
+    match name.rfind(" is ").filter(|_| text::width(name, true) > room) {
+        Some(at) => {
+            let (first, second) = text::broken(&name[..at], room, true);
+            [Some(first), second, Some(&name[at + 1..])].into_iter().flatten().collect()
+        }
+        None => vec![name],
+    }
+}
+
+/// How far the words stand to the right of a sign.
+fn side(sign: &str) -> i32 {
+    if sign.is_empty() { 0 } else { SIGN }
+}
+
+/// Which galaxies are open, by their names.
+fn open(shared: &Shared) -> Vec<&'static str> {
+    let is_open = |galaxy: &&rules::Galaxy| shared.save.galaxies_won(galaxy) >= galaxy.needs;
+    galaxies().iter().filter(is_open).map(|galaxy| &galaxy.title[..]).collect()
+}
+
+/// What a win brought beside its score: what is said of it on the receipt.
+#[derive(Default)]
+struct Brought {
+    /// The coins there are now, and all there can be.
+    coins: [u32; 2],
+    /// The galaxies that opened.
+    opens: Vec<&'static str>,
+    /// It was not won before.
+    first: bool,
+    /// A hard win still gives a coin.
+    coin: bool,
 }
 
 impl Ending {
     fn new(level: &Level, winner: Side, state: State) -> Self {
+        let whose = ["is yours", "is yellow", "is green", "is blue"][winner as usize];
         Self {
             level: level.id,
             hard: false,
-            name: level.title.clone(),
-            winner,
+            won: winner == PLAYER,
             state,
-            score: None,
-            par: None,
-            gift: None,
-            why: String::new(),
-            says: None,
+            lines: vec![Line::Name(format!("{} {whose}", level.title))],
+            says: Vec::new(),
             said: 0,
             turns: Turns::first(),
+            goes: false,
             items: Vec::new(),
             told: false,
+            seconds: 0.0,
+            idle: REST,
+            grip: None,
+            part: 0.0,
             ms: 0.0,
-            stood: 0.0,
+            heard: 0,
             held: None,
             over: None,
         }
@@ -244,118 +429,150 @@ impl Ending {
     pub fn of(shared: &mut Shared) -> Option<Self> {
         let game = shared.save.playing.as_ref()?;
         let (winner, hard) = (game.winner()?, game.is_hard());
-        let level = find(&shared.levels, game.level())?;
+        let level = find(&shared.levels, game.level())?.clone();
         if winner != PLAYER {
             shared.output.sounds.push(Sound::Loss);
-            return Some(Self::lost(level, game, winner));
+            return Some(Self::lost(&level, game, winner));
         }
         let state = game.state().clone();
-        let first = !shared.save.has_played(level);
-        let win = shared.save.win(level)?;
-        let best = if hard { &shared.save.hard } else { &shared.save.best };
-        let best = best.get(&level.id).copied().unwrap_or_default();
-        let coin = !shared.save.hard.contains_key(&level.id);
-        let ending = Self::won(level, state, win, hard, best, coin, first);
+        let (first, before) = (!shared.save.has_played(&level), open(shared));
+        let win = shared.save.win(&level)?;
+        let brought = Brought {
+            coins: [shared.save.coins(), shared.save.all_coins()],
+            opens: open(shared).into_iter().filter(|title| !before.contains(title)).collect(),
+            first,
+            coin: !shared.save.hard.contains_key(&level.id),
+        };
         shared.output.save = Some(shared.save.to_string());
         shared.output.sounds.push(Sound::Win);
-        Some(ending)
+        Some(Self::won(&level, state, win, hard, brought))
     }
 
-    /// `best`: the score that is kept. `coin`: whether a hard win still gives one. `first`: it was not won before.
-    fn won(level: &Level, state: State, win: Win, hard: bool, best: u32, coin: bool, first: bool) -> Self {
+    fn won(level: &Level, state: State, win: Win, hard: bool, brought: Brought) -> Self {
         let level = played(level, hard);
-        let prize = if win.coins > 0 { Prize::Coins(win.coins) } else { Prize::Best(best) };
-        let last = win.gives == Some("end");
         let mut items = vec![Item::Again];
         // Again is hard already after a hard one.
-        items.extend(level.hard.is_some().then_some(Item::Hard { coin }));
+        items.extend(level.hard.is_some().then_some(Item::Hard { coin: brought.coin }));
         items.extend((level.id >= FREE).then_some(Item::Other));
-        items.push(if last { Item::Title } else { Item::Map });
-        let says = || level.says.iter().filter(|say| first && say.moment == "win").cloned();
-        Self {
-            score: Some((win.score, level.par.map(|_| prize))),
-            hard,
-            par: level.par,
-            gift: win.gives.and_then(gift),
-            says: level.par.map(|par| {
-                let more = more(&win.score, par).map(|words| guide(Mood::Glad, words));
-                more.into_iter().chain(says()).collect()
-            }),
-            items,
-            ..Self::new(level, PLAYER, state)
+        items.push(if win.gives == Some("end") { Item::Title } else { Item::Map });
+        let says = level.says.iter().filter(|say| brought.first && say.moment == "win").cloned().collect();
+        let mut new = Self { hard, items, says, ..Self::new(level, PLAYER, state) };
+        let Score { turns, units, bases } = win.score;
+        let Some(par) = level.par else {
+            // Without a score they are only counted.
+            let rows = [("Turns", turns), ("Units lost", units), ("Bases lost", bases)];
+            new.lines.extend(rows.map(|(what, row)| Line::Count(what.into(), row.count.to_string())));
+            return new;
+        };
+        let less = |less: u32| if less > 0 { format!("-{less}") } else { "0".to_owned() };
+        new.lines.extend([
+            Line::Count(format!("Turns {}, good is {par}", turns.count), less(turns.less)),
+            Line::Count(format!("Units lost {}", units.count), less(units.less)),
+            Line::Count(format!("Bases lost {}", bases.count), less(bases.less)),
+            Line::Rule,
+            Line::Score(win.score.points()),
+        ]);
+        if win.coins > 0 {
+            new.lines.push(Line::Thing {
+                sign: "coin-flat",
+                name: if win.coins == 1 { "Coin".into() } else { format!("{} coins", win.coins) },
+                number: format!("{} of {}", brought.coins[0], brought.coins[1]),
+                words: String::new(),
+            });
         }
+        if let Some((word, gift)) = win.gives.and_then(|word| Some((word, gift(word)?))) {
+            new.lines.push(Line::thing(flat(word), gift.name, gift.line));
+        }
+        match &brought.opens[..] {
+            [] => {}
+            [one] => new.lines.push(Line::thing("map", &format!("{one} is open."), "")),
+            more => {
+                let name = format!("{} galaxies are open", more.len());
+                new.lines.push(Line::thing("map", &name, &format!("{}.", more.join(", "))));
+            }
+        }
+        new.lines.extend(more(&win.score, par).map(|words| Line::thing("again", "", &words)));
+        new
     }
 
     fn lost(level: &Level, game: &Match, winner: Side) -> Self {
         let (why, better) = lesson(game, winner);
-        let says = level.says.iter().filter(|say| say.moment == "loss").cloned();
-        Self {
+        let mut new = Self {
             hard: game.is_hard(),
-            why,
-            says: Some(says.chain([guide(Mood::Low, better.to_owned())]).collect()),
+            says: level.says.iter().filter(|say| say.moment == "loss").cloned().collect(),
             items: vec![Item::Map, Item::Easier, Item::Again],
             ..Self::new(level, winner, game.state().clone())
+        };
+        new.lines.extend([Line::thing("", "", &why), Line::thing("again", "", better)]);
+        new
+    }
+
+    /// Whether somebody is there and speaks. Then there is neither paper nor key.
+    fn speaks(&self) -> bool {
+        self.said < self.says.len()
+    }
+
+    fn keys(&self, zones: &Zones) -> Vec<[i32; 4]> {
+        places(zones, Main::Outside(self.items.len() as i32), Row::None, "").main
+    }
+
+    fn paper(&self, zones: &Zones) -> Paper {
+        let keys = self.keys(zones);
+        let [left, top, ..] = keys[0];
+        let (x, width, low, most) = if zones.upright {
+            (left, zones.width - 2 * left, top - 8, top - 48)
+        } else {
+            // Wider only for the longest names: they have two rows.
+            let name = self.lines[0].said();
+            let name = name.rfind(" is ").map_or(0, |at| text::width(&name[..at], true));
+            let width = WIDE.max(name + 2 * EDGE);
+            (left - 10 - width, width, zones.height, zones.height - 10)
+        };
+        // Lying it goes down to the edge of the screen, and that can be covered.
+        let below = if zones.upright { EDGE } else { EDGE.max(zones.bottom + 4) };
+        let room = width - 2 * EDGE;
+        let lay = |gap: i32| {
+            let (mut y, mut lines) = (0, Vec::new());
+            for (i, line) in self.lines.iter().enumerate() {
+                let high = line.high(room);
+                lines.push([y, high]);
+                let next = matches!((line, self.lines.get(i + 1)), (Line::Count(..), Some(Line::Count(..))));
+                y += high + if next { text::line_height(false) - SMALL } else { gap };
+            }
+            Paper { x, width, low, lines, high: EDGE + y - gap + below }
+        };
+        (TIGHT..=GAP).rev().map(lay).find(|paper| paper.high <= most).unwrap_or_else(|| lay(TIGHT))
+    }
+
+    /// The middle of the planet and its radius.
+    fn planet(&self, zones: &Zones) -> [i32; 3] {
+        let paper = self.paper(zones);
+        if !zones.upright {
+            let least = zones.height * 98 / 300;
+            let radius = (paper.x / 2 - 6).clamp(least, zones.height * 40 / 100);
+            return [(paper.x / 2).max(radius + 6), zones.height / 2, radius];
         }
-    }
-
-    /// Whether there is more to say: then a tap goes on, and no column stands.
-    fn talks(&self) -> bool {
-        self.says.as_ref().is_some_and(|says| self.said + 1 < says.len())
-    }
-
-    /// When all rows stand, the coin falls. When it lies there, the rest comes.
-    fn coin(&self) -> f64 {
-        if self.score.is_some() { STAND + 3.0 * ROW } else { STAND }
-    }
-
-    /// Milliseconds until all stands there.
-    fn long(&self) -> f64 {
-        self.coin() + if self.score.is_some() { FALL } else { 0.0 }
-    }
-
-    fn plan(&self, zones: &Zones) -> Plan {
-        let up = column::up(zones.big, zones.bottom);
-        let low = zones.height - up - 40;
-        let gift = self.gift.as_ref().map_or(PLATE, Gift::high);
-        let (x, width) =
-            if zones.upright { (4, zones.width - 8) } else { (zones.width / 2 - 26, zones.width / 2 + 20) };
-        let wide = text::width(&self.line(), true) > if zones.upright { zones.width - 20 } else { width };
-        // Lying, a second row would take the room of the words below: there a long line has small letters.
-        let (two, small) = (wide && zones.upright, wide && !zones.upright);
-        let head = if two { 26 } else { 0 };
-        if zones.upright {
-            // Four rows of words have room below the plates.
-            let second = low - 68 - gift;
-            let first = if self.gift.is_some() { second - GAP - PLATE } else { low - 166 };
-            let (top, bottom) = (zones.top + 27 + head, first - 13);
-            let size = (bottom - top).min(194);
-            return Plan {
-                x,
-                width,
-                first,
-                second,
-                two,
-                small,
-                planet: [zones.width / 2, (top + bottom) / 2, size],
-            };
-        }
-        let first = 34 + head;
-        let size = low - 78;
-        Plan {
-            x,
-            width,
-            first,
-            second: first + PLATE + GAP,
-            two,
-            small,
-            planet: [zones.width / 4 - 8, 31 + size / 2, size],
-        }
+        let free = paper.low - paper.high;
+        let least = (zones.width * 37 / 100).min(zones.height * 17 / 100);
+        let radius = ((free - zones.top) / 2 - 26).clamp(least, least * 6 / 5);
+        let middle = (zones.top + free) / 2;
+        // Where little is left the paper lies over its lower part.
+        let y = middle.max((free * 72 / 100).min(radius + 26)).max(radius * 62 / 100 + 6);
+        [zones.width / 2, y, radius]
     }
 
     /// All of the picture, so nothing is cut off while the camera goes out. The planet lies in what is left free.
     fn room(&self, zones: &Zones) -> Room {
-        let [x, y, size] = self.plan(zones).planet;
-        let (above, below) = (y - size / 2, zones.height - y - (size + 1) / 2);
+        let [mut x, y, radius] = self.planet(zones);
+        if !zones.upright && !self.says.is_empty() {
+            // Whoever speaks stands at the left: the planet goes there when the paper comes.
+            let part = (self.ms / WAIT).min(1.0);
+            let aside = f64::from(zones.width - radius - 20 - x).max(0.0);
+            x += (aside * (1.0 - part * part * (3.0 - 2.0 * part))) as i32;
+        }
+        // The air and what stands on it need a quarter more.
+        let half = radius * 5 / 4;
+        let (above, below) = (y - half, zones.height - y - half);
         // As much on both sides of the planet.
         let width = 2 * x.max(zones.width - x);
         let frame = Free {
@@ -368,223 +585,187 @@ impl Ending {
         Room { x: x - width / 2, y: 0, frame }
     }
 
+    /// Degrees a second the planet turns by itself: slowly where its land is. 0 as long as a finger was just there.
+    fn rolls(&self, still: bool, stage: &Stage) -> f64 {
+        if still || self.grip.is_some() || self.idle < REST {
+            return 0.0;
+        }
+        TURNS * (1.0 - 0.8 * stage.away()[0].to_radians().cos())
+    }
+
     /// Goes on by some seconds. True if there is a new picture.
     pub fn step(&mut self, seconds: f64, shared: &mut Shared, stage: &mut Stage) -> bool {
-        let zones = Zones::new(&shared.screen);
-        let blink = self.blinks();
-        let rises = self.ms <= self.long() || self.stood <= STAND;
-        let ms = if shared.still { f64::INFINITY } else { seconds * 1000.0 };
-        self.ms += ms;
-        let (all, says) = (self.ms > self.long(), self.says.as_ref());
-        let say = says.and_then(|says| says.get(self.said));
-        let who = say.map_or(Figure::GUIDE, |say| say.who);
-        let speaks = says.is_some()
-            && self.turns.step(&mut shared.output, seconds, shared.still, who, say.filter(|_| all));
-        if !self.talks() {
-            self.stood += ms;
+        let (zones, still) = (Zones::new(&shared.screen), shared.still);
+        let beat = |seconds: f64| (seconds / BEAT) as u64;
+        let before = beat(self.seconds);
+        self.seconds += seconds;
+        self.idle += seconds;
+        let paper = self.paper(&zones);
+        let mut fresh = !still && before != beat(self.seconds) || self.ms <= paper.ends();
+        if self.speaks() {
+            let say = &self.says[self.said];
+            let words = (!self.goes).then_some(say);
+            fresh |= self.turns.step(&mut shared.output, seconds, still, say.who, words);
+            if self.goes && self.turns.is_gone() {
+                (self.said, fresh) = (self.says.len(), true);
+            }
+        } else {
+            self.ms += if still { f64::INFINITY } else { seconds * 1000.0 };
+            let (count, _) = paper.comes(self.ms);
+            let new = self.lines[self.heard..count.max(self.heard)].iter().rev();
+            // With less motion nothing is printed.
+            shared.output.sounds.extend(new.filter_map(Line::sound).next().filter(|_| !still));
+            self.heard = self.heard.max(count);
         }
         if !self.told {
             stage.show(&self.state, &Marks::default());
-            stage.step(0.0, self.room(&zones), shared.still);
+            stage.step(0.0, self.room(&zones), still);
             stage.out();
+            if still {
+                stage.turn(stage.away().map(|away| -away));
+            }
             self.told = true;
         }
-        stage.step(seconds, self.room(&zones), shared.still) || rises || speaks || blink != self.blinks()
-    }
-
-    /// Whether the sign that a tap goes on is there now.
-    fn blinks(&self) -> bool {
-        self.talks() && (self.ms.is_infinite() || ((self.ms / BLINK) as u64).is_multiple_of(2))
+        self.part += self.rolls(still, stage) * seconds;
+        if self.part >= 1.0 {
+            // By whole degrees: so there are no more pictures than there is to see.
+            let north = stage.away()[1];
+            stage.turn([self.part.floor(), -(north / 8.0).abs().ceil().copysign(north)]);
+            self.part = self.part.fract();
+        }
+        stage.step(seconds, self.room(&zones), still) || fresh
     }
 
     /// Seconds until the next step is wanted.
     pub fn next(&self, shared: &Shared, stage: &Stage) -> Option<f64> {
-        if self.ms <= self.long() || !self.talks() && self.stood <= STAND {
-            return Some(1.0 / 60.0);
-        }
-        let speaks = self.says.as_ref().and_then(|_| self.turns.next(shared.still));
-        let blink = (self.talks() && !shared.still).then(|| (BLINK - self.ms % BLINK) / 1000.0);
-        stage.next().into_iter().chain(blink).chain(speaks).reduce(f64::min)
+        let still = shared.still;
+        let prints = !self.speaks() && self.ms <= self.paper(&Zones::new(&shared.screen)).ends();
+        let speaks = if self.speaks() { self.turns.next(still) } else { None };
+        let beat = (!still).then(|| BEAT - self.seconds % BEAT);
+        let rolls = Some(self.rolls(still, stage)).filter(|rolls| *rolls > 0.0);
+        let rolls = rolls.map(|rolls| (1.0 - self.part) / rolls);
+        let prints = prints.then_some(1.0 / 60.0);
+        [stage.next(), prints, speaks, beat, rolls].into_iter().flatten().reduce(f64::min)
     }
 
-    /// All but the planet, over it.
+    /// All but the planet, around it and over it.
     pub fn draw(&mut self, picture: &mut Picture, zones: &Zones, still: bool) {
-        let plan = self.plan(zones);
-        let y = if zones.upright { zones.top + 2 } else { 10 };
-        let line = self.line();
-        let lines = if plan.two { vec![self.name.as_str(), self.rest()] } else { vec![line.as_str()] };
-        for (line, y) in lines.into_iter().zip([y, y + 26]) {
-            if zones.upright {
-                text::centred(picture, line, zones.width / 2, y, true, Tone::Night);
-            } else {
-                text::line(
-                    picture,
-                    line,
-                    plan.x,
-                    y + if plan.small { 6 } else { 0 },
-                    !plan.small,
-                    Tone::Night,
-                );
-            }
-        }
-        let all = self.ms > self.long();
-        if let Some((score, prize)) = &self.score {
-            self.draw_score(picture, &plan, score, *prize);
-        } else {
-            let room = plan.width - 18;
-            let high = text::rows(&self.why, room) * text::line_height(false) + 12;
-            plate::plate(picture, [plan.x, plan.first, plan.width, high]);
-            text::words(picture, &self.why, plan.x + 9, plan.first + 7, room, Tone::Night);
-        }
-        if let Some(gift) = self.gift.as_ref().filter(|_| all) {
-            gift.draw(picture, &plan);
-        }
-        let up = column::up(zones.big, zones.bottom);
-        if let Some(says) = &self.says {
-            let say = says.get(self.said);
-            let who = say.map_or((Figure::GUIDE, Mood::Glad), |say| (say.who, say.mood));
-            let (words, blinks) = (say.filter(|_| all && self.turns.stands()), self.blinks());
-            self.turns.draw(picture, zones, who, words, [false, still]);
+        let seconds = if still { 0.0 } else { self.seconds };
+        ball::sky(picture, seconds);
+        if let Some(say) = self.says.get(self.said) {
+            let words = (!self.goes && self.turns.stands()).then_some(say);
+            self.turns.draw(picture, zones, (say.who, say.mood), words, [self.goes, still]);
             if let Some(say) = words {
-                self.turns.say(picture, zones, say, true, blinks);
+                self.turns.say(picture, zones, say, ((seconds / BEAT) as u64).is_multiple_of(2));
             }
+            return;
         }
-        for (i, (item, x, height)) in self.stands(zones).into_iter().enumerate() {
+        self.print(picture, zones);
+        let last = self.items.len() - 1;
+        for (i, (item, place)) in self.items.iter().zip(self.keys(zones)).enumerate() {
             let touch = match self.held {
-                Some((_, held, true)) if item == held => column::PRESSED,
-                _ if self.over == Some(item) => column::OVER,
-                _ => 0,
+                Some((_, held, true)) if *item == held => Touch::Pressed,
+                _ if self.over == Some(*item) => Touch::Over,
+                _ => Touch::None,
             };
-            let at = AWAY + motion::rise(self.stood - motion::RISE_NEXT * i as f64, height - AWAY) + touch;
-            item.column(zones, i + 1 == self.items.len(), up).draw(picture, x, at);
+            let state = if i == last { key::State::Next } else { key::State::Ready };
+            let (sign, word) = item.look();
+            let key = key::Key { sign, word, state, touch, ..key::Key::default() };
+            let ms = self.ms - motion::FLAP_NEXT * (last - i) as f64;
+            motion::flap(picture, place, ms, |picture| key.draw(picture, place));
         }
     }
 
-    /// Three rows with what they took from 100, the score, and the coin or the best.
-    fn draw_score(&self, picture: &mut Picture, plan: &Plan, score: &Score, prize: Option<Prize>) {
-        let Plan { x, width, first: y, .. } = *plan;
-        plate::plate(picture, [x, y, width, PLATE]);
-        let edge = if prize.is_some() { x + width - 110 } else { x + width - 9 };
-        let mut points = 100;
-        for (i, (what, row)) in self.rows(score).into_iter().enumerate() {
-            let since = self.ms - STAND - ROW * i as f64;
-            if since < 0.0 {
-                break;
+    /// As much of the receipt as is printed: it comes up from its lower edge.
+    fn print(&self, picture: &mut Picture, zones: &Zones) {
+        let paper = self.paper(zones);
+        let (Paper { x, width, low, .. }, (count, high)) = (&paper, paper.comes(self.ms));
+        let (x, width, low) = (*x, *width, *low);
+        let from = low as usize * picture.width;
+        let below = picture.tones[from..].to_vec();
+        if high > 0 {
+            let y = low - high;
+            picture.fill(x, y, width, high, Tone::Snow);
+            for i in 0..=(width - 1) / 6 {
+                picture.fill(x + 6 * i, y, 3, 2, Tone::Night);
             }
-            let y = y + 9 + 17 * i as i32;
-            text::line(picture, &what, x + 9, y, false, Tone::Night);
-            let less = if prize.is_none() {
-                row.count.to_string()
-            } else if row.less > 0 {
-                format!("-{}", row.less)
-            } else {
-                "0".to_owned()
-            };
-            text::line(picture, &less, edge - text::width(&less, false), y, false, Tone::Night);
-            points -= (f64::from(row.less) * (since / ROW).min(1.0)) as i32;
-        }
-        let Some(prize) = prize else { return };
-        for at in [102, 51] {
-            picture.fill(x + width - at, y, 1, PLATE, Tone::Night);
-        }
-        let mut cell = |middle: i32, word: &str, number: Option<i32>| {
-            text::centred(picture, word, middle, y + 9, false, Tone::Night);
-            if let Some(number) = number {
-                text::centred(picture, &number.to_string(), middle, y + 27, true, Tone::Night);
-            }
-        };
-        cell(x + width - 76, "Score", Some(points.max(10)));
-        let middle = x + width - 25;
-        match prize {
-            Prize::Best(best) => cell(middle, "Best", Some(best as i32)),
-            Prize::Coins(coins) => {
-                cell(middle, if coins == 1 { "Coin" } else { "Coins" }, None);
-                let (falls, step) = (self.ms - self.coin(), 19);
-                for i in 0..coins as i32 {
-                    let left = middle - 11 - step * (coins as i32 - 1) / 2 + step * i;
-                    if falls < 0.0 {
-                        sprite(Sheet::SignsBig, "coin-none").draw(picture, left, y + 26, Paint::default());
-                    } else {
-                        let high = motion::sink(falls, HIGH);
-                        sprite(Sheet::SignsBig, "coin").draw(picture, left, y + 26 - high, Paint::default());
-                    }
-                }
+            for (line, [top, _]) in self.lines.iter().zip(&paper.lines).take(count) {
+                line.draw(picture, [x + EDGE, y + EDGE + top, width - 2 * EDGE]);
             }
         }
+        picture.tones[from..].copy_from_slice(&below);
+        if zones.upright {
+            picture.fill(x, low - 1, width, 2, Tone::Shade);
+        }
     }
 
-    /// The words of each row, and what it counts.
-    fn rows(&self, score: &Score) -> [(String, Row); 3] {
-        let Score { turns, units, bases } = *score;
-        // Without a score the numbers stand at the right.
-        let number = |count: u32| if self.par.is_some() { format!(" {count}") } else { String::new() };
-        let good = self.par.map_or(String::new(), |par| format!(", good is {par}"));
-        [
-            (format!("Turns{}{good}", number(turns.count)), turns),
-            (format!("Units lost{}", number(units.count)), units),
-            (format!("Bases lost{}", number(bases.count)), bases),
-        ]
-    }
-
-    /// The columns from left to right: where each stands and how high.
-    fn stands(&self, zones: &Zones) -> Vec<(Item, i32, i32)> {
-        let up = column::up(zones.big, zones.bottom);
-        let count = self.items.len();
-        let stand = |(i, item): (usize, &Item)| {
-            let x = zones.width - (count - i) as i32 * column::WIDTH;
-            (*item, x, if i + 1 == count { up } else { up - 5 })
-        };
-        self.items.iter().enumerate().map(stand).filter(|_| !self.talks()).collect()
-    }
-
+    /// What can be tapped. Nothing as long as somebody speaks.
     fn items(&self, zones: &Zones) -> Vec<(Item, column::Place)> {
-        let stands = self.stands(zones).into_iter();
-        stands.map(|(item, x, height)| (item, column::place(&zones.floor(), x, height))).collect()
+        if self.speaks() {
+            return Vec::new();
+        }
+        let places = self.keys(zones).into_iter().map(|place| column::finger(place, zones.points));
+        self.items.iter().copied().zip(places).collect()
     }
 
     pub fn input(&mut self, shared: &mut Shared, input: Input) -> Ended {
         let zones = Zones::new(&shared.screen);
-        if matches!(input, Input::Press { .. } | Input::Key(_)) {
-            if self.ms <= self.long() {
-                // The first tap shows all at once and does nothing else.
-                self.ms = self.long() + 1.0;
-                self.turns.stand();
-                self.turns.tell();
-                if !self.talks() {
-                    self.stood = STAND + 1.0;
+        let ended = self.touch(shared, &zones, input);
+        if ended == Ended::Past && !matches!(input, Input::Hover { .. }) {
+            self.idle = 0.0;
+            match input {
+                Input::Press { id, .. } => self.grip = Some(id),
+                Input::Release { id, .. } | Input::Cancel { id } => {
+                    self.grip.take_if(|grip| *grip == id);
                 }
-                return Ended::Held;
-            }
-            if self.turns.tells() {
-                // On the last plate a tap on a column does what it says.
-                self.turns.tell();
-                if self.talks() || input == Input::Key(Key::Accept) {
-                    return Ended::Held;
-                }
-            }
-            if self.talks() {
-                let says = self.says.iter().flatten().skip(self.said).take(2).collect::<Vec<_>>();
-                self.turns.go_on(says[0], says[1]);
-                self.said += 1;
-                return Ended::Held;
+                _ => {}
             }
         }
-        let items = self.items(&zones);
-        // A finger on two of them means the one in front.
+        ended
+    }
+
+    fn touch(&mut self, shared: &mut Shared, zones: &Zones, input: Input) -> Ended {
+        let items = self.items(zones);
         let under = |x, y| {
             let (x, y) = zones.pixel(x, y);
             let inside = |&&(_, [left, top, width, height]): &&(Item, column::Place)| {
                 (left..left + width).contains(&x) && (top..top + height).contains(&y)
             };
-            items.iter().rfind(inside).map(|(item, _)| *item)
+            items.iter().find(inside).map(|(item, _)| *item)
         };
+        if matches!(input, Input::Press { .. } | Input::Key(_)) {
+            if self.speaks() {
+                match self.says.get(self.said + 1) {
+                    _ if self.goes => {}
+                    _ if self.turns.tells() => self.turns.tell(),
+                    Some(next) => {
+                        self.turns.go_on(&self.says[self.said], next);
+                        self.said += 1;
+                    }
+                    None => (self.goes, self.turns) = (true, Turns::default()),
+                }
+                return Ended::Held;
+            }
+            if self.ms <= self.paper(zones).ends() {
+                // The first tap shows all at once. On a key it does nothing else.
+                self.ms = f64::MAX;
+                if !matches!(input, Input::Press { x, y, .. } if under(x, y).is_none()) {
+                    return Ended::Held;
+                }
+            }
+        }
         match input {
             Input::Press { id, x, y } => {
                 self.over = None;
                 match under(x, y) {
                     Some(item) if self.held.is_none() => self.held = Some((id, item, true)),
                     Some(_) => {}
-                    None => return Ended::Past,
+                    None => {
+                        let (Paper { x: left, width, low, high, .. }, (x, y)) =
+                            (self.paper(zones), zones.pixel(x, y));
+                        let on = (left..left + width).contains(&x) && (low - high..low).contains(&y);
+                        return if on { Ended::Held } else { Ended::Past };
+                    }
                 }
             }
             Input::Move { id, x, y } => match &mut self.held {
@@ -614,7 +795,7 @@ impl Ending {
                 return self.tap(shared, self.over.unwrap_or(last));
             }
             Input::Key(Key::Back) => {
-                return if self.score.is_some() { Ended::Go(Go::Map) } else { Ended::Pause };
+                return if self.won { Ended::Go(Go::Map) } else { Ended::Pause };
             }
             _ => return Ended::Past,
         }
@@ -642,35 +823,18 @@ impl Ending {
     pub fn said(&self, zones: &Zones) -> Vec<String> {
         let now = self.items(zones).iter().position(|(item, _)| self.over == Some(*item));
         let mut said = vec![now.map_or(String::new(), |now| self.controls(zones).swap_remove(now).name)];
-        said.push(self.line());
-        if let Some((score, prize)) = &self.score {
-            let rows = self.rows(score).map(|(what, row)| match prize {
-                Some(_) => format!("{what}."),
-                None => format!("{what} {}.", row.count),
-            });
-            said.push(rows.join(" "));
-            said.extend(prize.map(|prize| match prize {
-                Prize::Coins(coins) => format!("Score {}. Coins {coins}.", score.points()),
-                Prize::Best(best) => format!("Score {}. Best {best}.", score.points()),
-            }));
+        if let Some(say) = self.says.get(self.said) {
+            said.extend([self.lines[0].said(), format!("{}: {}", figure::name(say.who), say.words)]);
         } else {
-            said.push(self.why.replace('|', " "));
+            said.extend(self.lines.iter().map(Line::said).filter(|line| !line.is_empty()));
         }
-        said.extend(self.gift.as_ref().map(|gift| format!("You get {}. {}", gift.name, gift.line)));
-        let say = self.says.as_ref().and_then(|says| says.get(self.said));
-        said.extend(say.map(|say| format!("{}: {}", figure::name(say.who), say.words)));
         said
     }
 
-    fn rest(&self) -> &'static str {
-        ["is yours", "is yellow", "is green", "is blue"][self.winner as usize]
-    }
-
-    fn line(&self) -> String {
-        format!("{} {}", self.name, self.rest())
-    }
-
     pub fn controls(&self, zones: &Zones) -> Vec<Control> {
+        if let Some(say) = self.says.get(self.said).filter(|_| !self.goes) {
+            return vec![Control { name: "Go on".into(), place: figure::place(zones, say), on: true }];
+        }
         let items = self.items(zones).into_iter();
         items.map(|(item, place)| Control { name: item.name().into(), place, on: true }).collect()
     }
@@ -689,51 +853,24 @@ impl Item {
         }
     }
 
-    fn column(self, zones: &Zones, last: bool, light: i32) -> Column {
-        let (sign, word) = match self {
+    /// The sign and the word on its key.
+    fn look(self) -> (&'static str, &'static str) {
+        match self {
             Item::Again => ("again", "Again"),
             Item::Easier => ("again", "Easier"),
             Item::Hard { .. } => ("hard", "Hard"),
-            Item::Title => ("play", "Play"),
-            Item::Other => ("play", "Next"),
-            Item::Map => ("planets", "Map"),
-        };
-        let small = |name| Piece::sign(sprite(Sheet::Signs, name));
-        let change = match self {
-            Item::Easier => vec![Piece::text("+5"), small("ore-small").after(1)],
-            Item::Hard { coin: true } => vec![Piece::text("+1"), small("coin").after(2)],
-            _ => Vec::new(),
-        };
-        Column {
-            sign: Some(sprite(Sheet::SignsBig, sign)),
-            tag: (self != Item::Title).then(|| Tag { price: vec![Piece::small(word)], change }),
-            ring: last,
-            light: if last { light } else { 0 },
-            ..Column::new(sprite(Sheet::Tiles, "plain"), zones.big)
+            Item::Title => ("play", "Krateron"),
+            Item::Other => ("next", "Next"),
+            Item::Map => ("map", "Map"),
         }
     }
 }
 
 impl Gift {
-    /// Its plate is as high as what stands on it.
-    fn high(&self) -> i32 {
-        PLATE.max(self.stands.height + 6)
-    }
-
     /// The thing on its column. `front` is the row of its front corner.
     pub fn top(&self, picture: &mut Picture, x: i32, front: i32) {
         let column = Column { sign: self.sign, side: self.side as u8, ..Column::new(self.stands, false) };
         column.top(picture, x, front);
-    }
-
-    fn draw(&self, picture: &mut Picture, plan: &Plan) {
-        let Plan { x, width, second: y, .. } = *plan;
-        let high = self.high();
-        plate::plate(picture, [x, y, width, high]);
-        self.top(picture, x + 5, y + high - 9);
-        let y = y + (high - PLATE) / 2;
-        text::line(picture, self.name, x + 66, y + 7, true, Tone::Night);
-        text::words(picture, self.line, x + 66, y + 32, width - 74, Tone::Night);
     }
 }
 
@@ -780,7 +917,7 @@ impl Place for Shown {
 }
 
 /// Detunata, won in 11 turns with two units lost.
-fn detunata(hard: bool, coins: u32, gives: Option<&'static str>, best: u32) -> Ending {
+fn detunata(hard: bool, coins: u32, gives: Option<&'static str>, opens: Vec<&'static str>) -> Ending {
     let level = find(planets(), 40).expect("a planet of the map");
     let good = Level { par: Some(9), ..level.clone() };
     let score = Score::new(good.par, 11, 2, 0);
@@ -794,8 +931,20 @@ fn detunata(hard: bool, coins: u32, gives: Option<&'static str>, best: u32) -> E
             .for_each(|side| *side = if *side == PLAYER { Side::Blue } else { PLAYER });
     }
     // As the hard one says it: it has no harder one.
-    let good = Level { hard: good.hard.filter(|_| !hard), ..good };
-    Ending::won(&good, state, Win { score, coins, gives }, hard, best, !hard, gives.is_some())
+    let good = Level { hard: good.hard.filter(|_| !hard), says: Vec::new(), ..good };
+    let brought = Brought { coins: [9, 46], opens, first: gives.is_some(), coin: !hard };
+    Ending::won(&good, state, Win { score, coins, gives }, hard, brought)
+}
+
+/// With these lines before it.
+fn said(ending: Ending, moment: &str, lines: &[(Figure, Mood, &str)]) -> Ending {
+    let say = |&(who, mood, words): &(Figure, Mood, &str)| Say {
+        moment: moment.to_owned(),
+        who,
+        mood,
+        words: words.to_owned(),
+    };
+    Ending { says: lines.iter().map(say).collect(), ..ending }
 }
 
 /// A match in which the player does nothing. On every planet that is a loss long before the last turn here.
@@ -811,9 +960,10 @@ fn idle(level: &Level) -> Match {
 
 /// A win where the match began.
 fn quick(level: &Level, gives: Option<&'static str>) -> Ending {
-    let score = Score::new(None, 14, 3, 0);
     let coins = if gives.is_some() { level.coins } else { 0 };
-    Ending::won(level, level.first.clone(), Win { score, coins, gives }, false, 91, true, gives.is_some())
+    let win = Win { score: Score::new(level.par, 14, 3, 0), coins, gives };
+    let brought = Brought { coins: [40, 46], first: gives.is_some(), coin: true, ..Brought::default() };
+    Ending::won(level, level.first.clone(), win, false, brought)
 }
 
 fn lost(id: u32) -> Ending {
@@ -823,22 +973,26 @@ fn lost(id: u32) -> Ending {
 }
 
 pub(crate) const SCENES: &[Scene] = &[
-    ("win", || Shown::scene(|| detunata(false, 1, Some("tower"), 83))),
-    ("win-again", || Shown::scene(|| detunata(false, 0, None, 92))),
-    ("win-hard", || Shown::scene(|| detunata(true, 1, None, 83))),
+    ("win", || Shown::scene(|| detunata(false, 1, Some("tower"), Vec::new()))),
+    ("win-all", || Shown::scene(|| detunata(false, 2, Some("high"), vec!["Obsidian", "Galena"]))),
+    ("win-again", || Shown::scene(|| detunata(false, 0, None, Vec::new()))),
+    ("win-hard", || Shown::scene(|| detunata(true, 1, None, Vec::new()))),
     ("win-free", || {
         Shown::scene(|| quick(&rules::Free::of(4_110_007).expect("a free planet").level(), None))
     }),
     ("win-last", || Shown::scene(|| quick(planets().last().expect("the map has planets"), Some("end")))),
-    ("loss", || Shown::scene(|| lost(40))),
-    ("loss-base", || Shown::scene(|| lost(33))),
+    ("win-talk", || {
+        Shown::scene(|| {
+            let ring = (Figure::Ring, Mood::Glad, "It is quiet here now. I like it.");
+            said(detunata(false, 1, Some("tower"), Vec::new()), "win", &[ring])
+        })
+    }),
+    ("loss", || Shown::scene(|| Ending { says: Vec::new(), ..lost(40) })),
+    ("loss-base", || Shown::scene(|| Ending { says: Vec::new(), ..lost(33) })),
     ("loss-two", || {
         Shown::scene(|| {
-            let words = "Please come again. We keep your place.".to_owned();
-            let machine = Say { who: Figure::Machine, ..guide(Mood::Calm, words) };
-            let mut ending = lost(40);
-            ending.says.get_or_insert_default().insert(0, machine);
-            ending
+            let machine = (Figure::Machine, Mood::Calm, "Please come again. We keep your place.");
+            said(lost(40), "loss", &[machine, (Figure::Ring, Mood::Low, "We will.")])
         })
     }),
 ];
@@ -851,7 +1005,7 @@ mod tests {
     use crate::Screen;
 
     const PHONE: Screen = Screen { width: 780, height: 1688, density: 2.0, covered: [47.0, 0.0, 34.0, 0.0] };
-    const DESKTOP: Screen = Screen { width: 1440, height: 900, density: 1.0, covered: [0.0; 4] };
+    const WINDOW: Screen = Screen { width: 1100, height: 800, density: 1.0, covered: [0.0; 4] };
 
     fn planet(id: u32) -> &'static Level {
         find(planets(), id).unwrap()
@@ -869,8 +1023,8 @@ mod tests {
     }
 
     fn press(ending: &mut Ending, shared: &mut Shared, item: Item) -> Ended {
-        ending.ms = 10_000.0;
-        ending.stood = 10_000.0;
+        ending.said = ending.says.len();
+        ending.ms = f64::MAX;
         let items = ending.items(&Zones::new(&PHONE));
         let [x, y, width, _] = items.iter().find(|(known, _)| *known == item).unwrap().1;
         // Three screen pixels for each of the picture, whose first row lies above the screen.
@@ -879,29 +1033,58 @@ mod tests {
         ending.input(shared, Input::Release { id: 1, x, y })
     }
 
+    /// The names of the things on it, and the number beside them.
+    fn things(ending: &Ending) -> Vec<String> {
+        let name = |line: &Line| match line {
+            Line::Thing { name, number, .. } if !name.is_empty() => Some(format!("{name} {number}")),
+            _ => None,
+        };
+        ending.lines.iter().filter_map(name).collect()
+    }
+
     #[test]
     fn a_coin_and_a_gift_come_once_and_a_hard_win_brings_the_second_coin() {
         let mut shared = Shared::new(None);
-        let level = planet(31);
         let mut end = |hard| {
-            let ending = ended(&mut shared, level, hard, PLAYER);
+            let ending = ended(&mut shared, planet(31), hard, PLAYER);
             assert!(shared.output.save.as_ref().unwrap().starts_with(&shared.save.to_string()));
-            let words = ending.says.as_ref().unwrap().len();
-            (ending.score.unwrap().1.unwrap(), ending.gift.map(|gift| gift.name), words, ending.items)
+            assert!(ending.lines.contains(&Line::Score(100)));
+            (things(&ending), ending.items)
         };
         let items = |coin| vec![Item::Again, Item::Hard { coin }, Item::Map];
-        assert_eq!(end(false), (Prize::Coins(1), Some("Rank 2"), 1, items(true)));
-        assert_eq!(end(false), (Prize::Best(100), None, 0, items(true)));
-        assert_eq!(end(true), (Prize::Coins(1), None, 0, vec![Item::Again, Item::Map]));
-        assert_eq!(end(false), (Prize::Best(100), None, 0, items(false)));
+        let coin = |count: u32| format!("Coin {count} of 46");
+        assert_eq!(end(false), (vec![coin(1), "Rank 2 ".into()], items(true)));
+        assert_eq!(end(false), (vec![], items(true)));
+        assert_eq!(end(true), (vec![coin(2)], vec![Item::Again, Item::Map]));
+        assert_eq!(end(false), (vec![], items(false)));
+    }
+
+    #[test]
+    fn a_galaxy_that_opens_is_named_once() {
+        let mut shared = Shared::new(None);
+        let gate = galaxies().iter().find(|galaxy| galaxy.needs == 1).expect("one opens after the first");
+        let first = galaxies().iter().find(|galaxy| galaxy.id == gate.after[0]).unwrap();
+        for id in &first.planets {
+            let ending = ended(&mut shared, planet(*id), false, PLAYER);
+            let opens = things(&ending).iter().any(|thing| thing.contains("open"));
+            assert_eq!(opens, *id == first.last(), "{id}");
+        }
+        assert!(!things(&ended(&mut shared, planet(first.last()), false, PLAYER)).concat().contains("open"));
     }
 
     #[test]
     fn the_first_tap_shows_all_and_the_second_goes_on() {
         let mut shared = Shared::new(None);
         let mut ending = ended(&mut shared, planet(31), false, PLAYER);
-        assert_eq!(ending.input(&mut shared, Input::Press { id: 1, x: 0.0, y: 0.0 }), Ended::Held);
-        assert!(ending.ms > ending.long());
+        ending.says.clear();
+        // Beside a key the same finger turns the planet.
+        let sky = Input::Press { id: 1, x: 0.0, y: 0.0 };
+        assert_eq!(ending.input(&mut shared, sky), Ended::Past);
+        let paper = ending.paper(&Zones::new(&PHONE));
+        assert_eq!(paper.comes(ending.ms), (ending.lines.len(), paper.high));
+        ending.ms = 0.0;
+        assert_eq!(ending.input(&mut shared, Input::Key(Key::Accept)), Ended::Held);
+        assert_eq!(ending.input(&mut shared, Input::Key(Key::Accept)), Ended::Go(Go::Map));
         assert_eq!(press(&mut ending, &mut shared, Item::Map), Ended::Go(Go::Map));
         assert_eq!(press(&mut ending, &mut shared, Item::Hard { coin: true }), Ended::Begun);
         assert!(shared.save.playing.as_ref().unwrap().is_hard());
@@ -911,19 +1094,35 @@ mod tests {
     }
 
     #[test]
+    fn it_is_printed_line_by_line_and_never_shrinks() {
+        let ending = detunata(false, 1, Some("tower"), Vec::new());
+        let paper = ending.paper(&Zones::new(&PHONE));
+        let mut last = (0, 0);
+        for ms in (0..paper.ends() as u32 + 20).step_by(16) {
+            let now = paper.comes(ms.into());
+            assert!(now.0 >= last.0 && now.0 <= last.0 + 1 && now.1 >= last.1, "{ms}: {last:?} {now:?}");
+            last = now;
+        }
+        assert_eq!(last, (ending.lines.len(), paper.high));
+    }
+
+    #[test]
     fn a_story_ends_at_the_first_win_and_the_rival_speaks_first_at_a_loss() {
-        let say =
-            |moment: &str, words: &str| Say { moment: moment.into(), ..guide(Mood::Calm, words.into()) };
+        let say = |moment: &str, words: &str| Say {
+            moment: moment.into(),
+            who: Figure::Machine,
+            mood: Mood::Calm,
+            words: words.into(),
+        };
         let says = vec![say("loss", "Come again."), say("win", "It is enough."), say("win", "Lights off.")];
         let level = Level { says, gives: None, ..planet(38).clone() };
         let mut shared = Shared::new(None);
         shared.levels.push(level.clone());
         let mut words = |winner| {
-            let says = ended(&mut shared, &level, false, winner).says.unwrap();
+            let says = ended(&mut shared, &level, false, winner).says;
             says.into_iter().map(|say| say.words).collect::<Vec<_>>()
         };
-        let lost = words(Side::Blue);
-        assert!(lost.len() == 2 && lost[0] == "Come again.", "{lost:?}");
+        assert_eq!(words(Side::Blue), ["Come again."]);
         assert_eq!(words(PLAYER), ["It is enough.", "Lights off."]);
         assert_eq!(words(PLAYER), Vec::<String>::new());
     }
@@ -980,7 +1179,8 @@ mod tests {
         let mut shared = Shared::new(None);
         let level = Level { first: state.parse().unwrap(), ..campaign().swap_remove(15) };
         shared.save.playing = Some(Match::start(&level));
-        assert_eq!(Ending::of(&mut shared).unwrap().line(), format!("{} is blue", level.title));
+        let name = Line::Name(format!("{} is blue", level.title));
+        assert_eq!(Ending::of(&mut shared).unwrap().lines[0], name);
     }
 
     #[test]
@@ -989,7 +1189,8 @@ mod tests {
         let free = Free::of(4_119_999).unwrap();
         shared.set_free(Some(free));
         let mut ending = ended(&mut shared, &free.level(), false, PLAYER);
-        assert!(ending.says.is_none() && ending.score.unwrap().1.is_none());
+        // Its rows only count.
+        assert!(ending.says.is_empty() && ending.lines.len() == 4);
         assert_eq!(press(&mut ending, &mut shared, Item::Other), Ended::Begun);
         assert_eq!(shared.save.playing.unwrap().level(), 4_110_000);
     }
@@ -1003,38 +1204,57 @@ mod tests {
             planets().iter().map(|planet| (planet.id, 90)).filter(|(id, _)| *id != 41).collect();
         let level = Level {
             says: ["Listen.", "All."]
-                .map(|words| Say { moment: "win".into(), ..guide(Mood::Glad, words.into()) })
+                .map(|words| Say {
+                    moment: "win".into(),
+                    who: Figure::GUIDE,
+                    mood: Mood::Glad,
+                    words: words.into(),
+                })
                 .into(),
             ..planet(41).clone()
         };
         shared.levels.push(level.clone());
         let mut ending = ended(&mut shared, &level, false, PLAYER);
         let zones = Zones::new(&PHONE);
-        assert!(ending.controls(&zones).is_empty());
+        assert!(ending.controls(&zones).iter().all(|control| control.name == "Go on"));
         ending.input(&mut shared, Input::Key(Key::Accept));
         assert_eq!(ending.said(&zones).last().unwrap(), "Ring: Listen.");
         ending.input(&mut shared, Input::Key(Key::Accept));
         assert!(ending.said(&zones).last().unwrap().starts_with("Ring: All."));
-        // The first one shows the letters that have not come yet.
-        assert_eq!(ending.input(&mut shared, Input::Key(Key::Accept)), Ended::Held);
+        // The letters that have not come yet, then he goes, then the paper is all there.
+        for _ in 0..3 {
+            assert_eq!(ending.input(&mut shared, Input::Key(Key::Accept)), Ended::Held);
+            ending.step(1.0, &mut shared, &mut Stage::new(&level.first));
+        }
         assert_eq!(ending.input(&mut shared, Input::Key(Key::Accept)), Ended::Go(Go::Title));
     }
 
     #[test]
-    fn the_words_have_room_below_every_gift() {
+    fn the_longest_receipt_fits_with_the_planet_in_sight() {
+        let titles: Vec<_> = galaxies().iter().map(|galaxy| &galaxy.title[..]).collect();
+        let long = titles.iter().max_by_key(|title| text::width(title, false)).unwrap();
         for level in planets() {
-            let ending = quick(level, level.gives.as_deref());
-            assert!(ending.gift.is_some() == level.gives.is_some(), "{}", level.title);
-            for screen in [PHONE, DESKTOP] {
+            let score = Score::new(level.par, 14, 3, 1);
+            let gives = level.gives.as_deref();
+            let brought = || Brought { coins: [40, 46], opens: vec![long, long], first: true, coin: true };
+            let win = Win { score, coins: 2, gives };
+            let won = Ending::won(level, level.first.clone(), win, false, brought());
+            for screen in [PHONE, WINDOW] {
                 let zones = Zones::new(&screen);
-                let plan = ending.plan(&zones);
-                let gift = ending.gift.as_ref().map_or(PLATE, Gift::high);
-                for words in ending.says.iter().flatten() {
-                    let top = figure::place(&zones, words, true)[1] - figure::ABOVE;
-                    assert!(top >= plan.second + gift, "{}: {words:?}", level.title);
+                let paper = won.paper(&zones);
+                let [x, y, radius] = won.planet(&zones);
+                let free =
+                    if zones.upright { paper.low - paper.high - y + radius } else { paper.x - x + radius };
+                assert!(paper.high <= paper.low - 10, "{}: {}", level.title, paper.high);
+                assert!(free >= radius, "{}: {free} of {radius}", level.title);
+                let room = paper.width - 2 * EDGE;
+                let Line::Name(name) = &won.lines[0] else { panic!("the name comes first") };
+                assert!(whose(name, room).iter().all(|row| text::width(row, true) <= room), "{name}");
+                for line in &won.lines {
+                    let Line::Thing { name, number, .. } = line else { continue };
+                    let wide = text::width(name, false) + text::width(number, false);
+                    assert!(wide + SIGN < room, "{name}");
                 }
-                let lines = ending.gift.as_ref().map_or(0, |gift| text::rows(gift.line, plan.width - 74));
-                assert!(lines <= 2, "{}", level.title);
             }
         }
     }

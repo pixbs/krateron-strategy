@@ -82,6 +82,35 @@ pub(crate) fn draw(picture: &mut Picture, spots: &[Spot], [x, y]: [i32; 2]) {
     }
 }
 
+/// The sky around a planet that is drawn already becomes space: night with stars, some of which blink.
+pub(crate) fn sky(picture: &mut Picture, seconds: f64) {
+    let (width, height) = (picture.width, picture.height);
+    let mut space = vec![false; width * height];
+    let mut todo = vec![0, width - 1, width * (height - 1), width * height - 1];
+    while let Some(at) = todo.pop() {
+        if picture.tones[at] != Tone::Glacier {
+            continue;
+        }
+        (picture.tones[at], space[at]) = (Tone::Night, true);
+        let (x, y) = (at % width, at / width);
+        let near = [(x > 0, 1), (y > 0, width)].map(|(is, step)| is.then(|| at - step));
+        let far = [(x + 1 < width, 1), (y + 1 < height, width)].map(|(is, step)| is.then(|| at + step));
+        todo.extend(near.into_iter().chain(far).flatten());
+    }
+    let mut seed = 1_u32;
+    let mut next = |most: usize| {
+        seed = seed.wrapping_mul(1_664_525).wrapping_add(1_013_904_223);
+        (seed >> 12) as usize % most
+    };
+    for i in 0..150 {
+        let at = next(height) * width + next(width);
+        let blinks = ((seconds * 2.0) as usize + i).is_multiple_of(5);
+        if space[at] {
+            picture.tones[at] = if i.is_multiple_of(7) && !blinks { Tone::Glacier } else { Tone::Shade };
+        }
+    }
+}
+
 /// The side a planet shows at its start: between all bases, the player's below.
 pub(crate) fn opens(state: &State, ball: &Ball) -> [Vec3; 3] {
     let ups = |is: &dyn Fn(&rules::Tile) -> bool| -> Vec<Vec3> {

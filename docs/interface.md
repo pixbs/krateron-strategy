@@ -44,7 +44,7 @@ The smallest column of the 15 screens that were tried is 52 CSS pixels wide.
 | Store, on the left | x = 10, y = top + 30 | x = 10, y = 7 |
 | Pause, on the right | ends 10 before the edge, beside the store | the same |
 | Line | x = 4, y = top + 56, 190 wide | x = 4, y = 24, 178 wide |
-| Who speaks | 104 × 128 at the lower left corner. The plate from x = 109 to 4 before the edge, its beak at the height of the wave, 83 from below. At the end: the plate from 4 to 4 over the figure and the columns, its beak down | the same, the plate 152 wide. At the end it stays beside the figure, 204 wide |
+| Who speaks | 104 × 128 at the lower left corner. The plate from x = 109 to 4 before the edge, its beak at the height of the wave, 83 from below. | the same, the plate 152 wide |
 | Planet | free from top + 52 to up + 36 above the lower edge | free from 26 to 6 above the lower edge |
 | Undo | x = 0 | x = 0 |
 | Places 1, 2, 3 | x = round((w − 156)/2), then + 52 each | x = 64, 116, 168 |
@@ -85,7 +85,7 @@ The smallest column of the 15 screens that were tried is 52 CSS pixels wide.
 
 **Line**: a plate with the name of what is chosen, underlined, and one line, at most two rows on a phone and three lying. It comes and goes with the choice, at once. It never lies over a rival's base, but for the roof: if it would, it stands upright beside the store, three rows or more if it has to, else above the columns. A tap that does nothing gets one too, for 3 s or until the next tap.
 
-**Who speaks**: the ring, or a figure of the story, at the lower left edge without a column, and a plate with its name and a beak to it. Four rows at most, 21 letters a row on a phone. The letters come one after the other, the wave swings with them. A tap shows the rest at once. Then a red `play` in the lower corner of the plate goes on and off once a second: a tap anywhere goes on. On the last plate of the end there is no `play`, and the columns stand beside the figure. Movement off: all letters stand there at once.
+**Who speaks**: the ring, or a figure of the story, at the lower left edge without a column, and a plate with its name and a beak to it. Four rows at most, 21 letters a row on a phone. The letters come one after the other, the wave swings with them. A tap shows the rest at once. Then a red `play` in the lower corner of the plate goes on and off once a second: a tap anywhere goes on. After the last plate of the end the figure sinks, and the receipt comes. Movement off: all letters stand there at once.
 
 **Name**: who speaks, in snow on a strip of night on the upper edge of his plate, 11 above it. Two who speak in turns stand in the same place: one goes with `sink`, the next comes with `rise`, then his plate stands there. A figure without a drawing: the plate from x = 4, no beak.
 
@@ -112,7 +112,11 @@ The smallest column of the 15 screens that were tried is 52 CSS pixels wide.
 - More than fits: a finger drags the map, it stops where it is let go. The galaxy of the planet in hand is always in sight.
 - Columns: free play at x = 0, hard and play at the right. What is not open is dark, a tap shakes it and the plate says how to open it.
 
-**The end**, [won](interface/win-phone.png), [lost](interface/loss-phone.png): the head, the planet as it is now, then plates. Won: three rows with what they took from 100, the score, the coin; a second plate with what the planet gives. Lost: why, in one sentence. Below stands the ring with one thing to do better, on planets with a story after one line of the rival.
+**The end**, [won](interface/win-phone.png), [lost](interface/loss-phone.png): space with stars, the planet as it is now, before it a receipt. Lines of the story are said first, then the receipt is printed and the keys stand there.
+- Planet: 2 s after the last touch it turns by itself, 3 degrees a second where its land is, 25 on the other side. A finger turns it. Lying it stands at the right as long as somebody speaks, then it goes to the left.
+- Receipt: snow, its upper edge torn, 3 of 6 pixels. Upright as wide as the keys, 8 above them, a line of shade under it. Lying 216 wide, more only for a longer name, 10 left of the keys, down to the edge of the screen. 16 from every edge to what is printed.
+- One column, from above: the name in big letters. Won: turns, units, bases with what they took from 100. A line. The score in big figures. Each thing with its sign, in night: the coin with how many there are, what the planet gives, the galaxy that opens, one sentence what is worth more. Lost: why, and what to do better.
+- Rows of one thing are 14 apart, two things 13. It does not fit: 12 down to 7, never smaller letters.
 
 **Goal**, two kinds:
 - **Land**, `land`: a stone for each tile, 9 high, or 13 for the side whose turn it is. Own stones on the left, nobody's white, rivals on the right. Too many tiles for stones 3 wide: a stone is 2 or 3 tiles, rounded down, never less than one stone. Where the goal lies a banner hangs from the bar, `goal`, 7 × 9, in the colour of the side. Is it all land and a rival has some, his stones have to go: no banner, but `target` 2 below the middle of them. Right of it one small sign of End for each turn the goal must be held, `turn`, 9 × 7, 11 apart: snow, or the side's light when it was held, `turn-held`. A rival who holds enough has the same banner in his colour, counted from his end of the bar, his turns left of it.
@@ -187,8 +191,8 @@ Phone and desktop for each. Tablet: [turn](interface/turn-tablet.png).
 | The goal is met [phone](interface/goal-phone.png) [desktop](interface/goal-desktop.png) | End 10 above `up`, tag "Win". Own land lights up | End: win |
 | The rival's turn [phone](interface/rival-phone.png) [desktop](interface/rival-desktop.png) | an edge 4 wide in his colour, stones along his way, the tile he took. All columns and pause are away. His stones in the bar stand up | faster. Drag: the camera stops following |
 | Something was lost [phone](interface/lost-phone.png) [desktop](interface/lost-desktop.png) | up to three columns: units, land, base moved. The tag shows `rubble`, as it lies on the planet, and how many: no minus, no sign of ore, so it is no price. Lost land is a bare top with the big `rubble` in shade. Base moved: only how many | column: the planet turns there. Away with the first own action |
-| Win [phone](interface/win-phone.png) [desktop](interface/win-desktop.png) | head, planet, score, coin, what it gives, the ring | again, hard with `+1` coin, map with the ring |
-| Loss [phone](interface/loss-phone.png) [desktop](interface/loss-desktop.png) | head, planet, why, the ring with advice | map, easier with 5 more ore, again with the ring. The match starts at once |
+| Win [phone](interface/win-phone.png) [desktop](interface/win-desktop.png) | planet, receipt | again, hard, map as the next step. Anywhere while it is printed: all of it. The planet: turns |
+| Loss [phone](interface/loss-phone.png) [desktop](interface/loss-desktop.png) | planet, receipt | map, easier with 5 more ore, again as the next step. The match starts at once |
 | Pause [phone](interface/pause-phone.png) [desktop](interface/pause-desktop.png), here without the guide | map, again, guide, sound, motion, speed of the rival, play. Below the name what the goal is | sound and motion: on is `up`, off is 14 lower and dark, signs `sound-off`, `motion-off`. Rival: `fast-1` to `fast-3`, 0, 7 and 14 above the lowest |
 | Pause on the map | the same without map and again, their places stay empty. Its head is `Krateron` | play: back to the map |
 | Guide [phone](interface/guide-phone.png) [desktop](interface/guide-desktop.png) | head, one page: a real scene, its name, which of how many, up to four rows | back to where it was opened, the page before, the next page. A finger to the side turns the page too |
@@ -228,7 +232,7 @@ Only whole pixels, no blur, no fade. 12 pictures a second for what lives, up to 
 | Learnt | light climbs from its name to the next tile, 400 ms. Then the ring goes and the column of learn sinks | `climb`, `sink` |
 | Nothing left to do | End rises, then light climbs in it, 400 ms, then the ring. Nothing else on the screen moves | `climb` |
 | The goal is met | the realm flashes ring by ring from the base, 83 ms each: its snow takes the side's colour. Again every 2 s | |
-| Win | the rows of the score one after the other, 250 ms each, the number counts down with them; the coin falls onto its plate; the plate of what is given. A tap shows all at once | |
+| Win, loss | after 700 ms the receipt comes up from its lower edge, 400 ms for a line, 520 for one of three rows, 80 for the rule. Heard: the paper `step`, the score `claim-3`, the coin `claim-5`, what is new `rank`. A tap shows all at once | it stands there |
 | Harvest | after the walk `ore` hops once over the cleared tile, and the store counts up with it | `hop` |
 | Crossing | the unit goes over the water in an arc, as a base that moves | |
 | The rival moves | his edge grows 1 a picture. Stones of the way 25 ms each, the walk 500 ms, the tile flashes 166 ms. A move takes 900 ms, less if his turn would take more than 8 s. Faster: a third | |

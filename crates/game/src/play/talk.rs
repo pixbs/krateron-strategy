@@ -119,7 +119,7 @@ impl Talk {
         let words = stands.then_some(say);
         self.turns.draw(picture, zones, (say.who, say.mood), words, [self.goes, still]);
         if stands {
-            self.turns.say(picture, zones, say, false, still || self.waits());
+            self.turns.say(picture, zones, say, still || self.waits());
         }
     }
 
@@ -160,7 +160,7 @@ impl Talk {
     pub fn is_beside(&self, zones: &Zones, input: Input) -> bool {
         let Input::Release { x, y, .. } = input else { return false };
         let ((x, y), [left, top, width, height]) =
-            (zones.pixel(x, y), self.says().map_or([0; 4], |say| figure::place(zones, say, false)));
+            (zones.pixel(x, y), self.says().map_or([0; 4], |say| figure::place(zones, say)));
         !((left..left + width).contains(&x) && (top..top + height).contains(&y))
     }
 
@@ -179,7 +179,7 @@ impl Talk {
     }
 
     pub fn controls(&self, zones: &Zones) -> Vec<Control> {
-        let place = |say| Control { name: "Go on".into(), place: figure::place(zones, say, false), on: true };
+        let place = |say| Control { name: "Go on".into(), place: figure::place(zones, say), on: true };
         self.says().map(place).into_iter().collect()
     }
 
@@ -311,7 +311,7 @@ mod tests {
         let (story, zones) = (story(), Zones::new(&PHONE));
         assert_eq!((story.len(), zones.width), (180, 260));
         for say in story {
-            let [_, _, width, _] = figure::place(&zones, &say, false);
+            let [_, _, width, _] = figure::place(&zones, &say);
             assert!(plate::beak_rows(&say.words, width) <= 4, "{width} wide: {}", say.words);
         }
     }
@@ -341,7 +341,7 @@ mod tests {
         for screen in [PHONE, LYING, DESKTOP] {
             let zones = Zones::new(&screen);
             let says = planets().iter().flat_map(|planet| &planet.says).filter(|say| say.moment != "win");
-            let rows = |say: &Say| plate::beak_rows(&say.words, figure::place(&zones, say, false)[2]);
+            let rows = |say: &Say| plate::beak_rows(&say.words, figure::place(&zones, say)[2]);
             let long: Vec<_> = says.filter(|say| rows(say) > 4).collect();
             assert!(long.is_empty(), "{screen:?}: {long:?}");
         }
