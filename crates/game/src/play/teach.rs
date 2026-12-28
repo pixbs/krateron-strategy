@@ -3,8 +3,8 @@
 use std::collections::BTreeSet;
 
 use rules::{
-    Command, Cover, Goal, Level, Purchase, Side, Skill, State, Store, TileId, campaign, galaxies, neighbours,
-    planets,
+    Command, Cover, DRILL_EATS, Event, Goal, Level, Purchase, Side, Skill, State, Store, TileId, campaign,
+    galaxies, neighbours, planets,
 };
 
 use super::hand::Hand;
@@ -21,6 +21,8 @@ use crate::scenes::Scene;
 const QUIET: f64 = 8.0;
 /// Wrong taps in a row until it does.
 const WRONG: u32 = 2;
+/// Not more ore than this is little: it buys one or two things.
+const LITTLE: i32 = 5;
 /// Signs hop so many times higher at most.
 const HIGHEST: u32 = 3;
 /// The ideas that begin with a pipe: until it is learnt nothing calls on the planet.
@@ -51,11 +53,13 @@ enum Moment {
     Ore,
     Skill,
     Rival,
+    Founds,
+    Poor,
 }
 
 impl Moment {
     /// The most urgent first. The start stands before them all: nothing has happened yet.
-    const ALL: [Moment; 14] = [
+    const ALL: [Moment; 16] = [
         Moment::Begin,
         Moment::Start,
         Moment::Holds,
@@ -67,6 +71,8 @@ impl Moment {
         Moment::Energy,
         Moment::Hold,
         Moment::Claim,
+        Moment::Founds,
+        Moment::Poor,
         Moment::Ore,
         Moment::Skill,
         Moment::Rival,
@@ -89,6 +95,8 @@ impl Moment {
             Moment::Ore => "ore",
             Moment::Skill => "skill",
             Moment::Rival => "rival",
+            Moment::Founds => "founds",
+            Moment::Poor => "poor",
         }
     }
 
@@ -145,6 +153,8 @@ impl Moment {
                 (ore >= price).then_some(base)
             }
             Moment::Rival => front(state, strongest(state).filter(|_| game.tally().turns > 0)?),
+            Moment::Founds => game.lost().founded,
+            Moment::Poor => poor(game),
         }
     }
 }
@@ -171,6 +181,21 @@ fn is_near(state: &State, side: Side) -> bool {
     let Goal::Land { percent, turns: 1 } = state.goal else { return false };
     let all = state.tiles.iter().filter(|tile| tile.land).count();
     land(state, side) + 2 >= (percent as usize * all).div_ceil(100)
+}
+
+/// The base with energy for four turns of a drill and more to come, but little ore, where a drill can be built or
+/// learnt. A store begins with 5 energy at most: so much takes two turns or more.
+fn poor(game: &Match) -> Option<TileId> {
+    let state = game.state();
+    let more = game.answers().forecast.events.iter().any(
+        |event| matches!(event, Event::Income { side: PLAYER, change, .. } if change.energy >= DRILL_EATS),
+    );
+    let (base, ore) = skills::payer(game)?;
+    let energy = state.stores.get(&base)?.energy;
+    let drill = game.answers().holding(base)?.prices.iter().any(|(what, _)| *what == Purchase::Drill);
+    let can = drill || skills::found(game).contains(&Skill::Drill);
+    (more && can && ore <= LITTLE && energy >= 4 * DRILL_EATS && !matches!(state.goal, Goal::Energy(_)))
+        .then_some(base)
 }
 
 /// His tile with the most of the player's land around it.
@@ -257,6 +282,11 @@ impl Teach {
                     say.words = say.words.replace("{who}", &who).replace("{when}", &when);
                 }
             }
+            if let Some(more) = line::more(game).filter(|_| moment == Moment::Hold) {
+                for say in &mut pages {
+                    say.words = say.words.replace("{more}", &more);
+                }
+            }
             Some(Speech { keys: vec![key], pages, at })
         };
         // The story first, in one breath with what has to be known.
@@ -285,7 +315,9 @@ impl Teach {
         let Some(game) = &shared.save.playing else { return };
         let turn = Spoke::Turn(game.state().turn);
         self.spoke = Some(if game.kept().is_empty() { Spoke::Start } else { turn });
-        if let Some(say) = speech.pages.into_iter().rfind(|say| say.who.is_guide()) {
+        // The turns that are left are no help later: `hold` leaves that to the plate.
+        let lasts = |say: &rules::Say| say.who.is_guide() && say.moment != Moment::Hold.word();
+        if let Some(say) = speech.pages.into_iter().rfind(lasts) {
             self.line = say.words;
         }
         shared.save.heard.extend(speech.keys);
@@ -686,11 +718,11 @@ mod tests {
         assert_eq!(seat.told, told.collect::<Vec<_>>());
     }
 
-    const HEARD: &str = "heard start31 claim ore rival warn energy dark base skill\n";
+    const HEARD: &str = "heard start31 claim ore rival warn energy dark base skill founds poor\n";
 
     #[test]
     fn who_has_heard_it_all_sees_nothing_of_him() {
-        for saved in [HEARD, "best 31 100\nheard warn energy dark base skill\n"] {
+        for saved in [HEARD, "best 31 100\nheard warn energy dark base skill founds poor\n"] {
             let mut seat = Seat::new(Play::start(31, false), Some(saved), None);
             seat.pass(QUIET);
             seat.claim();
@@ -778,6 +810,38 @@ mod tests {
         begins("talk", "", &words("start")[0]);
         begins("talk-dark", "", "That light is gone.");
         begins("talk-base", "", "Blue wins next turn.");
+        begins("talk-founds", "", "Nobody built that base.");
+        begins("talk-poor", "", "You have energy to spare,");
+        assert_ne!(first("talk-poor", "heard poor\n"), first("talk-poor", ""), "once in a save");
+    }
+
+    #[test]
+    fn a_lesson_and_the_beginning_of_a_galaxy_are_told_once_in_a_save() {
+        let (mut saved, mut told) = (String::new(), Vec::new());
+        // The meeting is lost and begun again, First steps is played once more at the end.
+        for planet in [31, 32, 33, 47, 47, 34, 48, 31] {
+            let mut seat = Seat::new(Play::start(planet, false), Some(&saved), None);
+            for turn in 0..3 {
+                while let Some(words) = seat.play.talk.said() {
+                    seat.press("Go on");
+                    if seat.play.talk.said().as_ref() != Some(&words) {
+                        told.push(words);
+                    }
+                }
+                match turn {
+                    // Nobody gets out of The closed gate in the first turn.
+                    0 if planet != 32 => seat.claim(),
+                    _ if seat.game().winner().is_none() => seat.press("End turn"),
+                    _ => {}
+                }
+            }
+            saved = seat.shared.save.to_string();
+        }
+        let hood = |words: &&String| words.starts_with("Hood: Psst.");
+        assert_eq!(told.iter().filter(hood).count(), 1);
+        for (i, words) in told.iter().enumerate().filter(|(_, words)| !words.contains(" wins ")) {
+            assert!(!told[..i].contains(words), "twice: {words}");
+        }
     }
 
     /// A small planet with these lines of its galaxy and its own, that stands in the place of one of the map.

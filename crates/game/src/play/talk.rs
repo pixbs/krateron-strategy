@@ -1,7 +1,7 @@
 //! Who speaks in a match. While somebody does, no sign hops and only he can be pressed.
 
 use kit::Picture;
-use rules::{Command, Cover, Figure, Level, Mood, Rank, Say, Side, Tile, TileId, Unit, neighbours};
+use rules::{Command, Cover, Figure, Level, Mood, Rank, Say, Side, Store, Tile, TileId, Unit, neighbours};
 
 use super::figure::{self, Turns};
 use super::hand::Hand;
@@ -238,6 +238,15 @@ fn besieged(level: &Level) -> [TileId; 2] {
     [*neighbours(state.n, base).iter().find(beside).expect("free land beside it"), base]
 }
 
+/// Two free tiles side by side, the second one apart from all land of a side.
+fn astray(level: &Level) -> [TileId; 2] {
+    let state = &level.first;
+    let free = |at: TileId| state.tiles[at].land && state.tiles[at].side.is_none();
+    let apart = |at: TileId| neighbours(state.n, at).iter().all(|at| state.tiles[*at].side.is_none());
+    let pair = |to: TileId| Some([*neighbours(state.n, to).iter().find(|from| free(**from))?, to]);
+    (0..state.tiles.len()).filter(|to| free(*to) && apart(*to)).find_map(pair).expect("land far from all")
+}
+
 /// The first planet, but these begin.
 fn tale(says: &[(Figure, Mood, &str)]) -> Box<dyn Place> {
     let say =
@@ -291,6 +300,25 @@ pub(crate) const SCENES: &[Scene] = &[
                 Some(Unit { side: Side::Blue, rank: Rank::Two, born: 0, acted: false });
         };
         told(33, attack, Some(Command::Move { from, to }))
+    }),
+    ("talk-founds", || {
+        let [from, to] = astray(find(&[], 47).expect("a planet of the map"));
+        let alone = |level: &mut Level| {
+            let [from, _] = astray(level);
+            level.first.tiles[from].unit =
+                Some(Unit { side: Side::Blue, rank: Rank::One, born: 0, acted: false });
+        };
+        told(47, alone, Some(Command::Move { from, to }))
+    }),
+    ("talk-poor", || {
+        let rich = |level: &mut Level| {
+            for (at, store) in &mut level.first.stores {
+                if level.first.tiles[*at].side == Some(PLAYER) {
+                    *store = Store { ore: 2, energy: 20 };
+                }
+            }
+        };
+        told(47, rich, None)
     }),
 ];
 

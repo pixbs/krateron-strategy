@@ -48,8 +48,10 @@ say start ring calm: Units eat energy, land gives it. Raise both, and one goes d
 say skill You have ore for a skill. The key Skills opens them.
 say energy Look at the lightning. Next turn it runs out, and a unit goes dark.
 say dark ring low: That light is gone. Fewer units, or more land.
-say count {who} wins {when}. Take more land than he can take back.
+say count {who} wins {when}. Take more land than they can take back.
 say hold ring calm: That is enough land. Now hold it until every sign behind the flag is lit.
+say hold Hold it for {more}, then you win.
+say founds Nobody built that base. Land without one founds it by itself, yours too.
 say win ring glad: Panels slept under this ice. They feed two. Take them with you.
 say win ring thinking: Some of their units came over to us. They are tired of this.
 planet 3
@@ -83,6 +85,7 @@ say start ring worried: Their leader has the main base here. Rank 2 walks into b
 say start ring thinking: Learn it here too, raise a unit, and take their base first.
 say start ring calm: Your drill turns 3 energy into 2 ore. You know Panels here: each feeds two.
 say base ring surprised: Your base fell. A new one stands, poorer. Guard it.
+say poor You have energy to spare, and little ore. A drill turns 3 energy into 2 ore each turn.
 say win ring glad: Basalt is one people again. The drill is yours.
 say win ring calm: Their leader asked for work. I said: count the spires.
 say win ring surprised: A message. Somebody called Hood. He says it is urgent, and very sad.

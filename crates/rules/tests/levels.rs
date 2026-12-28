@@ -312,6 +312,6 @@ fn a_mistake_on_the_map_names_file_and_line() {
     assert_eq!(
         with("say never Hm."),
         "tuff.txt, line 16: somebody speaks at one of: begin, start, claim, ore, skill, energy, dark, rival, base, \
-         falls, warn, holds, count, hold, win, loss"
+         falls, warn, holds, count, hold, founds, poor, win, loss"
     );
 }

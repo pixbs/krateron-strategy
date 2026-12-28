@@ -93,6 +93,8 @@ pub struct Lost {
     pub cut: Option<TileId>,
     /// Own land that spires grew on.
     pub grown: Vec<TileId>,
+    /// No loss of one's own: a base that land of a rival without one founded by itself.
+    pub founded: Option<TileId>,
 }
 
 /// All a screen asks about one state, for the side whose turn it is.
@@ -449,6 +451,7 @@ impl Lost {
                 Event::Fell { ref tiles, side: PLAYER } => self.land.extend(tiles),
                 Event::BaseMoved { from, to, side: PLAYER } => self.bases.push((from, to)),
                 Event::BaseFounded { at, side: PLAYER } => self.cut = Some(at),
+                Event::BaseFounded { at, .. } => self.founded = Some(at),
                 Event::Spread { to, .. } if before.tiles[to].side == Some(PLAYER) => self.grown.push(to),
                 _ => {}
             }

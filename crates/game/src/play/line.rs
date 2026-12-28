@@ -374,17 +374,34 @@ pub(crate) fn offer() -> Words {
 
 const CUT: &str = "Each part has its own base and store. Join them.";
 
-/// The player has enough land, and it has to be held.
-fn holds(game: &Match) -> Option<Words> {
+/// So long the player's land has still to be held, if it is enough.
+pub(crate) fn more(game: &Match) -> Option<String> {
     let Goal::Land { turns, .. } = game.state().goal else { return None };
     let held = game.answers().forecast.state.streak[PLAYER as usize];
     let left = turns.checked_sub(held).filter(|left| held > 0 && *left > 0)?;
-    let more = if left == 1 { "1 more turn".into() } else { format!("{left} more turns") };
-    Some(Words::new("Enough land", format!("Hold it for {more}, then you win.")))
+    Some(if left == 1 { "1 more turn".into() } else { format!("{left} more turns") })
 }
 
-/// What the player's own command brought that needs a word: a base that founds itself, enough land.
-pub(crate) fn brought(game: &Match, events: &[Event]) -> Option<Words> {
+/// The player has enough land, and it has to be held.
+fn holds(game: &Match) -> Option<Words> {
+    more(game).map(|more| Words::new("Enough land", format!("Hold it for {more}, then you win.")))
+}
+
+/// What was bought costs more the next time.
+pub(crate) fn climbs(game: &Match, command: Command) -> Option<Words> {
+    let (what, at, name) = match command {
+        Command::Unit(at) => (Purchase::Unit, at, "unit"),
+        Command::Panels(at) => (Purchase::Panels, at, "panels"),
+        Command::Drill(at) => (Purchase::Drill, at, "drill"),
+        _ => return None,
+    };
+    let price = rules::price(game.state(), what, at)?;
+    let verb = if what == Purchase::Panels { "cost" } else { "costs" };
+    Some(Words::new("Prices climb", format!("The next {name} {verb} {price} ore. Each one you have adds 1.")))
+}
+
+/// What the player's own command brought that needs a word: a base that founds itself, enough land, a raised unit.
+pub(crate) fn brought(game: &Match, command: Command, events: &[Event]) -> Option<Words> {
     let base = events.iter().find_map(|event| match *event {
         Event::BaseMoved { side, .. } if side != PLAYER => Some(Words::new(
             format!("{} lost a base", owner(side)),
@@ -400,7 +417,12 @@ pub(crate) fn brought(game: &Match, events: &[Event]) -> Option<Words> {
         )),
         _ => None,
     });
-    base.or_else(|| holds(game))
+    let raised = || {
+        let Command::Rank(at) = command else { return None };
+        let rank = game.state().tiles[at].unit?.rank as u8;
+        Some(Words::new(format!("Rank {rank}"), "Raising was its move. It acts again next turn."))
+    };
+    base.or_else(|| holds(game)).or_else(raised)
 }
 
 /// Why units are gone: by whom they were taken, or that they had no energy.

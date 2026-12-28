@@ -165,8 +165,10 @@ The other moments, first heard here:
 | `skill` | 32 | You have ore for a skill. The key Skills opens them. |
 | `energy` | 32 | Look at the lightning. Next turn it runs out, and a unit goes dark. |
 | `dark` | 32 | That light is gone. Fewer units, or more land. |
-| `count` | 32 | Blue wins in 2 turns. Take more land than he can take back. |
-| `hold` | 32 | That is enough land. Now hold it until every sign behind the flag is lit. |
+| `count` | 32 | Blue wins in 2 turns. Take more land than they can take back. |
+| `hold` | 32 | That is enough land. Now hold it until every sign behind the flag is lit. / Hold it for 1 more turn, then you win. |
+| `founds` | 32 | Nobody built that base. Land without one founds it by itself, yours too. |
+| `poor` | 33 | You have energy to spare, and little ore. A drill turns 3 energy into 2 ore each turn. |
 | `base` | 33 | Your base fell. A new one stands, poorer. Guard it. |
 
 ### Obsidian, the stealth keep
@@ -325,7 +327,9 @@ The ring is a ring of light on a stand, and its voice is the wave in it. What it
 | `falls` | the player has taken a base of a rival, once on each planet |
 | `holds` | a rival holds enough land for the first time on this planet. `count` follows at once |
 | `count` | a rival holds enough land: every turn, before all else. `{who}` and `{when}` are filled in |
-| `hold` | the own land is enough and has to be held |
+| `hold` | the own land is enough and has to be held. `{more}` is filled in |
+| `founds` | land of a rival without a base has founded one by itself for the first time |
+| `poor` | 12 energy or more in the store and 3 more a turn, 5 ore or less, and a drill can be built or learnt. Not where energy wins |
 | `warn` | a rival lacks two tiles or less, where the goal has not to be held |
 | `win` | on the screen of the end, at the first win |
 | `loss` | on the screen of the end, one line of the rival, then the advice. It stands at the top of the galaxy's file |

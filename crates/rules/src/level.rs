@@ -27,9 +27,9 @@ const LOGICS: [(&str, Logic); 4] =
 /// What a planet gives that is no skill: parts of free play, and the end of the story.
 pub const GIFTS: [&str; 5] = ["free", "size6", "rivals3", "sharp3", "end"];
 /// When somebody speaks.
-const MOMENTS: [&str; 16] = [
+const MOMENTS: [&str; 18] = [
     "begin", "start", "claim", "ore", "skill", "energy", "dark", "rival", "base", "falls", "warn", "holds",
-    "count", "hold", "win", "loss",
+    "count", "hold", "founds", "poor", "win", "loss",
 ];
 
 /// Who speaks.
