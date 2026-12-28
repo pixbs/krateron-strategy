@@ -2,7 +2,7 @@
 
 use kit::column::{self, State as Look, Top};
 use kit::key::{Form, Key as Cap, State as Next, Touch};
-use kit::plate::framed;
+use kit::plate::{Told, framed};
 use kit::sprite::Sheet;
 use kit::store::{Stock, store};
 use kit::{Picture, Tone, bar, motion, plate, text};
@@ -13,7 +13,7 @@ use super::ending::{Gift, gift};
 use super::hand::{self, Hand, RED};
 use super::hud::{Zones, sprite};
 use crate::match_::{Match, PLAYER};
-use crate::place::{Main, Places, Row, places};
+use crate::place::{Main, Row, places};
 use crate::scenes::Scene;
 use crate::shown::Shown;
 use crate::{Control, Input, Key};
@@ -153,19 +153,20 @@ struct Plan {
 impl Plan {
     fn new(zones: &Zones) -> Self {
         // Learn never stands where End turn does: a tap too many would end the turn.
+        let main = places(zones, Main::Match(2), Row::None, &Told::default()).main;
+        let ([_, side, ..], [_, star, _, high]) = (main[0], main[1]);
         let (back, learn) = if zones.low() {
-            let main = places(zones, Main::Match(2), Row::None, "").main;
-            (main[1], main[0])
+            // Smaller and lower: the plate needs the room.
+            let low = zones.height - 8.max(zones.bottom);
+            ([8, low - 52, 52, 52], [zones.width - 68, low - 64, 60, 64])
         } else if zones.upright {
-            let Places { main, row, .. } = places(zones, Main::Match(1), Row::Buys(1), "");
-            let ([x, _, width, _], [_, y, _, high]) = (main[0], row[0]);
-            (main[0], [x, y, width, high])
+            (main[0], [zones.width - 68, side.min(star), 60, 64])
         } else {
-            let main = places(zones, Main::Outside(2), Row::None, "").main;
-            (main[1], main[0])
+            let low = star + high;
+            ([zones.width - 60, low - 52, 52, 52], [zones.width - 124, low - 60, 60, 64])
         };
         // The lowest edge of the plate.
-        let floor = learn[1] - 6;
+        let floor = learn[1].min(back[1]) - 6;
         if zones.upright {
             let (low, tier, under) = if zones.low() { (186, 65, 24) } else { (232, 80, 42) };
             let low = zones.top + low;
@@ -276,7 +277,7 @@ impl Tree {
         };
         let cost = self.learnt.map_or_else(|| price(game, skill), |(cost, _)| cost);
         let state = if opens { Next::Next } else { Next::Dear };
-        let form = Form::Single(cost);
+        let form = Form::Price(cost);
         Some(Cap { sign: drawing(skill), word: "Learn", form, state, ..Cap::default() })
     }
 
@@ -438,12 +439,12 @@ impl Tree {
             _ => Touch::None,
         };
         let back = Cap { sign: "back", word: "Back", touch: touch(Spot::Back), ..Cap::default() };
-        motion::flap(picture, plan.back, self.flaps.ms(0, self.ms), |picture| back.draw(picture, plan.back));
+        back.appear(picture, plan.back, self.flaps.ms(0, self.ms));
         if let Some(key) = self.key(game, hand) {
             let [x, y, width, height] = plan.learn;
             let place = [x + self.shaken.map_or(0, motion::shake), y, width, height];
             let key = Cap { touch: touch(Spot::Learn), ..key };
-            motion::flap(picture, place, self.flaps.ms(1, self.ms), |picture| key.draw(picture, place));
+            key.appear(picture, place, self.flaps.ms(1, self.ms));
         }
     }
 

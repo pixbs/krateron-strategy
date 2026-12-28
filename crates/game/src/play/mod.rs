@@ -21,6 +21,7 @@ pub(crate) mod things;
 #[cfg(test)]
 mod whole;
 
+use kit::plate::Told;
 use kit::{Picture, Tone};
 use planet::build::marks::Marks;
 use rules::{Command, Event, Level, Purchase, Side, State, TileId};
@@ -963,14 +964,15 @@ impl Place for Play {
                 if taught.is_some() {
                     self.lessons.draw(picture, &zones, low);
                 } else if !self.covered() {
-                    self.line.draw(picture, |text| view.plate(&zones, text));
+                    self.line.draw(picture, |told| view.plate(&zones, told));
                 }
                 self.hud.draw_keys(picture, &view, &zones);
                 self.tree.draw(picture, game, &zones);
                 self.talk.draw(picture, &zones, still);
                 if let Some(watch) = &self.watch {
                     watch.draw_edge(picture, still);
-                    let [_, plate, ..] = view.plate(&zones, "They move now.");
+                    let [_, plate, ..] =
+                        view.plate(&zones, &Told { words: "They move now.", ..Told::default() });
                     watch.draw_learnt(picture, &zones, plate);
                 }
             }
@@ -985,7 +987,8 @@ impl Place for Play {
         let parts =
             [self.tree.next(), self.teach.next(game), self.line.next(), self.talk.next(shared), lesson];
         let parts = parts.into_iter().filter(|_| !paused);
-        let next = [waits, planet].into_iter().chain(parts).flatten().reduce(f64::min);
+        let next =
+            [waits, planet, self.pause.next(still)].into_iter().chain(parts).flatten().reduce(f64::min);
         Frame { fresh, next, go: self.go.take() }
     }
 
@@ -1037,7 +1040,7 @@ impl Place for Play {
     fn said(&self, shared: &Shared) -> Vec<String> {
         let zones = Zones::new(&shared.screen);
         match &shared.save.playing {
-            _ if self.pause.is_open() => self.pause.said(shared, &zones),
+            _ if self.pause.is_open() => self.pause.said(shared),
             _ if let Some(ending) = &self.ending => ending.said(&zones),
             Some(game) => {
                 let focus = self.focus.and_then(|at| self.controls(shared).get(at).map(|c| c.name.clone()));

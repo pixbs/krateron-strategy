@@ -3,6 +3,7 @@
 //! Its tiles are those of the rules, but turned: the player's base lies low and that of a rival high. So `Stage` has two
 //! numbers for a tile, and only here they meet.
 
+use kit::plate::Told;
 use kit::{Picture, Tone};
 use planet::build::marks::Marks;
 use planet::build::moving::Move;
@@ -64,7 +65,7 @@ pub(crate) struct Room {
 impl Room {
     /// What bar and keys of a match leave free: the planet stands in the middle of it.
     pub fn of(zones: &Zones) -> Self {
-        let Places { main, row, .. } = places(zones, Main::Match(1), Row::Things(1), "");
+        let Places { main, row, .. } = places(zones, Main::Match(1), Row::Things(1), &Told::default());
         let (width, height) = (zones.width, zones.height);
         // Lying the keys stand beside it: as far to the left as its picture is wider than the screen.
         let ([x, ..], [_, y, ..]) = (main[0], row[0]);
