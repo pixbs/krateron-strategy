@@ -37,6 +37,8 @@ pub enum Form {
     Price(i32),
     /// The same in energy.
     Energy(i32),
+    /// As [`Form::Price`], but with no other price above or below: the group stands in the middle.
+    Single(i32),
 }
 
 #[derive(Clone, Copy, Debug, Default)]
@@ -102,9 +104,11 @@ impl Key<'_> {
         // The sign has to be nearer to its word than both are to an edge.
         let beside = [5, 3].into_iter().find(|gap| side + gap + word + 2 * (gap + 1) <= width);
         match (self.form, beside) {
-            (Form::Beside | Form::Price(_) | Form::Energy(_), Some(gap)) => Fit::Beside(gap),
+            (Form::Beside | Form::Price(_) | Form::Energy(_) | Form::Single(_), Some(gap)) => {
+                Fit::Beside(gap)
+            }
             _ if word + 4 > width => Fit::Alone,
-            (Form::Price(_) | Form::Energy(_), None) => Fit::Stacked,
+            (Form::Price(_) | Form::Energy(_) | Form::Single(_), None) => Fit::Stacked,
             _ => Fit::Above,
         }
     }
@@ -117,7 +121,7 @@ impl Key<'_> {
         let paint = Paint { ink: Some(ink), ..Paint::default() };
         let (middle, word) = (x + width / 2, text::width(self.word, false));
         let price = match self.form {
-            Form::Price(price) => Some((price, "ore")),
+            Form::Price(price) | Form::Single(price) => Some((price, "ore")),
             Form::Energy(price) => Some((price, "energy")),
             _ => None,
         };
@@ -126,8 +130,10 @@ impl Key<'_> {
                 let room = if price.is_some() { side } else { sign.width };
                 let mut left = x + (width - room - gap - word) / 2;
                 if let Some(price) = price {
-                    // Prices one below the other begin at the same place.
-                    left = left.min(x + 9);
+                    if !matches!(self.form, Form::Single(_)) {
+                        // Prices one below the other begin at the same place.
+                        left = left.min(x + 9);
+                    }
                     let right = left + room + gap;
                     text::line(picture, self.word, right, y + height / 2 - 12, false, ink);
                     self.price(picture, price, right, y + height / 2 + 4, ink);

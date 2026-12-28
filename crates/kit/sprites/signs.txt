@@ -208,6 +208,16 @@ nnnnnn..
 nnnn....
 nn......
 
+before 8 8
+......nn
+....nnnn
+..nnnnnn
+nnnnnnnn
+nnnnnnnn
+..nnnnnn
+....nnnn
+......nn
+
 pause 8 8
 nnn..nnn
 nnn..nnn
