@@ -12,7 +12,7 @@ use crate::match_::{Match, PLAYER, find};
 use crate::place::{Place, Shared};
 use crate::scenes::Scene;
 use crate::sound::Sound;
-use crate::{Control, Input, Key};
+use crate::{Control, Input, Key, Output};
 
 /// Half as wide as a base: so far from his plate it stands free.
 const ASIDE: i32 = 26;
@@ -92,7 +92,7 @@ impl Talk {
     }
 
     /// Goes on by some seconds. True if it has to be drawn anew.
-    pub fn step(&mut self, seconds: f64, still: bool) -> bool {
+    pub fn step(&mut self, output: &mut Output, seconds: f64, still: bool) -> bool {
         if !self.speaks() {
             return false;
         }
@@ -101,7 +101,7 @@ impl Talk {
             self.time += seconds;
         }
         let Some(say) = self.speech.as_ref().map(|speech| &speech.pages[self.page]) else { return false };
-        let fresh = self.turns.step(seconds, still, (!self.goes).then_some(say));
+        let fresh = self.turns.step(output, seconds, still, say.who, (!self.goes).then_some(say));
         if self.goes && self.turns.is_gone() {
             self.speech = None;
         }

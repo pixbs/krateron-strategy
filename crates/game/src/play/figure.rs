@@ -6,6 +6,7 @@ use kit::{Picture, Tone, motion, plate, text};
 use rules::{Figure, Mood, Say};
 
 use super::hud::Zones;
+use crate::Output;
 
 /// Milliseconds until one has sunk, and until the next one stands.
 const SINKS: f64 = 120.0;
@@ -81,6 +82,10 @@ pub(super) struct Turns {
     /// Seconds a drawing moves by, and the drawing.
     seconds: f64,
     drawn: Option<(Who, Character)>,
+    /// Whose voice was asked for.
+    called: Option<Who>,
+    /// Seconds until the next letter.
+    letter: Option<f64>,
     /// A tap has changed something.
     changed: bool,
 }
@@ -93,7 +98,20 @@ impl Turns {
 
     /// Goes on by some seconds. `words`: what is said now, None as long as it has to wait. True if there is a new
     /// picture.
-    pub fn step(&mut self, seconds: f64, still: bool, words: Option<&Say>) -> bool {
+    pub fn step(
+        &mut self,
+        output: &mut Output,
+        seconds: f64,
+        still: bool,
+        who: Figure,
+        words: Option<&Say>,
+    ) -> bool {
+        // While one rises there is time to load the voice.
+        let who = known(who).1;
+        if !still && self.called != Some(who) {
+            self.called = Some(who);
+            output.will_speak(who);
+        }
         let stood = self.stands();
         self.ms += seconds * 1000.0;
         self.seconds += seconds;
@@ -103,7 +121,13 @@ impl Turns {
         let spoke = self.said;
         if let Some(say) = words.filter(|_| self.stands()) {
             self.said += if still { f64::INFINITY } else { seconds };
-            if speech(say, self.said).loud.is_none() {
+            let now = speech(say, self.said);
+            self.letter = now.next;
+            if self.tells() {
+                let before = speech(say, spoke).letters;
+                output.speak(who, drawn(say.mood), &say.words, before, now.letters);
+            }
+            if now.loud.is_none() {
                 self.said = f64::INFINITY;
             }
         }
@@ -114,7 +138,10 @@ impl Turns {
     pub fn next(&self, still: bool) -> Option<f64> {
         match () {
             () if !self.stands() => Some(1.0 / 60.0),
-            () => (!still).then_some(MOVES),
+            () if still => None,
+            // Each letter in its own picture, or its note comes late.
+            () if self.tells() => Some(self.letter.map_or(MOVES, |letter| letter.min(MOVES))),
+            () => Some(MOVES),
         }
     }
 

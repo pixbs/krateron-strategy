@@ -71,7 +71,8 @@ impl Table {
     fn frame(&mut self) -> Option<f64> {
         let next = self.play.frame(&mut self.shared, 0.25, &mut self.picture).next;
         self.shared.output.settle(true);
-        self.heard.extend(self.shared.output.sound_text().lines().map(String::from));
+        let heard = self.shared.output.sound_text();
+        self.heard.extend(heard.lines().filter(|line| !line.starts_with("voice-")).map(String::from));
         next
     }
 

@@ -255,6 +255,21 @@ mod tests {
     }
 
     #[test]
+    fn a_tap_ends_the_voice() {
+        let mut game = Game::scene("talk").unwrap();
+        game.input(Input::Screen(Screen { width: 780, height: 1688, ..Screen::default() }));
+        let speaks = |game: &mut Game| {
+            let heard = game.frame(1.0 / 60.0).sound_text();
+            heard.lines().any(|line| line.starts_with("voice-") && !line.ends_with("load"))
+        };
+        assert!((0..600).any(|_| speaks(&mut game)));
+        assert!((0..30).any(|_| speaks(&mut game)));
+        game.input(Input::Press { id: 1, x: 390.0, y: 900.0 });
+        game.input(Input::Release { id: 1, x: 390.0, y: 900.0 });
+        assert!(!(0..90).any(|_| speaks(&mut game)));
+    }
+
+    #[test]
     fn a_rival_is_half_as_loud_and_never_felt() {
         let (heard, taps) = attack();
         assert_eq!(heard, ["rival half", "take half", "claim-1 half", "turn"]);
