@@ -170,6 +170,25 @@ A side has as many cuts as it has sides before it. The same everywhere.
 
 Tried with all four in one colour on 54 tiles, n = 4: each can be told apart ([phone](interface/sides-phone.png), [desktop](interface/sides-desktop.png)). At n = 6 on a phone too: scene `sides`, all four in red. Someone who had not seen it before named all four. Hard there: to count 2 cuts from 3. Not tried: people who do not see the colours.
 
+## The six races
+
+Shape and tone say which race it is, colour only whose. What a race means in the game: `docs/play.md`, "A race".
+
+| Race | Base | Drill | Panels |
+|---|---|---|---|
+| Basalt | a heap of columns under snow | two or three small heaps | round discs in rows |
+| White shell | a fan with dark slits | three low fins | curved ribs |
+| Saucer | a large disc with a ring of light, a thin tower beside it | a small one | straight beds, a round basin |
+| Stealth keep | a black folded body, light falls out of its gate | a low black one, three blocks beside it | rows of dark fins |
+| Desert fortress | two pale steps with a cut of light between them | the same in small, lower | a paved bed with channels |
+| Tether | a ring with a line straight up | a small ring, a wall bends around it | waves and a cable |
+
+- Every base and every drill shows the colour of its side from above, near and far.
+- A field ends before the border of its land. The border stays in sight.
+- A base is higher than the drill of its race.
+
+Scenes: `races`, `races-far`, `races-sides`, `races-bare`, `fields`, `fields-far`.
+
 ## Screens
 
 Phone and desktop for each. Tablet: [turn](interface/turn-tablet.png).

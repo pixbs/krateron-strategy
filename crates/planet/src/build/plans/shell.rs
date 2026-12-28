@@ -6,7 +6,7 @@ use std::f64::consts::PI;
 use super::super::materials::Stuff;
 use super::super::mesh::Maker;
 use super::super::sphere::{Point2, add};
-use super::{Lay, Plan, SPAN, Thing, whole};
+use super::{EDGE, Lay, Plan, SPAN, Thing, whole};
 use crate::{Colour, Only};
 
 pub(in super::super) const PLANS: [Plan; 2] = [
@@ -15,20 +15,22 @@ pub(in super::super) const PLANS: [Plan; 2] = [
         step: EVERY / 3.,
         lanes: &[0., 3.25, 6.5, 9.75, 13., 16.25, 19.5, 22.75],
         along: 4.,
+        edge: EDGE,
         swing,
         gap: |i, _| i.rem_euclid(3) == 0,
         things: [Some(POD), None],
-        rows: |lay, maker| ribs(lay, maker, 1., 14),
+        rows: |lay, maker| ribs(lay, maker, 1., 10),
     },
     Plan {
         only: Only::Far,
         step: EVERY / 3.,
         lanes: &[0., 6.5, 13., 19.5],
         along: 4.,
+        edge: EDGE,
         swing,
         gap: |i, _| i.rem_euclid(6) == 0,
         things: [Some(POD), None],
-        rows: |lay, maker| ribs(lay, maker, 2., 8),
+        rows: |lay, maker| ribs(lay, maker, 2., 6),
     },
 ];
 
@@ -128,8 +130,9 @@ fn pod(lay: &Lay, maker: &mut Maker, at: Point2) {
     lay.lid(maker, &bed, 1.7, Stuff::Steel);
     let moved = |[x, y, z]: [f64; 3]| [x + at[0], y + at[1], z.max(1.7)];
     let cut = |n: usize| cut(n as f64 / CUTS as f64, 0.).map(moved);
-    for n in 0..CUTS {
-        let (west, east) = (cut(n), cut(n + 1));
+    let each = if lay.plan.only == Only::Far { 4 } else { 1 };
+    for n in (0..CUTS).step_by(each) {
+        let (west, east) = (cut(n), cut(n + each));
         for (i, stuff) in [Stuff::Milk, Stuff::White, Stuff::Milk, Stuff::Pale].into_iter().enumerate() {
             lay.face(maker, &[west[i + 1], east[i + 1], east[i], west[i]], stuff);
         }

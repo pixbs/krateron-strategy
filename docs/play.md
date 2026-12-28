@@ -373,6 +373,17 @@ Shown when a planet is won: [phone](interface/win-phone.png), [desktop](interfac
 - New planets have new numbers, 31 to 52. **The 23 levels of 1.1 stay in `campaign.txt`**, so that an old save opens and an old match goes on. Nobody sees them on the map.
 - A match keeps what red had found when it began. So it plays the same again.
 
+## A race
+
+A race is how the base, the drills and the panels of a side look. Nothing else: rules, prices, units, towers and what a rival does are the same for all.
+
+- Red is always basalt. A planet's file gives the rivals theirs, free play by its number.
+- The side is told by its colour and the cuts of its border, never by its race. Two sides may have the same one.
+- What is taken gets the look of its new side at once, on the same place.
+- The store shows a drill and panels as basalt has them.
+
+How each is told from the others: `docs/interface.md`, "The six races".
+
 ## The guide
 
 In the pause, and from the map. One page for each thing: a small real scene that moves, a name, two or three lines. Picture: [phone](interface/guide-phone.png), [desktop](interface/guide-desktop.png). A page is there from the moment its thing was met.
@@ -396,7 +407,7 @@ A planet from a number, `crates/rules/src/make.rs`. Size, rivals and how sharp t
 - Bases lie as far apart as all of them fit within 50° of the middle. On size 4 that is too near for four sides: whoever began won 58 %, the one beside it 2 %. So size 4 has two rivals at most.
 - 36 to 44 % of the ball is land. One continent, or in 4 of 10 a strait between the sides with one bridge over the middle. All land is in reach on foot. About one tile in nine is spires, in groups.
 - All ten skills for every side, also those red has not found. One unit of rank 1, 5 ore and 5 energy for each side.
-- Red is basalt. Each rival gets one of the other five races from the number of the planet, no two the same: `races` in `crates/game/src/free.rs`. A race is a look. What is taken gets the look of its new side, a kept match keeps its races.
+- Red is basalt. Each rival gets one of the other five races from the number of the planet, no two the same: `races` in `crates/game/src/free.rs`. A kept match keeps its races.
 - Sharp 1: random, hostility 30. 2: short, 40. 3: greedy, 50, as good as the good bot, which then wins its share and not 60 %.
 
 60 planets of each kind (bot, 2026-12-28). Equals: all sides are the good bot, red begins. The rest up to 100 % had no winner after 100 turns.
