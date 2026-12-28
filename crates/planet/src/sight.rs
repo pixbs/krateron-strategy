@@ -2,7 +2,6 @@
 
 use crate::camera::Spot;
 use crate::maths::{cos, mix, round, sin, smooth};
-use crate::scene::Part;
 use crate::{Camera, Scene, Vec3};
 
 /// Everything about a tile that is the same for all it carries.
@@ -52,14 +51,8 @@ const FIGURE: f32 = 14.;
 fn heights(scene: &Scene) -> Vec<f32> {
     let mut tall = vec![0_f32; scene.planet.tiles.len()];
     for mesh in scene.layers {
-        for face in &mesh.faces {
-            let tall = &mut tall[usize::from(face.tile)];
-            if scene.planet.materials[usize::from(face.material)].part == Part::Figure {
-                *tall = tall.max(FIGURE);
-                continue;
-            }
-            let points = &mesh.points[face.first as usize..][..usize::from(face.count)];
-            *tall = points.iter().fold(*tall, |tall, p| if p.height > tall { p.height } else { tall });
+        for run in mesh.runs(&scene.planet.materials) {
+            tall[run.tile] = tall[run.tile].max(if run.figure { FIGURE } else { run.tall });
         }
         for line in &mesh.lines {
             let tile = usize::from(line.tile);

@@ -10,7 +10,7 @@ use planet::build::acts::Acts;
 use planet::build::materials::materials;
 use planet::build::mesh::Maker;
 use planet::build::units::{squads, units};
-use planet::build::world::{Kind, Pose, Unit, World};
+use planet::build::world::{Kind, Pose, Race, Stand, Unit, World};
 use planet::*;
 
 /// Views around the whole planet.
@@ -92,6 +92,41 @@ fn main() {
     };
     let shortest = (0..TURNS * ROUNDS).map(build).fold(f64::INFINITY, f64::min);
     outside::say(&format!("n4 {UNITS} squads built again as they breathe: {shortest:.2} ms"));
+    let mut races = Race::ALL.map(|(name, race)| (name, full(race)));
+    for (zoom, view) in [(0., "whole"), (1., "near ")] {
+        outside::say(&format!("n4 {view} all land built on {}", compare(&mut races, zoom)));
+    }
+}
+
+/// The planet of size 4 with panels on all land that is empty.
+fn full(race: Race) -> Globe {
+    let state = load::state(include_str!("../tests/scenes/4.state"));
+    let stand = |site: &build::world::Site| match site.kind {
+        Kind::Empty => Stand { kind: Kind::Panels, side: site.side.max(1), unit: None },
+        kind => Stand { kind, side: site.side, unit: None },
+    };
+    Globe::of(4, state.sites.iter().map(stand).collect(), [race; 4])
+}
+
+/// Milliseconds for each race, measured in turns, and how much more than basalt that is.
+fn compare<const N: usize>(races: &mut [(&str, Globe); N], zoom: f64) -> String {
+    let mut spent = [[f64::MAX; TURNS]; N];
+    for _ in 0..ROUNDS {
+        for turn in 0..TURNS {
+            let view = View { lon: turn as f64 * 360. / TURNS as f64, lat: 20., zoom };
+            for ((_, globe), spent) in races.iter_mut().zip(&mut spent) {
+                let start = outside::now();
+                std::hint::black_box(globe.paint(view, FRAME, turn as f32, true, true));
+                spent[turn] = spent[turn].min(outside::now() - start);
+            }
+        }
+    }
+    let usual = spent.map(|spent| spent.iter().sum::<f64>() / TURNS as f64);
+    let line = races
+        .iter()
+        .zip(usual)
+        .map(|((name, _), spent)| format!("| {name} {spent:.2} {:+.0} % ", (spent / usual[0] - 1.) * 100.));
+    line.collect()
 }
 
 /// So many units side by side, all in one picture: the most a match shows.

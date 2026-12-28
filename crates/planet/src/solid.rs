@@ -3,7 +3,7 @@
 use crate::camera::Spot;
 use crate::maths::{fract, mix, round, smooth};
 use crate::raster::{Corner, quad, triangle};
-use crate::scene::Part;
+use crate::scene::{Part, Run};
 use crate::sight::{Ground, Sight};
 use crate::steps::Field;
 use crate::{Face, Mesh, Point, Vec3};
@@ -68,16 +68,19 @@ impl Solids {
     /// The faces of a layer that belong to figures, or the others.
     fn faces(&mut self, sight: &Sight, layer: usize, figures: bool) {
         let mesh = sight.scene.layers[layer];
-        for (i, face) in mesh.faces.iter().enumerate() {
-            let tile = &sight.tiles[usize::from(face.tile)];
-            let figure = sight.scene.planet.materials[usize::from(face.material)].part == Part::Figure;
-            let there = figure == figures && tile.seen && !face.only.hides(tile.near);
-            if there && self.place(sight, mesh, face, tile) {
+        let there = |run: &&Run| {
+            let tile = &sight.tiles[run.tile];
+            run.figure == figures && tile.seen && !run.only.hides(tile.near)
+        };
+        let runs = mesh.runs(&sight.scene.planet.materials).iter().filter(there);
+        for i in runs.flat_map(|run| run.first..run.first + run.count) {
+            let face = &mesh.faces[i];
+            if self.place(sight, mesh, face, &sight.tiles[usize::from(face.tile)]) {
                 let last = self.corners.len() - 1;
                 // the parts of a figure are small: with two triangles in one there are half as many short rows
-                let step = 1 + usize::from(figure);
+                let step = 1 + usize::from(figures);
                 for k in (1..last).step_by(step) {
-                    self.fill(layer, i, k, figure && k + 1 < last);
+                    self.fill(layer, i, k, figures && k + 1 < last);
                 }
             }
         }
