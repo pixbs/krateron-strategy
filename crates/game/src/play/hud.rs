@@ -837,16 +837,16 @@ mod tests {
             |table: &Table| table.play.line.said().iter().any(|said| said.starts_with("You can win"));
         let mut at_once = open();
         assert!(offers(&at_once));
-        at_once.column("Win");
+        at_once.press("Win");
         assert_eq!(at_once.shared.save.best.values().collect::<Vec<_>>(), [&100]);
 
         let mut later = open();
         for _ in 0..3 {
-            later.column("End turn");
+            later.press("End turn");
             assert_eq!(later.game().winner(), None);
             assert!(later.control("Win").is_some() && !offers(&later));
         }
-        later.column("Win");
+        later.press("Win");
         assert_eq!(later.shared.save.best, at_once.shared.save.best);
     }
 

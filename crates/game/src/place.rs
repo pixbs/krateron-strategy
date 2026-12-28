@@ -265,13 +265,6 @@ fn main_top(main: &[[i32; 4]]) -> i32 {
     main.iter().map(|[_, y, ..]| *y).min().unwrap_or(i32::MAX)
 }
 
-/// Left, top and size of the square a planet lies in that is alone on the screen.
-pub(crate) fn square(zones: &Zones) -> [i32; 3] {
-    let Zones { width, height, top, bottom, upright, .. } = *zones;
-    let size = if upright { (width - 60).min(height - top - bottom - 250) } else { height - 130 };
-    [width / 2 - size / 2, if upright { top + 34 } else { 6 }, size]
-}
-
 /// The picture of a planet that is seen whole, with a third more above it for what stands there.
 pub(crate) fn room(size: i32, zones: &Zones) -> Room {
     let above = size / 3;

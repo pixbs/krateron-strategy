@@ -144,36 +144,6 @@ noonoon
 non.non
 nn...nn
 
-ready 9 13
-...nnn...
-..nooon..
-.noonoon.
-.noonoon.
-.noonoon.
-..nooon..
-...nnn...
-...nnn...
-..nnnnn..
-.nnnnnnn.
-nnnnnnnnn
-nnnnnnnnn
-nnnnnnnnn
-
-spent 9 13
-.........
-.........
-...nnn...
-..nnnnn..
-.nnnonnn.
-.nnnonnn.
-.nnnonnn.
-..nnnnn..
-...nnn...
-...nnn...
-..nnnnn..
-.nnnnnnn.
-nnnnnnnnn
-
 undo 10 10
 ...n......
 ..nn......
@@ -239,19 +209,6 @@ nn......nn
 nn......nn
 .nnnnnnnn.
 ..nnnnnn..
-
-planets 13 11
-....nnnnn....
-..nnnnnnnnn..
-.nnnnnnnnnnnn
-.nnnnnnnnn..n
-nnnnnnnnn..n.
-nnnnnn...nn..
-n....nnnn....
-nnnnnnnnnnn..
-.nnnnnnnnnn..
-..nnnnnnnn...
-....nnnn.....
 
 sound 9 8
 ...n.....
@@ -338,16 +295,6 @@ nwwnssnwwwwwn
 nwwnnnwwwwwwn
 nwwwwwwwwwwwn
 nnnnnnnnnnnnn
-
-ore-small 7 8
-..www..
-.wwwww.
-wwwwwww
-gwwwwws
-gggwsss
-gggssss
-.ggsss.
-..gss..
 
 skills 11 10
 ........nnn

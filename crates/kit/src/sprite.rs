@@ -9,7 +9,7 @@ use crate::{Picture, Tone};
 pub enum Sheet {
     Letters,
     LettersBig,
-    /// What stands on a column besides tiles and units: the towers, the tops of the skills.
+    /// What stands on a tile besides tiles and units: the towers, the tops of the skills.
     Figures,
     Signs,
     SignsBig,
@@ -53,27 +53,20 @@ pub enum Look {
     Dark,
     Out,
     Off,
-    OffOnNight,
-    /// On a slim column: its skill is learnt, or cannot be learnt now.
-    Learnt,
-    Closed,
 }
 
 impl Look {
     /// None for the character that is nothing.
     fn tone(self, character: u8, side: u8) -> Option<Tone> {
         use Tone::{Glacier as G, Night as N, Shade as S, Snow as W};
-        let column = b"nsgwo".iter().position(|known| *known == character)?;
+        let place = b"nsgwo".iter().position(|known| *known == character)?;
         let tones = match self {
             Look::Plain => [N, S, G, W, Tone::side(side)],
             Look::Dark => [N, N, N, S, N],
             Look::Out => [S, S, G, W, S],
             Look::Off => [S, S, G, G, S],
-            Look::OffOnNight => [N, N, S, S, S],
-            Look::Learnt => [N, S, G, Tone::side(side), Tone::side(side)],
-            Look::Closed => [N, S, S, G, S],
         };
-        Some(tones[column])
+        Some(tones[place])
     }
 }
 

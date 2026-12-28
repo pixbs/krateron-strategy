@@ -126,13 +126,13 @@ mod tests {
     #[test]
     fn a_unit_moves_again() {
         let mut table = table(again("store 40 5 7"));
-        table.column("Move again");
+        table.press("Move again");
         let state = table.game().state();
         assert!(!state.tiles[39].unit.unwrap().acted);
         assert_eq!(state.stores[&40], Store { ore: 3, energy: 4 });
         assert_eq!(table.play.hand.chosen, Some(Chosen::Unit(39)), "it can go at once");
         assert!(table.control("Move again").is_none() && table.control("Rank up").is_some());
-        table.column("Undo");
+        table.press("Undo");
         assert!(table.game().state().tiles[39].unit.unwrap().acted);
 
         let dear = self::table(again("again 40 1\nstore 40 5 4"));

@@ -4,9 +4,7 @@
 use crate::Picture;
 use crate::column::Place;
 
-/// The next column begins to rise so much later.
-pub const RISE_NEXT: f64 = 30.0;
-/// The light in the next column begins to climb so much later.
+/// The light in the next letter begins to climb so much later.
 pub const CLIMB_NEXT: f64 = 80.0;
 
 fn part(ms: f64, long: f64) -> f64 {
@@ -18,19 +16,14 @@ fn whole(pixels: f64) -> i32 {
     (pixels + 0.5).floor() as i32
 }
 
-/// A column comes, or goes from `down` to `up`: how much of `way` it has behind it.
+/// A figure or a letter comes: how much of `way` it has behind it.
 pub fn rise(ms: f64, way: i32) -> i32 {
     whole(f64::from(way) * (1.0 - (1.0 - part(ms, 160.0)).powi(3)))
 }
 
-/// A column goes: how much of `way` it still has before it.
+/// It goes: how much of `way` it still has before it.
 pub fn sink(ms: f64, way: i32) -> i32 {
     whole(f64::from(way) * (1.0 - part(ms, 120.0).powi(2)))
-}
-
-/// The finger has left a pressed column: what is still added to its height.
-pub fn release(ms: f64) -> i32 {
-    whole(f64::from(crate::column::PRESSED) * (1.0 - part(ms, 60.0)))
 }
 
 /// Tapped but too dear: pixels to the side.
@@ -151,7 +144,6 @@ mod tests {
     fn everything_ends_where_it_belongs() {
         assert_eq!([rise(-1.0, 80), rise(160.0, 80), rise(900.0, 80)], [0, 80, 80]);
         assert_eq!([sink(-1.0, 80), sink(120.0, 80)], [80, 0]);
-        assert_eq!([release(0.0), release(60.0)], [-4, 0]);
         assert_eq!([shake(-1.0), shake(0.0), shake(239.0), shake(240.0)], [0, 2, -1, 0]);
         assert_eq!([climb(-1.0, 80), climb(400.0, 80)], [0, 80]);
         let there = (0..15).fold(40.0, |now, _| follow(now, 114.0));

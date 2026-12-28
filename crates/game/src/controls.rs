@@ -24,7 +24,7 @@ pub struct Control {
 }
 
 impl Control {
-    /// Where a finger presses it, in screen pixels. What stands in front hides the lower end of a column.
+    /// Where a finger presses it, in screen pixels.
     pub(crate) fn finger(&self, screen: &Screen) -> (f32, f32) {
         let [x, y, width, height] = self.place;
         let scale = screen.scale() as f32;
