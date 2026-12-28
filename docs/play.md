@@ -195,25 +195,25 @@ Opens after Tuff. `obsidian.txt`.
 
 ### Galena, the saucer
 
-Opens after Obsidian. `galena.txt`.
+Opens after Obsidian. `galena.txt`. The machines never answer, but for the last question. Each planet has one line of the ring for its new idea, all other words stand in `docs/story.md`.
 
 | Planet | New idea | It gives | n, land | Rivals: how they play, hostility, has | Won by | How it is lost | Turns |
 |---|---|---|---|---|---|---|---|
-| 38 The field | Spires are ore | Harvest | 4, 41, a third spires | blue short 50, Drill, Harvest | 60 % for 3 turns | He clears the wood and buys the rest | 10 |
-| 39 The workshop | Ore wins, not land | Nothing | 4, 31 | blue greedy 30, Drill, Harvest, Deep drill; he can learn Rank 2 | 12 ore a turn | Blue has 60 % for 3 turns | 15 |
-| 50 The main building (final) | A draft, the map of 34 | Deep drill | 4, 31 | blue short 20, Rank 2 | 60 % for 3 turns | Blue closes the middle first | 9 |
+| 38 The field | Spires are ore | Harvest | 4, 41, a third spires | blue short 50, Drill, Harvest | 60 % for 3 turns | Blue clears the spires and buys the rest | 10 |
+| 39 The workshop | Ore wins, not land | Nothing | 4, 31 | blue greedy 30, Drill, Harvest, Deep drill | 12 ore a turn | Blue has 60 % for 3 turns | 6 |
+| 50 The main building (final) | One realm in three parts: the base in the middle, three panels on one side, three drills on the other. The panels feed the drills, and rank 1 can take them | Deep drill | 4, 37, a ring around the middle and four ways in | blue short 20, Rank 2, Drill, Harvest, Deep drill | 60 % for 3 turns | Blue starts with 14 of the 23 tiles it needs, and its drills pay for the rest | 7 |
 
-| Planet | Card | `start` | `win` |
-|---|---|---|---|
-| 38 | Spires all over. Blue lives on them. | He earns 2 ore for each spire he clears. Leave him few. | Harvest. Wild rock pays you now. |
-| 39 | Here ore wins. 12 a turn, before Blue has the land. | Ore wins here, not land. Look at the bar: 12 a turn. / A drill gives you 2 and him 3. Six drills do it. / They need energy, so take land from him. | The workshop is yours. One more ore from each drill would be fine. |
-| 50 | The main building stands in the middle. | He holds the middle with rank 2. Take the land around it. | Deep drill. One more ore from each. |
+| Planet | Card | The ring says |
+|---|---|---|
+| 38 | The machines plant and plant. Each day it is more land. | It earns 2 ore for each spire it clears. Clear them first. |
+| 39 | It breaks what it repairs. Make 12 ore a turn to win. | Here ore wins, 12 a turn. Each drill eats 3 energy, so take land first. |
+| 50 | All orders come from here. Take it, and they will listen. | The panels feed its drills. Take them, and the drills stand still. |
 
 | Planet | Hard, the second time |
 |---|---|
 | 38 | Spires spread twice as fast |
 | 39 | 15 ore a turn. Blue has Rank 2, Red starts with 5 ore |
-| 50 | Blue has Rank 3 too, and starts with 2 ore |
+| 50 | A tower guards two of the three panels: rank 1 does not get in. Red starts with 6 ore more |
 
 ### Amber, the tether
 
