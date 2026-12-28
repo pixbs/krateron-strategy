@@ -8,6 +8,17 @@ use crate::sight::Sight;
 use crate::solid::Solids;
 use crate::steps::{self, Field};
 
+/// What is new in a scene since the last one.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Fresh {
+    All,
+    /// Figures of squads moved, and `time` and `glow`. The ground and its shadows stay.
+    Figures,
+    /// Nothing but `time` and `glow`. Light runs and plates sink, but what is solid and its shadows stay, and they are half
+    /// of the work.
+    Glow,
+}
+
 /// Keeps its buffers from picture to picture.
 #[derive(Default)]
 pub struct Painter {
@@ -25,27 +36,22 @@ pub struct Painter {
 
 impl Painter {
     pub fn draw(&mut self, scene: &Scene) -> Picture {
-        self.draw_timed(scene, false, |_| ())
+        self.draw_timed(scene, Fresh::All, |_| ())
     }
 
-    /// The last scene again, a little later: nothing but its `time` and `glow` is another. Light runs and plates sink, but
-    /// what is solid and its shadows stay, and they are half of the work.
-    pub fn draw_glow(&mut self, scene: &Scene) -> Picture {
-        self.draw_timed(scene, true, |_| ())
+    /// The last scene again, a little later.
+    pub fn draw_again(&mut self, scene: &Scene, fresh: Fresh) -> Picture {
+        self.draw_timed(scene, fresh, |_| ())
     }
 
-    /// Either of them; calls `done` with the name of each step after it.
-    pub fn draw_timed(
-        &mut self,
-        scene: &Scene,
-        only_glow: bool,
-        mut done: impl FnMut(&'static str),
-    ) -> Picture {
+    /// The same; calls `done` with the name of each step after it.
+    pub fn draw_timed(&mut self, scene: &Scene, fresh: Fresh, mut done: impl FnMut(&'static str)) -> Picture {
         let sight = Sight::new(scene);
-        if !only_glow {
-            self.solids.draw(&sight);
+        if fresh != Fresh::Glow {
+            let again = fresh == Fresh::Figures;
+            self.solids.draw(&sight, again);
             done("solids");
-            self.sun.draw(&sight);
+            self.sun.draw(&sight, again);
             done("shadow");
         }
         look::paint(&sight, &self.sun, &self.solids, &mut self.faces, &mut self.planes, &mut self.looks);

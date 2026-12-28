@@ -234,11 +234,15 @@ pub struct Head {
     pub tile: u16,
     pub rank: u8,
     pub state: State,
+    /// So many pixels higher over the neck than usual.
+    pub floats: f32,
 }
 
 impl Head {
     /// In units.
     pub(crate) const RADIUS: f32 = 1.12;
+    /// In pixels, or its lines run together.
+    pub(crate) const LEAST: f32 = 3.2;
 }
 
 #[derive(Clone, Debug, Default)]

@@ -1,6 +1,7 @@
 //! Squads: three figures each, solids. `shapes/squads.txt` is made from `art/source/squads/figure.json` by `shapes.py`
 //! beside it: a line for each face with its tone, its part, the ranks that have it, and its points in pixels of the main
-//! picture: forward, to his left, up.
+//! picture: forward, to his left, up; a fourth number says how much a point goes with the foot or the hand, if not all of
+//! the way. `acts.rs` moves the parts.
 //!
 //! Striders, the units of a match: drawings in whole pixels that always face the viewer. `shapes/striders.txt` is made from
 //! `art/planet-js/units-b-striders.json`, the large ones by hand and their walk by the rules of `art/units/export.py`
@@ -10,13 +11,14 @@
 use std::collections::HashMap;
 use std::sync::LazyLock;
 
+use super::acts::{Part, Stance};
 use super::city::seen;
 use super::materials::Stuff;
 use super::mesh::{Maker, Top};
 use super::sphere::{self, Point2, Point3, add, length, lerp, mul, sides, sub};
 use super::world::{Kind, Pose, Race, Unit, World};
 use crate::maths::{cos, sin};
-use crate::{Colour, Drawing, Mesh, Only, Point, State};
+use crate::{Colour, Drawing, Head, Mesh, Only, Point};
 
 /// Cosine and sine of 30 degrees, by which the frame of a tile is turned from the east.
 const TURN: [f64; 2] = [0.866_025_403_784_438_6, 0.5];
@@ -159,6 +161,8 @@ pub(super) fn unit(world: &World, maker: &mut Maker, id: usize, unit: Unit) {
 const PIXEL: [f64; 2] = [0.375, 0.459_28];
 /// How high the neck of a figure ends, in pixels.
 const NECK: f64 = 15.2;
+/// How high a spear ends, in units.
+const SPEAR: f64 = 11.8;
 /// Where a figure of a squad stands on a tile of full size, to the right and away from the viewer in units as in
 /// [`seen`], and how many degrees it is turned to its left from the front right of the tile.
 type Place = (f64, f64, f64);
@@ -278,7 +282,7 @@ fn nearest(outline: &[Point2], things: &[(Vec<Point2>, f64)], feet: Feet, others
     let lacks = |p: Point2| {
         let border = sides(outline).map(|(a, b)| cross2(sub(b, a), sub(p, a)) / length(sub(b, a)) - INSIDE);
         let apart = others.iter().map(|other| length(sub(p, [other.at[0], other.at[1]])) - APART);
-        let round = ROOM.map(|(at, r)| (add(p, ahead(turned(at, feet.turned))), r * PIXEL[0]));
+        let round = ROOM.map(|(at, r)| (add(p, mul(ahead(turned(at, feet.turned)), PIXEL[0])), r * PIXEL[0]));
         let walls = things.iter().filter(|(_, high)| *high > STEP);
         let walls = walls.flat_map(|(wall, _)| round.map(|(p, r)| gap(wall, p) - r));
         -border.chain(apart).chain(walls).fold(0., f64::min)
@@ -324,9 +328,9 @@ fn dot2(a: Point2, b: Point2) -> f64 {
     a[0] * b[0] + a[1] * b[1]
 }
 
-/// Pixels forward and to the left of the front right, as a way on the tile.
+/// Units forward and to the left of the front right, as a way on the tile.
 fn ahead([f, l]: Point2) -> Point2 {
-    [TURN[0] * f + TURN[1] * l, TURN[0] * l - TURN[1] * f].map(|v| v * PIXEL[0])
+    [TURN[0] * f + TURN[1] * l, TURN[0] * l - TURN[1] * f]
 }
 
 fn turned([f, l]: Point2, [c, s]: Point2) -> Point2 {
@@ -336,8 +340,10 @@ fn turned([f, l]: Point2, [c, s]: Point2) -> Point2 {
 struct Side {
     stuff: Stuff,
     only: Only,
+    part: Part,
     ranks: &'static str,
-    points: Vec<Point3>,
+    /// In units, and how much each follows.
+    points: Vec<(Point3, f64)>,
 }
 
 static FIGURE: LazyLock<Vec<Side>> =
@@ -355,52 +361,57 @@ fn side(line: &'static str) -> Side {
         "white" => Stuff::Shield,
         _ => panic!("no tone is called {tone}"),
     };
+    let part = match part {
+        "left-foot" | "right-foot" => Part::Foot,
+        "hem" => Part::Hem,
+        "chest" => Part::Chest,
+        "arm" => Part::Arm,
+        "spear" => Part::Spear,
+        _ => panic!("no part is called {part}"),
+    };
     // from far away these are less than a pixel
-    let only = if matches!(part, "left-foot" | "right-foot" | "arm") { Only::Near } else { Only::Both };
+    let only = if matches!(part, Part::Foot | Part::Arm) { Only::Near } else { Only::Both };
     let point = |word: &str| {
         let mut numbers = word.split(',').map(|n| n.parse().expect("a number"));
-        std::array::from_fn(|_| numbers.next().expect("three numbers"))
+        let [f, l, up] = std::array::from_fn(|_| numbers.next().expect("three numbers"));
+        ([f * PIXEL[0], l * PIXEL[0], up * PIXEL[1]], numbers.next().unwrap_or(1.))
     };
-    Side { stuff, only, ranks, points: words.map(point).collect() }
+    Side { stuff, only, part, ranks, points: words.map(point).collect() }
 }
 
-/// Every unit as a squad on its tile, looking to the front right.
-pub fn squads(world: &World, maker: &mut Maker) {
-    for (id, site) in world.sites.iter().enumerate() {
-        let Some(Unit { rank, pose }) = site.unit else { continue };
-        let state = match pose {
-            Pose::Done => State::Done,
-            Pose::Out { .. } | Pose::Breaking { .. } => State::Fallen,
-            _ => State::Ready,
-        };
-        let squad = squad(world, id);
-        maker.on(&world.tiles[id]).keep(&format!("squad {id} {rank} {state:?} {squad:?}"), |maker| {
-            for feet in squad {
-                figure(maker, feet, rank, state);
-            }
-        });
+/// Every unit as a squad on its tile, looking to the front right, each figure in its stance.
+pub fn squads(world: &World, maker: &mut Maker, stances: &[(usize, [Stance; 3])]) {
+    for (id, stances) in stances {
+        let Some(Unit { rank, .. }) = world.sites[*id].unit else { continue };
+        maker.on(&world.tiles[*id]);
+        for (feet, stance) in squad(world, *id).into_iter().zip(stances) {
+            figure(maker, feet, rank, stance);
+        }
     }
 }
 
-fn figure(maker: &mut Maker, feet: Feet, rank: u8, state: State) {
+fn figure(maker: &mut Maker, feet: Feet, rank: u8, stance: &Stance) {
     let [x, y, z] = feet.at;
-    maker.head(feet.at, NECK * PIXEL[1], rank, state);
+    let place = |[f, l, up]: Point3| {
+        let [east, north] = ahead(turned([f, l], feet.turned));
+        [x + east, y + north, z + up]
+    };
+    maker.head(feet.at, place(stance.neck(NECK * PIXEL[1])), rank, stance);
     let rank = char::from(b'0' + rank);
     for side in FIGURE.iter().filter(|side| side.ranks.contains(rank)) {
-        let place = |[f, l, up]: &Point3| {
-            let [east, north] = ahead(turned([*f, *l], feet.turned));
-            [x + east, y + north, z + up * PIXEL[1]]
-        };
-        let points: Vec<Point3> = side.points.iter().map(place).collect();
+        let points: Vec<Point3> =
+            side.points.iter().map(|(p, follows)| place(stance.place(side.part, *p, *follows))).collect();
         let top = Top { only: side.only, mid: Some(feet.at), ..Top::default() };
         maker.face(&points, side.stuff, top);
     }
 }
 
-/// Above the feet of each of the three the highest point of a rank: the head, or the spear.
-pub(super) fn tops(world: &World, id: usize, Unit { rank, .. }: Unit) -> [Point3; 3] {
-    let high = if rank == 1 { 9.2 } else { 11.8 };
-    squad(world, id).map(|Feet { at: [x, y, z], .. }| [x, y, z + high])
+/// The middle of each head on a tile, and over the feet of each the end of his spear. Rank 1 has none.
+pub(super) fn tops(world: &World, id: usize, rank: u8, stances: &[Stance; 3]) -> [[Point3; 3]; 2] {
+    let feet = squad(world, id).map(|feet| feet.at);
+    let over = |k: usize, high: f64| [feet[k][0], feet[k][1], feet[k][2] + high];
+    let head = |k: usize| over(k, stances[k].neck(NECK * PIXEL[1])[2] + f64::from(Head::RADIUS));
+    [[0, 1, 2].map(head), [0, 1, 2].map(|k| over(k, if rank == 1 { 0. } else { SPEAR }))]
 }
 
 /// The large, the near and the far drawing of a unit.

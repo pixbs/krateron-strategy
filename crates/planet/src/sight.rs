@@ -2,6 +2,7 @@
 
 use crate::camera::Spot;
 use crate::maths::{cos, mix, round, sin, smooth};
+use crate::scene::Part;
 use crate::{Camera, Scene, Vec3};
 
 /// Everything about a tile that is the same for all it carries.
@@ -44,12 +45,19 @@ pub struct Sight<'a> {
 /// From the middle of a tile to its corner, and a little more for what lies over its edge.
 const WIDE: f32 = 14.;
 
+/// A figure of a squad counts as so high, whatever it does: the view of the sun must not change because one breathes.
+const FIGURE: f32 = 14.;
+
 /// How high things stand on each tile.
 fn heights(scene: &Scene) -> Vec<f32> {
     let mut tall = vec![0_f32; scene.planet.tiles.len()];
     for mesh in scene.layers {
         for face in &mesh.faces {
             let tall = &mut tall[usize::from(face.tile)];
+            if scene.planet.materials[usize::from(face.material)].part == Part::Figure {
+                *tall = tall.max(FIGURE);
+                continue;
+            }
             let points = &mesh.points[face.first as usize..][..usize::from(face.count)];
             *tall = points.iter().fold(*tall, |tall, p| if p.height > tall { p.height } else { tall });
         }

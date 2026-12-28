@@ -38,6 +38,7 @@ The first planet was a web page, `art/planet-js`, plain JavaScript with WebGL2. 
 - A tone takes four bits in `Look::is` and in the steps, so sixteen is the most. `Look::is` has no bit left.
 - A face with `Part::Figure` belongs to a figure of a squad, `mid` is the place of its feet. The painter moves the figure by whole pixels, makes it larger from far away, leaves out what looks away and asks once whether it stands in the shade. Nothing changes its pixels later, on the night side neither. In `Look::is` it is `LOOSE` and `JOINTS` together.
 - `units::squad` says where the three figures of a tile stand: tables for each house and tower, on panels and in spires `units::settle` moves each to the nearest free place. A new house or layout needs its line there; `tests/units.rs` fails if one stands in a wall or a wall hides its head.
+- `build::acts` moves the figures: `Act::row` is the table of what they do and for how long, `Stance` says where each part is at one moment.
 - What a tile carries stays within 14 units of its middle, seen from above, or it may vanish at the edge of the picture.
 - Only ids of tiles cross between rules and planet, never the number of an edge: the order of neighbours differs.
 
@@ -64,6 +65,7 @@ One picture, one thread, release, on an Apple M4 with other work on it (as of 20
 - `cargo x times` measures again, here and in the browser build under Node, each step and against limits. The best of several rounds counts.
 - All the pictures of `cargo x times` together take 1 % fewer instructions than on the camera of 1.1, which stood at 35.264° and 2.667 pixels.
 - While only the glow moves, solids and shadows are kept: at n = 4 near 1.8 native, 2.4 in the browser build.
+- While squads breathe, `Fresh::Figures` draws only them again; the ground and its shadows are copied from the picture before. 12 squads at n = 4 near in the browser build, on a Mac at half its pace: 7.3 ms and 1 to build them, the glow alone 5.9 (as of 2026-12-28).
 - After 30 seconds without an input nothing moves by itself and no picture is drawn, until the next input: `Shared::quiet`.
 - A device that misses two steps of the screen for a picture, more than 34 ms, leaves out every second one while the planet turns: `Stage::step`.
 - A rival chooses one command between two pictures. That takes half a millisecond at most on an Apple M4, level 15 and 16.

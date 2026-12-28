@@ -22,5 +22,5 @@ pub use build::Globe;
 pub use camera::{Camera, Detail, Frame, Near, View};
 pub use control::{Control, between};
 pub use maths::Vec3;
-pub use painter::Painter;
+pub use painter::{Fresh, Painter};
 pub use scene::*;
