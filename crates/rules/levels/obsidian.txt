@@ -1,6 +1,6 @@
 # Obsidian, the stealth keep. The form of the lines: `map.txt`.
 # 47: a ring around a lake. 34: a middle of seven tiles, Blue's, and four arms, two by two joined at their ends.
-# 48: a round wood without water, 13 energy a turn. 49: two keeps, each with one door. 75 % is all that lies outside and Blue's door.
+# 48: a round wood without water, 13 energy a turn. 49: two keeps, each with one door. 70 % is all that lies outside.
 # The tower reaches five of his eight tiles: the door, the base and two tiles behind it stay open for rank 2.
 checked
 say loss hood calm: That was only practice, yes?
@@ -90,15 +90,15 @@ say win ring calm: You are one step closer to his base.
 planet 4
 allow unit
 skills red rank2 panels drill
-skills blue rank2 panels
+skills blue panels
 learnt red rank2
-learnt blue rank2 panels
+learnt blue panels
 spread 15
 race blue keep
 rival blue greedy hostility 0
 goal energy 13
-stock red 10 6
-stock blue 8 6
+stock red 8 6
+stock blue 6 6
 land 0-13 15-17 19-25 29 35 45 58 60-61 65
 red 0 25 35
 blue 4 60-61
@@ -108,7 +108,6 @@ red rank1 0
 blue rank1 4
 hard par 6
 hard spread 30
-hard stock red 8 6
 hard rival blue greedy hostility 0
 
 level 49 The stolen base
@@ -138,7 +137,7 @@ learnt red rank2
 spread 0
 race blue keep
 rival blue short hostility 40
-goal land 75 turns 2
+goal land 70 turns 3
 stock red 7 8
 stock blue 2 6
 land 0-4 6-7 9-11 16 19-20 22-23 25-26 35-36 39-40 42 59-62 147-149

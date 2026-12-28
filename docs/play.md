@@ -176,8 +176,8 @@ Opens after Tuff. `obsidian.txt`. Blue has the buildings of the stealth keep. Re
 |---|---|---|---|---|---|---|---|
 | 47 The meeting | Two ways around a lake: who strikes on one leaves the other open | Nothing | 3, 20 | blue short 40, Rank 2 | 60 % for 3 turns | Blue is faster around the lake | 4 |
 | 34 The lookout | All ways meet in the middle, and Blue has it, with rank 1 | Nothing | 4, 31 | blue short 40, Rank 2 | 60 % for 3 turns | Blue keeps the middle and takes the arms | 8 |
-| 48 The quiet planet | Energy wins. Spires grow on empty land, but not on panels. Blue only grows | Nothing | 4, 31, 25 spires | blue greedy 0, Rank 2, Panels | 13 energy a turn | Blue has 60 % for 3 turns | 5 |
-| 49 The stolen base (final) | Each base lies in a keep with one door. A tower guards half of Blue's keep, not the door and not the base. All land outside is not enough: take the door too | Free play | 4, 29 | blue short 40, a tower; he can learn Rank 2 | 75 % for 2 turns | Blue learns Rank 2 and walks into the open base of Red | 7 |
+| 48 The quiet planet | Energy wins. Spires grow on empty land, but not on panels. Blue has rank 1 only and grows fast | Nothing | 4, 31, 25 spires | blue greedy 0, Panels | 13 energy a turn | Blue has 60 % for 3 turns | 5 |
+| 49 The stolen base (final) | Each base lies in a keep with one door. A tower guards half of Blue's keep, not the door and not the base. He has to come out: who stands in the door shuts him in | Free play | 4, 29 | blue short 40, a tower; he can learn Rank 2 | 70 % for 3 turns | Blue learns Rank 2 and walks into the open base of Red | 7 |
 
 | Planet | Card | The line of the ring | In the match |
 |---|---|---|---|
@@ -190,7 +190,7 @@ Opens after Tuff. `obsidian.txt`. Blue has the buildings of the stealth keep. Re
 |---|---|
 | 47 | One of Blue's units has rank 2, and he starts with 4 ore more |
 | 34 | A unit of rank 2 stands in the middle, and Blue starts with 1 ore more |
-| 48 | Spires spread twice as fast, and Red starts with 2 ore less |
+| 48 | Spires spread twice as fast |
 | 49 | Blue has Rank 2 and Rank 3, but starts without ore |
 
 ### Galena, the saucer
