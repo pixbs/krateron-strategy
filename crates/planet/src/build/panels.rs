@@ -1,18 +1,19 @@
-//! Rows of hexagonal pans along a line of light. A zone has one flat honeycomb around its middle, whose rows run from
-//! west to east over all of its tiles.
+//! Fields of panels. A zone has one flat ground around its middle, and one plan whose rows run from west to east over all
+//! of its tiles: here that of basalt, rows of hexagonal pans along a line of light, in `plans` those of other races.
 
 use std::collections::HashMap;
 use std::hash::Hash;
 
 use super::materials::Stuff;
 use super::mesh::{Maker, Top};
+use super::plans;
 use super::sphere::{Point2, Point3, Tile, add, dot, length, lerp, mul, split, sub, tile_at, unit};
-use super::world::{Kind, World, Zone, small};
+use super::world::{Kind, Race, World, Zone, small};
 use crate::{Colour, Line, Only};
 
 const ROOT3: f64 = 1.732_050_807_568_877_2;
 /// One pixel of the main picture.
-const PX: f64 = 0.375;
+pub(super) const PX: f64 = 0.375;
 /// What a terrace rises above the one before it: two pixels.
 const STEP: f64 = 2. * PX / 0.8165;
 const WIDE: f64 = 10. * PX;
@@ -20,7 +21,7 @@ const ROW: f64 = 5. * PX * ROOT3;
 /// From the middle of a pan to its corners.
 const REACH: f64 = WIDE / ROOT3;
 /// The ground is flat enough so far from the middle of a zone.
-const FLAT: f64 = 42.;
+pub(super) const FLAT: f64 = 42.;
 /// So high above the ground the light lies.
 const LIE: f64 = 0.06;
 /// So high a pan lies that does not stand on a terrace.
@@ -65,20 +66,25 @@ pub fn panels(world: &World, maker: &mut Maker) {
         let gates: Vec<_> = zone.tiles.iter().map(|id| (id, gates(world, *id))).collect();
         let race = world.sites[zone.tiles[0]].race;
         let key = format!("panels {} {} {race:?} {gates:?}", world.n, zone.side);
-        maker.keep(&key, |maker| lay(world, zone, maker));
+        maker.keep(&key, |maker| {
+            let field = Field::new(world, zone);
+            match race {
+                Race::Shell => plans::lay(&field, &plans::shell::PLANS, maker),
+                Race::Saucer => plans::lay(&field, &plans::saucer::PLANS, maker),
+                _ => pans(&field, maker),
+            }
+        });
     }
 }
 
 /// The borders of a tile that a wire crosses, and whether the base lies behind.
-fn gates(world: &World, id: usize) -> Vec<(usize, bool)> {
+pub(super) fn gates(world: &World, id: usize) -> Vec<(usize, bool)> {
     let home = |k: usize| world.sites[world.tiles[id].beside[k]].kind == Kind::Base;
     world.sites[id].gates.iter().map(|k| (*k, home(*k))).collect()
 }
 
-fn lay(world: &World, zone: &Zone, maker: &mut Maker) {
-    let field = Field::new(world, zone);
-
-    let mut near = Comb::new(&field, 1., [0., 0.], 2.7, 3);
+fn pans(field: &Field, maker: &mut Maker) {
+    let mut near = Comb::new(field, 1., [0., 0.], 2.7, 3);
     // The six rows begin where the line of light gets long and the snow takes little.
     let gain = |first: i32| -> i32 {
         let worth = |pan: &Pan| {
@@ -99,7 +105,7 @@ fn lay(world: &World, zone: &Zone, maker: &mut Maker) {
         pan.step = row(pan.place).map_or(0, |(_, step)| step);
     }
     // The light comes first of all, because it lowers pans.
-    Heat::new(&field, &mut near, Only::Near).lay(maker, |j| (j - first).rem_euclid(6) == 1);
+    Heat::new(field, &mut near, Only::Near).lay(maker, |j| (j - first).rem_euclid(6) == 1);
     for pan in &near.pans {
         let Some((stuff, _)) = row(pan.place) else { continue };
         let high = pan.high();
@@ -123,7 +129,7 @@ fn lay(world: &World, zone: &Zone, maker: &mut Maker) {
     // Moved sideways to where most of the large pans find room. Their line lies where the near one does.
     let low = (f64::from(first) + 0.5 - LARGE / 2.) * ROW;
     let shifted = |k: i32, least: usize| {
-        Comb::new(&field, LARGE, [f64::from(k) * WIDE * LARGE / 8., low], 2.05 * LARGE, least)
+        Comb::new(field, LARGE, [f64::from(k) * WIDE * LARGE / 8., low], 2.05 * LARGE, least)
     };
     let most = |least: usize| {
         let all = (0..8).map(|k| shifted(k, least));
@@ -134,13 +140,13 @@ fn lay(world: &World, zone: &Zone, maker: &mut Maker) {
     for pan in &far.pans {
         field.top(maker, pan, FLUSH, FAR[row(pan.place.1)], Only::Far);
     }
-    Heat::new(&field, &mut far, Only::Far).lay(maker, |j| row(j) == 1);
+    Heat::new(field, &mut far, Only::Far).lay(maker, |j| row(j) == 1);
 }
 
 /// The ground of a zone. Its points are counted in units to the east and the north of its middle.
-struct Field<'a> {
-    world: &'a World,
-    zone: &'a Zone,
+pub(super) struct Field<'a> {
+    pub world: &'a World,
+    pub zone: &'a Zone,
     /// Its own tiles and those around them.
     around: Vec<usize>,
     /// Its outline, each side with the tile it belongs to and its place there.
@@ -169,20 +175,20 @@ impl<'a> Field<'a> {
         field
     }
 
-    fn flat(&self, u: Point3) -> Point2 {
+    pub fn flat(&self, u: Point3) -> Point2 {
         let ground = &self.zone.ground;
         let k = self.world.radius / dot(u, ground.up);
         [dot(u, ground.east) * k, dot(u, ground.north) * k]
     }
 
     /// The direction of a point.
-    fn at(&self, [e, n]: Point2) -> Point3 {
+    pub fn at(&self, [e, n]: Point2) -> Point3 {
         let ground = &self.zone.ground;
         unit(add(mul(ground.up, self.world.radius), add(mul(ground.east, e), mul(ground.north, n))))
     }
 
     /// Which of some tiles lies under a direction.
-    fn nearest(&self, ids: &[usize], u: Point3) -> &'a Tile {
+    pub fn nearest(&self, ids: &[usize], u: Point3) -> &'a Tile {
         let world = self.world;
         let high = |id: usize| dot(u, world.tiles[id].ground.up);
         let best = ids.iter().copied().reduce(|a, b| if high(b) > high(a) { b } else { a });
@@ -203,16 +209,16 @@ impl<'a> Field<'a> {
     }
 
     /// How far a point lies from the outline; below 0 outside.
-    fn inside(&self, p: Point2) -> f64 {
-        let (mut far, mut inside) = (f64::INFINITY, false);
-        for [a, b] in &self.rim {
-            far = far.min(long(beyond(p, *a, *b)));
-            let [x, y] = sub(*b, *a);
-            if (a[1] > p[1]) != (b[1] > p[1]) && p[0] < a[0] + x * (p[1] - a[1]) / y {
-                inside = !inside;
-            }
-        }
-        if inside { far } else { -1. }
+    pub fn inside(&self, p: Point2) -> f64 {
+        depth(p, self.rim.iter().copied())
+    }
+
+    /// A point above the ground under it, in the frame of a tile that may be another one close by.
+    pub fn over(&self, tile: &Tile, p: Point2, z: f64) -> Point3 {
+        let (u, ground) = (self.at(p), &tile.ground);
+        let under = self.nearest(&self.around, u);
+        let at = mul(u, (self.world.radius + z) / dot(u, under.ground.up));
+        [dot(at, ground.x), dot(at, ground.y), dot(at, ground.up) - self.world.radius]
     }
 
     /// Raised straight away from the middle of the planet, so that pans meet at the crease between two tiles.
@@ -222,7 +228,7 @@ impl<'a> Field<'a> {
     }
 
     /// A straight line cut where it crosses from one tile to the next.
-    fn cut(&self, by: &'a Tile, u: Point3, v: Point3) -> Vec<(&'a Tile, Point3, Point3)> {
+    pub fn cut(&self, by: &'a Tile, u: Point3, v: Point3) -> Vec<(&'a Tile, Point3, Point3)> {
         let under = |u, v| tile_at(&self.world.tiles, lerp(u, v, 0.02), Some(by));
         let (s, t) = (under(u, v), under(v, u));
         if s.id == t.id {
@@ -245,6 +251,19 @@ impl<'a> Field<'a> {
     }
 }
 
+/// How far a point lies inside of some sides that close; below 0 it lies outside.
+pub(super) fn depth(p: Point2, sides: impl Iterator<Item = [Point2; 2]>) -> f64 {
+    let (mut far, mut inside) = (f64::INFINITY, false);
+    for [a, b] in sides {
+        far = far.min(long(beyond(p, a, b)));
+        let [x, y] = sub(b, a);
+        if (a[1] > p[1]) != (b[1] > p[1]) && p[0] < a[0] + x * (p[1] - a[1]) / y {
+            inside = !inside;
+        }
+    }
+    if inside { far } else { -far }
+}
+
 /// The way to a point from the nearest one between a and b.
 fn beyond(p: Point2, a: Point2, b: Point2) -> Point2 {
     let ([x, y], [u, v]) = (sub(b, a), sub(p, a));
@@ -252,7 +271,7 @@ fn beyond(p: Point2, a: Point2, b: Point2) -> Point2 {
     [u - x * s, v - y * s]
 }
 
-fn long([x, y]: Point2) -> f64 {
+pub(super) fn long([x, y]: Point2) -> f64 {
     (x * x + y * y).sqrt()
 }
 
@@ -746,7 +765,7 @@ impl<'a, 'b> Heat<'a, 'b> {
 }
 
 /// A point of the light at a height above the ground of a tile.
-fn lying(world: &World, u: Point3, tile: &Tile, z: f64) -> Point3 {
+pub(super) fn lying(world: &World, u: Point3, tile: &Tile, z: f64) -> Point3 {
     mul(u, world.radius / dot(u, tile.ground.up) * (1. + (z + LIE) / world.radius))
 }
 

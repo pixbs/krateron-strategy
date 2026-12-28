@@ -6,8 +6,8 @@ mod load;
 use planet::build::materials::Stuff;
 use planet::build::mesh::Maker;
 use planet::build::panels::panels;
-use planet::build::sphere::{Tile, add, mul, sphere};
-use planet::build::world::{Kind, Stand, World};
+use planet::build::sphere::{Tile, add, mul, sphere, tile_at};
+use planet::build::world::{Kind, Race, Stand, World};
 use planet::{Face, Mesh, Only, Painter, Scene, Vec3};
 
 fn read(name: &str) -> Vec<u8> {
@@ -99,13 +99,13 @@ fn pictures_with_our_fields_equal_the_original() {
     }
 }
 
-/// A planet with one field of so many tiles, from one of them outwards, and the middle of a border that a wire crosses.
-fn field(n: usize, from: usize, count: usize) -> (World, Vec3) {
+/// A planet with one field of so many tiles of a race, from one of them outwards, and the middle of a border that a wire crosses.
+fn field(n: usize, from: usize, count: usize, race: Race) -> (World, Vec3) {
     let mut stands = vec![Stand { kind: Kind::Empty, side: 1, unit: None }; 10 * n * n + 2];
     stands[from].kind = Kind::Panels;
     let around = World::new(n, &stands).realm(from);
     around[..count].iter().for_each(|id| stands[*id].kind = Kind::Panels);
-    let mut world = World::new(n, &stands);
+    let mut world = World::of(n, &stands, [race; 4]);
     let last = around[count - 1];
     let border = world.tiles[last].beside.iter().position(|id| world.sites[*id].kind == Kind::Empty).unwrap();
     world.sites[last].gates.push(border);
@@ -122,19 +122,21 @@ fn fields_of_every_size_can_be_drawn() {
         let corner = tiles.iter().position(|tile| tile.beside.len() == 5).unwrap();
         let high = |id: &usize| tiles[*id].ground.up[1];
         let pole = (0..tiles.len()).max_by(|a, b| high(a).total_cmp(&high(b))).unwrap();
-        for (from, count) in
-            [corner, pole].into_iter().flat_map(|from| [1, 2, 5, 20].map(|count| (from, count)))
-        {
-            let what = format!("planet {n}, {count} tiles from {from}");
-            let (world, border) = field(n, from, count);
+        let races = [Race::Basalt, Race::Shell, Race::Saucer];
+        let fields = [corner, pole].into_iter().flat_map(|from| [1, 2, 5, 20].map(|count| (from, count)));
+        for ((from, count), race) in fields.flat_map(|field| races.map(|race| (field, race))) {
+            let what = format!("{race:?} on planet {n}, {count} tiles from {from}");
+            let (world, border) = field(n, from, count, race);
             let mut maker = Maker::default();
             panels(&world, &mut maker);
             let Mesh { faces, lines, points, .. } = &maker.mesh;
             assert!(points.iter().all(|p| p.at.length().is_finite()), "{what}");
+            for p in points.iter().filter(|_| race != Race::Basalt) {
+                let under = tile_at(&world.tiles, [p.at.x, p.at.y, p.at.z].map(f64::from), None);
+                assert_eq!(world.sites[under.id].kind, Kind::Panels, "{what}: a piece ends outside");
+            }
             for (id, site) in world.sites.iter().enumerate() {
-                let near = faces
-                    .iter()
-                    .any(|face| usize::from(face.tile) == id && face.only == Only::Near && face.number > 0);
+                let near = faces.iter().any(|face| usize::from(face.tile) == id && face.only == Only::Near);
                 assert_eq!(near, site.kind == Kind::Panels, "{what}: pans on {id}");
             }
             for only in [Only::Near, Only::Far] {

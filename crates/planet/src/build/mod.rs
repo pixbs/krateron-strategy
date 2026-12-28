@@ -10,6 +10,7 @@ pub mod mesh;
 pub mod moving;
 pub mod net;
 pub mod panels;
+mod plans;
 pub mod sea;
 pub mod sphere;
 pub mod spires;

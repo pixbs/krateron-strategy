@@ -2,7 +2,7 @@
 
 use super::mesh::{Maker, Stroke};
 use super::sphere::{length, lerp, sub};
-use super::world::{Kind, World};
+use super::world::{Kind, Race, World};
 use crate::{Colour, Only};
 
 /// Units along the border, and above the snow.
@@ -25,10 +25,16 @@ pub fn ticks(world: &World, maker: &mut Maker) {
         let beside = |k: usize| tile.beside[k % n];
         // Two tiles share an edge: one of them draws it. Between two sides their borders show it already.
         let draws = |at: usize| tile.id < at && white(at) && side(tile.id) == side(at);
+        let joined = |id: usize| {
+            let (one, other) = (&world.sites[tile.id], &world.sites[id]);
+            one.kind == Kind::Panels && other.kind == Kind::Panels && one.side == other.side
+        };
         for k in (0..n).filter(|k| draws(beside(*k))) {
             let [a, b] = [k, k + 1].map(|i| tile.outline[i % n]);
             for (from, to, third) in [(a, b, beside(k + n - 1)), (b, a, beside(k + 1))] {
-                if white(third) {
+                // The rows of a field run on over the borders of its tiles. Pans leave room for the ticks.
+                let runs_on = joined(beside(k)) && joined(third) && world.sites[tile.id].race != Race::Basalt;
+                if white(third) && !runs_on {
                     let end = lerp(from, to, LONG / length(sub(to, from)));
                     maker.on(tile).line(&[from, end].map(|[x, y]| [x, y, HIGH]), look);
                 }
