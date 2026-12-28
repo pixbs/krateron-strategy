@@ -72,7 +72,8 @@ fn pave(lay: &Lay, maker: &mut Maker, count: i32, size: f64) {
 fn channel(lay: &Lay, maker: &mut Maker, y: f64, half: f64, size: f64) {
     let step = SPAN / 12.;
     let piece = |k: i32| [f64::from(k) * step, f64::from(k + 1) * step];
-    let wet = |k: &i32| lay.fits(&square(piece(*k), [y - half, y + half]));
+    let outline = |k: i32| square(piece(k), [y - half, y + half]);
+    let wet = |k: &i32| lay.fits(&outline(*k));
     let all: Vec<i32> = lay.places(step).collect();
     for run in all.chunk_by(|a, b| wet(a) == wet(b)).filter(|run| run.len() > 3 && wet(&run[0])) {
         let ([west, _], [_, east]) = (piece(run[0]), piece(run[run.len() - 1]));
@@ -85,11 +86,11 @@ fn channel(lay: &Lay, maker: &mut Maker, y: f64, half: f64, size: f64) {
             }
         }
         // At the seam to another patch the channel runs on.
-        let ends = |x: f64| !lay.holds([x, y]);
-        if ends(west - 1.) {
+        let ends = |k: i32| !lay.lies(&outline(k));
+        if ends(run[0] - 1) {
             curb(lay, maker, &square([west, west + 1.4 * size], [y - half, y + half]), size);
         }
-        if ends(east + 1.) {
+        if ends(run[run.len() - 1] + 1) {
             house(lay, maker, [east - 5. * size, east + 0.5], [y - half - size, y + half + size], size);
         }
     }
