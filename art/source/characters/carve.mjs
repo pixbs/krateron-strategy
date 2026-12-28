@@ -1,5 +1,5 @@
 // Still pictures of the characters: modelled as solids, set into the game's four tones. node carve.mjs out.png scale a,b,c
-import {Worker,isMainThread,workerData,parentPort} from 'worker_threads';import fs from 'fs';import {read,write} from './png.mjs';import {ROBOTS} from './robots.mjs';
+import {Worker,isMainThread,workerData,parentPort} from 'worker_threads';import fs from 'fs';import {read,write} from './png.mjs';import {ROBOTS} from './robots.mjs';import {STORY} from './story.mjs';
 export const W=104,H=128;const K=33.5,CX=49,CY=55;
 const {hypot,abs,max,min,sin,cos,atan2,sqrt,PI,round,floor}=Math;
 const sm=(a,b,k)=>{const h=max(k-abs(a-b),0)/k;return min(a,b)-h*h*k*.25};
@@ -9,7 +9,7 @@ const box=(x,y,z,a,b,c,r)=>{const p=abs(x)-a+r,q=abs(y)-b+r,s=abs(z)-c+r;return 
 const cylX=(x,y,z,r,h,e=.03)=>{const p=hypot(y,z)-r+e,q=abs(x)-h+e;return hypot(max(p,0),max(q,0))+min(max(p,q),0)-e};
 const cylY=(x,y,z,r,h,e=.03)=>cylX(y,x,z,r,h,e);
 const rot=(a,b,t)=>[a*cos(t)-b*sin(t),a*sin(t)+b*cos(t)];
-// materials: 1 white shell, 2 glass, 3 dark cloth, 4 grey plate, 5 skin, 6 hair, 7 black, 8 light
+// materials: 1 white shell, 2 glass, 3 dark cloth, 4 grey plate, 7 black, 8 light; more in story.mjs
 let M=0;const add=(s,d,m)=>{if(d<s.d){s.d=d;s.m=m}};
 const hose=(x,y,z,pts,r,n)=>{let b=9,t=0;for(let i=0;i+1<pts.length;i++){const d=cap(x,y,z,pts[i],pts[i+1],r);if(d<b)b=d}return b-.018*sin(n*(y*1.0+x*.4)*PI)};
 function suit(s,x,y,z,o={}){const X=abs(x);
@@ -42,9 +42,9 @@ function helm(s,x,y,z,open){const X=abs(x);
   // neck
   add(s,cylY(x,y+1.02,z+.18,.62,.16,.05),7);add(s,cylY(x,y+1.22,z+.20,.80,.075,.03),1);add(s,cylY(x,y+1.36,z+.20,.86,.07,.03),4);
   if(!open)add(s,hose(x,y,z,[[-.52,-.72,.70],[-.74,-1.02,.74],[-.82,-1.45,.66],[-.66,-2.0,.62]],.10,7),7)}
-const DESIGN={},VIEW={};for(const[k,v]of Object.entries(ROBOTS(  {sm,el,cap,box,cylX,cylY,rot,add,hose,suit,helm})))DESIGN[k]=v.f,VIEW[k]=v;
+const DESIGN={},VIEW={};for(const[k,v]of Object.entries({...ROBOTS({sm,el,cap,box,cylX,cylY,rot,add,hose,suit,helm}),...STORY({sm,el,cap,box,cylX,cylY,rot,add,hose,suit,helm})}))DESIGN[k]=v.f,VIEW[k]=v;
 const norm=a=>{const l=hypot(...a);return a.map(v=>v/l)},dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
-const RAMP={9:[[.17,0],[.50,2],[.62,4],[9,7]],1:[[.17,2],[.27,4],[9,7]],3:[[.36,0],[.985,2],[9,7]],4:[[.18,0],[.72,2],[9,4]],5:[[.045,0],[.36,2],[.43,4],[9,7]],6:[[.40,0],[.74,2],[9,7]],7:[[.62,0],[9,2]],8:[[9,7]],10:[[9,0]]};
+const RAMP={12:[[.20,0],[.60,2],[.78,4],[9,7]],13:[[.30,0],[.86,2],[9,7]],14:[[9,7]],15:[[.14,0],[.36,2],[.52,4],[9,7]],9:[[.17,0],[.50,2],[.62,4],[9,7]],1:[[.17,2],[.27,4],[9,7]],3:[[.36,0],[.985,2],[9,7]],4:[[.18,0],[.72,2],[9,4]],5:[[.045,0],[.36,2],[.43,4],[9,7]],6:[[.40,0],[.74,2],[9,7]],7:[[.62,0],[9,2]],8:[[9,7]],10:[[9,0]]};
 const brush=(o,mat,dep,dx=0,warp=null)=>{const put=(t,x,y)=>{x=round(x+dx);y=round(y);if(x>=0&&y>=0&&x<W&&y<H){o[y*W+x]=t;mat[y*W+x]=3}};
   let put2=put;
   // a soft curve through points; "!" after a point keeps it sharp
@@ -69,7 +69,8 @@ export function render(name,opt={}){const st=opt.st;const K=VIEW[name]?.K??33.5,
     return{p,m,t,n,l:(dif*sh*.92+.08+max(0,n[1])*.08)*(.45+.55*ao)+max(0,dot(n,RIM))*.22*ao}};
   const N=W*H,out=new Uint8Array(N).fill(255),dep=new Float32Array(N).fill(99),mat=new Uint8Array(N);
   for(let y=0;y<H;y++)for(let x=0;x<W;x++){const c=shoot((x+.5-CX)/K,(CY-y-.5)/K);if(!c)continue;const i=y*W+x;dep[i]=c.t;mat[i]=c.m;
-    if(c.m===2&&vw.f){out[i]=(vw.glint?vw.glint(c.p):0)?2:0;if(opt.turn&&w3(name,c.p))out[i]=7;continue}
+    if(c.m===2&&vw.f){out[i]=(vw.glint?vw.glint(c.p):0)?2:0;if(opt.turn&&(vw.w3||(p=>w3(name,p)))(c.p))out[i]=7;continue}
+    if(c.m===14&&opt.turn&&vw.w3?.(c.p)){out[i]=0;continue}
     if(c.m===2){ // glass: night, a blue sweep, and the wave
       const th=atan2(c.p[0],c.p[2]+.1),q=name==='pilot'?.17:name==='hood'?.10:.06,dy=abs(c.p[1]-q)*K,e=max(0,1-abs(th-.12)/1.05),a=(name==='pilot'?9.5:5.2)*Math.pow(e,.8)*abs(sin(x*.9+1.3)*sin(x*.31+.4))*1.25+.55;
       out[i]=dy<=a?7:(c.p[1]-q+th*.55>.30&&c.p[1]-q+th*.55<.46)||(c.p[1]-q+th*.55>.54&&c.p[1]-q+th*.55<.60)?2:0;continue}
@@ -79,17 +80,19 @@ export function render(name,opt={}){const st=opt.st;const K=VIEW[name]?.K??33.5,
   for(let i=0;i<N;i++)if(out[i]===4){const x=i%W;if([x?i-1:i,x<W-1?i+1:i,i-W,i+W].some(j=>j>=0&&j<N&&out[j]===255))out[i]=mat[i]===4?2:7}
   // a dark joint where one thing stands before another
   const o2=out.slice();for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++){const i=y*W+x;if(out[i]===255||mat[i]===2||mat[i]===8)continue;for(const j of[i-1,i+1,i-W,i+W])if(out[j]!==255&&dep[i]-dep[j]>.16&&mat[j]!==7&&!(mat[i]===5&&mat[j]===5)){o2[i]=out[i]===7||out[i]===4?2:0}}
-  if(opt.turn&&name==='ring')for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=y*W+x;if(o2[i]!==255)continue;const O=R((x+.5-CX)/K,(CY-y-.5)/K,5),d=R(0,0,-1);if(abs(d[2])<.12)continue;const t=-O[2]/d[2];if(w3('ring',[O[0]+d[0]*t,O[1]+d[1]*t,0]))o2[i]=7}
+  if(opt.turn&&(name==='ring'||vw.plane!==undefined))for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=y*W+x;if(o2[i]!==255)continue;const O=R((x+.5-CX)/K,(CY-y-.5)/K,5),d=R(0,0,-1);if(abs(d[2])<.12)continue;const t=-O[2]/d[2];if((vw.w3||(p=>w3('ring',p)))([O[0]+d[0]*t,O[1]+d[1]*t,0]))o2[i]=7}
   if(vw.paint&&!opt.turn)vw.paint(brush(o2,mat,dep,vw.dx||0,vw.warp?vw.warp(st):null));
   // the wave, laid over glass or open air
   const proj=([X,Y,Z])=>{const x=X*cy+Z*sy,z=-X*sy+Z*cy;return[CX+x*K,CY-(Y*cp-z*sp)*K]};
-  const lay=[];for(const w of vw.waves||[]){const[mx,my]=proj(w.at).map(round),n=w.half;for(let i=-n;i<=n;i++){const e=max(0,1-abs(i)/(n+1)),s=i+(w.seed||0),h=round(w.amp*Math.pow(e,.7)*abs(sin(s*.9+1.3)*sin(s*.31+.4))*1.3);
-    for(let k=-h;k<=h;k++){const x=w.up?mx+k:mx+i,y=w.up?my+i:my+k,j=y*W+x;if(x<0||y<0||x>=W||y>=H)continue;if(w.on==='glass'?mat[j]===2:w.on==='air'?out[j]===255:w.on==='all'||out[j]===255||mat[j]===2)lay.push(j)}}}
+  // the middle of a wave that lies on a joint, and its slope
+  const mid=up=>{const[a,b]=vw.mid(st).map(proj),x=b[0]-a[0],y=b[1]-a[1];return[round((a[0]+b[0])/2),round((a[1]+b[1])/2),+(up?x/y:y/x).toFixed(3)]};
+  const lay=[];for(const w of vw.waves||[]){const[mx,my,sl]=vw.mid?mid(w.up):[...proj(w.at).map(round),0],n=w.half;for(let i=-n;i<=n;i++){const e=max(0,1-abs(i)/(n+1)),s=i+(w.seed||0),h=round(w.amp*Math.pow(e,.7)*abs(sin(s*.9+1.3)*sin(s*.31+.4))*1.3);
+    for(let k=-h;k<=h;k++){const o=round(i*sl),x=w.up?mx+k+o:mx+i,y=w.up?my+i:my+k+o,j=y*W+x;if(x<0||y<0||x>=W||y>=H)continue;if(w.on==='paper'?mat[j]===14:w.on==='strings'?out[j]===255||mat[j]===10:w.on==='glass'?mat[j]===2:w.on==='air'?out[j]===255:w.on==='all'||out[j]===255||mat[j]===2)lay.push(j)}}}
   // no crumbs
   const seen=new Uint8Array(N);for(let s=0;s<N;s++){if(seen[s]||o2[s]===255||mat[s]===2||mat[s]===8)continue;const v=o2[s],q=[s];seen[s]=1;for(let k=0;k<q.length;k++){const x=q[k]%W,y=q[k]/W|0;for(let a=-1;a<2;a++)for(let b=-1;b<2;b++){const X=x+a,Y=y+b,j=Y*W+X;if(X<0||Y<0||X>=W||Y>=H||seen[j]||o2[j]!==v)continue;seen[j]=1;q.push(j)}}
     if(q.length>3)continue;const w={};for(const i of q)for(const d of[1,-1,W,-W]){const t=o2[i+d];if(t!==v&&t!==255&&t!==undefined)w[t]=(w[t]||0)+1}const e=Object.entries(w).sort((a,b)=>b[1]-a[1])[0];if(e)for(const i of q)o2[i]=+e[0]}
-  if(opt.bake){const place=(at,sw)=>{let[x,y,z]=at;if(st?.yaw||st?.nod||st?.roll){const a=st.yaw||0,b=st.nod||0,r=st.roll||0;y+=.9;z+=.1;[x,y]=[x*cos(r)-y*sin(r),x*sin(r)+y*cos(r)];const Y=y*cos(b)-z*sin(b),Z=y*sin(b)+z*cos(b);[x,y,z]=[x*cos(a)+Z*sin(a),Y-.9,-x*sin(a)+Z*cos(a)-.1]}if(sw){if(st?.sw)x+=.4*sin(.10*st.sw);if(st?.pt)y+=.85*sin(st.pt)}return proj([x,y,z])};const an=(vw.waves||[]).map(w=>{const[x,y,z]=w.at,d=.3,p=place(w.at,1),q=w.up?[place([x,y-d,z]),place([x,y+d,z])]:[place([x-d,y,z]),place([x+d,y,z])],dx=q[1][0]-q[0][0],dy=q[1][1]-q[0][1];return[round(p[0]),round(p[1]),+(w.up?-(dx/-dy):dy/dx).toFixed(3)]});const r=new Uint8Array(N);for(let i=0;i<N;i++)r[i]=(o2[i]===255?15:o2[i])|(mat[i]===2?16:0)|(mat[i]===8?32:0);return{r,an}}
-  if(!opt.turn)for(const j of lay)o2[j]=7;return o2}
+  if(opt.bake){const place=(at,sw)=>{let[x,y,z]=at;if(st?.yaw||st?.nod||st?.roll){const a=st.yaw||0,b=st.nod||0,r=st.roll||0;y+=.9;z+=.1;[x,y]=[x*cos(r)-y*sin(r),x*sin(r)+y*cos(r)];const Y=y*cos(b)-z*sin(b),Z=y*sin(b)+z*cos(b);[x,y,z]=[x*cos(a)+Z*sin(a),Y-.9,-x*sin(a)+Z*cos(a)-.1]}if(sw){if(st?.sw)x+=.4*sin(.10*st.sw);if(st?.pt)y+=.85*sin(st.pt)}return proj([x,y,z])};const an=vw.mid?[mid(vw.waves[0].up)]:(vw.waves||[]).map(w=>{const[x,y,z]=w.at,d=.3,p=place(w.at,1),q=w.up?[place([x,y-d,z]),place([x,y+d,z])]:[place([x-d,y,z]),place([x+d,y,z])],dx=q[1][0]-q[0][0],dy=q[1][1]-q[0][1];return[round(p[0]),round(p[1]),+(w.up?-(dx/-dy):dy/dx).toFixed(3)]});const r=new Uint8Array(N);for(let i=0;i<N;i++)r[i]=(o2[i]===255?15:o2[i])|(mat[i]===2||mat[i]===14||vw.waves?.[0].on==='strings'&&mat[i]===10?16:0)|(mat[i]===8?32:0);return{r,an}}
+  if(!opt.turn)for(const j of lay)o2[j]=mat[j]===14?0:7;return o2}
 if(isMainThread&&process.argv[1].endsWith('carve.mjs')){const names=(process.argv[4]||'ring,siren,knight,pilot,hood').split(','),B=await Promise.all(names.map(n=>new Promise((r,j)=>{const w=new Worker(new URL(import.meta.url),{workerData:n});w.on('message',r);w.on('error',j)})));
   const hex=['0c0a1e','211f50','363a82','4a6896','5f98a8','8fbac4','c3dcdf','eff9f7'].map(h=>[0,2,4].map(i=>parseInt(h.substr(i,2),16))),S=+process.argv[3]||5,a=read('scene-talk.png'),n=names.length;
   
