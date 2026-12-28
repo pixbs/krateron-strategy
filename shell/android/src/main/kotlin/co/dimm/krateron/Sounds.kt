@@ -6,20 +6,37 @@ import android.media.SoundPool
 
 /** The files of shell/sounds, ready to play by name. */
 class Sounds(context: Context) {
-    private val pool = SoundPool.Builder()
-        .setMaxStreams(2)
+    private val assets = context.assets
+    private val pool = pool(2)
+    private val loaded = assets.list("").orEmpty().filter { it.endsWith(".wav") && !it.startsWith("voice-") }
+        .map { it.removeSuffix(".wav") }.associateWith { load(pool, it) }
+
+    /** Who speaks has streams of their own: a letter never ends a sound of the match. */
+    private val speech = pool(6)
+    private val notes = mutableMapOf<String, Int>()
+
+    private fun pool(most: Int) = SoundPool.Builder()
+        .setMaxStreams(most)
         .setAudioAttributes(AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_GAME).build())
         .build()
-    private val loaded = context.assets.list("").orEmpty().filter { it.endsWith(".wav") }
-        .associate { name -> name.removeSuffix(".wav") to context.assets.openFd(name).use { pool.load(it, 1) } }
 
-    /** Lines of the game: a name, and "half" behind it if it is half as loud. */
+    private fun load(pool: SoundPool, name: String) = assets.openFd("$name.wav").use { pool.load(it, 1) }
+
+    /** Lines of the game: a name, behind it "half" if it is half as loud, "load" if it is for later. */
     fun play(lines: List<String>) {
         for (line in lines) {
+            val name = line.substringBefore(' ')
             val volume = if (line.endsWith(" half")) 0.5f else 1f
-            loaded[line.substringBefore(' ')]?.let { pool.play(it, volume, volume, 1, 0, 1f) }
+            when {
+                line.endsWith(" load") -> notes.getOrPut(name) { load(speech, name) }
+                name.startsWith("voice-") -> notes[name]?.let { speech.play(it, 1f, 1f, 1, 0, 1f) }
+                else -> loaded[name]?.let { pool.play(it, volume, volume, 1, 0, 1f) }
+            }
         }
     }
 
-    fun release() = pool.release()
+    fun release() {
+        pool.release()
+        speech.release()
+    }
 }

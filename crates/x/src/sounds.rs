@@ -6,31 +6,46 @@ use std::fs;
 
 use game::Sound;
 
-use crate::{Outcome, root};
+use crate::{Outcome, root, voices};
 
 /// Samples a second.
-const RATE: f64 = 22_050.0;
+pub const RATE: f64 = 22_050.0;
 /// How loud every file is made, and the peak none goes over. Full strength is 1.
 const LOUD: f64 = 0.12;
 const PEAK: f64 = 0.89;
+/// Notes of a voice follow each other closely, and stay below what happens in the match.
+const VOICE: f64 = 0.05;
 /// The one scale of all tunes: five steps without a half tone.
-const SCALE: [f64; 5] = [1.0, 9.0 / 8.0, 5.0 / 4.0, 3.0 / 2.0, 5.0 / 3.0];
+pub const SCALE: [f64; 5] = [1.0, 9.0 / 8.0, 5.0 / 4.0, 3.0 / 2.0, 5.0 / 3.0];
 
 pub fn run() -> Outcome {
     let folder = root().join("shell/sounds");
     fs::create_dir_all(&folder).map_err(|why| why.to_string())?;
-    for sound in Sound::ALL {
+    for sound in all() {
         let file = format!("{}.wav", sound.name());
-        fs::write(folder.join(&file), wav(&samples(sound))).map_err(|why| why.to_string())?;
+        fs::write(folder.join(&file), file_of(sound)).map_err(|why| why.to_string())?;
         println!("shell/sounds/{file}");
     }
     Ok(())
 }
 
+fn all() -> impl Iterator<Item = Sound> {
+    Sound::ALL.into_iter().chain(Sound::voices())
+}
+
+/// A voice has nothing high in it: half the samples are enough.
+fn file_of(sound: Sound) -> Vec<u8> {
+    let samples = samples(sound);
+    if !matches!(sound, Sound::Voice(..)) {
+        return wav(&samples, RATE as u32);
+    }
+    let half: Vec<i16> = samples.chunks(2).map(|pair| pair[0]).chain([0]).collect();
+    wav(&half, RATE as u32 / 2)
+}
+
 /// Mono, 16 bit.
-fn wav(samples: &[i16]) -> Vec<u8> {
+fn wav(samples: &[i16], rate: u32) -> Vec<u8> {
     let bytes = samples.len() as u32 * 2;
-    let rate = RATE as u32;
     let mut file = Vec::new();
     file.extend(b"RIFF");
     file.extend((36 + bytes).to_le_bytes());
@@ -57,8 +72,12 @@ fn samples(sound: Sound) -> Vec<i16> {
         let end = (count - 1 - step) as f64 / (0.01 * RATE);
         *sample *= start.min(end).min(1.0);
     }
-    let gain = (LOUD / loudness(&tape)).min(PEAK / peak(&tape));
+    let gain = (loud(sound) / loudness(&tape)).min(PEAK / peak(&tape));
     tape.iter().map(|sample| (sample * gain * 32_767.0).round() as i16).collect()
+}
+
+fn loud(sound: Sound) -> f64 {
+    if matches!(sound, Sound::Voice(..)) { VOICE } else { LOUD }
 }
 
 fn peak(tape: &[f64]) -> f64 {
@@ -97,6 +116,7 @@ fn score(sound: Sound) -> Vec<f64> {
         Sound::BaseTaken => 0.5,
         Sound::Loss => 1.0,
         Sound::Win => 1.7,
+        Sound::Voice(who, note) => return voices::score(who, note),
     };
     let mut tape = vec![0.0; (seconds * RATE) as usize];
     let t = &mut tape[..];
@@ -148,6 +168,7 @@ fn score(sound: Sound) -> Vec<f64> {
             light(t, 0.5, 294.0, 0.85, 0.5, 0.8);
             stone(t, 0.55, 73.0, 0.12, 0.6);
         }
+        Sound::Voice(..) => {}
     }
     tape
 }
@@ -188,7 +209,13 @@ fn light(tape: &mut [f64], at: f64, pitch: f64, glide: f64, length: f64, strengt
 }
 
 /// Adds a sine for `length` seconds from `at`. Pitch and strength follow the seconds since `at`.
-fn tone(tape: &mut [f64], at: f64, length: f64, pitch: impl Fn(f64) -> f64, strength: impl Fn(f64) -> f64) {
+pub fn tone(
+    tape: &mut [f64],
+    at: f64,
+    length: f64,
+    pitch: impl Fn(f64) -> f64,
+    strength: impl Fn(f64) -> f64,
+) {
     let mut turns = 0.0;
     for (step, sample) in
         tape.iter_mut().skip((at * RATE) as usize).take((length * RATE) as usize).enumerate()
@@ -229,7 +256,7 @@ fn sine(turns: f64) -> f64 {
 }
 
 /// e to the power of minus `x`.
-fn fade(x: f64) -> f64 {
+pub fn fade(x: f64) -> f64 {
     (0..10).fold((1.0 - x / 1024.0).max(0.0), |fade, _| fade * fade)
 }
 
@@ -244,18 +271,22 @@ mod tests {
     #[test]
     fn the_files_are_what_the_code_makes() {
         let mut bytes = 0;
-        for sound in Sound::ALL {
-            let made = wav(&samples(sound));
+        for sound in all() {
+            if matches!(sound, Sound::Voice(_, 0)) {
+                bytes = 0;
+            }
+            let made = file_of(sound);
             let file = root().join("shell/sounds").join(format!("{}.wav", sound.name()));
             assert_eq!(fs::read(file).ok(), Some(made.clone()), "{}: run cargo x sounds", sound.name());
             bytes += made.len();
+            let most = if matches!(sound, Sound::Voice(..)) { 100_000 } else { 300_000 };
+            assert!(bytes < most, "{}: {bytes} bytes", sound.name());
         }
-        assert!(bytes < 300_000, "{bytes} bytes");
     }
 
     #[test]
     fn short_but_win_and_loss() {
-        for sound in Sound::ALL {
+        for sound in all() {
             let seconds = samples(sound).len() as f64 / RATE;
             let most = if matches!(sound, Sound::Win | Sound::Loss) { 3.0 } else { 0.6 };
             assert!(seconds <= most, "{}: {seconds} s", sound.name());
@@ -264,17 +295,21 @@ mod tests {
 
     #[test]
     fn none_clips_and_all_are_about_equally_loud() {
-        for sound in Sound::ALL {
+        for sound in all() {
             let tape = heard(&samples(sound));
             let (peak, loud) = (peak(&tape), loudness(&tape));
             assert!(peak <= PEAK + 0.001, "{}: peak {peak}", sound.name());
-            assert!(loud > LOUD * 0.7 && loud < LOUD * 1.05, "{}: loudness {loud}", sound.name());
+            assert!(
+                loud > super::loud(sound) * 0.7 && loud < super::loud(sound) * 1.05,
+                "{}: loudness {loud}",
+                sound.name()
+            );
         }
     }
 
     #[test]
     fn silent_at_both_ends() {
-        for sound in Sound::ALL {
+        for sound in all() {
             let samples = samples(sound);
             let ends = [samples[0], samples[samples.len() - 1]];
             let beside = [samples[1], samples[samples.len() - 2]];
