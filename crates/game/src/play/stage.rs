@@ -241,7 +241,13 @@ impl Stage {
             idle: self.idle.iter().filter(|id| runs(id)).map(|id| self.places[*id]).collect(),
         };
         let chosen = marks.chosen.filter(|id| state.tiles[*id].unit.is_some());
-        if let Some(unit) = turned.chosen.filter(|_| chosen.is_some() && chosen != self.chosen) {
+        // At the rim or behind another city nobody finds the base that a key has chosen.
+        let base = marks.chosen.is_some_and(|id| {
+            let named = self.wanted == [[self.places[id]]];
+            named && !marks.realm.is_empty() && state.tiles[id].cover == Cover::Base
+        });
+        self.control.well = base.into();
+        if let Some(unit) = turned.chosen.filter(|_| !base && chosen.is_some() && chosen != self.chosen) {
             // Under the finger nothing turns away.
             let rests = self.rests();
             let seen = self.room.is_some() && self.clear(rests, &[unit]) == Some(rests);
@@ -364,6 +370,7 @@ impl Stage {
                 self.control.fly(sight.or_else(facing).unwrap_or(from));
             }
         }
+        self.control.well = 0;
     }
 
     /// As near as this side was, with the first list that fits there. Only for a move that does not fit it goes out. It
@@ -1288,6 +1295,35 @@ mod tests {
         // Chosen still: the hand may turn it away.
         stage.control.jump(before);
         stage.show(&state, &Marks { chosen: Some(unit), rings, side: 1, ..Marks::default() });
+        stage.step(0., room(), true);
+        assert_eq!(stage.control.view(), before);
+    }
+
+    #[test]
+    fn a_base_that_a_key_chooses_is_seen_well_and_one_under_a_finger_stays() {
+        // A rival's base beside it, and a unit on it that is done.
+        let first = "planet 2\nland 0-41\nsides red blue\nred 6\nblue 1\nbase 6 1\nred rank1 6!";
+        let state: State = first.parse().unwrap();
+        let marks = Marks { chosen: Some(6), realm: vec![6], side: 1, ..Marks::default() };
+        for lon in (-180..180).step_by(30) {
+            let mut stage = Stage::new(&state);
+            stage.step(0., room(), true);
+            stage.control.jump(View { lon: lon.into(), ..stage.control.view() });
+            stage.turn_to(6);
+            stage.show(&state, &marks);
+            stage.step(0., room(), true);
+            assert!(stage.well(6) >= 0.5, "from {lon}: {}", stage.well(6));
+            let place = [stage.places[6]];
+            let here = Some(stage.control.view());
+            assert_eq!(stage.globe.clear_view(&stage.control, room().frame, &place), here, "from {lon}");
+        }
+        let mut stage = Stage::new(&state);
+        stage.step(0., room(), true);
+        let east = View { lon: stage.control.view().lon + 60., ..stage.control.view() };
+        stage.control.jump(stage.control.bound(east));
+        let before = stage.control.view();
+        assert!((0.2..0.5).contains(&stage.well(6)), "{}", stage.well(6));
+        stage.show(&state, &marks);
         stage.step(0., room(), true);
         assert_eq!(stage.control.view(), before);
     }
