@@ -227,8 +227,6 @@ pub fn squad(world: &World, id: usize) -> [Feet; 3] {
 
 /// Pixels forward and to the left, and a radius: what of a figure must not be in a wall. His mantle, spear and shield.
 const ROOM: [(Point2, f64); 4] = [([0., 0.], 5.4), ([3.2, -7.2], 1.8), ([4.6, 1.], 2.), ([4.6, 5.2], 2.6)];
-/// Towards the viewer, to the right and away and a radius, in units: a needle there would stand before him.
-const BEFORE: (Point2, f64) = ([0., -2.6], 1.2);
 /// Between the feet of two figures, and from there to the border of the tile.
 const APART: f64 = 3.6;
 const INSIDE: f64 = 1.7;
@@ -280,11 +278,9 @@ fn nearest(outline: &[Point2], things: &[(Vec<Point2>, f64)], feet: Feet, others
     let lacks = |p: Point2| {
         let border = sides(outline).map(|(a, b)| cross2(sub(b, a), sub(p, a)) / length(sub(b, a)) - INSIDE);
         let apart = others.iter().map(|other| length(sub(p, [other.at[0], other.at[1]])) - APART);
-        let part = |(at, r)| (add(p, ahead(turned(at, feet.turned))), r * PIXEL[0]);
-        let [right, away, _] = seen(BEFORE.0, 0.);
-        let round = ROOM.into_iter().map(part).chain([(add(p, [right, away]), BEFORE.1)]);
+        let round = ROOM.map(|(at, r)| (add(p, ahead(turned(at, feet.turned))), r * PIXEL[0]));
         let walls = things.iter().filter(|(_, high)| *high > STEP);
-        let walls = walls.flat_map(|(wall, _)| round.clone().map(|(p, r)| gap(wall, p) - r));
+        let walls = walls.flat_map(|(wall, _)| round.map(|(p, r)| gap(wall, p) - r));
         -border.chain(apart).chain(walls).fold(0., f64::min)
     };
     let mut best = ([x, y], f64::INFINITY);

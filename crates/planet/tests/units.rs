@@ -234,9 +234,11 @@ fn two_squads_stay_two() {
 }
 
 #[test]
-fn every_head_is_seen_from_the_south() {
-    let (pitch, neck) = (62_f64.to_radians(), 8.1);
-    for races in ALL {
+fn every_head_is_seen_from_above_and_from_the_south() {
+    const NECK: f64 = 8.1;
+    for (pitch, races) in
+        [90_f64, 62.].into_iter().flat_map(|pitch| ALL.map(|races| (pitch.to_radians(), races)))
+    {
         let (world, ground) = town(5, &HOUSES, races, true);
         let walls = faces(&world, &ground);
         for (id, site) in world.sites.iter().enumerate() {
@@ -246,7 +248,7 @@ fn every_head_is_seen_from_the_south() {
                     // to the south in the frame of a tile
                     let at = [feet.at[0] + south * 0.5, feet.at[1] - south * 0.75_f64.sqrt()];
                     let high = walls[id].iter().filter_map(|face| roof(face, at)).fold(0., f64::max);
-                    high > feet.at[2] + neck + far * pitch.sin()
+                    high > feet.at[2] + NECK + far * pitch.sin()
                 });
                 assert!(!hidden, "{id} {:?} {:?} {}", site.race, site.kind, site.variant);
             }
