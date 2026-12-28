@@ -247,28 +247,30 @@ All other words: `docs/story.md`. At the counters `ticket` speaks, on 51 and 35 
 
 ### Flint, the white shell
 
-Opens after Obsidian. `flint.txt`.
+Opens after Obsidian. `flint.txt`. All other words: `docs/story.md`. Every rival here is white shell, two on a planet in two colours.
 
 | Planet | New idea | It gives | n, land | Rivals: how they play, hostility, has | Won by | How it is lost | Turns |
 |---|---|---|---|---|---|---|---|
-| 52 The new neighbour | A draft, the map of 34 | Nothing | 4, 31 | blue short 20, Rank 2 | 60 % for 3 turns | Blue closes the middle first | 9 |
-| 42 The garden | Two rivals, who also fight each other | Size 6 in free play | 5, 81, a ring around a sea | yellow short 40, green greedy 20, Drill each; both can learn Rank 2 | 50 % for 3 turns | One of them eats the other | 16 |
-| 43 The terrace | A mountain in the middle | A third rival in free play | 5, 72 | yellow short 40, green short 60, Rank 2 and Panels each | 50 % for 3 turns | The other two meet behind the mountain first | 23 |
-| 45 The best view (final) | Three arms, one middle | The sharpest rivals in free play | 6, 85 | two: greedy 50, yellow Rank 2, green Panels | 60 % for 3 turns | The middle is lost | 20 |
+| 52 The new neighbour | Red stands in the middle, her land lies around it in one long line that can be cut | Nothing | 4, 29 | blue short 40; it can learn Rank 2 | 60 % for 3 turns | She closes the line around Red | 6 |
+| 42 The garden | Two rivals, who also fight each other | Size 6 in free play | 5, 81, a ring around a sea | yellow short 40, green greedy 20, Drill each; both can learn Rank 2 | 40 % for 3 turns | One of them eats the other | 11 |
+| 43 The terrace | A mountain in the middle. Red has a unit of rank 2 beside it | A third rival in free play | 5, 72 | yellow short 40, green short 60, Rank 2 and Panels each | 36 % for 3 turns | The other two meet behind the mountain first | 7 |
+| 45 The best view (final) | Three arms, one middle | The sharpest rivals in free play | 6, 85 | two: greedy 50, yellow Rank 2, green Panels | 55 % for 2 turns | The middle is lost | 15 |
 
-| Planet | Card | `start` | `win` |
+With three sides nobody gets half of the land before another one falls: the share is lower here, so that no match drags.
+
+| Planet | Card | The ring on the idea, last at `start` | Other moments |
 |---|---|---|---|
-| 52 | A fine view, and somebody who had it first. | He holds the middle with rank 2. Take the land around it. | You live here now. Two ways are open. |
-| 42 | Yellow and Green. They fight each other too. | Two rivals. Let them meet, and take what stays open. | Larger free planets are yours. |
-| 43 | A mountain in the middle, two large rivals. | They start larger than you. The mountain is your wall. | A third rival can join a free planet now. |
-| 45 | Three arms meet in one middle. | Who holds the middle holds all three. | The sharpest rivals will play with you now. |
+| 52 | She was here first. You like it here too. | Her land lies around you in one long line. Cut it, and each part is poorer. | |
+| 42 | Your columns shade her garden. She comes from two sides. | Two rivals. Let them meet, and take what stays open. | `rival`, the lady: Yellow and Green cannot agree where the bench should stand. Look away. |
+| 43 | She liked to see nothing here. Now she sees you. | They start larger than you. The mountain is your wall. | |
+| 45 | The best view of all. Take it, and she has to talk to you. | Who holds the middle holds all three. | `claim`, the lady: You are standing in the picture! |
 
 | Planet | Hard, the second time |
 |---|---|
-| 52 | Blue has Rank 3 too, and starts with 2 ore |
-| 42 | Both start with Rank 2 |
-| 43 | Red starts with 1 ore |
-| 45 | A third rival in the middle, and Yellow starts with more |
+| 52 | Blue has Rank 2, and starts with 1 ore more |
+| 42 | Both start with Rank 2. 55 % |
+| 43 | Both start with a unit of rank 2, Red without its own. 50 % |
+| 45 | A third rival in the middle, and Yellow starts with more. 60 % for 3 turns |
 
 ### Granite, the desert fortress
 
