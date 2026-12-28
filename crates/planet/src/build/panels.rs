@@ -65,16 +65,33 @@ pub fn panels(world: &World, maker: &mut Maker) {
     for zone in world.zones.iter().filter(|zone| zone.kind == Kind::Panels) {
         let gates: Vec<_> = zone.tiles.iter().map(|id| (id, gates(world, *id))).collect();
         let race = world.sites[zone.tiles[0]].race;
-        let key = format!("panels {} {} {race:?} {gates:?}", world.n, zone.side);
+        let allies = allies(world, zone);
+        let key = format!("panels {} {} {race:?} {gates:?} {allies:?}", world.n, zone.side);
         maker.keep(&key, |maker| {
-            let field = Field::new(world, zone);
+            let field = Field::new(world, zone, allies.clone());
             match race {
                 Race::Shell => plans::lay(&field, &plans::shell::PLANS, maker),
                 Race::Saucer => plans::lay(&field, &plans::saucer::PLANS, maker),
-                _ => pans(&field, maker),
+                Race::Keep => plans::lay(&field, &plans::keep::PLANS, maker),
+                Race::Fortress => plans::lay(&field, &plans::fortress::PLANS, maker),
+                Race::Tether => plans::lay(&field, &plans::tether::PLANS, maker),
+                Race::Basalt => pans(&field, maker),
             }
         });
     }
+}
+
+/// The tiles around a patch of a large zone that belong to its other patches.
+fn allies(world: &World, zone: &Zone) -> Vec<usize> {
+    let beside = zone.tiles.iter().flat_map(|id| &world.tiles[*id].beside).copied();
+    let joined = |id: &usize| {
+        let site = &world.sites[*id];
+        site.kind == Kind::Panels && site.side == zone.side && !zone.tiles.contains(id)
+    };
+    let mut allies: Vec<usize> = beside.filter(joined).collect();
+    allies.sort_unstable();
+    allies.dedup();
+    allies
 }
 
 /// The borders of a tile that a wire crosses, and whether the base lies behind.
@@ -153,10 +170,13 @@ pub(super) struct Field<'a> {
     outline: Vec<(&'a Tile, usize)>,
     /// The same on the ground of the zone.
     rim: Vec<[Point2; 2]>,
+    allies: Vec<usize>,
+    /// The sides of its own tiles and of its allies behind which other land lies.
+    coast: Vec<[Point2; 2]>,
 }
 
 impl<'a> Field<'a> {
-    fn new(world: &'a World, zone: &'a Zone) -> Self {
+    fn new(world: &'a World, zone: &'a Zone, allies: Vec<usize>) -> Self {
         let mut around = zone.tiles.clone();
         let mut outline = Vec::new();
         for tile in zone.tiles.iter().map(|id| &world.tiles[*id]) {
@@ -169,9 +189,17 @@ impl<'a> Field<'a> {
                 }
             }
         }
-        let mut field = Self { world, zone, around, outline, rim: Vec::new() };
+        let mut field = Self { world, zone, around, outline, rim: Vec::new(), allies, coast: Vec::new() };
         let corner = |tile: &Tile, k: usize| field.flat(tile.corners[k % tile.corners.len()]);
-        field.rim = field.outline.iter().map(|(tile, k)| [corner(tile, *k), corner(tile, k + 1)]).collect();
+        let rim = field.outline.iter().map(|(tile, k)| [corner(tile, *k), corner(tile, k + 1)]).collect();
+        let joined = |id: &usize| zone.tiles.contains(id) || field.allies.contains(id);
+        let tiles = zone.tiles.iter().chain(&field.allies).map(|id| &world.tiles[*id]);
+        let sides = tiles.flat_map(|tile| tile.beside.iter().enumerate().map(move |(k, id)| (tile, k, id)));
+        let coast = sides
+            .filter(|(_, _, id)| !joined(id))
+            .map(|(tile, k, _)| [corner(tile, k), corner(tile, k + 1)])
+            .collect();
+        (field.rim, field.coast) = (rim, coast);
         field
     }
 
@@ -211,6 +239,23 @@ impl<'a> Field<'a> {
     /// How far a point lies from the outline; below 0 outside.
     pub fn inside(&self, p: Point2) -> f64 {
         depth(p, self.rim.iter().copied())
+    }
+
+    /// Whether it is a patch of a larger zone.
+    pub fn parted(&self) -> bool {
+        !self.allies.is_empty()
+    }
+
+    /// How far a point lies from other land. Over its own outline it may go a little way to an ally.
+    pub fn spare(&self, p: Point2) -> f64 {
+        let inside = self.inside(p);
+        if !self.parted() || inside < -3.6 {
+            return inside;
+        }
+        if inside < 0. && !self.allies.contains(&self.nearest(&self.around, self.at(p)).id) {
+            return inside;
+        }
+        self.coast.iter().map(|[a, b]| long(beyond(p, *a, *b))).fold(f64::INFINITY, f64::min)
     }
 
     /// A point above the ground under it, in the frame of a tile that may be another one close by.

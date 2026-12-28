@@ -864,17 +864,13 @@ fn sixth(zones: &Zones, i: i32) -> Room {
     Room { x: i % across * width, y: i / across * height, frame }
 }
 
+/// A room for each race, in the order of `Race::ALL`.
+const ROOMS: [fn(&Zones) -> Room; 6] =
+    [|z| sixth(z, 0), |z| sixth(z, 1), |z| sixth(z, 2), |z| sixth(z, 3), |z| sixth(z, 4), |z| sixth(z, 5)];
+
 /// For each race, in the order of `Race::ALL`, a planet of these sides around one tile. The first of them gets that tile
 /// as its base, so that all planets lie the same way.
 fn races(text: fn(usize, [usize; 7]) -> String) -> Box<dyn Place> {
-    const ROOMS: [fn(&Zones) -> Room; 6] = [
-        |z| sixth(z, 0),
-        |z| sixth(z, 1),
-        |z| sixth(z, 2),
-        |z| sixth(z, 3),
-        |z| sixth(z, 4),
-        |z| sixth(z, 5),
-    ];
     let base = 80;
     let around = neighbours(4, base);
     let land: String = around.iter().flat_map(|at| neighbours(4, *at)).map(|at| format!(" {at}")).collect();
@@ -890,7 +886,6 @@ fn races(text: fn(usize, [usize; 7]) -> String) -> Box<dyn Place> {
 
 /// For each race a field of seven tiles with a base, another side's that touches it, and a lone tile.
 fn fields(near: f64) -> Box<dyn Place> {
-    const ROOMS: [fn(&Zones) -> Room; 2] = [|z| half(z, 0), |z| half(z, 1)];
     let grow = |ids: Vec<TileId>| {
         let mut all: Vec<_> =
             ids.iter().flat_map(|at| neighbours(5, *at)).copied().chain(ids.clone()).collect();
@@ -910,16 +905,7 @@ fn fields(near: f64) -> Box<dyn Place> {
         stage.aside(0., near);
         (stage, room)
     };
-    Box::new(Planets([Race::Shell, Race::Saucer].into_iter().zip(ROOMS).map(show).collect()))
-}
-
-/// One half of the picture, the first above or on the left.
-fn half(zones: &Zones, i: i32) -> Room {
-    let across = if zones.upright { 1 } else { 2 };
-    let (width, height) = (zones.width / across, zones.height * across / 2);
-    let point = zones.points.into();
-    let frame = Frame { width: width as usize, height: height as usize, above: 0., below: 0., point };
-    Room { x: i % across * width, y: i / across * height, frame }
+    Box::new(Planets(Race::ALL.iter().map(|(_, race)| *race).zip(ROOMS).map(show).collect()))
 }
 
 /// A base, a drill beside it and three tiles of panels. None is red.

@@ -10,11 +10,14 @@ use super::chance::hash;
 use super::materials::Stuff;
 use super::mesh::{Maker, Stroke, Top};
 use super::panels::{FLAT, Field, PX, depth, gate, gates, join, long, lying, wire};
-use super::sphere::{Point2, Point3, Tile, add, lerp, mul, sub};
+use super::sphere::{Point2, Point3, Tile, add, lerp, mul, split, sub};
 use crate::{Colour, Only};
 
+pub(super) mod fortress;
+pub(super) mod keep;
 pub(super) mod saucer;
 pub(super) mod shell;
+pub(super) mod tether;
 
 /// From one row of light to the next.
 const SPAN: f64 = 26.;
@@ -60,9 +63,12 @@ pub(super) fn lay(field: &Field, [near, far]: &[Plan; 2], maker: &mut Maker) {
     let bare = Plan { lanes: &near.lanes[..1], ..*near };
     let long = |shift: f64| Lay::new(field, &bare, shift).rows().iter().map(Vec::len).sum::<usize>();
     let tries = [0., 1., -1., 2., -2., 3., -3., 4.].map(|k| k * SPAN / 8.);
+    // The patches of a large zone take the same circles around the planet, so rows run on from one into the next.
+    let north = field.zone.ground.up[1].asin() * field.world.radius / DOWN;
+    let tries = if field.parted() { vec![north.rem_euclid(SPAN)] } else { tries.to_vec() };
     let (shift, _) = tries
-        .map(|shift| (shift, long(shift)))
         .into_iter()
+        .map(|shift| (shift, long(shift)))
         .fold((0., 0), |best, next| if next.1 > best.1 { next } else { best });
     for plan in [near, far] {
         let mut lay = Lay::new(field, plan, shift);
@@ -101,7 +107,7 @@ impl<'a> Lay<'a> {
             let y = f64::from(lane.0) * SPAN + plan.lanes[lane.1 as usize];
             for i in lay.places(plan.step) {
                 let p = lay.ground([f64::from(i) * plan.step + (plan.swing)(y), y]);
-                if field.inside(p) > 0.4 {
+                if field.inside(p) > 0. && field.spare(p) > 0.4 {
                     lay.spots.insert((i, lane.0 * plan.lanes.len() as i32 + lane.1), p);
                 }
             }
@@ -131,7 +137,7 @@ impl<'a> Lay<'a> {
         for band in self.bands() {
             let mut row = Vec::new();
             for spot in self.places(self.plan.step).map(|i| (i, band * self.plan.lanes.len() as i32)) {
-                if self.spots.get(&spot).is_some_and(|p| self.field.inside(*p) > END) {
+                if self.spots.get(&spot).is_some_and(|p| self.field.spare(*p) > END) {
                     row.push(spot);
                 } else {
                     rows.push(std::mem::take(&mut row));
@@ -246,7 +252,24 @@ impl<'a> Lay<'a> {
     }
 
     fn holds(&self, p: Point2) -> bool {
-        self.field.inside(self.ground(p)) >= EDGE
+        self.field.spare(self.ground(p)) >= EDGE
+    }
+
+    /// Whether a place lies on this patch and not on another one of the same zone.
+    fn own(&self, p: Point2) -> bool {
+        self.field.inside(self.ground(p)) > 0.
+    }
+
+    /// Whether an outline lies wholly on the field. In a large zone other land may reach in between two corners.
+    fn lies(&self, outline: &[Point2]) -> bool {
+        outline.iter().all(|p| self.holds(*p))
+            && (!self.field.parted() || around(outline).all(|[a, b]| self.holds(lerp(a, b, 0.5))))
+    }
+
+    /// The same, and at the seam to another patch it belongs to the one that holds its middle.
+    fn fits(&self, outline: &[Point2]) -> bool {
+        let mid = || mul(outline.iter().copied().fold([0.; 2], add), 1. / outline.len() as f64);
+        self.lies(outline) && (!self.field.parted() || self.own(mid()))
     }
 
     /// Whether a piece with this outline lies wholly on the field and clear of the light.
@@ -254,8 +277,7 @@ impl<'a> Lay<'a> {
         let points: Vec<Point2> = outline.iter().map(|p| self.ground(*p)).collect();
         let reach = points.iter().map(|p| long(sub(*p, points[0]))).fold(CLEAR, f64::max) + CLEAR;
         let near = |p: &&Point2| long(sub(**p, points[0])) < reach;
-        outline.iter().all(|p| self.holds(*p))
-            && self.light.iter().filter(near).all(|p| depth(*p, around(&points)) < -CLEAR)
+        self.fits(outline) && self.light.iter().filter(near).all(|p| depth(*p, around(&points)) < -CLEAR)
     }
 
     /// The same, and no large thing on it or right beside it.
@@ -307,6 +329,15 @@ impl<'a> Lay<'a> {
         let tile = self.tile(points);
         let points: Vec<Point3> = points.iter().rev().map(|p| self.over(tile, *p)).collect();
         maker.on(tile).face(&points, stuff, Top { only: self.plan.only, ..Top::default() });
+    }
+
+    /// A piece that lies on the ground, cut at the borders of tiles, where the ground bends.
+    fn flat(&self, maker: &mut Maker, outline: &[Point2], z: f64, stuff: Stuff) {
+        let corners: Vec<Point3> = outline.iter().rev().map(|p| self.field.at(self.ground(*p))).collect();
+        for (tile, piece) in split(&self.field.world.tiles, &corners, None) {
+            let points: Vec<Point3> = piece.iter().map(|[x, y]| [*x, *y, z * HIGH]).collect();
+            maker.on(tile).face(&points, stuff, Top { only: self.plan.only, ..Top::default() });
+        }
     }
 
     /// Walls up from one outline to another, which run clockwise as seen from above.
