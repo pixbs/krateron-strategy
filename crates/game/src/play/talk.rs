@@ -327,7 +327,7 @@ mod tests {
             };
             let speech = super::Speech { keys: Vec::new(), pages: vec![page("One. "), page("Two. ")], at: 0 };
             let mut talk = Talk { speech: Some(speech), ..Talk::default() };
-            talk.step(1.0, still);
+            talk.step(&mut Output::default(), 1.0, still);
             for tap in 0..taps {
                 assert_eq!((talk.page, talk.turns.tells()), (0, tap + 1 < taps));
                 talk.input(&mut Shared::new(None), Input::Key(Key::Accept));

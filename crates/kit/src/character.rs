@@ -662,7 +662,8 @@ mod tests {
     #[test]
     fn a_text_comes_letter_by_letter() {
         let said = |seconds| Speech::of("One. Two", Mood::Calm, seconds);
-        assert_eq!(said(-1.0), Speech::default());
+        assert_eq!((said(-1.0).letters, said(-1.0).loud), (0, None));
+        assert!(said(0.1).next.is_some_and(|next| next < 0.011) && said(2.0).next.is_none());
         assert_eq!((said(0.1).letters, said(0.1).words), (1, 1));
         assert!(said(0.1).loud > Some(0.3));
         assert_eq!((said(0.6).letters, said(0.6).loud), (4, Some(0.0)));
