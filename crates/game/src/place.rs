@@ -1,6 +1,6 @@
 //! The places of the game, one at a time on the screen, and what they share.
 
-use kit::{Picture, Tone};
+use kit::{Picture, Tone, plate};
 use planet::Frame as Space;
 use rules::{FREE, Free, Level, campaign};
 
@@ -155,6 +155,110 @@ pub(crate) fn open(go: Go, shared: &Shared) -> Box<dyn Place> {
     }
 }
 
+/// How many main keys there are. In a lying picture they stand side by side in a match, elsewhere one above the other.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(crate) enum Main {
+    Match(i32),
+    Outside(i32),
+}
+
+/// What stands in the row above the main keys.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(crate) enum Row {
+    None,
+    /// So many units, bases or things. No more than seven of them have a place upright, twelve lying.
+    Things(i32),
+    /// So many things that can be bought.
+    Buys(i32),
+}
+
+/// Where keys and plate stand: left, top, width, height in pixels of the picture.
+#[derive(Clone, Debug)]
+pub(crate) struct Places {
+    /// The last one is the main key.
+    pub main: Vec<[i32; 4]>,
+    pub row: Vec<[i32; 4]>,
+    pub plate: [i32; 4],
+}
+
+/// The places on the screen of a match and of space: `art/source/interface/README.md`, "Places". `words`: those on the
+/// plate, under the name. They never move a key.
+pub(crate) fn places(zones: &Zones, main: Main, row: Row, words: &str) -> Places {
+    const APART: i32 = 6;
+    // What a finger needs.
+    let least = (44.0 / zones.points).ceil() as i32;
+    // One of so many keys side by side. They come nearer together before they are too small for a finger.
+    let beside = |[x, y, width, high]: [i32; 4], count: i32, i: i32| {
+        let apart = (2..=APART).rev().find(|apart| (width + apart) / count - apart >= least).unwrap_or(2);
+        let left = |i| (width + apart) * i / count;
+        [x + left(i), y, left(i + 1) - apart - left(i), high]
+    };
+    // The main key at the right, what else can be done at its left.
+    let line = |[x, y, width, high]: [i32; 4], count: i32, side: i32| -> Vec<_> {
+        let step = side + APART;
+        let place = |i| if i < count - 1 { side } else { width - (count - 1) * step };
+        (0..count).map(|i| [x + i * step, y, place(i), high]).collect()
+    };
+    if zones.upright {
+        let (x, width) = (8, zones.width - 16);
+        let (main_high, row_high) = if zones.low() { (34, 40) } else { (42, 50) };
+        let high = main_high.max(least);
+        let y = zones.height - zones.bottom - 8 - high;
+        let (Main::Match(count) | Main::Outside(count)) = main;
+        let side = if count > 2 { 60 } else { 80 };
+        let (count_row, across) = match row {
+            Row::None => (0, 1),
+            Row::Things(count) => (count.min(7), count.clamp(4, 7)),
+            Row::Buys(count) => (count, count.max(2)),
+        };
+        let row_high = row_high.max(least);
+        let row_y = y - APART - row_high;
+        let above = if count_row > 0 { row_y } else { y };
+        let plate = plate::height(words, width);
+        return Places {
+            main: line([x, y, width, high], count, side.max(least)),
+            row: (0..count_row).map(|i| beside([x, row_y, width, row_high], across, i)).collect(),
+            plate: [x, above - APART - plate, width, plate],
+        };
+    }
+
+    let (width, right) = (110, zones.width - 10);
+    let (x, high) = (right - width, 38.max(least));
+    let y = zones.height - 10.max(zones.bottom) - high;
+    let main = match main {
+        Main::Match(count) => line([x, y, width, high], count, 34.max(least)),
+        Main::Outside(count) => {
+            (1..=count).rev().map(|i| [x, y - (i - 1) * (high + APART), width, high]).collect()
+        }
+    };
+    let row_high = 36.max(least);
+    let tall = |lines: i32| lines * (row_high + 4) - 4;
+    let (count, across) = match row {
+        Row::None => (0, 1),
+        Row::Things(count) => (count.min(12), if count > 6 { 4 } else { 2 }),
+        // As a list, where it leaves the plate two lines of words.
+        Row::Buys(count) => (count, if y - APART - tall(count) < 100 { 2 } else { 1 }),
+    };
+    // Four beside each other are wider than the main key where a finger needs it.
+    let wide = width.max(across * (least + 4) - 4);
+    let row_y = 128.min(y - APART - tall((count + across - 1) / across));
+    let place =
+        |i| beside([right - wide, row_y + i / across * (row_high + 4), wide, row_high], across, i % across);
+    // More words than fit above the row make the plate wider, not higher.
+    let floor = if count > 0 { row_y } else { main_top(&main) } - APART;
+    let wide = (width..zones.width / 2).step_by(8).find(|wide| 34 + plate::height(words, *wide) <= floor);
+    let wide = wide.unwrap_or(zones.width / 2);
+    Places {
+        row: (0..count).map(place).collect(),
+        plate: [right - wide, 34, wide, plate::height(words, wide)],
+        main,
+    }
+}
+
+fn main_top(main: &[[i32; 4]]) -> i32 {
+    main.iter().map(|[_, y, ..]| *y).min().unwrap_or(i32::MAX)
+}
+
 /// Left, top and size of the square a planet lies in that is alone on the screen.
 pub(crate) fn square(zones: &Zones) -> [i32; 3] {
     let Zones { width, height, top, bottom, upright, .. } = *zones;
@@ -177,6 +281,24 @@ pub(crate) fn room(size: i32, zones: &Zones) -> Room {
 
 /// A picture that stands still: for scenes of single parts.
 pub(crate) struct Still(pub fn(&mut Picture));
+
+/// The same for parts that stand where the screen has a place for them.
+pub(crate) struct Laid(pub fn(&mut Picture, &Zones));
+
+impl Place for Laid {
+    fn input(&mut self, _shared: &mut Shared, _input: Input) {}
+
+    fn frame(&mut self, shared: &mut Shared, _seconds: f64, picture: &mut Picture) -> Frame {
+        if shared.stale {
+            (self.0)(picture, &Zones::new(&shared.screen));
+        }
+        Frame { fresh: shared.stale, ..Frame::default() }
+    }
+
+    fn controls(&self, _shared: &Shared) -> Vec<Control> {
+        Vec::new()
+    }
+}
 
 impl Place for Still {
     fn input(&mut self, _shared: &mut Shared, _input: Input) {}
@@ -216,6 +338,43 @@ mod tests {
         let mut game = Game::scene(name).unwrap();
         game.input(Input::Screen(Screen { width: 780, height: 1688, density: 2.0, covered: [0.0; 4] }));
         game
+    }
+
+    /// Upright and lying phones, one with 260 pixels, one with a point for each pixel, a tablet, a desktop.
+    #[test]
+    fn every_key_has_room_for_a_finger_and_for_itself() {
+        let long = "Stops rank 1 and 2, here and beside it. Eats 1 energy.";
+        for (width, height, density, top, bottom) in [
+            (780, 1688, 2.0, 47.0, 34.0),
+            (1080, 2340, 3.0, 24.0, 12.0),
+            (1125, 2436, 3.0, 44.0, 34.0),
+            (750, 1334, 2.0, 20.0, 0.0),
+            (2532, 1170, 3.0, 0.0, 21.0),
+            (1334, 750, 2.0, 0.0, 0.0),
+            (1640, 2360, 2.0, 24.0, 20.0),
+            (1440, 900, 1.0, 0.0, 0.0),
+        ] {
+            let zones = Zones::new(&Screen { width, height, density, covered: [top, 0.0, bottom, 0.0] });
+            let rows = (1..=9).map(Row::Things).chain((1..=4).map(Row::Buys)).chain([Row::None]);
+            for (main, row) in [Main::Match(2), Main::Match(1)]
+                .into_iter()
+                .flat_map(|main| rows.clone().map(move |row| (main, row)))
+                .chain([(Main::Outside(3), Row::None)])
+            {
+                let Places { main: keys, row: more, plate } = places(&zones, main, row, long);
+                let all: Vec<_> = keys.into_iter().chain(more).collect();
+                let name = format!("{width} x {height}, {main:?}, {row:?}: {all:?}, {plate:?}");
+                for (i, &[x, y, wide, high]) in all.iter().enumerate() {
+                    assert!(wide.min(high) as f32 * zones.points >= 44.0, "too small: {name}");
+                    assert!(x >= 8 && x + wide <= zones.width - 8 && y + high <= zones.height - 8, "{name}");
+                    for &[u, v, w, h] in all[..i].iter().chain([&plate]) {
+                        let apart =
+                            u >= x + wide + 2 || x >= u + w + 2 || v >= y + high + 2 || y >= v + h + 2;
+                        assert!(apart, "one over the other: {name}");
+                    }
+                }
+            }
+        }
     }
 
     #[test]

@@ -1,6 +1,6 @@
 //! Plates: they carry words, never a button.
 
-use crate::column::Place;
+use crate::column::{Place, signed};
 use crate::sprite::{Paint, Sheet};
 use crate::{Picture, Tone, text};
 
@@ -16,6 +16,38 @@ pub fn plate(picture: &mut Picture, place: Place) {
 pub fn framed(picture: &mut Picture, [x, y, width, height]: Place, ground: Tone, line: Tone) {
     picture.fill(x, y, width, height, line);
     picture.fill(x + 1, y + 1, width - 2, height - 2, ground);
+}
+
+/// A plate of one tone whose corners are cut by so many pixels.
+pub fn cut(picture: &mut Picture, [x, y, width, height]: Place, tone: Tone, corner: i32) {
+    for row in 0..height {
+        let aside = (corner - row.min(height - 1 - row)).max(0);
+        picture.fill(x + aside, y + row, width - 2 * aside, 1, tone);
+    }
+}
+
+/// How high a plate of this width is that [`tell`]s these words.
+pub fn height(words: &str, width: i32) -> i32 {
+    let rows = if words.is_empty() { 0 } else { text::rows(words, width - 20) };
+    29 + rows * text::line_height(false)
+}
+
+/// A name and the words under it. `changes`: at the right of the name what a purchase changes a turn, each number
+/// with the name of its sign, as `(-1, "energy")`. The plate is as high as [`height`] says.
+pub fn tell(picture: &mut Picture, place: Place, name: &str, words: &str, changes: &[(i32, &str)]) {
+    let [x, y, width, height] = place;
+    cut(picture, [x - 1, y - 1, width + 2, height + 2], Tone::Night, 3);
+    cut(picture, place, Tone::Snow, 2);
+    text::line(picture, name, x + 10, y + 10, false, Tone::Night);
+    let mut left = x + 20 + text::width(name, false);
+    for (number, sign) in changes.iter().filter(|(number, _)| *number != 0) {
+        let (number, sign) = (signed(*number), Sheet::Signs.sprite(sign).expect("the file has this sign"));
+        text::line(picture, &number, left, y + 10, false, Tone::Night);
+        left += text::width(&number, false) + 2;
+        sign.draw(picture, left, y + 14 - sign.height / 2, Paint::default());
+        left += sign.width + 4;
+    }
+    text::words(picture, words, x + 10, y + 24, width - 20, Tone::Shade);
 }
 
 /// How many rows a text takes on a [`beak`] of this width.
