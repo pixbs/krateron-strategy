@@ -47,6 +47,7 @@ All numbers here are pixels of the picture, unless they say otherwise. Names in 
 | Row | 6 above the main keys, 50 high, 40 on a low screen. Units and bases: at least four places, seven at most. What can be bought: at least two | from y = 128, 36 high. Units and bases two beside each other, from seven on four, twelve at most. What can be bought: one below the other |
 | Plate | 6 above the highest key | y = 34, above the row |
 | Win, while the goal is met | y = top + 58, w − 16 wide, 38 high | 10 before the left and above the lower edge, 110 × 38 |
+| Lesson, in the place of the plate | 80 high, its lower edge that of the plate. The scene 88 × 70 at the left, the words at its right. `New` in snow on a strip of night on its upper edge | 112 wide, 10 before the left and above the lower edge. The scene above the words, lower on a phone. While Win is there it waits |
 | Who speaks | 104 × 128 at the lower left corner. The plate from x = 109 to 4 before the edge, its beak at the height of the wave, 83 from below. | the same, the plate 152 wide |
 | Planet | its middle is the middle of what is free between bar and row | the same, beside the keys |
 

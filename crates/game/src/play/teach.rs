@@ -3,8 +3,8 @@
 use std::collections::BTreeSet;
 
 use rules::{
-    Command, Cover, DRILL_EATS, Event, Goal, Level, Purchase, Side, Skill, State, Store, TileId, campaign,
-    galaxies, neighbours, planets,
+    Command, Cover, DRILL_EATS, Event, Free, Goal, Level, Purchase, Side, Skill, State, Store, TileId,
+    campaign, galaxies, neighbours, planets,
 };
 
 use super::hand::Hand;
@@ -247,6 +247,14 @@ impl Teach {
             idea: level.idea.clone().unwrap_or_default(),
             ..Self::default()
         }
+    }
+
+    /// Whether lessons come here: where somebody speaks, and in free play.
+    pub fn has_lessons(shared: &Shared) -> bool {
+        let level = shared.save.playing.as_ref().map(Match::level);
+        level.is_some_and(|id| {
+            Free::of(id).is_some() || find(&shared.levels, id).is_some_and(|level| level.hard.is_some())
+        })
     }
 
     pub fn is_fresh(&self) -> bool {
@@ -735,7 +743,7 @@ mod tests {
 
     #[test]
     fn a_tap_on_what_he_speaks_of_ends_his_words_and_chooses_it() {
-        let mut seat = Seat::new(Play::start(31, false), Some(""), None);
+        let mut seat = Seat::new(Play::start(31, false), Some("rules 6\nheard did-land"), None);
         while seat.words() != words("start").pop() {
             seat.press("Go on");
             seat.rest();
@@ -770,7 +778,7 @@ mod tests {
 
     #[test]
     fn his_last_word_helps_after_a_while_and_after_two_wrong_taps() {
-        let mut seat = Seat::new(Play::start(31, false), Some(""), None);
+        let mut seat = Seat::new(Play::start(31, false), Some("rules 6\nheard did-land"), None);
         while seat.words().is_some() {
             // Enter and Space do it too.
             let key = if seat.told.len() == 1 { Key::Accept } else { Key::End };

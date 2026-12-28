@@ -347,6 +347,29 @@ The advice at a loss is the same everywhere. The first line that fits:
 | 5 ore or more were left | You kept your ore. In the store it does nothing. |
 | else | They were faster. Look at the whole planet and take the empty side first. |
 
+### The lessons
+
+A new thing shows itself at work until the player has done it once: a small scene that plays, its name, one or two short sentences, `New` above it. It stands where the plate stands, lying at the lower left. `crates/game/src/play/lesson.rs`.
+
+- It comes when the thing can be done for the first time, after the ring has spoken. It stays until it was done, over turns and matches too, then never again: `did-<name>` in `Save::heard`. What was done by oneself needs no lesson.
+- One at a time, in the order below. One that cannot be done in the next turn makes room for one that can.
+- The key that leads there is white, step by step: `Build`, then `Panels`. Win and End turn go first. `Build` is there for a lesson also while a base can buy.
+- Something is chosen, a tap has an answer, or the match can be won: that goes first, then the lesson is back.
+- A save from before the lessons knows what its won planets give or teach.
+- On the planets of the map and in free play. Less motion: the scene stands at its last moment.
+
+| Lesson | Comes when | Goes when | Scene |
+|---|---|---|---|
+| Land | on First steps | a tile was taken | page Land |
+| Unit | a base can buy one | one was bought | a base sells a unit |
+| Energy | a unit will go dark | a turn ended with none gone dark | page Energy |
+| Skills | there is ore for the first one | one was learnt | page Skills |
+| Rank 2, Rank 3 | learnt, and there is ore | a unit was raised | its skill |
+| Bases | rank 2 reaches a rival's base | one was taken | page Bases |
+| Panels, Drill, Tower, High tower | learnt, there is ore, and a tile without a unit | one was built | its skill |
+| Harvest, Crossing, Again | learnt, and it can be done | it was done | its skill |
+| Deep drill | learnt, and a drill works | the turn ended | its skill |
+
 ## Score and coins
 
 Shown when a planet is won: [phone](interface/win-phone.png), [desktop](interface/win-desktop.png). The rules: `docs/rules.md`, R-STAT-03 and 04.
