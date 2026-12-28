@@ -66,7 +66,7 @@ Measured with `cargo x play skills`: 100 free planets of size 4 and 5, 40 of siz
 
 ### Towers
 
-Measured with `cargo test --release -p rivals --test towers -- --ignored --nocapture`: 100 free planets of each size, three greedy sides (2026-12-27, when units still closed land too).
+Measured with `cargo test --release -p rivals --test towers -- --ignored --nocapture`: 100 free planets of each size, three greedy sides (2026-12-27, when units still closed land too and a tower stopped only rank 1, a high one rank 1 and 2). What holds since #282 stands below.
 
 | Measure | Limit | n = 4 | n = 5 | n = 6 |
 |---|---|---|---|---|
@@ -77,8 +77,18 @@ Measured with `cargo test --release -p rivals --test towers -- --ignored --nocap
 | Matches without a winner after 100 turns | 10 % at most on n = 4 and 5 | 6 % | 8 % | 22 % |
 | First skill, the most frequent | 60 % of sides at most | Rank 2, 56 % | Rank 2, 52 % | Drill, 52 % |
 
-**In bold: the limit does not hold.** Towers cost a rival more than they bring: their two skills are 13 ore and more, and most units have rank 2 from turn 8, whom only a high tower stops.
+**In bold: the limit does not hold.** Towers cost a rival more than they bring: their two skills are 13 ore and more, and most units have rank 2 from turn 8, whom only a high tower stopped then.
 
+**Since #282** a tower stops rank 1 and 2, a high one all three while there is energy (R-GRD-02, R-GRD-03, R-GRD-06). Greedy sides alone, 100 free planets of each kind, one and two rivals, sharp 3 (2026-12-28). The limit: 10 % open after 100 turns at most, on n = 4 and on n = 5.
+
+| A high tower takes | Open, n = 4 | Open, n = 5 | Matches with a high tower |
+|---|---|---|---|
+| 1 energy a turn | 6 % | **15.5 %** | 43 % |
+| 2 | 4 % | **12 %** | 41 % |
+| **3, as a drill** | 5 % | 9.5 % | 37 % |
+
+- **To stop nothing without energy is not enough by itself**: at 1 energy a turn as many matches stayed open with that rule as without it, 14 of 100. Units go dark before a high tower does, so its realm seldom runs dry. Only the price in energy breaks the wall.
+PAIRED
 - **The first tower of a realm is free** (R-BLD-04), so trying the skill costs its own price only. It does not make towers pay. `cargo x play towers`: the good bot with their skills and without, 100 free planets of each kind, n = 4 and 5, one and two rivals, sharp 3:
 
 | Price | Learnt in | Won only with towers | Won only without | All, with and without |
@@ -89,7 +99,7 @@ Measured with `cargo test --release -p rivals --test towers -- --ignored --nocap
 | the same, and only towers close land (2026-12-28, 40 planets of each kind) | 42 of 160 | 1 | 6 | 49 %, 52 % |
 
 - **The skill is not what is too dear.** With both skills for nothing the bot still won less with towers, in each of twelve ways to choose the place: by 1 to 21 points (60 to 200 pairs each). Only skills and towers all for nothing won more: 55 % against 43 % (120 pairs). A tower that guards two tiles far, at the prices of before: 45 to 51 % against 52 % (120 to 200 pairs), no better.
-- **Other prices stay at 2 and 3 ore and 1 energy.** At 1 and 2 ore a side with towers won no more (31 % and 31 % on n = 4 and 5, against 33 % and 30 %), and the usual winner still built none (30 to 40 planets).
+- **The prices in ore stay at 2 and 3.** Before #282, at 1 and 2 ore a side with towers won no more (31 % and 31 % on n = 4 and 5, against 33 % and 30 %), and the usual winner still built none (30 to 40 planets).
 - **Open land in the worth of every position** made a side win 21 % in place of 33 % (n = 4, 30 planets): units stood guard and took no land. So only a tower counts it.
 - **Who saved ore for the skill Tower** won 26 % on n = 4 and 18 % on n = 5 (40 and 20 planets). Now it waits.
 
@@ -126,7 +136,7 @@ The reckoning behind the prices, from `docs/rules.md` and the rival's own bar in
 - A need comes first: a rival's unit of rank 2 or 3 that no own unit can take, 6 tiles or nearer to own land, asks for the next skill of the chain of rank. From 3 tiles the answer came too late: the base fell in 41 of 47 rushes, now in 1 of 20 at most.
 - A rival likes one chain for the whole match: rank as often as three quarters of its hostility say, else ore. The first skill counts twice in that chain. So matches begin in more than one way.
 - It buys nothing worth less than a skill that the next turn can pay for. It never learns when the next upkeep would lack.
-- **A tower** counts the own tiles beside it that a rival's unit could enter next turn and not past it: a tile's points each, and more for a base, a drill, panels or a neck. None of these four among them: no tower. A high one the same against rank 2. Never where a unit would go dark for it.
+- **A tower** counts the own tiles beside it that a rival's unit could enter next turn and not past it: a tile's points each, and more for a base, a drill, panels or a neck. None of these four among them: no tower. A high one the same against rank 3, and only while there is energy. Never where a unit would go dark for it.
 - The skill Tower waits until nothing else is worth its price, and no ore is saved for it.
 - **A guarded tile counts as closed.** A unit goes to the nearest land its rank gets into. Is there none, a higher rank is worth more.
 - **Before a tower** a unit with nothing in reach walks to where its rank gets in. If no unit has a move worth it, those before the tower take what is worth as much as it risks: the last open tile, or one that cuts the land behind a tower.

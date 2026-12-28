@@ -191,7 +191,7 @@ fn a_match_answers_for_the_side_to_move() {
         all.sort_unstable();
         assert_eq!(all, reach(state, from));
         for &(to, rank) in &ways.closed {
-            assert!(rank > unit.rank && !list.contains(&Command::Move { from, to }));
+            assert!(rank.is_none_or(|rank| rank > unit.rank) && !list.contains(&Command::Move { from, to }));
         }
     }
     for holding in &answers.realms {

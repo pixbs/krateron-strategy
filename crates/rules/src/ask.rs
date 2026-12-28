@@ -89,41 +89,55 @@ pub(crate) fn enter(state: &State, unit: Unit, to: TileId) -> Result<(), Refusal
         return Err(Refusal::Occupied);
     }
     match needs(state, to, unit.side) {
-        Some(rank) if unit.rank < rank => Err(Refusal::Forbidden),
-        _ => Ok(()),
+        Some(rank) if unit.rank >= rank => Ok(()),
+        _ => Err(Refusal::Forbidden),
     }
 }
 
-/// The rank with which a tower of this side here guards its tiles beside this one: R-GRD-02, R-GRD-03, R-GRD-05.
+/// The highest rank that a tower of this side here stops, on its tile and beside it: R-GRD-02, R-GRD-03, R-GRD-05.
 pub fn guard(state: &State, from: TileId, side: Side) -> Option<Rank> {
     let tile = state.tiles[from];
     match tile.cover {
-        Cover::Tower if tile.side == Some(side) => Some(Rank::One),
-        Cover::High if tile.side == Some(side) => Some(Rank::Two),
+        Cover::Tower if tile.side == Some(side) => Some(Rank::Two),
+        Cover::High if tile.side == Some(side) && lit(state, from) => Some(Rank::Three),
         _ => None,
     }
 }
 
-/// The rank a unit of this side needs to enter this tile, None if it is open to all.
+/// Whether the realm of this high tower has energy: R-GRD-06.
+pub fn lit(state: &State, at: TileId) -> bool {
+    let base = realm(state, at).and_then(|realm| realm.base);
+    base.and_then(|base| state.stores.get(&base)).is_some_and(|store| store.energy > 0)
+}
+
+/// The lowest rank with which a unit of this side enters this tile, None where nobody does.
 /// R-UNIT-05 to R-UNIT-07, R-GRD-01.
 pub fn needs(state: &State, at: TileId, side: Side) -> Option<Rank> {
     let tile = state.tiles[at];
-    let taker = |rank| match rank {
-        Rank::One => Rank::Two,
-        Rank::Two | Rank::Three => Rank::Three,
+    let rival = match tile.unit.filter(|unit| unit.side != side).map(|unit| unit.rank) {
+        None => Rank::One,
+        Some(Rank::One) => Rank::Two,
+        Some(Rank::Two | Rank::Three) => Rank::Three,
     };
-    let rival = tile.unit.filter(|u| u.side != side).map(|u| taker(u.rank));
-    let guarded = tile
-        .side
-        .filter(|&owner| owner != side)
-        .and_then(|owner| neighbours(state.n, at).iter().filter_map(|&near| guard(state, near, owner)).max());
-    let built = match tile.cover {
-        _ if tile.side == Some(side) => None,
-        Cover::Drill | Cover::Base | Cover::Tower => Some(Rank::Two),
-        Cover::High => Some(Rank::Three),
-        Cover::Empty | Cover::Panels | Cover::Spires => None,
+    let Some(owner) = tile.side.filter(|&owner| owner != side) else {
+        return Some(if tile.side.is_none() { rival.max(built(tile.cover)) } else { rival });
     };
-    rival.max(guarded.map(taker)).max(built)
+    let guards = neighbours(state.n, at).iter().chain([&at]).filter_map(|&near| guard(state, near, owner));
+    let past = match guards.max() {
+        None => Rank::One,
+        Some(Rank::One) => Rank::Two,
+        Some(Rank::Two) => Rank::Three,
+        Some(Rank::Three) => return None,
+    };
+    Some(rival.max(past).max(built(tile.cover)))
+}
+
+/// The rank that enters what is built, whether it guards or not: R-UNIT-06.
+fn built(cover: Cover) -> Rank {
+    match cover {
+        Cover::Empty | Cover::Panels | Cover::Spires => Rank::One,
+        Cover::Drill | Cover::Base | Cover::Tower | Cover::High => Rank::Two,
+    }
 }
 
 /// Ore for a purchase in the realm of this tile, None where nobody owns it.
@@ -240,13 +254,13 @@ pub fn useful(state: &State) -> Useful {
     useful
 }
 
-/// Where a tower can be built that closes a tile of the realm to a rival's unit. It stops only rank 1.
+/// Where a tower can be built that closes a tile of the realm to a rival's unit. It does not stop rank 3.
 fn shuts(state: &State, realm: &Realm) -> Option<TileId> {
     let builds = |at: &TileId| order(state, realm, Command::Tower(*at), *at).is_ok();
     let mut places = realm.tiles.iter().copied().filter(builds).peekable();
     places.peek()?;
     let rival = |at: &TileId| {
-        state.tiles[*at].unit.is_some_and(|unit| unit.side != realm.side && unit.rank == Rank::One)
+        state.tiles[*at].unit.is_some_and(|unit| unit.side != realm.side && unit.rank < Rank::Three)
     };
     let open: Vec<TileId> =
         (0..state.tiles.len()).filter(rival).flat_map(|from| reach(state, from)).collect();

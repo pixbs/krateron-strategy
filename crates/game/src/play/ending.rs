@@ -154,12 +154,13 @@ pub(crate) fn gift(word: &str) -> Option<Gift> {
         "drill" => thing(Sheet::Tiles, "drill", "Drill", "Build drills. They turn 3 energy into 2 ore."),
         "harvest" => thing(Sheet::Figures, "skill-harvest", "Harvest", "Clearing spires pays 2 ore."),
         "deep" => thing(Sheet::Figures, "skill-deep", "Deep drill", "Each drill gives 3 ore instead of 2."),
-        "tower" => {
-            thing(Sheet::Figures, "tower", "Tower", "Guards its tile and those beside it, like rank 1.")
-        }
-        "high" => {
-            thing(Sheet::Figures, "high-tower", "High tower", "Raise a tower. Only rank 3 walks past it.")
-        }
+        "tower" => thing(Sheet::Figures, "tower", "Tower", "Stops rank 1 and 2, on its tile and beside it."),
+        "high" => thing(
+            Sheet::Figures,
+            "high-tower",
+            "High tower",
+            "Raise a tower. It stops all, while you have energy.",
+        ),
         "free" => part(Sheet::SignsBig, "planets", "Free", "Planets without a name."),
         "size6" => part(Sheet::LettersBig, "6", "Size 6", "Size 6 in free play."),
         "rivals3" => part(Sheet::LettersBig, "3", "3 rivals", "A third rival in free play."),

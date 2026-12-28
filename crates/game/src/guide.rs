@@ -35,8 +35,8 @@ const PAGES: [Page; 8] = [
     },
     Page {
         name: "Units",
-        text: "Rank 1, one pipe, takes empty land, a rival's too. Rank 2, two pipes, takes rank 1, drills, \
-               towers and bases. Rank 3 takes all.",
+        text: "Rank 1, one pipe, takes empty land, a rival's too. Rank 2, two pipes, takes rank 1, drills \
+               and bases. Rank 3 takes towers too, and every unit.",
         from: &[31],
     },
     Page {
@@ -58,8 +58,8 @@ const PAGES: [Page; 8] = [
     },
     Page {
         name: "Towers",
-        text: "A tower guards its tile and your tiles beside it, like a unit of rank 1. Rank 2 walks past it. \
-               A high tower stops rank 2 as well.",
+        text: "A tower guards its tile and your tiles beside it: rank 1 and 2 stay out. A high tower stops \
+               all, for 3 energy a turn. With no energy left it stops nobody.",
         // The outer wall, The back door, and free play, which The stolen base opens.
         from: &[40, 44, 49],
     },
@@ -338,7 +338,7 @@ pub(crate) const SCENES: &[Scene] = &[("guide", || Box::new(Guide { all: true, .
 
 #[cfg(test)]
 mod tests {
-    use rules::{Cover, DRILL_EATS, DRILL_GIVES, Goal, Rank, STEPS, income, planets};
+    use rules::{Cover, DRILL_EATS, DRILL_GIVES, Goal, HIGH_EATS, Rank, STEPS, income, planets};
 
     use super::*;
     use crate::{Game, Screen};
@@ -407,7 +407,7 @@ mod tests {
         assert!(usual.count() * 2 > planets().len(), "most planets");
         assert!(Rank::Two.takes(Rank::One) && !Rank::Two.takes(Rank::Two) && Rank::Three.takes(Rank::Three));
         assert_eq!(numbers("Units"), [1, 2, 1, 3]);
-        assert_eq!(numbers("Towers"), [1, 2, 2]);
+        assert_eq!(numbers("Towers"), [1, 2, HIGH_EATS]);
         assert_eq!(numbers("Bases"), [2]);
         assert!(numbers("Skills").is_empty());
     }

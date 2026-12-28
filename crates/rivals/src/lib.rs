@@ -3,7 +3,7 @@
 mod skill;
 mod value;
 
-use rules::{Command, Cover, Logic, Random, Rank, Rival, STEPS, Skill, State, TileId, apply, legal};
+use rules::{Command, Cover, Logic, Random, Rank, Rival, STEPS, Skill, State, TileId, apply, guard, legal};
 
 use crate::value::{EVEN, closes, value};
 
@@ -123,12 +123,11 @@ pub fn scores(state: &State, rival: Rival) -> Vec<(Command, i64)> {
 /// What a unit does before a tower it cannot pass: it goes to where the front is open. Where the whole army
 /// would stand still it also takes what is worth as much as it risks.
 fn around(state: &State, rival: Rival, scores: &[(Command, i64)], moved: bool) -> Option<Command> {
-    let fronts = [Rank::One, Rank::Two].map(|rank| value::front(state, rival.side, rank));
+    let fronts = [Rank::One, Rank::Two, Rank::Three].map(|rank| value::front(state, rival.side, rank));
     let cut = |state: &State| value::cut(state, rival.side, rival.hostility);
     let steps = |&(command, score): &(Command, i64)| {
         let Command::Move { from, to } = command else { return None };
-        // Nothing holds rank 3 back.
-        let front = fronts.get(state.tiles[from].unit?.rank as usize - 1)?;
+        let front = &fronts[state.tiles[from].unit?.rank as usize - 1];
         front.shut[from].filter(|&steps| steps <= STEPS)?;
         if state.tiles[to].side != Some(rival.side) {
             if moved {
@@ -152,18 +151,19 @@ fn tower(
     threats: &[Option<Rank>],
     now: i64,
 ) -> Option<i64> {
-    let rated = |state: &State, next: State, rank: Rank| {
-        let closed = closes(state, threats, at, rank)?;
+    let rated = |state: &State, next: State| {
+        // Without energy a high one stops nothing.
+        let closed = closes(state, threats, at, guard(&next, at, state.side)?)?;
         let worth = value(&next, state.side, rival.hostility) - now + closed * EVEN;
         (worth > 0 && !skill::lacks(&next)).then_some(worth)
     };
     let (next, _) = apply(state, command).expect("the command is legal");
     if matches!(command, Command::High(_)) {
-        return rated(state, next, Rank::Two);
+        return rated(state, next);
     }
     // A tower alone may do nothing where a high one does.
-    let higher = apply(&next, Command::High(at)).ok().and_then(|(next, _)| rated(state, next, Rank::Two));
-    rated(state, next, Rank::One).max(higher)
+    let higher = apply(&next, Command::High(at)).ok().and_then(|(next, _)| rated(state, next));
+    rated(state, next).max(higher)
 }
 
 /// A move onto a unit or a base of another side.
@@ -337,8 +337,9 @@ mod tests {
         let drill = beside_a_drill().0;
         assert!(!near.is_empty() && near.iter().all(|(_, score)| *score > 0));
         assert!(near.iter().all(|(at, _)| neighbours(4, *at).contains(&drill)));
-        // No tower stops rank 3, rank 1 does not enter a drill, and one without energy costs a unit.
-        assert_eq!(towers("red rank3", "stock blue 20 20"), []);
+        // Only a high one stops rank 3, rank 1 does not enter a drill, and one without energy costs a unit.
+        assert!(!towers("red rank3", "stock blue 20 20").is_empty());
+        assert_eq!(towers("red rank3", "stock blue 2 20"), []);
         assert_eq!(towers("red rank1", "stock blue 20 20"), []);
         let units: Vec<String> = neighbours(4, 0)[1..].iter().map(TileId::to_string).collect();
         assert_eq!(towers("red rank2", &format!("stock blue 20 0\nblue rank2 {}", units.join(" "))), []);
@@ -371,7 +372,8 @@ mod tests {
         let tower = format!("tower {}", way[1]);
         assert!(worth(&tower, 1, 3) > worth(&tower, 1, 2));
         assert_eq!(worth("", 1, 3), worth("", 1, 2));
-        assert_eq!(worth(&tower, 2, 3), worth(&tower, 2, 2));
+        assert!(worth(&tower, 2, 3) > worth(&tower, 2, 2));
+        assert_eq!(worth(&tower, 3, 3), worth(&tower, 3, 2));
     }
 
     #[test]

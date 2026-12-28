@@ -85,13 +85,13 @@ fn idle(state: &State, side: Side) -> i64 {
     let guards = guards(state, side);
     // Without a tower the way to land is the same for every rank.
     let all = border(state, side, |_| true);
-    let past = |rank: Rank| border(state, side, |at| guards[at].is_none_or(|guard| rank.takes(guard)));
-    let ways = guards.iter().any(Option::is_some).then(|| [past(Rank::One), past(Rank::Two)]);
+    let past = |rank: Rank| border(state, side, |at| guards[at].is_none_or(|guard| rank > guard));
+    let ways = guards.iter().any(Option::is_some).then(|| [Rank::One, Rank::Two, Rank::Three].map(past));
     let far = state.tiles.iter().enumerate().map(|(at, tile)| {
         let Some(own) = tile.unit.filter(|u| u.side == side) else { return 0 };
-        let steps = match (own.rank, &ways) {
-            (Rank::One, Some([way, _])) | (Rank::Two, Some([_, way])) => way[at].or(all[at].map(|_| SHUT)),
-            _ => all[at],
+        let steps = match &ways {
+            Some(ways) => ways[own.rank as usize - 1][at].or(all[at].map(|_| SHUT)),
+            None => all[at],
         };
         i64::from(steps.unwrap_or(0).saturating_sub(STEPS))
     });
@@ -200,8 +200,8 @@ pub(crate) struct Front {
 pub(crate) fn front(state: &State, side: Side, rank: Rank) -> Front {
     let guards = guards(state, side);
     Front {
-        open: border(state, side, |at| needs(state, at, side).is_none_or(|need| need <= rank)),
-        shut: border(state, side, |at| guards[at].is_some_and(|guard| !rank.takes(guard))),
+        open: border(state, side, |at| needs(state, at, side).is_some_and(|need| need <= rank)),
+        shut: border(state, side, |at| guards[at].is_some_and(|guard| rank <= guard)),
     }
 }
 
@@ -255,7 +255,7 @@ pub(crate) fn threats(state: &State, side: Side, weakest: Rank) -> Vec<Option<Ra
                     let new: Vec<TileId> =
                         shores.iter().chain([&near]).copied().filter(|to| ours(*to) && weaker(to)).collect();
                     for to in new {
-                        if needs(state, to, rival.side).is_none_or(|rank| rank <= rival.rank) {
+                        if needs(state, to, rival.side).is_some_and(|rank| rank <= rival.rank) {
                             strongest[to] = Some(rival.rank);
                         }
                     }

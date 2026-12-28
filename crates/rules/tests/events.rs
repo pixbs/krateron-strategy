@@ -133,7 +133,7 @@ fn useful_is_stricter_than_legal() {
     assert_eq!(useful(&ranks), Useful { units: vec![1, 2], land: vec![1], ..Useful::default() });
     assert_eq!(price(&ranks, Purchase::Rank2, 1), Some(2));
     assert_eq!(needs(&ranks, 3, Side::Yellow), Some(Rank::Three));
-    assert_eq!(needs(&ranks, 4, Side::Yellow), None);
+    assert_eq!(needs(&ranks, 4, Side::Yellow), Some(Rank::One));
 }
 
 /// Tiles 0, 1 4, 2 5 7 and 3 6 8 9 are the rows of a triangle.
@@ -173,8 +173,8 @@ fn r_bld_04_05_the_first_tower_is_free_each_makes_the_next_one_dearer() {
 
 #[test]
 fn r_bld_06_r_eco_06_a_high_tower_eats_and_never_goes_dark() {
-    // The base gives 1, the high towers take 2, the tower gives nothing.
-    let state = towers("sides red\nred 0-2 4\nbase 0\nhigh 1-2\ntower 4\nred rank1 0\nstore 0 0 2");
+    // The base gives 1, the high towers take 6, the tower gives nothing.
+    let state = towers("sides red\nred 0-2 4\nbase 0\nhigh 1-2\ntower 4\nred rank1 0\nstore 0 0 6");
     let forecast = forecast(&state);
     assert_eq!(forecast.state.stores[&0], Store { ore: 1, energy: 0 });
     assert!(forecast.state.tiles[0].unit.is_some());
@@ -187,19 +187,27 @@ fn r_bld_06_r_eco_06_a_high_tower_eats_and_never_goes_dark() {
 
 #[test]
 fn r_bld_03_r_unit_06_07_a_tower_that_is_entered_is_gone() {
-    let entered = |rank: &str, whose: &str, cover: &str| {
-        let state = towers(&format!("red 0\nyellow 9 {whose}\nbase 0 9\n{cover} 1\nred {rank} 0"));
+    let entered = |rank: &str, whose: &str, cover: &str, energy: u32| {
+        let store = format!("store 9 5 {energy}");
+        let state = towers(&format!("red 0\nyellow 9 {whose}\nbase 0 9\n{store}\n{cover} 1\nred {rank} 0"));
         apply(&state, Command::Move { from: 0, to: 1 }).map(|(next, events)| {
             assert_eq!(next.tiles[1].cover, Cover::Empty);
             events.into_iter().find(|e| matches!(e, Event::Cleared { .. })).unwrap()
         })
     };
-    for whose in ["", "1"] {
-        assert_eq!(entered("rank1", whose, "tower"), Err(Refusal::Forbidden));
-        assert_eq!(entered("rank2", whose, "tower"), Ok(Event::Cleared { at: 1, cover: Cover::Tower }));
-        assert_eq!(entered("rank2", whose, "high"), Err(Refusal::Forbidden));
-        assert_eq!(entered("rank3", whose, "high"), Ok(Event::Cleared { at: 1, cover: Cover::High }));
-    }
+    let (tower, high) =
+        (Event::Cleared { at: 1, cover: Cover::Tower }, Event::Cleared { at: 1, cover: Cover::High });
+    let shut = Err(Refusal::Forbidden);
+    // 1 lies in a realm with the base on 9: together they are one.
+    assert_eq!(entered("rank2", "1-8", "tower", 5), shut);
+    assert_eq!(entered("rank3", "1-8", "tower", 5), Ok(tower.clone()));
+    assert_eq!(entered("rank3", "1-8", "high", 1), shut);
+    assert_eq!(entered("rank2", "1-8", "high", 0), Ok(high.clone()));
+    assert_eq!(entered("rank1", "1-8", "high", 0), shut);
+    // Nobody's.
+    assert_eq!(entered("rank1", "", "tower", 5), shut);
+    assert_eq!(entered("rank2", "", "tower", 5), Ok(tower));
+    assert_eq!(entered("rank2", "", "high", 5), Ok(high));
     let own = towers("red 0-1\nbase 0\ntower 1\nred rank1 0");
     assert_eq!(after(&own, Command::Move { from: 0, to: 1 }).tiles[1].cover, Cover::Tower);
 }
@@ -208,27 +216,34 @@ fn r_bld_03_r_unit_06_07_a_tower_that_is_entered_is_gone() {
 fn r_grd_01_02_03_a_tower_guards_its_tile_and_those_beside_it() {
     let map = "red 0\nyellow 1-2 4-5 7\nbase 0 2\nred rank1 0";
     let asks = |state: &State, tiles: [TileId; 5]| tiles.map(|at| needs(state, at, Side::Red));
-    let (none, two, three) = (None, Some(Rank::Two), Some(Rank::Three));
+    let (all, two, three, nobody) = (Some(Rank::One), Some(Rank::Two), Some(Rank::Three), None);
 
     let tower = towers(&format!("{map}\ntower 4"));
     // 3 lies beside no tower, 2 is a base.
-    assert_eq!(asks(&tower, [4, 1, 5, 7, 3]), [two, two, two, two, none]);
-    assert_eq!(needs(&tower, 1, Side::Yellow), none, "own land");
+    assert_eq!(asks(&tower, [4, 1, 5, 7, 3]), [three, three, three, three, all]);
+    assert_eq!(needs(&tower, 1, Side::Yellow), all, "own land");
     let step = Command::Move { from: 0, to: 1 };
     assert_eq!(apply(&tower, step), Err(Refusal::Forbidden));
     assert_eq!(reach(&tower, 0), []);
-    let ranked = towers(&format!("{}\ntower 4", map.replace("rank1", "rank2")));
-    after(&ranked, step);
+    let ranked = |rank: &str| towers(&format!("{}\ntower 4", map.replace("rank1", rank)));
+    assert_eq!(apply(&ranked("rank2"), step), Err(Refusal::Forbidden));
+    after(&ranked("rank3"), step);
 
-    let high = towers(&format!("{map}\nhigh 4\ntower 7"));
-    assert_eq!(asks(&high, [4, 1, 5, 7, 2]), [three, three, three, three, two], "the strongest counts");
+    let high = |energy| towers(&format!("{map}\nstore 2 5 {energy}\nhigh 4\ntower 7"));
+    // 7 has a tower of its own.
+    assert_eq!(
+        asks(&high(1), [4, 1, 5, 7, 2]),
+        [nobody, nobody, nobody, nobody, two],
+        "the strongest counts"
+    );
+    assert_eq!(asks(&high(0), [4, 1, 5, 7, 2]), [three, all, three, three, two], "R-GRD-06");
 }
 
 #[test]
 fn r_grd_05_a_tower_of_nobody_guards_nothing() {
     let state = towers("red 0\nyellow 1-2 5\nbase 0 2\nhigh 4");
-    assert_eq!([1, 5].map(|at| needs(&state, at, Side::Red)), [None, None]);
-    assert_eq!(needs(&state, 4, Side::Red), Some(Rank::Three));
+    assert_eq!([1, 5].map(|at| needs(&state, at, Side::Red)), [Some(Rank::One); 2]);
+    assert_eq!(needs(&state, 4, Side::Red), Some(Rank::Two));
 }
 
 #[test]
@@ -281,7 +296,8 @@ fn a_tower_is_useful_where_it_shuts_a_rival_out() {
     let ready = |lines: &str| useful(&towers(&format!("red 0-1\nyellow 2-9\nbase 0\nstore 0 9 9\n{lines}")));
     let near = (2..10).find(|at| neighbours(3, 1).contains(at)).unwrap();
     assert_eq!(ready(&format!("yellow rank1 {near}")), Useful { land: vec![1], ..Useful::default() });
-    assert_eq!(ready(&format!("yellow rank2 {near}")), Useful::default());
+    assert_eq!(ready(&format!("yellow rank2 {near}")).land, [1]);
+    assert_eq!(ready(&format!("yellow rank3 {near}")), Useful::default());
     assert_eq!(ready(&format!("yellow rank1 {near}\nstore 0 0 9")).land, [1], "the first is free");
 }
 

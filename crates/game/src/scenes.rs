@@ -449,14 +449,7 @@ fn parts(picture: &mut Picture) {
     let tower = sprite(Sheet::Figures, "tower");
     tower.draw(picture, x + 5, y + 58 - tower.height, Paint::default());
     text::line(picture, "Tower", x + 66, y + 7, true, Tone::Night);
-    text::words(
-        picture,
-        "Guards its tile and those|beside it, like rank 1.",
-        x + 66,
-        y + 32,
-        158,
-        Tone::Night,
-    );
+    text::words(picture, "Stops rank 1 and 2, on|its tile and beside it.", x + 66, y + 32, 158, Tone::Night);
 
     let [left, mut y] = if upright { [4, 316] } else { [322, 126] };
     for (sheet, names, gap) in

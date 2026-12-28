@@ -3,7 +3,7 @@
 use planet::build::marks::Marks;
 use rules::{
     Command, Cover, Event, Forecast, Level, Purchase, Rank, Side, Skill, State, Tile, TileId, apply,
-    campaign, forecast, needs, neighbours,
+    campaign, forecast, guard, needs, neighbours,
 };
 
 use super::Play;
@@ -105,18 +105,18 @@ impl Hand {
     }
 
     /// The own tiles that the chosen tower guards, or the one that is wanted on the chosen tile, and the rank each asks for.
-    pub fn guards(&self, game: &Match, wanted: Option<Purchase>) -> Vec<(TileId, Rank)> {
+    pub fn guards(&self, game: &Match, wanted: Option<Purchase>) -> Vec<(TileId, Option<Rank>)> {
         let Some(at) = self.tile() else { return Vec::new() };
         let wanted = wanted.filter(|what| matches!(what, Purchase::Tower | Purchase::High));
         let with = wanted.and_then(|what| self.ghost(game, what));
         let state = with.as_ref().unwrap_or(game.state());
-        if !matches!(state.tiles[at].cover, Cover::Tower | Cover::High) {
+        if guard(state, at, PLAYER).is_none() {
             return Vec::new();
         }
         let own = |at: &TileId| state.tiles[*at].side == Some(PLAYER);
         let tiles = neighbours(state.n, at).iter().copied().filter(own).chain([at]);
         // Any side but the player's own is told the same.
-        tiles.filter_map(|at| Some((at, needs(state, at, Side::Blue)?))).collect()
+        tiles.map(|at| (at, needs(state, at, Side::Blue))).collect()
     }
 
     /// Where a tap does something, for the keys.
@@ -356,7 +356,7 @@ mod tests {
         assert!(!strong.rings.is_empty() && !strong.rings.iter().any(|at| strong.hits.contains(at)));
         let weak = marks(38);
         assert!(!weak.guarded.is_empty());
-        assert!(weak.guarded.iter().all(|at| needs(state, *at, PLAYER).is_some()));
+        assert!(weak.guarded.iter().all(|at| needs(state, *at, PLAYER) != Some(Rank::One)));
         assert!(weak.theirs.is_empty());
         let his = marks(87);
         assert!(!his.theirs.is_empty() && his.side == Side::Blue as u8 + 1);
