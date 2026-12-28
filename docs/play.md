@@ -14,7 +14,7 @@ What the player has to understand, in this order, by playing it.
 |---|---|
 | Land. A unit takes one tile a turn | The tile turns red, the bar at the top grows |
 | Ore. The base gives it, drills give more | The store, with what comes next turn |
-| Units. Each costs 1 ore more than the last | The tag of the column |
+| Units. Each costs 1 ore more than the last | The price on its key |
 | Energy. Free land gives it, units eat it. Too little, and units go dark | The store, a cracked light over the unit |
 | Bases. Rank 2 walks into one. The player's can fall too | The ring, "something was lost" |
 | The end. Who holds the land up to the flag for 3 turns has won, whoever it is | The bar and the count under it, one for each side |
@@ -120,7 +120,7 @@ Six galaxies, 21 planets. Picture: [phone](interface/map-phone.png), [desktop](i
 | Towers | Tower, 40 | High tower, 41 | none |
 
 - On every planet red can learn what it has found, nothing else. Played again later, a planet has more to learn.
-- What was not found does not exist yet: no column, no number. On the screen of the skills it is a dark tile with its name and the planet that gives it, if one does.
+- What was not found does not exist yet: no key, no number. On the screen of the skills it is a dark tile with its name and the planet that gives it, if one does.
 
 ## The planets
 

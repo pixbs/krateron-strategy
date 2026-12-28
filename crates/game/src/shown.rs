@@ -535,7 +535,7 @@ impl Shown {
     }
 }
 
-/// Numbers and signs on a plate, as a column has them. `x` is the middle, `y` the lower edge.
+/// Numbers and signs on a plate. `x` is the middle, `y` the lower edge.
 fn plate(picture: &mut Picture, words: &[(String, &'static str)], [x, y]: [i32; 2]) {
     let parts = || words.iter().filter_map(|(word, sign)| Some((word, Sheet::Signs.sprite(sign)?)));
     let gap = |word: &str| if word.is_empty() { 0 } else { text::width(word, false) + 2 };

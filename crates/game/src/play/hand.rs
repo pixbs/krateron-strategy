@@ -329,7 +329,7 @@ mod tests {
         assert!(!hand.stops(&game).contains(&40));
         assert_eq!(hand.tap(&game, Some(41)), Some(Command::Unit(41)));
         assert_eq!(hand.chosen, Some(Chosen::Unit(41)));
-        // The column has the base too.
+        // The key has the base too.
         hand.go(&game, 40);
         assert_eq!(hand.buy(&game, Purchase::Unit), None);
         assert_eq!(hand.tap(&game, Some(40)), Some(Command::Unit(40)));

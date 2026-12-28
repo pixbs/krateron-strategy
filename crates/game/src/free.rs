@@ -1,17 +1,18 @@
 //! Free play: a planet from size, rivals, how sharp they are, and the number that holds all of it. What it shares
 //! with the map stands here too.
 
-use kit::column::{self, Column, Piece, Slim, Tag};
-use kit::sprite::{Sheet, Sprite};
-use kit::{Picture, Tone, motion, text};
+use kit::key::{Form, Key as Cap, State, Touch};
+use kit::{Picture, Tone, motion, plate};
 use planet::Frame as Space;
 use planet::build::world::{Race, Races};
 use rules::{Free, Level, Random, planets};
 
-use crate::place::{Frame, Go, Place, Shared, room, square};
+use crate::near;
+use crate::place::{Frame, Go, Main, Place, Row, Shared, places, room};
 use crate::play::hud::Zones;
 use crate::play::stage::{Room, Stage};
 use crate::scenes::Scene;
+use crate::space::{Camera, Space as Sky, disc, draw_stars};
 use crate::{Control, Input, Key, Sound};
 
 /// Digits of a number, and how many of them come before the gap.
@@ -19,12 +20,10 @@ const LONG: usize = 7;
 const FIRST: usize = 3;
 /// The parts of free play, by the words of the planets that give them: `Level::gives`.
 const PARTS: [&str; 4] = ["free", "size6", "rivals3", "sharp3"];
-/// Milliseconds until the old columns are gone.
-pub(crate) const SUNK: f64 = 120.;
-/// So far below the edge a column has nothing left to see.
-const GONE: i32 = 50;
-/// Between two values of a setting.
-const STEP: i32 = 7;
+/// The figures as signs of keys.
+const FIGURES: [&str; 10] = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"];
+/// Milliseconds a key shakes.
+const SHAKEN: f64 = 240.;
 /// Degrees a second: once around in a minute.
 const TURN: f64 = 6.;
 /// Radius of a planet that is seen whole, as a part of the square it lies in.
@@ -41,10 +40,15 @@ enum Item {
     Rivals,
     Sharp,
     Play,
-    /// The number below the planet.
+    /// A number is typed in.
     Number,
+    /// Another planet, by its key or by a tap on this one.
     Planet,
     Digit(u32),
+    /// The last digit goes.
+    Undo,
+    /// No number is typed in any more.
+    Back,
 }
 
 /// What a tap did.
@@ -58,13 +62,6 @@ enum Did {
     Other,
     Play,
     Map,
-}
-
-#[derive(Clone)]
-enum Look {
-    Wide(Column),
-    /// A slim column with this digit.
-    Slim(Slim, u32),
 }
 
 /// How the sides of a planet look: as its file says. In free play every rival has a race of his own, by the number of
@@ -86,22 +83,18 @@ pub(crate) fn races(level: &Level) -> Races {
     races
 }
 
-#[derive(Clone)]
-struct Stand {
-    item: Item,
-    x: i32,
-    high: i32,
-    look: Look,
-}
-
 pub(crate) struct Setup {
     free: Free,
     /// The digits typed so far, while a number is typed in.
     typed: Option<Vec<u32>>,
-    /// Milliseconds since these columns were asked for: they rise once the others have sunk,, and those that stood there before.
-    ms: f64,
-    before: Vec<Stand>,
+    /// What the keyboard has, and what lies under the pointer.
     focus: Option<Item>,
+    over: Option<Item>,
+    /// Milliseconds since this screen is there, and what its keys mean since when.
+    ms: f64,
+    flaps: motion::Flaps<(Item, &'static str)>,
+    /// A key that did nothing, and since when.
+    shaken: Option<(Item, f64)>,
     /// What the won planets gave: `Save::given`.
     given: Vec<&'static str>,
     /// What the last tap asked for and is not there yet, by its word.
@@ -112,7 +105,8 @@ impl Setup {
     /// With all parts.
     pub fn new(free: Free) -> Self {
         let given = PARTS.to_vec();
-        Self { free, typed: None, ms: SUNK, before: Vec::new(), focus: None, given, missing: None }
+        let flaps = motion::Flaps::default();
+        Self { free, typed: None, focus: None, over: None, ms: 0., flaps, shaken: None, given, missing: None }
     }
 
     /// As a scene has it: with these digits typed.
@@ -126,22 +120,19 @@ impl Setup {
         Free { planet: Random(free.number() as i32).pick(&all), ..free }
     }
 
-    /// Whether the columns of before still go.
-    fn sinks(&self) -> Option<f64> {
-        (self.ms < SUNK).then_some(self.ms)
-    }
-
-    /// True while something moves.
+    /// True while a key moves.
     fn step(&mut self, seconds: f64, still: bool) -> bool {
-        let long = SUNK + 160. + 10. * motion::RISE_NEXT;
-        let moves = self.ms < long;
-        self.ms = if still { long } else { self.ms + seconds * 1000. };
-        moves
+        self.ms += seconds * 1000.;
+        let moved = self.flaps.moves(self.ms) || self.shaken.is_some();
+        self.shaken = self.shaken.filter(|(_, since)| !still && self.ms - since < SHAKEN);
+        let [main, row] = self.keys();
+        let keys = main.iter().rev().chain(&row).map(|(item, key)| (*item, key.sign));
+        self.flaps.turn(self.ms, still, keys);
+        moved || self.flaps.moves(self.ms)
     }
 
-    fn change(&mut self, zones: &Zones, typed: Option<Vec<u32>>) -> Did {
-        self.before = self.stands(zones);
-        (self.typed, self.ms, self.focus) = (typed, 0., None);
+    fn change(&mut self, typed: Option<Vec<u32>>) -> Did {
+        (self.typed, self.focus, self.over) = (typed, None, None);
         Did::Chose
     }
 
@@ -156,7 +147,13 @@ impl Setup {
         fits(typed, digit) && self.lacks(typed, digit).is_none()
     }
 
-    fn tap(&mut self, item: Item, zones: &Zones) -> Did {
+    fn tap(&mut self, item: Item) -> Did {
+        let did = self.does(item);
+        self.shaken = (did == Did::Closed).then_some((item, self.ms));
+        did
+    }
+
+    fn does(&mut self, item: Item) -> Did {
         let Free { size, rivals, sharp, .. } = self.free;
         self.missing = None;
         // The next value that is there, and after the last one the first again.
@@ -177,16 +174,13 @@ impl Setup {
             }
             Item::Rivals => self.free.rivals = turn(rivals, &[size]),
             Item::Sharp => self.free.sharp = turn(sharp, &[size, rivals]),
-            Item::Planet if self.typed.is_some() => return self.change(zones, None),
             Item::Planet => self.free = Self::next(self.free),
-            Item::Number => match &mut self.typed {
-                None => return self.change(zones, Some(Vec::new())),
-                Some(typed) if typed.is_empty() => return self.change(zones, None),
-                Some(typed) => {
-                    typed.pop();
-                    return Did::Chose;
-                }
-            },
+            Item::Number => return self.change(Some(Vec::new())),
+            Item::Back => return self.change(None),
+            Item::Undo => {
+                let last = self.typed.as_mut().and_then(Vec::pop);
+                return if last.is_some() { Did::Chose } else { Did::Closed };
+            }
             Item::Digit(digit) => {
                 let typed = self.typed.as_deref().unwrap_or_default();
                 if !self.takes(typed, digit) {
@@ -199,132 +193,124 @@ impl Setup {
                     return Did::Chose;
                 }
                 let number = typed.iter().fold(0, |number, digit| number * 10 + digit);
-                self.change(zones, None);
+                self.change(None);
                 self.free = Free::of(number).unwrap_or(self.free);
             }
         }
         Did::Other
     }
 
-    fn key(&mut self, key: Key, zones: &Zones) -> Did {
+    fn key(&mut self, key: Key) -> Did {
         self.missing = None;
-        let items: Vec<Item> = self.items(zones).into_iter().map(|(item, _)| item).collect();
+        let [main, row] = self.keys();
+        let items: Vec<Item> = row.into_iter().chain(main).map(|(item, _)| item).collect();
         let now = items.iter().position(|item| Some(*item) == self.focus);
         let go = |way: usize| Some(items[now.map_or(0, |now| (now + way) % items.len())]);
         match key {
-            Key::Next | Key::Right | Key::Up => self.focus = go(1),
-            Key::Left | Key::Down => self.focus = go(items.len() - 1),
+            Key::Next | Key::Right | Key::Down => self.focus = go(1),
+            Key::Left | Key::Up => self.focus = go(items.len() - 1),
             Key::Accept => {
-                let first = if self.typed.is_some() { Item::Number } else { Item::Play };
-                let item = self.focus.unwrap_or(first);
-                let did = self.tap(item, zones);
-                if did == Did::Other && !matches!(item, Item::Digit(_)) {
-                    self.focus = Some(item);
+                if self.typed.is_some() && self.focus.is_none() {
+                    self.focus = go(0);
+                    return Did::Chose;
                 }
-                return did;
+                let item = self.focus.unwrap_or(Item::Play);
+                return self.tap(item);
             }
-            Key::Undo if self.typed.is_some() => return self.tap(Item::Number, zones),
-            Key::Back if self.typed.is_some() => return self.tap(Item::Planet, zones),
+            Key::Undo if self.typed.is_some() => return self.tap(Item::Undo),
+            Key::Back if self.typed.is_some() => return self.tap(Item::Back),
             Key::Back => return Did::Map,
             _ => return Did::Nothing,
         }
         Did::Chose
     }
 
-    /// The columns, once they stand.
-    fn stands(&self, zones: &Zones) -> Vec<Stand> {
-        let up = column::up(zones.big, zones.bottom);
-        let low = up - 2 * STEP;
-        if let Some(typed) = &self.typed {
-            let width = (zones.width / 10).min(40);
-            let up = up.max(zones.bottom + top(width) + 30);
-            let low = up - 2 * STEP;
-            let left = (zones.width - 10 * width) / 2;
-            let stand = |digit: u32| {
-                let closed = !self.takes(typed, digit);
-                Stand {
-                    item: Item::Digit(digit),
-                    x: left + digit as i32 * width,
-                    high: if closed { low } else { up },
-                    look: Look::Slim(Slim { width, closed, ..Slim::default() }, digit),
-                }
-            };
-            return (0..10).map(stand).collect();
-        }
-        let plain = || Column::new(sprite(Sheet::Tiles, "plain"), zones.big);
-        let tag = |word: &str| Some(Tag { price: vec![Piece::small(word)], change: Vec::new() });
-        let digit = |value: u32| Some(sprite(Sheet::LettersBig, &value.to_string()));
-        let Free { size, rivals, sharp, .. } = self.free;
-        // The first rival is blue where there is one, else yellow.
-        let side = if rivals == 1 { 3 } else { 1 };
-        let unit = sprite(Sheet::Units, &format!("unit-{sharp}"));
-        let middle = zones.width / 2;
-        let last = zones.width - column::WIDTH;
-        let steps = |value: u32| low + STEP * value as i32;
+    /// The main keys, the one at the right last, and those above them.
+    fn keys(&self) -> [Vec<(Item, Cap<'static>)>; 2] {
+        let main = |sign, word| Cap { sign, word, ..Cap::default() };
+        let thing = |sign, word| Cap { form: Form::Above, ..main(sign, word) };
+        let figure = |value: u32| FIGURES[value as usize];
+        let Some(typed) = &self.typed else {
+            let Free { size, rivals, sharp, .. } = self.free;
+            return [
+                vec![
+                    (Item::Map, main("map", "Map")),
+                    (Item::Play, Cap { state: State::Next, ..main("play", "Play") }),
+                ],
+                vec![
+                    (Item::Size, thing(figure(size), "Size")),
+                    (Item::Rivals, thing(figure(rivals), "Rivals")),
+                    (Item::Sharp, thing(figure(sharp), "Sharp")),
+                    (Item::Planet, thing("again", "Other")),
+                    (Item::Number, thing("next", "Go to")),
+                ],
+            ];
+        };
+        let ready = |is: bool| if is { State::Ready } else { State::Dear };
+        let digit = |digit| {
+            let state = ready(self.takes(typed, digit));
+            (Item::Digit(digit), Cap { state, ..thing(figure(digit), "") })
+        };
         [
-            (Item::Map, 0, low, Column { sign: Some(sprite(Sheet::SignsBig, "planets")), ..plain() }),
-            (
-                Item::Size,
-                middle - 78,
-                steps(size - 4),
-                Column { sign: digit(size), tag: tag("Size"), ..plain() },
-            ),
-            (
-                Item::Rivals,
-                middle - 26,
-                steps(rivals - 1),
-                Column { sign: digit(rivals), tag: tag("Rivals"), ..plain() },
-            ),
-            (
-                Item::Sharp,
-                middle + 26,
-                steps(sharp - 1),
-                Column { side, tag: tag("Sharp"), ..Column::new(unit, zones.big) },
-            ),
-            (
-                Item::Play,
-                last,
-                up,
-                Column { sign: Some(sprite(Sheet::SignsBig, "play")), ring: true, ..plain() },
-            ),
+            vec![
+                (Item::Back, main("back", "Back")),
+                (Item::Undo, Cap { state: ready(!typed.is_empty()), ..main("undo", "Undo") }),
+            ],
+            (1..10).chain([0]).map(digit).collect(),
         ]
-        .map(|(item, x, high, column)| Stand { item, x, high, look: Look::Wide(column) })
-        .into()
     }
 
-    /// What can be pressed and where, as Tab goes through it.
-    fn items(&self, zones: &Zones) -> Vec<(Item, [i32; 4])> {
-        let empty = Picture::new(0, zones.height as usize, Tone::Glacier);
-        let place = |stand: Stand| {
-            let place = match stand.look {
-                Look::Wide(_) => column::place(&empty, stand.x, stand.high),
-                Look::Slim(slim, _) => [stand.x, zones.height - stand.high - 8, slim.width, stand.high + 8],
-            };
-            (stand.item, place)
+    /// The places of these keys and of the plate.
+    fn laid(&self, zones: &Zones) -> Laid {
+        let words = self.words();
+        let [main, mut row] = self.keys();
+        let count = if zones.upright { 5 } else { row.len() as i32 };
+        let mut all = places(zones, Main::Match(2), Row::Things(count), &words);
+        if self.typed.is_none() {
+            if let ([first, second, .., last], false) = (&mut all.row[..], zones.upright) {
+                // The fifth has a line of its own.
+                last[2] = second[0] + second[2] - first[0];
+                row[4].1.form = Form::Beside;
+            }
+        } else if zones.upright {
+            // Two lines of five.
+            let lift = all.main[0][1] - all.row[0][1];
+            let above = all.row.iter().map(|[x, y, width, high]| [*x, y - lift, *width, *high]);
+            all.row = above.chain(all.row.iter().copied()).collect();
+            all.plate[1] -= lift;
+        }
+        let put = |keys: Vec<(Item, Cap<'static>)>, places: Vec<[i32; 4]>| {
+            keys.into_iter().zip(places).map(|((item, key), place)| (item, key, place)).collect()
         };
-        let mut items: Vec<_> = self.stands(zones).into_iter().map(place).collect();
-        items.push((Item::Number, self.plate(zones)));
+        Laid { main: put(main, all.main), row: put(row, all.row), plate: all.plate }
+    }
+
+    /// What lies under a place: a key, or the planet.
+    fn under(&self, zones: &Zones, spot: (i32, i32)) -> Option<Item> {
+        let Laid { main, row, plate } = self.laid(zones);
+        let key = main.into_iter().chain(row).find(|(.., place)| inside(*place, spot));
         let [x, y, size] = square(zones);
-        items.push((Item::Planet, [x, y, size, size]));
-        items
-    }
-
-    /// Below the planet, where a level has its name.
-    fn plate(&self, zones: &Zones) -> [i32; 4] {
-        let [_, y, size] = square(zones);
-        let below = if zones.upright { 22 } else { 4 };
-        let (width, height) = match self.words() {
-            Some(words) => (120.max(text::width(&words, false) + 14), 40),
-            None => (120, 28),
-        };
-        [(zones.width - width) / 2, y + size + below, width, height]
+        let is_planet = self.typed.is_none() && !inside(plate, spot) && inside([x, y, size, size], spot);
+        key.map(|(item, ..)| item).or(is_planet.then_some(Item::Planet))
     }
 
     /// Which planet gives what is missing.
-    fn words(&self) -> Option<String> {
+    fn first(&self) -> Option<String> {
         let part = self.missing?;
         let planet = planets().iter().find(|planet| planet.gives.as_deref() == Some(part))?;
         Some(format!("Win {} first.", planet.title))
+    }
+
+    /// What stands under the number.
+    fn words(&self) -> String {
+        let words = match self.typed.as_ref().map(Vec::len) {
+            None => "This number is always this planet.",
+            Some(0) => "First its size.",
+            Some(1) => "Then how many rivals.",
+            Some(2) => "Then how sharp they are.",
+            Some(_) => "Then any four digits.",
+        };
+        self.first().unwrap_or(words.into())
     }
 
     /// The number, with a line for each digit that is missing.
@@ -339,53 +325,20 @@ impl Setup {
         }
     }
 
-    /// The plate with the number.
-    pub fn draw_number(&self, picture: &mut Picture, zones: &Zones) {
-        let [x, y, width, height] = self.plate(zones);
-        picture.fill(x, y, width, height, Tone::Night);
-        let inner = if self.focus == Some(Item::Number) { 2 } else { 1 };
-        picture.fill(x + inner, y + inner, width - 2 * inner, height - 2 * inner, Tone::Snow);
-        text::centred(picture, &self.number(), zones.width / 2, y + 6, true, Tone::Night);
-        if let Some(words) = self.words() {
-            text::centred(picture, &words, zones.width / 2, y + 28, false, Tone::Night);
-        }
-    }
-
-    /// `leaves`: milliseconds since the columns go for the match.
-    fn draw(&self, picture: &mut Picture, zones: &Zones, pressed: Option<Item>, leaves: Option<f64>) {
-        let sinks = leaves.or(self.sinks());
-        if leaves.is_none() {
-            self.draw_number(picture, zones);
-        }
-        let now = self.stands(zones);
-        let stands = if leaves.is_some() || sinks.is_none() { &now } else { &self.before };
-        for (i, stand) in stands.iter().enumerate() {
-            let way = stand.high + GONE;
-            let mut high = match sinks {
-                Some(ms) => motion::sink(ms, way) - GONE,
-                None => motion::rise(self.ms - SUNK - i as f64 * motion::RISE_NEXT, way) - GONE,
+    fn draw(&self, picture: &mut Picture, zones: &Zones, pressed: Option<Item>) {
+        let laid = self.laid(zones);
+        plate::tell(picture, laid.plate, &format!("Planet {}", self.number()), &self.words(), &[]);
+        for (i, (item, key, [x, y, width, high])) in laid.main.iter().rev().chain(&laid.row).enumerate() {
+            let touch = match Some(*item) {
+                item if item == pressed => Touch::Pressed,
+                item if item == self.focus => Touch::Focus,
+                item if item == self.over => Touch::Over,
+                _ => Touch::None,
             };
-            if sinks.is_none() && pressed == Some(stand.item) {
-                high += column::PRESSED;
-            }
-            let focus = self.focus == Some(stand.item);
-            match &stand.look {
-                Look::Wide(column) => {
-                    Column {
-                        chosen: focus && !column.ring,
-                        light: if focus && column.ring { high } else { 0 },
-                        ..column.clone()
-                    }
-                    .draw(picture, stand.x, high);
-                }
-                Look::Slim(slim, digit) => {
-                    let high = if focus { high + 2 * STEP } else { high };
-                    slim.draw(picture, stand.x, high);
-                    let tone = if slim.closed { Tone::Shade } else { Tone::Snow };
-                    let (middle, y) = (stand.x + slim.width / 2, zones.height - high + top(slim.width));
-                    text::centred(picture, &digit.to_string(), middle, y, true, tone);
-                }
-            }
+            let shaken = self.shaken.filter(|(shaken, _)| shaken == item);
+            let aside = shaken.map_or(0, |(_, since)| motion::shake(self.ms - since));
+            let (key, place) = (Cap { touch, ..*key }, [x + aside, *y, *width, *high]);
+            motion::flap(picture, place, self.flaps.ms(i, self.ms), |picture| key.draw(picture, place));
         }
     }
 
@@ -397,24 +350,34 @@ impl Setup {
             Item::Sharp => format!("Sharp {}", self.free.sharp),
             Item::Play => "Play".into(),
             Item::Number => format!("Number {}", self.number()),
-            Item::Planet if self.typed.is_some() => "Back".into(),
             Item::Planet => "Another planet".into(),
             Item::Digit(digit) => digit.to_string(),
+            Item::Undo => "Undo".into(),
+            Item::Back => "Back".into(),
         };
         let on = |item| match (item, &self.typed) {
             // One that is not there yet can be pressed: it says what gives it.
             (Item::Digit(digit), Some(typed)) => fits(typed, digit),
+            (Item::Undo, Some(typed)) => !typed.is_empty(),
             _ => true,
         };
-        self.items(zones)
-            .into_iter()
-            .map(|(item, place)| Control { name: name(item), place, on: on(item) })
+        let Laid { main, row, .. } = self.laid(zones);
+        row.into_iter()
+            .chain(main)
+            .map(|(item, _, place)| Control { name: name(item), place, on: on(item) })
             .collect()
     }
 
     fn said(&self) -> Vec<String> {
-        [format!("Free play, {}", self.number())].into_iter().chain(self.words()).collect()
+        [format!("Free play, {}", self.number())].into_iter().chain(self.first()).collect()
     }
+}
+
+/// The keys in their places.
+struct Laid {
+    main: Vec<(Item, Cap<'static>, [i32; 4])>,
+    row: Vec<(Item, Cap<'static>, [i32; 4])>,
+    plate: [i32; 4],
 }
 
 /// A planet that is painted once and kept.
@@ -441,7 +404,7 @@ impl Finger {
     }
 }
 
-/// Free play as a place: the planet of the number, and its columns.
+/// Free play as a place: the planet of the number, and its keys.
 pub(crate) struct FreePlay {
     setup: Setup,
     /// None: this planet was not painted yet.
@@ -499,12 +462,6 @@ impl FreePlay {
         }
     }
 
-    /// What lies under a place.
-    fn item(&self, zones: &Zones, spot: (i32, i32)) -> Option<Item> {
-        let items = self.setup.items(zones);
-        items.into_iter().find(|(_, place)| inside(*place, spot)).map(|(item, _)| item)
-    }
-
     fn stage(&mut self) -> &mut Stage {
         let free = self.setup.free;
         self.stage.get_or_insert_with(|| {
@@ -540,13 +497,13 @@ impl FreePlay {
     }
 
     fn draw(&self, picture: &mut Picture, zones: &Zones) {
-        picture.tones.fill(Tone::Glacier);
+        draw_stars(picture, &HERE, self.time);
         if let Some(shot) = self.turned.as_ref().map(|(_, shot)| shot).or(self.shot.as_ref()) {
             let [x, y, _] = square(zones);
             shot.draw(picture, x, y);
         }
         let held = self.finger.as_ref().filter(|finger| !finger.drags);
-        self.setup.draw(picture, zones, held.and_then(|finger| self.item(zones, finger.from)), None);
+        self.setup.draw(picture, zones, held.and_then(|finger| self.setup.under(zones, finger.from)));
     }
 }
 
@@ -559,6 +516,7 @@ impl Place for FreePlay {
         match input {
             Input::Screen(_) => self.turned = None,
             Input::Press { id, x, y } if self.finger.is_none() => {
+                (self.setup.focus, self.setup.over) = (None, None);
                 self.finger = Some(Finger { id, from: zones.pixel(x, y), drags: false });
             }
             Input::Move { id, x, y } => {
@@ -570,14 +528,17 @@ impl Place for FreePlay {
                 let Some(finger) = self.finger.take_if(|finger| finger.id == id) else { return };
                 if !finger.drags
                     && matches!(input, Input::Release { .. })
-                    && let Some(item) = self.item(&zones, finger.from)
+                    && let Some(item) = self.setup.under(&zones, finger.from)
                 {
-                    let did = self.setup.tap(item, &zones);
+                    let did = self.setup.tap(item);
                     self.did(did, shared);
                 }
             }
+            Input::Hover { x, y } => {
+                self.setup.over = self.setup.under(&zones, zones.pixel(x, y));
+            }
             Input::Key(key) => {
-                let did = self.setup.key(key, &zones);
+                let did = self.setup.key(key);
                 self.did(did, shared);
             }
             _ => {}
@@ -590,11 +551,13 @@ impl Place for FreePlay {
             let ms = if still { NEARER } else { ms + seconds * 1000. };
             self.leaves = Some(ms);
             let east = (self.time * TURN + 180.).rem_euclid(360.) - 180.;
+            draw_stars(picture, &HERE, self.time);
             let stage = self.stage();
             stage.aside(east * (1. - eased(ms)), 0.);
-            picture.tones.fill(Tone::Glacier);
-            nearer(stage, picture, &zones, square(&zones), ms);
-            self.setup.draw(picture, &zones, None, Some(ms));
+            // Day comes from the planet, as on the map.
+            let ([x, y, size], corner) = (square(&zones), f64::from(zones.width).hypot(zones.height.into()));
+            disc(picture, [x + size / 2, y + size / 2], eased(ms) * corner, Tone::Glacier);
+            nearer(stage, picture, &zones, [x, y, size], ms);
             let level = self.setup.free.number();
             let go = (ms >= NEARER).then_some(Go::Play { level, hard: false });
             return Frame { fresh: true, next: Some(0.), go };
@@ -704,9 +667,15 @@ pub(crate) fn inside([left, top, width, height]: [i32; 4], (x, y): (i32, i32)) -
     (left..left + width).contains(&x) && (top..top + height).contains(&y)
 }
 
-/// How far below its back the front of a slim column has room for a digit.
-fn top(width: i32) -> i32 {
-    2 * ((width - 1) / 6) + (3 * width + 5) / 10 + 2
+/// Among the stars, far from every sun.
+const HERE: Camera = Camera { at: [0.; 2], zoom: 1. };
+
+/// Left, top and size of the square the planet lies in: over the plate and beside the keys, as on the map.
+fn square(zones: &Zones) -> [i32; 3] {
+    let plate = places(zones, Main::Match(2), Row::Things(5), " ").plate;
+    let sky = Sky::new(zones, plate[1]);
+    let (size, [x, y]) = (near::size(sky.grand), sky.middle());
+    [x - size / 2, y - size / 2, size]
 }
 
 /// Whether a planet can have this digit next.
@@ -729,10 +698,6 @@ fn part(place: usize, digit: u32) -> &'static str {
 pub(crate) fn title(free: Free) -> String {
     let number = free.number();
     format!("{} {:04}", number / 10_000, number % 10_000)
-}
-
-fn sprite(sheet: Sheet, name: &str) -> &'static Sprite {
-    sheet.sprite(name).expect("the file has this sprite")
 }
 
 /// What the scenes and the tests set up.
@@ -831,7 +796,7 @@ mod tests {
     }
 
     #[test]
-    fn the_map_leads_there_and_the_first_column_back() {
+    fn the_map_leads_there_and_a_key_back() {
         let (mut place, mut shared, mut picture) = begin();
         shared.save.best.insert(49, 80);
         press(&mut place, &mut shared, "Another planet");
@@ -847,7 +812,7 @@ mod tests {
     }
 
     #[test]
-    fn the_three_columns_go_around() {
+    fn size_rivals_and_sharp_go_around() {
         let (mut place, mut shared, _) = begin();
         for name in ["Rivals 1", "Rivals 2", "Rivals 1", "Size 4", "Rivals 2", "Rivals 3", "Rivals 1"] {
             press(&mut place, &mut shared, name);
@@ -860,6 +825,41 @@ mod tests {
             press(&mut place, &mut shared, name);
         }
         press(&mut place, &mut shared, "Number 412 0001");
+    }
+
+    #[test]
+    fn a_planet_is_chosen_and_played_by_finger_and_by_keyboard() {
+        for (width, height, density) in
+            [(780, 1688, 2.), (750, 1334, 2.), (1640, 2360, 2.), (2532, 1170, 3.), (1440, 900, 1.)]
+        {
+            let (mut place, mut shared, mut picture) = begin();
+            shared.screen = Screen { width, height, density, covered: [0.; 4] };
+            let zones = Zones::new(&shared.screen);
+            for typed in [None, Some(vec![5])] {
+                let all = Setup { typed, ..Setup::new(SHOWN) }.controls(&zones);
+                for (i, one) in all.iter().enumerate() {
+                    let [x, y, wide, high] = one.place;
+                    assert!(wide.min(high) as f32 * zones.points >= 43.9, "{width}: {one:?}");
+                    assert!(x >= 0 && y >= 0 && x + wide <= zones.width && y + high <= zones.height);
+                    let apart = |[left, top, w, h]: [i32; 4]| {
+                        x + wide <= left || left + w <= x || y + high <= top || top + h <= y
+                    };
+                    assert!(all[..i].iter().all(|other| apart(other.place)), "{width}: {one:?}");
+                }
+            }
+            press(&mut place, &mut shared, "Size 4");
+            press(&mut place, &mut shared, "Play");
+            let go = place.frame(&mut shared, 1., &mut picture).go;
+            assert_eq!(go, Some(Go::Play { level: 5_110_001, hard: false }));
+
+            let mut place = begin().0;
+            // Rivals, then back over Size to Play.
+            for key in [Key::Right, Key::Right, Key::Accept, Key::Left, Key::Left, Key::Accept] {
+                place.input(&mut shared, Input::Key(key));
+            }
+            let go = place.frame(&mut shared, 1., &mut picture).go;
+            assert_eq!(go, Some(Go::Play { level: 4_210_001, hard: false }));
+        }
     }
 
     /// The names of the controls after one was pressed again and again, without what comes twice.

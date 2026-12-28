@@ -59,7 +59,7 @@ fn asks(need: Option<Rank>) -> &'static str {
     need.map_or("high-tower", rank)
 }
 
-/// All signs of a moment. `pressed`: the column under the finger.
+/// All signs of a moment. `pressed`: the key under the finger.
 pub(crate) fn signs(game: &Match, hand: &Hand, pressed: Option<Press>) -> Vec<Sign> {
     let (state, answers) = (game.state(), game.answers());
     if state.side != PLAYER || state.winner.is_some() {
@@ -138,7 +138,7 @@ pub(crate) fn signs(game: &Match, hand: &Hand, pressed: Option<Press>) -> Vec<Si
     let more: Vec<Sign> = more.into_iter().filter(|new| !signs.iter().any(|old| old.at == new.at)).collect();
     if !more.is_empty() {
         signs.extend(more);
-        // No more than three kinds at one time: what a column says too goes first.
+        // No more than three kinds at one time: what a key says too goes first.
         for name in ["ore", "rubble", "lamp"] {
             let kinds: BTreeSet<&str> = signs.iter().map(|sign| sign.name).collect();
             if kinds.len() > 3 {

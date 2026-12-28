@@ -43,7 +43,8 @@ pub enum Form {
 
 #[derive(Clone, Copy, Debug, Default)]
 pub struct Key<'a> {
-    /// A sign in one tone, by its name in `signs.txt`, or a figure from 0 to 9, which is always big.
+    /// A sign in one tone, by its name in `signs.txt`, or a figure from 0 to 9, which is big where it
+    /// stands alone.
     pub sign: &'a str,
     pub word: &'a str,
     pub form: Form,
@@ -117,15 +118,17 @@ impl Key<'_> {
         let fit = self.fit(width, tall);
         let big = tall && self.form != Form::Beside && fit != Fit::Stacked;
         let is_figure = self.sign.parse::<u8>().is_ok();
-        let side = if big || is_figure { 20 } else { 10 };
-        let sheet = match () {
-            () if is_figure => Sheet::LettersBig,
-            () if big => Sheet::SignsBig,
-            () => Sheet::Signs,
+        let big = big || is_figure && fit == Fit::Alone;
+        let side = if big { 20 } else { 10 };
+        let sheet = match (is_figure, big) {
+            (true, true) => Sheet::LettersBig,
+            (true, false) => Sheet::Letters,
+            (false, true) => Sheet::SignsBig,
+            (false, false) => Sheet::Signs,
         };
         let sign = sprite(sheet, self.sign);
         // A letter has room above and below it.
-        let under = if is_figure { 3 } else { 0 };
+        let under = if is_figure { side / 10 + 1 } else { 0 };
         let paint = Paint { ink: Some(ink), ..Paint::default() };
         let (middle, word) = (x + width / 2, text::width(self.word, false));
         let price = match self.form {

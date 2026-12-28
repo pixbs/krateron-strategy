@@ -1,6 +1,6 @@
 //! The skills: four chains of tiles, and a plate that shows what the one in hand does. They cover the planet.
 
-use kit::column::{self, Column, State as Look};
+use kit::column::{self, State as Look, Top};
 use kit::key::{Form, Key as Cap, State as Next, Touch};
 use kit::plate::framed;
 use kit::sprite::Sheet;
@@ -452,7 +452,7 @@ impl Tree {
         for &skill in chain.iter().rev() {
             let ((x, front), state) = (plan.tile(skill), state(game, skill));
             let ring = self.hand == Some(skill);
-            Column { ring, ..top(state, skill, true) }.top(picture, x - column::WIDTH / 2, front);
+            Top { ring, ..top(state, skill) }.draw(picture, x - column::WIDTH / 2, front);
             let (ground, ink, line) = match state {
                 State::Learnt => (Tone::Night, Tone::Snow, Tone::Night),
                 State::Open => (Tone::Snow, Tone::Night, Tone::Night),
@@ -473,13 +473,13 @@ impl Tree {
 }
 
 /// Its thing on a tile, or the question mark on a bare one.
-fn top(state: State, skill: Skill, big: bool) -> Column {
+fn top(state: State, skill: Skill) -> Top {
     let missing = state == State::Missing;
     let stands = if missing { sprite(Sheet::Tiles, "plain") } else { about(skill).stands };
-    Column {
+    Top {
         sign: missing.then(|| sprite(Sheet::SignsBig, "guide")),
         state: if state.is_lit() { Look::Ready } else { Look::Dark },
-        ..Column::new(stands, big)
+        ..Top::new(stands)
     }
 }
 
@@ -561,8 +561,8 @@ fn scene(ore: i32, more: &str, hand: Option<Skill>) -> Box<Play> {
 }
 
 pub(crate) const SCENES: &[Scene] = &[
-    ("skills-column", || scene(5, ALL, None)),
-    ("skills-column-low", || scene(2, ALL, None)),
+    ("skills-key", || scene(5, ALL, None)),
+    ("skills-key-low", || scene(2, ALL, None)),
     ("skills", || {
         let found = "skills red rank2 panels crossing drill harvest tower\nlearnt red rank2 panels";
         scene(11, found, Some(Skill::Crossing))
@@ -624,7 +624,7 @@ mod tests {
     fn a_planet_of_the_map_has_the_way_in() {
         const HEARD: &str = "heard start32 claim ore rival warn energy dark base skill\n";
         let mut table = Table::on(PHONE, Some(HEARD), Play::start(32, false));
-        table.column("Skills");
+        table.press("Skills");
         assert!(table.play.tree.said(table.game()).starts_with("Rank 2, 4 ore, can be learnt."));
         let missing =
             "Rank 3, 12 ore, not found. It takes everything, and eats 1 ore a turn. On The last gate.";
@@ -636,22 +636,22 @@ mod tests {
         let mut table = table(5, "");
         let before = table.game().state().clone();
         let learn = Command::Learn(40, Skill::Drill);
-        table.column("Skills");
+        table.press("Skills");
         assert_eq!(table.play.tree.hand, Some(Skill::Rank2));
         table.skill("Drill");
         table.skill("Drill");
         assert_eq!(table.game().kept(), []);
-        table.column("Learn");
+        table.press("Learn");
         assert_eq!(table.game().kept(), [learn]);
         assert_eq!(*table.game().state(), apply(&before, learn).unwrap().0);
         assert!(table.skill("Drill").starts_with("Drill, learnt."));
         for gone in ["Learn", "Undo", "End turn", "Pause"] {
             assert!(table.control(gone).is_none(), "{gone}");
         }
-        table.column("Back");
+        table.press("Back");
         let drills = |table: &Table| table.game().answers().realms[0].prices.iter().any(|p| p.1 == 3);
         assert!(drills(&table));
-        table.column("Undo");
+        table.press("Undo");
         assert_eq!(*table.game().state(), before);
         assert!(!drills(&table) && table.control("Skills").is_some());
     }
@@ -659,7 +659,7 @@ mod tests {
     #[test]
     fn what_cannot_be_learnt_says_why() {
         let mut table = table(7, "learnt red drill");
-        table.column("Skills");
+        table.press("Skills");
         for (name, why) in [
             ("Harvest, 9 ore, too dear", "Costs 9 ore, you have 7."),
             ("Deep drill, 13 ore, needs the skill before", "Learn Harvest first."),
@@ -674,7 +674,7 @@ mod tests {
     #[test]
     fn arrows_go_through_the_tree_enter_learns_and_escape_goes_back() {
         let mut table = table(5, "");
-        table.column("Skills");
+        table.press("Skills");
         for (key, to) in [
             (Key::Left, Skill::Rank2),
             (Key::Up, Skill::Rank3),

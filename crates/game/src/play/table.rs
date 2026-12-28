@@ -131,14 +131,14 @@ impl Table {
         controls.into_iter().find(|control| control.name == name && control.on).map(|c| c.place)
     }
 
-    pub fn column(&mut self, name: &str) {
+    pub fn press(&mut self, name: &str) {
         let place = self.control(name).unwrap_or_else(|| panic!("{name} can be pressed"));
         self.tap(place[0] + place[2] / 2, place[1] + (place[3] / 2).min(12));
     }
 
     /// Ends the match if it can be won, else the turn.
     pub fn end(&mut self) {
-        self.column(if self.control("Win").is_some() { "Win" } else { "End turn" });
+        self.press(if self.control("Win").is_some() { "Win" } else { "End turn" });
     }
 
     /// The unit goes where it takes something, else nearer to what is not red.
@@ -262,12 +262,12 @@ fn level_1_is_won_with_twenty_taps() {
     assert!(table.won(1).is_some());
     assert!(table.taps <= 20, "{} taps", table.taps);
     table.start(2);
-    table.column("End turn");
+    table.press("End turn");
     let left = table.game().state().clone();
     table.play = Play::left();
     table.wait();
     assert_eq!((table.game().level(), table.game().state()), (2, &left));
-    table.column("End turn");
+    table.press("End turn");
     assert!(table.game().state().turn > left.turn);
 }
 
@@ -302,12 +302,12 @@ fn win(table: &mut Table, level: usize) -> (u32, u32) {
     let (mut bought, mut raised) = (0, 0);
     while table.won(level as u32).is_none() && table.taps < 200 {
         let base = table.game().answers().realms[0].realm.base.unwrap();
-        table.column_for(base, "Unit", &mut bought);
+        table.press_for(base, "Unit", &mut bought);
         while let Some(unit) = table.unit().filter(|_| bought > 0) {
             if table.game().state().tiles[unit].unit.unwrap().rank == Rank::One && raised == 0 {
                 table.tile(unit);
                 if table.control("Rank up").is_some() {
-                    table.column("Rank up");
+                    table.press("Rank up");
                     raised += 1;
                     continue;
                 }
@@ -326,8 +326,8 @@ fn win(table: &mut Table, level: usize) -> (u32, u32) {
 }
 
 impl Table {
-    /// First the base, then a tile with a ring, with the column between if only the base is free. The first time it is undone and done again.
-    fn column_for(&mut self, base: TileId, name: &str, bought: &mut u32) {
+    /// First the base, then a tile with a ring, with the key between if only the base is free. The first time it is undone and done again.
+    fn press_for(&mut self, base: TileId, name: &str, bought: &mut u32) {
         self.tile(base);
         if self.game().state().tiles[base].unit.is_some() {
             self.tile(base);
@@ -337,7 +337,7 @@ impl Table {
         }
         let alone = self.play.hand.marks(self.game()).rings.is_empty();
         if alone {
-            self.column(name);
+            self.press(name);
         }
         let ring = self.play.hand.marks(self.game()).rings[0];
         let before = self.game().state().clone();
@@ -350,11 +350,11 @@ impl Table {
         assert_eq!(self.play.hand.chosen, None);
         if *bought == 1 {
             let after = self.game().state().clone();
-            self.column("Undo");
+            self.press("Undo");
             assert_eq!(*self.game().state(), before);
             self.tile(base);
             if alone {
-                self.column(name);
+                self.press(name);
             }
             self.tile(ring);
             assert_eq!(*self.game().state(), after);
@@ -422,14 +422,14 @@ fn a_tower_is_built_undone_lost_and_raised_with_a_finger() {
     let cover = |table: &Table| table.game().state().tiles[39].cover;
     let build = |table: &mut Table, name: &str| {
         table.tile(39);
-        table.column(name);
+        table.press(name);
     };
     build(&mut table, "Tower");
     assert_eq!(cover(&table), Cover::Tower);
-    table.column("Undo");
+    table.press("Undo");
     assert_eq!(cover(&table), Cover::Empty);
     build(&mut table, "Tower");
-    table.column("End turn");
+    table.press("End turn");
     let tile = table.game().state().tiles[39];
     assert_eq!((tile.cover, tile.side), (Cover::Empty, Some(Side::Blue)));
     assert!(table.heard.iter().any(|name| name == "take half"));
@@ -438,7 +438,7 @@ fn a_tower_is_built_undone_lost_and_raised_with_a_finger() {
     build(&mut table, "Tower");
     build(&mut table, "High tower");
     assert_eq!(cover(&table), Cover::High);
-    table.column("End turn");
+    table.press("End turn");
     let tile = table.game().state().tiles[39];
     assert_eq!((tile.cover, tile.side), (Cover::High, Some(PLAYER)));
 }

@@ -2,7 +2,7 @@
 
 use kit::{Picture, Tone};
 
-/// The picture is at least this wide, so five columns fit side by side.
+/// The picture is at least this wide, so five keys fit side by side.
 const NARROWEST: u32 = 260;
 /// An upright one is at least this high, so the tree of the skills fits over its plate.
 const LOWEST: u32 = 370;
@@ -65,7 +65,7 @@ mod tests {
         }
     }
 
-    /// 140,000 or fewer, but where five columns or whole pixels ask for more.
+    /// 140,000 or fewer, but where five keys or whole pixels ask for more.
     #[test]
     fn a_picture_has_no_more_pixels_than_it_needs() {
         for width in (260..3000_u32).step_by(37) {

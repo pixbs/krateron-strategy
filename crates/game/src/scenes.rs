@@ -4,7 +4,7 @@
 
 use kit::bar::{Land, income};
 use kit::character::{self, Character, Mood, Now, Speech, Who};
-use kit::column::{self, Column, Piece, Slim, State, Tag, signed};
+use kit::column::{self, State, Top};
 use kit::key::{self, Form, Key, Touch};
 use kit::sprite::{Look, Paint, Sheet, Sprite};
 use kit::store::{Stock, store};
@@ -33,7 +33,7 @@ const PARTS: &[Scene] = &[
     ("places", || Box::new(Laid(units))),
     ("places-buy", || Box::new(Laid(buys))),
     ("places-space", || Box::new(Laid(space))),
-    ("columns", || Box::new(Still(columns))),
+    ("store", || Box::new(Still(stores))),
     ("motion", || Box::new(Still(moments))),
     ("squads", || Box::new(Squads::new(1., OPEN, open_land))),
     ("squads-far", || Box::new(Squads::new(0., OPEN, open_land))),
@@ -293,7 +293,6 @@ fn looks(picture: &mut Picture, y: i32) {
         (Look::Dark, Tone::Night),
         (Look::Out, Tone::Snow),
         (Look::Off, Tone::Glacier),
-        (Look::OffOnNight, Tone::Night),
     ] {
         for name in ["ore", "rank-2"] {
             put(name, ground, Paint { look, ..Paint::default() });
@@ -395,58 +394,10 @@ fn sprite(sheet: Sheet, name: &str) -> &'static Sprite {
     sheet.sprite(name).expect("a scene names what is there")
 }
 
-/// Columns, store and goals in every state. The size of the letters is that of a phone where the picture is upright.
-fn columns(picture: &mut Picture) {
+/// Store and goals in every state. The size of the letters is that of a phone where the picture is upright.
+fn stores(picture: &mut Picture) {
     let big = picture.height > picture.width;
-    let (down, up) = (column::down(big, 0), column::up(big, 0));
-    let small = |name| Piece::sign(sprite(Sheet::Signs, name));
-    let sized = |name| Piece::sign(sprite(if big { Sheet::SignsBig } else { Sheet::Signs }, name));
-    let price = |number: &str, change: Vec<Piece>| {
-        Some(Tag { price: vec![small("ore"), Piece::text(number)], change })
-    };
-    let energy = |number| vec![Piece::text(signed(number)), small("energy").after(2)];
-    let mine = || {
-        vec![
-            Piece::text("+1"),
-            small("ore-small").after(1),
-            Piece::text("-1").after(4),
-            small("energy").after(1),
-        ]
-    };
-    let only = |price| Some(Tag { price, change: Vec::new() });
-    let tile = |name| Column::new(sprite(Sheet::Tiles, name), big);
-    let unit = |name| Column::new(sprite(Sheet::Units, name), big);
-    let sign = |name| Column { sign: Some(sprite(Sheet::SignsBig, name)), ..tile("plain") };
-    let burning = |side, tag| Column { ring: true, light: up + 10, side, tag, ..sign("end") };
-    let turn = |number: &str| only(vec![small("ore"), Piece::text(number), small("spent")]);
-    let columns = [
-        (up, Column { tag: price("1", energy(-1)), ..unit("unit-1") }),
-        (up, Column { tag: price("2", energy(3)), ..tile("panels") }),
-        (down, Column { state: State::Dark, tag: price("-2", mine()), ..tile("drill") }),
-        (up, Column { chosen: true, tag: price("3", mine()), ..tile("drill") }),
-        (up, Column { tag: turn("2"), ..unit("unit-2") }),
-        (up, sign("undo")),
-        (down, Column { state: State::Dark, ..sign("undo") }),
-        (up + column::PRESSED, sign("undo")),
-        (up + column::OVER, sign("undo")),
-        (up, Column { state: State::Lost, tag: only(vec![Piece::text("2")]), ..unit("unit-3") }),
-        (down + 5, Column { tag: only(vec![Piece::text("2"), small("ready")]), ..sign("end") }),
-        (down + 5, Column { tag: only(vec![sized("energy-out")]), ..sign("end") }),
-        (up, burning(0, None)),
-        (up + 10, burning(2, only(vec![Piece::text("Win")]))),
-        (up, Column { tag: only(vec![Piece::small("Sound")]), ..sign("sound") }),
-    ];
     let mut cells = Cells { picture, x: 0, y: 0, tallest: 0 };
-    for (height, column) in columns {
-        cells.put(column::WIDTH, up + 50, |cell| column.draw(cell, 0, height));
-    }
-    cells.put(108, 60, |cell| {
-        let slim = Slim { width: 24, ..Slim::default() };
-        for (i, slim) in [Slim { light: 60, ..slim }, slim, Slim { closed: true, ..slim }].iter().enumerate()
-        {
-            slim.draw(cell, 6 + 26 * i as i32, 40 + 6 * i as i32);
-        }
-    });
     let sign = |name| sprite(if big { Sheet::SignsBig } else { Sheet::Signs }, name);
     let ore = Stock { sign: sign("ore"), broken: None, now: 3, next: 4 };
     let energy = Stock { sign: sign("energy"), broken: Some(sign("energy-out")), now: 7, next: 2 };
@@ -479,35 +430,16 @@ fn columns(picture: &mut Picture) {
 /// Plates, words, the tops of the skills and the new signs, where they can as in the pictures `win` and `skills`.
 fn parts(picture: &mut Picture) {
     let upright = picture.height > picture.width;
-    let figure = |name| Column::new(sprite(Sheet::Figures, name), upright);
-    let tile = |name| Column::new(sprite(Sheet::Tiles, name), upright);
-    let sign = |name| Some(sprite(Sheet::SignsBig, name));
-
-    let width = picture.width as i32;
-    let up = column::up(upright, if upright { 23 } else { 0 });
-    let high = up + 83;
-    let top = if upright { 400 } else { picture.height as i32 - high };
-    cell(picture, [0, top, width, high], |cell| {
-        let tag = |word, change| Some(Tag { price: vec![Piece::small(word)], change });
-        let coin = vec![Piece::text("+1"), Piece::sign(sprite(Sheet::Signs, "coin")).after(2)];
-        let foot = |name, tag| Column { sign: sign(name), tag, ..tile("plain") };
-        foot("again", tag("Again", Vec::new())).draw(cell, width - 156, up - 5);
-        foot("hard", tag("Hard", coin)).draw(cell, width - 104, up - 5);
-        Column { ring: true, light: up, ..foot("planets", tag("Map", Vec::new())) }.draw(
-            cell,
-            width - 52,
-            up,
-        );
-    });
-
-    let unit = Column::new(sprite(Sheet::Units, "unit-2"), upright);
-    let missing = Column { state: State::Dark, sign: sign("guide"), ..tile("plain") };
+    let figure = |name| Top::new(sprite(Sheet::Figures, name));
+    let unit = Top::new(sprite(Sheet::Units, "unit-2"));
+    let sign = Some(sprite(Sheet::SignsBig, "guide"));
+    let missing = Top { state: State::Dark, sign, ..Top::new(sprite(Sheet::Tiles, "plain")) };
     let skills = [
         ("Rank 2", unit, Tone::Night, Tone::Snow, Tone::Night),
-        ("Crossing", Column { ring: true, ..figure("skill-crossing") }, Tone::Snow, Tone::Night, Tone::Night),
+        ("Crossing", Top { ring: true, ..figure("skill-crossing") }, Tone::Snow, Tone::Night, Tone::Night),
         (
             "Harvest",
-            Column { state: State::Dark, ..figure("skill-harvest") },
+            Top { state: State::Dark, ..figure("skill-harvest") },
             Tone::Glacier,
             Tone::Shade,
             Tone::Shade,
@@ -516,7 +448,7 @@ fn parts(picture: &mut Picture) {
     ];
     for (i, (name, top, ground, ink, line)) in skills.into_iter().enumerate() {
         let (middle, front) = (33 + 62 * i as i32, 52);
-        top.top(picture, middle - 26, front);
+        top.draw(picture, middle - 26, front);
         let wide = text::width(name, false) + 8;
         plate::framed(picture, [middle - wide / 2, front + 6, wide, 15], ground, line);
         text::centred(picture, name, middle, front + 9, false, ink);
@@ -524,7 +456,7 @@ fn parts(picture: &mut Picture) {
 
     let tops = ["tower", "high-tower", "skill-again", "skill-deep"];
     for (i, name) in tops.into_iter().enumerate() {
-        figure(name).top(picture, 52 * i as i32, 140);
+        figure(name).draw(picture, 52 * i as i32, 140);
     }
 
     let [x, y] = if upright { [4, 150] } else { [252, 4] };
@@ -697,31 +629,15 @@ fn space(picture: &mut Picture, zones: &Zones) {
     }
 }
 
-/// Rows of moments: a column comes, goes, shakes, light climbs in it, a sign hops.
+/// Rows of moments: a key shakes, a sign hops and flickers.
 fn moments(picture: &mut Picture) {
-    let up = column::up(false, 0);
-    let plain = Column::new(sprite(Sheet::Tiles, "plain"), false);
     let mut cells = Cells { picture, x: 0, y: 0, tallest: 0 };
-    type Moment = fn(f64, i32) -> (i32, i32, i32);
-    let rows: [([f64; 4], Moment); 5] = [
-        ([20.0, 50.0, 90.0, 160.0], |ms, up| (0, motion::rise(ms, up + 36) - 36, 0)),
-        ([0.0, 60.0, 90.0, 110.0], |ms, up| (0, motion::sink(ms, up + 36) - 36, 0)),
-        ([0.0, 40.0, 160.0, 240.0], |ms, up| (motion::shake(ms), up - 14, 0)),
-        ([0.0, 20.0, 40.0, 60.0], |ms, up| (0, up + motion::release(ms), 0)),
-        ([100.0, 200.0, 300.0, 400.0], |ms, up| (0, up, motion::climb(ms, up))),
-    ];
-    for (times, moment) in rows {
-        cells.put(240, 84, |cell| {
-            for (i, ms) in times.into_iter().enumerate() {
-                let (aside, height, light) = moment(ms, up);
-                Column { light, ring: light == up, ..plain.clone() }.draw(
-                    cell,
-                    4 + 58 * i as i32 + aside,
-                    height,
-                );
-            }
-        });
-    }
+    cells.put(240, 50, |cell| {
+        for (i, ms) in [0.0, 40.0, 160.0, 240.0].into_iter().enumerate() {
+            let place = [4 + 58 * i as i32 + motion::shake(ms), 4, 52, 42];
+            Key { sign: "hard", word: "Hard", state: key::State::Dear, ..Key::default() }.draw(cell, place);
+        }
+    });
     cells.put(240, 20, |cell| {
         for k in 0..12 {
             let x = 4 + 19 * k as i32;

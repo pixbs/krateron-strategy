@@ -89,7 +89,7 @@ impl Table {
             self.seek(unit);
         }
         self.choose(Chosen::Tile(at));
-        self.column(name);
+        self.press(name);
     }
 
     /// The taps for a command, and what the rules say it does.
@@ -102,14 +102,14 @@ impl Table {
             }
             Command::Rank(at) => {
                 self.choose(Chosen::Unit(at));
-                self.column("Rank up");
+                self.press("Rank up");
             }
             Command::Unit(at) => {
                 let base = self.game().answers().holding(at).and_then(|holding| holding.realm.base);
                 let base = base.expect("only a realm with a base buys");
                 self.choose(Chosen::Tile(base));
                 if at == base {
-                    self.column("Unit");
+                    self.press("Unit");
                 }
                 self.send(at);
             }
@@ -135,7 +135,7 @@ fn level_12_is_lost_by_who_only_ends_turns() {
     let mut table = Table::new(LEVEL);
     table.shared.save.settings.rival = 3;
     while table.runs() {
-        table.column("End turn");
+        table.press("End turn");
         assert!(table.taps < 100, "a match has an end");
     }
     assert!(table.won(LEVEL as u32).is_none());
@@ -340,9 +340,9 @@ fn between(table: &mut Table, count: u32) {
     let before = table.game().state().clone();
     match count % 40 {
         9 => {
-            table.column("Pause");
+            table.press("Pause");
             assert!(table.control("End turn").is_none(), "the pause holds the match");
-            table.column("Play");
+            table.press("Play");
         }
         19 => {
             table.play.input(&mut table.shared, Input::Away(true));
@@ -396,7 +396,7 @@ fn campaign(screen: Screen, levels: &[u32]) {
                     continue;
                 }
                 if count % 40 == 5 {
-                    table.column("Undo");
+                    table.press("Undo");
                     assert!(*table.game().state() == before, "undo takes {command:?} back");
                     table.give(command);
                 }
@@ -408,7 +408,7 @@ fn campaign(screen: Screen, levels: &[u32]) {
             if table.runs() {
                 table.start(level);
             } else {
-                table.column("Easier, ore +5");
+                table.press("Easier, ore +5");
             }
         }
         if let Some(&next) = levels.get(i + 1) {
