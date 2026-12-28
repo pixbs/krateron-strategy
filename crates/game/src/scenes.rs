@@ -29,6 +29,8 @@ const PARTS: &[Scene] = &[
     ("columns", || Box::new(Still(columns))),
     ("motion", || Box::new(Still(moments))),
     ("character-ring", || Moods::of(Who::Ring)),
+    ("character-pilot", || Moods::of(Who::Pilot)),
+    ("character-hood", || Moods::of(Who::Hood)),
 ];
 
 fn all() -> impl Iterator<Item = &'static Scene> {
