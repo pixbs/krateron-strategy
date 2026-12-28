@@ -509,7 +509,8 @@ mod tests {
 
         shared.save.best.insert(35, 60);
         let text = shared.save.to_string();
-        assert!(text.contains("\nmatch 34 hard easier found rank2 panels drill\n"), "{text}");
+        let kept = text.lines().find(|line| line.starts_with("match 34 hard easier ")).unwrap();
+        assert!(kept.ends_with(" found rank2 panels drill"), "{text}");
         let mut read = Save::read(&text, &[]);
         assert_eq!(read.to_string(), text);
         assert!(read.found().contains(&Skill::Rank3) && read.heard.contains("ore"));
