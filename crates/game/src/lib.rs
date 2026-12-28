@@ -215,20 +215,7 @@ impl Game {
         // Before the next place is open: a match begins with its first frame.
         self.listen();
         if let Some(go) = frame.go {
-            self.shared.last = match go {
-                Go::Play { level, .. } => Some(level),
-                _ => self.shared.save.playing.as_ref().map(|game| game.level()).or(self.shared.last),
-            };
-            let waits = self.waits.take().filter(|_| go == Go::Back);
-            self.in_match = match go {
-                Go::Play { .. } | Go::Left => true,
-                Go::Guide => self.in_match,
-                _ => self.in_match && waits.is_some(),
-            };
-            let next = waits.unwrap_or_else(|| place::open(go, &self.shared));
-            let before = std::mem::replace(&mut self.place, next);
-            self.waits = (go == Go::Guide).then_some(before);
-            self.shared.stale = true;
+            self.lead(go);
         }
         let mut output = std::mem::take(&mut self.shared.output);
         output.settle(self.shared.save.settings.sound);
@@ -240,6 +227,24 @@ impl Game {
         output.fresh = frame.fresh;
         output.next = if self.shared.stale { Some(0.0) } else { frame.next };
         output
+    }
+
+    /// To another place.
+    fn lead(&mut self, go: Go) {
+        self.shared.last = match go {
+            Go::Play { level, .. } => Some(level),
+            _ => self.shared.save.playing.as_ref().map(|game| game.level()).or(self.shared.last),
+        };
+        let waits = self.waits.take().filter(|_| go == Go::Back);
+        self.in_match = match go {
+            Go::Play { .. } | Go::Left => true,
+            Go::Guide(_) => self.in_match,
+            _ => self.in_match && waits.is_some(),
+        };
+        let next = waits.unwrap_or_else(|| place::open(go, &self.shared));
+        let before = std::mem::replace(&mut self.place, next);
+        self.waits = matches!(go, Go::Guide(_)).then_some(before);
+        self.shared.stale = true;
     }
 
     pub fn picture(&self) -> &Picture {
