@@ -864,9 +864,9 @@ fn sixth(zones: &Zones, i: i32) -> Room {
     Room { x: i % across * width, y: i / across * height, frame }
 }
 
-/// For each race, in the order of `Race::ALL`, a planet with a base, a drill beside it and three tiles of panels. None is
-/// red: all planets lie the same way.
-fn races() -> Box<dyn Place> {
+/// For each race, in the order of `Race::ALL`, a planet of these sides around one tile. The first of them gets that tile
+/// as its base, so that all planets lie the same way.
+fn races(text: fn(usize, [usize; 7]) -> String) -> Box<dyn Place> {
     const ROOMS: [fn(&Zones) -> Room; 6] = [
         |z| sixth(z, 0),
         |z| sixth(z, 1),
@@ -878,12 +878,9 @@ fn races() -> Box<dyn Place> {
     let base = 80;
     let around = neighbours(4, base);
     let land: String = around.iter().flat_map(|at| neighbours(4, *at)).map(|at| format!(" {at}")).collect();
-    let [drill, _, a, b, c, d] = around[..] else { unreachable!("a tile with six neighbours") };
+    let [a, b, c, d, e, f] = around[..] else { unreachable!("a tile with six neighbours") };
     let show = |(i, (_, race)): (usize, &(&str, Race))| -> Shown {
-        let side = ["yellow", "green", "blue"][i % 3];
-        let text = format!(
-            "planet 4\nland{land}\n{side} {base} {drill} {a} {b} {c} {d}\nbase {base}\ndrill {drill}\npanels {a} {c} {d}"
-        );
+        let text = format!("planet 4\nland{land}\n{}", text(i, [base, a, b, c, d, e, f]));
         let mut stage = Stage::of(&text.parse().expect("a scene has a state that can be read"), [*race; 4]);
         stage.aside(0., 0.7);
         (stage, ROOMS[i])
@@ -923,6 +920,20 @@ fn half(zones: &Zones, i: i32) -> Room {
     let point = zones.points.into();
     let frame = Frame { width: width as usize, height: height as usize, above: 0., below: 0., point };
     Room { x: i % across * width, y: i / across * height, frame }
+}
+
+/// A base, a drill beside it and three tiles of panels. None is red.
+fn one_side(i: usize, [base, drill, _, a, b, c, d]: [usize; 7]) -> String {
+    let side = ["yellow", "green", "blue"][i % 3];
+    format!("{side} {base} {drill} {a} {b} {c} {d}\nbase {base}\ndrill {drill}\npanels {a} {c} {d}")
+}
+
+/// Each side has a base and a drill.
+fn four_sides(_: usize, [a, b, c, d, e, f, g]: [usize; 7]) -> String {
+    let last = neighbours(4, g).iter().find(|at| ![a, b, f].contains(at)).expect("a tile further out");
+    format!(
+        "red {a} {b}\nyellow {c} {d}\ngreen {e} {f}\nblue {g} {last}\nbase {a} {c} {e} {g}\ndrill {b} {d} {f} {last}"
+    )
 }
 
 fn towers(near: f64) -> Box<dyn Place> {
@@ -979,7 +990,8 @@ pub(crate) const SCENES: &[Scene] = &[
     ("planet-17", || level(17)),
     ("planet-behind", behind),
     ("planets", choosing),
-    ("races", races),
+    ("races", || races(one_side)),
+    ("races-sides", || races(four_sides)),
     ("fields", || fields(0.9)),
     ("fields-far", || fields(0.)),
     ("towers", || towers(1.)),
