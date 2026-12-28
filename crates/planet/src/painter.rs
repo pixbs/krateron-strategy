@@ -101,17 +101,18 @@ impl Painter {
     /// Every tile that is not lit goes one step darker as a whole, with all that stands on it. The colours of the sides
     /// stay, so that each squad is still seen.
     pub fn darken(&self, picture: &mut Picture, lit: &[bool]) {
-        for (i, tone) in picture.tones.iter_mut().enumerate() {
-            let at = self.place((i % picture.width) as i32, (i / picture.width) as i32);
-            let Some(look) = at.map(|at| self.looks.cells[at]) else { continue };
-            if look.is != 0 && !lit[look.tile()] {
-                *tone = match *tone {
-                    Tone::Snow | Tone::Frost => Tone::Steel,
-                    Tone::Pale | Tone::Glacier | Tone::Steel => Tone::Shade,
-                    Tone::Shade => Tone::Dusk,
-                    Tone::Dusk => Tone::Night,
-                    other => other,
-                };
+        for (y, row) in picture.tones.chunks_exact_mut(picture.width).enumerate() {
+            let from = self.looks.at(0, self.looks.height - 1 - y as i32);
+            for (tone, look) in row.iter_mut().zip(&self.looks.cells[from..]) {
+                if look.is != 0 && !lit[look.tile()] {
+                    *tone = match *tone {
+                        Tone::Snow | Tone::Frost => Tone::Steel,
+                        Tone::Pale | Tone::Glacier | Tone::Steel => Tone::Shade,
+                        Tone::Shade => Tone::Dusk,
+                        Tone::Dusk => Tone::Night,
+                        other => other,
+                    };
+                }
             }
         }
     }
