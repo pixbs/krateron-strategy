@@ -51,12 +51,14 @@ impl Flight {
 /// Everything in its place on this screen.
 pub(crate) struct Space {
     upright: bool,
+    narrow: bool,
     /// What the keys and the words leave free: left, top, width, height.
     pub window: [i32; 4],
     middle: [f64; 2],
     /// The radii of the outermost orbit.
     field: [f64; 2],
-    /// The radius of a planet that is near.
+    /// The middle and the radius of a planet that is near.
+    pub stands: [i32; 2],
     pub grand: f64,
     small: f64,
     suns: Vec<[f64; 2]>,
@@ -102,6 +104,7 @@ impl Space {
     /// `low`: where the words begin that stand below an upright map.
     pub fn new(zones: &Zones, low: i32) -> Self {
         let upright = zones.upright;
+        let narrow = upright && !zones.low();
         let window = if upright {
             let top = zones.top + 20;
             [0, top, zones.width, low - top]
@@ -110,16 +113,18 @@ impl Space {
         };
         let [left, top, width, height] = window.map(f64::from);
         // A name of two rows and a score stand below the lowest planet, one row and a score where there is width.
-        let (mut wide, mut high) = (width / 2. - 28., height / 2. - if upright { 66. } else { 48. });
+        let (mut wide, mut high) = (width / 2. - 28., height / 2. - if narrow { 66. } else { 48. });
         high = high.min(wide * 1.4);
         wide = wide.min(high * 3.);
         let mut new = Self {
             upright,
+            narrow,
             window,
             middle: [left + width / 2., top + height / 2.],
             field: [wide, high],
+            stands: [left + width / 2., top + height / 2.].map(|far| far.round() as i32),
             grand: (width * 0.37).min((height - 70.) * 0.44),
-            small: if upright && !zones.low() { 10. } else { 8. },
+            small: if narrow { 10. } else { 8. },
             suns: Vec::new(),
             all: Camera { at: [0.; 2], zoom: 0.1 },
             orbits: planets().iter().map(|_| [0.6, 0.]).collect(),
@@ -204,7 +209,9 @@ impl Space {
             At::Galaxies => self.all,
             At::Sun(galaxy) => Camera { at: self.suns[galaxy], zoom: 1. },
             At::Planet(planet) => {
-                Camera { at: self.planet(planet, seconds), zoom: self.grand / self.size(planet) }
+                let (at, zoom) = (self.planet(planet, seconds), self.grand / self.size(planet));
+                let aside = |i: usize| (f64::from(self.stands[i]) - self.middle[i]) / zoom;
+                Camera { at: [at[0] - aside(0), at[1] - aside(1)], zoom }
             }
         }
     }
@@ -229,13 +236,18 @@ impl Space {
         Camera { at: way(part), zoom }
     }
 
+    /// The pixel where stands what one looks at.
+    pub fn middle(&self) -> [i32; 2] {
+        self.middle.map(|far| far.round() as i32)
+    }
+
     pub fn is_upright(&self) -> bool {
         self.upright
     }
 
-    /// The pixel where stands what one looks at.
-    pub fn middle(&self) -> [i32; 2] {
-        self.middle.map(|far| far.round() as i32)
+    /// Names stand in two rows: there is more room above and below than between the edges.
+    pub fn is_narrow(&self) -> bool {
+        self.narrow
     }
 
     /// The pixel where this place is seen.
