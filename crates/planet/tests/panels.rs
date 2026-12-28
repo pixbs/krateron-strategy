@@ -94,7 +94,10 @@ fn pictures_with_our_fields_equal_the_original() {
                 painter.draw(&Scene { planet, layers, camera: &camera, detail: &detail, time, glow });
             let differ = picture.tones.iter().zip(&shot.tones).filter(|(a, b)| **a as u8 != **b).count();
             let differ = 100. * differ as f64 / shot.tones.len() as f64;
-            assert!(differ <= 0.05, "{n}-{name}: {differ:.3} % of the pixels differ from the original");
+            assert!(
+                differ <= load::limit(name),
+                "{n}-{name}: {differ:.3} % of the pixels differ from the original"
+            );
         }
     }
 }

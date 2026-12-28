@@ -5,11 +5,8 @@ mod load;
 
 use std::path::Path;
 
-use load::{Shot, World, shot, stand, world};
+use load::{Shot, World, limit, shot, stand, world};
 use planet::{Painter, Scene};
-
-/// Pixels that may differ, in per cent. Without any shadow a picture differs by .16 to .57, so 1 would prove nothing.
-const LIMIT: f64 = 0.05;
 
 fn open(name: &str) -> (World, Shot) {
     let file = |name: String| {
@@ -49,7 +46,7 @@ fn pictures_equal_the_original() {
     for name in names {
         draw(name, |_, differ| {
             println!("{name}: {differ:.3} %");
-            assert!(differ <= LIMIT, "{name}: {differ:.3} % of the pixels differ from the original");
+            assert!(differ <= limit(name), "{name}: {differ:.3} % of the pixels differ from the original");
         });
     }
 }

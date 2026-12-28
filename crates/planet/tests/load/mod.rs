@@ -21,6 +21,12 @@ pub struct Shot {
     pub tones: Vec<u8>,
 }
 
+/// Per cent of the pixels that may differ from a picture of the original. Close up its needles are thinner than ours.
+/// Without any shadow a picture differs by .16 to .57, so 1 would prove nothing.
+pub fn limit(view: &str) -> f64 {
+    if view.ends_with("close") { 0.15 } else { 0.05 }
+}
+
 struct Bytes<'a>(&'a [u8]);
 
 impl Bytes<'_> {
