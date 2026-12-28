@@ -907,7 +907,13 @@ impl Place for Play {
                     rival::way(picture, stage, side, ends, rival::STONES);
                 }
                 if let (Some(to), Some((from, side, _))) = (self.hand.aim, self.hand.unit(game)) {
-                    rival::trail(picture, stage, side, &motion::way(game.state(), from, to, side));
+                    rival::trail(
+                        picture,
+                        stage,
+                        game.state(),
+                        side,
+                        &motion::way(game.state(), from, to, side),
+                    );
                 }
                 signs::draw(
                     picture,

@@ -51,8 +51,8 @@ const EDGE: f32 = 2.;
 /// Seconds until a line lies where the one before it lay, and in how many steps it goes there.
 const PULSE: f32 = 0.8;
 const STEPS: usize = 48;
-/// How thick the line in the tile under a finger is.
-const AIM: f32 = 0.2;
+/// How thick the line in the tile under a finger is. At the rim of the planet it still has to show beside the outline.
+const AIM: [f32; 2] = [0.2, 4.];
 
 /// The lines of a chosen tile in pixels from its border, thinner and thinner. `room`: pixels to its middle. `time`: they
 /// go inwards; none: they stand still.
@@ -79,7 +79,7 @@ pub fn lines(room: f32, time: Option<f32>) -> Vec<Range<f32>> {
 
 /// The line of the tile under a finger.
 pub fn rim(room: f32) -> Vec<Range<f32>> {
-    vec![0. ..AIM * room]
+    vec![0. ..(AIM[0] * room).max(AIM[1])]
 }
 
 /// Borders and marks. `scale`: pixels per unit, [`crate::Camera::scale`], for all that is wider than one pixel. `open`:
