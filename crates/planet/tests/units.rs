@@ -107,7 +107,7 @@ fn the_heads_of_a_squad_are_whole_on_every_camera() {
     const FRAME: Frame = Frame { width: 260, height: 563, above: 0., below: 0., point: 2. };
     let tiles = open(4).tiles;
     let front = tiles.iter().max_by(|a, b| a.ground.up[2].total_cmp(&b.ground.up[2])).unwrap().id;
-    let mut globes = [Pose::Ready(0), Pose::Out { done: false }].map(|pose| {
+    let mut globes = [Pose::Ready(0), Pose::Out { done: false, picture: 2 }].map(|pose| {
         let mut stands = vec![Stand { kind: Kind::Empty, side: 0, unit: None }; 162];
         stands[front] = Stand { kind: Kind::Empty, side: 1, unit: Some(Unit { rank: 3, pose }) };
         Globe::of(4, stands, Races::default()).with_squads()

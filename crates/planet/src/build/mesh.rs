@@ -206,7 +206,8 @@ impl Maker {
     pub(super) fn head(&mut self, feet: Point3, neck: Point3, rank: u8, stance: &Stance) {
         let [feet, neck] = [feet, neck].map(|p| small(self.ground.at(p)));
         let (state, floats) = (stance.state(), stance.floats as f32);
-        self.mesh.heads.push(Head { feet, neck, tile: self.tile, rank, state, floats });
+        let (wide, sunk) = (1. + stance.wide as f32, stance.sunk as f32);
+        self.mesh.heads.push(Head { feet, neck, tile: self.tile, rank, state, floats, wide, sunk });
     }
 
     /// A direction in the frame of the tile as one in space.

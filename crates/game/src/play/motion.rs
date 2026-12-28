@@ -9,6 +9,7 @@ use kit::sprite::Sheet;
 use kit::store::{Stock, store};
 use kit::{Picture, Tone, motion};
 use planet::Frame;
+use planet::build::acts::pictures;
 use planet::build::marks::Marks;
 use planet::build::moving::{LEAVES, Move};
 use planet::build::world::{Pose, Unit};
@@ -26,6 +27,10 @@ const BEAT: f64 = 12.;
 const LONGEST: u32 = 12;
 /// Pictures for the whole way of a unit. What it takes breaks while it comes near.
 const WALK: u32 = 6;
+/// In this picture of the way the strike lands, and the one who is struck begins to fall.
+const STRIKES: u32 = 3;
+const LOST: Pose = Pose::Breaking { done: false, picture: 0 };
+const GONE: Pose = Pose::Out { done: false, picture: 0 };
 /// Less motion: the end is there at once and flashes for so many pictures.
 const FLASH: u32 = 2;
 /// One hop of the ore that a harvest brings.
@@ -82,14 +87,14 @@ impl Motion {
         for event in events {
             let (tiles, long) = match event {
                 Event::Moved { to, .. } => (vec![*to], WALK),
-                Event::Taken { at, .. } | Event::Cleared { at, .. } => (vec![*at], 3),
-                Event::BaseTaken { at, .. } | Event::Claimed { at, .. } | Event::Ranked { at, .. } => {
-                    (vec![*at], 4)
-                }
-                Event::Made { at, what: Purchase::Unit, .. } => (vec![*at], 4),
+                Event::Cleared { at, .. } => (vec![*at], 3),
+                Event::BaseTaken { at, .. } | Event::Claimed { at, .. } => (vec![*at], 4),
+                Event::Taken { at, .. } => (vec![*at], pictures(LOST)),
+                Event::Ranked { at, .. } => (vec![*at], pictures(Pose::Growing(0))),
+                Event::Made { at, what: Purchase::Unit, .. } => (vec![*at], pictures(Pose::Rising(0))),
                 Event::Joined { gone, .. } => (vec![*gone], 4),
                 Event::Fell { tiles, .. } => (tiles.clone(), 3),
-                Event::Dark { at, .. } => (vec![*at], 5),
+                Event::Dark { at, .. } => (vec![*at], pictures(GONE)),
                 Event::BaseMoved { to: at, .. }
                 | Event::BaseFounded { at, .. }
                 | Event::Made { at, .. }
@@ -104,6 +109,7 @@ impl Motion {
             };
             let from = match event {
                 Event::Moved { .. } => 0,
+                Event::Taken { .. } if strikes => STRIKES,
                 _ if strikes => WALK - long,
                 _ => {
                     let free = tiles.iter().filter_map(|at| free.get(at)).fold(start, |a, b| a.max(*b));
@@ -174,10 +180,11 @@ impl Motion {
         let units = |state: &State| state.tiles.iter().filter(|tile| tile.unit.is_some()).count();
         let sold = units(before) > units(after);
         for (at, (old, now)) in before.tiles.iter().zip(&after.tiles).enumerate() {
+            let sinks = sold && old.unit.is_some() && now.unit.is_none();
             let made = matches!(old.cover, Cover::Panels | Cover::Drill | Cover::Tower | Cover::High);
             let built = made && old.cover != now.cover;
-            if built || sold && old.unit.is_some() && now.unit.is_none() {
-                new.long = 4;
+            if built || sinks {
+                new.long = if sinks { pictures(Pose::Rising(0)) } else { 4 };
                 new.acts.push(Act { what: What::Undone(at), from: 0, to: new.long });
             }
         }
@@ -257,7 +264,7 @@ impl Motion {
             match &act.what {
                 What::Undone(at) if act.to <= picture => state.tiles[*at] = self.after.tiles[*at],
                 What::Undone(at) => {
-                    let left = 3 - (picture - act.from) as u8;
+                    let left = (act.to - 1 - picture) as u8;
                     if self.after.tiles[*at].unit.is_none()
                         && let Some(unit) = state.tiles[*at].unit.take()
                     {
@@ -293,9 +300,7 @@ impl Motion {
             }
             Event::Dark { at, unit } => {
                 state.tiles[at].unit = None;
-                let done = unit.acted;
-                let pose =
-                    if i < 2 { Pose::Out { done } } else { Pose::Breaking { done, picture: i as u8 - 2 } };
+                let pose = Pose::Out { done: unit.acted, picture: i as u8 };
                 moves.push(stand(at, unit.rank, pose));
             }
             Event::Claimed { at, .. } => {
@@ -422,11 +427,11 @@ const TAKE: Option<Command> = Some(Command::Move { from: 1, to: 2 });
 const EVENTS: [Shown; 13] = [
     ("red 1-3\nred rank2 1", Some(Command::Move { from: 1, to: 3 }), [1, 2, 3, 4]),
     ("red 1\nred rank1 1", TAKE, [5, 6, 7, 10]),
-    ("red 1 2\nstore 0 9 9", Some(Command::Unit(2)), [0, 1, 2, 3]),
+    ("red 1 2\nstore 0 9 9", Some(Command::Unit(2)), [1, 4, 7, 10]),
     ("red 1-3 5\npanels 3\nstore 0 9 9", Some(Command::Panels(2)), [0, 2, 3, 5]),
     ("red 1-3 5\nstore 0 9 9", Some(Command::Drill(2)), [1, 2, 3, 5]),
     ("red 1-3 5\ndrill 2", None, [0, 1, 2, 3]),
-    ("red 1-3 5\nred rank2 2\nstore 0 9 9", Some(Command::Rank(2)), [0, 1, 2, 3]),
+    ("red 1-3 5\nred rank2 2\nstore 0 9 9", Some(Command::Rank(2)), [1, 4, 7, 10]),
     ("red 1 5\nyellow 2 3\nbase 3\nred rank2 1\nyellow rank1 2", TAKE, [2, 3, 4, 5]),
     ("red 1 2\nred rank3 2@0 1@1", Some(Command::End), [0, 2, 3, 4]),
     ("red 1 5\nyellow 2 3 6 15\nbase 2\nred rank3 1", TAKE, [6, 7, 8, 10]),

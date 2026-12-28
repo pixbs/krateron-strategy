@@ -150,9 +150,9 @@ impl ShadowMap {
 
     /// A head throws a round shadow, as a ball does.
     fn round(&mut self, sight: &Sight, head: &Head) {
-        let radius = Head::RADIUS * sight.big;
+        let radius = Head::RADIUS * sight.big * head.wide;
         let up = sight.tiles[usize::from(head.tile)].up;
-        let at = self.place(sight.grown(head.neck, head.feet) + up * radius);
+        let at = self.place(sight.grown(head.neck, head.feet) + up * radius * (1. - 2. * head.sunk));
         let reach = radius * self.scale;
         let mut row = fill(self.width, &mut self.cells);
         for y in floor(at.y - reach + 0.5).max(0)..floor(at.y + reach + 0.5).min(self.height) {

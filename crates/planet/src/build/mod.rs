@@ -43,7 +43,7 @@ pub struct Globe {
     squads: bool,
     acts: Acts,
     /// How they stand in the last picture.
-    stances: Vec<(usize, [Stance; 3])>,
+    stances: Vec<(usize, u8, [Stance; 3])>,
     /// What is shown is on the way from one state to the next.
     passing: bool,
     world: World,
@@ -171,9 +171,7 @@ impl Globe {
     fn set(&mut self, stands: Vec<Stand>, marks: Marks, moves: Vec<Move>, passing: bool) {
         let below = |s: &Stand| (s.kind, s.side);
         let same = stands.iter().map(below).eq(self.stands.iter().map(below)) && (passing || !self.passing);
-        for (id, (now, before)) in stands.iter().zip(&self.stands).enumerate().filter(|_| self.squads) {
-            self.acts.change(id, [before.unit, now.unit]);
-        }
+        self.acts.change([&self.stands, &stands], &moves);
         for (site, stand) in self.world.sites.iter_mut().zip(&stands) {
             site.unit = stand.unit;
         }
@@ -282,7 +280,7 @@ impl Globe {
             if !self.squads {
                 units::units(&self.world, &mut self.top);
             }
-            moving::top(&self.world, &mut self.top, &self.moves, camera.right);
+            moving::top(&self.world, &mut self.top, &self.moves, camera.right, self.squads);
             units::squads(&self.world, &mut self.top, &self.stances);
             lift::lift(&mut self.top.mesh, &self.planet.tiles);
         }
@@ -338,8 +336,8 @@ impl Globe {
     pub fn top(&self, id: usize) -> Option<[i32; 2]> {
         let camera = self.camera.as_ref()?;
         let (size, times) = (camera.size, camera.times());
-        if let Some((_, stances)) = self.stances.iter().find(|(at, _)| *at == id) {
-            let tops = units::tops(&self.world, id, self.world.sites[id].unit?.rank, stances);
+        if let Some((_, rank, stances)) = self.stances.iter().find(|(at, ..)| *at == id) {
+            let tops = units::tops(&self.world, id, *rank, stances);
             let place = |[x, y, z]: Point3| self.pixel(id, [x, y, z * f64::from(camera.big())]);
             let (heads, spears): (Vec<_>, Vec<_>) = (
                 tops[0].into_iter().filter_map(place).collect(),

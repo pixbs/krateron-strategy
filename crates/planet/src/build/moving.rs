@@ -307,7 +307,7 @@ const TAIL: f64 = 0.3;
 const PIECES: usize = 6;
 
 /// What moves on top of the ground. `right`: that of the picture, for a unit walks to the left or to the right.
-pub(super) fn top(world: &World, maker: &mut Maker, moves: &[Move], right: Vec3) {
+pub(super) fn top(world: &World, maker: &mut Maker, moves: &[Move], right: Vec3, squads: bool) {
     for step in moves {
         match step {
             Move::Claim { at, share } => claim(world, maker, *at, *share),
@@ -335,7 +335,9 @@ pub(super) fn top(world: &World, maker: &mut Maker, moves: &[Move], right: Vec3)
                 let at = small(add(at, mul(unit(at), up)));
                 maker.mesh.stamps.push(Stamp { at, tile: way[i] as u16, sizes });
             }
-            Move::Stand { at, unit } => units::unit(world, maker, *at, *unit),
+            // a squad is drawn with all others
+            Move::Stand { at, unit } if !squads => units::unit(world, maker, *at, *unit),
+            Move::Stand { .. } => {}
             Move::Rise { .. } | Move::Fall { .. } | Move::Dark { .. } => {}
         }
     }

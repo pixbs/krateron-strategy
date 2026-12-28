@@ -9,7 +9,9 @@ use kit::key::{self, Form, Key, Touch};
 use kit::sprite::{Look, Paint, Sheet, Sprite};
 use kit::store::{Stock, store};
 use kit::{Picture, Tone, motion, plate, text};
+use planet::build::acts::pictures;
 use planet::build::marks::Marks;
+use planet::build::moving::Move;
 use planet::build::sphere::{Point3, sphere, tile_at};
 use planet::build::world::{Kind, Pose, Races, Stand, Unit};
 use planet::{Globe, View};
@@ -35,6 +37,9 @@ const PARTS: &[Scene] = &[
     ("squads", || Box::new(Squads::new(1., OPEN, open_land))),
     ("squads-far", || Box::new(Squads::new(0., OPEN, open_land))),
     ("squads-tiles", || Box::new(Squads::new(1., BUILT, built))),
+    ("squads-bought", || Box::new(Still(|picture| strips(picture, &[(1, Pose::Rising)])))),
+    ("squads-rank", || Box::new(Still(|picture| strips(picture, &[(2, Pose::Growing), (3, Pose::Growing)])))),
+    ("squads-lost", || Box::new(Still(|picture| strips(picture, &[(3, struck), (3, dark)])))),
     ("character-ring", || Moods::of(Who::Ring)),
     ("character-pilot", || Moods::of(Who::Pilot)),
     ("character-hood", || Moods::of(Who::Hood)),
@@ -172,6 +177,63 @@ impl Place for Squads {
 
     fn controls(&self, _shared: &Shared) -> Vec<Control> {
         Vec::new()
+    }
+}
+
+fn struck(picture: u8) -> Pose {
+    Pose::Breaking { done: false, picture }
+}
+
+fn dark(picture: u8) -> Pose {
+    Pose::Out { done: false, picture }
+}
+
+/// A rank and what happens to it, picture by picture.
+type Strip = (u8, fn(u8) -> Pose);
+
+/// Of each strip all pictures one after the other, the last one is what it leads to.
+fn strips(picture: &mut Picture, all: &[Strip]) {
+    const N: usize = 3;
+    /// Pixels of a moment, and of the planet it is cut from.
+    const CELL: [i32; 2] = [64, 68];
+    const WHOLE: i32 = 236;
+    let size = WHOLE as usize;
+    let frame = planet::Frame { width: size, height: size, above: 0., below: 0., point: 1.5 };
+    let view = View { lon: EAST, lat: SOUTH, zoom: 1. };
+    let tiles = sphere(N);
+    let [east, north] = [EAST, 14_f64].map(f64::to_radians);
+    let at = tile_at(&tiles, [north.cos() * east.sin(), north.sin(), north.cos() * east.cos()], None).id;
+    let row = (picture.width as i32 / CELL[0]).max(1);
+    let mut top = 0;
+    for &(rank, pose) in all {
+        let mut stands = vec![Stand { kind: Kind::Empty, side: 0, unit: None }; tiles.len()];
+        stands[at].side = 1;
+        let mut globe = Globe::of(N, stands.clone(), Races::default()).with_squads();
+        let long = pictures(pose(0)) as u8;
+        for i in 0..=long {
+            let unit = Unit { rank, pose: pose(i) };
+            if i < long {
+                globe.play(stands.clone(), Marks::default(), vec![Move::Stand { at, unit }]);
+            } else {
+                let after = match unit.pose {
+                    Pose::Rising(_) => Some(Pose::Ready(0)),
+                    Pose::Growing(_) => Some(Pose::Done),
+                    _ => None,
+                };
+                stands[at].unit = after.map(|pose| Unit { rank, pose });
+                globe.show(stands.clone(), Marks::default());
+            }
+            let whole = globe.paint(view, frame, f32::from(i) / 12., false, false);
+            let [x, y] = globe.at(at, 0.).expect("it lies in the middle");
+            let i = i32::from(i);
+            let to = [i % row * CELL[0], top + i / row * CELL[1]];
+            for (dx, dy) in (0..CELL[1] - 1).flat_map(|dy| (0..CELL[0] - 1).map(move |dx| (dx, dy))) {
+                if let Some(tone) = whole.at(x + dx - CELL[0] / 2, y + dy - CELL[1] * 2 / 3) {
+                    picture.set(to[0] + dx, to[1] + dy, tone);
+                }
+            }
+        }
+        top += (i32::from(long) / row + 1) * CELL[1] + 8;
     }
 }
 

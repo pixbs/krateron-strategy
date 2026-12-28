@@ -11,7 +11,7 @@
 use std::collections::HashMap;
 use std::sync::LazyLock;
 
-use super::acts::{Part, Stance};
+use super::acts::{Part, Stance, pictures};
 use super::city::seen;
 use super::materials::Stuff;
 use super::mesh::{Maker, Top};
@@ -154,6 +154,10 @@ pub fn units(world: &World, maker: &mut Maker) {
 }
 
 pub(super) fn unit(world: &World, maker: &mut Maker, id: usize, unit: Unit) {
+    // three pictures of the fall are drawn, then nothing is left
+    if matches!(unit.pose, Pose::Breaking { picture: 3.., .. } | Pose::Out { picture: 5.., .. }) {
+        return;
+    }
     maker.on(&world.tiles[id]).stamp(spot(world, id), drawings(unit));
 }
 
@@ -380,29 +384,40 @@ fn side(line: &'static str) -> Side {
 }
 
 /// Every unit as a squad on its tile, looking to the front right, each figure in its stance.
-pub fn squads(world: &World, maker: &mut Maker, stances: &[(usize, [Stance; 3])]) {
-    for (id, stances) in stances {
-        let Some(Unit { rank, .. }) = world.sites[*id].unit else { continue };
+pub fn squads(world: &World, maker: &mut Maker, stances: &[(usize, u8, [Stance; 3])]) {
+    for (id, rank, stances) in stances {
         maker.on(&world.tiles[*id]);
         for (feet, stance) in squad(world, *id).into_iter().zip(stances) {
-            figure(maker, feet, rank, stance);
+            figure(maker, feet, *rank, stance);
         }
     }
 }
 
 fn figure(maker: &mut Maker, feet: Feet, rank: u8, stance: &Stance) {
+    if stance.away {
+        return;
+    }
+    let rank = rank - u8::from(stance.before);
     let [x, y, z] = feet.at;
     let place = |[f, l, up]: Point3| {
         let [east, north] = ahead(turned([f, l], feet.turned));
         [x + east, y + north, z + up]
     };
     maker.head(feet.at, place(stance.neck(NECK * PIXEL[1])), rank, stance);
+    if stance.small >= 1. {
+        return;
+    }
     let rank = char::from(b'0' + rank);
     for side in FIGURE.iter().filter(|side| side.ranks.contains(rank)) {
         let points: Vec<Point3> =
             side.points.iter().map(|(p, follows)| place(stance.place(side.part, *p, *follows))).collect();
         let top = Top { only: side.only, mid: Some(feet.at), ..Top::default() };
-        maker.face(&points, side.stuff, top);
+        let stuff = match side.stuff {
+            Stuff::Coat | Stuff::Black if stance.glows => Stuff::Blaze,
+            _ if stance.glows => Stuff::Light,
+            stuff => stuff,
+        };
+        maker.face(&points, stuff, top);
     }
 }
 
@@ -417,13 +432,16 @@ pub(super) fn tops(world: &World, id: usize, rank: u8, stances: &[Stance; 3]) ->
 /// The large, the near and the far drawing of a unit.
 pub(super) fn drawings(Unit { rank, pose }: Unit) -> [&'static Drawing; 3] {
     let lies = |done| if done { "done" } else { "ready" };
+    // of these there are four drawings
+    let fourth = |i: u8| u32::from(i) * 4 / pictures(pose);
     sizes(&match pose {
         Pose::Ready(i) => format!("{rank}-ready-{i}"),
         Pose::Done => format!("{rank}-done-0"),
         Pose::Walking(i) => format!("{rank}-walk-{i}"),
-        Pose::Rising(i) => format!("{rank}-rising-{i}"),
-        Pose::Growing(i) => format!("{rank}-growing-{i}"),
-        Pose::Out { done } => format!("{rank}-{}-out", lies(done)),
+        Pose::Rising(i) => format!("{rank}-rising-{}", fourth(i)),
+        Pose::Growing(i) => format!("{rank}-growing-{}", fourth(i)),
+        Pose::Out { done, picture: 0 | 1 } => format!("{rank}-{}-out", lies(done)),
+        Pose::Out { done, picture } => format!("{rank}-{}-breaking-{}", lies(done), picture - 2),
         Pose::Breaking { done, picture } => format!("{rank}-{}-breaking-{picture}", lies(done)),
     })
 }

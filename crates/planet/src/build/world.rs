@@ -61,15 +61,16 @@ pub enum Pose {
     Ready(u8),
     Done,
     Walking(u8),
-    /// Coming out of the snow, pictures 0 to 3.
+    /// Bought. The number is that of the picture; [`super::acts::pictures`] says how many there are.
     Rising(u8),
-    /// A new horn comes out beside the light, pictures 0 to 3. The rank is the new one.
+    /// A rank higher. The rank is the new one.
     Growing(u8),
-    /// Without its light, as it stood or lay.
+    /// Lost for want of energy.
     Out {
         done: bool,
+        picture: u8,
     },
-    /// Its columns fall apart, pictures 0 to 2.
+    /// Lost to a rival.
     Breaking {
         done: bool,
         picture: u8,
