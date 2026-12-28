@@ -6,9 +6,8 @@ use super::materials::{Stuff, materials};
 use super::mesh::{Maker, Stroke, Top};
 use super::run::{self, Goes};
 use super::sphere::{Point2, Point3, add, clip, dot, length, lerp, mul, tile_at, unit};
-use super::units::{self, spot};
-use super::world::{Kind, Pose, Unit, World, small};
-use crate::{Colour, Line, Mesh, Only, Stamp, Vec3};
+use super::world::{Kind, Unit, World, small};
+use crate::{Colour, Line, Mesh, Only, Vec3};
 
 /// Tiles by their ids; `share` runs from 0 to 1.
 #[derive(Clone, Debug, PartialEq)]
@@ -307,40 +306,15 @@ const HIGH: f64 = 0.08;
 const TAIL: f64 = 0.3;
 const PIECES: usize = 6;
 
-/// What moves on top of the ground. `right`: that of the picture, for a unit walks to the left or to the right.
-pub(super) fn top(world: &World, maker: &mut Maker, moves: &[Move], right: Vec3, squads: bool) {
+/// What moves on top of the ground.
+pub(super) fn top(world: &World, maker: &mut Maker, moves: &[Move]) {
     for step in moves {
         match step {
             Move::Claim { at, share } => claim(world, maker, *at, *share),
             Move::Fly { from, to, side, share } => fly(world, maker, [*from, *to], *side, *share),
-            Move::Walk { .. } if squads => run::squad(world, maker, moves, step),
-            Move::Walk { way, rank, picture, goes } => {
-                let feet: Vec<Point3> = way
-                    .iter()
-                    .map(|id| {
-                        let [x, y] = spot(world, *id);
-                        world.tiles[*id].ground.at([x, y, 0.])
-                    })
-                    .collect();
-                let gone = goes.share(way.len(), *picture) * (way.len() - 1) as f64;
-                let i = (gone as usize).min(way.len().saturating_sub(2));
-                let (from, to) = (feet[i], feet[(i + 1).min(way.len() - 1)]);
-                let left = small(to).dot(right) < small(from).dot(right);
-                let picture = if left { 5 - picture % 6 } else { picture % 6 };
-                let flies = way.get(i + 1).is_some_and(|to| !world.tiles[way[i]].beside.contains(to));
-                let pose = if flies { Pose::Ready(0) } else { Pose::Walking(picture) };
-                let sizes = units::drawings(Unit { rank: *rank, pose });
-                let part = gone - i as f64;
-                let ends = [i, (i + 1).min(way.len() - 1)].map(|i| world.tiles[way[i]].ground.up);
-                let up = if flies { arc(world, ends, part) } else { 0. };
-                let at = lerp(from, to, part);
-                let at = small(add(at, mul(unit(at), up)));
-                maker.mesh.stamps.push(Stamp { at, tile: way[i] as u16, sizes });
-            }
-            // a squad is drawn with all others
-            Move::Stand { at, unit } if !squads => units::unit(world, maker, *at, *unit),
-            Move::Stand { .. } => {}
-            Move::Rise { .. } | Move::Fall { .. } | Move::Dark { .. } => {}
+            Move::Walk { .. } => run::squad(world, maker, moves, step),
+            // a squad that stands is drawn with all others
+            Move::Rise { .. } | Move::Fall { .. } | Move::Dark { .. } | Move::Stand { .. } => {}
         }
     }
 }

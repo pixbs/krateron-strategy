@@ -55,12 +55,11 @@ impl Race {
     }
 }
 
-/// Which drawing of a unit; the number is that of the picture.
+/// What a unit does.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Pose {
-    Ready(u8),
+    Ready,
     Done,
-    Walking(u8),
     /// Bought. The number is that of the picture; [`super::acts::pictures`] says how many there are.
     Rising(u8),
     /// A rank higher. The rank is the new one.

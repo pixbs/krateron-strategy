@@ -11,6 +11,8 @@ Approved: the figures, the three armours, the full heads. Shown to the owner and
 | `page/figure.js` | The solids of the figure, the head, all movement. **The source** |
 | `page/squads.js` | Where a squad is and what it does: turns, runs, waits |
 | `figure.json` | The solids as numbers, written from `figure.js` |
+| `shapes.py` | Writes `crates/planet/shapes/squads.txt`, the figure of the game |
+| `signs.py` | Writes `crates/kit/sprites/units.txt`, the squads on a plain tile |
 | `look/` | Pictures, written from the page |
 | `page/look.js` | Writes `look/` and `figure.json` |
 | `page/` the rest | `engine.js` (draws the squads), `paint.js` (nothing leans to the viewer), `main.js` and `index.html`: changed from `art/planet-js`. All else of the planet is loaded from there |
@@ -139,9 +141,7 @@ From above: `idle`, `run`, `strike`, `rank-up`, `bought`, `lost`, `done`. From s
 
 ## Not solved
 
-- **Time.** The run has the pace of the game for one tile. But the game gives half a second for the whole way, also for three tiles. Strike, bought and lost take longer than the one second the game allows.
-- **Other tiles.** A squad was only drawn in the middle of open land. Not tried: beside a base, a drill, a tower, on panels, in spires. It needs far more room than a strider: 8.3 units around its middle.
-- **Processor.** The page uses the graphics card. The painter of the game does not. Its time for the squads is not measured.
+- What was open here for the time, other tiles and the processor is solved in the game: `docs/engine.md`.
 - **Far away on a phone** two and three lines are hard to tell apart. The armour and the size of the shield help more than the lines.
 - **From behind** rank 3 loses its shield from sight. The second plate, the edge of the shield and the lines are left.
 - **Not drawn:** crossing water, going dark for want of energy as something else than lost, the small pictures for the columns.

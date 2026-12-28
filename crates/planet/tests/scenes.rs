@@ -4,10 +4,9 @@
 mod load;
 
 use std::path::Path;
-use std::sync::LazyLock;
 
 use load::{Shot, World, shot, stand, world};
-use planet::{Colour, Drawing, Mesh, Painter, Scene, Stamp};
+use planet::{Painter, Scene};
 
 /// Pixels that may differ, in per cent. Without any shadow a picture differs by .16 to .57, so 1 would prove nothing.
 const LIMIT: f64 = 0.05;
@@ -66,36 +65,4 @@ fn a_tap_finds_the_tile_under_it() {
         let nearest = (0..42).max_by(|a, b| high(a).total_cmp(&high(b))).unwrap();
         assert_eq!(painter.pick(240, 150), Some(nearest as u16), "the middle of the picture");
     });
-}
-
-#[test]
-fn a_stamp_is_there_by_day_and_night_but_not_behind_the_planet() {
-    static STONE: LazyLock<Drawing> =
-        LazyLock::new(|| Drawing { from: [0, 6], width: 1, pixels: vec![Some(Colour::Glacier)] });
-    let (world, shot) = open("4-whole");
-    let (camera, detail) = stand(&shot, &world.planet);
-    let [ground, sea, _] = &world.layers;
-    let mut painter = Painter::default();
-    let mut draw = |stamps| {
-        let top = Mesh { stamps, ..Mesh::default() };
-        let layers = [ground, sea, &top];
-        painter.draw(&Scene {
-            planet: &world.planet,
-            layers,
-            camera: &camera,
-            detail: &detail,
-            time: 0.,
-            glow: false,
-        })
-    };
-    let bare = draw(Vec::new());
-    let mut seen = [0; 2];
-    for (id, tile) in world.planet.tiles.iter().enumerate() {
-        let picture = draw(vec![Stamp { at: tile.mid, tile: id as u16, sizes: [&STONE; 3] }]);
-        let there = picture.tones != bare.tones;
-        let front = tile.up.dot((camera.eye - tile.mid).unit()) > 0.;
-        assert!(front || !there, "tile {id} lies behind the planet");
-        seen[usize::from(tile.up.dot(camera.sun) < 0.15)] += usize::from(there);
-    }
-    assert!(seen.iter().all(|count| *count > 0), "by day and by night: {seen:?}");
 }

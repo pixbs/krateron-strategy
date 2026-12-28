@@ -19,7 +19,7 @@ The first planet was a web page, `art/planet-js`, plain JavaScript with WebGL2. 
 | `sight` | Everything about a tile in this picture |
 | `raster`, `solid` | Triangles; which face each pixel shows; needles, figures of a squad |
 | `shadow`, `look` | The view of the sun; the tone of each face that is seen |
-| `steps`, `lines` | Tones, ink, finish, air, night; the thin grid of tiles, lines, windows, drawings that stand on a tile |
+| `steps`, `lines` | Tones, ink, finish, air, night; the thin grid of tiles, lines, windows, the heads of figures |
 | `maths` | Own `sin`, `cos`, `power`, `hash`: those of the system differ from machine to machine |
 
 ## The builders, one issue each
@@ -48,7 +48,7 @@ The first planet was a web page, `art/planet-js`, plain JavaScript with WebGL2. 
 - A builder's faces, compared by material with the list in `n.mesh`: same order, 1e-3 units apart at most.
 - One builder at a time in place of the file's faces: the pictures stay within .05 %. Without any shadow at all only .16 to .57 % differ, so a softer limit proves nothing.
 - More scenes: `node art/planet-js/dump/dump.mjs <folder>`.
-- The original in a browser: serve `art/planet-js`, open `?demo=2`, 3, 4 or 6, with `&family=b-striders` for units.
+- The original in a browser: serve `art/planet-js`, open `?demo=2`, 3, 4 or 6. It has no units.
 
 ## Speed
 

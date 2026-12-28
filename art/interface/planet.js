@@ -21,8 +21,8 @@ Planet.marks = (world, mesh, {chosen = -1, ring = [], walk = [], side = 1} = {})
   for (const i of walk) { mesh.on(T[i]); for (const r of [.4, .9, 1.4]) loop(mesh, ngon(6, r, 0, 0, 30), "shade"); }
   if (chosen >= 0) { mesh.on(T[chosen]); loop(mesh, inset(T[chosen].poly, 1.9), "night"); loop(mesh, inset(T[chosen].poly, 2.7), "night"); }
 };
-/** Where the head of a unit is: above the spot its feet stand on (units.js). */
-const head = (t, unit, pose, spot, ppu) => { const kit = Planet.data["units-e-stacks.json"], [east, south] = kit.spots[t.kind], e = t.kind === "town" ? east*kit.yard[t.variant] : east, s = t.size, [x, y] = spot(new Planet.Mesh().on(t).at([(e*C30 + south*Planet.S30)*s, (e*Planet.S30 - south*C30)*s, 0])); return [x, y - kit[ppu >= kit.near_from ? "near" : "far"][unit - 1][pose][0].y]; };
+/** Where the head of a unit would be: this model draws none. */
+const head = (t, spot, ppu) => { const [x, y] = spot(mul(t.c, Planet.R)); return [x, y - (ppu >= 2.2 ? 24 : 12)]; };
 // ---------------------------------------------------------------- states
 const blank = n => Planet.sphere(n).map(t => ({c: t.c, nb: t.nb, land: false, cover: "none", owner: 0, unit: 0}));
 /** Places are longitude and latitude; each takes the nearest free tile of land. */
@@ -56,7 +56,7 @@ const view = (w, h, {state, above = 0, below = 0, marks = {}, look = {}, time = 
   if (view.n !== state.n) { box(40, 40); e.insets = [0, 0]; Planet.setState(state); Planet.setMarks({}); Planet.show({zoom: 0, time}); e.step(99); view.n = state.n; }          // small first: the engine keeps which tiles are near from the planet before
   box(w, h); e.insets = [above, below]; Object.assign(e.view, state.start, {zoom: 0}, look); Planet.setState(state); Planet.setMarks(marks); Planet.show({time}); e.step(99); Planet.setMarks(marks); e.draw(); const a = e.art(), {ids} = e.map(), p = new Kit.Picture(w, h); p.t.set(a.data);
   const c = Planet.camera(e.view, w, h, {at: [0, 0]}, true, [above, below]), M = Planet.lens(c), spot = q => { const k = M[3]*q[0] + M[7]*q[1] + M[11]*q[2] + M[15], x = (M[0]*q[0] + M[4]*q[1] + M[8]*q[2] + M[12])/k, y = (M[1]*q[0] + M[5]*q[1] + M[9]*q[2] + M[13])/k; return [Math.round((x + 1)/2*w), Math.round((1 - y)/2*h)]; };
-  const T = e.world.tiles; return Object.assign(p, {ids, spot, ppu: c.ppu, front: i => dot(T[i].c, c.toward), at: (i, up = 0) => spot(mul(T[i].c, Planet.R + up)), roof: i => { const [x] = spot(mul(T[i].c, Planet.R)); let y = 0; while (y < h && ![-6, -3, 0, 3, 6].some(d => ids[y*w + x + d] === i)) y++; return [x, y]; }, top: i => T[i].unit ? head(T[i], T[i].unit, state.tiles[i].idle ? "done" : "ready", spot, c.ppu) : null});
+  const T = e.world.tiles; return Object.assign(p, {ids, spot, ppu: c.ppu, front: i => dot(T[i].c, c.toward), at: (i, up = 0) => spot(mul(T[i].c, Planet.R + up)), roof: i => { const [x] = spot(mul(T[i].c, Planet.R)); let y = 0; while (y < h && ![-6, -3, 0, 3, 6].some(d => ids[y*w + x + d] === i)) y++; return [x, y]; }, top: i => T[i].unit ? head(T[i], spot, c.ppu) : null});
 };
 Object.assign(globalThis, {World: {make, level, realm, sums, reach, view}});
 })();

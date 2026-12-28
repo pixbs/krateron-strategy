@@ -78,7 +78,7 @@ pub fn state(text: &str) -> world::World {
             other => panic!("nothing is called {other}"),
         };
         let rank = number(line[2]) as u8;
-        let unit = (rank > 0).then_some(Unit { rank, pose: Pose::Ready(0) });
+        let unit = (rank > 0).then_some(Unit { rank, pose: Pose::Ready });
         Stand { kind, side: number(line[1]) as u8, unit }
     };
     let stands: Vec<Stand> = lines.iter().map(stand).collect();
@@ -174,7 +174,7 @@ fn mesh(b: &mut Bytes) -> Mesh {
     });
     let count = b.u32() as usize;
     let panes = b.list(count, |b| Pane { at: b.vec3(), normal: b.vec3(), tile: b.u16() });
-    Mesh { points, faces, lines, panes, stamps: Vec::new(), heads: Vec::new(), runs: Runs::default() }
+    Mesh { points, faces, lines, panes, heads: Vec::new(), runs: Runs::default() }
 }
 
 pub fn shot(file: &[u8]) -> Shot {

@@ -35,7 +35,7 @@ const PAGES: [Page; 8] = [
     },
     Page {
         name: "Units",
-        text: "Rank 1, one pipe, takes empty land, a rival's too. Rank 2, two pipes, takes rank 1, drills \
+        text: "Rank 1, one line, takes empty land, a rival's too. Rank 2, two lines, takes rank 1, drills \
                and bases. Rank 3 takes towers too, and every unit.",
         from: &[31],
     },

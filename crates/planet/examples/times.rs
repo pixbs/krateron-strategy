@@ -9,7 +9,7 @@ mod load;
 use planet::build::acts::Acts;
 use planet::build::materials::materials;
 use planet::build::mesh::Maker;
-use planet::build::units::{squads, units};
+use planet::build::units::squads;
 use planet::build::world::{Kind, Pose, Race, Stand, Unit, World};
 use planet::*;
 
@@ -75,12 +75,10 @@ fn main() {
         squads(world, maker, &Acts::default().stances(world, Some(time)));
     };
     let state = manned();
-    let crowds = [("striders", crowd(&state, units)), ("squads  ", crowd(&state, |w, m| breathe(w, m, 0.)))];
+    let world = crowd(&state, |world, maker| breathe(world, maker, 0.));
     for ((zoom, view), most) in [(0., "whole"), (1., "near ")].into_iter().zip(most[2]) {
-        for (name, world) in &crowds {
-            let line = report(world, zoom, most, |turn| [10. * turn - 5., -5.]);
-            outside::say(&format!("n4 {view} {UNITS} {name} {line}"));
-        }
+        let line = report(&world, zoom, most, |turn| [10. * turn - 5., -5.]);
+        outside::say(&format!("n4 {view} {UNITS} squads {line}"));
     }
     let mut maker = Maker::default();
     let build = |picture: usize| {
@@ -141,7 +139,7 @@ fn manned() -> World {
     open.sort_by_key(far);
     state.sites.iter_mut().for_each(|site| site.unit = None);
     for (i, id) in open.into_iter().take(UNITS).enumerate() {
-        state.sites[id].unit = Some(Unit { rank: i as u8 % 3 + 1, pose: Pose::Ready(0) });
+        state.sites[id].unit = Some(Unit { rank: i as u8 % 3 + 1, pose: Pose::Ready });
     }
     state
 }
@@ -150,12 +148,10 @@ fn crowd(state: &World, build: impl Fn(&World, &mut Maker)) -> load::World {
     let mut world = load::world(PLANETS[2].1);
     let mut maker = Maker::default();
     build(state, &mut maker);
-    world.layers[2].stamps.clear();
     let (all, new) = (&mut world.layers[2], maker.mesh);
     let shift = all.points.len() as u32;
     all.points.extend(new.points);
     all.faces.extend(new.faces.into_iter().map(|face| Face { first: face.first + shift, ..face }));
-    all.stamps.extend(new.stamps);
     all.heads.extend(new.heads);
     world.planet.materials = materials();
     world

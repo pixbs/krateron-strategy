@@ -3,8 +3,8 @@
 const P = "../planet-js/", get = (f, kind = "json") => fetch(f, {cache: "no-store"}).then(r => r.ok ? r[kind]() : null), script = src => new Promise((r, e) => { const s = document.createElement("script"); s.src = src; s.onload = r; s.onerror = e; document.body.append(s); });
 globalThis.SPRITES = Object.fromEntries(await Promise.all(["letters", "letters-big", "signs", "signs-big", "tiles", "title", "units"].map(async n => [n, await get(`../../crates/kit/sprites/${n}.txt`, "text")])));
 globalThis.LEVELS = await get("levels.json"); globalThis.BOARDS = await get("../../tests/golden/boards.json");
-const striders = await get(P + "units-b-striders.json"); globalThis.Planet = {data: {"kit.json": await get(P + "kit.json"), "units-e-stacks.json": striders}};
-for (const f of ["geo", "world", "net", "land", "sea", "fields", "woods", "city", "units", "marks", "air", "paint", "engine", "controls"]) await script(P + f + ".js"); await script("kit.js"); await script("planet.js");
+globalThis.Planet = {data: {"kit.json": await get(P + "kit.json")}};
+for (const f of ["geo", "world", "net", "land", "sea", "fields", "woods", "city", "marks", "air", "paint", "engine", "controls"]) await script(P + f + ".js"); await script("kit.js"); await script("planet.js");
 Planet.demo = () => World.make(2, {start: {lon: 0, lat: 0}, land: [[0, 0, 12]]}); await script(P + "main.js"); while (!Planet.ready) await new Promise(r => setTimeout(r, 30)); await script("motion.js"); await script("screens.js"); Planet.show({});
 const {SCREENS, STRIPS, metrics, heights} = Screens, ask = new URLSearchParams(location.search), screen = document.getElementById("screen"), g = screen.getContext("2d");
 /** One picture as a line of digits, for run.mjs. */

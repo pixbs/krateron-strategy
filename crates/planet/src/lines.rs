@@ -6,7 +6,7 @@ use crate::scene::Part;
 use crate::sight::Sight;
 use crate::solid::Figure;
 use crate::steps::{Field, GLACIER, NIGHT, SHADE, SNOW, TONE, colour};
-use crate::{Colour, Head, Line, Stamp, State, Vec3};
+use crate::{Colour, Head, Line, State, Vec3};
 
 /// What the lines are drawn over.
 pub struct Canvas<'a> {
@@ -187,47 +187,6 @@ impl Canvas<'_> {
         }
     }
 
-    /// The nearest comes last, over those behind it.
-    pub fn stamps(&mut self, sight: &Sight, stamps: &[Stamp]) {
-        let camera = sight.camera;
-        let spot = |stamp: &Stamp| {
-            let tile = &sight.tiles[usize::from(stamp.tile)];
-            sight.spot(if tile.raised > 0. { sight.leaning(stamp.at, tile) } else { stamp.at })
-        };
-        let mut seen: Vec<_> = stamps.iter().map(|stamp| (spot(stamp), stamp)).collect();
-        seen.sort_by(|a, b| a.0.near.total_cmp(&b.0.near));
-        for (spot, stamp) in seen {
-            let tile = &sight.tiles[usize::from(stamp.tile)];
-            if tile.up.dot(tile.look) <= 0. {
-                continue;
-            }
-            let drawing = stamp.sizes[camera.size];
-            let foot = sight.whole(spot.x, spot.y, tile);
-            let slope = tile.up.dot(camera.toward).max(0.1);
-            let times = camera.times() as usize;
-            let [left, top] = drawing.from.map(|v| v * times as i32);
-            for row in 0..drawing.pixels.len() / drawing.width * times {
-                let pixels = &drawing.pixels[row / times * drawing.width..][..drawing.width];
-                let pixels = pixels.iter().flat_map(|tone| std::iter::repeat_n(tone, times));
-                let up = top + times as i32 - 1 - row as i32;
-                // as deep in the picture as a thing that stands upright on the spot, and a little before what lies there
-                let back = if up > 0 { up as f32 * 0.7 } else { -up as f32 / slope };
-                let near = 1. / (1. / spot.near - 6. - back / camera.scale);
-                for (x, tone) in (foot[0] + left..).zip(pixels) {
-                    let (Some(tone), true) = (tone, self.near.holds(x, foot[1] + up)) else { continue };
-                    let i = self.near.at(x, foot[1] + up);
-                    // from above a tower comes nearer to the viewer than the unit on its own tile
-                    let own =
-                        self.looks.cells[i].is != 0 && self.looks.cells[i].tile() == usize::from(stamp.tile);
-                    if own || near >= self.near.cells[i] {
-                        self.out.cells[i] = colour(*tone as u8, tile.owner);
-                        self.stood.push((i, stamp.tile));
-                    }
-                }
-            }
-        }
-    }
-
     /// The heads of figures, the nearest last.
     pub fn heads(&mut self, sight: &Sight, heads: &[Head]) {
         // all of one size, so that each is as round as the next
@@ -258,10 +217,28 @@ impl Canvas<'_> {
             let radius = radius * head.wide;
             let snow = y - floor(radius + 0.15);
             let y = y - floor((2. * radius + 1.) * head.sunk + 0.5);
-            for ([right, up], on) in disc(radius, head.rank).filter(|([_, up], _)| y + up >= snow) {
+            // on the colour of its side, as on land that is just taken, it would be gone without an edge
+            for ([right, up], _) in disc(radius + 1., head.rank).filter(|_| head.state == State::Ready) {
                 let (x, y) = (x + right, y + up);
                 if self.near.holds(x, y) && near >= self.near.cells[self.near.at(x, y)] {
                     let i = self.near.at(x, y);
+                    if self.out.cells[i] == side && !self.looks.cells[i].is_figure() {
+                        self.out.cells[i] = NIGHT;
+                    }
+                }
+            }
+            for ([right, up], on) in disc(radius, head.rank).filter(|([_, up], _)| y + up >= snow) {
+                let (x, y) = (x + right, y + up);
+                if !self.near.holds(x, y) {
+                    continue;
+                }
+                let i = self.near.at(x, y);
+                // he looks out between the needles of his own tile
+                let look = self.looks.cells[i];
+                let needle = look.is != 0
+                    && look.tile() == usize::from(head.tile)
+                    && sight.scene.planet.materials[look.material()].needle;
+                if needle || near >= self.near.cells[i] {
                     self.out.cells[i] = if on { line } else { plain };
                     self.stood.push((i, head.tile));
                 }

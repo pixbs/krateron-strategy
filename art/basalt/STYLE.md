@@ -78,7 +78,7 @@ Rank is judged in the picture, not in the model. Rows count from 0 at the top of
 | A wire crosses own empty land | Never a wood, the sea or the land of others |
 | A light without an owner is closed | [Section 4](#4-colours) |
 | Own land shows | A line of 1 px in the owner's colour, .9 units inside the edge of the realm. Each side has its own pattern in that line, so nobody needs the colour: `docs/interface.md` |
-| Units are the striders | [Section 13](#13-units) |
+| Units are squads, the same for every race, and no part of the basalt | [Section 13](#13-units) |
 | Letters, signs, numbers, columns, marks | `docs/interface.md` |
 | Tiles that the rules do not know: harbour, wall, ruin, mine, mountain | None is drawn |
 
@@ -695,7 +695,7 @@ Solid on land and on water. Only the planet draws it (`paint.js`), the kit does 
 | Sun | With the viewer, from the upper right. From far away 18° beside the line of sight, close up as in the kit |
 | Camera | North is up. From far away it looks straight down. Near: 62° above the ground, lens 25°, 3 px per unit, `docs/play.md`, "View". The kit is drawn at 35.264°: on the planet a tile is wider and what stands on it shorter |
 | Horizon | In sight on every size, so that the ball is seen as a ball. No haze: cliffs and masts keep full contrast against the sky |
-| Heights | Straight out of the ground, near and far, needles too. Nothing tilts to the viewer: in the middle, seen from above, a tower shows only its roof. Units, lamps and signs are drawings and stay upright on the screen |
+| Heights | Straight out of the ground, near and far, needles too. Nothing tilts to the viewer: in the middle, seen from above, a tower shows only its roof. Lamps and signs are drawings, and the figures of a unit stay upright on the screen |
 | Buildings | Face south, to the viewer. A town just north of a capital gets low houses, or the capital has a second crown |
 | Cities on small tiles | Shrink to fit: a capital to .85, a town to .8 at least |
 | Motion | 12 pictures a second. A white glow climbs the long lights on walls once in 4.5 s. Here and there a blue plate sinks for a moment. The planet turns once in 150 s. A touch stops it, and after 30 s of rest it turns again. If the system asks for less motion, nothing moves by itself |
@@ -735,42 +735,44 @@ Plus at rest, under the pointer, pressed, off. On the far right minus has the fo
 
 ## 13. Units
 
-**Striders:** basalt columns that pulled themselves out of the rock and walk on needles. One joint is lit in the side's colour. Pictures, Blender source and exporter: `units/`.
+**Squads:** three figures in long coats, without faces. They are the same for every race and no part of the basalt: people who walk on it. Measures, tones, movements and pictures: `source/squads/README.md`.
 
-- **A unit is a drawing in whole px, not a model that turns.** It always faces the viewer and stands upright on the screen, as the sun does. So it looks the same from every side.
-- **Three sizes, never scaled.** Large from 2.7 px per unit of ground, half as large again as near and with needles of 2 px; near from 2.2; far below.
-- **Rank is the number of horns.** The lit splinter is the first. Each rank adds a black horn and two needles beside it. So the light keeps its place.
+- **A figure is a solid that turns with the planet**, but it always stands upright on the screen and is moved by whole px, so it keeps its shape. From far away it is drawn larger.
+- **The head is a disc in the side's colour** that always faces the viewer, 7 px wide or more. It says whose unit it is and what it does.
+- **Rank is the armour, and the lines on the head.** So it is read near by the shape and far away by the head.
 
-| Rank | Horns | Needles | Rock, near | Height, near | Rock, far | Height, far |
-|---|---|---|---|---|---|---|
-| 1 | 1 | 3 | 7 px wide | 18 px | 5 px wide | 11 px |
-| 2 | 2, the lit one higher | 5 | 14 | 21 | 9 | 14 |
-| 3 | 3, the lit one in the middle and highest | 7 | 20 | 27 | 13 | 18 |
+| Rank | Armour | Lines on the head | Height with the head |
+|---|---|---|---|
+| 1 | A slim coat | 1 | 9.2 units |
+| 2 | A white mantle and a spear | 2 | 9.2, the spear 11.8 |
+| 3 | A second white plate and a tall shield | 3 | the same |
 
-- **The light is a line of 1 px** between two black walls. It never lies on snow, and there is only one. Large it is 2 px wide.
-- Rock and needles are `night`. The right edge and the roof of each column are 1 px of `shade`.
-- **A rim of 1 px `snow` goes all around, needles too.** On snow nobody sees it. On panels, spires and black walls it is what keeps the unit readable. Only units have it.
-- No cast shadow. Beside the black body it looks like a tail.
+- **The light is a line down the coat**, front and back, and the tips of the spear. The shield of rank 3 has the side's colour.
+- White on the mantle and the shield keeps the figure apart from panels, spires and black walls. No ink around it, no rim of snow.
+- **It throws a shadow**, and the shadow holds it on the snow.
 
-| Pose | Shape | Light |
+| Pose | Shape | Head |
 |---|---|---|
-| Ready | High on its needles, horns at different heights. Once a second the rock rises 2 px, the feet stay | To the top |
-| Done | The rock lies on the ground, horns level, the outer needles folded beside it. Still | The lower 5 px near, 4 px far |
-| Walking | Six pictures at 12 a second, one tile each half second. Every other needle stands and goes back, 2 px near and 1 px far, while the rest is lifted 1 to 2 px and goes on; after three pictures they change. The rock rises 1 px in pictures 2 and 5. To the left: the same six backwards | To the top |
+| Ready | Stands loose, breathes, looks around. Now and then the first one lifts his spear | The side's colour, its lines `night` |
+| Done | All three on their knees, still | `night`, its lines in the side's colour |
+| On the way | They run, 6 to 8 pictures at 12 a second, and leap over water | as ready |
+| Lost | The coat falls empty, the head drops and goes out, all sinks into the snow | `shade`, no lines |
 
 ### The place of a unit
 
-Its feet, in px of the near tile from the middle. Whatever stands on a tile leaves this place free: 11 px to each side, 4 px up and down, nothing but flat things in front.
+Where the feet of the three are, in px of the near tile from the middle. Whatever stands on a tile leaves these places free: 9 px around each, 9.5 px from one to the next, 4.5 px from the border. No wall in front may hide a head.
 
-| Tile | Place | What stays in sight |
-|---|---|---|
-| Snow | The middle | |
-| Panels | The middle, on the pans | The front row and the ends of the others |
-| Drill | 11 px to the side without the low house, 8 px down | The house with its light and mast, the low house. Rank 3 hides 39 % of the walls at most |
-| Base | 8 px right, 11 px down, before the low blocks | The tower, the great fault, the mast. Rank 3 hides about 30 % |
-| Spires | 9 px down | The needles behind it |
+| Tile | First | Second | Third |
+|---|---|---|---|
+| Snow | 6 down | 12 left, 1 up | 10 right, 4 up |
+| Panels, spires | as on snow, each moved to the nearest free place, 16 px at most. On a low pan he stands | | |
+| Tower | 9 right, 10 down | 17 right, 1 up | 12 left, 8 down |
+| Base of basalt | 11 right, 11 down | 4 left, 12 down | 16 left, 10 down |
+| Drill | Three places before and beside the main house, others for each layout | | |
 
-So a new drill has its main house at the back, a low house on one side, and nothing on the other.
+All numbers, also those of the other five races, stand in units in `crates/planet/src/build/units.rs`: `OPEN`, `TOWER`, `BASES`, `DRILLS`, `RACES`. `crates/planet/tests/units.rs` says who stands in a wall or behind one.
+
+So a new drill has its main house at the back, a low house on one side, and nothing on the other and in front.
 
 ## 14. Make a new asset
 
@@ -1154,6 +1156,6 @@ Raise `VARIANTS` in its file and branch on `t.variant` in `build(t)`. Another la
 | `source/lab.py`, `run.sh` | The drawing tool, its command |
 | `sets/13-basalt-organ/` | The finished tiles |
 | `planet-js/` | The first planet. `paint.js` draws tones and grid, `net.js` lays the wires, `city.js`, `fields.js`, `woods.js`, `land.js`, `sea.js` build the tiles, `air.js` the sky, `controls.js` the buttons |
-| `units/` | The striders |
+| `source/squads/` | The squads |
 | `look/`, beside this file | The pictures of this guide |
 | `measure.py`, beside this file | Look at a picture as a player does, check a tile against section 15 |

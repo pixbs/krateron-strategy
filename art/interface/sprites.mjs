@@ -1,4 +1,4 @@
-// node sprites.mjs: makes the files that follow from others: letters-big, signs-big, tiles and title in crates/kit/sprites. letters.txt and signs.txt are drawn by hand, units.txt follows the striders of art/planet-js.
+// node sprites.mjs: makes the files that follow from others: letters-big, signs-big, tiles and title in crates/kit/sprites. letters.txt and signs.txt are drawn by hand.
 import fs from "node:fs"; import path from "node:path"; import zlib from "node:zlib"; import {fileURLToPath} from "node:url";
 const ART = path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".."), OUT = path.resolve(ART, "../crates/kit/sprites"), RANK = ".wgsno";
 export const parse = text => text.replaceAll("\r", "").trim().split("\n\n").map(b => { const [head, ...rows] = b.split("\n"), [name, w, h] = head.split(" "); if (rows.length !== +h || rows.some(r => r.length !== +w)) throw Error("size of " + name); return {name, rows}; });
@@ -25,13 +25,8 @@ const pillar = ({name, rows}) => {
   for (let y = 0; y < 36; y++) { const under = pipe(face[y]); for (let x = 0; x < W; x++) if (face[y][x] !== "." && (y === 35 || face[y + 1][x] === ".")) for (let k = 1; k <= (y === 35 ? 4 : 3); k++) if (y === 35 || !face[y + k] || face[y + k][x] === ".") out[y + k][x] = under[x]; }
   return {name, rows: out.map(r => r.join(""))};
 };
-/** The striders of art/planet-js, each on a plain tile. */
-export const units = () => {
-  const plain = read("tiles.txt").find(t => t.name === "plain").rows, kit = JSON.parse(fs.readFileSync(path.join(ART, "planet-js/units-b-striders.json"), "utf8"));
-  write("units.txt", kit.near.map((u, i) => { const {x, y, rows} = u.ready[0], middle = plain.length - 2 - 17, over = Math.max(0, y - middle), all = [...Array(over).fill(".".repeat(52)), ...plain].map(r => [...r]); rows.forEach((r, j) => [...r].forEach((c, k) => { if (c !== ".") all[middle + over - y + j][26 + x + k] = {"~": "n", b: "s", g: "g", "#": "w", o: "o"}[c]; })); return {name: "unit-" + (i + 1), rows: all.map(r => r.join(""))}; }));
-};
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const letters = read("letters.txt"); write("letters-big.txt", letters.map(l => ({...l, rows: twice(l.rows)}))); write("signs-big.txt", read("signs.txt").map(s => ({...s, rows: twice(s.rows)})));
   write("tiles.txt", [tile("plain", "land-0", true), tile("land", "land-0"), tile("base", "capital-0"), tile("panels", "field-0"), tile("drill", "town-0"), tile("spires", "forest-0"), {name: "side-dark", rows: [tile("plain", "land-0", true).rows.at(-1).replace(/n(?=s)/g, "S").replaceAll("s", "n").replaceAll("S", "s")]}]);
-  write("title.txt", [..."KRATEON"].map(c => pillar(letters.find(l => l.name === c)))); units();
+  write("title.txt", [..."KRATEON"].map(c => pillar(letters.find(l => l.name === c))));
 }

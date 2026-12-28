@@ -1,6 +1,6 @@
 # The prototype of the interface
 
-The model of 1.0 and 1.1. The drawings for the version after it: towers, the tops of the skills, coins and small signs stand in `crates/kit/sprites`, the units of the near planet in `next/striders.txt`, in the format of `crates/planet/shapes/striders.txt`. They were made for the pictures `map`, `match`, `build`, `talk`, `skills`, `win`, `loss` and `guide`, which come from the game's own painter and not from here.
+The model of 1.0 and 1.1. The drawings for the version after it: towers, the tops of the skills, coins and small signs stand in `crates/kit/sprites`. Its planet has no units any more: they are squads, `art/source/squads`. The drawings were made for the pictures `map`, `match`, `build`, `talk`, `skills`, `win`, `loss` and `guide`, which come from the game's own painter and not from here.
 
 `node art/interface/run.mjs` serves it: open the address it prints, left and right go through the screens, a finger moves the levels.
 
