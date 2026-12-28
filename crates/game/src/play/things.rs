@@ -132,6 +132,7 @@ mod tests {
         assert_eq!(state.stores[&40], Store { ore: 3, energy: 4 });
         assert_eq!(table.play.hand.chosen, Some(Chosen::Unit(39)), "it can go at once");
         assert!(table.control("Move again").is_none() && table.control("Rank up").is_some());
+        table.press("Close");
         table.press("Undo");
         assert!(table.game().state().tiles[39].unit.unwrap().acted);
 

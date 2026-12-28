@@ -43,13 +43,14 @@ All numbers here are pixels of the picture, unless they say otherwise. Names in 
 | Store, on the left | x = 10, y = top + 9 | x = 10, y = 7 |
 | Bar of land | x = 8, y = top + 32, w − 16 wide, 6 high | x = 128, y = 9, to 12 before the keys |
 | Pause, on the right | ends 10 before the edge, beside the store | the same |
-| Main keys: End turn at the right for ever, Undo at its left | 8 before each edge, 42 high, 34 on a low screen, 6 apart. Undo 80 wide | 110 wide, 10 before the right edge and above the lower one, 38 high. Undo 34 wide |
+| Main keys: End turn at the right for ever, Close or Undo at its left | 8 before each edge, 42 high, 34 on a low screen, 6 apart. Close and Undo 80 wide | 110 wide, 10 before the right edge and above the lower one, 38 high. Close and Undo 34 wide |
 | Row | 6 above the main keys, 50 high, 40 on a low screen. Units and bases: at least four places, seven at most. What can be bought: at least two | from y = 128, 36 high. Units and bases two beside each other, from seven on four, twelve at most. What can be bought: one below the other |
 | Plate | 6 above the highest key | y = 34, above the row |
 | Win, while the goal is met | y = top + 58, w − 16 wide, 38 high | 10 before the left and above the lower edge, 110 × 38 |
 | Who speaks | 104 × 128 at the lower left corner. The plate from x = 109 to 4 before the edge, its beak at the height of the wave, 83 from below. | the same, the plate 152 wide |
 | Planet | its middle is the middle of what is free between bar and row | the same, beside the keys |
 
+- **Close stands where Undo does.** Close while something is chosen, a rival's unit too: it lets go of it and of the key in hand, nothing else. Undo only while nothing is chosen. So who presses there twice out of habit takes nothing back: Undo waits its 600 ms.
 - **Undo moves no key.** Tower, panels and drill always come in this order.
 - **The main key stands at the right**, on every screen.
 - While somebody speaks no key is there: figure and plate have the lower left corner.
@@ -228,7 +229,7 @@ Phone and desktop for each. Tablet: [turn](interface/turn-tablet.png).
 - After 8 s without a tap or two wrong taps the last word of the ring stands on the plate, until the next tap.
 - Pause, upright: two rows of three, the settings above. Lying: one column, short words two in a row. On the map Guide stands beside Map, lying above it.
 - A key is never smaller than a finger, 44 × 44 CSS pixels. Everywhere no key is, drag, wheel and two fingers move the planet. On pause: 44 × 44 CSS pixels.
-- Keys: Esc pause, Space end, Backspace undo, arrows turn the planet, M the whole planet and back, Tab goes through tiles that are bright or have a sign, then through keys, Enter taps. First steps is won so in a test. The ring: Enter or Space goes on. On the skills: arrows go through the tree, Enter learns, Esc goes back. On the map: arrows go to the next galaxy or planet, on a planet that is near they turn it. Enter does what the main key does, H plays hard, Esc and Backspace go out, from the galaxies to the title.
+- Keys: Esc pause, Space end, Backspace Close, then undo, arrows turn the planet, M the whole planet and back, Tab goes through tiles that are bright or have a sign, then through keys, Enter taps. First steps is won so in a test. The ring: Enter or Space goes on. On the skills: arrows go through the tree, Enter learns, Esc goes back. On the map: arrows go to the next galaxy or planet, on a planet that is near they turn it. Enter does what the main key does, H plays hard, Esc and Backspace go out, from the galaxies to the title.
 
 ## Motion
 
@@ -271,7 +272,7 @@ Everything the game writes. Short, small words, two short sentences at most. One
 | Planets | what one finds there, `docs/play.md`, "The planets". Their cards and all that the ring says stand there and in `crates/rules/levels` |
 | Keys outside a match | Play, Hard, Free, Free play, Galaxies, Back, Map, Again, Easier. Free play: Size, Rivals, Sharp, New, Find, Undo |
 | Free play, the plate | Planet 523 0471. This number is always this planet. / Planet 52- ----. First its size. / Then how many rivals. / Then how sharp they are. / Then any four digits. / Win The best view first. |
-| Keys of a match | End turn, Undo, Faster, Rank 1 to 3, Base, Build, Skills, Unit, Tower, High tower, Panels, Drill, Move again, -2 units, -3 tiles, -1 base. Skills: Back, Learn. Guide: Back, Before, Next |
+| Keys of a match | End turn, Close, Undo, Faster, Rank 1 to 3, Base, Build, Skills, Unit, Tower, High tower, Panels, Drill, Move again, -2 units, -3 tiles, -1 base. Skills: Back, Learn. Guide: Back, Before, Next |
 | The goal is met | Win. The plate: You can win. Win now, or play on until the whole planet is yours. |
 | The turn of a rival | Blue. They move now. |
 | Win, loss | {name} is yours, {name} is yellow, {name} is green, {name} is blue. Wider than w − 20: the name in a line of its own |
@@ -311,7 +312,7 @@ Everything the game writes. Short, small words, two short sentences at most. One
 
 | Spoken for people who do not see, never drawn | |
 |---|---|
-| Things | Undo, End turn, Win, Faster, Pause, Move again, Unit, Rank up, Ore, Energy, Unit lost, Land lost, Base moved, Skills, Size, Rivals, Sharp, Number, Another planet, Back, Coins, 3 of 37 |
+| Things | Close, Undo, End turn, Win, Faster, Pause, Move again, Unit, Rank up, Ore, Energy, Unit lost, Land lost, Base moved, Skills, Size, Rivals, Sharp, Number, Another planet, Back, Coins, 3 of 37 |
 | Tiles | land, base, panels, drill, tower, high tower, spires, unit, rank 1 to 3; free, yours, yellow, green, blue; can move, can build, can be taken, guarded, needs rank 2, nobody gets in, goes dark, lost, without energy, takes 1 energy, chosen |
 | Skills | learnt, can be learnt, too dear, needs the skill before, not found; yellow has it, green has it, blue has it |
 | Planets | open, won, won hard, closed; gives {what} |

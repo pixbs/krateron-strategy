@@ -67,7 +67,7 @@ How they are drawn: `docs/interface.md`, "Marks on the ground". Picture: [phone]
 | Energy runs out next turn | The very units that will go dark show a cracked light | Energy shows the stock now and next turn. End turn shows the same sign. No question asked |
 
 - Next turn's ore and energy, who goes dark and whether this turn wins come from one place: end the turn on a copy of the state. No second set of formulas.
-- Always there: the goal, undo, end turn. On a phone under the thumb. A tap on the goal says it in words.
+- Always there: the goal, undo, or close while something is chosen, end turn. On a phone under the thumb. A tap on the goal says it in words.
 - No confirm window anywhere. Undo and the light of the button replace it.
 - 8 seconds without a tap, or two wrong taps: the last thing the ring said stands in the line again.
 - One line, two short sentences at most. All lines: `docs/interface.md`, "Words".

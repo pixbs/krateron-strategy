@@ -143,6 +143,8 @@ const SEEN: f64 = 300.0;
 /// What a tap on a key asks for.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(crate) enum Press {
+    /// Lets go of what is chosen.
+    Close,
     Undo,
     End,
     /// The goal is met, and that is enough.
@@ -236,10 +238,18 @@ impl View<'_> {
         self.game.state().winner.is_none()
     }
 
+    /// What is chosen on own land: only there is something to buy and a store.
+    fn own(&self) -> Option<Chosen> {
+        self.chosen.filter(|chosen| {
+            let (Chosen::Unit(at) | Chosen::Tile(at)) = *chosen;
+            self.game.state().tiles[at].side == Some(PLAYER)
+        })
+    }
+
     /// The base of the chosen realm, else the one with the most ore.
     fn base(&self) -> Option<TileId> {
         let answers = self.game.answers();
-        let at = match self.chosen {
+        let at = match self.own() {
             Some(Chosen::Unit(at) | Chosen::Tile(at)) => at,
             None => skills::payer(self.game)?.0,
         };
@@ -380,7 +390,7 @@ impl View<'_> {
 
     /// What `kept` is from now on.
     pub fn keeps(&self, zones: &Zones) -> Option<[Option<Press>; MOST]> {
-        let row = (self.own_turn() && self.chosen.is_none()).then(|| self.keys(zones).row)?;
+        let row = (self.own_turn() && self.own().is_none()).then(|| self.keys(zones).row)?;
         (!row.is_empty()).then(|| std::array::from_fn(|at| row.get(at).map(|stand| stand.press)))
     }
 
@@ -397,7 +407,7 @@ impl View<'_> {
         if !self.own_turn() {
             return Keys { main: vec![Stand::new("twice", "Faster", Press::Faster)], ..Keys::default() };
         }
-        let row = match self.chosen {
+        let row = match self.own() {
             Some(chosen) => self.purchases(chosen),
             None => self.placed(if zones.upright { 7 } else { MOST }),
         };
@@ -405,8 +415,11 @@ impl View<'_> {
         let win = wins.then(|| Stand { look: Look::Next, ..Stand::new("win", "Win", Press::Win) });
         let look = if !wins && self.is_done() { Look::Next } else { Look::Ready };
         let end = Stand { look, ..Stand::new("end", "End turn", Press::End) };
-        let undo = self.game.can_undo().then(|| Stand::new("undo", "Undo", Press::Undo));
-        Keys { main: undo.into_iter().chain([end]).collect(), win, row }
+        let left = match self.chosen {
+            Some(_) => Some(Stand::new("close", "Close", Press::Close)),
+            None => self.game.can_undo().then(|| Stand::new("undo", "Undo", Press::Undo)),
+        };
+        Keys { main: left.into_iter().chain([end]).collect(), win, row }
     }
 
     /// Where these words stand: above the keys.
@@ -530,7 +543,7 @@ pub(crate) struct Hud {
     now: f64,
 }
 
-/// The main key, Undo, Win and the row have their own numbers, so that none moves another.
+/// The main key, Close or Undo, Win and the row have their own numbers, so that none moves another.
 fn number(at: usize, keys: &Keys) -> usize {
     let (main, win) = (keys.main.len(), usize::from(keys.win.is_some()));
     match at {
@@ -861,7 +874,8 @@ mod tests {
         );
         let hud = &mut Hud::default();
         for (view, press) in [
-            (&view, Press::Undo),
+            (&nothing, Press::Undo),
+            (&view, Press::Close),
             (&view, Press::Buy(Purchase::Unit)),
             (&land, Press::Buy(Purchase::Tower)),
             (&land, Press::Buy(Purchase::Panels)),
@@ -898,9 +912,9 @@ mod tests {
         };
         let base = |game: &Match| Chosen::Tile(game.answers().realms[0].realm.base.unwrap());
         let unit = |game: &Match| Chosen::Unit(game.answers().useful.units[0]);
-        assert_eq!(names(1, unit), ["End", "Pause"]);
-        assert_eq!(names(2, base), ["Unit", "End", "Pause", "Ore"]);
-        assert_eq!(names(4, unit), ["Rank", "End", "Pause", "Ore"]);
+        assert_eq!(names(1, unit), ["Close", "End", "Pause"]);
+        assert_eq!(names(2, base), ["Close", "Unit", "End", "Pause", "Ore"]);
+        assert_eq!(names(4, unit), ["Close", "Rank", "End", "Pause", "Ore"]);
         let land = |game: &Match| {
             let bare = |at: &TileId| {
                 let tile = game.state().tiles[*at];
@@ -908,9 +922,9 @@ mod tests {
             };
             Chosen::Tile((0..).find(bare).unwrap())
         };
-        assert_eq!(names(5, base), ["End", "Pause", "Ore", "Energy"]);
-        assert_eq!(names(6, base), ["Unit", "End", "Pause", "Ore", "Energy"]);
-        assert_eq!(names(6, land), ["Panels", "Drill", "End", "Pause", "Ore", "Energy"]);
+        assert_eq!(names(5, base), ["Close", "End", "Pause", "Ore", "Energy"]);
+        assert_eq!(names(6, base), ["Close", "Unit", "End", "Pause", "Ore", "Energy"]);
+        assert_eq!(names(6, land), ["Close", "Panels", "Drill", "End", "Pause", "Ore", "Energy"]);
     }
 
     #[test]

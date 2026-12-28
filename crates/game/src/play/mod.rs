@@ -257,6 +257,10 @@ impl Play {
         self.line.answer(None);
         let mut back = None;
         let command = match press {
+            Press::Close => {
+                self.hand = Hand::default();
+                None
+            }
             Press::Undo => {
                 back = Some(game.state().clone());
                 self.teach.goes_on(game.answers().forecast.wins);
@@ -532,6 +536,7 @@ impl Play {
                 self.learn(shared, touched);
             }
             Key::Undo | Key::End if self.tree.is_open() => {}
+            Key::Undo if own && self.hand.chosen.is_some() => self.press(shared, Press::Close),
             Key::Undo if own && game.can_undo() => self.press(shared, Press::Undo),
             Key::End if own => self.press(shared, Press::End),
             Key::Next if own => self.next(shared),
