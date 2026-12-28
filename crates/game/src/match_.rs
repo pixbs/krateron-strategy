@@ -7,7 +7,8 @@ use planet::build::world::Races;
 use rivals::Mind;
 use rules::{
     Command, Cover, Event, Forecast, Level, Purchase, Rank, Realm, Refusal, Rival, Side, Skill, State,
-    TileId, Useful, apply, forecast, learnable, living, needs, planets, price, range, reach, realms, useful,
+    TileId, Useful, apply, forecast, go_on, is_whole, learnable, living, needs, planets, price, range, reach,
+    realms, useful,
 };
 
 use crate::free::races;
@@ -34,6 +35,8 @@ pub struct Match {
     rivals: Vec<Rival>,
     state: State,
     commands: Vec<Command>,
+    /// Which of them ended a turn with the goal met, and went on.
+    passed: Vec<usize>,
     /// How many commands were given before this turn.
     begun: usize,
     tally: Tally,
@@ -61,6 +64,8 @@ pub struct Ahead {
 pub struct Tally {
     /// The player's turns that are over.
     pub turns: u32,
+    /// How many they were when the goal was first met and the player went on.
+    pub met: Option<u32>,
     /// The player's bases that were taken.
     pub bases: u32,
     /// The player's units that went dark.
@@ -208,6 +213,7 @@ impl Match {
             rivals: rivals.clone(),
             state,
             commands: Vec::new(),
+            passed: Vec::new(),
             begun: 0,
             tally: Tally::default(),
             undo: Vec::new(),
@@ -275,20 +281,52 @@ impl Match {
         self.answers.get_or_init(|| Answers::new(&self.state))
     }
 
-    /// A command of the side whose turn it is.
+    /// A command of the side whose turn it is. The end of the turn goes on where the player has met the goal.
     pub fn send(&mut self, command: Command) -> Result<Vec<Event>, Refusal> {
-        let (next, events) = apply(&self.state, command)?;
+        let (mut next, mut events) = apply(&self.state, command)?;
+        let own = self.state.side == PLAYER;
+        let met = own && command == Command::End && next.winner == Some(PLAYER);
+        if met {
+            (next, events) = go_on(&self.state);
+            self.passed.push(self.commands.len());
+        }
+        let whole = own && next.winner.is_none() && is_whole(&next);
+        if whole {
+            next.winner = Some(PLAYER);
+            events.push(Event::Won { side: PLAYER });
+        }
+        self.take(command, next, &events);
+        // The turn of the last tile counts too, though nobody ends it.
+        self.tally.turns += u32::from(whole && command != Command::End);
+        if met {
+            self.tally.met.get_or_insert(self.tally.turns);
+        }
+        Ok(events)
+    }
+
+    /// Ends the turn and the match, if the goal is met. None: it is not.
+    pub fn win(&mut self) -> Option<Vec<Event>> {
+        let (next, events) = apply(&self.state, Command::End).ok()?;
+        if self.state.side != PLAYER || next.winner != Some(PLAYER) {
+            return None;
+        }
+        self.take(Command::End, next, &events);
+        Some(events)
+    }
+
+    /// What a command has made takes the place of what was.
+    fn take(&mut self, command: Command, next: State, events: &[Event]) {
         let side = self.state.side;
         let before = std::mem::replace(&mut self.state, next);
         let tally = self.tally;
-        self.tally.add(command, &events, &before);
+        self.tally.add(command, events, &before);
         self.answers.take();
         self.commands.push(command);
         if side == PLAYER && command == Command::End {
             self.lost = Lost::default();
         }
         if side != PLAYER || command == Command::End {
-            self.lost.add(&events, &before);
+            self.lost.add(events, &before);
         }
         if command == Command::End {
             self.before = None;
@@ -296,7 +334,6 @@ impl Match {
         } else if self.mind.is_none() {
             self.undo.push((before, tally));
         }
-        Ok(events)
     }
 
     /// The rival whose turn it is chooses one more command, after those he has chosen. False: his turn has its end.
@@ -348,6 +385,11 @@ impl Match {
     pub(crate) fn kept(&self) -> &[Command] {
         let end = if self.mind.is_some() { self.begun } else { self.commands.len() };
         &self.commands[..end]
+    }
+
+    /// Whether this command ended a turn with the goal met, and went on.
+    pub(crate) fn has_passed(&self, command: usize) -> bool {
+        self.passed.contains(&command)
     }
 
     /// A turn starts.

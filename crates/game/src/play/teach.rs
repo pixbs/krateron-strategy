@@ -798,10 +798,10 @@ mod tests {
                 command => matches!(command, Command::Panels(_)),
             };
             let more = legal(game.state()).into_iter().find(more);
-            game.send(more.filter(|_| !won[won.len() - 1]).unwrap_or(Command::End)).unwrap();
-            if game.state().winner.is_some() {
+            if game.win().is_some() {
                 break;
             }
+            game.send(more.unwrap_or(Command::End)).unwrap();
         }
         assert_eq!(game.state().winner, Some(PLAYER));
         assert_eq!(won.iter().filter(|wins| **wins).count(), 1);

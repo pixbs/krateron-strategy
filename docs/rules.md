@@ -138,9 +138,11 @@ Only in a level that lists them. Four chains: `rank2 guard rank3`, `panels cross
 | R-VIC-02 | A side that holds the share of land the level asks for (60 % by default) at the end of its own turn, for so many of its turns in a row (3 by default), wins. |
 | R-VIC-03 | A level may ask for something else: so much more energy or ore a turn with no unit going dark. Checked at the end of the player's turn. A rival wins there as in R-VIC-02, with 60 % for 3 turns. |
 | R-VIC-04 | A planet of the campaign can be lost: a rival wins, or the last own base falls and none can be founded (R-CAP-02). |
+| R-VIC-05 | For the player R-VIC-01 to R-VIC-03 are an offer. While the end of the turn would meet the goal, he may win: that ends the turn and the match. Or he ends the turn without it and plays on, also when no rival is left. A goal that is lost again takes the offer with it. A rival wins at once, and so do bots that play red. |
+| R-VIC-06 | All land is the player's: he has won at once, in the middle of his turn. Only in levels that started with two sides or more. |
 | R-STAT-01 | Counted for the end: rounds, units taken and lost by side, all ore ever earned. |
 | R-STAT-02 | A match is its level and its list of commands. Replaying them gives the same end. |
-| R-STAT-03 | Score of a match that was won: 100, less a part of 50 for the turns over the level's `par`: as large a part as they are of `par`, cut toward zero. So twice as many turns take 50. −3 for each own unit lost, those gone dark too, −10 for each own base lost. 10 at least. |
+| R-STAT-03 | Score of a match that was won: 100, less a part of 50 for the turns over the level's `par`: as large a part as they are of `par`, cut toward zero. So twice as many turns take 50. −3 for each own unit lost, those gone dark too, −10 for each own base lost. 10 at least. Turns after the one that ended with the goal met for the first time do not count, units and bases lost count to the end. The turn in which R-VIC-06 wins counts. |
 | R-STAT-04 | Coins: a planet gives its `coins` when it is won for the first time, and 1 more when it is won hard for the first time. They are counted from the wins, never stored. |
 
 ## What a level can set

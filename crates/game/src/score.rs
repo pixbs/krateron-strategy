@@ -27,7 +27,10 @@ pub struct Score {
 
 impl Score {
     pub(crate) fn of(game: &Match, par: Option<u32>) -> Score {
-        Score::new(par, game.tally().turns, game.state().lost[PLAYER as usize], game.tally().bases)
+        let tally = game.tally();
+        // Turns that were played on do not count.
+        let turns = tally.met.unwrap_or(tally.turns);
+        Score::new(par, turns, game.state().lost[PLAYER as usize], tally.bases)
     }
 
     /// `par`: the good number of turns, twice as many take 50. None: turns take nothing.
@@ -81,14 +84,13 @@ mod tests {
         let level = &read_levels(LEVEL).unwrap()[0];
         let mut game = Match::start(level);
         let take = Command::Move { from: 13, to: 14 };
-        for command in
-            [Command::Unit(14), Command::End, take, Command::End, Command::End, Command::End, Command::End]
-        {
+        for command in [Command::Unit(14), Command::End, take, Command::End, Command::End, Command::End] {
             game.send(command).unwrap();
         }
+        game.win().unwrap();
         assert_eq!(game.winner(), Some(PLAYER));
         // One unit was taken with the base, one went dark.
-        let tally = Tally { turns: 3, bases: 1, dark: 1, bought: [1, 0, 0, 0], ore: 0 };
+        let tally = Tally { turns: 3, met: None, bases: 1, dark: 1, bought: [1, 0, 0, 0], ore: 0 };
         assert_eq!(game.tally(), &tally);
         let score = Score::of(&game, Some(2));
         let rows = [score.turns, score.units, score.bases].map(|row| (row.count, row.less));
