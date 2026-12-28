@@ -25,6 +25,9 @@ const NEAREST: f64 = 3.;
 /// How far the light goes from the whole planet to that of the kit: on the smallest planet, and at least.
 const SIDE: f64 = 0.62;
 const LEAST: f64 = 0.35;
+/// Near, the picture goes to a spot so many degrees above the middle of the planet, where all that stands is upright.
+/// 0: the middle of the planet stays in the middle.
+const RISES: f64 = 30.;
 /// How far the smallest of the first planets moves down for the city on it.
 const TALL: f64 = 6.;
 /// So much of the net of tiles has gone when the near drawing starts.
@@ -70,7 +73,7 @@ pub(crate) fn fit(radius: f32, frame: Frame) -> f64 {
     focal / away
 }
 
-/// Longitude and latitude in the middle of the picture in degrees; zoom 0 is the whole planet, 1 is [`Near`], and
+/// Longitude and latitude in the middle of the planet in degrees; zoom 0 is the whole planet, 1 is [`Near`], and
 /// it goes on beyond that.
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
 pub struct View {
@@ -114,7 +117,11 @@ pub struct Camera {
     pub focal: f32,
     /// The picture is moved up by so many pixels.
     pub shift: f32,
-    /// Pixels per unit in the middle of the picture.
+    /// Degrees from the middle of the planet up to the spot in the middle of what is free.
+    pub rises: f64,
+    /// Pixels that a unit of ground takes there, to the east and to the north.
+    pub stride: [f64; 2],
+    /// Pixels per unit in the middle of the planet.
     pub scale: f32,
     /// Whether this is near enough for the near drawing.
     pub near: bool,
@@ -150,14 +157,20 @@ impl Camera {
         let tilt = (90. - (90. - near.pitch) * k).to_radians();
         let (s, q) = (sin(tilt), cos(tilt));
 
+        let near_by = view.zoom.clamp(0., 1.);
+        let rises = if near.sinks { 0. } else { RISES * near_by * near_by * (3. - 2. * near_by) };
+        let (high, wide) = (r * sin(rises.to_radians()), r * cos(rises.to_radians()));
+        let away = r + focal / scale - wide;
+        let stride = [focal / away, focal * (away * wide - high * high) / (away * away * r)];
+
         // it moves only when it is well past half a pixel, so nothing trembles
         let snap = |v: f64, old: f64, step: f64| {
             if (v - old).abs() < 0.75 * step { old } else { old + ((v - old) / step + 0.5).floor() * step }
         };
         let old = last.map_or([0.; 2], |c| c.at);
-        let pixel = (1. / (scale * r)).to_degrees();
-        let lat = snap(view.lat, old[1], pixel / s);
-        let lon = snap(view.lon, old[0], pixel / cos(lat.to_radians()).max(0.05));
+        let [east, north] = stride.map(|stride| (1. / (stride * r)).to_degrees());
+        let lat = snap(view.lat, old[1], north / s);
+        let lon = snap(view.lon, old[0], east / cos((lat + rises).to_radians()).max(0.05));
 
         let (a, b) = (lon.to_radians(), lat.to_radians());
         let c = Vec3::new((cos(b) * sin(a)) as f32, sin(b) as f32, (cos(b) * cos(a)) as f32);
@@ -167,6 +180,7 @@ impl Camera {
         let up = north * s as f32 + c * q as f32;
         let eye = c * (r * down) as f32 + toward * (r * (1. - down)) as f32 + toward * (focal / scale) as f32;
         let shift = (frame.below - frame.above) / 2. * (1. - down) + near.rise * h * down
+            - high * stride[0]
             - if near.sinks { (1. - down) * turned * TALL * far } else { 0. };
         let fine = if near.sinks { FIRST } else { FINE };
         let from = (far * 1.06).max(fine[0] - 0.5);
@@ -181,6 +195,8 @@ impl Camera {
             sun: (right * light.x + up * light.y + toward * light.z).unit(),
             focal: focal as f32,
             shift: (shift + 0.5).floor() as f32,
+            rises,
+            stride,
             scale: scale as f32,
             near: scale >= fine[usize::from(last.is_some_and(|c| c.near))],
             size: match scale {

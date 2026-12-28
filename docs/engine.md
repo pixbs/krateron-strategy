@@ -15,7 +15,7 @@ The first planet was a web page, `art/planet-js`, plain JavaScript with WebGL2. 
 | Module | Does |
 |---|---|
 | `scene` | The types a builder fills: `Planet`, `Mesh`, `Face`, `Line`, `Pane`, `Material` |
-| `camera` | `View` and `Frame` to `Camera`, in whole pixels. `Detail`: which tiles are drawn for near, and the change between |
+| `camera` | `View` and `Frame` to `Camera`, in whole pixels. `RISES`: how far above the middle of the planet the picture goes when it is near. `Detail`: which tiles are drawn for near, and the change between |
 | `sight` | Everything about a tile in this picture |
 | `raster`, `solid` | Triangles; which face each pixel shows; needles, figures of a squad |
 | `shadow`, `look` | The view of the sun; the tone of each face that is seen |

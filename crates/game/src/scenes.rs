@@ -90,9 +90,9 @@ pub(crate) fn open(name: &str) -> Option<Box<dyn Place>> {
 }
 
 /// Where one looks at, in degrees: to the east there is room for four tiles side by side, and from the south they are seen
-/// from the front.
+/// from the front. The second number is for Near, where the picture shows the ground above the middle.
 const EAST: f64 = 4.85;
-const SOUTH: f64 = -14.;
+const SOUTH: [f64; 2] = [-14., -32.];
 
 /// Squads on four tiles in a row and three rows, the first one behind, in the colours of all sides from the left. A match
 /// still has striders. A tap lets those kneel who stand, and the others get up.
@@ -106,7 +106,7 @@ struct Squads {
 /// Degrees to the north of the middle row, and from one row to the next.
 type Rows = [f64; 2];
 const OPEN: Rows = [2.9, 11.5];
-const BUILT: Rows = [-10., 19.];
+const BUILT: Rows = [-3., 14.];
 
 /// The three ranks, every other one done.
 fn open_land(side: u8, row: u8) -> (Kind, Unit) {
@@ -167,7 +167,7 @@ impl Place for Squads {
             let point = Zones::new(&shared.screen).points.into();
             let (width, height) = (picture.width, picture.height);
             let frame = planet::Frame { width, height, above: 0., below: 0., point };
-            let view = View { lon: EAST, lat: SOUTH, zoom: self.zoom };
+            let view = View { lon: EAST, lat: SOUTH[self.zoom as usize], zoom: self.zoom };
             let time = (beat(self.time) / BEAT) as f32;
             *picture = self.globe.paint(view, frame, time, !shared.still, shared.still);
         }
@@ -199,7 +199,7 @@ fn strips(picture: &mut Picture, all: &[Strip]) {
     const WHOLE: i32 = 236;
     let size = WHOLE as usize;
     let frame = planet::Frame { width: size, height: size, above: 0., below: 0., point: 1.5 };
-    let view = View { lon: EAST, lat: SOUTH, zoom: 1. };
+    let view = View { lon: EAST, lat: SOUTH[0], zoom: 1. };
     let tiles = sphere(N);
     let [east, north] = [EAST, 14_f64].map(f64::to_radians);
     let at = tile_at(&tiles, [north.cos() * east.sin(), north.sin(), north.cos() * east.cos()], None).id;

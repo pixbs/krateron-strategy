@@ -77,14 +77,14 @@ One camera for every planet. Fixed by pictures, not by numbers.
 
 | | |
 |---|---|
-| The middle | The middle of the ball lies in the middle of what the interface leaves free, at every zoom |
-| Height | Straight above the middle of the ball, from far to near. Nearer only makes the planet larger, nothing tilts |
+| The middle | The middle of the whole ball lies in the middle of what the interface leaves free. Coming nearer, the picture goes to a spot 30° above it, and from Near on it stays there: there all that stands is upright. What is chosen and what a rival does come to this spot |
+| Height | Straight above the middle of the ball, from far to near. Nearer only makes the planet larger, nothing tilts. What a finger or the wheel holds stays under it |
 | Whole | The ball and what stands on it fill 92 % of the free width or height, whichever is less |
 | Near | 3 pixels of the picture to a unit of ground. A tile is about 62 wide: 93 CSS pixels on a phone, 186 on a desktop. At least 1.5 times nearer than the whole planet |
 | The nearest | 9 pixels to a unit, three times nearer than Near. Each pixel of a unit's largest drawing becomes a square of 2 or 3 |
 | Lens | 25°, as before |
 
-Until 2026-12-27 a match was played at Near from 62° above the ground. The approved interface shows the whole ball in the middle, so the tilt went.
+Until 2026-12-27 a match was played at Near from 62° above the ground. The approved interface shows the whole ball in the middle, so the tilt went. The 30° are `RISES` in `crates/planet/src/camera.rs`; 0 keeps the middle of the ball in the middle.
 
 | Moment | The camera |
 |---|---|

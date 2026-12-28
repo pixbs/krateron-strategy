@@ -22,28 +22,26 @@ fn under(n: usize, control: &Control, [x, y]: [f32; 2]) -> Option<Vec3> {
     camera(n, control).under(x, y, radius).map(|up| up * radius)
 }
 
-/// Where the camera has its middle.
-fn middle(n: usize, control: &Control) -> [f32; 2] {
-    [195., 422. - camera(n, control).shift]
-}
+/// The middle of what is free.
+const MIDDLE: [f32; 2] = [195., 372.];
 
 /// The middle, and tiles around it: a tile is 11 units from its middle to a corner.
 fn spots(n: usize, control: &Control) -> [[f32; 2]; 5] {
-    let unit = camera(n, control).scale * if n == 2 { 0.6 } else { 1. };
-    let [left, top] = middle(n, control);
+    let unit = camera(n, control).stride[1] as f32 * if n == 2 { 0.6 } else { 1. };
+    let [left, top] = MIDDLE;
     [[0., 5.], [-18., -5.], [4., -10.], [-12., 19.], [16., 17.]]
         .map(|[x, y]| [left + x * unit, top + y * unit])
 }
 
-/// Gives the highest latitude of the view on the way.
-fn drag(control: &mut Control, a: [f32; 2], b: [f32; 2], steps: usize, seconds: f64) -> f64 {
+/// Gives the highest latitude in the middle on the way.
+fn drag(n: usize, control: &mut Control, a: [f32; 2], b: [f32; 2], steps: usize, seconds: f64) -> f64 {
     let mut highest = 0_f64;
     control.press(1, a[0], a[1], true);
     for i in 1..=steps {
         let t = i as f32 / steps as f32;
         control.shift(1, a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t);
         control.step(seconds / steps as f64);
-        highest = highest.max(control.view().lat.abs());
+        highest = highest.max((control.view().lat + camera(n, control).rises).abs());
     }
     highest
 }
@@ -70,7 +68,7 @@ fn the_ground_stays_under_the_finger() {
                 for (a, b) in spots.iter().flat_map(|a| spots.iter().map(move |b| (*a, *b))) {
                     let mut control = start();
                     let held = under(n, &control, a).unwrap();
-                    let highest = drag(&mut control, a, b, 30, 0.5);
+                    let highest = drag(n, &mut control, a, b, 30, 0.5);
                     let there = under(n, &control, b).unwrap();
                     // the view stops before the poles and never rolls, so no view has the ground around a pole far aside,
                     // and the tiles beside it would whirl
@@ -132,50 +130,54 @@ fn nearer_only_makes_the_planet_larger() {
             let camera = see(f64::from(step) / 300.);
             assert!(camera.scale >= last.scale && camera.scale < last.scale * 1.02, "size {n}, step {step}");
             assert_eq!(camera.toward, last.toward, "no tilt");
-            // The middle of the ball lies in the middle of what is free.
-            let way = camera.eye * -1.;
-            assert!(way.dot(camera.right).abs() < 0.01 && way.dot(camera.up).abs() < 0.01);
-            assert_eq!(camera.shift, 50.);
+            // The middle of what is free goes up over the planet, from its middle to the spot, without a jump.
+            let up = camera.under(MIDDLE[0], MIDDLE[1], radius(n) as f32).unwrap();
+            let rises = f64::from(up.dot(camera.up).asin()).to_degrees();
+            assert!((rises - camera.rises).abs() < 0.5, "size {n}, step {step}: {rises}");
+            assert!(camera.rises >= last.rises && camera.rises < last.rises + 1., "size {n}, step {step}");
             last = camera;
         }
+        assert_eq!((see(0.).rises, see(0.).shift, near.rises), (0., 50., last.rises));
     }
 }
 
 #[test]
-fn a_tap_at_the_nearest_view_hits_the_tile_under_the_finger() {
+fn a_tap_hits_the_tile_under_the_finger_at_every_zoom() {
     let world = load::world(include_bytes!("scenes/4.mesh"));
     let [a, b, c] = &world.layers;
-    let mut control = open(4, View { lon: 30., lat: 20., zoom: 0. });
-    control.wheel(195., 372., 30.);
-    settle(&mut control, 60.);
-    assert_eq!(control.view().zoom, control.most());
-    let camera = camera(4, &control);
-    let mut detail = Detail::new(world.planet.tiles.len());
-    detail.follow(&camera, &world.planet, false);
-    let mut painter = Painter::default();
-    let layers = [a, b, c];
-    let scene =
-        Scene { planet: &world.planet, layers, camera: &camera, detail: &detail, time: 0., glow: false };
-    painter.draw(&scene);
-    let mut hits = 0;
-    for (id, tile) in world.planet.tiles.iter().enumerate() {
-        let way = tile.up * world.planet.radius - camera.eye;
-        let near = -camera.focal / way.dot(camera.toward);
-        let x = 195. + way.dot(camera.right) * near;
-        let y = 422. - way.dot(camera.up) * near - camera.shift;
-        if tile.up.dot(camera.toward) > 0.5 && (0. ..390.).contains(&x) && (0. ..844.).contains(&y) {
-            assert_eq!(painter.pick(x as i32, y as i32), Some(id as u16), "tile {id}");
-            hits += 1;
+    for part in [0., 0.25, 0.5, 0.75, 1.] {
+        let mut control = open(4, View { lon: 30., lat: 20., zoom: 0. });
+        control.still = true;
+        control.wheel(195., 372., (6. * control.most() * part) as f32);
+        let camera = camera(4, &control);
+        let mut detail = Detail::new(world.planet.tiles.len());
+        detail.follow(&camera, &world.planet, false);
+        let mut painter = Painter::default();
+        let layers = [a, b, c];
+        let scene =
+            Scene { planet: &world.planet, layers, camera: &camera, detail: &detail, time: 0., glow: false };
+        painter.draw(&scene);
+        let (mut hits, mut hidden) = (0, 0);
+        for (id, tile) in world.planet.tiles.iter().enumerate() {
+            let way = tile.up * world.planet.radius - camera.eye;
+            let near = -camera.focal / way.dot(camera.toward);
+            let x = 195. + way.dot(camera.right) * near;
+            let y = 422. - way.dot(camera.up) * near - camera.shift;
+            if tile.up.dot(way.unit()) < -0.3 && (0. ..390.).contains(&x) && (0. ..844.).contains(&y) {
+                let hit = painter.pick(x as i32, y as i32) == Some(id as u16);
+                *if hit { &mut hits } else { &mut hidden } += 1;
+            }
         }
+        // What stands high hides the ground behind it.
+        assert!(hits > 3 && hidden * 10 <= hits, "{part} of the way: {hits} tiles, {hidden} not");
     }
-    assert!(hits > 3, "{hits} tiles");
 }
 
 #[test]
 fn a_swing_is_the_same_at_60_and_120_pictures() {
     let swing = |rate: f64| {
         let mut control = open(4, View::default());
-        drag(&mut control, [150., 372.], [240., 372.], (0.2 * rate) as usize, 0.2);
+        drag(4, &mut control, [150., 372.], [240., 372.], (0.2 * rate) as usize, 0.2);
         let left = control.view();
         control.release(1);
         let seconds = settle(&mut control, rate);
@@ -225,7 +227,7 @@ fn a_flight_to_a_place_brings_it_to_the_middle() {
             let mut control = open(n, View { lon: 20., lat: 10., zoom: 0. });
             control.fly(control.facing(up, zoom));
             settle(&mut control, 60.);
-            let middle = under(n, &control, middle(n, &control)).expect("the planet lies in the middle");
+            let middle = under(n, &control, MIDDLE).expect("the planet lies in the middle");
             let apart = (middle - up * radius(n) as f32).length();
             assert!(apart < 1. && control.view().zoom == zoom, "n = {n}, tile {}: {apart}", tile.id);
         }

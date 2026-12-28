@@ -373,10 +373,9 @@ impl Globe {
             (-STEPS..=STEPS).flat_map(|i| (-STEPS..=STEPS).map(move |j| [i, j])).collect();
         ways.sort_by_key(|[i, j]| i * i + j * j);
         let level = crate::maths::cos(from.lat.to_radians()).max(0.2);
-        let view = |[i, j]: [i32; 2]| View {
-            lon: from.lon + f64::from(i) * STEP / level,
-            lat: (from.lat + f64::from(j) * STEP).clamp(-80., 80.),
-            ..from
+        let view = |[i, j]: [i32; 2]| {
+            let (lon, lat) = (from.lon + f64::from(i) * STEP / level, from.lat + f64::from(j) * STEP);
+            control.bound(View { lon, lat, ..from })
         };
         ways.into_iter().map(view).find(|view| {
             control.sees(*view, &ups) && {
