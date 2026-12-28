@@ -358,7 +358,7 @@ pub(crate) fn news(game: &Match) -> Option<Words> {
     let state = game.state();
     let warns = rival::counts(state).map(|(side, left)| {
         let name = format!("{} wins {}", owner(side), within(left));
-        Words::new(name, "Take more land than he can take back.")
+        Words::new(name, "Take more land than they can take back.")
     });
     let cut = || game.lost().cut.map(|_| Words::new("Your land is cut", CUT));
     warns.or_else(cut).or_else(|| holds(game))
@@ -384,15 +384,15 @@ fn holds(game: &Match) -> Option<Words> {
 pub(crate) fn brought(game: &Match, events: &[Event]) -> Option<Words> {
     let base = events.iter().find_map(|event| match *event {
         Event::BaseMoved { side, .. } if side != PLAYER => Some(Words::new(
-            format!("{} lost his base", owner(side)),
-            "Good: some of his ore is yours. He founds a new one.",
+            format!("{} lost a base", owner(side)),
+            "Good: some of their ore is yours. They found a new one.",
         )),
         Event::BaseFounded { side, .. } if side != PLAYER => Some(Words::new(
             format!("{} is cut in two", owner(side)),
             if knows_energy(game.state()) {
-                "1 ore more for him. Good if his units starve there."
+                "1 ore more for them. Good if their units starve there."
             } else {
-                "Bad for you: the new base gives him 1 ore more."
+                "Bad for you: the new base gives them 1 ore more."
             },
         )),
         _ => None,
@@ -435,7 +435,7 @@ pub(crate) fn dark(game: &Match) -> Option<Words> {
 
 /// The turn of a rival.
 pub(crate) fn his(state: &State) -> Words {
-    Words::new(owner(state.side), "He moves now.")
+    Words::new(owner(state.side), "They move now.")
 }
 
 /// The key under the finger or the pointer, or the one that still looks for its tile.
@@ -586,9 +586,9 @@ fn all() -> Vec<Words> {
     }
     all.extend(things.map(|what| thing(&state, what)));
     all.extend([again(3), starves(1), starves(12), dear(14, "ore", 12), dear(3, "energy", 1)]);
-    all.push(Words::new("Yellow wins next turn", "Take more land than he can take back."));
-    all.push(Words::new("Yellow is cut in two", "1 ore more for him. Good if his units starve there."));
-    all.push(Words::new("Yellow lost his base", "Good: some of his ore is yours. He founds a new one."));
+    all.push(Words::new("Yellow wins next turn", "Take more land than they can take back."));
+    all.push(Words::new("Yellow is cut in two", "1 ore more for them. Good if their units starve there."));
+    all.push(Words::new("Yellow lost a base", "Good: some of their ore is yours. They found a new one."));
     all.push(Words::new("Your land is cut", CUT));
     all.push(offer());
     all.extend(

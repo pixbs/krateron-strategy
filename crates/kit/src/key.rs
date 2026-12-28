@@ -37,6 +37,10 @@ pub enum Form {
     Price(i32),
     /// The same in energy.
     Energy(i32),
+    /// The sign above this much ore, which stands for the word.
+    Holds(i32),
+    /// Beside the word and the ore one gets.
+    Gift(i32),
     /// As [`Form::Price`], but with no other price above or below: the group stands in the middle.
     Single(i32),
 }
@@ -103,14 +107,15 @@ impl Key<'_> {
         let word = text::width(self.word, false);
         let side = if tall && self.form != Form::Beside { 20 } else { 10 };
         // The sign has to be nearer to its word than both are to an edge.
-        let beside = [5, 3].into_iter().find(|gap| side + gap + word + 2 * (gap + 1) <= width);
+        let gaps: &[i32] = if self.form == Form::Beside { &[5] } else { &[5, 3] };
+        let beside = gaps.iter().copied().find(|gap| side + gap + word + 2 * (gap + 1) <= width);
         match (self.form, beside) {
-            (Form::Beside | Form::Price(_) | Form::Energy(_) | Form::Single(_), Some(gap)) => {
-                Fit::Beside(gap)
+            (Form::Above | Form::Holds(_), _) | (_, None) if self.word.is_empty() || word + 4 > width => {
+                Fit::Alone
             }
-            _ if self.word.is_empty() || word + 4 > width => Fit::Alone,
-            (Form::Price(_) | Form::Energy(_) | Form::Single(_), None) => Fit::Stacked,
-            _ => Fit::Above,
+            (Form::Above | Form::Holds(_), _) | (Form::Beside, None) => Fit::Above,
+            (_, Some(gap)) => Fit::Beside(gap),
+            (_, None) => Fit::Stacked,
         }
     }
 
@@ -132,16 +137,18 @@ impl Key<'_> {
         let paint = Paint { ink: Some(ink), ..Paint::default() };
         let (middle, word) = (x + width / 2, text::width(self.word, false));
         let price = match self.form {
-            Form::Price(price) | Form::Single(price) => Some((price, "ore")),
-            Form::Energy(price) => Some((price, "energy")),
+            Form::Price(price) | Form::Single(price) | Form::Holds(price) => Some((price.to_string(), "ore")),
+            Form::Gift(ore) => Some((format!("+{ore}"), "ore")),
+            Form::Energy(price) => Some((price.to_string(), "energy")),
             _ => None,
         };
+        let price = price.as_ref().map(|(number, sign)| (number.as_str(), *sign));
         match fit {
             Fit::Beside(gap) => {
                 let room = if price.is_some() { side } else { sign.width };
                 let mut left = x + (width - room - gap - word) / 2;
                 if let Some(price) = price {
-                    if !matches!(self.form, Form::Single(_)) {
+                    if !matches!(self.form, Form::Single(_) | Form::Gift(_)) {
                         // Prices one below the other begin at the same place.
                         left = left.min(x + 9);
                     }
@@ -162,7 +169,12 @@ impl Key<'_> {
                     self.price(picture, price, left + sign.width + 5, top + 1, ink);
                 }
                 sign.draw(picture, left, top + side - sign.height + under, paint);
-                text::centred(picture, self.word, middle, top + side + gap, false, ink);
+                match (price, fit) {
+                    (Some(price), Fit::Above) => {
+                        self.price(picture, price, middle - price_width(price) / 2, top + side + gap, ink);
+                    }
+                    _ => text::centred(picture, self.word, middle, top + side + gap, false, ink),
+                }
             }
             Fit::Alone => {
                 sign.draw(picture, middle - sign.width / 2, y + (height - sign.height) / 2, paint);
@@ -170,9 +182,8 @@ impl Key<'_> {
         }
     }
 
-    fn price(&self, picture: &mut Picture, (price, sign): (i32, &str), x: i32, y: i32, ink: Tone) {
-        let number = price.to_string();
-        text::line(picture, &number, x, y, false, ink);
+    fn price(&self, picture: &mut Picture, (number, sign): (&str, &str), x: i32, y: i32, ink: Tone) {
+        text::line(picture, number, x, y, false, ink);
         let paint = match sign {
             // Its own ink is the night of the edge.
             "energy" => Paint { ink: Some(ink), ..Paint::default() },
@@ -180,12 +191,12 @@ impl Key<'_> {
             _ => Paint::default(),
         };
         let sign = sprite(Sheet::Signs, sign);
-        sign.draw(picture, x + text::width(&number, false) + 3, y - 2, paint);
+        sign.draw(picture, x + text::width(number, false) + 3, y - 2, paint);
     }
 }
 
-fn price_width((price, sign): (i32, &str)) -> i32 {
-    text::width(&price.to_string(), false) + 3 + sprite(Sheet::Signs, sign).width
+fn price_width((number, sign): (&str, &str)) -> i32 {
+    text::width(number, false) + 3 + sprite(Sheet::Signs, sign).width
 }
 
 fn sprite(sheet: Sheet, name: &str) -> &'static Sprite {
@@ -202,7 +213,9 @@ mod tests {
         let fit = |word, form, width, tall| Key { word, form, ..Key::default() }.fit(width, tall);
         assert_eq!(fit("Galaxies", Form::Beside, 80, false), Fit::Beside(5));
         assert_eq!(fit("Again", Form::Beside, 60, false), Fit::Beside(5));
-        assert_eq!(fit("End turn", Form::Beside, 70, false), Fit::Beside(3));
+        assert_eq!(fit("End turn", Form::Beside, 70, false), Fit::Above);
+        assert_eq!(fit("Easier", Form::Gift(5), 60, false), Fit::Beside(3));
+        assert_eq!(fit("Base", Form::Holds(15), 33, false), Fit::Above);
         assert_eq!(fit("Undo", Form::Beside, 34, false), Fit::Above);
         assert_eq!(fit("Rank 2", Form::Above, 44, true), Fit::Above);
         assert_eq!(fit("Rank 2", Form::Above, 33, true), Fit::Alone);

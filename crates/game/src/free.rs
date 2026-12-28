@@ -241,8 +241,8 @@ impl Setup {
                     (Item::Size, thing(figure(size), "Size")),
                     (Item::Rivals, thing(figure(rivals), "Rivals")),
                     (Item::Sharp, thing(figure(sharp), "Sharp")),
-                    (Item::Planet, thing("again", "Other")),
-                    (Item::Number, thing("next", "Go to")),
+                    (Item::Planet, thing("again", "New")),
+                    (Item::Number, thing("next", "Find")),
                 ],
             ];
         };

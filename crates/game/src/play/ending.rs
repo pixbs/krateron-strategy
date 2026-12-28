@@ -12,7 +12,7 @@ use super::figure::{self, Turns};
 use super::hud::Zones;
 use super::stage::{Room, Stage};
 use crate::ball;
-use crate::match_::{Match, PLAYER, begin, find, played};
+use crate::match_::{EASIER, Match, PLAYER, begin, find, played};
 use crate::place::{Frame, Go, Main, Place, Row, Shared, places};
 use crate::save::Win;
 use crate::scenes::Scene;
@@ -213,12 +213,12 @@ fn lesson(game: &Match, winner: Side) -> (String, &'static str) {
     };
     let better = match () {
         () if tally.dark >= 2 => "Your units starved. Count the energy before you buy.",
-        () if !alive => "He came past rank 1. Keep a rank 2 beside the base, or strike first.",
+        () if !alive => "They came past rank 1. Keep a rank 2 beside the base, or strike first.",
         () if tally.bought[winner as usize] > tally.bought[PLAYER as usize] => {
-            "He had more units. Each one takes a tile a turn."
+            "They had more units. Each one takes a tile a turn."
         }
         () if tally.ore >= 5 => "You kept your ore. In the store it does nothing.",
-        () => "He was faster. Look at the whole planet and take the empty side first.",
+        () => "They were faster. Look at the whole planet and take the empty side first.",
     };
     (why, better)
 }
@@ -660,7 +660,8 @@ impl Ending {
             };
             let state = if i == last { key::State::Next } else { key::State::Ready };
             let (sign, word) = item.look();
-            let key = key::Key { sign, word, state, touch, ..key::Key::default() };
+            let form = if *item == Item::Easier { key::Form::Gift(EASIER) } else { key::Form::Beside };
+            let key = key::Key { sign, word, form, state, touch };
             let ms = self.ms - motion::FLAP_NEXT * (last - i) as f64;
             motion::flap(picture, place, ms, |picture| key.draw(picture, place));
         }
@@ -1143,14 +1144,14 @@ mod tests {
         let ((why, better), game) = lost(14);
         assert_eq!(why, "Turn 1: rank 2 took your last base.|No free tile was left for a new one.");
         assert_eq!((game.tally().turns, game.tally().bases), (1, 1));
-        assert!(better.starts_with("He came past rank 1."));
+        assert!(better.starts_with("They came past rank 1."));
 
         let ((why, better), game) = lost(88);
         let state = game.state();
         let blue = state.tiles.iter().filter(|tile| tile.side == Some(Side::Blue)).count();
         assert_eq!(why, "Blue held 13 of 21 tiles for 3 turns.");
         assert!(blue >= 13 && state.streak[Side::Blue as usize] == 3, "{blue}");
-        assert!(better.starts_with("He had more units."));
+        assert!(better.starts_with("They had more units."));
         assert!(game.tally().bought[Side::Blue as usize] > 0);
     }
 

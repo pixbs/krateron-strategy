@@ -45,7 +45,7 @@ How they are drawn: `docs/interface.md`, "Marks on the ground". Picture: [phone]
 | Moment | On the planet | In the interface |
 |---|---|---|
 | The ring speaks | The planet turns to what it speaks of. Nothing hops | Keys are away. It stands at the left, its words beside it. A tap shows all letters, the next one goes on |
-| Nothing chosen | Over what is ready something hops, all else is still | End turn is quiet. A key for each unit that can act and each base that can buy, `Build` if only land can. A tap on one chooses it |
+| Nothing chosen | Over what is ready something hops, all else is still | End turn is quiet. A key for each unit that can act and each base that can buy, with its ore where there are several, `Build` if only land can. A tap on one chooses it |
 | A unit chosen | Two rings of night around it. Raised, sight, frame, guarded | Its name and one line. One key: rank up, with the price |
 | A base chosen | The realm gets its outline | Its name and one line. One key: unit, with the price. The tiles it may stand on are raised at once. A tap on one buys it. The base is one of them only after a tap on the key, so that two quick taps buy nothing |
 | An own empty tile chosen | Two rings of night. While a key is pressed, its ghost stands on the tile | Its name and one line. Up to three keys: tower, panels, drill, each with picture and price. While one is pressed the plate says what changes a turn |
@@ -337,10 +337,10 @@ The advice at a loss is the same everywhere. The first line that fits:
 | What the match shows | The ring |
 |---|---|
 | Two own units or more went dark | Your units starved. Count the energy before you buy. |
-| The last base fell | He came past rank 1. Keep a rank 2 beside the base, or strike first. |
-| The winner bought more units | He had more units. Each one takes a tile a turn. |
+| The last base fell | They came past rank 1. Keep a rank 2 beside the base, or strike first. |
+| The winner bought more units | They had more units. Each one takes a tile a turn. |
 | 5 ore or more were left | You kept your ore. In the store it does nothing. |
-| else | He was faster. Look at the whole planet and take the empty side first. |
+| else | They were faster. Look at the whole planet and take the empty side first. |
 
 ## Score and coins
 
@@ -348,7 +348,7 @@ Shown when a planet is won: [phone](interface/win-phone.png), [desktop](interfac
 
 - **Score**: 100, less 3 for each unit lost, 10 for each base lost, and for turns over the good number a part of 50: twice as many take 50. Never below 10. Who meets the goal and plays on pays for no turn after that one, but for each unit and base he still loses. 100 is for a planet played really well, a first win is worth 60 to 90. The three rows are shown, and the ring says of the one that took most: "In 9 turns it is worth more." Or: "With no unit lost", "With no base lost". The best is kept and stands on the card of the map.
 - **Coins**: 1 for a planet, 2 for 42 to 45. **Hard** gives 1 more. 46 in all. Each is given once.
-- **Easier**, after a loss: the same match with 5 ore more. A hard one stays hard. The win counts like any other.
+- **Easier**, after a loss: the same match with 5 ore more, which its key says. A hard one stays hard. The win counts like any other.
 - Coins are counted and shown. Nothing can be bought with them yet.
 
 ## A level as text

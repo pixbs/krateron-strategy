@@ -122,9 +122,9 @@ impl Pause {
             Item::Motion if shared.motion() => ("motion", "Motion on"),
             Item::Motion => ("motion-off", "Motion off"),
             Item::Rival => match settings.rival {
-                ..=1 => ("fast-1", "Rival 1"),
-                2 => ("fast-2", "Rival 2"),
-                3.. => ("fast-3", "Rival 3"),
+                ..=1 => ("fast-1", "Speed 1"),
+                2 => ("fast-2", "Speed 2"),
+                3.. => ("fast-3", "Speed 3"),
             },
         };
         let above = match item {
@@ -409,10 +409,10 @@ mod tests {
         let screen = |width, height, density| Screen { width, height, density, covered: [0.0; 4] };
         for screen in [PHONE, screen(1440, 900, 1.0), screen(640, 1136, 2.0), screen(400, 300, 1.0)] {
             let mut game = paused(screen);
-            for name in ["Sound", "Motion", "Rival"] {
+            for name in ["Sound", "Motion", "Speed"] {
                 tap(&mut game, name);
             }
-            assert_eq!(names(&game), ["Map", "Again", "Guide", "Sound off", "Motion off", "Rival 3", "Play"]);
+            assert_eq!(names(&game), ["Map", "Again", "Guide", "Sound off", "Motion off", "Speed 3", "Play"]);
             tap(&mut game, "Play");
             game.frame(0.2);
             tap(&mut game, "Pause");
