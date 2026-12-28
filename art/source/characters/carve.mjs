@@ -1,6 +1,7 @@
 // Still pictures of the characters: modelled as solids, set into the game's four tones. node carve.mjs out.png scale a,b,c
 import {Worker,isMainThread,workerData,parentPort} from 'worker_threads';import fs from 'fs';import {read,write} from './png.mjs';import {ROBOTS} from './robots.mjs';import {STORY} from './story.mjs';
-export const W=104,H=128;const K=33.5,CX=49,CY=55;
+// BIG=2 carves the same solids twice as large, 208 x 256. No picture is ever stretched.
+export const BIG=+process.env.BIG||1,W=104*BIG,H=128*BIG;
 const {hypot,abs,max,min,sin,cos,atan2,sqrt,PI,round,floor}=Math;
 const sm=(a,b,k)=>{const h=max(k-abs(a-b),0)/k;return min(a,b)-h*h*k*.25};
 const el=(x,y,z,a,b,c)=>{const p=x/a,q=y/b,r=z/c,k=sqrt(p*p+q*q+r*r);if(k<1e-6)return-min(a,b,c);const s=p/a,t=q/b,u=r/c;return k*(k-1)/sqrt(s*s+t*t+u*u)};
@@ -48,7 +49,7 @@ const RAMP={12:[[.20,0],[.60,2],[.78,4],[9,7]],13:[[.30,0],[.86,2],[9,7]],14:[[9
 const brush=(o,mat,dep,dx=0,warp=null)=>{const put=(t,x,y)=>{x=round(x+dx);y=round(y);if(x>=0&&y>=0&&x<W&&y<H){o[y*W+x]=t;mat[y*W+x]=3}};
   let put2=put;
   // a soft curve through points; "!" after a point keeps it sharp
-  const curve=(s,closed)=>{const p=s.trim().split(/\s+/).map(q=>{const k=q.endsWith('!');let[x,y]=q.replace('!','').split(',').map(Number);if(warp)[x,y]=warp(x,y);return{x,y,k}}),n=p.length,out=[];
+  const curve=(s,closed)=>{const p=s.trim().split(/\s+/).map(q=>{const k=q.endsWith('!');let[x,y]=q.replace('!','').split(',').map(Number);if(warp)[x,y]=warp(x,y);return{x:x*BIG,y:y*BIG,k}}),n=p.length,out=[];
     for(let i=0;i<(closed?n:n-1);i++){const g=j=>closed?p[(j+n)%n]:p[max(0,min(n-1,j))],a=g(i),b=g(i+1),z0=a.k?a:g(i-1),z1=b.k?b:g(i+2);
       for(let k=0;k<10;k++){const t=k/10,t2=t*t,t3=t2*t,f=(q0,q1,q2,q3)=>.5*(2*q1+(q2-q0)*t+(2*q0-5*q1+4*q2-q3)*t2+(3*q1-q0-3*q2+q3)*t3);out.push([f(z0.x,a.x,b.x,z1.x),f(z0.y,a.y,b.y,z1.y)])}}
     if(!closed)out.push([p[n-1].x,p[n-1].y]);return out};
@@ -60,7 +61,7 @@ const brush=(o,mat,dep,dx=0,warp=null)=>{const put=(t,x,y)=>{x=round(x+dx);y=rou
 // the wave as part of the model, for the views from all sides
 const w3=(name,p)=>{const h=(u,n,a,s)=>{const i=round(u),e=max(0,1-abs(i)/(n+1));return a*Math.pow(e,.7)*abs(sin((i+s)*.9+1.3)*sin((i+s)*.31+.4))*1.3+.6};
   const k=33;if(name==='ring'){const x=p[0]*k,y=(p[1]-.30)*k;return hypot(x,y)<25&&abs(y)<=h(x,25,16,3)}if(name==='siren')return abs((p[1]-.42)*k)<=h(p[0]*k,30,15,7);if(name==='knight')return abs(p[0]*k)<=h(-(p[1]-.02)*k,31,7,4);if(name==='pilot')return abs((p[1]-.17)*k)<=h(atan2(p[0],p[2]+.1)*.97*k,33,13,5);return abs((p[1]-.10)*k)<=h((p[0]-.02)*k,18,6,2)};
-export function render(name,opt={}){const st=opt.st;const K=VIEW[name]?.K??33.5,CX=VIEW[name]?.CX??49,CY=VIEW[name]?.CY??55;const vw=opt.view?{...VIEW[name],...opt.view}:VIEW[name]||{},G=vw.f||DESIGN[name],F=(x,y,z)=>G(x,y,z,st),yaw=opt.yaw??vw.yaw??.50,pit=opt.pit??vw.pit??.05,cy=cos(yaw),sy=sin(yaw),cp=cos(pit),sp=sin(pit);
+export function render(name,opt={}){const st=opt.st;const K=(VIEW[name]?.K??33.5)*BIG,CX=(VIEW[name]?.CX??49)*BIG,CY=(VIEW[name]?.CY??55)*BIG;const vw=opt.view?{...VIEW[name],...opt.view}:VIEW[name]||{},G=vw.f||DESIGN[name],F=(x,y,z)=>G(x,y,z,st),yaw=opt.yaw??vw.yaw??.50,pit=opt.pit??vw.pit??.05,cy=cos(yaw),sy=sin(yaw),cp=cos(pit),sp=sin(pit);
   const R=(x,y,z)=>{const y1=y*cp+z*sp,z1=-y*sp+z*cp;return[x*cy-z1*sy,y1,x*sy+z1*cy]},L=R(...norm([.62,.62,.50])),RIM=R(...norm([-.9,.35,-.35])),f=(p)=>F(p[0],p[1],p[2]).d;
   const shoot=(u,v)=>{const O=R(u,v,5),d=R(0,0,-1);let t=2.5,h=9;for(let i=0;i<110;i++){h=f([O[0]+d[0]*t,O[1]+d[1]*t,O[2]+d[2]*t]);if(h<.003)break;t+=h*.72;if(t>8)return null}if(h>.02)return null;
     const p=[O[0]+d[0]*t,O[1]+d[1]*t,O[2]+d[2]*t],m=F(...p).m,e=.012,b=f(p);const n=norm([f([p[0]+e,p[1],p[2]])-b,f([p[0],p[1]+e,p[2]])-b,f([p[0],p[1],p[2]+e])-b]);
@@ -81,16 +82,16 @@ export function render(name,opt={}){const st=opt.st;const K=VIEW[name]?.K??33.5,
   // a dark joint where one thing stands before another
   const o2=out.slice();for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++){const i=y*W+x;if(out[i]===255||mat[i]===2||mat[i]===8)continue;for(const j of[i-1,i+1,i-W,i+W])if(out[j]!==255&&dep[i]-dep[j]>.16&&mat[j]!==7&&!(mat[i]===5&&mat[j]===5)){o2[i]=out[i]===7||out[i]===4?2:0}}
   if(opt.turn&&(name==='ring'||vw.plane!==undefined))for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=y*W+x;if(o2[i]!==255)continue;const O=R((x+.5-CX)/K,(CY-y-.5)/K,5),d=R(0,0,-1);if(abs(d[2])<.12)continue;const t=-O[2]/d[2];if((vw.w3||(p=>w3('ring',p)))([O[0]+d[0]*t,O[1]+d[1]*t,0]))o2[i]=7}
-  if(vw.paint&&!opt.turn)vw.paint(brush(o2,mat,dep,vw.dx||0,vw.warp?vw.warp(st):null));
+  if(vw.paint&&!opt.turn)vw.paint(brush(o2,mat,dep,(vw.dx||0)*BIG,vw.warp?vw.warp(st):null));
   // the wave, laid over glass or open air
   const proj=([X,Y,Z])=>{const x=X*cy+Z*sy,z=-X*sy+Z*cy;return[CX+x*K,CY-(Y*cp-z*sp)*K]};
   // the middle of a wave that lies on a joint, and its slope
   const mid=up=>{const[a,b]=vw.mid(st).map(proj),x=b[0]-a[0],y=b[1]-a[1];return[round((a[0]+b[0])/2),round((a[1]+b[1])/2),+(up?x/y:y/x).toFixed(3)]};
-  const lay=[];for(const w of vw.waves||[]){const[mx,my,sl]=vw.mid?mid(w.up):[...proj(w.at).map(round),0],n=w.half;for(let i=-n;i<=n;i++){const e=max(0,1-abs(i)/(n+1)),s=i+(w.seed||0),h=round(w.amp*Math.pow(e,.7)*abs(sin(s*.9+1.3)*sin(s*.31+.4))*1.3);
+  const lay=[];for(const v of vw.waves||[]){const w={...v,half:v.half*BIG,amp:v.amp*BIG};const[mx,my,sl]=vw.mid?mid(w.up):[...proj(w.at).map(round),0],n=w.half;for(let i=-n;i<=n;i++){const e=max(0,1-abs(i)/(n+1)),s=i/BIG+(w.seed||0),h=round(w.amp*Math.pow(e,.7)*abs(sin(s*.9+1.3)*sin(s*.31+.4))*1.3);
     for(let k=-h;k<=h;k++){const o=round(i*sl),x=w.up?mx+k+o:mx+i,y=w.up?my+i:my+k+o,j=y*W+x;if(x<0||y<0||x>=W||y>=H)continue;if(w.on==='paper'?mat[j]===14:w.on==='strings'?out[j]===255||mat[j]===10:w.on==='glass'?mat[j]===2:w.on==='air'?out[j]===255:w.on==='all'||out[j]===255||mat[j]===2)lay.push(j)}}}
   // no crumbs
   const seen=new Uint8Array(N);for(let s=0;s<N;s++){if(seen[s]||o2[s]===255||mat[s]===2||mat[s]===8)continue;const v=o2[s],q=[s];seen[s]=1;for(let k=0;k<q.length;k++){const x=q[k]%W,y=q[k]/W|0;for(let a=-1;a<2;a++)for(let b=-1;b<2;b++){const X=x+a,Y=y+b,j=Y*W+X;if(X<0||Y<0||X>=W||Y>=H||seen[j]||o2[j]!==v)continue;seen[j]=1;q.push(j)}}
-    if(q.length>3)continue;const w={};for(const i of q)for(const d of[1,-1,W,-W]){const t=o2[i+d];if(t!==v&&t!==255&&t!==undefined)w[t]=(w[t]||0)+1}const e=Object.entries(w).sort((a,b)=>b[1]-a[1])[0];if(e)for(const i of q)o2[i]=+e[0]}
+    if(q.length>(BIG>1?5:3))continue;const w={};for(const i of q)for(const d of[1,-1,W,-W]){const t=o2[i+d];if(t!==v&&t!==255&&t!==undefined)w[t]=(w[t]||0)+1}const e=Object.entries(w).sort((a,b)=>b[1]-a[1])[0];if(e)for(const i of q)o2[i]=+e[0]}
   if(opt.bake){const place=(at,sw)=>{let[x,y,z]=at;if(st?.yaw||st?.nod||st?.roll){const a=st.yaw||0,b=st.nod||0,r=st.roll||0;y+=.9;z+=.1;[x,y]=[x*cos(r)-y*sin(r),x*sin(r)+y*cos(r)];const Y=y*cos(b)-z*sin(b),Z=y*sin(b)+z*cos(b);[x,y,z]=[x*cos(a)+Z*sin(a),Y-.9,-x*sin(a)+Z*cos(a)-.1]}if(sw){if(st?.sw)x+=.4*sin(.10*st.sw);if(st?.pt)y+=.85*sin(st.pt)}return proj([x,y,z])};const an=vw.mid?[mid(vw.waves[0].up)]:(vw.waves||[]).map(w=>{const[x,y,z]=w.at,d=.3,p=place(w.at,1),q=w.up?[place([x,y-d,z]),place([x,y+d,z])]:[place([x-d,y,z]),place([x+d,y,z])],dx=q[1][0]-q[0][0],dy=q[1][1]-q[0][1];return[round(p[0]),round(p[1]),+(w.up?-(dx/-dy):dy/dx).toFixed(3)]});const r=new Uint8Array(N);for(let i=0;i<N;i++)r[i]=(o2[i]===255?15:o2[i])|(mat[i]===2||mat[i]===14||vw.waves?.[0].on==='strings'&&mat[i]===10?16:0)|(mat[i]===8?32:0);return{r,an}}
   if(!opt.turn)for(const j of lay)o2[j]=mat[j]===14?0:7;return o2}
 if(isMainThread&&process.argv[1].endsWith('carve.mjs')){const names=(process.argv[4]||'ring,siren,knight,pilot,hood').split(','),B=await Promise.all(names.map(n=>new Promise((r,j)=>{const w=new Worker(new URL(import.meta.url),{workerData:n});w.on('message',r);w.on('error',j)})));
