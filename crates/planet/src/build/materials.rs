@@ -93,8 +93,8 @@ table! {
     Rock: covered(Shade, tones(Night, Shade, Glacier, Snow)),
     /// The snow plain, where cast shadows are deep.
     Ice: covered(Shade, Material { soft: true, ..tones(Night, Shade, Shade, Snow) }),
-    /// Plates that the wind blew clear of snow.
-    Clear: covered(Shade, Material { soft: true, joint: [Snow, Shade], ..tones(Night, Shade, Shade, Glacier) }),
+    /// Plates that the wind blew clear of snow: lighter than any panels.
+    Clear: covered(Shade, Material { soft: true, joint: [Snow, Shade], ..tones(Night, Shade, Shade, Frost) }),
     /// Basalt without snow.
     Bare: tones(Night, Shade, Shade, Shade),
     /// The owner's roof inside a rim of snow. From higher up it is a white roof with a seal on it.
@@ -110,7 +110,7 @@ table! {
     Cliff: covered(Shade, Material { loose: true, ..tones(Night, Shade, Glacier, Snow) }),
     /// Open water.
     Deep: Material { soft: true, joint: [Night, Night], ..all(Night) },
-    /// A plate that is still under snow; joints run out into it.
+    /// Only in the original, for the joints beside its ice: it keeps the number of all that follow.
     LandCrust: covered(Shade, Material { soft: true, ..tones(Night, Shade, Shade, Snow) }),
     /// Basalt in the shade, wherever it looks.
     LandDark: loose(Night),

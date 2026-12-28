@@ -1,13 +1,13 @@
-//! Snow with ice and cracks, and the shore of basalt pipes.
+//! Snow with ice, and the shore of basalt pipes.
 
 use std::collections::HashMap;
-use std::f64::consts::{FRAC_PI_3, PI};
+use std::f64::consts::FRAC_PI_3;
 
 use super::chance::{Random, hash, noise3};
 use super::materials::Stuff;
 use super::mesh::{Maker, Stroke, Top};
 use super::sphere::{
-    Ground, Point2, Point3, SEA, Tile, atan2, dot, inset, length, lerp, mul, sides, split, sub, tile_at, unit,
+    Ground, Point2, Point3, SEA, Tile, atan2, dot, inset, length, lerp, mul, sides, split, sub, tile_at,
 };
 use super::world::{Kind, World};
 use crate::maths::{cos, sin};
@@ -24,11 +24,8 @@ const GAP: f64 = 0.8;
 const PLATE: f64 = 3.9;
 /// No plate shows closer to a drill, spires, a wire or the shore.
 const ROOM: f64 = 2.6;
-/// Parts of the bare tiles: with clear ice, with a crevasse. Most of the land stays empty.
+/// The part of the bare tiles with clear ice. Most of the land stays empty.
 const FIELDS: f64 = 1. / 4.;
-const CRACKS: f64 = 1. / 25.;
-/// Two crevasses are never closer.
-const APART: f64 = 52.;
 /// Plates in a field of clear ice. The sky has the same colour: a larger field would look like a hole in the planet.
 const SMALL: usize = 6;
 const LARGE: usize = 14;
@@ -36,7 +33,7 @@ const LARGE: usize = 14;
 const NEAR: Top =
     Top { number: 0, joints: Joints::None, paving: false, only: Only::Near, shut: false, mid: None };
 
-/// All ground above the water. Plates and crevasses keep away from the tiles that a wire crosses.
+/// All ground above the water. Plates keep away from the tiles that a wire crosses.
 pub fn land(world: &World, maker: &mut Maker) {
     for tile in world.tiles.iter().filter(|t| !wet(world, t.id)) {
         // A hair wider than the tile, so that no gap can open above the cliffs.
@@ -51,7 +48,6 @@ pub fn land(world: &World, maker: &mut Maker) {
     coasts(world, maker);
     let mut bare = Bare { world, used: Vec::new() };
     bare.fields(maker);
-    bare.crevasses(maker);
 }
 
 fn wet(world: &World, id: usize) -> bool {
@@ -408,93 +404,5 @@ impl<'a> Bare<'a> {
             icy[under(&self.world.tiles, plate.up, tile).id] = true;
             self.lay(maker, plate, tile, Stuff::Clear);
         }
-        // On one side the joints go on for one plate, so that the ice does not stop like a carpet.
-        let order = |plate: &Plate| hash([tile.id as i32, plate.step[0], plate.step[1]]);
-        let last =
-            rim.iter().map(|r| &r.1).filter(|p| self.room(p.up, tile) > ROOM && beside(&field, p) == 2);
-        if let Some(plate) = last.min_by(|a, b| order(a).total_cmp(&order(b))) {
-            self.lay(maker, plate, tile, Stuff::LandCrust);
-        }
-    }
-
-    /// Here and there the ice is torn, never at two places close together.
-    fn crevasses(&mut self, maker: &mut Maker) {
-        let mut order = self.tiles();
-        let many = CRACKS * order.len() as f64;
-        order.sort_by(|a, b| hash([a.id as i32, 22]).total_cmp(&hash([b.id as i32, 22])));
-        let limit = cos(APART / self.world.radius);
-        let mut torn: Vec<&Tile> = Vec::new();
-        for tile in order {
-            let alone = torn.iter().all(|t| dot(t.ground.up, tile.ground.up) < limit);
-            if (torn.len() as f64) < many && alone && self.crevasse(maker, tile) {
-                torn.push(tile);
-            }
-        }
-    }
-
-    /// A crooked line in the pale tone of the ice, as a dark one would look like a dead wire. It runs along joints, away
-    /// from the viewer. Says whether it found room.
-    fn crevasse(&mut self, maker: &mut Maker, tile: &Tile) -> bool {
-        let mut chance = Random((tile.id * 37) as u32);
-        let steps = 6 + (chance.draw() * 2.) as usize;
-        // Two thirds of a half turn is north; aslant it shows best.
-        let aslant = 0.2 + chance.draw() * 0.18;
-        let ahead = PI * (2. / 3. + if chance.draw() < 0.5 { aslant } else { -aslant });
-        let near = |angle: &f64| cos(angle - ahead);
-        let mut joints: Vec<f64> =
-            sides(&tile.outline).map(|(p, q)| atan2(q[1] - p[1], q[0] - p[0])).collect();
-        joints.sort_by(|a, b| near(b).total_cmp(&near(a)));
-        let mut angle = joints[0];
-        let mut turn = if sin(joints[1] - angle) > 0. { 1 } else { -1 };
-        let (mut drift, mut p) = (0, [-7. * cos(ahead), -7. * sin(ahead)]);
-        let mut way = Vec::new();
-        for n in 0..=steps {
-            let u = tile.ground.lift(p);
-            let long = one_of(&mut chance, &[1.9, 2.4, 3.4]);
-            if self.room(u, tile) > 3. && self.quiet(under(&self.world.tiles, u, tile)) && self.away(u, 9.) {
-                way.push(u);
-            } else if !way.is_empty() {
-                break;
-            }
-            p = [p[0] + long * cos(angle), p[1] + long * sin(angle)];
-            // Now and then twice to one side, the next time to the other.
-            if chance.draw() < 0.3 && n > 1 && n + 2 < steps && drift != turn {
-                drift += turn;
-            } else {
-                turn = -turn;
-            }
-            angle += f64::from(turn) * FRAC_PI_3;
-        }
-        if way.len() < 6 {
-            return false;
-        }
-        // Seen almost edge-on it is left out, and from far away, where the borders of the tiles look the same.
-        let wall = Some([0., 0., 1.]);
-        let look = Stroke { colour: Colour::Glacier, only: Only::Near, wall, ..Stroke::default() };
-        for pair in way.windows(2) {
-            for (on, ends) in self.cut(pair[0], pair[1], tile) {
-                maker.on(on).line(&ends.map(|u| at(on, on.ground.flatten(u), 0.05)), look);
-            }
-        }
-        self.used.extend(way);
-        true
-    }
-
-    /// Not beside a base or a drill.
-    fn quiet(&self, tile: &Tile) -> bool {
-        tile.beside.iter().all(|k| !matches!(self.world.sites[*k].kind, Kind::Base | Kind::Drill))
-    }
-
-    /// A line between two directions, cut where it crosses from one tile to the next.
-    fn cut(&self, u: Point3, v: Point3, near: &Tile) -> Vec<(&'a Tile, [Point3; 2])> {
-        let a = under(&self.world.tiles, lerp(u, v, 0.02), &self.world.tiles[near.id]);
-        let b = under(&self.world.tiles, lerp(v, u, 0.02), a);
-        if a.id == b.id {
-            return vec![(a, [u, v])];
-        }
-        let d = sub(a.ground.up, b.ground.up);
-        let s = dot(u, d);
-        let q = unit(lerp(u, v, s / (s - dot(v, d))));
-        vec![(a, [u, q]), (b, [q, v])]
     }
 }
