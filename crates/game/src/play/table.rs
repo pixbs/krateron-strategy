@@ -290,7 +290,7 @@ fn the_first_planet_is_won_with_keys_and_a_finger() {
             if table.play.hand.chosen == Some(Chosen::Unit(at)) {
                 table.go_from(at);
             } else {
-                let ring = table.play.hand.marks(table.game()).rings.first().copied();
+                let ring = table.play.hand.marks(table.game()).reach.first().copied();
                 table.tile(ring.expect("a base that buys has a place for it"));
             }
         }
@@ -376,11 +376,11 @@ impl Table {
         if self.control(name).is_none() {
             return self.tap(130, 100);
         }
-        let alone = self.play.hand.marks(self.game()).rings.is_empty();
+        let alone = self.play.hand.marks(self.game()).reach.is_empty();
         if alone {
             self.press(name);
         }
-        let ring = self.play.hand.marks(self.game()).rings[0];
+        let ring = self.play.hand.marks(self.game()).reach[0];
         let before = self.game().state().clone();
         self.tile(ring);
         *bought += 1;

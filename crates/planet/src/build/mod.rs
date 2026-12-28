@@ -4,7 +4,6 @@ pub mod acts;
 pub mod chance;
 pub mod city;
 pub mod land;
-pub mod lift;
 pub mod marks;
 pub mod materials;
 pub mod mesh;
@@ -21,13 +20,17 @@ pub mod tower;
 pub mod units;
 pub mod world;
 
+use std::ops::Range;
+
+use kit::Tone;
+
 use acts::{Acts, Stance};
 use marks::{Marks, marks};
 use materials::Stuff;
 use mesh::{Maker, Top};
 use moving::{Built, Move};
 use net::Net;
-use sphere::{Point3, SEA, inset, mul};
+use sphere::{Point2, Point3, SEA, inset, mul};
 use world::{Kind, Races, Stand, World, small};
 
 use crate::{
@@ -59,8 +62,6 @@ pub struct Globe {
     scale: Option<f32>,
     painter: Painter,
     detail: Detail,
-    /// Seconds until the tiles that a tap takes stand all the way up; none if they do.
-    rising: Option<f32>,
     /// Some tiles went over to the other drawing since the last picture.
     changed: bool,
     camera: Option<Camera>,
@@ -143,7 +144,6 @@ impl Globe {
             top: Maker::default(),
             scale: None,
             painter: Painter::default(),
-            rising: None,
             changed: false,
             camera: None,
         }
@@ -188,17 +188,7 @@ impl Globe {
         let dark = |id: usize| self.moves.contains(&Move::Dark { at: id });
         for (id, tile) in self.planet.tiles.iter_mut().enumerate() {
             tile.owner = if dark(id) { 0 } else { self.world.sites[id].side };
-            tile.raised = match lift::rises(&self.marks, id) {
-                true if tile.raised == lift::STEPS[1] => tile.raised,
-                true => lift::STEPS[0],
-                false => 0.,
-            };
         }
-        self.raise();
-    }
-
-    /// The ground with what moves on it and what stands up.
-    fn raise(&mut self) {
         let mut moves = self.moves.clone();
         for &at in &self.marks.idle {
             if !moves
@@ -209,27 +199,6 @@ impl Globe {
             }
         }
         self.moved = moving::ground(&self.ground.mesh, self.built, &self.world, &moves);
-        let tiles = &self.planet.tiles;
-        let waits = tiles.iter().any(|tile| tile.raised == lift::STEPS[0]);
-        self.rising = waits.then(|| self.rising.unwrap_or(lift::PAUSE));
-        if tiles.iter().any(|tile| tile.raised > 0.) {
-            let mut maker = Maker::default();
-            maker.mesh = self.moved.take().unwrap_or_else(|| self.ground.mesh.clone());
-            lift::lift(&mut maker.mesh, tiles);
-            lift::walls(&self.world, tiles, &mut maker);
-            self.moved = Some(maker.mesh);
-        }
-    }
-
-    /// The second step up.
-    fn rise(&mut self) {
-        self.planet
-            .tiles
-            .iter_mut()
-            .filter(|tile| tile.raised > 0.)
-            .for_each(|tile| tile.raised = lift::STEPS[1]);
-        self.scale = None;
-        self.raise();
     }
 
     /// The ground and what is built on it, in the order of the original.
@@ -255,9 +224,6 @@ impl Globe {
 
     /// The picture of a view. `glow`: whether light runs and the sea sways. `still`: nothing changes little by little.
     pub fn paint(&mut self, view: View, frame: Frame, time: f32, glow: bool, still: bool) -> kit::Picture {
-        if still && self.rising.is_some() {
-            self.rise();
-        }
         let camera = Camera::new(view, self.planet.radius, frame, self.camera.as_ref());
         self.detail.follow(&camera, &self.planet, !still && self.camera.is_some());
         let same = !std::mem::take(&mut self.changed)
@@ -278,29 +244,56 @@ impl Globe {
             marks(&self.world, &mut self.top, &self.marks, camera.scale.into(), &open);
             moving::top(&self.world, &mut self.top, &self.moves);
             units::squads(&self.world, &mut self.top, &self.stances);
-            lift::lift(&mut self.top.mesh, &self.planet.tiles);
         }
         let camera = self.camera.insert(camera);
         let layers = [self.moved.as_ref().unwrap_or(&self.ground.mesh), &self.sea.mesh, &self.top.mesh];
         let scene = Scene { planet: &self.planet, layers, camera, detail: &self.detail, time, glow };
-        self.painter.draw_again(&scene, fresh)
+        let mut picture = self.painter.draw_again(&scene, fresh);
+        self.mark(&mut picture, time, still);
+        picture
     }
 
-    /// Moves the change between the near and the far drawing on, and what rises; true if it needs a new picture.
-    pub fn step(&mut self, seconds: f32) -> bool {
-        self.rising = self.rising.map(|left| left - seconds);
-        let up = self.rising.is_some_and(|left| left <= 0.);
-        if up {
-            self.rise();
+    /// What is chosen and where it can go, over the last picture.
+    fn mark(&self, picture: &mut kit::Picture, time: f32, still: bool) {
+        let (marks, Some(camera)) = (&self.marks, &self.camera) else { return };
+        if !marks.reach.is_empty() {
+            let mut lit = vec![false; self.world.tiles.len()];
+            marks.reach.iter().chain(&marks.chosen).for_each(|id| lit[*id] = true);
+            self.painter.darken(picture, &lit);
         }
-        let changed = self.detail.step(seconds) || up;
+        let tone = Tone::side(marks.side.max(1) - 1);
+        let mut colour = |id: usize, lines: &dyn Fn(f32) -> Vec<Range<f32>>| {
+            let tile = &self.world.tiles[id];
+            let spot = |[x, y]: Point2| {
+                let spot = camera.place(small(tile.ground.at([x, y, 0.])));
+                [spot.x, camera.height as f32 - spot.y]
+            };
+            let (corners, mid): (Vec<_>, _) =
+                (tile.outline.iter().map(|p| spot(*p)).collect(), spot([0.; 2]));
+            let far = corners.iter().map(|c| (c[0] - mid[0]).hypot(c[1] - mid[1]));
+            let room = far.fold(f32::MAX, f32::min) * 3_f32.sqrt() / 2.;
+            let lines = lines(room);
+            let on = |deep: f32| lines.iter().any(|line| line.contains(&(deep * room)));
+            self.painter.colour(picture, id, (&corners, mid), tone, on);
+        };
+        if let Some(id) = marks.aim.filter(|id| Some(*id) != marks.chosen) {
+            colour(id, &marks::rim);
+        }
+        if let Some(id) = marks.chosen {
+            colour(id, &|room| marks::lines(room, (!still).then_some(time)));
+        }
+    }
+
+    /// Moves the change between the near and the far drawing on; true if it needs a new picture.
+    pub fn step(&mut self, seconds: f32) -> bool {
+        let changed = self.detail.step(seconds);
         self.changed |= changed;
         changed
     }
 
     /// Whether [`Globe::step`] has something to do.
     pub fn changes(&self) -> bool {
-        self.detail.changing() || self.rising.is_some()
+        self.detail.changing()
     }
 
     /// The tile at a pixel of the last picture.
@@ -323,8 +316,8 @@ impl Globe {
         if self.up(id).dot(camera.toward) < FACING {
             return None;
         }
-        let (tile, at) = (&self.planet.tiles[id], small(self.world.tiles[id].ground.at(place)));
-        let spot = camera.place(at + tile.up * tile.raised);
+        let at = small(self.world.tiles[id].ground.at(place));
+        let spot = camera.place(at);
         Some([spot.x, camera.height as f32 - spot.y].map(|v| (v + 0.5).floor() as i32))
     }
 

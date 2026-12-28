@@ -21,6 +21,8 @@ pub(crate) struct Hand {
     pub focus: Option<TileId>,
     /// The tile whose key is under the finger or the pointer.
     pub named: Option<TileId>,
+    /// The tile under the finger or the pointer, if what is chosen can go there.
+    pub aim: Option<TileId>,
 }
 
 fn command(what: Purchase, at: TileId) -> Command {
@@ -134,33 +136,34 @@ impl Hand {
         }
     }
 
+    /// This tile, if a tap on it sends or buys what is chosen.
+    pub fn aims(&self, game: &Match, tile: Option<TileId>) -> Option<TileId> {
+        tile.filter(|at| self.chosen.is_some() && self.stops(game).contains(at))
+    }
+
     pub fn marks(&self, game: &Match) -> Marks {
-        let mut marks = Marks { side: PLAYER as u8 + 1, ..Marks::default() };
+        let named = self.focus.or(self.named);
+        let mut marks = Marks { side: PLAYER as u8 + 1, named, ..Marks::default() };
         match self.chosen {
             Some(Chosen::Unit(at)) => {
                 marks.chosen = Some(at);
                 if let Some((_, side, ways)) = self.unit(game) {
                     marks.side = side as u8 + 1;
-                    if side == PLAYER {
-                        marks.rings.clone_from(&ways.claim);
-                        marks.hits.clone_from(&ways.fight);
-                        marks.guarded = ways.closed.iter().map(|(at, _)| *at).collect();
-                        marks.stones = walk(game, ways);
-                    } else {
-                        marks.theirs = [&ways.claim[..], &ways.fight, &walk(game, ways)].concat();
-                    }
+                    marks.reach = [&ways.claim[..], &ways.fight, &walk(game, ways)].concat();
                 }
             }
             Some(Chosen::Tile(at)) => {
                 marks.chosen = Some(at);
-                marks.realm = game.answers().holding(at).map_or(Vec::new(), |h| h.realm.tiles.clone());
-                marks.rings = self.offers(game).1;
-                marks.guarded = self.guards(game, self.buying).into_iter().map(|(at, _)| at).collect();
+                let guards = self.guards(game, self.buying);
+                marks.reach = if guards.is_empty() {
+                    self.offers(game).1
+                } else {
+                    guards.into_iter().map(|(at, _)| at).collect()
+                };
             }
             None => {}
         }
-        marks.chosen = self.focus.or(marks.chosen);
-        marks.named = self.named;
+        marks.aim = self.aim;
         marks
     }
 
@@ -329,16 +332,16 @@ pub(crate) const SCENES: &[Scene] = &[
 
 #[cfg(test)]
 mod tests {
-    use rules::needs;
-
     use super::*;
 
     #[test]
     fn what_is_closed_is_marked_beyond_the_own_land() {
         let first = land("red 6 38-42 63\nred rank1 38! 41\nred rank2 63");
         let game = Match::start(&Level { first, ..campaign().swap_remove(10) });
-        let closed = chosen(Chosen::Unit(41)).marks(&game).guarded;
+        let closed: Vec<_> = game.answers().ways(41).unwrap().closed.iter().map(|(at, _)| *at).collect();
         assert!(closed.iter().any(|at| !neighbours(game.state().n, 41).contains(at)), "{closed:?}");
+        let reach = chosen(Chosen::Unit(41)).marks(&game).reach;
+        assert!(!reach.is_empty() && !closed.iter().any(|at| reach.contains(at)), "{reach:?}");
     }
 
     #[test]
@@ -349,7 +352,7 @@ mod tests {
         assert_eq!((hand.tap(&game, Some(40)), hand.tap(&game, Some(40))), (None, None));
         assert!(hand.chosen.is_none());
         hand.tap(&game, Some(40));
-        assert_eq!(hand.marks(&game).rings, hand.stops(&game));
+        assert_eq!(hand.marks(&game).reach, hand.stops(&game));
         assert!(!hand.stops(&game).contains(&40));
         assert_eq!(hand.tap(&game, Some(41)), Some(Command::Unit(41)));
         assert_eq!(hand.chosen, Some(Chosen::Unit(41)));
@@ -360,21 +363,24 @@ mod tests {
     }
 
     #[test]
-    fn a_unit_tells_claims_hits_and_what_is_closed_apart() {
+    fn what_a_unit_can_reach_is_marked_and_nothing_else() {
         let first = land(&format!("{RED}\nstore 40 5 7"));
         let game = Match::start(&Level { first, ..campaign().swap_remove(10) });
         let state = game.state();
         let marks = |at| chosen(Chosen::Unit(at)).marks(&game);
-        let blue = |at: &TileId| state.tiles[*at].side == Some(Side::Blue);
-        let strong = marks(63);
-        assert!(!strong.hits.is_empty() && strong.hits.iter().all(blue));
-        assert!(!strong.rings.is_empty() && !strong.rings.iter().any(|at| strong.hits.contains(at)));
-        let weak = marks(38);
-        assert!(!weak.guarded.is_empty());
-        assert!(weak.guarded.iter().all(|at| needs(state, *at, PLAYER) != Some(Rank::One)));
-        assert!(weak.theirs.is_empty());
-        let his = marks(87);
-        assert!(!his.theirs.is_empty() && his.side == Side::Blue as u8 + 1);
-        assert!([his.rings, his.hits, his.guarded, his.stones].concat().is_empty());
+        for at in [38, 63, 87] {
+            let (marks, unit) = (marks(at), state.tiles[at].unit.unwrap());
+            let ways = game.answers().ways(at).unwrap();
+            let base = |at: &&TileId| state.tiles[**at].cover == Cover::Base;
+            let mut all: Vec<_> = ways.claim.iter().chain(&ways.fight).copied().collect();
+            all.extend(ways.walk.iter().filter(|at| !base(at)));
+            assert_eq!(marks.reach, all);
+            assert!(!all.is_empty() && !ways.closed.iter().any(|(closed, _)| all.contains(closed)));
+            assert_eq!((marks.chosen, marks.side), (Some(at), unit.side as u8 + 1));
+        }
+        let hand = Hand { aim: Some(1), ..chosen(Chosen::Unit(38)) };
+        assert_eq!(hand.aims(&game, Some(38)), None);
+        let to = game.answers().ways(38).unwrap().claim[0];
+        assert_eq!((hand.aims(&game, Some(to)), Hand::default().aims(&game, Some(to))), (Some(to), None));
     }
 }

@@ -364,7 +364,6 @@ impl Turn {
             motion.step(f64::from(beat) / BEAT * (motion.long() * BEAT / f64::from(LAST)).max(1.));
             return motion.show(stage, &marks);
         };
-        marks.guarded.push(to);
         let mut state = self.before.clone();
         match (BOUNCE.get(beat as usize), state.tiles[from].unit) {
             (Some(share), Some(unit)) => {

@@ -237,7 +237,7 @@ pub struct Needle {
 impl Needle {
     pub fn new(sight: &Sight, face: &Face, tile: &Ground) -> Self {
         let (up, camera) = (tile.up, sight.camera);
-        let tall = face.mid.dot(up) - (sight.radius + tile.raised - 0.8);
+        let tall = face.mid.dot(up) - (sight.radius - 0.8);
         let steep = sight.towards(face.mid).dot(up);
         let risen = Self::risen(sight, face, tall, steep, tile.near);
         let bundle = i32::from(face.number >> 8);

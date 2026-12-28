@@ -23,16 +23,16 @@ What the player has to understand, in this order, by playing it.
 
 ## Signals
 
-The same everywhere. Each has motion or shape, never colour alone. **What can be done stands up**, on the planet as in the interface.
+The same everywhere. Each has motion or shape, never colour alone. **What can be done is bright**, on the planet as in the interface.
 
 | Signal | Looks like | Means |
 |---|---|---|
 | Ready | The squad stands, breathes and looks around, a stone of light hops over it. Over a base that can buy, ore hops | This can do something useful now |
 | Done | All three are on their knees and still, their heads are dark, only the lines of the rank burn. Only squads of the side whose turn it is: all others stand, in their colour | Nothing more this turn |
-| Raised | The tile stands up on walls of basalt, with a rim in the side's colour | Tap here and it is yours |
-| Sight | Raised, and six ticks run from its edges inward. The sign of a target hops over it | Tap here and something of the rival is gone |
-| Frame | The six corners of the tile in shade | Own land: the unit can walk here |
-| Guarded | The tile stays down, hatched in shade. Over it a lock with the rank it needs, or a high tower where nobody gets in | A tower guards it. A tap says which |
+| Chosen | Lines in the side's colour run from the border of the tile inwards | This is in hand |
+| Bright | The tiles stay as they are, in one outline. All others are dark | Tap here: it goes there, and what is not yours becomes yours |
+| Target | The sign of a target hops over a bright tile | Tap here and something of the rival is gone |
+| Closed | A dark tile with a lock and the rank it needs, or a high tower where nobody gets in | A tap says why |
 
 How they are drawn: `docs/interface.md`, "Marks on the ground". Picture: [phone](interface/match-phone.png), [desktop](interface/match-desktop.png).
 
@@ -46,17 +46,17 @@ How they are drawn: `docs/interface.md`, "Marks on the ground". Picture: [phone]
 |---|---|---|
 | The ring speaks | The planet turns to what it speaks of. Nothing hops | Keys are away. It stands at the left, its words beside it. A tap shows all letters, the next one goes on. In the middle of a turn a tap on a tile sends it away and counts for the tile |
 | Nothing chosen | Over what is ready something hops, all else is still | End turn is quiet. A key for each unit that can act and each base that can buy, with its ore where there are several, `Build` if only land can. A tap on one chooses it |
-| A unit chosen | Two rings of night around it. Raised, sight, frame, guarded | Its name and one line. One key: rank up, with the price |
-| A base chosen | The realm gets its outline | Its name and one line. One key: unit, with the price. The tiles it may stand on are raised at once. A tap on one buys it. The base is one of them only after a tap on the key, so that two quick taps buy nothing |
-| An own empty tile chosen | Two rings of night. While a key is pressed, its ghost stands on the tile | Its name and one line. Up to three keys: tower, panels, drill, each with picture and price. While one is pressed the plate says what changes a turn |
-| An own tower chosen | Two rings of night, the tiles it guards are hatched | Its name and one line. One key: high tower |
+| A unit chosen | Its lines, where it can go, all else dark | Its name and one line. One key: rank up, with the price |
+| A base chosen | Its lines, where a unit can stand, all else dark | Its name and one line. One key: unit, with the price. They are bright at once. A tap on one buys it. The base is one of them only after a tap on the key, so that two quick taps buy nothing |
+| An own empty tile chosen | Its lines. While a key is pressed, its ghost stands on the tile | Its name and one line. Up to three keys: tower, panels, drill, each with picture and price. While one is pressed the plate says what changes a turn |
+| An own tower chosen | Its lines. The tiles it guards are bright, all else dark | Its name and one line. One key: high tower |
 | Too dear | Nothing hops over the base | The key is flat and keeps its price. A tap shakes it, and the line says what is missing |
 | A purchase would starve a unit | That unit shows a cracked light | The energy of next turn is below zero on the tag, the line says how many units go dark. Still allowed |
 | A tap that does nothing | | One line says why: guarded, too far, water, done for this turn. A second tap on a rival's unit gets the same answer |
 | Nothing left to do | The planet is calm | End turn fills with light. It is the only thing that moves |
 | The goal is met | The own land lights up from the base outwards | A key Win of its own, away from End turn, as long as the goal is met: R-VIC-05. It is the only next step. The plate says `You can win` until the first own action, one time in a match. End turn plays on |
 | All land is his | | The match is won with the last tile, no button is needed |
-| A rival's thing tapped | The tiles his unit can reach, framed in his colour. Own units it can take show a target | Its name, and which rank takes it. If a unit of the player has that rank but cannot do it now: that it is too far away or done |
+| A rival's thing tapped | Its lines and the tiles it can reach in his colour, all else dark. Own units it can take show a target | Its name, and which rank takes it. If a unit of the player has that rank but cannot do it now: that it is too far away or done |
 | The rival's turn | The camera goes to each move. A line from start to end. Changed tiles flash once | The rival's colour owns the edge of the screen. The only key is Faster. 8 seconds at most |
 | The match begins | | After the ring has spoken the line says the goal and how far one is, until the first tap |
 | Something was lost | It breaks apart. A mark stays until the player acts. The tiles a rival took have a wide border in his colour until the first tap | At most three keys: units, land, base moved. A tap goes there and the line says what it was. Units that are gone are said at once, without a tap: who took them and with which rank, or that they had no energy |
@@ -145,7 +145,7 @@ Open from the start. One planet after the other. Blue is the other half of basal
 
 | Planet | Card | `start` | `win` |
 |---|---|---|---|
-| 31 | Half your people left. Win the first planet back. | Good, you are awake. I am Ring. I help you lead our people. / Half of them follow another leader now. Look for the blue light. / This is your unit. Tap it. The tiles that rise are those it can take. | The first planet is back. From now on you can learn Rank 2. / Two to go. Now they know that we are coming. |
+| 31 | Half your people left. Win the first planet back. | Good, you are awake. I am Ring. I help you lead our people. / Half of them follow another leader now. Look for the blue light. / This is your unit. Tap it. It can go to every bright tile. | The first planet is back. From now on you can learn Rank 2. / Two to go. Now they know that we are coming. |
 | 32 | Their drill shuts the gate. Panels sleep under the ice. | Their drill shuts your only way out. Rank 1 cannot take it. Rank 2 can. / Pay ore to learn Rank 2, then raise a unit. What you learn lasts for this planet. / Units eat energy, land gives it. Raise both, and one goes dark. | Panels slept under this ice. They feed two. Take them with you. / Some of their units came over to us. They are tired of this. |
 | 33 | Their leader has a base here. Take it, or lose yours. | Their leader has the main base here. Rank 2 walks into bases. Theirs into yours too. / Learn it here too, raise a unit, and take their base first. / Your drill turns 3 energy into 2 ore. You know Panels here: each feeds two. | Basalt is one people again. The drill is yours. / Their leader asked for work. I said: count the spires. / A message. Somebody called Hood. He says it is urgent, and very sad. |
 

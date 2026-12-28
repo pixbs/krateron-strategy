@@ -47,7 +47,7 @@ Fixed order. You fight the other half of your people, in blue. Lines that teach 
 |---|---|---|
 | before | Ring, calm | Good, you are awake. I am Ring. I help you lead our people. |
 | before | Ring, low | Half of them follow another leader now. Look for the blue light. |
-| before | Ring, calm | This is your unit. Tap it. The tiles that rise are those it can take. |
+| before | Ring, calm | This is your unit. Tap it. It can go to every bright tile. |
 | match | Ring, calm | That land is yours now. A unit moves once a turn. |
 | match | Ring, calm | This base is yours. It gives 1 ore a turn, and ore buys units. |
 | match | Ring, thinking | Blue takes land too. Hold 9 of 14 tiles before they do. |

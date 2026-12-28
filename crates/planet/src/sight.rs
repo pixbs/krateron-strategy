@@ -23,9 +23,6 @@ pub struct Ground {
     pub seen: bool,
     /// Whether all that it carries lies far from the night side.
     pub day: bool,
-    /// How much higher than usual it stands, and which way that moves it as it is drawn.
-    pub raised: f32,
-    pub lift: Vec3,
 }
 
 pub struct Sight<'a> {
@@ -126,19 +123,10 @@ impl<'a> Sight<'a> {
                     pixel: [round(spot.x), round(spot.y)],
                     seen: inside && over,
                     day: tile.up.dot(camera.sun) > dusk + 0.12 + 36. / radius,
-                    raised: tile.raised,
-                    lift: Vec3::default(),
                 }
             })
             .collect();
-        let mut sight = Self { scene, camera, radius, dusk, tiles, nearness, big: camera.big() };
-        for i in 0..sight.tiles.len() {
-            let tile = sight.tiles[i];
-            if tile.raised > 0. {
-                sight.tiles[i].lift = sight.lean(tile.mid + tile.up * tile.raised, &tile) - tile.mid;
-            }
-        }
-        sight
+        Self { scene, camera, radius, dusk, tiles, nearness, big: camera.big() }
     }
 
     pub fn towards(&self, p: Vec3) -> Vec3 {
@@ -150,15 +138,8 @@ impl<'a> Sight<'a> {
         smooth(self.dusk, self.dusk + 0.12, up.dot(self.camera.sun))
     }
 
-    /// Where a point is drawn. A raised tile moves as a whole, or what lies flat on it would sink into it.
+    /// Where a point is drawn.
     pub fn leaning(&self, p: Vec3, tile: &Ground) -> Vec3 {
-        if tile.raised > 0. && p.dot(tile.up) > self.radius {
-            return self.lean(p - tile.up * tile.raised, tile) + tile.lift;
-        }
-        self.lean(p, tile)
-    }
-
-    fn lean(&self, p: Vec3, tile: &Ground) -> Vec3 {
         let high = p.dot(tile.up) - self.radius;
         if high < 1e-3 {
             return p;

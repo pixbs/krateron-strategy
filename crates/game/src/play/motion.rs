@@ -407,7 +407,7 @@ fn finish(state: &mut State, event: &Event) {
 }
 
 /// The shortest way over land of a side; the last tile may be anybody's, and lie behind one tile of water.
-fn way(state: &State, from: TileId, to: TileId, side: Side) -> Vec<TileId> {
+pub(super) fn way(state: &State, from: TileId, to: TileId, side: Side) -> Vec<TileId> {
     let mut last = HashMap::from([(from, from)]);
     let mut edge = vec![from];
     let mut shores = vec![from];
