@@ -190,6 +190,23 @@ fn what_planets_give_and_say_fits() {
 }
 
 #[test]
+fn every_rival_has_the_race_of_his_galaxy() {
+    let homes = [None, Some("keep"), Some("saucer"), Some("tether"), Some("shell"), Some("fortress")];
+    assert_eq!(galaxies().len(), homes.len());
+    for (galaxy, home) in galaxies().iter().zip(homes) {
+        for planet in planets().iter().filter(|planet| galaxy.planets.contains(&planet.id)) {
+            for level in [Some(planet), planet.hard.as_deref()].into_iter().flatten() {
+                for side in &level.first.sides {
+                    let race = level.races.iter().find(|(of, _)| of == side).map(|(_, race)| race.as_str());
+                    let wanted = home.filter(|_| *side != Side::Red);
+                    assert_eq!(race, wanted, "{}: {side:?}", planet.title);
+                }
+            }
+        }
+    }
+}
+
+#[test]
 fn a_galaxy_names_what_opens_it() {
     let all: Vec<_> = galaxies().iter().map(|one| (one.id.as_str(), one.needs, one.after.concat())).collect();
     let all: Vec<_> = all.iter().map(|(id, needs, after)| (*id, *needs, after.as_str())).collect();

@@ -119,7 +119,7 @@ All numbers here are pixels of the picture, unless they say otherwise. Names in 
 
 **Goal**, two kinds:
 - **Land**: a thin bar of one stone for each tile, 6 high, as wide as its zone. Own stones on the left, nobody's white, rivals on the right. More than two sides: each has its cuts. Too many tiles for stones 3 wide: a stone is 2 or 3 tiles, rounded down, never less than one stone. Where the goal lies a flag hangs from the bar, `goal`, on night, and beside it one lamp of 5 × 5 for each turn the goal must be held: shade, or the side's colour when it was held. Is it all land and a rival has some, his stones have to go: no flag, but `target` below the middle of them. A rival who holds enough has the same flag in his colour, counted from his end of the bar.
-- **Income**, `income`: as many plates as the goal asks for, 20 × 17, each with the sign. Lit by what comes in each turn, so a `+` as in the store stands before them. The banner hangs from the last one.
+- **Income**, `income`: as many plates as the goal asks for, 20 × 17, each with the sign. The room is short, 13 and more on a phone: narrower plates. Lit by what comes in each turn, so a `+` as in the store stands before them. The banner hangs from the last one.
 
 **Store**, `store`: ore, then energy. Small letters: stock in night, next turn in shade, nothing if it brings nothing. If the energy will not do, its sign is the broken one. It is that of the chosen realm. Nothing chosen: of the only realm; with several realms it is not there.
 
