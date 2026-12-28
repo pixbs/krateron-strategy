@@ -8,6 +8,7 @@ use kit::sprite::{Paint, Sheet};
 use kit::{Picture, Tone, motion, text};
 use planet::build::marks::Marks;
 use planet::build::moving::Move;
+use planet::build::run::Goes;
 use planet::build::sphere::radius;
 use planet::{Camera, Frame, View};
 use rules::{
@@ -372,7 +373,7 @@ impl Turn {
                     way: vec![from, to],
                     rank: unit.rank as u8,
                     picture: beat as u8,
-                    share: *share,
+                    goes: Goes::Back(*share),
                 };
                 stage.play(&state, &marks, vec![walk]);
             }

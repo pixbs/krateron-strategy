@@ -12,6 +12,7 @@ use kit::{Picture, Tone, motion, plate, text};
 use planet::build::acts::pictures;
 use planet::build::marks::Marks;
 use planet::build::moving::Move;
+use planet::build::run::{Goes, Times};
 use planet::build::sphere::{Point3, sphere, tile_at};
 use planet::build::world::{Kind, Pose, Races, Stand, Unit};
 use planet::{Globe, View};
@@ -36,6 +37,8 @@ const PARTS: &[Scene] = &[
     ("motion", || Box::new(Still(moments))),
     ("squads", || Box::new(Squads::new(1., OPEN, open_land))),
     ("squads-far", || Box::new(Squads::new(0., OPEN, open_land))),
+    ("squads-run", || Box::new(Still(|picture| ways(picture, &RUNS)))),
+    ("squads-strike", || Box::new(Still(|picture| ways(picture, &STRIKES)))),
     ("squads-tiles", || Box::new(Squads::new(1., BUILT, built))),
     ("squads-bought", || Box::new(Still(|picture| strips(picture, &[(1, Pose::Rising)])))),
     ("squads-rank", || Box::new(Still(|picture| strips(picture, &[(2, Pose::Growing), (3, Pose::Growing)])))),
@@ -227,11 +230,7 @@ fn strips(picture: &mut Picture, all: &[Strip]) {
             let [x, y] = globe.at(at, 0.).expect("it lies in the middle");
             let i = i32::from(i);
             let to = [i % row * CELL[0], top + i / row * CELL[1]];
-            for (dx, dy) in (0..CELL[1] - 1).flat_map(|dy| (0..CELL[0] - 1).map(move |dx| (dx, dy))) {
-                if let Some(tone) = whole.at(x + dx - CELL[0] / 2, y + dy - CELL[1] * 2 / 3) {
-                    picture.set(to[0] + dx, to[1] + dy, tone);
-                }
-            }
+            cut(picture, to, CELL, &whole, [x - CELL[0] / 2, y - CELL[1] * 2 / 3]);
         }
         top += (i32::from(long) / row + 1) * CELL[1] + 8;
     }
@@ -733,6 +732,91 @@ fn moments(picture: &mut Picture) {
             }
         }
     });
+}
+
+/// Puts a part of a picture into another one, with a free line after it.
+fn cut(picture: &mut Picture, to: [i32; 2], [wide, high]: [i32; 2], whole: &Picture, from: [i32; 2]) {
+    for (dx, dy) in (0..high - 1).flat_map(|dy| (0..wide - 1).map(move |dx| (dx, dy))) {
+        if let Some(tone) = whole.at(from[0] + dx, from[1] + dy) {
+            picture.set(to[0] + dx, to[1] + dy, tone);
+        }
+    }
+}
+
+/// A way beside a tile or over it: its rank, its tiles as numbers of the neighbours of the one in the middle, 6 for that
+/// one itself, what is built there, and the rank of the rival's unit there.
+type Way = (u8, &'static [usize], Kind, Option<u8>);
+const RUNS: [Way; 3] =
+    [(2, &[1, 6], Kind::Empty, None), (3, &[4, 6, 2], Kind::Empty, None), (1, &[1, 4], Kind::Sea, None)];
+const STRIKES: [Way; 3] =
+    [(2, &[1, 6], Kind::Empty, Some(1)), (3, &[4, 6], Kind::Base, None), (1, &[1, 6], Kind::Empty, Some(1))];
+
+/// The last eight pictures of each way, one after the other. The very last one is later, when the squad has come to rest.
+fn ways(picture: &mut Picture, all: &[Way]) {
+    const N: usize = 4;
+    const SHOWN: u32 = 8;
+    /// Pixels of a moment, and of the planet it is cut from.
+    const CELL: [i32; 2] = [60, 80];
+    const WHOLE: usize = 440;
+    let frame = planet::Frame { width: WHOLE, height: WHOLE, above: 0., below: 0., point: 1.5 };
+    let view = View { lon: EAST, lat: SOUTH[0], zoom: 1. };
+    let tiles = sphere(N);
+    let [east, north] = [EAST, 10_f64].map(f64::to_radians);
+    let middle = tile_at(&tiles, [north.cos() * east.sin(), north.sin(), north.cos() * east.cos()], None).id;
+    let row = (picture.width as i32 / CELL[0]).max(1);
+    let mut top = 0;
+    for (rank, way, kind, rival) in all {
+        let way: Vec<usize> =
+            way.iter().map(|i| tiles[middle].beside.get(*i).copied().unwrap_or(middle)).collect();
+        let strikes = rival.is_some() || *kind == Kind::Base;
+        let times = Times::of(way.len(), strikes);
+        let mut stands = vec![Stand { kind: Kind::Empty, side: 0, unit: None }; tiles.len()];
+        way.iter().for_each(|at| stands[*at].side = 1);
+        stands[middle] = Stand { kind: *kind, side: if strikes { 2 } else { 1 }, unit: None };
+        let mut globe = Globe::of(N, stands.clone(), Races::default()).with_squads();
+        let goes = if strikes { Goes::Strikes } else { Goes::Through };
+        let fallen = |i: u32| i.checked_sub(times.lands());
+        let long = times.all() + if strikes { 1 } else { 2 };
+        for i in 0..long {
+            let mut moves = Vec::new();
+            if i < times.all() {
+                moves.push(Move::Walk { way: way.clone(), rank: *rank, picture: i as u8, goes });
+                stands[middle].unit =
+                    rival.filter(|_| fallen(i).is_none()).map(|rank| Unit { rank, pose: Pose::Ready(0) });
+                match fallen(i) {
+                    Some(i) if let Some(rank) = *rival => {
+                        moves.push(Move::Stand { at: middle, unit: Unit { rank, pose: struck(i as u8) } });
+                    }
+                    Some(i) if *kind == Kind::Base && i < 4 => {
+                        moves.push(Move::Fall { at: middle, share: f64::from(i + 1) / 5. });
+                    }
+                    Some(_) if *kind == Kind::Base => stands[middle].kind = Kind::Empty,
+                    _ => {}
+                }
+                globe.play(stands.clone(), Marks::default(), moves);
+            } else if i == times.all() {
+                let to = &mut stands[way[way.len() - 1]];
+                (to.side, to.unit) = (1, Some(Unit { rank: *rank, pose: Pose::Done }));
+                globe.show(stands.clone(), Marks::default());
+                globe.paint(view, frame, i as f32 / 12., false, false);
+            }
+            // it takes a while to kneel
+            let rests = if i + 1 == long { 12 } else { 0 };
+            let whole = globe.paint(view, frame, (i + rests) as f32 / 12., false, false);
+            let Some(i) = (i + SHOWN).checked_sub(long) else { continue };
+            let gone =
+                goes.share(way.len(), (i + long - SHOWN).min(times.all() - 1) as u8) * (way.len() - 1) as f64;
+            let from = (gone as usize).min(way.len() - 2);
+            // room for the one who is struck
+            let gone = gone - from as f64 + if strikes { 0.2 } else { 0. };
+            let ends = [way[from], way[from + 1]].map(|at| globe.at(at, 6.).expect("it is seen"));
+            let [x, y] = [0, 1].map(|k| ends[0][k] + (f64::from(ends[1][k] - ends[0][k]) * gone) as i32);
+            let i = i as i32;
+            let to = [i % row * CELL[0], top + i / row * CELL[1]];
+            cut(picture, to, CELL, &whole, [x - CELL[0] / 2, y - CELL[1] / 2]);
+        }
+        top += ((SHOWN - 1) as i32 / row + 1) * CELL[1] + 6;
+    }
 }
 
 #[cfg(test)]

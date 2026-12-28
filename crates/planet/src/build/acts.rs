@@ -6,7 +6,7 @@ use std::f64::consts::TAU;
 
 use super::chance::hash;
 use super::moving::Move;
-use super::sphere::{Point3, lerp};
+use super::sphere::{Point3, add, lerp, mul, sub};
 use super::world::{Pose, Stand, Unit, World};
 use crate::State;
 use crate::maths::{cos, sin};
@@ -90,7 +90,8 @@ impl Act {
 /// A part of a figure, `part` in `figure.json`.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(super) enum Part {
-    Foot,
+    Left,
+    Right,
     Hem,
     Chest,
     Arm,
@@ -137,14 +138,36 @@ pub struct Stance {
     lift: f64,
     /// Pixels between the neck and the head.
     pub(super) floats: f64,
+    pub(super) gait: Gait,
+    /// How far he is turned to his left from where he looks on his tile.
+    pub(super) faces: f64,
+}
+
+/// How he runs, strikes and leaps: what [`super::run`] says of him.
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
+pub(super) struct Gait {
+    /// 1 runs, 0 stands; where he is in his two steps, and how high he bounds, 0 to 1.
+    pub run: f64,
+    pub part: f64,
+    pub bound: f64,
+    /// The left and the right foot, from where they stand.
+    pub steps: [Point3; 2],
+    /// The strike: −1 draws back, 1 is out. The head goes forward with it by so many units.
+    pub hit: f64,
+    pub forth: f64,
+    /// Over the water: −1 goes up, 1 comes down.
+    pub flies: f64,
 }
 
 /// Up to this height the feet hold the coat.
 const HIPS: f64 = 3.4;
+/// Where the hand holds the spear.
+const HAND: Point3 = [1.2, -2.7, 4.317];
+/// So far he leans forward for each unit of height while he runs, and so high he bounds.
+const LEAN: f64 = 0.3;
+const BOUND: f64 = 1.1;
 /// Seconds from one stroke of the spear to the next.
 const ROUND: f64 = 7.;
-/// Where the hand holds the spear, forward and to the left.
-const HAND: [f64; 2] = [1.2, -2.7];
 /// The fall ends after so many seconds of the page. There he lies for a while before he sinks, here he does not.
 const FALL: f64 = 2.;
 
@@ -198,6 +221,11 @@ impl Stance {
         Self { out: t > 0., ..Self::lost(low, (t - OUT).max(0.) / (1. - OUT)) }
     }
 
+    /// On the way to another tile. The head comes after the body.
+    pub(super) fn on_way(gait: Gait) -> Self {
+        Self { gait, floats: gait.bound * 0.8 + 2. * gait.flies.max(0.), ..Self::default() }
+    }
+
     /// Breath, weight from leg to leg, a look around, and the stroke of the spear that the heads answer. `squad`: 0 to 1,
     /// another for each, so that not all move at once.
     fn alive(self, time: f64, squad: f64, figure: usize, rank: u8) -> Self {
@@ -229,16 +257,17 @@ impl Stance {
     pub(super) fn place(&self, part: Part, p: Point3, follows: f64) -> Point3 {
         let high = (p[2] / HIPS).clamp(0., 1.);
         let mut q = match part {
-            Part::Foot => p,
-            Part::Spear => [p[0], p[1], p[2] + self.lift],
-            Part::Arm => lerp(self.body(p, high, 1.), [p[0], p[1], p[2] + self.lift], follows),
+            Part::Left => self.leg(0, p, follows),
+            Part::Right => self.leg(1, p, follows),
+            Part::Spear => self.spear(p),
+            Part::Arm => lerp(self.body(p, high, 1.), add(p, self.hand()), follows),
             Part::Chest => self.body(p, high, 1.),
             Part::Hem => self.body(p, high, smooth(0.8, 3.5, p[2])),
         };
         if part != Part::Spear {
             q[2] *= 1. - 0.2 * self.low;
         }
-        if !matches!(part, Part::Foot | Part::Spear) {
+        if !matches!(part, Part::Left | Part::Right | Part::Spear) {
             let wider = 1. + 0.1 * self.low * (1. - 0.6 * high);
             q = [q[0] * wider + 0.09 * q[2] * self.low, q[1] * wider, q[2]];
         }
@@ -268,10 +297,39 @@ impl Stance {
 
     /// `share`: how much of the chest's movement a point has; the rest is that of the hem.
     fn body(&self, [f, l, up]: Point3, high: f64, share: f64) -> Point3 {
-        let (c, s) = (cos(self.turn * share), sin(self.turn * share));
+        let (run, hang) = (self.gait.run, 1. - share);
+        let angle = (self.turn + sin(self.gait.part * TAU) * 0.24 * run) * share;
+        let (c, s) = (cos(angle), sin(angle));
         let [ahead, left] = self.sway;
-        let aside = left * high + self.hem * (1. - share);
-        [c * f - s * l + ahead * high, s * f + c * l + aside, up + self.breath * share]
+        let ahead = ahead * high + run * LEAN * up + self.gait.hit * (0.35 + 0.16 * up);
+        let aside = left * high + self.hem * hang + cos(self.gait.part * TAU) * 0.12 * run * high;
+        // the hem flies behind him, and above him when he comes down
+        let behind = (1.5 + 0.5 * self.gait.bound) * hang * run;
+        let flies = hang * run * (1. + 0.7 * self.gait.bound - 0.25 * f + 1.2 * self.gait.flies);
+        let high = up + self.breath * share + run * self.gait.bound * BOUND + flies.max(-0.8 * up);
+        [(c * f - s * l + ahead) * (1. + 0.3 * hang * run) - behind, s * f + c * l + aside, high]
+    }
+
+    /// A leg hangs between the foot and the coat.
+    fn leg(&self, side: usize, p: Point3, follows: f64) -> Point3 {
+        let coat = mul([LEAN * p[2], 0., self.gait.bound * BOUND], self.gait.run * (1. - follows));
+        let forward = if side == 1 { self.gait.hit.max(0.) * 1.5 } else { 0. };
+        add(add(p, coat), mul(add(self.gait.steps[side], [forward, 0., 0.]), follows))
+    }
+
+    /// How far the hand is from where it holds the spear while he stands.
+    fn hand(&self) -> Point3 {
+        let swings = LEAN * HAND[2] + 0.35 * sin(self.gait.part * TAU);
+        let ahead = self.gait.run * swings + self.gait.hit * 1.7;
+        [ahead, 0., self.gait.run * (self.gait.bound * BOUND + 0.3) + self.lift]
+    }
+
+    /// Carried low while he runs, with its points ahead.
+    fn spear(&self, p: Point3) -> Point3 {
+        let angle = 0.95 * self.gait.run + self.gait.hit * if self.gait.hit > 0. { 1.36 } else { 0.5 };
+        let (c, s) = (cos(angle), sin(angle));
+        let [f, l, up] = sub(p, HAND);
+        add(add(HAND, [f * c + up * s, l, up * c - f * s]), self.hand())
     }
 
     /// Where the neck ends that ends so high while he stands.
@@ -287,7 +345,7 @@ impl Stance {
             _ => 0.,
         };
         let [f, l, _] = lerp([f, l, 0.], [1.6, 0., 0.], (2. * t).min(1.));
-        [f, l, up * left]
+        [f + self.gait.forth, l, up * left]
     }
 
     pub(super) fn state(&self) -> State {
@@ -314,7 +372,13 @@ pub struct Acts {
     begin: Vec<usize>,
     /// Who is on a tile only while something happens there: [`Move::Stand`].
     guests: Vec<(usize, Unit)>,
+    /// Who has come from another tile: how far each of the three is turned away from where he looks there, and since when.
+    came: HashMap<usize, ([f64; 3], Option<f32>)>,
 }
+
+/// So far one who has come turns back in a second, in radians, and for so long he straightens up. Then he kneels.
+const BACK: f64 = 2. * TAU;
+const RISES: f64 = 0.17;
 
 impl Acts {
     /// Another state on the tiles: whoever stands there does something else from the next picture on.
@@ -328,6 +392,7 @@ impl Acts {
             if acts[0] != acts[1] {
                 self.since.remove(&id);
                 self.begin.retain(|begins| *begins != id);
+                self.came.remove(&id);
                 // whoever does not come from his knees is up already
                 if let [Some(_), Some(Act::Done)] | [Some(Act::Done), Some(_)] = acts {
                     self.begin.push(id);
@@ -336,21 +401,36 @@ impl Acts {
         }
     }
 
+    /// A unit has come over the planet. What it does on its tile begins after it has stopped.
+    pub(super) fn come(&mut self, id: usize, away: [f64; 3]) {
+        self.came.insert(id, (away, None));
+        self.begin.push(id);
+    }
+
     /// The tile and the rank of each squad, and how the three stand now. No time: nothing moves, and all that began is over.
     pub fn stances(&mut self, world: &World, time: Option<f32>) -> Vec<(usize, u8, [Stance; 3])> {
         if time.is_none() {
             self.since.clear();
+            self.came.clear();
         }
         for id in self.begin.drain(..) {
-            self.since.extend(time.map(|time| (id, time)));
+            let late = if self.came.contains_key(&id) { RISES as f32 } else { 0. };
+            self.since.extend(time.map(|time| (id, time + late)));
         }
+        self.came.values_mut().for_each(|(_, since)| *since = since.or(time));
         let units = world.sites.iter().enumerate().filter_map(|(id, site)| Some((id, site.unit?)));
         let stance = |id: usize, unit: Unit, figure: usize| {
             let Row { seconds, later, stance } = Act::of(unit.pose).row();
             let began = || time.zip(self.since.get(&id)).map(|(now, since)| f64::from(now - since));
             let since = Act::since(unit.pose).or_else(began);
             let part = since.map_or(1., |since| ((since - later * figure as f64) / seconds).clamp(0., 1.));
-            let now = stance(part);
+            let mut now = stance(part);
+            if let (Some(time), Some((away, Some(since)))) = (time, self.came.get(&id)) {
+                // the first picture is one after the last of the run
+                let gone = f64::from(time - since) + 1. / 12.;
+                now.faces = away[figure].signum() * (away[figure].abs() - BACK * gone).max(0.);
+                now.gait.run = (1. - gone / RISES).max(0.);
+            }
             time.map_or(now, |time| now.alive(time.into(), hash([id as i32, 7]), figure, unit.rank))
         };
         units
@@ -372,7 +452,7 @@ mod tests {
         for beat in 1..200 {
             let time = f64::from(beat) / 12.;
             let now = act(Act::Ready, 1., time);
-            assert_eq!(now.place(Part::Foot, boot, 1.), boot);
+            assert_eq!(now.place(Part::Left, boot, 1.), boot);
             let far = |part, p: Point3| {
                 super::super::sphere::length(super::super::sphere::sub(
                     now.place(part, p, 1.),

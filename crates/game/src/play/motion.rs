@@ -4,6 +4,7 @@
 //! it and shows the next state.
 
 use std::collections::HashMap;
+use std::slice;
 
 use kit::sprite::Sheet;
 use kit::store::{Stock, store};
@@ -12,6 +13,7 @@ use planet::Frame;
 use planet::build::acts::pictures;
 use planet::build::marks::Marks;
 use planet::build::moving::{LEAVES, Move};
+use planet::build::run::{Goes, Times};
 use planet::build::world::{Pose, Unit};
 use rules::{
     Command, Cover, Event, HARVEST, Purchase, Rank, STEPS, Side, Skill, State, Store, TileId, apply,
@@ -25,10 +27,6 @@ use crate::scenes::Scene;
 /// Pictures a second, and the most of them that a movement may have.
 const BEAT: f64 = 12.;
 const LONGEST: u32 = 12;
-/// Pictures for the whole way of a unit. What it takes breaks while it comes near.
-const WALK: u32 = 6;
-/// In this picture of the way the strike lands, and the one who is struck begins to fall.
-const STRIKES: u32 = 3;
 const LOST: Pose = Pose::Breaking { done: false, picture: 0 };
 const GONE: Pose = Pose::Out { done: false, picture: 0 };
 /// Less motion: the end is there at once and flashes for so many pictures.
@@ -65,6 +63,8 @@ pub(crate) struct Motion {
     flash: Vec<TileId>,
     long: u32,
     time: f64,
+    /// A unit or a base is taken.
+    strikes: bool,
 }
 
 impl Motion {
@@ -79,14 +79,21 @@ impl Motion {
             new.harvest(before.side, events, 0, FLASH);
             return new;
         }
+        new.strikes = strikes(events);
         let target =
             events.iter().find_map(|e| if let Event::Moved { to, .. } = e { Some(*to) } else { None });
-        let start = if target.is_some() { WALK } else { 0 };
+        let walk = events.iter().find_map(|event| match event {
+            Event::Moved { from, to, unit } => {
+                Some(Times::of(way(before, *from, *to, unit.side).len(), new.strikes))
+            }
+            _ => None,
+        });
+        let start = walk.map_or(0, Times::all);
         // What meets on a tile comes one after the other, all else at the same time.
         let mut free: HashMap<TileId, u32> = HashMap::new();
         for event in events {
             let (tiles, long) = match event {
-                Event::Moved { to, .. } => (vec![*to], WALK),
+                Event::Moved { to, .. } => (vec![*to], start),
                 Event::Cleared { at, .. } => (vec![*at], 3),
                 Event::BaseTaken { at, .. } | Event::Claimed { at, .. } => (vec![*at], 4),
                 Event::Taken { at, .. } => (vec![*at], pictures(LOST)),
@@ -102,27 +109,32 @@ impl Motion {
                 Event::Idle { .. } | Event::Income { .. } => (Vec::new(), 6),
                 Event::Turn { .. } | Event::Won { .. } => continue,
             };
-            let strikes = match event {
-                Event::Taken { .. } | Event::BaseTaken { .. } => target.is_some(),
-                Event::Cleared { at, .. } => target == Some(*at),
-                _ => false,
-            };
+            let struck = strikes(slice::from_ref(event));
+            let clears = matches!(event, Event::Cleared { at, .. } if target == Some(*at));
+            let walk = walk.filter(|_| struck || clears);
+            let long = walk.filter(|_| struck).map_or(long, |walk| long.min(LONGEST - walk.lands()));
             let from = match event {
+                // It falls when the strike lands, and what is in the way while the unit comes near.
+                _ if let Some(walk) = walk => {
+                    if struck {
+                        walk.lands()
+                    } else {
+                        start - long
+                    }
+                }
                 Event::Moved { .. } => 0,
-                Event::Taken { .. } if strikes => STRIKES,
-                _ if strikes => WALK - long,
                 _ => {
                     let free = tiles.iter().filter_map(|at| free.get(at)).fold(start, |a, b| a.max(*b));
                     free.min(LONGEST - long)
                 }
             };
             let to = from + long;
-            if !strikes {
+            if walk.is_none() {
                 free.extend(tiles.iter().map(|at| (*at, to)));
             }
             new.acts.push(Act { what: What::Event(event.clone()), from, to });
         }
-        new.harvest(before.side, events, WALK, WALK + HOP);
+        new.harvest(before.side, events, start, start + HOP);
         new.long = new.acts.iter().map(|act| act.to).max().unwrap_or(0);
         for act in &mut new.acts {
             if let What::Event(Event::Idle { .. }) = act.what {
@@ -199,6 +211,7 @@ impl Motion {
             flash: Vec::new(),
             long: 0,
             time: 0.,
+            strikes: false,
         };
         if still {
             let seen = |state: &State, at: TileId| {
@@ -291,11 +304,14 @@ impl Motion {
             Event::Moved { from, to, unit } => {
                 state.tiles[from].unit = None;
                 let way = way(&self.before, from, to, unit.side);
-                moves.push(Move::Walk { way, rank: unit.rank as u8, picture: i as u8, share: part(WALK) });
+                let goes = if self.strikes { Goes::Strikes } else { Goes::Through };
+                moves.push(Move::Walk { way, rank: unit.rank as u8, picture: i as u8, goes });
             }
             Event::Taken { at, unit, .. } => {
                 state.tiles[at].unit = None;
-                let pose = Pose::Breaking { done: unit.acted, picture: i as u8 };
+                // all of the fall, in as many pictures as there are
+                let picture = (i + 1) * pictures(LOST) / (act.to - act.from) - 1;
+                let pose = Pose::Breaking { done: unit.acted, picture: picture as u8 };
                 moves.push(stand(at, unit.rank, pose));
             }
             Event::Dark { at, unit } => {
@@ -345,6 +361,10 @@ impl Motion {
             Event::Income { .. } | Event::Turn { .. } | Event::Won { .. } => {}
         }
     }
+}
+
+fn strikes(events: &[Event]) -> bool {
+    events.iter().any(|event| matches!(event, Event::Taken { .. } | Event::BaseTaken { .. }))
 }
 
 fn stand(at: TileId, rank: Rank, pose: Pose) -> Move {
@@ -432,9 +452,9 @@ const EVENTS: [Shown; 13] = [
     ("red 1-3 5\nstore 0 9 9", Some(Command::Drill(2)), [1, 2, 3, 5]),
     ("red 1-3 5\ndrill 2", None, [0, 1, 2, 3]),
     ("red 1-3 5\nred rank2 2\nstore 0 9 9", Some(Command::Rank(2)), [1, 4, 7, 10]),
-    ("red 1 5\nyellow 2 3\nbase 3\nred rank2 1\nyellow rank1 2", TAKE, [2, 3, 4, 5]),
+    ("red 1 5\nyellow 2 3\nbase 3\nred rank2 1\nyellow rank1 2", TAKE, [2, 5, 7, 9]),
     ("red 1 2\nred rank3 2@0 1@1", Some(Command::End), [0, 2, 3, 4]),
-    ("red 1 5\nyellow 2 3 6 15\nbase 2\nred rank3 1", TAKE, [6, 7, 8, 10]),
+    ("red 1 5\nyellow 2 3 6 15\nbase 2\nred rank3 1", TAKE, [2, 5, 7, 10]),
     ("red 1 5\nyellow 2 6 14 15\nbase 15\nred rank1 1", TAKE, [5, 7, 9, 11]),
     ("red 1 5\nspires 3 13 15\nspread 100", Some(Command::End), [0, 2, 3, 5]),
     ("red 1-3 5\ndrill 1 2\nstore 0 0 2", Some(Command::End), [0, 2, 4, 6]),

@@ -15,7 +15,7 @@ use super::acts::{Part, Stance, pictures};
 use super::city::seen;
 use super::materials::Stuff;
 use super::mesh::{Maker, Top};
-use super::sphere::{self, Point2, Point3, add, length, lerp, mul, sides, sub};
+use super::sphere::{self, Ground, Point2, Point3, add, length, lerp, mul, sides, sub};
 use super::world::{Kind, Pose, Race, Unit, World};
 use crate::maths::{cos, sin};
 use crate::{Colour, Drawing, Head, Mesh, Only, Point};
@@ -214,6 +214,36 @@ pub struct Feet {
     turned: Point2,
 }
 
+impl Feet {
+    /// Where he looks to, as a direction in space.
+    pub(super) fn ahead(&self, ground: &Ground) -> Point3 {
+        let [x, y] = ahead(self.turned);
+        add(mul(ground.x, x), mul(ground.y, y))
+    }
+
+    /// Of one who stands anywhere and looks anywhere, and the ground for it.
+    pub(super) fn on(at: Point3, up: Point3, looks: Point3, radius: f64) -> (Self, Ground) {
+        let left = sphere::cross(up, looks);
+        let [c, s] = TURN;
+        let (x, y) = (add(mul(looks, c), mul(left, s)), sub(mul(left, c), mul(looks, s)));
+        let ground = Ground { up, x, y, ..Ground::new(up, radius) };
+        let [right, away, high] = [x, y, up].map(|way| sphere::dot(at, way));
+        (Self { at: [right, away, high - radius], turned: [1., 0.] }, ground)
+    }
+}
+
+/// The three where nothing is built.
+pub(super) fn open(size: f64) -> [Feet; 3] {
+    stand(OPEN, size)
+}
+
+fn stand(places: [Place; 3], size: f64) -> [Feet; 3] {
+    places.map(|(right, away, degrees)| {
+        let angle = degrees.to_radians();
+        Feet { at: seen(mul([right, away], size), 0.), turned: [cos(angle), sin(angle)] }
+    })
+}
+
 /// The three on a tile.
 pub fn squad(world: &World, id: usize) -> [Feet; 3] {
     let site = &world.sites[id];
@@ -225,11 +255,7 @@ pub fn squad(world: &World, id: usize) -> [Feet; 3] {
             (Kind::Tower { .. }, _) => TOWER,
             (Kind::Sea | Kind::Empty | Kind::Panels | Kind::Spires, _) => OPEN,
         };
-        places.map(|(right, away, degrees)| {
-            let angle = degrees.to_radians();
-            let at = seen(mul([right, away], site.size), 0.);
-            Feet { at, turned: [cos(angle), sin(angle)] }
-        })
+        stand(places, site.size)
     })
 }
 
@@ -366,7 +392,8 @@ fn side(line: &'static str) -> Side {
         _ => panic!("no tone is called {tone}"),
     };
     let part = match part {
-        "left-foot" | "right-foot" => Part::Foot,
+        "left-foot" => Part::Left,
+        "right-foot" => Part::Right,
         "hem" => Part::Hem,
         "chest" => Part::Chest,
         "arm" => Part::Arm,
@@ -374,7 +401,7 @@ fn side(line: &'static str) -> Side {
         _ => panic!("no part is called {part}"),
     };
     // from far away these are less than a pixel
-    let only = if matches!(part, Part::Foot | Part::Arm) { Only::Near } else { Only::Both };
+    let only = if matches!(part, Part::Left | Part::Right | Part::Arm) { Only::Near } else { Only::Both };
     let point = |word: &str| {
         let mut numbers = word.split(',').map(|n| n.parse().expect("a number"));
         let [f, l, up] = std::array::from_fn(|_| numbers.next().expect("three numbers"));
@@ -393,14 +420,15 @@ pub fn squads(world: &World, maker: &mut Maker, stances: &[(usize, u8, [Stance; 
     }
 }
 
-fn figure(maker: &mut Maker, feet: Feet, rank: u8, stance: &Stance) {
+pub(super) fn figure(maker: &mut Maker, feet: Feet, rank: u8, stance: &Stance) {
     if stance.away {
         return;
     }
     let rank = rank - u8::from(stance.before);
     let [x, y, z] = feet.at;
     let place = |[f, l, up]: Point3| {
-        let [east, north] = ahead(turned([f, l], feet.turned));
+        let [east, north] =
+            ahead(turned(turned([f, l], feet.turned), [cos(stance.faces), sin(stance.faces)]));
         [x + east, y + north, z + up]
     };
     maker.head(feet.at, place(stance.neck(NECK * PIXEL[1])), rank, stance);

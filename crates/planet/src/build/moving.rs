@@ -4,6 +4,7 @@ use std::collections::HashMap;
 
 use super::materials::{Stuff, materials};
 use super::mesh::{Maker, Stroke, Top};
+use super::run::{self, Goes};
 use super::sphere::{Point2, Point3, add, clip, dot, length, lerp, mul, tile_at, unit};
 use super::units::{self, spot};
 use super::world::{Kind, Pose, Unit, World, small};
@@ -23,8 +24,8 @@ pub enum Move {
     /// The light of a side flies from tile to tile.
     Fly { from: usize, to: usize, side: u8, share: f64 },
     /// A unit that is not in the stands, on its way over these tiles. The last one need not be its own. Where two of
-    /// them do not touch it goes over in an arc.
-    Walk { way: Vec<usize>, rank: u8, picture: u8, share: f64 },
+    /// them do not touch it goes over in an arc. The pictures count from 0.
+    Walk { way: Vec<usize>, rank: u8, picture: u8, goes: Goes },
     /// A unit that is not in the stands.
     Stand { at: usize, unit: Unit },
 }
@@ -312,7 +313,8 @@ pub(super) fn top(world: &World, maker: &mut Maker, moves: &[Move], right: Vec3,
         match step {
             Move::Claim { at, share } => claim(world, maker, *at, *share),
             Move::Fly { from, to, side, share } => fly(world, maker, [*from, *to], *side, *share),
-            Move::Walk { way, rank, picture, share } => {
+            Move::Walk { .. } if squads => run::squad(world, maker, moves, step),
+            Move::Walk { way, rank, picture, goes } => {
                 let feet: Vec<Point3> = way
                     .iter()
                     .map(|id| {
@@ -320,7 +322,7 @@ pub(super) fn top(world: &World, maker: &mut Maker, moves: &[Move], right: Vec3,
                         world.tiles[*id].ground.at([x, y, 0.])
                     })
                     .collect();
-                let gone = share * (way.len() - 1) as f64;
+                let gone = goes.share(way.len(), *picture) * (way.len() - 1) as f64;
                 let i = (gone as usize).min(way.len().saturating_sub(2));
                 let (from, to) = (feet[i], feet[(i + 1).min(way.len() - 1)]);
                 let left = small(to).dot(right) < small(from).dot(right);
