@@ -9,8 +9,7 @@
 html,body{height:100%}
 body{display:flex;flex-direction:column;background:#0c0a1e;color:#eff9f7;font:500 14px/1 system-ui,sans-serif;overflow:hidden;overscroll-behavior:none}
 nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding:4px 8px;flex:none}
-nav div{display:flex}
-
+nav div{display:flex;flex-wrap:wrap}
 nav button{font:inherit;color:#5f98a8;background:none;border:0;padding:0 9px;height:36px;cursor:pointer;touch-action:manipulation}
 nav button:hover{color:#eff9f7}
 nav button[aria-pressed=true]{color:#0c0a1e;background:#eff9f7}
@@ -22,7 +21,7 @@ canvas{display:block;touch-action:none;user-select:none;-webkit-user-select:none
 </head>
 <body>
 <nav>
-<div><button data-kind="view" data-to="match">Turn</button><button data-kind="view" data-to="goal">Goal</button><button data-kind="view" data-to="map">Planets</button><button data-kind="view" data-to="win">Win</button></div>
+<div><button data-kind="view" data-to="match">Turn</button><button data-kind="view" data-to="goal">Goal</button><button data-kind="view" data-to="talk">Dialog</button><button data-kind="view" data-to="pause">Pause</button><button data-kind="view" data-to="skills">Skills</button><button data-kind="view" data-to="win">Win</button><button data-kind="view" data-to="map">Planets</button><button data-kind="view" data-to="free">Free play</button><button data-kind="view" data-to="guide">Guide</button><button data-kind="view" data-to="title">Title</button></div>
 <div class="size"><button data-kind="size" data-to="wide">Desktop</button><button data-kind="size" data-to="phone">Phone</button></div>
 
 </nav>
@@ -31,8 +30,12 @@ canvas{display:block;touch-action:none;user-select:none;-webkit-user-select:none
 <script src="kit.js"></script>
 <script src="icons.js"></script>
 <script src="app.js"></script>
-<script src="guide.js"></script>
-<script src="dial.js"></script>
+<script src="look.js"></script>
+<script src="figures.js"></script>
+<script src="talk.js"></script>
+<script src="music.js"></script>
+<script src="screens.js"></script>
+<script src="main.js"></script>
 <script>start()</script>
 </body>
 </html>

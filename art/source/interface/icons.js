@@ -2,7 +2,7 @@
 // Only ore, energy and coin have several tones, for they are what one counts. Shapes are drawn in a box of 20.
 {
 // what the game draws over its tiles stays as it is
-for (const n of ['rank-1', 'rank-2', 'rank-3']) { small['need-' + n] = small[n]; large['need-' + n] = large[n] }
+// what the game has already is taken from there
 const inside = (p, x, y) => { let c = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) { const [a, b] = p[i], [u, v] = p[j]; if (b > y !== v > y && x < (u - a) * (y - b) / (v - b) + a) c = !c } return c }
 const raster = (planes, step, edge) => {
   const n = 20 / step, at = (i, j) => { let t = '.'; for (const [tone, p] of planes) if (typeof p === 'function' ? p((i + .5) * step, (j + .5) * step) : inside(p, (i + .5) * step, (j + .5) * step)) t = tone; return t }, grid = []
@@ -10,7 +10,7 @@ const raster = (planes, step, edge) => {
   const empty = r => /^\.+$/.test(r); while (empty(grid[grid.length - 1])) grid.pop(); while (empty(grid[0])) grid.shift(); while (grid.every(r => r[0] === '.')) grid.forEach((r, i) => { grid[i] = r.slice(1) }); while (grid.every(r => r[r.length - 1] === '.')) grid.forEach((r, i) => { grid[i] = r.slice(0, -1) })
   return {w: grid[0].length, h: grid.length, rows: grid}
 }
-const make = (name, ...planes) => { small[name] = raster(planes, 2, 0); large[name] = raster(planes, 1, 0) }
+const make = (name, ...planes) => { if (small[name]) return; small[name] = raster(planes, 2, 0); large[name] = raster(planes, 1, 0) }
 const box = (x, y, u, v) => [[x, y], [u, y], [u, v], [x, v]], ball = (x, y, r) => (a, b) => Math.hypot(a - x, b - y) < r, on = p => ['n', p], off = p => ['.', p]
 // resources
 const bolt = [[8, 0], [17, 0], [12, 8], [19, 8], [5, 20], [9, 12], [2, 12]]
@@ -51,4 +51,6 @@ make('planet', on(ball(10, 10, 9)))
 const horn = [[0, 6], [4, 6], [10, 0], [10, 20], [4, 14], [0, 14]]
 make('sound', on(horn), on(box(12, 6, 14, 14)), on(box(16, 2, 18, 18))); make('sound-off', on(horn), on([[12, 6], [14, 6], [20, 14], [18, 14]]), on([[18, 6], [20, 6], [14, 14], [12, 14]]))
 make('hard', on(ball(10, 8, 8.5)), on(box(4, 12, 16, 20)), off(box(4, 6, 8, 11)), off(box(12, 6, 16, 11)), off(box(8, 16, 9, 20)), off(box(11, 16, 12, 20)))
+make('close', on([[0, 3], [3, 0], [20, 17], [17, 20]]), on([[17, 0], [20, 3], [3, 20], [0, 17]])); make('music', on(ball(5, 16, 4)), on(ball(16, 14, 4)), on(box(7, 3, 9, 16)), on(box(18, 1, 20, 14)), on([[7, 3], [20, 0], [20, 5], [7, 8]]))
+make('music-off', on(ball(5, 16, 4)), on(box(7, 3, 9, 16)), on([[7, 3], [12, 2], [12, 7], [7, 8]]), on([[12, 11], [14, 9], [20, 17], [18, 19]]), on([[18, 9], [20, 11], [14, 19], [12, 17]]))
 }

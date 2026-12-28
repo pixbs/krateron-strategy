@@ -1,11 +1,10 @@
-// The picture: tones on one grid of pixels, and what draws into it. Eight tones, no blends.
+// The picture: tones on one grid of pixels, and what draws into it. Eight tones, and four more that only the houses of the races use. No blends.
 const N = 0, S = 1, ICE = 2, W = 3, RED = 4, BLUE = 7
-const PAL = [[12, 10, 30], [54, 58, 130], [95, 152, 168], [239, 249, 247], [255, 59, 59], [255, 194, 46], [53, 207, 110], [31, 125, 255]]
+const PAL = [[12, 10, 30], [54, 58, 130], [95, 152, 168], [239, 249, 247], [255, 59, 59], [255, 194, 46], [53, 207, 110], [31, 125, 255], [33, 31, 80], [74, 104, 150], [143, 186, 196], [195, 220, 223]]
 const RGBA = new Uint32Array(PAL.map(([r, g, b]) => (255 << 24 | b << 16 | g << 8 | r) >>> 0))
 const P = {w: 0, h: 0, t: new Uint8Array(0)}
 const px = (x, y, c) => { x |= 0; y |= 0; if (x >= 0 && y >= 0 && x < P.w && y < P.h) P.t[y * P.w + x] = c }
 const rect = (x, y, w, h, c) => { x = Math.round(x); y = Math.round(y); w = Math.round(w); h = Math.round(h); const a = Math.max(0, x), b = Math.min(P.w, x + w); if (b > a) for (let r = Math.max(0, y); r < Math.min(P.h, y + h); r++) P.t.fill(c, r * P.w + a, r * P.w + b) }
-const frame = (x, y, w, h, c) => { rect(x, y, w, 1, c); rect(x, y + h - 1, w, 1, c); rect(x, y, 1, h, c); rect(x + w - 1, y, 1, h, c) }
 /** A plate whose corners are cut by so many pixels. */
 const cut = (x, y, w, h, c, n = 2, edge = null) => {
   x = Math.round(x); y = Math.round(y); w = Math.round(w); h = Math.round(h)
