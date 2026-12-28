@@ -77,30 +77,24 @@ One camera for every planet. Fixed by pictures, not by numbers.
 
 | | |
 |---|---|
-| Near | 3 pixels of the picture to a unit of ground. A tile is about 62 wide: 93 CSS pixels on a phone, 186 on a desktop. Nearer where it has to be: a tile on sizes 4 to 6 is never less than 93 CSS pixels wide, and sizes 2 and 3 fill two thirds of the free width or height, whichever is less |
-| Tilt | 62° above the ground at the tile in the middle. 90° would be straight from above |
+| The middle | The middle of the ball lies in the middle of what the interface leaves free, at every zoom |
+| Height | Straight above the middle of the ball, from far to near. Nearer only makes the planet larger, nothing tilts |
+| Whole | The ball and what stands on it fill 92 % of the free width or height, whichever is less |
+| Near | 3 pixels of the picture to a unit of ground. A tile is about 62 wide: 93 CSS pixels on a phone, 186 on a desktop. At least 1.5 times nearer than the whole planet |
+| The nearest | 9 pixels to a unit, three times nearer than Near. Each pixel of a unit's largest drawing becomes a square of 2 or 3 |
 | Lens | 25°, as before |
-| The tile in the middle | lies 4 % of the height above the middle of the picture. On sizes 2 and 3 in the middle itself: they fit whole |
 
-| Tried | Why not |
-|---|---|
-| 35°, the camera of 1.1 | A base hides two rows, a third of the picture is sky |
-| 45° and 52° | The row behind the chosen unit is too thin for a finger |
-| 70° | Flat again: towers and units are dots seen from above |
-| 2.5 pixels to a unit | Units are as small as before |
-| 4 pixels to a unit | Fewer than two rings of tiles around the unit are seen |
-| Lens 40° and 55° | Tiles at the edge are stretched, no more land is seen |
+Until 2026-12-27 a match was played at Near from 62° above the ground. The approved interface shows the whole ball in the middle, so the tilt went.
 
 | Moment | The camera |
 |---|---|
-| A match opens | The whole planet for 0.8 s, then down to the own base in 1.2 s. A tap ends the flight |
-| The own turn | Still. It moves for a drag, for a chosen thing that is out of sight, and for the count on End. Then only as far as it must |
-| The rival's turn | Each side begins at Near. It goes out, half the way, when this move and the next one do not fit in one picture, farther only for a move that needs it, and comes no nearer until the side is done |
+| A match opens | On the whole planet, and it stays there |
+| The own turn | Still. It moves for a drag, for a chosen thing that is out of sight, and for the count on End. Then only as far as it must, and as near as before. On the whole planet a tap on a tile under 44 points comes nearer first |
+| The rival's turn | As near as the player was. It turns to this move and to the next one, if both fit in one picture. It goes out only for a move that does not fit, and comes no nearer until the side is done |
 | The ring names a place | Goes there |
-| Two fingers, the wheel | Free between Near and the whole planet |
-| The small planet is tapped | The whole planet, and back |
+| Two fingers, the wheel | Free between the whole planet and the nearest |
+| Key M | The whole planet, and back |
 
-- **The small planet** stands under the pause sign: the same side of the ball, every tile a spot in the colour of its side, bases dark. So the player knows where the rest is.
 - Near, white tiles have no border between them. Small ticks at their corners show where one ends.
 - A picture must not take longer than in 1.1: `cargo run --release -p planet --example times`. On this camera (as of 2026-12-27, one Mac): size 4 3.0 ms, size 6 4.0 ms, as before.
 
@@ -337,7 +331,7 @@ The advice at a loss is the same everywhere. The first line that fits:
 | The last base fell | He came past rank 1. Keep a rank 2 beside the base, or strike first. |
 | The winner bought more units | He had more units. Each one takes a tile a turn. |
 | 5 ore or more were left | You kept your ore. In the store it does nothing. |
-| else | He was faster. Look at the small planet and take the empty side first. |
+| else | He was faster. Look at the whole planet and take the empty side first. |
 
 ## Score and coins
 

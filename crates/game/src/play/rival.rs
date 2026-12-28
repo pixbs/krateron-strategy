@@ -643,7 +643,7 @@ mod tests {
     }
 
     #[test]
-    fn in_the_turn_of_a_side_the_planet_begins_near_and_only_goes_out() {
+    fn a_side_begins_as_near_as_the_player_was_and_only_goes_out() {
         let mut game = Match::start(&rules::Free { size: 5, rivals: 3, sharp: 3, planet: 3 }.level());
         for _ in 0..3 {
             game.send(Command::End).unwrap();
@@ -652,6 +652,7 @@ mod tests {
         game.send(Command::End).unwrap();
         let mut table = Table::new(game);
         table.frame();
+        table.play.stage.as_mut().unwrap().whole();
         let mut last = table.stage().told().zoom;
         // For each side whether the planet came nearer or not, each time that changed.
         let mut ways: Vec<(Side, Vec<bool>)> = Vec::new();
@@ -666,6 +667,7 @@ mod tests {
             if zoom != last && table.runs() && way.last() != Some(&(zoom > last)) {
                 way.push(zoom > last);
             }
+            assert!(zoom <= 1.0, "no nearer than the player");
             last = zoom;
         }
         assert_eq!(ways.len(), 3);

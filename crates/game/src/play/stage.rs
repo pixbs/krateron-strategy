@@ -26,9 +26,6 @@ const GLOW: f64 = 12.;
 /// Seconds from a picture to the next step, on a device that is too slow to draw each picture: two steps of a usual
 /// screen are missed.
 const SLOW: f64 = 0.034;
-/// Seconds in which a match opens: the whole planet stands there, then it comes near.
-const STANDS: f64 = 0.8;
-const COMES: f64 = 1.2;
 /// Seconds out to the whole planet, and back.
 const OUT: f64 = 0.3;
 /// Seconds from a rival's last move back to where the player was.
@@ -85,11 +82,8 @@ pub(crate) struct Stage {
     places: Vec<usize>,
     ids: Vec<TileId>,
     n: usize,
-    /// What lies in the middle of the whole planet, and where a match opens.
+    /// What lies in the middle when a match opens.
     middle: Vec3,
-    home: Vec3,
-    /// From the planet back to where the rules have its tiles.
-    back: Turn,
     control: Control,
     room: Option<Room>,
     picture: Picture,
@@ -97,8 +91,6 @@ pub(crate) struct Stage {
     seen: View,
     /// Where to go back to from the whole planet.
     near: Option<View>,
-    /// Seconds since the match opened, as long as the planet comes nearer.
-    arrival: Option<f64>,
     /// Nobody has moved the planet yet.
     untouched: bool,
     /// Degrees further round than it opens, and the part of the way nearer.
@@ -139,23 +131,20 @@ impl Stage {
 
     pub fn of(state: &State, races: Races) -> Self {
         let tiles = sphere(state.n);
-        let Opening { places, middle, home, back } = Opening::of(state, &tiles);
+        let Opening { places, middle } = Opening::of(state, &tiles);
         let mut ids = vec![0; places.len()];
         places.iter().enumerate().for_each(|(id, place)| ids[*place] = id);
         let stands = ids.iter().map(|id| stand(state, *id)).collect();
-        let new = Self::with(Globe::of(state.n, stands, races), state.n, places, ids, middle, back);
-        Self { home, ..new }
+        Self::with(Globe::of(state.n, stands, races), state.n, places, ids, middle)
     }
 
     /// The look of a level that cannot be played yet.
     pub fn closed(n: usize) -> Self {
         let ids: Vec<usize> = (0..10 * n * n + 2).collect();
-        let axes = [[1., 0., 0.], [0., 1., 0.], [0., 0., 1.]];
-        let back = Turn { from: axes, to: axes };
-        Self::with(Globe::closed(n), n, ids.clone(), ids, Vec3::new(0., 0., 1.), back)
+        Self::with(Globe::closed(n), n, ids.clone(), ids, Vec3::new(0., 0., 1.))
     }
 
-    fn with(globe: Globe, n: usize, places: Vec<usize>, ids: Vec<TileId>, middle: Vec3, back: Turn) -> Self {
+    fn with(globe: Globe, n: usize, places: Vec<usize>, ids: Vec<TileId>, middle: Vec3) -> Self {
         let frame = Frame { width: 1, height: 1, above: 0., below: 0., point: 1. };
         let radius = radius(n) as f32;
         Self {
@@ -164,16 +153,13 @@ impl Stage {
             ids,
             n,
             middle,
-            home: middle,
-            back,
             control: Control::new(View::default(), radius, frame),
             room: None,
             picture: Picture::new(0, 0, Tone::Glacier),
             seen: View::default(),
             near: None,
-            arrival: None,
             untouched: true,
-            aside: (0., 1.),
+            aside: (0., 0.),
             chosen: None,
             wanted: Vec::new(),
             follows: None,
@@ -247,15 +233,6 @@ impl Stage {
         }
     }
 
-    /// What lies in the middle of the picture. For tiles where the rules have them, `sphere(n)[id].ground.up`: the
-    /// directions that go right and up in the picture, and that of the middle itself.
-    pub fn view(&self) -> [Vec3; 3] {
-        let (lon, lat) = (self.seen.lon.to_radians(), self.seen.lat.to_radians());
-        let middle = [lat.cos() * lon.sin(), lat.sin(), lat.cos() * lon.cos()];
-        let right = [lon.cos(), 0., -lon.sin()];
-        [right, cross(middle, right), middle].map(|way| small(self.back.of(way)))
-    }
-
     /// Out to the whole planet, and from there back to where it was before.
     pub fn whole(&mut self) {
         let view = self.control.heads();
@@ -274,17 +251,6 @@ impl Stage {
         if self.control.heads().zoom > WHOLE {
             self.whole();
         }
-    }
-
-    /// The match opens: the whole planet first. With less motion it is near at once.
-    pub fn arrive(&mut self) {
-        self.arrival = Some(0.);
-    }
-
-    /// The planet still comes nearer at the start of a match: no column stands. All input is handed to `tap` then. A
-    /// touch ends it there, and that finger gives no tile.
-    pub fn arrives(&self) -> bool {
-        self.arrival.is_some()
     }
 
     /// The planet is in the hand of the player: it goes nowhere by itself.
@@ -339,7 +305,7 @@ impl Stage {
         }
     }
 
-    /// The planet turns by the least that shows what is wanted.
+    /// The planet turns by the least that shows what is wanted, and comes no nearer and no farther.
     fn reveal(&mut self) {
         let lists = std::mem::take(&mut self.wanted);
         let Some(least) = lists.last() else { return };
@@ -347,21 +313,27 @@ impl Stage {
         (self.untouched, self.returns) = (false, None);
         match lists.iter().find_map(|tiles| self.clear(from, tiles)) {
             Some(view) => self.control.fly(view),
-            None => self.control.fly_to(&self.ups(least)),
+            None => {
+                let ups = self.ups(least);
+                let sight = self.control.sight(from, &ups).filter(|view| view.zoom == from.zoom);
+                let facing = || Some(self.control.facing(between(&ups)?, from.zoom));
+                self.control.fly(sight.or_else(facing).unwrap_or(from));
+            }
         }
     }
 
-    /// As near as the first list that fits lets it be, and as this side was. It stays where it is if that shows them
-    /// nearly as near.
+    /// As near as this side was, with the first list that fits there. Only for a move that does not fit it goes out. It
+    /// stays where it is if that shows them nearly as near.
     fn near_enough(&self, lists: &[Vec<usize>]) -> Option<View> {
         let now = self.control.view();
         let sight = |zoom, tiles: &[usize]| self.control.sight(View { zoom, ..now }, &self.ups(tiles));
-        let fit = || lists.iter().filter_map(|tiles| Some((tiles, sight(self.nearest, tiles)?)));
-        let half = HALF.min(self.nearest);
-        let (tiles, mut view) = fit().find(|(_, view)| view.zoom >= half).or_else(|| fit().next_back())?;
-        if view.zoom < self.nearest {
-            view = sight((view.zoom / HALF).floor() * HALF, tiles).unwrap_or(view);
-        }
+        let fit = |tiles: &[usize]| sight(self.nearest, tiles).filter(|view| view.zoom == self.nearest);
+        let out = |tiles: &[usize]| {
+            let view = sight(self.nearest, tiles)?;
+            Some(sight((view.zoom / HALF).floor() * HALF, tiles).unwrap_or(view))
+        };
+        let fits = lists.iter().find_map(|tiles| Some((tiles, fit(tiles)?)));
+        let (tiles, view) = fits.or_else(|| Some((lists.last()?, out(lists.last()?)?)))?;
         let stays = now.zoom >= view.zoom - CALM && self.clear(now, tiles) == Some(now);
         Some(if stays { now } else { self.clear(view, tiles).unwrap_or(view) })
     }
@@ -385,14 +357,6 @@ impl Stage {
     /// The same, but a tap on the sky is told apart from no tap.
     pub fn tap(&mut self, input: Input) -> Option<Tap> {
         let room = self.room?;
-        if self.arrives() {
-            if matches!(input, Input::Press { .. } | Input::Wheel { .. } | Input::Key(_)) {
-                self.arrival = None;
-                self.control.jump(self.opens(1.));
-            }
-            self.mouse |= matches!(input, Input::Hover { .. });
-            return None;
-        }
         let to = |x: f32, y: f32| (x - room.x as f32, y - room.y as f32);
         match input {
             Input::Press { id, x, y } => {
@@ -457,13 +421,6 @@ impl Stage {
                 self.control.jump(View { lon: view.lon + east, ..view });
             }
         }
-        if let Some(time) = self.arrival {
-            // The first picture of a planet takes long: that is no part of the way.
-            let time = if still { STANDS + COMES } else { time + seconds.min(0.1) };
-            let part = ((time - STANDS) / COMES).clamp(0., 1.);
-            self.arrival = (part < 1.).then_some(time);
-            self.control.jump(self.opens(part * part * (3. - 2. * part)));
-        }
         self.go();
         let beat = |time: f64| (time * GLOW + 1e-6).floor();
         let before = beat(self.time);
@@ -510,7 +467,7 @@ impl Stage {
 
     /// Seconds until the next step is wanted; none if nothing moves by itself.
     pub fn next(&self) -> Option<f64> {
-        if self.stale || self.arrives() || self.control.moves() || self.globe.changes() {
+        if self.stale || self.control.moves() || self.globe.changes() {
             return Some(0.);
         }
         (!self.still).then(|| ((self.time * GLOW + 1e-6).floor() + 1.) / GLOW - self.time)
@@ -576,9 +533,9 @@ impl Stage {
         self.stale = true;
     }
 
-    /// The next rival begins: near again.
+    /// The next rival begins: as near as the player was.
     pub fn next_side(&mut self) {
-        self.nearest = 1.;
+        self.nearest = self.left.unwrap_or(self.control.heads()).zoom;
     }
 
     /// A rival moves: as near as all tiles of the first list that fits in one picture, in so many seconds.
@@ -622,9 +579,9 @@ impl Stage {
         self.control.fly(to);
     }
 
-    /// The way from the whole planet, 0, to where a match opens, 1.
+    /// Where a match opens, from the whole planet, 0, over Near, 1, to the nearest view.
     fn opens(&self, part: f64) -> View {
-        self.control.facing((self.middle + (self.home - self.middle) * part as f32).unit(), part)
+        self.control.facing(self.middle, part.min(self.control.most()))
     }
 
     /// Comes nearer to a tile that is too small for a finger, on a planet that was moved away. False if it is large enough, and with a mouse.
@@ -677,8 +634,6 @@ fn stand(state: &State, id: TileId) -> Stand {
 struct Opening {
     places: Vec<usize>,
     middle: Vec3,
-    home: Vec3,
-    back: Turn,
 }
 
 impl Opening {
@@ -711,10 +666,7 @@ impl Opening {
         let fits = turns.iter().filter(|turn| turn.of(middle)[1].abs() < HIGHEST);
         let best = fits.max_by(|a, b| gap(a).total_cmp(&gap(b))).unwrap_or(&turns[0]);
         let places = (0..tiles.len()).map(|id| tile_at(tiles, best.of(up(id)), None).id).collect();
-        // Sizes 2 and 3 are seen whole.
-        let home = if state.n < 4 || own.is_empty() { middle } else { around(&own) };
-        let back = Turn { from: best.to, to: best.from };
-        Self { places, middle: small(best.of(middle)), home: small(best.of(home)), back }
+        Self { places, middle: small(best.of(middle)) }
     }
 }
 
@@ -929,6 +881,16 @@ fn towers(near: f64) -> Box<dyn Place> {
     Box::new(Planets(vec![(stage, Room::of)]))
 }
 
+/// A unit as near as it gets.
+fn nearest() -> Box<dyn Place> {
+    let state = &campaign()[16].first;
+    let mut stage = Stage::new(state);
+    let unit = state.tiles.iter().position(|tile| tile.unit.is_some() && tile.side == Some(PLAYER));
+    stage.middle = stage.globe.up(stage.places[unit.expect("each side begins with a unit")]);
+    stage.aside(0., f64::INFINITY);
+    Box::new(Planets(vec![(stage, Room::of)]))
+}
+
 /// A square for the planet and what stands on it above, its middle in per cent of the picture.
 fn small_room(zones: &Zones, size: i32, x: i32, y: i32) -> Room {
     let above = size / 3;
@@ -981,6 +943,7 @@ pub(crate) const SCENES: &[Scene] = &[
     ("races-sides", || races(0.7, four_sides)),
     ("fields", || fields(0.9)),
     ("fields-far", || fields(0.)),
+    ("nearest", nearest),
     ("towers", || towers(1.)),
     ("towers-far", || towers(0.)),
 ];
@@ -1088,54 +1051,37 @@ mod tests {
     }
 
     #[test]
-    fn a_match_opens_near_on_the_own_base_with_the_rivals_above() {
-        for level in campaign().iter().filter(|level| level.first.n > 3) {
-            let mut stage = Stage::new(&level.first);
-            stage.step(0., room(), true);
-            assert_eq!(stage.control.view().zoom, 1.);
-            let base = |own: bool| {
-                let is = move |tile: &Ground| tile.cover == Cover::Base && (tile.side == Some(PLAYER)) == own;
-                (0..level.first.tiles.len()).filter(move |id| is(&level.first.tiles[*id]))
-            };
-            let [x, y] = stage.at(base(true).next().unwrap(), 0.).unwrap();
-            assert!((x - 130).abs() < 3 && (y - 259).abs() < 3, "level {}: {x}, {y}", level.id);
-            let home = stage.home;
-            for rival in base(false).map(|id| stage.globe.up(stage.places[id])) {
-                let way = (rival - home * rival.dot(home)).unit();
-                let north = (Vec3::new(0., 1., 0.) - home * home.y).unit();
-                assert!(way.dot(north) > 0.5, "level {}: a rival lies aside", level.id);
+    fn a_match_opens_on_the_whole_planet_and_stays_there() {
+        let phone = Screen { width: 780, height: 1688, density: 2., covered: [47., 0., 34., 0.] };
+        let desktop = Screen { width: 1440, height: 900, density: 1., covered: [0.; 4] };
+        for screen in [phone, desktop] {
+            let room = Room::of(&Zones::new(&screen));
+            let Frame { width, height, above, below, .. } = room.frame;
+            let (middle, free) =
+                (above + (height as f64 - above - below) / 2., height as f64 - above - below);
+            for size in [2, 4, 6] {
+                let level = campaign().into_iter().find(|level| level.first.n == size).unwrap();
+                let mut stage = Stage::new(&level.first);
+                (0..60).for_each(|_| _ = stage.step(0.05, room, false));
+                assert_eq!(stage.control.view(), stage.opens(0.));
+                let sky = |x: i32, y: i32| stage.under([x, y]).is_none_or(|tap| tap.tile.is_none());
+                let ball: Vec<[i32; 2]> = (0..height as i32)
+                    .flat_map(|y| (0..width as i32).map(move |x| [x, y]))
+                    .filter(|[x, y]| !sky(*x, *y))
+                    .collect();
+                let ends = |k: usize| {
+                    let all = || ball.iter().map(|spot| f64::from(spot[k]));
+                    [all().fold(f64::INFINITY, f64::min), all().fold(0., f64::max)]
+                };
+                let ([left, right], [top, low]) = (ends(0), ends(1));
+                let case = format!("size {}: {left} to {right}, {top} to {low}", level.first.n);
+                assert!(left > 0. && right < width as f64 - 1., "{case}");
+                assert!(top >= above && low < height as f64 - below, "{case}");
+                assert!(low - top > free.min(width as f64) * 0.7, "{case}");
+                assert!(((left + right) / 2. - width as f64 / 2.).abs() < 12., "{case}");
+                assert!(((top + low) / 2. - middle).abs() < 12., "{case}");
             }
         }
-    }
-
-    #[test]
-    fn a_match_shows_the_whole_planet_and_comes_down_until_a_finger_ends_it() {
-        let mut stage = Stage::new(&campaign()[16].first);
-        stage.arrive();
-        let steps = |stage: &mut Stage, seconds: f64| {
-            (0..(seconds * 20.) as u32).for_each(|_| _ = stage.step(0.05, room(), false));
-        };
-        steps(&mut stage, 0.75);
-        assert_eq!((stage.arrives(), stage.control.view()), (true, stage.opens(0.)));
-        steps(&mut stage, 1.3);
-        assert_eq!((stage.arrives(), stage.control.view()), (false, stage.opens(1.)));
-
-        let (x, y) = (130., 259.);
-        stage.arrive();
-        steps(&mut stage, 1.3);
-        assert!((0.1..0.9).contains(&stage.control.view().zoom));
-        assert_eq!(stage.tap(Input::Press { id: 1, x, y }), None);
-        assert_eq!((stage.arrives(), stage.control.view()), (false, stage.opens(1.)));
-        stage.tap(Input::Move { id: 1, x: x + 40., y });
-        assert_eq!(stage.tap(Input::Release { id: 1, x, y }), None, "that finger gives no tile");
-        steps(&mut stage, 0.1);
-        assert_eq!(stage.control.view(), stage.opens(1.));
-        stage.tap(Input::Press { id: 1, x, y });
-        assert!(matches!(stage.tap(Input::Release { id: 1, x, y }), Some(Tap { tile: Some(_), .. })));
-
-        stage.arrive();
-        stage.step(0., room(), true);
-        assert_eq!((stage.arrives(), stage.control.view()), (false, stage.opens(1.)), "less motion");
     }
 
     #[test]
@@ -1147,6 +1093,8 @@ mod tests {
             assert!(!stage.control.moves());
             stage.control.view().zoom
         };
+        stage.whole();
+        assert_eq!(steps(&mut stage), 1., "from the whole planet it leads to Near");
         let near = stage.control.view();
         stage.whole();
         assert_eq!(steps(&mut stage), 0.);
@@ -1367,28 +1315,5 @@ mod tests {
         stage.step(0., room, true);
         let back = stage.control.view();
         assert!((back.lon - opens.lon).abs() < 0.1 && (back.lat - opens.lat).abs() < 0.1, "{back:?}");
-    }
-
-    #[test]
-    fn the_view_tells_where_each_tile_lies_in_the_picture() {
-        let state = &campaign()[16].first;
-        let mut stage = Stage::new(state);
-        stage.aside(40., 0.);
-        stage.step(0., room(), true);
-        let tiles = sphere(state.n);
-        let [right, up, middle] = stage.view();
-        let along = |id: TileId, way: Vec3| small(tiles[id].ground.up).dot(way);
-        let there: Vec<_> = (0..tiles.len()).filter_map(|id| Some((id, stage.at(id, 0.)?))).collect();
-        let nearest = there.iter().max_by(|(a, _), (b, _)| along(*a, middle).total_cmp(&along(*b, middle)));
-        let Room { frame, .. } = room();
-        let (_, [x, y]) = nearest.expect("the planet is in the picture");
-        assert!((x - frame.width as i32 / 2).abs() < 25);
-        assert!((y - (frame.height as f64 + frame.above - frame.below) as i32 / 2).abs() < 25);
-        for ((a, [ax, ay]), (b, [bx, by])) in there.iter().zip(&there[1..]) {
-            let east = along(*b, right) - along(*a, right);
-            let north = along(*b, up) - along(*a, up);
-            assert!(east.abs() < 0.2 || (east > 0.) == (bx > ax), "{a} and {b}");
-            assert!(north.abs() < 0.2 || (north > 0.) == (by < ay), "{a} and {b}");
-        }
     }
 }

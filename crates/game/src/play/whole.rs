@@ -314,6 +314,9 @@ fn nothing_stops_whoever_taps_without_looking() {
 fn one_tap_is_enough_for_a_unit_and_for_the_base() {
     // Here the ore of the start pays for both.
     let mut table = Table::new(17);
+    // Near each tile is large enough for a finger.
+    table.play.input(&mut table.shared, Input::Key(Key::Whole));
+    table.wait();
     let base = table.game().answers().realms[0].realm.base.unwrap();
     let unit = table.game().answers().useful.units[0];
     table.seek(unit);

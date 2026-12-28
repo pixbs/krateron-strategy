@@ -11,7 +11,6 @@ pub(crate) mod pause;
 pub(crate) mod rival;
 pub(crate) mod signs;
 pub(crate) mod skills;
-pub(crate) mod small;
 pub(crate) mod stage;
 #[cfg(test)]
 mod table;
@@ -39,7 +38,6 @@ use pause::{Pause, Paused};
 use rival::Watch;
 use signs::Sign;
 use skills::{Touched, Tree};
-use small::Small;
 use stage::{Room, Stage, Tap};
 use talk::Talk;
 use teach::{Missed, Teach};
@@ -58,7 +56,6 @@ pub(crate) struct Play {
     teach: Teach,
     tree: Tree,
     line: Line,
-    small: Small,
     talk: Talk,
     /// The ring has something to say as soon as nothing moves.
     waits: bool,
@@ -132,7 +129,6 @@ impl Play {
             teach: Teach::default(),
             tree: Tree::default(),
             line: Line::default(),
-            small: Small::default(),
             talk: Talk::default(),
             waits: false,
             moving: None,
@@ -151,7 +147,6 @@ impl Play {
     }
 
     fn ready(&mut self, shared: &mut Shared) {
-        let opens = matches!(self.begin, Some(Begin::Level { .. }));
         // The planet lies as at the start of its level, however far the match is.
         let (first, races) = match self.begin.take() {
             None => return,
@@ -178,9 +173,6 @@ impl Play {
             }
         };
         let stage = self.stage.insert(Stage::of(&first, races));
-        if opens {
-            stage.arrive();
-        }
         if let Some(Chosen::Tile(at)) = self.hand.chosen {
             stage.turn_to(at);
         }
@@ -193,7 +185,7 @@ impl Play {
             self.stage = Some(Stage::of(&played(level, game.is_hard()).first, game.races()));
         }
         self.teach = Teach::of(shared);
-        (self.small, self.talk) = Default::default();
+        self.talk = Default::default();
         self.ending = None;
         self.watch = None;
         self.fled.clear();
@@ -302,7 +294,7 @@ impl Play {
     }
 
     fn view<'a>(&self, game: &'a Match) -> View<'a> {
-        let way = if self.covered() || self.arrives() || self.waits { Way::Taken } else { Way::Open };
+        let way = if self.covered() || self.waits { Way::Taken } else { Way::Open };
         View { way, ..self.hand.view(game) }
     }
 
@@ -314,7 +306,7 @@ impl Play {
     /// The ring comes if it is the moment for it, and the planet turns to what it speaks of. True if it does.
     fn talks(&mut self, shared: &Shared) -> bool {
         self.waits = false;
-        let Some(stage) = self.stage.as_mut().filter(|stage| !stage.arrives()) else { return false };
+        let Some(stage) = self.stage.as_mut() else { return false };
         if self.tree.is_there() || self.talk.speaks() {
             return false;
         }
@@ -326,10 +318,6 @@ impl Play {
         }
         self.talk.begin(speech, stage, &Zones::new(&shared.screen));
         true
-    }
-
-    fn arrives(&self) -> bool {
-        self.stage.as_ref().is_some_and(Stage::arrives)
     }
 
     /// What was done to the pipes. False if it was not for them.
@@ -671,11 +659,6 @@ impl Place for Play {
                 return;
             }
         }
-        if self.arrives() {
-            // A touch only ends it, and the stage does that.
-            self.turn(&zones, input);
-            return;
-        }
         if self.talk.speaks() {
             let beside = self.talk.is_beside(&zones, input);
             if let Some(speech) = self.talk.input(shared, input) {
@@ -698,8 +681,11 @@ impl Place for Play {
         }
         if !self.covered()
             && let Some(stage) = &mut self.stage
-            && (self.line.input(shared, input) || self.small.input(shared, stage, input))
+            && (self.line.input(shared, input) || input == Input::Key(Key::Whole))
         {
+            if input == Input::Key(Key::Whole) {
+                stage.whole();
+            }
             if let Some(watch) = &mut self.watch {
                 watch.touch(stage, input, None);
             }
@@ -775,9 +761,6 @@ impl Place for Play {
         }
         // Who reads him is not lost.
         fresh |= self.teach.step(game, if self.talk.speaks() { 0.0 } else { seconds });
-        if let Some(stage) = &self.stage {
-            fresh |= self.small.step(shared, stage, seconds);
-        }
         self.line.step(seconds);
         fresh |= self.line.show(self.says(game));
         self.hud.comes = self.moving.as_ref().and_then(Motion::comes);
@@ -822,7 +805,6 @@ impl Place for Play {
                 }
                 let [left, right] = self.hud.draw(picture, &view, &zones);
                 if !self.covered() {
-                    let right = self.small.draw(picture, shared, &zones).unwrap_or(right);
                     let aims = self.hand.aims(game);
                     let seen = |spot| stage.under(spot).and_then(|tap| tap.tile).map_or(0, |at| aims[at]);
                     self.line.draw(picture, &zones, [left, right], &seen);
@@ -842,13 +824,7 @@ impl Place for Play {
             () => None,
         };
         let planet = self.stage.as_ref().filter(|_| !paused).and_then(Stage::next);
-        let parts = [
-            self.tree.next(),
-            self.teach.next(game),
-            self.line.next(),
-            self.small.next(shared),
-            self.talk.next(shared),
-        ];
+        let parts = [self.tree.next(), self.teach.next(game), self.line.next(), self.talk.next(shared)];
         let parts = parts.into_iter().filter(|_| !paused);
         let next = [waits, planet].into_iter().chain(parts).flatten().reduce(f64::min);
         Frame { fresh, next, go: self.go.take() }
@@ -859,7 +835,6 @@ impl Place for Play {
         match &shared.save.playing {
             _ if self.pause.is_open() => self.pause.controls(shared, &zones),
             _ if let Some(ending) = &self.ending => ending.controls(&zones),
-            _ if self.arrives() => Vec::new(),
             _ if self.talk.speaks() => self.talk.controls(&zones),
             Some(game) if self.tree.is_open() => self.tree.controls(game, &zones),
             Some(game) => {
@@ -869,7 +844,6 @@ impl Place for Play {
                 controls.extend(self.hud.controls(&self.view(game), &zones));
                 if !self.covered() {
                     controls.extend(self.line.controls(shared, &zones));
-                    controls.extend(self.small.controls(shared, &zones));
                 }
                 controls
             }
@@ -878,7 +852,7 @@ impl Place for Play {
     }
 
     fn press(&mut self, shared: &mut Shared, control: usize) {
-        let held = self.pause.is_open() || self.ending.is_some() || self.arrives() || self.talk.speaks();
+        let held = self.pause.is_open() || self.ending.is_some() || self.talk.speaks();
         let playing = shared.save.playing.as_ref().filter(|_| !held);
         if let Some(game) = playing.filter(|_| self.tree.is_open()) {
             let touched = self.tree.press(game, control);
@@ -912,7 +886,6 @@ impl Place for Play {
                 let mut said = vec![focus];
                 said.extend(controls::said(game, &self.hand));
                 said.extend(self.line.said());
-                said.extend(self.small.said(shared));
                 said.extend(self.talk.said());
                 said
             }

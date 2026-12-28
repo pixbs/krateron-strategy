@@ -217,7 +217,6 @@ mod tests {
         // The match begins with a new stage: nothing may jump.
         let (shared, _, picture) = first;
         let mut stage = Stage::new(&planets()[0].first);
-        stage.arrive();
         stage.step(0., Room::of(&Zones::new(&shared.screen)), false);
         let mut opened = shared.screen.picture();
         stage.draw(&mut opened);

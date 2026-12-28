@@ -43,7 +43,6 @@ The smallest column of the 15 screens that were tried is 52 CSS pixels wide.
 | Goal, in the middle | y = top + 4, at most w − 24 or 217 wide | the same |
 | Store, on the left | x = 10, y = top + 30 | x = 10, y = 7 |
 | Pause, on the right | ends 10 before the edge, beside the store | the same |
-| Small planet, on the right | 39 across, its middle 29 before the edge and top + 75 | 35 across, 27 before the edge, y = 41 |
 | Line | x = 4, y = top + 56, 190 wide | x = 4, y = 24, 178 wide |
 | Who speaks | 104 × 128 at the lower left corner. The plate from x = 109 to 4 before the edge, its beak at the height of the wave, 83 from below. At the end: the plate from 4 to 4 over the figure and the columns, its beak down | the same, the plate 152 wide. At the end it stays beside the figure, 204 wide |
 | Planet | free from top + 52 to up + 36 above the lower edge | free from 26 to 6 above the lower edge |
@@ -54,7 +53,7 @@ The smallest column of the 15 screens that were tried is 52 CSS pixels wide.
 - **A thing keeps its place for ever**: unit 1 when a base is chosen; tower 1, panels 2, drill 3 when a tile is chosen; high tower 1 on a tower. Rank up and the way to the skills stand in 2. What is not there leaves a gap.
 - **The strongest thing stands at the right**, where End stands in a match: play on the map, map after a win, again after a loss, learn on the skills. The way back stands at x = 0.
 - Two heights: `down = bottom + 3 + price + change + 3` and `up = down + 14`. Phone 66 and 80, desktop 33 and 47.
-- Drawn in this order: planet, signs over it, goal and store, small planet, line, columns from left to right, the ring, the rival's edge.
+- Drawn in this order: planet, signs over it, goal and store, line, columns from left to right, the ring, the rival's edge.
 
 ## Parts
 
@@ -90,8 +89,6 @@ The smallest column of the 15 screens that were tried is 52 CSS pixels wide.
 
 **Name**: who speaks, in snow on a strip of night on the upper edge of his plate, 11 above it. Two who speak in turns stand in the same place: one goes with `sink`, the next comes with `rise`, then his plate stands there. A figure without a drawing: the plate from x = 4, no beak.
 
-**Small planet**: under the pause sign on sizes 4 to 6, 2 and 3 are seen whole. Away in the pause, on the skills, at the end and while the ring speaks. Every tile a spot. Night: water, bases, the ring around it. Snow: free land. Shade: spires, and land on the dark side. Else the colour of the side. It turns with the view.
-
 **Skills**, [phone](interface/skills-phone.png), [desktop](interface/skills-desktop.png): four chains side by side, 62 apart, tier 1 below, tiers 80 apart (lying 78). A skill is the top of a column with its thing on it, a front of 3 and a plate with its name, joined to the next by a pipe 15 wide.
 
 | State | Tile | Name | Pipe above it |
@@ -108,7 +105,7 @@ The smallest column of the 15 screens that were tried is 52 CSS pixels wide.
 
 **Map**, [phone](interface/map-phone.png), [desktop](interface/map-desktop.png): a trunk of light from Tuff to Granite, upright from below to above, lying from left to right. The galaxies stand on it one after the other, 192 apart, lying 166.
 - A galaxy: a sun of snow with its name below, an orbit of one dotted or whole line, its planets on the orbit. The entrance stands where the light comes in, the final planet where it goes on, the others at the sides. Closed: all in shade, dots instead of lines.
-- A planet: the ball as the small planet shows it, as it stood at the win with the best score, else as it begins. Its radius 11, 13, 15, 17, 19 for sizes 2 to 6, lying 2 less. Closed: a ball of shade with its night side. The final one has a ring of snow, 5 outside the ball.
+- A planet: the ball, every tile a spot in the colour of its side, water and bases night, as it stood at the win with the best score, else as it begins. Its radius 11, 13, 15, 17, 19 for sizes 2 to 6, lying 2 less. Closed: a ball of shade with its night side. The final one has a ring of snow, 5 outside the ball.
 - Under it its coins, `coin` or `coin-none`, 9 apart: two, three in Flint and on 44. The last one is that of hard. Beside them the sign of what it gives, if anything: the side's light when it was given, snow when it can be won, shade when closed.
 - The way to a galaxy is lit once it is open, else dotted.
 - In hand: two rings of night, 5 and 7 outside the ball, 7 and 9 on the final one. Below, a plate: name, coins, best score, two rows of what waits there, and at the right the thing it gives with its name.
@@ -180,7 +177,7 @@ Phone and desktop for each. Tablet: [turn](interface/turn-tablet.png).
 | The ring speaks [phone](interface/talk-phone.png) [desktop](interface/talk-desktop.png) | goal, store, pause, the planet where it looks. No other column, nothing hops | anywhere: first all letters, then the next plate, after the last one the turn is there |
 | Free play, scene `free` | open since The stolen base. The planet, its number on a plate, five columns: map, size 4 to 6, rivals 1 to 3, how sharp they are as rank 1 to 3 in the colour of the first rival, play. The three in the middle rise by 7 with each step. What was not won yet is passed over | one of the three: the next step, after the last the first again. The planet: another one. The number: type one. Play: the match |
 | Number of a planet, scene `free-number` | the digits so far, a line for each that is missing. Ten slim columns, those no number can go on with are closed and 14 lower. First size, rivals, sharpness, then four digits for the planet | a digit: typed. With the seventh the planet is there. The number: the last digit is gone. The planet: back |
-| Turn, nothing chosen [phone](interface/turn-phone.png) [desktop](interface/turn-desktop.png) | goal, store, pause, small planet, undo, end | a unit, a base, an own empty tile: chosen. The goal: said in words. The number on End: the next unit that can act. End itself: ends the turn. Drag: turns the planet. The small planet: the whole planet and back |
+| Turn, nothing chosen [phone](interface/turn-phone.png) [desktop](interface/turn-desktop.png) | goal, store, pause, undo, end | a unit, a base, an own empty tile: chosen. The goal: said in words. The number on End: the next unit that can act. End itself: ends the turn. Drag: turns the planet. |
 | Unit chosen [phone](interface/match-phone.png) [desktop](interface/match-desktop.png) | raised tiles, sights, frames, guarded tiles, the line, rank up | raised or framed: goes there. Column: rank up. Guarded or too far: the line says why. Anywhere else: nothing chosen |
 | Own empty tile chosen [phone](interface/build-phone.png) [desktop](interface/build-desktop.png) | the line, up to three columns: tower, panels, drill | column: bought, it stands there at once. While one is pressed or under the pointer its ghost stands on the tile, tones "out" |
 | Own tower chosen | the line, the tiles it guards hatched, high tower in place 1 | column: bought |
@@ -222,7 +219,7 @@ Only whole pixels, no blur, no fade. 12 pictures a second for what lives, up to 
 | Lamp, ore, target | 1, 2, 2, 1 pixels up, then 7 pictures still: once a second. Tile × 5 pictures apart, so they do not hop together. The unit under a lamp shows its second pose while the lamp is up | `hop` |
 | `dark` | away in pictures 3 and 5 of 12 | |
 | A tile is raised | 2 units with the next picture, 4 after 83 ms, all together. Down at once | |
-| A match opens | the whole planet 0.8 s, then down in 1.2 s, slow at both ends. Then the columns rise | |
+| A match opens | on the whole planet, and the columns rise | |
 | Somebody speaks | the figure rises from the edge, then the plate stands there and the letters come. It sinks into the edge again. The columns have sunk | `rise`, `sink` |
 | The map | it follows the finger. A tap on a planet: it goes there, each picture a third of the way that is left | `follow` |
 | A galaxy opens | after the win: the map goes there, light runs along the trunk to it in 800 ms, then its planets turn from shade to their colours. Inside a galaxy light runs along the orbit in 400 ms | `climb` |
@@ -238,7 +235,7 @@ Only whole pixels, no blur, no fade. 12 pictures a second for what lives, up to 
 | Title | the letters rise 160 ms, 50 ms apart | `rise` |
 | Screens | one sinks, the other rises. The planet stays | |
 
-**Less motion**, by the setting or the system: nothing hops, flickers or climbs, columns stand at once in their place, the camera jumps, a match opens near, the way of the rival lies there whole for 600 ms. The map still follows the finger, at once.
+**Less motion**, by the setting or the system: nothing hops, flickers or climbs, columns stand at once in their place, the camera jumps, the way of the rival lies there whole for 600 ms. The map still follows the finger, at once.
 
 ## Words
 
@@ -287,7 +284,7 @@ Everything the game writes. Short, small words, two short sentences at most. One
 
 | Spoken for people who do not see, never drawn | |
 |---|---|
-| Things | Undo, End turn, Pause, Unit, Rank up, Ore, Energy, Unit lost, Land lost, Base moved, Skills, Size, Rivals, Sharp, Number, Another planet, Back, Small planet, Coins, 3 of 37 |
+| Things | Undo, End turn, Pause, Unit, Rank up, Ore, Energy, Unit lost, Land lost, Base moved, Skills, Size, Rivals, Sharp, Number, Another planet, Back, Coins, 3 of 37 |
 | Tiles | land, base, panels, drill, tower, high tower, spires, unit, rank 1 to 3; free, yours, yellow, green, blue; can move, can build, can be taken, guarded, needs rank 2, goes dark, lost, without energy, takes 1 energy, chosen |
 | Skills | learnt, can be learnt, too dear, needs the skill before, not found; yellow has it, green has it, blue has it |
 | Planets | open, won, won hard, closed; gives {what} |
@@ -297,9 +294,9 @@ Numbers of the store and the prices: big on a phone, else small. Heads and names
 
 ## Not allowed
 
-- A ninth colour, a tone between two, a half pixel, a sprite blown up to double size. Two sizes are drawn, no third.
+- A ninth colour, a tone between two, a half pixel, a sprite blown up to double size, but for a unit nearer than its largest drawing. Two sizes are drawn, no third.
 - The side's colour on anything that is not this side's: no red warning, no green "ok". A coin is snow.
-- A button that is not a column, but for pause, the small planet, the planets of the map and the tiles of the skills. A window with a cross, a scroll bar, a spinner.
+- A button that is not a column, but for pause, the planets of the map and the tiles of the skills. A window with a cross, a scroll bar, a spinner.
 - A question before an action. Undo is there.
 - A wall of text: more than two rows in the line, four in the words of the ring. Two plates of words at once in a match.
 - The ring while something moves, or twice about the same.

@@ -204,12 +204,16 @@ impl Canvas<'_> {
             let drawing = stamp.sizes[camera.size];
             let foot = sight.whole(spot.x, spot.y, tile);
             let slope = tile.up.dot(camera.toward).max(0.1);
-            for (row, pixels) in drawing.pixels.chunks_exact(drawing.width).enumerate() {
-                let up = drawing.from[1] - row as i32;
+            let times = camera.times() as usize;
+            let [left, top] = drawing.from.map(|v| v * times as i32);
+            for row in 0..drawing.pixels.len() / drawing.width * times {
+                let pixels = &drawing.pixels[row / times * drawing.width..][..drawing.width];
+                let pixels = pixels.iter().flat_map(|tone| std::iter::repeat_n(tone, times));
+                let up = top + times as i32 - 1 - row as i32;
                 // as deep in the picture as a thing that stands upright on the spot, and a little before what lies there
                 let back = if up > 0 { up as f32 * 0.7 } else { -up as f32 / slope };
                 let near = 1. / (1. / spot.near - 6. - back / camera.scale);
-                for (x, tone) in (foot[0] + drawing.from[0]..).zip(pixels) {
+                for (x, tone) in (foot[0] + left..).zip(pixels) {
                     let (Some(tone), true) = (tone, self.near.holds(x, foot[1] + up)) else { continue };
                     let i = self.near.at(x, foot[1] + up);
                     // from above a tower comes nearer to the viewer than the unit on its own tile

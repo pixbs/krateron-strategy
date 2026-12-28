@@ -196,7 +196,7 @@ fn lesson(game: &Match, winner: Side) -> (String, &'static str) {
             "He had more units. Each one takes a tile a turn."
         }
         () if tally.ore >= 5 => "You kept your ore. In the store it does nothing.",
-        () => "He was faster. Look at the small planet and take the empty side first.",
+        () => "He was faster. Look at the whole planet and take the empty side first.",
     };
     (why, better)
 }

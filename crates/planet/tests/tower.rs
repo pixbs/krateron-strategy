@@ -32,9 +32,14 @@ fn lights(row: &[Tone]) -> usize {
 }
 
 /// How many rings of two pixels or more the shaft has. A ring goes all across: the light of the roof has snow in it, only
-/// a line at its edge goes across too.
+/// a line at its edge goes across too. A dark joint of one pixel does not break it.
 fn rings(picture: &Picture) -> usize {
-    let across = |row: &[Tone]| row.split(|tone| !is_side(*tone)).map(<[Tone]>::len).max().unwrap_or(0);
+    let across = |row: &[Tone]| {
+        let lit = |i: usize| row.get(i).is_some_and(|tone| is_side(*tone));
+        let joint = |i: usize| i > 0 && row[i] != Tone::Snow && lit(i - 1) && lit(i + 1);
+        let whole: Vec<bool> = (0..row.len()).map(|i| lit(i) || joint(i)).collect();
+        whole.split(|lit| !lit).map(<[bool]>::len).max().unwrap_or(0)
+    };
     let rows: Vec<usize> = picture.tones.chunks(picture.width).map(across).collect();
     let widest = rows.iter().max().unwrap();
     rows.split(|lit| lit * 4 < widest * 3).filter(|ring| ring.len() >= 2).count()

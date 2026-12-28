@@ -3,7 +3,7 @@
 
 use crate::build::sphere::{acos, atan2};
 use crate::maths::{cos, sin};
-use crate::{Camera, Frame, Vec3, View};
+use crate::{Camera, Frame, Near, Vec3, View, camera};
 
 /// Highest latitude of the view.
 const POLE: f64 = 84.;
@@ -172,7 +172,7 @@ impl Control {
         let wider = self.spread() / spread;
         let mut zoom = self.view.zoom;
         if self.fingers.len() > 1 && wider.is_finite() && wider > 0. {
-            zoom = (zoom + wider.ln() / self.range()).clamp(0., 1.);
+            zoom = (zoom + wider.ln() / self.range()).clamp(0., self.most());
             self.goal = zoom;
         }
         self.carry(self.middle(), zoom);
@@ -262,9 +262,13 @@ impl Control {
         }
         self.flight = None;
         self.swing = [0.; 2];
-        self.goal = (self.goal + by).clamp(0., 1.);
-        if self.goal < 0.02 || self.goal > 0.98 {
-            self.goal = self.goal.round();
+        let most = self.most();
+        self.goal = (self.goal + by).clamp(0., most);
+        // Only on the way there: a slow wheel has to get away again.
+        if by < 0. && self.goal < 0.02 {
+            self.goal = 0.;
+        } else if by > 0. && self.goal > most - 0.02 {
+            self.goal = most;
         }
         self.grip = Some(Grip { at, ground: self.ground(at) });
         if self.still {
@@ -364,7 +368,8 @@ impl Control {
             let p = *up * self.radius;
             let spot = camera.place(p);
             let (x, y) = (f64::from(spot.x), h - f64::from(spot.y));
-            let edge = WIDE * f64::from(camera.focal * spot.near);
+            // So near that a tile hardly fits, it does with its middle well inside.
+            let edge = (WIDE * f64::from(camera.focal * spot.near)).min(self.frame.side() * 0.35);
             up.dot((camera.eye - p).unit()) > STEEP
                 && x > edge
                 && x < w - edge
@@ -388,7 +393,13 @@ impl Control {
 
     /// The logarithm of near by far scale: turns the spread of two fingers into zoom.
     fn range(&self) -> f64 {
-        f64::from(self.camera(1.).scale / self.camera(0.).scale).ln().max(0.3)
+        (Near::of(self.radius, self.frame).scale / camera::fit(self.radius, self.frame)).ln()
+    }
+
+    /// The zoom of the nearest view.
+    pub fn most(&self) -> f64 {
+        let near = Near::of(self.radius, self.frame);
+        1. + (near.nearest / near.scale).ln() / self.range()
     }
 
     fn ground(&self, at: [f64; 2]) -> Option<Vec3> {
@@ -489,7 +500,7 @@ impl Control {
             // a spring without swing, so that new steps join smoothly
             let (left, q) = (self.view.zoom - self.goal, (-SPRING * seconds).exp());
             let k = (self.rush + SPRING * left) * seconds;
-            let mut zoom = (self.goal + (left + k) * q).clamp(0., 1.);
+            let mut zoom = (self.goal + (left + k) * q).clamp(0., self.most());
             self.rush = (self.rush - SPRING * k) * q;
             if (zoom - self.goal).abs() < 0.002 && self.rush.abs() < 0.05 {
                 (zoom, self.rush) = (self.goal, 0.);
