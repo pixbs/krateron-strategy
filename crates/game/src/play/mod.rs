@@ -570,6 +570,8 @@ impl Play {
     /// The planet of this moment. True if it is another picture than before.
     fn planet(&mut self, game: &Match, seconds: f64, room: Room, still: bool) -> bool {
         self.changed |= self.moving.as_mut().is_some_and(|motion| motion.step(seconds));
+        let named = self.hud.named();
+        self.changed |= std::mem::replace(&mut self.hand.named, named) != named;
         let marks = self.changed.then(|| self.hand.marks(game));
         let Some(stage) = &mut self.stage else { return false };
         let had = self.ghost.is_some();

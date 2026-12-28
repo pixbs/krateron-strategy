@@ -13,6 +13,8 @@ use crate::Colour;
 pub struct Marks {
     /// Two thin rings of night.
     pub chosen: Option<usize>,
+    /// What the key under a finger means: the same rings.
+    pub named: Option<usize>,
     /// A tap takes it: the tile stands up, with a rim in the colour of `side`.
     pub rings: Vec<usize>,
     pub side: u8,
@@ -91,7 +93,7 @@ pub fn marks(world: &World, maker: &mut Maker, marks: &Marks, scale: f64, open: 
     for (ids, look) in [(&marks.stones, shade), (&marks.theirs, look)] {
         ids.iter().for_each(|id| frame(world, maker, *id, look));
     }
-    for (id, pixels) in marks.chosen.iter().flat_map(|id| [(*id, 0.), (*id, 2.2)]) {
+    for (id, pixels) in marks.chosen.iter().chain(&marks.named).flat_map(|id| [(*id, 0.), (*id, 2.2)]) {
         ring(world, maker, id, RING + pixels / scale, 0., Stroke { colour: Colour::Night, ..ground() });
     }
 }
