@@ -11,6 +11,7 @@ pub fn score(who: Who, note: u8) -> Vec<f64> {
         Who::Ring => ring(note),
         Who::Hood => hood(note),
         Who::Pilot => pilot(note),
+        Who::Siren => siren(note),
         who => unreachable!("{who:?} has no voice in game::sound"),
     }
 }
@@ -100,5 +101,34 @@ fn pilot(note: u8) -> Vec<f64> {
         hiss(&mut tape, 0.0, 0.17, 0.0, |_| 0.035);
     }
     band(&mut tape, 1140.0, 0.5);
+    tape
+}
+
+/// The highest tone a file can hold.
+const HIGHEST: f64 = 5_000.0;
+
+/// So many steps up: twelve heights are a little more than an octave.
+fn steps(count: u8) -> f64 {
+    (0..count).fold(1.0, |ratio, _| ratio * 1.09)
+}
+
+/// What is left of a pitch behind a horn that is open at `middle`. The larger `narrow`, the less of all others.
+fn through(pitch: f64, middle: f64, narrow: f64) -> f64 {
+    let off = narrow * (pitch / middle - middle / pitch);
+    1.0 / (1.0 + off * off).sqrt()
+}
+
+/// A horn that glides while it sounds: the first twelve notes fall, the others rise. 157 to 404 Hz.
+fn siren(note: u8) -> Vec<f64> {
+    const LONG: f64 = 0.14;
+    let mut tape = tape(LONG);
+    let glide: f64 = if note < 12 { 0.76 } else { 1.36 };
+    let low = 157.0 * steps(note % 12);
+    for above in (1..).map(f64::from).take_while(|above| low * above * glide.max(1.0) < HIGHEST) {
+        let pitch = |t: f64| low * above * (1.0 + (glide - 1.0) * t / LONG);
+        let strength =
+            |t: f64| (t / 0.008).min(1.0) * (1.0 - t / LONG) * through(pitch(t), 1150.0, 0.8) / above;
+        tone(&mut tape, 0.0, LONG, pitch, strength);
+    }
     tape
 }
