@@ -15,6 +15,8 @@ const LOUD: f64 = 0.12;
 const PEAK: f64 = 0.89;
 /// Notes of a voice follow each other closely, and stay below what happens in the match.
 const VOICE: f64 = 0.05;
+/// The win is low: made as strong as the others, it would be louder than its sketch.
+const WIN: f64 = 0.075;
 /// The one scale of all tunes: five steps without a half tone.
 pub const SCALE: [f64; 5] = [1.0, 9.0 / 8.0, 5.0 / 4.0, 3.0 / 2.0, 5.0 / 3.0];
 
@@ -33,10 +35,10 @@ fn all() -> impl Iterator<Item = Sound> {
     Sound::ALL.into_iter().chain(Sound::voices())
 }
 
-/// A voice has nothing high in it: half the samples are enough.
+/// A voice and the win have nothing high in them: half the samples are enough.
 fn file_of(sound: Sound) -> Vec<u8> {
     let samples = samples(sound);
-    if !matches!(sound, Sound::Voice(..)) {
+    if !matches!(sound, Sound::Voice(..) | Sound::Win) {
         return wav(&samples, RATE as u32);
     }
     let half: Vec<i16> = samples.chunks(2).map(|pair| pair[0]).chain([0]).collect();
@@ -77,7 +79,11 @@ fn samples(sound: Sound) -> Vec<i16> {
 }
 
 fn loud(sound: Sound) -> f64 {
-    if matches!(sound, Sound::Voice(..)) { VOICE } else { LOUD }
+    match sound {
+        Sound::Voice(..) => VOICE,
+        Sound::Win => WIN,
+        _ => LOUD,
+    }
 }
 
 fn peak(tape: &[f64]) -> f64 {
@@ -115,7 +121,7 @@ fn score(sound: Sound) -> Vec<f64> {
         Sound::Dark => 0.4,
         Sound::BaseTaken => 0.5,
         Sound::Loss => 1.0,
-        Sound::Win => 1.7,
+        Sound::Win => 2.9,
         Sound::Voice(who, note) => return voices::score(who, note),
     };
     let mut tape = vec![0.0; (seconds * RATE) as usize];
@@ -156,11 +162,28 @@ fn score(sound: Sound) -> Vec<f64> {
             stone(t, 0.09, 147.0, 0.05, 1.0);
         }
         Sound::Win => {
-            // Six lights go on, one above the other, and the last one stays.
-            for (step, ratio) in SCALE.iter().enumerate() {
-                light(t, 0.16 * step as f64, 523.0 * ratio, 1.0, 0.5, 0.7);
+            // The first four notes of Thaw, up to a chord of D: `art/source/music/win.py`.
+            for (at, pitch, length, strength) in [
+                (0.0, 245.0, 0.14, 0.5),
+                (0.14, 294.0, 0.14, 0.54),
+                (0.28, 220.5, 0.14, 0.52),
+                (0.42, 245.0, 0.2, 0.56),
+                (0.63, 294.0, 0.14, 0.58),
+                (0.77, 367.5, 0.16, 0.6),
+            ] {
+                keys(t, at, pitch, length, strength, 0.6);
             }
-            light(t, 0.8, 1046.0, 1.0, 0.9, 1.0);
+            for (at, pitch, strength) in
+                [(0.94, 147.0, 0.62), (0.952, 220.5, 0.5), (0.964, 367.5, 0.56), (0.976, 441.0, 0.5)]
+            {
+                keys(t, at, pitch, 1.3, strength, 0.9);
+            }
+            for (at, pitch, strength) in
+                [(0.0, 147.0, 0.52), (0.42, 147.0, 0.52), (0.94, 147.0, 1.17), (1.22, 220.5, 0.585)]
+            {
+                column(t, at, pitch, strength);
+            }
+            small_room(t);
         }
         Sound::Loss => {
             light(t, 0.0, 440.0, 0.94, 0.4, 1.0);
@@ -205,6 +228,68 @@ fn light(tape: &mut [f64], at: f64, pitch: f64, glide: f64, length: f64, strengt
             let open = (0..order).fold(1.0, |open, _| open * rise);
             strength * open * (1.0 - part) * (1.0 - part) / (above * above)
         });
+    }
+}
+
+/// The keys of the music: a soft electric piano with felt on its hammers. A hand stops it after `length` seconds.
+fn keys(tape: &mut [f64], at: f64, pitch: f64, length: f64, strength: f64, ring: f64) {
+    let high = ((pitch - 90.0) / 300.0).clamp(0.12, 1.0);
+    let ring = ring * (350.0 / pitch).min(1.0).sqrt();
+    for (step, sample) in tape.iter_mut().skip((at * RATE) as usize).enumerate() {
+        let seconds = step as f64 / RATE;
+        let bright = strength * high * (0.7 * fade(seconds / 0.22) + 0.75 * fade(seconds / 0.9));
+        let turns = pitch * seconds;
+        let rise = sine((seconds / 0.012).min(1.0) / 4.0);
+        // The front stands back a little, so that no note jumps out.
+        let front = rise * rise * (1.0 - 0.2 * fade(seconds / 0.1));
+        let lifted = fade((seconds - length).max(0.0) / 0.09);
+        *sample +=
+            strength * front * lifted * fade(seconds / ring) * sine(turns + bright * sine(turns) / TAU);
+    }
+}
+
+/// The stone of the music: a struck column that rings longer than a pipe, and duller.
+fn column(tape: &mut [f64], at: f64, pitch: f64, strength: f64) {
+    let ring = 0.248 * (220.0 / pitch).sqrt();
+    let root = strength.sqrt().sqrt();
+    // The higher a tone, the sooner it is gone, and the harder the blow it needs.
+    for (ratio, share, sooner, hard) in [
+        (1.0, 1.0, 1.0, 0),
+        (1.0017, 0.35, 0.77, 0),
+        (2.0, 0.2, 1.5, 1),
+        (2.76, 0.3, 3.2, 3),
+        (5.4, 0.24, 7.0, 5),
+        (8.93, 0.14, 12.0, 6),
+    ] {
+        let far = pitch * ratio / 1_300.0;
+        let dull = 1.0 / (1.0 + far * far * far * far).sqrt();
+        let share = (0..hard).fold(0.55 * strength * share * dull, |share, _| share * root);
+        tone(
+            tape,
+            at,
+            f64::INFINITY,
+            |_| pitch * ratio,
+            |seconds| share * (seconds / 0.0015).min(1.0) * fade(seconds / ring * sooner),
+        );
+    }
+}
+
+/// The nearest walls answer, and only to what is not low. They stand where the tones ring as in the sketch.
+fn small_room(tape: &mut [f64]) {
+    let keep = 1.0 / (1.0 + TAU * 330.0 / RATE);
+    let (mut last, mut heard) = (0.0, 0.0);
+    let sent: Vec<f64> = tape
+        .iter()
+        .map(|&sample| {
+            heard = keep * (heard + sample - last);
+            last = sample;
+            heard
+        })
+        .collect();
+    for (late, share) in [(0.018, 0.3), (0.031, -0.25), (0.058, 0.2), (0.109, -0.15), (0.118, 0.1)] {
+        for (sample, sent) in tape.iter_mut().skip((late * RATE) as usize).zip(&sent) {
+            *sample += share * sent;
+        }
     }
 }
 
