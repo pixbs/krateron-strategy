@@ -6,10 +6,11 @@
 #[path = "../tests/load/mod.rs"]
 mod load;
 
+use planet::build::acts::Acts;
 use planet::build::materials::materials;
 use planet::build::mesh::Maker;
 use planet::build::units::{squads, units};
-use planet::build::world::{Kind, Pose, Unit};
+use planet::build::world::{Kind, Pose, Unit, World};
 use planet::*;
 
 /// Views around the whole planet.
@@ -70,21 +71,34 @@ fn main() {
             outside::say(&format!("n{n} {view} {line}"));
         }
     }
-    let crowds = [("striders", crowd(units)), ("squads  ", crowd(squads))];
+    let breathe = |world: &World, maker: &mut Maker, time: f32| {
+        squads(world, maker, &Acts::default().stances(world, Some(time)));
+    };
+    let state = manned();
+    let crowds = [("striders", crowd(&state, units)), ("squads  ", crowd(&state, |w, m| breathe(w, m, 0.)))];
     for ((zoom, view), most) in [(0., "whole"), (1., "near ")].into_iter().zip(most[2]) {
         for (name, world) in &crowds {
             let line = report(world, zoom, most, |turn| [10. * turn - 5., -5.]);
             outside::say(&format!("n4 {view} {UNITS} {name} {line}"));
         }
     }
+    let mut maker = Maker::default();
+    let build = |picture: usize| {
+        let before = outside::now();
+        maker.clear();
+        breathe(&state, &mut maker, picture as f32 / 12.);
+        std::hint::black_box(&maker.mesh);
+        outside::now() - before
+    };
+    let shortest = (0..TURNS * ROUNDS).map(build).fold(f64::INFINITY, f64::min);
+    outside::say(&format!("n4 {UNITS} squads built again as they breathe: {shortest:.2} ms"));
 }
 
 /// So many units side by side, all in one picture: the most a match shows.
 const UNITS: usize = 12;
 
 /// The planet of size 4 with these units and no others.
-fn crowd(build: fn(&build::world::World, &mut Maker)) -> load::World {
-    let mut world = load::world(PLANETS[2].1);
+fn manned() -> World {
     let mut state = load::state(include_str!("../tests/scenes/4.state"));
     let far = |id: &usize| (state.tiles[*id].ground.up[2] * -1e6) as i64;
     let mut open: Vec<usize> =
@@ -94,14 +108,20 @@ fn crowd(build: fn(&build::world::World, &mut Maker)) -> load::World {
     for (i, id) in open.into_iter().take(UNITS).enumerate() {
         state.sites[id].unit = Some(Unit { rank: i as u8 % 3 + 1, pose: Pose::Ready(0) });
     }
+    state
+}
+
+fn crowd(state: &World, build: impl Fn(&World, &mut Maker)) -> load::World {
+    let mut world = load::world(PLANETS[2].1);
     let mut maker = Maker::default();
-    build(&state, &mut maker);
+    build(state, &mut maker);
     world.layers[2].stamps.clear();
     let (all, new) = (&mut world.layers[2], maker.mesh);
     let shift = all.points.len() as u32;
     all.points.extend(new.points);
     all.faces.extend(new.faces.into_iter().map(|face| Face { first: face.first + shift, ..face }));
     all.stamps.extend(new.stamps);
+    all.heads.extend(new.heads);
     world.planet.materials = materials();
     world
 }
@@ -109,7 +129,7 @@ fn crowd(build: fn(&build::world::World, &mut Maker)) -> load::World {
 type Steps = Vec<(&'static str, f64)>;
 
 /// The shortest time that each step took in all rounds.
-fn best(painter: &mut Painter, scene: &Scene, only_glow: bool) -> Steps {
+fn best(painter: &mut Painter, scene: &Scene, fresh: Fresh) -> Steps {
     let round = || {
         let mut last = outside::now();
         let mut spent = Vec::new();
@@ -118,7 +138,7 @@ fn best(painter: &mut Painter, scene: &Scene, only_glow: bool) -> Steps {
             spent.push((step, now - last));
             last = now;
         };
-        std::hint::black_box(painter.draw_timed(scene, only_glow, done));
+        std::hint::black_box(painter.draw_timed(scene, fresh, done));
         spent
     };
     let shorter = |a: Steps, b: Steps| a.iter().zip(b).map(|(a, b)| (a.0, a.1.min(b.1))).collect();
@@ -135,7 +155,7 @@ fn report(world: &load::World, zoom: f64, most: f64, at: impl Fn(f64) -> [f64; 2
     let mut painter = Painter::default();
     let mut detail = Detail::new(world.planet.tiles.len());
     let mut steps = Steps::new();
-    let (mut whole, mut glow) = (Vec::new(), 0.);
+    let (mut whole, mut glow, mut figures) = (Vec::new(), 0., 0.);
     for turn in 0..TURNS {
         let [lon, lat] = at(turn as f64 / TURNS as f64);
         let view = View { lon, lat, zoom };
@@ -149,8 +169,9 @@ fn report(world: &load::World, zoom: f64, most: f64, at: impl Fn(f64) -> [f64; 2
             time: turn as f32,
             glow: true,
         };
-        let shortest = best(&mut painter, &scene, false);
-        glow += sum(&best(&mut painter, &scene, true)) / TURNS as f64;
+        let shortest = best(&mut painter, &scene, Fresh::All);
+        glow += sum(&best(&mut painter, &scene, Fresh::Glow)) / TURNS as f64;
+        figures += sum(&best(&mut painter, &scene, Fresh::Figures)) / TURNS as f64;
         whole.push(sum(&shortest));
         if steps.is_empty() {
             steps = shortest.iter().map(|step| (step.0, 0.)).collect();
@@ -162,7 +183,7 @@ fn report(world: &load::World, zoom: f64, most: f64, at: impl Fn(f64) -> [f64; 2
     let word = if usual > most { "TOO SLOW" } else { "" };
     let steps: String = steps.iter().map(|(step, spent)| format!(" {step} {spent:.2}")).collect();
     format!(
-        "{usual:5.2} ms, worst {:5.2}, most {most:4.1} {word:8} |{steps} | glow alone {glow:.2}",
+        "{usual:5.2} ms, worst {:5.2}, most {most:4.1} {word:8} |{steps} | glow alone {glow:.2}, figures alone {figures:.2}",
         whole[TURNS - 1]
     )
 }

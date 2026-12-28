@@ -1,7 +1,7 @@
 //! Where the viewer stands, and which tiles are drawn for near.
 
 use crate::maths::{cos, hash, power, sin};
-use crate::{Planet, Vec3};
+use crate::{Head, Planet, Vec3};
 
 /// Tangent of half the angle of the lens, which is 25 degrees.
 const HALF_LENS: f64 = 0.221_694_662_642_939_88;
@@ -127,6 +127,11 @@ pub struct Camera {
 }
 
 impl Camera {
+    /// Pixels from the middle of the head of a figure to its edge.
+    pub(crate) fn head(&self) -> f32 {
+        (Head::RADIUS * self.scale * self.big()).max(Head::LEAST)
+    }
+
     /// `last`: the camera of the last picture, from which this one moves in whole pixels.
     pub fn new(view: View, radius: f32, frame: Frame, last: Option<&Camera>) -> Self {
         Self::with(Near::of(radius, frame), view, radius, frame, last)

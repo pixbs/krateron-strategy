@@ -232,7 +232,7 @@ impl Canvas<'_> {
     pub fn heads(&mut self, sight: &Sight, heads: &[Head]) {
         // all of one size, so that each is as round as the next
         let unit = sight.camera.scale * sight.big;
-        let radius = (Head::RADIUS * unit).max(LEAST);
+        let radius = sight.camera.head();
         let mut seen: Vec<_> = heads
             .iter()
             .filter(|head| sight.tiles[usize::from(head.tile)].seen)
@@ -241,7 +241,7 @@ impl Canvas<'_> {
                 let figure = Figure::new(sight, head.feet, &sight.tiles[usize::from(head.tile)]);
                 let [low, high] = [0., 1.].map(|z| figure.corner(sight, head.neck + up * z, up));
                 // from above it is as short as the neck below it
-                let rise = (radius - 0.8) / unit;
+                let rise = (radius - 0.8 + head.floats) / unit;
                 let mid = [low.x + (high.x - low.x) * rise, low.y + (high.y - low.y) * rise].map(floor);
                 (1. / (1. / low.value - BEFORE * sight.big), mid, head)
             })
@@ -266,8 +266,6 @@ impl Canvas<'_> {
     }
 }
 
-/// So many pixels at least from the middle of a head to its edge, or its lines run together.
-const LEAST: f32 = 3.2;
 /// So much nearer than its neck a head lies: his own mantle and spear do not cut it.
 const BEFORE: f32 = 6.;
 
@@ -279,7 +277,7 @@ fn disc(radius: f32, rank: u8) -> impl Iterator<Item = ([i32; 2], bool)> {
     all.filter(move |[x, y]| ((x * x + y * y) as f32).sqrt() <= radius + 0.15).map(move |[x, y]| {
         let round = floor((radius * radius - (x * x) as f32).max(0.).sqrt() - 1.);
         // on the smallest head three short lines would look like two
-        let high = if radius > LEAST { round.max(1) } else { 2 };
+        let high = if radius > Head::LEAST { round.max(1) } else { 2 };
         ([x, y], x.abs() <= last && (x + last) % 2 == 0 && y.abs() <= high)
     })
 }

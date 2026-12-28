@@ -30,27 +30,54 @@ pub struct Solids {
     corners: Vec<Corner>,
     /// The one whose faces are drawn right now.
     figure: Option<Figure>,
+    /// `near` and `shows` without figures, and how much of `drawn` belongs to them; none if nobody asked for them again.
+    below: (Vec<f32>, Vec<u32>),
+    count: Option<usize>,
 }
 
 impl Solids {
-    pub fn draw(&mut self, sight: &Sight) {
+    /// `again`: nothing but figures moved since the last picture. From the second time on the rest is not drawn anew.
+    pub fn draw(&mut self, sight: &Sight, again: bool) {
+        self.figure = None;
+        if let Some(count) = self.count.filter(|_| again) {
+            self.near.cells.copy_from_slice(&self.below.0);
+            self.shows.cells.copy_from_slice(&self.below.1);
+            self.drawn.truncate(count);
+        } else {
+            self.start(sight);
+            self.count = again.then(|| {
+                self.below.0.clone_from(&self.near.cells);
+                self.below.1.clone_from(&self.shows.cells);
+                self.drawn.len()
+            });
+        }
+        self.faces(sight, sight.scene.layers.len() - 1, true);
+    }
+
+    /// All but the figures.
+    fn start(&mut self, sight: &Sight) {
         let (width, height) = (sight.camera.width, sight.camera.height);
         self.near.start(width, height, 0.);
         self.shows.start(width, height, 0);
         self.drawn.clear();
-        self.figure = None;
-        for (layer, mesh) in sight.scene.layers.iter().enumerate() {
-            for (i, face) in mesh.faces.iter().enumerate() {
-                let tile = &sight.tiles[usize::from(face.tile)];
-                if tile.seen && !face.only.hides(tile.near) && self.place(sight, mesh, face, tile) {
-                    let last = self.corners.len() - 1;
-                    // the parts of a figure are small: with two triangles in one there are half as many short rows
-                    let step = 1 + usize::from(
-                        sight.scene.planet.materials[usize::from(face.material)].part == Part::Figure,
-                    );
-                    for k in (1..last).step_by(step) {
-                        self.fill(layer, i, k, step == 2 && k + 1 < last);
-                    }
+        for layer in 0..sight.scene.layers.len() {
+            self.faces(sight, layer, false);
+        }
+    }
+
+    /// The faces of a layer that belong to figures, or the others.
+    fn faces(&mut self, sight: &Sight, layer: usize, figures: bool) {
+        let mesh = sight.scene.layers[layer];
+        for (i, face) in mesh.faces.iter().enumerate() {
+            let tile = &sight.tiles[usize::from(face.tile)];
+            let figure = sight.scene.planet.materials[usize::from(face.material)].part == Part::Figure;
+            let there = figure == figures && tile.seen && !face.only.hides(tile.near);
+            if there && self.place(sight, mesh, face, tile) {
+                let last = self.corners.len() - 1;
+                // the parts of a figure are small: with two triangles in one there are half as many short rows
+                let step = 1 + usize::from(figure);
+                for k in (1..last).step_by(step) {
+                    self.fill(layer, i, k, figure && k + 1 < last);
                 }
             }
         }

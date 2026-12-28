@@ -20,6 +20,8 @@ pub struct ShadowMap {
     width: i32,
     height: i32,
     cells: Vec<f32>,
+    /// The same without figures; empty if nobody asked for them again.
+    below: Vec<f32>,
     /// Cells per unit.
     scale: f32,
     /// The lower left cell, counted from the middle of the planet.
@@ -54,7 +56,24 @@ fn fill(width: i32, cells: &mut [f32]) -> impl FnMut(i32, i32, f32, f32, usize) 
 }
 
 impl ShadowMap {
-    pub fn draw(&mut self, sight: &Sight) {
+    /// `again`: nothing but figures moved since the last picture. From the second time on the rest is not drawn anew.
+    pub fn draw(&mut self, sight: &Sight, again: bool) {
+        if again && !self.below.is_empty() {
+            self.cells.copy_from_slice(&self.below);
+        } else {
+            self.start(sight);
+            self.below.clear();
+            if again {
+                self.below.extend_from_slice(&self.cells);
+            }
+        }
+        if let Some(mesh) = sight.scene.layers.last().filter(|mesh| !mesh.heads.is_empty()) {
+            self.throw(sight, mesh, true);
+        }
+    }
+
+    /// The shadows of all but the figures.
+    fn start(&mut self, sight: &Sight) {
         let camera = sight.camera;
         self.scale = camera.scale + FINER;
         self.sun = camera.sun;
@@ -76,7 +95,7 @@ impl ShadowMap {
         self.cells.resize((self.width * self.height) as usize + BLOCK, NOTHING);
 
         for mesh in sight.scene.layers {
-            self.throw(sight, mesh);
+            self.throw(sight, mesh, false);
         }
     }
 
@@ -85,7 +104,8 @@ impl ShadowMap {
         tile.up.dot(self.sun) > -tile.reach / sight.radius
     }
 
-    fn throw(&mut self, sight: &Sight, mesh: &Mesh) {
+    /// What the figures of a mesh throw, or what the rest does.
+    fn throw(&mut self, sight: &Sight, mesh: &Mesh, figures: bool) {
         let (width, height) = (self.width as f32, self.height as f32);
         let throws: Vec<bool> = sight
             .tiles
@@ -102,14 +122,14 @@ impl ShadowMap {
         for face in &mesh.faces {
             let tile = usize::from(face.tile);
             let material = &sight.scene.planet.materials[usize::from(face.material)];
+            let figure = material.part == Part::Figure;
             // the faces of a closed body that look away from the sun throw its whole shadow
             let needed = material.soft || material.loose || face.normal.dot(self.sun) < 0.;
             let silent = material.ghost || material.needle || face.only.hides(sight.tiles[tile].near);
-            if !throws[tile] || !needed || silent {
+            if figure != figures || !throws[tile] || !needed || silent {
                 continue;
             }
             let points = &mesh.points[face.first as usize..][..usize::from(face.count)];
-            let figure = material.part == Part::Figure;
             let place = |p: &Point| if figure { sight.grown(p.at, face.mid) } else { p.at };
             if let (true, [a, b, c, d]) = (figure, points) {
                 let corners = [a, b, c, d].map(|p| self.corner(place(p)));
@@ -123,7 +143,7 @@ impl ShadowMap {
                 last = next;
             }
         }
-        for head in mesh.heads.iter().filter(|head| throws[usize::from(head.tile)]) {
+        for head in mesh.heads.iter().filter(|head| figures && throws[usize::from(head.tile)]) {
             self.round(sight, head);
         }
     }

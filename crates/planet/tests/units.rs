@@ -5,6 +5,7 @@ mod load;
 
 use std::collections::HashSet;
 
+use planet::build::acts::Acts;
 use planet::build::mesh::Maker;
 use planet::build::sphere::{Point2, Point3, dot, sides, sphere, sub};
 use planet::build::ticks::ticks;
@@ -106,7 +107,7 @@ fn the_heads_of_a_squad_are_whole_on_every_camera() {
     const FRAME: Frame = Frame { width: 260, height: 563, above: 0., below: 0., point: 2. };
     let tiles = open(4).tiles;
     let front = tiles.iter().max_by(|a, b| a.ground.up[2].total_cmp(&b.ground.up[2])).unwrap().id;
-    let mut globes = [Pose::Done, Pose::Out { done: true }].map(|pose| {
+    let mut globes = [Pose::Ready(0), Pose::Out { done: false }].map(|pose| {
         let mut stands = vec![Stand { kind: Kind::Empty, side: 0, unit: None }; 162];
         stands[front] = Stand { kind: Kind::Empty, side: 1, unit: Some(Unit { rank: 3, pose }) };
         Globe::of(4, stands, Races::default()).with_squads()
@@ -115,9 +116,9 @@ fn the_heads_of_a_squad_are_whole_on_every_camera() {
     for (lon, lat) in [(0., 0.), (-25., 0.), (25., 0.), (0., -25.), (0., 20.)] {
         for zoom in [0., 0.5, 1.] {
             let view = View { lon, lat, zoom };
-            let [done, fallen] = globes.each_mut().map(|globe| globe.paint(view, FRAME, 0., false, true));
+            let [ready, fallen] = globes.each_mut().map(|globe| globe.paint(view, FRAME, 0., false, true));
             // nothing but the heads differs, and no pixel of a fallen one has a tone of the other
-            let head = done.tones.iter().zip(&fallen.tones).filter(|(a, b)| a != b).count();
+            let head = ready.tones.iter().zip(&fallen.tones).filter(|(a, b)| a != b).count();
             assert_eq!(head, 3 * 37, "from {lon} {lat}, zoom {zoom}");
         }
     }
@@ -191,7 +192,7 @@ fn no_figure_stands_in_a_wall() {
     for ((n, kinds, alone), races) in towns.into_iter().flat_map(|town| ALL.map(|races| (town, races))) {
         let (world, ground) = town(n, kinds, races, alone);
         let mut top = Maker::default();
-        squads(&world, &mut top);
+        squads(&world, &mut top, &Acts::default().stances(&world, None));
         let (walls, figures) = (faces(&world, &ground), faces(&world, &top));
         let mut seen = HashSet::new();
         for (id, site) in world.sites.iter().enumerate() {
@@ -254,4 +255,43 @@ fn every_head_is_seen_from_above_and_from_the_south() {
             }
         }
     }
+}
+
+#[test]
+fn a_squad_moves_over_ground_that_is_not_drawn_again() {
+    const FRAME: Frame = Frame { width: 260, height: 563, above: 0., below: 0., point: 2. };
+    const VIEW: View = View { lon: 0., lat: -20., zoom: 1. };
+    let state = open(4);
+    let front = state.tiles.iter().max_by(|a, b| a.ground.up[2].total_cmp(&b.ground.up[2])).unwrap().id;
+    let with = |pose| -> Vec<Stand> {
+        let unit = |id| (id == front).then_some(Unit { rank: 2, pose });
+        let stand = |(id, _)| Stand { kind: Kind::Empty, side: 1, unit: unit(id) };
+        state.tiles.iter().enumerate().map(stand).collect()
+    };
+    let globe = |pose| Globe::of(4, with(pose), Races::default()).with_squads();
+    let mut moves = globe(Pose::Ready(0));
+    let paint = |globe: &mut Globe, time: f32| globe.paint(VIEW, FRAME, time, true, false);
+    let mut shown = Vec::new();
+    for beat in 0..84 {
+        let time = beat as f32 / 12.;
+        let now = paint(&mut moves, time);
+        assert!(now == paint(&mut globe(Pose::Ready(0)), time), "picture {beat} is that of a new planet");
+        shown.push(now);
+    }
+    assert!(shown.windows(2).filter(|two| two[0] != two[1]).count() > 40);
+
+    // on his knees half a second later, and at once if nothing may move
+    let still = |globe: &mut Globe| globe.paint(VIEW, FRAME, 0., true, true);
+    let done = still(&mut globe(Pose::Done));
+    let ready = still(&mut globe(Pose::Ready(0)));
+    moves.show(with(Pose::Done), Default::default());
+    let kneels = (0..12).find(|beat| {
+        let time = 8. + *beat as f32 / 12.;
+        paint(&mut moves, time) == paint(&mut globe(Pose::Done), time)
+    });
+    assert!(matches!(kneels, Some(8..=10)), "{kneels:?}");
+    moves.show(with(Pose::Ready(0)), Default::default());
+    assert!(still(&mut moves) == ready);
+    moves.show(with(Pose::Done), Default::default());
+    assert!(still(&mut moves) == done);
 }

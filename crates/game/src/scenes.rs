@@ -9,6 +9,7 @@ use kit::key::{self, Form, Key, Touch};
 use kit::sprite::{Look, Paint, Sheet, Sprite};
 use kit::store::{Stock, store};
 use kit::{Picture, Tone, motion, plate, text};
+use planet::build::marks::Marks;
 use planet::build::sphere::{Point3, sphere, tile_at};
 use planet::build::world::{Kind, Pose, Races, Stand, Unit};
 use planet::{Globe, View};
@@ -85,10 +86,12 @@ const EAST: f64 = 4.85;
 const SOUTH: f64 = -14.;
 
 /// Squads on four tiles in a row and three rows, the first one behind, in the colours of all sides from the left. A match
-/// still has striders.
+/// still has striders. A tap lets those kneel who stand, and the others get up.
 struct Squads {
     globe: Globe,
+    stands: Vec<Stand>,
     zoom: f64,
+    time: f64,
 }
 
 /// Degrees to the north of the middle row, and from one row to the next.
@@ -129,22 +132,38 @@ impl Squads {
             let (kind, unit) = on(side, row);
             stands[tile_at(&tiles, place, None).id] = Stand { kind, side, unit: Some(unit) };
         }
-        Self { globe: Globe::of(N, stands, Races::default()).with_squads(), zoom }
+        let globe = Globe::of(N, stands.clone(), Races::default()).with_squads();
+        Self { globe, stands, zoom, time: 0. }
     }
 }
 
 impl Place for Squads {
-    fn input(&mut self, _shared: &mut Shared, _input: Input) {}
+    fn input(&mut self, _shared: &mut Shared, input: Input) {
+        if let Input::Release { .. } = input {
+            for unit in self.stands.iter_mut().filter_map(|stand| stand.unit.as_mut()) {
+                unit.pose = if unit.pose == Pose::Done { Pose::Ready(0) } else { Pose::Done };
+            }
+            self.globe.show(self.stands.clone(), Marks::default());
+        }
+    }
 
-    fn frame(&mut self, shared: &mut Shared, _seconds: f64, picture: &mut Picture) -> Frame {
-        if shared.stale {
+    fn frame(&mut self, shared: &mut Shared, seconds: f64, picture: &mut Picture) -> Frame {
+        /// Pictures a second.
+        const BEAT: f64 = 12.;
+        let beat = |time: f64| (time * BEAT + 1e-6).floor();
+        let before = beat(self.time);
+        self.time += seconds;
+        let fresh = shared.stale || !shared.still && beat(self.time) != before;
+        if fresh {
             let point = Zones::new(&shared.screen).points.into();
             let (width, height) = (picture.width, picture.height);
             let frame = planet::Frame { width, height, above: 0., below: 0., point };
             let view = View { lon: EAST, lat: SOUTH, zoom: self.zoom };
-            *picture = self.globe.paint(view, frame, 0., false, true);
+            let time = (beat(self.time) / BEAT) as f32;
+            *picture = self.globe.paint(view, frame, time, !shared.still, shared.still);
         }
-        Frame { fresh: shared.stale, ..Frame::default() }
+        let next = (!shared.still).then(|| (beat(self.time) + 1.) / BEAT - self.time);
+        Frame { fresh, next, ..Frame::default() }
     }
 
     fn controls(&self, _shared: &Shared) -> Vec<Control> {

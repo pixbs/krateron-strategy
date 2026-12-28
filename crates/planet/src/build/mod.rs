@@ -1,5 +1,6 @@
 //! From the state of a game to meshes. One file for each builder; `docs/engine.md` says what they owe the painter.
 
+pub mod acts;
 pub mod chance;
 pub mod city;
 pub mod land;
@@ -19,6 +20,7 @@ pub mod tower;
 pub mod units;
 pub mod world;
 
+use acts::{Acts, Stance};
 use marks::{Marks, marks};
 use materials::Stuff;
 use mesh::{Maker, Top};
@@ -28,7 +30,7 @@ use sphere::{Point3, SEA, inset, mul};
 use world::{Kind, Races, Stand, World, small};
 
 use crate::{
-    Blanket, Camera, Control, Detail, Frame, Joints, Mesh, Only, Painter, Planet, Scene, Vec3, View,
+    Blanket, Camera, Control, Detail, Frame, Fresh, Joints, Mesh, Only, Painter, Planet, Scene, Vec3, View,
 };
 
 /// A planet with all that stands on it and the picture of it. Builds and keeps the three layers.
@@ -39,6 +41,9 @@ pub struct Globe {
     moves: Vec<Move>,
     /// Units are squads, not striders.
     squads: bool,
+    acts: Acts,
+    /// How they stand in the last picture.
+    stances: Vec<(usize, [Stance; 3])>,
     /// What is shown is on the way from one state to the next.
     passing: bool,
     world: World,
@@ -130,6 +135,8 @@ impl Globe {
             marks: Marks::default(),
             moves: Vec::new(),
             squads: false,
+            acts: Acts::default(),
+            stances: Vec::new(),
             passing: false,
             planet: world.planet(&ice),
             detail: Detail::new(world.tiles.len()),
@@ -164,6 +171,9 @@ impl Globe {
     fn set(&mut self, stands: Vec<Stand>, marks: Marks, moves: Vec<Move>, passing: bool) {
         let below = |s: &Stand| (s.kind, s.side);
         let same = stands.iter().map(below).eq(self.stands.iter().map(below)) && (passing || !self.passing);
+        for (id, (now, before)) in stands.iter().zip(&self.stands).enumerate().filter(|_| self.squads) {
+            self.acts.change(id, [before.unit, now.unit]);
+        }
         for (site, stand) in self.world.sites.iter_mut().zip(&stands) {
             site.unit = stand.unit;
         }
@@ -250,24 +260,36 @@ impl Globe {
         }
         let camera = Camera::new(view, self.planet.radius, frame, self.camera.as_ref());
         self.detail.follow(&camera, &self.planet, !still && self.camera.is_some());
-        let only_glow = !std::mem::take(&mut self.changed)
+        let same = !std::mem::take(&mut self.changed)
             && self.scale == Some(camera.scale)
             && self.camera.as_ref() == Some(&camera);
-        if self.scale != Some(camera.scale) {
+        let stances = match self.squads {
+            true => self.acts.stances(&self.world, (!still).then_some(time)),
+            false => Vec::new(),
+        };
+        let fresh = match (same, stances == self.stances) {
+            (false, _) => Fresh::All,
+            (true, false) => Fresh::Figures,
+            (true, true) => Fresh::Glow,
+        };
+        if self.scale != Some(camera.scale) || stances != self.stances {
+            self.stances = stances;
             self.scale = Some(camera.scale);
             self.top.clear();
             let claimed = |step: &Move| if let Move::Claim { at, .. } = step { Some(*at) } else { None };
             let open: Vec<usize> = self.moves.iter().filter_map(claimed).collect();
             marks(&self.world, &mut self.top, &self.marks, camera.scale.into(), &open);
-            let units = if self.squads { units::squads } else { units::units };
-            units(&self.world, &mut self.top);
+            if !self.squads {
+                units::units(&self.world, &mut self.top);
+            }
             moving::top(&self.world, &mut self.top, &self.moves, camera.right);
+            units::squads(&self.world, &mut self.top, &self.stances);
             lift::lift(&mut self.top.mesh, &self.planet.tiles);
         }
         let camera = self.camera.insert(camera);
         let layers = [self.moved.as_ref().unwrap_or(&self.ground.mesh), &self.sea.mesh, &self.top.mesh];
         let scene = Scene { planet: &self.planet, layers, camera, detail: &self.detail, time, glow };
-        if only_glow { self.painter.draw_glow(&scene) } else { self.painter.draw(&scene) }
+        self.painter.draw_again(&scene, fresh)
     }
 
     /// Moves the change between the near and the far drawing on, and what rises; true if it needs a new picture.
@@ -315,13 +337,19 @@ impl Globe {
     /// The highest pixel of what stands on a tile: of its unit first, for that is what one looks for.
     pub fn top(&self, id: usize) -> Option<[i32; 2]> {
         let camera = self.camera.as_ref()?;
-        if let Some(unit) = self.world.sites[id].unit.filter(|_| self.squads) {
-            let tops = units::tops(&self.world, id, unit)
-                .map(|[x, y, z]| self.pixel(id, [x, y, z * f64::from(camera.big())]));
-            let [Some(a), Some(b), Some(c)] = tops else { return None };
-            return Some([(a[0] + b[0] + c[0]) / 3, a[1].min(b[1]).min(c[1])]);
-        }
         let (size, times) = (camera.size, camera.times());
+        if let Some((_, stances)) = self.stances.iter().find(|(at, _)| *at == id) {
+            let tops = units::tops(&self.world, id, self.world.sites[id].unit?.rank, stances);
+            let place = |[x, y, z]: Point3| self.pixel(id, [x, y, z * f64::from(camera.big())]);
+            let (heads, spears): (Vec<_>, Vec<_>) = (
+                tops[0].into_iter().filter_map(place).collect(),
+                tops[1].into_iter().filter_map(place).collect(),
+            );
+            let x = heads.iter().map(|[x, _]| x).sum::<i32>() / 3;
+            // a head is a disc in the picture, from wherever one looks
+            let heads = heads.iter().map(|[_, y]| y - camera.head().ceil() as i32);
+            return Some([x, heads.chain(spears.iter().map(|[_, y]| *y)).min()?]);
+        }
         if let Some(([x, y], above)) = units::head(&self.world, id, size) {
             return self.pixel(id, [x, y, 0.]).map(|[x, y]| [x, y - (above + 1) * times + 1]);
         }
