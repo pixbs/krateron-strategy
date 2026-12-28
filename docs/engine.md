@@ -37,6 +37,7 @@ The first planet was a web page, `art/planet-js`, plain JavaScript with WebGL2. 
 - Twelve tones: `Colour` has four of basalt, the owner's, and dusk, steel, pale, frost. The last four only on buildings of the five races: ground, spires, units and basalt keep theirs. On the night side dusk turns `night`, steel turns `dusk`, all others `shade`.
 - A tone takes four bits in `Look::is` and in the steps, so sixteen is the most. `Look::is` has no bit left.
 - A face with `Part::Figure` belongs to a figure of a squad, `mid` is the place of its feet. The painter moves the figure by whole pixels, makes it larger from far away, leaves out what looks away and asks once whether it stands in the shade. Nothing changes its pixels later, on the night side neither. In `Look::is` it is `LOOSE` and `JOINTS` together.
+- `units::squad` says where the three figures of a tile stand: tables for each house and tower, on panels and in spires `units::settle` moves each to the nearest free place. A new house or layout needs its line there; `tests/units.rs` fails if one stands in a wall or a wall hides its head.
 - What a tile carries stays within 14 units of its middle, seen from above, or it may vanish at the edge of the picture.
 - Only ids of tiles cross between rules and planet, never the number of an edge: the order of neighbours differs.
 

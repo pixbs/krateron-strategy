@@ -130,8 +130,7 @@ impl<'a> Sight<'a> {
                 }
             })
             .collect();
-        let mut sight =
-            Self { scene, camera, radius, dusk, tiles, nearness, big: (1.75 / camera.scale).clamp(1., 1.5) };
+        let mut sight = Self { scene, camera, radius, dusk, tiles, nearness, big: camera.big() };
         for i in 0..sight.tiles.len() {
             let tile = sight.tiles[i];
             if tile.raised > 0. {

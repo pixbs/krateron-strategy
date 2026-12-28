@@ -3,6 +3,7 @@
 use super::chance::hash;
 use super::materials::materials;
 use super::sphere::{Ground, Point3, SEA, Tile, acos, add, dot, mul, sphere, unit};
+use super::units::Feet;
 use crate::{Border, Planet, Vec3};
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -105,6 +106,8 @@ pub struct Site {
     pub zone: Option<usize>,
     /// How large a drill or a unit stands on it: less than 1 where the tile is small.
     pub size: f64,
+    /// Where the figures of a squad stand, if it is not the same on each tile of this kind.
+    pub squad: Option<[Feet; 3]>,
     /// The borders a wire crosses, as places in [`Tile::beside`].
     pub gates: Vec<usize>,
 }
@@ -152,6 +155,7 @@ impl World {
             variant: 0,
             zone: None,
             size: (tile.room / 9.4).clamp(0.8, 1.),
+            squad: None,
             gates: Vec::new(),
         };
         let sites = stands.iter().zip(&tiles).map(site).collect();

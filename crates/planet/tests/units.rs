@@ -3,11 +3,15 @@
 #[allow(dead_code)]
 mod load;
 
+use std::collections::HashSet;
+
 use planet::build::mesh::Maker;
+use planet::build::sphere::{Point2, Point3, dot, sides, sphere, sub};
 use planet::build::ticks::ticks;
-use planet::build::units::units;
-use planet::build::world::{Kind, Pose, Races, Stand, Unit, World};
-use planet::{Colour, Drawing, Frame, Globe, View};
+use planet::build::units::{settle, squad, squads, units};
+use planet::build::world::{Kind, Pose, Race, Races, Stand, Unit, World};
+use planet::build::{city, panels, spires, tower};
+use planet::{Colour, Drawing, Frame, Globe, Only, View};
 
 fn open(n: usize) -> World {
     let file = format!("{}/tests/scenes/{n}.state", env!("CARGO_MANIFEST_DIR"));
@@ -115,6 +119,139 @@ fn the_heads_of_a_squad_are_whole_on_every_camera() {
             // nothing but the heads differs, and no pixel of a fallen one has a tone of the other
             let head = done.tones.iter().zip(&fallen.tones).filter(|(a, b)| a != b).count();
             assert_eq!(head, 3 * 37, "from {lon} {lat}, zoom {zoom}");
+        }
+    }
+}
+
+/// Something of every kind on all tiles, or each on its own between open land, with a squad on every tile.
+fn town(n: usize, kinds: &[Kind], races: Races, alone: bool) -> (World, Maker) {
+    let tiles = sphere(n);
+    let mut stands = vec![Stand { kind: Kind::Empty, side: 0, unit: None }; tiles.len()];
+    let mut next = 0;
+    for tile in &tiles {
+        let free = tile.beside.iter().all(|k| stands[*k].kind == Kind::Empty);
+        if free || !alone {
+            let (kind, side) = (kinds[next % kinds.len()], (next / kinds.len() % 4) as u8 + 1);
+            stands[tile.id] = Stand { kind, side, unit: None };
+            next += 1;
+        }
+        stands[tile.id].unit = Some(Unit { rank: 3, pose: Pose::Ready(0) });
+    }
+    let (mut world, mut maker) = (World::of(n, &stands, races), Maker::default());
+    city::build(&world, &mut maker);
+    panels::panels(&world, &mut maker);
+    spires::spires(&world, &mut maker);
+    tower::towers(&world, &mut maker);
+    settle(&mut world, &maker.mesh);
+    (world, maker)
+}
+
+const HOUSES: [Kind; 4] = [Kind::Base, Kind::Drill, Kind::Tower { high: false }, Kind::Tower { high: true }];
+const FIELDS: [Kind; 3] = [Kind::Panels, Kind::Spires, Kind::Panels];
+const ALL: [Races; 2] = [
+    [Race::Basalt, Race::Shell, Race::Saucer, Race::Keep],
+    [Race::Basalt, Race::Fortress, Race::Tether, Race::Basalt],
+];
+
+/// The faces of a mesh by tile, seen from near, in the frame of the tile.
+fn faces(world: &World, maker: &Maker) -> Vec<Vec<Vec<Point3>>> {
+    let mut all = vec![Vec::new(); world.tiles.len()];
+    for face in maker.mesh.faces.iter().filter(|face| face.only != Only::Far) {
+        let ground = &world.tiles[usize::from(face.tile)].ground;
+        let points = &maker.mesh.points[face.first as usize..][..face.count.into()];
+        let place = |p: &planet::Point| {
+            let at = [p.at.x, p.at.y, p.at.z].map(f64::from);
+            [dot(at, ground.x), dot(at, ground.y), dot(at, ground.up) - ground.radius]
+        };
+        all[usize::from(face.tile)].push(points.iter().map(place).collect());
+    }
+    all
+}
+
+/// How high a roof lies over a place; none beside it.
+fn roof(face: &[Point3], [x, y]: Point2) -> Option<f64> {
+    let beside = |k: usize, at: f64| face.iter().all(|p| p[k] < at) || face.iter().all(|p| p[k] > at);
+    if beside(0, x) || beside(1, y) {
+        return None;
+    }
+    let flat: Vec<Point2> = face.iter().map(|p| [p[0], p[1]]).collect();
+    let left = |(a, b): (Point2, Point2)| (b[0] - a[0]) * (y - a[1]) - (b[1] - a[1]) * (x - a[0]);
+    if !sides(&flat).all(|side| left(side) > 1e-6) {
+        return None;
+    }
+    let [a, b] = [1, 2].map(|k| sub(face[k], face[0]));
+    let normal = [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+    let away = [x - face[0][0], y - face[0][1]];
+    Some(face[0][2] - (normal[0] * away[0] + normal[1] * away[1]) / normal[2])
+}
+
+#[test]
+fn no_figure_stands_in_a_wall() {
+    let towns = [(3, &HOUSES[..], true), (5, &HOUSES, true), (3, &FIELDS, true), (4, &FIELDS, false)];
+    for ((n, kinds, alone), races) in towns.into_iter().flat_map(|town| ALL.map(|races| (town, races))) {
+        let (world, ground) = town(n, kinds, races, alone);
+        let mut top = Maker::default();
+        squads(&world, &mut top);
+        let (walls, figures) = (faces(&world, &ground), faces(&world, &top));
+        let mut seen = HashSet::new();
+        for (id, site) in world.sites.iter().enumerate() {
+            let house = kinds == HOUSES
+                && !seen.insert(format!("{:?} {:?} {} {:.1}", site.race, site.kind, site.variant, site.size));
+            if house || site.kind == Kind::Empty {
+                continue;
+            }
+            // he stands on or beside a pan, that is no wall
+            let floor = if site.kind == Kind::Panels { 1.3 } else { 0.3 };
+            let whole = |p: &Point3| p.map(|v| (v * 100.).round() as i32);
+            let points: HashSet<[i32; 3]> = figures[id].iter().flatten().map(whole).collect();
+            let inside = |p: &&[i32; 3]| {
+                let [x, y, z] = p.map(|v| f64::from(v) / 100.);
+                z >= floor
+                    && walls[id].iter().any(|wall| roof(wall, [x, y]).is_some_and(|high| high > z + 0.05))
+            };
+            let share = points.iter().filter(inside).count() as f64 / points.len() as f64;
+            assert!(share < 0.002, "{n} {id} {:?} {:?} {}: {share:.3}", site.race, site.kind, site.variant);
+        }
+    }
+}
+
+#[test]
+fn two_squads_stay_two() {
+    let kinds = [&HOUSES[..], &FIELDS, &[Kind::Empty]].concat();
+    for races in ALL {
+        let (world, _) = town(5, &kinds, races, false);
+        let feet = |id: usize| squad(&world, id).map(|feet| world.tiles[id].ground.at(feet.at));
+        for tile in &world.tiles {
+            for (a, b) in
+                tile.beside.iter().flat_map(|k| feet(*k)).flat_map(|a| feet(tile.id).map(|b| (a, b)))
+            {
+                let [x, y, z] = sub(a, b);
+                let apart = (x * x + y * y + z * z).sqrt();
+                assert!(apart > 3.2, "{} {:?}: {apart:.1}", tile.id, world.sites[tile.id].kind);
+            }
+        }
+    }
+}
+
+#[test]
+fn every_head_is_seen_from_above_and_from_the_south() {
+    const NECK: f64 = 8.1;
+    for (pitch, races) in
+        [90_f64, 62.].into_iter().flat_map(|pitch| ALL.map(|races| (pitch.to_radians(), races)))
+    {
+        let (world, ground) = town(5, &HOUSES, races, true);
+        let walls = faces(&world, &ground);
+        for (id, site) in world.sites.iter().enumerate() {
+            for feet in squad(&world, id) {
+                let hidden = (1..80).map(|step| f64::from(step) * 0.25).any(|far| {
+                    let south = far * pitch.cos();
+                    // to the south in the frame of a tile
+                    let at = [feet.at[0] + south * 0.5, feet.at[1] - south * 0.75_f64.sqrt()];
+                    let high = walls[id].iter().filter_map(|face| roof(face, at)).fold(0., f64::max);
+                    high > feet.at[2] + NECK + far * pitch.sin()
+                });
+                assert!(!hidden, "{id} {:?} {:?} {}", site.race, site.kind, site.variant);
+            }
         }
     }
 }

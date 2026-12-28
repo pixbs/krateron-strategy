@@ -232,6 +232,7 @@ impl Globe {
         tower::towers(world, maker);
         self.built.end(&maker.mesh);
         net::build(world, maker);
+        units::settle(&mut self.world, &self.ground.mesh);
     }
 
     /// The picture of a view. `glow`: whether light runs and the sea sways. `still`: nothing changes little by little.
@@ -305,7 +306,14 @@ impl Globe {
 
     /// The highest pixel of what stands on a tile: of its unit first, for that is what one looks for.
     pub fn top(&self, id: usize) -> Option<[i32; 2]> {
-        let (size, times) = self.camera.as_ref().map(|camera| (camera.size, camera.times()))?;
+        let camera = self.camera.as_ref()?;
+        if let Some(unit) = self.world.sites[id].unit.filter(|_| self.squads) {
+            let tops = units::tops(&self.world, id, unit)
+                .map(|[x, y, z]| self.pixel(id, [x, y, z * f64::from(camera.big())]));
+            let [Some(a), Some(b), Some(c)] = tops else { return None };
+            return Some([(a[0] + b[0] + c[0]) / 3, a[1].min(b[1]).min(c[1])]);
+        }
+        let (size, times) = (camera.size, camera.times());
         if let Some(([x, y], above)) = units::head(&self.world, id, size) {
             return self.pixel(id, [x, y, 0.]).map(|[x, y]| [x, y - (above + 1) * times + 1]);
         }

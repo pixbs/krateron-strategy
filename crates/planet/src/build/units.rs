@@ -7,13 +7,16 @@
 //! with steps of 3 pixels: a head `name width height x y`, then the rows; `x` and `y` say where the upper
 //! left pixel is, right of and above the feet. The characters are those of `crates/kit/sprites`.
 
+use std::collections::HashMap;
 use std::sync::LazyLock;
 
+use super::city::seen;
 use super::materials::Stuff;
 use super::mesh::{Maker, Top};
-use super::sphere::{Point2, Point3};
-use super::world::{Kind, Pose, Unit, World};
-use crate::{Colour, Drawing, Only, State};
+use super::sphere::{self, Point2, Point3, add, length, lerp, mul, sides, sub};
+use super::world::{Kind, Pose, Race, Unit, World};
+use crate::maths::{cos, sin};
+use crate::{Colour, Drawing, Mesh, Only, Point, State};
 
 /// Cosine and sine of 30 degrees, by which the frame of a tile is turned from the east.
 const TURN: [f64; 2] = [0.866_025_403_784_438_6, 0.5];
@@ -156,13 +159,179 @@ pub(super) fn unit(world: &World, maker: &mut Maker, id: usize, unit: Unit) {
 const PIXEL: [f64; 2] = [0.375, 0.459_28];
 /// How high the neck of a figure ends, in pixels.
 const NECK: f64 = 15.2;
-/// Where the three stand, in pixels forward and to the left, and cosine and sine of how far each is turned to the left:
-/// -16, -46 and 30 degrees.
-const PLACES: [([f64; 2], [f64; 2]); 3] = [
-    ([9.4, -5.2], [0.961_262, -0.275_637]),
-    ([-7.6, -9.4], [0.694_658, -0.719_34]),
-    ([-1., 12.], [0.866_025, 0.5]),
+/// Where a figure of a squad stands on a tile of full size, to the right and away from the viewer in units as in
+/// [`seen`], and how many degrees it is turned to its left from the front right of the tile.
+type Place = (f64, f64, f64);
+/// On open land.
+const OPEN: [Place; 3] = [(0.07, -4.03, -16.), (-4.48, 0.71, -46.), (3.71, 2.58, 30.)];
+/// Before the shaft of a tower, so that its rings stay in sight.
+const TOWER: [Place; 3] = [(3.5, -6.5, 0.), (6.5, 0.5, 30.), (-4.5, -5.5, -30.)];
+/// For each race in the order of [`Race`], basalt first. Where the houses leave room: no head behind a wall, no light
+/// behind a figure if it can be. The test in `tests/units.rs` says when one stands in a wall.
+const BASES: [[Place; 3]; 6] = [
+    [(4., -7., 16.), (-1.5, -7.5, 30.), (-6., -6.5, -60.)],
+    [(1.5, -8., 0.), (-4., -7.5, -46.), (-7., -2.5, -60.)],
+    [(-5.5, -6., -60.), (-8.5, 0., 30.), (-3., 8.5, 16.)],
+    [(-0.5, -7.5, 46.), (-5.5, -7., -60.), (5.5, -5.5, 16.)],
+    [(1.5, -8.5, -16.), (-4.5, -7., -60.), (6., -4., 16.)],
+    [(4., -6.5, 0.), (-2., -6.5, 16.), (6.5, 2.5, 46.)],
 ];
+/// The layouts of basalt.
+const DRILLS: [[Place; 3]; 11] = [
+    [(2.5, -6.5, -16.), (-4., -6., 0.), (-0.5, -1., 46.)],
+    [(1., -7.5, -16.), (-2., -2.5, 16.), (5., -3., 30.)],
+    [(-1.5, -7.5, -16.), (0., -2.8, 16.), (4., -7., 0.)],
+    [(3.5, -6., 0.), (-1.5, -3., 46.), (5., 0., 16.)],
+    [(2., -7.5, -30.), (-4.5, -5., -60.), (0.5, -2., -46.)],
+    [(4., -6., 0.), (-3., -6.5, -30.), (0., -1.5, -16.)],
+    [(-0.5, -8., -46.), (-4.5, -5., 0.), (0.5, -2.8, 16.)],
+    [(-1.5, -7., 16.), (5., -6.5, 0.), (3., -1., 30.)],
+    [(2.5, -7.5, 16.), (-2.5, -6.5, -16.), (0., -2.6, 0.)],
+    [(-0.5, -7.5, -46.), (-2.5, -2., 0.), (3.5, -3., 16.)],
+    [(1.5, -7.5, -30.), (-2.5, -3., 30.), (3.5, -2., 0.)],
+];
+/// The only layout of the five others.
+const RACES: [[Place; 3]; 5] = [
+    [(3., -7.5, 0.), (-1.5, -4., 16.), (6., -2.5, -16.)],
+    [(2.5, -6.5, 0.), (-3.5, -7.5, -46.), (-3., -1.5, -60.)],
+    [(-1.5, -7.5, -30.), (4., -6.5, 16.), (8., -1., 46.)],
+    [(0.5, 5.5, 0.), (-3., 8.5, 30.), (-7.5, 4., 16.)],
+    [(2., -8., -16.), (-4., -7., -46.), (2., -3., 0.)],
+];
+
+/// A figure on its tile: where its feet are, and cosine and sine of how far it is turned to its left.
+#[derive(Clone, Copy, Debug)]
+pub struct Feet {
+    pub at: Point3,
+    turned: Point2,
+}
+
+/// The three on a tile.
+pub fn squad(world: &World, id: usize) -> [Feet; 3] {
+    let site = &world.sites[id];
+    site.squad.unwrap_or_else(|| {
+        let places = match (site.kind, site.race) {
+            (Kind::Base, race) => BASES[race as usize],
+            (Kind::Drill, Race::Basalt) => DRILLS[site.variant],
+            (Kind::Drill, race) => RACES[race as usize - 1],
+            (Kind::Tower { .. }, _) => TOWER,
+            (Kind::Sea | Kind::Empty | Kind::Panels | Kind::Spires, _) => OPEN,
+        };
+        places.map(|(right, away, degrees)| {
+            let angle = degrees.to_radians();
+            let at = seen(mul([right, away], site.size), 0.);
+            Feet { at, turned: [cos(angle), sin(angle)] }
+        })
+    })
+}
+
+/// Pixels forward and to the left, and a radius: what of a figure must not be in a wall. His mantle, spear and shield.
+const ROOM: [(Point2, f64); 4] = [([0., 0.], 5.4), ([3.2, -7.2], 1.8), ([4.6, 1.], 2.), ([4.6, 5.2], 2.6)];
+/// Between the feet of two figures, and from there to the border of the tile.
+const APART: f64 = 3.6;
+const INSIDE: f64 = 1.7;
+/// What is no higher lies on the ground.
+const LIES: f64 = 0.1;
+/// On what is so low he stands.
+const STEP: f64 = 1.3;
+/// So far he goes to the side, in how large steps, and the ways he may go.
+const FAR: usize = 10;
+const STRIDE: f64 = 0.6;
+const WAYS: usize = 12;
+
+/// Needles and what stands in a field are not the same on two tiles, so there each figure goes to the nearest place that
+/// is free. `ground` is the mesh of all that is built.
+pub fn settle(world: &mut World, ground: &Mesh) {
+    let mut things: HashMap<usize, Vec<(Vec<Point2>, f64)>> = HashMap::new();
+    for face in ground.faces.iter().filter(|face| face.only != Only::Far) {
+        let id = usize::from(face.tile);
+        if !matches!(world.sites[id].kind, Kind::Panels | Kind::Spires) {
+            continue;
+        }
+        let points = &ground.points[face.first as usize..][..face.count.into()];
+        let high = points.iter().map(|p| f64::from(p.height)).fold(0., f64::max);
+        if high > LIES {
+            let up = |p: &Point| sphere::unit([p.at.x, p.at.y, p.at.z].map(f64::from));
+            let outline = points.iter().map(|p| world.tiles[id].ground.flatten(up(p))).collect();
+            things.entry(id).or_default().push((outline, high));
+        }
+    }
+    for (id, things) in things {
+        let mut free = squad(world, id);
+        for k in 0..free.len() {
+            free[k] = nearest(&world.tiles[id].outline, &things, free[k], &free[..k]);
+        }
+        world.sites[id].squad = Some(free);
+    }
+}
+
+fn nearest(outline: &[Point2], things: &[(Vec<Point2>, f64)], feet: Feet, others: &[Feet]) -> Feet {
+    let [x, y, _] = feet.at;
+    let places = (0..=FAR).flat_map(|far| {
+        (0..if far == 0 { 1 } else { WAYS }).map(move |way| {
+            let angle = way as f64 / WAYS as f64 * std::f64::consts::TAU;
+            let r = far as f64 * STRIDE;
+            [x + r * cos(angle), y + r * sin(angle)]
+        })
+    });
+    // How much is missing until all of him has room.
+    let lacks = |p: Point2| {
+        let border = sides(outline).map(|(a, b)| cross2(sub(b, a), sub(p, a)) / length(sub(b, a)) - INSIDE);
+        let apart = others.iter().map(|other| length(sub(p, [other.at[0], other.at[1]])) - APART);
+        let round = ROOM.map(|(at, r)| (add(p, ahead(turned(at, feet.turned))), r * PIXEL[0]));
+        let walls = things.iter().filter(|(_, high)| *high > STEP);
+        let walls = walls.flat_map(|(wall, _)| round.map(|(p, r)| gap(wall, p) - r));
+        -border.chain(apart).chain(walls).fold(0., f64::min)
+    };
+    let mut best = ([x, y], f64::INFINITY);
+    for place in places {
+        let lack = lacks(place);
+        if lack < best.1 {
+            best = (place, lack);
+        }
+        if lack <= 0. {
+            break;
+        }
+    }
+    let [x, y] = best.0;
+    let under = things.iter().filter(|(top, high)| *high <= STEP && gap(top, best.0) < BOOT);
+    Feet { at: [x, y, under.map(|(_, high)| *high).fold(0., f64::max)], ..feet }
+}
+
+/// From the middle between his boots to their edge.
+const BOOT: f64 = 0.9;
+
+/// From a point to a flat outline, 0 inside it.
+fn gap(outline: &[Point2], p: Point2) -> f64 {
+    let turns = sides(outline).map(|(a, b)| cross2(sub(b, a), sub(p, a)));
+    let (low, high) = turns.fold((0_f64, 0_f64), |(low, high), turn| (low.min(turn), high.max(turn)));
+    if low * high == 0. && high - low > 0. {
+        return 0.;
+    }
+    let to = |(a, b): (Point2, Point2)| {
+        let way = sub(b, a);
+        let t = dot2(sub(p, a), way) / dot2(way, way).max(1e-12);
+        length(sub(p, lerp(a, b, t.clamp(0., 1.))))
+    };
+    sides(outline).map(to).fold(f64::INFINITY, f64::min)
+}
+
+fn cross2(a: Point2, b: Point2) -> f64 {
+    a[0] * b[1] - a[1] * b[0]
+}
+
+fn dot2(a: Point2, b: Point2) -> f64 {
+    a[0] * b[0] + a[1] * b[1]
+}
+
+/// Pixels forward and to the left of the front right, as a way on the tile.
+fn ahead([f, l]: Point2) -> Point2 {
+    [TURN[0] * f + TURN[1] * l, TURN[0] * l - TURN[1] * f].map(|v| v * PIXEL[0])
+}
+
+fn turned([f, l]: Point2, [c, s]: Point2) -> Point2 {
+    [f * c - l * s, f * s + l * c]
+}
 
 struct Side {
     stuff: Stuff,
@@ -204,37 +373,34 @@ pub fn squads(world: &World, maker: &mut Maker) {
             Pose::Out { .. } | Pose::Breaking { .. } => State::Fallen,
             _ => State::Ready,
         };
-        let [x, y] = spot(world, id);
-        maker.on(&world.tiles[id]).keep(&format!("squad {id} {rank} {state:?} {x} {y}"), |maker| {
-            for place in PLACES {
-                figure(maker, [x, y], place, rank, state);
+        let squad = squad(world, id);
+        maker.on(&world.tiles[id]).keep(&format!("squad {id} {rank} {state:?} {squad:?}"), |maker| {
+            for feet in squad {
+                figure(maker, feet, rank, state);
             }
         });
     }
 }
 
-fn figure(
-    maker: &mut Maker,
-    [x, y]: Point2,
-    ([forward, left], [c, s]): ([f64; 2], [f64; 2]),
-    rank: u8,
-    state: State,
-) {
-    let [flat, high] = PIXEL;
-    let ahead = |[f, l]: Point2| [TURN[0] * f + TURN[1] * l, TURN[0] * l - TURN[1] * f].map(|v| v * flat);
-    let foot = ahead([forward, left]);
-    let foot = [x + foot[0], y + foot[1]];
-    maker.head(foot, NECK * high, rank, state);
+fn figure(maker: &mut Maker, feet: Feet, rank: u8, state: State) {
+    let [x, y, z] = feet.at;
+    maker.head(feet.at, NECK * PIXEL[1], rank, state);
     let rank = char::from(b'0' + rank);
     for side in FIGURE.iter().filter(|side| side.ranks.contains(rank)) {
         let place = |[f, l, up]: &Point3| {
-            let [east, north] = ahead([f * c - l * s, f * s + l * c]);
-            [foot[0] + east, foot[1] + north, up * high]
+            let [east, north] = ahead(turned([*f, *l], feet.turned));
+            [x + east, y + north, z + up * PIXEL[1]]
         };
         let points: Vec<Point3> = side.points.iter().map(place).collect();
-        let top = Top { only: side.only, mid: Some([foot[0], foot[1], 0.]), ..Top::default() };
+        let top = Top { only: side.only, mid: Some(feet.at), ..Top::default() };
         maker.face(&points, side.stuff, top);
     }
+}
+
+/// Above the feet of each of the three the highest point of a rank: the head, or the spear.
+pub(super) fn tops(world: &World, id: usize, Unit { rank, .. }: Unit) -> [Point3; 3] {
+    let high = if rank == 1 { 9.2 } else { 11.8 };
+    squad(world, id).map(|Feet { at: [x, y, z], .. }| [x, y, z + high])
 }
 
 /// The large, the near and the far drawing of a unit.
