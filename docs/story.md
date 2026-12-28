@@ -28,12 +28,12 @@
 |---|---|---|
 | Ring | the player's side, the guide | yes |
 | Hood | stealth keep, then the player's side. The comic relief | yes |
-| Machine | saucer | not yet |
-| Officer | tether | not yet |
-| Lady | white shell | not yet |
-| Commander | desert fortress | not yet |
+| Machine | saucer | yes, `lid` |
+| Officer | tether | yes, `cap`. At Counter 1 and Counter 2 `ticket` |
+| Lady | white shell | yes, `harp` |
+| Commander | desert fortress | yes, `hat` |
 
-The four names are working names.
+The four names are working names. The drawings: `art/source/characters`.
 
 # The words
 

@@ -1,34 +1,49 @@
-# The five characters
+# The characters
 
-Robots whose face is a sound wave: ring, siren, knight, pilot, hood. The ring is the guide. All approved by the owner on 2026-12-28, with their poses, moods and voices.
+Robots whose face is a sound wave. All approved by the owner on 2026-12-28, with their poses, moods and voices.
 
-![all five, calm](look/calm.png)
+The first five: ring, siren, knight, pilot, hood. The ring is the guide.
+
+![the first five, calm](look/calm.png)
+
+The figures of the stories:
+
+| Figure | Is | What it is | Speaks on |
+|---|---|---|---|
+| Lid | the machine | a wide pale lid on a hose, the voice in the dark gap below it | the saucer |
+| Cap | the officer | a uniform with nobody in it, the cap floats over the collar | the tether: The arrival, The last gate |
+| Ticket | the officer at a counter | a ticket machine in the same uniform, the voice printed on its paper | the tether: Counter 1, Counter 2 |
+| Harp | the lady | a harp on a gown, the voice in its strings | the white shell |
+| Hat | the commander | a head of stone under a general's hat, the voice is his moustache | the desert fortress |
+
+![the figures of the stories, calm](look/calm-story.png)
 
 | File | Holds |
 |---|---|
-| `robots.mjs` | The figures as solids. `hood3` is the hood without its painted cloth, for the views from the side |
+| `robots.mjs` | The first five as solids. `hood3` is the hood without its painted cloth, for the views from the side |
+| `story.mjs` | The figures of the stories as solids. `mid` says where the wave is in a pose, `w3` where it stands seen from all sides |
 | `carve.mjs` | Turns a solid into 104 × 128 pixels. The tones of each material: `RAMP` |
-| `moods.mjs` | The poses of each mood: one step on the way in, then the loop |
-| `template.html` | The page. In it the texts (`SAY`), the waves (`BOTS`, `WAVE`), how fast the poses play (`PLAY`) and the voices (`say`) |
+| `moods.mjs` | The calm poses, `CALM`, and those of each mood, `MOODS`: one step on the way in, then the loop |
+| `template.html` | The page. In it the texts (`SAY`, `TEXT`), the waves (`BOTS`, `WAVE`), how fast the poses play (`PLAY`) and the voices (`say`, `story`) |
 | `poses.json` | Made: every pose of every character |
-| `look/` | Made: `calm.png`; `moods.png`, a row for each mood in the order of the table below; `sides.png`, four sides |
+| `look/` | Made: `calm.png`; `moods.png`, a row for each mood in the order of the table below; `sides.png`, four sides. The same with `-story` |
 
 Node is all it needs. Run in this folder:
 
 | Command | Does |
 |---|---|
-| `node all.mjs` | `poses.json`, `look/` and the page `index.html` again, the same to the pixel. About a minute |
+| `node all.mjs` | `poses.json`, `look/` and the pages `index.html` and `story.html` again, the same to the pixel. Two minutes |
 | `node bake.mjs turn ring` | The views for the tab 3D of the page, one character at a time. Not committed |
 | `node carve.mjs out.png 5 ring,hood` | Stills beside the city of the game, 5 times as large |
 
-`index.html` opens as a file. Only its tab 3D wants `turn/` and a small web server.
+`index.html`, the first five, and `story.html` open as files. Only their tab 3D wants `turn/` and a small web server.
 
 ## poses.json
 
 One entry for each character: `z`, `an`, `n`, `at`.
 
 - `z`: base64 of raw deflate. Inside `n` poses one after the other, each 104 × 128 bytes, row by row.
-- A byte: the low 4 bits are the tone, 0 night, 2 shade, 4 glacier, 7 snow, 15 empty. 16 marks glass, 32 a lamp.
+- A byte: the low 4 bits are the tone, 0 night, 2 shade, 4 glacier, 7 snow, 15 empty. 16 marks where the wave may stand besides the open air: glass, the paper of the ticket, the strings of the harp. 32 marks a lamp.
 - `an`: for each pose the middle of the wave, x and y, and its slope, y for each x. An upright wave: x for each y.
 - `at`: for each mood `[first pose, how many it plays]`. The first pose is the step on the way in and out, the loop begins one after it. All poses before the first mood are calm.
 
@@ -39,6 +54,13 @@ One entry for each character: `z`, `an`, `n`, `at`.
 | Knight | 41 | 10: five turns of the head, level and nodding |
 | Pilot | 40 | 10: the same |
 | Hood | 69 | 24: three turns of the head × eight steps of the wind |
+| Lid | 41 | 9: three tilts × three turns of the dish |
+| Cap | 40 | 10: five turns, low and a little higher |
+| Ticket | 40 | 10: five turns, the paper to one side and to the other |
+| Harp | 40 | 10: five turns, upright and leaning a little |
+| Hat | 40 | 10: five turns of the head, level and nodding |
+
+What moves in the figures of the stories: the lid tilts, sinks and opens its gap, the dish turns without end. The cap floats off the collar, high when surprised, and its two struts follow. The paper swings while the machine turns above it. The harp leans on its foot, the gown stays. The hat jumps off the head when surprised.
 
 A pose changes every 90 ms at most. The figure stands in the lower left corner and looks right. It rises from the lower edge in .5 s and sinks in .45 s, nothing stretches. A lamp is snow while a letter sounds, else shade; silent, it is on 1.3 s of every 2.
 
@@ -54,6 +76,11 @@ For column `i` from `-half` to `half`: `e = 1 - |i|/(half + 1)`, `q = i + seed`,
 | Knight, upright | 31 | 7 | 4 | 9 | on glass | few heavy blows: `abs(sin(.33q + 1.9 floor(7t)))^.6 · (.55 + .45 abs(sin(1.6q)))` |
 | Pilot | 33 | 13 | 5 | 5 | on glass | dense, cut off at the top: `min(.72, .16 + hash(3.7q + 5.3 floor(11t)))` |
 | Hood | 18 | 7 | 2 | 3 | on glass | single needles: `h = hash(2.3q + 3.1 floor(8t))`, `h` above .56, else `.16h` |
+| Lid | 21 | 8 | 4 | 3 | on glass | one beat in eight steps, for ever: `k = floor(7t) mod 8`, `abs(sin(.62 (q + 3k))) · [1, .5, .8, .5, 1, .25, .6, .25][k]` |
+| Cap | 15 | 13 | 5 | 5 | in the open | neat, every second line: `(1 or .22) · (.55 + .45 abs(sin(2.1 floor(6t) + .18q)))` |
+| Ticket, upright, night on snow | 30 | 10 | 6 | 6 | on paper | printed, it runs down with the paper: `k = q - floor(16t)`, `.25 + .75 hash(1.7k)`, every seventh line .1 of it |
+| Harp | 18 | 20 | 9 | 7 | on the strings and between them | three columns are a string, the middle one full, .3 beside it: `u = 2.6t + hash(7.3k)`, `(1 - part of u after the point)^1.6 · (.45 + .55 hash(k + 3.7 floor(u)))` |
+| Hat | 17 | 9 | 5 | 3 | on glass | thick, it mumbles, every second line .62: `.4 + .6 abs(sin(.45q + 1.6 sin(5t))) · abs(sin(8t + .07q))` |
 
 `hash(k)` is the part after the point of `sin(12.9898k) · 43758.5453`.
 
@@ -69,7 +96,7 @@ For column `i` from `-half` to `half`: `e = 1 - |i|/(half + 1)`, `q = i + seed`,
 | Thinking | a plan | three humps at `d` = -.5, 0, .5, one after the other |
 | Surprised | the base fell | opens into an O, `d` from -.46 to .46 |
 | Worried | energy runs out | half as high, trembles as a whole, ends hang a little |
-| Angry | a unit went dark | a V, its teeth 5 columns wide |
+| Angry | a unit went dark | a V, its teeth 5 columns wide. Cap and hat: the V upside down, for there it sits low like a mouth |
 | Alarm | the rival has almost enough | full swing, on and off 6.5 times a second |
 
 The exact lines are in `WAVE` of `template.html`.
@@ -77,6 +104,8 @@ The exact lines are in `WAVE` of `template.html`.
 The picture shows the poses of the moods. Its waves are those of calm; the page shows them moving.
 
 ![the poses of all moods](look/moods.png)
+
+![the poses of all moods, stories](look/moods-story.png)
 
 ## The voices
 
@@ -89,12 +118,17 @@ Made of tones and noise while they speak, one short sound for each letter: `say`
 | Knight | iron blows, low |
 | Pilot | a crackling radio, a click at the start and the end |
 | Hood | a whisper with an echo |
+| Lid | two flat tones, one for vowels, one for the rest. No rise and no fall |
+| Cap | dry, through the nose. A stamp falls at each full stop |
+| Ticket | needles on paper, the feed below them. A bell at the end |
+| Harp | plucked strings of one scale, a run up or down with the mood |
+| Hat | an old, low chest, a little unsteady |
 
 ## A new character
 
 1. Where does the wave live? It is a part of the body, never stuck on. The best ones have no usual head.
 2. Look at a real thing: a helm, a mask, a horn. Nothing made up.
-3. Add it to `robots.mjs`: `yaw`, `pit`, `K` pixels to a unit, `CX`, `CY` the middle, `waves`, and `f(x, y, z, st)`, the solid. One unit is about half a head. Materials: 1 white shell, 2 glass, 3 dark cloth, 4 grey plate, 7 black, 8 lamp.
+3. Add it to `story.mjs`: `yaw`, `pit`, `K` pixels to a unit, `CX`, `CY` the middle, `waves`, and `f(x, y, z, st)`, the solid. One unit is about half a head. Materials: 1 white shell, 2 glass, 3 dark cloth, 4 grey plate, 7 black, 8 lamp.
 4. Look at it at the size of a phone, beside the city. No movement before the look is approved.
 5. Then the poses in `moods.mjs`, its wave and voice in `template.html`.
 
