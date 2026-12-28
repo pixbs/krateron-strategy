@@ -9,7 +9,7 @@ was 1
 card Half your people left.|Win the first planet back.
 say start ring calm: Good, you are awake. I am Ring. I help you lead our people.
 say start ring low: Half of them follow another leader now. Look for the blue light.
-say start ring calm: This is your unit. Tap it. The tiles that rise are those it can take.
+say start ring calm: This is your unit. Tap it. It can go to every bright tile.
 say claim ring calm: That land is yours now. A unit moves once a turn.
 say claim Drag the planet to turn it. There is land on the far side too.
 say ore ring calm: This base is yours. It gives 1 ore a turn, and ore buys units.

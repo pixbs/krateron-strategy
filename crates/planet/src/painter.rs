@@ -1,3 +1,5 @@
+use std::collections::HashSet;
+
 use kit::{Picture, Tone};
 
 use crate::Scene;
@@ -18,6 +20,9 @@ pub enum Fresh {
     /// of the work.
     Glow,
 }
+
+/// Units: what is no higher counts as ground.
+const GROUND: f32 = 0.6;
 
 /// Keeps its buffers from picture to picture.
 #[derive(Default)]
@@ -85,6 +90,71 @@ impl Painter {
         }
         done("lines");
         self.colours.picture()
+    }
+
+    /// The pixel of the picture, counted from the upper left, among those of the steps.
+    fn place(&self, x: i32, y: i32) -> Option<usize> {
+        let y = self.looks.height - 1 - y;
+        self.looks.holds(x, y).then(|| self.looks.at(x, y))
+    }
+
+    /// Every tile that is not lit goes one step darker as a whole, with all that stands on it. The colours of the sides
+    /// stay, so that each squad is still seen.
+    pub fn darken(&self, picture: &mut Picture, lit: &[bool]) {
+        for (y, row) in picture.tones.chunks_exact_mut(picture.width).enumerate() {
+            let from = self.looks.at(0, self.looks.height - 1 - y as i32);
+            for (tone, look) in row.iter_mut().zip(&self.looks.cells[from..]) {
+                if look.is != 0 && !lit[look.tile()] {
+                    *tone = match *tone {
+                        Tone::Snow | Tone::Frost => Tone::Steel,
+                        Tone::Pale | Tone::Glacier | Tone::Steel => Tone::Shade,
+                        Tone::Shade => Tone::Dusk,
+                        Tone::Dusk => Tone::Night,
+                        other => other,
+                    };
+                }
+            }
+        }
+    }
+
+    /// The ground of a tile takes a tone where `on` says so, from 0 at its border to 1 in its middle. `corners` and
+    /// `mid` are places in the picture.
+    pub fn colour(
+        &self,
+        picture: &mut Picture,
+        tile: usize,
+        (corners, mid): (&[[f32; 2]], [f32; 2]),
+        tone: Tone,
+        on: impl Fn(f32) -> bool,
+    ) {
+        let stood: HashSet<usize> = self.stood.iter().map(|(at, _)| *at).collect();
+        // What lies beside a figure stays, or a red head would be lost on a red line.
+        let figure = |x: i32, y: i32| {
+            self.place(x, y).is_some_and(|at| self.looks.cells[at].is_figure() || stood.contains(&at))
+        };
+        let beside = |x: i32, y: i32| (-1..=1).any(|a| (-1..=1).any(|b| figure(x + a, y + b)));
+        let sides = || corners.iter().zip(corners.iter().cycle().skip(1));
+        let over = |a: &[f32; 2], b: &[f32; 2], p: [f32; 2]| {
+            (b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0])
+        };
+        let span = |k: usize, most: usize| {
+            let (low, high) =
+                corners.iter().fold((f32::MAX, f32::MIN), |(low, high), c| (low.min(c[k]), high.max(c[k])));
+            (low.max(0.) as i32)..(high.ceil().max(0.) as i32).min(most as i32)
+        };
+        for (x, y) in span(1, picture.height).flat_map(|y| span(0, picture.width).map(move |x| (x, y))) {
+            let Some(look) = self.place(x, y).map(|at| self.looks.cells[at]) else { continue };
+            let i = y as usize * picture.width + x as usize;
+            let ground = look.is != 0 && look.tile() == tile && look.high().abs() < GROUND;
+            if !ground || picture.tones[i] == Tone::Night {
+                continue;
+            }
+            let p = [x as f32 + 0.5, y as f32 + 0.5];
+            let deep = sides().map(|(a, b)| over(a, b, p) / over(a, b, mid)).fold(f32::MAX, f32::min);
+            if on(deep) && !beside(x, y) {
+                picture.tones[i] = tone;
+            }
+        }
     }
 
     /// The tile whose ground or building the last picture shows at a pixel, counted from the upper left; none for the sky.

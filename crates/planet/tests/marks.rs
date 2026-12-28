@@ -3,7 +3,8 @@
 #[allow(dead_code)]
 mod load;
 
-use planet::build::marks::{Marks, marks};
+use kit::Tone;
+use planet::build::marks::{Marks, lines, marks};
 use planet::build::mesh::Maker;
 use planet::build::world::{Kind, Site, Stand, World};
 use planet::{Frame, Globe, Line, View};
@@ -48,80 +49,81 @@ fn above(globe: &Globe, id: usize) -> View {
     View { lon: f64::from(up.x.atan2(up.z)).to_degrees(), lat: f64::from(up.y.asin()).to_degrees(), zoom: 1. }
 }
 
-/// Which tile each pixel shows with these marks.
-fn tiles(globe: &mut Globe, stands: &[Stand], view: View, marks: Marks) -> Vec<Option<usize>> {
+/// The picture with these marks, and which tile each of its pixels shows.
+fn seen(globe: &mut Globe, stands: &[Stand], view: View, marks: Marks) -> (Vec<Tone>, Vec<Option<usize>>) {
     globe.show(stands.to_vec(), marks);
-    globe.paint(view, FRAME, 0., false, true);
+    let picture = globe.paint(view, FRAME, 0., false, true);
     let pixels = (0..FRAME.height as i32).flat_map(|y| (0..FRAME.width as i32).map(move |x| [x, y]));
-    pixels.map(|[x, y]| globe.pick(x, y)).collect()
+    (picture.tones, pixels.map(|[x, y]| globe.pick(x, y)).collect())
+}
+
+/// A tile of the land and what lies beside it.
+fn around(world: &World, stands: &[Stand]) -> (usize, Vec<usize>) {
+    let land = |id: &usize| stands[*id].kind != Kind::Sea;
+    let beside = |id: usize| world.tiles[id].beside.iter().copied().filter(land).collect::<Vec<_>>();
+    let id = (0..stands.len()).filter(land).max_by_key(|id| beside(*id).len()).unwrap();
+    (id, beside(id))
 }
 
 #[test]
-fn a_raised_tile_has_no_hole_and_no_ground_of_another_tile() {
+fn what_can_be_reached_stays_bright_and_flat_and_all_else_is_dark() {
     let (world, stands, mut globe) = globe(3);
-    for id in (0..stands.len()).filter(|id| stands[*id].kind != Kind::Sea) {
-        let view = above(&globe, id);
-        let before = tiles(&mut globe, &stands, view, Marks::default());
-        let after = tiles(&mut globe, &stands, view, Marks { rings: vec![id], side: 1, ..Marks::default() });
-        let own = before.iter().filter(|tile| **tile == Some(id)).count();
-        let mut foot = 0;
-        for (was, is) in before.iter().zip(&after).filter(|(was, is)| was != is && **is != Some(id)) {
-            // along its foot a pixel may go to the ground beside it
-            let beside = is.is_some_and(|is| world.tiles[id].beside.contains(&is));
-            assert!(*was == Some(id) && beside, "{id}: {was:?} became {is:?}");
-            foot += 1;
+    let (id, reach) = around(&world, &stands);
+    for zoom in [0., 1.] {
+        let view = View { zoom, ..above(&globe, id) };
+        let (before, tiles) = seen(&mut globe, &stands, view, Marks::default());
+        let marks = Marks { chosen: Some(id), reach: reach.clone(), side: 1, ..Marks::default() };
+        let (after, now) = seen(&mut globe, &stands, view, marks);
+        assert!(tiles == now, "no tile moves");
+        let mut counts = [0; 2];
+        for ((was, is), tile) in before.iter().zip(&after).zip(&tiles) {
+            let Some(tile) = tile else {
+                assert_eq!(was, is, "the sky");
+                continue;
+            };
+            let lit = *tile == id || reach.contains(tile);
+            counts[usize::from(lit)] += 1;
+            // the thin line between two of them is glacier, and a head before the outline has an edge of night
+            let line = [Tone::Red, Tone::Glacier, Tone::Night].contains(is) || Tone::ALL[4..8].contains(was);
+            assert!(!lit || was == is || line, "{tile}: {was:?} became {is:?}");
+            assert!(lit || ![Tone::Snow, Tone::Frost, Tone::Glacier].contains(is), "{tile} is dark");
         }
-        assert!(foot * 100 < own, "{id}: {foot} of {own}");
-        assert!(after.iter().filter(|tile| **tile == Some(id)).count() > own, "{id} does not rise");
+        assert!(counts.iter().all(|count| *count > 1000), "{counts:?}");
     }
 }
 
 #[test]
-fn a_tap_finds_a_raised_tile_where_it_is_seen() {
-    let (_, stands, mut globe) = globe(3);
-    for id in (0..stands.len()).filter(|id| stands[*id].kind == Kind::Empty) {
-        let marks = Marks { rings: vec![id], side: 1, ..Marks::default() };
-        for (east, north) in [(0., 0.), (25., 0.), (-25., 0.), (0., 20.), (0., -30.)] {
-            let above = above(&globe, id);
-            let view = View { lon: above.lon + east, lat: (above.lat + north).clamp(-80., 80.), ..above };
-            tiles(&mut globe, &stands, view, marks.clone());
-            let [x, y] = globe.at(id, 0.).unwrap();
-            let inside = (0..FRAME.width as i32).contains(&x) && (0..FRAME.height as i32).contains(&y);
-            assert!(!inside || globe.pick(x, y) == Some(id), "{id} from {east}, {north}: {x}, {y}");
-        }
-    }
-}
-
-#[test]
-fn what_is_closed_or_only_walked_on_stays_down() {
-    let (_, stands, mut globe) = globe(3);
-    let land: Vec<usize> = (0..stands.len()).filter(|id| stands[*id].kind != Kind::Sea).collect();
-    let view = above(&globe, land[0]);
-    let before = tiles(&mut globe, &stands, view, Marks::default());
-    let marks =
-        Marks { guarded: land.clone(), theirs: land.clone(), stones: land, side: 1, ..Marks::default() };
-    assert!(tiles(&mut globe, &stands, view, marks) == before);
-}
-
-#[test]
-fn it_rises_in_two_steps_and_falls_at_once() {
-    let (_, mut stands, mut globe) = globe(3);
-    // a squad breathes, but not with less motion
-    stands.iter_mut().for_each(|stand| stand.unit = None);
-    globe.show(stands.clone(), Marks::default());
-    let id = stands.iter().position(|stand| stand.kind == Kind::Empty).unwrap();
+fn nothing_goes_dark_where_nothing_can_be_reached() {
+    let (world, stands, mut globe) = globe(3);
+    let (id, _) = around(&world, &stands);
     let view = above(&globe, id);
-    let marks = Marks { hits: vec![id], side: 1, ..Marks::default() };
-    let paint = |globe: &mut Globe, still| globe.paint(view, FRAME, 0., false, still);
-    let flat = paint(&mut globe, false);
-    globe.show(stands.clone(), marks.clone());
-    let half = paint(&mut globe, false);
-    assert!(!globe.step(0.05) && globe.changes());
-    assert!(globe.step(0.04) && !globe.changes());
-    let whole = paint(&mut globe, false);
-    assert!(flat != half && half != whole);
-    globe.show(stands.clone(), Marks::default());
-    assert!(paint(&mut globe, false) == flat, "down at once");
-    globe.show(stands, marks);
-    assert!(paint(&mut globe, true) == whole && !globe.changes(), "at once with less motion");
+    let (before, tiles) = seen(&mut globe, &stands, view, Marks::default());
+    let (after, _) = seen(&mut globe, &stands, view, Marks { chosen: Some(id), side: 1, ..Marks::default() });
+    let changed = before.iter().zip(&after).zip(&tiles).filter(|((was, is), _)| was != is);
+    let changed: Vec<_> = changed.map(|((_, is), tile)| (*is, *tile)).collect();
+    assert!(changed.len() > 50 && changed.iter().all(|change| *change == (Tone::Red, Some(id))));
+}
+
+#[test]
+fn the_lines_of_a_chosen_tile_get_thinner_and_end_long_before_its_middle() {
+    for room in [12., 20., 31., 60., 95.] {
+        for beat in 0..24 {
+            let lines = lines(room, Some(beat as f32 / 12.));
+            let ends = (0.27 * room).max(6.);
+            assert!(lines.iter().all(|line| line.end <= ends), "{room}, {beat}: {lines:?}");
+            // those that have left the border, from there inwards or the other way round
+            let mut free: Vec<_> = lines.into_iter().filter(|line| line.start > 0.).collect();
+            free.sort_by(|a, b| a.start.total_cmp(&b.start));
+            let thick = |line: &std::ops::Range<f32>| line.end - line.start;
+            assert!(free.iter().all(|line| thick(line) > 0.99), "{room}, {beat}: {free:?}");
+            for two in free.windows(2) {
+                assert!(
+                    thick(&two[0]) >= thick(&two[1]) && two[1].start - two[0].end > 0.9,
+                    "{room}: {two:?}"
+                );
+            }
+        }
+        let moves = (0..12).map(|beat| lines(room, Some(beat as f32 / 12.))).collect::<Vec<_>>();
+        assert!(moves.windows(2).all(|two| two[0] != two[1]) && lines(room, None) == lines(room, None));
+    }
 }

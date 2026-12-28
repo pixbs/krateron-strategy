@@ -306,8 +306,6 @@ pub struct Tile {
     pub mid: Vec3,
     /// 0 for nobody, else a side, 1 to 4.
     pub owner: u8,
-    /// So much higher than usual it stands, with all that it carries.
-    pub raised: f32,
 }
 
 /// Between two tiles, a line seen from far away.

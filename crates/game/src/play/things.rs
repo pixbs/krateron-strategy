@@ -106,8 +106,8 @@ mod tests {
     #[test]
     fn a_unit_goes_over_the_water() {
         let game = game(&format!("{BAY}\nlearnt red panels crossing\nstore 40 5 7"));
-        let rings = unit(88).marks(&game).rings;
-        assert!([45, 46, 47].iter().all(|far| rings.contains(far)));
+        let reach = unit(88).marks(&game).reach;
+        assert!([45, 46, 47].iter().all(|far| reach.contains(far)));
         for (from, way) in [(88, vec![88, 47]), (40, vec![40, 42, 88, 47])] {
             let mut before = game.state().clone();
             before.tiles[from].unit = before.tiles[88].unit.take();

@@ -625,7 +625,7 @@ impl Play {
         }
         stage.step(seconds, room, still);
         let mut marks = self.hand.marks(game);
-        marks.guarded = self.hand.guards(game, Some(what)).into_iter().map(|(at, _)| at).collect();
+        marks.reach = self.hand.guards(game, Some(what)).into_iter().map(|(at, _)| at).collect();
         self.ghost = Some((what, ghost(stage, game.state(), &with, &marks, room, still)));
         true
     }
@@ -794,7 +794,19 @@ impl Place for Play {
             return self.key(shared, key);
         }
         let Some(game) = &shared.save.playing else { return };
-        match self.hud.touch(&self.view(game), &zones, input) {
+        let touch = self.hud.touch(&self.view(game), &zones, input);
+        let tile = match input {
+            Input::Hover { x, y } | Input::Press { x, y, .. } | Input::Move { x, y, .. }
+                if touch == Touch::Past =>
+            {
+                let (x, y) = zones.pixel(x, y);
+                self.stage.as_ref().and_then(|stage| stage.under([x, y])?.tile)
+            }
+            _ => None,
+        };
+        let aim = self.hand.aims(game, tile);
+        self.changed |= std::mem::replace(&mut self.hand.aim, aim) != aim;
+        match touch {
             Touch::Tap(press) => self.press(shared, press),
             Touch::Held => {
                 if let (Input::Release { .. }, Some(press)) = (input, self.hud.refused()) {
@@ -893,6 +905,15 @@ impl Place for Play {
                 // The base itself flies there first.
                 for &(side, ends) in self.fled.iter().filter(|_| self.moving.is_none()) {
                     rival::way(picture, stage, side, ends, rival::STONES);
+                }
+                if let (Some(to), Some((from, side, _))) = (self.hand.aim, self.hand.unit(game)) {
+                    rival::trail(
+                        picture,
+                        stage,
+                        game.state(),
+                        side,
+                        &motion::way(game.state(), from, to, side),
+                    );
                 }
                 signs::draw(
                     picture,

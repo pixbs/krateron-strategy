@@ -294,9 +294,34 @@ pub(super) fn way(picture: &mut Picture, stage: &Stage, side: Side, ends: [TileI
             let (low, high) = (between(from, to), between(high_from, high_to));
             (low + (high - low) * t * (1.0 - t) + 0.5).floor() as i32
         });
-        picture.fill(x - 2, y - 2, 5, 5, Tone::Night);
-        picture.fill(x - 1, y - 1, 3, 3, Tone::side(side as u8));
+        stone(picture, [x, y], side);
     }
+}
+
+/// The same along these tiles, on the ground.
+pub(super) fn trail(picture: &mut Picture, stage: &Stage, state: &State, side: Side, way: &[TileId]) {
+    let spot = |at: &TileId| stage.at(*at, 0.5).map(|spot| spot.map(f64::from));
+    let spots: Vec<_> = way.iter().filter_map(spot).collect();
+    // Among the heads of a squad nobody finds a stone.
+    let squads: Vec<_> = way.iter().filter(|at| state.tiles[**at].unit.is_some()).filter_map(spot).collect();
+    let mut left = APART;
+    for ends in spots.windows(2) {
+        let [a, b] = [ends[0], ends[1]];
+        let long = (b[0] - a[0]).hypot(b[1] - a[1]);
+        while left < long {
+            let [x, y] = [0, 1].map(|i| a[i] + (b[i] - a[i]) * left / long);
+            if squads.iter().all(|squad| (squad[0] - x).hypot(squad[1] - y) >= 2.0 * APART) {
+                stone(picture, [x, y].map(|v| v.round() as i32), side);
+            }
+            left += APART;
+        }
+        left -= long;
+    }
+}
+
+fn stone(picture: &mut Picture, [x, y]: [i32; 2], side: Side) {
+    picture.fill(x - 2, y - 2, 5, 5, Tone::Night);
+    picture.fill(x - 1, y - 1, 3, 3, Tone::side(side as u8));
 }
 
 /// Where a command is seen.

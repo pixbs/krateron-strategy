@@ -87,8 +87,6 @@ pub(crate) fn signs(game: &Match, hand: &Hand, pressed: Option<Press>) -> Vec<Si
         signs.extend(ways.fight.iter().map(target));
         // Before a unit can be raised its rank is not spoken of.
         if allows(&[Purchase::Rank2, Purchase::Rank3]) {
-            let own_rank = state.tiles[at].unit.map(|unit| own(rank(unit.rank), Moves::Not)(&at));
-            signs.extend(own_rank);
             // Nor is rank 3 where it cannot be had.
             let known = |(_, need): &&(TileId, Option<Rank>)| {
                 *need != Some(Rank::Three) || allows(&[Purchase::Rank3])
@@ -114,7 +112,10 @@ pub(crate) fn signs(game: &Match, hand: &Hand, pressed: Option<Press>) -> Vec<Si
     let guarded = |at: &TileId| guards.iter().any(|(guarded, _)| guarded == at);
     let lamps = answers.useful.units.iter().filter(|at| !dark.contains(at) && !guarded(at));
     signs.extend(dark.iter().filter(free).map(own("dark", Moves::Flickers)));
-    signs.extend(lamps.filter(free).map(own("lamp", Moves::Hops)));
+    // What calls elsewhere is still while something is chosen.
+    if hand.chosen.is_none() {
+        signs.extend(lamps.filter(free).map(own("lamp", Moves::Hops)));
+    }
     signs.extend(guards.iter().map(|(at, need)| own(asks(*need), Moves::Not)(at)));
     if hand.chosen.is_none() {
         let bases = answers.useful.bases.iter().filter(|at| !signs.iter().any(|sign| sign.at == **at));

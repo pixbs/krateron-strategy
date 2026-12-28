@@ -230,12 +230,9 @@ impl Stage {
         let turned = Marks {
             chosen: marks.chosen.map(|id| self.places[id]),
             named: marks.named.map(|id| self.places[id]),
-            rings: place(&marks.rings),
+            reach: place(&marks.reach),
+            aim: marks.aim.map(|id| self.places[id]),
             side: marks.side,
-            hits: place(&marks.hits),
-            guarded: place(&marks.guarded),
-            theirs: place(&marks.theirs),
-            stones: place(&marks.stones),
             realm: place(&marks.realm),
             flash: place(&marks.flash),
             idle: self.idle.iter().filter(|id| runs(id)).map(|id| self.places[*id]).collect(),
@@ -244,7 +241,10 @@ impl Stage {
         // At the rim or behind another city nobody finds the base that a key has chosen.
         let base = marks.chosen.is_some_and(|id| {
             let named = self.wanted == [[self.places[id]]];
-            named && !marks.realm.is_empty() && state.tiles[id].cover == Cover::Base
+            // a unit on it that can go is chosen itself
+            named
+                && state.tiles[id].cover == Cover::Base
+                && state.tiles[id].unit.is_none_or(|unit| unit.acted)
         });
         self.control.well = base.into();
         if let Some(unit) = turned.chosen.filter(|_| !base && chosen.is_some() && chosen != self.chosen) {
@@ -252,8 +252,7 @@ impl Stage {
             let rests = self.rests();
             let seen = self.room.is_some() && self.clear(rests, &[unit]) == Some(rests);
             let his = |id: &&TileId| state.tiles[**id].side.is_some_and(|side| side as u8 + 1 == marks.side);
-            let theirs = marks.theirs.iter().filter(|id| !his(id));
-            let takes = marks.rings.iter().chain(&marks.hits).chain(theirs).map(|id| self.places[*id]);
+            let takes = marks.reach.iter().filter(|id| !his(id)).map(|id| self.places[*id]);
             let all = [unit].into_iter().chain(takes).collect();
             self.wanted = if seen { Vec::new() } else { vec![all, vec![unit]] };
         }
@@ -879,9 +878,9 @@ fn behind() -> Box<dyn Place> {
     let game = Match::start(&level);
     let mut stage = Stage::new(game.state());
     let unit = game.state().tiles.iter().position(|tile| tile.unit.is_some()).unwrap_or(0);
-    let rings = game.answers().ways(unit).map_or(Vec::new(), |ways| [&ways.claim[..], &ways.fight].concat());
+    let reach = game.answers().ways(unit).map_or(Vec::new(), |ways| [&ways.claim[..], &ways.fight].concat());
     stage
-        .show(game.state(), &Marks { chosen: Some(unit), rings, side: PLAYER as u8 + 1, ..Marks::default() });
+        .show(game.state(), &Marks { chosen: Some(unit), reach, side: PLAYER as u8 + 1, ..Marks::default() });
     Box::new(Planets(vec![(stage, Room::of)]))
 }
 
@@ -1280,21 +1279,21 @@ mod tests {
     fn a_unit_behind_a_base_comes_into_sight() {
         let state = behind();
         let unit = state.tiles.iter().position(|tile| tile.unit.is_some()).unwrap();
-        let rings = neighbours(3, unit).to_vec();
+        let reach = neighbours(3, unit).to_vec();
         let mut stage = Stage::new(&state);
         stage.step(0., room(), true);
         let before = stage.control.view();
         let here = |stage: &Stage| {
-            let tiles: Vec<usize> = rings.iter().chain([&unit]).map(|id| stage.places[*id]).collect();
+            let tiles: Vec<usize> = reach.iter().chain([&unit]).map(|id| stage.places[*id]).collect();
             stage.globe.clear_view(&stage.control, room().frame, &tiles)
         };
         assert_ne!(here(&stage), Some(before), "something is hidden at first");
-        stage.show(&state, &Marks { chosen: Some(unit), rings: rings.clone(), side: 1, ..Marks::default() });
+        stage.show(&state, &Marks { chosen: Some(unit), reach: reach.clone(), side: 1, ..Marks::default() });
         assert!(stage.step(0., room(), true));
         assert_eq!(here(&stage), Some(stage.control.view()), "nothing is hidden any more");
         // Chosen still: the hand may turn it away.
         stage.control.jump(before);
-        stage.show(&state, &Marks { chosen: Some(unit), rings, side: 1, ..Marks::default() });
+        stage.show(&state, &Marks { chosen: Some(unit), reach, side: 1, ..Marks::default() });
         stage.step(0., room(), true);
         assert_eq!(stage.control.view(), before);
     }
@@ -1304,7 +1303,7 @@ mod tests {
         // A rival's base beside it, and a unit on it that is done.
         let first = "planet 2\nland 0-41\nsides red blue\nred 6\nblue 1\nbase 6 1\nred rank1 6!";
         let state: State = first.parse().unwrap();
-        let marks = Marks { chosen: Some(6), realm: vec![6], side: 1, ..Marks::default() };
+        let marks = Marks { chosen: Some(6), side: 1, ..Marks::default() };
         for lon in (-180..180).step_by(30) {
             let mut stage = Stage::new(&state);
             stage.step(0., room(), true);
@@ -1340,8 +1339,8 @@ mod tests {
                 if stage.globe.clear_view(&stage.control, room().frame, &[place]) != Some(before) {
                     continue;
                 }
-                let rings = neighbours(state.n, unit).to_vec();
-                stage.show(state, &Marks { chosen: Some(unit), rings, side: 1, ..Marks::default() });
+                let reach = neighbours(state.n, unit).to_vec();
+                stage.show(state, &Marks { chosen: Some(unit), reach, side: 1, ..Marks::default() });
                 stage.step(0., room(), true);
                 assert_eq!(stage.control.view(), before, "level {number}");
             }

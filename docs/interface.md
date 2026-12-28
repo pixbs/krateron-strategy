@@ -131,7 +131,7 @@ All numbers here are pixels of the picture, unless they say otherwise. Names in 
 |---|---|---|
 | `lamp`, a stone of the side's light | this unit can do something useful | hops |
 | `ore` over a base | this base can buy something useful | hops |
-| `rank-1` to `rank-3` | rank of the chosen unit: the head of a squad, a disc in the side's colour with one, two or three lines. On keys, `key-rank-1` to `key-rank-3`, it is of one tone and the lines are cut out. Two lines never stand without the disc: that is the pause. | no |
+| `rank-1` to `rank-3` | in the small scenes a rank: the head of a squad, a disc in the side's colour with one, two or three lines. On keys, `key-rank-1` to `key-rank-3`, it is of one tone and the lines are cut out. Two lines never stand without the disc: that is the pause. | no |
 | `need-2`, `need-3` | over a tile the chosen unit gets to and cannot enter: a lock of night with an edge of snow, and on it the two or three lines of the rank it needs. No head and no side's colour: that would be a unit | no |
 | `target`, a ring with a dot and four marks | a tap takes something of the rival | hops |
 | `link` | this claim joins two own realms | no |
@@ -145,16 +145,16 @@ All numbers here are pixels of the picture, unless they say otherwise. Names in 
 
 | Mark | Drawn as |
 |---|---|
-| Raised: a claim | the tile and all that stands on it 4 units higher, on walls of basalt; a rim 3 wide in the side's colour just inside its edge |
-| Sight: an attack | the same, and from the middle of each edge a tick of the same red, 3 wide, a third of the way to the middle of the tile. `target` over it |
-| Frame: own land to walk to | the six corners in shade, 1 wide, 2.4 units inside the edge |
-| Frame in his colour: where a rival's chosen unit can go | the same corners in the colour of his side. Nothing rises |
-| Guarded | the tile stays down, lines of shade across it, 2.4 units apart. Over it `need-2` or `need-3`: what it would need |
-| Chosen, or the key that chooses it is under the finger or the pointer | two thin rings of night |
-| The chosen realm | its border 3 wide instead of 1 |
+| Chosen: a unit, a base, an own tile, a tower | hexagon lines in the colour of the side leave the border and go inwards, thinner and thinner, a gap of a pixel or little more between them, none after about a quarter of the way to the middle. 2 pixels of the border always have the colour. One pixel beside a figure stays free |
+| Where it can go | the tiles stay as they are, flat, edge to edge, one outline 3 wide in the side's colour around all of them and the chosen one. One line of glacier where two of them meet, their border where two sides meet. `target` over what a tap takes |
+| Everywhere else | the whole tile one step darker, with all that stands on it: snow and frost turn steel, pale, glacier and steel turn shade, shade turns dusk, dusk night. The colours of the sides stay. Over a closed tile `need-2` or `need-3`. Can it go nowhere, nothing is dark |
+| Under the pointer or a finger that is down, where it can go | a line within the border, a fifth of the way to the middle, and the stones of a rival's move along the way, tile by tile |
+| Where a rival's chosen unit can go, what an own tower guards | the same as for an own unit, for the rival in his colour |
+| The key that chooses it is under the finger or the pointer, the keyboard is on it | two thin rings of night |
+| Tiles that a rival has just taken | their border 3 wide instead of 1 |
 | Corners of white tiles | three ticks of glacier, 2.6 units long, where three tiles meet. Only near |
 
-Tried and left out: the whole tile in the side's colour. It hides what stands there and reads as own land already.
+Tried and left out: tiles that stand up, each with its rim, for they did not hang together. Light around the squad. The whole tile in the side's colour. It hides what stands there and reads as own land already.
 
 **Towers**: a shaft on low steps, one ring of the side's light around it. High tower: twice as high, two rings. One ring more stops one rank more.
 
@@ -204,10 +204,10 @@ Phone and desktop for each. Tablet: [turn](interface/turn-tablet.png).
 | Free play [phone](interface/free-phone.png) [desktop](interface/free-desktop.png), scene `free` | open since The stolen base. The planet turns in space, where the map has the one that is near. Its number on the plate. Above the main keys five more: Size 4 to 6, Rivals 1 to 3, Sharp 1 to 3, each with its figure as its sign, New, Find. Lying, the fifth is as wide as two. Main keys: Map, Play | Size, Rivals, Sharp: the next step, after the last the first again. What was not won yet is passed over. New, or the planet: another one. Find: type a number. Play: the match, day comes from the planet |
 | Number of a planet [phone](interface/free-number-phone.png) [desktop](interface/free-number-desktop.png), scene `free-number` | the digits so far, a line for each that is missing. The plate says what the next one is. Ten keys, 1 to 9 and 0, upright in two lines of five. Night: no number can go on with it, or a planet has to be won first. Main keys: Back, Undo | a digit: typed. With the seventh the planet is there. One that is not there yet: it shakes, and the plate says which planet gives it. Undo: the last digit is gone. Back: to the planet that was there |
 | Turn, nothing chosen [phone](interface/turn-phone.png) [desktop](interface/turn-desktop.png) | goal, store, pause. A key for each unit that can act, each base that can buy, and `Build` if only land can. End turn, and Undo if there is something to undo | a key: that is chosen, and the planet turns there if it is out of sight. A unit, a base, an own empty tile: chosen. The goal: said in words. Drag: turns the planet |
-| Unit chosen [phone](interface/match-phone.png) [desktop](interface/match-desktop.png) | raised tiles, sights, frames, guarded tiles, the plate, rank up with its price | raised or framed: goes there. Key: rank up. Guarded or too far: the plate says why. Anywhere else: nothing chosen |
+| Unit chosen [phone](interface/match-phone.png) [desktop](interface/match-desktop.png) | the chosen tile, where it can go, all else dark, locks, the plate, rank up with its price | a bright tile: goes there. Key: rank up. Guarded or too far: the plate says why. Anywhere else: nothing chosen |
 | Own empty tile chosen [phone](interface/build-phone.png) [desktop](interface/build-desktop.png) | the plate, up to three keys: tower, panels, drill | key: bought, it stands there at once. While one is held or under the pointer its ghost stands on the tile, tones "out", and the plate says what it does |
-| Own tower chosen | the plate, the tiles it guards hatched, the key High tower | key: bought |
-| Base chosen, too dear [phone](interface/dear-phone.png) [desktop](interface/dear-desktop.png) | the plate, raised tiles if there is ore, the key Unit | a raised tile: a unit is bought there, and it is chosen at once. Key: it stays pressed, and the base is raised too. The base again: nothing chosen. Too dear: the key shakes, the plate says what is missing |
+| Own tower chosen | the plate, the tiles it guards bright, the key High tower | key: bought |
+| Base chosen, too dear [phone](interface/dear-phone.png) [desktop](interface/dear-desktop.png) | the plate, bright tiles if there is ore, the key Unit | a bright tile: a unit is bought there, and it is chosen at once. Key: it stays pressed, and the base is one of them too. The base again: nothing chosen. Too dear: the key shakes, the plate says what is missing |
 | A purchase leaves a unit dark [phone](interface/dark-phone.png) [desktop](interface/dark-desktop.png) | `dark` over each unit that will go, the plate says how many. Nothing chosen: the same | still allowed |
 | Nothing left to do [phone](interface/done-phone.png) [desktop](interface/done-desktop.png) | End turn is white, the row is empty | End turn |
 | The goal is met [phone](interface/goal-phone.png) [desktop](interface/goal-desktop.png) | the key Win, the only white one. End turn stays where it is. Own land lights up. The plate says so until the first own action, not again in this match: [two turns later](interface/goal-on-phone.png), [desktop](interface/goal-on-desktop.png) | Win: the match is won. End turn: plays on |
@@ -228,7 +228,7 @@ Phone and desktop for each. Tablet: [turn](interface/turn-tablet.png).
 - After 8 s without a tap or two wrong taps the last word of the ring stands on the plate, until the next tap.
 - Pause, upright: two rows of three, the settings above. Lying: one column, short words two in a row. On the map Guide stands beside Map, lying above it.
 - A key is never smaller than a finger, 44 × 44 CSS pixels. Everywhere no key is, drag, wheel and two fingers move the planet. On pause: 44 × 44 CSS pixels.
-- Keys: Esc pause, Space end, Backspace undo, arrows turn the planet, M the whole planet and back, Tab goes through tiles that are raised, framed or have a sign, then through keys, Enter taps. First steps is won so in a test. The ring: Enter or Space goes on. On the skills: arrows go through the tree, Enter learns, Esc goes back. On the map: arrows go to the next galaxy or planet, on a planet that is near they turn it. Enter does what the main key does, H plays hard, Esc and Backspace go out, from the galaxies to the title.
+- Keys: Esc pause, Space end, Backspace undo, arrows turn the planet, M the whole planet and back, Tab goes through tiles that are bright or have a sign, then through keys, Enter taps. First steps is won so in a test. The ring: Enter or Space goes on. On the skills: arrows go through the tree, Enter learns, Esc goes back. On the map: arrows go to the next galaxy or planet, on a planet that is near they turn it. Enter does what the main key does, H plays hard, Esc and Backspace go out, from the galaxies to the title.
 
 ## Motion
 
@@ -242,7 +242,7 @@ Only whole pixels, no blur, no fade. 12 pictures a second for what lives, up to 
 | Too dear and tapped | to the side by 2, −2, 2, −2, 1, −1, 40 ms each | `shake` |
 | Lamp, ore, target | 1, 2, 2, 1 pixels up, then 7 pictures still: once a second. Tile × 5 pictures apart, so they do not hop together. | `hop` |
 | `dark` | away in pictures 3 and 5 of 12 | |
-| A tile is raised | 2 units with the next picture, 4 after 83 ms, all together. Down at once | |
+| Chosen | after 0.8 s a line lies where the one before it lay. Less motion: they stand still | |
 | A match opens | on the whole planet, and the keys flap in | |
 | Somebody speaks | the figure rises from the edge, then the plate stands there and the letters come. It sinks into the edge again. The keys are away | `rise`, `sink` |
 | The map | a flight to a planet 700 ms, to a sun or all galaxies 800 ms, slow at both ends. A match opens and closes with the light of day, a disc of glacier that grows from the planet or shrinks to it, 600 and 400 ms | `flap` for the keys |
