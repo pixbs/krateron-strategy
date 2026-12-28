@@ -289,7 +289,7 @@ fn tojinbo(turns: u32) -> (Level, Match) {
     level.first.goal = Goal::Land { percent: 60, turns };
     let mut game = Match::start(&level);
     // So late that each turn more costs points.
-    (0..12).for_each(|_| pass(&mut game));
+    (0..level.par.unwrap()).for_each(|_| pass(&mut game));
     let me = Rival { side: PLAYER, hostility: 0, logic: Logic::Greedy };
     let mut mind = Mind::new(game.state(), me, 5);
     while !forecast(game.state()).wins {

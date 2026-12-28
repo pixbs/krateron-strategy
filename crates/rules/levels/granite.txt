@@ -1,93 +1,118 @@
 # Granite, the desert fortress. The form of the lines: `map.txt`.
+# 40: a wall of two towers with a gap at one end. 44: a ring around a sea, walls on the wide way, none on the thin one.
+# 41: three high towers eat 9 energy a turn. The land they guard gives 7: who holds the rest puts them out.
+checked
+say begin commander calm: Good morning. We have built walls for a hundred years.
+say begin commander low: Nobody has ever come.
+say begin commander worried: Would you attack us, please? A real attack, with everything you have.
+say begin hood glad: I like him.
+say loss commander surprised: Already? Please come back tomorrow.
 
 level 40 The outer wall
 gives tower
 coins 1
-par 8
+par 10
 was 6
-card Blue sits behind a tower.|Rank 2 walks past it.
-say start A tower guards its tile and those beside it. Rank 1 stays out.
-say win Now you can hide too. Each tower costs more than the last.
+card Walls all along, one gap.|Find it, and you are inside.
+race blue fortress
+say start commander glad: The outer wall. Do not mind the one with the notepad.
+say start ring thinking: A tower guards its tile and those beside it. Look for a gap.
+say claim commander glad: Wonderful. Write that down.
+say win commander glad: Page one is full. Could you do it again, but slower?
+say win ring calm: No.
 planet 4
 allow unit
 skills red rank2 panels drill
-skills blue tower
 learnt red rank2
-learnt blue tower
-spread 10
+spread 0
 goal land 60 turns 3
 stock red 9 8
 stock blue 3 8
 rival blue short hostility 40
-land 1-3 5-13 15-17 19-24 26 29 32 36 39 45-46 55 68
-red 10 12-13
-blue 1-3 15-17 19-23
-base 12 17
-spires 32 46
-tower 2
-red rank1 10 13
-blue rank1 16 20
+land 0-13 15-16 19-20 22-26 29 35-36 39 45 55 58-62 65 148
+red 25-26 35-36 39
+blue 2-4 7-8 10-11 13 22 24 61
+base 4 39
+tower 2 10
+red rank1 25 35
+blue rank1 3
+hard skills blue rank2
+hard stock red 7 8
 hard stock blue 5 8
-hard par 9
+hard par 15
 
 level 44 The back door
 coins 2
-par 17
+par 10
 was 14
-card A ring around a sea.|One wide way, one thin.
-say start He comes over the wide way. The thin one is yours to close.
-say win Both ways are yours, the wide one and the thin one.
+card Walls guard the wide way in.|Nobody guards the thin one.
+race blue fortress
+say start commander worried: Wait. The walls are on the other side. There is nothing here to attack.
+say start ring thinking: That is why we came. He wants a real attack, and this side is open.
+say start hood glad: I always take the back door.
+say falls commander surprised: Is that allowed?
+say win commander low: A hundred years of walls. And all of them at the front.
+say win ring calm: Now you know where the next one has to go.
+say win commander glad: Work for another hundred years. Thank you.
 planet 5
 allow unit
 skills red rank2 panels drill
-skills blue rank2 tower
 learnt red rank2
-learnt blue rank2 tower
-spread 10
+spread 0
 goal land 60 turns 3
-stock red 8 8
-stock blue 5 8
+stock red 10 8
+stock blue 4 8
 rival blue greedy hostility 40
-land 0-3 6 9 14 17-32 36-37 41-42 45-46 48 50 77 81-87 93-95 97-107 164 183 222-223 225-227 229-233
-red 26-28 30-31
-blue 97-98 100-101 103
-base 27 101
-tower 14
-spires 0 20 32 50 84 93 183
-red rank1 28
-blue rank1 97-98
-hard skills blue rank2 panels crossing tower
-hard learnt blue rank2 panels crossing tower
-hard stock blue 1 8
-hard par 21
+land 0-1 4-5 10 14 17-19 21-23 26-28 30-36 41 45 51 66-68 85 88 90-92 96-97 100-101 103 224
+red 0-1 21 36 51
+blue 4-5 10 14 33-35 88 90-92 96-97 100
+base 0 96
+tower 35 88
+red rank1 21 51
+blue rank1 90
+hard skills blue rank2
+hard learnt blue rank2
+hard stock red 8 8
+hard stock blue 3 8
+hard par 15
 
 level 41 The heart
 gives high
 coins 1
-par 11
+par 16
 was 19
-card High towers stop rank 2.|Go around them.
-say start A high tower stops all but rank 3. But a tower takes no land. You do.
-say win High tower. Put it where he always comes.
+card High towers eat energy.|The panels outside feed them.
+race blue fortress
+say start commander calm: The heart of the fortress. Nobody has ever stood in there.
+say start commander worried: Are you rested? Did you sleep well? I want this to be fair.
+say start ring calm: He means you. I think you are ready.
+say start ring thinking: A high tower stops all ranks, but eats 3 energy. Without the panels it goes out.
+say win commander glad: You are in. This is the best day in a hundred years.
+say win commander calm: I have a few questions. This is page one of ninety.
+say win hood alarm: Run.
+say win ring calm: One question. Ask the one who took your walls.
+say win commander thinking: Which wall did you like best?
+say win hood calm: Not a word. That is normal.
+say win commander glad: Speechless. Write that down.
 planet 4
 allow unit
-skills red rank2 panels drill tower
-skills blue tower high
-learnt red rank2 tower
-learnt blue tower high
-spread 10
-goal land 60 turns 3
-stock red 6 5
-stock blue 14 8
+skills red rank2 panels drill
+skills blue rank2
+learnt red rank2
+spread 0
+goal land 72 turns 3
+stock red 12 8
+stock blue 7 3
 rival blue greedy hostility 40
-land 1-2 5-7 9-23 51-52 55-63 65-66 68-70 148
-red 9-10 12-13
-blue 1-2 16-17 19-23
-base 12 17
-spires 52 69
-high 2 19
-red rank1 10
-blue rank1 16 20
-hard high 2 19 23
-hard stock blue 16 8
-hard par 12
+land 1-2 4-5 7-10 12-13 15-17 20-22 24-26 29 32 35-36 39-40 42 45-46 55 58 60-61 65 68
+red 25 35 39-40 42
+blue 1-2 4-5 7-10 15-16 20 22 24
+base 2 39
+panels 4 9 16
+high 1 7 22
+red rank1 25 35 42
+blue rank1 20 8
+hard learnt blue rank2
+hard stock red 11 8
+hard stock blue 8 3
+hard par 28
