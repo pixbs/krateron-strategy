@@ -130,7 +130,15 @@ pub(crate) struct View<'a> {
     /// The key in hand while its tile is still looked for.
     pub buying: Option<Purchase>,
     pub way: Way,
+    /// The keys of this turn as they came, for each keeps its place until the turn ends.
+    pub kept: [Option<Press>; MOST],
 }
+
+/// So many keys have a place in the row of a match, lying.
+pub(crate) const MOST: usize = 12;
+/// Milliseconds a key stands there before it takes a finger: who taps on through a talk, or taps twice, does not
+/// press what he has not seen. For the keys that pay, end a turn or take one back it is twice that.
+const SEEN: f64 = 300.0;
 
 /// What a tap on a key asks for.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -172,11 +180,13 @@ struct Stand {
     /// For people who do not see it.
     name: &'static str,
     press: Press,
+    /// It is done, only its place is left.
+    gone: bool,
 }
 
 impl Stand {
     fn new(sign: &'static str, name: &'static str, press: Press) -> Self {
-        Self { sign, word: name.into(), form: Form::Beside, look: Look::Ready, name, press }
+        Self { sign, word: name.into(), form: Form::Beside, look: Look::Ready, name, press, gone: false }
     }
 
     /// With its sign above the word.
@@ -336,7 +346,7 @@ impl View<'_> {
                     Loss::Land => (lost.land.len(), ["tile", "tiles"], "Land lost"),
                     Loss::Bases => (lost.bases.len(), ["base", "bases"], "Base moved"),
                 };
-                let word = format!("{count} {}", if count == 1 { one } else { many });
+                let word = format!("-{count} {}", if count == 1 { one } else { many });
                 more.extend((count > 0).then(|| Stand::thing("rubble", word, name, Press::Look(loss))));
             }
         }
@@ -346,6 +356,32 @@ impl View<'_> {
         row.truncate(most - more.len());
         row.extend(more);
         row
+    }
+
+    /// The same, each where it stood before in this turn. What is done leaves its place free.
+    fn placed(&self, most: usize) -> Vec<Stand> {
+        let mut now = self.things(most);
+        if now.is_empty() {
+            return now;
+        }
+        let mut row = Vec::new();
+        for press in self.kept.into_iter().flatten() {
+            let at = now.iter().position(|stand| stand.press == press);
+            let free = Stand { gone: true, ..Stand::thing("", "", "", press) };
+            row.push(at.map_or(free, |at| now.remove(at)));
+        }
+        row.append(&mut now);
+        while row.len() > most {
+            let free = row.iter().position(|stand| stand.gone).expect("there are no more things than places");
+            row.remove(free);
+        }
+        row
+    }
+
+    /// What `kept` is from now on.
+    pub fn keeps(&self, zones: &Zones) -> Option<[Option<Press>; MOST]> {
+        let row = (self.own_turn() && self.chosen.is_none()).then(|| self.keys(zones).row)?;
+        (!row.is_empty()).then(|| std::array::from_fn(|at| row.get(at).map(|stand| stand.press)))
     }
 
     /// Whether nothing is left that calls.
@@ -363,7 +399,7 @@ impl View<'_> {
         }
         let row = match self.chosen {
             Some(chosen) => self.purchases(chosen),
-            None => self.things(if zones.upright { 7 } else { 12 }),
+            None => self.placed(if zones.upright { 7 } else { MOST }),
         };
         let wins = self.game.answers().forecast.wins;
         let win = wins.then(|| Stand { look: Look::Next, ..Stand::new("win", "Win", Press::Win) });
@@ -381,7 +417,12 @@ impl View<'_> {
     /// Where a finger hits a key.
     #[cfg(test)]
     pub fn hits(&self, zones: &Zones) -> Vec<(Press, Place)> {
-        self.keys(zones).laid(zones).into_iter().map(|(stand, place)| (stand.press, place)).collect()
+        self.keys(zones)
+            .laid(zones)
+            .into_iter()
+            .filter(|(stand, _)| !stand.gone)
+            .map(|(stand, place)| (stand.press, place))
+            .collect()
     }
 
     fn draw_goal(&self, picture: &mut Picture, zones: &Zones) {
@@ -483,6 +524,8 @@ pub(crate) struct Hud {
     /// A key that shakes, and for how many milliseconds.
     shaken: Option<(Press, f64)>,
     flaps: Flaps<Option<Press>>,
+    /// The keys that stand there, and since when.
+    since: Vec<(Press, f64)>,
     /// Milliseconds.
     now: f64,
 }
@@ -504,13 +547,29 @@ impl Hud {
         let keys = view.keys(zones);
         let mut wanted = vec![None; 3 + keys.row.len()];
         for (i, stand) in keys.main.iter().rev().chain(&keys.win).chain(&keys.row).enumerate() {
-            wanted[number(i, &keys)] = Some(stand.press);
+            wanted[number(i, &keys)] = (!stand.gone).then_some(stand.press);
         }
         // Nothing is under the pointer any more if another key stands there.
         self.over = self.over.filter(|over| *over == Press::Pause || wanted.contains(&Some(*over)));
+        let since = |press: Press| {
+            let known = self.since.iter().find(|(last, _)| *last == press);
+            known.copied().unwrap_or((press, self.now))
+        };
+        self.since = wanted.iter().flatten().copied().map(since).collect();
+        let fresh = self.since.iter().any(|(press, _)| self.is_fresh(*press));
         self.flaps.turn(self.now, still, wanted);
         self.shaken = self.shaken.map(|(press, ms)| (press, ms + seconds * 1000.0)).filter(|s| s.1 < 240.0);
-        self.flaps.moves(self.now) || self.shaken.is_some()
+        self.flaps.moves(self.now) || self.shaken.is_some() || fresh
+    }
+
+    /// Nobody can have seen this key yet.
+    fn is_fresh(&self, press: Press) -> bool {
+        let long = if matches!(press, Press::End | Press::Undo | Press::Win | Press::Buy(_)) {
+            2.0 * SEEN
+        } else {
+            SEEN
+        };
+        self.since.iter().any(|(last, since)| *last == press && self.now < since + long)
     }
 
     /// The goal, the store and the pause sign.
@@ -527,6 +586,9 @@ impl Hud {
     pub fn draw_keys(&self, picture: &mut Picture, view: &View, zones: &Zones) {
         let keys = view.keys(zones);
         for (i, (stand, [x, y, width, height])) in keys.laid(zones).into_iter().enumerate() {
+            if stand.gone {
+                continue;
+            }
             let held = self.held.is_some_and(|(_, press, on)| on && press == stand.press);
             let touch = match () {
                 () if held => Held::Pressed,
@@ -573,6 +635,9 @@ impl Hud {
             Input::Press { id, x, y } => {
                 self.over = None;
                 let Some((press, _)) = under(x, y) else { return Touch::Past };
+                if self.is_fresh(press) {
+                    return Touch::Held;
+                }
                 self.held = self.held.or(Some((id, press, true)));
                 Touch::Held
             }
@@ -617,7 +682,7 @@ impl Hud {
         if !keys.is_empty() {
             keys.rotate_left(1);
         }
-        let keys = keys.into_iter().filter(|(stand, _)| !matches!(stand.press, Press::Go(_)));
+        let keys = keys.into_iter().filter(|(stand, _)| !stand.gone && !matches!(stand.press, Press::Go(_)));
         let control =
             |(stand, place): (&Stand, _)| Control { name: stand.name.into(), place, on: stand.on() };
         let mut controls: Vec<Control> = keys.map(control).collect();
@@ -650,7 +715,7 @@ fn under(view: &View, zones: &Zones, (x, y): (i32, i32)) -> Option<(Press, bool)
         (left..left + width).contains(&x) && (top..top + height).contains(&y)
     };
     let keys = view.keys(zones);
-    let key = keys.laid(zones).into_iter().find(|(_, place)| inside(*place));
+    let key = keys.laid(zones).into_iter().find(|(stand, place)| !stand.gone && inside(*place));
     let pause = (view.runs() && inside(finger(pause(zones), zones.points))).then_some((Press::Pause, true));
     key.map(|(stand, _)| (stand.press, stand.on())).or(pause)
 }
@@ -740,6 +805,7 @@ mod tests {
     #[test]
     fn a_key_that_is_too_dear_shakes_and_does_nothing_else() {
         let mut game = scene("dear");
+        game.frame(1.0);
         let (before, controls) = (game.picture().clone(), game.controls());
         let unit = controls.iter().find(|control| control.name == "Unit").unwrap();
         assert!(!unit.on);
@@ -759,7 +825,7 @@ mod tests {
     fn a_tap_says_what_it_asks_for() {
         let more = "red 39\ntower 6\nallow unit rank2 rank3 panels drill tower high";
         let game = game(&red_and_blue("12 7", READY, more).replace("panels 6\n", ""), Some(38));
-        let view = |chosen| View { game: &game, chosen, buying: None, way: Way::Open };
+        let view = |chosen| View { game: &game, chosen, buying: None, way: Way::Open, kept: [None; MOST] };
         let (nothing, view, land, tower) = (
             view(None),
             view(Some(Chosen::Tile(40))),
@@ -792,7 +858,13 @@ mod tests {
         let levels = campaign();
         let names = |level: usize, chosen: fn(&Match) -> Chosen| {
             let game = Match::start(&levels[level - 1]);
-            let view = View { game: &game, chosen: Some(chosen(&game)), buying: None, way: Way::Open };
+            let view = View {
+                game: &game,
+                chosen: Some(chosen(&game)),
+                buying: None,
+                way: Way::Open,
+                kept: [None; MOST],
+            };
             let controls = Hud::default().controls(&view, &Zones::new(&PHONE));
             let first = |control: Control| control.name.split(' ').next().unwrap().to_owned();
             controls.into_iter().map(first).collect::<Vec<_>>()
@@ -818,7 +890,7 @@ mod tests {
     fn the_end_of_the_turn_is_the_next_step_when_nothing_is_left() {
         let look = |ore: i32, units: &str| {
             let game = game(&red_and_blue(&format!("{ore} 7"), units, "allow unit"), None);
-            let view = View { game: &game, chosen: None, buying: None, way: Way::Open };
+            let view = View { game: &game, chosen: None, buying: None, way: Way::Open, kept: [None; MOST] };
             let keys = view.keys(&Zones::new(&PHONE));
             (keys.row.len(), keys.main.last().unwrap().look)
         };

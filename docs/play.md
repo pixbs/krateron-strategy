@@ -44,7 +44,7 @@ How they are drawn: `docs/interface.md`, "Marks on the ground". Picture: [phone]
 
 | Moment | On the planet | In the interface |
 |---|---|---|
-| The ring speaks | The planet turns to what it speaks of. Nothing hops | Keys are away. It stands at the left, its words beside it. A tap shows all letters, the next one goes on |
+| The ring speaks | The planet turns to what it speaks of. Nothing hops | Keys are away. It stands at the left, its words beside it. A tap shows all letters, the next one goes on. In the middle of a turn a tap on a tile sends it away and counts for the tile |
 | Nothing chosen | Over what is ready something hops, all else is still | End turn is quiet. A key for each unit that can act and each base that can buy, with its ore where there are several, `Build` if only land can. A tap on one chooses it |
 | A unit chosen | Two rings of night around it. Raised, sight, frame, guarded | Its name and one line. One key: rank up, with the price |
 | A base chosen | The realm gets its outline | Its name and one line. One key: unit, with the price. The tiles it may stand on are raised at once. A tap on one buys it. The base is one of them only after a tap on the key, so that two quick taps buy nothing |
@@ -89,7 +89,7 @@ Until 2026-12-27 a match was played at Near from 62° above the ground. The appr
 | Moment | The camera |
 |---|---|
 | A match opens | On the whole planet, and it stays there |
-| The own turn | Still. It moves for a drag, for a chosen thing that is out of sight, and for the count on End. Then only as far as it must, and as near as before. On the whole planet a tap on a tile under 44 points comes nearer first |
+| The own turn | Still. It moves for a drag, for a chosen thing that is out of sight, and for the count on End. Then only as far as it must, and as near as before. On the whole planet a tap on a tile under 44 points comes nearer first, once, and not if what is chosen can go there |
 | The rival's turn | As near as the player was. It turns to this move and to the next one, if both fit in one picture. It goes out only for a move that does not fit, and comes no nearer until the side is done |
 | The ring names a place | Goes there |
 | Two fingers, the wheel | Free between the whole planet and the nearest |

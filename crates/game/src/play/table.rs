@@ -280,7 +280,7 @@ fn the_first_planet_is_won_with_keys_and_a_finger() {
         let mut table = Table::on(screen, None, Play::start(31, false));
         let zones = Zones::new(&screen);
         while table.won(31).is_none() && table.taps < 300 {
-            let hits = table.play.hand.view(table.game()).hits(&zones);
+            let hits = table.play.view(table.game()).hits(&zones);
             let win = hits.iter().find(|(press, _)| *press == Press::Win);
             let choose = win.or(hits.iter().find(|(press, _)| matches!(press, Press::Go(_))));
             let (press, [x, y, ..]) = *choose.or(hits.first()).expect("something can always be done");
@@ -296,6 +296,46 @@ fn the_first_planet_is_won_with_keys_and_a_finger() {
         }
         assert!(table.won(31).is_some(), "{} taps", table.taps);
     }
+}
+
+/// Seconds from one tap to the next of who is in a hurry.
+const SOON: f64 = 0.05;
+
+#[test]
+fn a_key_takes_no_finger_before_it_was_seen_and_keeps_its_place() {
+    let mut table = Table::new(31);
+    let turn = table.game().state().turn;
+    let place = table.control("End turn").unwrap();
+    let (x, y) = table.place([place[0] + 5, place[1] + 5]);
+    let quick = |table: &mut Table| {
+        table.play.input(&mut table.shared, Input::Press { id: 1, x, y });
+        table.play.input(&mut table.shared, Input::Release { id: 1, x, y });
+        table.play.frame(&mut table.shared, SOON, &mut table.picture);
+    };
+    // Who taps on when he has gone presses nothing.
+    let say = rules::planets()[0].says[0].clone();
+    let speech = super::talk::Speech { keys: Vec::new(), pages: vec![say], at: 0 };
+    let zones = Zones::new(&PHONE);
+    table.play.talk.begin(speech, table.play.stage.as_mut().unwrap(), &zones);
+    table.frame();
+    table.play.talk.stop();
+    table.play.frame(&mut table.shared, SOON, &mut table.picture);
+    quick(&mut table);
+    assert_eq!(table.game().state().turn, turn);
+    table.wait();
+    quick(&mut table);
+    table.wait();
+    assert!(table.game().state().turn > turn);
+
+    // The base stands where it stood when the unit before it is done.
+    let row = |table: &Table| table.play.view(table.game()).hits(&zones);
+    let base = table.game().answers().useful.bases[0];
+    let stood = |table: &Table| row(table).iter().find(|(press, _)| *press == Press::Go(base)).unwrap().1;
+    let before = stood(&table);
+    let unit = table.unit().expect("a unit can move");
+    table.go(unit);
+    assert!(!row(&table).iter().any(|(press, _)| *press == Press::Go(unit)));
+    assert_eq!(stood(&table), before);
 }
 
 /// Saves until it has bought once, then raises, moves and buys until the level is won. Gives how often it bought and raised.

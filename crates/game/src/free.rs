@@ -786,6 +786,8 @@ mod tests {
         let back = open(Go::Map, &shared).said(&shared);
         assert_eq!(back, ["Free play, 523 0470"], "the pause leads back to it");
 
+        // The key has to be seen first.
+        play.frame(&mut shared, 1., &mut picture);
         press(&mut play, &mut shared, "Win");
         for _ in 0..10 {
             play.frame(&mut shared, 1., &mut picture);

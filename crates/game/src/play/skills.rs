@@ -13,7 +13,7 @@ use super::ending::{Gift, gift};
 use super::hand::{self, Hand, RED};
 use super::hud::{Zones, sprite};
 use crate::match_::{Match, PLAYER};
-use crate::place::{Main, Row, places};
+use crate::place::{Main, Places, Row, places};
 use crate::scenes::Scene;
 use crate::shown::Shown;
 use crate::{Control, Input, Key};
@@ -152,10 +152,20 @@ struct Plan {
 
 impl Plan {
     fn new(zones: &Zones) -> Self {
-        let main = places(zones, Main::Match(2), Row::None, "").main;
-        let (back, learn) = (main[0], main[1]);
+        // Learn never stands where End turn does: a tap too many would end the turn.
+        let (back, learn) = if zones.low() {
+            let main = places(zones, Main::Match(2), Row::None, "").main;
+            (main[1], main[0])
+        } else if zones.upright {
+            let Places { main, row, .. } = places(zones, Main::Match(1), Row::Buys(1), "");
+            let ([x, _, width, _], [_, y, _, high]) = (main[0], row[0]);
+            (main[0], [x, y, width, high])
+        } else {
+            let main = places(zones, Main::Outside(2), Row::None, "").main;
+            (main[1], main[0])
+        };
         // The lowest edge of the plate.
-        let floor = back[1] - 6;
+        let floor = learn[1] - 6;
         if zones.upright {
             let (low, tier, under) = if zones.low() { (186, 65, 24) } else { (232, 80, 42) };
             let low = zones.top + low;

@@ -30,7 +30,7 @@ use crate::sound::{Ear, Sound};
 use crate::{Control, Input, Key, controls};
 use ending::{Ended, Ending};
 use hand::Hand;
-use hud::{Chosen, Hud, Press, Touch, View, Way, Zones};
+use hud::{Chosen, Hud, MOST, Press, Touch, View, Way, Zones};
 use line::{Line, Words};
 use lost::Loss;
 use motion::Motion;
@@ -52,6 +52,8 @@ pub(crate) struct Play {
     stage: Option<Stage>,
     hand: Hand,
     hud: Hud,
+    /// The turn, and the keys of its row.
+    kept: (u32, [Option<Press>; MOST]),
     pause: Pause,
     teach: Teach,
     tree: Tree,
@@ -129,6 +131,7 @@ impl Play {
             teach: Teach::default(),
             tree: Tree::default(),
             line: Line::default(),
+            kept: Default::default(),
             talk: Talk::default(),
             waits: false,
             moving: None,
@@ -212,6 +215,12 @@ impl Play {
         let Some(game) = &mut shared.save.playing else { return };
         let (before, offered) = (game.state().clone(), game.answers().forecast.wins);
         let Some(mut events) = take(game) else {
+            if matches!(
+                command,
+                Command::Unit(_) | Command::Panels(_) | Command::Drill(_) | Command::Tower(_)
+            ) {
+                self.line.answer(Some((line::missed(), false)));
+            }
             return shared.output.sounds.push(Sound::No);
         };
         self.teach.goes_on(offered);
@@ -284,7 +293,9 @@ impl Play {
                 let tiles = loss.tiles(game.lost());
                 self.line.answer(Some((line::lost(loss, tiles.len()), true)));
                 if let (Some(stage), false) = (&mut self.stage, tiles.is_empty()) {
-                    stage.turn_to(tiles[next % tiles.len()]);
+                    let at = tiles[next % tiles.len()];
+                    stage.turn_to(at);
+                    self.hand.focus = Some(at);
                 }
                 None
             }
@@ -318,7 +329,9 @@ impl Play {
 
     fn view<'a>(&self, game: &'a Match) -> View<'a> {
         let way = if self.covered() || self.waits { Way::Taken } else { Way::Open };
-        View { way, ..self.hand.view(game) }
+        let (turn, kept) = self.kept;
+        let kept = if turn == game.state().turn { kept } else { [None; MOST] };
+        View { way, kept, ..self.hand.view(game) }
     }
 
     /// The skills or the ring have the screen.
@@ -334,12 +347,14 @@ impl Play {
             return false;
         }
         let Some(speech) = self.teach.speech(shared) else { return false };
+        let cuts_in = self.hand.chosen.is_some() || shared.save.playing.as_ref().is_some_and(Match::can_undo);
         let moves = self.moving.is_some() || stage.next() == Some(0.0);
         if moves || self.talk.is_touched() {
             self.waits = true;
             return false;
         }
         self.talk.begin(speech, stage, &Zones::new(&shared.screen));
+        self.talk.cuts_in = cuts_in;
         true
     }
 
@@ -432,7 +447,9 @@ impl Play {
             return;
         }
         let tile = means(game, stage, &self.hand, &self.teach, tap);
-        if tile.is_some_and(|at| stage.nearer(at)) {
+        // What is in hand goes where it can go: that tap is no look at the planet.
+        let goes = |at| self.hand.chosen.is_some() && self.hand.stops(game).contains(&at);
+        if tile.is_some_and(|at| !goes(at) && stage.nearer(at)) {
             return;
         }
         self.hand.focus = None;
@@ -451,12 +468,14 @@ impl Play {
     fn hand(&mut self, shared: &mut Shared, tile: Option<TileId>) {
         let Some(game) = &shared.save.playing else { return };
         let before = self.hand.chosen;
+        let buys = self.hand.buying.is_some();
         let sends = self.hand.unit(game).is_some_and(|(_, side, _)| side == PLAYER);
         let ready = |at: &TileId| game.state().tiles[*at].unit.is_some_and(|unit| !unit.acted);
         let sent = self.hand.unit(game).filter(|_| sends).map(|(from, ..)| from).filter(ready);
         let command = self.hand.tap(game, tile);
         match (before, self.hand.chosen) {
             _ if command.is_some() => {}
+            _ if buys && tile.is_some() => shared.output.sounds.push(Sound::No),
             (before, Some(now)) if before != Some(now) => shared.output.sounds.push(Sound::Choose),
             // The unit cannot go there.
             (Some(Chosen::Unit(from)), None) if sends && tile.is_some_and(|at| at != from) => {
@@ -473,7 +492,10 @@ impl Play {
                 now.is_none() && [Some(Chosen::Unit(*at)), Some(Chosen::Tile(*at))].contains(&before)
             };
             let tile = tile.filter(|at| !again(at));
-            self.line.answer(tile.and_then(|at| line::tapped(game, sent, at, now.is_some())));
+            self.line.answer(match tile {
+                Some(_) if buys => Some((line::missed(), false)),
+                _ => tile.and_then(|at| line::tapped(game, sent, at, now.is_some())),
+            });
         }
         self.act(shared, command);
     }
@@ -695,6 +717,16 @@ impl Place for Play {
         }
         if self.talk.speaks() {
             let beside = self.talk.is_beside(&zones, input);
+            // In the middle of a turn a tap on the board is meant for the board.
+            if self.talk.cuts_in
+                && beside
+                && self.talk.lifts(input)
+                && let Some(at) = self.under(shared, &zones, input)
+                && let Some(speech) = self.talk.leave()
+            {
+                self.teach.heard(shared, speech);
+                return self.hand(shared, Some(at));
+            }
             if let Some(speech) = self.talk.input(shared, input) {
                 // A tap on what he speaks of ends his last word and chooses it.
                 let on = |at: &TileId| beside && self.under(shared, &zones, input) == Some(*at);
@@ -792,6 +824,9 @@ impl Place for Play {
         let view = self.view(game);
         if !paused {
             moves |= self.hud.step(&view, &zones, seconds, still);
+            if let Some(kept) = view.keeps(&zones) {
+                self.kept = (game.state().turn, kept);
+            }
         }
         // Who reads him is not lost.
         fresh |= self.teach.step(game, if self.talk.speaks() { 0.0 } else { seconds });

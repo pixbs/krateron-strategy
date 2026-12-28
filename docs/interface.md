@@ -69,6 +69,8 @@ All numbers here are pixels of the picture, unless they say otherwise. Names in 
 | The keyboard is on it | a second line inside |
 
 - Sign beside the word on the main keys, above it on units, bases and things, beside word and price on what can be bought. Beside each other they are 5 apart; too narrow for that: the sign above the word. Too narrow for the word: the sign alone.
+- A key takes no finger before it has stood there for 300 ms, End turn, Undo, Win and what costs ore for 600: who taps on through a talk, or taps twice, presses nothing unseen.
+- In the row of a match a key keeps its place until the turn ends. What is done leaves its place free.
 - A price is ore, that of Move again is energy. With several bases each key has the ore of its base instead of a word, scene `bases`. Easier has the ore it adds: `+5`.
 
 **Plate**: snow with a line of night around it, never a shadow, never a round corner. Words on it are night, 6 or more from its edge. It carries words, never a button.
@@ -90,7 +92,7 @@ All numbers here are pixels of the picture, unless they say otherwise. Names in 
 
 - The one in hand has the ring. A plate shows it: at the left, lying above, a small real scene, 108 wide, that plays what the skill does in three steps and begins again; at the right its name, one line in shade, and in night why it cannot be learnt now: `Costs 9 ore, you have 7.` `Learn Harvest first.` `On {name}.` Or `Learnt.`
 - **A rival's stone**, `stones`: 7 × 9, a line of night around his colour, his cuts across, as in the bar of land. One for each rival that has the skill, 1 apart, on the upper edge of its name.
-- Keys: Back, and as the main key Learn with the sign of the skill and its price in the middle. White if it can be learnt, else night. None for what is learnt, its place stays empty.
+- Keys: Back as the main key, above it Learn with the sign of the skill and its price in the middle, on a low screen at its left. Learn never stands where End turn does. White if it can be learnt, else night. None for what is learnt, its place stays empty.
 - **Signs of the skills**, small and big: `skills`, `crossing`, `twice`, `harvest`, `deep`, `tower`, `high-tower`, `key-rank-2`, `key-rank-3`, ink; `energy`, `ore` for the other two things of 1.0. The skill Again has the sign `twice`: `again` is the sign for playing a level again.
 
 **Map**: one space, seen from three distances. Pictures: [sun](interface/map-phone.png), [planet](interface/map-planet-phone.png), [galaxies](interface/map-galaxies-phone.png), and the same with `-desktop`. `crates/game/src/space.rs` holds the places, `map.rs` the rest.
@@ -209,7 +211,7 @@ Phone and desktop for each. Tablet: [turn](interface/turn-tablet.png).
 | Nothing left to do [phone](interface/done-phone.png) [desktop](interface/done-desktop.png) | End turn is white, the row is empty | End turn |
 | The goal is met [phone](interface/goal-phone.png) [desktop](interface/goal-desktop.png) | the key Win, the only white one. End turn stays where it is. Own land lights up. The plate says so until the first own action, not again in this match: [two turns later](interface/goal-on-phone.png), [desktop](interface/goal-on-desktop.png) | Win: the match is won. End turn: plays on |
 | The rival's turn [phone](interface/rival-phone.png) [desktop](interface/rival-desktop.png) | an edge 4 wide in his colour, stones along his way, the tile he took. The plate says that they move, the main key is Faster | Faster or the planet: faster. Drag: the camera stops following |
-| Something was lost [phone](interface/lost-phone.png) [desktop](interface/lost-desktop.png) | up to three keys with `rubble` in the row, behind what can act: 1 unit, 3 tiles, 1 base | key: the planet turns there, the plate says what it was. Away with the first own action |
+| Something was lost [phone](interface/lost-phone.png) [desktop](interface/lost-desktop.png) | up to three keys with `rubble` in the row, behind what can act: -1 unit, -3 tiles, -1 base | key: the planet turns there, two rings of night lie around the tile, the plate says what it was. Away with the first own action |
 | Win [phone](interface/win-phone.png) [desktop](interface/win-desktop.png) | planet, receipt | again, hard, map as the next step. Anywhere while it is printed: all of it. The planet: turns |
 | Loss [phone](interface/loss-phone.png) [desktop](interface/loss-desktop.png) | planet, receipt | map, easier with 5 more ore, again as the next step. The match starts at once |
 | Pause [phone](interface/pause-phone.png) [desktop](interface/pause-desktop.png) | the planet, and keys: Sound on, Motion on, Speed 2, which is the speed of the rivals, Map, Again, Guide, Play. The plate: name of the planet, what the goal is, how much of it there is | Sound and Motion: the word and the sign say off, `sound-off`, `motion-off`. Rival: 1 to 3, `fast-1` to `fast-3`. The key flaps over. Play: the match goes on |
@@ -218,7 +220,7 @@ Phone and desktop for each. Tablet: [turn](interface/turn-tablet.png).
 | Goal of income, Takachiho [phone](interface/income-phone.png) [desktop](interface/income-desktop.png) | plates instead of the bar of land | as a turn |
 | First steps | as every match, but without energy: what was not taught is not there | as a turn |
 | The way to the skills [phone](interface/skills-key-phone.png) [desktop](interface/skills-key-desktop.png), nothing to pay with [phone](interface/skills-key-low-phone.png) [desktop](interface/skills-key-low-desktop.png) | nothing chosen, in a level with skills: the key Skills, last in the row, also with nothing to pay with | key: the skills |
-| Skills [phone](interface/skills-phone.png) [desktop](interface/skills-desktop.png) | ore, head, the tree, the plate of the one in hand, back, learn. The planet is away | a tile: in hand. Learn: learnt, if it can be, else it shakes and the line in the plate says why. Back: the turn, where undo stands |
+| Skills [phone](interface/skills-phone.png) [desktop](interface/skills-desktop.png) | ore, head, the tree, the plate of the one in hand, back, learn. The planet is away | a tile: in hand. Learn: learnt, if it can be, else it shakes and the line in the plate says why. Back: the turn |
 | A unit that is done, chosen [phone](interface/again-phone.png) [desktop](interface/again-desktop.png), too dear [phone](interface/again-dear-phone.png) [desktop](interface/again-dear-desktop.png) | with the skill Again: the key Move again with its price in energy. No rank up: it cannot be done now | key: the unit is ready again. Too dear: it shakes, the plate says what is missing |
 
 - Seven keys in the row upright, twelve lying: more units than that are chosen on the planet, or when the first ones are done.
@@ -268,7 +270,7 @@ Everything the game writes. Short, small words, two short sentences at most. One
 | Planets | what one finds there, `docs/play.md`, "The planets". Their cards and all that the ring says stand there and in `crates/rules/levels` |
 | Keys outside a match | Play, Hard, Free, Free play, Galaxies, Back, Map, Again, Easier. Free play: Size, Rivals, Sharp, New, Find, Undo |
 | Free play, the plate | Planet 523 0471. This number is always this planet. / Planet 52- ----. First its size. / Then how many rivals. / Then how sharp they are. / Then any four digits. / Win The best view first. |
-| Keys of a match | End turn, Undo, Faster, Rank 1 to 3, Base, Build, Skills, Unit, Tower, High tower, Panels, Drill, Move again, 2 units, 3 tiles, 1 base. Skills: Back, Learn. Guide: Back, Before, Next |
+| Keys of a match | End turn, Undo, Faster, Rank 1 to 3, Base, Build, Skills, Unit, Tower, High tower, Panels, Drill, Move again, -2 units, -3 tiles, -1 base. Skills: Back, Learn. Guide: Back, Before, Next |
 | The goal is met | Win. The plate: You can win. Win now, or play on until the whole planet is yours. |
 | The turn of a rival | Blue. They move now. |
 | Win, loss | {name} is yours, {name} is yellow, {name} is green, {name} is blue. Wider than w − 20: the name in a line of its own |

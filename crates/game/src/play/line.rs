@@ -514,6 +514,11 @@ pub(crate) fn tapped(game: &Match, from: Option<TileId>, at: TileId, holds: bool
     (!holds).then(|| (about(state, at), state.tiles[at].side.is_some()))
 }
 
+/// A thing in hand does not fit there.
+pub(crate) fn missed() -> Words {
+    Words::new("Not there", "Nothing was bought.")
+}
+
 /// What wins, in real numbers.
 fn goal(game: &Match) -> Words {
     let state = game.state();
