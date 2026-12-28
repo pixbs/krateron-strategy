@@ -64,7 +64,7 @@ All numbers here are pixels of the picture, unless they say otherwise. Names in 
 | State | Looks like |
 |---|---|
 | Can be used | shade, sign and word in snow |
-| The next step | snow, sign and word in night. One on the screen at most |
+| The next step, and what leads to a lesson | snow, sign and word in night. One on the screen at most |
 | Too dear | night, sign and word in glacier. It keeps its price. A tap shakes it, the plate says what is missing |
 | Pressed, or it waits for its tile | 2 lower, snow |
 | Pointer over it | an edge of glacier |
@@ -286,6 +286,8 @@ Everything the game writes. Short, small words, two short sentences at most. One
 | Map | 2 of 4 planets are yours. Tap a planet. / 9 of 21 planets are yours. Tap a galaxy. / You get. / You have |
 | Map, closed | Win {name} first. / Win 2 of Galena, Amber, Flint. You have 1. Below a sun: Win Tuff, Win 2 of 3 |
 | Guide | `docs/play.md`, "The guide" |
+| Lesson, `New` above it | Land. A unit takes one tile a turn. Tap it, then a bright tile. / Unit. Your base sells units for ore. Each one takes a tile a turn. / Energy. Units eat it, land gives it. Take land, or a unit goes dark. / Skills. Pay ore to learn one. It lasts for this planet. / Bases. Rank 2 walks into a base. A quarter of its ore is yours. |
+| Lesson of a skill | Rank 2. Raise a unit. It takes rank 1, drills and bases. / Rank 3. Raise a rank 2. It takes everything, and eats 1 ore a turn. / Panels. They give 2 energy a turn. Build one on empty land. / Drill. It turns 3 energy into 2 ore a turn. Build one on empty land. / Tower. It keeps rank 1 and 2 out, here and beside it. / High tower. Raise a tower. It stops all, for 3 energy a turn. / Harvest. Spires pay 2 ore. Send a unit there. / Crossing. Units step over one tile of water. Try the far side. / Again. A unit that is done moves once more for 3 energy. / Deep drill. Your drills give 3 ore instead of 2. End the turn. |
 
 **The plate**: name, then what it is good for.
 
