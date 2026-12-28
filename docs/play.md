@@ -44,7 +44,7 @@ How they are drawn: `docs/interface.md`, "Marks on the ground". Picture: [phone]
 
 | Moment | On the planet | In the interface |
 |---|---|---|
-| The ring speaks | The planet turns to what it speaks of. Nothing hops | Keys are away. It stands at the left, its words beside it. A tap shows all letters, the next one goes on |
+| The ring speaks | The planet turns to what it speaks of. Nothing hops | Keys are away. It stands at the left, its words beside it. A tap shows all letters, the next one goes on. In the middle of a turn a tap on a tile sends it away and counts for the tile |
 | Nothing chosen | Over what is ready something hops, all else is still | End turn is quiet. A key for each unit that can act and each base that can buy, with its ore where there are several, `Build` if only land can. A tap on one chooses it |
 | A unit chosen | Two rings of night around it. Raised, sight, frame, guarded | Its name and one line. One key: rank up, with the price |
 | A base chosen | The realm gets its outline | Its name and one line. One key: unit, with the price. The tiles it may stand on are raised at once. A tap on one buys it. The base is one of them only after a tap on the key, so that two quick taps buy nothing |

@@ -7,7 +7,7 @@ use rules::{
 };
 
 use super::Play;
-use super::hud::{Chosen, Press, View, Way};
+use super::hud::{Chosen, MOST, Press, View, Way};
 use crate::match_::{Match, PLAYER, Ways, knows};
 use crate::scenes::Scene;
 
@@ -57,7 +57,13 @@ impl Hand {
             let (Chosen::Unit(at) | Chosen::Tile(at)) = *chosen;
             game.state().tiles[at].side == Some(PLAYER)
         };
-        View { game, chosen: self.chosen.filter(own), buying: self.buying, way: Way::Open }
+        View {
+            game,
+            chosen: self.chosen.filter(own),
+            buying: self.buying,
+            way: Way::Open,
+            kept: [None; MOST],
+        }
     }
 
     /// The chosen unit, whose it is and where it can go.

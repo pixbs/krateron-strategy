@@ -43,6 +43,10 @@ pub(crate) struct Talk {
     held: Option<u32>,
     /// All that are down, whoever they are for.
     fingers: Vec<u32>,
+    /// Where a finger came down while he was there.
+    down: Option<(u32, f32, f32)>,
+    /// He came in the middle of a turn.
+    pub cuts_in: bool,
 }
 
 impl Talk {
@@ -58,7 +62,10 @@ impl Talk {
     /// Every input of the match: he does not come while a finger is down, for it would never be seen to lift.
     pub fn count(&mut self, input: Input) {
         match input {
-            Input::Press { id, .. } => self.fingers.push(id),
+            Input::Press { id, x, y } => {
+                self.fingers.push(id);
+                self.down = self.speaks().then_some((id, x, y));
+            }
             Input::Release { id, .. } | Input::Cancel { id } => self.fingers.retain(|finger| *finger != id),
             _ => {}
         }
@@ -150,6 +157,21 @@ impl Talk {
         if let Some(next) = speech.pages.get(self.page + 1) {
             self.turns.go_on(&speech.pages[self.page], next);
             (self.page, self.time) = (self.page + 1, 0.0);
+            return None;
+        }
+        (self.goes, self.turns) = (true, Turns::default());
+        self.speech.clone()
+    }
+
+    /// Whether a finger lifts where it came down.
+    pub fn lifts(&self, input: Input) -> bool {
+        let Input::Release { id, x, y } = input else { return false };
+        self.down.is_some_and(|(down, left, top)| down == id && (x - left).hypot(y - top) < 24.0)
+    }
+
+    /// He goes before all is said. None if he goes already.
+    pub fn leave(&mut self) -> Option<Speech> {
+        if self.goes {
             return None;
         }
         (self.goes, self.turns) = (true, Turns::default());
