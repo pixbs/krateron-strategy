@@ -95,24 +95,26 @@ type Rows = [f64; 2];
 const OPEN: Rows = [2.9, 11.5];
 const BUILT: Rows = [-10., 19.];
 
-/// The three ranks.
-fn open_land(_side: u8, row: u8) -> (Kind, u8) {
-    (Kind::Empty, row)
+/// The three ranks, every other one done.
+fn open_land(side: u8, row: u8) -> (Kind, Unit) {
+    let pose = if (side + row) % 2 == 0 { Pose::Done } else { Pose::Ready(0) };
+    (Kind::Empty, Unit { rank: row, pose })
 }
 
 /// Ranks 1 and 3 side by side on each kind of tile.
-fn built(side: u8, row: u8) -> (Kind, u8) {
+fn built(side: u8, row: u8) -> (Kind, Unit) {
     let rows = [
         [Kind::Drill, Kind::Base],
         [Kind::Spires, Kind::Panels],
         [Kind::Tower { high: false }, Kind::Tower { high: true }],
     ];
-    (rows[usize::from(row - 1)][usize::from((side - 1) / 2)], if side % 2 == 1 { 1 } else { 3 })
+    let rank = if side % 2 == 1 { 1 } else { 3 };
+    (rows[usize::from(row - 1)][usize::from((side - 1) / 2)], Unit { rank, pose: Pose::Ready(0) })
 }
 
 impl Squads {
-    /// `on`: what a side has in a row, and the rank of its squad there.
-    fn new(zoom: f64, [middle, apart]: Rows, on: fn(u8, u8) -> (Kind, u8)) -> Self {
+    /// `on`: what a side has in a row, and its squad there.
+    fn new(zoom: f64, [middle, apart]: Rows, on: fn(u8, u8) -> (Kind, Unit)) -> Self {
         const N: usize = 6;
         /// Degrees from one tile to the next, to the east, and how far south every other one lies.
         const APART: [f64; 2] = [9.7, 5.75];
@@ -123,10 +125,8 @@ impl Squads {
             let north = middle + (2. - f64::from(row)) * apart - f64::from(side % 2) * APART[1];
             let [east, north] = [EAST + east, north].map(f64::to_radians);
             let place: Point3 = [north.cos() * east.sin(), north.sin(), north.cos() * east.cos()];
-            let (kind, rank) = on(side, row);
-            let pose = if (side + row) % 2 == 0 { Pose::Done } else { Pose::Ready(0) };
-            let unit = Some(Unit { rank, pose });
-            stands[tile_at(&tiles, place, None).id] = Stand { kind, side, unit };
+            let (kind, unit) = on(side, row);
+            stands[tile_at(&tiles, place, None).id] = Stand { kind, side, unit: Some(unit) };
         }
         Self { globe: Globe::of(N, stands, Races::default()).with_squads(), zoom }
     }

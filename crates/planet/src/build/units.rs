@@ -226,7 +226,7 @@ pub fn squad(world: &World, id: usize) -> [Feet; 3] {
 }
 
 /// Pixels forward and to the left, and a radius: what of a figure must not be in a wall. His mantle, spear and shield.
-const ROOM: [(Point2, f64); 4] = [([0., 0.], 5.2), ([3.2, -7.2], 1.2), ([4.4, 1.], 1.4), ([4.2, 5.], 1.6)];
+const ROOM: [(Point2, f64); 4] = [([0., 0.], 5.4), ([3.2, -7.2], 1.8), ([4.6, 1.], 2.), ([4.6, 5.2], 2.6)];
 /// Towards the viewer, to the right and away and a radius, in units: a needle there would stand before him.
 const BEFORE: (Point2, f64) = ([0., -2.6], 1.2);
 /// Between the feet of two figures, and from there to the border of the tile.
