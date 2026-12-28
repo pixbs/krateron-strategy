@@ -44,7 +44,7 @@ card Their drill shuts the gate.|Panels sleep under the ice.
 say start ring calm: Their drill shuts your only way out. Rank 1 cannot take it. Rank 2 can.
 say start ring calm: Pay ore to learn Rank 2, then raise a unit. What you learn lasts for this planet.
 say start ring calm: Units eat energy, land gives it. Raise both, and one goes dark.
-say skill You have ore for a skill. The column in the middle opens them.
+say skill You have ore for a skill. The key Skills opens them.
 say energy Look at the lightning. Next turn it runs out, and a unit goes dark.
 say dark ring low: That light is gone. Fewer units, or more land.
 say count {who} wins {when}. Take more land than he can take back.

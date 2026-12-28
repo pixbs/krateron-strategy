@@ -37,16 +37,18 @@ impl Table {
         let [x, y] = [zones.width / 2, zones.height * 2 / 5];
         for _ in 0..20 {
             let stage = self.play.stage.as_ref().unwrap();
-            // No column and no sign lies there.
+            // No key and no sign lies there.
             let tiles = controls::stops(self.game(), &self.play.hand).len();
-            let columns: Vec<_> = self.play.controls(&self.shared).drain(tiles..).map(|c| c.place).collect();
+            let mut keys: Vec<_> = self.play.controls(&self.shared).drain(tiles..).map(|c| c.place).collect();
+            let hits = self.play.hand.view(self.game()).hits(&zones);
+            keys.extend(hits.into_iter().map(|(_, place)| place));
             let free = |&[x, y]: &[i32; 2]| {
                 let under = |[left, top, width, height]: &[i32; 4]| {
                     (left - 4..left + width + 4).contains(&x) && (top - 12..top + height + 4).contains(&y)
                 };
                 (4..zones.width - 4).contains(&x)
                     && (4..zones.height - 4).contains(&y)
-                    && !columns.iter().any(under)
+                    && !keys.iter().any(under)
             };
             if let Some([x, y]) = self.find(at).filter(free) {
                 return self.tap(x, y);
@@ -256,18 +258,18 @@ impl Wild {
                 let key = self.random.pick(&[Key::Back, Key::Next, Key::Accept]);
                 self.input(Input::Key(key));
             }
-            // Something that can be done, or a column if there is one.
+            // Something that can be done, or a key if there is one.
             _ => match (sight(&self.table).filter(|places| !places.is_empty()), self.below(5)) {
                 (Some(places), 1..) => {
                     let place = self.random.pick(&places);
                     self.finger(place, place);
                 }
                 _ => {
-                    let columns = self.table.play.controls(&self.table.shared);
-                    let columns: Vec<_> = columns.iter().filter(|column| column.on).collect();
-                    if !columns.is_empty() {
-                        let [x, y, ..] = self.random.pick(&columns).place;
-                        self.finger([x + 26, y + 12], [x + 26, y + 12]);
+                    let keys = self.table.play.controls(&self.table.shared);
+                    let keys: Vec<_> = keys.iter().filter(|key| key.on).collect();
+                    if !keys.is_empty() {
+                        let [x, y, ..] = self.random.pick(&keys).place;
+                        self.finger([x + 12, y + 12], [x + 12, y + 12]);
                     }
                 }
             },

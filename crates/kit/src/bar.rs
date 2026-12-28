@@ -4,9 +4,10 @@ use crate::column::{Place, plate};
 use crate::sprite::{Look, Paint, Sheet, Sprite};
 use crate::{Picture, Tone, text};
 
-const STONE: i32 = 9;
-/// The stones of the side whose turn it is.
-const TALL: i32 = 13;
+/// Between the two lines of night of the bar.
+const HIGH: i32 = 6;
+/// A lamp of the flag, and the way to the next one.
+const LAMP: i32 = 5;
 
 /// A stone for each tile, or for each 2 or 3 where the room is short.
 #[derive(Clone, Copy, Debug)]
@@ -14,71 +15,65 @@ pub struct Land<'a> {
     pub tiles: i32,
     /// Sides and their tiles, the player first.
     pub sides: &'a [(u8, i32)],
-    pub turn: u8,
-    /// So many tiles are wanted. None: no mark below the bar.
+    /// So many tiles are wanted. None: no flag below the bar.
     pub goal: Option<i32>,
     /// Wanted is that the others have none: the mark is a target, below their stones.
     pub hunts: bool,
     /// So many turns the goal has to be held, and was.
     pub turns: i32,
     pub held: i32,
-    /// A side that holds the goal as well, and for how many turns: its mark counts from the other end.
+    /// A side that holds the goal as well, and for how many turns: its flag counts from the other end.
     pub rival: Option<(u8, i32)>,
 }
 
 impl Land<'_> {
-    /// `room`: how wide it may be. Gives the place of the bar.
-    pub fn draw(&self, picture: &mut Picture, middle: i32, y: i32, room: i32) -> Place {
-        let each = shared(self.tiles * 3, room - 1).max(1);
+    /// All of this width is filled. A line of night goes around it.
+    pub fn draw(&self, picture: &mut Picture, [x, y, width]: [i32; 3]) {
+        let each = shared(self.tiles * 3, width + 1).max(1);
         let stones = shared(self.tiles, each).max(1);
-        let step = (room - 1) / stones;
-        let width = stones * step + 1;
-        let x = middle - width / 2;
+        let edge = |i: i32| x - 1 + i * (width + 1) / stones;
         let counts = self.counts(each, stones);
-        let mine = counts.first().copied().unwrap_or(0);
         let others: i32 = counts.iter().skip(1).sum();
-
-        for i in mine..stones - others {
-            stone(picture, [x + i * step, y + TALL - STONE, step + 1, STONE], None);
+        // Two are told apart by their ends of the bar, more of them by their cuts too.
+        let cut = self.sides.len() > 2;
+        let mut owners = vec![None; stones as usize];
+        let mut at = 0;
+        for (i, (&(side, _), &count)) in self.sides.iter().zip(&counts).enumerate() {
+            at = if i == 1 { stones - others } else { at };
+            owners.iter_mut().skip(at as usize).take(count as usize).for_each(|owner| *owner = Some(side));
+            at += count;
         }
-        // The tall stones come last: their edges lie over those of the neighbours.
-        for tall in [false, true] {
-            let mut at = 0;
-            for (i, (&(side, _), &count)) in self.sides.iter().zip(&counts).enumerate() {
-                if i == 1 {
-                    at = stones - others;
-                }
-                let height = if tall { TALL } else { STONE };
-                for k in (at..at + count).filter(|_| (side == self.turn) == tall) {
-                    let place = [x + k * step, y + TALL - height, step + 1, height];
-                    stone(picture, place, Some(side));
-                }
-                at += count;
+        for (i, owner) in (0..).zip(owners) {
+            let place = [edge(i), y - 1, edge(i + 1) - edge(i) + 1, HIGH + 2];
+            stone(picture, place, owner.filter(|_| cut));
+            if let Some(side) = owner.filter(|_| !cut) {
+                picture.fill(place[0] + 1, y, place[2] - 2, HIGH, Tone::side(side));
             }
         }
         if self.hunts {
             let target = sign("target");
-            let at = x + stones * step - (others * step + target.width) / 2;
-            let paint = Paint { side: self.sides[0].0, ..Paint::default() };
-            target.draw(picture, at, y + TALL + 2, paint);
+            let at = edge(stones) - (edge(stones) - edge(stones - others) + target.width) / 2;
+            target.draw(picture, at, y + HIGH + 3, Paint { side: self.sides[0].0, ..Paint::default() });
         } else if let Some(goal) = self.goal {
-            let at = x + shared(goal, each) * step;
-            sign("goal").draw(picture, at - 3, y + TALL, Paint::default());
-            for k in 0..self.turns {
-                let turn = sign(if k < self.held { "turn-held" } else { "turn" });
-                turn.draw(picture, at + 7 + k * 11, y + 14, Paint::default());
-            }
-            if let Some((side, held)) = self.rival {
-                let (at, paint) =
-                    (x + (stones - shared(goal, each)) * step, Paint { side, ..Paint::default() });
-                sign("goal").draw(picture, at - 3, y + TALL, paint);
+            let mut flag = |at: i32, side: u8, held: i32, left: bool| {
+                let wide = 11 + self.turns * (LAMP + 2);
+                // It hangs on its line, on the side where the bar goes on.
+                let left = if left { at - wide >= x } else { at + wide > x + width };
+                let from = if left { at - wide } else { at };
+                picture.fill(at, y - 3, 1, HIGH + 6, Tone::Night);
+                picture.fill(from, y + HIGH + 1, wide + 1, 11, Tone::Night);
+                sign("goal").draw(picture, from + 2, y + HIGH + 2, Paint { side, ..Paint::default() });
                 for k in 0..self.turns {
-                    let turn = sign(if k < held { "turn-held" } else { "turn" });
-                    turn.draw(picture, at - 7 - turn.width - k * 11, y + 14, paint);
+                    let tone = if k < held { Tone::side(side) } else { Tone::Shade };
+                    picture.fill(from + 11 + k * (LAMP + 2), y + HIGH + 4, LAMP, LAMP, tone);
                 }
+            };
+            let far = shared(goal, each).min(stones);
+            flag(edge(far), self.sides[0].0, self.held, false);
+            if let Some((side, held)) = self.rival {
+                flag(edge(stones - far), side, held, true);
             }
         }
-        [x, y, width, TALL]
     }
 
     /// The stones of each side. Who has a tile has a stone, so the largest gives way where all are taken.
@@ -140,16 +135,8 @@ mod tests {
 
     #[test]
     fn who_has_a_tile_has_a_stone() {
-        let land = |sides| Land {
-            tiles: 102,
-            sides,
-            turn: 0,
-            goal: None,
-            hunts: false,
-            turns: 0,
-            held: 0,
-            rival: None,
-        };
+        let land =
+            |sides| Land { tiles: 102, sides, goal: None, hunts: false, turns: 0, held: 0, rival: None };
         assert_eq!(land(&[(0, 100), (1, 1), (3, 1)]).counts(3, 34), [32, 1, 1]);
         assert_eq!(land(&[(0, 50), (1, 0), (3, 2)]).counts(3, 34), [16, 0, 1]);
     }

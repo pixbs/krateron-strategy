@@ -231,17 +231,19 @@ impl Watch {
         way(picture, stage, side, ends, laid);
     }
 
-    /// On his edge, in the middle below, the sign of what he learns now.
-    pub fn draw_learnt(&self, picture: &mut Picture, zones: &Zones) {
+    /// In the middle below the sign of what he learns now: on his edge, or upright on the plate, whose upper edge is
+    /// `plate`.
+    pub fn draw_learnt(&self, picture: &mut Picture, zones: &Zones, plate: i32) {
         let (Some(side), Some(skill)) = (self.side, self.step.as_ref().and_then(|step| step.learnt)) else {
             return;
         };
         let sign = zones.sign(skills::drawing(skill));
-        let (width, height) = (sign.width + 10, zones.bottom + EDGE + sign.height + 8);
-        let (x, y) = ((zones.width - width) / 2, zones.height - height);
+        let low = if zones.upright { plate } else { zones.height - zones.bottom };
+        let (width, height) = (sign.width + 10, EDGE + sign.height + 8);
+        let (x, y) = ((zones.width - width) / 2, low - height);
         picture.fill(x, y, width, height, Tone::Night);
-        picture.fill(x + 1, y + 1, width - 2, height - 2, Tone::Snow);
-        picture.fill(x + 1, y + sign.height + 8, width - 2, height, Tone::side(side as u8));
+        picture.fill(x + 1, y + 1, width - 2, sign.height + 6, Tone::Snow);
+        picture.fill(x + 1, y + sign.height + 8, width - 2, EDGE, Tone::side(side as u8));
         sign.draw(picture, x + 5, y + 5, Paint::default());
     }
 

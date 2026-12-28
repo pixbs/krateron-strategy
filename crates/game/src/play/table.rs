@@ -139,6 +139,11 @@ impl Table {
     /// The unit goes where it takes something, else nearer to what is not red.
     fn go(&mut self, unit: TileId) {
         self.tile(unit);
+        self.go_from(unit);
+    }
+
+    /// The same, with the unit in hand.
+    fn go_from(&mut self, unit: TileId) {
         let state = self.game().state();
         let ways = self.game().answers().ways(unit).unwrap();
         let to = ways.fight.first().or_else(|| {
@@ -255,6 +260,31 @@ fn level_1_is_won_with_twenty_taps() {
     assert_eq!((table.game().level(), table.game().state()), (2, &left));
     table.column("End turn");
     assert!(table.game().state().turn > left.turn);
+}
+
+/// The keys choose, the planet says where to, and End is the next step when nothing is left.
+#[test]
+fn the_first_planet_is_won_with_keys_and_a_finger() {
+    let desktop = Screen { width: 1440, height: 900, density: 1.0, covered: [0.0; 4] };
+    for screen in [PHONE, desktop] {
+        let mut table = Table::on(screen, None, Play::start(31, false));
+        let zones = Zones::new(&screen);
+        while table.won(31).is_none() && table.taps < 300 {
+            let hits = table.play.hand.view(table.game()).hits(&zones);
+            let choose = hits.iter().find(|(press, _)| matches!(press, Press::Go(_)));
+            let (press, [x, y, ..]) = *choose.or(hits.first()).expect("something can always be done");
+            table.tap(x + 5, y + 5);
+            let Press::Go(at) = press else { continue };
+            assert!(matches!(table.play.hand.chosen, Some(Chosen::Unit(is) | Chosen::Tile(is)) if is == at));
+            if table.play.hand.chosen == Some(Chosen::Unit(at)) {
+                table.go_from(at);
+            } else {
+                let ring = table.play.hand.marks(table.game()).rings.first().copied();
+                table.tile(ring.expect("a base that buys has a place for it"));
+            }
+        }
+        assert!(table.won(31).is_some(), "{} taps", table.taps);
+    }
 }
 
 /// Saves until it has bought once, then raises, moves and buys until the level is won. Gives how often it bought and raised.

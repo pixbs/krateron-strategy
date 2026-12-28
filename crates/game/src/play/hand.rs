@@ -2,8 +2,8 @@
 
 use planet::build::marks::Marks;
 use rules::{
-    Command, Cover, Event, Forecast, Level, Purchase, Rank, Side, Skill, State, Tile, TileId, apply,
-    campaign, forecast, guard, needs, neighbours,
+    Command, Cover, Event, Forecast, Level, Purchase, Rank, Side, Skill, State, TileId, apply, campaign,
+    forecast, guard, needs, neighbours,
 };
 
 use super::Play;
@@ -11,14 +11,11 @@ use super::hud::{Chosen, Press, View, Way};
 use crate::match_::{Match, PLAYER, Ways, knows};
 use crate::scenes::Scene;
 
-/// A pixel of a rival's base counts as many of other tiles.
-pub(crate) const HIS_BASE: usize = 8;
-
 #[derive(Default)]
 pub(crate) struct Hand {
     /// A rival's unit too: then it only shows where it can go.
     pub chosen: Option<Chosen>,
-    /// The column in hand while its tile is still looked for.
+    /// The key in hand while its tile is still looked for.
     pub buying: Option<Purchase>,
     /// The tile the keys are on.
     pub focus: Option<TileId>,
@@ -74,7 +71,7 @@ impl Hand {
         if let Some(Chosen::Tile(at)) = self.chosen { Some(at) } else { None }
     }
 
-    /// Where the column in hand may stand, for a base.
+    /// Where the thing in hand may stand, for a base.
     fn places(&self, game: &Match, what: Purchase) -> Vec<TileId> {
         let base = self.tile().filter(|at| game.state().tiles[*at].cover == Cover::Base);
         let holding = base.and_then(|at| game.answers().holding(at));
@@ -83,7 +80,7 @@ impl Hand {
     }
 
     /// What a tap on one of these tiles buys. A base offers its unit at once, only not on itself: there a second tap
-    /// puts it away, and its column is the way.
+    /// puts it away, and its key is the way.
     fn offers(&self, game: &Match) -> (Purchase, Vec<TileId>) {
         let what = self.buying.unwrap_or(Purchase::Unit);
         let mut places = self.places(game, what);
@@ -127,19 +124,6 @@ impl Hand {
             _ if self.chosen.is_none() => [&useful.units[..], &useful.bases].concat(),
             _ => self.offers(game).1,
         }
-    }
-
-    /// How much a pixel of this tile counts for the plate that would hide it: a rival's base most, then the own ones,
-    /// what is chosen, and where a tap takes or buys something.
-    pub fn aims(&self, game: &Match) -> Vec<usize> {
-        let Marks { chosen, rings, hits, .. } = self.marks(game);
-        let aimed = |at: TileId| chosen == Some(at) || rings.contains(&at) || hits.contains(&at);
-        let count = |(at, tile): (TileId, &Tile)| match tile.cover {
-            Cover::Base if tile.side != Some(PLAYER) => HIS_BASE,
-            Cover::Base => 1,
-            _ => usize::from(aimed(at)),
-        };
-        game.state().tiles.iter().enumerate().map(count).collect()
     }
 
     pub fn marks(&self, game: &Match) -> Marks {
@@ -215,7 +199,7 @@ impl Hand {
         None
     }
 
-    /// A tap on a column. For a base it stays in hand until its tile is found, which may be the base too.
+    /// A tap on a key. For a base it stays in hand until its tile is found, which may be the base too.
     pub fn buy(&mut self, game: &Match, what: Purchase) -> Option<Command> {
         let (Chosen::Unit(at) | Chosen::Tile(at)) = self.chosen?;
         if self.tile().is_some() && game.state().tiles[at].cover == Cover::Base {
@@ -310,7 +294,7 @@ pub(crate) const SCENES: &[Scene] = &[
     ("base", || scene(RED, 9, true, chosen(Chosen::Tile(40)))),
     ("done", || scene("red 6 38-42 63\nred rank1 38! 39!\nred rank2 63!", 2, true, Hand::default())),
     ("build", || scene(TOWERS, 9, true, chosen(Chosen::Tile(39)))),
-    // The column is held: the ghost stands there, and over each tile what a rival would need.
+    // The key is held: the ghost stands there, and over each tile what a rival would need.
     ("tower", || scene(TOWERS, 9, true, Hand { buying: Some(Purchase::Tower), ..chosen(Chosen::Tile(39)) })),
     ("own-tower", || scene(&format!("{TOWERS}\ntower 39"), 9, true, chosen(Chosen::Tile(39)))),
     // Rank 1 before a high tower and a tower. Between it and the cut off land lies a tile that joins them.

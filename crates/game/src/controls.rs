@@ -284,6 +284,8 @@ pub(crate) const SCENES: &[Scene] = &[("sides", || {
 
 #[cfg(test)]
 pub(crate) mod tests {
+    use rules::planets;
+
     use super::*;
     use crate::{Game, Key};
 
@@ -296,9 +298,13 @@ pub(crate) mod tests {
     }
 
     impl Blind {
-        pub fn new(mut game: Game, keys: bool) -> Self {
+        pub fn new(game: Game, keys: bool) -> Self {
+            Self::on(PHONE, game, keys)
+        }
+
+        pub fn on(screen: Screen, mut game: Game, keys: bool) -> Self {
             game.input(Input::Still(true));
-            game.input(Input::Screen(PHONE));
+            game.input(Input::Screen(screen));
             let mut blind = Self { game, keys };
             blind.wait();
             blind
@@ -394,6 +400,14 @@ pub(crate) mod tests {
     #[test]
     fn level_3_is_won_with_nothing_but_names() {
         assert!(Blind::new(Game::level(&campaign()[2], false), false).wins("Fingal"));
+    }
+
+    #[test]
+    fn the_first_planet_is_won_with_the_keyboard() {
+        let desktop = Screen { width: 1440, height: 900, density: 1.0, covered: [0.0; 4] };
+        for screen in [PHONE, desktop] {
+            assert!(Blind::on(screen, Game::level(&planets()[0], false), true).wins("First steps"));
+        }
     }
 
     /// Raised twice, and both taken back.

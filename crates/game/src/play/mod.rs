@@ -124,7 +124,7 @@ impl Play {
             begin: Some(begin),
             stage: None,
             hand,
-            hud: Hud::new(),
+            hud: Hud::default(),
             pause: Pause::default(),
             teach: Teach::default(),
             tree: Tree::default(),
@@ -239,6 +239,10 @@ impl Play {
                 self.hand = Hand::default();
                 Some(Command::End)
             }
+            Press::Faster => {
+                self.hurry();
+                None
+            }
             Press::Pause => {
                 self.pause.open();
                 self.stop();
@@ -286,7 +290,7 @@ impl Play {
     fn stop(&mut self) {
         self.hand = Hand::default();
         self.line = Line::default();
-        self.hud = Hud::new();
+        self.hud = Hud::default();
         self.tree = Tree::default();
         self.moving = None;
         self.focus = None;
@@ -345,18 +349,31 @@ impl Play {
         self.changed = true;
     }
 
-    /// What stands in the line now: the last answer, the column under the finger, help, what is chosen.
+    /// What stands on the plate now: the last answer, the key under the finger, help, what is chosen.
     fn says(&self, game: &Match) -> Option<Words> {
-        if game.state().side != PLAYER || game.state().winner.is_some() || self.talk.speaks() {
+        if game.state().winner.is_some() || self.talk.speaks() {
             return None;
         }
+        if game.state().side != PLAYER {
+            return Some(line::his(game.state()));
+        }
         let pressed = || line::pressed(game, &self.hand, self.hud.pressed());
-        let help = || self.teach.says(self.hand.chosen.is_some()).map(|text| Words::new("", text));
-        let chosen = || self.hand.chosen.map(|chosen| line::chosen(game, chosen));
+        let help = || self.teach.says(self.hand.chosen.is_some()).map(Words::help);
+        let chosen = || match self.hand.chosen {
+            Some(chosen) => Some(line::chosen(game, chosen)),
+            None => line::dark(game),
+        };
         self.line.note().or_else(pressed).or_else(help).or_else(chosen)
     }
 
-    /// What the columns leave is for the planet.
+    /// The rival goes on faster.
+    fn hurry(&mut self) {
+        if let (Some(watch), Some(stage)) = (&mut self.watch, &mut self.stage) {
+            watch.hurry(stage);
+        }
+    }
+
+    /// What the keys leave is for the planet.
     fn turn(&mut self, zones: &Zones, input: Input) -> Option<Tap> {
         let place = |x, y| {
             let (x, y) = zones.pixel(x, y);
@@ -462,11 +479,7 @@ impl Play {
                     Place::press(self, shared, focus);
                 }
             }
-            Key::Accept | Key::End => {
-                if let (Some(watch), Some(stage)) = (&mut self.watch, &mut self.stage) {
-                    watch.hurry(stage);
-                }
-            }
+            Key::Accept | Key::End => self.hurry(),
             Key::Left | Key::Right | Key::Up | Key::Down => {
                 if let Some(stage) = &mut self.stage {
                     stage.input(Input::Key(key));
@@ -479,7 +492,7 @@ impl Play {
         }
     }
 
-    /// The focus goes through the controls that can be pressed: tiles first, then columns.
+    /// The focus goes through the controls that can be pressed: tiles first, then keys.
     fn next(&mut self, shared: &Shared) {
         let controls = self.controls(shared);
         let from = self.focus.map_or(0, |last| last + 1);
@@ -488,14 +501,14 @@ impl Play {
         let stops = controls::stops(game, &self.hand);
         let zones = Zones::new(&shared.screen);
         self.hand.focus = self.focus.and_then(|at| stops.get(at)).map(|stop| stop.at);
-        // Nothing lies there: no column keeps the pointer.
-        let (mut x, mut y) = (-1.0, -1.0);
+        let mut key = None;
         if let Some(at) = self.hand.focus {
             stage.turn_to(at);
         } else if let Some(at) = self.focus {
-            (x, y) = controls[at].finger(&shared.screen);
+            let (x, y) = controls[at].finger(&shared.screen);
+            key = Some(zones.pixel(x, y));
         }
-        self.hud.touch(&self.view(game), &zones, Input::Hover { x, y });
+        self.hud.point(&self.view(game), &zones, key);
         self.changed = true;
     }
 
@@ -532,7 +545,7 @@ impl Play {
             self.ghost = None;
             return stage.step(seconds, room, still) || had;
         };
-        let size = (room.frame.width, room.frame.height);
+        let size = room.screen();
         if self.ghost.as_ref().is_some_and(|(last, p)| *last == what && (p.width, p.height) == size) {
             return false;
         }
@@ -599,7 +612,8 @@ fn ghost(stage: &mut Stage, now: &State, with: &State, marks: &Marks, room: Room
     let mut painted = |state: &State| {
         stage.show(state, marks);
         stage.step(0.0, room, still);
-        let mut picture = Picture::new(room.frame.width, room.frame.height, Tone::Glacier);
+        let (width, height) = room.screen();
+        let mut picture = Picture::new(width, height, Tone::Glacier);
         stage.draw(&mut picture);
         picture
     };
@@ -698,10 +712,10 @@ impl Place for Play {
         match self.hud.touch(&self.view(game), &zones, input) {
             Touch::Tap(press) => self.press(shared, press),
             Touch::Held => {
-                if let (Input::Release { .. }, Some(place)) = (input, self.hud.refused()) {
+                if let (Input::Release { .. }, Some(press)) = (input, self.hud.refused()) {
                     shared.output.sounds.push(Sound::No);
-                    self.teach.wrong(Missed::Column(place));
-                    self.line.answer(line::refused(game, &self.hand, place).map(|words| (words, false)));
+                    self.teach.wrong(Missed::Key(press));
+                    self.line.answer(line::refused(game, &self.hand, press).map(|words| (words, false)));
                 }
             }
             Touch::Past => {
@@ -803,18 +817,17 @@ impl Place for Play {
                 if let Some(watch) = &self.watch {
                     watch.draw_way(picture, stage);
                 }
-                let [left, right] = self.hud.draw(picture, &view, &zones);
+                self.hud.draw(picture, &view, &zones);
                 if !self.covered() {
-                    let aims = self.hand.aims(game);
-                    let seen = |spot| stage.under(spot).and_then(|tap| tap.tile).map_or(0, |at| aims[at]);
-                    self.line.draw(picture, &zones, [left, right], &seen);
+                    self.line.draw(picture, |text| view.plate(&zones, text));
                 }
-                self.hud.draw_columns(picture, &zones);
+                self.hud.draw_keys(picture, &view, &zones);
                 self.tree.draw(picture, game, &zones);
                 self.talk.draw(picture, &zones, still);
                 if let Some(watch) = &self.watch {
                     watch.draw_edge(picture, still);
-                    watch.draw_learnt(picture, &zones);
+                    let [_, plate, ..] = view.plate(&zones, "He moves now.");
+                    watch.draw_learnt(picture, &zones, plate);
                 }
             }
         }

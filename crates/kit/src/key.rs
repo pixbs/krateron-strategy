@@ -35,6 +35,8 @@ pub enum Form {
     Above,
     /// Beside the word and this price in ore.
     Price(i32),
+    /// The same in energy.
+    Energy(i32),
 }
 
 #[derive(Clone, Copy, Debug, Default)]
@@ -100,9 +102,9 @@ impl Key<'_> {
         // The sign has to be nearer to its word than both are to an edge.
         let beside = [5, 3].into_iter().find(|gap| side + gap + word + 2 * (gap + 1) <= width);
         match (self.form, beside) {
-            (Form::Beside | Form::Price(_), Some(gap)) => Fit::Beside(gap),
+            (Form::Beside | Form::Price(_) | Form::Energy(_), Some(gap)) => Fit::Beside(gap),
             _ if word + 4 > width => Fit::Alone,
-            (Form::Price(_), None) => Fit::Stacked,
+            (Form::Price(_) | Form::Energy(_), None) => Fit::Stacked,
             _ => Fit::Above,
         }
     }
@@ -114,11 +116,16 @@ impl Key<'_> {
         let sign = sprite(if big { Sheet::SignsBig } else { Sheet::Signs }, self.sign);
         let paint = Paint { ink: Some(ink), ..Paint::default() };
         let (middle, word) = (x + width / 2, text::width(self.word, false));
+        let price = match self.form {
+            Form::Price(price) => Some((price, "ore")),
+            Form::Energy(price) => Some((price, "energy")),
+            _ => None,
+        };
         match fit {
             Fit::Beside(gap) => {
-                let room = if let Form::Price(_) = self.form { side } else { sign.width };
+                let room = if price.is_some() { side } else { sign.width };
                 let mut left = x + (width - room - gap - word) / 2;
-                if let Form::Price(price) = self.form {
+                if let Some(price) = price {
                     // Prices one below the other begin at the same place.
                     left = left.min(x + 9);
                     let right = left + room + gap;
@@ -133,7 +140,7 @@ impl Key<'_> {
                 let gap = if big { 5 } else { 4 };
                 let top = y + (height - side - gap - LETTERS) / 2;
                 let mut left = middle - sign.width / 2;
-                if let (Form::Price(price), Fit::Stacked) = (self.form, fit) {
+                if let (Some(price), Fit::Stacked) = (price, fit) {
                     left = middle - (sign.width + 5 + price_width(price)) / 2;
                     self.price(picture, price, left + sign.width + 5, top + 1, ink);
                 }
@@ -146,17 +153,22 @@ impl Key<'_> {
         }
     }
 
-    fn price(&self, picture: &mut Picture, price: i32, x: i32, y: i32, ink: Tone) {
+    fn price(&self, picture: &mut Picture, (price, sign): (i32, &str), x: i32, y: i32, ink: Tone) {
         let number = price.to_string();
         text::line(picture, &number, x, y, false, ink);
-        let look = if self.state == State::Dear { Look::Off } else { Look::Plain };
-        let ore = sprite(Sheet::Signs, "ore");
-        ore.draw(picture, x + text::width(&number, false) + 3, y - 2, Paint { look, ..Paint::default() });
+        let paint = match sign {
+            // Its own ink is the night of the edge.
+            "energy" => Paint { ink: Some(ink), ..Paint::default() },
+            _ if self.state == State::Dear => Paint { look: Look::Off, ..Paint::default() },
+            _ => Paint::default(),
+        };
+        let sign = sprite(Sheet::Signs, sign);
+        sign.draw(picture, x + text::width(&number, false) + 3, y - 2, paint);
     }
 }
 
-fn price_width(price: i32) -> i32 {
-    text::width(&price.to_string(), false) + 3 + sprite(Sheet::Signs, "ore").width
+fn price_width((price, sign): (i32, &str)) -> i32 {
+    text::width(&price.to_string(), false) + 3 + sprite(Sheet::Signs, sign).width
 }
 
 fn sprite(sheet: Sheet, name: &str) -> &'static Sprite {
