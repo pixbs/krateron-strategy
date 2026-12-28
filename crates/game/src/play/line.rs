@@ -429,15 +429,17 @@ pub(crate) fn brought(game: &Match, command: Command, events: &[Event]) -> Optio
 
 /// Why units are gone: by whom they were taken, or that they had no energy.
 fn gone(lost: &Lost) -> Words {
-    let (taken, dark) = (lost.takers.len(), lost.dark.len());
+    let takers = lost.taken.iter().filter(|(_, stood, _)| stood.unit.is_some());
+    let takers: Vec<Unit> = takers.map(|(.., taker)| *taker).collect();
+    let (taken, dark) = (takers.len(), lost.dark.len());
     let units = |count: usize| format!("{count} {}", if count == 1 { "unit" } else { "units" });
-    let who = match &lost.takers[..] {
+    let who = match &takers[..] {
         [first, more @ ..] if more.iter().all(|unit| unit.side == first.side) => {
             format!("{}'s rank", owner(first.side))
         }
         _ => "Rank".into(),
     };
-    let ranks: BTreeSet<u8> = lost.takers.iter().map(|unit| unit.rank as u8).collect();
+    let ranks: BTreeSet<u8> = takers.iter().map(|unit| unit.rank as u8).collect();
     let ranks: Vec<String> = ranks.iter().map(u8::to_string).collect();
     let took = format!("{who} {} took {}.", ranks.join(" and "), units(taken));
     match (taken, dark) {
@@ -678,7 +680,9 @@ fn all() -> Vec<Words> {
     let by = |side, rank| Unit { side, rank, born: 0, acted: true };
     let (yellow, green) = (by(Side::Yellow, Rank::Two), by(Side::Green, Rank::Three));
     for (takers, dark) in [(vec![yellow], 0), (vec![], 1), (vec![], 12), (vec![yellow, green], 12)] {
-        all.push(gone(&Lost { takers, dark: vec![HERE; dark], ..Lost::default() }));
+        let stood = Tile { unit: Some(by(PLAYER, Rank::One)), ..state.tiles[HERE] };
+        let taken = takers.into_iter().map(|taker| (HERE, stood, taker)).collect();
+        all.push(gone(&Lost { taken, dark: vec![HERE; dark], ..Lost::default() }));
     }
     for count in [1, 12] {
         let what = Lost { land: vec![HERE; count], bases: vec![(HERE, HERE); count], ..Lost::default() };

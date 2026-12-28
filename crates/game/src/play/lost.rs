@@ -86,7 +86,7 @@ const STATE: &str = "red 6 38-42 63\nred rank1 38 39 63\npanels 41\nstore 40 5 7
 mod tests {
     use std::collections::BTreeSet;
 
-    use rules::Event;
+    use rules::{Event, Rank, Side};
 
     use super::*;
     use crate::play::hand::Hand;
@@ -101,6 +101,9 @@ mod tests {
         while game.rival().is_some() {}
         assert_eq!(Loss::ALL.map(|loss| loss.tiles(open(&game).unwrap()).len()), [1, 1, 0]);
         assert_eq!(line::news(&game), Some(line::Words::new("Unit taken", "Blue's rank 2 took 1 unit.")));
+        let [(at, stood, taker)] = game.lost().taken[..] else { panic!("one tile was taken") };
+        assert_eq!((at, stood.unit.map(|unit| unit.rank)), (game.lost().land[0], Some(Rank::One)));
+        assert_eq!((taker.side, taker.rank), (Side::Blue, Rank::Two));
         let unit = game.answers().useful.units[0];
         let to = game.answers().ways(unit).unwrap().claim[0];
         game.send(Command::Move { from: unit, to }).unwrap();
