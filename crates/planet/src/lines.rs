@@ -205,7 +205,7 @@ impl Canvas<'_> {
                 (1. / (1. / low.value - BEFORE * sight.big), mid, head)
             })
             .collect();
-        seen.sort_by(|a, b| a.0.total_cmp(&b.0));
+        seen.sort_by(|a, b| a.2.leads.cmp(&b.2.leads).then(a.0.total_cmp(&b.0)));
         for (near, [x, y], head) in seen {
             let side = colour(Colour::Owner as u8, sight.tiles[usize::from(head.tile)].owner);
             let [plain, line] = match head.state {

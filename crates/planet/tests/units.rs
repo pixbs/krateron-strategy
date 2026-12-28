@@ -90,8 +90,10 @@ fn the_heads_of_a_squad_are_whole_on_every_camera() {
             let [ready, fallen] = globes.each_mut().map(|globe| globe.paint(view, FRAME, 0., false, true));
             // nothing but the heads differs, and no pixel of a fallen one has a tone of the other
             let head = ready.tones.iter().zip(&fallen.tones).filter(|(a, b)| a != b).count();
+            // 9 pixels wide on the whole planet, 7 near
+            let disc = [61, 45, 37][(zoom * 2.) as usize];
             // where the line of the realm passes behind one it has an edge
-            assert!((3 * 37..3 * 40).contains(&head), "from {lon} {lat}, zoom {zoom}: {head}");
+            assert!((3 * disc..3 * (disc + 3)).contains(&head), "from {lon} {lat}, zoom {zoom}: {head}");
         }
     }
 }

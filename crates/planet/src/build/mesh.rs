@@ -203,11 +203,11 @@ impl Maker {
     }
 
     /// The head of a figure with its feet at a place, and where its neck ends.
-    pub(super) fn head(&mut self, feet: Point3, neck: Point3, rank: u8, stance: &Stance) {
+    pub(super) fn head(&mut self, feet: Point3, neck: Point3, rank: u8, stance: &Stance, leads: bool) {
         let [feet, neck] = [feet, neck].map(|p| small(self.ground.at(p)));
         let (state, floats) = (stance.state(), stance.floats as f32);
         let (wide, sunk) = (1. + stance.wide as f32, stance.sunk as f32);
-        self.mesh.heads.push(Head { feet, neck, tile: self.tile, rank, state, floats, wide, sunk });
+        self.mesh.heads.push(Head { feet, neck, tile: self.tile, rank, state, floats, wide, sunk, leads });
     }
 
     /// A direction in the frame of the tile as one in space.
