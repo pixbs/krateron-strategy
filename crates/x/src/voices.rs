@@ -13,6 +13,7 @@ pub fn score(who: Who, note: u8) -> Vec<f64> {
         Who::Pilot => pilot(note),
         Who::Siren => siren(note),
         Who::Knight => knight(note),
+        Who::Lid => lid(note),
     }
 }
 
@@ -148,5 +149,22 @@ fn knight(note: u8) -> Vec<f64> {
         tone(&mut tape, 0.0, 0.02, |_| ring, |t| 0.05 * (t / 0.002).min(1.0) * fade(t / 0.004));
     }
     echo(&mut tape, 0.034, 0.6, 0.55);
+    tape
+}
+
+/// A machine: a hard flat tone and one an octave lower, cut short. Two for each height, 229 to 557 Hz.
+fn lid(note: u8) -> Vec<f64> {
+    const LONG: f64 = 0.07;
+    let mut tape = tape(LONG);
+    let height = [0.78, 0.84, 0.93, 1.0, 1.1, 1.2, 1.42][usize::from(note / 2)];
+    let pitch = [294.0, 392.0][usize::from(note % 2)] * height;
+    let strength = |t: f64| (t / 0.002).min(1.0) * fade(t / LONG * 4.0);
+    tone(&mut tape, 0.0, LONG, |_| pitch / 2.0, |t| 0.4 * strength(t));
+    // The odd ones above it make it hard, the high ones are softer.
+    for above in (1..).step_by(2).map(f64::from).take_while(|above| pitch * above < HIGHEST) {
+        let far = pitch * above / 2_400.0;
+        let share = 0.3 / above / (1.0 + far * far * far * far).sqrt();
+        tone(&mut tape, 0.0, LONG, |_| pitch * above, |t| share * strength(t));
+    }
     tape
 }

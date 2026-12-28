@@ -20,6 +20,7 @@ pub enum Who {
     Hood,
     Siren,
     Knight,
+    Lid,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -127,7 +128,7 @@ struct Figure {
 }
 
 /// In the order of [`Who`].
-static FIGURES: [Figure; 5] = [
+static FIGURES: [Figure; 6] = [
     Figure {
         poses: LazyLock::new(|| Poses::unpack(include_bytes!("../sprites/characters/ring.bin"))),
         rest: 6,
@@ -187,6 +188,18 @@ static FIGURES: [Figure; 5] = [
         lifted: 0,
         wave: knight_wave,
         moves: knight_moves,
+    },
+    Figure {
+        poses: LazyLock::new(|| Poses::unpack(include_bytes!("../sprites/characters/lid.bin"))),
+        rest: 3,
+        half: 21,
+        high: 8.0,
+        bend: 3.0,
+        seed: 4,
+        upright: false,
+        lifted: 0,
+        wave: lid_wave,
+        moves: lid_moves,
     },
 ];
 
@@ -296,6 +309,27 @@ fn knight_moves(play: &mut Play, now: &Now) -> usize {
             play.lean(2, to, if speaks { 2 } else { 5 }) + if nods(3) { 5 } else { 0 }
         }
     }
+}
+
+/// A machine in a loop: one beat in eight steps, for ever. One step ahead, or it would stand at [`STILL`] in its
+/// faintest.
+fn lid_wave(q: f64, t: f64) -> f64 {
+    let step = (t * 7.0 + 1.0) as usize % 8;
+    ((q + step as f64 * 3.0) * 0.62).sin().abs() * [1.0, 0.5, 0.8, 0.5, 1.0, 0.25, 0.6, 0.25][step]
+}
+
+/// The lid tilts, and the dish turns without end: three tilts × three turns.
+fn lid_moves(play: &mut Play, now: &Now) -> usize {
+    let speaks = now.speech.loud.is_some();
+    let every = match now.mood {
+        Mood::Glad => 2,
+        Mood::Low => return swing(now.seconds / if speaks { 0.8 } else { 1.8 }, 3),
+        _ if speaks => 3,
+        _ => 7,
+    };
+    play.turn += usize::from(play.count.is_multiple_of(every));
+    let tilt = if now.mood == Mood::Glad { swing(now.seconds / 0.6, 2) } else { swing(now.seconds / 1.2, 3) };
+    tilt * 3 + play.turn % 3
 }
 
 /// Where a character is in its movement.
