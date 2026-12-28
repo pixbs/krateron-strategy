@@ -95,19 +95,22 @@ All numbers here are pixels of the picture, unless they say otherwise. Names in 
 
 **Name**: who speaks, in snow on a strip of night on the upper edge of his plate, 11 above it. Two who speak in turns stand in the same place: one goes with `sink`, the next comes with `rise`, then his plate stands there. A figure without a drawing: the plate from x = 4, no beak.
 
-**Skills**, [phone](interface/skills-phone.png), [desktop](interface/skills-desktop.png): four chains side by side, 62 apart, tier 1 below, tiers 80 apart (lying 78). A skill is the top of a tile with its thing on it, a front of 3 and a plate with its name, joined to the next by a pipe 15 wide.
+**Skills**, [phone](../art/source/interface/look/skills-phone.png), [desktop](../art/source/interface/look/skills-desktop.png): a constellation on the night with stars. Ten hexagons in four chains side by side, the first skill below, tiers up to 72 apart (lying 82). Radius 17, the big sign in it, the name 24 below its middle.
 
-| State | Tile | Name | Pipe above it |
+| State | Face | Sign | Border |
 |---|---|---|---|
-| Learnt | all its tones | snow on night | the side's light, 2 wide: it has climbed to the next one |
-| Can be learnt | all its tones | night on snow, a line of night | dark |
-| Not now: too dear, or the one before is missing | tones "dark" | shade on glacier, a line of shade | dark |
-| Not found | a bare dark tile with `guide`, the question mark | the same | dark |
+| Learnt | snow | night | snow |
+| Can be learnt | shade | snow | glacier |
+| Not now: too dear, or the one before is missing | night | glacier | shade |
+| Not found | night | `guide`, the question mark, shade | shade |
 
-- The one in hand has the ring. A plate shows it: at the left, lying above, a small real scene, 108 wide, that plays what the skill does in three steps and begins again; at the right its name, one line in shade, and in night why it cannot be learnt now: `Costs 9 ore, you have 7.` `Learn Harvest first.` `On {name}.` Or `Learnt.`
-- **A rival's stone**, `stones`: 7 × 9, a line of night around his colour, his cuts across, as in the bar of land. One for each rival that has the skill, 1 apart, on the upper edge of its name.
-- Keys: Back at the left, Learn with the sign of the skill and its price at the right, lying Back at the right and Learn at its left. Learn never stands where End turn does. White if it can be learnt, else night. None for what is learnt, its place stays empty.
-- **Signs of the skills**, small and big: `skills`, `crossing`, `twice`, `harvest`, `deep`, `tower`, `high-tower`, `key-rank-2`, `key-rank-3`, ink; `energy`, `ore` for the other two things of 1.0. The skill Again has the sign `twice`: `again` is the sign for playing a level again.
+- The one in hand is 4 larger, its border and its name are snow. No ring. Other names are glacier.
+- Between two skills dots of shade. Learnt: a line of snow, 2 wide, from the one before up to it.
+- One plate: a small real scene that plays what the skill does in three steps and begins again, upright at the left of the words, lying above them. Its name, one line in shade, in night the price and why it cannot be learnt now: `You have 7.` `Learn Harvest first.` `Win {name} to get it.` Or `Learnt.` The price stands there only when ore is all it asks for. The tree never moves with it.
+- **A rival's stone**, `stones`: 7 × 9, a line of night around his colour, his cuts across, as in the bar of land. One for each rival that has the skill, 1 apart, above the right end of its name.
+- Keys: the star is Learn, only while the one in hand can be learnt. Back is the hexagon beside it. Learn stands where End turn did: it takes no tap for the first 300 ms.
+- On a low screen (260 × 370) the tiers are nearer, the scene is 68 wide instead of 96, and the head stands beside the highest tier.
+- **Signs of the skills**, small and big: `skills`, `crossing`, `twice`, `harvest`, `deep`, `tower`, `high-tower`, `key-rank-2`, `key-rank-3`, ink; `panels`, `drill` for the other two things of 1.0. The skill Again has the sign `twice`: `again` is the sign for playing a level again.
 
 **Map**: one space, seen from three distances. Pictures: [sun](interface/map-phone.png), [planet](interface/map-planet-phone.png), [galaxies](interface/map-galaxies-phone.png), and the same with `-desktop`. `crates/game/src/space.rs` holds the places, `map.rs` the rest.
 
@@ -235,7 +238,7 @@ Phone and desktop for each. Tablet: [turn](interface/turn-tablet.png).
 | Goal of income, Takachiho [phone](interface/income-phone.png) [desktop](interface/income-desktop.png) | plates instead of the bar of land | as a turn |
 | First steps | as every match, but without energy: what was not taught is not there | as a turn |
 | The way to the skills [phone](interface/skills-key-phone.png) [desktop](interface/skills-key-desktop.png), nothing to pay with [phone](interface/skills-key-low-phone.png) [desktop](interface/skills-key-low-desktop.png) | nothing chosen, in a level with skills: the key Skills, last in the row, also with nothing to pay with | key: the skills |
-| Skills [phone](interface/skills-phone.png) [desktop](interface/skills-desktop.png) | ore, head, the tree, the plate of the one in hand, back, learn. The planet is away | a tile: in hand. Learn: learnt, if it can be, else it shakes and the line in the plate says why. Back: the turn |
+| Skills [phone](interface/skills-phone.png) [desktop](interface/skills-desktop.png) | ore, head, the constellation, the plate of the one in hand, back, learn if it can be. The planet is away | a hexagon: in hand. Learn: learnt. Enter on one that cannot be learnt: it shakes, the plate says why. Back: the turn |
 | A unit that is done, chosen [phone](interface/again-phone.png) [desktop](interface/again-desktop.png), too dear [phone](interface/again-dear-phone.png) [desktop](interface/again-dear-desktop.png) | with the skill Again: the key Move again with its price in energy. No rank up: it cannot be done now | key: the unit is ready again. Too dear: it shakes, the plate says what is missing |
 
 - Six keys in the row upright, five lying: more units than that are chosen on the planet, or when the first ones are done.
@@ -261,9 +264,9 @@ Only whole pixels, no blur, no fade. 12 pictures a second for what lives, up to 
 | Somebody speaks | the figure rises from the edge, then the plate stands there and the letters come. It sinks into the edge again. The keys are away | `rise`, `sink` |
 | The map | a flight to a planet 700 ms, to a sun or all galaxies 800 ms, slow at both ends. A match opens and closes with the light of day, a disc of glacier that grows from the planet or shrinks to it, 600 and 400 ms | `flap` for the keys |
 | A galaxy opens | after the win: out to the sun, then out until all suns are seen, over, and down to the new one, 1.5 s | |
-| Skills | the planet goes, the tree stands there at once, its keys flap open. Back: at once | `flap` |
+| Skills | the planet goes, the constellation stands there at once, its keys come. Back: at once | `flap` |
 | A real scene in a plate | three steps of 0.8 s, 1.6 s still, again | |
-| Learnt | light climbs from its name to the next tile, 400 ms. Then the ring and the key Learn go | `climb` |
+| Learnt | light climbs to it from the skill before, 500 ms. The star Learn goes at once | |
 | Nothing left to do | End turn turns white with the next picture | |
 | The goal is met | the realm flashes ring by ring from the base, 83 ms each: its snow takes the side's colour. Again every 2 s | |
 | Win, loss | after 700 ms the receipt comes up from its lower edge, 400 ms for a line, 520 for one of three rows, 80 for the rule. Heard: the paper `step`, the score `claim-3`, the coin `claim-5`, what is new `rank`. A tap shows all at once | it stands there |
