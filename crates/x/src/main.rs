@@ -2,6 +2,7 @@
 
 mod play;
 mod png;
+mod song;
 mod sounds;
 mod tap;
 mod times;
@@ -25,6 +26,7 @@ THREADS=8 cargo x play ...            with more threads than 3
 cargo x tap <planet> [hard] <taps>    plays by hand from the terminal
 cargo x times                         milliseconds for each step of a picture
 cargo x sounds                        writes the sound files
+cargo x song <name>                   a song of the game as a file in .look, and how long it took
 cargo x web                           the web build, in dist
 cargo x serve [port]                  the web build in a browser, http://localhost:8080
 cargo x scenes                        the names of all scenes";
@@ -51,6 +53,7 @@ fn main() -> ExitCode {
         ["tap", ref rest @ ..] => tap::run(rest),
         ["times"] => times::run(),
         ["sounds"] => sounds::run(),
+        ["song", name, ref rest @ ..] => song::run(name, rest),
         ["web"] => web::build(),
         ["serve", ref rest @ ..] => web::serve(rest.first().unwrap_or(&"8080")),
         ["scenes"] => {

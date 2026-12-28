@@ -8,6 +8,7 @@ publish.workspace = true
 [dependencies]
 game.workspace = true
 kit.workspace = true
+music.workspace = true
 rivals.workspace = true
 rules.workspace = true
 
