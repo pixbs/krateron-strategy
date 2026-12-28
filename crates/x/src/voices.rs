@@ -14,6 +14,7 @@ pub fn score(who: Who, note: u8) -> Vec<f64> {
         Who::Siren => siren(note),
         Who::Knight => knight(note),
         Who::Lid => lid(note),
+        Who::Hat => hat(note),
     }
 }
 
@@ -165,6 +166,27 @@ fn lid(note: u8) -> Vec<f64> {
         let far = pitch * above / 2_400.0;
         let share = 0.3 / above / (1.0 + far * far * far * far).sqrt();
         tone(&mut tape, 0.0, LONG, |_| pitch * above, |t| share * strength(t));
+    }
+    tape
+}
+
+/// An old chest: low and rough behind a moustache, and its pitch is never quite steady. 59 to 123 Hz.
+fn hat(note: u8) -> Vec<f64> {
+    const LONG: f64 = 0.14;
+    let mut tape = tape(LONG);
+    let higher = |step: f64| (0..note).fold(1.0, |ratio, _| ratio * step);
+    let (low, mouth) = (58.6 * higher(1.07), 420.0 * higher(1.08));
+    let trembles = |t: f64| 1.0 + 0.03 * sine(5.9 * t + 0.3 * f64::from(note));
+    for above in (1..).map(f64::from).take_while(|above| low * above * 1.03 < HIGHEST) {
+        let far = low * above / 1_300.0;
+        let share = through(low * above, mouth, 1.3) / above / (1.0 + far * far * far * far).sqrt();
+        tone(
+            &mut tape,
+            0.0,
+            LONG,
+            |t| low * above * trembles(t),
+            |t| share * (t / 0.01).min(1.0) * fade(t / LONG * 4.0),
+        );
     }
     tape
 }

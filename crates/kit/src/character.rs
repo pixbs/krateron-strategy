@@ -21,6 +21,7 @@ pub enum Who {
     Siren,
     Knight,
     Lid,
+    Hat,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -121,6 +122,8 @@ struct Figure {
     upright: bool,
     /// So many pixels higher while low, or it would lie on the edge of the glass.
     lifted: i32,
+    /// It sits low in the face, like a mouth: angry, its ends hang.
+    mouth: bool,
     /// The pattern of the voice: 0 to 1 for a column and a time.
     wave: fn(f64, f64) -> f64,
     /// Calm: which of all poses. Glad and low: which of the loop.
@@ -128,7 +131,7 @@ struct Figure {
 }
 
 /// In the order of [`Who`].
-static FIGURES: [Figure; 6] = [
+static FIGURES: [Figure; 7] = [
     Figure {
         poses: LazyLock::new(|| Poses::unpack(include_bytes!("../sprites/characters/ring.bin"))),
         rest: 6,
@@ -138,6 +141,7 @@ static FIGURES: [Figure; 6] = [
         seed: 3,
         upright: false,
         lifted: 0,
+        mouth: false,
         wave: ring_wave,
         moves: ring_moves,
     },
@@ -150,6 +154,7 @@ static FIGURES: [Figure; 6] = [
         seed: 5,
         upright: false,
         lifted: 5,
+        mouth: false,
         wave: pilot_wave,
         moves: pilot_moves,
     },
@@ -162,6 +167,7 @@ static FIGURES: [Figure; 6] = [
         seed: 2,
         upright: false,
         lifted: 3,
+        mouth: false,
         wave: hood_wave,
         moves: hood_moves,
     },
@@ -174,6 +180,7 @@ static FIGURES: [Figure; 6] = [
         seed: 7,
         upright: false,
         lifted: 0,
+        mouth: false,
         wave: siren_wave,
         moves: siren_moves,
     },
@@ -186,6 +193,7 @@ static FIGURES: [Figure; 6] = [
         seed: 4,
         upright: true,
         lifted: 0,
+        mouth: false,
         wave: knight_wave,
         moves: knight_moves,
     },
@@ -198,8 +206,22 @@ static FIGURES: [Figure; 6] = [
         seed: 4,
         upright: false,
         lifted: 0,
+        mouth: false,
         wave: lid_wave,
         moves: lid_moves,
+    },
+    Figure {
+        poses: LazyLock::new(|| Poses::unpack(include_bytes!("../sprites/characters/hat.bin"))),
+        rest: 2,
+        half: 17,
+        high: 9.0,
+        bend: 3.0,
+        seed: 5,
+        upright: false,
+        lifted: 0,
+        mouth: true,
+        wave: hat_wave,
+        moves: hat_moves,
     },
 ];
 
@@ -330,6 +352,28 @@ fn lid_moves(play: &mut Play, now: &Now) -> usize {
     play.turn += usize::from(play.count.is_multiple_of(every));
     let tilt = if now.mood == Mood::Glad { swing(now.seconds / 0.6, 2) } else { swing(now.seconds / 1.2, 3) };
     tilt * 3 + play.turn % 3
+}
+
+/// A moustache: thick and slow, it mumbles.
+fn hat_wave(q: f64, t: f64) -> f64 {
+    let hair = if q.rem_euclid(2.0) == 0.0 { 1.0 } else { 0.62 };
+    hair * (0.4 + 0.6 * (q * 0.45 + (t * 5.0).sin() * 1.6).sin().abs() * (t * 8.0 + q * 0.07).sin().abs())
+}
+
+/// The head turns, and nods on some words: level and nodding × five turns.
+fn hat_moves(play: &mut Play, now: &Now) -> usize {
+    let speaks = now.speech.loud.is_some();
+    let beat = |fast, slow| now.seconds / if speaks { fast } else { slow };
+    match now.mood {
+        Mood::Glad => swing(beat(0.15, 0.5), 5),
+        Mood::Low => swing(beat(0.9, 2.2), 3),
+        _ => {
+            let sways = whole((now.seconds * 0.45).sin() * 1.2) + 2;
+            let to = if speaks { pick(now.seconds / 1.3, 5) } else { sways as usize };
+            let nods = speaks && now.speech.words % 3 == 1;
+            play.lean(2, to, if speaks { 2 } else { 5 }) + if nods { 5 } else { 0 }
+        }
+    }
 }
 
 /// Where a character is in its movement.
@@ -578,10 +622,11 @@ impl Figure {
                 let trembles = (0.7 + 0.6 * loud) * (q * 0.8 + t * 31.0).sin();
                 Column::Swing(swing * 0.5, self.bend * 0.45 * d * d + trembles)
             }
-            // A V like drawn brows, with teeth.
+            // A V like drawn brows, with teeth. As a mouth it stands on its head.
             Mood::Angry => {
                 let tooth = q.rem_euclid(5.0) / 4.0 * self.high * (1.0 - d.abs()) * (0.1 + 0.75 * loud);
-                Column::Swing(swing * 0.35 + tooth, self.bend * (0.3 - 1.15 * d.abs()))
+                let brow = self.bend * (0.3 - 1.15 * d.abs());
+                Column::Swing(swing * 0.35 + tooth, if self.mouth { -brow } else { brow })
             }
             // Full swing, on and off.
             _ => {
