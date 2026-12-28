@@ -326,12 +326,9 @@ impl Lessons {
         self.now.as_ref().map(|now| now.lesson.words())
     }
 
-    /// Whether this pixel lies on its plate.
-    pub fn hits(&self, zones: &Zones, low: [i32; 3], (x, y): (i32, i32)) -> bool {
-        self.now.as_ref().is_some_and(|now| {
-            let ([left, top, width, height], ..) = laid(now.lesson, zones, low);
-            (left..left + width).contains(&x) && (top..top + height).contains(&y)
-        })
+    /// Where its plate stands.
+    pub fn place(&self, zones: &Zones, low: [i32; 3]) -> Option<Place> {
+        self.now.as_ref().map(|now| laid(now.lesson, zones, low).0)
     }
 
     pub fn leads(&self) -> Leads {

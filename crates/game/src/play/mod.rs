@@ -419,6 +419,12 @@ impl Play {
             .or_else(chosen)
     }
 
+    /// Where the lesson stands, if it does.
+    fn lesson(&self, game: &Match, zones: &Zones) -> Option<kit::column::Place> {
+        let shown = !self.covered() && self.lessons.words().is_some_and(|words| self.line.shows(&words));
+        self.lessons.place(zones, self.view(game).low(zones)).filter(|_| shown)
+    }
+
     /// The rival goes on faster.
     fn hurry(&mut self) {
         if let (Some(watch), Some(stage)) = (&mut self.watch, &mut self.stage) {
@@ -802,10 +808,12 @@ impl Place for Play {
         let Some(game) = &shared.save.playing else { return };
         // The planet behind a lesson cannot be seen, so it is not touched.
         if let Input::Press { x, y, .. } = input
-            && self.lessons.words().is_some_and(|words| self.line.shows(&words))
-            && self.lessons.hits(&zones, self.view(game).low(&zones), zones.pixel(x, y))
+            && let Some([left, top, width, height]) = self.lesson(game, &zones)
         {
-            return;
+            let (x, y) = zones.pixel(x, y);
+            if (left..left + width).contains(&x) && (top..top + height).contains(&y) {
+                return;
+            }
         }
         let touch = self.hud.touch(&self.view(game), &zones, input);
         let tile = match input {
@@ -898,7 +906,7 @@ impl Place for Play {
         self.line.step(seconds);
         fresh |= self.line.show(self.says(game));
         let low = view.low(&zones);
-        let taught = self.lessons.words().filter(|words| self.line.shows(words) && !self.covered());
+        let taught = self.lesson(game, &zones);
         if taught.is_some() {
             fresh |= self.lessons.step(seconds, &zones, low, still);
         }
