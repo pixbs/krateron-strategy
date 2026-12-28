@@ -8,7 +8,7 @@ use crate::Output;
 /// No more at once.
 const MOST: usize = 2;
 /// Who has a voice, its name in the files, and how many notes it has, from low to high.
-const VOICES: [(Who, &str, u8); 1] = [(Who::Ring, "ring", 12)];
+const VOICES: [(Who, &str, u8); 2] = [(Who::Ring, "ring", 12), (Who::Hood, "hood", 12)];
 /// Which of five notes a letter has, from a to z. Any will do, but always the same.
 const LETTERS: &[u8; 26] = b"00214002412341300222424134";
 
