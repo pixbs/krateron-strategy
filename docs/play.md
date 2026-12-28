@@ -170,28 +170,28 @@ The other moments, first heard here:
 
 ### Obsidian, the stealth keep
 
-Opens after Tuff. `obsidian.txt`.
+Opens after Tuff. `obsidian.txt`. Blue has the buildings of the stealth keep. Red has Rank 2, Panels and Drill, no more. The words are those of `docs/story.md`; before a match the ring adds the line below.
 
 | Planet | New idea | It gives | n, land | Rivals: how they play, hostility, has | Won by | How it is lost | Turns |
 |---|---|---|---|---|---|---|---|
-| 47 The meeting | A draft, the map of 33 | Nothing | 3, 26 | blue short 80, Rank 2 | 60 % for 2 turns, or no other base left | Rank 2 takes the base | 6 |
-| 34 The lookout | None for now: a plain fight for the middle | Nothing | 4, 31 | blue short 20, Rank 2 | 60 % for 3 turns | Blue closes the middle first | 9 |
-| 48 The quiet planet | A draft, the map of 38 | Nothing | 4, 41, a third spires | blue short 50, Drill, Harvest | 60 % for 3 turns | He clears the wood and buys the rest | 10 |
-| 49 The stolen base (final) | A draft, the map of 40 | Free play | 4, 30 | blue short 40, Tower | 60 % for 3 turns | Rank 1 stands before the tower while Blue grows | 8 |
+| 47 The meeting | Two ways around a lake: who strikes on one leaves the other open | Nothing | 3, 20 | blue short 40, Rank 2 | 60 % for 3 turns | Blue is faster around the lake | 4 |
+| 34 The lookout | All ways meet in the middle, and Blue has it, with rank 1 | Nothing | 4, 31 | blue short 40, Rank 2 | 60 % for 3 turns | Blue keeps the middle and takes the arms | 8 |
+| 48 The quiet planet | Energy wins. Spires grow on empty land, but not on panels. Blue only grows | Nothing | 4, 31, 25 spires | blue greedy 0, Rank 2, Panels | 13 energy a turn | Blue has 60 % for 3 turns | 5 |
+| 49 The stolen base (final) | Each base lies in a keep with one door. A tower guards half of Blue's keep, not the door and not the base. All land outside is not enough: take the door too | Free play | 4, 29 | blue short 40, a tower; he can learn Rank 2 | 75 % for 2 turns | Blue learns Rank 2 and walks into the open base of Red | 7 |
 
-| Planet | Card | `start` | `win` |
+| Planet | Card | The line of the ring | In the match |
 |---|---|---|---|
-| 47 | Somebody needs help here. One base, one rival. | Rank 2 walks into bases. His can take yours. | That was easy. Two more ways are open. |
-| 34 | Blue holds the middle. Go around him. | He holds the middle with rank 2. Take the land around it. | The middle is yours. From here one sees far. |
-| 48 | Spires all over. Nobody makes a sound. | He earns 2 ore for each spire he clears. Leave him few. | It is quiet again. |
-| 49 | The base is behind a tower. Rank 2 walks past it. | A tower guards its tile and those beside it. Rank 1 stays out. | Planets without a name are open to you. Pick a number. |
+| 47 | A lake, and two ways around. One base, one rival. | Two ways lead around the lake. Strike on one, and guard the other. | `rival` |
+| 34 | Who holds the middle sees every way. Blue holds it. | All ways meet in the middle. Rank 2 drives his units out. | `claim` |
+| 48 | Here energy wins. 13 a turn, before Blue has the land. | Win with 13 energy a turn. Spires grow on empty land, but never on panels. | `claim` |
+| 49 | Get his base back. One tower guards it, but not the door. | A tower stops rank 1 and 2 on its tile and beside it. The door and the base lie open. | `falls` |
 
 | Planet | Hard, the second time |
 |---|---|
-| 47 | Blue starts with a unit of rank 2 at the neck |
-| 34 | Blue has Rank 3 too, and starts with 2 ore |
-| 48 | Spires spread twice as fast |
-| 49 | Blue starts with 5 ore |
+| 47 | One of Blue's units has rank 2, and he starts with 4 ore more |
+| 34 | A unit of rank 2 stands in the middle, and Blue starts with 1 ore more |
+| 48 | Spires spread twice as fast, and Red starts with 2 ore less |
+| 49 | Blue has Rank 2 and Rank 3, but starts without ore |
 
 ### Galena, the saucer
 
