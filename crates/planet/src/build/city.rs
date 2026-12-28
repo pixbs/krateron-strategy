@@ -1,5 +1,5 @@
 //! The base and the drills. Near they are models out of the tile kit, `shapes/cities.txt`, those of the five races out of
-//! `shapes/races.txt`; from far away those of basalt are a few striped blocks at the same places. The frame of a tile is
+//! `shapes/races.txt`; from far away they are a few simple bodies at the same places. The frame of a tile is
 //! that of the kit, so every one looks south as in its picture.
 
 use std::sync::LazyLock;
@@ -30,11 +30,18 @@ pub fn build(world: &World, maker: &mut Maker) {
         maker.keep(&key, |maker| {
             let (model, size) = (model(site, site.variant), size(world, tile, site.variant));
             let seal = if site.kind == Kind::Base { Stuff::Seal } else { Stuff::Box };
-            near(maker.on(tile), tile, model, size, seal, Only::Near);
-            match (site.race, site.kind) {
-                (Race::Basalt, Kind::Base) => far_base(maker, tile),
-                (Race::Basalt, _) => far_drill(maker, model, size),
-                _ => near(maker, tile, model, size, seal, Only::Far),
+            near(maker.on(tile), tile, model, size, seal);
+            let base = site.kind == Kind::Base;
+            let foot = yard(world, tile.id, site.variant, Only::Far).foot;
+            let draw = &mut Sketch { maker, size, foot };
+            match site.race {
+                Race::Basalt if base => far_base(draw.maker, tile),
+                Race::Basalt => far_drill(draw.maker, model, size),
+                Race::Shell => far_shell(draw, base),
+                Race::Saucer => far_saucer(draw, base),
+                Race::Keep => far_keep(draw, base),
+                Race::Fortress => far_fortress(draw, base),
+                Race::Tether => far_tether(draw, base),
             }
         });
     }
@@ -239,12 +246,12 @@ fn stand([x, y, z]: Point3, size: f64) -> Point3 {
 }
 
 /// Sets a model down on its tile. `seal` is what its owner's roofs carry.
-fn near(maker: &mut Maker, tile: &Tile, model: &Model, size: f64, seal: Stuff, only: Only) {
+fn near(maker: &mut Maker, tile: &Tile, model: &Model, size: f64, seal: Stuff) {
     // Of each top its number and the middle of its first piece, whose light counts for all.
     let mut tops = vec![(0, None); model.faces.iter().map(|f| f.number + 1).max().unwrap_or(1)];
     for shape in &model.faces {
         let (number, mid) = &mut tops[shape.number];
-        let top = Top { mid: *mid, only, ..Top::default() };
+        let top = Top { mid: *mid, only: Only::Near, ..Top::default() };
         if shape.number > 0 && *number == 0 {
             *number = maker.number();
             let share = 1. / shape.points.len() as f64;
@@ -267,22 +274,20 @@ fn near(maker: &mut Maker, tile: &Tile, model: &Model, size: f64, seal: Stuff, o
         }
     }
     for Trace { look, points } in &model.lines {
-        let look = Stroke { only, ..*look };
         let mut points: Vec<Point3> = points.iter().map(|p| stand(*p, size)).collect();
         if points[points.len() - 1][2] > LOW {
             if look.glows && points[0][2] < LOW {
                 points[0][2] = LIE;
             }
-            maker.line(&points, look);
+            maker.line(&points, *look);
         } else if !look.glows {
             // A light on the ground is a wire, and those come with the net.
             for part in points.windows(2).filter_map(|pair| cut(pair[0], pair[1], &tile.outline)) {
-                maker.line(&part, look);
+                maker.line(&part, *look);
             }
         }
     }
-    // From far away there are none.
-    for (at, wall) in model.windows.iter().filter(|_| only == Only::Near) {
+    for (at, wall) in &model.windows {
         maker.window(stand(*at, size), *wall);
     }
 }
@@ -547,4 +552,187 @@ fn blocks(model: &Model, size: f64, foot: Point2) -> Vec<Block> {
         all.push(block);
     }
     all
+}
+
+/// Draws what a race builds from far away. Places are those of the near model, lengths run as in [`seen`].
+struct Sketch<'a> {
+    maker: &'a mut Maker,
+    size: f64,
+    /// Where the wire ends, on the tile itself.
+    foot: Point2,
+}
+
+/// An outline and the height it lies at.
+type Level<const N: usize> = (f64, [Point2; N]);
+
+impl Sketch<'_> {
+    fn at(&self, p: Point2, z: f64) -> Point3 {
+        stand(seen(p, z), self.size)
+    }
+
+    /// A body over outlines with equally many points, the lowest first.
+    fn body<const N: usize>(&mut self, walls: Stuff, lid: Stuff, levels: &[Level<N>]) {
+        let top = Top { number: self.maker.number(), only: Only::Far, ..Top::default() };
+        let rings: Vec<_> = levels.iter().map(|(z, ring)| ring.map(|p| self.at(p, *z)).to_vec()).collect();
+        self.maker.loft(&rings, walls, Some(lid), top);
+    }
+
+    fn block<const N: usize>(&mut self, walls: Stuff, lid: Stuff, foot: [Point2; N], high: f64) {
+        self.body(walls, lid, &[(0., foot), (high, foot)]);
+    }
+
+    /// The same, but it ends in a point, and each side has its own stuff.
+    fn blade<const N: usize>(&mut self, walls: [Stuff; N], levels: &[Level<N>], tip: (Point2, f64)) {
+        let top = Top { only: Only::Far, ..Top::default() };
+        for (k, (z, ring)) in levels.iter().enumerate() {
+            let (high, next) = levels.get(k + 1).copied().unwrap_or((tip.1, [tip.0; N]));
+            for (i, stuff) in walls.into_iter().enumerate() {
+                let j = (i + 1) % N;
+                let [a, b] = [i, j].map(|i| self.at(ring[i], *z));
+                let [c, d] = [j, i].map(|i| self.at(next[i], high));
+                // Four corners would not lie in one plane, and a line on them would sink in.
+                self.maker.face(&[a, b, c], stuff, top);
+                self.maker.face(&[a, c, d], stuff, top);
+            }
+        }
+    }
+
+    /// The light from the end of the wire on.
+    fn climb(&mut self, way: &[(Point2, f64)]) {
+        let way = way.iter().map(|(p, z)| self.at(*p, *z));
+        let way: Vec<Point3> = std::iter::once(seen(self.foot, LIE)).chain(way).collect();
+        climb(self.maker, &way);
+    }
+
+    /// More light, all at one height.
+    fn light(&mut self, z: f64, way: &[Point2]) {
+        let way: Vec<Point3> = way.iter().map(|p| self.at(*p, z)).collect();
+        self.maker.line(&way, Stroke { only: Only::Far, hide: 1.6, ..Stroke::default() });
+    }
+}
+
+fn round([x, y]: Point2, r: f64) -> [Point2; 8] {
+    let (a, b) = (r * 0.924, r * 0.383);
+    [[a, -b], [a, b], [b, a], [-b, a], [-a, b], [-a, -b], [-b, -a], [b, -a]].map(|p| add(p, [x, y]))
+}
+
+/// A blade that sweeps out to the right over a black hollow, with the light on its edge. A drill is lower and has two
+/// small ones beside it.
+fn far_shell(draw: &mut Sketch, base: bool) {
+    let walls = [Stuff::Steel, Stuff::Ink, Stuff::Milk, Stuff::Pale, Stuff::Steel];
+    if base {
+        let levels = [
+            (0., [[-8.2, -1.4], [-4., -6.2], [4.9, -3.9], [9.2, -1.8], [-1.8, 3.]]),
+            (2., [[-6.6, -1.], [-3.6, -4.4], [1.8, -2.6], [6.4, -0.8], [-1.6, 3.]]),
+            (6., [[-5., -0.6], [-3.2, -1.8], [-1.2, -1.4], [2.6, 0.4], [-1.4, 3.]]),
+            (12., [[-3.8, 0.], [-2.8, -0.6], [-2., -0.4], [0.6, 1.], [-1.2, 2.8]]),
+        ];
+        let tip = ([-0.4, 1.5], 19.);
+        draw.blade(walls, &levels, tip);
+        draw.climb(&[([9.2, -1.8], 0.2), ([6.4, -0.8], 2.), ([2.6, 0.4], 6.), ([0.6, 1.], 12.), tip]);
+    } else {
+        let levels = [
+            (0., [[-8.2, 3.2], [-4.6, 0.], [1.6, -0.9], [4.1, -0.8], [-1., 7.7]]),
+            (3., [[-7.2, 3.3], [-5., 1.4], [-2.4, 1.], [0., 1.2], [-1.8, 6.]]),
+        ];
+        let tip = ([-5.7, 3.5], 9.);
+        draw.blade(walls, &levels, tip);
+        draw.climb(&[([0., 1.2], 3.), tip]);
+        for [x, y] in [[4.6, 4.], [-5.4, -3.4]] {
+            let foot = [[x - 2.6, y - 0.4], [x + 3., y - 2.], [x + 0.8, y + 2.8]];
+            draw.blade([Stuff::Steel, Stuff::Pale, Stuff::Steel], &[(0., foot)], ([x, y + 0.6], 4.6));
+        }
+    }
+}
+
+/// A round dish on a drum of light, a thin tower beside it.
+fn far_saucer(draw: &mut Sketch, base: bool) {
+    let (mid, r, z) = if base { ([1.7, -0.6], 7.5, 9.5) } else { ([1.7, 1.6], 4.6, 5.8) };
+    let ([x, y], high) = if base { ([-6.56, 4.4], 15.) } else { ([-5.7, 4.8], 9.) };
+    let (drum, neck) = (round(mid, r * 0.66), z * 0.6);
+    draw.block(Stuff::Glow, Stuff::Glow, drum, neck);
+    draw.body(Stuff::Shaft, Stuff::Pale, &[(neck, drum), (z, round(mid, r))]);
+    draw.block(Stuff::Milk, Stuff::Milk, round(mid, r * 0.8), z + 0.1);
+    let ring = round(mid, r / 2.);
+    draw.light(z + 0.1, &ring);
+    draw.light(z + 0.1, &[ring[7], ring[0]]);
+
+    let (w, d) = (1.4, 1.1);
+    draw.block(Stuff::Slab, Stuff::Steel, [[-w, -d], [w, -d], [w, d], [-w, d]].map(|p| add(p, [x, y])), high);
+    let front = [x, y - d - 0.05];
+    draw.climb(&[(front, LIE), (front, high)]);
+    let [from, to] = [high, high + 2.].map(|z| draw.at([x, y], z));
+    let mast = Stroke { colour: Colour::Night, mast: true, only: Only::Far, hide: 1.6, ..Stroke::default() };
+    draw.maker.line(&[from, to], mast);
+    draw.maker.line(&[to, add(to, [0., 0., 1.2])], Stroke { colour: Colour::Owner, mast: false, ..mast });
+}
+
+/// A low black body on one line of light. On a base a fin stands on it, and the light falls out of its gate.
+fn far_keep(draw: &mut Sketch, base: bool) {
+    if base {
+        let foot = [[-8.6, -1.4], [-5.4, -3.8], [5., -3.6], [8.8, -1.4], [8.4, 4.2], [-0.4, 7.7], [-8., 4.4]];
+        let less = |k: f64| foot.map(|p| mul(p, k));
+        draw.body(Stuff::Shaft, Stuff::Gloom, &[(0., foot), (3., less(0.92)), (7., less(0.6))]);
+        let fin = [[-7., -2.4], [-4.8, -3.4], [1.2, -1.8], [0., 6.6], [-6., 4.4]];
+        let walls = [Stuff::Gloom, Stuff::Milk, Stuff::LandLit, Stuff::Ink, Stuff::Ink];
+        draw.blade(walls, &[(0., fin)], ([-3.4, 1.], 20.));
+        draw.blade([Stuff::Glow; 3], &[(0., [[-3.2, -5.6], [5.2, -5.4], [0.4, -2.]])], ([0.4, -2.], 7.5));
+        draw.climb(&[([2., -3.6], 3.)]);
+        draw.light(3., &[[-8.1, 4.], [-8.1, -1.3], [-5.1, -3.6], [4.7, -3.4], [8.2, -1.3], [7.9, 3.9]]);
+    } else {
+        let foot = [[-8.2, 2.6], [-3.8, -1.8], [2.2, -0.6], [3.7, 4.], [0.4, 7.7], [-5.6, 7.4]];
+        let ridge = [[-5.4, 3.4], [-4.8, 3.2], [1.2, 4.2], [1.4, 4.8], [1.2, 5.], [-5., 4.8]];
+        draw.body(Stuff::Shaft, Stuff::Milk, &[(0., foot), (3., foot), (7.4, ridge)]);
+        for (mid, high) in [([6.2, 3.8], 4.), ([-6., -4.2], 2.6)] {
+            let foot = [[-2.2, -1.4], [1.8, -1.8], [2.2, 1.4], [-1.8, 1.8]].map(|p| add(p, mid));
+            draw.block(Stuff::Shaft, Stuff::LandLit, foot, high);
+        }
+        draw.climb(&[([-3.8, -1.9], 2.4)]);
+        draw.light(2.4, &[[-8.3, 2.6], [-3.8, -1.9], [2.2, -0.7], [3.8, 4.]]);
+    }
+}
+
+/// Two pale steps with a cut of light between them, the left one with a tower.
+fn far_fortress(draw: &mut Sketch, base: bool) {
+    let walls = Stuff::Bastion;
+    if base {
+        let left = [[-2.8, -5.6], [1.4, -3.1], [-3.8, 6.9], [-8.2, 4.6]];
+        let tower = [[-5.2, 1.6], [-2.2, 3.2], [-3.9, 6.4], [-7.2, 4.4]];
+        let right = [[5.4, -2.4], [9.2, -0.2], [4.2, 8.4], [0.4, 6.4]];
+        let less = |ring: [Point2; 4]| ring.map(|p| lerp(middle(&ring), p, 0.88));
+        draw.body(walls, Stuff::Pale, &[(0., left), (10., less(left))]);
+        draw.block(walls, Stuff::Milk, tower, 15.);
+        draw.body(walls, Stuff::Pale, &[(0., right), (7.5, less(right))]);
+        draw.block(Stuff::Slot, Stuff::LandLit, [[2., -2.4], [5., -1.5], [0.6, 6.4], [-3.4, 6.8]], 3.);
+        draw.climb(&[([3.3, -1.9], 3.), ([-1.2, 6.4], 3.1)]);
+    } else {
+        draw.block(walls, Stuff::Pale, [[-3.2, -6.8], [0.8, -4.4], [-1.4, -0.4], [-5.6, -2.8]], 4.5);
+        draw.block(walls, Stuff::Milk, [[-5.6, -2.8], [-1.4, -0.4], [-3.4, 3.2], [-7.6, 0.8]], 8.);
+        draw.block(walls, Stuff::Pale, [[3.8, -2.6], [7.8, -0.4], [5.2, 4.], [1.6, 1.8]], 6.5);
+        draw.climb(&[([1.4, 0.2], 0.1), ([0.2, 2.6], 1.)]);
+    }
+}
+
+/// A ring, and the line straight up: on a base out of sight, on a drill just out of the ring.
+fn far_tether(draw: &mut Sketch, base: bool) {
+    let (mid, r, z, high) = if base { ([-1.3, 1.3], 5.4, 10.6, 32.) } else { ([-2.44, 0.6], 3.6, 6., 9.) };
+    let walls = Stuff::Footing;
+    draw.body(walls, Stuff::Pale, &[(0., round(mid, r * 1.12)), (z, round(mid, r))]);
+    draw.block(Stuff::Ink, Stuff::Ink, round(mid, r * 0.62), z + 0.05);
+    if base {
+        // The brace leans on it.
+        let foot = [[7.4, -4.8], [9., -2.6], [3.2, 0.8], [2.2, -1.2]];
+        let knee = [[7.2, -4.4], [8.6, -2.6], [3.2, 0.8], [2.2, -1.2]];
+        draw.body(
+            walls,
+            Stuff::Pale,
+            &[(0., foot), (5., knee), (14., [[2.6, -1.4], [3.6, 0.2], [2.8, 0.7], [1.8, -0.9]])],
+        );
+    } else {
+        // The wall that bends around its yard.
+        draw.block(walls, Stuff::Pale, [[1., 2.4], [3.4, 4.2], [3., 6.2], [-0.4, 4.2]], 5.5);
+        draw.block(walls, Stuff::Pale, [[6.2, -4.2], [7.8, -4.2], [7.4, 2.4], [3., 6.2]], 4.);
+    }
+    let front = |out: f64| [mid[0], mid[1] - r * out];
+    draw.climb(&[(front(1.14), LIE), (front(1.), z), (mid, z), (mid, high)]);
 }

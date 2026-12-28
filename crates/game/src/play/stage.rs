@@ -870,7 +870,7 @@ const ROOMS: [fn(&Zones) -> Room; 6] =
 
 /// For each race, in the order of `Race::ALL`, a planet of these sides around one tile. The first of them gets that tile
 /// as its base, so that all planets lie the same way.
-fn races(text: fn(usize, [usize; 7]) -> String) -> Box<dyn Place> {
+fn races(near: f64, text: fn(usize, [usize; 7]) -> String) -> Box<dyn Place> {
     let base = 80;
     let around = neighbours(4, base);
     let land: String = around.iter().flat_map(|at| neighbours(4, *at)).map(|at| format!(" {at}")).collect();
@@ -878,7 +878,7 @@ fn races(text: fn(usize, [usize; 7]) -> String) -> Box<dyn Place> {
     let show = |(i, (_, race)): (usize, &(&str, Race))| -> Shown {
         let text = format!("planet 4\nland{land}\n{}", text(i, [base, a, b, c, d, e, f]));
         let mut stage = Stage::of(&text.parse().expect("a scene has a state that can be read"), [*race; 4]);
-        stage.aside(0., 0.7);
+        stage.aside(0., near);
         (stage, ROOMS[i])
     };
     Box::new(Planets(Race::ALL.iter().enumerate().map(show).collect()))
@@ -976,8 +976,9 @@ pub(crate) const SCENES: &[Scene] = &[
     ("planet-17", || level(17)),
     ("planet-behind", behind),
     ("planets", choosing),
-    ("races", || races(one_side)),
-    ("races-sides", || races(four_sides)),
+    ("races", || races(0.7, one_side)),
+    ("races-far", || races(0., one_side)),
+    ("races-sides", || races(0.7, four_sides)),
     ("fields", || fields(0.9)),
     ("fields-far", || fields(0.)),
     ("towers", || towers(1.)),
