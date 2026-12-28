@@ -122,7 +122,7 @@ fn fields_of_every_size_can_be_drawn() {
         let corner = tiles.iter().position(|tile| tile.beside.len() == 5).unwrap();
         let high = |id: &usize| tiles[*id].ground.up[1];
         let pole = (0..tiles.len()).max_by(|a, b| high(a).total_cmp(&high(b))).unwrap();
-        let races = [Race::Basalt, Race::Shell, Race::Saucer];
+        let races = Race::ALL.map(|(_, race)| race);
         let fields = [corner, pole].into_iter().flat_map(|from| [1, 2, 5, 20].map(|count| (from, count)));
         for ((from, count), race) in fields.flat_map(|field| races.map(|race| (field, race))) {
             let what = format!("{race:?} on planet {n}, {count} tiles from {from}");
