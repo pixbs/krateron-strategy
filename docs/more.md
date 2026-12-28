@@ -88,8 +88,9 @@ Measured with `cargo test --release -p rivals --test towers -- --ignored --nocap
 | **3, as a drill** | 5 % | 9.5 % | 37 % |
 
 - **To stop nothing without energy is not enough by itself**: at 1 energy a turn as many matches stayed open with that rule as without it, 14 of 100. Units go dark before a high tower does, so its realm seldom runs dry. Only the price in energy breaks the wall.
-PAIRED
-- **The first tower of a realm is free** (R-BLD-04), so trying the skill costs its own price only. It does not make towers pay. `cargo x play towers`: the good bot with their skills and without, 100 free planets of each kind, n = 4 and 5, one and two rivals, sharp 3:
+- **Towers are worth their price now**: the good bot learns them in 8 of 10 matches and wins as often with them as without. The last row of the next table. Of those 160 matches 11 stayed open with towers and 11 without.
+- `cargo x play towers` prints the open matches too, and those of greedy sides alone.
+- **The first tower of a realm is free** (R-BLD-04), so trying the skill costs its own price only. By itself it did not make towers pay. `cargo x play towers`: the good bot with their skills and without, 100 free planets of each kind, n = 4 and 5, one and two rivals, sharp 3:
 
 | Price | Learnt in | Won only with towers | Won only without | All, with and without |
 |---|---|---|---|---|
@@ -97,6 +98,7 @@ PAIRED
 | the skill Tower at 2 ore | 64 | 2 | 12 | 46.8 %, 49.2 % |
 | **the first tower free** | 86 | 5 | 12 | 45.8 %, 47.5 % |
 | the same, and only towers close land (2026-12-28, 40 planets of each kind) | 42 of 160 | 1 | 6 | 49 %, 52 % |
+| **what holds: #282, a high tower takes 3 energy** (2026-12-28, 40 planets of each kind) | 129 of 160 | 13 | 14 | 45 %, 45 % |
 
 - **The skill is not what is too dear.** With both skills for nothing the bot still won less with towers, in each of twelve ways to choose the place: by 1 to 21 points (60 to 200 pairs each). Only skills and towers all for nothing won more: 55 % against 43 % (120 pairs). A tower that guards two tiles far, at the prices of before: 45 to 51 % against 52 % (120 to 200 pairs), no better.
 - **The prices in ore stay at 2 and 3.** Before #282, at 1 and 2 ore a side with towers won no more (31 % and 31 % on n = 4 and 5, against 33 % and 30 %), and the usual winner still built none (30 to 40 planets).

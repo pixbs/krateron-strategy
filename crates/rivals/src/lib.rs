@@ -337,9 +337,9 @@ mod tests {
         let drill = beside_a_drill().0;
         assert!(!near.is_empty() && near.iter().all(|(_, score)| *score > 0));
         assert!(near.iter().all(|(at, _)| neighbours(4, *at).contains(&drill)));
-        // Only a high one stops rank 3, rank 1 does not enter a drill, and one without energy costs a unit.
-        assert!(!towers("red rank3", "stock blue 20 20").is_empty());
-        assert_eq!(towers("red rank3", "stock blue 2 20"), []);
+        // Only a high one stops rank 3: one drill is not worth its energy. Rank 1 does not enter a drill, and a
+        // tower without energy costs a unit.
+        assert_eq!(towers("red rank3", "stock blue 20 20"), []);
         assert_eq!(towers("red rank1", "stock blue 20 20"), []);
         let units: Vec<String> = neighbours(4, 0)[1..].iter().map(TileId::to_string).collect();
         assert_eq!(towers("red rank2", &format!("stock blue 20 0\nblue rank2 {}", units.join(" "))), []);

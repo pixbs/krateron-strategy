@@ -293,6 +293,15 @@ pub(crate) const RED: &str = "red 6 38-42 63\nred rank1 38 39!\nred rank2 63";
 const TOWERS: &str = "allow unit rank2 rank3 panels drill tower high\n\
     red 6 38-42 63 73\nred rank1 38 41!\nred rank2 63";
 
+/// Blue has so much energy.
+fn before_towers(energy: u32) -> Box<Play> {
+    let red = format!(
+        "allow unit rank2 rank3 panels drill tower high\n\
+         red 6 38 40-42 63\nblue 37\nred rank1 38 41!\nred rank2 63\nhigh 37\ntower 87\nstore 35 5 {energy}"
+    );
+    scene(&red, 5, true, chosen(Chosen::Unit(38)))
+}
+
 pub(crate) const SCENES: &[Scene] = &[
     ("turn", || scene(&format!("{RED}\npanels 41"), 3, false, Hand::default())),
     ("unit", || scene(RED, 5, true, chosen(Chosen::Unit(38)))),
@@ -304,12 +313,10 @@ pub(crate) const SCENES: &[Scene] = &[
     // The column is held: the ghost stands there, and over each tile what a rival would need.
     ("tower", || scene(TOWERS, 9, true, Hand { buying: Some(Purchase::Tower), ..chosen(Chosen::Tile(39)) })),
     ("own-tower", || scene(&format!("{TOWERS}\ntower 39"), 9, true, chosen(Chosen::Tile(39)))),
-    // Rank 1 before a tower and a high tower. Between it and the cut off land lies a tile that joins them.
-    ("guarded", || {
-        let red = "allow unit rank2 rank3 panels drill tower high\n\
-            red 6 38 40-42 63\nblue 37\nred rank1 38 41!\nred rank2 63\ntower 37\nhigh 87";
-        scene(red, 5, true, chosen(Chosen::Unit(38)))
-    }),
+    // Rank 1 before a high tower and a tower. Between it and the cut off land lies a tile that joins them.
+    ("guarded", || before_towers(7)),
+    // The same high tower without energy.
+    ("guarded-out", || before_towers(0)),
 ];
 
 #[cfg(test)]

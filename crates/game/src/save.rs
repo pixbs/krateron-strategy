@@ -7,7 +7,8 @@ use std::fmt;
 
 use planet::build::world::{Race, Races};
 use rules::{
-    Command, Cover, FREE, Free, GIFTS, Galaxy, Level, Purchase, Side, Skill, State, galaxies, learnable, planets,
+    Command, Cover, FREE, Free, GIFTS, Galaxy, Level, Purchase, Side, Skill, State, galaxies, learnable,
+    planets,
 };
 
 use crate::match_::{Match, PLAYER, Terms, find, played};
