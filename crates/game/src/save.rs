@@ -11,6 +11,7 @@ use rules::{
     planets,
 };
 
+use crate::free::races;
 use crate::match_::{Match, PLAYER, Terms, find, played};
 use crate::score::Score;
 
@@ -165,11 +166,16 @@ impl Save {
     }
 
     fn close(&mut self, key: &str, head: &str, lines: &[&str], levels: &[Level], rules: u32) {
-        let Some((id, terms)) = terms(head) else { return };
+        let Some((id, mut terms)) = terms(head) else { return };
         let level = find(levels, id).cloned();
         let Some(level) = level.or_else(|| Free::of(id).map(Free::level)) else { return };
         if key == "match" {
-            let anew = rules < 2 && had_guard(id, lines) || rules < 3 && had_towers(&level, lines);
+            // With `rules 4` all planets have other maps: the moves on the old ones do not fit.
+            let moved = rules < 4 && find(&[], id).is_some();
+            if moved {
+                terms.races = races(&level);
+            }
+            let anew = moved || rules < 2 && had_guard(id, lines) || rules < 3 && had_towers(&level, lines);
             let lines = if anew { &[] } else { lines };
             self.playing = replay(Match::with(&level, terms), lines);
         } else if let Ok(state) = lines.join("\n").replace(GUARD, "").parse() {
@@ -388,7 +394,7 @@ impl fmt::Display for Save {
         writeln!(f, "motion {}", self.settings.motion.map_or("system", word))?;
         writeln!(f, "rival {}", self.settings.rival)?;
         writeln!(f, "free {}", self.free.number())?;
-        writeln!(f, "rules 3")?;
+        writeln!(f, "rules 4")?;
         writeln!(f, "map 2")?;
         if !self.open.is_empty() {
             writeln!(f, "open{}", self.open.iter().map(|id| format!(" {id}")).collect::<String>())?;
@@ -544,18 +550,37 @@ mod tests {
     #[test]
     fn a_match_by_other_rules_begins_anew() {
         let kept = |head: &str, lines: &str| {
-            let save = Save::read(&format!("best 31 90\n{head}\n{lines}end\n.\n"), &[]);
+            let save = Save::read(&format!("best 31 90\n{head}\n{lines}end\n.\n"), &campaign());
             assert_eq!(save.best[&31], 90);
             save.playing.unwrap().kept().len()
         };
-        let red = "match 36 found rank2 guard panels";
+        let red = "match 16 found rank2 guard panels";
         assert_eq!(kept(red, ""), 1, "nobody has learnt it");
         assert_eq!(kept(red, "learn 0 guard\n"), 0, "learnt by red");
-        assert_eq!(kept("match 34 found rank2", ""), 0, "blue began with it");
-        assert_eq!(kept("rules 2\nmatch 34 found rank2", ""), 1, "a match without Guard");
-        assert_eq!(kept("rules 2\nmatch 40 found rank2", ""), 0, "towers did not stop rank 2");
-        assert_eq!(kept("rules 3\nmatch 40 found rank2", ""), 1, "a match of today");
+        assert_eq!(kept("match 23 found rank2", ""), 0, "blue began with it");
+        assert_eq!(kept("rules 2\nmatch 23 found rank2", ""), 1, "a match without Guard");
+        assert_eq!(kept("rules 2\nmatch 4110001", "tower 0\n"), 0, "towers did not stop rank 2");
         assert_eq!(kept("match 4110001", ""), 0, "a rival may have learnt it");
+    }
+
+    #[test]
+    fn a_match_on_an_old_map_begins_anew_and_nothing_else_is_lost() {
+        let read = |rules: u32, id: u32| {
+            let text = format!(
+                "best 31 90\nhard 31 80\nfound rank2\nrules {rules}\nmatch {id} hard found rank2\nend\n.\n"
+            );
+            Save::read(&text, &[])
+        };
+        for planet in planets() {
+            let old = read(3, planet.id);
+            let game = old.playing.as_ref().unwrap();
+            assert_eq!((game.level(), game.kept().len()), (planet.id, 0), "{}", planet.title);
+            assert!(game.terms().hard && game.terms().found == Some(vec![Skill::Rank2]), "{}", planet.title);
+            assert_eq!(game.races(), races(planet), "{}", planet.title);
+            assert_eq!((old.best[&31], old.hard[&31], old.found()), (90, 80, vec![Skill::Rank2]));
+            assert_eq!(read(4, planet.id).playing.unwrap().kept().len(), 1, "{}", planet.title);
+        }
+        assert_eq!(read(3, 4110001).playing.unwrap().kept().len(), 1, "free planets are the same");
     }
 
     #[test]

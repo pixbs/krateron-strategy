@@ -107,21 +107,31 @@ pub fn stone(picture: &mut Picture, [x, y, width, height]: Place, side: Option<u
     }
 }
 
-/// As many plates as are wanted, lit by what comes in. Gives their place.
-pub fn income(picture: &mut Picture, middle: i32, y: i32, kind: &Sprite, wanted: i32, comes: i32) -> Place {
-    let width = wanted * 19 + 1;
-    let x = middle - width / 2;
+/// Before the plates: the plus and the way to them.
+const PLUS: i32 = 14;
+
+/// As many plates as are wanted, lit by what comes in, narrower where the room is short. Gives their place.
+pub fn income(
+    picture: &mut Picture,
+    [x, y, room]: [i32; 3],
+    kind: &Sprite,
+    wanted: i32,
+    comes: i32,
+) -> Place {
+    let step = 19.min((room - PLUS - 1) / wanted);
+    let width = wanted * step + 1;
+    let x = (x + (room - width) / 2).max(x + PLUS);
     for i in 0..wanted {
         let off = i >= comes;
-        let left = x + i * 19;
-        plate(picture, [left, y, 20, 17], off);
+        let left = x + i * step;
+        plate(picture, [left, y, step + 1, 17], off);
         let look = if off { Look::Off } else { Look::Plain };
         let paint = Paint { look, ..Paint::default() };
-        kind.draw(picture, left + 10 - kind.width / 2, y + 3, paint);
+        kind.draw(picture, left + (step + 1) / 2 - kind.width / 2, y + 3, paint);
     }
     sign("goal").draw(picture, x + width - 4, y + 17, Paint::default());
     // It is what comes each turn, as in the store, and not what is there.
-    text::line(picture, "+", x - 14, y + 1, true, Tone::Snow);
+    text::line(picture, "+", x - PLUS, y + 1, true, Tone::Snow);
     [x, y, width, 17]
 }
 

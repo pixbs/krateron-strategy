@@ -423,7 +423,7 @@ fn stores(picture: &mut Picture) {
             .draw(cell, [2, 4, 216]);
     });
     cells.put(220, 28, |cell| {
-        income(cell, 110, 2, sprite(Sheet::Signs, "ore"), 6, 4);
+        income(cell, [2, 2, 216], sprite(Sheet::Signs, "ore"), 6, 4);
     });
 }
 

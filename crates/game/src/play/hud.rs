@@ -384,7 +384,7 @@ impl View<'_> {
         let place @ [x, y, width] = zones.bar();
         let plates = |picture: &mut Picture, name, wanted, comes| {
             let y = if zones.upright { y } else { y - 5 };
-            bar::income(picture, x + width / 2, y, sprite(Sheet::Signs, name), wanted, comes);
+            bar::income(picture, [x, y, width], sprite(Sheet::Signs, name), wanted, comes);
         };
         match state.goal {
             Goal::Land { percent, turns } => {
