@@ -3,7 +3,7 @@
 use super::super::materials::Stuff;
 use super::super::mesh::Maker;
 use super::super::sphere::{Point2, add, lerp};
-use super::{Lay, Plan, SPAN, Thing, around, square};
+use super::{EDGE, Lay, Plan, SPAN, Thing, around, square};
 use crate::{Colour, Only};
 
 pub(in super::super) const PLANS: [Plan; 2] = [
@@ -12,6 +12,7 @@ pub(in super::super) const PLANS: [Plan; 2] = [
         step: SPAN / 6.,
         lanes: &[0., 9.75, 16.25],
         along: 1.,
+        edge: EDGE,
         swing: |_| -0.65,
         gap,
         things: [Some(HUT), Some(HATCH)],
@@ -22,6 +23,7 @@ pub(in super::super) const PLANS: [Plan; 2] = [
         step: SPAN / 4.,
         lanes: &[0., 13.],
         along: 1.,
+        edge: EDGE,
         swing: |_| -1.,
         gap,
         things: [Some(HUT), Some(HATCH)],

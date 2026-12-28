@@ -1,5 +1,6 @@
 //! The desert fortress: a paved bed with low blocks in diagonals, and along every row of light a channel of pale water with
-//! a gate house in the east and a low wall in the west. On some tiles a long tank.
+//! a gate house in the east and a low wall in the west. On some tiles a long tank. It is one dark mass, so it stays further
+//! from the border than others.
 
 use super::super::materials::Stuff;
 use super::super::mesh::Maker;
@@ -13,6 +14,7 @@ pub(in super::super) const PLANS: [Plan; 2] = [
         step: SPAN / 15.,
         lanes: &[0., 7.8, 13., 18.2],
         along: 1.,
+        edge: 1.9,
         swing: |_| 0.,
         gap: |i, lane| (i + 3 * (lane as i32 + 1)).rem_euclid(5) == 0,
         things: [None, Some(TANK)],
@@ -23,6 +25,7 @@ pub(in super::super) const PLANS: [Plan; 2] = [
         step: SPAN / 6.,
         lanes: &[0., 13.],
         along: 1.,
+        edge: 1.3,
         swing: |_| 0.,
         gap: |i, lane| (i + 2 * (lane as i32 + 1)).rem_euclid(3) == 0,
         things: [None, Some(TANK)],
@@ -77,11 +80,17 @@ fn channel(lay: &Lay, maker: &mut Maker, y: f64, half: f64, size: f64) {
     let all: Vec<i32> = lay.places(step).collect();
     for run in all.chunk_by(|a, b| wet(a) == wet(b)).filter(|run| run.len() > 3 && wet(&run[0])) {
         let ([west, _], [_, east]) = (piece(run[0]), piece(run[run.len() - 1]));
-        for across in run.iter().map(|k| piece(*k)) {
-            lay.flat(maker, &square(across, [y - half, y + half]), WATER, Stuff::Pale);
-            for rim in [y - half, y + half].map(|y| square(across, [y - 0.5 * size, y + 0.5 * size])) {
-                if lay.free(&rim) {
-                    curb(lay, maker, &rim, size);
+        // One piece for each tile, where the ground is flat.
+        let long = |part: &[i32]| [piece(part[0])[0], piece(part[part.len() - 1])[1]];
+        for part in lay.level(run, outline) {
+            lay.flat(maker, &square(long(part), [y - half, y + half]), WATER, Stuff::Pale);
+        }
+        for y in [y - half, y + half] {
+            let rim = |across| square(across, [y - 0.5 * size, y + 0.5 * size]);
+            let free = |k: &i32| lay.free(&rim(piece(*k)));
+            for part in run.chunk_by(|a, b| free(a) == free(b)).filter(|part| free(&part[0])) {
+                for part in lay.level(part, |k| rim(piece(k))) {
+                    curb(lay, maker, &rim(long(part)), size);
                 }
             }
         }
@@ -91,7 +100,13 @@ fn channel(lay: &Lay, maker: &mut Maker, y: f64, half: f64, size: f64) {
             curb(lay, maker, &square([west, west + 1.4 * size], [y - half, y + half]), size);
         }
         if ends(run[run.len() - 1] + 1) {
-            house(lay, maker, [east - 5. * size, east + 0.5], [y - half - size, y + half + size], size);
+            house(
+                lay,
+                maker,
+                [east - 5.5 * size, east - 0.5 * size],
+                [y - half - 0.5 * size, y + half + size],
+                size,
+            );
         }
     }
 }

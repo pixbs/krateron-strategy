@@ -6,7 +6,7 @@ use std::f64::consts::PI;
 use super::super::materials::Stuff;
 use super::super::mesh::Maker;
 use super::super::sphere::{Point2, add};
-use super::{Lay, Plan, SPAN, Thing, square, whole};
+use super::{EDGE, Lay, Plan, SPAN, Thing, square, whole};
 use crate::{Colour, Only};
 
 pub(in super::super) const PLANS: [Plan; 2] = [
@@ -15,6 +15,7 @@ pub(in super::super) const PLANS: [Plan; 2] = [
         step: LONG,
         lanes: &[0., 7.3, 12.5, 17.7],
         along: 1.,
+        edge: EDGE,
         swing: |_| 0.,
         gap: |i, lane| (i + 4 * (lane as i32 % 2)).rem_euclid(8) == 0,
         things: THINGS,
@@ -25,6 +26,7 @@ pub(in super::super) const PLANS: [Plan; 2] = [
         step: LONG,
         lanes: &[0., 12.2],
         along: 1.,
+        edge: EDGE,
         swing: |_| 0.,
         gap: |i, lane| (i + 8 * (lane as i32 % 2)).rem_euclid(16) == 0,
         things: THINGS,
@@ -66,12 +68,16 @@ fn bed(lay: &Lay, maker: &mut Maker, [first, count]: [i32; 2], across: [f64; 2],
     let piece = |k: i32| square([end(k), end(k + 1)], across);
     let mut there: Vec<bool> = (0..count).map(|k| lay.clear(&piece(k))).collect();
     whole(&mut there, 2 + size as usize);
-    // Piece by piece, so that a bed bends with the ground from tile to tile.
-    // Its front leans back, so it is seen from right above too.
-    for k in (0..count).filter(|k| there[*k as usize]) {
-        let top = square([end(k), end(k + 1)], [across[0], across[1] - 0.8 * size]);
-        lay.walls(maker, &piece(k), &top, [0., 1.2 * size], Stuff::LandLit);
-        lay.lid(maker, &top, 1.2 * size, Stuff::Pale);
+    let all: Vec<i32> = (0..count).collect();
+    let free = |k: &i32| there[*k as usize];
+    // A bed bends with the ground from tile to tile. Its front leans back, so it is seen from right above too.
+    for run in all.chunk_by(|a, b| free(a) == free(b)).filter(|run| free(&run[0])) {
+        for part in lay.level(run, piece) {
+            let long = [end(part[0]), end(part[part.len() - 1] + 1)];
+            let top = square(long, [across[0], across[1] - 0.8 * size]);
+            lay.walls(maker, &square(long, across), &top, [0., 1.2 * size], Stuff::LandLit);
+            lay.lid(maker, &top, 1.2 * size, Stuff::Pale);
+        }
     }
 }
 

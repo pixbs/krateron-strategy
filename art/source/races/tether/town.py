@@ -43,6 +43,8 @@ def build(t):
     for a in range(-180, 180, 15): line(t, [at(RO - .1, b, HIGH - RIM - .4, 1) for b in (a, a + 15)], seam)      # in pieces of two points: masts() takes no longer black line
     for a in (*(-90 + s*b for s in (-1, 1) for b in (17, 32, 49)), *range(41, 140, 14)): dot(at(RO, a, HIGH - RIM - 2.6, 1))
 
+    line(t, [*arc(RI + .1, HIGH + .1, 1), arc(RI + .1, HIGH + .1, 1)[0]], "faction")   # the light on the rim: from right above the well shows none
+
     # ---- the wall and its block
     P = [plan(X, Y) for X, Y, _ in WALL]; fall = [n for *_, n in WALL]; N = 4; path, high = [], []
     for i in range(len(P) - 1):                                                  # an even curve through the points

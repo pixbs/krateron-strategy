@@ -627,8 +627,8 @@ fn round([x, y]: Point2, r: f64) -> [Point2; 8] {
     [[a, -b], [a, b], [b, a], [-b, a], [-a, b], [-a, -b], [-b, -a], [b, -a]].map(|p| add(p, [x, y]))
 }
 
-/// A blade that sweeps out to the right over a black hollow, with the light on its edge. A drill is lower and has two
-/// small ones beside it.
+/// A blade that sweeps out to the right over a black hollow, with the light on its edge and along its foot: its pale side
+/// is lost on snow. A drill is lower and has two small ones beside it.
 fn far_shell(draw: &mut Sketch, base: bool) {
     let walls = [Stuff::Steel, Stuff::Ink, Stuff::Milk, Stuff::Pale, Stuff::Steel];
     if base {
@@ -641,6 +641,7 @@ fn far_shell(draw: &mut Sketch, base: bool) {
         let tip = ([-0.4, 1.5], 19.);
         draw.blade(walls, &levels, tip);
         draw.climb(&[([9.2, -1.8], 0.2), ([6.4, -0.8], 2.), ([2.6, 0.4], 6.), ([0.6, 1.], 12.), tip]);
+        draw.light(0.2, &[[-8.2, -1.4], [-4., -6.2], [4.9, -3.9], [9.2, -1.8]]);
     } else {
         let levels = [
             (0., [[-8.2, 3.2], [-4.6, 0.], [1.6, -0.9], [4.1, -0.8], [-1., 7.7]]),
@@ -649,6 +650,7 @@ fn far_shell(draw: &mut Sketch, base: bool) {
         let tip = ([-5.7, 3.5], 9.);
         draw.blade(walls, &levels, tip);
         draw.climb(&[([0., 1.2], 3.), tip]);
+        draw.light(0.2, &[[-8.2, 3.2], [-4.6, 0.], [1.6, -0.9], [4.1, -0.8]]);
         for [x, y] in [[4.6, 4.], [-5.4, -3.4]] {
             let foot = [[x - 2.6, y - 0.4], [x + 3., y - 2.], [x + 0.8, y + 2.8]];
             draw.blade([Stuff::Steel, Stuff::Pale, Stuff::Steel], &[(0., foot)], ([x, y + 0.6], 4.6));

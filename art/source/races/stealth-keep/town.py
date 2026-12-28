@@ -44,7 +44,7 @@ def build(t):
     for u, v in ((.36, .3), (.7, .66)): across(roof, "night", u, v, wall=1)
     for u, v in ((.34, .36), (.68, .7)): across(rear, "night", u, v, wall=4)
     for i in range(4): on(chin, "glacier", (-4 + 2*i, -6), (-4 + 2*i, -6)); q = lerp(FEET["R1"], FEET["R2"], .3 + .125*i); L("glacier", (q[0], q[1] - .3, 6.4), (q[0], q[1] - .3, 6.4))
-    L("glacier", hi["S1"], K); L("glacier", S1t, S2t, E2t); L("glacier", R2t, R1t); line(t, [at(K), at(M)], "frost", hide=.7, wall=1); line(t, [at(K), at(M)], "glacier", hide=.7, wall=4)
+    L("glacier", hi["S1"], K); L("faction", S1t, S2t, E2t); L("glacier", R2t, R1t); line(t, [at(K), at(M)], "frost", hide=.7, wall=1); line(t, [at(K), at(M)], "glacier", hide=.7, wall=4)
     L("faction", (*FEET["S1"], FOOTING), (*FEET["S1"], 0))
 
     # the small blocks: foot and top go round from the front corner to the right

@@ -27,7 +27,7 @@ const DOWN: f64 = PX * 1.732;
 const HIGH: f64 = 1.6 * PX / 0.8165;
 /// So far from the end of the field the rows of light end, in units.
 const END: f64 = 2.2;
-/// So far from there every piece stays, and so far from the light.
+/// So far from there the pieces of most plans stay, and so far from the light.
 const EDGE: f64 = 1.;
 const CLEAR: f64 = 0.3;
 
@@ -40,6 +40,8 @@ pub(super) struct Plan {
     /// Where it can go east or west, the first on the row of light itself, and what a way there costs.
     lanes: &'static [f64],
     along: f64,
+    /// So far from the end of the field every piece stays.
+    edge: f64,
     /// So far east of its place all lies here.
     swing: fn(f64) -> f64,
     /// Whether the pieces leave a gap at a place, on the way from a lane to the next.
@@ -252,7 +254,7 @@ impl<'a> Lay<'a> {
     }
 
     fn holds(&self, p: Point2) -> bool {
-        self.field.spare(self.ground(p)) >= EDGE
+        self.field.spare(self.ground(p)) >= self.plan.edge
     }
 
     /// Whether a place lies on this patch and not on another one of the same zone.
@@ -311,6 +313,12 @@ impl<'a> Lay<'a> {
             points.iter().all(on) && self.free(&points)
         };
         tries.map(place).filter(room).min_by(|a, b| far(a).total_cmp(&far(b)))
+    }
+
+    /// Parts of a row of pieces, each part on one tile: it can be built as one.
+    fn level<'b>(&self, row: &'b [i32], outline: impl Fn(i32) -> Vec<Point2>) -> Vec<&'b [i32]> {
+        let on = |k: i32| self.tile(&outline(k).iter().map(|[x, y]| [*x, *y, 0.]).collect::<Vec<_>>()).id;
+        row.chunk_by(|a, b| on(*a) == on(*b)).collect()
     }
 
     /// The tile under the middle of a piece.

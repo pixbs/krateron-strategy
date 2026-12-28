@@ -7,7 +7,7 @@ use super::super::chance::hash;
 use super::super::materials::Stuff;
 use super::super::mesh::Maker;
 use super::super::sphere::{Point2, lerp};
-use super::{Lay, Plan, SPAN, square, whole};
+use super::{EDGE, Lay, Plan, SPAN, square, whole};
 use crate::{Colour, Only};
 
 pub(in super::super) const PLANS: [Plan; 2] = [
@@ -16,6 +16,7 @@ pub(in super::super) const PLANS: [Plan; 2] = [
         step: SPAN / 12.,
         lanes: &[0., 7.8, 13., 18.2],
         along: 5.,
+        edge: EDGE,
         swing: |_| 0.,
         gap: |_, lane| lane == 3,
         things: [None; 2],
@@ -26,6 +27,7 @@ pub(in super::super) const PLANS: [Plan; 2] = [
         step: SPAN / 8.,
         lanes: &[0., 10.6, 18.7],
         along: 5.,
+        edge: EDGE,
         swing: |_| 0.,
         gap: |_, lane| lane == 2,
         things: [None; 2],
@@ -136,9 +138,11 @@ fn path(lay: &Lay, maker: &mut Maker, band: i32, size: f64) {
 /// A slim pylon or a low post with a foot. Gives its top.
 fn post(lay: &Lay, maker: &mut Maker, at: Point2, size: f64) -> [f64; 3] {
     let tall = hash([lay.tile(&[[at[0], at[1], 0.]]).id as i32, 299]) < 0.5;
+    let far = lay.plan.only == Only::Far;
+    let sides = if far { 4 } else { 6 };
     let ring = |r: f64| -> Vec<Point2> {
-        let corner = |k: i32| (f64::from(k) * PI / 3.).sin_cos();
-        (0..6)
+        let corner = |k: i32| (f64::from(k) * 2. * PI / f64::from(sides)).sin_cos();
+        (0..sides)
             .map(corner)
             .map(|(sin, cos)| [at[0] + r * cos * size, at[1] + r * sin * 0.577 * size])
             .collect()
@@ -148,7 +152,9 @@ fn post(lay: &Lay, maker: &mut Maker, at: Point2, size: f64) -> [f64; 3] {
     lay.walls(maker, &ring(foot), &ring(foot * 0.8), [0., 1.4 * size], Stuff::Gloom);
     lay.lid(maker, &ring(foot * 0.8), 1.4 * size, Stuff::Steel);
     let neck = if tall { 0.9 } else { 0.6 };
-    lay.walls(maker, &ring(neck), &ring(neck), [1.4 * size, high], Stuff::LandDark);
+    if !far {
+        lay.walls(maker, &ring(neck), &ring(neck), [1.4 * size, high], Stuff::LandDark);
+    }
     lay.walls(maker, &ring(1.6), &ring(1.6), [high - size, high], Stuff::LandLit);
     lay.lid(maker, &ring(1.6), high, Stuff::LandDark);
     [at[0], at[1], high]
