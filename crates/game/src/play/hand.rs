@@ -299,6 +299,12 @@ pub(crate) const SCENES: &[Scene] = &[
     ("turn", || scene(&format!("{RED}\npanels 41"), 3, false, Hand::default())),
     ("unit", || scene(RED, 5, true, chosen(Chosen::Unit(38)))),
     ("fight", || scene(RED, 5, true, chosen(Chosen::Unit(63)))),
+    // A rival's unit as strong as the own one beside it.
+    ("equal", || {
+        scene("red 6 38-42 63\nblue 37\nred rank2 38\nblue rank2 37", 5, false, chosen(Chosen::Unit(37)))
+    }),
+    // The same one, taken by rank 2, but too far from it.
+    ("reach", || scene("red 6 38-42 63\nred rank2 41\nblue rank1 68", 5, false, chosen(Chosen::Unit(68)))),
     ("dear", || scene(RED, 1, false, chosen(Chosen::Tile(40)))),
     ("base", || scene(RED, 9, true, chosen(Chosen::Tile(40)))),
     // The land is cut: two bases, each with its own ore.
