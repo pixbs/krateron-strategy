@@ -14,7 +14,6 @@ use rules::{
 };
 
 use super::hand::{Hand, sells};
-use super::lost::{self, Loss};
 use super::{Play, skills};
 use crate::match_::{Match, PLAYER, knows_energy};
 use crate::place::{Main, Places, Row, places};
@@ -157,8 +156,6 @@ pub(crate) enum Press {
     Buy(Purchase),
     /// The unit there gets its move back.
     Again(TileId),
-    /// To what was lost.
-    Look(Loss),
     Skills,
 }
 
@@ -325,7 +322,7 @@ impl View<'_> {
         }
     }
 
-    /// Nothing is chosen: all that can act and buy, then what was lost and the way to the skills. `most`: so many
+    /// Nothing is chosen: all that can act and buy, then the way to the skills. `most`: so many
     /// have a place.
     fn things(&self, most: usize) -> Vec<Stand> {
         let useful = &self.game.answers().useful;
@@ -348,23 +345,9 @@ impl View<'_> {
         let mut row: Vec<Stand> = useful.units.iter().map(rank).collect();
         row.extend(useful.bases.iter().map(base));
         row.extend(useful.land.iter().map(land));
-        let mut more = Vec::new();
-        if let Some(lost) = lost::open(self.game) {
-            for loss in Loss::ALL {
-                let (count, [one, many], name) = match loss {
-                    Loss::Units => (lost.units.len(), ["unit", "units"], "Unit lost"),
-                    Loss::Land => (lost.land.len(), ["tile", "tiles"], "Land lost"),
-                    Loss::Bases => (lost.bases.len(), ["base", "bases"], "Base moved"),
-                };
-                let word = format!("-{count} {}", if count == 1 { one } else { many });
-                more.extend((count > 0).then(|| Stand::thing("rubble", word, name, Press::Look(loss))));
-            }
-        }
-        if skills::cheapest(self.game).is_some() {
-            more.push(Stand::thing("skills", "Skills", "Skills", Press::Skills));
-        }
-        row.truncate(most - more.len());
-        row.extend(more);
+        let skills = skills::cheapest(self.game).is_some();
+        row.truncate(most - usize::from(skills));
+        row.extend(skills.then(|| Stand::thing("skills", "Skills", "Skills", Press::Skills)));
         row
     }
 
@@ -801,6 +784,7 @@ mod tests {
     use rules::{Cover, planets};
 
     use super::*;
+    use crate::play::rival;
     use crate::play::stage::{Room, Stage};
     use crate::play::table::Table;
 
@@ -925,6 +909,19 @@ mod tests {
         assert_eq!(names(5, base), ["Close", "End", "Pause", "Ore", "Energy"]);
         assert_eq!(names(6, base), ["Close", "Unit", "End", "Pause", "Ore", "Energy"]);
         assert_eq!(names(6, land), ["Close", "Panels", "Drill", "End", "Pause", "Ore", "Energy"]);
+    }
+
+    #[test]
+    fn after_a_loss_too_each_key_of_the_row_does_something() {
+        let mut game = rival::attack("red 6 38-42 63\nred rank1 38 39 63\npanels 41\nstore 40 5 7");
+        while game.rival().is_some() {}
+        assert!(!game.lost().units.is_empty() && !game.lost().land.is_empty());
+        let row = Hand::default().view(&game).keys(&Zones::new(&PHONE)).row;
+        let useful = &game.answers().useful;
+        let acts =
+            |at: &TileId| [&useful.units, &useful.bases, &useful.land].iter().any(|all| all.contains(at));
+        assert!(!row.is_empty());
+        assert!(row.iter().all(|stand| matches!(stand.press, Press::Go(at) if acts(&at))));
     }
 
     #[test]

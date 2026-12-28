@@ -517,12 +517,12 @@ mod tests {
         &["Unit", "Ore", "ore"],
         &["target"],
         &["Rank up", "rank-1", "rank-2", "need-2"],
-        &["Panels", "Energy", "energy", "energy-out", "dark", "Unit lost", "rubble"],
+        &["Panels", "Energy", "energy", "energy-out", "dark", "rubble"],
         &["Drill"],
         &["cost"],
         &["rank-3", "need-3"],
         &[],
-        &["Land lost", "Base moved"],
+        &[],
     ];
 
     /// Everything a moment can show, whatever is in hand.
