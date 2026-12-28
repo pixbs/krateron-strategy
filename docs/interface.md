@@ -2,7 +2,7 @@
 
 **The idea: keys on the sky.** Planet and space fill the screen, no panel lies behind anything. What can be done is a key with a word that says what it does. A key is there only while it can be used. The next step is white. Words stand on a plate above the keys, and only when there is something to say.
 
-The match and its end have keys. Skills, pause, map, guide and free play still stand on columns of basalt: there what can be done stands up, what cannot is sunk and dark, what waits for a tap burns.
+The match, its pause, its end and the map have keys. Skills, guide and free play still stand on columns of basalt: there what can be done stands up, what cannot is sunk and dark, what waits for a tap burns.
 
 Planet and interface are one picture on one grid of pixels. The pictures lie in `docs/interface`, three times as large as they are. All drawings are text files: `crates/kit/sprites/README.md`. Where text and picture disagree, the picture wins.
 
@@ -219,8 +219,8 @@ Phone and desktop for each. Tablet: [turn](interface/turn-tablet.png).
 | Something was lost [phone](interface/lost-phone.png) [desktop](interface/lost-desktop.png) | up to three keys with `rubble` in the row, behind what can act: 1 unit, 3 tiles, 1 base | key: the planet turns there, the plate says what it was. Away with the first own action |
 | Win [phone](interface/win-phone.png) [desktop](interface/win-desktop.png) | planet, receipt | again, hard, map as the next step. Anywhere while it is printed: all of it. The planet: turns |
 | Loss [phone](interface/loss-phone.png) [desktop](interface/loss-desktop.png) | planet, receipt | map, easier with 5 more ore, again as the next step. The match starts at once |
-| Pause [phone](interface/pause-phone.png) [desktop](interface/pause-desktop.png), here without the guide | map, again, guide, sound, motion, speed of the rival, play. Below the name what the goal is | sound and motion: on is `up`, off is 14 lower and dark, signs `sound-off`, `motion-off`. Rival: `fast-1` to `fast-3`, 0, 7 and 14 above the lowest |
-| Pause on the map | the same without map and again, their places stay empty. Its head is `Krateron` | play: back to the map |
+| Pause [phone](interface/pause-phone.png) [desktop](interface/pause-desktop.png) | the planet, and keys: Sound on, Motion on, Rival 2, which is the speed of the rivals, Map, Again, Guide, Play. The plate: name of the planet, what the goal is, how much of it there is | Sound and Motion: the word and the sign say off, `sound-off`, `motion-off`. Rival: 1 to 3, `fast-1` to `fast-3`. The key flaps over. Play: the match goes on |
+| Pause on the map [phone](interface/pause-map-phone.png) [desktop](interface/pause-map-desktop.png) | the same keys without Map and Again, no plate. The main key is Map | Map: back to the map |
 | Guide [phone](interface/guide-phone.png) [desktop](interface/guide-desktop.png) | head, one page: a real scene, its name, which of how many, up to four rows | back to where it was opened, the page before, the next page. A finger to the side turns the page too |
 | Goal of income, Takachiho [phone](interface/income-phone.png) [desktop](interface/income-desktop.png) | plates instead of the bar of land | as a turn |
 | First steps | as every match, but without energy: what was not taught is not there | as a turn |
@@ -230,7 +230,7 @@ Phone and desktop for each. Tablet: [turn](interface/turn-tablet.png).
 
 - Seven keys in the row upright, twelve lying: more units than that are chosen on the planet, or when the first ones are done.
 - After 8 s without a tap or two wrong taps the last word of the ring stands on the plate, until the next tap.
-- Pause on a picture narrower than 364: two rows. Sound, motion and rival stand behind, 84 higher; map at x = 0, again at 52, guide at 104.
+- Pause, upright: two rows of three, the settings above. Lying: one column, short words two in a row. On the map Guide stands beside Map, lying above it.
 - A key is never smaller than a finger, 44 × 44 CSS pixels. Everywhere no key is, drag, wheel and two fingers move the planet. A tap counts on a column from 8 above its top down to the lower edge. On pause: 44 × 44 CSS pixels.
 - Keys: Esc pause, Space end, Backspace undo, arrows turn the planet, M the whole planet and back, Tab goes through tiles that are raised, framed or have a sign, then through keys, Enter taps. First steps is won so in a test. The ring: Enter or Space goes on. On the skills: arrows go through the tree, Enter learns, Esc goes back. On the map: arrows go to the next galaxy or planet, on a planet that is near they turn it. Enter does what the main key does, H plays hard, Esc and Backspace go out, from the galaxies to the title.
 
@@ -283,10 +283,10 @@ Everything the game writes. Short, small words, two short sentences at most. One
 | Win, loss | {name} is yours, {name} is yellow, {name} is green, {name} is blue. Wider than w − 20: the name in a line of its own |
 | Score | Turns 11, good is 9. Units lost 2. Bases lost 0. Score. Coin. You get / In 9 turns it is worth more. / With no unit lost it is worth more. / With no base lost it is worth more. |
 | Loss | Blue held 49 of 81 tiles for 3 turns. / Turn 8: rank 2 took your last base. No free tile was left for a new one. |
-| Goal, tapped, and in the pause | Hold 49 of 81 tiles for 3 turns. You hold 27. / Make 12 ore a turn. You make 7. |
+| Goal, tapped, and in the pause | Hold 49 of 81 tiles for 3 turns. You hold 27. / Make 12 ore a turn. You make 7. In the pause what you have is a row of its own |
 | The turn begins, or a command brought it | Blue wins in 2 turns. Take more land than he can take back. / Enough land. Hold it for 2 more turns, then you win. / Blue lost his base. Good: some of his ore is yours. He founds a new one. / Blue is cut in two. 1 ore more for him. Good if his units starve there. / Your land is cut. Each part has its own base and store. Join them. |
 | Unit lost, Land lost, Base moved, tapped | 2 tiles were yours a turn ago. / 1 unit is gone. / 1 base fell. A new one stands here. |
-| Pause | Sound, Motion, Rival, Guide |
+| Pause | Sound on, Sound off, Motion on, Motion off, Rival 1 to Rival 3, Map, Again, Guide, Play |
 | Map | 2 of 4 planets are yours. Tap a planet. / 9 of 21 planets are yours. Tap a galaxy. / You get. / You have |
 | Map, closed | Win {name} first. / Win 2 of Galena, Amber, Flint. You have 1. Below a sun: Win Tuff, Win 2 of 3 |
 | Guide | `docs/play.md`, "The guide" |

@@ -1,26 +1,23 @@
 //! Pause and the three settings.
 
-use kit::column::{self, Column, Piece, State as Look, Tag};
-use kit::sprite::Sheet;
-use kit::{Picture, Tone, motion, text};
+use kit::column;
+use kit::key::{Form, Key as Cap, State as Look, Touch};
+use kit::{Picture, motion, plate};
 use rules::{Goal, Level, campaign};
 
 use super::Play;
 use super::hand::Hand;
 use super::hud::Zones;
 use crate::match_::{Match, PLAYER, find};
-use crate::place::{Frame, Go, Place, Shared};
+use crate::place::{Frame, Go, Main, Place, Row, Shared, places};
 use crate::save::Settings;
 use crate::scenes::Scene;
 use crate::{Control, Input, Key, Sound};
 
-/// What the levels say that teach nothing new.
-/// Between `down` and `up`.
-const SINK: i32 = 14;
-/// Low enough that nothing of a column is seen.
-const AWAY: i32 = -50;
-/// So many pixels wide all columns fit side by side.
-const ONE_ROW: i32 = 7 * column::WIDTH;
+/// Between two rows of keys, upright.
+const APART: i32 = 6;
+/// Between two keys of the column, lying.
+const NEAR: i32 = 4;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 enum Item {
@@ -30,16 +27,16 @@ enum Item {
     Sound,
     Motion,
     Rival,
+    /// Goes on: with the match, or on the map.
     Play,
 }
 
 impl Item {
-    /// From left to right, as they rise and as Tab goes through them.
+    /// As Tab goes through them.
     const ALL: [Item; 7] =
         [Item::Map, Item::Again, Item::Guide, Item::Sound, Item::Motion, Item::Rival, Item::Play];
-    /// Those that stand behind come first.
-    const DRAWN: [Item; 7] =
-        [Item::Sound, Item::Motion, Item::Rival, Item::Map, Item::Again, Item::Guide, Item::Play];
+    const LEAVES: [Item; 3] = [Item::Map, Item::Again, Item::Guide];
+    const SETTINGS: [Item; 3] = [Item::Sound, Item::Motion, Item::Rival];
 }
 
 /// What the place does after an input.
@@ -53,63 +50,21 @@ pub(crate) enum Paused {
     Go(Go),
 }
 
-/// The columns of the pause. While it is open the match gets no input and no time.
+/// The keys of the pause. While it is open the match gets no input and no time.
 #[derive(Default)]
 pub(crate) struct Pause {
     open: bool,
     /// Opened on the map: there is no match to leave or to begin again.
     map: bool,
-    /// Milliseconds since it was opened, and since it was closed.
+    /// Milliseconds since it was opened.
     ms: f64,
-    leaves: Option<f64>,
-    /// The finger that is down, its column, and whether it is still there.
+    /// The finger that is down, its key, and whether it is still there.
     held: Option<(u32, Item, bool)>,
     over: Option<Item>,
-    released: Option<(Item, f64)>,
-    /// The setting that was changed, how high it stood before, and for how many milliseconds.
-    changed: Option<(Item, i32, f64)>,
-}
-
-/// Left edge, height of a column that is up or neither, and its look.
-fn stand(item: Item, shared: &Shared, zones: &Zones) -> (i32, i32, Column) {
-    let width = zones.width;
-    let two = width < ONE_ROW;
-    let low = zones.bottom + if two { 12 } else { 0 } + if zones.upright { 8 } else { 0 };
-    let up = column::up(zones.big, zones.bottom);
-    let back = if two { low + 84 } else { up };
-    let front = if two { low } else { column::down(zones.big, zones.bottom) };
-    let first = if two { 52 } else { 156 + (width - ONE_ROW) / 2 };
-    let settings = &shared.save.settings;
-    let switch = |on, names: [&'static str; 2]| if on { (0, names[0]) } else { (SINK, names[1]) };
-    let speed = usize::from(settings.rival.clamp(1, 3)) - 1;
-    let (x, height, (sunk, sign), word) = match item {
-        Item::Map => (0, front, (0, "planets"), None),
-        Item::Again => (52, front, (0, "again"), None),
-        Item::Guide => (104, front, (0, "guide"), None),
-        Item::Sound => (first, back, switch(settings.sound, ["sound", "sound-off"]), Some("Sound")),
-        Item::Motion => (first + 52, back, switch(shared.motion(), ["motion", "motion-off"]), Some("Motion")),
-        Item::Rival => {
-            let sign = ["fast-1", "fast-2", "fast-3"][speed];
-            (first + 104, back, (SINK - 7 * speed as i32, sign), Some("Rival"))
-        }
-        Item::Play => (width - column::WIDTH, up, (0, "play"), None),
-    };
-    let off = sunk == SINK && item != Item::Rival;
-    let plain = Sheet::Tiles.sprite("plain").expect("the file has a plain tile");
-    let column = Column {
-        sign: Sheet::SignsBig.sprite(sign),
-        state: if off { Look::Dark } else { Look::Ready },
-        ring: item == Item::Play,
-        tag: word.map(|word| Tag { price: vec![Piece::small(word)], change: Vec::new() }),
-        ..Column::new(plain, zones.big)
-    };
-    (x, height - sunk, column)
-}
-
-/// Where a finger hits it.
-fn place(item: Item, shared: &Shared, zones: &Zones) -> column::Place {
-    let (x, height, _) = stand(item, shared, zones);
-    column::place(&Picture::new(0, zones.height as usize, Tone::Glacier), x, height)
+    /// The keyboard has put it there, not the pointer.
+    focus: bool,
+    /// The setting that was changed, and for how many milliseconds.
+    changed: Option<(Item, f64)>,
 }
 
 /// The level of the match that is played.
@@ -118,8 +73,8 @@ fn level(shared: &Shared) -> Option<&Level> {
     find(&shared.levels, id)
 }
 
-/// What wins this match, and how much of it the player has.
-fn goal(game: &Match) -> [String; 2] {
+/// What wins this match, and in a row of its own how much of it the player has.
+fn goal(game: &Match) -> String {
     let state = game.state();
     let comes = || Hand::default().view(game).comes();
     match state.goal {
@@ -128,20 +83,11 @@ fn goal(game: &Match) -> [String; 2] {
             let own = state.tiles.iter().filter(|tile| tile.side == Some(PLAYER)).count();
             let wanted = (percent as usize * land).div_ceil(100);
             let long = if turns > 1 { format!(" for {turns} turns") } else { String::new() };
-            [format!("Hold {wanted} of {land} tiles{long}."), format!("You hold {own}.")]
+            format!("Hold {wanted} of {land} tiles{long}.|You hold {own}.")
         }
-        Goal::Ore(wanted) => [format!("Make {wanted} ore a turn."), format!("You make {}.", comes().ore)],
-        Goal::Energy(wanted) => {
-            [format!("Make {wanted} energy a turn."), format!("You make {}.", comes().energy)]
-        }
+        Goal::Ore(wanted) => format!("Make {wanted} ore a turn.|You make {}.", comes().ore),
+        Goal::Energy(wanted) => format!("Make {wanted} energy a turn.|You make {}.", comes().energy),
     }
-}
-
-/// The goal in one row, or in two where it is wider than `room`.
-fn rows(game: &Match, room: i32) -> Vec<String> {
-    let goal = goal(game);
-    let row = goal.join(" ");
-    if text::width(&row, false) <= room { vec![row] } else { goal.into() }
 }
 
 impl Pause {
@@ -153,24 +99,111 @@ impl Pause {
         *self = Pause { open: true, map: true, ..Pause::default() };
     }
 
-    /// What has a column, from left to right.
-    fn items(&self) -> impl DoubleEndedIterator<Item = Item> + use<> {
+    /// Open for long: nothing flaps any more.
+    pub fn rests(map: bool) -> Self {
+        Pause { open: true, map, ms: f64::INFINITY, ..Pause::default() }
+    }
+
+    /// What has a key, as Tab goes through them.
+    fn items(&self) -> impl Iterator<Item = Item> + use<> {
         let map = self.map;
         Item::ALL.into_iter().filter(move |item| !map || !matches!(item, Item::Map | Item::Again))
+    }
+
+    fn key(&self, item: Item, shared: &Shared, zones: &Zones) -> Cap<'static> {
+        let settings = &shared.save.settings;
+        let (sign, word) = match item {
+            Item::Play if !self.map => ("play", "Play"),
+            Item::Map | Item::Play => ("map", "Map"),
+            Item::Again => ("again", "Again"),
+            Item::Guide => ("guide", "Guide"),
+            Item::Sound if settings.sound => ("sound", "Sound on"),
+            Item::Sound => ("sound-off", "Sound off"),
+            Item::Motion if shared.motion() => ("motion", "Motion on"),
+            Item::Motion => ("motion-off", "Motion off"),
+            Item::Rival => match settings.rival {
+                ..=1 => ("fast-1", "Rival 1"),
+                2 => ("fast-2", "Rival 2"),
+                3.. => ("fast-3", "Rival 3"),
+            },
+        };
+        let above = match item {
+            Item::Map | Item::Again => true,
+            Item::Guide => !self.map,
+            Item::Rival => zones.upright || !self.map,
+            Item::Sound | Item::Motion => zones.upright,
+            Item::Play => false,
+        };
+        let form = if above { Form::Above } else { Form::Beside };
+        let state = if item == Item::Play { Look::Next } else { Look::Ready };
+        Cap { sign, word, form, state, touch: Touch::None }
+    }
+
+    /// Each key with its place, and the place of a plate with these words.
+    fn laid(&self, zones: &Zones, words: &str) -> (Vec<(Item, column::Place)>, column::Place) {
+        let (main, items) = if self.map {
+            (Main::Outside(2), &[Item::Guide, Item::Play][..])
+        } else {
+            (Main::Match(1), &[Item::Play][..])
+        };
+        let items = items.iter().copied();
+        if zones.upright {
+            let places = places(zones, main, Row::Buys(3), words);
+            let mut keys: Vec<_> = items.zip(places.main).collect();
+            let up = if self.map { 0 } else { places.row[0][3] + APART };
+            let raised = |[x, y, width, height]: column::Place| [x, y - up, width, height];
+            keys.extend(Item::SETTINGS.into_iter().zip(places.row.iter().copied().map(raised)));
+            if !self.map {
+                keys.extend(Item::LEAVES.into_iter().zip(places.row));
+            }
+            return (keys, raised(places.plate));
+        }
+
+        let mut keys: Vec<_> = items.zip(places(zones, main, Row::None, "").main).collect();
+        // What a finger needs.
+        let least = (44.0 / zones.points).ceil() as i32;
+        let [left, mut y, width, _] = keys[0].1;
+        let (right, high) = (left + width, 32.max(least));
+        let x = right - width.max(2 * least + NEAR);
+        let wide = right - x;
+        let half = (wide - NEAR) / 2;
+        y -= APART - NEAR;
+        // From below. Short words stand two in a row.
+        let rows: &[&[Item]] = if self.map {
+            &[&[Item::Rival], &[Item::Motion], &[Item::Sound]]
+        } else {
+            &[&[Item::Map, Item::Again], &[Item::Guide, Item::Rival], &[Item::Motion], &[Item::Sound]]
+        };
+        for row in rows {
+            y -= NEAR + high;
+            match row {
+                [one] => keys.push((*one, [x, y, wide, high])),
+                [one, other] => {
+                    keys.extend([(*one, [x, y, half, high]), (*other, [right - half, y, half, high])]);
+                }
+                _ => {}
+            }
+        }
+        let floor = y - APART;
+        // Where nothing fits above the keys it stands beside them.
+        let above = (wide..zones.width / 2).step_by(8).find(|wide| 34 + plate::height(words, *wide) <= floor);
+        let (right, wide) = above.map_or((x - APART, 160), |wide| (right, wide));
+        (keys, [right - wide, 34, wide, plate::height(words, wide)])
     }
 
     pub fn is_open(&self) -> bool {
         self.open
     }
 
-    /// The column in front at this place of the screen.
+    /// The key at this place of the screen.
     fn under(&self, shared: &Shared, x: f32, y: f32) -> Option<Item> {
         let zones = Zones::new(&shared.screen);
         let (x, y) = zones.pixel(x, y);
-        Item::DRAWN.into_iter().rev().filter(|item| self.items().any(|there| there == *item)).find(|&item| {
-            let [left, top, width, height] = place(item, shared, &zones);
+        let (keys, _) = self.laid(&zones, "");
+        let hit = |[left, top, width, height]: column::Place| {
             (left..left + width).contains(&x) && (top..top + height).contains(&y)
-        })
+        };
+        keys.into_iter().find(|(_, place)| hit(*place)).map(|(item, _)| item)
     }
 
     /// Gets every input first. Escape and the back gesture open it, in a rival's turn too.
@@ -180,9 +213,6 @@ impl Pause {
                 return Paused::Past;
             }
             self.open();
-            return Paused::Held;
-        }
-        if self.leaves.is_some() {
             return Paused::Held;
         }
         match input {
@@ -202,18 +232,18 @@ impl Pause {
                 if let Some((_, item, _)) = self.held.take_if(|(finger, ..)| *finger == id)
                     && self.under(shared, x, y) == Some(item)
                 {
-                    self.released = Some((item, 0.0));
                     return self.tap(shared, item);
                 }
             }
             Input::Cancel { id } => {
                 self.held.take_if(|(finger, ..)| *finger == id);
             }
-            Input::Hover { x, y } => self.over = self.under(shared, x, y),
+            Input::Hover { x, y } => (self.over, self.focus) = (self.under(shared, x, y), false),
             Input::Key(Key::Back) => return self.tap(shared, Item::Play),
             Input::Key(Key::Next) => {
                 let next = self.items().skip_while(|item| self.over.is_some_and(|over| over != *item)).nth(1);
                 self.over = next.filter(|_| self.over.is_some()).or(self.items().next());
+                self.focus = true;
             }
             Input::Key(Key::Accept) => {
                 if let Some(item) = self.over {
@@ -227,14 +257,13 @@ impl Pause {
 
     fn tap(&mut self, shared: &mut Shared, item: Item) -> Paused {
         shared.output.sounds.push(Sound::Tap);
-        let before = stand(item, shared, &Zones::new(&shared.screen)).1;
         let still = shared.still;
         let settings = &mut shared.save.settings;
         match item {
             Item::Map => return Paused::Go(Go::Map),
             Item::Guide => return Paused::Go(Go::Guide),
             Item::Play => {
-                self.leaves = Some(0.0);
+                *self = Pause::default();
                 return Paused::Held;
             }
             Item::Again => {
@@ -242,7 +271,7 @@ impl Pause {
                 if let (Some(level), Some(game)) = (level, &mut shared.save.playing) {
                     game.again(&level);
                 }
-                self.leaves = Some(0.0);
+                *self = Pause::default();
             }
             Item::Sound => settings.sound = !settings.sound,
             Item::Motion => settings.motion = Some(still),
@@ -250,7 +279,7 @@ impl Pause {
         }
         shared.settle();
         shared.output.save = Some(shared.save.to_string());
-        self.changed = Some((item, before, 0.0));
+        self.changed = Some((item, 0.0));
         Paused::Held
     }
 
@@ -258,74 +287,46 @@ impl Pause {
     pub fn step(&mut self, seconds: f64, still: bool) -> bool {
         let ms = if still { f64::INFINITY } else { seconds * 1000.0 };
         self.ms += ms;
-        self.leaves = self.leaves.map(|before| before + ms);
-        self.released = self.released.map(|(item, before)| (item, before + ms)).filter(|(_, ms)| *ms < 60.0);
         self.changed =
-            self.changed.map(|(item, from, before)| (item, from, before + ms)).filter(|(.., ms)| *ms < 160.0);
-        if self.leaves.is_some_and(|ms| ms >= 120.0) {
-            *self = Pause::default();
-            return true;
-        }
-        let risen = 160.0 + motion::RISE_NEXT * (Item::ALL.len() - 1) as f64;
-        self.open
-            && (self.ms < risen || self.leaves.is_some() || self.released.is_some() || self.changed.is_some())
+            self.changed.map(|(item, before)| (item, before + ms)).filter(|(_, ms)| *ms < motion::FLAP);
+        let all = motion::FLAP + motion::FLAP_NEXT * (Item::ALL.len() - 1) as f64;
+        self.open && (self.ms < all || self.changed.is_some())
     }
 
-    /// The name, the line and the columns, over whatever stands there.
+    /// The keys, and in a match the plate, over whatever stands there.
     pub fn draw(&self, picture: &mut Picture, shared: &Shared, zones: &Zones) {
-        let middle = (zones.width + 1) / 2;
-        let (name, line) = if zones.upright { (zones.top + 14, zones.top + 44) } else { (8, 32) };
-        let level = level(shared).filter(|_| !self.map).map_or("Krateron", |level| &level.title);
-        text::centred(picture, level, middle, name, true, Tone::Night);
-        if let Some(game) = shared.save.playing.as_ref().filter(|_| !self.map) {
-            for (row, words) in rows(game, zones.width - 20).iter().enumerate() {
-                let y = line + row as i32 * text::line_height(false);
-                text::centred(picture, words, middle, y, false, Tone::Night);
-            }
+        let words = shared.save.playing.as_ref().filter(|_| !self.map).map(goal).unwrap_or_default();
+        let (keys, place) = self.laid(zones, &words);
+        if let Some(level) = level(shared).filter(|_| !self.map) {
+            plate::tell(picture, place, &level.title, &words, &[]);
         }
-        for item in Item::DRAWN.into_iter().filter(|item| self.items().any(|there| there == *item)) {
-            let (x, wanted, column) = stand(item, shared, zones);
-            let place = Item::ALL.iter().position(|&other| other == item).unwrap_or(0);
-            let mut height = match self.leaves {
-                Some(ms) => AWAY + motion::sink(ms, wanted - AWAY),
-                None => AWAY + motion::rise(self.ms - motion::RISE_NEXT * place as f64, wanted - AWAY),
+        for (i, (item, place)) in keys.into_iter().enumerate() {
+            let touch = match () {
+                () if self.held.is_some_and(|(_, held, on)| on && held == item) => Touch::Pressed,
+                () if self.over != Some(item) => Touch::None,
+                () if self.focus => Touch::Focus,
+                () => Touch::Over,
             };
-            if let Some((_, from, ms)) = self.changed.filter(|(changed, ..)| *changed == item) {
-                height = if wanted > from {
-                    from + motion::rise(ms, wanted - from)
-                } else {
-                    wanted + motion::sink(ms, from - wanted)
-                };
-            }
-            height += match self.released {
-                _ if self.held.is_some_and(|(_, held, on)| on && held == item) => column::PRESSED,
-                Some((released, ms)) if released == item => motion::release(ms),
-                _ if self.over == Some(item) => column::OVER,
-                _ => 0,
-            };
-            column.draw(picture, x, height);
+            let changed = self.changed.filter(|(changed, _)| *changed == item);
+            let ms = changed.map_or(self.ms - motion::FLAP_NEXT * i as f64, |(_, ms)| ms);
+            let key = Cap { touch, ..self.key(item, shared, zones) };
+            motion::flap(picture, place, ms, |picture| key.draw(picture, place));
         }
     }
 
     /// What has the focus.
     pub fn said(&self, shared: &Shared, zones: &Zones) -> Vec<String> {
-        let now = self.items().position(|item| self.over == Some(item));
-        vec![now.map_or(String::new(), |now| self.controls(shared, zones).swap_remove(now).name)]
+        vec![self.over.map_or(String::new(), |item| self.key(item, shared, zones).word.into())]
     }
 
     pub fn controls(&self, shared: &Shared, zones: &Zones) -> Vec<Control> {
-        let settings = &shared.save.settings;
-        let switch = |name, on| format!("{name} {}", if on { "on" } else { "off" });
+        let (keys, _) = self.laid(zones, "");
+        let place = |item| keys.iter().find(|(there, _)| *there == item).map(|(_, place)| *place);
         let control = |item| {
-            let name = match item {
-                Item::Sound => switch("Sound", settings.sound),
-                Item::Motion => switch("Motion", shared.motion()),
-                Item::Rival => format!("Rival {}", settings.rival),
-                Item::Map | Item::Again | Item::Guide | Item::Play => format!("{item:?}"),
-            };
-            Control { name, place: place(item, shared, zones), on: true }
+            let name = self.key(item, shared, zones).word.into();
+            Some(Control { name, place: place(item)?, on: true })
         };
-        self.items().map(control).collect()
+        self.items().filter_map(control).collect()
     }
 }
 
@@ -352,13 +353,14 @@ impl Place for Shown {
 
 pub(crate) const SCENES: &[Scene] = &[("pause", || {
     let mut play = Play::scene(Match::start(&campaign().swap_remove(10)));
-    // Open for long: nothing rises any more.
-    play.pause = Pause { open: true, ms: f64::INFINITY, ..Pause::default() };
+    play.pause = Pause::rests(false);
     Box::new(Shown(play))
 })];
 
 #[cfg(test)]
 mod tests {
+    use kit::text;
+
     use super::*;
     use crate::{Game, Screen};
 
@@ -378,9 +380,8 @@ mod tests {
     fn tap(game: &mut Game, name: &str) {
         let control = game.controls().into_iter().find(|control| control.name.starts_with(name)).unwrap();
         let [x, y, width, height] = control.place;
-        // The upper part: what stands in front hides the lower one.
         let scale = game.scale() as i32;
-        let (x, y) = (((x + width / 2) * scale) as f32, ((y + height.min(40) / 2) * scale) as f32);
+        let (x, y) = (((x + width / 2) * scale) as f32, ((y + height / 2) * scale) as f32);
         game.input(Input::Press { id: 1, x, y });
         game.input(Input::Release { id: 1, x, y });
     }
@@ -404,7 +405,7 @@ mod tests {
     }
 
     #[test]
-    fn a_finger_finds_each_column() {
+    fn a_finger_finds_each_key() {
         let screen = |width, height, density| Screen { width, height, density, covered: [0.0; 4] };
         for screen in [PHONE, screen(1440, 900, 1.0), screen(640, 1136, 2.0), screen(400, 300, 1.0)] {
             let mut game = paused(screen);
@@ -450,15 +451,48 @@ mod tests {
     #[test]
     fn the_goal_is_told_in_real_numbers() {
         let levels = campaign();
-        let row = |level: usize| goal(&Match::start(&levels[level])).join(" ");
-        assert_eq!(row(10), "Hold 18 of 30 tiles for 3 turns. You hold 9.");
-        assert_eq!(row(0), "Hold 6 of 6 tiles. You hold 2.");
-        assert!(row(5).starts_with("Make 5 ore a turn. You make "), "{}", row(5));
-        // On the narrowest picture there is.
+        let row = |level: usize| goal(&Match::start(&levels[level]));
+        assert_eq!(row(10), "Hold 18 of 30 tiles for 3 turns.|You hold 9.");
+        assert_eq!(row(0), "Hold 6 of 6 tiles.|You hold 2.");
+        assert!(row(5).starts_with("Make 5 ore a turn.|You make "), "{}", row(5));
+    }
+
+    #[test]
+    fn all_fits_and_every_word_is_whole() {
+        let mut shared = Shared::new(None);
+        let levels = campaign();
         let largest = rules::Free { size: 6, rivals: 3, sharp: 1, planet: 1 }.level();
-        for level in levels.iter().chain([&largest]) {
-            let rows = rows(&Match::start(level), 240);
-            assert!(rows.iter().all(|row| text::width(row, false) <= 240), "{rows:?}");
+        let goals = levels.iter().chain([&largest]).map(|level| goal(&Match::start(level)));
+        let words = goals.max_by_key(|goal| text::width(goal, false)).unwrap();
+        for (width, height, density) in [
+            (780, 1688, 3.0),
+            (640, 1136, 2.0),
+            (1440, 900, 1.0),
+            (1334, 750, 2.0),
+            (2532, 1170, 3.0),
+            (400, 300, 1.0),
+        ] {
+            let screen = Screen { width, height, density, covered: [0.0, 0.0, 21.0, 0.0] };
+            let zones = Zones::new(&screen);
+            for (map, motion, sound) in [(false, true, false), (false, false, true), (true, false, false)] {
+                shared.save.settings = Settings { sound, motion: Some(motion), rival: 3 };
+                let pause = Pause { open: true, map, ..Pause::default() };
+                let (keys, plate) = pause.laid(&zones, &words);
+                assert_eq!(keys.len(), pause.items().count());
+                let mut places = vec![plate];
+                for (item, place) in keys {
+                    let word = pause.key(item, &shared, &zones).word;
+                    assert!(text::width(word, false) + 4 <= place[2], "{word} on {width} x {height}");
+                    places.push(place);
+                }
+                for (i, &[x, y, wide, high]) in places.iter().enumerate() {
+                    assert!(x >= 0 && y >= 0 && x + wide <= zones.width && y + high <= zones.height);
+                    let apart = |&[left, top, w, h]: &column::Place| {
+                        x + wide < left || left + w < x || y + high < top || top + h < y
+                    };
+                    assert!(places[..i].iter().all(apart), "{places:?} on {width} x {height}");
+                }
+            }
         }
     }
 
@@ -480,7 +514,7 @@ mod tests {
     }
 
     #[test]
-    fn the_columns_sink_and_the_match_goes_on() {
+    fn the_keys_flap_open_and_the_match_goes_on() {
         let mut shared = Shared::new(None);
         let mut pause = Pause::default();
         assert_eq!(pause.input(&mut shared, Input::Key(Key::End)), Paused::Past);
@@ -488,8 +522,6 @@ mod tests {
         assert!(pause.step(0.1, false) && !pause.step(0.3, false));
         assert_eq!(pause.input(&mut shared, Input::Key(Key::End)), Paused::Held);
         pause.input(&mut shared, Input::Key(Key::Back));
-        assert!(pause.step(0.1, false) && pause.is_open());
-        pause.step(0.1, false);
         assert!(!pause.is_open());
     }
 }
