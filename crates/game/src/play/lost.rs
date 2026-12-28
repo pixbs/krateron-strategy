@@ -2,8 +2,7 @@
 
 use rules::{Command, Level, TileId, campaign};
 
-use super::hand;
-use super::{Play, rival};
+use super::{Play, hand, line, rival};
 use crate::match_::{Lost, Match, PLAYER};
 use crate::scenes::Scene;
 
@@ -38,8 +37,9 @@ pub(crate) const SCENES: &[Scene] = &[
     ("lost", || {
         let mut game = rival::attack(STATE);
         while game.rival().is_some() {}
-        Box::new(Play::scene(game))
+        Box::new(told(game))
     }),
+    ("starved", || Box::new(told(starved()))),
     ("grown", || Box::new(Play::scene(grown()))),
     ("idle", || {
         let red = "red 6 38-42 63\nred rank1 38 39!\nred rank2 63\ndrill 41\nstore 40 3 3";
@@ -47,6 +47,23 @@ pub(crate) const SCENES: &[Scene] = &[
         Box::new(Play::scene(Match::start(&level)))
     }),
 ];
+
+/// With the line that begins the turn.
+fn told(game: Match) -> Play {
+    let words = line::news(&game).map(|words| (words, true));
+    let mut play = Play::scene(game);
+    play.line.answer(words);
+    play
+}
+
+/// A unit had no energy at the end of the last turn.
+fn starved() -> Match {
+    let first = hand::land("red 6 38-42\nred rank3 38 39 41 42\nstore 40 3 0");
+    let mut game = Match::start(&Level { first, ..campaign().swap_remove(10) });
+    game.send(Command::End).expect("the turn can always end");
+    while game.rival().is_some() {}
+    game
+}
 
 /// Every spire has spread, once around: onto own land too.
 fn grown() -> Match {
@@ -71,7 +88,6 @@ mod tests {
     use super::*;
     use crate::play::hand::Hand;
     use crate::play::hud::Chosen;
-    use crate::play::line;
     use crate::play::signs::signs;
 
     #[test]
@@ -80,11 +96,16 @@ mod tests {
         assert!(open(&game).is_none(), "the rival still moves");
         while game.rival().is_some() {}
         assert_eq!(Loss::ALL.map(|loss| loss.tiles(open(&game).unwrap()).len()), [1, 1, 0]);
-        assert_eq!(line::news(&game), Some(line::lost(Loss::Units, 1)));
+        assert_eq!(line::news(&game), Some(line::Words::new("Unit taken", "Blue's rank 2 took 1 unit.")));
         let unit = game.answers().useful.units[0];
         let to = game.answers().ways(unit).unwrap().claim[0];
         game.send(Command::Move { from: unit, to }).unwrap();
         assert!(open(&game).is_none());
+    }
+
+    #[test]
+    fn a_unit_without_energy_was_not_taken() {
+        assert_eq!(line::news(&starved()), Some(line::Words::new("Unit went dark", "1 unit had no energy.")));
     }
 
     fn at(game: &Match, hand: &Hand, name: &str) -> Vec<TileId> {
