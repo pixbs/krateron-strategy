@@ -50,9 +50,20 @@ fn near(maker: &mut Maker, high: bool, size: f64, light: Stuff) {
         column(SHAFT, 3., [z + 3.2, z + 4.2], Stuff::Rock, true);
         from = z + 4.2;
     }
+    let roof: &[f64] = if high { &[3., 2.3, 1.2] } else { &[3., 2.3] };
+    cover(maker, roof, from + 0.1, size, light, Only::Near);
 }
 
-/// From far away there are no steps. The snow lies inside the uppermost light, so that a ring is seen from above too.
+/// The roof tells from above what the shaft tells from the side: light around the snow, for a high tower also in it.
+fn cover(maker: &mut Maker, rings: &[f64], z: f64, size: f64, light: Stuff, only: Only) {
+    for (k, r) in rings.iter().enumerate() {
+        let top = Top { number: maker.number(), only, ..Top::default() };
+        let ring = hexagon(mul(SHAFT, size), r * size, (z + 0.1 * k as f64) * size);
+        maker.face(&ring, if k % 2 == 0 { light } else { Stuff::Rock }, top);
+    }
+}
+
+/// From far away there are no steps, and the uppermost light reaches the roof.
 fn far(maker: &mut Maker, high: bool, size: f64, light: Stuff) {
     let ring = |r: f64, z: f64| hexagon(mul(SHAFT, size), r * size, z * size);
     let mut part = |from: f64, to: f64, stuff| {
@@ -66,10 +77,8 @@ fn far(maker: &mut Maker, high: bool, size: f64, light: Stuff) {
         part(*z, z + 3., light);
         from = z + 3.;
     }
-    for (r, z, stuff) in [(3.3, from, light), (2.1, from + 0.1, Stuff::Rock)] {
-        let top = Top { number: maker.number(), only: Only::Far, ..Top::default() };
-        maker.face(&ring(r, z), stuff, top);
-    }
+    let roof: &[f64] = if high { &[3.3, 2.4, 1.1] } else { &[3.3, 2.1] };
+    cover(maker, roof, from, size, light, Only::Far);
 }
 
 fn hexagon([x, y]: Point2, r: f64, z: f64) -> Vec<Point3> {
