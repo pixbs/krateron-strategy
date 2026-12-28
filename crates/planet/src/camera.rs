@@ -122,8 +122,6 @@ pub struct Camera {
     pub near: bool,
     pub(crate) upright: f32,
     pub(crate) net: f32,
-    /// The smallest [`Self::head`]: the farther away, the larger.
-    least: f32,
     pub width: usize,
     pub height: usize,
 }
@@ -131,7 +129,7 @@ pub struct Camera {
 impl Camera {
     /// Pixels from the middle of the head of a figure to its edge.
     pub(crate) fn head(&self) -> f32 {
-        (Head::RADIUS * self.scale * self.big()).max(self.least)
+        (Head::RADIUS * self.scale * self.big()).max(Head::LEAST)
     }
 
     /// `last`: the camera of the last picture, from which this one moves in whole pixels.
@@ -196,7 +194,6 @@ impl Camera {
             near: scale >= fine[usize::from(last.is_some_and(|c| c.near))],
             upright: (((1. - k) * 3.).clamp(0., 1.) * 0.75) as f32,
             net: (1. - THIN * gone) as f32,
-            least: Head::FAR + (Head::LEAST - Head::FAR) * near_by as f32,
             width: frame.width,
             height: frame.height,
         }

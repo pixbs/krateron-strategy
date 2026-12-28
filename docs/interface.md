@@ -158,7 +158,7 @@ Tried and left out: the whole tile in the side's colour. It hides what stands th
 
 **Towers**: a shaft on low steps, one ring of the side's light around it. High tower: twice as high, two rings. One ring more stops one rank more.
 
-**Units** are squads of three figures, solids like the houses: `art/basalt/STYLE.md`, "Units". Their heads are discs of whole pixels, 9 wide on the whole planet and 7 at least near, in the side's colour with a line for each rank. Who is done has a dark head with lines of light.
+**Units** are squads of three figures, solids like the houses: `art/basalt/STYLE.md`, "Units". Their heads are discs of whole pixels, 12 wide or more, in the side's colour with a line for each rank. A line is a sixth to an eighth of the head wide, as much lies between two: a rank looks the same from far as from near. Who is done has a dark head with lines of light.
 
 ## The four sides without colour
 
