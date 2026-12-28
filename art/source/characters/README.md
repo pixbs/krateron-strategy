@@ -1,0 +1,101 @@
+# The five characters
+
+Robots whose face is a sound wave: ring, siren, knight, pilot, hood. The ring is the guide. All approved by the owner on 2026-12-28, with their poses, moods and voices.
+
+![all five, calm](look/calm.png)
+
+| File | Holds |
+|---|---|
+| `robots.mjs` | The figures as solids. `hood3` is the hood without its painted cloth, for the views from the side |
+| `carve.mjs` | Turns a solid into 104 × 128 pixels. The tones of each material: `RAMP` |
+| `moods.mjs` | The poses of each mood: one step on the way in, then the loop |
+| `template.html` | The page. In it the texts (`SAY`), the waves (`BOTS`, `WAVE`), how fast the poses play (`PLAY`) and the voices (`say`) |
+| `poses.json` | Made: every pose of every character |
+| `look/` | Made: `calm.png`; `moods.png`, a row for each mood in the order of the table below; `sides.png`, four sides |
+
+Node is all it needs. Run in this folder:
+
+| Command | Does |
+|---|---|
+| `node all.mjs` | `poses.json`, `look/` and the page `index.html` again, the same to the pixel. About a minute |
+| `node bake.mjs turn ring` | The views for the tab 3D of the page, one character at a time. Not committed |
+| `node carve.mjs out.png 5 ring,hood` | Stills beside the city of the game, 5 times as large |
+
+`index.html` opens as a file. Only its tab 3D wants `turn/` and a small web server.
+
+## poses.json
+
+One entry for each character: `z`, `an`, `n`, `at`.
+
+- `z`: base64 of raw deflate. Inside `n` poses one after the other, each 104 × 128 bytes, row by row.
+- A byte: the low 4 bits are the tone, 0 night, 2 shade, 4 glacier, 7 snow, 15 empty. 16 marks glass, 32 a lamp.
+- `an`: for each pose the middle of the wave, x and y, and its slope, y for each x. An upright wave: x for each y.
+- `at`: for each mood `[first pose, how many it plays]`. The first pose is the step on the way in and out, the loop begins one after it. All poses before the first mood are calm.
+
+| | Poses | Calm ones, and what they are |
+|---|---|---|
+| Ring | 47 | 15: five tilts × three turns of its marks |
+| Siren | 37 | 7: turned from left to right |
+| Knight | 41 | 10: five turns of the head, level and nodding |
+| Pilot | 40 | 10: the same |
+| Hood | 69 | 24: three turns of the head × eight steps of the wind |
+
+A pose changes every 90 ms at most. The figure stands in the lower left corner and looks right. It rises from the lower edge in .5 s and sinks in .45 s, nothing stretches. A lamp is snow while a letter sounds, else shade; silent, it is on 1.3 s of every 2.
+
+## The wave
+
+Every column is one pixel wide, high in the middle, almost nothing at the ends, a flat line when silent.
+For column `i` from `-half` to `half`: `e = 1 - |i|/(half + 1)`, `q = i + seed`, and it goes `amp · 1.5 · e^.7 · v(q, t) · loud` pixels up and down from the middle. `loud` is .18 + .95 · talk, silent .05. `talk` is .35 to 1 for .16 s after each letter.
+
+| | half | amp | seed | bend | Where it may stand | Its own movement, `v(q, t)` |
+|---|---|---|---|---|---|---|
+| Ring | 25 | 16 | 3 | 7 | in the open | round clear humps: `abs(sin(.42q - 7t)) · (.45 + .55 abs(sin(.13q + 2.6t)))` |
+| Siren | 52 | 15 | 7 | 10 | in the open and on glass | bursts that travel out of the horn: `abs(sin(.9q + 17t)) · (.14 + .86 max(0, sin(.115q - 9t)))` |
+| Knight, upright | 31 | 7 | 4 | 9 | on glass | few heavy blows: `abs(sin(.33q + 1.9 floor(7t)))^.6 · (.55 + .45 abs(sin(1.6q)))` |
+| Pilot | 33 | 13 | 5 | 5 | on glass | dense, cut off at the top: `min(.72, .16 + hash(3.7q + 5.3 floor(11t)))` |
+| Hood | 18 | 7 | 2 | 3 | on glass | single needles: `h = hash(2.3q + 3.1 floor(8t))`, `h` above .56, else `.16h` |
+
+`hash(k)` is the part after the point of `sin(12.9898k) · 43758.5453`.
+
+## The moods
+
+`d` is `i/half`, `h` the height from above. Upright waves cannot bend: there the weight moves along the wave.
+
+| Mood | Moment | Wave |
+|---|---|---|
+| Calm | start | as above |
+| Glad | win | ends rise by `bend · d²`, 1.1 as high, 1.15 as fast |
+| Low | loss | ends hang by the same, .62 as high, .55 as fast. Pilot and hood: 5 and 3 pixels higher |
+| Thinking | a plan | three humps at `d` = -.5, 0, .5, one after the other |
+| Surprised | the base fell | opens into an O, `d` from -.46 to .46 |
+| Worried | energy runs out | half as high, trembles as a whole, ends hang a little |
+| Angry | a unit went dark | a V, its teeth 5 columns wide |
+| Alarm | the rival has almost enough | full swing, on and off 6.5 times a second |
+
+The exact lines are in `WAVE` of `template.html`.
+
+The picture shows the poses of the moods. Its waves are those of calm; the page shows them moving.
+
+![the poses of all moods](look/moods.png)
+
+## The voices
+
+Made of tones and noise while they speak, one short sound for each letter: `say` in `template.html`. Vowels are louder. `SAY` has for each mood the pace, the height, whether a sentence rises or falls, and how loud. Measured: nothing clips. The owner approved them.
+
+| | Sound |
+|---|---|
+| Ring | glassy tones of one scale, with an echo |
+| Siren | a horn that glides |
+| Knight | iron blows, low |
+| Pilot | a crackling radio, a click at the start and the end |
+| Hood | a whisper with an echo |
+
+## A new character
+
+1. Where does the wave live? It is a part of the body, never stuck on. The best ones have no usual head.
+2. Look at a real thing: a helm, a mask, a horn. Nothing made up.
+3. Add it to `robots.mjs`: `yaw`, `pit`, `K` pixels to a unit, `CX`, `CY` the middle, `waves`, and `f(x, y, z, st)`, the solid. One unit is about half a head. Materials: 1 white shell, 2 glass, 3 dark cloth, 4 grey plate, 7 black, 8 lamp.
+4. Look at it at the size of a phone, beside the city. No movement before the look is approved.
+5. Then the poses in `moods.mjs`, its wave and voice in `template.html`.
+
+Night, shade, glacier and snow only. No colour of a side, no human face, no eyes.
