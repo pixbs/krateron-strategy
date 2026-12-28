@@ -201,9 +201,9 @@ impl Maker {
         self.mesh.stamps.push(Stamp { at, tile: self.tile, sizes });
     }
 
-    /// The head of a figure with its feet at a place of the ground, on a neck that ends so high above them.
-    pub fn head(&mut self, [x, y]: Point2, neck: f64, rank: u8, state: State) {
-        let [feet, neck] = [0., neck].map(|z| small(self.ground.at([x, y, z])));
+    /// The head of a figure with its feet at a place, on a neck that ends so high above them.
+    pub fn head(&mut self, [x, y, z]: Point3, neck: f64, rank: u8, state: State) {
+        let [feet, neck] = [z, z + neck].map(|z| small(self.ground.at([x, y, z])));
         self.mesh.heads.push(Head { feet, neck, tile: self.tile, rank, state });
     }
 

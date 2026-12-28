@@ -206,6 +206,11 @@ impl Camera {
             near,
         }
     }
+
+    /// So much larger the figures of a squad are drawn: the farther away, the larger.
+    pub(crate) fn big(&self) -> f32 {
+        (1.75 / self.scale).clamp(1., 1.5)
+    }
 }
 
 /// A place in the picture. `near` is one over the distance: it is straight along every line of the picture.

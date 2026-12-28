@@ -31,8 +31,9 @@ const PARTS: &[Scene] = &[
     ("places-space", || Box::new(Laid(space))),
     ("columns", || Box::new(Still(columns))),
     ("motion", || Box::new(Still(moments))),
-    ("squads", || Box::new(Squads::new(1.))),
-    ("squads-far", || Box::new(Squads::new(0.))),
+    ("squads", || Box::new(Squads::new(1., OPEN, open_land))),
+    ("squads-far", || Box::new(Squads::new(0., OPEN, open_land))),
+    ("squads-tiles", || Box::new(Squads::new(1., BUILT, built))),
     ("character-ring", || Moods::of(Who::Ring)),
     ("character-pilot", || Moods::of(Who::Pilot)),
     ("character-hood", || Moods::of(Who::Hood)),
@@ -82,28 +83,50 @@ pub(crate) fn open(name: &str) -> Option<Box<dyn Place>> {
 const EAST: f64 = 4.85;
 const SOUTH: f64 = -14.;
 
-/// The three ranks on open land, the first one behind, in the colours of all sides from the left. A match still has
-/// striders.
+/// Squads on four tiles in a row and three rows, the first one behind, in the colours of all sides from the left. A match
+/// still has striders.
 struct Squads {
     globe: Globe,
     zoom: f64,
 }
 
+/// Degrees to the north of the middle row, and from one row to the next.
+type Rows = [f64; 2];
+const OPEN: Rows = [2.9, 11.5];
+const BUILT: Rows = [-10., 19.];
+
+/// The three ranks.
+fn open_land(_side: u8, row: u8) -> (Kind, u8) {
+    (Kind::Empty, row)
+}
+
+/// Ranks 1 and 3 side by side on each kind of tile.
+fn built(side: u8, row: u8) -> (Kind, u8) {
+    let rows = [
+        [Kind::Drill, Kind::Base],
+        [Kind::Spires, Kind::Panels],
+        [Kind::Tower { high: false }, Kind::Tower { high: true }],
+    ];
+    (rows[usize::from(row - 1)][usize::from((side - 1) / 2)], if side % 2 == 1 { 1 } else { 3 })
+}
+
 impl Squads {
-    fn new(zoom: f64) -> Self {
+    /// `on`: what a side has in a row, and the rank of its squad there.
+    fn new(zoom: f64, [middle, apart]: Rows, on: fn(u8, u8) -> (Kind, u8)) -> Self {
         const N: usize = 6;
-        /// Degrees from one tile to the next, to the east and to the north.
-        const APART: [f64; 2] = [9.7, 11.5];
+        /// Degrees from one tile to the next, to the east, and how far south every other one lies.
+        const APART: [f64; 2] = [9.7, 5.75];
         let tiles = sphere(N);
         let mut stands = vec![Stand { kind: Kind::Empty, side: 0, unit: None }; tiles.len()];
-        for (side, rank) in (1..=4).flat_map(|side| (1..=3).map(move |rank| (side, rank))) {
+        for (side, row) in (1..=4).flat_map(|side| (1..=3).map(move |row| (side, row))) {
             let east = (f64::from(side) - 2.5) * APART[0];
-            let north = (2.25 - f64::from(rank) - 0.5 * f64::from(side % 2)) * APART[1];
+            let north = middle + (2. - f64::from(row)) * apart - f64::from(side % 2) * APART[1];
             let [east, north] = [EAST + east, north].map(f64::to_radians);
             let place: Point3 = [north.cos() * east.sin(), north.sin(), north.cos() * east.cos()];
-            let pose = if (side + rank) % 2 == 0 { Pose::Done } else { Pose::Ready(0) };
+            let (kind, rank) = on(side, row);
+            let pose = if (side + row) % 2 == 0 { Pose::Done } else { Pose::Ready(0) };
             let unit = Some(Unit { rank, pose });
-            stands[tile_at(&tiles, place, None).id] = Stand { kind: Kind::Empty, side, unit };
+            stands[tile_at(&tiles, place, None).id] = Stand { kind, side, unit };
         }
         Self { globe: Globe::of(N, stands, Races::default()).with_squads(), zoom }
     }
