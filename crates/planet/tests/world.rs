@@ -38,7 +38,9 @@ fn planets_equal_the_original() {
         same(&ours.tiles, &theirs.planet.tiles, "tile");
         same(&ours.borders, &theirs.planet.borders, "border");
         // The reader puts an empty one in place 0.
-        same(&ours.materials[1..], &theirs.planet.materials[1..], "material");
+        // Those of the other races come after its own.
+        let all = theirs.planet.materials.len();
+        same(&ours.materials[1..all], &theirs.planet.materials[1..], "material");
     }
 }
 

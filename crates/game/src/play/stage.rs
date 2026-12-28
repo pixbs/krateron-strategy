@@ -891,6 +891,40 @@ fn races() -> Box<dyn Place> {
     Box::new(Planets(Race::ALL.iter().enumerate().map(show).collect()))
 }
 
+/// For each race a field of seven tiles with a base, another side's that touches it, and a lone tile.
+fn fields(near: f64) -> Box<dyn Place> {
+    const ROOMS: [fn(&Zones) -> Room; 2] = [|z| half(z, 0), |z| half(z, 1)];
+    let grow = |ids: Vec<TileId>| {
+        let mut all: Vec<_> =
+            ids.iter().flat_map(|at| neighbours(5, *at)).copied().chain(ids.clone()).collect();
+        all.sort_unstable();
+        all.dedup();
+        all
+    };
+    let line = |ids: &[TileId]| ids.iter().map(|at| format!(" {at}")).collect::<String>();
+    let seven = grow(vec![120]);
+    let land = grow(grow(seven.clone()));
+    let (seven, land) = (line(&seven), line(&land));
+    let show = |(race, room): (Race, fn(&Zones) -> Room)| -> Shown {
+        let text = format!(
+            "planet 5\nland{land}\nyellow{seven} 116 58\nblue 122 126\nbase 116\npanels{seven} 122 126 58"
+        );
+        let mut stage = Stage::of(&text.parse().expect("a scene has a state that can be read"), [race; 4]);
+        stage.aside(0., near);
+        (stage, room)
+    };
+    Box::new(Planets([Race::Shell, Race::Saucer].into_iter().zip(ROOMS).map(show).collect()))
+}
+
+/// One half of the picture, the first above or on the left.
+fn half(zones: &Zones, i: i32) -> Room {
+    let across = if zones.upright { 1 } else { 2 };
+    let (width, height) = (zones.width / across, zones.height * across / 2);
+    let point = zones.points.into();
+    let frame = Frame { width: width as usize, height: height as usize, above: 0., below: 0., point };
+    Room { x: i % across * width, y: i / across * height, frame }
+}
+
 fn towers(near: f64) -> Box<dyn Place> {
     let state = TOWERS.parse().expect("a scene has a state that can be read");
     let mut stage = Stage::new(&state);
@@ -946,6 +980,8 @@ pub(crate) const SCENES: &[Scene] = &[
     ("planet-behind", behind),
     ("planets", choosing),
     ("races", races),
+    ("fields", || fields(0.9)),
+    ("fields-far", || fields(0.)),
     ("towers", || towers(1.)),
     ("towers-far", || towers(0.)),
 ];
