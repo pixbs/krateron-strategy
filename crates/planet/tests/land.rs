@@ -87,7 +87,10 @@ fn pictures_stay_the_same_with_our_land_and_sea() {
             let tones = draw(&planet, [&theirs.layers[0], &water, &theirs.layers[2]], &seen, shot.time);
             let differ = tones.iter().zip(&shot.tones).filter(|(a, b)| a != b).count();
             let differ = 100. * differ as f64 / tones.len() as f64;
-            assert!(differ <= 0.05, "{n}-{view}: {differ:.3} % of the pixels differ from the original");
+            assert!(
+                differ <= load::limit(view),
+                "{n}-{view}: {differ:.3} % of the pixels differ from the original"
+            );
         }
     }
 }

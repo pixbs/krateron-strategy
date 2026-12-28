@@ -210,6 +210,10 @@ impl Figure {
 /// Pixels from the middle of the foot of a needle to its front edge, seen from above.
 const FOOT: f32 = 2.;
 
+/// The widest a needle gets while the planet comes near, and the size from which on its width and its tip grow with it.
+const WIDE: f32 = 1.12;
+const GROWS: f32 = 1.3;
+
 /// How a needle of a wood is drawn: straight out of its ground, black on its left and blue on its right, and from one
 /// whole pixel to another, so that each one looks like the next.
 pub struct Needle {
@@ -248,16 +252,17 @@ impl Needle {
         let (start, low, end) = (sight.spot(first), sight.spot(foot), sight.spot(foot + up * high));
         let way = [end.x - low.x, end.y - low.y];
         let unit = (way[0] * way[0] + way[1] * way[1]).sqrt() / high.max(0.1);
+        let size = camera.focal * low.near * 0.375;
         Self {
             tall,
             high,
             steep,
             foot,
-            size: camera.focal * low.near * 0.375,
+            size,
             aside,
             on: sight.whole(start.x, low.y, tile),
             way: way.map(round),
-            tip: if tile.near { risen.min(2.18 / unit) } else { risen },
+            tip: if tile.near { risen.min(2.18 * (size / GROWS).max(1.) / unit) } else { risen },
         }
     }
 
@@ -301,7 +306,8 @@ impl Needle {
         };
         // as wide in rows of pixels, or in columns if it lies more than it stands
         let slim = if most > 0. { long / most } else { 1. };
-        let wide = aside.abs() * self.size.clamp(1. + sight.camera.upright * 0.15, 1.12) * slim;
+        let widest = WIDE * (self.size / GROWS).max(1.);
+        let wide = aside.abs() * self.size.clamp(1. + sight.camera.upright * 0.15, widest) * slim;
         let half = round(wide) as f32 * aside.signum();
         let [right, up] = if y.abs() >= x.abs() { [half, 0.] } else { [0., -half * x.signum()] };
         let step = self.aside * round(3. * self.size.max(1.)) as f32;

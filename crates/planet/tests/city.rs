@@ -124,7 +124,7 @@ fn pictures_with_our_cities_equal_the_original() {
         let picture = painter.draw(&scene);
         let differ = picture.tones.iter().zip(&shot.tones).filter(|(a, b)| **a as u8 != **b).count();
         let differ = 100. * differ as f64 / shot.tones.len() as f64;
-        assert!(differ <= 0.05, "{name}: {differ:.3} % of the pixels differ from the original");
+        assert!(differ <= load::limit(name), "{name}: {differ:.3} % of the pixels differ from the original");
     }
 }
 
