@@ -624,7 +624,7 @@ impl Map {
                 Stands::Open | Stands::Closed => (Tone::Snow, Tones::Plain),
                 Stands::Won | Stands::Hard => (Tone::side(PLAYER as u8), Tones::Learnt),
             };
-            let own = matches!(sign.name, "rank-2" | "rank-3" | "energy" | "ore");
+            let own = matches!(sign.name, "energy" | "ore");
             let paint = Paint { side: PLAYER as u8, look, ink: (!own).then_some(ink) };
             sign.draw(picture, left + coins + 3, top + (12 - sign.height) / 2, paint);
         }

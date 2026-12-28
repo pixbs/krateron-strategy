@@ -32,11 +32,11 @@ nwwwwwn
 
 Never change a made file by hand: `node art/interface/sprites.mjs` writes it again.
 
-But `coin`, `coin-none`, `guide` and the signs of keys in `signs-big.txt` are drawn by hand. `sprites.mjs` makes them rounder: put them back after a run.
+But `coin`, `coin-none`, `guide`, `rank-1` to `rank-3`, `ready`, `spent` and the signs of keys in `signs-big.txt` are drawn by hand. `sprites.mjs` makes them rounder: put them back after a run.
 
 Signs of keys, all in the scene `signs`: a flat shape of only `n` in a box of 10, big in one of 20. It takes the tone of the word beside it, a gap is a cut.
 
-- `key-rank-1` to `key-rank-3` stand on keys, `rank-1` to `rank-3` with their frame over tiles.
+- `key-rank-1` to `key-rank-3` stand on keys, `rank-1` to `rank-3` over tiles: the head of a squad with its lines, as `disc` in `crates/planet/src/lines.rs` draws it.
 - `twice` is the skill Again and the key Faster.
 - `coin-flat` is the coin on the receipt. Only `ore`, `energy` and `coin` keep several tones: they are what one counts.
 

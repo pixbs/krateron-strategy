@@ -53,8 +53,8 @@ fn has(game: &Match, skill: Skill) -> bool {
 /// Its sign.
 pub(crate) fn drawing(skill: Skill) -> &'static str {
     match skill {
-        Skill::Rank2 => "rank-2",
-        Skill::Rank3 => "rank-3",
+        Skill::Rank2 => "key-rank-2",
+        Skill::Rank3 => "key-rank-3",
         Skill::Panels => "energy",
         Skill::Crossing => "crossing",
         Skill::Again => "twice",

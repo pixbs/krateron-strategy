@@ -77,7 +77,7 @@ The smallest column of the 15 screens that were tried is 52 CSS pixels wide.
 - What it changes a turn: night, right below, 13 high big, 12 small, always small letters.
 - Outside a match, and on the way back into one, the tag carries a word in small letters: Play, Hard, Map, Again.
 - Off: ground glacier, sign shade. The number stays the price. What is missing, with a minus, was read as a discount.
-- Rank up costs ore and the turn of the unit: `2` and `spent`, a unit on its knees whose stone of light is out. It is the other half of `ready` on End.
+- Rank up costs ore and the turn of the unit: `2` and `spent`, a figure of a squad low down, its head dark, as on the planet. It is the other half of `ready` on End.
 
 **Slim column**, `slim`: one digit of the number of a free planet. White top, left night, right shade. Closed: top shade, side night.
 
@@ -101,7 +101,7 @@ The smallest column of the 15 screens that were tried is 52 CSS pixels wide.
 - The one in hand has the ring. A plate shows it: at the left a small real scene, 112 wide, that plays what the skill does in three steps and begins again; at the right its name in big letters, one line, and in shade why it cannot be learnt now: `Costs 9 ore, you have 7.` `Learn Harvest first.` `On {name}.` Or `Learnt.`
 - **A rival's stone**, `stones`: 7 × 9, a line of night around his colour, his cuts across, as in the bar of land. One for each rival that has the skill, 1 apart, on the upper edge of its name.
 - Columns: `back`, and at the right the skill itself with the price and the word Learn.
-- **Signs of the skills**, small and big: `skills`, `crossing`, `twice`, `harvest`, `deep`, `tower`, `high-tower`, ink; `rank-2`, `rank-3`, `energy`, `ore` for the four things of 1.0. The skill Again has the sign `twice`: `again` is the sign for playing a level again.
+- **Signs of the skills**, small and big: `skills`, `crossing`, `twice`, `harvest`, `deep`, `tower`, `high-tower`, `key-rank-2`, `key-rank-3`, ink; `energy`, `ore` for the other two things of 1.0. The skill Again has the sign `twice`: `again` is the sign for playing a level again.
 
 **Map**, [phone](interface/map-phone.png), [desktop](interface/map-desktop.png): a trunk of light from Tuff to Granite, upright from below to above, lying from left to right. The galaxies stand on it one after the other, 192 apart, lying 166.
 - A galaxy: a sun of snow with its name below, an orbit of one dotted or whole line, its planets on the orbit. The entrance stands where the light comes in, the final planet where it goes on, the others at the sides. Closed: all in shade, dots instead of lines.
@@ -126,7 +126,7 @@ The smallest column of the 15 screens that were tried is 52 CSS pixels wide.
 |---|---|---|
 | `lamp`, a stone of the side's light | this unit can do something useful | hops |
 | `ore` over a base | this base can buy something useful | hops |
-| `rank-1` to `rank-3` | rank of the chosen unit, one to three chevrons: two bars are the pause. Over a tile it gets to and cannot enter: the rank it needs | no |
+| `rank-1` to `rank-3` | rank of the chosen unit: the head of a squad, a disc in the side's colour with one, two or three lines. On keys, `key-rank-1` to `key-rank-3`, it is of one tone and the lines are cut out. Two lines never stand without the disc: that is the pause. Over a tile it gets to and cannot enter: the rank it needs | no |
 | `target`, a ring with a dot and four marks | a tap takes something of the rival | hops |
 | `link` | this claim joins two own realms | no |
 | `dark` | this unit goes dark next turn | flickers |
@@ -198,7 +198,7 @@ Phone and desktop for each. Tablet: [turn](interface/turn-tablet.png).
 | Skills [phone](interface/skills-phone.png) [desktop](interface/skills-desktop.png) | ore, head, the tree, the plate of the one in hand, back, learn. The planet is away | a tile: in hand. Learn: learnt, if it can be, else it shakes and the line in the plate says why. Back: the turn, where undo stands |
 | A unit that is done, chosen [phone](interface/again-phone.png) [desktop](interface/again-desktop.png), too dear [phone](interface/again-dear-phone.png) [desktop](interface/again-dear-desktop.png) | with the skill Again: `twice` in place 1, the tag shows energy, the broken one if a unit goes dark for it. Rank up in 2 is dark until the unit may move | column: the unit is ready again. Too dear: `down`, dark, the tag off |
 
-- Tag of End: units that can act and `ready`, a unit under its stone of light. No unit left but a base can buy: the sign of ore. A unit goes dark next turn: the broken energy instead of either.
+- Tag of End: units that can act and `ready`, a figure of a squad, its head in the side's colour. No unit left but a base can buy: the sign of ore. A unit goes dark next turn: the broken energy instead of either.
 - End rises by up to 10 while units are done, to `up` when none is left.
 - After 8 s without a tap or two wrong taps the last word of the ring stands in the line, until the next tap.
 - Pause on a picture narrower than 364: two rows. Sound, motion and rival stand behind, 84 higher; map at x = 0, again at 52, guide at 104.

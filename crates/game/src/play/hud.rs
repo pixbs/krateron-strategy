@@ -238,7 +238,7 @@ impl View<'_> {
         // Always the price: the ore that is missing, with its minus, was read as a discount.
         tag.price.push(Piece::text(price.to_string()));
         if matches!(what, Purchase::Rank2 | Purchase::Rank3) && !later {
-            // The unit is done after it: its stone of light is out.
+            // The unit is done after it: its head is dark.
             tag.price.push(small("spent"));
         }
         let change = change(self.game.state(), what);
