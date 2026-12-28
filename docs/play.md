@@ -247,11 +247,11 @@ All other words: `docs/story.md`. At the counters `ticket` speaks, on 51 and 35 
 
 ### Flint, the white shell
 
-Opens after Obsidian. `flint.txt`. All words of the story: `docs/story.md`. Every rival here is white shell, two on a planet in two colours.
+Opens after Obsidian. `flint.txt`. All other words: `docs/story.md`. Every rival here is white shell, two on a planet in two colours.
 
 | Planet | New idea | It gives | n, land | Rivals: how they play, hostility, has | Won by | How it is lost | Turns |
 |---|---|---|---|---|---|---|---|
-| 52 The new neighbour | Red stands in the middle, between two realms of one rival, each with its own base and store | Nothing | 4, 29 | blue short 40; it can learn Rank 2 | 55 % for 3 turns | The two realms meet around Red | 5 |
+| 52 The new neighbour | Red stands in the middle, her land lies around it in one long line that can be cut | Nothing | 4, 29 | blue short 40; it can learn Rank 2 | 60 % for 3 turns | She closes the line around Red | 6 |
 | 42 The garden | Two rivals, who also fight each other | Size 6 in free play | 5, 81, a ring around a sea | yellow short 40, green greedy 20, Drill each; both can learn Rank 2 | 40 % for 3 turns | One of them eats the other | 11 |
 | 43 The terrace | A mountain in the middle. Red has a unit of rank 2 beside it | A third rival in free play | 5, 72 | yellow short 40, green short 60, Rank 2 and Panels each | 36 % for 3 turns | The other two meet behind the mountain first | 7 |
 | 45 The best view (final) | Three arms, one middle | The sharpest rivals in free play | 6, 85 | two: greedy 50, yellow Rank 2, green Panels | 55 % for 2 turns | The middle is lost | 15 |
@@ -260,14 +260,14 @@ With three sides nobody gets half of the land before another one falls: the shar
 
 | Planet | Card | The ring on the idea, last at `start` | Other moments |
 |---|---|---|---|
-| 52 | She was here first. You like it here too. | She has two bases, one on each side of you. Take the small garden before the two meet. | |
+| 52 | She was here first. You like it here too. | Her land lies around you in one long line. Cut it, and each part is poorer. | |
 | 42 | Your columns shade her garden. She comes from two sides. | Two rivals. Let them meet, and take what stays open. | `rival`, the lady: Yellow and Green cannot agree where the bench should stand. Look away. |
 | 43 | She liked to see nothing here. Now she sees you. | They start larger than you. The mountain is your wall. | |
 | 45 | The best view of all. Take it, and she has to talk to you. | Who holds the middle holds all three. | `claim`, the lady: You are standing in the picture! |
 
 | Planet | Hard, the second time |
 |---|---|
-| 52 | The two realms have met: one large realm around Red, with Rank 2 |
+| 52 | Blue has Rank 2, and starts with 1 ore more |
 | 42 | Both start with Rank 2. 55 % |
 | 43 | Both start with a unit of rank 2, Red without its own. 50 % |
 | 45 | A third rival in the middle, and Yellow starts with more. 60 % for 3 turns |
