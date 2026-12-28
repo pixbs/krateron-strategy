@@ -2,6 +2,7 @@
 //! it gets sprites, numbers and states. How the parts look: `docs/interface.md`.
 
 pub mod bar;
+pub mod character;
 pub mod column;
 pub mod key;
 pub mod motion;

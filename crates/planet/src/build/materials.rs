@@ -1,6 +1,6 @@
 //! All materials in one table with a name for each, in the order in which the original numbers them.
 
-use crate::Colour::{Glacier, Night, Owner, Shade, Snow};
+use crate::Colour::{Frost, Glacier, Night, Owner, Pale, Shade, Snow, Steel};
 use crate::{Colour, Material, Part};
 
 /// A wall that looks left, a wall that looks right, a top in the shade, a top in the light.
@@ -114,4 +114,9 @@ table! {
     /// Blue ones.
     Flute: Material { loose: true, ..tones(Shade, Shade, Shade, Snow) },
     MarkRim: Material { ghost: true, ..loose(Shade) },
+    /// These four are the same from every side.
+    Steel: loose(Steel),
+    Pale: loose(Pale),
+    White: loose(Snow),
+    Milk: loose(Frost),
 }
