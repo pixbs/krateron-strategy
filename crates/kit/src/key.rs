@@ -43,7 +43,7 @@ pub enum Form {
 
 #[derive(Clone, Copy, Debug, Default)]
 pub struct Key<'a> {
-    /// A sign in one tone, by its name in `signs.txt`.
+    /// A sign in one tone, by its name in `signs.txt`, or a figure from 0 to 9, which is always big.
     pub sign: &'a str,
     pub word: &'a str,
     pub form: Form,
@@ -107,7 +107,7 @@ impl Key<'_> {
             (Form::Beside | Form::Price(_) | Form::Energy(_) | Form::Single(_), Some(gap)) => {
                 Fit::Beside(gap)
             }
-            _ if word + 4 > width => Fit::Alone,
+            _ if self.word.is_empty() || word + 4 > width => Fit::Alone,
             (Form::Price(_) | Form::Energy(_) | Form::Single(_), None) => Fit::Stacked,
             _ => Fit::Above,
         }
@@ -116,8 +116,16 @@ impl Key<'_> {
     fn write(&self, picture: &mut Picture, [x, y, width, height]: Place, tall: bool, ink: Tone) {
         let fit = self.fit(width, tall);
         let big = tall && self.form != Form::Beside && fit != Fit::Stacked;
-        let side = if big { 20 } else { 10 };
-        let sign = sprite(if big { Sheet::SignsBig } else { Sheet::Signs }, self.sign);
+        let is_figure = self.sign.parse::<u8>().is_ok();
+        let side = if big || is_figure { 20 } else { 10 };
+        let sheet = match () {
+            () if is_figure => Sheet::LettersBig,
+            () if big => Sheet::SignsBig,
+            () => Sheet::Signs,
+        };
+        let sign = sprite(sheet, self.sign);
+        // A letter has room above and below it.
+        let under = if is_figure { 3 } else { 0 };
         let paint = Paint { ink: Some(ink), ..Paint::default() };
         let (middle, word) = (x + width / 2, text::width(self.word, false));
         let price = match self.form {
@@ -150,7 +158,7 @@ impl Key<'_> {
                     left = middle - (sign.width + 5 + price_width(price)) / 2;
                     self.price(picture, price, left + sign.width + 5, top + 1, ink);
                 }
-                sign.draw(picture, left, top + side - sign.height, paint);
+                sign.draw(picture, left, top + side - sign.height + under, paint);
                 text::centred(picture, self.word, middle, top + side + gap, false, ink);
             }
             Fit::Alone => {

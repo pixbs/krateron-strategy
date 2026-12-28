@@ -623,7 +623,7 @@ fn keys(picture: &mut Picture) {
                 key.draw(picture, [left + x * 58, top + y * 40, 54, 34]);
             }
             let x = left + y * 78;
-            let above = [("key-rank-3", "Rank 3"), ("base", "Base"), ("key-rank-1", "Rank 1")][y as usize];
+            let above = [("key-rank-3", "Rank 3"), ("base", "Base"), ("5", "Size")][y as usize];
             let key = Key { sign: above.0, word: above.1, form: Form::Above, state, ..Key::default() };
             key.draw(picture, [x, top + 122, 44, 50]);
             let bought = [("high-tower", "Tower", 5), ("panels", "Panels", 2), ("drill", "Drill", 3)];
