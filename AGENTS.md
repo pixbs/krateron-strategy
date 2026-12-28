@@ -52,7 +52,8 @@ Where text and picture disagree, the picture wins.
 | `web` | The border to the web page in `shell/web` | game |
 | `x` | The commands below | game |
 
-- `art`: style guide, pictures, Blender sources, the first planet in JavaScript. Never needed to build or check the game.
+- `art`: style guide, pictures, Blender sources, the code that makes the music (`art/source/music`), the first planet in JavaScript. Never needed to build or check the game.
+- `shell/music`: the songs as the game plays them, one MP3 each, made by `art/source/music`.
 - Every screen in every state has a name in `crates/game/src/scenes.rs`. A new state gets one. `cargo x look <name>` and `?scene=<name>` on a preview show it.
 
 ## Commands
