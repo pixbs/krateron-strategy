@@ -596,6 +596,20 @@ mod tests {
     }
 
     #[test]
+    fn a_move_at_the_rim_turns_the_planet() {
+        let mut table = Table::new(learns());
+        table.play.frame(&mut table.shared, 0.0, &mut table.picture);
+        table.end();
+        (0..40).for_each(|_| table.frame());
+        for at in (0..table.game().state().tiles.len()).step_by(7) {
+            table.play.stage.as_mut().unwrap().follow(&[vec![at]], 0.1);
+            (0..10).for_each(|_| table.frame());
+            let well = table.stage().well(at);
+            assert!(well > 0.45, "{at}: {well}");
+        }
+    }
+
+    #[test]
     fn without_a_loss_it_goes_back_to_where_it_was_left() {
         let mut table = Table::new(learns());
         table.play.frame(&mut table.shared, 0.0, &mut table.picture);

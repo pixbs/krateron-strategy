@@ -306,7 +306,8 @@ impl Stage {
     /// The nearest view to this one, and as near, that shows these tiles whole.
     fn clear(&self, from: View, tiles: &[usize]) -> Option<View> {
         let Room { frame, .. } = self.room?;
-        let control = Control::new(from, radius(self.n) as f32, frame);
+        let mut control = Control::new(from, radius(self.n) as f32, frame);
+        control.well = self.control.well;
         self.globe.clear_view(&control, frame, tiles)
     }
 
@@ -323,7 +324,11 @@ impl Stage {
         if let Some((lists, seconds)) = self.follows.take() {
             self.untouched = false;
             self.left = self.left.or(Some(self.control.view()));
-            if let Some(view) = self.near_enough(&lists) {
+            // each list begins with the last one: this move, the others are those after it
+            self.control.well = lists.last().map_or(0, Vec::len);
+            let well = self.near_enough(&lists);
+            self.control.well = 0;
+            if let Some(view) = well.or_else(|| self.near_enough(&lists)) {
                 self.control.fly_in(view, seconds);
             } else if let Some(least) = lists.last() {
                 self.control.fly_to(&self.ups(least));
@@ -570,6 +575,14 @@ impl Stage {
         let view = self.control.view();
         let to = self.control.facing(self.globe.up(self.places[id]), view.zoom);
         [(to.lon - view.lon + 180.0).rem_euclid(360.0) - 180.0, to.lat - view.lat]
+    }
+
+    /// How well this tile is seen: 1 from right above, 0 at the rim.
+    #[cfg(test)]
+    pub fn well(&self, id: TileId) -> f32 {
+        let (up, radius) = (self.globe.up(self.places[id]), radius(self.n) as f32);
+        let eye = Camera::new(self.control.view(), radius, self.room.unwrap().frame, None).eye;
+        up.dot((eye - up * radius).unit())
     }
 
     /// The planet turns by the least that shows this tile.

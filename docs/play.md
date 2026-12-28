@@ -90,7 +90,7 @@ Until 2026-12-27 a match was played at Near from 62° above the ground. The appr
 |---|---|
 | A match opens | On the whole planet, and it stays there. It is turned to the own base and units: 30° from the middle at most, or as near as every rival's base stays within 68° |
 | The own turn | Still. It moves for a drag, for a chosen thing that is out of sight, and for the count on End. Then only as far as it must, and as near as before. On the whole planet a tap on a tile under 44 points comes nearer first, once, and not if what is chosen can go there |
-| The rival's turn | As near as the player was. It turns to this move and to the next one, if both fit in one picture. It goes out only for a move that does not fit, and comes no nearer until the side is done |
+| The rival's turn | As near as the player was. It turns to this move and to the next one, if both fit in one picture. What this move takes is never at the rim: its tile is at least half as wide as from right above. It goes out only for a move that does not fit, and comes no nearer until the side is done |
 | The ring names a place | Goes there |
 | Two fingers, the wheel | Free between the whole planet and the nearest |
 | Key M | The whole planet, and back |

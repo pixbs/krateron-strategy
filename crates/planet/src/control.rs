@@ -33,6 +33,8 @@ const NUDGE: f64 = 1. / 8.;
 const WIDE: f64 = 14.;
 /// Least height of the viewer over a tile that counts as in sight, as a sine.
 const STEEP: f32 = 0.2;
+/// The same for one that is seen well enough to say what happens there: half as wide as from right above.
+const WELL: f32 = 0.5;
 
 struct Finger {
     id: u32,
@@ -68,6 +70,8 @@ pub struct Control {
     /// Points for each pixel of the picture.
     /// Less motion: nothing swings or glides.
     pub still: bool,
+    /// So many of the places asked for, the first ones, have to be seen well and not only seen.
+    pub well: usize,
     fingers: Vec<Finger>,
     grip: Option<Grip>,
     press: Option<Press>,
@@ -92,6 +96,7 @@ impl Control {
             radius,
             frame,
             still: false,
+            well: 0,
             fingers: Vec::new(),
             grip: None,
             press: None,
@@ -371,13 +376,14 @@ impl Control {
     pub fn sees(&self, view: View, tiles: &[Vec3]) -> bool {
         let camera = Camera::new(view, self.radius, self.frame, None);
         let (w, h) = (self.frame.width as f64, self.frame.height as f64);
-        tiles.iter().all(|up| {
+        tiles.iter().enumerate().all(|(i, up)| {
+            let steep = if i < self.well { WELL } else { STEEP };
             let p = *up * self.radius;
             let spot = camera.place(p);
             let (x, y) = (f64::from(spot.x), h - f64::from(spot.y));
             // So near that a tile hardly fits, it does with its middle well inside.
             let edge = (WIDE * f64::from(camera.focal * spot.near)).min(self.frame.side() * 0.35);
-            up.dot((camera.eye - p).unit()) > STEEP
+            up.dot((camera.eye - p).unit()) > steep
                 && x > edge
                 && x < w - edge
                 && y > self.frame.above + edge
