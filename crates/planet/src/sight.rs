@@ -37,6 +37,8 @@ pub struct Sight<'a> {
     pub tiles: Vec<Ground>,
     /// Pixels per unit where the middle of the picture meets the ground.
     pub nearness: f32,
+    /// So much larger the figures of a squad are drawn: the farther away, the larger.
+    pub big: f32,
 }
 
 /// From the middle of a tile to its corner, and a little more for what lies over its edge.
@@ -128,7 +130,8 @@ impl<'a> Sight<'a> {
                 }
             })
             .collect();
-        let mut sight = Self { scene, camera, radius, dusk, tiles, nearness };
+        let mut sight =
+            Self { scene, camera, radius, dusk, tiles, nearness, big: (1.75 / camera.scale).clamp(1., 1.5) };
         for i in 0..sight.tiles.len() {
             let tile = sight.tiles[i];
             if tile.raised > 0. {
@@ -160,6 +163,16 @@ impl<'a> Sight<'a> {
         if high < 1e-3 {
             return p;
         }
+        p - tile.up * (high * (1. - self.left(p, tile.day)))
+    }
+
+    /// A point of a figure as large as it is drawn, from its feet on.
+    pub fn grown(&self, p: Vec3, feet: Vec3) -> Vec3 {
+        feet + (p - feet) * self.big
+    }
+
+    /// How much is left of the height of what stands at a place.
+    pub fn left(&self, p: Vec3, day: bool) -> f32 {
         let n = p.unit();
         // from far away less of a height is left towards the rim, and nothing on the night side
         let mut left = 1.;
@@ -168,10 +181,7 @@ impl<'a> Sight<'a> {
             let steep = n.dot(self.towards(p));
             left -= self.camera.upright / 0.75 * mix(rim, 0., smooth(0.1, 0.5, steep));
         }
-        if !tile.day {
-            left = self.day(n).min(left);
-        }
-        p - tile.up * (high * (1. - left))
+        if day { left } else { self.day(n).min(left) }
     }
 
     /// The whole pixels of a place, counted from the middle of its tile: so all that a tile carries keeps its shape

@@ -8,7 +8,7 @@ use crate::shadow::{ShadowMap, Sunspot};
 use crate::sight::Sight;
 use crate::solid::{Drawn, Needle, SMALL, Solids};
 use crate::steps::Field;
-use crate::{Colour, Face, Mesh, Vec3};
+use crate::{Colour, Face, Material, Mesh, Vec3};
 
 /// One pixel. `is` holds the tone in its lowest four bits, the way the face looks in the next two, then the marks below.
 /// Only the sky is 0: every top has a mark, every other face a way.
@@ -40,7 +40,14 @@ pub const HOT: u16 = 1 << 14;
 /// A dark wall, or a top whose joints end open.
 pub const DARK: u16 = 1 << 15;
 
+/// A figure of a squad: no other thing has both marks, and nothing changes its pixels later.
+const FIGURE: u16 = LOOSE | JOINTS;
+
 impl Look {
+    pub fn is_figure(self) -> bool {
+        self.is & FIGURE == FIGURE
+    }
+
     pub fn has(self, mark: u16) -> bool {
         self.is & mark != 0
     }
@@ -133,6 +140,9 @@ impl Plane {
         if look.is == 0 {
             *look = paint_face(sight, sun, face, mesh.points[first + usize::from(face.count) - 1].height);
         }
+        if look.is_figure() {
+            return Self { look: *look, even: true, ..Self::default() };
+        }
         let second = first + usize::from(drawn.second);
         let points = [first, second, second + 1].map(|k| mesh.points[k]);
         Self {
@@ -174,6 +184,9 @@ fn paint_face(sight: &Sight, sun: &ShadowMap, face: &Face, height: f32) -> Look 
     let camera = sight.camera;
     let tile = &sight.tiles[usize::from(face.tile)];
     let m = &sight.scene.planet.materials[usize::from(face.material)];
+    if m.part == Part::Figure {
+        return paint_figure(sight, sun, face, m);
+    }
     let (up, normal, mid) = (tile.up, face.normal, face.mid);
     let t = sight.towards(mid);
     let front = (t.along(up) - camera.up.along(up) * 0.15).unit();
@@ -258,6 +271,31 @@ fn paint_face(sight: &Sight, sun: &ShadowMap, face: &Face, height: f32) -> Look 
         height: pack(height),
         // Six bits are left for the material. Those behind the first 64 are loose: nobody asks for them again.
         from: face.tile | if face.material < 64 { u16::from(face.material) << 10 } else { 0 },
+    }
+}
+
+/// Black on the left and blue on the right, as towers are, and white only in the sun.
+fn paint_figure(sight: &Sight, sun: &ShadowMap, face: &Face, m: &Material) -> Look {
+    let camera = sight.camera;
+    let tile = &sight.tiles[usize::from(face.tile)];
+    let (up, normal, feet) = (tile.up, face.normal, face.mid);
+    let front = (sight.towards(feet).along(up) - camera.up.along(up) * 0.15).unit();
+    let nz = normal.dot(up);
+    // one answer for the whole figure
+    let open =
+        || [(7., 4.), (3., 5.)].iter().any(|(high, out)| sun.lit(feet + up * *high + camera.sun * *out));
+    let tone = if nz > 0.3 {
+        tone(&m.top, (nz > 0.8 || normal.dot(camera.sun) > 0.05) && open())
+    } else if nz < -0.3 && !m.shines {
+        Colour::Night as u16
+    } else {
+        m.walls[usize::from(normal.dot(up.cross(front)) + 0.3 * normal.dot(camera.right) > 0.1)] as u16
+    };
+    Look {
+        is: tone | FIGURE | mark(tile.near, NEAR),
+        // nobody asks for its material again, which may be behind the first 64
+        from: face.tile,
+        ..Look::default()
     }
 }
 

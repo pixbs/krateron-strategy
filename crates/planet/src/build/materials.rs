@@ -39,6 +39,10 @@ const fn house(left: Colour, right: Colour, dark: Colour, lit: Colour) -> Materi
     Material { loose: true, ..tones(left, right, dark, lit) }
 }
 
+const fn figure(material: Material) -> Material {
+    Material { part: Part::Figure, ..material }
+}
+
 macro_rules! table {
     ($($(#[$note:meta])* $name:ident: $material:expr,)*) => {
         #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -159,4 +163,16 @@ table! {
     Slab: house(Night, Frost, Snow, Snow),
     Boulder: house(Dusk, Shade, Snow, Snow),
     Bastion: house(Dusk, Pale, Snow, Snow),
+    /// The cloth of a squad.
+    Coat: figure(tones(Night, Shade, Shade, Shade)),
+    /// Its white armour. Like all that is small or lies on the coat it throws no shadow of its own.
+    Armour: figure(Material { ghost: true, ..tones(Shade, Glacier, Glacier, Snow) }),
+    /// Spear and shield.
+    Black: figure(all(Night)),
+    /// Legs and neck.
+    Boot: figure(Material { ghost: true, ..all(Night) }),
+    /// The light on coat, spear and shield.
+    Light: figure(Material { ghost: true, ..shines(Owner) }),
+    /// The rim of the shield.
+    Shield: figure(Material { ghost: true, ..all(Snow) }),
 }

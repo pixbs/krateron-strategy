@@ -249,7 +249,7 @@ pub fn finish(sight: &Sight, looks: &Field<Look>, inked: &Field<u8>, out: &mut F
                 && ink & EDGE == 0
                 && (ink & TONE != GLACIER || l.is & (WAY | LIT) != 0);
             let mut c = if calm { ink & TONE } else { straighten(looks, inked, i) };
-            if !tile.day {
+            if !tile.day && !l.is_figure() {
                 // from far away the night side is one calm crescent; land that ends there goes a little earlier
                 let (dx, dy) = (x as f32 + 0.5 - half, y as f32 + 0.5 - middle);
                 let ray = (camera.right * dx + camera.up * dy - camera.toward * camera.focal).unit();
@@ -276,6 +276,9 @@ fn straighten(looks: &Field<Look>, inked: &Field<u8>, i: usize) -> u8 {
     let (look, up) = (&looks.cells, looks.row);
     let tone = |k: usize| inked.cells[k] & TONE;
     let l = look[i];
+    if l.is_figure() {
+        return tone(i);
+    }
     let (u, d) = (look[i + up], look[i - up]);
     let roof = |k: usize, like: Look| {
         let a = look[k];
