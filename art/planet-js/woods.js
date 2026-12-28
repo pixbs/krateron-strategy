@@ -51,7 +51,7 @@ function outline(t, cell) {
 
 /** The shape of a needle in pixels of the main picture: half its width at the foot and where its point begins, and how far down from its end it is white. */
 const shape = n => n > 15 ? [3.4, 2.2, 6.4] : n > 12 ? [2.95, 2.1, 6.4] : [2.2, 2.1, 4.6], BLUNT = .6;          // BLUNT: so many pixels a point gets wider with every pixel down
-/** One needle, n pixels high: the two front walls of a slim column, with one edge towards the viewer. The shaders set it upright and on whole pixels. [x, y]: the middle of its foot; white: whether its tip may be white; note: a number for the shaders, see Planet.woods. */
+/** One needle, n pixels high: the two front walls of a slim column, with one edge towards the viewer. The shaders set it on whole pixels. [x, y]: the middle of its foot; white: whether its tip may be white; note: a number for the shaders, see Planet.woods. */
 function needle(mesh, [x, y], n, lean = 0, white, note) {
   const [foot, tip, snow] = shape(n), out = foot*PX/C30, h = (n + .25)*PZ + out*Math.SQRT1_2;                     // the front edge stands lower on the screen than the middle of the foot, so it is higher
   const z = h - tip/BLUNT*PZ, s = h - snow*PZ, neck = tip + (foot - tip)*(z - s)/z, body = [[neck, s], [foot, 0], [0, 0], [0, s]], point = [[tip, z], [neck, s], [0, s], [0, h]];       // [pixels from the edge, height]

@@ -211,7 +211,10 @@ impl Canvas<'_> {
                 for (x, tone) in (foot[0] + drawing.from[0]..).zip(pixels) {
                     let (Some(tone), true) = (tone, self.near.holds(x, foot[1] + up)) else { continue };
                     let i = self.near.at(x, foot[1] + up);
-                    if near >= self.near.cells[i] {
+                    // from above a tower comes nearer to the viewer than the unit on its own tile
+                    let own =
+                        self.looks.cells[i].is != 0 && self.looks.cells[i].tile() == usize::from(stamp.tile);
+                    if own || near >= self.near.cells[i] {
                         self.out.cells[i] = colour(*tone as u8, tile.owner);
                         self.stood.push((i, stamp.tile));
                     }

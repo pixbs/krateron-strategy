@@ -15,19 +15,10 @@ uniform sampler2D uTiles;                                            // a column
 vec3 towards(vec3 p) { return uEye.w > .5 ? normalize(uEye.xyz - p) : uToward; }
 vec3 upOf(uint tile) { return texelFetch(uTiles, ivec2(tile, 0), 0).xyz; }
 bool nearly(uint tile) { return texelFetch(uTiles, ivec2(tile, 1), 0).w > .5; }
-/** So far along the ground a point goes for every unit of its height, before it is drawn. Seen steeply from above, towers and cliffs would only show their tops. So every height is drawn at least .8 of its length up the screen, as in the maps
-    of old games: that is what the approved picture shows in its middle, where nothing changes; from far away cliffs a little more. There heights also lean less to the side (uUpright), or towers would lie on the rim like cranes. */
-vec3 aslant(vec3 p, bool deep) {
-  vec3 n = normalize(p); float u = dot(n, uUp), steep = smoothstep(.15, .5, dot(n, towards(p)));
-  float rise = max(0., (deep ? mix(.8, 1.15, uUpright/.75) : .8) - u)*(deep ? steep : mix(steep, 1., uUpright)), aside = deep ? 0. : -dot(n, uRight)*uUpright*1.3;
-  vec3 shift = uUp*rise + uRight*aside; return shift - uToward*dot(shift, n)/max(.25, dot(n, uToward));      // along the ground, so that nothing low comes to lie before something high
-}
 /** What is left of a height: from far away less towards the rim, and nothing on the night side, whose rim is smooth. */
 float standing(vec3 p) { vec3 n = normalize(p); return min(1. - uUpright/.75*mix(.65*(1. - clamp((98. - uR)/50., 0., 1.)), 0., smoothstep(.1, .5, dot(n, towards(p)))), smoothstep(uDusk, uDusk + .12, dot(n, uSun))); }
-/** Where a point is drawn. */
-vec3 leaning(vec3 p, vec3 up) {
-  if (uEye.w < .5) return p; float high = dot(p, up) - uR; if (high > 0.) { float left = high*standing(p); p -= up*(high - left); high = left; } return p + high*aslant(p, high < 0.);
-}
+/** Where a point is drawn: straight above its ground, on every side of the planet. */
+vec3 leaning(vec3 p, vec3 up) { float high = dot(p, up) - uR; return uEye.w < .5 || high <= 0. ? p : p - up*high*(1. - standing(p)); }
 /** The whole number of pixels for a place in the picture, counted from the middle of its tile: so all that a tile carries moves together and keeps its shape while the planet turns. */
 vec2 whole(vec2 at, uint tile) { vec4 q = uCam*vec4(texelFetch(uTiles, ivec2(tile, 1), 0).xyz, 1.); vec2 mid = (q.xy/q.w*.5 + .5)*uSize; return round(mid) + round(at - mid); }
 /** The direction of the ground that lies behind a point in the picture: a tower that leans over the night side is dark there, too. */
@@ -59,22 +50,24 @@ float risen(float h, float f, bool fine) {
   float least = fine ? mix(4.9, 3.5, clamp((nearness() - 1.92)/.28, 0., 1.)) - .5*fract(dot(aMid, vec3(12.99, 78.23, 37.72))) : 6.05, dusk = smoothstep(uDusk, uDusk + .12, dot(normalize(aMid), uSun)); if (h < least) return 0.;
   return (fine ? 1. + .4*smoothstep(.6, .95, f) + uUpright/.75*max(0., .0825*h - .5) : .81 + .0825*h)*min(1. - mix(fine ? uUpright*.6 : .85, 0., smoothstep(.1, .55, f)), dusk);
 }
-/** Places a corner of a needle; aMid lies .8 under its point. A needle stands upright on the screen on every side of the planet, black on its left and blue on its right, and on whole pixels: the line between its two halves falls between two pixels, and its
-    point has always the same height within one. So each one is drawn like the next. Its width in pixels is always about that of the main picture, and its white tip never gets larger than there. note: see Planet.woods.
+/** Places a corner of a needle; aMid lies .8 under its point. A needle stands straight out of its ground, black on its left and blue on its right, and goes from one whole pixel to another. So each one is drawn like the next. Its width in pixels is always
+    about that of the main picture, in rows of pixels or, where it lies more than it stands, in columns, and its white tip never gets larger than there. From above one sees the front edge of its foot (FOOT pixels from the middle), not nothing. note: see Planet.woods.
     Close up a bundle keeps its shape as well: its needles stand in whole steps of pixels beside the first one, whatever way north is, so none covers the black side of another. */
+const float FOOT = 2.;
 void needle(vec3 up, vec3 N, bool lit, uint note, bool fine) {
   float h = dot(aMid, up) - (uR - .8), f = dot(towards(aMid), up), high = risen(h, f, fine); vec2 seat = fine ? vec2(float((note >> 8) % 5u) - 2., float((note >> 8)/5u) - 3.) : vec2(0.);          // seat: so many times three pixels to the right, and pixels down
   vec3 east = normalize(vec3(up.z + 1e-6, 0., -up.x)), right = normalize(uRight - up*dot(uRight, up)), first = aMid - up*(h - .8) - east*seat.x*1.125 - cross(east, up)*seat.y*.65, foot = first + right*seat.x*1.125 + cross(right, up)*seat.y*.65;
-  vec3 one = uEye.w < .5 ? up : up + aslant(foot, false); vec4 start = uCam*vec4(first, 1.), low = uCam*vec4(foot, 1.), end = uCam*vec4(foot + one*h*high, 1.);          // one: where a unit of height is drawn
-  float scale = uFocal/low.w*.375, unit = length((end.xy/end.w - low.xy/low.w)*uSize)*.5/max(.1, h*high);      // scale: as a part of the main picture; unit: pixels for a unit of height, there 2.18
-  float u = dot(aPos - aMid, cross(up, N))/.375, z = dot(aPos - aMid, up) + h - .8, drawn = z < .01 ? 0. : h*high - (h - z)*(fine ? min(high, 2.18/unit) : high);
-  vec4 q = uCam*vec4(foot + one*drawn + towards(foot)*seat.x*.45, 1.);                                        // the further right the nearer, so that the right one always stands before the left one
-  vec2 at = (vec2(start.x/start.w, end.y/end.w)*.5 + .5)*uSize, on = whole(at - vec2(0., .67), vLook.z & 1023u); on.x += seat.x*round(3.*max(1., scale)) + sign(u)*round(abs(u)*clamp(scale, 1. + uUpright*.15, 1.12));
-  gl_Position = h*high*scale < 2.1 ? NOWHERE : vec4((on.x/uSize.x*2. - 1.)*q.w, q.y + (on.y + .67 - at.y)/uSize.y*2.*q.w, q.zw);                    // one that is less than five pixels high would only be dirt
+  vec4 start = uCam*vec4(first, 1.), low = uCam*vec4(foot, 1.), end = uCam*vec4(foot + up*h*high, 1.);
+  vec2 d = (end.xy/end.w - low.xy/low.w)*uSize*.5, way = floor(d + .5); float scale = uFocal/low.w*.375, unit = length(d)/max(.1, h*high);      // way: the pixels from its foot to its point; scale: as a part of the main picture; unit: pixels for a unit of height, there 2.18
+  float u = dot(aPos - aMid, cross(up, N))/.375, z = dot(aPos - aMid, up) + h - .8, drawn = z < .01 ? 0. : h*high - (h - z)*(fine ? min(high, 2.18/unit) : high), most = max(abs(way.x), abs(way.y));
+  vec4 q = uCam*vec4(foot + up*drawn + towards(foot)*seat.x*.45, 1.);                                         // the further right the nearer, so that the right one always stands before the left one
+  float part = z < .01 && abs(u) < .01 ? -FOOT*max(1., scale)*max(0., f)/max(1., length(way)) : drawn/(h*high), wide = sign(u)*floor(abs(u)*clamp(scale, 1. + uUpright*.15, 1.12)*(most > 0. ? length(way)/most : 1.) + .5);
+  vec2 on = whole((vec2(start.x/start.w, low.y/low.w)*.5 + .5)*uSize, vLook.z & 1023u) + (abs(way.y) >= abs(way.x) ? vec2(wide, 0.) : vec2(0., -wide*sign(way.x))) + (most > 0. ? way : vec2(0., 1.))*part; on.x += seat.x*round(3.*max(1., scale));
+  gl_Position = h*high*scale < 2.1 ? NOWHERE : vec4((on/uSize*2. - 1.)*q.w, q.zw);                            // one that is less than five pixels high would only be dirt
   // The tip is white, but blue as a whole in a cast shadow, and before white ground, where it would lose its outline. Towards the horizon and from far away only the giants keep their white, or there would be more white specks than wood; and where the
   // ground lies behind the horizon none does, as only the tip would be seen
   if (nibble(uMats[aLook.x].x, 3) != SNOW) return;
-  vec3 p = foot + one*(h*high - 1.), t = towards(p); float far = length(cross(up, p - t*(dot(p, up) - uR)/max(.05, dot(t, up)) - foot))*8. - float(note & 255u);          // so far behind the edge of the snow lies the ground that its tip covers
+  vec3 p = foot + up*(h*high - 1.), t = towards(p); float far = length(cross(up, p - t*(dot(p, up) - uR)/max(.05, dot(t, up)) - foot))*8. - float(note & 255u);          // so far behind the edge of the snow lies the ground that its tip covers
   if (!lit || fine && f < -.05 || h < (fine ? mix(3., 9., smoothstep(.45, .12, f)) : 9.) || far > 0. && far < 142.) vLook.x = vLook.x & ~7u | SHADE;
 }
 void main() {
@@ -107,7 +100,6 @@ void main() {
   vNormal = N; vPos = aPos; vHigh = aHigh/512.; if (wild) { needle(up, N, sun > .5, aNum.x, fine); return; }
   vec3 spot = aPos; if (box && small) { vec3 d = aPos - aMid; spot = aMid + (side*dot(d, side) + front*dot(d, front)*min(1.7, .585/max(.1, dot(t, up))))*2.67/ppu; }
   vec3 seen = leaning(spot, up); gl_Position = hidden(flags, fine) || mat == SEAL && !small ? NOWHERE : uCam*vec4(seen, 1.);
-  if (face == 0u && vHigh > -2.996 && vHigh < -2.3) { vec4 q = uCam*vec4(seen + t*.35, 1.); gl_Position.z = q.z/q.w*gl_Position.w; }      // ice lies on the water, however both lean
 }`;
 const solidF = HEAD + `
 flat in uvec4 vLook; flat in vec3 vNormal; in vec3 vPos; in float vHigh; out uvec4 oLook;

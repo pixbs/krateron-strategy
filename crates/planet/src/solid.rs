@@ -77,16 +77,7 @@ impl Solids {
             }));
             return true;
         }
-        let top = face.normal.dot(tile.up) > 0.8;
-        self.corners.extend(points.iter().map(|p| {
-            let seen = sight.leaning(p.at, tile);
-            let mut corner = corner(sight.spot(seen));
-            if top && p.height > -2.996 && p.height < -2.3 {
-                // ice lies on the water, however both lean
-                corner.value = sight.spot(seen + sight.towards(face.mid) * 0.35).near;
-            }
-            corner
-        }));
+        self.corners.extend(points.iter().map(|p| corner(sight.spot(sight.leaning(p.at, tile)))));
         true
     }
 
@@ -117,8 +108,11 @@ fn corner(spot: Spot) -> Corner {
     Corner { x: spot.x, y: spot.y, value: spot.near }
 }
 
-/// How a needle of a wood is drawn: upright on every side of the planet, black on its left and blue on its right, and
-/// on whole pixels, so that each one looks like the next.
+/// Pixels from the middle of the foot of a needle to its front edge, seen from above.
+const FOOT: f32 = 2.;
+
+/// How a needle of a wood is drawn: straight out of its ground, black on its left and blue on its right, and from one
+/// whole pixel to another, so that each one looks like the next.
 pub struct Needle {
     /// Its height in the kit, and as it is drawn.
     pub tall: f32,
@@ -126,15 +120,13 @@ pub struct Needle {
     /// How steeply the ground is seen.
     pub steep: f32,
     pub foot: Vec3,
-    /// Where a unit of its height is drawn.
-    pub one: Vec3,
     /// As a part of the main picture.
     pub size: f32,
     /// So many times three pixels it stands to the right in its bundle.
     aside: f32,
-    /// Where its foot is sideways and its tip upwards.
-    at: [f32; 2],
+    /// The pixel of its foot, and the way from there to its tip.
     on: [i32; 2],
+    way: [i32; 2],
     /// Less than 1 where a needle would be longer than in the kit.
     tip: f32,
 }
@@ -152,22 +144,20 @@ impl Needle {
         let right = camera.right.along(up).unit();
         let first = face.mid - up * (tall - 0.8) - east * (aside * 1.125) - east.cross(up) * (down * 0.65);
         let foot = first + right * (aside * 1.125) + right.cross(up) * (down * 0.65);
-        let one = up + sight.aslant(foot);
         let [first, foot] = [first, foot].map(|p| sight.leaning(p, tile));
         let high = tall * risen;
-        let (start, low, end) = (sight.spot(first), sight.spot(foot), sight.spot(foot + one * high));
-        let unit =
-            ((end.x - low.x) * (end.x - low.x) + (end.y - low.y) * (end.y - low.y)).sqrt() / high.max(0.1);
+        let (start, low, end) = (sight.spot(first), sight.spot(foot), sight.spot(foot + up * high));
+        let way = [end.x - low.x, end.y - low.y];
+        let unit = (way[0] * way[0] + way[1] * way[1]).sqrt() / high.max(0.1);
         Self {
             tall,
             high,
             steep,
             foot,
-            one,
             size: camera.focal * low.near * 0.375,
             aside,
-            at: [start.x, end.y],
-            on: sight.whole(start.x, end.y - 0.67, tile),
+            on: sight.whole(start.x, low.y, tile),
+            way: way.map(round),
             tip: if tile.near { risen.min(2.18 / unit) } else { risen },
         }
     }
@@ -201,20 +191,31 @@ impl Needle {
         let drawn = if z < 0.01 { 0. } else { self.high - (self.tall - z) * self.tip };
         // the further right the nearer, so that the right one always stands before the left one
         let towards = sight.towards(self.foot) * (self.aside * 0.45);
-        let q = sight.spot(self.foot + self.one * drawn + towards);
-        let wide = aside.abs() * self.size.clamp(1. + sight.camera.upright * 0.15, 1.12);
-        let half = if aside == 0. { 0 } else { round(wide) * if aside < 0. { -1 } else { 1 } };
+        let q = sight.spot(self.foot + tile.up * drawn + towards);
+        let [x, y] = self.way.map(|way| way as f32);
+        // the front edge of its foot lies nearer to the viewer: from above one looks on it, not on nothing
+        let (long, most) = ((x * x + y * y).sqrt(), x.abs().max(y.abs()));
+        let part = if z < 0.01 && aside.abs() < 0.01 {
+            -FOOT * self.size.max(1.) * self.steep.max(0.) / long.max(1.)
+        } else {
+            drawn / self.high
+        };
+        // as wide in rows of pixels, or in columns if it lies more than it stands
+        let slim = if most > 0. { long / most } else { 1. };
+        let wide = aside.abs() * self.size.clamp(1. + sight.camera.upright * 0.15, 1.12) * slim;
+        let half = round(wide) as f32 * aside.signum();
+        let [right, up] = if y.abs() >= x.abs() { [half, 0.] } else { [0., -half * x.signum()] };
         let step = self.aside * round(3. * self.size.max(1.)) as f32;
         Corner {
-            x: (self.on[0] + half) as f32 + step,
-            y: q.y + self.on[1] as f32 + 0.67 - self.at[1],
+            x: self.on[0] as f32 + right + step + x * part,
+            y: self.on[1] as f32 + up + if most > 0. { y } else { 1. } * part,
             value: q.near,
         }
     }
 
     /// Whether its tip lies before the snow just behind the wood, where a white one would lose its outline.
     pub fn before_snow(&self, sight: &Sight, face: &Face, tile: &Ground) -> bool {
-        let p = self.foot + self.one * (self.high - 1.);
+        let p = self.foot + tile.up * (self.high - 1.);
         let t = sight.towards(p);
         let ground = p - t * ((p.dot(tile.up) - sight.radius) / t.dot(tile.up).max(0.05));
         let far = tile.up.cross(ground - self.foot).length() * 8. - f32::from(face.number & 255);

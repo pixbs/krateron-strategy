@@ -154,6 +154,28 @@ fn a_wood_of_any_size_is_drawn() {
     }
 }
 
+/// From right above, where a needle has no length in the picture, and from an angle on each side.
+#[test]
+fn no_wood_is_empty_from_above() {
+    let frame = Frame { width: 260, height: 260, above: 0., below: 0., point: 2. };
+    for id in [20, 40, 60] {
+        let stand = |k| Stand { kind: if k == id { Kind::Spires } else { Kind::Empty }, side: 0, unit: None };
+        let mut globe = planet::build::Globe::new(3, (0..92).map(stand).collect());
+        let up = globe.up(id);
+        for (east, north) in [(0., 0.), (20., 0.), (-20., 0.), (0., 20.), (0., -20.)] {
+            for zoom in [0., 1.] {
+                let lon = f64::from(up.x.atan2(up.z)).to_degrees() + east;
+                let lat = (f64::from(up.y.asin()).to_degrees() + north).clamp(-80., 80.);
+                let picture = globe.paint(View { lon, lat, zoom }, frame, 0., false, true);
+                let own = |i: &usize| globe.pick((i % 260) as i32, (i / 260) as i32) == Some(id);
+                let black =
+                    (0..260 * 260).filter(|i| picture.tones[*i] == kit::Tone::Night).filter(own).count();
+                assert!(black > 40, "{id} from {east}, {north}, zoom {zoom}: {black} black pixels");
+            }
+        }
+    }
+}
+
 #[test]
 fn only_a_wood_that_changes_is_built_again() {
     let mut maker = Maker::default();

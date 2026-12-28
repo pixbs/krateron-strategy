@@ -289,8 +289,7 @@ impl Globe {
             return None;
         }
         let (tile, at) = (&self.planet.tiles[id], small(self.world.tiles[id].ground.at(place)));
-        let steep = tile.up.dot((camera.eye - tile.mid).unit());
-        let spot = camera.place(at + (tile.up + camera.slant(tile.up, steep, false)) * tile.raised);
+        let spot = camera.place(at + tile.up * tile.raised);
         Some([spot.x, camera.height as f32 - spot.y].map(|v| (v + 0.5).floor() as i32))
     }
 

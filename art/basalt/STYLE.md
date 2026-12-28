@@ -695,7 +695,7 @@ Solid on land and on water. Only the planet draws it (`paint.js`), the kit does 
 | Sun | With the viewer, from the upper right. From far away 18° beside the line of sight, close up as in the kit |
 | Camera | North is up. From far away it looks straight down. Near: 62° above the ground, lens 25°, 3 px per unit, `docs/play.md`, "View". The kit is drawn at 35.264°: on the planet a tile is wider and what stands on it shorter |
 | Horizon | In sight on every size, so that the ball is seen as a ball. No haze: cliffs and masts keep full contrast against the sky |
-| Heights from far away | Drawn at least .8 of their length up the screen, as on old maps. Else towers show only their roofs |
+| Heights | Straight out of the ground, near and far, needles too. Nothing tilts to the viewer: in the middle, seen from above, a tower shows only its roof. Units, lamps and signs are drawings and stay upright on the screen |
 | Buildings | Face south, to the viewer. A town just north of a capital gets low houses, or the capital has a second crown |
 | Cities on small tiles | Shrink to fit: a capital to .85, a town to .8 at least |
 | Motion | 12 pictures a second. A white glow climbs the long lights on walls once in 4.5 s. Here and there a blue plate sinks for a moment. The planet turns once in 150 s. A touch stops it, and after 30 s of rest it turns again. If the system asks for less motion, nothing moves by itself |
@@ -737,7 +737,7 @@ Plus at rest, under the pointer, pressed, off. On the far right minus has the fo
 
 **Striders:** basalt columns that pulled themselves out of the rock and walk on needles. One joint is lit in the side's colour. Pictures, Blender source and exporter: `units/`.
 
-- **A unit is a drawing in whole px, not a model that turns.** It always faces the viewer and stands upright on the screen, as the sun and the needles of the spires do. So it looks the same from every side.
+- **A unit is a drawing in whole px, not a model that turns.** It always faces the viewer and stands upright on the screen, as the sun does. So it looks the same from every side.
 - **Three sizes, never scaled.** Large from 2.7 px per unit of ground, half as large again as near and with needles of 2 px; near from 2.2; far below.
 - **Rank is the number of horns.** The lit splinter is the first. Each rank adds a black horn and two needles beside it. So the light keeps its place.
 

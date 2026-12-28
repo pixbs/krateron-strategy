@@ -8,6 +8,9 @@ use planet::{Control, Frame, View};
 
 const FRAME: Frame = Frame { width: 260, height: 563, above: 0., below: 0., point: 2. };
 
+/// So many degrees the tower stands above the middle of the picture: from right above one sees only its roof.
+const ASIDE: f64 = 45.;
+
 /// One tower on a planet that belongs to one side as a whole, so that no border is lit.
 fn paint(n: usize, high: bool, side: u8, zoom: f64) -> Picture {
     let mut stands = vec![Stand { kind: Kind::Empty, side, unit: None }; 10 * n * n + 2];
@@ -16,7 +19,7 @@ fn paint(n: usize, high: bool, side: u8, zoom: f64) -> Picture {
     let mut globe = Globe::new(n, stands);
     let whole = View { lon: 0., lat: 0., zoom: 0. };
     let view = Control::new(whole, radius(n) as f32, FRAME).facing(globe.up(id), zoom);
-    globe.paint(view, FRAME, 0., false, true)
+    globe.paint(View { lat: view.lat - ASIDE, ..view }, FRAME, 0., false, true)
 }
 
 fn is_side(tone: Tone) -> bool {
