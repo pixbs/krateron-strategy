@@ -270,13 +270,13 @@ fn side(line: &'static str) -> Side {
 pub fn squads(world: &World, maker: &mut Maker, stances: &[(usize, u8, [Stance; 3])]) {
     for (id, rank, stances) in stances {
         maker.on(&world.tiles[*id]);
-        for (feet, stance) in squad(world, *id).into_iter().zip(stances) {
-            figure(maker, feet, *rank, stance);
+        for (k, (feet, stance)) in squad(world, *id).into_iter().zip(stances).enumerate() {
+            figure(maker, feet, *rank, stance, k == 0);
         }
     }
 }
 
-pub(super) fn figure(maker: &mut Maker, feet: Feet, rank: u8, stance: &Stance) {
+pub(super) fn figure(maker: &mut Maker, feet: Feet, rank: u8, stance: &Stance, leads: bool) {
     if stance.away {
         return;
     }
@@ -287,7 +287,7 @@ pub(super) fn figure(maker: &mut Maker, feet: Feet, rank: u8, stance: &Stance) {
             ahead(turned(turned([f, l], feet.turned), [cos(stance.faces), sin(stance.faces)]));
         [x + east, y + north, z + up]
     };
-    maker.head(feet.at, place(stance.neck(NECK * PIXEL[1])), rank, stance);
+    maker.head(feet.at, place(stance.neck(NECK * PIXEL[1])), rank, stance, leads);
     if stance.small >= 1. {
         return;
     }

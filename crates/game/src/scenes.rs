@@ -37,6 +37,7 @@ const PARTS: &[Scene] = &[
     ("motion", || Box::new(Still(moments))),
     ("squads", || Box::new(Squads::new(1., OPEN, open_land))),
     ("squads-far", || Box::new(Squads::new(0., OPEN, open_land))),
+    ("squads-rim", || Box::new(Squads { east: EAST - 57., ..Squads::new(0., OPEN, rim) })),
     ("squads-run", || Box::new(Still(|picture| ways(picture, &RUNS)))),
     ("squads-strike", || Box::new(Still(|picture| ways(picture, &STRIKES)))),
     ("squads-tiles", || Box::new(Squads::new(1., BUILT, built))),
@@ -103,6 +104,8 @@ struct Squads {
     globe: Globe,
     stands: Vec<Stand>,
     zoom: f64,
+    /// Where one looks at, in degrees.
+    east: f64,
     time: f64,
 }
 
@@ -115,6 +118,12 @@ const BUILT: Rows = [-3., 14.];
 fn open_land(side: u8, row: u8) -> (Kind, Unit) {
     let pose = if (side + row).is_multiple_of(2) { Pose::Done } else { Pose::Ready };
     (Kind::Empty, Unit { rank: row, pose })
+}
+
+/// The three ranks, every other one on a base.
+fn rim(side: u8, row: u8) -> (Kind, Unit) {
+    let kind = if (side + row).is_multiple_of(2) { Kind::Base } else { Kind::Empty };
+    (kind, Unit { rank: row, pose: Pose::Ready })
 }
 
 /// Ranks 1 and 3 side by side on each kind of tile.
@@ -145,7 +154,7 @@ impl Squads {
             stands[tile_at(&tiles, place, None).id] = Stand { kind, side, unit: Some(unit) };
         }
         let globe = Globe::of(N, stands.clone(), Races::default());
-        Self { globe, stands, zoom, time: 0. }
+        Self { globe, stands, zoom, east: EAST, time: 0. }
     }
 }
 
@@ -170,7 +179,7 @@ impl Place for Squads {
             let point = Zones::new(&shared.screen).points.into();
             let (width, height) = (picture.width, picture.height);
             let frame = planet::Frame { width, height, above: 0., below: 0., point };
-            let view = View { lon: EAST, lat: SOUTH[self.zoom as usize], zoom: self.zoom };
+            let view = View { lon: self.east, lat: SOUTH[self.zoom as usize], zoom: self.zoom };
             let time = (beat(self.time) / BEAT) as f32;
             *picture = self.globe.paint(view, frame, time, !shared.still, shared.still);
         }

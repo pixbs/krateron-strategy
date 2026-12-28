@@ -738,7 +738,7 @@ Plus at rest, under the pointer, pressed, off. On the far right minus has the fo
 **Squads:** three figures in long coats, without faces. They are the same for every race and no part of the basalt: people who walk on it. Measures, tones, movements and pictures: `source/squads/README.md`.
 
 - **A figure is a solid that turns with the planet**, but it always stands upright on the screen and is moved by whole px, so it keeps its shape. From far away it is drawn larger.
-- **The head is a disc in the side's colour** that always faces the viewer, 7 px wide or more. It says whose unit it is and what it does.
+- **The head is a disc in the side's colour** that always faces the viewer, 9 px wide on the whole planet, 7 or more near. The two others never cover the head of the first. It says whose unit it is and what it does.
 - A head before another one of its colour has an edge of `night`.
 - **Rank is the armour, and the lines on the head.** So it is read near by the shape and far away by the head.
 

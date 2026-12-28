@@ -224,6 +224,8 @@ pub struct Head {
     pub wide: f32,
     /// How much of it is in the snow, 0 to 1.
     pub sunk: f32,
+    /// The first of the three: no head of the two others covers his, so one of them can always be read.
+    pub leads: bool,
 }
 
 impl Head {
@@ -231,6 +233,8 @@ impl Head {
     pub(crate) const RADIUS: f32 = 1.12;
     /// In pixels, or its lines run together.
     pub(crate) const LEAST: f32 = 3.2;
+    /// The same on the whole planet, where a tile is small and only the head tells the rank.
+    pub(crate) const FAR: f32 = 4.2;
 }
 
 /// Faces one after the other that stand on one tile and are seen from equally far away.
