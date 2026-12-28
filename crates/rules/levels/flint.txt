@@ -1,45 +1,62 @@
 # Flint, the white shell. The form of the lines: `map.txt`.
+checked
 
-# A draft: the map of 34.
+say loss lady glad: Ah. The view.
+
 level 52 The new neighbour
 coins 1
-par 9
-card A fine view,|and somebody who had it first.
-say start He holds the middle with rank 2. Take the land around it.
-say win You live here now. Two ways are open.
+par 5
+card She was here first.|You like it here too.
+say start ring glad: A new galaxy. It looks empty, and this is a good place for our base.
+say start lady surprised: Excuse me. What is that?
+say start ring calm: Our base. We have just arrived.
+say start lady worried: It is black. It has corners. And it stands in my view.
+say start lady calm: Please take it away. Or we will.
+say start ring thinking: She has two bases, one on each side of you. Take the small garden before the two meet.
+say win lady surprised: It is still there.
+say win hood glad: It has even grown.
+say win lady angry: You will hear from us. In beautiful handwriting.
 planet 4
 allow unit
 skills red rank2 panels drill
 skills blue rank2
 learnt red rank2
-learnt blue rank2
 spread 5
-goal land 60 turns 3
+goal land 55 turns 3
 stock red 7 8
-stock blue 0 5
-rival blue short hostility 20
-land 1-3 5-25 29 35 45 58 60 61 65
-red 9-13
-blue 1-3 6 7 16 19 20 22 23
-base 10 20
-spires 12 13 17 21
-red rank1 9 11 12
-blue rank2 2
-hard rival blue greedy hostility 40
-hard stock red 8 8
-hard stock blue 2 5
-hard red rank1 9 11
-hard skills blue rank2 rank3
-hard learnt blue rank2 rank3
+stock blue 2 6
+rival blue short hostility 40
+race blue shell
+land 0-3 5-17 19-23 35 45-47 61 65 70
+red 1 2 5-7 9 10
+blue 15-16 19-20 22-23 12-14 47
+base 6 20 14
+spires 17 21 70
+red rank1 9 2
+blue rank1 19 12
+hard learnt blue rank2
+hard stock blue 3 6
+hard stock red 7 8
+hard blue 15-16 19-20 22-23 12-14 47 0 35 45-46
+hard base 6 20
+hard blue rank1 19 12
+hard par 7
 
 level 42 The garden
 gives size6
 coins 2
-par 13
+par 11
 was 12
-card Yellow and Green.|They fight each other too.
-say start Two rivals. Let them meet, and take what stays open.
-say win Larger free planets are yours.
+card Your columns shade her garden.|She comes from two sides.
+say start lady low: Your columns throw a shadow on my garden. Every day from four o'clock.
+say start hood thinking: What grows in there?
+say start lady calm: Nothing. Plants would spoil the lines.
+say start ring thinking: Two rivals. Let them meet, and take what stays open.
+say rival lady worried: Yellow and Green cannot agree where the bench should stand. Look away.
+say win lady surprised: You walked through my garden.
+say win hood calm: I stayed on the path.
+say win lady angry: There is no path.
+say win hood glad: There is now.
 planet 5
 allow unit
 skills red rank2 panels drill
@@ -49,12 +66,14 @@ learnt red rank2
 learnt yellow drill
 learnt green drill
 spread 10
-goal land 50 turns 3
+goal land 40 turns 3
 stock red 12 8
 stock yellow 5 8
 rival yellow short hostility 40
 stock green 5 8
 rival green greedy hostility 20
+race yellow shell
+race green shell
 land 0-1 4-6 10 18-24 26-37 41-42 45-46 51-54 56-58 60 66-75 81 85-86 88-94 96-107 111-112 115-116 223-226 229-230 232-233
 red 97-98 100-101
 yellow 52-53 66-67 70-71 73
@@ -64,23 +83,28 @@ spires 0 5 20 41-42 111-112 224 226
 red rank1 97 100
 yellow rank1 71
 green rank1 27
-hard goal land 60 turns 3
+hard goal land 55 turns 3
 hard stock red 8 8
 hard red rank1 97
 hard skills yellow rank2 drill
 hard learnt yellow rank2 drill
 hard skills green rank2 drill
 hard learnt green rank2 drill
-hard par 29
+hard par 26
 
 level 43 The terrace
 gives rivals3
 coins 2
-par 20
+par 7
 was 13
-card A mountain in the middle,|two large rivals.
-say start They start larger than you. The mountain is your wall.
-say win A third rival can join a free planet now.
+card She liked to see nothing here.|Now she sees you.
+say start lady low: From this terrace one could see nothing at all. It was perfect.
+say start lady angry: Now one sees you.
+say start ring calm: You could turn the chairs around.
+say start ring thinking: They start larger than you. The mountain is your wall.
+say win lady thinking: In the evening light, your columns are almost...
+say win ring surprised: Almost what?
+say win lady calm: Nothing. Go away.
 planet 5
 allow unit
 skills red rank2 panels drill
@@ -89,41 +113,55 @@ skills green rank2 panels
 learnt red rank2
 learnt yellow rank2 panels
 learnt green rank2 panels
-spread 10
-goal land 50 turns 3
-stock red 10 8
+spread 0
+goal land 36 turns 3
+stock red 9 8
 stock yellow 5 8
 rival yellow short hostility 40
 stock green 5 8
 rival green short hostility 60
+race yellow shell
+race green shell
 land 1-4 6-19 21-24 26-34 37 41-42 45-46 52-54 66-75 89 91-94 96-104 107 111-112 115-116 223-226
-red 97-98 100-101
+red 94 97-98 100-102
 yellow 52-53 66-68 70-71 73
 green 22-23 26-28 30-33
 base 31 70 101
 spires 1-3 7-18 45 115 223
 yellow rank1 71-72
 green rank1 22 27
-hard goal land 60 turns 3
+red rank1 97 98
+red rank2 100
+hard goal land 50 turns 3
 hard rival yellow greedy hostility 60
 hard rival green greedy hostility 60
-red rank1 97 100
 hard yellow rank2 71
 hard yellow rank1 72
 hard green rank2 27
 hard green rank1 22
 hard red rank1 97
-hard stock red 1 8
-hard par 33
+hard stock red 6 8
+hard red rank2
+hard par 23
 
 level 45 The best view
 gives sharp3
 coins 2
-par 18
+par 15
 was 17
-card Three arms meet in one middle.
-say start Who holds the middle holds all three.
-say win The sharpest rivals will play with you now.
+card The best view of all. Take it,|and she has to talk to you.
+say start ring calm: A letter from her. "Dear neighbours. Leave. With kind regards."
+say start hood surprised: The handwriting really is beautiful.
+say start ring thinking: She lives here, for the best view of all. Take it, and she has to talk to us.
+say start ring thinking: Who holds the middle holds all three.
+say claim lady alarm: You are standing in the picture!
+say win lady low: Now you have the best view. And I have none.
+say win ring calm: You can have it back. We only want a place to stay.
+say win lady surprised: Just like that?
+say win lady thinking: Then stay. But a little to the left. More. Stop.
+say win lady glad: Look. Your column is not in the view any more. It is the view.
+say win hood glad: And where do I stand?
+say win lady calm: Behind the column.
 planet 6
 allow unit
 skills red rank2 panels drill
@@ -133,12 +171,15 @@ learnt red rank2
 learnt yellow rank2
 learnt green panels
 spread 10
-goal land 60 turns 3
-stock red 8 8
+goal land 55 turns 2
+stock red 9 8
 stock yellow 10 8
 rival yellow greedy hostility 50
 stock green 14 8
 rival green greedy hostility 50
+race yellow shell
+race green shell
+race blue shell
 land 2-4 8-11 13-24 29-43 45-46 60-61 64-65 67 72-75 91-94 97-105 128-142 144-145 159-160 163-164 166 312-314 316-317
 red 29-31 35-36 40-41
 yellow 97-102 104
@@ -155,4 +196,6 @@ hard base 15 35 98 134
 hard blue rank1 9
 hard stock yellow 20 8
 hard yellow rank1 99 97 101
-hard par 21
+hard goal land 60 turns 3
+hard stock red 8 8
+hard par 20
