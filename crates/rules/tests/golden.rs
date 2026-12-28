@@ -5,7 +5,7 @@ use std::thread;
 
 use rivals::{Mind, scores};
 use rules::*;
-use serde_json::Value;
+use serde_json::{Value, json};
 
 fn read(path: &str) -> Value {
     let path = format!("{}/../../tests/golden/{path}", env!("CARGO_MANIFEST_DIR"));
@@ -158,6 +158,7 @@ fn command(text: &str) -> Command {
     let at = |i: usize| words[i].parse().unwrap();
     match words[0] {
         "m" => Command::Move { from: at(1), to: at(2) },
+        "p" if words.len() > 2 => Command::Beyond { at: at(1), base: at(2) },
         "p" => Command::Unit(at(1)),
         "u" => Command::Rank(at(1)),
         "f" => Command::Panels(at(1)),
@@ -170,6 +171,7 @@ fn old(command: &Command) -> String {
     match command {
         Command::Move { from, to } => format!("m {from} {to}"),
         Command::Unit(at) => format!("p {at}"),
+        Command::Beyond { base, at } => format!("p {at} {base}"),
         Command::Rank(at) => format!("u {at}"),
         Command::Panels(at) => format!("f {at}"),
         Command::Drill(at) => format!("t {at}"),
@@ -185,14 +187,32 @@ fn hash(text: &str) -> String {
     format!("{:08x}", text.bytes().fold(0x811c_9dc5, step))
 }
 
-fn check_legal(state: &State, step: &Value, place: &str) {
+fn all_legal(state: &State) -> Value {
     let legal: Vec<String> = legal(state).iter().map(old).collect();
-    let found = (legal.len() as i32, hash(&legal.join(",")));
-    assert_eq!(found, (number(&step["legal"][0]), text(&step["legal"][1]).into()), "{place}: legal");
+    json!([legal.len(), hash(&legal.join(","))])
+}
+
+fn check_legal(state: &State, step: &Value, place: &str) {
+    assert_eq!(all_legal(state), step["legal"], "{place}: legal");
+}
+
+/// The word of a refusal in the logs.
+fn reason(refusal: Refusal) -> String {
+    match refusal {
+        Refusal::CannotAfford { price, ore } => format!("CannotAfford {price} {ore}"),
+        Refusal::NoBase => "NoCapital".into(),
+        reason => format!("{reason:?}"),
+    }
+}
+
+/// The drills an ended turn left without energy.
+fn hungry(events: &[Event]) -> Vec<TileId> {
+    let idle = |event: &Event| if let Event::Idle { at, .. } = event { Some(*at) } else { None };
+    events.iter().filter_map(idle).collect()
 }
 
 /// The tiles that have anything legal: the old game's hint.
-fn check_stars(state: &State, step: &Value, place: &str) {
+fn stars(state: &State) -> Value {
     let (mut units, mut bases) = (Vec::new(), Vec::new());
     for command in legal(state) {
         match command {
@@ -200,6 +220,7 @@ fn check_stars(state: &State, step: &Value, place: &str) {
             Command::Unit(at) | Command::Panels(at) | Command::Drill(at) => {
                 bases.extend(realm(state, at).unwrap().base);
             }
+            Command::Beyond { base, .. } => bases.push(base),
             Command::Tower(_) | Command::High(_) => unreachable!("the old game has no towers"),
             Command::Learn(..) | Command::Again(_) => unreachable!("the old game has no skills"),
             Command::End => {}
@@ -208,7 +229,11 @@ fn check_stars(state: &State, step: &Value, place: &str) {
     bases.sort_unstable();
     units.dedup();
     bases.dedup();
-    assert_eq!(serde_json::json!([units, bases]), step["stars"], "{place}: stars");
+    json!([units, bases])
+}
+
+fn check_stars(state: &State, step: &Value, place: &str) {
+    assert_eq!(stars(state), step["stars"], "{place}: stars");
 }
 
 #[test]
@@ -235,12 +260,8 @@ fn games_and_refusals() {
             let here = |line: &&Value| text(&line[0]) == id && number(&line[1]) as usize == done;
             let mut tried = 0;
             for line in list(&refused).iter().filter(here) {
-                let reason = match apply(state, command(text(&line[2]))).unwrap_err() {
-                    Refusal::CannotAfford { price, ore } => format!("CannotAfford {price} {ore}"),
-                    Refusal::NoBase => "NoCapital".into(),
-                    reason => format!("{reason:?}"),
-                };
-                assert_eq!(reason, text(&line[3]), "{line}");
+                let refusal = apply(state, command(text(&line[2]))).unwrap_err();
+                assert_eq!(reason(refusal), text(&line[3]), "{line}");
                 tried += 1;
             }
             tried
@@ -256,19 +277,22 @@ fn games_and_refusals() {
             check_legal(&next, step, &place);
             if step["c"] == "e" {
                 check_stars(&next, step, &place);
-                let idle: Vec<i32> = events
-                    .iter()
-                    .filter_map(|e| if let Event::Idle { at, .. } = e { Some(*at as i32) } else { None })
-                    .collect();
-                let hungry: Vec<i32> = step["hungry"].as_array().into_iter().flatten().map(number).collect();
-                assert_eq!(idle, hungry, "{place}: idle drills");
+                let wanted = step.get("hungry").cloned().unwrap_or(json!([]));
+                assert_eq!(json!(hungry(&events)), wanted, "{place}: idle drills");
             }
             state = next;
             commands += 1;
             refusals += refuse(&state, i + 1);
         }
     }
-    assert_eq!((commands, refusals), (2650, 242));
+    assert_eq!((commands, refusals), (2624, 242));
+}
+
+/// The rival of a side in a match of `ai.json`, and its seed.
+fn bot(game: &Value, side: Side) -> (Rival, u32) {
+    let bot = &game["bots"][side as usize];
+    let rival = Rival { side, hostility: number(&bot["hostility"]) as u32, logic: Logic::Greedy };
+    (rival, number(&bot["seed"]) as u32)
 }
 
 #[test]
@@ -276,11 +300,7 @@ fn rival_matches() {
     let matches = read("ai.json");
     let replay = |game: &Value| {
         let mut state = first(game);
-        let bot = |side: Side| {
-            let bot = &game["bots"][side as usize];
-            let rival = Rival { side, hostility: number(&bot["hostility"]) as u32, logic: Logic::Greedy };
-            (rival, number(&bot["seed"]) as u32)
-        };
+        let bot = |side| bot(game, side);
         let found: Vec<_> =
             scores(&state, bot(state.side).0).iter().map(|(c, score)| (old(c), *score)).collect();
         let wanted: Vec<_> = list(&game["first"])
@@ -309,5 +329,155 @@ fn rival_matches() {
         let runs: Vec<_> = list(&matches).iter().map(|game| scope.spawn(|| replay(game))).collect();
         runs.into_iter().map(|run| run.join().unwrap()).sum()
     });
-    assert_eq!(commands, 4257);
+    assert_eq!(commands, 4386);
+}
+
+fn letter(side: Option<Side>) -> char {
+    side.map_or('.', |side| b"RYGB"[side as usize] as char)
+}
+
+/// What `tile` reads.
+fn code(tile: &Tile) -> String {
+    if !tile.land {
+        return "~".into();
+    }
+    let cover = match tile.cover {
+        Cover::Empty => 'E',
+        Cover::Panels => 'F',
+        Cover::Spires => 'O',
+        Cover::Drill => 'T',
+        Cover::Base => 'C',
+        Cover::Tower | Cover::High => unreachable!("the old game has no towers"),
+    };
+    let born = tile.base_born.map_or(String::new(), |born| born.to_string());
+    let unit = tile.unit.map_or(String::new(), |unit| {
+        let rank = ["p", "w", "k"][unit.rank as usize - 1];
+        format!("{rank}{}{}{}", letter(Some(unit.side)), unit.born, if unit.acted { "!" } else { "" })
+    });
+    format!("{}{cover}{born}{unit}", letter(tile.side))
+}
+
+fn full(state: &State) -> Value {
+    let codes: Vec<String> = state.tiles.iter().map(code).collect();
+    let run = |run: &[String]| match run.len() {
+        1 => run[0].clone(),
+        times => format!("{}*{times}", run[0]),
+    };
+    let tiles: Vec<String> = codes.chunk_by(|a, b| a == b).map(run).collect();
+    let purse: BTreeMap<_, _> =
+        state.stores.iter().map(|(at, s)| (at.to_string(), [s.ore, s.energy])).collect();
+    json!({
+        "tiles": tiles.join(" "), "purse": purse, "turn": state.turn, "side": letter(Some(state.side)).to_string(),
+        "killed": state.taken, "lost": state.lost, "gold": state.earned, "streak": state.streak,
+        "winner": state.winner.map(|side| letter(Some(side)).to_string()), "rng": state.random.0,
+    })
+}
+
+/// A step: only what the command changed.
+fn change(before: &State, after: &State) -> Value {
+    let (old, mut step) = (full(before), full(after));
+    let fields = step.as_object_mut().unwrap();
+    fields.retain(|key, value| *value != old[key]);
+    let tiles = (0..after.tiles.len()).filter(|&at| before.tiles[at] != after.tiles[at]);
+    let tiles: BTreeMap<_, _> = tiles.map(|at| (at.to_string(), code(&after.tiles[at]))).collect();
+    if !tiles.is_empty() {
+        fields.insert("tiles".into(), json!(tiles));
+    }
+    let bases = before.stores.keys().chain(after.stores.keys());
+    let paid = bases.filter(|base| before.stores.get(base) != after.stores.get(base));
+    let purse: BTreeMap<_, _> =
+        paid.map(|at| (at.to_string(), after.stores.get(at).map(|s| [s.ore, s.energy]))).collect();
+    if !purse.is_empty() {
+        fields.insert("purse".into(), json!(purse));
+    }
+    step
+}
+
+fn write(path: &str, text: String) {
+    std::fs::write(format!("{}/../../tests/golden/{path}", env!("CARGO_MANIFEST_DIR")), text).unwrap();
+}
+
+fn lines(values: &[Value]) -> String {
+    let lines: Vec<String> = values.iter().map(Value::to_string).collect();
+    format!("[\n{}\n]", lines.join(",\n"))
+}
+
+/// Plays the games of the logs once more by the rules of now and writes down what comes of it. A command that is
+/// refused now gives way to a purchase on new land, or falls away where there is none.
+#[test]
+#[ignore = "writes the logs anew, for an issue that changes a rule"]
+fn write_the_logs() {
+    let refused = read("refused.json");
+    let mut refusals = Vec::new();
+    for mut game in games() {
+        let mut state = first(&game);
+        (game["legal"], game["stars"]) = (all_legal(&state), stars(&state));
+        let mut same = true;
+        let mut steps: Vec<Value> = Vec::new();
+        let mut refuse = |state: &State, before: usize, done: usize| {
+            let here = |line: &&Value| line[0] == game["id"] && number(&line[1]) as usize == before;
+            for line in list(&refused).iter().filter(here) {
+                if let Err(refusal) = apply(state, command(text(&line[2]))) {
+                    refusals.push(json!([line[0], done, line[2], reason(refusal)]));
+                }
+            }
+        };
+        refuse(&state, 0, 0);
+        for (i, step) in list(&game["steps"]).iter().enumerate() {
+            let old_one = command(text(&step["c"]));
+            let beyond = || legal(&state).into_iter().find(|c| matches!(c, Command::Beyond { .. }));
+            let given = if apply(&state, old_one).is_ok() { Some(old_one) } else { beyond() };
+            if let Some(given) = given {
+                let (next, events) = apply(&state, given).unwrap();
+                let mut new = change(&state, &next);
+                (new["c"], new["legal"]) = (json!(old(&given)), all_legal(&next));
+                if given == Command::End {
+                    new["stars"] = stars(&next);
+                    if !hungry(&events).is_empty() {
+                        new["hungry"] = json!(hungry(&events));
+                    }
+                }
+                steps.push(new);
+                state = next;
+            }
+            same &= given == Some(old_one);
+            refuse(&state, i + 1, steps.len());
+        }
+        if !same || full(&state) != full(&last(&game)) {
+            // They were counted by the old engine.
+            game.as_object_mut().unwrap().remove("shows");
+        }
+        let parts = ["id", "kind", "n", "settings", "start", "legal", "stars"];
+        let mut parts: Vec<String> = parts.iter().map(|key| format!("\"{key}\":{}", game[key])).collect();
+        parts.push(format!("\"steps\":{}", lines(&steps)));
+        parts.extend(game.get("shows").map(|shows| format!("\"shows\":{shows}")));
+        write(&format!("games/{}.json", text(&game["id"])), format!("{{\n{}\n}}\n", parts.join(",\n")));
+    }
+    write("refused.json", lines(&refusals) + "\n");
+
+    let mut matches = read("ai.json");
+    for game in matches.as_array_mut().unwrap() {
+        let mut state = first(game);
+        let scores = scores(&state, bot(game, state.side).0);
+        let mind = |state: &State| Mind::new(state, bot(game, state.side).0, bot(game, state.side).1);
+        let (mut thinks, mut commands) = (mind(&state), Vec::new());
+        while state.winner.is_none() && state.turn < 30 {
+            let command = thinks.choose(&state);
+            commands.push(old(&command));
+            state = apply(&state, command).unwrap().0;
+            if command == Command::End {
+                thinks = mind(&state);
+            }
+        }
+        game["first"] = scores.iter().map(|(command, score)| json!([old(command), score])).collect();
+        (game["commands"], game["end"]) = (json!(commands.join(",")), full(&state));
+    }
+    write("ai.json", lines(matches.as_array().unwrap()) + "\n");
+}
+
+/// Where a game of the logs ends.
+fn last(game: &Value) -> State {
+    let mut state = first(game);
+    list(&game["steps"]).iter().for_each(|step| patch(&mut state, step));
+    state
 }

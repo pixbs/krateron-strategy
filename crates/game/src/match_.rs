@@ -420,7 +420,6 @@ impl Match {
 
 impl Tally {
     fn add(&mut self, command: Command, events: &[Event], before: &State) {
-        self.bought[before.side as usize] += u32::from(matches!(command, Command::Unit(_)));
         if before.side == PLAYER && command == Command::End {
             self.turns += 1;
             let own = before.stores.iter().filter(|(at, _)| before.tiles[**at].side == Some(PLAYER));
@@ -430,6 +429,7 @@ impl Tally {
             match event {
                 Event::BaseTaken { side: PLAYER, .. } => self.bases += 1,
                 Event::Dark { unit, .. } if unit.side == PLAYER => self.dark += 1,
+                Event::Made { what: Purchase::Unit, side, .. } => self.bought[*side as usize] += 1,
                 _ => {}
             }
         }

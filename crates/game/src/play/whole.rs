@@ -114,6 +114,10 @@ impl Table {
                 }
                 self.send(at);
             }
+            Command::Beyond { base, at } => {
+                self.choose(Chosen::Tile(base));
+                self.send(at);
+            }
             Command::Panels(at) => self.build("Panels", at),
             Command::Drill(at) => self.build("Drill", at),
             Command::Tower(at) => self.build("Tower", at),
@@ -178,7 +182,8 @@ fn follow(game: &Match, random: &mut Random) -> Command {
         Command::Move { from, to } => ready.units.contains(&from) && gains(to),
         Command::Rank(at) => ready.units.contains(&at),
         Command::Learn(..) => true,
-        Command::End | Command::Again(..) => false,
+        // The hand does not offer new land for a purchase yet.
+        Command::End | Command::Again(..) | Command::Beyond { .. } => false,
         _ => !ready.bases.is_empty() && dark(&apply(state, command).unwrap().0) <= dark(state),
     });
     if commands.is_empty() { Command::End } else { random.pick(&commands) }

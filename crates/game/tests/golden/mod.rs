@@ -58,6 +58,7 @@ fn command(text: &str) -> Command {
     let at = |i: usize| words[i].parse().unwrap();
     match words[0] {
         "m" => Command::Move { from: at(1), to: at(2) },
+        "p" if words.len() > 2 => Command::Beyond { at: at(1), base: at(2) },
         "p" => Command::Unit(at(1)),
         "u" => Command::Rank(at(1)),
         "f" => Command::Panels(at(1)),

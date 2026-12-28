@@ -103,7 +103,7 @@ fn a_save_of_1_1_with_free_play_opens() {
     assert_eq!(save.free.number(), 5_220_472);
     assert!(save.won.keys().copied().eq(1..=23));
 
-    // Red had learnt Guard in the match, so it begins anew.
+    // A match by the rules of then begins anew.
     let game = save.playing.as_ref().unwrap();
     assert!(!game.can_undo());
     assert_eq!(game.state(), &Free::of(game.level()).unwrap().level().first);
@@ -133,12 +133,16 @@ fn a_match_of_1_1_still_wins_the_planet_that_took_its_place() {
     let mut save = Save::read(include_str!("saves/1.1-level.txt"), &levels);
     assert_eq!((save.coins(), save.has_won(planet(42)), save.is_open(planet(42))), (6, false, false));
     assert_eq!(save.win(&levels[11]), None, "nobody has won yet");
-    // It was left before the last command.
-    let game = save.playing.as_mut().unwrap();
-    assert_eq!((game.level(), game.state().turn), (12, 7));
-    game.win().unwrap();
+    // A new unit clears spires now, so it begins anew.
+    let game = save.playing.as_ref().unwrap();
+    assert_eq!((game.level(), game.can_undo(), game.state().turn), (12, false, 0));
+    let mut near = levels[11].clone();
+    near.first.goal = Goal::Land { percent: 1, turns: 1 };
+    let mut game = Match::start(&near);
+    game.win().expect("the goal is met");
+    save.playing = Some(game);
     let win = save.win(&levels[11]).unwrap();
-    assert_eq!((win.score.turns.count, win.coins, win.gives), (8, 2, Some("size6")));
+    assert_eq!((win.coins, win.gives), (2, Some("size6")));
     assert!(save.playing.is_none() && save.won.contains_key(&12) && save.has_won(planet(42)));
     assert_eq!(save.opened, [42], "the final planet still waits for The terrace");
     assert_eq!(save.coins(), 8);
