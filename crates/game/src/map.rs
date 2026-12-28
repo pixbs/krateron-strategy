@@ -850,7 +850,7 @@ impl Map {
 
     fn draw(&mut self, picture: &mut Picture, shared: &Shared, zones: &Zones, space: &Space) {
         if self.pause.is_open() {
-            picture.tones.fill(Tone::Glacier);
+            self.draw_space(picture, zones, space, 0., true);
             return self.pause.draw(picture, shared, zones);
         }
         let dusk = self.dusk.map_or(0., |ms| 1. - (ms / DUSK).min(1.));
@@ -1172,6 +1172,7 @@ pub(crate) const SCENES: &[Scene] = &[
     ("map-all", || rests(At::Sun(5), Map::new(&shown(planets().len(), 12)))),
     ("space-sun", || rests(At::Sun(3), Map::new(&some()))),
     ("space-planet", || rests(At::Planet(8), Map::new(&some()))),
+    ("pause-map", || rests(At::Sun(1), Map { pause: Pause::rests(true), ..Map::new(&some()) })),
     ("space-galaxies", || rests(At::Galaxies, Map::new(&some()))),
 ];
 
