@@ -212,7 +212,7 @@ Phone and desktop for each. Tablet: [turn](interface/turn-tablet.png).
 | Nothing left to do [phone](interface/done-phone.png) [desktop](interface/done-desktop.png) | End turn is white, the row is empty | End turn |
 | The goal is met [phone](interface/goal-phone.png) [desktop](interface/goal-desktop.png) | the key Win, the only white one. End turn stays where it is. Own land lights up. The plate says so until the first own action, not again in this match: [two turns later](interface/goal-on-phone.png), [desktop](interface/goal-on-desktop.png) | Win: the match is won. End turn: plays on |
 | The rival's turn [phone](interface/rival-phone.png) [desktop](interface/rival-desktop.png) | an edge 4 wide in his colour, stones along his way, the tile he took. The plate says that they move, the main key is Faster | Faster or the planet: faster. Drag: the camera stops following |
-| Something was lost [phone](interface/lost-phone.png) [desktop](interface/lost-desktop.png) | up to three keys with `rubble` in the row, behind what can act: -1 unit, -3 tiles, -1 base | key: the planet turns there, two rings of night lie around the tile, the plate says what it was. Away with the first own action |
+| Something was lost [phone](interface/lost-phone.png) [desktop](interface/lost-desktop.png) | up to three keys with `rubble` in the row, behind what can act: -1 unit, -3 tiles, -1 base. Until the first tap a border 3 wide in the colour of who has it now, around each tile that was taken | key: the planet turns there, two rings of night lie around the tile, the plate says what it was. Away with the first own action |
 | Win [phone](interface/win-phone.png) [desktop](interface/win-desktop.png) | planet, receipt | again, hard, map as the next step. Anywhere while it is printed: all of it. The planet: turns |
 | Loss [phone](interface/loss-phone.png) [desktop](interface/loss-desktop.png) | planet, receipt | map, easier with 5 more ore, again as the next step. The match starts at once |
 | Pause [phone](interface/pause-phone.png) [desktop](interface/pause-desktop.png) | the planet, and keys: Sound on, Motion on, Speed 2, which is the speed of the rivals, Map, Again, Guide, Play. The plate: name of the planet, what the goal is, how much of it there is | Sound and Motion: the word and the sign say off, `sound-off`, `motion-off`. Rival: 1 to 3, `fast-1` to `fast-3`. The key flaps over. Play: the match goes on |
@@ -277,7 +277,7 @@ Everything the game writes. Short, small words, two short sentences at most. One
 | Win, loss | {name} is yours, {name} is yellow, {name} is green, {name} is blue. Wider than w − 20: the name in a line of its own |
 | Score | Turns 11, good is 9. Units lost 2. Bases lost 0. Score. Coin. You get / In 9 turns it is worth more. / With no unit lost it is worth more. / With no base lost it is worth more. |
 | Loss | Blue held 49 of 81 tiles for 3 turns. / Turn 8: rank 2 took your last base. No free tile was left for a new one. |
-| Goal, tapped, and in the pause | Hold 49 of 81 tiles for 3 turns. You hold 27. / Make 12 ore a turn. You make 7. In the pause what you have is a row of its own |
+| Goal, tapped, in the pause, and by itself in the first turn until the first tap, scene `aim` | Hold 49 of 81 tiles for 3 turns. You hold 27. / Make 12 ore a turn. You make 7. In the pause what you have is a row of its own |
 | The turn begins, or a command brought it | Blue wins in 2 turns. Take more land than they can take back. / Unit taken. Blue's rank 2 took 1 unit. / Unit went dark. 1 unit had no energy. / Units lost. Blue's rank 2 took 2 units. 1 had no energy. / Enough land. Hold it for 2 more turns, then you win. / Blue lost a base. Good: some of their ore is yours. They found a new one. / Blue is cut in two. 1 ore more for them. Good if their units starve there. / Your land is cut. Each part has its own base and store. Join them. |
 | Unit lost, Land lost, Base moved, tapped | 2 tiles were yours a turn ago. / The words for units as at the start of the turn. / 1 base fell. A new one stands here. |
 | Pause | Sound on, Sound off, Motion on, Motion off, Speed 1 to Speed 3, Map, Again, Guide, Play |
@@ -298,7 +298,7 @@ Everything the game writes. Short, small words, two short sentences at most. One
 | Own panels, drill | Panels, Drill | Give 2 energy a turn. / Turns 3 energy into 2 ore a turn. |
 | Own tower | Tower, High tower | Stops rank 1 and 2, here and beside it. / Stops all, here and beside it. Needs 3 energy a turn. |
 | Spires | Spires | Give nothing and spread. Walk in to clear them. |
-| A rival's unit | Blue, rank 2 | Only rank 3 takes it. |
+| A rival's unit | Blue, rank 2 | Only rank 3 takes it. Where the player cannot have that rank also: You have none here. An own unit has the rank but cannot now: Yours is too far away. / Yours is done for this turn. / Yours are too far away. Scenes `equal`, `reach` |
 | A rival's base, drill, panels, tower | Blue base | Rank 2 takes it, and a quarter of its ore. |
 | A key that is held | the thing | what the skill of the same name says below |
 | Too dear | Too dear | Costs 4 ore, you have 2. |

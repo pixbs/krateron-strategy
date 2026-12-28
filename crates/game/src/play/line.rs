@@ -217,7 +217,9 @@ fn taken(state: &State, at: TileId, it: &str) -> String {
     match needs(state, at, PLAYER) {
         None => format!("Nobody takes {it} while the high tower has energy."),
         Some(Rank::One) => format!("Any unit takes {it}."),
-        Some(rank) if !has_rank(state, rank) => "Too strong for your units.".into(),
+        Some(rank) if !has_rank(state, rank) => {
+            format!("Only rank {} takes {it}. You have none here.", rank as u8)
+        }
         Some(Rank::Three) => format!("Only rank 3 takes {it}."),
         Some(rank) => format!("Rank {} takes {it}.", rank as u8),
     }
@@ -471,7 +473,7 @@ fn dear(price: i32, what: &str, there: i32) -> Words {
 /// What the player has in hand.
 pub(crate) fn chosen(game: &Match, chosen: Chosen) -> Words {
     match chosen {
-        Chosen::Unit(at) => about(game.state(), at),
+        Chosen::Unit(at) => foe(game, None, at).unwrap_or_else(|| about(game.state(), at)),
         Chosen::Tile(at) => ground(game.state(), at),
     }
 }
@@ -537,10 +539,31 @@ fn guarded(state: &State, at: TileId, rank: Rank) -> Option<Words> {
     let by = if state.tiles[near].cover == Cover::High { "A high tower" } else { "A tower" };
     let need = match needs(state, at, PLAYER) {
         None => " Nobody gets in while it has energy.".into(),
-        Some(rank) if has_rank(state, rank) => format!(" Needs rank {}.", rank as u8),
-        Some(_) => String::new(),
+        Some(rank) => format!(" Needs rank {}.", rank as u8),
     };
     Some(Words::new("Guarded", format!("{by} stands beside it.{need}")))
+}
+
+/// A rival's unit that a rank of the player takes, but not now. `from`: the own unit that was to go there, else all.
+fn foe(game: &Match, from: Option<TileId>, at: TileId) -> Option<Words> {
+    let state = game.state();
+    state.tiles[at].unit.filter(|unit| unit.side != PLAYER)?;
+    let need = needs(state, at, PLAYER)?;
+    let strong = |id: &TileId| {
+        state.tiles[*id].unit.filter(|unit| unit.side == PLAYER && unit.rank >= need).map(|unit| (*id, unit))
+    };
+    let units: Vec<(TileId, Unit)> = match from.as_ref().and_then(strong) {
+        Some(unit) => vec![unit],
+        None => (0..state.tiles.len()).filter_map(|id| strong(&id)).collect(),
+    };
+    let reaches = |id: TileId| game.answers().ways(id).is_some_and(|ways| ways.fight.contains(&at));
+    if units.is_empty() || units.iter().any(|(id, unit)| !unit.acted && reaches(*id)) {
+        return None;
+    }
+    let why = if units.iter().all(|(_, unit)| unit.acted) { "done for this turn" } else { "too far away" };
+    let are = if units.len() == 1 { "is" } else { "are" };
+    let Words { name, text, .. } = about(state, at);
+    Some(Words::new(name, format!("{text} Yours {are} {why}.")))
 }
 
 /// What a tap on this tile is told, and whether that stays until the next tap. `from`: the own unit that was
@@ -550,12 +573,19 @@ pub(crate) fn tapped(game: &Match, from: Option<TileId>, at: TileId, holds: bool
     if let Some((from, unit)) = from.and_then(|from| Some((from, state.tiles[from].unit?)))
         && state.tiles[at].land
     {
+        if unit.acted {
+            let done = (!holds && state.tiles[at].side != Some(PLAYER)).then(|| (about(state, from), false));
+            return done.or_else(|| Some((foe(game, Some(from), at)?, true)));
+        }
         let near = range(state, from, unit.side).contains(&at);
         if near && let Some(words) = guarded(state, at, unit.rank) {
             return Some((words, false));
         }
         if !near && !holds {
             return Some((far(), false));
+        }
+        if let Some(words) = foe(game, Some(from), at) {
+            return Some((words, true));
         }
     }
     (!holds).then(|| (about(state, at), state.tiles[at].side.is_some()))
@@ -567,7 +597,7 @@ pub(crate) fn missed() -> Words {
 }
 
 /// What wins, in real numbers.
-fn goal(game: &Match) -> Words {
+pub(crate) fn goal(game: &Match) -> Words {
     let state = game.state();
     let income = game.answers().forecast.events.iter().filter_map(|event| match event {
         Event::Income { change, .. } => Some(*change),
@@ -715,6 +745,7 @@ mod tests {
     use rules::{legal, reach};
 
     use super::*;
+    use crate::play::Play;
     use crate::{Game, Screen};
 
     const PHONE: Screen = Screen { width: 780, height: 1688, density: 2.0, covered: [47.0, 0.0, 34.0, 0.0] };
@@ -753,6 +784,45 @@ mod tests {
         assert_eq!(guarded(state, 35, Rank::Three), None);
         // What the tap has chosen speaks for itself.
         assert_eq!(tapped(&game, None, 87, true), None);
+    }
+
+    #[test]
+    fn a_rivals_unit_says_which_rank_takes_it_and_why_not_now() {
+        let start = |red: &str| {
+            let first = super::super::hand::land(&format!("{red}\nstore 40 1 7"));
+            Match::start(&Level { first, ..campaign().swap_remove(10) })
+        };
+        let text = |game: &Match, at| chosen(game, Chosen::Unit(at)).text;
+        let equal = start("red 6 38-42\nblue 37\nred rank2 38\nblue rank2 37");
+        assert_eq!(text(&equal, 37), "Only rank 3 takes it.");
+        let land = "red 6 38-42 63 73\nred rank2 73";
+        assert_eq!(text(&start(land), 87), "Rank 2 takes it.");
+        assert_eq!(text(&start(&format!("{land}!")), 87), "Rank 2 takes it. Yours is done for this turn.");
+        let far = start("red 6 38-42\nred rank2 41\nblue rank1 68");
+        assert_eq!(text(&far, 68), "Rank 2 takes it. Yours is too far away.");
+    }
+
+    /// Planet 47, turn 2 of a blind player: the second tap on a unit out of reach did nothing and said nothing.
+    #[test]
+    fn a_second_tap_on_a_rivals_unit_gets_the_same_answer() {
+        for (red, at, why) in [
+            ("red 6 38-42\nblue 37\nred rank2 38\nblue rank2 37", 37, "Only rank 3 takes it."),
+            ("red 6 38-42\nred rank2 41\nblue rank1 68", 68, "Rank 2 takes it. Yours is too far away."),
+        ] {
+            let first = super::super::hand::land(&format!("{red}\nstore 40 1 7"));
+            let game = Match::start(&Level { first, ..campaign().swap_remove(10) });
+            let own = game.answers().useful.units[0];
+            let (mut play, mut shared) = (Play::scene(game), Shared::new(None));
+            play.ready(&mut shared);
+            play.hand(&mut shared, Some(own));
+            for _ in 0..2 {
+                play.hand(&mut shared, Some(at));
+                assert_eq!(play.says(shared.save.playing.as_ref().unwrap()).unwrap().text, why);
+            }
+            // The sky ends it.
+            play.hand(&mut shared, None);
+            assert_eq!(play.says(shared.save.playing.as_ref().unwrap()), None);
+        }
     }
 
     #[test]
@@ -795,6 +865,8 @@ mod tests {
                 told.push(goal(&game));
                 for Words { name, text, .. } in told {
                     for (word, from) in NEW {
+                        // A rival may have what the player has not.
+                        let text = text.replace("Only rank 3 takes", "");
                         let early = number < from && (name.contains(word) || text.contains(word));
                         assert!(!early, "level {number}: {name}: {text}");
                     }

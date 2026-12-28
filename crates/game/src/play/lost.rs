@@ -39,6 +39,8 @@ pub(crate) const SCENES: &[Scene] = &[
         while game.rival().is_some() {}
         Box::new(told(game))
     }),
+    // The first turn, once the ring has spoken.
+    ("aim", || Box::new(told(Match::start(&campaign().swap_remove(10))))),
     ("starved", || Box::new(told(starved()))),
     ("grown", || Box::new(Play::scene(grown()))),
     ("idle", || {
@@ -53,6 +55,7 @@ fn told(game: Match) -> Play {
     let words = line::news(&game).map(|words| (words, true));
     let mut play = Play::scene(game);
     play.line.answer(words);
+    play.tapped = false;
     play
 }
 
@@ -89,6 +92,7 @@ mod tests {
     use crate::play::hand::Hand;
     use crate::play::hud::Chosen;
     use crate::play::signs::signs;
+    use crate::{Game, Input, Screen};
 
     #[test]
     fn a_loss_is_shown_until_the_first_own_action() {
@@ -106,6 +110,54 @@ mod tests {
     #[test]
     fn a_unit_without_energy_was_not_taken() {
         assert_eq!(line::news(&starved()), Some(line::Words::new("Unit went dark", "1 unit had no energy.")));
+    }
+
+    fn told_by(game: &Game, words: &str) -> bool {
+        game.said().contains(words)
+    }
+
+    fn scene(name: &str) -> Game {
+        let mut game = Game::scene(name).unwrap();
+        game.input(Input::Still(true));
+        game.input(Input::Screen(Screen {
+            width: 780,
+            height: 1688,
+            density: 2.0,
+            covered: [47.0, 0.0, 34.0, 0.0],
+        }));
+        game.frame(0.0);
+        game
+    }
+
+    /// The sky.
+    fn tap(game: &mut Game) {
+        let (id, x, y) = (1, 30.0, 1100.0);
+        game.input(Input::Press { id, x, y });
+        game.input(Input::Release { id, x, y });
+        game.frame(0.0);
+    }
+
+    #[test]
+    fn the_first_turn_says_the_goal_until_a_tap() {
+        let mut game = scene("aim");
+        assert!(told_by(&game, "Goal. Hold 18 of 30 tiles for 3 turns. You hold 9."), "{}", game.said());
+        tap(&mut game);
+        assert!(!told_by(&game, "Goal. Hold"));
+    }
+
+    #[test]
+    fn what_was_taken_is_marked_until_a_tap() {
+        let mut game = scene("lost");
+        let marked = game.picture().tones.clone();
+        tap(&mut game);
+        assert_ne!(marked, game.picture().tones);
+        let mut play = Play::scene(Match::start(&campaign().swap_remove(10)));
+        let mut lost = rival::attack(STATE);
+        while lost.rival().is_some() {}
+        assert!(play.taken(&lost).is_empty());
+        play.tapped = false;
+        assert_eq!(play.taken(&lost), lost.lost().land);
+        assert!(!lost.lost().land.is_empty());
     }
 
     fn at(game: &Match, hand: &Hand, name: &str) -> Vec<TileId> {

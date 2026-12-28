@@ -69,6 +69,8 @@ pub(crate) struct Play {
     watch: Option<Watch>,
     /// What was lost and looked at last, and how often in a row.
     looked: Option<(Loss, usize)>,
+    /// The player has tapped since the turn began: the goal and what was lost no longer show themselves.
+    tapped: bool,
     /// For what the player does.
     ear: Ear,
     /// Somebody has won.
@@ -122,6 +124,7 @@ impl Play {
     }
 
     fn new(begin: Begin, hand: Hand) -> Self {
+        let tapped = matches!(begin, Begin::Scene(_));
         Self {
             begin: Some(begin),
             stage: None,
@@ -138,6 +141,7 @@ impl Play {
             fled: Vec::new(),
             watch: None,
             looked: None,
+            tapped,
             ear: Ear::default(),
             ending: None,
             ghost: None,
@@ -191,6 +195,7 @@ impl Play {
         self.talk = Default::default();
         self.ending = None;
         self.watch = None;
+        self.tapped = false;
         self.fled.clear();
         self.stop();
     }
@@ -248,6 +253,7 @@ impl Play {
     fn press(&mut self, shared: &mut Shared, press: Press) {
         let Some(game) = &mut shared.save.playing else { return };
         self.hand.focus = None;
+        self.tapped = true;
         self.line.answer(None);
         let mut back = None;
         let command = match press {
@@ -398,11 +404,13 @@ impl Play {
         let pressed = || line::pressed(game, &self.hand, self.hud.pressed());
         let offer = || self.teach.offer(game).filter(|_| self.hand.chosen.is_none());
         let help = || self.teach.says(self.hand.chosen.is_some()).map(Words::help);
+        let first = || !self.tapped && game.kept().is_empty();
+        let goal = || first().then(|| line::goal(game));
         let chosen = || match self.hand.chosen {
             Some(chosen) => Some(line::chosen(game, chosen)),
             None => line::dark(game),
         };
-        self.line.note().or_else(pressed).or_else(offer).or_else(help).or_else(chosen)
+        self.line.note().or_else(pressed).or_else(offer).or_else(help).or_else(goal).or_else(chosen)
     }
 
     /// The rival goes on faster.
@@ -445,7 +453,8 @@ impl Play {
     }
 
     fn tap(&mut self, shared: &mut Shared, tap: Tap) {
-        self.changed |= self.moving.take().is_some();
+        self.changed |= self.moving.take().is_some() || !self.tapped;
+        self.tapped = true;
         let (Some(game), Some(stage)) = (&shared.save.playing, &mut self.stage) else { return };
         if game.state().side != PLAYER || game.state().winner.is_some() {
             return;
@@ -474,8 +483,7 @@ impl Play {
         let before = self.hand.chosen;
         let buys = self.hand.buying.is_some();
         let sends = self.hand.unit(game).is_some_and(|(_, side, _)| side == PLAYER);
-        let ready = |at: &TileId| game.state().tiles[*at].unit.is_some_and(|unit| !unit.acted);
-        let sent = self.hand.unit(game).filter(|_| sends).map(|(from, ..)| from).filter(ready);
+        let sent = self.hand.unit(game).filter(|_| sends).map(|(from, ..)| from);
         let command = self.hand.tap(game, tile);
         match (before, self.hand.chosen) {
             _ if command.is_some() => {}
@@ -487,6 +495,7 @@ impl Play {
             }
             _ => {}
         }
+        let last = self.line.note();
         self.line.answer(None);
         if command.is_none() {
             let now = self.hand.chosen;
@@ -495,8 +504,14 @@ impl Play {
             let again = |at: &TileId| {
                 now.is_none() && [Some(Chosen::Unit(*at)), Some(Chosen::Tile(*at))].contains(&before)
             };
+            // On a rival's unit it is the same tap once more, and gets the same answer.
+            let theirs = |at: TileId| game.state().tiles[at].unit.is_some_and(|unit| unit.side != PLAYER);
+            let twice = before.filter(|_| tile.is_some_and(|at| again(&at) && theirs(at)));
             let tile = tile.filter(|at| !again(at));
             self.line.answer(match tile {
+                None if let Some(foe) = twice => {
+                    Some((last.unwrap_or_else(|| line::chosen(game, foe)), true))
+                }
                 Some(_) if buys => Some((line::missed(), false)),
                 _ => tile.and_then(|at| line::tapped(game, sent, at, now.is_some())),
             });
@@ -560,6 +575,7 @@ impl Play {
 
     /// A tile is pressed by its name or by a key, wherever it lies.
     fn choose(&mut self, shared: &mut Shared, at: TileId) {
+        self.tapped = true;
         if let Some(stage) = &mut self.stage {
             stage.turn_to(at);
         }
@@ -567,12 +583,22 @@ impl Play {
         self.hand(shared, Some(at));
     }
 
+    /// The tiles that rivals took in their turn, until the first tap.
+    fn taken(&self, game: &Match) -> Vec<TileId> {
+        let lost = lost::open(game).filter(|_| !self.tapped);
+        lost.map_or(Vec::new(), |lost| lost.land.clone())
+    }
+
     /// The planet of this moment. True if it is another picture than before.
     fn planet(&mut self, game: &Match, seconds: f64, room: Room, still: bool) -> bool {
         self.changed |= self.moving.as_mut().is_some_and(|motion| motion.step(seconds));
         let named = self.hud.named();
         self.changed |= std::mem::replace(&mut self.hand.named, named) != named;
-        let marks = self.changed.then(|| self.hand.marks(game));
+        let marks = self.changed.then(|| {
+            let mut marks = self.hand.marks(game);
+            marks.realm.extend(self.taken(game));
+            marks
+        });
         let Some(stage) = &mut self.stage else { return false };
         let had = self.ghost.is_some();
         if let Some(marks) = marks {
@@ -620,6 +646,7 @@ impl Play {
         }
         self.watch = None;
         self.looked = None;
+        self.tapped = false;
         self.changed = true;
         if game.winner().is_none() {
             shared.output.sounds.push(Sound::Turn);
