@@ -173,9 +173,9 @@ fn what_planets_give_and_say_fits() {
         let rows: Vec<&str> = planet.card.as_deref().unwrap().split('|').collect();
         assert!(rows.len() <= 2 && rows.iter().all(|row| row.len() <= 30), "{rows:?}");
         for moment in ["start", "win"] {
-            assert!(planet.says.iter().any(|(at, _)| at == moment), "{}: {moment}", planet.title);
+            assert!(planet.says.iter().any(|say| say.moment == moment), "{}: {moment}", planet.title);
         }
-        for (_, words) in &planet.says {
+        for Say { words, .. } in &planet.says {
             assert!((1..=136).contains(&words.chars().count()), "{}: {words}", planet.title);
         }
     }
@@ -213,11 +213,34 @@ fn a_hard_line_takes_the_place_of_its_like() {
     assert_eq!(ranks(&hard.first), [None, Some(Rank::One), Some(Rank::Two)]);
     assert_eq!(hard.first.stores[&0], Store { ore: 1, energy: 1 });
     assert_eq!(hard.first.stores[&4], Store { ore: 9, energy: 9 });
-    assert_eq!(hard.says, [("start".into(), "Go.".into()), ("win".into(), "Hm.".into())]);
+    assert!(
+        hard.says
+            .iter()
+            .map(|say| (say.moment.as_str(), say.words.as_str()))
+            .eq([("start", "Go."), ("win", "Hm.")])
+    );
     // Blue is one step sharper by itself, the line of Green is taken as it stands.
     let rival = |side, logic, hostility| Rival { side, logic, hostility };
     assert_eq!(level.rivals, [rival(Side::Blue, Logic::Greedy, 90)]);
     assert_eq!(hard.rivals, [rival(Side::Blue, Logic::Greedy, 100), rival(Side::Green, Logic::Short, 5)]);
+}
+
+#[test]
+fn a_line_names_who_speaks_and_a_file_says_what_all_its_planets_say() {
+    let top = "say begin ring low: Nobody is home.\nsay loss machine calm: Come again.\n";
+    let level = read_levels(&format!("{top}{SMALL}say falls hood alarm: The door.\n")).unwrap().remove(0);
+    let says = level.says.iter().map(|say| (say.moment.as_str(), say.who, say.mood, say.words.as_str()));
+    assert!(says.eq([
+        ("begin", Figure::Ring, Mood::Low, "Nobody is home."),
+        ("loss", Figure::Machine, Mood::Calm, "Come again."),
+        ("start", Figure::GUIDE, Mood::Calm, "Go."),
+        ("win", Figure::GUIDE, Mood::Glad, "Good."),
+        ("falls", Figure::Hood, Mood::Alarm, "The door."),
+    ]));
+    let wrong = |line: &str| read_levels(&format!("{SMALL}{line}")).unwrap_err().what;
+    assert!(wrong("say start hod calm: Hm.").starts_with("`hod` is none of: whin, ring"));
+    assert!(wrong("say start hood sad: Hm.").starts_with("`sad` is none of: calm, glad"));
+    assert_eq!(wrong("say warn hood alarm: Hm."), "only ring speaks at `warn`");
 }
 
 #[test]
@@ -245,6 +268,7 @@ fn a_mistake_on_the_map_names_file_and_line() {
     );
     assert_eq!(
         with("say never Hm."),
-        "tuff.txt, line 16: Whin speaks at one of: start, claim, ore, skill, energy, dark, rival, base, warn, count, hold, win"
+        "tuff.txt, line 16: somebody speaks at one of: begin, start, claim, ore, skill, energy, dark, rival, base, \
+         falls, warn, holds, count, hold, win, loss"
     );
 }

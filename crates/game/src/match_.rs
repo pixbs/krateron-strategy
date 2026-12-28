@@ -381,6 +381,12 @@ impl Match {
         true
     }
 
+    /// Where the last command took the base of a rival.
+    pub fn fell(&self) -> Option<TileId> {
+        let Some(Command::Move { to, .. }) = self.commands.last() else { return None };
+        self.undo.last().filter(|(before, _)| before.tiles[*to].cover == Cover::Base).map(|_| *to)
+    }
+
     /// The commands to save. The open turn of a rival is left out: it comes again the same.
     pub(crate) fn kept(&self) -> &[Command] {
         let end = if self.mind.is_some() { self.begun } else { self.commands.len() };

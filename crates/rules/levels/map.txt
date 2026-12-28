@@ -10,8 +10,14 @@
 #   par 13                            the good number of turns
 #   was 4                             a level of 1.1: who has won it has won this planet
 #   card Two rows of text.|30 letters each.     what the map says, | breaks the line
-#   say start I am Whin.              Whin, 136 letters at most; several of one moment follow each other. Moments:
-#                                     start claim ore skill energy dark rival base warn win
+#   say start hood calm: Psst.        who speaks, his mood, then 136 letters at most. Several of one moment follow
+#                                     each other. Without a name it is Whin.
+#                                     Who: ring hood machine officer lady commander
+#                                     Moods: calm glad low thinking surprised worried angry alarm
+#                                     Moments: start claim ore skill energy dark rival base falls warn holds count
+#                                     hold win. Only ring speaks at warn, count and hold
+#   say begin ring calm: Look.        at the top of a system's file: before `start` on the planet that is opened first
+#   say loss machine calm: Again.     there too: after a loss on any of its planets, before the advice
 #   skills blue rank2 guard           what one side can learn; it stands before that side's `learnt`.
 #                                     Red's is what is found for certain: in the game all that was found takes its place
 #   tower 12 14, high 15              towers on a tile

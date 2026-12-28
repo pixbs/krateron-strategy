@@ -1,9 +1,10 @@
-//! What a planet teaches: when Whin speaks and of what, his last word as help, what calls first.
+//! What a planet tells and teaches: who speaks when and of what, the last word as help, what calls first.
 
 use std::collections::BTreeSet;
 
 use rules::{
     Command, Cover, Goal, Level, Purchase, Side, Skill, State, Store, TileId, campaign, neighbours, planets,
+    systems,
 };
 
 use super::hand::Hand;
@@ -15,7 +16,7 @@ use crate::match_::{Match, PLAYER, find, played};
 use crate::place::{Place, Shared};
 use crate::scenes::Scene;
 
-/// Seconds without a tap until the last word of Whin stands in the line.
+/// Seconds without a tap until the last word of the guide stands in the line.
 const QUIET: f64 = 8.0;
 /// Wrong taps in a row until it does.
 const WRONG: u32 = 2;
@@ -32,12 +33,15 @@ pub(crate) enum Missed {
     Column(usize),
 }
 
-/// When Whin speaks: `docs/play.md`, "Whin". `win` belongs to the end.
+/// When somebody speaks: `docs/play.md`, "Who speaks". `win` and `loss` belong to the end.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 enum Moment {
+    Begin,
     Start,
+    Holds,
     Count,
     Base,
+    Falls,
     Dark,
     Warn,
     Energy,
@@ -50,10 +54,13 @@ enum Moment {
 
 impl Moment {
     /// The most urgent first. The start stands before them all: nothing has happened yet.
-    const ALL: [Moment; 11] = [
+    const ALL: [Moment; 14] = [
+        Moment::Begin,
         Moment::Start,
+        Moment::Holds,
         Moment::Count,
         Moment::Base,
+        Moment::Falls,
         Moment::Dark,
         Moment::Warn,
         Moment::Energy,
@@ -67,7 +74,10 @@ impl Moment {
     /// As a planet writes it behind `say`.
     fn word(self) -> &'static str {
         match self {
+            Moment::Begin => "begin",
             Moment::Start => "start",
+            Moment::Holds => "holds",
+            Moment::Falls => "falls",
             Moment::Base => "base",
             Moment::Dark => "dark",
             Moment::Count => "count",
@@ -83,7 +93,27 @@ impl Moment {
 
     /// Nobody wins a planet without it, so who has won the one that tells it knows.
     fn is_sure(self) -> bool {
-        matches!(self, Moment::Start | Moment::Claim | Moment::Ore | Moment::Rival)
+        matches!(self, Moment::Begin | Moment::Start | Moment::Claim | Moment::Ore | Moment::Rival)
+    }
+
+    /// Only the planet itself tells it: elsewhere the words of another one mean nothing.
+    fn is_here(self) -> bool {
+        matches!(self, Moment::Begin | Moment::Holds | Moment::Falls | Moment::Rival)
+    }
+
+    /// The word for it in `Save::heard`. `first`: the first planet that has words for this moment.
+    fn key(self, level: u32, first: Option<&Level>) -> String {
+        let word = self.word();
+        match self {
+            Moment::Begin => {
+                let system = systems().iter().find(|system| system.planets.contains(&level));
+                format!("{word}-{}", system.map_or("", |system| &system.id))
+            }
+            Moment::Start | Moment::Holds | Moment::Falls => format!("{word}{level}"),
+            // The first one teaches it, on all others it belongs to their story.
+            Moment::Claim if first.is_some_and(|first| first.id != level) => format!("{word}{level}"),
+            _ => word.to_owned(),
+        }
     }
 
     /// Where it is seen now, None if this is not the moment. All of it comes from the match, so one that was left
@@ -91,13 +121,14 @@ impl Moment {
     fn seen(self, game: &Match, first: &State) -> Option<TileId> {
         let (state, answers) = (game.state(), game.answers());
         match self {
-            Moment::Start => {
+            Moment::Begin | Moment::Start => {
                 let unit = answers.useful.units.first().copied();
                 unit.or_else(|| Some(skills::payer(game)?.0)).filter(|_| game.kept().is_empty())
             }
             Moment::Base => game.lost().bases.last().map(|(_, to)| *to),
+            Moment::Falls => game.fell(),
             Moment::Dark => game.lost().dark.first().copied(),
-            Moment::Count => front(state, rival::counts(state)?.0),
+            Moment::Holds | Moment::Count => front(state, rival::counts(state)?.0),
             Moment::Warn => front(state, strongest(state).filter(|side| is_near(state, *side))?),
             Moment::Energy => answers.dark.first().copied(),
             Moment::Hold => {
@@ -160,10 +191,10 @@ enum Spoke {
 #[derive(Default)]
 pub(crate) struct Teach {
     idea: String,
-    /// Whin speaks here: on the planets of the map.
+    /// Somebody speaks here: on the planets of the map.
     speaks: bool,
     spoke: Option<Spoke>,
-    /// His last word in this match.
+    /// The last word of the guide in this match.
     line: String,
     /// Nothing was done in this level yet.
     fresh: bool,
@@ -194,7 +225,7 @@ impl Teach {
         self.fresh
     }
 
-    /// What Whin has to say now.
+    /// What there is to say now.
     pub fn speech(&self, shared: &Shared) -> Option<Speech> {
         let game = shared.save.playing.as_ref().filter(|game| self.speaks && own_turn(game))?;
         let rests = self.spoke.is_some_and(|spoke| match spoke {
@@ -205,45 +236,56 @@ impl Teach {
         let here = played(level, game.is_hard());
         let tell = |moment: Moment| {
             let word = moment.word();
-            let key = if moment == Moment::Start { format!("{word}{}", level.id) } else { word.to_owned() };
-            // His turns are counted each time, all else is said once.
-            if moment != Moment::Count && shared.save.heard.contains(&key) {
-                return None;
-            }
-            let tells = |level: &&Level| level.says.iter().any(|(at, _)| at == word);
-            let from = Some(here)
-                .filter(tells)
-                .or_else(|| planets().iter().find(tells).filter(|_| moment != Moment::Rival))?;
-            if moment.is_sure() && shared.save.has_played(from) {
+            let tells = |level: &&Level| level.says.iter().any(|say| say.moment == word);
+            let first = planets().iter().find(tells);
+            let from = Some(here).filter(tells).or_else(|| first.filter(|_| !moment.is_here()))?;
+            let key = moment.key(if moment == Moment::Start { level.id } else { from.id }, first);
+            // The turns that are left are counted each time, all else is said once.
+            if moment != Moment::Count && shared.save.heard.contains(&key)
+                || moment.is_sure() && shared.save.has_played(from)
+            {
                 return None;
             }
             let at = moment.seen(game, &here.first)?;
-            let says = from.says.iter().filter(|(at, _)| at == word);
-            let pages = match rival::counts(game.state()).filter(|_| moment == Moment::Count) {
-                Some((side, left)) => {
-                    let (who, when) = (line::owner(side), line::within(left));
-                    says.map(|(_, words)| words.replace("{who}", &who).replace("{when}", &when)).collect()
+            let mut pages: Vec<_> = from.says.iter().filter(|say| say.moment == word).cloned().collect();
+            if let Some((side, left)) = rival::counts(game.state()).filter(|_| moment == Moment::Count) {
+                let (who, when) = (line::owner(side), line::within(left));
+                for say in &mut pages {
+                    say.words = say.words.replace("{who}", &who).replace("{when}", &when);
                 }
-                None => says.map(|(_, words)| words.clone()).collect(),
-            };
-            let low = matches!(moment, Moment::Base | Moment::Dark);
-            Some(Speech { key, pages, low, at })
+            }
+            Some(Speech { keys: vec![key], pages, at })
         };
-        Moment::ALL.iter().find_map(|&moment| {
-            let near = || Moment::Warn.seen(game, &here.first).is_some();
+        // The story first, in one breath with what has to be known.
+        let both = |story: Moment, then: Moment| match (tell(story), tell(then)) {
+            (Some(mut speech), Some(then)) => {
+                speech.keys.extend(then.keys);
+                speech.pages.extend(then.pages);
+                Some(speech)
+            }
+            (story, then) => story.or(then),
+        };
+        Moment::ALL.iter().find_map(|&moment| match moment {
+            Moment::Begin => both(moment, Moment::Start),
+            Moment::Holds => both(moment, Moment::Count),
             // Who has not met him yet hears of him and of the goal first.
-            let meets = if moment == Moment::Warn { tell(Moment::Rival).filter(|_| near()) } else { None };
-            meets.or_else(|| tell(moment))
+            Moment::Warn => {
+                let near = Moment::Warn.seen(game, &here.first).is_some();
+                tell(Moment::Rival).filter(|_| near).or_else(|| tell(moment))
+            }
+            _ => tell(moment),
         })
     }
 
-    /// He has said it, and his last word is the help from now on.
+    /// It was said, and the last word of the guide is the help from now on.
     pub fn heard(&mut self, shared: &mut Shared, speech: Speech) {
         let Some(game) = &shared.save.playing else { return };
         let turn = Spoke::Turn(game.state().turn);
         self.spoke = Some(if game.kept().is_empty() { Spoke::Start } else { turn });
-        self.line = speech.pages.last().cloned().unwrap_or_default();
-        shared.save.heard.insert(speech.key);
+        if let Some(say) = speech.pages.into_iter().rfind(|say| say.who.is_guide()) {
+            self.line = say.words;
+        }
+        shared.save.heard.extend(speech.keys);
         keep(shared);
     }
 
@@ -414,11 +456,11 @@ pub(crate) const SCENES: &[Scene] = &[
 #[cfg(test)]
 mod tests {
     use kit::Picture;
-    use rules::legal;
+    use rules::{Figure, legal, read_levels};
 
     use super::*;
     use crate::play::hud::{Hud, Press, Zones};
-    use crate::play::signs;
+    use crate::play::{begin, signs};
     use crate::{Input, Key, Screen};
 
     const PHONE: Screen = Screen { width: 780, height: 1688, density: 2.0, covered: [47.0, 0.0, 34.0, 0.0] };
@@ -551,10 +593,7 @@ mod tests {
 
         /// What Whin says now.
         fn whin(&self) -> Option<String> {
-            self.play
-                .said(&self.shared)
-                .into_iter()
-                .find_map(|line| Some(line.strip_prefix("Whin: ")?.into()))
+            Some(self.play.talk.said()?.strip_prefix("Whin: ")?.into())
         }
 
         fn pass(&mut self, seconds: f64) {
@@ -612,8 +651,8 @@ mod tests {
 
     /// What Stolpen says at a moment.
     fn words(moment: &str) -> Vec<String> {
-        let says = planets()[0].says.iter().filter(|(at, _)| at == moment);
-        says.map(|(_, words)| words.clone()).collect()
+        let says = planets()[0].says.iter().filter(|say| say.moment == moment);
+        says.map(|say| say.words.clone()).collect()
     }
 
     #[test]
@@ -732,6 +771,60 @@ mod tests {
         begins("talk", "", "I am Whin.");
         begins("talk-dark", "", "That light is gone.");
         begins("talk-base", "", "Blue wins next turn.");
+    }
+
+    /// A small planet with these lines of its galaxy and its own, that stands in the place of one of the map.
+    fn tale(id: u32, all: &str, own: &str) -> Level {
+        let level = format!(
+            "{all}level {id} One\nplanet 2\nspread 0\ngoal land 60 turns 3\nrival blue still hostility 0\n\
+             gives end\nland 0-9\nred 0-1\nblue 2-9\nbase 0 4\nred rank2 1\nstock red 0 9\n{own}"
+        );
+        read_levels(&level).unwrap().remove(0)
+    }
+
+    #[test]
+    fn a_galaxy_begins_on_the_planet_that_is_opened_first() {
+        let says = "say begin ring calm: Nobody is home.\nsay begin hood low: Too tidy.\n";
+        let mut shared = Shared::new(None);
+        let mut told = |id| {
+            shared.levels = vec![tale(id, says, "say start ring calm: Go.\n")];
+            begin(&mut shared, id, false, false);
+            let mut teach = Teach::of(&shared);
+            let speech = teach.speech(&shared)?;
+            let words = speech.pages.iter().map(|say| say.words.clone()).collect::<Vec<_>>();
+            teach.heard(&mut shared, speech);
+            assert!(teach.speech(&shared).is_none());
+            Some(words)
+        };
+        assert_eq!(told(39).unwrap(), ["Nobody is home.", "Too tidy.", "Go."]);
+        assert_eq!(told(38).unwrap(), ["Go."]);
+        assert_eq!(told(38), None);
+        // Another galaxy has its own beginning.
+        assert_eq!(told(36).unwrap(), ["Nobody is home.", "Too tidy.", "Go."]);
+    }
+
+    #[test]
+    fn the_story_speaks_when_a_base_falls_and_when_the_rival_holds_enough() {
+        let level = tale(38, "", "say falls machine calm: falls\nsay holds machine calm: holds\n");
+        let mut shared = Shared { levels: vec![level.clone()], ..Shared::new(None) };
+        let mut told = |command: Command| {
+            let mut game = Match::start(&level);
+            game.send(command).unwrap();
+            while game.rival().is_some() {}
+            shared.save.playing = Some(game);
+            let speech = Teach::of(&shared).speech(&shared);
+            speech.map(|speech| {
+                let who = speech.pages.iter().map(|say| (say.who, say.moment.clone())).collect::<Vec<_>>();
+                shared.save.heard.extend(speech.keys);
+                who
+            })
+        };
+        let machine = |moment: &str| (Figure::Machine, moment.to_owned());
+        let count = (Figure::GUIDE, "count".to_owned());
+        assert_eq!(told(Command::End).unwrap(), [machine("holds"), count.clone()]);
+        assert_eq!(told(Command::End).unwrap(), [count]);
+        let base = Command::Move { from: 1, to: 4 };
+        assert_eq!(told(base).unwrap(), [machine("falls")]);
     }
 
     fn taught(level: usize) -> (Match, Teach) {

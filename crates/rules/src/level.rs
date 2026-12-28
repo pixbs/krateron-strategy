@@ -26,9 +26,75 @@ const LOGICS: [(&str, Logic); 4] =
 
 /// What a planet gives that is no skill: parts of free play, and the end of the story.
 const GIFTS: [&str; 5] = ["free", "size6", "rivals3", "sharp3", "end"];
-/// When Whin speaks.
-const MOMENTS: [&str; 12] =
-    ["start", "claim", "ore", "skill", "energy", "dark", "rival", "base", "warn", "count", "hold", "win"];
+/// When somebody speaks.
+const MOMENTS: [&str; 16] = [
+    "begin", "start", "claim", "ore", "skill", "energy", "dark", "rival", "base", "falls", "warn", "holds",
+    "count", "hold", "win", "loss",
+];
+
+/// Who speaks.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Figure {
+    Whin,
+    Ring,
+    Hood,
+    Machine,
+    Officer,
+    Lady,
+    Commander,
+}
+
+const FIGURES: [(&str, Figure); 7] = [
+    ("whin", Figure::Whin),
+    ("ring", Figure::Ring),
+    ("hood", Figure::Hood),
+    ("machine", Figure::Machine),
+    ("officer", Figure::Officer),
+    ("lady", Figure::Lady),
+    ("commander", Figure::Commander),
+];
+
+impl Figure {
+    /// Who says a line without a name, and all that is the same on every planet.
+    pub const GUIDE: Figure = Figure::Whin;
+
+    /// Whether he teaches. The others only tell their story.
+    pub fn is_guide(self) -> bool {
+        matches!(self, Figure::Ring | Figure::GUIDE)
+    }
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Mood {
+    Calm,
+    Glad,
+    Low,
+    Thinking,
+    Surprised,
+    Worried,
+    Angry,
+    Alarm,
+}
+
+const MOODS: [(&str, Mood); 8] = [
+    ("calm", Mood::Calm),
+    ("glad", Mood::Glad),
+    ("low", Mood::Low),
+    ("thinking", Mood::Thinking),
+    ("surprised", Mood::Surprised),
+    ("worried", Mood::Worried),
+    ("angry", Mood::Angry),
+    ("alarm", Mood::Alarm),
+];
+
+/// One plate of words.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Say {
+    pub moment: String,
+    pub who: Figure,
+    pub mood: Mood,
+    pub words: String,
+}
 
 /// By name: the map, then the planets of each system.
 const FILES: [(&str, &str); 9] = [
@@ -93,8 +159,8 @@ pub struct Level {
     pub gives: Option<String>,
     /// What the map says. `|` breaks the line.
     pub card: Option<String>,
-    /// Whin: the moment, then his words. Several of one moment follow each other.
-    pub says: Vec<(String, String)>,
+    /// Several of one moment follow each other. What the whole system says stands before them.
+    pub says: Vec<Say>,
     /// The good number of turns.
     pub par: Option<u32>,
     /// For the first win.
@@ -172,9 +238,14 @@ type Line<'a> = (usize, Vec<&'a str>);
 pub fn read_levels(text: &str) -> Result<Vec<Level>, Mistake> {
     let mut levels = Vec::new();
     let mut lines = lines(text).peekable();
-    let checked = lines.next_if(|(_, words)| words[..] == ["checked"]).is_some();
+    let (mut checked, mut shared) = (false, Vec::new());
+    while let Some(line) =
+        lines.next_if(|(_, words)| matches!(words[..], ["checked"] | ["say", "begin" | "loss", ..]))
+    {
+        if line.1[0] == "checked" { checked = true } else { shared.push(line) }
+    }
     while let Some(head) = lines.next() {
-        let (mut plain, mut hard) = (Vec::new(), Vec::new());
+        let (mut plain, mut hard) = (shared.clone(), Vec::new());
         while let Some((line, mut words)) = lines.next_if(|(_, words)| words[0] != "level") {
             if words[0] != "hard" {
                 plain.push((line, words));
@@ -257,10 +328,8 @@ fn read_level_line(level: &mut Level, stock: &mut [Store; 4], words: &[&str]) ->
         }
         ["gives", ..] => return Err(format!("a planet gives a skill or one of: {}", GIFTS.join(", "))),
         ["card", rest @ ..] => level.card = Some(rest.join(" ")),
-        ["say", moment, rest @ ..] if MOMENTS.contains(moment) => {
-            level.says.push((moment.to_string(), rest.join(" ")));
-        }
-        ["say", ..] => return Err(format!("Whin speaks at one of: {}", MOMENTS.join(", "))),
+        ["say", moment, rest @ ..] if MOMENTS.contains(moment) => level.says.push(say(moment, rest)?),
+        ["say", ..] => return Err(format!("somebody speaks at one of: {}", MOMENTS.join(", "))),
         ["par", turns] => level.par = Some(number(turns)?),
         ["coins", coins] => level.coins = number(coins)?,
         ["was", id] => level.was = Some(number(id)?),
@@ -280,6 +349,27 @@ fn read_level_line(level: &mut Level, stock: &mut [Store; 4], words: &[&str]) ->
         _ => read_line(&mut level.first, words)?,
     }
     Ok(())
+}
+
+/// `hood calm: Psst.`, or only words.
+fn say(moment: &str, words: &[&str]) -> Result<Say, String> {
+    let (who, mood, words) = match words {
+        [who, mood, words @ ..] if mood.ends_with(':') => {
+            (named(&FIGURES, who)?, named(&MOODS, mood.trim_end_matches(':'))?, words)
+        }
+        _ => {
+            let mood = match moment {
+                "win" => Mood::Glad,
+                "base" | "dark" => Mood::Low,
+                _ => Mood::Calm,
+            };
+            (Figure::GUIDE, mood, words)
+        }
+    };
+    if matches!(moment, "warn" | "count" | "hold") && !who.is_guide() {
+        return Err(format!("only ring speaks at `{moment}`"));
+    }
+    Ok(Say { moment: moment.into(), who, mood, words: words.join(" ") })
 }
 
 /// Gives every base its store.

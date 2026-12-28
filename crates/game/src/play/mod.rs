@@ -1,6 +1,7 @@
 //! A match on the screen. Each part of it has its own file.
 
 pub(crate) mod ending;
+mod figure;
 pub(crate) mod hand;
 pub(crate) mod hud;
 pub(crate) mod line;
@@ -22,7 +23,7 @@ mod whole;
 
 use kit::{Picture, Tone};
 use planet::build::marks::Marks;
-use rules::{Command, Event, Purchase, Side, State, TileId};
+use rules::{Command, Event, Level, Purchase, Side, State, TileId};
 
 use crate::match_::{Match, PLAYER, begin, find, played};
 use crate::place::{self, Frame, Go, Place, Shared};
@@ -96,6 +97,8 @@ enum Begin {
     Scene(Box<Match>),
     /// The same, and Whin speaks in it.
     Told(Box<Match>),
+    /// A level for a scene, from its start.
+    Tale(Box<Level>),
 }
 
 impl Play {
@@ -156,6 +159,11 @@ impl Play {
             Some(Begin::Told(game)) => {
                 shared.save.playing = Some(*game);
                 return self.again(shared);
+            }
+            Some(Begin::Tale(level)) => {
+                self.begin = Some(Begin::Level { level: level.id, hard: false });
+                shared.levels.push(*level);
+                return self.ready(shared);
             }
             Some(Begin::Scene(game)) => {
                 let first = (game.state().clone(), game.races());
