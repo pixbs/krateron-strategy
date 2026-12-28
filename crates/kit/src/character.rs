@@ -18,6 +18,8 @@ pub enum Who {
     Ring,
     Pilot,
     Hood,
+    Siren,
+    Knight,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -121,7 +123,7 @@ struct Figure {
 }
 
 /// In the order of [`Who`].
-static FIGURES: [Figure; 3] = [
+static FIGURES: [Figure; 5] = [
     Figure {
         poses: LazyLock::new(|| Poses::unpack(include_bytes!("../sprites/characters/ring.bin"))),
         rest: 6,
@@ -157,6 +159,30 @@ static FIGURES: [Figure; 3] = [
         lifted: 3,
         wave: hood_wave,
         moves: hood_moves,
+    },
+    Figure {
+        poses: LazyLock::new(|| Poses::unpack(include_bytes!("../sprites/characters/siren.bin"))),
+        rest: 3,
+        half: 52,
+        high: 15.0,
+        bend: 10.0,
+        seed: 7,
+        upright: false,
+        lifted: 0,
+        wave: siren_wave,
+        moves: siren_moves,
+    },
+    Figure {
+        poses: LazyLock::new(|| Poses::unpack(include_bytes!("../sprites/characters/knight.bin"))),
+        rest: 2,
+        half: 31,
+        high: 7.0,
+        bend: 9.0,
+        seed: 4,
+        upright: true,
+        lifted: 0,
+        wave: knight_wave,
+        moves: knight_moves,
     },
 ];
 
@@ -223,6 +249,49 @@ fn hood_moves(play: &mut Play, now: &Now) -> usize {
     }
     let to = if now.speech.loud.is_some() { pick(now.seconds / 1.4, 3) } else { 1 };
     play.lean(1, to, 3) * 8 + wind
+}
+
+/// A siren: bursts that travel out of the horn.
+fn siren_wave(q: f64, t: f64) -> f64 {
+    (q * 0.9 + t * 17.0).sin().abs() * (0.14 + 0.86 * (q * 0.115 - t * 9.0).sin().max(0.0))
+}
+
+/// Its large horn sweeps from left to right, the small ones swing against it: seven turns.
+fn siren_moves(play: &mut Play, now: &Now) -> usize {
+    let speaks = now.speech.loud.is_some();
+    let beat = |fast, slow| now.seconds / if speaks { fast } else { slow };
+    match now.mood {
+        Mood::Glad => swing(beat(0.11, 0.4), 5),
+        Mood::Low => swing(beat(0.5, 1.5), 3),
+        _ => {
+            let sways = whole((now.seconds * 0.5).sin()) + 3;
+            let to = if speaks { pick(now.seconds / 0.8, 7) } else { sways as usize };
+            play.lean(3, to, if speaks { 1 } else { 4 })
+        }
+    }
+}
+
+/// Iron: few heavy blows.
+fn knight_wave(q: f64, t: f64) -> f64 {
+    (q * 0.33 + (t * 7.0).floor() * 1.9).sin().abs().powf(0.6) * (0.55 + 0.45 * (q * 1.6).sin().abs())
+}
+
+/// The helm turns, and nods on some words: level and nodding × five turns, or × three when glad.
+fn knight_moves(play: &mut Play, now: &Now) -> usize {
+    let speaks = now.speech.loud.is_some();
+    let nods = |every| speaks && now.speech.words.is_multiple_of(every);
+    match now.mood {
+        Mood::Glad => {
+            let to = if speaks { pick(now.seconds / 0.7, 3) } else { 1 };
+            play.lean(1, to, 2) + if nods(2) { 3 } else { 0 }
+        }
+        Mood::Low => swing(now.seconds / if speaks { 1.0 } else { 2.4 }, 3),
+        _ => {
+            let sways = whole((now.seconds * 0.45).sin() * 1.2) + 2;
+            let to = if speaks { pick(now.seconds / 1.3, 5) } else { sways as usize };
+            play.lean(2, to, if speaks { 2 } else { 5 }) + if nods(3) { 5 } else { 0 }
+        }
+    }
 }
 
 /// Where a character is in its movement.
@@ -422,7 +491,9 @@ impl Figure {
                 |k| if self.upright { put(x + middle + k, y + i) } else { put(x + i, y + middle + k) };
             let column = match now.mood {
                 Mood::Calm | Mood::Glad | Mood::Low if self.upright => Column::Swing(swing, 0.0),
-                Mood::Calm | Mood::Glad | Mood::Low => Column::Swing(swing, -bend * self.bend * d * d),
+                Mood::Calm | Mood::Glad | Mood::Low => {
+                    Column::Swing(swing, -f64::from(whole(bend * self.bend * d * d)))
+                }
                 mood => self.form(mood, d, q, t, swing, loud),
             };
             match column {
