@@ -199,13 +199,14 @@ fn looks(picture: &mut Picture, y: i32) {
 
 /// A character in its eight moods, in the order of [`Mood::ALL`]. It speaks, pauses and begins again.
 struct Moods {
+    who: Who,
     figures: [Character; 8],
     seconds: f64,
 }
 
 impl Moods {
     fn of(who: Who) -> Box<dyn Place> {
-        Box::new(Moods { figures: Mood::ALL.map(|_| Character::new(who)), seconds: 0.0 })
+        Box::new(Moods { who, figures: Mood::ALL.map(|_| Character::new(who)), seconds: 0.0 })
     }
 }
 
@@ -213,22 +214,37 @@ impl Place for Moods {
     fn input(&mut self, _shared: &mut Shared, _input: Input) {}
 
     fn frame(&mut self, shared: &mut Shared, seconds: f64, picture: &mut Picture) -> Frame {
+        const TEXT: &str = "Take land from him, now. Then guard it.";
+        // All eight moods before a quiet game stands still.
+        const LASTS: f64 = 3.7;
+        if self.seconds == 0.0 {
+            shared.output.will_speak(self.who);
+        }
+        let before = self.seconds;
         self.seconds += seconds;
         if shared.still && !shared.stale {
             return Frame::default();
         }
+        // All move, one is heard: the moods in their order.
+        let heard = Mood::ALL[(self.seconds / LASTS) as usize % 8];
+        let said = |seconds: f64| Speech::of(TEXT, heard, seconds % LASTS);
+        let now = said(self.seconds);
+        if !shared.still {
+            shared.output.speak(self.who, heard, TEXT, said(before).letters, now.letters);
+        }
+        let next = now.next.map_or(1.0 / 12.0, |letter| letter.min(1.0 / 12.0));
         picture.tones.fill(Tone::Glacier);
         let (width, height) = (picture.width as i32, picture.height as i32);
         let columns = if width < 4 * character::WIDTH { 2 } else { 4 };
         let (wide, high) = (width / columns, height / (8 / columns));
         for (i, (figure, mood)) in (0..).zip(self.figures.iter_mut().zip(Mood::ALL)) {
-            let speech = Speech::of("Take land from him, now. Then guard it.", mood, self.seconds % 6.0);
+            let speech = Speech::of(TEXT, mood, self.seconds % LASTS);
             let (x, y) = (i % columns * wide, i / columns * high);
             let left = x + (wide - character::WIDTH) / 2;
             let now = Now { seconds: self.seconds, mood, speech, still: shared.still };
             figure.draw(picture, left, y + high - character::HEIGHT, &now);
         }
-        Frame { fresh: true, next: (!shared.still).then_some(1.0 / 12.0), ..Frame::default() }
+        Frame { fresh: true, next: (!shared.still).then_some(next), ..Frame::default() }
     }
 
     fn controls(&self, _shared: &Shared) -> Vec<Control> {

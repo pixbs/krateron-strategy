@@ -61,6 +61,8 @@ pub struct Speech {
     pub words: usize,
     /// 0 to 1, how loud just now. None: silent, before the text and after it.
     pub loud: Option<f64>,
+    /// Seconds until the next letter.
+    pub next: Option<f64>,
 }
 
 impl Speech {
@@ -78,6 +80,8 @@ impl Speech {
                 speech.words += usize::from(before == ' ');
                 let sounds = seconds - at < 0.16 && letter != '.';
                 speech.loud = Some(if sounds { 0.35 + 0.65 * chance((seconds * 10.0).floor()) } else { 0.0 });
+            } else {
+                speech.next = speech.next.or(Some(at - seconds));
             }
             before = letter;
         }
@@ -658,7 +662,8 @@ mod tests {
     #[test]
     fn a_text_comes_letter_by_letter() {
         let said = |seconds| Speech::of("One. Two", Mood::Calm, seconds);
-        assert_eq!(said(-1.0), Speech::default());
+        assert_eq!((said(-1.0).letters, said(-1.0).loud), (0, None));
+        assert!(said(0.1).next.is_some_and(|next| next < 0.011) && said(2.0).next.is_none());
         assert_eq!((said(0.1).letters, said(0.1).words), (1, 1));
         assert!(said(0.1).loud > Some(0.3));
         assert_eq!((said(0.6).letters, said(0.6).loud), (4, Some(0.0)));

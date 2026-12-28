@@ -26,6 +26,7 @@ pub use score::Score;
 pub use screen::Screen;
 pub use sound::Sound;
 
+use kit::character::Who;
 use place::{Go, Place, Shared};
 use rules::Level;
 
@@ -103,6 +104,10 @@ pub struct Output {
     pub sounds: Vec<Sound>,
     /// Sounds of a rival, half as loud.
     pub soft: Vec<Sound>,
+    /// Who is about to speak: their voice is to be loaded.
+    pub speaker: Option<Who>,
+    /// The note of a letter that appeared, beside the other sounds.
+    pub voice: Option<Sound>,
     /// Strength of a tap of the phone's motor, 1 to 3.
     pub tap: Option<u8>,
     /// Text to store in place of the last one.

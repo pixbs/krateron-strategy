@@ -1,11 +1,16 @@
 //! The sounds and when they are due.
 
+use kit::character::{Mood, Who};
 use rules::{Cover, Event};
 
 use crate::Output;
 
 /// No more at once.
 const MOST: usize = 2;
+/// Who has a voice, its name in the files, and how many notes it has, from low to high.
+const VOICES: [(Who, &str, u8); 1] = [(Who::Ring, "ring", 12)];
+/// Which of five notes a letter has, from a to z. Any will do, but always the same.
+const LETTERS: &[u8; 26] = b"00214002412341300222424134";
 
 /// One sound. A shell plays the file with its name.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -25,10 +30,12 @@ pub enum Sound {
     Rival,
     Win,
     Loss,
+    /// One note of somebody who speaks, counted from 0.
+    Voice(Who, u8),
 }
 
 impl Sound {
-    /// One for each file.
+    /// One for each file but those of the voices.
     pub const ALL: [Self; 18] = [
         Self::Tap,
         Self::No,
@@ -50,9 +57,14 @@ impl Sound {
         Self::Loss,
     ];
 
+    /// All notes of all voices.
+    pub fn voices() -> impl Iterator<Item = Self> {
+        VOICES.into_iter().flat_map(|(who, _, notes)| (0..notes).map(move |note| Self::Voice(who, note)))
+    }
+
     /// The name of its file, without the ending.
-    pub const fn name(self) -> &'static str {
-        match self {
+    pub fn name(self) -> String {
+        let name = match self {
             Self::Tap => "tap",
             Self::No => "no",
             Self::Choose => "choose",
@@ -67,7 +79,12 @@ impl Sound {
             Self::Rival => "rival",
             Self::Win => "win",
             Self::Loss => "loss",
-        }
+            Self::Voice(who, note) => {
+                let name = VOICES.iter().find(|voice| voice.0 == who).map_or("", |voice| voice.1);
+                return format!("voice-{name}-{}", note + 1);
+            }
+        };
+        name.into()
     }
 }
 
@@ -106,11 +123,54 @@ impl Ear {
     }
 }
 
+/// The note `who` gives to the letter at `index` of a text, if that one is heard.
+fn note(who: Who, mood: Mood, text: &str, index: usize) -> Option<Sound> {
+    let notes = VOICES.iter().find(|voice| voice.0 == who)?.2;
+    let letter = text.chars().nth(index)?.to_ascii_lowercase();
+    let own = LETTERS.get((letter as usize).wrapping_sub('a' as usize))? - b'0';
+    if !"aeiouy".contains(letter) && !index.is_multiple_of(3) {
+        return None;
+    }
+    // Where the five notes of a mood begin, and how far the sentence rises or falls to its end.
+    let (first, bow) = match mood {
+        Mood::Calm => (4, 0.0),
+        Mood::Glad => (6, 1.0),
+        Mood::Low => (0, -1.0),
+        Mood::Thinking => (3, 1.0),
+        Mood::Surprised => (7, -2.0),
+        Mood::Worried => (5, 0.0),
+        Mood::Angry => (1, 0.0),
+        Mood::Alarm => (5, 1.0),
+    };
+    let far = index as f64 / text.chars().count() as f64;
+    let moved = match mood {
+        // It shakes from letter to letter, and jumps every third.
+        Mood::Worried => [0, -1][index % 2],
+        Mood::Alarm => [0, 2][index / 3 % 2],
+        _ => 0,
+    };
+    let note = first + i32::from(own) + (bow * far).round() as i32 + moved;
+    Some(Sound::Voice(who, note.clamp(0, i32::from(notes) - 1) as u8))
+}
+
 impl Output {
+    /// Somebody is about to speak: a shell loads the notes while they come.
+    pub(crate) fn will_speak(&mut self, who: Who) {
+        self.speaker = Some(who);
+    }
+
+    /// The letters of `text` from `before` to `now` appear. However many they are, one is heard.
+    pub(crate) fn speak(&mut self, who: Who, mood: Mood, text: &str, before: usize, now: usize) {
+        self.voice = (before..now).rev().find_map(|index| note(who, mood, text, index)).or(self.voice);
+    }
+
     /// Off means off, for the motor too. It answers only what the player did.
     pub(crate) fn settle(&mut self, on: bool) {
         self.sounds.truncate(if on { MOST } else { 0 });
         self.soft.truncate(if on { MOST - self.sounds.len() } else { 0 });
+        if !on {
+            (self.speaker, self.voice) = (None, None);
+        }
         let strength = |sound: &Sound| match sound {
             Sound::Step | Sound::Claim(_) => Some(1),
             Sound::Take | Sound::BaseTaken => Some(2),
@@ -120,17 +180,26 @@ impl Output {
         self.tap = self.sounds.iter().filter_map(strength).max();
     }
 
-    /// For a border: one name a line, and "half" behind it if it is half as loud. They are gone after that.
+    /// For a border: one name a line. Behind it "half" if it is half as loud, "load" if it is only to be loaded. They
+    /// are gone after that. The names of voices begin with "voice-": those sound beside the others and never end one.
     pub fn sound_text(&mut self) -> String {
-        let loud = std::mem::take(&mut self.sounds).into_iter().map(|sound| sound.name().to_string());
+        let loud = std::mem::take(&mut self.sounds).into_iter().map(Sound::name);
         let soft = std::mem::take(&mut self.soft).into_iter().map(|sound| format!("{} half", sound.name()));
-        loud.chain(soft).collect::<Vec<_>>().join("\n")
+        let speaker = self.speaker.take();
+        let load = Sound::voices()
+            .filter(|sound| matches!(sound, Sound::Voice(who, _) if Some(*who) == speaker))
+            .map(|sound| format!("{} load", sound.name()));
+        let voice = self.voice.take().map(Sound::name);
+        loud.chain(soft).chain(load).chain(voice).collect::<Vec<_>>().join("\n")
     }
 }
 
 #[cfg(test)]
 mod tests {
-    use crate::{Game, Input, Screen};
+    use kit::character::{Mood, Who};
+
+    use super::Sound;
+    use crate::{Game, Input, Output, Screen};
 
     /// What is heard while blue attacks, and the taps of the motor.
     fn attack() -> (Vec<String>, Vec<u8>) {
@@ -144,6 +213,60 @@ mod tests {
             heard.extend(output.sound_text().lines().map(String::from));
         }
         (heard, taps)
+    }
+
+    /// The notes of a sentence, a letter for each picture.
+    fn sentence(mood: Mood) -> Vec<u8> {
+        let text = "Hold the light.";
+        let mut output = Output::default();
+        let notes = (0..text.len()).filter_map(|at| {
+            output.speak(Who::Ring, mood, text, at, at + 1);
+            output.voice.take()
+        });
+        notes
+            .map(|sound| if let Sound::Voice(_, note) = sound { note } else { panic!("{sound:?}") })
+            .collect()
+    }
+
+    #[test]
+    fn vowels_and_every_third_letter_are_heard_as_high_as_the_mood() {
+        let sum = |mood| sentence(mood).into_iter().map(u32::from).sum::<u32>();
+        // H, o, d, h, e, l, i, h.
+        assert_eq!(sentence(Mood::Calm).len(), 8);
+        assert!(sum(Mood::Glad) > sum(Mood::Calm) && sum(Mood::Surprised) > sum(Mood::Calm));
+        assert!(sum(Mood::Calm) > sum(Mood::Angry) && sum(Mood::Angry) > sum(Mood::Low));
+    }
+
+    #[test]
+    fn a_voice_is_loaded_and_heard_only_with_sound_on() {
+        let lines = |on| {
+            let mut output = Output { sounds: vec![Sound::Tap, Sound::Win], ..Output::default() };
+            output.will_speak(Who::Ring);
+            output.speak(Who::Ring, Mood::Calm, "a", 0, 1);
+            output.settle(on);
+            output.sound_text()
+        };
+        assert_eq!(lines(false), "");
+        let heard = lines(true);
+        assert!(
+            heard.starts_with("tap\nwin\nvoice-ring-1 load\n") && heard.ends_with("\nvoice-ring-5"),
+            "{heard}"
+        );
+    }
+
+    #[test]
+    fn a_tap_ends_the_voice() {
+        let mut game = Game::scene("talk").unwrap();
+        game.input(Input::Screen(Screen { width: 780, height: 1688, ..Screen::default() }));
+        let speaks = |game: &mut Game| {
+            let heard = game.frame(1.0 / 60.0).sound_text();
+            heard.lines().any(|line| line.starts_with("voice-") && !line.ends_with("load"))
+        };
+        assert!((0..600).any(|_| speaks(&mut game)));
+        assert!((0..30).any(|_| speaks(&mut game)));
+        game.input(Input::Press { id: 1, x: 390.0, y: 900.0 });
+        game.input(Input::Release { id: 1, x: 390.0, y: 900.0 });
+        assert!(!(0..90).any(|_| speaks(&mut game)));
     }
 
     #[test]

@@ -369,7 +369,7 @@ impl Ending {
     }
 
     /// Goes on by some seconds. True if there is a new picture.
-    pub fn step(&mut self, seconds: f64, shared: &Shared, stage: &mut Stage) -> bool {
+    pub fn step(&mut self, seconds: f64, shared: &mut Shared, stage: &mut Stage) -> bool {
         let zones = Zones::new(&shared.screen);
         let blink = self.blinks();
         let rises = self.ms <= self.long() || self.stood <= STAND;
@@ -377,7 +377,9 @@ impl Ending {
         self.ms += ms;
         let (all, says) = (self.ms > self.long(), self.says.as_ref());
         let say = says.and_then(|says| says.get(self.said));
-        let speaks = says.is_some() && self.turns.step(seconds, shared.still, say.filter(|_| all));
+        let who = say.map_or(Figure::GUIDE, |say| say.who);
+        let speaks = says.is_some()
+            && self.turns.step(&mut shared.output, seconds, shared.still, who, say.filter(|_| all));
         if !self.talks() {
             self.stood += ms;
         }

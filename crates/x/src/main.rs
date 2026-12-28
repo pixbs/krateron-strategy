@@ -5,6 +5,7 @@ mod png;
 mod sounds;
 mod tap;
 mod times;
+mod voices;
 mod web;
 
 use std::fs;

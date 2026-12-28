@@ -763,7 +763,7 @@ impl Place for Play {
         if !paused && !watches && self.talks(shared) {
             fresh |= self.planet(game, 0.0, Room::of(&zones), still);
         }
-        fresh |= self.talk.step(seconds, still);
+        fresh |= self.talk.step(&mut shared.output, seconds, still);
         fresh |= shared.stale || self.changed || self.moved || (!still && beat(self.time) != before);
         self.changed = false;
         if !paused {

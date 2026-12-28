@@ -111,6 +111,8 @@ The picture shows the poses of the moods. Its waves are those of calm; the page 
 
 Made of tones and noise while they speak, one short sound for each letter: `say` in `template.html`. Vowels are louder. `SAY` has for each mood the pace, the height, whether a sentence rises or falls, and how loud. Measured: nothing clips. The owner approved them.
 
+In the game a voice is notes in `shell/sounds`, at most 100 KB: a block in `crates/x/src/voices.rs`, a line in `VOICES` of `crates/game/src/sound.rs`, then `cargo x sounds`. The shells know no names.
+
 | | Sound |
 |---|---|
 | Ring | glassy tones of one scale, with an echo |

@@ -1,9 +1,10 @@
 // The files of shell/sounds. A browser makes no sound before the first touch, so nothing is loaded before it.
+// The notes of a voice, "voice-" in front, are loaded when the game says who will speak: not at all with sound off.
 const NAMES = 'tap no choose step claim-1 claim-2 claim-3 claim-4 claim-5 build rank take dark base-taken turn rival win loss'
 // No more at once, and in milliseconds how late a sound may come: after that it is left out.
 const MOST = 2, LATE = 50
 let context
-const loaded = {}, voices = []
+const wanted = new Set(NAMES.split(' ')), loaded = {}, voices = []
 
 // The silent switch of an iPhone counts, and music of another app goes on.
 if (navigator.audioSession) navigator.audioSession.type = 'ambient'
@@ -13,19 +14,30 @@ async function load(name) {
   return context.decodeAudioData(await file.arrayBuffer())
 }
 
+function want(name) {
+  wanted.add(name)
+  if (!context || loaded[name]) return
+  loaded[name] = load(name)
+  loaded[name].catch(() => {}) // Without its file the game is silent, not broken.
+}
+
 function touched() {
   if (!context) {
     context = new AudioContext()
-    for (const name of NAMES.split(' ')) {
-      loaded[name] = load(name)
-      loaded[name].catch(() => {}) // Without its file the game is silent, not broken.
-    }
+    wanted.forEach(want)
   }
   if (context.state !== 'running' && !document.hidden) context.resume()
 }
 // An iPhone counts a finger only when it goes up.
 for (const kind of ['pointerdown', 'pointerup', 'keydown']) addEventListener(kind, touched, { capture: true })
 document.addEventListener('visibilitychange', () => { document.hidden ? context?.suspend() : context?.resume() })
+
+// A letter of who speaks: beside the others, and over by itself.
+function speak(buffer) {
+  const source = new AudioBufferSourceNode(context, { buffer })
+  source.connect(context.destination)
+  source.start()
+}
 
 function start(buffer, volume) {
   if (voices.length === MOST) {
@@ -43,13 +55,16 @@ function start(buffer, volume) {
   source.start()
 }
 
-/** Starts the sounds of these lines: a name, and "half" behind it if it is half as loud. */
+/** Starts the sounds of these lines: a name, behind it "half" if it is half as loud, "load" if it is for later. */
 export function play(lines) {
   const asked = performance.now()
   for (const line of lines) {
-    const [name, half] = line.split(' ')
+    const [name, how] = line.split(' ')
+    if (how === 'load') { want(name); continue }
     loaded[name]?.then((buffer) => {
-      if (!document.hidden && performance.now() - asked < LATE) start(buffer, half ? 0.5 : 1)
+      if (document.hidden || performance.now() - asked >= LATE) return
+      if (name.startsWith('voice-')) speak(buffer)
+      else start(buffer, how ? 0.5 : 1)
     }, () => {})
   }
 }
