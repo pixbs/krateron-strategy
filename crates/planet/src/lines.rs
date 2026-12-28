@@ -241,7 +241,7 @@ impl Canvas<'_> {
                 let figure = Figure::new(sight, head.feet, &sight.tiles[usize::from(head.tile)]);
                 let [low, high] = [0., 1.].map(|z| figure.corner(sight, head.neck + up * z, up));
                 // from above it is as short as the neck below it
-                let rise = (radius - 0.8 + head.floats) / unit;
+                let rise = (radius * head.wide - 0.8 + head.floats) / unit;
                 let mid = [low.x + (high.x - low.x) * rise, low.y + (high.y - low.y) * rise].map(floor);
                 (1. / (1. / low.value - BEFORE * sight.big), mid, head)
             })
@@ -253,8 +253,12 @@ impl Canvas<'_> {
                 State::Ready => [side, NIGHT],
                 State::Done => [NIGHT, side],
                 State::Fallen => [SHADE, SHADE],
+                State::New => [SNOW, SNOW],
             };
-            for ([right, up], on) in disc(radius, head.rank) {
+            let radius = radius * head.wide;
+            let snow = y - floor(radius + 0.15);
+            let y = y - floor((2. * radius + 1.) * head.sunk + 0.5);
+            for ([right, up], on) in disc(radius, head.rank).filter(|([_, up], _)| y + up >= snow) {
                 let (x, y) = (x + right, y + up);
                 if self.near.holds(x, y) && near >= self.near.cells[self.near.at(x, y)] {
                     let i = self.near.at(x, y);

@@ -222,6 +222,8 @@ pub enum State {
     Ready,
     Done,
     Fallen,
+    /// All snow, while he gets a new rank.
+    New,
 }
 
 /// The head of a figure of a squad: a disc of whole pixels that always turns to the viewer, with a line for each rank.
@@ -236,6 +238,10 @@ pub struct Head {
     pub state: State,
     /// So many pixels higher over the neck than usual.
     pub floats: f32,
+    /// So many times as large as usual.
+    pub wide: f32,
+    /// How much of it is in the snow, 0 to 1.
+    pub sunk: f32,
 }
 
 impl Head {

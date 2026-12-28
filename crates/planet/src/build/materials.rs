@@ -191,4 +191,6 @@ table! {
     Light: figure(Material { ghost: true, ..shines(Owner) }),
     /// The rim of the shield.
     Shield: figure(Material { ghost: true, ..all(Snow) }),
+    /// Coat, spear and shield while he is only light.
+    Blaze: figure(shines(Owner)),
 }
