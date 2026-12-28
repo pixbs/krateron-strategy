@@ -17,6 +17,8 @@ use crate::match_::{Match, PLAYER, knows};
 const ABOVE: i32 = 3;
 /// Units above the ground where most needles end.
 const NEEDLES: f64 = 18.;
+/// Half as wide as a lamp.
+const LAMP: i32 = 4;
 /// What spires take. It has no drawing of its own.
 const COST: &str = "cost";
 
@@ -182,20 +184,23 @@ fn draw_cost(picture: &mut Picture, energy: &Sprite, [x, y]: [i32; 2]) {
     energy.draw(picture, x + wide - energy.width - 2, y + 1, Paint::default());
 }
 
-/// Pixels to the side for the ore over a base, so that no unit behind it and no lamp of one is covered.
-fn aside(stage: &Stage, state: &State, [x, y]: [i32; 2], sprite: &Sprite) -> i32 {
-    let units = (0..state.tiles.len()).filter(|id| state.tiles[*id].unit.is_some());
-    let units: Vec<_> = units.filter_map(|id| Some((stage.top(id)?, stage.at(id, 0.)?))).collect();
+/// Pixels to the side for the ore over a base, so that no figure of a unit behind it and no lamp of one is covered.
+fn aside(stage: &Stage, state: &State, [x, y]: [i32; 2], sprite: &Sprite, hop: i32) -> i32 {
     // A lamp is as high as the ore, and both hop.
-    let high = ABOVE + sprite.height + motion::HOP;
+    let high = ABOVE + sprite.height + hop;
+    let wide = sprite.width / 2 + 1;
+    let units = (0..state.tiles.len()).filter(|id| state.tiles[*id].unit.is_some());
+    let kept = units.flat_map(|id| {
+        let lamp = stage.top(id).map(|[middle, top]| [middle - LAMP, top - high, middle + LAMP, top]);
+        stage.figures(id).into_iter().chain(lamp)
+    });
+    let kept: Vec<_> = kept.filter(|[_, top, _, bottom]| y > *top && y - high <= *bottom).collect();
     let covers = |aside: i32| {
-        units.iter().any(|([middle, head], [_, foot])| {
-            let wide = (foot - head) / 3 + sprite.width / 2 + 1;
-            (x + aside - middle).abs() < wide && y > head - high && y - high < *foot
-        })
+        let hits = |[left, _, right, _]: &&[i32; 4]| x + aside + wide > *left && x + aside - wide < *right;
+        kept.iter().filter(hits).count()
     };
     let ways = (0..=2 * sprite.width).flat_map(|far| [far, -far]);
-    ways.into_iter().find(|aside| !covers(*aside)).unwrap_or(0)
+    ways.min_by_key(|aside| covers(*aside)).unwrap_or(0)
 }
 
 /// The unit that is ready and whose sign or body is seen at a pixel. `high`: how many times higher a sign hops.
@@ -248,7 +253,7 @@ pub(crate) fn draw(
         };
         let paint = Paint { side: sign.side, look: sign.look, ink: None };
         let calls = matches!(sign.name, "ore" | "energy-out");
-        let x = if calls { x + aside(stage, state, [x, y], sprite) } else { x };
+        let x = if calls { x + aside(stage, state, [x, y], sprite, high * motion::HOP) } else { x };
         if sign.name == "energy-out" {
             // On a card: a white sign is not seen on snow.
             let (wide, high) = (sprite.width + 6, sprite.height + 4);
@@ -270,27 +275,39 @@ mod tests {
     use crate::play::stage::Room;
 
     #[test]
-    fn the_ore_over_a_base_covers_no_unit_beside_it() {
-        let first = &campaign()[2].first;
-        let base = first.tiles.iter().position(|tile| tile.cover == Cover::Base && tile.side == Some(PLAYER));
-        let (base, unit) = (base.unwrap(), first.tiles.iter().find_map(|tile| tile.unit));
-        let ore = [Sign { at: base, name: "ore", side: PLAYER as u8, moves: Moves::Hops, look: Look::Plain }];
-        for at in neighbours(first.n, base).iter().copied().filter(|at| first.tiles[*at].land) {
-            let mut state = first.clone();
-            state.tiles.iter_mut().for_each(|tile| tile.unit = None);
-            state.tiles[at].unit = unit;
-            let mut stage = Stage::new(&state);
-            let zones = Zones::new(&Screen { width: 780, height: 1688, density: 2., covered: [0.; 4] });
-            stage.step(0., Room::of(&zones), true);
-            let ([x, head], [_, foot]) = (stage.top(at).unwrap(), stage.at(at, 0.).unwrap());
-            for beat in 0..12 {
-                let mut picture = Picture::new(zones.width as usize, foot as usize, Tone::Glacier);
-                draw(&mut picture, &stage, &state, &ore, Some(beat), 1);
-                let covered = (head..foot).any(|y| {
-                    (x - 4..=x + 4)
-                        .any(|x| picture.tones[y as usize * picture.width + x as usize] != Tone::Glacier)
-                });
-                assert!(!covered, "a unit on {at}");
+    fn the_ore_over_a_base_covers_no_figure_beside_it() {
+        // The base of basalt, and that of the officers.
+        for id in [33, 51] {
+            let level = rules::planets().iter().find(|level| level.id == id).unwrap();
+            let first = &level.first;
+            let own = |tile: &rules::Tile| tile.cover == Cover::Base && tile.side == Some(PLAYER);
+            let base = first.tiles.iter().position(own).unwrap();
+            let unit = first.tiles.iter().find_map(|tile| tile.unit);
+            let (name, side) = ("ore", PLAYER as u8);
+            let ore = [Sign { at: base, name, side, moves: Moves::Hops, look: Look::Plain }];
+            for at in neighbours(first.n, base).iter().copied().filter(|at| first.tiles[*at].land) {
+                let mut state = first.clone();
+                state.tiles.iter_mut().for_each(|tile| tile.unit = None);
+                state.tiles[at].unit = unit;
+                let mut stage = Stage::new(&state);
+                let zones = Zones::new(&Screen { width: 780, height: 1688, density: 2., covered: [0.; 4] });
+                stage.step(0., Room::of(&zones), true);
+                let figures = stage.figures(at);
+                assert_eq!(figures.len(), 3);
+                for beat in 0..12 {
+                    let mut picture =
+                        Picture::new(zones.width as usize, zones.height as usize, Tone::Glacier);
+                    draw(&mut picture, &stage, &state, &ore, Some(beat), 1);
+                    for [left, top, right, bottom] in &figures {
+                        let free = |y: i32| {
+                            let row = y as usize * picture.width;
+                            picture.tones[row + *left as usize..=row + *right as usize]
+                                .iter()
+                                .all(|tone| *tone == Tone::Glacier)
+                        };
+                        assert!((*top..=*bottom).all(free), "a unit on {at} of planet {}", level.id);
+                    }
+                }
             }
         }
     }

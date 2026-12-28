@@ -351,6 +351,20 @@ impl Globe {
         Some([x, roof.unwrap_or(y)])
     }
 
+    /// Left, top, right and bottom of each figure of the unit on a tile, from the head to the feet, as it stands at rest:
+    /// what keeps away from it does not tremble with its breath.
+    pub fn figures(&self, id: usize) -> Vec<[i32; 4]> {
+        let Some((_, rank, _)) = self.stances.iter().find(|(at, ..)| *at == id) else { return Vec::new() };
+        let Some(camera) = &self.camera else { return Vec::new() };
+        let (big, wide) = (f64::from(camera.big()), (camera.head() + 0.15) as i32);
+        let heads = units::tops(&self.world, id, *rank, &Default::default())[0];
+        let figure = |[x, y, z]: Point3| {
+            let ([middle, head], [_, foot]) = (self.pixel(id, [x, y, z * big])?, self.pixel(id, [x, y, 0.])?);
+            Some([middle - wide, head - wide, middle + wide, foot.max(head + wide)])
+        };
+        heads.into_iter().filter_map(figure).collect()
+    }
+
     /// The direction of a tile.
     pub fn up(&self, id: usize) -> Vec3 {
         self.planet.tiles[id].up
