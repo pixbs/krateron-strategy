@@ -53,7 +53,7 @@ card A stamp from counter 1.|One officer at two desks.
 say start ticket calm: This is counter 1. We only stamp what counter 2 has stamped.
 say start ring worried: And what does counter 2 stamp?
 say start ticket calm: Only what we have stamped.
-say start ring calm: Two desks, two bases. The ore of one does not help the other. Close one, then the other.
+say start ring calm: He has two bases, and each has its own ore. Close one, then the other.
 say win ticket low: Here is your stamp. Please do not tell counter 2.
 say win hood glad: I took a pen.
 say win ring angry: Put it back.

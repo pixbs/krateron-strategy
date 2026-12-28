@@ -231,7 +231,7 @@ The two counters are one joke told from both sides, so either may come first. A 
 | Planet | Card | The ring says of the new idea |
 |---|---|---|
 | 51 | The way on goes through here. A line of panels bars it. | The panels on the line feed his drills. Take them, and his drills stand still. |
-| 36 | A stamp from counter 1. One officer at two desks. | Two desks, two bases. The ore of one does not help the other. Close one, then the other. |
+| 36 | A stamp from counter 1. One officer at two desks. | He has two bases, and each has its own ore. Close one, then the other. |
 | 37 | A stamp from counter 2. You stand in line twice. | Two bases give twice the ore. Do not join our land: then only one base stays. |
 | 35 | The gate to the next planets. One rank 3 stands in the way. | Do not fight the rank 3. It eats 2 energy and 1 ore a turn. Cut the rock behind it. |
 
