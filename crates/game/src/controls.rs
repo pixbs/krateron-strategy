@@ -303,7 +303,7 @@ pub(crate) mod tests {
             blind
         }
 
-        /// Until nothing moves and Whin is silent.
+        /// Until nothing moves and the ring is silent.
         fn wait(&mut self) {
             let speaks = |blind: &Self| blind.find("Go on").is_some();
             let rests = (0..400).any(|_| self.game.frame(0.1).next.is_none() || speaks(self));

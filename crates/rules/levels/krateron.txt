@@ -9,7 +9,7 @@ card The great organ.|All three wait there.
 say start Here the light broke. Each of them holds a part.
 say start Bring it together, red one, before Blue does.
 say win Listen.
-say win All columns, one light. I can sit down now.
+say win All columns, one light.
 planet 6
 allow unit
 skills red rank2 panels drill

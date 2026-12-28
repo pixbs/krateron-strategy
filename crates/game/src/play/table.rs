@@ -54,7 +54,7 @@ impl Table {
         self.shared.save.playing.as_ref().unwrap()
     }
 
-    /// Until it is the player's turn and nothing moves. Whin is heard out.
+    /// Until it is the player's turn and nothing moves. The ring is heard out.
     pub fn wait(&mut self) {
         for _ in 0..200 {
             if self.play.talk.speaks() {

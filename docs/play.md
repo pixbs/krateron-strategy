@@ -16,7 +16,7 @@ What the player has to understand, in this order, by playing it.
 | Ore. The base gives it, drills give more | The store, with what comes next turn |
 | Units. Each costs 1 ore more than the last | The tag of the column |
 | Energy. Free land gives it, units eat it. Too little, and units go dark | The store, a cracked light over the unit |
-| Bases. Rank 2 walks into one. The player's can fall too | Whin, "something was lost" |
+| Bases. Rank 2 walks into one. The player's can fall too | The ring, "something was lost" |
 | The end. Who holds the land up to the flag for 3 turns has won, whoever it is | The bar and the count under it, one for each side |
 
 **Every planet can be lost**, the first one too. Two ways: a rival holds enough land for long enough, or the last own base falls and no tile is free for a new one.
@@ -44,7 +44,7 @@ How they are drawn: `docs/interface.md`, "Marks on the ground". Picture: [phone]
 
 | Moment | On the planet | In the interface |
 |---|---|---|
-| Whin speaks | The planet turns to what he speaks of. Nothing hops | Columns are away. He stands at the left, his words beside him. A tap goes on |
+| The ring speaks | The planet turns to what it speaks of. Nothing hops | Columns are away. It stands at the left, its words beside it. A tap shows all letters, the next one goes on |
 | Nothing chosen | Over what is ready something hops, all else is still | End turn is quiet and counts what is still ready. A tap on the count goes to the next one |
 | A unit chosen | Two rings of night around it. Raised, sight, frame, guarded | Its name and one line. One column: rank up, with the price and "instead of moving" as a picture |
 | A base chosen | The realm gets its outline | Its name and one line. One column: unit, with the price. The tiles it may stand on are raised at once. A tap on one buys it. The base is one of them only after a tap on the column, so that two quick taps buy nothing |
@@ -59,8 +59,8 @@ How they are drawn: `docs/interface.md`, "Marks on the ground". Picture: [phone]
 | A rival's thing tapped | The tiles his unit can reach, framed in his colour. Own units it can take show a target | Its name, and what takes it |
 | The rival's turn | The camera goes to each move. A line from start to end. Changed tiles flash once | The rival's colour owns the edge of the screen. Columns are away. A tap makes it faster. 8 seconds at most |
 | Something was lost | It breaks apart. A mark stays until the player acts | At most three columns: units, land, base moved. A tap goes there and the line says what it was |
-| A rival holds enough land | | A flag in his colour hangs from the bar, counted from his end, with his turns beside it, for as long as he holds it. Whin says each turn how many are left. In free play the line does |
-| The player holds enough land | | The line: hold it for 2 more turns. The first time Whin explains the signs behind the flag |
+| A rival holds enough land | | A flag in his colour hangs from the bar, counted from his end, with his turns beside it, for as long as he holds it. The ring says each turn how many are left. In free play the line does |
+| The player holds enough land | | The line: hold it for 2 more turns. The first time the ring explains the signs behind the flag |
 | A base founds itself | It rises from the ground, stones lie on its way | The line says why, and whether it is good or bad: his base fell, his land is cut in two, yours is |
 | The base moved | It flies in an arc from the old tile to the new one. A rival's: the stones of its way lie there until the next command, also to the second base of a land that was cut | |
 | Energy runs out next turn | The very units that will go dark show a cracked light | Energy shows the stock now and next turn. End turn shows the same sign. No question asked |
@@ -68,7 +68,7 @@ How they are drawn: `docs/interface.md`, "Marks on the ground". Picture: [phone]
 - Next turn's ore and energy, who goes dark and whether this turn wins come from one place: end the turn on a copy of the state. No second set of formulas.
 - Always there: the goal, undo, end turn. On a phone under the thumb. A tap on the goal says it in words.
 - No confirm window anywhere. Undo and the light of the button replace it.
-- 8 seconds without a tap, or two wrong taps: the last thing Whin said stands in the line again.
+- 8 seconds without a tap, or two wrong taps: the last thing the ring said stands in the line again.
 - One line, two short sentences at most. All lines: `docs/interface.md`, "Words".
 
 ## View
@@ -96,7 +96,7 @@ One camera for every planet. Fixed by pictures, not by numbers.
 | A match opens | The whole planet for 0.8 s, then down to the own base in 1.2 s. A tap ends the flight |
 | The own turn | Still. It moves for a drag, for a chosen thing that is out of sight, and for the count on End. Then only as far as it must |
 | The rival's turn | Each side begins at Near. It goes out, half the way, when this move and the next one do not fit in one picture, farther only for a move that needs it, and comes no nearer until the side is done |
-| Whin names a place | Goes there |
+| The ring names a place | Goes there |
 | Two fingers, the wheel | Free between Near and the whole planet |
 | The small planet is tapped | The whole planet, and back |
 
@@ -155,11 +155,11 @@ Eight systems, 16 planets. Picture: [phone](interface/map-phone.png), [desktop](
 
 ## Who speaks
 
-Whin, until the ring takes his place, and in the stories of `docs/story.md` two or three figures in turns. Each line has one who says it and a mood. They stand in the same place: one sinks, the next rises, and his name stands on the plate. A figure that is not drawn has only the plate. Which drawing stands for whom is in one place, `crates/game/src/play/figure.rs`.
+The ring, and in the stories of `docs/story.md` two or three figures in turns. Each line has one who says it and a mood. They stand in the same place: one sinks, the next rises, and his name stands on the plate. Who has no own drawing yet has the closest one. Which drawing stands for whom is in one place, `crates/game/src/play/figure.rs`.
 
-Whin is an old strider with broken pipes, snow on the brow and one eye that belongs to no side. Whinstone is an old word for basalt. Three faces: `whin`, `whin-glad`, `whin-low`. Picture: [phone](interface/talk-phone.png), [desktop](interface/talk-desktop.png).
+The ring is a ring of light on a stand, and its voice is the wave in it. What it is: `docs/story.md`. Eight moods, by the moment: `skill` thinking, `energy` worried, `dark` angry, `base` surprised, `warn` and `count` alarm, a win glad, a loss low, all else calm. Picture: [phone](interface/talk-phone.png), [desktop](interface/talk-desktop.png).
 
-- He is dry and short. Two sentences at a time, no exclamation mark, no praise for nothing.
+- It is dry and short. Two sentences at a time, no exclamation mark, no praise for nothing.
 - They speak at a moment, about what is on the screen just then. Each moment once, never twice in a row, never while something moves.
 - What was heard is kept. On a planet that was won he is silent at the start. A win of 1.1 does not count for that: who comes from there has not met what it teaches now, and the map puts the first such planet in hand.
 - What the player did unasked, a skill learnt, a unit bought, he does not explain any more.
@@ -191,7 +191,7 @@ Whin is an old strider with broken pipes, snow on the brow and one eye that belo
 
 The advice at a loss is the same everywhere. The first line that fits:
 
-| What the match shows | Whin |
+| What the match shows | The ring |
 |---|---|
 | Two own units or more went dark | Your units starved. Count the energy before you buy. |
 | The last base fell | He came past rank 1. Keep a rank 2 beside the base, or strike first. |
@@ -205,7 +205,7 @@ The advice at a loss is the same everywhere. The first line that fits:
 
 | Planet | Card | `start` | `win` |
 |---|---|---|---|
-| Stolpen | One base, one rival. Learn to walk here. | I am Whin. I stood here when all planets shared one light. / It broke into four colours. You are the red one. / Tap your unit. The tiles that rise are those it can take. | The first light is back. From now on you can learn Rank 2. |
+| Stolpen | One base, one rival. Learn to walk here. | All planets once shared one light. / It broke into four colours. You are the red one. / Tap your unit. The tiles that rise are those it can take. | The first light is back. From now on you can learn Rank 2. |
 | Garni | One gate, little energy. Somebody will go dark. | His drill shuts your only way out. Rank 1 cannot take it. Rank 2 can. / Pay ore to learn Rank 2, then raise a unit. What you learn lasts for this planet. / Units eat energy, land gives it. Raise both, and one goes dark. | Panels slept under this ice. They feed two. Take them with you. |
 | Fingal | Blue has rank 2. Watch your base. | Rank 2 walks into bases. His can take yours. / Learn it here too, raise a unit, and take his base first. / Your drill turns 3 energy into 2 ore. You know Panels here: each feeds two. | Three planets sing. The drill is yours, and four ways are open. |
 | Hirtstein | Blue holds the middle. Go around him. | He holds the middle with rank 2. Take the land around it. | The middle is yours. On to Causeway, where rank 3 stands. |
@@ -220,11 +220,11 @@ The advice at a loss is the same everywhere. The first line that fits:
 | Postpile | A mountain in the middle, two large rivals. | They start larger than you. The mountain is your wall. | Larger free planets are yours. |
 | Aldeyjar | A ring around a sea. One wide way, one thin. | He comes over the wide way. The thin one is yours to close. | A third rival can join a free planet now. |
 | Jusangjeolli | Three arms meet in one middle. | Who holds the middle holds all three. | The sharpest rivals will play with you now. |
-| Krateron | The great organ. All three wait there. | Here the light broke. Each of them holds a part. / Bring it together, red one, before Blue does. | Listen. / All columns, one light. I can sit down now. |
+| Krateron | The great organ. All three wait there. | Here the light broke. Each of them holds a part. / Bring it together, red one, before Blue does. | Listen. / All columns, one light. |
 
 The other moments, first heard on the planet named:
 
-| Moment | Planet | Whin |
+| Moment | Planet | The ring |
 |---|---|---|
 | `claim` | Stolpen | That land is yours now. A unit moves once a turn. |
 | `ore` | Stolpen | This base is yours. It gives 1 ore a turn, and ore buys units. |
@@ -241,7 +241,7 @@ The other moments, first heard on the planet named:
 
 Shown when a planet is won: [phone](interface/win-phone.png), [desktop](interface/win-desktop.png). The rules: `docs/rules.md`, R-STAT-03 and 04.
 
-- **Score**: 100, less 3 for each unit lost, 10 for each base lost, and for turns over the good number a part of 50: twice as many take 50. Never below 10. Who meets the goal and plays on pays for no turn after that one, but for each unit and base he still loses. 100 is for a planet played really well, a first win is worth 60 to 90. The three rows are shown, and Whin says of the one that took most: "In 9 turns it is worth more." Or: "With no unit lost", "With no base lost". The best is kept and stands on the card of the map.
+- **Score**: 100, less 3 for each unit lost, 10 for each base lost, and for turns over the good number a part of 50: twice as many take 50. Never below 10. Who meets the goal and plays on pays for no turn after that one, but for each unit and base he still loses. 100 is for a planet played really well, a first win is worth 60 to 90. The three rows are shown, and the ring says of the one that took most: "In 9 turns it is worth more." Or: "With no unit lost", "With no base lost". The best is kept and stands on the card of the map.
 - **Coins**: 1 for a planet in Tuff, Flint, Amber, Galena and Granite, 2 from Obsidian on. **Hard** gives 1 more. 37 in all. Each is given once.
 - **Easier**, after a loss: the same match with 5 ore more. A hard one stays hard. The win counts like any other.
 - Coins are counted and shown. Nothing can be bought with them yet.
@@ -279,7 +279,7 @@ Opens for a planet when it is won. The same map, every rival one step sharper (r
 | `checked` | at the top of a system's file: its planets are finished, the bots test them in `cargo x check` |
 | `gives tower` | what the win gives, if anything: a skill, or `free`, `size6`, `rivals3`, `sharp3`, `end` |
 | `card <text>` | what the map says. `\|` breaks the line |
-| `say <moment> <who> <mood>: <text>` | who: `ring`, `hood`, `machine`, `officer`, `lady`, `commander`. Moods: `calm`, `glad`, `low`, `thinking`, `surprised`, `worried`, `angry`, `alarm`. Without both it is Whin. Several of one moment follow each other. `say begin` and `say loss` stand at the top of a system's file |
+| `say <moment> <who> <mood>: <text>` | who: `ring`, `hood`, `machine`, `officer`, `lady`, `commander`. Moods: `calm`, `glad`, `low`, `thinking`, `surprised`, `worried`, `angry`, `alarm`. Without both it is the ring. Several of one moment follow each other. `say begin` and `say loss` stand at the top of a system's file |
 | `par 13` | the good number of turns, `hard par 15` where hard has another |
 | `coins 1` | for the win. Hard is always 1 more |
 | `was 4` | a level of 1.1. Who has won it has won this planet. The list stands under "The planets" |

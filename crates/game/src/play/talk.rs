@@ -1,6 +1,6 @@
 //! Who speaks in a match. While somebody does, no sign hops and only he can be pressed.
 
-use kit::{Picture, column};
+use kit::Picture;
 use rules::{Command, Cover, Figure, Level, Mood, Rank, Say, Side, Tile, TileId, Unit, neighbours};
 
 use super::figure::{self, Turns};
@@ -36,7 +36,7 @@ pub(crate) struct Talk {
     page: usize,
     /// Who comes and who goes.
     turns: Turns,
-    /// Seconds since his words stand there.
+    /// Seconds since all his words stand there.
     time: f64,
     goes: bool,
     /// The finger that came down while his words stood there.
@@ -96,27 +96,30 @@ impl Talk {
         if !self.speaks() {
             return false;
         }
-        let before = (self.stands(), self.waits());
-        if before.0 {
+        let waited = self.waits();
+        if !self.turns.tells() {
             self.time += seconds;
         }
-        self.turns.step(seconds, still);
+        let Some(say) = self.speech.as_ref().map(|speech| &speech.pages[self.page]) else { return false };
+        let fresh = self.turns.step(seconds, still, (!self.goes).then_some(say));
         if self.goes && self.turns.is_gone() {
             self.speech = None;
         }
-        !self.stands() || before != (true, self.waits())
+        fresh || waited != self.waits()
     }
 
     fn waits(&self) -> bool {
         self.time.rem_euclid(2.0 * WAITS) < WAITS
     }
 
-    pub fn draw(&self, picture: &mut Picture, zones: &Zones, still: bool) {
+    pub fn draw(&mut self, picture: &mut Picture, zones: &Zones, still: bool) {
+        let stands = self.stands();
         let Some(speech) = &self.speech else { return };
         let say = &speech.pages[self.page];
-        self.turns.draw(picture, zones, (say.who, say.mood), self.goes);
-        if self.stands() {
-            figure::speech(picture, say, low(zones), width(zones, say), still || self.waits());
+        let words = stands.then_some(say);
+        self.turns.draw(picture, zones, (say.who, say.mood), words, [self.goes, still]);
+        if stands {
+            self.turns.say(picture, zones, say, false, still || self.waits());
         }
     }
 
@@ -139,9 +142,13 @@ impl Talk {
             return None;
         }
         shared.output.sounds.push(Sound::Tap);
+        if self.turns.tells() {
+            self.turns.tell();
+            return None;
+        }
         let speech = self.speech.as_ref()?;
         if let Some(next) = speech.pages.get(self.page + 1) {
-            self.turns.next(&speech.pages[self.page], next);
+            self.turns.go_on(&speech.pages[self.page], next);
             (self.page, self.time) = (self.page + 1, 0.0);
             return None;
         }
@@ -153,17 +160,18 @@ impl Talk {
     pub fn is_beside(&self, zones: &Zones, input: Input) -> bool {
         let Input::Release { x, y, .. } = input else { return false };
         let ((x, y), [left, top, width, height]) =
-            (zones.pixel(x, y), self.says().map_or([0; 4], |say| place(zones, say)));
+            (zones.pixel(x, y), self.says().map_or([0; 4], |say| figure::place(zones, say, false)));
         !((left..left + width).contains(&x) && (top..top + height).contains(&y))
     }
 
     /// Seconds until the next step is wanted.
     pub fn next(&self, shared: &Shared) -> Option<f64> {
-        match () {
-            () if !self.speaks() => None,
-            () if !self.stands() => Some(1.0 / 60.0),
-            () => (!shared.still).then(|| WAITS - self.time.rem_euclid(WAITS)),
+        if !self.speaks() {
+            return None;
         }
+        let blink = (!shared.still && !self.turns.tells()).then(|| WAITS - self.time.rem_euclid(WAITS));
+        let moves = self.turns.next(shared.still);
+        moves.into_iter().chain(blink).reduce(f64::min)
     }
 
     fn says(&self) -> Option<&Say> {
@@ -171,7 +179,7 @@ impl Talk {
     }
 
     pub fn controls(&self, zones: &Zones) -> Vec<Control> {
-        let place = |say| Control { name: "Go on".into(), place: place(zones, say), on: true };
+        let place = |say| Control { name: "Go on".into(), place: figure::place(zones, say, false), on: true };
         self.says().map(place).into_iter().collect()
     }
 
@@ -181,33 +189,10 @@ impl Talk {
     }
 }
 
-/// The row below the plates.
-fn low(zones: &Zones) -> i32 {
-    zones.height - column::up(zones.big, zones.bottom) - if zones.low() { 10 } else { 40 }
-}
-
-/// The plate of his words, and its width on every screen.
-fn place(zones: &Zones, say: &Say) -> [i32; 4] {
-    let width = width(zones, say);
-    let height = figure::high(&say.words, width);
-    [figure::left(say.who), low(zones) - height, width, height]
-}
-
 /// What they leave free with all their plates: left, top, right and lower edge for the middle of a tile.
 fn free(speech: &Speech, zones: &Zones) -> [i32; 4] {
-    let places = || speech.pages.iter().map(|say| place(zones, say));
-    let (top, right) = (zones.top + 3 * ASIDE, zones.width - ASIDE);
-    if zones.upright {
-        let high = places().map(|[_, y, ..]| y).min().unwrap_or(zones.height);
-        [ASIDE, top, right, high - ASIDE / 2]
-    } else {
-        let wide = places().map(|[x, _, width, _]| x + width).max().unwrap_or(0);
-        [wide + ASIDE, top, right, zones.height - ASIDE]
-    }
-}
-
-fn width(zones: &Zones, say: &Say) -> i32 {
-    if zones.upright { zones.width - 6 - figure::left(say.who) } else { 152 }
+    let low = speech.pages.iter().map(|say| figure::top(zones, say)).min().unwrap_or(zones.height);
+    [ASIDE, zones.top + 3 * ASIDE, zones.width - ASIDE, low - ASIDE / 2]
 }
 
 /// A planet of the map after its first turn, in which blue does this.
@@ -326,10 +311,28 @@ mod tests {
         let (story, zones) = (story(), Zones::new(&PHONE));
         assert_eq!((story.len(), zones.width), (180, 260));
         for say in story {
-            // As it stands today, and beside a drawing 104 wide.
-            for width in [width(&zones, &say), zones.width - 6 - 107] {
-                assert!(plate::beak_rows(&say.words, width) <= 4, "{width} wide: {}", say.words);
+            let [_, _, width, _] = figure::place(&zones, &say, false);
+            assert!(plate::beak_rows(&say.words, width) <= 4, "{width} wide: {}", say.words);
+        }
+    }
+
+    #[test]
+    fn a_tap_shows_all_letters_and_the_next_one_goes_on() {
+        for (still, taps) in [(false, 2), (true, 1)] {
+            let page = |words: &str| Say {
+                moment: "start".into(),
+                who: Figure::GUIDE,
+                mood: Mood::Calm,
+                words: words.repeat(9),
+            };
+            let speech = super::Speech { keys: Vec::new(), pages: vec![page("One. "), page("Two. ")], at: 0 };
+            let mut talk = Talk { speech: Some(speech), ..Talk::default() };
+            talk.step(1.0, still);
+            for tap in 0..taps {
+                assert_eq!((talk.page, talk.turns.tells()), (0, tap + 1 < taps));
+                talk.input(&mut Shared::new(None), Input::Key(Key::Accept));
             }
+            assert!(talk.page == 1 && talk.turns.tells());
         }
     }
 
@@ -338,8 +341,8 @@ mod tests {
         for screen in [PHONE, LYING, DESKTOP] {
             let zones = Zones::new(&screen);
             let says = planets().iter().flat_map(|planet| &planet.says).filter(|say| say.moment != "win");
-            let long: Vec<_> =
-                says.filter(|say| plate::beak_rows(&say.words, width(&zones, say)) > 4).collect();
+            let rows = |say: &Say| plate::beak_rows(&say.words, figure::place(&zones, say, false)[2]);
+            let long: Vec<_> = says.filter(|say| rows(say) > 4).collect();
             assert!(long.is_empty(), "{screen:?}: {long:?}");
         }
     }

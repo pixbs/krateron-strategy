@@ -13,7 +13,7 @@ use crate::score::Score;
 
 pub struct Save {
     pub settings: Settings,
-    /// What Whin has said already, by its word.
+    /// What the ring has said already, by its word.
     pub heard: BTreeSet<String>,
     /// By `Level::id`: the best score, and the best one played hard.
     pub best: BTreeMap<u32, u32>,

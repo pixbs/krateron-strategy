@@ -32,7 +32,7 @@ const THINGS: i32 = 48;
 /// Seconds the reason of a tap that did nothing stays.
 const STAYS: f64 = 3.0;
 
-/// A name, and what it is good for. The last word of Whin has no name.
+/// A name, and what it is good for. The last word of the ring has no name.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub(crate) struct Words {
     name: String,

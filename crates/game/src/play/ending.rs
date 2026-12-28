@@ -211,8 +211,6 @@ struct Plan {
     second: i32,
     /// Whether the name has a line of its own.
     two: bool,
-    /// The lower edge of what is said.
-    low: i32,
     /// The middle of the planet and its size.
     planet: [i32; 3],
 }
@@ -334,7 +332,6 @@ impl Ending {
                 first,
                 second,
                 two,
-                low,
                 planet: [zones.width / 2, (top + bottom) / 2, size],
             };
         }
@@ -346,7 +343,6 @@ impl Ending {
             first,
             second: first + PLATE + GAP,
             two,
-            low,
             planet: [zones.width / 4 - 8, 31 + size / 2, size],
         }
     }
@@ -371,10 +367,12 @@ impl Ending {
     pub fn step(&mut self, seconds: f64, shared: &Shared, stage: &mut Stage) -> bool {
         let zones = Zones::new(&shared.screen);
         let blink = self.blinks();
-        let rises = self.ms <= self.long() || self.stood <= STAND || !self.turns.stands();
+        let rises = self.ms <= self.long() || self.stood <= STAND;
         let ms = if shared.still { f64::INFINITY } else { seconds * 1000.0 };
         self.ms += ms;
-        self.turns.step(seconds, shared.still);
+        let (all, says) = (self.ms > self.long(), self.says.as_ref());
+        let say = says.and_then(|says| says.get(self.said));
+        let speaks = says.is_some() && self.turns.step(seconds, shared.still, say.filter(|_| all));
         if !self.talks() {
             self.stood += ms;
         }
@@ -384,7 +382,7 @@ impl Ending {
             stage.out();
             self.told = true;
         }
-        stage.step(seconds, self.room(&zones), shared.still) || rises || blink != self.blinks()
+        stage.step(seconds, self.room(&zones), shared.still) || rises || speaks || blink != self.blinks()
     }
 
     /// Whether the sign that a tap goes on is there now.
@@ -394,15 +392,16 @@ impl Ending {
 
     /// Seconds until the next step is wanted.
     pub fn next(&self, shared: &Shared, stage: &Stage) -> Option<f64> {
-        if self.ms <= self.long() || !self.talks() && self.stood <= STAND || !self.turns.stands() {
+        if self.ms <= self.long() || !self.talks() && self.stood <= STAND {
             return Some(1.0 / 60.0);
         }
+        let speaks = self.says.as_ref().and_then(|_| self.turns.next(shared.still));
         let blink = (self.talks() && !shared.still).then(|| (BLINK - self.ms % BLINK) / 1000.0);
-        stage.next().into_iter().chain(blink).reduce(f64::min)
+        stage.next().into_iter().chain(blink).chain(speaks).reduce(f64::min)
     }
 
     /// All but the planet, over it.
-    pub fn draw(&self, picture: &mut Picture, zones: &Zones) {
+    pub fn draw(&mut self, picture: &mut Picture, zones: &Zones, still: bool) {
         let plan = self.plan(zones);
         let y = if zones.upright { zones.top + 2 } else { 10 };
         let line = self.line();
@@ -430,10 +429,10 @@ impl Ending {
         if let Some(says) = &self.says {
             let say = says.get(self.said);
             let who = say.map_or((Figure::GUIDE, Mood::Glad), |say| (say.who, say.mood));
-            self.turns.draw(picture, zones, who, false);
-            if let Some(say) = say.filter(|_| all && self.turns.stands()) {
-                let width = if zones.upright { zones.width - 6 - figure::left(say.who) } else { 204 };
-                figure::speech(picture, say, plan.low, width, self.blinks());
+            let (words, blinks) = (say.filter(|_| all && self.turns.stands()), self.blinks());
+            self.turns.draw(picture, zones, who, words, [false, still]);
+            if let Some(say) = words {
+                self.turns.say(picture, zones, say, true, blinks);
             }
         }
         for (i, (item, x, height)) in self.stands(zones).into_iter().enumerate() {
@@ -536,14 +535,22 @@ impl Ending {
                 // The first tap shows all at once and does nothing else.
                 self.ms = self.long() + 1.0;
                 self.turns.stand();
+                self.turns.tell();
                 if !self.talks() {
                     self.stood = STAND + 1.0;
                 }
                 return Ended::Held;
             }
+            if self.turns.tells() {
+                // On the last plate a tap on a column does what it says.
+                self.turns.tell();
+                if self.talks() || input == Input::Key(Key::Accept) {
+                    return Ended::Held;
+                }
+            }
             if self.talks() {
                 let says = self.says.iter().flatten().skip(self.said).take(2).collect::<Vec<_>>();
-                self.turns.next(says[0], says[1]);
+                self.turns.go_on(says[0], says[1]);
                 self.said += 1;
                 return Ended::Held;
             }
@@ -747,7 +754,7 @@ impl Place for Shown {
         if fresh {
             picture.tones.fill(Tone::Glacier);
             stage.draw(picture);
-            ending.draw(picture, &Zones::new(&shared.screen));
+            ending.draw(picture, &Zones::new(&shared.screen), shared.still);
         }
         Frame { fresh, next: ending.next(shared, stage), go: None::<Go> }
     }
@@ -980,25 +987,26 @@ mod tests {
         let zones = Zones::new(&PHONE);
         assert!(ending.controls(&zones).is_empty());
         ending.input(&mut shared, Input::Key(Key::Accept));
-        assert_eq!(ending.said(&zones).last().unwrap(), "Whin: Listen.");
+        assert_eq!(ending.said(&zones).last().unwrap(), "Ring: Listen.");
         ending.input(&mut shared, Input::Key(Key::Accept));
-        assert!(ending.said(&zones).last().unwrap().starts_with("Whin: All columns"));
+        assert!(ending.said(&zones).last().unwrap().starts_with("Ring: All columns"));
+        // The first one shows the letters that have not come yet.
+        assert_eq!(ending.input(&mut shared, Input::Key(Key::Accept)), Ended::Held);
         assert_eq!(ending.input(&mut shared, Input::Key(Key::Accept)), Ended::Go(Go::Title));
     }
 
     #[test]
-    fn whin_has_room_below_every_gift() {
+    fn the_words_have_room_below_every_gift() {
         for level in planets() {
             let ending = quick(level, level.gives.as_deref());
             assert!(ending.gift.is_some() || [34, 46].contains(&level.id), "{}", level.title);
-            for (screen, width) in [(PHONE, 199), (DESKTOP, 204)] {
-                let plan = ending.plan(&Zones::new(&screen));
+            for screen in [PHONE, DESKTOP] {
+                let zones = Zones::new(&screen);
+                let plan = ending.plan(&zones);
                 let gift = ending.gift.as_ref().map_or(PLATE, Gift::high);
                 for words in ending.says.iter().flatten() {
-                    // Lying, the name stands to the left of the gift.
-                    let name = if screen.width < screen.height { figure::ABOVE } else { 0 };
-                    let high = figure::high(&words.words, width) + name;
-                    assert!(plan.low - high >= plan.second + gift, "{}: {words:?}", level.title);
+                    let top = figure::place(&zones, words, true)[1] - figure::ABOVE;
+                    assert!(top >= plan.second + gift, "{}: {words:?}", level.title);
                 }
                 let lines = ending.gift.as_ref().map_or(0, |gift| text::rows(gift.line, plan.width - 74));
                 assert!(lines <= 2, "{}", level.title);

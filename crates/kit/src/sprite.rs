@@ -9,7 +9,7 @@ use crate::{Picture, Tone};
 pub enum Sheet {
     Letters,
     LettersBig,
-    /// What stands on a column besides tiles and units: Whin, the towers, the tops of the skills.
+    /// What stands on a column besides tiles and units: the towers, the tops of the skills.
     Figures,
     Signs,
     SignsBig,
