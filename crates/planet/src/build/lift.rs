@@ -77,6 +77,9 @@ pub fn lift(mesh: &mut Mesh, tiles: &[Tile]) {
         .iter_mut()
         .map(|pane| (&mut pane.at, pane.tile))
         .chain(mesh.stamps.iter_mut().map(|stamp| (&mut stamp.at, stamp.tile)))
+        .chain(
+            mesh.heads.iter_mut().flat_map(|head| [(&mut head.feet, head.tile), (&mut head.neck, head.tile)]),
+        )
     {
         if let Some((up, _)) = way(tile) {
             *at = *at + up;

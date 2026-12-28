@@ -102,7 +102,8 @@ impl Squads {
             let north = (2.25 - f64::from(rank) - 0.5 * f64::from(side % 2)) * APART[1];
             let [east, north] = [EAST + east, north].map(f64::to_radians);
             let place: Point3 = [north.cos() * east.sin(), north.sin(), north.cos() * east.cos()];
-            let unit = Some(Unit { rank, pose: Pose::Ready(0) });
+            let pose = if (side + rank) % 2 == 0 { Pose::Done } else { Pose::Ready(0) };
+            let unit = Some(Unit { rank, pose });
             stands[tile_at(&tiles, place, None).id] = Stand { kind: Kind::Empty, side, unit };
         }
         Self { globe: Globe::of(N, stands, Races::default()).with_squads(), zoom }

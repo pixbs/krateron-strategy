@@ -96,3 +96,25 @@ fn the_figures_of_a_squad_keep_their_shape_while_the_planet_turns() {
     let share = changed as f64 / last.len() as f64 / f64::from(STEPS);
     assert!(share < 0.0045, "{share:.4} of the pixels change with each step");
 }
+
+#[test]
+fn the_heads_of_a_squad_are_whole_on_every_camera() {
+    const FRAME: Frame = Frame { width: 260, height: 563, above: 0., below: 0., point: 2. };
+    let tiles = open(4).tiles;
+    let front = tiles.iter().max_by(|a, b| a.ground.up[2].total_cmp(&b.ground.up[2])).unwrap().id;
+    let mut globes = [Pose::Done, Pose::Out { done: true }].map(|pose| {
+        let mut stands = vec![Stand { kind: Kind::Empty, side: 0, unit: None }; 162];
+        stands[front] = Stand { kind: Kind::Empty, side: 1, unit: Some(Unit { rank: 3, pose }) };
+        Globe::of(4, stands, Races::default()).with_squads()
+    });
+    // none of the three stands before another here
+    for (lon, lat) in [(0., 0.), (-25., 0.), (25., 0.), (0., -25.), (0., 20.)] {
+        for zoom in [0., 0.5, 1.] {
+            let view = View { lon, lat, zoom };
+            let [done, fallen] = globes.each_mut().map(|globe| globe.paint(view, FRAME, 0., false, true));
+            // nothing but the heads differs, and no pixel of a fallen one has a tone of the other
+            let head = done.tones.iter().zip(&fallen.tones).filter(|(a, b)| a != b).count();
+            assert_eq!(head, 3 * 37, "from {lon} {lat}, zoom {zoom}");
+        }
+    }
+}

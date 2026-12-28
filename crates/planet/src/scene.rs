@@ -182,6 +182,31 @@ pub struct Stamp {
     pub sizes: [&'static Drawing; 3],
 }
 
+/// What the head of a figure tells about it.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum State {
+    Ready,
+    Done,
+    Fallen,
+}
+
+/// The head of a figure of a squad: a disc of whole pixels that always turns to the viewer, with a line for each rank.
+#[derive(Clone, Copy, Debug)]
+pub struct Head {
+    /// The place of his feet, as `mid` of his faces.
+    pub feet: Vec3,
+    /// The end of his neck, where the lowest pixel sits.
+    pub neck: Vec3,
+    pub tile: u16,
+    pub rank: u8,
+    pub state: State,
+}
+
+impl Head {
+    /// In units.
+    pub(crate) const RADIUS: f32 = 1.12;
+}
+
 #[derive(Clone, Debug, Default)]
 pub struct Mesh {
     pub points: Vec<Point>,
@@ -189,6 +214,7 @@ pub struct Mesh {
     pub lines: Vec<Line>,
     pub panes: Vec<Pane>,
     pub stamps: Vec<Stamp>,
+    pub heads: Vec<Head>,
 }
 
 #[derive(Clone, Copy, Debug)]

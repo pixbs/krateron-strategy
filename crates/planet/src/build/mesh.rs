@@ -5,7 +5,7 @@ use std::collections::HashMap;
 use super::materials::Stuff;
 use super::sphere::{Ground, Point2, Point3, Tile, add, length, mul, sub, unit};
 use super::world::small;
-use crate::{Colour, Drawing, Face, Joints, Line, Mesh, Only, Pane, Point, Stamp, Vec3};
+use crate::{Colour, Drawing, Face, Head, Joints, Line, Mesh, Only, Pane, Point, Stamp, State, Vec3};
 
 /// More about a face, above all about a top.
 #[derive(Clone, Copy, Debug, Default)]
@@ -201,6 +201,12 @@ impl Maker {
         self.mesh.stamps.push(Stamp { at, tile: self.tile, sizes });
     }
 
+    /// The head of a figure with its feet at a place of the ground, on a neck that ends so high above them.
+    pub fn head(&mut self, [x, y]: Point2, neck: f64, rank: u8, state: State) {
+        let [feet, neck] = [0., neck].map(|z| small(self.ground.at([x, y, z])));
+        self.mesh.heads.push(Head { feet, neck, tile: self.tile, rank, state });
+    }
+
     /// A direction in the frame of the tile as one in space.
     fn turned(&self, [x, y, z]: Point3) -> Point3 {
         unit(add(add(mul(self.ground.x, x), mul(self.ground.y, y)), mul(self.ground.up, z)))
@@ -220,4 +226,5 @@ fn append(to: &mut Mesh, piece: &Mesh) {
     to.lines.extend_from_slice(&piece.lines);
     to.panes.extend_from_slice(&piece.panes);
     to.stamps.extend_from_slice(&piece.stamps);
+    to.heads.extend_from_slice(&piece.heads);
 }
