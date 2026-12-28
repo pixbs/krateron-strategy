@@ -12,14 +12,16 @@ const EVENTS: usize = 2;
 /// How much higher or lower in percent the sounds of a touch come, one after the other.
 const PITCHES: [i8; 9] = [0, 3, -4, 5, -2, 2, -5, 4, -3];
 /// Who has a voice, its name in the files, and how many notes it has, from low to high.
-const VOICES: [(Who, &str, u8); 5] = [
+const VOICES: [(Who, &str, u8); 6] = [
     (Who::Ring, "ring", HEIGHTS),
     (Who::Hood, "hood", HEIGHTS),
     (Who::Pilot, "pilot", HEIGHTS + 1),
     (Who::Siren, "siren", 2 * HEIGHTS),
     (Who::Knight, "knight", HEIGHTS),
+    (Who::Lid, "lid", 14),
 ];
-/// How many heights a voice has. The siren has each twice: it glides down, and up.
+/// How many heights a voice has. The siren has each twice: it glides down, and up. The machine has two tones for
+/// seven of its own.
 const HEIGHTS: u8 = 12;
 /// The key of the radio, the last note of the pilot.
 const CLICK: u8 = HEIGHTS;
@@ -144,6 +146,10 @@ fn note(who: Who, mood: Mood, text: &str, index: usize) -> Option<Sound> {
     if who == Who::Pilot && (index == 0 || index + 1 == text.chars().count()) {
         return Some(Sound::Voice(who, CLICK));
     }
+    if who == Who::Lid {
+        let word = text.chars().take(index).filter(|is| *is == ' ').count();
+        return letter.is_ascii_alphanumeric().then(|| Sound::Voice(who, flat(mood, letter, word)));
+    }
     let own = LETTERS.get((letter as usize).wrapping_sub('a' as usize))? - b'0';
     if !"aeiouy".contains(letter) && !index.is_multiple_of(3) {
         return None;
@@ -170,6 +176,22 @@ fn note(who: Who, mood: Mood, text: &str, index: usize) -> Option<Sound> {
     let note = note.clamp(0, i32::from(HEIGHTS) - 1) as u8;
     let rises = who == Who::Siren && !matches!(mood, Mood::Low | Mood::Worried | Mood::Angry);
     Some(Sound::Voice(who, if rises { note + HEIGHTS } else { note }))
+}
+
+/// A machine knows two tones in each mood, one for vowels and one for the rest: no rise and no fall.
+fn flat(mood: Mood, letter: char, word: usize) -> u8 {
+    let height = match mood {
+        Mood::Low => 0,
+        Mood::Angry => 1,
+        Mood::Thinking => 2,
+        Mood::Calm => 3,
+        Mood::Worried => 4,
+        Mood::Glad => 5,
+        Mood::Surprised => 6,
+        // Up and down from word to word.
+        Mood::Alarm => [4, 6][word % 2],
+    };
+    height * 2 + u8::from("aeiouy".contains(letter))
 }
 
 impl Output {
@@ -281,6 +303,23 @@ mod tests {
         let note = |mood| super::note(Who::Siren, mood, "a", 0);
         assert_eq!(note(Mood::Calm), Some(Sound::Voice(Who::Siren, 16)));
         assert_eq!(note(Mood::Low), Some(Sound::Voice(Who::Siren, 0)));
+    }
+
+    #[test]
+    fn the_machine_has_two_tones_and_no_more() {
+        let text = "Weed on field 12.";
+        let tones = |mood| {
+            let mut tones: Vec<_> = (0..text.len())
+                .filter_map(|at| super::note(Who::Lid, mood, text, at))
+                .map(Sound::name)
+                .collect();
+            assert_eq!(tones.len(), 13);
+            tones.sort();
+            tones.dedup();
+            tones
+        };
+        assert_eq!(tones(Mood::Calm), ["voice-lid-7", "voice-lid-8"]);
+        assert_eq!(tones(Mood::Low), ["voice-lid-1", "voice-lid-2"]);
     }
 
     #[test]
