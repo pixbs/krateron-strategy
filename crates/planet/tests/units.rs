@@ -1,4 +1,4 @@
-//! The large drawings of units, squads, and the ticks between white tiles.
+//! Squads, and the ticks between white tiles.
 
 #[allow(dead_code)]
 mod load;
@@ -7,46 +7,17 @@ use std::collections::HashSet;
 
 use planet::build::acts::Acts;
 use planet::build::mesh::Maker;
+use planet::build::moving::Move;
 use planet::build::sphere::{Point2, Point3, dot, sides, sphere, sub};
 use planet::build::ticks::ticks;
-use planet::build::units::{settle, squad, squads, units};
+use planet::build::units::{settle, squad, squads};
 use planet::build::world::{Kind, Pose, Race, Races, Stand, Unit, World};
 use planet::build::{city, panels, spires, tower};
-use planet::{Colour, Drawing, Frame, Globe, Only, View};
+use planet::{Frame, Globe, Only, View};
 
 fn open(n: usize) -> World {
     let file = format!("{}/tests/scenes/{n}.state", env!("CARGO_MANIFEST_DIR"));
     load::state(&std::fs::read_to_string(file).unwrap())
-}
-
-/// The large drawing.
-fn large(world: &mut World, rank: u8, pose: Pose) -> &'static Drawing {
-    world.sites.iter_mut().for_each(|site| site.unit = None);
-    world.sites[0].unit = Some(Unit { rank, pose });
-    let mut maker = Maker::default();
-    units(world, &mut maker);
-    maker.mesh.stamps[0].sizes[0]
-}
-
-/// Its pixels of light, right of and above the feet.
-fn light(drawing: &Drawing) -> Vec<[i32; 2]> {
-    let lit = drawing.pixels.iter().enumerate().filter(|(_, pixel)| **pixel == Some(Colour::Owner));
-    let [x, y] = drawing.from;
-    lit.map(|(i, _)| [x + (i % drawing.width) as i32, y - (i / drawing.width) as i32]).collect()
-}
-
-#[test]
-fn the_rock_keeps_its_place_while_the_needles_walk() {
-    let mut world = open(3);
-    for rank in 1..=3 {
-        let stands = light(large(&mut world, rank, Pose::Ready(0)));
-        for picture in 0..6 {
-            let rise = i32::from(picture % 3 == 1);
-            let raised: Vec<_> = stands.iter().map(|[x, y]| [*x, y + rise]).collect();
-            let walks = light(large(&mut world, rank, Pose::Walking(picture)));
-            assert_eq!(walks, raised, "rank {rank}, picture {picture}");
-        }
-    }
 }
 
 #[test]
@@ -74,8 +45,8 @@ fn the_figures_of_a_squad_keep_their_shape_while_the_planet_turns() {
     const STEPS: i32 = 56;
     let mut stands = vec![Stand { kind: Kind::Empty, side: 0, unit: None }; 162];
     let front = open(4).tiles.iter().max_by(|a, b| a.ground.up[2].total_cmp(&b.ground.up[2])).unwrap().id;
-    stands[front] = Stand { kind: Kind::Empty, side: 1, unit: Some(Unit { rank: 1, pose: Pose::Ready(0) }) };
-    let mut globe = Globe::of(4, stands, Races::default()).with_squads();
+    stands[front] = Stand { kind: Kind::Empty, side: 1, unit: Some(Unit { rank: 1, pose: Pose::Ready }) };
+    let mut globe = Globe::of(4, stands, Races::default());
     // its pixels, counted from the middle of its tile, which lies far from the middle of the picture
     let mut shape = |step: i32| {
         let view = View { lon: f64::from(step) * 0.1 - 18.8, lat: -48., zoom: 1. };
@@ -107,10 +78,10 @@ fn the_heads_of_a_squad_are_whole_on_every_camera() {
     const FRAME: Frame = Frame { width: 260, height: 563, above: 0., below: 0., point: 2. };
     let tiles = open(4).tiles;
     let front = tiles.iter().max_by(|a, b| a.ground.up[2].total_cmp(&b.ground.up[2])).unwrap().id;
-    let mut globes = [Pose::Ready(0), Pose::Out { done: false, picture: 2 }].map(|pose| {
+    let mut globes = [Pose::Ready, Pose::Out { done: false, picture: 2 }].map(|pose| {
         let mut stands = vec![Stand { kind: Kind::Empty, side: 0, unit: None }; 162];
         stands[front] = Stand { kind: Kind::Empty, side: 1, unit: Some(Unit { rank: 3, pose }) };
-        Globe::of(4, stands, Races::default()).with_squads()
+        Globe::of(4, stands, Races::default())
     });
     // none of the three stands before another here
     for (lon, lat) in [(0., 0.), (-25., 0.), (25., 0.), (0., -25.), (0., 20.)] {
@@ -119,7 +90,8 @@ fn the_heads_of_a_squad_are_whole_on_every_camera() {
             let [ready, fallen] = globes.each_mut().map(|globe| globe.paint(view, FRAME, 0., false, true));
             // nothing but the heads differs, and no pixel of a fallen one has a tone of the other
             let head = ready.tones.iter().zip(&fallen.tones).filter(|(a, b)| a != b).count();
-            assert_eq!(head, 3 * 37, "from {lon} {lat}, zoom {zoom}");
+            // where the line of the realm passes behind one it has an edge
+            assert!((3 * 37..3 * 40).contains(&head), "from {lon} {lat}, zoom {zoom}: {head}");
         }
     }
 }
@@ -136,7 +108,7 @@ fn town(n: usize, kinds: &[Kind], races: Races, alone: bool) -> (World, Maker) {
             stands[tile.id] = Stand { kind, side, unit: None };
             next += 1;
         }
-        stands[tile.id].unit = Some(Unit { rank: 3, pose: Pose::Ready(0) });
+        stands[tile.id].unit = Some(Unit { rank: 3, pose: Pose::Ready });
     }
     let (mut world, mut maker) = (World::of(n, &stands, races), Maker::default());
     city::build(&world, &mut maker);
@@ -268,14 +240,14 @@ fn a_squad_moves_over_ground_that_is_not_drawn_again() {
         let stand = |(id, _)| Stand { kind: Kind::Empty, side: 1, unit: unit(id) };
         state.tiles.iter().enumerate().map(stand).collect()
     };
-    let globe = |pose| Globe::of(4, with(pose), Races::default()).with_squads();
-    let mut moves = globe(Pose::Ready(0));
+    let globe = |pose| Globe::of(4, with(pose), Races::default());
+    let mut moves = globe(Pose::Ready);
     let paint = |globe: &mut Globe, time: f32| globe.paint(VIEW, FRAME, time, true, false);
     let mut shown = Vec::new();
     for beat in 0..84 {
         let time = beat as f32 / 12.;
         let now = paint(&mut moves, time);
-        assert!(now == paint(&mut globe(Pose::Ready(0)), time), "picture {beat} is that of a new planet");
+        assert!(now == paint(&mut globe(Pose::Ready), time), "picture {beat} is that of a new planet");
         shown.push(now);
     }
     assert!(shown.windows(2).filter(|two| two[0] != two[1]).count() > 40);
@@ -283,15 +255,34 @@ fn a_squad_moves_over_ground_that_is_not_drawn_again() {
     // on his knees half a second later, and at once if nothing may move
     let still = |globe: &mut Globe| globe.paint(VIEW, FRAME, 0., true, true);
     let done = still(&mut globe(Pose::Done));
-    let ready = still(&mut globe(Pose::Ready(0)));
+    let ready = still(&mut globe(Pose::Ready));
     moves.show(with(Pose::Done), Default::default());
     let kneels = (0..12).find(|beat| {
         let time = 8. + *beat as f32 / 12.;
         paint(&mut moves, time) == paint(&mut globe(Pose::Done), time)
     });
     assert!(matches!(kneels, Some(8..=10)), "{kneels:?}");
-    moves.show(with(Pose::Ready(0)), Default::default());
+    moves.show(with(Pose::Ready), Default::default());
     assert!(still(&mut moves) == ready);
     moves.show(with(Pose::Done), Default::default());
     assert!(still(&mut moves) == done);
+}
+
+#[test]
+fn a_head_is_seen_on_land_that_is_just_taken() {
+    const FRAME: Frame = Frame { width: 260, height: 563, above: 0., below: 0., point: 2. };
+    let tiles = open(4).tiles;
+    let front = tiles.iter().max_by(|a, b| a.ground.up[2].total_cmp(&b.ground.up[2])).unwrap().id;
+    let mut stands = vec![Stand { kind: Kind::Empty, side: 0, unit: None }; 162];
+    stands[front] = Stand { kind: Kind::Empty, side: 1, unit: Some(Unit { rank: 1, pose: Pose::Ready }) };
+    let mut globe = Globe::of(4, stands.clone(), Races::default());
+    globe.play(stands, Default::default(), vec![Move::Claim { at: front, share: 1. }]);
+    let view = View { lon: 0., lat: 0., zoom: 1. };
+    let picture = globe.paint(view, FRAME, 0., false, true);
+    let [x, y] = globe.top(front).unwrap();
+    // the topmost head, over which there is nothing but red
+    let above =
+        (y - 2..=y).flat_map(|y| (x - 30..=x + 30).map(move |x| y as usize * picture.width + x as usize));
+    let edge = above.filter(|i| picture.tones[*i] == kit::Tone::Night).count();
+    assert!(edge >= 3, "{edge} pixels");
 }

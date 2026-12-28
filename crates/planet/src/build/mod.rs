@@ -40,8 +40,6 @@ pub struct Globe {
     races: Races,
     marks: Marks,
     moves: Vec<Move>,
-    /// Units are squads, not striders.
-    squads: bool,
     acts: Acts,
     /// How they stand in the last picture.
     stances: Vec<(usize, u8, [Stance; 3])>,
@@ -103,11 +101,6 @@ impl Globe {
         globe
     }
 
-    /// The same with squads for units.
-    pub fn with_squads(self) -> Self {
-        Self { squads: true, ..self }
-    }
-
     /// A planet nobody has seen yet: dark, nothing but its tiles.
     pub fn closed(n: usize) -> Self {
         let tiles = 10 * n * n + 2;
@@ -135,7 +128,6 @@ impl Globe {
             races: Races::default(),
             marks: Marks::default(),
             moves: Vec::new(),
-            squads: false,
             acts: Acts::default(),
             stances: Vec::new(),
             passing: false,
@@ -173,7 +165,7 @@ impl Globe {
         let below = |s: &Stand| (s.kind, s.side);
         let same = stands.iter().map(below).eq(self.stands.iter().map(below)) && (passing || !self.passing);
         self.acts.change([&self.stands, &stands], &moves);
-        for step in self.moves.iter().filter(|_| self.squads) {
+        for step in &self.moves {
             if let Move::Walk { way, rank, goes, .. } = step
                 && let Some(to) = way.last()
                 && stands[*to].unit.is_some()
@@ -271,10 +263,7 @@ impl Globe {
         let same = !std::mem::take(&mut self.changed)
             && self.scale == Some(camera.scale)
             && self.camera.as_ref() == Some(&camera);
-        let stances = match self.squads {
-            true => self.acts.stances(&self.world, (!still).then_some(time)),
-            false => Vec::new(),
-        };
+        let stances = self.acts.stances(&self.world, (!still).then_some(time));
         let fresh = match (same, stances == self.stances) {
             (false, _) => Fresh::All,
             (true, false) => Fresh::Figures,
@@ -287,10 +276,7 @@ impl Globe {
             let claimed = |step: &Move| if let Move::Claim { at, .. } = step { Some(*at) } else { None };
             let open: Vec<usize> = self.moves.iter().filter_map(claimed).collect();
             marks(&self.world, &mut self.top, &self.marks, camera.scale.into(), &open);
-            if !self.squads {
-                units::units(&self.world, &mut self.top);
-            }
-            moving::top(&self.world, &mut self.top, &self.moves, camera.right, self.squads);
+            moving::top(&self.world, &mut self.top, &self.moves);
             units::squads(&self.world, &mut self.top, &self.stances);
             lift::lift(&mut self.top.mesh, &self.planet.tiles);
         }
@@ -345,7 +331,6 @@ impl Globe {
     /// The highest pixel of what stands on a tile: of its unit first, for that is what one looks for.
     pub fn top(&self, id: usize) -> Option<[i32; 2]> {
         let camera = self.camera.as_ref()?;
-        let (size, times) = (camera.size, camera.times());
         if let Some((_, rank, stances)) = self.stances.iter().find(|(at, ..)| *at == id) {
             let tops = units::tops(&self.world, id, *rank, stances);
             let place = |[x, y, z]: Point3| self.pixel(id, [x, y, z * f64::from(camera.big())]);
@@ -357,9 +342,6 @@ impl Globe {
             // a head is a disc in the picture, from wherever one looks
             let heads = heads.iter().map(|[_, y]| y - camera.head().ceil() as i32);
             return Some([x, heads.chain(spears.iter().map(|[_, y]| *y)).min()?]);
-        }
-        if let Some(([x, y], above)) = units::head(&self.world, id, size) {
-            return self.pixel(id, [x, y, 0.]).map(|[x, y]| [x, y - (above + 1) * times + 1]);
         }
         let [x, y] = self.at(id, LOW)?;
         if !tall(self.world.sites[id].kind) {

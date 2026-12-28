@@ -27,8 +27,8 @@ The same everywhere. Each has motion or shape, never colour alone. **What can be
 
 | Signal | Looks like | Means |
 |---|---|---|
-| Ready | The unit stands high on its needles, a stone of light hops over it. Over a base that can buy, ore hops | This can do something useful now |
-| Done | It sits on its knees and is still, only the foot of its light burns | Nothing more this turn |
+| Ready | The squad stands, breathes and looks around, a stone of light hops over it. Over a base that can buy, ore hops | This can do something useful now |
+| Done | All three are on their knees and still, their heads are dark, only the lines of the rank burn | Nothing more this turn |
 | Raised | The tile stands up on walls of basalt, with a rim in the side's colour | Tap here and it is yours |
 | Sight | Raised, and six ticks run from its edges inward. The sign of a target hops over it | Tap here and something of the rival is gone |
 | Frame | The six corners of the tile in shade | Own land: the unit can walk here |
@@ -81,7 +81,7 @@ One camera for every planet. Fixed by pictures, not by numbers.
 | Height | Straight above the middle of the ball, from far to near. Nearer only makes the planet larger, nothing tilts. What a finger or the wheel holds stays under it |
 | Whole | The ball and what stands on it fill 92 % of the free width or height, whichever is less |
 | Near | 3 pixels of the picture to a unit of ground. A tile is about 62 wide: 93 CSS pixels on a phone, 186 on a desktop. At least 1.5 times nearer than the whole planet |
-| The nearest | 9 pixels to a unit, three times nearer than Near. Each pixel of a unit's largest drawing becomes a square of 2 or 3 |
+| The nearest | 9 pixels to a unit, three times nearer than Near. |
 | Lens | 25°, as before |
 
 Until 2026-12-27 a match was played at Near from 62° above the ground. The approved interface shows the whole ball in the middle, so the tilt went. The 30° are `RISES` in `crates/planet/src/camera.rs`; 0 keeps the middle of the ball in the middle.
@@ -392,7 +392,7 @@ In the pause, and from the map. One page for each thing: a small real scene that
 |---|---|---|
 | Land | A unit takes one tile a turn, beside your land. On the way it walks up to 4 tiles through your own. | First steps |
 | Ore | Your base gives 1 ore a turn, a drill 2. Everything costs more, the more of it you have. | First steps |
-| Units | Rank 1, one pipe, takes empty land, a rival's too. Rank 2, two pipes, takes rank 1, drills and bases. Rank 3 takes towers too, and every unit. | First steps |
+| Units | Rank 1, one line, takes empty land, a rival's too. Rank 2, two lines, takes rank 1, drills and bases. Rank 3 takes towers too, and every unit. | First steps |
 | Energy | A free tile gives 1, panels give 2. Units eat 1 or 2, a drill 3. Too little, and units go dark. | The closed gate |
 | Skills | A planet you win gives a skill for good. In a match you pay ore to learn it. Each one makes the next dearer. | The closed gate |
 | Bases | Rank 2 can take a base. A new one is founded where a tile is free. Land that is cut off founds its own. | The other leader |

@@ -411,7 +411,8 @@ fn way(state: &State, from: TileId, to: TileId, side: Side) -> Vec<TileId> {
     let mut last = HashMap::from([(from, from)]);
     let mut edge = vec![from];
     let mut shores = vec![from];
-    for _ in 0..STEPS {
+    // so many through its own land, and one out of it
+    for _ in 0..=STEPS {
         for at in std::mem::take(&mut edge) {
             for near in neighbours(state.n, at) {
                 if !last.contains_key(near) && (*near == to || state.tiles[*near].side == Some(side)) {

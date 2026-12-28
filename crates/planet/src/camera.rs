@@ -14,11 +14,6 @@ const AIR: f64 = 9.;
 /// From so many pixels per unit the near drawing starts, and it stays until they fall below the second number.
 const FINE: [f64; 2] = [1.3, 1.2];
 const FIRST: [f64; 2] = [1.8, 1.62];
-/// The same for the large drawings of units, and from where their near ones start.
-const LARGE: [f64; 2] = [2.7, 2.5];
-const CLOSE: f64 = 1.4;
-/// The large ones are drawn for so many pixels per unit.
-const LARGEST: f32 = 3.2;
 /// Near is at least so many times nearer than the whole planet, and the nearest view so many times nearer than Near.
 const STEP: f64 = 1.5;
 const NEAREST: f64 = 3.;
@@ -125,8 +120,6 @@ pub struct Camera {
     pub scale: f32,
     /// Whether this is near enough for the near drawing.
     pub near: bool,
-    /// Which drawing of a unit is seen: 0 the large one, 1 the near one, 2 the far one.
-    pub size: usize,
     pub(crate) upright: f32,
     pub(crate) net: f32,
     pub width: usize,
@@ -199,21 +192,11 @@ impl Camera {
             stride,
             scale: scale as f32,
             near: scale >= fine[usize::from(last.is_some_and(|c| c.near))],
-            size: match scale {
-                s if s >= LARGE[usize::from(last.is_some_and(|c| c.size == 0))] => 0,
-                s if s >= CLOSE => 1,
-                _ => 2,
-            },
             upright: (((1. - k) * 3.).clamp(0., 1.) * 0.75) as f32,
             net: (1. - THIN * gone) as f32,
             width: frame.width,
             height: frame.height,
         }
-    }
-
-    /// Nearer than the largest drawing of a unit each of its pixels becomes a square of so many.
-    pub(crate) fn times(&self) -> i32 {
-        if self.size == 0 { ((self.scale / LARGEST + 0.5) as i32).clamp(1, 3) } else { 1 }
     }
 
     /// The pixel of a place, counted from the lower left, and one over its distance.

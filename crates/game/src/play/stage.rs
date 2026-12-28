@@ -663,7 +663,7 @@ fn stand(state: &State, id: TileId) -> Stand {
         Cover::Tower => Kind::Tower { high: false },
         Cover::High => Kind::Tower { high: true },
     };
-    let pose = |acted| if acted { Pose::Done } else { Pose::Ready(0) };
+    let pose = |acted| if acted { Pose::Done } else { Pose::Ready };
     let unit = tile.unit.map(|unit| Unit { rank: unit.rank as u8, pose: pose(unit.acted) });
     // A unit shows the colour of its tile; it always stands on land of its own side.
     Stand { kind, side: tile.side.map_or(0, |side| side as u8 + 1), unit }

@@ -1,10 +1,10 @@
-// main.js: SPIKE. Draws a state and draws it again whenever it changes. ?demo=2..12 &family=e-stacks &zoom=0..1 &lon= &lat=
+// main.js: SPIKE. Draws a state and draws it again whenever it changes. ?demo=2..12 &zoom=0..1 &lon= &lat=
 (() => {
 const Planet = globalThis.Planet, canvas = document.getElementById("planet"), ask = new URLSearchParams(location.search), get = f => Planet.data?.[f] ? Promise.resolve(Planet.data[f]) : fetch(f).then(r => r.ok ? r.json() : null).catch(() => null);
 let engine = null; try { engine = Planet.engine(canvas); } catch (e) { console.warn(e.message); }
 if (!engine) { document.body.classList.add("without"); return; }
 const still = matchMedia("(prefers-reduced-motion: reduce)"), mesh = new Planet.Mesh(), top = new Planet.Mesh(), still_ = new Planet.Mesh(); let coast = "", ice = null;
-let controls = null, last = 0, picture = 0, shown = "", held = false, kit, family, world, state, marks = {};
+let controls = null, last = 0, picture = 0, shown = "", held = false, kit, world, state, marks = {};
 const clear = m => m.clear();
 
 /** The whole planet from a state. Gives the milliseconds of each part. */
@@ -18,8 +18,8 @@ Planet.setState = next => {
   clock("sea", () => { if (now !== coast) { coast = now; clear(still_); Planet.water(world, still_); Planet.sea(world, still_); ice = world.tiles.map(t => !!t.ice); engine.loadStill(still_, world); } else world.tiles.forEach((t, i) => { t.ice = ice[i]; }); });
   clock("upload", () => engine.load(mesh, world, true)); times.top = Planet.setMarks(marks); times.all = +(performance.now() - begin).toFixed(1); times.triangles = mesh.n/3; return Planet.times = times;
 };
-/** Units, borders and marks only. */
-Planet.setMarks = next => { const t = performance.now(); marks = next || {}; clear(top); Planet.borders(world, top); Planet.marks(world, top, marks); Planet.units(world, top, family); engine.loadTop(top, world); return +(performance.now() - t).toFixed(1); };
+/** Borders and marks only. */
+Planet.setMarks = next => { const t = performance.now(); marks = next || {}; clear(top); Planet.borders(world, top); Planet.marks(world, top, marks); engine.loadTop(top, world); return +(performance.now() - t).toFixed(1); };
 Planet.show = ({time, ...view} = {}) => { held = true; engine.moving = false; Object.assign(engine.view, view); if (time !== undefined) engine.time = time; engine.draw(); };
 Planet.current = engine; Planet.meshes = {mesh, top, still: still_}; Planet.forget = () => { mesh.kept = new Map(); coast = ""; }; Planet.now = () => ({state, world, marks});
 /** A tap on a tile: with a unit it is chosen, on a tile in reach the unit goes there and takes it. */
@@ -42,7 +42,7 @@ function go() {
   addEventListener("resize", redraw); new ResizeObserver(redraw).observe(canvas); requestAnimationFrame(t => { last = t; frame(t); });
 }
 (async () => {
-  [kit, family] = await Promise.all([get("kit.json"), get("units-" + (ask.get("family") || "e-stacks") + ".json")]);
+  kit = await get("kit.json");
   Planet.kit = kit; Planet.setState(Planet.demo(+ask.get("demo") || 2)); const v = {...world.start, zoom: 0}; for (const k of ["lon", "lat", "zoom"]) if (ask.has(k)) v[k] = +ask.get(k); Object.assign(engine.view, v); insets(); engine.draw(); go(); Planet.ready = true;
 })();
 })();

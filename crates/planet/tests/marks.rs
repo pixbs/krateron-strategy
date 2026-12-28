@@ -5,8 +5,7 @@ mod load;
 
 use planet::build::marks::{Marks, marks};
 use planet::build::mesh::Maker;
-use planet::build::units::units;
-use planet::build::world::{Kind, Pose, Site, Stand, Unit, World};
+use planet::build::world::{Kind, Site, Stand, World};
 use planet::{Frame, Globe, Line, View};
 
 fn open(n: usize) -> (World, load::World) {
@@ -32,20 +31,6 @@ fn borders_equal_the_original_but_for_the_cuts() {
                 assert!(a.tile == b.tile && apart.iter().all(|d| *d < 1e-3), "n = {n}: {a:?}, {b:?}");
             }
         }
-    }
-}
-
-#[test]
-fn every_rank_has_every_pose_on_every_kind_of_tile() {
-    let (mut world, _) = open(6);
-    let poses = (0..2).map(Pose::Ready).chain([Pose::Done]).chain((0..6).map(Pose::Walking));
-    for (rank, pose) in (1..=3).flat_map(|rank| poses.clone().map(move |pose| (rank, pose))) {
-        for site in world.sites.iter_mut().filter(|site| site.kind != Kind::Sea) {
-            site.unit = Some(Unit { rank, pose });
-        }
-        let mut maker = Maker::default();
-        units(&world, &mut maker);
-        assert_eq!(maker.mesh.stamps.len(), world.sites.iter().filter(|s| s.kind != Kind::Sea).count());
     }
 }
 
@@ -120,7 +105,10 @@ fn what_is_closed_or_only_walked_on_stays_down() {
 
 #[test]
 fn it_rises_in_two_steps_and_falls_at_once() {
-    let (_, stands, mut globe) = globe(3);
+    let (_, mut stands, mut globe) = globe(3);
+    // a squad breathes, but not with less motion
+    stands.iter_mut().for_each(|stand| stand.unit = None);
+    globe.show(stands.clone(), Marks::default());
     let id = stands.iter().position(|stand| stand.kind == Kind::Empty).unwrap();
     let view = above(&globe, id);
     let marks = Marks { hits: vec![id], side: 1, ..Marks::default() };

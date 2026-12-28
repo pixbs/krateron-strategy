@@ -97,8 +97,8 @@ pub(crate) fn open(name: &str) -> Option<Box<dyn Place>> {
 const EAST: f64 = 4.85;
 const SOUTH: [f64; 2] = [-14., -32.];
 
-/// Squads on four tiles in a row and three rows, the first one behind, in the colours of all sides from the left. A match
-/// still has striders. A tap lets those kneel who stand, and the others get up.
+/// Squads on four tiles in a row and three rows, the first one behind, in the colours of all sides from the left. A tap
+/// lets those kneel who stand, and the others get up.
 struct Squads {
     globe: Globe,
     stands: Vec<Stand>,
@@ -113,7 +113,7 @@ const BUILT: Rows = [-3., 14.];
 
 /// The three ranks, every other one done.
 fn open_land(side: u8, row: u8) -> (Kind, Unit) {
-    let pose = if (side + row).is_multiple_of(2) { Pose::Done } else { Pose::Ready(0) };
+    let pose = if (side + row).is_multiple_of(2) { Pose::Done } else { Pose::Ready };
     (Kind::Empty, Unit { rank: row, pose })
 }
 
@@ -125,7 +125,7 @@ fn built(side: u8, row: u8) -> (Kind, Unit) {
         [Kind::Tower { high: false }, Kind::Tower { high: true }],
     ];
     let rank = if side % 2 == 1 { 1 } else { 3 };
-    (rows[usize::from(row - 1)][usize::from((side - 1) / 2)], Unit { rank, pose: Pose::Ready(0) })
+    (rows[usize::from(row - 1)][usize::from((side - 1) / 2)], Unit { rank, pose: Pose::Ready })
 }
 
 impl Squads {
@@ -144,7 +144,7 @@ impl Squads {
             let (kind, unit) = on(side, row);
             stands[tile_at(&tiles, place, None).id] = Stand { kind, side, unit: Some(unit) };
         }
-        let globe = Globe::of(N, stands.clone(), Races::default()).with_squads();
+        let globe = Globe::of(N, stands.clone(), Races::default());
         Self { globe, stands, zoom, time: 0. }
     }
 }
@@ -153,7 +153,7 @@ impl Place for Squads {
     fn input(&mut self, _shared: &mut Shared, input: Input) {
         if let Input::Release { .. } = input {
             for unit in self.stands.iter_mut().filter_map(|stand| stand.unit.as_mut()) {
-                unit.pose = if unit.pose == Pose::Done { Pose::Ready(0) } else { Pose::Done };
+                unit.pose = if unit.pose == Pose::Done { Pose::Ready } else { Pose::Done };
             }
             self.globe.show(self.stands.clone(), Marks::default());
         }
@@ -211,7 +211,7 @@ fn strips(picture: &mut Picture, all: &[Strip]) {
     for &(rank, pose) in all {
         let mut stands = vec![Stand { kind: Kind::Empty, side: 0, unit: None }; tiles.len()];
         stands[at].side = 1;
-        let mut globe = Globe::of(N, stands.clone(), Races::default()).with_squads();
+        let mut globe = Globe::of(N, stands.clone(), Races::default());
         let long = pictures(pose(0)) as u8;
         for i in 0..=long {
             let unit = Unit { rank, pose: pose(i) };
@@ -219,7 +219,7 @@ fn strips(picture: &mut Picture, all: &[Strip]) {
                 globe.play(stands.clone(), Marks::default(), vec![Move::Stand { at, unit }]);
             } else {
                 let after = match unit.pose {
-                    Pose::Rising(_) => Some(Pose::Ready(0)),
+                    Pose::Rising(_) => Some(Pose::Ready),
                     Pose::Growing(_) => Some(Pose::Done),
                     _ => None,
                 };
@@ -689,7 +689,7 @@ fn ways(picture: &mut Picture, all: &[Way]) {
         let mut stands = vec![Stand { kind: Kind::Empty, side: 0, unit: None }; tiles.len()];
         way.iter().for_each(|at| stands[*at].side = 1);
         stands[middle] = Stand { kind: *kind, side: if strikes { 2 } else { 1 }, unit: None };
-        let mut globe = Globe::of(N, stands.clone(), Races::default()).with_squads();
+        let mut globe = Globe::of(N, stands.clone(), Races::default());
         let goes = if strikes { Goes::Strikes } else { Goes::Through };
         let fallen = |i: u32| i.checked_sub(times.lands());
         let long = times.all() + if strikes { 1 } else { 2 };
@@ -698,7 +698,7 @@ fn ways(picture: &mut Picture, all: &[Way]) {
             if i < times.all() {
                 moves.push(Move::Walk { way: way.clone(), rank: *rank, picture: i as u8, goes });
                 stands[middle].unit =
-                    rival.filter(|_| fallen(i).is_none()).map(|rank| Unit { rank, pose: Pose::Ready(0) });
+                    rival.filter(|_| fallen(i).is_none()).map(|rank| Unit { rank, pose: Pose::Ready });
                 match fallen(i) {
                     Some(i) if let Some(rank) = *rival => {
                         moves.push(Move::Stand { at: middle, unit: Unit { rank, pose: struck(i as u8) } });

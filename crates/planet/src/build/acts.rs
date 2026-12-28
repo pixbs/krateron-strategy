@@ -57,7 +57,7 @@ impl Act {
             Pose::Growing(_) => Self::Ranked,
             Pose::Breaking { done, .. } => Self::Lost { low: done },
             Pose::Out { done, .. } => Self::Dark { low: done },
-            _ => Self::Ready,
+            Pose::Ready => Self::Ready,
         }
     }
 
@@ -81,7 +81,7 @@ impl Act {
         match pose {
             Pose::Rising(i) | Pose::Growing(i) => Some(i),
             Pose::Breaking { picture, .. } | Pose::Out { picture, .. } => Some(picture),
-            Pose::Ready(_) | Pose::Done | Pose::Walking(_) => None,
+            Pose::Ready | Pose::Done => None,
         }
         .map(|i| (f64::from(i) + 1.) / BEAT)
     }

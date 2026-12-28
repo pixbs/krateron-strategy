@@ -81,7 +81,6 @@ impl Painter {
             canvas.panes(&sight, &mesh.panes);
         }
         for mesh in scene.layers {
-            canvas.stamps(&sight, &mesh.stamps);
             canvas.heads(&sight, &mesh.heads);
         }
         done("lines");

@@ -155,7 +155,7 @@ Tried and left out: the whole tile in the side's colour. It hides what stands th
 
 **Towers**: a shaft on low steps, one ring of the side's light around it. High tower: twice as high, two rings. One ring more stops one rank more.
 
-**Units near** are drawn a third time, half as large again as the near drawing of 1.1, light 2 wide: `large` in `crates/planet/shapes/striders.txt`.
+**Units** are squads of three figures, solids like the houses: `art/basalt/STYLE.md`, "Units". Their heads are discs of whole pixels, 7 wide at least, in the side's colour with a line for each rank. Who is done has a dark head with lines of light.
 
 ## The four sides without colour
 
@@ -237,7 +237,7 @@ Only whole pixels, no blur, no fade. 12 pictures a second for what lives, up to 
 | A figure or a letter comes | from below the edge in 160 ms, fast first: `1 − (1 − t)³` | `rise` |
 | It goes | 120 ms, slow first: `1 − t²` | `sink` |
 | Too dear and tapped | to the side by 2, −2, 2, −2, 1, −1, 40 ms each | `shake` |
-| Lamp, ore, target | 1, 2, 2, 1 pixels up, then 7 pictures still: once a second. Tile × 5 pictures apart, so they do not hop together. The unit under a lamp shows its second pose while the lamp is up | `hop` |
+| Lamp, ore, target | 1, 2, 2, 1 pixels up, then 7 pictures still: once a second. Tile × 5 pictures apart, so they do not hop together. | `hop` |
 | `dark` | away in pictures 3 and 5 of 12 | |
 | A tile is raised | 2 units with the next picture, 4 after 83 ms, all together. Down at once | |
 | A match opens | on the whole planet, and the keys flap in | |
@@ -251,7 +251,7 @@ Only whole pixels, no blur, no fade. 12 pictures a second for what lives, up to 
 | The goal is met | the realm flashes ring by ring from the base, 83 ms each: its snow takes the side's colour. Again every 2 s | |
 | Win, loss | after 700 ms the receipt comes up from its lower edge, 400 ms for a line, 520 for one of three rows, 80 for the rule. Heard: the paper `step`, the score `claim-3`, the coin `claim-5`, what is new `rank`. A tap shows all at once | it stands there |
 | Harvest | after the walk `ore` hops once over the cleared tile, and the store counts up with it | `hop` |
-| Crossing | the unit goes over the water in an arc, as a base that moves | |
+| Crossing | the squad leaps over the water, one after the other | |
 | The rival moves | his edge grows 1 a picture. Stones of the way 25 ms each, the walk 500 ms, the tile flashes 166 ms. A move takes 900 ms, less if his turn would take more than 8 s. Faster: a third | |
 | Title | the letters rise 160 ms, 50 ms apart | `rise` |
 
@@ -318,7 +318,7 @@ Heads: big. Numbers of the store, keys and plates: small. Lines: always small. C
 
 ## Not allowed
 
-- A ninth colour, a tone between two, a half pixel, a sprite blown up to double size, but for a unit nearer than its largest drawing. Two sizes are drawn, no third.
+- A ninth colour, a tone between two, a half pixel, a sprite blown up to double size. Two sizes are drawn, no third.
 - The side's colour on anything that is not this side's: no red warning, no green "ok". A coin is snow.
 - A button that is no key, but for pause, the planets of the map and the tiles of the skills. A window with a cross, a scroll bar, a spinner.
 - A question before an action. Undo is there.
