@@ -293,7 +293,7 @@ pub(crate) struct Sun {
 }
 
 /// Night with stars. They lie so far away that they hardly move.
-fn draw_stars(picture: &mut Picture, camera: &Camera, seconds: f64) {
+pub(crate) fn draw_stars(picture: &mut Picture, camera: &Camera, seconds: f64) {
     picture.tones.fill(Tone::Night);
     let mut seed = 1_u32;
     let mut next = || {
