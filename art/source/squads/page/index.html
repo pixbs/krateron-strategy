@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Krateron: squads</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root { --above: 64px; --below: env(safe-area-inset-bottom, 0px); }
+html, body { margin: 0; height: 100%; background: #5f98a8; overflow: hidden; overscroll-behavior: none; }
+#planet { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+#without { display: none; margin: 0; padding: 24px; color: #0c0a1e; font: 17px/1.5 system-ui, sans-serif; }
+.without #without { display: block; }
+.without #planet, .without .zoom { display: none; }
+/* The two buttons: plates of ice on the pixel grid of the picture. controls.js sets the size of an art pixel (--px), the side of a button (--n), length and strength of its sign (--l, --t)
+   and the distance from the right and from below (--m, --up) in art pixels, and how much of the last column of the picture can be seen (--last); then it shows them.
+   They end 72 CSS pixels above the lower edge: a page that shows the planet may have a button of its own in the corner.
+   Lines are shadows without blur, because browsers round the width of a border. From the inside: rim, line, two rings for the focus, white and black, so that one of them shows on every ground. */
+.zoom { --night: #0c0a1e; --shade: #363a82; --glacier: #5f98a8; --snow: #eff9f7; visibility: hidden; position: fixed; right: calc(max(var(--m)*var(--px), env(safe-area-inset-right)) + var(--last)); bottom: calc(var(--up)*var(--px) + env(safe-area-inset-bottom)); }
+.zoom button { --plate: var(--snow); --sign: var(--night); --rim: transparent; --near: transparent; --far: transparent; display: block; position: relative; width: calc(var(--n)*var(--px)); height: calc(var(--n)*var(--px)); margin: 0; padding: 0;
+  border: 0; border-radius: 0; background: var(--plate); box-shadow: inset 0 0 0 var(--px) var(--night), inset 0 0 0 calc(2*var(--px)) var(--rim), 0 0 0 var(--px) var(--near), 0 0 0 calc(2*var(--px)) var(--far); outline: none; cursor: pointer;
+  -webkit-appearance: none; appearance: none; forced-color-adjust: none; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+.zoom button + button { margin-top: calc(-1*var(--px)); }
+.zoom button::before, #zoom-in::after { content: ""; position: absolute; inset: 0; margin: auto; width: calc(var(--l)*var(--px)); height: calc(var(--t)*var(--px)); background: var(--sign); }
+#zoom-in::after { width: calc(var(--t)*var(--px)); height: calc(var(--l)*var(--px)); }
+@media (hover: hover) { .zoom button:hover { --plate: var(--shade); --sign: var(--snow); } }
+.zoom button:active, .zoom button.down { --plate: var(--night); --sign: var(--snow); --rim: var(--snow); }
+.zoom button[aria-disabled="true"] { --plate: var(--glacier); --sign: var(--shade); --rim: transparent; cursor: default; }
+.zoom button:focus-visible { z-index: 1; --near: var(--snow); --far: var(--night); }
+.bar { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; } #bars { position: fixed; top: 0; left: 0; right: 0; display: flex; flex-direction: column; gap: 8px; padding: calc(16px + env(safe-area-inset-top, 0px)) 12px 0; pointer-events: none; }
+#bars button { pointer-events: auto; height: 44px; padding: 0 14px; border: 2px solid #0c0a1e; border-radius: 0; background: #eff9f7; color: #0c0a1e; font: 600 18px/24px system-ui, sans-serif; cursor: pointer; }
+#bars button[aria-pressed="true"] { background: #0c0a1e; color: #eff9f7; }
+#bars button:focus-visible { outline: 2px solid #eff9f7; outline-offset: 2px; }
+@media (max-width: 639px) { :root { --above: 112px; } .bar { gap: 6px; } #bars button { padding: 0 9px; font-size: 16px; } }
+#planet:focus { outline: none; }
+#planet:focus-visible ~ .zoom::before { content: ""; position: fixed; inset: 0; box-shadow: inset 0 0 0 var(--px) var(--snow), inset 0 0 0 calc(2*var(--px)) var(--night); pointer-events: none; }
+</style>
+</head>
+<body>
+<canvas id="planet" tabindex="0" role="application" aria-label="Planet"></canvas>
+<div id="bars">
+<div class="bar" id="shows">
+<button type="button" data-show="idle" aria-pressed="true">Idle</button>
+<button type="button" data-show="run" aria-pressed="false">Run</button>
+<button type="button" data-show="strike" aria-pressed="false">Strike</button>
+<button type="button" data-show="rise" aria-pressed="false">Rank up</button>
+<button type="button" data-show="arrive" aria-pressed="false">Bought</button>
+<button type="button" data-show="fall" aria-pressed="false">Lost</button>
+<button type="button" data-show="rest" aria-pressed="false">Done</button>
+</div>
+</div>
+<div class="zoom">
+<button type="button" id="zoom-in" aria-label="Zoom in"></button>
+<button type="button" id="zoom-out" aria-label="Zoom out"></button>
+</div>
+<p id="without">This page needs WebGL2, which this browser does not offer.</p>
+<script src="../../../planet-js/geo.js"></script>
+<script src="../../../planet-js/world.js"></script>
+<script src="../../../planet-js/demo.js"></script>
+<script src="../../../planet-js/net.js"></script>
+<script src="../../../planet-js/land.js"></script>
+<script src="../../../planet-js/sea.js"></script>
+<script src="../../../planet-js/fields.js"></script>
+<script src="../../../planet-js/woods.js"></script>
+<script src="../../../planet-js/city.js"></script>
+<script src="../../../planet-js/marks.js"></script>
+<script src="../../../planet-js/air.js"></script>
+<script src="paint.js"></script>
+<script src="figure.js"></script>
+<script src="squads.js"></script>
+<script src="engine.js"></script>
+<script src="../../../planet-js/controls.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
