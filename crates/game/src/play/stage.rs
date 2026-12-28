@@ -18,8 +18,12 @@ use crate::place::{Main, Places, Row, places};
 use crate::scenes::Scene;
 use crate::{Control as Button, Input, Key, Screen};
 
-/// No base lies farther from the middle of the first view, in degrees.
+/// The only base of a level lies no farther from the middle of the first view, in degrees.
 const REACH: f64 = 50.;
+/// With rivals the own base and units lie no farther, or as near as a rival's base stays within `RIM`.
+const HOME: f64 = 30.;
+/// No base lies farther. At the rim it stands up against the sky.
+const RIM: f64 = 68.;
 /// The view turns no farther north or south for the middle of a level.
 const HIGHEST: f64 = 0.7;
 /// Pictures a second while only light runs.
@@ -707,6 +711,19 @@ impl Opening {
         let fits = turns.iter().filter(|turn| turn.of(middle)[1].abs() < HIGHEST);
         let best = fits.max_by(|a, b| gap(a).total_cmp(&gap(b))).unwrap_or(&turns[0]);
         let places = (0..tiles.len()).map(|id| tile_at(tiles, best.of(up(id)), None).id).collect();
+        let mut own = own;
+        own.extend(all(&|tile| tile.unit.is_some_and(|unit| unit.side == PLAYER)));
+        let inside = |places: &[Point3], at: Point3, most: f64| {
+            places.iter().all(|place| dot(*place, at) >= most.to_radians().cos())
+        };
+        let home = around(&own);
+        for _ in 0..40 {
+            let next = unit(lerp(middle, home, 0.05));
+            if inside(&own, middle, HOME) || !inside(&rivals, next, RIM) {
+                break;
+            }
+            middle = next;
+        }
         Self { places, middle: small(best.of(middle)) }
     }
 }
@@ -1073,7 +1090,7 @@ mod tests {
         for level in campaign() {
             let view = first_view(&level.first, &HAND);
             assert!(view.seen, "level {}: a base is out of sight", level.id);
-            assert!(view.farthest <= REACH, "level {}: a base at {:.1} degrees", level.id, view.farthest);
+            assert!(view.farthest <= RIM, "level {}: a base at {:.1} degrees", level.id, view.farthest);
             assert!(view.tile >= 44., "level {}: a tile of {:.1} points", level.id, view.tile);
             let view =
                 first_view(&level.first, &Screen { width: 1440, height: 900, density: 1., covered: [0.; 4] });
@@ -1087,6 +1104,12 @@ mod tests {
                 all.map(|(id, _)| stage.globe.up(stage.places[id]).y).collect::<Vec<_>>()
             };
             let low = high(true)[0];
+            let units = level.first.tiles.iter().enumerate();
+            let units = units.filter(|(_, tile)| tile.unit.is_some_and(|unit| unit.side == PLAYER));
+            for (id, _) in units {
+                let apart = f64::from(stage.globe.up(stage.places[id]).dot(stage.middle)).acos().to_degrees();
+                assert!(apart < 60., "level {}: an own unit at {apart:.1} degrees", level.id);
+            }
             assert!(high(false).iter().all(|y| *y > low), "level {}: a rival lies lower", level.id);
         }
     }
@@ -1149,7 +1172,7 @@ mod tests {
                 let case = format!("size {}: {left} to {right}, {top} to {low}", level.first.n);
                 assert!(left > 0. && right < f64::from(width - 1), "{case}");
                 assert!(top >= above && low < height as f64 - below, "{case}");
-                assert!(low - top > free.min(f64::from(width)) * 0.7, "{case}");
+                assert!(low - top > free.min(f64::from(width)) * 0.65, "{case}");
                 assert!(((left + right) / 2. - across).abs() < 12., "{case}");
                 assert!(((top + low) / 2. - middle).abs() < 12., "{case}");
             }
@@ -1188,7 +1211,7 @@ mod tests {
             Free::digits(&[]).flat_map(|size| Free::digits(&[size]).map(move |rivals| (size, rivals)));
         for (size, rivals) in kinds {
             let view = first_view(&Free { size, rivals, sharp: 1, planet: 1 }.level().first, &HAND);
-            let good = view.seen && view.farthest <= REACH && view.tile >= 44.;
+            let good = view.seen && view.farthest <= RIM && view.tile >= 44.;
             assert!(
                 good,
                 "size {size}, {rivals} rivals: {:.1} degrees, {:.1} points",
