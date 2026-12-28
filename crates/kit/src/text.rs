@@ -79,11 +79,19 @@ pub fn rows(text: &str, room: i32) -> i32 {
 
 /// A text in small letters, as many rows as it needs. `y` is the top of the first capitals. Gives how many rows it took.
 pub fn words(picture: &mut Picture, text: &str, x: i32, y: i32, room: i32, tone: Tone) -> i32 {
-    let rows = split(text, room);
-    for (row, text) in rows.iter().enumerate() {
-        line(picture, text, x, y + row as i32 * line_height(false), false, tone);
+    first(picture, text, usize::MAX, [x, y, room], tone);
+    rows(text, room)
+}
+
+/// The first `letters` of [`words`], each where it stands in the whole text.
+pub fn first(picture: &mut Picture, text: &str, letters: usize, [x, y, room]: [i32; 3], tone: Tone) {
+    let mut left = letters;
+    for (row, text) in (0..).zip(split(text, room)) {
+        let end = text.char_indices().nth(left).map_or(text.len(), |(at, _)| at);
+        line(picture, &text[..end], x, y + row * line_height(false), false, tone);
+        // The blank at the end of the row counts too.
+        left = left.saturating_sub(text.chars().count() + 1);
     }
-    rows.len() as i32
 }
 
 #[cfg(test)]
@@ -116,5 +124,26 @@ mod tests {
         assert_eq!(split(text, 400), ["Guards its tile and those", "beside it."]);
         assert_eq!(split(text, 100), ["Guards its tile", "and those", "beside it."]);
         assert_eq!(split("Causeway is open", 10), ["Causeway", "is", "open"]);
+    }
+
+    #[test]
+    fn a_letter_that_comes_stands_where_it_will_stay() {
+        let text = "Guards its tile and those|beside it.";
+        let draw = |letters| {
+            let mut picture = Picture::new(100, 60, Tone::Glacier);
+            first(&mut picture, text, letters, [0, 8, 100], Tone::Night);
+            picture.tones
+        };
+        let (all, long) = (draw(usize::MAX), text.chars().count());
+        for letters in 0..long {
+            let some = draw(letters);
+            assert!(
+                some.iter().zip(&all).all(|(some, all)| some == all || *some == Tone::Glacier),
+                "{letters}"
+            );
+        }
+        assert!(
+            draw(long) == all && draw(long - 1) != all && draw(0).iter().all(|tone| *tone == Tone::Glacier)
+        );
     }
 }
