@@ -33,7 +33,8 @@ const APART: f64 = 52.;
 const SMALL: usize = 6;
 const LARGE: usize = 14;
 
-const NEAR: Top = Top { number: 0, joints: Joints::None, paving: false, only: Only::Near, mid: None };
+const NEAR: Top =
+    Top { number: 0, joints: Joints::None, paving: false, only: Only::Near, shut: false, mid: None };
 
 /// All ground above the water. Plates and crevasses keep away from the tiles that a wire crosses.
 pub fn land(world: &World, maker: &mut Maker) {

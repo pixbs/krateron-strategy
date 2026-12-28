@@ -69,7 +69,7 @@ One picture, one thread, release, on an Apple M4 with other work on it (as of 20
 - After 30 seconds without an input nothing moves by itself and no picture is drawn, until the next input: `Shared::quiet`.
 - A device that misses two steps of the screen for a picture, more than 34 ms, leaves out every second one while the planet turns: `Stage::step`.
 - A rival chooses one command between two pictures. That takes half a millisecond at most on an Apple M4, level 15 and 16.
-- Tried in #142 without gain: sharing the points between faces (finding a corner is cheap, short rows of pixels are not), fewer tiles in the view of the sun. Leaving out faces that look away changes pictures.
+- Tried in #142 without gain: sharing the points between faces (finding a corner is cheap, short rows of pixels are not), fewer tiles in the view of the sun. Leaving out all faces that look away changes pictures: the houses of the races have open walls. The pieces of fields are whole bodies, `Face::shut`: there it is done, and a picture changes by a few single pixels.
 
 ## Still hard
 

@@ -2,7 +2,7 @@
 
 use crate::camera::Spot;
 use crate::maths::{cos, mix, round, sin, smooth};
-use crate::{Camera, Scene, Vec3};
+use crate::{Camera, Face, Scene, Vec3};
 
 /// Everything about a tile that is the same for all it carries.
 #[derive(Clone, Copy, Debug)]
@@ -182,6 +182,19 @@ impl<'a> Sight<'a> {
             left -= self.camera.upright / 0.75 * mix(rim, 0., smooth(0.1, 0.5, steep));
         }
         if day { left } else { self.day(n).min(left) }
+    }
+
+    /// Whether a face as it is drawn surely looks away from the viewer. What loses height leans back.
+    pub fn looks_away(&self, face: &Face, tile: &Ground) -> bool {
+        let (towards, high) = (self.camera.eye - face.mid, face.normal.dot(tile.up));
+        let seen = towards.dot(face.normal);
+        // from above a slope is seen the better the lower it is
+        let least = -0.03 * self.camera.focal / tile.scale;
+        if seen > least || high.abs() < 0.01 || tile.day && self.camera.upright == 0. {
+            return seen < least;
+        }
+        let left = self.left(face.mid, tile.day).max(0.01);
+        seen + towards.dot(tile.up) * high * (1. / left - 1.) < least
     }
 
     /// The whole pixels of a place, counted from the middle of its tile: so all that a tile carries keeps its shape

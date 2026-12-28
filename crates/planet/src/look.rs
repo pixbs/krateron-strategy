@@ -148,6 +148,10 @@ impl Plane {
         }
         let second = first + usize::from(drawn.second);
         let points = [first, second, second + 1].map(|k| mesh.points[k]);
+        let even = points[0].height == points[1].height && points[0].height == points[2].height;
+        if even && !look.has(OPEN) {
+            return Self { look: *look, even, ..Self::default() };
+        }
         Self {
             look: *look,
             weights: Weights::new(drawn.corners),
@@ -155,7 +159,7 @@ impl Plane {
             points: points.map(|p| sun.place(p.at + face.normal * 0.18)),
             heights: points.map(|p| p.height),
             turned: face.normal.dot(sight.camera.sun) > 0.1,
-            even: points[0].height == points[1].height && points[0].height == points[2].height,
+            even,
         }
     }
 
@@ -213,7 +217,9 @@ fn paint_face(sight: &Sight, sun: &ShadowMap, face: &Face, height: f32) -> Look 
     let steep = t.dot(mid.unit());
     let framed = m.framed && if m.shines { !small } else { steep > if tile.near { 0.2 } else { 0.45 } };
 
-    let light = if m.needle || (way == 0 || way == SLOPE) && to_sun > -0.2 {
+    // what has one tone from every side asks for no light
+    let plain = m.loose && !m.needle && m.top[0] == m.top[1] && m.top[0] != Colour::Glacier;
+    let light = if m.needle || !plain && (way == 0 || way == SLOPE) && to_sun > -0.2 {
         most_lit(sun, mid, normal)
     } else {
         false

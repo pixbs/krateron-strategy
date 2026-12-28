@@ -125,14 +125,15 @@ impl ShadowMap {
         let runs = mesh.runs(&sight.scene.planet.materials).iter().filter(thrown);
         for face in runs.flat_map(|run| &mesh.faces[run.first..][..run.count]) {
             let material = &sight.scene.planet.materials[usize::from(face.material)];
-            // the faces of a closed body that look away from the sun throw its whole shadow
-            let needed = material.soft || material.loose || face.normal.dot(self.sun) < 0.;
+            // the faces of a closed body that look away from the sun throw its whole shadow; what is loose lies in its own
+            let to_sun = face.normal.dot(self.sun);
+            let needed = if face.shut { to_sun > 0. } else { material.soft || material.loose || to_sun < 0. };
             if !needed || material.ghost || material.needle {
                 continue;
             }
             let points = &mesh.points[face.first as usize..][..usize::from(face.count)];
             let place = |p: &Point| if figures { sight.grown(p.at, face.mid) } else { p.at };
-            if let (true, [a, b, c, d]) = (figures, points) {
+            if let (true, [a, b, c, d]) = (figures || face.shut, points) {
                 let corners = [a, b, c, d].map(|p| self.corner(place(p)));
                 quad(self.width, self.height, corners, fill(self.width, &mut self.cells));
                 continue;
