@@ -180,7 +180,7 @@ Shape and tone say which race it is, colour only whose. What a race means in the
 | White shell | a fan with dark slits | three low fins | curved ribs |
 | Saucer | a large disc with a ring of light, a thin tower beside it | a small one | straight beds, a round basin |
 | Stealth keep | a black folded body, light falls out of its gate | a low black one, three blocks beside it | rows of dark fins |
-| Desert fortress | two pale steps with a cut of light between them | the same in small, lower | a paved bed with channels |
+| Desert fortress | two pale steps with a cut of light between them | one low square around a dark court, a pool of light in it, a slim tower at a corner | a paved bed with channels |
 | Tether | a ring with a line straight up | a small ring, a wall bends around it | waves and a cable |
 
 - Every base and every drill shows the colour of its side from above, near and far.
