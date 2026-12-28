@@ -18,7 +18,7 @@ const HELP: &str = "cargo x check                         all that the checks ru
 cargo x check long                    for the end of a milestone: the campaign on every screen
 cargo x look <scene> [size] [scale]   a picture of a scene in .look; size: phone, tablet, desktop
 cargo x look all [size]               every scene
-cargo x play [planet] [matches]       bots play a system, a planet or all that are finished: is it fair?
+cargo x play [planet] [matches]       bots play a galaxy, a planet or all that are finished: is it fair?
 cargo x play free|skills [matches]    the same for free play, and for what its rivals learn
 THREADS=8 cargo x play ...            with more threads than 3
 cargo x tap <planet> [hard] <taps>    plays by hand from the terminal

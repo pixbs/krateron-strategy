@@ -351,7 +351,7 @@ mod tests {
     fn what_he_speaks_of_stands_free() {
         for screen in [PHONE, LYING, DESKTOP] {
             let zones = Zones::new(&screen);
-            for planet in [31, 32, 34, 46] {
+            for planet in [31, 32, 34, 45] {
                 let mut shared = Shared { screen, still: true, ..Shared::new(None) };
                 let mut play = Play::start(planet, false);
                 play.frame(&mut shared, 0.0, &mut screen.picture());

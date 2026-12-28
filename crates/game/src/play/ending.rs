@@ -211,6 +211,7 @@ struct Plan {
     second: i32,
     /// Whether the name has a line of its own.
     two: bool,
+    small: bool,
     /// The middle of the planet and its size.
     planet: [i32; 3],
 }
@@ -318,7 +319,9 @@ impl Ending {
         let gift = self.gift.as_ref().map_or(PLATE, Gift::high);
         let (x, width) =
             if zones.upright { (4, zones.width - 8) } else { (zones.width / 2 - 26, zones.width / 2 + 20) };
-        let two = text::width(&self.line(), true) > if zones.upright { zones.width - 20 } else { width };
+        let wide = text::width(&self.line(), true) > if zones.upright { zones.width - 20 } else { width };
+        // Lying, a second row would take the room of the words below: there a long line has small letters.
+        let (two, small) = (wide && zones.upright, wide && !zones.upright);
         let head = if two { 26 } else { 0 };
         if zones.upright {
             // Four rows of words have room below the plates.
@@ -332,6 +335,7 @@ impl Ending {
                 first,
                 second,
                 two,
+                small,
                 planet: [zones.width / 2, (top + bottom) / 2, size],
             };
         }
@@ -343,6 +347,7 @@ impl Ending {
             first,
             second: first + PLATE + GAP,
             two,
+            small,
             planet: [zones.width / 4 - 8, 31 + size / 2, size],
         }
     }
@@ -410,7 +415,14 @@ impl Ending {
             if zones.upright {
                 text::centred(picture, line, zones.width / 2, y, true, Tone::Night);
             } else {
-                text::line(picture, line, plan.x, y, true, Tone::Night);
+                text::line(
+                    picture,
+                    line,
+                    plan.x,
+                    y + if plan.small { 6 } else { 0 },
+                    !plan.small,
+                    Tone::Night,
+                );
             }
         }
         let all = self.ms > self.long();
@@ -815,7 +827,7 @@ pub(crate) const SCENES: &[Scene] = &[
     ("win-free", || {
         Shown::scene(|| quick(&rules::Free::of(4_110_007).expect("a free planet").level(), None))
     }),
-    ("win-last", || Shown::scene(|| quick(planets().last().expect("Krateron"), Some("end")))),
+    ("win-last", || Shown::scene(|| quick(planets().last().expect("the map has planets"), Some("end")))),
     ("loss", || Shown::scene(|| lost(40))),
     ("loss-base", || Shown::scene(|| lost(33))),
     ("loss-two", || {
@@ -981,15 +993,26 @@ mod tests {
     }
 
     #[test]
-    fn krateron_says_two_things_then_leads_to_the_title() {
+    fn the_last_galaxy_leads_to_the_title() {
+        // Its gift was found before, so all that is new is the end.
         let mut shared = Shared::new(None);
-        let mut ending = ended(&mut shared, planet(46), false, PLAYER);
+        shared.save.kept.insert(rules::Skill::High);
+        shared.save.best =
+            planets().iter().map(|planet| (planet.id, 90)).filter(|(id, _)| *id != 41).collect();
+        let level = Level {
+            says: ["Listen.", "All."]
+                .map(|words| Say { moment: "win".into(), ..guide(Mood::Glad, words.into()) })
+                .into(),
+            ..planet(41).clone()
+        };
+        shared.levels.push(level.clone());
+        let mut ending = ended(&mut shared, &level, false, PLAYER);
         let zones = Zones::new(&PHONE);
         assert!(ending.controls(&zones).is_empty());
         ending.input(&mut shared, Input::Key(Key::Accept));
         assert_eq!(ending.said(&zones).last().unwrap(), "Ring: Listen.");
         ending.input(&mut shared, Input::Key(Key::Accept));
-        assert!(ending.said(&zones).last().unwrap().starts_with("Ring: All columns"));
+        assert!(ending.said(&zones).last().unwrap().starts_with("Ring: All."));
         // The first one shows the letters that have not come yet.
         assert_eq!(ending.input(&mut shared, Input::Key(Key::Accept)), Ended::Held);
         assert_eq!(ending.input(&mut shared, Input::Key(Key::Accept)), Ended::Go(Go::Title));
@@ -999,7 +1022,7 @@ mod tests {
     fn the_words_have_room_below_every_gift() {
         for level in planets() {
             let ending = quick(level, level.gives.as_deref());
-            assert!(ending.gift.is_some() || [34, 46].contains(&level.id), "{}", level.title);
+            assert!(ending.gift.is_some() == level.gives.is_some(), "{}", level.title);
             for screen in [PHONE, DESKTOP] {
                 let zones = Zones::new(&screen);
                 let plan = ending.plan(&zones);

@@ -108,17 +108,18 @@ fn a_save_of_1_1_with_free_play_opens() {
     assert!(!game.can_undo());
     assert_eq!(game.state(), &Free::of(game.level()).unwrap().level().first);
 
-    // Every planet but the last is won, with its coin and all it gives, but no score.
+    // Every planet that took the place of a level is won, with its coin and all it gave, but no score.
     let won = |planet: &&Level| save.has_won(planet);
     assert_eq!(
         planets().iter().filter(won).map(|planet| planet.id).collect::<Vec<_>>(),
-        (31..=45).collect::<Vec<_>>()
+        [31, 32, 33, 34, 38, 39, 36, 37, 35, 42, 43, 45, 40, 44, 41]
     );
-    assert!(planets().iter().all(|planet| save.is_open(planet) && save.stands(planet) == &planet.first));
+    assert!(planets().iter().all(|planet| save.stands(planet) == &planet.first));
     assert_eq!((save.coins(), save.best.len(), save.hard.len()), (19, 0, 0));
     assert_eq!(save.found(), Skill::ALL);
-    let parts: Vec<_> = save.given().into_iter().filter(|word| word.parse::<Skill>().is_err()).collect();
-    assert_eq!(parts, ["free", "size6", "rivals3", "sharp3"]);
+    let mut parts: Vec<_> = save.given().into_iter().filter(|word| word.parse::<Skill>().is_err()).collect();
+    parts.sort_unstable();
+    assert_eq!(parts, ["free", "rivals3", "sharp3", "size6"]);
 
     // Kept once more it says the same.
     let again = Save::read(&save.to_string(), &levels);
@@ -137,9 +138,9 @@ fn a_match_of_1_1_still_wins_the_planet_that_took_its_place() {
     assert_eq!((game.level(), game.state().turn), (12, 7));
     game.win().unwrap();
     let win = save.win(&levels[11]).unwrap();
-    assert_eq!((win.score.turns.count, win.coins, win.gives), (8, 2, Some("free")));
+    assert_eq!((win.score.turns.count, win.coins, win.gives), (8, 2, Some("size6")));
     assert!(save.playing.is_none() && save.won.contains_key(&12) && save.has_won(planet(42)));
-    assert_eq!(save.opened, [42, 43, 44], "the seventh planet opens two systems");
+    assert_eq!(save.opened, [42], "the final planet still waits for The terrace");
     assert_eq!(save.coins(), 8);
 }
 

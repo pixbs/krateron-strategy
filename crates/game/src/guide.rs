@@ -60,8 +60,8 @@ const PAGES: [Page; 8] = [
         name: "Towers",
         text: "A tower guards its tile and your tiles beside it, like a unit of rank 1. Rank 2 walks past it. \
                A high tower stops rank 2 as well.",
-        // Who leaves Detunata out meets them on Aldeyjar, or in free play, which Svartifoss opens.
-        from: &[40, 42, 44],
+        // The outer wall, The back door, and free play, which The stolen base opens.
+        from: &[40, 44, 49],
     },
     Page {
         name: "Win and lose",

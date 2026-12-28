@@ -110,7 +110,7 @@ fn why(game: &Match, skill: Skill) -> Option<String> {
         State::Missing => {
             let word = skill.to_string();
             let gives = planets().iter().find(|planet| planet.gives.as_ref() == Some(&word))?;
-            Some(format!("Found on planet {}.", gives.title))
+            Some(format!("On {}.", gives.title))
         }
     }
 }
@@ -702,7 +702,8 @@ mod tests {
         let mut table = Table::on(PHONE, Some(HEARD), Play::start(32, false));
         table.column("Skills");
         assert!(table.play.tree.said(table.game()).starts_with("Rank 2, 4 ore, can be learnt."));
-        let missing = "Rank 3, 12 ore, not found. It takes everything, and eats 1 ore a turn. Found on planet Causeway.";
+        let missing =
+            "Rank 3, 12 ore, not found. It takes everything, and eats 1 ore a turn. On The last gate.";
         assert_eq!(table.skill("Rank 3"), missing);
     }
 

@@ -140,16 +140,20 @@ fn level_12_is_lost_by_who_only_ends_turns() {
     assert!(table.game().winner().is_some_and(|side| side != PLAYER));
 }
 
-/// The title by itself, the ring, Stolpen, its win, the map, Garni: with the names of the controls and with keys.
+/// The title by itself, the ring, the first planet, its win, the map, the second one: with the names of the controls and with keys.
 #[test]
-fn the_first_start_leads_over_stolpen_to_the_map_and_to_garni() {
+fn the_first_start_leads_over_the_first_planet_to_the_map_and_the_second() {
     for keys in [false, true] {
         let mut blind = Blind::new(crate::Game::new(None), keys);
-        assert!(blind.wins("Stolpen"));
+        assert!(blind.wins("First steps"));
         blind.press("Map");
         let said = blind.game.said();
-        assert!(said.starts_with("Garni, open, gives Panels"), "{said}");
-        for name in ["Stolpen, won, gives Rank 2", "Fingal, closed, gives Drill", "Coins, 1 of 37"] {
+        assert!(said.starts_with("The closed gate, open, gives Panels"), "{said}");
+        for name in [
+            "First steps, won, gives Rank 2",
+            "The other leader, final, closed, gives Drill",
+            "Coins, 1 of 46",
+        ] {
             assert!(blind.game.controls().iter().any(|control| control.name == name), "{name}");
         }
         blind.press("Play");
@@ -350,10 +354,10 @@ fn between(table: &mut Table, count: u32) {
 }
 
 /// Planets of the map one after the other on one screen: Tuff by who follows the lights, then by the good bot.
-fn campaign(screen: Screen, levels: std::ops::RangeInclusive<u32>) {
-    let mut table = Table::on(screen, Some("rival 3"), Play::start(*levels.start(), false));
+fn campaign(screen: Screen, levels: &[u32]) {
+    let mut table = Table::on(screen, Some("rival 3"), Play::start(levels[0], false));
     let (mut count, mut random) = (0, Random(1));
-    for level in levels.clone() {
+    for (i, &level) in levels.iter().enumerate() {
         for lost in 0.. {
             assert!(lost < 6, "level {level} is lost again and again");
             assert_eq!(table.game().level(), level);
@@ -401,8 +405,8 @@ fn campaign(screen: Screen, levels: std::ops::RangeInclusive<u32>) {
                 table.column("Easier, ore +5");
             }
         }
-        if level < *levels.end() {
-            table.start(level + 1);
+        if let Some(&next) = levels.get(i + 1) {
+            table.start(next);
         }
     }
 }
@@ -413,15 +417,15 @@ macro_rules! campaigns {
         mod $screen {
             use super::*;
 
-            campaigns!(@ $size, tuff 31..=33, flint 34..=35, amber 36..=37, galena 38..=39, granite 40..=41,
-                svartifoss 42..=42, postpile 43..=43, aldeyjar 44..=44, jusangjeolli 45..=45, krateron 46..=46);
+            campaigns!(@ $size, tuff [31, 32, 33], obsidian [47, 34, 48, 49], galena [38, 39, 50],
+                amber [51, 36, 37, 35], entrance [52], garden [42], terrace [43], view [45], granite [40, 44, 41]);
         }
     )*};
-    (@ $size:expr, $($name:ident $levels:expr),*) => {$(
+    (@ $size:expr, $($name:ident $levels:tt),*) => {$(
         #[test]
         #[ignore = "the end of a milestone"]
         fn $name() {
-            campaign($size, $levels);
+            campaign($size, &$levels);
         }
     )*};
 }

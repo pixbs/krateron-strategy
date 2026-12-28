@@ -9,7 +9,7 @@ use game::{Score, first_view};
 use rivals::Mind;
 use rules::{
     Command, Cover, Event, Free, Goal, Level, Logic, Purchase, Random, Rival, Side, Skill, State, TileId,
-    Useful, apply, forecast, learnable, legal, neighbours, planets, realm, start, systems, useful,
+    Useful, apply, forecast, galaxies, learnable, legal, neighbours, planets, realm, start, useful,
 };
 
 use crate::{Outcome, planet, screen};
@@ -35,8 +35,19 @@ const GOOD: Rival = Rival { side: Side::Red, hostility: 50, logic: Logic::Greedy
 const CLEAR: i64 = 1000;
 /// Units it keeps where it saves for ore or energy.
 const UNITS: usize = 3;
-/// What the planets of Tuff give.
-const TUFF: [Skill; 3] = [Skill::Rank2, Skill::Panels, Skill::Drill];
+/// What the planets of Tuff, the first galaxy, give.
+const HOME: [Skill; 3] = [Skill::Rank2, Skill::Panels, Skill::Drill];
+/// What all planets give: the other two skills are met in free play.
+const CAMPAIGN: [Skill; 8] = [
+    Skill::Rank2,
+    Skill::Rank3,
+    Skill::Panels,
+    Skill::Drill,
+    Skill::Harvest,
+    Skill::Deep,
+    Skill::Tower,
+    Skill::High,
+];
 
 #[derive(Clone, Copy, PartialEq, Eq)]
 enum Bot {
@@ -59,32 +70,31 @@ struct Row {
     wins: RangeInclusive<u32>,
 }
 
-/// Who plays a planet of this system. `opens`: it is the first one there.
-fn rows(system: &str, opens: bool) -> Vec<Row> {
+/// Who plays a planet of this galaxy. `opens`: nothing has to be won there before it.
+fn rows(galaxy: &str, opens: bool) -> Vec<Row> {
     let row = |who, bot, hard, skills, wins| Row { who, bot, hard, skills, wins };
     let mut rows = vec![row("nobody", Bot::Nobody, false, None, 0..=0)];
-    match system {
-        "tuff" => rows.extend([
+    if galaxy == "tuff" {
+        rows.extend([
             row("lights", Bot::Lights, false, None, 80..=97),
             row("good", Bot::Good, false, None, 0..=100),
-        ]),
-        "flint" | "amber" | "galena" | "granite" => {
-            // A newcomer may choose any of the four that Tuff opens: there who only follows the lights wins too.
-            rows.push(row(
-                "good, 3 skills",
-                Bot::Good,
-                false,
-                Some(&TUFF),
-                if opens { 60..=100 } else { 60..=95 },
-            ));
-            if opens {
-                rows.push(row("lights", Bot::Lights, false, Some(&TUFF), 30..=95));
-            }
+        ]);
+    } else {
+        // All other gifts lie in galaxies of which one may be left out.
+        rows.push(row(
+            "good, 3 skills",
+            Bot::Good,
+            false,
+            Some(&HOME),
+            if opens { 60..=100 } else { 60..=95 },
+        ));
+        if opens {
+            // Who only follows the lights gets into a galaxy too.
+            rows.push(row("lights", Bot::Lights, false, Some(&HOME), 30..=95));
         }
-        _ => rows.push(row("good, all skills", Bot::Good, false, Some(&Skill::ALL), 50..=90)),
     }
     rows.push(row("nobody", Bot::Nobody, true, None, 0..=0));
-    rows.push(row("good, all skills", Bot::Good, true, Some(&Skill::ALL), 35..=75));
+    rows.push(row("good, 8 skills", Bot::Good, true, Some(&CAMPAIGN), 35..=75));
     rows
 }
 
@@ -216,7 +226,7 @@ fn middle(turns: &[u32]) -> Option<u32> {
     turns.get(turns.len() / 2).copied()
 }
 
-/// A system, a planet by name or number, or nothing: all systems that are finished. `free` in place of it:
+/// A galaxy, a planet by name or number, or nothing: all galaxies that are finished. `free` in place of it:
 /// planets of free play. `skills`: all of them, on a planet of its own for each match. `towers`: what they bring red.
 pub fn run(words: &[&str]) -> Outcome {
     let number = |word: Option<&&str>| {
@@ -241,10 +251,10 @@ pub fn run(words: &[&str]) -> Outcome {
             Ok(())
         }
         _ => {
-            let system = systems().iter().find(|system| system.id == word.to_lowercase());
-            let ids = match system {
-                Some(system) => system.planets.clone(),
-                None => vec![planet(word).ok_or(format!("no such system or planet: {word}"))?.id],
+            let galaxy = galaxies().iter().find(|galaxy| galaxy.id == word.to_lowercase());
+            let ids = match galaxy {
+                Some(galaxy) => galaxy.planets.clone(),
+                None => vec![planet(word).ok_or(format!("no such galaxy or planet: {word}"))?.id],
             };
             let wanted: Vec<&Level> = planets().iter().filter(|level| ids.contains(&level.id)).collect();
             play_planets(&wanted, games, SECONDS[0] / wanted.len() as u64)
@@ -252,26 +262,21 @@ pub fn run(words: &[&str]) -> Outcome {
     }
 }
 
-/// The planets of the systems whose file says `checked`.
+/// The planets of the galaxies whose file says `checked`.
 fn finished() -> Vec<&'static Level> {
     planets().iter().filter(|level| level.checked).collect()
 }
 
-/// Whether this is one of the planets that open together after Tuff.
-fn opens(level: &Level) -> bool {
-    systems().iter().any(|system| system.needs == 3 && system.planets[0] == level.id)
-}
-
-fn system_of(level: &Level) -> &'static str {
-    let system = systems().iter().find(|system| system.planets.contains(&level.id));
-    system.map_or("", |system| &system.id)
+fn galaxy_of(level: &Level) -> &'static str {
+    let galaxy = galaxies().iter().find(|galaxy| galaxy.planets.contains(&level.id));
+    galaxy.map_or("", |galaxy| &galaxy.id)
 }
 
 /// The table: a row for each who plays, then the first picture and `par`. A planet takes so many seconds at most,
 /// or as long as the asked number of matches does.
 fn play_planets(levels: &[&Level], games: Option<u32>, seconds: u64) -> Outcome {
     if levels.is_empty() {
-        println!("no system says `checked` yet");
+        println!("no galaxy says `checked` yet");
         return Ok(());
     }
     println!(
@@ -283,7 +288,7 @@ fn play_planets(levels: &[&Level], games: Option<u32>, seconds: u64) -> Outcome 
     );
     let mut failed = Vec::new();
     for level in levels {
-        let rows = rows(system_of(level), opens(level));
+        let rows = rows(galaxy_of(level), level.after.is_empty());
         let until = Instant::now() + Duration::from_secs(seconds);
         let all = measure(level, &rows, games.unwrap_or(GAMES), games.is_none().then_some(until));
         let mut lines = Vec::new();
@@ -846,7 +851,7 @@ mod tests {
         let until = Instant::now() + Duration::from_secs(6);
         let mut all_faults = Vec::new();
         for level in finished() {
-            let mut rows = rows(system_of(level), opens(level));
+            let mut rows = rows(galaxy_of(level), level.after.is_empty());
             rows.retain(|row| level.first.n < 5 || row.bot == Bot::Nobody);
             let all = measure(level, &rows, if level.first.n < 5 { 8 } else { 1 }, Some(until));
             for (row, played) in rows.iter().zip(&all).filter(|(_, played)| played.games > 0) {

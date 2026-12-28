@@ -3,8 +3,8 @@
 use std::collections::BTreeSet;
 
 use rules::{
-    Command, Cover, Goal, Level, Purchase, Side, Skill, State, Store, TileId, campaign, neighbours, planets,
-    systems,
+    Command, Cover, Goal, Level, Purchase, Side, Skill, State, Store, TileId, campaign, galaxies, neighbours,
+    planets,
 };
 
 use super::hand::Hand;
@@ -106,8 +106,8 @@ impl Moment {
         let word = self.word();
         match self {
             Moment::Begin => {
-                let system = systems().iter().find(|system| system.planets.contains(&level));
-                format!("{word}-{}", system.map_or("", |system| &system.id))
+                let galaxy = galaxies().iter().find(|galaxy| galaxy.planets.contains(&level));
+                format!("{word}-{}", galaxy.map_or("", |galaxy| &galaxy.id))
             }
             Moment::Start | Moment::Holds | Moment::Falls => format!("{word}{level}"),
             // The first one teaches it, on all others it belongs to their story.

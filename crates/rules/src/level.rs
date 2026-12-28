@@ -1,4 +1,4 @@
-//! The planets of the eight systems, from `levels/map.txt` and a file for each system, and the levels of 1.1,
+//! The planets of the galaxies, from `levels/map.txt` and a file for each galaxy, and the levels of 1.1,
 //! from `levels/campaign.txt`.
 
 use std::sync::OnceLock;
@@ -25,7 +25,7 @@ const LOGICS: [(&str, Logic); 4] =
     [("still", Logic::Still), ("random", Logic::Random), ("short", Logic::Short), ("greedy", Logic::Greedy)];
 
 /// What a planet gives that is no skill: parts of free play, and the end of the story.
-const GIFTS: [&str; 5] = ["free", "size6", "rivals3", "sharp3", "end"];
+pub const GIFTS: [&str; 5] = ["free", "size6", "rivals3", "sharp3", "end"];
 /// When somebody speaks.
 const MOMENTS: [&str; 16] = [
     "begin", "start", "claim", "ore", "skill", "energy", "dark", "rival", "base", "falls", "warn", "holds",
@@ -94,18 +94,12 @@ pub struct Say {
     pub words: String,
 }
 
-/// By name: the map, then the planets of each system.
-const FILES: [(&str, &str); 9] = [
-    ("map", include_str!("../levels/map.txt")),
-    ("tuff", include_str!("../levels/tuff.txt")),
-    ("flint", include_str!("../levels/flint.txt")),
-    ("amber", include_str!("../levels/amber.txt")),
-    ("galena", include_str!("../levels/galena.txt")),
-    ("granite", include_str!("../levels/granite.txt")),
-    ("obsidian", include_str!("../levels/obsidian.txt")),
-    ("gabbro", include_str!("../levels/gabbro.txt")),
-    ("krateron", include_str!("../levels/krateron.txt")),
-];
+/// By name: the map, then the planets of each galaxy.
+macro_rules! files {
+    ($($name:literal)*) => { &[$(($name, include_str!(concat!("../levels/", $name, ".txt")))),*] };
+}
+
+const FILES: &[(&str, &str)] = files!("map" "tuff" "obsidian" "galena" "amber" "flint" "granite");
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Rival {
@@ -130,22 +124,31 @@ impl Rival {
     }
 }
 
-/// Planets that open one after the other.
+/// Planets that tell one story.
 #[derive(Clone, Debug, PartialEq, Eq)]
-pub struct System {
+pub struct Galaxy {
     /// The name of its file.
     pub id: String,
     pub title: String,
-    /// So many planets must be won before it opens.
+    /// So many of these galaxies must be won before it opens, by their ids.
     pub needs: usize,
-    /// Their numbers, in the order they open.
+    pub after: Vec<String>,
+    /// Their numbers. The last one is the final planet: who has won it has won the galaxy.
     pub planets: Vec<u32>,
+}
+
+impl Galaxy {
+    pub fn last(&self) -> u32 {
+        *self.planets.last().expect("the reader refuses a galaxy without planets")
+    }
 }
 
 #[derive(Clone, Debug)]
 pub struct Level {
     pub id: u32,
     pub title: String,
+    /// The planets of its galaxy that must be won before it opens. None: it opens with the galaxy.
+    pub after: Vec<u32>,
     /// The one new thing it teaches.
     pub idea: Option<String>,
     pub rivals: Vec<Rival>,
@@ -157,7 +160,7 @@ pub struct Level {
     pub gives: Option<String>,
     /// What the map says. `|` breaks the line.
     pub card: Option<String>,
-    /// Several of one moment follow each other. What the whole system says stands before them.
+    /// Several of one moment follow each other. What the whole galaxy says stands before them.
     pub says: Vec<Say>,
     /// The good number of turns.
     pub par: Option<u32>,
@@ -180,53 +183,79 @@ pub fn campaign() -> Vec<Level> {
     read_levels(include_str!("../levels/campaign.txt")).expect("a test reads the campaign")
 }
 
-/// The eight systems, in the order of the map.
-pub fn systems() -> &'static [System] {
+/// The galaxies, in the order of the map.
+pub fn galaxies() -> &'static [Galaxy] {
     &map().0
 }
 
-/// The planets of all systems, in the order of the map.
+/// The planets of all galaxies, in the order of the map.
 pub fn planets() -> &'static [Level] {
     &map().1
 }
 
-fn map() -> &'static (Vec<System>, Vec<Level>) {
-    static MAP: OnceLock<(Vec<System>, Vec<Level>)> = OnceLock::new();
-    MAP.get_or_init(|| read_map(&FILES).unwrap_or_else(|mistake| panic!("{mistake}")))
+fn map() -> &'static (Vec<Galaxy>, Vec<Level>) {
+    static MAP: OnceLock<(Vec<Galaxy>, Vec<Level>)> = OnceLock::new();
+    MAP.get_or_init(|| read_map(FILES).unwrap_or_else(|mistake| panic!("{mistake}")))
 }
 
-/// The systems and planets of these files, each a name and a text. A mistake names its file and line.
-pub fn read_map(files: &[(&str, &str)]) -> Result<(Vec<System>, Vec<Level>), String> {
+/// The galaxies and planets of these files, each a name and a text. A mistake names its file and line.
+pub fn read_map(files: &[(&str, &str)]) -> Result<(Vec<Galaxy>, Vec<Level>), String> {
     let text = |name: &str| {
         let file = files.iter().find(|(file, _)| *file == name);
         file.map(|(_, text)| *text).ok_or_else(|| format!("there is no file `{name}.txt`"))
     };
-    let (mut systems, mut planets) = (Vec::<System>::new(), Vec::new());
+    // Each galaxy with its line, and what must be won before each of its planets.
+    let mut read = Vec::<(usize, Galaxy, Vec<Vec<u32>>)>::new();
     for (line, words) in lines(text("map")?) {
         let mistake = |what| format!("map.txt, {}", Mistake { line, what });
-        match (&words[..], systems.last_mut()) {
-            (["system", id, title @ .., "needs", needs], _) => systems.push(System {
-                id: id.to_string(),
-                title: title.join(" "),
-                needs: number(needs).map_err(mistake)?,
-                planets: Vec::new(),
-            }),
-            (["planets", ids @ ..], Some(system)) => {
-                let ids = ids.iter().map(|id| number(id)).collect::<Result<_, _>>();
-                system.planets = ids.map_err(mistake)?;
-                let levels = read_levels(text(&system.id).map_err(mistake)?)
-                    .map_err(|what| format!("{}.txt, {what}", system.id))?;
-                if !levels.iter().map(|level| level.id).eq(system.planets.iter().copied()) {
-                    return Err(mistake(format!("`{}.txt` holds other planets", system.id)));
+        let (head, after) = match words.iter().position(|word| *word == "after") {
+            Some(at) => (&words[..at], &words[at + 1..]),
+            None => (&words[..], &[][..]),
+        };
+        match (head, read.last_mut()) {
+            (["galaxy", id, title @ ..], _) => {
+                let (needs, after) = match after {
+                    [needs, "of", after @ ..] => (number(needs).map_err(mistake)?, after),
+                    _ => (after.len(), after),
+                };
+                let known = |id: &&&str| read.iter().any(|(_, galaxy, _)| galaxy.id == **id);
+                if let Some(id) = after.iter().find(|id| !known(id)) {
+                    return Err(mistake(format!("no galaxy `{id}` stands before this one")));
                 }
-                planets.extend(levels);
+                if needs > after.len() {
+                    return Err(mistake(format!("{needs} of {} galaxies", after.len())));
+                }
+                let after = after.iter().map(|id| id.to_string()).collect();
+                let (id, title) = (id.to_string(), title.join(" "));
+                read.push((line, Galaxy { id, title, needs, after, planets: Vec::new() }, Vec::new()));
+            }
+            (["planet", id], Some((_, galaxy, afters))) => {
+                let ids = after.iter().map(|id| number(id)).collect::<Result<Vec<u32>, _>>();
+                let ids = ids.map_err(mistake)?;
+                if let Some(id) = ids.iter().find(|id| !galaxy.planets.contains(id)) {
+                    return Err(mistake(format!("no planet {id} of this galaxy stands before this one")));
+                }
+                galaxy.planets.push(number(id).map_err(mistake)?);
+                afters.push(ids);
             }
             _ => {
-                return Err(mistake("a system is `system flint Flint needs 3`, then `planets 34 35`".into()));
+                let what = "a galaxy is `galaxy flint Flint after obsidian`, then `planet 45 after 42 43`";
+                return Err(mistake(what.into()));
             }
         }
     }
-    Ok((systems, planets))
+    let (mut galaxies, mut planets) = (Vec::new(), Vec::new());
+    for (line, galaxy, afters) in read {
+        let mistake = |what| format!("map.txt, {}", Mistake { line, what });
+        let levels = read_levels(text(&galaxy.id).map_err(mistake)?)
+            .map_err(|what| format!("{}.txt, {what}", galaxy.id))?;
+        if levels.is_empty() || !levels.iter().map(|level| level.id).eq(galaxy.planets.iter().copied()) {
+            return Err(mistake(format!("`{}.txt` holds other planets", galaxy.id)));
+        }
+        planets.extend(levels.into_iter().zip(afters).map(|(level, after)| Level { after, ..level }));
+        galaxies.push(galaxy);
+    }
+    Ok((galaxies, planets))
 }
 
 /// A line that says something: its number and its words.
@@ -296,6 +325,7 @@ fn read_level((head, words): &Line, lines: &[Line], checked: bool) -> Result<Lev
     let mut level = Level {
         id: number(id).map_err(mistake(*head))?,
         title: title.join(" "),
+        after: Vec::new(),
         idea: None,
         rivals: Vec::new(),
         races: Vec::new(),
