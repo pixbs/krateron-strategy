@@ -131,7 +131,8 @@ All numbers here are pixels of the picture, unless they say otherwise. Names in 
 |---|---|---|
 | `lamp`, a stone of the side's light | this unit can do something useful | hops |
 | `ore` over a base | this base can buy something useful | hops |
-| `rank-1` to `rank-3` | rank of the chosen unit: the head of a squad, a disc in the side's colour with one, two or three lines. On keys, `key-rank-1` to `key-rank-3`, it is of one tone and the lines are cut out. Two lines never stand without the disc: that is the pause. Over a tile it gets to and cannot enter: the rank it needs | no |
+| `rank-1` to `rank-3` | rank of the chosen unit: the head of a squad, a disc in the side's colour with one, two or three lines. On keys, `key-rank-1` to `key-rank-3`, it is of one tone and the lines are cut out. Two lines never stand without the disc: that is the pause. | no |
+| `need-2`, `need-3` | over a tile the chosen unit gets to and cannot enter: a lock of night with an edge of snow, and on it the two or three lines of the rank it needs. No head and no side's colour: that would be a unit | no |
 | `target`, a ring with a dot and four marks | a tap takes something of the rival | hops |
 | `link` | this claim joins two own realms | no |
 | `dark` | this unit goes dark next turn | flickers |
@@ -148,7 +149,7 @@ All numbers here are pixels of the picture, unless they say otherwise. Names in 
 | Sight: an attack | the same, and from the middle of each edge a tick of the same red, 3 wide, a third of the way to the middle of the tile. `target` over it |
 | Frame: own land to walk to | the six corners in shade, 1 wide, 2.4 units inside the edge |
 | Frame in his colour: where a rival's chosen unit can go | the same corners in the colour of his side. Nothing rises |
-| Guarded | the tile stays down, lines of shade across it, 2.4 units apart. Over it `rank-2` or `rank-3`: what it would need |
+| Guarded | the tile stays down, lines of shade across it, 2.4 units apart. Over it `need-2` or `need-3`: what it would need |
 | Chosen | two thin rings of night |
 | The chosen realm | its border 3 wide instead of 1 |
 | Corners of white tiles | three ticks of glacier, 2.6 units long, where three tiles meet. Only near |

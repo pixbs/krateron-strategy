@@ -54,9 +54,13 @@ pub(crate) fn rank(rank: Rank) -> &'static str {
     }
 }
 
-/// Over a closed tile the rank that gets in, or the high tower that lets nobody.
+/// Over a closed tile a lock with the rank that gets in, or the high tower that lets nobody. No head: that is a unit.
 fn asks(need: Option<Rank>) -> &'static str {
-    need.map_or("high-tower", rank)
+    match need {
+        None => "high-tower",
+        Some(Rank::Three) => "need-3",
+        Some(_) => "need-2",
+    }
 }
 
 /// All signs of a moment. `pressed`: the key under the finger.

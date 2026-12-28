@@ -32,7 +32,7 @@ The same everywhere. Each has motion or shape, never colour alone. **What can be
 | Raised | The tile stands up on walls of basalt, with a rim in the side's colour | Tap here and it is yours |
 | Sight | Raised, and six ticks run from its edges inward. The sign of a target hops over it | Tap here and something of the rival is gone |
 | Frame | The six corners of the tile in shade | Own land: the unit can walk here |
-| Guarded | The tile stays down, hatched in shade. Over it the rank it needs, or a high tower where nobody gets in | A tower guards it. A tap says which |
+| Guarded | The tile stays down, hatched in shade. Over it a lock with the rank it needs, or a high tower where nobody gets in | A tower guards it. A tap says which |
 
 How they are drawn: `docs/interface.md`, "Marks on the ground". Picture: [phone](interface/match-phone.png), [desktop](interface/match-desktop.png).
 

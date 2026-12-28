@@ -484,11 +484,11 @@ mod tests {
         &["Undo", "End turn", "Win", "Pause", "lamp"],
         &["Unit", "Ore", "ore"],
         &["target"],
-        &["Rank up", "rank-1", "rank-2"],
+        &["Rank up", "rank-1", "rank-2", "need-2"],
         &["Panels", "Energy", "energy", "energy-out", "dark", "Unit lost", "rubble"],
         &["Drill"],
         &["cost"],
-        &["rank-3"],
+        &["rank-3", "need-3"],
         &[],
         &["Land lost", "Base moved"],
     ];
