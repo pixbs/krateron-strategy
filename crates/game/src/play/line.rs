@@ -258,6 +258,7 @@ fn takes(state: &State, rank: Rank) -> String {
             }
             parts.push("bases");
         }
+        Rank::Three if has(state, Purchase::High, Cover::High) => parts.push("all but a high tower"),
         Rank::Three => parts.push("everything"),
     }
     list(&parts)
@@ -267,7 +268,7 @@ fn takes(state: &State, rank: Rank) -> String {
 fn unit(state: &State, rank: Rank) -> String {
     let tower = match rank {
         Rank::One | Rank::Two if has(state, Purchase::Tower, Cover::Tower) => " A tower stops it.",
-        Rank::Three => " Eats 2 energy and 1 ore a turn.",
+        Rank::Three => " Eats 2 energy and 1 ore.",
         _ => "",
     };
     format!("Takes {}.{tower}", takes(state, rank))
@@ -369,7 +370,7 @@ fn thing(state: &State, what: Purchase) -> Words {
     let (name, text) = match what {
         Purchase::Unit => ("Unit", unit(state, Rank::One)),
         Purchase::Rank2 => ("Rank 2", format!("Raise a unit. It takes {}.", takes(state, Rank::Two))),
-        Purchase::Rank3 => ("Rank 3", "Takes everything, and eats 1 ore a turn.".to_owned()),
+        Purchase::Rank3 => ("Rank 3", format!("Takes {}, and eats 1 ore a turn.", takes(state, Rank::Three))),
         Purchase::Panels => ("Panels", "Build panels. They give 2 energy a turn.".to_owned()),
         Purchase::Drill => {
             ("Drill", format!("Build drills. They turn 3 energy into {} ore.", drill_gives(state, PLAYER)))

@@ -269,7 +269,7 @@ Everything the game writes. Short, small words, two short sentences at most. One
 |---|---|---|
 | Own unit | Rank 1 | Takes land, spires and panels. With towers known also: A tower stops it. |
 | | Rank 2 | Takes rank 1, drills and bases. With towers known also: A tower stops it. |
-| | Rank 3 | Takes everything. Eats 2 energy and 1 ore a turn. |
+| | Rank 3 | Takes everything, with high towers known: Takes all but a high tower. Eats 2 energy and 1 ore. |
 | Own unit that is done | Rank 2 | Done for this turn. |
 | Own base | Base | Gives 1 ore and 1 energy a turn. Units come from here. |
 | Own empty tile | Empty land | Gives 1 energy a turn. With towers known also: A tower here guards the land beside it. |

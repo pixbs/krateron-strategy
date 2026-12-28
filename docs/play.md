@@ -177,7 +177,7 @@ Opens after Tuff. `obsidian.txt`.
 | 47 The meeting | A draft, the map of 33 | Nothing | 3, 26 | blue short 80, Rank 2 | 60 % for 2 turns, or no other base left | Rank 2 takes the base | 6 |
 | 34 The lookout | None for now: a plain fight for the middle | Nothing | 4, 31 | blue short 20, Rank 2 | 60 % for 3 turns | Blue closes the middle first | 9 |
 | 48 The quiet planet | A draft, the map of 38 | Nothing | 4, 41, a third spires | blue short 50, Drill, Harvest | 60 % for 3 turns | He clears the wood and buys the rest | 10 |
-| 49 The stolen base (final) | A draft, the map of 40 | Free play | 4, 30 | blue short 40, Tower | 60 % for 3 turns | Rank 1 stands before the tower while Blue grows | 10 |
+| 49 The stolen base (final) | A draft, the map of 40 | Free play | 4, 30 | blue short 40, Tower | 60 % for 3 turns | Rank 1 stands before the tower while Blue grows | 8 |
 
 | Planet | Card | `start` | `win` |
 |---|---|---|---|
@@ -271,7 +271,7 @@ Opens after any two of Galena, Amber and Flint. `granite.txt`.
 
 | Planet | New idea | It gives | n, land | Rivals: how they play, hostility, has | Won by | How it is lost | Turns |
 |---|---|---|---|---|---|---|---|
-| 40 The outer wall | A tower guards | Tower | 4, 30 | blue short 40, Tower | 60 % for 3 turns | Rank 1 stands before the tower while Blue grows | 10 |
+| 40 The outer wall | A tower guards | Tower | 4, 30 | blue short 40, Tower | 60 % for 3 turns | Rank 1 stands before the tower while Blue grows | 8 |
 | 44 The back door | One wide way, one thin | Nothing | 5, 65 | blue greedy 40, Rank 2, Tower; a tower shuts his end of the thin way | 60 % for 3 turns | The thin way was left open | 19 |
 | 41 The heart (final) | A high tower stops rank 2 | High tower | 4, 37 | blue greedy 40, Tower, High tower | 60 % for 3 turns | Rank 2 stands before the tower while Blue grows | 12 |
 

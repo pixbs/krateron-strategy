@@ -293,13 +293,13 @@ pub(crate) const RED: &str = "red 6 38-42 63\nred rank1 38 39!\nred rank2 63";
 const TOWERS: &str = "allow unit rank2 rank3 panels drill tower high\n\
     red 6 38-42 63 73\nred rank1 38 41!\nred rank2 63";
 
-/// Blue has so much energy.
-fn before_towers(energy: u32) -> Box<Play> {
+/// A high tower of blue, and what else it has.
+fn before_towers(blue: &str, hand: Hand) -> Box<Play> {
     let red = format!(
         "allow unit rank2 rank3 panels drill tower high\n\
-         red 6 38 40-42 63\nblue 37\nred rank1 38 41!\nred rank2 63\nhigh 37\ntower 87\nstore 35 5 {energy}"
+         red 6 38 40-42 63\nblue 37\nred rank1 38 41!\nred rank2 63\nhigh 37\n{blue}"
     );
-    scene(&red, 5, true, chosen(Chosen::Unit(38)))
+    scene(&red, 5, true, hand)
 }
 
 pub(crate) const SCENES: &[Scene] = &[
@@ -314,9 +314,9 @@ pub(crate) const SCENES: &[Scene] = &[
     ("tower", || scene(TOWERS, 9, true, Hand { buying: Some(Purchase::Tower), ..chosen(Chosen::Tile(39)) })),
     ("own-tower", || scene(&format!("{TOWERS}\ntower 39"), 9, true, chosen(Chosen::Tile(39)))),
     // Rank 1 before a high tower and a tower. Between it and the cut off land lies a tile that joins them.
-    ("guarded", || before_towers(7)),
+    ("guarded", || before_towers("tower 87\nstore 35 5 7", chosen(Chosen::Unit(38)))),
     // The same high tower without energy.
-    ("guarded-out", || before_towers(0)),
+    ("guarded-out", || before_towers("store 35 5 0", Hand::default())),
 ];
 
 #[cfg(test)]

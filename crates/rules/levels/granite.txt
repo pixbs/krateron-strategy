@@ -3,7 +3,7 @@
 level 40 The outer wall
 gives tower
 coins 1
-par 10
+par 8
 was 6
 card Blue sits behind a tower.|Rank 2 walks past it.
 say start A tower guards its tile and those beside it. Rank 1 stays out.
@@ -28,7 +28,7 @@ tower 2
 red rank1 10 13
 blue rank1 16 20
 hard stock blue 5 8
-hard par 11
+hard par 9
 
 level 44 The back door
 coins 2

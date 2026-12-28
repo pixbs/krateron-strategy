@@ -99,7 +99,7 @@ hard par 11
 level 49 The stolen base
 gives free
 coins 1
-par 10
+par 8
 card The base is behind a tower.|Rank 2 walks past it.
 say start A tower guards its tile and those beside it. Rank 1 stays out.
 say win Planets without a name are open to you. Pick a number.
@@ -123,4 +123,4 @@ tower 2
 red rank1 10 13
 blue rank1 16 20
 hard stock blue 5 8
-hard par 11
+hard par 9
