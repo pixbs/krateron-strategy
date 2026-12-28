@@ -26,6 +26,13 @@ pub fn cut(picture: &mut Picture, [x, y, width, height]: Place, tone: Tone, corn
     }
 }
 
+/// The ground of a plate, for words and for a small scene.
+pub fn bare(picture: &mut Picture, place: Place) {
+    let [x, y, width, height] = place;
+    cut(picture, [x - 1, y - 1, width + 2, height + 2], Tone::Night, 3);
+    cut(picture, place, Tone::Snow, 2);
+}
+
 /// How high a plate of this width is that [`tell`]s these words.
 pub fn height(words: &str, width: i32) -> i32 {
     let rows = if words.is_empty() { 0 } else { text::rows(words, width - 20) };
@@ -35,9 +42,8 @@ pub fn height(words: &str, width: i32) -> i32 {
 /// A name and the words under it. `changes`: at the right of the name what a purchase changes a turn, each number
 /// with the name of its sign, as `(-1, "energy")`. The plate is as high as [`height`] says.
 pub fn tell(picture: &mut Picture, place: Place, name: &str, words: &str, changes: &[(i32, &str)]) {
-    let [x, y, width, height] = place;
-    cut(picture, [x - 1, y - 1, width + 2, height + 2], Tone::Night, 3);
-    cut(picture, place, Tone::Snow, 2);
+    let [x, y, width, _] = place;
+    bare(picture, place);
     text::line(picture, name, x + 10, y + 10, false, Tone::Night);
     let mut left = x + 20 + text::width(name, false);
     for (number, sign) in changes.iter().filter(|(number, _)| *number != 0) {

@@ -2,7 +2,7 @@
 
 **The idea: keys on the sky.** Planet and space fill the screen, no panel lies behind anything. What can be done is a key with a word that says what it does. A key is there only while it can be used. The next step is white. Words stand on a plate above the keys, and only when there is something to say.
 
-The match, its pause, its end and the map have keys. Skills, guide and free play still stand on columns of basalt: there what can be done stands up, what cannot is sunk and dark, what waits for a tap burns.
+Everything has keys but free play. Its two screens still stand on columns of basalt: there what can be done stands up, what cannot is sunk and dark, what waits for a tap burns.
 
 Planet and interface are one picture on one grid of pixels. The pictures lie in `docs/interface`, three times as large as they are. All drawings are text files: `crates/kit/sprites/README.md`. Where text and picture disagree, the picture wins.
 
@@ -34,7 +34,7 @@ All numbers here are pixels of the picture, unless they say otherwise. Names in 
 
 The smallest column of the 15 screens that were tried is 52 CSS pixels wide.
 
-- **Low**: upright, and less than 430 pixels between what the device covers. The tiers of the skills are 65 apart, their plate lies 24 below the lowest, its scene is 72 wide.
+- **Low**: upright, and less than 430 pixels between what the device covers. The tiers of the skills are 65 apart, their plate lies 24 below the lowest, its scene is 68 wide.
 
 ## Zones
 
@@ -114,9 +114,9 @@ The smallest column of the 15 screens that were tried is 52 CSS pixels wide.
 | Not now: too dear, or the one before is missing | tones "dark" | shade on glacier, a line of shade | dark |
 | Not found | a bare dark tile with `guide`, the question mark | the same | dark |
 
-- The one in hand has the ring. A plate shows it: at the left a small real scene, 112 wide, that plays what the skill does in three steps and begins again; at the right its name in big letters, one line, and in shade why it cannot be learnt now: `Costs 9 ore, you have 7.` `Learn Harvest first.` `On {name}.` Or `Learnt.`
+- The one in hand has the ring. A plate shows it: at the left, lying above, a small real scene, 108 wide, that plays what the skill does in three steps and begins again; at the right its name, one line in shade, and in night why it cannot be learnt now: `Costs 9 ore, you have 7.` `Learn Harvest first.` `On {name}.` Or `Learnt.`
 - **A rival's stone**, `stones`: 7 × 9, a line of night around his colour, his cuts across, as in the bar of land. One for each rival that has the skill, 1 apart, on the upper edge of its name.
-- Columns: `back`, and at the right the skill itself with the price and the word Learn.
+- Keys: Back, and as the main key Learn with the sign of the skill and its price in the middle. White if it can be learnt, else night. None for what is learnt, its place stays empty.
 - **Signs of the skills**, small and big: `skills`, `crossing`, `twice`, `harvest`, `deep`, `tower`, `high-tower`, `key-rank-2`, `key-rank-3`, ink; `energy`, `ore` for the other two things of 1.0. The skill Again has the sign `twice`: `again` is the sign for playing a level again.
 
 **Map**: one space, seen from three distances. Pictures: [sun](interface/map-phone.png), [planet](interface/map-planet-phone.png), [galaxies](interface/map-galaxies-phone.png), and the same with `-desktop`. `crates/game/src/space.rs` holds the places, `map.rs` the rest.
@@ -221,7 +221,7 @@ Phone and desktop for each. Tablet: [turn](interface/turn-tablet.png).
 | Loss [phone](interface/loss-phone.png) [desktop](interface/loss-desktop.png) | planet, receipt | map, easier with 5 more ore, again as the next step. The match starts at once |
 | Pause [phone](interface/pause-phone.png) [desktop](interface/pause-desktop.png) | the planet, and keys: Sound on, Motion on, Rival 2, which is the speed of the rivals, Map, Again, Guide, Play. The plate: name of the planet, what the goal is, how much of it there is | Sound and Motion: the word and the sign say off, `sound-off`, `motion-off`. Rival: 1 to 3, `fast-1` to `fast-3`. The key flaps over. Play: the match goes on |
 | Pause on the map [phone](interface/pause-map-phone.png) [desktop](interface/pause-map-desktop.png) | the same keys without Map and Again, no plate. The main key is Map | Map: back to the map |
-| Guide [phone](interface/guide-phone.png) [desktop](interface/guide-desktop.png) | head, one page: a real scene, its name, which of how many, up to four rows | back to where it was opened, the page before, the next page. A finger to the side turns the page too |
+| Guide [phone](interface/guide-phone.png) [desktop](interface/guide-desktop.png) | head, one page: a real scene, its name, which of how many, up to four rows | Back: to where it was opened. Before: the page before. Next, the main key: the next page. A finger to the side turns the page too |
 | Goal of income, Takachiho [phone](interface/income-phone.png) [desktop](interface/income-desktop.png) | plates instead of the bar of land | as a turn |
 | First steps | as every match, but without energy: what was not taught is not there | as a turn |
 | The way to the skills [phone](interface/skills-column-phone.png) [desktop](interface/skills-column-desktop.png), nothing to pay with [phone](interface/skills-column-low-phone.png) [desktop](interface/skills-column-low-desktop.png) | nothing chosen, in a level with skills: the key Skills, last in the row, also with nothing to pay with | key: the skills |
@@ -253,9 +253,9 @@ Only whole pixels, no blur, no fade. 12 pictures a second for what lives, up to 
 | Somebody speaks | the figure rises from the edge, then the plate stands there and the letters come. It sinks into the edge again. The keys are away | `rise`, `sink` |
 | The map | a flight to a planet 700 ms, to a sun or all galaxies 800 ms, slow at both ends. A match opens and closes with the light of day, a disc of glacier that grows from the planet or shrinks to it, 600 and 400 ms | `flap` for the keys |
 | A galaxy opens | after the win: out to the sun, then out until all suns are seen, over, and down to the new one, 1.5 s | |
-| Skills | the keys and the planet go, the tree stands there at once. Back: the other way | `sink`, `rise` |
+| Skills | the planet goes, the tree stands there at once, its keys flap open. Back: at once | `flap` |
 | A real scene in a plate | three steps of 0.8 s, 1.6 s still, again | |
-| Learnt | light climbs from its name to the next tile, 400 ms. Then the ring goes and the column of learn sinks | `climb`, `sink` |
+| Learnt | light climbs from its name to the next tile, 400 ms. Then the ring and the key Learn go | `climb` |
 | Nothing left to do | End turn turns white with the next picture | |
 | The goal is met | the realm flashes ring by ring from the base, 83 ms each: its snow takes the side's colour. Again every 2 s | |
 | Win, loss | after 700 ms the receipt comes up from its lower edge, 400 ms for a line, 520 for one of three rows, 80 for the rule. Heard: the paper `step`, the score `claim-3`, the coin `claim-5`, what is new `rank`. A tap shows all at once | it stands there |
@@ -276,8 +276,8 @@ Everything the game writes. Short, small words, two short sentences at most. One
 | Title | KRATERON |
 | Galaxies | Tuff, Obsidian, Galena, Amber, Flint, Granite: kinds of rock, placeholders for the races of `docs/story.md` |
 | Planets | what one finds there, `docs/play.md`, "The planets". Their cards and all that the ring says stand there and in `crates/rules/levels` |
-| Columns and keys outside a match | Play, Hard, Free, Free play, Galaxies, Back, Map, Again, Easier, Learn |
-| Keys of a match | End turn, Undo, Faster, Rank 1 to 3, Base, Build, Skills, Unit, Tower, High tower, Panels, Drill, Move again, 2 units, 3 tiles, 1 base |
+| Columns and keys outside a match | Play, Hard, Free, Free play, Galaxies, Back, Map, Again, Easier |
+| Keys of a match | End turn, Undo, Faster, Rank 1 to 3, Base, Build, Skills, Unit, Tower, High tower, Panels, Drill, Move again, 2 units, 3 tiles, 1 base. Skills: Back, Learn. Guide: Back, Before, Next |
 | The goal is met | Win. The plate: You can win. Win now, or play on until the whole planet is yours. |
 | The turn of a rival | Blue. He moves now. |
 | Win, loss | {name} is yours, {name} is yellow, {name} is green, {name} is blue. Wider than w − 20: the name in a line of its own |

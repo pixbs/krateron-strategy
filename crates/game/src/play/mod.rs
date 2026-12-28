@@ -323,14 +323,14 @@ impl Play {
 
     /// The skills or the ring have the screen.
     fn covered(&self) -> bool {
-        self.tree.is_there() || self.talk.speaks()
+        self.tree.is_open() || self.talk.speaks()
     }
 
     /// The ring comes if it is the moment for it, and the planet turns to what it speaks of. True if it does.
     fn talks(&mut self, shared: &Shared) -> bool {
         self.waits = false;
         let Some(stage) = self.stage.as_mut() else { return false };
-        if self.tree.is_there() || self.talk.speaks() {
+        if self.tree.is_open() || self.talk.speaks() {
             return false;
         }
         let Some(speech) = self.teach.speech(shared) else { return false };
@@ -813,7 +813,7 @@ impl Place for Play {
                 let mut signs = signs::signs(game, &self.hand, self.hud.pressed());
                 self.teach.first(game, &mut signs);
                 // Nothing is bought while the pipes stand there, and no more than three things are hinted at.
-                signs.retain(|sign| !self.tree.is_there() || matches!(sign.name, "lamp" | "dark"));
+                signs.retain(|sign| !self.tree.is_open() || matches!(sign.name, "lamp" | "dark"));
                 signs.retain(|sign| !self.talk.speaks() || self.talk.is_about(sign.at));
                 let motion = self.moving.as_ref().or(self.watch.as_ref().and_then(Watch::motion));
                 let hops = motion.map_or(Vec::new(), Motion::hops);

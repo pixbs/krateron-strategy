@@ -2,12 +2,12 @@
 
 use std::cmp::Reverse;
 
-use kit::column::{self, Column};
-use kit::sprite::{Paint, Sheet};
+use kit::column;
+use kit::key::{Key as Cap, State, Touch};
 use kit::{Picture, Tone, plate, text};
 
 use crate::match_::find;
-use crate::place::{Frame, Go, Place, Shared};
+use crate::place::{Frame, Go, Main, Place, Row, Shared, places};
 use crate::play::hud::Zones;
 use crate::save::Save;
 use crate::scenes::Scene;
@@ -93,19 +93,8 @@ enum Item {
 impl Item {
     const ALL: [Item; 3] = [Item::Back, Item::Before, Item::Next];
 
-    /// Its left edge, and how high it stands: the one that leads on a little higher.
-    fn stand(self, zones: &Zones) -> (i32, i32) {
-        let high = column::up(zones.big, zones.bottom);
-        match self {
-            Item::Back => (0, high - 5),
-            Item::Before => (zones.width - 2 * column::WIDTH, high - 5),
-            Item::Next => (zones.width - column::WIDTH, high),
-        }
-    }
-
     fn place(self, zones: &Zones) -> column::Place {
-        let (x, high) = self.stand(zones);
-        column::place(&Picture::new(0, zones.height as usize, Tone::Glacier), x, high)
+        places(zones, Main::Outside(3), Row::None, "").main[self as usize]
     }
 
     fn at(zones: &Zones, (x, y): (i32, i32)) -> Option<Item> {
@@ -115,67 +104,52 @@ impl Item {
         })
     }
 
-    fn draw(self, picture: &mut Picture, zones: &Zones, pressed: bool) {
-        let (x, mut high) = self.stand(zones);
-        high += if pressed { column::PRESSED } else { 0 };
-        let plain = Sheet::Tiles.sprite("plain").expect("the file has a plain tile");
-        let play = Sheet::SignsBig.sprite("play").expect("the file has the sign");
-        let sign = match self {
-            Item::Back => Sheet::SignsBig.sprite("back"),
-            Item::Before => None,
-            Item::Next => Some(play),
+    fn draw(self, picture: &mut Picture, zones: &Zones, touch: Touch) {
+        let (sign, word, state) = match self {
+            Item::Back => ("back", "Back", State::Ready),
+            Item::Before => ("before", "Before", State::Ready),
+            Item::Next => ("play", "Next", State::Next),
         };
-        let (ring, light) = if self == Item::Next { (true, high) } else { (false, 0) };
-        Column { sign, ring, light, ..Column::new(plain, zones.big) }.draw(picture, x, high);
-        if self == Item::Before {
-            // The sign of the next page, turned round.
-            let (left, top) = (x + 19, picture.height as i32 - high - 24);
-            for (i, j) in (0..play.width).flat_map(|i| (0..play.height).map(move |j| (i, j))) {
-                if let Some(tone) = play.tone(play.width - 1 - i, j, Paint::default()) {
-                    picture.set(left + i, top + j, tone);
-                }
-            }
-        }
+        Cap { sign, word, state, touch, ..Cap::default() }.draw(picture, self.place(zones));
     }
 }
 
 /// From the edge of the plate to its words.
 const MARGIN: i32 = 10;
+/// From the edge of the plate to the scene.
+const FRAME: i32 = 4;
 
 /// Where the page lies.
 struct Plan {
     /// The middle of the head, and the top of its letters.
     head: (i32, i32),
-    /// The scene with its line around it, and the words below.
+    page: column::Place,
+    /// Where in it the scene plays, and the top of the words below.
     scene: column::Place,
-    words: column::Place,
-    /// From the top of the words to the name, and to the text.
-    rows: [i32; 2],
+    words: i32,
 }
 
 impl Plan {
     fn of(zones: &Zones) -> Self {
-        let Zones { width, height, top, bottom, upright, .. } = *zones;
-        // Lying, one column stands to the left of the page and two to the right.
-        let (middle, head, side) = if upright {
-            (width / 2, top + 4, width - 8)
+        let Zones { width, top, upright, .. } = *zones;
+        let [keys, high, ..] = Item::Back.place(zones);
+        // Lying, the keys stand to the right of the page.
+        let (middle, head, side, low) = if upright {
+            (width / 2, top + 4, width - 16, high - 6)
         } else {
-            ((width - column::WIDTH) / 2, 4, width - 3 * column::WIDTH - 20)
+            (keys / 2, 4, keys - 20, zones.height - 10.max(zones.bottom))
         };
         let side = side.min(304);
         // As high as the longest page needs, so nothing jumps from page to page.
-        let rows = PAGES.iter().map(|page| text::rows(page.text, side - 2 * MARGIN)).max().unwrap_or(0);
-        let (first, below) = if upright { (36, 0) } else { (33, 5) };
-        let words = first + rows * text::line_height(false) + below;
+        let words = PAGES.iter().map(|page| plate::height(page.text, side)).max().unwrap_or(0);
         let y = head + if upright { 30 } else { 22 };
-        let low = if upright { Item::Next.place(zones)[1] } else { height - bottom.max(48) };
         let scene = (side * 4 / 5).min(low - y - words);
         let x = middle - side / 2;
         Self {
             head: (middle, head),
-            scene: [x, y, side, scene + 1],
-            words: [x, y + scene, side, words],
-            rows: [9, first],
+            page: [x, y, side, scene + words],
+            scene: [x + FRAME, y + FRAME, side - 2 * FRAME, scene - FRAME],
+            words: y + scene,
         }
     }
 }
@@ -186,7 +160,7 @@ const ASIDE: f32 = 24.;
 struct Finger {
     id: u32,
     from: (i32, i32),
-    /// The column it came down on.
+    /// The key it came down on.
     on: Option<Item>,
 }
 
@@ -197,6 +171,8 @@ pub(crate) struct Guide {
     /// The scene of a page, by its number.
     shown: Option<(usize, Shown)>,
     finger: Option<Finger>,
+    /// The key under the mouse.
+    over: Option<Item>,
     go: Option<Go>,
     /// Every page is there, whatever was met: for the scene.
     all: bool,
@@ -237,20 +213,26 @@ impl Guide {
         let page = &PAGES[self.page(shared)];
         picture.tones.fill(Tone::Glacier);
         text::centred(picture, "Guide", plan.head.0, plan.head.1, true, Tone::Night);
-        plate::plate(picture, plan.scene);
+        plate::bare(picture, plan.page);
         if let Some((_, shown)) = &self.shown {
             shown.draw(picture);
         }
-        plate::plate(picture, plan.words);
-        let ([x, y, width, _], [name, first]) = (plan.words, plan.rows);
-        text::line(picture, page.name, x + MARGIN, y + name, true, Tone::Night);
+        let ([x, _, width, _], y) = (plan.page, plan.words);
+        // Lying, the scene goes on behind the words.
+        picture.fill(plan.scene[0], y, plan.scene[2], plan.scene[3] / 5, Tone::Snow);
+        text::line(picture, page.name, x + MARGIN, y + 10, false, Tone::Night);
         let count = self.count(shared);
         let right = x + width - MARGIN - text::width(&count, false);
-        text::line(picture, &count, right, y + name + 5, false, Tone::Night);
-        text::words(picture, page.text, x + MARGIN, y + first, width - 2 * MARGIN, Tone::Night);
+        text::line(picture, &count, right, y + 10, false, Tone::Shade);
+        text::words(picture, page.text, x + MARGIN, y + 24, width - 2 * MARGIN, Tone::Shade);
         let held = self.finger.as_ref().and_then(|finger| finger.on);
         for item in Item::ALL {
-            item.draw(picture, zones, held == Some(item));
+            let touch = match () {
+                () if held == Some(item) => Touch::Pressed,
+                () if self.over == Some(item) => Touch::Over,
+                () => Touch::None,
+            };
+            item.draw(picture, zones, touch);
         }
     }
 }
@@ -261,6 +243,7 @@ impl Place for Guide {
         match input {
             Input::Press { id, x, y } if self.finger.is_none() => {
                 let from = zones.pixel(x, y);
+                self.over = None;
                 self.finger = Some(Finger { id, from, on: Item::at(&zones, from) });
             }
             Input::Move { id, x, y } => {
@@ -285,6 +268,7 @@ impl Place for Guide {
             Input::Cancel { id } => {
                 self.finger.take_if(|finger| finger.id == id);
             }
+            Input::Hover { x, y } => self.over = Item::at(&zones, zones.pixel(x, y)),
             Input::Key(Key::Back) => self.tap(shared, Item::Back),
             Input::Key(Key::Left) => self.tap(shared, Item::Before),
             Input::Key(Key::Right | Key::Accept) => self.tap(shared, Item::Next),
@@ -303,7 +287,7 @@ impl Place for Guide {
             let [x, y, width, height] = plan.scene;
             // Lying, it goes on behind the words: so what stands above the middle is not cut off.
             let behind = if zones.upright { 0 } else { height / 5 };
-            let place = [x + 1, y + 1, width - 2, height - 2 + behind];
+            let place = [x, y, width, height + behind];
             fresh |= shown.step(seconds, place, shared.still);
             next = shown.next();
         }
@@ -364,18 +348,19 @@ mod tests {
             assert!(!screen.eq(&PHONE) || (zones.width, zones.height) == (260, 563));
             assert!(!screen.eq(&DESKTOP) || (zones.width, zones.height) == (480, 300));
             let plan = Plan::of(&zones);
-            let ([x, y, width, height], [_, first]) = (plan.words, plan.rows);
+            let [x, y, width, height] = plan.page;
             let room = width - 2 * MARGIN;
             for page in &PAGES {
                 let rows = text::rows(page.text, room);
                 assert!(rows <= 4, "{}: {rows} rows at {screen:?}", page.name);
-                assert!(first + rows * text::line_height(false) <= height);
-                let named = text::width(page.name, true) + 8 + text::width("8 of 8", false);
+                assert!(plan.words + plate::height(page.text, width) <= y + height);
+                let named = text::width(page.name, false) + 8 + text::width("8 of 8", false);
                 assert!(named <= room, "{}", page.name);
             }
             assert!(plan.scene[3] > 102, "the scene is too low at {screen:?}");
             for item in Item::ALL {
                 let [left, top, wide, _] = item.place(&zones);
+                assert!(text::width("Before", false) + 4 <= wide);
                 assert!(top >= y + height || left >= x + width || left + wide <= x, "{screen:?}");
             }
         }
@@ -427,7 +412,7 @@ mod tests {
     }
 
     #[test]
-    fn columns_keys_and_a_finger_turn_the_page() {
+    fn keys_and_a_finger_turn_the_page() {
         let (mut guide, mut shared) = begin("");
         let mut go = |inputs: &[Input]| {
             inputs.iter().for_each(|input| guide.input(&mut shared, *input));
