@@ -174,58 +174,61 @@ spent 9 13
 nn..n..nn
 n...n...n
 
-undo 12 10
-...nn.......
-..nnn.......
-.nnnnnnnnn..
-nnnnnnnnnnn.
-.nnn......nn
-..nn......nn
-..........nn
-.........nn.
-....nnnnnnn.
-....nnnnn...
+undo 10 10
+...n......
+..nn......
+.nnnnnnn..
+nnnnnnnnn.
+.nn....nnn
+..nn....nn
+...n....nn
+.......nnn
+..nnnnnnn.
+..nnnnnn..
 
-end 9 7
-nn.....nn
-nnnn...nn
-nnnnnn.nn
-nnnnnnnnn
-nnnnnn.nn
-nnnn...nn
-nn.....nn
+end 10 10
+n......nnn
+nn.....nnn
+nnn....nnn
+nnnn...nnn
+nnnnn..nnn
+nnnnn..nnn
+nnnn...nnn
+nnn....nnn
+nn.....nnn
+n......nnn
 
-play 7 7
-nn.....
-nnnn...
-nnnnnn.
-nnnnnnn
-nnnnnn.
-nnnn...
-nn.....
+play 8 8
+nn......
+nnnn....
+nnnnnn..
+nnnnnnnn
+nnnnnnnn
+nnnnnn..
+nnnn....
+nn......
 
-pause 7 9
-nnn.nnn
-nnn.nnn
-nnn.nnn
-nnn.nnn
-nnn.nnn
-nnn.nnn
-nnn.nnn
-nnn.nnn
-nnn.nnn
+pause 8 8
+nnn..nnn
+nnn..nnn
+nnn..nnn
+nnn..nnn
+nnn..nnn
+nnn..nnn
+nnn..nnn
+nnn..nnn
 
-again 11 10
-...nnnn..nn
-.nnnnnnnnnn
-.nn...nnnnn
-nn...nnnnnn
-nn.........
-nn.........
-nn.......nn
-.nn.....nn.
-.nnnnnnnnn.
-...nnnnn...
+again 10 10
+....n.....
+....nn....
+.nnnnnn...
+.nnnnnn...
+nn..nn....
+nn..n...nn
+nn......nn
+nn......nn
+.nnnnnnnn.
+..nnnnnn..
 
 planets 13 11
 ....nnnnn....
@@ -240,27 +243,25 @@ nnnnnnnnnnn..
 ..nnnnnnnn...
 ....nnnn.....
 
-sound 10 9
-...nn.....
-..nnn..n..
-nnnnn...n.
-nnnnn.n.n.
-nnnnn.n.n.
-nnnnn.n.n.
-nnnnn...n.
-..nnn..n..
-...nn.....
+sound 9 8
+...n.....
+..nn....n
+nnnn..n.n
+nnnn..n.n
+nnnn..n.n
+nnnn..n.n
+..nn....n
+...n.....
 
-sound-off 10 9
-...nn.....
-..nnn.....
-nnnnn.....
-nnnnnn...n
-nnnnn.n.n.
-nnnnn..n..
-nnnnn.n.n.
-..nnnn...n
-...nn.....
+sound-off 10 8
+...n......
+..nn......
+nnnn..n..n
+nnnn...nn.
+nnnn...nn.
+nnnn..n..n
+..nn......
+...n......
 
 motion 9 9
 ....n....
@@ -350,60 +351,58 @@ nnn.nnn.nnn
 nnn.nnn.nnn
 nnn.nnn.nnn
 
-guard 9 10
-nnnnnnnnn
-nnnnn...n
-nnnnn...n
-nnnnn...n
-nnnnn...n
-.nnnn..n.
-.nnnn..n.
-..nnn.n..
-...nnn...
-....n....
+guard 10 10
+nnnnnnnnnn
+nnnnnnnnnn
+nnnnnnnnnn
+nnnnnnnnnn
+nnnnnnnnnn
+nnnnnnnnnn
+.nnnnnnnn.
+..nnnnnn..
+...nnnn...
+....nn....
 
-crossing 11 9
-...nnnnn...
-..nnnnnnn..
-.nnn...nnn.
-.nn.....nn.
-.nn.....nn.
-...........
-nnnn...nnnn
-nnnn.n.nnnn
-nnnn...nnnn
+crossing 10 7
+..nnnnnn..
+.nnnnnnnn.
+nnnnnnnnnn
+nnn....nnn
+nn......nn
+nn......nn
+nn......nn
 
-twice 13 7
-.........n...
-..n.....nnn..
-..n....nnnnn.
-nnnnn.nnnnnnn
-..n....nnnnn.
-..n.....nnn..
-.........n...
+twice 10 8
+n....n....
+nn...nn...
+nnn..nnn..
+nnnn.nnnn.
+nnnn.nnnn.
+nnn..nnn..
+nn...nn...
+n....n....
 
-harvest 11 9
-..n........
-..n........
-..n.n......
-n.n.n......
-n.n.n..nnn.
-nnnnn.nnnnn
-nnnnn.nnnnn
-nnnnn.nnnnn
-nnnnn..nnn.
+harvest 10 9
+....nn....
+....nn....
+...nnnn...
+...nnnn...
+..nnnnnn..
+..nnnnnn..
+.nnn..nnn.
+.nnn..nnn.
+nnnn..nnnn
 
-deep 9 10
-nnnnnnnnn
-nnnnnnnnn
-.........
-...nnn...
-...nnn...
-...nnn...
-.nnnnnnn.
-..nnnnn..
-...nnn...
-....n....
+deep 10 9
+.nnnnnnnn.
+..nnnnnn..
+..nnnnnn..
+...nnnn...
+....nn....
+..........
+..........
+nnnnnnnnnn
+nnnnnnnnnn
 
 coin 11 12
 ...nnnnn...
@@ -433,49 +432,48 @@ s.........s
 ...sssss...
 ...........
 
-tower 7 9
-..nnn..
-.nnnnn.
-.nnnnn.
-..nnn..
-..nnn..
-..nnn..
-.nnnnn.
-nnnnnnn
-nnnnnnn
+tower 10 8
+nn..nn..nn
+nnnnnnnnnn
+nnnnnnnnnn
+..nnnnnn..
+..nnnnnn..
+..nnnnnn..
+nnnnnnnnnn
+nnnnnnnnnn
 
-high-tower 7 11
-..nnn..
-.nnnnn.
-.nnnnn.
-..nnn..
-.nnnnn.
-.nnnnn.
-..nnn..
-..nnn..
-.nnnnn.
-nnnnnnn
-nnnnnnn
+high-tower 10 10
+nn..nn..nn
+nnnnnnnnnn
+nnnnnnnnnn
+..nnnnnn..
+..nn..nn..
+..nn..nn..
+..nn..nn..
+..nnnnnn..
+nnnnnnnnnn
+nnnnnnnnnn
 
-hard 11 9
-....n......
-....n......
-...nn......
-...nn..n...
-.n.nnn.n...
-.n.nnn.nn..
-.nnnnnnnn..
-nnnnnnnnnn.
-nnnnnnnnnnn
+hard 10 9
+..nnnnnn..
+.nnnnnnnn.
+nnnnnnnnnn
+n...nn...n
+n...nn...n
+nnnn..nnnn
+.nnnnnnnn.
+..n.nn.n..
+..n.nn.n..
 
-back 7 7
-....n..
-...nn..
-..nnnnn
-.nnnnnn
-..nnnnn
-...nn..
-....n..
+back 10 8
+...n......
+..nn......
+.nnnnnnnnn
+nnnnnnnnnn
+nnnnnnnnnn
+.nnnnnnnnn
+..nn......
+...n......
 
 guide 7 10
 .nnnnn.
@@ -499,3 +497,133 @@ nwwooooooooowwn
 nwwwwwwnwwwwwwn
 .nnwwnn.nnwwnn.
 ...nn.....nn...
+
+key-rank-1 10 4
+....nn....
+..nnnnnn..
+nnnn..nnnn
+nn......nn
+
+key-rank-2 10 7
+....nn....
+..nnnnnn..
+nnnn..nnnn
+nn..nn..nn
+..nnnnnn..
+nnnn..nnnn
+nn......nn
+
+key-rank-3 10 10
+....nn....
+..nnnnnn..
+nnnn..nnnn
+nn..nn..nn
+..nnnnnn..
+nnnn..nnnn
+nn..nn..nn
+..nnnnnn..
+nnnn..nnnn
+nn......nn
+
+base 10 10
+....nn....
+...nnnn...
+..nnnnnn..
+.nnnnnnnn.
+nnnnnnnnnn
+.nnnnnnnn.
+.nnn..nnn.
+.nnn..nnn.
+.nnn..nnn.
+.nnn..nnn.
+
+panels 10 7
+nnn.nn.nnn
+nnn.nn.nnn
+..........
+nnn.nn.nnn
+nnn.nn.nnn
+....nn....
+..nnnnnn..
+
+drill 10 10
+.nnnnnnnn.
+.nnnnnnnn.
+....nn....
+.nnnnnn...
+...nnnnnn.
+....nn....
+..nnnn....
+....nnnn..
+....nn....
+....nn....
+
+free 10 10
+...nnnn...
+.nnnnnnnn.
+.nnnnnnnn.
+nnnnnnnnnn
+nnnnnnnnnn
+nnnnnnnnnn
+nnnnnnnnnn
+.nnnnnnnn.
+.nnnnnnnn.
+...nnnn...
+
+next 10 8
+......n...
+......nn..
+nnnnnnnnn.
+nnnnnnnnnn
+nnnnnnnnnn
+nnnnnnnnn.
+......nn..
+......n...
+
+map 10 10
+...nnnn...
+.nnn..nnn.
+.n......n.
+nn..nn..nn
+n..nnnn..n
+n..nnnn..n
+nn..nn..nn
+.n......n.
+.nnn..nnn.
+...nnnn...
+
+galaxies 10 10
+..nn......
+.nnnn.....
+.nnnn.....
+..nn...nn.
+......nnnn
+......nnnn
+.nn....nn.
+nnnn......
+nnnn......
+.nn.......
+
+win 10 10
+n.nnnnnnn.
+n.nnnnnn..
+n.nnnnn...
+n.nnnnnn..
+n.nnnnnnn.
+n.........
+n.........
+n.........
+n.........
+n.........
+
+coin-flat 10 10
+...nnnn...
+.nnnnnnnn.
+.nnnnnnnn.
+nnnn..nnnn
+nnnn..nnnn
+nnnn..nnnn
+nnnn..nnnn
+.nnnnnnnn.
+.nnnnnnnn.
+...nnnn...

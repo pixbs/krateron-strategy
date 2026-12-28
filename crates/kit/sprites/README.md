@@ -31,7 +31,13 @@ nwwwwwn
 
 Never change a made file by hand: `node art/interface/sprites.mjs` writes it again.
 
-But `coin`, `coin-none`, `hard`, `back` and `guide` in `signs-big.txt` have stairs of 2, as in the pictures of `docs/interface`. `sprites.mjs` makes them rounder: put them back after a run.
+But `coin`, `coin-none`, `guide` and the signs of keys in `signs-big.txt` are drawn by hand. `sprites.mjs` makes them rounder: put them back after a run.
+
+Signs of keys, all in the scene `signs`: a flat shape of only `n` in a box of 10, big in one of 20. It takes the tone of the word beside it, a gap is a cut.
+
+- `key-rank-1` to `key-rank-3` stand on keys, `rank-1` to `rank-3` with their frame over tiles.
+- `twice` is the skill Again and the key Faster.
+- `coin-flat` is the coin on the receipt. Only `ore`, `energy` and `coin` keep several tones: they are what one counts.
 
 - **One tone.** Letters and signs of only `n` are ink: whoever draws names the tone.
 - **Tops of columns.** The front corner of the top lies in the row before the last. The last row is the side: repeat it down to the lower edge. The same for `title`.
