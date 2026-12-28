@@ -2,8 +2,8 @@
 have it and its points. A fourth number of a point is its part of `follows`, if less than 1. python -I shapes.py
 
 The game draws a figure about twenty pixels high, on the processor. So what is round has fewer sides there and the same
-area, 4 for 8 and 6 for 10, and a face is left out for a rank on which nobody sees it while the figure stands: the legs,
-lids inside the coat. What looks down stays, for it throws the shadow."""
+area, 4 for 8 and 6 for 10, and a face is left out for a rank on which nobody sees it while the figure stands: lids inside
+the coat. What looks down stays, for it throws the shadow, and so do the legs, for they are seen when he runs."""
 import json
 from math import cos, pi, radians, sin, sqrt
 from pathlib import Path
@@ -100,7 +100,8 @@ faces = [face for solid in solids(figure["faces"]) for face in simpler(solid)]
 for face in faces:
     if face["tone"] == "black" and face["ranks"] == [1, 2, 3]:
         face["tone"] = "boot"
-    face["shown"] = "".join(map(str, face["ranks"])) if face["tone"] in ("coat", "black") and looks_down(face) else ""
+    stays = "foot" in face["part"] or face["tone"] in ("coat", "black") and looks_down(face)
+    face["shown"] = "".join(map(str, face["ranks"])) if stays else ""
 for rank in "123":
     those = [face for face in faces if int(rank) in face["ranks"]]
     views = [seen(those, turn, high) for turn in range(0, 360, 30) for high in (15, 40, 62, 85)]
