@@ -88,6 +88,8 @@ The smallest column of the 15 screens that were tried is 52 CSS pixels wide.
 
 **Whin**: a column at the left with the figure on it, `whin`, `whin-glad` or `whin-low`, and a plate at his right with a beak to him. Four rows at most, 34 letters a row on a phone. While he talks a red `play` in the lower corner of the plate goes on and off once a second: a tap anywhere goes on. On the screens of the end he stands there without it, and the columns beside him.
 
+**Name**: who speaks, in snow on a strip of night on the upper edge of his plate, 11 above it. Two who speak in turns stand in the same place: one goes with `sink`, the next comes with `rise`, then his plate stands there. A figure without a drawing: the plate from x = 4, no beak.
+
 **Small planet**: under the pause sign on sizes 4 to 6, 2 and 3 are seen whole. Away in the pause, on the skills, at the end and while Whin speaks. Every tile a spot. Night: water, bases, the ring around it. Snow: free land. Shade: spires, and land on the dark side. Else the colour of the side. It turns with the view.
 
 **Skills**, [phone](interface/skills-phone.png), [desktop](interface/skills-desktop.png): four chains side by side, 62 apart, tier 1 below, tiers 80 apart (lying 78). A skill is the top of a column with its thing on it, a front of 3 and a plate with its name, joined to the next by a pipe 15 wide.
@@ -113,7 +115,7 @@ The smallest column of the 15 screens that were tried is 52 CSS pixels wide.
 - Upright the systems stand 68 beside the trunk, rows about 106 apart. More than fits: a finger drags the map, it stops where it is let go. Lying all of it fits at 480.
 - Columns: free play at x = 0, hard and play at the right. What is not open is dark, a tap shakes it and the plate says how to open it.
 
-**The end**, [won](interface/win-phone.png), [lost](interface/loss-phone.png): the head, the planet as it is now, then plates. Won: three rows with what they took from 100, the score, the coin; a second plate with what the planet gives. Lost: why, in one sentence. Below stands Whin with one thing to do better.
+**The end**, [won](interface/win-phone.png), [lost](interface/loss-phone.png): the head, the planet as it is now, then plates. Won: three rows with what they took from 100, the score, the coin; a second plate with what the planet gives. Lost: why, in one sentence. Below stands Whin with one thing to do better, on planets with a story after one line of the rival.
 
 **Goal**, two kinds:
 - **Land**, `land`: a stone for each tile, 9 high, or 13 for the side whose turn it is. Own stones on the left, nobody's white, rivals on the right. Too many tiles for stones 3 wide: a stone is 2 or 3 tiles, rounded down, never less than one stone. Where the goal lies a banner hangs from the bar, `goal`, 7 × 9, in the colour of the side. Is it all land and a rival has some, his stones have to go: no banner, but `target` 2 below the middle of them. Right of it one small sign of End for each turn the goal must be held, `turn`, 9 × 7, 11 apart: snow, or the side's light when it was held, `turn-held`. A rival who holds enough has the same banner in his colour, counted from his end of the bar, his turns left of it.

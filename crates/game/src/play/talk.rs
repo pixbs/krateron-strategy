@@ -1,10 +1,9 @@
-//! Whin, who speaks in a match. While he does, no sign hops and only he can be pressed.
+//! Who speaks in a match. While somebody does, no sign hops and only he can be pressed.
 
-use kit::column::{self, Column};
-use kit::sprite::Sheet;
-use kit::{Picture, motion, plate, text};
-use rules::{Command, Cover, Level, Rank, Side, Tile, TileId, Unit, neighbours};
+use kit::{Picture, column};
+use rules::{Command, Cover, Figure, Level, Mood, Rank, Say, Side, Tile, TileId, Unit, neighbours};
 
+use super::figure::{self, Turns};
 use super::hand::Hand;
 use super::hud::Zones;
 use super::stage::Stage;
@@ -15,26 +14,19 @@ use crate::scenes::Scene;
 use crate::sound::Sound;
 use crate::{Control, Input, Key};
 
-/// Seconds until the other columns have sunk, and until his stands.
-const SINKS: f64 = 0.12;
-const RISES: f64 = 0.16;
-/// So low nothing of him is seen.
-const AWAY: i32 = -80;
 /// Half as wide as a base: so far from his plate it stands free.
 const ASIDE: i32 = 26;
 /// Seconds the sign that waits for a tap is there, and away.
 const WAITS: f64 = 0.5;
 
-/// What he says at one moment.
+/// What is said at one moment.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub(crate) struct Speech {
-    /// The word for it in `Save::heard`.
-    pub key: String,
+    /// The words for it in `Save::heard`.
+    pub keys: Vec<String>,
     /// One plate after the other.
-    pub pages: Vec<String>,
-    /// Something was lost.
-    pub low: bool,
-    /// Where he looks.
+    pub pages: Vec<Say>,
+    /// Where they look.
     pub at: TileId,
 }
 
@@ -42,7 +34,9 @@ pub(crate) struct Speech {
 pub(crate) struct Talk {
     speech: Option<Speech>,
     page: usize,
-    /// Seconds since he began to come, or to go.
+    /// Who comes and who goes.
+    turns: Turns,
+    /// Seconds since his words stand there.
     time: f64,
     goes: bool,
     /// The finger that came down while his words stood there.
@@ -83,7 +77,8 @@ impl Talk {
         } else {
             stage.bring(speech.at, [left, top, right, low]);
         }
-        (self.speech, self.page, self.time, self.goes, self.held) = (Some(speech), 0, 0.0, false, None);
+        (self.speech, self.page, self.goes, self.held) = (Some(speech), 0, false, None);
+        (self.turns, self.time) = Default::default();
     }
 
     /// The match began anew: nothing of what he spoke of is there.
@@ -93,7 +88,7 @@ impl Talk {
 
     /// His words stand there, and wait.
     fn stands(&self) -> bool {
-        self.speaks() && !self.goes && self.time >= SINKS + RISES
+        self.speaks() && !self.goes && self.turns.stands()
     }
 
     /// Goes on by some seconds. True if it has to be drawn anew.
@@ -102,33 +97,26 @@ impl Talk {
             return false;
         }
         let before = (self.stands(), self.waits());
-        self.time += seconds;
-        if still {
-            self.time = self.time.max(SINKS + RISES);
+        if before.0 {
+            self.time += seconds;
         }
-        if self.goes && self.time >= SINKS {
+        self.turns.step(seconds, still);
+        if self.goes && self.turns.is_gone() {
             self.speech = None;
         }
         !self.stands() || before != (true, self.waits())
     }
 
     fn waits(&self) -> bool {
-        (self.time - SINKS - RISES).rem_euclid(2.0 * WAITS) < WAITS
+        self.time.rem_euclid(2.0 * WAITS) < WAITS
     }
 
     pub fn draw(&self, picture: &mut Picture, zones: &Zones, still: bool) {
         let Some(speech) = &self.speech else { return };
-        let up = column::up(zones.big, zones.bottom);
-        let ms = self.time * 1000.0;
-        let high = match () {
-            () if self.goes => motion::sink(ms, up - AWAY),
-            () => motion::rise(ms - SINKS * 1000.0, up - AWAY),
-        };
-        let figure = Sheet::Figures.sprite(if speech.low { "whin-low" } else { "whin" });
-        Column::new(figure.expect("he is drawn"), zones.big).draw(picture, 0, AWAY + high);
+        let say = &speech.pages[self.page];
+        self.turns.draw(picture, zones, (say.who, say.mood), self.goes);
         if self.stands() {
-            let [x, y, width, height] = place(zones, &speech.pages[self.page]);
-            plate::beak(picture, [x, y + height, width], &speech.pages[self.page], still || self.waits());
+            figure::speech(picture, say, low(zones), width(zones, say), still || self.waits());
         }
     }
 
@@ -152,11 +140,12 @@ impl Talk {
         }
         shared.output.sounds.push(Sound::Tap);
         let speech = self.speech.as_ref()?;
-        if self.page + 1 < speech.pages.len() {
-            (self.page, self.time) = (self.page + 1, SINKS + RISES);
+        if let Some(next) = speech.pages.get(self.page + 1) {
+            self.turns.next(&speech.pages[self.page], next);
+            (self.page, self.time) = (self.page + 1, 0.0);
             return None;
         }
-        (self.goes, self.time) = (true, 0.0);
+        (self.goes, self.turns) = (true, Turns::default());
         self.speech.clone()
     }
 
@@ -164,7 +153,7 @@ impl Talk {
     pub fn is_beside(&self, zones: &Zones, input: Input) -> bool {
         let Input::Release { x, y, .. } = input else { return false };
         let ((x, y), [left, top, width, height]) =
-            (zones.pixel(x, y), self.words().map_or([0; 4], |words| place(zones, words)));
+            (zones.pixel(x, y), self.says().map_or([0; 4], |say| place(zones, say)));
         !((left..left + width).contains(&x) && (top..top + height).contains(&y))
     }
 
@@ -173,46 +162,52 @@ impl Talk {
         match () {
             () if !self.speaks() => None,
             () if !self.stands() => Some(1.0 / 60.0),
-            () => (!shared.still).then(|| WAITS - (self.time - SINKS - RISES).rem_euclid(WAITS)),
+            () => (!shared.still).then(|| WAITS - self.time.rem_euclid(WAITS)),
         }
     }
 
-    fn words(&self) -> Option<&str> {
-        self.speech.as_ref().filter(|_| !self.goes).map(|speech| speech.pages[self.page].as_str())
+    fn says(&self) -> Option<&Say> {
+        self.speech.as_ref().filter(|_| !self.goes).map(|speech| &speech.pages[self.page])
     }
 
     pub fn controls(&self, zones: &Zones) -> Vec<Control> {
-        let place = |words| Control { name: "Go on".into(), place: place(zones, words), on: true };
-        self.words().map(place).into_iter().collect()
+        let place = |say| Control { name: "Go on".into(), place: place(zones, say), on: true };
+        self.says().map(place).into_iter().collect()
     }
 
     /// `Game::said`, behind what the match says.
     pub fn said(&self) -> Option<String> {
-        self.words().map(|words| format!("Whin: {words}"))
+        self.says().map(|say| format!("{}: {}", figure::name(say.who), say.words))
     }
+}
+
+/// The row below the plates.
+fn low(zones: &Zones) -> i32 {
+    zones.height - column::up(zones.big, zones.bottom) - if zones.low() { 10 } else { 40 }
 }
 
 /// The plate of his words, and its width on every screen.
-fn place(zones: &Zones, words: &str) -> [i32; 4] {
-    let width = width(zones);
-    let height = plate::beak_rows(words, width) * text::line_height(false) + 11;
-    let low = zones.height - column::up(zones.big, zones.bottom) - if zones.low() { 10 } else { 40 };
-    [55, low - height, width, height]
+fn place(zones: &Zones, say: &Say) -> [i32; 4] {
+    let width = width(zones, say);
+    let height = figure::high(&say.words, width);
+    [figure::left(say.who), low(zones) - height, width, height]
 }
 
-/// What he leaves free with all his plates: left, top, right and lower edge for the middle of a tile.
+/// What they leave free with all their plates: left, top, right and lower edge for the middle of a tile.
 fn free(speech: &Speech, zones: &Zones) -> [i32; 4] {
-    let high = speech.pages.iter().map(|words| place(zones, words)[1]).min().unwrap_or(zones.height);
+    let places = || speech.pages.iter().map(|say| place(zones, say));
     let (top, right) = (zones.top + 3 * ASIDE, zones.width - ASIDE);
     if zones.upright {
+        let high = places().map(|[_, y, ..]| y).min().unwrap_or(zones.height);
         [ASIDE, top, right, high - ASIDE / 2]
     } else {
-        [55 + width(zones) + ASIDE, top, right, zones.height - ASIDE]
+        let wide = places().map(|[x, _, width, _]| x + width).max().unwrap_or(0);
+        [wide + ASIDE, top, right, zones.height - ASIDE]
     }
 }
 
-fn width(zones: &Zones) -> i32 {
-    if zones.upright { zones.width - 61 } else { 152 }
+fn width(zones: &Zones, say: &Say) -> i32 {
+    if zones.upright { zones.width - 6 - figure::left(say.who) } else { 152 }
 }
 
 /// A planet of the map after its first turn, in which blue does this.
@@ -236,8 +231,35 @@ fn besieged(level: &Level) -> [TileId; 2] {
     [*neighbours(state.n, base).iter().find(beside).expect("free land beside it"), base]
 }
 
+/// The first planet, but these begin.
+fn tale(says: &[(Figure, Mood, &str)]) -> Box<dyn Place> {
+    let say =
+        |&(who, mood, words): &_| Say { moment: "start".into(), who, mood, words: str::to_owned(words) };
+    let level = find(&[], 31).expect("a planet of the map").clone();
+    let level = Level { says: says.iter().map(say).collect(), ..level };
+    Box::new(Play::new(Begin::Tale(Box::new(level)), Hand::default()))
+}
+
 pub(crate) const SCENES: &[Scene] = &[
     ("talk", || Box::new(Play::start(31, false))),
+    ("talk-two", || {
+        tale(&[
+            (Figure::Hood, Mood::Calm, "Psst. Over here. No, do not look at me. Look normal."),
+            (Figure::Ring, Mood::Calm, "Everybody can see you, Hood. You are black, and the snow is white."),
+            (
+                Figure::Hood,
+                Mood::Thinking,
+                "I need somebody good. Are you good? Fight my troop, just a little.",
+            ),
+        ])
+    }),
+    ("talk-name", || {
+        tale(&[(
+            Figure::Commander,
+            Mood::Worried,
+            "Would you attack us, please? A real attack, with everything you have.",
+        )])
+    }),
     ("talk-dark", || {
         let hungry = |level: &mut Level| {
             level.first.stores.values_mut().for_each(|store| store.energy = 0);
@@ -267,7 +289,8 @@ pub(crate) const SCENES: &[Scene] = &[
 
 #[cfg(test)]
 mod tests {
-    use rules::planets;
+    use kit::plate;
+    use rules::{planets, read_levels};
 
     use super::*;
     use crate::Screen;
@@ -276,13 +299,48 @@ mod tests {
     const LYING: Screen = Screen { width: 1688, height: 780, density: 2.0, covered: [0.0, 47.0, 21.0, 47.0] };
     const DESKTOP: Screen = Screen { width: 1440, height: 900, density: 1.0, covered: [0.0; 4] };
 
+    /// Every spoken line of the stories, as a level says it.
+    fn story() -> Vec<Say> {
+        let rows = include_str!("../../../../docs/story.md").lines();
+        let cells = rows.map(|row| row.split(" | ").collect::<Vec<_>>());
+        let lines = cells.filter_map(|cells| match cells[..] {
+            [when, who, words] => {
+                let moment = match when {
+                    "| before" => "start",
+                    "| match" => "claim",
+                    "| after" => "win",
+                    "| loss" => "loss",
+                    _ => return None,
+                };
+                let who = who.replace(',', "").to_lowercase();
+                Some(format!("say {moment} {who}: {}\n", words.trim_end_matches(" |")))
+            }
+            _ => None,
+        });
+        let level = format!("level 1 One\nplanet 2\nland 0\nred 0\nbase 0\n{}", lines.collect::<String>());
+        read_levels(&level).unwrap().remove(0).says
+    }
+
+    #[test]
+    fn the_stories_fit_their_plates_on_the_smallest_phone() {
+        let (story, zones) = (story(), Zones::new(&PHONE));
+        assert_eq!((story.len(), zones.width), (180, 260));
+        for say in story {
+            // As it stands today, and beside a drawing 104 wide.
+            for width in [width(&zones, &say), zones.width - 6 - 107] {
+                assert!(plate::beak_rows(&say.words, width) <= 4, "{width} wide: {}", say.words);
+            }
+        }
+    }
+
     #[test]
     fn he_says_it_in_four_rows() {
         for screen in [PHONE, LYING, DESKTOP] {
-            let width = width(&Zones::new(&screen));
-            let says = planets().iter().flat_map(|planet| &planet.says).filter(|(moment, _)| moment != "win");
-            let long: Vec<_> = says.filter(|(_, words)| plate::beak_rows(words, width) > 4).collect();
-            assert!(long.is_empty(), "{width} wide: {long:?}");
+            let zones = Zones::new(&screen);
+            let says = planets().iter().flat_map(|planet| &planet.says).filter(|say| say.moment != "win");
+            let long: Vec<_> =
+                says.filter(|say| plate::beak_rows(&say.words, width(&zones, say)) > 4).collect();
+            assert!(long.is_empty(), "{screen:?}: {long:?}");
         }
     }
 

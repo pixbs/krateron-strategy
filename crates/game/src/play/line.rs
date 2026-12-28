@@ -687,7 +687,7 @@ pub(crate) const SCENES: &[Scene] = &[
 
 #[cfg(test)]
 mod tests {
-    use rules::{legal, planets};
+    use rules::{Say, legal, planets};
 
     use super::*;
     use crate::play::stage::{Room, Stage};
@@ -698,11 +698,11 @@ mod tests {
     #[test]
     fn every_text_fits() {
         // The last word of each moment can stand here, without a name: that leaves one more row.
-        let last = |says: &[(String, String)]| {
-            let next = says[1..].iter().map(|(moment, _)| Some(moment)).chain([None]);
-            let ends =
-                says.iter().zip(next).filter(|((moment, _), next)| *next != Some(moment) && moment != "win");
-            ends.map(|((_, words), _)| Words::new("", words)).collect::<Vec<_>>()
+        let last = |says: &[Say]| {
+            let guide: Vec<_> = says.iter().filter(|say| say.who.is_guide()).collect();
+            let ends = guide.chunk_by(|a, b| a.moment == b.moment).filter_map(|says| says.last());
+            let ends = ends.filter(|say| !["win", "loss"].contains(&say.moment.as_str()));
+            ends.map(|say| Words::new("", &say.words)).collect::<Vec<_>>()
         };
         let texts: Vec<Words> = planets().iter().flat_map(|planet| last(&planet.says)).chain(all()).collect();
         for (width, height, most) in [(780, 1688, 2), (1440, 900, 3)] {

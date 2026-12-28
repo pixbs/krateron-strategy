@@ -5,8 +5,9 @@ use kit::sprite::{Paint, Sheet, Sprite};
 use kit::{Picture, Tone, motion, plate, text};
 use planet::Frame as Free;
 use planet::build::marks::Marks;
-use rules::{Command, Cover, FREE, Goal, Level, Side, State, planets};
+use rules::{Command, Cover, FREE, Figure, Goal, Level, Mood, Say, Side, State, planets};
 
+use super::figure::{self, Turns};
 use super::hud::Zones;
 use super::stage::{Room, Stage};
 use crate::match_::{Match, PLAYER, begin, find, played};
@@ -83,9 +84,10 @@ pub(crate) struct Ending {
     gift: Option<Gift>,
     /// Lost: why.
     why: String,
-    /// What Whin says, one after the other. None: he is not here.
-    says: Option<Vec<String>>,
+    /// What is said, one after the other. None: nobody is here.
+    says: Option<Vec<Say>>,
     said: usize,
+    turns: Turns,
     /// From left to right, the last one has the ring.
     items: Vec<Item>,
     /// Whether the planet has been told.
@@ -152,6 +154,11 @@ pub(crate) fn gift(word: &str) -> Option<Gift> {
     }
 }
 
+/// What the guide says of himself, on every planet.
+fn guide(mood: Mood, words: String) -> Say {
+    Say { moment: String::new(), who: Figure::GUIDE, mood, words }
+}
+
 /// What would have given more: the row that took most.
 fn more(score: &Score, par: u32) -> Option<String> {
     let Score { turns, units, bases } = *score;
@@ -164,7 +171,7 @@ fn more(score: &Score, par: u32) -> Option<String> {
     Some(format!("{what} it is worth more."))
 }
 
-/// Why the match is lost, and what to do better: `docs/play.md`, "Whin".
+/// Why the match is lost, and what to do better: `docs/play.md`, "Who speaks".
 fn lesson(game: &Match, winner: Side) -> (String, &'static str) {
     let (state, tally) = (game.state(), game.tally());
     let alive = state.tiles.iter().any(|tile| tile.side == Some(PLAYER) && tile.cover == Cover::Base);
@@ -207,7 +214,7 @@ struct Plan {
     second: i32,
     /// Whether the name has a line of its own.
     two: bool,
-    /// The lower edge of what Whin says.
+    /// The lower edge of what is said.
     low: i32,
     /// The middle of the planet and its size.
     planet: [i32; 3],
@@ -227,6 +234,7 @@ impl Ending {
             why: String::new(),
             says: None,
             said: 0,
+            turns: Turns::first(),
             items: Vec::new(),
             told: false,
             ms: 0.0,
@@ -246,17 +254,19 @@ impl Ending {
             return Some(Self::lost(level, game, winner));
         }
         let state = game.state().clone();
+        let first = !shared.save.has_played(level);
         let win = shared.save.win(level)?;
         let best = if hard { &shared.save.hard } else { &shared.save.best };
         let best = best.get(&level.id).copied().unwrap_or_default();
-        let ending = Self::won(level, state, win, hard, best, !shared.save.hard.contains_key(&level.id));
+        let coin = !shared.save.hard.contains_key(&level.id);
+        let ending = Self::won(level, state, win, hard, best, coin, first);
         shared.output.save = Some(shared.save.to_string());
         shared.output.sounds.push(Sound::Win);
         Some(ending)
     }
 
-    /// `best`: the score that is kept. `coin`: whether a hard win still gives one.
-    fn won(level: &Level, state: State, win: Win, hard: bool, best: u32, coin: bool) -> Self {
+    /// `best`: the score that is kept. `coin`: whether a hard win still gives one. `first`: it was not won before.
+    fn won(level: &Level, state: State, win: Win, hard: bool, best: u32, coin: bool, first: bool) -> Self {
         let level = played(level, hard);
         let prize = if win.coins > 0 { Prize::Coins(win.coins) } else { Prize::Best(best) };
         let last = win.gives == Some("end");
@@ -265,15 +275,15 @@ impl Ending {
         items.extend(level.hard.is_some().then_some(Item::Hard { coin }));
         items.extend((level.id >= FREE).then_some(Item::Other));
         items.push(if last { Item::Title } else { Item::Map });
-        let says = || level.says.iter().filter(|(moment, _)| moment == "win").map(|(_, words)| words.clone());
+        let says = || level.says.iter().filter(|say| first && say.moment == "win").cloned();
         Self {
             score: Some((win.score, level.par.map(|_| prize))),
             hard,
             par: level.par,
             gift: win.gives.and_then(gift),
-            // The rest is about the gift: he does not say it when that was given before.
             says: level.par.map(|par| {
-                more(&win.score, par).into_iter().chain(says().filter(|_| win.gives.is_some())).collect()
+                let more = more(&win.score, par).map(|words| guide(Mood::Glad, words));
+                more.into_iter().chain(says()).collect()
             }),
             items,
             ..Self::new(level, PLAYER, state)
@@ -282,16 +292,17 @@ impl Ending {
 
     fn lost(level: &Level, game: &Match, winner: Side) -> Self {
         let (why, better) = lesson(game, winner);
+        let says = level.says.iter().filter(|say| say.moment == "loss").cloned();
         Self {
             hard: game.is_hard(),
             why,
-            says: Some(vec![better.to_owned()]),
+            says: Some(says.chain([guide(Mood::Low, better.to_owned())]).collect()),
             items: vec![Item::Map, Item::Easier, Item::Again],
             ..Self::new(level, winner, game.state().clone())
         }
     }
 
-    /// Whether Whin has more to say: then a tap goes on, and no column stands.
+    /// Whether there is more to say: then a tap goes on, and no column stands.
     fn talks(&self) -> bool {
         self.says.as_ref().is_some_and(|says| self.said + 1 < says.len())
     }
@@ -315,7 +326,7 @@ impl Ending {
         let two = text::width(&self.line(), true) > if zones.upright { zones.width - 20 } else { width };
         let head = if two { 26 } else { 0 };
         if zones.upright {
-            // Four rows of Whin have room below the plates.
+            // Four rows of words have room below the plates.
             let second = low - 68 - gift;
             let first = if self.gift.is_some() { second - GAP - PLATE } else { low - 166 };
             let (top, bottom) = (zones.top + 27 + head, first - 13);
@@ -363,9 +374,10 @@ impl Ending {
     pub fn step(&mut self, seconds: f64, shared: &Shared, stage: &mut Stage) -> bool {
         let zones = Zones::new(&shared.screen);
         let blink = self.blinks();
-        let rises = self.ms <= self.long() || self.stood <= STAND;
+        let rises = self.ms <= self.long() || self.stood <= STAND || !self.turns.stands();
         let ms = if shared.still { f64::INFINITY } else { seconds * 1000.0 };
         self.ms += ms;
+        self.turns.step(seconds, shared.still);
         if !self.talks() {
             self.stood += ms;
         }
@@ -385,7 +397,7 @@ impl Ending {
 
     /// Seconds until the next step is wanted.
     pub fn next(&self, shared: &Shared, stage: &Stage) -> Option<f64> {
-        if self.ms <= self.long() || !self.talks() && self.stood <= STAND {
+        if self.ms <= self.long() || !self.talks() && self.stood <= STAND || !self.turns.stands() {
             return Some(1.0 / 60.0);
         }
         let blink = (self.talks() && !shared.still).then(|| (BLINK - self.ms % BLINK) / 1000.0);
@@ -419,12 +431,12 @@ impl Ending {
         }
         let up = column::up(zones.big, zones.bottom);
         if let Some(says) = &self.says {
-            let face = if self.score.is_some() { "whin-glad" } else { "whin-low" };
-            let height = AWAY + motion::rise(self.ms, up - AWAY);
-            Column::new(sprite(Sheet::Figures, face), zones.big).draw(picture, 0, height);
-            if let Some(words) = says.get(self.said).filter(|_| all) {
-                let width = if zones.upright { zones.width - 61 } else { 204 };
-                plate::beak(picture, [55, plan.low, width], words, self.blinks());
+            let say = says.get(self.said);
+            let who = say.map_or((Figure::GUIDE, Mood::Glad), |say| (say.who, say.mood));
+            self.turns.draw(picture, zones, who, false);
+            if let Some(say) = say.filter(|_| all && self.turns.stands()) {
+                let width = if zones.upright { zones.width - 6 - figure::left(say.who) } else { 204 };
+                figure::speech(picture, say, plan.low, width, self.blinks());
             }
         }
         for (i, (item, x, height)) in self.stands(zones).into_iter().enumerate() {
@@ -526,12 +538,15 @@ impl Ending {
             if self.ms <= self.long() {
                 // The first tap shows all at once and does nothing else.
                 self.ms = self.long() + 1.0;
+                self.turns.stand();
                 if !self.talks() {
                     self.stood = STAND + 1.0;
                 }
                 return Ended::Held;
             }
             if self.talks() {
+                let says = self.says.iter().flatten().skip(self.said).take(2).collect::<Vec<_>>();
+                self.turns.next(says[0], says[1]);
                 self.said += 1;
                 return Ended::Held;
             }
@@ -624,7 +639,8 @@ impl Ending {
             said.push(self.why.replace('|', " "));
         }
         said.extend(self.gift.as_ref().map(|gift| format!("You get {}. {}", gift.name, gift.line)));
-        said.extend(self.says.as_ref().and_then(|says| says.get(self.said)).cloned());
+        let say = self.says.as_ref().and_then(|says| says.get(self.said));
+        said.extend(say.map(|say| format!("{}: {}", figure::name(say.who), say.words)));
         said
     }
 
@@ -761,7 +777,7 @@ fn detunata(hard: bool, coins: u32, gives: Option<&'static str>, best: u32) -> E
     }
     // As the hard one says it: it has no harder one.
     let good = Level { hard: good.hard.filter(|_| !hard), ..good };
-    Ending::won(&good, state, Win { score, coins, gives }, hard, best, !hard)
+    Ending::won(&good, state, Win { score, coins, gives }, hard, best, !hard, gives.is_some())
 }
 
 /// A match in which the player does nothing. On every planet that is a loss long before the last turn here.
@@ -779,7 +795,7 @@ fn idle(level: &Level) -> Match {
 fn quick(level: &Level, gives: Option<&'static str>) -> Ending {
     let score = Score::new(None, 14, 3, 0);
     let coins = if gives.is_some() { level.coins } else { 0 };
-    Ending::won(level, level.first.clone(), Win { score, coins, gives }, false, 91, true)
+    Ending::won(level, level.first.clone(), Win { score, coins, gives }, false, 91, true, gives.is_some())
 }
 
 fn lost(id: u32) -> Ending {
@@ -798,6 +814,15 @@ pub(crate) const SCENES: &[Scene] = &[
     ("win-last", || Shown::scene(|| quick(planets().last().expect("Krateron"), Some("end")))),
     ("loss", || Shown::scene(|| lost(40))),
     ("loss-base", || Shown::scene(|| lost(33))),
+    ("loss-two", || {
+        Shown::scene(|| {
+            let words = "Please come again. We keep your place.".to_owned();
+            let machine = Say { who: Figure::Machine, ..guide(Mood::Calm, words) };
+            let mut ending = lost(40);
+            ending.says.get_or_insert_default().insert(0, machine);
+            ending
+        })
+    }),
 ];
 
 #[cfg(test)]
@@ -865,6 +890,24 @@ mod tests {
 
         let mut ending = ended(&mut shared, &campaign()[0], false, PLAYER);
         assert_eq!(press(&mut ending, &mut shared, Item::Map), Ended::Go(Go::Map), "a level of 1.1 too");
+    }
+
+    #[test]
+    fn a_story_ends_at_the_first_win_and_the_rival_speaks_first_at_a_loss() {
+        let say =
+            |moment: &str, words: &str| Say { moment: moment.into(), ..guide(Mood::Calm, words.into()) };
+        let says = vec![say("loss", "Come again."), say("win", "It is enough."), say("win", "Lights off.")];
+        let level = Level { says, gives: None, ..planet(38).clone() };
+        let mut shared = Shared::new(None);
+        shared.levels.push(level.clone());
+        let mut words = |winner| {
+            let says = ended(&mut shared, &level, false, winner).says.unwrap();
+            says.into_iter().map(|say| say.words).collect::<Vec<_>>()
+        };
+        let lost = words(Side::Blue);
+        assert!(lost.len() == 2 && lost[0] == "Come again.", "{lost:?}");
+        assert_eq!(words(PLAYER), ["It is enough.", "Lights off."]);
+        assert_eq!(words(PLAYER), Vec::<String>::new());
     }
 
     #[test]
@@ -940,9 +983,9 @@ mod tests {
         let zones = Zones::new(&PHONE);
         assert!(ending.controls(&zones).is_empty());
         ending.input(&mut shared, Input::Key(Key::Accept));
-        assert_eq!(ending.said(&zones).last().unwrap(), "Listen.");
+        assert_eq!(ending.said(&zones).last().unwrap(), "Whin: Listen.");
         ending.input(&mut shared, Input::Key(Key::Accept));
-        assert!(ending.said(&zones).last().unwrap().starts_with("All columns"));
+        assert!(ending.said(&zones).last().unwrap().starts_with("Whin: All columns"));
         assert_eq!(ending.input(&mut shared, Input::Key(Key::Accept)), Ended::Go(Go::Title));
     }
 
@@ -955,8 +998,10 @@ mod tests {
                 let plan = ending.plan(&Zones::new(&screen));
                 let gift = ending.gift.as_ref().map_or(PLATE, Gift::high);
                 for words in ending.says.iter().flatten() {
-                    let high = plate::beak_rows(words, width) * text::line_height(false) + 11;
-                    assert!(plan.low - high >= plan.second + gift, "{}: {words}", level.title);
+                    // Lying, the name stands to the left of the gift.
+                    let name = if screen.width < screen.height { figure::ABOVE } else { 0 };
+                    let high = figure::high(&words.words, width) + name;
+                    assert!(plan.low - high >= plan.second + gift, "{}: {words:?}", level.title);
                 }
                 let lines = ending.gift.as_ref().map_or(0, |gift| text::rows(gift.line, plan.width - 74));
                 assert!(lines <= 2, "{}", level.title);

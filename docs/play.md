@@ -153,34 +153,43 @@ Eight systems, 16 planets. Picture: [phone](interface/map-phone.png), [desktop](
 - The maps of 1.1 may be used again: Hirtstein that of level 11, Causeway 9, Svartifoss 13, Postpile 14, Aldeyjar 15, Jusangjeolli 17.
 - Who has won a level of 1.1 has won the planet that took its name, `was`: Stolpen 1, Garni 2, Fingal 3, Hirtstein 4, Detunata 6, Causeway 9, Svartifoss 12, Postpile 13, Aldeyjar 14, Jusangjeolli 17, Tojinbo 19, Studlagil 20, Takachiho 21, Alcantara 22, Reynisfjara 23. Krateron is new for all. Such a win has its coin but no score, and its planet looks as it begins.
 
-## Whin
+## Who speaks
 
-The figure who speaks. An old strider with broken pipes, snow on the brow and one eye that belongs to no side. Whinstone is an old word for basalt. Three faces: `whin`, `whin-glad`, `whin-low`. Picture: [phone](interface/talk-phone.png), [desktop](interface/talk-desktop.png).
+Whin, until the ring takes his place, and in the stories of `docs/story.md` two or three figures in turns. Each line has one who says it and a mood. They stand in the same place: one sinks, the next rises, and his name stands on the plate. A figure that is not drawn has only the plate. Which drawing stands for whom is in one place, `crates/game/src/play/figure.rs`.
+
+Whin is an old strider with broken pipes, snow on the brow and one eye that belongs to no side. Whinstone is an old word for basalt. Three faces: `whin`, `whin-glad`, `whin-low`. Picture: [phone](interface/talk-phone.png), [desktop](interface/talk-desktop.png).
 
 - He is dry and short. Two sentences at a time, no exclamation mark, no praise for nothing.
-- He speaks at a moment, about what is on the screen just then. Each moment once, never twice in a row, never while something moves.
+- They speak at a moment, about what is on the screen just then. Each moment once, never twice in a row, never while something moves.
 - What was heard is kept. On a planet that was won he is silent at the start. A win of 1.1 does not count for that: who comes from there has not met what it teaches now, and the map puts the first such planet in hand.
 - What the player did unasked, a skill learnt, a unit bought, he does not explain any more.
 - A tap on what his last word speaks of ends it and chooses that thing.
-- A planet without words for a moment takes those of the first planet that has them.
+- A planet without words for a moment takes those of the first planet that has them. Not for `begin`, `rival`, `falls` and `holds`: they belong to their planet.
+- The last word of the guide is the help later, never that of another figure.
 - Everything he taught can be read again in the guide.
 
 | Moment, `say` | When |
 |---|---|
+| `begin` | before `start`, on the planet of a system that is opened first, and never again. It stands at the top of the system's file |
 | `start` | the flight down has ended. Up to three talks one after the other |
-| `claim` | the first tile was taken |
+| `claim` | the first tile was taken. Said once on each planet that has words of its own for it |
 | `ore` | the base can pay for something for the first time |
 | `skill` | a skill can be paid for the first time |
 | `energy` | next turn there is too little energy |
 | `dark` | a unit went dark |
 | `rival` | the first turn of a rival is over |
 | `base` | an own base has fallen |
+| `falls` | the player has taken a base of a rival, once on each planet |
+| `holds` | a rival holds enough land for the first time on this planet. `count` follows at once |
 | `count` | a rival holds enough land: every turn, before all else. `{who}` and `{when}` are filled in |
 | `hold` | the own land is enough and has to be held |
 | `warn` | a rival lacks two tiles or less, where the goal has not to be held |
-| `win` | on the screen of the end |
+| `win` | on the screen of the end, at the first win |
+| `loss` | on the screen of the end, one line of the rival, then the advice. It stands at the top of the system's file |
 
-What he says at a loss is the same everywhere. The first line that fits:
+`warn`, `count` and `hold` are said by the guide only.
+
+The advice at a loss is the same everywhere. The first line that fits:
 
 | What the match shows | Whin |
 |---|---|
@@ -270,7 +279,7 @@ Opens for a planet when it is won. The same map, every rival one step sharper (r
 | `checked` | at the top of a system's file: its planets are finished, the bots test them in `cargo x check` |
 | `gives guard` | a skill, or `free`, `size6`, `rivals3`, `sharp3`, `end` |
 | `card <text>` | what the map says. `\|` breaks the line |
-| `say <moment> <text>` | Whin. Several `say start` follow each other |
+| `say <moment> <who> <mood>: <text>` | who: `ring`, `hood`, `machine`, `officer`, `lady`, `commander`. Moods: `calm`, `glad`, `low`, `thinking`, `surprised`, `worried`, `angry`, `alarm`. Without both it is Whin. Several of one moment follow each other. `say begin` and `say loss` stand at the top of a system's file |
 | `par 13` | the good number of turns, `hard par 15` where hard has another |
 | `coins 1` | for the win. Hard is always 1 more |
 | `was 4` | a level of 1.1. Who has won it has won this planet. The list stands under "The planets" |
