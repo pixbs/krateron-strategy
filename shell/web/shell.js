@@ -1,6 +1,7 @@
 // The web shell: hands touches, keys and time to the game and shows its picture. No game logic here.
 // The other side is crates/web.
-import { play } from './sound.js'
+import { context, play } from './sound.js'
+import { sing } from './music.js'
 import { show } from './controls.js'
 
 const canvas = document.getElementById('picture'), brush = canvas.getContext('2d', { alpha: false })
@@ -49,6 +50,7 @@ function draw(now) {
   if (saved && !scene) keep(saved)
   const sounds = read(game.sounds())
   if (sounds) play(sounds.split('\n'))
+  sing(read(game.music()), context)
   show(read(game.controls()), read(game.said()), game.scale() / devicePixelRatio, (line) => { game.control(line); wake() })
   const strength = game.tap()
   if (strength) navigator.vibrate?.(strength * 8)
