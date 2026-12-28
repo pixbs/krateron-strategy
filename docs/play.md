@@ -88,7 +88,7 @@ Until 2026-12-27 a match was played at Near from 62° above the ground. The appr
 
 | Moment | The camera |
 |---|---|
-| A match opens | On the whole planet, and it stays there |
+| A match opens | On the whole planet, and it stays there. It is turned to the own base and units: 30° from the middle at most, or as near as every rival's base stays within 68° |
 | The own turn | Still. It moves for a drag, for a chosen thing that is out of sight, and for the count on End. Then only as far as it must, and as near as before. On the whole planet a tap on a tile under 44 points comes nearer first, once, and not if what is chosen can go there |
 | The rival's turn | As near as the player was. It turns to this move and to the next one, if both fit in one picture. It goes out only for a move that does not fit, and comes no nearer until the side is done |
 | The ring names a place | Goes there |
@@ -158,7 +158,7 @@ The other moments, first heard here:
 
 | Moment | Planet | The ring |
 |---|---|---|
-| `claim` | 31 | That land is yours now. A unit moves once a turn. |
+| `claim` | 31 | That land is yours now. A unit moves once a turn. / Drag the planet to turn it. There is land on the far side too. |
 | `ore` | 31 | This base is yours. It gives 1 ore a turn, and ore buys units. |
 | `rival` | 31 | Blue takes land too. Hold 9 of 14 tiles before they do. |
 | `warn` | 31 | They have almost enough. Take land from them, now. |

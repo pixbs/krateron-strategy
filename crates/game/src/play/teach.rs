@@ -676,7 +676,7 @@ mod tests {
         assert_eq!(seat.words(), None);
         assert!(seat.play.controls(&seat.shared).iter().any(|control| control.name == "End turn"));
         seat.claim();
-        assert_eq!(seat.words(), words("claim").pop());
+        assert_eq!(seat.words(), words("claim").first().cloned());
         for _ in 0..2 {
             seat.go_on();
             seat.press("End turn");
@@ -727,13 +727,13 @@ mod tests {
         seat.go_on();
         assert!(!words("start").contains(&first(&seat.shared.save.to_string()).unwrap_or_default()));
         seat.claim();
-        assert_eq!(first(&seat.shared.save.to_string()), words("claim").pop());
+        assert_eq!(first(&seat.shared.save.to_string()), words("claim").first().cloned());
         // Begun anew while he speaks: that land is not there any more.
         seat.play.input(&mut seat.shared, Input::Key(Key::Back));
         seat.pass(0.5);
         seat.press("Again");
         assert_eq!(seat.game().kept().len(), 0);
-        assert_ne!(seat.words(), words("claim").pop());
+        assert_ne!(seat.words(), words("claim").first().cloned());
     }
 
     #[test]
