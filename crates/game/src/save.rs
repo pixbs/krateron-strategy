@@ -77,16 +77,18 @@ impl Save {
         let mut save = Save::default();
         let mut open: Option<(&str, &str, Vec<&str>)> = None;
         let mut found = None;
+        let mut old = true;
         for line in text.lines() {
             let (key, value) = line.split_once(' ').unwrap_or((line, ""));
             match (key, &mut open) {
                 ("won" | "match", _) => open = Some((key, value, Vec::new())),
                 (".", _) => {
                     if let Some((key, id, lines)) = open.take() {
-                        save.close(key, id, &lines, levels);
+                        save.close(key, id, &lines, levels, old);
                     }
                 }
                 (_, Some((_, _, lines))) => lines.push(line),
+                ("rules", _) => old = false,
                 ("sound", _) => save.settings.sound = value != "off",
                 ("motion", _) => save.settings.motion = on(value),
                 ("rival", _) => {
@@ -117,13 +119,14 @@ impl Save {
         save
     }
 
-    fn close(&mut self, key: &str, head: &str, lines: &[&str], levels: &[Level]) {
+    fn close(&mut self, key: &str, head: &str, lines: &[&str], levels: &[Level], old: bool) {
         let Some((id, terms)) = terms(head) else { return };
         let level = find(levels, id).cloned();
         let Some(level) = level.or_else(|| Free::of(id).map(Free::level)) else { return };
         if key == "match" {
+            let lines = if old && had_guard(id, lines) { &[] } else { lines };
             self.playing = replay(Match::with(&level, terms), lines);
-        } else if let Ok(state) = lines.join("\n").parse() {
+        } else if let Ok(state) = lines.join("\n").replace(GUARD, "").parse() {
             self.won.insert(level.id, state);
         }
     }
@@ -206,8 +209,18 @@ fn points(value: &str) -> Option<(u32, u32)> {
     (find(planets(), id).is_some() && (10..=100).contains(&points)).then_some((id, points))
 }
 
+/// A skill of the time before the line `rules`. No level has it any more.
+const GUARD: &str = " guard";
+
+/// Whether somebody had learnt it in this match, or may have: what rivals learn on a free planet is not in the text.
+fn had_guard(id: u32, lines: &[&str]) -> bool {
+    // There one side began with it.
+    [23, 34, 35, 46].contains(&id) || Free::of(id).is_some() || lines.iter().any(|line| line.ends_with(GUARD))
+}
+
 /// What stands behind `match`: the number of the level, then how the match began.
 fn terms(head: &str) -> Option<(u32, Terms)> {
+    let head = head.replace(GUARD, "");
     let mut words = head.split(' ');
     let id = words.next()?.parse().ok()?;
     let mut terms = Terms::default();
@@ -274,6 +287,7 @@ impl fmt::Display for Save {
         writeln!(f, "motion {}", self.settings.motion.map_or("system", word))?;
         writeln!(f, "rival {}", self.settings.rival)?;
         writeln!(f, "free {}", self.free.number())?;
+        writeln!(f, "rules 2")?;
         if !self.heard.is_empty() {
             writeln!(f, "heard{}", self.heard.iter().map(|word| format!(" {word}")).collect::<String>())?;
         }
@@ -327,7 +341,7 @@ mod tests {
     const LEVEL: &str = "level 18 Tree
         planet 2
         allow unit
-        skills rank2 guard panels crossing again
+        skills rank2 rank3 panels crossing again
         learnt red panels crossing again
         goal land 100 turns 3
         stock red 9 9
@@ -377,18 +391,18 @@ mod tests {
         let hard = planet.hard.as_ref().unwrap();
         let game = shared.save.playing.as_mut().unwrap();
         let mut first = hard.first.clone();
-        first.own_skills[0] = Some(vec![Skill::Rank2, Skill::Guard, Skill::Panels, Skill::Drill]);
+        first.own_skills[0] = Some(vec![Skill::Rank2, Skill::Panels, Skill::Drill]);
         let base = *first.stores.keys().find(|base| first.tiles[**base].side == Some(Side::Red)).unwrap();
         first.stores.get_mut(&base).unwrap().ore += 5;
         assert_eq!(game.state(), &first);
-        for command in [Command::Learn(base, Skill::Guard), Command::End] {
+        for command in [Command::Learn(base, Skill::Panels), Command::End] {
             game.send(command).unwrap();
         }
         while game.rival().is_some() {}
 
         shared.save.best.insert(35, 60);
         let text = shared.save.to_string();
-        assert!(text.contains("\nmatch 34 hard easier found rank2 guard panels drill\n"), "{text}");
+        assert!(text.contains("\nmatch 34 hard easier found rank2 panels drill\n"), "{text}");
         let mut read = Save::read(&text, &[]);
         assert_eq!(read.to_string(), text);
         assert!(read.found().contains(&Skill::Rank3) && read.heard.contains("ore"));
@@ -420,6 +434,21 @@ mod tests {
     }
 
     #[test]
+    fn a_match_with_guard_begins_anew() {
+        let kept = |head: &str, lines: &str| {
+            let save = Save::read(&format!("best 31 90\n{head}\n{lines}end\n.\n"), &[]);
+            assert_eq!(save.best[&31], 90);
+            save.playing.unwrap().kept().len()
+        };
+        let red = "match 36 found rank2 guard panels";
+        assert_eq!(kept(red, ""), 1, "nobody has learnt it");
+        assert_eq!(kept(red, "learn 0 guard\n"), 0, "learnt by red");
+        assert_eq!(kept("match 34 found rank2", ""), 0, "blue began with it");
+        assert_eq!(kept("rules 2\nmatch 34 found rank2", ""), 1, "a match of today");
+        assert_eq!(kept("match 4110001", ""), 0, "a rival may have learnt it");
+    }
+
+    #[test]
     fn nothing_is_won_twice() {
         let mut save = Save::default();
         let win = |save: &mut Save, planet: &Level, hard: bool, lost: u32| {
@@ -437,7 +466,7 @@ mod tests {
             assert_eq!((win.score.points(), win.coins), (94, planet.coins));
             gifts.extend(win.gives);
         }
-        assert_eq!((gifts.len(), save.coins()), (16, 21));
+        assert_eq!((gifts.len(), save.coins()), (15, 21));
         save.opened.sort_unstable();
         assert!(save.opened.iter().copied().eq(32..=46), "each opened once: {:?}", save.opened);
         for (hard, lost, coins) in [(true, 3, 1), (true, 0, 0), (false, 1, 0), (false, 9, 0)] {

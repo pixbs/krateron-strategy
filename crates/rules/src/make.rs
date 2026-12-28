@@ -21,7 +21,7 @@ const WILD: usize = 9;
 const TRIES: usize = 20;
 
 /// What can be learnt there. No draw hangs on it: a number stays the same planet.
-const SKILLS: &str = "rank2 guard rank3 panels crossing again drill harvest deep tower high";
+const SKILLS: &str = "rank2 rank3 panels crossing again drill harvest deep tower high";
 
 /// What the seven digits of a number say.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -333,8 +333,8 @@ mod tests {
     fn a_number_gives_the_same_planet_everywhere() {
         let sum = |free: Free| {
             let mut first = free.level().first;
-            // The skills are no part of the planet: the towers came later.
-            first.skills.retain(|&skill| skill < Skill::Tower);
+            // The skills are no part of the planet.
+            first.skills.clear();
             let text = first.to_string();
             text.bytes().fold(0u32, |sum, byte| (sum ^ u32::from(byte)).wrapping_mul(0x0100_0193))
         };
@@ -344,6 +344,6 @@ mod tests {
         assert_eq!(land[..12], [2, 6, 7, 10, 11, 12, 13, 14, 16, 17, 18, 19]);
         assert_eq!(land.len(), 59);
         let all = [4_239_999, 5_130_471, 5_230_471, 6_330_001].map(|number| sum(Free::of(number).unwrap()));
-        assert_eq!(all, [3789836246, 946053341, 1071985860, 4205586794]);
+        assert_eq!(all, [3622278483, 1511398844, 3120973829, 505920221]);
     }
 }

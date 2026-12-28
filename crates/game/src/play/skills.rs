@@ -21,8 +21,7 @@ const AWAY: i32 = -50;
 /// Milliseconds until all columns have sunk, and until light has climbed to the next tile.
 const SINKS: f64 = 120.0;
 const CLIMBS: f64 = 400.0;
-/// Skills in a chain, pixels between two chains, and from the front corner of a tile to its name.
-const CHAIN: usize = 3;
+/// Pixels between two chains, and from the front corner of a tile to its name.
 const APART: i32 = 62;
 const NAME: i32 = 6;
 
@@ -55,7 +54,6 @@ fn has(game: &Match, skill: Skill) -> bool {
 pub(crate) fn drawing(skill: Skill) -> &'static str {
     match skill {
         Skill::Rank2 => "rank-2",
-        Skill::Guard => "guard",
         Skill::Rank3 => "rank-3",
         Skill::Panels => "energy",
         Skill::Crossing => "crossing",
@@ -177,8 +175,8 @@ impl Plan {
 
     /// The middle of a tile, and its front corner.
     fn tile(&self, skill: Skill) -> (i32, i32) {
-        let chain = (skill as usize / CHAIN) as i32;
-        (self.left + chain * APART, self.low - (skill.tier() - 1) * self.tier)
+        let (chain, tier) = skill.place();
+        (self.left + chain as i32 * APART, self.low - tier as i32 * self.tier)
     }
 
     /// Where a finger hits a tile: with its name, as wide as the chain.
@@ -440,18 +438,20 @@ impl Tree {
     /// An arrow: the tile beside, above or below the one in hand.
     pub fn go(&mut self, key: Key) -> Touched {
         let Some(hand) = self.hand else { return Touched::Held };
-        let (chain, tier) = (hand as usize / CHAIN, hand as usize % CHAIN);
+        let (chain, tier) = hand.place();
         let (chain, tier) = match key {
             Key::Left => (chain.checked_sub(1), Some(tier)),
             Key::Right => (Some(chain + 1), Some(tier)),
-            Key::Up => (Some(chain), Some(tier + 1).filter(|tier| *tier < CHAIN)),
+            Key::Up => (Some(chain), Some(tier + 1)),
             _ => (Some(chain), tier.checked_sub(1)),
         };
-        // The last chain is shorter: from the side its highest tile is the nearest.
-        let last = Skill::ALL.len() - 1;
-        let to = chain.zip(tier).map(|(chain, tier)| (chain, chain * CHAIN + tier));
-        let to = to.filter(|(chain, to)| chain * CHAIN <= last && (*to <= last || key == Key::Right));
-        to.map_or(Touched::Held, |(_, to)| self.take(Skill::ALL[to.min(last)]))
+        let chain = chain.and_then(|chain| Skill::CHAINS.get(chain));
+        // From the side the highest tile of a shorter chain is the nearest.
+        let to = chain.zip(tier).and_then(|(chain, tier)| match key {
+            Key::Left | Key::Right => chain.get(tier.min(chain.len() - 1)),
+            _ => chain.get(tier),
+        });
+        to.map_or(Touched::Held, |skill| self.take(*skill))
     }
 
     /// Presses a part by its number among the controls.
@@ -490,7 +490,7 @@ impl Tree {
         let plan = Plan::new(zones);
         picture.tones.fill(Tone::Glacier);
         draw_head(picture, game, zones);
-        for chain in Skill::ALL.chunks(CHAIN) {
+        for chain in Skill::CHAINS {
             self.draw_chain(picture, game, &plan, chain);
         }
         draw_plate(picture, game, zones, &plan, hand);
@@ -606,7 +606,7 @@ fn rivals(game: &Match, skill: Skill) -> Vec<Side> {
     state.sides.iter().copied().filter(learnt).collect()
 }
 
-/// A skill in words: "Guard, 11 ore, can be learnt, blue has it".
+/// A skill in words: "Drill, 11 ore, can be learnt, blue has it".
 fn said(game: &Match, skill: Skill) -> String {
     let state = state(game, skill);
     let what = match state {
@@ -627,7 +627,7 @@ fn said(game: &Match, skill: Skill) -> String {
     words.join(", ")
 }
 
-const ALL: &str = "skills rank2 guard rank3 panels crossing again drill harvest deep tower high";
+const ALL: &str = "skills rank2 rank3 panels crossing again drill harvest deep tower high";
 
 /// The land of the pictures, with skills. `more`: what was found and learnt. `hand`: the skill in it.
 fn scene(ore: i32, more: &str, hand: Option<Skill>) -> Box<Play> {
@@ -640,14 +640,14 @@ pub(crate) const SCENES: &[Scene] = &[
     ("skills-column", || scene(5, ALL, None)),
     ("skills-column-low", || scene(2, ALL, None)),
     ("skills", || {
-        let found = "skills red rank2 guard panels drill harvest tower\nlearnt red rank2 panels";
-        scene(11, found, Some(Skill::Guard))
+        let found = "skills red rank2 panels crossing drill harvest tower\nlearnt red rank2 panels";
+        scene(11, found, Some(Skill::Crossing))
     }),
     ("skills-first", || scene(5, "skills red panels", Some(Skill::Rank2))),
     ("skills-all", || {
         let yellow = "sides red yellow blue\nyellow 2 3\nbase 2\nyellow rank1 3";
-        let learnt = "learnt red rank2 guard rank3 panels crossing drill harvest deep tower\n\
-            learnt yellow rank2 panels\nlearnt blue rank2 guard drill harvest";
+        let learnt = "learnt red rank2 rank3 panels crossing drill harvest deep tower\n\
+            learnt yellow rank2 panels\nlearnt blue rank2 rank3 drill harvest";
         scene(23, &format!("{yellow}\n{ALL}\n{learnt}"), Some(Skill::Again))
     }),
     ("skills-dear", || scene(7, &format!("{ALL}\nlearnt red drill"), Some(Skill::Harvest))),
@@ -752,10 +752,11 @@ mod tests {
         table.column("Skills");
         for (key, to) in [
             (Key::Left, Skill::Rank2),
-            (Key::Up, Skill::Guard),
             (Key::Up, Skill::Rank3),
             (Key::Up, Skill::Rank3),
-            (Key::Right, Skill::Again),
+            (Key::Right, Skill::Crossing),
+            (Key::Up, Skill::Again),
+            (Key::Up, Skill::Again),
             (Key::Right, Skill::Deep),
             (Key::Right, Skill::High),
             (Key::Right, Skill::High),

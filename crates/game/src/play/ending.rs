@@ -125,9 +125,6 @@ pub(crate) fn gift(word: &str) -> Option<Gift> {
         "rank2" => {
             thing(Sheet::Units, "unit-2", "Rank 2", "Raise a unit. It takes rank 1, drills and bases.")
         }
-        "guard" => {
-            thing(Sheet::Figures, "skill-guard", "Guard", "No equal enters the land beside your units.")
-        }
         "rank3" => thing(Sheet::Units, "unit-3", "Rank 3", "It takes everything, and eats 1 ore a turn."),
         "panels" => thing(Sheet::Tiles, "panels", "Panels", "Build panels. They give 2 energy a turn."),
         "crossing" => {
@@ -993,7 +990,7 @@ mod tests {
     fn whin_has_room_below_every_gift() {
         for level in planets() {
             let ending = quick(level, level.gives.as_deref());
-            assert!(ending.gift.is_some() || level.id == 46, "{}", level.title);
+            assert!(ending.gift.is_some() || [34, 46].contains(&level.id), "{}", level.title);
             for (screen, width) in [(PHONE, 199), (DESKTOP, 204)] {
                 let plan = ending.plan(&Zones::new(&screen));
                 let gift = ending.gift.as_ref().map_or(PLATE, Gift::high);

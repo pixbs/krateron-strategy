@@ -23,7 +23,7 @@ const WRONG: u32 = 2;
 /// Signs hop so many times higher at most.
 const HIGHEST: u32 = 3;
 /// The ideas that begin with a pipe: until it is learnt nothing calls on the planet.
-const PIPES: [&str; 6] = ["learn", "guard", "harvest", "deep", "crossing", "again"];
+const PIPES: [&str; 5] = ["learn", "harvest", "deep", "crossing", "again"];
 
 /// What was tapped and had no answer.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -215,7 +215,7 @@ impl Teach {
         };
         Self {
             fresh: game.kept().is_empty(),
-            speaks: level.gives.is_some(),
+            speaks: level.hard.is_some(),
             idea: level.idea.clone().unwrap_or_default(),
             ..Self::default()
         }
@@ -540,14 +540,8 @@ mod tests {
 
     #[test]
     fn no_level_shows_the_skill_of_a_later_one() {
-        const NEW: [&[&str]; 6] = [
-            &["Skills", "skills"],
-            &["guard"],
-            &["harvest"],
-            &["deep"],
-            &["crossing"],
-            &["again", "Move again"],
-        ];
+        const NEW: [&[&str]; 6] =
+            [&["Skills", "skills"], &[], &["harvest"], &["deep"], &["crossing"], &["again", "Move again"]];
         for (level, at) in campaign()[17..].iter().zip(1..) {
             let mut game = Match::start(level);
             let mut all = BTreeSet::new();
@@ -777,7 +771,7 @@ mod tests {
     fn tale(id: u32, all: &str, own: &str) -> Level {
         let level = format!(
             "{all}level {id} One\nplanet 2\nspread 0\ngoal land 60 turns 3\nrival blue still hostility 0\n\
-             gives end\nland 0-9\nred 0-1\nblue 2-9\nbase 0 4\nred rank2 1\nstock red 0 9\n{own}"
+             gives end\nland 0-9\nred 0-1\nblue 2-9\nbase 0 4\nred rank2 1\nstock red 0 9\nhard spread 5\n{own}"
         );
         read_levels(&level).unwrap().remove(0)
     }

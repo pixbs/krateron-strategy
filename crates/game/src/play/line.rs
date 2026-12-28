@@ -508,16 +508,12 @@ fn far() -> Words {
     Words::new("Too far", "A unit walks through your land, then one step out.")
 }
 
-/// Who beside this tile keeps a unit of this rank out: R-GRD-01.
+/// Which tower beside this tile keeps a unit of this rank out: R-GRD-01.
 fn guarded(state: &State, at: TileId, rank: Rank) -> Option<Words> {
     let side = state.tiles[at].side.filter(|side| *side != PLAYER)?;
     let guards = neighbours(state.n, at).iter().filter_map(|&near| Some((guard(state, near, side)?, near)));
-    let (strong, near) = guards.max_by_key(|(strong, _)| *strong).filter(|(strong, _)| *strong >= rank)?;
-    let by = match state.tiles[near].cover {
-        Cover::Tower if strong == Rank::One => "A tower".into(),
-        Cover::High if strong <= Rank::Two => "A high tower".into(),
-        _ => format!("{}, rank {},", owner(side), strong as u8),
-    };
+    let (_, near) = guards.max_by_key(|(strong, _)| *strong).filter(|(strong, _)| *strong >= rank)?;
+    let by = if state.tiles[near].cover == Cover::High { "A high tower" } else { "A tower" };
     let need = needs(state, at, PLAYER).filter(|rank| has_rank(state, *rank));
     let need = need.map_or(String::new(), |rank| format!(" Needs rank {}.", rank as u8));
     Some(Words::new("Guarded", format!("{by} stands beside it.{need}")))
@@ -624,8 +620,7 @@ fn all() -> Vec<Words> {
     all.extend(
         [Loss::Units, Loss::Land, Loss::Bases].into_iter().flat_map(|loss| [lost(loss, 1), lost(loss, 12)]),
     );
-    // Yellow has tile 41, and something that guards it on 42.
-    state.learnt[Side::Yellow as usize] = vec![Skill::Guard];
+    // Yellow has tile 41, and a tower that guards it on 42.
     for at in [HERE, 42] {
         state.tiles[at] = Tile { side: Some(Side::Yellow), ..state.tiles[at] };
     }
@@ -633,9 +628,6 @@ fn all() -> Vec<Words> {
         state.tiles[42].cover = cover;
         all.extend(guarded(&state, HERE, Rank::One));
     }
-    state.tiles[42].cover = Cover::Empty;
-    state.tiles[42].unit = Some(Unit { side: Side::Yellow, rank: Rank::Two, born: 0, acted: false });
-    all.extend(guarded(&state, HERE, Rank::One));
     all.extend([far(), water(&state)]);
     let goals = [
         Goal::Land { percent: 60, turns: 3 },

@@ -83,7 +83,7 @@ pub(crate) fn cut(state: &State, side: Side, hostility: u32) -> i64 {
 /// What the units lose that stand too far from land to claim.
 fn idle(state: &State, side: Side) -> i64 {
     let guards = guards(state, side);
-    // Without a guard the way to land is the same for every rank.
+    // Without a tower the way to land is the same for every rank.
     let all = border(state, side, |_| true);
     let past = |rank: Rank| border(state, side, |at| guards[at].is_none_or(|guard| rank.takes(guard)));
     let ways = guards.iter().any(Option::is_some).then(|| [past(Rank::One), past(Rank::Two)]);
@@ -193,7 +193,7 @@ fn guards(state: &State, side: Side) -> Vec<Option<Rank>> {
 pub(crate) struct Front {
     /// To where they can take something.
     pub open: Vec<Option<u32>>,
-    /// To where a tower or Guard holds them back.
+    /// To where a tower holds them back.
     pub shut: Vec<Option<u32>>,
 }
 

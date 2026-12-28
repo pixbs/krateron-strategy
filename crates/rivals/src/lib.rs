@@ -120,7 +120,7 @@ pub fn scores(state: &State, rival: Rival) -> Vec<(Command, i64)> {
         .collect()
 }
 
-/// What a unit does before a tower or Guard it cannot pass: it goes to where the front is open. Where the whole army
+/// What a unit does before a tower it cannot pass: it goes to where the front is open. Where the whole army
 /// would stand still it also takes what is worth as much as it risks.
 fn around(state: &State, rival: Rival, scores: &[(Command, i64)], moved: bool) -> Option<Command> {
     let fronts = [Rank::One, Rank::Two].map(|rank| value::front(state, rival.side, rank));
@@ -186,7 +186,7 @@ mod tests {
             format!("{base} {}", around.join(" "))
         };
         let text = format!(
-            "level 1 Rush\nplanet {n}\nland 0-{}\nallow unit\nskills rank2 guard rank3 drill harvest deep
+            "level 1 Rush\nplanet {n}\nland 0-{}\nallow unit\nskills rank2 rank3 drill harvest deep
             rival blue greedy hostility 50\nred {}\nblue {}\nbase {red} {blue}
             red rank1 {red}\nblue rank1 {blue}\n{more}",
             10 * n * n + 1,

@@ -17,7 +17,7 @@ const LIKED: i64 = 2;
 const NEED: i64 = 1000 * ORE * EVEN;
 /// Ore to try with what a skill opens: up to here ore has its full worth.
 const TRY: i32 = 10;
-const RANKS: [Skill; 3] = [Skill::Rank2, Skill::Guard, Skill::Rank3];
+const RANKS: [Skill; 2] = [Skill::Rank2, Skill::Rank3];
 
 /// None where the next upkeep would lack.
 pub(crate) fn learn(state: &State, rival: Rival, base: TileId, skill: Skill) -> Option<i64> {
@@ -39,7 +39,7 @@ pub(crate) fn lacks(state: &State) -> bool {
 /// The chain a rival likes makes its first skill, so that not every match begins the same.
 pub(crate) fn liked(state: &State, chain: Skill, skill: Skill, score: i64) -> i64 {
     let first = state.learnt[state.side as usize].is_empty();
-    if first && skill as usize / 3 == chain as usize / 3 { LIKED * score } else { score }
+    if first && skill.place().0 == chain.place().0 { LIKED * score } else { score }
 }
 
 /// The score of the best skill that the next turn can pay and this one cannot.
@@ -116,7 +116,7 @@ fn bought(state: &State, rival: Rival, base: TileId, kind: fn(TileId) -> Command
 }
 
 /// What the skill would open if it were free and every unit had its move.
-/// Deep drill, and what Guard does for units and bases, is in the value of the position already.
+/// What Deep drill does is in the value of the position already.
 fn opens(state: &State, rival: Rival, base: TileId, skill: Skill) -> i64 {
     let side = state.side;
     let now = value(state, side, rival.hostility);
@@ -160,13 +160,6 @@ fn opens(state: &State, rival: Rival, base: TileId, skill: Skill) -> i64 {
             let energy = state.stores.get(&base).map_or(0, |store| store.energy) as usize;
             let paid = |given: &usize| 3 * given * (given + 1) / 2 <= energy;
             moves.iter().take((1..=moves.len()).take_while(paid).count()).sum()
-        }
-        Skill::Guard => {
-            let mut open = vec![false; state.tiles.len()];
-            units(false).flat_map(|from| reach(&before, from)).for_each(|to| open[to] = true);
-            units(false).flat_map(|from| reach(&free, from)).for_each(|to| open[to] = false);
-            // Only own land is guarded, so what is open before and closed now is own.
-            open.into_iter().filter(|&open| open).count() as i64 * TILE * EVEN
         }
         Skill::Harvest => {
             let mut near = vec![false; state.tiles.len()];

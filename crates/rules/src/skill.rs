@@ -8,12 +8,11 @@ pub const HARVEST: i32 = 2;
 /// Energy for the first move a realm gives back in a turn, and how much dearer each next one is: R-SKL-08.
 const AGAIN: i32 = 3;
 
-/// In the order of the tree: three chains of three, then one of two.
+/// In the order of the tree: `Skill::CHAINS`.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[repr(u8)]
 pub enum Skill {
     Rank2,
-    Guard,
     Rank3,
     Panels,
     Crossing,
@@ -26,9 +25,8 @@ pub enum Skill {
 }
 
 impl Skill {
-    pub const ALL: [Skill; 11] = [
+    pub const ALL: [Skill; 10] = [
         Skill::Rank2,
-        Skill::Guard,
         Skill::Rank3,
         Skill::Panels,
         Skill::Crossing,
@@ -40,14 +38,30 @@ impl Skill {
         Skill::High,
     ];
 
-    /// Its place in its chain, 1 to 3.
-    pub fn tier(self) -> i32 {
-        self as i32 % 3 + 1
+    /// Each is learnt from its first skill on.
+    pub const CHAINS: [&[Skill]; 4] = [
+        &[Skill::Rank2, Skill::Rank3],
+        &[Skill::Panels, Skill::Crossing, Skill::Again],
+        &[Skill::Drill, Skill::Harvest, Skill::Deep],
+        &[Skill::Tower, Skill::High],
+    ];
+
+    /// Its chain in `CHAINS`, and its place there from 0.
+    pub fn place(self) -> (usize, usize) {
+        let places = Self::CHAINS.iter().enumerate();
+        let mut found = places.filter_map(|(i, chain)| Some((i, chain.iter().position(|s| *s == self)?)));
+        found.next().expect("every skill has a chain")
+    }
+
+    /// How dear it is, 1 to 3. Rank 3 is the second of its chain, but no cheaper than the third of another.
+    fn tier(self) -> i32 {
+        if self == Skill::Rank3 { 3 } else { self.place().1 as i32 + 1 }
     }
 
     /// The one before it in its chain.
     pub fn before(self) -> Option<Skill> {
-        (self.tier() > 1).then(|| Skill::ALL[self as usize - 1])
+        let (chain, place) = self.place();
+        place.checked_sub(1).map(|before| Self::CHAINS[chain][before])
     }
 }
 
@@ -159,12 +173,12 @@ pub(crate) fn again(state: &State, at: TileId) -> Result<(State, Vec<Event>), Re
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::{Command, Rank, State, Store, apply, campaign, forecast, legal, needs, reach, read_levels};
+    use crate::{Command, State, Store, apply, campaign, forecast, legal, reach, read_levels};
 
     const LEVEL: &str = "level 1 Tree
         planet 2
         allow unit panels
-        skills rank2 guard rank3 drill
+        skills rank2 rank3 drill
         stock red 30 9
         land 0-9
         red 0-3
@@ -184,7 +198,7 @@ mod tests {
         let state = first("");
         let learn = |skill| Command::Learn(2, skill);
         for (before, price) in
-            [(vec![], 4), (vec![learn(Skill::Rank2)], 5), (vec![learn(Skill::Rank2), learn(Skill::Guard)], 6)]
+            [(vec![], 4), (vec![learn(Skill::Rank2)], 5), (vec![learn(Skill::Rank2), learn(Skill::Rank3)], 6)]
         {
             let state = after(&state, &before);
             let next = after(&state, &[learn(Skill::Drill)]);
@@ -198,7 +212,7 @@ mod tests {
     fn a_chain_is_learnt_in_order() {
         let state = first("");
         let refused = |state: &State, at, skill| apply(state, Command::Learn(at, skill)).unwrap_err();
-        assert_eq!(refused(&state, 2, Skill::Guard), Refusal::NotLearnt(Skill::Rank2));
+        assert_eq!(refused(&state, 2, Skill::Rank3), Refusal::NotLearnt(Skill::Rank2));
         assert_eq!(refused(&state, 2, Skill::Panels), Refusal::NotAllowed);
         assert_eq!(refused(&state, 1, Skill::Rank2), Refusal::NoBase);
         assert_eq!(refused(&state, 5, Skill::Rank2), Refusal::NotOwned);
@@ -207,7 +221,7 @@ mod tests {
         let lessons = legal(&state).into_iter().filter(|command| matches!(command, Command::Learn(..)));
         assert_eq!(
             lessons.collect::<Vec<_>>(),
-            [Command::Learn(2, Skill::Guard), Command::Learn(2, Skill::Drill)]
+            [Command::Learn(2, Skill::Rank3), Command::Learn(2, Skill::Drill)]
         );
     }
 
@@ -241,7 +255,7 @@ mod tests {
     fn r_skl_01_a_side_may_have_a_list_of_its_own() {
         let both = "rival blue still hostility 0\nblue 4-5\nbase 5\nstock blue 30 9\nskills blue tower high";
         let state = first(both);
-        assert_eq!(learnable(&state, Side::Red), [Skill::Rank2, Skill::Guard, Skill::Rank3, Skill::Drill]);
+        assert_eq!(learnable(&state, Side::Red), [Skill::Rank2, Skill::Rank3, Skill::Drill]);
         assert_eq!(learnable(&state, Side::Blue), [Skill::Tower, Skill::High]);
         assert_eq!(apply(&state, Command::Learn(2, Skill::Tower)), Err(Refusal::NotAllowed));
         let blue = after(&state, &[Command::End]);
@@ -249,9 +263,9 @@ mod tests {
         after(&blue, &[Command::Learn(5, Skill::Tower), Command::Tower(4)]);
 
         for (lines, written) in [
-            ("skills blue tower high", "skills rank2 guard rank3 drill\nskills blue tower high\n"),
-            ("skills red", "skills rank2 guard rank3 drill\nskills red\n"),
-            ("", "allow unit panels\nskills rank2 guard rank3 drill\nspread"),
+            ("skills blue tower high", "skills rank2 rank3 drill\nskills blue tower high\n"),
+            ("skills red", "skills rank2 rank3 drill\nskills red\n"),
+            ("", "allow unit panels\nskills rank2 rank3 drill\nspread"),
         ] {
             let state = first(lines);
             assert!(state.to_string().contains(written), "{state}");
@@ -277,8 +291,8 @@ mod tests {
     #[test]
     fn the_reader_refuses_a_skill_without_the_one_before() {
         let mistake = |line: &str| read_levels(&format!("{LEVEL}\n{line}")).unwrap_err().what;
-        assert_eq!(mistake("skills rank2 rank3"), "`rank3` comes only with `guard`");
-        assert_eq!(mistake("learnt red guard"), "`guard` comes only with `rank2`");
+        assert_eq!(mistake("skills panels again"), "`again` comes only with `crossing`");
+        assert_eq!(mistake("learnt red rank3"), "`rank3` comes only with `rank2`");
         assert_eq!(mistake("learnt red panels"), "no line `skills` before this one lists `panels`");
     }
 
@@ -297,12 +311,12 @@ mod tests {
         }
     }
 
-    /// A level that lists all nine. Tiles 0, 1 4, 2 5 7 and 3 6 8 9 are the rows of a triangle.
+    /// A level that lists the first eight. Tiles 0, 1 4, 2 5 7 and 3 6 8 9 are the rows of a triangle.
     fn tree(lines: &str) -> State {
         let text = format!(
             "level 1 Tree
             planet 3
-            skills rank2 guard rank3 panels crossing again drill harvest deep
+            skills rank2 rank3 panels crossing again drill harvest deep
             {lines}"
         );
         read_levels(&text).unwrap().remove(0).first
@@ -310,25 +324,6 @@ mod tests {
 
     const CROSSING: &str = "learnt red panels crossing";
     const AGAIN: &str = "learnt red panels crossing again";
-
-    #[test]
-    fn a_guard_closes_the_tiles_beside_it() {
-        let map = "rival blue still hostility 0\nland 0-15\nred 0-1 4\nred rank2 1\nred rank3 4
-            blue 2 5-6 8\nbase 0 8";
-        let state = tree(&format!("{map}\nblue rank2 6\nblue rank1 8\nlearnt blue rank2 guard"));
-        assert_eq!(needs(&state, 5, Side::Red), Some(Rank::Three), "the higher of two");
-        assert_eq!(needs(&state, 3, Side::Red), None, "nobody's land");
-        assert_eq!(needs(&state, 5, Side::Blue), None, "own land");
-        let enter = |from| Command::Move { from, to: 5 };
-        assert_eq!(apply(&state, enter(1)), Err(Refusal::Forbidden));
-        assert!(!legal(&state).contains(&enter(1)));
-        after(&state, &[enter(4)]);
-
-        let weak = tree(&format!("{map}\nblue rank1 6\nlearnt blue rank2 guard"));
-        assert_eq!(needs(&weak, 5, Side::Red), Some(Rank::Two));
-        let without = tree(&format!("{map}\nblue rank2 6\nlearnt red rank2 guard"));
-        assert_eq!(needs(&without, 5, Side::Red), None);
-    }
 
     #[test]
     fn the_last_step_goes_over_one_tile_of_water() {

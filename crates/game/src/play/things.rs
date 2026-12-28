@@ -1,4 +1,4 @@
-//! The scenes of the five things that skills bring, and what is seen of them.
+//! The scenes of the four things that skills bring, and what is seen of them.
 
 use kit::Picture;
 use rules::{Command, Level, TileId, campaign};
@@ -11,7 +11,7 @@ use crate::place::{Frame, Place, Shared};
 use crate::scenes::Scene;
 use crate::{Control, Input};
 
-const SKILLS: &str = "skills rank2 guard rank3 panels crossing again drill harvest deep";
+const SKILLS: &str = "skills rank2 rank3 panels crossing again drill harvest deep";
 
 /// Red at the shore of a bay, one tile of water before more land.
 const BAY: &str = "land 45-47\nred 6 40-42 88\nred rank1 88";
@@ -40,7 +40,7 @@ impl Place for Done {
     }
 }
 
-/// The land of the pictures with all nine skills in it. `more`: the lines of what stands there, the store the last.
+/// The land of the pictures with the first eight skills in it. `more`: the lines of what stands there, the store the last.
 fn scene(more: &str, chosen: Option<TileId>) -> Play {
     let first = hand::land(&format!("{SKILLS}\n{more}"));
     let mut play = Play::scene(Match::start(&Level { first, ..campaign().swap_remove(10) }));
@@ -59,12 +59,6 @@ fn again(more: &str) -> Play {
 }
 
 pub(crate) const SCENES: &[Scene] = &[
-    ("guard", || {
-        Box::new(scene(
-            &format!("{RED}\nblue 37\nlearnt red rank2\nlearnt blue rank2 guard\nstore 40 5 7"),
-            Some(38),
-        ))
-    }),
     ("crossing", || Box::new(scene(&format!("{BAY}\nlearnt red panels crossing\nstore 40 5 7"), Some(88)))),
     ("again", || Box::new(again("store 40 5 7"))),
     ("again-dear", || Box::new(again("again 40 1\nstore 40 5 4"))),
@@ -106,20 +100,6 @@ mod tests {
         let mut at: Vec<TileId> = signs.iter().filter(|sign| sign.name == name).map(|sign| sign.at).collect();
         at.sort_unstable();
         at
-    }
-
-    #[test]
-    fn a_guard_shows_the_rank_it_asks_for() {
-        for (learnt, closed) in [("rank2", vec![87]), ("rank2 guard", vec![37, 87])] {
-            let game = game(&format!("{RED}\nblue 37\nlearnt blue {learnt}\nstore 40 5 7"));
-            assert_eq!(at(&signs::signs(&game, &unit(38), None), "rank-2"), closed);
-        }
-        // Red guards 41 with its unit of rank 2 on 42: nothing of it is open to blue.
-        let red = "red 6 38-42\nred rank2 42\nblue 88\nblue rank1 88";
-        for (learnt, open) in [("rank2", true), ("rank2 guard", false)] {
-            let game = game(&format!("{red}\nlearnt red {learnt}\nstore 40 5 7"));
-            assert_eq!(unit(88).marks(&game).theirs.contains(&41), open);
-        }
     }
 
     #[test]

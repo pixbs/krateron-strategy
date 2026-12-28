@@ -58,18 +58,20 @@ const heights = (m, x) => SIZES.map((s, i) => m.bottom + (m.tall ? 22 : 12) + s*
 /** Whose planet it is now. Too wide for one line: the name alone above the rest. */
 const heading = (p, m, name, rest) => { const one = name + " " + rest, y = m.tall ? m.top + 58 : 10, o = {big: true, align: .5}; if (width(one, true) <= m.w - 20) return text(p, one, mid(m), y, o); text(p, name, mid(m), y - 26, o); text(p, rest, mid(m), y, o); };
 
-// ---------------------------------------------------------------- skills: nine pipes, three chains of three
+// ---------------------------------------------------------------- skills: eight pipes, a chain of two and two of three
 /** The pipes from left to right: the sign on a slim one, and for the four things of 1.0 the tile that stands on the one in hand. */
-const SKILLS = [["rank-2", "unit-2"], ["guard"], ["rank-3", "unit-3"], ["energy", "panels"], ["crossing"], ["twice"], ["ore", "drill"], ["harvest"], ["deep"]];
+const SKILLS = [["rank-2", "unit-2"], ["rank-3", "unit-3"], ["energy", "panels"], ["crossing"], ["twice"], ["ore", "drill"], ["harvest"], ["deep"]];
+/** The place of each in its chain. */
+const PLACE = [0, 1, 0, 1, 2, 0, 1, 2];
 /** Where each pipe stands, how wide and how high. hand: the one under the finger. */
-const pipes = (m, hand) => { const sw = Math.min(36, Math.floor((m.w - 68)/8)); let x = Math.floor((m.w - 68 - 8*sw)/2); return SKILLS.map((_, i) => { const w = i === hand ? 52 : sw, at = x; x += w + (i % 3 === 2 ? 8 : 0); return {x: at, w, high: m.bottom + (m.tall ? 30 : 40) + (i % 3 + 1)*(m.tall ? 10 : 7) + (i === hand ? SINK : 0)}; }); };
+const pipes = (m, hand) => { const sw = Math.min(36, Math.floor((m.w - 68)/7)); let x = Math.floor((m.w - 68 - 7*sw)/2); return SKILLS.map((_, i) => { const w = i === hand ? 52 : sw, at = x; x += w + (PLACE[i + 1] === 0 ? 8 : 0); return {x: at, w, high: m.bottom + (m.tall ? 30 : 40) + (PLACE[i] + 1)*(m.tall ? 10 : 7) + (i === hand ? SINK : 0)}; }); };
 /** Above a pipe: a stone for each rival that has the skill, with his cuts, as in the bar of land. y: its lower edge. */
 const stones = (p, x, w, y, sides) => sides.forEach((side, k) => { const a = x + Math.floor((w - sides.length*8 + 1)/2) + k*8, b = y - 9, c = side - 1, one = (7 - c)/(c + 1); p.frame(a, b, 7, 9, NIGHT); p.fill(a + 1, b + 1, 5, 7, 3 + side); for (let j = 1; j <= c; j++) p.fill(a + 1, b + Math.round(j*one) + j, 5, 1, NIGHT); });
 /** The sign on the front of a slim pipe: the side's light when learnt, snow when it can be learnt, glacier when not. */
 const front = (p, s, x, y, state) => draw(p, s, x, y, s.rows.some(r => /[sgw]/.test(r)) ? {map: [{n: "n", s: "s", g: "s", w: "g"}, null, {n: "n", s: "s", g: "g", w: "o"}][state]} : {ink: [2, SNOW, 4][state]});
 /** The screen of the skills. have: the pipes that are learnt. hand: the one under the finger. ore: what the realm has. rivals: [side, his pipes]. */
 const tree = (m, {have = [], hand = 0, ore = 5, rivals = [], state = TURN(), sides} = {}) => {
-  const v = match(m, state, {money: money(state, ore, 7), sides}), price = i => 4*(i % 3 + 1) + have.length, open = i => i % 3 === 0 || have.includes(i - 1); lamps(v, v, state);
+  const v = match(m, state, {money: money(state, ore, 7), sides}), price = i => 4*(i === 1 ? 3 : PLACE[i] + 1) + have.length, open = i => PLACE[i] === 0 || have.includes(i - 1); lamps(v, v, state);
   pipes(m, hand).forEach(({x, w, high}, i) => {
     const [top, tile] = SKILLS[i], learnt = have.includes(i), can = !learnt && open(i) && price(i) <= ore, dark = !learnt && !can;
     if (i === hand) column(v, x, high, tile || "plain", m, {top: tile ? null : top, dark, ring: can, light: learnt ? high : 0, tags: learnt ? null : {price: [{sign: "ore"}, String(price(i))]}});
@@ -150,11 +152,11 @@ const SCREENS = {
   /** Nothing learnt, 5 ore: every first pipe can be learnt. */
   skills(m, {hand = 0} = {}) { return tree(m, {hand}); },
   /** Drill is learnt. Harvest in hand costs 9, the realm has 7. */
-  "skills-dear"(m) { return tree(m, {have: [6], hand: 7, ore: 7}); },
-  /** Three learnt, Guard in hand. Yellow and blue have learnt too. */
-  "skills-learnt"(m) { return tree(m, {have: [0, 3, 6], hand: 1, ore: 12, rivals: [[2, [0, 3]], [4, [0, 6, 7]]], sides: [1, 2, 4], state: make(3, {...PLAY, base: [...PLAY.base, [10, 44, 2]], own: [...OWN, [22, 36, 2, 1]]})}); },
+  "skills-dear"(m) { return tree(m, {have: [5], hand: 6, ore: 7}); },
+  /** Three learnt, Crossing in hand. Yellow and blue have learnt too. */
+  "skills-learnt"(m) { return tree(m, {have: [0, 2, 5], hand: 3, ore: 12, rivals: [[2, [0, 2]], [4, [0, 5, 6]]], sides: [1, 2, 4], state: make(3, {...PLAY, base: [...PLAY.base, [10, 44, 2]], own: [...OWN, [22, 36, 2, 1]]})}); },
   /** Again in hand, but Crossing is not learnt. */
-  "skills-closed"(m) { return tree(m, {have: [0, 3], hand: 5, ore: 9}); },
+  "skills-closed"(m) { return tree(m, {have: [0, 2], hand: 4, ore: 9}); },
   again(m) { return again(m, 3, 7); },
   "again-dear"(m) { return again(m, 6, 4); },
   /** Not a screen of the game: all four sides at once, for the check without colour. */

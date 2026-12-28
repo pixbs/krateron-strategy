@@ -104,7 +104,7 @@ The smallest column of the 15 screens that were tried is 52 CSS pixels wide.
 - The one in hand has the ring. A plate shows it: at the left a small real scene, 112 wide, that plays what the skill does in three steps and begins again; at the right its name in big letters, one line, and in shade why it cannot be learnt now: `Costs 9 ore, you have 7.` `Learn Harvest first.` `Found on planet {name}.` Or `Learnt.`
 - **A rival's stone**, `stones`: 7 × 9, a line of night around his colour, his cuts across, as in the bar of land. One for each rival that has the skill, 1 apart, on the upper edge of its name.
 - Columns: `back`, and at the right the skill itself with the price and the word Learn.
-- **Signs of the skills**, small and big: `skills`, `guard`, `crossing`, `twice`, `harvest`, `deep`, `tower`, `high-tower`, ink; `rank-2`, `rank-3`, `energy`, `ore` for the four things of 1.0. The skill Again has the sign `twice`: `again` is the sign for playing a level again.
+- **Signs of the skills**, small and big: `skills`, `crossing`, `twice`, `harvest`, `deep`, `tower`, `high-tower`, ink; `rank-2`, `rank-3`, `energy`, `ore` for the four things of 1.0. The skill Again has the sign `twice`: `again` is the sign for playing a level again.
 
 **Map**, [phone](interface/map-phone.png), [desktop](interface/map-desktop.png): a trunk of light from Tuff to Krateron, upright from below to above, lying from left to right. Systems stand to both sides of it.
 - A system: a sun of snow, an orbit of one dotted or whole line, its planets on the orbit, its name. Closed: all in shade, dots instead of lines.
@@ -283,7 +283,7 @@ Everything the game writes. Short, small words, two short sentences at most. One
 | Out of reach | Too far | A unit walks through your land, then one step out. |
 | Water | Water | Nobody walks here. With Crossing found: Crossing steps over one tile. |
 
-**The skills**: Rank 2: Raise a unit. It takes rank 1, drills and bases. Guard: No equal enters the land beside your units. Rank 3: Raise a unit again. It takes everything, and eats 1 ore a turn. Panels: Build panels. They give 2 energy a turn. Crossing: Units step over one tile of water. Again: A unit moves once more for 3 energy. Drill: Build drills. They turn 3 energy into 2 ore. Harvest: Clearing spires pays 2 ore. Deep drill: Each drill gives 3 ore instead of 2. Tower: Guards its tile and those beside it, like rank 1. High tower: Raise a tower. Only rank 3 walks past it. The same line stands on the plate of a planet that gives the skill, and in place of a skill for free play: Planets without a name. / Size 6 in free play. / A third rival in free play. / The sharpest rivals in free play.
+**The skills**: Rank 2: Raise a unit. It takes rank 1, drills and bases. Rank 3: Raise a unit again. It takes everything, and eats 1 ore a turn. Panels: Build panels. They give 2 energy a turn. Crossing: Units step over one tile of water. Again: A unit moves once more for 3 energy. Drill: Build drills. They turn 3 energy into 2 ore. Harvest: Clearing spires pays 2 ore. Deep drill: Each drill gives 3 ore instead of 2. Tower: Guards its tile and those beside it, like rank 1. High tower: Raise a tower. Only rank 3 walks past it. The same line stands on the plate of a planet that gives the skill, and in place of a skill for free play: Planets without a name. / Size 6 in free play. / A third rival in free play. / The sharpest rivals in free play.
 
 | Spoken for people who do not see, never drawn | |
 |---|---|

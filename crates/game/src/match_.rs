@@ -135,7 +135,7 @@ pub fn played(level: &Level, hard: bool) -> &Level {
 pub(crate) fn begin(shared: &mut Shared, number: u32, hard: bool, easier: bool) -> bool {
     let Some(level) = find(&shared.levels, number) else { return false };
     // On a planet of the map the player can learn what was found. The list in its file is the least it needs.
-    let found = level.gives.is_some().then(|| {
+    let found = level.hard.is_some().then(|| {
         let mut found = shared.save.found();
         found.extend(learnable(&played(level, hard).first, PLAYER));
         found.sort_unstable();

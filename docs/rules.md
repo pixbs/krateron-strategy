@@ -23,8 +23,9 @@ One word for one thing, in the code, the interface and the issues.
 | goes dark | starves | a unit without energy loses its light and is gone |
 | skill | none | what a side has learnt. It holds for the whole match, in all its realms |
 | learn | none | pay ore for a skill |
-| chain, tier | none | skills in a row: tier 1, 2, 3 |
-| guarded | none | land a unit or a tower keeps closed (R-GRD-01) |
+| chain | none | two or three skills, each learnt after the one before |
+| tier | none | how dear a skill is: 1, 2, 3 |
+| guarded | none | land a tower keeps closed (R-GRD-01) |
 | score, coins | none | how well a match was won, and what it is worth |
 | hard | none | a planet once more, sharper |
 
@@ -75,7 +76,6 @@ All can be built under an own unit. Towers exist only where a level lists them, 
 | R-GRD-01 | A guarded tile lets in only a rival's unit that is stronger than its guard. The strongest guard counts. |
 | R-GRD-02 | A tower guards like rank 1: its own tile and each tile of its side beside it. Rank 2 walks past. |
 | R-GRD-03 | A high tower guards the same tiles like rank 2. Only rank 3 walks past. |
-| R-GRD-04 | With the skill Guard a unit guards the tiles of its side beside it, with its own rank (R-SKL-06). The same word, the same rule: a tower is a unit that never moves. |
 | R-GRD-05 | Nobody's tower guards nothing. A tower takes no land, cannot be moved and is not counted as a unit. |
 
 ## Spires
@@ -105,16 +105,15 @@ Order inside one move: rival unit gone, unit moved, tile claimed, cover cleared,
 
 ## Skills
 
-Only in a level that lists them. Four chains: `rank2 guard rank3`, `panels crossing again`, `drill harvest deep`, `tower high`.
+Only in a level that lists them. Four chains: `rank2 rank3`, `panels crossing again`, `drill harvest deep`, `tower high`.
 
 | Id | Rule |
 |---|---|
 | R-SKL-01 | A level may list skills, for all sides or for one. A skill is listed only with the one before it in its chain. |
 | R-SKL-02 | Rank 2, rank 3, panels, drill, tower and high tower, where listed, can be bought by a side once it has learnt them. What is not listed is as `allow` says. What stands on the map works without the skill. |
-| R-SKL-03 | Learn: a command of the own turn, paid by one own realm that has a base. Tier 2 and 3 need the skill before them. It draws nothing. Undo takes it back. |
-| R-SKL-04 | Price: 4 ore for each tier, +1 for each skill the side has. |
+| R-SKL-03 | Learn: a command of the own turn, paid by one own realm that has a base. It needs the skill before it in its chain. It draws nothing. Undo takes it back. |
+| R-SKL-04 | Price: 4 ore for each tier, +1 for each skill the side has. Tier: the place in the chain. Rank 3 is tier 3. |
 | R-SKL-05 | A level may give skills at the start. A side keeps its skills when it loses its base. |
-| R-SKL-06 | Guard. An own tile beside an own unit lets in only a rival's unit that could take that unit (R-UNIT-06, R-UNIT-07): rank 2 past rank 1, rank 3 past all. Several units beside it: the highest rank counts. |
 | R-SKL-07 | Crossing. The last step of a move (R-UNIT-04) may go over one tile of water onto a land tile beside that water, own or not. What the unit may enter there does not change. |
 | R-SKL-08 | Again. A unit that has used its move gets it back: 3 energy from its realm, +3 for each Again of this realm in this turn. Realms that join add up what they gave. |
 | R-SKL-09 | Harvest. A unit that clears spires (R-FOR-02) brings 2 ore to the realm the tile then belongs to. It counts as ore earned (R-STAT-01). |
@@ -149,9 +148,9 @@ Only in a level that lists them. Four chains: `rank2 guard rank3`, `panels cross
 
 Size of the planet, tiles, the store of each side (`stock`), which actions exist (`allow`, for all sides), the chance of spires, the goal, how each rival plays. Nothing else bends the rules.
 
-- `skills rank2 guard panels`: what can be learnt here (R-SKL-01). No such line: no skills.
-- `skills blue rank2 guard`: the same for one side, in place of the line for all. `skills blue` alone: it can learn nothing. In the campaign red can learn what it has found: the game writes that line when a match begins.
-- `learnt blue rank2 guard`: what a side has at the start (R-SKL-05). It stands after `skills`.
+- `skills rank2 rank3 panels`: what can be learnt here (R-SKL-01). No such line: no skills.
+- `skills blue rank2 rank3`: the same for one side, in place of the line for all. `skills blue` alone: it can learn nothing. In the campaign red can learn what it has found: the game writes that line when a match begins.
+- `learnt blue rank2 rank3`: what a side has at the start (R-SKL-05). It stands after `skills`.
 - `tower 12 14`, `high 15`: towers on the map, as `panels` and `drill`.
 - `gives`, `coins`, `par`, `card`, `say`, `was`, `hard`: `docs/play.md`, "A level as text". They change nothing in the rules but which level is played.
 

@@ -1,7 +1,7 @@
 # Flint. The form of the lines: `map.txt`.
 #
-# Hirtstein: a middle of seven tiles, and one unit of rank 2 in it guards them all. Two ways lead around, each
-# past a lake.
+# Hirtstein: a middle of seven tiles, and a unit of rank 2 in it. Two ways lead around, each past a lake. It gives
+# nothing until it has an idea of its own.
 # Causeway: a strip of rock, one tile wide, behind the rank 3. Rock feeds nobody: cut there, the strip is no
 # realm any more, and the rank 3 stands on nobody's land. Its first step out makes a realm of one tile, 1 energy
 # for the 2 it eats, and it goes dark.
@@ -9,19 +9,18 @@
 checked
 
 level 34 Hirtstein
-gives guard
 coins 1
-par 8
+par 9
 was 4
-card Blue closes the land|beside his units.
-say start No equal steps beside his units here. Go where none stands.
-say win Guard. Now your land is as hard as his.
+card Blue holds the middle.|Go around him.
+say start He holds the middle with rank 2. Take the land around it.
+say win The middle is yours. On to Causeway, where rank 3 stands.
 planet 4
 allow unit
 skills red rank2 panels drill
-skills blue rank2 guard
+skills blue rank2
 learnt red rank2
-learnt blue rank2 guard
+learnt blue rank2
 spread 5
 goal land 60 turns 3
 stock red 7 8
@@ -36,9 +35,10 @@ red rank1 9 11 12
 blue rank2 2
 hard rival blue greedy hostility 40
 hard stock red 8 8
+hard stock blue 2 5
 hard red rank1 9 11
-hard skills blue rank2 guard rank3
-hard learnt blue rank2 guard rank3
+hard skills blue rank2 rank3
+hard learnt blue rank2 rank3
 
 level 35 Causeway
 gives rank3
@@ -50,10 +50,10 @@ say start Do not fight it. It eats 2 energy and 1 ore a turn. Cut the rock behin
 say win Rank 3 is yours. Feed it well.
 planet 4
 allow unit
-skills red rank2 guard panels drill
-skills blue rank2 guard rank3
+skills red rank2 panels drill
+skills blue rank2 rank3
 learnt red rank2
-learnt blue rank2 guard rank3
+learnt blue rank2 rank3
 spread 0
 goal land 60 turns 3
 stock red 12 8
@@ -69,4 +69,5 @@ blue rank3 7
 blue rank1 21 23
 hard blue rank3 7 23
 hard blue rank1 21
-hard par 17
+hard stock blue 2 4
+hard par 12

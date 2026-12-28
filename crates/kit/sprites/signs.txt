@@ -351,18 +351,6 @@ nnn.nnn.nnn
 nnn.nnn.nnn
 nnn.nnn.nnn
 
-guard 10 10
-nnnnnnnnnn
-nnnnnnnnnn
-nnnnnnnnnn
-nnnnnnnnnn
-nnnnnnnnnn
-nnnnnnnnnn
-.nnnnnnnn.
-..nnnnnn..
-...nnnn...
-....nn....
-
 crossing 10 7
 ..nnnnnn..
 .nnnnnnnn.

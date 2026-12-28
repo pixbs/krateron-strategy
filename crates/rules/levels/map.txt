@@ -5,7 +5,7 @@
 # the lines at the top of `campaign.txt`, and these.
 #
 #   checked                           at the top of a system's file: its planets are finished, the bots test them
-#   gives guard                       what the win gives: a skill, or free, size6, rivals3, sharp3, end
+#   gives tower                       what the win gives, if anything: a skill, or free, size6, rivals3, sharp3, end
 #   coins 1                           for the win; hard is always 1 more
 #   par 13                            the good number of turns
 #   was 4                             a level of 1.1: who has won it has won this planet
@@ -18,7 +18,7 @@
 #                                     hold win. Only ring speaks at warn, count and hold
 #   say begin ring calm: Look.        at the top of a system's file: before `start` on the planet that is opened first
 #   say loss machine calm: Again.     there too: after a loss on any of its planets, before the advice
-#   skills blue rank2 guard           what one side can learn; it stands before that side's `learnt`.
+#   skills blue rank2 rank3           what one side can learn; it stands before that side's `learnt`.
 #                                     Red's is what is found for certain: in the game all that was found takes its place
 #   tower 12 14, high 15              towers on a tile
 #   race yellow saucer                how a side looks: shell, saucer, keep, fortress or tether. No line: basalt
