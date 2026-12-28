@@ -60,7 +60,7 @@ pub(crate) struct Play {
     line: Line,
     small: Small,
     talk: Talk,
-    /// Whin has something to say as soon as nothing moves.
+    /// The ring has something to say as soon as nothing moves.
     waits: bool,
     /// What the player did last, as long as it moves.
     moving: Option<Motion>,
@@ -95,7 +95,7 @@ enum Begin {
     Left,
     /// A match for a scene, and what is in hand.
     Scene(Box<Match>),
-    /// The same, and Whin speaks in it.
+    /// The same, and the ring speaks in it.
     Told(Box<Match>),
     /// A level for a scene, from its start.
     Tale(Box<Level>),
@@ -306,12 +306,12 @@ impl Play {
         View { way, ..self.hand.view(game) }
     }
 
-    /// The skills or Whin have the screen.
+    /// The skills or the ring have the screen.
     fn covered(&self) -> bool {
         self.tree.is_there() || self.talk.speaks()
     }
 
-    /// Whin comes if it is the moment for him, and the planet turns to what he speaks of. True if he does.
+    /// The ring comes if it is the moment for it, and the planet turns to what it speaks of. True if it does.
     fn talks(&mut self, shared: &Shared) -> bool {
         self.waits = false;
         let Some(stage) = self.stage.as_mut().filter(|stage| !stage.arrives()) else { return false };
@@ -746,7 +746,7 @@ impl Place for Play {
             if fresh {
                 picture.tones.fill(Tone::Glacier);
                 stage.draw(picture);
-                ending.draw(picture, &zones);
+                ending.draw(picture, &zones, still);
             }
             return Frame { fresh, next: ending.next(shared, stage), go: self.go.take() };
         }

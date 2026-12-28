@@ -11,7 +11,7 @@
 #   was 4                             a level of 1.1: who has won it has won this planet
 #   card Two rows of text.|30 letters each.     what the map says, | breaks the line
 #   say start hood calm: Psst.        who speaks, his mood, then 136 letters at most. Several of one moment follow
-#                                     each other. Without a name it is Whin.
+#                                     each other. Without a name it is ring.
 #                                     Who: ring hood machine officer lady commander
 #                                     Moods: calm glad low thinking surprised worried angry alarm
 #                                     Moments: start claim ore skill energy dark rival base falls warn holds count

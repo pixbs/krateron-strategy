@@ -238,7 +238,7 @@ fn a_line_names_who_speaks_and_a_file_says_what_all_its_planets_say() {
         ("falls", Figure::Hood, Mood::Alarm, "The door."),
     ]));
     let wrong = |line: &str| read_levels(&format!("{SMALL}{line}")).unwrap_err().what;
-    assert!(wrong("say start hod calm: Hm.").starts_with("`hod` is none of: whin, ring"));
+    assert!(wrong("say start hod calm: Hm.").starts_with("`hod` is none of: ring"));
     assert!(wrong("say start hood sad: Hm.").starts_with("`sad` is none of: calm, glad"));
     assert_eq!(wrong("say warn hood alarm: Hm."), "only ring speaks at `warn`");
 }

@@ -585,9 +585,9 @@ mod tests {
             self.shared.save.playing.as_ref().unwrap()
         }
 
-        /// What Whin says now.
-        fn whin(&self) -> Option<String> {
-            Some(self.play.talk.said()?.strip_prefix("Whin: ")?.into())
+        /// What is said now.
+        fn words(&self) -> Option<String> {
+            Some(self.play.talk.said()?.strip_prefix("Ring: ")?.into())
         }
 
         fn pass(&mut self, seconds: f64) {
@@ -600,7 +600,7 @@ mod tests {
                     "he speaks while a unit walks"
                 );
                 if let Some(words) =
-                    self.whin().filter(|words| Some(words) != self.told.last().map(|(_, last)| last))
+                    self.words().filter(|words| Some(words) != self.told.last().map(|(_, last)| last))
                 {
                     self.told.push((self.game().state().turn, words));
                 }
@@ -625,7 +625,7 @@ mod tests {
         }
 
         fn go_on(&mut self) {
-            while self.whin().is_some() {
+            while self.words().is_some() {
                 self.press("Go on");
             }
         }
@@ -650,20 +650,23 @@ mod tests {
     }
 
     #[test]
-    fn whin_tells_stolpen_while_it_is_played() {
+    fn the_ring_tells_stolpen_while_it_is_played() {
         // It takes all the land here to win, or the match may end before he is through.
         let mut stolpen = planets()[0].clone();
         stolpen.first.goal = Goal::Land { percent: 100, turns: 1 };
         let mut seat = Seat::new(Play::start(31, false), None, Some(stolpen));
         for page in words("start") {
-            assert_eq!(seat.whin(), Some(page));
+            assert_eq!(seat.words().as_ref(), Some(&page));
             assert_eq!(seat.play.controls(&seat.shared).len(), 1, "only he can be pressed");
-            seat.press("Go on");
+            // A tap while the letters come only shows them all.
+            while seat.words().as_ref() == Some(&page) {
+                seat.press("Go on");
+            }
         }
-        assert_eq!(seat.whin(), None);
+        assert_eq!(seat.words(), None);
         assert!(seat.play.controls(&seat.shared).iter().any(|control| control.name == "End turn"));
         seat.claim();
-        assert_eq!(seat.whin(), words("claim").pop());
+        assert_eq!(seat.words(), words("claim").pop());
         for _ in 0..2 {
             seat.go_on();
             seat.press("End turn");
@@ -691,7 +694,7 @@ mod tests {
     #[test]
     fn a_tap_on_what_he_speaks_of_ends_his_words_and_chooses_it() {
         let mut seat = Seat::new(Play::start(31, false), Some(""), None);
-        while seat.whin() != words("start").pop() {
+        while seat.words() != words("start").pop() {
             seat.press("Go on");
             seat.rest();
         }
@@ -702,14 +705,14 @@ mod tests {
         }
         assert_eq!(seat.play.hand.chosen, Some(Chosen::Unit(unit)));
         seat.rest();
-        assert_eq!(seat.whin(), None);
+        assert_eq!(seat.words(), None);
     }
 
     #[test]
     fn a_match_that_was_left_has_him_again() {
         let mut seat = Seat::new(Play::start(31, false), Some(""), None);
         seat.press("Go on");
-        let first = |saved: &str| Seat::new(Play::left(), Some(saved), None).whin();
+        let first = |saved: &str| Seat::new(Play::left(), Some(saved), None).words();
         assert_eq!(first(&seat.shared.save.to_string()), Some(words("start").remove(0)));
         seat.go_on();
         assert!(!words("start").contains(&first(&seat.shared.save.to_string()).unwrap_or_default()));
@@ -720,13 +723,13 @@ mod tests {
         seat.pass(0.5);
         seat.press("Again");
         assert_eq!(seat.game().kept().len(), 0);
-        assert_ne!(seat.whin(), words("claim").pop());
+        assert_ne!(seat.words(), words("claim").pop());
     }
 
     #[test]
     fn his_last_word_helps_after_a_while_and_after_two_wrong_taps() {
         let mut seat = Seat::new(Play::start(31, false), Some(""), None);
-        while seat.whin().is_some() {
+        while seat.words().is_some() {
             // Enter and Space do it too.
             let key = if seat.told.len() == 1 { Key::Accept } else { Key::End };
             seat.play.input(&mut seat.shared, Input::Key(key));
@@ -756,13 +759,13 @@ mod tests {
             let mut shared = Shared { screen: PHONE, still: true, ..Shared::new(Some(heard)) };
             let mut place = crate::scenes::open(scene).unwrap();
             place.frame(&mut shared, 0.0, &mut PHONE.picture());
-            place.said(&shared).into_iter().find_map(|line| Some(line.strip_prefix("Whin: ")?.to_owned()))
+            place.said(&shared).into_iter().find_map(|line| Some(line.strip_prefix("Ring: ")?.to_owned()))
         };
         let begins = |scene, heard, words: &str| {
             let told = first(scene, heard);
             assert!(told.as_ref().is_some_and(|told| told.starts_with(words)), "{scene}, {heard}: {told:?}");
         };
-        begins("talk", "", "I am Whin.");
+        begins("talk", "", "All planets once");
         begins("talk-dark", "", "That light is gone.");
         begins("talk-base", "", "Blue wins next turn.");
     }

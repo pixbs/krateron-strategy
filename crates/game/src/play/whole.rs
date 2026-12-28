@@ -140,7 +140,7 @@ fn level_12_is_lost_by_who_only_ends_turns() {
     assert!(table.game().winner().is_some_and(|side| side != PLAYER));
 }
 
-/// The title by itself, Whin, Stolpen, its win, the map, Garni: with the names of the controls and with keys.
+/// The title by itself, the ring, Stolpen, its win, the map, Garni: with the names of the controls and with keys.
 #[test]
 fn the_first_start_leads_over_stolpen_to_the_map_and_to_garni() {
     for keys in [false, true] {

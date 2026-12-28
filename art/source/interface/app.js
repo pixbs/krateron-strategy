@@ -39,7 +39,7 @@ const isOpen = p => !!G.best[p.id] || (wins() >= p.needs && (!p.after || !!G.bes
 const why = p => wins() < p.needs ? `Win ${p.needs} planets. You have ${wins()}.` : `Win ${p.after.name} first.`
 /** A talk: one message at a time, each by one character. A line without a name is the ring's. */
 const talk = said => {
-  const lines = said?.map(l => typeof l === 'string' ? {who: 'ring', text: l.replace('I am Whin. I stood here when all planets shared one light.', 'All planets once shared one light.')} : {who: l[0], text: l[1]})
+  const lines = said?.map(l => typeof l === 'string' ? {who: 'ring', text: l.replace(/^I am .*all planets/, 'All planets once')} : {who: l[0], text: l[1]})
   if (lines?.length) { G.talk = {lines, i: 0, at: 0, stage: [null, null], came: [0, 0], last: 0, many: new Set(lines.map(l => l.who)).size > 1}; speak() }
 }
 /** Two stand there at most: who speaks, and who was spoken to. Somebody new takes the place of the one who spoke longer ago. */

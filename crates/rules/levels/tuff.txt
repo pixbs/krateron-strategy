@@ -7,7 +7,7 @@ coins 1
 par 4
 was 1
 card One base, one rival.|Learn to walk here.
-say start I am Whin. I stood here when all planets shared one light.
+say start All planets once shared one light.
 say start It broke into four colours. You are the red one.
 say start Tap your unit. The tiles that rise are those it can take.
 say claim That land is yours now. A unit moves once a turn.

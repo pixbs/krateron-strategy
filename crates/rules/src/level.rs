@@ -35,7 +35,6 @@ const MOMENTS: [&str; 16] = [
 /// Who speaks.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Figure {
-    Whin,
     Ring,
     Hood,
     Machine,
@@ -44,8 +43,7 @@ pub enum Figure {
     Commander,
 }
 
-const FIGURES: [(&str, Figure); 7] = [
-    ("whin", Figure::Whin),
+const FIGURES: [(&str, Figure); 6] = [
     ("ring", Figure::Ring),
     ("hood", Figure::Hood),
     ("machine", Figure::Machine),
@@ -56,11 +54,11 @@ const FIGURES: [(&str, Figure); 7] = [
 
 impl Figure {
     /// Who says a line without a name, and all that is the same on every planet.
-    pub const GUIDE: Figure = Figure::Whin;
+    pub const GUIDE: Figure = Figure::Ring;
 
     /// Whether he teaches. The others only tell their story.
     pub fn is_guide(self) -> bool {
-        matches!(self, Figure::Ring | Figure::GUIDE)
+        self == Figure::GUIDE
     }
 }
 
@@ -360,7 +358,12 @@ fn say(moment: &str, words: &[&str]) -> Result<Say, String> {
         _ => {
             let mood = match moment {
                 "win" => Mood::Glad,
-                "base" | "dark" => Mood::Low,
+                "loss" => Mood::Low,
+                "skill" => Mood::Thinking,
+                "base" => Mood::Surprised,
+                "energy" => Mood::Worried,
+                "dark" => Mood::Angry,
+                "warn" | "count" => Mood::Alarm,
                 _ => Mood::Calm,
             };
             (Figure::GUIDE, mood, words)
