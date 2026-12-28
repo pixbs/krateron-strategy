@@ -8,7 +8,7 @@ use planet::build::chance::Random;
 use planet::build::materials::Stuff;
 use planet::build::mesh::{Maker, Top};
 use planet::build::sphere::{SEA, sphere};
-use planet::build::world::{Kind, Pose, Stand, Unit, World};
+use planet::build::world::{Kind, Pose, Race, Stand, Unit, World};
 
 /// What stands on a planet of the original, and what it built from that.
 fn open(n: usize) -> (World, load::World) {
@@ -120,4 +120,12 @@ fn random_states_are_read() {
             world.planet(&vec![false; stands.len()]);
         }
     }
+}
+
+#[test]
+fn what_is_taken_changes_its_race() {
+    let races = [Race::Basalt, Race::Shell, Race::Saucer, Race::Keep];
+    let stands = |side| vec![Stand { kind: Kind::Base, side, unit: None }; 42];
+    let race = |side| World::of(2, &stands(side), races).sites[0].race;
+    assert_eq!([0, 1, 2, 4].map(race), [Race::Basalt, Race::Basalt, Race::Shell, Race::Keep]);
 }

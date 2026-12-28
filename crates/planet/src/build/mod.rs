@@ -24,13 +24,14 @@ use mesh::{Maker, Top};
 use moving::{Built, Move};
 use net::Net;
 use sphere::{Point3, SEA, inset, mul};
-use world::{Kind, Stand, World, small};
+use world::{Kind, Races, Stand, World, small};
 
 use crate::{Camera, Control, Detail, Frame, Joints, Mesh, Only, Painter, Planet, Scene, Vec3, View};
 
 /// A planet with all that stands on it and the picture of it. Builds and keeps the three layers.
 pub struct Globe {
     stands: Vec<Stand>,
+    races: Races,
     marks: Marks,
     moves: Vec<Move>,
     /// What is shown is on the way from one state to the next.
@@ -68,14 +69,20 @@ const STEP: f64 = 4.;
 const STEPS: i32 = 15;
 
 impl Globe {
-    /// `stands` has one entry for each tile of a planet of size n, by id. Land and sea stay as they are here.
+    /// `stands` has one entry for each tile of a planet of size n, by id. Land and sea stay as they are here. All sides are
+    /// basalt.
     pub fn new(n: usize, stands: Vec<Stand>) -> Self {
-        let world = World::new(n, &stands);
+        Self::of(n, stands, Races::default())
+    }
+
+    /// The same with a race for each side.
+    pub fn of(n: usize, stands: Vec<Stand>, races: Races) -> Self {
+        let world = World::of(n, &stands, races);
         let mut sea = Maker::default();
         let ice = sea::sea(&world, &mut sea);
         let mut globe = Self::empty(world, ice);
         globe.sea = sea;
-        globe.stands = stands;
+        (globe.stands, globe.races) = (stands, races);
         globe.lay();
         globe
     }
@@ -104,6 +111,7 @@ impl Globe {
     fn empty(world: World, ice: Vec<bool>) -> Self {
         Self {
             stands: Vec::new(),
+            races: Races::default(),
             marks: Marks::default(),
             moves: Vec::new(),
             passing: false,
@@ -146,7 +154,7 @@ impl Globe {
         (self.stands, self.marks, self.moves, self.scale) = (stands, marks, moves, None);
         self.passing = passing;
         if !same {
-            self.world = World::new(self.world.n, &self.stands);
+            self.world = World::of(self.world.n, &self.stands, self.races);
             self.planet = self.world.planet(&self.ice);
             self.lay();
         }

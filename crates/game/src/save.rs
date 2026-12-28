@@ -5,6 +5,7 @@
 use std::collections::{BTreeMap, BTreeSet};
 use std::fmt;
 
+use planet::build::world::{Race, Races};
 use rules::{Command, FREE, Free, Level, Skill, State, planets, systems};
 
 use crate::match_::{Match, PLAYER, Terms, find, played};
@@ -214,6 +215,11 @@ fn terms(head: &str) -> Option<(u32, Terms)> {
         match word {
             "hard" => terms.hard = true,
             "easier" => terms.easier = true,
+            "races" => {
+                for race in &mut terms.races {
+                    *race = Race::named(words.next()?)?;
+                }
+            }
             "found" => terms.found = Some(words.by_ref().map(str::parse).collect::<Result<_, _>>().ok()?),
             _ => return None,
         }
@@ -275,9 +281,13 @@ impl fmt::Display for Save {
             writeln!(f, "won {level}\n{state}.")?;
         }
         let Some(game) = &self.playing else { return Ok(()) };
-        let Terms { hard, easier, found } = game.terms();
+        let Terms { hard, easier, found, races } = game.terms();
         write!(f, "match {}", game.level())?;
         write!(f, "{}{}", if *hard { " hard" } else { "" }, if *easier { " easier" } else { "" })?;
+        // Without it all are basalt, as in a save from before there were races.
+        if *races != Races::default() {
+            write!(f, " races{}", races.map(|race| format!(" {}", race.name())).concat())?;
+        }
         if let Some(found) = found {
             write!(f, " found{}", found.iter().map(|skill| format!(" {skill}")).collect::<String>())?;
         }
@@ -385,6 +395,21 @@ mod tests {
         }
         there.again(planet);
         assert_eq!(there.state(), &first);
+    }
+
+    #[test]
+    fn a_kept_match_keeps_its_races() {
+        let level = Free { size: 5, rivals: 3, sharp: 1, planet: 471 }.level();
+        let save = Save { playing: Some(Match::start(&level)), ..Save::default() };
+        let races = |text: &str| Save::read(text, &[]).playing.unwrap().races();
+        let text = save.to_string();
+        assert_eq!(races(&text), crate::free::races(&level));
+        assert_ne!(races(&text), Races::default());
+        assert_eq!(
+            races(&format!("match {} hard found rank2\n.\n", level.id)),
+            Races::default(),
+            "from before"
+        );
     }
 
     #[test]

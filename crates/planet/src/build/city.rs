@@ -21,7 +21,8 @@ pub fn build(world: &World, maker: &mut Maker) {
     for tile in &world.tiles {
         let site = &world.sites[tile.id];
         let coast = tile.beside.iter().any(|k| world.level(*k) < 0.);
-        let key = format!("city {} {} {:?} {} {coast}", world.n, tile.id, site.kind, site.variant);
+        let key =
+            format!("city {} {} {:?} {:?} {} {coast}", world.n, tile.id, site.race, site.kind, site.variant);
         match site.kind {
             Kind::Base => maker.keep(&key, |maker| {
                 near(maker.on(tile), tile, &MODELS[0], base_size(world, tile), Stuff::Seal);

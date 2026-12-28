@@ -5,7 +5,8 @@ use kit::column::{self, Column, Piece, Slim, Tag};
 use kit::sprite::{Sheet, Sprite};
 use kit::{Picture, Tone, motion, text};
 use planet::Frame as Space;
-use rules::{Free, Random, planets};
+use planet::build::world::{Race, Races};
+use rules::{Free, Level, Random, planets};
 
 use crate::place::{Frame, Go, Place, Shared, room, square};
 use crate::play::hud::Zones;
@@ -64,6 +65,25 @@ enum Look {
     Wide(Column),
     /// A slim column with this digit.
     Slim(Slim, u32),
+}
+
+/// How the sides of a planet look: as its file says. In free play every rival has a race of his own, by the number of
+/// the planet, and red stays basalt.
+pub(crate) fn races(level: &Level) -> Races {
+    let mut races = Races::default();
+    for (side, word) in &level.races {
+        races[*side as usize] = Race::named(word).expect("a test reads the races of all planets");
+    }
+    if Free::of(level.id).is_some() {
+        let mut left: Vec<Race> = Race::ALL[1..].iter().map(|(_, race)| *race).collect();
+        let mut random = Random(level.id as i32);
+        for rival in &level.rivals {
+            let race = random.pick(&left);
+            left.retain(|other| *other != race);
+            races[rival.side as usize] = race;
+        }
+    }
+    races
 }
 
 #[derive(Clone)]
@@ -487,7 +507,10 @@ impl FreePlay {
 
     fn stage(&mut self) -> &mut Stage {
         let free = self.setup.free;
-        self.stage.get_or_insert_with(|| Stage::new(&free.level().first))
+        self.stage.get_or_insert_with(|| {
+            let level = free.level();
+            Stage::of(&level.first, races(&level))
+        })
     }
 
     fn take(&mut self, size: i32, east: f64, zones: &Zones) -> Shot {
@@ -746,6 +769,33 @@ mod tests {
         let found = controls.iter().position(|control| control.name == name);
         let all: Vec<&str> = controls.iter().map(|control| control.name.as_str()).collect();
         place.press(shared, found.unwrap_or_else(|| panic!("no {name} in {all:?}")));
+    }
+
+    #[test]
+    fn every_rival_has_a_race_of_his_own() {
+        let of = |rivals, planet| races(&Free { size: 5, rivals, sharp: 1, planet }.level());
+        assert_eq!(of(3, 471), of(3, 471));
+        let mut seen = Vec::new();
+        for planet in 0..30 {
+            let all = of(3, planet);
+            assert_eq!(all[0], Race::Basalt);
+            assert!((0..4).all(|i| !all[..i].contains(&all[i])), "{planet}: {all:?}");
+            seen.extend(all);
+        }
+        assert!(Race::ALL.iter().all(|(_, race)| seen.contains(race)));
+        assert_eq!(of(1, 7)[1..3], [Race::Basalt; 2], "nobody plays yellow and green");
+    }
+
+    #[test]
+    fn a_file_says_how_a_side_looks() {
+        let text =
+            "level 1 A\nplanet 2\nland 0-9\nred 0\nblue 9\nbase 0 9\nrace blue saucer\nhard race blue keep";
+        let level = rules::read_levels(text).unwrap().remove(0);
+        let blue = |level: &Level| races(level)[rules::Side::Blue as usize];
+        assert_eq!((blue(&level), blue(level.hard.as_ref().unwrap())), (Race::Saucer, Race::Keep));
+        planets().iter().flat_map(|level| [Some(level), level.hard.as_deref()]).flatten().for_each(|level| {
+            races(level);
+        });
     }
 
     #[test]

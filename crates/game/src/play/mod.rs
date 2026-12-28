@@ -150,7 +150,7 @@ impl Play {
     fn ready(&mut self, shared: &mut Shared) {
         let opens = matches!(self.begin, Some(Begin::Level { .. }));
         // The planet lies as at the start of its level, however far the match is.
-        let first = match self.begin.take() {
+        let (first, races) = match self.begin.take() {
             None => return,
             Some(Begin::Left) => return self.again(shared),
             Some(Begin::Told(game)) => {
@@ -158,7 +158,7 @@ impl Play {
                 return self.again(shared);
             }
             Some(Begin::Scene(game)) => {
-                let first = game.state().clone();
+                let first = (game.state().clone(), game.races());
                 shared.save.playing = Some(*game);
                 first
             }
@@ -166,10 +166,10 @@ impl Play {
                 begin(shared, level, hard, false);
                 self.teach = Teach::of(shared);
                 let Some(game) = &shared.save.playing else { return };
-                game.state().clone()
+                (game.state().clone(), game.races())
             }
         };
-        let stage = self.stage.insert(Stage::new(&first));
+        let stage = self.stage.insert(Stage::of(&first, races));
         if opens {
             stage.arrive();
         }
@@ -182,7 +182,7 @@ impl Play {
     fn again(&mut self, shared: &Shared) {
         let Some(game) = &shared.save.playing else { return };
         if let Some(level) = find(&shared.levels, game.level()) {
-            self.stage = Some(Stage::new(&played(level, game.is_hard()).first));
+            self.stage = Some(Stage::of(&played(level, game.is_hard()).first, game.races()));
         }
         self.teach = Teach::of(shared);
         (self.small, self.talk) = Default::default();

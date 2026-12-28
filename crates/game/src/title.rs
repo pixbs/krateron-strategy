@@ -54,7 +54,7 @@ impl Title {
         let first = !planets().iter().any(|planet| shared.save.has_won(planet));
         let to = if first { Go::Play { level: planets()[0].id, hard: false } } else { Go::Map };
         let map = Map::new(shared);
-        let stage = Stage::new(map.rests(&Zones::new(&shared.screen)).0);
+        let stage = map.stage();
         let done = shared.save.given().contains(&"end");
         Self { stage, map, done, to, time: 0., leaves: None }
     }
@@ -144,7 +144,7 @@ impl Place for Title {
         let part = (self.leaves.unwrap_or(0.) / AWAY).min(1.);
         // Where the next place has the whole planet.
         let to = if self.to == Go::Map {
-            let (_, [x, y, size]) = self.map.rests(&zones);
+            let [x, y, size] = self.map.rests(&zones);
             let room = room(size, &zones);
             Room { x, y: y - room.frame.above as i32, ..room }
         } else {

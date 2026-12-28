@@ -151,7 +151,7 @@ pub fn build(world: &World, maker: &mut Maker) {
             Kind::Base | Kind::Drill => around,
             _ => continue,
         };
-        let look = (site.kind, site.variant, site.side, &site.gates);
+        let look = (site.kind, site.variant, site.side, site.race, &site.gates);
         let key = format!("net {} {} {look:?}", world.n, tile.id);
         maker.keep(&key, |maker| lay(world, tile, maker));
     }
