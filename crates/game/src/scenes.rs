@@ -326,7 +326,7 @@ fn parts(picture: &mut Picture) {
     let missing = Column { state: State::Dark, sign: sign("guide"), ..tile("plain") };
     let skills = [
         ("Rank 2", unit, Tone::Night, Tone::Snow, Tone::Night),
-        ("Guard", Column { ring: true, ..figure("skill-guard") }, Tone::Snow, Tone::Night, Tone::Night),
+        ("Crossing", Column { ring: true, ..figure("skill-crossing") }, Tone::Snow, Tone::Night, Tone::Night),
         (
             "Harvest",
             Column { state: State::Dark, ..figure("skill-harvest") },
@@ -344,7 +344,7 @@ fn parts(picture: &mut Picture) {
         text::centred(picture, name, middle, front + 9, false, ink);
     }
 
-    let tops = ["tower", "high-tower", "skill-crossing", "skill-again", "skill-deep"];
+    let tops = ["tower", "high-tower", "skill-again", "skill-deep"];
     for (i, name) in tops.into_iter().enumerate() {
         figure(name).top(picture, 52 * i as i32, 140);
     }
@@ -410,7 +410,7 @@ fn flat_signs(picture: &mut Picture) {
 }
 
 /// The signs of keys and words, shown in [`flat_signs`].
-const FLAT: [&str; 28] = [
+const FLAT: [&str; 27] = [
     "key-rank-1",
     "key-rank-2",
     "key-rank-3",
@@ -419,7 +419,6 @@ const FLAT: [&str; 28] = [
     "high-tower",
     "panels",
     "drill",
-    "guard",
     "crossing",
     "twice",
     "harvest",

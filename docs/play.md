@@ -32,7 +32,7 @@ The same everywhere. Each has motion or shape, never colour alone. **What can be
 | Raised | The tile stands up on walls of basalt, with a rim in the side's colour | Tap here and it is yours |
 | Sight | Raised, and six ticks run from its edges inward. The sign of a target hops over it | Tap here and something of the rival is gone |
 | Frame | The six corners of the tile in shade | Own land: the unit can walk here |
-| Guarded | The tile stays down, hatched in shade. Over it the rank it needs | A unit or a tower guards it. A tap says which |
+| Guarded | The tile stays down, hatched in shade. Over it the rank it needs | A tower guards it. A tap says which |
 
 How they are drawn: `docs/interface.md`, "Marks on the ground". Picture: [phone](interface/match-phone.png), [desktop](interface/match-desktop.png).
 
@@ -111,13 +111,13 @@ Eight systems, 16 planets. Picture: [phone](interface/map-phone.png), [desktop](
 - Where the map goes on beyond its window a point of snow stands at that edge.
 - **Tuff** first, one planet after the other. Then **four systems are open at once**, in any order. 7 planets won open Obsidian and Gabbro, 13 open Krateron. So four of the eight planets in the middle are enough to go on.
 - Inside a system one planet opens the next.
-- Every planet shows what it gives before it is played, and that it was given after.
+- Every planet but Hirtstein, which gives nothing for now, shows what it gives before it is played, and that it was given after.
 
 **One tree, not two.** A planet gives a skill for good. A match pays ore to learn it. The campaign fills the tree, a match climbs it. The rival on a planet already has what the planet gives: the player meets it, beats it, takes it home. Each of the four systems in the middle is one chain of the tree.
 
 | Chain | System | Tier 1 | Tier 2 | Tier 3 |
 |---|---|---|---|---|
-| Units | Flint | Rank 2, from Stolpen | Guard, from Hirtstein | Rank 3, from Causeway |
+| Units | Flint | Rank 2, from Stolpen | none | Rank 3, from Causeway |
 | Energy | Amber | Panels, from Garni | Crossing, from Alcantara | Again, from Reynisfjara |
 | Ore | Galena | Drill, from Fingal | Harvest, from Studlagil | Deep drill, from Takachiho |
 | Towers | Granite | Tower, from Detunata | High tower, from Tojinbo | none |
@@ -134,8 +134,8 @@ Eight systems, 16 planets. Picture: [phone](interface/map-phone.png), [desktop](
 | Tuff | Stolpen | Land, ore, units | Rank 2 | 2, 14 | blue random 0 | 60 % for 1 turn | Blue has 60 % first | 8 |
 | Tuff | Garni | Energy, upkeep, going dark, the first skill: a drill shuts the only way out. Raising a unit eats into the store: in turn 2 the lightning shows who goes dark, unless new land feeds him | Panels | 3, 22 | blue random 20, a drill | 60 % for 2 turns | Without Rank 2 nobody gets out. Too many units: they go dark, and Blue takes the land | 7 |
 | Tuff | Fingal | Taking a base, a cut. Red has Panels and a drill, but land for two of three units: energy is ore | Drill | 3, 26 | blue short 80, Rank 2 | 60 % for 2 turns, or no other base left | Rank 2 takes the base | 6 |
-| Flint | Hirtstein | Land beside a unit is closed | Guard | 4, 31 | blue short 20, Rank 2, Guard | 60 % for 3 turns | Blue closes the middle first | 9 |
-| Flint | Causeway | What cannot be beaten can be starved | Rank 3 | 4, 35 | blue short 60, Rank 2, Guard, Rank 3 | the same | One unit of rank 3 walks through | 7 |
+| Flint | Hirtstein | None for now: a plain fight for the middle | Nothing | 4, 31 | blue short 20, Rank 2 | 60 % for 3 turns | Blue closes the middle first | 9 |
+| Flint | Causeway | What cannot be beaten can be starved | Rank 3 | 4, 35 | blue short 60, Rank 2, Rank 3 | the same | One unit of rank 3 walks through | 7 |
 | Amber | Alcantara | Water is no wall for him | Crossing | 4, 33 | blue short 40, Panels, Crossing; he can learn Rank 2 | the same | He lands behind the front | 9 |
 | Amber | Reynisfjara | Energy buys speed | Again | 4, 35 | blue greedy 40, Panels, Crossing, Again; he can learn Rank 2 | the same | He takes two tiles for one | 12 |
 | Galena | Studlagil | Spires are ore | Harvest | 4, 41, a third spires | blue short 50, Drill, Harvest | the same | He clears the wood and buys the rest | 10 |
@@ -208,7 +208,7 @@ The advice at a loss is the same everywhere. The first line that fits:
 | Stolpen | One base, one rival. Learn to walk here. | I am Whin. I stood here when all planets shared one light. / It broke into four colours. You are the red one. / Tap your unit. The tiles that rise are those it can take. | The first light is back. From now on you can learn Rank 2. |
 | Garni | One gate, little energy. Somebody will go dark. | His drill shuts your only way out. Rank 1 cannot take it. Rank 2 can. / Pay ore to learn Rank 2, then raise a unit. What you learn lasts for this planet. / Units eat energy, land gives it. Raise both, and one goes dark. | Panels slept under this ice. They feed two. Take them with you. |
 | Fingal | Blue has rank 2. Watch your base. | Rank 2 walks into bases. His can take yours. / Learn it here too, raise a unit, and take his base first. / Your drill turns 3 energy into 2 ore. You know Panels here: each feeds two. | Three planets sing. The drill is yours, and four ways are open. |
-| Hirtstein | Blue closes the land beside his units. | No equal steps beside his units here. Go where none stands. | Guard. Now your land is as hard as his. |
+| Hirtstein | Blue holds the middle. Go around him. | He holds the middle with rank 2. Take the land around it. | The middle is yours. On to Causeway, where rank 3 stands. |
 | Causeway | One rank 3 stands there. Nothing you have beats it. | Do not fight it. It eats 2 energy and 1 ore a turn. Cut the rock behind it. | Rank 3 is yours. Feed it well. |
 | Alcantara | Water between the lands. Blue steps over it. | He crosses one tile of water, you do not yet. A unit on your shore keeps him out. | Crossing. One tile of water is no wall any more. |
 | Reynisfjara | Blue moves twice when he has the energy. | Each second move costs him more. Take his panels and he slows down. | Again. Spend energy, move twice. |
@@ -255,8 +255,8 @@ Opens for a planet when it is won. The same map, every rival one step sharper (r
 | Stolpen | Blue starts with two units more |
 | Garni | Red knows Rank 2, but starts with 1 ore. Blue starts with a unit and 2 ore more |
 | Fingal | Blue starts with a unit of rank 2 at the neck |
-| Hirtstein | Blue has rank 3 too |
-| Causeway | Two units of rank 3 |
+| Hirtstein | Blue has Rank 3 too, and starts with 2 ore |
+| Causeway | Two units of rank 3, and Blue starts with 2 ore |
 | Alcantara | The way around is under water |
 | Reynisfjara | Blue starts with 20 energy |
 | Studlagil | Spires spread twice as fast |
@@ -277,7 +277,7 @@ Opens for a planet when it is won. The same map, every rival one step sharper (r
 |---|---|
 | `system flint Flint needs 3` | in `map.txt`: file, name, how many planets must be won. Then `planets 34 35`, in the order they open |
 | `checked` | at the top of a system's file: its planets are finished, the bots test them in `cargo x check` |
-| `gives guard` | a skill, or `free`, `size6`, `rivals3`, `sharp3`, `end` |
+| `gives tower` | what the win gives, if anything: a skill, or `free`, `size6`, `rivals3`, `sharp3`, `end` |
 | `card <text>` | what the map says. `\|` breaks the line |
 | `say <moment> <who> <mood>: <text>` | who: `ring`, `hood`, `machine`, `officer`, `lady`, `commander`. Moods: `calm`, `glad`, `low`, `thinking`, `surprised`, `worried`, `angry`, `alarm`. Without both it is Whin. Several of one moment follow each other. `say begin` and `say loss` stand at the top of a system's file |
 | `par 13` | the good number of turns, `hard par 15` where hard has another |
@@ -285,7 +285,7 @@ Opens for a planet when it is won. The same map, every rival one step sharper (r
 | `was 4` | a level of 1.1. Who has won it has won this planet. The list stands under "The planets" |
 | `race yellow saucer` | how the base, the drills and the panels of a side look: `shell`, `saucer`, `keep`, `fortress`, `tether`. No line: `basalt`. Rules, prices and rivals are the same for all |
 | `hard <line>` | played hard, this line takes the place of the line that starts with the same word, for `stock`, `rival`, `learnt` and `skills` with the same side too |
-| `skills blue rank2 guard` | what one side can learn. Red's list in the file is the least the planet needs, and what red has `learnt` must stand in it. In the game all that was found takes its place |
+| `skills blue rank2 rank3` | what one side can learn. Red's list in the file is the least the planet needs, and what red has `learnt` must stand in it. In the game all that was found takes its place |
 
 - New planets have new numbers, 31 to 46. **The 23 levels of 1.1 stay in `campaign.txt`**, so that an old save opens and an old match goes on. Nobody sees them on the map.
 - A match keeps what red had found when it began. So it plays the same again.
@@ -312,22 +312,24 @@ A planet from a number, `crates/rules/src/make.rs`. Size, rivals and how sharp t
 - **Fair.** The ball is turned or mirrored so that one side lies on the next: every side sees the same land, spires, base and unit. What is left is who begins.
 - Bases lie as far apart as all of them fit within 50° of the middle. On size 4 that is too near for four sides: whoever began won 58 %, the one beside it 2 %. So size 4 has two rivals at most.
 - 36 to 44 % of the ball is land. One continent, or in 4 of 10 a strait between the sides with one bridge over the middle. All land is in reach on foot. About one tile in nine is spires, in groups.
-- All eleven skills for every side, also those red has not found. One unit of rank 1, 5 ore and 5 energy for each side.
+- All ten skills for every side, also those red has not found. One unit of rank 1, 5 ore and 5 energy for each side.
 - Red is basalt. Each rival gets one of the other five races from the number of the planet, no two the same: `races` in `crates/game/src/free.rs`. A race is a look. What is taken gets the look of its new side, a kept match keeps its races.
 - Sharp 1: random, hostility 30. 2: short, 40. 3: greedy, 50, as good as the good bot, which then wins its share and not 60 %.
 
-200 planets of each kind (bot, in 1.1 without towers). Equals: all sides are the good bot, red begins. The rest up to 100 % had no winner after 100 turns.
+60 planets of each kind (bot, 2026-12-28). Equals: all sides are the good bot, red begins. The rest up to 100 % had no winner after 100 turns.
 
 | Size, sides | Land | Equals win, in the order of their turns | Good bot wins against sharp 1, 2, 3 | Usual turns |
 |---|---|---|---|---|
-| 4, 2 | 59 to 71 | 50, 47 % | 100, 97, 54 % | 14, 17, 19 |
-| 4, 3 | 60 to 72 | 32, 39, 27 % | 100, 68, 34 % | 15, 28, 26 |
-| 5, 2 | 90 to 110 | 52, 34 % | 100, 99, 53 % | 18, 21, 23 |
-| 5, 3 | 90 to 111 | 48, 25, 25 % | 100, 91, 40 % | 19, 33, 30 |
-| 5, 4 | 90 to 112 | 21, 17, 12, 14 % | 99, 70, 18 % | 22, 40, 36 |
-| 6, 2 | 131 to 159 | 51, 38 % | 100, 97, 52 % | 21, 24, 25 |
-| 6, 3 | 130 to 160 | 27, 26, 19 % | 99, 81, 30 % | 24, 30, 32 |
-| 6, 4 | 131 to 161 | 16, 20, 14, 12 % | 98, 68, 14 % | 28, 39, 45 |
+| 4, 2 | 59 to 71 | 56, 43 % | 100, 100, 66 % | 14, 17, 20 |
+| 4, 3 | 60 to 72 | 30, 40, 28 % | 100, 71, 31 % | 16, 26, 24 |
+| 5, 2 | 90 to 110 | 51, 40 % | 100, 100, 50 % | 18, 21, 21 |
+| 5, 3 | 90 to 111 | 51, 23, 21 % | 100, 98, 41 % | 19, 32, 30 |
+| 5, 4 | 90 to 112 | 26, 11, 15, 15 % | 100, 76, 20 % | 21, 38, 38 |
+| 6, 2 | 131 to 159 | 51, 36 % | 100, 96, 63 % | 22, 23, 25 |
+| 6, 3 | 130 to 160 | 40, 25, 25 % | 98, 88, 31 % | 24, 27, 38 |
+| 6, 4 | 131 to 161 | 13, 20, 20, 20 % | 98, 85, 23 % | 27, 39, **48** |
+
+**In bold: 3 turns over the limit of 45.**
 
 - With two sides whoever begins wins more. 1 ore more for the other turns it around, 38 to 49 % on size 5: so all start the same.
 
@@ -343,8 +345,8 @@ They cost little and find what is confusing, dead, too long or unfair. No bot pr
 | Follows the lights: only what is ready, in random order, learns as soon as it can pay | Stolpen, Garni, Fingal | wins 80 to 97 % |
 | The same, with the three skills of Tuff | the first planet of Flint, Amber, Galena, Granite: a newcomer may choose any | wins 30 to 95 % |
 | The good bot with the three skills of Tuff | Flint, Amber, Galena, Granite | wins 60 to 95 %, on the first planet of each 60 % or more |
-| The good bot with all eleven | Obsidian, Gabbro, Krateron | wins 50 to 90 % |
-| The good bot with all eleven | every planet, hard | wins 35 to 75 % |
+| The good bot with all ten | Obsidian, Gabbro, Krateron | wins 50 to 90 % |
+| The good bot with all ten | every planet, hard | wins 35 to 75 % |
 | The good bot | everywhere | 45 turns at most. `par` is the turn in which the fastest quarter of its wins ends, normal and hard. On Garni it never learns Rank 2: there `par` is a turn less than the lights need |
 | The good bot, `cargo x play free`, 200 planets of each kind | free play | wins 60 % or more against sharp 1 and 2, 45 turns at most |
 | First picture | every planet | the own base and unit in it, tiles of 44 CSS pixels or more |

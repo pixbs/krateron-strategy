@@ -127,7 +127,7 @@ pub enum Refusal {
     NotActed,
     OutOfRange,
     Occupied,
-    /// What stands there or guards it asks for a higher rank: `needs`.
+    /// What stands there or a tower beside it asks for a higher rank: `needs`.
     Forbidden,
     NotOwned,
     NoBase,

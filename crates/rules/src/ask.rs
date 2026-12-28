@@ -94,17 +94,14 @@ pub(crate) fn enter(state: &State, unit: Unit, to: TileId) -> Result<(), Refusal
     }
 }
 
-/// The rank with which this side guards its tiles beside this one, by what it has here:
-/// R-GRD-02 to R-GRD-05, R-SKL-06.
+/// The rank with which a tower of this side here guards its tiles beside this one: R-GRD-02, R-GRD-03, R-GRD-05.
 pub fn guard(state: &State, from: TileId, side: Side) -> Option<Rank> {
     let tile = state.tiles[from];
-    let tower = match tile.cover {
-        Cover::Tower => Some(Rank::One),
-        Cover::High => Some(Rank::Two),
+    match tile.cover {
+        Cover::Tower if tile.side == Some(side) => Some(Rank::One),
+        Cover::High if tile.side == Some(side) => Some(Rank::Two),
         _ => None,
-    };
-    let unit = tile.unit.filter(|unit| unit.side == side && knows(state, side, Skill::Guard));
-    tower.filter(|_| tile.side == Some(side)).max(unit.map(|unit| unit.rank))
+    }
 }
 
 /// The rank a unit of this side needs to enter this tile, None if it is open to all.

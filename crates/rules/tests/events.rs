@@ -225,16 +225,6 @@ fn r_grd_01_02_03_a_tower_guards_its_tile_and_those_beside_it() {
 }
 
 #[test]
-fn r_grd_04_units_and_towers_guard_by_one_rule() {
-    let map = "skills rank2 guard\nlearnt yellow rank2 guard\nred 0\nyellow 1-2 4-5 7\nbase 0 2";
-    let state = towers(&format!("{map}\ntower 4\nyellow rank1 5\nyellow rank2 7"));
-    let guards = [4, 5, 7, 1].map(|from| guard(&state, from, Side::Yellow));
-    assert_eq!(guards, [Some(Rank::One), Some(Rank::One), Some(Rank::Two), None]);
-    // 1 lies beside the tower and rank 1, 4 beside rank 2.
-    assert_eq!([1, 4].map(|at| needs(&state, at, Side::Red)), [Some(Rank::Two), Some(Rank::Three)]);
-}
-
-#[test]
 fn r_grd_05_a_tower_of_nobody_guards_nothing() {
     let state = towers("red 0\nyellow 1-2 5\nbase 0 2\nhigh 4");
     assert_eq!([1, 5].map(|at| needs(&state, at, Side::Red)), [None, None]);

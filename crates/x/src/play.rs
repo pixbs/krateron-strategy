@@ -217,7 +217,7 @@ fn middle(turns: &[u32]) -> Option<u32> {
 }
 
 /// A system, a planet by name or number, or nothing: all systems that are finished. `free` in place of it:
-/// planets of free play. `skills`: all nine, on a planet of its own for each match. `towers`: what they bring red.
+/// planets of free play. `skills`: all of them, on a planet of its own for each match. `towers`: what they bring red.
 pub fn run(words: &[&str]) -> Outcome {
     let number = |word: Option<&&str>| {
         word.map(|word| word.parse::<u32>().ok().filter(|&n| n > 0).ok_or(format!("`{word}` is no number")))
@@ -443,7 +443,7 @@ fn print_skills(skills: &[Skill], sides: &[Side], games: u32, level: impl Fn(u32
     let (_, turns) = middle(won().map(|(duel, _)| duel.turns as usize).collect());
     let (_, ore) = middle(won().map(|(duel, side)| duel.earned[side] as usize).collect());
     let (usual, learnt) = middle(won().map(|(duel, side)| duel.learnt[side].len()).collect());
-    // On size 6 all nine can be had, on size 4 a match may end before the third.
+    // On size 6 all can be had, on size 4 a match may end before the third.
     if level(0).first.n == 5 && !(3..=7).contains(&usual) {
         faults.push("the winner learns under 3 or over 7".into());
     }

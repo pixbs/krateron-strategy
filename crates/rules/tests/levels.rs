@@ -46,15 +46,15 @@ fn every_level_is_whole() {
             assert_eq!(state.goal, Goal::Land { percent: 60, turns: 3 }, "level {id}: goal");
         }
         // A level of the skills leaves its idea to be learnt, and lists nothing a later one teaches.
-        let ideas = [Skill::Guard, Skill::Harvest, Skill::Deep, Skill::Crossing, Skill::Again];
-        match id.checked_sub(19) {
+        let ideas = [Skill::Harvest, Skill::Deep, Skill::Crossing, Skill::Again];
+        match id.checked_sub(20) {
             Some(at) => {
                 let (idea, later) = (ideas[at as usize], &ideas[at as usize + 1..]);
                 assert!(state.skills.contains(&idea), "level {id}: {idea} is not listed");
                 assert!(!state.learnt[Side::Red as usize].contains(&idea), "level {id}: {idea} is learnt");
                 assert!(later.iter().all(|skill| !state.skills.contains(skill)), "level {id}: a later skill");
             }
-            None if id == 18 => assert!(ideas.iter().all(|skill| !state.skills.contains(skill))),
+            None if id >= 18 => assert!(ideas.iter().all(|skill| !state.skills.contains(skill))),
             None => assert!(state.skills.is_empty(), "level {id}: skills"),
         }
         let useful = useful(&state);
@@ -156,7 +156,7 @@ fn every_planet_is_whole_normal_and_hard() {
 
 #[test]
 fn what_planets_give_and_say_fits() {
-    let gives: Vec<&str> = planets().iter().map(|planet| planet.gives.as_deref().unwrap()).collect();
+    let gives: Vec<&str> = planets().iter().filter_map(|planet| planet.gives.as_deref()).collect();
     for skill in Skill::ALL {
         assert_eq!(gives.iter().filter(|gift| **gift == skill.to_string()).count(), 1, "{skill}");
     }

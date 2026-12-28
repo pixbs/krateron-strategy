@@ -38,7 +38,7 @@ const SMALL: usize = 103;
 /// How far a unit gets that is not let in, one picture after the other, and when the rank it needs is seen.
 const BOUNCE: [f64; 8] = [0.12, 0.26, 0.38, 0.44, 0.44, 0.32, 0.18, 0.06];
 const EDGE: u32 = 3;
-/// So long the tile that is closed flashes, and with it who guards it.
+/// So long the tile that is closed flashes, and with it the tower that guards it.
 const FLASH: u32 = 3;
 /// When a unit has arrived.
 const ARRIVED: u32 = 6;
@@ -71,20 +71,12 @@ const fn walk(from: TileId, to: TileId) -> Command {
 // Around tile 2 lie 1 6 7 3 22 19, from the top to the right.
 
 /// In the order of `Skill::ALL`.
-const SKILLS: [Play; 11] = [
+const SKILLS: [Play; 10] = [
     Play {
         state: "0-8 19 22 24\nred 3 4 7 8 22 24\nblue 2\nbase 8\nstore 8 9 9\n\
             red rank1 3\nblue rank1 2",
         middle: 2,
         commands: &[Command::Rank(3), Command::End, walk(3, 2)],
-        tells: &[],
-        of: NONE,
-    },
-    Play {
-        state: "0-3 5-8 15 19 22 24\nskills rank2 guard\nlearnt red rank2 guard\nturn 1 blue\n\
-            red 1-3 7 8 19 22 24\nblue 0 5 6 15\nbase 0 8\nred rank1 2\nblue rank1 6",
-        middle: 2,
-        commands: &[walk(6, 1), walk(6, 7)],
         tells: &[],
         of: NONE,
     },
@@ -618,7 +610,6 @@ impl Place for One {
 
 pub(crate) const SCENES: &[Scene] = &[
     ("shown", || Box::new(place::Still(all))),
-    ("shown-guard", || Box::new(One(Shown::skill(Skill::Guard)))),
     ("shown-crossing", || Box::new(One(Shown::skill(Skill::Crossing)))),
     ("shown-harvest", || Box::new(One(Shown::skill(Skill::Harvest)))),
 ];
@@ -639,7 +630,6 @@ mod tests {
         let (two, three) = (Some(Rank::Two), Some(Rank::Three));
         for (skill, play) in Skill::ALL.into_iter().zip(&SKILLS) {
             let expected = match skill {
-                Skill::Guard => vec![two, two],
                 Skill::Tower => vec![None, None, two],
                 Skill::High => vec![None, None, three],
                 _ => vec![None; play.commands.len()],
@@ -657,7 +647,7 @@ mod tests {
                 shown.turns.len() <= 3 && last.tiles.iter().filter(|tile| tile.land).count() <= 12,
                 "{i}"
             );
-            assert_eq!(last.winner.is_some(), i == 18, "only the last page is won: {i}");
+            assert_eq!(last.winner.is_some(), i == 17, "only the last page is won: {i}");
         }
     }
 

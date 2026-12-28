@@ -45,9 +45,8 @@ const PURCHASES: [(&str, Purchase); 7] = [
     ("tower", Purchase::Tower),
     ("high", Purchase::High),
 ];
-const SKILLS: [(&str, Skill); 11] = [
+const SKILLS: [(&str, Skill); 10] = [
     ("rank2", Skill::Rank2),
-    ("guard", Skill::Guard),
     ("rank3", Skill::Rank3),
     ("panels", Skill::Panels),
     ("crossing", Skill::Crossing),

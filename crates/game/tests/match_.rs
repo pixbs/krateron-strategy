@@ -103,13 +103,10 @@ fn a_save_of_1_1_with_free_play_opens() {
     assert_eq!(save.free.number(), 5_220_472);
     assert!(save.won.keys().copied().eq(1..=23));
 
-    // The match goes on where it was. The list of skills may grow.
-    let mut there: State = include_str!("saves/1.1-free-state.txt").parse().unwrap();
-    let mut game = save.playing.as_ref().unwrap().state().clone();
-    for state in [&mut there, &mut game] {
-        state.skills.clear();
-    }
-    assert_eq!(game, there);
+    // Red had learnt Guard in the match, so it begins anew.
+    let game = save.playing.as_ref().unwrap();
+    assert!(!game.can_undo());
+    assert_eq!(game.state(), &Free::of(game.level()).unwrap().level().first);
 
     // Every planet but the last is won, with its coin and all it gives, but no score.
     let won = |planet: &&Level| save.has_won(planet);

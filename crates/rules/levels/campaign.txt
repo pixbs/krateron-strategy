@@ -290,10 +290,9 @@ base 2 3
 red rank1 4
 
 level 19 Tojinbo
-idea guard
 planet 3
 allow unit panels drill
-skills rank2 guard
+skills rank2
 learnt red rank2
 learnt blue rank2
 spread 0
@@ -363,8 +362,8 @@ level 23 Reynisfjara
 idea again
 planet 3
 allow unit
-skills rank2 guard rank3 panels crossing again drill harvest deep
-learnt red rank2 guard rank3 panels crossing drill harvest deep
+skills rank2 rank3 panels crossing again drill harvest deep
+learnt red rank2 rank3 panels crossing drill harvest deep
 spread 0
 goal land 100 turns 1
 stock red 20 45
