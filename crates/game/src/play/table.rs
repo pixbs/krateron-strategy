@@ -180,7 +180,7 @@ fn sounds(mut state: State, commands: &[Command], claims: &mut usize) -> Vec<Str
         let dark = any(|e| matches!(e, Event::Dark { .. }));
         let grown = any(|e| matches!(e, Event::Spread { .. }));
         let count = if side == PLAYER { &mut *claims } else { &mut rival };
-        let mut now = Vec::new();
+        let (mut now, mut learnt) = (Vec::new(), false);
         match command {
             Command::Move { to, .. } => {
                 let tile = state.tiles[to];
@@ -205,15 +205,16 @@ fn sounds(mut state: State, commands: &[Command], claims: &mut usize) -> Vec<Str
             Command::End if side == PLAYER && next.side != PLAYER => now.push("tap".into()),
             Command::End => {}
             Command::Again(_) if side == PLAYER => now.push("choose".into()),
+            Command::Again(_) => {}
             // What a rival learns is only seen, on his edge.
-            Command::Again(_) | Command::Learn(..) if side != PLAYER => {}
+            Command::Learn(..) if side != PLAYER => learnt = true,
             _ => now.push("build".into()),
         }
         if side == PLAYER {
             heard.append(&mut now);
         } else {
             // Who does nothing that can be seen is not heard.
-            if !announced && (!now.is_empty() || grown) {
+            if !announced && (!now.is_empty() || grown || learnt) {
                 heard.push("rival half".into());
                 announced = true;
             }

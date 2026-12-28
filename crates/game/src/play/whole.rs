@@ -408,6 +408,10 @@ fn campaign(screen: Screen, levels: &[u32]) {
             if table.runs() {
                 table.start(level);
             } else {
+                // Who has won speaks first.
+                while table.control("Go on").is_some() {
+                    table.press("Go on");
+                }
                 table.press("Easier, ore +5");
             }
         }
