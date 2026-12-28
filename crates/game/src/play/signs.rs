@@ -62,8 +62,7 @@ fn asks(need: Option<Rank>) -> &'static str {
 /// All signs of a moment. `pressed`: the column under the finger.
 pub(crate) fn signs(game: &Match, hand: &Hand, pressed: Option<Press>) -> Vec<Sign> {
     let (state, answers) = (game.state(), game.answers());
-    // When the goal is met only End calls.
-    if state.side != PLAYER || state.winner.is_some() || answers.forecast.wins {
+    if state.side != PLAYER || state.winner.is_some() {
         return Vec::new();
     }
     let allows = |list: &[Purchase]| list.iter().any(|what| knows(state, *what));
@@ -259,7 +258,7 @@ pub(crate) fn draw(
 
 #[cfg(test)]
 mod tests {
-    use rules::campaign;
+    use rules::{Level, campaign};
 
     use super::*;
     use crate::Screen;
@@ -290,5 +289,22 @@ mod tests {
                 assert!(!covered, "a unit on {at}");
             }
         }
+    }
+
+    #[test]
+    fn who_plays_on_while_the_win_is_offered_sees_the_signs() {
+        let state = "planet 3\nland 2 3 5 6 8 15 33-42 63 65 66 68 73 87 88\nsides red blue\n\
+                     goal land 40 turns 1\nred 2 3 5 6 8 36-42 66 87\nblue 15 34 35\nbase 34 40\npanels 6\n\
+                     store 40 6 9\nred rank3 36";
+        let game = Match::start(&Level { first: state.parse().unwrap(), ..campaign().swap_remove(10) });
+        assert!(game.answers().forecast.wins);
+        let at = |name, hand| {
+            let signs = signs(&game, &hand, None).into_iter().filter(|sign| sign.name == name);
+            signs.map(|sign| sign.at).collect::<Vec<_>>()
+        };
+        assert_eq!(at("lamp", Hand::default()), [36]);
+        let targets = at("target", Hand { chosen: Some(Chosen::Unit(36)), ..Hand::default() });
+        assert!(!targets.is_empty());
+        assert_eq!(targets, game.answers().ways(36).unwrap().fight);
     }
 }
