@@ -105,6 +105,36 @@ noonononoon
 ..nooooon..
 ...nnnnn...
 
+need-2 13 13
+....wwwww....
+...wnnnnnw...
+..wnnwwwnnw..
+..wnnwwwnnw..
+.wwnnwwwnnww.
+wnnnnnnnnnnnw
+wnnnnwnwnnnnw
+wnnnnwnwnnnnw
+wnnnnwnwnnnnw
+wnnnnwnwnnnnw
+wnnnnwnwnnnnw
+wnnnnnnnnnnnw
+.wwwwwwwwwww.
+
+need-3 13 13
+....wwwww....
+...wnnnnnw...
+..wnnwwwnnw..
+..wnnwwwnnw..
+.wwnnwwwnnww.
+wnnnnnnnnnnnw
+wnnnwnwnwnnnw
+wnnnwnwnwnnnw
+wnnnwnwnwnnnw
+wnnnwnwnwnnnw
+wnnnwnwnwnnnw
+wnnnnnnnnnnnw
+.wwwwwwwwwww.
+
 rubble 17 8
 ......nn.........
 ......nnss.......
