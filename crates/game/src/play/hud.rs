@@ -14,6 +14,7 @@ use rules::{
 };
 
 use super::hand::{Hand, sells};
+use super::lesson::Leads;
 use super::{Play, skills};
 use crate::match_::{Match, PLAYER, knows_energy};
 use crate::place::{Main, Places, Row, places};
@@ -131,6 +132,8 @@ pub(crate) struct View<'a> {
     pub way: Way,
     /// The keys of this turn as they came, for each keeps its place until the turn ends.
     pub kept: [Option<Press>; MOST],
+    /// Those that lead to the lesson are white.
+    pub leads: Leads,
 }
 
 /// So many keys have a place in the row of a match, lying.
@@ -346,7 +349,16 @@ impl View<'_> {
         row.extend(useful.bases.iter().map(base));
         row.extend(useful.land.iter().map(land));
         let skills = skills::cheapest(self.game).is_some();
-        row.truncate(most - usize::from(skills));
+        let most = most - usize::from(skills);
+        // The way to the lesson is there, also where nothing else calls for it.
+        if let Some(Press::Go(at)) = self.leads[0] {
+            let known = row.iter().position(|stand| stand.press == Press::Go(at));
+            let stands = self.game.state().tiles[at].unit.is_some();
+            let lead = known.map(|known| row.remove(known));
+            let lead = lead.unwrap_or_else(|| if stands { rank(&at) } else { land(&at) });
+            row.insert(known.unwrap_or(row.len()).min(most - 1), lead);
+        }
+        row.truncate(most);
         row.extend(skills.then(|| Stand::thing("skills", "Skills", "Skills", Press::Skills)));
         row
     }
@@ -390,13 +402,18 @@ impl View<'_> {
         if !self.own_turn() {
             return Keys { main: vec![Stand::new("twice", "Faster", Press::Faster)], ..Keys::default() };
         }
-        let row = match self.own() {
+        let mut row = match self.own() {
             Some(chosen) => self.purchases(chosen),
             None => self.placed(if zones.upright { 7 } else { MOST }),
         };
         let wins = self.game.answers().forecast.wins;
         let win = wins.then(|| Stand { look: Look::Next, ..Stand::new("win", "Win", Press::Win) });
         let look = if !wins && self.is_done() { Look::Next } else { Look::Ready };
+        if !wins && look == Look::Ready {
+            let leads =
+                |stand: &&mut Stand| stand.on() && !stand.gone && self.leads.contains(&Some(stand.press));
+            row.iter_mut().filter(leads).for_each(|stand| stand.look = Look::Next);
+        }
         let end = Stand { look, ..Stand::new("end", "End turn", Press::End) };
         let left = match self.chosen {
             Some(_) => Some(Stand::new("close", "Close", Press::Close)),
@@ -410,6 +427,12 @@ impl View<'_> {
         self.keys(zones).places(zones, words).plate
     }
 
+    /// Left, lower edge and width of what stands above the keys.
+    pub fn low(&self, zones: &Zones) -> [i32; 3] {
+        let [x, y, width, height] = self.plate(zones, "");
+        [x, y + height, width]
+    }
+
     /// Where a finger hits a key.
     #[cfg(test)]
     pub fn hits(&self, zones: &Zones) -> Vec<(Press, Place)> {
@@ -419,6 +442,14 @@ impl View<'_> {
             .filter(|(stand, _)| !stand.gone)
             .map(|(stand, place)| (stand.press, place))
             .collect()
+    }
+
+    /// The keys that are white.
+    #[cfg(test)]
+    pub fn white(&self, zones: &Zones) -> Vec<Press> {
+        let keys = self.keys(zones);
+        let all = keys.main.into_iter().chain(keys.win).chain(keys.row);
+        all.filter(|stand| stand.look == Look::Next).map(|stand| stand.press).collect()
     }
 
     fn draw_goal(&self, picture: &mut Picture, zones: &Zones) {
@@ -849,7 +880,14 @@ mod tests {
     fn a_tap_says_what_it_asks_for() {
         let more = "red 39\ntower 6\nallow unit rank2 rank3 panels drill tower high";
         let game = game(&red_and_blue("12 7", READY, more).replace("panels 6\n", ""), Some(38));
-        let view = |chosen| View { game: &game, chosen, buying: None, way: Way::Open, kept: [None; MOST] };
+        let view = |chosen| View {
+            game: &game,
+            chosen,
+            buying: None,
+            way: Way::Open,
+            kept: [None; MOST],
+            leads: [None; 2],
+        };
         let (nothing, view, land, tower) = (
             view(None),
             view(Some(Chosen::Tile(40))),
@@ -889,6 +927,7 @@ mod tests {
                 buying: None,
                 way: Way::Open,
                 kept: [None; MOST],
+                leads: [None; 2],
             };
             let controls = Hud::default().controls(&view, &Zones::new(&PHONE));
             let first = |control: Control| control.name.split(' ').next().unwrap().to_owned();
@@ -928,7 +967,14 @@ mod tests {
     fn the_end_of_the_turn_is_the_next_step_when_nothing_is_left() {
         let look = |ore: i32, units: &str| {
             let game = game(&red_and_blue(&format!("{ore} 7"), units, "allow unit"), None);
-            let view = View { game: &game, chosen: None, buying: None, way: Way::Open, kept: [None; MOST] };
+            let view = View {
+                game: &game,
+                chosen: None,
+                buying: None,
+                way: Way::Open,
+                kept: [None; MOST],
+                leads: [None; 2],
+            };
             let keys = view.keys(&Zones::new(&PHONE));
             (keys.row.len(), keys.main.last().unwrap().look)
         };

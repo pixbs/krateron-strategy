@@ -57,7 +57,14 @@ pub(crate) fn pays(game: &Match, at: TileId) -> bool {
 
 impl Hand {
     pub fn view<'a>(&self, game: &'a Match) -> View<'a> {
-        View { game, chosen: self.chosen, buying: self.buying, way: Way::Open, kept: [None; MOST] }
+        View {
+            game,
+            chosen: self.chosen,
+            buying: self.buying,
+            way: Way::Open,
+            kept: [None; MOST],
+            leads: [None; 2],
+        }
     }
 
     /// The chosen unit, whose it is and where it can go.

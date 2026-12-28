@@ -13,11 +13,12 @@ use rules::{
 
 use crate::free::races;
 use crate::match_::{Match, PLAYER, Terms, find, played};
+use crate::play::lesson;
 use crate::score::Score;
 
 pub struct Save {
     pub settings: Settings,
-    /// What the ring has said already, by its word.
+    /// What the ring has said already, by its word, and the lessons that were done.
     pub heard: BTreeSet<String>,
     /// By `Level::id`: the best score, and the best one played hard.
     pub best: BTreeMap<u32, u32>,
@@ -135,6 +136,10 @@ impl Save {
         };
         if before {
             save.take_over();
+        }
+        // Before `rules 6` there were no lessons.
+        if rules < 6 {
+            save.heard.extend(lesson::known(&save));
         }
         save
     }
@@ -396,7 +401,7 @@ impl fmt::Display for Save {
         writeln!(f, "motion {}", self.settings.motion.map_or("system", word))?;
         writeln!(f, "rival {}", self.settings.rival)?;
         writeln!(f, "free {}", self.free.number())?;
-        writeln!(f, "rules 5")?;
+        writeln!(f, "rules 6")?;
         writeln!(f, "map 2")?;
         if !self.open.is_empty() {
             writeln!(f, "open{}", self.open.iter().map(|id| format!(" {id}")).collect::<String>())?;

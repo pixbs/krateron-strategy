@@ -4,6 +4,7 @@ pub(crate) mod ending;
 mod figure;
 pub(crate) mod hand;
 pub(crate) mod hud;
+pub(crate) mod lesson;
 pub(crate) mod line;
 pub(crate) mod lost;
 pub(crate) mod motion;
@@ -31,6 +32,7 @@ use crate::{Control, Input, Key, controls};
 use ending::{Ended, Ending};
 use hand::Hand;
 use hud::{Chosen, Hud, MOST, Press, Touch, View, Way, Zones};
+use lesson::Lessons;
 use line::{Line, Words};
 use motion::Motion;
 use pause::{Pause, Paused};
@@ -55,6 +57,7 @@ pub(crate) struct Play {
     kept: (u32, [Option<Press>; MOST]),
     pause: Pause,
     teach: Teach,
+    lessons: Lessons,
     tree: Tree,
     line: Line,
     talk: Talk,
@@ -129,6 +132,7 @@ impl Play {
             hud: Hud::default(),
             pause: Pause::default(),
             teach: Teach::default(),
+            lessons: Lessons::default(),
             tree: Tree::default(),
             line: Line::default(),
             kept: Default::default(),
@@ -171,6 +175,7 @@ impl Play {
             Some(Begin::Level { level, hard }) => {
                 begin(shared, level, hard, false);
                 self.teach = Teach::of(shared);
+                self.lessons = Lessons::of(shared);
                 let Some(game) = &shared.save.playing else { return };
                 (game.state().clone(), game.races())
             }
@@ -188,6 +193,7 @@ impl Play {
             self.stage = Some(Stage::of(&played(level, game.is_hard()).first, game.races()));
         }
         self.teach = Teach::of(shared);
+        self.lessons = Lessons::of(shared);
         self.talk = Default::default();
         self.ending = None;
         self.watch = None;
@@ -215,6 +221,7 @@ impl Play {
     ) {
         let Some(game) = &mut shared.save.playing else { return };
         let (before, offered) = (game.state().clone(), game.answers().forecast.wins);
+        let done = self.lessons.done(game, command);
         let Some(mut events) = take(game) else {
             if matches!(
                 command,
@@ -226,6 +233,7 @@ impl Play {
         };
         self.teach.goes_on(offered);
         self.teach.right(&mut shared.save.heard, command);
+        self.lessons.end(&mut shared.save.heard, done);
         self.fled = fled(command, &events);
         let mut sounds = self.ear.hear(&events);
         if matches!(command, Command::Learn(..)) {
@@ -329,7 +337,7 @@ impl Play {
         let way = if self.covered() || self.waits { Way::Taken } else { Way::Open };
         let (turn, kept) = self.kept;
         let kept = if turn == game.state().turn { kept } else { [None; MOST] };
-        View { way, kept, ..self.hand.view(game) }
+        View { way, kept, leads: self.lessons.leads(), ..self.hand.view(game) }
     }
 
     /// The skills or the ring have the screen.
@@ -391,6 +399,9 @@ impl Play {
         }
         let pressed = || line::pressed(game, &self.hand, self.hud.pressed());
         let offer = || self.teach.offer(game).filter(|_| self.hand.chosen.is_none());
+        // Lying, Win has its corner.
+        let waits = self.hand.chosen.is_some() || game.answers().forecast.wins;
+        let lesson = || self.lessons.words().filter(|_| !waits);
         let help = || self.teach.says(self.hand.chosen.is_some()).map(Words::help);
         let first = || !self.tapped && game.kept().is_empty();
         let goal = || first().then(|| line::goal(game));
@@ -398,7 +409,20 @@ impl Play {
             Some(chosen) => Some(line::chosen(game, chosen)),
             None => line::lost(game).or_else(|| line::dark(game)),
         };
-        self.line.note().or_else(pressed).or_else(offer).or_else(help).or_else(goal).or_else(chosen)
+        self.line
+            .note()
+            .or_else(pressed)
+            .or_else(offer)
+            .or_else(lesson)
+            .or_else(help)
+            .or_else(goal)
+            .or_else(chosen)
+    }
+
+    /// Where the lesson stands, if it does.
+    fn lesson(&self, game: &Match, zones: &Zones) -> Option<kit::column::Place> {
+        let shown = !self.covered() && self.lessons.words().is_some_and(|words| self.line.shows(&words));
+        self.lessons.place(zones, self.view(game).low(zones)).filter(|_| shown)
     }
 
     /// The rival goes on faster.
@@ -782,6 +806,15 @@ impl Place for Play {
             return self.key(shared, key);
         }
         let Some(game) = &shared.save.playing else { return };
+        // The planet behind a lesson cannot be seen, so it is not touched.
+        if let Input::Press { x, y, .. } = input
+            && let Some([left, top, width, height]) = self.lesson(game, &zones)
+        {
+            let (x, y) = zones.pixel(x, y);
+            if (left..left + width).contains(&x) && (top..top + height).contains(&y) {
+                return;
+            }
+        }
         let touch = self.hud.touch(&self.view(game), &zones, input);
         let tile = match input {
             Input::Hover { x, y } | Input::Press { x, y, .. } | Input::Move { x, y, .. }
@@ -850,7 +883,14 @@ impl Place for Play {
         }
         fresh |= self.talk.step(&mut shared.output, seconds, still);
         fresh |= shared.stale || self.changed || self.moved || (!still && beat(self.time) != before);
+        if self.changed {
+            self.lessons.changed();
+        }
         self.changed = false;
+        let calm = !paused && !watches && !self.waits && !self.covered() && self.moving.is_none();
+        if calm && game.state().side == PLAYER {
+            fresh |= self.lessons.look(game, &shared.save);
+        }
         if !paused {
             fresh |= self.tree.step(game, &zones, seconds, still);
         }
@@ -865,6 +905,11 @@ impl Place for Play {
         fresh |= self.teach.step(game, if self.talk.speaks() { 0.0 } else { seconds });
         self.line.step(seconds);
         fresh |= self.line.show(self.says(game));
+        let low = view.low(&zones);
+        let taught = self.lesson(game, &zones);
+        if taught.is_some() {
+            fresh |= self.lessons.step(seconds, &zones, low, still);
+        }
         self.hud.comes = self.moving.as_ref().and_then(Motion::comes);
         // His edge grows and his way lies there longer and longer.
         fresh |= moves || watches;
@@ -915,7 +960,9 @@ impl Place for Play {
                     watch.draw_way(picture, stage);
                 }
                 self.hud.draw(picture, &view, &zones);
-                if !self.covered() {
+                if taught.is_some() {
+                    self.lessons.draw(picture, &zones, low);
+                } else if !self.covered() {
                     self.line.draw(picture, |text| view.plate(&zones, text));
                 }
                 self.hud.draw_keys(picture, &view, &zones);
@@ -934,7 +981,9 @@ impl Place for Play {
             () => None,
         };
         let planet = self.stage.as_ref().filter(|_| !paused).and_then(Stage::next);
-        let parts = [self.tree.next(), self.teach.next(game), self.line.next(), self.talk.next(shared)];
+        let lesson = self.lessons.next().filter(|_| taught.is_some());
+        let parts =
+            [self.tree.next(), self.teach.next(game), self.line.next(), self.talk.next(shared), lesson];
         let parts = parts.into_iter().filter(|_| !paused);
         let next = [waits, planet].into_iter().chain(parts).flatten().reduce(f64::min);
         Frame { fresh, next, go: self.go.take() }

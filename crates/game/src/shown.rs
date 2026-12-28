@@ -225,6 +225,15 @@ const PAGES: [Play; 8] = [
     },
 ];
 
+/// The lesson of the first unit: a base sells it, and next turn it takes land.
+const UNIT: Play = Play {
+    state: "0-8 19 22 24\nallow unit\nred 2 8 19 22 24\nbase 2\nstore 2 9 9",
+    middle: 2,
+    commands: &[Command::Unit(22), Command::End, walk(22, 3)],
+    tells: &[2],
+    of: ORE,
+};
+
 /// What stands over a tile from a picture on, until the next command.
 struct Tag {
     at: TileId,
@@ -423,6 +432,11 @@ impl Shown {
         Self::of(&PAGES[page])
     }
 
+    /// A base sells a unit.
+    pub fn unit() -> Self {
+        Self::of(&UNIT)
+    }
+
     fn of(play: &Play) -> Self {
         let first: State =
             format!("planet {SIZE}\n{HEAD}{}", play.state).parse().expect("a scene can be read");
@@ -615,6 +629,7 @@ impl Place for One {
 pub(crate) const SCENES: &[Scene] = &[
     ("shown", || Box::new(place::Still(all))),
     ("shown-crossing", || Box::new(One(Shown::skill(Skill::Crossing)))),
+    ("shown-unit", || Box::new(One(Shown::unit()))),
     ("shown-harvest", || Box::new(One(Shown::skill(Skill::Harvest)))),
 ];
 
@@ -623,7 +638,7 @@ mod tests {
     use super::*;
 
     fn plays() -> impl Iterator<Item = &'static Play> {
-        SKILLS.iter().chain(&PAGES)
+        SKILLS.iter().chain(&PAGES).chain([&UNIT])
     }
 
     #[test]

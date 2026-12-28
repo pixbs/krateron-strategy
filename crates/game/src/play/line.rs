@@ -28,8 +28,8 @@ const STAYS: f64 = 3.0;
 /// A name, and what it is good for.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub(crate) struct Words {
-    name: String,
-    text: String,
+    pub name: String,
+    pub text: String,
     /// What a thing changes a turn: numbers with their signs.
     changes: Vec<(i32, &'static str)>,
 }
@@ -82,6 +82,10 @@ impl Line {
         let new = self.shown != wanted;
         self.shown = wanted;
         new
+    }
+
+    pub fn shows(&self, words: &Words) -> bool {
+        self.shown.as_ref() == Some(words)
     }
 
     /// `place`: where a plate with this text stands.
