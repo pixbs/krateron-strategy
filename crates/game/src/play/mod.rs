@@ -230,7 +230,11 @@ impl Play {
         if matches!(command, Command::Learn(..)) {
             sounds.push(Sound::Build);
         }
-        self.line.answer(line::brought(game, &events).map(|words| (words, true)));
+        // The first price that climbs is told, once in a save.
+        let heard = &mut shared.save.heard;
+        let climbs = || line::climbs(game, command).filter(|_| heard.insert("dear".into()));
+        let words = line::brought(game, command, &events).or_else(climbs);
+        self.line.answer(words.map(|words| (words, true)));
         // Income is not seen on the planet: nobody waits for it.
         events.retain(|event| !matches!(event, Event::Income { .. }));
         self.moving = Some(Motion::new(&before, game.state(), &events, shared.still));
