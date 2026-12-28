@@ -11,6 +11,7 @@ pub fn legal(state: &State) -> Vec<Command> {
         return Vec::new();
     }
     let own: Vec<Realm> = realms(state).into_iter().filter(|r| r.side == state.side).collect();
+    let near: Vec<Vec<TileId>> = own.iter().map(|realm| beside(state, realm)).collect();
     let mut list = Vec::new();
     for at in 0..state.tiles.len() {
         if state.tiles[at].unit.is_some_and(|u| u.side == state.side) {
@@ -30,6 +31,18 @@ pub fn legal(state: &State) -> Vec<Command> {
             list.extend(wishes.filter(|&wish| order(state, realm, wish, at).is_ok()));
             list.extend(lessons(state, at).map(|skill| Command::Learn(at, skill)));
         }
+        let mut pay: Vec<TileId> = own
+            .iter()
+            .zip(&near)
+            .filter(|(realm, near)| {
+                let beyond = |base| Command::Beyond { base, at };
+                near.contains(&at)
+                    && realm.base.is_some_and(|base| order(state, realm, beyond(base), at).is_ok())
+            })
+            .filter_map(|(realm, _)| realm.base)
+            .collect();
+        pay.sort_unstable();
+        list.extend(pay.into_iter().map(|base| Command::Beyond { base, at }));
     }
     list.push(Command::End);
     list
@@ -81,6 +94,23 @@ pub fn range(state: &State, from: TileId, side: Side) -> Vec<TileId> {
         }
     }
     found.into_iter().skip(1).map(|(at, _)| at).collect()
+}
+
+/// Nobody's land beside the realm, over one tile of water too for who knows Crossing: R-UNIT-01, R-SKL-07.
+/// Whatever stands there.
+pub fn beside(state: &State, realm: &Realm) -> Vec<TileId> {
+    let around = |at: TileId| neighbours(state.n, at).iter().copied();
+    let mut tiles: Vec<TileId> = realm.tiles.iter().copied().flat_map(around).collect();
+    if knows(state, realm.side, Skill::Crossing) {
+        tiles.sort_unstable();
+        tiles.dedup();
+        let water: Vec<TileId> = tiles.iter().copied().filter(|&at| !state.tiles[at].land).collect();
+        tiles.extend(water.into_iter().flat_map(around));
+    }
+    tiles.retain(|&at| state.tiles[at].land && state.tiles[at].side.is_none());
+    tiles.sort_unstable();
+    tiles.dedup();
+    tiles
 }
 
 /// Whether what stands on the tile lets the unit in.
@@ -171,7 +201,7 @@ pub(crate) struct Order {
     pub price: i32,
 }
 
-/// Whether the realm, which holds the tile, can buy this there.
+/// Whether the realm, which holds the tile or lies beside it, can buy this there.
 pub(crate) fn order(state: &State, realm: &Realm, command: Command, at: TileId) -> Result<Order, Refusal> {
     let base = realm.base.ok_or(Refusal::NoBase)?;
     let tile = state.tiles[at];
@@ -186,6 +216,11 @@ pub(crate) fn order(state: &State, realm: &Realm, command: Command, at: TileId) 
         Command::High(_) => Purchase::High,
         Command::Unit(_) if tile.unit.is_some() => return Err(Refusal::Occupied),
         Command::Unit(_) => Purchase::Unit,
+        Command::Beyond { .. } => {
+            let new = Unit { side: realm.side, rank: Rank::One, born: state.turn, acted: false };
+            enter(state, new, at)?;
+            Purchase::Unit
+        }
         Command::Rank(_) | Command::Move { .. } | Command::Learn(..) | Command::Again(_) | Command::End => {
             let unit = tile.unit.filter(|u| u.side == state.side).ok_or(Refusal::NoUnit)?;
             match unit.rank {

@@ -1,13 +1,13 @@
 # Golden logs
 
-Answer sheet of the old Rust engine (claimlands-fable, commit b76ce97). A new engine that replays all of it with no difference plays by the same rules. The logs hold rules only: no camera, no pictures.
+Answer sheet of the old Rust engine (claimlands-fable, commit b76ce97), written anew by this one since a new unit goes onto free land and clears spires (R-UNIT-01). An engine that replays all of it with no difference plays by the same rules. The logs hold rules only: no camera, no pictures.
 
 | File | Content |
 |---|---|
 | `boards.json` | neighbours of every tile for n = 2, 3, 4, in engine order; `hash` for n = 2 to 12 |
-| `games/*.json` | 53 games, 2650 commands, the state after each. Name: board, sides, seed |
+| `games/*.json` | 53 games, 2624 commands, the state after each. Name: board, sides, seed |
 | `refused.json` | 242 illegal commands with the reason |
-| `ai.json` | 10 matches of the greedy opponent against itself, 4257 commands |
+| `ai.json` | 10 matches of the greedy opponent against itself, 4386 commands |
 
 Total 0.5 MB.
 
@@ -17,6 +17,10 @@ Total 0.5 MB.
 2. For each game: read `start`, apply each step's `c`, patch the expected state with the step, compare the **whole** state. Then compare `legal`, and after `e` also `stars` and `hungry`.
 3. For each line of `refused.json`: go to that step, try the command, expect the reason and an unchanged state.
 4. Undo (R-TURN-03) needs no log: undo after step k inside a turn must give the state after step k-1, `rng` included.
+
+## How to write it anew
+
+Only for an issue that changes a rule: `cargo test -p rules --test golden -- --ignored`, then mend the numbers of commands in the test and here. It plays the same games once more. A command that is refused now gives way to a purchase on new land, or falls away.
 
 ## Words
 
@@ -58,7 +62,7 @@ Pattern: `/^([.RYGB])([EFOTC])(\d*)(?:([pwk])([RYGB])(\d+)(!?))?$/`
 | `start` | full state |
 | `legal`, `stars` | as in a step, for the start |
 | `steps` | one line per command |
-| `shows` | rule events in this game and how often. Search here for an example of a rule |
+| `shows` | rule events in this game and how often, counted by the old engine. Search here for an example of a rule. Missing in a game that goes another way since |
 
 Step: a field that is missing did not change. `c`, `legal` are always there.
 
@@ -69,9 +73,9 @@ Step: a field that is missing did not change. `c`, `legal` are always there.
 | `stars` | after `e`: `[tiles of units that can act, capitals that can buy]` for the new side, ids ascending |
 | `hungry` | after `e`: towns left unfed, in the order met. Missing = none |
 
-Commands: `m from to` move, `p at` recruit, `u at` upgrade, `t at` town, `f at` field, `e` end turn.
+Commands: `m from to` move, `p at` recruit, `p at capital` recruit on nobody's land, paid by that capital, `u at` upgrade, `t at` town, `f at` field, `e` end turn.
 
-Legal list for the hash: tiles in ascending id; per tile first `m` by ascending target, then `u`, `p`, `f`, `t`; `e` last. Joined with `,`. Empty after a win. Hash: FNV-1a 32 bit, 8 hex digits (`"e"` = `e00c22e0`, `""` = `811c9dc5`). `boards.json` uses the same hash on all neighbour rows joined with `,`.
+Legal list for the hash: tiles in ascending id; per tile first `m` by ascending target, then `u`, `p`, `f`, `t`, on nobody's tile `p at capital` by ascending capital; `e` last. Joined with `,`. Empty after a win. Hash: FNV-1a 32 bit, 8 hex digits (`"e"` = `e00c22e0`, `""` = `811c9dc5`). `boards.json` uses the same hash on all neighbour rows joined with `,`.
 
 ## Refused commands
 
@@ -79,7 +83,7 @@ Legal list for the hash: tiles in ascending id; per tile first `m` by ascending 
 
 - Always first: `GameOver`.
 - Move: `NoSuchTile` (from), `NoUnit` (none, or not of the side to move), `AlreadyActed`, `NoSuchTile` (to), `NotLand` (to), `OutOfRange` (also to = from), `Occupied` (own unit), `Forbidden` (unit too strong, or a pawn at a foreign or unowned town or capital).
-- Purchase: `NoSuchTile`, `NotLand`, `NotOwned`, `NoCapital`; then town and field `NotEmpty`; pawn `Occupied`; upgrade `NoUnit`, `AlreadyActed`, `MaxRank`; `CannotAfford` last.
+- Purchase: `NoSuchTile`, `NotLand`, `NotOwned`, `NoCapital`; then town and field `NotEmpty`; pawn `Occupied`, on nobody's land `NoCapital`, `OutOfRange`, `Occupied`, `Forbidden`; upgrade `NoUnit`, `AlreadyActed`, `MaxRank`; `CannotAfford` last.
 
 ## AI matches
 
@@ -121,8 +125,8 @@ Checked in Node. Pick from a list: `floor(r * length)`. The rules draw in two pl
 ## What the code decides and rules.md does not say, or says less clearly
 
 Buying
-- A recruit may stand on any own free land tile: forest, town, capital too. The forest stays under it. Only **entering** clears a forest.
-- A recruit can act at once. An upgrade keeps the birth turn.
+- A recruit may stand on any own free land tile: forest, town, capital too. It clears a forest, like a unit that enters one.
+- A recruit can act at once, on nobody's land only where it cleared a forest. An upgrade keeps the birth turn.
 - Town and field can be built under a unit.
 - Prices count per realm, not per side. Unit price counts every unit standing in the realm.
 - A unit outside its own land cannot be upgraded (`NotOwned`).

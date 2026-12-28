@@ -3,9 +3,16 @@
 mod skill;
 mod value;
 
-use rules::{Command, Cover, Logic, Random, Rank, Rival, STEPS, Skill, State, TileId, apply, guard, legal};
+use rules::{Command, Cover, Logic, Random, Rank, Rival, STEPS, Skill, State, TileId, apply, guard};
 
 use crate::value::{EVEN, closes, value};
+
+/// The player cannot buy onto new land yet, so no rival does.
+fn legal(state: &State) -> Vec<Command> {
+    let mut legal = rules::legal(state);
+    legal.retain(|command| !matches!(command, Command::Beyond { .. }));
+    legal
+}
 
 /// Keeps a turn short on the largest planets.
 const MOST: usize = 64;

@@ -311,3 +311,105 @@ fn a_base_calls_only_for_a_unit_that_starves_nobody() {
     assert_eq!(ready(9).bases, [2]);
     assert_eq!((ready(0).bases, ready(0).land), (vec![], vec![1]));
 }
+
+/// The triangle of `towers`, with yellow far away.
+fn frontier(lines: &str) -> State {
+    state(&format!("planet 3\nsides red yellow\nallow unit\nland 0-9 40\nyellow 40\nbase 40\n{lines}"))
+}
+
+#[test]
+fn r_unit_01_a_new_unit_on_own_land_can_move_and_clears_spires() {
+    let state = frontier("red 0-2\nbase 0\nspires 2\nstore 0 9 0");
+    let side = Side::Red;
+    let made = |at| Event::Made { at, what: Purchase::Unit, side };
+    let (next, events) = apply(&state, Command::Unit(1)).unwrap();
+    assert_eq!(events, [made(1)]);
+    assert_eq!(next.tiles[1].unit, Some(unit(side, Rank::One, 0, false)));
+    let (next, events) = apply(&state, Command::Unit(2)).unwrap();
+    assert_eq!(events, [Event::Cleared { at: 2, cover: Cover::Spires }, made(2)]);
+    assert_eq!(next.tiles[2].unit, Some(unit(side, Rank::One, 0, false)));
+    assert_eq!((next.tiles[2].cover, next.stores[&0].ore), (Cover::Empty, 8));
+}
+
+#[test]
+fn r_unit_01_a_new_unit_on_new_land_has_moved_but_not_where_spires_stood() {
+    let state = frontier("red 0-1\nbase 0\nspires 4\nred rank1 0\nstore 0 9 0");
+    let side = Side::Red;
+    for (at, acted) in [(2, true), (4, false)] {
+        let (next, events) = apply(&state, Command::Beyond { base: 0, at }).unwrap();
+        let mut wanted = vec![Event::Claimed { at, side, before: None }];
+        wanted.extend((!acted).then_some(Event::Cleared { at, cover: Cover::Spires }));
+        wanted.push(Event::Made { at, what: Purchase::Unit, side });
+        assert_eq!(events, wanted);
+        let tile = next.tiles[at];
+        assert_eq!((tile.side, tile.cover), (Some(side), Cover::Empty));
+        assert_eq!(tile.unit, Some(unit(side, Rank::One, 0, acted)));
+        assert_eq!(next.stores[&0].ore, 7);
+        assert_eq!(!reach(&next, at).is_empty(), !acted);
+    }
+}
+
+#[test]
+fn r_unit_01_only_nobodys_open_land_beside_the_realm_that_pays() {
+    let state = frontier("red 0 1 4 7\nyellow 2\nbase 0\ntower 5\nyellow rank1 8\nstore 0 1 0");
+    let refused = |state: &State, base, at| apply(state, Command::Beyond { base, at }).err();
+    assert_eq!(refused(&state, 0, 99), Some(Refusal::NoSuchTile));
+    assert_eq!(refused(&state, 0, 30), Some(Refusal::NotLand));
+    assert_eq!(refused(&state, 1, 9), Some(Refusal::NoBase));
+    assert_eq!(refused(&state, 40, 9), Some(Refusal::NoBase));
+    // Own land, land of a rival, land that touches nothing of red.
+    for at in [1, 2, 6] {
+        assert_eq!(refused(&state, 0, at), Some(Refusal::OutOfRange), "{at}");
+    }
+    assert_eq!(refused(&state, 0, 5), Some(Refusal::Forbidden), "nobody's tower");
+    assert_eq!(refused(&state, 0, 8), Some(Refusal::Forbidden), "a unit of yellow");
+    assert_eq!(refused(&state, 0, 9), None);
+    let mut poor = state.clone();
+    poor.stores.insert(0, Store::default());
+    assert_eq!(refused(&poor, 0, 9), Some(Refusal::CannotAfford { price: 1, ore: 0 }));
+    let beyond: Vec<Command> =
+        legal(&state).into_iter().filter(|c| matches!(c, Command::Beyond { .. })).collect();
+    let open = |&at: &TileId| refused(&state, 0, at).is_none();
+    let all: Vec<Command> =
+        (0..state.tiles.len()).filter(open).map(|at| Command::Beyond { base: 0, at }).collect();
+    assert_eq!(beyond, all);
+}
+
+/// 1 lies between two realms of red: either can pay, and they join.
+#[test]
+fn r_unit_01_the_base_that_was_chosen_pays_and_realms_join() {
+    let state = frontier("red 0 5\nbase 0@1 5@0\nstore 0 5 1\nstore 5 9 2\nred rank1 5");
+    let commands: Vec<Command> = [0, 5].map(|base| Command::Beyond { base, at: 1 }).into();
+    let all = legal(&state);
+    assert!(all.windows(2).any(|pair| pair == commands));
+    let side = Side::Red;
+    for (command, price) in commands.into_iter().zip([1, 2]) {
+        let (next, events) = apply(&state, command).unwrap();
+        assert_eq!(
+            events,
+            [
+                Event::Claimed { at: 1, side, before: None },
+                Event::Joined { at: 5, gone: 0, side },
+                Event::Made { at: 1, what: Purchase::Unit, side },
+            ]
+        );
+        assert_eq!(next.stores[&5], Store { ore: 14 - price, energy: 3 });
+    }
+}
+
+#[test]
+fn r_skl_07_r_skl_09_a_new_unit_harvests_and_crosses() {
+    // 1 is water between 0 and 4.
+    let lines = "planet 3\nsides red yellow\nallow unit\nskills panels crossing drill harvest
+        land 0 2 4 40\nred 0\nyellow 40\nbase 0 40\nspires 2 4\nstore 0 1 0";
+    let plain = state(lines);
+    let over = Command::Beyond { base: 0, at: 2 };
+    assert_eq!(apply(&plain, over).err(), Some(Refusal::OutOfRange));
+    let mut state = plain;
+    state.learnt[Side::Red as usize] = vec![Skill::Panels, Skill::Crossing, Skill::Drill, Skill::Harvest];
+    let near = after(&state, Command::Beyond { base: 0, at: 4 });
+    assert_eq!((near.stores[&0].ore, near.earned[0]), (2, 2));
+    // Over the water it founds a realm of its own, which gets the ore.
+    let far = after(&state, over);
+    assert_eq!((far.stores[&0].ore, far.stores[&2].ore), (0, 2));
+}
