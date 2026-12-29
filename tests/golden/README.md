@@ -7,7 +7,7 @@ Answer sheet of the old Rust engine (claimlands-fable, commit b76ce97), written 
 | `boards.json` | neighbours of every tile for n = 2, 3, 4, in engine order; `hash` for n = 2 to 12 |
 | `games/*.json` | 53 games, 2624 commands, the state after each. Name: board, sides, seed |
 | `refused.json` | 242 illegal commands with the reason |
-| `ai.json` | 10 matches of the greedy opponent against itself, 4386 commands |
+| `ai.json` | 10 matches of the greedy opponent against itself, 4280 commands |
 
 Total 0.5 MB.
 
