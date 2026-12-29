@@ -918,9 +918,10 @@ impl Place for Play {
         let beat = |time: f64| (time * BEAT + 1e-6).floor();
         let before = beat(self.time);
         self.time += seconds;
-        let mut fresh = self.planet(game, seconds, Room::of(&zones), still);
+        let room = self.pause.room(&zones);
+        let mut fresh = self.planet(game, seconds, room, still);
         if !paused && !watches && self.talks(shared) {
-            fresh |= self.planet(game, 0.0, Room::of(&zones), still);
+            fresh |= self.planet(game, 0.0, room, still);
         }
         fresh |= self.talk.step(&mut shared.output, seconds, still);
         fresh |= shared.stale || self.changed || self.moved || (!still && beat(self.time) != before);
@@ -975,6 +976,9 @@ impl Place for Play {
                 None => stage.draw(picture),
             }
             if paused {
+                if game.winner().is_none() {
+                    view.draw_goal(picture, stage, false);
+                }
                 self.pause.draw(picture, shared, &zones);
             } else {
                 self.sky.draw(picture, stage);

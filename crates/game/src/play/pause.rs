@@ -1,7 +1,7 @@
 //! Pause and the four settings.
 
 use kit::column;
-use kit::key::{Form, Key as Cap, State as Look, Touch};
+use kit::key::{self as cap, Form, Key as Cap, State as Look, Touch};
 use kit::plate::Told;
 use kit::{Picture, motion};
 use rules::{Goal, Level, campaign};
@@ -9,6 +9,7 @@ use rules::{Goal, Level, campaign};
 use super::Play;
 use super::hand::Hand;
 use super::hud::Zones;
+use super::stage::Room;
 use crate::match_::{Match, PLAYER, find};
 use crate::place::{Frame, Go, Main, Place, Row, Shared, places};
 use crate::save::Settings;
@@ -164,6 +165,17 @@ impl Pause {
 
     pub fn is_open(&self) -> bool {
         self.open
+    }
+
+    /// Where the planet stands. While it is open none of its words lies on the planet.
+    pub fn room(&self, zones: &Zones) -> Room {
+        let mut room = Room::of(zones);
+        if self.open && zones.upright {
+            let (keys, _) = self.laid(zones, &Told::default());
+            let [_, y, _, high] = keys[0].1;
+            room.frame.below = room.frame.below.max(f64::from(zones.height - y - high + cap::BELOW));
+        }
+        room
     }
 
     /// The key at this place of the screen.

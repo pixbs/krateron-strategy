@@ -392,7 +392,7 @@ fn side(sign: &str) -> i32 {
 
 /// How far the words stay away from the hexagon that leads to a page.
 fn corner(page: Option<Skill>) -> i32 {
-    if page.is_some() { 12 } else { 0 }
+    if page.is_some() { 20 } else { 0 }
 }
 
 /// Which galaxies are open, by their names.
