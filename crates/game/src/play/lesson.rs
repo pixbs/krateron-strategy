@@ -153,7 +153,7 @@ impl Lesson {
         let to = |fits: &dyn Fn(TileId, TileId) -> bool| matches!(command, Command::Move { from, to } if fits(from, to));
         match self {
             Lesson::Land => to(&|_, to| state.tiles[to].side != Some(PLAYER)),
-            Lesson::Unit => matches!(command, Command::Unit(_)),
+            Lesson::Unit => matches!(command, Command::Unit(_) | Command::Beyond { .. }),
             // `Lessons::done` asks this only after a unit was about to go dark.
             Lesson::Energy => command == Command::End && game.answers().dark.is_empty(),
             Lesson::Skills => matches!(command, Command::Learn(..)),

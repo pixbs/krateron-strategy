@@ -2,8 +2,8 @@
 
 use planet::build::marks::Marks;
 use rules::{
-    Command, Cover, Event, Forecast, Level, Purchase, Rank, Side, Skill, State, TileId, apply, campaign,
-    forecast, guard, needs, neighbours,
+    Command, Cover, Event, Forecast, Level, Purchase, Rank, Side, Skill, State, TileId, apply, beside,
+    campaign, forecast, guard, needs, neighbours,
 };
 
 use super::Play;
@@ -82,8 +82,20 @@ impl Hand {
     fn places(&self, game: &Match, what: Purchase) -> Vec<TileId> {
         let base = self.tile().filter(|at| game.state().tiles[*at].cover == Cover::Base);
         let holding = base.and_then(|at| game.answers().holding(at));
-        let fits = |at: &TileId| apply(game.state(), command(what, *at)).is_ok();
-        holding.map_or(Vec::new(), |h| h.realm.tiles.iter().copied().filter(fits).collect())
+        let Some(holding) = holding else { return Vec::new() };
+        let fits = |at: &TileId| apply(game.state(), self.order(game, what, *at)).is_ok();
+        let beyond = if what == Purchase::Unit { beside(game.state(), &holding.realm) } else { Vec::new() };
+        holding.realm.tiles.iter().copied().chain(beyond).filter(fits).collect()
+    }
+
+    /// The command that buys this for the tile. New land is paid by the chosen base.
+    fn order(&self, game: &Match, what: Purchase, at: TileId) -> Command {
+        match self.tile() {
+            Some(base) if what == Purchase::Unit && game.state().tiles[at].side.is_none() => {
+                Command::Beyond { base, at }
+            }
+            _ => command(what, at),
+        }
     }
 
     /// What a tap on one of these tiles buys. A base offers its unit at once, only not on itself: there a second tap
@@ -97,9 +109,22 @@ impl Hand {
 
     /// The state with this bought. On the chosen tile, or for a base on any tile that fits.
     pub fn bought(&self, game: &Match, what: Purchase) -> Option<State> {
-        let at = self.places(game, what).first().copied();
-        let on_base = at.and_then(|at| Some(apply(game.state(), command(what, at)).ok()?.0));
-        on_base.or_else(|| self.ghost(game, what))
+        let places = self.places(game, what);
+        let own = |at: &&TileId| game.state().tiles[**at].side.is_some();
+        let aim = self.aim.as_ref().filter(|at| places.contains(at));
+        // New land feeds the unit, own land may not.
+        let tries = match aim {
+            Some(at) => [Some(at), None],
+            None => [places.iter().find(own), places.iter().find(|at| !own(at))],
+        };
+        let next = tries
+            .into_iter()
+            .flatten()
+            .filter_map(|at| apply(game.state(), self.order(game, what, *at)).ok());
+        let dark = |state: &State| {
+            forecast(state).events.iter().filter(|event| matches!(event, Event::Dark { .. })).count()
+        };
+        next.map(|(next, _)| next).min_by_key(dark).or_else(|| self.ghost(game, what))
     }
 
     /// The state with this on the chosen tile, as long as the tile is not a base.
@@ -173,11 +198,14 @@ impl Hand {
         let (what, places) = self.offers(game);
         self.buying = None;
         if places.contains(&at) {
+            let command = self.order(game, what, at);
             if what == Purchase::Unit {
-                // Who buys a unit moves it next.
-                self.chosen = Some(Chosen::Unit(at));
+                // Who buys a unit moves it next, if it still can.
+                let new = apply(game.state(), command).ok().and_then(|(next, _)| next.tiles[at].unit);
+                self.chosen = new.filter(|unit| !unit.acted).map(|_| Chosen::Unit(at));
+                self.aim = None;
             }
-            return Some(command(what, at));
+            return Some(command);
         }
         if let Some((from, PLAYER, _)) = self.unit(game)
             && self.stops(game).contains(&at)
@@ -306,7 +334,11 @@ pub(crate) const SCENES: &[Scene] = &[
     // The same one, taken by rank 2, but too far from it.
     ("reach", || scene("red 6 38-42 63\nred rank2 41\nblue rank1 68", 5, false, chosen(Chosen::Unit(68)))),
     ("dear", || scene(RED, 1, false, chosen(Chosen::Tile(40)))),
-    ("base", || scene(RED, 9, true, chosen(Chosen::Tile(40)))),
+    // An own empty tile, own spires and nobody's land.
+    ("base", || {
+        let red = "red 6 38-42 63 73\nspires 41\nred rank1 38 39!\nred rank2 63";
+        scene(red, 9, false, chosen(Chosen::Tile(40)))
+    }),
     // The land is cut: two bases, each with its own ore.
     ("bases", || {
         scene(
@@ -357,6 +389,28 @@ mod tests {
         hand.go(&game, 40);
         assert_eq!(hand.buy(&game, Purchase::Unit), None);
         assert_eq!(hand.tap(&game, Some(40)), Some(Command::Unit(40)));
+    }
+
+    #[test]
+    fn a_base_sells_onto_new_land_even_when_its_own_is_full() {
+        let first = land("red 6 38-41\nspires 37\nred rank1 6! 38! 39! 40! 41!\nstore 40 9 0");
+        let game = Match::start(&Level { first, ..campaign().swap_remove(10) });
+        let state = game.state();
+        assert!(game.answers().useful.bases.contains(&40), "new land feeds its unit");
+        let mut hand = chosen(Chosen::Tile(40));
+        let places = hand.stops(&game);
+        assert!(
+            places.contains(&37) && places.iter().all(|at| state.tiles[*at].side.is_none()),
+            "{places:?}"
+        );
+        assert_eq!(hand.marks(&game).reach, places);
+        // It has moved, so nothing is in hand. Where spires stood it still can.
+        let snow = places.iter().copied().find(|at| state.tiles[*at].cover == Cover::Empty).unwrap();
+        assert_eq!(hand.tap(&game, Some(snow)), Some(Command::Beyond { base: 40, at: snow }));
+        assert_eq!(hand.chosen, None);
+        hand = chosen(Chosen::Tile(40));
+        assert_eq!(hand.tap(&game, Some(37)), Some(Command::Beyond { base: 40, at: 37 }));
+        assert_eq!(hand.chosen, Some(Chosen::Unit(37)));
     }
 
     #[test]

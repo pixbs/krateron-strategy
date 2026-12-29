@@ -156,7 +156,7 @@ All numbers here are pixels of the picture, unless they say otherwise. Names in 
 | `rubble` | here something was lost | no |
 | `energy-out` over a drill | it will stand still, for the energy does not last. Its own light is out, in a rival's turn too | flickers |
 | `energy-out` over a high tower | it stops nothing: the player's own once the turn has ended, a rival's now | flickers |
-| -1 and `energy` on night, as on a card | what spires on own land take each turn. Over those that grew since the last own turn, until the first own action, and over all of the chosen realm | no |
+| -1 and `energy` on night, as on a card | what spires on own land take each turn. Over those that grew since the last own turn, until the first own action, and over all of the realm of a chosen tile. Not while a base is chosen | no |
 
 **Marks on the ground**, near and on the whole planet:
 
@@ -224,7 +224,7 @@ Phone and desktop for each. Tablet: [turn](interface/turn-tablet.png).
 | Unit chosen [phone](interface/match-phone.png) [desktop](interface/match-desktop.png) | the chosen tile, where it can go, all else dark, locks, the plate, rank up with its price | a bright tile: goes there. Key: rank up. Guarded or too far: the plate says why. Anywhere else: nothing chosen |
 | Own empty tile chosen [phone](interface/build-phone.png) [desktop](interface/build-desktop.png) | the plate, up to three keys: tower, panels, drill | key: bought, it stands there at once. While one is held or under the pointer its ghost stands on the tile, tones "out", and the plate says what it does |
 | Own tower chosen | the plate, the tiles it guards bright, the key High tower | key: bought |
-| Base chosen, too dear [phone](interface/dear-phone.png) [desktop](interface/dear-desktop.png) | the plate, bright tiles if there is ore, the key Unit | a bright tile: a unit is bought there, and it is chosen at once. Key: it stays pressed, and the base is one of them too. The base again: nothing chosen. Too dear: the key shakes, the plate says what is missing |
+| Base chosen, too dear [phone](interface/dear-phone.png) [desktop](interface/dear-desktop.png) | the plate, bright tiles if there is ore, the key Unit | a bright tile: a unit is bought there, and it is chosen at once if it can still move. Key: it stays pressed, and the base is one of them too. The base again: nothing chosen. Too dear: the key shakes, the plate says what is missing |
 | A purchase leaves a unit dark [phone](interface/dark-phone.png) [desktop](interface/dark-desktop.png) | `dark` over each unit that will go, the plate says how many. Nothing chosen: the same | still allowed |
 | Nothing left to do [phone](interface/done-phone.png) [desktop](interface/done-desktop.png) | End turn is white, the row is empty | End turn |
 | The goal is met [phone](interface/goal-phone.png) [desktop](interface/goal-desktop.png) | the key Win, the only white one. End turn stays where it is. Own land lights up. The plate says so until the first own action, not again in this match: [two turns later](interface/goal-on-phone.png), [desktop](interface/goal-on-desktop.png) | Win: the match is won. End turn: plays on |
@@ -312,7 +312,8 @@ Everything the game writes. Short, small words, two short sentences at most. One
 | | Rank 2 | Takes rank 1, drills and bases. With towers known also: A tower stops it. |
 | | Rank 3 | Takes everything, with high towers known: Takes all but a high tower. Eats 2 energy and 1 ore. |
 | Own unit that is done | Rank 2 | Done for this turn. |
-| Own base | Base | Gives 1 ore and 1 energy a turn. Units come from here. |
+| Own base that can pay for a unit | Base | On your land it can still move. On new land it has moved. |
+| Own base that cannot | Base | Gives 1 ore and 1 energy a turn. Units come from here. |
 | Own empty tile | Empty land | Gives 1 energy a turn. With towers known also: A tower here guards the land beside it. |
 | Own panels, drill | Panels, Drill | Give 2 energy a turn. / Turns 3 energy into 2 ore a turn. |
 | Own tower | Tower, High tower | Stops rank 1 and 2, here and beside it. / Stops all, here and beside it. Needs 3 energy a turn. |

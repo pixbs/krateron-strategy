@@ -182,8 +182,7 @@ fn follow(game: &Match, random: &mut Random) -> Command {
         Command::Move { from, to } => ready.units.contains(&from) && gains(to),
         Command::Rank(at) => ready.units.contains(&at),
         Command::Learn(..) => true,
-        // The hand does not offer new land for a purchase yet.
-        Command::End | Command::Again(..) | Command::Beyond { .. } => false,
+        Command::End | Command::Again(..) => false,
         _ => !ready.bases.is_empty() && dark(&apply(state, command).unwrap().0) <= dark(state),
     });
     if commands.is_empty() { Command::End } else { random.pick(&commands) }

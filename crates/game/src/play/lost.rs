@@ -201,13 +201,13 @@ mod tests {
         let news = game.lost().grown.clone();
         assert!(!news.is_empty() && !news.contains(&41));
         assert_eq!(at(&game, &hand, "cost"), news);
-        // The whole realm says it once its base is chosen, news or not.
+        // The whole realm says it once a tile of it is chosen, news or not. Its base sells what clears them.
         let unit = game.answers().useful.units[0];
         let to = game.answers().ways(unit).unwrap().claim[0];
         game.send(Command::Move { from: unit, to }).unwrap();
         assert!(at(&game, &hand, "cost").is_empty());
-        let base = Hand { chosen: Some(Chosen::Tile(40)), ..Hand::default() };
-        assert!(at(&game, &base, "cost").contains(&41));
+        let cost = |tile| at(&game, &Hand { chosen: Some(Chosen::Tile(tile)), ..Hand::default() }, "cost");
+        assert!(cost(42).contains(&41) && cost(40).is_empty());
     }
 
     #[test]

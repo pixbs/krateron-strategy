@@ -9,7 +9,7 @@ use game::{Score, first_view};
 use rivals::Mind;
 use rules::{
     Command, Cover, Event, Free, Goal, Level, Logic, Purchase, Random, Rival, Side, Skill, State, TileId,
-    Useful, apply, forecast, galaxies, learnable, legal, neighbours, planets, realm, start, useful,
+    Useful, apply, forecast, galaxies, learnable, legal, neighbours, planets, realm, recruits, start, useful,
 };
 
 use crate::{Outcome, planet, screen};
@@ -781,8 +781,11 @@ fn for_goal(state: &State) -> Option<Command> {
     };
     let own = state.tiles.iter().filter_map(|tile| tile.unit).filter(|unit| unit.side == state.side).count();
     let legal = legal(state);
-    let units = (0..state.tiles.len()).filter(|&at| legal.contains(&Command::Unit(at)));
-    let unit = units.min_by_key(|&at| to_rival(state, at)).map(Command::Unit).filter(lives);
+    let units = legal.iter().filter_map(|&command| match command {
+        Command::Unit(at) | Command::Beyond { at, .. } => Some((to_rival(state, at), command)),
+        _ => None,
+    });
+    let unit = units.min_by_key(|&(steps, _)| steps).map(|(_, command)| command).filter(lives);
     let command = unit
         .filter(|_| own < UNITS)
         .or_else(|| legal.iter().copied().find(|c| matches!(c, Command::Learn(_, what) if *what == skill)))
@@ -856,19 +859,20 @@ fn of_unit(state: &State, at: TileId) -> Vec<Vec<Command>> {
 
 /// What the base can pay for that makes no more units go dark.
 fn of_base(state: &State, base: TileId) -> Vec<Vec<Command>> {
-    let tiles = realm(state, base).expect("a base has a realm").tiles;
+    let realm = realm(state, base).expect("a base has a realm");
     let dark = |state: &State| {
         forecast(state).events.iter().filter(|event| matches!(event, Event::Dark { .. })).count()
     };
     let (dark_now, legal) = (dark(state), legal(state));
-    let wishes: [fn(TileId) -> Command; 3] = [Command::Unit, Command::Panels, Command::Drill];
+    let good = |command: &Command| dark(&apply(state, *command).expect("the command is legal").0) <= dark_now;
+    let units = recruits(state, &realm, base).filter(|c| legal.contains(c)).filter(good).collect();
     let kind = |wish: fn(TileId) -> Command| {
-        let kind: Vec<Command> = tiles.iter().map(|&at| wish(at)).filter(|c| legal.contains(c)).collect();
+        let kind: Vec<Command> =
+            realm.tiles.iter().map(|&at| wish(at)).filter(|c| legal.contains(c)).collect();
         // Where in the realm a thing is bought changes nothing about its energy: one try is enough.
-        let good = |&first: &Command| dark(&apply(state, first).expect("the command is legal").0) <= dark_now;
         if kind.first().is_some_and(good) { kind } else { Vec::new() }
     };
-    wishes.map(kind).into()
+    vec![units, kind(Command::Panels), kind(Command::Drill)]
 }
 
 #[cfg(test)]

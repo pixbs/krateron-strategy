@@ -176,8 +176,9 @@ impl Save {
             if rules < 4 && find(&[], id).is_some() {
                 terms.races = races(&level);
             }
-            // With `rules 7` a new unit clears spires. Rivals are not in the text and buy otherwise too.
-            let lines = if rules < 7 { &[] } else { lines };
+            // With `rules 7` a new unit clears spires, with `rules 8` rivals buy onto new land. What they do is not in
+            // the text.
+            let lines = if rules < 8 { &[] } else { lines };
             self.playing = replay(Match::with(&level, terms), lines);
         } else if let Ok(state) = lines.join("\n").replace(GUARD, "").parse() {
             self.won.insert(level.id, state);
@@ -381,7 +382,7 @@ impl fmt::Display for Save {
         writeln!(f, "motion {}", self.settings.motion.map_or("system", word))?;
         writeln!(f, "rival {}", self.settings.rival)?;
         writeln!(f, "free {}", self.free.number())?;
-        writeln!(f, "rules 7")?;
+        writeln!(f, "rules 8")?;
         writeln!(f, "map 2")?;
         if !self.open.is_empty() {
             writeln!(f, "open{}", self.open.iter().map(|id| format!(" {id}")).collect::<String>())?;
@@ -548,8 +549,8 @@ mod tests {
             "Guard is no skill any more"
         );
         for id in [16, 31, 4110001] {
-            assert_eq!(kept(&format!("rules 6\nmatch {id}"), ""), 0, "a new unit left spires standing");
-            assert_eq!(kept(&format!("rules 7\nmatch {id}"), ""), 1);
+            assert_eq!(kept(&format!("rules 7\nmatch {id}"), ""), 0, "rivals did not buy onto new land");
+            assert_eq!(kept(&format!("rules 8\nmatch {id}"), ""), 1);
         }
     }
 
@@ -568,7 +569,7 @@ mod tests {
             assert!(game.terms().hard && game.terms().found == Some(vec![Skill::Rank2]), "{}", planet.title);
             assert_eq!(game.races(), races(planet), "{}", planet.title);
             assert_eq!((old.best[&31], old.hard[&31], old.found()), (90, 80, vec![Skill::Rank2]));
-            assert_eq!(read(7, planet.id).playing.unwrap().kept().len(), 1, "{}", planet.title);
+            assert_eq!(read(8, planet.id).playing.unwrap().kept().len(), 1, "{}", planet.title);
         }
     }
 

@@ -341,7 +341,7 @@ impl Teach {
     pub fn right(&mut self, heard: &mut BTreeSet<String>, command: Command) {
         match command {
             Command::Learn(..) => drop(heard.insert(Moment::Skill.word().into())),
-            Command::Unit { .. } => drop(heard.insert(Moment::Ore.word().into())),
+            Command::Unit(_) | Command::Beyond { .. } => drop(heard.insert(Moment::Ore.word().into())),
             _ => {}
         }
         (self.fresh, self.shown, self.quiet, self.wrong, self.missed) = (false, false, 0.0, 0, None);
