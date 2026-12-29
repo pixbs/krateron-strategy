@@ -1,5 +1,6 @@
 //! The border to the phone apps: numbers in, numbers out, no generated glue. What both phones need
-//! stands here, the calls of one system in a file of its own. All calls come from one thread.
+//! stands here, the calls of one system in a file of its own. All calls come from one thread, but for a song:
+//! another thread may ask for one, with a text of its own.
 
 mod android;
 mod ios;
@@ -18,6 +19,7 @@ thread_local! {
     static SHELL: RefCell<Option<Shell>> = const { RefCell::new(None) };
     /// Text crosses here, in both directions.
     static TEXT: RefCell<Vec<u8>> = const { RefCell::new(Vec::new()) };
+    static SONG: RefCell<Vec<i16>> = const { RefCell::new(Vec::new()) };
 }
 
 fn with<T: Default>(work: impl FnOnce(&mut Shell) -> T) -> T {
@@ -30,6 +32,11 @@ fn input(input: Input) {
 
 fn text() -> String {
     TEXT.with_borrow(|buffer| String::from_utf8_lossy(buffer).into_owned())
+}
+
+/// Makes the song named in the buffer. An unknown name makes none, and gives the room of the last one back.
+fn song() {
+    SONG.set(music::named(&text()).unwrap_or_default());
 }
 
 fn begin(game: Game) {

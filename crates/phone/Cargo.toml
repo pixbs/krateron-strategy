@@ -10,6 +10,7 @@ crate-type = ["cdylib"]
 
 [dependencies]
 game.workspace = true
+music.workspace = true
 
 [lints]
 workspace = true

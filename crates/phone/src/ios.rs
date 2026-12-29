@@ -3,7 +3,7 @@
 
 use game::{Input, Screen};
 
-use crate::{TEXT, input, with};
+use crate::{SONG, TEXT, input, with};
 
 fn hand_over(text: String) -> *const u8 {
     TEXT.with_borrow_mut(|buffer| {
@@ -106,6 +106,17 @@ extern "C" fn game_sounds() -> *const u8 {
 #[unsafe(no_mangle)]
 extern "C" fn game_music() -> *const u8 {
     hand_over(with(|shell| shell.output.song_text()))
+}
+
+#[unsafe(no_mangle)]
+extern "C" fn game_song() -> *const i16 {
+    crate::song();
+    SONG.with_borrow(|song| song.as_ptr())
+}
+
+#[unsafe(no_mangle)]
+extern "C" fn game_song_length() -> usize {
+    SONG.with_borrow(Vec::len)
 }
 
 #[unsafe(no_mangle)]

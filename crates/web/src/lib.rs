@@ -15,6 +15,7 @@ struct Shell {
 thread_local! {
     static SHELL: RefCell<Option<Shell>> = const { RefCell::new(None) };
     static TEXT: RefCell<Vec<u8>> = const { RefCell::new(Vec::new()) };
+    static SONG: RefCell<Vec<i16>> = const { RefCell::new(Vec::new()) };
 }
 
 fn with<T: Default>(work: impl FnOnce(&mut Shell) -> T) -> T {
@@ -45,6 +46,24 @@ pub extern "C" fn text(length: usize) -> *mut u8 {
 #[unsafe(no_mangle)]
 pub extern "C" fn text_length() -> usize {
     TEXT.with_borrow(Vec::len)
+}
+
+/// Makes the song named in the buffer: 16 bit, 32,000 samples a second, left and right in turn, one round long. It takes
+/// a moment and touches nothing of the game, so a worker with a program of its own may call it. An unknown name makes
+/// none, and gives the room of the last one back.
+#[unsafe(no_mangle)]
+pub extern "C" fn song() -> *const i16 {
+    let name = TEXT.with_borrow(|buffer| String::from_utf8_lossy(buffer).into_owned());
+    SONG.with_borrow_mut(|song| {
+        *song = music::named(&name).unwrap_or_default();
+        song.as_ptr()
+    })
+}
+
+/// Samples of the song, those of both sides counted.
+#[unsafe(no_mangle)]
+pub extern "C" fn song_length() -> usize {
+    SONG.with_borrow(Vec::len)
 }
 
 /// Starts the game with the saved text in the buffer.
