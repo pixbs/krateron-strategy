@@ -56,7 +56,7 @@ pub fn broken(text: &str, room: i32, big: bool) -> (&str, Option<&str>) {
 }
 
 /// The rows of a text in small letters: broken at blanks where it is wider than `room`, and at every `|`.
-fn split(text: &str, room: i32) -> Vec<&str> {
+pub fn split(text: &str, room: i32) -> Vec<&str> {
     let mut rows = Vec::new();
     for part in text.split('|') {
         let (mut from, mut to) = (0, 0);

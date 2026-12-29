@@ -51,12 +51,15 @@ impl Flight {
 /// Everything in its place on this screen.
 pub(crate) struct Space {
     upright: bool,
+    /// A name that is wider stands in two rows.
+    pub name: i32,
     /// What the keys and the words leave free: left, top, width, height.
     pub window: [i32; 4],
     middle: [f64; 2],
     /// The radii of the outermost orbit.
     field: [f64; 2],
-    /// The radius of a planet that is near.
+    /// The middle and the radius of a planet that is near.
+    pub stands: [i32; 2],
     pub grand: f64,
     small: f64,
     suns: Vec<[f64; 2]>,
@@ -100,8 +103,9 @@ fn soft(part: f64) -> f64 {
 
 impl Space {
     /// `low`: where the words begin that stand below an upright map.
-    pub fn new(zones: &Zones, low: i32) -> Self {
+    pub fn new(zones: &Zones, low: i32, stands: [i32; 2], grand: f64) -> Self {
         let upright = zones.upright;
+        let narrow = upright && !zones.low();
         let window = if upright {
             let top = zones.top + 20;
             [0, top, zones.width, low - top]
@@ -110,16 +114,34 @@ impl Space {
         };
         let [left, top, width, height] = window.map(f64::from);
         // A name of two rows and a score stand below the lowest planet, one row and a score where there is width.
-        let (mut wide, mut high) = (width / 2. - 28., height / 2. - if upright { 66. } else { 48. });
+        let (mut wide, mut high) = (
+            width / 2. - 28.,
+            height / 2.
+                - if narrow {
+                    66.
+                } else if upright {
+                    63.
+                } else {
+                    48.
+                },
+        );
         high = high.min(wide * 1.4);
         wide = wide.min(high * 3.);
         let mut new = Self {
             upright,
+            name: if narrow {
+                60
+            } else if upright {
+                90
+            } else {
+                i32::MAX
+            },
             window,
             middle: [left + width / 2., top + height / 2.],
             field: [wide, high],
-            grand: (width * 0.37).min((height - 70.) * 0.44),
-            small: if upright && !zones.low() { 10. } else { 8. },
+            stands,
+            grand,
+            small: if narrow { 10. } else { 8. },
             suns: Vec::new(),
             all: Camera { at: [0.; 2], zoom: 0.1 },
             orbits: planets().iter().map(|_| [0.6, 0.]).collect(),
@@ -148,7 +170,7 @@ impl Space {
             let before = ranks[..galaxy].iter().filter(|one| **one == rank).count() as f64;
             // One alone stands aside, so that the line does not run through its name.
             let aside = match beside(rank) {
-                1 if self.upright => 0.6 * [-1., 1.][rank % 2],
+                1 if self.upright => (if self.name < 90 { 0.6 } else { 0.5 }) * [-1., 1.][rank % 2],
                 all => before - (all as f64 - 1.) / 2.,
             };
             let (far, aside) = (rank as f64 * APART, aside * across / zoom);
@@ -204,7 +226,9 @@ impl Space {
             At::Galaxies => self.all,
             At::Sun(galaxy) => Camera { at: self.suns[galaxy], zoom: 1. },
             At::Planet(planet) => {
-                Camera { at: self.planet(planet, seconds), zoom: self.grand / self.size(planet) }
+                let (at, zoom) = (self.planet(planet, seconds), self.grand / self.size(planet));
+                let aside = |i: usize| (f64::from(self.stands[i]) - self.middle[i]) / zoom;
+                Camera { at: [at[0] - aside(0), at[1] - aside(1)], zoom }
             }
         }
     }
@@ -231,11 +255,6 @@ impl Space {
 
     pub fn is_upright(&self) -> bool {
         self.upright
-    }
-
-    /// The pixel where stands what one looks at.
-    pub fn middle(&self) -> [i32; 2] {
-        self.middle.map(|far| far.round() as i32)
     }
 
     /// The pixel where this place is seen.
@@ -363,7 +382,7 @@ mod tests {
         for (width, height) in [(780, 1688), (640, 1136), (1640, 2360), (1440, 900), (2796, 1290)] {
             let density = if width == 1440 { 1. } else { 2.5 };
             let zones = Zones::new(&Screen { width, height, density, covered: [0.; 4] });
-            let space = Space::new(&zones, zones.height - 100);
+            let space = Space::new(&zones, zones.height - 100, [100; 2], 80.);
             let all = space.stand(At::Galaxies, 0.);
             let seen: Vec<_> = space.suns.iter().map(|sun| space.seen(&all, *sun)).collect();
             for (i, [x, y]) in seen.iter().enumerate() {
