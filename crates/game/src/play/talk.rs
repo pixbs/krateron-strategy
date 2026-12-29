@@ -1,6 +1,7 @@
 //! Who speaks in a match. While somebody does, no sign hops and only he can be pressed.
 
 use kit::{Picture, Tone};
+use planet::View;
 use rules::{
     Command, Cover, Figure, Level, Mood, Rank, Say, Side, Store, Tile, TileId, Unit, neighbours, planets,
 };
@@ -27,14 +28,18 @@ pub(crate) struct Speech {
     pub keys: Vec<String>,
     /// One sheet after the other.
     pub pages: Vec<Say>,
-    /// Where they look.
-    pub at: TileId,
+    /// Where they look with each of them, if it speaks of something on the planet.
+    pub at: Vec<Option<TileId>>,
 }
 
 #[derive(Default)]
 pub(crate) struct Talk {
     speech: Option<Speech>,
     page: usize,
+    /// Where the planet stood before he came.
+    from: Option<View>,
+    /// The planet has not turned yet for this page.
+    turns_to: bool,
     /// Who comes.
     turns: Turns,
     /// The finger that came down while he stood there, and whether it came down on Skip.
@@ -54,7 +59,7 @@ impl Talk {
 
     /// What he speaks of now.
     pub fn is_about(&self, tile: TileId) -> bool {
-        self.speech.as_ref().is_some_and(|speech| speech.at == tile)
+        self.speech.as_ref().is_some_and(|speech| speech.at[self.page] == Some(tile))
     }
 
     /// Every input of the match: he does not come while a finger is down, for it would never be seen to lift.
@@ -73,21 +78,39 @@ impl Talk {
         !self.fingers.is_empty()
     }
 
-    /// He comes, and the planet turns if what he speaks of would lie under him or out of sight.
     pub fn begin(&mut self, speech: Speech, stage: &mut Stage, zones: &Zones) {
-        let [left, top, right, low] = free(&speech, zones);
-        let lies = |[x, y]: [i32; 2]| (left..right).contains(&x) && (top..low).contains(&y);
-        if stage.at(speech.at, 0.0).is_some_and(lies) {
-            stage.turn_to(speech.at);
-        } else {
-            stage.bring(speech.at, [left, top, right, low]);
-        }
         (self.speech, self.page, self.held, self.turns) = (Some(speech), 0, None, Turns::default());
+        self.from = Some(stage.heads());
+        self.turns_to = true;
+        self.look(stage, zones);
+    }
+
+    /// The planet turns if what he speaks of now would lie under him or out of sight.
+    pub fn look(&mut self, stage: &mut Stage, zones: &Zones) {
+        if !std::mem::take(&mut self.turns_to) {
+            return;
+        }
+        let Some(speech) = &self.speech else { return };
+        let Some(at) = speech.at[self.page] else { return };
+        let [left, top, right, low] = free(&speech.pages[..=self.page], zones);
+        let lies = |[x, y]: [i32; 2]| (left..right).contains(&x) && (top..low).contains(&y);
+        if stage.at(at, 0.0).is_some_and(lies) {
+            stage.turn_to(at);
+        } else {
+            stage.bring(at, [left, top, right, low]);
+        }
     }
 
     /// The match began anew: nothing of what he spoke of is there.
     pub fn stop(&mut self) {
         self.speech = None;
+    }
+
+    /// All is said: the planet goes back to where it was.
+    pub fn free(&mut self, stage: &mut Stage) {
+        if let Some(from) = self.from.take() {
+            stage.fly(from);
+        }
     }
 
     /// Goes on by some seconds. True if it has to be drawn anew.
@@ -130,6 +153,7 @@ impl Talk {
         if let Some(next) = pages.get(self.page + 1) {
             self.turns.go_on(&pages[self.page], next);
             self.page += 1;
+            self.turns_to = true;
             return None;
         }
         self.speech.take()
@@ -178,19 +202,16 @@ impl Talk {
     }
 }
 
-/// What they leave free: left, top, right and lower edge for the middle of a tile. Two who stand opposite leave the
-/// middle, on a narrow screen what the first one does.
-fn free(speech: &Speech, zones: &Zones) -> [i32; 4] {
-    let pages = &speech.pages;
-    let low = pages.iter().map(|say| Sheet::new(zones, &say.words).top).min().unwrap_or(zones.height);
-    let beside = |[left, right]: [i32; 2], until: usize| {
-        let [from, to] = figure::free(zones, figure::is_right(&pages[..until]));
-        [left.max(from), right.min(to)]
-    };
-    let sides = (1..=pages.len()).fold([ASIDE, zones.width - ASIDE], beside);
-    let [left, right] =
-        if sides[1] - sides[0] < ASIDE { beside([ASIDE, zones.width - ASIDE], 1) } else { sides };
-    [left, zones.top + 3 * ASIDE, right, low - ASIDE / 2]
+/// What the one who says the last of these leaves free: left, top, right and lower edge for the middle of a tile.
+fn free(says: &[Say], zones: &Zones) -> [i32; 4] {
+    let low = says.last().map_or(zones.height, |say| Sheet::new(zones, &say.words).top);
+    let [left, right] = figure::free(zones, figure::is_right(says));
+    [left + ASIDE, zones.top + 3 * ASIDE, right - ASIDE, low - ASIDE]
+}
+
+/// Where a tile and what stands around it lie free above a plate.
+pub(super) fn above(zones: &Zones, plate: i32) -> [i32; 4] {
+    [ASIDE, zones.top + 3 * ASIDE, zones.width - ASIDE, plate - 3 * ASIDE]
 }
 
 /// A planet of the map after its first turn, in which blue does this.
@@ -225,8 +246,13 @@ fn astray(level: &Level) -> [TileId; 2] {
 
 /// The first planet, but these begin.
 fn tale(says: &[(Figure, Mood, &str)]) -> Play {
-    let say =
-        |&(who, mood, words): &_| Say { moment: "start".into(), who, mood, words: str::to_owned(words) };
+    let say = |&(who, mood, words): &_| Say {
+        moment: "start".into(),
+        who,
+        mood,
+        about: None,
+        words: str::to_owned(words),
+    };
     let level = find(&[], 31).expect("a planet of the map").clone();
     let level = Level { says: says.iter().map(say).collect(), ..level };
     Play::new(Begin::Tale(Box::new(level)), Hand::default())
@@ -327,6 +353,7 @@ pub(crate) const SCENES: &[Scene] = &[
 mod tests {
     use super::*;
     use crate::Screen;
+    use crate::play::hud::Press;
 
     const PHONE: Screen = Screen { width: 780, height: 1688, density: 2.0, covered: [47.0, 0.0, 34.0, 0.0] };
     const LYING: Screen = Screen { width: 1688, height: 780, density: 2.0, covered: [0.0, 47.0, 21.0, 47.0] };
@@ -339,9 +366,14 @@ mod tests {
                 moment: "start".into(),
                 who: Figure::GUIDE,
                 mood: Mood::Calm,
+                about: None,
                 words: words.repeat(9),
             };
-            let speech = super::Speech { keys: Vec::new(), pages: vec![page("One. "), page("Two. ")], at: 0 };
+            let speech = super::Speech {
+                keys: Vec::new(),
+                pages: vec![page("One. "), page("Two. ")],
+                at: vec![None; 2],
+            };
             let mut talk = Talk { speech: Some(speech), ..Talk::default() };
             talk.step(&mut Output::default(), 1.0, still);
             for tap in 0..taps {
@@ -358,12 +390,14 @@ mod tests {
             moment: "start".into(),
             who: Figure::GUIDE,
             mood: Mood::Calm,
+            about: None,
             words: words.into(),
         };
         let mut shared = Shared { screen: PHONE, still: true, ..Shared::new(None) };
         let zones = Zones::new(&PHONE);
         for (page, gone) in [(0, true), (1, false)] {
-            let speech = super::Speech { keys: Vec::new(), pages: vec![say("One."), say("Two.")], at: 0 };
+            let speech =
+                super::Speech { keys: Vec::new(), pages: vec![say("One."), say("Two.")], at: vec![None; 2] };
             let mut talk = Talk { speech: Some(speech.clone()), page, ..Talk::default() };
             let names: Vec<_> = talk.controls(&zones).into_iter().map(|control| control.name).collect();
             assert_eq!(names.contains(&"Skip".into()), gone);
@@ -381,15 +415,30 @@ mod tests {
     fn what_he_speaks_of_stands_free() {
         for screen in [PHONE, LYING, DESKTOP] {
             let zones = Zones::new(&screen);
-            for planet in [31, 32, 34, 45] {
+            for planet in [31, 32, 33, 47, 45] {
                 let mut shared = Shared { screen, still: true, ..Shared::new(None) };
                 let mut play = Play::start(planet, false);
                 play.frame(&mut shared, 0.0, &mut screen.picture());
-                let speech = play.talk.speech.as_ref().expect("he begins");
-                let [x, y] = play.stage.as_ref().unwrap().at(speech.at, 0.0).expect("it is in sight");
-                let [left, top, right, low] = free(speech, &zones);
-                let lies = (left - 1..=right).contains(&x) && (top - 1..=low).contains(&y);
-                assert!(lies, "planet {planet}, {screen:?}: {x}, {y} in {:?}", free(speech, &zones));
+                let speech = play.talk.speech.clone().expect("he begins");
+                for (page, at) in speech.at.iter().enumerate() {
+                    play.frame(&mut shared, 0.1, &mut screen.picture());
+                    if let Some(at) = at {
+                        let [x, y] = play.stage.as_ref().unwrap().at(*at, 0.0).expect("it is in sight");
+                        let [left, top, right, low] = free(&speech.pages[..=page], &zones);
+                        let lies = (left - 1..=right).contains(&x) && (top - 1..=low).contains(&y);
+                        let free = [left, top, right, low];
+                        assert!(lies, "planet {planet}, {page}, {screen:?}: {x}, {y} in {free:?}");
+                    }
+                    play.input(&mut shared, Input::Key(Key::Accept));
+                }
+                play.frame(&mut shared, 0.1, &mut screen.picture());
+                play.frame(&mut shared, 0.1, &mut screen.picture());
+                let game = shared.save.playing.as_ref().unwrap();
+                let place = play.lessons.place(&zones, play.view(game).low(&zones));
+                if let (Some([_, top, ..]), [Some(Press::Go(at)), _]) = (place, play.lessons.leads()) {
+                    let [_, y] = play.stage.as_ref().unwrap().at(at, 0.0).expect("it is in sight");
+                    assert!(!zones.upright || y < top, "planet {planet}, {screen:?}: under the lesson");
+                }
             }
         }
     }

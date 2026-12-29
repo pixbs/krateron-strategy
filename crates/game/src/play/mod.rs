@@ -77,6 +77,8 @@ pub(crate) struct Play {
     sky: Sky,
     /// The player has tapped since the turn began: the goal and what was lost no longer show themselves.
     tapped: bool,
+    /// The goal of this match was on the plate.
+    aimed: bool,
     /// For what the player does.
     ear: Ear,
     /// Somebody has won.
@@ -149,6 +151,7 @@ impl Play {
             watch: None,
             sky: Sky::default(),
             tapped,
+            aimed: false,
             ear: Ear::default(),
             ending: None,
             ghost: None,
@@ -204,7 +207,7 @@ impl Play {
         self.talk = Default::default();
         self.ending = None;
         self.watch = None;
-        self.tapped = false;
+        (self.tapped, self.aimed) = (false, false);
         self.fled.clear();
         self.stop();
     }
@@ -803,14 +806,20 @@ impl Place for Play {
                 self.teach.heard(shared, speech);
                 return self.hand(shared, Some(at));
             }
-            if let Some(speech) = self.talk.input(shared, &zones, input) {
+            let said = self.talk.input(shared, &zones, input);
+            if let Some(stage) = &mut self.stage {
+                self.talk.look(stage, &zones);
+            }
+            if let Some(speech) = said {
                 self.changed = true;
                 // A tap on what he speaks of ends his last word and chooses it.
                 let on = |at: &TileId| beside && self.under(shared, &zones, input) == Some(*at);
-                let at = Some(speech.at).filter(on);
+                let at = speech.at.last().copied().flatten().filter(on);
                 self.teach.heard(shared, speech);
                 if at.is_some() {
                     self.hand(shared, at);
+                } else if let Some(stage) = &mut self.stage {
+                    self.talk.free(stage);
                 }
             }
             return;
@@ -922,6 +931,16 @@ impl Place for Play {
         let calm = !paused && !watches && !self.waits && !self.covered() && self.moving.is_none();
         if calm && game.state().side == PLAYER {
             fresh |= self.lessons.look(game, &shared.save);
+            // The goal comes first, the lesson after it.
+            if !self.tapped && game.kept().is_empty() && !std::mem::replace(&mut self.aimed, true) {
+                self.line.goal(line::goal(game));
+            }
+            let place = self.lessons.place(&zones, self.view(game).low(&zones)).filter(|_| zones.upright);
+            if let (Some([_, top, ..]), Some(stage)) = (place, &mut self.stage)
+                && let Some(at) = self.lessons.turns_to()
+            {
+                stage.bring(at, talk::above(&zones, top));
+            }
         }
         if !paused {
             fresh |= self.tree.step(game, &zones, seconds, still);

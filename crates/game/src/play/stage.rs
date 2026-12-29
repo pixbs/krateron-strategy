@@ -653,13 +653,13 @@ impl Stage {
         self.stale = true;
     }
 
-    /// The planet turns by the least that brings the middle of this tile into a part of the picture: left, top, right
-    /// and lower edge.
+    /// The planet turns by the least that brings the middle of this tile into a part of the picture, or as near to it as
+    /// it gets: left, top, right and lower edge.
     pub fn bring(&mut self, id: TileId, [left, top, right, low]: [i32; 4]) {
         let Some(room) = self.room else { return };
-        let (up, from) = (self.globe.up(self.places[id]), self.control.view());
+        let (up, from) = (self.globe.up(self.places[id]), self.heads());
         let radius = radius(self.n) as f32;
-        let fits = |view: &View| {
+        let misses = |view: &View| {
             let camera = Camera::new(*view, radius, room.frame, None);
             let way = up * radius - camera.eye;
             let near = -camera.focal / way.dot(camera.toward);
@@ -667,16 +667,28 @@ impl Stage {
             let y = camera.height as f32 / 2. - way.dot(camera.up) * near - camera.shift;
             let (x, y) = (x as i32 + room.x, y as i32 + room.y);
             let faces = up.dot(way.unit()) < -0.4;
-            faces && (left..right).contains(&x) && (top..low).contains(&y)
+            faces.then_some((x - x.clamp(left, right - 1)).abs() + (y - y.clamp(top, low - 1)).abs())
         };
-        let mut ways: Vec<[i32; 2]> = (-20..=20).flat_map(|i| (-20..=20).map(move |j| [i, j])).collect();
+        let mut ways: Vec<[i32; 2]> = (-60..=60).flat_map(|i| (-30..=30).map(move |j| [i, j])).collect();
         ways.sort_by_key(|[i, j]| i * i + j * j);
         let view = |[i, j]: [i32; 2]| {
             let lon = (from.lon + f64::from(i) * 3. + 180.).rem_euclid(360.) - 180.;
             self.control.bound(View { lon, lat: from.lat + f64::from(j) * 3., ..from })
         };
-        let to = ways.into_iter().map(view).find(fits).unwrap_or_else(|| self.control.facing(up, from.zoom));
+        let seen = ways.into_iter().map(view).filter_map(|view| Some((misses(&view)?, view)));
+        let to = seen.min_by_key(|(misses, _)| *misses);
+        let to = to.map_or_else(|| self.control.facing(up, from.zoom), |(_, view)| view);
         (self.untouched, self.stale) = (false, true);
+        self.control.fly(to);
+    }
+
+    /// The view it comes to rest at.
+    pub fn heads(&self) -> View {
+        self.control.heads()
+    }
+
+    pub fn fly(&mut self, to: View) {
+        self.stale = true;
         self.control.fly(to);
     }
 

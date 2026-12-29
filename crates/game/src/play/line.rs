@@ -44,6 +44,9 @@ impl Words {
     }
 }
 
+/// So long the goal stands there at the start, if no tap comes: long enough to read it twice.
+const GOAL: f64 = 5.0;
+
 /// The answer to a tap. It goes with the next one.
 struct Note {
     words: Words,
@@ -68,6 +71,11 @@ impl Line {
     /// The last tap had this answer, or none.
     pub fn answer(&mut self, answer: Option<(Words, bool)>) {
         self.note = answer.map(|(words, stays)| Note { words, left: (!stays).then_some(STAYS) });
+    }
+
+    /// What wins, before anything else.
+    pub fn goal(&mut self, words: Words) {
+        self.note = Some(Note { words, left: Some(GOAL) });
     }
 
     pub fn note(&self) -> Option<Words> {

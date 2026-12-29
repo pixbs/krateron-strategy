@@ -210,6 +210,7 @@ mod tests {
             moment: "start".into(),
             who,
             mood: Mood::Calm,
+            about: None,
             words: String::new(),
         });
         let sides: Vec<_> = (1..=says.len()).map(|until| is_right(&says[..until])).collect();

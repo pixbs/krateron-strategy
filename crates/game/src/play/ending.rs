@@ -978,6 +978,7 @@ fn said(ending: Ending, moment: &str, lines: &[(Figure, Mood, &str)]) -> Ending 
         moment: moment.to_owned(),
         who,
         mood,
+        about: None,
         words: words.to_owned(),
     };
     Ending { says: lines.iter().map(say).collect(), ..ending }
@@ -1148,6 +1149,7 @@ mod tests {
             moment: moment.into(),
             who: Figure::Machine,
             mood: Mood::Calm,
+            about: None,
             words: words.into(),
         };
         let says = vec![say("loss", "Come again."), say("win", "It is enough."), say("win", "Lights off.")];
@@ -1244,6 +1246,7 @@ mod tests {
                     moment: "win".into(),
                     who: Figure::GUIDE,
                     mood: Mood::Glad,
+                    about: None,
                     words: words.into(),
                 })
                 .into(),

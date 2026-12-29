@@ -6,7 +6,7 @@ use std::sync::OnceLock;
 use crate::random::Random;
 use crate::skill::Skill;
 use crate::state::{Cover, Side, State, Store};
-use crate::text::{Mistake, blank, lines, named, number, read_line, side, store};
+use crate::text::{COVERS, Mistake, blank, lines, named, number, read_line, side, store};
 
 /// How a rival thinks.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
@@ -94,6 +94,8 @@ pub struct Say {
     pub moment: String,
     pub who: Figure,
     pub mood: Mood,
+    /// What of a rival he speaks of, if it is that.
+    pub about: Option<Cover>,
     pub words: String,
 }
 
@@ -382,11 +384,15 @@ fn read_level_line(level: &mut Level, stock: &mut [Store; 4], words: &[&str]) ->
     Ok(())
 }
 
-/// `hood calm: Psst.`, or only words.
+/// `hood calm: Psst.`, `ring calm drill: Their drill.`, or only words.
 fn say(moment: &str, words: &[&str]) -> Result<Say, String> {
-    let (who, mood, words) = match words {
+    let (who, mood, about, words) = match words {
         [who, mood, words @ ..] if mood.ends_with(':') => {
-            (named(&FIGURES, who)?, named(&MOODS, mood.trim_end_matches(':'))?, words)
+            (named(&FIGURES, who)?, named(&MOODS, mood.trim_end_matches(':'))?, None, words)
+        }
+        [who, mood, about, words @ ..] if about.ends_with(':') && named(&FIGURES, who).is_ok() => {
+            let about = named(&COVERS, about.trim_end_matches(':'))?;
+            (named(&FIGURES, who)?, named(&MOODS, mood)?, Some(about), words)
         }
         _ => {
             let mood = match moment {
@@ -399,13 +405,13 @@ fn say(moment: &str, words: &[&str]) -> Result<Say, String> {
                 "warn" | "count" => Mood::Alarm,
                 _ => Mood::Calm,
             };
-            (Figure::GUIDE, mood, words)
+            (Figure::GUIDE, mood, None, words)
         }
     };
     if matches!(moment, "warn" | "count" | "hold") && !who.is_guide() {
         return Err(format!("only ring speaks at `{moment}`"));
     }
-    Ok(Say { moment: moment.into(), who, mood, words: words.join(" ") })
+    Ok(Say { moment: moment.into(), who, mood, about, words: words.join(" ") })
 }
 
 /// Gives every base its store.

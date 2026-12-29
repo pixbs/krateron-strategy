@@ -58,7 +58,7 @@ How they are drawn: `docs/interface.md`, "Marks on the ground". Picture: [phone]
 | All land is his | | The match is won with the last tile, no button is needed |
 | A rival's thing tapped | Its lines and the tiles it can reach in his colour, all else dark. Own units it can take show a target | Its name, and which rank takes it. If a unit of the player has that rank but cannot do it now: that it is too far away or done |
 | The rival's turn | The camera goes to each move. A line from start to end. Changed tiles flash once | The rival's colour owns the edge of the screen. The only key is Faster. 8 seconds at most |
-| The match begins | | After the ring has spoken the line says the goal and how far one is, until the first tap |
+| The match begins | | After the ring has spoken the line says the goal and how far one is, until the first tap. Where a lesson waits it takes the place after 5 s |
 | Something was lost | It breaks apart. A mark stays until the player acts. The tiles a rival took have a wide border in his colour until the first tap | No key. The plate says at once what is gone, who took it and with which rank, and which units had no energy. If a rival wins soon or the land is cut, that comes first, the losses with the next tap. They stay until the first own action. A tap on a marked tile says what stood there and who took it |
 | A rival holds enough land | | A line in his colour lies across the bar, counted from his end, for as long as he holds it. The ring says each turn how many are left. In free play the line does |
 | The player holds enough land | | The line: hold it for 2 more turns. The first time the ring says what to do |
@@ -331,7 +331,7 @@ The ring is a ring of light on a stand, and its voice is the wave in it. Eight m
 | `hold` | the own land is enough and has to be held. `{more}` is filled in |
 | `founds` | land of a rival without a base has founded one by itself for the first time |
 | `poor` | 12 energy or more in the store and 3 more a turn, 5 ore or less, and a drill can be built or learnt. Not where energy wins |
-| `warn` | a rival lacks two tiles or less, where the goal has not to be held |
+| `warn` | a rival lacks two tiles or less, where the goal has not to be held, and a unit can take one of his now |
 | `win` | on the screen of the end, at the first win |
 | `loss` | on the screen of the end, one line of the rival, then the advice. It stands at the top of the galaxy's file |
 
@@ -390,7 +390,7 @@ Shown when a planet is won: [phone](interface/win-phone.png), [desktop](interfac
 | `checked` | at the top of a galaxy's file: its planets are finished, the bots test them in `cargo x check` |
 | `gives tower` | what the win gives, if anything: a skill, or `free`, `size6`, `rivals3`, `sharp3`, `end` |
 | `card <text>` | what the map says. `\|` breaks the line |
-| `say <moment> <who> <mood>: <text>` | who: `ring`, `hood`, `machine`, `officer`, `ticket` (the officer behind a counter), `lady`, `commander`. Moods: `calm`, `glad`, `low`, `thinking`, `surprised`, `worried`, `angry`, `alarm`. Without both it is the ring. Several of one moment follow each other. `say begin` and `say loss` stand at the top of a galaxy's file |
+| `say <moment> <who> <mood>: <text>` | who: `ring`, `hood`, `machine`, `officer`, `ticket` (the officer behind a counter), `lady`, `commander`. Moods: `calm`, `glad`, `low`, `thinking`, `surprised`, `worried`, `angry`, `alarm`. Without both it is the ring. `ring calm drill: <text>`: he speaks of the nearest `base`, `drill`, `panels`, `tower` or `high` of a rival, and the planet shows it. Several of one moment follow each other. `say begin` and `say loss` stand at the top of a galaxy's file |
 | `par 13` | the good number of turns, `hard par 15` where hard has another |
 | `coins 1` | for the win. Hard is always 1 more |
 | `was 4` | a level of 1.1. Who has won it has won this planet. The list stands under "The planets" |
