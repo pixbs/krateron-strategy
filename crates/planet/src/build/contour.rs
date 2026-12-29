@@ -23,8 +23,8 @@ pub type Height = (f64, f64);
 type Key = [u64; 3];
 /// The two ends of an edge of the net, and which of the lines that cross it.
 type Crossing = (Key, Key, i64);
-/// From one crossing to the next: where it ends, both its ends.
-type Piece = (Crossing, [Point3; 2]);
+/// From one crossing to the next: where it ends, both its ends, on which line.
+type Piece = (Crossing, [Point3; 2], i64);
 
 /// Points of a rim about evenly apart, and how much of it each stands for.
 pub fn even(rim: &[Bend], radius: f64) -> Vec<(Point3, f64)> {
@@ -61,16 +61,64 @@ fn root(v: f64) -> f64 {
     low
 }
 
-/// Each line with what is higher to its left; the ends of a closed one are the same point.
-pub fn contours(
-    world: &World,
-    ids: &[usize],
-    net: Net,
-    height: impl Fn(Point3) -> Height,
-) -> Vec<Vec<Point3>> {
+/// A line, with what is higher to its left; the ends of a closed one are the same point. `level`: which one it begins
+/// as.
+pub struct Line {
+    pub level: i64,
+    pub points: Vec<Point3>,
+}
+
+pub fn contours(world: &World, ids: &[usize], net: Net, height: impl Fn(Point3) -> Height) -> Vec<Line> {
     let mut next: HashMap<Crossing, Piece> = HashMap::new();
     each(world, ids, net, height, |_, corners| cut(corners, &mut next));
     chain(next)
+}
+
+/// The ground between the lines, in small pieces: on which tile, above how many lines. `round`: so much higher it is
+/// once around the planet.
+pub fn steps(
+    world: &World,
+    ids: &[usize],
+    net: Net,
+    height: impl Fn(Point3) -> f64,
+    round: f64,
+    mut draw: impl FnMut(&Tile, i64, &[Point3]),
+) {
+    each(
+        world,
+        ids,
+        net,
+        |u| (height(u), 0.),
+        |tile, corners| {
+            let base = corners[0].1.0;
+            let full = corners.map(|(u, (high, _))| (u, high - round * ((high - base) / round).round()));
+            let (low, top) =
+                full.iter().fold((f64::MAX, f64::MIN), |(low, top), v| (low.min(v.1), top.max(v.1)));
+            for level in low.floor() as i64..=(top.ceil() as i64 - 1).max(low.floor() as i64) {
+                let above = part(&full, level as f64, 1.);
+                let piece = part(&above, (level + 1) as f64, -1.);
+                if piece.len() > 2 {
+                    draw(tile, level, &piece.iter().map(|(u, _)| *u).collect::<Vec<_>>());
+                }
+            }
+        },
+    );
+}
+
+/// What of a shape lies above a line, or below it.
+fn part(shape: &[(Point3, f64)], line: f64, side: f64) -> Vec<(Point3, f64)> {
+    let mut out = Vec::new();
+    for (k, &(a, p)) in shape.iter().enumerate() {
+        let (b, q) = shape[(k + 1) % shape.len()];
+        let [p_in, q_in] = [p, q].map(|v| side * (v - line) >= 0.);
+        if p_in {
+            out.push((a, p));
+        }
+        if p_in != q_in {
+            out.push((unit(lerp(a, b, (line - p) / (q - p))), line));
+        }
+    }
+    out
 }
 
 /// Small triangles over some tiles, each counter-clockwise, with the heights of their corners.
@@ -137,7 +185,7 @@ fn cut(corners: [(Point3, Height); 3], next: &mut HashMap<Crossing, Piece>) {
             if other { to = Some(end) } else { from = Some(end) }
         }
         if let (Some((start, a)), Some((end, b))) = (from, to) {
-            next.insert(start, (end, [a, b]));
+            next.insert(start, (end, [a, b], level));
         }
     }
 }
@@ -150,8 +198,8 @@ fn crossing(one: (Point3, f64), other: (Point3, f64), level: i64) -> (Crossing, 
     ((key(a), key(b), count), unit(lerp(a, b, t)))
 }
 
-fn chain(mut next: HashMap<Crossing, Piece>) -> Vec<Vec<Point3>> {
-    let ends: std::collections::HashSet<Crossing> = next.values().map(|(end, _)| *end).collect();
+fn chain(mut next: HashMap<Crossing, Piece>) -> Vec<Line> {
+    let ends: std::collections::HashSet<Crossing> = next.values().map(|(end, ..)| *end).collect();
     let mut starts: Vec<Crossing> = next.keys().copied().collect();
     // open lines first, from their start; the order is the same every time
     starts.sort_unstable_by_key(|start| (ends.contains(start), *start));
@@ -159,7 +207,8 @@ fn chain(mut next: HashMap<Crossing, Piece>) -> Vec<Vec<Point3>> {
     for start in starts {
         let mut at = start;
         let mut line = Vec::new();
-        while let Some((end, [a, b])) = next.remove(&at) {
+        let level = next.get(&at).map_or(0, |piece| piece.2);
+        while let Some((end, [a, b], _)) = next.remove(&at) {
             if line.is_empty() {
                 line.push(a);
             }
@@ -167,7 +216,7 @@ fn chain(mut next: HashMap<Crossing, Piece>) -> Vec<Vec<Point3>> {
             at = end;
         }
         if line.len() > 1 {
-            all.push(line);
+            all.push(Line { level, points: line });
         }
     }
     all

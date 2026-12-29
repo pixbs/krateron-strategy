@@ -154,6 +154,8 @@ const LIES: f64 = 0.1;
 const CROWN: f64 = 2.2;
 /// So much may be missing until he has room.
 const TIGHT: f64 = 0.3;
+/// The top of a rock leans no more than this, its walls do.
+const LEAN: f64 = 0.5;
 /// On what is so low he stands.
 const STEP: f64 = 1.3;
 /// So far he goes to the side, in how large steps, and the ways he may go.
@@ -183,9 +185,11 @@ pub fn settle(world: &mut World, ground: &Mesh) {
     }
     for (id, things) in things {
         let mut free = squad(world, id);
+        let rock = world.home == Home::Sand && world.sites[id].kind == Kind::Spires;
         for k in 0..free.len() {
             let room = ROOM[world.sites[id].race as usize];
-            free[k] = nearest(&world.tiles[id].outline, world.home, &things, room, free[k], &free[..k]);
+            free[k] =
+                nearest(&world.tiles[id].outline, (world.home, rock), &things, room, free[k], &free[..k]);
         }
         world.sites[id].squad = Some(free);
     }
@@ -202,7 +206,7 @@ struct Thing {
 
 fn nearest(
     outline: &[Point2],
-    home: Home,
+    (home, rock): (Home, bool),
     things: &[Thing],
     room: &[(Point2, f64)],
     feet: Feet,
@@ -220,7 +224,11 @@ fn nearest(
     // Under a crown he walks: on the planets of the races only what stands on the ground is in his way. A mushroom is too
     // low for that.
     let crowns = !matches!(home, Home::Ice | Home::Moss);
-    let stands = |thing: &&Thing| thing.high > STEP && !(crowns && thing.low >= CROWN);
+    // On a rock he stands on one of its layers: only the walls between them are in his way.
+    let stands = |thing: &&Thing| match rock {
+        true => thing.high > thing.low + LEAN,
+        false => thing.high > STEP && !(crowns && thing.low >= CROWN),
+    };
     let walls: Vec<&Thing> = things.iter().filter(stands).collect();
     let lacks = |p: Point2, most: f64| {
         let border = sides(outline).map(|(a, b)| cross2(sub(b, a), sub(p, a)) / length(sub(b, a)) - INSIDE);
@@ -256,7 +264,8 @@ fn nearest(
     // Between two turns of the shell's skin that are too close for him he would sink in: there he stands on them.
     let climbs = home == Home::Pearl && best.1 > TIGHT;
     let [x, y] = if climbs { [x, y] } else { best.0 };
-    let under = things.iter().filter(|top| (climbs || top.high <= STEP) && gap(&top.outline, [x, y]) < BOOT);
+    let under =
+        things.iter().filter(|top| (climbs || rock || top.high <= STEP) && gap(&top.outline, [x, y]) < BOOT);
     Feet { at: [x, y, under.map(|top| top.high).fold(0., f64::max)], ..feet }
 }
 

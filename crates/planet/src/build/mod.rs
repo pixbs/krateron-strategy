@@ -5,6 +5,7 @@ mod caps;
 pub mod chance;
 pub mod city;
 mod contour;
+mod dunes;
 mod flow;
 pub mod homes;
 pub mod land;
@@ -23,6 +24,7 @@ pub mod spires;
 pub mod ticks;
 pub mod tower;
 pub mod units;
+mod wind;
 pub mod world;
 
 use std::ops::Range;

@@ -260,9 +260,18 @@ fn no_figure_stands_in_a_wall() {
     }
 }
 
-/// Where its turns are too close he stands on them.
+/// Where the turns of the skin are too close he stands on them.
 #[test]
 fn nobody_sinks_into_the_skin_of_a_grove() {
+    sinks(Home::Pearl, Race::Shell);
+}
+
+#[test]
+fn a_squad_stands_on_the_rock() {
+    sinks(Home::Sand, Race::Fortress);
+}
+
+fn sinks(home: Home, race: Race) {
     let tiles = sphere(4);
     let mut wood = vec![40];
     for rank in [1, 3, 1, 3, 1, 3] {
@@ -272,7 +281,7 @@ fn nobody_sinks_into_the_skin_of_a_grove() {
             false => Stand { kind: Kind::Empty, side: 0, unit: None },
         };
         let stands: Vec<Stand> = (0..tiles.len()).map(stand).collect();
-        let mut world = World { home: Home::Pearl, ..World::of(4, &stands, [Race::Shell; 4]) };
+        let mut world = World { home, ..World::of(4, &stands, [race; 4]) };
         let (mut grove, mut top) = (Maker::default(), Maker::default());
         spires::spires(&world, &mut grove);
         settle(&mut world, &grove.mesh);

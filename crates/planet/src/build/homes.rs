@@ -1,6 +1,7 @@
 //! The planets of the five races: their ground, shores, water and what grows there. That of ice is in `land`, `sea`
 //! and `spires`. Basalt is one form all over, the hexagon column. So is each of these, and each has its own file:
-//! `pearl` the skin that winds, `caps` the lid on a foot. Nothing on them is strewn by chance, and what stands up is a body, seen from everywhere.
+//! `pearl` the skin that winds, `caps` the lid on a foot, `dunes` the layer and the ridge. Nothing on them is strewn by
+//! chance, and what stands up is a body, seen from everywhere.
 //! A race whose planet is not drawn yet has the ground of ice.
 
 use std::f64::consts::FRAC_PI_3;
@@ -11,7 +12,7 @@ use super::materials::Stuff;
 use super::mesh::{Maker, Stroke, Top};
 use super::sphere::{Point2, Point3, SEA, Tile, add, area, inset, length, lerp, mul, sub, unit, within};
 use super::world::World;
-use super::{caps, land, pearl, sea};
+use super::{caps, dunes, land, pearl, sea};
 use crate::maths::{cos, sin};
 use crate::{Colour, Home, Only};
 
@@ -24,6 +25,10 @@ pub fn land(world: &World, maker: &mut Maker) {
     match world.home {
         Home::Pearl => pearl::land(world, maker),
         Home::Moss => plain(world, maker),
+        Home::Sand => {
+            plain(world, maker);
+            dunes::land(world, maker);
+        }
         _ => land::land(world, maker),
     }
 }
@@ -33,6 +38,7 @@ pub fn water(world: &World, maker: &mut Maker) -> Vec<bool> {
     match world.home {
         Home::Pearl => pearl::water(world, maker),
         Home::Moss => caps::water(world, maker),
+        Home::Sand => dunes::water(world, maker),
         _ => return sea::sea(world, maker),
     }
     vec![false; world.tiles.len()]
@@ -43,6 +49,7 @@ pub fn wood(world: &World, ids: &[usize], maker: &mut Maker) -> bool {
     match world.home {
         Home::Pearl => pearl::wood(world, ids, maker),
         Home::Moss => caps::wood(world, ids, maker),
+        Home::Sand => dunes::wood(world, ids, maker),
         _ => return false,
     }
     true
@@ -62,9 +69,13 @@ fn plain(world: &World, maker: &mut Maker) {
 /// The wall below side k of a tile: layers that run on at one height around the whole land. First those of a wall that
 /// looks right, then those of one that looks left. How deep each begins.
 fn cliff(home: Home, maker: &mut Maker, tile: &Tile, k: usize) {
-    use Stuff::{OfDusk, OfPale, OfSteel};
+    use Stuff::{OfDusk, OfGlacier, OfNight, OfPale, OfShade, OfSteel};
     let [lit, dark]: [&[(f64, Stuff)]; 2] = match home {
         Home::Moss => [&[(0., OfPale), (1.1, OfDusk)], &[(0., OfSteel), (1.1, OfDusk)]],
+        Home::Sand => [
+            &[(0., OfGlacier), (0.8, OfShade), (1.3, OfSteel), (2.1, OfShade)],
+            &[(0., OfShade), (0.8, OfNight)],
+        ],
         _ => [&[], &[]],
     };
     let (a, b) = side(tile, k);
