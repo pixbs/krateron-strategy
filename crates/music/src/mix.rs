@@ -106,12 +106,13 @@ impl Desk {
         {
             let mut power = 0.0;
             for (left, right) in left.iter_mut().zip(&mut *right) {
-                for (side, sample) in [left, right].into_iter().enumerate() {
-                    let x = self.low.pass(side, *sample);
-                    *sample = self.before * (x + self.lift * self.high.pass(side, x));
-                    let heard = self.ear[0].pass(side, *sample);
-                    power += self.ear[1].pass(side, heard).powi(2);
-                }
+                let x = self.low.pass([*left, *right]);
+                let high = self.high.pass(x);
+                let out = [0, 1].map(|side| self.before * (x[side] + self.lift * high[side]));
+                [*left, *right] = out;
+                let first = self.ear[0].pass(out);
+                let heard = self.ear[1].pass(first);
+                power += heard[0] * heard[0] + heard[1] * heard[1];
             }
             let level = -0.691
                 + 10.0 / std::f32::consts::LN_10 * f64::from(power / MOMENT as f32 + 1e-12).ln() as f32;

@@ -115,7 +115,7 @@ pub fn shape(out: &mut [f32], curve: &dyn Fn(f32) -> f32) {
 
 /// A slow line of chance between about -1 and 1, with a new aim every `every` seconds.
 pub fn wander(chance: &mut Chance, seconds: f32, every: f32) -> impl Fn(f32) -> f32 + use<> {
-    let aims: Vec<f32> = (0..(seconds / every) as usize + 4).map(|_| 0.6 * chance.normal() as f32).collect();
+    let aims: Vec<f32> = (0..(seconds / every) as usize + 4).map(|_| 0.6 * chance.normal()).collect();
     move |t| {
         let (at, part) = ((t / every) as usize, (t / every).fract());
         let part = part * part * (3.0 - 2.0 * part);
@@ -190,18 +190,47 @@ impl Filter {
         })
     }
 
-    /// Over a whole sound.
+    /// Over a whole sound with one side.
     #[inline(never)]
     pub fn over(mut self, sound: &mut [f32]) {
-        sound.iter_mut().for_each(|sample| *sample = self.pass(0, *sample));
+        self.along(sound);
     }
 
+    /// Over a sound with one side that comes in parts.
+    pub fn along(&mut self, sound: &mut [f32]) {
+        let ([b0, b1, b2, a1, a2], [[mut one, _], [mut two, _]]) = (self.by, self.held);
+        for sample in sound {
+            let x = *sample;
+            *sample = b0 * x + one;
+            // The next sample waits for as little as possible: only for `one`.
+            (one, two) = ((b1 * x + two) - a1 * one, b2 * x - a2 * one);
+        }
+        self.held = [[one, 0.0], [two, 0.0]];
+    }
+
+    /// Over a sound with one side that comes in parts, and through another filter after it: both work at the same time.
+    pub fn both(&mut self, other: &mut Filter, sound: &mut [f32]) {
+        let ([b0, b1, b2, a1, a2], [[mut one, _], [mut two, _]]) = (self.by, self.held);
+        let ([d0, d1, d2, c1, c2], [[mut three, _], [mut four, _]]) = (other.by, other.held);
+        for sample in sound {
+            let x = *sample;
+            let y = b0 * x + one;
+            (one, two) = ((b1 * x + two) - a1 * one, b2 * x - a2 * one);
+            *sample = d0 * y + three;
+            (three, four) = ((d1 * y + four) - c1 * three, d2 * y - c2 * three);
+        }
+        self.held = [[one, 0.0], [two, 0.0]];
+        other.held = [[three, 0.0], [four, 0.0]];
+    }
+
+    /// The next sample of both sides.
     #[inline]
-    pub fn pass(&mut self, side: usize, x: f32) -> f32 {
-        let ([b0, b1, b2, a1, a2], [one, two]) = (self.by, self.held[side]);
-        let y = b0 * x + one;
-        // The next sample waits for as little as possible: only for `one`.
-        self.held[side] = [(b1 * x + two) - a1 * one, b2 * x - a2 * one];
-        y
+    pub fn pass(&mut self, x: [f32; 2]) -> [f32; 2] {
+        let ([b0, b1, b2, a1, a2], [one, two]) = (self.by, self.held);
+        self.held = [
+            std::array::from_fn(|side| (b1 * x[side] + two[side]) - a1 * one[side]),
+            std::array::from_fn(|side| b2 * x[side] - a2 * one[side]),
+        ];
+        std::array::from_fn(|side| b0 * x[side] + one[side])
     }
 }

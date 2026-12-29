@@ -112,7 +112,7 @@ fn stone(kind: &Kind, chance: &mut Chance) -> Vec<f32> {
         (13.3, 0.07, 18.0, 2.0f32),
     ] {
         // Its two lowest tones are pure.
-        let off = 2.5 * chance.normal() as f32;
+        let off = 2.5 * chance.normal();
         let height = freq * ratio * if ratio > 2.0 { cents(off) } else { 1.0 };
         if height < 14_000.0 {
             let start = chance.from(0.0, 0.6);
@@ -166,16 +166,17 @@ fn breath(kind: &Kind, chance: &mut Chance) -> Vec<f32> {
     out
 }
 
-/// What lies above the breath, much softer.
+/// What lies above the breath, much softer. Half of it is made and then heard backwards, on the other side the other way
+/// round: nobody can tell, and it is a quarter of the work.
 fn halo(kind: &Kind, chance: &mut Chance) -> Sound {
-    let mut out = chance.air(kind.seconds, 500.0, 3_000.0);
-    out.iter_mut().for_each(|sample| *sample *= 0.12);
+    let half = kind.seconds / 2.0;
+    let mut there = chance.air(half, 500.0, 3_000.0);
+    there.iter_mut().for_each(|sample| *sample *= 0.12);
     for (order, share) in [(2.0, 0.35), (3.0, 0.12)] {
-        add(&mut out, &pipe(kind.freq * order, kind.seconds, chance), share);
+        add(&mut there, &pipe(kind.freq * order, half, chance), share);
     }
-    // Backwards it is as strong and yet another: that saves half the work.
-    let mut sides = vec![out.clone(), out];
-    sides[1].reverse();
+    let back: Vec<f32> = there.iter().rev().copied().collect();
+    let mut sides = vec![[&there[..], &back].concat(), [&back[..], &there].concat()];
     sides.iter_mut().for_each(|side| blown(side, kind));
     sides
 }
@@ -379,7 +380,7 @@ fn harp(kind: &Kind, chance: &mut Chance) -> Vec<f32> {
 fn horn(kind: &Kind, chance: &mut Chance) -> Vec<f32> {
     let all = kind.seconds + 0.25;
     let line = wander(chance, all, 0.16);
-    let off = 2.0 * chance.normal() as f32;
+    let off = 2.0 * chance.normal();
     // How far it has turned: it finds its note from below, and does not hold it quite still.
     let mut turn = silence(all);
     turn.fill(kind.freq / RATE as f32);

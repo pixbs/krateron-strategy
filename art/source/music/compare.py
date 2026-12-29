@@ -105,8 +105,7 @@ class Approved:
     def __init__(self, name, song, list):
         self.song, (*_, self.kinds, self.notes) = song, list
         # `starts` looks 20 dB down. In Orbit 10: there the soft part of the wind is another chance, and as loud as that.
-        deep, limit = (10, 3.5) if name == "orbit" else (20, self.LIMITS["starts"])
-        self.deep, self.limits = 10 ** (deep / 10), self.LIMITS | {"starts": limit}
+        self.deep = 10 if name == "orbit" else 100
         self.thirds = thirds(*picture(song))
         self.starts = starts(song, self.notes, self.kinds)
 
@@ -161,7 +160,7 @@ def found(approved, list, song):
         faults = approved.faults(read(path.with_suffix(".wav")))
         path.unlink()
         path.with_suffix(".wav").unlink()
-        return what, any(faults[name] > limit for name, limit in approved.limits.items())
+        return what, any(faults[name] > limit for name, limit in approved.LIMITS.items())
 
     with ThreadPoolExecutor(6) as pool:
         return [*pool.map(lambda job: one(job[0], *job[1]), enumerate(planted(list)))]
@@ -178,7 +177,7 @@ if __name__ == "__main__":
         game(song)
         made, approved = read(LOOK / f"{song}.wav"), Approved(song, read(path), notes)
         numbers = dict(zip(limits, alone(song, *notes[2:4]).max(axis=0))) | approved.faults(made) | {"measure": minded(made, path)}
-        fine = all(numbers[name] <= limit for name, limit in (limits | approved.limits).items())
+        fine = all(numbers[name] <= limit for name, limit in limits.items())
         print(f"{song:10}" + "".join(f"{numbers[name]:10.2f}" for name in limits) + ("   passes" if fine else "   FAILS"))
         good &= fine
         if "--faults" in sys.argv:

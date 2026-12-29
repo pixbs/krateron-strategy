@@ -39,7 +39,11 @@ impl Chance {
 
     fn next(&mut self) -> u64 {
         self.state = self.state.wrapping_mul(Chance::BY).wrapping_add(self.step);
-        ((self.state >> 64) as u64 ^ self.state as u64).rotate_right((self.state >> 122) as u32)
+        Chance::bits(self.state)
+    }
+
+    fn bits(state: u128) -> u64 {
+        ((state >> 64) as u64 ^ state as u64).rotate_right((state >> 122) as u32)
     }
 
     /// From 0 to 1.
@@ -62,13 +66,37 @@ impl Chance {
     }
 
     /// Around 0, mostly within 1: the ziggurat of Marsaglia and Tsang.
-    pub fn normal(&mut self) -> f64 {
+    pub fn normal(&mut self) -> f32 {
+        let mut one = [0.0];
+        self.normals(&mut one);
+        one[0]
+    }
+
+    fn normals(&mut self, out: &mut [f32]) {
         let steps = &*STEPS;
+        // The state is held here and not in memory: nearly all the time goes into these few lines.
+        let mut state = self.state;
+        for out in out {
+            state = state.wrapping_mul(Chance::BY).wrapping_add(self.step);
+            let (step, size, x) = Step::of(steps, Chance::bits(state));
+            *out = if size < step.sure {
+                x as f32
+            } else {
+                self.state = state;
+                let x = self.edge(steps);
+                state = self.state;
+                x as f32
+            };
+        }
+        self.state = state;
+    }
+
+    /// One number in a hundred lies at the edge of its step.
+    #[cold]
+    fn edge(&mut self, steps: &[Step; 256]) -> f64 {
+        let mut bits = Chance::bits(self.state);
         loop {
-            let bits = self.next();
-            let (step, size) = (&steps[(bits & 0xff) as usize], (bits >> 9 & ((1 << 52) - 1)) as i64);
-            // Its sign is a bit like the others: nothing to decide.
-            let x = f64::from_bits((size as f64 * step.wide).to_bits() | (bits >> 8 & 1) << 63);
+            let (step, size, x) = Step::of(steps, bits);
             if size < step.sure {
                 return x;
             }
@@ -84,6 +112,7 @@ impl Chance {
             if (step.above - step.high) * self.even() + step.high < (-0.5 * x * x).exp() {
                 return x;
             }
+            bits = self.next();
         }
     }
 
@@ -94,23 +123,40 @@ impl Chance {
 
     /// Noise that went through filters, which are made for `WRITTEN`.
     pub fn noise<const N: usize>(&mut self, seconds: f32, mut filters: [Filter; N]) -> Vec<f32> {
+        const PART: usize = 256;
         let mut left = (f64::from(seconds) * WRITTEN as f64 + 1e-3) as usize;
-        let mut next = || {
-            if left == 0 {
-                return 0.0;
-            }
-            left -= 1;
-            filters.iter_mut().fold(self.normal() as f32, |sample, filter| filter.pass(0, sample))
-        };
         let mut out = silence(seconds);
-        let mut near = [0.0, 0.0, next(), next(), next(), next(), next()];
-        // Where three samples were are two now: one as it is, one between the next two, found from six around it.
-        for out in out.as_chunks_mut::<2>().0 {
-            let ends = 3.0 * (near[1] + near[6]) - 25.0 * (near[2] + near[5]);
-            *out = [near[2], (ends + 150.0 * (near[3] + near[4])) / 256.0];
-            near = [near[3], near[4], near[5], near[6], next(), next(), next()];
+        // The last five samples of the part before, and those of this one.
+        let mut then = [0.0; 5 + 3 * PART];
+        let first = left.min(3);
+        self.normals(&mut then[2 + 3 * PART..][..first]);
+        through(&mut filters, &mut then[2 + 3 * PART..][..first]);
+        left -= first;
+        for out in out.chunks_mut(2 * PART) {
+            then.copy_within(3 * PART.., 0);
+            let new = &mut then[5..];
+            let drawn = left.min(new.len());
+            left -= drawn;
+            self.normals(&mut new[..drawn]);
+            new[drawn..].fill(0.0);
+            through(&mut filters, &mut new[..drawn]);
+            // Where three samples were are two now: one as it is, one between the next two, found from six around it.
+            for (out, near) in out.as_chunks_mut::<2>().0.iter_mut().zip(then.windows(7).step_by(3)) {
+                let ends = 3.0 * (near[1] + near[6]) - 25.0 * (near[2] + near[5]);
+                *out = [near[2], (ends + 150.0 * (near[3] + near[4])) / 256.0];
+            }
         }
         out
+    }
+}
+
+fn through(filters: &mut [Filter], sound: &mut [f32]) {
+    for pair in filters.chunks_mut(2) {
+        match pair {
+            [one, two] => one.both(two, sound),
+            [one] => one.along(sound),
+            _ => {}
+        }
     }
 }
 
@@ -126,6 +172,14 @@ struct Step {
     high: f64,
     /// How high the step above it is.
     above: f64,
+}
+
+impl Step {
+    /// The step in which a number lies, where in it, and the number. Its sign is a bit like the others: nothing to decide.
+    fn of(steps: &[Step; 256], bits: u64) -> (&Step, i64, f64) {
+        let (step, size) = (&steps[(bits & 0xff) as usize], (bits >> 9 & ((1 << 52) - 1)) as i64);
+        (step, size, f64::from_bits((size as f64 * step.wide).to_bits() | (bits >> 8 & 1) << 63))
+    }
 }
 
 static STEPS: LazyLock<[Step; 256]> = LazyLock::new(|| {

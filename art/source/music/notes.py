@@ -88,13 +88,14 @@ def original(chances, who, step, height, length, a, b, row, drawn=0):
             return instruments.dull(sound, b * 100) if b else sound
         case "breath" | "halo" as name:
             # `breath` in two parts: the air around its tone, for one side, and what lies above it, which nobody can tell apart.
+            pipe = lambda freq, size: (lambda air: air / air.std())(instruments.noise(rng, size, freq * 0.87, freq * 1.13))
             t = instruments.clock(seconds)
-            pipe = lambda freq: (lambda air: air / air.std())(instruments.noise(rng, t.size, freq * 0.87, freq * 1.13))
             if name == "breath":
-                out = pipe(freq)
+                out = pipe(freq, t.size)
             else:
-                out = 0.12 * instruments.noise(rng, t.size, 500, 3_000) + 0.35 * pipe(2 * freq) + 0.12 * pipe(3 * freq)
-                out = np.stack([out, out[::-1]])
+                half = (t.size + 1) // 2
+                there = 0.12 * instruments.noise(rng, half, 500, 3_000) + 0.35 * pipe(2 * freq, half) + 0.12 * pipe(3 * freq, half)
+                out = np.stack([np.append(there, there[::-1]), np.append(there[::-1], there)])[:, : t.size]
             return out * instruments.swell(t, a / 10, seconds - b / 10, b / 10)
         case "hush":
             return instruments.hush(rng, seconds)
