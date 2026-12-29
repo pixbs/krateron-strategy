@@ -373,7 +373,7 @@ impl Stance {
 
 /// How strong the wind is, and the moment of its wave in which all cloth stands.
 const GUST: f64 = 0.8;
-const MOMENT: f64 = 1.5;
+const MOMENT: f64 = 4.2;
 
 /// The wave that runs along cloth. The clothes have their light and shade by it.
 pub(super) fn wave([f, l, up]: Point3) -> f64 {

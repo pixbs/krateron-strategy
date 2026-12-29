@@ -35,8 +35,8 @@ const TOWER: [Place; 3] = [(3.5, -6.5, 0.), (6.5, 0.5, 30.), (-4.5, -5.5, -30.)]
 /// behind a figure if it can be. The test in `tests/units.rs` says when one stands in a wall.
 const BASES: [[Place; 3]; 6] = [
     [(4., -7., 16.), (-1.5, -7.5, 30.), (-6., -6.5, -60.)],
-    [(1.5, -8., 0.), (-4., -7.5, -46.), (-7., -2.5, -60.)],
-    [(-5.5, -6., -60.), (-8.5, 0., 30.), (-3., 8.5, 16.)],
+    [(1.5, -8., 0.), (-4., -7.5, -46.), (-7.4, -3., -60.)],
+    [(-6., -6.8, -60.), (-8.5, 0., 30.), (-3., 8.5, 16.)],
     [(-0.5, -7.5, 46.), (-5.5, -7., -60.), (5.5, -5.5, 16.)],
     [(1.5, -8.5, -16.), (-4.5, -7., -60.), (6., -4., 16.)],
     [(4., -6.5, 0.), (-2., -6.5, 16.), (6.5, 2.5, 46.)],
@@ -58,7 +58,7 @@ const DRILLS: [[Place; 3]; 11] = [
 /// The only layout of the five others.
 const RACES: [[Place; 3]; 5] = [
     [(3., -7.5, 0.), (-1.5, -4., 16.), (6., -2.5, -16.)],
-    [(2.5, -6.5, 0.), (-3.5, -7.5, -46.), (-3., -1.5, -60.)],
+    [(2.5, -6.5, 0.), (-3.5, -7.5, -46.), (-3.6, -2., -60.)],
     [(-1.5, -7.5, -30.), (4., -6.5, 16.), (8., -1., 46.)],
     [(0.7, -7.2, 0.), (5.9, -4., 30.), (-6.3, -4., -60.)],
     [(2., -8., -16.), (-4., -7., -46.), (2., -3., 0.)],
@@ -116,8 +116,16 @@ pub fn squad(world: &World, id: usize) -> [Feet; 3] {
     })
 }
 
-/// Pixels forward and to the left, and a radius: what of a figure must not be in a wall. His mantle, spear and shield.
-const ROOM: [(Point2, f64); 4] = [([0., 0.], 5.4), ([3.2, -7.2], 1.8), ([4.6, 1.], 2.), ([4.6, 5.2], 2.6)];
+/// Pixels forward and to the left, and a radius: what of a figure of each race must not be in a wall. His body, then what
+/// he holds.
+const ROOM: [&[(Point2, f64)]; 6] = [
+    &[([0., 0.], 5.4), ([3.2, -7.2], 1.8), ([4.6, 1.], 2.), ([4.6, 5.2], 2.6)],
+    &[([-1.1, 0.], 4.8), ([2.6, 6.2], 2.)],
+    &[([0., 0.], 7.)],
+    &[([-0.5, 0.], 5.4), ([-1., 5.], 2.4), ([3.2, -7.2], 1.8), ([5., 2.2], 4.4)],
+    &[([0., 0.], 4.8), ([5., 7.], 2.4), ([3.2, -7.4], 2.4)],
+    &[([-0.4, 0.], 5.4), ([3.6, -5.4], 2.), ([4., 3.], 2.), ([4.1, 7.4], 2.)],
+];
 /// Between the feet of two figures, and from there to the border of the tile.
 const APART: f64 = 3.6;
 const INSIDE: f64 = 1.7;
@@ -150,13 +158,20 @@ pub fn settle(world: &mut World, ground: &Mesh) {
     for (id, things) in things {
         let mut free = squad(world, id);
         for k in 0..free.len() {
-            free[k] = nearest(&world.tiles[id].outline, &things, free[k], &free[..k]);
+            let room = ROOM[world.sites[id].race as usize];
+            free[k] = nearest(&world.tiles[id].outline, &things, room, free[k], &free[..k]);
         }
         world.sites[id].squad = Some(free);
     }
 }
 
-fn nearest(outline: &[Point2], things: &[(Vec<Point2>, f64)], feet: Feet, others: &[Feet]) -> Feet {
+fn nearest(
+    outline: &[Point2],
+    things: &[(Vec<Point2>, f64)],
+    room: &[(Point2, f64)],
+    feet: Feet,
+    others: &[Feet],
+) -> Feet {
     let [x, y, _] = feet.at;
     let places = (0..=FAR).flat_map(|far| {
         (0..if far == 0 { 1 } else { WAYS }).map(move |way| {
@@ -169,9 +184,11 @@ fn nearest(outline: &[Point2], things: &[(Vec<Point2>, f64)], feet: Feet, others
     let lacks = |p: Point2| {
         let border = sides(outline).map(|(a, b)| cross2(sub(b, a), sub(p, a)) / length(sub(b, a)) - INSIDE);
         let apart = others.iter().map(|other| length(sub(p, [other.at[0], other.at[1]])) - APART);
-        let round = ROOM.map(|(at, r)| (add(p, mul(ahead(turned(at, feet.turned)), PIXEL[0])), r * PIXEL[0]));
+        let part =
+            |(at, r): &(Point2, f64)| (add(p, mul(ahead(turned(*at, feet.turned)), PIXEL[0])), r * PIXEL[0]);
+        let round: Vec<_> = room.iter().map(part).collect();
         let walls = things.iter().filter(|(_, high)| *high > STEP);
-        let walls = walls.flat_map(|(wall, _)| round.map(|(p, r)| gap(wall, p) - r));
+        let walls = walls.flat_map(|(wall, _)| round.iter().map(|(p, r)| gap(wall, *p) - r));
         -border.chain(apart).chain(walls).fold(0., f64::min)
     };
     let mut best = ([x, y], f64::INFINITY);
@@ -292,6 +309,7 @@ fn folded(stuff: Stuff, points: &[(Point3, f64)]) -> Stuff {
     let mid = mul(points.iter().map(|(p, _)| *p).fold([0.; 3], add), 1. / points.len() as f64);
     match (stuff, sin(wave(mid))) {
         (Stuff::Light, _) => Stuff::Blaze,
+        (Stuff::Black, _) => Stuff::Lining,
         (Stuff::Mail, high) => {
             if high > 0.5 {
                 Stuff::DarkCrest

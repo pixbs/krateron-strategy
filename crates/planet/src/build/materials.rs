@@ -214,4 +214,6 @@ table! {
     /// The same of dark cloth, which has two.
     DarkCrest: fold(Steel, Steel),
     DarkFold: fold(Dusk, Dusk),
+    /// The inside of a cloak.
+    Lining: figure(all(Night)),
 }
