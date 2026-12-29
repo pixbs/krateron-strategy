@@ -78,14 +78,16 @@ fn what_can_be_reached_stays_bright_and_flat_and_all_else_is_dark() {
         let mut counts = [0; 2];
         for ((was, is), tile) in before.iter().zip(&after).zip(&tiles) {
             let Some(tile) = tile else {
-                assert_eq!(was, is, "the sky");
+                // at the rim a border goes a pixel beyond its tile
+                assert!(was == is || Tone::ALL[4..8].contains(is), "the sky: {was:?} became {is:?}");
                 continue;
             };
             let lit = *tile == id || reach.contains(tile);
             counts[usize::from(lit)] += 1;
             // the thin line between two of them is glacier, and a head before the chosen tile has an edge of night
+            let border = stands[*tile].side > 0 && *is == Tone::side(stands[*tile].side - 1);
             let line = [Tone::Red, Tone::Glacier, Tone::Night].contains(is) || Tone::ALL[4..8].contains(was);
-            assert!(!lit || was == is || line, "{tile}: {was:?} became {is:?}");
+            assert!(!lit || was == is || line || border, "{tile}: {was:?} became {is:?}");
             assert!(lit || ![Tone::Snow, Tone::Frost, Tone::Glacier].contains(is), "{tile} is dark");
         }
         assert!(counts.iter().all(|count| *count > 1000), "{counts:?}");
@@ -93,7 +95,7 @@ fn what_can_be_reached_stays_bright_and_flat_and_all_else_is_dark() {
 }
 
 #[test]
-fn every_border_runs_on_over_what_can_be_reached() {
+fn every_border_is_bolder_while_something_can_be_reached() {
     for n in [2, 3, 4, 6] {
         let (world, _) = open(n);
         let lines = |marks_: Marks| {
@@ -104,11 +106,14 @@ fn every_border_runs_on_over_what_can_be_reached() {
         let own = |id: &usize| world.sites[*id].side == 1;
         let chosen = (0..world.tiles.len()).find(own);
         let reach = (0..world.tiles.len()).filter(|id| world.sites[*id].side < 2).collect();
-        let calm = lines(Marks::default());
-        let lit = lines(Marks { chosen, reach, side: 1, ..Marks::default() });
-        let same = lit.iter().zip(&calm).all(|(a, b)| a.tile == b.tile && a.ends == b.ends);
-        assert!(lit.len() > calm.len() && same, "n = {n}: the borders");
-        assert!(lit[calm.len()..].iter().all(|line| line.colour == Colour::Glacier), "n = {n}: all else");
+        let mut calm = lines(Marks::default());
+        assert_eq!(lines(Marks { chosen, side: 1, ..Marks::default() }).len(), calm.len(), "n = {n}: no way");
+        let (thin, bold): (Vec<_>, Vec<_>) = lines(Marks { chosen, reach, side: 1, ..Marks::default() })
+            .into_iter()
+            .partition(|line| line.colour == Colour::Glacier);
+        assert!(!thin.is_empty() && bold.len() == 9 * calm.len(), "n = {n}: the borders");
+        calm.retain(|line| !bold.iter().any(|other| other.tile == line.tile && other.ends == line.ends));
+        assert!(calm.is_empty(), "n = {n}: none is elsewhere");
     }
 }
 
