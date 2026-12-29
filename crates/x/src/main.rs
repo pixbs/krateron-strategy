@@ -18,7 +18,7 @@ use rules::{Level, planets};
 
 const HELP: &str = "cargo x check                         all that the checks run: format, lint, tests
 cargo x check long                    for the end of a milestone: the campaign on every screen
-cargo x look <scene> [size] [scale]   a picture of a scene in .look; size: phone, tablet, window, desktop
+cargo x look <scene> [size] [scale]   a picture of a scene in .look; size: phone, tablet, window, desktop, play, banner
 cargo x look all [size]               every scene
 cargo x play [planet] [matches]       bots play a galaxy, a planet or all that are finished: is it fair?
 cargo x play free|skills [matches]    the same for free play, and for what its rivals learn
@@ -103,7 +103,11 @@ fn screen(size: &str) -> Result<Screen, String> {
         "tablet" => (1640, 2360, 2.0, [24.0, 0.0, 20.0, 0.0]),
         "window" => (1170, 1490, 2.0, [0.0; 4]),
         "desktop" => (1440, 900, 1.0, [0.0; 4]),
-        _ => return Err(format!("no such size: {size}. Known: phone, tablet, window, desktop")),
+        "play" => (1080, 1920, 3.0, [0.0; 4]), // the store page, drawn with the scale 4
+        "banner" => (1400, 500, 1.0, [0.0; 4]), // its banner before the keys are cut off, with the scale 2
+        _ => {
+            return Err(format!("no such size: {size}. Known: phone, tablet, window, desktop, play, banner"));
+        }
     };
     Ok(Screen { width, height, density, covered })
 }

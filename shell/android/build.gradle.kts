@@ -1,4 +1,5 @@
 // `gradle assembleDebug` builds the Rust library and the app: build/outputs/apk/debug/krateron-debug.apk.
+// `gradle bundleRelease` makes the bundle for Google Play, not signed: docs/google-play.md.
 // It needs the Android SDK, the NDK below and the two Rust targets. .github/workflows/phones.yml has all.
 plugins {
     id("com.android.application") version "9.5.3"
@@ -15,7 +16,7 @@ android {
         applicationId = "co.dimm.krateron"
         minSdk = oldest
         targetSdk = 36
-        versionCode = 2
+        versionCode = 3
         versionName = "1.1.0"
     }
     // The same key on every machine, so a new build installs over the old one. Never used for a store.
