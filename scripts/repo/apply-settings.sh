@@ -130,6 +130,7 @@ if $apply; then
   send -X PUT "repos/$repo/actions/permissions" --input - <<<"$actions"
   send -X PUT "repos/$repo/actions/permissions/workflow" --input - <<<"$workflow_token"
   send -X PUT "repos/$repo/private-vulnerability-reporting"
+  send -X PUT "repos/$repo/immutable-releases" # a published release and its tag cannot be changed
   # Security updates exist only while alerts are on, so they go off before the alerts do.
   [[ "$dependabot_alerts" == on ]] && send -X PUT "repos/$repo/vulnerability-alerts"
   if [[ "$(get "repos/$repo/automated-security-fixes" --jq .enabled)" == true ]]; then send -X DELETE "repos/$repo/automated-security-fixes"; fi
@@ -170,10 +171,11 @@ get graphql -f owner="${repo%/*}" -f name="${repo#*/}" --jq .data.repository -f 
   }' | compare "merging" "$merging_read" required
 get "repos/$repo" --jq '.security_and_analysis // empty' | compare "secret scanning" "$security"
 get "repos/$repo/topics" | compare "topics" "$topics"
-get "repos/$repo/labels" --jq '{ names: [.[].name] }' | compare "labels" "{ \"names\": [\"$(cut -d'|' -f1 <<<"$labels" | paste -sd, | sed 's/,/","/g')\"] }"
+get "repos/$repo/labels" --jq '{ names: [.[].name] }' | compare "labels" "{ \"names\": [\"$(cut -d'|' -f1 <<<"$labels" | paste -sd, - | sed 's/,/","/g')\"] }"
 get "repos/$repo/actions/permissions" | compare "actions" "$actions"
 get "repos/$repo/actions/permissions/workflow" | compare "workflow token" "$workflow_token"
 get "repos/$repo/private-vulnerability-reporting" | compare "private vulnerability reporting" '{ "enabled": true }'
+get "repos/$repo/immutable-releases" | compare "immutable releases" '{ "enabled": true }'
 get "repos/$repo/automated-security-fixes" | compare "dependabot security updates" '{ "enabled": false }'
 # The alerts endpoint answers 204 when they are on and 404 when they are off.
 alerts="$(gh api -i "repos/$repo/vulnerability-alerts" 2>/dev/null | head -n 1 || true)"

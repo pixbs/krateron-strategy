@@ -1,0 +1,230 @@
+# One tag brings one version everywhere: web, TestFlight, GitHub. AGENTS.md, "Versions", says when.
+#   Tag v*: all of it.
+#   By hand on main: phone builds, and a build for the testers. No web, no release.
+# A person or an agent pushes the tag: a tag pushed with the token of a workflow starts nothing.
+# The upload to TestFlight needs a key of App Store Connect, in three secrets. Without them it is left out:
+#   gh secret set ASC_KEY < AuthKey_....p8, then ASC_KEY_ID and ASC_ISSUER_ID
+name: release
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+permissions: {}
+
+concurrency:
+  group: release-${{ github.ref }}
+
+jobs:
+  allowed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      checks: read
+      issues: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+    outputs:
+      number: ${{ steps.milestone.outputs.number }}
+      title: ${{ steps.milestone.outputs.title }}
+    steps:
+      - name: By hand on main only
+        if: github.event_name == 'workflow_dispatch' && github.ref != 'refs/heads/main'
+        run: |
+          echo "::error::By hand this runs on main only"
+          exit 1
+
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: The tag is the version in Cargo.toml
+        if: github.ref_type == 'tag'
+        run: |
+          version="$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml)"
+          [ "$GITHUB_REF_NAME" = "v$version" ] || { echo "::error::The tag is $GITHUB_REF_NAME, Cargo.toml says $version"; exit 1; }
+
+      - name: The commit has passed ci
+        if: github.ref_type == 'tag'
+        run: |
+          passed="$(gh api "repos/$GITHUB_REPOSITORY/commits/$(git rev-parse HEAD)/check-runs?check_name=ci" --jq '.check_runs[0].conclusion')"
+          [ "$passed" = success ] || { echo "::error::ci on this commit: ${passed:-has not run or not ended}"; exit 1; }
+
+      - name: The milestone is done
+        id: milestone
+        if: github.ref_type == 'tag'
+        run: |
+          found="$(gh api "repos/$GITHUB_REPOSITORY/milestones?state=all&per_page=100" --paginate \
+            --jq '.[] | select(.title | split(" ")[0] == (env.GITHUB_REF_NAME | ltrimstr("v"))) | "\(.number) \(.open_issues) \(.title)"')"
+          [ -n "$found" ] || { echo "::error::No milestone for $GITHUB_REF_NAME"; exit 1; }
+          read -r number open title <<< "$found"
+          [ "$open" = 0 ] || { echo "::error::$title has $open open issue(s)"; exit 1; }
+          echo "number=$number" >> "$GITHUB_OUTPUT"
+          echo "title=$title" >> "$GITHUB_OUTPUT"
+
+  phones:
+    needs: allowed
+    permissions:
+      contents: read
+    uses: ./.github/workflows/phones.yml
+    secrets:
+      UPLOAD_KEY: ${{ secrets.UPLOAD_KEY }}
+      UPLOAD_PASSWORD: ${{ secrets.UPLOAD_PASSWORD }}
+
+  same:
+    needs: phones
+    runs-on: ubuntu-24.04 # brings the Android SDK
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0 # the build number is the count of commits
+
+      - name: Fetch the builds
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh run download "$GITHUB_RUN_ID" --name android --name google-play --name ios-archive --dir built
+
+      - name: One version and one build number
+        run: |
+          android() { echo "$(apkanalyzer manifest version-name "$1") $(apkanalyzer manifest version-code "$1")"; }
+          PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$PATH"
+          wanted="$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml) $(git rev-list --count HEAD)"
+          app="$(android built/android/krateron-debug.apk)"
+          bundle="$(android built/google-play/krateron-release.aab)"
+          iphone="$(tar -xOf built/ios-archive/Krateron.xcarchive.tar Krateron.xcarchive/Products/Applications/Krateron.app/Info.plist |
+            python3 -c 'import plistlib, sys; p = plistlib.load(sys.stdin.buffer); print(p["CFBundleShortVersionString"], p["CFBundleVersion"])')"
+          printf '%-12s %s\n' wanted "$wanted" Android "$app" "Google Play" "$bundle" iPhone "$iphone"
+          for found in "$app" "$bundle" "$iphone"; do
+            [ "$found" = "$wanted" ] || { echo "::error::Not one version everywhere: $found, wanted $wanted"; exit 1; }
+          done
+
+  web:
+    if: github.ref_type == 'tag'
+    needs: same
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install Rust
+        run: rustup toolchain install
+
+      - name: Web build
+        run: cargo x web
+
+      - name: Set up Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+
+      - name: Live version
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx --yes wrangler@4.177.0 deploy
+
+  testflight:
+    needs: same
+    runs-on: xcode-27
+    timeout-minutes: 30
+    permissions:
+      actions: read
+    env:
+      READY: ${{ secrets.ASC_KEY != '' && secrets.ASC_KEY_ID != '' && secrets.ASC_ISSUER_ID != '' && vars.APPLE_TEAM != '' }}
+    steps:
+      - name: No key
+        if: env.READY != 'true'
+        run: echo "::warning::Nothing goes to TestFlight without ASC_KEY, ASC_KEY_ID, ASC_ISSUER_ID and APPLE_TEAM"
+
+      - name: Fetch the archive
+        if: env.READY == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh run download "$GITHUB_RUN_ID" --name ios-archive
+          tar -xf Krateron.xcarchive.tar
+
+      - name: Sign and upload
+        if: env.READY == 'true'
+        env:
+          KEY: ${{ secrets.ASC_KEY }}
+          KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ISSUER: ${{ secrets.ASC_ISSUER_ID }}
+          TEAM: ${{ vars.APPLE_TEAM }}
+        run: |
+          printf '%s\n' "$KEY" > "$RUNNER_TEMP/key.p8"
+          cat > options.plist <<END
+          <?xml version="1.0" encoding="UTF-8"?>
+          <plist version="1.0"><dict>
+            <key>method</key><string>app-store-connect</string>
+            <key>destination</key><string>upload</string>
+            <key>signingStyle</key><string>automatic</string>
+            <key>teamID</key><string>$TEAM</string>
+            <key>manageAppVersionAndBuildNumber</key><false/>
+          </dict></plist>
+          END
+          xcodebuild -exportArchive -archivePath Krateron.xcarchive -exportOptionsPlist options.plist -exportPath out \
+            -allowProvisioningUpdates -authenticationKeyPath "$RUNNER_TEMP/key.p8" \
+            -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER"
+
+  # The last one, for what is public here cannot be changed any more.
+  release:
+    if: github.ref_type == 'tag'
+    needs: [allowed, web]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      contents: write # the release
+      issues: write # the milestone
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0 # the titles since the version before
+
+      # By number, not by git describe: a mend may be tagged beside main.
+      - name: What is new
+        run: |
+          before="$(git tag --list 'v*' | sort -V | awk -v tag="$GITHUB_REF_NAME" '$0 == tag { print last } { last = $0 }')"
+          echo "Since $before"
+          git log --format=%s "$before..$GITHUB_REF_NAME" | awk '
+            match($0, /^(feat|fix)(\([^)]*\))?!?: /) {
+              line = substr($0, RLENGTH + 1)
+              line = "- " toupper(substr(line, 1, 1)) substr(line, 2) "\n"
+              if (/^feat/) new = new line; else mended = mended line
+            }
+            END {
+              if (new) print "## New\n\n" new
+              if (mended) print "## Mended\n\n" mended
+            }' | tee notes.md
+
+      - name: Release
+        env:
+          TITLE: ${{ needs.allowed.outputs.title }}
+        run: |
+          gh run download "$GITHUB_RUN_ID" --name android
+          gh release create "$GITHUB_REF_NAME" krateron-debug.apk --verify-tag --title "$TITLE" --notes-file notes.md
+
+      - name: Close the milestone
+        env:
+          NUMBER: ${{ needs.allowed.outputs.number }}
+        run: gh api -X PATCH "repos/$GITHUB_REPOSITORY/milestones/$NUMBER" -f state=closed --silent

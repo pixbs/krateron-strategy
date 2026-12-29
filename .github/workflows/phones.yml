@@ -1,18 +1,21 @@
-# The phone builds. They take long, so they run by hand at the end of a milestone, and on tags.
-#   By hand: the Android app and a picture of each app are kept with the run for 7 days.
-#   Tag v*: the Android app is put on the release of the tag as well.
-#   The bundle for Google Play is kept too, and docs/google-play.md says what to do with it.
+# The phone builds. They take long, so they run by hand at the end of a milestone, and in release.yml.
+# Kept with the run for 7 days: a picture of each app, the Android app, the bundle for Google Play
+# (docs/google-play.md) and the iPhone archive, not signed, which release.yml signs and uploads.
 name: phones
 
 on:
   workflow_dispatch:
-  push:
-    tags: ["v*"]
+  workflow_call:
+    secrets:
+      UPLOAD_KEY:
+        required: false
+      UPLOAD_PASSWORD:
+        required: false
 
 permissions: {}
 
 concurrency:
-  group: phones-${{ github.ref }}
+  group: phones-${{ github.workflow }}-${{ github.ref }} # a run by hand does not stop a release
   cancel-in-progress: true
 
 jobs:
@@ -103,7 +106,7 @@ jobs:
       - name: Install Rust
         run: |
           rustup toolchain install
-          rustup target add aarch64-apple-ios-sim
+          rustup target add aarch64-apple-ios-sim aarch64-apple-ios
 
       - name: Write the project
         working-directory: shell/ios
@@ -113,8 +116,7 @@ jobs:
           unzip -q "$RUNNER_TEMP/xcodegen.zip" -d "$RUNNER_TEMP"
           "$RUNNER_TEMP/xcodegen/bin/xcodegen"
 
-      # Without an Apple account there is no signature, so it is for the simulator only.
-      - name: Build
+      - name: Build for the simulator
         working-directory: shell/ios
         run: |
           xcodebuild -quiet -project Krateron.xcodeproj -scheme Krateron -configuration Release \
@@ -131,20 +133,19 @@ jobs:
           path: shell/ios/build/look
           retention-days: 7
 
-  release:
-    if: github.ref_type == 'tag'
-    needs: android
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    permissions:
-      actions: read
-      contents: write # the release of the tag
-    env:
-      GH_TOKEN: ${{ github.token }}
-      GH_REPO: ${{ github.repository }}
-    steps:
-      - name: Put the app on the release
+      # Not signed: signing here would make a new developer certificate on every fresh runner.
+      - name: Build for phones
+        working-directory: shell/ios
         run: |
-          gh run download "$GITHUB_RUN_ID" --name android
-          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" --verify-tag --title "$GITHUB_REF_NAME" --notes ""
-          gh release upload "$GITHUB_REF_NAME" krateron-debug.apk --clobber
+          xcodebuild -quiet archive -project Krateron.xcodeproj -scheme Krateron -configuration Release \
+            -destination 'generic/platform=iOS' -derivedDataPath build \
+            -archivePath build/Krateron.xcarchive CODE_SIGNING_ALLOWED=NO
+          tar -cf build/Krateron.xcarchive.tar -C build Krateron.xcarchive
+
+      - name: Keep the archive
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ios-archive
+          path: shell/ios/build/Krateron.xcarchive.tar
+          if-no-files-found: error
+          retention-days: 7

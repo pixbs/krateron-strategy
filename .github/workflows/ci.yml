@@ -1,8 +1,8 @@
 # The required check "ci", and the only thing that runs on a push: format, lint, tests, web build.
 # The same job puts the build online, so nothing is built twice.
 #   Pull request: a preview at a fixed address. The row "Preview" in the checks opens the game.
-#   main: the live version.
-# What takes long (phone builds) runs in phones.yml, by hand at the end of a milestone.
+#   main: the preview "main", https://main-krateron.hey-41c.workers.dev.
+# The live version moves with a tag only: release.yml. What takes long (phone builds) is there too.
 name: ci
 
 on:
@@ -55,25 +55,17 @@ jobs:
         with:
           node-version: 24
 
-      # Red means that the code is broken. A hiccup at Cloudflare is only a warning, here and below.
+      # Red means that the code is broken. A hiccup at Cloudflare is only a warning.
       - name: Preview
-        if: env.ONLINE == 'true' && github.event_name == 'pull_request'
+        if: env.ONLINE == 'true'
         continue-on-error: true
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           GH_TOKEN: ${{ github.token }}
-          SHA: ${{ github.event.pull_request.head.sha }}
-          NAME: pr-${{ github.event.pull_request.number }}
+          SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          NAME: ${{ github.event_name == 'push' && 'main' || format('pr-{0}', github.event.pull_request.number) }}
         run: |
           url="$(npx --yes "$WRANGLER" preview --name "$NAME" --json | jq -er '.preview.urls[0]')"
           gh api "repos/$GITHUB_REPOSITORY/statuses/$SHA" --silent \
             -f state=success -f context=Preview -f description="Open the game" -f target_url="$url"
-
-      - name: Live version
-        if: env.ONLINE == 'true' && github.event_name == 'push'
-        continue-on-error: true
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: npx --yes "$WRANGLER" deploy

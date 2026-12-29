@@ -29,6 +29,12 @@ Once for each clone: `git config core.hooksPath .githooks`.
 - `main` carries the next version, in `Cargo.toml` only. `ci` is red when that version has a tag. The build number is the count of commits, nobody types it.
 - The middle number goes up for a milestone, and that version gets a name. The last one goes up for a mend of what is released, without a name. The first one only when the owner says so.
 - The owner picks the name and says when to release.
+- A merge goes to https://main-krateron.hey-41c.workers.dev only. The live web, TestFlight and GitHub get a version together, from one tag: `release.yml`.
+- To release: all issues of the milestone closed, `main` green, then `git tag v1.2.0 origin/main` and `git push origin v1.2.0`. A published release and its tag cannot be changed any more.
+- Android and iPhone always carry the same version and build number, else `release.yml` stops.
+- After a release a pull request with the next version in `Cargo.toml` follows at once: until then `ci` is red.
+- Testers get a build of `main` in between with `gh workflow run release`. TestFlight takes each commit once.
+- A mend that cannot wait starts at the tag, not on `main`. On `main` its version would conflict and `ci` would not run, so its pull request goes against a branch made from the tag, such as `1.2`. Is it green and its issue closed by hand, its last commit gets the tag. A second pull request brings the mend to `main`.
 
 ## Decide, do not ask
 
