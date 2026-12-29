@@ -59,7 +59,7 @@ impl Bar<'_> {
             };
             for column in pieces.into_iter().flatten() {
                 let u = f64::from(column) + 0.5 - x;
-                set(picture, [column, row], [u, v], &inside, &is_sky, || tone(u, v), self.border);
+                set(picture, [column, row], [u, v], inside, &is_sky, || tone(u, v), self.border);
             }
         }
         for (at, side) in self.goals {
@@ -76,7 +76,7 @@ impl Bar<'_> {
             for (column, row) in (0..23 * 23).map(|i| (left + i % 23, top + i / 23)) {
                 let [u, v] = [f64::from(column) + 0.5 - x, y - f64::from(row) - 0.5];
                 let tone = || side.map_or(Tone::Snow, Tone::side);
-                set(picture, [column, row], [u, v], &inside, &is_sky, tone, Tone::Night);
+                set(picture, [column, row], [u, v], inside, &is_sky, tone, Tone::Night);
             }
         }
     }
