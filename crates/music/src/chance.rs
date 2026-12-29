@@ -3,7 +3,7 @@
 
 use std::sync::LazyLock;
 
-use crate::sound::{Filter, RATE};
+use crate::sound::{Filter, silence};
 
 /// The songs were written at so many samples a second, and noise needs a number for each.
 pub const WRITTEN: usize = 48_000;
@@ -94,18 +94,21 @@ impl Chance {
 
     /// Noise that went through filters, which are made for `WRITTEN`.
     pub fn noise<const N: usize>(&mut self, seconds: f32, mut filters: [Filter; N]) -> Vec<f32> {
-        let count = ((seconds * RATE as f32) as usize).next_multiple_of(16);
-        // A little more at both ends: a sample between two others is found from six.
-        let mut then = vec![0.0; count / 2 * 3 + 5];
-        for sample in &mut then[2..][..(f64::from(seconds) * WRITTEN as f64 + 1e-3) as usize] {
-            // One sample through all filters, and not all through one: they work side by side.
-            *sample = filters.iter_mut().fold(self.normal() as f32, |sample, filter| filter.pass(0, sample));
-        }
-        let mut out = vec![0.0; count];
-        // Where three samples were are two now: one as it is, one between the next two.
-        for (out, near) in out.as_chunks_mut::<2>().0.iter_mut().zip(then.windows(7).step_by(3)) {
+        let mut left = (f64::from(seconds) * WRITTEN as f64 + 1e-3) as usize;
+        let mut next = || {
+            if left == 0 {
+                return 0.0;
+            }
+            left -= 1;
+            filters.iter_mut().fold(self.normal() as f32, |sample, filter| filter.pass(0, sample))
+        };
+        let mut out = silence(seconds);
+        let mut near = [0.0, 0.0, next(), next(), next(), next(), next()];
+        // Where three samples were are two now: one as it is, one between the next two, found from six around it.
+        for out in out.as_chunks_mut::<2>().0 {
             let ends = 3.0 * (near[1] + near[6]) - 25.0 * (near[2] + near[5]);
             *out = [near[2], (ends + 150.0 * (near[3] + near[4])) / 256.0];
+            near = [near[3], near[4], near[5], near[6], next(), next(), next()];
         }
         out
     }
