@@ -6,6 +6,7 @@ mod load;
 use std::collections::HashSet;
 
 use planet::build::acts::Acts;
+use planet::build::materials::Stuff;
 use planet::build::mesh::Maker;
 use planet::build::moving::Move;
 use planet::build::sphere::{Point2, Point3, dot, sides, sphere, sub};
@@ -99,7 +100,7 @@ fn the_heads_of_a_squad_are_whole_on_every_camera() {
 }
 
 /// Something of every kind on all tiles, or each on its own between open land, with a squad on every tile.
-fn town(n: usize, kinds: &[Kind], races: Races, alone: bool) -> (World, Maker) {
+fn town(n: usize, kinds: &[Kind], races: Races, alone: bool, rank: u8) -> (World, Maker) {
     let tiles = sphere(n);
     let mut stands = vec![Stand { kind: Kind::Empty, side: 0, unit: None }; tiles.len()];
     let mut next = 0;
@@ -110,7 +111,7 @@ fn town(n: usize, kinds: &[Kind], races: Races, alone: bool) -> (World, Maker) {
             stands[tile.id] = Stand { kind, side, unit: None };
             next += 1;
         }
-        stands[tile.id].unit = Some(Unit { rank: 3, pose: Pose::Ready });
+        stands[tile.id].unit = Some(Unit { rank, pose: Pose::Ready });
     }
     let (mut world, mut maker) = (World::of(n, &stands, races), Maker::default());
     city::build(&world, &mut maker);
@@ -128,10 +129,23 @@ const ALL: [Races; 2] = [
     [Race::Basalt, Race::Fortress, Race::Tether, Race::Basalt],
 ];
 
-/// The faces of a mesh by tile, seen from near, in the frame of the tile.
+/// What flies in the wind.
+const CLOTH: [Stuff; 7] = [
+    Stuff::Blaze,
+    Stuff::Lining,
+    Stuff::Crest,
+    Stuff::Fold,
+    Stuff::Trough,
+    Stuff::DarkCrest,
+    Stuff::DarkFold,
+];
+
+/// The faces of a mesh by tile, seen from near, in the frame of the tile. Cloth may touch a wall and is left out.
 fn faces(world: &World, maker: &Maker) -> Vec<Vec<Vec<Point3>>> {
     let mut all = vec![Vec::new(); world.tiles.len()];
-    for face in maker.mesh.faces.iter().filter(|face| face.only != Only::Far) {
+    let cloth = CLOTH.map(Stuff::place);
+    let there = |face: &&planet::Face| face.only != Only::Far && !cloth.contains(&face.material);
+    for face in maker.mesh.faces.iter().filter(there) {
         let ground = &world.tiles[usize::from(face.tile)].ground;
         let points = &maker.mesh.points[face.first as usize..][..face.count.into()];
         let place = |p: &planet::Point| {
@@ -163,8 +177,9 @@ fn roof(face: &[Point3], [x, y]: Point2) -> Option<f64> {
 #[test]
 fn no_figure_stands_in_a_wall() {
     let towns = [(3, &HOUSES[..], true), (5, &HOUSES, true), (3, &FIELDS, true), (4, &FIELDS, false)];
-    for ((n, kinds, alone), races) in towns.into_iter().flat_map(|town| ALL.map(|races| (town, races))) {
-        let (world, ground) = town(n, kinds, races, alone);
+    let towns = towns.into_iter().flat_map(|town| ALL.map(|races| (town, races)));
+    for (((n, kinds, alone), races), rank) in towns.flat_map(|town| [2, 3].map(|rank| (town, rank))) {
+        let (world, ground) = town(n, kinds, races, alone, rank);
         let mut top = Maker::default();
         squads(&world, &mut top, &Acts::default().stances(&world, None));
         let (walls, figures) = (faces(&world, &ground), faces(&world, &top));
@@ -185,7 +200,8 @@ fn no_figure_stands_in_a_wall() {
                     && walls[id].iter().any(|wall| roof(wall, [x, y]).is_some_and(|high| high > z + 0.05))
             };
             let share = points.iter().filter(inside).count() as f64 / points.len() as f64;
-            assert!(share < 0.002, "{n} {id} {:?} {:?} {}: {share:.3}", site.race, site.kind, site.variant);
+            let place = format!("{n} {id} {:?} {:?} {}", site.race, site.kind, site.variant);
+            assert!(share < 0.002, "{place}, rank {rank}: {share:.3}");
         }
     }
 }
@@ -194,7 +210,7 @@ fn no_figure_stands_in_a_wall() {
 fn two_squads_stay_two() {
     let kinds = [&HOUSES[..], &FIELDS, &[Kind::Empty]].concat();
     for races in ALL {
-        let (world, _) = town(5, &kinds, races, false);
+        let (world, _) = town(5, &kinds, races, false, 3);
         let feet = |id: usize| squad(&world, id).map(|feet| world.tiles[id].ground.at(feet.at));
         for tile in &world.tiles {
             for (a, b) in
@@ -214,7 +230,7 @@ fn every_head_is_seen_from_above_and_from_the_south() {
     for (pitch, races) in
         [90_f64, 62.].into_iter().flat_map(|pitch| ALL.map(|races| (pitch.to_radians(), races)))
     {
-        let (world, ground) = town(5, &HOUSES, races, true);
+        let (world, ground) = town(5, &HOUSES, races, true, 3);
         let walls = faces(&world, &ground);
         for (id, site) in world.sites.iter().enumerate() {
             for feet in squad(&world, id) {

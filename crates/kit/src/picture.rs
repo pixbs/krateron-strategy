@@ -1,7 +1,7 @@
 //! One small picture in twelve colours. Planet and interface share it, so they share its pixels.
 
-/// The four tones of basalt, the four sides, and four tones for buildings of the five races and bare ice: `art/basalt/STYLE.md`,
-/// section 4. There is no other colour.
+/// The four tones of basalt, the four sides, and four tones for buildings and units of the five races and bare
+/// ice: `art/basalt/STYLE.md`, section 4. There is no other colour.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 #[repr(u8)]
 pub enum Tone {

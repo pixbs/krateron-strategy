@@ -78,7 +78,7 @@ Rank is judged in the picture, not in the model. Rows count from 0 at the top of
 | A wire crosses own empty land | Never a wood, the sea or the land of others |
 | A light without an owner is closed | [Section 4](#4-colours) |
 | Own land shows | A line of 1 px in the owner's colour, .9 units inside the edge of the realm. Each side has its own pattern in that line, so nobody needs the colour: `docs/interface.md` |
-| Units are squads, the same for every race, and no part of the basalt | [Section 13](#13-units) |
+| Units are squads in the clothes of their race, and no part of the basalt | [Section 13](#13-units) |
 | Letters, signs, numbers, columns, marks | `docs/interface.md` |
 | Tiles that the rules do not know: harbour, wall, ruin, mine, mountain | None is drawn |
 
@@ -150,7 +150,7 @@ Examples of the thinking. None of them is in the rules of the game, drawn or app
 | `pale` | `#8fbac4` | 72.9 | `shade` |
 | `frost` | `#c3dcdf` | 86.1 | `shade` |
 
-Only on buildings of the five races, `source/races`, and `frost` on clear ice too: so a filled hexagon of `glacier` on land is always a panel. While something is chosen the tiles it cannot reach go one step darker, there `steel` and `dusk` stand for `snow` and `shade`. Interface, all other ground, spires, units and basalt keep theirs.
+Only on buildings and units of the five races, `source/races`, and `frost` on clear ice too: so a filled hexagon of `glacier` on land is always a panel. While something is chosen the tiles it cannot reach go one step darker, there `steel` and `dusk` stand for `snow` and `shade`. Interface, all other ground, spires and all of basalt, its units too, keep theirs.
 
 ### The four owners
 
@@ -733,12 +733,15 @@ Plus at rest, under the pointer, pressed, off. On the far right minus has the fo
 
 ## 13. Units
 
-**Squads:** three figures in long coats, without faces. They are the same for every race and no part of the basalt: people who walk on it. Measures, tones, movements and pictures: `source/squads/README.md`.
+**Squads:** three figures without faces, no part of the basalt: they walk on it. Number, places, height, head, lines and what they do are the same for every race, clothes and gear are its own. A unit wears those of its side's race on any land.
+
+- Basalt, long coats, below: `source/squads/README.md`.
+- The five others, who they are and their tones: `source/races/squads/README.md`.
 
 - **A figure is a solid that turns with the planet**, but it always stands upright on the screen and is moved by whole px, so it keeps its shape. From far away it is drawn larger.
 - **The head is a disc in the side's colour** that always faces the viewer, 12 px wide or more. A line on it is a sixth to an eighth of it, 2 px at least. The two others never cover the head of the first. It says whose unit it is and what it does.
 - A head before another one of its colour has an edge of `night`.
-- **Rank is the armour, and the lines on the head.** So it is read near by the shape and far away by the head.
+- **Rank is the armour, and the lines on the head.** So it is read near by the shape and far away by the head. The armour of basalt:
 
 | Rank | Armour | Lines on the head | Height with the head |
 |---|---|---|---|
@@ -746,7 +749,7 @@ Plus at rest, under the pointer, pressed, off. On the far right minus has the fo
 | 2 | A white mantle and a spear | 2 | 9.2, the spear 11.8 |
 | 3 | A second white plate and a tall shield | 3 | the same |
 
-- **The light is a line down the coat**, front and back, and the tips of the spear. The shield of rank 3 has the side's colour.
+- **The light is a line down the coat** of basalt, front and back, and the tips of the spear. The shield of rank 3 has the side's colour. Each other race has its light in one place, the same in all ranks.
 - White on the mantle and the shield keeps the figure apart from panels, spires and black walls. No ink around it, no rim of snow.
 - **It throws a shadow**, and the shadow holds it on the snow.
 
@@ -759,7 +762,7 @@ Plus at rest, under the pointer, pressed, off. On the far right minus has the fo
 
 ### The place of a unit
 
-Where the feet of the three are, in px of the near tile from the middle. Whatever stands on a tile leaves these places free: 9 px around each, 9.5 px from one to the next, 4.5 px from the border. No wall in front may hide a head.
+Where the feet of the three are, in px of the near tile from the middle. Whatever stands on a tile leaves these places free: 9 px around each, 9.5 px from one to the next, 4.5 px from the border. No wall in front may hide a head. A scarf or a cloak may touch a wall, a body may not.
 
 | Tile | First | Second | Third |
 |---|---|---|---|

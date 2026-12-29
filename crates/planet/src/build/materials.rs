@@ -50,6 +50,11 @@ const fn figure(material: Material) -> Material {
     Material { part: Part::Figure, ..material }
 }
 
+/// A fold of cloth in the wind, which has light and shade on both sides.
+const fn fold(dark: Colour, lit: Colour) -> Material {
+    figure(Material { shines: true, ..tones(dark, lit, dark, lit) })
+}
+
 macro_rules! table {
     ($($(#[$note:meta])* $name:ident: $material:expr,)*) => {
         #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -191,6 +196,24 @@ table! {
     Light: figure(Material { ghost: true, ..shines(Owner) }),
     /// The rim of the shield.
     Shield: figure(Material { ghost: true, ..all(Snow) }),
-    /// Coat, spear and shield while he is only light.
+    /// Whatever throws a shadow while he is only light, and the scarf of the fortress.
     Blaze: figure(shines(Owner)),
+    // The squads of the five races, `tone` in `art/source/races/squads/figure.json`.
+    Hull: figure(tones(Night, Dusk, Dusk, Dusk)),
+    /// `plate` there.
+    Mail: figure(tones(Dusk, Dusk, Dusk, Shade)),
+    Jacket: figure(tones(Dusk, Shade, Shade, Shade)),
+    Moor: figure(tones(Dusk, Steel, Dusk, Steel)),
+    Stone: figure(tones(Steel, Pale, Pale, Frost)),
+    Pearl: figure(tones(Steel, Frost, Steel, Pale)),
+    Edge: figure(tones(Glacier, Pale, Glacier, Pale)),
+    /// Of three folds of pale cloth the one towards the light, the one between and the one in the shade.
+    Crest: fold(Steel, Frost),
+    Fold: fold(Steel, Pale),
+    Trough: fold(Steel, Steel),
+    /// The same of dark cloth, which has two.
+    DarkCrest: fold(Steel, Steel),
+    DarkFold: fold(Dusk, Dusk),
+    /// The inside of a cloak.
+    Lining: figure(all(Night)),
 }
