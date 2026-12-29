@@ -5,6 +5,7 @@ mod caps;
 pub mod chance;
 pub mod city;
 mod contour;
+mod crust;
 mod dunes;
 mod flow;
 pub mod homes;

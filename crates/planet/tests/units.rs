@@ -332,7 +332,7 @@ fn holds(body: &Body, [x, y, z]: Point3) -> bool {
 }
 
 #[test]
-fn nobody_stands_in_a_mushroom() {
+fn nobody_stands_in_a_mushroom_or_a_splinter() {
     let tiles = sphere(4);
     let near = |ids: &[usize]| ids.iter().flat_map(|id| tiles[*id].beside.clone()).collect::<Vec<_>>();
     let wood = near(&near(&[40]));
@@ -342,8 +342,10 @@ fn nobody_stands_in_a_mushroom() {
         false => Stand { kind: Kind::Empty, side: 0, unit: None },
     };
     let stands: Vec<Stand> = (0..tiles.len()).map(stand).collect();
-    for (name, race) in Race::ALL {
-        let mut world = World { home: Home::Moss, ..World::of(4, &stands, [race; 4]) };
+    for ((name, race), home) in
+        Race::ALL.into_iter().flat_map(|race| [Home::Moss, Home::Lava].map(|home| (race, home)))
+    {
+        let mut world = World { home, ..World::of(4, &stands, [race; 4]) };
         let (mut caps, mut top) = (Maker::default(), Maker::default());
         spires::spires(&world, &mut caps);
         settle(&mut world, &caps.mesh);
@@ -354,7 +356,7 @@ fn nobody_stands_in_a_mushroom() {
             let points: Vec<&Point3> = figures[*id].iter().flatten().filter(|p| p[2] > 0.3).collect();
             let inside = points.iter().filter(|p| caps.iter().any(|cap| holds(cap, ***p))).count();
             let share = inside as f64 / points.len() as f64;
-            assert!(share < 0.07, "{name} on tile {id}: {share:.3}");
+            assert!(share < 0.07, "{home:?}, {name} on tile {id}: {share:.3}");
         }
     }
 }

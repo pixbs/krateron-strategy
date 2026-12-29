@@ -247,10 +247,11 @@ Each has a home planet in its own style. A match stands on that of the first rac
 |---|---|
 | White shell | one white skin around still, black water. A fine line runs beside each shore. A wood is a skin on edge that winds to its middle; a squad stands between its turns, or on them where they are close |
 | Saucer monument | plain moss around still, black water, with five leaves in some bays. A wood is mushrooms: round caps close together, large dark ones and slim bells between them; a squad stands beside the caps |
+| Stealth keep | each tile is one black plate, and what is between two of them glows darkly. The water is lava: large cold plates with black seams, rivers of heat between them, where the hottest runs and now and then a small plate melts. A wood is splinters of glass, half black, half lit; a squad stands between them. Frost is the hottest tone there, so houses take snow |
 | Desert fortress | sand in long ridges that one wind has drawn, bright on one side. A dry sea: dark sand in winding dunes. A wood is one red rock in level layers, broken in straight lines; a squad stands on top of it |
 | Tether | a green moor in a storm with rain. Streaks of long grass, big waves with foam, calm in the far north and south. A wood is trees that the wind has bent; a squad stands between the trunks. Waves, grass and crowns move in the same gusts, and stand still with less motion and after 30 seconds without an input |
 
-How they look, and why: `art/source/home-planets/README.md`. Scenes: `home-shell`, `home-saucer`, `home-fortress`, `home-tether`, and at four moments of the wind `home-tether-wind`. The planet of the stealth keep is not drawn yet, it plays on ice.
+How they look, and why: `art/source/home-planets/README.md`. Scenes: `home-shell`, `home-saucer`, `home-keep`, `home-fortress`, `home-tether`, and at four moments of the wind `home-tether-wind`.
 
 - Every base, every drill and every tower shows the colour of its side from above, near and far.
 - A field ends before the border of its land. The border stays in sight.

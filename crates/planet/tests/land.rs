@@ -8,8 +8,10 @@ use planet::build::land::land;
 use planet::build::materials::Stuff;
 use planet::build::mesh::Maker;
 use planet::build::sea::sea;
-use planet::build::world::{Kind, Stand, World};
-use planet::{Camera, Colour, Detail, Face, Frame, Line, Mesh, Painter, Planet, Scene, Vec3, View};
+use planet::build::world::{Kind, Race, Stand, World};
+use planet::{
+    Camera, Colour, Detail, Face, Frame, Globe, Home, Line, Mesh, Painter, Planet, Scene, Vec3, View,
+};
 
 /// Units.
 const APART: f32 = 1e-3;
@@ -147,4 +149,16 @@ fn a_planet_of_one_kind_can_be_drawn() {
             }
         }
     }
+}
+
+#[test]
+fn lava_runs_and_with_less_motion_it_stands_still() {
+    let stands = vec![Stand { kind: Kind::Sea, side: 0, unit: None }; 162];
+    let mut globe = Globe::at_home(Home::Lava, 4, stands, [Race::Keep; 4]);
+    let frame = Frame { width: 260, height: 300, above: 0., below: 0., point: 2. };
+    let mut at = |time: f32, moves: bool| {
+        globe.paint(View { lon: 0., lat: 0., zoom: 1. }, frame, time, moves, !moves).tones.clone()
+    };
+    assert!(at(0., true) != at(7., true));
+    assert!(at(0., false) == at(7., false));
 }

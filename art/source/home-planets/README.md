@@ -2,8 +2,6 @@
 
 Each of the five races besides basalt has a planet in its own style. Rules, words and prices are the same on all of them. The game draws them by itself, there is no model: **the code is the source**.
 
-**Not in the game yet** (2026-12-29): the planet of the stealth keep comes with #589. Until then its file and its scene do not exist, it plays on ice, and the tools show it in its tones with the ground of ice. That issue takes this line out.
-
 The aim: six planets that one hand drew. Each is known at first sight, and none is louder than basalt.
 
 | To see | Open |
