@@ -116,12 +116,14 @@ mod tests {
     }
 
     #[test]
-    fn title_map_free_play_and_guide_have_orbit_and_sound_off_has_none() {
+    fn title_map_free_play_and_guide_have_orbit_and_music_off_has_none() {
         for name in ["title", "map", "space-galaxies", "pause-map", "free", "guide"] {
             assert_eq!(song(Game::scene(name).unwrap()), "orbit 126", "{name}");
         }
         assert_eq!(song(Game::new(None)), "orbit 126");
-        assert_eq!(song(Game::new(Some("sound off"))), "");
+        assert_eq!(song(Game::new(Some("music off"))), "");
+        assert_eq!(song(Game::new(Some("sound off\nmusic on"))), "orbit 126");
+        assert_eq!(song(Game::new(Some("sound off"))), "", "a save from before the key");
     }
 
     #[test]
@@ -139,8 +141,8 @@ mod tests {
         game.input(Input::Away(false));
         press(&mut game, "Back", &mut songs);
         assert_eq!(songs, ["orbit 126", "thaw 144"], "the pause and its guide");
-        press(&mut game, "Sound on", &mut songs);
-        press(&mut game, "Sound off", &mut songs);
+        press(&mut game, "Music on", &mut songs);
+        press(&mut game, "Music off", &mut songs);
         press(&mut game, "Map", &mut songs);
         assert_eq!(songs, ["orbit 126", "thaw 144", "", "thaw 144", "orbit 126"]);
     }
