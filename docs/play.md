@@ -30,7 +30,7 @@ The same everywhere. Each has motion or shape, never colour alone. **What can be
 | Ready | The squad stands, breathes and looks around, a stone of light hops over it. Over a base that can buy, ore hops | This can do something useful now |
 | Done | All three are on their knees and still, their heads are dark, only the lines of the rank burn. Only squads of the side whose turn it is: all others stand, in their colour | Nothing more this turn |
 | Chosen | Lines in the side's colour run from the border of the tile inwards | This is in hand |
-| Bright | The tiles stay as they are, in one outline. All others are dark | Tap here: it goes there, and what is not yours becomes yours |
+| Bright | The tiles stay as they are. All others are dark. The border of the own land runs on through them: inside it is a walk, beyond it is new land | Tap here: it goes there, and what is not yours becomes yours |
 | Target | The sign of a target hops over a bright tile | Tap here and something of the rival is gone |
 | Closed | A dark tile with a lock and the rank it needs, or a high tower where nobody gets in | A tap says why |
 
@@ -47,7 +47,7 @@ How they are drawn: `docs/interface.md`, "Marks on the ground". Picture: [phone]
 | The ring speaks | The planet turns to what it speaks of. Nothing hops | Keys are away. It stands at the left behind a white sheet with its words. A tap shows all letters, the next one goes on, Skip ends it. In the middle of a turn a tap on a tile sends it away and counts for the tile |
 | Nothing chosen | Over what is ready something hops, all else is still | End turn is quiet. A key for each unit that can act and each base that can buy, with its ore where there are several, `Build` if only land can. A tap on one chooses it |
 | A unit chosen | Its lines, where it can go, all else dark | Its name and one line. One key: rank up, with the price |
-| A base chosen | Its lines, where a new unit can stand, on own land and on nobody's beside it, in one outline. All else dark | Its name and one line: on own land the unit can still move, on new land it has moved. One key: unit, with the price. The tiles are bright at once. A tap on one buys it. The new unit is chosen, but not where it has moved: there it kneels and nothing is chosen. The base is one of them only after a tap on the key, so that two quick taps buy nothing |
+| A base chosen | Its lines, where a new unit can stand, on own land and on nobody's beside it. All else dark | Its name and one line: on own land the unit can still move, on new land it has moved. One key: unit, with the price. The tiles are bright at once. A tap on one buys it. The new unit is chosen, but not where it has moved: there it kneels and nothing is chosen. The base is one of them only after a tap on the key, so that two quick taps buy nothing |
 | An own empty tile chosen | Its lines. While a key is pressed, its ghost stands on the tile | Its name and one line. Up to three keys: tower, panels, drill, each with picture and price. While one is pressed the plate says what changes a turn |
 | An own tower chosen | Its lines. The tiles it guards are bright, all else dark | Its name and one line. One key: high tower |
 | Too dear | Nothing hops over the base | The key is night and keeps its price. A tap shakes it, and the line says what is missing |

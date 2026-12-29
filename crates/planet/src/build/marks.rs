@@ -16,8 +16,7 @@ pub struct Marks {
     /// Lines in the colour of `side` run from its border inwards.
     pub chosen: Option<usize>,
     pub side: u8,
-    /// Where it can go: these tiles stay bright, with one outline around all of them. Unless there are none every other
-    /// tile is dark.
+    /// Where it can go: these tiles stay bright. Unless there are none every other tile is dark.
     pub reach: Vec<usize>,
     /// The one of them under a finger or the pointer: a line within its border.
     pub aim: Option<usize>,
@@ -51,7 +50,7 @@ const EDGE: f32 = 2.;
 /// Seconds until a line lies where the one before it lay, and in how many steps it goes there.
 const PULSE: f32 = 0.8;
 const STEPS: usize = 48;
-/// How thick the line in the tile under a finger is. At the rim of the planet it still has to show beside the outline.
+/// How thick the line in the tile under a finger is. At the rim of the planet it still has to show.
 const AIM: [f32; 2] = [0.2, 4.];
 
 /// The lines of a chosen tile in pixels from its border, thinner and thinner. `room`: pixels to its middle. `time`: they
@@ -91,19 +90,13 @@ pub fn marks(world: &World, maker: &mut Maker, marks: &Marks, scale: f64, open: 
         maker.on(tile).face(&plate, Stuff::Glow, Top::default());
     }
     let lit = |id: usize| marks.reach.contains(&id) || marks.chosen == Some(id);
-    // where the outline of all that is lit runs there is no second line
-    let edge = |a: usize, b: usize| !marks.reach.is_empty() && lit(a) != lit(b);
     for id in (0..world.tiles.len()).filter(|id| world.sites[*id].side > 0 && !open.contains(id)) {
         let wide = if marks.realm.contains(&id) { WIDE } else { 1 };
         for i in 0..wide {
-            border(world, maker, id, BORDER + f64::from(i) / FINE / scale, &|beside| !edge(id, beside));
+            border(world, maker, id, BORDER + f64::from(i) / FINE / scale);
         }
     }
-    let look = Stroke { side: marks.side, ..ground() };
     for id in (0..world.tiles.len()).filter(|id| !marks.reach.is_empty() && lit(*id)) {
-        for i in 0..WIDE {
-            outline(world, maker, id, &lit, f64::from(i) / FINE / scale, look);
-        }
         // One thin line where two of them meet, or white tiles would be one. Between two sides runs their border.
         let (tile, side) = (&world.tiles[id], |id: usize| world.sites[id].side);
         for (k, (a, b)) in sides(&tile.outline).enumerate() {
@@ -136,7 +129,7 @@ fn ring(world: &World, maker: &mut Maker, id: usize, inside: f64) {
 
 /// Each edge of a tile that is not shared with one of its own, so far inside, from where it meets the next to where it
 /// ends.
-fn edges(tile: &Tile, inside: f64, own: impl Fn(usize) -> bool) -> Vec<(usize, [Point2; 2])> {
+fn edges(tile: &Tile, inside: f64, own: impl Fn(usize) -> bool) -> Vec<[Point2; 2]> {
     let (n, outline) = (tile.beside.len(), &tile.outline);
     let own = |k: usize| own(tile.beside[k % n]);
     let inner = inset(outline, inside);
@@ -146,37 +139,19 @@ fn edges(tile: &Tile, inside: f64, own: impl Fn(usize) -> bool) -> Vec<(usize, [
         let [before, a, b, after] = [k + n - 1, k, k + 1, k + 2].map(|i| outline[i % n]);
         let from = if own(k + n - 1) { meet(a, before) } else { inner[k] };
         let to = if own(k + 1) { meet(b, after) } else { inner[(k + 1) % n] };
-        (tile.beside[k], [from, to])
+        [from, to]
     };
     (0..n).filter(|k| !own(*k)).map(edge).collect()
 }
 
-/// The piece of a tile in the outline of all that is lit.
-fn outline(
-    world: &World,
-    maker: &mut Maker,
-    id: usize,
-    lit: &impl Fn(usize) -> bool,
-    inside: f64,
-    look: Stroke,
-) {
-    let tile = &world.tiles[id];
-    maker.on(tile);
-    for (_, ends) in edges(tile, inside, lit) {
-        maker.line(&ends.map(|[x, y]| [x, y, HIGH]), look);
-    }
-}
-
 /// The piece of a tile in the outline of its realm, each edge with as many cuts as the side has sides before it.
-/// `shows`: whether there is one towards this tile.
-fn border(world: &World, maker: &mut Maker, id: usize, inside: f64, shows: &impl Fn(usize) -> bool) {
+fn border(world: &World, maker: &mut Maker, id: usize, inside: f64) {
     let (tile, side) = (&world.tiles[id], world.sites[id].side);
     let cuts = f64::from(side - 1);
     let gap = [0., 1. / 4., 1. / 6., 1. / 8.][usize::from(side - 1)];
     let piece = (1. - cuts * gap) / (cuts + 1.);
     maker.on(tile);
-    let edges = edges(tile, inside, |beside| world.sites[beside].side == side);
-    for (_, [from, to]) in edges.into_iter().filter(|(beside, _)| shows(*beside)) {
+    for [from, to] in edges(tile, inside, |beside| world.sites[beside].side == side) {
         for i in 0..side {
             let start = f64::from(i) * (piece + gap);
             let ends = [start, start + piece].map(|t| lerp(from, to, t)).map(|[x, y]| [x, y, HIGH]);
