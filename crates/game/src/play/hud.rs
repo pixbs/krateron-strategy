@@ -584,6 +584,8 @@ pub(crate) struct Hud {
     /// What still calls in this turn, and the middle of its key.
     stood: Vec<(TileId, [i32; 2])>,
     flies: Vec<Flies>,
+    /// Commands of this turn at the last picture.
+    commands: usize,
     /// The keys that stand there, and since when.
     since: Vec<(Press, f64)>,
     /// Milliseconds.
@@ -630,11 +632,13 @@ impl Hud {
             || fresh
     }
 
-    /// What is done leaves its key as a small star. What calls again takes that back.
+    /// What is done leaves its key as a small star.
     fn fly(&mut self, view: &View, zones: &Zones, keys: &Keys, seconds: f64, still: bool) {
         self.flies.iter_mut().for_each(|(.., ms)| *ms += seconds * 1000.0);
-        self.flies.retain(|(at, _, ms)| *ms < FLIGHT && !view.calls(*at));
-        if still || !view.own_turn() {
+        self.flies.retain(|(.., ms)| *ms < FLIGHT);
+        let before = std::mem::replace(&mut self.commands, view.game.kept().len());
+        // After Undo there may be less to do again, but nothing was done.
+        if still || !view.own_turn() || self.commands < before {
             self.stood.clear();
             self.flies.clear();
         }
@@ -1092,18 +1096,18 @@ mod tests {
             hud.step(&hand.view(game), &zones, seconds, still);
             hud.flies.iter().map(|(at, ..)| *at).collect::<Vec<_>>()
         };
-        assert_eq!(step(&game, 0.1, false), []);
+        assert!(step(&game, 0.1, false).is_empty());
         let to = game.answers().ways(8).unwrap().claim[0];
         for still in [false, true] {
             game.send(Command::Move { from: 8, to }).unwrap();
             let flies: &[TileId] = if still { &[] } else { &[8] };
             assert_eq!(step(&game, 0.1, still), flies);
             game.undo();
-            assert_eq!(step(&game, 0.1, still), []);
+            assert!(step(&game, 0.1, still).is_empty());
         }
         game.send(Command::Move { from: 8, to }).unwrap();
         step(&game, 0.1, false);
-        assert_eq!(step(&game, FLIGHT / 1000.0, false), []);
+        assert!(step(&game, FLIGHT / 1000.0, false).is_empty());
     }
 
     #[test]
