@@ -32,6 +32,7 @@ Where text and picture disagree, the picture wins.
 New in it:
 
 - the part `cloth`: only the desert fortress has it, see "Wind". `follows` is how much a point goes with the wind, 0 where the cloth is sewn on.
+- the parts `held left` and `held right`: a weapon with the arm that holds it. `follows` is 0 at the shoulder. The page moves them with the chest, the game turns them ahead in a strike.
 - the tones below. `coat`, `shell`, `black` and `light` are those of basalt.
 
 | `tone` | Left wall | Right wall | Top in the shade | Top in the sun |
@@ -74,7 +75,7 @@ The colours of the planets were copied from a draft. Where the game has its own,
 
 ## Weak
 
-- **Movements** are those of basalt. In `look/moves.png` nothing breaks, but: only the stealth keep thrusts its weapon, the others lunge with body and head and hold theirs still, for it belongs to the chest. The gown of the shell stands out far behind in a run. The saucer has no legs and glides, leaning.
+- **Movements** are those of basalt. In `look/moves.png` nothing breaks, but: only the stealth keep and the gun of the desert fortress thrust, the others lunge with body and head and hold theirs still. The gown of the shell stands out far behind in a run. The saucer has no legs and glides, leaning. The game differs, `crates/planet/src/build/acts.rs`: bow, blades and guns go ahead in the strike, the gown stays closer, the saucer does not bound, and cloth keeps to the wind when a figure looks around.
 - The poles of the stealth keep are higher than the heads beside them, as the spears of basalt are.
 - Rank 3 of the desert fortress: seen from the front its dark blades blend a little with the dark legs.
 - Many faces: white shell and tether have more than basalt. The game needs fewer.

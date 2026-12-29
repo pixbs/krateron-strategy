@@ -166,12 +166,12 @@ impl Globe {
         let same = stands.iter().map(below).eq(self.stands.iter().map(below)) && (passing || !self.passing);
         self.acts.change([&self.stands, &stands], &moves);
         for step in &self.moves {
-            if let Move::Walk { way, rank, goes, .. } = step
+            if let Move::Walk { way, goes, .. } = step
                 && let Some(to) = way.last()
                 && stands[*to].unit.is_some()
                 && self.stands[*to].unit.is_none()
             {
-                self.acts.come(*to, run::came(&self.world, &self.moves, way, *rank, *goes));
+                self.acts.come(*to, run::came(&self.world, &self.moves, way, *goes));
             }
         }
         for (site, stand) in self.world.sites.iter_mut().zip(&stands) {
@@ -229,7 +229,7 @@ impl Globe {
         let same = !std::mem::take(&mut self.changed)
             && self.scale == Some(camera.scale)
             && self.camera.as_ref() == Some(&camera);
-        let stances = self.acts.stances(&self.world, (!still).then_some(time));
+        let stances = self.acts.stances(&self.world, (!still).then_some(time), camera.near);
         let fresh = match (same, stances == self.stances) {
             (false, _) => Fresh::All,
             (true, false) => Fresh::Figures,
@@ -242,7 +242,8 @@ impl Globe {
             let claimed = |step: &Move| if let Move::Claim { at, .. } = step { Some(*at) } else { None };
             let open: Vec<usize> = self.moves.iter().filter_map(claimed).collect();
             marks(&self.world, &mut self.top, &self.marks, camera.scale.into(), &open);
-            moving::top(&self.world, &mut self.top, &self.moves);
+            let wind = (!still && camera.near).then_some(time);
+            moving::top(&self.world, &mut self.top, &self.moves, wind);
             units::squads(&self.world, &mut self.top, &self.stances);
         }
         let camera = self.camera.insert(camera);

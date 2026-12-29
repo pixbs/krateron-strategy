@@ -7,7 +7,7 @@
 use std::collections::HashMap;
 use std::sync::LazyLock;
 
-use super::acts::{Part, Stance, wave};
+use super::acts::{Part, Stance, fold};
 use super::city::seen;
 use super::materials::Stuff;
 use super::mesh::{Maker, Top};
@@ -260,17 +260,35 @@ fn turned([f, l]: Point2, [c, s]: Point2) -> Point2 {
     [f * c - l * s, f * s + l * c]
 }
 
+/// The clothes of a race.
+struct Clothes {
+    sides: Vec<Side>,
+    corners: Vec<Corner>,
+}
+
+/// A point that many sides share: it moves once for all.
+struct Corner {
+    part: Part,
+    /// In units, and how much it follows.
+    at: Point3,
+    follows: f64,
+    /// Which ranks have it, by their numbers.
+    ranks: [bool; 4],
+}
+
 struct Side {
     stuff: Stuff,
     only: Only,
     part: Part,
     ranks: &'static str,
-    /// In units, and how much each follows.
-    points: Vec<(Point3, f64)>,
+    /// Places in the corners.
+    points: Vec<usize>,
+    /// Of cloth: where its middle is in the wave.
+    fold: f64,
 }
 
 /// In the order of [`Race`].
-static FIGURES: LazyLock<[Vec<Side>; 6]> = LazyLock::new(|| {
+static FIGURES: LazyLock<[Clothes; 6]> = LazyLock::new(|| {
     [
         include_str!("../../shapes/squads.txt"),
         include_str!("../../shapes/shell.txt"),
@@ -279,10 +297,19 @@ static FIGURES: LazyLock<[Vec<Side>; 6]> = LazyLock::new(|| {
         include_str!("../../shapes/fortress.txt"),
         include_str!("../../shapes/tether.txt"),
     ]
-    .map(|file| file.lines().map(side).collect())
+    .map(|file| {
+        let mut corners = Vec::new();
+        let mut places = HashMap::new();
+        let sides = file.lines().map(|line| side(line, &mut corners, &mut places)).collect();
+        Clothes { sides, corners }
+    })
 });
 
-fn side(line: &'static str) -> Side {
+fn side(
+    line: &'static str,
+    corners: &mut Vec<Corner>,
+    places: &mut HashMap<(&'static str, &'static str), usize>,
+) -> Side {
     let mut words = line.split(' ');
     let [tone, part, ranks] = std::array::from_fn(|_| words.next().expect("tone, part and ranks"));
     let stuff = match tone {
@@ -301,6 +328,7 @@ fn side(line: &'static str) -> Side {
         "edge" => Stuff::Edge,
         _ => panic!("no tone is called {tone}"),
     };
+    let name = part;
     let part = match part {
         "left-foot" => Part::Left,
         "right-foot" => Part::Right,
@@ -309,24 +337,33 @@ fn side(line: &'static str) -> Side {
         "arm" => Part::Arm,
         "spear" => Part::Spear,
         "cloth" => Part::Cloth,
+        "held-left" => Part::Aims,
+        "held-right" => Part::Swings,
         _ => panic!("no part is called {part}"),
     };
     // from far away these are less than a pixel
     let only = if matches!(part, Part::Left | Part::Right | Part::Arm) { Only::Near } else { Only::Both };
-    let point = |word: &str| {
-        let mut numbers = word.split(',').map(|n| n.parse().expect("a number"));
-        let [f, l, up] = std::array::from_fn(|_| numbers.next().expect("three numbers"));
-        ([f * PIXEL[0], l * PIXEL[0], up * PIXEL[1]], numbers.next().unwrap_or(1.))
+    let mut mid = [0.; 3];
+    let mut point = |word: &'static str| {
+        let place = *places.entry((name, word)).or_insert_with(|| {
+            let mut numbers = word.split(',').map(|n| n.parse().expect("a number"));
+            let [f, l, up] = std::array::from_fn(|_| numbers.next().expect("three numbers"));
+            let at = [f * PIXEL[0], l * PIXEL[0], up * PIXEL[1]];
+            corners.push(Corner { part, at, follows: numbers.next().unwrap_or(1.), ranks: [false; 4] });
+            corners.len() - 1
+        });
+        ranks.bytes().for_each(|rank| corners[place].ranks[usize::from(rank - b'0')] = true);
+        mid = add(mid, corners[place].at);
+        place
     };
-    let points: Vec<(Point3, f64)> = words.map(point).collect();
-    let stuff = if part == Part::Cloth { folded(stuff, &points) } else { stuff };
-    Side { stuff, only, part, ranks, points }
+    let points: Vec<usize> = words.map(&mut point).collect();
+    let mid = mul(mid, 1. / points.len() as f64);
+    Side { stuff, only, part, ranks, points, fold: fold(mid) }
 }
 
-/// Light and shade run along cloth with its folds.
-fn folded(stuff: Stuff, points: &[(Point3, f64)]) -> Stuff {
-    let mid = mul(points.iter().map(|(p, _)| *p).fold([0.; 3], add), 1. / points.len() as f64);
-    match (stuff, sin(wave(mid))) {
+/// Light and shade run along cloth with its folds, from one tone to the next. `high`: how high the wave is there, −1 to 1.
+fn folded(stuff: Stuff, high: f64) -> Stuff {
+    match (stuff, high) {
         (Stuff::Light, _) => Stuff::Blaze,
         (Stuff::Black, _) => Stuff::Lining,
         (Stuff::Mail, high) => {
@@ -372,6 +409,7 @@ pub(super) fn figure(
         return;
     }
     let rank = rank - u8::from(stance.before);
+    let stance = &stance.worn(race, rank);
     let [x, y, z] = feet.at;
     let looks = turned(feet.turned, [cos(stance.faces), sin(stance.faces)]);
     let place = |[f, l, up]: Point3| {
@@ -383,15 +421,24 @@ pub(super) fn figure(
     if stance.small >= 1. {
         return;
     }
+    let Clothes { sides, corners } = &FIGURES[race as usize];
+    let now = |corner: &Corner| match corner.part {
+        _ if !corner.ranks[usize::from(rank)] => [0.; 3],
+        Part::Cloth => place(stance.cloth(corner.at, corner.follows, wind)),
+        part => place(stance.place(part, corner.at, corner.follows)),
+    };
+    let corners: Vec<Point3> = corners.iter().map(now).collect();
     let rank = char::from(b'0' + rank);
-    for side in FIGURES[race as usize].iter().filter(|side| side.ranks.contains(rank)) {
-        let now = |(p, follows): &(Point3, f64)| match side.part {
-            Part::Cloth => stance.cloth(*p, *follows, wind),
-            part => stance.place(part, *p, *follows),
-        };
-        let points: Vec<Point3> = side.points.iter().map(|point| place(now(point))).collect();
+    let mut points = Vec::new();
+    for side in sides.iter().filter(|side| side.ranks.contains(rank)) {
+        points.clear();
+        points.extend(side.points.iter().map(|at| corners[*at]));
         let top = Top { only: side.only, mid: Some(feet.at), ..Top::default() };
-        let stuff = match side.stuff {
+        let stuff = match side.part {
+            Part::Cloth => folded(side.stuff, sin(side.fold + stance.breeze.wave)),
+            _ => side.stuff,
+        };
+        let stuff = match stuff {
             stuff if !stance.glows => stuff,
             Stuff::Light | Stuff::Armour | Stuff::Boot | Stuff::Shield => Stuff::Light,
             _ => Stuff::Blaze,
@@ -407,4 +454,28 @@ pub(super) fn tops(world: &World, id: usize, rank: u8, stances: &[Stance; 3]) ->
     let head = |k: usize| over(k, stances[k].neck(NECK * PIXEL[1])[2] + f64::from(Head::RADIUS));
     let spear = rank > 1 && matches!(world.sites[id].race, Race::Basalt | Race::Keep);
     [[0, 1, 2].map(head), [0, 1, 2].map(|k| over(k, if spear { SPEAR } else { 0. }))]
+}
+
+#[cfg(test)]
+mod tests {
+    use super::super::acts::Breeze;
+    use super::*;
+
+    #[test]
+    fn light_runs_along_the_folds_and_none_blinks() {
+        let cloth = FIGURES[Race::Fortress as usize].sides.iter().filter(|side| side.part == Part::Cloth);
+        for side in cloth {
+            let tone = |picture: u32| {
+                let breeze = Breeze::at(f64::from(picture) / 12., 0.3, 1);
+                folded(side.stuff, sin(side.fold + breeze.wave))
+            };
+            let tones: Vec<_> = (0..120).map(tone).collect();
+            let blinks =
+                |two: &[Stuff]| matches!(two, [Stuff::Crest, Stuff::Trough] | [Stuff::Trough, Stuff::Crest]);
+            assert!(!tones.windows(2).any(blinks));
+            // no tone for a single picture between two that are the same
+            assert!(!tones.windows(3).any(|t| t[0] == t[2] && t[0] != t[1]), "{tones:?}");
+            assert_eq!(tones.contains(&Stuff::Crest), side.stuff == Stuff::Stone);
+        }
+    }
 }

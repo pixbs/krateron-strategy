@@ -72,7 +72,7 @@ fn main() {
         }
     }
     let breathe = |world: &World, maker: &mut Maker, time: f32| {
-        squads(world, maker, &Acts::default().stances(world, Some(time)));
+        squads(world, maker, &Acts::default().stances(world, Some(time), true));
     };
     let state = manned();
     let world = crowd(&state, |world, maker| breathe(world, maker, 0.));
@@ -100,6 +100,7 @@ fn main() {
     for (zoom, view) in [(0., "whole"), (1., "near ")] {
         let front = |turn| [10. * turn - 5., -5.];
         outside::say(&format!("n4 {view} {UNITS} squads {}", compare(&mut races, zoom, front)));
+        outside::say(&format!("n4 {view} {UNITS} squads breathe {}", breathing(&mut races, zoom, front)));
     }
 }
 
@@ -141,6 +142,36 @@ fn compare<const N: usize>(
             }
         }
     }
+    beside(races, spent)
+}
+
+/// The same for the pictures of a view that does not change, with all that moves by itself.
+fn breathing<const N: usize>(
+    races: &mut [(&str, Globe); N],
+    zoom: f64,
+    at: impl Fn(f64) -> [f64; 2],
+) -> String {
+    let mut spent = [[f64::MAX; TURNS]; N];
+    for turn in 0..TURNS {
+        let [lon, lat] = at(turn as f64 / TURNS as f64);
+        let view = View { lon, lat, zoom };
+        races.iter_mut().for_each(|(_, globe)| _ = globe.paint(view, FRAME, 0., true, true));
+        // from the third picture on only the figures are drawn again
+        for picture in 0..ROUNDS + 2 {
+            let time = (turn * ROUNDS + picture) as f32 / 12.;
+            for ((_, globe), spent) in races.iter_mut().zip(&mut spent) {
+                let start = outside::now();
+                std::hint::black_box(globe.paint(view, FRAME, time, true, false));
+                if picture > 1 {
+                    spent[turn] = spent[turn].min(outside::now() - start);
+                }
+            }
+        }
+    }
+    beside(races, spent)
+}
+
+fn beside<const N: usize>(races: &[(&str, Globe); N], spent: [[f64; TURNS]; N]) -> String {
     let usual = spent.map(|spent| spent.iter().sum::<f64>() / TURNS as f64);
     let line = races
         .iter()

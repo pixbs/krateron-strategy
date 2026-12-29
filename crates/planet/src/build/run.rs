@@ -4,7 +4,7 @@
 
 use std::f64::consts::{PI, TAU};
 
-use super::acts::{Gait, Stance};
+use super::acts::{Breeze, Gait, Stance, own};
 use super::mesh::Maker;
 use super::moving::Move;
 use super::sphere::{Point3, Tile, add, atan2, cross, dot, length, lerp, mul, sub, tile_at, unit};
@@ -252,7 +252,7 @@ fn thrust(pictures: f64) -> f64 {
 }
 
 /// One figure in one picture.
-fn figure(way: &Way, figure: usize, rank: u8, goes: Goes, picture: u8) -> (Spot, Stance) {
+fn figure(way: &Way, figure: usize, goes: Goes, picture: u8) -> (Spot, Stance) {
     let times = Times::of(way.points.len(), goes == Goes::Strikes);
     let [runs, strikes, enters] = [times.runs, times.strikes, times.enters].map(f64::from);
     let place = |now: f64| match goes {
@@ -278,8 +278,7 @@ fn figure(way: &Way, figure: usize, rank: u8, goes: Goes, picture: u8) -> (Spot,
         Goes::Strikes if struck <= 0. => (leg(0., way.border, runs), now / STEPS),
         Goes::Strikes if struck <= strikes => {
             let hit = thrust(struck - 0.35 * figure as f64);
-            let forth = hit.max(0.) * if rank == 1 { 2.6 } else { 0.5 };
-            return (spot, Stance::on_way(Gait { hit, forth, ..Gait::default() }));
+            return (spot, Stance::on_way(Gait { hit, ..Gait::default() }));
         }
         Goes::Strikes => (leg(way.border, way.long(), enters), (struck - strikes) / STEPS),
     };
@@ -302,14 +301,17 @@ fn toward(from: Point3, to: Spot) -> Point3 {
     add(mul(from, cos(angle)), mul(left, sin(angle)))
 }
 
-/// The three on their way in one picture.
-pub(super) fn squad(world: &World, maker: &mut Maker, moves: &[Move], step: &Move) {
+/// The three on their way in one picture. `wind`: the seconds, if cloth moves.
+pub(super) fn squad(world: &World, maker: &mut Maker, moves: &[Move], step: &Move, wind: Option<f32>) {
     let Move::Walk { way, rank, picture, goes } = step else { return };
     let (rank, picture, goes) = (*rank, *picture, *goes);
     let (side, race) = (world.sites[way[0]].side, world.sites[way[0]].race);
     for k in 0..3 {
-        let (spot, stance) =
-            figure(&Way::new(world, moves, way, k, goes == Goes::Strikes), k, rank, goes, picture);
+        let (spot, mut stance) =
+            figure(&Way::new(world, moves, way, k, goes == Goes::Strikes), k, goes, picture);
+        // that of the tile where they will stand
+        stance.breeze =
+            wind.map_or_else(Breeze::default, |time| Breeze::at(time.into(), own(way[way.len() - 1]), k));
         // the nearest one of his side gives him its colour
         let own = way.iter().map(|id| &world.tiles[*id]).filter(|tile| world.sites[tile.id].side == side);
         let near = |tile: &&Tile| dot(tile.ground.up, spot.at);
@@ -322,12 +324,12 @@ pub(super) fn squad(world: &World, maker: &mut Maker, moves: &[Move], step: &Mov
 }
 
 /// How far each of the three is turned away from its place, to its left, when the unit has come.
-pub(super) fn came(world: &World, moves: &[Move], way: &[usize], rank: u8, goes: Goes) -> [f64; 3] {
+pub(super) fn came(world: &World, moves: &[Move], way: &[usize], goes: Goes) -> [f64; 3] {
     let strikes = goes == Goes::Strikes;
     [0, 1, 2].map(|k| {
         let way = Way::new(world, moves, way, k, strikes);
         let last = Times::of(way.points.len(), strikes).all() as u8 - 1;
-        let spot = figure(&way, k, rank, goes, last).0;
+        let spot = figure(&way, k, goes, last).0;
         let stands = way.points[way.points.len() - 1].ahead;
         let left = cross(spot.up, stands);
         atan2(dot(spot.ahead, left), dot(spot.ahead, stands))
@@ -355,7 +357,7 @@ mod tests {
         for (to, k) in world.tiles[at].beside.iter().flat_map(|to| [(*to, 0), (*to, 1), (*to, 2)]) {
             let way = Way::new(&world, &[], &[at, to], k, false);
             let feet = |i: u8| {
-                let (spot, stance) = figure(&way, k, 2, Goes::Through, i);
+                let (spot, stance) = figure(&way, k, Goes::Through, i);
                 [0, 1].map(|side| {
                     let place = [STANDS[0], [1., -1.][side] * STANDS[1], 0.];
                     let part = (stance.gait.part + 0.5 * side as f64).rem_euclid(1.);
@@ -377,9 +379,9 @@ mod tests {
         let (mut world, at) = world();
         let mut acts = Acts::default();
         world.sites[at].unit = Some(Unit { rank: 2, pose: Pose::Done });
-        let away = came(&world, &[], &[world.tiles[at].beside[0], at], 2, Goes::Through);
+        let away = came(&world, &[], &[world.tiles[at].beside[0], at], Goes::Through);
         acts.come(at, away);
-        let mut stands = |i: u8| acts.stances(&world, Some(2. + f32::from(i) / 12.))[0].2;
+        let mut stands = |i: u8| acts.stances(&world, Some(2. + f32::from(i) / 12.), true)[0].2;
         let first = stands(0);
         assert!(first.iter().all(|stance| stance.gait.run > 0. && stance.state() == crate::State::Ready));
         assert!(first.iter().zip(away).all(|(stance, away)| stance.faces.abs() < away.abs().max(1e-9)));

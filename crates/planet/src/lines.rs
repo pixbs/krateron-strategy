@@ -1,5 +1,7 @@
 //! Lines, windows and drawings: made of whole pixels, over everything that does not hide them.
 
+use std::ops::Range;
+
 use crate::look::{Look, RIM, WAY};
 use crate::maths::{floor, fract};
 use crate::scene::Part;
@@ -206,7 +208,10 @@ impl Canvas<'_> {
             })
             .collect();
         seen.sort_by(|a, b| a.2.leads.cmp(&b.2.leads).then(a.0.total_cmp(&b.0)));
+        // where the heads before are, how far they reach, and their pixels among all
+        let mut before: Vec<([i32; 2], i32, Range<usize>)> = Vec::new();
         for (near, [x, y], head) in seen {
+            let first = self.stood.len();
             let side = colour(Colour::Owner as u8, sight.tiles[usize::from(head.tile)].owner);
             let [plain, line] = match head.state {
                 State::Ready => [side, NIGHT],
@@ -226,7 +231,13 @@ impl Canvas<'_> {
                 let (x, y) = (x + right, y + up);
                 if self.near.holds(x, y) && near >= self.near.cells[self.near.at(x, y)] {
                     let i = self.near.at(x, y);
-                    let head = || self.stood.iter().any(|(stood, _)| *stood == i);
+                    let head = || {
+                        before.iter().any(|(at, reach, pixels)| {
+                            (x - at[0]).abs() <= *reach
+                                && (y - at[1]).abs() <= *reach
+                                && self.stood[pixels.clone()].iter().any(|(stood, _)| *stood == i)
+                        })
+                    };
                     if self.out.cells[i] == side && (!self.looks.cells[i].is_figure() || head()) {
                         self.out.cells[i] = NIGHT;
                     }
@@ -250,6 +261,7 @@ impl Canvas<'_> {
                     self.stood.push((i, head.tile));
                 }
             }
+            before.push(([x, y], wide / 2, first..self.stood.len()));
         }
     }
 }
