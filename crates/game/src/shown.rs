@@ -615,7 +615,7 @@ impl Place for One {
         let (x, y) = (picture.width as i32 / 2 - 56, picture.height as i32 / 2 - 53);
         let fresh = self.0.step(seconds, [x, y, 112, 106], shared.still) || shared.stale;
         if fresh {
-            picture.tones.fill(Tone::Glacier);
+            picture.clear(Tone::Glacier);
             self.0.draw(picture);
         }
         place::Frame { fresh, next: self.0.next(), go: None }

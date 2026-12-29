@@ -338,8 +338,11 @@ impl Line {
                     text::words(picture, words, left, y, room + x - left - corner(*page), tone);
                 }
                 if page.is_some() {
-                    let [face, ink] =
-                        if lit { [Tone::Glacier, Tone::Night] } else { [Tone::Shade, Tone::Snow] };
+                    let [face, ink] = if lit {
+                        [picture.quiet(Tone::Night), Tone::Night]
+                    } else {
+                        [Tone::Shade, Tone::Snow]
+                    };
                     let (x, y, sign) = (x + room - 8, y + 4, sprite(Sheet::Signs, "guide"));
                     shape::hexagon(picture, [x, y], 10, [face, Tone::Night]);
                     let paint = Paint { ink: Some(ink), ..Paint::default() };
@@ -669,11 +672,11 @@ impl Ending {
     }
 
     /// All but the planet, around it and over it.
-    pub fn draw(&mut self, picture: &mut Picture, zones: &Zones, still: bool) {
+    pub fn draw(&mut self, picture: &mut Picture, stage: &Stage, zones: &Zones, still: bool) {
         let seconds = if still { 0.0 } else { self.seconds };
-        ball::sky(picture, seconds);
+        ball::sky(picture, seconds, |x, y| stage.is_sky([x, y]));
         if self.speaks() {
-            self.turns.draw(picture, zones, (&self.says, self.said), still, Tone::Night);
+            self.turns.draw(picture, zones, (&self.says, self.said), still);
             return;
         }
         self.print(picture, zones);
@@ -689,16 +692,7 @@ impl Ending {
             let more = format!("{word} +{EASIER}");
             let word = if *item == Item::Easier { &more } else { word };
             let form = if i == last { key::Form::Star } else { key::Form::Beside };
-            let key = key::Key {
-                sign,
-                word,
-                form,
-                state,
-                touch,
-                dark: true,
-                ms: seconds * 1000.0,
-                ..Default::default()
-            };
+            let key = key::Key { sign, word, form, state, touch, ms: seconds * 1000.0, ..Default::default() };
             let ms = self.ms - motion::FLAP_NEXT * (last - i) as f64;
             key.appear(picture, place, ms);
         }
@@ -939,9 +933,8 @@ impl Place for Shown {
         let (ending, stage) = self.end();
         let fresh = ending.step(seconds, shared, stage) || shared.stale;
         if fresh {
-            picture.tones.fill(Tone::Glacier);
             stage.draw(picture);
-            ending.draw(picture, &Zones::new(&shared.screen), shared.still);
+            ending.draw(picture, stage, &Zones::new(&shared.screen), shared.still);
         }
         Frame { fresh, next: ending.next(shared, stage), go: None::<Go> }
     }

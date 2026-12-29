@@ -7,7 +7,7 @@ use kit::key::{Form, Key, State as Look, Touch as Held};
 use kit::motion::Flaps;
 use kit::plate::Told;
 use kit::sprite::{Paint, Sheet, Sprite};
-use kit::store::{Stock, at_night, store};
+use kit::store::{Stock, store};
 use kit::{Picture, Tone, motion, shape, text};
 use rules::{
     Command, Event, Goal, Level, Purchase, Rank, Refusal, State, Store, TileId, apply, campaign, forecast,
@@ -475,11 +475,13 @@ impl View<'_> {
     }
 
     /// The bar of land, behind all but the sky.
-    pub fn draw_goal(&self, picture: &mut Picture, stage: &Stage, dark: bool) {
+    pub fn draw_goal(&self, picture: &mut Picture, stage: &Stage) {
         let Some(circle) = stage.circle() else { return };
         let state = self.game.state();
+        // On the night of a rival's turn a line of night would be lost.
+        let border = if picture.sky == Tone::Night { Tone::Shade } else { Tone::Night };
         let mut draw = |parts: &[_], goals: &[_], cut| {
-            let bar = Bar { circle, parts, goals, cut, border: if dark { Tone::Shade } else { Tone::Night } };
+            let bar = Bar { circle, parts, goals, cut, border };
             bar.draw(picture, |x, y| stage.is_sky([x, y]));
         };
         let mine = Some(PLAYER as u8);
@@ -561,10 +563,9 @@ impl View<'_> {
 }
 
 /// Draws the store and gives its place.
-fn draw_store(picture: &mut Picture, zones: &Zones, stocks: &[(&str, Stock)], dark: bool) -> Place {
+fn draw_store(picture: &mut Picture, zones: &Zones, stocks: &[(&str, Stock)]) -> Place {
     let stocks: Vec<Stock> = stocks.iter().map(|(_, stock)| *stock).collect();
-    let draw = if dark { at_night } else { store };
-    draw(picture, 10, zones.store(), zones.big, &stocks)
+    store(picture, 10, zones.store(), zones.big, &stocks)
 }
 
 /// The finger on the keys, and how they move.
@@ -577,8 +578,6 @@ pub(crate) struct Hud {
     focus: bool,
     /// Ore that is still on its way to a base.
     pub comes: Option<(TileId, i32)>,
-    /// The sky is that of the night.
-    pub dark: bool,
     /// A key that shakes, and for how many milliseconds.
     shaken: Option<(Press, f64)>,
     /// A key that was let go swings back.
@@ -673,9 +672,9 @@ impl Hud {
 
     /// The store and the pause sign.
     pub fn draw(&self, picture: &mut Picture, view: &View, zones: &Zones) {
-        draw_store(picture, zones, &view.stocks(zones, self.comes), self.dark);
+        draw_store(picture, zones, &view.stocks(zones, self.comes));
         if view.runs() {
-            draw_pause(picture, zones, self.dark);
+            draw_pause(picture, zones);
         }
     }
 
@@ -716,8 +715,8 @@ impl Hud {
             let freed = self.freed.filter(|(press, _)| *press == stand.press).map(|(_, ms)| ms);
             let (ms, done) = (if self.still { 0.0 } else { self.now }, view.done(&self.flies));
             let side = (stand.press == Press::Faster).then_some(view.game.state().side as u8);
-            let (word, state, dark) = (&stand.word, look, self.dark);
-            let key = Key { sign, word, form, state, touch, dark, side, done, ms, freed };
+            let (word, state) = (&stand.word, look);
+            let key = Key { sign, word, form, state, touch, side, done, ms, freed };
             let aside = self.shaken.filter(|(press, _)| *press == stand.press);
             let place = [x + aside.map_or(0, |(_, ms)| motion::shake(ms)), y, width, height];
             let ms = self.flaps.ms(number(i, &keys), self.now);
@@ -831,7 +830,7 @@ impl Hud {
         let stocks = view.stocks(zones, self.comes);
         let mut left = 10;
         for (i, (name, Stock { now, next, .. })) in stocks.iter().enumerate() {
-            let [x, y, width, height] = draw_store(&mut zones.floor(), zones, &stocks[..=i], false);
+            let [x, y, width, height] = draw_store(&mut zones.floor(), zones, &stocks[..=i]);
             let place = [left, y, x + width - left, height];
             controls.push(Control { name: format!("{name} {now} {}", signed(*next)), place, on: false });
             left = x + width;
@@ -847,10 +846,9 @@ pub(super) fn pause(zones: &Zones) -> Place {
     [zones.width - 10 - sign.width, y, sign.width, sign.height]
 }
 
-pub(super) fn draw_pause(picture: &mut Picture, zones: &Zones, dark: bool) {
+pub(super) fn draw_pause(picture: &mut Picture, zones: &Zones) {
     let [x, y, ..] = pause(zones);
-    let ink = Some(if dark { Tone::Snow } else { Tone::Night });
-    let ink = Paint { ink, ..Paint::default() };
+    let ink = Paint { ink: Some(picture.ink()[0]), ..Paint::default() };
     zones.sign("pause").draw(picture, x, y, ink);
 }
 

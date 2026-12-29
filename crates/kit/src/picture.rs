@@ -42,7 +42,11 @@ impl Tone {
 }
 
 /// Red, green, blue of each [`Tone`].
-pub const PALETTE: [[u8; 3]; 12] = [
+pub type Palette = [[u8; 3]; 12];
+
+/// That of the planet of ice, and of all that is on no planet. The others have eight tones of their own in the same steps
+/// from dark to light; the four sides never change.
+pub const PALETTE: Palette = [
     [0x0c, 0x0a, 0x1e],
     [0x36, 0x3a, 0x82],
     [0x5f, 0x98, 0xa8],
@@ -57,17 +61,23 @@ pub const PALETTE: [[u8; 3]; 12] = [
     [0xc3, 0xdc, 0xdf],
 ];
 
+/// From this contrast on small letters are read.
+const READ: f32 = 3.2;
+
 /// Tones row by row, from the upper left.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Picture {
     pub width: usize,
     pub height: usize,
     pub tones: Vec<Tone>,
+    pub palette: Palette,
+    /// What stands free stands on this.
+    pub sky: Tone,
 }
 
 impl Picture {
     pub fn new(width: usize, height: usize, tone: Tone) -> Self {
-        Self { width, height, tones: vec![tone; width * height] }
+        Self { width, height, tones: vec![tone; width * height], palette: PALETTE, sky: Tone::Glacier }
     }
 
     /// None outside the picture.
@@ -94,9 +104,40 @@ impl Picture {
     pub fn rgba(&self, out: &mut Vec<u8>) {
         out.clear();
         out.extend(self.tones.iter().flat_map(|tone| {
-            let [r, g, b] = PALETTE[*tone as usize];
+            let [r, g, b] = self.palette[*tone as usize];
             [r, g, b, 255]
         }));
+    }
+
+    /// Nothing but this sky, in the colours of ice.
+    pub fn clear(&mut self, sky: Tone) {
+        self.tones.fill(sky);
+        (self.palette, self.sky) = (PALETTE, sky);
+    }
+
+    /// Whether light letters are read better on the sky than dark ones.
+    pub fn is_dark(&self) -> bool {
+        self.contrast(Tone::Snow, self.sky) > self.contrast(Tone::Night, self.sky)
+    }
+
+    /// Letters that stand on the sky, and quieter ones: light where the sky is dark.
+    pub fn ink(&self) -> [Tone; 2] {
+        if self.is_dark() { [Tone::Snow, self.quiet(self.sky)] } else { [Tone::Night, Tone::Shade] }
+    }
+
+    /// Quieter than snow, and still read on this dark ground: glacier, unless a planet has a dark one.
+    pub fn quiet(&self, ground: Tone) -> Tone {
+        let read = |tone: &Tone| self.contrast(*tone, ground) > READ;
+        [Tone::Glacier, Tone::Pale, Tone::Frost].into_iter().find(read).unwrap_or(Tone::Snow)
+    }
+
+    /// From 1 for the same to about 20 for black and white.
+    pub fn contrast(&self, a: Tone, b: Tone) -> f32 {
+        let light = |tone: Tone| {
+            let [r, g, b] = self.palette[tone as usize].map(|v| (f32::from(v) / 255.).powf(2.2));
+            0.2 * r + 0.7 * g + 0.1 * b + 0.05
+        };
+        light(a).max(light(b)) / light(a).min(light(b))
     }
 
     fn index(&self, x: i32, y: i32) -> Option<usize> {

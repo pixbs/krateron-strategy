@@ -51,8 +51,6 @@ pub struct Key<'a> {
     pub form: Form,
     pub state: State,
     pub touch: Touch,
-    /// It stands on the night, not on the sky of a day.
-    pub dark: bool,
     /// A star that beats in the colour of this side: the turn of a rival goes by faster.
     pub side: Option<u8>,
     /// A star grows with it, from 0 to 1.
@@ -97,12 +95,7 @@ impl Key<'_> {
                 motion::flap(picture, around, ms, |picture| {
                     self.hexagon(picture, [x, y + high / 2], high / 2)
                 });
-                let ink = match (self.dark, self.state == State::Dear) {
-                    (false, false) => Tone::Night,
-                    (false, true) => Tone::Shade,
-                    (true, false) => Tone::Snow,
-                    (true, true) => Tone::Glacier,
-                };
+                let ink = picture.ink()[usize::from(self.state == State::Dear)];
                 self.name(picture, [x, y + high + 3], false, ink);
             }
             _ => {
@@ -131,7 +124,7 @@ impl Key<'_> {
         let x = (x + width / 2).min(most);
         let slot = low - if tall { LETTERS_BIG } else { LETTERS };
         let word = if tall && !big { slot + 5 } else { slot };
-        self.name(picture, [x, word], big, if self.dark { Tone::Snow } else { Tone::Night });
+        self.name(picture, [x, word], big, picture.ink()[0]);
         let next = self.state == State::Next;
         let radius = match self.side {
             _ if next => 17.0 + motion::beat(self.ms),
@@ -142,32 +135,32 @@ impl Key<'_> {
         let radius = radius * if tall { 1.0 } else { 0.8 } + touched + self.pressed();
         let y = slot - 4 - radius.round() as i32;
         if next {
-            let behind = if self.dark { Tone::Glacier } else { Tone::Shade };
+            let behind = picture.ink()[1];
             shape::star(picture, [x, y], radius * 0.6 * there, true, behind);
         }
         let tone = self.side.map_or(Tone::Snow, Tone::side);
         shape::star(picture, [x, y], radius * there, false, tone);
     }
 
-    /// The word on the ground, with a line of the ground around it where it lies over something else.
+    /// The word on the sky, with a line of the sky around it where it lies over something else.
     fn name(&self, picture: &mut Picture, [x, y]: [i32; 2], big: bool, ink: Tone) {
-        let ground = if self.dark { Tone::Night } else { Tone::Glacier };
         for (u, v) in [(-1, 0), (1, 0), (0, -1), (0, 1)] {
-            text::centred(picture, self.word, x + u, y + v, big, ground);
+            text::centred(picture, self.word, x + u, y + v, big, picture.sky);
         }
         text::centred(picture, self.word, x, y, big, ink);
     }
 
     fn hexagon(&self, picture: &mut Picture, [x, y]: [i32; 2], radius: i32) {
+        let dark = picture.is_dark();
         let (face, ink) = match self.state {
             State::Next => (Tone::Snow, Tone::Night),
             State::Ready => (Tone::Shade, Tone::Snow),
-            State::Dear => (Tone::Night, Tone::Glacier),
+            State::Dear => (Tone::Night, picture.quiet(Tone::Night)),
         };
         let border = match self.touch {
-            Touch::None if !self.dark => Tone::Night,
+            Touch::None if !dark => Tone::Night,
             Touch::None if self.state == State::Dear => Tone::Shade,
-            Touch::None => Tone::Glacier,
+            Touch::None => picture.quiet(picture.sky),
             _ if self.state == State::Next => Tone::Shade,
             _ => Tone::Snow,
         };

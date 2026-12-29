@@ -910,9 +910,8 @@ impl Place for Play {
         if !paused && let (Some(ending), Some(stage)) = (&mut self.ending, &mut self.stage) {
             let fresh = ending.step(seconds, shared, stage) || shared.stale || moves;
             if fresh {
-                picture.tones.fill(Tone::Glacier);
                 stage.draw(picture);
-                ending.draw(picture, &zones, still);
+                ending.draw(picture, stage, &zones, still);
             }
             return Frame { fresh, next: ending.next(shared, stage), go: self.go.take() };
         }
@@ -974,25 +973,23 @@ impl Place for Play {
         self.hud.comes = self.moving.as_ref().and_then(Motion::comes);
         let rival = Some(game.state().side).filter(|side| *side != PLAYER);
         moves |= !paused && self.sky.step(rival, seconds, still);
-        self.hud.dark = self.sky.is_dark();
         // His edge grows and his way lies there longer and longer.
         fresh |= moves || watches;
         self.moved = moves;
         if fresh && let Some(stage) = &self.stage {
-            picture.tones.fill(Tone::Glacier);
             match &self.ghost {
-                Some((_, ghost)) => picture.tones.copy_from_slice(&ghost.tones),
+                Some((_, ghost)) => picture.clone_from(ghost),
                 None => stage.draw(picture),
             }
             if paused {
                 if game.winner().is_none() {
-                    view.draw_goal(picture, stage, false);
+                    view.draw_goal(picture, stage);
                 }
                 self.pause.draw(picture, shared, &zones);
             } else {
                 self.sky.draw(picture, stage);
                 if !self.talk.speaks() {
-                    view.draw_goal(picture, stage, self.hud.dark);
+                    view.draw_goal(picture, stage);
                 }
                 let mut signs = signs::signs(game, &self.hand, self.hud.pressed());
                 self.teach.first(game, &mut signs);
@@ -1031,7 +1028,7 @@ impl Place for Play {
                     watch.draw_way(picture, stage);
                 }
                 if self.talk.speaks() {
-                    hud::draw_pause(picture, &zones, self.hud.dark);
+                    hud::draw_pause(picture, &zones);
                 } else {
                     self.hud.draw(picture, &view, &zones);
                 }

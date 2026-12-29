@@ -1,7 +1,7 @@
 //! Who speaks: the figure at the left or at the right edge, behind the sheet with its words.
 
+use kit::Picture;
 use kit::character::{self, Character, Now, Speech, Who};
-use kit::{Picture, Tone};
 use rules::{Figure, Mood, Say};
 
 use super::hud::Zones;
@@ -151,15 +151,8 @@ impl Turns {
         self.ms >= COMES
     }
 
-    /// Who says one of these, the sheet before him, and the sign to skip the rest. `sky`: what is behind him.
-    pub fn draw(
-        &mut self,
-        picture: &mut Picture,
-        zones: &Zones,
-        (says, at): (&[Say], usize),
-        still: bool,
-        sky: Tone,
-    ) {
+    /// Who says one of these, the sheet before him, and the sign to skip the rest.
+    pub fn draw(&mut self, picture: &mut Picture, zones: &Zones, (says, at): (&[Say], usize), still: bool) {
         let (say, last) = (&says[at], at + 1 == says.len());
         let sheet = Sheet::new(zones, &say.words);
         let speech = if self.said > 0.0 { speech(say, self.said) } else { Speech::default() };
@@ -172,12 +165,12 @@ impl Turns {
             };
             let [x, y] = stands(zones, &sheet, right);
             let aside = ((1.0 - (self.ms / COMES).min(1.0)).powi(3) * WAY).round() as i32;
-            figure.draw(picture, [x + if right { aside } else { -aside }, y], right, sky, &now);
+            figure.draw(picture, [x + if right { aside } else { -aside }, y], right, picture.sky, &now);
         }
         let ms = if still { 0.0 } else { self.seconds * 1000.0 };
         sheet.draw(picture, name(say.who), speech.letters, last, ms);
         if !last {
-            draw_skip(picture, zones, if sky == Tone::Night { Tone::Snow } else { Tone::Night });
+            draw_skip(picture, zones);
         }
     }
 }

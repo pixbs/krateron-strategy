@@ -136,8 +136,7 @@ impl Item {
             Item::Next => ("play", "Next", Form::Beside),
         };
         let state = if self == Item::Back { State::Next } else { State::Ready };
-        Cap { sign, word, form, state, touch, dark: true, ms, ..Cap::default() }
-            .draw(picture, self.place(zones));
+        Cap { sign, word, form, state, touch, ms, ..Cap::default() }.draw(picture, self.place(zones));
     }
 }
 

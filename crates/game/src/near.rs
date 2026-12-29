@@ -1,6 +1,6 @@
 //! The planet of the map that is near: it turns by itself or with a finger, and is painted before it has to be there.
 
-use kit::Picture;
+use kit::{Picture, Tone};
 
 use crate::free::{RADIUS, Shot};
 use crate::place::room;
@@ -94,6 +94,11 @@ impl Near {
         stage.aside(east, 0.);
         stage.tilt(north);
         Some(Shot::take(stage, room(size(radius), zones)))
+    }
+
+    /// The sky of a planet by day.
+    pub fn sky(&self, planet: usize) -> Tone {
+        self.stages.iter().find(|(known, _)| *known == planet).map_or(Tone::Glacier, |(_, stage)| stage.sky())
     }
 
     pub fn draw(&mut self, picture: &mut Picture, planet: usize, at: [i32; 2], radius: f64, zones: &Zones) {

@@ -2,13 +2,13 @@ use std::collections::HashSet;
 
 use kit::{Picture, Tone};
 
-use crate::Scene;
 use crate::lines::Canvas;
 use crate::look::{self, Look, Plane};
 use crate::shadow::ShadowMap;
 use crate::sight::Sight;
 use crate::solid::Solids;
-use crate::steps::{self, Field};
+use crate::steps::{self, Field, Sky};
+use crate::{Scene, Style};
 
 /// What is new in a scene since the last one.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -35,6 +35,7 @@ pub struct Painter {
     tones: Field<u8>,
     inked: Field<u8>,
     colours: Field<u8>,
+    sky: Sky,
     /// The pixels of what stands upright and the tile of each, the nearest last.
     stood: Vec<(usize, u16)>,
 }
@@ -65,7 +66,7 @@ impl Painter {
         done("tones");
         steps::ink(&sight, &self.looks, &self.tones, &mut self.inked);
         done("ink");
-        steps::finish(&sight, &self.looks, &self.inked, &mut self.colours);
+        steps::finish(&sight, &self.looks, &self.inked, &mut self.sky, &mut self.colours);
         done("finish");
 
         self.stood.clear();
@@ -89,7 +90,7 @@ impl Painter {
             canvas.heads(&sight, &mesh.heads);
         }
         done("lines");
-        self.colours.picture()
+        self.colours.picture(&scene.planet.home.style())
     }
 
     /// The pixel of the picture, counted from the upper left, among those of the steps.
@@ -100,11 +101,19 @@ impl Painter {
 
     /// Every tile that is not lit goes one step darker as a whole, with all that stands on it. The colours of the sides
     /// stay, so that each squad is still seen.
-    pub fn darken(&self, picture: &mut Picture, lit: &[bool]) {
+    pub fn darken(&self, picture: &mut Picture, lit: &[bool], style: &Style) {
+        let [land, reach] = [style.land, style.reach].map(|colour| steps::tone(colour as u8));
         for (y, row) in picture.tones.chunks_exact_mut(picture.width).enumerate() {
             let from = self.looks.at(0, self.looks.height - 1 - y as i32);
             for (tone, look) in row.iter_mut().zip(&self.looks.cells[from..]) {
-                if look.is != 0 && !lit[look.tile()] {
+                if look.is == 0 {
+                    continue;
+                }
+                if lit[look.tile()] {
+                    if *tone == land && look.high().abs() < GROUND {
+                        *tone = reach;
+                    }
+                } else {
                     *tone = match *tone {
                         Tone::Snow | Tone::Frost => Tone::Steel,
                         Tone::Pale | Tone::Glacier | Tone::Steel => Tone::Shade,
@@ -119,15 +128,25 @@ impl Painter {
 
     /// Another sky, as large as the picture, where the last one showed nothing else.
     pub fn behind(&self, picture: &mut Picture, sky: &Picture) {
-        let rows = picture.tones.chunks_exact_mut(picture.width).zip(sky.tones.chunks_exact(sky.width));
-        for (y, (row, sky)) in rows.enumerate() {
+        let skies = sky.tones.chunks_exact(sky.width).zip(self.sky.tones().chunks_exact(sky.width));
+        let rows = picture.tones.chunks_exact_mut(picture.width).zip(skies);
+        for (y, (row, (sky, own))) in rows.enumerate() {
             let from = self.looks.at(0, self.looks.height - 1 - y as i32);
-            for ((tone, sky), look) in row.iter_mut().zip(sky).zip(&self.looks.cells[from..]) {
-                if look.is == 0 && *tone == Tone::Glacier {
+            let pixels = row.iter_mut().zip(sky).zip(own).zip(&self.looks.cells[from..]);
+            for (((tone, sky), own), look) in pixels {
+                if look.is == 0 && *tone == *own {
                     *tone = *sky;
                 }
             }
         }
+    }
+
+    /// Whether the last picture shows nothing but the sky and its clouds at a pixel, counted from the upper left.
+    pub fn is_sky(&self, x: i32, y: i32) -> bool {
+        self.place(x, y).is_some_and(|at| {
+            let own = self.sky.tones()[y as usize * self.looks.width as usize + x as usize];
+            self.looks.cells[at].is == 0 && self.colours.cells[at] == own as u8
+        })
     }
 
     /// The ground of a tile takes a tone where `on` says so, from 0 at its border to 1 in its middle. `corners` and
@@ -137,9 +156,11 @@ impl Painter {
         picture: &mut Picture,
         tile: usize,
         (corners, mid): (&[[f32; 2]], [f32; 2]),
-        tone: Tone,
+        (tone, style): (Tone, &Style),
         on: impl Fn(f32) -> bool,
     ) {
+        // Lines of night stay, but on black ground they are the ground.
+        let black = style.land == crate::Colour::Night;
         let stood: HashSet<usize> = self.stood.iter().map(|(at, _)| *at).collect();
         // What lies beside a figure stays, or a red head would be lost on a red line.
         let figure = |x: i32, y: i32| {
@@ -159,7 +180,7 @@ impl Painter {
             let Some(look) = self.place(x, y).map(|at| self.looks.cells[at]) else { continue };
             let i = y as usize * picture.width + x as usize;
             let ground = look.is != 0 && look.tile() == tile && look.high().abs() < GROUND;
-            if !ground || picture.tones[i] == Tone::Night {
+            if !ground || picture.tones[i] == Tone::Night && !black {
                 continue;
             }
             let p = [x as f32 + 0.5, y as f32 + 0.5];
@@ -190,9 +211,10 @@ impl Painter {
 }
 
 impl Field<u8> {
-    fn picture(&self) -> Picture {
+    fn picture(&self, style: &Style) -> Picture {
         let (width, height) = (self.width as usize, self.height as usize);
-        let mut picture = Picture::new(width, height, Tone::Night);
+        let sky = steps::tone(style.sky as u8);
+        let mut picture = Picture { palette: style.palette, sky, ..Picture::new(width, height, Tone::Night) };
         for (y, row) in picture.tones.chunks_exact_mut(width).enumerate() {
             let from = self.at(0, self.height - 1 - y as i32);
             for (tone, colour) in row.iter_mut().zip(&self.cells[from..from + width]) {

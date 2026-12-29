@@ -352,7 +352,7 @@ impl Setup {
             };
             let shaken = self.shaken.filter(|(shaken, _)| shaken == item);
             let aside = shaken.map_or(0, |(_, since)| motion::shake(self.ms - since));
-            let key = Cap { touch, dark: true, ms: self.ms, ..*key };
+            let key = Cap { touch, ms: self.ms, ..*key };
             // Two rows of figures reach into each other.
             let more = if key.form == Form::Thing && zones.upright { 2 } else { 0 };
             let place = [x + aside, y - more, *width, high + 2 * more];
@@ -577,7 +577,7 @@ impl Place for FreePlay {
             stage.aside(east * (1. - eased(ms)), 0.);
             // Day comes from the planet, as on the map.
             let corner = f64::from(zones.width).hypot(zones.height.into());
-            disc(picture, [x + size / 2, y + size / 2], eased(ms) * corner, Tone::Glacier);
+            disc(picture, [x + size / 2, y + size / 2], eased(ms) * corner, stage.sky());
             nearer(stage, picture, &zones, [x, y, size], ms);
             let level = self.setup.free.number();
             let go = (ms >= NEARER).then_some(Go::Play { level, hard: false });
@@ -642,12 +642,13 @@ impl Shot {
         stage.step(0., room, true);
         let mut picture = Picture::new(room.frame.width, room.frame.height, Tone::Glacier);
         stage.draw(&mut picture);
-        let sky = sky(&picture);
+        let sky = sky(&picture, stage);
         Shot { size: picture.width as i32, above: room.frame.above as i32, picture, sky }
     }
 
-    /// `x`, `y`: of the square.
+    /// `x`, `y`: of the square. All of the picture takes the colours of this planet.
     pub fn draw(&self, picture: &mut Picture, x: i32, y: i32) {
+        picture.palette = self.picture.palette;
         for (i, tone) in self.picture.tones.iter().enumerate().filter(|(i, _)| !self.sky[*i]) {
             let (across, down) = ((i % self.picture.width) as i32, (i / self.picture.width) as i32);
             picture.set(x + across, y - self.above + down, *tone);
@@ -655,19 +656,19 @@ impl Shot {
     }
 }
 
-/// Which pixels are the sky around a planet: all of its tone that lead to the edge.
-fn sky(picture: &Picture) -> Vec<bool> {
+/// Which pixels are the sky around a planet: all of its tone, and its clouds, that lead to the edge.
+fn sky(picture: &Picture, stage: &Stage) -> Vec<bool> {
     let (wide, high) = (picture.width, picture.height);
     let mut sky = vec![false; wide * high];
     let edge =
         |i: &usize| i.is_multiple_of(wide) || i % wide == wide - 1 || i / wide == 0 || i / wide == high - 1;
     let mut open: Vec<usize> = (0..sky.len()).filter(edge).collect();
     while let Some(i) = open.pop() {
-        if sky[i] || picture.tones[i] != Tone::Glacier {
+        let (x, y) = (i % wide, i / wide);
+        if sky[i] || picture.tones[i] != picture.sky && !stage.is_sky([x as i32, y as i32]) {
             continue;
         }
         sky[i] = true;
-        let (x, y) = (i % wide, i / wide);
         let beside = [
             (x > 0, i.wrapping_sub(1)),
             (x + 1 < wide, i + 1),
