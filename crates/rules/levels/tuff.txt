@@ -8,7 +8,7 @@ par 4
 was 1
 card Half your people left.|Win the first planet back.
 say start ring calm: Good, you are awake. I am Ring. I help you lead our people.
-say start ring low: Half of them follow another leader now. Look for the blue light.
+say start ring low base: Half of them follow another leader now. Look for the blue light.
 say start ring calm: This is your unit. Tap it. It can go to every bright tile.
 say claim ring calm: That land is yours now. A unit moves once a turn.
 say claim Drag the planet to turn it. There is land on the far side too.
@@ -42,7 +42,7 @@ coins 1
 par 5
 was 2
 card Their drill shuts the gate.|Panels sleep under the ice.
-say start ring calm: Their drill shuts your only way out. Rank 1 cannot take it. Rank 2 can.
+say start ring calm drill: Their drill shuts your only way out. Rank 1 cannot take it. Rank 2 can.
 say start ring calm: Pay ore to learn Rank 2, then raise a unit. What you learn lasts for this planet.
 say start ring calm: Units eat energy, land gives it. Raise both, and one goes dark.
 say skill You have ore for a skill. The key Skills opens them.
@@ -82,8 +82,8 @@ coins 1
 par 4
 was 3
 card Their leader has a base here.|Take it, or lose yours.
-say start ring worried: Their leader has the main base here. Rank 2 walks into bases. Theirs into yours too.
-say start ring thinking: Learn it here too, raise a unit, and take their base first.
+say start ring worried base: Their leader has the main base here. Rank 2 walks into bases. Theirs into yours too.
+say start ring thinking base: Learn it here too, raise a unit, and take their base first.
 say start ring calm: Your drill turns 3 energy into 2 ore. You know Panels here: each feeds two.
 say base ring surprised: Your base fell. A new one stands, poorer. Guard it.
 say poor You have energy to spare, and little ore. A drill turns 3 energy into 2 ore each turn.

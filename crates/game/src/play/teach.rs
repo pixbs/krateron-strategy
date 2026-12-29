@@ -3,7 +3,7 @@
 use std::collections::BTreeSet;
 
 use rules::{
-    Command, Cover, DRILL_EATS, Event, Free, Goal, Level, Purchase, Side, Skill, State, Store, TileId,
+    Command, Cover, DRILL_EATS, Event, Free, Goal, Level, Purchase, Say, Side, Skill, State, Store, TileId,
     campaign, galaxies, neighbours, planets,
 };
 
@@ -138,7 +138,7 @@ impl Moment {
             Moment::Falls => game.fell(),
             Moment::Dark => game.lost().dark.first().copied(),
             Moment::Holds | Moment::Count => front(state, rival::counts(state)?.0),
-            Moment::Warn => front(state, strongest(state).filter(|side| is_near(state, *side))?),
+            Moment::Warn => taken(game, strongest(state).filter(|side| is_near(state, *side))?),
             Moment::Energy => answers.dark.first().copied(),
             Moment::Hold => {
                 let holds = |state: &State| state.streak[PLAYER as usize] > 0;
@@ -160,6 +160,34 @@ impl Moment {
 }
 
 /// Where the player's last command brought a unit.
+/// The tile of a rival that a unit takes now.
+fn taken(game: &Match, side: Side) -> Option<TileId> {
+    let (state, answers) = (game.state(), game.answers());
+    let ways = answers.useful.units.iter().filter_map(|at| answers.ways(*at));
+    let mut to = ways.flat_map(|ways| ways.fight.iter().chain(&ways.claim));
+    to.find(|to| state.tiles[**to].side == Some(side)).copied()
+}
+
+/// The tile of a rival with this on it that is nearest to another tile.
+fn nearest(state: &State, from: TileId, what: Cover) -> Option<TileId> {
+    let is_it = |at: &TileId| {
+        let tile = &state.tiles[*at];
+        tile.cover == what && tile.side.is_some_and(|side| side != PLAYER)
+    };
+    let mut near = vec![from];
+    let mut i = 0;
+    while let Some(&at) = near.get(i) {
+        if is_it(&at) {
+            return Some(at);
+        }
+        near.extend(
+            neighbours(state.n, at).iter().filter(|at| !near.contains(at)).copied().collect::<Vec<_>>(),
+        );
+        i += 1;
+    }
+    None
+}
+
 fn went(game: &Match) -> Option<TileId> {
     match game.kept().last() {
         Some(Command::Move { to, .. }) => Some(*to),
@@ -295,6 +323,12 @@ impl Teach {
                     say.words = say.words.replace("{more}", &more);
                 }
             }
+            let helps = pages.iter().rposition(|say| say.who.is_guide());
+            let looks = |(page, say): (usize, &Say)| match say.about {
+                Some(what) => nearest(game.state(), at, what),
+                None => (helps == Some(page)).then_some(at),
+            };
+            let at = pages.iter().enumerate().map(looks).collect();
             Some(Speech { keys: vec![key], pages, at })
         };
         // The story first, in one breath with what has to be known.
@@ -302,6 +336,7 @@ impl Teach {
             (Some(mut speech), Some(then)) => {
                 speech.keys.extend(then.keys);
                 speech.pages.extend(then.pages);
+                speech.at.extend(then.at);
                 Some(speech)
             }
             (story, then) => story.or(then),
@@ -311,7 +346,7 @@ impl Teach {
             Moment::Holds => both(moment, Moment::Count),
             // Who has not met him yet hears of him and of the goal first.
             Moment::Warn => {
-                let near = Moment::Warn.seen(game, &here.first).is_some();
+                let near = strongest(game.state()).is_some_and(|side| is_near(game.state(), side));
                 tell(Moment::Rival).filter(|_| near).or_else(|| tell(moment))
             }
             _ => tell(moment),

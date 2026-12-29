@@ -318,7 +318,7 @@ fn a_key_takes_no_finger_before_it_was_seen_and_keeps_its_place() {
     };
     // Who taps on when he has gone presses nothing.
     let say = rules::planets()[0].says[0].clone();
-    let speech = super::talk::Speech { keys: Vec::new(), pages: vec![say], at: 0 };
+    let speech = super::talk::Speech { keys: Vec::new(), pages: vec![say], at: vec![None] };
     let zones = Zones::new(&PHONE);
     table.play.talk.begin(speech, table.play.stage.as_mut().unwrap(), &zones);
     table.frame();

@@ -265,6 +265,8 @@ struct Now {
     /// The last turn in which it could be done.
     turn: u32,
     scene: Shown,
+    /// The planet has not turned yet for it.
+    new: bool,
 }
 
 impl Lessons {
@@ -298,7 +300,7 @@ impl Lessons {
         }
         let mut next = Lesson::ALL.into_iter().filter(|lesson| open(*lesson));
         if let Some((lesson, leads)) = next.find_map(|lesson| Some((lesson, lesson.leads(game)?))) {
-            self.now = Some(Now { lesson, leads, turn, scene: lesson.shown() });
+            self.now = Some(Now { lesson, leads, turn, scene: lesson.shown(), new: true });
         }
         true
     }
@@ -331,6 +333,15 @@ impl Lessons {
 
     pub fn leads(&self) -> Leads {
         self.now.as_ref().map_or([None; 2], |now| now.leads)
+    }
+
+    /// Once for each lesson: the tile it begins with.
+    pub fn turns_to(&mut self) -> Option<TileId> {
+        let now = self.now.as_mut()?;
+        match now.leads {
+            [Some(Press::Go(at)), _] if std::mem::take(&mut now.new) => Some(at),
+            _ => None,
+        }
     }
 
     /// `low`: the lower edge of the plate that stands above the keys. True if there is a new picture.
@@ -401,7 +412,7 @@ fn scene(hand: Hand) -> Box<Play> {
         "allow unit rank2\nskills panels\nlearnt red panels\nred 6 38-42 63\nred rank1 38 39!\nred rank2 63";
     let mut play = hand::scene(red, 6, false, hand);
     let lesson = Lesson::Skill(Skill::Panels);
-    let now = Now { lesson, leads: [None; 2], turn: 0, scene: lesson.shown() };
+    let now = Now { lesson, leads: [None; 2], turn: 0, scene: lesson.shown(), new: false };
     play.lessons = Lessons { on: true, now: Some(now), stale: true };
     play
 }

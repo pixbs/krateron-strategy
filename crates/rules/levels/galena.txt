@@ -94,8 +94,8 @@ say start machine calm: Question to the people: is it enough? No answer. Go on.
 say start ring surprised: So that is why. They were told to go on until somebody says stop.
 say start hood calm: Stop!
 say start machine calm: Voice is not from the main building. Go on.
-say start ring thinking: It only listens to who holds the building. That has to be you.
-say start ring calm: The panels feed its drills. Take them, and the drills stand still.
+say start ring thinking base: It only listens to who holds the building. That has to be you.
+say start ring calm panels: The panels feed its drills. Take them, and the drills stand still.
 say claim machine worried: Unknown thing at the door. Is it people? No answer. Go on.
 say win machine calm: Question to the people: is it enough?
 say win ring calm: You hold the building. It is asking you.

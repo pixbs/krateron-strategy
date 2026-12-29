@@ -28,7 +28,7 @@ impl std::error::Error for Mistake {}
 const SIDES: [(&str, Side); 4] =
     [("red", Side::Red), ("yellow", Side::Yellow), ("green", Side::Green), ("blue", Side::Blue)];
 const RANKS: [(&str, Rank); 3] = [("rank1", Rank::One), ("rank2", Rank::Two), ("rank3", Rank::Three)];
-const COVERS: [(&str, Cover); 6] = [
+pub(crate) const COVERS: [(&str, Cover); 6] = [
     ("base", Cover::Base),
     ("panels", Cover::Panels),
     ("drill", Cover::Drill),

@@ -16,7 +16,7 @@ say start officer calm: Welcome to the station. Your permit, please.
 say start ring calm: We only want to pass through.
 say start officer calm: Then you need the permit for passing through.
 say start hood glad: I have a library card.
-say start ring calm: The panels on the line feed his drills. Take them, and his drills stand still.
+say start ring calm panels: The panels on the line feed his drills. Take them, and his drills stand still.
 say claim officer alarm: Please wait behind the line. Behind the line!
 say win officer surprised: You cannot just walk in here.
 say win ring calm: We just did.
@@ -53,7 +53,7 @@ card A stamp from counter 1.|One officer at two desks.
 say start ticket calm: This is counter 1. We only stamp what counter 2 has stamped.
 say start ring worried: And what does counter 2 stamp?
 say start ticket calm: Only what we have stamped.
-say start ring calm: He has two bases, and each has its own ore. Close one, then the other.
+say start ring calm base: He has two bases, and each has its own ore. Close one, then the other.
 say win ticket low: Here is your stamp. Please do not tell counter 2.
 say win hood glad: I took a pen.
 say win ring angry: Put it back.
@@ -123,7 +123,7 @@ was 9
 card The gate to the next planets.|One rank 3 stands in the way.
 say start officer calm: Two stamps, very good. The gate opens for you in forty years.
 say start hood calm: I have time.
-say start ring angry: We do not. The gate is worked from the main base here. Take it, and open it yourself.
+say start ring angry base: We do not. The gate is worked from the main base here. Take it, and open it yourself.
 say start ring calm: Do not fight the rank 3. It eats 2 energy and 1 ore a turn. Cut the rock behind it.
 say claim officer alarm: You are number 9,214. Please wait for your number.
 say win officer surprised: You opened it yourself. Then I only have to check your form.
