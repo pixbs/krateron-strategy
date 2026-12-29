@@ -804,6 +804,9 @@ impl Place for Play {
             {
                 self.changed = true;
                 self.teach.heard(shared, speech);
+                if let Some(stage) = &mut self.stage {
+                    self.talk.free(stage);
+                }
                 return self.hand(shared, Some(at));
             }
             let said = self.talk.input(shared, &zones, input);
@@ -816,10 +819,11 @@ impl Place for Play {
                 let on = |at: &TileId| beside && self.under(shared, &zones, input) == Some(*at);
                 let at = speech.at.last().copied().flatten().filter(on);
                 self.teach.heard(shared, speech);
+                if let Some(stage) = &mut self.stage {
+                    self.talk.free(stage);
+                }
                 if at.is_some() {
                     self.hand(shared, at);
-                } else if let Some(stage) = &mut self.stage {
-                    self.talk.free(stage);
                 }
             }
             return;
@@ -875,6 +879,9 @@ impl Place for Play {
             }
             Touch::Past => {
                 let tap = self.turn(&zones, input);
+                if self.stage.as_ref().is_some_and(Stage::is_dragged) {
+                    self.teach.dragged(&mut shared.save.heard);
+                }
                 if let (Some(watch), Some(stage)) = (&mut self.watch, &mut self.stage) {
                     watch.touch(stage, input, tap);
                 } else if tap.is_some_and(|tap| self.on_bar(tap.spot)) {
@@ -936,7 +943,9 @@ impl Place for Play {
             if !self.tapped && game.kept().is_empty() && !std::mem::replace(&mut self.aimed, true) {
                 self.line.goal(line::goal(game));
             }
-            let place = self.lessons.place(&zones, self.view(game).low(&zones)).filter(|_| zones.upright);
+            // Only before the first tap of a turn: later it would turn under his fingers.
+            let turns = zones.upright && !self.tapped;
+            let place = self.lessons.place(&zones, self.view(game).low(&zones)).filter(|_| turns);
             if let (Some([_, top, ..]), Some(stage)) = (place, &mut self.stage)
                 && let Some(at) = self.lessons.turns_to()
             {

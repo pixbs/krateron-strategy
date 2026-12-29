@@ -69,7 +69,7 @@ How they are drawn: `docs/interface.md`, "Marks on the ground". Picture: [phone]
 - Next turn's ore and energy, who goes dark and whether this turn wins come from one place: end the turn on a copy of the state. No second set of formulas.
 - Always there: the goal, undo, or close while something is chosen, end turn. On a phone under the thumb. A tap on the goal says it in words.
 - No confirm window anywhere. Undo and the star of End turn replace it.
-- 8 seconds without a tap, or two wrong taps: the last thing the ring said stands in the line again.
+- 8 seconds without a tap, or two wrong taps: the last thing the ring said stands in the line again. How the planet is turned is never said to who has dragged it once.
 - One line, two short sentences at most. All lines: `docs/interface.md`, "Words".
 
 ## View
@@ -90,7 +90,7 @@ Until 2026-12-27 a match was played at Near from 62° above the ground. The appr
 | Moment | The camera |
 |---|---|
 | A match opens | On the whole planet, and it stays there. It is turned to the own base and units: 30° from the middle at most, or as near as every rival's base stays within 68° |
-| The own turn | Still. It moves for a drag, for a chosen thing that is out of sight, and for the count on End. Then only as far as it must, and as near as before. On the whole planet a tap on a tile under 44 points comes nearer first, once, and not if what is chosen can go there |
+| The own turn | Still. It moves for a drag, for a chosen thing that is out of sight, for the ring as below, and for the count on End. Then only as far as it must, and as near as before. On the whole planet a tap on a tile under 44 points comes nearer first, once, and not if what is chosen can go there |
 | The rival's turn | As near as the player was. It turns to this move and to the next one, if both fit in one picture. What this move takes is never at the rim: its tile is at least half as wide as from right above. It goes out only for a move that does not fit, and comes no nearer until the side is done |
 | The ring names a place | Goes there, so that it lies beside the ring, and back when all is said |
 | Two fingers, the wheel | Free between the whole planet and the nearest |

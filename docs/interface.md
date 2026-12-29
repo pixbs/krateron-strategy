@@ -50,7 +50,7 @@ All numbers here are pixels of the picture, unless they say otherwise. Names in 
 | Comb: settings, figures | above the star, 56 from middle to middle, two rows 66 apart where there are more than four | in pairs above the star, 54 apart, the last one alone. Where keys stand above the star: at their left |
 | Plate | in the middle, 8 above the highest of these keys, 28 narrower than the picture at most | in a match in the lower left corner, 12 from both edges, at most 128 wide. Elsewhere 8 below the upper edge, 34 from the right one, at most 142 wide |
 | Win, while the goal is met | a star of eight wide points, 30 from its middle to a point, flag and word in it: in the middle, top + 64. In a low window beside the planet, middle at w − 40 | the same, 38, middle at 62, 112 |
-| Lesson, in the place of the plate, [phone](interface/lesson-phone.png), [desktop](interface/lesson-desktop.png) | the form of the plate, 12 free on all sides. The scene at the left, 72 wide and as high as the words. In a low window without it. The planet turns once so that the unit or base it begins with stands above it | in the lower left corner, 112 wide. The scene above the words, 54 high, lower on a phone. While Win is there it waits |
+| Lesson, in the place of the plate, [phone](interface/lesson-phone.png), [desktop](interface/lesson-desktop.png) | the form of the plate, 12 free on all sides. The scene at the left, 72 wide and as high as the words. In a low window without it. Before the first tap of a turn the planet turns so that the unit or base it begins with stands above it | in the lower left corner, 112 wide. The scene above the words, 54 high, lower on a phone. While Win is there it waits |
 | Who speaks | behind a white sheet from edge to edge: as high as its words, three rows at least, 152 and 23 a row. The figure, 208 × 256, begins 226 above the sheet, but at least 30 below the upper edge, and stands 10 over the side of the screen | the sheet is 107 high, the figure stands at the very side, 30 below the upper edge |
 | Planet | its middle is the middle of what is free from top + 88 to h − 190. Where that is less than the screen is wide, up to top + 54 and down to the row, so that it stays large | the middle of the picture, from 34 to 4 above the lower edge. On a screen nearly as high as wide smaller, for the arc of the keys |
 
@@ -98,7 +98,7 @@ All numbers here are pixels of the picture, unless they say otherwise. Names in 
 - **Skip**, the sign `twice`: all that is said now counts as heard. Not with the last message.
 - **Who comes first stands at the left**, who answers at the right and looks to the left. A third one takes the place of the one who spoke longer ago. A new one comes in from his side, .28 s, fast first, then the letters come, and the wave swings with them. Who does not speak is not there.
 - **What one sees through a figure is sky**, never the planet: gaps in it have the tone of the sky, and a line of sky 2 wide runs around it and around its wave. At the end of a match the sky is night, and a line of shade runs along what is dark in him, or his neck would be lost.
-- The planet turns with each message, by the least that brings what it speaks of whole into the free part, above the sheet and beside the figure. That is what the line names, `play.md`, else with the last words of the ring the unit or base they are about. Who only tells the story turns nothing. All is said: it turns back.
+- The planet turns with each message, by the least that brings what it speaks of whole into the free part, above the sheet and beside the figure. That is what the line names, `play.md`, else with the last words of the ring the unit or base they are about. Who only tells the story turns nothing, and after an own move nothing turns but for the tile just claimed. All is said, or a tap on the board has sent them away: it turns back.
 - A figure without a drawing: the sheet alone.
 
 **Skills**, [phone](interface/skills-phone.png), [desktop](interface/skills-desktop.png): a constellation on the night with stars. Ten hexagons in four chains side by side, the first skill below, tiers up to 72 apart (lying 82). Radius 17, the big sign in it, the name 24 below its middle.
@@ -337,7 +337,7 @@ Everything the game writes. Short, small words, two short sentences at most. One
 
 | Chosen or tapped | Name | Line |
 |---|---|---|
-| Own unit | Rank 1 | Takes land, spires and panels. With towers known also: A tower stops it. |
+| Own unit | Rank 1 | Takes land, spires and panels. With towers known also: A tower stops it. If it can be raised now, in place of that: Raising is its move. |
 | | Rank 2 | Takes rank 1, drills and bases. With towers known also: A tower stops it. |
 | | Rank 3 | Takes everything, with high towers known: Takes all but a high tower. Eats 2 energy and 1 ore. |
 | Own unit that is done | Rank 2 | Done for this turn. |
@@ -349,7 +349,7 @@ Everything the game writes. Short, small words, two short sentences at most. One
 | Spires | Spires | Give nothing and spread. Walk in to clear them. |
 | A rival's unit | Blue, rank 2 | Only rank 3 takes it. Where the player cannot have that rank also: You have none here. An own unit has the rank but cannot now: Yours is too far away. / Yours is done for this turn. / Yours are too far away. Scenes `equal`, `reach` |
 | A rival's base, drill, panels, tower | Blue base | Rank 2 takes it, and a quarter of its ore. |
-| A key that is held | the thing | what the skill of the same name says below |
+| A key that is held | the thing | what the skill of the same name says below. A rank up: It takes rank 1, drills and bases. Raising is its move. |
 | Too dear | Too dear | Costs 4 ore, you have 2. |
 | It would starve somebody | Too little energy | 2 units go dark at the end of this turn. |
 | Guarded | Guarded | A tower stands beside it. Needs rank 3. / A high tower stands beside it. Nobody gets in while it has energy. |

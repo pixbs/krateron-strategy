@@ -678,7 +678,7 @@ impl Stage {
         let seen = ways.into_iter().map(view).filter_map(|view| Some((misses(&view)?, view)));
         let to = seen.min_by_key(|(misses, _)| *misses);
         let to = to.map_or_else(|| self.control.facing(up, from.zoom), |(_, view)| view);
-        (self.untouched, self.stale) = (false, true);
+        (self.untouched, self.stale, self.returns) = (false, true, None);
         self.control.fly(to);
     }
 
@@ -688,8 +688,13 @@ impl Stage {
     }
 
     pub fn fly(&mut self, to: View) {
-        self.stale = true;
+        (self.stale, self.returns) = (true, None);
         self.control.fly(to);
+    }
+
+    /// A finger turns it now.
+    pub fn is_dragged(&self) -> bool {
+        self.control.dragged()
     }
 
     /// Where a match opens, from the whole planet, 0, over Near, 1, to the nearest view.
