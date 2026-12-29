@@ -27,6 +27,11 @@ pub fn song(list: &[u8]) -> Option<Vec<i16>> {
     list::List::read(list).map(|list| mix::play(&list))
 }
 
+/// The song of this name. None if there is no such song.
+pub fn named(name: &str) -> Option<Vec<i16>> {
+    SONGS.iter().find(|(song, _)| *song == name).and_then(|(_, list)| song(list))
+}
+
 /// Each different note of a list alone, for `compare.py`. A sound has one side or two.
 pub fn alone(list: &[u8]) -> Option<Vec<Vec<Vec<f32>>>> {
     Some(list::List::read(list)?.kinds.iter().map(instruments::play).collect())

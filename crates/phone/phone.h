@@ -1,5 +1,5 @@
 // The game in Rust, for shell/ios. Written by hand; the other side is src/ios.rs.
-// All calls come from the main thread. A pointer is valid until the next call.
+// All calls come from the main thread, but for a song. A pointer is valid until the next call.
 
 #include <stdbool.h>
 #include <stddef.h>
@@ -41,6 +41,12 @@ uint32_t game_tap(void);
 const uint8_t *game_sounds(void);
 /// The song that sounds now, its name and its length in seconds: "thaw 144". Length 0: no music.
 const uint8_t *game_music(void);
+/// Makes the song whose name lies in `game_text`: 16 bit, 32,000 samples a second, left and right in turn, one round
+/// long. It takes a moment and touches nothing of the game: another thread may call it, with a `game_text` of its own.
+/// The samples are that thread's, until it asks for another song or ends. An unknown name makes none and frees them.
+const int16_t *game_song(void);
+/// Samples of the song, those of both sides counted.
+size_t game_song_length(void);
 /// The text to store. Length 0: nothing new.
 const uint8_t *game_save(void);
 

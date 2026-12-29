@@ -38,6 +38,7 @@ name = "phone"
 version = "1.1.0"
 dependencies = [
  "game",
+ "music",
 ]
 
 [[package]]
@@ -145,6 +146,7 @@ name = "web"
 version = "1.1.0"
 dependencies = [
  "game",
+ "music",
 ]
 
 [[package]]

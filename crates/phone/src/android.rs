@@ -5,7 +5,7 @@ use std::ffi::c_void;
 
 use game::{Input, Key, Screen};
 
-use crate::{TEXT, input, with};
+use crate::{SONG, TEXT, input, with};
 
 /// `JNIEnv *`: a pointer to the table of functions of the Java machine.
 type Env = *const *const *const c_void;
@@ -14,13 +14,13 @@ type NewDirectByteBuffer = extern "system" fn(Env, *mut c_void, i64) -> Object;
 /// Its place in the table, from the JNI specification.
 const NEW_DIRECT_BYTE_BUFFER: usize = 229;
 
-/// Lets Kotlin read and write these bytes in place. It is done with them before the next call.
-fn lend(env: Env, bytes: &mut [u8]) -> Object {
+/// Lets Kotlin read and write the bytes of these values in place. It is done with them before the next call.
+fn lend<T>(env: Env, values: &mut [T]) -> Object {
     // SAFETY: the machine hands in `env`, and its table has this function at this place.
     let lend = unsafe {
         std::mem::transmute::<*const c_void, NewDirectByteBuffer>(*(*env).add(NEW_DIRECT_BYTE_BUFFER))
     };
-    lend(env, bytes.as_mut_ptr().cast(), bytes.len() as i64)
+    lend(env, values.as_mut_ptr().cast(), size_of_val(values) as i64)
 }
 
 fn lend_text(env: Env, text: Vec<u8>) -> Object {
@@ -133,6 +133,15 @@ extern "system" fn Java_co_dimm_krateron_Game_sounds(env: Env, _: Object) -> Obj
 #[unsafe(no_mangle)]
 extern "system" fn Java_co_dimm_krateron_Game_music(env: Env, _: Object) -> Object {
     lend_text(env, with(|shell| shell.output.song_text()).into_bytes())
+}
+
+/// Makes the song named in the text: 16 bit in the order of the machine, 32,000 samples a second, left and right in turn,
+/// one round long. It takes a moment and touches nothing of the game: another thread may call it, with a text of its own.
+/// The samples are that thread's, until it asks for another song or ends. An unknown name makes none and frees them.
+#[unsafe(no_mangle)]
+extern "system" fn Java_co_dimm_krateron_Game_song(env: Env, _: Object) -> Object {
+    crate::song();
+    SONG.with_borrow_mut(|song| lend(env, song))
 }
 
 #[unsafe(no_mangle)]
