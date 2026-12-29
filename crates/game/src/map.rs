@@ -1303,12 +1303,21 @@ fn rests(at: At, map: Map) -> Box<dyn Place> {
     Box::new(Map { at, galaxy, hand, flight: None, dusk: None, ..map })
 }
 
+/// The planet that gives this, before it is won or after.
+fn gives(word: &str, won: bool) -> Box<dyn Place> {
+    let planet = planets().iter().position(|planet| planet.gives.as_deref() == Some(word));
+    let planet = planet.expect("a planet gives it");
+    rests(At::Planet(planet), Map::new(&shown(planet + usize::from(won), 0)))
+}
+
 pub(crate) const SCENES: &[Scene] = &[
     ("map", || rests(At::Sun(1), Map::new(&some()))),
     ("map-first", || rests(At::Sun(0), Map::new(&shown(0, 0)))),
     ("map-closed", || rests(At::Planet(18), Map::new(&shown(3, 1)))),
     ("map-all", || rests(At::Sun(5), Map::new(&shown(planets().len(), 12)))),
     ("map-galena", || rests(At::Sun(2), Map::new(&some()))),
+    ("map-tower", || gives("tower", false)),
+    ("map-high-tower", || gives("high", true)),
     ("map-flint", || rests(At::Sun(4), Map::new(&some()))),
     ("space-sun", || rests(At::Sun(3), Map::new(&some()))),
     ("space-planet", || rests(At::Planet(8), Map::new(&some()))),

@@ -25,7 +25,7 @@ nwwwwwn
 | `signs.txt` | signs of the interface | hand |
 | `letters-big.txt`, `signs-big.txt` | the same twice as large, stairs of 1 pixel. 26 high, 2 pixels between letters | `sprites.mjs` |
 | `tiles.txt` | tops of tiles, 52 wide, from the approved tiles | `sprites.mjs` |
-| `figures.txt` | what stands on a tile besides: the towers, the tops of the skills. 52 wide, the last two rows as in `tiles.txt` | hand |
+| `figures.txt` | what stands on a tile besides: the towers, the tops of the skills. 52 wide, the last two rows as in `tiles.txt` | hand, the towers from `art/source/races/towers/page`: basalt at 0.36 of the loop, where the rings are open and black |
 | `units.txt` | a squad of each rank on a plain tile | `art/source/squads/signs.py`, from `figure.json` beside it |
 | `characters/*.bin` | the poses of a figure that speaks, 208 × 256. Not text: see below | `characters.mjs`, from `art/source/characters/poses.json` |
 
