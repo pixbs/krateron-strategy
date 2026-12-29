@@ -23,9 +23,15 @@ function want(name) {
   loaded[name].catch(() => {}) // Without its file the game is silent, not broken.
 }
 
+// At the rate of the songs, so that none has to be brought to another one, which takes longer than a slow phone has.
+// The sounds have less. A browser that refuses it takes its own.
+function open() {
+  try { return new AudioContext({ sampleRate: 32000 }) } catch { return new AudioContext() }
+}
+
 function touched() {
   if (!context) {
-    context = new AudioContext()
+    context = open()
     wanted.forEach(want)
   }
   if (context.state !== 'running' && !document.hidden) context.resume()

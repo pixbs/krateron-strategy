@@ -21,7 +21,7 @@ function start(context, text, buffer, seconds) {
   const source = new AudioBufferSourceNode(context, { buffer, loop: true, loopStart: 1, loopEnd: 1 + seconds })
   const gain = new GainNode(context, { gain: 0 })
   source.connect(gain).connect(all)
-  // A song takes 55 MB: nothing holds it once it is over.
+  // A song takes 37 MB: nothing holds it once it is over.
   source.onended = () => gain.disconnect()
   gain.gain.setValueAtTime(0, context.currentTime)
   gain.gain.linearRampToValueAtTime(1, context.currentTime + FADE)
