@@ -2,7 +2,7 @@
 
 Each of the five races besides basalt has a planet in its own style. Rules, words and prices are the same on all of them. The game draws them by itself, there is no model: **the code is the source**.
 
-**Not in the game yet** (2026-12-29): the thicker spires of ice come with #584, the tones and the tools with #585, the planets one by one with #586 to #590. Until then the files, scenes and commands named here do not exist. Each of these issues takes its own out of this line, the last one the line.
+**Not in the game yet** (2026-12-29): the tones and the tools come with #585, the planets one by one with #586 to #590. Until then the files, scenes and commands named here do not exist. Each of these issues takes its own out of this line, the last one the line.
 
 The aim: six planets that one hand drew. Each is known at first sight, and none is louder than basalt.
 
