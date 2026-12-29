@@ -1,15 +1,16 @@
 //! Towers. Near each race has its own, a strange thing and the frame that holds it: `shapes/towers.txt`. From far away
 //! each is a few simple bodies at the same places.
 
+use std::ops::Range;
 use std::sync::LazyLock;
 
-use super::city::{Model, Sketch, near, read, round, size, without_snow, yard};
+use super::city::{Model, Sketch, near, read, round, size, units, without_snow, yard};
 use super::materials::Stuff;
-use super::mesh::{Maker, Stroke, Top};
-use super::sphere::{Point2, Point3, add, cross, lerp, mul, unit};
-use super::world::{Kind, Race, World};
+use super::mesh::{Maker, Stroke, Top, height};
+use super::sphere::{Ground, Point2, Point3, Tile, add, cross, dot, lerp, mul, sub, unit};
+use super::world::{Kind, Race, Site, World, small};
 use crate::maths::{cos, sin};
-use crate::{Blanket, Colour, Only};
+use crate::{Blanket, Colour, Face, Line, Mesh, Only, Point, Vec3};
 
 /// A tower and a high one for each race, basalt first.
 static TOWERS: LazyLock<Vec<Model>> = LazyLock::new(|| read(include_str!("../../shapes/towers.txt")));
@@ -24,9 +25,194 @@ const PASSES: f64 = 1.5;
 /// How far from the middle that reaches which turns right over the ground. No wire runs there.
 pub(super) fn swept(model: &Model) -> Option<f64> {
     let points = |group: usize| model.faces.iter().filter(move |f| f.group == group).flat_map(|f| &f.points);
-    let groups = model.groups.iter().map(|(group, _)| *group);
+    let groups = model.groups.iter().map(|group| group.number);
     let low = groups.filter(|group| points(*group).any(|p| p[2] < PASSES));
     low.flat_map(points).map(|[x, y, _]| x.hypot(*y)).reduce(f64::max)
+}
+
+/// Seconds of a loop.
+const LOOP: f64 = 24.;
+/// After so many seconds without a picture a tower goes on from where it stood.
+const PAUSE: f64 = 0.25;
+
+/// One move of what turns, a line of `shapes/towers.txt` that begins with m. Its head says how each is reckoned.
+pub(super) struct Step {
+    rounds: f64,
+    /// Radians, as all angles here.
+    start: f64,
+    does: Does,
+}
+
+enum Does {
+    Turn { axis: Point3, through: Point3, swing: f64 },
+    Lift(Point3),
+}
+
+impl Step {
+    pub fn read(words: &[&str]) -> Self {
+        let number = |word: &str| word.parse::<f64>().expect("a number");
+        let three = |word: &str| {
+            let mut parts = word.split(',').map(units);
+            std::array::from_fn(|_| parts.next().expect("three lengths"))
+        };
+        let does = if words[0] == "lift" {
+            Does::Lift(three(words[3]))
+        } else {
+            let swing = number(words[5]).to_radians();
+            Does::Turn { axis: unit(three(words[3])), through: three(words[4]), swing }
+        };
+        Self { rounds: number(words[1]), start: number(words[2]).to_radians(), does }
+    }
+
+    /// Where a point is at a moment of the loop, or where the point came from that is here now.
+    fn place(&self, p: Point3, moment: f64, back: bool) -> Point3 {
+        let angle = moment * self.rounds * std::f64::consts::TAU + self.start;
+        let sign = if back { -1. } else { 1. };
+        match self.does {
+            Does::Lift(way) => add(p, mul(way, sign * (1. - cos(angle)) / 2.)),
+            Does::Turn { axis, through, swing } => {
+                let angle = sign * if swing == 0. { angle } else { swing * sin(angle) };
+                let (p, sin, cos) = (sub(p, through), sin(angle), cos(angle));
+                let along = mul(axis, dot(axis, p) * (1. - cos));
+                add(add(add(mul(p, cos), mul(cross(axis, p), sin)), along), through)
+            }
+        }
+    }
+}
+
+/// How far a group has gone from the first moment: a point there and where it is now, and where the three axes lie.
+struct Gone {
+    from: Vec3,
+    to: Vec3,
+    axes: [Vec3; 3],
+}
+
+impl Gone {
+    fn new(steps: &[Step], ground: &Ground, size: f64, moment: f64) -> Self {
+        let place = |p: Point3| {
+            let rest = steps.iter().rev().fold(p, |p, step| step.place(p, 0., true));
+            steps.iter().fold(rest, |p, step| step.place(p, moment, false))
+        };
+        let zero = place([0.; 3]);
+        let [from, to] = [[0.; 3], mul(zero, size)].map(|p| ground.at(p));
+        let axis = |k: usize| {
+            let own = [ground.x[k], ground.y[k], ground.up[k]];
+            sub(ground.at(sub(place(own), zero)), from)
+        };
+        Self { from: small(from), to: small(to), axes: [0, 1, 2].map(|k| small(axis(k))) }
+    }
+
+    fn way(&self, v: Vec3) -> Vec3 {
+        let [x, y, z] = self.axes;
+        x * v.x + y * v.y + z * v.z
+    }
+
+    fn place(&self, p: Vec3) -> Vec3 {
+        self.to + self.way(p - self.from)
+    }
+}
+
+/// What turns of all towers, each part at its first moment. A picture takes it from here and turns it.
+#[derive(Default)]
+pub(super) struct Turning {
+    maker: Maker,
+    parts: Vec<Part>,
+}
+
+struct Part {
+    tile: usize,
+    faces: Range<usize>,
+    lines: Range<usize>,
+}
+
+impl Turning {
+    pub fn lay(&mut self, world: &World) {
+        self.maker.clear();
+        self.parts.clear();
+        for (tile, site) in world.tiles.iter().zip(&world.sites) {
+            let Kind::Tower { high } = site.kind else { continue };
+            let from = [self.maker.mesh.faces.len(), self.maker.mesh.lines.len()];
+            self.maker.keep(&key(world, tile.id), |maker| {
+                near(maker.on(tile), tile, model(site.race, high), size(world, tile, 0), Stuff::Seal, true);
+                bare(world, site, maker);
+            });
+            let Mesh { faces, lines, .. } = &self.maker.mesh;
+            self.parts.push(Part { tile: tile.id, faces: from[0]..faces.len(), lines: from[1]..lines.len() });
+        }
+    }
+
+    /// Adds what turns on a tile as it is at a moment.
+    pub fn pose(&self, world: &World, id: usize, moment: f64, mesh: &mut Mesh) {
+        let (ground, site) = (&world.tiles[id].ground, &world.sites[id]);
+        let (Kind::Tower { high }, Some(part)) = (site.kind, self.parts.iter().find(|part| part.tile == id))
+        else {
+            return;
+        };
+        let (size, all) = (size(world, &world.tiles[id], 0), &self.maker.mesh);
+        let groups = model(site.race, high).groups.iter();
+        let gone: Vec<(u8, Gone)> =
+            groups.map(|g| (g.number as u8, Gone::new(&g.steps, ground, size, moment))).collect();
+        let of = |group: u8| gone.iter().find(|(number, _)| *number == group).map(|(_, gone)| gone);
+        let (up, radius) = (small(ground.up), ground.radius as f32);
+        for face in &all.faces[part.faces.clone()] {
+            let gone = of(face.group).expect("a face turns with its group");
+            let first = mesh.points.len() as u32;
+            let points = &all.points[face.first as usize..][..usize::from(face.count)];
+            mesh.points.extend(points.iter().map(|p| {
+                let at = gone.place(p.at);
+                Point { at, height: height(f64::from(at.dot(up) - radius)) }
+            }));
+            let (mid, normal) = (gone.place(face.mid), gone.way(face.normal));
+            mesh.faces.push(Face { mid, normal, first, ..*face });
+        }
+        mesh.lines.extend(all.lines[part.lines.clone()].iter().map(|line| {
+            let end = |k: usize| of(line.groups[k]).map_or(line.ends[k], |gone| gone.place(line.ends[k]));
+            let wall = line.wall.map(|wall| of(line.groups[0]).map_or(wall, |gone| gone.way(wall)));
+            Line { ends: [end(0), end(1)], wall, ..*line }
+        }));
+    }
+}
+
+/// All that the parts of a tower depend on.
+fn key(world: &World, id: usize) -> String {
+    let site = &world.sites[id];
+    format!("tower {} {id} {:?} {:?} {}", world.n, site.race, site.kind, site.side == 0)
+}
+
+/// At which moment of its loop each tower is, 0 to 1, by its tile. All are at the first one until the first of them moves.
+#[derive(Default)]
+pub(super) struct Moments {
+    of: Vec<f64>,
+    last: Option<f32>,
+}
+
+impl Moments {
+    pub fn of(&self, id: usize) -> f64 {
+        self.of.get(id).copied().unwrap_or(0.)
+    }
+
+    /// The towers that turn go on until `time`. None: all stand where they are.
+    pub fn go(&mut self, time: Option<f32>, tiles: &[Tile], turns: impl Fn(usize) -> bool) {
+        let last = std::mem::replace(&mut self.last, time);
+        let Some(time) = time else { return };
+        if self.of.is_empty() {
+            self.of = begins(tiles);
+        }
+        let gone = last.map_or(0., |last| f64::from(time - last).clamp(0., PAUSE));
+        for (_, moment) in self.of.iter_mut().enumerate().filter(|(id, _)| turns(*id)) {
+            *moment = (*moment + gone / LOOP).fract();
+        }
+    }
+}
+
+/// Where in the loop the tower of each tile begins: the next eighth, from its number on, that no tile beside it has.
+pub fn begins(tiles: &[Tile]) -> Vec<f64> {
+    let mut all: Vec<usize> = Vec::new();
+    for tile in tiles {
+        let free = |k: &usize| tile.beside.iter().all(|beside| all.get(*beside) != Some(k));
+        all.push((tile.id * 3..).map(|k| k % 8).find(free).expect("a tile has six neighbours at most"));
+    }
+    all.into_iter().map(|k| k as f64 / 8.).collect()
 }
 
 /// Every tower on its tile. It rises and falls like all that is built. What hides a tile behind it is found among the
@@ -36,20 +222,23 @@ pub fn towers(world: &World, maker: &mut Maker) {
         if let Kind::Tower { high } = site.kind {
             let size = size(world, tile, 0);
             let wired = !site.gates.is_empty();
-            let key =
-                format!("tower {} {} {:?} {high} {} {wired}", world.n, tile.id, site.race, site.side == 0);
-            maker.keep(&key, |maker| {
-                near(maker.on(tile), tile, model(site.race, high), size, Stuff::Seal);
+            maker.keep(&format!("{} {wired}", key(world, tile.id)), |maker| {
+                near(maker.on(tile), tile, model(site.race, high), size, Stuff::Seal, false);
                 let foot = yard(world, tile.id, 0, Only::Far).foot;
                 far(&mut Sketch { maker, size, foot }, site.race, high, wired);
-                if world.blanket == Blanket::Nothing {
-                    without_snow(maker, site.race);
-                }
-                if site.side == 0 {
-                    unlit(maker);
-                }
+                bare(world, site, maker);
             });
         }
+    }
+}
+
+/// Without what the planet or the tower lacks.
+fn bare(world: &World, site: &Site, maker: &mut Maker) {
+    if world.blanket == Blanket::Nothing {
+        without_snow(maker, site.race);
+    }
+    if site.side == 0 {
+        unlit(maker);
     }
 }
 

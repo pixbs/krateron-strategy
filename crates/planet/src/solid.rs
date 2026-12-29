@@ -30,13 +30,13 @@ pub struct Solids {
     corners: Vec<Corner>,
     /// The one whose faces are drawn right now.
     figure: Option<Figure>,
-    /// `near` and `shows` without figures, and how much of `drawn` belongs to them; none if nobody asked for them again.
+    /// `near` and `shows` without what moves, and how much of `drawn` belongs to them; none if nobody asked for them again.
     below: (Vec<f32>, Vec<u32>),
     count: Option<usize>,
 }
 
 impl Solids {
-    /// `again`: nothing but figures moved since the last picture. From the second time on the rest is not drawn anew.
+    /// `again`: nothing but figures and what turns moved since the last picture. From the second time on the rest is not drawn anew.
     pub fn draw(&mut self, sight: &Sight, again: bool) {
         self.figure = None;
         if let Some(count) = self.count.filter(|_| again) {
@@ -54,7 +54,7 @@ impl Solids {
         self.faces(sight, sight.scene.layers.len() - 1, true);
     }
 
-    /// All but the figures.
+    /// All but what moves.
     fn start(&mut self, sight: &Sight) {
         let (width, height) = (sight.camera.width, sight.camera.height);
         self.near.start(width, height, 0.);
@@ -65,20 +65,20 @@ impl Solids {
         }
     }
 
-    /// The faces of a layer that belong to figures, or the others.
-    fn faces(&mut self, sight: &Sight, layer: usize, figures: bool) {
+    /// The faces of a layer that move, or the others.
+    fn faces(&mut self, sight: &Sight, layer: usize, moves: bool) {
         let mesh = sight.scene.layers[layer];
         let there = |run: &&Run| {
             let tile = &sight.tiles[run.tile];
-            run.figure == figures && tile.seen && !run.only.hides(tile.near)
+            run.moves == moves && tile.seen && !run.only.hides(tile.near)
         };
         let runs = mesh.runs(&sight.scene.planet.materials).iter().filter(there);
-        for i in runs.flat_map(|run| run.first..run.first + run.count) {
+        for (i, figure) in runs.flat_map(|run| (run.first..run.first + run.count).map(|i| (i, run.figure))) {
             let face = &mesh.faces[i];
             if self.place(sight, mesh, face, &sight.tiles[usize::from(face.tile)]) {
                 let last = self.corners.len() - 1;
                 // the parts of figures and fields are small: with two triangles in one there are half as many short rows
-                let step = 1 + usize::from(figures || face.shut);
+                let step = 1 + usize::from(figure || face.shut);
                 for k in (1..last).step_by(step) {
                     self.fill(layer, i, k, step == 2 && k + 1 < last);
                 }

@@ -159,6 +159,9 @@ pub struct Face {
     pub only: Only,
     /// It belongs to a body without a hole, so it is never seen from behind; four corners lie in one plane.
     pub shut: bool,
+    /// What it turns with on a tower, 0 if it stands. Together with the figures it may be drawn again without the rest, in
+    /// the last layer only.
+    pub group: u8,
     /// Its first point in [`Mesh::points`], and how many follow.
     pub first: u32,
     pub count: u8,
@@ -183,6 +186,8 @@ pub struct Line {
     pub wall: Option<Vec3>,
     /// Night where that wall looks right and shade where it looks left, against the tone of the wall.
     pub turns: bool,
+    /// What each of its ends turns with, as for a face.
+    pub groups: [u8; 2],
     /// Where it starts and ends on a longer way, for the glow that runs along it.
     pub along: [f32; 2],
     pub glows: bool,
@@ -251,6 +256,8 @@ pub(crate) struct Run {
     pub tall: f32,
     /// They belong to a figure of a squad.
     pub figure: bool,
+    /// They may be drawn again without the rest: figures and what turns.
+    pub moves: bool,
 }
 
 /// The runs of a mesh, found when it is first drawn: a picture steps over all it does not show. A copy finds its own, as
@@ -278,7 +285,7 @@ pub struct Mesh {
 impl Mesh {
     pub(crate) fn runs(&self, materials: &[Material]) -> &[Run] {
         let figure = |face: &Face| materials[usize::from(face.material)].part == Part::Figure;
-        let key = |face: &Face| (face.tile, face.only, figure(face));
+        let key = |face: &Face| (face.tile, face.only, figure(face), face.group > 0);
         self.runs.0.get_or_init(|| {
             let mut first = 0;
             let run = |faces: &[Face]| {
@@ -294,6 +301,7 @@ impl Mesh {
                     count: faces.len(),
                     tall,
                     figure: figure(&faces[0]),
+                    moves: figure(&faces[0]) || faces[0].group > 0,
                 }
             };
             self.faces.chunk_by(|a, b| key(a) == key(b)).map(run).collect()

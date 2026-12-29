@@ -168,14 +168,24 @@ function tower(m, Eye) {
   });
   const foot = point(net[0][0].map(whole), 0); rest.push(["l", "owner", "-", 0, "glows", "-", foot, foot]);
   const firsts = new Map(), all = []; let count = 0;
-  for (const part of [...points.keys()].sort((a, b) => a - b)) { const own = [...points.get(part).keys()]; firsts.set(part, count); all.push(...own); if (part) rest.unshift(["g", part, count, own.length]); count += own.length; }
+  for (const part of [...points.keys()].sort((a, b) => a - b)) { const own = [...points.get(part).keys()]; firsts.set(part, count); all.push(...own); if (part) rest.unshift(["g", part, count, own.length], ...moves(m.motion, part)); count += own.length; }
   towers.push(`shape ${Math.ceil(reach)} ${Math.ceil(reach)}`, "p " + all.join(" "), ...rest.map(r => r.map(v => Array.isArray(v) ? firsts.get(v[0]) + v[1] : v).join(" ")));
   return `${m.m.length} triangles, ${rest.filter(r => "fs".includes(r[0])).length} faces, ${rest.filter(r => r[0] === "s").length} shut, reach ${reach / 1000}`;
 }
 
+// Each turn with a point of its axis, which the page counts from the centre.
+function moves({ centre, groups }, part) {
+  const three = v => v.map(whole).join();
+  return groups[part].map(([axis, rounds, start, by = 0, through = [0, 0, 0]]) => axis === "lift"
+    ? ["m", part, "lift", rounds, start, three(Array.isArray(by) ? by : [0, 0, by])]
+    : ["m", part, "turn", rounds, start, three(axis), three(through.map((v, i) => v + centre[i])), by]).filter(m => m[2] !== "lift" || m[5] !== "0,0,0");
+}
+
 const towers = [`# The tower and the high tower of each race, basalt first. Written by art/source/races/shapes.mjs: do not edit.
 # The form is that of races.txt. g is a group of points that move together: its number, the first point, how many.
-# s is a face that is never seen from behind. A line that turns is night where its wall looks right and shade where it looks left.`];
+# s is a face that is never seen from behind. A line that turns is night where its wall looks right and shade where it looks left.
+# m is a move of a group, the inmost first; all lie here at the first moment of the loop. The angle a is the share of the loop x rounds x 360 + start, in degrees.
+# m group turn rounds start axis point swing: by a about an axis through a point, with a swing to and fro by swing x sin a. m group lift rounds start way: by way x (1 - cos a) / 2.`];
 if (wanted("towers")) {
   const all = JSON.parse(fs.readFileSync(new URL("towers/page/towers.json", here))), Eye = await eyes();
   for (const id of TOWERS.flatMap(id => [id, `${id}-high`])) console.log(id, tower(all[id], Eye));

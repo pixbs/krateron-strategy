@@ -845,6 +845,7 @@ pub(super) fn wire(maker: &mut Maker, world: &World, side: u8, tile: &Tile, ends
         whole: false,
         net: true,
         turns: false,
+        groups: [0; 2],
     });
 }
 

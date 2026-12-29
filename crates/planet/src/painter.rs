@@ -14,7 +14,7 @@ use crate::steps::{self, Field};
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Fresh {
     All,
-    /// Figures of squads moved, and `time` and `glow`. The ground and its shadows stay.
+    /// Figures of squads moved or what turns on a tower, and `time` and `glow`. The ground and its shadows stay.
     Figures,
     /// Nothing but `time` and `glow`. Light runs and plates sink, but what is solid and its shadows stay, and they are half
     /// of the work.

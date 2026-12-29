@@ -21,6 +21,8 @@ pub struct Ground {
     pub pixel: [i32; 2],
     /// Whether any of it can be in the picture.
     pub seen: bool,
+    /// Whether something turns on it.
+    pub turns: bool,
     /// Whether all that it carries lies far from the night side.
     pub day: bool,
 }
@@ -43,13 +45,20 @@ const WIDE: f32 = 14.;
 
 /// A figure of a squad counts as so high, whatever it does: the view of the sun must not change because one breathes.
 const FIGURE: f32 = 14.;
+/// And a tower that turns so high.
+const TOWER: f32 = 19.;
 
 /// How high things stand on each tile.
 fn heights(scene: &Scene) -> Vec<f32> {
     let mut tall = vec![0_f32; scene.planet.tiles.len()];
     for mesh in scene.layers {
         for run in mesh.runs(&scene.planet.materials) {
-            tall[run.tile] = tall[run.tile].max(if run.figure { FIGURE } else { run.tall });
+            let high = match (run.figure, run.moves) {
+                (true, _) => FIGURE,
+                (_, true) => TOWER,
+                _ => run.tall,
+            };
+            tall[run.tile] = tall[run.tile].max(high);
         }
         for line in &mesh.lines {
             let tile = usize::from(line.tile);
@@ -122,6 +131,7 @@ impl<'a> Sight<'a> {
                     look,
                     pixel: [round(spot.x), round(spot.y)],
                     seen: inside && over,
+                    turns: tall == TOWER,
                     day: tile.up.dot(camera.sun) > dusk + 0.12 + 36. / radius,
                 }
             })

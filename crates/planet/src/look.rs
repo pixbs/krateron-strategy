@@ -220,7 +220,8 @@ fn paint_face(sight: &Sight, sun: &ShadowMap, face: &Face, height: f32) -> Look 
     // what has one tone from every side asks for no light
     let plain = m.loose && !m.needle && m.top[0] == m.top[1] && m.top[0] != Colour::Glacier;
     let light = if m.needle || !plain && (way == 0 || way == SLOPE) && to_sun > -0.2 {
-        most_lit(sun, mid, normal)
+        // what turns over the frame of a tower does not make its tops blink
+        most_lit(|p| if tile.turns && face.group == 0 { sun.lit_below(p) } else { sun.lit(p) }, mid, normal)
     } else {
         false
     };
@@ -309,12 +310,12 @@ fn paint_figure(sight: &Sight, sun: &ShadowMap, face: &Face, m: &Material) -> Lo
 }
 
 /// Whether most points around the middle of a face are in the light.
-fn most_lit(sun: &ShadowMap, mid: Vec3, normal: Vec3) -> bool {
+fn most_lit(lit: impl Fn(Vec3) -> bool, mid: Vec3, normal: Vec3) -> bool {
     let other = if normal.y.abs() < 0.9 { Vec3::new(0., 1., 0.) } else { Vec3::new(1., 0., 0.) };
     let a = normal.cross(other).unit() * 0.45;
     let b = normal.cross(a);
     let o = mid + normal * 0.22;
-    [o, o + a, o - a, o + b, o - b].iter().filter(|p| sun.lit(**p)).count() > 2
+    [o, o + a, o - a, o + b, o - b].iter().filter(|p| lit(**p)).count() > 2
 }
 
 /// So towers keep their stripes on every side of the planet. Of the walls that face the viewer every other column does,
