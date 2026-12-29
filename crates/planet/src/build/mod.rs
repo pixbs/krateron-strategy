@@ -3,6 +3,9 @@
 pub mod acts;
 pub mod chance;
 pub mod city;
+mod contour;
+mod flow;
+pub mod homes;
 pub mod land;
 pub mod marks;
 pub mod materials;
@@ -10,6 +13,7 @@ pub mod mesh;
 pub mod moving;
 pub mod net;
 pub mod panels;
+mod pearl;
 mod plans;
 pub mod run;
 pub mod sea;
@@ -112,7 +116,7 @@ impl Globe {
     fn laid(blanket: Blanket, home: Home, n: usize, stands: Vec<Stand>, races: Races) -> Self {
         let world = World { blanket, home, ..World::of(n, &stands, races) };
         let mut sea = Maker::default();
-        let ice = sea::sea(&world, &mut sea);
+        let ice = homes::water(&world, &mut sea);
         let mut globe = Self::empty(world, ice);
         globe.sea = sea;
         (globe.stands, globe.races) = (stands, races);
@@ -236,7 +240,7 @@ impl Globe {
         }
         let (world, maker) = (&self.world, &mut self.ground);
         maker.clear();
-        land::land(world, maker);
+        homes::land(world, maker);
         ticks::ticks(world, maker);
         self.built = Built::begin(&maker.mesh);
         let before = maker.mesh.lines.len();
