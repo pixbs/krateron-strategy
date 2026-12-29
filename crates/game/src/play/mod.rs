@@ -951,7 +951,9 @@ impl Place for Play {
             if paused {
                 self.pause.draw(picture, shared, &zones);
             } else {
-                view.draw_goal(picture, stage);
+                if !self.talk.speaks() {
+                    view.draw_goal(picture, stage);
+                }
                 let mut signs = signs::signs(game, &self.hand, self.hud.pressed());
                 self.teach.first(game, &mut signs);
                 // Nothing is bought while the pipes stand there, and no more than three things are hinted at.
