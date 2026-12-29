@@ -49,9 +49,9 @@ Where text and picture disagree, the picture wins.
 | `kit` | The picture and its twelve tones, letters, signs, keys, plates: the parts of the interface | nothing |
 | `planet` | Draws a scene as a planet, says which tile lies under a finger. Knows no rules | kit |
 | `music` | Makes the songs from lists of notes, which `art/source/music/notes.py` writes down | nothing |
-| `game` | Screens, one match, saving. The only place where all meet | all above |
-| `web` | The border to the web page in `shell/web` | game |
-| `x` | The commands below | game |
+| `game` | Screens, one match, saving. The only place where all meet | all above but `music` |
+| `web` | The border to the web page in `shell/web` | game, music |
+| `x` | The commands below | game, music |
 
 - `art`: style guide, pictures, Blender sources, the code that makes the music (`art/source/music`), the first planet in JavaScript. Never needed to build or check the game.
 - Every screen in every state has a name in `crates/game/src/scenes.rs`. A new state gets one. `cargo x look <name>` and `?scene=<name>` on a preview show it.
