@@ -116,7 +116,7 @@ mod tests {
         table.shared.still = false;
         let at = table.game().answers().useful.units[0];
         let to = table.game().answers().ways(at).unwrap().claim[0];
-        let mut frame = |table: &mut Table| {
+        let frame = |table: &mut Table| {
             table.play.frame(&mut table.shared, 0.1, &mut table.picture);
             seen(table)
         };
