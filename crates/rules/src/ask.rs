@@ -11,7 +11,6 @@ pub fn legal(state: &State) -> Vec<Command> {
         return Vec::new();
     }
     let own: Vec<Realm> = realms(state).into_iter().filter(|r| r.side == state.side).collect();
-    let near: Vec<Vec<TileId>> = own.iter().map(|realm| beside(state, realm)).collect();
     let mut list = Vec::new();
     for at in 0..state.tiles.len() {
         if state.tiles[at].unit.is_some_and(|u| u.side == state.side) {
@@ -33,13 +32,11 @@ pub fn legal(state: &State) -> Vec<Command> {
         }
         let mut pay: Vec<TileId> = own
             .iter()
-            .zip(&near)
-            .filter(|(realm, near)| {
-                let beyond = |base| Command::Beyond { base, at };
-                near.contains(&at)
-                    && realm.base.is_some_and(|base| order(state, realm, beyond(base), at).is_ok())
+            .filter(|realm| touches(state, realm, at))
+            .filter_map(|realm| {
+                let base = realm.base?;
+                order(state, realm, Command::Beyond { base, at }, at).is_ok().then_some(base)
             })
-            .filter_map(|(realm, _)| realm.base)
             .collect();
         pay.sort_unstable();
         list.extend(pay.into_iter().map(|base| Command::Beyond { base, at }));
@@ -97,20 +94,18 @@ pub fn range(state: &State, from: TileId, side: Side) -> Vec<TileId> {
 }
 
 /// Nobody's land beside the realm, over one tile of water too for who knows Crossing: R-UNIT-01, R-SKL-07.
-/// Whatever stands there.
+/// Whatever stands there. Lowest id first.
 pub fn beside(state: &State, realm: &Realm) -> Vec<TileId> {
-    let around = |at: TileId| neighbours(state.n, at).iter().copied();
-    let mut tiles: Vec<TileId> = realm.tiles.iter().copied().flat_map(around).collect();
-    if knows(state, realm.side, Skill::Crossing) {
-        tiles.sort_unstable();
-        tiles.dedup();
-        let water: Vec<TileId> = tiles.iter().copied().filter(|&at| !state.tiles[at].land).collect();
-        tiles.extend(water.into_iter().flat_map(around));
-    }
-    tiles.retain(|&at| state.tiles[at].land && state.tiles[at].side.is_none());
-    tiles.sort_unstable();
-    tiles.dedup();
-    tiles
+    (0..state.tiles.len()).filter(|&at| touches(state, realm, at)).collect()
+}
+
+/// Whether this tile is in it.
+pub(crate) fn touches(state: &State, realm: &Realm, at: TileId) -> bool {
+    let near = |at: TileId| neighbours(state.n, at).iter();
+    let beside = |at: TileId| near(at).any(|next| realm.tiles.binary_search(next).is_ok());
+    let water = |next: &TileId| !state.tiles[*next].land && beside(*next);
+    let over = || knows(state, realm.side, Skill::Crossing) && near(at).any(water);
+    state.tiles[at].land && state.tiles[at].side.is_none() && (beside(at) || over())
 }
 
 /// Whether what stands on the tile lets the unit in.
@@ -279,7 +274,9 @@ pub fn useful(state: &State) -> Useful {
             let (next, _) = apply(state, wish(at)).ok()?;
             (dark(&next) <= dark_now).then_some(at)
         };
-        if good(Command::Unit).is_some() {
+        // New land and spires that go give a unit its energy, so there every place counts.
+        let sells = |&command: &Command| apply(state, command).is_ok_and(|(next, _)| dark(&next) <= dark_now);
+        if realm.base.is_some_and(|base| recruits(state, realm, base).any(|command| sells(&command))) {
             useful.bases.extend(realm.base);
         } else {
             let built = good(Command::Panels).or_else(|| good(Command::Drill));
@@ -287,6 +284,12 @@ pub fn useful(state: &State) -> Useful {
         }
     }
     useful
+}
+
+/// The commands that buy a unit from this base, wherever it stands then. Not all of them are legal.
+pub fn recruits(state: &State, realm: &Realm, base: TileId) -> impl Iterator<Item = Command> {
+    let beyond = beside(state, realm).into_iter().map(move |at| Command::Beyond { base, at });
+    realm.tiles.clone().into_iter().map(Command::Unit).chain(beyond)
 }
 
 /// Where a tower can be built that closes a tile of the realm to a rival's unit. It does not stop rank 3.
