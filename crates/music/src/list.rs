@@ -1,14 +1,51 @@
 //! A song as it was written down by `art/source/music/notes.py`, which says what each number is.
 
+use crate::chance::Chance;
+use crate::sound::power;
+
 /// The instruments, in the order of `PLAYERS` there.
 #[derive(Clone, Copy)]
 pub enum Who {
     Keys,
     Stone,
     Glass,
+    Breath,
+    Pluck,
+    Hush,
+    Stamp,
+    Clack,
+    Pour,
+    Speak,
+    Vibes,
+    Page,
+    Desk,
+    Seal,
+    Harp,
+    Horn,
+    Skin,
+    Halo,
 }
 
-const PLAYERS: [Who; 3] = [Who::Keys, Who::Stone, Who::Glass];
+const PLAYERS: [Who; 18] = [
+    Who::Keys,
+    Who::Stone,
+    Who::Glass,
+    Who::Breath,
+    Who::Pluck,
+    Who::Hush,
+    Who::Stamp,
+    Who::Clack,
+    Who::Pour,
+    Who::Speak,
+    Who::Vibes,
+    Who::Page,
+    Who::Desk,
+    Who::Seal,
+    Who::Harp,
+    Who::Horn,
+    Who::Skin,
+    Who::Halo,
+];
 
 /// Notes that sound alike are one kind: it is made once and played many times.
 pub struct Kind {
@@ -20,6 +57,8 @@ pub struct Kind {
     /// Two numbers that each instrument reads its own way.
     pub a: u8,
     pub b: u8,
+    /// Its chance, at the number at which it began in the approved song.
+    pub chance: Chance,
 }
 
 pub struct Note {
@@ -46,6 +85,9 @@ pub struct List {
     pub notes: Vec<Note>,
 }
 
+/// The chance of what has none.
+const NONE: u8 = 255;
+
 struct Reader<'a>(&'a [u8]);
 
 impl Reader<'_> {
@@ -69,19 +111,23 @@ impl Reader<'_> {
 
     fn side(&mut self) -> Option<f32> {
         let level = self.byte()?;
-        Some(if level == 0 { 0.0 } else { 10f32.powf((f32::from(level) - 216.0) / 80.0) })
+        Some(if level == 0 { 0.0 } else { power(10.0, (f32::from(level) - 216.0) / 80.0) })
     }
 
-    fn kind(&mut self) -> Option<Kind> {
+    fn kind(&mut self, chances: &[Chance]) -> Option<Kind> {
         let who = self.byte()?;
         Some(Kind {
             who: *PLAYERS.get(usize::from(who & 31))?,
             stem: usize::from(who >> 5),
-            strength: 2f32.powf((f32::from(self.byte()?) - 128.0) / 12.0),
+            strength: power(2.0, (f32::from(self.byte()?) - 128.0) / 12.0),
             freq: f32::from(self.short()?) / 64.0,
             seconds: f32::from(self.short()?) / 1_000.0,
             a: self.byte()?,
             b: self.byte()?,
+            chance: match self.byte()? {
+                NONE => Chance::new(0, 0),
+                row => chances.get(usize::from(row))?.after(self.take().map(u32::from_le_bytes)?),
+            },
         })
     }
 }
@@ -91,12 +137,16 @@ impl List {
     pub fn read(bytes: &[u8]) -> Option<List> {
         let mut from = Reader(bytes);
         let count = u32::from_le_bytes(from.take()?) as usize;
-        let [stems, kinds, notes] = [from.byte()?.into(), from.short()?, from.short()?];
+        let [stems, chances, kinds, notes] =
+            [from.byte()?.into(), from.byte()?.into(), from.short()?, from.short()?];
         let [lift, before, after] = [from.real()?, from.real()?, from.real()?];
         let stems = (0..stems)
             .map(|_| Some(Stem { volume: from.real()?, room: from.real()? }))
             .collect::<Option<Vec<_>>>()?;
-        let kinds = (0..kinds).map(|_| from.kind()).collect::<Option<Vec<_>>>()?;
+        let mut long = || from.take().map(u128::from_le_bytes);
+        let chances =
+            (0..chances).map(|_| Some(Chance::new(long()?, long()?))).collect::<Option<Vec<_>>>()?;
+        let kinds = (0..kinds).map(|_| from.kind(&chances)).collect::<Option<Vec<_>>>()?;
         let mut at = 0;
         let notes = (0..notes)
             .map(|_| {

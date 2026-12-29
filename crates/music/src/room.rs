@@ -2,6 +2,8 @@
 
 use std::f32::consts::{PI, TAU};
 
+use crate::sound::turned;
+
 /// Samples of the song that go in and come out at once, and the samples of the room that makes.
 pub const BLOCK: usize = FRESH * SLOW;
 const FRESH: usize = 12_288;
@@ -38,8 +40,7 @@ impl Room {
     pub fn new() -> Room {
         let (most, answer) = ANSWER.split_first_chunk().expect("the file of the room begins with a number");
         let most = f32::from_le_bytes(*most);
-        let turns: Vec<[f32; 2]> =
-            (0..SIZE / 2).map(|k| (TAU * k as f32 / SIZE as f32).sin_cos().into()).collect();
+        let turns: Vec<[f32; 2]> = (0..SIZE).map(|k| turned(k as f32 / SIZE as f32).into()).collect();
         let mut wave = Wave([vec![0.0; SIZE], vec![0.0; SIZE]]);
         for (side, answer) in answer.chunks_exact(answer.len() / 2).enumerate() {
             for (at, byte) in answer.iter().enumerate().skip(LATE) {
@@ -61,9 +62,9 @@ impl Room {
             }
         }
         let low: [f32; HEARD] = std::array::from_fn(|k| {
-            let x = PI * (k as f32 - (HEARD / 2) as f32);
-            let step = if x == 0.0 { 1.0 } else { (x / SLOW as f32).sin() / (x / SLOW as f32) };
-            step / SLOW as f32 * (0.54 - 0.46 * (TAU * k as f32 / (HEARD - 1) as f32).cos())
+            let x = PI / SLOW as f32 * (k as f32 - (HEARD / 2) as f32);
+            let step = if x == 0.0 { 1.0 } else { turned(x / TAU).0 / x };
+            step / SLOW as f32 * (0.54 - 0.46 * turned(k as f32 / (HEARD - 1) as f32).1)
         });
         let empty = Wave([vec![0.0; SIZE - FRESH], vec![0.0; SIZE - FRESH]]);
         Room {
@@ -125,30 +126,35 @@ fn dot(a: &[f32], b: &[f32; HEARD]) -> f32 {
 }
 
 impl Wave {
-    /// From time to height: the fast Fourier transform of Stockham, which leaves all in order.
+    /// From time to height: the fast Fourier transform of Stockham, four parts at a time, which leaves all in order.
     fn turn(&mut self, turns: &[[f32; 2]]) {
         let mut to = Wave([vec![0.0; SIZE], vec![0.0; SIZE]]);
-        let (mut half, mut wide) = (SIZE / 2, 1);
-        while half > 0 {
+        let (mut part, mut wide) = (SIZE / 4, 1);
+        while part > 0 {
             let [re, im] = &self.0;
             let [to_re, to_im] = &mut to.0;
-            for p in 0..half {
-                let [sin, cos] = turns[p * wide];
-                let (near, far, first) = (p * wide, (p + half) * wide, 2 * p * wide);
-                let (a, b) = (&re[near..near + wide], &im[near..near + wide]);
-                let (c, d) = (&re[far..far + wide], &im[far..far + wide]);
-                let (even_re, odd_re) = to_re[first..first + 2 * wide].split_at_mut(wide);
-                let (even_im, odd_im) = to_im[first..first + 2 * wide].split_at_mut(wide);
+            let ends = to_re.chunks_exact_mut(4 * wide).zip(to_im.chunks_exact_mut(4 * wide));
+            for (p, (to_re, to_im)) in ends.enumerate() {
+                let from = [0, 1, 2, 3].map(|k| (p + k * part) * wide..(p + k * part + 1) * wide);
+                let [a, b, c, d] = from.clone().map(|from| &re[from]);
+                let [e, f, g, h] = from.map(|from| &im[from]);
+                let [t1, t2, t3] = [1, 2, 3].map(|k| turns[k * p * wide]);
+                let (re01, re23) = to_re.split_at_mut(2 * wide);
+                let (im01, im23) = to_im.split_at_mut(2 * wide);
+                let ((re0, re1), (re2, re3)) = (re01.split_at_mut(wide), re23.split_at_mut(wide));
+                let ((im0, im1), (im2, im3)) = (im01.split_at_mut(wide), im23.split_at_mut(wide));
                 for q in 0..wide {
-                    even_re[q] = a[q] + c[q];
-                    even_im[q] = b[q] + d[q];
-                    let (x, y) = (a[q] - c[q], b[q] - d[q]);
-                    odd_re[q] = x * cos + y * sin;
-                    odd_im[q] = y * cos - x * sin;
+                    let (sum, less) = ([a[q] + c[q], e[q] + g[q]], [a[q] - c[q], e[q] - g[q]]);
+                    let (more, turned) = ([b[q] + d[q], f[q] + h[q]], [f[q] - h[q], d[q] - b[q]]);
+                    let by = |[x, y]: [f32; 2], [sin, cos]: [f32; 2]| (x * cos + y * sin, y * cos - x * sin);
+                    (re0[q], im0[q]) = (sum[0] + more[0], sum[1] + more[1]);
+                    (re1[q], im1[q]) = by([less[0] + turned[0], less[1] + turned[1]], t1);
+                    (re2[q], im2[q]) = by([sum[0] - more[0], sum[1] - more[1]], t2);
+                    (re3[q], im3[q]) = by([less[0] - turned[0], less[1] - turned[1]], t3);
                 }
             }
             std::mem::swap(self, &mut to);
-            (half, wide) = (half / 2, wide * 2);
+            (part, wide) = (part / 4, wide * 4);
         }
     }
 }

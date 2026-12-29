@@ -1,6 +1,7 @@
 //! The songs, made while the game runs: a list of notes goes in, the song comes out. Each different note is made
 //! once and laid where the list says. What the songs are and who wrote the lists down: `art/source/music`.
 
+mod chance;
 mod instruments;
 mod list;
 mod mix;
@@ -10,7 +11,15 @@ mod sound;
 pub use sound::RATE;
 
 /// The songs by name.
-pub const SONGS: [(&str, &[u8]); 1] = [("thaw", include_bytes!("../notes/thaw.notes"))];
+pub const SONGS: [(&str, &[u8]); 7] = [
+    ("orbit", include_bytes!("../notes/orbit.notes")),
+    ("thaw", include_bytes!("../notes/thaw.notes")),
+    ("cloak", include_bytes!("../notes/cloak.notes")),
+    ("routine", include_bytes!("../notes/routine.notes")),
+    ("hold", include_bytes!("../notes/hold.notes")),
+    ("even", include_bytes!("../notes/even.notes")),
+    ("welcome", include_bytes!("../notes/welcome.notes")),
+];
 
 /// A song: left and right in turn, exactly one round long, so that its last sample leads into its first.
 /// None if the list is none.
@@ -18,9 +27,9 @@ pub fn song(list: &[u8]) -> Option<Vec<i16>> {
     list::List::read(list).map(|list| mix::play(&list))
 }
 
-/// Each different note of a list alone, for `compare.py`. `take`: chance makes many of each.
-pub fn alone(list: &[u8], take: u64) -> Option<Vec<Vec<f32>>> {
-    Some(list::List::read(list)?.kinds.iter().map(|kind| instruments::play(kind, take)).collect())
+/// Each different note of a list alone, for `compare.py`. A sound has one side or two.
+pub fn alone(list: &[u8]) -> Option<Vec<Vec<Vec<f32>>>> {
+    Some(list::List::read(list)?.kinds.iter().map(instruments::play).collect())
 }
 
 #[cfg(test)]
@@ -31,7 +40,8 @@ mod tests {
     fn a_song_is_one_round_that_leads_into_itself() {
         for (name, list) in SONGS {
             let song = song(list).expect(name);
-            assert_eq!(song.len(), 2 * 144 * RATE, "{name}: as long as its list says");
+            let seconds = if name == "orbit" { 126 } else { 144 };
+            assert_eq!(song.len(), 2 * seconds * RATE, "{name}: as long as its list says");
             assert!(song.iter().all(|sample| sample.unsigned_abs() < 28_000), "{name}: over full strength");
             // From the last sample to the first it goes no further than between any others around them.
             let ring: Vec<i16> = song[song.len() - 2_000..].iter().chain(&song[..2_000]).copied().collect();

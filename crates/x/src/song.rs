@@ -15,12 +15,12 @@ pub fn run(name: &str, rest: &[&str]) -> Outcome {
     let folder = root().join(".look");
     fs::create_dir_all(&folder).map_err(|why| why.to_string())?;
     let no_list = || format!("not a list of notes: {name}");
-    if let ["alone", take] = rest {
-        let take = take.parse().map_err(|_| "a take is a number")?;
+    if let ["alone"] = rest {
         let mut file = Vec::new();
-        for sound in music::alone(&list, take).ok_or_else(no_list)? {
-            file.extend((sound.len() as u32).to_le_bytes());
-            file.extend(sound.iter().flat_map(|sample| sample.to_le_bytes()));
+        for sound in music::alone(&list).ok_or_else(no_list)? {
+            // How many sides, how long, and one side after the other.
+            file.extend([sound.len() as u32, sound[0].len() as u32].iter().flat_map(|x| x.to_le_bytes()));
+            file.extend(sound.iter().flatten().flat_map(|sample| sample.to_le_bytes()));
         }
         return fs::write(folder.join(format!("{stem}.alone")), file).map_err(|why| why.to_string());
     }

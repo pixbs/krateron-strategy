@@ -1,12 +1,14 @@
 //! From the notes to the song: `finish` in `art/source/music/studio.py`.
 
-use crate::instruments;
+use crate::instruments::{self, Sound};
 use crate::list::{List, Stem};
 use crate::room::{BLOCK, Room};
-use crate::sound::{Filter, RATE};
+use crate::sound::{self, Filter, RATE};
 
 /// The song begins before its first sample, so that what rings on at its end is heard there: six seconds, in whole blocks.
 const LEAD: i64 = 4 * BLOCK as i64;
+/// No sound is longer, the winds of Orbit have nine seconds. So nothing is made before it is heard.
+const LONGEST: i64 = 10 * RATE as i64;
 /// What the ear counts, ITU-R BS.1770 at 32,000 samples a second.
 const EAR: [[f32; 5]; 2] = [
     [1.511_177_9, -2.464_889_4, 1.041_633_3, -1.539_045_1, 0.626_966_86],
@@ -24,7 +26,9 @@ fn quiet() -> Sides {
 }
 
 pub fn play(list: &List) -> Vec<i16> {
-    let mut sounds: Vec<Vec<f32>> = list.kinds.iter().map(|_| Vec::new()).collect();
+    let mut sounds: Vec<Option<Sound>> = vec![None; list.kinds.len()];
+    let mut last = vec![0; list.kinds.len()];
+    list.notes.iter().for_each(|note| last[note.kind] = note.at);
     let (mut room, mut desk) = (Room::new(), Desk::new(list));
     let mut song = Vec::with_capacity(2 * list.count);
     let mut from = -LEAD;
@@ -34,28 +38,39 @@ pub fn play(list: &List) -> Vec<i16> {
             // Once before the round begins, and once in it.
             for at in [note.at - list.count as i64 - from, note.at - from]
                 .into_iter()
-                .filter(|at| *at < BLOCK as i64)
+                .filter(|at| (-LONGEST..BLOCK as i64).contains(at))
             {
-                let (kind, sound) = (&list.kinds[note.kind], &mut sounds[note.kind]);
-                if sound.is_empty() {
-                    *sound = instruments::play(kind, note.kind as u64);
-                }
+                let kind = &list.kinds[note.kind];
+                let sound = sounds[note.kind].get_or_insert_with(|| instruments::play(kind));
                 let (skip, at) = ((-at).max(0) as usize, at.max(0) as usize);
-                let Some(sound) = sound.get(skip..) else { continue };
                 let Stem { volume, room } = list.stems[kind.stem];
                 for (tracks, volume) in [(&mut out, volume), (&mut sent, volume * room)] {
-                    for (track, side) in tracks.iter_mut().zip(note.sides) {
+                    // What is not wide is the same on both sides.
+                    for ((track, side), sound) in tracks.iter_mut().zip(note.sides).zip(sound.iter().cycle())
+                    {
                         let loud = volume * side;
+                        let sound = sound.get(skip..).unwrap_or_default();
                         track[at..].iter_mut().zip(sound).for_each(|(sample, sound)| *sample += loud * sound);
                     }
                 }
             }
         }
+        // What nobody plays any more leaves nothing behind: the winds of Orbit are long.
+        for (sound, last) in
+            sounds.iter_mut().zip(&last).filter_map(|(sound, last)| Some((sound.as_mut()?, last)))
+        {
+            if sound.iter().any(|side| last + (side.len() as i64) < from) {
+                sound.clear();
+            }
+        }
         room.answer(&sent, &mut out);
         desk.pass(&mut out);
         if from >= 0 {
-            let part = 0..BLOCK.min(list.count - from as usize);
-            song.extend(part.flat_map(|at| [out[0][at], out[1][at]]).map(|x| (x * 32_767.0).round() as i16));
+            let [left, right] = &out;
+            for (left, right) in left.iter().zip(right).take(list.count - from as usize) {
+                // To the nearest whole number.
+                song.extend([left, right].map(|x| (x * 32_767.0 + 0.5f32.copysign(*x)) as i16));
+            }
         }
         from += BLOCK as i64;
     }
@@ -77,8 +92,8 @@ struct Desk {
 impl Desk {
     fn new(list: &List) -> Desk {
         Desk {
-            low: Filter::well_above(60.0),
-            high: Filter::above(1_500.0),
+            low: Filter::well_above(60.0, RATE),
+            high: Filter::above(1_500.0, RATE),
             ear: EAR.map(Filter::new),
             lift: list.lift - 1.0,
             before: list.before,
@@ -93,19 +108,21 @@ impl Desk {
         {
             let mut power = 0.0;
             for (left, right) in left.iter_mut().zip(&mut *right) {
-                for (side, sample) in [left, right].into_iter().enumerate() {
-                    let x = self.low.pass(side, *sample);
-                    *sample = self.before * (x + self.lift * self.high.pass(side, x));
-                    let heard = self.ear[0].pass(side, *sample);
-                    power += self.ear[1].pass(side, heard).powi(2);
-                }
+                let x = self.low.pass([*left, *right]);
+                let high = self.high.pass(x);
+                let out = [0, 1].map(|side| self.before * (x[side] + self.lift * high[side]));
+                [*left, *right] = out;
+                let first = self.ear[0].pass(out);
+                let heard = self.ear[1].pass(first);
+                power += heard[0] * heard[0] + heard[1] * heard[1];
             }
-            let level = -0.691 + 10.0 * (power / MOMENT as f32 + 1e-12).log10();
+            let level = -0.691
+                + 10.0 / std::f32::consts::LN_10 * f64::from(power / MOMENT as f32 + 1e-12).ln() as f32;
             // Slowly: 60 ms down, half a second back.
             let want = ((-21.0 - level) * (1.0 - 1.0 / 1.7)).min(0.0);
             let last = self.lean;
             self.lean = want + (last - want) * (-1.0 / if want < last { 60.0f32 } else { 500.0 }).exp();
-            let [from, to] = [last, self.lean].map(|lean| self.after * 10f32.powf(lean / 20.0));
+            let [from, to] = [last, self.lean].map(|lean| self.after * sound::power(10.0, lean / 20.0));
             let climb = (to - from) / MOMENT as f32;
             for (at, (left, right)) in left.iter_mut().zip(right).enumerate() {
                 let loud = from + climb * at as f32;
@@ -116,12 +133,12 @@ impl Desk {
     }
 }
 
-/// Straight up to two thirds, then round.
+/// Straight up to two thirds, then round: a hyperbolic tangent.
 fn soft(x: f32) -> f32 {
     const KNEE: f32 = TOP * 0.66;
     if x.abs() <= KNEE {
-        x
-    } else {
-        (KNEE + (TOP - KNEE) * ((x.abs() - KNEE) / (TOP - KNEE)).tanh()).copysign(x)
+        return x;
     }
+    let back = (-2.0 * (x.abs() - KNEE) / (TOP - KNEE)).exp();
+    (KNEE + (TOP - KNEE) * (1.0 - back) / (1.0 + back)).copysign(x)
 }
