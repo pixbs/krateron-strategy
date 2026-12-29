@@ -65,7 +65,7 @@ All numbers here are pixels of the picture, unless they say otherwise. Names in 
 
 **Key**, `Key` in `crates/kit/src/key.rs`: the next step is a star, all else that can be done is a hexagon, as the tiles are. Scene `keys`.
 
-**Star**: four long points, a rim of night a quarter wider. It stands on its word, 4 above it: the word never moves, the star grows upwards. From its middle to a point 14, up to 17 with all that is done in this turn. Nothing left to do: 17, it beats by 1.4, five times in four seconds, and a smaller star shines behind it. Lying .8 of all that. The word is big upright, small lying and where it is too long, night by day and snow by night.
+**Star**: four long points, a rim of night a quarter wider. It stands on its word, 4 above it: the word never moves, the star grows upwards. From its middle to a point 14, up to 17 with all that is done in this turn. Nothing left to do: 17, it beats by 1.4, five times in four seconds, and a smaller star shines behind it. Lying .8 of all that. The word is big upright, small lying and where it would come nearer than 6 to the keys beside it, night by day and snow by night. Lying, a word that would leave the screen moves in with its star, 6 before the edge.
 
 | Hexagon | From its middle to a point | What is in it |
 |---|---|---|
@@ -97,7 +97,7 @@ All numbers here are pixels of the picture, unless they say otherwise. Names in 
 - **The star** goes on: Next, with the last message Play. It is night, for it stands on white, and it beats. A tap anywhere does the same: first all letters, then the next message.
 - **Skip**, the sign `twice`: all that is said now counts as heard. Not with the last message.
 - **Who comes first stands at the left**, who answers at the right and looks to the left. A third one takes the place of the one who spoke longer ago. A new one comes in from his side, .28 s, fast first, then the letters come, and the wave swings with them. Who does not speak is not there.
-- **What one sees through a figure is sky**, never the planet: gaps in it have the tone of the sky, and a line of sky 2 wide runs around it and around its wave. At the end of a match the sky is night.
+- **What one sees through a figure is sky**, never the planet: gaps in it have the tone of the sky, and a line of sky 2 wide runs around it and around its wave. At the end of a match the sky is night, and a line of shade runs along what is dark in him, or his neck would be lost.
 - The planet turns with each message, by the least that brings what it speaks of whole into the free part, above the sheet and beside the figure. That is what the line names, `play.md`, else with the last words of the ring the unit or base they are about. Who only tells the story turns nothing. All is said: it turns back.
 - A figure without a drawing: the sheet alone.
 
@@ -128,7 +128,7 @@ All numbers here are pixels of the picture, unless they say otherwise. Names in 
 
 - The ground is night with 150 stars. Some blink, they move a twentieth of what is near.
 - In the middle of a galaxy, `draw_star` in `space.rs`, all in flat tones. Smaller where the inner orbit leaves less room: no orbit lies in its rings.
-  - A sun: bands of snow, glacier and shade that flow slowly around its middle, two flat rings, 1.2 and 1.5 of its radius. Tuff 15, Amber 17, Granite 21. Galena has two, 12 and 9, that circle each other in 25 s.
+  - A sun: bands of snow, glacier and shade that flow slowly around its middle, two flat rings, 1.2 and 1.5 of its radius. Tuff 15, Amber 17, Granite 21. Galena has two, 10 and 7.5, that circle each other in 25 s.
   - A black hole: Obsidian 16, Flint 15. Night in the middle, a line of snow, waves of light up to twice its radius, five thin rings of dashes that turn at different speeds up to 2.6. Below a radius of 5 a ring of snow. Its inner orbit lies farther out.
   - Less motion: all of it stands still.
 - An orbit for each step of a galaxy: the entrance inside, planets in any order on one orbit, the final one outside. Once around in 150 s, all together, so nobody meets. Closed: dots.
@@ -248,7 +248,7 @@ Phone and desktop for each. Tablet: [turn](interface/turn-tablet.png).
 | Something was lost [phone](interface/lost-phone.png) [desktop](interface/lost-desktop.png) | the plate says all of it in one, `rubble` over each tile. Until the first tap a border 3 wide in the colour of who has it now, around each tile that was taken | a tile with `rubble`: the plate says what stood there and who took it. A choice has its own words, after Close the losses are back. Away with the first own action |
 | Win [phone](interface/win-phone.png) [desktop](interface/win-desktop.png) | planet, receipt | the star Map, Again at its left, Hard at its right. The row with `guide`: its page. Anywhere while it is printed: all of it. The planet: turns |
 | Loss [phone](interface/loss-phone.png) [desktop](interface/loss-desktop.png) | planet, receipt | the star Again, Map at its left, Easier with 5 more ore at its right. The match starts at once |
-| Pause [phone](interface/pause-phone.png) [desktop](interface/pause-desktop.png) | the planet, and keys: Sound, Music, Motion, Speed 2, which is the speed of the rivals, Guide, Again, Map, and the star Play. The plate: name of the planet, what the goal is, how much of it there is | Sound, Music and Motion, each by itself: off the key is dark and its sign crossed out, `sound-off`, `music-off`, `motion-off`. Rival: 1 to 3, `fast-1` to `fast-3`. The key flaps over. Play: the match goes on |
+| Pause [phone](interface/pause-phone.png) [desktop](interface/pause-desktop.png) | the planet with its bar, in a low window smaller, so that no word of a key lies on it, and keys: Sound, Music, Motion, Speed 2, which is the speed of the rivals, Guide, Again, Map, and the star Play. The plate: name of the planet, what the goal is, how much of it there is | Sound, Music and Motion, each by itself: off the key is dark and its sign crossed out, `sound-off`, `music-off`, `motion-off`. Rival: 1 to 3, `fast-1` to `fast-3`. The key flaps over. Play: the match goes on |
 | Pause on the map [phone](interface/pause-map-phone.png) [desktop](interface/pause-map-desktop.png) | the same keys without Map and Again, no plate. The main key is Map | Map: back to the map |
 | Guide [phone](../art/source/interface/look/guide-phone.png) [desktop](../art/source/interface/look/guide-desktop.png), scenes `guide`, `guide-tower` | night with its stars. One plate: a scene that plays, its name, which of how many, the words. As high on every page as the longest one needs. Upright the head above it. A page for each skill that was found stands behind the others | Before, the hexagon at the left, lying the lower one: the page before. Next, the other hexagon: the next page. Back, the star: to where it was opened, as it was left. A finger to the side turns the page too. Opened by a skill it begins at the page of it |
 | Goal of income, Takachiho [phone](interface/income-phone.png) [desktop](interface/income-desktop.png) | the bar fills up from the left | as a turn |

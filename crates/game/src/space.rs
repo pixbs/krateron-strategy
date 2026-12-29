@@ -26,7 +26,7 @@ fn star(galaxy: usize) -> (Star, f64) {
     match galaxies()[galaxy].id.as_str() {
         "tuff" => (Star::Sun, 15.),
         "obsidian" => (Star::Hole, 16.),
-        "galena" => (Star::Two, 12.),
+        "galena" => (Star::Two, 10.),
         "flint" => (Star::Hole, 15.),
         "granite" => (Star::Sun, 21.),
         _ => (Star::Sun, 17.),

@@ -73,6 +73,9 @@ const TALL: i32 = 56;
 /// From this radius on signs are big.
 const LARGE: i32 = 22;
 
+/// Between the word of a star and the key beside it, or the edge of the screen.
+const FREE: i32 = 6;
+
 impl Key<'_> {
     /// The place decides the size: a hexagon is as high as it, a star stands at its lower edge.
     pub fn draw(&self, picture: &mut Picture, place: Place) {
@@ -121,8 +124,11 @@ impl Key<'_> {
 
     /// The word never moves, the star grows upwards.
     fn star(&self, picture: &mut Picture, [x, y, width, height]: Place, there: f64) {
-        let (x, low, tall) = (x + width / 2, y + height, height >= TALL);
-        let big = tall && text::width(self.word, true) <= width;
+        let (low, tall) = (y + height, height >= TALL);
+        let big = tall && text::width(self.word, true) + 2 * FREE <= width;
+        // A long word lying: the star goes aside with it, away from the edge.
+        let most = picture.width as i32 - FREE - (text::width(self.word, big) + 1) / 2;
+        let x = (x + width / 2).min(most);
         let slot = low - if tall { LETTERS_BIG } else { LETTERS };
         let word = if tall && !big { slot + 5 } else { slot };
         self.name(picture, [x, word], big, if self.dark { Tone::Snow } else { Tone::Night });

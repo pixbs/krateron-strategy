@@ -590,7 +590,9 @@ impl Character {
             for (column, number) in (0..).zip(line) {
                 let tone = match *number {
                     LAMP if !lamp => Some(Tone::Shade),
-                    SKY => Some(sky),
+                    // By night what is night in him would be lost.
+                    EDGE if sky == Tone::Night => Some(Tone::Shade),
+                    SKY | EDGE => Some(sky),
                     number => TONES[usize::from(number)],
                 };
                 if let Some(tone) = tone {
@@ -798,6 +800,8 @@ const SAME: u8 = 9;
 
 /// What is sky and not the planet. Not in a file.
 const SKY: u8 = 11;
+/// The same right beside a dark part of the figure.
+const EDGE: u8 = 12;
 /// The line around a figure: all that is so near.
 const AROUND: [[i32; 2]; 12] =
     [[1, 0], [-1, 0], [0, 1], [0, -1], [2, 0], [-2, 0], [0, 2], [0, -2], [1, 1], [-1, 1], [1, -1], [-1, -1]];
@@ -833,6 +837,21 @@ fn solid(pose: &[u8]) -> Vec<u8> {
                 if is_open(*near) {
                     *near = SKY;
                 }
+            }
+        }
+    }
+    let dark = |at: usize| TONES[usize::from(pose[at])] == Some(Tone::Night);
+    for at in (0..PIXELS).filter(|at| dark(*at)) {
+        let beside = [
+            (at % wide > 0, -1),
+            ((at + 1) % wide > 0, 1),
+            (at >= wide, -WIDTH),
+            (at + wide < PIXELS, WIDTH),
+        ];
+        for (_, way) in beside.into_iter().filter(|(is, _)| *is) {
+            let near = &mut solid[at.strict_add_signed(way as isize)];
+            if *near == SKY {
+                *near = EDGE;
             }
         }
     }

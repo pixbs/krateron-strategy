@@ -45,10 +45,10 @@ fn version() -> Result<String, String> {
     Ok(format!("{} {}", env!("CARGO_PKG_VERSION"), String::from_utf8_lossy(&commit.stdout)))
 }
 
-/// The picture for sharing the address: the capital on its planet, over the name.
+/// The picture for sharing the address: the first start, for it has no keys.
 fn share() -> Result<Vec<u8>, String> {
     let screen = Screen { width: 1200, height: 630, density: 1.0, covered: [0.0; 4] };
-    let mut game = Game::scene("title").ok_or("no scene: title")?;
+    let mut game = Game::new(None);
     game.input(Input::Still(true));
     game.input(Input::Screen(screen));
     game.frame(0.0);
