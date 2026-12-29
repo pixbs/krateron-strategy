@@ -19,11 +19,9 @@ pub fn build() -> Outcome {
     let copy = |from: PathBuf, name: &str| {
         fs::copy(&from, dist.join(name)).map(drop).map_err(|why| format!("{}: {why}", from.display()))
     };
-    for folder in ["sounds", "music"] {
-        fs::create_dir_all(dist.join(folder)).map_err(|why| why.to_string())?;
-    }
+    fs::create_dir_all(dist.join("sounds")).map_err(|why| why.to_string())?;
     copy(target.join("wasm32-unknown-unknown/release/web.wasm"), "krateron.wasm")?;
-    for (from, to) in [("shell/web", ""), ("shell/sounds", "sounds/"), ("shell/music", "music/")] {
+    for (from, to) in [("shell/web", ""), ("shell/sounds", "sounds/")] {
         for file in fs::read_dir(root().join(from)).map_err(|why| why.to_string())?.flatten() {
             copy(file.path(), &format!("{to}{}", file.file_name().to_string_lossy()))?;
         }
@@ -65,24 +63,15 @@ fn stamp(dist: &Path, worker: &Path) -> std::io::Result<()> {
     let mut sum = DefaultHasher::new();
     let script = fs::read_to_string(worker)?;
     script.hash(&mut sum);
-    let mut songs = Vec::new();
     for name in &names {
-        let file = (name, fs::read(dist.join(name))?);
-        file.hash(&mut sum);
-        if name.starts_with("music/") {
-            let mut own = DefaultHasher::new();
-            file.hash(&mut own);
-            songs.push(format!("{name:?}: '{:016x}'", own.finish()));
-        }
+        (name, fs::read(dist.join(name))?).hash(&mut sum);
     }
-    names.retain(|name| !name.starts_with("music/"));
     // Asked for as the folder: hosts send `index.html` on to it, and a start may not be sent on.
     let files: Vec<&str> =
         names.iter().map(|name| if name == "index.html" { "./" } else { name.as_str() }).collect();
     let script = script
         .replace("const VERSION = ''", &format!("const VERSION = '{:016x}'", sum.finish()))
-        .replace("const FILES = []", &format!("const FILES = {files:?}"))
-        .replace("const SONGS = {}", &format!("const SONGS = {{ {} }}", songs.join(", ")));
+        .replace("const FILES = []", &format!("const FILES = {files:?}"));
     fs::write(worker, script)
 }
 

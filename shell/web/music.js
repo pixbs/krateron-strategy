@@ -1,14 +1,16 @@
-// The one song that the game names, in a loop. The files of shell/music: each has a second more at both ends, so the loop
-// has no seam wherever a decoder begins.
+// The one song that the game names, in a loop. `song.js` makes it, with a second more at both ends.
 
 // How loud, how much of that is left while a win or a loss sounds, and in seconds how long one song goes over into
 // another, how fast it is silent, and how fast it steps back and comes again.
 const LOUD = 0.6, LOW = 1 / 7, FADE = 1.5, OFF = 0.05, BACK = 0.1, AGAIN = 0.8
-let asked = '', playing, all
+let asked = '', playing, all, maker
 
-async function load(context, name) {
-  const file = await fetch(`music/${name}.mp3`)
-  return context.decodeAudioData(await file.arrayBuffer())
+/** Never comes back if another song is asked for meanwhile. */
+async function make(context, name) {
+  const worker = maker = new Worker('song.js', { name })
+  const file = await new Promise((done, failed) => { worker.onmessage = ({ data }) => done(data); worker.onerror = failed })
+  worker.terminate()
+  return context.decodeAudioData(file)
 }
 
 function start(context, text, buffer, seconds) {
@@ -19,7 +21,7 @@ function start(context, text, buffer, seconds) {
   const source = new AudioBufferSourceNode(context, { buffer, loop: true, loopStart: 1, loopEnd: 1 + seconds })
   const gain = new GainNode(context, { gain: 0 })
   source.connect(gain).connect(all)
-  // A decoded song takes 55 MB: nothing holds it once it is over.
+  // A song takes 55 MB: nothing holds it once it is over.
   source.onended = () => gain.disconnect()
   gain.gain.setValueAtTime(0, context.currentTime)
   gain.gain.linearRampToValueAtTime(1, context.currentTime + FADE)
@@ -42,10 +44,11 @@ function stop(context, seconds) {
 export async function sing(text, context) {
   if (!context || text === asked) return
   asked = text
+  maker?.terminate()
   if (!text) return stop(context, OFF)
   const [name, seconds] = text.split(' ')
-  // Without its file the game is silent, not broken.
-  const buffer = playing?.text !== text && await load(context, name).catch(() => {})
+  // Without a song the game is silent, not broken.
+  const buffer = playing?.text !== text && await make(context, name).catch(() => {})
   // Meanwhile another one may be asked for, or this one plays already.
   if (text !== asked || playing?.text === text) return
   stop(context, FADE)

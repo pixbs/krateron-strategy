@@ -1,6 +1,6 @@
 # The music
 
-Seven songs and the sound of a win, made by code from tones and noise. No samples, so nothing to clear. All approved by the owner on 2026-12-28.
+Seven songs and the sound of a win, made by code from tones and noise. The game makes them itself from lists of notes, `crates/music`; here is where the notes come from. No samples, so nothing to clear. All approved by the owner on 2026-12-28.
 
 | Song | Where | Idea | Its own instrument |
 |---|---|---|---|
@@ -37,14 +37,16 @@ Low notes less than a fifth apart rub. Chords stay out of the way of the tune.
 
 ## Make one
 
-Needs Python with numpy and scipy, and Blender for the last step.
+Needs Python with numpy and scipy.
 
 | Command | Does |
 |---|---|
 | `python thaw.py out` | `out/thaw.wav`: about a minute. The same bytes each time |
 | `python measure.py out/thaw.wav ...` | high notes, hum and the loop point of songs beside each other |
-| `blender -b --factory-startup --python encode.py -- out/thaw.wav ../../../shell/music/thaw.mp3` | the file of the game |
+| `python notes.py out thaw` | the list of notes for the game, `crates/music/notes/thaw.notes` |
+| `cargo x song thaw` | `.look/thaw.wav`: the song as the game makes it |
+| `python compare.py out thaw` | the song of the game against the approved one, in numbers |
 
 - `instruments.py` has the instruments, `studio.py` the tape, the room and the mix, each song a file of its own.
-- A song is a ring. Its MP3 holds one second more at both ends: a player loops from 1 second to 1 second plus the length of the song. Orbit is 126 seconds long, all others 144.
+- A song is a ring: its last sample leads into its first, a player loops the whole of it. Orbit is 126 seconds long, all others 144.
 - `win.py` is the sketch of the win sound. The game makes its own in `crates/x/src/sounds.rs`.
