@@ -3,6 +3,8 @@ package co.dimm.krateron
 import android.content.Context
 import android.media.AudioAttributes
 import android.media.SoundPool
+import java.nio.ByteBuffer
+import java.nio.ByteOrder
 
 /** The files of shell/sounds, ready to play by name. */
 class Sounds(context: Context) {
@@ -23,8 +25,12 @@ class Sounds(context: Context) {
 
     private fun load(pool: SoundPool, name: String) = assets.openFd("$name.wav").use { pool.load(it, 1) }
 
-    /** Milliseconds. Each file has 22050 samples of 2 bytes a second. */
-    private fun time(name: String) = assets.openFd("$name.wav").use { it.length * 1000 / (22050 * 2) }
+    /** Milliseconds. The bytes a second are a number of 4 bytes, from byte 28 on. */
+    private fun time(name: String) = assets.openFd("$name.wav").use {
+        val head = ByteArray(32)
+        it.createInputStream().read(head)
+        it.length * 1000 / ByteBuffer.wrap(head).order(ByteOrder.LITTLE_ENDIAN).getInt(28)
+    }
 
     /** Lines of the game: a name, behind it "half" if it is half as loud, "load" if it is for later,
      *  and a number if it is higher or lower: 103 is 3 percent higher. */
