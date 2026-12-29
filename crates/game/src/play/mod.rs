@@ -704,7 +704,9 @@ impl Play {
 
 /// From where to where each base of a rival went, and where a realm that was cut has its second one.
 fn fled(command: Command, events: &[Event]) -> Vec<(Side, [TileId; 2])> {
-    let Command::Move { to: from, .. } = command else { return Vec::new() };
+    let (Command::Move { to: from, .. } | Command::Beyond { at: from, .. }) = command else {
+        return Vec::new();
+    };
     let way = |event: &Event| match *event {
         Event::BaseMoved { to, side, .. } | Event::BaseFounded { at: to, side } => Some((side, [from, to])),
         _ => None,

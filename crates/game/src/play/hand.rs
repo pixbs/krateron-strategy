@@ -89,10 +89,10 @@ impl Hand {
         holding.realm.tiles.iter().copied().chain(beyond).filter(fits).collect()
     }
 
-    /// The command that buys this for the tile. New land is paid by the chosen base.
+    /// The command that buys this for the tile. Land that is not the own is paid by the chosen base.
     fn order(&self, game: &Match, what: Purchase, at: TileId) -> Command {
         match self.tile() {
-            Some(base) if what == Purchase::Unit && game.state().tiles[at].side.is_none() => {
+            Some(base) if what == Purchase::Unit && game.state().tiles[at].side != Some(PLAYER) => {
                 Command::Beyond { base, at }
             }
             _ => command(what, at),
@@ -108,7 +108,7 @@ impl Hand {
     /// The state with this bought. On the chosen tile, or for a base on any tile that fits.
     pub fn bought(&self, game: &Match, what: Purchase) -> Option<State> {
         let places = self.places(game, what);
-        let own = |at: &&TileId| game.state().tiles[**at].side.is_some();
+        let own = |at: &&TileId| game.state().tiles[**at].side == Some(PLAYER);
         let aim = self.aim.as_ref().filter(|at| places.contains(at));
         // New land feeds the unit, own land may not.
         let tries = match aim {
@@ -326,6 +326,11 @@ pub(crate) const SCENES: &[Scene] = &[
         let red = "red 6 38-42 63 73\nspires 41\nred rank1 38 39!\nred rank2 63";
         scene(red, 9, false, chosen(Chosen::Tile(40)))
     }),
+    // Beside blue: his bare land and his panels are open, his unit and what his tower guards are not.
+    ("base-rival", || {
+        let red = "red 6 37-42\nblue 63 65 88\ntower 65\nred rank1 38!";
+        scene(red, 9, false, chosen(Chosen::Tile(40)))
+    }),
     // The land is cut: two bases, each with its own ore.
     ("bases", || {
         scene(
@@ -391,6 +396,21 @@ mod tests {
     }
 
     #[test]
+    fn a_base_sells_onto_land_of_a_rival_that_rank_1_may_enter() {
+        let first = land("red 6 37-42\nblue 63 65 88\ntower 65\nred rank1 38!\nstore 40 9 7");
+        let game = Match::start(&Level { first, ..campaign().swap_remove(10) });
+        let mut hand = chosen(Chosen::Tile(40));
+        let places = hand.stops(&game);
+        assert!([36, 88].iter().all(|at| places.contains(at)), "panels and bare land: {places:?}");
+        assert!(![63, 87].iter().any(|at| places.contains(at)), "guarded, and a unit: {places:?}");
+        let targets =
+            crate::play::signs::signs(&game, &hand, None).into_iter().filter(|sign| sign.name == "target");
+        assert_eq!(targets.map(|sign| sign.at).collect::<Vec<_>>(), [36]);
+        assert_eq!(hand.tap(&game, Some(88)), Some(Command::Beyond { base: 40, at: 88 }));
+        assert_eq!(hand.chosen, None);
+    }
+
+    #[test]
     fn a_base_sells_onto_new_land_even_when_its_own_is_full() {
         let first = land("red 6 38-41\nspires 37\nred rank1 6! 38! 39! 40! 41!\nstore 40 9 0");
         let game = Match::start(&Level { first, ..campaign().swap_remove(10) });
@@ -399,17 +419,17 @@ mod tests {
         let mut hand = chosen(Chosen::Tile(40));
         let places = hand.stops(&game);
         assert!(
-            places.contains(&37) && places.iter().all(|at| state.tiles[*at].side.is_none()),
+            places.contains(&37) && places.iter().all(|at| state.tiles[*at].side != Some(PLAYER)),
             "{places:?}"
         );
         assert_eq!(hand.marks(&game).reach, places);
-        // It has moved, so nothing is in hand. Where spires stood it still can.
+        // It has moved, so nothing is in hand, where spires stood too.
         let snow = places.iter().copied().find(|at| state.tiles[*at].cover == Cover::Empty).unwrap();
         assert_eq!(hand.tap(&game, Some(snow)), Some(Command::Beyond { base: 40, at: snow }));
         assert_eq!(hand.chosen, None);
         hand = chosen(Chosen::Tile(40));
         assert_eq!(hand.tap(&game, Some(37)), Some(Command::Beyond { base: 40, at: 37 }));
-        assert_eq!(hand.chosen, Some(Chosen::Unit(37)));
+        assert_eq!(hand.chosen, None);
     }
 
     #[test]

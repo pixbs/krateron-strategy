@@ -14,7 +14,7 @@ pub enum Command {
     },
     /// A new unit on own land, paid by its realm.
     Unit(TileId),
-    /// A new unit on nobody's land beside the realm of `base`, which pays.
+    /// A new unit on land of nobody or of a rival beside the realm of `base`, which pays.
     Beyond {
         base: TileId,
         at: TileId,
@@ -221,7 +221,7 @@ fn buy(state: &State, realm: &Realm, command: Command, at: TileId) -> Result<(St
                 Purchase::Tower => tile.cover = Cover::Tower,
                 Purchase::High => tile.cover = Cover::High,
                 _ => {
-                    let acted = tile.side != Some(side) && tile.cover != Cover::Spires;
+                    let acted = tile.side != Some(side);
                     tile.unit = Some(Unit { side, rank: Rank::One, born, acted });
                     arrive(&mut state, at, side, &mut events);
                 }

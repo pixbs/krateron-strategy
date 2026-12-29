@@ -5,7 +5,7 @@ use std::collections::BTreeSet;
 use kit::column::signed;
 use kit::sprite::{Look, Paint, Sheet, Sprite};
 use kit::{Picture, Tone, motion, text};
-use rules::{Cover, Purchase, Rank, State, TileId, income, lit, neighbours};
+use rules::{Cover, Purchase, Rank, Side, State, TileId, income, lit, neighbours};
 
 use super::hand::Hand;
 use super::hud::{Chosen, Press};
@@ -74,17 +74,17 @@ pub(crate) fn signs(game: &Match, hand: &Hand, pressed: Option<Press>) -> Vec<Si
     let allows = |list: &[Purchase]| list.iter().any(|what| knows(state, *what));
     let own =
         |name, moves| move |at: &TileId| Sign { at: *at, name, side: PLAYER as u8, moves, look: Look::Plain };
+    let target = |at: &TileId, side: Side| Sign {
+        at: *at,
+        name: "target",
+        side: side as u8,
+        moves: Moves::Hops,
+        look: Look::Plain,
+    };
     let mut signs = Vec::new();
     let mut taken = Vec::new();
     if let Some((at, side, ways)) = hand.unit(game) {
-        let target = |at: &TileId| Sign {
-            at: *at,
-            name: "target",
-            side: side as u8,
-            moves: Moves::Hops,
-            look: Look::Plain,
-        };
-        signs.extend(ways.fight.iter().map(target));
+        signs.extend(ways.fight.iter().map(|at| target(at, side)));
         // Before a unit can be raised its rank is not spoken of.
         if allows(&[Purchase::Rank2, Purchase::Rank3]) {
             // Nor is rank 3 where it cannot be had.
@@ -101,9 +101,12 @@ pub(crate) fn signs(game: &Match, hand: &Hand, pressed: Option<Press>) -> Vec<Si
         taken.push(at);
         taken.extend(signs.iter().map(|sign| sign.at));
     } else if matches!(hand.chosen, Some(Chosen::Tile(at)) if state.tiles[at].cover == Cover::Base) {
-        let new =
-            hand.stops(game).into_iter().filter(|at| state.tiles[*at].side.is_none() && joins(game, *at));
-        signs.extend(new.map(|at| own("link", Moves::Not)(&at)));
+        let new: Vec<TileId> =
+            hand.stops(game).into_iter().filter(|at| state.tiles[*at].side != Some(PLAYER)).collect();
+        let panels =
+            |at: &&TileId| state.tiles[**at].side.is_some() && state.tiles[**at].cover == Cover::Panels;
+        signs.extend(new.iter().filter(panels).map(|at| target(at, PLAYER)));
+        signs.extend(new.iter().filter(|at| !panels(at) && joins(game, **at)).map(own("link", Moves::Not)));
     }
     let free = |at: &&TileId| !taken.contains(at);
     // Energy is taught with the first thing that gives or takes it.

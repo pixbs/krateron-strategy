@@ -93,7 +93,7 @@ pub fn range(state: &State, from: TileId, side: Side) -> Vec<TileId> {
     found.into_iter().skip(1).map(|(at, _)| at).collect()
 }
 
-/// Nobody's land beside the realm, over one tile of water too for who knows Crossing: R-UNIT-01, R-SKL-07.
+/// Land beside the realm that is not its side's, over one tile of water too for who knows Crossing: R-UNIT-01, R-SKL-07.
 /// Whatever stands there. Lowest id first.
 pub fn beside(state: &State, realm: &Realm) -> Vec<TileId> {
     (0..state.tiles.len()).filter(|&at| touches(state, realm, at)).collect()
@@ -105,7 +105,7 @@ pub(crate) fn touches(state: &State, realm: &Realm, at: TileId) -> bool {
     let beside = |at: TileId| near(at).any(|next| realm.tiles.binary_search(next).is_ok());
     let water = |next: &TileId| !state.tiles[*next].land && beside(*next);
     let over = || knows(state, realm.side, Skill::Crossing) && near(at).any(water);
-    state.tiles[at].land && state.tiles[at].side.is_none() && (beside(at) || over())
+    state.tiles[at].land && state.tiles[at].side != Some(realm.side) && (beside(at) || over())
 }
 
 /// Whether what stands on the tile lets the unit in.

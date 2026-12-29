@@ -91,7 +91,7 @@ Panels and drills can be built under an own unit. Towers exist only where a leve
 
 | Id | Rule |
 |---|---|
-| R-UNIT-01 | A new unit of rank 1: 1 ore, +1 for each unit standing in the realm that pays. On any own land tile that has room for it (R-UNIT-11), drill included, it can act at once. On nobody's land beside the realm it counts as bought and moved: the tile becomes its side's (R-UNIT-10) and it has used its move. Spires in either place are cleared, and the unit still has its move. What rank 1 may not enter (R-UNIT-05) it cannot be bought onto. Land of a rival is never in it. |
+| R-UNIT-01 | A new unit of rank 1: 1 ore, +1 for each unit standing in the realm that pays. On any own land tile that has room for it (R-UNIT-11), drill included, it can act at once. On any other land beside the realm, nobody's or a rival's, it counts as bought and moved: all that a move onto the tile does happens (R-UNIT-10), and it has used its move. Spires in either place are cleared. What rank 1 may not enter (R-UNIT-05, R-GRD-01) it cannot be bought onto. |
 | R-UNIT-02 | Upkeep: rank 1 takes 1 energy, rank 2 takes 2, rank 3 takes 2 and 1 ore. |
 | R-UNIT-03 | If the store cannot pay, units go dark one by one until it can pay both: rank 3 first, then 2, then 1; older first; then the lower tile id. With ore in debt all go dark. A unit outside its own land takes nothing and never goes dark. |
 | R-UNIT-04 | One move a turn: up to 4 steps through own land, then 1 step onto any other land tile. Units, bases and towers of its own never block the way, only the target tile (R-UNIT-11). |
@@ -116,7 +116,7 @@ Only in a level that lists them. Four chains: `rank2 rank3`, `panels crossing ag
 | R-SKL-03 | Learn: a command of the own turn, paid by one own realm that has a base. It needs the skill before it in its chain. It draws nothing. Undo takes it back. |
 | R-SKL-04 | Price: 4 ore for each tier, +1 for each skill the side has. Tier: the place in the chain. Rank 3 is tier 3. |
 | R-SKL-05 | A level may give skills at the start. A side keeps its skills when it loses its base. |
-| R-SKL-07 | Crossing. The last step of a move (R-UNIT-04) may go over one tile of water onto a land tile beside that water, own or not. What the unit may enter there does not change. A new unit goes onto nobody's land over one tile of water too (R-UNIT-01). A unit alone over there was not cut off: it lives without a base, and one is founded as soon as a tile of its land has room (R-CAP-02). |
+| R-SKL-07 | Crossing. The last step of a move (R-UNIT-04) may go over one tile of water onto a land tile beside that water, own or not. What the unit may enter there does not change. A new unit goes onto land of nobody or a rival over one tile of water too (R-UNIT-01). A unit alone over there was not cut off: it lives without a base, and one is founded as soon as a tile of its land has room (R-CAP-02). |
 | R-SKL-08 | Again. A unit that has used its move gets it back: 3 energy from its realm, +3 for each Again of this realm in this turn. Realms that join add up what they gave. |
 | R-SKL-09 | Harvest. A unit that clears spires (R-FOR-02) brings 2 ore to the realm the tile then belongs to. It counts as ore earned (R-STAT-01). A realm without a base gets nothing. |
 | R-SKL-10 | Deep drill. A drill that runs gives 3 ore instead of 2. |

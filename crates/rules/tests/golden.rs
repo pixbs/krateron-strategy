@@ -329,7 +329,7 @@ fn rival_matches() {
         let runs: Vec<_> = list(&matches).iter().map(|game| scope.spawn(|| replay(game))).collect();
         runs.into_iter().map(|run| run.join().unwrap()).sum()
     });
-    assert_eq!(commands, 2729);
+    assert_eq!(commands, 2650);
 }
 
 fn letter(side: Option<Side>) -> char {

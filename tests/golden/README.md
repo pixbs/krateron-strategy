@@ -1,13 +1,13 @@
 # Golden logs
 
-Answer sheet of the old Rust engine (claimlands-fable, commit b76ce97), written anew by this one since a new unit goes onto free land and clears spires (R-UNIT-01), and once more since land that is cut off needs room for a base (R-CAP-02, R-UNIT-11). Where a game began with a unit on its own base, that unit was put on a free tile of its land, or taken away where there was none. An engine that replays all of it with no difference plays by the same rules. The logs hold rules only: no camera, no pictures.
+Answer sheet of the old Rust engine (claimlands-fable, commit b76ce97), written anew by this one since a new unit goes onto free land and clears spires (R-UNIT-01), and once more since land that is cut off needs room for a base (R-CAP-02, R-UNIT-11). Where a game began with a unit on its own base, that unit was put on a free tile of its land, or taken away where there was none. A third time since a new unit goes onto land of a rival too, and has always moved beyond its own land (R-UNIT-01). An engine that replays all of it with no difference plays by the same rules. The logs hold rules only: no camera, no pictures.
 
 | File | Content |
 |---|---|
 | `boards.json` | neighbours of every tile for n = 2, 3, 4, in engine order; `hash` for n = 2 to 12 |
 | `games/*.json` | 53 games, 1756 commands, the state after each. Name: board, sides, seed |
 | `refused.json` | 227 illegal commands with the reason |
-| `ai.json` | 10 matches of the greedy opponent against itself, 2729 commands |
+| `ai.json` | 10 matches of the greedy opponent against itself, 2650 commands |
 
 Total 0.5 MB.
 
@@ -73,9 +73,9 @@ Step: a field that is missing did not change. `c`, `legal` are always there.
 | `stars` | after `e`: `[tiles of units that can act, capitals that can buy]` for the new side, ids ascending |
 | `hungry` | after `e`: towns left unfed, in the order met. Missing = none |
 
-Commands: `m from to` move, `p at` recruit, `p at capital` recruit on nobody's land, paid by that capital, `u at` upgrade, `t at` town, `f at` field, `e` end turn.
+Commands: `m from to` move, `p at` recruit, `p at capital` recruit on nobody's or a rival's land, paid by that capital, `u at` upgrade, `t at` town, `f at` field, `e` end turn.
 
-Legal list for the hash: tiles in ascending id; per tile first `m` by ascending target, then `u`, `p`, `f`, `t`, on nobody's tile `p at capital` by ascending capital; `e` last. Joined with `,`. Empty after a win. Hash: FNV-1a 32 bit, 8 hex digits (`"e"` = `e00c22e0`, `""` = `811c9dc5`). `boards.json` uses the same hash on all neighbour rows joined with `,`.
+Legal list for the hash: tiles in ascending id; per tile first `m` by ascending target, then `u`, `p`, `f`, `t`, on a tile that is not its own `p at capital` by ascending capital; `e` last. Joined with `,`. Empty after a win. Hash: FNV-1a 32 bit, 8 hex digits (`"e"` = `e00c22e0`, `""` = `811c9dc5`). `boards.json` uses the same hash on all neighbour rows joined with `,`.
 
 ## Refused commands
 
@@ -83,7 +83,7 @@ Legal list for the hash: tiles in ascending id; per tile first `m` by ascending 
 
 - Always first: `GameOver`.
 - Move: `NoSuchTile` (from), `NoUnit` (none, or not of the side to move), `AlreadyActed`, `NoSuchTile` (to), `NotLand` (to), `OutOfRange` (also to = from), `Occupied` (own unit), `NoRoom` (own capital), `Forbidden` (unit too strong, or a pawn at a foreign or unowned town or capital).
-- Purchase: `NoSuchTile`, `NotLand`, `NotOwned`, `NoCapital`; then town and field `NotEmpty`; pawn `Occupied`, `NoRoom` (on the capital), on nobody's land `NoCapital`, `OutOfRange`, `Occupied`, `Forbidden`; upgrade `NoUnit`, `AlreadyActed`, `MaxRank`; `CannotAfford` last.
+- Purchase: `NoSuchTile`, `NotLand`, `NotOwned`, `NoCapital`; then town and field `NotEmpty`; pawn `Occupied`, `NoRoom` (on the capital), on land that is not its own `NoCapital`, `OutOfRange`, `Occupied`, `Forbidden`; upgrade `NoUnit`, `AlreadyActed`, `MaxRank`; `CannotAfford` last.
 
 ## AI matches
 
@@ -126,7 +126,7 @@ Checked in Node. Pick from a list: `floor(r * length)`. The rules draw in two pl
 
 Buying
 - A recruit may stand on any own free land tile: forest and town too, the capital not. It clears a forest, like a unit that enters one.
-- A recruit can act at once, on nobody's land only where it cleared a forest. An upgrade keeps the birth turn.
+- A recruit can act at once on own land, never on nobody's or a rival's. An upgrade keeps the birth turn.
 - Town and field can be built under a unit, a tower not.
 - Prices count per realm, not per side. Unit price counts every unit standing in the realm.
 - A unit outside its own land cannot be upgraded (`NotOwned`).

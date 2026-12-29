@@ -72,7 +72,7 @@ red rank1 41 88
 blue rank1 29
 hard learnt red rank2
 hard stock red 1 1
-hard stock blue 2 5
+hard stock blue 4 5
 hard par 6
 hard blue rank1 5 29
 

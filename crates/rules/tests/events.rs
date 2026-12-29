@@ -326,39 +326,42 @@ fn r_unit_01_a_new_unit_on_own_land_can_move_and_clears_spires() {
     assert_eq!((next.tiles[2].cover, next.stores[&0].ore), (Cover::Empty, 8));
 }
 
+/// Bare land and spires, of nobody and of yellow.
 #[test]
-fn r_unit_01_a_new_unit_on_new_land_has_moved_but_not_where_spires_stood() {
-    let state = frontier("red 0-1\nbase 0\nspires 4\nred rank1 0\nstore 0 9 0");
-    let side = Side::Red;
-    for (at, acted) in [(2, true), (4, false)] {
+fn r_unit_01_a_new_unit_beyond_the_own_land_has_moved() {
+    let state = frontier("red 0-1\nyellow 2 5\nbase 0\nspires 4-5\nred rank1 0\nstore 0 9 0\nyellow 7");
+    let (red, yellow) = (Side::Red, Some(Side::Yellow));
+    for (at, before, spires) in [(2, yellow, false), (4, None, true), (5, yellow, true)] {
         let (next, events) = apply(&state, Command::Beyond { base: 0, at }).unwrap();
-        let mut wanted = vec![Event::Claimed { at, side, before: None }];
-        wanted.extend((!acted).then_some(Event::Cleared { at, cover: Cover::Spires }));
-        wanted.push(Event::Made { at, what: Purchase::Unit, side });
-        assert_eq!(events, wanted);
+        let mut wanted = vec![Event::Claimed { at, side: red, before }];
+        wanted.extend(spires.then_some(Event::Cleared { at, cover: Cover::Spires }));
+        assert_eq!(events[..wanted.len()], wanted);
+        assert_eq!(events.last(), Some(&Event::Made { at, what: Purchase::Unit, side: red }));
         let tile = next.tiles[at];
-        assert_eq!((tile.side, tile.cover), (Some(side), Cover::Empty));
-        assert_eq!(tile.unit, Some(unit(side, Rank::One, 0, acted)));
-        assert_eq!(next.stores[&0].ore, 7);
-        assert_eq!(!reach(&next, at).is_empty(), !acted);
+        assert_eq!((tile.side, tile.cover), (Some(red), Cover::Empty));
+        assert_eq!(tile.unit, Some(unit(red, Rank::One, 0, true)));
+        assert_eq!((next.stores[&0].ore, reach(&next, at)), (7, vec![]));
     }
+    let free = frontier("red 0-1\nbase 0\nstore 0 9 0");
+    let next = after(&free, Command::Beyond { base: 0, at: 2 });
+    assert_eq!(next.tiles[2].unit, Some(unit(red, Rank::One, 0, true)));
 }
 
 #[test]
-fn r_unit_01_only_nobodys_open_land_beside_the_realm_that_pays() {
+fn r_unit_01_only_where_rank_1_may_go_beside_the_realm_that_pays() {
     let state = frontier("red 0 1 4 7\nyellow 2\nbase 0\ntower 5\nyellow rank1 8\nstore 0 1 0");
     let refused = |state: &State, base, at| apply(state, Command::Beyond { base, at }).err();
     assert_eq!(refused(&state, 0, 99), Some(Refusal::NoSuchTile));
     assert_eq!(refused(&state, 0, 30), Some(Refusal::NotLand));
     assert_eq!(refused(&state, 1, 9), Some(Refusal::NoBase));
     assert_eq!(refused(&state, 40, 9), Some(Refusal::NoBase));
-    // Own land, land of a rival, land that touches nothing of red.
-    for at in [1, 2, 6] {
+    // Own land, land that touches nothing of red.
+    for at in [1, 6] {
         assert_eq!(refused(&state, 0, at), Some(Refusal::OutOfRange), "{at}");
     }
     assert_eq!(refused(&state, 0, 5), Some(Refusal::Forbidden), "nobody's tower");
     assert_eq!(refused(&state, 0, 8), Some(Refusal::Forbidden), "a unit of yellow");
-    assert_eq!(refused(&state, 0, 9), None);
+    assert_eq!([2, 9].map(|at| refused(&state, 0, at)), [None; 2]);
     let mut poor = state.clone();
     poor.stores.insert(0, Store::default());
     assert_eq!(refused(&poor, 0, 9), Some(Refusal::CannotAfford { price: 1, ore: 0 }));
@@ -368,6 +371,42 @@ fn r_unit_01_only_nobodys_open_land_beside_the_realm_that_pays() {
     let all: Vec<Command> =
         (0..state.tiles.len()).filter(open).map(|at| Command::Beyond { base: 0, at }).collect();
     assert_eq!(beyond, all);
+}
+
+#[test]
+fn r_unit_05_r_grd_01_what_shuts_out_rank_1_shuts_out_a_new_unit() {
+    let onto = |yellow: &str| {
+        let state = frontier(&format!("red 0\nbase 0\nyellow 1 4 7\nstore 0 9 0\n{yellow}"));
+        apply(&state, Command::Beyond { base: 0, at: 1 }).map(|(_, events)| events[1..].to_vec())
+    };
+    let what = Event::Made { at: 1, what: Purchase::Unit, side: Side::Red };
+    let gone = Event::Cleared { at: 1, cover: Cover::Panels };
+    assert_eq!(onto("base 7"), Ok(vec![what.clone()]));
+    assert_eq!(onto("base 7\npanels 1"), Ok(vec![gone, what]));
+    for shut in ["drill 1\nbase 7", "base 1", "tower 1\nbase 7", "yellow rank1 1\nbase 7", "tower 4\nbase 7"]
+    {
+        assert_eq!(onto(shut), Err(Refusal::Forbidden), "{shut}");
+    }
+}
+
+/// Yellow holds 1, 4 and 0 only over 5, where red buys: the base on 9 keeps 8.
+#[test]
+fn r_cap_02_a_new_unit_cuts_the_land_of_a_rival() {
+    let cut = |more: &str| {
+        let state = towers(&format!(
+            "allow unit\nred 2-3\nyellow 0-1 4-5 8-9\nbase 3 9\nstore 3 9 9\nstore 9 12 7\n{more}"
+        ));
+        apply(&state, Command::Beyond { base: 3, at: 5 }).unwrap()
+    };
+    let (next, _) = cut("yellow rank1 0-1 4");
+    assert_eq!((next.lost, next.taken), ([0, 3, 0, 0], [0; 4]));
+    assert_eq!(next.tiles[1].side, None);
+    let (next, events) = cut("yellow rank1 0-1");
+    assert!(events.contains(&Event::BaseFounded { at: 4, side: Side::Yellow }));
+    assert_eq!(
+        (next.stores[&4], next.stores[&9]),
+        (Store { ore: 7, energy: 4 }, Store { ore: 5, energy: 3 })
+    );
 }
 
 /// 1 lies between two realms of red: either can pay, and they join.
@@ -407,6 +446,9 @@ fn r_skl_07_r_skl_09_a_new_unit_harvests_and_crosses() {
     // Over the water it has no base yet, so nobody gets the ore.
     let far = after(&state, over);
     assert_eq!((far.stores[&0].ore, far.stores.contains_key(&2)), (0, false));
+    // Land of a rival is no other.
+    state.tiles[2].side = Some(Side::Yellow);
+    assert_eq!(after(&state, over).tiles[2].side, Some(Side::Red));
 }
 
 /// Whether each of these is refused, and whether `legal` and `reach` leave it out.
