@@ -44,7 +44,7 @@ How they are drawn: `docs/interface.md`, "Marks on the ground". Picture: [phone]
 
 | Moment | On the planet | In the interface |
 |---|---|---|
-| The ring speaks | The planet turns to what it speaks of. Nothing hops | Keys are away. It stands at the left, its words beside it. A tap shows all letters, the next one goes on. In the middle of a turn a tap on a tile sends it away and counts for the tile |
+| The ring speaks | The planet turns to what it speaks of. Nothing hops | Keys are away. It stands at the left behind a white sheet with its words. A tap shows all letters, the next one goes on, Skip ends it. In the middle of a turn a tap on a tile sends it away and counts for the tile |
 | Nothing chosen | Over what is ready something hops, all else is still | End turn is quiet. A key for each unit that can act and each base that can buy, with its ore where there are several, `Build` if only land can. A tap on one chooses it |
 | A unit chosen | Its lines, where it can go, all else dark | Its name and one line. One key: rank up, with the price |
 | A base chosen | Its lines, where a new unit can stand, on own land and on nobody's beside it, in one outline. All else dark | Its name and one line: on own land the unit can still move, on new land it has moved. One key: unit, with the price. The tiles are bright at once. A tap on one buys it. The new unit is chosen, but not where it has moved: there it kneels and nothing is chosen. The base is one of them only after a tap on the key, so that two quick taps buy nothing |
@@ -301,7 +301,7 @@ Opens after any two of Galena, Amber and Flint. `granite.txt`. The commander ask
 
 ## Who speaks
 
-The ring, and in the stories of `docs/story.md` two or three figures in turns. Each line has one who says it and a mood. They stand in the same place: one sinks, the next rises, and his name stands on the plate. All of them have an own drawing. Which drawing stands for whom is in one place, `crates/game/src/play/figure.rs`.
+The ring, and in the stories of `docs/story.md` two or three figures in turns. Each line has one who says it and a mood. Who begins stands at the left, who answers at the right, and his name stands on the sheet. All of them have an own drawing. Which drawing stands for whom is in one place, `crates/game/src/play/figure.rs`.
 
 The ring is a ring of light on a stand, and its voice is the wave in it. Eight moods, by the moment: `skill` thinking, `energy` worried, `dark` angry, `base` surprised, `warn` and `count` alarm, a win glad, a loss low, all else calm. Picture: [phone](interface/talk-phone.png), [desktop](interface/talk-desktop.png).
 

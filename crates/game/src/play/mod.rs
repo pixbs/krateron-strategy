@@ -10,6 +10,7 @@ pub(crate) mod lost;
 pub(crate) mod motion;
 pub(crate) mod pause;
 pub(crate) mod rival;
+mod sheet;
 pub(crate) mod signs;
 pub(crate) mod skills;
 pub(crate) mod stage;
@@ -770,10 +771,12 @@ impl Place for Play {
                 && let Some(at) = self.under(shared, &zones, input)
                 && let Some(speech) = self.talk.leave()
             {
+                self.changed = true;
                 self.teach.heard(shared, speech);
                 return self.hand(shared, Some(at));
             }
-            if let Some(speech) = self.talk.input(shared, input) {
+            if let Some(speech) = self.talk.input(shared, &zones, input) {
+                self.changed = true;
                 // A tap on what he speaks of ends his last word and chooses it.
                 let on = |at: &TileId| beside && self.under(shared, &zones, input) == Some(*at);
                 let at = Some(speech.at).filter(on);
@@ -958,7 +961,11 @@ impl Place for Play {
                 if let Some(watch) = &self.watch {
                     watch.draw_way(picture, stage);
                 }
-                self.hud.draw(picture, &view, &zones);
+                if self.talk.speaks() {
+                    hud::draw_pause(picture, &zones);
+                } else {
+                    self.hud.draw(picture, &view, &zones);
+                }
                 if taught.is_some() {
                     self.lessons.draw(picture, &zones, low);
                 } else if !self.covered() {

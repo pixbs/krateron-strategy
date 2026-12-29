@@ -51,14 +51,14 @@ All numbers here are pixels of the picture, unless they say otherwise. Names in 
 | Plate | in the middle, 8 above the highest of these keys, 28 narrower than the picture at most | in a match in the lower left corner, 12 from both edges, at most 128 wide. Elsewhere 8 below the upper edge, 34 from the right one, at most 142 wide |
 | Win, while the goal is met | a star of eight wide points, 30 from its middle to a point, flag and word in it: in the middle, top + 84. In a low window beside the planet, middle at w − 40 | the same, 38, middle at 62, 112 |
 | Lesson, in the place of the plate | the form of the plate, 12 free on all sides. The scene at the left, 72 wide and as high as the words. In a low window without it | in the lower left corner, 112 wide. The scene above the words, 54 high, lower on a phone. While Win is there it waits |
-| Who speaks | 104 × 128 at the lower left corner. The plate from x = 109 to 4 before the edge, its beak at the height of the wave, 83 from below. | the same, the plate 152 wide |
+| Who speaks | behind a white sheet from edge to edge: as high as its words, three rows at least, 152 and 23 a row. The figure, 208 × 256, begins 226 above the sheet, but at least 30 below the upper edge, and stands 10 over the side of the screen | the sheet is 107 high, the figure stands at the very side, 30 below the upper edge |
 | Planet | its middle is the middle of what is free from top + 88 to h − 190. Where that is less than the screen is wide, up to top + 54 and down to the row, so that it stays large | the middle of the picture, from 34 to 4 above the lower edge. On a screen nearly as high as wide smaller, for the arc of the keys |
 
 - **Close stands where Undo does.** Close while something is chosen, a rival's unit too: it lets go of it and of the key in hand, nothing else. Undo only while nothing is chosen. So who presses there twice out of habit takes nothing back: Undo waits its 600 ms.
 - **Undo moves no key.** Tower, panels and drill always come in this order.
 - **The next step is the star**, on every screen. What bar covers the lower edge by more than 28 lifts all keys.
 - A finger presses the shape with its word, 44 points at least. Where a pixel is a point, the keys of a row stand farther apart for it.
-- While somebody speaks no key is there: figure and plate have the lower left corner.
+- While somebody speaks there is no bar, store or key, only the pause and Skip, the sign `twice`, which ends 44 before the right edge.
 - Drawn in this order: planet, signs over it, goal and store, plate, keys, the ring, the rival's edge.
 
 ## Parts
@@ -91,9 +91,15 @@ All numbers here are pixels of the picture, unless they say otherwise. Names in 
 
 **The plate with words**: the name of what is chosen, at its right what a thing changes a turn, and below it one line. It comes and goes with the choice, at once. A tap that does nothing gets one too, for 3 s or until the next tap. Nothing to say: no plate.
 
-**Who speaks**: the ring, or a figure of the story, at the lower left edge, and a plate with its name and a beak to it. Four rows at most, 21 letters a row on a phone. The letters come one after the other, the wave swings with them. A tap shows the rest at once. Then a red `play` in the lower corner of the plate goes on and off once a second: a tap anywhere goes on. After the last plate of the end the figure sinks, and the receipt comes. Movement off: all letters stand there at once.
+**Who speaks**, [phone](interface/talk-phone.png), [desktop](interface/talk-desktop.png): the ring, or figures of the story, one message at a time.
 
-**Name**: who speaks, in snow on a strip of night on the upper edge of his plate, 11 above it. Two who speak in turns stand in the same place: one goes with `sink`, the next comes with `rise`, then his plate stands there. A figure without a drawing: the plate from x = 4, no beak.
+- **A white sheet**, a line of night on top. The name small in shade, at 16, 14 below its edge. The words in big letters, night, 23 a row. Lying, and upright where the screen is lower than 430, more than three rows are small letters.
+- **The star** goes on: Next, with the last message Play. It is night, for it stands on white, and it beats. A tap anywhere does the same: first all letters, then the next message.
+- **Skip**, the sign `twice`: all that is said now counts as heard. Not with the last message.
+- **Who comes first stands at the left**, who answers at the right and looks to the left. A third one takes the place of the one who spoke longer ago. A new one comes in from his side, .28 s, fast first, then the letters come, and the wave swings with them. Who does not speak is not there.
+- **What one sees through a figure is sky**, never the planet: gaps in it have the tone of the sky, and a line of sky 2 wide runs around it and around its wave. At the end of a match the sky is night.
+- The planet turns until what they speak of lies free, above the sheet and beside the figure. Two who stand opposite leave the middle, on a phone what the first one leaves.
+- A figure without a drawing: the sheet alone.
 
 **Skills**, [phone](../art/source/interface/look/skills-phone.png), [desktop](../art/source/interface/look/skills-desktop.png): a constellation on the night with stars. Ten hexagons in four chains side by side, the first skill below, tiers up to 72 apart (lying 82). Radius 17, the big sign in it, the name 24 below its middle.
 
@@ -222,7 +228,7 @@ Phone and desktop for each. Tablet: [turn](interface/turn-tablet.png).
 |---|---|---|
 | Title [phone](interface/title-phone.png) [desktop](interface/title-desktop.png) | the name as an organ, the planet that comes next. After the last galaxy every pipe of the name has its light | anywhere: the map. **First start**: after 1.5 s the name sinks by itself and First steps stands there |
 | Map [phone](../art/source/interface/look/map-phone.png) [desktop](../art/source/interface/look/map-desktop.png), [black hole](../art/source/interface/look/hole-phone.png), scenes `map`, `map-first`, `map-galena`, `space-sun`, `map-flint`, `map-all`: one for each galaxy, `space-planet`, `space-won`, `space-hard`, `map-closed`, `space-galaxies`, `space-gate` | coins, pause, and one of the three distances. From the title the next planet is near, after a match one flies out from its planet to the sun | a galaxy, a planet: one distance nearer. Galaxies, Back: one out. Play: the match, and one that was left there goes on. Hard: the hard match. Free play: free play. The plate of a thing: its page in the guide. Drag on a planet that is near: it turns. During a flight: it is over |
-| The ring speaks [phone](interface/talk-phone.png) [desktop](interface/talk-desktop.png) | goal, store, pause, the planet where it looks. No key, nothing hops | anywhere: first all letters, then the next plate, after the last one the turn is there |
+| The ring speaks [phone](interface/talk-phone.png) [desktop](interface/talk-desktop.png) | Skip, pause, the planet where it looks. No key but the star, nothing hops | anywhere: first all letters, then the next message, after the last one the turn is there. Skip: the turn is there at once |
 | Free play [phone](interface/free-phone.png) [desktop](interface/free-desktop.png), scene `free` | open since The stolen base. The planet turns in space, in what keys and plate leave free. Its number on the plate. Four hexagons above the star, lying in pairs: Size 4 to 6, Rivals 1 to 3, Sharp 1 to 3, each with its figure in it, and New. The star is Play, Map at its left, Find at its right, lying above it | Size, Rivals, Sharp: the next step, after the last the first again. What was not won yet is passed over. New, or the planet: another one. Find: type a number. Play: the match, day comes from the planet |
 | Number of a planet [phone](interface/free-number-phone.png) [desktop](interface/free-number-desktop.png), scene `free-number` | the digits so far, a line for each that is missing. The plate says what the next one is. Ten hexagons, 1 to 9 and 0, in two rows of five, 46 apart (lying 40), set off by half a one. Night: no number can go on with it, or a planet has to be won first. Back where Map was, Undo where Find was, once a digit stands there. No star until the number is whole. Upright the planet stays, on a low screen and lying it is smaller, above the figures | a digit: typed. With the seventh the planet is there. One that is not there yet: it shakes, and the plate says which planet gives it. Undo: the last digit is gone. Back: to the planet that was there |
 | Turn, nothing chosen [phone](interface/turn-phone.png) [desktop](interface/turn-desktop.png) | goal, store, pause. A key for each unit that can act, each base that can buy, and `Build` if only land can. End turn, and Undo if there is something to undo | a key: that is chosen, and the planet turns there if it is out of sight. A unit, a base, an own empty tile: chosen. The goal: said in words. Drag: turns the planet |
@@ -267,7 +273,7 @@ Only whole pixels, no blur, no fade. 12 pictures a second for what lives, up to 
 | `dark` | away in pictures 3 and 5 of 12 | |
 | Chosen | after 0.8 s a line lies where the one before it lay. Less motion: they stand still | |
 | A match opens | on the whole planet, and the keys flap in | |
-| Somebody speaks | the figure rises from the edge, then the plate stands there and the letters come. It sinks into the edge again. The keys are away | `rise`, `sink` |
+| Somebody speaks | the sheet stands there at once, a new figure comes in from his side, then the letters come. Gone at once. The keys are away | 280 ms |
 | The map | a flight to a planet 700 ms, to a sun or all galaxies 800 ms, slow at both ends. A match opens and closes with the light of day, a disc of glacier that grows from the planet or shrinks to it, 600 and 400 ms | `flap` for the keys |
 | A galaxy opens | after the win: out to the sun, then out until all suns are seen, over, and down to the new one, 1.5 s | |
 | Skills | the planet goes, the constellation stands there at once, its keys come. Back: at once | `flap` |
@@ -351,7 +357,7 @@ Heads: big. Numbers of the store, keys and plates: small. Lines: always small. C
 - The side's colour on anything that is not this side's: no red warning, no green "ok". A coin is snow.
 - A button that is no key, but for pause, the planets of the map and the tiles of the skills. A window with a cross, a scroll bar, a spinner.
 - A question before an action. Undo is there.
-- A wall of text: more than two short sentences on the plate, four rows in the words of the ring. Two plates of words at once in a match.
+- A wall of text: more than two short sentences on the plate, three rows of big letters lying in the words of whoever speaks, five on a phone. Two plates of words at once in a match.
 - The ring while something moves, or twice about the same.
 - A number nobody can act on.
 - A sign, a word or a key for something no planet has given yet. Two places may name it: the dark tiles of the skills, and what a planet of the map gives.

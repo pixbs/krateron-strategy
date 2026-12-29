@@ -707,7 +707,11 @@ mod tests {
         let mut seat = Seat::new(Play::start(31, false), None, Some(stolpen));
         for page in words("start") {
             assert_eq!(seat.words().as_ref(), Some(&page));
-            assert_eq!(seat.play.controls(&seat.shared).len(), 1, "only he can be pressed");
+            let names = seat.play.controls(&seat.shared).into_iter().map(|control| control.name);
+            assert!(
+                names.into_iter().all(|name| name == "Go on" || name == "Skip"),
+                "only he can be pressed"
+            );
             // A tap while the letters come only shows them all.
             while seat.words().as_ref() == Some(&page) {
                 seat.press("Go on");

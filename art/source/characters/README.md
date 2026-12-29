@@ -22,7 +22,7 @@ The figures of the stories:
 |---|---|
 | `robots.mjs` | The first five as solids. `hood3` is the hood without its painted cloth, for the views from the side |
 | `story.mjs` | The figures of the stories as solids. `mid` says where the wave is in a pose, `w3` where it stands seen from all sides |
-| `carve.mjs` | Turns a solid into 104 × 128 pixels. The tones of each material: `RAMP` |
+| `carve.mjs` | Turns a solid into 208 × 256 pixels. The tones of each material: `RAMP` |
 | `moods.mjs` | The calm poses, `CALM`, and those of each mood, `MOODS`: one step on the way in, then the loop |
 | `template.html` | The page. In it the texts (`SAY`, `TEXT`), the waves (`BOTS`, `WAVE`), how fast the poses play (`PLAY`) and the voices (`say`, `story`) |
 | `poses.json` | Made: every pose of every character |
@@ -32,7 +32,7 @@ Node is all it needs. Run in this folder:
 
 | Command | Does |
 |---|---|
-| `node all.mjs` | `poses.json`, `look/` and the pages `index.html` and `story.html` again, the same to the pixel. Two minutes |
+| `node all.mjs` | `poses.json`, `look/` and the pages `index.html` and `story.html` again, the same to the pixel. A quarter of an hour |
 | `node bake.mjs turn ring` | The views for the tab 3D of the page, one character at a time. Not committed |
 | `node carve.mjs out.png 5 ring,hood` | Stills beside the city of the game, 5 times as large |
 
@@ -42,7 +42,7 @@ Node is all it needs. Run in this folder:
 
 One entry for each character: `z`, `an`, `n`, `at`.
 
-- `z`: base64 of raw deflate. Inside `n` poses one after the other, each 104 × 128 bytes, row by row.
+- `z`: base64 of raw deflate. Inside `n` poses one after the other, each 208 × 256 bytes, row by row.
 - A byte: the low 4 bits are the tone, 0 night, 2 shade, 4 glacier, 7 snow, 15 empty. 16 marks where the wave may stand besides the open air: glass, the paper of the ticket, the strings of the harp. 32 marks a lamp.
 - `an`: for each pose the middle of the wave, x and y, and its slope, y for each x. An upright wave: x for each y.
 - `at`: for each mood `[first pose, how many it plays]`. The first pose is the step on the way in and out, the loop begins one after it. All poses before the first mood are calm.

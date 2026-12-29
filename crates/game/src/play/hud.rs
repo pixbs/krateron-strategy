@@ -671,9 +671,7 @@ impl Hud {
         view.draw_goal(picture, zones);
         draw_store(picture, zones, &view.stocks(zones, self.comes));
         if view.runs() {
-            let [x, y, ..] = pause(zones);
-            let ink = Paint { ink: Some(Tone::Night), ..Paint::default() };
-            zones.sign("pause").draw(picture, x, y, ink);
+            draw_pause(picture, zones);
         }
     }
 
@@ -837,10 +835,16 @@ impl Hud {
 }
 
 /// Where the pause sign stands.
-fn pause(zones: &Zones) -> Place {
+pub(super) fn pause(zones: &Zones) -> Place {
     let sign = zones.sign("pause");
     let y = zones.store() + if zones.big { 0 } else { 1 };
     [zones.width - 10 - sign.width, y, sign.width, sign.height]
+}
+
+pub(super) fn draw_pause(picture: &mut Picture, zones: &Zones) {
+    let [x, y, ..] = pause(zones);
+    let ink = Paint { ink: Some(Tone::Night), ..Paint::default() };
+    zones.sign("pause").draw(picture, x, y, ink);
 }
 
 /// The key that lies there, and whether it can be used.
