@@ -217,8 +217,10 @@ fn nearest(
         })
     });
     // How much is missing until all of him has room; as soon as it is `most` or more, that is enough to know.
-    // Under a crown he walks: on the planets of the races only what stands on the ground is in his way.
-    let stands = |thing: &&Thing| thing.high > STEP && (home == Home::Ice || thing.low < CROWN);
+    // Under a crown he walks: on the planets of the races only what stands on the ground is in his way. A mushroom is too
+    // low for that.
+    let crowns = !matches!(home, Home::Ice | Home::Moss);
+    let stands = |thing: &&Thing| thing.high > STEP && !(crowns && thing.low >= CROWN);
     let walls: Vec<&Thing> = things.iter().filter(stands).collect();
     let lacks = |p: Point2, most: f64| {
         let border = sides(outline).map(|(a, b)| cross2(sub(b, a), sub(p, a)) / length(sub(b, a)) - INSIDE);

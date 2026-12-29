@@ -296,6 +296,60 @@ fn nobody_sinks_into_the_skin_of_a_grove() {
     }
 }
 
+type Body<'a> = Vec<&'a Vec<Point3>>;
+
+/// Faces that share corners.
+fn bodies(faces: &[Vec<Point3>]) -> Vec<Body<'_>> {
+    let key = |p: &Point3| p.map(|v| (v * 1e3).round() as i64);
+    let mut bodies: Vec<(HashSet<[i64; 3]>, Body)> = Vec::new();
+    for face in faces {
+        let mut one = (face.iter().map(key).collect::<HashSet<_>>(), vec![face]);
+        let (touch, rest): (Vec<_>, Vec<_>) =
+            bodies.into_iter().partition(|(keys, _)| !keys.is_disjoint(&one.0));
+        for (keys, faces) in touch {
+            one.0.extend(keys);
+            one.1.extend(faces);
+        }
+        bodies = rest;
+        bodies.push(one);
+    }
+    bodies.into_iter().map(|(_, faces)| faces).collect()
+}
+
+/// Whether a point is above the lowest of a body and below its skin.
+fn holds(body: &Body, [x, y, z]: Point3) -> bool {
+    let low = body.iter().flat_map(|face| face.iter()).map(|p| p[2]).fold(f64::MAX, f64::min);
+    z > low && body.iter().any(|face| roof(face, [x, y]).is_some_and(|high| high > z + 0.05))
+}
+
+#[test]
+fn nobody_stands_in_a_mushroom() {
+    let tiles = sphere(4);
+    let near = |ids: &[usize]| ids.iter().flat_map(|id| tiles[*id].beside.clone()).collect::<Vec<_>>();
+    let wood = near(&near(&[40]));
+    let unit = Some(Unit { rank: 3, pose: Pose::Ready });
+    let stand = |id: usize| match wood.contains(&id) {
+        true => Stand { kind: Kind::Spires, side: 1, unit },
+        false => Stand { kind: Kind::Empty, side: 0, unit: None },
+    };
+    let stands: Vec<Stand> = (0..tiles.len()).map(stand).collect();
+    for (name, race) in Race::ALL {
+        let mut world = World { home: Home::Moss, ..World::of(4, &stands, [race; 4]) };
+        let (mut caps, mut top) = (Maker::default(), Maker::default());
+        spires::spires(&world, &mut caps);
+        settle(&mut world, &caps.mesh);
+        squads(&world, &mut top, &Acts::default().stances(&world, None, false));
+        let (caps, figures) = (faces(&world, &caps), faces(&world, &top));
+        for id in &wood {
+            let caps = bodies(&caps[*id]);
+            let points: Vec<&Point3> = figures[*id].iter().flatten().filter(|p| p[2] > 0.3).collect();
+            let inside = points.iter().filter(|p| caps.iter().any(|cap| holds(cap, ***p))).count();
+            let share = inside as f64 / points.len() as f64;
+            assert!(share < 0.07, "{name} on tile {id}: {share:.3}");
+        }
+    }
+}
+
 #[test]
 fn two_squads_stay_two() {
     let kinds = [&HOUSES[..], &FIELDS, &[Kind::Empty]].concat();
