@@ -35,6 +35,7 @@ Nobody answers questions during the build. A step that is refused is not worked 
 | What the player sees at each moment, the campaign | `docs/play.md` |
 | The look of the interface, every screen | `docs/interface.md` and its pictures |
 | The look of the planet, tiles and units | `art/basalt/STYLE.md`. Read only the sections its first table names |
+| The look of the planets of the five other races, do's and don'ts | `art/source/home-planets/README.md` |
 | Who says what, and why a planet is fought for | `docs/story.md` |
 | How the planet is drawn, what is hard | `docs/engine.md` |
 
