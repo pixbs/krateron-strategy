@@ -4,14 +4,13 @@
 "n":2,
 "settings":{"forest":100,"majority":[54,3],"sides":"RY"},
 "start":{"gold":[0,0,0,0],"killed":[0,0,0,0],"lost":[0,0,0,0],"purse":{"16":[10,5],"21":[1,3]},"rng":-1417655650,"side":"R","streak":[0,0,0,0],"tiles":".O*6 RE*3 .O .F .E ~ .O*3 RC0 RFpR8 RTkR9 RE*2 YC8 .O .E .O*3 .T .F .O*3 RE REpR10 RFpR10 .O .E .O*4 RO","turn":10,"winner":null},
-"legal":[119,"04016b0c"],
+"legal":[114,"20d7e6c9"],
 "stars":[[17,18,33,34],[16]],
 "steps":[
-{"c":"t 8","legal":[117,"b4bb3a02"],"purse":{"16":[7,5]},"tiles":{"8":"RT"}},
-{"c":"m 18 21","legal":[110,"15bd0e5a"],"purse":{"21":null},"tiles":{"18":"RT","21":"REkR9!"}},
-{"c":"u 33","legal":[86,"bd9102b9"],"purse":{"16":[5,5]},"tiles":{"33":"REwR10!"}},
-{"c":"p 16","legal":[67,"eec71602"],"purse":{"16":[0,5]},"tiles":{"16":"RC0pR10"}},
-{"c":"e","gold":[5,0,0,0],"legal":[0,"811c9dc5"],"purse":{"16":[4,4]},"rng":1989711188,"stars":[[],[]],"tiles":{"11":".O","19":"RO","23":".O","32":"RO","36":".O","6":"RO","7":"RO"},"turn":11,"winner":"R"}
-],
-"shows":{"R-BLD-01 further town, higher price":1,"R-CAP-01 base captured":1,"R-CAP-01 last realm part gone, rest of the purse lost":1,"R-CAP-01 share rounds down to 0":1,"R-ECO-01 empty land income":1,"R-ECO-02 base income":1,"R-ECO-03 field income":1,"R-ECO-04 all towns fed":1,"R-ECO-06 owned forest yields nothing":1,"R-FOR-03 empty tile with a unit is no target":6,"R-FOR-03 forest rolls":23,"R-FOR-03 grows on owned land":4,"R-FOR-03 grows on unowned land":3,"R-FOR-03 grows, drawn among several neighbours":1,"R-FOR-03 grows, one free neighbour, still a second draw":6,"R-FOR-03 roll won, no free neighbour, no second draw":16,"R-STAT-01 all-time gold grows":1,"R-TURN-02 round completed, turn counter grows":1,"R-UNIT-01 further pawn, higher price":1,"R-UNIT-01 recruit on the base":1,"R-UNIT-02 knight upkeep paid":1,"R-UNIT-02 pawn upkeep paid":1,"R-UNIT-02 warrior upkeep paid":1,"R-UNIT-04 move that claims":1,"R-UNIT-07 knight enters a base":1,"R-UNIT-08 pawn to warrior, higher price":1,"R-UNIT-10 claims a rival's tile":1,"R-VIC-01 only one side has a base: victory":1,"R-VIC-01 side loses its last base":1}
+{"c":"t 8","legal":[112,"46d97b47"],"purse":{"16":[7,5]},"tiles":{"8":"RT"}},
+{"c":"m 18 21","legal":[106,"f32dd314"],"purse":{"21":null},"tiles":{"18":"RT","21":"REkR9!"}},
+{"c":"u 33","legal":[83,"6345d0b1"],"purse":{"16":[5,5]},"tiles":{"33":"REwR10!"}},
+{"c":"p 0 16","legal":[60,"cdb2b6fd"],"purse":{"16":[0,5]},"tiles":{"0":"REpR10"}},
+{"c":"e","gold":[5,0,0,0],"legal":[0,"811c9dc5"],"purse":{"16":[4,5]},"rng":158145375,"stars":[[],[]],"tiles":{"11":".O","19":"RO","23":".O","32":"RO","36":".O","6":"RO","7":"RO"},"turn":11,"winner":"R"}
+]
 }

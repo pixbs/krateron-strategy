@@ -35,7 +35,7 @@ fn a_unit_goes_around_towers() {
     let text = "level 1 Held\nplanet 4\nland 1-2 5-7 9-23 51-52 55-63 65-66 68-70 148\nallow unit
         rival blue greedy hostility 40\nred 10 12-13 23 58 60-62 65-66 68 70 148
         blue 1-2 5-7 9 15-22 51-52 55-57 59\nbase 12 17\ntower 13 60 68 148\nhigh 2 19
-        red rank1 23 148\nred rank2 10\nblue rank1 55\nstock blue 0 20";
+        red rank1 23 62\nred rank2 10\nblue rank1 55\nstock blue 0 20";
     let level = read_levels(text).unwrap().remove(0);
     let mut state = level.first.clone();
     while state.turn < 2 {
@@ -67,4 +67,24 @@ fn a_match_from_before_the_towers_plays_the_same() {
     assert!(before.learnt.iter().any(|learnt| !learnt.is_empty()));
     before.skills = now.skills;
     assert!(before == again);
+}
+
+/// Every logic plays all sides of a free planet with all skills, so that towers are built too.
+#[test]
+fn no_rival_stands_on_its_own_base_or_tower() {
+    for logic in [Logic::Random, Logic::Short, Logic::Greedy] {
+        let level = Free { size: 4, rivals: 2, sharp: 3, planet: 3 }.level();
+        let mut state = start(&level, 1);
+        state.learnt = std::array::from_fn(|_| Skill::ALL.to_vec());
+        while state.turn < 30 && state.winner.is_none() {
+            let side = state.side;
+            let mut mind = Mind::new(&state, Rival { side, hostility: 60, logic }, 7);
+            while state.side == side && state.winner.is_none() {
+                state = apply(&state, mind.choose(&state)).unwrap().0;
+                for tile in state.tiles.iter().filter(|tile| tile.unit.is_some()) {
+                    assert!(!matches!(tile.cover, Cover::Base | Cover::Tower | Cover::High), "{logic:?}");
+                }
+            }
+        }
+    }
 }

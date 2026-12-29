@@ -97,7 +97,7 @@ pub fn scores(state: &State, rival: Rival) -> Vec<(Command, i64)> {
     let must = rival.hostility >= 100 && legal.iter().any(|&command| attacks(state, command));
     let now = value(state, state.side, rival.hostility);
     let builds = legal.iter().any(|command| matches!(command, Command::Tower(_) | Command::High(_)));
-    let threats = if builds { value::threats(state, state.side, Rank::One) } else { Vec::new() };
+    let threats = if builds { value::threats(state, state.side) } else { Vec::new() };
     legal
         .into_iter()
         .filter(|&command| command != Command::End)
@@ -179,7 +179,7 @@ mod tests {
     use super::*;
     use rules::{Event, Side, Store, forecast, neighbours, reach, read_levels};
 
-    /// Blue is the rival. Both have a base, the tiles around it and a unit on it.
+    /// Blue is the rival. Both have a base, the tiles around it and a unit beside it.
     fn level(n: usize, red: TileId, blue: TileId, more: &str) -> State {
         let home = |base| {
             let around: Vec<String> = neighbours(n, base).iter().map(TileId::to_string).collect();
@@ -188,10 +188,12 @@ mod tests {
         let text = format!(
             "level 1 Rush\nplanet {n}\nland 0-{}\nallow unit\nskills rank2 rank3 drill harvest deep
             rival blue greedy hostility 50\nred {}\nblue {}\nbase {red} {blue}
-            red rank1 {red}\nblue rank1 {blue}\n{more}",
+            red rank1 {}\nblue rank1 {}\n{more}",
             10 * n * n + 1,
             home(red),
             home(blue),
+            neighbours(n, red)[0],
+            neighbours(n, blue)[1],
         );
         read_levels(&text).unwrap().remove(0).first
     }
@@ -222,14 +224,17 @@ mod tests {
     fn rush(n: usize, red: TileId, blue: TileId) -> bool {
         let far = steps(n, blue);
         let mut state = level(n, red, blue, "");
-        let mut at = red;
-        for command in [Command::Learn(red, Skill::Rank2), Command::Rank(red), Command::End] {
+        let mut at = neighbours(n, red)[0];
+        for command in [Command::Learn(red, Skill::Rank2), Command::Rank(at), Command::End] {
             state = apply(&state, command).unwrap().0;
         }
         for _ in 0..12 {
             let mut mind = Mind::new(&state, rival(50, Logic::Greedy), blue as u32);
             while state.side == Side::Blue && state.winner.is_none() {
                 state = apply(&state, mind.choose(&state)).unwrap().0;
+            }
+            if state.tiles[at].unit.is_none_or(|unit| unit.side != Side::Red) {
+                return false;
             }
             let Some(to) = reach(&state, at).into_iter().min_by_key(|&to| far[to]) else { return false };
             if to == blue {
@@ -290,8 +295,8 @@ mod tests {
 
     #[test]
     fn nothing_is_learnt_when_a_unit_would_go_dark() {
-        let around: Vec<String> = neighbours(4, 0).iter().map(TileId::to_string).collect();
-        let hungry = format!("blue rank3 {}\nstock blue 6 0", around.join(" "));
+        let units: Vec<String> = neighbours(4, 0)[2..].iter().map(TileId::to_string).collect();
+        let hungry = format!("blue rank3 {}\nstock blue 6 0", units.join(" "));
         let state = apply(&level(4, 40, 0, &hungry), Command::End).unwrap().0;
         assert!(forecast(&state).events.iter().any(|event| matches!(event, Event::Dark { .. })));
         assert!(legal(&state).iter().any(|command| matches!(command, Command::Learn(..))));
@@ -341,7 +346,9 @@ mod tests {
         // tower without energy costs a unit.
         assert_eq!(towers("red rank3", "stock blue 20 20"), []);
         assert_eq!(towers("red rank1", "stock blue 20 20"), []);
-        let units: Vec<String> = neighbours(4, 0)[1..].iter().map(TileId::to_string).collect();
+        let away = |at: &&TileId| **at != drill && !neighbours(4, drill).contains(at);
+        let units = neighbours(4, 0)[2..].iter().filter(away).map(TileId::to_string);
+        let units: Vec<String> = units.collect();
         assert_eq!(towers("red rank2", &format!("stock blue 20 0\nblue rank2 {}", units.join(" "))), []);
     }
 

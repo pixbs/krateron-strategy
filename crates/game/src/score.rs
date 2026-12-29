@@ -91,18 +91,18 @@ mod tests {
         let level = &read_levels(LEVEL).unwrap()[0];
         let mut game = Match::start(level);
         let take = Command::Move { from: 13, to: 14 };
-        for command in [Command::Unit(14), Command::End, take, Command::End, Command::End, Command::End] {
+        for command in [Command::Unit(12), Command::End, take, Command::End, Command::End, Command::End] {
             game.send(command).unwrap();
         }
         game.win().unwrap();
         assert_eq!(game.winner(), Some(PLAYER));
-        // One unit was taken with the base, one went dark.
+        // The base was taken, one unit went dark.
         let tally = Tally { turns: 3, met: None, bases: 1, dark: 1, bought: [1, 0, 0, 0], ore: 0 };
         assert_eq!(game.tally(), &tally);
         let score = Score::of(&game, Some(2));
         let rows = [score.turns, score.units, score.bases].map(|row| (row.count, row.less));
-        assert_eq!(rows, [(3, 25), (2, 6), (1, 10)]);
-        assert_eq!((score.points(), Score::of(&game, None).points()), (59, 84));
+        assert_eq!(rows, [(3, 25), (1, 3), (1, 10)]);
+        assert_eq!((score.points(), Score::of(&game, None).points()), (62, 87));
         let long = Score { turns: Row { count: 60, less: 200 }, ..score };
         assert_eq!(long.points(), 10);
     }

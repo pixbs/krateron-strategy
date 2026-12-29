@@ -325,7 +325,7 @@ impl View<'_> {
                 _ => Vec::new(),
             },
             Chosen::Tile(at) if state.tiles[at].side == Some(PLAYER) => {
-                let sold = sells(state.tiles[at].cover).into_iter().flatten();
+                let sold = sells(&state.tiles[at]).into_iter().flatten();
                 sold.filter_map(|what| self.purchase(what, at)).collect()
             }
             Chosen::Tile(_) => Vec::new(),

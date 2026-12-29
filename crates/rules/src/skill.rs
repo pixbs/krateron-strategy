@@ -244,8 +244,8 @@ mod tests {
 
     #[test]
     fn a_state_keeps_its_towers_as_text() {
-        let state = first("allow unit tower high\nskills tower high\nlearnt red tower\ntower 1\nhigh 3");
-        assert_eq!((state.tiles[1].cover, state.tiles[3].cover), (Cover::Tower, Cover::High));
+        let state = first("allow unit tower high\nskills tower high\nlearnt red tower\ntower 0\nhigh 3");
+        assert_eq!((state.tiles[0].cover, state.tiles[3].cover), (Cover::Tower, Cover::High));
         assert_eq!(state.allow, [Purchase::Unit, Purchase::Tower, Purchase::High]);
         assert_eq!(Skill::High.before(), Some(Skill::Tower));
         assert_eq!(state.to_string().parse(), Ok(state));
@@ -333,32 +333,32 @@ mod tests {
         let map = format!("{map}\nland 60\nblue 60\nbase 60");
         let state = tree(&format!("{map}\nred rank1 1\n{CROSSING}"));
         // Over 5 to 6. Not on from there to 40, not over 5 and 8 to 9, and no drill for rank 1.
-        assert_eq!(reach(&state, 1), [0, 6]);
+        assert_eq!(reach(&state, 1), [6]);
         after(&state, &[Command::Move { from: 1, to: 6 }]);
-        assert_eq!(reach(&tree(&format!("{map}\nred rank2 1\n{CROSSING}")), 1), [0, 6, 7]);
-        assert_eq!(reach(&tree(&format!("{map}\nred rank2 1\nlearnt blue panels crossing")), 1), [0]);
+        assert_eq!(reach(&tree(&format!("{map}\nred rank2 1\n{CROSSING}")), 1), [6, 7]);
+        assert_eq!(reach(&tree(&format!("{map}\nred rank2 1\nlearnt blue panels crossing")), 1), []);
     }
 
     #[test]
     fn a_move_given_back_costs_more_each_time() {
-        let map = "land 0-9\nred 0-1\nbase 0\nstock red 5 20\nred rank1 1";
+        let map = "land 0-9\nred 0-2\nbase 0\nstock red 5 20\nred rank1 1";
         let mut state = tree(&format!("{map}\n{AGAIN}"));
         assert_eq!(apply(&state, Command::Again(1)), Err(Refusal::NotActed));
         let mut at = 1;
-        for (to, energy) in [(0, 17), (1, 11), (0, 2)] {
+        for (to, energy) in [(2, 17), (1, 11), (2, 2)] {
             state = after(&state, &[Command::Move { from: at, to }, Command::Again(to)]);
             assert_eq!(state.stores[&0].energy, energy);
             assert_eq!(state.to_string().parse(), Ok(state.clone()));
             at = to;
         }
-        state = after(&state, &[Command::Move { from: 0, to: 1 }]);
+        state = after(&state, &[Command::Move { from: 2, to: 1 }]);
         assert_eq!(apply(&state, Command::Again(1)), Err(Refusal::LacksEnergy { price: 12, energy: 2 }));
         assert!(!legal(&state).contains(&Command::Again(1)));
 
-        // The next turn: 2, and what two tiles give and one unit eats.
-        state = after(&state, &[Command::End, Command::Move { from: 1, to: 0 }]);
-        assert!(legal(&state).contains(&Command::Again(0)));
-        assert_eq!(after(&state, &[Command::Again(0)]).stores[&0].energy, 0);
+        // The next turn: 2, and what three tiles give and one unit eats.
+        state = after(&state, &[Command::End, Command::Move { from: 1, to: 2 }]);
+        assert!(legal(&state).contains(&Command::Again(2)));
+        assert_eq!(after(&state, &[Command::Again(2)]).stores[&0].energy, 1);
 
         let acted = |lines| tree(&format!("land 0-9\nred 0-1 6\nbase 0\nred rank1 1! 6!\n{lines}"));
         assert_eq!(apply(&acted(AGAIN), Command::Again(6)), Err(Refusal::NoBase));
@@ -368,7 +368,8 @@ mod tests {
 
     #[test]
     fn realms_that_join_add_up_what_they_gave_back() {
-        let state = tree(&format!("land 0-9\nred 0-1 6\nbase 0 6\nstock red 5 9\nred rank1 1! 6!\n{AGAIN}"));
+        let state =
+            tree(&format!("land 0-9\nred 0-1 6 8\nbase 0 8\nstock red 5 9\nred rank1 1! 6!\n{AGAIN}"));
         let state = after(&state, &[Command::Again(1), Command::Again(6)]);
         let state = after(&state, &[Command::Move { from: 1, to: 5 }]);
         let [store] = state.stores.values().collect::<Vec<_>>()[..] else { panic!("one realm") };
@@ -388,11 +389,11 @@ mod tests {
             assert_eq!(after(&with, &go).random, after(&without, &go).random);
         }
 
-        // Over water the tile belongs to a new realm: its ore, not that of the old one.
+        // Over water the tile belongs to a realm that has no base yet, so nobody gets it.
         let island = "land 0-1 6\nred 0-1\nbase 0\nred rank1 1\nspires 6";
         let state = tree(&format!("{island}\nlearnt red panels crossing drill harvest"));
         let state = after(&state, &[Command::Move { from: 1, to: 6 }]);
-        assert_eq!((state.stores[&0].ore, state.stores[&6].ore), (5, 2));
+        assert_eq!((state.stores[&0].ore, state.stores.len()), (5, 1));
     }
 
     #[test]

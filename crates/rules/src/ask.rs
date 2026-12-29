@@ -3,7 +3,7 @@
 use crate::act::{Command, Event, Refusal, apply};
 use crate::board::neighbours;
 use crate::skill::{Skill, energy, exists, knows, lessons};
-use crate::state::{Cover, Purchase, Rank, Realm, STEPS, Side, State, TileId, Unit, realm, realms};
+use crate::state::{Cover, Purchase, Rank, Realm, STEPS, Side, State, Tile, TileId, Unit, realm, realms};
 
 /// Every command the side to move may give, in the order the golden logs use.
 pub fn legal(state: &State) -> Vec<Command> {
@@ -113,10 +113,18 @@ pub(crate) fn enter(state: &State, unit: Unit, to: TileId) -> Result<(), Refusal
     if state.tiles[to].unit.is_some_and(|other| other.side == unit.side) {
         return Err(Refusal::Occupied);
     }
+    if shut(state.tiles[to], unit.side) {
+        return Err(Refusal::NoRoom);
+    }
     match needs(state, to, unit.side) {
         Some(rank) if unit.rank >= rank => Ok(()),
         _ => Err(Refusal::Forbidden),
     }
+}
+
+/// Whether the side's own base or tower leaves no room for a unit here: R-UNIT-11.
+fn shut(tile: Tile, side: Side) -> bool {
+    tile.side == Some(side) && matches!(tile.cover, Cover::Base | Cover::Tower | Cover::High)
 }
 
 /// The highest rank that a tower of this side here stops, on its tile and beside it: R-GRD-02, R-GRD-03, R-GRD-05.
@@ -136,9 +144,12 @@ pub fn lit(state: &State, at: TileId) -> bool {
 }
 
 /// The lowest rank with which a unit of this side enters this tile, None where nobody does.
-/// R-UNIT-05 to R-UNIT-07, R-GRD-01.
+/// R-UNIT-05 to R-UNIT-07, R-UNIT-11, R-GRD-01.
 pub fn needs(state: &State, at: TileId, side: Side) -> Option<Rank> {
     let tile = state.tiles[at];
+    if shut(tile, side) {
+        return None;
+    }
     let rival = match tile.unit.filter(|unit| unit.side != side).map(|unit| unit.rank) {
         None => Rank::One,
         Some(Rank::One) => Rank::Two,
@@ -204,12 +215,14 @@ pub(crate) fn order(state: &State, realm: &Realm, command: Command, at: TileId) 
         Command::Panels(_) | Command::Drill(_) | Command::Tower(_) if tile.cover != Cover::Empty => {
             return Err(Refusal::NotEmpty);
         }
+        Command::Tower(_) if tile.unit.is_some() => return Err(Refusal::Occupied),
         Command::Panels(_) => Purchase::Panels,
         Command::Drill(_) => Purchase::Drill,
         Command::Tower(_) => Purchase::Tower,
         Command::High(_) if tile.cover != Cover::Tower => return Err(Refusal::NoTower),
         Command::High(_) => Purchase::High,
         Command::Unit(_) if tile.unit.is_some() => return Err(Refusal::Occupied),
+        Command::Unit(_) if shut(tile, realm.side) => return Err(Refusal::NoRoom),
         Command::Unit(_) => Purchase::Unit,
         Command::Beyond { .. } => {
             let new = Unit { side: realm.side, rank: Rank::One, born: state.turn, acted: false };

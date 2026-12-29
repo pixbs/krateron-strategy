@@ -235,7 +235,7 @@ fn a_hard_line_takes_the_place_of_its_like() {
     let read = |lines: &str| read_levels(&format!("{SMALL}{lines}")).unwrap().remove(0);
     assert!(read("").hard.is_none());
     let level = read(
-        "hard blue rank1 4\nhard stock blue 9 9\nhard say win Hm.\nhard base 0 4 8\nhard green 7-8\n\
+        "hard blue rank1 4\nhard stock blue 9 9\nhard say win Hm.\nhard base 0 3 8\nhard green 7-8\n\
          hard rival green short hostility 5\n",
     );
     let hard = level.hard.unwrap();
@@ -243,7 +243,7 @@ fn a_hard_line_takes_the_place_of_its_like() {
     assert_eq!(ranks(&level.first), [Some(Rank::One), None, Some(Rank::Two)]);
     assert_eq!(ranks(&hard.first), [None, Some(Rank::One), Some(Rank::Two)]);
     assert_eq!(hard.first.stores[&0], Store { ore: 1, energy: 1 });
-    assert_eq!(hard.first.stores[&4], Store { ore: 9, energy: 9 });
+    assert_eq!(hard.first.stores[&3], Store { ore: 9, energy: 9 });
     assert!(
         hard.says
             .iter()

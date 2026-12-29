@@ -1,13 +1,13 @@
 # Golden logs
 
-Answer sheet of the old Rust engine (claimlands-fable, commit b76ce97), written anew by this one since a new unit goes onto free land and clears spires (R-UNIT-01). An engine that replays all of it with no difference plays by the same rules. The logs hold rules only: no camera, no pictures.
+Answer sheet of the old Rust engine (claimlands-fable, commit b76ce97), written anew by this one since a new unit goes onto free land and clears spires (R-UNIT-01), and once more since land that is cut off needs room for a base (R-CAP-02, R-UNIT-11). Where a game began with a unit on its own base, that unit was put on a free tile of its land, or taken away where there was none. An engine that replays all of it with no difference plays by the same rules. The logs hold rules only: no camera, no pictures.
 
 | File | Content |
 |---|---|
 | `boards.json` | neighbours of every tile for n = 2, 3, 4, in engine order; `hash` for n = 2 to 12 |
-| `games/*.json` | 53 games, 2624 commands, the state after each. Name: board, sides, seed |
-| `refused.json` | 242 illegal commands with the reason |
-| `ai.json` | 10 matches of the greedy opponent against itself, 4280 commands |
+| `games/*.json` | 53 games, 1756 commands, the state after each. Name: board, sides, seed |
+| `refused.json` | 227 illegal commands with the reason |
+| `ai.json` | 10 matches of the greedy opponent against itself, 2729 commands |
 
 Total 0.5 MB.
 
@@ -82,8 +82,8 @@ Legal list for the hash: tiles in ascending id; per tile first `m` by ascending 
 `[game, steps done before, command, reason]`. `CannotAfford 4 2` = 4 needed, 2 there. Checked in this order, first hit wins:
 
 - Always first: `GameOver`.
-- Move: `NoSuchTile` (from), `NoUnit` (none, or not of the side to move), `AlreadyActed`, `NoSuchTile` (to), `NotLand` (to), `OutOfRange` (also to = from), `Occupied` (own unit), `Forbidden` (unit too strong, or a pawn at a foreign or unowned town or capital).
-- Purchase: `NoSuchTile`, `NotLand`, `NotOwned`, `NoCapital`; then town and field `NotEmpty`; pawn `Occupied`, on nobody's land `NoCapital`, `OutOfRange`, `Occupied`, `Forbidden`; upgrade `NoUnit`, `AlreadyActed`, `MaxRank`; `CannotAfford` last.
+- Move: `NoSuchTile` (from), `NoUnit` (none, or not of the side to move), `AlreadyActed`, `NoSuchTile` (to), `NotLand` (to), `OutOfRange` (also to = from), `Occupied` (own unit), `NoRoom` (own capital), `Forbidden` (unit too strong, or a pawn at a foreign or unowned town or capital).
+- Purchase: `NoSuchTile`, `NotLand`, `NotOwned`, `NoCapital`; then town and field `NotEmpty`; pawn `Occupied`, `NoRoom` (on the capital), on nobody's land `NoCapital`, `OutOfRange`, `Occupied`, `Forbidden`; upgrade `NoUnit`, `AlreadyActed`, `MaxRank`; `CannotAfford` last.
 
 ## AI matches
 
@@ -125,9 +125,9 @@ Checked in Node. Pick from a list: `floor(r * length)`. The rules draw in two pl
 ## What the code decides and rules.md does not say, or says less clearly
 
 Buying
-- A recruit may stand on any own free land tile: forest, town, capital too. It clears a forest, like a unit that enters one.
+- A recruit may stand on any own free land tile: forest and town too, the capital not. It clears a forest, like a unit that enters one.
 - A recruit can act at once, on nobody's land only where it cleared a forest. An upgrade keeps the birth turn.
-- Town and field can be built under a unit.
+- Town and field can be built under a unit, a tower not.
 - Prices count per realm, not per side. Unit price counts every unit standing in the realm.
 - A unit outside its own land cannot be upgraded (`NotOwned`).
 
@@ -135,7 +135,7 @@ Moving
 - Walk: at most 4 steps over own tiles, then at most 1 onto any other land tile. Units never block the way, only the target.
 - A unit may start outside its own land (after its realm dissolved).
 - A unit that enters an own forest clears it; one that walks past does not.
-- Order in one move: enemy unit removed, unit moved, tile claimed, cover cleared, 25 % gold paid, capital removed, loser's parts settled, then the mover's realm (merge or new capital). Draws follow this order.
+- Order in one move: enemy unit removed, unit moved, tile claimed, cover cleared, 25 % gold paid, capital removed, loser's parts settled, then the mover's realm (merge or new capital), then the land it left, if that has no capital and has room for one now. Draws follow this order.
 
 End of turn
 - Realms go in the order of their lowest tile id. Per realm: income, upkeep, towns. So this turn's town gold cannot pay this turn's knights, the capital's 1 gold can.
@@ -154,12 +154,12 @@ Forest
 
 Capitals
 - Gold share = `floor(gold / 4)`, 0 for a debt. Wheat is never taken. If the captured tile joins several own realms, the capital with the lowest id gets it, then the merge pools all.
-- Place: only the best cover present counts (empty, then town, then field). Among those the least largest distance to any tile of the part. A unit may stand there and stays.
+- Place: only the best cover present counts (empty, then town, then field). Among those the least largest distance to any tile of the part. Never under a unit. No place: the part is nobody's, its units are lost, and what stood under them is gone.
 - Loser's parts: largest first, then lowest tile id. That order also fixes the draws.
 - Shares are cut toward zero, for debts too (`Math.trunc`, not `Math.floor`). All shares come from the purse as it was before the first transfer. The part that keeps the capital keeps the remainder, whatever its size.
-- After a capture the first part in that order that can hold a capital inherits. Forest-only parts dissolve and do not count in the total.
+- After a capture the first part in that order that can hold a capital inherits. Parts without a place dissolve and do not count in the total.
 - Merge: distance from the claimed tile through the merged realm; then lower birth turn; then size of each realm **before** the merge, claimed tile not counted; then lower id.
-- A realm without a capital founds one as soon as a claim touches it, for the loser too, with an empty purse.
+- A realm without a capital founds one as soon as a claim touches it and it has a place, for the loser too, with an empty purse. Without a place it stays as it is: it never had a capital that was cut off.
 
 Victory
 - R-VIC-01 is looked at only at a turn end. The streak is updated even when R-VIC-01 decides.

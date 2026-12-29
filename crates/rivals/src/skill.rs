@@ -79,11 +79,11 @@ fn worth(state: &State, rival: Rival, base: TileId, skill: Skill) -> i64 {
 }
 
 /// The best move of a unit that gets its move back, less the energy for it. A walk inside own land is not
-/// worth any, but for the one onto a base that needs a guard.
+/// worth any.
 pub(crate) fn again(state: &State, rival: Rival, at: TileId, now: i64) -> i64 {
     let (next, _) = apply(state, Command::Again(at)).expect("the command is legal");
     let mut tiles = reach(&next, at);
-    tiles.retain(|&to| state.tiles[to].side != Some(state.side) || state.tiles[to].cover == Cover::Base);
+    tiles.retain(|&to| state.tiles[to].side != Some(state.side));
     best(&next, rival, tiles.into_iter().map(|to| Command::Move { from: at, to }), now)
 }
 
@@ -186,7 +186,7 @@ const PLACES: usize = 3;
 
 /// What the best few towers of this rank would close, less their price.
 fn guarded(state: &State, base: TileId, rank: Rank) -> i64 {
-    let mut threats = threats(state, state.side, Rank::One);
+    let mut threats = threats(state, state.side);
     let realm = realm(state, base).map_or(Vec::new(), |realm| realm.tiles);
     let ore = |what| i64::from(price(state, what, base).unwrap_or(0)) * ORE;
     // Its tile gives no energy any more, and a high one takes some.

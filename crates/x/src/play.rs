@@ -908,7 +908,7 @@ mod tests {
     fn faults(more: &str) -> [Vec<String>; 2] {
         let text = format!(
             "level 1 Made up\nplanet 2\nland 0-41\nallow unit\nred 0-5\nblue 36-41\nbase 0 41
-            red rank1 0\nblue rank1 41\n{more}"
+            red rank1 1\nblue rank1 36\n{more}"
         );
         let level = read_levels(&text).unwrap().remove(0);
         let rows = rows("flint", false);
@@ -936,7 +936,7 @@ mod tests {
         for goal in ["ore 15", "energy 30"] {
             let text = format!(
                 "level 1 Made up\nplanet 2\nland 0-41\nallow unit\nred 0-20\nblue 36-41\nbase 0 41
-                red rank1 0\nblue rank3 37-40\nstock red 9 20\nstock blue 90 90\ngoal {goal}\nrival blue still hostility 0"
+                red rank1 1\nblue rank3 37-40\nstock red 9 20\nstock blue 90 90\ngoal {goal}\nrival blue still hostility 0"
             );
             let level = read_levels(&text).unwrap().remove(0);
             let played = measure(&level, &rows("flint", false)[1..2], 8, None).remove(0);

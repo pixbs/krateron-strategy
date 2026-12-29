@@ -332,6 +332,7 @@ pub(crate) const SCENES: &[Scene] = &[
         let [from, to] = astray(find(&[], 47).expect("a planet of the map"));
         let alone = |level: &mut Level| {
             let [from, _] = astray(level);
+            level.first.tiles[from].side = Some(Side::Blue);
             level.first.tiles[from].unit =
                 Some(Unit { side: Side::Blue, rank: Rank::One, born: 0, acted: false });
         };

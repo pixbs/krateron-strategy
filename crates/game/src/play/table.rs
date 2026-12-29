@@ -178,6 +178,7 @@ fn sounds(mut state: State, commands: &[Command], claims: &mut usize) -> Vec<Str
         }
         let any = |found: fn(&Event) -> bool| events.iter().any(found);
         let dark = any(|e| matches!(e, Event::Dark { .. }));
+        let fallen = any(|e| matches!(e, Event::Fell { units, .. } if !units.is_empty()));
         let grown = any(|e| matches!(e, Event::Spread { .. }));
         let count = if side == PLAYER { &mut *claims } else { &mut rival };
         let (mut now, mut learnt) = (Vec::new(), false);
@@ -190,7 +191,7 @@ fn sounds(mut state: State, commands: &[Command], claims: &mut usize) -> Vec<Str
                     Cover::Panels | Cover::Drill | Cover::Tower | Cover::High if foreign => {
                         now.push("take".into())
                     }
-                    _ if tile.unit.is_some() => now.push("take".into()),
+                    _ if tile.unit.is_some() || fallen => now.push("take".into()),
                     _ => {}
                 }
                 if foreign {

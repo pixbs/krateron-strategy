@@ -2,7 +2,7 @@
 
 use planet::build::marks::Marks;
 use rules::{
-    Command, Cover, Event, Forecast, Level, Purchase, Rank, Side, Skill, State, TileId, apply, beside,
+    Command, Cover, Event, Forecast, Level, Purchase, Rank, Side, State, Tile, TileId, apply, beside,
     campaign, forecast, guard, needs, neighbours,
 };
 
@@ -36,10 +36,11 @@ fn command(what: Purchase, at: TileId) -> Command {
     }
 }
 
-/// What a tile with this on it sells, each in its place for ever: `docs/interface.md`, "Zones".
-pub(crate) fn sells(cover: Cover) -> [Option<Purchase>; 3] {
-    match cover {
+/// What this tile sells, each in its place for ever: `docs/interface.md`, "Zones". No tower under a unit.
+pub(crate) fn sells(tile: &Tile) -> [Option<Purchase>; 3] {
+    match tile.cover {
         Cover::Base => [Some(Purchase::Unit), None, None],
+        Cover::Empty if tile.unit.is_some() => [None, Some(Purchase::Panels), Some(Purchase::Drill)],
         Cover::Empty => [Some(Purchase::Tower), Some(Purchase::Panels), Some(Purchase::Drill)],
         Cover::Tower => [Some(Purchase::High), None, None],
         Cover::Panels | Cover::Drill | Cover::Spires | Cover::High => [None; 3],
@@ -51,7 +52,7 @@ pub(crate) fn pays(game: &Match, at: TileId) -> bool {
     let state = game.state();
     let Some(holding) = game.answers().holding(at) else { return false };
     let ore = holding.realm.base.and_then(|base| state.stores.get(&base)).map_or(0, |store| store.ore);
-    let sells = sells(state.tiles[at].cover);
+    let sells = sells(&state.tiles[at]);
     holding.prices.iter().any(|(what, price)| sells.contains(&Some(*what)) && *price <= ore)
 }
 
@@ -98,13 +99,10 @@ impl Hand {
         }
     }
 
-    /// What a tap on one of these tiles buys. A base offers its unit at once, only not on itself: there a second tap
-    /// puts it away, and its key is the way.
+    /// What a tap on one of these tiles buys. A base offers its unit at once.
     fn offers(&self, game: &Match) -> (Purchase, Vec<TileId>) {
         let what = self.buying.unwrap_or(Purchase::Unit);
-        let mut places = self.places(game, what);
-        places.retain(|at| self.buying.is_some() || Some(*at) != self.tile());
-        (what, places)
+        (what, self.places(game, what))
     }
 
     /// The state with this bought. On the chosen tile, or for a base on any tile that fits.
@@ -152,7 +150,7 @@ impl Hand {
     pub fn stops(&self, game: &Match) -> Vec<TileId> {
         let useful = &game.answers().useful;
         match self.unit(game) {
-            Some((_, PLAYER, ways)) => [&ways.fight[..], &ways.claim, &walk(game, ways)].concat(),
+            Some((_, PLAYER, ways)) => [&ways.fight[..], &ways.claim, &ways.walk].concat(),
             _ if self.chosen.is_none() => [&useful.units[..], &useful.bases].concat(),
             _ => self.offers(game).1,
         }
@@ -171,7 +169,7 @@ impl Hand {
                 marks.chosen = Some(at);
                 if let Some((_, side, ways)) = self.unit(game) {
                     marks.side = side as u8 + 1;
-                    marks.reach = [&ways.claim[..], &ways.fight, &walk(game, ways)].concat();
+                    marks.reach = [&ways.claim[..], &ways.fight, &ways.walk].concat();
                 }
             }
             Some(Chosen::Tile(at)) => {
@@ -215,7 +213,6 @@ impl Hand {
         }
         let (before, tile) = (self.chosen, &game.state().tiles[at]);
         let own = tile.side == Some(PLAYER) && builds(game);
-        let again = game.state().learnt[PLAYER as usize].contains(&Skill::Again);
         // Where a unit stands the second tap is for the tile, if that sells something.
         self.chosen = match before {
             // The unit that was just bought there comes first.
@@ -224,11 +221,7 @@ impl Hand {
             }
             Some(Chosen::Unit(last)) if last == at => {
                 let known = |what: &Purchase| knows(game.state(), *what);
-                (own && sells(tile.cover).iter().flatten().any(known)).then_some(Chosen::Tile(at))
-            }
-            // A unit that is done has nothing to show there, unless it may move again.
-            _ if own && tile.cover == Cover::Base && tile.unit.is_some_and(|unit| unit.acted) && !again => {
-                Some(Chosen::Tile(at))
+                (own && sells(tile).iter().flatten().any(known)).then_some(Chosen::Tile(at))
             }
             _ if tile.unit.is_some() => Some(Chosen::Unit(at)),
             _ => own.then_some(Chosen::Tile(at)),
@@ -236,7 +229,7 @@ impl Hand {
         None
     }
 
-    /// A tap on a key. For a base it stays in hand until its tile is found, which may be the base too.
+    /// A tap on a key. For a base it stays in hand until its tile is found.
     pub fn buy(&mut self, game: &Match, what: Purchase) -> Option<Command> {
         let (Chosen::Unit(at) | Chosen::Tile(at)) = self.chosen?;
         if self.tile().is_some() && game.state().tiles[at].cover == Cover::Base {
@@ -270,12 +263,6 @@ impl Hand {
         let idle = |event: &Event| if let Event::Idle { at, .. } = event { Some(*at) } else { None };
         [events.iter().filter_map(dark).collect(), events.iter().filter_map(idle).collect()]
     }
-}
-
-/// Own tiles a tap sends a unit to. Not the base: whoever taps it wants to buy, and there the unit would be out of sight.
-fn walk(game: &Match, ways: &Ways) -> Vec<TileId> {
-    let base = |at: &TileId| game.state().tiles[*at].cover == Cover::Base;
-    ways.walk.iter().copied().filter(|at| !(builds(game) && base(at))).collect()
 }
 
 /// Whether the level has anything to put on a tile.
@@ -364,6 +351,18 @@ mod tests {
     use super::*;
 
     #[test]
+    fn the_own_base_and_towers_are_dark_while_a_unit_is_chosen() {
+        let game = Match::start(&Level {
+            first: land("red 6 38-42 63\nred rank1 38\ntower 41\nstore 40 9 7"),
+            ..campaign().swap_remove(10)
+        });
+        let ways = game.answers().ways(38).unwrap();
+        assert!(ways.closed.iter().all(|(at, _)| ![40, 41].contains(at)), "no lock stands there");
+        let marks = chosen(Chosen::Unit(38)).marks(&game);
+        assert!(marks.reach.contains(&39) && ![40, 41].iter().any(|at| marks.reach.contains(at)));
+    }
+
+    #[test]
     fn what_is_closed_is_marked_beyond_the_own_land() {
         let first = land("red 6 38-42 63\nred rank1 38! 41\nred rank2 63");
         let game = Match::start(&Level { first, ..campaign().swap_remove(10) });
@@ -374,7 +373,7 @@ mod tests {
     }
 
     #[test]
-    fn a_base_sells_with_two_taps_but_not_to_who_taps_it_twice() {
+    fn a_base_sells_with_two_taps_but_not_on_itself() {
         let first = land("red 6 38-42 63\nred rank1 38! 39!\nred rank2 63!\nstore 40 9 7");
         let game = Match::start(&Level { first, ..campaign().swap_remove(10) });
         let mut hand = Hand::default();
@@ -385,10 +384,10 @@ mod tests {
         assert!(!hand.stops(&game).contains(&40));
         assert_eq!(hand.tap(&game, Some(41)), Some(Command::Unit(41)));
         assert_eq!(hand.chosen, Some(Chosen::Unit(41)));
-        // The key has the base too.
         hand.go(&game, 40);
         assert_eq!(hand.buy(&game, Purchase::Unit), None);
-        assert_eq!(hand.tap(&game, Some(40)), Some(Command::Unit(40)));
+        assert!(!hand.stops(&game).contains(&40));
+        assert_eq!((hand.tap(&game, Some(40)), hand.chosen), (None, None));
     }
 
     #[test]

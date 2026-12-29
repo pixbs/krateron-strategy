@@ -3,9 +3,10 @@
 
 use std::sync::OnceLock;
 
+use crate::ask::needs;
 use crate::random::Random;
 use crate::skill::Skill;
-use crate::state::{Cover, Side, State, Store};
+use crate::state::{Cover, Side, State, Store, TileId};
 use crate::text::{COVERS, Mistake, blank, lines, named, number, read_line, side, store};
 
 /// How a rival thinks.
@@ -422,6 +423,13 @@ fn fill(state: &mut State, stock: [Store; 4]) -> Result<(), String> {
     for (at, tile) in state.tiles.iter().enumerate().filter(|(_, t)| t.cover == Cover::Base) {
         let side = tile.side.expect("the reader refuses a base of nobody");
         state.stores.insert(at, stock[side as usize]);
+    }
+    let shut = |at: &TileId| {
+        let tile = state.tiles[*at];
+        tile.unit.is_some_and(|unit| tile.side == Some(unit.side) && needs(state, *at, unit.side).is_none())
+    };
+    if let Some(at) = (0..state.tiles.len()).find(shut) {
+        return Err(format!("tile {at} holds a unit on a base or a tower of its own side"));
     }
     let has_base = |side| state.stores.keys().any(|&at| state.tiles[at].side == Some(side));
     match state.sides.iter().find(|&&side| !has_base(side)) {
