@@ -750,6 +750,8 @@ mod tests {
     use rules::{legal, reach};
 
     use super::*;
+    use crate::Input;
+    use crate::place::Shared;
     use crate::play::Play;
     use crate::{Game, Screen};
 

@@ -1193,6 +1193,34 @@ mod tests {
     }
 
     #[test]
+    fn the_circle_of_the_planet_is_the_edge_of_its_air() {
+        let room = room();
+        for size in [2, 4, 6] {
+            let level = campaign().into_iter().find(|level| level.first.n == size).unwrap();
+            let mut stage = Stage::new(&level.first);
+            for (lon, lat, zoom) in [(0., 0., 0.), (70., 40., 0.), (200., -40., 0.3), (300., 10., 0.6)] {
+                stage.step(0., room, true);
+                stage.control.jump(View { lon, lat, zoom });
+                stage.stale = true;
+                stage.step(0., room, true);
+                let [x, y, radius] = stage.circle().unwrap();
+                let (width, height) = (stage.picture.width as i32, stage.picture.height as i32);
+                let all = (0..height).flat_map(|y| (0..width).map(move |x| [x, y]));
+                let is_air = |[x, y]: &[i32; 2]| {
+                    stage.picture.at(*x, *y) == Some(Tone::Snow) && stage.globe.pick(*x, *y).is_none()
+                };
+                let mut count = 0;
+                for [u, v] in all.filter(is_air) {
+                    let far = (f64::from(u) + 0.5 - x).hypot(f64::from(v) + 0.5 - y) + bar::FAR;
+                    assert!((far - radius).abs() < 3., "size {size}, zoom {zoom}: {far} and {radius}");
+                    count += 1;
+                }
+                assert!(count > 50, "size {size}, zoom {zoom}: {count}");
+            }
+        }
+    }
+
+    #[test]
     fn a_match_opens_on_the_whole_planet_and_stays_there() {
         let phone = Screen { width: 780, height: 1688, density: 2., covered: [47., 0., 34., 0.] };
         let desktop = Screen { width: 1440, height: 900, density: 1., covered: [0.; 4] };

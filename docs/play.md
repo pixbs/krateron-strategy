@@ -12,12 +12,12 @@ What the player has to understand, in this order, by playing it.
 
 | What | Where it is seen |
 |---|---|
-| Land. A unit takes one tile a turn | The tile turns red, the bar at the top grows |
+| Land. A unit takes one tile a turn | The tile turns red, the bar of land grows |
 | Ore. The base gives it, drills give more | The store, with what comes next turn |
 | Units. Each costs 1 ore more than the last | The price on its key |
 | Energy. Free land gives it, units eat it. Too little, and units go dark | The store, a cracked light over the unit |
 | Bases. Rank 2 walks into one. The player's can fall too | The ring, "something was lost" |
-| The end. Who holds the land up to the flag for 3 turns has won, whoever it is | The bar and the count under it, one for each side |
+| The end. Who holds the land up to the line for 3 turns has won, whoever it is | The bar around the planet, a line for each side that has enough |
 
 **Every planet can be lost**, the first one too. Two ways: a rival holds enough land for long enough, or the last own base falls and no tile is free for a new one.
 
@@ -60,8 +60,8 @@ How they are drawn: `docs/interface.md`, "Marks on the ground". Picture: [phone]
 | The rival's turn | The camera goes to each move. A line from start to end. Changed tiles flash once | The rival's colour owns the edge of the screen. The only key is Faster. 8 seconds at most |
 | The match begins | | After the ring has spoken the line says the goal and how far one is, until the first tap |
 | Something was lost | It breaks apart. A mark stays until the player acts. The tiles a rival took have a wide border in his colour until the first tap | No key. The plate says at once what is gone, who took it and with which rank, and which units had no energy. If a rival wins soon or the land is cut, that comes first, the losses with the next tap. They stay until the first own action. A tap on a marked tile says what stood there and who took it |
-| A rival holds enough land | | A flag in his colour hangs from the bar, counted from his end, with his turns beside it, for as long as he holds it. The ring says each turn how many are left. In free play the line does |
-| The player holds enough land | | The line: hold it for 2 more turns. The first time the ring explains the signs behind the flag |
+| A rival holds enough land | | A line in his colour lies across the bar, counted from his end, for as long as he holds it. The ring says each turn how many are left. In free play the line does |
+| The player holds enough land | | The line: hold it for 2 more turns. The first time the ring says what to do |
 | A base founds itself | It rises from the ground, stones lie on its way | The line says why, and whether it is good or bad: his base fell, his land is cut in two, yours is |
 | The base moved | It flies in an arc from the old tile to the new one. A rival's: the stones of its way lie there until the next command, also to the second base of a land that was cut | |
 | Energy runs out next turn | The very units that will go dark show a cracked light | Energy shows the stock now and next turn. End turn shows the same sign. No question asked |
@@ -167,7 +167,7 @@ The other moments, first heard here:
 | `energy` | 32 | Look at the lightning. Next turn it runs out, and a unit goes dark. |
 | `dark` | 32 | That light is gone. Fewer units, or more land. |
 | `count` | 32 | Blue wins in 2 turns. Take more land than they can take back. |
-| `hold` | 32 | That is enough land. Now hold it until every sign behind the flag is lit. / Hold it for 1 more turn, then you win. |
+| `hold` | 32 | That is enough land. Now hold it until you can win. / Hold it for 1 more turn, then you win. |
 | `founds` | 32 | Nobody built that base. Land without one founds it by itself, yours too. |
 | `poor` | 33 | You have energy to spare, and little ore. A drill turns 3 energy into 2 ore each turn. |
 | `base` | 33 | Your base fell. A new one stands, poorer. Guard it. |
@@ -442,7 +442,7 @@ In the pause, and from the map. One page for each thing: a small real scene that
 | Skills | A planet you win gives a skill for good. In a match you pay ore to learn it. Each one makes the next dearer. | The closed gate |
 | Bases | Rank 2 can take a base. A new one is founded where a tile is free. Land that is cut off founds its own. | The other leader |
 | Towers | A tower guards its tile and your tiles beside it: rank 1 and 2 stay out. A high tower stops all, for 3 energy a turn. With no energy left it stops nobody. | 40 or 44, or free play |
-| Win and lose | Hold land up to the flag, mostly for 3 turns, or leave no rival a base: then win or play on. You lose when a rival does it, or when no base is left to you. | First steps |
+| Win and lose | Hold land up to the line, mostly for 3 turns, or leave no rival a base: then win or play on. You lose when a rival does it, or when no base is left to you. | First steps |
 
 ## Free play
 

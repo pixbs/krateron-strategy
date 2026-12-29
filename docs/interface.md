@@ -41,7 +41,7 @@ All numbers here are pixels of the picture, unless they say otherwise. Names in 
 | Zone | Upright | Lying |
 |---|---|---|
 | Store, on the left | x = 10, y = top + 9 | x = 10, y = 7 |
-| Bar of land | x = 8, y = top + 32, w − 16 wide, 6 high | x = 128, y = 9, to 12 before the keys |
+| Bar of land | around the planet, below | the same |
 | Pause, on the right | ends 10 before the edge, beside the store | the same |
 | The star: End turn, and the main key of every screen | in the middle, 30 free below its word, which begins at h − 48 | its middle 54 from the right edge, 27 free below its word, which begins at h − 36 |
 | Beside the star: Close or Undo, Back, Hard | middle at 34, h − 62. A second one as far from the right edge | in a match middle at w − 54, h − 196. Elsewhere above the star, at h − 106, the second one 60 higher |
@@ -49,7 +49,7 @@ All numbers here are pixels of the picture, unless they say otherwise. Names in 
 | Row: what can be bought | middle at h − 124, else the same | the same |
 | Comb: settings, figures | above the star, 56 from middle to middle, two rows 66 apart where there are more than four | in pairs above the star, 54 apart, the last one alone. Where keys stand above the star: at their left |
 | Plate | in the middle, 8 above the highest of these keys, 28 narrower than the picture at most | in a match in the lower left corner, 12 from both edges, at most 128 wide. Elsewhere 8 below the upper edge, 34 from the right one, at most 142 wide |
-| Win, while the goal is met | a star of eight wide points, 30 from its middle to a point, flag and word in it: in the middle, top + 84. In a low window beside the planet, middle at w − 40 | the same, 38, middle at 62, 112 |
+| Win, while the goal is met | a star of eight wide points, 30 from its middle to a point, flag and word in it: in the middle, top + 64. In a low window beside the planet, middle at w − 40 | the same, 38, middle at 62, 112 |
 | Lesson, in the place of the plate | the form of the plate, 12 free on all sides. The scene at the left, 72 wide and as high as the words. In a low window without it | in the lower left corner, 112 wide. The scene above the words, 54 high, lower on a phone. While Win is there it waits |
 | Who speaks | behind a white sheet from edge to edge: as high as its words, three rows at least, 152 and 23 a row. The figure, 208 × 256, begins 226 above the sheet, but at least 30 below the upper edge, and stands 10 over the side of the screen | the sheet is 107 high, the figure stands at the very side, 30 below the upper edge |
 | Planet | its middle is the middle of what is free from top + 88 to h − 190. Where that is less than the screen is wide, up to top + 54 and down to the row, so that it stays large | the middle of the picture, from 34 to 4 above the lower edge. On a screen nearly as high as wide smaller, for the arc of the keys |
@@ -113,7 +113,7 @@ All numbers here are pixels of the picture, unless they say otherwise. Names in 
 - The one in hand is 4 larger, its border and its name are snow. No ring. Other names are glacier.
 - Between two skills dots of shade. Learnt: a line of snow, 2 wide, from the one before up to it.
 - One plate: a small real scene that plays what the skill does in three steps and begins again, upright at the left of the words, lying above them. Its name, one line in shade, in night the price and why it cannot be learnt now: `You have 7.` `Learn Harvest first.` `Win {name} to get it.` Or `Learnt.` The price stands there only when ore is all it asks for. The tree never moves with it.
-- **A rival's stone**, `stones`: 7 × 9, a line of night around his colour, his cuts across, as in the bar of land. One for each rival that has the skill, 1 apart, above the right end of its name.
+- **A rival's stone**, `stones`: 7 × 9, a line of night around his colour, his cuts across. One for each rival that has the skill, 1 apart, above the right end of its name.
 - Keys: the star is Learn, only while the one in hand can be learnt. Back is the hexagon beside it. Learn stands where End turn did: it takes no tap for the first 300 ms.
 - On a low screen (260 × 370) the tiers are nearer, the scene is 68 wide instead of 96, and the head stands beside the highest tier.
 - **Signs of the skills**, small and big: `skills`, `crossing`, `twice`, `harvest`, `deep`, `tower`, `high-tower`, `key-rank-2`, `key-rank-3`, ink; `panels`, `drill` for the other two things of 1.0. The skill Again has the sign `twice`: `again` is the sign for playing a level again.
@@ -148,8 +148,12 @@ All numbers here are pixels of the picture, unless they say otherwise. Names in 
 - Rows of one thing are 14 apart, two things 13. It does not fit: 12 down to 7, never smaller letters.
 
 **Goal**, two kinds:
-- **Land**: a thin bar of one stone for each tile, 6 high, as wide as its zone. Own stones on the left, nobody's white, rivals on the right. More than two sides: each has its cuts. Too many tiles for stones 3 wide: a stone is 2 or 3 tiles, rounded down, never less than one stone. Where the goal lies a flag hangs from the bar, `goal`, on night, and beside it one lamp of 5 × 5 for each turn the goal must be held: shade, or the side's colour when it was held. Is it all land and a rival has some, his stones have to go: no flag, but `target` below the middle of them. A rival who holds enough has the same flag in his colour, counted from his end of the bar.
-- **Income**, `income`: as many plates as the goal asks for, 20 × 17, each with the sign. The room is short, 13 and more on a phone: narrower plates. Lit by what comes in each turn, so a `+` as in the store stands before them. The banner hangs from the last one.
+- **Land**: a piece of a true circle around the planet, 21 outside the edge of its air, 6 thick, 126 degrees long, at every zoom. Near, it may leave the screen. `Bar` in `crates/kit/src/bar.rs`.
+  - It is a part of the sky: planet, buildings, units and signs stand before it. A line of one pixel around it, night by day, shade by night.
+  - Own land from the left, that of the rivals from the right, what is free in snow between them. More than two sides: each has its cuts, lines along the bar.
+  - The goal is one line across it, 5 wide, 9 out of its middle to both sides, with a border of night: snow until the player has enough, then in his colour. A rival who has enough has a line of his own in his colour, counted from the end of his land. Is it all land, the line stands at the end.
+  - A tap on the bar says the goal in words, and how many turns it has to be held: no number, no lamp, no flag at it.
+- **Income**, `income`: the same bar. It fills up from the left with what comes in each turn, the line stands at its end.
 
 **Store**, `store`: ore, then energy. Small letters: stock in night, next turn in shade, nothing if it brings nothing. If the energy will not do, its sign is the broken one. It is that of the chosen realm. Nothing chosen: of the only realm; with several realms it is not there.
 
@@ -192,10 +196,10 @@ Tried and left out: tiles that stand up, each with its rim, for they did not han
 
 A side has as many cuts as it has sides before it. The same everywhere.
 
-| Side | Border on the planet, each edge of a tile | Stone in the bar | The rival's edge of the screen |
+| Side | Border on the planet, each edge of a tile | In the bar of land | The rival's edge of the screen |
 |---|---|---|---|
 | Red | whole | whole | not used, red is the player |
-| Yellow | 1 cut, a quarter of the edge | 1 line of night across | groups of 2 lines |
+| Yellow | 1 cut, a quarter of the edge | 1 line of night along it | groups of 2 lines |
 | Green | 2 cuts, a sixth each | 2 | 4 |
 | Blue | 3 cuts, an eighth each | 3 | 6 |
 
@@ -246,7 +250,7 @@ Phone and desktop for each. Tablet: [turn](interface/turn-tablet.png).
 | Pause [phone](interface/pause-phone.png) [desktop](interface/pause-desktop.png) | the planet, and keys: Sound, Motion, Speed 2, which is the speed of the rivals, Guide, Again, Map, and the star Play. The plate: name of the planet, what the goal is, how much of it there is | Sound and Motion: the key is dark and its sign crossed out, `sound-off`, `motion-off`. Rival: 1 to 3, `fast-1` to `fast-3`. The key flaps over. Play: the match goes on |
 | Pause on the map [phone](interface/pause-map-phone.png) [desktop](interface/pause-map-desktop.png) | the same keys without Map and Again, no plate. The main key is Map | Map: back to the map |
 | Guide [phone](../art/source/interface/look/guide-phone.png) [desktop](../art/source/interface/look/guide-desktop.png), scenes `guide`, `guide-tower` | night with its stars. One plate: a scene that plays, its name, which of how many, the words. As high on every page as the longest one needs. Upright the head above it. A page for each skill that was found stands behind the others | Before, the hexagon at the left, lying the lower one: the page before. Next, the other hexagon: the next page. Back, the star: to where it was opened, as it was left. A finger to the side turns the page too. Opened by a skill it begins at the page of it |
-| Goal of income, Takachiho [phone](interface/income-phone.png) [desktop](interface/income-desktop.png) | plates instead of the bar of land | as a turn |
+| Goal of income, Takachiho [phone](interface/income-phone.png) [desktop](interface/income-desktop.png) | the bar fills up from the left | as a turn |
 | First steps | as every match, but without energy: what was not taught is not there | as a turn |
 | The way to the skills [phone](interface/skills-key-phone.png) [desktop](interface/skills-key-desktop.png), nothing to pay with [phone](interface/skills-key-low-phone.png) [desktop](interface/skills-key-low-desktop.png) | nothing chosen, in a level with skills: the key Skills, last in the row, also with nothing to pay with | key: the skills |
 | Skills [phone](interface/skills-phone.png) [desktop](interface/skills-desktop.png) | ore, head, the constellation, the plate of the one in hand, back, learn if it can be. The planet is away | a hexagon: in hand. Learn: learnt. Enter on one that cannot be learnt: it shakes, the plate says why. Back: the turn |

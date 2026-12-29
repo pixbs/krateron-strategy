@@ -62,7 +62,7 @@ Fixed order. You fight the other half of your people, in blue. Lines that teach 
 | before | Ring, calm | Pay ore to learn Rank 2, then raise a unit. What you learn lasts for this planet. |
 | before | Ring, calm | Units eat energy, land gives it. Raise both, and one goes dark. |
 | match | Ring, low | That light is gone. Fewer units, or more land. |
-| match | Ring, calm | That is enough land. Now hold it until every sign behind the flag is lit. |
+| match | Ring, calm | That is enough land. Now hold it until you can win. |
 | after | Ring, glad | Panels slept under this ice. They feed two. Take them with you. |
 | after | Ring, thinking | Some of their units came over to us. They are tired of this. |
 

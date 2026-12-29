@@ -89,7 +89,7 @@ impl Zones {
     fn win(&self) -> Place {
         match () {
             () if !self.upright => [20, 70, 84, 84],
-            () if self.low() => [self.width - 74, (self.top + self.height) / 2 - 80, 68, 68],
+            () if self.low() => [self.width - 74, (self.top + self.height) / 2 - 96, 68, 68],
             () => [self.width / 2 - 34, self.top + 30, 68, 68],
         }
     }
