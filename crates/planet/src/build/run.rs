@@ -306,7 +306,7 @@ fn toward(from: Point3, to: Spot) -> Point3 {
 pub(super) fn squad(world: &World, maker: &mut Maker, moves: &[Move], step: &Move) {
     let Move::Walk { way, rank, picture, goes } = step else { return };
     let (rank, picture, goes) = (*rank, *picture, *goes);
-    let side = world.sites[way[0]].side;
+    let (side, race) = (world.sites[way[0]].side, world.sites[way[0]].race);
     for k in 0..3 {
         let (spot, stance) =
             figure(&Way::new(world, moves, way, k, goes == Goes::Strikes), k, rank, goes, picture);
@@ -317,7 +317,7 @@ pub(super) fn squad(world: &World, maker: &mut Maker, moves: &[Move], step: &Mov
         maker.on(tile);
         let (feet, ground) = Feet::on(spot.at, spot.up, spot.ahead, world.radius);
         maker.from(ground);
-        units::figure(maker, feet, rank, &stance, k == 0);
+        units::figure(maker, (feet, &ground), (race, rank), &stance, k == 0);
     }
 }
 

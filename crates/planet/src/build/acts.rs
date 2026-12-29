@@ -6,7 +6,7 @@ use std::f64::consts::TAU;
 
 use super::chance::hash;
 use super::moving::Move;
-use super::sphere::{Point3, add, lerp, mul, sub};
+use super::sphere::{Point2, Point3, add, lerp, mul, sub};
 use super::world::{Pose, Stand, Unit, World};
 use crate::State;
 use crate::maths::{cos, sin};
@@ -96,6 +96,8 @@ pub(super) enum Part {
     Chest,
     Arm,
     Spear,
+    /// It flies in the wind: [`Stance::cloth`].
+    Cloth,
 }
 
 /// How a figure stands at one moment: how far each movement has gone. A new movement is a field here and a line in
@@ -261,7 +263,7 @@ impl Stance {
             Part::Right => self.leg(1, p, follows),
             Part::Spear => self.spear(p),
             Part::Arm => lerp(self.body(p, high, 1.), add(p, self.hand()), follows),
-            Part::Chest => self.body(p, high, 1.),
+            Part::Chest | Part::Cloth => self.body(p, high, 1.),
             Part::Hem => self.body(p, high, smooth(0.8, 3.5, p[2])),
         };
         if part != Part::Spear {
@@ -276,6 +278,17 @@ impl Stance {
         }
         let wide = (1. + 0.1 * self.crouch) * (1. - 0.65 * self.small);
         [q[0] * wide, q[1] * wide, q[2] * (1. - 0.2 * self.crouch) * (1. - self.small) + self.leap]
+    }
+
+    /// Where a point of cloth is. The clothes are cut as if the wind blew to his left, `wind` says how far forward and to
+    /// the left it does. `follows`: how much a point goes with it, 0 where the cloth is sewn on.
+    pub(super) fn cloth(&self, p: Point3, follows: f64, wind: Point2) -> Point3 {
+        let turned = |[f, l, up]: Point3| [wind[1] * f + wind[0] * l, wind[1] * l - wind[0] * f, up];
+        let at = wave(p);
+        let gust = GUST - 0.75;
+        let flies = [0.62 * sin(at), 0.22 * sin(at * 0.5) + 0.5 * gust, 0.8 * sin(at + 1.1) + 0.9 * gust];
+        let held = if self.fall > 0. { 0. } else { (1. - self.low) * (1. - self.small) };
+        add(self.place(Part::Cloth, turned(p), 1.), mul(turned(flies), follows * GUST * held))
     }
 
     /// The spear tips over to his right, all else falls together. Then it sinks.
@@ -356,6 +369,15 @@ impl Stance {
             _ => State::Ready,
         }
     }
+}
+
+/// How strong the wind is, and the moment of its wave in which all cloth stands.
+const GUST: f64 = 0.8;
+const MOMENT: f64 = 1.5;
+
+/// The wave that runs along cloth. The clothes have their light and shade by it.
+pub(super) fn wave([f, l, up]: Point3) -> f64 {
+    3.1 * l - 1.1 * f + 0.5 * up - MOMENT
 }
 
 fn smooth(from: f64, to: f64, v: f64) -> f64 {

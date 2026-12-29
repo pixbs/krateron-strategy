@@ -1,12 +1,13 @@
 //! Squads: three figures each, solids. `shapes/squads.txt` is made from `art/source/squads/figure.json` by `shapes.py`
 //! beside it: a line for each face with its tone, its part, the ranks that have it, and its points in pixels of the main
 //! picture: forward, to his left, up; a fourth number says how much a point goes with the foot or the hand, if not all of
-//! the way. `acts.rs` moves the parts.
+//! the way. `acts.rs` moves the parts. The other files there are the same for the five races, from
+//! `art/source/races/squads`.
 
 use std::collections::HashMap;
 use std::sync::LazyLock;
 
-use super::acts::{Part, Stance};
+use super::acts::{Part, Stance, wave};
 use super::city::seen;
 use super::materials::Stuff;
 use super::mesh::{Maker, Top};
@@ -21,7 +22,7 @@ const TURN: [f64; 2] = [0.866_025_403_784_438_6, 0.5];
 const PIXEL: [f64; 2] = [0.375, 0.459_28];
 /// How high the neck of a figure ends, in pixels.
 const NECK: f64 = 15.2;
-/// How high a spear ends, in units.
+/// How high the spears of basalt and of the keep end, in units.
 const SPEAR: f64 = 11.8;
 /// Where a figure of a squad stands on a tile of full size, to the right and away from the viewer in units as in
 /// [`seen`], and how many degrees it is turned to its left from the front right of the tile.
@@ -232,8 +233,18 @@ struct Side {
     points: Vec<(Point3, f64)>,
 }
 
-static FIGURE: LazyLock<Vec<Side>> =
-    LazyLock::new(|| include_str!("../../shapes/squads.txt").lines().map(side).collect());
+/// In the order of [`Race`].
+static FIGURES: LazyLock<[Vec<Side>; 6]> = LazyLock::new(|| {
+    [
+        include_str!("../../shapes/squads.txt"),
+        include_str!("../../shapes/shell.txt"),
+        include_str!("../../shapes/saucer.txt"),
+        include_str!("../../shapes/keep.txt"),
+        include_str!("../../shapes/fortress.txt"),
+        include_str!("../../shapes/tether.txt"),
+    ]
+    .map(|file| file.lines().map(side).collect())
+});
 
 fn side(line: &'static str) -> Side {
     let mut words = line.split(' ');
@@ -245,6 +256,13 @@ fn side(line: &'static str) -> Side {
         "boot" => Stuff::Boot,
         "light" => Stuff::Light,
         "white" => Stuff::Shield,
+        "hull" => Stuff::Hull,
+        "plate" => Stuff::Mail,
+        "jacket" => Stuff::Jacket,
+        "moor" => Stuff::Moor,
+        "stone" => Stuff::Stone,
+        "pearl" => Stuff::Pearl,
+        "edge" => Stuff::Edge,
         _ => panic!("no tone is called {tone}"),
     };
     let part = match part {
@@ -254,6 +272,7 @@ fn side(line: &'static str) -> Side {
         "chest" => Part::Chest,
         "arm" => Part::Arm,
         "spear" => Part::Spear,
+        "cloth" => Part::Cloth,
         _ => panic!("no part is called {part}"),
     };
     // from far away these are less than a pixel
@@ -263,52 +282,92 @@ fn side(line: &'static str) -> Side {
         let [f, l, up] = std::array::from_fn(|_| numbers.next().expect("three numbers"));
         ([f * PIXEL[0], l * PIXEL[0], up * PIXEL[1]], numbers.next().unwrap_or(1.))
     };
-    Side { stuff, only, part, ranks, points: words.map(point).collect() }
+    let points: Vec<(Point3, f64)> = words.map(point).collect();
+    let stuff = if part == Part::Cloth { folded(stuff, &points) } else { stuff };
+    Side { stuff, only, part, ranks, points }
+}
+
+/// Light and shade run along cloth with its folds.
+fn folded(stuff: Stuff, points: &[(Point3, f64)]) -> Stuff {
+    let mid = mul(points.iter().map(|(p, _)| *p).fold([0.; 3], add), 1. / points.len() as f64);
+    match (stuff, sin(wave(mid))) {
+        (Stuff::Light, _) => Stuff::Blaze,
+        (Stuff::Mail, high) => {
+            if high > 0.5 {
+                Stuff::DarkCrest
+            } else {
+                Stuff::DarkFold
+            }
+        }
+        (Stuff::Stone, high) if high > 0.5 => Stuff::Crest,
+        (Stuff::Stone, high) if high < -0.3 => Stuff::Trough,
+        (Stuff::Stone, _) => Stuff::Fold,
+        _ => stuff,
+    }
+}
+
+/// One wind blows over the whole planet, from the west and a little from the north. How far forward and to the left that
+/// is for one who looks along `ahead`.
+fn wind(ground: &Ground, ahead: Point3) -> Point2 {
+    let wind = sphere::unit(sub(mul(ground.east, 0.94), mul(ground.north, 0.34)));
+    [sphere::dot(wind, ahead), sphere::dot(wind, sphere::cross(ground.up, ahead))]
 }
 
 /// Every unit as a squad on its tile, looking to the front right, each figure in its stance.
 pub fn squads(world: &World, maker: &mut Maker, stances: &[(usize, u8, [Stance; 3])]) {
     for (id, rank, stances) in stances {
+        let ground = world.tiles[*id].ground;
         maker.on(&world.tiles[*id]);
         for (k, (feet, stance)) in squad(world, *id).into_iter().zip(stances).enumerate() {
-            figure(maker, feet, *rank, stance, k == 0);
+            figure(maker, (feet, &ground), (world.sites[*id].race, *rank), stance, k == 0);
         }
     }
 }
 
-pub(super) fn figure(maker: &mut Maker, feet: Feet, rank: u8, stance: &Stance, leads: bool) {
+pub(super) fn figure(
+    maker: &mut Maker,
+    (feet, ground): (Feet, &Ground),
+    (race, rank): (Race, u8),
+    stance: &Stance,
+    leads: bool,
+) {
     if stance.away {
         return;
     }
     let rank = rank - u8::from(stance.before);
     let [x, y, z] = feet.at;
+    let looks = turned(feet.turned, [cos(stance.faces), sin(stance.faces)]);
     let place = |[f, l, up]: Point3| {
-        let [east, north] =
-            ahead(turned(turned([f, l], feet.turned), [cos(stance.faces), sin(stance.faces)]));
+        let [east, north] = ahead(turned([f, l], looks));
         [x + east, y + north, z + up]
     };
+    let wind = wind(ground, Feet { turned: looks, ..feet }.ahead(ground));
     maker.head(feet.at, place(stance.neck(NECK * PIXEL[1])), rank, stance, leads);
     if stance.small >= 1. {
         return;
     }
     let rank = char::from(b'0' + rank);
-    for side in FIGURE.iter().filter(|side| side.ranks.contains(rank)) {
-        let points: Vec<Point3> =
-            side.points.iter().map(|(p, follows)| place(stance.place(side.part, *p, *follows))).collect();
+    for side in FIGURES[race as usize].iter().filter(|side| side.ranks.contains(rank)) {
+        let now = |(p, follows): &(Point3, f64)| match side.part {
+            Part::Cloth => stance.cloth(*p, *follows, wind),
+            part => stance.place(part, *p, *follows),
+        };
+        let points: Vec<Point3> = side.points.iter().map(|point| place(now(point))).collect();
         let top = Top { only: side.only, mid: Some(feet.at), ..Top::default() };
         let stuff = match side.stuff {
-            Stuff::Coat | Stuff::Black if stance.glows => Stuff::Blaze,
-            _ if stance.glows => Stuff::Light,
-            stuff => stuff,
+            stuff if !stance.glows => stuff,
+            Stuff::Light | Stuff::Armour | Stuff::Boot | Stuff::Shield => Stuff::Light,
+            _ => Stuff::Blaze,
         };
         maker.face(&points, stuff, top);
     }
 }
 
-/// The middle of each head on a tile, and over the feet of each the end of his spear. Rank 1 has none.
+/// The middle of each head on a tile, and over the feet of each the end of his spear. Who has none ends below his head.
 pub(super) fn tops(world: &World, id: usize, rank: u8, stances: &[Stance; 3]) -> [[Point3; 3]; 2] {
     let feet = squad(world, id).map(|feet| feet.at);
     let over = |k: usize, high: f64| [feet[k][0], feet[k][1], feet[k][2] + high];
     let head = |k: usize| over(k, stances[k].neck(NECK * PIXEL[1])[2] + f64::from(Head::RADIUS));
-    [[0, 1, 2].map(head), [0, 1, 2].map(|k| over(k, if rank == 1 { 0. } else { SPEAR }))]
+    let spear = rank > 1 && matches!(world.sites[id].race, Race::Basalt | Race::Keep);
+    [[0, 1, 2].map(head), [0, 1, 2].map(|k| over(k, if spear { SPEAR } else { 0. }))]
 }

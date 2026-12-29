@@ -15,7 +15,7 @@ use planet::build::marks::Marks;
 use planet::build::moving::Move;
 use planet::build::run::{Goes, Times};
 use planet::build::sphere::{Point3, sphere, tile_at};
-use planet::build::world::{Kind, Pose, Races, Stand, Unit};
+use planet::build::world::{Kind, Pose, Race, Races, Stand, Unit};
 use planet::{Globe, View};
 
 use crate::place::{Frame, Laid, Main, Place, Row, Shared, Still, places};
@@ -38,6 +38,8 @@ const PARTS: &[Scene] = &[
     ("motion", || Box::new(Still(moments))),
     ("squads", || Box::new(Squads::new(1., OPEN, open_land))),
     ("squads-far", || Box::new(Squads::new(0., OPEN, open_land))),
+    ("squads-races", || Box::new(Still(|picture| races(picture, 1., [(1, false), (2, true)])))),
+    ("squads-races-far", || Box::new(Still(|picture| races(picture, 0., [(3, false), (4, false)])))),
     ("squads-rim", || Box::new(Squads { east: EAST - 57., ..Squads::new(0., OPEN, rim) })),
     ("squads-run", || Box::new(Still(|picture| ways(picture, &RUNS)))),
     ("squads-strike", || Box::new(Still(|picture| ways(picture, &STRIKES)))),
@@ -244,6 +246,43 @@ fn strips(picture: &mut Picture, all: &[Strip]) {
             cut(picture, to, CELL, &whole, [x - CELL[0] / 2, y - CELL[1] * 2 / 3]);
         }
         top += (i32::from(long) / row + 1) * CELL[1] + 8;
+    }
+}
+
+/// The five races beside each other, a row for each rank: all in the colour of one side, then in that of another. Seen
+/// from the front, or from behind.
+fn races(picture: &mut Picture, zoom: f64, looks: [(u8, bool); 2]) {
+    const N: usize = 3;
+    const CELL: [i32; 2] = [52, 60];
+    const WHOLE: usize = 236;
+    /// How many degrees the tile lies from the middle of the picture, as on the page of the squads.
+    const ASIDE: f64 = 28.;
+    let frame = planet::Frame { width: WHOLE, height: WHOLE, above: 0., below: 0., point: 1.5 };
+    let tiles = sphere(N);
+    let north = ASIDE / 2.;
+    let [x, y] = [EAST, north].map(f64::to_radians);
+    let at = tile_at(&tiles, [y.cos() * x.sin(), y.sin(), y.cos() * x.cos()], None).id;
+    let wide = 5 * CELL[0];
+    let beside = picture.width as i32 >= 2 * wide;
+    for (block, (side, behind)) in (0..).zip(looks) {
+        // over the pole and down again the south is above
+        let view = if behind {
+            View { lon: EAST + 180., lat: 180. - north - ASIDE, zoom }
+        } else {
+            View { lon: EAST, lat: north - ASIDE, zoom }
+        };
+        let from = if beside { [block * wide, 0] } else { [0, block * 3 * CELL[1]] };
+        for ((column, (_, race)), rank) in
+            (0..).zip(&Race::ALL[1..]).flat_map(|race| [1, 2, 3].map(|rank| (race, rank)))
+        {
+            let mut stands = vec![Stand { kind: Kind::Empty, side: 0, unit: None }; tiles.len()];
+            stands[at] = Stand { kind: Kind::Empty, side, unit: Some(Unit { rank, pose: Pose::Ready }) };
+            let mut globe = Globe::of(N, stands, [*race; 4]);
+            let whole = globe.paint(view, frame, 0., false, true);
+            let [x, y] = globe.at(at, 0.).expect("it lies in the middle");
+            let to = [from[0] + column * CELL[0], from[1] + (i32::from(rank) - 1) * CELL[1]];
+            cut(picture, to, CELL, &whole, [x - CELL[0] / 2, y - CELL[1] * 3 / 5]);
+        }
     }
 }
 

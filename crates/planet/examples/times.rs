@@ -92,7 +92,13 @@ fn main() {
     outside::say(&format!("n4 {UNITS} squads built again as they breathe: {shortest:.2} ms"));
     let mut races = Race::ALL.map(|(name, race)| (name, full(race)));
     for (zoom, view) in [(0., "whole"), (1., "near ")] {
-        outside::say(&format!("n4 {view} all land built on {}", compare(&mut races, zoom)));
+        let around = |turn| [turn * 360., 20.];
+        outside::say(&format!("n4 {view} all land built on {}", compare(&mut races, zoom, around)));
+    }
+    let mut races = Race::ALL.map(|(name, race)| (name, squad_of(race)));
+    for (zoom, view) in [(0., "whole"), (1., "near ")] {
+        let front = |turn| [10. * turn - 5., -5.];
+        outside::say(&format!("n4 {view} {UNITS} squads {}", compare(&mut races, zoom, front)));
     }
 }
 
@@ -106,12 +112,27 @@ fn full(race: Race) -> Globe {
     Globe::of(4, state.sites.iter().map(stand).collect(), [race; 4])
 }
 
+/// The squads of [`manned`] in the clothes of a race, on land where nothing is built.
+fn squad_of(race: Race) -> Globe {
+    let state = manned();
+    let stand = |site: &build::world::Site| {
+        let kind = if site.kind == Kind::Sea { Kind::Sea } else { Kind::Empty };
+        Stand { kind, side: site.side.max(1), unit: site.unit }
+    };
+    Globe::of(4, state.sites.iter().map(stand).collect(), [race; 4])
+}
+
 /// Milliseconds for each race, measured in turns, and how much more than basalt that is.
-fn compare<const N: usize>(races: &mut [(&str, Globe); N], zoom: f64) -> String {
+fn compare<const N: usize>(
+    races: &mut [(&str, Globe); N],
+    zoom: f64,
+    at: impl Fn(f64) -> [f64; 2],
+) -> String {
     let mut spent = [[f64::MAX; TURNS]; N];
     for _ in 0..ROUNDS {
         for turn in 0..TURNS {
-            let view = View { lon: turn as f64 * 360. / TURNS as f64, lat: 20., zoom };
+            let [lon, lat] = at(turn as f64 / TURNS as f64);
+            let view = View { lon, lat, zoom };
             for ((_, globe), spent) in races.iter_mut().zip(&mut spent) {
                 let start = outside::now();
                 std::hint::black_box(globe.paint(view, FRAME, turn as f32, true, true));
