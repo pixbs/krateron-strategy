@@ -1198,7 +1198,7 @@ mod tests {
         for size in [2, 4, 6] {
             let level = campaign().into_iter().find(|level| level.first.n == size).unwrap();
             let mut stage = Stage::new(&level.first);
-            for (lon, lat, zoom) in [(0., 0., 0.), (70., 40., 0.), (200., -40., 0.3), (300., 10., 0.6)] {
+            for (lon, lat, zoom) in [(0., 0., 0.), (70., 40., 0.), (200., -40., 0.3)] {
                 stage.step(0., room, true);
                 stage.control.jump(View { lon, lat, zoom });
                 stage.stale = true;

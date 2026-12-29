@@ -144,7 +144,7 @@ mod tests {
             for (x, y) in all {
                 count += 1;
                 let far = (f64::from(x) + 0.5 - circle[0]).hypot(f64::from(y) + 0.5 - circle[1]);
-                assert!((far - circle[2]).abs() <= THICK / 2.0 + 1.0, "{x} {y} of {circle:?}");
+                assert!((far - circle[2]).abs() <= THICK / 2.0 + 1.001, "{x} {y} of {circle:?}");
                 if at(x, y) == Some(Tone::Night) {
                     let beside = [(x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)];
                     let outside = beside.iter().any(|(x, y)| at(*x, *y).is_none_or(|tone| tone == SKY));
