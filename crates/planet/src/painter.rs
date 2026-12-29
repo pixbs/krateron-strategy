@@ -103,15 +103,20 @@ impl Painter {
     /// stay, so that each squad is still seen.
     pub fn darken(&self, picture: &mut Picture, lit: &[bool], style: &Style) {
         let [land, reach] = [style.land, style.reach].map(|colour| steps::tone(colour as u8));
+        // behind a head lies the ground, but its line of night is no ground
+        let heads: HashSet<usize> = self.stood.iter().map(|(at, _)| *at).filter(|_| land != reach).collect();
         for (y, row) in picture.tones.chunks_exact_mut(picture.width).enumerate() {
             let from = self.looks.at(0, self.looks.height - 1 - y as i32);
-            for (tone, look) in row.iter_mut().zip(&self.looks.cells[from..]) {
+            for (at, (tone, look)) in (from..).zip(row.iter_mut().zip(&self.looks.cells[from..])) {
                 if look.is == 0 {
                     continue;
                 }
                 if lit[look.tile()] {
-                    if *tone == land && look.high().abs() < GROUND {
+                    if *tone == land && look.high().abs() < GROUND && !heads.contains(&at) {
                         *tone = reach;
+                    } else if *tone == reach {
+                        // what has the tone of the bright ground would be lost on it
+                        *tone = land;
                     }
                 } else {
                     *tone = match *tone {

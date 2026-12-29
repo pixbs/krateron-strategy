@@ -570,6 +570,7 @@ pub(crate) const SCENES: &[Scene] = &[
     ("level-11", || Box::new(Play::start(11, false))),
     ("home-shell", || home(43)),
     ("home-saucer", || home(38)),
+    ("home-keep", || home(47)),
     ("home-fortress", || home(40)),
     ("home-tether", || home(35)),
 ];

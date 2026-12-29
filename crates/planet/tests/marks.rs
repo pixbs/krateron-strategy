@@ -6,8 +6,8 @@ mod load;
 use kit::Tone;
 use planet::build::marks::{Marks, lines, marks};
 use planet::build::mesh::Maker;
-use planet::build::world::{Kind, Site, Stand, World};
-use planet::{Colour, Frame, Globe, Line, View};
+use planet::build::world::{Kind, Pose, Race, Site, Stand, Unit, World};
+use planet::{Colour, Frame, Globe, Home, Line, View};
 
 fn open(n: usize) -> (World, load::World) {
     let folder = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/scenes");
@@ -151,4 +151,26 @@ fn the_lines_of_a_chosen_tile_get_thinner_and_end_long_before_its_middle() {
         let moves = (0..12).map(|beat| lines(room, Some(beat as f32 / 12.))).collect::<Vec<_>>();
         assert!(moves.windows(2).all(|two| two[0] != two[1]) && lines(room, None) == lines(room, None));
     }
+}
+
+/// The bright tiles of the black planet have the tone that dark heads and thin lines have on its black ground.
+#[test]
+fn on_lava_a_head_that_is_done_is_seen_on_a_bright_tile() {
+    let (world, mut stands, _) = globe(3);
+    let (id, reach) = around(&world, &stands);
+    let view = above(&Globe::new(3, stands.clone()), id);
+    let marks = Marks { chosen: Some(id), reach: reach.clone(), side: 1, ..Marks::default() };
+    let mut night = |unit: Option<Unit>| {
+        stands[reach[0]] = Stand { kind: Kind::Empty, side: 1, unit };
+        let mut globe = Globe::at_home(Home::Lava, 3, stands.clone(), [Race::Basalt; 4]);
+        let (tones, tiles) = seen(&mut globe, &stands, view, marks.clone());
+        tones
+            .iter()
+            .zip(&tiles)
+            .filter(|(tone, tile)| **tone == Tone::Night && **tile == Some(reach[0]))
+            .count()
+    };
+    let bare = night(None);
+    let done = night(Some(Unit { rank: 1, pose: Pose::Done }));
+    assert!(done > bare + 100, "{done} pixels of night with three heads, {bare} without");
 }

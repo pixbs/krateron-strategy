@@ -74,20 +74,14 @@ impl Home {
 
     /// Where the sides of these races meet: on the planet of the first one that is not basalt.
     pub fn of(races: Races) -> Home {
-        let home = match races.into_iter().find(|race| *race != Race::Basalt) {
+        match races.into_iter().find(|race| *race != Race::Basalt) {
             Some(Race::Shell) => Home::Pearl,
             Some(Race::Saucer) => Home::Moss,
             Some(Race::Keep) => Home::Lava,
             Some(Race::Fortress) => Home::Sand,
             Some(Race::Tether) => Home::Moor,
             _ => Home::Ice,
-        };
-        if home.is_built() { home } else { Home::Ice }
-    }
-
-    /// Whether its ground, its water and its woods are drawn. Until then its race plays on ice.
-    fn is_built(self) -> bool {
-        matches!(self, Home::Ice | Home::Pearl | Home::Moss | Home::Sand | Home::Moor)
+        }
     }
 
     pub fn style(self) -> Style {
