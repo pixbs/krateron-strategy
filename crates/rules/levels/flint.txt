@@ -5,7 +5,7 @@ say loss lady glad: Ah. The view.
 
 level 52 The new neighbour
 coins 1
-par 6
+par 7
 card She was here first.|You like it here too.
 say start ring glad: A new galaxy. It looks empty, and this is a good place for our base.
 say start lady surprised: Excuse me. What is that?
@@ -38,12 +38,12 @@ hard learnt blue rank2
 hard stock blue 3 6
 hard stock red 7 8
 hard blue rank1 19 12
-hard par 9
+hard par 7
 
 level 42 The garden
 gives size6
 coins 2
-par 11
+par 8
 was 12
 card Your columns shade her garden.|She comes from two sides.
 say start lady low: Your columns throw a shadow on my garden. Every day from four o'clock.
@@ -88,12 +88,12 @@ hard skills yellow rank2 drill
 hard learnt yellow rank2 drill
 hard skills green rank2 drill
 hard learnt green rank2 drill
-hard par 26
+hard par 31
 
 level 43 The terrace
 gives rivals3
 coins 2
-par 7
+par 6
 was 13
 card She liked to see nothing here.|Now she sees you.
 say start lady low: From this terrace one could see nothing at all. It was perfect.
@@ -145,7 +145,7 @@ hard par 23
 level 45 The best view
 gives sharp3
 coins 2
-par 15
+par 17
 was 17
 card The best view of all. Take it,|and she has to talk to you.
 say start ring calm: A letter from her. "Dear neighbours. Leave. With kind regards."
@@ -172,7 +172,7 @@ spread 10
 goal land 55 turns 2
 stock red 9 8
 stock yellow 10 8
-rival yellow greedy hostility 50
+rival yellow short hostility 50
 stock green 14 8
 rival green greedy hostility 50
 race yellow shell
@@ -196,4 +196,5 @@ hard stock yellow 20 8
 hard yellow rank1 99 97 101
 hard goal land 60 turns 3
 hard stock red 8 8
+hard rival yellow greedy hostility 70
 hard par 20

@@ -39,7 +39,7 @@ hard par 2
 level 32 The closed gate
 gives panels
 coins 1
-par 6
+par 5
 was 2
 card Their drill shuts the gate.|Panels sleep under the ice.
 say start ring calm: Their drill shuts your only way out. Rank 1 cannot take it. Rank 2 can.
@@ -72,7 +72,8 @@ red rank1 41 88
 blue rank1 29
 hard learnt red rank2
 hard stock red 1 1
-hard stock blue 4 5
+hard stock blue 2 5
+hard par 6
 hard blue rank1 5 29
 
 level 33 The other leader

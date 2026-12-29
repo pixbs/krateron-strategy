@@ -37,7 +37,7 @@ tower 2 10
 red rank1 25 35
 blue rank1 3
 hard skills blue rank2
-hard stock red 7 8
+hard stock red 6 8
 hard stock blue 5 8
 hard par 15
 
@@ -101,7 +101,7 @@ skills blue rank2
 learnt red rank2
 spread 0
 goal land 72 turns 3
-stock red 12 8
+stock red 10 8
 stock blue 7 3
 rival blue greedy hostility 40
 land 1-2 4-5 7-10 12-13 15-17 20-22 24-26 29 32 35-36 39-40 42 45-46 55 58 60-61 65 68
@@ -115,4 +115,4 @@ blue rank1 20 8
 hard learnt blue rank2
 hard stock red 11 8
 hard stock blue 8 3
-hard par 28
+hard par 31
