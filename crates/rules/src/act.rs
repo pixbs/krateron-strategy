@@ -1,9 +1,9 @@
 //! What a side can do, what comes of it, and why it may be refused.
 
-use crate::ask::{order, range};
+use crate::ask::{beside, enter, order, range};
 use crate::base::settle;
 use crate::skill::{HARVEST, Skill, again, knows, learn};
-use crate::state::{Cover, Purchase, Rank, Side, State, Store, TileId, Unit, realm};
+use crate::state::{Cover, Purchase, Rank, Realm, Side, State, Store, TileId, Unit, realm};
 use crate::turn::end;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
@@ -12,7 +12,13 @@ pub enum Command {
         from: TileId,
         to: TileId,
     },
+    /// A new unit on own land, paid by its realm.
     Unit(TileId),
+    /// A new unit on nobody's land beside the realm of `base`, which pays.
+    Beyond {
+        base: TileId,
+        at: TileId,
+    },
     /// One rank up for the unit on this tile.
     Rank(TileId),
     Panels(TileId),
@@ -166,7 +172,20 @@ pub fn apply(state: &State, command: Command) -> Result<(State, Vec<Event>), Ref
         | Command::Panels(at)
         | Command::Drill(at)
         | Command::Tower(at)
-        | Command::High(at) => buy(state, command, at),
+        | Command::High(at) => {
+            check_land(state, at)?;
+            let realm = realm(state, at).filter(|r| r.side == state.side).ok_or(Refusal::NotOwned)?;
+            buy(state, &realm, command, at)
+        }
+        Command::Beyond { base, at } => {
+            check_land(state, at)?;
+            let realm = realm(state, base).filter(|r| r.side == state.side && r.base == Some(base));
+            let realm = realm.ok_or(Refusal::NoBase)?;
+            if !beside(state, &realm).contains(&at) {
+                return Err(Refusal::OutOfRange);
+            }
+            buy(state, &realm, command, at)
+        }
     }
 }
 
@@ -178,10 +197,8 @@ pub(crate) fn check_land(state: &State, at: TileId) -> Result<(), Refusal> {
     }
 }
 
-fn buy(state: &State, command: Command, at: TileId) -> Result<(State, Vec<Event>), Refusal> {
-    check_land(state, at)?;
-    let realm = realm(state, at).filter(|r| r.side == state.side).ok_or(Refusal::NotOwned)?;
-    let order = order(state, &realm, command, at)?;
+fn buy(state: &State, realm: &Realm, command: Command, at: TileId) -> Result<(State, Vec<Event>), Refusal> {
+    let order = order(state, realm, command, at)?;
     let mut state = state.clone();
     let (side, born) = (state.side, state.turn);
     state.stores.entry(order.base).or_default().ore -= order.price;
@@ -190,6 +207,7 @@ fn buy(state: &State, command: Command, at: TileId) -> Result<(State, Vec<Event>
         tile.unit = Some(Unit { side, rank, born: tile.unit.map_or(born, |u| u.born), acted: true });
         Event::Ranked { at, rank, side }
     };
+    let mut events = Vec::new();
     let event = match order.what {
         Purchase::Rank2 => rise(Rank::Two),
         Purchase::Rank3 => rise(Rank::Three),
@@ -199,12 +217,17 @@ fn buy(state: &State, command: Command, at: TileId) -> Result<(State, Vec<Event>
                 Purchase::Drill => tile.cover = Cover::Drill,
                 Purchase::Tower => tile.cover = Cover::Tower,
                 Purchase::High => tile.cover = Cover::High,
-                _ => tile.unit = Some(Unit { side, rank: Rank::One, born, acted: false }),
+                _ => {
+                    let acted = tile.side != Some(side) && tile.cover != Cover::Spires;
+                    tile.unit = Some(Unit { side, rank: Rank::One, born, acted });
+                    arrive(&mut state, at, side, &mut events);
+                }
             }
             Event::Made { at, what, side }
         }
     };
-    Ok((state, vec![event]))
+    events.push(event);
+    Ok((state, events))
 }
 
 /// The order of the steps is in `docs/rules.md` under Units: it fixes the draws.
@@ -218,7 +241,7 @@ fn walk(state: &State, from: TileId, to: TileId) -> Result<(State, Vec<Event>), 
     if !range(state, from, unit.side).contains(&to) {
         return Err(Refusal::OutOfRange);
     }
-    crate::ask::enter(state, unit, to)?;
+    enter(state, unit, to)?;
 
     let mut state = state.clone();
     let mut events = Vec::new();
@@ -230,10 +253,15 @@ fn walk(state: &State, from: TileId, to: TileId) -> Result<(State, Vec<Event>), 
     }
     let unit = Unit { acted: true, ..unit };
     state.tiles[from].unit = None;
-    let tile = &mut state.tiles[to];
-    tile.unit = Some(unit);
+    state.tiles[to].unit = Some(unit);
     events.push(Event::Moved { from, to, unit });
+    arrive(&mut state, to, side, &mut events);
+    Ok((state, events))
+}
 
+/// All that happens once a unit is on its tile, whether it came or was bought there.
+fn arrive(state: &mut State, to: TileId, side: Side, events: &mut Vec<Event>) {
+    let tile = &mut state.tiles[to];
     let (before, cover) = (tile.side, tile.cover);
     let claims = before != Some(side);
     if claims {
@@ -246,15 +274,14 @@ fn walk(state: &State, from: TileId, to: TileId) -> Result<(State, Vec<Event>), 
         events.push(Event::Cleared { at: to, cover });
     }
     if claims {
-        settle(&mut state, to, before, &mut events);
+        settle(state, to, before, events);
     }
     // R-SKL-09. Only now it is sure which realm the tile belongs to.
     if cover == Cover::Spires
-        && knows(&state, side, Skill::Harvest)
-        && let Some(base) = realm(&state, to).and_then(|realm| realm.base)
+        && knows(state, side, Skill::Harvest)
+        && let Some(base) = realm(state, to).and_then(|realm| realm.base)
     {
         state.stores.entry(base).or_default().ore += HARVEST;
         state.earned[side as usize] += HARVEST;
     }
-    Ok((state, events))
 }

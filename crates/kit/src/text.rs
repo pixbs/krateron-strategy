@@ -72,6 +72,11 @@ fn split(text: &str, room: i32) -> Vec<&str> {
     rows
 }
 
+/// How wide the widest row of [`words`] is.
+pub fn widest(text: &str, room: i32) -> i32 {
+    split(text, room).into_iter().map(|row| width(row, false)).max().unwrap_or(0)
+}
+
 /// How many rows [`words`] takes.
 pub fn rows(text: &str, room: i32) -> i32 {
     split(text, room).len() as i32

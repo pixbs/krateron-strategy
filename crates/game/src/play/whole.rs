@@ -40,8 +40,9 @@ impl Table {
             // No key and no sign lies there.
             let tiles = controls::stops(self.game(), &self.play.hand).len();
             let mut keys: Vec<_> = self.play.controls(&self.shared).drain(tiles..).map(|c| c.place).collect();
-            let hits = self.play.hand.view(self.game()).hits(&zones);
+            let hits = self.play.view(self.game()).hits(&zones);
             keys.extend(hits.into_iter().map(|(_, place)| place));
+            keys.extend(self.play.lesson(self.game(), &zones));
             let free = |&[x, y]: &[i32; 2]| {
                 let under = |[left, top, width, height]: &[i32; 4]| {
                     (left - 4..left + width + 4).contains(&x) && (top - 12..top + height + 4).contains(&y)
@@ -113,6 +114,10 @@ impl Table {
                 }
                 self.send(at);
             }
+            Command::Beyond { base, at } => {
+                self.choose(Chosen::Tile(base));
+                self.send(at);
+            }
             Command::Panels(at) => self.build("Panels", at),
             Command::Drill(at) => self.build("Drill", at),
             Command::Tower(at) => self.build("Tower", at),
@@ -177,7 +182,8 @@ fn follow(game: &Match, random: &mut Random) -> Command {
         Command::Move { from, to } => ready.units.contains(&from) && gains(to),
         Command::Rank(at) => ready.units.contains(&at),
         Command::Learn(..) => true,
-        Command::End | Command::Again(..) => false,
+        // The hand does not offer new land for a purchase yet.
+        Command::End | Command::Again(..) | Command::Beyond { .. } => false,
         _ => !ready.bases.is_empty() && dark(&apply(state, command).unwrap().0) <= dark(state),
     });
     if commands.is_empty() { Command::End } else { random.pick(&commands) }
@@ -396,6 +402,10 @@ fn campaign(screen: Screen, levels: &[u32]) {
                     continue;
                 }
                 if count % 40 == 5 {
+                    // What is still in hand has Close in the place of Undo.
+                    if table.play.hand.chosen.is_some() {
+                        table.press("Close");
+                    }
                     table.press("Undo");
                     assert!(*table.game().state() == before, "undo takes {command:?} back");
                     table.give(command);

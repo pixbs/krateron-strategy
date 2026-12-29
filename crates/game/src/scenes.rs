@@ -6,6 +6,7 @@ use kit::bar::{Land, income};
 use kit::character::{self, Character, Mood, Now, Speech, Who};
 use kit::column::{self, State, Top};
 use kit::key::{self, Form, Key, Touch};
+use kit::plate::Told;
 use kit::sprite::{Look, Paint, Sheet, Sprite};
 use kit::store::{Stock, store};
 use kit::{Picture, Tone, motion, plate, text};
@@ -77,6 +78,7 @@ fn all() -> impl Iterator<Item = &'static Scene> {
         play::pause::SCENES,
         play::ending::SCENES,
         play::teach::SCENES,
+        play::lesson::SCENES,
         play::line::SCENES,
         play::talk::SCENES,
         controls::SCENES,
@@ -552,62 +554,99 @@ fn keys(picture: &mut Picture) {
     let half = if upright { [width, height / 2] } else { [width / 2, height] };
     let dark = [width - half[0], height - half[1], half[0], half[1]];
     picture.fill(dark[0], dark[1], dark[2] + 1, dark[3] + 1, Tone::Night);
-    for [left, top] in [[0, 0], [dark[0], dark[1]]] {
+    for ([left, top], dark) in [([0, 0], false), ([dark[0], dark[1]], true)] {
         let left = left + (half[0] - 228) / 2;
         let top = top + (half[1] - 242) / 2;
-        let states = [key::State::Next, key::State::Ready, key::State::Dear];
-        for (y, (state, (sign, word))) in
-            (0..).zip(states.into_iter().zip([("play", "Play"), ("undo", "Undo"), ("hard", "Hard")]))
-        {
-            for (x, touch) in (0..).zip([Touch::None, Touch::Over, Touch::Focus, Touch::Pressed]) {
-                let key = Key { sign, word, state, touch, ..Key::default() };
-                key.draw(picture, [left + x * 58, top + y * 40, 54, 34]);
+        let base = Key { dark, ..Key::default() };
+        let [next, ready, dear] = [key::State::Next, key::State::Ready, key::State::Dear];
+        let mut row = |y: i32, high: i32, keys: &[Key]| {
+            let step = 228 / keys.len() as i32;
+            for (i, key) in (0..).zip(keys) {
+                // A third, a half and most of the way over.
+                let ms = if key.sign == "base" { [50.0, 80.0, 110.0][i as usize % 3] } else { f64::INFINITY };
+                key.appear(picture, [left + i * step, top + y, step - 2, high], ms);
             }
-            let x = left + y * 78;
-            let above = [("key-rank-3", "Rank 3"), ("base", "Base"), ("5", "Size")][y as usize];
-            let key = Key { sign: above.0, word: above.1, form: Form::Above, state, ..Key::default() };
-            key.draw(picture, [x, top + 122, 44, 50]);
-            let bought = [("high-tower", "Tower", 5), ("panels", "Panels", 2), ("drill", "Drill", 3)];
-            let (sign, word, price) = bought[y as usize];
-            let key = Key { sign, word, form: Form::Price(price), state, ..Key::default() };
-            key.draw(picture, [x, top + 180, 73, 50]);
-            // A third, a half and most of the way over.
-            let place = [x + 48, top + 122, 24, 50];
-            motion::flap(picture, place, [50.0, 80.0, 110.0][y as usize], |picture| {
-                Key { sign: above.0, form: Form::Above, state, ..Key::default() }.draw(picture, place);
-            });
-        }
+        };
+        let star = Key { form: Form::Star, ..base };
+        row(
+            0,
+            62,
+            &[
+                Key { word: "Turn", ..star },
+                Key { word: "Back", done: 1.0, ..star },
+                Key { word: "Play", state: next, ..star },
+            ],
+        );
+        row(
+            64,
+            60,
+            &[
+                Key { sign: "before", word: "Before", ..base },
+                Key { sign: "undo", word: "Undo", touch: Touch::Over, ..base },
+                Key { sign: "play", word: "Next", touch: Touch::Pressed, ..base },
+                Key { sign: "sound-off", word: "Sound", state: dear, ..base },
+            ],
+        );
+        let thing = |sign, state| Key { sign, form: Form::Thing, state, ..base };
+        row(
+            126,
+            50,
+            &[
+                thing("key-rank-3", ready),
+                Key { form: Form::Holds(12), ..thing("skills", ready) },
+                thing("panels", next),
+                thing("base", ready),
+                thing("base", ready),
+            ],
+        );
+        let buy = |sign, word, price, state| Key { sign, word, form: Form::Price(price), state, ..base };
+        row(
+            178,
+            64,
+            &[
+                buy("high-tower", "High tower", 5, ready),
+                Key { form: Form::Energy(3), ..buy("twice", "Move again", 3, ready) },
+                buy("panels", "Panels", 2, next),
+                buy("drill", "Drill", 14, dear),
+            ],
+        );
     }
 }
 
-const END: Key =
-    Key { sign: "end", word: "End turn", form: Form::Beside, state: key::State::Ready, touch: Touch::None };
+const END: Key = Key {
+    sign: "",
+    word: "End turn",
+    form: Form::Star,
+    state: key::State::Ready,
+    touch: Touch::None,
+    dark: false,
+    done: 0.0,
+    ms: 0.0,
+    freed: None,
+};
 
-/// Nothing is chosen in a match: five keys, as many as still carry their words on a phone.
+/// Nothing is chosen in a match: four that call, and the skills.
 fn units(picture: &mut Picture, zones: &Zones) {
     picture.tones.fill(Tone::Glacier);
     let words = "Win now, or play on until the whole planet is yours.";
-    let all = places(zones, Main::Match(1), Row::Things(5), words);
+    let told = Told { name: "You can win", words, ..Told::default() };
+    let all = places(zones, Main::Match(1), Row::Things(5), &told);
     END.draw(picture, all.main[0]);
-    let rank = |sign, word| Key { sign, word, form: Form::Above, ..Key::default() };
-    let things = [
-        rank("key-rank-3", "Rank 3"),
-        rank("key-rank-2", "Rank 2"),
-        rank("key-rank-1", "Rank 1"),
-        rank("key-rank-1", "Rank 1"),
-        rank("base", "Base"),
-    ];
+    let thing = |sign| Key { sign, form: Form::Thing, ..Key::default() };
+    let things =
+        [thing("key-rank-3"), thing("key-rank-2"), thing("key-rank-1"), thing("base"), thing("skills")];
     for (key, place) in things.iter().zip(all.row) {
         key.draw(picture, place);
     }
-    plate::tell(picture, all.plate, "You can win", words, &[]);
+    told.draw(picture, all.plate);
 }
 
 /// What an own tile can buy. One is too dear and has just been tapped.
 fn buys(picture: &mut Picture, zones: &Zones) {
     picture.tones.fill(Tone::Glacier);
     let words = "Turns 3 energy into 2 ore a turn.";
-    let all = places(zones, Main::Match(2), Row::Buys(3), words);
+    let told = Told { name: "Drill", words, changes: &[(2, "ore"), (-3, "energy")] };
+    let all = places(zones, Main::Match(2), Row::Buys(3), &told);
     Key { sign: "undo", word: "Undo", ..Key::default() }.draw(picture, all.main[0]);
     END.draw(picture, all.main[1]);
     let buy = |sign, word, price| Key { sign, word, form: Form::Price(price), ..Key::default() };
@@ -620,18 +659,18 @@ fn buys(picture: &mut Picture, zones: &Zones) {
         let aside = if i == 0 { motion::shake(0.0) } else { 0 };
         key.draw(picture, [x + aside, y, width, height]);
     }
-    plate::tell(picture, all.plate, "Drill", words, &[(2, "ore"), (-3, "energy")]);
+    told.draw(picture, all.plate);
 }
 
 /// Three main keys outside a match.
 fn space(picture: &mut Picture, zones: &Zones) {
     picture.tones.fill(Tone::Night);
-    let all = places(zones, Main::Outside(3), Row::None, "");
+    let all = places(zones, Main::Outside(3), Row::None, &Told::default());
     let next = key::State::Next;
     let main = [
-        Key { sign: "again", word: "Again", ..Key::default() },
-        Key { sign: "hard", word: "Hard", ..Key::default() },
-        Key { sign: "map", word: "Map", state: next, ..Key::default() },
+        Key { sign: "again", word: "Again", dark: true, ..Key::default() },
+        Key { sign: "hard", word: "Hard", dark: true, ..Key::default() },
+        Key { word: "Map", form: Form::Star, state: next, dark: true, ..Key::default() },
     ];
     for (key, place) in main.iter().zip(all.main) {
         key.draw(picture, place);
@@ -643,7 +682,7 @@ fn moments(picture: &mut Picture) {
     let mut cells = Cells { picture, x: 0, y: 0, tallest: 0 };
     cells.put(240, 50, |cell| {
         for (i, ms) in [0.0, 40.0, 160.0, 240.0].into_iter().enumerate() {
-            let place = [4 + 58 * i as i32 + motion::shake(ms), 4, 52, 42];
+            let place = [4 + 58 * i as i32 + motion::shake(ms), 2, 52, 46];
             Key { sign: "hard", word: "Hard", state: key::State::Dear, ..Key::default() }.draw(cell, place);
         }
     });

@@ -6,7 +6,6 @@ use super::{Play, hand, line, rival};
 use crate::match_::{Lost, Match, PLAYER};
 use crate::scenes::Scene;
 
-/// Each has its key.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(crate) enum Loss {
     Units,
@@ -86,12 +85,13 @@ const STATE: &str = "red 6 38-42 63\nred rank1 38 39 63\npanels 41\nstore 40 5 7
 mod tests {
     use std::collections::BTreeSet;
 
-    use rules::Event;
+    use rules::{Event, Rank, Side};
 
     use super::*;
     use crate::play::hand::Hand;
     use crate::play::hud::Chosen;
     use crate::play::signs::signs;
+    use crate::play::table::{PHONE, Table};
     use crate::{Game, Input, Screen};
 
     #[test]
@@ -100,7 +100,13 @@ mod tests {
         assert!(open(&game).is_none(), "the rival still moves");
         while game.rival().is_some() {}
         assert_eq!(Loss::ALL.map(|loss| loss.tiles(open(&game).unwrap()).len()), [1, 1, 0]);
-        assert_eq!(line::news(&game), Some(line::Words::new("Unit taken", "Blue's rank 2 took 1 unit.")));
+        assert_eq!(
+            line::news(&game),
+            Some(line::Words::new("You lost", "1 unit and 1 tile. Blue's rank 2 took them."))
+        );
+        let [(at, stood, taker)] = game.lost().taken[..] else { panic!("one tile was taken") };
+        assert_eq!((at, stood.unit.map(|unit| unit.rank)), (game.lost().land[0], Some(Rank::One)));
+        assert_eq!((taker.side, taker.rank), (Side::Blue, Rank::Two));
         let unit = game.answers().useful.units[0];
         let to = game.answers().ways(unit).unwrap().claim[0];
         game.send(Command::Move { from: unit, to }).unwrap();
@@ -108,8 +114,29 @@ mod tests {
     }
 
     #[test]
+    fn a_marked_tile_says_what_stood_there_and_close_brings_the_losses_back() {
+        let mut game = rival::attack(STATE);
+        while game.rival().is_some() {}
+        let at = game.lost().land[0];
+        let mut table = Table::on(PHONE, None, told(game));
+        let says = |table: &Table| table.play.says(table.game()).unwrap();
+        let losses = line::news(table.game()).unwrap();
+        assert_eq!(says(&table), losses);
+        table.tile(at);
+        assert!(format!("{:?}", says(&table)).contains("It took your rank 1."), "{:?}", says(&table));
+        table.press("Close");
+        assert_eq!(says(&table), losses);
+        let unit = table.game().answers().useful.units[0];
+        let to = table.game().answers().ways(unit).unwrap().claim[0];
+        table.tile(unit);
+        assert_ne!(says(&table), losses);
+        table.tile(to);
+        assert_ne!(table.play.says(table.game()), Some(losses));
+    }
+
+    #[test]
     fn a_unit_without_energy_was_not_taken() {
-        assert_eq!(line::news(&starved()), Some(line::Words::new("Unit went dark", "1 unit had no energy.")));
+        assert_eq!(line::news(&starved()), Some(line::Words::new("You lost", "1 unit. It had no energy.")));
     }
 
     fn told_by(game: &Game, words: &str) -> bool {

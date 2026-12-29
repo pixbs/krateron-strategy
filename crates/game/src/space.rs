@@ -112,7 +112,7 @@ impl Space {
         // A name of two rows and a score stand below the lowest planet, one row and a score where there is width.
         let (mut wide, mut high) = (width / 2. - 28., height / 2. - if upright { 66. } else { 48. });
         high = high.min(wide * 1.4);
-        wide = wide.min(high * 2.);
+        wide = wide.min(high * 3.);
         let mut new = Self {
             upright,
             window,

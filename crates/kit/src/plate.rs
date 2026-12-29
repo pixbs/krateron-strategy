@@ -1,11 +1,17 @@
 //! Plates: they carry words, never a button.
 
 use crate::column::{Place, signed};
-use crate::sprite::{Paint, Sheet};
+use crate::sprite::{Paint, Sheet, Sprite};
 use crate::{Picture, Tone, text};
 
 /// From the edge of the plate of somebody who speaks to his words, each way.
 const MARGIN: i32 = 7;
+/// Free on all four sides of the words of a plate.
+pub const FREE: i32 = 12;
+/// Capitals and figures.
+const LETTERS: i32 = 9;
+/// From a name to the numbers behind it.
+const AFTER: i32 = 10;
 
 /// Snow with a line of night around it.
 pub fn plate(picture: &mut Picture, place: Place) {
@@ -30,30 +36,60 @@ pub fn cut(picture: &mut Picture, [x, y, width, height]: Place, tone: Tone, corn
 pub fn bare(picture: &mut Picture, place: Place) {
     let [x, y, width, height] = place;
     cut(picture, [x - 1, y - 1, width + 2, height + 2], Tone::Night, 3);
-    cut(picture, place, Tone::Snow, 2);
+    cut(picture, place, Tone::Snow, 3);
 }
 
-/// How high a plate of this width is that [`tell`]s these words.
+/// How high a plate of this width is with a name and these words.
 pub fn height(words: &str, width: i32) -> i32 {
-    let rows = if words.is_empty() { 0 } else { text::rows(words, width - 20) };
-    29 + rows * text::line_height(false)
+    let rows = if words.is_empty() { 0 } else { text::rows(words, width - 2 * FREE) };
+    2 * FREE + LETTERS + rows * text::line_height(false)
 }
 
 /// A name and the words under it. `changes`: at the right of the name what a purchase changes a turn, each number
-/// with the name of its sign, as `(-1, "energy")`. The plate is as high as [`height`] says.
-pub fn tell(picture: &mut Picture, place: Place, name: &str, words: &str, changes: &[(i32, &str)]) {
-    let [x, y, width, _] = place;
-    bare(picture, place);
-    text::line(picture, name, x + 10, y + 10, false, Tone::Night);
-    let mut left = x + 20 + text::width(name, false);
-    for (number, sign) in changes.iter().filter(|(number, _)| *number != 0) {
-        let (number, sign) = (signed(*number), Sheet::Signs.sprite(sign).expect("the file has this sign"));
-        text::line(picture, &number, left, y + 10, false, Tone::Night);
-        left += text::width(&number, false) + 2;
-        sign.draw(picture, left, y + 14 - sign.height / 2, Paint::default());
-        left += sign.width + 4;
+/// with the name of its sign, as `(-1, "energy")`.
+#[derive(Clone, Copy, Debug, Default)]
+pub struct Told<'a> {
+    pub name: &'a str,
+    pub words: &'a str,
+    pub changes: &'a [(i32, &'a str)],
+}
+
+impl Told<'_> {
+    /// The numbers that change something, each with its sign and how wide both are.
+    fn changes(&self) -> impl Iterator<Item = (String, &'static Sprite, i32)> {
+        self.changes.iter().filter(|(number, _)| *number != 0).map(|(number, sign)| {
+            let (number, sign) =
+                (signed(*number), Sheet::Signs.sprite(sign).expect("the file has this sign"));
+            let wide = text::width(&number, false) + 2 + sign.width;
+            (number, sign, wide)
+        })
     }
-    text::words(picture, words, x + 10, y + 24, width - 20, Tone::Shade);
+
+    /// Width and height of its plate: as wide as its words, and no wider than `most`.
+    pub fn size(&self, most: i32) -> [i32; 2] {
+        let mut wide = text::width(self.name, false);
+        let changes: i32 = self.changes().map(|(.., wide)| wide + 4).sum();
+        wide += if changes > 0 { AFTER + changes - 4 } else { 0 };
+        if !self.words.is_empty() {
+            wide = wide.max(text::widest(self.words, most - 2 * FREE));
+        }
+        let width = (wide + 2 * FREE).min(most);
+        [width, height(self.words, width)]
+    }
+
+    pub fn draw(&self, picture: &mut Picture, place: Place) {
+        let [x, y, width, _] = place;
+        bare(picture, place);
+        let (x, y) = (x + FREE, y + FREE);
+        text::line(picture, self.name, x, y, false, Tone::Night);
+        let mut left = x + text::width(self.name, false) + AFTER;
+        for (number, sign, wide) in self.changes() {
+            text::line(picture, &number, left, y, false, Tone::Night);
+            sign.draw(picture, left + wide - sign.width, y + 4 - sign.height / 2, Paint::default());
+            left += wide + 4;
+        }
+        text::words(picture, self.words, x, y + text::line_height(false), width - 2 * FREE, Tone::Shade);
+    }
 }
 
 /// How many rows a text takes on the plate of [`speech`].
@@ -92,5 +128,21 @@ pub fn beak(picture: &mut Picture, [x, y]: [i32; 2], down: bool) {
                 picture.fill(x + from + i, y - i, 1, 2 * i + 1, tone);
             }
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_plate_is_as_wide_as_its_words() {
+        let told = |words| Told { name: "Drill", words, ..Told::default() };
+        assert_eq!(told("").size(230), [text::width("Drill", false) + 24, 33]);
+        let [short, one] = told("Gives 2 ore a turn.").size(230);
+        assert_eq!([short, one], [text::width("Gives 2 ore a turn.", false) + 24, 47]);
+        let [wide, three] =
+            told("Gives 2 ore a turn, and costs 3 energy as long as it stands there.").size(128);
+        assert!(wide <= 128 && three > one);
     }
 }

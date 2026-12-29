@@ -6,18 +6,16 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::fmt;
 
 use planet::build::world::{Race, Races};
-use rules::{
-    Command, Cover, FREE, Free, GIFTS, Galaxy, Level, Purchase, Side, Skill, State, galaxies, learnable,
-    planets,
-};
+use rules::{Command, FREE, Free, GIFTS, Galaxy, Level, Skill, State, galaxies, planets};
 
 use crate::free::races;
 use crate::match_::{Match, PLAYER, Terms, find, played};
+use crate::play::lesson;
 use crate::score::Score;
 
 pub struct Save {
     pub settings: Settings,
-    /// What the ring has said already, by its word.
+    /// What the ring has said already, by its word, and the lessons that were done.
     pub heard: BTreeSet<String>,
     /// By `Level::id`: the best score, and the best one played hard.
     pub best: BTreeMap<u32, u32>,
@@ -136,6 +134,10 @@ impl Save {
         if before {
             save.take_over();
         }
+        // Before `rules 6` there were no lessons.
+        if rules < 6 {
+            save.heard.extend(lesson::known(&save));
+        }
         save
     }
 
@@ -171,14 +173,11 @@ impl Save {
         let Some(level) = level.or_else(|| Free::of(id).map(Free::level)) else { return };
         if key == "match" {
             // With `rules 4` all planets have other maps: the moves on the old ones do not fit.
-            let moved = rules < 4 && find(&[], id).is_some();
-            if moved {
+            if rules < 4 && find(&[], id).is_some() {
                 terms.races = races(&level);
             }
-            // With `rules 5` these three start gentler.
-            let moved = moved || rules < 5 && !terms.hard && [31, 33, 47].contains(&id);
-            let anew = moved || rules < 2 && had_guard(id, lines) || rules < 3 && had_towers(&level, lines);
-            let lines = if anew { &[] } else { lines };
+            // With `rules 7` a new unit clears spires. Rivals are not in the text and buy otherwise too.
+            let lines = if rules < 7 { &[] } else { lines };
             self.playing = replay(Match::with(&level, terms), lines);
         } else if let Ok(state) = lines.join("\n").replace(GUARD, "").parse() {
             self.won.insert(level.id, state);
@@ -312,21 +311,6 @@ const EIGHT: [(usize, &[(u32, &str)]); 8] = [
 /// A skill of the time before the line `rules`. No level has it any more.
 const GUARD: &str = " guard";
 
-/// Whether somebody had learnt it in this match, or may have: what rivals learn on a free planet is not in the text.
-fn had_guard(id: u32, lines: &[&str]) -> bool {
-    // There one side began with it.
-    [23, 34, 35, 46].contains(&id) || Free::of(id).is_some() || lines.iter().any(|line| line.ends_with(GUARD))
-}
-
-/// Whether a tower stood in this match, or may have: until `rules 3` it did not stop rank 2.
-fn had_towers(level: &Level, lines: &[&str]) -> bool {
-    let first = &level.first;
-    Side::ALL.iter().any(|&side| learnable(first, side).contains(&Skill::Tower))
-        || first.allow.contains(&Purchase::Tower)
-        || first.tiles.iter().any(|tile| matches!(tile.cover, Cover::Tower | Cover::High))
-        || lines.iter().any(|line| line.starts_with("tower"))
-}
-
 /// What stands behind `match`: the number of the level, then how the match began.
 fn terms(head: &str) -> Option<(u32, Terms)> {
     let head = head.replace(GUARD, "");
@@ -377,6 +361,7 @@ fn command(line: &str) -> Option<Command> {
     Some(match words[..] {
         ["move", _, _] => Command::Move { from: at(1)?, to: at(2)? },
         ["unit", _] => Command::Unit(at(1)?),
+        ["unit", _, _] => Command::Beyond { at: at(1)?, base: at(2)? },
         ["rank", _] => Command::Rank(at(1)?),
         ["panels", _] => Command::Panels(at(1)?),
         ["drill", _] => Command::Drill(at(1)?),
@@ -396,7 +381,7 @@ impl fmt::Display for Save {
         writeln!(f, "motion {}", self.settings.motion.map_or("system", word))?;
         writeln!(f, "rival {}", self.settings.rival)?;
         writeln!(f, "free {}", self.free.number())?;
-        writeln!(f, "rules 5")?;
+        writeln!(f, "rules 7")?;
         writeln!(f, "map 2")?;
         if !self.open.is_empty() {
             writeln!(f, "open{}", self.open.iter().map(|id| format!(" {id}")).collect::<String>())?;
@@ -432,6 +417,7 @@ impl fmt::Display for Save {
             match command {
                 Command::Move { from, to } => writeln!(f, "move {from} {to}")?,
                 Command::Unit(at) => writeln!(f, "unit {at}")?,
+                Command::Beyond { base, at } => writeln!(f, "unit {at} {base}")?,
                 Command::Rank(at) => writeln!(f, "rank {at}")?,
                 Command::Panels(at) => writeln!(f, "panels {at}")?,
                 Command::Drill(at) => writeln!(f, "drill {at}")?,
@@ -556,13 +542,15 @@ mod tests {
             assert_eq!(save.best[&31], 90);
             save.playing.unwrap().kept().len()
         };
-        let red = "match 16 found rank2 guard panels";
-        assert_eq!(kept(red, ""), 1, "nobody has learnt it");
-        assert_eq!(kept(red, "learn 0 guard\n"), 0, "learnt by red");
-        assert_eq!(kept("match 23 found rank2", ""), 0, "blue began with it");
-        assert_eq!(kept("rules 2\nmatch 23 found rank2", ""), 1, "a match without Guard");
-        assert_eq!(kept("rules 2\nmatch 4110001", "tower 0\n"), 0, "towers did not stop rank 2");
-        assert_eq!(kept("match 4110001", ""), 0, "a rival may have learnt it");
+        assert_eq!(
+            kept("match 16 found rank2 guard panels", "learn 0 guard\n"),
+            0,
+            "Guard is no skill any more"
+        );
+        for id in [16, 31, 4110001] {
+            assert_eq!(kept(&format!("rules 6\nmatch {id}"), ""), 0, "a new unit left spires standing");
+            assert_eq!(kept(&format!("rules 7\nmatch {id}"), ""), 1);
+        }
     }
 
     #[test]
@@ -580,13 +568,8 @@ mod tests {
             assert!(game.terms().hard && game.terms().found == Some(vec![Skill::Rank2]), "{}", planet.title);
             assert_eq!(game.races(), races(planet), "{}", planet.title);
             assert_eq!((old.best[&31], old.hard[&31], old.found()), (90, 80, vec![Skill::Rank2]));
-            assert_eq!(read(4, planet.id).playing.unwrap().kept().len(), 1, "{}", planet.title);
+            assert_eq!(read(7, planet.id).playing.unwrap().kept().len(), 1, "{}", planet.title);
         }
-        let text = |rules: u32, id: u32| format!("rules {rules}\nmatch {id}\nend\n.\n");
-        let kept = |rules, id| Save::read(&text(rules, id), &[]).playing.unwrap().kept().len();
-        assert_eq!([31, 32, 33, 47].map(|id| kept(4, id)), [0, 1, 0, 0], "three start gentler");
-        assert_eq!([31, 33, 47].map(|id| kept(5, id)), [1; 3]);
-        assert_eq!(read(3, 4110001).playing.unwrap().kept().len(), 1, "free planets are the same");
     }
 
     #[test]

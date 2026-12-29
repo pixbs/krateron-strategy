@@ -5,6 +5,7 @@ use kit::bar::{self, Land};
 use kit::column::{Place, finger, signed};
 use kit::key::{Form, Key, State as Look, Touch as Held};
 use kit::motion::Flaps;
+use kit::plate::Told;
 use kit::sprite::{Paint, Sheet, Sprite};
 use kit::store::{Stock, store};
 use kit::{Picture, Tone, motion};
@@ -14,10 +15,10 @@ use rules::{
 };
 
 use super::hand::{Hand, sells};
-use super::lost::{self, Loss};
+use super::lesson::Leads;
 use super::{Play, skills};
 use crate::match_::{Match, PLAYER, knows_energy};
-use crate::place::{Main, Places, Row, places};
+use crate::place::{Main, Places, Row, THINGS, places};
 use crate::scenes::Scene;
 use crate::{Control, Input, Screen};
 
@@ -87,14 +88,9 @@ impl Zones {
         if self.upright { [8, self.top + 32, self.width - 16] } else { [128, 9, self.width - 260] }
     }
 
-    /// The key Win, away from the end of the turn: below the bar of land, or in the lower left corner.
+    /// The key Win, away from the end of the turn: below the bar of land at the right, or at the left.
     fn win(&self) -> Place {
-        let high = 38.max((44.0 / self.points).ceil() as i32);
-        if self.upright {
-            [8, self.top + 58, self.width - 16, high]
-        } else {
-            [10, self.height - 10.max(self.bottom) - high, 110, high]
-        }
+        if self.upright { [self.width - 60, self.top + 56, 52, 60] } else { [36, 93, 52, 52] }
     }
 
     pub fn sign(&self, name: &str) -> &'static Sprite {
@@ -132,10 +128,12 @@ pub(crate) struct View<'a> {
     pub way: Way,
     /// The keys of this turn as they came, for each keeps its place until the turn ends.
     pub kept: [Option<Press>; MOST],
+    /// Those that lead to the lesson are white.
+    pub leads: Leads,
 }
 
-/// So many keys have a place in the row of a match, lying.
-pub(crate) const MOST: usize = 12;
+/// So many keys have a place in the row of a match, upright.
+pub(crate) const MOST: usize = 6;
 /// Milliseconds a key stands there before it takes a finger: who taps on through a talk, or taps twice, does not
 /// press what he has not seen. For the keys that pay, end a turn or take one back it is twice that.
 const SEEN: f64 = 300.0;
@@ -157,8 +155,6 @@ pub(crate) enum Press {
     Buy(Purchase),
     /// The unit there gets its move back.
     Again(TileId),
-    /// To what was lost.
-    Look(Loss),
     Skills,
 }
 
@@ -191,9 +187,14 @@ impl Stand {
         Self { sign, word: name.into(), form: Form::Beside, look: Look::Ready, name, press, gone: false }
     }
 
-    /// With its sign above the word.
+    /// The main key.
+    fn star(name: &'static str, press: Press) -> Self {
+        Self { form: Form::Star, ..Self::new("", name, press) }
+    }
+
+    /// Its sign alone.
     fn thing(sign: &'static str, word: impl Into<String>, name: &'static str, press: Press) -> Self {
-        Self { word: word.into(), form: Form::Above, ..Self::new(sign, name, press) }
+        Self { word: word.into(), form: Form::Thing, ..Self::new(sign, name, press) }
     }
 
     fn on(&self) -> bool {
@@ -210,19 +211,19 @@ struct Keys {
 }
 
 impl Keys {
-    fn places(&self, zones: &Zones, words: &str) -> Places {
+    fn places(&self, zones: &Zones, told: &Told) -> Places {
         let count = self.row.len() as i32;
         let row = match self.row.first().map(|stand| stand.form) {
             None => Row::None,
-            Some(Form::Above | Form::Holds(_)) => Row::Things(count),
+            Some(Form::Thing | Form::Holds(_)) => Row::Things(count),
             Some(_) => Row::Buys(count),
         };
-        places(zones, Main::Match(self.main.len() as i32), row, words)
+        places(zones, Main::Match(self.main.len() as i32), row, told)
     }
 
     /// Each with its place, the main key first.
     fn laid(&self, zones: &Zones) -> Vec<(&Stand, Place)> {
-        let places = self.places(zones, "");
+        let places = self.places(zones, &Told::default());
         let main = self.main.iter().zip(places.main).rev();
         let win = self.win.iter().map(|stand| (stand, zones.win()));
         main.chain(win).chain(self.row.iter().zip(places.row)).collect()
@@ -325,7 +326,7 @@ impl View<'_> {
         }
     }
 
-    /// Nothing is chosen: all that can act and buy, then what was lost and the way to the skills. `most`: so many
+    /// Nothing is chosen: all that can act and buy, then the way to the skills. `most`: so many
     /// have a place.
     fn things(&self, most: usize) -> Vec<Stand> {
         let useful = &self.game.answers().useful;
@@ -348,23 +349,18 @@ impl View<'_> {
         let mut row: Vec<Stand> = useful.units.iter().map(rank).collect();
         row.extend(useful.bases.iter().map(base));
         row.extend(useful.land.iter().map(land));
-        let mut more = Vec::new();
-        if let Some(lost) = lost::open(self.game) {
-            for loss in Loss::ALL {
-                let (count, [one, many], name) = match loss {
-                    Loss::Units => (lost.units.len(), ["unit", "units"], "Unit lost"),
-                    Loss::Land => (lost.land.len(), ["tile", "tiles"], "Land lost"),
-                    Loss::Bases => (lost.bases.len(), ["base", "bases"], "Base moved"),
-                };
-                let word = format!("-{count} {}", if count == 1 { one } else { many });
-                more.extend((count > 0).then(|| Stand::thing("rubble", word, name, Press::Look(loss))));
-            }
+        let skills = skills::cheapest(self.game).is_some();
+        let most = most - usize::from(skills);
+        // The way to the lesson is there, also where nothing else calls for it.
+        if let Some(Press::Go(at)) = self.leads[0] {
+            let known = row.iter().position(|stand| stand.press == Press::Go(at));
+            let stands = self.game.state().tiles[at].unit.is_some();
+            let lead = known.map(|known| row.remove(known));
+            let lead = lead.unwrap_or_else(|| if stands { rank(&at) } else { land(&at) });
+            row.insert(known.unwrap_or(row.len()).min(most - 1), lead);
         }
-        if skills::cheapest(self.game).is_some() {
-            more.push(Stand::thing("skills", "Skills", "Skills", Press::Skills));
-        }
-        row.truncate(most - more.len());
-        row.extend(more);
+        row.truncate(most);
+        row.extend(skills.then(|| Stand::thing("skills", "Skills", "Skills", Press::Skills)));
         row
     }
 
@@ -400,21 +396,37 @@ impl View<'_> {
         useful.units.is_empty() && useful.bases.is_empty() && useful.land.is_empty()
     }
 
+    /// How much of all that called in this turn is done, from 0 to 1.
+    fn done(&self) -> f64 {
+        let useful = &self.game.answers().useful;
+        let calls =
+            |at: &TileId| [&useful.units, &useful.bases, &useful.land].iter().any(|all| all.contains(at));
+        let kept = self.kept.iter().flatten();
+        let tiles = kept.filter_map(|press| if let Press::Go(at) = press { Some(at) } else { None });
+        let (all, left) = tiles.fold((0, 0), |(all, left), at| (all + 1, left + i32::from(calls(at))));
+        if all == 0 { 0.0 } else { 1.0 - f64::from(left) / f64::from(all) }
+    }
+
     fn keys(&self, zones: &Zones) -> Keys {
         if self.way == Way::Taken || !self.runs() {
             return Keys::default();
         }
         if !self.own_turn() {
-            return Keys { main: vec![Stand::new("twice", "Faster", Press::Faster)], ..Keys::default() };
+            return Keys { main: vec![Stand::star("Faster", Press::Faster)], ..Keys::default() };
         }
-        let row = match self.own() {
+        let mut row = match self.own() {
             Some(chosen) => self.purchases(chosen),
-            None => self.placed(if zones.upright { 7 } else { MOST }),
+            None => self.placed(THINGS[usize::from(zones.upright)] as usize),
         };
         let wins = self.game.answers().forecast.wins;
         let win = wins.then(|| Stand { look: Look::Next, ..Stand::new("win", "Win", Press::Win) });
         let look = if !wins && self.is_done() { Look::Next } else { Look::Ready };
-        let end = Stand { look, ..Stand::new("end", "End turn", Press::End) };
+        if !wins && look == Look::Ready {
+            let leads =
+                |stand: &&mut Stand| stand.on() && !stand.gone && self.leads.contains(&Some(stand.press));
+            row.iter_mut().filter(leads).for_each(|stand| stand.look = Look::Next);
+        }
+        let end = Stand { look, ..Stand::star("End turn", Press::End) };
         let left = match self.chosen {
             Some(_) => Some(Stand::new("close", "Close", Press::Close)),
             None => self.game.can_undo().then(|| Stand::new("undo", "Undo", Press::Undo)),
@@ -423,8 +435,14 @@ impl View<'_> {
     }
 
     /// Where these words stand: above the keys.
-    pub fn plate(&self, zones: &Zones, words: &str) -> Place {
-        self.keys(zones).places(zones, words).plate
+    pub fn plate(&self, zones: &Zones, told: &Told) -> Place {
+        self.keys(zones).places(zones, told).plate
+    }
+
+    /// Left, lower edge and width of what stands above the keys.
+    pub fn low(&self, zones: &Zones) -> [i32; 3] {
+        let [_, y, _, height] = self.plate(zones, &Told::default());
+        [8, y + height, zones.width - 16]
     }
 
     /// Where a finger hits a key.
@@ -436,6 +454,14 @@ impl View<'_> {
             .filter(|(stand, _)| !stand.gone)
             .map(|(stand, place)| (stand.press, place))
             .collect()
+    }
+
+    /// The keys that are white.
+    #[cfg(test)]
+    pub fn white(&self, zones: &Zones) -> Vec<Press> {
+        let keys = self.keys(zones);
+        let all = keys.main.into_iter().chain(keys.win).chain(keys.row);
+        all.filter(|stand| stand.look == Look::Next).map(|stand| stand.press).collect()
     }
 
     fn draw_goal(&self, picture: &mut Picture, zones: &Zones) {
@@ -536,6 +562,10 @@ pub(crate) struct Hud {
     pub comes: Option<(TileId, i32)>,
     /// A key that shakes, and for how many milliseconds.
     shaken: Option<(Press, f64)>,
+    /// A key that was let go swings back.
+    freed: Option<(Press, f64)>,
+    /// Less motion: nothing beats.
+    still: bool,
     flaps: Flaps<Option<Press>>,
     /// The keys that stand there, and since when.
     since: Vec<(Press, f64)>,
@@ -572,7 +602,10 @@ impl Hud {
         let fresh = self.since.iter().any(|(press, _)| self.is_fresh(*press));
         self.flaps.turn(self.now, still, wanted);
         self.shaken = self.shaken.map(|(press, ms)| (press, ms + seconds * 1000.0)).filter(|s| s.1 < 240.0);
-        self.flaps.moves(self.now) || self.shaken.is_some() || fresh
+        self.still = still;
+        self.freed = self.freed.map(|(press, ms)| (press, ms + seconds * 1000.0));
+        self.freed.take_if(|(_, ms)| still || *ms >= motion::SWING);
+        self.flaps.moves(self.now) || self.shaken.is_some() || self.freed.is_some() || fresh
     }
 
     /// Nobody can have seen this key yet.
@@ -612,11 +645,13 @@ impl Hud {
                 () => Held::Over,
             };
             let Stand { sign, form, look, .. } = *stand;
-            let key = Key { sign, word: &stand.word, form, state: look, touch };
+            let freed = self.freed.filter(|(press, _)| *press == stand.press).map(|(_, ms)| ms);
+            let (ms, done) = (if self.still { 0.0 } else { self.now }, view.done());
+            let key = Key { sign, word: &stand.word, form, state: look, touch, done, ms, freed, dark: false };
             let aside = self.shaken.filter(|(press, _)| *press == stand.press);
             let place = [x + aside.map_or(0, |(_, ms)| motion::shake(ms)), y, width, height];
             let ms = self.flaps.ms(number(i, &keys), self.now);
-            motion::flap(picture, place, ms, |picture| key.draw(picture, place));
+            key.appear(picture, place, ms);
         }
     }
 
@@ -670,7 +705,10 @@ impl Hud {
                 Some((finger, press, _)) if finger == id => {
                     self.held = None;
                     match under(x, y).filter(|(now, _)| *now == press) {
-                        Some((_, true)) => Touch::Tap(press),
+                        Some((_, true)) => {
+                            self.freed = Some((press, 0.0));
+                            Touch::Tap(press)
+                        }
                         Some((_, false)) => {
                             self.shaken = Some((press, 0.0));
                             Touch::Held
@@ -733,7 +771,11 @@ fn under(view: &View, zones: &Zones, (x, y): (i32, i32)) -> Option<(Press, bool)
         (left..left + width).contains(&x) && (top..top + height).contains(&y)
     };
     let keys = view.keys(zones);
-    let key = keys.laid(zones).into_iter().find(|(stand, place)| !stand.gone && inside(*place));
+    // On an arc the corners of two places lie over each other.
+    let far =
+        |[left, top, width, height]: Place| (2 * (x - left) - width).pow(2) + (2 * (y - top) - height).pow(2);
+    let hit = keys.laid(zones).into_iter().filter(|(stand, place)| !stand.gone && inside(*place));
+    let key = hit.min_by_key(|(_, place)| far(*place));
     let pause = (view.runs() && inside(finger(pause(zones), zones.points))).then_some((Press::Pause, true));
     key.map(|(stand, _)| (stand.press, stand.on())).or(pause)
 }
@@ -801,6 +843,7 @@ mod tests {
     use rules::{Cover, planets};
 
     use super::*;
+    use crate::play::rival;
     use crate::play::stage::{Room, Stage};
     use crate::play::table::Table;
 
@@ -865,7 +908,14 @@ mod tests {
     fn a_tap_says_what_it_asks_for() {
         let more = "red 39\ntower 6\nallow unit rank2 rank3 panels drill tower high";
         let game = game(&red_and_blue("12 7", READY, more).replace("panels 6\n", ""), Some(38));
-        let view = |chosen| View { game: &game, chosen, buying: None, way: Way::Open, kept: [None; MOST] };
+        let view = |chosen| View {
+            game: &game,
+            chosen,
+            buying: None,
+            way: Way::Open,
+            kept: [None; MOST],
+            leads: [None; 2],
+        };
         let (nothing, view, land, tower) = (
             view(None),
             view(Some(Chosen::Tile(40))),
@@ -905,6 +955,7 @@ mod tests {
                 buying: None,
                 way: Way::Open,
                 kept: [None; MOST],
+                leads: [None; 2],
             };
             let controls = Hud::default().controls(&view, &Zones::new(&PHONE));
             let first = |control: Control| control.name.split(' ').next().unwrap().to_owned();
@@ -928,10 +979,30 @@ mod tests {
     }
 
     #[test]
+    fn after_a_loss_too_each_key_of_the_row_does_something() {
+        let mut game = rival::attack("red 6 38-42 63\nred rank1 38 39 63\npanels 41\nstore 40 5 7");
+        while game.rival().is_some() {}
+        assert!(!game.lost().units.is_empty() && !game.lost().land.is_empty());
+        let row = Hand::default().view(&game).keys(&Zones::new(&PHONE)).row;
+        let useful = &game.answers().useful;
+        let acts =
+            |at: &TileId| [&useful.units, &useful.bases, &useful.land].iter().any(|all| all.contains(at));
+        assert!(!row.is_empty());
+        assert!(row.iter().all(|stand| matches!(stand.press, Press::Go(at) if acts(&at))));
+    }
+
+    #[test]
     fn the_end_of_the_turn_is_the_next_step_when_nothing_is_left() {
         let look = |ore: i32, units: &str| {
             let game = game(&red_and_blue(&format!("{ore} 7"), units, "allow unit"), None);
-            let view = View { game: &game, chosen: None, buying: None, way: Way::Open, kept: [None; MOST] };
+            let view = View {
+                game: &game,
+                chosen: None,
+                buying: None,
+                way: Way::Open,
+                kept: [None; MOST],
+                leads: [None; 2],
+            };
             let keys = view.keys(&Zones::new(&PHONE));
             (keys.row.len(), keys.main.last().unwrap().look)
         };

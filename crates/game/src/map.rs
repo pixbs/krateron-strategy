@@ -1,5 +1,6 @@
 //! The map: the galaxies of the campaign in one space, seen from three distances, and what each planet gives.
 
+use kit::plate::Told;
 use kit::sprite::{Paint, Sheet, Sprite};
 use kit::{Picture, Tone, column, key, motion, text};
 use rules::{Cover, Galaxy, Level, State, Tile, TileId, galaxies, neighbours, planets};
@@ -317,13 +318,13 @@ impl Map {
 
     /// Left, top, width and height of the words about what is seen.
     fn plate(zones: &Zones) -> [i32; 4] {
-        let [x, y, width, _] = places(zones, Main::Outside(1), Row::None, "").main[0];
+        let [_, y, ..] = places(zones, Main::Outside(1), Row::None, &Told::default()).main[0];
         if zones.upright {
             // A narrow phone breaks the words of a planet once more.
-            let high = if width < 236 { 62 } else { 48 };
-            [x + 4, y - 6 - high, width - 8, high]
+            let high = if zones.width < 252 { 62 } else { 48 };
+            [12, y - 10 - high, zones.width - 24, high]
         } else {
-            [x, 34, width, 90]
+            [zones.width - 120, 34, 110, 90]
         }
     }
 
@@ -357,7 +358,7 @@ impl Map {
             _ => {
                 let keys = self.keys();
                 let at = keys.iter().position(|(key, ..)| *key == item);
-                let all = places(zones, Main::Outside(keys.len() as i32), Row::None, "").main;
+                let all = places(zones, Main::Outside(keys.len() as i32), Row::None, &Told::default()).main;
                 at.map_or([0; 4], |at| all[at])
             }
         }
@@ -609,7 +610,7 @@ impl Map {
             let name = &world.level.title;
             // Two short rows have more room between the edges of a phone.
             let (first, second) =
-                if space.is_upright() { text::broken(name, 70, false) } else { (&name[..], None) };
+                if space.is_upright() { text::broken(name, 60, false) } else { (&name[..], None) };
             let names = [Some(first), second].into_iter().flatten().map(|name| (name.to_string(), tone));
             let score = world.score.map(|score| (score.to_string(), quiet));
             let far = space.size(planet) as i32 + if is_final(world.level) { 10 } else { 7 };
@@ -831,7 +832,7 @@ impl Map {
         let keys = self.keys();
         let count = keys.len();
         let now = self.time * 1000.;
-        let all = places(zones, Main::Outside(count as i32), Row::None, "").main;
+        let all = places(zones, Main::Outside(count as i32), Row::None, &Told::default()).main;
         for (i, ((item, sign, word), place)) in keys.into_iter().zip(all).enumerate() {
             let pressed =
                 self.finger.as_ref().is_some_and(|(finger, held, _)| !finger.drags && *held == Some(item));
@@ -842,9 +843,10 @@ impl Map {
             };
             let is_main = i + 1 == count;
             let state = if is_main { key::State::Next } else { key::State::Ready };
-            let key = key::Key { sign, word, state, touch, ..key::Key::default() };
+            let form = if is_main { key::Form::Star } else { key::Form::Beside };
+            let key = key::Key { sign, word, form, state, touch, dark: true, ms: now, ..key::Key::default() };
             let ms = self.flaps.ms(count - 1 - i, now);
-            motion::flap(picture, place, ms, |picture| key.draw(picture, place));
+            key.appear(picture, place, ms);
         }
     }
 
@@ -1033,7 +1035,7 @@ impl Place for Map {
                 self.draw(picture, shared, &zones, &space);
             }
             let fresh = shared.stale || moves;
-            return Frame { fresh, next: moves.then_some(0.), go: self.go.take() };
+            return Frame { fresh, next: self.pause.next(still), go: self.go.take() };
         }
         let moves = self.step(ms, still, &space);
         let now = self.time * 1000.;
@@ -1084,7 +1086,7 @@ impl Place for Map {
 
     fn said(&self, shared: &Shared) -> Vec<String> {
         if self.pause.is_open() {
-            return self.pause.said(shared, &Zones::new(&shared.screen));
+            return self.pause.said(shared);
         }
         let thing = match self.at {
             At::Galaxies => Item::Galaxy(self.galaxy),
@@ -1405,7 +1407,7 @@ mod tests {
             let (mut map, ..) = begin(shown(0, 0), screen, Map::far);
             let zones = Zones::new(&screen);
             let [_, y, width, high] = Map::plate(&zones);
-            let main = places(&zones, Main::Outside(3), Row::None, "").main;
+            let main = places(&zones, Main::Outside(3), Row::None, &Told::default()).main;
             for (planet, at) in (0..planets().len()).map(|planet| (planet, At::Planet(planet))) {
                 map.at = at;
                 for words in [planets()[planet].card.clone().unwrap_or_default(), map.about()[1].clone()] {

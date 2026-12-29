@@ -59,7 +59,7 @@ How they are drawn: `docs/interface.md`, "Marks on the ground". Picture: [phone]
 | A rival's thing tapped | Its lines and the tiles it can reach in his colour, all else dark. Own units it can take show a target | Its name, and which rank takes it. If a unit of the player has that rank but cannot do it now: that it is too far away or done |
 | The rival's turn | The camera goes to each move. A line from start to end. Changed tiles flash once | The rival's colour owns the edge of the screen. The only key is Faster. 8 seconds at most |
 | The match begins | | After the ring has spoken the line says the goal and how far one is, until the first tap |
-| Something was lost | It breaks apart. A mark stays until the player acts. The tiles a rival took have a wide border in his colour until the first tap | At most three keys: units, land, base moved. A tap goes there and the line says what it was. Units that are gone are said at once, without a tap: who took them and with which rank, or that they had no energy |
+| Something was lost | It breaks apart. A mark stays until the player acts. The tiles a rival took have a wide border in his colour until the first tap | No key. The plate says at once what is gone, who took it and with which rank, and which units had no energy. If a rival wins soon or the land is cut, that comes first, the losses with the next tap. They stay until the first own action. A tap on a marked tile says what stood there and who took it |
 | A rival holds enough land | | A flag in his colour hangs from the bar, counted from his end, with his turns beside it, for as long as he holds it. The ring says each turn how many are left. In free play the line does |
 | The player holds enough land | | The line: hold it for 2 more turns. The first time the ring explains the signs behind the flag |
 | A base founds itself | It rises from the ground, stones lie on its way | The line says why, and whether it is good or bad: his base fell, his land is cut in two, yours is |
@@ -347,6 +347,29 @@ The advice at a loss is the same everywhere. The first line that fits:
 | 5 ore or more were left | You kept your ore. In the store it does nothing. |
 | else | They were faster. Look at the whole planet and take the empty side first. |
 
+### The lessons
+
+A new thing shows itself at work until the player has done it once: a small scene that plays, its name, one or two short sentences, `New` above it. It stands where the plate stands, lying at the lower left. `crates/game/src/play/lesson.rs`.
+
+- It comes when the thing can be done for the first time, after the ring has spoken. It stays until it was done, over turns and matches too, then never again: `did-<name>` in `Save::heard`. What was done by oneself needs no lesson.
+- One at a time, in the order below. One that cannot be done in the next turn makes room for one that can.
+- The key that leads there is white, step by step: `Build`, then `Panels`. Win and End turn go first. `Build` is there for a lesson also while a base can buy.
+- Something is chosen, a tap has an answer, or the match can be won: that goes first, then the lesson is back.
+- A save from before the lessons knows what its won planets give or teach.
+- On the planets of the map and in free play. Less motion: the scene stands at its last moment.
+
+| Lesson | Comes when | Goes when | Scene |
+|---|---|---|---|
+| Land | on First steps | a tile was taken | page Land |
+| Unit | a base can buy one | one was bought | a base sells a unit |
+| Energy | a unit will go dark | a turn ended with none gone dark | page Energy |
+| Skills | there is ore for the first one | one was learnt | page Skills |
+| Rank 2, Rank 3 | learnt, and there is ore | a unit was raised | its skill |
+| Bases | rank 2 reaches a rival's base | one was taken | page Bases |
+| Panels, Drill, Tower, High tower | learnt, there is ore, and a tile without a unit | one was built | its skill |
+| Harvest, Crossing, Again | learnt, and it can be done | it was done | its skill |
+| Deep drill | learnt, and a drill works | the turn ended | its skill |
+
 ## Score and coins
 
 Shown when a planet is won: [phone](interface/win-phone.png), [desktop](interface/win-desktop.png). The rules: `docs/rules.md`, R-STAT-03 and 04.
@@ -408,7 +431,7 @@ Seven songs, one at a time, without an end: `crates/game/src/music.rs`.
 
 ## The guide
 
-In the pause, and from the map. One page for each thing: a small real scene that moves, a name, two or three lines. Picture: [phone](interface/guide-phone.png), [desktop](interface/guide-desktop.png). A page is there from the moment its thing was met.
+In the pause, and from the map. One page for each thing: a small real scene that moves, a name, two or three lines. Picture: [phone](interface/guide-phone.png), [desktop](interface/guide-desktop.png). A page is there from the moment its thing was met. Behind them stands one for each skill that was found: its scene, its name and the line of the planet that gives it.
 
 | Page | Text | From |
 |---|---|---|

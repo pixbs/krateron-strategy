@@ -6,7 +6,7 @@ use std::collections::VecDeque;
 use planet::build::world::{Race, Races};
 use rivals::Mind;
 use rules::{
-    Command, Cover, Event, Forecast, Level, Purchase, Rank, Realm, Refusal, Rival, Side, Skill, State,
+    Command, Cover, Event, Forecast, Level, Purchase, Rank, Realm, Refusal, Rival, Side, Skill, State, Tile,
     TileId, Unit, Useful, apply, forecast, go_on, is_whole, learnable, living, needs, planets, price, range,
     reach, realms, useful,
 };
@@ -84,8 +84,8 @@ pub struct Lost {
     pub units: Vec<TileId>,
     /// Those of them that went dark.
     pub dark: Vec<TileId>,
-    /// Who took each of the others.
-    pub takers: Vec<Unit>,
+    /// Each tile that a rival took, what stood there, and his unit.
+    pub taken: Vec<(TileId, Tile, Unit)>,
     pub land: Vec<TileId>,
     /// From where to where.
     pub bases: Vec<(TileId, TileId)>,
@@ -420,7 +420,6 @@ impl Match {
 
 impl Tally {
     fn add(&mut self, command: Command, events: &[Event], before: &State) {
-        self.bought[before.side as usize] += u32::from(matches!(command, Command::Unit(_)));
         if before.side == PLAYER && command == Command::End {
             self.turns += 1;
             let own = before.stores.iter().filter(|(at, _)| before.tiles[**at].side == Some(PLAYER));
@@ -430,6 +429,7 @@ impl Tally {
             match event {
                 Event::BaseTaken { side: PLAYER, .. } => self.bases += 1,
                 Event::Dark { unit, .. } if unit.side == PLAYER => self.dark += 1,
+                Event::Made { what: Purchase::Unit, side, .. } => self.bought[*side as usize] += 1,
                 _ => {}
             }
         }
@@ -445,7 +445,9 @@ impl Lost {
         for event in events {
             match event {
                 Event::Dark { at, unit } if unit.side == PLAYER => self.dark.push(*at),
-                Event::Taken { unit, .. } if unit.side == PLAYER => self.takers.extend(taker),
+                Event::Claimed { at, before: Some(PLAYER), .. } => {
+                    self.taken.extend(taker.map(|taker| (*at, before.tiles[*at], taker)));
+                }
                 _ => {}
             }
             match *event {

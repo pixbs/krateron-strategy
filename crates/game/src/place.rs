@@ -1,8 +1,11 @@
 //! The places of the game, one at a time on the screen, and what they share.
 
-use kit::{Picture, Tone, plate};
+use std::f64::consts::PI;
+
+use kit::plate::Told;
+use kit::{Picture, Tone, key};
 use planet::Frame as Space;
-use rules::{FREE, Free, Level, campaign};
+use rules::{FREE, Free, Level, Skill, campaign};
 
 use crate::match_::Match;
 use crate::play::hud::Zones;
@@ -139,8 +142,8 @@ pub(crate) enum Go {
     },
     /// The match that was left.
     Left,
-    /// The guide. The place it was opened from waits as it is.
-    Guide,
+    /// The guide, at the page of a skill or at the newest one. The place it was opened from waits as it is.
+    Guide(Option<Skill>),
     /// To the place that waits.
     Back,
 }
@@ -157,112 +160,147 @@ pub(crate) fn open(go: Go, shared: &Shared) -> Box<dyn Place> {
         Go::Far => Box::new(map::Map::far(shared)),
         Go::Play { level, hard } => Box::new(play::Play::start(level, hard)),
         Go::Left => Box::new(play::Play::left()),
-        Go::Guide => Box::new(guide::Guide::default()),
+        Go::Guide(thing) => Box::new(guide::Guide::at(thing)),
     }
 }
 
-/// How many main keys there are. In a lying picture they stand side by side in a match, elsewhere one above the other.
+/// How many main keys there are: the star, and up to two hexagons beside it. In a match a lying picture keeps its lower
+/// left corner for the plate, and the hexagon stands above the row.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(crate) enum Main {
     Match(i32),
     Outside(i32),
 }
 
-/// What stands in the row above the main keys.
+/// What stands above the main keys.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(crate) enum Row {
     None,
-    /// So many units, bases or things. No more than seven of them have a place upright, twelve lying.
+    /// So many units and bases, `Form::Thing`. No more than [`THINGS`] have a place.
     Things(i32),
-    /// So many things that can be bought.
+    /// So many things that can be bought, `Form::Price`.
     Buys(i32),
+    /// So many hexagons with their word, `Form::Beside`: settings, figures.
+    Comb(i32),
 }
+
+/// So many things have a place in a row, lying and upright.
+pub(crate) const THINGS: [i32; 2] = [5, 6];
 
 /// Where keys and plate stand: left, top, width, height in pixels of the picture.
 #[derive(Clone, Debug)]
 pub(crate) struct Places {
-    /// The last one is the main key.
+    /// The last one is the star.
     pub main: Vec<[i32; 4]>,
     pub row: Vec<[i32; 4]>,
     pub plate: [i32; 4],
 }
 
-/// The places on the screen of a match and of space: `art/source/interface/README.md`, "Places". `words`: those on the
-/// plate, under the name. They never move a key.
-pub(crate) fn places(zones: &Zones, main: Main, row: Row, words: &str) -> Places {
-    const APART: i32 = 6;
+/// The places on the screen of a match and of space: `docs/interface.md`, "Zones". `told`: what stands on the plate. It
+/// never moves a key.
+pub(crate) fn places(zones: &Zones, main: Main, row: Row, told: &Told) -> Places {
+    let Zones { width, height, upright, .. } = *zones;
     // What a finger needs.
     let least = (44.0 / zones.points).ceil() as i32;
-    // One of so many keys side by side. They come nearer together before they are too small for a finger.
-    let beside = |[x, y, width, high]: [i32; 4], count: i32, i: i32| {
-        let apart = (2..=APART).rev().find(|apart| (width + apart) / count - apart >= least).unwrap_or(2);
-        let left = |i| (width + apart) * i / count;
-        [x + left(i), y, left(i + 1) - apart - left(i), high]
+    let around = |x: i32, y: i32, wide: i32, high: i32| [x - wide / 2, y - high / 2, wide, high];
+    // One with its word below, by the middle of the hexagon. `apart`: from it to the next one.
+    let radius = if upright { 23 } else { 19 };
+    let named = |x: i32, y: i32, apart: i32| {
+        [x - (apart - 2) / 2, y - radius, apart - 2, (2 * radius + key::BELOW).max(least)]
     };
-    // The main key at the right, what else can be done at its left.
-    let line = |[x, y, width, high]: [i32; 4], count: i32, side: i32| -> Vec<_> {
-        let step = side + APART;
-        let place = |i| if i < count - 1 { side } else { width - (count - 1) * step };
-        (0..count).map(|i| [x + i * step, y, place(i), high]).collect()
-    };
-    if zones.upright {
-        let (x, width) = (8, zones.width - 16);
-        let (main_high, row_high) = if zones.low() { (34, 40) } else { (42, 50) };
-        let high = main_high.max(least);
-        let y = zones.height - zones.bottom - 8 - high;
-        let (Main::Match(count) | Main::Outside(count)) = main;
-        let side = if count > 2 { 60 } else { 80 };
-        let (count_row, across) = match row {
-            Row::None => (0, 1),
-            Row::Things(count) => (count.min(7), count.clamp(4, 7)),
-            Row::Buys(count) => (count, count.max(2)),
-        };
-        let row_high = row_high.max(least);
-        let row_y = y - APART - row_high;
-        let above = if count_row > 0 { row_y } else { y };
-        let plate = plate::height(words, width);
-        return Places {
-            main: line([x, y, width, high], count, side.max(least)),
-            row: (0..count_row).map(|i| beside([x, row_y, width, row_high], across, i)).collect(),
-            plate: [x, above - APART - plate, width, plate],
-        };
-    }
+    let (Main::Match(count) | Main::Outside(count)) = main;
+    let in_match = matches!(main, Main::Match(_));
+    // Nothing lies under the bar at the lower edge of a phone.
+    let low = height - (zones.bottom - 20).max(0);
+    let mut keys: Vec<_> = (0..count - 1)
+        .map(|i| match i {
+            _ if !upright && in_match => named(width - 54, low - 196 - 2 * (least - 36).max(0), 54),
+            _ if !upright => named(width - 54, low - 106 - i * 60, 54),
+            0 => named(34, low - 62, 54),
+            _ => named(width - 34, low - 62, 54),
+        })
+        .collect();
+    let star = if upright { [62, low - 92, width - 124, 62] } else { [width - 100, low - 71, 92, 44] };
+    keys.push(star);
 
-    let (width, right) = (110, zones.width - 10);
-    let (x, high) = (right - width, 38.max(least));
-    let y = zones.height - 10.max(zones.bottom) - high;
-    let main = match main {
-        Main::Match(count) => line([x, y, width, high], count, 34.max(least)),
-        Main::Outside(count) => {
-            (1..=count).rev().map(|i| [x, y - (i - 1) * (high + APART), width, high]).collect()
+    // The middle of one of so many side by side.
+    let aside = |i: i32, count: i32, step: i32| (2 * i - count + 1) * step / 2;
+    let row: Vec<_> = match row {
+        Row::None => Vec::new(),
+        Row::Things(count) | Row::Buys(count) => {
+            let buys = matches!(row, Row::Buys(_));
+            let [most, _] = THINGS;
+            let count = if buys { count } else { count.min(THINGS[usize::from(upright)]) };
+            let (radius, step) = match () {
+                () if buys => (32, 61),
+                () if count > most || !upright && count == most => (21, 39),
+                () => (25, 47),
+            };
+            // Where a finger needs more, the arc is wider.
+            let more = (least + 2 - step).max(0);
+            let (high, step) = ((2 * radius).max(least), step + more);
+            let place = |i| {
+                let far = aside(i, count, step);
+                if upright {
+                    // It bends down a little to both sides.
+                    let y = low - if buys { 124 } else { 120 } + far * far / 1400;
+                    return around(width / 2 + far, y, (step - 2).min(high), high);
+                }
+                // On an arc around the lower right corner.
+                let round = f64::from(135 + radius + 3 * more);
+                // Three to buy leave the upper end to Undo.
+                let middle = if buys && count > 2 { 0.75 } else { 0.83 };
+                let angle = middle - PI + f64::from(far) / round;
+                let [x, y] = [angle.cos() * round, angle.sin() * round].map(|far| far.round() as i32);
+                around(width + 6 + x, low + 22 + y, (step - 2).min(high), high)
+            };
+            (0..count).map(place).collect()
+        }
+        Row::Comb(count) => {
+            // Lying in pairs above the star, or where keys stand there at their left.
+            let across = match () {
+                () if upright && count > 4 => (count + 1) / 2,
+                () if upright => count,
+                () if keys.len() > 1 && count > 6 => 3,
+                // In pairs, if they fit one above the other.
+                () if low - 125 - (count - 1) / 2 * 54 < 2 => 3,
+                () => 2,
+            };
+            let lines = (count + across - 1) / across;
+            // Figures have no word: they stand nearer.
+            let step = if !upright && count > 6 { 46 } else { 56.min((width - 14) / across) };
+            let place = |i| {
+                let (line, at) = (i / across, i % across);
+                let far = aside(at, across.min(count - line * across), step);
+                if upright {
+                    return named(width / 2 + far, low - 140 - (lines - 1 - line) * 66, step);
+                }
+                let (x, y) = match keys.len() {
+                    1 => ((width - 54).min(width - 1 - across * 28), low - 106),
+                    _ => (width - 104 - across * step / 2, low - 44),
+                };
+                named(x + far, y - (lines - 1 - line) * 54, step)
+            };
+            (0..count).map(place).collect()
         }
     };
-    let row_high = 36.max(least);
-    let tall = |lines: i32| lines * (row_high + 4) - 4;
-    let (count, across) = match row {
-        Row::None => (0, 1),
-        Row::Things(count) => (count.min(12), if count > 6 { 4 } else { 2 }),
-        // As a list, where it leaves the plate two lines of words.
-        Row::Buys(count) => (count, if y - APART - tall(count) < 100 { 2 } else { 1 }),
-    };
-    // Four beside each other are wider than the main key where a finger needs it.
-    let wide = width.max(across * (least + 4) - 4);
-    let row_y = 128.min(y - APART - tall((count + across - 1) / across));
-    let place =
-        |i| beside([right - wide, row_y + i / across * (row_high + 4), wide, row_high], across, i % across);
-    // More words than fit above the row make the plate wider, not higher.
-    let floor = if count > 0 { row_y } else { main_top(&main) } - APART;
-    let wide = (width..zones.width / 2).step_by(8).find(|wide| 34 + plate::height(words, *wide) <= floor);
-    let wide = wide.unwrap_or(zones.width / 2);
-    Places {
-        row: (0..count).map(place).collect(),
-        plate: [right - wide, 34, wide, plate::height(words, wide)],
-        main,
-    }
-}
 
-fn main_top(main: &[[i32; 4]]) -> i32 {
-    main.iter().map(|[_, y, ..]| *y).min().unwrap_or(i32::MAX)
+    let top = |places: &[[i32; 4]]| places.iter().map(|[_, y, ..]| *y).min();
+    let plate = if upright {
+        let [wide, high] = told.size(width - 28);
+        [(width - wide) / 2, top(&row).unwrap_or(star[1] - 10) - 8 - high, wide, high]
+    } else if in_match {
+        let [wide, high] = told.size(128);
+        [12, height - 12.max(zones.bottom) - high, wide, high]
+    } else {
+        // Beside the keys, where they leave it no room above them.
+        let [wide, high] = told.size(142);
+        let all = || row.iter().chain(&keys);
+        let is_free = all().all(|[_, y, ..]| 12 + high <= *y);
+        let right = if is_free { width - 34 } else { all().map(|[x, ..]| x - 8).min().unwrap_or(width) };
+        [right - wide, 8, wide, high]
+    };
+    Places { main: keys, row, plate }
 }
 
 /// The picture of a planet that is seen whole, with a third more above it for what stands there.
@@ -354,21 +392,32 @@ mod tests {
             (1440, 900, 1.0, 0.0, 0.0),
         ] {
             let zones = Zones::new(&Screen { width, height, density, covered: [top, 0.0, bottom, 0.0] });
-            let rows = (1..=9).map(Row::Things).chain((1..=4).map(Row::Buys)).chain([Row::None]);
+            let told = Told { name: "You can win", words: long, ..Told::default() };
+            let rows = (1..=9).map(Row::Things).chain((1..=3).map(Row::Buys)).chain([Row::None]);
+            let combs = [Main::Match(1), Main::Outside(1), Main::Outside(3)].into_iter();
+            let combs = combs.flat_map(|main| [4, 6, 7, 10].map(|count| (main, Row::Comb(count))));
             for (main, row) in [Main::Match(2), Main::Match(1)]
                 .into_iter()
                 .flat_map(|main| rows.clone().map(move |row| (main, row)))
                 .chain([(Main::Outside(3), Row::None)])
+                .chain(combs)
             {
-                let Places { main: keys, row: more, plate } = places(&zones, main, row, long);
+                let Places { main: keys, row: more, plate } = places(&zones, main, row, &told);
                 let all: Vec<_> = keys.into_iter().chain(more).collect();
                 let name = format!("{width} x {height}, {main:?}, {row:?}: {all:?}, {plate:?}");
                 for (i, &[x, y, wide, high]) in all.iter().enumerate() {
                     assert!(wide.min(high) as f32 * zones.points >= 44.0, "too small: {name}");
-                    assert!(x >= 8 && x + wide <= zones.width - 8 && y + high <= zones.height - 8, "{name}");
+                    assert!(x >= 1 && x + wide < zones.width && y + high <= zones.height - 6, "{name}");
                     for &[u, v, w, h] in all[..i].iter().chain([&plate]) {
-                        let apart =
-                            u >= x + wide + 2 || x >= u + w + 2 || v >= y + high + 2 || y >= v + h + 2;
+                        // On an arc only the empty corners of two places lie over each other.
+                        let far =
+                            f64::from(2 * u + w - 2 * x - wide).hypot(f64::from(2 * v + h - 2 * y - high));
+                        let apart = u >= x + wide + 2
+                            || x >= u + w + 2
+                            || v >= y + high + 2
+                            || y >= v + h + 2
+                            || matches!(row, Row::Things(_) | Row::Buys(_))
+                                && far >= 1.7 * f64::from(high.min(h));
                         assert!(apart, "one over the other: {name}");
                     }
                 }

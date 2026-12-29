@@ -3,15 +3,19 @@
 use std::cmp::Reverse;
 
 use kit::column;
-use kit::key::{Key as Cap, State, Touch};
+use kit::key::{Form, Key as Cap, State, Touch};
+use kit::plate::{FREE, Told};
 use kit::{Picture, Tone, plate, text};
+use rules::Skill;
 
 use crate::match_::find;
 use crate::place::{Frame, Go, Main, Place, Row, Shared, places};
+use crate::play::ending::gift;
 use crate::play::hud::Zones;
 use crate::save::Save;
 use crate::scenes::Scene;
 use crate::shown::Shown;
+use crate::space::{Camera, draw_stars};
 use crate::{Control, Input, Key, Sound};
 
 struct Page {
@@ -71,7 +75,23 @@ const PAGES: [Page; 8] = [
     },
 ];
 
-/// The pages whose thing was met. Those of the first planet are always there.
+/// So many pages there are at most: behind [`PAGES`] one for each skill.
+const ALL: usize = PAGES.len() + Skill::ALL.len();
+
+/// The skill a page is about.
+fn skill(page: usize) -> Option<Skill> {
+    page.checked_sub(PAGES.len()).map(|skill| Skill::ALL[skill])
+}
+
+/// The name of a page and its words.
+fn words(page: usize) -> (&'static str, &'static str) {
+    match skill(page) {
+        Some(skill) => gift(&skill.to_string()).map_or(("", ""), |gift| (gift.name, gift.line)),
+        None => (PAGES[page].name, PAGES[page].text),
+    }
+}
+
+/// The pages whose thing was met, and those of the skills that were found. Those of the first planet are always there.
 fn met(save: &Save) -> Vec<usize> {
     let playing = save.playing.as_ref().map(|game| game.level());
     let was_on = |id: &u32| {
@@ -80,21 +100,26 @@ fn met(save: &Save) -> Vec<usize> {
             || save.heard.contains(&format!("start{id}"))
             || find(&[], *id).is_some_and(|planet| save.has_won(planet))
     };
-    (0..PAGES.len()).filter(|page| PAGES[*page].from.iter().any(was_on)).collect()
+    let found = save.found();
+    let is_there = |page: &usize| match skill(*page) {
+        Some(skill) => found.contains(&skill),
+        None => PAGES[*page].from.iter().any(was_on),
+    };
+    (0..ALL).filter(is_there).collect()
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 enum Item {
-    Back,
     Before,
     Next,
+    Back,
 }
 
 impl Item {
-    const ALL: [Item; 3] = [Item::Back, Item::Before, Item::Next];
+    const ALL: [Item; 3] = [Item::Before, Item::Next, Item::Back];
 
     fn place(self, zones: &Zones) -> column::Place {
-        places(zones, Main::Outside(3), Row::None, "").main[self as usize]
+        places(zones, Main::Outside(3), Row::None, &Told::default()).main[self as usize]
     }
 
     fn at(zones: &Zones, (x, y): (i32, i32)) -> Option<Item> {
@@ -104,25 +129,27 @@ impl Item {
         })
     }
 
-    fn draw(self, picture: &mut Picture, zones: &Zones, touch: Touch) {
-        let (sign, word, state) = match self {
-            Item::Back => ("back", "Back", State::Ready),
-            Item::Before => ("before", "Before", State::Ready),
-            Item::Next => ("play", "Next", State::Next),
+    fn draw(self, picture: &mut Picture, zones: &Zones, touch: Touch, ms: f64) {
+        let (sign, word, form) = match self {
+            Item::Back => ("", "Back", Form::Star),
+            Item::Before => ("before", "Before", Form::Beside),
+            Item::Next => ("play", "Next", Form::Beside),
         };
-        Cap { sign, word, state, touch, ..Cap::default() }.draw(picture, self.place(zones));
+        let state = if self == Item::Back { State::Next } else { State::Ready };
+        Cap { sign, word, form, state, touch, dark: true, ms, ..Cap::default() }
+            .draw(picture, self.place(zones));
     }
 }
 
-/// From the edge of the plate to its words.
-const MARGIN: i32 = 10;
 /// From the edge of the plate to the scene.
-const FRAME: i32 = 4;
+const FRAME: i32 = 5;
+/// Pictures a second of the star and the night.
+const BEAT: f64 = 12.;
 
 /// Where the page lies.
 struct Plan {
-    /// The middle of the head, and the top of its letters.
-    head: (i32, i32),
+    /// The middle of the head, and the top of its letters. Lying, the page has all the height.
+    head: Option<(i32, i32)>,
     page: column::Place,
     /// Where in it the scene plays, and the top of the words below.
     scene: column::Place,
@@ -132,21 +159,23 @@ struct Plan {
 impl Plan {
     fn of(zones: &Zones) -> Self {
         let Zones { width, top, upright, .. } = *zones;
-        let [keys, high, ..] = Item::Back.place(zones);
+        let (x, keys) = (12, Item::ALL.map(|item| item.place(zones)));
+        let left = keys.iter().map(|[x, ..]| *x).min().unwrap_or(width);
+        let above = keys.iter().map(|[_, y, ..]| *y).min().unwrap_or(zones.height);
         // Lying, the keys stand to the right of the page.
-        let (middle, head, side, low) = if upright {
-            (width / 2, top + 4, width - 16, high - 6)
+        let (y, side, low) = if upright {
+            (top + 34, width - 2 * x, above - 8)
         } else {
-            (keys / 2, 4, keys - 20, zones.height - 10.max(zones.bottom))
+            (12, left - 8 - x, zones.height - 12.max(zones.bottom))
         };
-        let side = side.min(304);
         // As high as the longest page needs, so nothing jumps from page to page.
-        let words = PAGES.iter().map(|page| plate::height(page.text, side)).max().unwrap_or(0);
-        let y = head + if upright { 30 } else { 22 };
-        let scene = (side * 4 / 5).min(low - y - words);
-        let x = middle - side / 2;
+        let words = (0..ALL).map(|page| plate::height(words(page).1, side)).max().unwrap_or(0);
+        let mut scene = low - y - words;
+        if upright {
+            scene = scene.min(side * 6 / 5);
+        }
         Self {
-            head: (middle, head),
+            head: upright.then_some((width / 2, top + 9)),
             page: [x, y, side, scene + words],
             scene: [x + FRAME, y + FRAME, side - 2 * FRAME, scene - FRAME],
             words: y + scene,
@@ -174,21 +203,40 @@ pub(crate) struct Guide {
     /// The key under the mouse.
     over: Option<Item>,
     go: Option<Go>,
-    /// Every page is there, whatever was met: for the scene.
+    /// Seconds since it was opened, for the star and the night.
+    time: f64,
+    /// Every page is there, whatever was met: for the scenes.
     all: bool,
 }
 
 impl Guide {
+    /// At the page of this skill, else at the newest one.
+    pub fn at(thing: Option<Skill>) -> Self {
+        let page = thing.and_then(|thing| Skill::ALL.iter().position(|skill| *skill == thing));
+        Self { page: page.map(|page| PAGES.len() + page), ..Self::default() }
+    }
+
+    /// The one that was asked for is there in any case.
     fn pages(&self, shared: &Shared) -> Vec<usize> {
-        if self.all { (0..PAGES.len()).collect() } else { met(&shared.save) }
+        if self.all {
+            return (0..ALL).collect();
+        }
+        let mut pages = met(&shared.save);
+        if let Some(Err(at)) = self.page.map(|page| pages.binary_search(&page)) {
+            pages.insert(at, self.page.unwrap_or(0));
+        }
+        pages
     }
 
     fn page(&self, shared: &Shared) -> usize {
-        let newest = || self.pages(shared).into_iter().min_by_key(|page| Reverse(PAGES[*page].from[0]));
+        let newest = || {
+            let pages = self.pages(shared).into_iter().filter(|page| *page < PAGES.len());
+            pages.min_by_key(|page| Reverse(PAGES[*page].from[0]))
+        };
         self.page.or_else(newest).unwrap_or(0)
     }
 
-    /// "7 of 8".
+    /// "7 of 14".
     fn count(&self, shared: &Shared) -> String {
         let (pages, page) = (self.pages(shared), self.page(shared));
         format!("{} of {}", pages.iter().filter(|other| **other <= page).count(), pages.len())
@@ -210,21 +258,23 @@ impl Guide {
     }
 
     fn draw(&self, shared: &Shared, zones: &Zones, plan: &Plan, picture: &mut Picture) {
-        let page = &PAGES[self.page(shared)];
-        picture.tones.fill(Tone::Glacier);
-        text::centred(picture, "Guide", plan.head.0, plan.head.1, true, Tone::Night);
+        let (name, words) = words(self.page(shared));
+        draw_stars(picture, &Camera { at: [0.; 2], zoom: 1. }, self.time);
+        if let Some((x, y)) = plan.head {
+            text::centred(picture, "Guide", x, y, true, Tone::Snow);
+        }
         plate::bare(picture, plan.page);
         if let Some((_, shown)) = &self.shown {
             shown.draw(picture);
         }
         let ([x, _, width, _], y) = (plan.page, plan.words);
-        // Lying, the scene goes on behind the words.
-        picture.fill(plan.scene[0], y, plan.scene[2], plan.scene[3] / 5, Tone::Snow);
-        text::line(picture, page.name, x + MARGIN, y + 10, false, Tone::Night);
+        // A low scene goes on behind the words.
+        picture.fill(plan.scene[0], y, plan.scene[2], plan.page[1] + plan.page[3] - y - 3, Tone::Snow);
+        text::line(picture, name, x + FREE, y + FREE, false, Tone::Night);
         let count = self.count(shared);
-        let right = x + width - MARGIN - text::width(&count, false);
-        text::line(picture, &count, right, y + 10, false, Tone::Shade);
-        text::words(picture, page.text, x + MARGIN, y + 24, width - 2 * MARGIN, Tone::Shade);
+        let right = x + width - FREE - text::width(&count, false);
+        text::line(picture, &count, right, y + FREE, false, Tone::Shade);
+        text::words(picture, words, x + FREE, y + FREE + 14, width - 2 * FREE, Tone::Shade);
         let held = self.finger.as_ref().and_then(|finger| finger.on);
         for item in Item::ALL {
             let touch = match () {
@@ -232,7 +282,7 @@ impl Guide {
                 () if self.over == Some(item) => Touch::Over,
                 () => Touch::None,
             };
-            item.draw(picture, zones, touch);
+            item.draw(picture, zones, touch, self.time * 1000.);
         }
     }
 }
@@ -280,16 +330,19 @@ impl Place for Guide {
         let zones = Zones::new(&shared.screen);
         let (plan, page) = (Plan::of(&zones), self.page(shared));
         if self.shown.as_ref().is_none_or(|(of, _)| *of != page) {
-            self.shown = Some((page, Shown::page(page)));
+            self.shown = Some((page, skill(page).map_or_else(|| Shown::page(page), Shown::skill)));
         }
-        let (mut fresh, mut next) = (shared.stale, None);
+        let beat = (self.time * BEAT) as u64;
+        self.time += if shared.still { 0. } else { seconds };
+        let mut fresh = shared.stale || (self.time * BEAT) as u64 != beat;
+        let mut next = (!shared.still).then(|| (1. - (self.time * BEAT).fract()) / BEAT + 1e-4);
         if let Some((_, shown)) = &mut self.shown {
             let [x, y, width, height] = plan.scene;
-            // Lying, it goes on behind the words: so what stands above the middle is not cut off.
-            let behind = if zones.upright { 0 } else { height / 5 };
+            // A low one goes on behind the words: so what stands above the middle is not cut off.
+            let behind = if height > width { 0 } else { height / 5 };
             let place = [x, y, width, height + behind];
             fresh |= shown.step(seconds, place, shared.still);
-            next = shown.next();
+            next = next.zip(shown.next()).map(|(beat, shown)| beat.min(shown));
         }
         if fresh {
             self.draw(shared, &zones, &plan, picture);
@@ -313,12 +366,15 @@ impl Place for Guide {
     }
 
     fn said(&self, shared: &Shared) -> Vec<String> {
-        let page = &PAGES[self.page(shared)];
-        vec!["Guide".into(), format!("{}, {}", page.name, self.count(shared)), page.text.into()]
+        let (name, words) = words(self.page(shared));
+        vec!["Guide".into(), format!("{name}, {}", self.count(shared)), words.into()]
     }
 }
 
-pub(crate) const SCENES: &[Scene] = &[("guide", || Box::new(Guide { all: true, ..Guide::default() }))];
+pub(crate) const SCENES: &[Scene] = &[
+    ("guide", || Box::new(Guide { all: true, ..Guide::default() })),
+    ("guide-tower", || Box::new(Guide { all: true, ..Guide::at(Some(Skill::Tower)) })),
+];
 
 #[cfg(test)]
 mod tests {
@@ -349,13 +405,13 @@ mod tests {
             assert!(!screen.eq(&DESKTOP) || (zones.width, zones.height) == (480, 300));
             let plan = Plan::of(&zones);
             let [x, y, width, height] = plan.page;
-            let room = width - 2 * MARGIN;
-            for page in &PAGES {
-                let rows = text::rows(page.text, room);
-                assert!(rows <= 4, "{}: {rows} rows at {screen:?}", page.name);
-                assert!(plan.words + plate::height(page.text, width) <= y + height);
-                let named = text::width(page.name, false) + 8 + text::width("8 of 8", false);
-                assert!(named <= room, "{}", page.name);
+            let room = width - 2 * FREE;
+            for (name, words) in (0..ALL).map(words) {
+                let rows = text::rows(words, room);
+                assert!((1..=5).contains(&rows), "{name}: {rows} rows at {screen:?}");
+                assert!(plan.words + plate::height(words, width) <= y + height);
+                let named = text::width(name, false) + 8 + text::width("18 of 18", false);
+                assert!(named <= room, "{name}");
             }
             assert!(plan.scene[3] > 102, "the scene is too low at {screen:?}");
             for item in Item::ALL {
@@ -402,7 +458,7 @@ mod tests {
         for (saved, newest, count) in [
             ("", "Land", "1 of 4"),
             ("heard start31 start32\n", "Energy", "4 of 6"),
-            ("best 31 100\nbest 32 90\nheard start33\n", "Bases", "6 of 7"),
+            ("best 31 100\nbest 32 90\nheard start33\n", "Bases", "6 of 9"),
             ("heard start32 start33 start40\n", "Towers", "7 of 8"),
             ("heard start32 start33 start44\n", "Towers", "7 of 8"),
         ] {
@@ -433,12 +489,34 @@ mod tests {
         assert_eq!(go(&drag(120., 110., 0.)), "Units, 3 of 4", "too short");
         assert_eq!(go(&drag(120., 160., 90.)), "Units, 3 of 4", "down, not to the side");
         assert_eq!(go(&[Input::Key(Key::Left); 3]), "Win and lose, 4 of 4", "round");
-        crate::place::touch(&mut guide, &mut shared, 2);
-        assert_eq!(guide.said(&shared)[1], "Land, 1 of 4");
         crate::place::touch(&mut guide, &mut shared, 1);
+        assert_eq!(guide.said(&shared)[1], "Land, 1 of 4");
+        crate::place::touch(&mut guide, &mut shared, 0);
         assert_eq!(guide.said(&shared)[1], "Win and lose, 4 of 4");
         guide.input(&mut shared, Input::Key(Key::Back));
         assert_eq!(guide.go, Some(Go::Back));
+    }
+
+    /// The pause of a match, a planet that is near, a receipt.
+    #[test]
+    fn back_leads_to_where_it_was_opened() {
+        for name in ["pause", "space-planet", "win"] {
+            let mut game = Game::scene(name).unwrap();
+            for input in [Input::Screen(PHONE), Input::Still(true)] {
+                game.input(input);
+            }
+            game.frame(0.);
+            let (before, said) = (game.picture().tones.clone(), game.said());
+            game.lead(Go::Guide(Some(Skill::Tower)));
+            assert_eq!(game.said().lines().nth(1), Some("Tower, 5 of 5"), "{name}");
+            game.input(Input::Key(Key::Left));
+            game.frame(0.);
+            game.input(Input::Key(Key::Back));
+            game.frame(0.);
+            game.frame(0.);
+            assert_eq!(game.said(), said);
+            assert!(game.picture().tones == before, "{name} is as it was left");
+        }
     }
 
     #[test]

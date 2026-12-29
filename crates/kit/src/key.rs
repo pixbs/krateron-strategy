@@ -1,18 +1,18 @@
-//! A key: how it looks, and nothing else. It knows its place, sign, word, price and state. What it does and where it
-//! stands is the business of whoever draws it: `places` in the game.
+//! A key: how it looks, and nothing else. The next step is a star that stands on its word, all else is a hexagon, as the
+//! tiles are. It knows its place, sign, word, price and state. What it does and where it stands is the business of
+//! whoever draws it: `places` in the game.
 
 use crate::column::Place;
-use crate::plate::cut;
 use crate::sprite::{Look, Paint, Sheet, Sprite};
-use crate::{Picture, Tone, text};
+use crate::{Picture, Tone, motion, shape, text};
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum State {
-    /// The next step.
+    /// The one that is asked for: a star beats, a hexagon is white.
     Next,
     #[default]
     Ready,
-    /// Too dear.
+    /// Too dear, or off.
     Dear,
 }
 
@@ -26,177 +26,190 @@ pub enum Touch {
     Pressed,
 }
 
-/// Where the sign stands.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum Form {
+    /// The main key of a screen, on its word. It has no sign.
+    Star,
+    /// A hexagon with its sign, the word below it.
     #[default]
     Beside,
-    /// Above the word: units, bases and things.
-    Above,
-    /// Beside the word and this price in ore.
+    /// A hexagon with its sign alone, in the row of a match.
+    Thing,
+    /// The same with this much ore below the sign.
+    Holds(i32),
+    /// A large hexagon with sign, word and this price in ore.
     Price(i32),
     /// The same in energy.
     Energy(i32),
-    /// The sign above this much ore, which stands for the word.
-    Holds(i32),
-    /// Beside the word and the ore one gets.
-    Gift(i32),
-    /// As [`Form::Price`], but with no other price above or below: the group stands in the middle.
-    Single(i32),
 }
 
 #[derive(Clone, Copy, Debug, Default)]
 pub struct Key<'a> {
-    /// A sign in one tone, by its name in `signs.txt`, or a figure from 0 to 9, which is big where it
-    /// stands alone.
+    /// A sign in one tone, by its name in `signs.txt`, or a figure from 0 to 9.
     pub sign: &'a str,
     pub word: &'a str,
     pub form: Form,
     pub state: State,
     pub touch: Touch,
+    /// It stands on the night, not on the sky of a day.
+    pub dark: bool,
+    /// A star grows with it, from 0 to 1.
+    pub done: f64,
+    /// The clock by which a star beats.
+    pub ms: f64,
+    /// Milliseconds since it was let go, for as long as [`motion::SWING`].
+    pub freed: Option<f64>,
 }
 
-/// From this height on the signs above a word and beside a price are big.
-const TALL: i32 = 48;
 /// Capitals and figures.
 const LETTERS: i32 = 9;
-/// Pixels a pressed key is lower, and the edge that is below one that is not.
-const LOW: i32 = 2;
-
-/// What fits on a key.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-enum Fit {
-    /// So far from the sign to its word.
-    Beside(i32),
-    Above,
-    /// The sign and the price above the word.
-    Stacked,
-    /// The sign without its word.
-    Alone,
-}
+const LETTERS_BIG: i32 = 18;
+/// What stands below the hexagon of [`Form::Beside`]: a gap, its word, the tails of the letters.
+pub const BELOW: i32 = 14;
+/// From this height of its place on a star is as on a phone, below it is smaller.
+const TALL: i32 = 56;
+/// From this radius on signs are big.
+const LARGE: i32 = 22;
 
 impl Key<'_> {
-    /// All of it lies in its place but a line of night around it.
-    pub fn draw(&self, picture: &mut Picture, [x, y, width, height]: Place) {
-        let pressed = self.touch == Touch::Pressed;
-        let (face, ink, quiet, loud) = match self.state {
-            State::Dear => (Tone::Night, Tone::Glacier, Some(Tone::Shade), Tone::Glacier),
-            State::Ready if !pressed => (Tone::Shade, Tone::Snow, None, Tone::Glacier),
-            _ => (Tone::Snow, Tone::Night, None, Tone::Shade),
-        };
-        let high = height - LOW;
-        // The planet is seen again where a pressed key stood.
-        let down = if pressed { LOW } else { 0 };
-        let y = y + down;
-        cut(picture, [x - 1, y - 1, width + 2, height + 2 - down], Tone::Night, 3);
-        if !pressed {
-            let below = if self.state == State::Next { Tone::Glacier } else { Tone::Night };
-            cut(picture, [x, y + LOW, width, high], below, 2);
-        }
-        let edge = if self.touch == Touch::Over { Some(loud) } else { quiet };
-        cut(picture, [x, y, width, high], edge.unwrap_or(face), 2);
-        cut(picture, [x + 1, y + 1, width - 2, high - 2], face, if edge.is_some() { 2 } else { 1 });
-        if self.touch == Touch::Focus {
-            cut(picture, [x + 2, y + 2, width - 4, high - 4], ink, 1);
-            cut(picture, [x + 3, y + 3, width - 6, high - 6], face, 1);
-        }
-        self.write(picture, [x, y, width, high], height >= TALL, ink);
+    /// The place decides the size: a hexagon is as high as it, a star stands at its lower edge.
+    pub fn draw(&self, picture: &mut Picture, place: Place) {
+        self.appear(picture, place, f64::INFINITY);
     }
 
-    fn fit(&self, width: i32, tall: bool) -> Fit {
-        let word = text::width(self.word, false);
-        let side = if tall && self.form != Form::Beside { 20 } else { 10 };
-        // The sign has to be nearer to its word than both are to an edge.
-        let gaps: &[i32] = if self.form == Form::Beside { &[5] } else { &[5, 3] };
-        let beside = gaps.iter().copied().find(|gap| side + gap + word + 2 * (gap + 1) <= width);
-        match (self.form, beside) {
-            (Form::Above | Form::Holds(_), _) | (_, None) if self.word.is_empty() || word + 4 > width => {
-                Fit::Alone
+    /// The same, `ms` after it came or its meaning changed: a hexagon flaps over, a star grows out of its word.
+    pub fn appear(&self, picture: &mut Picture, place: Place, ms: f64) {
+        if ms < 0.0 {
+            return;
+        }
+        let [x, y, width, height] = place;
+        let x = x + width / 2;
+        match self.form {
+            Form::Star => self.star(picture, place, (ms / motion::FLAP).min(1.0)),
+            Form::Beside => {
+                let high = height - BELOW;
+                let around = [x - high / 2, y, high, high];
+                motion::flap(picture, around, ms, |picture| {
+                    self.hexagon(picture, [x, y + high / 2], high / 2)
+                });
+                let ink = match (self.dark, self.state == State::Dear) {
+                    (false, false) => Tone::Night,
+                    (false, true) => Tone::Shade,
+                    (true, false) => Tone::Snow,
+                    (true, true) => Tone::Glacier,
+                };
+                self.name(picture, [x, y + high + 3], false, ink);
             }
-            (Form::Above | Form::Holds(_), _) | (Form::Beside, None) => Fit::Above,
-            (_, Some(gap)) => Fit::Beside(gap),
-            (_, None) => Fit::Stacked,
+            _ => {
+                let around = [x - height / 2, y, height, height];
+                let middle = [x, y + height / 2];
+                motion::flap(picture, around, ms, |picture| self.hexagon(picture, middle, height / 2));
+            }
         }
     }
 
-    fn write(&self, picture: &mut Picture, [x, y, width, height]: Place, tall: bool, ink: Tone) {
-        let fit = self.fit(width, tall);
-        let big = tall && self.form != Form::Beside && fit != Fit::Stacked;
-        let is_figure = self.sign.parse::<u8>().is_ok();
-        let big = big || is_figure && fit == Fit::Alone;
-        let side = if big { 20 } else { 10 };
-        let sheet = match (is_figure, big) {
-            (true, true) => Sheet::LettersBig,
-            (true, false) => Sheet::Letters,
-            (false, true) => Sheet::SignsBig,
-            (false, false) => Sheet::Signs,
+    /// How far it is pressed: 1 under a finger, then it swings back.
+    fn pressed(&self) -> f64 {
+        match self.freed {
+            _ if self.touch == Touch::Pressed => 1.0,
+            Some(ms) => motion::swing(ms),
+            None => 0.0,
+        }
+    }
+
+    /// The word never moves, the star grows upwards.
+    fn star(&self, picture: &mut Picture, [x, y, width, height]: Place, there: f64) {
+        let (x, low, tall) = (x + width / 2, y + height, height >= TALL);
+        let big = tall && text::width(self.word, true) <= width;
+        let slot = low - if tall { LETTERS_BIG } else { LETTERS };
+        let word = if tall && !big { slot + 5 } else { slot };
+        self.name(picture, [x, word], big, if self.dark { Tone::Snow } else { Tone::Night });
+        let next = self.state == State::Next;
+        let radius = if next { 17.0 + motion::beat(self.ms) } else { 14.0 + 3.0 * self.done };
+        let touched = if self.touch == Touch::None { 0.0 } else { 2.0 };
+        let radius = radius * if tall { 1.0 } else { 0.8 } + touched + self.pressed();
+        let y = slot - 4 - radius.round() as i32;
+        if next {
+            let behind = if self.dark { Tone::Glacier } else { Tone::Shade };
+            shape::star(picture, [x, y], radius * 0.6 * there, true, behind);
+        }
+        shape::star(picture, [x, y], radius * there, false, Tone::Snow);
+    }
+
+    /// The word on the ground, with a line of the ground around it where it lies over something else.
+    fn name(&self, picture: &mut Picture, [x, y]: [i32; 2], big: bool, ink: Tone) {
+        let ground = if self.dark { Tone::Night } else { Tone::Glacier };
+        for (u, v) in [(-1, 0), (1, 0), (0, -1), (0, 1)] {
+            text::centred(picture, self.word, x + u, y + v, big, ground);
+        }
+        text::centred(picture, self.word, x, y, big, ink);
+    }
+
+    fn hexagon(&self, picture: &mut Picture, [x, y]: [i32; 2], radius: i32) {
+        let (face, ink) = match self.state {
+            State::Next => (Tone::Snow, Tone::Night),
+            State::Ready => (Tone::Shade, Tone::Snow),
+            State::Dear => (Tone::Night, Tone::Glacier),
         };
-        let sign = sprite(sheet, self.sign);
-        // A letter has room above and below it.
-        let under = if is_figure { side / 10 + 1 } else { 0 };
-        let paint = Paint { ink: Some(ink), ..Paint::default() };
-        let (middle, word) = (x + width / 2, text::width(self.word, false));
+        let border = match self.touch {
+            Touch::None if !self.dark => Tone::Night,
+            Touch::None if self.state == State::Dear => Tone::Shade,
+            Touch::None => Tone::Glacier,
+            _ if self.state == State::Next => Tone::Shade,
+            _ => Tone::Snow,
+        };
+        let smaller = (f64::from(radius) * 0.1 * self.pressed()).round() as i32;
+        shape::hexagon(picture, [x, y], radius - smaller, [face, border]);
+
         let price = match self.form {
-            Form::Price(price) | Form::Single(price) | Form::Holds(price) => Some((price.to_string(), "ore")),
-            Form::Gift(ore) => Some((format!("+{ore}"), "ore")),
-            Form::Energy(price) => Some((price.to_string(), "energy")),
-            _ => None,
+            Form::Price(ore) => (ore.to_string(), "ore"),
+            Form::Energy(energy) => (energy.to_string(), "energy"),
+            Form::Holds(ore) => {
+                self.sign(picture, [x, y - 6], false, ink);
+                return text::centred(picture, &ore.to_string(), x, y + 2, false, ink);
+            }
+            _ => return self.sign(picture, [x, y], radius >= LARGE, ink),
         };
-        let price = price.as_ref().map(|(number, sign)| (number.as_str(), *sign));
-        match fit {
-            Fit::Beside(gap) => {
-                let room = if price.is_some() { side } else { sign.width };
-                let mut left = x + (width - room - gap - word) / 2;
-                if let Some(price) = price {
-                    if !matches!(self.form, Form::Single(_) | Form::Gift(_)) {
-                        // Prices one below the other begin at the same place.
-                        left = left.min(x + 9);
-                    }
-                    let right = left + room + gap;
-                    text::line(picture, self.word, right, y + height / 2 - 12, false, ink);
-                    self.price(picture, price, right, y + height / 2 + 4, ink);
-                } else {
-                    text::line(picture, self.word, left + room + gap, y + (height - LETTERS) / 2, false, ink);
-                }
-                sign.draw(picture, left + (room - sign.width) / 2, y + (height - sign.height) / 2, paint);
-            }
-            Fit::Above | Fit::Stacked => {
-                let gap = if big { 5 } else { 4 };
-                let top = y + (height - side - gap - LETTERS) / 2;
-                let mut left = middle - sign.width / 2;
-                if let (Some(price), Fit::Stacked) = (price, fit) {
-                    left = middle - (sign.width + 5 + price_width(price)) / 2;
-                    self.price(picture, price, left + sign.width + 5, top + 1, ink);
-                }
-                sign.draw(picture, left, top + side - sign.height + under, paint);
-                match (price, fit) {
-                    (Some(price), Fit::Above) => {
-                        self.price(picture, price, middle - price_width(price) / 2, top + side + gap, ink);
-                    }
-                    _ => text::centred(picture, self.word, middle, top + side + gap, false, ink),
-                }
-            }
-            Fit::Alone => {
-                sign.draw(picture, middle - sign.width / 2, y + (height - sign.height) / 2, paint);
-            }
-        }
+        // A long name takes a line more.
+        let (first, second) = text::broken(self.word, 2 * radius * 5 / 6, false);
+        let up = if second.is_some() { 8 } else { 0 };
+        self.sign(picture, [x, y - 14 - up], false, ink);
+        text::centred(picture, first, x, y - 4 - up, false, ink);
+        text::centred(picture, second.unwrap_or_default(), x, y - 1, false, ink);
+        self.price(picture, (&price.0, price.1), [x, y + 10 + up / 4], ink);
     }
 
-    fn price(&self, picture: &mut Picture, (number, sign): (&str, &str), x: i32, y: i32, ink: Tone) {
-        text::line(picture, number, x, y, false, ink);
+    /// Before, next and speed are no sprites: their corners lie equally far from the middle.
+    fn sign(&self, picture: &mut Picture, [x, y]: [i32; 2], big: bool, ink: Tone) {
+        if let "before" | "play" | "fast-1" = self.sign {
+            return shape::triangle(picture, [x, y], if big { 11 } else { 7 }, self.sign != "before", ink);
+        }
+        if self.sign.parse::<u8>().is_ok() {
+            let high = if big { LETTERS_BIG } else { LETTERS };
+            return text::centred(picture, self.sign, x, y - high / 2, big, ink);
+        }
+        let sign = sprite(if big { Sheet::SignsBig } else { Sheet::Signs }, self.sign);
+        sign.draw(
+            picture,
+            x - sign.width / 2,
+            y - sign.height / 2,
+            Paint { ink: Some(ink), ..Paint::default() },
+        );
+    }
+
+    /// Its middle at `x`.
+    fn price(&self, picture: &mut Picture, (number, sign): (&str, &str), [x, y]: [i32; 2], ink: Tone) {
         let paint = match sign {
             // Its own ink is the night of the edge.
             "energy" => Paint { ink: Some(ink), ..Paint::default() },
             _ if self.state == State::Dear => Paint { look: Look::Off, ..Paint::default() },
             _ => Paint::default(),
         };
-        let sign = sprite(Sheet::Signs, sign);
-        sign.draw(picture, x + text::width(number, false) + 3, y - 2, paint);
+        let (sign, wide) = (sprite(Sheet::Signs, sign), text::width(number, false) + 3);
+        let left = x - (wide + sign.width) / 2;
+        text::line(picture, number, left, y, false, ink);
+        sign.draw(picture, left + wide, y - 2, paint);
     }
-}
-
-fn price_width((number, sign): (&str, &str)) -> i32 {
-    text::width(number, false) + 3 + sprite(Sheet::Signs, sign).width
 }
 
 fn sprite(sheet: Sheet, name: &str) -> &'static Sprite {
@@ -207,20 +220,24 @@ fn sprite(sheet: Sheet, name: &str) -> &'static Sprite {
 mod tests {
     use super::*;
 
-    /// The widths are those of `places` in the game on a phone 260 pixels wide, and lying.
+    /// In a word that moves nobody reads, and nobody hits a key that jumps.
     #[test]
-    fn the_longest_words_fit_with_their_sign() {
-        let fit = |word, form, width, tall| Key { word, form, ..Key::default() }.fit(width, tall);
-        assert_eq!(fit("Galaxies", Form::Beside, 80, false), Fit::Beside(5));
-        assert_eq!(fit("Again", Form::Beside, 60, false), Fit::Beside(5));
-        assert_eq!(fit("End turn", Form::Beside, 70, false), Fit::Above);
-        assert_eq!(fit("Easier", Form::Gift(5), 60, false), Fit::Beside(3));
-        assert_eq!(fit("Base", Form::Holds(15), 33, false), Fit::Above);
-        assert_eq!(fit("Undo", Form::Beside, 34, false), Fit::Above);
-        assert_eq!(fit("Rank 2", Form::Above, 44, true), Fit::Above);
-        assert_eq!(fit("Rank 2", Form::Above, 33, true), Fit::Alone);
-        assert_eq!(fit("High tower", Form::Price(3), 119, true), Fit::Beside(5));
-        assert_eq!(fit("Panels", Form::Price(2), 77, true), Fit::Beside(5));
-        assert_eq!(fit("Rank up", Form::Price(2), 52, false), Fit::Stacked);
+    fn a_star_grows_upwards_and_its_word_stays() {
+        let drawn = |key: Key| {
+            let mut picture = Picture::new(140, 80, Tone::Glacier);
+            Key { word: "End turn", form: Form::Star, ..key }.draw(&mut picture, [0, 10, 140, 62]);
+            let word = picture.tones.split_off(140 * 53);
+            let top = picture.tones.iter().position(|tone| *tone == Tone::Snow).unwrap() / 140;
+            (word, top)
+        };
+        let (word, top) = drawn(Key::default());
+        for key in [
+            Key { done: 1.0, ..Key::default() },
+            Key { state: State::Next, ..Key::default() },
+            Key { touch: Touch::Pressed, ..Key::default() },
+        ] {
+            let (same, higher) = drawn(key);
+            assert!(same == word && higher < top, "{key:?}");
+        }
     }
 }
