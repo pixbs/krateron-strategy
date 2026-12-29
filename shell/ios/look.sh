@@ -9,4 +9,5 @@ xcrun simctl install "$phone" build/Build/Products/Release-iphonesimulator/Krate
 xcrun simctl launch "$phone" co.dimm.krateron -scene turn
 sleep 5
 xcrun simctl io "$phone" screenshot build/look/turn.png
+xcrun simctl spawn "$phone" log show --last 2m --style compact --predicate 'subsystem == "co.dimm.krateron"' | grep "made in" # how long the song took
 xcrun simctl terminate "$phone" co.dimm.krateron # fails if the app ended by itself

@@ -45,8 +45,9 @@ Needs Python with numpy and scipy.
 | `python measure.py out/thaw.wav ...` | high notes, hum and the loop point of songs beside each other |
 | `python notes.py out thaw` | the list of notes for the game, `crates/music/notes/thaw.notes` |
 | `cargo x song thaw` | `.look/thaw.wav`: the song as the game makes it |
-| `python compare.py out thaw` | the song of the game against the approved one, in numbers |
+| `python compare.py out thaw` | the song of the game against the approved one, in numbers. With `--faults` it also plants mistakes and has to find them |
 
 - `instruments.py` has the instruments, `studio.py` the tape, the room and the mix, each song a file of its own.
 - A song is a ring: its last sample leads into its first, a player loops the whole of it. Orbit is 126 seconds long, all others 144.
+- `compare.py` overlooks what is very soft: a whisper of Cloak that is missing, a stroke of the drum too much in Welcome under louder notes, one gust of the wind of Orbit.
 - `win.py` is the sketch of the win sound. The game makes its own in `crates/x/src/sounds.rs`.
