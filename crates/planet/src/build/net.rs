@@ -165,13 +165,9 @@ pub fn build(world: &World, maker: &mut Maker) {
 
 /// From border to border over the middle of an empty tile.
 fn cross(world: &World, tile: &Tile, maker: &mut Maker) {
-    through(world, tile, maker, Only::Both);
-}
-
-fn through(world: &World, tile: &Tile, maker: &mut Maker, only: Only) {
     let (site, mid) = (&world.sites[tile.id], tile.ground.at([0., 0., LIE]));
     for k in &site.gates {
-        wire(maker, world, site.side, tile, [gate(world, tile, *k).1, mid], only);
+        wire(maker, world, site.side, tile, [gate(world, tile, *k).1, mid], Only::Both);
     }
 }
 
@@ -180,11 +176,7 @@ fn around(world: &World, tile: &Tile, maker: &mut Maker) {
     let site = &world.sites[tile.id];
     let looks: &[(Only, &[Keep])] = match site.kind {
         Kind::Base => &[(Only::Near, &KEEP_BASE), (Only::Far, &KEEP_BASE)],
-        // From far away all of them stand behind the middle of the tile.
-        Kind::Tower { .. } => {
-            through(world, tile, maker, Only::Far);
-            &[(Only::Near, &KEEP_BASE)]
-        }
+        Kind::Tower { .. } => &[(Only::Both, &KEEP_BASE)],
         _ => &[(Only::Both, &KEEP_DRILL)],
     };
     for (only, keep) in looks {

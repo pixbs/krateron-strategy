@@ -136,7 +136,7 @@ fn check(world: &World, mesh: &Mesh, what: &str) {
         for base in (0..world.tiles.len()).filter(|id| world.sites[*id].kind == Kind::Base) {
             let what = format!("{what}, {only:?}, base {base}");
             let reach = reach(world, base);
-            // The light goes past a tower, or through its foot if that lies in its way.
+            // The light goes past a tower, or to its foot if that lies in its way.
             let house = |id: &usize| !matches!(world.sites[*id].kind, Kind::Empty | Kind::Tower { .. });
             let lone = reach.iter().filter(|id| house(id)).count() == 1;
             let mut pieces = HashSet::new();
@@ -158,7 +158,8 @@ fn check(world: &World, mesh: &Mesh, what: &str) {
                     Kind::Empty => assert_eq!(ends.count(), 0, "{what}: a loose end on {id}"),
                     Kind::Tower { .. } => {
                         let ends: Vec<_> = ends.collect();
-                        let most = usize::from(only == Only::Near && !on.is_empty());
+                        // The light of panels beside it may cut a corner of its tile.
+                        let most = usize::from(!world.sites[*id].gates.is_empty());
                         assert_eq!(ends.len(), most, "{what}: ends at the tower on {id}");
                         assert!(ends.iter().all(|End { at, .. }| foot(at)), "{what}: a loose end on {id}");
                     }

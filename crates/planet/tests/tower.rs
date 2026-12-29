@@ -1,4 +1,4 @@
-//! What a player reads from a tower: near whose it is, on the whole planet how many rings it has, too.
+//! What a player reads from a tower: whose it is, and on the whole planet that its light is in one piece.
 
 use kit::{Picture, Tone};
 use planet::build::Globe;
@@ -36,30 +36,34 @@ fn is_side(tone: Tone) -> bool {
     Tone::ALL[4..8].contains(&tone)
 }
 
-/// How many pieces of light lie in a row.
-fn lights(row: &[Tone]) -> usize {
-    row.chunk_by(|a, b| is_side(*a) == is_side(*b)).filter(|run| is_side(run[0])).count()
-}
-
-/// How many rings of two pixels or more the shaft has. A ring goes all across: the light of the roof has snow in it, only
-/// a line at its edge goes across too. A dark joint of one pixel does not break it.
-fn rings(picture: &Picture) -> usize {
-    let across = |row: &[Tone]| {
-        let lit = |i: usize| row.get(i).is_some_and(|tone| is_side(*tone));
-        let joint = |i: usize| i > 0 && row[i] != Tone::Snow && lit(i - 1) && lit(i + 1);
-        let whole: Vec<bool> = (0..row.len()).map(|i| lit(i) || joint(i)).collect();
-        whole.split(|lit| !lit).map(<[bool]>::len).max().unwrap_or(0)
-    };
-    let rows: Vec<usize> = picture.tones.chunks(picture.width).map(across).collect();
-    let widest = rows.iter().max().unwrap();
-    rows.split(|lit| lit * 4 < widest * 3).filter(|ring| ring.len() >= 2).count()
+/// How many pixels each piece of light has. Pieces touch at their corners, too.
+fn pieces(picture: &Picture) -> Vec<usize> {
+    let mut lit: Vec<bool> = picture.tones.iter().map(|tone| is_side(*tone)).collect();
+    let mut all = Vec::new();
+    while let Some(first) = lit.iter().position(|lit| *lit) {
+        let (mut open, mut size) = (vec![first], 0);
+        lit[first] = false;
+        while let Some(at) = open.pop() {
+            size += 1;
+            for beside in (0..9).map(|k| at + k / 3 * picture.width + k % 3 - picture.width - 1) {
+                if std::mem::take(&mut lit[beside]) {
+                    open.push(beside);
+                }
+            }
+        }
+        all.push(size);
+    }
+    all
 }
 
 #[test]
-fn a_tower_has_one_ring_and_a_high_one_two_of_two_pixels_or_more() {
-    for high in [false, true] {
-        let rings = rings(&paint(Race::Basalt, high, 1, 0., ASIDE));
-        assert_eq!(rings, 1 + usize::from(high), "high {high}");
+fn from_far_above_a_tower_has_one_light_and_no_race_shows_loose_dots() {
+    for (name, race) in Race::ALL {
+        for high in [false, true] {
+            let pieces = pieces(&paint(race, high, 1, 0., 0.));
+            assert!((1..=1 + usize::from(high)).contains(&pieces.len()), "{name}, high {high}: {pieces:?}");
+            assert!(pieces.iter().all(|size| *size >= 8), "{name}, high {high}: {pieces:?}");
+        }
     }
 }
 
@@ -67,7 +71,7 @@ fn a_tower_has_one_ring_and_a_high_one_two_of_two_pixels_or_more() {
 fn the_light_is_that_of_the_side_and_nobody_has_one() {
     for (name, race) in Race::ALL {
         for (high, zoom, aside) in
-            [false, true].into_iter().flat_map(|h| [(h, 0., ASIDE), (h, 1., ASIDE), (h, 1., 0.)])
+            [false, true].into_iter().flat_map(|h| [(h, 0., ASIDE), (h, 0., 0.), (h, 1., ASIDE), (h, 1., 0.)])
         {
             for side in 0..=4 {
                 let what = format!("{name}, high {high}, side {side}, zoom {zoom}, aside {aside}");
@@ -112,19 +116,5 @@ fn a_tower_comes_out_of_the_snow_as_a_whole() {
         };
         let steps: Vec<i32> = [0., 0.2, 0.4, 0.6, 0.8, 1.].map(&mut top).to_vec();
         assert!(steps.is_sorted() && steps[5] > steps[0] + 12, "{name}: {steps:?}");
-    }
-}
-
-#[test]
-fn from_far_above_light_lies_around_the_snow_and_for_a_high_one_in_it_too() {
-    for high in [false, true] {
-        let picture = paint(Race::Basalt, high, 1, 0., 0.);
-        let lit: Vec<usize> = (0..picture.tones.len()).filter(|i| is_side(picture.tones[*i])).collect();
-        let columns = || lit.iter().map(|i| i % picture.width);
-        let (left, right) = (columns().min().unwrap(), columns().max().unwrap());
-        // The roof is the uppermost thing with light, and as high as it is wide.
-        let start = (lit[0] / picture.width + (right - left) / 2) * picture.width;
-        let row = &picture.tones[start + left..=start + right];
-        assert_eq!(lights(row), 2 + usize::from(high), "high {high}");
     }
 }
