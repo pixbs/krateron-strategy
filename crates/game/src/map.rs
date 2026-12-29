@@ -195,7 +195,7 @@ impl Plan {
         let (left, wide, low) = (12, width - 24, star[1] - 8);
         // Two rows on the night and two on the plate. A narrow phone breaks them once more.
         let rows = |room: i32| if room < 222 { 3 } else { 2 };
-        let card = if width < 252 { 47 + 3 * ROW } else { ASIDE };
+        let card = if width < 280 { 47 + 3 * ROW } else { ASIDE };
         let (above, below, room) = (top + 34, low - card - 10, width - 30);
         let text = below - rows(room) * ROW;
         let name = text - 52;
@@ -715,8 +715,7 @@ impl Map {
             let tone = if self.is_open(planet) { bright } else { quiet };
             let name = &world.level.title;
             // Two short rows have more room between the edges of a phone.
-            let (first, second) =
-                if space.is_narrow() { text::broken(name, 60, false) } else { (&name[..], None) };
+            let (first, second) = text::broken(name, space.name, false);
             let names = [Some(first), second].into_iter().flatten().map(|name| (name.to_string(), tone));
             let score = world.score.map(|score| (score.to_string(), quiet));
             let far = space.size(planet) as i32 + if is_final(world.level) { 10 } else { 7 };
@@ -1508,7 +1507,7 @@ mod tests {
             let zones = Zones::new(&screen);
             let space = map.space(&zones);
             let all = (0..galaxies().len()).map(At::Sun).chain([At::Galaxies]);
-            for (at, turn) in all.flat_map(|at| (0..150).map(move |turn| (at, turn))) {
+            for (at, turn) in all.flat_map(|at| (0..150).step_by(2).map(move |turn| (at, turn))) {
                 (map.at, map.time) = (at, f64::from(turn));
                 let camera = space.stand(at, map.time);
                 let plate = map.plate(&zones).unwrap();

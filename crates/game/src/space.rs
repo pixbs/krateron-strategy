@@ -51,7 +51,8 @@ impl Flight {
 /// Everything in its place on this screen.
 pub(crate) struct Space {
     upright: bool,
-    narrow: bool,
+    /// A name that is wider stands in two rows.
+    pub name: i32,
     /// What the keys and the words leave free: left, top, width, height.
     pub window: [i32; 4],
     middle: [f64; 2],
@@ -113,12 +114,28 @@ impl Space {
         };
         let [left, top, width, height] = window.map(f64::from);
         // A name of two rows and a score stand below the lowest planet, one row and a score where there is width.
-        let (mut wide, mut high) = (width / 2. - 28., height / 2. - if narrow { 66. } else { 48. });
+        let (mut wide, mut high) = (
+            width / 2. - 28.,
+            height / 2.
+                - if narrow {
+                    66.
+                } else if upright {
+                    58.
+                } else {
+                    48.
+                },
+        );
         high = high.min(wide * 1.4);
         wide = wide.min(high * 3.);
         let mut new = Self {
             upright,
-            narrow,
+            name: if narrow {
+                60
+            } else if upright {
+                90
+            } else {
+                i32::MAX
+            },
             window,
             middle: [left + width / 2., top + height / 2.],
             field: [wide, high],
@@ -153,7 +170,7 @@ impl Space {
             let before = ranks[..galaxy].iter().filter(|one| **one == rank).count() as f64;
             // One alone stands aside, so that the line does not run through its name.
             let aside = match beside(rank) {
-                1 if self.upright => 0.6 * [-1., 1.][rank % 2],
+                1 if self.upright => (if self.name < 90 { 0.6 } else { 0.5 }) * [-1., 1.][rank % 2],
                 all => before - (all as f64 - 1.) / 2.,
             };
             let (far, aside) = (rank as f64 * APART, aside * across / zoom);
@@ -243,11 +260,6 @@ impl Space {
 
     pub fn is_upright(&self) -> bool {
         self.upright
-    }
-
-    /// Names stand in two rows: there is more room above and below than between the edges.
-    pub fn is_narrow(&self) -> bool {
-        self.narrow
     }
 
     /// The pixel where this place is seen.
