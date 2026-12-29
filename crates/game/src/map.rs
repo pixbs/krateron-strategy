@@ -854,7 +854,7 @@ impl Map {
         if closed {
             return;
         }
-        for (i, words) in text::split(&world.words, room).into_iter().enumerate() {
+        for (i, words) in text::split(&world.words, room, false).into_iter().enumerate() {
             row(words, text + i as i32 * ROW, false, Tone::Glacier);
         }
         let score = world.score.map(|score| score.to_string());
@@ -1569,7 +1569,7 @@ mod tests {
             for planet in 0..planets().len() {
                 (map.at, map.hand) = (At::Planet(planet), planet);
                 let Plan { middle: [x, y], radius, column, room, name, text, .. } = Plan::of(&zones);
-                let words = text::split(&map.worlds[planet].words, room);
+                let words = text::split(&map.worlds[planet].words, room, false);
                 let wide = words.iter().map(|words| text::width(words, false)).max().unwrap_or(0);
                 let far = radius as i32;
                 // Its corners are empty: what stands beside it may be there.

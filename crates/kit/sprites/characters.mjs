@@ -3,7 +3,7 @@
 import fs from 'node:fs'
 import { inflateRawSync } from 'node:zlib'
 
-const [W, H] = [104, 128]
+const [W, H] = [208, 256]
 const MOODS = ['glad', 'low', 'think', 'surprise', 'worry', 'angry', 'alarm']
 const [NOTHING, OPEN, STRING, SAME] = [4, 5, 6, 9]
 /** A byte of `poses.json`: its number here. */

@@ -8,8 +8,8 @@ use std::sync::LazyLock;
 
 use crate::{Picture, Tone};
 
-pub const WIDTH: i32 = 104;
-pub const HEIGHT: i32 = 128;
+pub const WIDTH: i32 = 208;
+pub const HEIGHT: i32 = 256;
 const PIXELS: usize = (WIDTH * HEIGHT) as usize;
 
 /// In the order of [`FIGURES`].
@@ -119,7 +119,7 @@ struct Figure {
     half: i32,
     high: f64,
     bend: f64,
-    /// Moves the pattern along the wave.
+    /// Moves the pattern along the wave. The pattern counts in steps of two columns.
     seed: i32,
     /// The wave stands on end: it cannot bend, its weight moves up and down instead.
     upright: bool,
@@ -139,9 +139,9 @@ static FIGURES: [Figure; 10] = [
     Figure {
         poses: LazyLock::new(|| Poses::unpack(include_bytes!("../sprites/characters/ring.bin"))),
         rest: 6,
-        half: 25,
-        high: 16.0,
-        bend: 7.0,
+        half: 50,
+        high: 32.0,
+        bend: 14.0,
         seed: 3,
         upright: false,
         lifted: 0,
@@ -153,12 +153,12 @@ static FIGURES: [Figure; 10] = [
     Figure {
         poses: LazyLock::new(|| Poses::unpack(include_bytes!("../sprites/characters/pilot.bin"))),
         rest: 2,
-        half: 33,
-        high: 13.0,
-        bend: 5.0,
+        half: 66,
+        high: 26.0,
+        bend: 10.0,
         seed: 5,
         upright: false,
-        lifted: 5,
+        lifted: 10,
         mouth: false,
         ink: Tone::Snow,
         wave: pilot_wave,
@@ -167,12 +167,12 @@ static FIGURES: [Figure; 10] = [
     Figure {
         poses: LazyLock::new(|| Poses::unpack(include_bytes!("../sprites/characters/hood.bin"))),
         rest: 8,
-        half: 18,
-        high: 7.0,
-        bend: 3.0,
+        half: 36,
+        high: 14.0,
+        bend: 6.0,
         seed: 2,
         upright: false,
-        lifted: 3,
+        lifted: 6,
         mouth: false,
         ink: Tone::Snow,
         wave: hood_wave,
@@ -181,9 +181,9 @@ static FIGURES: [Figure; 10] = [
     Figure {
         poses: LazyLock::new(|| Poses::unpack(include_bytes!("../sprites/characters/siren.bin"))),
         rest: 3,
-        half: 52,
-        high: 15.0,
-        bend: 10.0,
+        half: 104,
+        high: 30.0,
+        bend: 20.0,
         seed: 7,
         upright: false,
         lifted: 0,
@@ -195,9 +195,9 @@ static FIGURES: [Figure; 10] = [
     Figure {
         poses: LazyLock::new(|| Poses::unpack(include_bytes!("../sprites/characters/knight.bin"))),
         rest: 2,
-        half: 31,
-        high: 7.0,
-        bend: 9.0,
+        half: 62,
+        high: 14.0,
+        bend: 18.0,
         seed: 4,
         upright: true,
         lifted: 0,
@@ -209,9 +209,9 @@ static FIGURES: [Figure; 10] = [
     Figure {
         poses: LazyLock::new(|| Poses::unpack(include_bytes!("../sprites/characters/lid.bin"))),
         rest: 3,
-        half: 21,
-        high: 8.0,
-        bend: 3.0,
+        half: 42,
+        high: 16.0,
+        bend: 6.0,
         seed: 4,
         upright: false,
         lifted: 0,
@@ -223,9 +223,9 @@ static FIGURES: [Figure; 10] = [
     Figure {
         poses: LazyLock::new(|| Poses::unpack(include_bytes!("../sprites/characters/hat.bin"))),
         rest: 2,
-        half: 17,
-        high: 9.0,
-        bend: 3.0,
+        half: 34,
+        high: 18.0,
+        bend: 6.0,
         seed: 5,
         upright: false,
         lifted: 0,
@@ -237,9 +237,9 @@ static FIGURES: [Figure; 10] = [
     Figure {
         poses: LazyLock::new(|| Poses::unpack(include_bytes!("../sprites/characters/cap.bin"))),
         rest: 2,
-        half: 15,
-        high: 13.0,
-        bend: 5.0,
+        half: 30,
+        high: 26.0,
+        bend: 10.0,
         seed: 5,
         upright: false,
         lifted: 0,
@@ -251,9 +251,9 @@ static FIGURES: [Figure; 10] = [
     Figure {
         poses: LazyLock::new(|| Poses::unpack(include_bytes!("../sprites/characters/ticket.bin"))),
         rest: 2,
-        half: 30,
-        high: 10.0,
-        bend: 6.0,
+        half: 60,
+        high: 20.0,
+        bend: 12.0,
         seed: 6,
         upright: true,
         lifted: 0,
@@ -265,9 +265,9 @@ static FIGURES: [Figure; 10] = [
     Figure {
         poses: LazyLock::new(|| Poses::unpack(include_bytes!("../sprites/characters/harp.bin"))),
         rest: 2,
-        half: 18,
-        high: 20.0,
-        bend: 7.0,
+        half: 36,
+        high: 40.0,
+        bend: 14.0,
         seed: 9,
         upright: false,
         lifted: 0,
@@ -409,7 +409,7 @@ fn lid_moves(play: &mut Play, now: &Now) -> usize {
 
 /// A moustache: thick and slow, it mumbles.
 fn hat_wave(q: f64, t: f64) -> f64 {
-    let hair = if q.rem_euclid(2.0) == 0.0 { 1.0 } else { 0.62 };
+    let hair = if (q * 2.0).rem_euclid(2.0) == 0.0 { 1.0 } else { 0.62 };
     hair * (0.4 + 0.6 * (q * 0.45 + (t * 5.0).sin() * 1.6).sin().abs() * (t * 8.0 + q * 0.07).sin().abs())
 }
 
@@ -431,7 +431,7 @@ fn hat_moves(play: &mut Play, now: &Now) -> usize {
 
 /// An office: neat, every second line, in short even bursts.
 fn cap_wave(q: f64, t: f64) -> f64 {
-    let line = if q.rem_euclid(2.0) == 0.0 { 1.0 } else { 0.22 };
+    let line = if (q * 2.0).rem_euclid(2.0) == 0.0 { 1.0 } else { 0.22 };
     line * (0.55 + 0.45 * ((t * 6.0).floor() * 2.1 + q * 0.18).sin().abs())
 }
 
@@ -448,7 +448,7 @@ fn cap_moves(play: &mut Play, now: &Now) -> usize {
 /// Printed: what was said stays on the paper and runs down with it, and every seventh line is a gap.
 fn ticket_wave(q: f64, t: f64) -> f64 {
     let line = q - (t * 16.0).floor();
-    (0.25 + 0.75 * chance(line * 1.7)) * if line.rem_euclid(7.0) == 0.0 { 0.1 } else { 1.0 }
+    (0.25 + 0.75 * chance(line * 1.7)) * if line.rem_euclid(7.0) < 1.0 { 0.1 } else { 1.0 }
 }
 
 /// The paper swings while the machine turns above it: to one side and to the other × five turns.
@@ -549,6 +549,8 @@ pub struct Character {
     /// The poses between two moods, the last one first.
     way: Vec<usize>,
     pose: usize,
+    /// That pose with its sky, [`solid`].
+    solid: Option<(usize, Vec<u8>)>,
     /// Which [`POSE`] of the clock it shows.
     beat: Option<i64>,
     /// When it began to speak, if it has.
@@ -564,6 +566,7 @@ impl Character {
             mood: None,
             way: Vec::new(),
             pose: 0,
+            solid: None,
             beat: None,
             began: None,
             spoke: false,
@@ -571,27 +574,49 @@ impl Character {
         }
     }
 
-    /// With its upper left corner at `x`, `y`. It is [`WIDTH`] × [`HEIGHT`] and stands on its lower edge.
-    pub fn draw(&mut self, picture: &mut Picture, x: i32, y: i32, now: &Now) {
+    /// With its upper left corner at `x`, `y`. It is [`WIDTH`] × [`HEIGHT`] and stands on its lower edge. `left`: it
+    /// looks to the left. `sky`: what one sees through it and around it.
+    pub fn draw(&mut self, picture: &mut Picture, [x, y]: [i32; 2], left: bool, sky: Tone, now: &Now) {
         let figure = &FIGURES[self.who as usize];
         self.go(figure, now);
         let pixels = figure.poses.pixels(self.pose);
+        let (_, solid) = match self.solid.take_if(|(pose, _)| *pose == self.pose) {
+            Some(solid) => self.solid.insert(solid),
+            None => self.solid.insert((self.pose, solid(pixels))),
+        };
         let lamp = lamp(now);
-        for (row, line) in (y..).zip(pixels.as_chunks::<{ WIDTH as usize }>().0) {
-            for (column, number) in (x..).zip(line) {
-                let tone =
-                    if *number == LAMP && !lamp { Some(Tone::Shade) } else { TONES[usize::from(*number)] };
+        let across = |column: i32| x + if left { WIDTH - 1 - column } else { column };
+        for (row, line) in (y..).zip(solid.as_chunks::<{ WIDTH as usize }>().0) {
+            for (column, number) in (0..).zip(line) {
+                let tone = match *number {
+                    LAMP if !lamp => Some(Tone::Shade),
+                    SKY => Some(sky),
+                    number => TONES[usize::from(number)],
+                };
                 if let Some(tone) = tone {
-                    picture.set(column, row, tone);
+                    picture.set(across(column), row, tone);
                 }
             }
         }
+        let mut wave = Vec::new();
         figure.waves(self.pose, now, |column, row| {
             let inside = (0..WIDTH).contains(&column) && (0..HEIGHT).contains(&row);
             if inside && stands(pixels[(row * WIDTH + column) as usize]) {
-                picture.set(x + column, y + row, figure.ink);
+                wave.push([column, row]);
             }
         });
+        // In the open it has a line of sky as the figure has.
+        for [column, row] in &wave {
+            for (column, row) in AROUND.map(|[u, v]| (column + u, row + v)) {
+                let inside = (0..WIDTH).contains(&column) && (0..HEIGHT).contains(&row);
+                if inside && is_open(solid[(row * WIDTH + column) as usize]) {
+                    picture.set(across(column), y + row, sky);
+                }
+            }
+        }
+        for [column, row] in wave {
+            picture.set(across(column), y + row, figure.ink);
+        }
     }
 
     /// Takes the next pose if it is time for one.
@@ -679,8 +704,8 @@ impl Figure {
         let (x, y, slope) = self.poses.waves[pose];
         let mut round = 0;
         for i in -self.half..=self.half {
-            let (d, q) = (f64::from(i) / f64::from(self.half), f64::from(i + self.seed));
-            let edge = 1.0 - (f64::from(i) - aside).abs() / (f64::from(self.half + 1) + aside.abs());
+            let (d, q) = (f64::from(i) / f64::from(self.half), f64::from(i) / 2.0 + f64::from(self.seed));
+            let edge = 1.0 - (f64::from(i) - aside).abs() / (f64::from(self.half + 2) + aside.abs());
             let swing = self.high * 1.5 * edge.max(0.0).powf(0.7) * (self.wave)(q, t * fast) * swings;
             let middle = whole(f64::from(i) * slope) - lifted;
             let mut dot =
@@ -733,7 +758,7 @@ impl Figure {
             }
             // It trembles as a whole.
             Mood::Worried => {
-                let trembles = (0.7 + 0.6 * loud) * (q * 0.8 + t * 31.0).sin();
+                let trembles = (1.4 + 1.2 * loud) * (q * 0.8 + t * 31.0).sin();
                 Column::Swing(swing * 0.5, self.bend * 0.45 * d * d + trembles)
             }
             // A V like drawn brows, with teeth. As a mouth it stands on its head.
@@ -770,6 +795,49 @@ const TONES: [Option<Tone>; 11] = [
 const LAMP: u8 = 8;
 /// As in the pose before.
 const SAME: u8 = 9;
+
+/// What is sky and not the planet. Not in a file.
+const SKY: u8 = 11;
+/// The line around a figure: all that is so near.
+const AROUND: [[i32; 2]; 12] =
+    [[1, 0], [-1, 0], [0, 1], [0, -1], [2, 0], [-2, 0], [0, 2], [0, -2], [1, 1], [-1, 1], [1, -1], [-1, -1]];
+
+fn is_open(number: u8) -> bool {
+    matches!(number, 4 | 5)
+}
+
+/// A pose without holes: its gaps are sky, and so is a line around it.
+fn solid(pose: &[u8]) -> Vec<u8> {
+    let (wide, high) = (WIDTH as usize, HEIGHT as usize);
+    let mut solid: Vec<u8> = pose.iter().map(|number| if is_open(*number) { SKY } else { *number }).collect();
+    let rim = (0..wide).flat_map(|x| [x, PIXELS - 1 - x]);
+    let mut open: Vec<usize> = rim.chain((0..high).flat_map(|y| [y * wide, y * wide + wide - 1])).collect();
+    // From outside through all that is open.
+    while let Some(at) = open.pop() {
+        if solid[at] != SKY {
+            continue;
+        }
+        solid[at] = pose[at];
+        let x = at % wide;
+        let beside = [(x > 0, 1), (at >= wide, wide)].into_iter().filter(|(is, _)| *is).map(|(_, n)| at - n);
+        open.extend(beside);
+        let beside = [(x + 1 < wide, 1), (at + wide < PIXELS, wide)];
+        open.extend(beside.into_iter().filter(|(is, _)| *is).map(|(_, n)| at + n));
+    }
+    for at in (0..PIXELS).filter(|at| !is_open(pose[*at])) {
+        let (x, y) = ((at % wide) as i32, (at / wide) as i32);
+        for [u, v] in AROUND {
+            let (x, y) = (x + u, y + v);
+            if (0..WIDTH).contains(&x) && (0..HEIGHT).contains(&y) {
+                let near = &mut solid[(y * WIDTH + x) as usize];
+                if is_open(*near) {
+                    *near = SKY;
+                }
+            }
+        }
+    }
+    solid
+}
 
 /// The open air, the glass and the paper: where the wave may stand.
 fn stands(number: u8) -> bool {
@@ -839,14 +907,27 @@ mod tests {
     }
 
     #[test]
+    fn nothing_is_seen_through_a_figure_and_a_line_of_sky_runs_around_it() {
+        let at = |x: usize, y: usize| y * WIDTH as usize + x;
+        // A frame with a hole.
+        let mut pose = vec![4; PIXELS];
+        for (x, y) in (50..60).flat_map(|x| (50..60).map(move |y| (x, y))) {
+            pose[at(x, y)] = if (52..58).contains(&x) && (52..58).contains(&y) { 5 } else { 0 };
+        }
+        let solid = solid(&pose);
+        assert_eq!([at(55, 55), at(48, 55), at(61, 55), at(49, 49)].map(|at| solid[at]), [SKY; 4]);
+        assert_eq!([at(47, 55), at(62, 55), at(48, 48), at(50, 50)].map(|at| solid[at]), [4, 4, 4, 0]);
+    }
+
+    #[test]
     fn a_mood_begins_and_ends_with_its_step() {
         let mut ring = Character::new(Who::Ring);
-        let mut picture = Picture::new(104, 128, Tone::Glacier);
+        let mut picture = Picture::new(WIDTH as usize, HEIGHT as usize, Tone::Glacier);
         let mut poses = Vec::new();
         for i in 0..15 {
             let mood = [Mood::Glad, Mood::Low, Mood::Calm][i / 5];
             let now = Now { seconds: i as f64 * 0.1, mood, speech: Speech::default(), still: false };
-            ring.draw(&mut picture, 0, 0, &now);
+            ring.draw(&mut picture, [0, 0], false, Tone::Glacier, &now);
             poses.push(ring.pose);
         }
         let [(glad, _), (low, _), ..] = FIGURES[0].poses.steps;

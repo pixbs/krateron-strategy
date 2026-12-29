@@ -11,6 +11,7 @@ use rules::{Command, Cover, FREE, Figure, Goal, Level, Mood, Say, Side, State, g
 
 use super::figure::{self, Turns};
 use super::hud::Zones;
+use super::sheet;
 use super::stage::{Room, Stage};
 use crate::ball;
 use crate::match_::{EASIER, Match, PLAYER, begin, find, played};
@@ -100,8 +101,6 @@ pub(crate) struct Ending {
     says: Vec<Say>,
     said: usize,
     turns: Turns,
-    /// The last one who spoke sinks.
-    goes: bool,
     /// From left to right, the last one is the next step.
     items: Vec<Item>,
     /// Whether the planet has been told.
@@ -402,8 +401,7 @@ impl Ending {
             lines: vec![Line::Name(format!("{} {whose}", level.title))],
             says: Vec::new(),
             said: 0,
-            turns: Turns::first(),
-            goes: false,
+            turns: Turns::default(),
             items: Vec::new(),
             told: false,
             seconds: 0.0,
@@ -596,12 +594,7 @@ impl Ending {
         let paper = self.paper(&zones);
         let mut fresh = !still && before != beat(self.seconds) || self.ms <= paper.ends();
         if self.speaks() {
-            let say = &self.says[self.said];
-            let words = (!self.goes).then_some(say);
-            fresh |= self.turns.step(&mut shared.output, seconds, still, say.who, words);
-            if self.goes && self.turns.is_gone() {
-                (self.said, fresh) = (self.says.len(), true);
-            }
+            fresh |= self.turns.step(&mut shared.output, seconds, still, &self.says[self.said]);
         } else {
             self.ms += if still { f64::INFINITY } else { seconds * 1000.0 };
             let (count, _) = paper.comes(self.ms);
@@ -645,12 +638,8 @@ impl Ending {
     pub fn draw(&mut self, picture: &mut Picture, zones: &Zones, still: bool) {
         let seconds = if still { 0.0 } else { self.seconds };
         ball::sky(picture, seconds);
-        if let Some(say) = self.says.get(self.said) {
-            let words = (!self.goes && self.turns.stands()).then_some(say);
-            self.turns.draw(picture, zones, (say.who, say.mood), words, [self.goes, still]);
-            if let Some(say) = words {
-                self.turns.say(picture, zones, say, ((seconds / BEAT) as u64).is_multiple_of(2));
-            }
+        if self.speaks() {
+            self.turns.draw(picture, zones, (&self.says, self.said), still, Tone::Night);
             return;
         }
         self.print(picture, zones);
@@ -740,14 +729,16 @@ impl Ending {
         };
         if matches!(input, Input::Press { .. } | Input::Key(_)) {
             if self.speaks() {
+                let skips =
+                    matches!(input, Input::Press { x, y, .. } if sheet::is_skip(zones, zones.pixel(x, y)));
                 match self.says.get(self.said + 1) {
-                    _ if self.goes => {}
+                    Some(_) if skips => self.said = self.says.len(),
                     _ if self.turns.tells() => self.turns.tell(),
                     Some(next) => {
                         self.turns.go_on(&self.says[self.said], next);
                         self.said += 1;
                     }
-                    None => (self.goes, self.turns) = (true, Turns::default()),
+                    None => self.said += 1,
                 }
                 return Ended::Held;
             }
@@ -837,8 +828,8 @@ impl Ending {
     }
 
     pub fn controls(&self, zones: &Zones) -> Vec<Control> {
-        if let Some(say) = self.says.get(self.said).filter(|_| !self.goes) {
-            return vec![Control { name: "Go on".into(), place: figure::place(zones, say), on: true }];
+        if self.speaks() {
+            return sheet::controls(zones, &self.says[self.said..]);
         }
         let items = self.items(zones).into_iter();
         items.map(|(item, place)| Control { name: item.name().into(), place, on: true }).collect()
@@ -1213,7 +1204,8 @@ mod tests {
         shared.levels.push(level.clone());
         let mut ending = ended(&mut shared, &level, false, PLAYER);
         let zones = Zones::new(&PHONE);
-        assert!(ending.controls(&zones).iter().all(|control| control.name == "Go on"));
+        let names: Vec<_> = ending.controls(&zones).into_iter().map(|control| control.name).collect();
+        assert_eq!(names, ["Go on", "Skip"]);
         ending.input(&mut shared, Input::Key(Key::Accept));
         assert_eq!(ending.said(&zones).last().unwrap(), "Ring: Listen.");
         ending.input(&mut shared, Input::Key(Key::Accept));

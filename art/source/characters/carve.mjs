@@ -1,7 +1,7 @@
 // Still pictures of the characters: modelled as solids, set into the game's four tones. node carve.mjs out.png scale a,b,c
 import {Worker,isMainThread,workerData,parentPort} from 'worker_threads';import fs from 'fs';import {read,write} from './png.mjs';import {ROBOTS} from './robots.mjs';import {STORY} from './story.mjs';
-// BIG=2 carves the same solids twice as large, 208 x 256. No picture is ever stretched.
-export const BIG=+process.env.BIG||1,W=104*BIG,H=128*BIG;
+// Twice as large as the solids are measured, 208 x 256. No picture is ever stretched.
+export const BIG=+process.env.BIG||2,W=104*BIG,H=128*BIG;
 const {hypot,abs,max,min,sin,cos,atan2,sqrt,PI,round,floor}=Math;
 const sm=(a,b,k)=>{const h=max(k-abs(a-b),0)/k;return min(a,b)-h*h*k*.25};
 const el=(x,y,z,a,b,c)=>{const p=x/a,q=y/b,r=z/c,k=sqrt(p*p+q*q+r*r);if(k<1e-6)return-min(a,b,c);const s=p/a,t=q/b,u=r/c;return k*(k-1)/sqrt(s*s+t*t+u*u)};

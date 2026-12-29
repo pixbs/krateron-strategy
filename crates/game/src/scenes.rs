@@ -314,7 +314,7 @@ fn looks(picture: &mut Picture, y: i32) {
     }
 }
 
-/// A character in its eight moods, in the order of [`Mood::ALL`]. It speaks, pauses and begins again.
+/// A character in its eight moods, in the order of [`Mood::ALL`], as many at once as fit. It speaks, pauses and begins again.
 struct Moods {
     who: Who,
     figures: [Character; 8],
@@ -352,14 +352,18 @@ impl Place for Moods {
         let next = now.next.map_or(1.0 / 12.0, |letter| letter.min(1.0 / 12.0));
         picture.tones.fill(Tone::Glacier);
         let (width, height) = (picture.width as i32, picture.height as i32);
-        let columns = if width < 4 * character::WIDTH { 2 } else { 4 };
-        let (wide, high) = (width / columns, height / (8 / columns));
-        for (i, (figure, mood)) in (0..).zip(self.figures.iter_mut().zip(Mood::ALL)) {
+        // As many side by side as there is room for, among them the one that is heard.
+        let columns = (width / character::WIDTH).clamp(1, 4);
+        let rows = (height / character::HEIGHT).clamp(1, 8 / columns);
+        let (wide, high, most) = (width / columns, height / rows, (columns * rows) as usize);
+        let from = heard as usize / most * most;
+        let shown = self.figures.iter_mut().zip(Mood::ALL).skip(from).take(most);
+        for (i, (figure, mood)) in (0..).zip(shown) {
             let speech = Speech::of(TEXT, mood, self.seconds % LASTS);
             let (x, y) = (i % columns * wide, i / columns * high);
             let left = x + (wide - character::WIDTH) / 2;
             let now = Now { seconds: self.seconds, mood, speech, still: shared.still };
-            figure.draw(picture, left, y + high - character::HEIGHT, &now);
+            figure.draw(picture, [left, y + high - character::HEIGHT], false, Tone::Glacier, &now);
         }
         Frame { fresh: true, next: (!shared.still).then_some(next), ..Frame::default() }
     }
