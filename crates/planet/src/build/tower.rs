@@ -35,11 +35,13 @@ pub fn towers(world: &World, maker: &mut Maker) {
     for (tile, site) in world.tiles.iter().zip(&world.sites) {
         if let Kind::Tower { high } = site.kind {
             let size = size(world, tile, 0);
-            let key = format!("tower {} {} {:?} {high} {}", world.n, tile.id, site.race, site.side == 0);
+            let wired = !site.gates.is_empty();
+            let key =
+                format!("tower {} {} {:?} {high} {} {wired}", world.n, tile.id, site.race, site.side == 0);
             maker.keep(&key, |maker| {
                 near(maker.on(tile), tile, model(site.race, high), size, Stuff::Seal);
                 let foot = yard(world, tile.id, 0, Only::Far).foot;
-                far(&mut Sketch { maker, size, foot }, site.race, high);
+                far(&mut Sketch { maker, size, foot }, site.race, high, wired);
                 if world.blanket == Blanket::Nothing {
                     without_snow(maker, site.race);
                 }
@@ -61,7 +63,7 @@ fn unlit(maker: &mut Maker) {
 
 /// The far drawing of a tower: what a race holds, and little of the frame it holds it in. The light is a line of one pixel
 /// or a flat spot, so that it stays in one piece at any size.
-fn far(draw: &mut Sketch, race: Race, high: bool) {
+fn far(draw: &mut Sketch, race: Race, high: bool, wired: bool) {
     match race {
         Race::Basalt => far_eye(draw, high),
         Race::Shell => far_swirl(draw, high),
@@ -69,6 +71,16 @@ fn far(draw: &mut Sketch, race: Race, high: bool) {
         Race::Keep => far_blade(draw, high),
         Race::Fortress => far_mirror(draw, high),
         Race::Tether => far_moon(draw, high),
+    }
+    // The light of these begins behind the end of the wire. Without a wire it would lie alone there.
+    let near = match race {
+        Race::Shell => ([0., if high { -7.2 } else { -5.9 }], 0.3),
+        Race::Saucer => ([0., -3.6], 0.9),
+        Race::Keep => ([0., -4.6], 1.4),
+        _ => return,
+    };
+    if wired {
+        draw.climb(&[near]);
     }
 }
 
