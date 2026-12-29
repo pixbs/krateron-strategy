@@ -19,6 +19,7 @@ targets:
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         LSApplicationCategoryType: public.app-category.strategy-games
+        ITSAppUsesNonExemptEncryption: false # TestFlight asks for each build without it
         UILaunchScreen:
           UIColorName: Glacier
         UIStatusBarHidden: true
@@ -40,7 +41,7 @@ targets:
     settings:
       PRODUCT_BUNDLE_IDENTIFIER: co.dimm.krateron
       MARKETING_VERSION: 1.1.0
-      CURRENT_PROJECT_VERSION: 2
+      CURRENT_PROJECT_VERSION: 5
       SWIFT_VERSION: 6.0
       TARGETED_DEVICE_FAMILY: "1,2"
       ARCHS: arm64
