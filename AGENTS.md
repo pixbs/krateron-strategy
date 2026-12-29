@@ -23,6 +23,13 @@ Once for each clone: `git config core.hooksPath .githooks`.
 8. `main` is red: that comes before everything else. Mend it or revert.
 9. A part, a shared change or a mend of `main` gets a small issue of its own first (`gh issue create`, same milestone), and its pull request closes that one. Only the last part closes the big issue.
 
+## Versions
+
+- One milestone is one version and is called so: number, then name. Every issue stands in the version it ships with. "Later" is no version: an issue leaves it before work on it starts. `conventions` enforces it.
+- `main` carries the next version, in `Cargo.toml` only. `ci` is red when that version has a tag. The build number is the count of commits, nobody types it.
+- The middle number goes up for a milestone, and that version gets a name. The last one goes up for a mend of what is released, without a name. The first one only when the owner says so.
+- The owner picks the name and says when to release.
+
 ## Decide, do not ask
 
 Nobody answers questions during the build. A step that is refused is not worked around: note it in the pull request or the report and go on with the next thing. Take the simplest way that fits `docs/play.md` and `docs/interface.md`, and write it into the pull request as `Assumed: ...`. New ideas beyond the issue are left out.

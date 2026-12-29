@@ -5,6 +5,11 @@ plugins {
     id("com.android.application") version "9.5.3"
 }
 
+val root = file("../..")
+val commits = providers.exec {
+    workingDir = root
+    commandLine("git", "rev-list", "--count", "HEAD")
+}.standardOutput.asText.get().trim().toInt()
 val oldest = 30
 val targets = mapOf("arm64-v8a" to "aarch64-linux-android", "x86_64" to "x86_64-linux-android")
 
@@ -16,8 +21,8 @@ android {
         applicationId = "co.dimm.krateron"
         minSdk = oldest
         targetSdk = 36
-        versionCode = 3
-        versionName = "1.1.0"
+        versionCode = commits
+        versionName = root.resolve("Cargo.toml").readLines().first { it.startsWith("version = ") }.split('"')[1]
     }
     // The same key on every machine, so a new build installs over the old one. Never used for a store.
     signingConfigs.getByName("debug") {
@@ -33,7 +38,6 @@ android {
     }
 }
 
-val root = file("../..")
 val cargo = tasks.register<Exec>("cargo") {
     val tools = androidComponents.sdkComponents.ndkDirectory.get().dir("toolchains/llvm/prebuilt").asFile
     workingDir = root
