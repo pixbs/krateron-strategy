@@ -301,6 +301,11 @@ impl Globe {
         self.painter.pick(x, y).map(usize::from)
     }
 
+    /// Another sky behind the last picture.
+    pub fn behind(&self, picture: &mut kit::Picture, sky: &kit::Picture) {
+        self.painter.behind(picture, sky);
+    }
+
     /// The tile of the unit whose body is seen at a pixel of the last picture.
     pub fn body(&self, x: i32, y: i32) -> Option<usize> {
         self.painter.body(x, y).map(usize::from)

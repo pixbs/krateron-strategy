@@ -558,6 +558,13 @@ impl Stage {
         Some([right + f64::from(x), below + f64::from(y), wide + bar::FAR].map(f64::round))
     }
 
+    /// Another sky behind a planet that has the whole picture, as in a match.
+    pub fn behind(&self, picture: &mut Picture, sky: &Picture) {
+        if picture.tones.len() == self.picture.tones.len() {
+            self.globe.behind(picture, sky);
+        }
+    }
+
     /// Whether a pixel of the picture shows nothing but the sky.
     pub fn is_sky(&self, [x, y]: [i32; 2]) -> bool {
         let Some(room) = self.room else { return true };

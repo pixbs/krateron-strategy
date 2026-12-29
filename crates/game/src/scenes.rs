@@ -616,6 +616,7 @@ const END: Key = Key {
     form: Form::Star,
     state: key::State::Ready,
     touch: Touch::None,
+    side: None,
     dark: false,
     done: 0.0,
     ms: 0.0,
