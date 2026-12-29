@@ -428,9 +428,7 @@ impl Map {
         let low =
             seats(zones)[STAR][1] - 18 - Told { words: &told, ..Told::default() }.size(zones.width - 28)[1];
         let Plan { middle, radius, .. } = Plan::of(zones);
-        let mut space = Space::new(zones, low);
-        (space.stands, space.grand) = (middle, radius);
-        space
+        Space::new(zones, low, middle, radius)
     }
 
     fn camera(&self, space: &Space) -> Camera {

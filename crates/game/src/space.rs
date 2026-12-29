@@ -103,7 +103,7 @@ fn soft(part: f64) -> f64 {
 
 impl Space {
     /// `low`: where the words begin that stand below an upright map.
-    pub fn new(zones: &Zones, low: i32) -> Self {
+    pub fn new(zones: &Zones, low: i32, stands: [i32; 2], grand: f64) -> Self {
         let upright = zones.upright;
         let narrow = upright && !zones.low();
         let window = if upright {
@@ -139,8 +139,8 @@ impl Space {
             window,
             middle: [left + width / 2., top + height / 2.],
             field: [wide, high],
-            stands: [left + width / 2., top + height / 2.].map(|far| far.round() as i32),
-            grand: (width * 0.37).min((height - 70.) * 0.44),
+            stands,
+            grand,
             small: if narrow { 10. } else { 8. },
             suns: Vec::new(),
             all: Camera { at: [0.; 2], zoom: 0.1 },
@@ -251,11 +251,6 @@ impl Space {
         let whole = 1. / to.zoom - 1. / from.zoom;
         let part = if whole.abs() < 1e-6 { part } else { (1. / zoom - 1. / from.zoom) / whole };
         Camera { at: way(part), zoom }
-    }
-
-    /// The pixel where stands what one looks at.
-    pub fn middle(&self) -> [i32; 2] {
-        self.middle.map(|far| far.round() as i32)
     }
 
     pub fn is_upright(&self) -> bool {
@@ -387,7 +382,7 @@ mod tests {
         for (width, height) in [(780, 1688), (640, 1136), (1640, 2360), (1440, 900), (2796, 1290)] {
             let density = if width == 1440 { 1. } else { 2.5 };
             let zones = Zones::new(&Screen { width, height, density, covered: [0.; 4] });
-            let space = Space::new(&zones, zones.height - 100);
+            let space = Space::new(&zones, zones.height - 100, [100; 2], 80.);
             let all = space.stand(At::Galaxies, 0.);
             let seen: Vec<_> = space.suns.iter().map(|sun| space.seen(&all, *sun)).collect();
             for (i, [x, y]) in seen.iter().enumerate() {
