@@ -572,11 +572,11 @@ impl Place for FreePlay {
             self.leaves = Some(ms);
             let east = (self.time * TURN + 180.).rem_euclid(360.) - 180.;
             draw_stars(picture, &HERE, self.time);
+            let [x, y, size] = self.setup.square(&zones);
             let stage = self.stage();
             stage.aside(east * (1. - eased(ms)), 0.);
             // Day comes from the planet, as on the map.
-            let ([x, y, size], corner) =
-                (self.setup.square(&zones), f64::from(zones.width).hypot(zones.height.into()));
+            let corner = f64::from(zones.width).hypot(zones.height.into());
             disc(picture, [x + size / 2, y + size / 2], eased(ms) * corner, Tone::Glacier);
             nearer(stage, picture, &zones, [x, y, size], ms);
             let level = self.setup.free.number();
