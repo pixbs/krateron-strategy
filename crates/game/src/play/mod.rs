@@ -13,6 +13,7 @@ pub(crate) mod rival;
 mod sheet;
 pub(crate) mod signs;
 pub(crate) mod skills;
+mod sky;
 pub(crate) mod stage;
 #[cfg(test)]
 mod table;
@@ -42,6 +43,7 @@ use pause::{Pause, Paused};
 use rival::Watch;
 use signs::Sign;
 use skills::{Touched, Tree};
+use sky::Sky;
 use stage::{Room, Stage, Tap};
 use talk::Talk;
 use teach::{Missed, Teach};
@@ -72,6 +74,7 @@ pub(crate) struct Play {
     fled: Vec<(Side, [TileId; 2])>,
     /// It is a rival's turn.
     watch: Option<Watch>,
+    sky: Sky,
     /// The player has tapped since the turn began: the goal and what was lost no longer show themselves.
     tapped: bool,
     /// For what the player does.
@@ -144,6 +147,7 @@ impl Play {
             moving: None,
             fled: Vec::new(),
             watch: None,
+            sky: Sky::default(),
             tapped,
             ear: Ear::default(),
             ending: None,
@@ -939,6 +943,9 @@ impl Place for Play {
             fresh |= self.lessons.step(seconds, &zones, low, still);
         }
         self.hud.comes = self.moving.as_ref().and_then(Motion::comes);
+        let rival = Some(game.state().side).filter(|side| *side != PLAYER);
+        moves |= !paused && self.sky.step(rival, seconds, still);
+        self.hud.dark = self.sky.is_dark();
         // His edge grows and his way lies there longer and longer.
         fresh |= moves || watches;
         self.moved = moves;
@@ -951,8 +958,9 @@ impl Place for Play {
             if paused {
                 self.pause.draw(picture, shared, &zones);
             } else {
+                self.sky.draw(picture, stage);
                 if !self.talk.speaks() {
-                    view.draw_goal(picture, stage);
+                    view.draw_goal(picture, stage, self.hud.dark);
                 }
                 let mut signs = signs::signs(game, &self.hand, self.hud.pressed());
                 self.teach.first(game, &mut signs);
@@ -991,7 +999,7 @@ impl Place for Play {
                     watch.draw_way(picture, stage);
                 }
                 if self.talk.speaks() {
-                    hud::draw_pause(picture, &zones);
+                    hud::draw_pause(picture, &zones, self.hud.dark);
                 } else {
                     self.hud.draw(picture, &view, &zones);
                 }

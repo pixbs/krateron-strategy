@@ -53,6 +53,8 @@ pub struct Key<'a> {
     pub touch: Touch,
     /// It stands on the night, not on the sky of a day.
     pub dark: bool,
+    /// A star that beats in the colour of this side: the turn of a rival goes by faster.
+    pub side: Option<u8>,
     /// A star grows with it, from 0 to 1.
     pub done: f64,
     /// The clock by which a star beats.
@@ -125,7 +127,11 @@ impl Key<'_> {
         let word = if tall && !big { slot + 5 } else { slot };
         self.name(picture, [x, word], big, if self.dark { Tone::Snow } else { Tone::Night });
         let next = self.state == State::Next;
-        let radius = if next { 17.0 + motion::beat(self.ms) } else { 14.0 + 3.0 * self.done };
+        let radius = match self.side {
+            _ if next => 17.0 + motion::beat(self.ms),
+            Some(_) => 14.0 + motion::beat(self.ms),
+            None => 14.0 + 3.0 * self.done,
+        };
         let touched = if self.touch == Touch::None { 0.0 } else { 2.0 };
         let radius = radius * if tall { 1.0 } else { 0.8 } + touched + self.pressed();
         let y = slot - 4 - radius.round() as i32;
@@ -133,7 +139,8 @@ impl Key<'_> {
             let behind = if self.dark { Tone::Glacier } else { Tone::Shade };
             shape::star(picture, [x, y], radius * 0.6 * there, true, behind);
         }
-        shape::star(picture, [x, y], radius * there, false, Tone::Snow);
+        let tone = self.side.map_or(Tone::Snow, Tone::side);
+        shape::star(picture, [x, y], radius * there, false, tone);
     }
 
     /// The word on the ground, with a line of the ground around it where it lies over something else.

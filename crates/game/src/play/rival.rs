@@ -394,6 +394,8 @@ pub(crate) fn counts(state: &State) -> Option<(Side, u32)> {
 struct Moment {
     play: Play,
     begun: bool,
+    /// Night still falls.
+    dusk: bool,
 }
 
 impl Place for Moment {
@@ -402,6 +404,13 @@ impl Place for Moment {
     }
 
     fn frame(&mut self, shared: &mut Shared, seconds: f64, picture: &mut Picture) -> Frame {
+        if self.dusk && !self.begun {
+            let still = std::mem::take(&mut shared.still);
+            (0..6).for_each(|_| _ = self.play.frame(shared, 0.05, picture));
+            shared.still = still;
+            self.begun = true;
+            return Frame { fresh: true, next: Some(0.0), go: None };
+        }
         if shared.still && !self.begun {
             for _ in 0..7 {
                 self.play.frame(shared, 0.1, picture);
@@ -443,11 +452,29 @@ pub(crate) fn learns() -> Match {
 }
 
 fn moment(game: Match) -> Box<dyn Place> {
-    Box::new(Moment { play: Play::scene(game), begun: false })
+    Box::new(Moment { play: Play::scene(game), begun: false, dusk: false })
 }
 
+/// Yellow has his turn, and blue comes after him.
+fn two() -> Match {
+    let first = "planet 3\nland 2 3 5-9 15 34-43 66 68 73 87 88\nsides red yellow blue\nred 6 8 37 38 40-42\n\
+                 yellow 2 3 5 7\nblue 15 34 35 68\nbase 3 34 40\nstore 3 5 5\nstore 34 5 5\nstore 40 5 7\n\
+                 red rank1 38 41\nyellow rank2 5 7\nblue rank1 35";
+    let rival = |side| Rival { side, hostility: 100, logic: Logic::Greedy };
+    let first = first.parse().expect("a scene has a state that can be read");
+    let rivals = vec![rival(Side::Yellow), rival(Side::Blue)];
+    let mut game = Match::start(&Level { first, rivals, ..campaign().swap_remove(10) });
+    game.send(Command::End).expect("the turn can always end");
+    game
+}
+
+/// What red has when blue attacks.
+const RED: &str = "red 6 38-42 63\nred rank1 38! 39!\npanels 41\nstore 40 5 7";
+
 pub(crate) const SCENES: &[Scene] = &[
-    ("rival", || moment(attack("red 6 38-42 63\nred rank1 38! 39!\npanels 41\nstore 40 5 7"))),
+    ("rival", || moment(attack(RED))),
+    ("rival-dusk", || Box::new(Moment { play: Play::scene(attack(RED)), begun: false, dusk: true })),
+    ("rival-two", || moment(two())),
     ("skills-rival", || moment(learns())),
 ];
 #[cfg(test)]

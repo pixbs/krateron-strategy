@@ -117,6 +117,19 @@ impl Painter {
         }
     }
 
+    /// Another sky, as large as the picture, where the last one showed nothing else.
+    pub fn behind(&self, picture: &mut Picture, sky: &Picture) {
+        let rows = picture.tones.chunks_exact_mut(picture.width).zip(sky.tones.chunks_exact(sky.width));
+        for (y, (row, sky)) in rows.enumerate() {
+            let from = self.looks.at(0, self.looks.height - 1 - y as i32);
+            for ((tone, sky), look) in row.iter_mut().zip(sky).zip(&self.looks.cells[from..]) {
+                if look.is == 0 && *tone == Tone::Glacier {
+                    *tone = *sky;
+                }
+            }
+        }
+    }
+
     /// The ground of a tile takes a tone where `on` says so, from 0 at its border to 1 in its middle. `corners` and
     /// `mid` are places in the picture.
     pub fn colour(
