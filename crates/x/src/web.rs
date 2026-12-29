@@ -11,7 +11,7 @@ use game::{Game, Input, Screen};
 
 use crate::{Outcome, cargo, png, root};
 
-/// Into `dist`: what ci.yml puts online.
+/// Into `dist`: what ci.yml and release.yml put online.
 pub fn build() -> Outcome {
     cargo(&["build", "--quiet", "--release", "--package", "web", "--target", "wasm32-unknown-unknown"])?;
     let target = std::env::var("CARGO_TARGET_DIR").map_or_else(|_| root().join("target"), PathBuf::from);
@@ -29,8 +29,8 @@ pub fn build() -> Outcome {
     copy(root().join("shell/android/src/main/res/drawable-xxxhdpi/icon.png"), "icon.png")?;
     fs::write(dist.join("share.png"), share()?).map_err(|why| why.to_string())?;
     fs::write(dist.join("version.txt"), version()?).map_err(|why| why.to_string())?;
-    // A preview has no service worker, so that nobody looks at an old build.
-    let preview = std::env::var("GITHUB_EVENT_NAME").is_ok_and(|event| event == "pull_request");
+    // A preview, all that GitHub builds without a tag, has no service worker, so that nobody looks at an old build.
+    let preview = std::env::var("GITHUB_REF_TYPE").is_ok_and(|built| built != "tag");
     let worker = dist.join("sw.js");
     let done = if preview { fs::remove_file(worker) } else { stamp(&dist, &worker) };
     done.map_err(|why| format!("sw.js: {why}"))

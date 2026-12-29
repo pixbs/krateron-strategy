@@ -17,7 +17,7 @@ So the public link of TestFlight has no twin at first. The nearest thing is a cl
 
 ## An upload
 
-1. `gh workflow run phones`. The run keeps `krateron-release.aab` under the name `google-play`.
+1. A release keeps `krateron-release.aab` with its run, under the name `google-play`, for 7 days. In between: `gh workflow run phones`.
 2. `gh run download <run> --name google-play`, then a new release on the track in the Play Console.
 
 The run signs the bundle with the upload key when two secrets exist: `UPLOAD_KEY`, a PKCS 12 file in base64 with the alias `upload`, and `UPLOAD_PASSWORD`. Google keeps the key that signs what people install. A lost upload key can be replaced in the Play Console.
