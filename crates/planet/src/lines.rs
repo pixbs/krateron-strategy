@@ -334,7 +334,18 @@ fn place(sight: &Sight, line: &Line, down: i32) -> Option<([End; 2], u8)> {
         Some(End { x, y: y - down, values: [sight.spot(seen + t * hide).near, along, sun] })
     };
     let ends = [end(line.ends[0], line.along[0])?, end(line.ends[1], line.along[1])?];
-    let tone = if owned { 3 + line.side } else { colour(line.colour as u8, tile.owner) };
+    let right = || line.wall.is_some_and(|wall| wall.dot(sight.camera.right) > 0.1);
+    let tone = match line.side {
+        0 if line.turns => {
+            if right() {
+                NIGHT
+            } else {
+                SHADE
+            }
+        }
+        0 => colour(line.colour as u8, tile.owner),
+        side => 3 + side,
+    };
     Some((ends, tone))
 }
 

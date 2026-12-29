@@ -145,7 +145,10 @@ impl Yard {
                 let plan = site.plan(point.at);
                 let key = (face.only as u8, plan.map(|v| (v * 40.).round() as i64));
                 let other = *firsts.entry(key).or_insert(i);
+                // What floats over a tower does not come apart from it.
+                let tower = matches!(world.sites[id].kind, Kind::Tower { .. });
                 if world.sites[id].kind != Kind::Panels {
+                    let other = if tower { 0 } else { other };
                     let (a, b) = (lead(&mut leads, i), lead(&mut leads, other));
                     leads[a.max(b)] = a.min(b);
                 }

@@ -1,9 +1,10 @@
-// Writes the bases and drills of the five races as the file that crates/planet builds in:
-//   node art/source/races/shapes.mjs
+// Writes the bases and drills of the five races and the towers of all six as the files that crates/planet builds in:
+//   node art/source/races/shapes.mjs [races] [towers]
 import fs from "node:fs";
 import { Capital } from "./page/draw.js";
 
 const here = new URL(".", import.meta.url), read = name => JSON.parse(fs.readFileSync(new URL(`page/${name}.json`, here), "utf8"));
+const only = process.argv.slice(2), wanted = name => !only.length || only.includes(name);
 const RACES = ["white-shell", "saucer-monument", "stealth-keep", "desert-fortress", "tether"];
 const TONES = ["night", "shade", "glacier", "snow", "dusk", "steel", "pale", "frost"], OWNER = 13;
 // The ramps of `materials.rs`: left wall, right wall, top in the shade, top in the light.
@@ -41,7 +42,7 @@ function join(pieces) {
   const key = (a, b) => a + "|" + b, sides = new Map();
   const put = f => f.points.forEach((p, i) => sides.set(key(p.join(), f.points[(i + 1) % f.points.length].join()), f));
   const drop = f => f.points.forEach((p, i) => { const k = key(p.join(), f.points[(i + 1) % f.points.length].join()); if (sides.get(k) === f) sides.delete(k); });
-  const flat = (a, b) => a.word === b.word && dot(a.normal, b.normal) > (Object.values(RAMPS).indexOf(a.word) < 8 ? .98 : .99999);
+  const flat = (a, b) => a.word === b.word && a.part === b.part && a.open === b.open && dot(a.normal, b.normal) > (Object.values(RAMPS).indexOf(a.word) < 8 ? .98 : .99999);
   const convex = ({ points, normal }) => points.every((p, i) => {
     const q = points[(i + 1) % points.length], r = points[(i + 2) % points.length];
     return dot(cross(sub(q, p), sub(r, q)), normal) > -.002 * Math.hypot(...sub(q, p));
@@ -68,7 +69,7 @@ function tops(faces) {
   const area = f => Math.hypot(...f.points.slice(2).reduce((s, p, i) => { const c = cross(sub(f.points[i + 1], f.points[0]), sub(p, f.points[0])); return s.map((v, k) => v + c[k]); }, [0, 0, 0]));
   const groups = []; let number = 0;
   for (const f of faces.filter(f => f.normal[2] > .8)) {
-    const own = p => f.points.some(q => q.join() === p.join()), near = groups.filter(g => g[0].word === f.word && dot(g[0].normal, f.normal) > .9999 && g.some(h => h.points.some(own)));
+    const own = p => f.points.some(q => q.join() === p.join()), near = groups.filter(g => g[0].word === f.word && g[0].part === f.part && dot(g[0].normal, f.normal) > .9999 && g.some(h => h.points.some(own)));
     for (const g of near) groups.splice(groups.indexOf(g), 1);
     groups.push([f, ...near.flat()]);
   }
@@ -107,6 +108,76 @@ function shape(m) {
   return `${m.m.length} triangles, ${rest.filter(r => r[0] === "f").length} faces, reach ${reach / 1000 | 0}`;
 }
 
-const [capitals, towns] = ["capitals", "towns"].map(read);
-for (const race of RACES) for (const [name, all] of [["base", capitals], ["drill", towns]]) console.log(race, name, shape(all[race]));
-fs.writeFileSync(new URL("../../../crates/planet/shapes/races.txt", here), out.join("\n") + "\n");
+if (wanted("races")) {
+  const [capitals, towns] = ["capitals", "towns"].map(read);
+  for (const race of RACES) for (const [name, all] of [["base", capitals], ["drill", towns]]) console.log(race, name, shape(all[race]));
+  fs.writeFileSync(new URL("../../../crates/planet/shapes/races.txt", here), out.join("\n") + "\n");
+}
+
+// ---- the towers
+
+const TOWERS = ["eye-pillars", "flow-swirl", "block-walls", "blade-platform", "held-mirror", "line-moon"];
+// The ramps of a tower: each belongs to one material, whatever way a face of it looks.
+const TOWER = { ...RAMPS, 3: "snow", 101: "shaft", 113: "hoop", 123: "rock", 5763: "sail", 4115: "inner", 5623: "tail", 441: "hollow", 1757: "facet", 404: "plank", 1557: "blade", 4657: "mesa", 411: "mirror", 104: "husk", 4516: "moon", 1556: "block" };
+const MOMENTS = 12, NET = 1.2;
+
+// The same page, four times as large and without its tones: only which triangle each pixel shows.
+async function eyes() {
+  const src = fs.readFileSync(new URL("towers/page/draw.js", here), "utf8")
+    .replace("W = 88, H = 104, CX = 44, CY = 62", "W = 352, H = 416, CX = 176, CY = 248").replace("PPU = 16 / 6", "PPU = 64 / 6").replace("this.light(yaw);", "return;");
+  return (await import("data:text/javascript," + encodeURIComponent(src))).Capital;
+}
+
+function tower(m, Eye) {
+  const eye = new Eye(m), shows = m.m.map(() => [0, 0]); let reach = 0;
+  const solid = k => !GROUND.includes(m.mats[m.m[k]].name), far = (p, more = 0) => { reach = Math.max(reach, (Math.hypot(p[0], p[1]) + more) * 1000); };
+  const net = m.lines.find(l => l[1] === OWNER && l[4] === NET), at = (v, i) => [...v.slice(i * 3, i * 3 + 3)];
+  for (let moment = 0; moment < MOMENTS; moment++) {
+    eye.pose(moment / MOMENTS);
+    for (const pitch of [12, 35, 60, 88]) for (let yaw = moment * 5 % 15; yaw < 360; yaw += 15) {
+      const [y, p] = [yaw, pitch].map(v => v * Math.PI / 180), viewer = [Math.sin(y) * Math.cos(p), -Math.cos(y) * Math.cos(p), Math.sin(p)];
+      eye.draw(yaw, pitch);
+      for (const k of eye.tri) if (k >= 0) shows[k][+(dot(at(eye.normal, k), viewer) < -.01)]++;
+    }
+    m.t.forEach((p, i) => { if (solid(i / 3 | 0)) far(at(eye.v, p)); });
+    // Beside a ring in the ground a wire and a squad need room, too.
+    for (const l of eye.lines) if (l[4] !== NET) l[0].forEach(p => far(p, p[2] < LOW ? 1.6 : 0));
+  }
+  eye.pose(0);
+  // Each point knows its group, so a cable can hang between two.
+  const points = new Map(), rest = [], pieces = [];
+  const point = (p, part) => { const key = p.join(" "), own = points.get(part) ?? points.set(part, new Map()).get(part); if (!own.has(key)) own.set(key, own.size); return [part, own.get(key)]; };
+  for (let k = 0; k < m.m.length; k++) {
+    const [front, behind] = shows[k]; if (!solid(k) || !(front + behind)) continue;
+    const { ramp, name } = m.mats[m.m[k]], word = TOWER[ramp[0] === ramp[1] && ramp[1] === ramp[2] && ramp[2] === ramp[3] ? ramp[0] : +ramp.join("")] ?? (ramp[0] === OWNER && "glow");
+    if (!word) throw Error(`no material for ${name}, ${ramp}`);
+    let three = [0, 1, 2].map(i => at(eye.v, m.t[k * 3 + i]).map(whole)), normal = unit(cross(sub(three[1], three[0]), sub(three[2], three[0]))); if (!normal) continue;
+    // The second wall of the shell is a mirror of the first, inside out.
+    const wrong = behind > front, turned = word === "glow" && (wrong ? normal[2] > 0 : normal[2] < 0);
+    if (wrong !== turned) { three = three.reverse(); normal = normal.map(v => -v); }
+    pieces.push({ word, points: three, normal, part: m.part[k], open: Math.min(front, behind) > 0 || turned });
+  }
+  // A bend so slight shows no gap.
+  const level = f => f.points.every(p => Math.abs(dot(sub(p, f.points[0]), f.normal)) < 120);
+  for (const f of tops(join(pieces))) rest.push([f.open || !level(f) ? "f" : "s", f.word, f.number ?? 0, ...f.points.map(p => point(p, f.part))]);
+  eye.lines.forEach(([pts, light, dark, , hide, face, part, turns], i) => {
+    if (m.lines[i] === net) return;
+    // Of a steep cable the page shows the dark line only.
+    const cable = light === 3 && dark === 0, [tone, below] = cable ? [dark, -1] : [light, dark];
+    rest.push(["l", colour(tone), colour(below), whole(hide), turns ? "turns" : "paint", face ? face.map(whole).join() : "-", ...pts.map((p, j) => point(p.map(whole), Array.isArray(part) ? part[j] : part ?? 0))]);
+  });
+  const foot = point(net[0][0].map(whole), 0); rest.push(["l", "owner", "-", 0, "glows", "-", foot, foot]);
+  const firsts = new Map(), all = []; let count = 0;
+  for (const part of [...points.keys()].sort((a, b) => a - b)) { const own = [...points.get(part).keys()]; firsts.set(part, count); all.push(...own); if (part) rest.unshift(["g", part, count, own.length]); count += own.length; }
+  towers.push(`shape ${Math.ceil(reach)} ${Math.ceil(reach)}`, "p " + all.join(" "), ...rest.map(r => r.map(v => Array.isArray(v) ? firsts.get(v[0]) + v[1] : v).join(" ")));
+  return `${m.m.length} triangles, ${rest.filter(r => "fs".includes(r[0])).length} faces, ${rest.filter(r => r[0] === "s").length} shut, reach ${reach / 1000}`;
+}
+
+const towers = [`# The tower and the high tower of each race, basalt first. Written by art/source/races/shapes.mjs: do not edit.
+# The form is that of races.txt. g is a group of points that move together: its number, the first point, how many.
+# s is a face that is never seen from behind. A line that turns is night where its wall looks right and shade where it looks left.`];
+if (wanted("towers")) {
+  const all = JSON.parse(fs.readFileSync(new URL("towers/page/towers.json", here))), Eye = await eyes();
+  for (const id of TOWERS.flatMap(id => [id, `${id}-high`])) console.log(id, tower(all[id], Eye));
+  fs.writeFileSync(new URL("../../../crates/planet/shapes/towers.txt", here), towers.join("\n") + "\n");
+}

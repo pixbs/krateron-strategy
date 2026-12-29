@@ -181,6 +181,8 @@ pub struct Line {
     pub least: f32,
     /// The way its wall looks: from behind it is left out.
     pub wall: Option<Vec3>,
+    /// Night where that wall looks right and shade where it looks left, against the tone of the wall.
+    pub turns: bool,
     /// Where it starts and ends on a longer way, for the glow that runs along it.
     pub along: [f32; 2],
     pub glows: bool,

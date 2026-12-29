@@ -11,7 +11,7 @@ use planet::build::mesh::Maker;
 use planet::build::net::{self, Net};
 use planet::build::sphere::{Tile, sphere};
 use planet::build::world::{Kind, Site, Stand, World};
-use planet::build::{city, panels};
+use planet::build::{city, panels, tower};
 use planet::{Mesh, Only, Vec3};
 
 const SIZES: std::ops::RangeInclusive<usize> = 2..=8;
@@ -28,7 +28,8 @@ fn random(tiles: &[Tile], n: usize, chance: &mut Random) -> Vec<Stand> {
             own.push(beside[one_of(beside.len())]);
         }
         for id in own {
-            let kinds = [Kind::Drill, Kind::Panels, Kind::Panels, Kind::Spires];
+            let tower = Kind::Tower { high: one_of(2) == 1 };
+            let kinds = [Kind::Drill, Kind::Panels, Kind::Panels, Kind::Spires, tower];
             let kind = kinds.get(one_of(kinds.len() + empty)).copied().unwrap_or(Kind::Empty);
             stands[id] = Stand { kind, side, unit: None };
         }
@@ -114,6 +115,7 @@ fn built(world: &World) -> Mesh {
     let mut maker = Maker::default();
     city::build(world, &mut maker);
     panels::panels(world, &mut maker);
+    tower::towers(world, &mut maker);
     net::build(world, &mut maker);
     maker.mesh
 }
@@ -134,7 +136,8 @@ fn check(world: &World, mesh: &Mesh, what: &str) {
         for base in (0..world.tiles.len()).filter(|id| world.sites[*id].kind == Kind::Base) {
             let what = format!("{what}, {only:?}, base {base}");
             let reach = reach(world, base);
-            let house = |id: &usize| world.sites[*id].kind != Kind::Empty;
+            // The light goes past a tower, or through its foot if that lies in its way.
+            let house = |id: &usize| !matches!(world.sites[*id].kind, Kind::Empty | Kind::Tower { .. });
             let lone = reach.iter().filter(|id| house(id)).count() == 1;
             let mut pieces = HashSet::new();
             for id in &reach {
@@ -153,6 +156,12 @@ fn check(world: &World, mesh: &Mesh, what: &str) {
                         assert_eq!(left, 0, "{what}: a wire stops before the panels on {id}");
                     }),
                     Kind::Empty => assert_eq!(ends.count(), 0, "{what}: a loose end on {id}"),
+                    Kind::Tower { .. } => {
+                        let ends: Vec<_> = ends.collect();
+                        let most = usize::from(only == Only::Near && !on.is_empty());
+                        assert_eq!(ends.len(), most, "{what}: ends at the tower on {id}");
+                        assert!(ends.iter().all(|End { at, .. }| foot(at)), "{what}: a loose end on {id}");
+                    }
                     _ => {
                         let ends: Vec<_> = ends.collect();
                         assert!(ends.iter().all(|End { at, .. }| foot(at)), "{what}: a loose end on {id}");

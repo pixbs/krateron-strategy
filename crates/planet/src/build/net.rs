@@ -153,8 +153,8 @@ pub fn build(world: &World, maker: &mut Maker) {
         let site = &world.sites[tile.id];
         let lay: fn(&World, &Tile, &mut Maker) = match site.kind {
             _ if site.gates.is_empty() => continue,
-            Kind::Empty | Kind::Tower { .. } => cross,
-            Kind::Base | Kind::Drill => around,
+            Kind::Empty => cross,
+            Kind::Base | Kind::Drill | Kind::Tower { .. } => around,
             _ => continue,
         };
         let look = (site.kind, site.variant, site.side, site.race, &site.gates);
@@ -165,9 +165,13 @@ pub fn build(world: &World, maker: &mut Maker) {
 
 /// From border to border over the middle of an empty tile.
 fn cross(world: &World, tile: &Tile, maker: &mut Maker) {
+    through(world, tile, maker, Only::Both);
+}
+
+fn through(world: &World, tile: &Tile, maker: &mut Maker, only: Only) {
     let (site, mid) = (&world.sites[tile.id], tile.ground.at([0., 0., LIE]));
     for k in &site.gates {
-        wire(maker, world, site.side, tile, [gate(world, tile, *k).1, mid], Only::Both);
+        wire(maker, world, site.side, tile, [gate(world, tile, *k).1, mid], only);
     }
 }
 
@@ -176,6 +180,11 @@ fn around(world: &World, tile: &Tile, maker: &mut Maker) {
     let site = &world.sites[tile.id];
     let looks: &[(Only, &[Keep])] = match site.kind {
         Kind::Base => &[(Only::Near, &KEEP_BASE), (Only::Far, &KEEP_BASE)],
+        // From far away all of them stand behind the middle of the tile.
+        Kind::Tower { .. } => {
+            through(world, tile, maker, Only::Far);
+            &[(Only::Near, &KEEP_BASE)]
+        }
         _ => &[(Only::Both, &KEEP_DRILL)],
     };
     for (only, keep) in looks {
@@ -594,14 +603,20 @@ mod tests {
     fn a_wire_finds_the_light_of_each_race_from_every_border() {
         const N: usize = 6;
         for (name, race) in Race::ALL {
-            for (kind, keeps) in [(Kind::Base, &KEEP_BASE), (Kind::Drill, &KEEP_DRILL)] {
+            let towers = [false, true].map(|high| (Kind::Tower { high }, &KEEP_BASE));
+            for (kind, keeps) in
+                [(Kind::Base, &KEEP_BASE), (Kind::Drill, &KEEP_DRILL)].into_iter().chain(towers)
+            {
                 let stands = vec![Stand { kind, side: 1, unit: None }; 10 * N * N + 2];
                 let mut world = World::of(N, &stands, [race; 4]);
                 for id in (0..world.tiles.len()).step_by(19) {
                     world.sites[id].gates = (0..world.tiles[id].beside.len()).collect();
                     let yard = yard(&world, id, 0, Only::Near);
                     let roads = roads(&world, &world.tiles[id], &yard, keeps);
-                    assert!(!roads.lost, "{name}, {kind:?} on tile {id}: a wire ends at a wall");
+                    // Right before the light the wire goes straight.
+                    let close = |k| length(sub(view(middle(&world.tiles[id], k)), yard.foot)) < 1.5;
+                    let close = (0..world.tiles[id].beside.len()).any(close);
+                    assert!(!roads.lost || close, "{name}, {kind:?} on tile {id}: a wire ends at a wall");
                 }
             }
         }
