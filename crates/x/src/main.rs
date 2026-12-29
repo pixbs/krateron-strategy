@@ -105,7 +105,9 @@ fn screen(size: &str) -> Result<Screen, String> {
         "desktop" => (1440, 900, 1.0, [0.0; 4]),
         "play" => (1080, 1920, 3.0, [0.0; 4]), // the store page, drawn with the scale 4
         "banner" => (1400, 500, 1.0, [0.0; 4]), // its banner before the keys are cut off, with the scale 2
-        _ => return Err(format!("no such size: {size}. Known: phone, tablet, window, desktop, play, banner")),
+        _ => {
+            return Err(format!("no such size: {size}. Known: phone, tablet, window, desktop, play, banner"));
+        }
     };
     Ok(Screen { width, height, density, covered })
 }
