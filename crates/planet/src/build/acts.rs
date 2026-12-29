@@ -6,8 +6,8 @@ use std::f64::consts::TAU;
 
 use super::chance::hash;
 use super::moving::Move;
-use super::sphere::{Point2, Point3, add, lerp, mul, sub};
-use super::world::{Pose, Stand, Unit, World};
+use super::sphere::{Point2, Point3, add, length, lerp, mul, sub};
+use super::world::{Pose, Race, Stand, Unit, World};
 use crate::State;
 use crate::maths::{cos, sin};
 
@@ -98,6 +98,10 @@ pub(super) enum Part {
     Spear,
     /// It flies in the wind: [`Stance::cloth`].
     Cloth,
+    /// What he holds on his left, with that arm. When he strikes it goes ahead of him.
+    Aims,
+    /// The same on his right.
+    Swings,
 }
 
 /// How a figure stands at one moment: how far each movement has gone. A new movement is a field here and a line in
@@ -143,6 +147,34 @@ pub struct Stance {
     pub(super) gait: Gait,
     /// How far he is turned to his left from where he looks on his tile.
     pub(super) faces: f64,
+    pub(super) breeze: Breeze,
+    /// How far his hem flies behind him in a run.
+    trails: f64,
+    /// So many units his head goes forward in a strike.
+    lunge: f64,
+}
+
+/// The wind in one moment: where in its wave cloth is, and how strong it blows.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub(super) struct Breeze {
+    pub wave: f64,
+    gust: f64,
+}
+
+/// The moment in which all cloth stands from far away and with less motion.
+impl Default for Breeze {
+    fn default() -> Self {
+        Self { wave: -4.2, gust: 0.8 }
+    }
+}
+
+impl Breeze {
+    /// `squad`: 0 to 1, another for each, as in [`Stance::alive`].
+    pub fn at(time: f64, squad: f64, figure: usize) -> Self {
+        let (own, k) = (squad * 6., figure as f64);
+        let gust = 0.75 + 0.35 * sin(time * 1.1 + own) + 0.2 * sin(time * 2.7 + k);
+        Self { wave: (2. * k + own - 4.8 * time) % (2. * TAU), gust }
+    }
 }
 
 /// How he runs, strikes and leaps: what [`super::run`] says of him.
@@ -154,9 +186,8 @@ pub(super) struct Gait {
     pub bound: f64,
     /// The left and the right foot, from where they stand.
     pub steps: [Point3; 2],
-    /// The strike: −1 draws back, 1 is out. The head goes forward with it by so many units.
+    /// The strike: −1 draws back, 1 is out.
     pub hit: f64,
-    pub forth: f64,
     /// Over the water: −1 goes up, 1 comes down.
     pub flies: f64,
 }
@@ -168,6 +199,11 @@ const HAND: Point3 = [1.2, -2.7, 4.317];
 /// So far he leans forward for each unit of height while he runs, and so high he bounds.
 const LEAN: f64 = 0.3;
 const BOUND: f64 = 1.1;
+/// So many pixels the head comes later than a bound.
+const BOB: f64 = 0.8;
+/// So far he turns what he holds, in radians, and puts it forward when he strikes.
+const AIM: f64 = 1.25;
+const PUTS: f64 = 1.3;
 /// Seconds from one stroke of the spear to the next.
 const ROUND: f64 = 7.;
 /// The fall ends after so many seconds of the page. There he lies for a while before he sinks, here he does not.
@@ -225,7 +261,7 @@ impl Stance {
 
     /// On the way to another tile. The head comes after the body.
     pub(super) fn on_way(gait: Gait) -> Self {
-        Self { gait, floats: gait.bound * 0.8 + 2. * gait.flies.max(0.), ..Self::default() }
+        Self { gait, floats: gait.bound * BOB + 2. * gait.flies.max(0.), ..Self::default() }
     }
 
     /// Breath, weight from leg to leg, a look around, and the stroke of the spear that the heads answer. `squad`: 0 to 1,
@@ -255,6 +291,24 @@ impl Stance {
         }
     }
 
+    /// The same in the clothes of a race.
+    pub(super) fn worn(mut self, race: Race, rank: u8) -> Self {
+        let bare = rank == 1 || race == Race::Saucer;
+        self.lunge = if bare { 2.6 } else { 0.5 };
+        // a gown that flies as far as a coat looks like one more figure
+        self.trails = match race {
+            Race::Shell => 0.25,
+            Race::Saucer => 0.,
+            _ => 1.,
+        };
+        // it has no legs: it glides
+        if race == Race::Saucer {
+            self.floats -= BOB * self.gait.bound;
+            (self.gait.part, self.gait.bound) = (0., 0.);
+        }
+        self
+    }
+
     /// Where a point of a part is now: forward, to his left, up. `follows`: how much a point of the arm goes with the hand.
     pub(super) fn place(&self, part: Part, p: Point3, follows: f64) -> Point3 {
         let high = (p[2] / HIPS).clamp(0., 1.);
@@ -264,6 +318,8 @@ impl Stance {
             Part::Spear => self.spear(p),
             Part::Arm => lerp(self.body(p, high, 1.), add(p, self.hand()), follows),
             Part::Chest | Part::Cloth => self.body(p, high, 1.),
+            Part::Aims => self.body(self.held(p, -follows), high, 1.),
+            Part::Swings => self.body(self.held(p, follows), high, 1.),
             Part::Hem => self.body(p, high, smooth(0.8, 3.5, p[2])),
         };
         if part != Part::Spear {
@@ -281,14 +337,18 @@ impl Stance {
     }
 
     /// Where a point of cloth is. The clothes are cut as if the wind blew to his left, `wind` says how far forward and to
-    /// the left it does. `follows`: how much a point goes with it, 0 where the cloth is sewn on.
+    /// the left it does; behind him if he runs. `follows`: how much a point goes with it, 0 where the cloth is sewn on.
     pub(super) fn cloth(&self, p: Point3, follows: f64, wind: Point2) -> Point3 {
+        let wind = lerp(wind, [-1., 0.], 0.75 * self.gait.run);
+        let wind = mul(wind, 1. / length(wind));
         let turned = |[f, l, up]: Point3| [wind[1] * f + wind[0] * l, wind[1] * l - wind[0] * f, up];
-        let at = wave(p);
-        let gust = GUST - 0.75;
-        let flies = [0.62 * sin(at), 0.22 * sin(at * 0.5) + 0.5 * gust, 0.8 * sin(at + 1.1) + 0.9 * gust];
-        let held = if self.fall > 0. { 0. } else { (1. - self.low) * (1. - self.small) };
-        add(self.place(Part::Cloth, turned(p), 1.), mul(turned(flies), follows * GUST * held))
+        let Breeze { wave, gust } = self.breeze;
+        let (at, more) = (fold(p) + wave, gust - 0.75);
+        let flies = [0.62 * sin(at), 0.22 * sin(at * 0.5) + 0.5 * more, 0.8 * sin(at + 1.1) + 0.9 * more];
+        let free = (1. - self.low) * (1. - self.small) * (1. - smooth(0., 0.3, self.fall));
+        // he looks around, the wind does not
+        let ahead = Self { turn: 0., ..*self };
+        add(ahead.place(Part::Cloth, turned(p), 1.), mul(turned(flies), follows * gust * free))
     }
 
     /// The spear tips over to his right, all else falls together. Then it sinks.
@@ -317,10 +377,11 @@ impl Stance {
         let ahead = ahead * high + run * LEAN * up + self.gait.hit * (0.35 + 0.16 * up);
         let aside = left * high + self.hem * hang + cos(self.gait.part * TAU) * 0.12 * run * high;
         // the hem flies behind him, and above him when he comes down
-        let behind = (1.5 + 0.5 * self.gait.bound) * hang * run;
-        let flies = hang * run * (1. + 0.7 * self.gait.bound - 0.25 * f + 1.2 * self.gait.flies);
+        let trails = hang * run * self.trails;
+        let behind = (1.5 + 0.5 * self.gait.bound) * trails;
+        let flies = trails * (1. + 0.7 * self.gait.bound - 0.25 * f + 1.2 * self.gait.flies);
         let high = up + self.breath * share + run * self.gait.bound * BOUND + flies.max(-0.8 * up);
-        [(c * f - s * l + ahead) * (1. + 0.3 * hang * run) - behind, s * f + c * l + aside, high]
+        [(c * f - s * l + ahead) * (1. + 0.3 * trails) - behind, s * f + c * l + aside, high]
     }
 
     /// A leg hangs between the foot and the coat.
@@ -328,6 +389,13 @@ impl Stance {
         let coat = mul([LEAN * p[2], 0., self.gait.bound * BOUND], self.gait.run * (1. - follows));
         let forward = if side == 1 { self.gait.hit.max(0.) * 1.5 } else { 0. };
         add(add(p, coat), mul(add(self.gait.steps[side], [forward, 0., 0.]), follows))
+    }
+
+    /// A point of what he holds in the strike: about his middle, to his left if `follows` is above 0, and forward.
+    fn held(&self, [f, l, up]: Point3, follows: f64) -> Point3 {
+        let angle = AIM * self.gait.hit * follows;
+        let (c, s) = (cos(angle), sin(angle));
+        [c * f - s * l + PUTS * self.gait.hit * follows.abs(), s * f + c * l, up]
     }
 
     /// How far the hand is from where it holds the spear while he stands.
@@ -358,7 +426,7 @@ impl Stance {
             _ => 0.,
         };
         let [f, l, _] = lerp([f, l, 0.], [1.6, 0., 0.], (2. * t).min(1.));
-        [f + self.gait.forth, l, up * left]
+        [f + self.gait.hit.max(0.) * self.lunge, l, up * left]
     }
 
     pub(super) fn state(&self) -> State {
@@ -371,18 +439,19 @@ impl Stance {
     }
 }
 
-/// How strong the wind is, and the moment of its wave in which all cloth stands.
-const GUST: f64 = 0.8;
-const MOMENT: f64 = 4.2;
-
-/// The wave that runs along cloth. The clothes have their light and shade by it.
-pub(super) fn wave([f, l, up]: Point3) -> f64 {
-    3.1 * l - 1.1 * f + 0.5 * up - MOMENT
+/// Where a point of cloth is in the wave that runs along it. The clothes have their light and shade by it.
+pub(super) fn fold([f, l, up]: Point3) -> f64 {
+    3.1 * l - 1.1 * f + 0.5 * up
 }
 
 fn smooth(from: f64, to: f64, v: f64) -> f64 {
     let t = ((v - from) / (to - from)).clamp(0., 1.);
     t * t * (3. - 2. * t)
+}
+
+/// What is another number for each squad, 0 to 1, by its tile.
+pub(super) fn own(id: usize) -> f64 {
+    hash([id as i32, 7])
 }
 
 /// The squads of a planet and since when each does what it does.
@@ -398,6 +467,8 @@ pub struct Acts {
     came: HashMap<usize, ([f64; 3], Option<f32>)>,
 }
 
+/// Seconds until the last of the three is on his knees.
+const KNEELS: f64 = 0.8;
 /// So far one who has come turns back in a second, in radians, and for so long he straightens up. Then he kneels.
 const BACK: f64 = 2. * TAU;
 const RISES: f64 = 0.17;
@@ -430,7 +501,13 @@ impl Acts {
     }
 
     /// The tile and the rank of each squad, and how the three stand now. No time: nothing moves, and all that began is over.
-    pub fn stances(&mut self, world: &World, time: Option<f32>) -> Vec<(usize, u8, [Stance; 3])> {
+    /// `windy`: cloth moves too.
+    pub fn stances(
+        &mut self,
+        world: &World,
+        time: Option<f32>,
+        windy: bool,
+    ) -> Vec<(usize, u8, [Stance; 3])> {
         if time.is_none() {
             self.since.clear();
             self.came.clear();
@@ -453,7 +530,17 @@ impl Acts {
                 now.faces = away[figure].signum() * (away[figure].abs() - BACK * gone).max(0.);
                 now.gait.run = (1. - gone / RISES).max(0.);
             }
-            time.map_or(now, |time| now.alive(time.into(), hash([id as i32, 7]), figure, unit.rank))
+            let Some(time) = time.map(f64::from) else { return now };
+            let squad = own(id);
+            // who kneels is still, and so is his cloth from then on
+            let blows = match Act::of(unit.pose) {
+                Act::Done => self.since.get(&id).map(|since| time.min(f64::from(*since) + KNEELS)),
+                _ => Some(time),
+            };
+            if windy && world.sites[id].race == Race::Fortress {
+                now.breeze = blows.map_or_else(Breeze::default, |time| Breeze::at(time, squad, figure));
+            }
+            now.alive(time, squad, figure, unit.rank)
         };
         units
             .chain(self.guests.iter().copied())

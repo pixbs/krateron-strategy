@@ -4,7 +4,7 @@
 (() => {
 const Planet = globalThis.Planet, {sub, add, mul, norm} = Planet, F = .375, Z = .375/.8165, rad = Math.PI/180;          // units for a pixel of the main picture, on the ground and in height
 const COAT = 0, SHELL = 1, BLACK = 2, LIGHT = 3, WHITE = 4, HULL = 5, PLATE = 6, EDGE = 7, STONE = 8, MOOR = 9, JACKET = 10, PEARL = 11, DUNE = 12;              // blue cloth, white plates, black, the light of the owner: only the colours of the game
-const LEGS = 0, BODY = 1, ARM = 2, SPEAR = 3, SKIRT = 4, RIGHT = 5, STAND = 6, WIND = 7;      // what a part follows: the left foot, the chest, the hand at the spear, the spear, the hem of the coat, the right foot
+const LEGS = 0, BODY = 1, ARM = 2, SPEAR = 3, SKIRT = 4, RIGHT = 5, STAND = 6, WIND = 7, AIMS = 8, SWINGS = 9;      // what a part follows: the left foot, the chest, the hand at the spear, the spear, the hem of the coat, the right foot, the wind; what he holds on his left and on his right, here with the chest: in the game it goes ahead when he strikes
 // the figures: three armours
 const SLIM = 0, SPEARMAN = 1, ARMOUR = 2, all = (...k) => k.reduce((a, b) => a | 1 << b, 0), EVERY = 7;
 const COLLAR = 15.2;                                         // height of the neck's end, in pixels
@@ -13,7 +13,7 @@ const COLLAR = 15.2;                                         // height of the ne
 function body() {
   const out = [], polygons = body.polygons = []; let bone = LEGS, who = 0;
   const face = (pts, mat) => {
-    polygons.push({tone: ["coat", "shell", "black", "light", "white", "hull", "plate", "edge", "stone", "moor", "jacket", "pearl", "dune"][mat], part: ["left foot", "chest", "arm", "spear", "hem", "right foot", "ground", "cloth"][bone], ranks: [1, 2, 3].filter(k => who >> k - 1 & 1), points: pts.map(p => p.slice(0, 3).map(v => +v.toFixed(3))), ...(pts.some(p => p[3] !== undefined) && bone !== SPEAR ? {follows: pts.map(p => p[3] ?? 1)} : {})});
+    polygons.push({tone: ["coat", "shell", "black", "light", "white", "hull", "plate", "edge", "stone", "moor", "jacket", "pearl", "dune"][mat], part: ["left foot", "chest", "arm", "spear", "hem", "right foot", "ground", "cloth", "held left", "held right"][bone], ranks: [1, 2, 3].filter(k => who >> k - 1 & 1), points: pts.map(p => p.slice(0, 3).map(v => +v.toFixed(3))), ...(pts.some(p => p[3] !== undefined) && bone !== SPEAR ? {follows: pts.map(p => p[3] ?? 1)} : {})});
     const W = pts.map(p => [p[0]*F, p[1]*F, p[2]*Z]), n = [0, 0, 0]; W.forEach((a, i) => { const b = W[(i + 1) % W.length]; n[0] += (a[1] - b[1])*(a[2] + b[2]); n[1] += (a[2] - b[2])*(a[0] + b[0]); n[2] += (a[0] - b[0])*(a[1] + b[1]); });
     if (Math.hypot(...n) < 1e-7) return; const N = norm(n), mid = mul(W.reduce(add), 1/W.length); for (let i = 1; i + 1 < W.length; i++) for (const k of [0, i, i + 1]) out.push(...W[k], ...mid, ...N, mat, bone, who, pts[k][3] ?? 1);
   };
@@ -89,21 +89,21 @@ WARDROBE.tether = ({face, skin, ovals, limb, ball, plate, edge, strip, on}) => {
   // the jacket: waist, chest and round shoulders, pale on top
   ovals(JACKET, [[6.2, 0, 0, 2.2, 2.9], [7.6, 0, 0, 1.8, 2.4], [9.4, .2, 0, 2.3, 3], [11, .1, 0, 2.3, 3.6], [12.3, -.1, 0, 1.7, 2.6], [12.9, -.1, 0, 1.2, 1.5]], 12);
   ovals(BLACK, [[12.4, 0, 0, 1.4, 1.5], [COLLAR, 0, 0, 1.1, 1.2]], 8); ovals(JACKET, [[12.6, 0, 0, 1.8, 1.9], [13.4, 0, 0, 1.8, 1.9]], 8); ovals(EDGE, [[13.4, 0, 0, 1.8, 1.9], [14, 0, 0, 1.8, 1.9]], 8);
-  const arm = (k, elbow, hand, line) => { const a = [0, 3.9*k, 11], on_ = t => add(a, mul(sub(elbow, a), t)); ball(JACKET, [0, 3.7*k, 11], 1.6, 1.5, 1.5); box([-.8, .8], order(3*k, 4.6*k), [12.1, 12.7], EDGE); limb(JACKET, a, elbow, 2.4, 2.1); limb(JACKET, elbow, hand, 2.1, 1.6); ball(SKIN, add(hand, mul(norm(sub(hand, elbow)), .7)), 1.1, 1, .9); if (line) limb(LIGHT, on_(.32), on_(.7), 2.8, 2.7); };
+  const arm = (k, elbow, hand, line, who) => { const a = [0, 3.9*k, 11], on_ = t => add(a, mul(sub(elbow, a), t)); ball(JACKET, [0, 3.7*k, 11], 1.6, 1.5, 1.5); box([-.8, .8], order(3*k, 4.6*k), [12.1, 12.7], EDGE); if (who) on(AIMS, who); limb(JACKET, a, elbow, 2.4, 2.1, 0, .5); limb(JACKET, elbow, hand, 2.1, 1.6, .5, 1); ball(SKIN, add(hand, mul(norm(sub(hand, elbow)), .7)), 1.1, 1, .9); if (line) limb(LIGHT, on_(.32), on_(.7), 2.8, 2.7); if (who) on(BODY, who); };
   const line = () => ovals(LIGHT, [[9.1, .2, 0, 2.6, 3.2], [10.2, .2, 0, 2.7, 3.6]], 12), rifle = () => { const a = [3.6, -5.6, 5.6], b = [4.2, 7.6, 13], on_ = t => add(a, mul(sub(b, a), t)); limb(BLACK, on_(0), on_(.26), 3, 2); limb(BLACK, on_(.24), on_(.66), 2.5, 2.2); limb(BLACK, on_(.64), on_(1), 1.3, 1.2); limb(BLACK, on_(.42), add(on_(.42), [.3, 1, -2.6]), 1.6, 1.5); limb(EDGE, on_(.3), on_(.5), 1, 1); };
   // rank 1
   on(BODY, all(SLIM)); line(); arm(1, [-.3, 5, 8.2], [1.8, 4.7, 6], true); arm(-1, [-.3, -5, 8.2], [1.8, -4.7, 6], true); for (const z of [7.6, 11]) box([1.7, 2.6], [-.4, .4], [z, z + .8], EDGE);
   // rank 2: a greatcoat, wide skirts to the shins with a pale hem, open in front, and a pale cape over the shoulders; the rifle across it
   on(SKIRT, all(SPEARMAN)); ovals(EDGE, [[1.5, -.4, 0, 3.9, 4.7], [2.5, -.4, 0, 3.7, 4.5]], 12); ovals(JACKET, [[2.5, -.4, 0, 3.7, 4.5], [6.8, 0, 0, 2.2, 2.9]], 12); box([2.3, 3.7], [-.6, .6], [1.4, 5.4], BLACK);
-  on(BODY, all(SPEARMAN)); ovals(LIGHT, [[9.2, 0, 0, 3.2, 5], [10.2, 0, 0, 3.1, 4.9]], 12); ovals(EDGE, [[10.2, 0, 0, 3, 4.8], [11.4, 0, 0, 2.7, 4.3], [12.5, -.1, 0, 1.9, 2.6]], 12); arm(-1, [.2, -5, 8.4], [3, -3, 7.4]); arm(1, [.8, 5, 8.6], [3.8, 2.6, 9.4]); rifle();
+  on(BODY, all(SPEARMAN)); ovals(LIGHT, [[9.2, 0, 0, 3.2, 5], [10.2, 0, 0, 3.1, 4.9]], 12); ovals(EDGE, [[10.2, 0, 0, 3, 4.8], [11.4, 0, 0, 2.7, 4.3], [12.5, -.1, 0, 1.9, 2.6]], 12); arm(-1, [.2, -5, 8.4], [3, -3, 7.4], false, all(SPEARMAN)); arm(1, [.8, 5, 8.6], [3.8, 2.6, 9.4], false, all(SPEARMAN)); on(AIMS, all(SPEARMAN)); rifle();
   // rank 3: armour that follows the body: a breastplate, round shoulders, plates on forearm, thigh and shin, dark joints between them, a slim pack, a heavier rifle
   on(BODY, all(ARMOUR)); ovals(MOOR, [[7.7, .2, 0, 2.1, 2.6], [9.3, .4, 0, 2.7, 3.3], [11, .3, 0, 2.7, 3.7], [12.3, 0, 0, 1.9, 2.7]], 10); ovals(LIGHT, [[9.1, .4, 0, 2.9, 3.5], [10.1, .4, 0, 3, 3.8]], 10); box([2.6, 3.3], [-.4, .4], [10.3, 12], BLACK);
   for (const k of both) {
     const a = [0, 4.2*k, 10.8], b = [.2, 5.3*k, 8.2], c = k > 0 ? [3.4, 3.6, 6.6] : [3, -3.4, 6]; ovals(BLACK, [[10, 0, 4.5*k, 1.9, 1.6], [10.6, 0, 4.5*k, 2.2, 1.9]], 8); ovals(EDGE, [[10.6, 0, 4.5*k, 2, 1.7], [11.8, 0, 4.4*k, 2, 1.7], [12.9, 0, 4.1*k, 1.3, 1]], 8);
-    limb(BLACK, a, b, 1.9, 1.8); limb(LIGHT, add(a, mul(sub(b, a), .28)), add(a, mul(sub(b, a), .66)), 2.7, 2.6); limb(MOOR, b, c, 2.3, 1.9); ball(BLACK, c, 1.1, 1.1, .9);
+    on(AIMS, all(ARMOUR)); limb(BLACK, a, b, 1.9, 1.8, 0, .5); limb(LIGHT, add(a, mul(sub(b, a), .28)), add(a, mul(sub(b, a), .66)), 2.7, 2.6, .14, .33); limb(MOOR, b, c, 2.3, 1.9, .5, 1); ball(BLACK, c, 1.1, 1.1, .9);
     on(k > 0 ? LEGS : RIGHT, all(ARMOUR)); limb(MOOR, [.5, 1.9*k, 1.2], [.7, 1.9*k, 3.7], 2.2, 2.6, 1, .6); limb(MOOR, [.6, 2*k, 4.5], [.3, 1.8*k, 6.6], 2.9, 3, .6, .1); on(BODY, all(ARMOUR));
   }
-  box([-3.2, -1.9], [-1.9, 1.9], [7.6, 11.8], BLACK); box([-3.5, -3], [-2.1, 2.1], [9.1, 10.1], LIGHT); limb(BLACK, [3.4, -6.4, 5.2], [3.6, -3, 5.6], 2.2, 2.6); limb(BLACK, [3.6, -3.2, 5.6], [3.9, 3.8, 6.4], 2.7, 2.4); limb(BLACK, [3.9, 3.6, 6.4], [4.1, 8.4, 7], 1.6, 1.5); limb(EDGE, [4.1, 8.2, 7], [4.1, 9.2, 7.1], 2, 2); limb(BLACK, [3.7, -.8, 5.6], [3.8, -.6, 3.4], 1.8, 1.6);
+  box([-3.2, -1.9], [-1.9, 1.9], [7.6, 11.8], BLACK); box([-3.5, -3], [-2.1, 2.1], [9.1, 10.1], LIGHT); on(AIMS, all(ARMOUR)); limb(BLACK, [3.4, -6.4, 5.2], [3.6, -3, 5.6], 2.2, 2.6); limb(BLACK, [3.6, -3.2, 5.6], [3.9, 3.8, 6.4], 2.7, 2.4); limb(BLACK, [3.9, 3.6, 6.4], [4.1, 8.4, 7], 1.6, 1.5); limb(EDGE, [4.1, 8.2, 7], [4.1, 9.2, 7.1], 2, 2); limb(BLACK, [3.7, -.8, 5.6], [3.8, -.6, 3.4], 1.8, 1.6);
 };
 /** People of the sand: slim dark figures under wide cloth, in the wind that has drawn the dunes of their planet. It blows the same way for all three, from their right to their left, and never stops: cloth hangs on the bone WIND, whose points follow the wind the more the further they are from where they are sewn on.
     The colour of the side is a scarf round the breast with two ends that fly. Rank 1: a short wrap. Rank 2: a cloak the wind has taken, dark inside, and a long gun. Rank 3: the cloak is torn into strips at his belt, a breastplate in layers like the rock, two short curved blades. */
@@ -125,15 +125,15 @@ WARDROBE.fortress = ({face, skin, ovals, limb, ball, plate, on}) => {
   // the cloak: sewn on at the shoulders, from his left breast round the back to his right; the left side flies highest
   const cloak = (from, to, low, lift, out, back) => cloth((u, v) => { const g = (from + (to - from)*u)*rad, L = Math.max(0, Math.sin(g))**1.5, q = v**1.35; return [(1.8 + 1.2*v)*Math.cos(g) - back*q, (2.7 + .9*v)*Math.sin(g) + (1 + out*L)*q, 12.2 - (12.2 - low - lift*L)*v, v*(.25 + .75*L)]; }, 12, 5, STONE, BLACK);
   on(WIND, all(SPEARMAN)); cloak(45, 240, 2.4, 3.2, 3, .5);
-  const arm = (k, elbow, hand, who) => { on(BODY, who); limb(PLATE, [.2, 2.7*k, 11], elbow, 2.1, 1.8); limb(STONE, elbow, cut(elbow, hand, .75), 1.8, 1.6); ball(BLACK, hand, .9, .9, .9); };
+  const arm = (k, elbow, hand, who, bone = BODY) => { on(bone, who); limb(PLATE, [.2, 2.7*k, 11], elbow, 2.1, 1.8, 0, .5); limb(STONE, elbow, cut(elbow, hand, .75), 1.8, 1.6, .5, .9); ball(BLACK, hand, .9, .9, .9); };
   arm(1, [-.2, 4, 8.6], [1.4, 3.4, 6.4], all(SLIM)); arm(-1, [-.2, -4, 8.6], [1.4, -3.4, 6.4], all(SLIM));
-  arm(-1, [.4, -4.3, 8.8], [2.8, -5, 8], all(SPEARMAN)); on(SPEAR, all(SPEARMAN)); limb(BLACK, [1.8, -5.6, .3], [2.8, -5.3, 4.6], 2.6, 1.5); limb(BLACK, [2.8, -5.3, 4.4], [3, -5.5, 15], 1.4, 1.2); limb(EDGE, [2.9, -5.4, 9.6], [2.9, -5.4, 10.6], 1.8, 1.8); limb(EDGE, [3, -5.5, 13.6], [3, -5.5, 15], 1.7, 1.7);
+  arm(-1, [.4, -4.3, 8.8], [2.8, -5, 8], all(SPEARMAN), ARM); on(SPEAR, all(SPEARMAN)); limb(BLACK, [1.8, -5.6, .3], [2.8, -5.3, 4.6], 2.6, 1.5); limb(BLACK, [2.8, -5.3, 4.4], [3, -5.5, 15], 1.4, 1.2); limb(EDGE, [2.9, -5.4, 9.6], [2.9, -5.4, 10.6], 1.8, 1.8); limb(EDGE, [3, -5.5, 13.6], [3, -5.5, 15], 1.7, 1.7);
   // rank 3: a breastplate of three layers, like the rock
   on(BODY, all(ARMOUR)); for (const [z, a, b] of [[7.6, 2.2, 2.8], [8.9, 2.4, 3]]) ovals(STONE, [[z, 0, 0, a, b], [z + .9, 0, 0, a + .1, b + .1]], 10); for (const k of both) ovals(STONE, [[11, 0, 3.2*k, 1.3, 1], [11.7, 0, 3.1*k, 1.3, 1], [12.2, 0, 2.8*k, .8, .7]], 8, STONE);
   // strips of the old cloak fly from his belt, below the scarf
   on(WIND, all(ARMOUR)); [[[.8, 1.6, 7.4], 4.4, 2.2, 4.2, -.4], [[-.8, 2, 7.6], 5.8, 2.4, 3.6, .8]].forEach(([p, l, w, d, b], i) => ribbon(p, l, w, d, b, i ? STONE : PLATE, 7));
   // two short curved blades, held low and wide: black, the cutting edge pale
-  for (const k of both) { const hand = k > 0 ? [3, 4.4, 5.6] : [2, -5, 7]; arm(k, [-.2, 4.5*k, 8.8], hand, all(ARMOUR)); on(BODY, all(ARMOUR)); const pts = [[-.6, 0, 0], [.8, .5*k, -.4], [2.1, 1.3*k, -.4], [3.1, 2.6*k, .2], [3.4, 4.1*k, 1.3]].map(p => add(hand, k > 0 ? [p[0], p[1]*.9, p[2]*.7] : [p[0]*.75, p[1]*1.05, p[2]])); for (let q = 0; q < 4; q++) limb(BLACK, pts[q], pts[q + 1], [1.1, 1.6, 2, 1.8][q], [1.6, 2, 1.8, .7][q]); for (let q = 1; q < 4; q++) limb(EDGE, add(pts[q], [.6, -.1*k, -.3]), add(pts[q + 1], [.5, 0, -.2]), .9, .8); }
+  for (const k of both) { const hand = k > 0 ? [3, 4.4, 5.6] : [2, -5, 7]; arm(k, [-.2, 4.5*k, 8.8], hand, all(ARMOUR), k > 0 ? AIMS : SWINGS); const pts = [[-.6, 0, 0], [.8, .5*k, -.4], [2.1, 1.3*k, -.4], [3.1, 2.6*k, .2], [3.4, 4.1*k, 1.3]].map(p => add(hand, k > 0 ? [p[0], p[1]*.9, p[2]*.7] : [p[0]*.75, p[1]*1.05, p[2]])); for (let q = 0; q < 4; q++) limb(BLACK, pts[q], pts[q + 1], [1.1, 1.6, 2, 1.8][q], [1.6, 2, 1.8, .7][q]); for (let q = 1; q < 4; q++) limb(EDGE, add(pts[q], [.6, -.1*k, -.3]), add(pts[q + 1], [.5, 0, -.2]), .9, .8); }
 };
 /** The guard of the white shell, dressed like the lady who speaks for them: a white gown, one skin that sweeps out of the ground and wraps round the body, with a train behind and a few folds like slits on one side. Dark gloves.
     The colour of the side has one place: the seam where the skin parts. It winds from the neck once round the body down to the hem.
@@ -151,12 +151,12 @@ WARDROBE.shell = ({face, skin, ovals, limb, ball, plate, edge, strip, on}) => {
   const out = z => { let q = 0; while (q < gown.length - 2 && gown[q + 1][0] < z) q++; const [A, B] = [gown[q], gown[q + 1]], t = Math.min(1, Math.max(0, (z - A[0])/(B[0] - A[0]))); return A.map((v, n) => v + (B[n] - v)*t); }, seam = t => { const z = 12.6 - 11.4*t, a = (150 - 400*t)*rad, [, f, l, w] = out(z); return [f + Math.cos(a)*(l + .25), Math.sin(a)*(w + .25), z]; };
   for (let q = 0; q < 20; q++) { const a = seam(q/20), b = seam((q + 1)/20); on(a[2] < 7.8 ? SKIRT : BODY, EVERY); limb(LIGHT, a, b, 1.15, 1.15); }
   // slim arms in white sleeves, long dark gloves
-  const arm = (k, elbow, hand) => { const a = [0, 2.8*k, 11.2]; ball(PEARL, a, 1.1, 1, 1); limb(PEARL, a, elbow, 1.6, 1.4); limb(BLACK, elbow, hand, 1.5, 1.2); ball(BLACK, hand, .9, .9, .8); };
+  const arm = (k, elbow, hand, holds) => { const a = [0, 2.8*k, 11.2]; ball(PEARL, a, 1.1, 1, 1); if (holds) on(AIMS, more); limb(PEARL, a, elbow, 1.6, 1.4, 0, .5); limb(BLACK, elbow, hand, 1.5, 1.2, .5, 1); ball(BLACK, hand, .9, .9, .8); };
   on(BODY, all(SLIM)); arm(1, [-.4, 4.2, 8.8], [1.9, 2.4, 7.8]); arm(-1, [-.4, -4.2, 8.8], [1.9, -2.2, 7.6]);
   // from the second rank on a wide collar that stands out from the shoulders like the rim of a shell, higher on her left, dark below
   on(BODY, all(SPEARMAN)); { const rim = (d, z, up) => Array.from({length: 14}, (_, i) => { const a = 2*Math.PI*i/14; return [Math.cos(a)*d*.72, Math.sin(a)*d, z + up*Math.sin(a) - up*.5*Math.cos(a)]; }); skin([rim(2.2, 10.8, .3), rim(4, 11.8, 1.1)], BLACK, null, null); skin([rim(4, 11.8, 1.1), rim(4.1, 12.4, 1.1), rim(1.6, 12.4, .3)], PEARL, null, null); }
   const bent = (pts, mat, w) => { for (let q = 0; q + 1 < pts.length; q++) limb(mat, pts[q], pts[q + 1], w, w); };
-  const bow = () => { arm(-1, [-.4, -4.2, 8.8], [1.9, -2.2, 7.6]); arm(1, [.6, 4.8, 9.2], [2.6, 7, 8.4]); bent([[2.6, 5.2, 1.2], [2.6, 7.2, 4.4], [2.6, 7.4, 8.4], [2.6, 7.2, 12.4], [2.6, 5.2, 15.6]], BLACK, 1.2); limb(BLACK, [2.6, 5.2, 1.2], [2.6, 5.2, 15.6], .7, .7); };
+  const bow = () => { arm(-1, [-.4, -4.2, 8.8], [1.9, -2.2, 7.6]); arm(1, [.6, 4.8, 9.2], [2.6, 7, 8.4], true); bent([[2.6, 5.2, 1.2], [2.6, 7.2, 4.4], [2.6, 7.4, 8.4], [2.6, 7.2, 12.4], [2.6, 5.2, 15.6]], BLACK, 1.2); limb(BLACK, [2.6, 5.2, 1.2], [2.6, 5.2, 15.6], .7, .7); };
   on(BODY, more); bow();
   // the gown from the hips back, open in front; the seam still runs round the waist and down its edge
   on(SKIRT, all(ARMOUR)); const rows = gown.slice(0, 5).map(ring); for (let q = 0; q + 1 < rows.length; q++) for (let v = 3; v < 13; v++) { const f = [rows[q][v], rows[q][v + 1], rows[q + 1][v + 1], rows[q + 1][v]], inner = f.map(([x, y, z]) => [x*.86, y*.86, z]); face(f, PEARL); face([...inner].reverse(), BLACK); if (!q) face([f[1], f[0], inner[0], inner[1]], BLACK); if (v === 3) face([f[0], f[3], inner[3], inner[0]], EDGE); if (v === 12) face([f[2], f[1], inner[1], inner[2]], EDGE); }
@@ -222,6 +222,7 @@ float fold(vec3 p) { return p.y*3.1 - p.x*1.1 + p.z*.5 - uTime*4.8 + iWho.w*2. +
 vec3 flutter(vec3 p, float w) { float gust = .75 + .35*sin(uTime*1.1 + iWho.x*6.) + .2*sin(uTime*2.7 + iWho.w), f = fold(p); return vec3(.62*sin(f), .22*sin(f*.5) + .5*(gust - .75), .8*sin(f + 1.1) + .9*(gust - .75))*w*gust; }
 vec3 pose(vec3 p, uint bone, float w) {
   vec3 wind = vec3(0.); if (bone == 7u) { vec3 f = flutter(p, w); p = downwind(p); wind = downwind(f); bone = 1u; }
+  if (bone > 7u) bone = 1u;
   if (bone == 6u) return p;                                          // what stands on the ground beside him
   float high = clamp(p.z/3.4, 0., 1.), run = iDo.w, gait = iDo.z, hit = thrust(); vec3 q = p;
   if (bone == 0u || bone == 5u) {                                     // the feet

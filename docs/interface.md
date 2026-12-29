@@ -245,7 +245,7 @@ Its squads, rank 1, 2, 3:
 - A field ends before the border of its land. The border stays in sight.
 - A base is higher than the drill of its race.
 
-Scenes: `races`, `races-far`, `races-sides`, `races-bare`, `fields`, `fields-far`, `towers-races`, `squads-races`, `squads-races-far`.
+Scenes: `races`, `races-far`, `races-sides`, `races-bare`, `fields`, `fields-far`, `towers-races`, `squads-races`, `squads-races-far`, and as strips of moments `squads-races-run`, `squads-races-strike`, `squads-races-wind`.
 
 ## Screens
 

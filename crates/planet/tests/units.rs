@@ -99,6 +99,60 @@ fn the_heads_of_a_squad_are_whole_on_every_camera() {
     }
 }
 
+#[test]
+fn cloth_flies_in_one_wind_and_covers_no_head() {
+    let mut world = open(4);
+    for (id, site) in world.sites.iter_mut().enumerate() {
+        (site.kind, site.race) = (Kind::Empty, Race::Fortress);
+        site.unit = (id % 9 == 0).then_some(Unit { rank: 3, pose: Pose::Ready });
+    }
+    // the way from the feet of each figure to the end of its scarf
+    let scarves = |time: f32, windy: bool| {
+        let mut maker = Maker::default();
+        squads(&world, &mut maker, &Acts::default().stances(&world, Some(time), windy));
+        let scarf = maker.mesh.faces.iter().filter(|face| face.material == Stuff::Blaze.place());
+        let mut ends = std::collections::BTreeMap::new();
+        for face in scarf {
+            let ground = &world.tiles[usize::from(face.tile)].ground;
+            for point in &maker.mesh.points[face.first as usize..][..face.count.into()] {
+                let way = [point.at - face.mid].map(|p| [p.x, p.y, p.z].map(f64::from))[0];
+                let way = [ground.east, ground.north].map(|axis| dot(way, axis));
+                let end = ends.entry((face.tile, face.mid.x.to_bits())).or_insert(way);
+                if way[0].hypot(way[1]) > end[0].hypot(end[1]) {
+                    *end = way;
+                }
+            }
+        }
+        ends.into_values().collect::<Vec<_>>()
+    };
+    let moments = [0., 0.25, 0.5, 0.75].map(|time| scarves(time, true));
+    for [east, north] in moments.iter().flatten() {
+        // east and a little south, whatever way he looks
+        assert!((0.94 * east - 0.34 * north) / east.hypot(*north) > 0.8, "{east:.2} {north:.2}");
+    }
+    let moved = |a: &[Point2], b: &[Point2]| {
+        a.iter().zip(b).map(|(a, b)| (a[0] - b[0]).hypot(a[1] - b[1])).fold(0., f64::max)
+    };
+    assert!(moments.windows(2).all(|two| moved(&two[0], &two[1]) > 0.3));
+    // from far away only the body breathes
+    assert!(moved(&scarves(0., false), &scarves(0.25, false)) < 0.3);
+
+    const FRAME: Frame = Frame { width: 260, height: 563, above: 0., below: 0., point: 2. };
+    let front = world.tiles.iter().max_by(|a, b| a.ground.up[2].total_cmp(&b.ground.up[2])).unwrap().id;
+    let mut globes = [Pose::Ready, Pose::Out { done: false, picture: 2 }].map(|pose| {
+        let mut stands = vec![Stand { kind: Kind::Empty, side: 0, unit: None }; 162];
+        stands[front] = Stand { kind: Kind::Empty, side: 1, unit: Some(Unit { rank: 3, pose }) };
+        Globe::of(4, stands, [Race::Fortress; 4])
+    });
+    for picture in 0..12 {
+        let time = picture as f32 / 4.;
+        let view = View { lon: 0., lat: 0., zoom: 1. };
+        let [ready, fallen] = globes.each_mut().map(|globe| globe.paint(view, FRAME, time, false, false));
+        let heads = ready.tones.iter().zip(&fallen.tones).filter(|(a, b)| a != b).count();
+        assert!(heads >= 3 * 112, "{heads} pixels of the heads are seen in picture {picture}");
+    }
+}
+
 /// Something of every kind on all tiles, or each on its own between open land, with a squad on every tile.
 fn town(n: usize, kinds: &[Kind], races: Races, alone: bool, rank: u8) -> (World, Maker) {
     let tiles = sphere(n);
@@ -181,7 +235,7 @@ fn no_figure_stands_in_a_wall() {
     for (((n, kinds, alone), races), rank) in towns.flat_map(|town| [2, 3].map(|rank| (town, rank))) {
         let (world, ground) = town(n, kinds, races, alone, rank);
         let mut top = Maker::default();
-        squads(&world, &mut top, &Acts::default().stances(&world, None));
+        squads(&world, &mut top, &Acts::default().stances(&world, None, false));
         let (walls, figures) = (faces(&world, &ground), faces(&world, &top));
         let mut seen = HashSet::new();
         for (id, site) in world.sites.iter().enumerate() {

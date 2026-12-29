@@ -310,12 +310,12 @@ const TAIL: f64 = 0.3;
 const PIECES: usize = 6;
 
 /// What moves on top of the ground.
-pub(super) fn top(world: &World, maker: &mut Maker, moves: &[Move]) {
+pub(super) fn top(world: &World, maker: &mut Maker, moves: &[Move], wind: Option<f32>) {
     for step in moves {
         match step {
             Move::Claim { at, share } => claim(world, maker, *at, *share),
             Move::Fly { from, to, side, share } => fly(world, maker, [*from, *to], *side, *share),
-            Move::Walk { .. } => run::squad(world, maker, moves, step),
+            Move::Walk { .. } => run::squad(world, maker, moves, step, wind),
             // a squad that stands is drawn with all others
             Move::Rise { .. } | Move::Fall { .. } | Move::Dark { .. } | Move::Stand { .. } => {}
         }
