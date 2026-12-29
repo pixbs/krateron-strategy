@@ -4,10 +4,10 @@ use kit::column;
 use kit::key::{self, Touch};
 use kit::plate::Told;
 use kit::sprite::{Paint, Sheet, Sprite};
-use kit::{Picture, Tone, motion, text};
+use kit::{Picture, Tone, motion, shape, text};
 use planet::Frame as Free;
 use planet::build::marks::Marks;
-use rules::{Command, Cover, FREE, Figure, Goal, Level, Mood, Say, Side, State, galaxies, planets};
+use rules::{Command, Cover, FREE, Figure, Goal, Level, Mood, Say, Side, Skill, State, galaxies, planets};
 
 use super::figure::{self, Turns};
 use super::hud::Zones;
@@ -24,9 +24,13 @@ use crate::{Control, Input, Key};
 
 /// From the edges of the receipt to what is printed.
 const EDGE: i32 = 16;
-/// Between two things, and the least where that does not fit.
+/// Between two things, the least where that does not fit, and the most where there is room.
 const GAP: i32 = 13;
-const TIGHT: i32 = 7;
+const TIGHT: i32 = 8;
+const LOOSE: i32 = 24;
+/// From the receipt to the air of the planet, and how far that air reaches, in radii.
+const ROOM: i32 = 14;
+const AIR: f64 = 1.09;
 /// From a sign to its words.
 const SIGN: i32 = 20;
 /// Letters and figures, small and big.
@@ -56,6 +60,8 @@ enum Item {
     Other,
     Map,
     Title,
+    /// The page of what the planet gives.
+    Guide(Skill),
 }
 
 /// What the match does after an input.
@@ -85,6 +91,8 @@ enum Line {
         name: String,
         number: String,
         words: String,
+        /// Its page in the guide.
+        page: Option<Skill>,
     },
 }
 
@@ -234,6 +242,8 @@ struct Paper {
     lines: Vec<[i32; 2]>,
     /// All of it.
     high: i32,
+    /// The middle of the planet beside it and its radius.
+    planet: [i32; 3],
 }
 
 impl Paper {
@@ -275,7 +285,7 @@ impl Paper {
 
 impl Line {
     fn thing(sign: &'static str, name: &str, words: &str) -> Self {
-        Line::Thing { sign, name: name.into(), number: String::new(), words: words.into() }
+        Line::Thing { sign, name: name.into(), number: String::new(), words: words.into(), page: None }
     }
 
     fn high(&self, room: i32) -> i32 {
@@ -286,14 +296,15 @@ impl Line {
             Line::Count(..) => SMALL,
             Line::Rule => 1,
             Line::Thing { words, .. } if words.is_empty() => SMALL,
-            Line::Thing { sign, name, words, .. } => {
-                let rows = text::rows(words, room - side(sign)) * row;
+            Line::Thing { sign, name, words, page, .. } => {
+                let rows = text::rows(words, room - side(sign) - corner(*page)) * row;
                 if name.is_empty() { rows + SMALL - row } else { SMALL + rows }
             }
         }
     }
 
-    fn draw(&self, picture: &mut Picture, [x, y, room]: [i32; 3]) {
+    /// `lit`: its hexagon is under the finger.
+    fn draw(&self, picture: &mut Picture, [x, y, room]: [i32; 3], lit: bool) {
         let mut right = |words: &str, big: bool| {
             text::line(picture, words, x + room - text::width(words, big), y, big, Tone::Night);
         };
@@ -312,7 +323,7 @@ impl Line {
                 right(&score.to_string(), true);
                 text::line(picture, "Score", x, y + 5, false, Tone::Night);
             }
-            Line::Thing { sign, name, number, words } => {
+            Line::Thing { sign, name, number, words, page } => {
                 right(number, false);
                 let left = x + side(sign);
                 if !sign.is_empty() {
@@ -324,7 +335,15 @@ impl Line {
                 if !words.is_empty() {
                     let y = if name.is_empty() { y } else { y + text::line_height(false) };
                     let tone = if sign.is_empty() { Tone::Night } else { Tone::Shade };
-                    text::words(picture, words, left, y, room + x - left, tone);
+                    text::words(picture, words, left, y, room + x - left - corner(*page), tone);
+                }
+                if page.is_some() {
+                    let [face, ink] =
+                        if lit { [Tone::Glacier, Tone::Night] } else { [Tone::Shade, Tone::Snow] };
+                    let (x, y, sign) = (x + room - 8, y + 4, sprite(Sheet::Signs, "guide"));
+                    shape::hexagon(picture, [x, y], 10, [face, Tone::Night]);
+                    let paint = Paint { ink: Some(ink), ..Paint::default() };
+                    sign.draw(picture, x - sign.width / 2, y - sign.height / 2, paint);
                 }
             }
         }
@@ -369,6 +388,11 @@ fn whose(name: &str, room: i32) -> Vec<&str> {
 /// How far the words stand to the right of a sign.
 fn side(sign: &str) -> i32 {
     if sign.is_empty() { 0 } else { SIGN }
+}
+
+/// How far the words stay away from the hexagon that leads to a page.
+fn corner(page: Option<Skill>) -> i32 {
+    if page.is_some() { 12 } else { 0 }
 }
 
 /// Which galaxies are open, by their names.
@@ -468,17 +492,24 @@ impl Ending {
                 name: if win.coins == 1 { "Coin".into() } else { format!("{} coins", win.coins) },
                 number: format!("{} of {}", brought.coins[0], brought.coins[1]),
                 words: String::new(),
+                page: None,
             });
         }
         if let Some((word, gift)) = win.gives.and_then(|word| Some((word, gift(word)?))) {
-            new.lines.push(Line::thing(flat(word), gift.name, gift.line));
+            new.lines.push(Line::Thing {
+                sign: flat(word),
+                name: gift.name.into(),
+                number: String::new(),
+                words: gift.line.into(),
+                page: word.parse().ok(),
+            });
         }
         match &brought.opens[..] {
             [] => {}
-            [one] => new.lines.push(Line::thing("map", &format!("{one} is open."), "")),
+            [one] => new.lines.push(Line::thing("galaxy", &format!("{one} is open."), "")),
             more => {
                 let name = format!("{} galaxies are open", more.len());
-                new.lines.push(Line::thing("map", &name, &format!("{}.", more.join(", "))));
+                new.lines.push(Line::thing("galaxy", &name, &format!("{}.", more.join(", "))));
             }
         }
         new.lines.extend(more(&win.score, par).map(|words| Line::thing("again", "", &words)));
@@ -506,18 +537,19 @@ impl Ending {
         places(zones, Main::Outside(self.items.len() as i32), Row::None, &Told::default()).main
     }
 
+    /// The receipt and the planet share what the keys leave free.
     fn paper(&self, zones: &Zones) -> Paper {
         let keys = self.keys(zones);
         let least = |side: usize| keys.iter().map(|place| place[side]).min().expect("an end has keys");
         let (left, top) = (least(0), least(1));
-        let (x, width, low, most) = if zones.upright {
-            (12, zones.width - 24, top - 12, top - 52)
+        let (x, width, low) = if zones.upright {
+            (12, zones.width - 24, top - 12)
         } else {
             // Wider only for the longest names: they have two rows.
             let name = self.lines[0].said();
             let name = name.rfind(" is ").map_or(0, |at| text::width(&name[..at], true));
             let width = WIDE.max(name + 2 * EDGE);
-            (left - 10 - width, width, zones.height, zones.height - 10)
+            (left - 10 - width, width, zones.height)
         };
         // Lying it goes down to the edge of the screen, and that can be covered.
         let below = if zones.upright { EDGE } else { EDGE.max(zones.bottom + 4) };
@@ -530,31 +562,33 @@ impl Ending {
                 let next = matches!((line, self.lines.get(i + 1)), (Line::Count(..), Some(Line::Count(..))));
                 y += high + if next { text::line_height(false) - SMALL } else { gap };
             }
-            Paper { x, width, low, lines, high: EDGE + y - gap + below }
+            Paper { x, width, low, lines, high: EDGE + y - gap + below, planet: [0; 3] }
         };
-        (TIGHT..=GAP).rev().map(lay).find(|paper| paper.high <= most).unwrap_or_else(|| lay(TIGHT))
-    }
-
-    /// The middle of the planet and its radius.
-    fn planet(&self, zones: &Zones) -> [i32; 3] {
-        let paper = self.paper(zones);
+        let fits = |gaps: std::ops::RangeInclusive<i32>, most: i32| {
+            gaps.rev().map(lay).find(|paper| paper.high <= most).unwrap_or_else(|| lay(TIGHT))
+        };
         if !zones.upright {
             let least = zones.height * 98 / 300;
-            let radius = (paper.x / 2 - 6).clamp(least, zones.height * 40 / 100);
-            return [(paper.x / 2).max(radius + 6), zones.height / 2, radius];
+            let radius = (x / 2 - 6).clamp(least, zones.height * 40 / 100);
+            let planet = [(x / 2).max(radius + 6), zones.height / 2, radius];
+            return Paper { planet, ..fits(TIGHT..=GAP, zones.height - 10) };
         }
-        let free = paper.low - paper.high;
-        let least = (zones.width * 37 / 100).min(zones.height * 17 / 100);
-        let radius = ((free - zones.top) / 2 - 26).clamp(least, least * 6 / 5);
-        let middle = (zones.top + free) / 2;
-        // Where little is left the paper lies over its lower part.
-        let y = middle.max((free * 72 / 100).min(radius + 26)).max(radius * 62 / 100 + 6);
-        [zones.width / 2, y, radius]
+        let air = |radius: i32| (f64::from(radius) * AIR).ceil() as i32;
+        let all = low - zones.top - 8 - ROOM;
+        let beside = |gap: i32| (f64::from(all - lay(gap).high) / 2.0 / AIR) as i32;
+        // The gaps get smaller before the planet falls below this.
+        let good = zones.width * 3 / 10;
+        let radius = beside(GAP).max(beside(TIGHT).min(good)).clamp(good.min(58), zones.width * 4 / 10);
+        let most = all - 2 * air(radius);
+        let paper = fits(TIGHT..=LOOSE, most);
+        // Little to print: it stays short, and the planet comes down to it. In a very low window it goes over its foot.
+        let y = (low - paper.high - ROOM - air(radius)).max(zones.top + 8 + air(radius));
+        Paper { planet: [zones.width / 2, y, radius], ..paper }
     }
 
     /// All of the picture, so nothing is cut off while the camera goes out. The planet lies in what is left free.
     fn room(&self, zones: &Zones) -> Room {
-        let [mut x, y, radius] = self.planet(zones);
+        let [mut x, y, radius] = self.paper(zones).planet;
         if !zones.upright && !self.says.is_empty() {
             // Whoever speaks stands at the left: the planet goes there when the paper comes.
             let part = (self.ms / WAIT).min(1.0);
@@ -677,6 +711,8 @@ impl Ending {
         let (x, width, low) = (*x, *width, *low);
         let from = low as usize * picture.width;
         let below = picture.tones[from..].to_vec();
+        let held = self.held.filter(|(.., on)| *on).map(|(_, item, _)| item);
+        let lit = matches!(held.or(self.over), Some(Item::Guide(_)));
         if high > 0 {
             let y = low - high;
             picture.fill(x, y, width, high, Tone::Snow);
@@ -684,7 +720,7 @@ impl Ending {
                 picture.fill(x + 6 * i, y, 3, 2, Tone::Night);
             }
             for (line, [top, _]) in self.lines.iter().zip(&paper.lines).take(count) {
-                line.draw(picture, [x + EDGE, y + EDGE + top, width - 2 * EDGE]);
+                line.draw(picture, [x + EDGE, y + EDGE + top, width - 2 * EDGE], lit);
             }
         }
         picture.tones[from..].copy_from_slice(&below);
@@ -699,7 +735,16 @@ impl Ending {
             return Vec::new();
         }
         let places = self.keys(zones).into_iter().map(|place| column::finger(place, zones.points));
-        self.items.iter().copied().zip(places).collect()
+        let mut items: Vec<_> = self.items.iter().copied().zip(places).collect();
+        let paper = self.paper(zones);
+        for (line, [y, high]) in self.lines.iter().zip(&paper.lines) {
+            if let Line::Thing { page: Some(skill), .. } = line {
+                let top = paper.low - paper.high + EDGE + y;
+                let place = [paper.x + EDGE - 4, top - 6, paper.width - 2 * EDGE + 8, high + 12];
+                items.push((Item::Guide(*skill), place));
+            }
+        }
+        items
     }
 
     pub fn input(&mut self, shared: &mut Shared, input: Input) -> Ended {
@@ -803,6 +848,7 @@ impl Ending {
         let begun = match item {
             Item::Map => false,
             Item::Title => return Ended::Go(Go::Title),
+            Item::Guide(skill) => return Ended::Go(Go::Guide(Some(skill))),
             Item::Other => {
                 let next = rules::Free::of(self.level);
                 let next = next.map(|free| rules::Free { planet: (free.planet + 1) % 10_000, ..free });
@@ -846,6 +892,7 @@ impl Item {
             Item::Other => "Another planet",
             Item::Map => "Map",
             Item::Title => "Krateron",
+            Item::Guide(_) => "Guide",
         }
     }
 
@@ -858,6 +905,7 @@ impl Item {
             Item::Title => ("play", "Krateron"),
             Item::Other => ("next", "Next"),
             Item::Map => ("map", "Map"),
+            Item::Guide(_) => ("guide", "Guide"),
         }
     }
 }
@@ -1219,31 +1267,66 @@ mod tests {
     }
 
     #[test]
-    fn the_longest_receipt_fits_with_the_planet_in_sight() {
+    fn what_a_planet_gives_leads_to_its_page() {
+        let mut shared = Shared::new(None);
+        let mut ending = ended(&mut shared, planet(31), false, PLAYER);
+        let page = Skill::Rank2;
+        assert_eq!(press(&mut ending, &mut shared, Item::Guide(page)), Ended::Go(Go::Guide(Some(page))));
+        // It is still printed for who comes back.
+        assert!(ending.ms > ending.paper(&Zones::new(&PHONE)).ends());
+        // What belongs to free play has no page.
+        let mut ending = detunata(false, 1, Some("size6"), Vec::new());
+        ending.ms = f64::MAX;
+        assert_eq!(ending.items(&Zones::new(&PHONE)).len(), 3);
+    }
+
+    /// Every line stands on the paper, in its width, and the paper on the screen.
+    fn is_whole(ending: &Ending, zones: &Zones) {
+        let paper = ending.paper(zones);
+        let (name, room) = (ending.lines[0].said(), paper.width - 2 * EDGE);
+        let ([y, _], last) = (paper.lines[0], paper.lines.last().unwrap());
+        assert!(y == 0 && EDGE + last[0] + last[1] + EDGE <= paper.high, "{name}");
+        assert!(paper.high <= paper.low, "{name}: {} of {}", paper.high, paper.low);
+        assert!(paper.x >= 0 && paper.x + paper.width <= zones.width, "{name}");
+        let wide = |words: &str| text::width(words, false);
+        for line in &ending.lines {
+            let widest = match line {
+                Line::Name(name) => whose(name, room).iter().map(|row| text::width(row, true)).max().unwrap(),
+                Line::Count(what, less) => wide(what) + 6 + wide(less),
+                Line::Rule | Line::Score(_) => 0,
+                Line::Thing { sign, name, number, words, page } => {
+                    let beside = wide(number) + if page.is_some() { 24 } else { 0 };
+                    let row = side(sign) + wide(name) + beside;
+                    words.split([' ', '|']).map(|word| side(sign) + wide(word)).fold(row, i32::max)
+                }
+            };
+            assert!(widest <= room, "{name}: {widest} of {room}, {line:?}");
+        }
+    }
+
+    #[test]
+    fn every_receipt_is_whole_and_leaves_the_planet_its_air() {
         let titles: Vec<_> = galaxies().iter().map(|galaxy| &galaxy.title[..]).collect();
         let long = titles.iter().max_by_key(|title| text::width(title, false)).unwrap();
+        let screen = |width, height| Screen { width, height, density: 1.0, covered: [0.0; 4] };
         for level in planets() {
             let score = Score::new(level.par, 14, 3, 1);
             let gives = level.gives.as_deref();
             let brought = || Brought { coins: [40, 46], opens: vec![long, long], first: true, coin: true };
             let win = Win { score, coins: 2, gives };
             let won = Ending::won(level, level.first.clone(), win, false, brought());
-            for screen in [PHONE, WINDOW] {
-                let zones = Zones::new(&screen);
-                let paper = won.paper(&zones);
-                let [x, y, radius] = won.planet(&zones);
-                let free =
-                    if zones.upright { paper.low - paper.high - y + radius } else { paper.x - x + radius };
-                assert!(paper.high <= paper.low - 10, "{}: {}", level.title, paper.high);
-                assert!(free >= radius, "{}: {free} of {radius}", level.title);
-                let room = paper.width - 2 * EDGE;
-                let Line::Name(name) = &won.lines[0] else { panic!("the name comes first") };
-                assert!(whose(name, room).iter().all(|row| text::width(row, true) <= room), "{name}");
-                for line in &won.lines {
-                    let Line::Thing { name, number, .. } = line else { continue };
-                    let wide = text::width(name, false) + text::width(number, false);
-                    assert!(wide + SIGN < room, "{name}");
+            let mut lost = Ending::lost(level, &Match::start(level), Side::Yellow);
+            let why = "Turn 40: rank 3 took your last base.|No free tile was left for a new one.";
+            let better = "They came past rank 1. Keep a rank 2 beside the base, or strike first.";
+            lost.lines.splice(1.., [Line::thing("", "", why), Line::thing("again", "", better)]);
+            for ending in [&won, &lost] {
+                for screen in [PHONE, WINDOW, screen(585, 745), screen(390, 560)] {
+                    is_whole(ending, &Zones::new(&screen));
                 }
+                let paper = ending.paper(&Zones::new(&PHONE));
+                let [_, y, radius] = paper.planet;
+                let air = paper.low - paper.high - y - radius;
+                assert!(air >= ROOM, "{}: {air}", level.title);
             }
         }
     }
