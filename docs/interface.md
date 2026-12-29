@@ -189,7 +189,7 @@ All numbers here are pixels of the picture, unless they say otherwise. Names in 
 
 Tried and left out: tiles that stand up, each with its rim, for they did not hang together. Light around the squad. The whole tile in the side's colour. It hides what stands there and reads as own land already. A bold outline around all that can be reached: it lay on the border of the own land, and nobody saw which tiles were new.
 
-**Towers**: a strange thing and the frame in which its race holds it, "The six races". A tower has one light in the side's colour, a high tower two: around the thing or across it, seen from right above too. Nobody's has none, nor has the ghost of one that is not bought yet. From far away all races have a shaft with one ring of light, a high tower two.
+**Towers**: a strange thing and the frame in which its race holds it, "The six races". A tower has one light in the side's colour, a high tower two: around the thing or across it, seen from right above too. Nobody's has none, nor has the ghost of one that is not bought yet. From far away each is a few simple bodies at the same places, its light one line or spot: Basalt one black ring or two, the shell one round wall or two, the saucer one cut or two that cross, the keep and the fortress a spot or a spot in a line, the tether a ring of light around the ball or a line across it.
 
 **Units** are squads of three figures, solids like the houses: `art/basalt/STYLE.md`, "Units". Their heads are discs of whole pixels, 12 wide or more, in the side's colour with a line for each rank. A line is a sixth to an eighth of the head wide, as much lies between two: a rank looks the same from far as from near. Who is done has a dark head with lines of light.
 

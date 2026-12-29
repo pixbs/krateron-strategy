@@ -1088,6 +1088,7 @@ pub(crate) const SCENES: &[Scene] = &[
     ("towers", || towers(1.)),
     ("towers-far", || towers(0.)),
     ("towers-races", || races(Blanket::Snow, 0.9, both_towers)),
+    ("towers-races-far", || races(Blanket::Snow, 0.1, both_towers)),
 ];
 
 #[cfg(test)]

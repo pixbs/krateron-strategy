@@ -595,34 +595,34 @@ fn blocks(model: &Model, size: f64, foot: Point2) -> Vec<Block> {
 }
 
 /// Draws what a race builds from far away. Places are those of the near model, lengths run as in [`seen`].
-struct Sketch<'a> {
-    maker: &'a mut Maker,
-    size: f64,
+pub(super) struct Sketch<'a> {
+    pub maker: &'a mut Maker,
+    pub size: f64,
     /// Where the wire ends, on the tile itself.
-    foot: Point2,
+    pub foot: Point2,
 }
 
 /// An outline and the height it lies at.
-type Level<const N: usize> = (f64, [Point2; N]);
+pub(super) type Level<const N: usize> = (f64, [Point2; N]);
 
 impl Sketch<'_> {
-    fn at(&self, p: Point2, z: f64) -> Point3 {
+    pub fn at(&self, p: Point2, z: f64) -> Point3 {
         stand(seen(p, z), self.size)
     }
 
     /// A body over outlines with equally many points, the lowest first.
-    fn body<const N: usize>(&mut self, walls: Stuff, lid: Stuff, levels: &[Level<N>]) {
+    pub fn body<const N: usize>(&mut self, walls: Stuff, lid: Stuff, levels: &[Level<N>]) {
         let top = Top { number: self.maker.number(), only: Only::Far, ..Top::default() };
         let rings: Vec<_> = levels.iter().map(|(z, ring)| ring.map(|p| self.at(p, *z)).to_vec()).collect();
         self.maker.loft(&rings, walls, Some(lid), top);
     }
 
-    fn block<const N: usize>(&mut self, walls: Stuff, lid: Stuff, foot: [Point2; N], high: f64) {
+    pub fn block<const N: usize>(&mut self, walls: Stuff, lid: Stuff, foot: [Point2; N], high: f64) {
         self.body(walls, lid, &[(0., foot), (high, foot)]);
     }
 
     /// The same, but it ends in a point, and each side has its own stuff.
-    fn blade<const N: usize>(&mut self, walls: [Stuff; N], levels: &[Level<N>], tip: (Point2, f64)) {
+    pub fn blade<const N: usize>(&mut self, walls: [Stuff; N], levels: &[Level<N>], tip: (Point2, f64)) {
         let top = Top { only: Only::Far, ..Top::default() };
         for (k, (z, ring)) in levels.iter().enumerate() {
             let (high, next) = levels.get(k + 1).copied().unwrap_or((tip.1, [tip.0; N]));
@@ -638,20 +638,20 @@ impl Sketch<'_> {
     }
 
     /// The light from the end of the wire on.
-    fn climb(&mut self, way: &[(Point2, f64)]) {
+    pub fn climb(&mut self, way: &[(Point2, f64)]) {
         let way = way.iter().map(|(p, z)| self.at(*p, *z));
         let way: Vec<Point3> = std::iter::once(seen(self.foot, LIE)).chain(way).collect();
         climb(self.maker, &way);
     }
 
     /// More light, all at one height.
-    fn light(&mut self, z: f64, way: &[Point2]) {
+    pub fn light(&mut self, z: f64, way: &[Point2]) {
         let way: Vec<Point3> = way.iter().map(|p| self.at(*p, z)).collect();
         self.maker.line(&way, Stroke { only: Only::Far, hide: 1.6, ..Stroke::default() });
     }
 }
 
-fn round([x, y]: Point2, r: f64) -> [Point2; 8] {
+pub(super) fn round([x, y]: Point2, r: f64) -> [Point2; 8] {
     let (a, b) = (r * 0.924, r * 0.383);
     [[a, -b], [a, b], [b, a], [-b, a], [-a, b], [-a, -b], [-b, -a], [b, -a]].map(|p| add(p, [x, y]))
 }
