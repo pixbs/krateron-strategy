@@ -118,11 +118,11 @@ impl Chance {
 
     /// Noise between two heights.
     pub fn air(&mut self, seconds: f32, low: f32, high: f32) -> Vec<f32> {
-        self.noise(seconds, Filter::band(low, high, WRITTEN))
+        self.noise(seconds, &mut Filter::band(low, high, WRITTEN))
     }
 
     /// Noise that went through filters, which are made for `WRITTEN`.
-    pub fn noise<const N: usize>(&mut self, seconds: f32, mut filters: [Filter; N]) -> Vec<f32> {
+    pub fn noise(&mut self, seconds: f32, filters: &mut [Filter]) -> Vec<f32> {
         const PART: usize = 256;
         let mut left = (f64::from(seconds) * WRITTEN as f64 + 1e-3) as usize;
         let mut out = silence(seconds);
@@ -130,7 +130,7 @@ impl Chance {
         let mut then = [0.0; 5 + 3 * PART];
         let first = left.min(3);
         self.normals(&mut then[2 + 3 * PART..][..first]);
-        through(&mut filters, &mut then[2 + 3 * PART..][..first]);
+        through(filters, &mut then[2 + 3 * PART..][..first]);
         left -= first;
         for out in out.chunks_mut(2 * PART) {
             then.copy_within(3 * PART.., 0);
@@ -139,7 +139,7 @@ impl Chance {
             left -= drawn;
             self.normals(&mut new[..drawn]);
             new[drawn..].fill(0.0);
-            through(&mut filters, &mut new[..drawn]);
+            through(filters, &mut new[..drawn]);
             // Where three samples were are two now: one as it is, one between the next two, found from six around it.
             for (out, near) in out.as_chunks_mut::<2>().0.iter_mut().zip(then.windows(7).step_by(3)) {
                 let ends = 3.0 * (near[1] + near[6]) - 25.0 * (near[2] + near[5]);

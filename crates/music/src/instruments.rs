@@ -223,7 +223,7 @@ fn stamp(chance: &mut Chance) -> Vec<f32> {
     shape(&mut out, &|t| (-t / 0.085).exp());
     tone(&mut out, 172.0, 0.0, 0.6, 0.03);
     tone(&mut out, 311.0, 0.0, 0.3, 0.016);
-    let mut foot = chance.noise(0.5, [Filter::well_below(420.0, WRITTEN)]);
+    let mut foot = chance.noise(0.5, &mut [Filter::well_below(420.0, WRITTEN)]);
     shape(&mut foot, &|t| 0.5 * (-t / 0.018).exp());
     add(&mut out, &foot, 1.0);
     shape(&mut out, &|t| (t / 0.003).min(1.0));
@@ -235,7 +235,7 @@ fn clack(kind: &Kind, chance: &mut Chance) -> Vec<f32> {
     for (ratio, share, long) in [(1.0, 1.0, 0.026), (1.51, 0.5, 0.017), (2.13, 0.2, 0.01)] {
         tone(&mut out, kind.freq * ratio, 0.0, share, long);
     }
-    let mut knock = chance.noise(0.2, [Filter::well_below(1_300.0, WRITTEN)]);
+    let mut knock = chance.noise(0.2, &mut [Filter::well_below(1_300.0, WRITTEN)]);
     shape(&mut knock, &|t| 0.35 * (-t / 0.005).exp());
     add(&mut out, &knock, 1.0);
     shape(&mut out, &|t| (t / 0.002).min(1.0));
@@ -244,7 +244,7 @@ fn clack(kind: &Kind, chance: &mut Chance) -> Vec<f32> {
 
 fn pour(kind: &Kind, chance: &mut Chance) -> Vec<f32> {
     let [low, high] = Filter::band(350.0, 1_500.0, WRITTEN);
-    let mut out = chance.noise(kind.seconds, [low, high, Filter::well_below(1_500.0, WRITTEN)]);
+    let mut out = chance.noise(kind.seconds, &mut [low, high, Filter::well_below(1_500.0, WRITTEN)]);
     shape(&mut out, &|t| swell(t, 0.05, kind.seconds * 0.35, kind.seconds * 0.65));
     out
 }
