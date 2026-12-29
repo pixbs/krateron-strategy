@@ -81,6 +81,9 @@ jobs:
     permissions:
       contents: read
       actions: read
+    env:
+      BUNDLETOOL: 1.18.3
+      BUNDLETOOL_SHA256: a099cfa1543f55593bc2ed16a70a7c67fe54b1747bb7301f37fdfd6d91028e29
     steps:
       - name: Check out
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -95,11 +98,13 @@ jobs:
 
       - name: One version and one build number
         run: |
-          android() { echo "$(apkanalyzer manifest version-name "$1") $(apkanalyzer manifest version-code "$1")"; }
-          PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$PATH"
+          curl -fsSLo bundletool.jar "https://github.com/google/bundletool/releases/download/$BUNDLETOOL/bundletool-all-$BUNDLETOOL.jar"
+          echo "$BUNDLETOOL_SHA256  bundletool.jar" | sha256sum -c
+          in_app() { "$ANDROID_HOME/cmdline-tools/latest/bin/apkanalyzer" manifest "$1" built/android/krateron-debug.apk; }
+          in_bundle() { java -jar bundletool.jar dump manifest --bundle built/google-play/krateron-release.aab --xpath "/manifest/@android:$1"; }
           wanted="$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml) $(git rev-list --count HEAD)"
-          app="$(android built/android/krateron-debug.apk)"
-          bundle="$(android built/google-play/krateron-release.aab)"
+          app="$(in_app version-name) $(in_app version-code)"
+          bundle="$(in_bundle versionName) $(in_bundle versionCode)"
           iphone="$(tar -xOf built/ios-archive/Krateron.xcarchive.tar Krateron.xcarchive/Products/Applications/Krateron.app/Info.plist |
             python3 -c 'import plistlib, sys; p = plistlib.load(sys.stdin.buffer); print(p["CFBundleShortVersionString"], p["CFBundleVersion"])')"
           printf '%-12s %s\n' wanted "$wanted" Android "$app" "Google Play" "$bundle" iPhone "$iphone"
