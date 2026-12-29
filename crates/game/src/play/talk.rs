@@ -283,7 +283,7 @@ impl Place for Answered {
 
 const TWO: [(Figure, Mood, &str); 3] = [
     (Figure::Hood, Mood::Calm, "Psst. Over here. No, do not look at me. Look normal."),
-    (Figure::Ring, Mood::Calm, "Everybody can see you, Hood. You are black, and the snow is white."),
+    (Figure::Ring, Mood::Calm, "Everybody can see you, Hood. You are the only one who whispers."),
     (Figure::Hood, Mood::Thinking, "I need somebody good. Are you good? Fight my troop, just a little."),
 ];
 

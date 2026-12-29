@@ -84,7 +84,7 @@ You fight Hood's own troop, but you don't know it. At the end Hood joins you.
 | When | Who | Words |
 |---|---|---|
 | before | Hood, calm | Psst. Over here. No, do not look at me. Look normal. |
-| before | Ring, calm | Everybody can see you, Hood. You are black, and the snow is white. |
+| before | Ring, calm | Everybody can see you, Hood. You are the only one who whispers. |
 | before | Hood, thinking | I need somebody good. Are you good? Fight my troop, just a little. |
 | match | Hood, surprised | Careful. Those are my best units. |
 | after | Hood, glad | You are good. You are hired. |

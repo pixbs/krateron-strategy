@@ -10,7 +10,7 @@ coins 1
 par 4
 card A lake, and two ways around.|One base, one rival.
 say start hood calm: Psst. Over here. No, do not look at me. Look normal.
-say start ring calm: Everybody can see you, Hood. You are black, and the snow is white.
+say start ring calm: Everybody can see you, Hood. You are the only one who whispers.
 say start hood thinking: I need somebody good. Are you good? Fight my troop, just a little.
 say start Two ways lead around the lake. Strike on one, and guard the other.
 say rival hood surprised: Careful. Those are my best units.
