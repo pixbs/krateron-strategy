@@ -21,10 +21,30 @@ pub struct Shot {
     pub tones: Vec<u8>,
 }
 
-/// Per cent of the pixels that may differ from a picture of the original. Close up its needles are thinner than ours.
+/// Per cent of the pixels that may differ from a picture of the original.
 /// Without any shadow a picture differs by .16 to .57, so 1 would prove nothing.
 pub fn limit(view: &str) -> f64 {
     if view.ends_with("close") { 0.15 } else { 0.05 }
+}
+
+/// Per cent of the pixels of our picture of a scene that differ from the original. Where our needles stand, and a
+/// pixel around them, they do not count: those are thicker by now, only their faces are still the same.
+pub fn differ(scene: &Scene, ours: &[kit::Tone], theirs: &[u8]) -> f64 {
+    // a tone that nothing on ice has shows where they stand
+    let mut planet = scene.planet.clone();
+    for material in planet.materials.iter_mut().filter(|material| material.needle) {
+        (material.walls, material.top) = ([Colour::Dusk; 2], [Colour::Dusk; 2]);
+    }
+    let marked = Painter::default().draw(&Scene { planet: &planet, ..*scene });
+    let wide = marked.width;
+    let needle = |i: usize| {
+        let around =
+            [i.wrapping_sub(wide), i, i + wide].into_iter().flat_map(|i| [i.wrapping_sub(1), i, i + 1]);
+        around.filter_map(|i| marked.tones.get(i)).any(|tone| *tone == kit::Tone::Dusk)
+    };
+    let all = ours.iter().zip(theirs).enumerate();
+    let count = all.filter(|(i, (a, b))| **a as u8 != **b && !needle(*i)).count();
+    100. * count as f64 / theirs.len() as f64
 }
 
 struct Bytes<'a>(&'a [u8]);

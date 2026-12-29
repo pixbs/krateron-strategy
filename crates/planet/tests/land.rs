@@ -105,15 +105,17 @@ fn pictures_stay_the_same_with_our_land_and_sea() {
         all.lines.splice(..ground.lines.len(), ground.lines);
         for view in views {
             let shot = load::shot(&file(format!("{n}-{view}.view")));
-            let seen = load::stand(&shot, &planet);
-            let tones = draw(&planet, [&theirs.layers[0], &water, &theirs.layers[2]], &seen, shot.time);
+            let (camera, detail) = &load::stand(&shot, &planet);
+            let layers = [&theirs.layers[0], &water, &theirs.layers[2]];
+            let scene = Scene { planet: &planet, layers, camera, detail, time: shot.time, glow: true };
+            let tones = Painter::default().draw(&scene).tones;
             // Its ice is darker, and has lines beside it, also in the shade.
-            let ice = |ours: u8, theirs: u8| {
-                let ground = [Tone::Frost, Tone::Snow, Tone::Shade].map(|tone| tone as u8);
-                ground.contains(&ours) && theirs == Tone::Glacier as u8
+            let ice = |ours: Tone, theirs: u8| {
+                [Tone::Frost, Tone::Snow, Tone::Shade].contains(&ours) && theirs == Tone::Glacier as u8
             };
-            let differ = tones.iter().zip(&shot.tones).filter(|(a, b)| a != b && !ice(**a, **b)).count();
-            let differ = 100. * differ as f64 / tones.len() as f64;
+            let both = tones.iter().zip(&shot.tones);
+            let theirs: Vec<u8> = both.map(|(a, b)| if ice(*a, *b) { *a as u8 } else { *b }).collect();
+            let differ = load::differ(&scene, &tones, &theirs);
             assert!(
                 differ <= load::limit(view),
                 "{n}-{view}: {differ:.3} % of the pixels differ from the original"

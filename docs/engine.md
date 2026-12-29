@@ -39,6 +39,7 @@ The first planet was a web page, `art/planet-js`, plain JavaScript with WebGL2. 
 - A face with `Part::Figure` belongs to a figure of a squad, `mid` is the place of its feet. The painter moves the figure by whole pixels, makes it larger from far away, leaves out what looks away and asks once whether it stands in the shade. Nothing changes its pixels later, on the night side neither. In `Look::is` it is `LOOSE` and `JOINTS` together.
 - The clothes of a squad are those of the race of its side: `shapes/squads.txt` for basalt, one file for each other race, all made by the `shapes.py` beside their `figure.json`, with fewer faces than on the page. Faces of the part `cloth` fly in one wind for the whole planet, `units::wind`, `Stance::cloth` and `Breeze`; light and shade run along them in tones next to each other, `units::folded`. It stands still from far away, with less motion and on one who kneels. What a figure holds is a part of its own, `held left` and `held right`: in a strike it goes ahead.
 - `units::squad` says where the three figures of a tile stand: tables for each house and tower, on panels and in spires `units::settle` moves each to the nearest free place. A new house or layout needs its line there; `tests/units.rs` fails if one stands in a wall or a wall hides its head.
+- A needle is drawn flat, and all of it is as near as its foot. So of two that cross one stands before the other as a whole. With the true depth thick ones cut into each other, and that flickers while the planet turns. Its width comes from the zoom, never from its own distance, and only its foot stands on a whole pixel.
 - `build::acts` moves the figures: `Act::row` is the table of what they do and for how long, `Stance` says where each part is at one moment.
 - What a tile carries stays within 14 units of its middle, seen from above, or it may vanish at the edge of the picture.
 - Only ids of tiles cross between rules and planet, never the number of an edge: the order of neighbours differs.
@@ -47,7 +48,7 @@ The first planet was a web page, `art/planet-js`, plain JavaScript with WebGL2. 
 
 - `crates/planet/tests/scenes`: what stands on four planets (`n.state`), how the original built them (`n.mesh`), and ten views of them (`n-name.view`) with their pictures.
 - A builder's faces, compared by material with the list in `n.mesh`: same order, 1e-3 units apart at most.
-- One builder at a time in place of the file's faces: the pictures stay within .05 %. Without any shadow at all only .16 to .57 % differ, so a softer limit proves nothing.
+- One builder at a time in place of the file's faces: the pictures stay within .05 %, close up .15. Where a needle stands, and a pixel around it, the tests do not compare: needles are thicker than in the original, `load::differ`. Without any shadow at all only .16 to .57 % differ, so a softer limit proves nothing.
 - More scenes: `node art/planet-js/dump/dump.mjs <folder>`.
 - The original in a browser: serve `art/planet-js`, open `?demo=2`, 3, 4 or 6. It has no units.
 
