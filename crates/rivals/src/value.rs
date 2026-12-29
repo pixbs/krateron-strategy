@@ -21,6 +21,8 @@ pub(crate) const TILE: i64 = ENERGY_A_TURN;
 const LACK: i64 = 10 * ORE;
 /// An own base that a rival can enter.
 const OPEN_BASE: i64 = 15 * ORE;
+/// An own base that a rival can come beside, and nobody can cut him off then.
+const ALONE: i64 = OPEN_BASE / 2;
 const RIVAL_BASE: i64 = 30 * ORE;
 /// Each step too far from any land to claim.
 const IDLE_STEP: i64 = ORE;
@@ -51,15 +53,16 @@ pub(crate) fn value(state: &State, side: Side, hostility: u32) -> i64 {
 }
 
 fn own(state: &State, side: Side) -> i64 {
-    let threats = threats(state, side, Rank::Two);
+    let threats = threats(state, side);
     let tiles = state.tiles.iter().filter(|tile| tile.side == Some(side));
     let mut points = TILE * tiles.count() as i64 - idle(state, side);
     for (&base, &store) in state.stores.iter().filter(|(at, _)| state.tiles[**at].side == Some(side)) {
         let realm = realm(state, base).expect("a base has a realm");
         points += next_turn(state, &realm, store);
-        let guard = state.tiles[base].unit;
-        if threats[base].is_some_and(|rank| guard.is_none_or(|u| rank.takes(u.rank))) {
+        if threats[base].is_some() {
             points -= OPEN_BASE + ORE * i64::from(store.ore.max(0) / 4);
+        } else if !answers(state, &realm, base, store, &threats) {
+            points -= ALONE;
         }
     }
     for (at, tile) in state.tiles.iter().enumerate() {
@@ -67,9 +70,66 @@ fn own(state: &State, side: Side) -> i64 {
         points += unit(own.rank);
         if threats[at].is_some_and(|rank| rank.takes(own.rank)) {
             points -= unit(own.rank) / 2;
+        } else if cut_off(state, side, at, &threats) {
+            // Less than a step to new land brings, or nobody would go on.
+            points -= unit(own.rank) * 2 / 5;
         }
     }
     points
+}
+
+/// Whether one step of a rival would cut this unit off without room for a base: all land around it is full or
+/// carries spires, but for one tile, and that one he can enter.
+fn cut_off(state: &State, side: Side, at: TileId, threats: &[Option<Rank>]) -> bool {
+    let mut land = vec![at];
+    let mut way = None;
+    let mut next = 0;
+    while let Some(&from) = land.get(next) {
+        next += 1;
+        for &near in neighbours(state.n, from) {
+            let tile = state.tiles[near];
+            if tile.side != Some(side) || way == Some(near) || land.contains(&near) {
+                continue;
+            }
+            if tile.unit.is_some() || tile.cover == Cover::Spires {
+                land.push(near);
+            } else if way.replace(near).is_some() {
+                return false;
+            }
+        }
+    }
+    way.is_some_and(|way| threats[way].is_some())
+}
+
+/// Whether a rival who comes beside this base can be cut off behind his back: the one tile he comes from has to touch
+/// own land beside the way he takes, near enough for a unit, or for a new one that the realm can pay.
+fn answers(state: &State, realm: &Realm, base: TileId, store: Store, threats: &[Option<Rank>]) -> bool {
+    let own = |at: TileId| state.tiles[at].side == Some(realm.side);
+    let unit = |at: TileId| state.tiles[at].unit.is_some_and(|unit| unit.side == realm.side);
+    let pays = store.ore > realm.tiles.iter().filter(|&&at| unit(at)).count() as i32;
+    neighbours(state.n, base).iter().filter(|&&at| threats[at] > Some(Rank::One)).all(|&at| {
+        let foreign = |near: &&TileId| state.tiles[**near].side.is_some_and(|side| side != realm.side);
+        let mut from = neighbours(state.n, at).iter().filter(foreign);
+        let (Some(&back), None) = (from.next(), from.next()) else { return false };
+        let doors = neighbours(state.n, back).iter().copied();
+        let mut near: Vec<TileId> = doors.filter(|&door| door != at && own(door)).collect();
+        if near.is_empty() || pays {
+            return !near.is_empty();
+        }
+        let mut start = 0;
+        for _ in 0..STEPS {
+            let end = near.len();
+            for i in start..end {
+                for &next in neighbours(state.n, near[i]) {
+                    if own(next) && next != at && !near.contains(&next) {
+                        near.push(next);
+                    }
+                }
+            }
+            start = end;
+        }
+        near.into_iter().any(unit)
+    })
 }
 
 /// What a claim may cost where all else is shut: a rival's land cut in two gets a new base, and once the last open
@@ -227,12 +287,11 @@ fn border(state: &State, side: Side, open: impl Fn(TileId) -> bool) -> Vec<Optio
     steps
 }
 
-/// For each own tile, and each with an own unit, the strongest rival of this rank or more that could
-/// end its next move there.
-pub(crate) fn threats(state: &State, side: Side, weakest: Rank) -> Vec<Option<Rank>> {
+/// For each own tile, and each with an own unit, the strongest rival that could end its next move there.
+pub(crate) fn threats(state: &State, side: Side) -> Vec<Option<Rank>> {
     let mut strongest = vec![None; state.tiles.len()];
     for (start, tile) in state.tiles.iter().enumerate() {
-        let Some(rival) = tile.unit.filter(|u| u.side != side && u.rank >= weakest) else { continue };
+        let Some(rival) = tile.unit.filter(|u| u.side != side) else { continue };
         let crosses = state.learnt[rival.side as usize].contains(&Skill::Crossing);
         let mut seen = vec![false; state.tiles.len()];
         seen[start] = true;

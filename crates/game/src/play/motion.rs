@@ -100,7 +100,9 @@ impl Motion {
                 Event::Ranked { at, .. } => (vec![*at], pictures(Pose::Growing(0))),
                 Event::Made { at, what: Purchase::Unit, .. } => (vec![*at], pictures(Pose::Rising(0))),
                 Event::Joined { gone, .. } => (vec![*gone], 4),
-                Event::Fell { tiles, .. } => (tiles.clone(), 3),
+                Event::Fell { tiles, units, .. } => {
+                    (tiles.clone(), if units.is_empty() { 3 } else { pictures(LOST) })
+                }
                 Event::Dark { at, .. } => (vec![*at], pictures(GONE)),
                 Event::BaseMoved { to: at, .. }
                 | Event::BaseFounded { at, .. }
@@ -351,7 +353,13 @@ impl Motion {
                     moves.push(Move::Rise { at, share: f64::from(i - 1) / 5. });
                 }
             }
-            Event::Fell { ref tiles, .. } => moves.extend(tiles.iter().map(|at| Move::Dark { at: *at })),
+            Event::Fell { ref tiles, ref units, .. } => {
+                moves.extend(tiles.iter().map(|at| Move::Dark { at: *at }));
+                for (at, unit) in units {
+                    state.tiles[*at].unit = None;
+                    moves.push(stand(*at, unit.rank, Pose::Breaking { done: unit.acted, picture: i as u8 }));
+                }
+            }
             Event::Idle { at, .. } => moves.push(Move::Fall { at, share: LEAVES }),
             Event::Made { at, what: Purchase::Unit, .. } => {
                 moves.push(stand(at, Rank::One, Pose::Rising(i as u8)));
@@ -396,7 +404,9 @@ fn finish(state: &mut State, event: &Event) {
             tiles[at].cover = Cover::Empty;
         }
         Event::BaseMoved { to: at, .. } | Event::BaseFounded { at, .. } => tiles[at].cover = Cover::Base,
-        Event::Fell { ref tiles, .. } => tiles.iter().for_each(|at| state.tiles[*at].side = None),
+        Event::Fell { ref tiles, .. } => {
+            tiles.iter().for_each(|at| (state.tiles[*at].side, state.tiles[*at].unit) = (None, None));
+        }
         Event::Made { at, what, side } => match what {
             Purchase::Panels => tiles[at].cover = Cover::Panels,
             Purchase::Drill => tiles[at].cover = Cover::Drill,

@@ -285,7 +285,7 @@ fn games_and_refusals() {
             refusals += refuse(&state, i + 1);
         }
     }
-    assert_eq!((commands, refusals), (2624, 242));
+    assert_eq!((commands, refusals), (1756, 227));
 }
 
 /// The rival of a side in a match of `ai.json`, and its seed.
@@ -329,7 +329,7 @@ fn rival_matches() {
         let runs: Vec<_> = list(&matches).iter().map(|game| scope.spawn(|| replay(game))).collect();
         runs.into_iter().map(|run| run.join().unwrap()).sum()
     });
-    assert_eq!(commands, 4280);
+    assert_eq!(commands, 2729);
 }
 
 fn letter(side: Option<Side>) -> char {

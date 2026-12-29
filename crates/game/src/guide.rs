@@ -56,8 +56,8 @@ const PAGES: [Page; 8] = [
     },
     Page {
         name: "Bases",
-        text: "Rank 2 can take a base. A new one is founded where a tile is free. \
-               Land that is cut off founds its own.",
+        text: "Rank 2 can take a base. Land that lost its base or was cut off founds a new one where \
+               no unit stands. Else all of it is lost, units too.",
         from: &[33],
     },
     Page {

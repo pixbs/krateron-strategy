@@ -1,7 +1,7 @@
 //! What a side can do, what comes of it, and why it may be refused.
 
 use crate::ask::{enter, order, range, touches};
-use crate::base::settle;
+use crate::base::{root, settle};
 use crate::skill::{HARVEST, Skill, again, knows, learn};
 use crate::state::{Cover, Purchase, Rank, Realm, Side, State, Store, TileId, Unit, realm};
 use crate::turn::end;
@@ -78,9 +78,10 @@ pub enum Event {
         gone: TileId,
         side: Side,
     },
-    /// Only spires left: the land is nobody's now.
+    /// No room for a base: the land is nobody's now, and its units are gone.
     Fell {
         tiles: Vec<TileId>,
+        units: Vec<(TileId, Unit)>,
         side: Side,
     },
     Made {
@@ -133,6 +134,8 @@ pub enum Refusal {
     NotActed,
     OutOfRange,
     Occupied,
+    /// No unit stands on a base or a tower of its own side.
+    NoRoom,
     /// What stands there or a tower beside it asks for a higher rank: `needs`.
     Forbidden,
     NotOwned,
@@ -256,6 +259,7 @@ fn walk(state: &State, from: TileId, to: TileId) -> Result<(State, Vec<Event>), 
     state.tiles[to].unit = Some(unit);
     events.push(Event::Moved { from, to, unit });
     arrive(&mut state, to, side, &mut events);
+    root(&mut state, from, &mut events);
     Ok((state, events))
 }
 

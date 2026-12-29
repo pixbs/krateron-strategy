@@ -346,7 +346,9 @@ pub(crate) fn news(game: &Match) -> Option<Words> {
         let name = format!("{} wins {}", owner(side), within(left));
         Words::new(name, "Take more land than they can take back.")
     });
-    let cut = || game.lost().cut.map(|_| Words::new("Your land is cut", CUT));
+    // Units that fell with their land are told first.
+    let cut = || game.lost().cut_off.is_empty().then_some(game.lost().cut?);
+    let cut = || cut().map(|_| Words::new("Your land is cut", CUT));
     warns.or_else(cut).or_else(|| lost(game)).or_else(|| holds(game))
 }
 
@@ -398,6 +400,10 @@ pub(crate) fn brought(game: &Match, command: Command, events: &[Event]) -> Optio
                 "Bad for you: the new base gives them 1 ore more."
             },
         )),
+        Event::Fell { ref units, side, .. } if side != PLAYER && !units.is_empty() => {
+            let units = counted(units.len(), "unit");
+            Some(Words::new(format!("{} lost {units}", owner(side)), format!("Cut off, {NO_ROOM}.")))
+        }
         _ => None,
     });
     let raised = || {
@@ -406,6 +412,13 @@ pub(crate) fn brought(game: &Match, command: Command, events: &[Event]) -> Optio
         Some(Words::new(format!("Rank {rank}"), "Raising was its move. It acts again next turn."))
     };
     base.or_else(|| holds(game)).or_else(raised)
+}
+
+const NO_ROOM: &str = "with no room for a base";
+
+/// `1 unit`, `2 units`.
+fn counted(count: usize, what: &str) -> String {
+    format!("{count} {what}{}", if count == 1 { "" } else { "s" })
 }
 
 /// A list as one says it: 1 unit, 2 tiles and 1 base.
@@ -430,14 +443,19 @@ fn told(lost: &Lost) -> Option<Words> {
     let counts = [(lost.units.len(), "unit"), (lost.land.len(), "tile"), (lost.bases.len(), "base")];
     let all: usize = counts.iter().map(|(count, _)| count).sum();
     let counts = counts.iter().filter(|(count, _)| *count > 0);
-    let parts: Vec<_> =
-        counts.map(|(count, what)| format!("{count} {what}{}", if *count == 1 { "" } else { "s" })).collect();
+    let parts: Vec<_> = counts.map(|(count, what)| counted(*count, what)).collect();
     let (it, dark) = (|count| if count == 1 { "it" } else { "them" }, lost.dark.len());
     let who: BTreeSet<_> = lost.taken.iter().map(|(.., unit)| taker(unit)).collect();
-    let took = match &who.into_iter().collect::<Vec<_>>()[..] {
-        [] => String::new(),
-        who @ ([_] | [_, _]) => format!(" {} took {}.", listed(who), it(all - dark)),
-        _ => format!(" {} units took them.", lost.taken.len()),
+    let who = match &who.into_iter().collect::<Vec<_>>()[..] {
+        who @ ([] | [_] | [_, _]) => listed(who),
+        _ => format!("{} units", lost.taken.len()),
+    };
+    let took = match (who.is_empty(), lost.cut_off.len()) {
+        (true, _) => String::new(),
+        (_, 0) => format!(" {who} took {}.", it(all - dark)),
+        (_, units) if units + dark == lost.units.len() => format!(" {who} cut them off, {NO_ROOM}."),
+        (_, 1) => format!(" {who} took them. 1 unit was cut off, {NO_ROOM}."),
+        (_, units) => format!(" {who} took them. {units} units were cut off, {NO_ROOM}."),
     };
     let starved = match dark {
         0 => String::new(),
@@ -466,6 +484,8 @@ fn since(game: &Match, at: TileId, words: Words) -> Words {
         "Your base fell. A new one stands here.".into()
     } else if lost.dark.contains(&at) {
         "Your unit had no energy.".into()
+    } else if lost.cut_off.contains(&at) {
+        format!("Your unit was cut off, {NO_ROOM}.")
     } else if lost.land.contains(&at) {
         "It was yours a turn ago.".into()
     } else {
@@ -691,16 +711,27 @@ fn all() -> Vec<Words> {
     all.push(Words::new("Yellow wins next turn", "Take more land than they can take back."));
     all.push(Words::new("Yellow is cut in two", "1 ore more for them. Good if their units starve there."));
     all.push(Words::new("Yellow lost a base", "Good: some of their ore is yours. They found a new one."));
+    all.push(Words::new("Yellow lost 12 units", format!("Cut off, {NO_ROOM}.")));
     all.push(Words::new("Your land is cut", CUT));
     all.push(offer());
     let by = |side, rank| Unit { side, rank, born: 0, acted: true };
     let (yellow, green) = (by(Side::Yellow, Rank::Two), by(Side::Green, Rank::Three));
     let stood = Tile { unit: Some(by(PLAYER, Rank::One)), cover: Cover::High, ..state.tiles[HERE] };
-    for (takers, dark) in [(vec![yellow], 0), (vec![], 1), (vec![], 12), (vec![yellow, green], 12)] {
-        let (units, land) = (vec![HERE; takers.len() + dark], vec![HERE; 12 * takers.len()]);
+    let losses = [
+        (vec![yellow], 0, 0),
+        (vec![yellow], 12, 0),
+        (vec![yellow], 1, 0),
+        (vec![], 0, 1),
+        (vec![], 0, 12),
+        (vec![yellow, green], 0, 12),
+        (vec![yellow, green], 12, 0),
+    ];
+    for (takers, cut_off, dark) in losses {
+        let (units, land) = (vec![HERE; takers.len() + cut_off + dark], vec![HERE; 12 * takers.len()]);
         let bases = vec![(HERE, HERE); takers.len()];
         let taken = takers.into_iter().map(|taker| (HERE, stood, taker)).collect();
-        all.extend(told(&Lost { units, land, bases, taken, dark: vec![HERE; dark], ..Lost::default() }));
+        let (cut_off, dark) = (vec![HERE; cut_off], vec![HERE; dark]);
+        all.extend(told(&Lost { units, land, bases, taken, cut_off, dark, ..Lost::default() }));
     }
     all.push(Words::new("Yellow, rank 3", format!("{} Rank 3 takes it.", took(&stood, &yellow, true))));
     all.push(Words::new("Yellow's high tower", format!("{} Rank 3 takes it.", took(&stood, &yellow, false))));

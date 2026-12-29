@@ -3,16 +3,14 @@
 "kind":"end",
 "n":2,
 "settings":{"forest":100,"majority":[36,1],"sides":"RYGB"},
-"start":{"gold":[0,0,0,0],"killed":[0,0,0,0],"lost":[0,0,0,0],"purse":{"13":[15,5],"3":[13,12],"35":[3,8],"5":[19,0]},"rng":1778731779,"side":"R","streak":[0,0,0,0],"tiles":".O YOpY1 .O YC0 .O BC2 ~ RE .E RE RF*2 RE GC0 RTkR2 YO .F .O .F ~ .O ~ .O .T GO .O ~ RO REkR2 .E RF ~*2 .O ~ RC0kR1 ~ RE .O*2 RFpR3 .E","turn":3,"winner":null},
-"legal":[76,"b3789ac3"],
-"stars":[[14,28,35,40],[35]],
+"start":{"gold":[0,0,0,0],"killed":[0,0,0,0],"lost":[0,0,0,0],"purse":{"13":[15,5],"3":[13,12],"35":[3,8],"5":[19,0]},"rng":1778731779,"side":"R","streak":[0,0,0,0],"tiles":".O YOpY1 .O YC0 .O BC2 ~ RE .E RE RF*2 RE GC0 RTkR2 YO .F .O .F ~ .O ~ .O .T GO .O ~ RO REkR2 .E RF ~*2 .O ~ RC0 ~ REkR1 .O*2 RFpR3 .E","turn":3,"winner":null},
+"legal":[79,"6df4abf3"],
+"stars":[[14,28,37,40],[35]],
 "steps":[
-{"c":"m 35 13","legal":[93,"3229d07f"],"purse":{"13":null,"35":[6,8]},"tiles":{"13":"REkR1!","24":".O","35":"RC0"}},
-{"c":"m 28 3","legal":[82,"370ee84c"],"purse":{"3":null,"35":[9,8]},"tiles":{"1":".OpY1","15":".O","28":"RE","3":"REkR2!"}},
-{"c":"m 40 7","legal":[60,"d7008add"],"tiles":{"40":"RF","7":"REpR3!"}},
-{"c":"m 14 5","legal":[40,"6d9f2e69"],"purse":{"35":[13,8],"5":null},"tiles":{"14":"RT","5":"REkR2!"}},
-{"c":"t 9","legal":[38,"4a1dc03f"],"purse":{"35":[10,8]},"tiles":{"9":"RT"}},
-{"c":"e","gold":[5,0,0,0],"legal":[0,"811c9dc5"],"purse":{"35":[12,11]},"rng":-244657625,"stars":[[],[]],"streak":[1,0,0,0],"tiles":{"12":"RO","28":"RO","29":".O","37":"RO","41":".O","8":".O"},"turn":4,"winner":"R"}
-],
-"shows":{"R-BLD-01 further town, higher price":1,"R-CAP-01 attacker gets 25 % of the gold":3,"R-CAP-01 base captured":3,"R-CAP-01 last realm part gone, rest of the purse lost":3,"R-CAP-01 share rounded down":3,"R-CAP-02 realm of forest only dissolves":2,"R-CAP-02 units stay on the dissolved land":1,"R-CAP-03 realm cut in two":1,"R-ECO-01 empty land income":1,"R-ECO-02 base income":1,"R-ECO-03 field income":1,"R-ECO-04 all towns fed":1,"R-ECO-06 owned forest yields nothing":1,"R-FOR-03 empty tile with a unit is no target":7,"R-FOR-03 forest rolls":14,"R-FOR-03 grows on owned land":3,"R-FOR-03 grows on unowned land":3,"R-FOR-03 grows, one free neighbour, still a second draw":6,"R-FOR-03 roll won, no free neighbour, no second draw":8,"R-STAT-01 all-time gold grows":1,"R-TURN-02 round completed, turn counter grows":1,"R-UNIT-02 knight upkeep paid":1,"R-UNIT-02 pawn upkeep paid":1,"R-UNIT-04 claim at 5 steps":1,"R-UNIT-04 move inside the realm":1,"R-UNIT-04 move that claims":3,"R-UNIT-04 way leads past an own unit":2,"R-UNIT-07 knight enters a base":3,"R-UNIT-10 claims a rival's tile":3,"R-VIC-01 only one side has a base: victory":1,"R-VIC-01 side loses its last base":3,"R-VIC-02 majority held, streak grows":1}
+{"c":"m 28 3","legal":[93,"4c5f6baf"],"lost":[0,1,0,0],"purse":{"3":null,"35":[6,8]},"tiles":{"1":".O","15":".O","28":"RE","3":"REkR2!"}},
+{"c":"m 40 7","legal":[73,"e9f02f6e"],"tiles":{"40":"RF","7":"REpR3!"}},
+{"c":"m 14 5","legal":[56,"51618a98"],"purse":{"35":[10,8],"5":null},"tiles":{"14":"RT","5":"REkR2!"}},
+{"c":"t 9","legal":[54,"b9cce2be"],"purse":{"35":[7,8]},"tiles":{"9":"RT"}},
+{"c":"e","gold":[5,0,0,0],"legal":[0,"811c9dc5"],"purse":{"35":[9,10]},"stars":[[],[]],"streak":[1,0,0,0],"winner":"R"}
+]
 }

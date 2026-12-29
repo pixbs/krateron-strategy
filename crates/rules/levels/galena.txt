@@ -8,7 +8,7 @@ say loss machine calm: Please come again. We keep your place.
 level 38 The field
 gives harvest
 coins 1
-par 10
+par 9
 was 20
 card The machines plant and plant.|Each day it is more land.
 say start machine calm: Plant. Water. Harvest. Store is full. Throw away. Plant.
@@ -28,9 +28,9 @@ learnt red rank2
 learnt blue drill harvest
 spread 10
 goal land 60 turns 3
-stock red 5 8
+stock red 6 8
 stock blue 8 8
-rival blue short hostility 50
+rival blue random hostility 50
 race blue saucer
 land 0-13 15-17 19-26 29 32 35-36 39 45-46 55 58-62 65 68 148
 red 0 25-26 35-36 39
@@ -42,7 +42,7 @@ hard spread 20
 hard stock red 11 8
 hard stock blue 2 8
 hard rival blue greedy hostility 50
-hard par 11
+hard par 9
 
 level 39 The workshop
 coins 1
@@ -65,9 +65,9 @@ learnt red rank2
 learnt blue drill harvest deep
 spread 10
 goal ore 12
-stock red 10 0
+stock red 12 0
 stock blue 5 8
-rival blue greedy hostility 30
+rival blue short hostility 30
 race blue saucer
 land 0-9 11-13 15-17 19 21-26 35-36 39 59-62 148
 red 0 15 25-26 35-36 39
@@ -79,10 +79,11 @@ panels 36 39 148
 red rank1 15
 blue rank1 8
 hard goal ore 15
-hard stock red 13 8
+hard stock red 11 8
 hard skills blue rank2 drill harvest deep
 hard learnt blue rank2 drill harvest deep
-hard stock blue 0 8
+hard stock blue 2 8
+hard rival blue greedy hostility 50
 hard par 6
 
 level 50 The main building
@@ -126,6 +127,6 @@ red rank1 40 48
 blue rank1 5 25
 hard rival blue short hostility 40
 hard blue 0 1 5 9 12-15 25-28 31 35 47
-hard stock red 2 8
+hard stock red 3 8
 hard tower 47
-hard par 15
+hard par 13

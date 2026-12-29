@@ -1,7 +1,7 @@
 # The rules
 
 Turn-based strategy on a planet of hexagons. Up to four sides claim land, build, and take each other's bases.
-These are the rules of an older game with new words. `tests/golden` holds 53 recorded games, 2,624 commands with the state after each one. An engine that replays them all plays by the same rules.
+These are the rules of an older game with new words. `tests/golden` holds 53 recorded games, 1,756 commands with the state after each one. An engine that replays them all plays by the same rules.
 A rule changes only when an issue says so. Then new logs are written from this engine, and the pull request says why.
 
 ## Words
@@ -63,11 +63,11 @@ Inside a realm that has a base, paid from its store. Prices count what stands in
 | R-BLD-01 | Drill on an own empty tile: 2 ore, +1 for each drill there is. |
 | R-BLD-02 | Panels on an own empty tile: 1 ore, +1 for each tile of panels there is. |
 | R-BLD-03 | A unit that enters panels, a drill or a tower of another side, or of nobody, leaves the tile empty. Its own stay. |
-| R-BLD-04 | Tower on an own empty tile: free where the realm has none, else 2 ore, +1 for each tower there is, high ones too. |
+| R-BLD-04 | Tower on an own empty tile without a unit: free where the realm has none, else 2 ore, +1 for each tower there is, high ones too. |
 | R-BLD-05 | High tower on an own tower: 3 ore, +1 for each high tower there is. |
 | R-BLD-06 | A high tower takes 3 energy a turn, together with the units (R-UNIT-02). It never goes dark, but without energy it stops nothing (R-GRD-06). If no unit is left and the energy still does not do, the store stays at 0. |
 
-All can be built under an own unit. Towers exist only where a level lists them, in `allow` or in `skills`. The prices of towers are measured: `docs/more.md`, "Towers".
+Panels and drills can be built under an own unit. Towers exist only where a level lists them, in `allow` or in `skills`. The prices of towers are measured: `docs/more.md`, "Towers".
 
 ## Guard
 
@@ -91,18 +91,19 @@ All can be built under an own unit. Towers exist only where a level lists them, 
 
 | Id | Rule |
 |---|---|
-| R-UNIT-01 | A new unit of rank 1: 1 ore, +1 for each unit standing in the realm that pays. On any own land tile without a unit, drill and base included, it can act at once. On nobody's land beside the realm it counts as bought and moved: the tile becomes its side's (R-UNIT-10) and it has used its move. Spires in either place are cleared, and the unit still has its move. What rank 1 may not enter (R-UNIT-05) it cannot be bought onto. Land of a rival is never in it. |
+| R-UNIT-01 | A new unit of rank 1: 1 ore, +1 for each unit standing in the realm that pays. On any own land tile that has room for it (R-UNIT-11), drill included, it can act at once. On nobody's land beside the realm it counts as bought and moved: the tile becomes its side's (R-UNIT-10) and it has used its move. Spires in either place are cleared, and the unit still has its move. What rank 1 may not enter (R-UNIT-05) it cannot be bought onto. Land of a rival is never in it. |
 | R-UNIT-02 | Upkeep: rank 1 takes 1 energy, rank 2 takes 2, rank 3 takes 2 and 1 ore. |
 | R-UNIT-03 | If the store cannot pay, units go dark one by one until it can pay both: rank 3 first, then 2, then 1; older first; then the lower tile id. With ore in debt all go dark. A unit outside its own land takes nothing and never goes dark. |
-| R-UNIT-04 | One move a turn: up to 4 steps through own land, then 1 step onto any other land tile. Units never block the way, only the target tile. |
+| R-UNIT-04 | One move a turn: up to 4 steps through own land, then 1 step onto any other land tile. Units, bases and towers of its own never block the way, only the target tile (R-UNIT-11). |
 | R-UNIT-05 | Outside its own land rank 1 may enter empty land, spires and panels. |
 | R-UNIT-06 | Rank 2 also enters drills and bases, takes units of rank 1, and enters a tower that guards nothing: nobody's, or a high one without energy. |
 | R-UNIT-07 | Rank 3 also enters towers, and takes every unit. A high tower with energy lets nobody in. |
 | R-UNIT-08 | Rank 1 to 2: 1 ore, +1 for each unit of rank 2 or 3 in the realm. Needs the move and uses it up. |
 | R-UNIT-09 | Rank 2 to 3: 2 ore, +2 for each unit of rank 3 in the realm. Needs the move and uses it up. |
 | R-UNIT-10 | The tile a unit ends on becomes its side's. |
+| R-UNIT-11 | No unit stands on a base or a tower of its own side: it cannot end its move there and cannot be bought there. |
 
-Order inside one move: rival unit gone, unit moved, tile claimed, cover cleared, share of the ore paid, base gone, the loser's parts settled, then the mover's realm, then the ore of Harvest. The random draws follow this order. A new unit is paid for first, then the same steps follow from the claim on.
+Order inside one move: rival unit gone, unit moved, tile claimed, cover cleared, share of the ore paid, base gone, the loser's parts settled, then the mover's realm, then the ore of Harvest, then the land it left (R-SKL-07). The random draws follow this order. A new unit is paid for first, then the same steps follow from the claim on.
 
 ## Skills
 
@@ -115,9 +116,9 @@ Only in a level that lists them. Four chains: `rank2 rank3`, `panels crossing ag
 | R-SKL-03 | Learn: a command of the own turn, paid by one own realm that has a base. It needs the skill before it in its chain. It draws nothing. Undo takes it back. |
 | R-SKL-04 | Price: 4 ore for each tier, +1 for each skill the side has. Tier: the place in the chain. Rank 3 is tier 3. |
 | R-SKL-05 | A level may give skills at the start. A side keeps its skills when it loses its base. |
-| R-SKL-07 | Crossing. The last step of a move (R-UNIT-04) may go over one tile of water onto a land tile beside that water, own or not. What the unit may enter there does not change. A new unit goes onto nobody's land over one tile of water too (R-UNIT-01). |
+| R-SKL-07 | Crossing. The last step of a move (R-UNIT-04) may go over one tile of water onto a land tile beside that water, own or not. What the unit may enter there does not change. A new unit goes onto nobody's land over one tile of water too (R-UNIT-01). A unit alone over there was not cut off: it lives without a base, and one is founded as soon as a tile of its land has room (R-CAP-02). |
 | R-SKL-08 | Again. A unit that has used its move gets it back: 3 energy from its realm, +3 for each Again of this realm in this turn. Realms that join add up what they gave. |
-| R-SKL-09 | Harvest. A unit that clears spires (R-FOR-02) brings 2 ore to the realm the tile then belongs to. It counts as ore earned (R-STAT-01). |
+| R-SKL-09 | Harvest. A unit that clears spires (R-FOR-02) brings 2 ore to the realm the tile then belongs to. It counts as ore earned (R-STAT-01). A realm without a base gets nothing. |
 | R-SKL-10 | Deep drill. A drill that runs gives 3 ore instead of 2. |
 
 ## Bases and realms
@@ -125,7 +126,7 @@ Only in a level that lists them. Four chains: `rank2 rank3`, `panels crossing ag
 | Id | Rule |
 |---|---|
 | R-CAP-01 | A base that is entered is gone. The attacker's realm gets a quarter of its ore, rounded down, nothing from a debt. The rest stays with the loser's realm at its new base. |
-| R-CAP-02 | A realm without a base founds one: on the empty tile whose farthest own tile is nearest, then the same on drills, then on panels, then on towers, high ones alike. A tie is drawn. Only spires left: the realm falls to nobody, its store is lost, its units stay. |
+| R-CAP-02 | A realm without a base founds one on a tile without a unit: on the empty one whose farthest own tile is nearest, then the same on drills, then on panels, then on towers, high ones alike. A tie is drawn. No such tile, spires are none: the realm falls to nobody, its store is lost, every unit in it is gone, and what they stood on too. So a lone unit that is cut off is always lost, and who leaves one tile free keeps the land. |
 | R-CAP-03 | A realm cut in parts shares ore and energy by tiles, cut toward zero, debts too. The part with the base keeps the remainder. Parts settle largest first, then lowest tile id. A part that falls to nobody takes no share. |
 | R-CAP-04 | Realms of one side that join keep one base: the one nearest to the claimed tile, then the older, then the one of the larger realm before joining, then the lower tile id. |
 | R-CAP-05 | Joined realms pool their stores. |
@@ -140,9 +141,9 @@ Only in a level that lists them. Four chains: `rank2 rank3`, `panels crossing ag
 | R-VIC-04 | A planet of the campaign can be lost: a rival wins, or the last own base falls and none can be founded (R-CAP-02). |
 | R-VIC-05 | For the player R-VIC-01 to R-VIC-03 are an offer. While the end of the turn would meet the goal, he may win: that ends the turn and the match. Or he ends the turn without it and plays on, also when no rival is left. A goal that is lost again takes the offer with it. A rival wins at once, and so do bots that play red. |
 | R-VIC-06 | All land is the player's: he has won at once, in the middle of his turn. Only in levels that started with two sides or more. |
-| R-STAT-01 | Counted for the end: rounds, units taken and lost by side, all ore ever earned. |
+| R-STAT-01 | Counted for the end: rounds, units taken and lost by side, all ore ever earned. A unit that falls with its land (R-CAP-02) is lost, and nobody has taken it. |
 | R-STAT-02 | A match is its level and its list of commands. Replaying them gives the same end. |
-| R-STAT-03 | Score of a match that was won: 100, less a part of 50 for the turns over the level's `par`: as large a part as they are of `par`, cut toward zero. So twice as many turns take 50. −3 for each own unit lost, those gone dark too, −10 for each own base lost. 10 at least. Turns after the one that ended with the goal met for the first time do not count, units and bases lost count to the end. The turn in which R-VIC-06 wins counts. |
+| R-STAT-03 | Score of a match that was won: 100, less a part of 50 for the turns over the level's `par`: as large a part as they are of `par`, cut toward zero. So twice as many turns take 50. −3 for each own unit lost, those gone dark and those cut off (R-CAP-02) too, −10 for each own base lost. 10 at least. Turns after the one that ended with the goal met for the first time do not count, units and bases lost count to the end. The turn in which R-VIC-06 wins counts. |
 | R-STAT-04 | Coins: a planet gives its `coins` when it is won for the first time, and 1 more when it is won hard for the first time. They are counted from the wins, never stored. |
 
 ## What a level can set

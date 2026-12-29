@@ -165,7 +165,7 @@ fn chosen(game: &Match, hand: &Hand) -> String {
     let fits = |what: &Purchase| match (hand.chosen, what) {
         (Some(Chosen::Unit(_)), Purchase::Rank2) => rank == Some(Rank::One),
         (Some(Chosen::Unit(_)), Purchase::Rank3) => rank == Some(Rank::Two),
-        (Some(Chosen::Tile(_)), _) => hand::sells(state.tiles[at].cover).contains(&Some(*what)),
+        (Some(Chosen::Tile(_)), _) => hand::sells(&state.tiles[at]).contains(&Some(*what)),
         _ => false,
     };
     let prices = game.answers().holding(at).filter(|_| own).map_or(&[][..], |holding| &holding.prices);

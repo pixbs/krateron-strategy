@@ -124,7 +124,8 @@ impl Ear {
             let Event::Cleared { cover, .. } = e else { return false };
             matches!(cover, Cover::Panels | Cover::Drill | Cover::Tower | Cover::High)
         };
-        let taken = events.iter().any(built) || any(|e| matches!(e, Event::Taken { .. }));
+        let fallen = any(|e| matches!(e, Event::Fell { units, .. } if !units.is_empty()));
+        let taken = events.iter().any(built) || fallen || any(|e| matches!(e, Event::Taken { .. }));
         let claimed = any(|e| matches!(e, Event::Claimed { .. }));
         let due = [
             (base, Sound::BaseTaken),

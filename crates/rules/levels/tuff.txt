@@ -22,7 +22,7 @@ allow unit
 spread 0
 goal land 60 turns 1
 stock red 1 5
-stock blue 2 5
+stock blue 1 5
 rival blue random hostility 0
 land 0 2-4 6 8-9 11-12 15-16 18-19 21
 red 0 6
@@ -31,10 +31,10 @@ base 0 2
 red rank1 6
 blue rank1 4
 hard blue 2 4 19
-hard blue rank1 2 4 19
-hard stock red 8 5
-hard stock blue 0 5
-hard par 2
+hard blue rank1 4 19
+hard stock red 4 5
+hard stock blue 2 5
+hard par 3
 
 level 32 The closed gate
 gives panels
@@ -99,7 +99,7 @@ spread 0
 goal land 60 turns 2
 stock red 5 0
 stock blue 0 5
-rival blue short hostility 80
+rival blue random hostility 80
 land 0-1 4 6-11 13 15-17 19 22-23 25 29 40-44 46 48 88
 red 9 42-44 88
 blue 0 10 16 4 17
@@ -110,8 +110,10 @@ red rank1 42-43 88
 blue rank1 4 16
 hard goal land 60 turns 3
 hard learnt blue rank2
-hard stock blue 4 5
+hard stock blue 7 5
 hard blue 0 4 10 16
 hard blue rank1 16
 hard blue rank2 4
-hard par 7
+hard rival blue greedy hostility 80
+hard stock red 4 0
+hard par 9

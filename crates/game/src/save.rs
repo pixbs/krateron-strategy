@@ -181,11 +181,9 @@ impl Save {
             if rules < 4 && find(&[], id).is_some() {
                 terms.races = races(&level);
             }
-            // With `rules 7` a new unit clears spires, with `rules 8` rivals buy onto new land. What they do is not in
-            // the text.
-            // With `rules 9` these start with other stores or another rival.
-            let other = rules < 9 && [32, 35, 36, 37, 38, 39, 40, 41, 45, 49, 50, 51].contains(&id);
-            let lines = if rules < 8 || other { &[] } else { lines };
+            // With `rules 10` no unit stands on its own base, and land that is cut off needs room for one. Rivals play by
+            // it, and what they do is not in the text.
+            let lines = if rules < 10 { &[] } else { lines };
             self.playing = replay(Match::with(&level, terms), lines);
         } else if let Ok(state) = lines.join("\n").replace(GUARD, "").parse() {
             self.won.insert(level.id, state);
@@ -390,7 +388,7 @@ impl fmt::Display for Save {
         writeln!(f, "motion {}", self.settings.motion.map_or("system", word))?;
         writeln!(f, "rival {}", self.settings.rival)?;
         writeln!(f, "free {}", self.free.number())?;
-        writeln!(f, "rules 9")?;
+        writeln!(f, "rules 10")?;
         writeln!(f, "map 2")?;
         if !self.open.is_empty() {
             writeln!(f, "open{}", self.open.iter().map(|id| format!(" {id}")).collect::<String>())?;
@@ -557,8 +555,8 @@ mod tests {
             "Guard is no skill any more"
         );
         for id in [16, 31, 4110001] {
-            assert_eq!(kept(&format!("rules 7\nmatch {id}"), ""), 0, "rivals did not buy onto new land");
-            assert_eq!(kept(&format!("rules 8\nmatch {id}"), ""), 1);
+            assert_eq!(kept(&format!("rules 9\nmatch {id}"), ""), 0, "units stood on their base");
+            assert_eq!(kept(&format!("rules 10\nmatch {id}"), ""), 1);
         }
     }
 
@@ -577,10 +575,8 @@ mod tests {
             assert!(game.terms().hard && game.terms().found == Some(vec![Skill::Rank2]), "{}", planet.title);
             assert_eq!(game.races(), races(planet), "{}", planet.title);
             assert_eq!((old.best[&31], old.hard[&31], old.found()), (90, 80, vec![Skill::Rank2]));
-            assert_eq!(read(9, planet.id).playing.unwrap().kept().len(), 1, "{}", planet.title);
+            assert_eq!(read(10, planet.id).playing.unwrap().kept().len(), 1, "{}", planet.title);
         }
-        let kept = [31, 32, 47, 50].map(|id| read(8, id).playing.unwrap().kept().len());
-        assert_eq!(kept, [1, 0, 1, 0], "two of these start with other stores");
     }
 
     #[test]

@@ -84,6 +84,8 @@ pub struct Lost {
     pub units: Vec<TileId>,
     /// Those of them that went dark.
     pub dark: Vec<TileId>,
+    /// Those of them that fell with their land: it was cut off and had no room for a base.
+    pub cut_off: Vec<TileId>,
     /// Each tile that a rival took, what stood there, and his unit.
     pub taken: Vec<(TileId, Tile, Unit)>,
     pub land: Vec<TileId>,
@@ -455,7 +457,12 @@ impl Lost {
                     self.units.push(at);
                 }
                 Event::Claimed { at, before: Some(PLAYER), .. } => self.land.push(at),
-                Event::Fell { ref tiles, side: PLAYER } => self.land.extend(tiles),
+                Event::Fell { ref tiles, ref units, side: PLAYER } => {
+                    let units = units.iter().map(|(at, _)| *at);
+                    self.units.extend(units.clone());
+                    self.cut_off.extend(units);
+                    self.land.extend(tiles);
+                }
                 Event::BaseMoved { from, to, side: PLAYER } => self.bases.push((from, to)),
                 Event::BaseFounded { at, side: PLAYER } => self.cut = Some(at),
                 Event::BaseFounded { at, .. } => self.founded = Some(at),
@@ -518,6 +525,8 @@ fn ways(state: &State, from: TileId) -> Option<Ways> {
         let need = needs(state, to, unit.side);
         need.is_none_or(|rank| rank > unit.rank).then_some((to, need))
     };
-    ways.closed = range(state, from, unit.side).iter().filter_map(closed).collect();
+    // No lock stands over an own base or tower: no unit wants to get in there.
+    let foreign = |to: &&TileId| state.tiles[**to].side != Some(unit.side);
+    ways.closed = range(state, from, unit.side).iter().filter(foreign).filter_map(closed).collect();
     Some(ways)
 }

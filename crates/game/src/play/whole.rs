@@ -1,7 +1,7 @@
 //! Whole matches on the screen of a phone, played with nothing but presses.
 
 use rivals::Mind;
-use rules::{Cover, Logic, Random, Rival, TileId, apply, legal};
+use rules::{Logic, Random, Rival, TileId, apply, legal};
 
 use super::table::{PHONE, Table};
 use super::*;
@@ -109,9 +109,6 @@ impl Table {
                 let base = self.game().answers().holding(at).and_then(|holding| holding.realm.base);
                 let base = base.expect("only a realm with a base buys");
                 self.choose(Chosen::Tile(base));
-                if at == base {
-                    self.press("Unit");
-                }
                 self.send(at);
             }
             Command::Beyond { base, at } => {
@@ -332,10 +329,10 @@ fn one_tap_is_enough_for_a_unit_and_for_the_base() {
     table.seek(base);
     assert_eq!(table.play.hand.chosen, Some(Chosen::Tile(base)));
     assert!(table.game().state().tiles[unit].unit.is_some());
-    // A unit that was just bought is in hand. When it is done the next tap is for the base.
-    table.give(Command::Unit(base));
-    assert_eq!(table.play.hand.chosen, Some(Chosen::Unit(base)));
-    table.give(Command::Rank(base));
+    // A unit that was just bought is in hand, and the next tap on the base is for the base.
+    let free = table.play.hand.marks(table.game()).reach[0];
+    table.give(Command::Unit(free));
+    assert_eq!(table.play.hand.chosen, Some(Chosen::Unit(free)));
     table.seek(base);
     assert_eq!(table.play.hand.chosen, Some(Chosen::Tile(base)));
 }
@@ -382,14 +379,6 @@ fn campaign(screen: Screen, levels: &[u32]) {
                 let command = match level {
                     ..=33 => follow(table.game(), &mut random),
                     _ => mind.choose(&before),
-                };
-                // A tap on the own base is for buying, so nobody walks there.
-                let home = |to: TileId| {
-                    before.tiles[to].side == Some(PLAYER) && before.tiles[to].cover == Cover::Base
-                };
-                let command = match command {
-                    Command::Move { to, .. } if home(to) => Command::End,
-                    _ => command,
                 };
                 table.give(command);
                 count += 1;

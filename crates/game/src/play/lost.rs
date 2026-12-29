@@ -1,6 +1,6 @@
 //! What the rival took, until the first own action.
 
-use rules::{Command, Level, TileId, campaign};
+use rules::{Command, Level, Logic, Rival, Side, TileId, campaign};
 
 use super::{Play, hand, line, rival};
 use crate::match_::{Lost, Match, PLAYER};
@@ -41,6 +41,7 @@ pub(crate) const SCENES: &[Scene] = &[
     // The first turn, once the ring has spoken.
     ("aim", || Box::new(told(Match::start(&campaign().swap_remove(10))))),
     ("starved", || Box::new(told(starved()))),
+    ("cut-off", || Box::new(told(cut_off()))),
     ("grown", || Box::new(Play::scene(grown()))),
     ("idle", || {
         let red = "red 6 38-42 63\nred rank1 38 39!\nred rank2 63\ndrill 41\nstore 40 3 3";
@@ -67,6 +68,18 @@ fn starved() -> Match {
     game
 }
 
+/// Blue steps between the land of red and a tile of his with a unit on it.
+fn cut_off() -> Match {
+    let first = hand::land("red 6 38-42 63 65\nblue 66\nred rank1 38 65\nstore 40 5 7");
+    let blue = Rival { side: Side::Blue, hostility: 0, logic: Logic::Still };
+    let mut game = Match::start(&Level { first, rivals: vec![blue], ..campaign().swap_remove(10) });
+    for command in [Command::End, Command::Move { from: 87, to: 63 }] {
+        game.send(command).expect("blue walks through its own land");
+    }
+    while game.rival().is_some() {}
+    game
+}
+
 /// Every spire has spread, once around: onto own land too.
 fn grown() -> Match {
     let first = hand::land(
@@ -85,7 +98,7 @@ const STATE: &str = "red 6 38-42 63\nred rank1 38 39 63\npanels 41\nstore 40 5 7
 mod tests {
     use std::collections::BTreeSet;
 
-    use rules::{Event, Rank, Side};
+    use rules::{Event, Rank, Side, apply};
 
     use super::*;
     use crate::play::hand::Hand;
@@ -137,6 +150,36 @@ mod tests {
     #[test]
     fn a_unit_without_energy_was_not_taken() {
         assert_eq!(line::news(&starved()), Some(line::Words::new("You lost", "1 unit. It had no energy.")));
+    }
+
+    #[test]
+    fn a_unit_that_fell_with_its_land_was_cut_off() {
+        let game = cut_off();
+        let words = "1 unit and 2 tiles. Blue's rank 1 cut them off, with no room for a base.";
+        assert_eq!(line::news(&game), Some(line::Words::new("You lost", words)));
+        let lost = open(&game).unwrap();
+        assert_eq!(
+            (&lost.units[..], &lost.cut_off[..], &lost.land[..]),
+            (&[65][..], &[65][..], &[63, 65][..])
+        );
+        let tile = game.state().tiles[65];
+        assert_eq!((tile.side, tile.unit), (None, None));
+        let said = line::chosen(&game, Chosen::Tile(65)).text;
+        assert!(said.starts_with("Your unit was cut off, with no room for a base."), "{said}");
+    }
+
+    #[test]
+    fn who_cuts_off_a_unit_hears_of_it() {
+        let first = "planet 3\nland 38-41 63 66 68\nsides red blue\nred 38-41\nblue 63 66 68\nbase 40 68\n\
+                     red rank1 39\nblue rank1 63\nstore 40 5 7";
+        let first = first.parse().expect("a state that can be read");
+        let mut game = Match::start(&Level { first, ..campaign().swap_remove(10) });
+        let cut = Command::Move { from: 39, to: 66 };
+        let events = apply(game.state(), cut).unwrap().1;
+        game.send(cut).unwrap();
+        let words = line::Words::new("Blue lost 1 unit", "Cut off, with no room for a base.");
+        assert_eq!(line::brought(&game, cut, &events), Some(words));
+        assert_eq!(game.state().tiles[63].unit, None);
     }
 
     fn told_by(game: &Game, words: &str) -> bool {

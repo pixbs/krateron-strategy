@@ -26,7 +26,7 @@ learnt red rank2
 learnt blue rank2
 spread 0
 race blue keep
-rival blue short hostility 40
+rival blue random hostility 40
 goal land 60 turns 3
 stock red 8 5
 stock blue 0 5
@@ -36,14 +36,15 @@ blue 8-9 29 42-43
 base 0 9
 red rank1 1 22
 blue rank1 8 29
+hard rival blue greedy hostility 40
 hard par 5
-hard stock blue 5 5
+hard stock blue 4 5
 hard blue rank1 29
 hard blue rank2 8
 
 level 34 The lookout
 coins 1
-par 8
+par 7
 was 4
 card Who holds the middle|sees every way. Blue holds it.
 say start hood calm: From this planet the thieves watch the way to my base.
@@ -70,7 +71,8 @@ blue 1-4 6-7 19 22 60-61 148
 base 35 60
 red rank1 0 25
 blue rank1 2-3
-hard par 9
+hard stock red 6 8
+hard par 8
 hard stock blue 2 6
 hard blue rank1 3
 hard blue rank2 2
@@ -106,6 +108,7 @@ base 35 60
 spires 1-3 5-13 15-17 19-24 29 45 58 65
 red rank1 0
 blue rank1 4
+hard stock blue 10 6
 hard par 6
 hard spread 30
 hard rival blue greedy hostility 0
@@ -148,7 +151,7 @@ tower 62
 red rank1 0 25
 blue rank1 61 148
 hard stock red 9 8
-hard par 6
+hard par 8
 hard skills blue rank2 rank3
 hard learnt blue rank2 rank3
-hard stock blue 0 6
+hard stock blue 4 6
