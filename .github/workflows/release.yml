@@ -106,7 +106,7 @@ jobs:
           app="$(in_app version-name) $(in_app version-code)"
           bundle="$(in_bundle versionName) $(in_bundle versionCode)"
           iphone="$(tar -xOf built/ios-archive/Krateron.xcarchive.tar Krateron.xcarchive/Products/Applications/Krateron.app/Info.plist |
-            python3 -c 'import plistlib, sys; p = plistlib.load(sys.stdin.buffer); print(p["CFBundleShortVersionString"], p["CFBundleVersion"])')"
+            python3 -c 'import plistlib, sys; p = plistlib.loads(sys.stdin.buffer.read()); print(p["CFBundleShortVersionString"], p["CFBundleVersion"])')"
           printf '%-12s %s\n' wanted "$wanted" Android "$app" "Google Play" "$bundle" iPhone "$iphone"
           for found in "$app" "$bundle" "$iphone"; do
             [ "$found" = "$wanted" ] || { echo "::error::Not one version everywhere: $found, wanted $wanted"; exit 1; }
