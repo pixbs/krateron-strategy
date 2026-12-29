@@ -1085,6 +1085,28 @@ mod tests {
     }
 
     #[test]
+    fn a_unit_that_is_done_flies_into_the_star_and_undo_takes_that_back() {
+        let mut game = game(&red_and_blue("2 7", READY, ""), None);
+        let (zones, hand, mut hud) = (Zones::new(&PHONE), Hand::default(), Hud::default());
+        let mut step = |game: &Match, seconds, still| {
+            hud.step(&hand.view(game), &zones, seconds, still);
+            hud.flies.iter().map(|(at, ..)| *at).collect::<Vec<_>>()
+        };
+        assert_eq!(step(&game, 0.1, false), []);
+        let to = game.answers().ways(8).unwrap().claim[0];
+        for still in [false, true] {
+            game.send(Command::Move { from: 8, to }).unwrap();
+            let flies: &[TileId] = if still { &[] } else { &[8] };
+            assert_eq!(step(&game, 0.1, still), flies);
+            game.undo();
+            assert_eq!(step(&game, 0.1, still), []);
+        }
+        game.send(Command::Move { from: 8, to }).unwrap();
+        step(&game, 0.1, false);
+        assert_eq!(step(&game, FLIGHT / 1000.0, false), []);
+    }
+
+    #[test]
     fn nobody_wins_by_the_end_of_a_turn_and_playing_on_costs_nothing() {
         // Without a unit nothing is lost either.
         let first = "sides red blue\ngoal land 40 turns 1\nred 2 3 5 6 8 36-42 66 87\nblue 15 34 35\n\

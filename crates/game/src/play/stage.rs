@@ -15,7 +15,7 @@ use rules::{Cover, Level, State, TileId, campaign, neighbours};
 use super::hud::Zones;
 use crate::match_::{Match, PLAYER};
 use crate::place::{self, Place, Shared};
-use crate::place::{Main, Places, Row, places};
+use crate::place::{Main, Row, places};
 use crate::scenes::Scene;
 use crate::{Control as Button, Input, Key, Screen};
 
@@ -71,11 +71,12 @@ impl Room {
             let (above, below) = (zones.top + 54, height - row);
             // What a planet as wide as the screen leaves free is for Win and for the plate.
             let free = (height - above - below - width).max(0);
-            (above + (free * 2 / 5).min(34), below + (free * 3 / 5).min(45))
+            let win = (free * 2 / 5).min(34);
+            (above + win, below + (free - win).min(62))
         } else {
             // On a screen nearly as high as wide the arc of the keys would lie over it.
-            let far = f64::from(width / 2).hypot(f64::from(height / 2));
-            let free = (height - 38 - ((far - 185.0) * 2.4) as i32).max(0);
+            let far = f64::from(width / 2 + 6).hypot(f64::from(height / 2 + 7));
+            let free = (height - 38 - ((far - 181.0) * 2.4) as i32).max(0);
             (34 + free / 2, 4 + free / 2)
         };
         let frame = Frame {

@@ -248,7 +248,7 @@ fn ground(game: &Match, build: fn(TileId) -> Command) -> Option<TileId> {
 const WIDE: i32 = 72;
 const HIGH: i32 = 54;
 /// Lying, the words are so wide: farther to the right is the planet.
-const ROOM: i32 = 96;
+const ROOM: i32 = 88;
 
 /// The lesson of a match. The default has none.
 #[derive(Default)]
