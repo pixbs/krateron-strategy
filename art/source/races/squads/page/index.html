@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Krateron: units of the races</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root { --above: 64px; --below: env(safe-area-inset-bottom, 0px); }
+html, body { margin: 0; height: 100%; background: #5f98a8; overflow: hidden; overscroll-behavior: none; }
+#planet { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+#without { display: none; margin: 0; padding: 24px; color: #0c0a1e; font: 17px/1.5 system-ui, sans-serif; }
+.without #without { display: block; }
+.without #planet, .without .zoom { display: none; }
+/* The two buttons: plates of ice on the pixel grid of the picture. controls.js sets the size of an art pixel (--px), the side of a button (--n), length and strength of its sign (--l, --t)
+   and the distance from the right and from below (--m, --up) in art pixels, and how much of the last column of the picture can be seen (--last); then it shows them.
+   They end 72 CSS pixels above the lower edge: a page that shows the planet may have a button of its own in the corner.
+   Lines are shadows without blur, because browsers round the width of a border. From the inside: rim, line, two rings for the focus, white and black, so that one of them shows on every ground. */
+.zoom { --night: #0c0a1e; --shade: #363a82; --glacier: #5f98a8; --snow: #eff9f7; visibility: hidden; position: fixed; right: calc(max(var(--m)*var(--px), env(safe-area-inset-right)) + var(--last)); bottom: calc(var(--up)*var(--px) + env(safe-area-inset-bottom)); }
+.zoom button { --plate: var(--snow); --sign: var(--night); --rim: transparent; --near: transparent; --far: transparent; display: block; position: relative; width: calc(var(--n)*var(--px)); height: calc(var(--n)*var(--px)); margin: 0; padding: 0;
+  border: 0; border-radius: 0; background: var(--plate); box-shadow: inset 0 0 0 var(--px) var(--night), inset 0 0 0 calc(2*var(--px)) var(--rim), 0 0 0 var(--px) var(--near), 0 0 0 calc(2*var(--px)) var(--far); outline: none; cursor: pointer;
+  -webkit-appearance: none; appearance: none; forced-color-adjust: none; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+.zoom button + button { margin-top: calc(-1*var(--px)); }
+.zoom button::before, #zoom-in::after { content: ""; position: absolute; inset: 0; margin: auto; width: calc(var(--l)*var(--px)); height: calc(var(--t)*var(--px)); background: var(--sign); }
+#zoom-in::after { width: calc(var(--t)*var(--px)); height: calc(var(--l)*var(--px)); }
+@media (hover: hover) { .zoom button:hover { --plate: var(--shade); --sign: var(--snow); } }
+.zoom button:active, .zoom button.down { --plate: var(--night); --sign: var(--snow); --rim: var(--snow); }
+.zoom button[aria-disabled="true"] { --plate: var(--glacier); --sign: var(--shade); --rim: transparent; cursor: default; }
+.zoom button:focus-visible { z-index: 1; --near: var(--snow); --far: var(--night); }
+.bar { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; } #bars { position: fixed; top: 0; left: 0; right: 0; display: flex; flex-direction: column; gap: 8px; padding: calc(16px + env(safe-area-inset-top, 0px)) 12px 0; pointer-events: none; }
+#bars button { pointer-events: auto; height: 44px; padding: 0 14px; border: 2px solid #0c0a1e; border-radius: 0; background: #eff9f7; color: #0c0a1e; font: 600 18px/24px system-ui, sans-serif; cursor: pointer; }
+#bars button[aria-pressed="true"] { background: #0c0a1e; color: #eff9f7; }
+#bars button:focus-visible { outline: 2px solid #eff9f7; outline-offset: 2px; }
+@media (max-width: 639px) { :root { --above: 64px; } .bar { gap: 6px; } #bars button { padding: 0 9px; font-size: 16px; } }
+#npc { position: fixed; left: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); display: flex; gap: 8px; pointer-events: none; }
+#npc > * { display: block; width: 104px; height: 128px; border: 2px solid #0c0a1e; image-rendering: pixelated; }
+@media (min-width: 1440px) { #npc > * { width: 208px; height: 256px; } }
+.dye { display: inline-flex; margin-right: 8px; vertical-align: -2px; } .dye i { width: 8px; height: 16px; }
+@media (max-width: 639px) { .dye { margin-right: 6px; } .dye i { width: 5px; height: 14px; } #bars { padding-top: calc(8px + env(safe-area-inset-top, 0px)); } #bars button { height: 44px; flex: none; } #bars { padding-left: 0; padding-right: 0; } .bar { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; padding: 0 12px; pointer-events: auto; scrollbar-width: none; } }
+#planet:focus { outline: none; }
+#planet:focus-visible ~ .zoom::before { content: ""; position: fixed; inset: 0; box-shadow: inset 0 0 0 var(--px) var(--snow), inset 0 0 0 calc(2*var(--px)) var(--night); pointer-events: none; }
+</style>
+</head>
+<body>
+<canvas id="planet" tabindex="0" role="application" aria-label="Planet"></canvas>
+<div id="bars">
+<div class="bar" id="homes" role="group" aria-label="Colours of the planet">
+<button type="button" data-home="ice" aria-pressed="false"><span class="dye"><i style="background:#0c0a1e"></i><i style="background:#363a82"></i><i style="background:#5f98a8"></i><i style="background:#eff9f7"></i></span>Ice</button>
+<button type="button" data-home="shell" aria-pressed="false"><span class="dye"><i style="background:#090b10"></i><i style="background:#363d52"></i><i style="background:#8d96a6"></i><i style="background:#fafcfe"></i></span>White shell</button>
+<button type="button" data-home="saucer" aria-pressed="false"><span class="dye"><i style="background:#030f0c"></i><i style="background:#1e4736"></i><i style="background:#82988e"></i><i style="background:#ccd39d"></i></span>Saucer</button>
+<button type="button" data-home="keep" aria-pressed="false"><span class="dye"><i style="background:#08080e"></i><i style="background:#853a49"></i><i style="background:#5e8795"></i><i style="background:#aecccd"></i></span>Stealth keep</button>
+<button type="button" data-home="fortress" aria-pressed="false"><span class="dye"><i style="background:#180814"></i><i style="background:#672d3c"></i><i style="background:#b88465"></i><i style="background:#eed6ab"></i></span>Fortress</button>
+<button type="button" data-home="tether" aria-pressed="false"><span class="dye"><i style="background:#070f14"></i><i style="background:#284749"></i><i style="background:#848a56"></i><i style="background:#b1b685"></i></span>Tether</button>
+</div>
+<div class="bar" id="outfits" role="group" aria-label="Squad">
+<button type="button" data-outfit="sand" aria-pressed="false">Desert fortress</button>
+<button type="button" data-outfit="shell" aria-pressed="false">White shell</button>
+<button type="button" data-outfit="tether" aria-pressed="false">Tether</button>
+<button type="button" data-outfit="saucer" aria-pressed="false">Saucer</button>
+<button type="button" data-outfit="keep" aria-pressed="false">Stealth keep</button>
+<button type="button" data-outfit="basalt" aria-pressed="false">Basalt</button>
+</div>
+</div>
+<div id="npc"></div>
+<div class="zoom">
+<button type="button" id="zoom-in" aria-label="Zoom in"></button>
+<button type="button" id="zoom-out" aria-label="Zoom out"></button>
+</div>
+<p id="without">This page needs WebGL2, which this browser does not offer.</p>
+<script src="../../../../planet-js/geo.js"></script>
+<script src="../../../../planet-js/world.js"></script>
+<script src="../../../../planet-js/demo.js"></script>
+<script src="../../../../planet-js/net.js"></script>
+<script src="../../../../planet-js/land.js"></script>
+<script src="../../../../planet-js/sea.js"></script>
+<script src="../../../../planet-js/fields.js"></script>
+<script src="../../../../planet-js/woods.js"></script>
+<script src="../../../../planet-js/city.js"></script>
+<script src="../../../../planet-js/marks.js"></script>
+<script src="../../../../planet-js/air.js"></script>
+<script src="paint.js"></script>
+<script src="homes.js"></script>
+<script src="figure.js"></script>
+<script src="../../../squads/page/squads.js"></script>
+<script src="engine.js"></script>
+<script src="../../../../planet-js/controls.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 # Squads, the units
 
-A unit is always three figures. Long coats, no faces: where the head was there is a disc in the colour of the side. The armour tells the rank, and so do the lines on the head. The same squad for every race.
+A unit is always three figures. Long coats, no faces: where the head was there is a disc in the colour of the side. The armour tells the rank, and so do the lines on the head. This is basalt's squad. The five other races have squads of their own: [`../races/squads`](../races/squads/README.md).
 
 Approved: the figures, the three armours, the full heads. Shown to the owner and not judged one by one: the movements and their times.
 
