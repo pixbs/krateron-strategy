@@ -260,6 +260,8 @@ pub(crate) struct Run {
     pub tall: f32,
     /// They belong to a figure of a squad.
     pub figure: bool,
+    /// They belong to what the wind moves.
+    pub wave: bool,
     /// They may be drawn again without the rest: figures, waves and what turns.
     pub moves: bool,
 }
@@ -308,6 +310,7 @@ impl Mesh {
                     count: faces.len(),
                     tall,
                     figure: part(&faces[0]) == Part::Figure,
+                    wave: part(&faces[0]) == Part::Wave,
                     moves: part(&faces[0]) != Part::Plain || faces[0].group > 0,
                 }
             };

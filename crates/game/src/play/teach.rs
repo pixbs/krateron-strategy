@@ -571,6 +571,7 @@ pub(crate) const SCENES: &[Scene] = &[
     ("home-shell", || home(43)),
     ("home-saucer", || home(38)),
     ("home-fortress", || home(40)),
+    ("home-tether", || home(35)),
 ];
 
 #[cfg(test)]

@@ -21,6 +21,7 @@ pub mod run;
 pub mod sea;
 pub mod sphere;
 pub mod spires;
+mod storm;
 pub mod ticks;
 pub mod tower;
 pub mod units;
@@ -39,6 +40,7 @@ use moving::{Built, Move};
 use net::Net;
 
 use sphere::{Point2, Point3, SEA, inset, mul};
+use storm::Storm;
 use tower::{Moments, Turning};
 use world::{Kind, Races, Stand, World, small};
 
@@ -58,6 +60,9 @@ pub struct Globe {
     turning: Turning,
     moments: Moments,
     towers: Vec<(usize, f64)>,
+    /// None but on the planet of the tether, and how long it had blown in the last picture.
+    storm: Option<Storm>,
+    blown: Option<f64>,
     /// How they stand in the last picture.
     stances: Vec<(usize, u8, [Stance; 3])>,
     /// What is shown is on the way from one state to the next.
@@ -122,6 +127,7 @@ impl Globe {
         let ice = homes::water(&world, &mut sea);
         let mut globe = Self::empty(world, ice);
         globe.sea = sea;
+        globe.storm = (home == Home::Moor).then(|| Storm::new(&globe.world));
         (globe.stands, globe.races) = (stands, races);
         globe.lay();
         globe
@@ -158,6 +164,8 @@ impl Globe {
             turning: Turning::default(),
             moments: Moments::default(),
             towers: Vec::new(),
+            storm: None,
+            blown: None,
             stances: Vec::new(),
             passing: false,
             planet: world.planet(&ice),
@@ -244,6 +252,9 @@ impl Globe {
         let (world, maker) = (&self.world, &mut self.ground);
         maker.clear();
         homes::land(world, maker);
+        if let Some(storm) = &mut self.storm {
+            storm.lay(world, maker);
+        }
         ticks::ticks(world, maker);
         self.built = Built::begin(&maker.mesh);
         let before = maker.mesh.lines.len();
@@ -269,14 +280,16 @@ impl Globe {
             && self.camera.as_ref() == Some(&camera);
         let stances = self.acts.stances(&self.world, (!still).then_some(time), camera.near);
         let towers = self.turn(&camera, (!still).then_some(time));
-        let calm = stances == self.stances && towers == self.towers;
+        let blown = self.storm.as_mut().map(|storm| storm.go((!still).then_some(time)));
+        let calm = stances == self.stances && towers == self.towers && blown == self.blown;
         let fresh = match (same, calm) {
             (false, _) => Fresh::All,
             (true, false) => Fresh::Figures,
             (true, true) => Fresh::Glow,
         };
-        if self.scale != Some(camera.scale) || !calm {
-            (self.stances, self.towers) = (stances, towers);
+        // the storm draws only the side that is seen
+        if self.scale != Some(camera.scale) || !calm || blown.is_some() && !same {
+            (self.stances, self.towers, self.blown) = (stances, towers, blown);
             self.scale = Some(camera.scale);
             self.top.clear();
             let claimed = |step: &Move| if let Move::Claim { at, .. } = step { Some(*at) } else { None };
@@ -288,9 +301,14 @@ impl Globe {
             for (id, moment) in &self.towers {
                 self.turning.pose(&self.world, *id, *moment, &mut self.top.mesh);
             }
+            if let (Some(storm), Some(blown)) = (&self.storm, blown) {
+                let seen = [camera.toward.x, camera.toward.y, camera.toward.z].map(f64::from);
+                storm.draw(&self.world, &mut self.top, blown, seen);
+            }
         }
         let camera = self.camera.insert(camera);
         let layers = [self.moved.as_ref().unwrap_or(&self.ground.mesh), &self.sea.mesh, &self.top.mesh];
+        let time = blown.map_or(time, |blown| blown as f32);
         let scene = Scene { planet: &self.planet, layers, camera, detail: &self.detail, time, glow };
         let mut picture = self.painter.draw_again(&scene, fresh);
         self.mark(&mut picture, time, still);

@@ -73,12 +73,14 @@ impl Solids {
             run.moves == moves && tile.seen && !run.only.hides(tile.near)
         };
         let runs = mesh.runs(&sight.scene.planet.materials).iter().filter(there);
-        for (i, figure) in runs.flat_map(|run| (run.first..run.first + run.count).map(|i| (i, run.figure))) {
+        for (i, small) in
+            runs.flat_map(|run| (run.first..run.first + run.count).map(|i| (i, run.figure || run.wave)))
+        {
             let face = &mesh.faces[i];
             if self.place(sight, mesh, face, &sight.tiles[usize::from(face.tile)]) {
                 let last = self.corners.len() - 1;
-                // the parts of figures and fields are small: with two triangles in one there are half as many short rows
-                let step = 1 + usize::from(figure || face.shut);
+                // the parts of figures, fields and waves are small: with two triangles in one there are half as many short rows
+                let step = 1 + usize::from(small || face.shut);
                 for k in (1..last).step_by(step) {
                     self.fill(layer, i, k, step == 2 && k + 1 < last);
                 }

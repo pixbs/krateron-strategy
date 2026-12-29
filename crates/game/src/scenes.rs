@@ -15,10 +15,12 @@ use planet::build::moving::Move;
 use planet::build::run::{Goes, Times};
 use planet::build::sphere::{Point3, sphere, tile_at};
 use planet::build::world::{Kind, Pose, Race, Races, Stand, Unit};
-use planet::{Globe, View};
+use planet::{Globe, Home, View};
+use rules::planets;
 
 use crate::place::{Frame, Place, Shared, Still};
 use crate::play::hud::Zones;
+use crate::play::stage::stand;
 use crate::{Control, Input, ball, controls, free, guide, map, play, score, shown, title};
 
 /// A name, and what stands there.
@@ -36,6 +38,7 @@ const PARTS: &[Scene] = &[
     ("squads-races", || Box::new(Still(|picture| races(picture, 1., [(1, false), (2, true)])))),
     ("squads-races-far", || Box::new(Still(|picture| races(picture, 0., [(3, false), (4, false)])))),
     ("towers-turn", || Box::new(Still(towers_turn))),
+    ("home-tether-wind", || Box::new(Still(gusts))),
     ("squads-rim", || Box::new(Squads { east: EAST - 57., ..Squads::new(0., OPEN, rim) })),
     ("squads-run", || Box::new(Still(|picture| ways(picture, &RUNS.map(|way| (Race::Basalt, way)), None)))),
     ("squads-strike", || {
@@ -316,6 +319,22 @@ fn towers_turn(picture: &mut Picture) {
                 cut(picture, to, CELL, &whole, [x - CELL[0] / 2, y - CELL[1] * 3 / 4]);
             }
         }
+    }
+}
+
+/// The planet of the tether at four moments, a quarter of the way from wave to wave apart.
+fn gusts(picture: &mut Picture) {
+    let level = planets().iter().find(|planet| planet.id == 35).expect("a planet of the game");
+    let stands: Vec<Stand> = (0..level.first.tiles.len()).map(|id| stand(&level.first, id)).collect();
+    let cell = [picture.width as i32 / 2, picture.height as i32 / 2];
+    let frame =
+        planet::Frame { width: cell[0] as usize, height: cell[1] as usize, above: 0., below: 0., point: 1.5 };
+    for k in 0..4 {
+        let mut globe = Globe::at_home(Home::Moor, level.first.n, stands.clone(), free::races(level));
+        let view = View { lon: 0., lat: 20., zoom: 0.7 };
+        let whole = globe.paint(view, frame, k as f32 * 0.9, true, false);
+        (picture.palette, picture.sky) = (whole.palette, whole.sky);
+        cut(picture, [k % 2 * cell[0], k / 2 * cell[1]], cell, &whole, [0, 0]);
     }
 }
 

@@ -741,7 +741,7 @@ impl Stage {
     }
 }
 
-fn stand(state: &State, id: TileId) -> Stand {
+pub(crate) fn stand(state: &State, id: TileId) -> Stand {
     let tile = &state.tiles[id];
     let kind = match tile.cover {
         _ if !tile.land => Kind::Sea,

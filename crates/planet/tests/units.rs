@@ -457,3 +457,23 @@ fn a_head_is_seen_on_land_that_is_just_taken() {
     let edge = above.filter(|i| picture.tones[*i] == kit::Tone::Night).count();
     assert!(edge >= 3, "{edge} pixels");
 }
+
+#[test]
+fn the_wind_stops_with_still_and_goes_on_from_there() {
+    let sea = |id: usize| Stand {
+        kind: if id.is_multiple_of(3) { Kind::Spires } else { Kind::Sea },
+        side: 0,
+        unit: None,
+    };
+    let stands = (0..sphere(4).len()).map(sea).collect();
+    let mut globe = Globe::at_home(Home::Moor, 4, stands, [Race::Tether; 4]);
+    let view = View { lon: 0., lat: 0., zoom: 0. };
+    let frame = Frame { width: 200, height: 200, above: 0., below: 0., point: 2. };
+    let mut paint = |time: f32, still: bool| globe.paint(view, frame, time, !still, still).tones;
+    let blows = [0., 0.1, 0.2].map(|time| paint(time, false));
+    assert!(blows[0] != blows[1] && blows[1] != blows[2]);
+    let rests = [30., 40.].map(|time| paint(time, true));
+    assert!(rests.iter().all(|rest| *rest == blows[2]));
+    assert!(paint(50., false) == blows[2], "after a rest it does not jump");
+    assert!(paint(50.1, false) != blows[2]);
+}

@@ -10,7 +10,7 @@ use planet::build::acts::Acts;
 use planet::build::materials::materials;
 use planet::build::mesh::Maker;
 use planet::build::units::squads;
-use planet::build::world::{Kind, Pose, Race, Stand, Unit, World};
+use planet::build::world::{Kind, Pose, Race, Races, Stand, Unit, World};
 use planet::*;
 
 /// Views around the whole planet.
@@ -102,6 +102,9 @@ fn main() {
             "n4 near  6 towers and {UNITS} squads, {name}: move {moves:.2}, whole {whole:.2} {word}"
         ));
     }
+    let [rest, whole] = storm();
+    let word = if rest > whole { "TOO SLOW" } else { "" };
+    outside::say(&format!("n4 whole storm of the tether: at rest {rest:.2}, whole {whole:.2} {word}"));
     // the limit for each race: a fifth more than basalt
     let mut races = Race::ALL.map(|(name, race)| (name, squad_of(race)));
     for (zoom, view) in [(0., "whole"), (1., "near ")] {
@@ -126,6 +129,34 @@ fn towered(race: Race) -> Globe {
         Stand { kind, side: site.side.max(1), unit: site.unit }
     };
     Globe::of(4, state.sites.iter().map(stand).collect(), [race; 4])
+}
+
+/// Milliseconds for a picture in which only the wind of the tether moves something, and for one in which the planet
+/// turns too. A quarter of the land is wood, more than on any planet of the game.
+fn storm() -> [f64; 2] {
+    let stands: Vec<Stand> = manned()
+        .sites
+        .iter()
+        .enumerate()
+        .map(|(id, site)| match site.kind {
+            Kind::Sea => Stand { kind: Kind::Sea, side: 0, unit: None },
+            _ => Stand {
+                kind: if id.is_multiple_of(4) { Kind::Spires } else { Kind::Empty },
+                side: 0,
+                unit: None,
+            },
+        })
+        .collect();
+    [0., 2.].map(|turns| {
+        let mut globe = Globe::at_home(Home::Moor, 4, stands.clone(), Races::default());
+        let picture = |beat: u8| {
+            let view = View { lon: f64::from(beat % 2) * turns, lat: -5., zoom: 0. };
+            let start = outside::now();
+            std::hint::black_box(globe.paint(view, FRAME, f32::from(beat) / 12., true, false));
+            outside::now() - start
+        };
+        (0..60).map(picture).skip(3).fold(f64::MAX, f64::min)
+    })
 }
 
 /// Milliseconds for a picture in which only the towers and the squads move, and for one in which the planet turns too.
