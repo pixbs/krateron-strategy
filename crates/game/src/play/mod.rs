@@ -22,6 +22,7 @@ pub(crate) mod things;
 #[cfg(test)]
 mod whole;
 
+use kit::bar::Bar;
 use kit::plate::Told;
 use kit::{Picture, Tone};
 use planet::build::marks::Marks;
@@ -427,6 +428,29 @@ impl Play {
         self.lessons.place(zones, self.view(game).low(zones)).filter(|_| shown)
     }
 
+    fn on_bar(&self, spot: [i32; 2]) -> bool {
+        let Some(stage) = &self.stage else { return false };
+        stage.under(spot).is_some_and(|tap| tap.tile.is_none())
+            && stage.circle().is_some_and(|circle| Bar::hits(circle, spot))
+    }
+
+    /// The bar of land, where a finger finds it: in its middle, or as near to it as nothing stands before it.
+    fn goal(&self, game: &Match, zones: &Zones) -> Option<Control> {
+        if self.covered() || game.state().side != PLAYER || game.state().winner.is_some() {
+            return None;
+        }
+        let [x, y, radius] = self.stage.as_ref()?.circle()?;
+        let view = self.view(game);
+        let spots = (0..20).map(|i| f64::from(if i % 2 == 0 { -i } else { i + 1 }) * 0.05);
+        let mut spots = spots.map(|a| [x + a.sin() * radius, y - a.cos() * radius].map(|at| at as i32));
+        let is_free = |[x, y]: &[i32; 2]| {
+            let inside = (0..zones.width).contains(x) && (zones.top..zones.height).contains(y);
+            inside && self.on_bar([*x, *y]) && !hud::is_key(&view, zones, (*x, *y))
+        };
+        let [x, y] = spots.find(is_free)?;
+        Some(Control { name: "Goal".into(), place: [x - 6, y - 6, 13, 13], on: true })
+    }
+
     /// The rival goes on faster.
     fn hurry(&mut self) {
         if let (Some(watch), Some(stage)) = (&mut self.watch, &mut self.stage) {
@@ -796,11 +820,9 @@ impl Place for Play {
         }
         if !self.covered()
             && let Some(stage) = &mut self.stage
-            && (self.line.input(shared, input) || input == Input::Key(Key::Whole))
+            && input == Input::Key(Key::Whole)
         {
-            if input == Input::Key(Key::Whole) {
-                stage.whole();
-            }
+            stage.whole();
             if let Some(watch) = &mut self.watch {
                 watch.touch(stage, input, None);
             }
@@ -842,6 +864,10 @@ impl Place for Play {
                 let tap = self.turn(&zones, input);
                 if let (Some(watch), Some(stage)) = (&mut self.watch, &mut self.stage) {
                     watch.touch(stage, input, tap);
+                } else if tap.is_some_and(|tap| self.on_bar(tap.spot)) {
+                    // The goal says itself in words.
+                    self.line.answer(shared.save.playing.as_ref().map(|game| (line::goal(game), true)));
+                    shared.output.sounds.push(Sound::Tap);
                 } else if let Some(tap) = tap.filter(|tap| is_seen(tap.spot)) {
                     self.tap(shared, tap);
                 }
@@ -925,6 +951,7 @@ impl Place for Play {
             if paused {
                 self.pause.draw(picture, shared, &zones);
             } else {
+                view.draw_goal(picture, stage);
                 let mut signs = signs::signs(game, &self.hand, self.hud.pressed());
                 self.teach.first(game, &mut signs);
                 // Nothing is bought while the pipes stand there, and no more than three things are hinted at.
@@ -1009,9 +1036,7 @@ impl Place for Play {
                     |stage| controls::tiles(controls::stops(game, &self.hand), game.state().n, stage, &zones);
                 let mut controls = self.stage.as_ref().map_or(Vec::new(), tiles);
                 controls.extend(self.hud.controls(&self.view(game), &zones));
-                if !self.covered() {
-                    controls.extend(self.line.controls(shared, &zones));
-                }
+                controls.extend(self.goal(game, &zones));
                 controls
             }
             None => Vec::new(),

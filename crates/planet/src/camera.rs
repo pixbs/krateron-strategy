@@ -1,6 +1,6 @@
 //! Where the viewer stands, and which tiles are drawn for near.
 
-use crate::maths::{cos, hash, power, sin};
+use crate::maths::{cos, hash, mix, power, sin};
 use crate::{Head, Planet, Vec3};
 
 /// Tangent of half the angle of the lens, which is 25 degrees.
@@ -58,6 +58,15 @@ impl Near {
         let scale = least.max(STEP * fit(radius, frame));
         Self { scale, pitch: 90., rise: 0., nearest: NEAREST * least, sinks: false }
     }
+}
+
+/// How high the edge of the air stands above the ground around a large planet, and so much more or less it is towards the
+/// sun or away from it.
+pub(crate) const AIRS: [f32; 2] = [2.7, 4.6];
+
+/// The part of it that a planet of this radius has.
+pub(crate) fn thick(radius: f32) -> f32 {
+    mix(0.45, 1., (radius / 98.).min(1.))
 }
 
 /// Pixels per unit at which the whole planet fills what is free.
@@ -197,6 +206,27 @@ impl Camera {
             width: frame.width,
             height: frame.height,
         }
+    }
+
+    /// The edge of the air as a circle in the picture: its middle, right and below of the upper left corner, and its
+    /// radius. The air stands higher towards the sun, so the middle lies beside that of the planet.
+    pub fn air(&self, radius: f32) -> [f64; 3] {
+        let to = self.eye * -1.;
+        let (x, y, deep) = (to.dot(self.right), to.dot(self.up), -to.dot(self.toward));
+        let aside = x.hypot(y);
+        // The rim of a ball, seen past its middle, lies farther out on the far side.
+        let (lean, half) = ((aside / deep).atan(), (radius / to.length()).asin());
+        let [near, far] = [lean - half, lean + half].map(|angle| angle.tan() * self.focal);
+        let out = if aside > 0. { (near + far) / 2. / aside } else { 0. };
+        let wide = (far - near) / 2.;
+        let [low, high] = AIRS.map(|high| high * thick(radius) * wide / radius);
+        let sun = |axis| self.sun.dot(axis) * high;
+        let sinks = radius / to.length();
+        let flat = (1. - sinks * sinks).sqrt();
+        let (right, up) = (x * out + sun(self.right) * flat, y * out + sun(self.up) * flat);
+        let (width, height) = (self.width as f32, self.height as f32);
+        [width / 2. + right, height / 2. - self.shift - up, wide + low + sun(self.toward) * sinks]
+            .map(f64::from)
     }
 
     /// The pixel of a place, counted from the lower left, and one over its distance.

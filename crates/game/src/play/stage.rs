@@ -3,6 +3,7 @@
 //! Its tiles are those of the rules, but turned: the player's base lies low and that of a rival high. So `Stage` has two
 //! numbers for a tile, and only here they meet.
 
+use kit::bar;
 use kit::plate::Told;
 use kit::{Picture, Tone};
 use planet::build::marks::Marks;
@@ -547,6 +548,21 @@ impl Stage {
         let room = self.room?;
         let tile = self.globe.pick(x - room.x, y - room.y).map(|place| self.ids[place]);
         Some(Tap { spot: [x, y], tile })
+    }
+
+    /// The circle on which the bar of land lies, in whole pixels, so that it stands still while the planet turns.
+    pub fn circle(&self) -> Option<[f64; 3]> {
+        let Room { x, y, frame } = self.room?;
+        let radius = radius(self.n) as f32;
+        let [right, below, wide] = Camera::new(self.seen, radius, frame, None).air(radius);
+        Some([right + f64::from(x), below + f64::from(y), wide + bar::FAR].map(f64::round))
+    }
+
+    /// Whether a pixel of the picture shows nothing but the sky.
+    pub fn is_sky(&self, [x, y]: [i32; 2]) -> bool {
+        let Some(room) = self.room else { return true };
+        let (x, y) = (x - room.x, y - room.y);
+        self.picture.at(x, y).is_none_or(|tone| tone == Tone::Glacier) && self.globe.pick(x, y).is_none()
     }
 
     /// The highest pixel of what stands on a tile.

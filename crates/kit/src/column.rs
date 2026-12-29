@@ -1,6 +1,5 @@
 //! What the parts share: places, numbers with their signs, and the tiles of the skills.
 
-use crate::plate::framed;
 use crate::sprite::{Look, Paint, Sheet, Sprite};
 use crate::{Picture, Tone, text};
 
@@ -99,11 +98,6 @@ impl Row<'_> {
             x += piece.width(self.big);
         }
     }
-}
-
-/// The plate of a tag.
-pub(crate) fn plate(picture: &mut Picture, place: Place, off: bool) {
-    framed(picture, place, if off { Tone::Glacier } else { Tone::Snow }, Tone::Night);
 }
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
