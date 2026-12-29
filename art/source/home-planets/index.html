@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Krateron home planets</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&display=swap">
+<style>
+:root{--night:#0c0a1e;--shade:#363a82;--pale:#8fbac4;--snow:#eff9f7;--sky:#5f98a8;--ink:#0c0a1e;--quiet:#363a82}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--sky);color:var(--ink);font:500 17px/1.3 "Pixelify Sans",ui-monospace,monospace;overflow:hidden}
+canvas{position:fixed;inset:0;image-rendering:pixelated;touch-action:none;cursor:grab;outline:none}
+canvas:active{cursor:grabbing}
+header{position:fixed;left:20px;top:16px;right:20px;pointer-events:none}
+h1{margin:0;font-size:clamp(28px,5vw,40px);font-weight:600;line-height:1.05}
+p{margin:4px 0 0;color:var(--quiet)}
+nav{position:fixed;left:12px;right:12px;bottom:12px;margin:auto;max-width:1040px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+button{min-height:48px;padding:6px 8px;border:2px solid var(--night);border-bottom-width:5px;background:var(--shade);color:var(--snow);font:inherit;font-size:16px;line-height:1.1;cursor:pointer}
+button[aria-pressed=true]{background:var(--snow);color:var(--night)}
+button:focus-visible,canvas:focus-visible{outline:3px solid var(--snow);outline-offset:2px}
+canvas:focus-visible{outline-offset:-6px}
+@media(max-width:720px){nav{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<canvas id="planet" tabindex="0" aria-label="A planet. Drag or use the arrow keys to turn it, plus and minus to come near."></canvas>
+<header><h1 id="race"></h1><p id="ground"></p><p id="help">Drag to turn. Scroll or pinch to come near.</p></header>
+<nav id="planets" aria-label="Planets"></nav>
+<script type="module">
+// The planets are drawn by the game itself, built for the browser from crates/planet/examples/viewer.rs.
+const PLANETS = [
+  ['basalt', 'Basalt', 'Ice, with thicker spires'],
+  ['shell', 'White shell', 'One white skin, one line'],
+  ['saucer', 'Saucer monument', 'Mushrooms, black water'],
+  ['keep', 'Stealth keep', 'Broken crust on hot lava'],
+  ['fortress', 'Desert fortress', 'Dunes over layered rock'],
+  ['tether', 'Tether', 'One storm bends it all'],
+];
+/** Places in the palette: `Tone` in crates/kit/src/picture.rs. */
+const [NIGHT, SHADE, GLACIER, SNOW, STEEL, PALE] = [0, 1, 2, 3, 9, 10];
+/** About so many pixels a picture has on every screen. */
+const PIXELS = 130000;
+const at = id => document.getElementById(id);
+const canvas = at('planet'), pen = canvas.getContext('2d', { alpha: false });
+const less = matchMedia('(prefers-reduced-motion: reduce)');
+let planets, size, shown = 0, last = 0, held = 0;
+
+const hex = number => '#' + number.toString(16).padStart(6, '0');
+
+function choose(place) {
+  shown = place;
+  planets.choose(place);
+  const [name, race, ground] = PLANETS[place];
+  const tone = number => planets.tone(place, number);
+  const sky = tone(place === 5 ? STEEL : GLACIER);
+  // letters on the sky are light where it is dark, as in the game
+  const dark = 2 * (sky >> 16) + 7 * (sky >> 8 & 255) + (sky & 255) < 1150;
+  const paint = { night: tone(NIGHT), shade: tone(SHADE), pale: tone(PALE), snow: tone(SNOW), sky,
+    ink: tone(dark ? SNOW : NIGHT), quiet: tone(dark ? PALE : SHADE) };
+  for (const [key, value] of Object.entries(paint)) document.documentElement.style.setProperty('--' + key, hex(value));
+  at('race').textContent = race;
+  at('ground').textContent = ground;
+  [...at('planets').children].forEach((key, i) => key.setAttribute('aria-pressed', i === place));
+  if (location.hash !== '#' + name) history.replaceState(null, '', '#' + name);
+}
+
+function fit() {
+  const [wide, high, dense] = [innerWidth, innerHeight, devicePixelRatio || 1];
+  const scale = Math.max(1, Math.round(Math.sqrt(wide * high * dense * dense / PIXELS)));
+  const point = scale / dense;
+  size = { width: Math.ceil(wide / point), height: Math.ceil(high / point), point };
+  [canvas.width, canvas.height] = [size.width, size.height];
+  canvas.style.width = size.width * point + 'px';
+  canvas.style.height = size.height * point + 'px';
+  const [above, below] = [at('ground').getBoundingClientRect().bottom, at('planets').offsetHeight + 24];
+  planets.fit(size.width, size.height, above / point, below / point, point);
+}
+
+function draw(now) {
+  const seconds = Math.min((now - last) / 1000, 0.25);
+  last = now;
+  if (planets.frame(seconds)) {
+    const bytes = new Uint8ClampedArray(planets.memory.buffer, planets.picture(), size.width * size.height * 4);
+    pen.putImageData(new ImageData(bytes, size.width), 0, 0);
+  }
+  requestAnimationFrame(draw);
+}
+
+const place = event => [event.clientX / size.point, event.clientY / size.point];
+
+function listen() {
+  canvas.addEventListener('pointerdown', event => {
+    canvas.setPointerCapture(event.pointerId);
+    held++;
+    planets.press(event.pointerId, ...place(event), event.pointerType !== 'mouse');
+    at('help').hidden = true;
+  });
+  canvas.addEventListener('pointermove', event => planets.shift(event.pointerId, ...place(event)));
+  for (const end of ['pointerup', 'pointercancel']) canvas.addEventListener(end, event => {
+    held--;
+    planets.release(event.pointerId);
+  });
+  canvas.addEventListener('wheel', event => {
+    event.preventDefault();
+    const lines = event.deltaMode === 1 ? event.deltaY * 33 : event.deltaY;
+    planets.wheel(...place(event), -lines / 100);
+  }, { passive: false });
+  addEventListener('keydown', event => {
+    const turns = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[event.key];
+    if (turns) planets.turn(...turns);
+    else if (event.key === '+' || event.key === '=') planets.zoom(1);
+    else if (event.key === '-') planets.zoom(-1);
+    else if (event.key >= '1' && event.key <= '6') choose(event.key - 1);
+    else return;
+    event.preventDefault();
+  });
+  less.addEventListener('change', () => planets.still(less.matches));
+  addEventListener('resize', fit);
+  addEventListener('hashchange', open);
+}
+
+/** Builds the other planets one after the other while nobody touches the page, so that each key answers at once. */
+function warm(left) {
+  if (left.length) setTimeout(() => {
+    if (!held) planets.warm(left.shift());
+    warm(left);
+  }, 600);
+}
+
+function open() {
+  const wanted = PLANETS.findIndex(([name]) => '#' + name === location.hash);
+  choose(wanted < 0 ? shown || 1 : wanted);
+}
+
+at('planets').append(...PLANETS.map(([, race], i) => {
+  const key = document.createElement('button');
+  key.id = 'planet-' + i;
+  key.textContent = race;
+  key.onclick = () => choose(i);
+  return key;
+}));
+try {
+  const { instance } = await WebAssembly.instantiate(await (await fetch('planets.wasm')).arrayBuffer());
+  planets = instance.exports;
+  planets.still(less.matches);
+  open();
+  fit();
+  listen();
+  document.fonts?.ready.then(fit);
+  requestAnimationFrame(now => { last = now; draw(now); });
+  warm([...PLANETS.keys()]);
+} catch (why) {
+  at('race').textContent = 'The planets did not load';
+  at('help').textContent = String(why);
+}
+</script>
+</body>
+</html>

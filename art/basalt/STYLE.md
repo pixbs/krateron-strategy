@@ -150,7 +150,7 @@ Examples of the thinking. None of them is in the rules of the game, drawn or app
 | `pale` | `#8fbac4` | 72.9 | `shade` |
 | `frost` | `#c3dcdf` | 86.1 | `shade` |
 
-Only on buildings and units of the five races, `source/races`, and `frost` on clear ice too: so a filled hexagon of `glacier` on land is always a panel. While something is chosen the tiles it cannot reach go one step darker, there `steel` and `dusk` stand for `snow` and `shade`. Interface, all other ground, spires and all of basalt, its units too, keep theirs.
+Only on buildings and units of the five races, `source/races`, and `frost` on clear ice too: so a filled hexagon of `glacier` on land is always a panel. While something is chosen the tiles it cannot reach go one step darker, there `steel` and `dusk` stand for `snow` and `shade`. The planets of those races use all eight, in colours of their own: `source/home-planets/README.md`. Interface, all other ground, spires and all of basalt, its units too, keep theirs.
 
 ### The four owners
 

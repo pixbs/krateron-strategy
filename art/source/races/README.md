@@ -9,6 +9,7 @@ White shell, saucer monument, stealth keep, desert fortress, tether. Each has a 
 | The same patch from far away, nothing left out | `look/far.png` |
 | Without snow on grass, black rock and sand | `look/ground.png` |
 | All of it to turn and tilt | `page/index.html` over a local server |
+| The planet of each race | `../home-planets/README.md` |
 | A tower and a high tower of each of the six races | `towers/README.md` |
 | Squads of the five races besides basalt | `squads/README.md` |
 
