@@ -20,6 +20,7 @@ mod shown;
 pub mod sound;
 mod space;
 mod title;
+mod trails;
 
 pub use controls::Control;
 pub use kit::{Picture, Tone};

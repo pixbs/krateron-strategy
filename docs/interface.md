@@ -226,7 +226,7 @@ Phone and desktop for each. Tablet: [turn](interface/turn-tablet.png).
 
 | Screen | What is there | A tap |
 |---|---|---|
-| Title [phone](interface/title-phone.png) [desktop](interface/title-desktop.png) | the name as an organ, the planet that comes next. After the last galaxy every pipe of the name has its light | anywhere: the map. **First start**: after 1.5 s the name sinks by itself and First steps stands there |
+| Title [phone](interface/title-phone.png) [desktop](interface/title-desktop.png) | night. The name in big letters, snow with a rim of night. Below it the planet that comes next, turning, and trails around it, slow, in snow, glacier and shade. After the last galaxy they are twice as many | star Play: that planet on the map. A tap anywhere else does the same. Guide at its left, Free play at its right once it was given. **First start**: no keys. After 1.5 s, or a tap, the name goes, day comes from the planet and First steps stands there |
 | Map [phone](../art/source/interface/look/map-phone.png) [desktop](../art/source/interface/look/map-desktop.png), [black hole](../art/source/interface/look/hole-phone.png), scenes `map`, `map-first`, `map-galena`, `space-sun`, `map-flint`, `map-all`: one for each galaxy, `space-planet`, `space-won`, `space-hard`, `map-closed`, `space-galaxies`, `space-gate` | coins, pause, and one of the three distances. From the title the next planet is near, after a match one flies out from its planet to the sun | a galaxy, a planet: one distance nearer. Galaxies, Back: one out. Play: the match, and one that was left there goes on. Hard: the hard match. Free play: free play. The plate of a thing: its page in the guide. Drag on a planet that is near: it turns. During a flight: it is over |
 | The ring speaks [phone](interface/talk-phone.png) [desktop](interface/talk-desktop.png) | Skip, pause, the planet where it looks. No key but the star, nothing hops | anywhere: first all letters, then the next message, after the last one the turn is there. Skip: the turn is there at once |
 | Free play [phone](interface/free-phone.png) [desktop](interface/free-desktop.png), scene `free` | open since The stolen base. The planet turns in space, in what keys and plate leave free. Its number on the plate. Four hexagons above the star, lying in pairs: Size 4 to 6, Rivals 1 to 3, Sharp 1 to 3, each with its figure in it, and New. The star is Play, Map at its left, Find at its right, lying above it | Size, Rivals, Sharp: the next step, after the last the first again. What was not won yet is passed over. New, or the planet: another one. Find: type a number. Play: the match, day comes from the planet |
@@ -285,7 +285,7 @@ Only whole pixels, no blur, no fade. 12 pictures a second for what lives, up to 
 | Harvest | after the walk `ore` hops once over the cleared tile, and the store counts up with it | `hop` |
 | Crossing | the squad leaps over the water, one after the other | |
 | The rival moves | his edge grows 1 a picture. Stones of the way 25 ms each, the walk 500 ms, the tile flashes 166 ms. A move takes 900 ms, less if his turn would take more than 8 s. Faster: a third | |
-| Title | the letters rise 160 ms, 50 ms apart | `rise` |
+| Title | the letters fall 160 ms, 70 ms apart, and go up again in 120 ms. The planet turns, the trails run 24 times a second. It takes 400 ms to its place on the map, 600 ms to the first match | `rise`, `sink`, `trails.rs` |
 
 **Less motion**, by the setting or the system: nothing hops, flickers or climbs, keys stand at once in their place, the camera jumps, the way of the rival lies there whole for 600 ms. On the map every flight is over at once, and nothing goes around.
 
@@ -295,7 +295,7 @@ Everything the game writes. Short, small words, two short sentences at most. One
 
 | Where | Words |
 |---|---|
-| Title | KRATERON |
+| Title | KRATERON. Play, Guide, Free play |
 | Galaxies | Tuff, Obsidian, Galena, Amber, Flint, Granite: kinds of rock, placeholders for the races of `docs/story.md` |
 | Planets | what one finds there, `docs/play.md`, "The planets". Their cards and all that the ring says stand there and in `crates/rules/levels` |
 | Keys outside a match | Play, Hard, Free, Free play, Galaxies, Back, Map, Again, Easier. Free play: Size, Rivals, Sharp, New, Find, Undo |

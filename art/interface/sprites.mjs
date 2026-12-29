@@ -1,4 +1,4 @@
-// node sprites.mjs: makes the files that follow from others: letters-big, signs-big, tiles and title in crates/kit/sprites. letters.txt and signs.txt are drawn by hand.
+// node sprites.mjs: makes the files that follow from others: letters-big, signs-big and tiles in crates/kit/sprites, and title beside this file. letters.txt and signs.txt are drawn by hand.
 import fs from "node:fs"; import path from "node:path"; import zlib from "node:zlib"; import {fileURLToPath} from "node:url";
 const ART = path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".."), OUT = path.resolve(ART, "../crates/kit/sprites"), RANK = ".wgsno";
 export const parse = text => text.replaceAll("\r", "").trim().split("\n\n").map(b => { const [head, ...rows] = b.split("\n"), [name, w, h] = head.split(" "); if (rows.length !== +h || rows.some(r => r.length !== +w)) throw Error("size of " + name); return {name, rows}; });
@@ -28,5 +28,5 @@ const pillar = ({name, rows}) => {
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const letters = read("letters.txt"); write("letters-big.txt", letters.map(l => ({...l, rows: twice(l.rows)}))); write("signs-big.txt", read("signs.txt").map(s => ({...s, rows: twice(s.rows)})));
   write("tiles.txt", [tile("plain", "land-0", true), tile("land", "land-0"), tile("base", "capital-0"), tile("panels", "field-0"), tile("drill", "town-0"), tile("spires", "forest-0"), {name: "side-dark", rows: [tile("plain", "land-0", true).rows.at(-1).replace(/n(?=s)/g, "S").replaceAll("s", "n").replaceAll("S", "s")]}]);
-  write("title.txt", [..."KRATEON"].map(c => pillar(letters.find(l => l.name === c))));
+  write("../../../art/interface/title.txt", [..."KRATEON"].map(c => pillar(letters.find(l => l.name === c))));
 }
