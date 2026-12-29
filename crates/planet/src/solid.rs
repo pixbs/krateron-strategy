@@ -70,7 +70,7 @@ impl Solids {
         let mesh = sight.scene.layers[layer];
         let there = |run: &&Run| {
             let tile = &sight.tiles[run.tile];
-            run.figure == figures && tile.seen && !run.only.hides(tile.near)
+            run.moves == figures && tile.seen && !run.only.hides(tile.near)
         };
         let runs = mesh.runs(&sight.scene.planet.materials).iter().filter(there);
         for i in runs.flat_map(|run| run.first..run.first + run.count) {
@@ -213,9 +213,20 @@ const FOOT: f32 = 2.;
 /// The widest a needle gets while the planet comes near, and the size from which on its width and its tip grow with it.
 const WIDE: f32 = 1.12;
 const GROWS: f32 = 1.3;
+/// So many times as thick as in the kit it is drawn, and so many times as long its point is, or a thick one would be blunt:
+/// at the size of the main picture and at that size and a half. On the whole planet it is less of both, or the white of the
+/// points would eat the dark of the wood.
+const THICK: [f32; 2] = [1.35, 1.65];
+const POINT: [f32; 2] = [1., 1.28];
+/// So many units nearer than they are they count, that the ground does not come through at their feet.
+const BEFORE: f32 = 1.8;
+/// What is shorter in pixels of the main picture is short.
+const SHORT: f32 = 8.;
+/// So many pixels it is long at least.
+const LEAST: f32 = 3.;
 
-/// How a needle of a wood is drawn: straight out of its ground, black on its left and blue on its right, and from one
-/// whole pixel to another, so that each one looks like the next.
+/// How a needle of a wood is drawn: straight out of its ground, black on its left and blue on its right, its foot
+/// on a whole pixel like all that a tile carries.
 pub struct Needle {
     /// Its height in the kit, and as it is drawn.
     pub tall: f32,
@@ -227,9 +238,10 @@ pub struct Needle {
     pub size: f32,
     /// So many times three pixels it stands to the right in its bundle.
     aside: f32,
-    /// The pixel of its foot, and the way from there to its tip.
+    /// The pixel of its foot, and the way from there to its tip in pixels: not whole ones, or it would jerk while the
+    /// planet turns.
     on: [i32; 2],
-    way: [i32; 2],
+    way: [f32; 2],
     /// Less than 1 where a needle would be longer than in the kit.
     tip: f32,
 }
@@ -261,7 +273,8 @@ impl Needle {
             size,
             aside,
             on: sight.whole(start.x, low.y, tile),
-            way: way.map(round),
+            // from right above it still shows its point
+            way: [way[0], way[1] + (LEAST - (way[0] * way[0] + way[1] * way[1]).sqrt()).max(0.)],
             tip: if tile.near { risen.min(2.18 * (size / GROWS).max(1.) / unit) } else { risen },
         }
     }
@@ -292,28 +305,34 @@ impl Needle {
         let d = p - face.mid;
         let aside = d.dot(tile.up.cross(face.normal)) / 0.375;
         let z = d.dot(tile.up) + self.tall - 0.8;
-        let drawn = if z < 0.01 { 0. } else { self.high - (self.tall - z) * self.tip };
-        // the further right the nearer, so that the right one always stands before the left one
-        let towards = sight.towards(self.foot) * (self.aside * 0.45);
-        let q = sight.spot(self.foot + tile.up * drawn + towards);
-        let [x, y] = self.way.map(|way| way as f32);
+        // the same for all in a picture, or each would change its size at another moment while the planet turns
+        let size = sight.nearness * 0.375;
+        let [thick, long_point] = [THICK, POINT].map(|[whole, near]| mix(whole, near, smooth(1., 1.5, size)));
+        let point = ((self.tall - z) * self.tip * long_point).min(0.8 * self.high);
+        let drawn = if z < 0.01 { 0. } else { self.high - point };
+        // All of it is as near as its foot: so of two that cross one stands before the other as a whole, and they do not cut
+        // into each other. The further right in a bundle the nearer, and all a little, or the ground would come through.
+        let towards = sight.towards(self.foot) * (BEFORE + self.aside * 0.45);
+        let q = sight.spot(self.foot + towards);
+        let [x, y] = self.way;
         // the front edge of its foot lies nearer to the viewer: from above one looks on it, not on nothing
-        let (long, most) = ((x * x + y * y).sqrt(), x.abs().max(y.abs()));
+        let long = (x * x + y * y).sqrt();
         let part = if z < 0.01 && aside.abs() < 0.01 {
             -FOOT * self.size.max(1.) * self.steep.max(0.) / long.max(1.)
         } else {
             drawn / self.high
         };
-        // as wide in rows of pixels, or in columns if it lies more than it stands
-        let slim = if most > 0. { long / most } else { 1. };
-        let widest = WIDE * (self.size / GROWS).max(1.);
-        let wide = aside.abs() * self.size.clamp(1. + sight.camera.upright * 0.15, widest) * slim;
-        let half = round(wide) as f32 * aside.signum();
-        let [right, up] = if y.abs() >= x.abs() { [half, 0.] } else { [0., -half * x.signum()] };
-        let step = self.aside * round(3. * self.size.max(1.)) as f32;
+        // as wide across, whichever way it lies
+        let widest = WIDE * (size / GROWS).max(1.);
+        let wide = aside * thick * size.clamp(1. + sight.camera.upright * 0.15, widest);
+        // a short one, seen from above, stands upright, or it would turn around while it passes below the viewer
+        let upright = y + (SHORT * size.max(1.) - long).max(0.);
+        let across = wide / (x * x + upright * upright).sqrt().max(0.01);
+        let [right, up] = [upright * across, -x * across];
+        let step = self.aside * round(3. * size.max(1.)) as f32;
         Corner {
             x: self.on[0] as f32 + right + step + x * part,
-            y: self.on[1] as f32 + up + if most > 0. { y } else { 1. } * part,
+            y: self.on[1] as f32 + up + y * part,
             value: q.near,
         }
     }

@@ -35,6 +35,7 @@ Nobody answers questions during the build. A step that is refused is not worked 
 | What the player sees at each moment, the campaign | `docs/play.md` |
 | The look of the interface, every screen | `docs/interface.md` and its pictures |
 | The look of the planet, tiles and units | `art/basalt/STYLE.md`. Read only the sections its first table names |
+| The look of the planets of the five other races, do's and don'ts | `art/source/home-planets/README.md` |
 | Who says what, and why a planet is fought for | `docs/story.md` |
 | How the planet is drawn, what is hard | `docs/engine.md` |
 
@@ -69,8 +70,8 @@ Where text and picture disagree, the picture wins.
 
 ## The style in five lines
 
-- Twelve tones, `kit::Tone`. There is no other colour, no blend, no soft edge.
-- Dusk, steel, pale and frost stand only on buildings of the five races, frost on bare ice too. Interface, other ground, spires, units and basalt keep the other eight.
+- Twelve tones, `kit::Tone`. There is no other colour, no blend, no soft edge. On the planet of another race the eight that belong to no side have other colours: `crates/planet/src/home.rs`.
+- Dusk, steel, pale and frost stand only on buildings of the five races, frost on bare ice too. Interface, other ground, spires, units and basalt keep the other eight. On the planets of the five they stand on the ground and the woods too.
 - A side's colour means that side. Never a button, a warning or an ornament.
 - Planet and interface share one grid of pixels. Lines are one pixel.
 - States change by swapping tones, at once.

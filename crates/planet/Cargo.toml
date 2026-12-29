@@ -11,5 +11,9 @@ kit.workspace = true
 [dev-dependencies]
 rules.workspace = true
 
+[[example]]
+name = "viewer"
+crate-type = ["cdylib"]
+
 [lints]
 workspace = true

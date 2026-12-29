@@ -8,7 +8,7 @@ use planet::build::marks::Marks;
 use planet::build::moving::Move;
 use planet::build::sphere::{Point3, Tile, acos, cross, dot, lerp, mul, radius, sphere, sub, tile_at, unit};
 use planet::build::world::{Kind, Pose, Race, Races, Stand, Unit};
-use planet::{Blanket, Camera, Control, Frame, Globe, Vec3, View, between};
+use planet::{Blanket, Camera, Control, Frame, Globe, Home, Vec3, View, between};
 use rules::{Cover, Level, State, TileId, campaign, neighbours};
 
 use super::hud::Zones;
@@ -154,17 +154,22 @@ impl Stage {
     }
 
     pub fn of(state: &State, races: Races) -> Self {
-        Self::covered(Blanket::Snow, state, races)
+        let globe = |stands| Globe::at_home(Home::of(races), state.n, stands, races);
+        Self::shown(globe, state)
     }
 
     /// The same where something else than snow covers the planet.
     fn covered(blanket: Blanket, state: &State, races: Races) -> Self {
+        Self::shown(|stands| Globe::covered(blanket, state.n, stands, races), state)
+    }
+
+    fn shown(globe: impl Fn(Vec<Stand>) -> Globe, state: &State) -> Self {
         let tiles = sphere(state.n);
         let Opening { places, middle } = Opening::of(state, &tiles);
         let mut ids = vec![0; places.len()];
         places.iter().enumerate().for_each(|(id, place)| ids[*place] = id);
         let stands = ids.iter().map(|id| stand(state, *id)).collect();
-        Self::with(Globe::covered(blanket, state.n, stands, races), state.n, places, ids, middle)
+        Self::with(globe(stands), state.n, places, ids, middle)
     }
 
     /// The look of a level that cannot be played yet.
@@ -514,6 +519,7 @@ impl Stage {
         if from >= to {
             return;
         }
+        (picture.palette, picture.sky) = (self.picture.palette, self.picture.sky);
         for (i, row) in self.picture.tones.chunks_exact(self.picture.width).enumerate() {
             let y = y + i as i32;
             if (0..picture.height as i32).contains(&y) {

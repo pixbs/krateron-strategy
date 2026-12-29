@@ -42,7 +42,11 @@ impl Tone {
 }
 
 /// Red, green, blue of each [`Tone`].
-pub const PALETTE: [[u8; 3]; 12] = [
+pub type Palette = [[u8; 3]; 12];
+
+/// That of the planet of ice, and of all that is on no planet. The others have eight tones of their own in the same steps
+/// from dark to light; the four sides never change.
+pub const PALETTE: Palette = [
     [0x0c, 0x0a, 0x1e],
     [0x36, 0x3a, 0x82],
     [0x5f, 0x98, 0xa8],
@@ -63,11 +67,14 @@ pub struct Picture {
     pub width: usize,
     pub height: usize,
     pub tones: Vec<Tone>,
+    pub palette: Palette,
+    /// What stands free stands on this.
+    pub sky: Tone,
 }
 
 impl Picture {
     pub fn new(width: usize, height: usize, tone: Tone) -> Self {
-        Self { width, height, tones: vec![tone; width * height] }
+        Self { width, height, tones: vec![tone; width * height], palette: PALETTE, sky: Tone::Glacier }
     }
 
     /// None outside the picture.
@@ -94,9 +101,15 @@ impl Picture {
     pub fn rgba(&self, out: &mut Vec<u8>) {
         out.clear();
         out.extend(self.tones.iter().flat_map(|tone| {
-            let [r, g, b] = PALETTE[*tone as usize];
+            let [r, g, b] = self.palette[*tone as usize];
             [r, g, b, 255]
         }));
+    }
+
+    /// Letters that stand on the sky, and quieter ones: light where the sky is dark.
+    pub fn ink(&self) -> [Tone; 2] {
+        let [r, g, b] = self.palette[self.sky as usize].map(u32::from);
+        if 2 * r + 7 * g + b < 1150 { [Tone::Snow, Tone::Pale] } else { [Tone::Night, Tone::Shade] }
     }
 
     fn index(&self, x: i32, y: i32) -> Option<usize> {

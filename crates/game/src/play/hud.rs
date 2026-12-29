@@ -578,7 +578,7 @@ impl Hud {
         draw_store(picture, zones, &view.stocks(zones, self.comes));
         if view.runs() {
             let [x, y, ..] = pause(zones);
-            let ink = Paint { ink: Some(Tone::Night), ..Paint::default() };
+            let ink = Paint { ink: Some(picture.ink()[0]), ..Paint::default() };
             zones.sign("pause").draw(picture, x, y, ink);
         }
     }

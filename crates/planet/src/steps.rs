@@ -4,10 +4,11 @@ use std::ops::Range;
 
 use kit::Tone;
 
+use crate::build::chance::{hash, noise3};
 use crate::look::{self, DARK, HOT, JOINTS, LIT, LOOSE, Look, NEAR, OPEN, RIM, SHINES, TOP, WALL, WAY};
 use crate::maths::{mix, sin};
 use crate::sight::Sight;
-use crate::{Colour, Vec3};
+use crate::{Colour, Home, Style, Vec3};
 
 pub const NIGHT: u8 = Colour::Night as u8;
 pub const SHADE: u8 = Colour::Shade as u8;
@@ -154,6 +155,7 @@ pub fn tones(sight: &Sight, looks: &Field<Look>, out: &mut Field<u8>) {
 
 /// Joints between tops, the line where a higher top meets white or bare ground below it, rims.
 pub fn ink(sight: &Sight, looks: &Field<Look>, tones: &Field<u8>, out: &mut Field<u8>) {
+    let style = sight.scene.planet.home.style();
     out.start(looks.width as usize, looks.height as usize, NIGHT);
     for (_, row) in looks.rows() {
         let around = Around::new(&looks.cells, looks.row, &row);
@@ -166,7 +168,7 @@ pub fn ink(sight: &Sight, looks: &Field<Look>, tones: &Field<u8>, out: &mut Fiel
             *out = if l.is == 0 {
                 GLACIER
             } else if l.has(TOP) && !even {
-                ink_top(sight, looks, tones, i)
+                ink_top(sight, &style, looks, tones, i)
             } else {
                 tone & TONE
             };
@@ -174,7 +176,8 @@ pub fn ink(sight: &Sight, looks: &Field<Look>, tones: &Field<u8>, out: &mut Fiel
     }
 }
 
-fn ink_top(sight: &Sight, looks: &Field<Look>, tones: &Field<u8>, i: usize) -> u8 {
+fn ink_top(sight: &Sight, style: &Style, looks: &Field<Look>, tones: &Field<u8>, i: usize) -> u8 {
+    let ground = style.land as u8;
     let (look, up) = (&looks.cells, looks.row);
     let materials = &sight.scene.planet.materials;
     let c = look[i];
@@ -197,9 +200,11 @@ fn ink_top(sight: &Sight, looks: &Field<Look>, tones: &Field<u8>, i: usize) -> u
             }
         }
         let bare = plain == SHADE && materials[c.material()].uncovered();
-        if (plain == SNOW || bare) && step >= if c.has(NEAR) { 0.3 } else { 1.6 } {
+        let open = c.has(OPEN);
+        if (plain == SNOW || plain == ground && open || bare) && step >= if c.has(NEAR) { 0.3 } else { 1.6 } {
             edge = !bare;
-            ink = if c.has(NEAR) && step > 1.6 && !bare { SHADE } else { GLACIER };
+            let [low, high] = if open { style.contact.map(|tone| tone as u8) } else { [GLACIER, SHADE] };
+            ink = if c.has(NEAR) && step > 1.6 && !bare { high } else { low };
         }
     }
 
@@ -231,10 +236,12 @@ fn ink_top(sight: &Sight, looks: &Field<Look>, tones: &Field<u8>, i: usize) -> u
 }
 
 /// Straight roof corners, no single pixels, the sky and the night side. Gives numbers of the palette.
-pub fn finish(sight: &Sight, looks: &Field<Look>, inked: &Field<u8>, out: &mut Field<u8>) {
+pub fn finish(sight: &Sight, looks: &Field<Look>, inked: &Field<u8>, sky: &mut Sky, out: &mut Field<u8>) {
     out.start(looks.width as usize, looks.height as usize, GLACIER);
     let camera = sight.camera;
-    let air = Air::new(sight);
+    let air = Air::new(sight, sky);
+    let style = sight.scene.planet.home.style();
+    let (ground, night) = (style.land as u8, style.night as u8);
     let (half, middle) = (camera.width as f32 * 0.5, camera.height as f32 * 0.5 + camera.shift);
     for (y, row) in looks.rows() {
         let pixels = looks.cells[row.clone()].iter().zip(&inked.cells[row.clone()]);
@@ -249,14 +256,14 @@ pub fn finish(sight: &Sight, looks: &Field<Look>, inked: &Field<u8>, out: &mut F
                 && l.is & (TOP | OPEN) != TOP
                 && ink & EDGE == 0
                 && (ink & TONE != GLACIER || l.is & (WAY | LIT) != 0);
-            let mut c = if calm { ink & TONE } else { straighten(looks, inked, i) };
+            let mut c = if calm { ink & TONE } else { straighten(looks, inked, i, ground) };
             if !tile.day && !l.is_figure() {
                 // from far away the night side is one calm crescent; land that ends there goes a little earlier
                 let (dx, dy) = (x as f32 + 0.5 - half, y as f32 + 0.5 - middle);
                 let ray = (camera.right * dx + camera.up * dy - camera.toward * camera.focal).unit();
-                let least = sight.dusk + if c == SNOW { 0.06 } else { 0. };
+                let least = sight.dusk + if c == ground { 0.06 } else { 0. };
                 if sight.ground(ray).dot(camera.sun) < least {
-                    c = dark(c);
+                    c = dark(c, night);
                 }
             }
             *out = colour(c, tile.owner);
@@ -265,15 +272,15 @@ pub fn finish(sight: &Sight, looks: &Field<Look>, inked: &Field<u8>, out: &mut F
 }
 
 /// The night side is one flat blue. Only the tones of the five races stay darker than it, so that their dark walls show.
-fn dark(tone: u8) -> u8 {
+fn dark(tone: u8, night: u8) -> u8 {
     match tone {
         DUSK => NIGHT,
         STEEL => DUSK,
-        _ => SHADE,
+        _ => night,
     }
 }
 
-fn straighten(looks: &Field<Look>, inked: &Field<u8>, i: usize) -> u8 {
+fn straighten(looks: &Field<Look>, inked: &Field<u8>, i: usize, ground: u8) -> u8 {
     let (look, up) = (&looks.cells, looks.row);
     let tone = |k: usize| inked.cells[k] & TONE;
     let l = look[i];
@@ -296,7 +303,7 @@ fn straighten(looks: &Field<Look>, inked: &Field<u8>, i: usize) -> u8 {
         && roof(i - 2 * up, d)
     {
         // then the line around it runs straight on
-        c = SNOW;
+        c = ground;
     }
     if !l.has(NEAR) {
         if l.way() == WALL && !l.has(SHINES) && u.has(TOP) && d.has(TOP) && (u.high() - d.high()).abs() < 1.3
@@ -334,9 +341,85 @@ fn straighten(looks: &Field<Look>, inked: &Field<u8>, i: usize) -> u8 {
     c
 }
 
+/// The sky behind the planet with cloud and dust: hard shapes that lie still in the picture, so they are found only once.
+#[derive(Default)]
+pub struct Sky {
+    of: Option<(Home, usize, usize)>,
+    /// From the upper left.
+    cells: Vec<u8>,
+    /// The same with what falls right now.
+    now: Vec<u8>,
+}
+
+impl Sky {
+    fn fit(&mut self, home: Home, width: usize, height: usize, time: f32) {
+        self.still(home, width, height);
+        self.now.clone_from(&self.cells);
+        if home == Home::Moor {
+            self.rain(width as i32, height as i32, time);
+        }
+    }
+
+    /// Thin rain that the wind drives to the left. What is far away is only a step darker or lighter than what lies behind
+    /// it; a few long drops are near.
+    fn rain(&mut self, width: i32, height: i32, time: f32) {
+        // from drop to drop aside and down, how long and how fast in pixels
+        for (wide, high, long, fast, seed) in [(9, 44, 7, 84., 157), (31, 92, 14, 150., 147)] {
+            // three down, one to the left; each stripe falls for itself, so that no pattern shows
+            for row in 0..=(width + height / 3) / wide {
+                let speed = fast * (0.85 + 0.3 * hash([row, seed]) as f32);
+                let gone = (time * speed) as i32 + (hash([row, seed + 1]) * f64::from(high)) as i32;
+                for drop in (-long - gone).div_euclid(high)..=(height - gone).div_euclid(high) {
+                    let chance = |k: i32| hash([row, drop, seed + k]);
+                    if chance(2) >= 0.75 {
+                        continue;
+                    }
+                    let aside = row * wide + (chance(3) * f64::from(wide)) as i32;
+                    let from = drop * high + gone;
+                    for down in from..from + long - (chance(4) * f64::from(long) * 0.4) as i32 {
+                        let x = aside - down.div_euclid(3);
+                        if (0..width).contains(&x) && (0..height).contains(&down) {
+                            let cell = &mut self.now[(down * width + x) as usize];
+                            *cell = match *cell {
+                                _ if long > 9 => Colour::Frost,
+                                STEEL => Colour::Shade,
+                                _ => Colour::Steel,
+                            } as u8;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    fn still(&mut self, home: Home, width: usize, height: usize) {
+        if self.of == Some((home, width, height)) {
+            return;
+        }
+        self.of = Some((home, width, height));
+        let style = home.style();
+        let cloud = |x: usize, y: usize, [wide, high]: [f64; 2], seed: i32| {
+            let at = |k: f64| [x as f64 / wide * k, y as f64 / high * k, 0.5];
+            noise3(at(1.), seed) * 0.68 + noise3(at(3.4), seed + 1) * 0.32
+        };
+        let tone = |x: usize, y: usize| {
+            let drifts = match home {
+                // streaks of dust that catch the last light
+                Home::Sand => cloud(x, y, [84., 7.], 141) > 0.64,
+                // torn cloud
+                Home::Moor => cloud(x, y, [64., 13.], 145) > 0.56,
+                _ => false,
+            };
+            (if drifts { style.drift } else { style.sky }) as u8
+        };
+        self.cells =
+            (0..height).flat_map(|y| (0..width).map(move |x| (x, y))).map(|(x, y)| tone(x, y)).collect();
+    }
+}
+
 /// The air is one thin shell: its edge catches the sun as a white line, and where the planet throws its shadow into it, it
 /// is blue. It is measured in the frame of the camera, where rim and sun stand still, so no pixel of it ever flickers.
-struct Air {
+struct Air<'a> {
     width: i32,
     height: i32,
     radius: f32,
@@ -348,10 +431,14 @@ struct Air {
     share: f32,
     /// Beyond the root of it from the middle of the planet there is nothing but sky.
     outside: f32,
+    style: Style,
+    sky: &'a Sky,
 }
 
-impl Air {
-    fn new(sight: &Sight) -> Self {
+impl<'a> Air<'a> {
+    fn new(sight: &Sight, sky: &'a mut Sky) -> Self {
+        let time = if sight.scene.glow { sight.scene.time } else { 0. };
+        sky.fit(sight.scene.planet.home, sight.camera.width, sight.camera.height, time);
         let camera = sight.camera;
         let seen = |v: Vec3| Vec3::new(v.dot(camera.right), v.dot(camera.up), v.dot(camera.toward));
         Self {
@@ -364,6 +451,8 @@ impl Air {
             sun: seen(camera.sun),
             share: mix(0.45, 1., (sight.radius / 98.).min(1.)),
             outside: (sight.radius + 8. + 3. * camera.eye.length() / camera.focal).powi(2),
+            style: sight.scene.planet.home.style(),
+            sky,
         }
     }
 
@@ -388,23 +477,30 @@ impl Air {
         [height - top, height - dark, 1. / (way * -ray.z).max(1.)]
     }
 
+    /// The sky and what the wind drives through it.
+    fn weather(&self, x: i32, y: i32) -> u8 {
+        let down = self.height - 1 - y;
+        self.sky.now[(down * self.width + x) as usize]
+    }
+
     fn tone(&self, x: i32, y: i32) -> u8 {
+        let sky = self.weather(x, y);
         // nothing of the air lies eight units and three pixels above the ground
         let ray = self.ray(x, y);
         let way = self.eye.dot(ray);
         if self.eye.dot(self.eye) * ray.dot(ray) - way * way > self.outside * ray.dot(ray) {
-            return GLACIER;
+            return sky;
         }
         let [air, shadow, near] = self.over(x, y);
         let scale = self.focal * near;
         if shadow < 0. {
-            return SHADE;
+            return self.style.night as u8;
         }
         if air <= 0. || air * scale > 2. || (shadow - air) * scale < 2. {
-            return GLACIER;
+            return sky;
         }
         let beside = [(x - 1, y), (x + 1, y), (x, y + 1), (x, y - 1)];
-        if beside.iter().any(|(x, y)| self.over(*x, *y)[0] <= 0.) { SNOW } else { GLACIER }
+        if beside.iter().any(|(x, y)| self.over(*x, *y)[0] <= 0.) { self.style.rim as u8 } else { sky }
     }
 }
 
@@ -426,7 +522,7 @@ mod tests {
         ];
         for (painted, shown) in new {
             assert!((0..5).all(|owner| colour(painted as u8, owner) == shown as u8), "{shown:?}");
-            assert!(light(dark(painted as u8)) < light(shown as u8), "{shown:?} at night");
+            assert!(light(dark(painted as u8, SHADE)) < light(shown as u8), "{shown:?} at night");
         }
     }
 }

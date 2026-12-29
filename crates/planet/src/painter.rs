@@ -1,12 +1,12 @@
 use kit::{Picture, Tone};
 
-use crate::Scene;
 use crate::lines::Canvas;
 use crate::look::{self, Look, Plane};
 use crate::shadow::ShadowMap;
 use crate::sight::Sight;
 use crate::solid::Solids;
-use crate::steps::{self, Field};
+use crate::steps::{self, Field, Sky};
+use crate::{Scene, Style};
 
 /// What is new in a scene since the last one.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -30,6 +30,7 @@ pub struct Painter {
     tones: Field<u8>,
     inked: Field<u8>,
     colours: Field<u8>,
+    sky: Sky,
     /// The pixels of what stands upright and the tile of each, the nearest last.
     stood: Vec<(usize, u16)>,
 }
@@ -60,7 +61,7 @@ impl Painter {
         done("tones");
         steps::ink(&sight, &self.looks, &self.tones, &mut self.inked);
         done("ink");
-        steps::finish(&sight, &self.looks, &self.inked, &mut self.colours);
+        steps::finish(&sight, &self.looks, &self.inked, &mut self.sky, &mut self.colours);
         done("finish");
 
         self.stood.clear();
@@ -84,7 +85,7 @@ impl Painter {
             canvas.heads(&sight, &mesh.heads);
         }
         done("lines");
-        self.colours.picture()
+        self.colours.picture(&scene.planet.home.style())
     }
 
     /// The tile whose ground or building the last picture shows at a pixel, counted from the upper left; none for the sky.
@@ -107,9 +108,10 @@ impl Painter {
 }
 
 impl Field<u8> {
-    fn picture(&self) -> Picture {
+    fn picture(&self, style: &Style) -> Picture {
         let (width, height) = (self.width as usize, self.height as usize);
-        let mut picture = Picture::new(width, height, Tone::Night);
+        let sky = steps::tone(style.sky as u8);
+        let mut picture = Picture { palette: style.palette, sky, ..Picture::new(width, height, Tone::Night) };
         for (y, row) in picture.tones.chunks_exact_mut(width).enumerate() {
             let from = self.at(0, self.height - 1 - y as i32);
             for (tone, colour) in row.iter_mut().zip(&self.cells[from..from + width]) {

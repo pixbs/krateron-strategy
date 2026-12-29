@@ -1,8 +1,14 @@
 //! From the state of a game to meshes. One file for each builder; `docs/engine.md` says what they owe the painter.
 
 pub mod acts;
+mod caps;
 pub mod chance;
 pub mod city;
+mod contour;
+mod crust;
+mod dunes;
+mod flow;
+pub mod homes;
 pub mod land;
 pub mod lift;
 pub mod marks;
@@ -11,14 +17,17 @@ pub mod mesh;
 pub mod moving;
 pub mod net;
 pub mod panels;
+mod pearl;
 mod plans;
 pub mod run;
 pub mod sea;
 pub mod sphere;
 pub mod spires;
+mod storm;
 pub mod ticks;
 pub mod tower;
 pub mod units;
+mod wind;
 pub mod world;
 
 use acts::{Acts, Stance};
@@ -28,10 +37,12 @@ use mesh::{Maker, Top};
 use moving::{Built, Move};
 use net::Net;
 use sphere::{Point3, SEA, inset, mul};
+use storm::{Meadow, Rollers};
 use world::{Kind, Races, Stand, World, small};
 
 use crate::{
-    Blanket, Camera, Control, Detail, Frame, Fresh, Joints, Mesh, Only, Painter, Planet, Scene, Vec3, View,
+    Blanket, Camera, Control, Detail, Frame, Fresh, Home, Joints, Mesh, Only, Painter, Planet, Scene, Vec3,
+    View,
 };
 
 /// A planet with all that stands on it and the picture of it. Builds and keeps the three layers.
@@ -57,6 +68,10 @@ pub struct Globe {
     top: Maker,
     /// Pixels per unit for which the top was built; none if it has to be built anew.
     scale: Option<f32>,
+    /// None but on the planet of the tether, and for which second they were drawn.
+    rollers: Rollers,
+    meadow: Meadow,
+    rolled: Option<f32>,
     painter: Painter,
     detail: Detail,
     /// Seconds until the tiles that a tap takes stand all the way up; none if they do.
@@ -91,11 +106,23 @@ impl Globe {
 
     /// The same where something else lies on the ground and the buildings.
     pub fn covered(blanket: Blanket, n: usize, stands: Vec<Stand>, races: Races) -> Self {
-        let world = World { blanket, ..World::of(n, &stands, races) };
+        Self::laid(blanket, Home::Ice, n, stands, races)
+    }
+
+    /// The same on the planet of another race.
+    pub fn at_home(home: Home, n: usize, stands: Vec<Stand>, races: Races) -> Self {
+        Self::laid(if home == Home::Ice { Blanket::Snow } else { Blanket::Nothing }, home, n, stands, races)
+    }
+
+    fn laid(blanket: Blanket, home: Home, n: usize, stands: Vec<Stand>, races: Races) -> Self {
+        let world = World { blanket, home, ..World::of(n, &stands, races) };
         let mut sea = Maker::default();
-        let ice = sea::sea(&world, &mut sea);
+        let ice = if home == Home::Ice { sea::sea(&world, &mut sea) } else { homes::water(&world, &mut sea) };
         let mut globe = Self::empty(world, ice);
         globe.sea = sea;
+        if home == Home::Moor {
+            globe.rollers = Rollers::new(&globe.world);
+        }
         (globe.stands, globe.races) = (stands, races);
         globe.lay();
         globe
@@ -142,6 +169,9 @@ impl Globe {
             sea: Maker::default(),
             top: Maker::default(),
             scale: None,
+            rollers: Rollers::default(),
+            meadow: Meadow::default(),
+            rolled: None,
             painter: Painter::default(),
             rising: None,
             changed: false,
@@ -180,8 +210,8 @@ impl Globe {
         (self.stands, self.marks, self.moves, self.scale) = (stands, marks, moves, None);
         self.passing = passing;
         if !same {
-            let blanket = self.world.blanket;
-            self.world = World { blanket, ..World::of(self.world.n, &self.stands, self.races) };
+            let (blanket, home) = (self.world.blanket, self.world.home);
+            self.world = World { blanket, home, ..World::of(self.world.n, &self.stands, self.races) };
             self.planet = self.world.planet(&self.ice);
             self.lay();
         }
@@ -241,13 +271,24 @@ impl Globe {
         }
         let (world, maker) = (&self.world, &mut self.ground);
         maker.clear();
-        land::land(world, maker);
+        if world.home == Home::Ice {
+            land::land(world, maker)
+        } else {
+            homes::land(world, maker)
+        }
+        if world.home == Home::Moor {
+            self.meadow = Meadow::new(world, maker);
+        }
         ticks::ticks(world, maker);
         self.built = Built::begin(&maker.mesh);
+        let before = maker.mesh.lines.len();
         city::build(world, maker);
         panels::panels(world, maker);
         spires::spires(world, maker);
         tower::towers(world, maker);
+        for line in &mut maker.mesh.lines[before..] {
+            line.colour = world.home.house(line.colour);
+        }
         self.built.end(&maker.mesh);
         net::build(world, maker);
         units::settle(&mut self.world, &self.ground.mesh);
@@ -264,13 +305,17 @@ impl Globe {
             && self.scale == Some(camera.scale)
             && self.camera.as_ref() == Some(&camera);
         let stances = self.acts.stances(&self.world, (!still).then_some(time));
-        let fresh = match (same, stances == self.stances) {
+        // the sea stands still where nothing moves
+        let rolled = (!self.rollers.is_empty()).then_some(if glow { time } else { 0. });
+        let calm = stances == self.stances && rolled == self.rolled;
+        let fresh = match (same, calm) {
             (false, _) => Fresh::All,
             (true, false) => Fresh::Figures,
             (true, true) => Fresh::Glow,
         };
-        if self.scale != Some(camera.scale) || stances != self.stances {
+        if self.scale != Some(camera.scale) || !calm || rolled.is_some() && !same {
             self.stances = stances;
+            self.rolled = rolled;
             self.scale = Some(camera.scale);
             self.top.clear();
             let claimed = |step: &Move| if let Move::Claim { at, .. } = step { Some(*at) } else { None };
@@ -278,7 +323,14 @@ impl Globe {
             marks(&self.world, &mut self.top, &self.marks, camera.scale.into(), &open);
             moving::top(&self.world, &mut self.top, &self.moves);
             units::squads(&self.world, &mut self.top, &self.stances);
+            let seen = [camera.toward.x, camera.toward.y, camera.toward.z].map(f64::from);
+            if let Some(time) = rolled {
+                self.meadow.draw(&self.world, &mut self.top, time.into(), seen);
+            }
             lift::lift(&mut self.top.mesh, &self.planet.tiles);
+            if let Some(time) = rolled {
+                self.rollers.draw(&self.world, &mut self.top, time.into(), seen);
+            }
         }
         let camera = self.camera.insert(camera);
         let layers = [self.moved.as_ref().unwrap_or(&self.ground.mesh), &self.sea.mesh, &self.top.mesh];

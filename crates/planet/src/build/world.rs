@@ -1,10 +1,10 @@
 //! What stands on which tile, and what belongs together: zones, realms, borders.
 
 use super::chance::hash;
-use super::materials::materials;
+use super::materials::homely;
 use super::sphere::{Ground, Point3, SEA, Tile, acos, add, dot, mul, sphere, unit};
 use super::units::Feet;
-use crate::{Blanket, Border, Planet, Vec3};
+use crate::{Blanket, Border, Home, Planet, Vec3};
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Kind {
@@ -131,6 +131,7 @@ pub struct World {
     pub sites: Vec<Site>,
     pub zones: Vec<Zone>,
     pub blanket: Blanket,
+    pub home: Home,
 }
 
 /// How many layouts of a drill there are.
@@ -167,6 +168,7 @@ impl World {
             sites,
             zones: Vec::new(),
             blanket: Blanket::Snow,
+            home: Home::Ice,
         };
         world.vary();
         world.join();
@@ -269,12 +271,14 @@ impl World {
             mid: small(mul(t.ground.up, self.radius + self.level(t.id))),
             owner: self.sites[t.id].side,
             raised: 0.,
+            wood: self.home != Home::Ice && self.sites[t.id].kind == Kind::Spires,
         };
         Planet {
+            home: self.home,
             radius: self.radius as f32,
             tiles: self.tiles.iter().map(tile).collect(),
             borders: self.borders(ice),
-            materials: materials().into_iter().map(|m| m.under(self.blanket)).collect(),
+            materials: homely(self.home, self.blanket),
         }
     }
 

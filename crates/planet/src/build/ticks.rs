@@ -3,7 +3,7 @@
 use super::mesh::{Maker, Stroke};
 use super::sphere::{length, lerp, sub};
 use super::world::{Kind, Race, World};
-use crate::{Colour, Only};
+use crate::Only;
 
 /// Units along the border, and above the snow.
 const LONG: f64 = 2.6;
@@ -14,7 +14,7 @@ pub fn ticks(world: &World, maker: &mut Maker) {
     let white = |id: usize| !matches!(world.sites[id].kind, Kind::Sea | Kind::Spires);
     let side = |id: usize| world.sites[id].side;
     let look = Stroke {
-        colour: Colour::Glacier,
+        colour: world.home.style().tick,
         only: Only::Near,
         wall: Some([0., 0., 1.]),
         hide: 1.2,

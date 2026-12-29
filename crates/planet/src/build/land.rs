@@ -50,7 +50,7 @@ pub fn land(world: &World, maker: &mut Maker) {
     bare.fields(maker);
 }
 
-fn wet(world: &World, id: usize) -> bool {
+pub(super) fn wet(world: &World, id: usize) -> bool {
     world.sites[id].kind == Kind::Sea
 }
 
@@ -66,12 +66,12 @@ fn one_of(chance: &mut Random, list: &[f64]) -> f64 {
 }
 
 /// The side from corner k to the next.
-fn side(tile: &Tile, k: usize) -> (Point2, Point2) {
+pub(super) fn side(tile: &Tile, k: usize) -> (Point2, Point2) {
     (tile.outline[k], tile.outline[(k + 1) % tile.outline.len()])
 }
 
 /// How far a side with this direction, land to its left, looks to the right of the viewer, who always looks north.
-fn right([x, y]: Point2) -> f64 {
+pub(super) fn right([x, y]: Point2) -> f64 {
     y * 3_f64.sqrt() / 2. - x * 0.5
 }
 
@@ -294,11 +294,14 @@ struct Bare<'a> {
     used: Vec<Point3>,
 }
 
+/// Land with nothing on it, not even the light of an owner.
+pub(super) fn open(world: &World, id: usize) -> bool {
+    world.sites[id].kind == Kind::Empty && world.sites[id].gates.is_empty()
+}
+
 impl<'a> Bare<'a> {
-    /// Land with nothing on it, not even the light of an owner.
     fn open(&self, id: usize) -> bool {
-        let site = &self.world.sites[id];
-        site.kind == Kind::Empty && site.gates.is_empty()
+        open(self.world, id)
     }
 
     fn tiles(&self) -> Vec<&'a Tile> {

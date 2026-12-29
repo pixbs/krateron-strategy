@@ -245,6 +245,9 @@ fn paint_face(sight: &Sight, sun: &ShadowMap, face: &Face, height: f32) -> Look 
     if m.sways && way == 0 && sight.scene.glow && sinks(mid, face.number, sight.scene.time) {
         tone_ = m.walls[0] as u16;
     }
+    if m.part == Part::Flow && sight.scene.glow && !hot(face.number, sight.scene.time) {
+        tone_ = m.walls[0] as u16;
+    }
     if m.needle && m.top[0] == Colour::Snow {
         let needle = Needle::new(sight, face, tile);
         let least = if tile.near { mix(3., 9., smooth(0.45, 0.12, needle.steep)) } else { 9. };
@@ -322,6 +325,12 @@ fn most_lit(sun: &ShadowMap, mid: Vec3, normal: Vec3) -> bool {
 fn looks_right(right: Vec3, normal: Vec3, side: Vec3, up: Vec3, mid: Vec3) -> bool {
     let turned = normal.dot(side) + 0.3 * normal.dot(right) - 0.1;
     if turned.abs() < 0.32 { floor(mid.dot(up.cross(normal)) / 2.) & 1 != 0 } else { turned > 0. }
+}
+
+/// Whether the hottest lava is just at this place of a river, whose faces are numbered one after the other: some fourteen
+/// glow, then eight do not, and that runs along the river.
+fn hot(number: u16, time: f32) -> bool {
+    fract(f32::from(number) * 0.045 - time * 0.1) < 0.64
 }
 
 /// A few long waves travel slowly over the planet; where one is highest, some of the plates sink.

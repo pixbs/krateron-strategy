@@ -120,7 +120,7 @@ impl ShadowMap {
             })
             .collect();
         let thrown = |run: &&Run| {
-            run.figure == figures && throws[run.tile] && !run.only.hides(sight.tiles[run.tile].near)
+            run.moves == figures && throws[run.tile] && !run.only.hides(sight.tiles[run.tile].near)
         };
         let runs = mesh.runs(&sight.scene.planet.materials).iter().filter(thrown);
         for face in runs.flat_map(|run| &mesh.faces[run.first..][..run.count]) {

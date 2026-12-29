@@ -6,7 +6,7 @@ use crate::scene::Part;
 use crate::sight::Sight;
 use crate::solid::Figure;
 use crate::steps::{Field, GLACIER, NIGHT, SHADE, SNOW, TONE, colour};
-use crate::{Colour, Head, Line, State, Vec3};
+use crate::{Colour, Head, Line, State, Style, Vec3};
 
 /// What the lines are drawn over.
 pub struct Canvas<'a> {
@@ -46,6 +46,7 @@ impl Canvas<'_> {
     /// comes near it gets thinner: every other pixel goes, then every other one of the rest, from the corners inwards.
     pub fn net(&mut self, sight: &Sight) {
         let camera = sight.camera;
+        let style = sight.scene.planet.home.style();
         for border in &sight.scene.planet.borders {
             let [one, two] = border.tiles.map(|t| &sight.tiles[usize::from(t)]);
             // at the rim the lines would lie on each other
@@ -68,14 +69,14 @@ impl Canvas<'_> {
                 let k = if steep { p.y - mid[1] } else { p.x - mid[0] };
                 let turn = if k & 1 != 0 { 2. } else { f32::from(u8::from(k & 3 != 0)) };
                 if camera.net >= 1. || 1. - p.values[1].abs() < 3. * camera.net - turn {
-                    self.net_pixel(p.x, p.y, border.sea);
+                    self.net_pixel(p.x, p.y, border.sea, &style);
                 }
             }
         }
     }
 
     /// Only on open ground: snow, water, flat ice; not on pans and roofs.
-    fn net_pixel(&mut self, x: i32, y: i32, sea: bool) {
+    fn net_pixel(&mut self, x: i32, y: i32, sea: bool, style: &Style) {
         if !self.looks.holds(x, y) {
             return;
         }
@@ -84,7 +85,15 @@ impl Canvas<'_> {
         if l.is == 0 || l.is & (RIM | WAY) != 0 || l.high() > 0.1 || (l.high() < -1.) != sea {
             return;
         }
-        self.out.cells[i] = match self.inked.cells[i] & TONE {
+        let tone = self.inked.cells[i] & TONE;
+        if !style.ice {
+            let [land, water] = style.net.map(|tone| tone as u8);
+            if sea || tone == style.land as u8 {
+                self.out.cells[i] = if sea { water } else { land };
+            }
+            return;
+        }
+        self.out.cells[i] = match tone {
             SHADE if !sea => return, // a black line would tie a tower to its shadow
             SHADE => NIGHT,
             SNOW => GLACIER,
@@ -242,9 +251,10 @@ impl Canvas<'_> {
                 let i = self.near.at(x, y);
                 // he looks out between the needles of his own tile
                 let look = self.looks.cells[i];
+                let planet = sight.scene.planet;
                 let needle = look.is != 0
                     && look.tile() == usize::from(head.tile)
-                    && sight.scene.planet.materials[look.material()].needle;
+                    && (planet.tiles[look.tile()].wood || planet.materials[look.material()].needle);
                 if needle || near >= self.near.cells[i] {
                     self.out.cells[i] = if on { line } else { plain };
                     self.stood.push((i, head.tile));

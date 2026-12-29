@@ -20,6 +20,7 @@ The first planet was a web page, `art/planet-js`, plain JavaScript with WebGL2. 
 | `raster`, `solid` | Triangles; which face each pixel shows; needles, figures of a squad |
 | `shadow`, `look` | The view of the sun; the tone of each face that is seen |
 | `steps`, `lines` | Tones, ink, finish, air, night; the thin grid of tiles, lines, windows, the heads of figures |
+| `home` | What a planet is like: its eight tones, its ground, its sky. `Home::of` finds it by the races that meet there |
 | `maths` | Own `sin`, `cos`, `power`, `hash`: those of the system differ from machine to machine |
 
 ## The builders, one issue each
@@ -33,11 +34,15 @@ The first planet was a web page, `art/planet-js`, plain JavaScript with WebGL2. 
 - Normals: each part rounded to 1/127, or some faces change at a limit.
 - `number`: tops of one height with different numbers get a joint between them. Pieces of one top on two tiles share a number. For a needle it is place in the bundle << 8 | distance to the snow behind.
 - A border stands once for each pair of tiles: same level, not one zone, not spires beside open ground, not ice beside water.
-- 64 materials and 1,024 tiles at most.
+- 1,024 tiles and 255 materials at most. A pixel keeps the number of its material only below 64. What comes later in the table gets 0 there, so it may have no joint, no rim, no mast and no needle. All that lies on the home planets stands there, from `OfNight` on.
 - Twelve tones: `Colour` has four of basalt, the owner's, and dusk, steel, pale, frost. The last four only on buildings of the five races, and frost on the clear ice of the land: all other ground, spires, units and basalt keep theirs. On the night side dusk turns `night`, steel turns `dusk`, all others `shade`.
+- On another planet than that of ice the eight tones that belong to no side have other colours, `Picture::palette`, and the sky another tone, `Picture::sky`. The painter knows tones only. What it must know about a planet is in `Style`, `home.rs`: ask there, never for the name of a planet.
+- Dusk, steel, pale and frost stand on the ground and the woods of those planets too. `Home::house` gives a house the next tone where the ground has its own.
 - A tone takes four bits in `Look::is` and in the steps, so sixteen is the most. `Look::is` has no bit left.
 - A face with `Part::Figure` belongs to a figure of a squad, `mid` is the place of its feet. The painter moves the figure by whole pixels, makes it larger from far away, leaves out what looks away and asks once whether it stands in the shade. Nothing changes its pixels later, on the night side neither. In `Look::is` it is `LOOSE` and `JOINTS` together.
 - `units::squad` says where the three figures of a tile stand: tables for each house and tower, on panels and in spires `units::settle` moves each to the nearest free place. A new house or layout needs its line there; `tests/units.rs` fails if one stands in a wall or a wall hides its head.
+- Woods, waves and grass that move are `Part::Wave`: they go into the top layer and are drawn anew at each beat, 12 a second, while ground and shadows are copied. They throw no shadow. `build::storm` keeps them ready and only pushes them along.
+- A needle is drawn flat, and all of it is as near as its foot. So of two that cross one stands before the other as a whole. With the true depth thick ones cut into each other, and that flickers while the planet turns. Its width comes from the zoom, never from its own distance, and only its foot stands on a whole pixel.
 - `build::acts` moves the figures: `Act::row` is the table of what they do and for how long, `Stance` says where each part is at one moment.
 - What a tile carries stays within 14 units of its middle, seen from above, or it may vanish at the edge of the picture.
 - Only ids of tiles cross between rules and planet, never the number of an edge: the order of neighbours differs.
@@ -46,7 +51,8 @@ The first planet was a web page, `art/planet-js`, plain JavaScript with WebGL2. 
 
 - `crates/planet/tests/scenes`: what stands on four planets (`n.state`), how the original built them (`n.mesh`), and ten views of them (`n-name.view`) with their pictures.
 - A builder's faces, compared by material with the list in `n.mesh`: same order, 1e-3 units apart at most.
-- One builder at a time in place of the file's faces: the pictures stay within .05 %. Without any shadow at all only .16 to .57 % differ, so a softer limit proves nothing.
+- One builder at a time in place of the file's faces: the pictures stay within .05 %. Where a needle stands, and a pixel around it, the tests do not compare: needles are thicker now than in the original, `load::differ`. Without any shadow at all only .16 to .57 % differ, so a softer limit proves nothing.
+- The home planets of the five races have no original. They are looked at: `art/source/home-planets/README.md`, with the tools for it.
 - More scenes: `node art/planet-js/dump/dump.mjs <folder>`.
 - The original in a browser: serve `art/planet-js`, open `?demo=2`, 3, 4 or 6. It has no units.
 

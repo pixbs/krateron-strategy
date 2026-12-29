@@ -2,7 +2,7 @@
 
 use super::world::Race;
 use crate::Colour::{Dusk, Frost, Glacier, Night, Owner, Pale, Shade, Snow, Steel};
-use crate::{Colour, Material, Part};
+use crate::{Blanket, Colour, Home, Material, Part};
 
 /// A wall that looks left, a wall that looks right, a top in the shade, a top in the light.
 const fn tones(left: Colour, right: Colour, dark: Colour, lit: Colour) -> Material {
@@ -44,6 +44,10 @@ const fn house(left: Colour, right: Colour, dark: Colour, lit: Colour) -> Materi
 /// Snow lies on it. `bare` is its top without.
 const fn covered(bare: Colour, material: Material) -> Material {
     Material { bare: Some(bare), ..material }
+}
+
+const fn wave(colour: Colour) -> Material {
+    Material { part: Part::Wave, ghost: true, ..loose(colour) }
 }
 
 const fn figure(material: Material) -> Material {
@@ -193,4 +197,98 @@ table! {
     Shield: figure(Material { ghost: true, ..all(Snow) }),
     /// Coat, spear and shield while he is only light.
     Blaze: figure(shines(Owner)),
+    // What lies on the planets of the five races, one tone from every side.
+    OfNight: loose(Night),
+    OfDusk: loose(Dusk),
+    OfShade: loose(Shade),
+    OfSteel: loose(Steel),
+    OfGlacier: loose(Glacier),
+    OfPale: loose(Pale),
+    OfFrost: loose(Frost),
+    OfSnow: loose(Snow),
+    /// Thin crust: now and then it sinks into the glow.
+    Melting: Material { sways: true, ..house(Glacier, Glacier, Dusk, Dusk) },
+    /// The hottest of the lava. It runs along its river.
+    Molten: Material { part: Part::Flow, ..house(Glacier, Glacier, Frost, Frost) },
+    /// Glass: black to the left, lit to the right, from wherever one looks.
+    Glass: house(Night, Steel, Shade, Steel),
+    /// The largest pieces.
+    Gleam: house(Night, Pale, Steel, Snow),
+    // The parts of a wave that moves.
+    WaveNight: wave(Night),
+    WaveShade: wave(Shade),
+    WaveSteel: wave(Steel),
+    WaveSnow: wave(Snow),
+    /// Grass and leaves that the wind moves.
+    WaveDusk: wave(Dusk),
+    WavePale: wave(Pale),
+    WaveGlacier: wave(Glacier),
+    WaveFrost: wave(Frost),
+}
+
+/// The same table for a home: a few places in it hold the ground, the water and the shores of the planet.
+pub fn homely(home: Home, blanket: Blanket) -> Vec<Material> {
+    let style = home.style();
+    if home == Home::Ice {
+        return materials().into_iter().map(|m| m.under(blanket)).collect();
+    }
+    let house = |pair: [Colour; 2]| pair.map(|tone| home.house(tone));
+    let of_here = |m: Material| {
+        // snow lies on basalt only, a house of the other races has its own tone
+        let m = if m.bare == Some(Shade) { m } else { m.under(Blanket::Nothing) };
+        Material {
+            walls: house(m.walls),
+            top: house(m.top),
+            joint: house(m.joint),
+            rim: if m.shines { m.rim } else { house(m.rim) },
+            ..m
+        }
+    };
+    let own = Stuff::OfNight.place()..=Stuff::WaveFrost.place();
+    let mut all: Vec<Material> = (0..)
+        .zip(materials())
+        .map(|(place, m)| match m.part {
+            _ if own.contains(&place) => m,
+            Part::Figure => figure_on(home, m),
+            _ => of_here(m),
+        })
+        .collect();
+    let mut set = |stuff: Stuff, material: Material| all[usize::from(stuff.place())] = material;
+    // flat things that take a cast shadow
+    let flat =
+        |lit, dark| Material { soft: true, joint: [dark; 2], bare: None, ..tones(Night, dark, dark, lit) };
+    // three kinds of what lies on the ground, the floor of a wood, the water
+    let ([first, second, third], floor, water) = match home {
+        Home::Ice | Home::Pearl => ([Frost, Glacier, Pale], Night, Night),
+        Home::Moss => ([Glacier, Shade, Steel], Dusk, Night),
+        Home::Lava => ([Shade, Dusk, Steel], Dusk, Glacier),
+        Home::Sand => ([Snow, Shade, Steel], Dusk, Shade),
+        Home::Moor => ([Frost, Dusk, Glacier], Shade, Dusk),
+    };
+    set(Stuff::Ice, flat(style.land, style.shade));
+    set(Stuff::Clear, flat(first, style.shade));
+    set(Stuff::LandCrust, flat(second, second));
+    set(Stuff::Thin, flat(third, style.shade));
+    set(Stuff::Bare, all_of(floor));
+    set(Stuff::Deep, flat(water, water));
+    set(Stuff::Plate, Material { joint: [style.net[1]; 2], ..all_of(water) });
+    all
+}
+
+/// A figure keeps its tones, but on black lava a black one would be gone, and wine is no tone for its armour.
+fn figure_on(home: Home, m: Material) -> Material {
+    let on = |pair: [Colour; 2]| {
+        pair.map(|tone| match (home, tone) {
+            (Home::Lava, Night) => Shade,
+            (Home::Lava, Shade) => Steel,
+            (Home::Lava, Glacier) => Pale,
+            _ => tone,
+        })
+    };
+    Material { walls: on(m.walls), top: on(m.top), ..m }
+}
+
+/// A top that keeps its tone in the shade.
+const fn all_of(colour: Colour) -> Material {
+    all(colour)
 }

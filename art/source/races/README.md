@@ -9,6 +9,7 @@ White shell, saucer monument, stealth keep, desert fortress, tether. Each has a 
 | The same patch from far away, nothing left out | `look/far.png` |
 | Without snow on grass, black rock and sand | `look/ground.png` |
 | All of it to turn and tilt | `page/index.html` over a local server |
+| The planet of each race | `../home-planets/README.md` |
 
 Where this text and the pictures disagree, the pictures win.
 
@@ -28,7 +29,7 @@ Light in a building is the side's colour, never white or warm. One main line of 
 
 ## Snow is a layer of its own
 
-A race may stand on grass, rock or sand later. So snow is never what makes a shape readable.
+A race stands on moss, lava, sand or a moor too. So snow is never what makes a shape readable.
 
 - Snow is every top whose tone in the light is `snow`, and every face of the plain tone `snow`. Lines and windows in that tone are paint and stay.
 - Without snow such a top has the tone of the race: `BARE` in `patch.py`. Frost for shell and saucer, pale for fortress and tether, shade for keep.

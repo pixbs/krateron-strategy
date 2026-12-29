@@ -3,7 +3,7 @@
 
 use std::sync::OnceLock;
 
-use crate::{Camera, Detail, Vec3};
+use crate::{Camera, Detail, Home, Vec3};
 
 /// What a builder paints with: the four tones of basalt, the colour of the side that owns the tile, or the four tones of
 /// the five races. The number of a tone is its place in the palette.
@@ -48,6 +48,10 @@ pub enum Part {
     Seal,
     /// A figure of a squad: it moves by whole pixels and is lit as one. `mid` of its faces is the place of its feet.
     Figure,
+    /// Of a wave that runs over the sea: like a figure it is drawn after all that stands still.
+    Wave,
+    /// Of hot lava: the hottest runs along it, by the numbers of its faces.
+    Flow,
 }
 
 /// How a face is painted. Where there are two colours, the first is for the light and the second for the shade.
@@ -249,6 +253,8 @@ pub(crate) struct Run {
     pub tall: f32,
     /// They belong to a figure of a squad.
     pub figure: bool,
+    /// They move while the rest stands still: figures and waves.
+    pub moves: bool,
 }
 
 /// The runs of a mesh, found when it is first drawn: a picture steps over all it does not show. A copy finds its own, as
@@ -275,8 +281,11 @@ pub struct Mesh {
 
 impl Mesh {
     pub(crate) fn runs(&self, materials: &[Material]) -> &[Run] {
-        let figure = |face: &Face| materials[usize::from(face.material)].part == Part::Figure;
-        let key = |face: &Face| (face.tile, face.only, figure(face));
+        let part = |face: &Face| match materials[usize::from(face.material)].part {
+            part @ (Part::Figure | Part::Wave) => part,
+            _ => Part::Plain,
+        };
+        let key = |face: &Face| (face.tile, face.only, part(face));
         self.runs.0.get_or_init(|| {
             let mut first = 0;
             let run = |faces: &[Face]| {
@@ -291,7 +300,8 @@ impl Mesh {
                     first: first - faces.len(),
                     count: faces.len(),
                     tall,
-                    figure: figure(&faces[0]),
+                    figure: part(&faces[0]) == Part::Figure,
+                    moves: part(&faces[0]) != Part::Plain,
                 }
             };
             self.faces.chunk_by(|a, b| key(a) == key(b)).map(run).collect()
@@ -308,6 +318,8 @@ pub struct Tile {
     pub owner: u8,
     /// So much higher than usual it stands, with all that it carries.
     pub raised: f32,
+    /// What stands on it is a wood without needles, of another planet than that of ice: a head looks out of that, too.
+    pub wood: bool,
 }
 
 /// Between two tiles, a line seen from far away.
@@ -320,11 +332,12 @@ pub struct Border {
 
 #[derive(Clone, Debug)]
 pub struct Planet {
+    pub home: Home,
     pub radius: f32,
     /// At most 1024: a pixel keeps its tile in ten bits.
     pub tiles: Vec<Tile>,
     pub borders: Vec<Border>,
-    /// At most 64, for the same reason.
+    /// At most 255. A pixel keeps the number of its material only below 64: whoever asks it for a later one gets 0.
     pub materials: Vec<Material>,
 }
 

@@ -21,10 +21,30 @@ pub struct Shot {
     pub tones: Vec<u8>,
 }
 
-/// Per cent of the pixels that may differ from a picture of the original. Close up its needles are thinner than ours.
+/// Per cent of the pixels that may differ from a picture of the original.
 /// Without any shadow a picture differs by .16 to .57, so 1 would prove nothing.
 pub fn limit(view: &str) -> f64 {
     if view.ends_with("close") { 0.15 } else { 0.05 }
+}
+
+/// Per cent of the pixels of our picture of a scene that differ from the original. Where our needles stand, and a
+/// pixel around them, they do not count: those are thicker by now, only their faces are still the same.
+pub fn differ(scene: &Scene, ours: &[kit::Tone], theirs: &[u8]) -> f64 {
+    // a tone that nothing on ice has shows where they stand
+    let mut planet = scene.planet.clone();
+    for material in planet.materials.iter_mut().filter(|material| material.needle) {
+        (material.walls, material.top) = ([Colour::Dusk; 2], [Colour::Dusk; 2]);
+    }
+    let marked = Painter::default().draw(&Scene { planet: &planet, ..*scene });
+    let wide = marked.width;
+    let needle = |i: usize| {
+        let around =
+            [i.wrapping_sub(wide), i, i + wide].into_iter().flat_map(|i| [i.wrapping_sub(1), i, i + 1]);
+        around.filter_map(|i| marked.tones.get(i)).any(|tone| *tone == kit::Tone::Dusk)
+    };
+    let all = ours.iter().zip(theirs).enumerate();
+    let count = all.filter(|(i, (a, b))| **a as u8 != **b && !needle(*i)).count();
+    100. * count as f64 / theirs.len() as f64
 }
 
 struct Bytes<'a>(&'a [u8]);
@@ -104,14 +124,15 @@ pub fn world(file: &[u8]) -> World {
     let [tiles, materials, borders] = [b.u16(), b.u16(), b.u16()].map(usize::from);
     let mut all = vec![material(&mut Bytes(&[0; 6]))]; // the original counts them from 1
     all.extend(b.list(materials, material));
-    let tiles = b.list(tiles, |b| Tile { up: b.vec3(), mid: b.vec3(), owner: b.u8(), raised: 0. });
+    let tiles =
+        b.list(tiles, |b| Tile { up: b.vec3(), mid: b.vec3(), owner: b.u8(), raised: 0., wood: false });
     let borders = b.list(borders, |b| Border {
         ends: [b.vec3(), b.vec3()],
         tiles: [b.u16(), b.u16()],
         sea: b.u8() != 0,
     });
     let layers = std::array::from_fn(|_| mesh(&mut b));
-    World { planet: Planet { radius, tiles, borders, materials: all }, layers }
+    World { planet: Planet { home: Home::Ice, radius, tiles, borders, materials: all }, layers }
 }
 
 fn material(b: &mut Bytes) -> Material {

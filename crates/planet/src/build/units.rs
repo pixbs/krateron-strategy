@@ -13,7 +13,7 @@ use super::mesh::{Maker, Top};
 use super::sphere::{self, Ground, Point2, Point3, add, length, lerp, mul, sides, sub};
 use super::world::{Kind, Race, World};
 use crate::maths::{cos, sin};
-use crate::{Head, Mesh, Only, Point};
+use crate::{Head, Home, Mesh, Only, Point};
 
 /// Cosine and sine of 30 degrees, by which the frame of a tile is turned from the east.
 const TURN: [f64; 2] = [0.866_025_403_784_438_6, 0.5];
@@ -122,6 +122,8 @@ const APART: f64 = 3.6;
 const INSIDE: f64 = 1.7;
 /// What is no higher lies on the ground.
 const LIES: f64 = 0.1;
+/// What begins so high above the ground is a crown.
+const CROWN: f64 = 2.2;
 /// On what is so low he stands.
 const STEP: f64 = 1.3;
 /// So far he goes to the side, in how large steps, and the ways he may go.
@@ -132,7 +134,7 @@ const WAYS: usize = 12;
 /// Needles and what stands in a field are not the same on two tiles, so there each figure goes to the nearest place that
 /// is free. `ground` is the mesh of all that is built.
 pub fn settle(world: &mut World, ground: &Mesh) {
-    let mut things: HashMap<usize, Vec<(Vec<Point2>, f64)>> = HashMap::new();
+    let mut things: HashMap<usize, Vec<Thing>> = HashMap::new();
     for face in ground.faces.iter().filter(|face| face.only != Only::Far) {
         let id = usize::from(face.tile);
         if !matches!(world.sites[id].kind, Kind::Panels | Kind::Spires) {
@@ -140,10 +142,14 @@ pub fn settle(world: &mut World, ground: &Mesh) {
         }
         let points = &ground.points[face.first as usize..][..face.count.into()];
         let high = points.iter().map(|p| f64::from(p.height)).fold(0., f64::max);
-        if high > LIES {
+        // under a crown he walks: on the planets of the races only what stands on the ground is in his way
+        let low = points.iter().map(|p| f64::from(p.height)).fold(f64::MAX, f64::min);
+        if high > LIES && (world.home == Home::Ice || low < CROWN) {
             let up = |p: &Point| sphere::unit([p.at.x, p.at.y, p.at.z].map(f64::from));
-            let outline = points.iter().map(|p| world.tiles[id].ground.flatten(up(p))).collect();
-            things.entry(id).or_default().push((outline, high));
+            let outline: Vec<Point2> = points.iter().map(|p| world.tiles[id].ground.flatten(up(p))).collect();
+            let mid = mul(outline.iter().copied().fold([0.; 2], add), 1. / outline.len() as f64);
+            let reach = outline.iter().map(|p| length(sub(*p, mid))).fold(0., f64::max);
+            things.entry(id).or_default().push(Thing { outline, high, mid, reach });
         }
     }
     for (id, things) in things {
@@ -155,7 +161,15 @@ pub fn settle(world: &mut World, ground: &Mesh) {
     }
 }
 
-fn nearest(outline: &[Point2], things: &[(Vec<Point2>, f64)], feet: Feet, others: &[Feet]) -> Feet {
+/// What stands or lies on a tile, seen from above: its outline, and a round that holds it.
+struct Thing {
+    outline: Vec<Point2>,
+    high: f64,
+    mid: Point2,
+    reach: f64,
+}
+
+fn nearest(outline: &[Point2], things: &[Thing], feet: Feet, others: &[Feet]) -> Feet {
     let [x, y, _] = feet.at;
     let places = (0..=FAR).flat_map(|far| {
         (0..if far == 0 { 1 } else { WAYS }).map(move |way| {
@@ -164,18 +178,30 @@ fn nearest(outline: &[Point2], things: &[(Vec<Point2>, f64)], feet: Feet, others
             [x + r * cos(angle), y + r * sin(angle)]
         })
     });
-    // How much is missing until all of him has room.
-    let lacks = |p: Point2| {
+    // How much is missing until all of him has room; as soon as it is `most` or more, that is enough to know.
+    let walls: Vec<&Thing> = things.iter().filter(|thing| thing.high > STEP).collect();
+    let lacks = |p: Point2, most: f64| {
         let border = sides(outline).map(|(a, b)| cross2(sub(b, a), sub(p, a)) / length(sub(b, a)) - INSIDE);
         let apart = others.iter().map(|other| length(sub(p, [other.at[0], other.at[1]])) - APART);
+        let mut lack = -border.chain(apart).fold(0., f64::min);
         let round = ROOM.map(|(at, r)| (add(p, mul(ahead(turned(at, feet.turned)), PIXEL[0])), r * PIXEL[0]));
-        let walls = things.iter().filter(|(_, high)| *high > STEP);
-        let walls = walls.flat_map(|(wall, _)| round.map(|(p, r)| gap(wall, p) - r));
-        -border.chain(apart).chain(walls).fold(0., f64::min)
+        for wall in &walls {
+            if lack >= most {
+                break;
+            }
+            // only what is within reach can take room from him
+            for (p, r) in round {
+                let far = sub(p, wall.mid);
+                if dot2(far, far) < (wall.reach + r + 1e-6).powi(2) {
+                    lack = lack.max(r - gap(&wall.outline, p));
+                }
+            }
+        }
+        lack
     };
     let mut best = ([x, y], f64::INFINITY);
     for place in places {
-        let lack = lacks(place);
+        let lack = lacks(place, best.1);
         if lack < best.1 {
             best = (place, lack);
         }
@@ -184,8 +210,8 @@ fn nearest(outline: &[Point2], things: &[(Vec<Point2>, f64)], feet: Feet, others
         }
     }
     let [x, y] = best.0;
-    let under = things.iter().filter(|(top, high)| *high <= STEP && gap(top, best.0) < BOOT);
-    Feet { at: [x, y, under.map(|(_, high)| *high).fold(0., f64::max)], ..feet }
+    let under = things.iter().filter(|top| top.high <= STEP && gap(&top.outline, best.0) < BOOT);
+    Feet { at: [x, y, under.map(|top| top.high).fold(0., f64::max)], ..feet }
 }
 
 /// From the middle between his boots to their edge.

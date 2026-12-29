@@ -10,7 +10,7 @@ use super::sphere::{
     Point2, Point3, Tile, add, area, atan2, cells, clip, cross, dot, length, lerp, mul, sub, within,
 };
 use super::world::{Kind, World};
-use crate::{Colour, Only};
+use crate::{Colour, Home, Only};
 
 /// Cells of the floor from the middle of one tile to the next: they are 3.3 units wide.
 const STEPS: usize = 6;
@@ -123,6 +123,9 @@ fn key(world: &World, ids: &[usize]) -> String {
 }
 
 fn build(world: &World, ids: &[usize], maker: &mut Maker) {
+    if world.home != Home::Ice {
+        return super::homes::wood(world, ids, maker);
+    }
     let place: HashMap<usize, usize> = ids.iter().enumerate().map(|(i, id)| (*id, i)).collect();
     let mut plots: Vec<Plot> = ids.iter().map(|id| Plot::new(world, *id, &place)).collect();
     let number = maker.number();

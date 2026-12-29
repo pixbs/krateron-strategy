@@ -497,6 +497,12 @@ pub(crate) const SCENES: &[Scene] = &[
     }),
     // The turns to hold stand there from the first moment, as in the levels after it.
     ("level-11", || Box::new(Play::start(11, false))),
+    // A planet of each race in its own style.
+    ("home-shell", || Box::new(Play::start(52, false))),
+    ("home-saucer", || Box::new(Play::start(50, false))),
+    ("home-keep", || Box::new(Play::start(49, false))),
+    ("home-fortress", || Box::new(Play::start(41, false))),
+    ("home-tether", || Box::new(Play::start(35, false))),
 ];
 
 #[cfg(test)]

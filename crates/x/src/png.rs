@@ -1,6 +1,6 @@
 //! Writes a picture as PNG: twelve colours, four bits a pixel, not compressed.
 
-use kit::{PALETTE, Picture};
+use kit::Picture;
 
 pub fn write(picture: &Picture, enlarge: usize) -> Vec<u8> {
     let (width, height) = (picture.width * enlarge, picture.height * enlarge);
@@ -20,7 +20,7 @@ pub fn write(picture: &Picture, enlarge: usize) -> Vec<u8> {
     head.extend((height as u32).to_be_bytes());
     head.extend([4, 3, 0, 0, 0]);
     chunk(&mut out, b"IHDR", &head);
-    chunk(&mut out, b"PLTE", PALETTE.as_flattened());
+    chunk(&mut out, b"PLTE", picture.palette.as_flattened());
     chunk(&mut out, b"IDAT", &stored(&rows));
     chunk(&mut out, b"IEND", &[]);
     out

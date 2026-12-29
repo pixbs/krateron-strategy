@@ -12,4 +12,4 @@ pub mod sprite;
 pub mod store;
 pub mod text;
 
-pub use picture::{PALETTE, Picture, Tone};
+pub use picture::{PALETTE, Palette, Picture, Tone};

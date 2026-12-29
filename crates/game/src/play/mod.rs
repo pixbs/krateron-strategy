@@ -872,7 +872,7 @@ impl Place for Play {
         if fresh && let Some(stage) = &self.stage {
             picture.tones.fill(Tone::Glacier);
             match &self.ghost {
-                Some((_, ghost)) => picture.tones.copy_from_slice(&ghost.tones),
+                Some((_, ghost)) => picture.clone_from(ghost),
                 None => stage.draw(picture),
             }
             if paused {

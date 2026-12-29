@@ -150,7 +150,7 @@ Examples of the thinking. None of them is in the rules of the game, drawn or app
 | `pale` | `#8fbac4` | 72.9 | `shade` |
 | `frost` | `#c3dcdf` | 86.1 | `shade` |
 
-Only on buildings of the five races, `source/races`, and `frost` on clear ice too: so a filled hexagon of `glacier` on land is always a panel. Interface, all other ground, spires, units and basalt keep theirs.
+Only on buildings of the five races, `source/races`, and `frost` on clear ice too: so a filled hexagon of `glacier` on land is always a panel. The planets of those races use all eight, in colours of their own: `source/home-planets/README.md`. Interface, all other ground, spires, units and basalt keep theirs.
 
 ### The four owners
 
@@ -341,7 +341,7 @@ Nothing dug is in the set. These rules come from trials on all six turns.
 
 ### What is wild
 
-- **A needle** is 5 to 6 px wide and 7 to 19 px high. Black left, blue right.
+- **A needle** is 5 to 6 px wide and 7 to 19 px high. Black left, blue right. The game draws it thicker, 1.35 times on the whole planet and 1.65 times close up (`THICK` in `crates/planet/src/solid.rs`).
 - **Needles grow in bundles,** like crystals from one root, with bare ground between the bundles. One needle is clearly the tallest, and it stands off the middle.
 - **A big rock is a bundle, never a big needle.** What is wider than 7 px is made of pipes 5 to 7 px wide, wall to wall: each black left and blue right, each with its own point at its own height. The tallest stands off the middle, the others close round it. So the outline falls in upright steps: 1 to 3 px across, then 2 px down or more.
   - A small thing drawn larger makes the tile a close-up and the capital beside it a toy.
