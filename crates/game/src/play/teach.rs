@@ -192,7 +192,7 @@ fn nearest(state: &State, from: TileId, what: Cover) -> Option<TileId> {
 
 fn went(game: &Match) -> Option<TileId> {
     match game.kept().last() {
-        Some(Command::Move { to, .. }) => Some(*to),
+        Some(Command::Move { to, .. } | Command::Beyond { at: to, .. }) => Some(*to),
         _ => None,
     }
 }

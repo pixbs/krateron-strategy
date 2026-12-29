@@ -282,12 +282,12 @@ mod tests {
         };
         for logic in [Logic::Short, Logic::Greedy] {
             let mut state = rich.clone();
-            for _ in 0..3 {
+            while state.turn < 3 && state.winner.is_none() {
                 let mut mind = Mind::new(&state, rival(50, logic), 1);
-                while state.side == Side::Blue {
+                while state.side == Side::Blue && state.winner.is_none() {
                     state = apply(&state, mind.choose(&state)).unwrap().0;
                 }
-                state = apply(&state, Command::End).unwrap().0;
+                state = apply(&state, Command::End).map_or(state, |(next, _)| next);
             }
             assert!(!state.learnt[Side::Blue as usize].is_empty(), "{logic:?}");
         }

@@ -148,7 +148,7 @@ hard par 19
 level 45 The best view
 gives sharp3
 coins 2
-par 21
+par 20
 was 17
 card The best view of all. Take it,|and she has to talk to you.
 say start ring calm: A letter from her. "Dear neighbours. Leave. With kind regards."
@@ -174,7 +174,7 @@ learnt green panels
 spread 10
 goal land 55 turns 2
 stock red 9 8
-stock yellow 10 8
+stock yellow 14 8
 rival yellow short hostility 50
 stock green 14 8
 rival green greedy hostility 50
@@ -200,4 +200,5 @@ hard yellow rank1 99 97 101
 hard goal land 60 turns 3
 hard stock red 8 8
 hard rival yellow greedy hostility 70
+hard stock green 18 8
 hard par 20

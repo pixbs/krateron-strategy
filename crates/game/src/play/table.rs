@@ -201,8 +201,13 @@ fn sounds(mut state: State, commands: &[Command], claims: &mut usize) -> Vec<Str
                     now.push("step".into());
                 }
             }
-            Command::Beyond { .. } => {
-                now.extend(["build".into(), format!("claim-{}", *count % 5 + 1)]);
+            // One picture has two sounds at most, so the claim gives way to what was taken.
+            Command::Beyond { at, .. } => {
+                if fallen || state.tiles[at].cover == Cover::Panels {
+                    now.extend(["take".into(), "build".into()]);
+                } else {
+                    now.extend(["build".into(), format!("claim-{}", *count % 5 + 1)]);
+                }
                 *count += 1;
             }
             Command::Rank(_) => now.push("rank".into()),

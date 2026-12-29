@@ -41,7 +41,7 @@ pub(crate) const SCENES: &[Scene] = &[
     // The first turn, once the ring has spoken.
     ("aim", || Box::new(told(Match::start(&campaign().swap_remove(10))))),
     ("starved", || Box::new(told(starved()))),
-    ("cut-off", || Box::new(told(cut_off()))),
+    ("cut-off", || Box::new(told(cut_off(WALK)))),
     ("grown", || Box::new(Play::scene(grown()))),
     ("idle", || {
         let red = "red 6 38-42 63\nred rank1 38 39!\nred rank2 63\ndrill 41\nstore 40 3 3";
@@ -68,13 +68,15 @@ fn starved() -> Match {
     game
 }
 
-/// Blue steps between the land of red and a tile of his with a unit on it.
-fn cut_off() -> Match {
-    let first = hand::land("red 6 38-42 63 65\nblue 66\nred rank1 38 65\nstore 40 5 7");
+const WALK: Command = Command::Move { from: 87, to: 63 };
+
+/// Blue comes between the land of red and a tile of his with a unit on it.
+fn cut_off(comes: Command) -> Match {
+    let first = hand::land("red 6 38-42 63 65\nblue 66\nred rank1 38 65\nstore 35 9 9\nstore 40 5 7");
     let blue = Rival { side: Side::Blue, hostility: 0, logic: Logic::Still };
     let mut game = Match::start(&Level { first, rivals: vec![blue], ..campaign().swap_remove(10) });
-    for command in [Command::End, Command::Move { from: 87, to: 63 }] {
-        game.send(command).expect("blue walks through its own land");
+    for command in [Command::End, comes] {
+        game.send(command).expect("63 is open to rank 1");
     }
     while game.rival().is_some() {}
     game
@@ -154,7 +156,7 @@ mod tests {
 
     #[test]
     fn a_unit_that_fell_with_its_land_was_cut_off() {
-        let game = cut_off();
+        let game = cut_off(WALK);
         let words = "1 unit and 2 tiles. Blue's rank 1 cut them off, with no room for a base.";
         assert_eq!(line::news(&game), Some(line::Words::new("You lost", words)));
         let lost = open(&game).unwrap();
@@ -166,6 +168,13 @@ mod tests {
         assert_eq!((tile.side, tile.unit), (None, None));
         let said = line::chosen(&game, Chosen::Tile(65)).text;
         assert!(said.starts_with("Your unit was cut off, with no room for a base."), "{said}");
+    }
+
+    #[test]
+    fn a_unit_that_was_bought_there_took_it_as_one_that_came() {
+        let [came, bought] = [WALK, Command::Beyond { base: 35, at: 63 }].map(cut_off);
+        assert_eq!(line::news(&came), line::news(&bought));
+        assert_eq!(open(&bought).unwrap().taken[0].2.rank, Rank::One);
     }
 
     #[test]

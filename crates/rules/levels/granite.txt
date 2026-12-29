@@ -11,7 +11,7 @@ say loss commander surprised: Already? Please come back tomorrow.
 level 40 The outer wall
 gives tower
 coins 1
-par 8
+par 10
 was 6
 card Walls all along, one gap.|Find it, and you are inside.
 race blue fortress
@@ -26,9 +26,9 @@ skills red rank2 panels drill
 learnt red rank2
 spread 0
 goal land 60 turns 3
-stock red 6 8
-stock blue 8 8
-rival blue random hostility 40
+stock red 4 8
+stock blue 16 8
+rival blue random hostility 80
 land 0-13 15-16 19-20 22-26 29 35-36 39 45 55 58-62 65 148
 red 25-26 35-36 39
 blue 2-4 7-8 10-11 13 22 24 61
@@ -40,11 +40,11 @@ hard skills blue rank2
 hard stock red 8 8
 hard stock blue 2 8
 hard rival blue greedy hostility 40
-hard par 10
+hard par 11
 
 level 44 The back door
 coins 2
-par 10
+par 9
 was 14
 card Walls guard the wide way in.|Nobody guards the thin one.
 race blue fortress
@@ -61,9 +61,9 @@ skills red rank2 panels drill
 learnt red rank2
 spread 0
 goal land 60 turns 3
-stock red 10 8
+stock red 16 8
 stock blue 4 8
-rival blue random hostility 40
+rival blue short hostility 0
 land 0-1 4-5 10 14 17-19 21-23 26-28 30-36 41 45 51 66-68 85 88 90-92 96-97 100-101 103 224
 red 0-1 21 36 51
 blue 4-5 10 14 33-35 88 90-92 96-97 100
@@ -81,7 +81,7 @@ hard par 14
 level 41 The heart
 gives high
 coins 1
-par 13
+par 16
 was 19
 card High towers eat energy.|The panels outside feed them.
 race blue fortress
@@ -117,4 +117,4 @@ blue rank1 20 8
 hard learnt blue rank2
 hard stock red 19 8
 hard stock blue 0 3
-hard par 10
+hard par 12

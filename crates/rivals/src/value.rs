@@ -287,7 +287,8 @@ fn border(state: &State, side: Side, open: impl Fn(TileId) -> bool) -> Vec<Optio
     steps
 }
 
-/// For each own tile, and each with an own unit, the strongest rival that could end its next move there.
+/// For each own tile, and each with an own unit, the strongest rival that could end its next move there or be bought
+/// there: R-UNIT-01.
 pub(crate) fn threats(state: &State, side: Side) -> Vec<Option<Rank>> {
     let mut strongest = vec![None; state.tiles.len()];
     for (start, tile) in state.tiles.iter().enumerate() {
@@ -319,6 +320,21 @@ pub(crate) fn threats(state: &State, side: Side) -> Vec<Option<Rank>> {
                         }
                     }
                 }
+            }
+        }
+    }
+    for (&base, store) in &state.stores {
+        let Some(rival) = realm(state, base).filter(|realm| realm.side != side) else { continue };
+        let units = rival.tiles.iter().filter(|&&at| state.tiles[at].unit.is_some()).count();
+        if store.ore <= units as i32 {
+            continue;
+        }
+        for &to in rival.tiles.iter().flat_map(|&at| neighbours(state.n, at)) {
+            if state.tiles[to].side == Some(side)
+                && strongest[to].is_none()
+                && needs(state, to, rival.side) == Some(Rank::One)
+            {
+                strongest[to] = Some(Rank::One);
             }
         }
     }

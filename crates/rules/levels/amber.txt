@@ -48,7 +48,7 @@ hard par 4
 
 level 36 Counter 1
 coins 1
-par 6
+par 7
 was 22
 card A stamp from counter 1.|One officer at two desks.
 say start ticket calm: This is counter 1. We only stamp what counter 2 has stamped.
@@ -67,7 +67,7 @@ learnt red rank2
 race blue tether
 spread 0
 goal land 60 turns 3
-stock red 4 6
+stock red 5 6
 stock blue 8 8
 rival blue short hostility 40
 land 0-11 15-16 19-20 22-26 29 35-36 39 45 58-62 65 148
@@ -77,10 +77,10 @@ base 2 15 24
 red rank1 1 3 20
 blue rank1 26 59
 hard rival blue greedy hostility 0
-hard stock red 10 8
-hard stock blue 5 8
+hard stock red 6 8
+hard stock blue 9 8
 hard blue rank1 26 35 59 61
-hard par 6
+hard par 7
 
 level 37 Counter 2
 coins 1
@@ -120,7 +120,7 @@ hard par 7
 level 35 The last gate
 gives rank3
 coins 1
-par 8
+par 9
 was 9
 card The gate to the next planets.|One rank 3 stands in the way.
 say start officer calm: Two stamps, very good. The gate opens for you in forty years.
@@ -158,4 +158,4 @@ hard stock red 11 8
 hard stock blue 5 4
 hard blue rank3 7 20
 hard blue rank1 21
-hard par 11
+hard par 10
