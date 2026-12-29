@@ -22,11 +22,6 @@ pub(crate) struct Sky {
 }
 
 impl Sky {
-    /// The sky of the own turn, for every planet.
-    pub fn day() -> Tone {
-        Tone::Glacier
-    }
-
     /// Goes on by some seconds. `rival`: who has the turn, if it is not the player. True while night falls or goes.
     pub fn step(&mut self, rival: Option<Side>, seconds: f64, still: bool) -> bool {
         self.side = rival.or(self.side);
@@ -45,21 +40,18 @@ impl Sky {
     }
 
     /// Words and signs on the sky have the tones of the night.
-    pub fn is_dark(&self) -> bool {
+    fn is_dark(&self) -> bool {
         self.night > 0.5
     }
 
     /// Behind the planet, which is in the picture already.
     pub fn draw(&self, picture: &mut Picture, stage: &Stage) {
-        let day = Self::day();
-        // The planet comes with a sky of glacier.
-        if self.night == 0.0 && day == Tone::Glacier {
+        // The planet comes with the sky of its day.
+        if self.night == 0.0 {
             return;
         }
-        let mut sky = Picture::new(picture.width, picture.height, day);
-        if let Some([x, y, radius]) = stage.circle()
-            && self.night > 0.0
-        {
+        let mut sky = picture.clone();
+        if let Some([x, y, radius]) = stage.circle() {
             let radius = radius - bar::FAR;
             let [width, height] = [picture.width, picture.height].map(|long| long as f64);
             let corner = x.max(width - x).hypot(y.max(height - y));
@@ -88,6 +80,9 @@ impl Sky {
             trails.draw(&mut sky);
         }
         stage.behind(picture, &sky);
+        if self.is_dark() {
+            picture.sky = Tone::Night;
+        }
     }
 }
 
@@ -103,7 +98,7 @@ mod tests {
     fn seen(table: &Table) -> (Picture, Vec<bool>) {
         let stage = table.play.stage.as_ref().unwrap();
         let (width, height) = (table.picture.width, table.picture.height);
-        let mut picture = Picture::new(width, height, Sky::day());
+        let mut picture = Picture::new(width, height, stage.sky());
         stage.draw(&mut picture);
         table.play.sky.draw(&mut picture, stage);
         let is_sky = |i: usize| stage.is_sky([(i % width) as i32, (i / width) as i32]);
@@ -125,7 +120,7 @@ mod tests {
         for _ in 0..15 {
             let (after, still) = frame(&mut table);
             for i in (0..sky.len()).filter(|i| sky[*i] && still[*i]) {
-                assert_eq!([before.tones[i], after.tones[i]], [Sky::day(); 2]);
+                assert_eq!([before.tones[i], after.tones[i]], [Tone::Glacier; 2]);
             }
         }
         assert!(sky.iter().filter(|is| **is).count() > 50_000);

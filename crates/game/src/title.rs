@@ -121,7 +121,7 @@ impl Title {
         if self.is_first() {
             return Vec::new();
         }
-        let key = |sign, word| Cap { sign, word, dark: true, ms: self.sky * 1000., ..Cap::default() };
+        let key = |sign, word| Cap { sign, word, ms: self.sky * 1000., ..Cap::default() };
         let mut keys = vec![(Item::Guide, key("guide", "Guide"))];
         if self.free {
             keys.push((Item::Free, key("free", "Free play")));
@@ -205,7 +205,7 @@ impl Title {
         let square = [x - size / 2, y - size / 2, size];
         if let (true, Some(ms)) = (self.is_first(), self.leaves) {
             // Day comes from the planet, as on the map.
-            disc(picture, laid.middle, eased(ms) * corner, Tone::Glacier);
+            disc(picture, laid.middle, eased(ms) * corner, self.stage.sky());
             return nearer(&mut self.stage, picture, zones, square, ms);
         }
         let to = self.map.rests(zones);

@@ -10,7 +10,7 @@ use planet::build::marks::Marks;
 use planet::build::moving::Move;
 use planet::build::sphere::{Point3, Tile, acos, cross, dot, lerp, mul, radius, sphere, sub, tile_at, unit};
 use planet::build::world::{Kind, Pose, Race, Races, Stand, Unit};
-use planet::{Blanket, Camera, Control, Frame, Globe, Vec3, View, between};
+use planet::{Blanket, Camera, Control, Frame, Globe, Home, Vec3, View, between};
 use rules::{Cover, Level, State, TileId, campaign, neighbours};
 
 use super::hud::Zones;
@@ -160,17 +160,22 @@ impl Stage {
     }
 
     pub fn of(state: &State, races: Races) -> Self {
-        Self::covered(Blanket::Snow, state, races)
+        let globe = |stands| Globe::at_home(Home::of(races), state.n, stands, races);
+        Self::shown(globe, state)
     }
 
     /// The same where something else than snow covers the planet.
     fn covered(blanket: Blanket, state: &State, races: Races) -> Self {
+        Self::shown(|stands| Globe::covered(blanket, state.n, stands, races), state)
+    }
+
+    fn shown(globe: impl Fn(Vec<Stand>) -> Globe, state: &State) -> Self {
         let tiles = sphere(state.n);
         let Opening { places, middle } = Opening::of(state, &tiles);
         let mut ids = vec![0; places.len()];
         places.iter().enumerate().for_each(|(id, place)| ids[*place] = id);
         let stands = ids.iter().map(|id| stand(state, *id)).collect();
-        Self::with(Globe::covered(blanket, state.n, stands, races), state.n, places, ids, middle)
+        Self::with(globe(stands), state.n, places, ids, middle)
     }
 
     /// The look of a level that cannot be played yet.
@@ -519,6 +524,7 @@ impl Stage {
         if from >= to {
             return;
         }
+        (picture.palette, picture.sky) = (self.picture.palette, self.picture.sky);
         for (i, row) in self.picture.tones.chunks_exact(self.picture.width).enumerate() {
             let y = y + i as i32;
             if (0..picture.height as i32).contains(&y) {
@@ -565,11 +571,16 @@ impl Stage {
         }
     }
 
+    /// The tone of the sky without a cloud.
+    pub fn sky(&self) -> Tone {
+        self.globe.sky()
+    }
+
     /// Whether a pixel of the picture shows nothing but the sky.
     pub fn is_sky(&self, [x, y]: [i32; 2]) -> bool {
         let Some(room) = self.room else { return true };
         let (x, y) = (x - room.x, y - room.y);
-        self.picture.at(x, y).is_none_or(|tone| tone == Tone::Glacier) && self.globe.pick(x, y).is_none()
+        self.picture.at(x, y).is_none() || self.globe.is_sky(x, y)
     }
 
     /// The highest pixel of what stands on a tile.
@@ -897,7 +908,7 @@ impl Place for Planets {
             fresh |= stage.step(seconds, room(&zones), shared.still);
         }
         if fresh {
-            picture.tones.fill(Tone::Glacier);
+            picture.clear(Tone::Glacier);
             self.0.iter().for_each(|(stage, _)| stage.draw(picture));
         }
         let next = self.0.iter().filter_map(|(stage, _)| stage.next()).reduce(f64::min);
@@ -986,7 +997,9 @@ fn fields(near: f64) -> Box<dyn Place> {
         let text = format!(
             "planet 5\nland{land}\nyellow{seven} 116 58\nblue 122 126\nbase 116\npanels{seven} 122 126 58"
         );
-        let mut stage = Stage::of(&text.parse().expect("a scene has a state that can be read"), [race; 4]);
+        // All six are in one picture, so in the colours of one planet.
+        let state = text.parse().expect("a scene has a state that can be read");
+        let mut stage = Stage::covered(Blanket::Snow, &state, [race; 4]);
         stage.aside(0., near);
         (stage, room)
     };

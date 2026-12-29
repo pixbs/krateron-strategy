@@ -8,7 +8,6 @@ use super::materials::Stuff;
 use super::mesh::{Maker, Stroke, Top};
 use super::sphere::{Point2, Tile, inset, length, lerp, sides, sub};
 use super::world::World;
-use crate::Colour;
 
 /// Tiles by their ids.
 #[derive(Clone, Debug, Default)]
@@ -20,7 +19,7 @@ pub struct Marks {
     pub reach: Vec<usize>,
     /// The one of them under a finger or the pointer: a line within its border.
     pub aim: Option<usize>,
-    /// What the key under a finger means, or where the keyboard is: two thin rings of night.
+    /// What the key under a finger means, or where the keyboard is: two thin rings.
     pub named: Option<usize>,
     /// Their border is 3 pixels wide.
     pub realm: Vec<usize>,
@@ -102,7 +101,7 @@ pub fn marks(world: &World, maker: &mut Maker, marks: &Marks, scale: f64, open: 
         for (k, (a, b)) in sides(&tile.outline).enumerate() {
             let next = tile.beside[k];
             if id < next && lit(next) && side(id) == side(next) {
-                let thin = Stroke { colour: Colour::Glacier, ..ground() };
+                let thin = Stroke { colour: world.home.style().net[0], ..ground() };
                 maker.on(tile).line(&[a, b].map(|[x, y]| [x, y, HIGH]), thin);
             }
         }
@@ -117,12 +116,12 @@ fn ground() -> Stroke {
     Stroke { wall: Some([0., 0., 1.]), hide: 1.2, ..Stroke::default() }
 }
 
-/// A ring of night around a tile.
+/// A ring around a tile.
 fn ring(world: &World, maker: &mut Maker, id: usize, inside: f64) {
     let tile = &world.tiles[id];
     maker.on(tile);
     for (a, b) in sides(&inset(&tile.outline, inside)) {
-        let look = Stroke { colour: Colour::Night, ..ground() };
+        let look = Stroke { colour: world.home.style().ring, ..ground() };
         maker.line(&[a, b].map(|[x, y]| [x, y, HIGH]), look);
     }
 }

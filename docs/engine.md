@@ -20,6 +20,7 @@ The first planet was a web page, `art/planet-js`, plain JavaScript with WebGL2. 
 | `raster`, `solid` | Triangles; which face each pixel shows; needles, figures of a squad |
 | `shadow`, `look` | The view of the sun; the tone of each face that is seen |
 | `steps`, `lines` | Tones, ink, finish, air, night; the thin grid of tiles, lines, windows, the heads of figures |
+| `home` | What a planet is like: its eight tones, its ground, its sky. `Home::of` finds it by the races that meet there |
 | `maths` | Own `sin`, `cos`, `power`, `hash`: those of the system differ from machine to machine |
 
 ## The builders, one issue each
@@ -33,8 +34,13 @@ The first planet was a web page, `art/planet-js`, plain JavaScript with WebGL2. 
 - Normals: each part rounded to 1/127, or some faces change at a limit.
 - `number`: tops of one height with different numbers get a joint between them. Pieces of one top on two tiles share a number. For a needle it is place in the bundle << 8 | distance to the snow behind.
 - A border stands once for each pair of tiles: same level, not one zone, not spires beside open ground, not ice beside water.
-- 64 materials and 1,024 tiles at most.
+- 1,024 tiles and 255 materials at most. A pixel keeps the number of its material only below 64. What comes later in the table gets 0 there, so it may have no joint, no rim, no mast and no needle. All that lies on the home planets stands there, from `OfNight` on.
 - Twelve tones: `Colour` has four of basalt, the owner's, and dusk, steel, pale, frost. The last four only on buildings and units of the five races, frost on the clear ice of the land, and steel and dusk on the tiles that `Painter::darken` turns dark: all other ground, spires and all of basalt, its units too, keep theirs. On the night side dusk turns `night`, steel turns `dusk`, all others `shade`.
+- On another planet than that of ice the eight tones that belong to no side have other colours, `Picture::palette`, and the sky may have another tone, `Picture::sky`. The painter knows tones only. What it must know about a planet is in `Style`, `home.rs`: ask there, never for the name of a planet.
+- What stands free on the sky asks the picture: `Picture::ink` for words and signs, `Picture::quiet` for the quieter tone on any dark ground. Never name glacier for it: it is wine on lava. A pixel of the sky is found by `Globe::is_sky`, for there are clouds and rain in it.
+- Whoever fills a whole picture calls `Picture::clear`: it takes the colours of the last planet away.
+- Dusk, steel, pale and frost stand on the ground and the woods of those planets too. `Home::house` gives a house the next tone where the ground has its own. The black ground of lava cannot get darker: there the tiles that can be reached get lighter, `Style::reach`.
+- `Part::Wave` is for what moves while the ground stands still, as figures do: it goes into the top layer and throws no shadow on the ground. `Part::Flow` is hot lava.
 - A tone takes four bits in `Look::is` and in the steps, so sixteen is the most. `Look::is` has no bit left.
 - A face with `Part::Figure` belongs to a figure of a squad, `mid` is the place of its feet. The painter moves the figure by whole pixels, makes it larger from far away, leaves out what looks away and asks once whether it stands in the shade. Nothing changes its pixels later, on the night side neither. In `Look::is` it is `LOOSE` and `JOINTS` together.
 - The clothes of a squad are those of the race of its side: `shapes/squads.txt` for basalt, one file for each other race, all made by the `shapes.py` beside their `figure.json`, with fewer faces than on the page. Faces of the part `cloth` fly in one wind for the whole planet, `units::wind`, `Stance::cloth` and `Breeze`; light and shade run along them in tones next to each other, `units::folded`. It stands still from far away, with less motion and on one who kneels. What a figure holds is a part of its own, `held left` and `held right`: in a strike it goes ahead.

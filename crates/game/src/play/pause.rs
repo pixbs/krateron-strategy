@@ -143,7 +143,7 @@ impl Pause {
             Item::Play => (Form::Star, Look::Next),
             _ => (Form::Beside, if on { Look::Ready } else { Look::Dear }),
         };
-        Cap { sign, word, form, state, dark: self.map, ..Cap::default() }
+        Cap { sign, word, form, state, ..Cap::default() }
     }
 
     /// For people who do not see whether it is off.

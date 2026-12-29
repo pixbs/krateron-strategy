@@ -81,9 +81,9 @@ pub(super) fn controls(zones: &Zones, says: &[Say]) -> Vec<Control> {
     on.into_iter().chain((says.len() > 1).then(|| control("Skip", skip(zones)))).collect()
 }
 
-pub(super) fn draw_skip(picture: &mut Picture, zones: &Zones, ink: Tone) {
+pub(super) fn draw_skip(picture: &mut Picture, zones: &Zones) {
     let [x, y, ..] = skip(zones);
-    zones.sign("twice").draw(picture, x, y, Paint { ink: Some(ink), ..Paint::default() });
+    zones.sign("twice").draw(picture, x, y, Paint { ink: Some(picture.ink()[0]), ..Paint::default() });
 }
 
 #[cfg(test)]

@@ -1,6 +1,6 @@
 //! Who speaks in a match. While somebody does, no sign hops and only he can be pressed.
 
-use kit::{Picture, Tone};
+use kit::Picture;
 use planet::View;
 use rules::{
     Command, Cover, Figure, Level, Mood, Rank, Say, Side, Store, Tile, TileId, Unit, neighbours, planets,
@@ -121,7 +121,7 @@ impl Talk {
 
     pub fn draw(&mut self, picture: &mut Picture, zones: &Zones, still: bool) {
         if let Some(speech) = &self.speech {
-            self.turns.draw(picture, zones, (&speech.pages, self.page), still, Tone::Glacier);
+            self.turns.draw(picture, zones, (&speech.pages, self.page), still);
         }
     }
 

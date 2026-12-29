@@ -139,6 +139,9 @@ impl Turning {
             let Mesh { faces, lines, .. } = &self.maker.mesh;
             self.parts.push(Part { tile: tile.id, faces: from[0]..faces.len(), lines: from[1]..lines.len() });
         }
+        for line in &mut self.maker.mesh.lines {
+            line.colour = world.home.house(line.colour);
+        }
     }
 
     /// Adds what turns on a tile as it is at a moment.

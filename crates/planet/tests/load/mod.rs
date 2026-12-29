@@ -124,14 +124,14 @@ pub fn world(file: &[u8]) -> World {
     let [tiles, materials, borders] = [b.u16(), b.u16(), b.u16()].map(usize::from);
     let mut all = vec![material(&mut Bytes(&[0; 6]))]; // the original counts them from 1
     all.extend(b.list(materials, material));
-    let tiles = b.list(tiles, |b| Tile { up: b.vec3(), mid: b.vec3(), owner: b.u8() });
+    let tiles = b.list(tiles, |b| Tile { up: b.vec3(), mid: b.vec3(), owner: b.u8(), wood: false });
     let borders = b.list(borders, |b| Border {
         ends: [b.vec3(), b.vec3()],
         tiles: [b.u16(), b.u16()],
         sea: b.u8() != 0,
     });
     let layers = std::array::from_fn(|_| mesh(&mut b));
-    World { planet: Planet { radius, tiles, borders, materials: all }, layers }
+    World { planet: Planet { home: Home::Ice, radius, tiles, borders, materials: all }, layers }
 }
 
 fn material(b: &mut Bytes) -> Material {

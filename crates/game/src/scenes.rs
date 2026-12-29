@@ -415,7 +415,7 @@ impl Place for Moods {
             shared.output.speak(self.who, heard, TEXT, said(before).letters, now.letters);
         }
         let next = now.next.map_or(1.0 / 12.0, |letter| letter.min(1.0 / 12.0));
-        picture.tones.fill(Tone::Glacier);
+        picture.clear(Tone::Glacier);
         let (width, height) = (picture.width as i32, picture.height as i32);
         // As many side by side as there is room for, among them the one that is heard.
         let columns = (width / character::WIDTH).clamp(1, 4);
@@ -565,7 +565,8 @@ fn keys(picture: &mut Picture) {
     for ([left, top], dark) in [([0, 0], false), ([dark[0], dark[1]], true)] {
         let left = left + (half[0] - 228) / 2;
         let top = top + (half[1] - 242) / 2;
-        let base = Key { dark, ..Key::default() };
+        picture.sky = if dark { Tone::Night } else { Tone::Glacier };
+        let base = Key::default();
         let [next, ready, dear] = [key::State::Next, key::State::Ready, key::State::Dear];
         let mut row = |y: i32, high: i32, keys: &[Key]| {
             let step = 228 / keys.len() as i32;

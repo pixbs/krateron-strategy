@@ -497,7 +497,7 @@ impl Tree {
             None if self.over == Some(spot) => Touch::Over,
             _ => Touch::None,
         };
-        let key = |spot, sign, word| Cap { sign, word, touch: touch(spot), dark: true, ms, ..Cap::default() };
+        let key = |spot, sign, word| Cap { sign, word, touch: touch(spot), ms, ..Cap::default() };
         key(Spot::Back, "back", "Back").appear(picture, plan.back, self.flaps.ms(0, self.ms));
         if state(game, hand) == State::Open {
             let learn = Cap { form: Form::Star, state: Next::Next, ..key(Spot::Learn, "", "Learn") };

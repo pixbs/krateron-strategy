@@ -7,6 +7,7 @@
 pub mod build;
 mod camera;
 mod control;
+mod home;
 mod lines;
 mod look;
 mod maths;
@@ -21,6 +22,7 @@ mod steps;
 pub use build::Globe;
 pub use camera::{Camera, Detail, Frame, Near, View};
 pub use control::{Control, between};
+pub use home::{Home, Style};
 pub use maths::Vec3;
 pub use painter::{Fresh, Painter};
 pub use scene::*;

@@ -36,7 +36,8 @@ use tower::{Moments, Turning};
 use world::{Kind, Races, Stand, World, small};
 
 use crate::{
-    Blanket, Camera, Control, Detail, Frame, Fresh, Joints, Mesh, Only, Painter, Planet, Scene, Vec3, View,
+    Blanket, Camera, Control, Detail, Frame, Fresh, Home, Joints, Mesh, Only, Painter, Planet, Scene, Vec3,
+    View,
 };
 
 /// A planet with all that stands on it and the picture of it. Builds and keeps the three layers.
@@ -100,7 +101,16 @@ impl Globe {
 
     /// The same where something else lies on the ground and the buildings.
     pub fn covered(blanket: Blanket, n: usize, stands: Vec<Stand>, races: Races) -> Self {
-        let world = World { blanket, ..World::of(n, &stands, races) };
+        Self::laid(blanket, Home::Ice, n, stands, races)
+    }
+
+    /// The same on the planet of another race.
+    pub fn at_home(home: Home, n: usize, stands: Vec<Stand>, races: Races) -> Self {
+        Self::laid(if home == Home::Ice { Blanket::Snow } else { Blanket::Nothing }, home, n, stands, races)
+    }
+
+    fn laid(blanket: Blanket, home: Home, n: usize, stands: Vec<Stand>, races: Races) -> Self {
+        let world = World { blanket, home, ..World::of(n, &stands, races) };
         let mut sea = Maker::default();
         let ice = sea::sea(&world, &mut sea);
         let mut globe = Self::empty(world, ice);
@@ -191,8 +201,8 @@ impl Globe {
         (self.stands, self.marks, self.moves, self.scale) = (stands, marks, moves, None);
         self.passing = passing;
         if !same {
-            let blanket = self.world.blanket;
-            self.world = World { blanket, ..World::of(self.world.n, &self.stands, self.races) };
+            let (blanket, home) = (self.world.blanket, self.world.home);
+            self.world = World { blanket, home, ..World::of(self.world.n, &self.stands, self.races) };
             self.planet = self.world.planet(&self.ice);
             self.lay();
         }
@@ -229,11 +239,15 @@ impl Globe {
         land::land(world, maker);
         ticks::ticks(world, maker);
         self.built = Built::begin(&maker.mesh);
+        let before = maker.mesh.lines.len();
         city::build(world, maker);
         panels::panels(world, maker);
         spires::spires(world, maker);
         tower::towers(world, maker);
         self.turning.lay(world);
+        for line in &mut maker.mesh.lines[before..] {
+            line.colour = world.home.house(line.colour);
+        }
         self.built.end(&maker.mesh);
         net::build(world, maker);
         units::settle(&mut self.world, &self.ground.mesh);
@@ -301,10 +315,11 @@ impl Globe {
     /// What is chosen and where it can go, over the last picture.
     fn mark(&self, picture: &mut kit::Picture, time: f32, still: bool) {
         let (marks, Some(camera)) = (&self.marks, &self.camera) else { return };
+        let style = self.world.home.style();
         if !marks.reach.is_empty() {
             let mut lit = vec![false; self.world.tiles.len()];
             marks.reach.iter().chain(&marks.chosen).for_each(|id| lit[*id] = true);
-            self.painter.darken(picture, &lit);
+            self.painter.darken(picture, &lit, &style);
         }
         let tone = Tone::side(marks.side.max(1) - 1);
         let mut colour = |id: usize, lines: &dyn Fn(f32) -> Vec<Range<f32>>| {
@@ -319,7 +334,7 @@ impl Globe {
             let room = far.fold(f32::MAX, f32::min) * 3_f32.sqrt() / 2.;
             let lines = lines(room);
             let on = |deep: f32| lines.iter().any(|line| line.contains(&(deep * room)));
-            self.painter.colour(picture, id, (&corners, mid), tone, on);
+            self.painter.colour(picture, id, (&corners, mid), (tone, &style), on);
         };
         if let Some(id) = marks.aim.filter(|id| Some(*id) != marks.chosen) {
             colour(id, &marks::rim);
@@ -344,6 +359,16 @@ impl Globe {
     /// The tile at a pixel of the last picture.
     pub fn pick(&self, x: i32, y: i32) -> Option<usize> {
         self.painter.pick(x, y).map(usize::from)
+    }
+
+    /// The tone of its sky.
+    pub fn sky(&self) -> Tone {
+        crate::steps::tone(self.world.home.style().sky as u8)
+    }
+
+    /// Whether a pixel of the last picture shows nothing but the sky and its clouds.
+    pub fn is_sky(&self, x: i32, y: i32) -> bool {
+        self.painter.is_sky(x, y)
     }
 
     /// Another sky behind the last picture.

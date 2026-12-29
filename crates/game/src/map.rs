@@ -797,7 +797,7 @@ impl Map {
         let radius = space.size(self.hand) * zoom;
         let at = space.seen(&camera, space.planet(self.hand, self.time));
         if day > 0. {
-            space::disc(picture, at, day, Tone::Glacier);
+            space::disc(picture, at, day, self.near.sky(self.hand));
         }
         if planet && radius > space.size(self.hand) + 3. {
             if self.is_open(self.hand) {
@@ -840,6 +840,7 @@ impl Map {
     fn draw_name(&self, picture: &mut Picture, zones: &Zones) {
         let world = &self.worlds[self.hand];
         let Plan { column, room, name: y, text, .. } = Plan::of(zones);
+        let quiet = picture.quiet(Tone::Night);
         let mut row = |words: &str, y: i32, big: bool, tone: Tone| {
             let wide = text::width(words, big);
             picture.fill(column - wide / 2 - 2, y - 2, wide + 4, if big { 24 } else { 14 }, Tone::Night);
@@ -855,7 +856,7 @@ impl Map {
             return;
         }
         for (i, words) in text::split(&world.words, room, false).into_iter().enumerate() {
-            row(words, text + i as i32 * ROW, false, Tone::Glacier);
+            row(words, text + i as i32 * ROW, false, quiet);
         }
         let score = world.score.map(|score| score.to_string());
         let (coin, coins) = (zones.sign("coin"), world.level.coins as i32 + 1);
@@ -867,7 +868,7 @@ impl Map {
             // The last one is that of hard.
             let given = world.stands >= if i + 1 == coins { Stands::Hard } else { Stands::Won };
             let sign = zones.sign(if given { "coin" } else { "coin-none" });
-            let ink = (!given).then_some(Tone::Glacier);
+            let ink = (!given).then_some(quiet);
             sign.draw(picture, left + i * step, y, Paint { ink, ..Paint::default() });
         }
         if let Some(score) = score {
@@ -924,7 +925,8 @@ impl Map {
         if self.page().is_some() {
             let held = self.finger.as_ref().is_some_and(|(_, held, _)| *held == Some(Item::Thing));
             let lit = held || self.over == Some(Item::Thing);
-            let [face, ink] = if lit { [Tone::Glacier, Tone::Night] } else { [Tone::Shade, Tone::Snow] };
+            let [face, ink] =
+                if lit { [picture.quiet(Tone::Night), Tone::Night] } else { [Tone::Shade, Tone::Snow] };
             let (x, y, sign) = (x + wide - 16, y + 16, sprite(Sheet::Signs, "guide"));
             shape::hexagon(picture, [x, y], 10, [face, Tone::Night]);
             let paint = Paint { ink: Some(ink), ..Paint::default() };
@@ -966,7 +968,7 @@ impl Map {
             let is_main = seat == STAR;
             let state = if is_main { key::State::Next } else { key::State::Ready };
             let form = if is_main { key::Form::Star } else { key::Form::Beside };
-            let key = key::Key { sign, word, form, state, touch, dark: true, ms: now, ..key::Key::default() };
+            let key = key::Key { sign, word, form, state, touch, ms: now, ..key::Key::default() };
             let ms = self.flaps.ms(count - 1 - i, now);
             key.appear(picture, seats[seat], ms);
         }

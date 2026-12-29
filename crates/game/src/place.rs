@@ -322,7 +322,7 @@ impl Place for Still {
 
     fn frame(&mut self, shared: &mut Shared, _seconds: f64, picture: &mut Picture) -> Frame {
         if shared.stale {
-            picture.tones.fill(Tone::Glacier);
+            picture.clear(Tone::Glacier);
             (self.0)(picture);
         }
         Frame { fresh: shared.stale, ..Frame::default() }
