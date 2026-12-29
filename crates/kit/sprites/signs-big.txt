@@ -268,22 +268,6 @@ nnwwnnn.....nnwwnn
 nnnn........nnnnnn
 nnn.........nnnnnn
 
-turn-held 18 14
-nnn.........nnnnnn
-nnnn........nnnnnn
-nnonnnn.....nnoonn
-nnoonnnn....nnoonn
-nnooooonnnnnnnoonn
-nnoooooonnnnnnoonn
-nnoooooooooonnoonn
-nnoooooooooonnoonn
-nnoooooonnnnnnoonn
-nnooooonnnnnnnoonn
-nnoonnnn....nnoonn
-nnonnnn.....nnoonn
-nnnn........nnnnnn
-nnn.........nnnnnn
-
 goal 14 18
 nnnnnnnnnnnnnn
 nnnnnnnnnnnnnn

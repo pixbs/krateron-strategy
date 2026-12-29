@@ -1,12 +1,7 @@
-//! What the parts share: places, numbers with their signs, and the tiles of the skills.
+//! What the parts share: places, and numbers with their signs.
 
-use crate::sprite::{Look, Paint, Sheet, Sprite};
+use crate::sprite::{Paint, Sprite};
 use crate::{Picture, Tone, text};
-
-pub const WIDTH: i32 = 52;
-
-/// From the front corner of a top to its back corner.
-const DEEP: i32 = 34;
 
 /// Left, top, width, height in pixels of the picture.
 pub type Place = [i32; 4];
@@ -96,83 +91,6 @@ impl Row<'_> {
                 }
             }
             x += piece.width(self.big);
-        }
-    }
-}
-
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
-pub enum State {
-    #[default]
-    Ready,
-    /// Nothing can be done with it.
-    Dark,
-}
-
-/// The top of a tile with a front of 3, as the tree of the skills has it.
-#[derive(Clone, Debug)]
-pub struct Top {
-    /// What it carries, drawn together with its ice: a sprite of the tiles, the units or the figures.
-    pub stands: &'static Sprite,
-    /// A big sign that lies on the ice.
-    pub sign: Option<&'static Sprite>,
-    pub state: State,
-    /// The ring in the colour of the player: it is chosen.
-    pub ring: bool,
-}
-
-impl Top {
-    pub fn new(stands: &'static Sprite) -> Self {
-        Self { stands, sign: None, state: State::Ready, ring: false }
-    }
-
-    /// `front` is the row of its front corner.
-    pub fn draw(&self, picture: &mut Picture, x: i32, front: i32) {
-        let y = front - self.stands.height + 2;
-        self.stands.draw(picture, x, y, Paint::default());
-        for i in 0..WIDTH {
-            if let Some(tone) = self.stands.tone(i, self.stands.height - 1, Paint::default()) {
-                picture.fill(x + i, front + 2, 1, 3, tone);
-            }
-        }
-        if self.state == State::Dark {
-            self.stands.draw(picture, x, y, Paint { look: Look::Dark, ..Paint::default() });
-            // Its strips begin in a fold under the ice: so the pictures of the skills have it.
-            for i in 0..WIDTH {
-                let up = (26 - (i - 26).abs()) / 3;
-                if let Some(tone) = tile("side-dark").tone(i, 0, Paint::default()) {
-                    picture.fill(x + i, front + 2 - up, 1, 3 + up, tone);
-                }
-            }
-        }
-        if self.ring {
-            rings(picture, x, front, Tone::side(0), &[2, 3]);
-        }
-        if let Some(sign) = self.sign {
-            let ink = Paint { ink: Some(Tone::Night), ..Paint::default() };
-            sign.draw(picture, x + 26 - (sign.width + 1) / 2, front - 17 - sign.height / 2, ink);
-        }
-    }
-}
-
-fn tile(name: &str) -> &'static Sprite {
-    Sheet::Tiles.sprite(name).expect("the file has this tile")
-}
-
-/// Rings on the ice, each so many pixels from its edge.
-fn rings(picture: &mut Picture, x: i32, front: i32, tone: Tone, from_edge: &[i32]) {
-    for &inward in from_edge {
-        let shift = (inward * 7 + 5) / 10;
-        for i in 0..WIDTH {
-            let aside = if i < 26 { 25 - i } else { i - 26 };
-            if aside >= 26 - inward {
-                continue;
-            }
-            let (top, low) = (front - DEEP + aside / 3 + shift, front - 1 - aside / 3 - shift);
-            picture.set(x + i, top, tone);
-            picture.set(x + i, low, tone);
-            if aside == 25 - inward {
-                picture.fill(x + i, top, 1, low - top, tone);
-            }
         }
     }
 }

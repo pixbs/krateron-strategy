@@ -48,7 +48,6 @@ impl Sheet {
 pub enum Look {
     #[default]
     Plain,
-    Dark,
     Out,
     Off,
 }
@@ -60,7 +59,6 @@ impl Look {
         let place = b"nsgwo".iter().position(|known| *known == character)?;
         let tones = match self {
             Look::Plain => [N, S, G, W, Tone::side(side)],
-            Look::Dark => [N, N, N, S, N],
             Look::Out => [S, S, G, W, S],
             Look::Off => [S, S, G, G, S],
         };

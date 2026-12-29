@@ -47,7 +47,6 @@ Other tones for the same sprite, no second drawing:
 
 | Look | `n` | `s` | `g` | `w` | `o` | For |
 |---|---|---|---|---|---|---|
-| dark | n | n | n | s | n | the top of a tile that is off. Its side is the row `side-dark` |
 | out | s | s | g | w | s | what is not there yet, or no more. Only the top, the side stays |
 | off | s | s | g | g | s | a sign on a plate that is off |
 

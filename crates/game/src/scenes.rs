@@ -4,12 +4,11 @@
 
 use kit::bar::Bar;
 use kit::character::{self, Character, Mood, Now, Speech, Who};
-use kit::column::{self, State, Top};
+use kit::column;
 use kit::key::{self, Form, Key, Touch};
-use kit::plate::Told;
 use kit::sprite::{Look, Paint, Sheet, Sprite};
 use kit::store::{Stock, store};
-use kit::{Picture, Tone, motion, plate, text};
+use kit::{Picture, Tone, motion, text};
 use planet::build::acts::pictures;
 use planet::build::marks::Marks;
 use planet::build::moving::Move;
@@ -18,7 +17,7 @@ use planet::build::sphere::{Point3, sphere, tile_at};
 use planet::build::world::{Kind, Pose, Races, Stand, Unit};
 use planet::{Globe, View};
 
-use crate::place::{Frame, Laid, Main, Place, Row, Shared, Still, places};
+use crate::place::{Frame, Place, Shared, Still};
 use crate::play::hud::Zones;
 use crate::{Control, Input, ball, controls, free, guide, map, play, score, shown, title};
 
@@ -28,12 +27,8 @@ pub(crate) type Scene = (&'static str, fn() -> Box<dyn Place>);
 const PARTS: &[Scene] = &[
     ("palette", || Box::new(Still(palette))),
     ("letters", || Box::new(Still(letters))),
-    ("parts", || Box::new(Still(parts))),
     ("signs", || Box::new(Still(flat_signs))),
     ("keys", || Box::new(Still(keys))),
-    ("places", || Box::new(Laid(units))),
-    ("places-buy", || Box::new(Laid(buys))),
-    ("places-space", || Box::new(Laid(space))),
     ("store", || Box::new(Still(stores))),
     ("motion", || Box::new(Still(moments))),
     ("squads", || Box::new(Squads::new(1., OPEN, open_land))),
@@ -274,13 +269,11 @@ fn letters(picture: &mut Picture) {
     looks(picture, y);
 }
 
-/// All sprites of a sheet but those of [`parts`] side by side, in as many rows as the picture asks for. Gives the next free row.
+/// All sprites of a sheet but the flat ones side by side, in as many rows as the picture asks for. Gives the next free row.
 fn rows(picture: &mut Picture, sheet: Sheet, gap: i32, mut y: i32) -> i32 {
     let tallest = sheet.sprites().iter().map(|sprite| sprite.height).max().unwrap_or(0);
     let mut x = 4;
-    for sprite in
-        sheet.sprites().iter().filter(|sprite| !NEW.contains(&sprite.name) && !FLAT.contains(&sprite.name))
-    {
+    for sprite in sheet.sprites().iter().filter(|sprite| !FLAT.contains(&sprite.name)) {
         if x + sprite.width > picture.width as i32 - 4 {
             (x, y) = (4, y + tallest + 2);
         }
@@ -299,12 +292,7 @@ fn looks(picture: &mut Picture, y: i32) {
         sign.draw(picture, x + 2, y + (16 - sign.height) / 2, paint);
         x += sign.width + if name == "ore" { 5 } else { 10 };
     };
-    for (look, ground) in [
-        (Look::Plain, Tone::Snow),
-        (Look::Dark, Tone::Night),
-        (Look::Out, Tone::Snow),
-        (Look::Off, Tone::Glacier),
-    ] {
+    for (look, ground) in [(Look::Plain, Tone::Snow), (Look::Out, Tone::Snow), (Look::Off, Tone::Glacier)] {
         for name in ["ore", "rank-2"] {
             put(name, ground, Paint { look, ..Paint::default() });
         }
@@ -434,62 +422,6 @@ fn stores(picture: &mut Picture) {
     }
 }
 
-/// Plates, words, the tops of the skills and the new signs, where they can as in the pictures `win` and `skills`.
-fn parts(picture: &mut Picture) {
-    let upright = picture.height > picture.width;
-    let figure = |name| Top::new(sprite(Sheet::Figures, name));
-    let unit = Top::new(sprite(Sheet::Units, "unit-2"));
-    let sign = Some(sprite(Sheet::SignsBig, "guide"));
-    let missing = Top { state: State::Dark, sign, ..Top::new(sprite(Sheet::Tiles, "plain")) };
-    let skills = [
-        ("Rank 2", unit, Tone::Night, Tone::Snow, Tone::Night),
-        ("Crossing", Top { ring: true, ..figure("skill-crossing") }, Tone::Snow, Tone::Night, Tone::Night),
-        (
-            "Harvest",
-            Top { state: State::Dark, ..figure("skill-harvest") },
-            Tone::Glacier,
-            Tone::Shade,
-            Tone::Shade,
-        ),
-        ("Rank 3", missing, Tone::Glacier, Tone::Shade, Tone::Shade),
-    ];
-    for (i, (name, top, ground, ink, line)) in skills.into_iter().enumerate() {
-        let (middle, front) = (33 + 62 * i as i32, 52);
-        top.draw(picture, middle - 26, front);
-        let wide = text::width(name, false) + 8;
-        plate::framed(picture, [middle - wide / 2, front + 6, wide, 15], ground, line);
-        text::centred(picture, name, middle, front + 9, false, ink);
-    }
-
-    let tops = ["tower", "high-tower", "skill-again", "skill-deep"];
-    for (i, name) in tops.into_iter().enumerate() {
-        figure(name).draw(picture, 52 * i as i32, 140);
-    }
-
-    let [x, y] = if upright { [4, 150] } else { [252, 4] };
-    plate::plate(picture, [x, y, 224, 62]);
-    let tower = sprite(Sheet::Figures, "tower");
-    tower.draw(picture, x + 5, y + 58 - tower.height, Paint::default());
-    text::line(picture, "Tower", x + 66, y + 7, true, Tone::Night);
-    text::words(picture, "Stops rank 1 and 2, on|its tile and beside it.", x + 66, y + 32, 158, Tone::Night);
-
-    let [left, mut y] = if upright { [4, 316] } else { [322, 126] };
-    for (sheet, names, gap) in
-        [(Sheet::Signs, &NEW[..], 5), (Sheet::SignsBig, &NEW[..4], 5), (Sheet::SignsBig, &NEW[4..], 5)]
-    {
-        let (mut x, tallest) = (left, if sheet == Sheet::Signs { 12 } else { 24 });
-        for name in names {
-            let sign = sprite(sheet, name);
-            sign.draw(picture, x, y + tallest - sign.height, Paint::default());
-            x += sign.width + gap;
-        }
-        y += tallest + 4;
-    }
-}
-
-/// The signs that came with the end and the skills, shown in [`parts`].
-const NEW: [&str; 8] = ["coin", "coin-none", "tower", "high-tower", "hard", "back", "guide", "link"];
-
 /// The signs in one tone, in both sizes and in the tone of the word beside them: on snow and on shade.
 fn flat_signs(picture: &mut Picture) {
     let (width, half) = (picture.width as i32, picture.height as i32 / 2);
@@ -609,71 +541,6 @@ fn keys(picture: &mut Picture) {
                 buy("drill", "Drill", 14, dear),
             ],
         );
-    }
-}
-
-const END: Key = Key {
-    sign: "",
-    word: "End turn",
-    form: Form::Star,
-    state: key::State::Ready,
-    touch: Touch::None,
-    side: None,
-    dark: false,
-    done: 0.0,
-    ms: 0.0,
-    freed: None,
-};
-
-/// Nothing is chosen in a match: four that call, and the skills.
-fn units(picture: &mut Picture, zones: &Zones) {
-    picture.tones.fill(Tone::Glacier);
-    let words = "Win now, or play on until the whole planet is yours.";
-    let told = Told { name: "You can win", words, ..Told::default() };
-    let all = places(zones, Main::Match(1), Row::Things(5), &told);
-    END.draw(picture, all.main[0]);
-    let thing = |sign| Key { sign, form: Form::Thing, ..Key::default() };
-    let things =
-        [thing("key-rank-3"), thing("key-rank-2"), thing("key-rank-1"), thing("base"), thing("skills")];
-    for (key, place) in things.iter().zip(all.row) {
-        key.draw(picture, place);
-    }
-    told.draw(picture, all.plate);
-}
-
-/// What an own tile can buy. One is too dear and has just been tapped.
-fn buys(picture: &mut Picture, zones: &Zones) {
-    picture.tones.fill(Tone::Glacier);
-    let words = "Turns 3 energy into 2 ore a turn.";
-    let told = Told { name: "Drill", words, changes: &[(2, "ore"), (-3, "energy")] };
-    let all = places(zones, Main::Match(2), Row::Buys(3), &told);
-    Key { sign: "undo", word: "Undo", ..Key::default() }.draw(picture, all.main[0]);
-    END.draw(picture, all.main[1]);
-    let buy = |sign, word, price| Key { sign, word, form: Form::Price(price), ..Key::default() };
-    let things = [
-        Key { state: key::State::Dear, ..buy("tower", "Tower", 14) },
-        buy("panels", "Panels", 2),
-        Key { touch: Touch::Over, ..buy("drill", "Drill", 3) },
-    ];
-    for (i, (key, [x, y, width, height])) in things.iter().zip(all.row).enumerate() {
-        let aside = if i == 0 { motion::shake(0.0) } else { 0 };
-        key.draw(picture, [x + aside, y, width, height]);
-    }
-    told.draw(picture, all.plate);
-}
-
-/// Three main keys outside a match.
-fn space(picture: &mut Picture, zones: &Zones) {
-    picture.tones.fill(Tone::Night);
-    let all = places(zones, Main::Outside(3), Row::None, &Told::default());
-    let next = key::State::Next;
-    let main = [
-        Key { sign: "again", word: "Again", dark: true, ..Key::default() },
-        Key { sign: "hard", word: "Hard", dark: true, ..Key::default() },
-        Key { word: "Map", form: Form::Star, state: next, dark: true, ..Key::default() },
-    ];
-    for (key, place) in main.iter().zip(all.main) {
-        key.draw(picture, place);
     }
 }
 

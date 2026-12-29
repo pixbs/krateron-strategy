@@ -154,15 +154,6 @@ nwwwnnnwn
 nwnn..nwn
 nn....nnn
 
-turn-held 9 7
-nn....nnn
-nonn..non
-nooonnnon
-nooooonon
-nooonnnon
-nonn..non
-nn....nnn
-
 goal 7 9
 nnnnnnn
 nooooon
