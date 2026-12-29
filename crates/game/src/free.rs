@@ -13,7 +13,7 @@ use crate::place::{Frame, Go, Main, Place, Row, Shared, places, room};
 use crate::play::hud::Zones;
 use crate::play::stage::{Room, Stage};
 use crate::scenes::Scene;
-use crate::space::{Camera, Space as Sky, disc, draw_stars};
+use crate::space::{Camera, disc, draw_stars};
 use crate::{Control, Input, Key, Sound};
 
 /// Digits of a number, and how many of them come before the gap.
@@ -127,7 +127,7 @@ impl Setup {
         let moved = self.flaps.moves(self.ms) || self.shaken.is_some();
         self.shaken = self.shaken.filter(|(_, since)| !still && self.ms - since < SHAKEN);
         let [main, row] = self.keys();
-        let keys = main.iter().rev().chain(&row).map(|(item, key)| (*item, key.sign));
+        let keys = row.iter().chain(&main).map(|(item, key)| (*item, key.sign));
         self.flaps.turn(self.ms, still, keys);
         moved || self.flaps.moves(self.ms)
     }
@@ -246,16 +246,13 @@ impl Setup {
                 ],
             ];
         };
-        let ready = |is: bool| if is { State::Ready } else { State::Dear };
         let digit = |digit| {
-            let state = ready(self.takes(typed, digit));
-            (Item::Digit(digit), Cap { state, ..main(figure(digit), "") })
+            let state = if self.takes(typed, digit) { State::Ready } else { State::Dear };
+            (Item::Digit(digit), Cap { state, form: Form::Thing, ..main(figure(digit), "") })
         };
+        let undo = (!typed.is_empty()).then_some((Item::Undo, main("undo", "Undo")));
         [
-            vec![
-                (Item::Back, main("back", "Back")),
-                (Item::Undo, Cap { state: ready(!typed.is_empty()), ..main("undo", "Undo") }),
-            ],
+            [(Item::Back, main("back", "Back"))].into_iter().chain(undo).collect(),
             (1..10).chain([0]).map(digit).collect(),
         ]
     }
@@ -264,7 +261,13 @@ impl Setup {
     fn laid(&self, zones: &Zones) -> Laid {
         let ([main, row], name, words) = (self.keys(), self.name(), self.words());
         let told = Told { name: &name, words: &words, ..Told::default() };
-        let all = places(zones, Main::Outside(3), Row::Comb(row.len() as i32), &told);
+        let mut all = places(zones, Main::Outside(3), Row::Comb(4), &told);
+        if self.typed.is_some() {
+            all.row = digits(zones);
+            let [x, y, wide, high] = all.plate;
+            let high_up = if zones.upright { all.row[0][1] - 10 - high } else { y };
+            all.plate = [x, high_up, wide, high];
+        }
         let put = |keys: Vec<(Item, Cap<'static>)>, places: Vec<[i32; 4]>| {
             keys.into_iter().zip(places).map(|((item, key), place)| (item, key, place)).collect()
         };
@@ -275,9 +278,31 @@ impl Setup {
     fn under(&self, zones: &Zones, spot: (i32, i32)) -> Option<Item> {
         let Laid { main, row, plate } = self.laid(zones);
         let key = main.into_iter().chain(row).find(|(.., place)| inside(*place, spot));
-        let [x, y, size] = square(zones);
+        let [x, y, size] = self.square(zones);
         let is_planet = self.typed.is_none() && !inside(plate, spot) && inside([x, y, size, size], spot);
         key.map(|(item, ..)| item).or(is_planet.then_some(Item::Planet))
+    }
+
+    /// Left, top and size of the square the planet lies in: in what keys and plate leave free.
+    fn square(&self, zones: &Zones) -> [i32; 3] {
+        let typed = self.typed.is_some();
+        let [left, top, width, height] = if zones.upright {
+            // Where there is room it stays while a number is typed.
+            let above = |setup: &Self| setup.laid(zones).plate[1] - 8;
+            let low = if zones.low() { above(self) } else { above(&Self::typing(self.free, &[])) };
+            [0, zones.top + 16, zones.width, low - zones.top - 16]
+        } else {
+            let row = self.laid(zones).row;
+            let first = row.iter().map(|(.., [x, ..])| *x).min().unwrap_or(zones.width);
+            if typed {
+                let last = row.iter().map(|(.., [x, _, wide, _])| x + wide).max().unwrap_or(0);
+                [first, 8, last - first, row[0].2[1] - 14]
+            } else {
+                [8, 8, first - 16, zones.height - 16]
+            }
+        };
+        let size = near::size(f64::from(width * 2 / 5).min(f64::from(height) / 2.2));
+        [left + (width - size) / 2, top + (height - size) / 2, size]
     }
 
     /// Which planet gives what is missing.
@@ -318,7 +343,7 @@ impl Setup {
     fn draw(&self, picture: &mut Picture, zones: &Zones, pressed: Option<Item>) {
         let laid = self.laid(zones);
         Told { name: &self.name(), words: &self.words(), ..Told::default() }.draw(picture, laid.plate);
-        for (i, (item, key, [x, y, width, high])) in laid.main.iter().rev().chain(&laid.row).enumerate() {
+        for (i, (item, key, [x, y, width, high])) in laid.row.iter().chain(&laid.main).enumerate() {
             let touch = match Some(*item) {
                 item if item == pressed => Touch::Pressed,
                 item if item == self.focus => Touch::Focus,
@@ -328,7 +353,10 @@ impl Setup {
             let shaken = self.shaken.filter(|(shaken, _)| shaken == item);
             let aside = shaken.map_or(0, |(_, since)| motion::shake(self.ms - since));
             let key = Cap { touch, dark: true, ms: self.ms, ..*key };
-            key.appear(picture, [x + aside, *y, *width, *high], self.flaps.ms(i, self.ms));
+            // Two rows of figures reach into each other.
+            let more = if key.form == Form::Thing && zones.upright { 2 } else { 0 };
+            let place = [x + aside, y - more, *width, high + 2 * more];
+            key.appear(picture, place, self.flaps.ms(i, self.ms));
         }
     }
 
@@ -348,7 +376,6 @@ impl Setup {
         let on = |item| match (item, &self.typed) {
             // One that is not there yet can be pressed: it says what gives it.
             (Item::Digit(digit), Some(typed)) => fits(typed, digit),
-            (Item::Undo, Some(typed)) => !typed.is_empty(),
             _ => true,
         };
         let Laid { main, row, .. } = self.laid(zones);
@@ -471,6 +498,9 @@ impl FreePlay {
         let there = self.shot.as_ref().is_some_and(|shot| shot.size == size);
         if !there {
             self.shot = Some(self.take(size, 0., zones));
+            if self.turned.take().is_some() {
+                self.turn(size, zones);
+            }
         }
         !there
     }
@@ -489,7 +519,7 @@ impl FreePlay {
     fn draw(&self, picture: &mut Picture, zones: &Zones) {
         draw_stars(picture, &HERE, self.time);
         if let Some(shot) = self.turned.as_ref().map(|(_, shot)| shot).or(self.shot.as_ref()) {
-            let [x, y, _] = square(zones);
+            let [x, y, _] = self.setup.square(zones);
             shot.draw(picture, x, y);
         }
         let held = self.finger.as_ref().filter(|finger| !finger.drags);
@@ -545,14 +575,15 @@ impl Place for FreePlay {
             let stage = self.stage();
             stage.aside(east * (1. - eased(ms)), 0.);
             // Day comes from the planet, as on the map.
-            let ([x, y, size], corner) = (square(&zones), f64::from(zones.width).hypot(zones.height.into()));
+            let ([x, y, size], corner) =
+                (self.setup.square(&zones), f64::from(zones.width).hypot(zones.height.into()));
             disc(picture, [x + size / 2, y + size / 2], eased(ms) * corner, Tone::Glacier);
             nearer(stage, picture, &zones, [x, y, size], ms);
             let level = self.setup.free.number();
             let go = (ms >= NEARER).then_some(Go::Play { level, hard: false });
             return Frame { fresh: true, next: Some(0.), go };
         }
-        let [.., size] = square(&zones);
+        let [.., size] = self.setup.square(&zones);
         let moved = self.setup.step(seconds, still);
         let painted = self.prepare(size, &zones);
         let mut fresh = shared.stale || moved || painted;
@@ -660,12 +691,22 @@ pub(crate) fn inside([left, top, width, height]: [i32; 4], (x, y): (i32, i32)) -
 /// Among the stars, far from every sun.
 const HERE: Camera = Camera { at: [0.; 2], zoom: 1. };
 
-/// Left, top and size of the square the planet lies in: over the plate and beside the keys, as on the map.
-fn square(zones: &Zones) -> [i32; 3] {
-    let plate = places(zones, Main::Outside(3), Row::Comb(4), &Told { words: " ", ..Told::default() }).plate;
-    let sky = Sky::new(zones, plate[1]);
-    let (size, [x, y]) = (near::size(sky.grand), sky.middle());
-    [x - size / 2, y - size / 2, size]
+/// Where the ten figures stand: two rows of five, set off by half a one.
+fn digits(zones: &Zones) -> Vec<[i32; 4]> {
+    let Zones { width, height, upright, .. } = *zones;
+    let low = height - (zones.bottom - 20).max(0);
+    // From one to the next, and from row to row: what a finger needs.
+    let least = (44. / zones.points).ceil() as i32;
+    let down = least.max(if upright { 40 } else { 35 });
+    let step = (down * 8 / 7).max(if upright { 46 } else { 40 });
+    let (middle, last) =
+        if upright { (width / 2, low - 132) } else { (((width - 248) / 2).max(step * 11 / 4 + 4), low - 49) };
+    let place = |i: i32| {
+        let (row, at) = (i / 5, i % 5);
+        let x = middle + (at - 2) * step + (2 * row - 1) * step / 4;
+        [x - step / 2 + 1, last - (1 - row) * down - down / 2, step - 2, down]
+    };
+    (0..10).map(place).collect()
 }
 
 /// Whether a planet can have this digit next.
@@ -696,6 +737,7 @@ pub(crate) const SHOWN: Free = Free { size: 5, rivals: 2, sharp: 3, planet: 471 
 pub(crate) const SCENES: &[Scene] = &[
     ("free", || Box::new(FreePlay::of(Setup::new(SHOWN)))),
     ("free-number", || Box::new(FreePlay::of(Setup::typing(SHOWN, &[5, 2])))),
+    ("free-number-first", || Box::new(FreePlay::of(Setup::typing(SHOWN, &[])))),
     ("free-closed", || {
         let missing = Some("sharp3");
         Box::new(FreePlay::of(Setup { given: vec!["free"], missing, ..Setup::typing(SHOWN, &[5, 2]) }))
