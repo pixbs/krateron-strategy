@@ -95,6 +95,7 @@ fn main() {
         let around = |turn| [turn * 360., 20.];
         outside::say(&format!("n4 {view} all land built on {}", compare(&mut races, zoom, around)));
     }
+    // the limit for each race: a fifth more than basalt
     let mut races = Race::ALL.map(|(name, race)| (name, squad_of(race)));
     for (zoom, view) in [(0., "whole"), (1., "near ")] {
         let front = |turn| [10. * turn - 5., -5.];

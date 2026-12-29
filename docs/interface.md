@@ -219,11 +219,22 @@ Shape and tone say which race it is, colour only whose. What a race means in the
 | Desert fortress | two pale steps with a cut of light between them | one low square around a dark court, a pool of light in it, a slim tower at a corner | a paved bed with channels |
 | Tether | a ring with a line straight up | a small ring, a wall bends around it | waves and a cable |
 
+Its squads, rank 1, 2, 3:
+
+| Race | Who | 1 | 2 | 3 |
+|---|---|---|---|---|
+| Basalt | people in long coats | the coat | a white mantle, a spear | a tall shield |
+| White shell | guards in one white skin | the gown | a wide collar, a bow | the gown split over dark legs, a dark breastplate |
+| Saucer | machines without legs | a column | two low walls beside it | four walls that climb round it |
+| Stealth keep | soldiers in dark plates | the jacket | pale shoulders, a blade on a pole | a pointed black shield |
+| Desert fortress | slim people under wide cloth, a scarf in the wind | a short wrap | a cloak, a long gun | strips of it, two short blades |
+| Tether | officers | the short jacket | a long coat, a cape, a rifle | slim armour, a heavy gun |
+
 - Every base and every drill shows the colour of its side from above, near and far.
 - A field ends before the border of its land. The border stays in sight.
 - A base is higher than the drill of its race.
 
-Scenes: `races`, `races-far`, `races-sides`, `races-bare`, `fields`, `fields-far`.
+Scenes: `races`, `races-far`, `races-sides`, `races-bare`, `fields`, `fields-far`, `squads-races`, `squads-races-far`.
 
 ## Screens
 

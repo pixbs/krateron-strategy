@@ -253,7 +253,7 @@ fn strips(picture: &mut Picture, all: &[Strip]) {
 /// from the front, or from behind.
 fn races(picture: &mut Picture, zoom: f64, looks: [(u8, bool); 2]) {
     const N: usize = 3;
-    const CELL: [i32; 2] = [52, 60];
+    const CELL: [i32; 2] = [48, 60];
     const WHOLE: usize = 236;
     let frame = planet::Frame { width: WHOLE, height: WHOLE, above: 0., below: 0., point: 1.5 };
     let view = View { lon: EAST, lat: SOUTH[0], zoom };
@@ -281,7 +281,7 @@ fn races(picture: &mut Picture, zoom: f64, looks: [(u8, bool); 2]) {
         let [x, y] = globe.at(at, 0.).expect("it lies in the middle");
         let column = if beside { [block * 5, 0] } else { [0, block * 3] };
         let to = [(column[0] + race) as i32 * CELL[0], (column[1] + row) as i32 * CELL[1]];
-        cut(picture, to, CELL, &whole, [x - CELL[0] / 2, y - CELL[1] * 3 / 5]);
+        cut(picture, to, CELL, &whole, [x - CELL[0] / 2, y - 36]);
     }
 }
 
