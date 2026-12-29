@@ -142,10 +142,18 @@ impl Key<'_> {
         shape::star(picture, [x, y], radius * there, false, tone);
     }
 
-    /// The word on the sky, with a line of the sky around it where it lies over something else.
+    /// The word on the sky, with a line of the sky around it where it lies over something else. Dark letters turn white
+    /// over the dark parts of a planet.
     fn name(&self, picture: &mut Picture, [x, y]: [i32; 2], big: bool, ink: Tone) {
+        let wide = text::width(self.word, big);
+        let under = (y..y + text::line_height(big))
+            .flat_map(|row| (x - wide / 2..x + wide / 2).map(move |column| [column, row]))
+            .filter_map(|[column, row]| picture.at(column, row));
+        let lost = under.filter(|tone| [Tone::Night, Tone::Dusk].contains(tone)).count() as i32;
+        let turns = !picture.is_dark() && 5 * lost > wide * text::line_height(big);
+        let (ink, edge) = if turns { (Tone::Snow, Tone::Night) } else { (ink, picture.sky) };
         for (u, v) in [(-1, 0), (1, 0), (0, -1), (0, 1)] {
-            text::centred(picture, self.word, x + u, y + v, big, picture.sky);
+            text::centred(picture, self.word, x + u, y + v, big, edge);
         }
         text::centred(picture, self.word, x, y, big, ink);
     }

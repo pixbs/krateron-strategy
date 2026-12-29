@@ -168,6 +168,9 @@ const GLASS: [Splinter; 13] = [
     (7.4, 6.6, 3., 1.5),
 ];
 
+/// How large they are in the middle of a large wood, as a part of those that stand alone.
+const DEEP: f64 = 0.7;
+
 /// The glass on some tiles.
 pub fn wood(world: &World, ids: &[usize], maker: &mut Maker) {
     let inside = |id: usize| ids.contains(&id);
@@ -179,17 +182,21 @@ pub fn wood(world: &World, ids: &[usize], maker: &mut Maker) {
     let turns = turns(world, ids);
     for (&id, turn) in ids.iter().zip(turns) {
         let size = world.sites[id].size;
+        // Splinters on every side add up: within a large wood they stay smaller.
+        let beside = &world.tiles[id].beside;
+        let full = beside.iter().filter(|at| ids.contains(at)).count() as f64 / beside.len() as f64;
+        let low = mix(1., DEEP, full);
         maker.on(&world.tiles[id]);
         for (k, (e, n, tall, r)) in GLASS.into_iter().enumerate() {
             let q = |s: i32| hash([id as i32, k as i32, s]);
             let foot = mul(turned([e, n], turn), size);
-            let tall = tall * mix(0.8, 1.15, q(61));
+            let tall = tall * mix(0.8, 1.15, q(61)) * low;
             splinter(
                 maker,
                 foot,
                 mul(foot, 0.045 * tall),
                 tall,
-                r * size,
+                r * size * low,
                 mix(-0.3, 0.3, q(63)),
                 if k == 0 { Stuff::Gleam } else { Stuff::Glass },
             );

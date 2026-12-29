@@ -44,6 +44,24 @@ impl Sky {
         self.night > 0.5
     }
 
+    /// What is as black as the night would be gone in it: a line of shade goes around it.
+    fn edge(picture: &mut Picture, stage: &Stage) {
+        let black = |picture: &Picture, x, y, sky| {
+            picture.at(x, y) == Some(Tone::Night) && stage.is_sky([x, y]) == sky
+        };
+        for y in 0..picture.height as i32 {
+            for x in 0..picture.width as i32 {
+                if black(picture, x, y, false) {
+                    for (x, y) in [(x - 1, y), (x + 1, y), (x, y - 1), (x, y + 1)] {
+                        if black(picture, x, y, true) {
+                            picture.set(x, y, Tone::Shade);
+                        }
+                    }
+                }
+            }
+        }
+    }
+
     /// Behind the planet, which is in the picture already.
     pub fn draw(&self, picture: &mut Picture, stage: &Stage) {
         // The planet comes with the sky of its day.
@@ -80,6 +98,7 @@ impl Sky {
             trails.draw(&mut sky);
         }
         stage.behind(picture, &sky);
+        Self::edge(picture, stage);
         if self.is_dark() {
             picture.sky = Tone::Night;
         }
@@ -124,6 +143,18 @@ mod tests {
             }
         }
         assert!(sky.iter().filter(|is| **is).count() > 50_000);
+    }
+
+    #[test]
+    fn nothing_black_is_lost_in_the_night() {
+        // Black land under a black sky.
+        let mut table = Table::new(47);
+        table.play.sky.step(Some(Side::Blue), 1.0, true);
+        let (picture, sky) = seen(&table);
+        let black = |i: usize| picture.tones[i] == Tone::Night;
+        let touch = |i: usize| [i + 1, i + picture.width].into_iter().any(|j| black(j) && sky[i] != sky[j]);
+        let inside = 0..sky.len() - picture.width;
+        assert_eq!(inside.filter(|i| black(*i) && touch(*i)).count(), 0);
     }
 
     #[test]

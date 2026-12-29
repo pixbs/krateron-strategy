@@ -52,7 +52,7 @@ How far it stands out over the edge of the planet, in units, on average and at m
 | Basalt | 4.2 / 9.2 | 5.1 / 11.1 |
 | White shell | 3.7 / 5.9 | 5.2 / 9.2 |
 | Saucer monument | 3.8 / 7.7 | 6.0 / 10.7 |
-| Stealth keep | 4.6 / 11.4 | **7.5 / 21.8**, too heavy, not judged |
+| Stealth keep | 4.6 / 11.4 | 6.3 / 17.7, still the highest: within a wood its splinters are down to .7 of those that stand alone |
 | Desert fortress | 3.1 / 6.0 | 5.5 / 10.3 |
 | Tether | 2.7 / 5.6 | 4.4 / 9.0 |
 
