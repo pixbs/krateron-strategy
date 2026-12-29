@@ -12,7 +12,7 @@ use rules::{
 };
 
 use super::figure;
-use super::hand::Hand;
+use super::hand::{Hand, pays};
 use super::hud::{Chosen, Press, Zones};
 use super::lost;
 use super::rival;
@@ -401,7 +401,7 @@ fn holds(game: &Match) -> Option<Words> {
 /// What was bought costs more the next time.
 pub(crate) fn climbs(game: &Match, command: Command) -> Option<Words> {
     let (what, at, name) = match command {
-        Command::Unit(at) => (Purchase::Unit, at, "unit"),
+        Command::Unit(at) | Command::Beyond { at, .. } => (Purchase::Unit, at, "unit"),
         Command::Panels(at) => (Purchase::Panels, at, "panels"),
         Command::Drill(at) => (Purchase::Drill, at, "drill"),
         _ => return None,
@@ -517,6 +517,9 @@ fn dear(price: i32, what: &str, there: i32) -> Words {
 pub(crate) fn chosen(game: &Match, chosen: Chosen) -> Words {
     match chosen {
         Chosen::Unit(at) => since(game, at, foe(game, None, at).unwrap_or_else(|| about(game.state(), at))),
+        Chosen::Tile(at) if game.state().tiles[at].cover == Cover::Base && pays(game, at) => {
+            since(game, at, Words::new("Base", "On your land it can still move. On new land it has moved."))
+        }
         Chosen::Tile(at) => since(game, at, ground(game.state(), at)),
     }
 }

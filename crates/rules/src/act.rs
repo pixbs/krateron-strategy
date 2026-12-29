@@ -1,6 +1,6 @@
 //! What a side can do, what comes of it, and why it may be refused.
 
-use crate::ask::{beside, enter, order, range};
+use crate::ask::{enter, order, range, touches};
 use crate::base::settle;
 use crate::skill::{HARVEST, Skill, again, knows, learn};
 use crate::state::{Cover, Purchase, Rank, Realm, Side, State, Store, TileId, Unit, realm};
@@ -181,7 +181,7 @@ pub fn apply(state: &State, command: Command) -> Result<(State, Vec<Event>), Ref
             check_land(state, at)?;
             let realm = realm(state, base).filter(|r| r.side == state.side && r.base == Some(base));
             let realm = realm.ok_or(Refusal::NoBase)?;
-            if !beside(state, &realm).contains(&at) {
+            if !touches(state, &realm, at) {
                 return Err(Refusal::OutOfRange);
             }
             buy(state, &realm, command, at)

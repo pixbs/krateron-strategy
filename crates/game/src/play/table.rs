@@ -200,6 +200,10 @@ fn sounds(mut state: State, commands: &[Command], claims: &mut usize) -> Vec<Str
                     now.push("step".into());
                 }
             }
+            Command::Beyond { .. } => {
+                now.extend(["build".into(), format!("claim-{}", *count % 5 + 1)]);
+                *count += 1;
+            }
             Command::Rank(_) => now.push("rank".into()),
             Command::End if dark => now.push("dark".into()),
             Command::End if side == PLAYER && next.side != PLAYER => now.push("tap".into()),

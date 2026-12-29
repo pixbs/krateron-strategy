@@ -10,6 +10,7 @@ pub(crate) mod lost;
 pub(crate) mod motion;
 pub(crate) mod pause;
 pub(crate) mod rival;
+mod sheet;
 pub(crate) mod signs;
 pub(crate) mod skills;
 pub(crate) mod stage;
@@ -770,10 +771,12 @@ impl Place for Play {
                 && let Some(at) = self.under(shared, &zones, input)
                 && let Some(speech) = self.talk.leave()
             {
+                self.changed = true;
                 self.teach.heard(shared, speech);
                 return self.hand(shared, Some(at));
             }
-            if let Some(speech) = self.talk.input(shared, input) {
+            if let Some(speech) = self.talk.input(shared, &zones, input) {
+                self.changed = true;
                 // A tap on what he speaks of ends his last word and chooses it.
                 let on = |at: &TileId| beside && self.under(shared, &zones, input) == Some(*at);
                 let at = Some(speech.at).filter(on);
@@ -807,22 +810,20 @@ impl Place for Play {
             return self.key(shared, key);
         }
         let Some(game) = &shared.save.playing else { return };
-        // The planet behind a lesson cannot be seen, so it is not touched.
-        if let Input::Press { x, y, .. } = input
-            && let Some([left, top, width, height]) = self.lesson(game, &zones)
-        {
-            let (x, y) = zones.pixel(x, y);
-            if (left..left + width).contains(&x) && (top..top + height).contains(&y) {
-                return;
-            }
-        }
+        // The planet behind a lesson cannot be seen, so nothing there is chosen. It can be turned.
+        let lesson = self.lesson(game, &zones);
+        let is_seen = |[x, y]: [i32; 2]| {
+            lesson.is_none_or(|[left, top, width, height]| {
+                !(left..left + width).contains(&x) || !(top..top + height).contains(&y)
+            })
+        };
         let touch = self.hud.touch(&self.view(game), &zones, input);
         let tile = match input {
             Input::Hover { x, y } | Input::Press { x, y, .. } | Input::Move { x, y, .. }
                 if touch == Touch::Past =>
             {
                 let (x, y) = zones.pixel(x, y);
-                self.stage.as_ref().and_then(|stage| stage.under([x, y])?.tile)
+                self.stage.as_ref().filter(|_| is_seen([x, y])).and_then(|stage| stage.under([x, y])?.tile)
             }
             _ => None,
         };
@@ -841,7 +842,7 @@ impl Place for Play {
                 let tap = self.turn(&zones, input);
                 if let (Some(watch), Some(stage)) = (&mut self.watch, &mut self.stage) {
                     watch.touch(stage, input, tap);
-                } else if let Some(tap) = tap {
+                } else if let Some(tap) = tap.filter(|tap| is_seen(tap.spot)) {
                     self.tap(shared, tap);
                 }
             }
@@ -960,7 +961,11 @@ impl Place for Play {
                 if let Some(watch) = &self.watch {
                     watch.draw_way(picture, stage);
                 }
-                self.hud.draw(picture, &view, &zones);
+                if self.talk.speaks() {
+                    hud::draw_pause(picture, &zones);
+                } else {
+                    self.hud.draw(picture, &view, &zones);
+                }
                 if taught.is_some() {
                     self.lessons.draw(picture, &zones, low);
                 } else if !self.covered() {

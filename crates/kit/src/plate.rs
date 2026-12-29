@@ -4,8 +4,6 @@ use crate::column::{Place, signed};
 use crate::sprite::{Paint, Sheet, Sprite};
 use crate::{Picture, Tone, text};
 
-/// From the edge of the plate of somebody who speaks to his words, each way.
-const MARGIN: i32 = 7;
 /// Free on all four sides of the words of a plate.
 pub const FREE: i32 = 12;
 /// Capitals and figures.
@@ -89,45 +87,6 @@ impl Told<'_> {
             left += wide + 4;
         }
         text::words(picture, self.words, x, y + text::line_height(false), width - 2 * FREE, Tone::Shade);
-    }
-}
-
-/// How many rows a text takes on the plate of [`speech`].
-pub fn beak_rows(text: &str, width: i32) -> i32 {
-    text::rows(text, width - 2 * MARGIN)
-}
-
-/// The plate of somebody who speaks. It is as high as all its words need and ends above the row `low`.
-/// `letters`: so many of them stand there. `play`: the sign that a tap goes on.
-pub fn speech(picture: &mut Picture, [x, low, width]: [i32; 3], text: &str, letters: usize, play: bool) {
-    let height = beak_rows(text, width) * text::line_height(false) + 11;
-    let y = low - height;
-    plate(picture, [x, y, width, height]);
-    text::first(picture, text, letters, [x + MARGIN, y + MARGIN, width - 2 * MARGIN], Tone::Night);
-    if play && let Some(sign) = Sheet::Signs.sprite("play") {
-        // In the margin: the last row of the words can be a full one.
-        sign.draw(
-            picture,
-            x + width - 1 - sign.width,
-            low - 10,
-            Paint { ink: Some(Tone::Red), ..Paint::default() },
-        );
-    }
-}
-
-/// How far the tip of a [`beak`] is from the plate.
-pub const BEAK: i32 = 5;
-
-/// The beak of a plate that is there already, with its tip at `x`, `y`: to the left of the plate, or `down` below it.
-pub fn beak(picture: &mut Picture, [x, y]: [i32; 2], down: bool) {
-    for (from, long, tone) in [(0, BEAK, Tone::Night), (2, BEAK - 1, Tone::Snow)] {
-        for i in 0..long {
-            if down {
-                picture.fill(x - i, y - from - i, 2 * i + 1, 1, tone);
-            } else {
-                picture.fill(x + from + i, y - i, 1, 2 * i + 1, tone);
-            }
-        }
     }
 }
 

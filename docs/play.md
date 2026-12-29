@@ -36,7 +36,7 @@ The same everywhere. Each has motion or shape, never colour alone. **What can be
 
 How they are drawn: `docs/interface.md`, "Marks on the ground". Picture: [phone](interface/match-phone.png), [desktop](interface/match-desktop.png).
 
-- **Useful** is stricter than legal. A unit is ready when it can claim, fight or rank up. Walking inside its own land is legal but not ready. A base is ready when it can sell a unit and no unit goes dark next turn. Where no base is ready, land is: for panels or a drill that make no unit go dark, or a tower that shuts out a rival's unit of rank 1. Then nothing hops, but End turn does not fill yet. `useful` in the rules answers all three.
+- **Useful** is stricter than legal. A unit is ready when it can claim, fight or rank up. Walking inside its own land is legal but not ready. A base is ready when it can sell a unit, on own or on new land, and no unit goes dark next turn. Where no base is ready, land is: for panels or a drill that make no unit go dark, or a tower that shuts out a rival's unit of rank 1. Then nothing hops, but End turn does not fill yet. `useful` in the rules answers all three.
 - A claim that joins two own realms has the sign `link` over the tile. Units do not merge.
 - At most three kinds of hint at one time.
 
@@ -44,10 +44,10 @@ How they are drawn: `docs/interface.md`, "Marks on the ground". Picture: [phone]
 
 | Moment | On the planet | In the interface |
 |---|---|---|
-| The ring speaks | The planet turns to what it speaks of. Nothing hops | Keys are away. It stands at the left, its words beside it. A tap shows all letters, the next one goes on. In the middle of a turn a tap on a tile sends it away and counts for the tile |
+| The ring speaks | The planet turns to what it speaks of. Nothing hops | Keys are away. It stands at the left behind a white sheet with its words. A tap shows all letters, the next one goes on, Skip ends it. In the middle of a turn a tap on a tile sends it away and counts for the tile |
 | Nothing chosen | Over what is ready something hops, all else is still | End turn is quiet. A key for each unit that can act and each base that can buy, with its ore where there are several, `Build` if only land can. A tap on one chooses it |
 | A unit chosen | Its lines, where it can go, all else dark | Its name and one line. One key: rank up, with the price |
-| A base chosen | Its lines, where a unit can stand, all else dark | Its name and one line. One key: unit, with the price. They are bright at once. A tap on one buys it. The base is one of them only after a tap on the key, so that two quick taps buy nothing |
+| A base chosen | Its lines, where a new unit can stand, on own land and on nobody's beside it, in one outline. All else dark | Its name and one line: on own land the unit can still move, on new land it has moved. One key: unit, with the price. The tiles are bright at once. A tap on one buys it. The new unit is chosen, but not where it has moved: there it kneels and nothing is chosen. The base is one of them only after a tap on the key, so that two quick taps buy nothing |
 | An own empty tile chosen | Its lines. While a key is pressed, its ghost stands on the tile | Its name and one line. Up to three keys: tower, panels, drill, each with picture and price. While one is pressed the plate says what changes a turn |
 | An own tower chosen | Its lines. The tiles it guards are bright, all else dark | Its name and one line. One key: high tower |
 | Too dear | Nothing hops over the base | The key is flat and keeps its price. A tap shakes it, and the line says what is missing |
@@ -301,7 +301,7 @@ Opens after any two of Galena, Amber and Flint. `granite.txt`. The commander ask
 
 ## Who speaks
 
-The ring, and in the stories of `docs/story.md` two or three figures in turns. Each line has one who says it and a mood. They stand in the same place: one sinks, the next rises, and his name stands on the plate. All of them have an own drawing. Which drawing stands for whom is in one place, `crates/game/src/play/figure.rs`.
+The ring, and in the stories of `docs/story.md` two or three figures in turns. Each line has one who says it and a mood. Who begins stands at the left, who answers at the right, and his name stands on the sheet. All of them have an own drawing. Which drawing stands for whom is in one place, `crates/game/src/play/figure.rs`.
 
 The ring is a ring of light on a stand, and its voice is the wave in it. Eight moods, by the moment: `skill` thinking, `energy` worried, `dark` angry, `base` surprised, `warn` and `count` alarm, a win glad, a loss low, all else calm. Picture: [phone](interface/talk-phone.png), [desktop](interface/talk-desktop.png).
 
@@ -349,7 +349,7 @@ The advice at a loss is the same everywhere. The first line that fits:
 
 ### The lessons
 
-A new thing shows itself at work until the player has done it once: a small scene that plays, its name, one or two short sentences, `New` above it. It stands where the plate stands, lying at the lower left. `crates/game/src/play/lesson.rs`.
+A new thing shows itself at work until the player has done it once: a small scene that plays, its name, one or two short sentences. It stands where the plate stands, lying at the lower left. `crates/game/src/play/lesson.rs`.
 
 - It comes when the thing can be done for the first time, after the ring has spoken. It stays until it was done, over turns and matches too, then never again: `did-<name>` in `Save::heard`. What was done by oneself needs no lesson.
 - One at a time, in the order below. One that cannot be done in the next turn makes room for one that can.

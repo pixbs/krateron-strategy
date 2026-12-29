@@ -30,7 +30,7 @@ figure button{position:absolute;right:0;top:0;color:var(--night);min-height:48px
 const HEX=['#0c0a1e','#211f50','#363a82','#4a6896','#5f98a8','#8fbac4','#c3dcdf','#eff9f7'],RGB=HEX.map(h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16)));
 const FONT=/*FONT*/;
 const SCENES=/*SCENE*/;
-const MOVE=/*MOVE*/,W=104,H=128,N=W*H,TICK=90;
+const MOVE=/*MOVE*/,W=208,H=256,N=W*H,TICK=90;
 const SAY={
  calm:{name:'Calm',text:'Tap your unit. The tiles that rise are those it can take.',pace:.055,scene:0,up:1,bow:-.05,stop:-.14,gl:1.28,loud:1},
  glad:{name:'Glad',text:'Now you can hide too. Each tower costs more than the last.',pace:.048,scene:1,up:1.2,bow:.16,stop:.12,gl:1.5,loud:1},
@@ -92,11 +92,11 @@ const BOTS=[
   f(p,s){if(p.c%(s.on?3:7)===0)p.s=(p.s??0)+1;const r=Math.floor(s.t/1.2)%4;return(r===3?1:r)*3+(p.s??0)%3},
   glad(p,s){if(p.c%2===0)p.s=(p.s??0)+1;return(Math.floor(s.t/.6)%2)*3+(p.s??0)%3},low:(p,s)=>saw(Math.floor(s.t/(s.on?.8:1.8)),3)},
  // an office: neat, every second line, in short even bursts
- {n:'cap',name:'Cap',w:{half:15,amp:13,on:'air',seed:5,bend:5,brow:-1},v:(q,t)=>(((q%2)+2)%2?.22:1)*(.55+.45*A(sn(Math.floor(t*6)*2.1+q*.18))),
+ {n:'cap',name:'Cap',w:{half:15,amp:13,on:'air',seed:5,bend:5,brow:-1},v:(q,t)=>(((q*2%2)+2)%2?.22:1)*(.55+.45*A(sn(Math.floor(t*6)*2.1+q*.18))),
   f(p,s){p.y??=2;const to=s.on?pick(p,s,5,1.1):2+Math.round(sn(s.t*.45)*1.3);if(p.c%(s.on?2:5)===0)p.y=step(p.y,to);return p.y+(s.on&&s.word%3===0?5:0)},
   glad:(p,s)=>saw(Math.floor(s.t/(s.on?.13:.5)),5),low:(p,s)=>saw(Math.floor(s.t/(s.on?.7:1.9)),3)},
  // printed: what was said stays on the paper and runs down with it
- {n:'ticket',name:'Ticket',w:{half:30,amp:10,on:'glass',ink:1,seed:6,up:1,bend:6},v:(q,t)=>{const k=q-Math.floor(t*16);return(.25+.75*hash(k*1.7))*(((k%7)+7)%7===0?.1:1)},
+ {n:'ticket',name:'Ticket',w:{half:30,amp:10,on:'glass',ink:1,seed:6,up:1,bend:6},v:(q,t)=>{const k=q-Math.floor(t*16);return(.25+.75*hash(k*1.7))*(((k%7)+7)%7<1?.1:1)},
   f(p,s){p.y??=2;const to=s.on?pick(p,s,5,1.2):2+Math.round(sn(s.t*.4)*1.2);if(p.c%(s.on?2:5)===0)p.y=step(p.y,to);return p.y+(Math.floor(s.t/(s.on?.35:1.2))%2?5:0)},
   glad:(p,s)=>saw(Math.floor(s.t/(s.on?.13:.5)),5),low:(p,s)=>saw(Math.floor(s.t/(s.on?.7:1.9)),3)},
  // strings that are plucked and ring out
@@ -104,7 +104,7 @@ const BOTS=[
   f(p,s){p.y??=2;const to=s.on?pick(p,s,5,1.2):2+Math.round(sn(s.t*.5)*1.4);if(p.c%(s.on?2:5)===0)p.y=step(p.y,to);return p.y+(s.on&&s.word%4===0?5:0)},
   glad:(p,s)=>saw(Math.floor(s.t/(s.on?.18:.6)),5),low:(p,s)=>saw(Math.floor(s.t/(s.on?.8:2)),3)},
  // a moustache: thick, slow, it mumbles
- {n:'hat',name:'Hat',w:{half:17,amp:9,on:'glass',seed:5,bend:3,brow:-1},v:(q,t)=>(((q%2)+2)%2?.62:1)*(.40+.60*A(sn(q*.45+sn(t*5)*1.6))*A(sn(t*8+q*.07))),
+ {n:'hat',name:'Hat',w:{half:17,amp:9,on:'glass',seed:5,bend:3,brow:-1},v:(q,t)=>(((q*2%2)+2)%2?.62:1)*(.40+.60*A(sn(q*.45+sn(t*5)*1.6))*A(sn(t*8+q*.07))),
   f(p,s){p.y??=2;const to=s.on?pick(p,s,5,1.3):2+Math.round(sn(s.t*.45)*1.2);if(p.c%(s.on?2:5)===0)p.y=step(p.y,to);return p.y+(s.on&&s.word%3===1?5:0)},
   glad:(p,s)=>saw(Math.floor(s.t/(s.on?.15:.5)),5),low:(p,s)=>saw(Math.floor(s.t/(s.on?.9:2.2)),3)}].filter(b=>MOVE[b.n]);
 const WAVE={
@@ -113,7 +113,7 @@ const WAVE={
  // the line opens into an O
  surprise:(b,d,q,t,h,s)=>{const r=.46+.08*s.talk;return A(d)<r?{h:0,ring:Math.sqrt(1-(d/r)**2)*b.w.amp*(.62+.38*s.talk)}:{h:0,o:0}},
  // it trembles and hangs a little
- worry:(b,d,q,t,h,s)=>({h:h*.5,o:b.w.bend*.45*d*d+(.7+.6*s.talk)*sn(q*.8+t*31)}),
+ worry:(b,d,q,t,h,s)=>({h:h*.5,o:b.w.bend*.45*d*d+(1.4+1.2*s.talk)*sn(q*.8+t*31)}),
  // a V like drawn brows, sharp teeth; where the wave sits low like a mouth, its ends hang
  angry:(b,d,q,t,h,s)=>({h:h*.35+(((q%5)+5)%5)/4*b.w.amp*(1-A(d))*(.1+.75*s.talk),o:(b.w.brow||1)*(-b.w.bend*1.15*A(d)+b.w.bend*.3)}),
  // full swing, on and off
@@ -127,6 +127,8 @@ const REST={ring:6,siren:3,knight:2,pilot:2,hood:8,lid:3,cap:2,ticket:2,harp:2,h
 BOTS.forEach(async b=>{const m=MOVE[b.n],a=await unpack(m.z);b.frames=Array.from({length:m.n},(_,i)=>a.subarray(i*N,i*N+N));b.an=m.an;b.at=m.at;draw(true)});
 
 const buf=document.createElement('canvas');buf.width=W;buf.height=H;const bg=buf.getContext('2d');
+// The waves are written for half this size: their patterns still count so
+BOTS.forEach(b=>{for(const k of['half','amp','bend','low'])if(b.w[k])b.w[k]*=2});
 function robot(g,b,s,p,x0,y0){if(!b.frames)return;const k=still?(mood==='calm'?REST[b.n]:b.at[mood][0]+2):pose(b,p,s),F=b.frames[k],[mx,my,sl]=b.an[k],d=bg.createImageData(W,H),D=d.data,w=b.w;
   const lamp=mood==='alarm'&&!still?s.t*6.5%2<1:still||s.on?s.talk>.25||still:s.t%2<1.3;
   for(let i=0;i<N;i++){let v=F[i]&15;if(v===15)continue;if(F[i]&32&&!lamp)v=2;const c=RGB[v],j=i*4;D[j]=c[0];D[j+1]=c[1];D[j+2]=c[2];D[j+3]=255}
@@ -134,7 +136,7 @@ function robot(g,b,s,p,x0,y0){if(!b.frames)return;const k=still?(mood==='calm'?R
   // glad: its ends rise and it swings higher; low: its ends hang and it sinks
   const l=still?.9:(s.on?.18+.95*s.talk:.05)*(mood==='low'?.62:mood==='glad'?1.1:1),tt=still?1.3:s.t*(mood==='low'?.55:mood==='glad'?1.15:1),bend=mood==='glad'?1:mood==='low'?-1:0,sh=w.up?-bend*w.bend:0,Wv=WAVE[mood],sag=mood==='low'?w.low||0:0;let ring0=0;
   const put=(i,k)=>{const x=w.up?mx+k:mx+i,y=w.up?my+i:my+k;if(x<0||y<0||x>=W||y>=H)return;const a=F[y*W+x],air=(a&15)===15,gl=a&16;if(w.on==='glass'?!gl:w.on==='air'?!air:!(gl||air))return;const j=(y*W+x)*4;const c=RGB[w.ink?0:7];D[j]=c[0];D[j+1]=c[1];D[j+2]=c[2];D[j+3]=255};
-  for(let i=-w.half;i<=w.half;i++){const r=(i-sh)/(w.half+1+Math.abs(sh)),e=Math.max(0,1-Math.abs(r)),q=i+w.seed,raw=w.amp*1.5*Math.pow(e,.7)*b.v(q,tt)*l,base=Math.round(i*sl)+sag;
+  for(let i=-w.half;i<=w.half;i++){const r=(i-sh)/(w.half+2+Math.abs(sh)),e=Math.max(0,1-Math.abs(r)),q=i/2+w.seed,raw=w.amp*1.5*Math.pow(e,.7)*b.v(q,tt)*l,base=Math.round(i*sl)+sag;
     if(Wv){const f=Wv(b,i/w.half,q,tt,raw,still?{t:1.3,talk:.7,on:true}:s);if(f.ring){const a=Math.round(f.ring),z=Math.min(a,ring0);for(let k=z;k<=a;k++){put(i,base+k);put(i,base-k)}for(let k=a;k<ring0;k++){put(i,base+k);put(i,base-k)}ring0=a;continue}
       ring0=0;const h=Math.round(f.h),o=base+(w.up?Math.round((f.o||0)*.25):Math.round(f.o||0));for(let k=-h;k<=h;k++)put(i,o+k);continue}
     const h=Math.round(raw),o=base-(w.up?0:Math.round(bend*w.bend*(i/w.half)**2));for(let k=-h;k<=h;k++)put(i,o+k)}
@@ -147,10 +149,10 @@ const sky=(g,w,h)=>{g.fillStyle=HEX[4];g.fillRect(0,0,w,h)},fig=(b,x='')=>'<figu
 $('big').innerHTML=BOTS.map(b=>fig(b).replace('</figure>','<button type="button" aria-label="Hear '+b.name+'">Hear</button></figure>')).join('');$('phones').innerHTML=BOTS.map(b=>'<canvas role="img" aria-label="'+b.name+' speaking in a phone screen"></canvas>').join('');
 const im=SCENES.map(s=>{const i=new Image();i.onload=()=>draw(true);i.src=s;return i});
 BOTS.forEach((b,i)=>{const p={},q={},C=.9;
-  view($('big').children[i].firstChild,W,H+14,6,(g,t)=>{sky(g,W,H+14);const L=LINE[b.n][mood].end+2.6,u=b.heard!==undefined?t-b.heard:quiet?-1:(t+i*1.37)%L;robot(g,b,voice(b,t+i,u),p,0,14)});
+  view($('big').children[i].firstChild,W,H+14,3,(g,t)=>{sky(g,W,H+14);const L=LINE[b.n][mood].end+2.6,u=b.heard!==undefined?t-b.heard:quiet?-1:(t+i*1.37)%L;robot(g,b,voice(b,t+i,u),p,0,14)});
   // on the phone it rises from the lower edge, speaks, looks on, and sinks again
   view($('phones').children[i],260,563,3,(g,t)=>{const M=LINE[b.n][mood],T=C+M.end+4.6,u=still?99:Math.max(0,t-since-i*.25)%T,up=still?1:ease(u/.5)*(1-ease((u-(T-.9))/.45)),s=voice(b,t,u-C);sky(g,260,563);const sc=im[M.scene];if(sc.complete)g.drawImage(sc,0,0);
-    if(up>0)robot(g,b,s,q,0,563-H+Math.round(H*(1-up)));if(still||(u>.65&&u<T-1))plate(g,109,563-H+34,147,M.text,still?999:s.n,['left',22],still||u-C>M.end,t)})});
+    if(up>0)robot(g,b,s,q,0,563-H+Math.round(H*(1-up)));if(still||(u>.65&&u<T-1))plate(g,8,478,244,M.text,still?999:s.n,[],still||u-C>M.end,t)})});
 
 // the voices, made in the browser: one short sound for a letter
 const F0={a:800,e:1750,i:2350,o:620,u:480,y:2100},form=c=>F0[c]??1300+1700*hash(c.charCodeAt(0));
@@ -199,7 +201,7 @@ for(const m in SAY)$('mood-'+m).onclick=()=>{hush();mood=m;since=time();for(cons
 // 3D: views from all sides, taken from the same models
 const turn=[];let loaded=false;
 $('models').innerHTML=BOTS.map(b=>fig(b,'tabindex="0"').replace('</figure>','<button type="button" aria-label="Tilt '+b.name+'">Tilt</button></figure>')).join('');
-BOTS.forEach((b,i)=>{const f=$('models').children[i],cv=f.firstChild,m={b,k:0,tilt:1,free:!still,x:0,y:0};turn.push(m);cv.width=W*6;cv.height=(H+14)*6;
+BOTS.forEach((b,i)=>{const f=$('models').children[i],cv=f.firstChild,m={b,k:0,tilt:1,free:!still,x:0,y:0};turn.push(m);cv.width=W*3;cv.height=(H+14)*3;
   const o=document.createElement('canvas');o.width=W;o.height=H+14;const g=o.getContext('2d');
   m.paint=()=>{if(!m.f)return;const F=m.f[m.tilt*48+((Math.round(m.k)%48)+48)%48],d=bg.createImageData(W,H);for(let j=0;j<N;j++){if(F[j]===15)continue;const c=RGB[F[j]];d.data[j*4]=c[0];d.data[j*4+1]=c[1];d.data[j*4+2]=c[2];d.data[j*4+3]=255}
     bg.putImageData(d,0,0);sky(g,W,H+14);g.drawImage(buf,0,14);const G=cv.getContext('2d');G.imageSmoothingEnabled=false;G.drawImage(o,0,0,cv.width,cv.height)};
