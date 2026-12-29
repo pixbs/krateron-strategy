@@ -49,10 +49,10 @@ All numbers here are pixels of the picture, unless they say otherwise. Names in 
 | Row: what can be bought | middle at h − 124, else the same | the same |
 | Comb: settings, figures | above the star, 56 from middle to middle, two rows 66 apart where there are more than four | in pairs above the star, 54 apart, the last one alone. Where keys stand above the star: at their left |
 | Plate | in the middle, 8 above the highest of these keys, 28 narrower than the picture at most | in a match in the lower left corner, 12 from both edges, at most 128 wide. Elsewhere 8 below the upper edge, 34 from the right one, at most 142 wide |
-| Win, while the goal is met | a hexagon at the right, middle at w − 34, top + 79 | a hexagon at the left, middle at 62, 112 |
-| Lesson, in the place of the plate | 80 high, its lower edge that of the plate. The scene 88 × 70 at the left, the words at its right. `New` in snow on a strip of night on its upper edge | 112 wide, 10 before the left and above the lower edge. The scene above the words, lower on a phone. While Win is there it waits |
+| Win, while the goal is met | a star of eight wide points, 30 from its middle to a point, flag and word in it: in the middle, top + 84. In a low window beside the planet, middle at w − 40 | the same, 38, middle at 62, 112 |
+| Lesson, in the place of the plate | the form of the plate, 12 free on all sides. The scene at the left, 72 wide and as high as the words. In a low window without it | in the lower left corner, 112 wide. The scene above the words, 54 high, lower on a phone. While Win is there it waits |
 | Who speaks | 104 × 128 at the lower left corner. The plate from x = 109 to 4 before the edge, its beak at the height of the wave, 83 from below. | the same, the plate 152 wide |
-| Planet | its middle is the middle of what is free between bar and row | the same, beside the keys |
+| Planet | its middle is the middle of what is free from top + 88 to h − 190. Where that is less than the screen is wide, up to top + 54 and down to the row, so that it stays large | the middle of the picture, from 34 to 4 above the lower edge. On a screen nearly as high as wide smaller, for the arc of the keys |
 
 - **Close stands where Undo does.** Close while something is chosen, a rival's unit too: it lets go of it and of the key in hand, nothing else. Undo only while nothing is chosen. So who presses there twice out of habit takes nothing back: Undo waits its 600 ms.
 - **Undo moves no key.** Tower, panels and drill always come in this order.
@@ -229,7 +229,7 @@ Phone and desktop for each. Tablet: [turn](interface/turn-tablet.png).
 | Base chosen, too dear [phone](interface/dear-phone.png) [desktop](interface/dear-desktop.png) | the plate, bright tiles if there is ore, the key Unit | a bright tile: a unit is bought there, and it is chosen at once if it can still move. Key: it stays pressed, and the base is one of them too. The base again: nothing chosen. Too dear: the key shakes, the plate says what is missing |
 | A purchase leaves a unit dark [phone](interface/dark-phone.png) [desktop](interface/dark-desktop.png) | `dark` over each unit that will go, the plate says how many. Nothing chosen: the same | still allowed |
 | Nothing left to do [phone](interface/done-phone.png) [desktop](interface/done-desktop.png) | End turn is white, the row is empty | End turn |
-| The goal is met [phone](interface/goal-phone.png) [desktop](interface/goal-desktop.png) | the key Win, the only white one. End turn stays where it is. Own land lights up. The plate says so until the first own action, not again in this match: [two turns later](interface/goal-on-phone.png), [desktop](interface/goal-on-desktop.png) | Win: the match is won. End turn: plays on |
+| The goal is met [phone](interface/goal-phone.png) [desktop](interface/goal-desktop.png) | the star of Win. It floats 2 up and down and is all that asks for a tap: the star of End turn stays where it is and does not beat. Own land lights up. The plate says so until the first own action, not again in this match: [two turns later](interface/goal-on-phone.png), [desktop](interface/goal-on-desktop.png) | Win: the match is won. End turn: plays on |
 | The rival's turn [phone](interface/rival-phone.png) [desktop](interface/rival-desktop.png) | an edge 4 wide in his colour, stones along his way, the tile he took. The plate says that they move, the star is Faster | Faster or the planet: faster. Drag: the camera stops following |
 | Something was lost [phone](interface/lost-phone.png) [desktop](interface/lost-desktop.png) | the plate says all of it in one, `rubble` over each tile. Until the first tap a border 3 wide in the colour of who has it now, around each tile that was taken | a tile with `rubble`: the plate says what stood there and who took it. A choice has its own words, after Close the losses are back. Away with the first own action |
 | Win [phone](interface/win-phone.png) [desktop](interface/win-desktop.png) | planet, receipt | again, hard, map as the next step. Anywhere while it is printed: all of it. The planet: turns |
@@ -258,6 +258,7 @@ Only whole pixels, no blur, no fade. 12 pictures a second for what lives, up to 
 | A key means something new | a hexagon flaps over from its middle in 160 ms, a star grows out of its word, the main key first, the next ones 35 ms apart. Gone: at once | `flap` |
 | A figure or a letter comes | from below the edge in 160 ms, fast first: `1 − (1 − t)³` | `rise` |
 | It goes | 120 ms, slow first: `1 − t²` | `sink` |
+| A unit, a base or land is done | a small star leaves its key and flies into that of End turn, 400 ms, which then has grown a little. Undo takes both back. Less motion: at once | |
 | Too dear and tapped | to the side by 2, −2, 2, −2, 1, −1, 40 ms each | `shake` |
 | Lamp, ore, target | 1, 2, 2, 1 pixels up, then 7 pictures still: once a second. Tile × 5 pictures apart, so they do not hop together. | `hop` |
 | `dark` | away in pictures 3 and 5 of 12 | |
@@ -303,7 +304,7 @@ Everything the game writes. Short, small words, two short sentences at most. One
 | Map | 2 of 4 planets are yours. Tap a planet. / 9 of 21 planets are yours. Tap a galaxy. / You get / You have |
 | Map, closed | Closed / Win {name} first. / Win 2 of Galena, Amber, Flint. You have 1. Below a sun: Win Tuff, Win 2 of 3 |
 | Guide | `docs/play.md`, "The guide" |
-| Lesson, `New` above it | Land. A unit takes one tile a turn. Tap it, then a bright tile. / Unit. Your base sells units for ore. Each one takes a tile a turn. / Energy. Units eat it, land gives it. Take land, or a unit goes dark. / Skills. Pay ore to learn one. It lasts for this planet. / Bases. Rank 2 walks into a base. A quarter of its ore is yours. |
+| Lesson | Land. A unit takes one tile a turn. Tap it, then a bright tile. / Unit. Your base sells units for ore. Each one takes a tile a turn. / Energy. Units eat it, land gives it. Take land, or a unit goes dark. / Skills. Pay ore to learn one. It lasts for this planet. / Bases. Rank 2 walks into a base. A quarter of its ore is yours. |
 | Lesson of a skill | Rank 2. Raise a unit. It takes rank 1, drills and bases. / Rank 3. Raise a rank 2. It takes everything, and eats 1 ore a turn. / Panels. They give 2 energy a turn. Build one on empty land. / Drill. It turns 3 energy into 2 ore a turn. Build one on empty land. / Tower. It keeps rank 1 and 2 out, here and beside it. / High tower. Raise a tower. It stops all, for 3 energy a turn. / Harvest. Spires pay 2 ore. Send a unit there. / Crossing. Units step over one tile of water. Try the far side. / Again. A unit that is done moves once more for 3 energy. / Deep drill. Your drills give 3 ore instead of 2. End the turn. |
 
 **The plate**: name, then what it is good for.
