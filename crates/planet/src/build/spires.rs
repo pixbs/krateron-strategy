@@ -123,6 +123,9 @@ fn key(world: &World, ids: &[usize]) -> String {
 }
 
 fn build(world: &World, ids: &[usize], maker: &mut Maker) {
+    if super::homes::wood(world, ids, maker) {
+        return;
+    }
     let place: HashMap<usize, usize> = ids.iter().enumerate().map(|(i, id)| (*id, i)).collect();
     let mut plots: Vec<Plot> = ids.iter().map(|id| Plot::new(world, *id, &place)).collect();
     let number = maker.number();

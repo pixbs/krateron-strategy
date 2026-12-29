@@ -241,6 +241,14 @@ Its squads, rank 1, 2, 3:
 | Desert fortress | slim people under wide cloth, a scarf in the wind | a short wrap | a cloak, a long gun | strips of it, two short blades |
 | Tether | officers | the short jacket | a long coat, a cape, a rifle | slim armour, a heavy gun |
 
+Each has a home planet in its own style. A match stands on that of the first race in it that is not basalt, and so do the map and free play when it is near: words, keys and plates take its tones too.
+
+| Race | Its planet |
+|---|---|
+| White shell | one white skin around still, black water. A fine line runs beside each shore. A wood is a skin on edge that winds to its middle; a squad stands between its turns, or on them where they are close |
+
+How they look, and why: `art/source/home-planets/README.md`. Scene: `home-shell`. The planets of the other four are not drawn yet, they play on ice.
+
 - Every base, every drill and every tower shows the colour of its side from above, near and far.
 - A field ends before the border of its land. The border stays in sight.
 - A base is higher than the drill of its race.

@@ -150,7 +150,7 @@ fn times(n: usize) {
 }
 
 fn stages(n: usize, home: Home, race: Race) {
-    use planet::build::{city, land, mesh::Maker, net, panels, spires, world::World};
+    use planet::build::{city, homes, mesh::Maker, net, panels, spires, world::World};
     let (stands, races) = planets::stands(n, race);
     let time = |name: &str, work: &mut dyn FnMut()| {
         let start = std::time::Instant::now();
@@ -162,7 +162,8 @@ fn stages(n: usize, home: Home, race: Race) {
     let mut world = world.expect("built");
     time("net", &mut || net::Net::default().plan(&mut world));
     let mut maker = Maker::default();
-    time("land", &mut || land::land(&world, &mut maker));
+    time("water", &mut || drop(homes::water(&world, &mut maker)));
+    time("land", &mut || homes::land(&world, &mut maker));
     time("city", &mut || city::build(&world, &mut maker));
     time("panels", &mut || panels::panels(&world, &mut maker));
     let before = maker.mesh.faces.len();

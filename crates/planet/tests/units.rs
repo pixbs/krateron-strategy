@@ -14,7 +14,7 @@ use planet::build::ticks::ticks;
 use planet::build::units::{settle, squad, squads};
 use planet::build::world::{Kind, Pose, Race, Races, Stand, Unit, World};
 use planet::build::{city, panels, spires, tower};
-use planet::{Frame, Globe, Only, View};
+use planet::{Frame, Globe, Home, Only, View};
 
 fn open(n: usize) -> World {
     let file = format!("{}/tests/scenes/{n}.state", env!("CARGO_MANIFEST_DIR"));
@@ -256,6 +256,42 @@ fn no_figure_stands_in_a_wall() {
             let share = points.iter().filter(inside).count() as f64 / points.len() as f64;
             let place = format!("{n} {id} {:?} {:?} {}", site.race, site.kind, site.variant);
             assert!(share < 0.002, "{place}, rank {rank}: {share:.3}");
+        }
+    }
+}
+
+/// Where its turns are too close he stands on them.
+#[test]
+fn nobody_sinks_into_the_skin_of_a_grove() {
+    let tiles = sphere(4);
+    let mut wood = vec![40];
+    for rank in [1, 3, 1, 3, 1, 3] {
+        let unit = Some(Unit { rank, pose: Pose::Ready });
+        let stand = |id: usize| match wood.contains(&id) {
+            true => Stand { kind: Kind::Spires, side: 1, unit },
+            false => Stand { kind: Kind::Empty, side: 0, unit: None },
+        };
+        let stands: Vec<Stand> = (0..tiles.len()).map(stand).collect();
+        let mut world = World { home: Home::Pearl, ..World::of(4, &stands, [Race::Shell; 4]) };
+        let (mut grove, mut top) = (Maker::default(), Maker::default());
+        spires::spires(&world, &mut grove);
+        settle(&mut world, &grove.mesh);
+        squads(&world, &mut top, &Acts::default().stances(&world, None, false));
+        let (skin, figures) = (faces(&world, &grove), faces(&world, &top));
+        for id in &wood {
+            let covers = |face: &Vec<Point3>, [x, y, z]: Point3| {
+                let most = face.iter().map(|p| p[2]).fold(0., f64::max);
+                roof(face, [x, y]).is_some_and(|high| high.min(most) > z + 0.05)
+            };
+            let points: Vec<&Point3> = figures[*id].iter().flatten().filter(|p| p[2] > 0.3).collect();
+            let inside = points.iter().filter(|p| skin[*id].iter().any(|face| covers(face, ***p))).count();
+            let share = inside as f64 / points.len() as f64;
+            assert!(share < 0.05, "tile {id} of {}, rank {rank}: {share:.3}", wood.len());
+        }
+        if rank == 3 {
+            wood = wood.iter().flat_map(|id| [&tiles[*id].beside[..], &[*id]].concat()).collect();
+            wood.sort_unstable();
+            wood.dedup();
         }
     }
 }

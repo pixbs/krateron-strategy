@@ -509,6 +509,13 @@ fn scene(level: usize, change: fn(&mut Level), command: Option<Command>, hand: H
     Box::new(Play::new(Begin::Scene(Box::new(game)), hand))
 }
 
+/// A planet of one of the five races in its own style, before anybody speaks.
+fn home(level: u32) -> Box<dyn Place> {
+    let mut level = planets().iter().find(|planet| planet.id == level).expect("a planet of the game").clone();
+    level.says.clear();
+    Box::new(Play::scene(Match::start(&level)))
+}
+
 /// The player's base and bare tiles in a level, lowest first, so that no scene names a tile by number.
 fn own(level: usize) -> (TileId, Vec<TileId>) {
     let tiles = &campaign()[level - 1].first.tiles;
@@ -561,6 +568,7 @@ pub(crate) const SCENES: &[Scene] = &[
     }),
     // The turns to hold stand there from the first moment, as in the levels after it.
     ("level-11", || Box::new(Play::start(11, false))),
+    ("home-shell", || home(43)),
 ];
 
 #[cfg(test)]
