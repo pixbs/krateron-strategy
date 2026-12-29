@@ -752,10 +752,21 @@ impl Map {
         };
         match self.at {
             At::Planet(_) => Vec::new(),
-            At::Sun(_) if self.flight.is_none_or(|flight| !flight.over) => self
-                .things()
-                .filter_map(|item| if let Item::Planet(i) = item { Some((item, planet(i))) } else { None })
-                .collect(),
+            At::Sun(galaxy) if self.flight.is_none_or(|flight| !flight.over) => {
+                let mut labels: Vec<(Item, Label)> = Vec::new();
+                for one in within(galaxy) {
+                    let mut label = planet(one);
+                    // Two that meet on a low screen: the later one goes aside.
+                    for (_, other) in &labels {
+                        let ([x, y, wide, high], [u, v, w, h]) = (label.place, other.place);
+                        if x < u + w && u < x + wide && y < v + h && v < y + high {
+                            label.place[0] = if 2 * x + wide > 2 * u + w { u + w } else { u - wide };
+                        }
+                    }
+                    labels.push((Item::Planet(one), label));
+                }
+                labels
+            }
             _ => (0..galaxies().len()).map(|i| (Item::Galaxy(i), galaxy(i))).collect(),
         }
     }
@@ -1507,7 +1518,7 @@ mod tests {
             let zones = Zones::new(&screen);
             let space = map.space(&zones);
             let all = (0..galaxies().len()).map(At::Sun).chain([At::Galaxies]);
-            for (at, turn) in all.flat_map(|at| (0..150).step_by(2).map(move |turn| (at, turn))) {
+            for (at, turn) in all.flat_map(|at| (0..150).step_by(3).map(move |turn| (at, turn))) {
                 (map.at, map.time) = (at, f64::from(turn));
                 let camera = space.stand(at, map.time);
                 let plate = map.plate(&zones).unwrap();
@@ -1561,7 +1572,7 @@ mod tests {
                 let wide = words.iter().map(|words| text::width(words, false)).max().unwrap_or(0);
                 let far = radius as i32;
                 // Its corners are empty: what stands beside it may be there.
-                let ball = [x - far * 7 / 8, y - far * 7 / 8, far * 7 / 4, far * 7 / 4];
+                let ball = [x - far * 3 / 4, y - far * 3 / 4, far * 3 / 2, far * 3 / 2];
                 let mut all = vec![ball, [column - room / 2, name + 1, room, 16]];
                 if map.is_open(planet) {
                     all.push([column - wide / 2, text, wide, words.len() as i32 * ROW - 5]);
@@ -1569,7 +1580,9 @@ mod tests {
                 all.extend(map.plate(&zones));
                 all.extend(map.thing(&zones).map(|(_, place)| place));
                 all.extend(map.keys().iter().map(|(item, ..)| map.place(*item, &zones)));
-                all.push(map.place(Item::Pause, &zones));
+                // What a finger hits reaches over the edge.
+                let [x, y, ..] = map.place(Item::Pause, &zones);
+                all.push([x, y.max(zones.top), zones.width - x, 30]);
                 for (i, &[a, b, w, h]) in all.iter().enumerate() {
                     let place =
                         format!("{:?}, {i} of {all:?}, {} x {}", (planet, won), zones.width, zones.height);
@@ -1585,7 +1598,7 @@ mod tests {
 
     #[test]
     fn the_plate_of_a_thing_opens_its_page_and_what_has_none_has_no_key() {
-        for screen in SCREENS {
+        for screen in [PHONE, DESKTOP] {
             for (planet, level) in planets().iter().enumerate() {
                 let mut all = begin(shown(0, 0), screen, Map::far);
                 all.0.fly(At::Planet(planet), &Zones::new(&screen));

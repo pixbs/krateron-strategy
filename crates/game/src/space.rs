@@ -120,7 +120,7 @@ impl Space {
                 - if narrow {
                     66.
                 } else if upright {
-                    58.
+                    63.
                 } else {
                     48.
                 },
