@@ -45,11 +45,13 @@ class Main : Activity() {
         super.onStart()
         Game.still(!ValueAnimator.areAnimatorsEnabled())
         Game.away(false)
+        sounds.music.start()
         picture.wake()
     }
 
     override fun onStop() {
         Game.away(true)
+        sounds.music.stop()
         super.onStop()
     }
 

@@ -3,9 +3,12 @@ package co.dimm.krateron
 import android.content.Context
 import android.media.AudioAttributes
 import android.media.SoundPool
+import java.nio.ByteBuffer
+import java.nio.ByteOrder
 
 /** The files of shell/sounds, ready to play by name. */
 class Sounds(context: Context) {
+    val music = Music(context)
     private val assets = context.assets
     private val pool = pool(3)
     private val loaded = assets.list("").orEmpty().filter { it.endsWith(".wav") && !it.startsWith("voice-") }
@@ -22,6 +25,13 @@ class Sounds(context: Context) {
 
     private fun load(pool: SoundPool, name: String) = assets.openFd("$name.wav").use { pool.load(it, 1) }
 
+    /** Milliseconds. The bytes a second are a number of 4 bytes, from byte 28 on. */
+    private fun time(name: String) = assets.openFd("$name.wav").use {
+        val head = ByteArray(32)
+        it.createInputStream().read(head)
+        it.length * 1000 / ByteBuffer.wrap(head).order(ByteOrder.LITTLE_ENDIAN).getInt(28)
+    }
+
     /** Lines of the game: a name, behind it "half" if it is half as loud, "load" if it is for later,
      *  and a number if it is higher or lower: 103 is 3 percent higher. */
     fun play(lines: List<String>) {
@@ -34,10 +44,12 @@ class Sounds(context: Context) {
                 name.startsWith("voice-") -> notes[name]?.let { speech.play(it, 1f, 1f, 1, 0, 1f) }
                 else -> loaded[name]?.let { pool.play(it, volume, volume, 1, 0, rate) }
             }
+            if (name == "win" || name == "loss") music.stepBack(time(name))
         }
     }
 
     fun release() {
+        music.release()
         pool.release()
         speech.release()
     }
