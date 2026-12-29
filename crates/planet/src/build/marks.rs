@@ -36,8 +36,9 @@ const HIGH: f64 = 0.08;
 const BORDER: f64 = 0.9;
 const RING: f64 = 1.9;
 const COS_30: f64 = 0.866_025_403_784_438_6;
-/// Lines for three pixels, and how many of them go into one. Lines end on whole pixels, so fewer leave holes.
+/// Lines for three pixels and for two, and how many of them go into one. Lines end on whole pixels, so fewer leave holes.
 const WIDE: i32 = 17;
+const BOLD: i32 = 9;
 const FINE: f64 = 8.;
 
 /// The lines in a chosen tile, as parts of the way from its border to its middle: how thick the first one is, the gap
@@ -91,7 +92,12 @@ pub fn marks(world: &World, maker: &mut Maker, marks: &Marks, scale: f64, open: 
     }
     let lit = |id: usize| marks.reach.contains(&id) || marks.chosen == Some(id);
     for id in (0..world.tiles.len()).filter(|id| world.sites[*id].side > 0 && !open.contains(id)) {
-        let wide = if marks.realm.contains(&id) { WIDE } else { 1 };
+        let wide = match marks.reach.is_empty() {
+            _ if marks.realm.contains(&id) => WIDE,
+            true => 1,
+            // it alone tells a walk on own land from new land
+            false => BOLD,
+        };
         for i in 0..wide {
             border(world, maker, id, BORDER + f64::from(i) / FINE / scale);
         }

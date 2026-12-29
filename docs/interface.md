@@ -179,15 +179,15 @@ All numbers here are pixels of the picture, unless they say otherwise. Names in 
 | Mark | Drawn as |
 |---|---|
 | Chosen: a unit, a base, an own tile, a tower | hexagon lines in the colour of the side leave the border and go inwards, thinner and thinner, a gap of a pixel or little more between them, none after about a quarter of the way to the middle. 2 pixels of the border always have the colour. One pixel beside a figure stays free |
-| Where it can go | the tiles stay as they are, flat, edge to edge, with no line around them. The border of every realm runs on as if nothing were chosen, over bright and dark tiles: inside the own one it is a walk, beyond it is new land. One line of glacier where two of them meet, their border where two sides meet. `target` over what a tap takes |
+| Where it can go | the tiles stay as they are, flat, edge to edge, with no line around them. The border of every realm is 2 wide instead of 1 and runs on over bright and dark tiles: inside the own one it is a walk, beyond it is new land. One line of glacier where two of them meet, their border where two sides meet. `target` over what a tap takes |
 | Everywhere else | the whole tile one step darker, with all that stands on it: snow and frost turn steel, pale, glacier and steel turn shade, shade turns dusk, dusk night. The colours of the sides stay. Over a closed tile `need-2` or `need-3`. Can it go nowhere, nothing is dark |
 | Under the pointer or a finger that is down, where it can go | a line within the border, a fifth of the way to the middle, and the stones of a rival's move along the way, tile by tile |
 | Where a rival's chosen unit can go, what an own tower guards | the same as for an own unit, for the rival in his colour |
 | The key that chooses it is under the finger or the pointer, the keyboard is on it | two thin rings of night |
-| Tiles that a rival has just taken | their border 3 wide instead of 1 |
+| Tiles that a rival has just taken | their border 3 wide |
 | Corners of white tiles | three ticks of glacier, 2.6 units long, where three tiles meet. Only near |
 
-Tried and left out: tiles that stand up, each with its rim, for they did not hang together. Light around the squad. The whole tile in the side's colour. It hides what stands there and reads as own land already. A bold outline around all that can be reached: it lay on the border of the own land, and nobody saw which tiles were new.
+Tried and left out: tiles that stand up, each with its rim, for they did not hang together. Light around the squad. The whole tile in the side's colour. It hides what stands there and reads as own land already. A bold outline around all that can be reached: it lay on the border of the own land, and nobody saw which tiles were new. Borders of 1, too little to find the own land, and of 3, as bold as the chosen tile.
 
 **Towers**: a strange thing and the frame in which its race holds it, "The six races". A tower has one light in the side's colour, a high tower two: around the thing or across it, seen from right above too. Nobody's has none, nor has the ghost of one that is not bought yet. From far away each is a few simple bodies at the same places, its light one line or spot: Basalt one black ring or two, the shell one round wall or two, the saucer one cut or two that cross, the keep and the fortress a spot or a spot in a line, the tether a ring of light around the ball or a line across it.
 
