@@ -33,7 +33,7 @@ Once for each clone: `git config core.hooksPath .githooks`.
 - To release: all issues of the milestone closed, `main` green, then `git tag v1.2.0 origin/main` and `git push origin v1.2.0`. A published release and its tag cannot be changed any more.
 - Android and iPhone always carry the same version and build number, else `release.yml` stops.
 - After a release a pull request with the next version in `Cargo.toml` follows at once: until then `ci` is red.
-- Testers get a build of `main` in between with `gh workflow run release`. TestFlight takes each commit once.
+- Testers get a build of `main` in between with `gh workflow run release`. The same commit can be released later, it is not uploaded twice.
 - A mend that cannot wait starts at the tag, not on `main`. On `main` its version would conflict and `ci` would not run, so its pull request goes against a branch made from the tag, such as `1.2`. Is it green and its issue closed by hand, its last commit gets the tag. A second pull request brings the mend to `main`.
 
 ## Decide, do not ask

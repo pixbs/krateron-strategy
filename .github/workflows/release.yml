@@ -114,7 +114,7 @@ jobs:
 
   web:
     if: github.ref_type == 'tag'
-    needs: same
+    needs: testflight
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -171,7 +171,13 @@ jobs:
           KEY_ID: ${{ secrets.ASC_KEY_ID }}
           ISSUER: ${{ secrets.ASC_ISSUER_ID }}
           TEAM: ${{ vars.APPLE_TEAM }}
+          GH_TOKEN: ${{ github.token }}
         run: |
+          # TestFlight takes a build number once: testers may have this commit from a run by hand.
+          there="$(for run in $(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/release.yml/runs?head_sha=$GITHUB_SHA" --jq '.workflow_runs[].id'); do
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/jobs?filter=all" --jq '.jobs[].steps[] | select(.name == "Sign and upload" and .conclusion == "success") | .name'
+          done)"
+          [ -z "$there" ] || { echo "::notice::This commit is at TestFlight already"; exit 0; }
           printf '%s\n' "$KEY" > "$RUNNER_TEMP/key.p8"
           cat > options.plist <<END
           <?xml version="1.0" encoding="UTF-8"?>
@@ -190,7 +196,7 @@ jobs:
   # The last one, for what is public here cannot be changed any more.
   release:
     if: github.ref_type == 'tag'
-    needs: [allowed, web]
+    needs: [allowed, web, testflight]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
