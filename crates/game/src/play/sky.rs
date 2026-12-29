@@ -44,6 +44,22 @@ impl Sky {
         self.night > 0.5
     }
 
+    /// What is as black as the night would be gone in it: a line of shade goes around it.
+    fn edge(&self, picture: &mut Picture, stage: &Stage) {
+        let black = picture.clone();
+        for y in 0..picture.height as i32 {
+            for x in 0..picture.width as i32 {
+                let on_planet = |[x, y]: [i32; 2]| black.at(x, y) == Some(Tone::Night) && !stage.is_sky([x, y]);
+                if black.at(x, y) == Some(Tone::Night)
+                    && stage.is_sky([x, y])
+                    && [[x - 1, y], [x + 1, y], [x, y - 1], [x, y + 1]].into_iter().any(on_planet)
+                {
+                    picture.set(x, y, Tone::Shade);
+                }
+            }
+        }
+    }
+
     /// Behind the planet, which is in the picture already.
     pub fn draw(&self, picture: &mut Picture, stage: &Stage) {
         // The planet comes with the sky of its day.
@@ -80,6 +96,7 @@ impl Sky {
             trails.draw(&mut sky);
         }
         stage.behind(picture, &sky);
+        self.edge(picture, stage);
         if self.is_dark() {
             picture.sky = Tone::Night;
         }
