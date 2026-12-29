@@ -18,6 +18,8 @@ pub struct Top {
     pub only: Only,
     /// As in [`Face`].
     pub shut: bool,
+    /// As in [`Face`].
+    pub group: u8,
     /// Whose light counts for the whole face, if not that of its own middle.
     pub mid: Option<Point3>,
 }
@@ -146,11 +148,10 @@ impl Maker {
             paving: top.paving,
             only: top.only,
             shut: top.shut,
+            group: top.group,
             first: self.mesh.points.len() as u32,
             count: at.len() as u8,
         });
-        // In steps of 1/512, as the original keeps it: tops within a step are of one height.
-        let height = |z: f64| (z.clamp(-60., 60.) * 512. + 0.5).floor() as f32 / 512.;
         let points = at.iter().zip(points).map(|(at, p)| Point { at: small(*at), height: height(p[2]) });
         self.mesh.points.extend(points);
     }
@@ -197,6 +198,7 @@ impl Maker {
                 whole: look.whole,
                 net: look.net,
                 turns: look.turns,
+                groups: [0; 2],
             });
             start = end;
         }
@@ -222,13 +224,18 @@ impl Maker {
     }
 }
 
+/// In steps of 1/512, as the original keeps it: tops within a step are of one height.
+pub(super) fn height(z: f64) -> f32 {
+    (z.clamp(-60., 60.) * 512. + 0.5).floor() as f32 / 512.
+}
+
 /// A direction, each part rounded to 1/127 as the original keeps it, or some faces change at a limit.
 fn way(v: Point3) -> Vec3 {
     let [x, y, z] = v.map(|v| (v * 127. + 0.5).floor() as f32 / 127.);
     Vec3::new(x, y, z)
 }
 
-fn append(to: &mut Mesh, piece: &Mesh) {
+pub(super) fn append(to: &mut Mesh, piece: &Mesh) {
     let shift = to.points.len() as u32;
     to.points.extend_from_slice(&piece.points);
     to.faces.extend(piece.faces.iter().map(|face| Face { first: face.first + shift, ..*face }));

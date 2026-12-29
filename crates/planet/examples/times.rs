@@ -95,6 +95,13 @@ fn main() {
         let around = |turn| [turn * 360., 20.];
         outside::say(&format!("n4 {view} all land built on {}", compare(&mut races, zoom, around)));
     }
+    for (name, race) in Race::ALL {
+        let [moves, whole] = turning(race);
+        let word = if moves > whole { "TOO SLOW" } else { "" };
+        outside::say(&format!(
+            "n4 near  6 towers and {UNITS} squads, {name}: move {moves:.2}, whole {whole:.2} {word}"
+        ));
+    }
     // the limit for each race: a fifth more than basalt
     let mut races = Race::ALL.map(|(name, race)| (name, squad_of(race)));
     for (zoom, view) in [(0., "whole"), (1., "near ")] {
@@ -102,6 +109,40 @@ fn main() {
         outside::say(&format!("n4 {view} {UNITS} squads {}", compare(&mut races, zoom, front)));
         outside::say(&format!("n4 {view} {UNITS} squads breathe {}", breathing(&mut races, zoom, front)));
     }
+}
+
+/// Six high towers side by side among the squads, panels on all other land.
+fn towered(race: Race) -> Globe {
+    let state = manned();
+    let mut left = 6;
+    let stand = |site: &build::world::Site| {
+        let tower = site.unit.is_some() && left > 0;
+        left -= i32::from(tower);
+        let kind = match site.kind {
+            _ if tower => Kind::Tower { high: true },
+            Kind::Sea => Kind::Sea,
+            _ => Kind::Panels,
+        };
+        Stand { kind, side: site.side.max(1), unit: site.unit }
+    };
+    Globe::of(4, state.sites.iter().map(stand).collect(), [race; 4])
+}
+
+/// Milliseconds for a picture in which only the towers and the squads move, and for one in which the planet turns too.
+fn turning(race: Race) -> [f64; 2] {
+    let mut globe = towered(race);
+    let mut best = [f64::MAX; 2];
+    for beat in 0..60 {
+        for (k, best) in best.iter_mut().enumerate() {
+            // a little to the side everything is drawn anew
+            let view = |aside: f64| View { lon: aside, lat: -5., zoom: 1. };
+            globe.paint(view(k as f64 * 2.), FRAME, beat as f32 / 12., true, false);
+            let start = outside::now();
+            std::hint::black_box(globe.paint(view(0.), FRAME, (beat + 1) as f32 / 12., true, false));
+            *best = best.min(outside::now() - start);
+        }
+    }
+    best
 }
 
 /// The planet of size 4 with panels on all land that is empty.

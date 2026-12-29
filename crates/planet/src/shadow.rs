@@ -20,7 +20,7 @@ pub struct ShadowMap {
     width: i32,
     height: i32,
     cells: Vec<f32>,
-    /// The same without figures; empty if nobody asked for them again.
+    /// The same without what moves; empty if nobody asked for them again.
     below: Vec<f32>,
     /// Cells per unit.
     scale: f32,
@@ -56,23 +56,23 @@ fn fill(width: i32, cells: &mut [f32]) -> impl FnMut(i32, i32, f32, f32, usize) 
 }
 
 impl ShadowMap {
-    /// `again`: nothing but figures moved since the last picture. From the second time on the rest is not drawn anew.
+    /// `again`: nothing but figures and what turns moved since the last picture. From the second time on the rest is not drawn anew.
     pub fn draw(&mut self, sight: &Sight, again: bool) {
         if again && !self.below.is_empty() {
             self.cells.copy_from_slice(&self.below);
         } else {
             self.start(sight);
             self.below.clear();
-            if again {
+            if again || sight.tiles.iter().any(|tile| tile.turns) {
                 self.below.extend_from_slice(&self.cells);
             }
         }
-        if let Some(mesh) = sight.scene.layers.last().filter(|mesh| !mesh.heads.is_empty()) {
+        if let Some(mesh) = sight.scene.layers.last() {
             self.throw(sight, mesh, true);
         }
     }
 
-    /// The shadows of all but the figures.
+    /// The shadows of all but what moves.
     fn start(&mut self, sight: &Sight) {
         let camera = sight.camera;
         self.scale = camera.scale + FINER;
@@ -104,8 +104,8 @@ impl ShadowMap {
         tile.up.dot(self.sun) > -tile.reach / sight.radius
     }
 
-    /// What the figures of a mesh throw, or what the rest does.
-    fn throw(&mut self, sight: &Sight, mesh: &Mesh, figures: bool) {
+    /// What the moving parts of a mesh throw, or what the rest does.
+    fn throw(&mut self, sight: &Sight, mesh: &Mesh, moves: bool) {
         let (width, height) = (self.width as f32, self.height as f32);
         let throws: Vec<bool> = sight
             .tiles
@@ -120,10 +120,11 @@ impl ShadowMap {
             })
             .collect();
         let thrown = |run: &&Run| {
-            run.figure == figures && throws[run.tile] && !run.only.hides(sight.tiles[run.tile].near)
+            run.moves == moves && throws[run.tile] && !run.only.hides(sight.tiles[run.tile].near)
         };
         let runs = mesh.runs(&sight.scene.planet.materials).iter().filter(thrown);
-        for face in runs.flat_map(|run| &mesh.faces[run.first..][..run.count]) {
+        let faces = |run: &Run| mesh.faces[run.first..][..run.count].iter();
+        for (face, figure) in runs.flat_map(|run| faces(run).map(|face| (face, run.figure))) {
             let material = &sight.scene.planet.materials[usize::from(face.material)];
             // the faces of a closed body that look away from the sun throw its whole shadow; what is loose lies in its own
             let to_sun = face.normal.dot(self.sun);
@@ -132,8 +133,8 @@ impl ShadowMap {
                 continue;
             }
             let points = &mesh.points[face.first as usize..][..usize::from(face.count)];
-            let place = |p: &Point| if figures { sight.grown(p.at, face.mid) } else { p.at };
-            if let (true, [a, b, c, d]) = (figures || face.shut, points) {
+            let place = |p: &Point| if figure { sight.grown(p.at, face.mid) } else { p.at };
+            if let (true, [a, b, c, d]) = (figure || face.shut, points) {
                 let corners = [a, b, c, d].map(|p| self.corner(place(p)));
                 quad(self.width, self.height, corners, fill(self.width, &mut self.cells));
                 continue;
@@ -145,7 +146,7 @@ impl ShadowMap {
                 last = next;
             }
         }
-        for head in mesh.heads.iter().filter(|head| figures && throws[usize::from(head.tile)]) {
+        for head in mesh.heads.iter().filter(|head| moves && throws[usize::from(head.tile)]) {
             self.round(sight, head);
         }
     }
@@ -180,14 +181,19 @@ impl ShadowMap {
         }
     }
 
-    fn cell(&self, x: i32, y: i32) -> f32 {
-        let (x, y) = (x.clamp(0, self.width - 1), y.clamp(0, self.height - 1));
-        self.cells[(y * self.width + x) as usize]
+    pub fn lit(&self, p: Vec3) -> bool {
+        self.light(&self.cells, p)
     }
 
-    pub fn lit(&self, p: Vec3) -> bool {
+    /// Whether it would be lit without what moves. Only where a tower turns somewhere.
+    pub fn lit_below(&self, p: Vec3) -> bool {
+        self.light(&self.below, p)
+    }
+
+    fn light(&self, cells: &[f32], p: Vec3) -> bool {
         let at = self.place(p);
-        self.cell(at.x as i32, at.y as i32) <= at.high
+        let (x, y) = ((at.x as i32).clamp(0, self.width - 1), (at.y as i32).clamp(0, self.height - 1));
+        cells[(y * self.width + x) as usize] <= at.high
     }
 
     /// Whether more than half of the light arrives, between the four cells around the place.

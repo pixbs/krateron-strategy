@@ -8,7 +8,7 @@ use std::sync::LazyLock;
 use super::materials::Stuff;
 use super::mesh::{Maker, Stroke, Top};
 use super::sphere::{Point2, Point3, Tile, add, length, lerp, mul, sides};
-use super::tower;
+use super::tower::{self, Step};
 use super::world::{Kind, Race, Site, World};
 use crate::maths::{cos, sin};
 use crate::{Blanket, Colour, Joints, Only};
@@ -33,7 +33,7 @@ pub fn build(world: &World, maker: &mut Maker) {
         maker.keep(&key, |maker| {
             let (model, size) = (model(site, site.variant), size(world, tile, site.variant));
             let seal = if site.kind == Kind::Base { Stuff::Seal } else { Stuff::Box };
-            near(maker.on(tile), tile, model, size, seal);
+            near(maker.on(tile), tile, model, size, seal, false);
             let base = site.kind == Kind::Base;
             let foot = yard(world, tile.id, site.variant, Only::Far).foot;
             let draw = &mut Sketch { maker, size, foot };
@@ -165,12 +165,19 @@ pub(super) struct Model {
     reach: f64,
     widest: f64,
     points: Vec<Point3>,
-    /// Which of the points move together, and the number of each such group.
-    pub groups: Vec<(usize, Range<usize>)>,
+    /// Which of the points move together.
+    pub groups: Vec<Group>,
     pub faces: Vec<Shape>,
     roofs: Vec<Roofs>,
     lines: Vec<Trace>,
     windows: Vec<(Point3, Point3)>,
+}
+
+pub(super) struct Group {
+    pub number: usize,
+    points: Range<usize>,
+    /// The inmost first.
+    pub steps: Vec<Step>,
 }
 
 pub(super) struct Shape {
@@ -194,6 +201,8 @@ struct Roofs {
 struct Trace {
     look: Stroke,
     points: Vec<Point3>,
+    /// The group of each point: a cable hangs between what moves and what stands.
+    groups: Vec<usize>,
 }
 
 /// The head of the file says what its lines mean.
@@ -208,6 +217,10 @@ pub(super) fn read(text: &str) -> Vec<Model> {
         }
         let model = models.last_mut().expect("a file begins with a shape");
         let points = |words: &[&str]| words.iter().map(|word| model.points[place(word)]).collect();
+        let group = |word: &str| {
+            let holds = |group: &&Group| group.points.contains(&place(word));
+            model.groups.iter().find(holds).map_or(0, |group| group.number)
+        };
         match words[0] {
             "p" => {
                 let point = |three: &[&str]| [units(three[0]), units(three[1]), units(three[2])];
@@ -216,14 +229,19 @@ pub(super) fn read(text: &str) -> Vec<Model> {
             "f" | "s" => {
                 let stuff = Stuff::named(words[1]).expect("a material");
                 let number = place(words[2]);
-                let first = place(words[3]);
-                let group = model.groups.iter().find(|(_, all)| all.contains(&first)).map_or(0, |g| g.0);
+                let group = group(words[3]);
                 let shut = words[0] == "s";
                 model.faces.push(Shape { stuff, number, group, shut, points: points(&words[3..]) });
             }
             "g" => {
                 let first = place(words[2]);
-                model.groups.push((place(words[1]), first..first + place(words[3])));
+                let points = first..first + place(words[3]);
+                model.groups.push(Group { number: place(words[1]), points, steps: Vec::new() });
+            }
+            "m" => {
+                let number = place(words[1]);
+                let group = model.groups.iter_mut().find(|group| group.number == number);
+                group.expect("a move follows its group").steps.push(Step::read(&words[2..]));
             }
             "r" => model.roofs.push(Roofs {
                 house: place(words[1]),
@@ -243,7 +261,8 @@ pub(super) fn read(text: &str) -> Vec<Model> {
                 let only = Only::Near;
                 let look =
                     Stroke { colour, below, hide, glows, wall, mast, only, turns, ..Stroke::default() };
-                model.lines.push(Trace { look, points: points(&words[6..]) });
+                let groups = words[6..].iter().map(|word| group(word)).collect();
+                model.lines.push(Trace { look, points: points(&words[6..]), groups });
             }
             "w" => {
                 let wall = [units(words[1]), units(words[2]), 0.];
@@ -255,7 +274,7 @@ pub(super) fn read(text: &str) -> Vec<Model> {
     models
 }
 
-fn units(word: &str) -> f64 {
+pub(super) fn units(word: &str) -> f64 {
     word.parse::<f64>().expect("a length") / 1000.
 }
 
@@ -285,13 +304,14 @@ fn stand([x, y, z]: Point3, size: f64) -> Point3 {
     [x * size, y * size, if z < LOW { z } else { z * size }]
 }
 
-/// Sets a model down on its tile. `seal` is what its owner's roofs carry.
-pub(super) fn near(maker: &mut Maker, tile: &Tile, model: &Model, size: f64, seal: Stuff) {
+/// Sets a model down on its tile, what stands or what turns. `seal` is what its owner's roofs carry.
+pub(super) fn near(maker: &mut Maker, tile: &Tile, model: &Model, size: f64, seal: Stuff, turns: bool) {
     // Of each top its number and the middle of its first piece, whose light counts for all.
     let mut tops = vec![(0, None); model.faces.iter().map(|f| f.number + 1).max().unwrap_or(1)];
-    for shape in &model.faces {
+    for shape in model.faces.iter().filter(|shape| (shape.group > 0) == turns) {
         let (number, mid) = &mut tops[shape.number];
-        let top = Top { mid: *mid, only: Only::Near, shut: shape.shut, ..Top::default() };
+        let (only, group) = (Only::Near, shape.group as u8);
+        let top = Top { mid: *mid, only, shut: shape.shut, group, ..Top::default() };
         if shape.number > 0 && *number == 0 {
             *number = maker.number();
             let share = 1. / shape.points.len() as f64;
@@ -313,13 +333,18 @@ pub(super) fn near(maker: &mut Maker, tile: &Tile, model: &Model, size: f64, sea
             maker.face(&corners.map(|p| seen(p, points[0][2] + 0.03)), seal, top);
         }
     }
-    for Trace { look, points } in &model.lines {
+    let there = |trace: &&Trace| trace.groups.iter().any(|group| *group > 0) == turns;
+    for Trace { look, points, groups } in model.lines.iter().filter(there) {
         let mut points: Vec<Point3> = points.iter().map(|p| stand(*p, size)).collect();
+        let from = maker.mesh.lines.len();
         if points[points.len() - 1][2] > LOW {
             if look.glows && points[0][2] < LOW {
                 points[0][2] = LIE;
             }
             maker.line(&points, *look);
+            for (line, pair) in maker.mesh.lines[from..].iter_mut().zip(groups.windows(2)) {
+                line.groups = [pair[0] as u8, pair[1] as u8];
+            }
         } else if !look.glows {
             // A light on the ground is a wire, and those come with the net.
             for part in points.windows(2).filter_map(|pair| cut(pair[0], pair[1], &tile.outline)) {
@@ -327,7 +352,8 @@ pub(super) fn near(maker: &mut Maker, tile: &Tile, model: &Model, size: f64, sea
             }
         }
     }
-    for (at, wall) in &model.windows {
+    // No window turns.
+    for (at, wall) in model.windows.iter().filter(|_| !turns) {
         maker.window(stand(*at, size), *wall);
     }
 }

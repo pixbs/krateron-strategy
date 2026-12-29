@@ -3,7 +3,7 @@
 use std::collections::HashMap;
 
 use super::materials::{Stuff, materials};
-use super::mesh::{Maker, Stroke, Top};
+use super::mesh::{Maker, Stroke, Top, append};
 use super::run::{self, Goes};
 use super::sphere::{Point2, Point3, add, clip, dot, length, lerp, mul, tile_at, unit};
 use super::world::{Kind, Unit, World, small};
@@ -73,8 +73,14 @@ const LIT: f64 = 0.7;
 /// What is lower than this lies in the snow.
 const SNOW: f32 = 0.01;
 
-/// The ground with what rises and falls on it. None if all of it stands.
-pub(super) fn ground(mesh: &Mesh, mut built: Built, world: &World, moves: &[Move]) -> Option<Mesh> {
+/// The ground with what rises and falls on it. None if all of it stands. `turning`: what else belongs to a tower.
+pub(super) fn ground(
+    mesh: &Mesh,
+    mut built: Built,
+    world: &World,
+    moves: &[Move],
+    turning: impl Fn(usize) -> Mesh,
+) -> Option<Mesh> {
     let moves: Vec<_> = moves
         .iter()
         .filter_map(|step| match *step {
@@ -87,6 +93,15 @@ pub(super) fn ground(mesh: &Mesh, mut built: Built, world: &World, moves: &[Move
         return None;
     }
     let mut mesh = mesh.clone();
+    for (at, ..) in &moves {
+        let mut part = turning(*at);
+        part.faces.iter_mut().for_each(|face| face.group = 0);
+        let lines = std::mem::take(&mut part.lines);
+        append(&mut mesh, &part);
+        let end = built.lines[1];
+        built.lines[1] += lines.len();
+        mesh.lines.splice(end..end, lines);
+    }
     for (at, share, rises) in moves {
         let site = Yard::new(&mesh, built, world, at);
         let mut light = f32::INFINITY;

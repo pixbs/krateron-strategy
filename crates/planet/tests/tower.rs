@@ -6,9 +6,9 @@ use planet::build::marks::Marks;
 use planet::build::materials::materials;
 use planet::build::mesh::Maker;
 use planet::build::moving::Move;
-use planet::build::sphere::radius;
-use planet::build::tower::towers;
-use planet::build::world::{Kind, Race, Stand, World};
+use planet::build::sphere::{radius, sphere};
+use planet::build::tower::{begins, towers};
+use planet::build::world::{Kind, Pose, Race, Stand, Unit, World};
 use planet::{Colour, Control, Frame, Material, View};
 
 const FRAME: Frame = Frame { width: 260, height: 563, above: 0., below: 0., point: 2. };
@@ -116,5 +116,156 @@ fn a_tower_comes_out_of_the_snow_as_a_whole() {
         };
         let steps: Vec<i32> = [0., 0.2, 0.4, 0.6, 0.8, 1.].map(&mut top).to_vec();
         assert!(steps.is_sorted() && steps[5] > steps[0] + 12, "{name}: {steps:?}");
+    }
+}
+
+/// Pictures of a loop, 12 a second.
+const LOOP: usize = 24 * 12;
+const SMALL: Frame = Frame { width: 130, height: 170, ..FRAME };
+
+/// A tower in the middle of a small picture, so many degrees above it.
+struct Turning {
+    globe: Globe,
+    view: View,
+    id: usize,
+    beat: usize,
+}
+
+impl Turning {
+    fn new(race: Race, high: bool, side: u8, [zoom, aside]: [f64; 2], unit: Option<Unit>) -> Self {
+        let mut stands = vec![Stand { kind: Kind::Empty, side: 1, unit: None }; 162];
+        stands[81] = Stand { kind: Kind::Tower { high }, side, unit };
+        let globe = Globe::of(4, stands, [race; 4]);
+        let whole = View { lon: 0., lat: 0., zoom: 0. };
+        let view = Control::new(whole, radius(4) as f32, SMALL).facing(globe.up(81), zoom);
+        Self { globe, view: View { lat: view.lat - aside, ..view }, id: 81, beat: 0 }
+    }
+
+    /// The picture so many beats later. A tower goes on by three beats at most between two of them.
+    fn after(&mut self, beats: usize) -> Picture {
+        let to = self.beat + beats;
+        while self.beat < to {
+            self.beat += (to - self.beat).min(3);
+            self.globe.paint(self.view, SMALL, self.beat as f32 / 12., false, false);
+        }
+        self.globe.paint(self.view, SMALL, self.beat as f32 / 12., false, false)
+    }
+
+    fn stands(&mut self) -> Picture {
+        self.globe.paint(self.view, SMALL, 0., false, true)
+    }
+}
+
+fn all() -> impl Iterator<Item = (&'static str, Race, bool)> {
+    Race::ALL.into_iter().flat_map(|(name, race)| [false, true].map(|high| (name, race, high)))
+}
+
+fn differs(a: &Picture, b: &Picture) -> usize {
+    a.tones.iter().zip(&b.tones).filter(|(a, b)| a != b).count()
+}
+
+#[test]
+fn a_loop_ends_where_it_began_and_nothing_jumps() {
+    for (name, race, high) in all() {
+        let mut tower = Turning::new(race, high, 1, [1., 10.], None);
+        let mut last = tower.after(0);
+        let (first, mut moved) = (last.clone(), 0);
+        for _ in 0..LOOP / 3 {
+            let next = tower.after(3);
+            let news = differs(&last, &next);
+            assert!(news < 450, "{name}, high {high}: {news} pixels at once, beat {}", tower.beat);
+            moved += usize::from(news > 0);
+            last = next;
+        }
+        assert!(moved > LOOP / 5, "{name}, high {high} moves {moved} times");
+        // A sum of small steps is never exactly whole.
+        assert!(differs(&first, &last) < 12, "{name}, high {high}: {} pixels", differs(&first, &last));
+    }
+}
+
+#[test]
+fn what_turns_is_drawn_over_ground_that_is_not_drawn_again() {
+    for (name, race, high) in all() {
+        let mut tower = Turning::new(race, high, 1, [1., 10.], None);
+        for beat in 0..4 {
+            let picture = tower.after(2);
+            let stands = |id| if id == 81 { Kind::Tower { high } } else { Kind::Empty };
+            let stands = (0..162).map(|id| Stand { kind: stands(id), side: 1, unit: None }).collect();
+            tower.globe.show(stands, Marks::default());
+            assert!(tower.after(0) == picture, "{name}, high {high}, picture {beat}");
+        }
+    }
+}
+
+#[test]
+fn a_tower_stands_from_far_away_without_light_and_where_nothing_moves() {
+    for (side, zoom) in [(0, 1.), (1, 0.)] {
+        let mut tower = Turning::new(Race::Shell, true, side, [zoom, 10.], None);
+        let first = tower.after(1);
+        assert!(tower.after(36) == first, "side {side}, zoom {zoom}");
+    }
+    let mut tower = Turning::new(Race::Shell, true, 1, [1., 10.], None);
+    let first = tower.stands();
+    assert!(tower.stands() == first);
+    let begun = tower.after(36);
+    assert!(begun != first);
+    assert!(tower.stands() == begun, "it stops where it is");
+    tower.beat += 1000;
+    assert!(tower.after(0) == begun, "and goes on from there");
+}
+
+#[test]
+fn two_towers_side_by_side_are_not_at_the_same_moment() {
+    for n in 2..=6 {
+        let tiles = sphere(n);
+        let begins = begins(&tiles);
+        for (tile, beside) in tiles.iter().flat_map(|tile| tile.beside.iter().map(|k| (tile.id, *k))) {
+            assert!(
+                (begins[tile] - begins[beside]).abs() > 0.1,
+                "{tile} and {beside} on a planet of size {n}"
+            );
+        }
+    }
+}
+
+#[test]
+fn the_head_of_no_squad_is_hidden_at_any_moment() {
+    for (name, race, high) in all() {
+        for aside in [-15., 0., 25.] {
+            let unit = Unit { rank: 3, pose: Pose::Ready };
+            let mut tower = Turning::new(race, high, 1, [1., aside], Some(unit));
+            for _ in 0..16 {
+                tower.after(LOOP / 16);
+                tower.stands();
+                let figures = tower.globe.figures(tower.id);
+                assert_eq!(figures.len(), 3);
+                for [left, top, right, _] in figures {
+                    let ([x, half], y) = ([(left + right) / 2, (right - left) / 2], top + (right - left) / 2);
+                    let spots =
+                        [[0, 0], [-1, 0], [1, 0], [0, -1], [0, 1]].map(|[a, b]| [a * half / 2, b * half / 2]);
+                    let seen = |[a, b]: [i32; 2]| tower.globe.body(x + a, y + b) == Some(tower.id);
+                    assert!(spots.into_iter().all(seen), "{name}, high {high}, beat {}, {x} {y}", tower.beat);
+                }
+            }
+        }
+    }
+}
+
+#[test]
+fn a_tower_that_has_risen_goes_on_from_where_it_stood() {
+    for (name, race, high) in all() {
+        let mut tower = Turning::new(race, high, 1, [1., 10.], None);
+        tower.after(40);
+        let mut stands = vec![Stand { kind: Kind::Empty, side: 1, unit: None }; 162];
+        stands[81].kind = Kind::Tower { high };
+        let up = |share| vec![Move::Rise { at: 81, share }];
+        tower.globe.play(stands.clone(), Marks::default(), up(0.6));
+        tower.after(12);
+        tower.globe.play(stands.clone(), Marks::default(), up(1.));
+        let up = tower.after(1);
+        tower.globe.show(stands, Marks::default());
+        let news = differs(&up, &tower.after(0));
+        // The light on the tops of its frame.
+        assert!(news < 40, "{name}, high {high}: {news} pixels");
     }
 }

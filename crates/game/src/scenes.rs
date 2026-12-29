@@ -35,6 +35,7 @@ const PARTS: &[Scene] = &[
     ("squads-far", || Box::new(Squads::new(0., OPEN, open_land))),
     ("squads-races", || Box::new(Still(|picture| races(picture, 1., [(1, false), (2, true)])))),
     ("squads-races-far", || Box::new(Still(|picture| races(picture, 0., [(3, false), (4, false)])))),
+    ("towers-turn", || Box::new(Still(towers_turn))),
     ("squads-rim", || Box::new(Squads { east: EAST - 57., ..Squads::new(0., OPEN, rim) })),
     ("squads-run", || Box::new(Still(|picture| ways(picture, &RUNS.map(|way| (Race::Basalt, way)), None)))),
     ("squads-strike", || {
@@ -284,6 +285,37 @@ fn races(picture: &mut Picture, zoom: f64, looks: [(u8, bool); 2]) {
         let column = if beside { [block * 5, 0] } else { [0, block * 3] };
         let to = [(column[0] + race) as i32 * CELL[0], (column[1] + row) as i32 * CELL[1]];
         cut(picture, to, CELL, &whole, [x - CELL[0] / 2, y - 36]);
+    }
+}
+
+/// The towers of the six races, under them the high ones, and both again at the next of four moments of their loop.
+fn towers_turn(picture: &mut Picture) {
+    const N: usize = 4;
+    const CELL: [i32; 2] = [40, 62];
+    const WHOLE: usize = 110;
+    /// Pictures from one moment to the next, five seconds: after a quarter of the loop some look the same.
+    const APART: usize = 60;
+    let frame = planet::Frame { width: WHOLE, height: WHOLE, above: 0., below: 0., point: 1.5 };
+    let tiles = sphere(N);
+    let at = tiles.len() / 2;
+    let turned = tiles[at].ground.up;
+    let beside = if picture.width as i32 >= 12 * CELL[0] { 2 } else { 1 };
+    for (race, high) in (0..6).flat_map(|race| [(race, false), (race, true)]) {
+        let mut stands = vec![Stand { kind: Kind::Empty, side: 0, unit: None }; tiles.len()];
+        stands[at] = Stand { kind: Kind::Tower { high }, side: 1, unit: None };
+        let mut globe = Globe::of(N, stands, [Race::ALL[race].1; 4]);
+        let [x, y, z] = turned;
+        let view = View { lon: x.atan2(z).to_degrees(), lat: y.asin().to_degrees() - 20., zoom: 0.8 };
+        // three pictures are the most a tower goes on by at once
+        for beat in (0..4 * APART).step_by(3) {
+            let whole = globe.paint(view, frame, beat as f32 / 12., false, false);
+            if beat % APART == 0 {
+                let [x, y] = globe.at(at, 0.).expect("it lies in the middle");
+                let block = (beat / APART * 2 + usize::from(high)) as i32;
+                let to = [(block % beside * 6 + race as i32) * CELL[0], block / beside * CELL[1]];
+                cut(picture, to, CELL, &whole, [x - CELL[0] / 2, y - CELL[1] * 3 / 4]);
+            }
+        }
     }
 }
 

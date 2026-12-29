@@ -30,7 +30,9 @@ use materials::Stuff;
 use mesh::{Maker, Top};
 use moving::{Built, Move};
 use net::Net;
+
 use sphere::{Point2, Point3, SEA, inset, mul};
+use tower::{Moments, Turning};
 use world::{Kind, Races, Stand, World, small};
 
 use crate::{
@@ -44,6 +46,10 @@ pub struct Globe {
     marks: Marks,
     moves: Vec<Move>,
     acts: Acts,
+    /// What turns of the towers, where they are in their loops, and those whose moving parts are in the last picture.
+    turning: Turning,
+    moments: Moments,
+    towers: Vec<(usize, f64)>,
     /// How they stand in the last picture.
     stances: Vec<(usize, u8, [Stance; 3])>,
     /// What is shown is on the way from one state to the next.
@@ -72,6 +78,8 @@ const INSIDE: f64 = 2.;
 const ENOUGH: usize = 4;
 /// A tile that leans farther away than this, as a sine, is too flat to point at.
 const FACING: f32 = 0.22;
+/// Of a tower that leans farther away than this nothing is seen.
+const AWAY: f32 = -0.3;
 /// Units above the ground of what is flat, such as panels.
 const LOW: f64 = 3.;
 /// Views that are tried for one that hides nothing: so many degrees apart, so far away.
@@ -130,6 +138,9 @@ impl Globe {
             marks: Marks::default(),
             moves: Vec::new(),
             acts: Acts::default(),
+            turning: Turning::default(),
+            moments: Moments::default(),
+            towers: Vec::new(),
             stances: Vec::new(),
             passing: false,
             planet: world.planet(&ice),
@@ -198,7 +209,12 @@ impl Globe {
                 moves.push(Move::Fall { at, share: moving::LEAVES });
             }
         }
-        self.moved = moving::ground(&self.ground.mesh, self.built, &self.world, &moves);
+        let turning = |id: usize| {
+            let mut mesh = Mesh::default();
+            self.turning.pose(&self.world, id, self.moments.of(id), &mut mesh);
+            mesh
+        };
+        self.moved = moving::ground(&self.ground.mesh, self.built, &self.world, &moves, turning);
     }
 
     /// The ground and what is built on it, in the order of the original.
@@ -217,6 +233,7 @@ impl Globe {
         panels::panels(world, maker);
         spires::spires(world, maker);
         tower::towers(world, maker);
+        self.turning.lay(world);
         self.built.end(&maker.mesh);
         net::build(world, maker);
         units::settle(&mut self.world, &self.ground.mesh);
@@ -230,13 +247,15 @@ impl Globe {
             && self.scale == Some(camera.scale)
             && self.camera.as_ref() == Some(&camera);
         let stances = self.acts.stances(&self.world, (!still).then_some(time), camera.near);
-        let fresh = match (same, stances == self.stances) {
+        let towers = self.turn(&camera, (!still).then_some(time));
+        let calm = stances == self.stances && towers == self.towers;
+        let fresh = match (same, calm) {
             (false, _) => Fresh::All,
             (true, false) => Fresh::Figures,
             (true, true) => Fresh::Glow,
         };
-        if self.scale != Some(camera.scale) || stances != self.stances {
-            self.stances = stances;
+        if self.scale != Some(camera.scale) || !calm {
+            (self.stances, self.towers) = (stances, towers);
             self.scale = Some(camera.scale);
             self.top.clear();
             let claimed = |step: &Move| if let Move::Claim { at, .. } = step { Some(*at) } else { None };
@@ -245,6 +264,9 @@ impl Globe {
             let wind = (!still && camera.near).then_some(time);
             moving::top(&self.world, &mut self.top, &self.moves, wind);
             units::squads(&self.world, &mut self.top, &self.stances);
+            for (id, moment) in &self.towers {
+                self.turning.pose(&self.world, *id, *moment, &mut self.top.mesh);
+            }
         }
         let camera = self.camera.insert(camera);
         let layers = [self.moved.as_ref().unwrap_or(&self.ground.mesh), &self.sea.mesh, &self.top.mesh];
@@ -252,6 +274,28 @@ impl Globe {
         let mut picture = self.painter.draw_again(&scene, fresh);
         self.mark(&mut picture, time, still);
         picture
+    }
+
+    /// The near towers that this camera may show, each with its moment. One without light stands still, and one that rises
+    /// or falls belongs to the ground until it is done.
+    fn turn(&mut self, camera: &Camera, time: Option<f32>) -> Vec<(usize, f64)> {
+        let moves = |id: usize| {
+            self.moves.iter().find_map(|step| match *step {
+                Move::Rise { at, .. } | Move::Fall { at, .. } if at == id => Some(false),
+                Move::Dark { at } if at == id => Some(true),
+                _ => None,
+            })
+        };
+        let there = |id: usize| {
+            let near = matches!(self.world.sites[id].kind, Kind::Tower { .. }) && self.detail.near[id];
+            near && self.planet.tiles[id].up.dot(camera.toward) > AWAY
+        };
+        let all = 0..self.world.sites.len();
+        self.moments.go(time, &self.world.tiles, |id| {
+            there(id) && self.world.sites[id].side > 0 && moves(id).is_none()
+        });
+        let shown = all.filter(|id| there(*id) && moves(*id) != Some(false));
+        shown.map(|id| (id, self.moments.of(id))).collect()
     }
 
     /// What is chosen and where it can go, over the last picture.

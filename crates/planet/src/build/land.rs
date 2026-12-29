@@ -30,8 +30,15 @@ const FIELDS: f64 = 1. / 4.;
 const SMALL: usize = 6;
 const LARGE: usize = 14;
 
-const NEAR: Top =
-    Top { number: 0, joints: Joints::None, paving: false, only: Only::Near, shut: false, mid: None };
+const NEAR: Top = Top {
+    number: 0,
+    joints: Joints::None,
+    paving: false,
+    only: Only::Near,
+    shut: false,
+    group: 0,
+    mid: None,
+};
 
 /// All ground above the water. Plates keep away from the tiles that a wire crosses.
 pub fn land(world: &World, maker: &mut Maker) {

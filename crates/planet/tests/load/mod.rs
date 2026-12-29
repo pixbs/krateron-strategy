@@ -173,7 +173,20 @@ fn mesh(b: &mut Bytes) -> Mesh {
         };
         let only = only(marks & 4 != 0, marks & 8 != 0);
         let paving = marks & 2 != 0;
-        Face { mid, normal, material, tile, number, joints, paving, only, shut: false, first, count }
+        Face {
+            mid,
+            normal,
+            material,
+            tile,
+            number,
+            joints,
+            paving,
+            only,
+            shut: false,
+            group: 0,
+            first,
+            count,
+        }
     });
     let count = b.u32() as usize;
     let lines = b.list(count, |b| {
@@ -195,6 +208,7 @@ fn mesh(b: &mut Bytes) -> Mesh {
             glows: mark(32),
             net: mark(64),
             turns: false,
+            groups: [0; 2],
             tile: b.u16(),
             wall: mark(128).then_some(b.way()),
         }
