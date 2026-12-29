@@ -7,7 +7,7 @@ use kit::Tone;
 use planet::build::marks::{Marks, lines, marks};
 use planet::build::mesh::Maker;
 use planet::build::world::{Kind, Site, Stand, World};
-use planet::{Frame, Globe, Line, View};
+use planet::{Colour, Frame, Globe, Line, View};
 
 fn open(n: usize) -> (World, load::World) {
     let folder = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/scenes");
@@ -83,12 +83,32 @@ fn what_can_be_reached_stays_bright_and_flat_and_all_else_is_dark() {
             };
             let lit = *tile == id || reach.contains(tile);
             counts[usize::from(lit)] += 1;
-            // the thin line between two of them is glacier, and a head before the outline has an edge of night
+            // the thin line between two of them is glacier, and a head before the chosen tile has an edge of night
             let line = [Tone::Red, Tone::Glacier, Tone::Night].contains(is) || Tone::ALL[4..8].contains(was);
             assert!(!lit || was == is || line, "{tile}: {was:?} became {is:?}");
             assert!(lit || ![Tone::Snow, Tone::Frost, Tone::Glacier].contains(is), "{tile} is dark");
         }
         assert!(counts.iter().all(|count| *count > 1000), "{counts:?}");
+    }
+}
+
+#[test]
+fn every_border_runs_on_over_what_can_be_reached() {
+    for n in [2, 3, 4, 6] {
+        let (world, _) = open(n);
+        let lines = |marks_: Marks| {
+            let mut maker = Maker::default();
+            marks(&world, &mut maker, &marks_, 2., &[]);
+            maker.mesh.lines
+        };
+        let own = |id: &usize| world.sites[*id].side == 1;
+        let chosen = (0..world.tiles.len()).find(own);
+        let reach = (0..world.tiles.len()).filter(|id| world.sites[*id].side < 2).collect();
+        let calm = lines(Marks::default());
+        let lit = lines(Marks { chosen, reach, side: 1, ..Marks::default() });
+        let same = lit.iter().zip(&calm).all(|(a, b)| a.tile == b.tile && a.ends == b.ends);
+        assert!(lit.len() > calm.len() && same, "n = {n}: the borders");
+        assert!(lit[calm.len()..].iter().all(|line| line.colour == Colour::Glacier), "n = {n}: all else");
     }
 }
 
