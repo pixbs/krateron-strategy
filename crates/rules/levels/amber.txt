@@ -10,7 +10,7 @@ say loss officer calm: Your visit is over. Please tell us how we did.
 
 level 51 The arrival
 coins 1
-par 6
+par 5
 card The way on goes through here.|A line of panels bars it.
 say start officer calm: Welcome to the station. Your permit, please.
 say start ring calm: We only want to pass through.
@@ -30,7 +30,7 @@ learnt blue panels drill
 race blue tether
 spread 0
 goal land 60 turns 2
-stock red 5 4
+stock red 7 4
 stock blue 0 0
 rival blue short hostility 40
 land 0-10 13 16 19 22-30 40 42-43 46 88
@@ -43,11 +43,11 @@ red rank1 7 29
 blue rank1 1 22
 hard rival blue greedy hostility 20
 hard blue rank1 1 2 22 23
-hard par 6
+hard par 5
 
 level 36 Counter 1
 coins 1
-par 10
+par 7
 was 22
 card A stamp from counter 1.|One officer at two desks.
 say start ticket calm: This is counter 1. We only stamp what counter 2 has stamped.
@@ -66,7 +66,7 @@ learnt red rank2
 race blue tether
 spread 0
 goal land 60 turns 3
-stock red 5 6
+stock red 3 6
 stock blue 8 8
 rival blue short hostility 40
 land 0-11 15-16 19-20 22-26 29 35-36 39 45 58-62 65 148
@@ -79,7 +79,7 @@ hard rival blue greedy hostility 0
 hard stock red 12 8
 hard stock blue 5 8
 hard blue rank1 26 35 59 61
-hard par 8
+hard par 7
 
 level 37 Counter 2
 coins 1
@@ -102,7 +102,7 @@ race blue tether
 spread 0
 goal land 60 turns 3
 stock red 3 8
-stock blue 12 6
+stock blue 14 6
 rival blue short hostility 40
 land 0 4-5 8-9 11 15-17 19-26 29 32 35-36 45-46 55 58-62 65 68
 red 5 8 36 45-46 62 65 68
@@ -118,7 +118,7 @@ hard par 8
 level 35 The last gate
 gives rank3
 coins 1
-par 10
+par 7
 was 9
 card The gate to the next planets.|One rank 3 stands in the way.
 say start officer calm: Two stamps, very good. The gate opens for you in forty years.
@@ -141,8 +141,8 @@ learnt blue rank2 rank3
 race blue tether
 spread 0
 goal land 60 turns 3
-stock red 5 8
-stock blue 0 4
+stock red 6 8
+stock blue 1 4
 rival blue short hostility 20
 land 0 2 4-5 7-21 23-26 29 32 35 45-46 55 58 60-62 65 68
 red 0 5 8-13 15
@@ -152,8 +152,8 @@ spires 2 7 19
 red rank1 5 12
 blue rank3 7
 hard rival blue greedy hostility 60
-hard stock red 12 8
+hard stock red 11 8
 hard stock blue 2 4
 hard blue rank3 7 23
 hard blue rank1 21
-hard par 11
+hard par 12

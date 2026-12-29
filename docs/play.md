@@ -140,7 +140,7 @@ Open from the start. One planet after the other. Blue is the other half of basal
 | Planet | New idea | It gives | n, land | Rivals: how they play, hostility, has | Won by | How it is lost | Turns |
 |---|---|---|---|---|---|---|---|
 | 31 First steps | Land, ore, units | Rank 2 | 2, 14 | blue random 0 | 60 % for 1 turn | Blue has 60 % first | 4 |
-| 32 The closed gate | Energy, upkeep, going dark, the first skill: a drill shuts the only way out. Raising a unit eats into the store: in turn 2 the lightning shows who goes dark, unless new land feeds him | Panels | 3, 22 | blue random 20, a drill | 60 % for 2 turns | Without Rank 2 nobody gets out. Too many units: they go dark, and Blue takes the land | 6 |
+| 32 The closed gate | Energy, upkeep, going dark, the first skill: a drill shuts the only way out. Raising a unit eats into the store: in turn 2 the lightning shows who goes dark, unless new land feeds him | Panels | 3, 22 | blue random 20, a drill | 60 % for 2 turns | Without Rank 2 nobody gets out. Too many units: they go dark, and Blue takes the land | 5 |
 | 33 The other leader (final) | Taking a base, a cut. Red has Panels and a drill, but land for two of three units: energy is ore. Blue has no ore and learns Rank 2 late, so who goes for his base at once gets in | Drill | 3, 26 | blue short 80, can learn Rank 2 | 60 % for 2 turns, or no other base left | Rank 2 takes the base | 4 |
 
 | Planet | Card | `start` | `win` |
@@ -152,7 +152,7 @@ Open from the start. One planet after the other. Blue is the other half of basal
 | Planet | Hard, the second time |
 |---|---|
 | 31 | Blue starts with two units more, but no ore. Red has 7 ore more |
-| 32 | Red knows Rank 2, but starts with 1 ore. Blue starts with a unit and 2 ore more |
+| 32 | Red knows Rank 2, but starts with 1 ore. Blue starts with a unit |
 | 33 | Blue has Rank 2 and 4 ore, starts with a unit of rank 2 at the neck, and 60 % has to be held for 3 turns |
 
 The other moments, first heard here:
@@ -195,7 +195,7 @@ Opens after Tuff. `obsidian.txt`. Blue has the buildings of the stealth keep. Re
 | 47 | One of Blue's units has rank 2, and he starts with 5 ore more |
 | 34 | A unit of rank 2 stands in the middle, and Blue starts with 1 ore more |
 | 48 | Spires spread twice as fast |
-| 49 | Blue has Rank 2 and Rank 3, but starts without ore |
+| 49 | Blue has Rank 2 and Rank 3, but starts without ore. Red starts with 3 ore more |
 
 ### Galena, the saucer
 
@@ -216,8 +216,8 @@ Opens after Obsidian. `galena.txt`. The machines never answer, but for the last 
 | Planet | Hard, the second time |
 |---|---|
 | 38 | Spires spread twice as fast |
-| 39 | 15 ore a turn. Blue has Rank 2, Red starts with 5 ore |
-| 50 | A tower guards two of the three panels: rank 1 does not get in. Red starts with 6 ore more |
+| 39 | 15 ore a turn. Blue has Rank 2, but starts without ore. Red starts with 3 ore more |
+| 50 | A tower guards two of the three panels: rank 1 does not get in. Red starts with 6 ore less |
 
 ### Amber, the tether
 
@@ -225,10 +225,10 @@ Opens after Obsidian. `amber.txt`.
 
 | Planet | New idea | It gives | n, land | Rivals: how they play, hostility, has | Won by | How it is lost | Turns |
 |---|---|---|---|---|---|---|---|
-| 51 The arrival | A line of panels bars the way and feeds the three drills behind it | Nothing | 3, 28 | blue short 40, Panels, Drill; he can learn Rank 2 | 60 % for 2 turns | Who does not cross the line at once stands before a full one | 6 |
-| 36 Counter 1 | One rival with two bases, red between them | Nothing | 4, 33 | blue short 40; he can learn Rank 2, Panels, Drill. Each base has 8 ore | 60 % for 3 turns | Red fights on both sides at once | 10 |
-| 37 Counter 2 | The same turned around: red has two bases, Blue stands between | Nothing | 4, 31 | blue short 40, 12 ore; he can learn Rank 2, Panels, Drill | 60 % for 3 turns | One half falls, then the other | 7 |
-| 35 The last gate (final) | What cannot be beaten can be starved | Rank 3 | 4, 35 | blue short 20, Rank 2, Rank 3 | 60 % for 3 turns | One unit of rank 3 walks through | 10 |
+| 51 The arrival | A line of panels bars the way and feeds the three drills behind it | Nothing | 3, 28 | blue short 40, Panels, Drill; he can learn Rank 2 | 60 % for 2 turns | Who does not cross the line at once stands before a full one | 5 |
+| 36 Counter 1 | One rival with two bases, red between them | Nothing | 4, 33 | blue short 40; he can learn Rank 2, Panels, Drill. Each base has 8 ore | 60 % for 3 turns | Red fights on both sides at once | 7 |
+| 37 Counter 2 | The same turned around: red has two bases, Blue stands between | Nothing | 4, 31 | blue short 40, 14 ore; he can learn Rank 2, Panels, Drill | 60 % for 3 turns | One half falls, then the other | 7 |
+| 35 The last gate (final) | What cannot be beaten can be starved | Rank 3 | 4, 35 | blue short 20, Rank 2, Rank 3 | 60 % for 3 turns | One unit of rank 3 walks through | 7 |
 
 The two counters are one joke told from both sides, so either may come first. A base gives 1 ore a turn, and a unit costs more by the units of its own land: two halves grow faster than one whole. Where they join, one base goes.
 
@@ -245,7 +245,7 @@ All other words: `docs/story.md`. At the counters `ticket` speaks, on 51 and 35 
 |---|---|
 | 51 | Two more units stand on the line |
 | 36 | Each desk has two units |
-| 37 | Blue has Rank 2, and starts with 14 ore |
+| 37 | Blue has Rank 2 |
 | 35 | Two units of rank 3, and Blue starts with 2 ore |
 
 ### Flint, the white shell
@@ -254,10 +254,10 @@ Opens after Obsidian. `flint.txt`. All other words: `docs/story.md`. Every rival
 
 | Planet | New idea | It gives | n, land | Rivals: how they play, hostility, has | Won by | How it is lost | Turns |
 |---|---|---|---|---|---|---|---|
-| 52 The new neighbour | Red stands in the middle, her land lies around it in one long line that can be cut | Nothing | 4, 29 | blue short 40; it can learn Rank 2 | 60 % for 3 turns | She closes the line around Red | 6 |
-| 42 The garden | Two rivals, who also fight each other | Size 6 in free play | 5, 81, a ring around a sea | yellow short 40, green greedy 20, Drill each; both can learn Rank 2 | 40 % for 3 turns | One of them eats the other | 11 |
-| 43 The terrace | A mountain in the middle. Red has a unit of rank 2 beside it | A third rival in free play | 5, 72 | yellow short 40, green short 60, Rank 2 and Panels each | 36 % for 3 turns | The other two meet behind the mountain first | 7 |
-| 45 The best view (final) | Three arms, one middle | The sharpest rivals in free play | 6, 85 | two: greedy 50, yellow Rank 2, green Panels | 55 % for 2 turns | The middle is lost | 15 |
+| 52 The new neighbour | Red stands in the middle, her land lies around it in one long line that can be cut | Nothing | 4, 29 | blue short 40; it can learn Rank 2 | 60 % for 3 turns | She closes the line around Red | 7 |
+| 42 The garden | Two rivals, who also fight each other | Size 6 in free play | 5, 81, a ring around a sea | yellow short 40, green greedy 20, Drill each; both can learn Rank 2 | 40 % for 3 turns | One of them eats the other | 8 |
+| 43 The terrace | A mountain in the middle. Red has a unit of rank 2 beside it | A third rival in free play | 5, 72 | yellow short 40, green short 60, Rank 2 and Panels each | 36 % for 3 turns | The other two meet behind the mountain first | 6 |
+| 45 The best view (final) | Three arms, one middle | The sharpest rivals in free play | 6, 85 | yellow short 50, Rank 2; green greedy 50, Panels | 55 % for 2 turns | The middle is lost | 17 |
 
 With three sides nobody gets half of the land before another one falls: the share is lower here, so that no match drags.
 
@@ -293,9 +293,9 @@ Opens after any two of Galena, Amber and Flint. `granite.txt`. The commander ask
 
 | Planet | Hard, the second time |
 |---|---|
-| 40 | Blue can learn Rank 2 and starts with 2 ore more, Red with 2 less |
+| 40 | Blue can learn Rank 2 and starts with 2 ore more, Red with 3 less |
 | 44 | Blue has Rank 2. Both sides start with less ore |
-| 41 | Blue has Rank 2 from the start and 1 ore more, Red has 1 less |
+| 41 | Blue has Rank 2 from the start. Both start with 1 ore more |
 
 - Blue builds no towers here, only those of the map stand. So no planet can be closed for good: 40 and 44 have more open land than the 60 %, and in The heart the towers go out.
 
