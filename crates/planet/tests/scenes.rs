@@ -5,7 +5,7 @@ mod load;
 
 use std::path::Path;
 
-use load::{Shot, World, limit, shot, stand, world};
+use load::{Shot, World, differ, limit, shot, stand, world};
 use planet::{Painter, Scene};
 
 fn open(name: &str) -> (World, Shot) {
@@ -33,8 +33,7 @@ fn draw(name: &str, then: impl FnOnce(&Painter, f64)) {
     };
     let mut painter = Painter::default();
     let picture = painter.draw(&scene);
-    let differ = picture.tones.iter().zip(&shot.tones).filter(|(a, b)| **a as u8 != **b).count();
-    then(&painter, 100. * differ as f64 / shot.tones.len() as f64);
+    then(&painter, differ(&scene, &picture.tones, &shot.tones));
 }
 
 #[test]

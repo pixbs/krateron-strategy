@@ -122,8 +122,7 @@ fn pictures_with_our_cities_equal_the_original() {
         let scene = Scene { planet: &world.planet, layers, camera: &camera, detail: &detail, time, glow };
         let mut painter = Painter::default();
         let picture = painter.draw(&scene);
-        let differ = picture.tones.iter().zip(&shot.tones).filter(|(a, b)| **a as u8 != **b).count();
-        let differ = 100. * differ as f64 / shot.tones.len() as f64;
+        let differ = load::differ(&scene, &picture.tones, &shot.tones);
         assert!(differ <= load::limit(name), "{name}: {differ:.3} % of the pixels differ from the original");
     }
 }

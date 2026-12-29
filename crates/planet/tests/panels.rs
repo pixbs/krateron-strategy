@@ -89,11 +89,10 @@ fn pictures_with_our_fields_equal_the_original() {
             let [ground, sea, top] = &theirs.layers;
             let layers = [ground, sea, top];
             let (planet, time, glow) = (&theirs.planet, shot.time, shot.glow);
+            let scene = Scene { planet, layers, camera: &camera, detail: &detail, time, glow };
             let mut painter = Painter::default();
-            let picture =
-                painter.draw(&Scene { planet, layers, camera: &camera, detail: &detail, time, glow });
-            let differ = picture.tones.iter().zip(&shot.tones).filter(|(a, b)| **a as u8 != **b).count();
-            let differ = 100. * differ as f64 / shot.tones.len() as f64;
+            let picture = painter.draw(&scene);
+            let differ = load::differ(&scene, &picture.tones, &shot.tones);
             assert!(
                 differ <= load::limit(name),
                 "{n}-{name}: {differ:.3} % of the pixels differ from the original"
