@@ -612,19 +612,11 @@ In the middle a field of blown ice over two tiles, on the left the shore, on the
 
 ### Tower
 
-It guards its tile and those beside it. Not a building but one column that was raised, with the light of its side around it.
+It guards its tile and those beside it. Not a building but an eye of stone: leaning six-sided rings round a lens of light, over seven raised columns. Each race has its own, the models, sizes and places of a squad are in [art/source/races/towers](../source/races/towers/README.md).
 
-| | Tower | High tower |
-|---|---|---|
-| Rings of light | 1, 2.4 units high | 2, the upper one at 13.8 |
-| Height | 12.6 units | 17.2 |
-| Shaft | 2.5 units to each side, between two collars of 3.3 below and 3 above each ring | the same |
-
-- **A tower stops rank 1 and 2, a high one all three while there is energy.** So a player counts rings, not height.
-- It stands a little behind the middle: the place before it stays free for a unit, 11 px to the side, as beside a drill.
-- Five low columns around the foot, 1.3 to 3.4 units. From far away they go and the shaft gets wider.
-- The roof tells it from above, near and far, from the rim inwards: light, snow and, on a high tower, light again in the middle.
-- A ring is 2 px or more on every size. A tower of nobody has rings and roof of `shade`: `glacier` looks like a fifth side.
+- **A tower stops rank 1 and 2, a high one all three while there is energy.** So a player counts lights: a high one has a third ring and a second light.
+- From far away it is one black ring with light in it over a few columns, a high one two that hang in each other.
+- From right above the light is seen too. A tower of nobody has none: `glacier` looks like a fifth side.
 - Rings only on towers: the light of a base, a drill and a unit is a line.
 
 ### A tile at the shore
