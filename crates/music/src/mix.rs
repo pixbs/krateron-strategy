@@ -7,6 +7,8 @@ use crate::sound::{self, Filter, RATE};
 
 /// The song begins before its first sample, so that what rings on at its end is heard there: six seconds, in whole blocks.
 const LEAD: i64 = 4 * BLOCK as i64;
+/// No sound is longer, the winds of Orbit have nine seconds. So nothing is made before it is heard.
+const LONGEST: i64 = 10 * RATE as i64;
 /// What the ear counts, ITU-R BS.1770 at 32,000 samples a second.
 const EAR: [[f32; 5]; 2] = [
     [1.511_177_9, -2.464_889_4, 1.041_633_3, -1.539_045_1, 0.626_966_86],
@@ -36,7 +38,7 @@ pub fn play(list: &List) -> Vec<i16> {
             // Once before the round begins, and once in it.
             for at in [note.at - list.count as i64 - from, note.at - from]
                 .into_iter()
-                .filter(|at| *at < BLOCK as i64)
+                .filter(|at| (-LONGEST..BLOCK as i64).contains(at))
             {
                 let kind = &list.kinds[note.kind];
                 let sound = sounds[note.kind].get_or_insert_with(|| instruments::play(kind));
