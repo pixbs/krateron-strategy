@@ -1,7 +1,7 @@
 //! What stands on the screen during a turn: stock, goal and pause above, keys below.
 //! A key is there only while it can be used. All in the hand of the player decides which ones.
 
-use kit::bar::{self, Land};
+use kit::bar::Bar;
 use kit::column::{Place, finger, signed};
 use kit::key::{Form, Key, State as Look, Touch as Held};
 use kit::motion::Flaps;
@@ -16,6 +16,7 @@ use rules::{
 
 use super::hand::{Hand, sells};
 use super::lesson::Leads;
+use super::stage::Stage;
 use super::{Play, skills};
 use crate::match_::{Match, PLAYER, knows_energy};
 use crate::place::{Main, Places, Row, THINGS, places};
@@ -83,18 +84,13 @@ impl Zones {
         }
     }
 
-    /// Left, top and width of the bar of land.
-    pub(super) fn bar(&self) -> [i32; 3] {
-        if self.upright { [8, self.top + 32, self.width - 16] } else { [128, 9, self.width - 260] }
-    }
-
     /// The star of Win, away from the end of the turn: in the middle above the planet, or at the left. Where that is
     /// low the planet fills the middle, and beside it there is room.
     fn win(&self) -> Place {
         match () {
             () if !self.upright => [20, 70, 84, 84],
-            () if self.low() => [self.width - 74, self.top + 54, 68, 68],
-            () => [self.width / 2 - 34, self.top + 50, 68, 68],
+            () if self.low() => [self.width - 74, (self.top + self.height) / 2 - 96, 68, 68],
+            () => [self.width / 2 - 34, self.top + 30, 68, 68],
         }
     }
 
@@ -478,41 +474,47 @@ impl View<'_> {
         all.filter(|stand| stand.look == Look::Next).map(|stand| stand.press).collect()
     }
 
-    fn draw_goal(&self, picture: &mut Picture, zones: &Zones) {
+    /// The bar of land, behind all but the sky.
+    pub fn draw_goal(&self, picture: &mut Picture, stage: &Stage) {
+        let Some(circle) = stage.circle() else { return };
         let state = self.game.state();
-        let answers = self.game.answers();
-        let place @ [x, y, width] = zones.bar();
-        let plates = |picture: &mut Picture, name, wanted, comes| {
-            let y = if zones.upright { y } else { y - 5 };
-            bar::income(picture, [x, y, width], sprite(Sheet::Signs, name), wanted, comes);
+        let mut draw = |parts: &[_], goals: &[_], cut| {
+            let bar = Bar { circle, parts, goals, cut, border: Tone::Night };
+            bar.draw(picture, |x, y| stage.is_sky([x, y]));
         };
-        match state.goal {
-            Goal::Land { percent, turns } => {
-                let tiles = state.tiles.iter().filter(|tile| tile.land).count() as i32;
-                let own = |&side| {
+        let mine = Some(PLAYER as u8);
+        let fills = |wanted: i32, comes: i32| {
+            let part = f64::from(comes.max(0)) / f64::from(wanted);
+            ([(part, mine)], [(1.0, mine.filter(|_| comes >= wanted))])
+        };
+        let (parts, goals) = match state.goal {
+            Goal::Land { percent, .. } => {
+                let land = state.tiles.iter().filter(|tile| tile.land).count() as f64;
+                let own = |side| {
                     let own = state.tiles.iter().filter(|tile| tile.side == Some(side)).count();
-                    (side as u8, own as i32)
+                    own as f64 / land
                 };
-                let sides: Vec<(u8, i32)> = state.sides.iter().map(own).collect();
-                // Who has all but the rival's land wins without the rest: it is about him.
-                let hunts = percent == 100 && sides.iter().skip(1).any(|(_, own)| *own > 0);
-                // On the own turn this turn counts already: what is lit is what End would leave.
-                let held = if self.own_turn() { &answers.forecast.state } else { state };
-                let land = Land {
-                    tiles,
-                    sides: &sides,
-                    goal: Some((percent as i32 * tiles + 99) / 100),
-                    hunts,
-                    turns: turns as i32,
-                    held: held.streak[PLAYER as usize] as i32,
-                    rival: super::rival::counts(state)
-                        .map(|(side, left)| (side as u8, (turns - left) as i32)),
-                };
-                land.draw(picture, place);
+                let rivals = || state.sides.iter().copied().filter(|side| *side != PLAYER);
+                let mut end = 1.0 - rivals().map(own).sum::<f64>();
+                let mut parts = vec![(own(PLAYER), mine), (end, None)];
+                let goal = (f64::from(percent) * land / 100.0).ceil() / land;
+                let mut goals = vec![(goal, mine.filter(|_| own(PLAYER) >= goal))];
+                let counts = super::rival::counts(state).map(|(side, _)| side);
+                for side in rivals() {
+                    end += own(side);
+                    parts.push((end, Some(side as u8)));
+                    // A rival who has enough has a line of his own, counted from his end.
+                    if counts == Some(side) {
+                        goals.push((end - goal, Some(side as u8)));
+                    }
+                }
+                // Two are told apart by their ends of the bar, more of them by their cuts too.
+                return draw(&parts, &goals, state.sides.len() > 2);
             }
-            Goal::Ore(wanted) => plates(picture, "ore", wanted, self.comes().ore),
-            Goal::Energy(wanted) => plates(picture, "energy", wanted, self.comes().energy),
-        }
+            Goal::Ore(wanted) => fills(wanted, self.comes().ore),
+            Goal::Energy(wanted) => fills(wanted, self.comes().energy),
+        };
+        draw(&parts, &goals, false);
     }
 
     /// What the next end of the player's turn brings to all realms together.
@@ -666,9 +668,8 @@ impl Hud {
         press != Press::Pause && !self.since.iter().any(seen)
     }
 
-    /// The goal, the store and the pause sign.
+    /// The store and the pause sign.
     pub fn draw(&self, picture: &mut Picture, view: &View, zones: &Zones) {
-        view.draw_goal(picture, zones);
         draw_store(picture, zones, &view.stocks(zones, self.comes));
         if view.runs() {
             draw_pause(picture, zones);
@@ -845,6 +846,11 @@ pub(super) fn draw_pause(picture: &mut Picture, zones: &Zones) {
     let [x, y, ..] = pause(zones);
     let ink = Paint { ink: Some(Tone::Night), ..Paint::default() };
     zones.sign("pause").draw(picture, x, y, ink);
+}
+
+/// Whether a key has this pixel.
+pub(super) fn is_key(view: &View, zones: &Zones, at: (i32, i32)) -> bool {
+    under(view, zones, at).is_some()
 }
 
 /// The key that lies there, and whether it can be used.

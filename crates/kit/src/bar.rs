@@ -1,97 +1,108 @@
-//! The goal in the middle above: a bar of stones, or plates that light up.
+//! The bar of land: a piece of a true circle around the planet and a part of the sky, and the stone of a side.
 
-use crate::column::{Place, plate};
-use crate::sprite::{Look, Paint, Sheet, Sprite};
-use crate::{Picture, Tone, text};
+use crate::column::Place;
+use crate::{Picture, Tone};
 
-/// Between the two lines of night of the bar.
-const HIGH: i32 = 6;
-/// A lamp of the flag, and the way to the next one.
-const LAMP: i32 = 5;
+/// So far outside the edge of the air is its middle line.
+pub const FAR: f64 = 21.0;
+/// It is so thick, with a line around it, and so long.
+const THICK: f64 = 6.0;
+const SPAN: f64 = 2.2;
+/// The line of the goal: half of how wide it is, and how far it reaches out of the middle of the bar to both sides.
+const LINE: [f64; 2] = [2.5, 9.0];
 
-/// A stone for each tile, or for each 2 or 3 where the room is short.
+/// Land or income from the left to the right, 0 to 1.
 #[derive(Clone, Copy, Debug)]
-pub struct Land<'a> {
-    pub tiles: i32,
-    /// Sides and their tiles, the player first.
-    pub sides: &'a [(u8, i32)],
-    /// So many tiles are wanted. None: no flag below the bar.
-    pub goal: Option<i32>,
-    /// Wanted is that the others have none: the mark is a target, below their stones.
-    pub hunts: bool,
-    /// So many turns the goal has to be held, and was.
-    pub turns: i32,
-    pub held: i32,
-    /// A side that holds the goal as well, and for how many turns: its flag counts from the other end.
-    pub rival: Option<(u8, i32)>,
+pub struct Bar<'a> {
+    /// Right and below of the upper left corner, and the radius: of its middle line.
+    pub circle: [f64; 3],
+    /// How far each part reaches, and whose it is. After the last one, and where nobody is named, it is free.
+    pub parts: &'a [(f64, Option<u8>)],
+    /// Where it is won, and the side that has enough.
+    pub goals: &'a [(f64, Option<u8>)],
+    /// Sides are told apart by their cuts too.
+    pub cut: bool,
+    pub border: Tone,
 }
 
-impl Land<'_> {
-    /// All of this width is filled. A line of night goes around it.
-    pub fn draw(&self, picture: &mut Picture, [x, y, width]: [i32; 3]) {
-        let each = shared(self.tiles * 3, width + 1).max(1);
-        let stones = shared(self.tiles, each).max(1);
-        let edge = |i: i32| x - 1 + i * (width + 1) / stones;
-        let counts = self.counts(each, stones);
-        let others: i32 = counts.iter().skip(1).sum();
-        // Two are told apart by their ends of the bar, more of them by their cuts too.
-        let cut = self.sides.len() > 2;
-        let mut owners = vec![None; stones as usize];
-        let mut at = 0;
-        for (i, (&(side, _), &count)) in self.sides.iter().zip(&counts).enumerate() {
-            at = if i == 1 { stones - others } else { at };
-            owners.iter_mut().skip(at as usize).take(count as usize).for_each(|owner| *owner = Some(side));
-            at += count;
-        }
-        for (i, owner) in (0..).zip(owners) {
-            let place = [edge(i), y - 1, edge(i + 1) - edge(i) + 1, HIGH + 2];
-            stone(picture, place, owner.filter(|_| cut));
-            if let Some(side) = owner.filter(|_| !cut) {
-                picture.fill(place[0] + 1, y, place[2] - 2, HIGH, Tone::side(side));
-            }
-        }
-        if self.hunts {
-            let target = sign("target");
-            let at = edge(stones) - (edge(stones) - edge(stones - others) + target.width) / 2;
-            target.draw(picture, at, y + HIGH + 3, Paint { side: self.sides[0].0, ..Paint::default() });
-        } else if let Some(goal) = self.goal {
-            let mut flag = |at: i32, side: u8, held: i32, left: bool| {
-                let wide = 11 + self.turns * (LAMP + 2);
-                // It hangs on its line, on the side where the bar goes on.
-                let left = if left { at - wide >= x } else { at + wide > x + width };
-                let from = if left { at - wide } else { at };
-                picture.fill(at, y - 3, 1, HIGH + 6, Tone::Night);
-                picture.fill(from, y + HIGH + 1, wide + 1, 11, Tone::Night);
-                sign("goal").draw(picture, from + 2, y + HIGH + 2, Paint { side, ..Paint::default() });
-                for k in 0..self.turns {
-                    let tone = if k < held { Tone::side(side) } else { Tone::Shade };
-                    picture.fill(from + 11 + k * (LAMP + 2), y + HIGH + 4, LAMP, LAMP, tone);
-                }
+impl Bar<'_> {
+    /// `is_sky`: whether the pixel shows the sky. Everything else stands before the bar.
+    pub fn draw(&self, picture: &mut Picture, is_sky: impl Fn(i32, i32) -> bool) {
+        let [x, y, radius] = self.circle;
+        let [inner, outer] = [radius - THICK / 2.0 - 1.0, radius + THICK / 2.0 + 1.0];
+        let slope = (SPAN / 2.0).tan();
+        let inside = |u: f64, v: f64| {
+            let far = u * u + v * v;
+            v > 0.0 && u.abs() <= v * slope && far > inner * inner && far <= outer * outer
+        };
+        let tone = |u: f64, v: f64| {
+            let at = (u.atan2(v) + SPAN / 2.0) / SPAN;
+            let side = self.parts.iter().find(|(end, _)| at < *end).and_then(|(_, side)| *side);
+            let cuts = side.filter(|_| self.cut).map_or(0.0, f64::from);
+            // As many lines along the bar as a side has cuts, evenly across it.
+            let (step, across) = ((THICK + 1.0) / (cuts + 1.0), u.hypot(v) - inner - 0.5);
+            let line = (across / step).round();
+            let is_cut = (1.0..=cuts).contains(&line) && (across - line * step).abs() <= 0.5;
+            if is_cut { self.border } else { side.map_or(Tone::Snow, Tone::side) }
+        };
+        // Only the two pieces of each row between the circles are looked at.
+        let low = (y - inner * (SPAN / 2.0).cos()).min(picture.height as f64 + 1.0);
+        for row in (y - outer).max(0.0) as i32..=low.max(0.0) as i32 {
+            let v = y - f64::from(row) - 0.5;
+            let half = |far: f64| (far * far - v * v).max(0.0).sqrt();
+            let ends = [half(inner) - 2.0, half(outer) + 2.0];
+            let right = |u: f64| (x + u).clamp(0.0, picture.width as f64) as i32;
+            let pieces = if ends[0] <= 0.0 {
+                [right(-ends[1])..right(ends[1]), 0..0]
+            } else {
+                [right(-ends[1])..right(-ends[0]), right(ends[0])..right(ends[1])]
             };
-            let far = shared(goal, each).min(stones);
-            flag(edge(far), self.sides[0].0, self.held, false);
-            if let Some((side, held)) = self.rival {
-                flag(edge(stones - far), side, held, true);
+            for column in pieces.into_iter().flatten() {
+                let u = f64::from(column) + 0.5 - x;
+                set(picture, [column, row], [u, v], inside, &is_sky, || tone(u, v), self.border);
+            }
+        }
+        for (at, side) in self.goals {
+            let (sin, cos) = ((at - 0.5) * SPAN).sin_cos();
+            let [wide, long] = LINE;
+            let inside = |u: f64, v: f64| {
+                (u * cos - v * sin).abs() <= wide && (u * sin + v * cos - radius).abs() <= long
+            };
+            let spot = [x + sin * radius, y - cos * radius].map(|at| at.floor());
+            if spot.iter().any(|at| at.abs() > 1e4) {
+                continue;
+            }
+            let [left, top] = spot.map(|at| at as i32 - 11);
+            for (column, row) in (0..23 * 23).map(|i| (left + i % 23, top + i / 23)) {
+                let [u, v] = [f64::from(column) + 0.5 - x, y - f64::from(row) - 0.5];
+                let tone = || side.map_or(Tone::Snow, Tone::side);
+                set(picture, [column, row], [u, v], inside, &is_sky, tone, Tone::Night);
             }
         }
     }
 
-    /// The stones of each side. Who has a tile has a stone, so the largest gives way where all are taken.
-    fn counts(&self, each: i32, stones: i32) -> Vec<i32> {
-        let count = |tiles: i32| if tiles > 0 { (tiles / each).max(1) } else { 0 };
-        let mut counts: Vec<i32> = self.sides.iter().map(|(_, tiles)| count(*tiles)).collect();
-        for _ in stones..counts.iter().sum() {
-            if let Some(largest) = counts.iter_mut().max() {
-                *largest -= 1;
-            }
-        }
-        counts
+    /// Whether a finger there means the bar.
+    pub fn hits([x, y, radius]: [f64; 3], at: [i32; 2]) -> bool {
+        let [u, v] = [f64::from(at[0]) + 0.5 - x, y - f64::from(at[1]) - 0.5];
+        (u.hypot(v) - radius).abs() <= 12.0 && u.atan2(v).abs() <= SPAN / 2.0
     }
 }
 
-/// Divided, and rounded up.
-fn shared(number: i32, by: i32) -> i32 {
-    (number + by - 1) / by
+/// A pixel of a shape, with a border of one pixel: `shape::trace`, but only in the sky.
+fn set(
+    picture: &mut Picture,
+    [x, y]: [i32; 2],
+    [u, v]: [f64; 2],
+    inside: impl Fn(f64, f64) -> bool,
+    is_sky: impl Fn(i32, i32) -> bool,
+    tone: impl Fn() -> Tone,
+    border: Tone,
+) {
+    if inside(u, v) && is_sky(x, y) {
+        let beside = [(1.0, 0.0), (-1.0, 0.0), (0.0, 1.0), (0.0, -1.0)];
+        let within = beside.iter().all(|(a, b)| inside(u + a, v + b));
+        picture.set(x, y, if within { tone() } else { border });
+    }
 }
 
 /// A side has as many cuts as it has sides before it: so it is known without its colour.
@@ -107,47 +118,54 @@ pub fn stone(picture: &mut Picture, [x, y, width, height]: Place, side: Option<u
     }
 }
 
-/// Before the plates: the plus and the way to them.
-const PLUS: i32 = 14;
-
-/// As many plates as are wanted, lit by what comes in, narrower where the room is short. Gives their place.
-pub fn income(
-    picture: &mut Picture,
-    [x, y, room]: [i32; 3],
-    kind: &Sprite,
-    wanted: i32,
-    comes: i32,
-) -> Place {
-    let step = 19.min((room - PLUS - 1) / wanted);
-    let width = wanted * step + 1;
-    let x = (x + (room - width) / 2).max(x + PLUS);
-    for i in 0..wanted {
-        let off = i >= comes;
-        let left = x + i * step;
-        plate(picture, [left, y, step + 1, 17], off);
-        let look = if off { Look::Off } else { Look::Plain };
-        let paint = Paint { look, ..Paint::default() };
-        kind.draw(picture, left + (step + 1) / 2 - kind.width / 2, y + 3, paint);
-    }
-    sign("goal").draw(picture, x + width - 4, y + 17, Paint::default());
-    // It is what comes each turn, as in the store, and not what is there.
-    text::line(picture, "+", x - PLUS, y + 1, true, Tone::Snow);
-    [x, y, width, 17]
-}
-
-fn sign(name: &str) -> &'static Sprite {
-    Sheet::Signs.sprite(name).expect("the file has this sign")
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
 
+    const SKY: Tone = Tone::Glacier;
+
+    fn drawn(circle: [f64; 3]) -> Picture {
+        let mut picture = Picture::new(300, 300, SKY);
+        let parts = [(0.4, Some(0)), (0.7, None), (1.0, Some(3))];
+        let bar = Bar { circle, parts: &parts, goals: &[], cut: false, border: Tone::Night };
+        bar.draw(&mut picture, |_, _| true);
+        picture
+    }
+
     #[test]
-    fn who_has_a_tile_has_a_stone() {
-        let land =
-            |sides| Land { tiles: 102, sides, goal: None, hunts: false, turns: 0, held: 0, rival: None };
-        assert_eq!(land(&[(0, 100), (1, 1), (3, 1)]).counts(3, 34), [32, 1, 1]);
-        assert_eq!(land(&[(0, 50), (1, 0), (3, 2)]).counts(3, 34), [16, 0, 1]);
+    fn wherever_the_planet_turns_the_bar_keeps_its_circle_and_a_border_of_one_pixel() {
+        for i in 0..60 {
+            let part = f64::from(i) / 7.0;
+            let circle = [150.0 + part, 150.3 + part, 100.0 + 9.1 * part];
+            let picture = drawn(circle);
+            let at = |x: i32, y: i32| picture.at(x, y);
+            let all = (0..300 * 300).map(|i| (i % 300, i / 300)).filter(|(x, y)| at(*x, *y) != Some(SKY));
+            let mut count = 0;
+            for (x, y) in all {
+                count += 1;
+                let far = (f64::from(x) + 0.5 - circle[0]).hypot(f64::from(y) + 0.5 - circle[1]);
+                assert!((far - circle[2]).abs() <= THICK / 2.0 + 1.001, "{x} {y} of {circle:?}");
+                if at(x, y) == Some(Tone::Night) {
+                    let beside = [(x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)];
+                    let outside = beside.iter().any(|(x, y)| at(*x, *y).is_none_or(|tone| tone == SKY));
+                    assert!(outside, "the border is twice at {x} {y} of {circle:?}");
+                }
+            }
+            assert!(count > 800, "{count} at {circle:?}");
+        }
+    }
+
+    #[test]
+    fn own_land_is_at_the_left_and_the_planet_stands_before_the_bar() {
+        let circle = [150.0, 150.0, 100.0];
+        let picture = drawn(circle);
+        let tones = [-0.6, 0.05, 0.9].map(|angle: f64| {
+            picture.at((150.0 + angle.sin() * 100.0) as i32, (150.0 - angle.cos() * 100.0) as i32)
+        });
+        assert_eq!(tones, [0, 9, 3].map(|side| Some(if side == 9 { Tone::Snow } else { Tone::side(side) })));
+        let mut hidden = Picture::new(300, 300, SKY);
+        let bar = Bar { circle, parts: &[], goals: &[(0.5, None)], cut: false, border: Tone::Night };
+        bar.draw(&mut hidden, |_, _| false);
+        assert!(hidden.tones.iter().all(|tone| *tone == SKY));
     }
 }

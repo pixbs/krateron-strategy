@@ -3,6 +3,7 @@
 //! Its tiles are those of the rules, but turned: the player's base lies low and that of a rival high. So `Stage` has two
 //! numbers for a tile, and only here they meet.
 
+use kit::bar;
 use kit::plate::Told;
 use kit::{Picture, Tone};
 use planet::build::marks::Marks;
@@ -547,6 +548,21 @@ impl Stage {
         let room = self.room?;
         let tile = self.globe.pick(x - room.x, y - room.y).map(|place| self.ids[place]);
         Some(Tap { spot: [x, y], tile })
+    }
+
+    /// The circle on which the bar of land lies, in whole pixels, so that it stands still while the planet turns.
+    pub fn circle(&self) -> Option<[f64; 3]> {
+        let Room { x, y, frame } = self.room?;
+        let radius = radius(self.n) as f32;
+        let [right, below, wide] = Camera::new(self.seen, radius, frame, None).air(radius);
+        Some([right + f64::from(x), below + f64::from(y), wide + bar::FAR].map(f64::round))
+    }
+
+    /// Whether a pixel of the picture shows nothing but the sky.
+    pub fn is_sky(&self, [x, y]: [i32; 2]) -> bool {
+        let Some(room) = self.room else { return true };
+        let (x, y) = (x - room.x, y - room.y);
+        self.picture.at(x, y).is_none_or(|tone| tone == Tone::Glacier) && self.globe.pick(x, y).is_none()
     }
 
     /// The highest pixel of what stands on a tile.
@@ -1172,6 +1188,34 @@ mod tests {
                 let case = format!("size {n} on {width} x {height}: {scale}");
                 assert!(n > 3 || 2. * radius * scale >= free * 2. / 3., "{case}");
                 assert!(n < 4 || 62. / 3. * scale * frame.point >= 92.9, "{case}");
+            }
+        }
+    }
+
+    #[test]
+    fn the_circle_of_the_planet_is_the_edge_of_its_air() {
+        let room = room();
+        for size in [2, 4, 6] {
+            let level = campaign().into_iter().find(|level| level.first.n == size).unwrap();
+            let mut stage = Stage::new(&level.first);
+            for (lon, lat, zoom) in [(0., 0., 0.), (70., 40., 0.), (200., -40., 0.3)] {
+                stage.step(0., room, true);
+                stage.control.jump(View { lon, lat, zoom });
+                stage.stale = true;
+                stage.step(0., room, true);
+                let [x, y, radius] = stage.circle().unwrap();
+                let (width, height) = (stage.picture.width as i32, stage.picture.height as i32);
+                let all = (0..height).flat_map(|y| (0..width).map(move |x| [x, y]));
+                let is_air = |[x, y]: &[i32; 2]| {
+                    stage.picture.at(*x, *y) == Some(Tone::Snow) && stage.globe.pick(*x, *y).is_none()
+                };
+                let mut count = 0;
+                for [u, v] in all.filter(is_air) {
+                    let far = (f64::from(u) + 0.5 - x).hypot(f64::from(v) + 0.5 - y) + bar::FAR;
+                    assert!((far - radius).abs() < 3., "size {size}, zoom {zoom}: {far} and {radius}");
+                    count += 1;
+                }
+                assert!(count > 50, "size {size}, zoom {zoom}: {count}");
             }
         }
     }

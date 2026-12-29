@@ -4,6 +4,7 @@ use std::ops::Range;
 
 use kit::Tone;
 
+use crate::camera::{AIRS, thick};
 use crate::look::{self, DARK, HOT, JOINTS, LIT, LOOSE, Look, NEAR, OPEN, RIM, SHINES, TOP, WALL, WAY};
 use crate::maths::{mix, sin};
 use crate::sight::Sight;
@@ -362,7 +363,7 @@ impl Air {
             shift: camera.shift,
             eye: seen(camera.eye),
             sun: seen(camera.sun),
-            share: mix(0.45, 1., (sight.radius / 98.).min(1.)),
+            share: thick(sight.radius),
             outside: (sight.radius + 8. + 3. * camera.eye.length() / camera.focal).powi(2),
         }
     }
@@ -382,7 +383,7 @@ impl Air {
         let length = place.length();
         // it reaches far towards the sun and not at night: one height all around would look like the rim of a coin
         let sun = place.dot(self.sun) / length;
-        let top = (2.7 + 4.6 * sun) * self.share;
+        let top = (AIRS[0] + AIRS[1] * sun) * self.share;
         let dark = mix(-3., top, ((0.2 - sun) * 4.4).min(1.));
         let height = length - self.radius;
         [height - top, height - dark, 1. / (way * -ray.z).max(1.)]
