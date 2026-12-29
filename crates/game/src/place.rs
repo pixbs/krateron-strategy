@@ -268,7 +268,8 @@ pub(crate) fn places(zones: &Zones, main: Main, row: Row, told: &Told) -> Places
             };
             let lines = (count + across - 1) / across;
             // Figures have no word: they stand nearer.
-            let step = if !upright && count > 6 { 46 } else { 56.min((width - 14) / across) };
+            let step =
+                if !upright && count > 6 && keys.len() > 1 { 46 } else { 56.min((width - 14) / across) };
             let place = |i| {
                 let (line, at) = (i / across, i % across);
                 let far = aside(at, across.min(count - line * across), step);

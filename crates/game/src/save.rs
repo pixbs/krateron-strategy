@@ -48,6 +48,7 @@ pub struct Win {
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Settings {
     pub sound: bool,
+    pub music: bool,
     /// None: as the system wants it.
     pub motion: Option<bool>,
     /// Speed of the rival, 1 to 3.
@@ -56,7 +57,7 @@ pub struct Settings {
 
 impl Default for Settings {
     fn default() -> Self {
-        Self { sound: true, motion: None, rival: 1 }
+        Self { sound: true, music: true, motion: None, rival: 1 }
     }
 }
 
@@ -85,6 +86,7 @@ impl Save {
         let mut save = Save::default();
         let mut open: Option<(&str, &str, Vec<&str>)> = None;
         let mut found = None;
+        let mut music = None;
         // The rules the match was played by. Before the line there were none but the first.
         let (mut rules, mut before) = (1, true);
         for line in text.lines() {
@@ -103,6 +105,7 @@ impl Save {
                     save.open = value.split(' ').filter_map(|id| id.parse().ok()).collect();
                 }
                 ("sound", _) => save.settings.sound = value != "off",
+                ("music", _) => music = on(value),
                 ("motion", _) => save.settings.motion = on(value),
                 ("rival", _) => {
                     let speed = value.parse().ok().filter(|speed| (1..=3).contains(speed));
@@ -119,6 +122,8 @@ impl Save {
                 _ => {}
             }
         }
+        // Before it had its own word the sound was off for the music too.
+        save.settings.music = music.unwrap_or(save.settings.sound);
         let words = || found.iter().flat_map(|words| words.split_whitespace());
         save.parts = GIFTS.into_iter().filter(|part| words().any(|word| word == *part)).collect();
         save.kept = match found {
@@ -379,6 +384,7 @@ impl fmt::Display for Save {
     fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
         let word = |on| if on { "on" } else { "off" };
         writeln!(f, "sound {}", word(self.settings.sound))?;
+        writeln!(f, "music {}", word(self.settings.music))?;
         writeln!(f, "motion {}", self.settings.motion.map_or("system", word))?;
         writeln!(f, "rival {}", self.settings.rival)?;
         writeln!(f, "free {}", self.free.number())?;

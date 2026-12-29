@@ -427,7 +427,7 @@ Seven songs, one at a time, without an end: `crates/game/src/music.rs`.
 | Against the desert fortress | Welcome |
 
 - The race of the first rival counts, in free play too. The song stays in the pause, at the end, and in the guide opened from the match.
-- "Sound off" is off for the music too.
+- Music and sound have a key each in the pause: one off leaves the other. Off: nothing of the music is loaded. A save from before the key has the music as its sound.
 
 ## The guide
 

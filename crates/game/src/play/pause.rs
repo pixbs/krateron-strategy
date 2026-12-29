@@ -1,4 +1,4 @@
-//! Pause and the three settings.
+//! Pause and the four settings.
 
 use kit::column;
 use kit::key::{Form, Key as Cap, State as Look, Touch};
@@ -13,11 +13,12 @@ use crate::match_::{Match, PLAYER, find};
 use crate::place::{Frame, Go, Main, Place, Row, Shared, places};
 use crate::save::Settings;
 use crate::scenes::Scene;
-use crate::{Control, Input, Key, Sound};
+use crate::{Control, Input, Key, Sound, map};
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 enum Item {
     Sound,
+    Music,
     Motion,
     Rival,
     Guide,
@@ -29,8 +30,16 @@ enum Item {
 
 impl Item {
     /// As they stand and as Tab goes through them, the star last.
-    const ALL: [Item; 7] =
-        [Item::Sound, Item::Motion, Item::Rival, Item::Guide, Item::Again, Item::Map, Item::Play];
+    const ALL: [Item; 8] = [
+        Item::Sound,
+        Item::Music,
+        Item::Motion,
+        Item::Rival,
+        Item::Guide,
+        Item::Again,
+        Item::Map,
+        Item::Play,
+    ];
 }
 
 /// Milliseconds from one picture of the star to the next.
@@ -119,6 +128,8 @@ impl Pause {
             Item::Guide => ("guide", "Guide", true),
             Item::Sound if settings.sound => ("sound", "Sound", true),
             Item::Sound => ("sound-off", "Sound", false),
+            Item::Music if settings.music => ("music", "Music", true),
+            Item::Music => ("music-off", "Music", false),
             Item::Motion if shared.motion() => ("motion", "Motion", true),
             Item::Motion => ("motion-off", "Motion", false),
             Item::Rival => match settings.rival {
@@ -138,8 +149,8 @@ impl Pause {
     fn name(&self, item: Item, shared: &Shared) -> String {
         let Cap { word, state, .. } = self.key(item, shared);
         match item {
-            Item::Sound | Item::Motion if state == Look::Dear => format!("{word} off"),
-            Item::Sound | Item::Motion => format!("{word} on"),
+            Item::Sound | Item::Music | Item::Motion if state == Look::Dear => format!("{word} off"),
+            Item::Sound | Item::Music | Item::Motion => format!("{word} on"),
             _ => word.into(),
         }
     }
@@ -234,6 +245,7 @@ impl Pause {
                 *self = Pause::default();
             }
             Item::Sound => settings.sound = !settings.sound,
+            Item::Music => settings.music = !settings.music,
             Item::Motion => settings.motion = Some(still),
             Item::Rival => settings.rival = settings.rival % 3 + 1,
         }
@@ -298,32 +310,51 @@ impl Pause {
     }
 }
 
-/// A match with its pause, and settings that show all there is.
-struct Shown(Play);
+/// A pause, and settings that show all there is.
+struct Shown {
+    place: Box<dyn Place>,
+    /// Until the first input.
+    settings: Option<Settings>,
+}
 
 impl Place for Shown {
     fn input(&mut self, shared: &mut Shared, input: Input) {
-        if shared.save.playing.is_none() {
-            shared.save.settings = Settings { sound: true, motion: None, rival: 2 };
+        if let Some(settings) = self.settings.take() {
+            shared.save.settings = settings;
             shared.settle();
         }
-        self.0.input(shared, input);
+        self.place.input(shared, input);
     }
 
     fn frame(&mut self, shared: &mut Shared, seconds: f64, picture: &mut Picture) -> Frame {
-        self.0.frame(shared, seconds, picture)
+        self.place.frame(shared, seconds, picture)
     }
 
     fn controls(&self, shared: &Shared) -> Vec<Control> {
-        self.0.controls(shared)
+        self.place.controls(shared)
     }
 }
 
-pub(crate) const SCENES: &[Scene] = &[("pause", || {
+/// With sound and music on or off.
+fn shown(place: Box<dyn Place>, on: bool) -> Box<dyn Place> {
+    let settings = Settings { sound: on, music: on, motion: None, rival: 2 };
+    Box::new(Shown { place, settings: Some(settings) })
+}
+
+fn in_match() -> Box<dyn Place> {
     let mut play = Play::scene(Match::start(&campaign().swap_remove(10)));
     play.pause = Pause::rests(false);
-    Box::new(Shown(play))
-})];
+    Box::new(play)
+}
+
+pub(crate) const SCENES: &[Scene] = &[
+    ("pause", || shown(in_match(), true)),
+    ("pause-off", || shown(in_match(), false)),
+    ("pause-map-off", || {
+        let (_, map) = map::SCENES.iter().find(|(name, _)| *name == "pause-map").expect("a scene of the map");
+        shown(map(), false)
+    }),
+];
 
 #[cfg(test)]
 mod tests {
@@ -362,14 +393,37 @@ mod tests {
             game.frame(0.02).save.unwrap_or_default()
         };
         press(Key::Next, 1);
-        assert!(press(Key::Accept, 1).starts_with("sound off\nmotion system\nrival 2\n"));
+        assert!(press(Key::Accept, 1).starts_with("sound off\nmusic on\nmotion system\nrival 2\n"));
         press(Key::Next, 1);
-        assert!(press(Key::Accept, 1).starts_with("sound off\nmotion off\nrival 2\n"));
+        assert!(press(Key::Accept, 1).starts_with("sound off\nmusic off\nmotion system\nrival 2\n"));
         press(Key::Next, 1);
-        assert!(press(Key::Accept, 1).starts_with("sound off\nmotion off\nrival 3\n"));
-        assert!(press(Key::Accept, 1).starts_with("sound off\nmotion off\nrival 1\n"));
+        assert!(press(Key::Accept, 1).starts_with("sound off\nmusic off\nmotion off\nrival 2\n"));
+        press(Key::Next, 1);
+        assert!(press(Key::Accept, 1).starts_with("sound off\nmusic off\nmotion off\nrival 3\n"));
+        assert!(press(Key::Accept, 1).starts_with("sound off\nmusic off\nmotion off\nrival 1\n"));
         assert!(press(Key::Back, 1).is_empty());
         assert!(names(&game).contains(&"End turn".into()));
+    }
+
+    #[test]
+    fn sound_and_music_leave_each_other_as_they_are() {
+        let on = |game: &Game| {
+            let settings = game.shared.save.settings;
+            assert_eq!(game.shared.save.to_string().contains("music on"), settings.music);
+            [settings.sound, settings.music]
+        };
+        for (name, left) in [("Sound", [false, true]), ("Music", [true, false])] {
+            let mut game = paused(PHONE);
+            assert_eq!(on(&game), [true, true]);
+            tap(&mut game, name);
+            assert_eq!(on(&game), left);
+            let output = game.frame(0.02);
+            assert_eq!((output.sounds.is_empty(), output.song.is_some()), (!left[0], left[1]));
+            // Opened again.
+            let mut game = Game::new(output.save.as_deref());
+            assert_eq!(on(&game), left);
+            assert_eq!(game.frame(0.02).song.is_some(), left[1]);
+        }
     }
 
     #[test]
@@ -377,10 +431,11 @@ mod tests {
         let screen = |width, height, density| Screen { width, height, density, covered: [0.0; 4] };
         for screen in [PHONE, screen(1440, 900, 1.0), screen(640, 1136, 2.0), screen(400, 300, 1.0)] {
             let mut game = paused(screen);
-            for name in ["Sound", "Motion", "Speed"] {
+            for name in ["Sound", "Music", "Motion", "Speed"] {
                 tap(&mut game, name);
             }
-            assert_eq!(names(&game), ["Sound off", "Motion off", "Speed 3", "Guide", "Again", "Map", "Play"]);
+            let all = ["Sound off", "Music off", "Motion off", "Speed 3", "Guide", "Again", "Map", "Play"];
+            assert_eq!(names(&game), all);
             tap(&mut game, "Play");
             game.frame(0.2);
             tap(&mut game, "Pause");
@@ -445,7 +500,7 @@ mod tests {
             let screen = Screen { width, height, density, covered: [0.0, 0.0, 21.0, 0.0] };
             let zones = Zones::new(&screen);
             for (map, motion, sound) in [(false, true, false), (false, false, true), (true, false, false)] {
-                shared.save.settings = Settings { sound, motion: Some(motion), rival: 3 };
+                shared.save.settings = Settings { sound, music: sound, motion: Some(motion), rival: 3 };
                 let pause = Pause { open: true, map, ..Pause::default() };
                 let (keys, plate) =
                     pause.laid(&zones, &Told { name: "The outer wall", words: &words, ..Told::default() });

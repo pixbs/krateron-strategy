@@ -180,7 +180,7 @@ impl Game {
     }
 
     fn song(&self) -> Option<Song> {
-        self.shared.save.settings.sound.then_some(self.song)
+        self.shared.save.settings.music.then_some(self.song)
     }
 
     pub fn input(&mut self, input: Input) {
