@@ -1,7 +1,7 @@
 // Loads the sprites, the planet and the screens. ?s=<screen>&top=47&bottom=34. Left and right go through the screens. A finger on the levels moves them, on the skills it picks a pipe.
 (async () => {
 const P = "../planet-js/", get = (f, kind = "json") => fetch(f, {cache: "no-store"}).then(r => r.ok ? r[kind]() : null), script = src => new Promise((r, e) => { const s = document.createElement("script"); s.src = src; s.onload = r; s.onerror = e; document.body.append(s); });
-globalThis.SPRITES = Object.fromEntries(await Promise.all(["letters", "letters-big", "signs", "signs-big", "tiles", "title", "units"].map(async n => [n, await get(`../../crates/kit/sprites/${n}.txt`, "text")])));
+globalThis.SPRITES = Object.fromEntries(await Promise.all(["letters", "letters-big", "signs", "signs-big", "tiles", "title", "units"].map(async n => [n, await get(n === "title" ? "title.txt" : `../../crates/kit/sprites/${n}.txt`, "text")])));
 globalThis.LEVELS = await get("levels.json"); globalThis.BOARDS = await get("../../tests/golden/boards.json");
 globalThis.Planet = {data: {"kit.json": await get(P + "kit.json")}};
 for (const f of ["geo", "world", "net", "land", "sea", "fields", "woods", "city", "marks", "air", "paint", "engine", "controls"]) await script(P + f + ".js"); await script("kit.js"); await script("planet.js");

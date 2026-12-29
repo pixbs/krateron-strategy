@@ -325,7 +325,7 @@ impl Map {
     pub fn near(shared: &Shared) -> Self {
         let new = Self::new(shared);
         let at = At::Planet(new.next);
-        Self { at, galaxy: of(new.next), hand: new.next, flight: None, dusk: Some(0.), ..new }
+        Self { at, galaxy: of(new.next), hand: new.next, flight: None, dusk: None, ..new }
     }
 
     /// All galaxies are seen.

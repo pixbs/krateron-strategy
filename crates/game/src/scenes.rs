@@ -2,7 +2,7 @@
 //! `cargo x look <name>`, and `?scene=<name>` on every preview. Each module lists its own; the
 //! names are those of the pictures in `docs/interface`.
 
-use kit::bar::{Land, income};
+use kit::bar::Bar;
 use kit::character::{self, Character, Mood, Now, Speech, Who};
 use kit::column::{self, State, Top};
 use kit::key::{self, Form, Key, Touch};
@@ -420,26 +420,18 @@ fn stores(picture: &mut Picture) {
         store(cell, 4, 6, big, &[ore, energy]);
         store(cell, 4, 34, big, &[ore, Stock { now: 1, next: -2, ..energy }]);
     });
-    let land = Land {
-        tiles: 54,
-        sides: &[(0, 12), (1, 9), (2, 7), (3, 14)],
-        goal: None,
-        hunts: false,
-        turns: 0,
-        held: 0,
-        rival: None,
-    };
-    cells.put(220, 24, |cell| {
-        land.draw(cell, [2, 4, 216]);
-    });
-    cells.put(220, 30, |cell| {
-        let sides = &[(0, 40), (3, 21)];
-        Land { tiles: 90, sides, goal: Some(54), hunts: false, turns: 3, held: 1, rival: None }
-            .draw(cell, [2, 4, 216]);
-    });
-    cells.put(220, 28, |cell| {
-        income(cell, [2, 2, 216], sprite(Sheet::Signs, "ore"), 6, 4);
-    });
+    // The land of four sides, of two of whom one has enough, and an income.
+    let four = [(0.22, Some(0)), (0.44, None), (0.61, Some(1)), (0.74, Some(2)), (1.0, Some(3))];
+    let two = [(0.3, Some(0)), (0.34, None), (1.0, Some(3))];
+    let bars: [(&[_], &[_], _); 3] = [
+        (&four, &[(0.6, None)], Tone::Night),
+        (&two, &[(0.6, None), (0.4, Some(3))], Tone::Shade),
+        (&[(0.6, Some(0))], &[(1.0, None)], Tone::Night),
+    ];
+    for (parts, goals, border) in bars {
+        let bar = Bar { circle: [110.0, 125.0, 108.0], parts, goals, cut: parts.len() > 4, border };
+        cells.put(220, 90, |cell| bar.draw(cell, |_, _| true));
+    }
 }
 
 /// Plates, words, the tops of the skills and the new signs, where they can as in the pictures `win` and `skills`.
@@ -521,7 +513,7 @@ fn flat_signs(picture: &mut Picture) {
 }
 
 /// The signs of keys and words, shown in [`flat_signs`].
-const FLAT: [&str; 27] = [
+const FLAT: [&str; 28] = [
     "key-rank-1",
     "key-rank-2",
     "key-rank-3",
@@ -543,6 +535,7 @@ const FLAT: [&str; 27] = [
     "hard",
     "map",
     "galaxies",
+    "galaxy",
     "back",
     "next",
     "sound",

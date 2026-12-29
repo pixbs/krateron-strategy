@@ -49,7 +49,7 @@ say skill You have ore for a skill. The key Skills opens them.
 say energy Look at the lightning. Next turn it runs out, and a unit goes dark.
 say dark ring low: That light is gone. Fewer units, or more land.
 say count {who} wins {when}. Take more land than they can take back.
-say hold ring calm: That is enough land. Now hold it until every sign behind the flag is lit.
+say hold ring calm: That is enough land. Now hold it until you can win.
 say hold Hold it for {more}, then you win.
 say founds Nobody built that base. Land without one founds it by itself, yours too.
 say win ring glad: Panels slept under this ice. They feed two. Take them with you.

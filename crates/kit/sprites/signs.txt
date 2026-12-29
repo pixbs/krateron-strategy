@@ -585,6 +585,18 @@ nn..nn..nn
 .nnn..nnn.
 ...nnnn...
 
+galaxy 10 10
+...nnnn...
+.nnn..nnn.
+.n......n.
+nn..nn..nn
+n..nnnn..n
+n..nnnn..n
+nn..nn..nn
+.n......n.
+.nnn..nnn.
+...nnnn...
+
 galaxies 10 10
 ..nn......
 .nnnn.....

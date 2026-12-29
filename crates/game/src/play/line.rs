@@ -13,15 +13,13 @@ use rules::{
 
 use super::figure;
 use super::hand::{Hand, pays};
-use super::hud::{Chosen, Press, Zones};
+use super::hud::{Chosen, Press};
 use super::lost;
 use super::rival;
 use crate::controls;
 use crate::match_::{Lost, Match, PLAYER, knows, knows_energy};
-use crate::place::{Shared, Still};
+use crate::place::Still;
 use crate::scenes::Scene;
-use crate::sound::Sound;
-use crate::{Control, Input};
 
 /// Seconds the reason of a tap that did nothing stays.
 const STAYS: f64 = 3.0;
@@ -57,8 +55,6 @@ struct Note {
 pub(crate) struct Line {
     note: Option<Note>,
     shown: Option<Words>,
-    /// The finger that came down on the goal.
-    held: Option<u32>,
 }
 
 impl Line {
@@ -97,55 +93,15 @@ impl Line {
         }
     }
 
-    /// The goal says itself in words. True if it took the touch: then nobody else gets it.
-    pub fn input(&mut self, shared: &mut Shared, input: Input) -> bool {
-        let zones = Zones::new(&shared.screen);
-        let Some(game) = shared.save.playing.as_ref().filter(|game| own_turn(game)) else { return false };
-        let hits = |x, y| {
-            let ((x, y), [left, top, width, height]) = (zones.pixel(x, y), goal_place(&zones));
-            (left..left + width).contains(&x) && (top..top + height).contains(&y)
-        };
-        match input {
-            Input::Press { id, x, y } if self.held.is_none() && hits(x, y) => self.held = Some(id),
-            Input::Move { id, .. } if self.held == Some(id) => {}
-            Input::Release { id, x, y } if self.held == Some(id) => {
-                self.held = None;
-                if hits(x, y) {
-                    self.answer(Some((goal(game), true)));
-                    shared.output.sounds.push(Sound::Tap);
-                }
-            }
-            Input::Cancel { id } if self.held == Some(id) => self.held = None,
-            _ => return false,
-        }
-        true
-    }
-
     /// Seconds until a note goes.
     pub fn next(&self) -> Option<f64> {
         self.note.as_ref()?.left
-    }
-
-    pub fn controls(&self, shared: &Shared, zones: &Zones) -> Vec<Control> {
-        let on = shared.save.playing.as_ref().is_some_and(own_turn);
-        let goal = Control { name: "Goal".into(), place: goal_place(zones), on };
-        if on { vec![goal] } else { Vec::new() }
     }
 
     /// `Game::said`, behind what the match says.
     pub fn said(&self) -> Vec<String> {
         self.shown.iter().map(|Words { name, text, .. }| format!("{name}. {text}")).collect()
     }
-}
-
-fn own_turn(game: &Match) -> bool {
-    game.state().side == PLAYER && game.state().winner.is_none()
-}
-
-/// Where a finger hits the goal: the bar and what hangs below it.
-fn goal_place(zones: &Zones) -> [i32; 4] {
-    let [x, y, width] = zones.bar();
-    [x, y - 4, width, 24]
 }
 
 /// `a, b and c`.
@@ -794,6 +750,8 @@ mod tests {
     use rules::{legal, reach};
 
     use super::*;
+    use crate::Input;
+    use crate::place::Shared;
     use crate::play::Play;
     use crate::{Game, Screen};
 

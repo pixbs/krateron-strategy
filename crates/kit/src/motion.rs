@@ -4,9 +4,6 @@
 use crate::Picture;
 use crate::column::Place;
 
-/// The light in the next letter begins to climb so much later.
-pub const CLIMB_NEXT: f64 = 80.0;
-
 fn part(ms: f64, long: f64) -> f64 {
     (ms / long).clamp(0.0, 1.0)
 }
@@ -125,11 +122,6 @@ impl<T: PartialEq> Flaps<T> {
     }
 }
 
-/// Light climbs from the lower edge to `height`.
-pub fn climb(ms: f64, height: i32) -> i32 {
-    whole(f64::from(height) * part(ms, 400.0))
-}
-
 /// Pixels a sign hops at most.
 pub const HOP: i32 = 2;
 
@@ -160,7 +152,6 @@ mod tests {
         assert_eq!([sink(-1.0, 80), sink(120.0, 80)], [80, 0]);
         assert_eq!([shake(-1.0), shake(0.0), shake(239.0), shake(240.0)], [0, 2, -1, 0]);
         assert_eq!([swing(0.0), swing(SWING), beat(0.0)], [1.0, 0.0, 0.0]);
-        assert_eq!([climb(-1.0, 80), climb(400.0, 80)], [0, 80]);
         let there = (0..15).fold(40.0, |now, _| follow(now, 114.0));
         assert_eq!(there, 114.0);
     }

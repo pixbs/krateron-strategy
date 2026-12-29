@@ -15,6 +15,7 @@ Needs Node 22 and Edge or Chrome. All pictures were last drawn on a Mac (as of 2
 | `motion.js` | how things move: pure functions of time |
 | `planet.js` | marks on the planet and made-up states, on top of `art/planet-js` |
 | `sprites.mjs` | makes the sprites that follow from others |
+| `title.txt` | the name as an organ, until 1.1 |
 | `levels.json` | a copy of the campaign of 2026-12-26, for the pictures only |
 
 No game: nothing can be played, the rules in `planet.js` are only good enough for the pictures.

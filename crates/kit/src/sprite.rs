@@ -14,23 +14,21 @@ pub enum Sheet {
     Signs,
     SignsBig,
     Tiles,
-    Title,
     Units,
 }
 
 /// In the order of [`Sheet`].
-const FILES: [&str; 8] = [
+const FILES: [&str; 7] = [
     include_str!("../sprites/letters.txt"),
     include_str!("../sprites/letters-big.txt"),
     include_str!("../sprites/figures.txt"),
     include_str!("../sprites/signs.txt"),
     include_str!("../sprites/signs-big.txt"),
     include_str!("../sprites/tiles.txt"),
-    include_str!("../sprites/title.txt"),
     include_str!("../sprites/units.txt"),
 ];
 
-static SHEETS: LazyLock<[Vec<Sprite>; 8]> =
+static SHEETS: LazyLock<[Vec<Sprite>; 7]> =
     LazyLock::new(|| FILES.map(|file| parse(file).expect("the tests read every file")));
 
 impl Sheet {
