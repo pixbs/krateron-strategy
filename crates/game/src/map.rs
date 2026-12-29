@@ -720,7 +720,7 @@ impl Map {
             let mut label = Label::new(names.chain(score).collect(), at, far, at[1] < sun[1], space.window);
             // Beside the sun it makes room for it.
             let [x, y, wide, high] = &mut label.place;
-            let glow = space.glow(camera.zoom) as i32 + 1;
+            let glow = space.glow(of(planet), camera.zoom) as i32 + 1;
             if *y < sun[1] + glow && *y + *high > sun[1] - glow {
                 *x = if at[0] > sun[0] { (*x).max(sun[0] + glow) } else { (*x).min(sun[0] - glow - *wide) };
             }
@@ -1308,6 +1308,8 @@ pub(crate) const SCENES: &[Scene] = &[
     ("map-first", || rests(At::Sun(0), Map::new(&shown(0, 0)))),
     ("map-closed", || rests(At::Planet(18), Map::new(&shown(3, 1)))),
     ("map-all", || rests(At::Sun(5), Map::new(&shown(planets().len(), 12)))),
+    ("map-galena", || rests(At::Sun(2), Map::new(&some()))),
+    ("map-flint", || rests(At::Sun(4), Map::new(&some()))),
     ("space-sun", || rests(At::Sun(3), Map::new(&some()))),
     ("space-planet", || rests(At::Planet(8), Map::new(&some()))),
     ("pause-map", || rests(At::Sun(1), Map { pause: Pause::rests(true), ..Map::new(&some()) })),
@@ -1526,7 +1528,8 @@ mod tests {
                     faults.entry(format!("{at:?} {} {won}", screen.width)).or_insert((turn, what));
                 };
                 if let At::Sun(galaxy) = at {
-                    let ([x, y], far) = (space.seen(&camera, space.sun(galaxy)), space.glow(1.) as i32);
+                    let ([x, y], far) =
+                        (space.seen(&camera, space.sun(galaxy)), space.glow(galaxy, 1.) as i32);
                     taken.push([x - far, y - far * 4 / 5, 2 * far, 2 * far * 4 / 5]);
                     for planet in within(galaxy) {
                         let [x, y] = space.seen(&camera, space.planet(planet, map.time));
