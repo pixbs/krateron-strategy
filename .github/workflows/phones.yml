@@ -1,6 +1,7 @@
 # The phone builds. They take long, so they run by hand at the end of a milestone, and on tags.
 #   By hand: the Android app and a picture of each app are kept with the run for 7 days.
 #   Tag v*: the Android app is put on the release of the tag as well.
+#   The bundle for Google Play is kept too, and docs/google-play.md says what to do with it.
 name: phones
 
 on:
@@ -33,13 +34,32 @@ jobs:
 
       - name: Build
         working-directory: shell/android
-        run: gradle --no-daemon --console=plain assembleDebug
+        run: gradle --no-daemon --console=plain assembleDebug bundleRelease
 
       - name: Keep the app
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: android
           path: shell/android/build/outputs/apk/debug/krateron-debug.apk
+          retention-days: 7
+
+      # Without the upload key in the secrets the bundle stays unsigned, and nothing fails.
+      - name: Sign the bundle
+        env:
+          KEY: ${{ secrets.UPLOAD_KEY }}
+          PASSWORD: ${{ secrets.UPLOAD_PASSWORD }}
+        run: |
+          [ -n "$KEY" ] || exit 0
+          base64 -d <<< "$KEY" > "$RUNNER_TEMP/upload.p12"
+          jarsigner -storetype pkcs12 -keystore "$RUNNER_TEMP/upload.p12" -storepass:env PASSWORD \
+            shell/android/build/outputs/bundle/release/krateron-release.aab upload
+
+      - name: Keep the bundle
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: google-play
+          path: shell/android/build/outputs/bundle/release/krateron-release.aab
+          if-no-files-found: error
           retention-days: 7
 
       - name: Let the emulator use the processor
