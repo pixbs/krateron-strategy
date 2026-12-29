@@ -1,17 +1,21 @@
 //! The planets of the five races: their ground, shores, water and what grows there. That of ice is in `land`, `sea`
 //! and `spires`. Basalt is one form all over, the hexagon column. So is each of these, and each has its own file:
-//! `pearl` the skin that winds. Nothing on them is strewn by chance, and what stands up is a body, seen from everywhere.
+//! `pearl` the skin that winds, `caps` the lid on a foot. Nothing on them is strewn by chance, and what stands up is a body, seen from everywhere.
 //! A race whose planet is not drawn yet has the ground of ice.
 
+use std::f64::consts::FRAC_PI_3;
+
 use super::chance::hash;
-use super::land::{at, under, wet};
+use super::land::{FOOT, at, right, side, under, wet};
 use super::materials::Stuff;
 use super::mesh::{Maker, Stroke, Top};
 use super::sphere::{Point2, Point3, SEA, Tile, add, area, inset, length, lerp, mul, sub, unit, within};
 use super::world::World;
-use super::{land, pearl, sea};
+use super::{caps, land, pearl, sea};
+use crate::maths::{cos, sin};
 use crate::{Colour, Home, Only};
 
+const COS30: f64 = 0.866_025_403_784_438_6;
 /// So high flat things lie on the ground.
 pub(super) const LIE: f64 = 0.03;
 
@@ -19,6 +23,7 @@ pub(super) const LIE: f64 = 0.03;
 pub fn land(world: &World, maker: &mut Maker) {
     match world.home {
         Home::Pearl => pearl::land(world, maker),
+        Home::Moss => plain(world, maker),
         _ => land::land(world, maker),
     }
 }
@@ -27,6 +32,7 @@ pub fn land(world: &World, maker: &mut Maker) {
 pub fn water(world: &World, maker: &mut Maker) -> Vec<bool> {
     match world.home {
         Home::Pearl => pearl::water(world, maker),
+        Home::Moss => caps::water(world, maker),
         _ => return sea::sea(world, maker),
     }
     vec![false; world.tiles.len()]
@@ -36,9 +42,70 @@ pub fn water(world: &World, maker: &mut Maker) -> Vec<bool> {
 pub fn wood(world: &World, ids: &[usize], maker: &mut Maker) -> bool {
     match world.home {
         Home::Pearl => pearl::wood(world, ids, maker),
+        Home::Moss => caps::wood(world, ids, maker),
         _ => return false,
     }
     true
+}
+
+/// Empty ground, and a cliff wherever it meets the water.
+fn plain(world: &World, maker: &mut Maker) {
+    for tile in world.tiles.iter().filter(|t| !wet(world, t.id)) {
+        let ground: Vec<Point3> = inset(&tile.outline, -0.02).iter().map(|p| at(tile, *p, 0.)).collect();
+        maker.on(tile).face(&ground, Stuff::Ice, Top { mid: Some([0.; 3]), ..Top::default() });
+        for k in (0..tile.beside.len()).filter(|k| wet(world, tile.beside[*k])) {
+            cliff(world.home, maker, tile, k);
+        }
+    }
+}
+
+/// The wall below side k of a tile: layers that run on at one height around the whole land. First those of a wall that
+/// looks right, then those of one that looks left. How deep each begins.
+fn cliff(home: Home, maker: &mut Maker, tile: &Tile, k: usize) {
+    use Stuff::{OfDusk, OfPale, OfSteel};
+    let [lit, dark]: [&[(f64, Stuff)]; 2] = match home {
+        Home::Moss => [&[(0., OfPale), (1.1, OfDusk)], &[(0., OfSteel), (1.1, OfDusk)]],
+        _ => [&[], &[]],
+    };
+    let (a, b) = side(tile, k);
+    let d = mul(sub(b, a), 1. / length(sub(b, a)));
+    let layers = if right(d) > -0.1 { lit } else { dark };
+    for (i, (from, stuff)) in layers.iter().enumerate() {
+        let to = layers.get(i + 1).map_or(FOOT, |next| -next.0);
+        let wall = [at(tile, a, to), at(tile, b, to), at(tile, b, -from - 0.003), at(tile, a, -from - 0.003)];
+        maker.on(tile).face(&wall, *stuff, Top::default());
+    }
+}
+
+/// How the wood on each tile is turned: a whole number of sixths, and no two neighbours the same way.
+pub(super) fn turns(world: &World, ids: &[usize]) -> Vec<f64> {
+    let mut turns: Vec<Option<i32>> = vec![None; world.tiles.len()];
+    for &id in ids {
+        let start = (hash([id as i32, 9]) * 6.) as i32;
+        let other = |t: &i32| world.tiles[id].beside.iter().all(|k| turns[*k] != Some(*t));
+        turns[id] = Some((0..6).map(|k| (start + k) % 6).find(other).unwrap_or(start));
+    }
+    ids.iter().filter_map(|id| turns[*id]).map(|turn| f64::from(turn) * FRAC_PI_3).collect()
+}
+
+/// East and north in the frame of a tile.
+pub(super) fn compass([east, north]: Point2) -> Point2 {
+    [east * COS30 - north * 0.5, east * 0.5 + north * COS30]
+}
+
+/// Back from the frame of a tile to east and north.
+pub(super) fn uncompass([x, y]: Point2) -> Point2 {
+    [x * COS30 + y * 0.5, y * COS30 - x * 0.5]
+}
+
+pub(super) fn turned([x, y]: Point2, angle: f64) -> Point2 {
+    let (s, c) = (sin(angle), cos(angle));
+    [x * c - y * s, x * s + y * c]
+}
+
+/// From `low` to `high` by a number from 0 to 1.
+pub(super) fn mix(low: f64, high: f64, t: f64) -> f64 {
+    low + (high - low) * t
 }
 
 /// A flat convex shape, counter-clockwise, on all tiles that `may` carry it: near its middle lies `near`.

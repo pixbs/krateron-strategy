@@ -246,8 +246,9 @@ Each has a home planet in its own style. A match stands on that of the first rac
 | Race | Its planet |
 |---|---|
 | White shell | one white skin around still, black water. A fine line runs beside each shore. A wood is a skin on edge that winds to its middle; a squad stands between its turns, or on them where they are close |
+| Saucer monument | plain moss around still, black water, with five leaves in some bays. A wood is mushrooms: round caps close together, large dark ones and slim bells between them; a squad stands beside the caps |
 
-How they look, and why: `art/source/home-planets/README.md`. Scene: `home-shell`. The planets of the other four are not drawn yet, they play on ice.
+How they look, and why: `art/source/home-planets/README.md`. Scenes: `home-shell`, `home-saucer`. The planets of the other three are not drawn yet, they play on ice.
 
 - Every base, every drill and every tower shows the colour of its side from above, near and far.
 - A field ends before the border of its land. The border stays in sight.

@@ -569,6 +569,7 @@ pub(crate) const SCENES: &[Scene] = &[
     // The turns to hold stand there from the first moment, as in the levels after it.
     ("level-11", || Box::new(Play::start(11, false))),
     ("home-shell", || home(43)),
+    ("home-saucer", || home(38)),
 ];
 
 #[cfg(test)]

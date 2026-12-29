@@ -1,6 +1,7 @@
 //! From the state of a game to meshes. One file for each builder; `docs/engine.md` says what they owe the painter.
 
 pub mod acts;
+mod caps;
 pub mod chance;
 pub mod city;
 mod contour;
