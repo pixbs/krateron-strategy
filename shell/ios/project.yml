@@ -2,12 +2,20 @@
 # Building needs Xcode and the Rust target of the script below. .github/workflows/phones.yml has all.
 name: Krateron
 options:
+  preGenCommand: |
+    {
+      sed -n 's/^version = "\(.*\)"/MARKETING_VERSION = \1/p' ../../Cargo.toml
+      echo "CURRENT_PROJECT_VERSION = $(git rev-list --count HEAD)"
+    } > version.xcconfig
   deploymentTarget:
     iOS: "16.0"
 targets:
   Krateron:
     type: application
     platform: iOS
+    configFiles:
+      Debug: version.xcconfig
+      Release: version.xcconfig
     sources:
       - Krateron
       - path: ../sounds
@@ -40,8 +48,6 @@ targets:
           - UIInterfaceOrientationLandscapeRight
     settings:
       PRODUCT_BUNDLE_IDENTIFIER: co.dimm.krateron
-      MARKETING_VERSION: 1.1.0
-      CURRENT_PROJECT_VERSION: 5
       SWIFT_VERSION: 6.0
       TARGETED_DEVICE_FAMILY: "1,2"
       ARCHS: arm64
