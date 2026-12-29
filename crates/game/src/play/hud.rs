@@ -661,7 +661,9 @@ impl Hud {
         } else {
             SEEN
         };
-        self.since.iter().any(|(last, since)| *last == press && self.now < since + long)
+        let seen = |(last, since): &(Press, f64)| *last == press && self.now >= since + long;
+        // Before the next picture nobody has seen what a closed screen leaves free. Pause always stands there.
+        press != Press::Pause && !self.since.iter().any(seen)
     }
 
     /// The goal, the store and the pause sign.
@@ -919,6 +921,7 @@ mod tests {
     use rules::{Cover, planets};
 
     use super::*;
+    use crate::place::Place as _;
     use crate::play::rival;
     use crate::play::stage::{Room, Stage};
     use crate::play::table::Table;
@@ -936,6 +939,9 @@ mod tests {
 
     fn tap(hud: &mut Hud, view: &View, wanted: Press) -> Touch {
         let zones = Zones::new(&PHONE);
+        for seconds in [0.0, 1.0] {
+            hud.step(view, &zones, seconds, true);
+        }
         let hits = view.hits(&zones);
         let place =
             hits.iter().find(|(press, _)| *press == wanted).map_or(pause(&zones), |(_, place)| *place);
@@ -1108,6 +1114,32 @@ mod tests {
         game.send(Command::Move { from: 8, to }).unwrap();
         step(&game, 0.1, false);
         assert!(step(&game, FLIGHT / 1000.0, false).is_empty());
+    }
+
+    /// Upright, Undo stands where Back stood.
+    #[test]
+    fn who_taps_back_twice_does_not_lose_what_he_has_learnt() {
+        const HEARD: &str = "heard start32 claim ore rival warn energy dark base skill\n";
+        let mut table = Table::on(PHONE, Some(HEARD), Play::start(32, false));
+        table.press("Skills");
+        // Learn takes no tap at once.
+        table.play.frame(&mut table.shared, 1.0, &mut table.picture);
+        table.press("Learn");
+        assert!(matches!(table.game().kept(), [Command::Learn(..)]));
+        let [x, y, width, height] = table.control("Back").unwrap();
+        let (x, y) = table.place([x + width / 2, y + height / 2]);
+        for frames in [0, 1, 4, 5] {
+            for _ in 0..frames {
+                table.play.frame(&mut table.shared, 0.05, &mut table.picture);
+            }
+            table.play.input(&mut table.shared, Input::Press { id: 1, x, y });
+            table.play.input(&mut table.shared, Input::Release { id: 1, x, y });
+            assert!(matches!(table.game().kept(), [Command::Learn(..)]), "after {frames} pictures");
+        }
+        assert!(table.control("Back").is_none());
+        table.play.frame(&mut table.shared, 1.0, &mut table.picture);
+        table.press("Undo");
+        assert_eq!(table.game().kept(), []);
     }
 
     #[test]
