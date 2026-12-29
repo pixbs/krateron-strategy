@@ -25,6 +25,8 @@ const WRONG: u32 = 2;
 const LITTLE: i32 = 5;
 /// Signs hop so many times higher at most.
 const HIGHEST: u32 = 3;
+/// In `Save::heard`: the planet was turned by hand. The first `claim` ends with how that is done.
+const DRAGGED: &str = "did-drag";
 /// The ideas that begin with a pipe: until it is learnt nothing calls on the planet.
 const PIPES: [&str; 5] = ["learn", "harvest", "deep", "crossing", "again"];
 
@@ -250,6 +252,8 @@ pub(crate) struct Teach {
     spoke: Option<Spoke>,
     /// The last word of the guide in this match.
     line: String,
+    /// It is how the planet is turned.
+    drags: bool,
     /// Nothing was done in this level yet.
     fresh: bool,
     /// The line is there, as long as nothing else is written in its place.
@@ -312,6 +316,9 @@ impl Teach {
             }
             let at = moment.seen(game, &here.first)?;
             let mut pages: Vec<_> = from.says.iter().filter(|say| say.moment == word).cloned().collect();
+            if key == Moment::Claim.word() && shared.save.heard.contains(DRAGGED) {
+                pages.truncate(1);
+            }
             if let Some((side, left)) = rival::counts(game.state()).filter(|_| moment == Moment::Count) {
                 let (who, when) = (line::owner(side), line::within(left));
                 for say in &mut pages {
@@ -324,9 +331,11 @@ impl Teach {
                 }
             }
             let helps = pages.iter().rposition(|say| say.who.is_guide());
+            // After an own move the planet stays, but for the tile that was just claimed.
+            let turns = !game.can_undo() || moment == Moment::Claim;
             let looks = |(page, say): (usize, &Say)| match say.about {
                 Some(what) => nearest(game.state(), at, what),
-                None => (helps == Some(page)).then_some(at),
+                None => (turns && helps == Some(page)).then_some(at),
             };
             let at = pages.iter().enumerate().map(looks).collect();
             Some(Speech { keys: vec![key], pages, at })
@@ -363,8 +372,20 @@ impl Teach {
         if let Some(say) = speech.pages.into_iter().rfind(lasts) {
             self.line = say.words;
         }
+        let how = speech.keys.iter().any(|key| key == Moment::Claim.word());
+        self.drags = how && !shared.save.heard.contains(DRAGGED);
         shared.save.heard.extend(speech.keys);
         keep(shared);
+    }
+
+    /// The player turns the planet by hand: nobody has to tell him how.
+    pub fn dragged(&mut self, heard: &mut BTreeSet<String>) {
+        if !heard.contains(DRAGGED) {
+            heard.insert(DRAGGED.into());
+        }
+        if std::mem::take(&mut self.drags) {
+            self.line.clear();
+        }
     }
 
     /// Any tap or key.
@@ -763,6 +784,23 @@ mod tests {
         let turns = [("start", 0), ("claim", 0), ("ore", 1), ("rival", 2)];
         let told = turns.iter().flat_map(|(at, turn)| words(at).into_iter().map(|page| (*turn, page)));
         assert_eq!(seat.told, told.collect::<Vec<_>>());
+    }
+
+    #[test]
+    fn who_has_dragged_never_reads_how_and_a_talk_leaves_the_planet_where_it_was() {
+        let save = format!("heard start31 {DRAGGED}\n");
+        let mut seat = Seat::new(Play::start(31, false), Some(&save), None);
+        seat.pass(1.0);
+        let view = |seat: &Seat| seat.play.stage.as_ref().unwrap().heads();
+        let before = view(&seat);
+        seat.claim();
+        assert_eq!(seat.words(), words("claim").first().cloned());
+        seat.press("Go on");
+        assert_eq!((seat.words(), view(&seat)), (None, before));
+        // Dragged after it was said: gone from the help too.
+        let mut teach = Teach { line: "Drag".into(), drags: true, shown: true, ..Teach::default() };
+        teach.dragged(&mut BTreeSet::new());
+        assert_eq!(teach.says(false), None);
     }
 
     const HEARD: &str = "heard start31 claim ore rival warn energy dark base skill founds poor\n";

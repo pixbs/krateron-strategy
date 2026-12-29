@@ -106,7 +106,7 @@ impl Talk {
         self.speech = None;
     }
 
-    /// All is said: the planet goes back to where it was.
+    /// All is said, or a tap has sent him away: the planet goes back to where it was.
     pub fn free(&mut self, stage: &mut Stage) {
         if let Some(from) = self.from.take() {
             stage.fly(from);

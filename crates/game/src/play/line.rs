@@ -140,6 +140,9 @@ fn has_rank(state: &State, rank: Rank) -> bool {
     bought || state.tiles.iter().any(own)
 }
 
+/// Said before it is paid.
+const RAISING: &str = "Raising is its move.";
+
 /// What a unit of this rank enters: R-UNIT-05 to R-UNIT-07.
 fn takes(state: &State, rank: Rank) -> String {
     let mut parts = Vec::new();
@@ -207,6 +210,9 @@ fn about(state: &State, at: TileId) -> Words {
     let rank = here.rank as u8;
     match here.side {
         PLAYER if here.acted => Words::new(format!("Rank {rank}"), "Done for this turn."),
+        PLAYER if apply(state, Command::Rank(at)).is_ok() => {
+            Words::new(format!("Rank {rank}"), format!("Takes {}. {RAISING}", takes(state, here.rank)))
+        }
         PLAYER => Words::new(format!("Rank {rank}"), unit(state, here.rank)),
         side => Words::new(format!("{}, rank {rank}", owner(side)), taken(state, at, "it")),
     }
@@ -277,8 +283,10 @@ fn own(state: &State, cover: Cover) -> Words {
 fn thing(state: &State, what: Purchase) -> Words {
     let (name, text) = match what {
         Purchase::Unit => ("Unit", unit(state, Rank::One)),
-        Purchase::Rank2 => ("Rank 2", format!("Raise a unit. It takes {}.", takes(state, Rank::Two))),
-        Purchase::Rank3 => ("Rank 3", format!("Takes {}, and eats 1 ore a turn.", takes(state, Rank::Three))),
+        Purchase::Rank2 => ("Rank 2", format!("It takes {}. {RAISING}", takes(state, Rank::Two))),
+        Purchase::Rank3 => {
+            ("Rank 3", format!("Takes {}, and eats 1 ore a turn. {RAISING}", takes(state, Rank::Three)))
+        }
         Purchase::Panels => ("Panels", "Build panels. They give 2 energy a turn.".to_owned()),
         Purchase::Drill => {
             ("Drill", format!("Build drills. They turn 3 energy into {} ore.", drill_gives(state, PLAYER)))
