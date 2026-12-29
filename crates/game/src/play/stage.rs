@@ -63,26 +63,29 @@ pub(crate) struct Room {
 }
 
 impl Room {
-    /// What bar and keys of a match leave free: the planet stands in the middle of it.
+    /// What the keys of a match leave free: the planet stands in the middle of it.
     pub fn of(zones: &Zones) -> Self {
-        let Places { main, row, .. } = places(zones, Main::Match(1), Row::Things(1), &Told::default());
         let (width, height) = (zones.width, zones.height);
-        // Lying the keys stand beside it: as far to the left as its picture is wider than the screen.
-        let ([x, ..], [_, y, ..]) = (main[0], row[0]);
-        let (above, below, aside) = if zones.upright {
-            (zones.top + 54, height - y, 0)
+        let (above, below) = if zones.upright {
+            let row = places(zones, Main::Match(1), Row::Things(1), &Told::default()).row[0][1];
+            let (above, below) = (zones.top + 54, height - row);
+            // What a planet as wide as the screen leaves free is for Win and for the plate.
+            let free = (height - above - below - width).max(0);
+            (above + (free * 2 / 5).min(34), below + (free * 3 / 5).min(45))
         } else {
-            let high = (height - 32).min(x - 6);
-            (26, 6, (width - 2 * (x - 6) + high).clamp(0, width / 4))
+            // On a screen nearly as high as wide the arc of the keys would lie over it.
+            let far = f64::from(width / 2).hypot(f64::from(height / 2));
+            let free = (height - 38 - ((far - 185.0) * 2.4) as i32).max(0);
+            (34 + free / 2, 4 + free / 2)
         };
         let frame = Frame {
-            width: (width + aside) as usize,
+            width: width as usize,
             height: height as usize,
             above: above.into(),
             below: below.into(),
             point: zones.points.into(),
         };
-        Self { x: -aside, y: 0, frame }
+        Self { x: 0, y: 0, frame }
     }
 
     /// Width and height of the screen that this room fills.

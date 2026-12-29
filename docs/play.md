@@ -349,7 +349,7 @@ The advice at a loss is the same everywhere. The first line that fits:
 
 ### The lessons
 
-A new thing shows itself at work until the player has done it once: a small scene that plays, its name, one or two short sentences, `New` above it. It stands where the plate stands, lying at the lower left. `crates/game/src/play/lesson.rs`.
+A new thing shows itself at work until the player has done it once: a small scene that plays, its name, one or two short sentences. It stands where the plate stands, lying at the lower left. `crates/game/src/play/lesson.rs`.
 
 - It comes when the thing can be done for the first time, after the ring has spoken. It stays until it was done, over turns and matches too, then never again: `did-<name>` in `Save::heard`. What was done by oneself needs no lesson.
 - One at a time, in the order below. One that cannot be done in the next turn makes room for one that can.

@@ -8,7 +8,7 @@ use kit::motion::Flaps;
 use kit::plate::Told;
 use kit::sprite::{Paint, Sheet, Sprite};
 use kit::store::{Stock, store};
-use kit::{Picture, Tone, motion};
+use kit::{Picture, Tone, motion, shape, text};
 use rules::{
     Command, Event, Goal, Level, Purchase, Rank, Refusal, State, Store, TileId, apply, campaign, forecast,
     learnable,
@@ -88,9 +88,14 @@ impl Zones {
         if self.upright { [8, self.top + 32, self.width - 16] } else { [128, 9, self.width - 260] }
     }
 
-    /// The key Win, away from the end of the turn: below the bar of land at the right, or at the left.
+    /// The star of Win, away from the end of the turn: in the middle above the planet, or at the left. Where that is
+    /// low the planet fills the middle, and beside it there is room.
     fn win(&self) -> Place {
-        if self.upright { [self.width - 60, self.top + 56, 52, 60] } else { [36, 93, 52, 52] }
+        match () {
+            () if !self.upright => [20, 70, 84, 84],
+            () if self.low() => [self.width - 74, self.top + 54, 68, 68],
+            () => [self.width / 2 - 34, self.top + 50, 68, 68],
+        }
     }
 
     pub fn sign(&self, name: &str) -> &'static Sprite {
@@ -157,6 +162,11 @@ pub(crate) enum Press {
     Again(TileId),
     Skills,
 }
+
+/// The tile of a key that is done, where it stood, and the milliseconds since then.
+type Flies = (TileId, [i32; 2], f64);
+/// So long it flies into the star of End turn.
+const FLIGHT: f64 = 400.0;
 
 /// Whose a touch is.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -396,11 +406,15 @@ impl View<'_> {
         useful.units.is_empty() && useful.bases.is_empty() && useful.land.is_empty()
     }
 
-    /// How much of all that called in this turn is done, from 0 to 1.
-    fn done(&self) -> f64 {
+    /// Whether something can be done there.
+    fn calls(&self, at: TileId) -> bool {
         let useful = &self.game.answers().useful;
-        let calls =
-            |at: &TileId| [&useful.units, &useful.bases, &useful.land].iter().any(|all| all.contains(at));
+        [&useful.units, &useful.bases, &useful.land].iter().any(|all| all.contains(&at))
+    }
+
+    /// How much of all that called in this turn is done, from 0 to 1. What still flies is not.
+    fn done(&self, flies: &[Flies]) -> f64 {
+        let calls = |at: &TileId| self.calls(*at) || flies.iter().any(|(tile, ..)| tile == at);
         let kept = self.kept.iter().flatten();
         let tiles = kept.filter_map(|press| if let Press::Go(at) = press { Some(at) } else { None });
         let (all, left) = tiles.fold((0, 0), |(all, left), at| (all + 1, left + i32::from(calls(at))));
@@ -439,10 +453,10 @@ impl View<'_> {
         self.keys(zones).places(zones, told).plate
     }
 
-    /// Left, lower edge and width of what stands above the keys.
-    pub fn low(&self, zones: &Zones) -> [i32; 3] {
+    /// The lower edge of what stands above the keys.
+    pub fn low(&self, zones: &Zones) -> i32 {
         let [_, y, _, height] = self.plate(zones, &Told::default());
-        [8, y + height, zones.width - 16]
+        y + height
     }
 
     /// Where a finger hits a key.
@@ -567,6 +581,9 @@ pub(crate) struct Hud {
     /// Less motion: nothing beats.
     still: bool,
     flaps: Flaps<Option<Press>>,
+    /// What still calls in this turn, and the middle of its key.
+    stood: Vec<(TileId, [i32; 2])>,
+    flies: Vec<Flies>,
     /// The keys that stand there, and since when.
     since: Vec<(Press, f64)>,
     /// Milliseconds.
@@ -605,7 +622,32 @@ impl Hud {
         self.still = still;
         self.freed = self.freed.map(|(press, ms)| (press, ms + seconds * 1000.0));
         self.freed.take_if(|(_, ms)| still || *ms >= motion::SWING);
-        self.flaps.moves(self.now) || self.shaken.is_some() || self.freed.is_some() || fresh
+        self.fly(view, zones, &keys, seconds, still);
+        self.flaps.moves(self.now)
+            || self.shaken.is_some()
+            || self.freed.is_some()
+            || !self.flies.is_empty()
+            || fresh
+    }
+
+    /// What is done leaves its key as a small star. What calls again takes that back.
+    fn fly(&mut self, view: &View, zones: &Zones, keys: &Keys, seconds: f64, still: bool) {
+        self.flies.iter_mut().for_each(|(.., ms)| *ms += seconds * 1000.0);
+        self.flies.retain(|(at, _, ms)| *ms < FLIGHT && !view.calls(*at));
+        if still || !view.own_turn() {
+            self.stood.clear();
+            self.flies.clear();
+        }
+        let done = self.stood.extract_if(.., |(at, _)| !view.calls(*at));
+        self.flies.extend(done.map(|(at, spot)| (at, spot, 0.0)));
+        for (stand, [x, y, width, height]) in keys.laid(zones) {
+            if let Press::Go(at) = stand.press
+                && !stand.gone
+            {
+                self.stood.retain(|(known, _)| *known != at);
+                self.stood.push((at, [x + width / 2, y + height / 2]));
+            }
+        }
     }
 
     /// Nobody can have seen this key yet.
@@ -631,6 +673,16 @@ impl Hud {
 
     pub fn draw_keys(&self, picture: &mut Picture, view: &View, zones: &Zones) {
         let keys = view.keys(zones);
+        if let Some([x, y, width, height]) = keys.places(zones, &Told::default()).main.last() {
+            let to = [x + width / 2, y + height * 3 / 8];
+            for (_, from, ms) in &self.flies {
+                let t = ms / FLIGHT;
+                let part = t * t * (3.0 - 2.0 * t);
+                let on = |from: i32, to: i32| from + (f64::from(to - from) * part).round() as i32;
+                let spot = [on(from[0], to[0]), on(from[1], to[1])];
+                shape::star(picture, spot, 9.0 * (1.0 - 0.4 * part), false, Tone::Snow);
+            }
+        }
         for (i, (stand, [x, y, width, height])) in keys.laid(zones).into_iter().enumerate() {
             if stand.gone {
                 continue;
@@ -644,15 +696,35 @@ impl Hud {
                 () if self.focus => Held::Focus,
                 () => Held::Over,
             };
+            if stand.press == Press::Win {
+                let place = [x, y, width, height];
+                let larger = if touch == Held::None { 0 } else { 2 };
+                motion::flap(picture, place, self.flaps.ms(number(i, &keys), self.now), |picture| {
+                    self.draw_win(picture, place, larger);
+                });
+                continue;
+            }
             let Stand { sign, form, look, .. } = *stand;
             let freed = self.freed.filter(|(press, _)| *press == stand.press).map(|(_, ms)| ms);
-            let (ms, done) = (if self.still { 0.0 } else { self.now }, view.done());
+            let (ms, done) = (if self.still { 0.0 } else { self.now }, view.done(&self.flies));
             let key = Key { sign, word: &stand.word, form, state: look, touch, done, ms, freed, dark: false };
             let aside = self.shaken.filter(|(press, _)| *press == stand.press);
             let place = [x + aside.map_or(0, |(_, ms)| motion::shake(ms)), y, width, height];
             let ms = self.flaps.ms(number(i, &keys), self.now);
             key.appear(picture, place, ms);
         }
+    }
+
+    /// A star of its own with flag and word. It floats.
+    fn draw_win(&self, picture: &mut Picture, [x, y, width, height]: Place, larger: i32) {
+        let up = if self.still { 0.0 } else { (self.now * 0.0017).sin() * 2.0 };
+        let (x, y) = (x + width / 2, y + height / 2 + up.round() as i32);
+        let radius = f64::from(width / 2 - 4 + larger);
+        shape::burst(picture, [x, y], radius, [Tone::Snow, Tone::Night]);
+        let flag = sprite(Sheet::SignsBig, "win");
+        let ink = Paint { ink: Some(Tone::Night), ..Paint::default() };
+        flag.draw(picture, x - flag.width / 2, y - 8 - flag.height / 2, ink);
+        text::centred(picture, "Win", x, y + 7, false, Tone::Night);
     }
 
     /// The key that has just refused a tap.
@@ -1044,7 +1116,10 @@ mod tests {
     fn no_key_lies_over_a_base_or_a_unit_when_a_match_opens() {
         let desktop = Screen { width: 1440, height: 900, density: 1.0, covered: [0.0; 4] };
         let tablet = Screen { width: 2048, height: 1536, density: 2.0, covered: [0.0; 4] };
-        for screen in [PHONE, desktop, tablet] {
+        let window = Screen { width: 585, height: 745, density: 1.0, covered: [0.0; 4] };
+        let lying = Screen { width: 1688, height: 780, density: 2.0, covered: [0.0, 47.0, 21.0, 47.0] };
+        let square = Screen { width: 1000, height: 960, density: 1.0, covered: [0.0; 4] };
+        for screen in [PHONE, desktop, tablet, window, lying, square] {
             let zones = Zones::new(&screen);
             for level in planets() {
                 let game = Match::start(level);
