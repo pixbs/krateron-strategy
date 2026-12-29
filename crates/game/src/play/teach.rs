@@ -341,7 +341,7 @@ impl Teach {
     pub fn right(&mut self, heard: &mut BTreeSet<String>, command: Command) {
         match command {
             Command::Learn(..) => drop(heard.insert(Moment::Skill.word().into())),
-            Command::Unit { .. } => drop(heard.insert(Moment::Ore.word().into())),
+            Command::Unit(_) | Command::Beyond { .. } => drop(heard.insert(Moment::Ore.word().into())),
             _ => {}
         }
         (self.fresh, self.shown, self.quiet, self.wrong, self.missed) = (false, false, 0.0, 0, None);
@@ -707,7 +707,11 @@ mod tests {
         let mut seat = Seat::new(Play::start(31, false), None, Some(stolpen));
         for page in words("start") {
             assert_eq!(seat.words().as_ref(), Some(&page));
-            assert_eq!(seat.play.controls(&seat.shared).len(), 1, "only he can be pressed");
+            let names = seat.play.controls(&seat.shared).into_iter().map(|control| control.name);
+            assert!(
+                names.into_iter().all(|name| name == "Go on" || name == "Skip"),
+                "only he can be pressed"
+            );
             // A tap while the letters come only shows them all.
             while seat.words().as_ref() == Some(&page) {
                 seat.press("Go on");

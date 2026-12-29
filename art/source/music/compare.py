@@ -82,13 +82,14 @@ def alone(song, chances, kinds):
     return np.array([[np.abs(db(a) - db(b))[db(b) > db(b.max()) - 40].max() for a, b in zip(*pair)] for pair in zip(ours, theirs)])
 
 
-def starts(song, notes, kinds):
-    """The first twentieth of a second of each note, in sixths of an octave: a step is no less. The winds are left out: they take four seconds to begin."""
-    at = np.unique([at for at, kind, *_ in notes if PLAYERS[kinds[kind][0] & 31] not in WINDS])
-    near = at[:, None] + np.arange(STEP // 2)
-    shape = np.hanning(near.shape[1])
-    power = sum(np.abs(np.fft.rfft(side[near % side.size] * shape, 2 * STEP, axis=1)) ** 2 for side in song)
-    return thirds(power, np.fft.rfftfreq(2 * STEP, 1 / RATE), 2)
+def moments(song, at):
+    """A twentieth of a second from each of these samples on, in sixths of an octave: a step is no less."""
+    shape, freqs = np.hanning(STEP // 2).astype("f4"), np.fft.rfftfreq(2 * STEP, 1 / RATE)
+    parts = []
+    for some in np.array_split(at, at.size // 500 + 1):
+        near = (some[:, None] + np.arange(shape.size)) % song.shape[1]
+        parts.append(thirds(sum(np.abs(np.fft.rfft(side[near] * shape, 2 * STEP, axis=1)) ** 2 for side in song), freqs, 2))
+    return np.concatenate(parts)
 
 
 def apart(ours, theirs, below):
@@ -96,27 +97,51 @@ def apart(ours, theirs, below):
     return np.abs(db(np.maximum(ours, below)) - db(np.maximum(theirs, below)))
 
 
+def tones(song):
+    """The song up to 3,000 Hz, tone by tone, in windows of 0.4 seconds. A quarter of the samples is enough for it."""
+    power, _ = picture(resample_poly(song, 1, 4, axis=1), STEP, STEP // 4)
+    return power[:, 2:1_200]
+
+
 class Approved:
     """An approved song, and how far another one is from it."""
 
     # The first three are asked for. The others find what these do not: one wrong note, or what is soft all the time.
-    LIMITS = {"half": 0.5, "95 %": 2, "quarters": 0.5, "colour": 1, "starts": 2}
+    # `moments`: every 25 ms, 20 dB below the strongest there and 35 below the loudest.
+    # `left over`: the strongest tone of one song minus the other, against the strongest of the approved one.
+    LIMITS = {"half": 0.5, "95 %": 2, "quarters": 0.5, "colour": 1, "moments": 2, "left over": -23}
 
-    def __init__(self, name, song, list):
-        self.song, (*_, self.kinds, self.notes) = song, list
-        # `starts` looks 20 dB down. In Orbit 10: there the soft part of the wind is another chance, and as loud as that.
-        self.deep = 10 if name == "orbit" else 100
-        self.thirds = thirds(*picture(song))
-        self.starts = starts(song, self.notes, self.kinds)
+    def __init__(self, name, song):
+        self.song, self.thirds, self.loudest = song, thirds(*picture(song)), tones(song).max()
+        # In Orbit only where the list has a struck note, and 10 dB down: the soft part of its wind is another chance.
+        self.windy = name == "orbit"
+        self.moments = None if self.windy else moments(song, self.every())
 
-    def faults(self, song):
+    def every(self):
+        return np.arange(0, self.song.shape[1], STEP // 4)
+
+    def faults(self, song, list):
+        """`list` is that of the song, and may be wrong itself."""
         assert song.shape == self.song.shape, "not as long as the approved song"
+        *_, kinds, notes = list
         ours, theirs = thirds(*picture(song)), self.thirds
         off = np.abs(db(ours) - db(theirs))[db(theirs) > db(theirs.max()) - 35]
         quarters = [db((x.reshape(2, 4, -1) ** 2).mean(axis=2)) for x in (song, self.song)]
         colours = [x.mean(axis=0) for x in (ours, theirs)]
-        begins = apart(starts(song, self.notes, self.kinds), self.starts, self.starts.max(axis=1, keepdims=True) / self.deep)
-        numbers = *np.percentile(off, (50, 95)), np.abs(quarters[0] - quarters[1]).max(), apart(*colours, colours[1].max() / 10**3.5).max(), begins.max()
+        if self.windy:
+            at = np.unique([at for at, kind, *_ in notes if PLAYERS[kinds[kind][0] & 31] not in WINDS])
+            ours, theirs = moments(song, at), moments(self.song, at)
+            below = theirs.max(axis=1, keepdims=True) / 10
+        else:
+            ours, theirs = moments(song, self.every()), self.moments
+            below = np.maximum(theirs.max(axis=1, keepdims=True) / 100, theirs.sum(axis=1).max() / 10**3.5)
+        numbers = (
+            *np.percentile(off, (50, 95)),
+            np.abs(quarters[0] - quarters[1]).max(),
+            apart(*colours, colours[1].max() / 10**3.5).max(),
+            apart(ours, theirs, below).max(),
+            db(tones(song - self.song).max() / self.loudest),
+        )
         return dict(zip(self.LIMITS, numbers))
 
 
@@ -141,23 +166,28 @@ def planted(list):
     for at, (volume, room) in enumerate(stems):
         yield "an instrument 3 dB louder", (head, [*stems[:at], (volume * louder, room), *stems[at + 1 :]], *more, notes)
     yield "high tones 3 dB up", ([head[0], head[1] * louder, *head[2:]], stems, *more, notes)
-    tones = [at for at, note in enumerate(notes) if kinds[note[1]][2] and PLAYERS[kinds[note[1]][0] & 31] not in WINDS]
-    for at in tones[:: len(tones) // 12]:
+    struck = [at for at, note in enumerate(notes) if PLAYERS[kinds[note[1]][0] & 31] not in WINDS]
+    # Half of them are the softest there are.
+    softest = sorted(struck, key=lambda at: max(notes[at][2:]))[:6]
+    for at in [*softest, *struck[:: len(struck) // 6]]:
         begin, kind, *sides = notes[at]
         rest = notes[:at] + notes[at + 1 :]
+        yield "a note is missing", (head, stems, *more, rest)
+        yield "a note too much", (head, stems, *more, [*notes, ((begin + RATE) % head[0], kind, *sides)])
         yield "a note 40 ms late", (head, stems, *more, [*rest, ((begin + RATE // 25) % head[0], kind, *sides)])
         who, strength, height, *others = kinds[kind]
-        yield "a note a step too high", (head, stems, chances, [*kinds, (who, strength, height * 9 // 8, *others)], [*rest, (begin, len(kinds), *sides)])
+        if height:
+            yield "a note a step too high", (head, stems, chances, [*kinds, (who, strength, height * 9 // 8, *others)], [*rest, (begin, len(kinds), *sides)])
 
 
 def found(approved, list, song):
-    """How many of the planted faults the numbers find."""
+    """How many of the planted faults the numbers find. The test reads the wrong list, as it would if `notes.py` were wrong."""
 
     def one(number, what, wrong):
         path = LOOK / f"{song}-{number}.notes"
         path.write_bytes(pack(*wrong))
         game(str(path))
-        faults = approved.faults(read(path.with_suffix(".wav")))
+        faults = approved.faults(read(path.with_suffix(".wav")), wrong)
         path.unlink()
         path.with_suffix(".wav").unlink()
         return what, any(faults[name] > limit for name, limit in approved.LIMITS.items())
@@ -175,8 +205,8 @@ if __name__ == "__main__":
     for song in words[1:]:
         path, notes = Path(words[0]) / f"{song}.wav", unpack((FOLDER / f"{song}.notes").read_bytes())
         game(song)
-        made, approved = read(LOOK / f"{song}.wav"), Approved(song, read(path), notes)
-        numbers = dict(zip(limits, alone(song, *notes[2:4]).max(axis=0))) | approved.faults(made) | {"measure": minded(made, path)}
+        made, approved = read(LOOK / f"{song}.wav"), Approved(song, read(path))
+        numbers = dict(zip(limits, alone(song, *notes[2:4]).max(axis=0))) | approved.faults(made, notes) | {"measure": minded(made, path)}
         fine = all(numbers[name] <= limit for name, limit in limits.items())
         print(f"{song:10}" + "".join(f"{numbers[name]:10.2f}" for name in limits) + ("   passes" if fine else "   FAILS"))
         good &= fine

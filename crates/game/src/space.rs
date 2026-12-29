@@ -11,8 +11,38 @@ use crate::play::hud::Zones;
 const ROUND: f64 = 150.;
 /// From one rank of galaxies to the next, in pixels of a sun that is near.
 const APART: f64 = 900.;
-/// The disc of a sun.
-const DISC: f64 = 17.;
+/// What burns in the middle of a galaxy.
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum Star {
+    Sun,
+    /// Two suns that circle each other.
+    Two,
+    /// A black hole.
+    Hole,
+}
+
+/// The star of a galaxy, and its radius where there is room for it.
+fn star(galaxy: usize) -> (Star, f64) {
+    match galaxies()[galaxy].id.as_str() {
+        "tuff" => (Star::Sun, 15.),
+        "obsidian" => (Star::Hole, 16.),
+        "galena" => (Star::Two, 12.),
+        "flint" => (Star::Hole, 15.),
+        "granite" => (Star::Sun, 21.),
+        _ => (Star::Sun, 17.),
+    }
+}
+
+impl Star {
+    /// So many times its radius it reaches, with rings and all.
+    fn reach(self) -> f64 {
+        match self {
+            Star::Sun => 1.5,
+            Star::Two => 3.2,
+            Star::Hole => 2.62,
+        }
+    }
+}
 
 /// The three distances.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -51,12 +81,15 @@ impl Flight {
 /// Everything in its place on this screen.
 pub(crate) struct Space {
     upright: bool,
+    /// A name that is wider stands in two rows.
+    pub name: i32,
     /// What the keys and the words leave free: left, top, width, height.
     pub window: [i32; 4],
     middle: [f64; 2],
     /// The radii of the outermost orbit.
     field: [f64; 2],
-    /// The radius of a planet that is near.
+    /// The middle and the radius of a planet that is near.
+    pub stands: [i32; 2],
     pub grand: f64,
     small: f64,
     suns: Vec<[f64; 2]>,
@@ -100,8 +133,9 @@ fn soft(part: f64) -> f64 {
 
 impl Space {
     /// `low`: where the words begin that stand below an upright map.
-    pub fn new(zones: &Zones, low: i32) -> Self {
+    pub fn new(zones: &Zones, low: i32, stands: [i32; 2], grand: f64) -> Self {
         let upright = zones.upright;
+        let narrow = upright && !zones.low();
         let window = if upright {
             let top = zones.top + 20;
             [0, top, zones.width, low - top]
@@ -110,16 +144,34 @@ impl Space {
         };
         let [left, top, width, height] = window.map(f64::from);
         // A name of two rows and a score stand below the lowest planet, one row and a score where there is width.
-        let (mut wide, mut high) = (width / 2. - 28., height / 2. - if upright { 66. } else { 48. });
+        let (mut wide, mut high) = (
+            width / 2. - 28.,
+            height / 2.
+                - if narrow {
+                    66.
+                } else if upright {
+                    63.
+                } else {
+                    48.
+                },
+        );
         high = high.min(wide * 1.4);
         wide = wide.min(high * 3.);
         let mut new = Self {
             upright,
+            name: if narrow {
+                60
+            } else if upright {
+                90
+            } else {
+                i32::MAX
+            },
             window,
             middle: [left + width / 2., top + height / 2.],
             field: [wide, high],
-            grand: (width * 0.37).min((height - 70.) * 0.44),
-            small: if upright && !zones.low() { 10. } else { 8. },
+            stands,
+            grand,
+            small: if narrow { 10. } else { 8. },
             suns: Vec::new(),
             all: Camera { at: [0.; 2], zoom: 0.1 },
             orbits: planets().iter().map(|_| [0.6, 0.]).collect(),
@@ -148,7 +200,7 @@ impl Space {
             let before = ranks[..galaxy].iter().filter(|one| **one == rank).count() as f64;
             // One alone stands aside, so that the line does not run through its name.
             let aside = match beside(rank) {
-                1 if self.upright => 0.6 * [-1., 1.][rank % 2],
+                1 if self.upright => (if self.name < 90 { 0.6 } else { 0.5 }) * [-1., 1.][rank % 2],
                 all => before - (all as f64 - 1.) / 2.,
             };
             let (far, aside) = (rank as f64 * APART, aside * across / zoom);
@@ -172,7 +224,8 @@ impl Space {
         }
         for (planet, rank) in own.iter().zip(ranks).filter(|_| last > 0) {
             let turn = turns.iter().position(|one| one == planet).unwrap_or(0);
-            let part = mix(0.52, 1., rank as f64 / last as f64);
+            let inner = if star(galaxy).0 == Star::Hole { 0.62 } else { 0.52 };
+            let part = mix(inner, 1., rank as f64 / last as f64);
             self.orbits[*planet] = [part, 0.06 + turn as f64 / own.len() as f64];
         }
     }
@@ -204,7 +257,9 @@ impl Space {
             At::Galaxies => self.all,
             At::Sun(galaxy) => Camera { at: self.suns[galaxy], zoom: 1. },
             At::Planet(planet) => {
-                Camera { at: self.planet(planet, seconds), zoom: self.grand / self.size(planet) }
+                let (at, zoom) = (self.planet(planet, seconds), self.grand / self.size(planet));
+                let aside = |i: usize| (f64::from(self.stands[i]) - self.middle[i]) / zoom;
+                Camera { at: [at[0] - aside(0), at[1] - aside(1)], zoom }
             }
         }
     }
@@ -233,20 +288,24 @@ impl Space {
         self.upright
     }
 
-    /// The pixel where stands what one looks at.
-    pub fn middle(&self) -> [i32; 2] {
-        self.middle.map(|far| far.round() as i32)
-    }
-
     /// The pixel where this place is seen.
     pub fn seen(&self, camera: &Camera, [x, y]: [f64; 2]) -> [i32; 2] {
         let pixel = |i: usize, far: f64| (self.middle[i] + (far - camera.at[i]) * camera.zoom).round() as i32;
         [pixel(0, x), pixel(1, y)]
     }
 
-    /// How far a sun of this size reaches with its rings.
-    pub fn glow(&self, zoom: f64) -> f64 {
-        DISC.min(self.field[0] * 0.17) * zoom.max(0.24) * 1.5
+    /// The radius of a star, seen from so far. No orbit lies in its rings.
+    fn radius(&self, galaxy: usize, zoom: f64) -> f64 {
+        let (star, most) = star(galaxy);
+        let orbits = within(galaxy).flat_map(|planet| self.orbit(planet));
+        let inner = orbits.fold(f64::MAX, f64::min) - 2.;
+        // From far away it stays large enough to be told from the others.
+        (most.min(inner / star.reach()) * zoom).max(most * 0.24)
+    }
+
+    /// How far the star of a galaxy reaches with its rings.
+    pub fn glow(&self, galaxy: usize, zoom: f64) -> f64 {
+        self.radius(galaxy, zoom) * star(galaxy).0.reach() + 1.
     }
 
     /// All but the planets. `sun` tells how each galaxy stands.
@@ -275,9 +334,10 @@ impl Space {
                     circle(picture, [x, y], radii, Tone::Shade, !open);
                 }
             }
-            let (glow, reach) = (self.glow(zoom), picture.width as i32 + picture.height as i32);
+            let reach = picture.width as i32 + picture.height as i32;
             if zoom < 3. && x.abs().max(y.abs()) < 2 * reach {
-                draw_sun(picture, [x + aside, y], glow);
+                let radius = self.radius(galaxy, zoom);
+                draw_star(picture, star(galaxy).0, [x + aside, y], radius, seconds);
             }
         }
     }
@@ -312,13 +372,106 @@ pub(crate) fn draw_stars(picture: &mut Picture, camera: &Camera, seconds: f64) {
     }
 }
 
-/// A disc of snow with two flat rings.
-fn draw_sun(picture: &mut Picture, at: [i32; 2], glow: f64) {
-    if glow >= 4.5 {
-        disc(picture, at, glow, Tone::Shade);
-        disc(picture, at, glow * 0.81, Tone::Glacier);
+fn draw_star(picture: &mut Picture, star: Star, [x, y]: [i32; 2], radius: f64, seconds: f64) {
+    match star {
+        Star::Sun => draw_sun(picture, [x, y], radius, seconds),
+        Star::Hole => draw_hole(picture, [x, y], radius, seconds),
+        Star::Two => {
+            let (sin, cos) = (seconds * 0.25).sin_cos();
+            for (radius, far) in [(radius, 1.7 * radius), (radius * 0.75, -1.7 * radius)] {
+                let at = [x + (far * cos).round() as i32, y + (far * sin).round() as i32];
+                draw_sun(picture, at, radius, seconds);
+            }
+        }
     }
-    disc(picture, at, glow / 1.5, Tone::Snow);
+}
+
+/// Bands of light that flow around a disc with two flat rings.
+fn draw_sun(picture: &mut Picture, at: [i32; 2], radius: f64, seconds: f64) {
+    if radius >= 3. {
+        let breath = if radius < 8. { 0. } else { (seconds * 1.2).sin().round() };
+        disc(picture, at, radius * 1.5 + breath, Tone::Shade);
+        disc(picture, at, radius * 1.22 + breath.max(0.), Tone::Glacier);
+    }
+    disc(picture, at, radius, Tone::Snow);
+    if radius >= 6. {
+        let bands = [
+            (0.2, Tone::Snow),
+            (0.36, Tone::Glacier),
+            (0.56, Tone::Snow),
+            (0.7, Tone::Shade),
+            (0.86, Tone::Snow),
+            (f64::MAX, Tone::Glacier),
+        ];
+        waves(picture, at, [radius * 0.3, radius * 0.98], &bands, 0.035, seconds * 0.8);
+    }
+}
+
+/// Nothing in the middle, and all light runs around it.
+fn draw_hole(picture: &mut Picture, at: [i32; 2], radius: f64, seconds: f64) {
+    if radius < 5. {
+        disc(picture, at, radius * 1.5, Tone::Snow);
+        return disc(picture, at, radius * 0.8, Tone::Night);
+    }
+    let bands = [
+        (0.13, Tone::Snow),
+        (0.24, Tone::Night),
+        (0.42, Tone::Glacier),
+        (0.54, Tone::Snow),
+        (0.72, Tone::Shade),
+        (0.84, Tone::Glacier),
+    ];
+    waves(picture, at, [radius, radius * 2.], &bands, 0.04, seconds * 1.3);
+    disc(picture, at, radius, Tone::Snow);
+    disc(picture, at, radius - 1., Tone::Night);
+    for ring in 0..5 {
+        let i = f64::from(ring);
+        let tone =
+            [Tone::Snow, Tone::Glacier, Tone::Shade][if ring == 0 { 0 } else { 2 - ring as usize % 2 }];
+        let far = (radius * (2.08 + i * 0.13)).round();
+        let steps = (far * 6.6).ceil() as i32;
+        for step in 0..steps {
+            let turn = f64::from(step) / f64::from(steps);
+            let dash = turn * f64::from(3 + ring % 3) + seconds * (0.22 - i * 0.025) + i * 0.37;
+            if dash.fract() < 0.62 - i * 0.06 {
+                let (sin, cos) = (turn * TAU).sin_cos();
+                picture.set(at[0] + (far * sin).round() as i32, at[1] - (far * cos).round() as i32, tone);
+            }
+        }
+    }
+}
+
+/// Bands between two radii: each has its tone and ends at a part of the way. Their edges swing by `much`.
+fn waves(
+    picture: &mut Picture,
+    [x, y]: [i32; 2],
+    [from, to]: [f64; 2],
+    bands: &[(f64, Tone)],
+    much: f64,
+    time: f64,
+) {
+    /// So many directions have an edge of their own.
+    const TURNS: usize = 512;
+    let swing: Vec<f64> = (0..TURNS)
+        .map(|turn| {
+            let turn = turn as f64 / TURNS as f64 * TAU;
+            ((turn * 9. + time).sin() + (turn * 14. - time * 1.6).sin() * 0.7) * much
+        })
+        .collect();
+    let (left, right) = ((-to as i32).max(-x), (to as i32).min(picture.width as i32 - 1 - x));
+    let (top, low) = ((-to as i32).max(-y), (to as i32).min(picture.height as i32 - 1 - y));
+    for (down, aside) in (top..=low).flat_map(|down| (left..=right).map(move |aside| (down, aside))) {
+        let (a, b) = (f64::from(aside), f64::from(down));
+        let far = (a * a + b * b).sqrt();
+        if far < from || far > to {
+            continue;
+        }
+        let turn = (a.atan2(-b) / TAU + 1.) * TURNS as f64;
+        let part = (far - from) / (to - from) + swing[turn as usize % TURNS];
+        if let Some((_, tone)) = bands.iter().find(|(end, _)| part < *end) {
+            picture.set(x + aside, y + down, *tone);
+        }
+    }
 }
 
 pub(crate) fn disc(picture: &mut Picture, [x, y]: [i32; 2], radius: f64, tone: Tone) {
@@ -363,7 +516,7 @@ mod tests {
         for (width, height) in [(780, 1688), (640, 1136), (1640, 2360), (1440, 900), (2796, 1290)] {
             let density = if width == 1440 { 1. } else { 2.5 };
             let zones = Zones::new(&Screen { width, height, density, covered: [0.; 4] });
-            let space = Space::new(&zones, zones.height - 100);
+            let space = Space::new(&zones, zones.height - 100, [100; 2], 80.);
             let all = space.stand(At::Galaxies, 0.);
             let seen: Vec<_> = space.suns.iter().map(|sun| space.seen(&all, *sun)).collect();
             for (i, [x, y]) in seen.iter().enumerate() {
@@ -373,6 +526,11 @@ mod tests {
                 );
                 let apart = |[a, b]: &[i32; 2]| (a - x).abs() > 50 || (b - y).abs() > 50;
                 assert!(seen[..i].iter().all(apart), "{seen:?} at {width} x {height}");
+            }
+            for galaxy in 0..galaxies().len() {
+                let rings = space.glow(galaxy, 1.);
+                let orbits = within(galaxy).flat_map(|planet| space.orbit(planet));
+                assert!(orbits.fold(f64::MAX, f64::min) > rings, "an orbit lies in the rings of {galaxy}");
             }
             for (to, over) in [(At::Galaxies, false), (At::Planet(5), false), (At::Sun(4), true)] {
                 let from = space.stand(At::Sun(1), 9.);

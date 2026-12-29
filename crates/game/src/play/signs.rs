@@ -100,6 +100,10 @@ pub(crate) fn signs(game: &Match, hand: &Hand, pressed: Option<Press>) -> Vec<Si
         }
         taken.push(at);
         taken.extend(signs.iter().map(|sign| sign.at));
+    } else if matches!(hand.chosen, Some(Chosen::Tile(at)) if state.tiles[at].cover == Cover::Base) {
+        let new =
+            hand.stops(game).into_iter().filter(|at| state.tiles[*at].side.is_none() && joins(game, *at));
+        signs.extend(new.map(|at| own("link", Moves::Not)(&at)));
     }
     let free = |at: &&TileId| !taken.contains(at);
     // Energy is taught with the first thing that gives or takes it.
@@ -164,10 +168,13 @@ fn joins(game: &Match, at: TileId) -> bool {
     realms.collect::<BTreeSet<_>>().len() > 1
 }
 
-/// Own spires that take a tile its energy: those that grew since the last own turn, and all of the chosen realm.
+/// Own spires that take a tile its energy: those that grew since the last own turn, and all of the realm of a chosen tile.
+/// Not while a base is chosen: a unit from there clears them.
 fn costs(game: &Match, hand: &Hand) -> Vec<TileId> {
     let tiles = match hand.chosen {
-        Some(Chosen::Tile(at)) => game.answers().holding(at).map_or(&[][..], |holding| &holding.realm.tiles),
+        Some(Chosen::Tile(at)) if game.state().tiles[at].cover != Cover::Base => {
+            game.answers().holding(at).map_or(&[][..], |holding| &holding.realm.tiles)
+        }
         Some(_) => &[],
         None => lost::open(game).map_or(&[][..], |lost| &lost.grown),
     };

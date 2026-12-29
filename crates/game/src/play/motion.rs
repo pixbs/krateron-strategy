@@ -288,7 +288,13 @@ impl Motion {
                     }
                 }
                 What::Harvest { .. } => {}
-                What::Event(event) if act.to <= picture => finish(&mut state, event),
+                What::Event(event) if act.to <= picture => {
+                    finish(&mut state, event);
+                    // On new land it has moved already, and kneels at once.
+                    if let Event::Made { at, what: Purchase::Unit, .. } = *event {
+                        state.tiles[at].unit = self.after.tiles[at].unit;
+                    }
+                }
                 What::Event(event) => self.during(&mut state, &mut moves, event, act, picture - act.from),
             }
         }
@@ -445,10 +451,11 @@ pub(crate) const SCENES: &[Scene] = &[("events", || Box::new(Still(events)))];
 /// Without a command the drill on 2 is taken back.
 type Shown = (&'static str, Option<Command>, [u32; 4]);
 const TAKE: Option<Command> = Some(Command::Move { from: 1, to: 2 });
-const EVENTS: [Shown; 13] = [
+const EVENTS: [Shown; 14] = [
     ("red 1-3\nred rank2 1", Some(Command::Move { from: 1, to: 3 }), [1, 2, 3, 4]),
     ("red 1\nred rank1 1", TAKE, [5, 6, 7, 10]),
     ("red 1 2\nstore 0 9 9", Some(Command::Unit(2)), [1, 4, 7, 10]),
+    ("red 1\nstore 0 9 9", Some(Command::Beyond { base: 0, at: 2 }), [1, 5, 9, 13]),
     ("red 1-3 5\npanels 3\nstore 0 9 9", Some(Command::Panels(2)), [0, 2, 3, 5]),
     ("red 1-3 5\nstore 0 9 9", Some(Command::Drill(2)), [1, 2, 3, 5]),
     ("red 1-3 5\ndrill 2", None, [0, 1, 2, 3]),
@@ -554,6 +561,10 @@ mod tests {
             assert!(motion.long <= LONGEST, "{events:?}");
             let (end, moves) = motion.moment(motion.long);
             assert_eq!((seen(&end), moves), (seen(&after), Vec::new()), "{events:?}");
+            for event in &events {
+                let &Event::Made { at, what: Purchase::Unit, .. } = event else { continue };
+                assert_eq!(end.tiles[at].unit, after.tiles[at].unit, "on new land it kneels: {events:?}");
+            }
             for act in &motion.acts {
                 let What::Event(event) = &act.what else { unreachable!() };
                 kinds.insert(std::mem::discriminant(event));

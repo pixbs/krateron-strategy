@@ -153,7 +153,7 @@ impl Lesson {
         let to = |fits: &dyn Fn(TileId, TileId) -> bool| matches!(command, Command::Move { from, to } if fits(from, to));
         match self {
             Lesson::Land => to(&|_, to| state.tiles[to].side != Some(PLAYER)),
-            Lesson::Unit => matches!(command, Command::Unit(_)),
+            Lesson::Unit => matches!(command, Command::Unit(_) | Command::Beyond { .. }),
             // `Lessons::done` asks this only after a unit was about to go dark.
             Lesson::Energy => command == Command::End && game.answers().dark.is_empty(),
             Lesson::Skills => matches!(command, Command::Learn(..)),
@@ -244,13 +244,11 @@ fn ground(game: &Match, build: fn(TileId) -> Command) -> Option<TileId> {
     own.into_iter().find(can)
 }
 
-/// Seen from the edge of its plate, the picture of a lesson upright: 88 × 70.
-const HIGH: i32 = 80;
-const WIDE: i32 = 112;
-const EDGE: i32 = 5;
-const SCENE: [i32; 2] = [88, 70];
-/// The strip with `New`, on the upper edge.
-const STRIP: [i32; 2] = [34, 16];
+/// Its small scene: upright this wide at the left of the words, lying this high above them.
+const WIDE: i32 = 72;
+const HIGH: i32 = 54;
+/// Lying, the words are so wide: farther to the right is the planet.
+const ROOM: i32 = 88;
 
 /// The lesson of a match. The default has none.
 #[derive(Default)]
@@ -327,19 +325,19 @@ impl Lessons {
     }
 
     /// Where its plate stands.
-    pub fn place(&self, zones: &Zones, low: [i32; 3]) -> Option<Place> {
-        self.now.as_ref().map(|now| laid(now.lesson, zones, low).0)
+    pub fn place(&self, zones: &Zones, low: i32) -> Option<Place> {
+        self.now.as_ref().map(|now| laid(now.lesson, zones, low).plate)
     }
 
     pub fn leads(&self) -> Leads {
         self.now.as_ref().map_or([None; 2], |now| now.leads)
     }
 
-    /// `low`: left, lower edge and width of the plate that stands above the keys. True if there is a new picture.
-    pub fn step(&mut self, seconds: f64, zones: &Zones, low: [i32; 3], still: bool) -> bool {
+    /// `low`: the lower edge of the plate that stands above the keys. True if there is a new picture.
+    pub fn step(&mut self, seconds: f64, zones: &Zones, low: i32, still: bool) -> bool {
         let Some(now) = &mut self.now else { return false };
-        let (_, scene, _) = laid(now.lesson, zones, low);
-        now.scene.step(seconds, scene, still)
+        let Laid { scene, .. } = laid(now.lesson, zones, low);
+        scene.is_some_and(|scene| now.scene.step(seconds, scene, still))
     }
 
     /// Seconds until its next picture.
@@ -347,45 +345,54 @@ impl Lessons {
         self.now.as_ref()?.scene.next()
     }
 
-    pub fn draw(&self, picture: &mut Picture, zones: &Zones, low: [i32; 3]) {
+    pub fn draw(&self, picture: &mut Picture, zones: &Zones, low: i32) {
         let Some(now) = &self.now else { return };
-        let (place, _, [x, y, room]) = laid(now.lesson, zones, low);
+        let Laid { plate, scene, words: [x, y, room] } = laid(now.lesson, zones, low);
         let Words { name, text, .. } = now.lesson.words();
-        let [left, top, ..] = place;
-        let [wide, high] = STRIP;
-        // Its lower corners lie behind the plate.
-        plate::cut(picture, [left - 1, top - high + 3, wide, high], Tone::Night, 2);
-        text::line(picture, "New", left + 5, top - high + 5, false, Tone::Snow);
-        plate::bare(picture, place);
-        now.scene.draw(picture);
+        plate::bare(picture, plate);
+        if scene.is_some() {
+            now.scene.draw(picture);
+        }
         text::line(picture, &name, x, y, false, Tone::Night);
-        text::words(picture, &text, x, y + 14, room, Tone::Shade);
+        text::words(picture, &text, x, y + text::line_height(false), room, Tone::Shade);
     }
 }
 
-/// Where the plate stands, its scene, and left, top and width of its words.
-fn laid(lesson: Lesson, zones: &Zones, [x, low, width]: [i32; 3]) -> (Place, Place, [i32; 3]) {
-    let [wide, high] = SCENE;
-    if zones.upright {
-        let top = low - HIGH;
-        let words = x + EDGE + wide + 7;
-        return (
-            [x, top, width, HIGH],
-            [x + EDGE, top + EDGE, wide, high],
-            [words, top + EDGE + 1, x + width - EDGE - words],
-        );
+struct Laid {
+    plate: Place,
+    /// A low window has no room for it.
+    scene: Option<Place>,
+    /// Left, top and width.
+    words: [i32; 3],
+}
+
+/// The form of every plate, 12 free on all sides, with a scene in it.
+fn laid(lesson: Lesson, zones: &Zones, low: i32) -> Laid {
+    let Words { name, text, .. } = lesson.words();
+    let free = plate::FREE;
+    let high = |room: i32| 9 + text::rows(&text, room) * text::line_height(false);
+    if !zones.upright {
+        let low = zones.height - free.max(zones.bottom);
+        let rest = 2 * free + 8 + high(ROOM);
+        // Below the store.
+        let scene = HIGH.min(low - rest - 24);
+        let top = low - rest - scene;
+        return Laid {
+            plate: [free, top, ROOM + 2 * free, rest + scene],
+            scene: Some([2 * free, top + free, ROOM, scene]),
+            words: [2 * free, top + free + scene + 8, ROOM],
+        };
     }
-    let room = WIDE - 2 * (EDGE + 3);
-    let rest = 2 * EDGE + 21 + text::rows(&lesson.words().text, room) * text::line_height(false);
-    let low = zones.height - 10.max(zones.bottom);
-    // On a phone that lies the scene is lower, so that the strip stays below the store.
-    let high = high.min(low - rest - STRIP[1] - 24);
-    let (x, top) = (10, low - rest - high);
-    (
-        [x, top, WIDE, rest + high],
-        [x + EDGE, top + EDGE, WIDE - 2 * EDGE, high],
-        [x + EDGE + 3, top + EDGE + high + 7, room],
-    )
+    let aside = if zones.low() { 0 } else { WIDE + 10 };
+    let room = zones.width - 28 - 2 * free - aside;
+    let wide = text::widest(&text, room).max(text::width(&name, false));
+    let (width, height) = (wide + aside + 2 * free, high(room) + 2 * free);
+    let (left, top) = ((zones.width - width) / 2, low - height);
+    Laid {
+        plate: [left, top, width, height],
+        scene: (aside > 0).then_some([left + free, top + free, WIDE, height - 2 * free]),
+        words: [left + free + aside, top + free, wide],
+    }
 }
 
 /// Panels are new on the land of the pictures.
@@ -524,12 +531,12 @@ mod tests {
         for screen in [PHONE, small, lying] {
             let zones = Zones::new(&screen);
             for lesson in Lesson::ALL {
-                let ([_, top, _, height], scene, [_, y, room]) =
-                    laid(lesson, &zones, [8, 200, zones.width - 16]);
+                let Laid { plate: [_, top, _, height], scene, words: [_, y, room] } =
+                    laid(lesson, &zones, 200);
                 let words = lesson.words();
                 let end = y + 14 + text::rows(&words.text, room) * text::line_height(false);
                 assert!(end <= top + height && text::width(&words.name, false) <= room, "{lesson:?}: {end}");
-                assert!(scene[3] >= 40 && top > 30, "{lesson:?}: {scene:?}");
+                assert!(top > 30 && scene.is_none_or(|scene| scene[3] >= 36), "{lesson:?}: {scene:?}");
             }
         }
     }

@@ -1,67 +1,69 @@
-//! Who speaks: the figure at the lower left edge, and the plate with its name and its words.
+//! Who speaks: the figure at the left or at the right edge, behind the sheet with its words.
 
 use kit::character::{self, Character, Now, Speech, Who};
-use kit::column::Place;
-use kit::{Picture, Tone, motion, plate, text};
+use kit::{Picture, Tone};
 use rules::{Figure, Mood, Say};
 
 use super::hud::Zones;
+use super::sheet::{Sheet, draw_skip};
 use crate::Output;
 
-/// Milliseconds until one has sunk, and until the next one stands.
-const SINKS: f64 = 120.0;
-const RISES: f64 = 160.0;
+/// Milliseconds until a new one has come in from his side, and from how far.
+const COMES: f64 = 280.0;
+const WAY: f64 = 96.0;
 /// Seconds from one picture to the next while somebody stands there: as many as a drawing has poses.
 const MOVES: f64 = 1.0 / 12.0;
-/// From the upper edge of a drawing to the middle of the wave of the ring.
-const WAVE: i32 = 45;
-/// From the edges of the screen to a plate.
-const EDGE: i32 = 4;
-/// So far a name stands out above its plate.
-pub(super) const ABOVE: i32 = 11;
+/// So much of him is seen above the sheet. Upright he stands so far over the side of the screen.
+const ABOVE: i32 = 226;
+const OVER: i32 = 10;
+/// So wide is what is drawn of most of them, from the side of the screen.
+const REACH: i32 = 176;
 
-/// The name on the plate, and the drawing: the closest one there is until everybody has an own one.
-fn known(who: Figure) -> (&'static str, Who) {
+/// The name on the sheet, and the drawing. Without one the sheet is there alone.
+fn known(who: Figure) -> (&'static str, Option<Who>) {
     match who {
-        Figure::Ring => ("Ring", Who::Ring),
-        Figure::Hood => ("Hood", Who::Hood),
-        Figure::Machine => ("Machine", Who::Lid),
-        Figure::Officer => ("Officer", Who::Cap),
-        Figure::Ticket => ("Officer", Who::Ticket),
-        Figure::Lady => ("Lady", Who::Harp),
-        Figure::Commander => ("Commander", Who::Hat),
+        Figure::Ring => ("Ring", Some(Who::Ring)),
+        Figure::Hood => ("Hood", Some(Who::Hood)),
+        Figure::Machine => ("Machine", Some(Who::Lid)),
+        Figure::Officer => ("Officer", Some(Who::Cap)),
+        Figure::Ticket => ("Officer", Some(Who::Ticket)),
+        Figure::Lady => ("Lady", Some(Who::Harp)),
+        Figure::Commander => ("Commander", Some(Who::Hat)),
     }
-}
-
-/// The upper left corner of a drawing: the one place that says where it stands.
-fn stands(zones: &Zones) -> [i32; 2] {
-    [0, zones.height - character::HEIGHT]
 }
 
 pub(super) fn name(who: Figure) -> &'static str {
     known(who).0
 }
 
-/// Where the plate stands: beside the drawing.
-pub(super) fn place(zones: &Zones, say: &Say) -> Place {
-    let [left, top] = stands(zones);
-    let x = left + character::WIDTH + plate::BEAK;
-    let width = if zones.upright { zones.width - EDGE - x } else { 152 };
-    let high = plate::beak_rows(&say.words, width) * text::line_height(false) + 11;
-    // Beside the wave, but never on what the device covers.
-    let y = (top + WAVE - 16).min(zones.height - zones.bottom - EDGE - high);
-    [x, y, width, high]
+/// Whether the one who says the last of these stands at the right. Who comes first stands at the left, who answers at
+/// the right. A third one takes the place of the one who spoke longer ago.
+pub(super) fn is_right(says: &[Say]) -> bool {
+    let (mut stand, mut last) = ([None; 2], 1);
+    for say in says {
+        last = stand.iter().position(|who| *who == Some(say.who)).unwrap_or(1 - last);
+        stand[last] = Some(say.who);
+    }
+    last == 1
 }
 
-/// The upper edge of all that stands there while this is said.
-pub(super) fn top(zones: &Zones, say: &Say) -> i32 {
-    stands(zones)[1].min(place(zones, say)[1] - ABOVE)
+/// The upper left corner of a drawing behind this sheet: the one place that says where it stands. Its head stays below
+/// the pause.
+fn stands(zones: &Zones, sheet: &Sheet, right: bool) -> [i32; 2] {
+    let over = if zones.upright { OVER } else { 0 };
+    let x = if right { zones.width - character::WIDTH + over } else { -over };
+    [x, (sheet.top - ABOVE).max(zones.top + 30)]
 }
 
-/// Who speaks now and who spoke before: one sinks, then the next one rises, then the letters come.
+/// From where to where one sees past him.
+pub(super) fn free(zones: &Zones, right: bool) -> [i32; 2] {
+    let reach = REACH - if zones.upright { OVER } else { 0 };
+    if right { [0, zones.width - reach] } else { [reach, zones.width] }
+}
+
+/// Who speaks now: he comes, then the letters come.
 #[derive(Default)]
 pub(super) struct Turns {
-    before: Option<(Figure, Mood)>,
     /// Milliseconds since the turn went to this one.
     ms: f64,
     /// Seconds since the words began. Infinite: they are all there, and it is silent again.
@@ -78,26 +80,13 @@ pub(super) struct Turns {
 }
 
 impl Turns {
-    /// Nothing has to sink before the first one.
-    pub fn first() -> Self {
-        Self { ms: SINKS, ..Self::default() }
-    }
-
-    /// Goes on by some seconds. `words`: what is said now, None as long as it has to wait. True if there is a new
-    /// picture.
-    pub fn step(
-        &mut self,
-        output: &mut Output,
-        seconds: f64,
-        still: bool,
-        who: Figure,
-        words: Option<&Say>,
-    ) -> bool {
-        // While one rises there is time to load the voice.
-        let who = known(who).1;
-        if !still && self.called != Some(who) {
-            self.called = Some(who);
-            output.will_speak(who);
+    /// Goes on by some seconds, while this is said. True if there is a new picture.
+    pub fn step(&mut self, output: &mut Output, seconds: f64, still: bool, say: &Say) -> bool {
+        // While one comes there is time to load the voice.
+        let who = known(say.who).1;
+        if !still && self.called != who {
+            self.called = who;
+            who.into_iter().for_each(|who| output.will_speak(who));
         }
         let stood = self.stands();
         self.ms += seconds * 1000.0;
@@ -106,11 +95,11 @@ impl Turns {
             self.stand();
         }
         let spoke = self.said;
-        if let Some(say) = words.filter(|_| self.stands()) {
+        if self.stands() {
             self.said += if still { f64::INFINITY } else { seconds };
             let now = speech(say, self.said);
             self.letter = now.next;
-            if self.tells() {
+            if let Some(who) = who.filter(|_| self.tells()) {
                 let before = speech(say, spoke).letters;
                 output.speak(who, drawn(say.mood), &say.words, before, now.letters);
             }
@@ -133,8 +122,8 @@ impl Turns {
     }
 
     /// At once, without the way there.
-    pub fn stand(&mut self) {
-        self.ms = self.ms.max(SINKS + RISES);
+    fn stand(&mut self) {
+        self.ms = self.ms.max(COMES);
     }
 
     /// Whether letters still come.
@@ -147,67 +136,49 @@ impl Turns {
         (self.said, self.changed) = (f64::INFINITY, true);
     }
 
-    /// Who was there has sunk.
-    pub fn is_gone(&self) -> bool {
-        self.ms >= SINKS
-    }
-
-    /// Goes on from one plate to the next.
+    /// Goes on from one message to the next.
     pub fn go_on(&mut self, now: &Say, next: &Say) {
         (self.said, self.changed) = (0.0, true);
         if now.who == next.who {
             self.stand();
         } else {
-            (self.before, self.ms) = (Some((now.who, now.mood)), 0.0);
+            self.ms = 0.0;
         }
     }
 
     /// Whoever speaks now is there.
     pub fn stands(&self) -> bool {
-        self.ms >= SINKS + RISES
+        self.ms >= COMES
     }
 
-    /// The drawing. `goes`: it sinks itself.
+    /// Who says one of these, the sheet before him, and the sign to skip the rest. `sky`: what is behind him.
     pub fn draw(
         &mut self,
         picture: &mut Picture,
         zones: &Zones,
-        (who, mood): (Figure, Mood),
-        words: Option<&Say>,
-        [goes, still]: [bool; 2],
+        (says, at): (&[Say], usize),
+        still: bool,
+        sky: Tone,
     ) {
-        let sinks = if goes { Some((who, mood)) } else { self.before.filter(|_| !self.is_gone()) };
-        let ((who, mood), high) = match sinks {
-            Some(sinks) => (sinks, motion::sink(self.ms, character::HEIGHT)),
-            None => ((who, mood), motion::rise(self.ms - SINKS, character::HEIGHT)),
-        };
-        let who = known(who).1;
-        let speech =
-            words.filter(|_| self.said > 0.0).map_or(Speech::default(), |say| speech(say, self.said));
-        let now = Now { seconds: self.seconds, mood: drawn(mood), speech, still };
-        let [x, y] = stands(zones);
-        let (_, figure) = match self.drawn.take_if(|(is, _)| *is == who) {
-            Some(drawn) => self.drawn.insert(drawn),
-            None => self.drawn.insert((who, Character::new(who))),
-        };
-        figure.draw(picture, x, y + character::HEIGHT - high, &now);
-    }
-
-    /// The plate at its [`place`]. `play`: the sign that a tap goes on, once all letters are there.
-    pub fn say(&self, picture: &mut Picture, zones: &Zones, say: &Say, play: bool) {
-        let [x, y, width, high] = place(zones, say);
-        let [_, top] = stands(zones);
-        let letters = speech(say, self.said).letters;
-        plate::speech(picture, [x, y + high, width], &say.words, letters, play && !self.tells());
-        plate::beak(picture, [x - plate::BEAK, top + WAVE], false);
-        let name = name(say.who);
-        plate::framed(
-            picture,
-            [x + 4, y - ABOVE, text::width(name, false) + 8, 13],
-            Tone::Night,
-            Tone::Night,
-        );
-        text::line(picture, name, x + 8, y - ABOVE + 2, false, Tone::Snow);
+        let (say, last) = (&says[at], at + 1 == says.len());
+        let sheet = Sheet::new(zones, &say.words);
+        let speech = if self.said > 0.0 { speech(say, self.said) } else { Speech::default() };
+        if let Some(who) = known(say.who).1 {
+            let right = is_right(&says[..=at]);
+            let now = Now { seconds: self.seconds, mood: drawn(say.mood), speech, still };
+            let (_, figure) = match self.drawn.take_if(|(is, _)| *is == who) {
+                Some(drawn) => self.drawn.insert(drawn),
+                None => self.drawn.insert((who, Character::new(who))),
+            };
+            let [x, y] = stands(zones, &sheet, right);
+            let aside = ((1.0 - (self.ms / COMES).min(1.0)).powi(3) * WAY).round() as i32;
+            figure.draw(picture, [x + if right { aside } else { -aside }, y], right, sky, &now);
+        }
+        let ms = if still { 0.0 } else { self.seconds * 1000.0 };
+        sheet.draw(picture, name(say.who), speech.letters, last, ms);
+        if !last {
+            draw_skip(picture, zones, if sky == Tone::Night { Tone::Snow } else { Tone::Night });
+        }
     }
 }
 
@@ -225,5 +196,23 @@ fn drawn(mood: Mood) -> character::Mood {
         Mood::Worried => character::Mood::Worried,
         Mood::Angry => character::Mood::Angry,
         Mood::Alarm => character::Mood::Alarm,
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn who_answers_stands_opposite() {
+        use Figure::{Hood, Lady, Ring};
+        let says = [Ring, Ring, Hood, Ring, Lady, Hood].map(|who| Say {
+            moment: "start".into(),
+            who,
+            mood: Mood::Calm,
+            words: String::new(),
+        });
+        let sides: Vec<_> = (1..=says.len()).map(|until| is_right(&says[..until])).collect();
+        assert_eq!(sides, [false, false, true, false, true, false]);
     }
 }

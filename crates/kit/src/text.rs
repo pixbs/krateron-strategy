@@ -55,13 +55,13 @@ pub fn broken(text: &str, room: i32, big: bool) -> (&str, Option<&str>) {
         .map_or((text, None), |(first, second)| (first, Some(second)))
 }
 
-/// The rows of a text in small letters: broken at blanks where it is wider than `room`, and at every `|`.
-fn split(text: &str, room: i32) -> Vec<&str> {
+/// The rows of a text: broken at blanks where it is wider than `room`, and at every `|`.
+pub fn split(text: &str, room: i32, big: bool) -> Vec<&str> {
     let mut rows = Vec::new();
     for part in text.split('|') {
         let (mut from, mut to) = (0, 0);
         for end in part.match_indices(' ').map(|(at, _)| at).chain([part.len()]) {
-            if to > from && width(&part[from..end], false) > room {
+            if to > from && width(&part[from..end], big) > room {
                 rows.push(&part[from..to]);
                 from = to + 1;
             }
@@ -74,26 +74,34 @@ fn split(text: &str, room: i32) -> Vec<&str> {
 
 /// How wide the widest row of [`words`] is.
 pub fn widest(text: &str, room: i32) -> i32 {
-    split(text, room).into_iter().map(|row| width(row, false)).max().unwrap_or(0)
+    split(text, room, false).into_iter().map(|row| width(row, false)).max().unwrap_or(0)
 }
 
 /// How many rows [`words`] takes.
 pub fn rows(text: &str, room: i32) -> i32 {
-    split(text, room).len() as i32
+    split(text, room, false).len() as i32
 }
 
 /// A text in small letters, as many rows as it needs. `y` is the top of the first capitals. Gives how many rows it took.
 pub fn words(picture: &mut Picture, text: &str, x: i32, y: i32, room: i32, tone: Tone) -> i32 {
-    first(picture, text, usize::MAX, [x, y, room], tone);
-    rows(text, room)
+    let rows = split(text, room, false);
+    first(picture, &rows, usize::MAX, [x, y, line_height(false)], false, tone);
+    rows.len() as i32
 }
 
-/// The first `letters` of [`words`], each where it stands in the whole text.
-pub fn first(picture: &mut Picture, text: &str, letters: usize, [x, y, room]: [i32; 3], tone: Tone) {
+/// The first `letters` of these rows, each where it stands in the whole text. `step`: from one row to the next.
+pub fn first(
+    picture: &mut Picture,
+    rows: &[&str],
+    letters: usize,
+    [x, y, step]: [i32; 3],
+    big: bool,
+    tone: Tone,
+) {
     let mut left = letters;
-    for (row, text) in (0..).zip(split(text, room)) {
+    for (row, text) in (0..).zip(rows) {
         let end = text.char_indices().nth(left).map_or(text.len(), |(at, _)| at);
-        line(picture, &text[..end], x, y + row * line_height(false), false, tone);
+        line(picture, &text[..end], x, y + row * step, big, tone);
         // The blank at the end of the row counts too.
         left = left.saturating_sub(text.chars().count() + 1);
     }
@@ -126,9 +134,9 @@ mod tests {
     #[test]
     fn words_break_at_blanks_and_bars() {
         let text = "Guards its tile and those|beside it.";
-        assert_eq!(split(text, 400), ["Guards its tile and those", "beside it."]);
-        assert_eq!(split(text, 100), ["Guards its tile", "and those", "beside it."]);
-        assert_eq!(split("Causeway is open", 10), ["Causeway", "is", "open"]);
+        assert_eq!(split(text, 400, false), ["Guards its tile and those", "beside it."]);
+        assert_eq!(split(text, 100, false), ["Guards its tile", "and those", "beside it."]);
+        assert_eq!(split("Causeway is open", 10, false), ["Causeway", "is", "open"]);
     }
 
     #[test]
@@ -136,7 +144,7 @@ mod tests {
         let text = "Guards its tile and those|beside it.";
         let draw = |letters| {
             let mut picture = Picture::new(100, 60, Tone::Glacier);
-            first(&mut picture, text, letters, [0, 8, 100], Tone::Night);
+            first(&mut picture, &split(text, 100, false), letters, [0, 8, 14], false, Tone::Night);
             picture.tones
         };
         let (all, long) = (draw(usize::MAX), text.chars().count());
