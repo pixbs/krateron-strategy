@@ -6,9 +6,9 @@ Every screen has keys.
 
 Planet and interface are one picture on one grid of pixels. The pictures lie in `docs/interface`, three times as large as they are. All drawings are text files: `crates/kit/sprites/README.md`. Where text and picture disagree, the picture wins.
 
-The game paints them itself: `cargo x look all phone`, `cargo x look all desktop`, then copy from `.look` what has a picture here, `unit` as `match`. The three strips `motion-*` are by the first model.
+The game paints them itself: `cargo x look all phone`, `cargo x look all desktop`, then copy from `.look` what has a picture here, saved with its palette: 15 KB, not 650. `unit` as `match`, `space-sun` as `map`, `map` as `hole`, `space-hard` as `map-planet`, `space-galaxies` as `map-galaxies`.
 
-All numbers here are pixels of the picture, unless they say otherwise. Names in code marks are those of the first model, `art/interface`.
+All numbers here are pixels of the picture, unless they say otherwise. Names in code marks are signs, functions of `crates/kit` and scenes.
 
 ## The size of a pixel
 
@@ -50,7 +50,7 @@ All numbers here are pixels of the picture, unless they say otherwise. Names in 
 | Comb: settings, figures | above the star, 56 from middle to middle, two rows 66 apart where there are more than four | in pairs above the star, 54 apart, the last one alone. Where keys stand above the star: at their left |
 | Plate | in the middle, 8 above the highest of these keys, 28 narrower than the picture at most | in a match in the lower left corner, 12 from both edges, at most 128 wide. Elsewhere 8 below the upper edge, 34 from the right one, at most 142 wide |
 | Win, while the goal is met | a star of eight wide points, 30 from its middle to a point, flag and word in it: in the middle, top + 64. In a low window beside the planet, middle at w − 40 | the same, 38, middle at 62, 112 |
-| Lesson, in the place of the plate | the form of the plate, 12 free on all sides. The scene at the left, 72 wide and as high as the words. In a low window without it. The planet turns once so that the unit or base it begins with stands above it | in the lower left corner, 112 wide. The scene above the words, 54 high, lower on a phone. While Win is there it waits |
+| Lesson, in the place of the plate, [phone](interface/lesson-phone.png), [desktop](interface/lesson-desktop.png) | the form of the plate, 12 free on all sides. The scene at the left, 72 wide and as high as the words. In a low window without it. The planet turns once so that the unit or base it begins with stands above it | in the lower left corner, 112 wide. The scene above the words, 54 high, lower on a phone. While Win is there it waits |
 | Who speaks | behind a white sheet from edge to edge: as high as its words, three rows at least, 152 and 23 a row. The figure, 208 × 256, begins 226 above the sheet, but at least 30 below the upper edge, and stands 10 over the side of the screen | the sheet is 107 high, the figure stands at the very side, 30 below the upper edge |
 | Planet | its middle is the middle of what is free from top + 88 to h − 190. Where that is less than the screen is wide, up to top + 54 and down to the row, so that it stays large | the middle of the picture, from 34 to 4 above the lower edge. On a screen nearly as high as wide smaller, for the arc of the keys |
 
@@ -101,7 +101,7 @@ All numbers here are pixels of the picture, unless they say otherwise. Names in 
 - The planet turns with each message, by the least that brings what it speaks of whole into the free part, above the sheet and beside the figure. That is what the line names, `play.md`, else with the last words of the ring the unit or base they are about. Who only tells the story turns nothing. All is said: it turns back.
 - A figure without a drawing: the sheet alone.
 
-**Skills**, [phone](../art/source/interface/look/skills-phone.png), [desktop](../art/source/interface/look/skills-desktop.png): a constellation on the night with stars. Ten hexagons in four chains side by side, the first skill below, tiers up to 72 apart (lying 82). Radius 17, the big sign in it, the name 24 below its middle.
+**Skills**, [phone](interface/skills-phone.png), [desktop](interface/skills-desktop.png): a constellation on the night with stars. Ten hexagons in four chains side by side, the first skill below, tiers up to 72 apart (lying 82). Radius 17, the big sign in it, the name 24 below its middle.
 
 | State | Face | Sign | Border |
 |---|---|---|---|
@@ -118,7 +118,7 @@ All numbers here are pixels of the picture, unless they say otherwise. Names in 
 - On a low screen (260 × 370) the tiers are nearer, the scene is 68 wide instead of 96, and the head stands beside the highest tier.
 - **Signs of the skills**, small and big: `skills`, `crossing`, `twice`, `harvest`, `deep`, `tower`, `high-tower`, `key-rank-2`, `key-rank-3`, ink; `panels`, `drill` for the other two things of 1.0. The skill Again has the sign `twice`: `again` is the sign for playing a level again.
 
-**Map**: one space, seen from three distances. Pictures: [sun](../art/source/interface/look/map-phone.png), [planet](../art/source/interface/look/planet-phone.png), [galaxies](../art/source/interface/look/galaxies-phone.png), and the same with `-desktop`. `crates/game/src/space.rs` holds the places, `map.rs` the rest.
+**Map**: one space, seen from three distances. Pictures: [sun](interface/map-phone.png), [planet](interface/map-planet-phone.png), [galaxies](interface/map-galaxies-phone.png), on a desktop [sun](interface/map-desktop.png), [planet](interface/map-planet-desktop.png), [galaxies](interface/map-galaxies-desktop.png). `crates/game/src/space.rs` holds the places, `map.rs` the rest.
 
 | Where | What is seen | Keys: the hexagons, then the star |
 |---|---|---|
@@ -232,7 +232,7 @@ Phone and desktop for each. Tablet: [turn](interface/turn-tablet.png).
 | Screen | What is there | A tap |
 |---|---|---|
 | Title [phone](interface/title-phone.png) [desktop](interface/title-desktop.png) | night. The name in big letters, snow with a rim of night. Below it the planet that comes next, turning, and trails around it, slow, in snow, glacier and shade. After the last galaxy they are twice as many | star Play: that planet on the map. A tap anywhere else does the same. Guide at its left, Free play at its right once it was given. **First start**: no keys. After 1.5 s, or a tap, the name goes, day comes from the planet and First steps stands there |
-| Map [phone](../art/source/interface/look/map-phone.png) [desktop](../art/source/interface/look/map-desktop.png), [black hole](../art/source/interface/look/hole-phone.png), scenes `map`, `map-first`, `map-galena`, `space-sun`, `map-flint`, `map-all`: one for each galaxy, `space-planet`, `space-won`, `space-hard`, `map-closed`, `space-galaxies`, `space-gate` | coins, pause, and one of the three distances. From the title the next planet is near, after a match one flies out from its planet to the sun | a galaxy, a planet: one distance nearer. Galaxies, Back: one out. Play: the match, and one that was left there goes on. Hard: the hard match. Free play: free play. The plate of a thing: its page in the guide. Drag on a planet that is near: it turns. During a flight: it is over |
+| Map [phone](interface/map-phone.png) [desktop](interface/map-desktop.png), [black hole](interface/hole-phone.png), scenes `map`, `map-first`, `map-galena`, `space-sun`, `map-flint`, `map-all`: one for each galaxy, `space-planet`, `space-won`, `space-hard`, `map-closed`, `space-galaxies`, `space-gate` | coins, pause, and one of the three distances. From the title the next planet is near, after a match one flies out from its planet to the sun | a galaxy, a planet: one distance nearer. Galaxies, Back: one out. Play: the match, and one that was left there goes on. Hard: the hard match. Free play: free play. The plate of a thing: its page in the guide. Drag on a planet that is near: it turns. During a flight: it is over |
 | The ring speaks [phone](interface/talk-phone.png) [desktop](interface/talk-desktop.png) | Skip, pause, the planet where it looks. No key but the star, nothing hops | anywhere: first all letters, then the next message, after the last one the turn is there. Skip: the turn is there at once |
 | Free play [phone](interface/free-phone.png) [desktop](interface/free-desktop.png), scene `free` | open since The stolen base. The planet turns in space, in what keys and plate leave free. Its number on the plate. Four hexagons above the star, lying in pairs: Size 4 to 6, Rivals 1 to 3, Sharp 1 to 3, each with its figure in it, and New. The star is Play, Map at its left, Find at its right, lying above it | Size, Rivals, Sharp: the next step, after the last the first again. What was not won yet is passed over. New, or the planet: another one. Find: type a number. Play: the match, day comes from the planet |
 | Number of a planet [phone](interface/free-number-phone.png) [desktop](interface/free-number-desktop.png), scene `free-number` | the digits so far, a line for each that is missing. The plate says what the next one is. Ten hexagons, 1 to 9 and 0, in two rows of five, 46 apart (lying 40), set off by half a one. Night: no number can go on with it, or a planet has to be won first. Back where Map was, Undo where Find was, once a digit stands there. No star until the number is whole. Upright the planet stays, on a low screen and lying it is smaller, above the figures | a digit: typed. With the seventh the planet is there. One that is not there yet: it shakes, and the plate says which planet gives it. Undo: the last digit is gone. Back: to the planet that was there |
@@ -250,7 +250,7 @@ Phone and desktop for each. Tablet: [turn](interface/turn-tablet.png).
 | Loss [phone](interface/loss-phone.png) [desktop](interface/loss-desktop.png) | planet, receipt | the star Again, Map at its left, Easier with 5 more ore at its right. The match starts at once |
 | Pause [phone](interface/pause-phone.png) [desktop](interface/pause-desktop.png) | the planet with its bar, in a low window smaller, so that no word of a key lies on it, and keys: Sound, Music, Motion, Speed 2, which is the speed of the rivals, Guide, Again, Map, and the star Play. The plate: name of the planet, what the goal is, how much of it there is | Sound, Music and Motion, each by itself: off the key is dark and its sign crossed out, `sound-off`, `music-off`, `motion-off`. Rival: 1 to 3, `fast-1` to `fast-3`. The key flaps over. Play: the match goes on |
 | Pause on the map [phone](interface/pause-map-phone.png) [desktop](interface/pause-map-desktop.png) | the same keys without Map and Again, no plate. The main key is Map | Map: back to the map |
-| Guide [phone](../art/source/interface/look/guide-phone.png) [desktop](../art/source/interface/look/guide-desktop.png), scenes `guide`, `guide-tower` | night with its stars. One plate: a scene that plays, its name, which of how many, the words. As high on every page as the longest one needs. Upright the head above it. A page for each skill that was found stands behind the others | Before, the hexagon at the left, lying the lower one: the page before. Next, the other hexagon: the next page. Back, the star: to where it was opened, as it was left. A finger to the side turns the page too. Opened by a skill it begins at the page of it |
+| Guide [phone](interface/guide-phone.png) [desktop](interface/guide-desktop.png), scenes `guide`, `guide-tower` | night with its stars. One plate: a scene that plays, its name, which of how many, the words. As high on every page as the longest one needs. Upright the head above it. A page for each skill that was found stands behind the others | Before, the hexagon at the left, lying the lower one: the page before. Next, the other hexagon: the next page. Back, the star: to where it was opened, as it was left. A finger to the side turns the page too. Opened by a skill it begins at the page of it |
 | Goal of income, Takachiho [phone](interface/income-phone.png) [desktop](interface/income-desktop.png) | the bar fills up from the left | as a turn |
 | First steps | as every match, but without energy: what was not taught is not there | as a turn |
 | The way to the skills [phone](interface/skills-key-phone.png) [desktop](interface/skills-key-desktop.png), nothing to pay with [phone](interface/skills-key-low-phone.png) [desktop](interface/skills-key-low-desktop.png) | nothing chosen, in a level with skills: the key Skills, last in the row, also with nothing to pay with | key: the skills |
@@ -265,7 +265,7 @@ Phone and desktop for each. Tablet: [turn](interface/turn-tablet.png).
 
 ## Motion
 
-Only whole pixels, no blur, no fade. 12 pictures a second for what lives, up to 60 for what answers a finger. Tried in a browser at 60: [win](interface/motion-win.png), every 120 ms. From the game: [a match opens](interface/motion-open.png), 0.4, 1.2, 1.4, 1.6, 1.8 and 2.1 s.
+Only whole pixels, no blur, no fade. 12 pictures a second for what lives, up to 60 for what answers a finger.
 
 | What | How | Function |
 |---|---|---|
@@ -312,7 +312,7 @@ Everything the game writes. Short, small words, two short sentences at most. One
 | Win, loss | {name} is yours, {name} is yellow, {name} is green, {name} is blue. Wider than w − 20: the name in a line of its own |
 | Score | Turns 11, good is 9. Units lost 2. Bases lost 0. Score. Coin. You get / In 9 turns it is worth more. / With no unit lost it is worth more. / With no base lost it is worth more. |
 | Loss | Blue held 49 of 81 tiles for 3 turns. / Turn 8: rank 2 took your last base. No free tile was left for a new one. |
-| Goal, tapped, in the pause, and by itself in the first turn until the first tap, scene `aim` | Hold 49 of 81 tiles for 3 turns. You hold 27. / Make 12 ore a turn. You make 7. In the pause what you have is a row of its own |
+| Goal, tapped, in the pause, and by itself in the first turn until the first tap, 5 s where a lesson waits, scene `aim` | Hold 49 of 81 tiles for 3 turns. You hold 27. / Make 12 ore a turn. You make 7. In the pause what you have is a row of its own |
 | The turn begins, or a command brought it | Blue wins in 2 turns. Take more land than they can take back. / You lost. 1 unit, 2 tiles and 1 base. Blue's rank 2 took them. / 1 unit. It had no energy. / 3 units and 2 tiles. Blue's rank 2 took them. 1 had no energy. / Enough land. Hold it for 2 more turns, then you win. / Blue lost a base. Good: some of their ore is yours. They found a new one. / Blue is cut in two. 1 ore more for them. Good if their units starve there. / Your land is cut. Each part has its own base and store. Join them. |
 | A tile where something was lost, tapped | Blue, rank 2. It took your rank 1. Rank 2 takes it. / Blue's rank 2 took your rank 1 and panels. / Your unit had no energy. / Your base fell. A new one stands here. / It was yours a turn ago. |
 | Pause | Sound on, Sound off, Music on, Music off, Motion on, Motion off, Speed 1 to Speed 3, Map, Again, Guide, Play |
@@ -359,12 +359,12 @@ Heads: big. Numbers of the store, keys and plates: small. Lines: always small. C
 
 ## Not allowed
 
-- A ninth colour, a tone between two, a half pixel, a sprite blown up to double size. Two sizes are drawn, no third.
+- A thirteenth colour, a tone between two, a half pixel, a sprite blown up to double size. Two sizes are drawn, no third.
 - The side's colour on anything that is not this side's: no red warning, no green "ok". A coin is snow.
-- A button that is no key, but for pause, the planets of the map and the tiles of the skills. A window with a cross, a scroll bar, a spinner.
+- A button that is no key, but for pause, the planets of the map and the bar of land. A window with a cross, a scroll bar, a spinner.
 - A question before an action. Undo is there.
 - A wall of text: more than two short sentences on the plate, three rows of big letters lying in the words of whoever speaks, five on a phone. Two plates of words at once in a match.
 - The ring while something moves, or twice about the same.
 - A number nobody can act on.
-- A sign, a word or a key for something no planet has given yet. Two places may name it: the dark tiles of the skills, and what a planet of the map gives.
+- A sign, a word or a key for something no planet has given yet. Two places may name it: the dark hexagons of the skills, and what a planet of the map gives.
 - Two things that call at once: when Win or End turn is the next step or the ring speaks, all else is still.
