@@ -9,4 +9,4 @@ adb shell am start -W -n "$app/.Main" --es scene palette
 sleep 3
 adb exec-out screencap -p > build/look/palette.png
 adb shell pidof "$app" || { adb logcat -d -b crash; exit 1; }
-adb logcat -d -s Krateron | grep "made in" # how long the song took
+timeout 30 adb logcat -s Krateron -e "made in" -m 1 # how long the song took
