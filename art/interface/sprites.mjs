@@ -27,6 +27,6 @@ const pillar = ({name, rows}) => {
 };
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const letters = read("letters.txt"); write("letters-big.txt", letters.map(l => ({...l, rows: twice(l.rows)}))); write("signs-big.txt", read("signs.txt").map(s => ({...s, rows: twice(s.rows)})));
-  write("tiles.txt", [tile("plain", "land-0", true), tile("land", "land-0"), tile("base", "capital-0"), tile("panels", "field-0"), tile("drill", "town-0"), tile("spires", "forest-0"), {name: "side-dark", rows: [tile("plain", "land-0", true).rows.at(-1).replace(/n(?=s)/g, "S").replaceAll("s", "n").replaceAll("S", "s")]}]);
+  write("tiles.txt", [tile("plain", "land-0", true), tile("land", "land-0"), tile("base", "capital-0"), tile("panels", "field-0"), tile("drill", "town-0"), tile("spires", "forest-0")]);
   write("../../../art/interface/title.txt", [..."KRATEON"].map(c => pillar(letters.find(l => l.name === c))));
 }

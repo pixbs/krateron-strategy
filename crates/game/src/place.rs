@@ -261,15 +261,12 @@ pub(crate) fn places(zones: &Zones, main: Main, row: Row, told: &Told) -> Places
             let across = match () {
                 () if upright && count > 4 => (count + 1) / 2,
                 () if upright => count,
-                () if keys.len() > 1 && count > 6 => 3,
                 // In pairs, if they fit one above the other.
                 () if low - 125 - (count - 1) / 2 * 54 < 2 => 3,
                 () => 2,
             };
             let lines = (count + across - 1) / across;
-            // Figures have no word: they stand nearer.
-            let step =
-                if !upright && count > 6 && keys.len() > 1 { 46 } else { 56.min((width - 14) / across) };
+            let step = 56.min((width - 14) / across);
             let place = |i| {
                 let (line, at) = (i / across, i % across);
                 let far = aside(at, across.min(count - line * across), step);
@@ -319,24 +316,6 @@ pub(crate) fn room(size: i32, zones: &Zones) -> Room {
 
 /// A picture that stands still: for scenes of single parts.
 pub(crate) struct Still(pub fn(&mut Picture));
-
-/// The same for parts that stand where the screen has a place for them.
-pub(crate) struct Laid(pub fn(&mut Picture, &Zones));
-
-impl Place for Laid {
-    fn input(&mut self, _shared: &mut Shared, _input: Input) {}
-
-    fn frame(&mut self, shared: &mut Shared, _seconds: f64, picture: &mut Picture) -> Frame {
-        if shared.stale {
-            (self.0)(picture, &Zones::new(&shared.screen));
-        }
-        Frame { fresh: shared.stale, ..Frame::default() }
-    }
-
-    fn controls(&self, _shared: &Shared) -> Vec<Control> {
-        Vec::new()
-    }
-}
 
 impl Place for Still {
     fn input(&mut self, _shared: &mut Shared, _input: Input) {}
@@ -396,7 +375,7 @@ mod tests {
             let told = Told { name: "You can win", words: long, ..Told::default() };
             let rows = (1..=9).map(Row::Things).chain((1..=3).map(Row::Buys)).chain([Row::None]);
             let combs = [Main::Match(1), Main::Outside(1), Main::Outside(3)].into_iter();
-            let combs = combs.flat_map(|main| [4, 6, 7, 10].map(|count| (main, Row::Comb(count))));
+            let combs = combs.flat_map(|main| [4, 6, 7].map(|count| (main, Row::Comb(count))));
             for (main, row) in [Main::Match(2), Main::Match(1)]
                 .into_iter()
                 .flat_map(|main| rows.clone().map(move |row| (main, row)))

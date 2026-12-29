@@ -36,7 +36,7 @@ The same everywhere. Each has motion or shape, never colour alone. **What can be
 
 How they are drawn: `docs/interface.md`, "Marks on the ground". Picture: [phone](interface/match-phone.png), [desktop](interface/match-desktop.png).
 
-- **Useful** is stricter than legal. A unit is ready when it can claim, fight or rank up. Walking inside its own land is legal but not ready. A base is ready when it can sell a unit, on own or on new land, and no unit goes dark next turn. Where no base is ready, land is: for panels or a drill that make no unit go dark, or a tower that shuts out a rival's unit of rank 1. Then nothing hops, but End turn does not fill yet. `useful` in the rules answers all three.
+- **Useful** is stricter than legal. A unit is ready when it can claim, fight or rank up. Walking inside its own land is legal but not ready. A base is ready when it can sell a unit, on own or on new land, and no unit goes dark next turn. Where no base is ready, land is: for panels or a drill that make no unit go dark, or a tower that shuts out a rival's unit of rank 1. Then nothing hops, but End turn does not beat yet. `useful` in the rules answers all three.
 - A claim that joins two own realms has the sign `link` over the tile. Units do not merge.
 - At most three kinds of hint at one time.
 
@@ -50,10 +50,10 @@ How they are drawn: `docs/interface.md`, "Marks on the ground". Picture: [phone]
 | A base chosen | Its lines, where a new unit can stand, on own land and on nobody's beside it, in one outline. All else dark | Its name and one line: on own land the unit can still move, on new land it has moved. One key: unit, with the price. The tiles are bright at once. A tap on one buys it. The new unit is chosen, but not where it has moved: there it kneels and nothing is chosen. The base is one of them only after a tap on the key, so that two quick taps buy nothing |
 | An own empty tile chosen | Its lines. While a key is pressed, its ghost stands on the tile | Its name and one line. Up to three keys: tower, panels, drill, each with picture and price. While one is pressed the plate says what changes a turn |
 | An own tower chosen | Its lines. The tiles it guards are bright, all else dark | Its name and one line. One key: high tower |
-| Too dear | Nothing hops over the base | The key is flat and keeps its price. A tap shakes it, and the line says what is missing |
-| A purchase would starve a unit | That unit shows a cracked light | The energy of next turn is below zero on the tag, the line says how many units go dark. Still allowed |
+| Too dear | Nothing hops over the base | The key is night and keeps its price. A tap shakes it, and the line says what is missing |
+| A purchase would starve a unit | That unit shows a cracked light | The energy of next turn is below zero in the store, its sign is the broken one, the line says how many units go dark. Still allowed |
 | A tap that does nothing | | One line says why: guarded, too far, water, done for this turn. A second tap on a rival's unit gets the same answer |
-| Nothing left to do | The planet is calm | End turn fills with light. It is the only thing that moves |
+| Nothing left to do | The planet is calm | The star of End turn is large and beats. It is the only thing that moves |
 | The goal is met | The own land lights up from the base outwards | A key Win of its own, away from End turn, as long as the goal is met: R-VIC-05. It is the only next step. The plate says `You can win` until the first own action, one time in a match. End turn plays on |
 | All land is his | | The match is won with the last tile, no button is needed |
 | A rival's thing tapped | Its lines and the tiles it can reach in his colour, all else dark. Own units it can take show a target | Its name, and which rank takes it. If a unit of the player has that rank but cannot do it now: that it is too far away or done |
@@ -64,11 +64,11 @@ How they are drawn: `docs/interface.md`, "Marks on the ground". Picture: [phone]
 | The player holds enough land | | The line: hold it for 2 more turns. The first time the ring says what to do |
 | A base founds itself | It rises from the ground, stones lie on its way | The line says why, and whether it is good or bad: his base fell, his land is cut in two, yours is |
 | The base moved | It flies in an arc from the old tile to the new one. A rival's: the stones of its way lie there until the next command, also to the second base of a land that was cut | |
-| Energy runs out next turn | The very units that will go dark show a cracked light | Energy shows the stock now and next turn. End turn shows the same sign. No question asked |
+| Energy runs out next turn | The very units that will go dark show a cracked light | Energy shows the stock now and next turn, with the broken sign. No question asked |
 
 - Next turn's ore and energy, who goes dark and whether this turn wins come from one place: end the turn on a copy of the state. No second set of formulas.
 - Always there: the goal, undo, or close while something is chosen, end turn. On a phone under the thumb. A tap on the goal says it in words.
-- No confirm window anywhere. Undo and the light of the button replace it.
+- No confirm window anywhere. Undo and the star of End turn replace it.
 - 8 seconds without a tap, or two wrong taps: the last thing the ring said stands in the line again.
 - One line, two short sentences at most. All lines: `docs/interface.md`, "Words".
 
@@ -92,7 +92,7 @@ Until 2026-12-27 a match was played at Near from 62° above the ground. The appr
 | A match opens | On the whole planet, and it stays there. It is turned to the own base and units: 30° from the middle at most, or as near as every rival's base stays within 68° |
 | The own turn | Still. It moves for a drag, for a chosen thing that is out of sight, and for the count on End. Then only as far as it must, and as near as before. On the whole planet a tap on a tile under 44 points comes nearer first, once, and not if what is chosen can go there |
 | The rival's turn | As near as the player was. It turns to this move and to the next one, if both fit in one picture. What this move takes is never at the rim: its tile is at least half as wide as from right above. It goes out only for a move that does not fit, and comes no nearer until the side is done |
-| The ring names a place | Goes there |
+| The ring names a place | Goes there, so that it lies beside the ring, and back when all is said |
 | Two fingers, the wheel | Free between the whole planet and the nearest |
 | Key M | The whole planet, and back |
 
@@ -121,7 +121,7 @@ Six galaxies, 21 planets. Picture: [phone](interface/map-phone.png), [desktop](i
 | Towers | Tower, 40 | High tower, 41 | none |
 
 - On every planet red can learn what it has found, nothing else. Played again later, a planet has more to learn.
-- What was not found does not exist yet: no key, no number. On the screen of the skills it is a dark tile with its name and the planet that gives it, if one does.
+- What was not found does not exist yet: no key, no number. On the screen of the skills it is a dark hexagon with its name and the planet that gives it, if one does.
 
 ## The planets
 

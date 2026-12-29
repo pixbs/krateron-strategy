@@ -280,5 +280,3 @@ nnnnssnnnnssnnnssnnnnwwwwwwwwwwnnsssnnsssssnnsssssss
 nnnnssnnnnssnnnssnnnnnnnnwwsssnnnsssnnsssssnnsssssss
 nnnnssnnnnssnnnssnnnnnnnnnssssnnnsssnnsssssnnsssssss
 
-side-dark 52 1
-nnnsnnnnnsnnnnsnnnnnnnnnnsnnnnnnsnnnnsnnnnnnsnnnnnnn
