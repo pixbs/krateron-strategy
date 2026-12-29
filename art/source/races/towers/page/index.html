@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Krateron towers</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600&family=Barlow:wght@400&display=swap">
+<style>
+  :root { --ground: #5f98a8; --ink: #0c0a1e; --plate: #eff9f7; color-scheme: light; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 24px; background: var(--ground); color: var(--ink); font: 400 16px/24px Barlow, sans-serif; }
+  header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+  h1, h2, h3, button { font-family: "Barlow Semi Condensed", Barlow, sans-serif; font-weight: 600; margin: 0; }
+  h1 { font-size: 32px; line-height: 40px; }
+  .buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+  button { height: 44px; padding: 0 16px; border: 2px solid var(--ink); border-radius: 0; background: var(--plate); color: var(--ink); font-size: 18px; line-height: 24px; cursor: pointer; }
+  button[aria-pressed="true"] { background: var(--ink); color: var(--plate); }
+  :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  main { margin-top: 16px; }
+  section { display: flex; flex-direction: column; align-items: center; min-width: 0; }
+  canvas { display: block; image-rendering: pixelated; touch-action: none; cursor: grab; }
+  canvas:active { cursor: grabbing; }
+  h3 { padding: 4px 12px; background: var(--plate); font-size: 20px; line-height: 24px; }
+  .round { display: inline-block; margin-top: 24px; padding: 0; background: none; font-size: 24px; line-height: 32px; }
+  .names { display: grid; grid-template-columns: repeat(3, 1fr); text-align: center; margin: 0 0 8px; }
+  @media (max-width: 639px) { body { padding: 16px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Krateron towers</h1>
+  <div class="buttons">
+    <button id="motion" type="button" aria-pressed="true">Towers move</button>
+    <button id="together" type="button" aria-pressed="true">Turn all together</button>
+    <button id="front" type="button">Front view</button>
+  </div>
+</header>
+<script type="module">
+import { Capital, FRONT, W, H } from "./draw.js";
+const ROUNDS = [                                                          // race, its building for size, folder and name of the tower
+  ["Basalt", "base", "eye-pillars", "Eye"],
+  ["White shell", "white-shell", "flow-swirl", "Swirl"],
+  ["Saucer monument", "saucer-monument", "block-walls", "Block"],
+  ["Stealth keep", "stealth-keep", "blade-platform", "Blade"],
+  ["Desert fortress", "desert-fortress", "held-mirror", "Mirror"],
+  ["Tether", "tether", "line-moon", "Moon"]];
+const LEFT = 13, WIDE = 62, TOP = 8, HIGH = 94;                       // the part of each model's picture that is shown; three of them stand side by side
+const button = document.querySelector("#together"), waiting = new Set(), cards = [];
+const LOOP = 24000, PAUSE = 100;                                        // milliseconds: one loop of the moving towers, the least time between two pictures
+let together = true, latest, clock = 0, turning = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+const [towers, capitals, towns] = await Promise.all(["towers.json", "../../page/capitals.json", "../../page/towns.json"].map(f => fetch(f).then(r => r.json()))), all = { ...capitals, base: towns.base, ...towers };      // beside each pair a capital, for basalt a town
+const load = id => ({ model: new Capital(all[id]), colours: all[id].colours.map(h => (255 << 24 | parseInt(h.slice(5), 16) << 16 | parseInt(h.slice(3, 5), 16) << 8 | parseInt(h.slice(1, 3), 16)) >>> 0) });
+function picture(m, yaw, pitch) {                                     // the town stands in every card: drawn once for each view
+  const key = yaw + " " + pitch; if (m.key !== key) { m.key = key; m.idx = m.model.draw(yaw, pitch); } return m.idx;
+}
+function paint(card) {
+  const px = new Uint32Array(card.image.data.buffer), w = WIDE * 3, { top, canvas: { height } } = card;
+  card.models.forEach((m, n) => { const idx = picture(m, card.yaw, card.pitch); for (let y = 0; y < height; y++) for (let x = 0; x < WIDE; x++) px[y * w + n * WIDE + x] = m.colours[idx[(y + top) * W + x + LEFT]]; });
+  card.context.putImageData(card.image, 0, 0);
+}
+function show(list) {
+  if (!waiting.size) requestAnimationFrame(() => { waiting.forEach(paint); waiting.clear(); });
+  list.forEach(c => waiting.add(c));
+}
+function move(card, yaw, pitch) {
+  card.yaw = (card.yaw + yaw + 360) % 360; card.pitch = Math.min(88, Math.max(12, card.pitch + pitch)); latest = card;
+  if (together) for (const c of cards) { c.yaw = card.yaw; c.pitch = card.pitch; }
+  show(together ? cards : [card]);
+}
+function fit() {                                                      // a whole number of screen pixels for each pixel of the picture
+  const dpr = window.devicePixelRatio || 1;
+  for (const { canvas, names } of cards) { const k = Math.max(1, Math.floor(canvas.parentElement.clientWidth * dpr / canvas.width + .001)); names.style.width = canvas.style.width = k * canvas.width / dpr + "px"; canvas.style.height = k * canvas.height / dpr + "px"; }
+}
+for (const [race, home, id, name] of ROUNDS) {
+  const town = load(home), size = home === "base" ? "Town" : "Capital", head = document.createElement("h2"), main = document.createElement("main"); head.className = "round"; head.textContent = race; document.body.append(head, main);
+  const section = document.createElement("section"), canvas = document.createElement("canvas"), title = document.createElement("h3"), names = document.createElement("p");
+  const top = all[id].motion ? TOP + 14 : TOP; canvas.width = WIDE * 3; canvas.height = HIGH + TOP - top; canvas.tabIndex = 0; canvas.setAttribute("role", "img"); canvas.setAttribute("aria-label", name + ": tower, high tower and a " + size.toLowerCase()); title.textContent = name;
+  names.className = "names"; names.append(...["Tower", "High tower", size].map(s => Object.assign(document.createElement("span"), { textContent: s }))); section.append(canvas, names, title); main.append(section);
+  const context = canvas.getContext("2d"), card = { canvas, top, names, context, image: context.createImageData(canvas.width, canvas.height), moves: Boolean(all[id].motion), seen: false, models: [load(id), load(id + "-high"), town], ...FRONT }; cards.push(card);
+  let held = null, x, y;
+  canvas.addEventListener("pointerdown", e => { if (held !== null || e.button) return; held = e.pointerId; x = e.clientX; y = e.clientY; canvas.setPointerCapture(held); });
+  canvas.addEventListener("pointermove", e => { if (e.pointerId !== held) return; move(card, (x - e.clientX) / 2, (e.clientY - y) / 2); x = e.clientX; y = e.clientY; });
+  for (const end of ["pointerup", "pointercancel"]) canvas.addEventListener(end, e => { if (e.pointerId === held) held = null; });
+  canvas.addEventListener("keydown", e => { const step = { ArrowRight: [-5, 0], ArrowLeft: [5, 0], ArrowDown: [0, 5], ArrowUp: [0, -5] }[e.key]; if (step) { e.preventDefault(); move(card, ...step); } });
+}
+latest = cards[0]; fit(); cards.forEach(paint);
+addEventListener("resize", fit);
+const motion = document.querySelector("#motion"); motion.setAttribute("aria-pressed", turning);
+motion.addEventListener("click", () => { turning = !turning; motion.setAttribute("aria-pressed", turning); });
+const eyes = new IntersectionObserver(list => { for (const e of list) cards.find(c => c.canvas === e.target).seen = e.isIntersecting; }); for (const c of cards) if (c.moves) eyes.observe(c.canvas);
+let before = 0, next = 0;
+function tick(now) {                                                  // up to ten pictures a second, as the pixels are large; fewer where drawing takes long. What is out of sight is not drawn
+  if (now >= next) {
+    const list = turning ? cards.filter(c => c.moves && c.seen) : [], start = performance.now(); if (list.length) clock = (clock + Math.min(now - before, 400)) % LOOP; before = now;
+    for (const c of list) { for (const m of c.models) if (m.model.d.motion) { m.model.pose(clock / LOOP); m.key = null; } paint(c); }
+    next = now + Math.max(PAUSE - 4, (performance.now() - start) * 2.5);
+  }
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+button.addEventListener("click", () => { together = !together; button.setAttribute("aria-pressed", together); if (together) move(latest, 0, 0); });
+document.querySelector("#front").addEventListener("click", () => { for (const c of cards) Object.assign(c, FRONT); show(cards); });
+</script>
+</body>
+</html>
