@@ -118,7 +118,7 @@ pub fn wood(world: &World, ids: &[usize], maker: &mut Maker) {
     };
     // the first turn closes and runs beside the rim
     for line in contours(world, ids, NET, |u| ((deep(u) - FIRST) / 99., 0.)) {
-        draw(&line, true);
+        draw(&line.points, true);
     }
     // all others are one line that winds around the deepest place
     let spots = ids.iter().flat_map(|id| {
@@ -134,7 +134,7 @@ pub fn wood(world: &World, ids: &[usize], maker: &mut Maker) {
     };
     for line in contours(world, ids, NET, height) {
         let within = |u: &Point3| wavers(*u) > FIRST + 0.6 * APART;
-        for part in line.chunk_by(|a, b| within(a) && within(b)).filter(|part| part.len() > 2) {
+        for part in line.points.chunk_by(|a, b| within(a) && within(b)).filter(|part| part.len() > 2) {
             draw(part, false);
         }
     }
