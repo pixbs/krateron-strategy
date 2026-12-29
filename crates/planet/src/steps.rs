@@ -443,7 +443,8 @@ struct Air<'a> {
 
 impl<'a> Air<'a> {
     fn new(sight: &Sight, sky: &'a mut Sky) -> Self {
-        let time = if sight.scene.glow { sight.scene.time } else { 0. };
+        // it stands still with all that the wind moves
+        let time = sight.scene.time;
         sky.fit(sight.scene.planet.home, sight.camera.width, sight.camera.height, time);
         let camera = sight.camera;
         let seen = |v: Vec3| Vec3::new(v.dot(camera.right), v.dot(camera.up), v.dot(camera.toward));

@@ -87,7 +87,7 @@ impl Home {
 
     /// Whether its ground, its water and its woods are drawn. Until then its race plays on ice.
     fn is_built(self) -> bool {
-        matches!(self, Home::Ice | Home::Pearl | Home::Moss | Home::Sand)
+        matches!(self, Home::Ice | Home::Pearl | Home::Moss | Home::Sand | Home::Moor)
     }
 
     pub fn style(self) -> Style {

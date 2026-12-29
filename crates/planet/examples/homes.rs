@@ -211,7 +211,7 @@ fn main() {
             .iter()
             .map(|(home, race)| {
                 scope.spawn(move || {
-                    let mut picture = globe(n, *home, *race).paint(view, frame, time, time > 0., true);
+                    let mut picture = globe(n, *home, *race).paint(view, frame, time, time > 0., time == 0.);
                     let ([race, ground], [ink, quiet]) = (NAMES[*home as usize], picture.ink());
                     let y = 8;
                     text::line(&mut picture, race, 8, y, false, ink);

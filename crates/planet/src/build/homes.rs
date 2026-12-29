@@ -1,7 +1,7 @@
 //! The planets of the five races: their ground, shores, water and what grows there. That of ice is in `land`, `sea`
 //! and `spires`. Basalt is one form all over, the hexagon column. So is each of these, and each has its own file:
-//! `pearl` the skin that winds, `caps` the lid on a foot, `dunes` the layer and the ridge. Nothing on them is strewn by
-//! chance, and what stands up is a body, seen from everywhere.
+//! `pearl` the skin that winds, `caps` the lid on a foot, `dunes` the layer and the ridge, `storm` the bent blade and the
+//! wave. Nothing on them is strewn by chance, and what stands up is a body, seen from everywhere.
 //! A race whose planet is not drawn yet has the ground of ice.
 
 use std::f64::consts::FRAC_PI_3;
@@ -12,7 +12,7 @@ use super::materials::Stuff;
 use super::mesh::{Maker, Stroke, Top};
 use super::sphere::{Point2, Point3, SEA, Tile, add, area, inset, length, lerp, mul, sub, unit, within};
 use super::world::World;
-use super::{caps, dunes, land, pearl, sea};
+use super::{caps, dunes, land, pearl, sea, storm};
 use crate::maths::{cos, sin};
 use crate::{Colour, Home, Only};
 
@@ -29,6 +29,8 @@ pub fn land(world: &World, maker: &mut Maker) {
             plain(world, maker);
             dunes::land(world, maker);
         }
+        // its grass moves: `Storm` keeps it
+        Home::Moor => plain(world, maker),
         _ => land::land(world, maker),
     }
 }
@@ -39,6 +41,8 @@ pub fn water(world: &World, maker: &mut Maker) -> Vec<bool> {
         Home::Pearl => pearl::water(world, maker),
         Home::Moss => caps::water(world, maker),
         Home::Sand => dunes::water(world, maker),
+        // its waves move: `Storm` draws them
+        Home::Moor => bed(world, maker),
         _ => return sea::sea(world, maker),
     }
     vec![false; world.tiles.len()]
@@ -50,6 +54,7 @@ pub fn wood(world: &World, ids: &[usize], maker: &mut Maker) -> bool {
         Home::Pearl => pearl::wood(world, ids, maker),
         Home::Moss => caps::wood(world, ids, maker),
         Home::Sand => dunes::wood(world, ids, maker),
+        Home::Moor => storm::wood(world, ids, maker),
         _ => return false,
     }
     true
@@ -76,6 +81,7 @@ fn cliff(home: Home, maker: &mut Maker, tile: &Tile, k: usize) {
             &[(0., OfGlacier), (0.8, OfShade), (1.3, OfSteel), (2.1, OfShade)],
             &[(0., OfShade), (0.8, OfNight)],
         ],
+        Home::Moor => [&[(0., OfGlacier), (0.8, OfShade)], &[(0., OfShade), (0.8, OfNight)]],
         _ => [&[], &[]],
     };
     let (a, b) = side(tile, k);
