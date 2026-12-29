@@ -1044,7 +1044,7 @@ impl Place for Play {
             () => None,
         };
         let planet = self.stage.as_ref().filter(|_| !paused).and_then(Stage::next);
-        let lesson = self.lessons.next().filter(|_| taught.is_some());
+        let lesson = self.lessons.next(&zones, low).filter(|_| taught.is_some());
         let parts =
             [self.tree.next(), self.teach.next(game), self.line.next(), self.talk.next(shared), lesson];
         let parts = parts.into_iter().filter(|_| !paused);
