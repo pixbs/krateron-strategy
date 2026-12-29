@@ -403,7 +403,7 @@ Shown when a planet is won: [phone](interface/win-phone.png), [desktop](interfac
 
 ## A race
 
-A race is how the base, the drills, the panels and the units of a side look. Nothing else: rules, prices, what a unit can do, towers and what a rival does are the same for all.
+A race is how the base, the drills, the panels, the towers and the units of a side look. Nothing else: rules, prices, what a unit can do and what a rival does are the same for all.
 
 - Red is always basalt. A planet's file gives the rivals theirs, free play by its number.
 - The side is told by its colour and the cuts of its border, never by its race. Two sides may have the same one.

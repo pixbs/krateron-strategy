@@ -189,7 +189,7 @@ All numbers here are pixels of the picture, unless they say otherwise. Names in 
 
 Tried and left out: tiles that stand up, each with its rim, for they did not hang together. Light around the squad. The whole tile in the side's colour. It hides what stands there and reads as own land already.
 
-**Towers**: a shaft on low steps, one ring of the side's light around it. High tower: twice as high, two rings. One ring more stops one rank more.
+**Towers**: a strange thing and the frame in which its race holds it, "The six races". A tower has one light in the side's colour, a high tower two: around the thing or across it, seen from right above too. Nobody's has none, nor has the ghost of one that is not bought yet. From far away all races have a shaft with one ring of light, a high tower two.
 
 **Units** are squads of three figures, solids like the houses: `art/basalt/STYLE.md`, "Units". Their heads are discs of whole pixels, 12 wide or more, in the side's colour with a line for each rank. A line is a sixth to an eighth of the head wide, as much lies between two: a rank looks the same from far as from near. Who is done has a dark head with lines of light.
 
@@ -219,6 +219,17 @@ Shape and tone say which race it is, colour only whose. What a race means in the
 | Desert fortress | two pale steps with a cut of light between them | one low square around a dark court, a pool of light in it, a slim tower at a corner | a paved bed with channels |
 | Tether | a ring with a line straight up | a small ring, a wall bends around it | waves and a cable |
 
+| Race | Tower | High tower |
+|---|---|---|
+| Basalt | the Eye: two leaning rings around a lens, over a well of columns | a third ring |
+| White shell | the Swirl: a wall that runs round once and ends in a blade, a ring of light in the ground | a second, higher wall in it |
+| Saucer | the Block: a cube on one corner with a cut of light, in a round of low walls | two cuts that cross |
+| Stealth keep | the Blade: pale, its point down, over a black plate with light in its well | longer, a second plate |
+| Desert fortress | the Mirror: a black mesa upside down over a pale one, fire in its base | cut in two, a line of light round the fire |
+| Tether | the Moon: a ball with light on its belt, held by three cables | half of a black shell with two edges of light round it, five blocks |
+
+The models: `art/source/races/towers`.
+
 Its squads, rank 1, 2, 3:
 
 | Race | Who | 1 | 2 | 3 |
@@ -230,11 +241,11 @@ Its squads, rank 1, 2, 3:
 | Desert fortress | slim people under wide cloth, a scarf in the wind | a short wrap | a cloak, a long gun | strips of it, two short blades |
 | Tether | officers | the short jacket | a long coat, a cape, a rifle | slim armour, a heavy gun |
 
-- Every base and every drill shows the colour of its side from above, near and far.
+- Every base, every drill and every tower shows the colour of its side from above, near and far.
 - A field ends before the border of its land. The border stays in sight.
 - A base is higher than the drill of its race.
 
-Scenes: `races`, `races-far`, `races-sides`, `races-bare`, `fields`, `fields-far`, `squads-races`, `squads-races-far`.
+Scenes: `races`, `races-far`, `races-sides`, `races-bare`, `fields`, `fields-far`, `towers-races`, `squads-races`, `squads-races-far`.
 
 ## Screens
 

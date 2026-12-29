@@ -40,6 +40,7 @@ pub struct Stroke {
     pub field: bool,
     pub whole: bool,
     pub net: bool,
+    pub turns: bool,
 }
 
 impl Default for Stroke {
@@ -58,6 +59,7 @@ impl Default for Stroke {
             field: false,
             whole: false,
             net: false,
+            turns: false,
         }
     }
 }
@@ -194,6 +196,7 @@ impl Maker {
                 field: look.field,
                 whole: look.whole,
                 net: look.net,
+                turns: look.turns,
             });
             start = end;
         }

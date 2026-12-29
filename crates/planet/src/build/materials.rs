@@ -184,6 +184,25 @@ table! {
     Slab: covered(Frost, house(Night, Frost, Snow, Snow)),
     Boulder: covered(Pale, house(Dusk, Shade, Snow, Snow)),
     Bastion: covered(Pale, house(Dusk, Pale, Snow, Snow)),
+    // The towers, `shapes/towers.txt`. Basalt: the rim of a ring.
+    Hoop: covered(Glacier, house(Night, Shade, Shade, Snow)),
+    // The shell: the outside of its wall, the inside, its blade and what is hollow under it.
+    Sail: covered(Frost, house(Steel, Frost, Pale, Snow)),
+    Inner: house(Dusk, Shade, Shade, Steel),
+    Tail: covered(Frost, house(Steel, Pale, Glacier, Snow)),
+    Hollow: house(Night, Dusk, Dusk, Shade),
+    /// The cube of the saucer.
+    Facet: house(Shade, Frost, Steel, Frost),
+    // The keep: its plate and its blade.
+    Plank: house(Night, Dusk, Night, Dusk),
+    Blade: house(Shade, Steel, Steel, Frost),
+    // The fortress: its steps, and what hangs over them.
+    Mesa: house(Dusk, Pale, Steel, Frost),
+    Mirror: house(Night, Dusk, Shade, Shade),
+    // The tether: the black half of its ball, the pale one, its blocks.
+    Husk: house(Night, Shade, Night, Dusk),
+    Moon: house(Dusk, Steel, Shade, Pale),
+    Block: house(Shade, Steel, Steel, Pale),
     /// The cloth of a squad.
     Coat: figure(tones(Night, Shade, Shade, Shade)),
     /// Its white armour. Like all that is small or lies on the coat it throws no shadow of its own.

@@ -29,8 +29,27 @@ const SPEAR: f64 = 11.8;
 type Place = (f64, f64, f64);
 /// On open land.
 const OPEN: [Place; 3] = [(0.07, -4.03, -16.), (-4.48, 0.71, -46.), (3.71, 2.58, 30.)];
-/// Before the shaft of a tower, so that its rings stay in sight.
-const TOWER: [Place; 3] = [(3.5, -6.5, 0.), (6.5, 0.5, 30.), (-4.5, -5.5, -30.)];
+/// Before a tower and a high one of each race: about where `art/source/races/towers/places.json` says, moved until no figure
+/// of that race stands in what turns, at no moment and on no small tile.
+const TOWERS: [[[Place; 3]; 2]; 6] = [
+    [BEFORE, BEFORE],
+    [
+        [(-7.3, -5.4, -16.), (0.5, -9., 46.), (6.9, -5.6, -60.)],
+        [(-8.4, -4.9, -16.), (0.9, -9.2, 46.), (7.7, -5.3, -46.)],
+    ],
+    [
+        [(-5.5, -6.2, -46.), (-0.5, -9., 0.), (4.4, -7.1, 0.)],
+        [(-7., -5.6, -30.), (-0.1, -9., 0.), (7.4, -5., -16.)],
+    ],
+    [BEFORE, BEFORE],
+    [CLOSE, CLOSE],
+    [
+        [(-6.5, -5., -16.), (0.5, -9., 0.), (5.5, -6., 0.)],
+        [(-5.3, -6.3, -16.), (-0.5, -9., 0.), (4.5, -6.5, 0.)],
+    ],
+];
+const CLOSE: [Place; 3] = [(-5.5, -6., -46.), (-0.5, -9., 0.), (4.5, -6.5, 0.)];
+const BEFORE: [Place; 3] = [(-5.5, -6., 0.), (-0.5, -9., 0.), (4.5, -6.5, 0.)];
 /// For each race in the order of [`Race`], basalt first. Where the houses leave room: no head behind a wall, no light
 /// behind a figure if it can be. The test in `tests/units.rs` says when one stands in a wall.
 const BASES: [[Place; 3]; 6] = [
@@ -109,7 +128,7 @@ pub fn squad(world: &World, id: usize) -> [Feet; 3] {
             (Kind::Base, race) => BASES[race as usize],
             (Kind::Drill, Race::Basalt) => DRILLS[site.variant],
             (Kind::Drill, race) => RACES[race as usize - 1],
-            (Kind::Tower { .. }, _) => TOWER,
+            (Kind::Tower { high }, race) => TOWERS[race as usize][usize::from(high)],
             (Kind::Sea | Kind::Empty | Kind::Panels | Kind::Spires, _) => OPEN,
         };
         stand(places, site.size)

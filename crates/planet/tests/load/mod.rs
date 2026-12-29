@@ -174,6 +174,7 @@ fn mesh(b: &mut Bytes) -> Mesh {
             mast: mark(16),
             glows: mark(32),
             net: mark(64),
+            turns: false,
             tile: b.u16(),
             wall: mark(128).then_some(b.way()),
         }

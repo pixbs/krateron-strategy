@@ -2,12 +2,15 @@
 //! `shapes/races.txt`; from far away they are a few simple bodies at the same places. The frame of a tile is
 //! that of the kit, so every one looks south as in its picture.
 
+use std::ops::Range;
 use std::sync::LazyLock;
 
 use super::materials::Stuff;
 use super::mesh::{Maker, Stroke, Top};
 use super::sphere::{Point2, Point3, Tile, add, length, lerp, mul, sides};
+use super::tower;
 use super::world::{Kind, Race, Site, World};
+use crate::maths::{cos, sin};
 use crate::{Blanket, Colour, Joints, Only};
 
 /// One pixel of the main picture of the kit.
@@ -51,7 +54,7 @@ pub fn build(world: &World, maker: &mut Maker) {
 }
 
 /// What lies on the house gets the tone of its race.
-fn without_snow(maker: &mut Maker, race: Race) {
+pub(super) fn without_snow(maker: &mut Maker, race: Race) {
     for stuff in [Stuff::Cover, Stuff::Snow] {
         let lies = maker.mesh.faces.iter_mut().filter(|face| face.material == stuff.place());
         lies.for_each(|face| face.material = stuff.without_snow(race).place());
@@ -61,6 +64,9 @@ fn without_snow(maker: &mut Maker, race: Race) {
 /// `layout` counts for the drills of basalt only.
 fn model(site: &Site, layout: usize) -> &'static Model {
     let drill = usize::from(site.kind == Kind::Drill);
+    if let Kind::Tower { high } = site.kind {
+        return tower::model(site.race, high);
+    }
     match site.race {
         Race::Basalt => &MODELS[drill * (1 + layout)],
         race => &RACES[(race as usize - 1) * 2 + drill],
@@ -68,10 +74,12 @@ fn model(site: &Site, layout: usize) -> &'static Model {
 }
 
 /// A tile that is too small for a house gets it a little smaller. Nothing of the five races hangs over its edge.
-fn size(world: &World, tile: &Tile, layout: usize) -> f64 {
+pub(super) fn size(world: &World, tile: &Tile, layout: usize) -> f64 {
     let (site, coast) = (&world.sites[tile.id], tile.beside.iter().any(|k| world.level(*k) < 0.));
     let model = model(site, layout);
     match (site.race, site.kind) {
+        // No larger than its squad, which stands close before it.
+        (_, Kind::Tower { .. }) => fit(tile, model.reach, 0.75).min(site.size),
         (Race::Basalt, Kind::Drill) => site.size,
         (Race::Basalt, _) => fit(tile, if coast { model.widest } else { model.reach }, 0.85),
         _ => fit(tile, model.reach, 0.75),
@@ -111,12 +119,16 @@ pub(super) fn yard(world: &World, id: usize, layout: usize, only: Only) -> Yard 
         let points: Vec<Point3> = shape.points.iter().map(|p| stand(*p, size)).collect();
         let high = points.iter().map(|p| p[2]).fold(0., f64::max);
         // The light may run under a bridge.
-        let built = shape.stuff != Stuff::Deck && high > 0.3;
+        let built = shape.stuff != Stuff::Deck && high > 0.3 && shape.group == 0;
         built.then(|| (points.iter().map(|p| view(*p)).collect(), high))
     };
+    let turning = tower::swept(model).map(|r| {
+        let corner = |k: i32| f64::from(30 * k).to_radians();
+        ((0..12).map(corner).map(|a| [r * size * cos(a), r * size * sin(a)]).collect(), LOW + 1.)
+    });
     Yard {
         foot: view(stand(*foot.expect("a house has a light"), size)),
-        solids: model.faces.iter().filter_map(solid).collect(),
+        solids: model.faces.iter().filter_map(solid).chain(turning).collect(),
     }
 }
 
@@ -148,22 +160,28 @@ static MODELS: LazyLock<Vec<Model>> = LazyLock::new(|| read(include_str!("../../
 static RACES: LazyLock<Vec<Model>> = LazyLock::new(|| read(include_str!("../../shapes/races.txt")));
 
 #[derive(Default)]
-struct Model {
+pub(super) struct Model {
     /// How far its roofs reach from the middle, and how far all of it, with what leans and lies around.
     reach: f64,
     widest: f64,
     points: Vec<Point3>,
-    faces: Vec<Shape>,
+    /// Which of the points move together, and the number of each such group.
+    pub groups: Vec<(usize, Range<usize>)>,
+    pub faces: Vec<Shape>,
     roofs: Vec<Roofs>,
     lines: Vec<Trace>,
     windows: Vec<(Point3, Point3)>,
 }
 
-struct Shape {
+pub(super) struct Shape {
     stuff: Stuff,
     /// Of the top it belongs to, 0 for a wall.
     number: usize,
-    points: Vec<Point3>,
+    /// Of what moves with it, 0 for what stands.
+    pub group: usize,
+    /// As in [`crate::Face`].
+    shut: bool,
+    pub points: Vec<Point3>,
 }
 
 /// The roofs of one height of a house, as places in [`Model::faces`].
@@ -179,7 +197,7 @@ struct Trace {
 }
 
 /// The head of the file says what its lines mean.
-fn read(text: &str) -> Vec<Model> {
+pub(super) fn read(text: &str) -> Vec<Model> {
     let mut models: Vec<Model> = Vec::new();
     for line in text.lines().filter(|line| !line.starts_with('#')) {
         let words: Vec<&str> = line.split(' ').collect();
@@ -195,10 +213,17 @@ fn read(text: &str) -> Vec<Model> {
                 let point = |three: &[&str]| [units(three[0]), units(three[1]), units(three[2])];
                 model.points = words[1..].chunks(3).map(point).collect();
             }
-            "f" => {
+            "f" | "s" => {
                 let stuff = Stuff::named(words[1]).expect("a material");
                 let number = place(words[2]);
-                model.faces.push(Shape { stuff, number, points: points(&words[3..]) });
+                let first = place(words[3]);
+                let group = model.groups.iter().find(|(_, all)| all.contains(&first)).map_or(0, |g| g.0);
+                let shut = words[0] == "s";
+                model.faces.push(Shape { stuff, number, group, shut, points: points(&words[3..]) });
+            }
+            "g" => {
+                let first = place(words[2]);
+                model.groups.push((place(words[1]), first..first + place(words[3])));
             }
             "r" => model.roofs.push(Roofs {
                 house: place(words[1]),
@@ -206,14 +231,18 @@ fn read(text: &str) -> Vec<Model> {
                 faces: words[3..].iter().map(|word| place(word)).collect(),
             }),
             "l" => {
-                let wall = words[5].split_once(',').map(|(x, y)| [units(x), units(y), 0.]);
+                let mut way = words[5].split(',').map(units);
+                let mut next = || way.next().unwrap_or(0.);
+                let wall = (words[5] != "-").then(|| [next(), next(), next()]);
                 let (colour, glows) = (colour(words[1]).expect("a line has a colour"), words[4] == "glows");
                 // Of basalt a mast is the only black line that belongs to no wall.
                 let mast = colour == Colour::Night && wall.is_none() && words[4] != "paint";
+                let turns = words[4] == "turns";
                 let hide = if mast { 3. } else { units(words[3]) };
                 let below = self::colour(words[2]);
+                let only = Only::Near;
                 let look =
-                    Stroke { colour, below, hide, glows, wall, mast, only: Only::Near, ..Stroke::default() };
+                    Stroke { colour, below, hide, glows, wall, mast, only, turns, ..Stroke::default() };
                 model.lines.push(Trace { look, points: points(&words[6..]) });
             }
             "w" => {
@@ -257,12 +286,12 @@ fn stand([x, y, z]: Point3, size: f64) -> Point3 {
 }
 
 /// Sets a model down on its tile. `seal` is what its owner's roofs carry.
-fn near(maker: &mut Maker, tile: &Tile, model: &Model, size: f64, seal: Stuff) {
+pub(super) fn near(maker: &mut Maker, tile: &Tile, model: &Model, size: f64, seal: Stuff) {
     // Of each top its number and the middle of its first piece, whose light counts for all.
     let mut tops = vec![(0, None); model.faces.iter().map(|f| f.number + 1).max().unwrap_or(1)];
     for shape in &model.faces {
         let (number, mid) = &mut tops[shape.number];
-        let top = Top { mid: *mid, only: Only::Near, ..Top::default() };
+        let top = Top { mid: *mid, only: Only::Near, shut: shape.shut, ..Top::default() };
         if shape.number > 0 && *number == 0 {
             *number = maker.number();
             let share = 1. / shape.points.len() as f64;

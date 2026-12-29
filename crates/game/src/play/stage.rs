@@ -999,6 +999,13 @@ fn one_side(i: usize, [base, drill, _, a, b, c, d]: [usize; 7]) -> String {
     format!("{side} {base} {drill} {a} {b} {c} {d}\nbase {base}\ndrill {drill}\npanels {a} {c} {d}")
 }
 
+/// A tower and a high one, the same with a squad, and a base.
+fn both_towers(i: usize, [base, a, b, c, d, e, f]: [usize; 7]) -> String {
+    let side = ["yellow", "green", "blue"][i % 3];
+    let own = format!("{side} {base} {a} {b} {c} {d} {e} {f}\nbase {base}\ntower {a} {c}\nhigh {b} {e}");
+    format!("{own}\n{side} rank3 {c}\n{side} rank3 {e}")
+}
+
 /// Each side has a base and a drill.
 fn four_sides(_: usize, [a, b, c, d, e, f, g]: [usize; 7]) -> String {
     let last = neighbours(4, g).iter().find(|at| ![a, b, f].contains(at)).expect("a tile further out");
@@ -1080,6 +1087,7 @@ pub(crate) const SCENES: &[Scene] = &[
     ("nearest", nearest),
     ("towers", || towers(1.)),
     ("towers-far", || towers(0.)),
+    ("towers-races", || races(Blanket::Snow, 0.9, both_towers)),
 ];
 
 #[cfg(test)]
