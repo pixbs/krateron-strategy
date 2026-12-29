@@ -521,7 +521,7 @@ fn flat_signs(picture: &mut Picture) {
 }
 
 /// The signs of keys and words, shown in [`flat_signs`].
-const FLAT: [&str; 27] = [
+const FLAT: [&str; 28] = [
     "key-rank-1",
     "key-rank-2",
     "key-rank-3",
@@ -543,6 +543,7 @@ const FLAT: [&str; 27] = [
     "hard",
     "map",
     "galaxies",
+    "galaxy",
     "back",
     "next",
     "sound",
