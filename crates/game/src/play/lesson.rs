@@ -351,9 +351,10 @@ impl Lessons {
         scene.is_some_and(|scene| now.scene.step(seconds, scene, still))
     }
 
-    /// Seconds until its next picture.
-    pub fn next(&self) -> Option<f64> {
-        self.now.as_ref()?.scene.next()
+    /// Seconds until its next picture. Without a place for the scene there is none.
+    pub fn next(&self, zones: &Zones, low: i32) -> Option<f64> {
+        let now = self.now.as_ref()?;
+        laid(now.lesson, zones, low).scene.and_then(|_| now.scene.next())
     }
 
     pub fn draw(&self, picture: &mut Picture, zones: &Zones, low: i32) {
@@ -502,6 +503,15 @@ mod tests {
             (33, skill(Skill::Panels)),
         ];
         assert_eq!(came, expected);
+    }
+
+    /// A tablet has no room for the scene, and what nobody sees asks for no picture.
+    #[test]
+    fn a_lesson_without_its_scene_comes_to_rest() {
+        let tablet = Screen { width: 1640, height: 2360, density: 2.0, covered: [24.0, 0.0, 20.0, 0.0] };
+        let table = Table::on(tablet, None, Play::start(31, false));
+        assert_eq!(read(&table), Some(Lesson::Land));
+        assert!(laid(Lesson::Land, &Zones::new(&tablet), 300).scene.is_none());
     }
 
     #[test]
