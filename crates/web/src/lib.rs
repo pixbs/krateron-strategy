@@ -66,6 +66,22 @@ pub extern "C" fn song_length() -> usize {
     SONG.with_borrow(Vec::len)
 }
 
+/// The game speaks the first of the languages in the buffer that it knows, from now on: `uk-UA,en`.
+#[unsafe(no_mangle)]
+pub extern "C" fn language() {
+    let wanted = TEXT.with_borrow(|buffer| String::from_utf8_lossy(buffer).into_owned());
+    SHELL.with_borrow_mut(|shell| match shell {
+        Some(shell) => shell.game.speak(&wanted),
+        None => drop(game::speak(&wanted)),
+    });
+}
+
+/// Three lines about the game: its language, its name and what it is.
+#[unsafe(no_mangle)]
+pub extern "C" fn about() -> *const u8 {
+    hand_over(game::about().join("\n"))
+}
+
 /// Starts the game with the saved text in the buffer.
 #[unsafe(no_mangle)]
 pub extern "C" fn start() {

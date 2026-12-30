@@ -1,5 +1,5 @@
-//! Reads the words: a wrong line stops the build. Writes the list of all names, so that code that asks for a word
-//! that is not there does not build either.
+//! Reads the words: a wrong line stops the build. Writes the list of all languages, and that of all names,
+//! so that code that asks for a word that is not there does not build either.
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::PathBuf;
@@ -22,13 +22,18 @@ fn main() {
         println!("cargo::error=crates/game/words/{file}.txt:{line}: {why}");
         process::exit(1)
     };
+    // `en-story` is English too.
+    let language = |file: &str| file[..2].to_owned();
+    let mut texts: BTreeMap<String, String> = BTreeMap::new();
+    for (file, _) in &files {
+        let path = folder.join(format!("{file}.txt"));
+        *texts.entry(language(file)).or_default() += &format!("include_str!({path:?}), ");
+    }
     let read = files.iter().map(|(file, text)| {
         let lines = read::read(text).unwrap_or_else(|why| wrong(file, why));
         (file.as_str(), lines)
     });
     let files: Vec<_> = read.collect();
-    // `en-story` is English too.
-    let language = |file: &str| file[..2].to_owned();
     let english = files.iter().filter(|(file, _)| language(file) == "en");
     let mut names: BTreeMap<String, BTreeSet<String>> = english
         .flat_map(|(_, lines)| lines)
@@ -45,7 +50,11 @@ fn main() {
     let names: Vec<_> =
         names.iter().map(|(name, places)| (name, places.iter().collect::<Vec<_>>())).collect();
     let list = names.iter().map(|(name, places)| format!("    ({name:?}, &{places:?}),\n"));
-    let list = format!("&[\n{}]", list.collect::<String>());
-    fs::write(format!("{}/names.rs", env::var("OUT_DIR").expect("cargo says where")), list)
-        .expect("the list can be written");
+    let texts = texts.iter().map(|(language, texts)| format!("    ({language:?}, &[{texts}]),\n"));
+    let out = env::var("OUT_DIR").expect("cargo says where");
+    let write = |file: &str, list: String| {
+        fs::write(format!("{out}/{file}"), format!("&[\n{list}]")).expect("the list can be written");
+    };
+    write("names.rs", list.collect());
+    write("languages.rs", texts.collect());
 }

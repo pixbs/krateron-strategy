@@ -63,8 +63,21 @@ planet.47.start.2.ring: Everybody can see you, Hood. You are the only one who wh
 - Several things in a row: `words::list`. Several sentences: `words::sentences`.
 - A name that is not there, or a place that is not given, does not build. A wrong line stops the build with its file and number.
 
+## Which language
+
+The game takes the first language of the system that it has, else English. There is no switch in it, and a save knows nothing of the language.
+
+| Where | Who chooses |
+|---|---|
+| Web | the languages of the browser. `?lang=uk` shows one, `?scene=map&lang=uk` too |
+| iPhone | Settings, the app, Language: among those of `CFBundleLocalizations` in `shell/ios/project.yml` |
+| Android | from 13 on Settings, the app, Language: among those of `shell/android/src/main/res/xml/languages.xml`. Before that the language of the phone |
+
+Only the two letters count: `es-MX` is `es`, `pt-PT` is `pt`. When it changes, the place on the screen is opened anew and a match goes on from its last command.
+
 ## A new language
 
 1. Copy `en.txt` to its two letters, `de.txt`, and `en-story.txt` to `de-story.txt`. Translate the texts, add or take away lines with cases.
 2. Counts it in another way than English? One line in `form`, `crates/game/src/words/read.rs`.
-3. `cargo x check`.
+3. Name it on both phones, sorted: in the two files above. Portuguese is `pt-BR` there.
+4. `cargo x check`, then `cargo x look <scene> <screen> de`.

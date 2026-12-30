@@ -26,6 +26,11 @@ extern "C" fn game_text_length() -> usize {
 }
 
 #[unsafe(no_mangle)]
+extern "C" fn game_language() {
+    crate::language();
+}
+
+#[unsafe(no_mangle)]
 extern "C" fn game_start() {
     crate::start();
 }

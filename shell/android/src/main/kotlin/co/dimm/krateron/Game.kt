@@ -8,8 +8,14 @@ object Game {
         System.loadLibrary("phone")
     }
 
-    /** Room for [length] bytes of text, for [start] and [startScene]. */
+    /** Room for [length] bytes of text, for [language], [start] and [startScene]. */
     external fun text(length: Int): ByteBuffer
+
+    /** The game speaks the first of the written languages that it knows, from now on: `uk-UA,en`. */
+    external fun language()
+
+    /** Three lines about the game: its language, its name and what it is. */
+    external fun about(): ByteBuffer
     external fun start()
     external fun startScene(): Boolean
 

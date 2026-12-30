@@ -37,6 +37,17 @@ extern "system" fn Java_co_dimm_krateron_Game_text(env: Env, _: Object, length: 
 }
 
 #[unsafe(no_mangle)]
+extern "system" fn Java_co_dimm_krateron_Game_language(_: Env, _: Object) {
+    crate::language();
+}
+
+/// Three lines about the game: its language, its name and what it is.
+#[unsafe(no_mangle)]
+extern "system" fn Java_co_dimm_krateron_Game_about(env: Env, _: Object) -> Object {
+    lend_text(env, game::about().join("\n").into_bytes())
+}
+
+#[unsafe(no_mangle)]
 extern "system" fn Java_co_dimm_krateron_Game_start(_: Env, _: Object) {
     crate::start();
 }

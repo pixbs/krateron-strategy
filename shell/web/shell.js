@@ -18,6 +18,17 @@ const write = (text) => {
 const kept = () => { try { return localStorage.getItem(KEEP) ?? '' } catch { return '' } }
 const keep = (text) => { try { localStorage.setItem(KEEP, text) } catch {} }
 
+/** The game and the page in the first language of the browser that the game knows, `?lang=uk` to look at one. */
+function speak() {
+  write(options.get('lang') ?? navigator.languages.join())
+  game.language()
+  const [language, name, text] = read(game.about()).split('\n')
+  document.documentElement.lang = language
+  document.title = canvas.ariaLabel = name
+  document.querySelector('meta[name=description]').content = text
+}
+speak()
+
 write(options.get('scene') ?? '')
 const scene = options.has('scene') && game.start_scene()
 if (!scene) { write(kept()); game.start() }
@@ -85,6 +96,7 @@ canvas.addEventListener('keydown', (event) => {
 const calm = matchMedia('(prefers-reduced-motion: reduce)'), slow = () => { game.still(calm.matches); wake() }
 calm.addEventListener('change', slow)
 document.addEventListener('visibilitychange', () => { game.away(document.hidden); wake() })
+addEventListener('languagechange', () => { speak(); wake() })
 addEventListener('resize', measure)
 slow()
 measure()
