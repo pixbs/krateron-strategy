@@ -29,6 +29,7 @@ pub(crate) type Scene = (&'static str, fn() -> Box<dyn Place>);
 const PARTS: &[Scene] = &[
     ("palette", || Box::new(Still(palette))),
     ("letters", || Box::new(Still(letters))),
+    ("letters-lines", || Box::new(Still(letters_lines))),
     ("signs", || Box::new(Still(flat_signs))),
     ("keys", || Box::new(Still(keys))),
     ("store", || Box::new(Still(stores))),
@@ -363,6 +364,26 @@ fn letters(picture: &mut Picture) {
         y = rows(picture, sheet, gap, y) + 8;
     }
     looks(picture, y);
+}
+
+/// Straight and round letters, each letter between two of them, and pairs that leave a hole.
+const LINES: [&str; 4] = [
+    "HHOHOO nnonoo",
+    "naobncodneofn ngohniojnkoln nmopnqorn nsotnuovn nwoxnyozn",
+    "HAOBHCODHEOFH HGOIHJOKHLOMH HNOPHQORH HSOTHUOVH HWOXHYOZH",
+    "r. ra Ta f. LT AV",
+];
+
+fn letters_lines(picture: &mut Picture) {
+    let mut y = 8;
+    for big in [false, true] {
+        for text in LINES {
+            let (step, rows) = (text::line_height(big), text::split(text, picture.width as i32 - 8, big));
+            text::first(picture, &rows, usize::MAX, [4, y, step], big, Tone::Night);
+            y += rows.len() as i32 * step;
+        }
+        y += 8;
+    }
 }
 
 /// All sprites of a sheet but the flat ones side by side, in as many rows as the picture asks for. Gives the next free row.
