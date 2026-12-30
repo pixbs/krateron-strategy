@@ -1,9 +1,10 @@
-# One tag brings one version everywhere: web, TestFlight, GitHub. AGENTS.md, "Versions", says when.
+# One tag brings one version everywhere: web, TestFlight, Google Play, GitHub. AGENTS.md, "Versions", says when.
 #   Tag v*: all of it.
-#   By hand on main: phone builds, and a build for the testers. No web, no release.
+#   By hand on main: phone builds, and a build for the testers of TestFlight. Google Play only checks. No web, no release.
 # A person or an agent pushes the tag: a tag pushed with the token of a workflow starts nothing.
 # The upload to TestFlight needs a key of App Store Connect, in three secrets. Without them it is left out:
 #   gh secret set ASC_KEY < AuthKey_....p8, then ASC_KEY_ID and ASC_ISSUER_ID
+# Google Play needs no key, Google trusts this workflow: docs/google-play.md. Without the two variables it is left out.
 name: release
 
 on:
@@ -52,6 +53,10 @@ jobs:
         run: |
           passed="$(gh api "repos/$GITHUB_REPOSITORY/commits/$(git rev-parse HEAD)/check-runs?check_name=ci" --jq '.check_runs[0].conclusion')"
           [ "$passed" = success ] || { echo "::error::ci on this commit: ${passed:-has not run or not ended}"; exit 1; }
+
+      - name: What is new is written
+        if: github.ref_type == 'tag'
+        run: node scripts/stores/play.mjs news "${GITHUB_REF_NAME#v}"
 
       - name: The milestone is done
         id: milestone
@@ -193,10 +198,59 @@ jobs:
             -allowProvisioningUpdates -authenticationKeyPath "$RUNNER_TEMP/key.p8" \
             -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER"
 
+  # On a tag into the closed test. By hand Google says whether it would take it, and nothing changes there.
+  play:
+    needs: [allowed, testflight]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      actions: read
+      contents: read
+      id-token: write # says to Google which workflow of which repository this is
+    env:
+      READY: ${{ vars.PLAY_PROVIDER != '' && vars.PLAY_ACCOUNT != '' }}
+    steps:
+      - name: Not connected
+        if: env.READY != 'true'
+        run: echo "::warning::Nothing goes to Google Play without PLAY_PROVIDER and PLAY_ACCOUNT"
+
+      - name: Check out
+        if: env.READY == 'true'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0 # the build number is the count of commits
+
+      - name: Fetch the bundle
+        if: env.READY == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh run download "$GITHUB_RUN_ID" --name google-play
+
+      - name: Ask Google for a token
+        if: env.READY == 'true'
+        id: google
+        uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77 # v3.1.0
+        with:
+          workload_identity_provider: ${{ vars.PLAY_PROVIDER }}
+          service_account: ${{ vars.PLAY_ACCOUNT }}
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/androidpublisher
+          access_token_lifetime: 600s
+          create_credentials_file: false
+
+      - name: Google Play
+        if: env.READY == 'true'
+        env:
+          GOOGLE_TOKEN: ${{ steps.google.outputs.access_token }}
+          NAME: ${{ needs.allowed.outputs.title || 'main' }}
+          SEND: ${{ github.ref_type == 'tag' && '--send' || '' }}
+        run: node scripts/stores/play.mjs krateron-release.aab "$(git rev-list --count HEAD)" "$NAME" $SEND
+
   # The last one, for what is public here cannot be changed any more.
   release:
     if: github.ref_type == 'tag'
-    needs: [allowed, web, testflight]
+    needs: [allowed, web, testflight, play]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:

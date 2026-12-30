@@ -1,0 +1,15 @@
+Strategia a turni su un piccolo pianeta. Prendi terra, minerale e basi.
+
+Ogni partita è un piccolo pianeta, e tutta la sua terra è da prendere.
+
+Le tue unità avanzano su nuove caselle, e quelle caselle sono tue. Terra e pannelli danno energia, basi e trivelle danno minerale. Col minerale compri unità, l'energia le tiene accese. Se spendi troppo, un'unità si spegne.
+
+- Sei galassie con 21 pianeti. I primi sono piccoli e insegnano una cosa alla volta.
+- Sei popoli, ognuno con i suoi edifici, le sue unità e il suo pianeta.
+- Sette personaggi con qualcosa da dire, da Anello, la tua guida, a una macchina bloccata in un ciclo.
+- Dieci abilità. Un pianeta vinto può dartene una per sempre.
+- Gioco libero: ogni volta un pianeta nuovo. Con il suo numero un amico gioca sullo stesso.
+- “Annulla” cancella tutto quello che hai fatto nel turno.
+- Un punteggio per ogni pianeta, e una modalità difficile per quelli che conosci già.
+
+Niente pubblicità, niente acquisti, niente account. Il gioco non va mai online.

@@ -1,0 +1,15 @@
+Turn-based strategy on a small planet. Claim land, drill ore, take their bases.
+
+Every match is one small planet, and all of it is land to take.
+
+Your squads step onto new tiles, and the tiles are yours. Land and panels give energy, bases and drills give ore. Ore buys units, energy keeps them lit. Spend too much, and a squad goes dark.
+
+- Six galaxies with 21 planets. The first ones are small and teach one thing at a time.
+- Six races, each with buildings, squads and a planet of its own.
+- Seven figures with something to say, from Ring, your guide, to a machine stuck in a loop.
+- Ten skills. A planet you win can give you one for good.
+- Free play: a new planet every time. Its number gives a friend the same one.
+- Undo takes back everything in your turn.
+- A score for every planet, and a hard mode for those you know.
+
+No ads, no purchases, no account. It never goes online.

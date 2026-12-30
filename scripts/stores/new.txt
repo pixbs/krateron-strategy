@@ -1,0 +1,18 @@
+# What is new in a version, for the stores, 500 letters at most in each language. A version needs its own before its tag:
+# release.yml stops without it.
+version: 1.3.0
+en: The first test on Google Play. Tell us where you got stuck, what was unclear, and how the game runs on your phone.
+de: Der erste Test auf Google Play. Sag uns, wo du hängen geblieben bist, was unklar war und wie das Spiel auf deinem Handy läuft.
+es: La primera prueba en Google Play. Cuéntanos dónde te atascaste, qué no quedó claro y cómo va el juego en tu teléfono.
+fr: Le premier test sur Google Play. Dis-nous où tu as bloqué, ce qui n’était pas clair et comment le jeu tourne sur ton téléphone.
+id: Uji coba pertama di Google Play. Beri tahu kami di mana kamu tersendat, apa yang kurang jelas, dan bagaimana game ini berjalan di ponselmu.
+it: Il primo test su Google Play. Dicci dove hai avuto difficoltà, cosa non era chiaro e come gira il gioco sul tuo telefono.
+ja: Google Playでの最初のテストです。つまずいたところ、わかりにくかったところ、お使いのスマホでの動作を教えてください。
+ko: Google Play에서 하는 첫 테스트입니다. 어디서 막혔는지, 무엇이 헷갈렸는지, 휴대폰에서 게임이 잘 돌아가는지 알려 주세요.
+pl: Pierwszy test w Google Play. Napisz nam, co sprawiło ci trudność, co było niejasne i jak gra działa na twoim telefonie.
+pt: O primeiro teste no Google Play. Conte onde você travou, o que não ficou claro e como o jogo roda no seu celular.
+ru: Первый тест в Google Play. Напиши нам, где было трудно, что было непонятно и как игра работает на твоём телефоне.
+tr: Google Play’deki ilk test. Nerede takıldığını, neyin anlaşılmadığını ve oyunun telefonunda nasıl çalıştığını bize yaz.
+uk: Перший тест у Google Play. Напиши нам, де було важко, що було незрозуміло і як гра працює на твоєму телефоні.
+zh-Hans: 这是在Google Play上的第一次测试。请告诉我们：你在哪里卡住了，哪里不清楚，游戏在你的手机上运行得怎么样。
+zh-Hant: 這是在Google Play上的第一次測試。請告訴我們：你在哪裡卡住了，哪裡不清楚，遊戲在你的手機上跑得如何。

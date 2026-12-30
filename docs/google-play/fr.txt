@@ -1,0 +1,15 @@
+Stratégie au tour par tour sur une petite planète : terrain, minerai et bases.
+
+Chaque partie est une petite planète, et tout son terrain est à prendre.
+
+Tes unités avancent sur de nouvelles cases, et ces cases sont à toi. Le terrain et les panneaux donnent de l’énergie, les bases et les foreuses donnent du minerai. Le minerai achète des unités, l’énergie les garde allumées. Si tu dépenses trop, une unité s’éteint.
+
+- Six galaxies et 21 planètes. Les premières sont petites et ne t’apprennent qu’une chose à la fois.
+- Six peuples, chacun avec ses bâtiments, ses unités et sa planète.
+- Sept personnages qui ont quelque chose à dire, de Ring, ton guide, à une machine coincée dans une boucle.
+- Dix talents. Une planète gagnée peut t’en donner un pour de bon.
+- Jeu libre : une nouvelle planète à chaque fois. Avec son numéro, un ami joue la même.
+- « Annuler » efface tout ce que tu as fait pendant ton tour.
+- Un score pour chaque planète, et un mode difficile pour celles que tu connais.
+
+Ni pub, ni achats, ni compte. Le jeu ne va jamais en ligne.
