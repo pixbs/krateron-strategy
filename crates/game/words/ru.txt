@@ -63,7 +63,7 @@ key.language: Язык
 key.guide: Справка
 key.title: Krateron
 key.play: Играть
-key.free: Свободная игра
+key.free: Вольная игра
 key.galaxies: Галактики
 key.page-before: Раньше
 key.next-page: Дальше
@@ -398,14 +398,14 @@ skill.you-have: У тебя {ore}.
 skill.learn-first: Сначала изучи: {skill}.
 skill.win-planet: Награда за планету «{planet}».
 
-gift.free: Свободная игра
+gift.free: Вольная игра
 gift.size-6: Размер 6
 gift.rivals-3: 3 соперника
 gift.sharp: Хитрость
 gift-text.free: Планеты без имени.
-gift-text.size-6: Размер 6 в свободной игре.
-gift-text.rivals-3: Третий соперник в свободной игре.
-gift-text.sharp: Самые хитрые соперники в свободной игре.
+gift-text.size-6: Размер 6 в вольной игре.
+gift-text.rivals-3: Третий соперник в вольной игре.
+gift-text.sharp: Самые хитрые соперники в вольной игре.
 
 # THE END. «Сад за тобой»: the planet is yours, whatever its name is.
 end.name: {planet}:|{side}
