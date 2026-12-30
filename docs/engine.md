@@ -20,7 +20,7 @@ The first planet was a web page, `art/planet-js`, plain JavaScript with WebGL2. 
 | `raster`, `solid` | Triangles; which face each pixel shows; needles, figures of a squad |
 | `shadow`, `look` | The view of the sun; the tone of each face that is seen |
 | `steps`, `lines` | Tones, ink, finish, air, night; the thin grid of tiles, lines, windows, the heads of figures |
-| `home` | What a planet is like: its eight tones, its ground, its sky. `Home::of` finds it by the races that meet there |
+| `home` | What a planet is like: its eight tones, its ground, its sky. `Home::of` finds it by the races of the rivals |
 | `maths` | Own `sin`, `cos`, `power`, `hash`: those of the system differ from machine to machine |
 
 ## The builders, one issue each

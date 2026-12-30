@@ -210,7 +210,7 @@ Tried with all four in one colour on 54 tiles, n = 4: each can be told apart ([p
 
 ## The six races
 
-Shape and tone say which race it is, colour only whose. What a race means in the game: `docs/play.md`, "A race".
+Shape and tone say which race it is, colour only whose. A side can have the buildings of one race and the units of another: `Look` in `crates/planet/src/build/world.rs`. What a race means in the game: `docs/play.md`, "A race".
 
 | Race | Base | Drill | Panels |
 |---|---|---|---|
@@ -259,7 +259,7 @@ How they look, and why: `art/source/home-planets/README.md`. Scenes: `home-shell
 - A field ends before the border of its land. The border stays in sight.
 - A base is higher than the drill of its race.
 
-Scenes: `races`, `races-far`, `races-sides`, `races-bare`, `fields`, `fields-far`, `towers-races`, `squads-races`, `squads-races-far`, and as strips of moments `squads-races-run`, `squads-races-strike`, `squads-races-wind`.
+Scenes: `races`, `races-far`, `races-sides`, `races-bare`, `races-mixed`, `races-mixed-far`, `fields`, `fields-far`, `towers-races`, `squads-races`, `squads-races-far`, and as strips of moments `squads-races-run`, `squads-races-strike`, `squads-races-wind`.
 
 ## Screens
 

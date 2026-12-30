@@ -79,22 +79,28 @@ fn the_heads_of_a_squad_are_whole_on_every_camera() {
     const FRAME: Frame = Frame { width: 260, height: 563, above: 0., below: 0., point: 2. };
     let tiles = open(4).tiles;
     let front = tiles.iter().max_by(|a, b| a.ground.up[2].total_cmp(&b.ground.up[2])).unwrap().id;
-    let mut globes = [Pose::Ready, Pose::Out { done: false, picture: 2 }].map(|pose| {
-        let mut stands = vec![Stand { kind: Kind::Empty, side: 0, unit: None }; 162];
-        stands[front] = Stand { kind: Kind::Empty, side: 1, unit: Some(Unit { rank: 3, pose }) };
-        Globe::of(4, stands, Looks::default())
-    });
-    // none of the three stands before another here
-    for (lon, lat) in [(0., 0.), (-25., 0.), (25., 0.), (0., -25.), (0., 20.)] {
-        for zoom in [0., 0.5, 1.] {
-            let view = View { lon, lat, zoom };
-            let [ready, fallen] = globes.each_mut().map(|globe| globe.paint(view, FRAME, 0., false, true));
-            // nothing but the heads differs, and no pixel of a fallen one has a tone of the other
-            let head = ready.tones.iter().zip(&fallen.tones).filter(|(a, b)| a != b).count();
-            // 12 pixels wide from far away as from near
-            let disc = 112;
-            // where the line of the realm passes behind one it has an edge
-            assert!((3 * disc..3 * (disc + 5)).contains(&head), "from {lon} {lat}, zoom {zoom}: {head}");
+    for (name, race) in Race::ALL {
+        let mut globes = [Pose::Ready, Pose::Out { done: false, picture: 2 }].map(|pose| {
+            let mut stands = vec![Stand { kind: Kind::Empty, side: 0, unit: None }; 162];
+            stands[front] = Stand { kind: Kind::Empty, side: 1, unit: Some(Unit { rank: 3, pose }) };
+            Globe::of(4, stands, [race; 4])
+        });
+        // none of the three stands before another here
+        for (lon, lat) in [(0., 0.), (-25., 0.), (25., 0.), (0., -25.), (0., 20.)] {
+            for zoom in [0., 0.5, 1.] {
+                let view = View { lon, lat, zoom };
+                let [ready, fallen] =
+                    globes.each_mut().map(|globe| globe.paint(view, FRAME, 0., false, true));
+                // nothing but the heads differs, and no pixel of a fallen one has a tone of the other
+                let head = ready.tones.iter().zip(&fallen.tones).filter(|(a, b)| a != b).count();
+                // 12 pixels wide from far away as from near
+                let disc = 112;
+                // where the line of the realm passes behind one it has an edge
+                assert!(
+                    (3 * disc..3 * (disc + 6)).contains(&head),
+                    "{name} from {lon} {lat}, zoom {zoom}: {head}"
+                );
+            }
         }
     }
 }
@@ -274,15 +280,17 @@ fn no_figure_stands_in_a_wall() {
 /// Where the turns of the skin are too close he stands on them.
 #[test]
 fn nobody_sinks_into_the_skin_of_a_grove() {
-    sinks(Home::Pearl, Race::Shell);
+    Dress::ALL.into_iter().for_each(|(_, units)| sinks(Home::Pearl, Look { buildings: Race::Shell, units }));
 }
 
 #[test]
 fn a_squad_stands_on_the_rock() {
-    sinks(Home::Sand, Race::Fortress);
+    Dress::ALL
+        .into_iter()
+        .for_each(|(_, units)| sinks(Home::Sand, Look { buildings: Race::Fortress, units }));
 }
 
-fn sinks(home: Home, race: Race) {
+fn sinks(home: Home, look: Look) {
     let tiles = sphere(4);
     let mut wood = vec![40];
     for rank in [1, 3, 1, 3, 1, 3] {
@@ -292,7 +300,7 @@ fn sinks(home: Home, race: Race) {
             false => Stand { kind: Kind::Empty, side: 0, unit: None },
         };
         let stands: Vec<Stand> = (0..tiles.len()).map(stand).collect();
-        let mut world = World { home, ..World::of(4, &stands, [race; 4]) };
+        let mut world = World { home, ..World::of(4, &stands, [look; 4]) };
         let (mut grove, mut top) = (Maker::default(), Maker::default());
         spires::spires(&world, &mut grove);
         settle(&mut world, &grove.mesh);
@@ -306,7 +314,8 @@ fn sinks(home: Home, race: Race) {
             let points: Vec<&Point3> = figures[*id].iter().flatten().filter(|p| p[2] > 0.3).collect();
             let inside = points.iter().filter(|p| skin[*id].iter().any(|face| covers(face, ***p))).count();
             let share = inside as f64 / points.len() as f64;
-            assert!(share < 0.05, "tile {id} of {}, rank {rank}: {share:.3}", wood.len());
+            // the round body of the saucer is the widest
+            assert!(share < 0.065, "{:?}, tile {id} of {}, rank {rank}: {share:.3}", look.units, wood.len());
         }
         if rank == 3 {
             wood = wood.iter().flat_map(|id| [&tiles[*id].beside[..], &[*id]].concat()).collect();
