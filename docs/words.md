@@ -77,10 +77,43 @@ planet.47.start.2.ring: Everybody can see you, Hood. You are the only one who wh
 
 All fifteen languages, in the pull request that brings the English line.
 
-1. Write it in each from its meaning, not word for word.
-2. Japanese, Korean, Chinese: a character that is new comes from `art/source/letters/characters.py`, `docs/letters.md`.
-3. Somebody who did not write it reads each language once.
-4. `cargo x words` says `whole` for each.
+1. Read the `#` above the English line, and what the language has decided: below.
+2. Write it in each from its meaning, not word for word.
+3. Japanese, Korean, Chinese: a character that is new comes from `art/source/letters/characters.py`, `docs/letters.md`.
+4. Somebody who did not write it reads each language once, without the English beside it. Does it say what the `#` says?
+5. `cargo x words` says `whole` for each.
+
+### What a language decides first
+
+As comments at the head of `<k>.txt`, before another word is written. Who writes later keeps to it. The world they come from: `docs/story.md`.
+
+| What | Rule |
+|---|---|
+| Ring, Hood | the everyday word for what the figure looks like: a ring, a hood. Not one that first means something else |
+| Machine, Officer, Lady, Commander | the everyday word for the role |
+| The six galaxies | kinds of rock: the everyday name of that rock, all six the same way |
+| base, panels, drill, tower, spires, unit, rank, ore, energy, skill | one word each, in the game and in the stores |
+| spires | pointed wild rock that grows. Not plain rocks, not a word from a cave |
+| eat, feed, go dark | the picture, where an adult can say it. Else the plain verb. One choice for the language |
+| `key.again`, `skill.again` | two words: the planet once more, a unit moves once more |
+| sharp | how cleverly the rivals play, not how strong their units are |
+| "you" | who says which form to whom. Japanese, Korean: the level of each figure |
+
+### The blind reading
+
+How one finds out that a language sounds right. For a whole language, or after many new lines. The reader has only that language: no English, no docs.
+
+1. He gets all talks in the order of the game, each with the name of who speaks, and the pictures of six scenes: `talk`, `lost`, `skills`, `map`, `loss`, `guide`.
+2. He answers in English:
+   - each of the six figures: what is it, how does it talk, how does it stand to "you"? One line each
+   - each of the 21 planets: why do I fight here, and what is the joke? One sentence
+   - every line read twice to understand, or that nobody would say: its name
+   - every name and word for a thing: what do you see?
+   - who is formal with whom
+3. The writer holds the answers against `docs/story.md` and the `#` of the English lines. Each difference is a fault of the language, or of those texts.
+4. Good when all six figures are told right, the joke of 19 planets is retold right and the others are named as lost, every name is seen right, and no marked line is left without a change or a reason.
+5. One round of mending, then a fresh reader: the first one knows too much.
+6. A reader of the same make as the writer shares his blind spots. The pull request says which languages somebody has read who grew up with them.
 
 ## In the code
 
