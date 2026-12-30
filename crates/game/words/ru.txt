@@ -162,7 +162,7 @@ unit.tower-stops: Башня его остановит.
 unit.eats: Ест 2 энергии и 1 руду.
 unit.raising: Повышение займёт его ход.
 unit.raised: Повышение заняло его ход. Он снова пойдёт на следующем.
-unit.done: В этом ходу он уже сходил.
+unit.done: На этом ходу он уже сходил.
 
 buy.rank-2: Берёт {what}.
 buy.rank-3: Берёт {what}. Ест 1 руду за ход.
@@ -179,8 +179,8 @@ taken.only: Нужен ранг {rank}.
 taken.only thing=base: Нужен ранг {rank}. Четверть её руды твоя.
 taken.none-here: Нужен ранг {rank}. Здесь у тебя такого нет.
 taken.never: Никому не взять, пока у высокой башни есть энергия.
-yours.done units=1: Твой в этом ходу уже сходил.
-yours.done: Твои в этом ходу уже сходили.
+yours.done units=1: Твой на этом ходу уже сходил.
+yours.done: Твои на этом ходу уже сходили.
 yours.far units=1: Твой слишком далеко.
 yours.far: Твои слишком далеко.
 
@@ -227,11 +227,13 @@ turn.theirs: Сейчас ходят они.
 climbs.name: Цены растут
 climbs.text: Следующий {thing} стоит {price} руды. Каждый твой добавляет 1.
 climbs.text thing=panels: Следующие {thing} стоят {price} руды. Каждые твои добавляют 1.
+climbs.text thing=tower: Следующая {thing} стоит {price} руды. Каждая твоя добавляет 1.
+climbs.text thing=high-tower: Следующая {thing} стоит {price} руды. Каждая твоя добавляет 1.
 starves.name: Мало энергии
 starves.text units=one: {units} отряд погаснет в конце этого хода.
 starves.text units=few: {units} отряда погаснут в конце этого хода.
 starves.text: {units} отрядов погаснут в конце этого хода.
-wins.name turns=1: {side} победят через ход
+wins.name turns=1: {side} победят на следующем ходу
 wins.name turns=one: {side} победят через {turns} ход
 wins.name turns=few: {side} победят через {turns} хода
 wins.name: {side} победят через {turns} ходов
@@ -326,24 +328,24 @@ since.took thing=land: {side}, ранг {rank}, взяли твою землю.
 since.took thing=base: {side}, ранг {rank}, взяли твою базу.
 since.took thing=tower: {side}, ранг {rank}, взяли твою башню.
 since.took thing=high-tower: {side}, ранг {rank}, взяли твою высокую башню.
-since.took-unit: {side}, ранг {rank}, взяли твой ранг {lost}.
-since.took-both: {side}, ранг {rank}, взяли твой ранг {lost} и {thing}.
-since.took-both thing=land: {side}, ранг {rank}, взяли твой ранг {lost} и землю.
-since.took-both thing=base: {side}, ранг {rank}, взяли твой ранг {lost} и базу.
-since.took-both thing=tower: {side}, ранг {rank}, взяли твой ранг {lost} и башню.
-since.took-both thing=high-tower: {side}, ранг {rank}, взяли твой ранг {lost} и высокую башню.
+since.took-unit: {side}, ранг {rank}, взяли твой отряд ранга {lost}.
+since.took-both: {side}, ранг {rank}, взяли твой отряд ранга {lost} и {thing}.
+since.took-both thing=land: {side}, ранг {rank}, взяли твой отряд ранга {lost} и землю.
+since.took-both thing=base: {side}, ранг {rank}, взяли твой отряд ранга {lost} и базу.
+since.took-both thing=tower: {side}, ранг {rank}, взяли твой отряд ранга {lost} и башню.
+since.took-both thing=high-tower: {side}, ранг {rank}, взяли твой отряд ранга {lost} и высокую башню.
 since.it-took: Он взял твой {thing}.
 since.it-took thing=panels: Он взял твои {thing}.
 since.it-took thing=land: Он взял твою землю.
 since.it-took thing=base: Он взял твою базу.
 since.it-took thing=tower: Он взял твою башню.
 since.it-took thing=high-tower: Он взял твою высокую башню.
-since.it-took-unit: Он взял твой ранг {lost}.
-since.it-took-both: Он взял твой ранг {lost} и {thing}.
-since.it-took-both thing=land: Он взял твой ранг {lost} и землю.
-since.it-took-both thing=base: Он взял твой ранг {lost} и базу.
-since.it-took-both thing=tower: Он взял твой ранг {lost} и башню.
-since.it-took-both thing=high-tower: Он взял твой ранг {lost} и высокую башню.
+since.it-took-unit: Он взял твой отряд ранга {lost}.
+since.it-took-both: Он взял твой отряд ранга {lost} и {thing}.
+since.it-took-both thing=land: Он взял твой отряд ранга {lost} и землю.
+since.it-took-both thing=base: Он взял твой отряд ранга {lost} и базу.
+since.it-took-both thing=tower: Он взял твой отряд ранга {lost} и башню.
+since.it-took-both thing=high-tower: Он взял твой отряд ранга {lost} и высокую башню.
 since.base: Твоя база пала. Новая стоит здесь.
 since.dark: Твоему отряду не хватило энергии.
 since.cut-off: Твой отряд отрезали, и для базы не было места.
@@ -367,7 +369,7 @@ lesson.drill: Делает из 3 энергии 2 руды за ход. Пос�
 lesson.tower: Не пускает ранги 1 и 2 сюда и рядом.
 lesson.high-tower: Надстрой башню. Она не пускает никого и ест 3 энергии за ход.
 lesson.harvest: За шпили дают 2 руды. Отправь туда отряд.
-lesson.crossing: Отряды шагают через одну клетку воды. Попробуй на тот берег.
+lesson.crossing: Отряды перешагивают одну клетку воды. Переберись на тот берег.
 lesson.again: Отряд уже сходил, но за 3 энергии пойдёт ещё раз.
 lesson.deep-drill: Твои буры дают 3 руды вместо 2. Закончи ход.
 
@@ -386,7 +388,7 @@ skill.high-tower: Высокая башня
 skill-text.rank-2: Повысь отряд. Он берёт ранг 1, буры и базы.
 skill-text.rank-3: Берёт всё и ест 1 руду за ход.
 skill-text.panels: Построй панели. Они дают 2 энергии за ход.
-skill-text.crossing: Отряды шагают через одну клетку воды.
+skill-text.crossing: Отряды перешагивают одну клетку воды.
 skill-text.again: Отряд ходит ещё раз за 3 энергии.
 skill-text.drill: Построй бур. Он делает из 3 энергии 2 руды.
 skill-text.harvest: За снесённые шпили дают 2 руды.
@@ -410,9 +412,9 @@ gift-text.sharp: Самые хитрые соперники в вольной и
 # THE END. «Сад за тобой»: the planet is yours, whatever its name is.
 end.name: {planet}:|{side}
 end.name side=red: {planet}|за тобой
-end.name side=yellow: {planet}|за жёлтыми
-end.name side=green: {planet}|за зелёными
-end.name side=blue: {planet}|за синими
+end.name side=yellow: {planet}:|победа жёлтых
+end.name side=green: {planet}:|победа зелёных
+end.name side=blue: {planet}:|победа синих
 end.turns: Ходы
 end.units-lost: Потеряно отрядов
 end.bases-lost: Потеряно баз
@@ -425,16 +427,16 @@ end.coins: {coins} монет
 end.coins coins=one: {coins} монета
 end.coins coins=few: {coins} монеты
 end.of-all: {now} из {all}
-end.opens: {galaxy} открыта.
+end.opens: Открыто: {galaxy}.
 end.open-more: Открыто {galaxies} галактик
 end.open-more galaxies=one: Открыта {galaxies} галактика
 end.open-more galaxies=few: Открыты {galaxies} галактики
 end.open-names: {names}.
-end.more-turns: За {turns} ходов дадут больше.
-end.more-turns turns=one: За {turns} ход дадут больше.
-end.more-turns turns=few: За {turns} хода дадут больше.
-end.more-bases: Если не терять базы, дадут больше.
-end.more-units: Если не терять отряды, дадут больше.
+end.more-turns: Уложись в {turns} ходов, и счёт будет выше.
+end.more-turns turns=one: Уложись в {turns} ход, и счёт будет выше.
+end.more-turns turns=few: Уложись в {turns} хода, и счёт будет выше.
+end.more-bases: Если не терять базы, счёт будет выше.
+end.more-units: Если не терять отряды, счёт будет выше.
 end.held turns=1: {side} удержали клетки: {wanted} из {land}.
 end.held: {side} удержали клетки: {wanted} из {land}, {turns} ходов.
 end.held turns=one: {side} удержали клетки: {wanted} из {land}, {turns} ход.
@@ -500,8 +502,8 @@ guide.units: Ранг 1, одна полоска, берёт пустую зем
 guide.energy: Свободная клетка даёт 1, панели — 2. Отряды едят 1 или 2, бур — 3. Не хватит, и отряды погаснут.
 guide.skills: Пройденная планета даёт навык навсегда. В партии его изучают за руду. С каждым следующий дороже.
 guide.bases: Ранг 2 может взять базу. Земля, которая потеряла базу или отрезана, ставит новую там, где нет отряда. Негде — пропадёт вся, и отряды тоже.
-guide.towers: Башня охраняет себя и твои клетки рядом: ранги 1 и 2 не войдут. Высокая не пускает никого за 3 энергии за ход. Без энергии она не остановит никого.
-guide.win: Держи землю до черты, обычно 3 хода, или оставь соперников без баз. Потом победи или играй дальше. Проигрыш: это сделал соперник, или у тебя нет ни одной базы.
+guide.towers: Башня охраняет себя и твои клетки рядом: ранги 1 и 2 не войдут. Высокая не пускает никого, но ест 3 энергии за ход. Без энергии она не остановит никого.
+guide.win: Держи землю до черты, обычно 3 хода, или оставь соперников без баз. Потом победи или играй дальше. Ты проиграешь, если это сделает соперник или у тебя нет ни одной базы.
 
 # WHO SPEAKS
 who.ring: Кольцо
