@@ -161,6 +161,13 @@ pub struct Site {
     pub gates: Vec<usize>,
 }
 
+impl Site {
+    /// Whether the units here are of the race of the buildings.
+    pub(super) fn is_own(&self) -> bool {
+        Look::from(self.race).units == self.dress
+    }
+}
+
 /// Tiles of panels or of spires that touch and have one owner.
 #[derive(Clone, Debug)]
 pub struct Zone {

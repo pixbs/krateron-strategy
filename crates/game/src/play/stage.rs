@@ -992,7 +992,7 @@ fn races(blanket: Blanket, near: f64, text: fn(usize, [usize; 7]) -> String) -> 
 /// On the buildings of each race the units of the next one.
 fn mixed(near: f64) -> Box<dyn Place> {
     let look = |i: usize| Look { buildings: Race::ALL[i].1, units: Dress::ALL[(i + 1) % 6].1 };
-    looks(Blanket::Snow, near, std::array::from_fn(look), all_with_squads)
+    looks(Blanket::Snow, near, std::array::from_fn(look), with_squads)
 }
 
 /// For each race a field of seven tiles with a base, another side's that touches it, and a lone tile.
@@ -1034,14 +1034,13 @@ fn both_towers(i: usize, [base, a, b, c, d, e, f]: [usize; 7]) -> String {
     format!("{own}\n{side} rank3 {c}\n{side} rank3 {e}")
 }
 
-/// A squad on one of each kind and on open land.
-fn all_with_squads(i: usize, [base, drill, open, tower, field, high, wide]: [usize; 7]) -> String {
+/// One of each kind, and squads on the base, on a tower and on open land.
+fn with_squads(i: usize, [base, drill, open, tower, field, high, wide]: [usize; 7]) -> String {
     let side = ["yellow", "green", "blue"][i % 3];
     let own =
         format!("{side} {base} {drill} {open} {tower} {field} {high} {wide}\nbase {base}\ndrill {drill}");
-    let ranks = [(3, base), (2, drill), (1, open), (3, tower), (3, field), (2, high)];
-    let units = ranks.map(|(rank, at)| format!("\n{side} rank{rank} {at}")).concat();
-    format!("{own}\ntower {tower}\nhigh {high}\npanels {field} {wide}{units}")
+    let units = format!("{side} rank3 {base}\n{side} rank2 {open}\n{side} rank1 {tower}");
+    format!("{own}\ntower {tower}\nhigh {high}\npanels {field} {wide}\n{units}")
 }
 
 /// Each side has a base and a drill.

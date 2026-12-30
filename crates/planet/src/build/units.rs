@@ -83,6 +83,48 @@ const RACES: [[Place; 3]; 5] = [
     [(2., -8., -16.), (-4., -7., -46.), (2., -3., 0.)],
 ];
 
+/// Where the squads of the other races stand, if those places are too close for one of them.
+fn guests(kind: Kind, race: Race, layout: usize) -> Option<[Place; 3]> {
+    Some(match (kind, race, layout) {
+        (Kind::Base, Race::Basalt, _) => [(4.25, -7.5, 30.), (-0.25, -9., 30.), (-4.25, -6.5, -30.)],
+        (Kind::Base, Race::Saucer, _) => [(-6., -6.8, -60.), (-8.25, -2., 60.), (-3., 8.5, 16.)],
+        (Kind::Base, Race::Keep, _) => [(1.25, -7.75, 46.), (-3.75, -8.25, -60.), (5.75, -5.5, -14.)],
+        (Kind::Base, Race::Fortress, _) => [(1.5, -8.5, -16.), (-4.5, -7., -60.), (6.75, -4.25, 16.)],
+        (Kind::Base, Race::Tether, _) => [(3.5, -6.75, 0.), (-2., -7., 16.), (6.75, 2.5, 46.)],
+        (Kind::Drill, Race::Basalt, 3) => [(3.5, -6., 0.), (-0.75, -2.75, 46.), (5., 0., 16.)],
+        (Kind::Drill, Race::Basalt, 6) => [(-0.5, -8., -46.), (-4.5, -5., 0.), (0., -2.55, 16.)],
+        (Kind::Drill, Race::Basalt, 10) => [(1.5, -7.5, -30.), (-2.25, -2.5, 30.), (3.5, -2., 0.)],
+        (Kind::Drill, Race::Keep, _) => [(-1.5, -7.5, -30.), (3.75, -6.5, 16.), (8.25, -1., 46.)],
+        (Kind::Drill, Race::Fortress, _) => [(0.95, -7.7, 0.), (6.15, -4.5, 30.), (-7.05, -4.25, -60.)],
+        (Kind::Drill, Race::Tether, _) => [(1.25, -8.5, -16.), (-4., -7., -46.), (2.25, -3.5, -14.)],
+        (Kind::Tower { high: false }, Race::Shell, _) => {
+            [(-7.3, -5.4, -30.), (0.5, -9., 16.), (6.9, -5.6, -14.)]
+        }
+        (Kind::Tower { high: false }, Race::Fortress, _) => {
+            [(-5.5, -6., -46.), (-0.5, -9., 0.), (4.5, -6.5, -14.)]
+        }
+        (Kind::Tower { high: false }, Race::Tether, _) => {
+            [(-7.25, -4.25, -16.), (0.5, -9., 0.), (5.5, -6., 0.)]
+        }
+        (Kind::Tower { high: true }, Race::Basalt, _) => {
+            [(-5.5, -6., -46.), (-0.5, -9., 0.), (5.5, -5.75, -14.)]
+        }
+        (Kind::Tower { high: true }, Race::Shell, _) => {
+            [(-8.4, -4.9, -30.), (0.9, -9.2, 0.), (7.7, -5.3, -16.)]
+        }
+        (Kind::Tower { high: true }, Race::Saucer, _) => {
+            [(-7., -5.6, -60.), (-0.1, -9., 0.), (7.4, -5., -2.)]
+        }
+        (Kind::Tower { high: true }, Race::Fortress, _) => {
+            [(-6.75, -5., -60.), (-2.75, -8., -30.), (2.25, -8., 14.)]
+        }
+        (Kind::Tower { high: true }, Race::Tether, _) => {
+            [(-4.55, -6.8, -16.), (-0.25, -9., 0.), (4.5, -6.5, -14.)]
+        }
+        _ => return None,
+    })
+}
+
 /// A figure on its tile: where its feet are, and cosine and sine of how far it is turned to its left.
 #[derive(Clone, Copy, Debug)]
 pub struct Feet {
@@ -124,13 +166,14 @@ fn stand(places: [Place; 3], size: f64) -> [Feet; 3] {
 pub fn squad(world: &World, id: usize) -> [Feet; 3] {
     let site = &world.sites[id];
     site.squad.unwrap_or_else(|| {
-        let places = match (site.kind, site.race) {
+        let guests = if site.is_own() { None } else { guests(site.kind, site.race, site.variant) };
+        let places = guests.unwrap_or_else(|| match (site.kind, site.race) {
             (Kind::Base, race) => BASES[race as usize],
             (Kind::Drill, Race::Basalt) => DRILLS[site.variant],
             (Kind::Drill, race) => RACES[race as usize - 1],
             (Kind::Tower { high }, race) => TOWERS[race as usize][usize::from(high)],
             (Kind::Sea | Kind::Empty | Kind::Panels | Kind::Spires, _) => OPEN,
-        };
+        });
         stand(places, site.size)
     })
 }
@@ -238,13 +281,21 @@ pub fn settle(world: &mut World, ground: &Mesh) {
             things.entry(id).or_default().push(Thing { outline, low, high, mid, reach });
         }
     }
+    let mut things: Vec<_> = things.into_iter().collect();
+    things.sort_unstable_by_key(|(id, _)| *id);
     for (id, things) in things {
-        let mut free = squad(world, id);
+        let (tile, mut free) = (&world.tiles[id], squad(world, id));
         let rock = world.home == Home::Sand && world.sites[id].kind == Kind::Spires;
-        for k in 0..free.len() {
+        // Who is not at home here also keeps away from the squads beside him.
+        let around = if world.sites[id].is_own() { &[][..] } else { &tile.beside };
+        let land = around.iter().filter(|k| world.sites[**k].kind != Kind::Sea);
+        let feet = |k: &usize| squad(world, *k).map(|feet| world.tiles[*k].ground.at(feet.at));
+        let mut others: Vec<Point2> =
+            land.flat_map(feet).map(|at| tile.ground.flatten(sphere::unit(at))).collect();
+        for feet in &mut free {
             let room = world.sites[id].dress.outfit().room;
-            free[k] =
-                nearest(&world.tiles[id].outline, (world.home, rock), &things, room, free[k], &free[..k]);
+            *feet = nearest(&tile.outline, (world.home, rock), &things, room, *feet, &others);
+            others.push([feet.at[0], feet.at[1]]);
         }
         world.sites[id].squad = Some(free);
     }
@@ -265,7 +316,7 @@ fn nearest(
     things: &[Thing],
     room: &[(Point2, f64)],
     feet: Feet,
-    others: &[Feet],
+    others: &[Point2],
 ) -> Feet {
     let [x, y, _] = feet.at;
     let places = (0..=FAR).flat_map(|far| {
@@ -287,7 +338,7 @@ fn nearest(
     let walls: Vec<&Thing> = things.iter().filter(stands).collect();
     let lacks = |p: Point2, most: f64| {
         let border = sides(outline).map(|(a, b)| cross2(sub(b, a), sub(p, a)) / length(sub(b, a)) - INSIDE);
-        let apart = others.iter().map(|other| length(sub(p, [other.at[0], other.at[1]])) - APART);
+        let apart = others.iter().map(|other| length(sub(p, *other)) - APART);
         let mut lack = -border.chain(apart).fold(0., f64::min);
         let part =
             |(at, r): &(Point2, f64)| (add(p, mul(ahead(turned(*at, feet.turned)), PIXEL[0])), r * PIXEL[0]);

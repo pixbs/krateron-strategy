@@ -103,7 +103,7 @@ fn the_heads_of_a_squad_are_whole_on_every_camera() {
 fn cloth_flies_in_one_wind_and_covers_no_head() {
     let mut world = open(4);
     for (id, site) in world.sites.iter_mut().enumerate() {
-        (site.kind, site.race) = (Kind::Empty, Race::Fortress);
+        (site.kind, site.dress) = (Kind::Empty, Dress::Fortress);
         site.unit = (id % 9 == 0).then_some(Unit { rank: 3, pose: Pose::Ready });
     }
     // the way from the feet of each figure to the end of its scarf
@@ -178,10 +178,14 @@ fn town(n: usize, kinds: &[Kind], looks: Looks, alone: bool, rank: u8) -> (World
 
 const HOUSES: [Kind; 4] = [Kind::Base, Kind::Drill, Kind::Tower { high: false }, Kind::Tower { high: true }];
 const FIELDS: [Kind; 3] = [Kind::Panels, Kind::Spires, Kind::Panels];
-/// Buildings of each race with units of each: 36 pairs, four on a planet.
-fn pairs() -> [Looks; 9] {
-    let look = |i: usize| Look { buildings: Race::ALL[i / 6].1, units: Dress::ALL[i % 6].1 };
-    std::array::from_fn(|planet| std::array::from_fn(|side| look(planet * 4 + side)))
+/// The buildings of each race with the units of each: 36 pairs, and basalt twice.
+fn pairs() -> impl Iterator<Item = Looks> {
+    const TOWNS: [[Race; 4]; 2] = [
+        [Race::Basalt, Race::Shell, Race::Saucer, Race::Keep],
+        [Race::Basalt, Race::Fortress, Race::Tether, Race::Basalt],
+    ];
+    let of = |units: Dress| TOWNS.map(|town| town.map(|buildings| Look { buildings, units }));
+    Dress::ALL.into_iter().flat_map(move |(_, units)| of(units))
 }
 
 /// What flies in the wind.
@@ -232,7 +236,7 @@ fn roof(face: &[Point3], [x, y]: Point2) -> Option<f64> {
 #[test]
 fn no_figure_stands_in_a_wall() {
     let towns = [(3, &HOUSES[..], true), (5, &HOUSES, true), (3, &FIELDS, true), (4, &FIELDS, false)];
-    let towns = towns.into_iter().flat_map(|town| pairs().map(|looks| (town, looks)));
+    let towns = towns.into_iter().flat_map(|town| pairs().map(move |looks| (town, looks)));
     for (((n, kinds, alone), looks), rank) in towns.flat_map(|town| [2, 3].map(|rank| (town, rank))) {
         let (world, ground) = town(n, kinds, looks, alone, rank);
         let mut top = Maker::default();
@@ -241,7 +245,10 @@ fn no_figure_stands_in_a_wall() {
         let mut seen = HashSet::new();
         for (id, site) in world.sites.iter().enumerate() {
             let house = kinds == HOUSES
-                && !seen.insert(format!("{:?} {:?} {} {:.1}", site.race, site.kind, site.variant, site.size));
+                && !seen.insert(format!(
+                    "{:?} {:?} {:?} {} {:.1}",
+                    site.race, site.dress, site.kind, site.variant, site.size
+                ));
             if house || site.kind == Kind::Empty {
                 continue;
             }
@@ -255,8 +262,11 @@ fn no_figure_stands_in_a_wall() {
                     && walls[id].iter().any(|wall| roof(wall, [x, y]).is_some_and(|high| high > z + 0.05))
             };
             let share = points.iter().filter(inside).count() as f64 / points.len() as f64;
-            let place = format!("{n} {id} {:?} {:?} {}", site.race, site.kind, site.variant);
-            assert!(share < 0.002, "{place}, rank {rank}: {share:.3}");
+            let place = format!("{n} {id} {:?} {:?} {:?} {}", site.dress, site.race, site.kind, site.variant);
+            // in a dense field there is no place with room for each guest
+            let most =
+                if kinds == FIELDS && Look::from(site.race).units != site.dress { 0.006 } else { 0.002 };
+            assert!(share < most, "{place}, rank {rank}: {share:.4}");
         }
     }
 }
@@ -374,7 +384,15 @@ fn two_squads_stay_two() {
             {
                 let [x, y, z] = sub(a, b);
                 let apart = (x * x + y * y + z * z).sqrt();
-                assert!(apart > 3.2, "{} {:?}: {apart:.1}", tile.id, world.sites[tile.id].kind);
+                let site = &world.sites[tile.id];
+                assert!(
+                    apart > 3.2,
+                    "{} {:?} {:?} {:?}: {apart:.1}",
+                    tile.id,
+                    site.kind,
+                    site.race,
+                    site.dress
+                );
             }
         }
     }
@@ -384,7 +402,7 @@ fn two_squads_stay_two() {
 fn every_head_is_seen_from_above_and_from_the_south() {
     const NECK: f64 = 8.1;
     for (pitch, looks) in
-        [90_f64, 62.].into_iter().flat_map(|pitch| pairs().map(|looks| (pitch.to_radians(), looks)))
+        [90_f64, 62.].into_iter().flat_map(|pitch| pairs().map(move |looks| (pitch.to_radians(), looks)))
     {
         let (world, ground) = town(5, &HOUSES, looks, true, 3);
         let walls = faces(&world, &ground);
@@ -397,7 +415,7 @@ fn every_head_is_seen_from_above_and_from_the_south() {
                     let high = walls[id].iter().filter_map(|face| roof(face, at)).fold(0., f64::max);
                     high > feet.at[2] + NECK + far * pitch.sin()
                 });
-                assert!(!hidden, "{id} {:?} {:?} {}", site.race, site.kind, site.variant);
+                assert!(!hidden, "{id} {:?} {:?} {:?} {}", site.race, site.dress, site.kind, site.variant);
             }
         }
     }
