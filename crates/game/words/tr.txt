@@ -374,6 +374,18 @@ map.win-of: {needs}/{all} kazan
 map.you-have: Sende
 map.you-get: Ödül
 
+# THE STORE. Coins buy another look for his own side: units, buildings, planet.
+key.store: Mağaza
+store.units: Birimler
+store.buildings: Binalar
+store.planet: Gezegen
+store.buy: Satın al
+store.use: Kullan
+store.in-use: Kullanımda
+store.yours: Sende var
+store.short: {coins} jeton eksik
+store.price: {coins} jeton
+
 # FREE PLAY
 free.planet: Gezegen {number}
 free.number: Bu numara hep bu gezegendir.

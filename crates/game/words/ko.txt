@@ -372,6 +372,18 @@ map.win-of: {all}곳 중 {needs}곳
 map.you-have: 얻은 것
 map.you-get: 얻을 것
 
+# THE STORE. Coins buy another look for his own side: units, buildings, planet.
+key.store: 상점
+store.units: 유닛
+store.buildings: 건물
+store.planet: 별
+store.buy: 구매
+store.use: 사용
+store.in-use: 사용 중
+store.yours: 보유 중
+store.short: 코인 {coins}개 부족
+store.price: 코인 {coins}개
+
 # FREE PLAY
 free.planet: 별 {number}
 free.number: 이 번호는 언제나 이 별이다.

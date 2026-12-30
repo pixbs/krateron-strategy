@@ -382,6 +382,18 @@ map.win-of: Raih {needs}/{all}
 map.you-have: Punyamu
 map.you-get: Hadiah
 
+# THE STORE. Coins buy another look for his own side: units, buildings, planet.
+key.store: Toko
+store.units: Unit
+store.buildings: Bangun~an
+store.planet: Planet
+store.buy: Beli
+store.use: Pakai
+store.in-use: Dipakai
+store.yours: Milikmu
+store.short: Kurang {coins} koin
+store.price: {coins} koin
+
 # FREE PLAY
 free.planet: Planet {number}
 free.number: Nomor ini selalu planet ini.

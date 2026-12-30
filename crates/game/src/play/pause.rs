@@ -75,6 +75,8 @@ pub(crate) struct Pause {
     open: bool,
     /// Opened on the map: there is no match to leave or to begin again.
     map: bool,
+    /// The same in the store.
+    store: bool,
     /// Milliseconds since it was opened.
     ms: f64,
     /// The finger that is down, its key, and whether it is still there.
@@ -106,6 +108,10 @@ impl Pause {
         *self = Pause { open: true, map: true, ..Pause::default() };
     }
 
+    pub fn open_in_store(&mut self) {
+        *self = Pause { open: true, map: true, store: true, ..Pause::default() };
+    }
+
     /// Open for long: nothing flaps any more.
     pub fn rests(map: bool) -> Self {
         Pause { open: true, map, ms: f64::INFINITY, ..Pause::default() }
@@ -122,6 +128,7 @@ impl Pause {
 
     fn key(&self, item: Item) -> Cap<'static> {
         let (sign, word) = match item {
+            Item::Play if self.store => ("", word!("key.store")),
             Item::Play if self.map => ("", word!("key.map")),
             Item::Play => ("", word!("key.go-on")),
             Item::Map => ("map", word!("key.map")),

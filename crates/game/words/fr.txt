@@ -449,6 +449,20 @@ map.win-of: Gagnes-en {needs} sur {all}
 map.you-have: Tu as
 map.you-get: À gagner
 
+# THE STORE. Coins buy another look for his own side: units, buildings, planet.
+key.store: Boutique
+store.units: Unités
+store.buildings: Bâti~ments
+store.planet: Planète
+store.buy: Acheter
+store.use: Utiliser
+store.in-use: En usage
+store.yours: Déjà à toi
+store.short coins=one: Il manque {coins} pièce
+store.short: Il manque {coins} pièces
+store.price coins=one: {coins} pièce
+store.price: {coins} pièces
+
 # FREE PLAY.
 free.planet: Planète {number}
 free.number: Ce numéro donne toujours cette planète.

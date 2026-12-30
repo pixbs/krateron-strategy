@@ -451,6 +451,22 @@ map.win-of: Пройди {needs} из {all}
 map.you-have: Уже твоё
 map.you-get: Награда
 
+# THE STORE. Coins buy another look for his own side: units, buildings, planet.
+key.store: Магазин
+store.units: Отряды
+store.buildings: Здания
+store.planet: Планета
+store.buy: Купить
+store.use: Выбрать
+store.in-use: Выбрано
+store.yours: Уже твоё
+store.short coins=one: Не хватает {coins} монеты
+store.short coins=few: Не хватает {coins} монет
+store.short: Не хватает {coins} монет
+store.price coins=one: {coins} монета
+store.price coins=few: {coins} монеты
+store.price: {coins} монет
+
 # FREE PLAY
 free.planet: Планета {number}
 free.number: Под этим номером всегда эта планета.

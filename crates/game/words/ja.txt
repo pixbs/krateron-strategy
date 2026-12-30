@@ -362,6 +362,18 @@ map.win-of: {all}つのうち{needs}つ
 map.you-have: 獲得ずみ
 map.you-get: ごほうび
 
+# THE STORE. Coins buy another look for his own side: units, buildings, planet.
+key.store: ストア
+store.units: ユニット
+store.buildings: 建物
+store.planet: 星
+store.buy: 買う
+store.use: 使う
+store.in-use: 使用中
+store.yours: 入手ずみ
+store.short: コイン{coins}枚不足
+store.price: コイン{coins}枚
+
 # FREE PLAY
 free.planet: 星{number}
 free.number: この番号は、いつもこの星。

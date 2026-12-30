@@ -381,7 +381,7 @@ Shown when a planet is won: [phone](interface/win-phone.png), [desktop](interfac
 - **Coins**: 1 for a planet, 2 for 42 to 45. **Hard** gives 1 more. 46 in all. Each is given once.
 - **Easier**, after a loss: the same match with 5 ore more, which its key says. A hard one stays hard. The win counts like any other.
 - **Coins buy a look**, R-STAT-05: 6 for the units of a race, 10 for its buildings, 4 for its planet. The stealth keep is for sale once Obsidian is won, the saucer with Galena, the tether with Amber, the white shell with Flint, the desert fortress with Granite. The list: `WARES` in `crates/game/src/score.rs`, a line for each thing.
-- The map shows the coins that can be spent, the receipt all that were earned.
+- The map shows the coins that can be spent, the receipt all that were earned. A tap on the coins of the map leads to the store, and from there back to the map as it was: `docs/interface.md`, "The store". `Save::buy` is the only way to buy: it asks for the coins, the galaxy, and whether it is there already.
 - The save keeps by name what was bought, what was paid and what is chosen.
 
 ## A level as text

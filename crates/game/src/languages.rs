@@ -264,7 +264,7 @@ pub(crate) const SCENES: &[Scene] = &[
     ("languages", || Box::new(Languages::default())),
     ("languages-chosen", || {
         let settings = Settings { language: Some(words::spoken()), ..Settings::default() };
-        settings::with(Box::new(Languages::default()), settings)
+        settings::with(Box::new(Languages::default()), move |save| save.settings = settings)
     }),
 ];
 

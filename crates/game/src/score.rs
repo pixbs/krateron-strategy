@@ -35,6 +35,17 @@ pub enum Skin {
     Planet(Home),
 }
 
+/// How a thing stands for the player.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Offer {
+    Bought,
+    /// Its galaxy is not won.
+    Closed,
+    /// So many coins are missing.
+    Short(u32),
+    Open,
+}
+
 const fn ware(name: &'static str, race: &'static str, skin: Skin, price: u32, after: &'static str) -> Ware {
     Ware { name, race, skin, price, after }
 }

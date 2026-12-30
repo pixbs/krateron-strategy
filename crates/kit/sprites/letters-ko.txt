@@ -2818,6 +2818,21 @@ nnnnnnn.nn.
 ...nnnnn...
 ...........
 
+매 11 13
+...........
+nnnnnn.n.nn
+nn..nn.n.nn
+nn..nn.n.nn
+nn..nn.n.nn
+nn..nn.n.nn
+nn..nn.nnnn
+nn..nn.n.nn
+nn..nn.n.nn
+nn..nn.n.nn
+nnnnnn.n.nn
+.......n.nn
+...........
+
 머 11 13
 ...........
 nnnnnnnn.nn
@@ -3870,9 +3885,9 @@ n.....n..nn
 
 설 11 13
 ...........
-...nn....nn
-...nn..nnnn
-..n.n....nn
+...n.....nn
+...n.....nn
+..n.n..nnnn
 .n...n...nn
 n.....n..nn
 ...........

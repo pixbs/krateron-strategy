@@ -354,6 +354,18 @@ map.win-of: {all}個中攻下{needs}個
 map.you-have: 已得到
 map.you-get: 可得到
 
+# THE STORE. Coins buy another look for his own side: units, buildings, planet.
+key.store: 商店
+store.units: 小隊
+store.buildings: 建築
+store.planet: 星球
+store.buy: 購買
+store.use: 使用
+store.in-use: 使用中
+store.yours: 已擁有
+store.short: 還差{coins}枚金幣
+store.price: {coins}枚金幣
+
 # Free play.
 free.planet: 星球{number}
 free.number: 同一個編號，永遠是同一顆星球。
