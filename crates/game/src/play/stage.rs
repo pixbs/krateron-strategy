@@ -9,12 +9,12 @@ use kit::{Picture, Tone};
 use planet::build::marks::Marks;
 use planet::build::moving::Move;
 use planet::build::sphere::{Point3, Tile, acos, cross, dot, lerp, mul, radius, sphere, sub, tile_at, unit};
-use planet::build::world::{Kind, Pose, Race, Races, Stand, Unit};
-use planet::{Blanket, Camera, Control, Frame, Globe, Home, Vec3, View, between};
+use planet::build::world::{Dress, Kind, Look, Pose, Race, Stand, Unit};
+use planet::{Blanket, Camera, Control, Frame, Globe, Vec3, View, between};
 use rules::{Cover, Level, State, TileId, campaign, neighbours};
 
 use super::hud::Zones;
-use crate::match_::{Match, PLAYER};
+use crate::match_::{Match, PLAYER, Scenery};
 use crate::place::{self, Place, Shared};
 use crate::place::{Main, Row, places};
 use crate::scenes::Scene;
@@ -156,17 +156,16 @@ pub(crate) struct Stage {
 impl Stage {
     /// All sides are basalt.
     pub fn new(state: &State) -> Self {
-        Self::of(state, Races::default())
+        Self::of(state, Scenery::default())
     }
 
-    pub fn of(state: &State, races: Races) -> Self {
-        let globe = |stands| Globe::at_home(Home::of(races), state.n, stands, races);
-        Self::shown(globe, state)
+    pub(crate) fn of(state: &State, Scenery { looks, home }: Scenery) -> Self {
+        Self::shown(|stands| Globe::at_home(home, state.n, stands, looks), state)
     }
 
     /// The same where something else than snow covers the planet.
-    fn covered(blanket: Blanket, state: &State, races: Races) -> Self {
-        Self::shown(|stands| Globe::covered(blanket, state.n, stands, races), state)
+    fn covered(blanket: Blanket, state: &State, looks: [Look; 4]) -> Self {
+        Self::shown(|stands| Globe::covered(blanket, state.n, stands, looks), state)
     }
 
     fn shown(globe: impl Fn(Vec<Stand>) -> Globe, state: &State) -> Self {
@@ -963,21 +962,37 @@ fn sixth(zones: &Zones, i: i32) -> Room {
 const ROOMS: [fn(&Zones) -> Room; 6] =
     [|z| sixth(z, 0), |z| sixth(z, 1), |z| sixth(z, 2), |z| sixth(z, 3), |z| sixth(z, 4), |z| sixth(z, 5)];
 
-/// For each race, in the order of `Race::ALL`, a planet of these sides around one tile. The first of them gets that tile
-/// as its base, so that all planets lie the same way.
-fn races(blanket: Blanket, near: f64, text: fn(usize, [usize; 7]) -> String) -> Box<dyn Place> {
+/// For each look a planet of these sides around one tile. The first of them gets that tile as its base, so that all
+/// planets lie the same way.
+fn looks(
+    blanket: Blanket,
+    near: f64,
+    all: [Look; 6],
+    text: fn(usize, [usize; 7]) -> String,
+) -> Box<dyn Place> {
     let base = 80;
     let around = neighbours(4, base);
     let land: String = around.iter().flat_map(|at| neighbours(4, *at)).map(|at| format!(" {at}")).collect();
     let [a, b, c, d, e, f] = around[..] else { unreachable!("a tile with six neighbours") };
-    let show = |(i, (_, race)): (usize, &(&str, Race))| -> Shown {
+    let show = |(i, look): (usize, Look)| -> Shown {
         let text = format!("planet 4\nland{land}\n{}", text(i, [base, a, b, c, d, e, f]));
         let state = text.parse().expect("a scene has a state that can be read");
-        let mut stage = Stage::covered(blanket, &state, [*race; 4]);
+        let mut stage = Stage::covered(blanket, &state, [look; 4]);
         stage.aside(0., near);
         (stage, ROOMS[i])
     };
-    Box::new(Planets(Race::ALL.iter().enumerate().map(show).collect()))
+    Box::new(Planets(all.into_iter().enumerate().map(show).collect()))
+}
+
+/// Each race in the order of `Race::ALL`.
+fn races(blanket: Blanket, near: f64, text: fn(usize, [usize; 7]) -> String) -> Box<dyn Place> {
+    looks(blanket, near, Race::ALL.map(|(_, race)| race.into()), text)
+}
+
+/// On the buildings of each race the units of the next one.
+fn mixed(near: f64) -> Box<dyn Place> {
+    let look = |i: usize| Look { buildings: Race::ALL[i].1, units: Dress::ALL[(i + 1) % 6].1 };
+    looks(Blanket::Snow, near, std::array::from_fn(look), with_squads)
 }
 
 /// For each race a field of seven tiles with a base, another side's that touches it, and a lone tile.
@@ -999,7 +1014,7 @@ fn fields(near: f64) -> Box<dyn Place> {
         );
         // All six are in one picture, so in the colours of one planet.
         let state = text.parse().expect("a scene has a state that can be read");
-        let mut stage = Stage::covered(Blanket::Snow, &state, [race; 4]);
+        let mut stage = Stage::covered(Blanket::Snow, &state, [race.into(); 4]);
         stage.aside(0., near);
         (stage, room)
     };
@@ -1017,6 +1032,15 @@ fn both_towers(i: usize, [base, a, b, c, d, e, f]: [usize; 7]) -> String {
     let side = ["yellow", "green", "blue"][i % 3];
     let own = format!("{side} {base} {a} {b} {c} {d} {e} {f}\nbase {base}\ntower {a} {c}\nhigh {b} {e}");
     format!("{own}\n{side} rank3 {c}\n{side} rank3 {e}")
+}
+
+/// One of each kind, and squads on the base, on a tower and on open land.
+fn with_squads(i: usize, [base, drill, open, tower, field, high, wide]: [usize; 7]) -> String {
+    let side = ["yellow", "green", "blue"][i % 3];
+    let own =
+        format!("{side} {base} {drill} {open} {tower} {field} {high} {wide}\nbase {base}\ndrill {drill}");
+    let units = format!("{side} rank3 {base}\n{side} rank2 {open}\n{side} rank1 {tower}");
+    format!("{own}\ntower {tower}\nhigh {high}\npanels {field} {wide}\n{units}")
 }
 
 /// Each side has a base and a drill.
@@ -1095,6 +1119,8 @@ pub(crate) const SCENES: &[Scene] = &[
     ("races-far", || races(Blanket::Snow, 0., one_side)),
     ("races-sides", || races(Blanket::Snow, 0.7, four_sides)),
     ("races-bare", || races(Blanket::Nothing, 0.7, one_side)),
+    ("races-mixed", || mixed(0.7)),
+    ("races-mixed-far", || mixed(0.)),
     ("fields", || fields(0.9)),
     ("fields-far", || fields(0.)),
     ("nearest", nearest),

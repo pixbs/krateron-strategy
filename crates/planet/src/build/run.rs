@@ -305,7 +305,7 @@ fn toward(from: Point3, to: Spot) -> Point3 {
 pub(super) fn squad(world: &World, maker: &mut Maker, moves: &[Move], step: &Move, wind: Option<f32>) {
     let Move::Walk { way, rank, picture, goes } = step else { return };
     let (rank, picture, goes) = (*rank, *picture, *goes);
-    let (side, race) = (world.sites[way[0]].side, world.sites[way[0]].race);
+    let (side, dress) = (world.sites[way[0]].side, world.sites[way[0]].dress);
     for k in 0..3 {
         let (spot, mut stance) =
             figure(&Way::new(world, moves, way, k, goes == Goes::Strikes), k, goes, picture);
@@ -319,7 +319,7 @@ pub(super) fn squad(world: &World, maker: &mut Maker, moves: &[Move], step: &Mov
         maker.on(tile);
         let (feet, ground) = Feet::on(spot.at, spot.up, spot.ahead, world.radius);
         maker.from(ground);
-        units::figure(maker, (feet, &ground), (race, rank), &stance, k == 0);
+        units::figure(maker, (feet, &ground), (dress, rank), &stance, k == 0);
     }
 }
 
@@ -339,7 +339,7 @@ pub(super) fn came(world: &World, moves: &[Move], way: &[usize], goes: Goes) -> 
 #[cfg(test)]
 mod tests {
     use super::super::acts::Acts;
-    use super::super::world::{Pose, Races, Stand, Unit};
+    use super::super::world::{Pose, Stand, Unit};
     use super::*;
 
     const SIDE: u8 = 1;
@@ -347,7 +347,7 @@ mod tests {
     /// A planet of the land of one side, and a tile of it.
     fn world() -> (World, usize) {
         let stands = vec![Stand { kind: Kind::Empty, side: SIDE, unit: None }; 162];
-        (World::of(4, &stands, Races::default()), 60)
+        (World::new(4, &stands), 60)
     }
 
     #[test]

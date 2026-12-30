@@ -20,7 +20,7 @@ pub enum Kind {
     },
 }
 
-/// How the base, the drills and the panels of a side look, and nothing else.
+/// How the base, the drills, the panels and the towers of a side look.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
 pub enum Race {
     #[default]
@@ -31,9 +31,6 @@ pub enum Race {
     Fortress,
     Tether,
 }
-
-/// The race of each side, from side 1 on.
-pub type Races = [Race; 4];
 
 impl Race {
     /// All of them, with the words that files have for them.
@@ -52,6 +49,56 @@ impl Race {
 
     pub fn name(self) -> &'static str {
         Self::ALL[self as usize].0
+    }
+}
+
+/// How the units of a side look. What each brings with it: `OUTFITS` in `units.rs`.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
+pub enum Dress {
+    #[default]
+    Basalt,
+    Shell,
+    Saucer,
+    Keep,
+    Fortress,
+    Tether,
+}
+
+impl Dress {
+    /// All of them, with the words that files have for them.
+    pub const ALL: [(&str, Dress); 6] = [
+        ("basalt", Dress::Basalt),
+        ("shell", Dress::Shell),
+        ("saucer", Dress::Saucer),
+        ("keep", Dress::Keep),
+        ("fortress", Dress::Fortress),
+        ("tether", Dress::Tether),
+    ];
+
+    pub fn named(word: &str) -> Option<Dress> {
+        Self::ALL.iter().find(|(name, _)| *name == word).map(|(_, dress)| *dress)
+    }
+
+    pub fn name(self) -> &'static str {
+        Self::ALL[self as usize].0
+    }
+}
+
+/// How a side looks. Its buildings can be of one race and its units of another.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
+pub struct Look {
+    pub buildings: Race,
+    pub units: Dress,
+}
+
+/// The look of each side, from side 1 on.
+pub type Looks = [Look; 4];
+
+/// All of one race.
+impl From<Race> for Look {
+    fn from(race: Race) -> Self {
+        let units = Dress::named(race.name()).expect("each race has units of its name");
+        Self { buildings: race, units }
     }
 }
 
@@ -97,8 +144,10 @@ pub struct Stand {
 pub struct Site {
     pub kind: Kind,
     pub side: u8,
-    /// That of its side, basalt where it is nobody's.
+    /// That of the buildings of its side, basalt where it is nobody's.
     pub race: Race,
+    /// That of the units of its side.
+    pub dress: Dress,
     pub unit: Option<Unit>,
     /// Which of the layouts a drill has.
     pub variant: usize,
@@ -110,6 +159,13 @@ pub struct Site {
     pub squad: Option<[Feet; 3]>,
     /// The borders a wire crosses, as places in [`Tile::beside`].
     pub gates: Vec<usize>,
+}
+
+impl Site {
+    /// Whether the units here are of the race of the buildings.
+    pub(super) fn is_own(&self) -> bool {
+        Look::from(self.race).units == self.dress
+    }
 }
 
 /// Tiles of panels or of spires that touch and have one owner.
@@ -142,23 +198,28 @@ const REACH: f64 = 26.;
 impl World {
     /// `stands` has one entry for each tile of a planet of size n, by id. All sides are basalt.
     pub fn new(n: usize, stands: &[Stand]) -> Self {
-        Self::of(n, stands, Races::default())
+        Self::of(n, stands, Looks::default())
     }
 
-    /// The same with a race for each side.
-    pub fn of(n: usize, stands: &[Stand], races: Races) -> Self {
+    /// The same with a look for each side.
+    pub fn of(n: usize, stands: &[Stand], looks: [impl Into<Look>; 4]) -> Self {
+        let looks = looks.map(Into::into);
         let tiles = sphere(n);
         assert_eq!(tiles.len(), stands.len(), "a planet of size {n} has other tiles");
-        let site = |(stand, tile): (&Stand, &Tile)| Site {
-            kind: stand.kind,
-            side: if stand.kind == Kind::Sea { 0 } else { stand.side },
-            race: usize::from(stand.side).checked_sub(1).map_or(Race::Basalt, |side| races[side]),
-            unit: stand.unit,
-            variant: 0,
-            zone: None,
-            size: (tile.room / 9.4).clamp(0.8, 1.),
-            squad: None,
-            gates: Vec::new(),
+        let site = |(stand, tile): (&Stand, &Tile)| {
+            let look = usize::from(stand.side).checked_sub(1).map_or(Look::default(), |side| looks[side]);
+            Site {
+                kind: stand.kind,
+                side: if stand.kind == Kind::Sea { 0 } else { stand.side },
+                race: look.buildings,
+                dress: look.units,
+                unit: stand.unit,
+                variant: 0,
+                zone: None,
+                size: (tile.room / 9.4).clamp(0.8, 1.),
+                squad: None,
+                gates: Vec::new(),
+            }
         };
         let sites = stands.iter().zip(&tiles).map(site).collect();
         let mut world = Self {

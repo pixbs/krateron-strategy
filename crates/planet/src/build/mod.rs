@@ -43,7 +43,7 @@ use net::Net;
 use sphere::{Point2, Point3, SEA, inset, mul};
 use storm::Storm;
 use tower::{Moments, Turning};
-use world::{Kind, Races, Stand, World, small};
+use world::{Kind, Look, Looks, Stand, World, small};
 
 use crate::{
     Blanket, Camera, Control, Detail, Frame, Fresh, Home, Joints, Mesh, Only, Painter, Planet, Scene, Vec3,
@@ -53,7 +53,7 @@ use crate::{
 /// A planet with all that stands on it and the picture of it. Builds and keeps the three layers.
 pub struct Globe {
     stands: Vec<Stand>,
-    races: Races,
+    looks: Looks,
     marks: Marks,
     moves: Vec<Move>,
     acts: Acts,
@@ -104,32 +104,33 @@ impl Globe {
     /// `stands` has one entry for each tile of a planet of size n, by id. Land and sea stay as they are here. All sides are
     /// basalt.
     pub fn new(n: usize, stands: Vec<Stand>) -> Self {
-        Self::of(n, stands, Races::default())
+        Self::of(n, stands, Looks::default())
     }
 
-    /// The same with a race for each side.
-    pub fn of(n: usize, stands: Vec<Stand>, races: Races) -> Self {
-        Self::covered(Blanket::Snow, n, stands, races)
+    /// The same with a look for each side.
+    pub fn of(n: usize, stands: Vec<Stand>, looks: [impl Into<Look>; 4]) -> Self {
+        Self::covered(Blanket::Snow, n, stands, looks)
     }
 
     /// The same where something else lies on the ground and the buildings.
-    pub fn covered(blanket: Blanket, n: usize, stands: Vec<Stand>, races: Races) -> Self {
-        Self::laid(blanket, Home::Ice, n, stands, races)
+    pub fn covered(blanket: Blanket, n: usize, stands: Vec<Stand>, looks: [impl Into<Look>; 4]) -> Self {
+        Self::laid(blanket, Home::Ice, n, stands, looks.map(Into::into))
     }
 
     /// The same on the planet of another race.
-    pub fn at_home(home: Home, n: usize, stands: Vec<Stand>, races: Races) -> Self {
-        Self::laid(if home == Home::Ice { Blanket::Snow } else { Blanket::Nothing }, home, n, stands, races)
+    pub fn at_home(home: Home, n: usize, stands: Vec<Stand>, looks: [impl Into<Look>; 4]) -> Self {
+        let blanket = if home == Home::Ice { Blanket::Snow } else { Blanket::Nothing };
+        Self::laid(blanket, home, n, stands, looks.map(Into::into))
     }
 
-    fn laid(blanket: Blanket, home: Home, n: usize, stands: Vec<Stand>, races: Races) -> Self {
-        let world = World { blanket, home, ..World::of(n, &stands, races) };
+    fn laid(blanket: Blanket, home: Home, n: usize, stands: Vec<Stand>, looks: Looks) -> Self {
+        let world = World { blanket, home, ..World::of(n, &stands, looks) };
         let mut sea = Maker::default();
         let ice = homes::water(&world, &mut sea);
         let mut globe = Self::empty(world, ice);
         globe.sea = sea;
         globe.storm = (home == Home::Moor).then(|| Storm::new(&globe.world));
-        (globe.stands, globe.races) = (stands, races);
+        (globe.stands, globe.looks) = (stands, looks);
         globe.lay();
         globe
     }
@@ -158,7 +159,7 @@ impl Globe {
     fn empty(world: World, ice: Vec<bool>) -> Self {
         Self {
             stands: Vec::new(),
-            races: Races::default(),
+            looks: Looks::default(),
             marks: Marks::default(),
             moves: Vec::new(),
             acts: Acts::default(),
@@ -218,7 +219,7 @@ impl Globe {
         self.passing = passing;
         if !same {
             let (blanket, home) = (self.world.blanket, self.world.home);
-            self.world = World { blanket, home, ..World::of(self.world.n, &self.stands, self.races) };
+            self.world = World { blanket, home, ..World::of(self.world.n, &self.stands, self.looks) };
             self.planet = self.world.planet(&self.ice);
             self.lay();
         }

@@ -5,12 +5,13 @@
 use std::collections::{BTreeMap, BTreeSet};
 use std::fmt;
 
-use planet::build::world::{Race, Races};
+use planet::Home;
+use planet::build::world::{Dress, Look, Race};
 use rules::{Command, FREE, Free, GIFTS, Galaxy, Level, Skill, State, galaxies, planets};
 
-use crate::free::races;
+use crate::free::scenery;
 use crate::languages;
-use crate::match_::{Match, PLAYER, Terms, find, played};
+use crate::match_::{Match, PLAYER, Scenery, Terms, find, played};
 use crate::play::lesson;
 use crate::score::Score;
 
@@ -202,7 +203,7 @@ impl Save {
         if key == "match" {
             // With `rules 4` all planets have other maps: the moves on the old ones do not fit.
             if rules < 4 && find(&[], id).is_some() {
-                terms.races = races(&level);
+                terms.scenery = scenery(&level);
             }
             // With `rules 10` no unit stands on its own base, and land that is cut off needs room for one. Rivals play by
             // it, and what they do is not in the text. With `rules 11` a new unit goes onto land of a rival.
@@ -346,15 +347,25 @@ fn terms(head: &str) -> Option<(u32, Terms)> {
     let mut words = head.split(' ');
     let id = words.next()?.parse().ok()?;
     let mut terms = Terms::default();
+    let Scenery { looks, home } = &mut terms.scenery;
     while let Some(word) = words.next() {
         match word {
             "hard" => terms.hard = true,
             "easier" => terms.easier = true,
+            // before buildings and units could differ: the planet was that of the first rival
             "races" => {
-                for race in &mut terms.races {
-                    *race = Race::named(words.next()?)?;
+                for look in &mut *looks {
+                    *look = Race::named(words.next()?)?.into();
+                }
+                *home = Home::of(&looks[PLAYER as usize + 1..]);
+            }
+            "looks" => {
+                for look in &mut *looks {
+                    let (buildings, units) = words.next()?.split_once('/')?;
+                    *look = Look { buildings: Race::named(buildings)?, units: Dress::named(units)? };
                 }
             }
+            "planet" => *home = Home::named(words.next()?)?,
             "found" => terms.found = Some(words.by_ref().map(str::parse).collect::<Result<_, _>>().ok()?),
             _ => return None,
         }
@@ -436,12 +447,13 @@ impl fmt::Display for Save {
             writeln!(f, "won {level}\n{state}.")?;
         }
         let Some(game) = &self.playing else { return Ok(()) };
-        let Terms { hard, easier, found, races } = game.terms();
+        let Terms { hard, easier, found, scenery } = game.terms();
         write!(f, "match {}", game.level())?;
         write!(f, "{}{}", if *hard { " hard" } else { "" }, if *easier { " easier" } else { "" })?;
-        // Without it all are basalt, as in a save from before there were races.
-        if *races != Races::default() {
-            write!(f, " races{}", races.map(|race| format!(" {}", race.name())).concat())?;
+        // Without it all are basalt on ice, as in a save from before there were races.
+        if *scenery != Scenery::default() {
+            let look = |Look { buildings, units }| format!(" {}/{}", buildings.name(), units.name());
+            write!(f, " looks{} planet {}", scenery.looks.map(look).concat(), scenery.home.name())?;
         }
         if let Some(found) = found {
             write!(f, " found{}", found.iter().map(|skill| format!(" {skill}")).collect::<String>())?;
@@ -558,15 +570,27 @@ mod tests {
     fn a_kept_match_keeps_its_races() {
         let level = Free { size: 5, rivals: 3, sharp: 1, planet: 471 }.level();
         let save = Save { playing: Some(Match::start(&level)), ..Save::default() };
-        let races = |text: &str| Save::read(text, &[]).playing.unwrap().races();
+        let of = |text: &str| Save::read(text, &[]).playing.unwrap().scenery();
         let text = save.to_string();
-        assert_eq!(races(&text), crate::free::races(&level));
-        assert_ne!(races(&text), Races::default());
+        assert_eq!(of(&text), scenery(&level));
+        assert_ne!(of(&text), Scenery::default());
+        let kept = |words: &str| of(&format!("match {} hard{words} found rank2\n.\n", level.id));
+        assert_eq!(kept(""), Scenery::default(), "from before there were races");
+        let [red, yellow, green, blue] =
+            [Race::Basalt, Race::Tether, Race::Shell, Race::Keep].map(Look::from);
+        let looks = [red, yellow, green, blue];
+        let old = Scenery { looks, home: Home::Moor };
         assert_eq!(
-            races(&format!("match {} hard found rank2\n.\n", level.id)),
-            Races::default(),
-            "from before"
+            kept(" races basalt tether shell keep"),
+            old,
+            "from before buildings and units could differ"
         );
+        let red = Look { buildings: Race::Saucer, units: Dress::Keep };
+        let mixed = Scenery { looks: [red, yellow, green, blue], home: Home::Sand };
+        let text = " looks saucer/keep tether/tether shell/shell keep/keep planet sand";
+        assert_eq!(kept(text), mixed);
+        let game = Match::with(&level, Terms { scenery: mixed, ..Terms::default() });
+        assert!(Save { playing: Some(game), ..Save::default() }.to_string().contains(text));
     }
 
     #[test]
@@ -600,7 +624,7 @@ mod tests {
             let game = old.playing.as_ref().unwrap();
             assert_eq!((game.level(), game.kept().len()), (planet.id, 0), "{}", planet.id);
             assert!(game.terms().hard && game.terms().found == Some(vec![Skill::Rank2]), "{}", planet.id);
-            assert_eq!(game.races(), races(planet), "{}", planet.id);
+            assert_eq!(game.scenery(), scenery(planet), "{}", planet.id);
             assert_eq!((old.best[&31], old.hard[&31], old.found()), (90, 80, vec![Skill::Rank2]));
             assert_eq!(read(11, planet.id).playing.unwrap().kept().len(), 1, "{}", planet.id);
         }

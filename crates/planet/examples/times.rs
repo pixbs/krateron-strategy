@@ -10,7 +10,7 @@ use planet::build::acts::Acts;
 use planet::build::materials::materials;
 use planet::build::mesh::Maker;
 use planet::build::units::squads;
-use planet::build::world::{Kind, Pose, Race, Races, Stand, Unit, World};
+use planet::build::world::{Kind, Looks, Pose, Race, Stand, Unit, World};
 use planet::*;
 
 /// Views around the whole planet.
@@ -148,7 +148,7 @@ fn storm() -> [f64; 2] {
         })
         .collect();
     [0., 2.].map(|turns| {
-        let mut globe = Globe::at_home(Home::Moor, 4, stands.clone(), Races::default());
+        let mut globe = Globe::at_home(Home::Moor, 4, stands.clone(), Looks::default());
         let picture = |beat: u8| {
             let view = View { lon: f64::from(beat % 2) * turns, lat: -5., zoom: 0. };
             let start = outside::now();

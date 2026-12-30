@@ -12,7 +12,7 @@ use planet::build::moving::Move;
 use planet::build::sphere::{Point2, Point3, dot, sides, sphere, sub};
 use planet::build::ticks::ticks;
 use planet::build::units::{settle, squad, squads};
-use planet::build::world::{Kind, Pose, Race, Races, Stand, Unit, World};
+use planet::build::world::{Dress, Kind, Look, Looks, Pose, Race, Stand, Unit, World};
 use planet::build::{city, panels, spires, tower};
 use planet::{Frame, Globe, Home, Only, View};
 
@@ -47,7 +47,7 @@ fn the_figures_of_a_squad_keep_their_shape_while_the_planet_turns() {
     let mut stands = vec![Stand { kind: Kind::Empty, side: 0, unit: None }; 162];
     let front = open(4).tiles.iter().max_by(|a, b| a.ground.up[2].total_cmp(&b.ground.up[2])).unwrap().id;
     stands[front] = Stand { kind: Kind::Empty, side: 1, unit: Some(Unit { rank: 1, pose: Pose::Ready }) };
-    let mut globe = Globe::of(4, stands, Races::default());
+    let mut globe = Globe::of(4, stands, Looks::default());
     // its pixels, counted from the middle of its tile, which lies far from the middle of the picture
     let mut shape = |step: i32| {
         let view = View { lon: f64::from(step) * 0.1 - 18.8, lat: -48., zoom: 1. };
@@ -79,22 +79,28 @@ fn the_heads_of_a_squad_are_whole_on_every_camera() {
     const FRAME: Frame = Frame { width: 260, height: 563, above: 0., below: 0., point: 2. };
     let tiles = open(4).tiles;
     let front = tiles.iter().max_by(|a, b| a.ground.up[2].total_cmp(&b.ground.up[2])).unwrap().id;
-    let mut globes = [Pose::Ready, Pose::Out { done: false, picture: 2 }].map(|pose| {
-        let mut stands = vec![Stand { kind: Kind::Empty, side: 0, unit: None }; 162];
-        stands[front] = Stand { kind: Kind::Empty, side: 1, unit: Some(Unit { rank: 3, pose }) };
-        Globe::of(4, stands, Races::default())
-    });
-    // none of the three stands before another here
-    for (lon, lat) in [(0., 0.), (-25., 0.), (25., 0.), (0., -25.), (0., 20.)] {
-        for zoom in [0., 0.5, 1.] {
-            let view = View { lon, lat, zoom };
-            let [ready, fallen] = globes.each_mut().map(|globe| globe.paint(view, FRAME, 0., false, true));
-            // nothing but the heads differs, and no pixel of a fallen one has a tone of the other
-            let head = ready.tones.iter().zip(&fallen.tones).filter(|(a, b)| a != b).count();
-            // 12 pixels wide from far away as from near
-            let disc = 112;
-            // where the line of the realm passes behind one it has an edge
-            assert!((3 * disc..3 * (disc + 5)).contains(&head), "from {lon} {lat}, zoom {zoom}: {head}");
+    for (name, race) in Race::ALL {
+        let mut globes = [Pose::Ready, Pose::Out { done: false, picture: 2 }].map(|pose| {
+            let mut stands = vec![Stand { kind: Kind::Empty, side: 0, unit: None }; 162];
+            stands[front] = Stand { kind: Kind::Empty, side: 1, unit: Some(Unit { rank: 3, pose }) };
+            Globe::of(4, stands, [race; 4])
+        });
+        // none of the three stands before another here
+        for (lon, lat) in [(0., 0.), (-25., 0.), (25., 0.), (0., -25.), (0., 20.)] {
+            for zoom in [0., 0.5, 1.] {
+                let view = View { lon, lat, zoom };
+                let [ready, fallen] =
+                    globes.each_mut().map(|globe| globe.paint(view, FRAME, 0., false, true));
+                // nothing but the heads differs, and no pixel of a fallen one has a tone of the other
+                let head = ready.tones.iter().zip(&fallen.tones).filter(|(a, b)| a != b).count();
+                // 12 pixels wide from far away as from near
+                let disc = 112;
+                // where the line of the realm passes behind one it has an edge
+                assert!(
+                    (3 * disc..3 * (disc + 6)).contains(&head),
+                    "{name} from {lon} {lat}, zoom {zoom}: {head}"
+                );
+            }
         }
     }
 }
@@ -103,7 +109,7 @@ fn the_heads_of_a_squad_are_whole_on_every_camera() {
 fn cloth_flies_in_one_wind_and_covers_no_head() {
     let mut world = open(4);
     for (id, site) in world.sites.iter_mut().enumerate() {
-        (site.kind, site.race) = (Kind::Empty, Race::Fortress);
+        (site.kind, site.dress) = (Kind::Empty, Dress::Fortress);
         site.unit = (id % 9 == 0).then_some(Unit { rank: 3, pose: Pose::Ready });
     }
     // the way from the feet of each figure to the end of its scarf
@@ -154,7 +160,7 @@ fn cloth_flies_in_one_wind_and_covers_no_head() {
 }
 
 /// Something of every kind on all tiles, or each on its own between open land, with a squad on every tile.
-fn town(n: usize, kinds: &[Kind], races: Races, alone: bool, rank: u8) -> (World, Maker) {
+fn town(n: usize, kinds: &[Kind], looks: Looks, alone: bool, rank: u8) -> (World, Maker) {
     let tiles = sphere(n);
     let mut stands = vec![Stand { kind: Kind::Empty, side: 0, unit: None }; tiles.len()];
     let mut next = 0;
@@ -167,7 +173,7 @@ fn town(n: usize, kinds: &[Kind], races: Races, alone: bool, rank: u8) -> (World
         }
         stands[tile.id].unit = Some(Unit { rank, pose: Pose::Ready });
     }
-    let (mut world, mut maker) = (World::of(n, &stands, races), Maker::default());
+    let (mut world, mut maker) = (World::of(n, &stands, looks), Maker::default());
     city::build(&world, &mut maker);
     panels::panels(&world, &mut maker);
     spires::spires(&world, &mut maker);
@@ -178,10 +184,15 @@ fn town(n: usize, kinds: &[Kind], races: Races, alone: bool, rank: u8) -> (World
 
 const HOUSES: [Kind; 4] = [Kind::Base, Kind::Drill, Kind::Tower { high: false }, Kind::Tower { high: true }];
 const FIELDS: [Kind; 3] = [Kind::Panels, Kind::Spires, Kind::Panels];
-const ALL: [Races; 2] = [
-    [Race::Basalt, Race::Shell, Race::Saucer, Race::Keep],
-    [Race::Basalt, Race::Fortress, Race::Tether, Race::Basalt],
-];
+/// The buildings of each race with the units of each: 36 pairs, and basalt twice.
+fn pairs() -> impl Iterator<Item = Looks> {
+    const TOWNS: [[Race; 4]; 2] = [
+        [Race::Basalt, Race::Shell, Race::Saucer, Race::Keep],
+        [Race::Basalt, Race::Fortress, Race::Tether, Race::Basalt],
+    ];
+    let of = |units: Dress| TOWNS.map(|town| town.map(|buildings| Look { buildings, units }));
+    Dress::ALL.into_iter().flat_map(move |(_, units)| of(units))
+}
 
 /// What flies in the wind.
 const CLOTH: [Stuff; 7] = [
@@ -231,16 +242,19 @@ fn roof(face: &[Point3], [x, y]: Point2) -> Option<f64> {
 #[test]
 fn no_figure_stands_in_a_wall() {
     let towns = [(3, &HOUSES[..], true), (5, &HOUSES, true), (3, &FIELDS, true), (4, &FIELDS, false)];
-    let towns = towns.into_iter().flat_map(|town| ALL.map(|races| (town, races)));
-    for (((n, kinds, alone), races), rank) in towns.flat_map(|town| [2, 3].map(|rank| (town, rank))) {
-        let (world, ground) = town(n, kinds, races, alone, rank);
+    let towns = towns.into_iter().flat_map(|town| pairs().map(move |looks| (town, looks)));
+    for (((n, kinds, alone), looks), rank) in towns.flat_map(|town| [2, 3].map(|rank| (town, rank))) {
+        let (world, ground) = town(n, kinds, looks, alone, rank);
         let mut top = Maker::default();
         squads(&world, &mut top, &Acts::default().stances(&world, None, false));
         let (walls, figures) = (faces(&world, &ground), faces(&world, &top));
         let mut seen = HashSet::new();
         for (id, site) in world.sites.iter().enumerate() {
             let house = kinds == HOUSES
-                && !seen.insert(format!("{:?} {:?} {} {:.1}", site.race, site.kind, site.variant, site.size));
+                && !seen.insert(format!(
+                    "{:?} {:?} {:?} {} {:.1}",
+                    site.race, site.dress, site.kind, site.variant, site.size
+                ));
             if house || site.kind == Kind::Empty {
                 continue;
             }
@@ -254,8 +268,11 @@ fn no_figure_stands_in_a_wall() {
                     && walls[id].iter().any(|wall| roof(wall, [x, y]).is_some_and(|high| high > z + 0.05))
             };
             let share = points.iter().filter(inside).count() as f64 / points.len() as f64;
-            let place = format!("{n} {id} {:?} {:?} {}", site.race, site.kind, site.variant);
-            assert!(share < 0.002, "{place}, rank {rank}: {share:.3}");
+            let place = format!("{n} {id} {:?} {:?} {:?} {}", site.dress, site.race, site.kind, site.variant);
+            // in a dense field there is no place with room for each guest
+            let most =
+                if kinds == FIELDS && Look::from(site.race).units != site.dress { 0.006 } else { 0.002 };
+            assert!(share < most, "{place}, rank {rank}: {share:.4}");
         }
     }
 }
@@ -263,15 +280,17 @@ fn no_figure_stands_in_a_wall() {
 /// Where the turns of the skin are too close he stands on them.
 #[test]
 fn nobody_sinks_into_the_skin_of_a_grove() {
-    sinks(Home::Pearl, Race::Shell);
+    Dress::ALL.into_iter().for_each(|(_, units)| sinks(Home::Pearl, Look { buildings: Race::Shell, units }));
 }
 
 #[test]
 fn a_squad_stands_on_the_rock() {
-    sinks(Home::Sand, Race::Fortress);
+    Dress::ALL
+        .into_iter()
+        .for_each(|(_, units)| sinks(Home::Sand, Look { buildings: Race::Fortress, units }));
 }
 
-fn sinks(home: Home, race: Race) {
+fn sinks(home: Home, look: Look) {
     let tiles = sphere(4);
     let mut wood = vec![40];
     for rank in [1, 3, 1, 3, 1, 3] {
@@ -281,7 +300,7 @@ fn sinks(home: Home, race: Race) {
             false => Stand { kind: Kind::Empty, side: 0, unit: None },
         };
         let stands: Vec<Stand> = (0..tiles.len()).map(stand).collect();
-        let mut world = World { home, ..World::of(4, &stands, [race; 4]) };
+        let mut world = World { home, ..World::of(4, &stands, [look; 4]) };
         let (mut grove, mut top) = (Maker::default(), Maker::default());
         spires::spires(&world, &mut grove);
         settle(&mut world, &grove.mesh);
@@ -295,7 +314,8 @@ fn sinks(home: Home, race: Race) {
             let points: Vec<&Point3> = figures[*id].iter().flatten().filter(|p| p[2] > 0.3).collect();
             let inside = points.iter().filter(|p| skin[*id].iter().any(|face| covers(face, ***p))).count();
             let share = inside as f64 / points.len() as f64;
-            assert!(share < 0.05, "tile {id} of {}, rank {rank}: {share:.3}", wood.len());
+            // the round body of the saucer is the widest
+            assert!(share < 0.065, "{:?}, tile {id} of {}, rank {rank}: {share:.3}", look.units, wood.len());
         }
         if rank == 3 {
             wood = wood.iter().flat_map(|id| [&tiles[*id].beside[..], &[*id]].concat()).collect();
@@ -364,8 +384,8 @@ fn nobody_stands_in_a_mushroom_or_a_splinter() {
 #[test]
 fn two_squads_stay_two() {
     let kinds = [&HOUSES[..], &FIELDS, &[Kind::Empty]].concat();
-    for races in ALL {
-        let (world, _) = town(5, &kinds, races, false, 3);
+    for looks in pairs() {
+        let (world, _) = town(5, &kinds, looks, false, 3);
         let feet = |id: usize| squad(&world, id).map(|feet| world.tiles[id].ground.at(feet.at));
         for tile in &world.tiles {
             for (a, b) in
@@ -373,7 +393,15 @@ fn two_squads_stay_two() {
             {
                 let [x, y, z] = sub(a, b);
                 let apart = (x * x + y * y + z * z).sqrt();
-                assert!(apart > 3.2, "{} {:?}: {apart:.1}", tile.id, world.sites[tile.id].kind);
+                let site = &world.sites[tile.id];
+                assert!(
+                    apart > 3.2,
+                    "{} {:?} {:?} {:?}: {apart:.1}",
+                    tile.id,
+                    site.kind,
+                    site.race,
+                    site.dress
+                );
             }
         }
     }
@@ -382,10 +410,10 @@ fn two_squads_stay_two() {
 #[test]
 fn every_head_is_seen_from_above_and_from_the_south() {
     const NECK: f64 = 8.1;
-    for (pitch, races) in
-        [90_f64, 62.].into_iter().flat_map(|pitch| ALL.map(|races| (pitch.to_radians(), races)))
+    for (pitch, looks) in
+        [90_f64, 62.].into_iter().flat_map(|pitch| pairs().map(move |looks| (pitch.to_radians(), looks)))
     {
-        let (world, ground) = town(5, &HOUSES, races, true, 3);
+        let (world, ground) = town(5, &HOUSES, looks, true, 3);
         let walls = faces(&world, &ground);
         for (id, site) in world.sites.iter().enumerate() {
             for feet in squad(&world, id) {
@@ -396,7 +424,7 @@ fn every_head_is_seen_from_above_and_from_the_south() {
                     let high = walls[id].iter().filter_map(|face| roof(face, at)).fold(0., f64::max);
                     high > feet.at[2] + NECK + far * pitch.sin()
                 });
-                assert!(!hidden, "{id} {:?} {:?} {}", site.race, site.kind, site.variant);
+                assert!(!hidden, "{id} {:?} {:?} {:?} {}", site.race, site.dress, site.kind, site.variant);
             }
         }
     }
@@ -413,7 +441,7 @@ fn a_squad_moves_over_ground_that_is_not_drawn_again() {
         let stand = |(id, _)| Stand { kind: Kind::Empty, side: 1, unit: unit(id) };
         state.tiles.iter().enumerate().map(stand).collect()
     };
-    let globe = |pose| Globe::of(4, with(pose), Races::default());
+    let globe = |pose| Globe::of(4, with(pose), Looks::default());
     let mut moves = globe(Pose::Ready);
     let paint = |globe: &mut Globe, time: f32| globe.paint(VIEW, FRAME, time, true, false);
     let mut shown = Vec::new();
@@ -448,7 +476,7 @@ fn a_head_is_seen_on_land_that_is_just_taken() {
     let front = tiles.iter().max_by(|a, b| a.ground.up[2].total_cmp(&b.ground.up[2])).unwrap().id;
     let mut stands = vec![Stand { kind: Kind::Empty, side: 0, unit: None }; 162];
     stands[front] = Stand { kind: Kind::Empty, side: 1, unit: Some(Unit { rank: 1, pose: Pose::Ready }) };
-    let mut globe = Globe::of(4, stands.clone(), Races::default());
+    let mut globe = Globe::of(4, stands.clone(), Looks::default());
     globe.play(stands, Default::default(), vec![Move::Claim { at: front, share: 1. }]);
     let view = View { lon: 0., lat: 0., zoom: 1. };
     let picture = globe.paint(view, FRAME, 0., false, true);

@@ -12,7 +12,7 @@ use super::city::seen;
 use super::materials::Stuff;
 use super::mesh::{Maker, Top};
 use super::sphere::{self, Ground, Point2, Point3, add, length, lerp, mul, sides, sub};
-use super::world::{Kind, Race, World};
+use super::world::{Dress, Kind, Race, World};
 use crate::maths::{cos, sin};
 use crate::{Head, Home, Mesh, Only, Point};
 
@@ -83,6 +83,48 @@ const RACES: [[Place; 3]; 5] = [
     [(2., -8., -16.), (-4., -7., -46.), (2., -3., 0.)],
 ];
 
+/// Where the squads of the other races stand, if those places are too close for one of them.
+fn guests(kind: Kind, race: Race, layout: usize) -> Option<[Place; 3]> {
+    Some(match (kind, race, layout) {
+        (Kind::Base, Race::Basalt, _) => [(4.25, -7.5, 30.), (-0.25, -9., 30.), (-4.25, -6.5, -30.)],
+        (Kind::Base, Race::Saucer, _) => [(-6., -6.8, -60.), (-8.25, -2., 60.), (-3., 8.5, 16.)],
+        (Kind::Base, Race::Keep, _) => [(1.25, -7.75, 46.), (-3.75, -8.25, -60.), (5.75, -5.5, -14.)],
+        (Kind::Base, Race::Fortress, _) => [(1.5, -8.5, -16.), (-4.5, -7., -60.), (6.75, -4.25, 16.)],
+        (Kind::Base, Race::Tether, _) => [(3.5, -6.75, 0.), (-2., -7., 16.), (6.75, 2.5, 46.)],
+        (Kind::Drill, Race::Basalt, 3) => [(3.5, -6., 0.), (-0.75, -2.75, 46.), (5., 0., 16.)],
+        (Kind::Drill, Race::Basalt, 6) => [(-0.5, -8., -46.), (-4.5, -5., 0.), (0., -2.55, 16.)],
+        (Kind::Drill, Race::Basalt, 10) => [(1.5, -7.5, -30.), (-2.25, -2.5, 30.), (3.5, -2., 0.)],
+        (Kind::Drill, Race::Keep, _) => [(-1.5, -7.5, -30.), (3.75, -6.5, 16.), (8.25, -1., 46.)],
+        (Kind::Drill, Race::Fortress, _) => [(0.95, -7.7, 0.), (6.15, -4.5, 30.), (-7.05, -4.25, -60.)],
+        (Kind::Drill, Race::Tether, _) => [(1.25, -8.5, -16.), (-4., -7., -46.), (2.25, -3.5, -14.)],
+        (Kind::Tower { high: false }, Race::Shell, _) => {
+            [(-7.3, -5.4, -30.), (0.5, -9., 16.), (6.9, -5.6, -14.)]
+        }
+        (Kind::Tower { high: false }, Race::Fortress, _) => {
+            [(-5.5, -6., -46.), (-0.5, -9., 0.), (4.5, -6.5, -14.)]
+        }
+        (Kind::Tower { high: false }, Race::Tether, _) => {
+            [(-7.25, -4.25, -16.), (0.5, -9., 0.), (5.5, -6., 0.)]
+        }
+        (Kind::Tower { high: true }, Race::Basalt, _) => {
+            [(-5.5, -6., -46.), (-0.5, -9., 0.), (5.5, -5.75, -14.)]
+        }
+        (Kind::Tower { high: true }, Race::Shell, _) => {
+            [(-8.4, -4.9, -30.), (0.9, -9.2, 0.), (7.7, -5.3, -16.)]
+        }
+        (Kind::Tower { high: true }, Race::Saucer, _) => {
+            [(-7., -5.6, -60.), (-0.1, -9., 0.), (7.4, -5., -2.)]
+        }
+        (Kind::Tower { high: true }, Race::Fortress, _) => {
+            [(-6.75, -5., -60.), (-2.75, -8., -30.), (2.25, -8., 14.)]
+        }
+        (Kind::Tower { high: true }, Race::Tether, _) => {
+            [(-4.55, -6.8, -16.), (-0.25, -9., 0.), (4.5, -6.5, -14.)]
+        }
+        _ => return None,
+    })
+}
+
 /// A figure on its tile: where its feet are, and cosine and sine of how far it is turned to its left.
 #[derive(Clone, Copy, Debug)]
 pub struct Feet {
@@ -124,27 +166,83 @@ fn stand(places: [Place; 3], size: f64) -> [Feet; 3] {
 pub fn squad(world: &World, id: usize) -> [Feet; 3] {
     let site = &world.sites[id];
     site.squad.unwrap_or_else(|| {
-        let places = match (site.kind, site.race) {
+        let guests = if site.is_own() { None } else { guests(site.kind, site.race, site.variant) };
+        let places = guests.unwrap_or_else(|| match (site.kind, site.race) {
             (Kind::Base, race) => BASES[race as usize],
             (Kind::Drill, Race::Basalt) => DRILLS[site.variant],
             (Kind::Drill, race) => RACES[race as usize - 1],
             (Kind::Tower { high }, race) => TOWERS[race as usize][usize::from(high)],
             (Kind::Sea | Kind::Empty | Kind::Panels | Kind::Spires, _) => OPEN,
-        };
+        });
         stand(places, site.size)
     })
 }
 
-/// Pixels forward and to the left, and a radius: what of a figure of each race must not be in a wall. His body, then what
-/// he holds.
-const ROOM: [&[(Point2, f64)]; 6] = [
-    &[([0., 0.], 5.4), ([3.2, -7.2], 1.8), ([4.6, 1.], 2.), ([4.6, 5.2], 2.6)],
-    &[([-1.1, 0.], 4.8), ([2.6, 6.2], 2.)],
-    &[([0., 0.], 7.)],
-    &[([-0.5, 0.], 5.4), ([-1., 5.], 2.4), ([3.2, -7.2], 1.8), ([5., 2.2], 4.4)],
-    &[([0., 0.], 4.8), ([5., 7.], 2.4), ([3.2, -7.4], 2.4)],
-    &[([-0.4, 0.], 5.4), ([3.6, -5.4], 2.), ([4., 3.], 2.), ([4.1, 7.4], 2.)],
+/// What the units of a look bring with them.
+pub(super) struct Outfit {
+    /// The faces of a figure.
+    shapes: &'static str,
+    /// How far a gown or a coat flies when he runs.
+    pub trails: f64,
+    /// Without legs: it glides.
+    pub glides: bool,
+    /// His cloth flies in the wind.
+    pub flies: bool,
+    /// From rank 2 on a spear stands over his head.
+    spear: bool,
+    /// Pixels forward and to the left, and a radius: what must not be in a wall. His body, then what he holds.
+    room: &'static [(Point2, f64)],
+}
+
+const PLAIN: Outfit = Outfit { shapes: "", trails: 1., glides: false, flies: false, spear: false, room: &[] };
+
+/// In the order of [`Dress`].
+static OUTFITS: [Outfit; 6] = [
+    Outfit {
+        shapes: include_str!("../../shapes/squads.txt"),
+        spear: true,
+        room: &[([0., 0.], 5.4), ([3.2, -7.2], 1.8), ([4.6, 1.], 2.), ([4.6, 5.2], 2.6)],
+        ..PLAIN
+    },
+    Outfit {
+        shapes: include_str!("../../shapes/shell.txt"),
+        // a gown that flies as far as a coat looks like one more figure
+        trails: 0.25,
+        room: &[([-1.1, 0.], 4.8), ([2.6, 6.2], 2.)],
+        ..PLAIN
+    },
+    Outfit {
+        shapes: include_str!("../../shapes/saucer.txt"),
+        trails: 0.,
+        glides: true,
+        room: &[([0., 0.], 7.)],
+        ..PLAIN
+    },
+    Outfit {
+        shapes: include_str!("../../shapes/keep.txt"),
+        spear: true,
+        room: &[([-0.5, 0.], 5.4), ([-1., 5.], 2.4), ([3.2, -7.2], 1.8), ([5., 2.2], 4.4)],
+        ..PLAIN
+    },
+    Outfit {
+        shapes: include_str!("../../shapes/fortress.txt"),
+        flies: true,
+        room: &[([0., 0.], 4.8), ([5., 7.], 2.4), ([3.2, -7.4], 2.4)],
+        ..PLAIN
+    },
+    Outfit {
+        shapes: include_str!("../../shapes/tether.txt"),
+        room: &[([-0.4, 0.], 5.4), ([3.6, -5.4], 2.), ([4., 3.], 2.), ([4.1, 7.4], 2.)],
+        ..PLAIN
+    },
 ];
+
+impl Dress {
+    pub(super) fn outfit(self) -> &'static Outfit {
+        &OUTFITS[self as usize]
+    }
+}
+
 /// Between the feet of two figures, and from there to the border of the tile.
 const APART: f64 = 3.6;
 const INSIDE: f64 = 1.7;
@@ -183,13 +281,21 @@ pub fn settle(world: &mut World, ground: &Mesh) {
             things.entry(id).or_default().push(Thing { outline, low, high, mid, reach });
         }
     }
+    let mut things: Vec<_> = things.into_iter().collect();
+    things.sort_unstable_by_key(|(id, _)| *id);
     for (id, things) in things {
-        let mut free = squad(world, id);
+        let (tile, mut free) = (&world.tiles[id], squad(world, id));
         let rock = world.home == Home::Sand && world.sites[id].kind == Kind::Spires;
-        for k in 0..free.len() {
-            let room = ROOM[world.sites[id].race as usize];
-            free[k] =
-                nearest(&world.tiles[id].outline, (world.home, rock), &things, room, free[k], &free[..k]);
+        // Who is not at home here also keeps away from the squads beside him.
+        let around = if world.sites[id].is_own() { &[][..] } else { &tile.beside };
+        let land = around.iter().filter(|k| world.sites[**k].kind != Kind::Sea);
+        let feet = |k: &usize| squad(world, *k).map(|feet| world.tiles[*k].ground.at(feet.at));
+        let mut others: Vec<Point2> =
+            land.flat_map(feet).map(|at| tile.ground.flatten(sphere::unit(at))).collect();
+        for feet in &mut free {
+            let room = world.sites[id].dress.outfit().room;
+            *feet = nearest(&tile.outline, (world.home, rock), &things, room, *feet, &others);
+            others.push([feet.at[0], feet.at[1]]);
         }
         world.sites[id].squad = Some(free);
     }
@@ -210,7 +316,7 @@ fn nearest(
     things: &[Thing],
     room: &[(Point2, f64)],
     feet: Feet,
-    others: &[Feet],
+    others: &[Point2],
 ) -> Feet {
     let [x, y, _] = feet.at;
     let places = (0..=FAR).flat_map(|far| {
@@ -232,7 +338,7 @@ fn nearest(
     let walls: Vec<&Thing> = things.iter().filter(stands).collect();
     let lacks = |p: Point2, most: f64| {
         let border = sides(outline).map(|(a, b)| cross2(sub(b, a), sub(p, a)) / length(sub(b, a)) - INSIDE);
-        let apart = others.iter().map(|other| length(sub(p, [other.at[0], other.at[1]])) - APART);
+        let apart = others.iter().map(|other| length(sub(p, *other)) - APART);
         let mut lack = -border.chain(apart).fold(0., f64::min);
         let part =
             |(at, r): &(Point2, f64)| (add(p, mul(ahead(turned(*at, feet.turned)), PIXEL[0])), r * PIXEL[0]);
@@ -304,7 +410,7 @@ fn turned([f, l]: Point2, [c, s]: Point2) -> Point2 {
     [f * c - l * s, f * s + l * c]
 }
 
-/// The clothes of a race.
+/// The faces of a figure, with their corners.
 struct Clothes {
     sides: Vec<Side>,
     corners: Vec<Corner>,
@@ -331,20 +437,12 @@ struct Side {
     fold: f64,
 }
 
-/// In the order of [`Race`].
+/// In the order of [`Dress`].
 static FIGURES: LazyLock<[Clothes; 6]> = LazyLock::new(|| {
-    [
-        include_str!("../../shapes/squads.txt"),
-        include_str!("../../shapes/shell.txt"),
-        include_str!("../../shapes/saucer.txt"),
-        include_str!("../../shapes/keep.txt"),
-        include_str!("../../shapes/fortress.txt"),
-        include_str!("../../shapes/tether.txt"),
-    ]
-    .map(|file| {
+    OUTFITS.each_ref().map(|outfit| {
         let mut corners = Vec::new();
         let mut places = HashMap::new();
-        let sides = file.lines().map(|line| side(line, &mut corners, &mut places)).collect();
+        let sides = outfit.shapes.lines().map(|line| side(line, &mut corners, &mut places)).collect();
         Clothes { sides, corners }
     })
 });
@@ -437,7 +535,7 @@ pub fn squads(world: &World, maker: &mut Maker, stances: &[(usize, u8, [Stance; 
         let ground = world.tiles[*id].ground;
         maker.on(&world.tiles[*id]);
         for (k, (feet, stance)) in squad(world, *id).into_iter().zip(stances).enumerate() {
-            figure(maker, (feet, &ground), (world.sites[*id].race, *rank), stance, k == 0);
+            figure(maker, (feet, &ground), (world.sites[*id].dress, *rank), stance, k == 0);
         }
     }
 }
@@ -445,7 +543,7 @@ pub fn squads(world: &World, maker: &mut Maker, stances: &[(usize, u8, [Stance; 
 pub(super) fn figure(
     maker: &mut Maker,
     (feet, ground): (Feet, &Ground),
-    (race, rank): (Race, u8),
+    (dress, rank): (Dress, u8),
     stance: &Stance,
     leads: bool,
 ) {
@@ -453,7 +551,7 @@ pub(super) fn figure(
         return;
     }
     let rank = rank - u8::from(stance.before);
-    let stance = &stance.worn(race, rank);
+    let stance = &stance.worn(dress.outfit(), rank);
     let [x, y, z] = feet.at;
     let looks = turned(feet.turned, [cos(stance.faces), sin(stance.faces)]);
     let place = |[f, l, up]: Point3| {
@@ -465,7 +563,7 @@ pub(super) fn figure(
     if stance.small >= 1. {
         return;
     }
-    let Clothes { sides, corners } = &FIGURES[race as usize];
+    let Clothes { sides, corners } = &FIGURES[dress as usize];
     let now = |corner: &Corner| match corner.part {
         _ if !corner.ranks[usize::from(rank)] => [0.; 3],
         Part::Cloth => place(stance.cloth(corner.at, corner.follows, wind)),
@@ -496,7 +594,7 @@ pub(super) fn tops(world: &World, id: usize, rank: u8, stances: &[Stance; 3]) ->
     let feet = squad(world, id).map(|feet| feet.at);
     let over = |k: usize, high: f64| [feet[k][0], feet[k][1], feet[k][2] + high];
     let head = |k: usize| over(k, stances[k].neck(NECK * PIXEL[1])[2] + f64::from(Head::RADIUS));
-    let spear = rank > 1 && matches!(world.sites[id].race, Race::Basalt | Race::Keep);
+    let spear = rank > 1 && world.sites[id].dress.outfit().spear;
     [[0, 1, 2].map(head), [0, 1, 2].map(|k| over(k, if spear { SPEAR } else { 0. }))]
 }
 
@@ -507,7 +605,7 @@ mod tests {
 
     #[test]
     fn light_runs_along_the_folds_and_none_blinks() {
-        let cloth = FIGURES[Race::Fortress as usize].sides.iter().filter(|side| side.part == Part::Cloth);
+        let cloth = FIGURES[Dress::Fortress as usize].sides.iter().filter(|side| side.part == Part::Cloth);
         for side in cloth {
             let tone = |picture: u32| {
                 let breeze = Breeze::at(f64::from(picture) / 12., 0.3, 1);

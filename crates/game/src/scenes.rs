@@ -14,7 +14,7 @@ use planet::build::marks::Marks;
 use planet::build::moving::Move;
 use planet::build::run::{Goes, Times};
 use planet::build::sphere::{Point3, sphere, tile_at};
-use planet::build::world::{Kind, Pose, Race, Races, Stand, Unit};
+use planet::build::world::{Kind, Looks, Pose, Race, Stand, Unit};
 use planet::{Globe, Home, View};
 use rules::planets;
 
@@ -170,7 +170,7 @@ impl Squads {
             let (kind, unit) = on(side, row);
             stands[tile_at(&tiles, place, None).id] = Stand { kind, side, unit: Some(unit) };
         }
-        let globe = Globe::of(N, stands.clone(), Races::default());
+        let globe = Globe::of(N, stands.clone(), Looks::default());
         Self { globe, stands, zoom, east: EAST, time: 0. }
     }
 }
@@ -237,7 +237,7 @@ fn strips(picture: &mut Picture, all: &[Strip]) {
     for &(rank, pose) in all {
         let mut stands = vec![Stand { kind: Kind::Empty, side: 0, unit: None }; tiles.len()];
         stands[at].side = 1;
-        let mut globe = Globe::of(N, stands.clone(), Races::default());
+        let mut globe = Globe::of(N, stands.clone(), Looks::default());
         let long = pictures(pose(0)) as u8;
         for i in 0..=long {
             let unit = Unit { rank, pose: pose(i) };
@@ -337,7 +337,7 @@ fn gusts(picture: &mut Picture) {
     let frame =
         planet::Frame { width: cell[0] as usize, height: cell[1] as usize, above: 0., below: 0., point: 1.5 };
     for k in 0..4 {
-        let mut globe = Globe::at_home(Home::Moor, level.first.n, stands.clone(), free::races(level));
+        let mut globe = Globe::at_home(Home::Moor, level.first.n, stands.clone(), free::scenery(level).looks);
         let view = View { lon: 0., lat: 20., zoom: 0.7 };
         let whole = globe.paint(view, frame, k as f32 * 0.9, true, false);
         (picture.palette, picture.sky) = (whole.palette, whole.sky);

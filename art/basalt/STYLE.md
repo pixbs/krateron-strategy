@@ -764,7 +764,7 @@ Where the feet of the three are, in px of the near tile from the middle. Whateve
 | Base of basalt | 11 right, 11 down | 4 left, 12 down | 16 left, 10 down |
 | Drill | Three places before and beside the main house, others for each layout | | |
 
-All numbers, also those of the other five races, stand in units in `crates/planet/src/build/units.rs`: `OPEN`, `TOWER`, `BASES`, `DRILLS`, `RACES`. `crates/planet/tests/units.rs` says who stands in a wall or behind one.
+All numbers, also those of the other five races, stand in units in `crates/planet/src/build/units.rs`: `OPEN`, `TOWERS`, `BASES`, `DRILLS`, `RACES`, and `guests` for a squad of another race. `crates/planet/tests/units.rs` says who stands in a wall or behind one.
 
 So a new drill has its main house at the back, a low house on one side, and nothing on the other and in front.
 
