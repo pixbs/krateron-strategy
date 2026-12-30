@@ -439,7 +439,7 @@ store.planet: Planet
 store.buy: Buy
 store.use: Use
 # On the plate, beside the name of a galaxy: his side looks so now, it is his, so many coins are missing.
-# Room: 132 pixels.
+# Room: 136 pixels.
 store.in-use: In use
 store.yours: Yours
 store.short coins=one: {coins} coin short
