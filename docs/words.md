@@ -14,6 +14,8 @@ lost.units: {units} units
 - A name, a colon, a blank, the text. The name is never translated.
 - `#` starts a comment: where the words are seen, how much room they have.
 - `{units}` is a place. The game puts a number or a name there. It may stand anywhere in the sentence. It may be left out only where a case says it, `rank=2`.
+- `~` is where a long word may break: `Vertei~digungs~turm`. It is not seen in a row, at its end it is a hyphen. `|` always starts a new row, but in `end.name`, where it does so only if the name is too long.
+- A blank that never breaks, U+00A0, stands where French wants one before `:` and `?`.
 - `units=one` is a case: this line holds only when the place has that value. The line without a case holds for all the rest, and every name needs one.
 
 ## Cases
@@ -67,7 +69,7 @@ planet.47.start.2.ring: Everybody can see you, Hood. You are the only one who wh
 | is 70 pixels wide | more than its room: the widest row, in small letters |
 | has 140 letters | something that is said has 136 at most |
 
-- Room for a word stands in the English file, in the comment above: `Room: 62 pixels`. It holds up to the next comment.
+- Room for a word stands in the English file, in the comment above: `Room: 62 pixels`, or `Room: 62 pixels, 2 rows` where it may break. It holds up to the next comment.
 - `cargo x check` proves all but what is missing: whoever adds an English line need not write all languages at once. `cargo x check long` wants every language whole, and opens every scene in it.
 - A line that cannot be read stops the build, so does any mistake in the English files.
 
@@ -79,6 +81,7 @@ planet.47.start.2.ring: Everybody can see you, Hood. You are the only one who wh
 - Two spots share a line only if they mean the same. `Build` on a key is a command, elsewhere it is a noun.
 - Give every number and every side a sentence is about, also one that the English text does not use.
 - Names of planets and what is said: `crates/game/src/story.rs`.
+- A blank never stands in the code between two texts, some languages have none: `words::whole` for rows that become one.
 - Several things in a row: `words::list`. Several sentences: `words::sentences`.
 - A name that is not there, or a place that is not given, does not build. A line that cannot be read stops the build with its file and number.
 
@@ -92,12 +95,14 @@ The game takes the first language of the system that it has, else English. There
 | iPhone | Settings, the app, Language: among those of `CFBundleLocalizations` in `shell/ios/project.yml` |
 | Android | from 13 on Settings, the app, Language: among those of `shell/android/src/main/res/xml/languages.xml`. Before that the language of the phone |
 
-Only the two letters count: `es-MX` is `es`, `pt-PT` is `pt`. When it changes, the place on the screen is opened anew and a match goes on from its last command.
+The region does not count: `es-MX` is `es`, `pt-PT` is `pt`. But Chinese has two files: `zh-Hant` for Taiwan, Hong Kong and Macau, `zh-Hans` for all else. When it changes, the place on the screen is opened anew and a match goes on from its last command.
 
 ## A new language
 
-1. Copy `en.txt` to its two letters, `de.txt`, and `en-story.txt` to `de-story.txt`. Translate the texts, add or take away lines with cases.
+1. Copy `en.txt` to its letters, `de.txt` or `zh-Hans.txt`, and `en-story.txt` to `de-story.txt`. Translate the texts, add or take away lines with cases.
 2. Counts it in another way than English? One line in `form`, `crates/game/src/words/read.rs`.
 3. Name it on both phones, sorted: in the two files above. Portuguese is `pt-BR` there.
 4. `cargo x words de` until it says `whole`. Then look: `cargo x look all phone de`, tablet and desktop too.
 5. `cargo x check`.
+
+How much room there is shows a made-up language, a third wider than English, before any translation is there: `cargo x look <scene> <screen> long`. It is made from `en.txt` by `crates/game/src/words/long.rs`, and no player ever gets it. All tests of the layout run in it too, the quick ones in every language, the long ones in every language with `cargo x check long`.

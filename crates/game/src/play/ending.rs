@@ -29,6 +29,7 @@ const EDGE: i32 = 16;
 /// Between two things, the least where that does not fit, and the most where there is room.
 const GAP: i32 = 13;
 const TIGHT: i32 = 8;
+const LEAST: i32 = 5;
 const LOOSE: i32 = 24;
 /// From the receipt to the air of the planet, and how far that air reaches, in radii.
 const ROOM: i32 = 14;
@@ -286,7 +287,10 @@ impl Line {
     fn high(&self, room: i32) -> i32 {
         let row = text::line_height(false);
         match self {
-            Line::Name(name) => (BIG + 5) * whose(name, room).len() as i32 - 5,
+            Line::Name(name) => {
+                let rows = whose(name, room);
+                text::step(&rows) * (rows.len() as i32 - 1) + BIG
+            }
             Line::Score(_) => BIG,
             Line::Count(..) => SMALL,
             Line::Rule => 1,
@@ -305,8 +309,10 @@ impl Line {
         };
         match self {
             Line::Name(name) => {
-                for (row, name) in (0..).zip(whose(name, room)) {
-                    text::line(picture, &name, x, y + (BIG + 5) * row, true, Tone::Night);
+                let rows = whose(name, room);
+                let step = text::step(&rows);
+                for (row, name) in (0..).zip(rows) {
+                    text::line(picture, &name, x, y + step * row, true, Tone::Night);
                 }
             }
             Line::Count(what, less) => {
@@ -349,14 +355,14 @@ impl Line {
 
     fn said(&self) -> String {
         match self {
-            Line::Name(name) => name.replace('|', " "),
+            Line::Name(name) => words::whole(name),
             Line::Count(what, less) => {
                 word!("said.count", what = what.as_str(), less = less.as_str())
             }
             Line::Rule => String::new(),
             Line::Score(score) => word!("said.score", score = *score),
             Line::Thing { name, number, words, .. } => {
-                words::said(&[name, number, words].map(|part| part.replace('|', " ")))
+                words::said(&[name, number, words].map(|part| words::whole(part)))
             }
         }
     }
@@ -375,11 +381,12 @@ impl Line {
 
 /// The name of a planet and whose it is, in one row or, where that is too wide, in two or three.
 fn whose(name: &str, room: i32) -> Vec<String> {
-    let row = name.replace('|', " ");
+    let row = words::whole(name);
     match name.split_once('|').filter(|_| text::width(&row, true) > room) {
         Some((planet, whose)) => {
             let (first, second) = text::broken(planet, room, true);
-            [Some(first), second, Some(whose)].into_iter().flatten().map(str::to_owned).collect()
+            let whose = text::split(whose, room, true).into_iter().map(Some);
+            [Some(first), second].into_iter().chain(whose).flatten().map(str::to_owned).collect()
         }
         None => vec![row],
     }
@@ -545,6 +552,19 @@ impl Ending {
         places(zones, Main::Outside(self.items.len() as i32), Row::None, &Told::default()).main
     }
 
+    /// So much room the longest row needs that does not break: words at the left, a number at the right.
+    fn wide(&self) -> i32 {
+        let wide = |line: &Line| match line {
+            Line::Count(what, less) => text::width(what, false) + SIGN + text::width(less, false),
+            Line::Thing { sign, name, number, page, .. } => {
+                let number = if number.is_empty() { 0 } else { SIGN + text::width(number, false) };
+                side(sign) + text::width(name, false) + number.max(corner(*page) + 4)
+            }
+            _ => 0,
+        };
+        self.lines.iter().map(wide).max().unwrap_or(0)
+    }
+
     /// The receipt and the planet share what the keys leave free.
     fn paper(&self, zones: &Zones) -> Paper {
         let keys = self.keys(zones);
@@ -556,7 +576,7 @@ impl Ending {
             // Wider only for the longest names: they have two rows.
             let Line::Name(name) = &self.lines[0] else { unreachable!("the name comes first") };
             let name = name.split_once('|').map_or(0, |(planet, _)| text::width(planet, true));
-            let width = WIDE.max(name + 2 * EDGE);
+            let width = WIDE.max(name.max(self.wide()) + 2 * EDGE);
             (left - 10 - width, width, zones.height)
         };
         // Lying it goes down to the edge of the screen, and that can be covered.
@@ -567,13 +587,23 @@ impl Ending {
             for (i, line) in self.lines.iter().enumerate() {
                 let high = line.high(room);
                 lines.push([y, high]);
-                let next = matches!((line, self.lines.get(i + 1)), (Line::Count(..), Some(Line::Count(..))));
-                y += high + if next { text::line_height(false) - SMALL } else { gap };
+                y += high
+                    + match (line, self.lines.get(i + 1)) {
+                        (Line::Count(..), Some(Line::Count(..))) => text::line_height(false) - SMALL,
+                        // The hexagon of its page is higher than the row.
+                        (_, Some(Line::Thing { page: Some(_), .. })) => gap.max(TIGHT),
+                        _ => gap,
+                    };
             }
             Paper { x, width, low, lines, high: EDGE + y - gap + below, planet: [0; 3] }
         };
         let fits = |gaps: std::ops::RangeInclusive<i32>, most: i32| {
-            gaps.rev().map(lay).find(|paper| paper.high <= most).unwrap_or_else(|| lay(TIGHT))
+            let good = gaps.rev().map(lay).find(|paper| paper.high <= most);
+            // Closer only where that is of use, or the name would leave the screen.
+            let least = lay(LEAST);
+            good.unwrap_or_else(|| {
+                if least.high <= most && !zones.low() || lay(TIGHT).high >= low { least } else { lay(TIGHT) }
+            })
         };
         if !zones.upright {
             let least = zones.height * 98 / 300;
@@ -587,11 +617,16 @@ impl Ending {
         // The gaps get smaller before the planet falls below this.
         let good = zones.width * 3 / 10;
         let radius = beside(GAP).max(beside(TIGHT).min(good)).clamp(good.min(58), zones.width * 4 / 10);
+        // A long name takes some of the planet, not of the air around it.
+        let small = !zones.low() && lay(LEAST).high > all - 2 * air(radius);
+        let radius = if small { beside(LEAST).clamp(40, radius) } else { radius };
         let most = all - 2 * air(radius);
         let paper = fits(TIGHT..=LOOSE, most);
         // Little to print: it stays short, and the planet comes down to it. In a very low window it goes over its foot.
         let y = (low - paper.high - ROOM - air(radius)).max(zones.top + 8 + air(radius));
-        Paper { planet: [zones.width / 2, y, radius], ..paper }
+        // The highest one comes closer to the keys.
+        let low = low.max(paper.high.min(low + 8));
+        Paper { planet: [zones.width / 2, y, radius], low, ..paper }
     }
 
     /// All of the picture, so nothing is cut off while the camera goes out. The planet lies in what is left free.
@@ -697,6 +732,7 @@ impl Ending {
             let form = if i == last { key::Form::Star } else { key::Form::Beside };
             let key = key::Key {
                 sign,
+                room: key::ALONE,
                 word: &word,
                 form,
                 state,
@@ -1015,7 +1051,16 @@ fn lost(id: u32) -> Ending {
 
 pub(crate) const SCENES: &[Scene] = &[
     ("win", || Shown::scene(|| detunata(false, 1, Some("tower"), Vec::new()))),
-    ("win-all", || Shown::scene(|| detunata(false, 2, Some("high"), vec!["Obsidian", "Galena"]))),
+    ("win-all", || {
+        Shown::scene(|| {
+            detunata(
+                false,
+                2,
+                Some("high"),
+                vec![story::line("galaxy.obsidian"), story::line("galaxy.galena")],
+            )
+        })
+    }),
     ("win-again", || Shown::scene(|| detunata(false, 0, None, Vec::new()))),
     ("win-hard", || Shown::scene(|| detunata(true, 1, None, Vec::new()))),
     ("win-free", || {
@@ -1024,7 +1069,7 @@ pub(crate) const SCENES: &[Scene] = &[
     ("win-last", || Shown::scene(|| quick(planets().last().expect("the map has planets"), Some("end")))),
     ("win-talk", || {
         Shown::scene(|| {
-            let ring = (Figure::Ring, Mood::Glad, "It is quiet here now. I like it.");
+            let ring = (Figure::Ring, Mood::Glad, story::line("planet.31.win.1.ring"));
             said(detunata(false, 1, Some("tower"), Vec::new()), "win", &[ring])
         })
     }),
@@ -1032,8 +1077,8 @@ pub(crate) const SCENES: &[Scene] = &[
     ("loss-base", || Shown::scene(|| Ending { says: Vec::new(), ..lost(33) })),
     ("loss-two", || {
         Shown::scene(|| {
-            let machine = (Figure::Machine, Mood::Calm, "Please come again. We keep your place.");
-            said(lost(40), "loss", &[machine, (Figure::Ring, Mood::Low, "We will.")])
+            let machine = (Figure::Machine, Mood::Calm, story::line("galaxy.galena.loss.1.machine"));
+            said(lost(40), "loss", &[machine, (Figure::Ring, Mood::Low, story::line("planet.40.win.2.ring"))])
         })
     }),
 ];
@@ -1295,15 +1340,15 @@ mod tests {
                 Line::Thing { sign, name, number, words, page } => {
                     let beside = wide(number) + if page.is_some() { 24 } else { 0 };
                     let row = side(sign) + wide(name) + beside;
-                    words.split([' ', '|']).map(|word| side(sign) + wide(word)).fold(row, i32::max)
+                    let rows = text::split(words, room - side(sign), false);
+                    rows.into_iter().map(|words| side(sign) + wide(words)).fold(row, i32::max)
                 }
             };
             assert!(widest <= room, "{name}: {widest} of {room}, {line:?}");
         }
     }
 
-    #[test]
-    fn every_receipt_is_whole_and_leaves_the_planet_its_air() {
+    fn receipts_whole() {
         let titles: Vec<_> = galaxies().iter().map(story::galaxy).collect();
         let long = titles.iter().max_by_key(|title| text::width(title, false)).unwrap();
         let screen = |width, height| Screen { width, height, density: 1.0, covered: [0.0; 4] };
@@ -1327,5 +1372,16 @@ mod tests {
                 assert!(air >= ROOM, "{}: {air}", level.id);
             }
         }
+    }
+
+    #[test]
+    fn every_receipt_is_whole_and_leaves_the_planet_its_air() {
+        crate::words::in_widest(receipts_whole);
+    }
+
+    #[test]
+    #[ignore = "the end of a milestone"]
+    fn every_receipt_is_whole_and_leaves_the_planet_its_air_in_every_language() {
+        crate::words::in_each(receipts_whole);
     }
 }

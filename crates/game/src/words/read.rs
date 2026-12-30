@@ -26,10 +26,13 @@ impl<'a> Line<'a> {
         self.places().chain(places(self.note))
     }
 
-    /// `Room: 62 pixels` in the comment above: how wide it may be in small letters.
+    /// `Room: 62 pixels, 2 rows` in the comment above: how wide a row may be in small letters, and how many there are.
     #[allow(dead_code, reason = "the proof asks")]
-    pub fn room(&self) -> Option<i32> {
-        self.note.split_once("Room: ")?.1.split(' ').next()?.parse().ok()
+    pub fn room(&self) -> Option<(i32, usize)> {
+        let mut words = self.note.split_once("Room: ")?.1.split(' ');
+        let room = words.next()?.parse().ok()?;
+        let rows = words.next().filter(|word| *word == "pixels,").and_then(|_| words.next()?.parse().ok());
+        Some((room, rows.unwrap_or(1)))
     }
 
     /// Somebody says it: `planet.47.start.1.hood`.
@@ -91,7 +94,7 @@ pub fn read(file: &str) -> Result<Vec<(usize, Line<'_>)>, (usize, String)> {
 pub fn form(language: &str, number: u64) -> &'static str {
     let (last, teen) = (number % 10, (11..=14).contains(&(number % 100)));
     let (one, few) = match language {
-        "id" | "ja" | "ko" => (false, false),
+        "id" | "ja" | "ko" | "zh-Hans" | "zh-Hant" => (false, false),
         "fr" | "pt" => (number < 2, false),
         "pl" => (number == 1, (2..=4).contains(&last) && !teen),
         "ru" | "uk" => (last == 1 && !teen, (2..=4).contains(&last) && !teen),

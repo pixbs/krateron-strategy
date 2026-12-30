@@ -63,6 +63,8 @@ All numbers here are pixels of the picture, unless they say otherwise. Names in 
 
 ## Parts
 
+**Long words.** Other languages are up to a third wider. A word gets more room first, then a second row, and a shorter word is the last way. Letters never get smaller, and in English nothing moves. The word of a hexagon has the width up to the edge of the screen, 64 upright, or its place in a comb; its second row stands 12 below the first, and a comb with such a word has its rows 12 farther apart. The name on a plate has a second row where it is too wide, in English too, on a desktop. Names of skills break where two come nearer than 4 or reach an edge, names on the map where they would leave the screen or lie on something. A long word breaks where its language says so: `docs/words.md`.
+
 **Key**, `Key` in `crates/kit/src/key.rs`: the next step is a star, all else that can be done is a hexagon, as the tiles are. Scene `keys`.
 
 **Star**: four long points, a rim of night a quarter wider. It stands on its word, 4 above it: the word never moves, the star grows upwards. From its middle to a point 14, up to 17 with all that is done in this turn. Nothing left to do: 17, it beats by 1.4, five times in four seconds, and a smaller star shines behind it. Lying .8 of all that. The word is big upright, small lying and where it would come nearer than 6 to the keys beside it, night by day and snow by night, and snow with a line of night where a dark part of the planet lies behind it. Lying, a word that would leave the screen moves in with its star, 6 before the edge.
@@ -93,7 +95,7 @@ All numbers here are pixels of the picture, unless they say otherwise. Names in 
 
 **Who speaks**, [phone](interface/talk-phone.png), [desktop](interface/talk-desktop.png): the ring, or figures of the story, one message at a time.
 
-- **A white sheet**, a line of night on top. The name small in shade, at 16, 14 below its edge. The words in big letters, night, 23 a row. Lying, and upright where the screen is lower than 430, more than three rows are small letters.
+- **A white sheet**, a line of night on top. The name small in shade, at 16, 14 below its edge. The words in big letters, night, 23 a row, up to 28 where a mark would touch the tail above it. Lying, and upright where the screen is lower than 430, more than three rows are small letters.
 - **The star** goes on: Next, with the last message Play. It is night, for it stands on white, and it beats. A tap anywhere does the same: first all letters, then the next message.
 - **Skip**, the sign `twice`: all that is said now counts as heard. Not with the last message.
 - **Who comes first stands at the left**, who answers at the right and looks to the left. A third one takes the place of the one who spoke longer ago. A new one comes in from his side, .28 s, fast first, then the letters come, and the wave swings with them. Who does not speak is not there.

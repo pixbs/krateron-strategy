@@ -3,7 +3,7 @@
 use std::cmp::Reverse;
 
 use kit::column;
-use kit::key::{Form, Key as Cap, State, Touch};
+use kit::key::{ALONE, Form, Key as Cap, State, Touch};
 use kit::plate::{FREE, Told};
 use kit::{Picture, Tone, plate, text};
 use rules::Skill;
@@ -101,7 +101,8 @@ impl Item {
             Item::Next => ("play", word!("key.next-page"), Form::Beside),
         };
         let state = if self == Item::Back { State::Next } else { State::Ready };
-        Cap { sign, word, form, state, touch, ms, ..Cap::default() }.draw(picture, self.place(zones));
+        Cap { sign, word, room: ALONE, form, state, touch, ms, ..Cap::default() }
+            .draw(picture, self.place(zones));
     }
 }
 
@@ -364,28 +365,30 @@ mod tests {
 
     #[test]
     fn every_text_fits_its_plate() {
-        let phone = Screen { density: 3., covered: [47., 0., 34., 0.], ..screen(1170, 2532) };
-        for screen in [PHONE, DESKTOP, phone, screen(640, 1136), screen(1640, 2360)] {
-            let zones = Zones::new(&screen);
-            assert!(!screen.eq(&PHONE) || (zones.width, zones.height) == (260, 563));
-            assert!(!screen.eq(&DESKTOP) || (zones.width, zones.height) == (480, 300));
-            let plan = Plan::of(&zones);
-            let [x, y, width, height] = plan.page;
-            let room = width - 2 * FREE;
-            for (name, words) in (0..ALL).map(words) {
-                let rows = text::rows(words, room);
-                assert!((1..=5).contains(&rows), "{name}: {rows} rows at {screen:?}");
-                assert!(plan.words + plate::height(words, width) <= y + height);
-                let named = text::width(name, false) + 8 + text::width("18 of 18", false);
-                assert!(named <= room, "{name}");
+        crate::words::in_each(|| {
+            let phone = Screen { density: 3., covered: [47., 0., 34., 0.], ..screen(1170, 2532) };
+            for screen in [PHONE, DESKTOP, phone, screen(640, 1136), screen(1640, 2360)] {
+                let zones = Zones::new(&screen);
+                assert!(!screen.eq(&PHONE) || (zones.width, zones.height) == (260, 563));
+                assert!(!screen.eq(&DESKTOP) || (zones.width, zones.height) == (480, 300));
+                let plan = Plan::of(&zones);
+                let [x, y, width, height] = plan.page;
+                let room = width - 2 * FREE;
+                for (name, words) in (0..ALL).map(words) {
+                    let rows = text::rows(words, room);
+                    assert!((1..=7).contains(&rows), "{name}: {rows} rows at {screen:?}");
+                    assert!(plan.words + plate::height(words, width) <= y + height);
+                    let named = text::width(name, false) + 8 + text::width("18 of 18", false);
+                    assert!(named <= room, "{name}");
+                }
+                assert!(plan.scene[3] > 102, "the scene is too low at {screen:?}");
+                for item in Item::ALL {
+                    let [left, top, wide, _] = item.place(&zones);
+                    assert!(text::width("Before", false) + 4 <= wide);
+                    assert!(top >= y + height || left >= x + width || left + wide <= x, "{screen:?}");
+                }
             }
-            assert!(plan.scene[3] > 102, "the scene is too low at {screen:?}");
-            for item in Item::ALL {
-                let [left, top, wide, _] = item.place(&zones);
-                assert!(text::width("Before", false) + 4 <= wide);
-                assert!(top >= y + height || left >= x + width || left + wide <= x, "{screen:?}");
-            }
-        }
+        });
     }
 
     #[test]

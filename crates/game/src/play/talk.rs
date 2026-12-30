@@ -281,22 +281,20 @@ impl Place for Answered {
     }
 }
 
-const TWO: [(Figure, Mood, &str); 3] = [
-    (Figure::Hood, Mood::Calm, "Psst. Over here. No, do not look at me. Look normal."),
-    (Figure::Ring, Mood::Calm, "Everybody can see you, Hood. You are the only one who whispers."),
-    (Figure::Hood, Mood::Thinking, "I need somebody good. Are you good? Fight my troop, just a little."),
-];
+fn two() -> [(Figure, Mood, &'static str); 3] {
+    [
+        (Figure::Hood, Mood::Calm, story::line("planet.47.start.1.hood")),
+        (Figure::Ring, Mood::Calm, story::line("planet.47.start.2.ring")),
+        (Figure::Hood, Mood::Thinking, story::line("planet.47.start.3.hood")),
+    ]
+}
 
 pub(crate) const SCENES: &[Scene] = &[
     ("talk", || Box::new(Play::start(31, false))),
-    ("talk-two", || Box::new(tale(&TWO))),
-    ("talk-answer", || Box::new(Answered(tale(&TWO)))),
+    ("talk-two", || Box::new(tale(&two()))),
+    ("talk-answer", || Box::new(Answered(tale(&two())))),
     ("talk-name", || {
-        Box::new(tale(&[(
-            Figure::Commander,
-            Mood::Worried,
-            "Would you attack us, please? A real attack, with everything you have.",
-        )]))
+        Box::new(tale(&[(Figure::Commander, Mood::Worried, story::line("galaxy.granite.begin.3.commander"))]))
     }),
     ("talk-long", || {
         let says = planets().iter().flat_map(story::all);

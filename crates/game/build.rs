@@ -23,7 +23,7 @@ fn main() {
         process::exit(1)
     };
     // `en-story` is English too.
-    let language = |file: &str| file[..2].to_owned();
+    let language = |file: &str| file.strip_suffix("-story").unwrap_or(file).to_owned();
     let mut texts: BTreeMap<String, String> = BTreeMap::new();
     for (file, _) in &files {
         let path = folder.join(format!("{file}.txt"));

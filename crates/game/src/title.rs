@@ -1,6 +1,6 @@
 //! The name over the planet that comes next, in the night, and the first start.
 
-use kit::key::{Form, Key as Cap, State, Touch};
+use kit::key::{ALONE, Form, Key as Cap, State, Touch};
 use kit::plate::Told;
 use kit::sprite::{Paint, Sheet};
 use kit::{Picture, Tone, motion};
@@ -122,7 +122,7 @@ impl Title {
         if self.is_first() {
             return Vec::new();
         }
-        let key = |sign, word| Cap { sign, word, ms: self.sky * 1000., ..Cap::default() };
+        let key = |sign, word| Cap { sign, word, room: ALONE, ms: self.sky * 1000., ..Cap::default() };
         let mut keys = vec![(Item::Guide, key("guide", word!("key.guide")))];
         if self.free {
             keys.push((Item::Free, key("free", word!("key.free"))));

@@ -369,8 +369,8 @@ impl Lessons {
         if scene.is_some() {
             now.scene.draw(picture);
         }
-        text::line(picture, &name, x, y, false, Tone::Night);
-        text::words(picture, &text, x, y + text::line_height(false), room, Tone::Shade);
+        let below = text::words(picture, &name, x, y, room, Tone::Night) * text::line_height(false);
+        text::words(picture, &text, x, y + below, room, Tone::Shade);
     }
 }
 
@@ -386,7 +386,9 @@ struct Laid {
 fn laid(lesson: Lesson, zones: &Zones, low: i32) -> Laid {
     let Words { name, text, .. } = lesson.words();
     let free = plate::FREE;
-    let high = |room: i32| 9 + text::rows(&text, room) * text::line_height(false);
+    // A long name has a second row.
+    let rows = |room: i32| text::rows(&name, room) - 1 + text::rows(&text, room);
+    let high = |room: i32| 9 + rows(room) * text::line_height(false);
     if !zones.upright {
         let low = zones.height - free.max(zones.bottom);
         let rest = 2 * free + 8 + high(ROOM);
@@ -401,7 +403,7 @@ fn laid(lesson: Lesson, zones: &Zones, low: i32) -> Laid {
     }
     let aside = if zones.low() { 0 } else { WIDE + 10 };
     let room = zones.width - 28 - 2 * free - aside;
-    let wide = text::widest(&text, room).max(text::width(&name, false));
+    let wide = text::widest(&text, room).max(text::widest(&name, room));
     let (width, height) = (wide + aside + 2 * free, high(room) + 2 * free);
     let (left, top) = ((zones.width - width) / 2, low - height);
     Laid {
@@ -551,18 +553,24 @@ mod tests {
 
     #[test]
     fn all_words_fit_on_their_plate() {
-        let small = Screen { width: 640, height: 1136, density: 2.0, covered: [20.0, 0.0, 0.0, 0.0] };
-        let lying = Screen { width: 1688, height: 780, density: 2.0, covered: [0.0, 47.0, 21.0, 47.0] };
-        for screen in [PHONE, small, lying] {
-            let zones = Zones::new(&screen);
-            for lesson in Lesson::ALL {
-                let Laid { plate: [_, top, _, height], scene, words: [_, y, room] } =
-                    laid(lesson, &zones, 200);
-                let words = lesson.words();
-                let end = y + 14 + text::rows(&words.text, room) * text::line_height(false);
-                assert!(end <= top + height && text::width(&words.name, false) <= room, "{lesson:?}: {end}");
-                assert!(top > 30 && scene.is_none_or(|scene| scene[3] >= 36), "{lesson:?}: {scene:?}");
+        crate::words::in_each(|| {
+            let small = Screen { width: 640, height: 1136, density: 2.0, covered: [20.0, 0.0, 0.0, 0.0] };
+            let lying = Screen { width: 1688, height: 780, density: 2.0, covered: [0.0, 47.0, 21.0, 47.0] };
+            for screen in [PHONE, small, lying] {
+                let zones = Zones::new(&screen);
+                for lesson in Lesson::ALL {
+                    let Laid { plate: [_, top, _, height], scene, words: [_, y, room] } =
+                        laid(lesson, &zones, 200);
+                    let words = lesson.words();
+                    let rows = text::rows(&words.name, room) + text::rows(&words.text, room);
+                    let end = y + rows * text::line_height(false);
+                    assert!(
+                        end <= top + height && text::widest(&words.name, room) <= room,
+                        "{lesson:?}: {end}"
+                    );
+                    assert!(top > 30 && scene.is_none_or(|scene| scene[3] >= 36), "{lesson:?}: {scene:?}");
+                }
             }
-        }
+        });
     }
 }

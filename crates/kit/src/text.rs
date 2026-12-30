@@ -1,13 +1,18 @@
 //! Letters in two sizes.
 
+use std::cell::RefCell;
 use std::sync::LazyLock;
 
 use crate::sprite::{Paint, Sheet, Sprite};
 use crate::{Picture, Tone};
 
+/// A blank where no row breaks: French has it before `:` and `?`.
+const FIXED: char = '\u{a0}';
+
 /// A letter the file does not have is a blank.
 fn letter(character: char, big: bool) -> &'static Sprite {
     let sheet = if big { Sheet::LettersBig } else { Sheet::Letters };
+    let character = if character == FIXED { ' ' } else { character };
     sheet
         .sprite(character.encode_utf8(&mut [0; 4]))
         .or_else(|| sheet.sprite("space"))
@@ -17,9 +22,13 @@ fn letter(character: char, big: bool) -> &'static Sprite {
 /// Whether somebody drew this letter, small and big.
 pub fn has(character: char) -> bool {
     let mut room = [0; 4];
-    let name = if character == ' ' { "space" } else { character.encode_utf8(&mut room) };
+    let name = if [' ', FIXED].contains(&character) { "space" } else { character.encode_utf8(&mut room) };
     [Sheet::Letters, Sheet::LettersBig].iter().all(|sheet| sheet.sprite(name).is_some())
 }
+
+/// Rows of a large letter over its capitals, and from one row of them to the next.
+const ABOVE: i32 = 4;
+const STEP: i32 = 23;
 
 /// Pixels between two letters.
 fn gap(big: bool) -> i32 {
@@ -48,15 +57,47 @@ fn closer(before: char, after: char, big: bool) -> i32 {
     pair.map_or(0, |pair| pair.2)
 }
 
+/// Where a long word may break. Unseen in a row, a hyphen at its end.
+pub const BREAK: char = '~';
+
 /// Each letter and how far from the start of the line it stands.
 fn places(text: &str, big: bool) -> impl Iterator<Item = (i32, &'static Sprite)> {
     let (mut x, mut before) = (0, None);
-    text.chars().map(move |character| {
+    let hyphen = text.ends_with(BREAK).then_some('-');
+    text.chars().filter(|character| *character != BREAK).chain(hyphen).map(move |character| {
         let sprite = letter(character, big);
         let at = x - before.map_or(0, |before| closer(before, character, big));
         (x, before) = (at + sprite.width + gap(big), Some(character));
         (at, sprite)
     })
+}
+
+/// Where the ink of a line of large letters ends in each column below its capitals, and where its marks begin above
+/// them.
+fn edges(text: &str, marks: bool) -> Vec<Option<i32>> {
+    let mut edges = vec![None; width(text, true).max(0) as usize];
+    for (at, sprite) in places(text, true) {
+        for x in 0..sprite.width {
+            let ink = |y: &i32| sprite.tone(x, *y, Paint::default()).is_some();
+            let edge = if marks { (0..ABOVE).find(ink) } else { (0..sprite.height).rev().find(ink) };
+            if let Some(column) = usize::try_from(at + x).ok().and_then(|x| edges.get_mut(x)) {
+                *column = edge.map(|y| y - ABOVE).or(*column);
+            }
+        }
+    }
+    edges
+}
+
+/// From one row of these large letters to the next: farther where a mark would touch a tail above it.
+pub fn step(rows: &[impl AsRef<str>]) -> i32 {
+    let needs = |two: &[_]| {
+        let [above, below] = two else { return STEP };
+        let (tails, marks) = (edges(AsRef::as_ref(above), false), edges(AsRef::as_ref(below), true));
+        let near = |x: usize| tails.iter().take(x + 3).skip(x.saturating_sub(2)).flatten().max();
+        let free = marks.iter().enumerate().filter_map(|(x, mark)| Some(near(x)? + 3 - (*mark)?));
+        free.max().unwrap_or(STEP).max(STEP)
+    };
+    rows.windows(2).map(needs).max().unwrap_or(STEP)
 }
 
 /// From the capitals of one line to those of the next.
@@ -68,10 +109,29 @@ pub fn width(text: &str, big: bool) -> i32 {
     places(text, big).last().map_or(0, |(x, sprite)| x + sprite.width)
 }
 
+/// A line of letters: its text, and its left, top, width and height.
+pub type Written = (String, [i32; 4]);
+
+thread_local! {
+    static WRITTEN: RefCell<Option<Vec<Written>>> = const { RefCell::new(None) };
+}
+
+/// All lines that are written while this is drawn: a test asks whether they have room.
+pub fn written(draw: impl FnOnce()) -> Vec<Written> {
+    WRITTEN.set(Some(Vec::new()));
+    draw();
+    WRITTEN.take().unwrap_or_default()
+}
+
 /// One line from `x`. `y` is the top of the capitals: dots and tails reach beyond the line.
 pub fn line(picture: &mut Picture, text: &str, x: i32, y: i32, big: bool, tone: Tone) {
+    WRITTEN.with_borrow_mut(|written| {
+        if let Some(written) = written.as_mut().filter(|_| !text.is_empty()) {
+            written.push((text.to_owned(), [x, y, width(text, big), if big { 18 } else { 9 }]));
+        }
+    });
     let paint = Paint { ink: Some(tone), ..Paint::default() };
-    let above = if big { 4 } else { 2 };
+    let above = if big { ABOVE } else { 2 };
     for (at, sprite) in places(text, big) {
         sprite.draw(picture, x + at, y - above, paint);
     }
@@ -82,28 +142,39 @@ pub fn centred(picture: &mut Picture, text: &str, x: i32, y: i32, big: bool, ton
     line(picture, text, x - (width(text, big) + 1) / 2, y, big, tone);
 }
 
+/// Where a row can end, and where the next one then starts.
+fn breaks(text: &str) -> impl Iterator<Item = (usize, usize)> {
+    text.char_indices().filter_map(|(at, character)| match character {
+        ' ' => Some((at, at + 1)),
+        BREAK => Some((at + 1, at + 1)),
+        _ => None,
+    })
+}
+
 /// The text as it is, or where it is wider than `room` as two lines, as even as its words allow.
 pub fn broken(text: &str, room: i32, big: bool) -> (&str, Option<&str>) {
     if width(text, big) <= room {
         return (text, None);
     }
-    text.match_indices(' ')
-        .map(|(at, _)| (&text[..at], &text[at + 1..]))
+    breaks(text)
+        .map(|(end, next)| (&text[..end], &text[next..]))
         .min_by_key(|(first, second)| width(first, big).max(width(second, big)))
         .map_or((text, None), |(first, second)| (first, Some(second)))
 }
 
-/// The rows of a text: broken at blanks where it is wider than `room`, and at every `|`.
+/// The rows of a text: broken at blanks and at [`BREAK`] where it is wider than `room`, and at every `|`.
 pub fn split(text: &str, room: i32, big: bool) -> Vec<&str> {
     let mut rows = Vec::new();
     for part in text.split('|') {
-        let (mut from, mut to) = (0, 0);
-        for end in part.match_indices(' ').map(|(at, _)| at).chain([part.len()]) {
-            if to > from && width(&part[from..end], big) > room {
-                rows.push(&part[from..to]);
-                from = to + 1;
+        let (mut from, mut last) = (0, None);
+        for (end, next) in breaks(part).chain([(part.len(), part.len())]) {
+            if let Some((end_before, next_before)) = last
+                && width(&part[from..end], big) > room
+            {
+                rows.push(&part[from..end_before]);
+                from = next_before;
             }
-            to = end;
+            last = Some((end, next));
         }
         rows.push(&part[from..]);
     }
@@ -139,7 +210,9 @@ pub fn first(
     let mut left = letters;
     for (row, text) in (0..).zip(rows) {
         let end = text.char_indices().nth(left).map_or(text.len(), |(at, _)| at);
-        line(picture, &text[..end], x, y + row * step, big, tone);
+        // A hyphen comes only with the end of its row.
+        let there = if end < text.len() { text[..end].trim_end_matches(BREAK) } else { text };
+        line(picture, there, x, y + row * step, big, tone);
         // The blank at the end of the row counts too.
         left = left.saturating_sub(text.chars().count() + 1);
     }
@@ -302,6 +375,25 @@ mod tests {
         assert_eq!(split(text, 400, false), ["Guards its tile and those", "beside it."]);
         assert_eq!(split(text, 100, false), ["Guards its tile", "and those", "beside it."]);
         assert_eq!(split("Causeway is open", 10, false), ["Causeway", "is", "open"]);
+    }
+
+    #[test]
+    fn a_long_word_breaks_where_its_language_says() {
+        let text = "Die Vertei~digungs~türme halten";
+        assert_eq!(width("Vertei~digung", false), width("Verteidigung", false));
+        assert_eq!(width("Vertei~", false), width("Vertei-", false));
+        assert_eq!(split(text, 400, false), [text]);
+        assert_eq!(split(text, 110, false), ["Die Vertei~digungs~", "türme halten"]);
+        assert_eq!(split(text, 60, false), ["Die", "Vertei~", "digungs~", "türme", "halten"]);
+        assert_eq!(broken("Solar~felder", 50, false), ("Solar~", Some("felder")));
+    }
+
+    #[test]
+    fn a_mark_stays_away_from_the_tail_above_it() {
+        assert_eq!(step(&["Again", "The yard"]), STEP);
+        assert_eq!(step(&["gggg", "ÉÉÉÉ"]), 28);
+        assert_eq!(step(&["oooo", "ÉÉÉÉ"]), 24);
+        assert_eq!(step(&["gggg", "Again"]), STEP);
     }
 
     #[test]
