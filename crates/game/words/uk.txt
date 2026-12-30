@@ -85,6 +85,7 @@ key.motion: Рух
 key.speed-1: Темп 1
 key.speed-2: Темп 2
 key.speed-3: Темп 3
+key.privacy: Дані
 pause.privacy: Політика конфіденційності
 
 # PLATE

@@ -84,6 +84,7 @@ key.motion: Bewegt
 key.speed-1: Tempo 1
 key.speed-2: Tempo 2
 key.speed-3: Tempo 3
+key.privacy: Daten
 pause.privacy: Datenschutzerklärung
 
 # PLATE above the keys

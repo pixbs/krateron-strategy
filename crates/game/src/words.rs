@@ -497,8 +497,6 @@ mod tests {
             let asked = code.iter().any(|(_, code)| code.contains(&format!("\"{name}\"")));
             // `list` and `page` stand in this file, those of the story are asked for while the game runs.
             let elsewhere = ["list", "page", "galaxy", "planet"].contains(&name.split('.').next().unwrap());
-            // The code of #708 asks for it: then this line goes.
-            let elsewhere = elsewhere || *name == "pause.privacy";
             assert!(asked || elsewhere, "nobody asks for `{name}`");
         }
     }

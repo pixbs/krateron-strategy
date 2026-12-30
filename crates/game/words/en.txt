@@ -99,8 +99,9 @@ key.motion: Motion
 key.speed-1: Speed 1
 key.speed-2: Speed 2
 key.speed-3: Speed 3
-# The pause of the map, one small line at the very bottom: a link that opens the page in the browser.
-# The usual name of such a page in your language. Room: 220 pixels.
+# To the privacy policy, only on the pause of the map, below a shield. A short word that is true, `Data` does too. Room: 47 pixels.
+key.privacy: Privacy
+# Only heard: the same key, a link that opens the page in the browser. The usual name of such a page.
 pause.privacy: Privacy policy
 
 # PLATE above the keys: a name, and under it what is good to know, three rows of about 30 letters.

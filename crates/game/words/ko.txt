@@ -90,6 +90,7 @@ key.motion: 움직임
 key.speed-1: 속도 1
 key.speed-2: 속도 2
 key.speed-3: 속도 3
+key.privacy: 개인정보
 pause.privacy: 개인정보 처리방침
 
 # PLATE

@@ -89,6 +89,7 @@ key.motion: 動き
 key.speed-1: 速さ1
 key.speed-2: 速さ2
 key.speed-3: 速さ3
+key.privacy: 個人情報
 pause.privacy: プライバシーポリシー
 
 # PLATE

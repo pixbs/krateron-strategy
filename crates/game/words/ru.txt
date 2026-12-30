@@ -85,6 +85,7 @@ key.speed-1: Темп 1
 key.speed-2: Темп 2
 key.speed-3: Темп 3
 # A link to a page.
+key.privacy: Данные
 pause.privacy: Политика конфиденциальности
 
 # PLATE above the keys

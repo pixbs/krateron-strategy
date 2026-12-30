@@ -85,6 +85,7 @@ key.speed-1: Tempo 1
 key.speed-2: Tempo 2
 key.speed-3: Tempo 3
 # A link to a page.
+key.privacy: Dane
 pause.privacy: Polityka prywatności
 
 # PLATE above the keys

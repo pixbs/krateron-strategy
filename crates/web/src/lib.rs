@@ -219,13 +219,19 @@ pub extern "C" fn save() -> *const u8 {
     hand_over(with(|shell| shell.output.save.take().unwrap_or_default()))
 }
 
-/// What can be pressed, one a line: left, top, width, height, on, name.
+/// The address to open after this input: `Game::link`. Length 0: none.
+#[unsafe(no_mangle)]
+pub extern "C" fn link() -> *const u8 {
+    hand_over(with(|shell| shell.game.link().unwrap_or_default().into()))
+}
+
+/// What can be pressed, one a line: left, top, width, height, `Control::kind`, name.
 #[unsafe(no_mangle)]
 pub extern "C" fn controls() -> *const u8 {
     hand_over(with(|shell| {
         let line = |control: &game::Control| {
             let [left, top, width, height] = control.place;
-            format!("{left} {top} {width} {height} {} {}", u8::from(control.on), control.name)
+            format!("{left} {top} {width} {height} {} {}", control.kind(), control.name)
         };
         shell.game.controls().iter().map(line).collect::<Vec<_>>().join("\n")
     }))

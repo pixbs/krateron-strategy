@@ -298,6 +298,12 @@ impl Game {
         self.place.controls(&self.shared).into_iter().map(whole).collect()
     }
 
+    /// An address to open in the browser of the system, once: the last input was a tap on its key. A shell may ask right
+    /// after the input: a web browser opens nothing later.
+    pub fn link(&mut self) -> Option<&'static str> {
+        self.shared.link.take()
+    }
+
     /// Whether [`Key::Back`] does something here. If not, the back gesture of a phone leaves the app.
     pub fn goes_back(&self) -> bool {
         self.place.goes_back()

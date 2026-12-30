@@ -25,6 +25,11 @@ pub struct Control {
 }
 
 impl Control {
+    /// For a border: 0 off, 1 on, 2 on and a link that leaves the game.
+    pub fn kind(&self) -> u8 {
+        if self.name == word!("pause.privacy") { 2 } else { self.on.into() }
+    }
+
     /// Where a finger presses it, in screen pixels.
     pub(crate) fn finger(&self, screen: &Screen) -> (f32, f32) {
         let [x, y, width, height] = self.place;
