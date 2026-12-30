@@ -78,6 +78,24 @@ Under `i` the box is as wide as the mark. `I` keeps its bars, so `İ` and `I`, `
 | `Ъ` | the flag stands out by 2 px | else it is `Ь` |
 | `Й` | 8 high under a breve of 2 rows | the breve is as heavy as the letter |
 
+### Eight more languages
+
+40 letters for Belarusian, Bulgarian, Serbian, Bosnian, Kazakh, Tajik, Turkmen, Uzbek. No language of the game uses them yet.
+
+- `Ј Ү ј һ` take `J Y j h`.
+- `Җ Қ Ң Ҳ Ҷ` are the plain letter, 1 px wider, with the tail of `Щ`.
+- `Љ Њ` are `Л Н` that share an upright with `Ь`.
+- The bar of `Ғ` stands out by 2 px, that of `Ұ` runs over both sides, that of `ұ` lies under the line: else they are `Г` and `Ү`.
+- `Ђ` has a hook, `Ћ` a straight leg.
+- `Ӣ Ӯ` have a mark of one row, so they stay 9 high.
+
+The forms are the Russian ones. A reader expects others in two languages, none of them is drawn:
+
+| Language | Expects other forms of |
+|---|---|
+| Bulgarian | `Д Л Ф` and small `в г д ж з и й к л п т ц ш щ ю` |
+| Serbian, Bosnian | small `б` |
+
 ## Big size
 
 All of it twice: 26 rows, uprights 4, level strokes 2, 2 px between letters. Stairs are 1 px. `art/interface/sprites.mjs` makes it from the small size. It is looked at for itself: what doubling spoils is drawn by hand and stands in `BY_HAND` there, so a run leaves it alone: `0 Q f t *`, `ï î`, all with a circumflex or a tilde, `ł Ł`, quotes with a tail, `И Й Д Ц Щ` in both cases, `Ф ї є э`. A chain of single pixels, corner to corner, always needs the hand.

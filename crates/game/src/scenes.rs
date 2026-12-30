@@ -33,6 +33,7 @@ const PARTS: &[Scene] = &[
     ("letters-lines", || Box::new(Still(|picture| lines(picture, &LINES)))),
     ("letters-lines-cyrillic", || Box::new(Still(|picture| lines(picture, &CYRILLIC_LINES)))),
     ("letters-cyrillic", || Box::new(Still(|picture| lines(picture, &CYRILLIC)))),
+    ("letters-cyrillic-more", || Box::new(Still(|picture| lines(picture, &MORE_CYRILLIC)))),
     ("signs", || Box::new(Still(flat_signs))),
     ("signs-tones", || Box::new(Still(signs_tones))),
     ("keys", || Box::new(Still(keys))),
@@ -415,6 +416,14 @@ const CYRILLIC: [&str; 4] = [
     "абвгґдеєёжзиіїйкл мнопрстуфхцчшщ ъыьэюя",
     "Її база горить. Ґанок замело, щит піднято. Об’єднай загони — і «Юхим» забере цю фортецю.",
     "Эй, офицер! Подъём: щит снят, база чужая. Жди ещё три хода, и юг твой.",
+];
+
+/// What eight more languages need, and the names of these languages in themselves.
+const MORE_CYRILLIC: [&str; 4] = [
+    "ЂЈЉЊЋЎЏҒҖҚҢҮҰ ҲҶҺӘӢӨӮ",
+    "ђјљњћўџғҗқңүұ ҳҷһәӣөӯ",
+    "Беларуская мова. Български. Српски, Босански.",
+    "Қазақша. Тоҷикӣ. Түркменче. Ўзбекча.",
 ];
 
 /// These texts, small and then big.

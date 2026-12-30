@@ -125,7 +125,7 @@ mod tests {
     }
 
     /// Letters of Cyrillic that take the drawing of a Latin one, and those.
-    const SHARED: [&str; 2] = ["АВЕЁІЇКМНОРСТХаеёіїорсух", "ABEËIÏKMHOPCTXaeëiïopcyx"];
+    const SHARED: [&str; 2] = ["АВЕЁІЇКМНОРСТХаеёіїорсухЈҮһј", "ABEËIÏKMHOPCTXaeëiïopcyxJYhj"];
 
     #[test]
     fn no_two_letters_are_the_same_drawing_but_the_shared_ones() {
@@ -149,7 +149,7 @@ mod tests {
     }
 
     /// The letters beside A to Z and the signs beside ASCII that a language is written with.
-    const LANGUAGES: [(&str, &str); 10] = [
+    const LANGUAGES: [(&str, &str); 18] = [
         ("German", "äöüßÄÖÜ„“‚‘–…"),
         ("French", "àâæçèéêëîïôœùûüÿÀÂÆÇÈÉÊËÎÏÔŒÙÛÜŸ«»“”’–…"),
         ("Spanish", "áéíñóúüÁÉÍÑÓÚÜ¿¡«»“”‘’–…"),
@@ -160,6 +160,14 @@ mod tests {
         ("Indonesian", "éÉ“”‘’–…"),
         ("Ukrainian", "абвгґдеєжзиіїйклмнопрстуфхцчшщьюяАБВГҐДЕЄЖЗИІЇЙКЛМНОПРСТУФХЦЧШЩЬЮЯ’«»„“—"),
         ("Russian", "абвгдеёжзийклмнопрстуфхцчшщъыьэюяАБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ«»„“—"),
+        ("Belarusian", "абвгдеёжзійклмнопрстуўфхцчшыьэюяАБВГДЕЁЖЗІЙКЛМНОПРСТУЎФХЦЧШЫЬЭЮЯ’"),
+        ("Bulgarian", "абвгдежзийклмнопрстуфхцчшщъьюяАБВГДЕЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЬЮЯ"),
+        ("Serbian", "абвгдђежзијклљмнњопрстћуфхцчџшАБВГДЂЕЖЗИЈКЛЉМНЊОПРСТЋУФХЦЧЏШ"),
+        ("Bosnian", "абвгдђежзијклљмнњопрстћуфхцчџшАБВГДЂЕЖЗИЈКЛЉМНЊОПРСТЋУФХЦЧЏШ"),
+        ("Kazakh", "аәбвгғдеёжзийкқлмнңоөпрстуұүфхһцчшщъыіьэюяАӘБВГҒДЕЁЖЗИЙКҚЛМНҢОӨПРСТУҰҮФХҺЦЧШЩЪЫІЬЭЮЯ"),
+        ("Tajik", "абвгғдеёжзийӣкқлмнопрстуӯфхҳчҷшъэюяАБВГҒДЕЁЖЗИЙӢКҚЛМНОПРСТУӮФХҲЧҶШЪЭЮЯ"),
+        ("Turkmen", "абвгдеёжҗзийклмнңоөпрстуүфхцчшщъыьэәюяАБВГДЕЁЖҖЗИЙКЛМНҢОӨПРСТУҮФХЦЧШЩЪЫЬЭӘЮЯ"),
+        ("Uzbek", "абвгғдеёжзийкқлмнопрстуўфхҳчшъэюяАБВГҒДЕЁЖЗИЙКҚЛМНОПРСТУЎФХҲЧШЪЭЮЯ"),
     ];
 
     #[test]
@@ -176,7 +184,7 @@ mod tests {
 
     #[test]
     fn one_free_row_is_between_a_mark_and_its_letter() {
-        let marked = "ÀÁÂÃÄÈÉÊËÌÍÎÏÑÒÓÔÕÖÙÚÛÜàáâãäèéêëìíîïñòóôõöùúûüÿĆćĞğİŃńŚśŸŹźŻżЁёЇїЙй";
+        let marked = "ÀÁÂÃÄÈÉÊËÌÍÎÏÑÒÓÔÕÖÙÚÛÜàáâãäèéêëìíîïñòóôõöùúûüÿĆćĞğİŃńŚśŸŹźŻżЁёЇїЙйЎўӢӣӮӯ";
         for (sheet, scale) in [(Sheet::Letters, 1), (Sheet::LettersBig, 2)] {
             for letter in marked.chars() {
                 let sprite = sheet.sprite(&letter.to_string()).expect("the file has it");
