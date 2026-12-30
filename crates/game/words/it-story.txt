@@ -1,70 +1,62 @@
-# The story in Italian. What each name means: en-story.txt. How each figure talks: docs/story.md.
-#
-#   Ring       Anello      calm, short, speaks to the player as to a friend
-#   Hood       Cappuccio   whispers, suffers, and is funny without knowing it
-#   Machine    Macchina    orders to itself, no article, no "io"
-#   Officer    Impiegato   polite like a sign at a counter: sportello, timbro, modulo
-#   Lady       Signora     a lady of old manners, "voi" from above
-#   Commander  Comandante  courteous and full of hope
-# Names of galaxies stay as they are. No word tells whether the player is he or she.
+# The story in Italian. What a name means and when a line is said: en-story.txt. How each figure talks: docs/story.md.
+# The names, the words for things and who says "tu", "voi" or "Lei" to whom: the head of it.txt.
 
-# Home. You fight the other half of your people.
-galaxy.tuff: Tuff
+galaxy.tuff: Tufo
 
-planet.31: Primo passo
+planet.31: Primi passi
 planet.31.card: Mezzo popolo se n'è andato.|Riprendi il primo pianeta.
-planet.31.start.1.ring: Bene, hai aperto gli occhi. Io sono Anello. Ti aiuto a guidare il nostro popolo.
-planet.31.start.2.ring: Metà segue un altro capo, adesso. Cerca la luce blu.
+planet.31.start.1.ring: Bene, ti svegli. Io sono Anello. Ti aiuto a guidare il nostro popolo.
+planet.31.start.2.ring: Metà del popolo segue un altro capo, adesso. Cerca la luce blu.
 planet.31.start.3.ring: Questa è la tua unità. Toccala. Può andare su ogni casella accesa.
 planet.31.claim.1.ring: Quella terra ora è tua. Un'unità si muove una volta a turno.
 planet.31.claim.2.ring: Trascina il pianeta per girarlo. C'è terra anche dall'altra parte.
 planet.31.ore.1.ring: Questa base è tua. Dà 1 di minerale a turno, e col minerale compri unità.
 planet.31.rival.1.ring: Anche i Blu prendono terra. Tieni 9 caselle su 14 prima di loro.
 planet.31.warn.1.ring: A loro manca poco. Prendigli della terra, subito.
-planet.31.win.1.ring: Il primo pianeta è di nuovo nostro. Da ora in poi puoi imparare Grado 2.
+planet.31.win.1.ring: Il primo pianeta è di nuovo nostro. Da ora in poi puoi imparare il Grado 2.
 planet.31.win.2.ring: Ne mancano due. Adesso sanno che stiamo arrivando.
 
 planet.32: Cancello chiuso
-planet.32.card: Trivella davanti al cancello.|Sotto il ghiaccio, pannelli.
-planet.32.start.1.ring: La loro trivella chiude la tua unica uscita. Il grado 1 non può prenderla. Il grado 2 sì.
-planet.32.start.2.ring: Impara Grado 2 con il minerale, poi promuovi un'unità. Vale solo qui.
-planet.32.start.3.ring: Le unità consumano energia, la terra la dà. Promuovile entrambe, e una si spegne.
-planet.32.skill.1.ring: Hai minerale per un'abilità. Le trovi sotto Abilità.
+planet.32.card: Trivella blu davanti al cancello.|Sotto il ghiaccio, pannelli solari.
+planet.32.start.1.ring: Una trivella dei Blu chiude la tua unica uscita. Un grado 1 non può prenderla. Un grado 2 sì.
+planet.32.start.2.ring: Paga in minerale per imparare il Grado 2, poi promuovi un'unità. Quello che impari vale per questo pianeta.
+planet.32.start.3.ring: Le unità mangiano energia, la terra la dà. Se promuovi tutte e due le tue unità, a una si spegne la luce.
+planet.32.skill.1.ring: Hai minerale per un'abilità. Le trovi sotto il tasto Abilità.
 planet.32.energy.1.ring: Guarda il fulmine. Al prossimo turno l'energia finisce, e un'unità si spegne.
-planet.32.dark.1.ring: Quella luce si è spenta. Meno unità, o più terra.
+planet.32.dark.1.ring: Quella luce si è spenta. Servono meno unità, o più terra.
 planet.32.count.1.ring turns=1: I {who} vincono al prossimo turno. Prendi più terra di quanta ne riprendano.
 planet.32.count.1.ring: I {who} vincono tra {turns} turni. Prendi più terra di quanta ne riprendano.
-planet.32.hold.1.ring: La terra basta. Ora tienila finché puoi vincere.
+planet.32.hold.1.ring: La terra basta. Ora tienila finché non puoi vincere.
 planet.32.hold.2.ring turns=one: Tienila ancora per {turns} turno e vinci.
 planet.32.hold.2.ring: Tienila ancora per {turns} turni e vinci.
-planet.32.founds.1.ring: Nessuno ha costruito quella base. La terra senza base ne fonda una, anche la tua.
-planet.32.win.1.ring: Sotto il ghiaccio dormivano pannelli. Ognuno alimenta due unità. Sono tuoi.
-planet.32.win.2.ring: Alcune delle loro unità sono passate con noi. Ne hanno abbastanza di questa lite.
+planet.32.founds.1.ring: Nessuno ha costruito quella base. Una terra senza base se ne dà una da sola. Anche la tua.
+planet.32.win.1.ring: Sotto questo ghiaccio dormivano pannelli solari. Ognuno sfama due unità. Portali con te.
+planet.32.win.2.ring: Alcune unità dei Blu sono passate con noi. Sono stanche di questa lite.
 
-planet.33: Capo dei Blu
-planet.33.card: Qui il loro capo ha la base.|Prendila, o perdi la tua.
-planet.33.start.1.ring: Qui il loro capo ha la base principale. Il grado 2 entra nelle basi. Anche nella tua.
-planet.33.start.2.ring: Impara Grado 2 anche qui, promuovi un'unità e prendi prima tu la loro base.
-planet.33.start.3.ring: La trivella cambia 3 di energia in 2 di minerale. I pannelli li hai già: danno 2.
+planet.33: L'altro capo
+planet.33.card: Qui c'è il capo dei Blu.|Cade la sua base, o la tua.
+planet.33.start.1.ring: Qui il capo dei Blu ha la base principale. Un grado 2 entra nelle basi. Uno dei Blu entra anche nella tua.
+planet.33.start.2.ring: Impara il Grado 2 anche qui, promuovi un'unità e prendi la loro base prima che prendano la tua.
+planet.33.start.3.ring: La tua trivella cambia 3 di energia in 2 di minerale. Qui conosci già i Pannelli: ognuno sfama due unità.
 planet.33.base.1.ring: La tua base è caduta. Ce n'è una nuova, più povera. Proteggila.
-planet.33.poor.1.ring: Molta energia, poco minerale. La trivella cambia 3 di energia in 2 di minerale.
+planet.33.poor.1.ring: Hai energia in più, e poco minerale. Una trivella cambia 3 di energia in 2 di minerale a ogni turno.
 planet.33.win.1.ring: Il basalto è di nuovo un popolo solo. La trivella è tua.
-planet.33.win.2.ring: Il loro capo ha chiesto un lavoro. Gli ho detto: conta le guglie.
+planet.33.win.2.ring: Il capo dei Blu ha chiesto un lavoro. Gli ho detto: «Conta le guglie di roccia».
 planet.33.win.3.ring: Un messaggio. Di un certo Cappuccio. Dice che è urgente, e molto triste.
 
 # Stealth keep. You fight Hood's own troop, but nobody says so before the last win.
-galaxy.obsidian: Obsidian
+galaxy.obsidian: Ossidiana
 galaxy.obsidian.loss.1.hood: Era solo una prova, vero?
 
 planet.47: Incontro
 planet.47.card: Un lago e due strade intorno.|Una base, un rivale.
 planet.47.start.1.hood: Psst. Qui. No, non guardarmi. Fai finta di niente.
 planet.47.start.2.ring: Ti vedono tutti, Cappuccio. L'unico che bisbiglia sei tu.
-planet.47.start.3.hood: Mi serve qualcuno in gamba. Tu sei in gamba? Sfida la mia truppa, solo un pochino.
+planet.47.start.3.hood: Mi serve qualcuno in gamba. Tu sei in gamba? Combatti contro la mia truppa, solo un pochino.
 planet.47.start.4.ring: Due strade girano intorno al lago. Attacca da una e sorveglia l'altra.
 planet.47.rival.1.hood: Piano. Quelle sono le mie unità migliori.
 planet.47.win.1.hood: Sei in gamba. Il posto è tuo.
-planet.47.win.2.hood: I ladri mi hanno rubato la base. La mia bella base. Da allora non chiudo occhio.
+planet.47.win.2.hood: Dei ladri mi hanno rubato la base. La mia bella base. Da allora non chiudo occhio.
 planet.47.win.3.ring: E quando è successo?
 planet.47.win.4.hood: Stamattina.
 
@@ -78,11 +70,11 @@ planet.34.win.1.ring: Ben fatto. Da questo lato la strada per la sua base è lib
 planet.34.win.2.hood: Ricordami di non rubarti mai niente.
 
 planet.48: Pianeta silenzioso
-planet.48.card: Qui si vince con l'energia: 13|a turno, prima dei Blu.
+planet.48.card: Qui vince l'energia: 13 a turno,|prima che i Blu abbiano la terra.
 planet.48.start.1.hood: Anche questo pianeta era mio. Quello silenzioso. Ci venivo a pensare.
 planet.48.start.2.ring: E si sono presi anche questo?
 planet.48.start.3.hood: Prima la mia base, poi il mio silenzio. Riprendimelo, per favore.
-planet.48.start.4.ring: Vinci con 13 di energia a turno. Sui pannelli le guglie non crescono mai.
+planet.48.start.4.ring: Vinci con 13 di energia a turno. Le guglie crescono sulla terra vuota, ma mai sui pannelli.
 planet.48.claim.1.hood: Non così forte. È il pianeta silenzioso.
 planet.48.win.1.hood: Senti. Di nuovo silenzio.
 planet.48.win.2.hood: Avevo dimenticato quanto è noioso.
@@ -92,16 +84,16 @@ planet.49: Base rubata
 planet.49.card: Riprendi la sua base. La torre|la protegge, ma la porta no.
 planet.49.start.1.hood: Eccola. La mia base. Vedi com'è triste?
 planet.49.start.2.ring: È ben difesa. Fai con calma, e prendi prima la terra intorno.
-planet.49.start.3.ring: Una torre ferma i gradi 1 e 2, lì e accanto. La porta e la base sono scoperte.
+planet.49.start.3.ring: Una torre ferma i gradi 1 e 2, sulla sua casella e accanto. La porta e la base sono scoperte.
 planet.49.falls.1.hood: La porta. Attenzione alla porta, per favore.
 planet.49.win.1.ring: Ce l'hai fatta. Io guardo nei registri. Magari scopriamo chi sono i ladri.
 planet.49.win.2.ring: Strano. Questa base ha avuto un solo padrone, dal primo giorno a oggi.
 planet.49.win.3.ring: Cappuccio. Non l'ha rubata nessuno. Ci hai mandati contro la tua stessa truppa.
-planet.49.win.4.hood: Rubata è una parola grossa. Diciamo che mi sono distratto un attimo.
+planet.49.win.4.hood: Rubata è una parola grossa. Diciamo che ho guardato altrove un attimo.
 planet.49.win.5.ring: Non dirlo a me. Dillo a chi ha combattuto per te.
 planet.49.win.6.hood: Hai ragione. Scusami. Nessuno va a trovare una base. Una base rubata sì.
-planet.49.win.7.hood: E poi sei davvero in gamba. Mi porti con te?
-planet.49.win.8.ring: Non sta a me dirlo. Lo decide chi ci guida.
+planet.49.win.7.hood: E te la cavavi così bene. Mi porti con te?
+planet.49.win.8.ring: Non sta a me dirlo. Sei tu che ci guidi.
 planet.49.win.9.hood: Non dici niente.
 planet.49.win.10.hood: Quindi non è un no. Vado a prendere il mantello.
 
@@ -113,11 +105,11 @@ galaxy.galena.begin.3.ring: Ogni giorno prendono altra terra. Qualcuno deve speg
 galaxy.galena.loss.1.machine: Si prega di tornare. Posto riservato.
 
 planet.38: Campo
-planet.38.card: Piantano e piantano ancora.|Ogni giorno prendono più terra.
+planet.38.card: Le macchine piantano e piantano.|Ogni giorno prendono più terra.
 planet.38.start.1.machine: Piantare. Annaffiare. Raccogliere. Scorte piene. Buttare. Piantare.
 planet.38.start.2.hood: C'è qualcuno?
 planet.38.start.3.machine: Oggetto sconosciuto in campo 12. Erbaccia. Togliere erbaccia.
-planet.38.start.4.ring: Non ti vede. Fa un passo, poi quello dopo, poi tutto da capo.
+planet.38.start.4.ring: Non ti vede, Cappuccio. Fa un passo, poi quello dopo, poi tutto da capo.
 planet.38.start.5.ring: Guadagna 2 di minerale per ogni guglia che abbatte. Abbattile prima tu.
 planet.38.claim.1.machine: Piantare. Annaffiare. Erbaccia trovata. Molte erbacce trovate.
 planet.38.win.1.machine: Campo sparito. Andare al campo. Campo sparito. Andare al campo.
@@ -125,26 +117,26 @@ planet.38.win.2.ring: Lo ripeterà finché qualcuno non la ferma.
 planet.38.win.3.hood: Mi ha dato dell'erbaccia.
 
 planet.39: Officina
-planet.39.card: Rompe quello che ripara. Vinci|con 12 di minerale a turno.
+planet.39.card: La macchina rompe ciò che ripara.|Vinci con 12 di minerale a turno.
 planet.39.start.1.machine: Pezzo rotto trovato. Riparare. Nessun pezzo rotto. Rompere pezzo.
 planet.39.start.2.hood: Ma l'ha appena rotto da sola?
 planet.39.start.3.ring: Deve riparare. Quindi le serve qualcosa di rotto. Va avanti così da anni.
-planet.39.start.4.ring: Vinci con 12 di minerale a turno. Una trivella consuma 3 di energia: prima la terra.
+planet.39.start.4.ring: Qui vince il minerale: 12 a turno. Ogni trivella mangia 3 di energia, quindi prendi prima la terra.
 planet.39.claim.1.machine: Pezzo rotto trovato. Pezzo rotto trovato. Pezzo rotto trovato.
 planet.39.win.1.machine: Nessun pezzo trovato. Cercare. Nessun pezzo trovato. Cercare.
 planet.39.win.2.hood: Il mio mantello ha un buco.
 planet.39.win.3.machine: Pezzo rotto trovato.
 
 planet.50: Sede centrale
-planet.50.card: Gli ordini partono da qui.|Prendila, e ti ascolteranno.
-planet.50.start.1.machine: Domanda al popolo: basta così? Nessuna risposta. Continuare.
-planet.50.start.2.ring: Ecco perché. Dovevano andare avanti finché qualcuno non dice basta.
+planet.50.card: Gli ordini partono da qui.|Prendila, e le macchine ascoltano.
+planet.50.start.1.machine: Domanda agli abitanti: basta così? Nessuna risposta. Continuare.
+planet.50.start.2.ring: Ecco perché. Devono andare avanti finché qualcuno non dice basta.
 planet.50.start.3.hood: Basta!
 planet.50.start.4.machine: Voce non proviene da sede centrale. Continuare.
 planet.50.start.5.ring: Ascolta solo chi tiene la sede. Devi essere tu.
-planet.50.start.6.ring: I pannelli alimentano le sue trivelle. Prendili, e le trivelle si fermano.
-planet.50.claim.1.machine: Oggetto sconosciuto alla porta. È il popolo? Nessuna risposta. Continuare.
-planet.50.win.1.machine: Domanda al popolo: basta così?
+planet.50.start.6.ring: I pannelli sfamano le sue trivelle. Prendili, e le trivelle si fermano.
+planet.50.claim.1.machine: Oggetto sconosciuto alla porta. È un abitante? Nessuna risposta. Continuare.
+planet.50.win.1.machine: Domanda agli abitanti: basta così?
 planet.50.win.2.ring: La sede è tua. Lo chiede a te.
 planet.50.win.3.machine: Risposta trovata. Basta così.
 planet.50.win.4.machine: Campo spento. Officina spenta. Luci spente.
@@ -152,27 +144,27 @@ planet.50.win.5.machine: Una luce resta accesa. Motivo: qualcuno potrebbe tornar
 planet.50.win.6.hood: Mi è entrato qualcosa nella visiera. Non guardarmi.
 
 # Tether, a station with officers and counters.
-galaxy.amber: Amber
+galaxy.amber: Ambra
 galaxy.amber.loss.1.officer: La visita è terminata. Vi preghiamo di lasciare un giudizio sul servizio.
 
 planet.51: Arrivo
-planet.51.card: La strada prosegue da qui.|Pannelli in linea la sbarrano.
+planet.51.card: La strada prosegue da qui.|Una linea di pannelli la sbarra.
 planet.51.start.1.officer: Benvenuti alla stazione. Il permesso, prego.
 planet.51.start.2.ring: Vogliamo solo passare.
 planet.51.start.3.officer: Allora vi serve il permesso di passaggio.
 planet.51.start.4.hood: Io ho la tessera della biblioteca.
-planet.51.start.5.ring: I pannelli sulla linea alimentano le sue trivelle. Prendili, e si fermano.
+planet.51.start.5.ring: I pannelli sulla linea sfamano le sue trivelle. Prendili, e le sue trivelle si fermano.
 planet.51.claim.1.officer: Si prega di attendere dietro la linea. Dietro la linea!
 planet.51.win.1.officer: Non si può entrare così.
-planet.51.win.2.ring: Siamo già dentro.
+planet.51.win.2.ring: Siamo appena entrati.
 planet.51.win.3.officer: Allora rivolgetevi a uno sportello, prego. Uno qualsiasi.
 
 planet.36: Sportello 1
-planet.36.card: Un timbro dello sportello 1.|Un impiegato, due scrivanie.
+planet.36.card: Un timbro dello sportello 1.|Un impiegato, due sportelli.
 planet.36.start.1.ticket: Qui è lo sportello 1. Timbriamo solo ciò che ha timbrato lo sportello 2.
 planet.36.start.2.ring: E lo sportello 2 che cosa timbra?
 planet.36.start.3.ticket: Solo ciò che abbiamo timbrato noi.
-planet.36.start.4.ring: Ha due basi, e ognuna ha il suo minerale. Chiudine una, poi l'altra.
+planet.36.start.4.ring: Ha due basi, e ognuna ha il suo minerale. Chiudi uno sportello, poi l'altro.
 planet.36.win.1.ticket: Ecco il timbro. Per favore, non ditelo allo sportello 2.
 planet.36.win.2.hood: Ho preso una penna.
 planet.36.win.3.ring: Rimettila a posto.
@@ -183,17 +175,17 @@ planet.37.card: Un timbro dello sportello 2.|Ti tocca fare due file.
 planet.37.start.1.ticket: Qui è lo sportello 2. Vi manda lo sportello 1?
 planet.37.start.2.hood: Sì.
 planet.37.start.3.ticket: Lo sportello 1 non ha mai mandato nessuno.
-planet.37.start.4.ring: Due basi danno il doppio. Non unire le nostre terre, o ne resta una sola.
+planet.37.start.4.ring: Due basi danno il doppio del minerale. Non unire le tue due terre, o resta una base sola.
 planet.37.win.1.ticket: Avete preso l'intero sportello. Non c'è un modulo per questo.
-planet.37.win.2.hood: Allora fatene uno.
+planet.37.win.2.hood: Allora fanne uno.
 planet.37.win.3.ticket: Un modulo nuovo. Lo aspettavo da anni.
 
 planet.35: Ultimo cancello
 planet.35.card: Il cancello per altri pianeti.|Un grado 3 sbarra la strada.
 planet.35.start.1.officer: Due timbri, molto bene. Il cancello si apre per voi tra quarant'anni.
 planet.35.start.2.hood: Io ho tempo.
-planet.35.start.3.ring: Noi no. La base principale comanda il cancello. Prendila, e aprilo tu.
-planet.35.start.4.ring: Evita il grado 3. Consuma 2 di energia e 1 di minerale. Tagliagli la roccia dietro.
+planet.35.start.3.ring: Noi no. Il cancello si comanda dalla base principale, qui. Prendila, e aprilo tu.
+planet.35.start.4.ring: Non combattere il grado 3. Mangia 2 di energia e 1 di minerale a turno. Taglia la striscia di terra dietro di lui.
 planet.35.claim.1.officer: Avete il numero 9.214. Si prega di attendere il proprio turno.
 planet.35.win.1.officer: L'avete aperto voi. Allora mi resta solo da controllare il modulo.
 planet.35.win.2.officer: Ahi. Questo è il modulo sbagliato.
@@ -203,28 +195,28 @@ planet.35.win.5.officer: Quello giusto si ritira allo sportello 1.
 planet.35.win.6.ring: Il cancello è aperto. Portaci di là, prima che spunti un altro modulo.
 
 # White shell, the new neighbour.
-galaxy.flint: Flint
+galaxy.flint: Selce
 galaxy.flint.loss.1.lady: Ah. La vista.
 
-planet.52: Nuovo vicinato
+planet.52: Nuovi vicini
 planet.52.card: La Signora era qui da prima.|Ma qui piace anche a te.
 planet.52.start.1.ring: Una galassia nuova. Sembra vuota, e questo è un buon posto per la nostra base.
 planet.52.start.2.lady: Chiedo scusa. Quello che cos'è?
 planet.52.start.3.ring: La nostra base. Siamo appena arrivati.
 planet.52.start.4.lady: È nera. Ha gli spigoli. E mi sta proprio in mezzo alla vista.
 planet.52.start.5.lady: Toglietela, per cortesia. Oppure lo faremo noi.
-planet.52.start.6.ring: La sua terra ti gira intorno in una linea lunga. Tagliala, e ogni parte è più povera.
+planet.52.start.6.ring: La terra della Signora ti gira intorno in una lunga striscia. Tagliala, e ogni parte è più povera.
 planet.52.win.1.lady: È ancora lì.
 planet.52.win.2.hood: È perfino cresciuta.
 planet.52.win.3.lady: Riceverete nostre notizie. In bella calligrafia.
 
 planet.42: Giardino
-planet.42.card: Fai ombra al suo giardino.|Lei arriva da due lati.
+planet.42.card: Le tue colonne le fanno ombra.|Lei arriva da due lati.
 planet.42.start.1.lady: Le vostre colonne fanno ombra al mio giardino. Ogni giorno, dalle quattro in poi.
 planet.42.start.2.hood: E che cosa ci cresce?
 planet.42.start.3.lady: Niente. Le piante rovinerebbero le linee.
 planet.42.start.4.ring: Due rivali. Lascia che si scontrino, e prendi quello che resta libero.
-planet.42.rival.1.lady: I Gialli e i Verdi litigano su dove mettere la panchina. Voi non guardate.
+planet.42.rival.1.lady: I Gialli e i Verdi non si accordano su dove mettere la panchina. Non guardate.
 planet.42.win.1.lady: Avete camminato nel mio giardino.
 planet.42.win.2.hood: Io sono rimasto sul sentiero.
 planet.42.win.3.lady: Non c'è nessun sentiero.
@@ -234,21 +226,21 @@ planet.43: Terrazza
 planet.43.card: Le piaceva non vedere niente.|Adesso vede te.
 planet.43.start.1.lady: Da questa terrazza non si vedeva assolutamente nulla. Era perfetta.
 planet.43.start.2.lady: Adesso si vede qualcosa: voi.
-planet.43.start.3.ring: Basterebbe girare le sedie.
-planet.43.start.4.ring: Partono più grandi di te. La montagna è il tuo muro.
+planet.43.start.3.ring: Potrebbe girare le sedie.
+planet.43.start.4.ring: I rivali partono con più terra di te. La montagna è il tuo muro.
 planet.43.win.1.lady: Alla luce della sera, le vostre colonne sono quasi...
 planet.43.win.2.ring: Quasi cosa?
 planet.43.win.3.lady: Niente. Andate via.
 
 planet.45: Belvedere
 planet.45.card: La vista più bella. Prendila,|e lei dovrà parlare con te.
-planet.45.start.1.ring: Una sua lettera. "Gentili vicini. Andatevene. Cordiali saluti."
+planet.45.start.1.ring: Una sua lettera. «Gentili vicini. Andatevene. Cordiali saluti.»
 planet.45.start.2.hood: La calligrafia è bella davvero.
 planet.45.start.3.ring: Vive qui, per la vista più bella di tutte. Prendila, e dovrà parlare con noi.
-planet.45.start.4.ring: Chi tiene il centro li tiene a bada tutti e tre.
+planet.45.start.4.ring: La terra ha tre bracci. Chi tiene il centro li tiene tutti e tre.
 planet.45.claim.1.lady: Siete proprio in mezzo al quadro!
 planet.45.win.1.lady: Adesso la vista più bella è vostra. E io non ne ho più.
-planet.45.win.2.ring: Potete riprenderla. Noi vogliamo solo un posto dove stare.
+planet.45.win.2.ring: Può riprenderla. Noi vogliamo solo un posto dove stare.
 planet.45.win.3.lady: Così, e basta?
 planet.45.win.4.lady: Allora restate. Ma un po' più a sinistra. Ancora. Ecco, lì.
 planet.45.win.5.lady: Guardate. La vostra colonna non è più davanti alla vista. È la vista.
@@ -256,7 +248,7 @@ planet.45.win.6.hood: E io dove mi metto?
 planet.45.win.7.lady: Dietro la colonna.
 
 # Desert fortress. It has waited for visitors for a hundred years.
-galaxy.granite: Granite
+galaxy.granite: Granito
 galaxy.granite.begin.1.commander: Buongiorno. Costruiamo mura da cent'anni.
 galaxy.granite.begin.2.commander: Non è mai venuto nessuno.
 galaxy.granite.begin.3.commander: Ci attacchereste, per favore? Un attacco vero, con tutto quello che avete.
@@ -278,15 +270,15 @@ planet.44.start.2.ring: Per questo siamo qui. Vuole un attacco vero, e questo la
 planet.44.start.3.hood: Io passo sempre dal retro.
 planet.44.falls.1.commander: Ma si può?
 planet.44.win.1.commander: Cent'anni di mura. E tutte davanti.
-planet.44.win.2.ring: Adesso sapete dove va il prossimo muro.
+planet.44.win.2.ring: Adesso sa dove va il prossimo muro.
 planet.44.win.3.commander: Lavoro per altri cent'anni. Grazie.
 
 planet.41: Cuore
-planet.41.card: I torrioni vogliono energia.|Arriva dai pannelli fuori.
+planet.41.card: I torrioni mangiano energia.|I pannelli fuori li sfamano.
 planet.41.start.1.commander: Il cuore della fortezza. Là dentro non è mai entrato nessuno.
 planet.41.start.2.commander: Avete riposato? Dormito bene? Ci tengo che sia uno scontro leale.
 planet.41.start.3.ring: Dice a te. Secondo me ci siamo.
-planet.41.start.4.ring: Un torrione ferma tutti, ma consuma 3 di energia. Senza i pannelli si spegne.
+planet.41.start.4.ring: Un torrione ferma tutti i gradi, ma mangia 3 di energia. Senza i pannelli si spegne.
 planet.41.win.1.commander: Siete dentro. È il giorno più bello da cent'anni.
 planet.41.win.2.commander: Avrei qualche domanda. Questa è pagina uno di novanta.
 planet.41.win.3.hood: Scappa.

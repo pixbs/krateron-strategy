@@ -16,7 +16,7 @@
 #   tower           bastion (m), as `tour` is the turn    high tower     haut bastion (m)
 #   spires          aiguilles (f), of rock                clear them     dégager
 #   unit            unité (f)              rank           rang (m): `un rang 2` is a unit of rank 2
-#   raise a unit    faire monter (au rang 2), the key `Monter en rang`
+#   raise a unit    faire passer (au rang 2), the key `Passer au rang suivant`
 #   ore             minerai (m), never counted like apples: `2 de minerai`
 #   energy          énergie (f), the same: `3 d’énergie`
 #   skill           technique (f)          learn          apprendre
@@ -28,7 +28,7 @@
 #
 # The pictures: units and buildings `mangent` energy, panels `nourrissent`, a unit without energy `s’éteint`.
 # Two words: the planet once more is `Rejouer`, the skill is `Double pas`, its key `Bouger encore`.
-# Harvest is `Extraction`, not crops. Crossing is `Passage`. Sharp is `Ruse`, `rusé`: how cleverly rivals play.
+# Harvest is `Minage`, not crops. Crossing is `Gué`, a ford. Sharp is `Ruse`, `rusé`: how cleverly rivals play.
 #
 # Who says what: the interface, Ring and Hood say `tu` to the player. Ring and Hood say `tu` to each other.
 # Hood says `tu` to everybody, at a counter too. Officer, Lady and Commander say `vous` to all, and Ring says `vous`
@@ -90,7 +90,7 @@ key.rivals: Rivaux
 key.sharp: Ruse
 key.new: Autre
 key.unit: Unité
-key.rank-up: Monter en rang
+key.rank-up: Passer au rang suivant
 key.panels: Panneau
 key.drill: Foreuse
 key.tower: Bastion
@@ -163,8 +163,8 @@ takes.all-but-high: tout, sauf un haut bastion
 unit.takes: Prend {what}.
 unit.tower-stops: Un bastion l’arrête.
 unit.eats: Mange 2 d’énergie et 1 de minerai.
-unit.raising: Monter en rang lui coûte son coup.
-unit.raised: Monter en rang lui a coûté son coup. Elle rejoue au prochain tour.
+unit.raising: Changer de rang lui coûte son coup.
+unit.raised: Changer de rang lui a coûté son coup. Elle rejoue au prochain tour.
 unit.done: A fini pour ce tour.
 
 buy.rank-2: Prendra {what}.
@@ -207,7 +207,7 @@ yours.far units=1: La tienne est trop loin.
 
 water.name: Eau
 water.text: Personne ne marche ici.
-water.crossing: Avec Passage, une unité franchit une case d’eau.
+water.crossing: Avec Gué, une unité franchit une case d’eau.
 spires.name: Aiguilles
 spires.text: Roche sauvage : ne donne rien et s’étend. Envoie une unité dessus pour la dégager.
 land.name: Terrain vide
@@ -353,8 +353,8 @@ lesson.unit: Ta base vend des unités contre du minerai. Chacune prend une case 
 lesson.energy: Les unités en mangent, le terrain en donne. Prends-en, ou une unité s’éteint.
 lesson.skills: Paie en minerai pour en apprendre une. Elle vaut pour cette planète.
 lesson.bases: Un rang 2 entre dans une base. Un quart de son minerai est à toi.
-lesson.rank-2: Fais monter une unité au rang 2. Elle prend le rang 1, les foreuses et les bases.
-lesson.rank-3: Fais monter un rang 2 au rang 3. Il prend tout, et mange 1 de minerai par tour.
+lesson.rank-2: Fais passer une unité au rang 2. Elle prend le rang 1, les foreuses et les bases.
+lesson.rank-3: Fais passer un rang 2 au rang 3. Il prend tout, et mange 1 de minerai par tour.
 lesson.panels: Ils donnent 2 d’énergie par tour. Construis-en sur un terrain vide.
 lesson.drill: Elle change 3 d’énergie en 2 de minerai par tour. Construis-en une.
 lesson.tower: Il arrête les rangs 1 et 2, ici et à côté.
@@ -369,14 +369,14 @@ skills.title: Techniques
 skill.rank-2: Rang 2
 skill.rank-3: Rang 3
 skill.panels: Panneaux
-skill.crossing: Passage
+skill.crossing: Gué
 skill.again: Double pas
 skill.drill: Foreuse
-skill.harvest: Extrac~tion
+skill.harvest: Minage
 skill.deep-drill: Forage profond
 skill.tower: Bastion
 skill.high-tower: Haut bastion
-skill-text.rank-2: Fais monter une unité au rang 2. Elle prend le rang 1, les foreuses et les bases.
+skill-text.rank-2: Fais passer une unité au rang 2. Elle prend le rang 1, les foreuses et les bases.
 skill-text.rank-3: Il prend tout, et mange 1 de minerai par tour.
 skill-text.panels: Construis des panneaux. Ils donnent 2 d’énergie par tour.
 skill-text.crossing: Les unités traversent une case d’eau.

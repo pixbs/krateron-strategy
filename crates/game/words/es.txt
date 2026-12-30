@@ -12,7 +12,7 @@
 #
 # One word for one thing:
 #   base            base (f)               panels         paneles (m)
-#   drill           taladro (m)            deep drill     taladro hondo
+#   drill           taladro (m)            deep drill     taladro profundo
 #   tower           torre (f)              high tower     torre alta
 #   spires          agujas (f), of rock    clear them     despejar
 #   unit            unidad (f)             rank           rango (m): `un rango 2` is a unit of rank 2
@@ -340,7 +340,7 @@ lesson.rank-3: Asciende un rango 2 al 3. Puede tomarlo todo, y come 1 de mineral
 lesson.panels: Dan 2 de energía por turno. Pon unos en terreno vacío.
 lesson.drill: Convierte 3 de energía en 2 de mineral por turno. Pon uno en terreno vacío.
 lesson.tower: No deja entrar a los rangos 1 y 2, aquí y al lado.
-lesson.high-tower: Eleva una torre. Detiene a todos por 3 de energía por turno.
+lesson.high-tower: Eleva una torre. Detiene a todos a cambio de 3 de energía por turno.
 lesson.harvest: Las agujas pagan 2 de mineral. Envía una unidad.
 lesson.crossing: Las unidades cruzan una casilla de agua. Prueba la otra orilla.
 lesson.again: Una unidad que terminó se mueve otra vez por 3 de energía.
@@ -355,7 +355,7 @@ skill.crossing: Cruce
 skill.again: Doble jugada
 skill.drill: Taladro
 skill.harvest: Cantera
-skill.deep-drill: Taladro hondo
+skill.deep-drill: Taladro profundo
 skill.tower: Torre
 skill.high-tower: Torre alta
 skill-text.rank-2: Asciende una unidad al rango 2. Puede tomar rango 1, taladros y bases.
@@ -448,7 +448,7 @@ guide.units: Rango 1, una raya: toma terreno vacío, también de un rival. Rango
 guide.energy: Una casilla vacía da 1, los paneles dan 2. Una unidad come 1 o 2, un taladro 3. Si falta, se apagan unidades.
 guide.skills: Un planeta ganado da una habilidad para siempre. En la partida pagas con mineral para aprenderla. Cada una encarece la siguiente.
 guide.bases: Un rango 2 puede tomar una base. Un territorio que perdió la suya, o quedó cortado, funda otra donde no haya una unidad. Si no puede, se pierde todo, también las unidades.
-guide.towers: Una torre protege su casilla y las tuyas de al lado: los rangos 1 y 2 no entran. Una torre alta detiene a todos por 3 de energía por turno. Sin energía no detiene a nadie.
+guide.towers: Una torre protege su casilla y las tuyas de al lado: los rangos 1 y 2 no entran. Una torre alta detiene a todos a cambio de 3 de energía por turno. Sin energía no detiene a nadie.
 guide.win: Llega con tu terreno hasta la marca, casi siempre 3 turnos, o deja a los rivales sin bases: gana, o sigue jugando. Pierdes si lo hace un rival, o si no te queda ninguna base.
 
 # WHO SPEAKS. Ring and Hood are names, the others are what they are.

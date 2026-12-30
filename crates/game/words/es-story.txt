@@ -17,10 +17,10 @@ planet.31.win.1.ring: Recuperamos el primer planeta. Desde ahora puedes aprender
 planet.31.win.2.ring: Quedan dos. Y ahora saben que vamos.
 
 planet.32: La puerta cerrada
-planet.32.card: Un taladro azul cierra la puerta.|Bajo el hielo, paneles solares.
-planet.32.start.1.ring: Un taladro azul tapa tu única salida. Un rango 1 no puede tomarlo. Un rango 2, sí.
+planet.32.card: Un taladro azul bloquea la puerta.|Bajo el hielo, paneles solares.
+planet.32.start.1.ring: Un taladro azul bloquea tu única salida. Un rango 1 no puede tomarlo. Un rango 2, sí.
 planet.32.start.2.ring: Paga con mineral para aprender el Rango 2 y asciende una unidad. Lo que aprendes vale para este planeta.
-planet.32.start.3.ring: Las unidades comen energía, el terreno la da. Si asciendes a tus dos unidades, a una se le apaga la luz.
+planet.32.start.3.ring: Las unidades comen energía, el terreno la da. Si asciendes tus dos unidades, a una se le apaga la luz.
 planet.32.skill.1.ring: Tienes mineral para una habilidad. El botón Habilidades las abre.
 planet.32.energy.1.ring: Mira el rayo. El próximo turno se acaba la energía, y una unidad se apaga.
 planet.32.dark.1.ring: Esa luz se apagó. Menos unidades, o más terreno.
@@ -30,7 +30,7 @@ planet.32.hold.1.ring: Ya tienes terreno suficiente. Ahora aguanta hasta que pue
 planet.32.hold.2.ring turns=one: Mantenlo {turns} turno más y ganas.
 planet.32.hold.2.ring: Mantenlo {turns} turnos más y ganas.
 planet.32.founds.1.ring: Esa base no la construyó nadie. Un territorio sin base funda una por su cuenta. El tuyo también.
-planet.32.win.1.ring: Bajo este hielo dormían paneles solares. Alimentan a dos unidades. Llévatelos.
+planet.32.win.1.ring: Bajo este hielo dormían paneles solares. Alimentan a dos unidades. Llévalos contigo.
 planet.32.win.2.ring: Algunas unidades azules se pasaron a nuestro lado. Están hartas de todo esto.
 
 planet.33: El otro líder
@@ -66,7 +66,7 @@ planet.34.start.1.hood: Desde este planeta los ladrones vigilan el camino a mi b
 planet.34.start.2.ring: Tiene razón. Sin este planeta están ciegos. Te toca.
 planet.34.start.3.ring: Todos los caminos se cruzan en el centro. Un rango 2 echa de ahí a las unidades azules.
 planet.34.claim.1.hood: Ya veo que no es tu primera vez.
-planet.34.win.1.ring: Bien hecho. Por este lado, el camino a su base está abierto.
+planet.34.win.1.ring: Bien hecho. Por este lado, el camino a la base de Capucha está abierto.
 planet.34.win.2.hood: Recuérdame que nunca te robe nada.
 
 planet.48: El planeta tranquilo
@@ -102,7 +102,7 @@ galaxy.galena: Galena
 galaxy.galena.begin.1.ring: Aquí vivía gente. Un día se fue, y nadie avisó a las máquinas.
 galaxy.galena.begin.2.hood: ¿No hay nadie en casa? No me gusta. Está todo demasiado ordenado.
 galaxy.galena.begin.3.ring: Cada día toman más terreno. Alguien tiene que apagarlas.
-galaxy.galena.loss.1.machine: Se ruega volver. El sitio queda guardado.
+galaxy.galena.loss.1.machine: Se ruega volver. Su sitio queda guardado.
 
 planet.38: El campo
 planet.38.card: Las máquinas plantan y plantan.|Cada día, un poco más lejos.
@@ -114,7 +114,7 @@ planet.38.start.5.ring: Por cada casilla de agujas que despeja gana 2 de mineral
 planet.38.claim.1.machine: Plantar. Regar. Mala hierba encontrada. Mucha mala hierba encontrada.
 planet.38.win.1.machine: No hay campo. Ir al campo. No hay campo. Ir al campo.
 planet.38.win.2.ring: Va a decir eso hasta que alguien la pare.
-planet.38.win.3.hood: Me ha llamado mala hierba.
+planet.38.win.3.hood: Me llamó mala hierba.
 
 planet.39: El taller
 planet.39.card: La máquina rompe lo que repara.|Gana con 12 de mineral por turno.
@@ -129,30 +129,30 @@ planet.39.win.3.machine: Pieza rota encontrada.
 
 planet.50: El edificio principal
 planet.50.card: Todas las órdenes salen de aquí.|Tómalo, y las máquinas obedecen.
-planet.50.start.1.machine: Pregunta a los habitantes: ¿basta con esto? Sin respuesta. Continuar.
+planet.50.start.1.machine: Pregunta para los habitantes: ¿ya basta? Sin respuesta. Continuar.
 planet.50.start.2.ring: Así que era eso. Les dijeron que siguieran hasta que alguien dijera basta.
 planet.50.start.3.hood: ¡Basta!
 planet.50.start.4.machine: La voz no viene del edificio principal. Continuar.
 planet.50.start.5.ring: Solo escucha a quien tiene el edificio. Tienes que ser tú.
 planet.50.start.6.ring: Los paneles alimentan sus taladros. Tómalos, y los taladros se paran.
 planet.50.claim.1.machine: Objeto desconocido en la puerta. ¿Es un habitante? Sin respuesta. Continuar.
-planet.50.win.1.machine: Pregunta a los habitantes: ¿basta con esto?
+planet.50.win.1.machine: Pregunta para los habitantes: ¿ya basta?
 planet.50.win.2.ring: El edificio es tuyo. Te lo pregunta a ti.
-planet.50.win.3.machine: Respuesta encontrada. Basta.
+planet.50.win.3.machine: Respuesta encontrada. Ya basta.
 planet.50.win.4.machine: Campo apagado. Taller apagado. Luces apagadas.
 planet.50.win.5.machine: Una luz queda encendida. Motivo: alguien puede volver a casa.
-planet.50.win.6.hood: Se me ha metido algo en la visera. No me mires.
+planet.50.win.6.hood: Se me metió algo en la visera. No me mires.
 
 # Tether.
 galaxy.amber: Ámbar
-galaxy.amber.loss.1.officer: Su visita ha terminado. Por favor, valore nuestra atención.
+galaxy.amber.loss.1.officer: Su visita ha terminado. Por favor, evalúen nuestro servicio.
 
 planet.51: La llegada
 planet.51.card: El camino pasa por aquí. Una|línea de paneles lo corta.
 planet.51.start.1.officer: Bienvenidos a la estación. Su permiso, por favor.
 planet.51.start.2.ring: Solo queremos pasar.
 planet.51.start.3.officer: Entonces necesitan el permiso de paso.
-planet.51.start.4.hood: Yo tengo el carné de la biblioteca.
+planet.51.start.4.hood: Yo tengo la tarjeta de la biblioteca.
 planet.51.start.5.ring: Los paneles de la línea alimentan sus taladros. Tómalos, y sus taladros se paran.
 planet.51.claim.1.officer: Esperen detrás de la línea, por favor. ¡Detrás de la línea!
 planet.51.win.1.officer: Aquí no se puede entrar así como así.
@@ -175,7 +175,7 @@ planet.37.card: Un sello de la ventanilla 2.|Te toca esperar dos veces.
 planet.37.start.1.ticket: Esta es la ventanilla 2. ¿Los manda la ventanilla 1?
 planet.37.start.2.hood: Sí.
 planet.37.start.3.ticket: La ventanilla 1 nunca ha mandado a nadie.
-planet.37.start.4.ring: Dos bases dan el doble de mineral. No unas nuestros territorios: solo quedaría una.
+planet.37.start.4.ring: Dos bases dan el doble de mineral. No juntes tus dos territorios: solo quedaría una base.
 planet.37.win.1.ticket: Se han llevado la ventanilla entera. Para eso no hay formulario.
 planet.37.win.2.hood: Pues haz uno.
 planet.37.win.3.ticket: Un formulario nuevo. Llevo años esperando este momento.
@@ -203,8 +203,8 @@ planet.52.card: Ella estaba aquí primero.|Pero a ti también te gusta.
 planet.52.start.1.ring: Una galaxia nueva. Parece vacía, y este es un buen lugar para nuestra base.
 planet.52.start.2.lady: Disculpen. ¿Qué es eso?
 planet.52.start.3.ring: Nuestra base. Acabamos de llegar.
-planet.52.start.4.lady: Es negro. Tiene esquinas. Y me tapa la vista.
-planet.52.start.5.lady: Hagan el favor de quitarlo. O lo quitaremos nosotros.
+planet.52.start.4.lady: Es negra. Tiene esquinas. Y me tapa la vista.
+planet.52.start.5.lady: Hagan el favor de quitarla. O la quitaremos nosotros.
 planet.52.start.6.ring: El territorio de la Señora te rodea en una sola franja larga. Córtala, y cada parte será más pobre.
 planet.52.win.1.lady: Sigue ahí.
 planet.52.win.2.hood: Y hasta ha crecido.
@@ -238,7 +238,7 @@ planet.45.start.1.ring: Una carta suya. «Estimados vecinos: Márchense. Un cord
 planet.45.start.2.hood: Pues la letra sí que es preciosa.
 planet.45.start.3.ring: Vive aquí, por la mejor vista de todas. Tómala, y tendrá que hablar con nosotros.
 planet.45.start.4.ring: El terreno tiene tres brazos. Quien tiene el centro los tiene todos.
-planet.45.claim.1.lady: ¡Están en medio del cuadro!
+planet.45.claim.1.lady: ¡Están en medio de la vista!
 planet.45.win.1.lady: Ahora la mejor vista la tienen ustedes. Y yo, ninguna.
 planet.45.win.2.ring: Se la devolvemos. Solo queremos un lugar donde quedarnos.
 planet.45.win.3.lady: ¿Así, sin más?
@@ -264,7 +264,7 @@ planet.40.win.1.commander: La primera página está llena. ¿Podrían repetirlo,
 planet.40.win.2.ring: No.
 
 planet.44: La puerta de atrás
-planet.44.card: Las murallas dan a la entrada|ancha. La estrecha está sola.
+planet.44.card: Hay murallas en la entrada ancha.|La estrecha no la vigila nadie.
 planet.44.start.1.commander: Esperen. Las murallas están al otro lado. Aquí no hay nada que atacar.
 planet.44.start.2.ring: Por eso venimos. Quiere un ataque de verdad, y este lado está abierto.
 planet.44.start.3.hood: Yo siempre entro por la puerta de atrás.
@@ -282,10 +282,10 @@ planet.41.start.4.ring: Una torre alta detiene todos los rangos, pero come 3 de 
 planet.41.win.1.commander: Están dentro. Es el mejor día en cien años.
 planet.41.win.2.commander: Tengo unas preguntas. Esta es la página uno de noventa.
 planet.41.win.3.hood: Corre.
-planet.41.win.4.ring: Una sola. Y hágasela a quien tomó sus murallas.
+planet.41.win.4.ring: Una sola pregunta. Y hágasela a quien tomó sus murallas.
 planet.41.win.5.commander: ¿Qué muralla le gustó más?
 planet.41.win.6.hood: No dice nada. Es normal.
-planet.41.win.7.commander: Sin palabras. Apunte eso.
+planet.41.win.7.commander: Sin palabras. Apúntelo, soldado.
 
 # Real places with columns of rock. Seen only in a match that was left in version 1.1.
 planet.1: Stolpen

@@ -1,23 +1,41 @@
 # All words of the game in Italian. What a line is for and how much room it has stands in en.txt, how a line looks in
-# docs/words.md.
+# docs/words.md. The world: docs/story.md.
+#
+# Who speaks, by what one sees or by the role:
+#   Ring       Anello. No article: "Io sono Anello"
+#   Hood       Cappuccio, he. His cloak is "mantello"
+#   Machine    Macchina, "lei"        Officer    Impiegato, at a counter too
+#   Lady       Signora                Commander  Comandante
+#
+# The galaxies, by the everyday name of the rock:
+#   Tufo, Ossidiana, Galena, Ambra, Selce (flint), Granito
 #
 # The words for things, one word for one thing:
 #   base            base                  ore       minerale, counted "2 di minerale"
 #   panels          pannelli              energy    energia, counted "2 di energia"
 #   drill           trivella              skill     abilità
 #   tower           torre                 coin      moneta
-#   high tower      torrione              realm     terra: "la tua terra"
+#   high tower      torrione              land      terra: "la tua terra"
 #   spires          guglie                tile      casella
 #   unit            unità                 turn      turno; "mossa" is the one move of a unit
-#   rank            grado                 store     scorte
+#   rank            grado: "un grado 2"   store     scorte
 #   take            prendere              raise     promuovere a unit, alzare a tower
 #   stop            fermare               guard     proteggere
-#   eat             consumare             go dark   spegnersi
-#   clear           abbattere             step over guadare
-#   Again           bis                   Crossing  guado
-#   Harvest         raccolto              sharp     astuzia
-# A side is a team, always in the plural: "i Blu", "la base dei Blu". The player is "tu", and no word says whether he
-# or she.
+#   clear           abbattere             leader    capo
+#   columns         colonne               counter   sportello
+#   line            linea, of panels and to wait behind      permit   permesso
+#
+# The pictures: units and buildings "mangiano" energy, panels "sfamano", a unit without energy "si spegne".
+# Two words: the planet once more is "Rigioca", the skill is "Doppia mossa", its key "Muovi ancora".
+# Harvest is "Cava", a quarry, not crops. Crossing is "Guado". Deep drill is "Trivella profonda".
+# Sharp is "Astuzia", "astuto": how cleverly rivals play.
+#
+# Who says what: the interface, Ring and Hood say "tu" to the player. Ring and Hood say "tu" to each other.
+# Hood says "tu" to everybody, at a counter too. Officer, Lady and Commander say "voi" to the party.
+# Ring says "Lei" to each of them. The Commander to his soldier: "Prendi nota."
+# The Machine speaks to nobody: infinitives, no "io", no "voi".
+# A side is a team, always in the plural: "i Blu", "la base dei Blu".
+# The player has no gender: no word says whether he or she.
 
 list.commas: {text}, {next}
 list.last: {list} e {last}
@@ -78,7 +96,7 @@ key.high-tower: Torrione
 key.rank: Grado {rank}
 key.base: Base
 key.build: Costruisci
-key.move-again: Bis
+key.move-again: Muovi ancora
 key.skills: Abilità
 key.learn: Impara
 key.sound: Suoni
@@ -130,13 +148,13 @@ takes.all-but-high: tutto, tranne i torrioni
 
 unit.takes: Prende {what}.
 unit.tower-stops: Una torre la ferma.
-unit.eats: Consuma 2 di energia e 1 di minerale.
+unit.eats: Mangia 2 di energia e 1 di minerale.
 unit.raising: La promozione vale come mossa.
 unit.raised: La promozione era la sua mossa. Al prossimo turno si muove di nuovo.
 unit.done: Per questo turno ha finito.
 
 buy.rank-2: Prenderà {what}.
-buy.rank-3: Prende {what} e consuma 1 di minerale a turno.
+buy.rank-3: Prende {what} e mangia 1 di minerale a turno.
 buy.panels: Costruisci pannelli. Danno 2 di energia a turno.
 buy.drill: Costruisci trivelle. Trasformano 3 di energia in {ore} di minerale.
 buy.tower: Ferma i gradi 1 e 2, sulla sua casella e accanto.
@@ -159,7 +177,7 @@ water.name: Acqua
 water.text: Qui non passa nessuno.
 water.crossing: Con Guado si supera una casella.
 spires.name: Guglie
-spires.text: Non danno nulla e si allargano. Entra per abbatterle.
+spires.text: Roccia selvatica: non dà nulla e si allarga. Entra per abbatterla.
 land.name: Terra vuota
 land.gives: Dà 1 di energia a turno.
 land.walk: Qui camminano le tue unità.
@@ -167,14 +185,14 @@ land.tower: Una torre protegge la terra accanto.
 
 base.gives-both: Dà 1 di minerale e 1 di energia a turno.
 base.gives-ore: Dà 1 di minerale a turno.
-base.seat: Il centro della tua terra.
+base.seat: Il cuore della tua terra.
 base.units: Le unità escono da qui.
 base.new-unit: Sulla tua terra l'unità può ancora muovere. Su terra nuova ha già mosso.
 panels.text: Danno 2 di energia a turno.
 drill.text: Trasforma 3 di energia in {ore} di minerale a turno.
 tower.text: Ferma i gradi 1 e 2, qui e accanto.
-high-tower.text: Ferma tutti, qui e accanto. Consuma {energy} di energia a turno.
-again.name: Bis
+high-tower.text: Ferma tutti, qui e accanto. Mangia {energy} di energia a turno.
+again.name: Muovi ancora
 again.text: Un'unità si muove un'altra volta per {energy} di energia.
 
 far.name: Troppo lontano
@@ -230,7 +248,7 @@ goal.take-all-others: Prendi tutte le caselle degli altri.
 goal.left: Ne restano {tiles}.
 goal.left tiles=1: Ne resta {tiles}.
 
-lost.name: Hai perso
+lost.name: Le tue perdite
 lost.all: {list}.
 lost.units units=one: {units} unità
 lost.units: {units} unità
@@ -238,24 +256,25 @@ lost.tiles tiles=one: {tiles} casella
 lost.tiles: {tiles} caselle
 lost.bases bases=one: {bases} base
 lost.bases: {bases} basi
-lost.took: È stato il grado {rank} dei {side}.
-lost.took-two: Sono stati il grado {rank} dei {side} e il grado {other_rank} dei {other}.
+lost.took: È stato un grado {rank} dei {side}.
+lost.took-two: Sono stati un grado {rank} dei {side} e un grado {other_rank} dei {other}.
 lost.took-many: Sono state {units} unità.
-lost.cut: Il grado {rank} dei {side} ha tagliato la via, e non c'era posto per una base.
-lost.cut-two: Il grado {rank} dei {side} e il grado {other_rank} dei {other} hanno tagliato la via, e non c'era posto per una base.
+lost.cut: Un grado {rank} dei {side} ha tagliato la via, e non c'era posto per una base.
+lost.cut-two: Un grado {rank} dei {side} e un grado {other_rank} dei {other} hanno tagliato la via, e non c'era posto per una base.
 lost.cut-many: {units} unità hanno tagliato la via, e non c'era posto per una base.
 lost.cut-some units=one: {units} unità era tagliata fuori, senza posto per una base.
 lost.cut-some: {units} unità erano tagliate fuori, senza posto per una base.
 lost.dark: Mancava l'energia.
-lost.dark-some: Senza energia: {units}.
+lost.dark-some: {units} non avevano energia.
+lost.dark-some units=one: {units} non aveva energia.
 
-since.took thing=panels: Il grado {rank} dei {side} ha preso i tuoi {thing}.
-since.took thing=high-tower: Il grado {rank} dei {side} ha preso il tuo {thing}.
-since.took: Il grado {rank} dei {side} ha preso la tua {thing}.
-since.took-unit: Il grado {rank} dei {side} ha preso il tuo grado {lost}.
-since.took-both thing=panels: Il grado {rank} dei {side} ha preso il tuo grado {lost} e i tuoi {thing}.
-since.took-both thing=high-tower: Il grado {rank} dei {side} ha preso il tuo grado {lost} e il tuo {thing}.
-since.took-both: Il grado {rank} dei {side} ha preso il tuo grado {lost} e la tua {thing}.
+since.took thing=panels: Un grado {rank} dei {side} ha preso i tuoi {thing}.
+since.took thing=high-tower: Un grado {rank} dei {side} ha preso il tuo {thing}.
+since.took: Un grado {rank} dei {side} ha preso la tua {thing}.
+since.took-unit: Un grado {rank} dei {side} ha preso il tuo grado {lost}.
+since.took-both thing=panels: Un grado {rank} dei {side} ha preso il tuo grado {lost} e i tuoi {thing}.
+since.took-both thing=high-tower: Un grado {rank} dei {side} ha preso il tuo grado {lost} e il tuo {thing}.
+since.took-both: Un grado {rank} dei {side} ha preso il tuo grado {lost} e la tua {thing}.
 since.it-took thing=panels: Ha preso i tuoi {thing}.
 since.it-took thing=high-tower: Ha preso il tuo {thing}.
 since.it-took: Ha preso la tua {thing}.
@@ -275,11 +294,11 @@ lesson-name.skills: Abilità
 lesson-name.bases: Basi
 lesson.land: Un'unità prende una casella a turno. Toccala, poi tocca una casella accesa.
 lesson.unit: La base vende unità in cambio di minerale. Ognuna prende una casella a turno.
-lesson.energy: Le unità la consumano, la terra la dà. Prendi terra, o un'unità si spegne.
+lesson.energy: Le unità la mangiano, la terra la dà. Prendi terra, o un'unità si spegne.
 lesson.skills: Paga minerale per impararne una. Vale su questo pianeta.
 lesson.bases: Il grado 2 entra nelle basi. Un quarto del minerale è tuo.
 lesson.rank-2: Promuovi un'unità. Prende grado 1, trivelle e basi.
-lesson.rank-3: Promuovi un grado 2. Prende tutto e consuma 1 di minerale a turno.
+lesson.rank-3: Promuovi un grado 2. Prende tutto e mangia 1 di minerale a turno.
 lesson.panels: Danno 2 di energia a turno. Costruiscili su terra vuota.
 lesson.drill: Trasforma 3 di energia in 2 di minerale a turno. Costruiscila su terra vuota.
 lesson.tower: Tiene fuori i gradi 1 e 2, qui e accanto.
@@ -294,14 +313,14 @@ skill.rank-2: Grado 2
 skill.rank-3: Grado 3
 skill.panels: Pannelli
 skill.crossing: Guado
-skill.again: Bis
+skill.again: Doppia mossa
 skill.drill: Trivella
-skill.harvest: Raccolto
-skill.deep-drill: Scavo
+skill.harvest: Cava
+skill.deep-drill: Trivella profonda
 skill.tower: Torre
 skill.high-tower: Torrione
 skill-text.rank-2: Promuovi un'unità. Prende grado 1, trivelle e basi.
-skill-text.rank-3: Prende tutto e consuma 1 di minerale a turno.
+skill-text.rank-3: Prende tutto e mangia 1 di minerale a turno.
 skill-text.panels: Costruisci pannelli. Danno 2 di energia a turno.
 skill-text.crossing: Le unità guadano una casella d'acqua.
 skill-text.again: Un'unità si muove un'altra volta per 3 di energia.
@@ -383,7 +402,7 @@ guide-name.win: Vincere e perdere
 guide.land: Un'unità prende una casella a turno, accanto alla tua terra. Prima può fare fino a 4 passi sulle tue caselle.
 guide.ore: La base dà 1 di minerale a turno, una trivella 2. Più ne hai di un tipo, più costa la prossima.
 guide.units: Il grado 1, una linea, prende terra vuota, anche dei rivali. Il grado 2, due linee, prende grado 1, trivelle e basi. Il grado 3 prende anche torri e ogni unità.
-guide.energy: Una casella vuota dà 1, i pannelli 2. Le unità consumano 1 o 2, una trivella 3. Se manca, le unità si spengono.
+guide.energy: Una casella vuota dà 1, i pannelli 2. Le unità mangiano 1 o 2, una trivella 3. Se manca, le unità si spengono.
 guide.skills: Un pianeta vinto dà un'abilità per sempre. In partita la impari pagando minerale. Ognuna rende più cara la prossima.
 guide.bases: Il grado 2 prende le basi. La terra che perde la base o resta tagliata fuori ne fonda una dove non c'è un'unità. Se non può, è tutto perso, unità comprese.
 guide.towers: Una torre protegge la sua casella e le tue accanto: i gradi 1 e 2 restano fuori. Un torrione ferma tutti, per 3 di energia a turno. Senza energia non ferma nessuno.
@@ -407,7 +426,7 @@ said.goes-dark: sta per spegnersi
 said.can-be-taken: si può prendere
 said.lost: persa
 said.no-energy: senza energia
-said.takes-energy: consuma 1 di energia
+said.takes-energy: costa 1 di energia
 said.joins: si unisce alla tua terra
 said.guarded: protetta
 said.guarded-rank-2: protetta, serve il grado 2
