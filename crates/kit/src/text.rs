@@ -57,13 +57,14 @@ fn closer(before: char, after: char, big: bool) -> i32 {
     pair.map_or(0, |pair| pair.2)
 }
 
-/// Where a long word may break. Unseen in a row, a hyphen at its end.
+/// Where a long word may break. Unseen in a row, a hyphen at its end, but not in Chinese, Japanese and Korean.
 pub const BREAK: char = '~';
 
 /// Each letter and how far from the start of the line it stands.
 fn places(text: &str, big: bool) -> impl Iterator<Item = (i32, &'static Sprite)> {
     let (mut x, mut before) = (0, None);
-    let hyphen = text.ends_with(BREAK).then_some('-');
+    let has_hyphen = |word: &str| !word.ends_with(|last| has_no_blanks(last) || is_korean(last));
+    let hyphen = text.strip_suffix(BREAK).filter(|word| has_hyphen(word)).map(|_| '-');
     text.chars().filter(|character| *character != BREAK).chain(hyphen).map(move |character| {
         let sprite = letter(character, big);
         let at = x - before.map_or(0, |before| closer(before, character, big));
@@ -142,12 +143,48 @@ pub fn centred(picture: &mut Picture, text: &str, x: i32, y: i32, big: bool, ton
     line(picture, text, x - (width(text, big) + 1) / 2, y, big, tone);
 }
 
-/// Where a row can end, and where the next one then starts.
-fn breaks(text: &str) -> impl Iterator<Item = (usize, usize)> {
-    text.char_indices().filter_map(|(at, character)| match character {
-        ' ' => Some((at, at + 1)),
-        BREAK => Some((at + 1, at + 1)),
-        _ => None,
+/// What no row starts with in Japanese and Chinese, and what none ends with.
+const NOT_FIRST: &str = "、。，．・：；！？」』）】〉》ー〜～…‥—–·々ゝゞヽヾぁぃぅぇぉっゃゅょゎゕゖァィゥェォッャュョヮヵヶ,.:;!?)”’%";
+const NOT_LAST: &str = "「『（【〈《(“‘";
+
+/// Kana, Chinese characters, and the signs between them: scripts without blanks.
+fn has_no_blanks(character: char) -> bool {
+    matches!(character, '\u{3001}'..='\u{30ff}' | '\u{3400}'..='\u{9fff}' | '\u{ff01}'..='\u{ff5e}')
+}
+
+fn is_korean(character: char) -> bool {
+    matches!(character, '가'..='힣')
+}
+
+/// One character of a script without blanks, and the signs behind it.
+fn is_single(row: &str) -> bool {
+    row.chars().all(has_no_blanks)
+        && row.chars().filter(|character| !NOT_FIRST.contains(*character)).count() == 1
+}
+
+/// Where a row can end, and where the next one then starts. A Korean word breaks only if it is wider than `room`,
+/// and so does each part of a text without blanks that says itself where it breaks.
+fn breaks(text: &str, room: i32, big: bool) -> impl Iterator<Item = (usize, usize)> {
+    let is_long = move |at| {
+        let from = text[..at].rfind([' ', BREAK]).map_or(0, |before| before + 1);
+        let to = text[at..].find([' ', BREAK]).map_or(text.len(), |after| at + after);
+        width(&text[from..to], big) > room
+    };
+    let mut before = ' ';
+    text.char_indices().filter_map(move |(at, character)| {
+        let before = std::mem::replace(&mut before, character);
+        match character {
+            ' ' => Some((at, at + 1)),
+            BREAK => Some((at + 1, at + 1)),
+            _ if [' ', FIXED, BREAK].contains(&before) || character == FIXED => None,
+            // A number stays with what it counts.
+            _ if before.is_ascii_digit() && has_no_blanks(character) => None,
+            _ if has_no_blanks(before) || has_no_blanks(character) => {
+                let fits = !NOT_LAST.contains(before) && !NOT_FIRST.contains(character);
+                (fits && (!text.contains(BREAK) || is_long(at))).then_some((at, at))
+            }
+            _ => (is_korean(before) && is_korean(character) && is_long(at)).then_some((at, at)),
+        }
     })
 }
 
@@ -156,25 +193,34 @@ pub fn broken(text: &str, room: i32, big: bool) -> (&str, Option<&str>) {
     if width(text, big) <= room {
         return (text, None);
     }
-    breaks(text)
+    breaks(text, room, big)
         .map(|(end, next)| (&text[..end], &text[next..]))
         .min_by_key(|(first, second)| width(first, big).max(width(second, big)))
         .map_or((text, None), |(first, second)| (first, Some(second)))
 }
 
-/// The rows of a text: broken at blanks and at [`BREAK`] where it is wider than `room`, and at every `|`.
+/// The rows of a text: broken where [`breaks`] allows it and it is wider than `room`, and at every `|`.
 pub fn split(text: &str, room: i32, big: bool) -> Vec<&str> {
     let mut rows = Vec::new();
     for part in text.split('|') {
-        let (mut from, mut last) = (0, None);
-        for (end, next) in breaks(part).chain([(part.len(), part.len())]) {
+        let (mut from, mut last, mut above) = (0, None, None);
+        for (end, next) in breaks(part, room, big).chain([(part.len(), part.len())]) {
             if let Some((end_before, next_before)) = last
                 && width(&part[from..end], big) > room
             {
                 rows.push(&part[from..end_before]);
+                above = Some(from);
                 from = next_before;
             }
             last = Some((end, next));
+        }
+        // A single character in the last row takes one more from the row above.
+        if let Some(above) = above.filter(|_| is_single(&part[from..])) {
+            let earlier = breaks(part, room, big).filter(|(_, next)| (above + 1..from).contains(next));
+            if let Some((end, next)) = earlier.last() {
+                *rows.last_mut().expect("the row above") = &part[above..end];
+                from = next;
+            }
         }
         rows.push(&part[from..]);
     }
@@ -198,7 +244,7 @@ pub fn words(picture: &mut Picture, text: &str, x: i32, y: i32, room: i32, tone:
     rows.len() as i32
 }
 
-/// The first `letters` of these rows, each where it stands in the whole text. `step`: from one row to the next.
+/// The first `letters` of these rows of [`split`], each where it stands in the whole text. `step`: from one row to the next.
 pub fn first(
     picture: &mut Picture,
     rows: &[&str],
@@ -208,13 +254,15 @@ pub fn first(
     tone: Tone,
 ) {
     let mut left = letters;
-    for (row, text) in (0..).zip(rows) {
+    for (row, text) in rows.iter().enumerate() {
         let end = text.char_indices().nth(left).map_or(text.len(), |(at, _)| at);
         // A hyphen comes only with the end of its row.
         let there = if end < text.len() { text[..end].trim_end_matches(BREAK) } else { text };
-        line(picture, there, x, y + row * step, big, tone);
-        // The blank at the end of the row counts too.
-        left = left.saturating_sub(text.chars().count() + 1);
+        line(picture, there, x, y + row as i32 * step, big, tone);
+        // The blank between two rows counts too, where there is one.
+        let start = |row: &str| row.as_ptr() as usize;
+        let blank = rows.get(row + 1).map_or(0, |next| start(next) - start(text) - text.len());
+        left = left.saturating_sub(text.chars().count() + blank);
     }
 }
 
@@ -388,6 +436,83 @@ mod tests {
         assert_eq!(broken("Solar~felder", 50, false), ("Solar~", Some("felder")));
     }
 
+    /// The rows of a text, with room for `first`.
+    fn after<'a>(first: &str, text: &'a str) -> Vec<&'a str> {
+        split(text, width(first, false), false)
+    }
+
+    #[test]
+    fn japanese_breaks_between_any_two_characters() {
+        assert_eq!(after("敵の基地", "敵の基地を取れ"), ["敵の基地", "を取れ"]);
+        assert_eq!(broken("静かな惑星", width("静かな惑", false), false), ("静か", Some("な惑星")));
+    }
+
+    #[test]
+    fn no_single_character_is_left_for_the_last_row() {
+        assert_eq!(after("敌人的基地", "敌人的基地了。"), ["敌人的基", "地了。"]);
+        assert_eq!(after("敵の基地を", "敵の基地をと"), ["敵の基地", "をと"]);
+        assert_eq!(after("土地の60マ", "土地の60マス"), ["土地の", "60マス"]);
+        assert_eq!(after("敵の", "敵の地"), ["敵", "の地"]);
+        assert_eq!(after("적의 기지", "적의 기지 땅"), ["적의 기지", "땅"]);
+    }
+
+    #[test]
+    fn no_japanese_row_starts_with_what_belongs_to_the_one_before() {
+        for sign in "、。」！？ー…ゃっョ".chars() {
+            let text = format!("敵の基地{sign}取れ");
+            assert_eq!(after("敵の基地", &text)[0], "敵の基", "{sign}");
+        }
+        assert_eq!(after("敵の基地", "敵の基地！？」取れ"), ["敵の基", "地！？」", "取れ"]);
+    }
+
+    #[test]
+    fn no_japanese_row_ends_with_an_opening_bracket() {
+        assert_eq!(after("敵の基「", "敵の基「地」"), ["敵の基", "「地」"]);
+        assert_eq!(after("敵の「『", "敵の「『地』」"), ["敵の", "「『地』」"]);
+    }
+
+    #[test]
+    fn chinese_breaks_as_japanese_does() {
+        assert_eq!(after("敌人的基", "敌人的基地在这"), ["敌人的基", "地在这"]);
+        for sign in "，。！？、：；」》）”…·".chars() {
+            let text = format!("敌人的基{sign}在这");
+            assert_eq!(after("敌人的基", &text)[0], "敌人的", "{sign}");
+        }
+        for sign in "「《（“".chars() {
+            let text = format!("敌人的{sign}基地");
+            assert_eq!(after(&format!("敌人的{sign}"), &text), ["敌人的", &format!("{sign}基地")]);
+        }
+    }
+
+    #[test]
+    fn a_text_without_blanks_breaks_first_where_it_says_and_without_a_hyphen() {
+        for (text, rows) in [("ハイ~タワー", ["ハイ~", "タワー"]), ("태양~광발전", ["태양~", "광발전"])]
+        {
+            let room = width(rows[1], false) + 6;
+            assert_eq!(split(text, room, false), rows);
+            assert_eq!(broken(text, room, false), (rows[0], Some(rows[1])));
+            assert_eq!(width(rows[0], false), width(rows[0].trim_end_matches(BREAK), false));
+        }
+        assert_eq!(after("タワ", "ハイ~タワー"), ["ハイ~", "タ", "ワー"]);
+    }
+
+    #[test]
+    fn a_latin_word_or_a_number_in_japanese_stays_whole() {
+        assert_eq!(after("土地の6", "土地の60%"), ["土地の", "60%"]);
+        assert_eq!(after("土地の60", "土地の60マス"), ["土地の", "60マス"]);
+        assert_eq!(after("私はHoo", "私はHood"), ["私は", "Hood"]);
+        assert_eq!(after("敵の基地", "敵の Hood だ"), ["敵の", "Hood", "だ"]);
+        assert_eq!(after("星は3\u{a0}", "星は3\u{a0}つ"), ["星は", "3\u{a0}つ"]);
+    }
+
+    #[test]
+    fn korean_breaks_at_blanks_and_in_a_word_only_if_it_has_to() {
+        assert_eq!(after("적의 기지", "적의 기지를 점령하라"), ["적의", "기지를", "점령하라"]);
+        assert_eq!(after("점령하", "적 점령하라"), ["적 점", "령하라"]);
+        assert_eq!(broken("고요한 행성", width("고요한 행", false), false), ("고요한", Some("행성")));
+        assert_eq!(broken("태양광발전", width("태양광", false), false), ("태양", Some("광발전")));
+    }
+
     #[test]
     fn a_mark_stays_away_from_the_tail_above_it() {
         assert_eq!(step(&["Again", "The yard"]), STEP);
@@ -398,10 +523,17 @@ mod tests {
 
     #[test]
     fn a_letter_that_comes_stands_where_it_will_stay() {
-        let text = "To war. Take his far tile.|Pa.";
+        for text in
+            ["To war. Take his far tile.|Pa.", "Die far~tile~warTake far~tile", "敵To敵は敵war敵のTake敵Pa"]
+        {
+            comes(text);
+        }
+    }
+
+    fn comes(text: &str) {
         let draw = |letters| {
             let mut picture = Picture::new(100, 60, Tone::Glacier);
-            first(&mut picture, &split(text, 100, false), letters, [0, 8, 14], false, Tone::Night);
+            first(&mut picture, &split(text, 60, false), letters, [0, 8, 14], false, Tone::Night);
             picture.tones
         };
         let (all, long) = (draw(usize::MAX), text.chars().count());
