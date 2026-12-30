@@ -1,5 +1,6 @@
 //! All words a player sees or hears: `docs/words.md`. They stand in `words/en.txt`, one file for each language.
 
+pub mod proof;
 mod read;
 
 use std::cell::Cell;
@@ -136,13 +137,14 @@ pub(crate) struct Words {
 }
 
 /// Each language and its files. Whoever adds one names it on both phones too, a test asks for it.
-const LANGUAGES: &[(&str, &[&str])] = include!(concat!(env!("OUT_DIR"), "/languages.rs"));
+const LANGUAGES: &[(&str, &[(&str, &str)])] = include!(concat!(env!("OUT_DIR"), "/languages.rs"));
 
 /// A language is read when somebody first wants it.
 fn read(language: &str) -> Option<&'static Words> {
     static ALL: [OnceLock<Words>; LANGUAGES.len()] = [const { OnceLock::new() }; LANGUAGES.len()];
     let at = LANGUAGES.iter().position(|(name, _)| *name == language)?;
-    Some(ALL[at].get_or_init(|| Words::new(LANGUAGES[at].0, LANGUAGES[at].1)))
+    let texts = || LANGUAGES[at].1.iter().map(|(_, text)| *text);
+    Some(ALL[at].get_or_init(|| Words::new(LANGUAGES[at].0, texts())))
 }
 
 fn english() -> &'static Words {
@@ -150,12 +152,15 @@ fn english() -> &'static Words {
 }
 
 impl Words {
-    fn new(language: &'static str, files: &[&'static str]) -> Self {
+    fn new(language: &'static str, files: impl IntoIterator<Item = &'static str>) -> Self {
         let mut lines: Vec<Vec<_>> = NAMES.iter().map(|_| Vec::new()).collect();
         for file in files {
             let read = read::read(file).unwrap_or_else(|(line, why)| panic!("{language}, {line}: {why}"));
             for (_, line) in read {
-                lines[place(line.name).expect("the build knows all names")].push(line);
+                // A line that is left over is told by the proof.
+                if let Some(at) = place(line.name) {
+                    lines[at].push(line);
+                }
             }
         }
         Self { language, lines }
@@ -282,7 +287,7 @@ mod tests {
     const UNITS: usize = find("lost.units", &["units"]);
 
     fn counts(language: &'static str, file: &'static str) -> String {
-        let words = Words::new(language, &[file]);
+        let words = Words::new(language, [file]);
         let count = |units: i32| words.filled(UNITS, &[("units", units.into())]);
         [0, 1, 2, 5, 11, 21, 22, 100].map(count).join(" ")
     }
@@ -302,7 +307,7 @@ mod tests {
         ] {
             assert_eq!(counts(language, file), says, "{language}");
             let lines = read::read(file).unwrap();
-            assert_eq!(read::check(language, &lines, &["lost.units"]), Ok(()), "{language}");
+            assert_eq!(read::check(language, &lines, &[("lost.units", &["units"])]), [], "{language}");
         }
     }
 
@@ -311,7 +316,7 @@ mod tests {
         const TOOK: usize = find("lost.took", &["side", "rank", "count"]);
         let words = Words::new(
             "uk",
-            &["lost.took: {rank} / {side}\nlost.took side=blue: B{rank}\nlost.took side=blue rank=2: B2\n\
+            ["lost.took: {rank} / {side}\nlost.took side=blue: B{rank}\nlost.took side=blue rank=2: B2\n\
                lost.took side=blue count=1: B1"],
         );
         let took = |side: Named, rank: u8, count: usize| {
@@ -329,8 +334,9 @@ mod tests {
         let wrong = |language, line: &str| {
             let file = format!("# Seen on a plate.\n\na.one: Eins\n{line}");
             let lines = read::read(&file);
-            let lines = lines.and_then(|lines| read::check(language, &lines, &["a.one", "a.two"]));
-            lines.err().map(|(line, why)| {
+            let names: [(&str, &[&str]); 2] = [("a.one", &["units", "side"]), ("a.two", &["units"])];
+            let wrong = lines.map_or_else(|why| vec![why], |lines| read::check(language, &lines, &names));
+            wrong.into_iter().next().map(|(line, why)| {
                 assert_eq!(line, 4, "{why}");
                 why
             })
@@ -350,6 +356,7 @@ mod tests {
             "a.two units=one: Zwei",
             "a.one units=few: Zwei",
             "a.one side=three: Zwei",
+            "a.two: {count} Zwei",
         ] {
             assert!(wrong("de", line).is_some(), "{line}");
         }
@@ -373,7 +380,9 @@ mod tests {
                 let name = path.file_name().unwrap().to_string_lossy().into_owned();
                 if path.is_dir() {
                     folders.push(path);
-                } else if !["words.rs", "read.rs", "scenes.rs", "table.rs", "whole.rs"].contains(&&*name) {
+                } else if !["words.rs", "read.rs", "proof.rs", "scenes.rs", "table.rs", "whole.rs"]
+                    .contains(&&*name)
+                {
                     let text = std::fs::read_to_string(&path).unwrap();
                     let ends = ["mod tests {", "const SCENES:", "const TWO:"]
                         .map(|end| text.find(end).unwrap_or(text.len()));

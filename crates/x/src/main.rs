@@ -13,7 +13,7 @@ use std::fs;
 use std::path::{Path, PathBuf};
 use std::process::{Command, ExitCode};
 
-use game::{Game, Input, Screen, scenes};
+use game::{Game, Input, Proof, Screen, languages, scenes};
 use rules::{Level, planets};
 
 const HELP: &str = "cargo x check                         all that the checks run: format, lint, tests
@@ -21,6 +21,8 @@ cargo x check long                    for the end of a milestone: the campaign o
 cargo x look <scene> [size] [language] [scale]
                                       a picture of a scene in .look; size: phone, tablet, window, desktop, play, banner
 cargo x look all [size] [language]    every scene
+cargo x words <language>              what is missing or wrong in a language, each with its line
+cargo x words                         one line for each language
 cargo x play [planet] [matches]       bots play a galaxy, a planet or all that are finished: is it fair?
 cargo x play free|skills [matches]    the same for free play, and for what its rivals learn
 THREADS=8 cargo x play ...            with more threads than 3
@@ -50,6 +52,11 @@ fn main() -> ExitCode {
             "towers_on_free_planets",
         ]),
         ["look", scene, ref rest @ ..] => look(scene, rest),
+        ["words"] => {
+            languages().for_each(|language| println!("{language}: {}", state(&game::prove(language))));
+            Ok(())
+        }
+        ["words", language] => proof(language),
         ["play", ref rest @ ..] => play::run(rest),
         ["tap", ref rest @ ..] => tap::run(rest),
         ["times"] => times::run(),
@@ -91,6 +98,27 @@ fn check() -> Outcome {
     cargo(&["test", "--quiet", "--workspace"])
 }
 
+/// In one line how far a language is.
+fn state(proof: &Proof) -> String {
+    match (proof.missing.len(), proof.wrong.len()) {
+        (0, 0) => "whole".into(),
+        (missing, wrong) => format!("{missing} missing, {wrong} wrong"),
+    }
+}
+
+fn proof(language: &str) -> Outcome {
+    if !languages().any(|one| one == language) {
+        return Err(format!(
+            "no such language: {language}. Known: {}",
+            languages().collect::<Vec<_>>().join(", ")
+        ));
+    }
+    let proof = game::prove(language);
+    proof.missing.iter().chain(&proof.wrong).for_each(|line| println!("crates/game/words/{line}"));
+    println!("{language}: {}", state(&proof));
+    if proof == Proof::default() { Ok(()) } else { Err(format!("{language} is not whole")) }
+}
+
 /// A planet of the map by its name or number.
 fn planet(word: &str) -> Option<&'static Level> {
     let is_it = |level: &&Level| game::name(level).eq_ignore_ascii_case(word) || level.id.to_string() == word;
@@ -122,7 +150,7 @@ fn look(scene: &str, rest: &[&str]) -> Outcome {
     for word in rest {
         match word.parse() {
             Ok(scale) => enlarge = scale,
-            Err(_) if game::languages().any(|language| language == *word) => {
+            Err(_) if languages().any(|language| language == *word) => {
                 game::speak(word);
                 spoken = word;
             }
@@ -130,7 +158,7 @@ fn look(scene: &str, rest: &[&str]) -> Outcome {
         }
     }
     let screen = screen(size)
-        .map_err(|why| format!("{why}. Languages: {}", game::languages().collect::<Vec<_>>().join(", ")))?;
+        .map_err(|why| format!("{why}. Languages: {}", languages().collect::<Vec<_>>().join(", ")))?;
     let ending = if spoken.is_empty() { size.to_owned() } else { format!("{size}-{spoken}") };
     let wanted = if scene == "all" { scenes() } else { vec![scene] };
     let folder = root().join(".look");

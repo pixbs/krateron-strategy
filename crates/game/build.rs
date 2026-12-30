@@ -27,29 +27,37 @@ fn main() {
     let mut texts: BTreeMap<String, String> = BTreeMap::new();
     for (file, _) in &files {
         let path = folder.join(format!("{file}.txt"));
-        *texts.entry(language(file)).or_default() += &format!("include_str!({path:?}), ");
+        *texts.entry(language(file)).or_default() += &format!("({file:?}, include_str!({path:?})), ");
     }
     let read = files.iter().map(|(file, text)| {
         let lines = read::read(text).unwrap_or_else(|why| wrong(file, why));
         (file.as_str(), lines)
     });
     let files: Vec<_> = read.collect();
-    let english = files.iter().filter(|(file, _)| language(file) == "en");
-    let mut names: BTreeMap<String, BTreeSet<String>> = english
-        .flat_map(|(_, lines)| lines)
-        .map(|(_, line)| (line.name.to_owned(), BTreeSet::new()))
-        .collect();
-    let known: Vec<String> = names.keys().cloned().collect();
-    let known: Vec<&str> = known.iter().map(String::as_str).collect();
-    for (file, lines) in &files {
-        read::check(&language(file), lines, &known).unwrap_or_else(|why| wrong(file, why));
-        for (_, line) in lines {
-            names.get_mut(line.name).expect("checked").extend(line.places().map(str::to_owned));
+    let english = || files.iter().filter(|(file, _)| language(file) == "en");
+    let mut names: BTreeMap<&str, [BTreeSet<&str>; 2]> = BTreeMap::new();
+    for (_, line) in english().flat_map(|(_, lines)| lines) {
+        names.entry(line.name).or_default()[0].extend(line.offers());
+    }
+    let offered = names.iter().map(|(name, [offered, _])| (*name, offered.iter().copied().collect()));
+    let offered: Vec<(&str, Vec<&str>)> = offered.collect();
+    let offered: Vec<_> = offered.iter().map(|(name, places)| (*name, places.as_slice())).collect();
+    // What is wrong with another language is told by `cargo x words`, all of it at once, and by a test.
+    for (file, lines) in english() {
+        if let Some(why) = read::check("en", lines, &offered).into_iter().next() {
+            wrong(file, why);
         }
     }
-    let names: Vec<_> =
-        names.iter().map(|(name, places)| (name, places.iter().collect::<Vec<_>>())).collect();
-    let list = names.iter().map(|(name, places)| format!("    ({name:?}, &{places:?}),\n"));
+    // The code has to give all that any language asks for.
+    for (_, line) in files.iter().flat_map(|(_, lines)| lines) {
+        if let Some([offered, asked]) = names.get_mut(line.name) {
+            asked.extend(line.places().filter(|place| offered.contains(place)));
+        }
+    }
+    let list = names.iter().map(|(name, [_, asked])| {
+        let asked: Vec<_> = asked.iter().collect();
+        format!("    ({name:?}, &{asked:?}),\n")
+    });
     let texts = texts.iter().map(|(language, texts)| format!("    ({language:?}, &[{texts}]),\n"));
     let out = env::var("OUT_DIR").expect("cargo says where");
     let write = |file: &str, list: String| {

@@ -14,6 +14,13 @@ fn letter(character: char, big: bool) -> &'static Sprite {
         .expect("the file has a blank")
 }
 
+/// Whether somebody drew this letter, small and big.
+pub fn has(character: char) -> bool {
+    let mut room = [0; 4];
+    let name = if character == ' ' { "space" } else { character.encode_utf8(&mut room) };
+    [Sheet::Letters, Sheet::LettersBig].iter().all(|sheet| sheet.sprite(name).is_some())
+}
+
 /// Pixels between two letters.
 fn gap(big: bool) -> i32 {
     if big { 2 } else { 1 }

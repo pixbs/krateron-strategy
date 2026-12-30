@@ -13,7 +13,7 @@ lost.units: {units} units
 
 - A name, a colon, a blank, the text. The name is never translated.
 - `#` starts a comment: where the words are seen, how much room they have.
-- `{units}` is a place. The game puts a number or a name there. It may stand anywhere in the sentence, and may be left out.
+- `{units}` is a place. The game puts a number or a name there. It may stand anywhere in the sentence. It may be left out only where a case says it, `rank=2`.
 - `units=one` is a case: this line holds only when the place has that value. The line without a case holds for all the rest, and every name needs one.
 
 ## Cases
@@ -52,6 +52,25 @@ planet.47.start.2.ring: Everybody can see you, Hood. You are the only one who wh
 - 136 letters at most in a line, 30 in a row of a card.
 - A level says who speaks and in which mood: `say start hood calm` in `crates/rules/levels`. A new `say` there needs its line here, a test asks for it.
 
+## The proof
+
+`cargo x words de` tells all of this at once, each with its file and line. `cargo x words` has one line for each language.
+
+| Told | Means |
+|---|---|
+| missing | still shown in English. Behind it stands the English text |
+| left over | English has no such name any more |
+| does not say `{units}` | the English line has this place. Say it, or have a line with a case for it |
+| has no place `{rank}` | neither the English lines nor the comment above them name it |
+| has no line for `units=few` | a form of the counted word is missing |
+| letters that nobody drew | not in both sizes in `crates/kit/sprites` |
+| is 70 pixels wide | more than its room: the widest row, in small letters |
+| has 140 letters | something that is said has 136 at most |
+
+- Room for a word stands in the English file, in the comment above: `Room: 62 pixels`. It holds up to the next comment.
+- `cargo x check` proves all but what is missing: whoever adds an English line need not write all languages at once. `cargo x check long` wants every language whole, and opens every scene in it.
+- A line that cannot be read stops the build, so does any mistake in the English files.
+
 ## In the code
 
 `word!("lost.name")`, `word!("lost.units", units = 3)`, and `named!("side.blue")` for a word that comes into the place of another text.
@@ -61,7 +80,7 @@ planet.47.start.2.ring: Everybody can see you, Hood. You are the only one who wh
 - Give every number and every side a sentence is about, also one that the English text does not use.
 - Names of planets and what is said: `crates/game/src/story.rs`.
 - Several things in a row: `words::list`. Several sentences: `words::sentences`.
-- A name that is not there, or a place that is not given, does not build. A wrong line stops the build with its file and number.
+- A name that is not there, or a place that is not given, does not build. A line that cannot be read stops the build with its file and number.
 
 ## Which language
 
@@ -80,4 +99,5 @@ Only the two letters count: `es-MX` is `es`, `pt-PT` is `pt`. When it changes, t
 1. Copy `en.txt` to its two letters, `de.txt`, and `en-story.txt` to `de-story.txt`. Translate the texts, add or take away lines with cases.
 2. Counts it in another way than English? One line in `form`, `crates/game/src/words/read.rs`.
 3. Name it on both phones, sorted: in the two files above. Portuguese is `pt-BR` there.
-4. `cargo x check`, then `cargo x look <scene> <screen> de`.
+4. `cargo x words de` until it says `whole`. Then look: `cargo x look all phone de`, tablet and desktop too.
+5. `cargo x check`.
