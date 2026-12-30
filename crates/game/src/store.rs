@@ -206,7 +206,8 @@ fn seen(rows: &[Range<usize>], chosen: usize, room: i32, step: i32) -> Range<usi
 }
 
 impl Plan {
-    fn races(zones: &Zones, count: usize, chosen: usize) -> Self {
+    /// `name`: how wide the widest one is.
+    fn races(zones: &Zones, count: usize, chosen: usize, name: i32) -> Self {
         let main = places(zones, Main::Outside(2), Row::None, &Told::default()).main;
         let (low, middle) = (zones.low(), zones.width / 2);
         let (across, wide, step) = match () {
@@ -214,8 +215,9 @@ impl Plan {
             () if zones.upright => (4, 58, 68),
             () => (5, 54, 64),
         };
+        let wide = wide.max(name + 6).min((zones.width - 6) / across);
         let few = count <= 6;
-        let rows = if few { rows(count, 3, 3) } else { rows(count, across, across - 1) };
+        let rows = if few { rows(count, 3, 3) } else { rows(count, across as usize, across as usize - 1) };
         // From the middle of the first row to the lowest name.
         let (top, room) = if zones.upright {
             let top = zones.top + if low { 62 } else { 96 };
@@ -472,7 +474,8 @@ impl Store {
         if self.inside {
             Plan::things(zones, self.shelf().things.len(), self.thing)
         } else {
-            Plan::races(zones, self.shelves.len(), self.race)
+            let name = self.shelves.iter().map(|shelf| text::width(shelf.name(), false)).max();
+            Plan::races(zones, self.shelves.len(), self.race, name.unwrap_or(0))
         }
     }
 
@@ -1145,6 +1148,11 @@ mod tests {
                                 .iter()
                                 .find(|(other, place)| !is_sign(item) && !is_sign(other) && !apart(*place));
                             assert!(other.is_none(), "{item:?} lies on {other:?}, {name}");
+                        }
+                        for two in plan.comb.windows(2).filter(|two| !inside && two[0].1[1] == two[1].1[1]) {
+                            let wide = |i: usize| text::width(store.shelves[two[i].0].name(), false);
+                            let air = two[1].1[0] - two[0].1[0] - (wide(0) + wide(1) + 1) / 2;
+                            assert!(air >= 3, "two names {air} apart, {name}");
                         }
                         if let Some([_, y, width, height]) = plan.window {
                             assert!(

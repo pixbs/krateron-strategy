@@ -351,7 +351,7 @@ store.buy: 買う
 store.use: 使う
 store.in-use: 使用中
 store.yours: 入手ずみ
-store.short: コインあと{coins}枚
+store.short: コイン{coins}枚不足
 store.price: コイン{coins}枚
 
 # FREE PLAY

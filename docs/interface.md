@@ -309,7 +309,7 @@ Phone and desktop for each. Tablet: [turn](interface/turn-tablet.png).
 
 ## The store
 
-Coins buy looks: the units, the buildings and the planet of a race. Two screens on the night of the map, reached from the coins there. The sketch to play is `art/source/interface/store`, with pictures of every size in its `look`. Where it and this text disagree, the picture wins.
+Coins buy looks: the units, the buildings and the planet of a race. Two screens on the night of the map, reached from the coins there: `crates/game/src/store.rs`. The sketch to play is `art/source/interface/store`, with pictures of every size in its `look`. Where it and this text disagree, the picture wins.
 
 | | |
 |---|---|
@@ -334,13 +334,17 @@ Twelve races, seven things each: [phone](interface/store-many-phone.png), [deskt
 | Thing | Upright | Lying |
 |---|---|---|
 | `Store` | in the middle, top + 40, on a low screen top + 12 | in the middle, 10 |
-| Races | in the middle. Rows of four and three in turn, 58 from middle to middle, the rows 68 apart, the first at top + 96. On a low screen 60 apart, from top + 62. Up to six: two rows of three, set off by half a one | in the middle of the picture. Rows of five and four, 54 from middle to middle, 64 apart |
+| Races | in the middle. Rows of four and three in turn, 58 from middle to middle, the rows 68 apart, the first at top + 96. Farther to the side where a name needs it: 6 free between two. On a low screen 60 apart, from top + 62. Up to six: two rows of three, set off by half a one | in the middle of the picture. Rows of five and four, 54 from middle to middle, 64 apart |
 | Window | a plate from 14 to 14 before the right edge, from top + 40. 12 free around the picture, 45 more below it for the row. As high as the comb leaves: 220 at most, 60 at least | at the left, 14 from the edge, from 28 to 12 above the lower edge, as wide as the comb leaves |
 | Comb of things | in the middle, 12 below the window. Four in a row, then three, 63 from middle to middle, the rows 56 apart | at the right edge, 14 before it, 16 below the upper one. Three in a row, then two. From a width of 520 on four, then three |
 | Back | as everywhere, with its word 3 below it | at the left of the star, 56 from its middle: the comb has the height |
 
-- Keys: arrows go through the hexagons, Enter is the star, Esc goes back.
-- Not drawn: the shake of a thing that is too dear, the way from the coins on the map, a sign of its own for each skin. The sketch takes the signs of ranks and towers for them, and names the races that are still to come after kinds of rock.
+- Keys: arrows go through the hexagons, Enter is the star, Tab goes to Back, the star and the pause sign, Esc goes back.
+- What is too dear or not won yet shakes when it is tapped, for 240 ms, and sounds `no`. To buy sounds `claim-5`, to use `rank`.
+- More rows than there is room for: those around the chosen one are seen, a tap on the lowest goes on.
+- The window lives, 12 pictures a second: figures, towers, water. Its colours: `Picture::window`.
+- Scenes: `store`, `store-first`, `store-races`, `store-closed`, `store-dear`, `store-all`, `store-many`, `store-many-races`.
+- No sign of its own for each skin yet: the signs of ranks and towers stand in for them. The names of the sketch after Granite are made up.
 - Weak: on a tablet of 274 × 394 the window is only 89 high.
 
 ## Motion

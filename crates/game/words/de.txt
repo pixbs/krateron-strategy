@@ -370,14 +370,14 @@ map.you-have: Du hast
 map.you-get: Zu holen
 
 # THE STORE. Coins buy another look for his own side: units, buildings, planet.
-key.store: Laden
+key.store: Shop
 store.units: Ein~heiten
 store.buildings: Gebäude
 store.planet: Planet
 store.buy: Kaufen
-store.use: Wählen
-store.in-use: Gewählt
-store.yours: Gehört dir
+store.use: Benutzen
+store.in-use: In Benutzung
+store.yours: Im Besitz
 store.short coins=one: {coins} Münze fehlt
 store.short: {coins} Münzen fehlen
 store.price coins=one: {coins} Münze

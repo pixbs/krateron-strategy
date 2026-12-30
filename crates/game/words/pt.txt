@@ -376,7 +376,7 @@ store.planet: Planeta
 store.buy: Comprar
 store.use: Usar
 store.in-use: Em uso
-store.yours: Você tem
+store.yours: Você já tem
 store.short coins=one: Falta {coins} moeda
 store.short: Faltam {coins} moedas
 store.price coins=one: {coins} moeda

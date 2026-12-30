@@ -433,10 +433,10 @@ store.buildings: Bâti~ments
 store.planet: Planète
 store.buy: Acheter
 store.use: Utiliser
-store.in-use: En service
-store.yours: À toi
-store.short coins=one: Manque {coins} pièce
-store.short: Manque {coins} pièces
+store.in-use: En usage
+store.yours: Déjà à toi
+store.short coins=one: Il manque {coins} pièce
+store.short: Il manque {coins} pièces
 store.price coins=one: {coins} pièce
 store.price: {coins} pièces
 

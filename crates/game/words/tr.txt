@@ -362,7 +362,7 @@ store.planet: Gezegen
 store.buy: Satın al
 store.use: Kullan
 store.in-use: Kullanımda
-store.yours: Senin
+store.yours: Sende var
 store.short: {coins} jeton eksik
 store.price: {coins} jeton
 

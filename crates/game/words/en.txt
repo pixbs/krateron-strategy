@@ -435,11 +435,11 @@ key.store: Store
 store.units: Units
 store.buildings: Buildings
 store.planet: Planet
-# Under the star: pay the coins for it. Then: his side looks so from now on. Room: 92 pixels.
+# Under the star: pay the coins for it. Then: his side looks so from now on. Room: 60 pixels.
 store.buy: Buy
 store.use: Use
-# On the plate, beside the name of a galaxy: his side looks so now, he has bought it, so many coins are missing.
-# Room: 118 pixels.
+# On the plate, beside the name of a galaxy: his side looks so now, it is his, so many coins are missing.
+# Room: 132 pixels.
 store.in-use: In use
 store.yours: Yours
 store.short coins=one: {coins} coin short

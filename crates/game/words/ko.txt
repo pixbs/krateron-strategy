@@ -360,7 +360,7 @@ store.planet: 별
 store.buy: 구매
 store.use: 사용
 store.in-use: 사용 중
-store.yours: 내 것
+store.yours: 보유 중
 store.short: 코인 {coins}개 부족
 store.price: 코인 {coins}개
 

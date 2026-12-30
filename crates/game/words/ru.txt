@@ -434,9 +434,9 @@ store.buy: Купить
 store.use: Выбрать
 store.in-use: Выбрано
 store.yours: Уже твоё
-store.short coins=one: Ещё {coins} монета
-store.short coins=few: Ещё {coins} монеты
-store.short: Ещё {coins} монет
+store.short coins=one: Не хватает {coins} монеты
+store.short coins=few: Не хватает {coins} монет
+store.short: Не хватает {coins} монет
 store.price coins=one: {coins} монета
 store.price coins=few: {coins} монеты
 store.price: {coins} монет
