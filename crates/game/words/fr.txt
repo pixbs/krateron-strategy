@@ -90,6 +90,10 @@ key.speed-3: Allure 3
 key.talks: Dialogues
 said.talks-once: Dialogues : une fois
 said.talks-every: Dialogues : à chaque visite
+key.unhear: Réécouter
+said.unheard: Tous les dialogues reviennent
+talks.name: Réécouter tous les dialogues ?
+talks.then: Tout sera raconté de nouveau, même sur les planètes déjà gagnées. Planètes, pièces et talents restent.
 key.privacy: Données
 pause.privacy: Politique de confidentialité
 key.settings: Réglages

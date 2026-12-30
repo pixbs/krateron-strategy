@@ -93,6 +93,10 @@ key.speed-3: 速さ3
 key.talks: 会話
 said.talks-once: 会話は1回だけ
 said.talks-every: 会話は毎回
+key.unhear: 聞き直す
+said.unheard: 会話がまた全部聞ける
+talks.name: 会話をすべてもう一度聞く？
+talks.then: 勝った星でも、すべてはじめから聞ける。星、コイン、スキルはそのまま。
 key.privacy: 個人情報
 pause.privacy: プライバシーポリシー
 key.settings: 設定
