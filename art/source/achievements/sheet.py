@@ -47,7 +47,7 @@ def circle(im, grey):
 
 drawn = sprites(HERE / sys.argv[1])
 letters = sprites(SPRITES / "letters-big.txt")
-sheet = Image.new("RGB", (GAP + len(drawn) * (BIG + GAP), GAP * 5 + 52 + BIG + SMALL), GROUND)
+sheet = Image.new("RGB", (GAP + len(drawn) * (BIG + GAP), GAP * 6 + 78 + BIG + SMALL), GROUND)
 for i, (name, rows) in enumerate(drawn.items()):
     x, im = GAP + i * (BIG + GAP), picture(rows)
     word(sheet, letters, f"{i + 1} {name.replace('-', ' ').capitalize()}", x, GAP, 2)
@@ -55,5 +55,6 @@ for i, (name, rows) in enumerate(drawn.items()):
     for k, grey in enumerate((False, True)):
         small, mask = circle(im, grey)
         sheet.paste(small, (x + k * (SMALL + GAP), GAP * 3 + 52 + BIG), mask)
+word(sheet, sprites(SPRITES / "letters.txt"), "Below: in a circle at 60 points, and grey, as it looks before it is achieved.", GAP, GAP * 4 + 52 + BIG + SMALL, 2)
 (HERE / "look").mkdir(exist_ok=True)
 sheet.save(HERE / "look/sheet.png", optimize=True)
