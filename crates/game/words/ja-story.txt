@@ -236,7 +236,7 @@ planet.42.win.3.lady: 道などありません。
 planet.42.win.4.hood: 今、できた。
 
 planet.43: テラス
-planet.43.card bought=1: 何も見えないのが自慢だった。|今は、基地が見える。
+planet.43.card bought=1: 何も見えないのが自慢だった。|今は、こちらの基地が見える。
 planet.43.card: 何も見えないのが自慢だった。|今は、黒い柱が見える。
 planet.43.start.1.lady: このテラスからは、何ひとつ見えませんでしたの。完璧でしたわ。
 planet.43.start.2.lady: 今は、あなた方が見えます。

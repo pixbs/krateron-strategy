@@ -2,7 +2,6 @@
 
 use std::collections::BTreeSet;
 
-use planet::build::world::Race;
 use rules::{
     Command, Cover, DRILL_EATS, Event, Free, Goal, Level, Purchase, Side, Skill, State, Store, TileId,
     campaign, galaxies, neighbours, planets,

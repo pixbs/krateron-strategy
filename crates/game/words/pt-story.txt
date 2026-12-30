@@ -212,7 +212,7 @@ planet.52.card: Ela chegou aqui primeiro.|Você também gosta daqui.
 planet.52.start.1.ring: Uma galáxia nova. Parece vazia, e aqui é um bom lugar para a nossa base.
 planet.52.start.2.lady: Com licença. O que é isso?
 planet.52.start.3.ring: A nossa base. Acabamos de chegar.
-planet.52.start.4.lady bought=1: Vocês compraram isso. Dá para notar. E está tapando a minha vista.
+planet.52.start.4.lady bought=1: Vocês compraram isso. Nota-se. E está tapando a minha vista.
 planet.52.start.4.lady: É preta. Tem quinas. E está tapando a minha vista.
 planet.52.start.5.lady: Tirem isso daí, por favor. Ou tiramos nós.
 planet.52.start.6.ring: A terra dela cerca você numa só linha. Corte, e cada parte fica mais pobre.

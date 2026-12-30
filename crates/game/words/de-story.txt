@@ -214,9 +214,9 @@ planet.52.win.2.hood: Es ist sogar gewachsen.
 planet.52.win.3.lady: Sie hören von uns. In Schönschrift.
 
 planet.42: Der Garten
-planet.42.card bought=1: Deine Basis nimmt ihr die Sonne.|Die Dame kommt von zwei Seiten.
+planet.42.card bought=1: Du stehst der Dame im Licht.|Sie kommt von zwei Seiten.
 planet.42.card: Dein Schatten liegt im Garten.|Sie kommt von zwei Seiten.
-planet.42.start.1.lady bought=1: Ihre gekaufte Basis wirft Schatten auf meinen Garten. Jeden Tag ab vier Uhr.
+planet.42.start.1.lady bought=1: Ihre Neuerwerbung wirft Schatten auf meinen Garten. Jeden Tag ab vier Uhr.
 planet.42.start.1.lady: Ihre Säulen werfen Schatten auf meinen Garten. Jeden Tag ab vier Uhr.
 planet.42.start.2.hood: Was wächst da denn?
 planet.42.start.3.lady: Nichts. Pflanzen würden die Linien verderben.

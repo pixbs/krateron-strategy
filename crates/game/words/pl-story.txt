@@ -207,7 +207,7 @@ planet.52.card: Ona była tu pierwsza.|Tobie też się tu podoba.
 planet.52.start.1.ring: Nowa galaktyka. Wygląda na pustą, a miejsce na bazę jest dobre.
 planet.52.start.2.lady: Przepraszam. Co to jest?
 planet.52.start.3.ring: Nasza baza. Właśnie przybyliśmy.
-planet.52.start.4.lady bought=1: Kupili ją Państwo. To widać. A do tego zasłania mi widok.
+planet.52.start.4.lady bought=1: Państwo ją kupili. To widać. A do tego zasłania mi widok.
 planet.52.start.4.lady: Jest czarna. Ma kanty. I zasłania mi widok.
 planet.52.start.5.lady: Proszę ją zabrać. Albo my to zrobimy.
 planet.52.start.6.ring: Jej ziemia otacza cię długą wstęgą. Przetnij ją, a każda część zbiednieje.

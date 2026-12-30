@@ -225,7 +225,7 @@ planet.52.win.3.lady: 편지를 받게 되실 거예요. 아주 아름다운 글
 planet.42: 정원
 planet.42.card bought=1: 기지가 정원에 그늘을 드리운다.|상대는 양쪽에서 온다.
 planet.42.card: 기둥이 정원에 그늘을 드리운다.|상대는 양쪽에서 온다.
-planet.42.start.1.lady bought=1: 사들이신 기지가 제 정원에 그늘을 드리운답니다. 날마다 네 시만 되면요.
+planet.42.start.1.lady bought=1: 구입하신 기지가 제 정원에 그늘을 드리운답니다. 날마다 네 시만 되면요.
 planet.42.start.1.lady: 댁의 기둥이 제 정원에 그늘을 드리운답니다. 날마다 네 시만 되면요.
 planet.42.start.2.hood: 거기 뭘 키우는데?
 planet.42.start.3.lady: 아무것도요. 풀이 자라면 선이 흐트러지잖아요.
@@ -237,7 +237,7 @@ planet.42.win.3.lady: 길 같은 건 없답니다.
 planet.42.win.4.hood: 이젠 있어.
 
 planet.43: 테라스
-planet.43.card bought=1: 아무것도 안 보여서 좋던 곳.|이제 기지가 보인다.
+planet.43.card bought=1: 아무것도 안 보여서 좋던 곳.|이제 우리 기지가 보인다.
 planet.43.card: 아무것도 안 보여서 좋던 곳.|이제 검은 기둥이 보인다.
 planet.43.start.1.lady: 이 테라스에서는 아무것도 보이지 않았답니다. 완벽했지요.
 planet.43.start.2.lady: 이제는 여러분이 보이는군요.

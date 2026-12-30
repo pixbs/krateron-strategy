@@ -222,9 +222,9 @@ planet.52.win.2.hood: Ça a même poussé.
 planet.52.win.3.lady: Vous aurez de nos nouvelles. D’une très belle écriture.
 
 planet.42: Le jardin
-planet.42.card bought=1: Ta base fait de l’ombre au jardin.|Madame arrive de deux côtés.
+planet.42.card bought=1: Ta base lui fait de l’ombre.|Madame arrive de deux côtés.
 planet.42.card: Tes colonnes lui font de l’ombre.|Elle arrive de deux côtés.
-planet.42.start.1.lady bought=1: La base que vous avez achetée ombrage mon jardin. Tous les jours, dès seize heures.
+planet.42.start.1.lady bought=1: Votre achat fait de l’ombre à mon jardin. Tous les jours, dès seize heures.
 planet.42.start.1.lady: Vos colonnes font de l’ombre à mon jardin. Tous les jours, dès seize heures.
 planet.42.start.2.hood: Et qu’est-ce qui y pousse ?
 planet.42.start.3.lady: Rien. Des plantes gâcheraient les lignes.
