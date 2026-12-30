@@ -21,6 +21,7 @@ pub mod sound;
 mod space;
 mod title;
 mod trails;
+mod words;
 
 pub use controls::Control;
 pub use kit::{Picture, Tone};

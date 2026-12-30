@@ -1,6 +1,7 @@
 //! The words on the plate above the keys: what the chosen thing is, and why a tap did nothing.
 //! Its words: `docs/interface.md`, "Words". It names nothing this planet does not have.
 
+use std::cmp::Reverse;
 use std::collections::BTreeSet;
 
 use kit::Picture;
@@ -20,6 +21,7 @@ use crate::controls;
 use crate::match_::{Lost, Match, PLAYER, knows, knows_energy};
 use crate::place::Still;
 use crate::scenes::Scene;
+use crate::words::{self, Named, named, word};
 
 /// Seconds the reason of a tap that did nothing stays.
 const STAYS: f64 = 3.0;
@@ -199,9 +201,17 @@ fn taken(state: &State, at: TileId, it: &str) -> String {
 }
 
 /// `Blue`.
+fn side(side: Side) -> Named {
+    match side {
+        Side::Red => named!("side.red"),
+        Side::Yellow => named!("side.yellow"),
+        Side::Green => named!("side.green"),
+        Side::Blue => named!("side.blue"),
+    }
+}
+
 pub(crate) fn owner(side: Side) -> String {
-    let name = controls::name(side);
-    name[..1].to_uppercase() + &name[1..]
+    self::side(side).text.into()
 }
 
 /// The unit on this tile, else the tile.
@@ -440,30 +450,43 @@ pub(crate) fn lost(game: &Match) -> Option<Words> {
 }
 
 fn told(lost: &Lost) -> Option<Words> {
-    let counts = [(lost.units.len(), "unit"), (lost.land.len(), "tile"), (lost.bases.len(), "base")];
-    let all: usize = counts.iter().map(|(count, _)| count).sum();
-    let counts = counts.iter().filter(|(count, _)| *count > 0);
-    let parts: Vec<_> = counts.map(|(count, what)| counted(*count, what)).collect();
-    let (it, dark) = (|count| if count == 1 { "it" } else { "them" }, lost.dark.len());
-    let who: BTreeSet<_> = lost.taken.iter().map(|(.., unit)| taker(unit)).collect();
-    let who = match &who.into_iter().collect::<Vec<_>>()[..] {
-        who @ ([] | [_] | [_, _]) => listed(who),
-        _ => format!("{} units", lost.taken.len()),
+    let (units, tiles, bases) = (lost.units.len(), lost.land.len(), lost.bases.len());
+    let (count, dark, cut_off) = (units + tiles + bases, lost.dark.len(), lost.cut_off.len());
+    let gone = [
+        (units, word!("lost.units", units = units)),
+        (tiles, word!("lost.tiles", tiles = tiles)),
+        (bases, word!("lost.bases", bases = bases)),
+    ];
+    let gone: Vec<_> = gone.into_iter().filter(|(count, _)| *count > 0).map(|(_, words)| words).collect();
+    // By name: blue, green, yellow.
+    let taker = |(.., unit): &(TileId, Tile, Unit)| (Reverse(unit.side as usize), unit.rank);
+    let takers: BTreeSet<_> = lost.taken.iter().map(taker).collect();
+    let takers = takers.into_iter().map(|(at, rank)| (side(Side::ALL[at.0]), rank as u8));
+    let takers: Vec<_> = takers.collect();
+    // All units that were not dark fell with their land.
+    let all_cut = cut_off > 0 && cut_off + dark == units;
+    let took = match (&takers[..], all_cut) {
+        ([], _) => String::new(),
+        (&[(side, rank)], false) => word!("lost.took", side = side, rank = rank, count = count - dark),
+        (&[(side, rank)], true) => word!("lost.cut", side = side, rank = rank),
+        (&[(side, rank), (other, other_rank)], false) => {
+            word!("lost.took-two", side = side, rank = rank, other = other, other_rank = other_rank)
+        }
+        (&[(side, rank), (other, other_rank)], true) => {
+            word!("lost.cut-two", side = side, rank = rank, other = other, other_rank = other_rank)
+        }
+        (_, false) => word!("lost.took-many", units = lost.taken.len()),
+        (_, true) => word!("lost.cut-many", units = lost.taken.len()),
     };
-    let took = match (who.is_empty(), lost.cut_off.len()) {
-        (true, _) => String::new(),
-        (_, 0) => format!(" {who} took {}.", it(all - dark)),
-        (_, units) if units + dark == lost.units.len() => format!(" {who} cut them off, {NO_ROOM}."),
-        (_, 1) => format!(" {who} took them. 1 unit was cut off, {NO_ROOM}."),
-        (_, units) => format!(" {who} took them. {units} units were cut off, {NO_ROOM}."),
-    };
+    let fell = !takers.is_empty() && cut_off > 0 && !all_cut;
+    let fell = if fell { word!("lost.cut-some", units = cut_off) } else { String::new() };
     let starved = match dark {
         0 => String::new(),
-        1 if all == 1 => " It had no energy.".into(),
-        _ if dark == all => " They had no energy.".into(),
-        _ => format!(" {dark} had no energy."),
+        _ if dark == count => word!("lost.dark", count = count),
+        _ => word!("lost.dark-some", units = dark),
     };
-    (all > 0).then(|| Words::new("You lost", format!("{}.{took}{starved}", listed(&parts))))
+    let gone = word!("lost.all", list = words::list(&gone));
+    (count > 0).then(|| Words::new(word!("lost.name"), words::sentences([gone, took, fell, starved])))
 }
 
 /// What stood on a tile and who took it. `there`: he still stands there and has his name on the plate.
