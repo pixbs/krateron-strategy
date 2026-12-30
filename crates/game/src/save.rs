@@ -13,7 +13,7 @@ use crate::free::scenery;
 use crate::languages;
 use crate::match_::{Match, PLAYER, Scenery, Terms, find, played};
 use crate::play::lesson;
-use crate::score::Score;
+use crate::score::{Score, Skin, WARES, Ware};
 
 pub struct Save {
     pub settings: Settings,
@@ -37,6 +37,11 @@ pub struct Save {
     pub playing: Option<Match>,
     /// The planet that comes next in free play.
     pub free: Free,
+    /// By `Ware::name`: what was paid for it, whatever it costs now.
+    pub bought: BTreeMap<&'static str, u32>,
+    /// What the player has chosen for his side, and the planet for free play.
+    pub look: Look,
+    pub home: Home,
 }
 
 /// What a win brought.
@@ -83,6 +88,9 @@ impl Default for Save {
             opened: Vec::new(),
             playing: None,
             free,
+            bought: BTreeMap::new(),
+            look: Look::default(),
+            home: Home::default(),
         }
     }
 }
@@ -94,6 +102,7 @@ impl Save {
         let mut open: Option<(&str, &str, Vec<&str>)> = None;
         let mut found = None;
         let mut music = None;
+        let mut chosen = "";
         // The rules the match was played by. Before the line there were none but the first.
         let (mut rules, mut before) = (1, true);
         for line in text.lines() {
@@ -131,6 +140,8 @@ impl Save {
                     let mut words = value.split_whitespace().map(String::from);
                     save.said = words.next().map(|language| (language, words.collect()));
                 }
+                ("bought", _) => save.bought.extend(paid(value)),
+                ("chosen", _) => chosen = value,
                 ("best", _) => save.best.extend(points(value)),
                 ("hard", _) => save.hard.extend(points(value)),
                 _ => {}
@@ -138,6 +149,11 @@ impl Save {
         }
         // Before it had its own word the sound was off for the music too.
         save.settings.music = music.unwrap_or(save.settings.sound);
+        for ware in chosen.split(' ').filter_map(named) {
+            if save.bought.contains_key(ware.name) {
+                save.choose(ware.skin);
+            }
+        }
         let words = || found.iter().flat_map(|words| words.split_whitespace());
         save.parts = GIFTS.into_iter().filter(|part| words().any(|word| word == *part)).collect();
         save.kept = match found {
@@ -246,6 +262,29 @@ impl Save {
         galaxies().iter().filter(won).count()
     }
 
+    /// Whether the galaxy is won that puts this up for sale.
+    pub fn sells(&self, ware: &Ware) -> bool {
+        galaxies().iter().any(|galaxy| galaxy.id == ware.after && self.has_won_number(galaxy.last()))
+    }
+
+    /// Matches that begin from now on show it. One that runs keeps its look.
+    pub fn choose(&mut self, skin: Skin) {
+        match skin {
+            Skin::Units(units) => self.look.units = units,
+            Skin::Buildings(buildings) => self.look.buildings = buildings,
+            Skin::Planet(home) => self.home = home,
+        }
+    }
+
+    /// Whether it is the one that is chosen.
+    pub fn uses(&self, skin: Skin) -> bool {
+        match skin {
+            Skin::Units(units) => self.look.units == units,
+            Skin::Buildings(buildings) => self.look.buildings == buildings,
+            Skin::Planet(home) => self.home == home,
+        }
+    }
+
     fn has_won_number(&self, id: u32) -> bool {
         find(planets(), id).is_some_and(|planet| self.has_won(planet))
     }
@@ -322,6 +361,16 @@ fn points(value: &str) -> Option<(u32, u32)> {
     ((id == AWAY.0 || find(planets(), id).is_some()) && (10..=100).contains(&points)).then_some((id, points))
 }
 
+fn named(ware: &str) -> Option<&'static Ware> {
+    WARES.iter().find(|known| known.name == ware)
+}
+
+/// A thing and what was paid for it.
+fn paid(value: &str) -> Option<(&'static str, u32)> {
+    let (ware, price) = value.split_once(' ')?;
+    Some((named(ware)?.name, price.parse().ok()?))
+}
+
 /// The planet that waits for a later galaxy, and its coins.
 const AWAY: (u32, u32) = (46, 2);
 
@@ -341,7 +390,8 @@ const EIGHT: [(usize, &[(u32, &str)]); 8] = [
 /// A skill of the time before the line `rules`. No level has it any more.
 const GUARD: &str = " guard";
 
-/// What stands behind `match`: the number of the level, then how the match began.
+/// What stands behind `match`: the number of the level, then how the match began. A look nobody knows is basalt on ice:
+/// it is no reason to lose the match.
 fn terms(head: &str) -> Option<(u32, Terms)> {
     let head = head.replace(GUARD, "");
     let mut words = head.split(' ');
@@ -355,17 +405,20 @@ fn terms(head: &str) -> Option<(u32, Terms)> {
             // before buildings and units could differ: the planet was that of the first rival
             "races" => {
                 for look in &mut *looks {
-                    *look = Race::named(words.next()?)?.into();
+                    *look = Race::named(words.next()?).unwrap_or_default().into();
                 }
                 *home = Home::of(&looks[PLAYER as usize + 1..]);
             }
             "looks" => {
                 for look in &mut *looks {
                     let (buildings, units) = words.next()?.split_once('/')?;
-                    *look = Look { buildings: Race::named(buildings)?, units: Dress::named(units)? };
+                    *look = Look {
+                        buildings: Race::named(buildings).unwrap_or_default(),
+                        units: Dress::named(units).unwrap_or_default(),
+                    };
                 }
             }
-            "planet" => *home = Home::named(words.next()?)?,
+            "planet" => *home = Home::named(words.next()?).unwrap_or_default(),
             "found" => terms.found = Some(words.by_ref().map(str::parse).collect::<Result<_, _>>().ok()?),
             _ => return None,
         }
@@ -439,6 +492,12 @@ impl fmt::Display for Save {
         let found: Vec<String> = skills.chain(parts).collect();
         if !found.is_empty() {
             writeln!(f, "found {}", found.join(" "))?;
+        }
+        self.bought.iter().try_for_each(|(ware, price)| writeln!(f, "bought {ware} {price}"))?;
+        let chosen: String =
+            WARES.iter().filter(|ware| self.uses(ware.skin)).map(|ware| format!(" {}", ware.name)).collect();
+        if !chosen.is_empty() {
+            writeln!(f, "chosen{chosen}")?;
         }
         for (key, list) in [("best", &self.best), ("hard", &self.hard)] {
             list.iter().try_for_each(|(planet, points)| writeln!(f, "{key} {planet} {points}"))?;
@@ -591,6 +650,75 @@ mod tests {
         assert_eq!(kept(text), mixed);
         let game = Match::with(&level, Terms { scenery: mixed, ..Terms::default() });
         assert!(Save { playing: Some(game), ..Save::default() }.to_string().contains(text));
+    }
+
+    #[test]
+    fn what_was_bought_is_kept_by_name_at_the_price_it_had() {
+        let won: String =
+            [31, 32, 33, 47, 34, 48, 49].map(|id| format!("best {id} 90\nhard {id} 90\n")).concat();
+        let read = |more: &str| Save::read(&format!("map 2\n{won}{more}"), &[]);
+        let old = read("");
+        assert_eq!((old.purse(), old.bought.len()), (old.coins(), 0));
+        assert_eq!((old.look, old.home), (Look::default(), Home::Ice));
+        let sold: Vec<&str> = WARES.iter().filter(|ware| old.sells(ware)).map(|ware| ware.name).collect();
+        assert_eq!(sold, ["keep-units", "keep-buildings", "keep-planet"], "Obsidian is won");
+
+        let new = read(
+            "chosen keep-units moon-planet keep-buildings\nbought keep-units 2\nbought moon-planet 5\nbought keep-planet 1\n",
+        );
+        let kept = Save::read(&new.to_string(), &[]);
+        for save in [new, kept] {
+            assert_eq!(save.bought, [("keep-planet", 1), ("keep-units", 2)].into());
+            assert_eq!(save.purse(), save.coins() - 3, "what was paid, not what it costs now");
+            let look = Look { units: Dress::Keep, buildings: Race::Basalt };
+            assert_eq!((save.look, save.home), (look, Home::Ice), "only what was bought can be chosen");
+        }
+        for ware in &WARES {
+            let mut save = Save { bought: [(ware.name, ware.price)].into(), ..Save::default() };
+            save.choose(ware.skin);
+            let read = Save::read(&save.to_string(), &[]);
+            assert_eq!((read.look, read.home), (save.look, save.home), "{}", ware.name);
+            assert!(read.uses(ware.skin) && galaxies().iter().any(|galaxy| galaxy.id == ware.after));
+        }
+    }
+
+    #[test]
+    fn a_new_match_shows_what_is_chosen_and_one_that_runs_keeps_its_look() {
+        let own = Look { units: Dress::Tether, buildings: Race::Shell };
+        let free = Free { size: 5, rivals: 2, sharp: 3, planet: 7 }.number();
+        for (level, hard) in [(34, false), (34, true), (free, false)] {
+            let play = |look: Look| {
+                let mut shared = Shared::new(None);
+                shared.levels.extend(Free::of(level).map(Free::level));
+                shared.save.look = look;
+                assert!(begin(&mut shared, level, hard, false));
+                shared.save.choose(Skin::Units(Dress::Saucer));
+                let game = shared.save.playing.as_mut().unwrap();
+                for _ in 0..3 {
+                    game.send(Command::End).unwrap();
+                    while game.rival().is_some() {}
+                }
+                let read = Save::read(&shared.save.to_string(), &shared.levels).playing.unwrap();
+                assert_eq!(read.scenery().looks[0], look);
+                assert_eq!(
+                    read.scenery().looks[1..],
+                    scenery(played(find(&shared.levels, level).unwrap(), hard)).looks[1..]
+                );
+                read.state().clone()
+            };
+            assert_eq!(play(own), play(Look::default()), "a rival does the same");
+        }
+    }
+
+    #[test]
+    fn a_look_nobody_knows_does_not_lose_the_match() {
+        let head =
+            "match 34 hard looks moon/keep keep/moon basalt/basalt basalt/basalt planet cheese found rank2";
+        let game = Save::read(&format!("rules 11\n{head}\nend\n.\n"), &[]).playing.unwrap();
+        let Scenery { looks: [red, yellow, ..], home } = game.scenery();
+        assert_eq!(red, Look { buildings: Race::Basalt, units: Dress::Keep });
+        assert_eq!(yellow, Look { buildings: Race::Keep, units: Dress::Basalt });
+        assert_eq!((home, game.kept().len()), (Home::Ice, 1));
     }
 
     #[test]

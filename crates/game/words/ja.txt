@@ -437,7 +437,7 @@ said.won: 勝った
 said.won-hard: ハードで勝った
 said.final: 最後の星
 said.gives: {gift}が手に入る
-said.coins: コイン、{all}枚のうち{now}枚
+said.coins: コイン、{now}枚
 said.page-before: 前のページ
 said.next-page: 次のページ
 said.size: サイズ{size}

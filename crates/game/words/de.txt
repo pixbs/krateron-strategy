@@ -470,7 +470,7 @@ said.won: gewonnen
 said.won-hard: schwer gewonnen
 said.final: Finale
 said.gives: gibt {gift}
-said.coins: Münzen, {now} von {all}
+said.coins: Münzen, {now}
 said.page-before: Vorige Seite
 said.next-page: Nächste Seite
 said.size: Größe {size}

@@ -399,7 +399,7 @@ map.tap-planet: {won} of {all} planets are yours. Tap a planet.
 map.closed: Closed
 map.win-first: Win {planets} first.
 map.win-some: Win {needs} of {names}.|You have {won}.
-# Small, under the name of a galaxy. Coins are counted like this too. Room: 74 pixels.
+# Small, under the name of a galaxy. Room: 74 pixels.
 map.of-all: {now} of {all}
 # How a closed one opens. Room: 74 pixels, 2 rows.
 map.win: Win {galaxy}
@@ -520,7 +520,7 @@ said.won: won
 said.won-hard: won hard
 said.final: final
 said.gives: gives {gift}
-said.coins: Coins, {now} of {all}
+said.coins: Coins, {now}
 said.page-before: Page before
 said.next-page: Next page
 said.size: Size {size}

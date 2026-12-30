@@ -534,7 +534,7 @@ said.won: gagnée
 said.won-hard: gagnée en difficile
 said.final: finale
 said.gives: donne {gift}
-said.coins: Pièces, {now} sur {all}
+said.coins: Pièces, {now}
 said.page-before: Page précédente
 said.next-page: Page suivante
 said.size: Taille {size}

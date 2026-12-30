@@ -4,7 +4,7 @@ use std::cell::OnceCell;
 use std::collections::VecDeque;
 
 use planet::Home;
-use planet::build::world::{Looks, Race};
+use planet::build::world::{Look, Looks, Race};
 use rivals::Mind;
 use rules::{
     Command, Cover, Event, Forecast, Level, Purchase, Rank, Realm, Refusal, Rival, Side, Skill, State, Tile,
@@ -25,6 +25,14 @@ pub(crate) const EASIER: i32 = 5;
 pub(crate) struct Scenery {
     pub looks: Looks,
     pub home: Home,
+}
+
+impl Scenery {
+    /// With the look that the player has chosen.
+    pub fn with(mut self, own: Look) -> Self {
+        self.looks[PLAYER as usize] = own;
+        self
+    }
 }
 
 /// How a match begins, besides its level.
@@ -157,7 +165,7 @@ pub(crate) fn begin(shared: &mut Shared, number: u32, hard: bool, easier: bool) 
         found.dedup();
         found
     });
-    let scenery = scenery(played(level, hard));
+    let scenery = scenery(played(level, hard)).with(shared.save.look);
     shared.save.playing = Some(Match::with(level, Terms { hard, easier, found, scenery }));
     shared.output.save = Some(shared.save.to_string());
     true

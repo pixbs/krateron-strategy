@@ -396,7 +396,7 @@ Everything the game writes. Short, small words, two short sentences at most. One
 
 | Spoken for people who do not see, never drawn | |
 |---|---|
-| Things | Close, Undo, End turn, Win, Faster, Pause, Move again, Unit, Rank up, Ore, Energy, Skills, Size, Rivals, Sharp, Number, Another planet, Back, Coins, 3 of 37 |
+| Things | Close, Undo, End turn, Win, Faster, Pause, Move again, Unit, Rank up, Ore, Energy, Skills, Size, Rivals, Sharp, Number, Another planet, Back, Coins, 7 |
 | Tiles | land, base, panels, drill, tower, high tower, spires, unit, rank 1 to 3; free, yours, yellow, green, blue; can move, can build, can be taken, guarded, needs rank 2, nobody gets in, goes dark, lost, without energy, takes 1 energy, chosen |
 | Skills | learnt, can be learnt, too dear, needs the skill before, not found; yellow has it, green has it, blue has it |
 | Planets | open, won, won hard, closed; gives {what} |

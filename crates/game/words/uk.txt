@@ -530,7 +530,7 @@ said.won: здобуто
 said.won-hard: здобуто на важкому рівні
 said.final: остання
 said.gives: дає: {gift}
-said.coins: Монети, {now} з {all}
+said.coins: Монети, {now}
 said.page-before: Попередня сторінка
 said.next-page: Наступна сторінка
 said.size: Розмір {size}

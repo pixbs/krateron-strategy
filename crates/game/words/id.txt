@@ -457,7 +457,7 @@ said.won: menang
 said.won-hard: menang di tingkat sulit
 said.final: penutup
 said.gives: memberi {gift}
-said.coins: Koin, {now} dari {all}
+said.coins: Koin, {now}
 said.page-before: Halaman sebelumnya
 said.next-page: Halaman berikutnya
 said.size: Ukuran {size}
