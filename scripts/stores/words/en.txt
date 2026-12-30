@@ -65,7 +65,7 @@ sharp3.text: Win in free play at Sharp 3
 week1.name: This week
 week1.text: Win the planet of the week
 week5.name: Regular
-week5.text: Win the planet of the week in 5 weeks
+week5.text: Win the planet of the week in 5 different weeks
 
 # From here on a comma does no harm.
 board.score.name: Score
