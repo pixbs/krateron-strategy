@@ -1,0 +1,93 @@
+diff --git a/crates/game/src/scenes.rs b/crates/game/src/scenes.rs
+index c28ee6f..c73f66a 100644
+--- a/crates/game/src/scenes.rs
++++ b/crates/game/src/scenes.rs
+@@ -28,6 +28,7 @@ pub(crate) type Scene = (&'static str, fn() -> Box<dyn Place>);
+ 
+ const PARTS: &[Scene] = &[
+     ("palette", || Box::new(Still(palette))),
++    ("store-raw", || Box::new(Still(store_raw))),
+     ("letters", || Box::new(Still(letters))),
+     ("letters-big", || Box::new(Still(letters_big))),
+     ("letters-lines", || Box::new(Still(|picture| lines(picture, &LINES)))),
+@@ -877,3 +878,80 @@ mod tests {
+         }
+     }
+ }
++
++/// Never committed: planets for the sketch of the store, as tones in a file.
++fn store_raw(_: &mut Picture) {
++    use std::io::Write;
++    let jobs = std::fs::read_to_string(std::env::var("STORE_JOBS").expect("jobs")).expect("a file");
++    for line in jobs.lines().filter(|line| !line.trim().is_empty()) {
++        let p: Vec<&str> = line.split_whitespace().collect();
++        let level = planets().iter().find(|level| level.id == p[1].parse().expect("id")).expect("a level");
++        let home = Home::ALL.iter().find(|(name, _)| *name == p[2]).expect("home").1;
++        let race = Race::ALL.iter().find(|(name, _)| *name == p[3]).expect("race").1;
++        let num = |i: usize| p[i].parse::<f64>().expect("number");
++        let n = level.first.n;
++        let tiles = sphere(n);
++        let mut stands: Vec<Stand> = (0..tiles.len()).map(|id| stand(&level.first, id)).collect();
++        let base = stands.iter().position(|s| s.kind == Kind::Base && s.side == 1).expect("a base");
++        for s in &mut stands {
++            let built = matches!(s.kind, Kind::Base | Kind::Panels | Kind::Drill | Kind::Tower { .. });
++            if s.side != 1 {
++                s.side = 0;
++            }
++            s.unit = None;
++            if built {
++                s.kind = Kind::Empty;
++            }
++        }
++        let mut ring = tiles[base].beside.clone();
++        ring.sort_by(|a, b| tiles[*b].ground.up[1].total_cmp(&tiles[*a].ground.up[1]));
++        let what = [
++            (Kind::Drill, 0),
++            (Kind::Tower { high: p[4] == "2" }, 0),
++            (Kind::Panels, 0),
++            (Kind::Empty, 1),
++            (Kind::Empty, 3),
++            (Kind::Empty, 2),
++        ];
++        stands[base] = Stand { kind: Kind::Base, side: 1, unit: None };
++        for (id, (kind, rank)) in ring.iter().zip(what) {
++            let unit = (rank > 0 && p[4] != "0").then_some(Unit { rank, pose: Pose::Ready });
++            stands[*id] = Stand { kind: if p[5] == "lone" { Kind::Empty } else { kind }, side: 1, unit };
++        }
++        if p[5] == "bare" {
++            for s in &mut stands {
++                *s = Stand { kind: if s.kind == Kind::Sea { Kind::Sea } else if s.kind == Kind::Spires { Kind::Spires } else { Kind::Empty }, side: 0, unit: None };
++            }
++        }
++        let up = tiles[base].ground.up;
++        let view = View {
++            lon: up[0].atan2(up[2]).to_degrees() + num(11),
++            lat: up[1].asin().to_degrees() + num(12),
++            zoom: num(10),
++        };
++        let frame = planet::Frame {
++            width: num(6) as usize,
++            height: num(7) as usize,
++            above: num(8),
++            below: num(9),
++            point: 1.5,
++        };
++        let mut globe = Globe::at_home(home, n, stands, [race; 4]);
++        let whole = globe.paint(view, frame, 0., false, true);
++        let at = globe.at(base, 0.).unwrap_or([0, 0]);
++        let mut head = format!("{} {} {} {} {}", whole.width, whole.height, whole.sky as u8, at[0], at[1]);
++        for id in ring.iter().chain(&ring).take(6) {
++            let at = globe.at(*id, 0.).unwrap_or([-1, -1]);
++            head += &format!(" {} {}", at[0], at[1]);
++        }
++        for c in whole.palette.iter().flatten() {
++            head += &format!(" {c}");
++        }
++        let mut file = std::fs::File::create(p[0]).expect("a place to write");
++        writeln!(file, "{head}").expect("written");
++        let wide = whole.width;
++        let free = |i: usize| if globe.is_sky((i % wide) as i32, (i / wide) as i32) { 128 } else { 0 };
++        let tones: Vec<u8> = whole.tones.iter().enumerate().map(|(i, tone)| *tone as u8 | free(i)).collect();
++        file.write_all(&tones).expect("written");
++    }
++}
