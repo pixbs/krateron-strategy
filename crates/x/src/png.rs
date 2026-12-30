@@ -1,4 +1,4 @@
-//! Writes a picture as PNG: twelve colours, four bits a pixel, not compressed.
+//! Writes a picture as PNG: twelve colours, four bits a pixel, not compressed. With a window: 24 colours, eight bits.
 
 use kit::Picture;
 
@@ -13,6 +13,12 @@ pub fn cut(picture: &Picture, enlarge: usize, width: usize, height: usize) -> Ve
     for y in end - height..end {
         let row = &picture.tones[y / enlarge * picture.width..][..picture.width];
         rows.push(0);
+        if picture.window.is_some() {
+            let first = y / enlarge * picture.width;
+            let tone = |x: usize| row[x] as u8 + if picture.in_window(first + x) { 12 } else { 0 };
+            rows.extend((0..width).map(|x| tone(x / enlarge)));
+            continue;
+        }
         for x in (0..width).step_by(2) {
             let left = row[x / enlarge] as u8;
             let right = if x + 1 < width { row[(x + 1) / enlarge] as u8 } else { 0 };
@@ -23,9 +29,11 @@ pub fn cut(picture: &Picture, enlarge: usize, width: usize, height: usize) -> Ve
     let mut head = Vec::new();
     head.extend((width as u32).to_be_bytes());
     head.extend((height as u32).to_be_bytes());
-    head.extend([4, 3, 0, 0, 0]);
+    head.extend([if picture.window.is_some() { 8 } else { 4 }, 3, 0, 0, 0]);
     chunk(&mut out, b"IHDR", &head);
-    chunk(&mut out, b"PLTE", picture.palette.as_flattened());
+    let window = picture.window.map(|(_, palette)| palette);
+    let palettes: Vec<_> = [picture.palette].into_iter().chain(window).flatten().flatten().collect();
+    chunk(&mut out, b"PLTE", &palettes);
     chunk(&mut out, b"IDAT", &stored(&rows));
     chunk(&mut out, b"IEND", &[]);
     out

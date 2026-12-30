@@ -98,6 +98,7 @@ pub(super) fn draw_skip(picture: &mut Picture, zones: &Zones) {
 
 #[cfg(test)]
 mod tests {
+    use planet::build::world::Race;
     use rules::planets;
 
     use super::*;
@@ -131,7 +132,9 @@ mod tests {
             screen(1440, 900, 1.0),
         ] {
             let zones = Zones::new(&screen);
-            let shown = planets().iter().flat_map(story::all).map(|page| page.words);
+            let shown = [Race::Basalt, Race::Shell].into_iter().flat_map(|own| {
+                planets().iter().flat_map(move |level| story::all(level, own)).map(|page| page.words)
+            });
             for words in shown.chain(told.iter().cloned()) {
                 let sheet = Sheet::new(&zones, &words);
                 let wide = sheet.rows.iter().map(|row| text::width(row, sheet.big)).max();

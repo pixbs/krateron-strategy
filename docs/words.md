@@ -25,6 +25,7 @@ lost.units: {units} units
 | `units=one`, `units=few` | the form of a counted word, by the rules of the language |
 | `count=1`, `rank=3` | exactly this number |
 | `side=blue` | this word: the end of its name, `side.blue` |
+| `bought=1` | the player's buildings were bought, of any race. Only in the galaxy Flint: `docs/story.md` |
 
 - Forms: `one` and `few` in Polish, Ukrainian, Russian (1; 2 to 4; the rest). `one` in English, German, French, Spanish, Italian, Portuguese, Turkish. None in Indonesian, Japanese, Korean. French and Portuguese count 0 like 1. Ukrainian and Russian count 21 like 1: write `{units}`, not `1`.
 - Two cases in one line: both have to hold. The line with the most cases wins, of two alike the upper one.
@@ -60,7 +61,7 @@ planet.47.start.2.ring: Everybody can see you, Hood. You are the only one who wh
 
 | Told | Means |
 |---|---|
-| missing | the language lacks this line. Behind it stand the English line and its text |
+| missing | the language lacks this line, or its line for `bought=1`. Behind it stand the English line and its text |
 | left over | English has no such name any more |
 | does not say `{units}` | the English line has this place. Say it, or have a line with a case for it |
 | has no place `{rank}` | neither the English lines nor the comment above them name it |
@@ -130,7 +131,7 @@ How one finds out that a language sounds right. For a whole language, or after m
 ## Which language
 
 1. `?lang=uk` on the web shows one, whatever else is chosen, until the player taps another one. `?scene=map&lang=uk` too.
-2. What the player has chosen: the key Language in both pauses, `crates/game/src/languages.rs`. It is kept with the settings, the line `language` of the save, and holds on web, iPhone and Android.
+2. What the player has chosen: the key Language in the settings, `crates/game/src/languages.rs`. It is kept with the settings, the line `language` of the save, and holds on web, iPhone and Android.
 3. The first language of the system that the game has. So it is for a new player and an old save, `language system`, and after a tap on the first row of the list.
 4. English.
 

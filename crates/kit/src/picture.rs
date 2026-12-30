@@ -73,11 +73,20 @@ pub struct Picture {
     pub palette: Palette,
     /// What stands free stands on this.
     pub sky: Tone,
+    /// Left, top, width and height of a part that shows another planet, and the colours that count there.
+    pub window: Option<([i32; 4], Palette)>,
 }
 
 impl Picture {
     pub fn new(width: usize, height: usize, tone: Tone) -> Self {
-        Self { width, height, tones: vec![tone; width * height], palette: PALETTE, sky: Tone::Glacier }
+        Self {
+            width,
+            height,
+            tones: vec![tone; width * height],
+            palette: PALETTE,
+            sky: Tone::Glacier,
+            window: None,
+        }
     }
 
     /// None outside the picture.
@@ -107,12 +116,24 @@ impl Picture {
             let [r, g, b] = self.palette[*tone as usize];
             [r, g, b, 255]
         }));
+        let Some((_, palette)) = &self.window else { return };
+        for (i, tone) in self.tones.iter().enumerate().filter(|(i, _)| self.in_window(*i)) {
+            out[4 * i..4 * i + 3].copy_from_slice(&palette[*tone as usize]);
+        }
+    }
+
+    /// Whether the pixel with this index lies in the window.
+    pub fn in_window(&self, index: usize) -> bool {
+        let (x, y) = ((index % self.width) as i32, (index / self.width) as i32);
+        self.window.is_some_and(|([left, top, width, height], _)| {
+            (left..left + width).contains(&x) && (top..top + height).contains(&y)
+        })
     }
 
     /// Nothing but this sky, in the colours of ice.
     pub fn clear(&mut self, sky: Tone) {
         self.tones.fill(sky);
-        (self.palette, self.sky) = (PALETTE, sky);
+        (self.palette, self.sky, self.window) = (PALETTE, sky, None);
     }
 
     /// Whether light letters are read better on the sky than dark ones.
@@ -143,5 +164,26 @@ impl Picture {
     fn index(&self, x: i32, y: i32) -> Option<usize> {
         let (x, y) = (usize::try_from(x).ok()?, usize::try_from(y).ok()?);
         (x < self.width && y < self.height).then_some(y * self.width + x)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_window_has_its_own_colours_and_the_rest_keeps_them() {
+        let mut picture = Picture::new(3, 2, Tone::Snow);
+        let mut before = Vec::new();
+        picture.rgba(&mut before);
+        let other = [[1, 2, 3]; 12];
+        // It hangs over the right edge.
+        picture.window = Some(([2, 1, 5, 1], other));
+        let mut after = Vec::new();
+        picture.rgba(&mut after);
+        assert_eq!((&after[..20], &after[20..]), (&before[..20], &[1, 2, 3, 255][..]));
+        picture.clear(Tone::Snow);
+        picture.rgba(&mut after);
+        assert_eq!(after, before);
     }
 }

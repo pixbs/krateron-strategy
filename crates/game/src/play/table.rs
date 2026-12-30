@@ -323,7 +323,9 @@ fn a_key_takes_no_finger_before_it_was_seen_and_keeps_its_place() {
         table.play.frame(&mut table.shared, SOON, &mut table.picture);
     };
     // Who taps on when he has gone presses nothing.
-    let say = crate::story::pages(&rules::planets()[0], "start", &[]).remove(0);
+    let say =
+        crate::story::pages(&rules::planets()[0], "start", planet::build::world::Race::Basalt, Vec::new())
+            .remove(0);
     let speech = super::talk::Speech { keys: Vec::new(), pages: vec![say], at: vec![None] };
     let zones = Zones::new(&PHONE);
     table.play.talk.begin(speech, table.play.stage.as_mut().unwrap(), &zones);

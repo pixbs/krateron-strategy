@@ -1,6 +1,7 @@
 //! What the galaxies and planets are called and what is said on them: `words/en-story.txt`. The levels say who speaks,
 //! and when.
 
+use planet::build::world::Race;
 use rules::{Cover, Figure, Free, Galaxy, Level, Mood, Say, Side, galaxies};
 
 use crate::free;
@@ -36,9 +37,14 @@ pub fn name(level: &Level) -> String {
     Free::of(level.id).map_or_else(|| planet(level.id).into(), free::title)
 }
 
-/// What the map says of a planet. `|` breaks the line.
-pub(crate) fn card(level: &Level) -> &'static str {
-    words::seen(&format!("planet.{}.card", level.id)).unwrap_or_default()
+/// Whether the player's buildings were bought: the lady has other words for them, `bought=1`.
+fn bought(own: Race) -> (&'static str, Value) {
+    ("bought", u32::from(own != Race::Basalt).into())
+}
+
+/// What the map says of a planet, to a player with these buildings. `|` breaks the line.
+pub(crate) fn card(level: &Level, own: Race) -> String {
+    words::told(&format!("planet.{}.card", level.id), &[bought(own)]).unwrap_or_default()
 }
 
 /// What is said on a level at a moment, each with its name in the file.
@@ -53,28 +59,30 @@ fn says<'a>(level: &'a Level, moment: &'a str) -> impl Iterator<Item = (String, 
     says.map(move |(at, say)| (format!("{of}.{moment}.{at}.{}", say.who), say))
 }
 
-/// What is said on a level at a moment. A made-up level has no words: there it is the name they would have.
-pub(crate) fn pages(level: &Level, moment: &str, given: &[(&str, Value)]) -> Vec<Page> {
+/// What is said on a level at a moment, to a player with these buildings. A made-up level has no words: there it is
+/// the name they would have.
+pub(crate) fn pages(level: &Level, moment: &str, own: Race, mut given: Vec<(&str, Value)>) -> Vec<Page> {
+    given.push(bought(own));
     let page = |(name, say): (String, &Say)| Page {
         moment: say.moment.clone(),
         who: say.who,
         mood: say.mood,
         about: say.about,
-        words: words::told(&name, given).unwrap_or(name),
+        words: words::told(&name, &given).unwrap_or(name),
     };
     says(level, moment).map(page).collect()
 }
 
-/// All that is said on a level, by moments, as if a rival would win in two turns.
-pub(crate) fn all(level: &Level) -> Vec<Page> {
+/// All that is said on a level to a player with these buildings, by moments, as if a rival would win in two turns.
+pub(crate) fn all(level: &Level, own: Race) -> Vec<Page> {
     let mut moments: Vec<&str> = Vec::new();
     for say in &level.says {
         if !moments.contains(&say.moment.as_str()) {
             moments.push(&say.moment);
         }
     }
-    let given = [("who", line::side(Side::Yellow).into()), ("turns", 2.into())];
-    moments.into_iter().flat_map(|moment| pages(level, moment, &given)).collect()
+    let given = || vec![("who", line::side(Side::Yellow).into()), ("turns", 2.into())];
+    moments.into_iter().flat_map(|moment| pages(level, moment, own, given())).collect()
 }
 
 #[cfg(test)]
@@ -103,11 +111,35 @@ mod tests {
     }
 
     #[test]
+    fn with_bought_buildings_of_any_race_the_lady_has_other_words_for_them() {
+        let speaks = |own| {
+            let flint = planets().iter().filter(|planet| [52, 42, 43, 45].contains(&planet.id));
+            let of = |planet| {
+                std::iter::once(card(planet, own)).chain(all(planet, own).into_iter().map(|page| page.words))
+            };
+            flint.flat_map(of).collect::<Vec<_>>()
+        };
+        let plain = speaks(Race::Basalt);
+        assert_eq!(plain.iter().filter(|words| words.contains("olumn")).count(), 5);
+        for (_, own) in Race::ALL.into_iter().filter(|(_, own)| *own != Race::Basalt) {
+            let bought = speaks(own);
+            assert_eq!(plain.iter().zip(&bought).filter(|(plain, bought)| plain != bought).count(), 6);
+            assert!(
+                !bought.iter().any(|words| words.contains("olumn") || words.contains("black")),
+                "{bought:?}"
+            );
+        }
+    }
+
+    #[test]
     fn cards_and_what_is_said_are_short() {
-        for planet in planets() {
-            let rows: Vec<&str> = card(planet).split('|').collect();
+        for (planet, own) in
+            planets().iter().flat_map(|planet| [Race::Basalt, Race::Shell].map(|own| (planet, own)))
+        {
+            let card = card(planet, own);
+            let rows: Vec<&str> = card.split('|').collect();
             assert!(rows.len() <= 2 && rows.iter().all(|row| row.chars().count() <= 30), "{rows:?}");
-            for Page { words, .. } in all(planet) {
+            for Page { words, .. } in all(planet, own) {
                 assert!(words.chars().count() <= 136, "{words}");
             }
         }

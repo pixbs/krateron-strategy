@@ -1,15 +1,15 @@
 //! One match: whose turn, undo, rivals, what the screen asks at every moment. Draws nothing.
 
 use std::cell::OnceCell;
-use std::collections::VecDeque;
+use std::collections::{BTreeSet, VecDeque};
 
 use planet::Home;
 use planet::build::world::{Look, Looks, Race};
 use rivals::Mind;
 use rules::{
-    Command, Cover, Event, Forecast, Level, Purchase, Rank, Realm, Refusal, Rival, Side, Skill, State, Tile,
-    TileId, Unit, Useful, apply, forecast, go_on, is_whole, learnable, living, needs, planets, price, range,
-    reach, realms, useful,
+    Command, Cover, Event, Forecast, Free, Level, Purchase, Rank, Realm, Refusal, Rival, Side, Skill, State,
+    Tile, TileId, Unit, Useful, apply, forecast, go_on, is_whole, learnable, living, needs, planets, price,
+    range, reach, realms, useful,
 };
 
 use crate::free::scenery;
@@ -165,8 +165,12 @@ pub(crate) fn begin(shared: &mut Shared, number: u32, hard: bool, easier: bool) 
         found.dedup();
         found
     });
-    let scenery = scenery(played(level, hard)).with(shared.save.look);
+    let mut scenery = scenery(played(level, hard)).with(shared.save.look);
+    if Free::of(number).is_some() {
+        scenery.home = shared.save.home;
+    }
     shared.save.playing = Some(Match::with(level, Terms { hard, easier, found, scenery }));
+    shared.save.told = Some(BTreeSet::new());
     shared.output.save = Some(shared.save.to_string());
     true
 }

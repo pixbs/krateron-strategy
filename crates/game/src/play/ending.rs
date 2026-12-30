@@ -7,6 +7,7 @@ use kit::sprite::{Paint, Sheet, Sprite};
 use kit::{Picture, Tone, motion, shape, text};
 use planet::Frame as Free;
 use planet::build::marks::Marks;
+use planet::build::world::Race;
 use rules::{Command, Cover, FREE, Figure, Goal, Level, Mood, Side, Skill, State, galaxies, planets};
 
 use super::figure::{self, Turns};
@@ -14,7 +15,8 @@ use super::hud::Zones;
 use super::stage::{Room, Stage};
 use super::{line, sheet, skills};
 use crate::ball;
-use crate::match_::{EASIER, Match, PLAYER, begin, find, played};
+use crate::free::scenery;
+use crate::match_::{EASIER, Match, PLAYER, Scenery, begin, find, played};
 use crate::place::{Frame, Go, Main, Place, Row, Shared, places};
 use crate::save::Win;
 use crate::scenes::Scene;
@@ -411,12 +413,14 @@ fn open(shared: &Shared) -> Vec<&'static str> {
 /// What a win brought beside its score: what is said of it on the receipt.
 #[derive(Default)]
 struct Brought {
+    /// How the player's buildings looked.
+    own: Race,
     /// The coins there are now, and all there can be.
     coins: [u32; 2],
     /// The galaxies that opened.
     opens: Vec<&'static str>,
-    /// It was not won before.
-    first: bool,
+    /// The end of its story is told.
+    tells: bool,
     /// A hard win still gives a coin.
     coin: bool,
 }
@@ -455,13 +459,15 @@ impl Ending {
             shared.output.sounds.push(Sound::Loss);
             return Some(Self::lost(&level, game, winner));
         }
-        let state = game.state().clone();
-        let (first, before) = (!shared.save.has_played(&level), open(shared));
+        let (state, own) = (game.state().clone(), game.scenery().looks[PLAYER as usize].buildings);
+        let tells = !shared.save.has_played(&level) || shared.save.retold().is_some();
+        let before = open(shared);
         let win = shared.save.win(&level)?;
         let brought = Brought {
+            own,
             coins: [shared.save.coins(), shared.save.all_coins()],
             opens: open(shared).into_iter().filter(|title| !before.contains(title)).collect(),
-            first,
+            tells,
             coin: !shared.save.hard.contains_key(&level.id),
         };
         shared.output.save = Some(shared.save.to_string());
@@ -476,7 +482,8 @@ impl Ending {
         items.extend(level.hard.is_some().then_some(Item::Hard { coin: brought.coin }));
         items.extend((level.id >= FREE).then_some(Item::Other));
         items.push(if win.gives == Some("end") { Item::Title } else { Item::Map });
-        let says = if brought.first { story::pages(level, "win", &[]) } else { Vec::new() };
+        let says =
+            if brought.tells { story::pages(level, "win", brought.own, Vec::new()) } else { Vec::new() };
         let mut new = Self { hard, items, says, ..Self::new(level, PLAYER, state) };
         let Score { turns, units, bases } = win.score;
         let Some(par) = level.par else {
@@ -535,7 +542,7 @@ impl Ending {
         let (why, better) = lesson(game, winner);
         let mut new = Self {
             hard: game.is_hard(),
-            says: story::pages(level, "loss", &[]),
+            says: story::pages(level, "loss", game.scenery().looks[PLAYER as usize].buildings, Vec::new()),
             items: vec![Item::Map, Item::Easier, Item::Again],
             ..Self::new(level, winner, game.state().clone())
         };
@@ -954,18 +961,19 @@ impl Item {
 /// An end nobody has to play up to.
 struct Shown {
     make: fn() -> Ending,
+    scenery: Scenery,
     end: Option<(Ending, Stage)>,
 }
 
 impl Shown {
     fn scene(make: fn() -> Ending) -> Box<dyn Place> {
-        Box::new(Shown { make, end: None })
+        Box::new(Shown { make, scenery: Scenery::default(), end: None })
     }
 
     fn end(&mut self) -> &mut (Ending, Stage) {
         self.end.get_or_insert_with(|| {
             let ending = (self.make)();
-            let stage = Stage::new(&ending.state);
+            let stage = Stage::of(&ending.state, self.scenery);
             (ending, stage)
         })
     }
@@ -1008,7 +1016,8 @@ fn detunata(hard: bool, coins: u32, gives: Option<&'static str>, opens: Vec<&'st
     }
     // As the hard one says it: it has no harder one.
     let good = Level { hard: good.hard.filter(|_| !hard), says: Vec::new(), ..good };
-    let brought = Brought { coins: [9, 46], opens, first: gives.is_some(), coin: !hard };
+    let brought =
+        Brought { coins: [9, 46], opens, tells: gives.is_some(), coin: !hard, ..Brought::default() };
     Ending::won(&good, state, Win { score, coins, gives }, hard, brought)
 }
 
@@ -1039,7 +1048,7 @@ fn idle(level: &Level) -> Match {
 fn quick(level: &Level, gives: Option<&'static str>) -> Ending {
     let coins = if gives.is_some() { level.coins } else { 0 };
     let win = Win { score: Score::new(level.par, 14, 3, 0), coins, gives };
-    let brought = Brought { coins: [40, 46], first: gives.is_some(), coin: true, ..Brought::default() };
+    let brought = Brought { coins: [40, 46], tells: gives.is_some(), coin: true, ..Brought::default() };
     Ending::won(level, level.first.clone(), win, false, brought)
 }
 
@@ -1072,6 +1081,16 @@ pub(crate) const SCENES: &[Scene] = &[
             let ring = (Figure::Ring, Mood::Glad, story::line("planet.31.win.1.ring"));
             said(detunata(false, 1, Some("tower"), Vec::new()), "win", &[ring])
         })
+    }),
+    ("win-bought", || {
+        fn view() -> &'static Level {
+            find(planets(), 45).expect("a planet of the map")
+        }
+        let make = || {
+            let says = story::pages(view(), "win", Race::Keep, Vec::new());
+            Ending { says, said: 4, ..quick(view(), None) }
+        };
+        Box::new(Shown { make, scenery: scenery(view()).with(Race::Keep.into()), end: None })
     }),
     ("loss", || Shown::scene(|| Ending { says: Vec::new(), ..lost(40) })),
     ("loss-base", || Shown::scene(|| Ending { says: Vec::new(), ..lost(33) })),
@@ -1208,6 +1227,8 @@ mod tests {
             [say("win", Figure::Machine), say("win", Figure::Ring), say("win", Figure::Hood)]
         );
         assert!(words(PLAYER).is_empty());
+        shared.save.settings.retold = true;
+        assert_eq!(ended(&mut shared, &level, false, PLAYER).says.len(), 3);
     }
 
     #[test]
@@ -1288,7 +1309,7 @@ mod tests {
         let mut level = planet(41).clone();
         level.says.retain(|say| say.moment == "win");
         level.says.truncate(2);
-        let said: Vec<_> = story::pages(&level, "win", &[])
+        let said: Vec<_> = story::pages(&level, "win", Race::Basalt, Vec::new())
             .iter()
             .map(|page| format!("{}: {}", figure::name(page.who), page.words))
             .collect();
@@ -1355,7 +1376,13 @@ mod tests {
         for level in planets() {
             let score = Score::new(level.par, 14, 3, 1);
             let gives = level.gives.as_deref();
-            let brought = || Brought { coins: [40, 46], opens: vec![long, long], first: true, coin: true };
+            let brought = || Brought {
+                own: Race::Basalt,
+                coins: [40, 46],
+                opens: vec![long, long],
+                tells: true,
+                coin: true,
+            };
             let win = Win { score, coins: 2, gives };
             let won = Ending::won(level, level.first.clone(), win, false, brought());
             let mut lost = Ending::lost(level, &Match::start(level), Side::Yellow);

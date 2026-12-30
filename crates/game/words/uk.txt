@@ -86,8 +86,15 @@ key.motion: Рух
 key.speed-1: Темп 1
 key.speed-2: Темп 2
 key.speed-3: Темп 3
+key.talks: Діалоги
+said.talks-once: Діалоги: один раз
+said.talks-every: Діалоги: під час кожного візиту
 key.privacy: Дані
 pause.privacy: Політика конфіденційності
+key.settings: Опції
+settings.picture: Звук і зображення
+settings.words: Слова
+settings.about: Про гру
 language.name: Українська
 language.system: Мова системи
 

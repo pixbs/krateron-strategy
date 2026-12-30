@@ -207,6 +207,7 @@ planet.52.card: Önce o buradaydı.|Burası senin de hoşuna gitti.
 planet.52.start.1.ring: Yeni bir galaksi. Boş görünüyor, üssümüz için de güzel bir yer.
 planet.52.start.2.lady: Affedersiniz. O nedir?
 planet.52.start.3.ring: Üssümüz. Daha yeni geldik.
+planet.52.start.4.lady bought=1: Onu satın almışsınız. Belli oluyor. Üstelik manzaramın önünde duruyor.
 planet.52.start.4.lady: Kapkara. Köşeleri var. Üstelik manzaramın önünde duruyor.
 planet.52.start.5.lady: Lütfen kaldırın onu. Yoksa biz kaldırırız.
 planet.52.start.6.ring: Onun toprağı çevrende tek bir uzun hat. Böl onu, her parça yoksullaşır.
@@ -215,7 +216,9 @@ planet.52.win.2.hood: Büyüdü bile.
 planet.52.win.3.lady: Bizden haber alacaksınız. Pek güzel bir el yazısıyla.
 
 planet.42: Bahçe
+planet.42.card bought=1: Üssün onun bahçesini gölgeliyor.|Hanımefendi iki yandan geliyor.
 planet.42.card: Gölgen onun bahçesine düşüyor.|O da iki yandan birden geliyor.
+planet.42.start.1.lady bought=1: Satın aldığınız üs bahçeme gölge yapıyor. Her gün saat dörtten sonra.
 planet.42.start.1.lady: Sütunlarınız bahçeme gölge yapıyor. Her gün saat dörtten sonra.
 planet.42.start.2.hood: Orada ne yetişiyor?
 planet.42.start.3.lady: Hiçbir şey. Bitkiler çizgileri bozardı.
@@ -232,6 +235,7 @@ planet.43.start.1.lady: Bu terastan bakınca hiçbir şey görünmezdi. Kusursuz
 planet.43.start.2.lady: Şimdi siz görünüyorsunuz.
 planet.43.start.3.ring: Sandalyeleri öbür yana çevirebilirsiniz.
 planet.43.start.4.ring: Senden büyük başlıyorlar. Dağ senin duvarın.
+planet.43.win.1.lady bought=1: Akşam ışığında üssünüz neredeyse...
 planet.43.win.1.lady: Akşam ışığında sütunlarınız neredeyse...
 planet.43.win.2.ring: Neredeyse ne?
 planet.43.win.3.lady: Hiç. Gidin buradan.
@@ -247,8 +251,10 @@ planet.45.win.1.lady: Artık en güzel manzara sizde. Bende hiç kalmadı.
 planet.45.win.2.ring: Geri alabilirsiniz. Biz sadece kalacak bir yer istiyoruz.
 planet.45.win.3.lady: Bu kadar mı?
 planet.45.win.4.lady: O hâlde kalın. Ama biraz sola. Biraz daha. Durun.
+planet.45.win.5.lady bought=1: Bakın. Üssünüz artık manzarayı bozmuyor. Manzaranın ta kendisi.
 planet.45.win.5.lady: Bakın. Sütununuz artık manzarayı bozmuyor. Manzaranın ta kendisi.
 planet.45.win.6.hood: Peki ben nerede durayım?
+planet.45.win.7.lady bought=1: Üssün arkasında.
 planet.45.win.7.lady: Sütunun arkasında.
 
 # Desert fortress

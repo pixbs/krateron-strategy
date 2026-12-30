@@ -91,8 +91,15 @@ key.motion: 움직임
 key.speed-1: 속도 1
 key.speed-2: 속도 2
 key.speed-3: 속도 3
+key.talks: 대화
+said.talks-once: 대화 한 번만
+said.talks-every: 대화 방문할 때마다
 key.privacy: 개인정보
 pause.privacy: 개인정보 처리방침
+key.settings: 설정
+settings.picture: 소리와 화면
+settings.words: 말과 글
+settings.about: 정보
 language.name: 한국어
 language.system: 시스템 언어
 

@@ -254,7 +254,8 @@ planet.35.win.5.officer: You get the right one at counter 1.
 # Ring to the player.
 planet.35.win.6.ring: The gate is open. Lead us through, before there is another form.
 
-# White shell, the new neighbour.
+# White shell, the new neighbour. {bought} is 1 when the player's buildings were bought, of any race: then they are no
+# columns, neither black nor with corners. The line with this case is for them, every language has it too.
 galaxy.flint: Flint
 galaxy.flint.loss.1.lady: Ah. The view.
 
@@ -264,6 +265,7 @@ planet.52.start.1.ring: A new galaxy. It looks empty, and this is a good place f
 planet.52.start.2.lady: Excuse me. What is that?
 planet.52.start.3.ring: Our base. We have just arrived.
 # "It": the player's base, black basalt.
+planet.52.start.4.lady bought=1: You bought that. One can see it. And it stands in my view.
 planet.52.start.4.lady: It is black. It has corners. And it stands in my view.
 # "We": her people. A threat in a polite voice.
 planet.52.start.5.lady: Please take it away. Or we will.
@@ -273,7 +275,9 @@ planet.52.win.2.hood: It has even grown.
 planet.52.win.3.lady: You will hear from us. In beautiful handwriting.
 
 planet.42: The garden
+planet.42.card bought=1: Your base shades her garden.|She comes from two sides.
 planet.42.card: Your columns shade her garden.|She comes from two sides.
+planet.42.start.1.lady bought=1: The base you bought throws a shadow on my garden. Every day from four o'clock.
 planet.42.start.1.lady: Your columns throw a shadow on my garden. Every day from four o'clock.
 planet.42.start.2.hood: What grows in there?
 planet.42.start.3.lady: Nothing. Plants would spoil the lines.
@@ -286,16 +290,18 @@ planet.42.win.3.lady: There is no path.
 planet.42.win.4.hood: There is now.
 
 planet.43: The terrace
+# {bought}, where a language names the columns.
 planet.43.card: She liked to see nothing here.|Now she sees you.
 planet.43.start.1.lady: From this terrace one could see nothing at all. It was perfect.
 planet.43.start.2.lady: Now one sees you.
 # Ring to the Lady, helpful and dry.
 planet.43.start.3.ring: You could turn the chairs around.
 planet.43.start.4.ring: They start larger than you. The mountain is your wall.
-# She almost says "beautiful".
+# She almost says "beautiful". {bought}: what is said here can have the gender of the columns or of the base.
+planet.43.win.1.lady bought=1: In the evening light, your base is almost...
 planet.43.win.1.lady: In the evening light, your columns are almost...
 planet.43.win.2.ring: Almost what?
-# "Nothing": I said nothing. She takes it back.
+# "Nothing": I said nothing. She takes it back. {bought}, as above.
 planet.43.win.3.lady: Nothing. Go away.
 
 planet.45: The best view
@@ -312,8 +318,10 @@ planet.45.win.2.ring: You can have it back. We only want a place to stay.
 planet.45.win.3.lady: Just like that?
 planet.45.win.4.lady: Then stay. But a little to the left. More. Stop.
 # "Column": the player's base.
+planet.45.win.5.lady bought=1: Look. Your base is not in the view any more. It is the view.
 planet.45.win.5.lady: Look. Your column is not in the view any more. It is the view.
 planet.45.win.6.hood: And where do I stand?
+planet.45.win.7.lady bought=1: Behind the base.
 planet.45.win.7.lady: Behind the column.
 
 # Desert fortress. It has waited for visitors for a hundred years.

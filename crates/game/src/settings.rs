@@ -1,0 +1,626 @@
+//! The settings: all a player can change, behind one key of both pauses. The keys stand on one grid of hexagons.
+
+use kit::column::Place as Area;
+use kit::key::{BELOW, Form, Key as Cap, SECOND, State, Touch};
+use kit::plate::Told;
+use kit::{Picture, Tone, motion, text};
+
+use crate::place::{Frame, Go, Main, Place, Row, Shared, places};
+use crate::play::hud::Zones;
+use crate::play::pause::{AIR, LEAST};
+use crate::save::Settings;
+use crate::scenes::Scene;
+use crate::space::{Camera, draw_stars};
+use crate::words::{named, word};
+use crate::{Control, Input, Key, Sound};
+
+/// What a shell opens: `Game::link`.
+const PRIVACY: &str = "https://krateron.com/privacy";
+
+/// Large letters above the keys, and what is free below them.
+const TITLE: i32 = 34;
+/// From the head of a group to its hexagons.
+const HEAD: i32 = 16;
+/// The version.
+const FOOT: i32 = 9;
+/// Free between two rows, and above the version.
+const GAP: [i32; 2] = [8, 16];
+/// A hexagon where there is room, upright and lying.
+const HIGH: [i32; 2] = [46, 38];
+/// From one key to the next at least: their hexagons do not touch, and a finger has room.
+const APART: i32 = 56;
+/// Pictures a second of the star and the night.
+const BEAT: f64 = 12.;
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum Item {
+    Sound,
+    Music,
+    Motion,
+    Rival,
+    Language,
+    /// Once, or at every visit.
+    Talks,
+    /// Out to the privacy policy, in the browser of the system.
+    Privacy,
+    Back,
+}
+
+/// What stands under one head.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum Group {
+    Picture,
+    Words,
+    About,
+}
+
+/// Below all keys.
+fn version() -> String {
+    format!("{} {}", word!("key.title"), env!("CARGO_PKG_VERSION"))
+}
+
+/// A row, and how many half steps to the right of the first key. In the next row all stand half a step beside.
+type Cell = [i32; 2];
+
+/// The grid: rows, and half steps from its first key to its last.
+const GRID: [Cell; 2] = [[3, 6], [2, 10]];
+
+/// All keys but the star as Tab goes through them, with their places on the grid upright and lying. Free are those for
+/// all talks anew, `[1, 5]` in both, and for a new start, `[2, 2]` and `[0, 10]`.
+const KEYS: [(Item, Group, [Cell; 2]); 7] = [
+    (Item::Sound, Group::Picture, [[0, 0], [0, 0]]),
+    (Item::Music, Group::Picture, [[0, 2], [0, 2]]),
+    (Item::Motion, Group::Picture, [[0, 4], [0, 4]]),
+    (Item::Rival, Group::Picture, [[0, 6], [0, 6]]),
+    (Item::Language, Group::Words, [[1, 1], [1, 1]]),
+    (Item::Talks, Group::Words, [[1, 3], [1, 3]]),
+    (Item::Privacy, Group::About, [[2, 4], [1, 9]]),
+];
+
+impl Group {
+    const ALL: [Group; 3] = [Group::Picture, Group::Words, Group::About];
+
+    fn head(self) -> &'static str {
+        match self {
+            Group::Picture => word!("settings.picture"),
+            Group::Words => word!("settings.words"),
+            Group::About => word!("settings.about"),
+        }
+    }
+}
+
+impl Item {
+    fn key(self, shared: &Shared) -> Cap<'static> {
+        let settings = &shared.save.settings;
+        let (sign, word, on) = match self {
+            Item::Sound if settings.sound => ("sound", word!("key.sound"), true),
+            Item::Sound => ("sound-off", word!("key.sound"), false),
+            Item::Music if settings.music => ("music", word!("key.music"), true),
+            Item::Music => ("music-off", word!("key.music"), false),
+            Item::Motion if shared.motion() => ("motion", word!("key.motion"), true),
+            Item::Motion => ("motion-off", word!("key.motion"), false),
+            Item::Rival => match settings.rival {
+                ..=1 => ("fast-1", word!("key.speed-1"), true),
+                2 => ("fast-2", word!("key.speed-2"), true),
+                3.. => ("fast-3", word!("key.speed-3"), true),
+            },
+            Item::Language => ("language", word!("key.language"), true),
+            Item::Talks if settings.retold => ("talk", word!("key.talks"), true),
+            Item::Talks => ("talk-once", word!("key.talks"), true),
+            Item::Privacy => ("privacy", word!("key.privacy"), true),
+            Item::Back => ("", word!("key.back"), true),
+        };
+        let (form, state) = match self {
+            Item::Back => (Form::Star, State::Next),
+            _ => (Form::Beside, if on { State::Ready } else { State::Dear }),
+        };
+        Cap { sign, word, form, state, ..Cap::default() }
+    }
+
+    /// For people who do not see whether it is off.
+    fn name(self, shared: &Shared) -> String {
+        let Cap { word, state, .. } = self.key(shared);
+        let what = match self {
+            Item::Sound => named!("key.sound"),
+            Item::Music => named!("key.music"),
+            Item::Motion => named!("key.motion"),
+            Item::Talks if shared.save.settings.retold => return word!("said.talks-every").into(),
+            Item::Talks => return word!("said.talks-once").into(),
+            Item::Privacy => return word!("pause.privacy").into(),
+            _ => return word.into(),
+        };
+        if state == State::Dear { word!("said.off", what = what) } else { word!("said.on", what = what) }
+    }
+
+    /// The widest word this key can have: no key moves when one is changed.
+    fn widest(self) -> &'static str {
+        let words: &[&str] = match self {
+            Item::Sound => &[word!("key.sound")],
+            Item::Music => &[word!("key.music")],
+            Item::Motion => &[word!("key.motion")],
+            Item::Rival => &[word!("key.speed-1"), word!("key.speed-2"), word!("key.speed-3")],
+            Item::Language => &[word!("key.language")],
+            Item::Talks => &[word!("key.talks")],
+            Item::Privacy => &[word!("key.privacy")],
+            Item::Back => &[word!("key.back")],
+        };
+        words.iter().copied().max_by_key(|word| text::width(word, false)).unwrap_or_default()
+    }
+}
+
+/// A line of letters: its text, its middle and its top.
+type Line = (&'static str, [i32; 2]);
+
+struct Plan {
+    /// Where there is room for it.
+    title: Option<Line>,
+    heads: Vec<Line>,
+    /// The middle and the top of the version.
+    version: [i32; 2],
+    /// The star last. A word that is wider than the room behind its place gets a second row.
+    keys: Vec<(Item, Area, i32)>,
+}
+
+impl Plan {
+    fn of(zones: &Zones) -> Self {
+        let star = places(zones, Main::Outside(1), Row::None, &Told::default()).main[0];
+        let lying = usize::from(!zones.upright);
+        let [rows, span] = GRID[lying];
+        let keys = KEYS.map(|(item, group, cells)| (item, group, cells[lying]));
+        let wide = |item: Item| text::width(item.widest(), false);
+        let beside = |[row, half]: Cell| {
+            keys.iter().find(|(.., cell)| *cell == [row, half + 2]).map(|(item, ..)| *item)
+        };
+        let pairs = || keys.iter().filter_map(|(item, _, cell)| Some((*item, beside(*cell)?)));
+        let pair = |(one, other)| (wide(one) + wide(other) + 1) / 2;
+
+        // Lying, the star stands to the right of all.
+        let (width, edge) = if zones.upright { (zones.width, 6) } else { (star[0] + 12, 10) };
+        let end = |half| keys.iter().filter(|(.., [_, at])| *at == half).map(|(item, ..)| wide(*item)).max();
+        let ends = end(0).max(end(span)).unwrap_or(0).max(HIGH[lying]);
+        let most = (width - 2 * edge - ends) * 2 / span;
+        // Even, or half a step loses a pixel.
+        let apart = (pairs().map(pair).max().unwrap_or(0) + AIR + 1).max(APART).min(most) / 2 * 2;
+        let place = apart - LEAST;
+        // Of two words that come too near the wider one breaks.
+        let near: Vec<Item> = pairs()
+            .filter(|two| pair(*two) + LEAST > apart)
+            .map(|(one, other)| if wide(one) > wide(other) { one } else { other })
+            .collect();
+        let room = |item| if near.contains(&item) { place } else { wide(item).max(place) };
+        let has_second = near.iter().any(|item| text::broken(item.widest(), place, false).1.is_some());
+
+        let (top, low) = if zones.upright {
+            (zones.top + 9, star[1] - 8)
+        } else {
+            (10, zones.height - zones.bottom.max(10))
+        };
+        // Where there is no room the title goes, then the hexagons get small.
+        let fits = |(high, title): (i32, i32)| {
+            let row = HEAD + high + BELOW + if has_second { SECOND } else { 0 };
+            let free = low - top - title - rows * row - FOOT;
+            let gap = free / (rows + i32::from(title > 0));
+            (gap >= GAP[0]).then_some((high, title, row, gap.min(GAP[1])))
+        };
+        let tried = [(HIGH[lying], TITLE), (HIGH[lying], 0), (HIGH[1], TITLE), (HIGH[1], 0)];
+        let least = (HIGH[1], 0, HEAD + HIGH[1] + BELOW, 4);
+        let (high, title, row, gap) = tried.into_iter().find_map(fits).unwrap_or(least);
+        let title_high = if title > 0 { title + gap } else { 0 };
+        let from = top + (low - top - title_high - rows * (row + gap) - FOOT) / 2;
+        let first = from + title_high;
+        let x = |half: i32| (width - span * apart / 2) / 2 + half * apart / 2;
+        let y = |line: i32| first + line * (row + gap);
+
+        let head = |group: Group| {
+            let own = || keys.iter().filter(|(_, one, _)| *one == group).map(|(.., cell)| *cell);
+            let ([line, left], [_, right]) = (own().min()?, own().max()?);
+            Some((group.head(), [(x(left) + x(right)) / 2, y(line)]))
+        };
+        let key = |(item, _, [line, half]): (Item, Group, Cell)| {
+            (item, [x(half) - place / 2, y(line) + HEAD, place, high + BELOW], room(item))
+        };
+        Self {
+            title: (title > 0).then_some((word!("key.settings"), [width / 2, from])),
+            heads: Group::ALL.into_iter().filter_map(head).collect(),
+            version: [width / 2, y(rows)],
+            keys: keys.map(key).into_iter().chain([(Item::Back, star, 0)]).collect(),
+        }
+    }
+
+    fn at(&self, (x, y): (i32, i32)) -> Option<Item> {
+        let hit = |[left, top, width, height]: Area| {
+            (left..left + width).contains(&x) && (top..top + height).contains(&y)
+        };
+        self.keys.iter().find(|(_, place, _)| hit(*place)).map(|(item, ..)| *item)
+    }
+}
+
+#[derive(Default)]
+pub(crate) struct Page {
+    /// The finger that is down, its key, and whether it is still there.
+    held: Option<(u32, Item, bool)>,
+    over: Option<Item>,
+    /// The keyboard has put it there, not the pointer.
+    focus: bool,
+    /// What was changed, and for how many milliseconds.
+    changed: Option<(Item, f64)>,
+    /// Milliseconds since it was opened.
+    ms: f64,
+    /// Seconds of the star and the night.
+    time: f64,
+    go: Option<Go>,
+}
+
+impl Page {
+    fn tap(&mut self, shared: &mut Shared, item: Item) {
+        shared.output.sounds.push(Sound::Tap);
+        let still = shared.still;
+        let settings = &mut shared.save.settings;
+        match item {
+            Item::Back => return self.go = Some(Go::Back),
+            Item::Language => return self.go = Some(Go::Languages),
+            Item::Privacy => return shared.link = Some(PRIVACY),
+            Item::Sound => settings.sound = !settings.sound,
+            Item::Music => settings.music = !settings.music,
+            Item::Motion => settings.motion = Some(still),
+            Item::Talks => settings.retold = !settings.retold,
+            Item::Rival => settings.rival = settings.rival % 3 + 1,
+        }
+        shared.settle();
+        shared.output.save = Some(shared.save.to_string());
+        self.changed = Some((item, 0.));
+    }
+
+    /// A key flaps.
+    fn moves(&self) -> bool {
+        self.changed.is_some() || self.ms < motion::FLAP + motion::FLAP_NEXT * KEYS.len() as f64
+    }
+
+    fn step(&mut self, seconds: f64, still: bool) {
+        let ms = if still { f64::INFINITY } else { seconds * 1000. };
+        self.ms += ms;
+        self.changed =
+            self.changed.map(|(item, before)| (item, before + ms)).filter(|(_, ms)| *ms < motion::FLAP);
+        self.time += if still { 0. } else { seconds };
+    }
+
+    fn draw(&self, shared: &Shared, zones: &Zones, picture: &mut Picture) {
+        draw_stars(picture, &Camera { at: [0.; 2], zoom: 1. }, self.time);
+        let plan = Plan::of(zones);
+        if let Some((title, [x, y])) = plan.title {
+            text::centred(picture, title, x, y, true, Tone::Snow);
+        }
+        let [x, y] = plan.version;
+        text::centred(picture, &version(), x, y, false, Tone::Glacier);
+        for (words, [x, y]) in plan.heads {
+            text::centred(picture, words, x, y, false, Tone::Glacier);
+        }
+        for (i, (item, place, room)) in plan.keys.into_iter().enumerate() {
+            let touch = match () {
+                () if self.held.is_some_and(|(_, held, on)| on && held == item) => Touch::Pressed,
+                () if self.over != Some(item) => Touch::None,
+                () if self.focus => Touch::Focus,
+                () => Touch::Over,
+            };
+            let changed = self.changed.filter(|(changed, _)| *changed == item);
+            let ms = changed.map_or(self.ms - motion::FLAP_NEXT * i as f64, |(_, ms)| ms);
+            Cap { touch, room, ms: self.time * 1000., ..item.key(shared) }.appear(picture, place, ms);
+        }
+    }
+}
+
+impl Place for Page {
+    fn input(&mut self, shared: &mut Shared, input: Input) {
+        let zones = Zones::new(&shared.screen);
+        let under = |x, y| Plan::of(&zones).at(zones.pixel(x, y));
+        match input {
+            Input::Press { id, x, y } if self.held.is_none() => {
+                (self.over, self.held) = (None, under(x, y).map(|item| (id, item, true)));
+            }
+            Input::Move { id, x, y } => {
+                if let Some((finger, item, on)) = &mut self.held
+                    && *finger == id
+                {
+                    *on = under(x, y) == Some(*item);
+                }
+            }
+            Input::Release { id, x, y } => {
+                if let Some((_, item, _)) = self.held.take_if(|(finger, ..)| *finger == id)
+                    && under(x, y) == Some(item)
+                {
+                    self.tap(shared, item);
+                }
+            }
+            Input::Cancel { id } => {
+                self.held.take_if(|(finger, ..)| *finger == id);
+            }
+            Input::Hover { x, y } => (self.over, self.focus) = (under(x, y), false),
+            Input::Key(Key::Back) => self.tap(shared, Item::Back),
+            Input::Key(Key::Next) => {
+                let all = KEYS.map(|(item, ..)| item).into_iter().chain([Item::Back]);
+                let next = all.skip_while(|item| self.over.is_some_and(|over| over != *item)).nth(1);
+                (self.over, self.focus) = (next.filter(|_| self.over.is_some()).or(Some(KEYS[0].0)), true);
+            }
+            Input::Key(Key::Accept) => {
+                if let Some(item) = self.over {
+                    self.tap(shared, item);
+                }
+            }
+            _ => {}
+        }
+    }
+
+    fn frame(&mut self, shared: &mut Shared, seconds: f64, picture: &mut Picture) -> Frame {
+        let (moved, beat) = (self.moves(), (self.time * BEAT) as u64);
+        self.step(seconds, shared.still);
+        let fresh = shared.stale || moved || (self.time * BEAT) as u64 != beat;
+        if fresh {
+            self.draw(shared, &Zones::new(&shared.screen), picture);
+        }
+        let next = if self.moves() { 0. } else { (1. - (self.time * BEAT).fract()) / BEAT + 1e-4 };
+        Frame { fresh, next: (!shared.still).then_some(next), go: self.go.take() }
+    }
+
+    fn controls(&self, shared: &Shared) -> Vec<Control> {
+        let keys = Plan::of(&Zones::new(&shared.screen)).keys.into_iter();
+        keys.map(|(item, place, _)| Control { name: item.name(shared), place, on: true }).collect()
+    }
+
+    fn goes_back(&self) -> bool {
+        true
+    }
+
+    fn said(&self, shared: &Shared) -> Vec<String> {
+        let focus = self.over.map_or(String::new(), |item| item.name(shared));
+        vec![focus, word!("key.settings").into(), version()]
+    }
+}
+
+/// A place with these settings.
+struct Shown {
+    place: Box<dyn Place>,
+    /// Until the first input.
+    settings: Option<Settings>,
+}
+
+impl Place for Shown {
+    fn input(&mut self, shared: &mut Shared, input: Input) {
+        if let Some(settings) = self.settings.take() {
+            shared.save.settings = settings;
+            shared.settle();
+        }
+        self.place.input(shared, input);
+    }
+
+    fn frame(&mut self, shared: &mut Shared, seconds: f64, picture: &mut Picture) -> Frame {
+        self.place.frame(shared, seconds, picture)
+    }
+
+    fn controls(&self, shared: &Shared) -> Vec<Control> {
+        self.place.controls(shared)
+    }
+
+    fn reword(&mut self, shared: &Shared, again: bool) {
+        self.place.reword(shared, again);
+    }
+}
+
+/// For a scene.
+pub(crate) fn with(place: Box<dyn Place>, settings: Settings) -> Box<dyn Place> {
+    Box::new(Shown { place, settings: Some(settings) })
+}
+
+pub(crate) const SCENES: &[Scene] = &[
+    ("settings", || Box::new(Page { ms: f64::INFINITY, ..Page::default() })),
+    ("settings-off", || {
+        let settings = Settings {
+            sound: false,
+            music: false,
+            motion: Some(false),
+            rival: 3,
+            language: None,
+            retold: true,
+        };
+        with(Box::new(Page::default()), settings)
+    }),
+];
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::{Game, Screen, words};
+
+    const PHONE: Screen = Screen { width: 780, height: 1688, density: 2.0, covered: [47.0, 0.0, 34.0, 0.0] };
+
+    fn screens() -> impl Iterator<Item = Screen> {
+        let sizes = [
+            (780, 1688, 2.0),
+            (1688, 780, 2.0),
+            (1080, 2340, 3.0),
+            (2532, 1170, 3.0),
+            (640, 1136, 2.0),
+            (1136, 640, 2.0),
+            (585, 745, 1.0),
+            (1640, 2360, 2.0),
+            (1440, 900, 1.0),
+            (1440, 420, 1.0),
+        ];
+        sizes.into_iter().map(|(width, height, density)| {
+            let covered = if height > width { [47.0, 0.0, 34.0, 0.0] } else { [0.0, 0.0, 21.0, 0.0] };
+            Screen { width, height, density, covered }
+        })
+    }
+
+    fn opened(scene: &str, screen: Screen) -> Game {
+        let mut game = Game::scene(scene).unwrap();
+        // So that the star does not beat.
+        game.input(Input::Still(true));
+        game.input(Input::Screen(screen));
+        game.frame(0.0);
+        game
+    }
+
+    fn names(game: &Game) -> Vec<String> {
+        game.controls().into_iter().map(|control| control.name).collect()
+    }
+
+    fn tap(game: &mut Game, name: &str) {
+        let at = names(game).iter().position(|one| one.starts_with(name));
+        game.input(Input::Control(at.unwrap_or_else(|| panic!("no {name} in {:?}", names(game)))));
+        game.frame(0.1);
+        game.frame(0.1);
+    }
+
+    #[test]
+    fn every_setting_changes_with_keys_alone_and_is_kept() {
+        let mut game = Game::scene("settings").unwrap();
+        let mut press = |key| {
+            game.input(Input::Key(key));
+            game.frame(0.02).save.unwrap_or_default()
+        };
+        let mut lines = ["sound on", "music on", "motion system", "rival 1"];
+        for (at, words) in ["sound off", "music off", "motion off", "rival 2"].into_iter().enumerate() {
+            press(Key::Next);
+            lines[at] = words;
+            assert!(press(Key::Accept).starts_with(&lines.join("\n")), "{words}");
+        }
+        for words in ["rival 3", "rival 1"] {
+            lines[3] = words;
+            assert!(press(Key::Accept).starts_with(&lines.join("\n")), "{words}");
+        }
+    }
+
+    #[test]
+    fn talks_come_once_until_they_are_wanted_at_every_visit() {
+        let mut game = opened("settings", PHONE);
+        assert!(!Game::new(Some("sound on\nbest 31 90")).shared.save.settings.retold, "an old save");
+        for (now, next, retold) in [("Talks once", "Talks at", true), ("Talks at", "Talks once", false)] {
+            tap(&mut game, now);
+            assert!(names(&game).iter().any(|name| name.starts_with(next)));
+            let kept = Game::new(Some(&game.shared.save.to_string())).shared.save.settings;
+            assert_eq!((kept, kept.retold), (game.shared.save.settings, retold));
+        }
+    }
+
+    #[test]
+    fn sound_and_music_leave_each_other_as_they_are() {
+        for (name, left) in [("Sound", [false, true]), ("Music", [true, false])] {
+            let mut game = opened("settings", PHONE);
+            let at = names(&game).iter().position(|one| one.starts_with(name)).unwrap();
+            game.input(Input::Control(at));
+            let output = game.frame(0.02);
+            assert_eq!((output.sounds.is_empty(), output.song.is_some()), (!left[0], left[1]));
+            // Opened again.
+            let mut game = Game::new(output.save.as_deref());
+            let settings = game.shared.save.settings;
+            assert_eq!([settings.sound, settings.music], left);
+            assert_eq!(game.frame(0.02).song.is_some(), left[1]);
+        }
+    }
+
+    #[test]
+    fn opened_and_closed_in_a_match_they_change_no_command_and_no_state() {
+        for screen in screens() {
+            let mut game = opened("pause", screen);
+            tap(&mut game, "Play");
+            let playing = game.shared.save.playing.as_mut().unwrap();
+            let first = rules::legal(playing.state())[0];
+            playing.send(first).unwrap();
+            tap(&mut game, "Pause");
+            let kept = |game: &Game| {
+                let playing = game.shared.save.playing.as_ref().unwrap();
+                (playing.state().clone(), playing.kept().to_vec())
+            };
+            let (before, controls, picture) = (kept(&game), names(&game), game.picture().tones.clone());
+            assert_eq!(before.1.len(), 1);
+            tap(&mut game, "Settings");
+            let all = [
+                "Sound on",
+                "Music on",
+                "Motion off",
+                "Speed 1",
+                "Language",
+                "Talks once",
+                "Privacy policy",
+                "Back",
+            ];
+            assert_eq!(names(&game), all);
+            assert!(game.goes_back());
+            // Two taps from the pause to the languages, and as many steps back.
+            tap(&mut game, "Language");
+            assert!(names(&game)[0].starts_with("System language"));
+            game.input(Input::Key(Key::Back));
+            game.frame(0.1);
+            assert_eq!(names(&game), all);
+            tap(&mut game, "Back");
+            assert_eq!(names(&game), controls);
+            assert!(kept(&game) == before && game.picture().tones == picture);
+            tap(&mut game, "Settings");
+            tap(&mut game, "Speed");
+            tap(&mut game, "Back");
+            tap(&mut game, "Play");
+            assert!(kept(&game) == before && names(&game).contains(&"End turn".into()));
+        }
+    }
+
+    #[test]
+    fn privacy_asks_once_for_its_address_and_changes_nothing() {
+        let mut game = opened("pause-map", PHONE);
+        let map = names(&game);
+        assert_eq!(map, ["Settings", "Guide", "Map"]);
+        tap(&mut game, "Settings");
+        let (picture, before) = (game.picture().tones.clone(), names(&game));
+        let links: Vec<_> = game.controls().iter().map(Control::kind).collect();
+        assert_eq!(links, [1, 1, 1, 1, 1, 1, 2, 1]);
+        tap(&mut game, "Privacy");
+        assert_eq!((game.link(), game.link()), (Some("https://krateron.com/privacy"), None));
+        assert_eq!(game.frame(0.1).save, None);
+        assert!(names(&game) == before && game.picture().tones == picture);
+        (0..7).for_each(|_| game.input(Input::Key(Key::Next)));
+        assert_eq!(game.said(), format!("Privacy policy\nSettings\n{}", version()));
+        game.input(Input::Key(Key::Accept));
+        assert_eq!(game.link(), Some(PRIVACY));
+        game.input(Input::Key(Key::Back));
+        game.frame(0.1);
+        assert_eq!(names(&game), map);
+    }
+
+    #[test]
+    fn all_fits_has_air_and_room_for_a_finger() {
+        words::in_each(|| {
+            for screen in screens() {
+                let mut shared = Shared::new(None);
+                shared.screen = screen;
+                let zones = Zones::new(&shared.screen);
+                let name = format!("{} x {} in {}", screen.width, screen.height, words::spoken());
+                let places: Vec<_> = Plan::of(&zones).keys.iter().map(|(_, place, _)| *place).collect();
+                for (i, &[x, y, wide, high]) in places.iter().enumerate() {
+                    assert!(wide.min(high) as f32 * zones.points >= 44.0, "{name}: {places:?}");
+                    let apart =
+                        |&[a, b, w, h]: &Area| x + wide <= a || a + w <= x || y + high <= b || b + h <= y;
+                    assert!(places[..i].iter().all(apart), "{name}: {places:?}");
+                }
+                let mut picture = shared.screen.picture();
+                let page = Page { ms: f64::INFINITY, ..Page::default() };
+                // The star's own word is proven where stars are.
+                let mut lines = text::written(|| page.draw(&shared, &zones, &mut picture));
+                lines.retain(|(line, _)| line != word!("key.back"));
+                // A word is written once more over its own edge.
+                lines.dedup_by(|one, other| one.0 == other.0);
+                // The made-up language is wider than the narrowest screens.
+                if words::spoken() == "long" {
+                    continue;
+                }
+                for (i, (line, [x, y, wide, high])) in lines.iter().enumerate() {
+                    let inside = *x >= 4 && x + wide + 4 <= zones.width && *y >= zones.top;
+                    assert!(inside && y + high <= zones.height - zones.bottom, "{name}: {line}");
+                    let near = |(_, [a, b, w, h]): &(String, [i32; 4])| {
+                        x + wide + 6 > *a && a + w + 6 > *x && y + high > *b && b + h > *y
+                    };
+                    let other = lines[..i].iter().find(|other| near(other));
+                    assert!(other.is_none(), "{name}: {line} beside {other:?}");
+                }
+            }
+        });
+    }
+}

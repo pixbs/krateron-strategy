@@ -205,6 +205,7 @@ planet.52.start.1.ring: Eine neue Galaxie. Sie sieht leer aus, und das hier ist 
 planet.52.start.2.lady: Verzeihung. Was ist das?
 planet.52.start.3.ring: Unsere Basis. Wir sind gerade angekommen.
 planet.52.start.4.lady: Sie ist schwarz. Sie hat Ecken. Und sie steht mir in der Aussicht.
+planet.52.start.4.lady bought=1: Die haben Sie gekauft. Das sieht man. Und sie steht mir in der Aussicht.
 planet.52.start.5.lady: Bitte entfernen Sie sie. Sonst tun wir es.
 planet.52.start.6.ring: Das Land der Dame liegt wie ein langes Band um dich herum. Schneide es durch, dann ist jeder Teil ärmer.
 planet.52.win.1.lady: Sie steht ja immer noch da.
@@ -213,7 +214,9 @@ planet.52.win.3.lady: Sie hören von uns. In Schönschrift.
 
 planet.42: Der Garten
 planet.42.card: Deine Säulen werfen Schatten.|Sie kommt von zwei Seiten.
+planet.42.card bought=1: Deine Basis wirft Schatten.|Sie kommt von zwei Seiten.
 planet.42.start.1.lady: Ihre Säulen werfen Schatten auf meinen Garten. Jeden Tag ab vier Uhr.
+planet.42.start.1.lady bought=1: Ihre Neuerwerbung wirft Schatten auf meinen Garten. Jeden Tag ab vier Uhr.
 planet.42.start.2.hood: Was wächst denn da?
 planet.42.start.3.lady: Nichts. Pflanzen würden die Linien stören.
 planet.42.start.4.ring: Zwei Gegner. Lass sie aneinander~geraten und nimm, was frei bleibt.
@@ -230,6 +233,7 @@ planet.43.start.2.lady: Jetzt sieht man Sie.
 planet.43.start.3.ring: Sie könnten die Stühle umdrehen.
 planet.43.start.4.ring: Die Gegner beginnen mit mehr Land als du. Der Berg ist deine Mauer.
 planet.43.win.1.lady: Im Abendlicht sind Ihre Säulen beinahe ...
+planet.43.win.1.lady bought=1: Im Abendlicht ist Ihre Basis beinahe ...
 planet.43.win.2.ring: Beinahe was?
 planet.43.win.3.lady: Nichts. Gehen Sie.
 
@@ -245,8 +249,10 @@ planet.45.win.2.ring: Sie können sie zurückhaben. Wir wollen nur einen Platz z
 planet.45.win.3.lady: Einfach so?
 planet.45.win.4.lady: Dann bleiben Sie. Aber ein wenig weiter links. Noch etwas. Halt.
 planet.45.win.5.lady: Sehen Sie. Ihre Säule steht nicht mehr in der Aussicht. Sie ist die Aussicht.
+planet.45.win.5.lady bought=1: Sehen Sie. Ihre Basis steht nicht mehr in der Aussicht. Sie ist die Aussicht.
 planet.45.win.6.hood: Und wo stehe ich?
 planet.45.win.7.lady: Hinter der Säule.
+planet.45.win.7.lady bought=1: Hinter der Basis.
 
 # Desert fortress
 galaxy.granite: Granit

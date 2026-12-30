@@ -1,4 +1,4 @@
-//! Pause and the settings.
+//! The pause: the match stands still, or the map waits.
 
 use kit::column;
 use kit::key::{self as cap, Form, Key as Cap, State as Look, Touch};
@@ -11,23 +11,16 @@ use super::hud::Zones;
 use super::line;
 use super::stage::Room;
 use crate::match_::{Match, find};
-use crate::place::{Frame, Go, Main, Place, Row, Shared, places};
-use crate::save::Settings;
+use crate::place::{Go, Main, Place, Row, Shared, places};
 use crate::scenes::Scene;
 use crate::story;
-use crate::words::{named, word};
-use crate::{Control, Input, Key, Sound, map};
+use crate::words::word;
+use crate::{Control, Input, Key, Sound};
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 enum Item {
-    Sound,
-    Music,
-    Motion,
-    Rival,
-    Language,
+    Settings,
     Guide,
-    /// Only on the map: out to the privacy policy, in the browser of the system.
-    Privacy,
     Again,
     Map,
     /// Goes on: with the match, or on the map.
@@ -36,28 +29,15 @@ enum Item {
 
 impl Item {
     /// As they stand and as Tab goes through them, the star last.
-    const ALL: [Item; 10] = [
-        Item::Sound,
-        Item::Music,
-        Item::Motion,
-        Item::Rival,
-        Item::Language,
-        Item::Guide,
-        Item::Privacy,
-        Item::Again,
-        Item::Map,
-        Item::Play,
-    ];
+    const ALL: [Item; 5] = [Item::Settings, Item::Guide, Item::Again, Item::Map, Item::Play];
 }
 
 /// Milliseconds from one picture of the star to the next.
 const PICTURE: f64 = 1000.0 / 12.0;
 
-/// What a shell opens: `Game::link`.
-const PRIVACY: &str = "https://krateron.com/privacy";
 /// Between two words side by side, and where there is no room for it. Nearer than that a word breaks.
-const AIR: i32 = 18;
-const LEAST: i32 = 12;
+pub(crate) const AIR: i32 = 18;
+pub(crate) const LEAST: i32 = 12;
 /// From a word to the right edge, as from the pause sign.
 const EDGE: i32 = 10;
 /// The same in a match, lying.
@@ -102,8 +82,6 @@ pub(crate) struct Pause {
     over: Option<Item>,
     /// The keyboard has put it there, not the pointer.
     focus: bool,
-    /// The setting that was changed, and for how many milliseconds.
-    changed: Option<(Item, f64)>,
     /// Milliseconds by which the star beats.
     clock: f64,
 }
@@ -138,73 +116,35 @@ impl Pause {
         let map = self.map;
         Item::ALL.into_iter().filter(move |item| match item {
             Item::Map | Item::Again => !map,
-            Item::Privacy => map,
             _ => true,
         })
     }
 
-    fn key(&self, item: Item, shared: &Shared) -> Cap<'static> {
-        let settings = &shared.save.settings;
-        let (sign, word, on) = match item {
-            Item::Play if self.map => ("", word!("key.map"), true),
-            Item::Play => ("", word!("key.go-on"), true),
-            Item::Map => ("map", word!("key.map"), true),
-            Item::Again => ("again", word!("key.again"), true),
-            Item::Language => ("language", word!("key.language"), true),
-            Item::Guide => ("guide", word!("key.guide"), true),
-            Item::Privacy => ("privacy", word!("key.privacy"), true),
-            Item::Sound if settings.sound => ("sound", word!("key.sound"), true),
-            Item::Sound => ("sound-off", word!("key.sound"), false),
-            Item::Music if settings.music => ("music", word!("key.music"), true),
-            Item::Music => ("music-off", word!("key.music"), false),
-            Item::Motion if shared.motion() => ("motion", word!("key.motion"), true),
-            Item::Motion => ("motion-off", word!("key.motion"), false),
-            Item::Rival => match settings.rival {
-                ..=1 => ("fast-1", word!("key.speed-1"), true),
-                2 => ("fast-2", word!("key.speed-2"), true),
-                3.. => ("fast-3", word!("key.speed-3"), true),
-            },
+    fn key(&self, item: Item) -> Cap<'static> {
+        let (sign, word) = match item {
+            Item::Play if self.map => ("", word!("key.map")),
+            Item::Play => ("", word!("key.go-on")),
+            Item::Map => ("map", word!("key.map")),
+            Item::Again => ("again", word!("key.again")),
+            Item::Guide => ("guide", word!("key.guide")),
+            Item::Settings => ("settings", word!("key.settings")),
         };
         let (form, state) = match item {
             Item::Play => (Form::Star, Look::Next),
-            _ => (Form::Beside, if on { Look::Ready } else { Look::Dear }),
+            _ => (Form::Beside, Look::Ready),
         };
         Cap { sign, word, form, state, ..Cap::default() }
     }
 
-    /// For people who do not see whether it is off.
-    fn name(&self, item: Item, shared: &Shared) -> String {
-        let Cap { word, state, .. } = self.key(item, shared);
-        let what = match item {
-            Item::Sound => named!("key.sound"),
-            Item::Music => named!("key.music"),
-            Item::Motion => named!("key.motion"),
-            Item::Privacy => return word!("pause.privacy").into(),
-            _ => return word.into(),
-        };
-        if state == Look::Dear { word!("said.off", what = what) } else { word!("said.on", what = what) }
-    }
-
-    /// The widest word this key can have: no key moves when one is changed.
-    fn widest(item: Item) -> i32 {
-        let words: &[&str] = match item {
-            Item::Sound => &[word!("key.sound")],
-            Item::Music => &[word!("key.music")],
-            Item::Motion => &[word!("key.motion")],
-            Item::Rival => &[word!("key.speed-1"), word!("key.speed-2"), word!("key.speed-3")],
-            Item::Language => &[word!("key.language")],
-            Item::Guide => &[word!("key.guide")],
-            Item::Privacy => &[word!("key.privacy")],
-            Item::Again => &[word!("key.again")],
-            Item::Map | Item::Play => &[word!("key.map")],
-        };
-        words.iter().map(|word| text::width(word, false)).max().unwrap_or(0)
+    fn wide(&self, item: Item) -> i32 {
+        text::width(self.key(item).word, false)
     }
 
     /// Each key with its place, and the place of a plate with these words.
     fn laid(&self, zones: &Zones, told: &Told) -> Laid {
         let main = if self.map { Main::Outside(1) } else { Main::Match(1) };
-        let words: Vec<_> = self.items().filter(|item| *item != Item::Play).map(Self::widest).collect();
+        let words: Vec<_> =
+            self.items().filter(|item| *item != Item::Play).map(|item| self.wide(item)).collect();
         let comb = |wide, apart| places(zones, main, Row::Comb(words.len() as i32, wide, apart), told);
         let row = comb(0, 0).row;
         let beside = (1..words.len()).filter(|i| row[i - 1][1] == row[*i][1]);
@@ -261,9 +201,8 @@ impl Pause {
     /// Lying, the left end of its keys and words: so much is free for the map. None: it is upright, or closed.
     pub fn left(&self, zones: &Zones) -> Option<i32> {
         let keys = (self.open && !zones.upright).then(|| self.laid(zones, &Told::default()).keys)?;
-        let left = |(item, [x, _, wide, _]): &(Item, column::Place)| {
-            x + wide / 2 - (Self::widest(*item) / 2).max(SIDE)
-        };
+        let left =
+            |(item, [x, _, wide, _]): &(Item, column::Place)| x + wide / 2 - (self.wide(*item) / 2).max(SIDE);
         keys.iter().map(left).min()
     }
 
@@ -329,35 +268,20 @@ impl Pause {
 
     fn tap(&mut self, shared: &mut Shared, item: Item) -> Paused {
         shared.output.sounds.push(Sound::Tap);
-        let still = shared.still;
-        let settings = &mut shared.save.settings;
         match item {
             Item::Map => return Paused::Go(Go::Map),
-            Item::Language => return Paused::Go(Go::Languages),
+            Item::Settings => return Paused::Go(Go::Settings),
             Item::Guide => return Paused::Go(Go::Guide(None)),
-            Item::Privacy => {
-                shared.link = Some(PRIVACY);
-                return Paused::Held;
-            }
-            Item::Play => {
-                *self = Pause::default();
-                return Paused::Held;
-            }
+            Item::Play => {}
             Item::Again => {
                 let level = level(shared).cloned();
                 if let (Some(level), Some(game)) = (level, &mut shared.save.playing) {
                     game.again(&level);
                 }
-                *self = Pause::default();
+                shared.output.save = Some(shared.save.to_string());
             }
-            Item::Sound => settings.sound = !settings.sound,
-            Item::Music => settings.music = !settings.music,
-            Item::Motion => settings.motion = Some(still),
-            Item::Rival => settings.rival = settings.rival % 3 + 1,
         }
-        shared.settle();
-        shared.output.save = Some(shared.save.to_string());
-        self.changed = Some((item, 0.0));
+        *self = Pause::default();
         Paused::Held
     }
 
@@ -365,13 +289,11 @@ impl Pause {
     pub fn step(&mut self, seconds: f64, still: bool) -> bool {
         let ms = if still { f64::INFINITY } else { seconds * 1000.0 };
         self.ms += ms;
-        self.changed =
-            self.changed.map(|(item, before)| (item, before + ms)).filter(|(_, ms)| *ms < motion::FLAP);
         let all = motion::FLAP + motion::FLAP_NEXT * (Item::ALL.len() - 1) as f64;
         let before = self.clock;
         self.clock += if still { 0.0 } else { seconds * 1000.0 };
         let beats = (before / PICTURE).floor() != (self.clock / PICTURE).floor();
-        self.open && (self.ms < all || self.changed.is_some() || beats)
+        self.open && (self.ms < all || beats)
     }
 
     /// Seconds until its star is another one.
@@ -395,66 +317,26 @@ impl Pause {
                 () if self.focus => Touch::Focus,
                 () => Touch::Over,
             };
-            let changed = self.changed.filter(|(changed, _)| *changed == item);
-            let ms = changed.map_or(self.ms - motion::FLAP_NEXT * i as f64, |(_, ms)| ms);
+            let ms = self.ms - motion::FLAP_NEXT * i as f64;
             let room = if whole { cap::ALONE } else { 0 };
-            Cap { touch, room, ms: self.clock, ..self.key(item, shared) }.appear(picture, place, ms);
+            Cap { touch, room, ms: self.clock, ..self.key(item) }.appear(picture, place, ms);
         }
     }
 
     /// What has the focus.
-    pub fn said(&self, shared: &Shared) -> Vec<String> {
-        vec![self.over.map_or(String::new(), |item| self.name(item, shared))]
+    pub fn said(&self) -> Vec<String> {
+        vec![self.over.map_or(String::new(), |item| self.key(item).word.into())]
     }
 
-    pub fn controls(&self, shared: &Shared, zones: &Zones) -> Vec<Control> {
+    pub fn controls(&self, zones: &Zones) -> Vec<Control> {
         let keys = self.laid(zones, &Told::default()).keys;
         let place = |item| keys.iter().find(|(there, _)| *there == item).map(|(_, place)| *place);
         let control = |item| {
-            let name = self.name(item, shared);
+            let name = self.key(item).word.into();
             Some(Control { name, place: place(item)?, on: true })
         };
         self.items().filter_map(control).collect()
     }
-}
-
-/// A place with these settings.
-struct Shown {
-    place: Box<dyn Place>,
-    /// Until the first input.
-    settings: Option<Settings>,
-}
-
-impl Place for Shown {
-    fn input(&mut self, shared: &mut Shared, input: Input) {
-        if let Some(settings) = self.settings.take() {
-            shared.save.settings = settings;
-            shared.settle();
-        }
-        self.place.input(shared, input);
-    }
-
-    fn frame(&mut self, shared: &mut Shared, seconds: f64, picture: &mut Picture) -> Frame {
-        self.place.frame(shared, seconds, picture)
-    }
-
-    fn controls(&self, shared: &Shared) -> Vec<Control> {
-        self.place.controls(shared)
-    }
-
-    fn reword(&mut self, shared: &Shared, again: bool) {
-        self.place.reword(shared, again);
-    }
-}
-
-/// For a scene.
-pub(crate) fn with(place: Box<dyn Place>, settings: Settings) -> Box<dyn Place> {
-    Box::new(Shown { place, settings: Some(settings) })
-}
-
-/// With sound and music on or off.
-fn shown(place: Box<dyn Place>, on: bool) -> Box<dyn Place> {
-    with(place, Settings { sound: on, music: on, rival: 2, ..Settings::default() })
 }
 
 fn in_match() -> Box<dyn Place> {
@@ -463,14 +345,7 @@ fn in_match() -> Box<dyn Place> {
     Box::new(play)
 }
 
-pub(crate) const SCENES: &[Scene] = &[
-    ("pause", || shown(in_match(), true)),
-    ("pause-off", || shown(in_match(), false)),
-    ("pause-map-off", || {
-        let (_, map) = map::SCENES.iter().find(|(name, _)| *name == "pause-map").expect("a scene of the map");
-        shown(map(), false)
-    }),
-];
+pub(crate) const SCENES: &[Scene] = &[("pause", in_match)];
 
 #[cfg(test)]
 mod tests {
@@ -502,96 +377,15 @@ mod tests {
     }
 
     #[test]
-    fn every_setting_changes_with_keys_alone_and_is_kept() {
-        let mut game = paused(PHONE);
-        let mut press = |key, times| {
-            (0..times).for_each(|_| game.input(Input::Key(key)));
-            game.frame(0.02).save.unwrap_or_default()
-        };
-        press(Key::Next, 1);
-        assert!(press(Key::Accept, 1).starts_with("sound off\nmusic on\nmotion system\nrival 2\n"));
-        press(Key::Next, 1);
-        assert!(press(Key::Accept, 1).starts_with("sound off\nmusic off\nmotion system\nrival 2\n"));
-        press(Key::Next, 1);
-        assert!(press(Key::Accept, 1).starts_with("sound off\nmusic off\nmotion off\nrival 2\n"));
-        press(Key::Next, 1);
-        assert!(press(Key::Accept, 1).starts_with("sound off\nmusic off\nmotion off\nrival 3\n"));
-        assert!(press(Key::Accept, 1).starts_with("sound off\nmusic off\nmotion off\nrival 1\n"));
-        assert!(press(Key::Back, 1).is_empty());
-        assert!(names(&game).contains(&"End turn".into()));
-    }
-
-    #[test]
-    fn sound_and_music_leave_each_other_as_they_are() {
-        let on = |game: &Game| {
-            let settings = game.shared.save.settings;
-            assert_eq!(game.shared.save.to_string().contains("music on"), settings.music);
-            [settings.sound, settings.music]
-        };
-        for (name, left) in [("Sound", [false, true]), ("Music", [true, false])] {
-            let mut game = paused(PHONE);
-            assert_eq!(on(&game), [true, true]);
-            tap(&mut game, name);
-            assert_eq!(on(&game), left);
-            let output = game.frame(0.02);
-            assert_eq!((output.sounds.is_empty(), output.song.is_some()), (!left[0], left[1]));
-            // Opened again.
-            let mut game = Game::new(output.save.as_deref());
-            assert_eq!(on(&game), left);
-            assert_eq!(game.frame(0.02).song.is_some(), left[1]);
-        }
-    }
-
-    #[test]
     fn a_finger_finds_each_key() {
         let screen = |width, height, density| Screen { width, height, density, covered: [0.0; 4] };
         for screen in [PHONE, screen(1440, 900, 1.0), screen(640, 1136, 2.0), screen(400, 300, 1.0)] {
             let mut game = paused(screen);
-            for name in ["Sound", "Music", "Motion", "Speed"] {
-                tap(&mut game, name);
-            }
-            let all = [
-                "Sound off",
-                "Music off",
-                "Motion off",
-                "Speed 3",
-                "Language",
-                "Guide",
-                "Again",
-                "Map",
-                "Play",
-            ];
-            assert_eq!(names(&game), all);
+            assert_eq!(names(&game), ["Settings", "Guide", "Again", "Map", "Play"]);
             tap(&mut game, "Play");
             game.frame(0.2);
             tap(&mut game, "Pause");
-            assert_eq!(names(&game)[0], "Sound off");
-        }
-    }
-
-    #[test]
-    fn privacy_asks_once_for_its_address_and_changes_nothing() {
-        let screen = |width, height, density| Screen { width, height, density, covered: [0.0; 4] };
-        for screen in [PHONE, screen(585, 745, 1.0), screen(1440, 900, 1.0), screen(1440, 420, 1.0)] {
-            let mut game = Game::scene("pause-map").unwrap();
-            game.input(Input::Still(true));
-            game.input(Input::Screen(screen));
-            game.frame(0.0);
-            let (picture, before) = (game.picture().tones.clone(), names(&game));
-            assert_eq!(before[4..], ["Language", "Guide", "Privacy policy", "Map"]);
-            let links: Vec<_> = game.controls().iter().map(Control::kind).collect();
-            assert_eq!(links, [1, 1, 1, 1, 1, 1, 2, 1]);
-            tap(&mut game, "Privacy");
-            assert_eq!(game.link(), Some("https://krateron.com/privacy"));
-            assert_eq!(game.link(), None);
-            let output = game.frame(0.1);
-            assert_eq!((output.save, game.link()), (None, None));
-            assert_eq!(names(&game), before);
-            assert!(game.picture().tones == picture);
-            (0..7).for_each(|_| game.input(Input::Key(Key::Next)));
-            assert_eq!(game.said(), "Privacy policy");
-            game.input(Input::Key(Key::Accept));
-            assert_eq!(game.link(), Some(PRIVACY));
+            assert_eq!(names(&game)[0], "Settings");
         }
     }
 
@@ -616,11 +410,12 @@ mod tests {
                     // Only the made-up language is so wide that its words break.
                     assert!(whole || crate::words::spoken() == "long", "{name}");
                     keys.pop();
+                    let pause = Pause::rests(map);
                     let ends: Vec<_> = keys
                         .iter()
                         .filter(|_| whole)
                         .map(|(item, [x, y, wide, _])| {
-                            let (middle, word) = (x + wide / 2, Pause::widest(*item));
+                            let (middle, word) = (x + wide / 2, pause.wide(*item));
                             (*y, middle - (word + 1) / 2, middle + word / 2)
                         })
                         .collect();
@@ -683,7 +478,6 @@ mod tests {
     #[test]
     fn all_fits_and_every_word_is_whole() {
         crate::words::in_each(|| {
-            let mut shared = Shared::new(None);
             let levels = campaign();
             let largest = rules::Free { size: 6, rivals: 3, sharp: 1, planet: 1 }.level();
             let goals = levels.iter().chain([&largest]).map(|level| goal(&Match::start(level)));
@@ -699,10 +493,7 @@ mod tests {
             ] {
                 let screen = Screen { width, height, density, covered: [0.0, 0.0, 21.0, 0.0] };
                 let zones = Zones::new(&screen);
-                for (map, motion, sound) in [(false, true, false), (false, false, true), (true, false, false)]
-                {
-                    shared.save.settings =
-                        Settings { sound, music: sound, motion: Some(motion), rival: 3, language: None };
+                for map in [false, true] {
                     let pause = Pause { open: true, map, ..Pause::default() };
                     let Laid { keys, plate, whole } = pause
                         .laid(&zones, &Told { name: "The outer wall", words: &words, ..Told::default() });
@@ -710,7 +501,7 @@ mod tests {
                     // The map has no plate.
                     let mut places = if map { vec![] } else { vec![plate] };
                     for (item, place) in keys {
-                        let word = pause.key(item, &shared).word;
+                        let word = pause.key(item).word;
                         let room = if whole { cap::ALONE } else { place[2] };
                         let rows = text::split(word, room, false);
                         let fits = |row: &&str| text::width(row, false) <= room;

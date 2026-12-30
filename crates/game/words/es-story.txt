@@ -204,6 +204,7 @@ planet.52.start.1.ring: Una galaxia nueva. Parece vacía, y este es un buen luga
 planet.52.start.2.lady: Disculpen. ¿Qué es eso?
 planet.52.start.3.ring: Nuestra base. Acabamos de llegar.
 planet.52.start.4.lady: Es negra. Tiene esquinas. Y me tapa la vista.
+planet.52.start.4.lady bought=1: La han comprado. Se nota. Y me tapa la vista.
 planet.52.start.5.lady: Hagan el favor de quitarla. O la quitaremos nosotros.
 planet.52.start.6.ring: El territorio de la Señora te rodea en una sola franja larga. Córtala, y cada parte será más pobre.
 planet.52.win.1.lady: Sigue ahí.
@@ -212,7 +213,9 @@ planet.52.win.3.lady: Tendrán noticias nuestras. Con una letra preciosa.
 
 planet.42: El jardín
 planet.42.card: Tus columnas le quitan el sol.|Ella viene por dos lados.
+planet.42.card bought=1: Tu base le quita el sol.|Ella viene por dos lados.
 planet.42.start.1.lady: Sus columnas dan sombra a mi jardín. Todos los días, desde las cuatro.
+planet.42.start.1.lady bought=1: La base que han comprado da sombra a mi jardín. Todos los días, desde las cuatro.
 planet.42.start.2.hood: ¿Y qué crece ahí?
 planet.42.start.3.lady: Nada. Las plantas estropearían las líneas.
 planet.42.start.4.ring: Dos rivales. Deja que se encuentren, y toma lo que quede libre.
@@ -229,6 +232,7 @@ planet.43.start.2.lady: Ahora se les ve a ustedes.
 planet.43.start.3.ring: Usted podría darles la vuelta a las sillas.
 planet.43.start.4.ring: Los rivales empiezan con más terreno que tú. La montaña es tu muralla.
 planet.43.win.1.lady: Con la luz de la tarde, sus columnas son casi...
+planet.43.win.1.lady bought=1: Con la luz de la tarde, su base es casi...
 planet.43.win.2.ring: ¿Casi qué?
 planet.43.win.3.lady: Nada. Váyanse.
 
@@ -244,8 +248,10 @@ planet.45.win.2.ring: Se la devolvemos. Solo queremos un lugar donde quedarnos.
 planet.45.win.3.lady: ¿Así, sin más?
 planet.45.win.4.lady: Pues quédense. Pero un poco más a la izquierda. Más. Ahí.
 planet.45.win.5.lady: Miren. Su columna ya no me tapa la vista. Es la vista.
+planet.45.win.5.lady bought=1: Miren. Su base ya no me tapa la vista. Es la vista.
 planet.45.win.6.hood: ¿Y yo dónde me pongo?
 planet.45.win.7.lady: Detrás de la columna.
+planet.45.win.7.lady bought=1: Detrás de la base.
 
 # Desert fortress.
 galaxy.granite: Granito

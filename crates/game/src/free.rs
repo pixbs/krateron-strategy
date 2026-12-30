@@ -69,7 +69,8 @@ enum Did {
 }
 
 /// How a planet and its sides look: as its file says. In free play every rival has a race of his own, by the number of
-/// the planet. Red is basalt here: `Scenery::with` gives him what he has chosen.
+/// the planet, and stands on ice as long as no other planet is chosen: `Save::home`. Red is basalt here:
+/// `Scenery::with` gives him what he has chosen.
 pub(crate) fn scenery(level: &Level) -> Scenery {
     let mut looks = Looks::default();
     for (side, word) in &level.races {
@@ -83,6 +84,7 @@ pub(crate) fn scenery(level: &Level) -> Scenery {
             left.retain(|other| *other != race);
             looks[rival.side as usize] = race.into();
         }
+        return Scenery { looks, home: Home::Ice };
     }
     Scenery { looks, home: Home::of(&looks[PLAYER as usize + 1..]) }
 }
@@ -431,6 +433,7 @@ pub(crate) struct FreePlay {
     setup: Setup,
     /// What the player has chosen.
     own: Look,
+    home: Home,
     /// None: this planet was not painted yet.
     stage: Option<Stage>,
     shot: Option<Shot>,
@@ -451,13 +454,14 @@ impl FreePlay {
         let left = shared.free().filter(|free| playing == Some(free.number()));
         let given = shared.save.given();
         let setup = Setup { given, ..Setup::new(left.unwrap_or(shared.save.free)) };
-        Self { own: shared.save.look, ..Self::of(setup) }
+        Self { own: shared.save.look, home: shared.save.home, ..Self::of(setup) }
     }
 
     fn of(setup: Setup) -> Self {
         Self {
             setup,
             own: Look::default(),
+            home: Home::default(),
             stage: None,
             shot: None,
             turned: None,
@@ -498,10 +502,10 @@ impl FreePlay {
     }
 
     fn stage(&mut self) -> &mut Stage {
-        let (free, own) = (self.setup.free, self.own);
+        let (free, own, home) = (self.setup.free, self.own, self.home);
         self.stage.get_or_insert_with(|| {
             let level = free.level();
-            Stage::of(&level.first, scenery(&level).with(own))
+            Stage::of(&level.first, Scenery { home, ..scenery(&level).with(own) })
         })
     }
 
@@ -755,6 +759,11 @@ pub(crate) const SHOWN: Free = Free { size: 5, rivals: 2, sharp: 3, planet: 471 
 
 pub(crate) const SCENES: &[Scene] = &[
     ("free", || Box::new(FreePlay::of(Setup::new(SHOWN)))),
+    ("free-bought", || {
+        let mut shared = crate::map::bought();
+        shared.save.choose(crate::score::Skin::Planet(Home::Moss));
+        Box::new(FreePlay { setup: Setup::new(SHOWN), ..FreePlay::new(&shared) })
+    }),
     ("free-number", || Box::new(FreePlay::of(Setup::typing(SHOWN, &[5, 2])))),
     ("free-number-first", || Box::new(FreePlay::of(Setup::typing(SHOWN, &[])))),
     ("free-closed", || {

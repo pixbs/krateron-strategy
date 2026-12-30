@@ -105,8 +105,15 @@ key.motion: Animação
 key.speed-1: Ritmo 1
 key.speed-2: Ritmo 2
 key.speed-3: Ritmo 3
+key.talks: Diálogos
+said.talks-once: Diálogos: uma vez
+said.talks-every: Diálogos: a cada visita
 key.privacy: Dados
 pause.privacy: Política de Privacidade
+key.settings: Ajustes
+settings.picture: Som e imagem
+settings.words: Textos
+settings.about: Sobre
 language.name: Português
 language.system: Idioma do sistema
 

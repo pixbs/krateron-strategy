@@ -213,6 +213,7 @@ planet.52.card: 先に住んでいたのは、向こう。|でも、ここが気
 planet.52.start.1.ring: 新しい銀河だ。誰もいないようだし、基地を置くのにちょうどいい。
 planet.52.start.2.lady: あの、失礼。それは何ですの？
 planet.52.start.3.ring: 基地です。今、着いたところです。
+planet.52.start.4.lady bought=1: お買いになりましたのね。一目でわかります。しかも、わたくしの眺めの中に。
 planet.52.start.4.lady: 黒い。角ばっている。しかも、わたくしの眺めの中に立っていますわ。
 planet.52.start.5.lady: どけてくださいな。さもなければ、こちらでどけます。
 planet.52.start.6.ring: 向こうの土地は細長く君を囲む。切れば、分かれた土地はそれぞれ貧しくなる。
@@ -221,7 +222,9 @@ planet.52.win.2.hood: むしろ、育ったよね。
 planet.52.win.3.lady: お手紙を差し上げます。それはもう、美しい字で。
 
 planet.42: 庭園
+planet.42.card bought=1: 基地の影が、庭園に落ちる。|敵は二方向から来る。
 planet.42.card: 柱の影が、庭園に落ちる。|敵は二方向から来る。
+planet.42.start.1.lady bought=1: お買いになった基地が、庭に影を落としますの。毎日、四時になると。
 planet.42.start.1.lady: おたくの柱が、庭に影を落としますの。毎日、四時になると。
 planet.42.start.2.hood: 何を育ててるの？
 planet.42.start.3.lady: 何も。草花など、線が乱れますもの。
@@ -233,11 +236,13 @@ planet.42.win.3.lady: 道などありません。
 planet.42.win.4.hood: 今、できた。
 
 planet.43: テラス
+planet.43.card bought=1: 何も見えないのが自慢だった。|今は、こちらの基地が見える。
 planet.43.card: 何も見えないのが自慢だった。|今は、黒い柱が見える。
 planet.43.start.1.lady: このテラスからは、何ひとつ見えませんでしたの。完璧でしたわ。
 planet.43.start.2.lady: 今は、あなた方が見えます。
 planet.43.start.3.ring: 椅子の向きを変えては？
 planet.43.start.4.ring: 向こうは君より広い土地で始まる。山を壁にしよう。
+planet.43.win.1.lady bought=1: 夕日の中で見ると、あの基地も、どこか……
 planet.43.win.1.lady: 夕日の中で見ると、あの柱も、どこか……
 planet.43.win.2.ring: どこか、何です？
 planet.43.win.3.lady: 何でもありません。お帰りになって。
@@ -253,8 +258,10 @@ planet.45.win.1.lady: 最高の眺めは、もうあなたのもの。わたく�
 planet.45.win.2.ring: お返しします。居場所がほしいだけなので。
 planet.45.win.3.lady: まあ。そんなにあっさり？
 planet.45.win.4.lady: では、いてくださって結構。ただ、もう少し左へ。もっと。はい、そこ。
+planet.45.win.5.lady bought=1: ごらんなさい。基地はもう、眺めの邪魔ではありません。基地が眺めなのですわ。
 planet.45.win.5.lady: ごらんなさい。柱はもう、眺めの邪魔ではありません。柱が眺めなのですわ。
 planet.45.win.6.hood: ぼくはどこに立てばいい？
+planet.45.win.7.lady bought=1: 基地のうしろ。
 planet.45.win.7.lady: 柱のうしろ。
 
 # Desert fortress

@@ -309,6 +309,7 @@ The ring is a ring of light on a stand, and its voice is the wave in it. Eight m
 - It is dry and short. Two sentences at a time, no exclamation mark, no praise for nothing.
 - They speak at a moment, about what is on the screen just then. Each moment once, never twice in a row, never while something moves.
 - What was heard is kept. On a planet that was won he is silent at the start. A win of 1.1 does not count for that: who comes from there has not met what it teaches now, and the map puts the first such planet in hand.
+- The key Talks in the settings: once, as above and at first, or at every visit. Then each new match on a planet of the campaign tells what stands in its own file again, start, middle, win, on planets that are won too, played hard too. What it takes from another planet is said once. A galaxy begins again only on a planet that is open from its start. A match that is gone on with repeats nothing: the line `told` of the save. It holds from the next match on. The lessons below come once either way. Back to once: what was heard stays heard.
 - What the player did unasked, a skill learnt, a unit bought, he does not explain any more.
 - A tap on what his last word speaks of ends it and chooses that thing.
 - A planet without words for a moment takes those of the first planet that has them. Not for `begin`, `rival`, `falls` and `holds`: they belong to their planet.
@@ -384,7 +385,7 @@ Shown when a planet is won: [phone](interface/win-phone.png), [desktop](interfac
 
 ## A level as text
 
-`crates/rules/levels/map.txt` holds the galaxies, `crates/rules/levels/<galaxy>.txt` the levels of one. A new galaxy is a file, its name in `FILES` in `crates/rules/src/level.rs`, and a few lines in `map.txt`. No words stand there: names, cards and all that is said are in `crates/game/words/en-story.txt`, by the number of the planet, the moment, the place in the talk and who speaks. All lines of 1.1 stay, these are new:
+`crates/rules/levels/map.txt` holds the galaxies, `crates/rules/levels/<galaxy>.txt` the levels of one. A new galaxy is a file, its name in `FILES` in `crates/rules/src/level.rs`, and a few lines in `map.txt`. No words stand there: names, cards and all that is said are in `crates/game/words/en-story.txt`, by the number of the planet, the moment, the place in the talk and who speaks. `bought=1` behind that name: these words take the place of the line below when the player's buildings were bought, whatever they are, `docs/story.md`. All lines of 1.1 stay, these are new:
 
 | Line | Means |
 |---|---|
@@ -429,14 +430,14 @@ Seven songs, one at a time, without an end: `crates/game/src/music.rs`. The game
 | Against the white shell | Even |
 | Against the desert fortress | Welcome |
 
-- The race of the first rival counts, in free play too. The song stays in the pause, at the end, and in the guide opened from the match.
-- Music and sound have a key each in the pause: one off leaves the other. Off: nothing of the music is loaded. A save from before the key has the music as its sound.
+- The race of the first rival counts, in free play too. The song stays in the pause, at the end, and in the guide and the settings opened from the match.
+- Music and sound have a key each in the settings: one off leaves the other. Off: nothing of the music is loaded. A save from before the key has the music as its sound.
 
 ## The language
 
-- The game speaks the language of the system. The first start leads straight into a match, so the key Language is in the pause of a match too, and the pause opens while somebody speaks.
+- The game speaks the language of the system. The first start leads straight into a match, so the settings with the key Language open from the pause of a match too, and the pause opens while somebody speaks. From any match it is Pause, Settings, Language, never farther.
 - Behind it: all languages, each by its own name in its own letters. Who opened a wrong one finds the way back. First stands that of the system.
-- A tap changes it at once, on this screen too. Back leads to the pause, and the match goes on as it was.
+- A tap changes it at once, on this screen too. Back leads to the settings, from there to the pause, and the match goes on as it was.
 - No talk is lost: what is said right then begins again in the new language. So does what was heard or skipped, until a command is given.
 
 ## The guide
@@ -463,6 +464,7 @@ A planet from a number, `crates/rules/src/make.rs`. Size, rivals and how sharp t
 - 36 to 44 % of the ball is land. One continent, or in 4 of 10 a strait between the sides with one bridge over the middle. All land is in reach on foot. About one tile in nine is spires, in groups.
 - All ten skills for every side, also those red has not found. One unit of rank 1, 5 ore and 5 energy for each side.
 - Red has the look he has chosen. Each rival gets one of the other five races from the number of the planet, no two the same: `scenery` in `crates/game/src/free.rs`. A kept match keeps its races and its planet.
+- Every number stands on ice, until a planet of another race is bought and chosen in the store: then every new match stands on that one. Free play has no key for it. The number does not hold it: the same number stays the same match.
 - Sharp 1: random, hostility 30. 2: short, 40. 3: greedy, 50, as good as the good bot, which then wins its share and not 60 %.
 
 60 planets of each kind (bot, 2026-12-28). Equals: all sides are the good bot, red begins. The rest up to 100 % had no winner after 100 turns.
