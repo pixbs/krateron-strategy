@@ -51,8 +51,8 @@ const PICTURE: f64 = 1000.0 / 12.0;
 /// What a shell opens in the browser of the system, and the line that leads there.
 const PRIVACY: &str = "https://krateron.com/privacy";
 pub(crate) const LINK: &str = "Privacy policy";
-/// From the left edge to that line, clear of the round corner of a phone.
-const EDGE: i32 = 14;
+/// From the left edge to that line, as the pause sign to the right one.
+const EDGE: i32 = 10;
 /// How high its letters are.
 const CAPITALS: i32 = 9;
 
