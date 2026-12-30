@@ -126,8 +126,8 @@ anew.planets planets=one: {planets} planète
 anew.planets: {planets} planètes
 anew.coins coins=one: {coins} pièce
 anew.coins: {coins} pièces
-anew.skills skills=one: {skills} talent
-anew.skills: {skills} talents
+anew.skills skills=one: {skills} technique
+anew.skills: {skills} techniques
 anew.match: la partie sur {planet}
 anew.hold: Maintiens appuyé 3 secondes
 anew.then: Tout redevient comme au premier lancement. C’est irréversible.
