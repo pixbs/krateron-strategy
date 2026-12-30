@@ -87,6 +87,10 @@ key.speed-2: Tempo 2
 key.speed-3: Tempo 3
 key.privacy: Daten
 pause.privacy: Datenschutzerklärung
+key.settings: Optionen
+settings.picture: Ton und Bild
+settings.words: Worte
+settings.about: Über
 language.name: Deutsch
 language.system: Systemsprache
 

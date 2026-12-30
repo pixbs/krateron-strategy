@@ -87,6 +87,10 @@ key.speed-3: Hız 3
 # The pause of the map: a link that opens the page in the browser.
 key.privacy: Gizlilik
 pause.privacy: Gizlilik politikası
+key.settings: Ayarlar
+settings.picture: Ses ve görüntü
+settings.words: Metinler
+settings.about: Hakkında
 language.name: Türkçe
 language.system: Sistem dili
 

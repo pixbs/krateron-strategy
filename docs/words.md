@@ -130,7 +130,7 @@ How one finds out that a language sounds right. For a whole language, or after m
 ## Which language
 
 1. `?lang=uk` on the web shows one, whatever else is chosen, until the player taps another one. `?scene=map&lang=uk` too.
-2. What the player has chosen: the key Language in both pauses, `crates/game/src/languages.rs`. It is kept with the settings, the line `language` of the save, and holds on web, iPhone and Android.
+2. What the player has chosen: the key Language in the settings, `crates/game/src/languages.rs`. It is kept with the settings, the line `language` of the save, and holds on web, iPhone and Android.
 3. The first language of the system that the game has. So it is for a new player and an old save, `language system`, and after a tap on the first row of the list.
 4. English.
 

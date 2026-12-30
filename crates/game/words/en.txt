@@ -90,13 +90,16 @@ key.build: Build
 key.skills: Skills
 # A skill, for ore. Room: 92 pixels.
 key.learn: Learn
-# On the pause, four side by side. To the guide, the same planet from the start, to the map. Room: 59 pixels, 2 rows.
+# On the pause, four side by side. To the settings, below a wheel. It is the title of that screen too: one word. Room: 56 pixels.
+key.settings: Settings
+# To the guide, the same planet from the start, to the map. Room: 59 pixels, 2 rows.
 # Again: this planet from its start. Another word than the skill Again, where a unit moves once more.
-key.sound: Sound
-key.music: Music
 key.guide: Guide
 key.again: Again
 key.map: Map
+# In the settings: on or off. Room: 59 pixels, 2 rows.
+key.sound: Sound
+key.music: Music
 # Whether pictures move. Room: 59 pixels, 2 rows.
 key.motion: Motion
 # How fast the rivals move. Room: 59 pixels, 2 rows.
@@ -105,10 +108,16 @@ key.speed-2: Speed 2
 key.speed-3: Speed 3
 # To the list of languages, below the sign with letters. It is the title of that list too: one word. Room: 59 pixels.
 key.language: Language
-# To the privacy policy, only on the pause of the map, below a shield. A short word that is true, `Data` does too. Room: 47 pixels.
+# To the privacy policy, in the settings, below a shield. A short word that is true, `Data` does too. Room: 47 pixels.
 key.privacy: Privacy
 # Only heard: the same key, a link that opens the page in the browser. The usual name of such a page.
 pause.privacy: Privacy policy
+# In the settings, the head above some keys: sound, music, motion, how fast the rivals move. Room: 180 pixels.
+settings.picture: Sound and picture
+# The head above the language and the talks of the figures: all that is read. Room: 120 pixels.
+settings.words: Words
+# The head above the privacy policy: about the game. Room: 54 pixels.
+settings.about: About
 # In the list of languages. Its own name, in its own language and letters. Room: 100 pixels.
 language.name: English
 # The first of the list: the one of the phone or the browser. Room: 112 pixels.

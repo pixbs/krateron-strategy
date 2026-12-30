@@ -1078,7 +1078,7 @@ impl Place for Play {
     fn controls(&self, shared: &Shared) -> Vec<Control> {
         let zones = Zones::new(&shared.screen);
         match &shared.save.playing {
-            _ if self.pause.is_open() => self.pause.controls(shared, &zones),
+            _ if self.pause.is_open() => self.pause.controls(&zones),
             _ if let Some(ending) = &self.ending => ending.controls(&zones),
             _ if self.talk.speaks() => self.talk.controls(&zones),
             Some(game) if self.tree.is_open() => self.tree.controls(game, &zones),
@@ -1133,7 +1133,7 @@ impl Place for Play {
     fn said(&self, shared: &Shared) -> Vec<String> {
         let zones = Zones::new(&shared.screen);
         match &shared.save.playing {
-            _ if self.pause.is_open() => self.pause.said(shared),
+            _ if self.pause.is_open() => self.pause.said(),
             _ if let Some(ending) = &self.ending => ending.said(&zones),
             Some(game) => {
                 let focus = self.focus.and_then(|at| self.controls(shared).get(at).map(|c| c.name.clone()));

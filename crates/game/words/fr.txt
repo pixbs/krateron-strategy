@@ -89,6 +89,10 @@ key.speed-2: Allure 2
 key.speed-3: Allure 3
 key.privacy: Données
 pause.privacy: Politique de confidentialité
+key.settings: Réglages
+settings.picture: Son et image
+settings.words: Textes
+settings.about: À propos
 language.name: Français
 language.system: Langue du système
 

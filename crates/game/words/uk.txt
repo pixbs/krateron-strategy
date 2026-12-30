@@ -88,6 +88,10 @@ key.speed-2: Темп 2
 key.speed-3: Темп 3
 key.privacy: Дані
 pause.privacy: Політика конфіденційності
+key.settings: Опції
+settings.picture: Звук і зображення
+settings.words: Слова
+settings.about: Про гру
 language.name: Українська
 language.system: Мова системи
 

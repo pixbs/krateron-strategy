@@ -88,6 +88,10 @@ key.speed-3: Tempo 3
 # A link to a page.
 key.privacy: Dane
 pause.privacy: Polityka prywatności
+key.settings: Opcje
+settings.picture: Dźwięk i obraz
+settings.words: Teksty
+settings.about: O grze
 language.name: Polski
 language.system: Język systemu
 

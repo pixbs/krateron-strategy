@@ -7,9 +7,9 @@ use kit::{Picture, Tone, plate, text};
 
 use crate::place::{Frame, Go, Main, Place, Row, Shared, places};
 use crate::play::hud::Zones;
-use crate::play::pause;
 use crate::save::Settings;
 use crate::scenes::Scene;
+use crate::settings;
 use crate::space::{Camera, draw_stars};
 use crate::words::{self, word};
 use crate::{Control, Input, Key, Sound};
@@ -264,7 +264,7 @@ pub(crate) const SCENES: &[Scene] = &[
     ("languages", || Box::new(Languages::default())),
     ("languages-chosen", || {
         let settings = Settings { language: Some(words::spoken()), ..Settings::default() };
-        pause::with(Box::new(Languages::default()), settings)
+        settings::with(Box::new(Languages::default()), settings)
     }),
 ];
 

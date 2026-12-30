@@ -87,6 +87,10 @@ key.speed-3: Laju 3
 # The pause of the map: a link that opens the page in the browser.
 key.privacy: Privasi
 pause.privacy: Kebijakan privasi
+key.settings: Setelan
+settings.picture: Suara dan gambar
+settings.words: Teks
+settings.about: Tentang
 language.name: Bahasa Indonesia
 language.system: Bahasa sistem
 
