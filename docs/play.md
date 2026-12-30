@@ -309,6 +309,7 @@ The ring is a ring of light on a stand, and its voice is the wave in it. Eight m
 - It is dry and short. Two sentences at a time, no exclamation mark, no praise for nothing.
 - They speak at a moment, about what is on the screen just then. Each moment once, never twice in a row, never while something moves.
 - What was heard is kept. On a planet that was won he is silent at the start. A win of 1.1 does not count for that: who comes from there has not met what it teaches now, and the map puts the first such planet in hand.
+- The key Talks in the settings: once, as above and at first, or at every visit. Then each new match on a planet of the campaign tells what stands in its own file again, start, middle, win, on planets that are won too, played hard too. What it takes from another planet is said once. A galaxy begins again only on a planet that is open from its start. A match that is gone on with repeats nothing: the line `told` of the save. It holds from the next match on. The lessons below come once either way. Back to once: what was heard stays heard.
 - What the player did unasked, a skill learnt, a unit bought, he does not explain any more.
 - A tap on what his last word speaks of ends it and chooses that thing.
 - A planet without words for a moment takes those of the first planet that has them. Not for `begin`, `rival`, `falls` and `holds`: they belong to their planet.

@@ -39,6 +39,8 @@ enum Item {
     Motion,
     Rival,
     Language,
+    /// Once, or at every visit.
+    Talks,
     /// Out to the privacy policy, in the browser of the system.
     Privacy,
     Back,
@@ -64,13 +66,14 @@ type Cell = [i32; 2];
 const GRID: [Cell; 2] = [[3, 6], [2, 10]];
 
 /// All keys but the star as Tab goes through them, with their places on the grid upright and lying. Free are those for
-/// the talks, `[1, 3]` and `[1, 5]` in both, and for a new start, `[2, 2]` and `[0, 10]`.
-const KEYS: [(Item, Group, [Cell; 2]); 6] = [
+/// all talks anew, `[1, 5]` in both, and for a new start, `[2, 2]` and `[0, 10]`.
+const KEYS: [(Item, Group, [Cell; 2]); 7] = [
     (Item::Sound, Group::Picture, [[0, 0], [0, 0]]),
     (Item::Music, Group::Picture, [[0, 2], [0, 2]]),
     (Item::Motion, Group::Picture, [[0, 4], [0, 4]]),
     (Item::Rival, Group::Picture, [[0, 6], [0, 6]]),
     (Item::Language, Group::Words, [[1, 1], [1, 1]]),
+    (Item::Talks, Group::Words, [[1, 3], [1, 3]]),
     (Item::Privacy, Group::About, [[2, 4], [1, 9]]),
 ];
 
@@ -102,6 +105,8 @@ impl Item {
                 3.. => ("fast-3", word!("key.speed-3"), true),
             },
             Item::Language => ("language", word!("key.language"), true),
+            Item::Talks if settings.retold => ("talk", word!("key.talks"), true),
+            Item::Talks => ("talk-once", word!("key.talks"), true),
             Item::Privacy => ("privacy", word!("key.privacy"), true),
             Item::Back => ("", word!("key.back"), true),
         };
@@ -119,6 +124,8 @@ impl Item {
             Item::Sound => named!("key.sound"),
             Item::Music => named!("key.music"),
             Item::Motion => named!("key.motion"),
+            Item::Talks if shared.save.settings.retold => return word!("said.talks-every").into(),
+            Item::Talks => return word!("said.talks-once").into(),
             Item::Privacy => return word!("pause.privacy").into(),
             _ => return word.into(),
         };
@@ -133,6 +140,7 @@ impl Item {
             Item::Motion => &[word!("key.motion")],
             Item::Rival => &[word!("key.speed-1"), word!("key.speed-2"), word!("key.speed-3")],
             Item::Language => &[word!("key.language")],
+            Item::Talks => &[word!("key.talks")],
             Item::Privacy => &[word!("key.privacy")],
             Item::Back => &[word!("key.back")],
         };
@@ -255,6 +263,7 @@ impl Page {
             Item::Sound => settings.sound = !settings.sound,
             Item::Music => settings.music = !settings.music,
             Item::Motion => settings.motion = Some(still),
+            Item::Talks => settings.retold = !settings.retold,
             Item::Rival => settings.rival = settings.rival % 3 + 1,
         }
         shared.settle();
@@ -404,7 +413,14 @@ pub(crate) fn with(place: Box<dyn Place>, settings: Settings) -> Box<dyn Place> 
 pub(crate) const SCENES: &[Scene] = &[
     ("settings", || Box::new(Page { ms: f64::INFINITY, ..Page::default() })),
     ("settings-off", || {
-        let settings = Settings { sound: false, music: false, motion: Some(false), rival: 3, language: None };
+        let settings = Settings {
+            sound: false,
+            music: false,
+            motion: Some(false),
+            rival: 3,
+            language: None,
+            retold: true,
+        };
         with(Box::new(Page::default()), settings)
     }),
 ];
@@ -475,6 +491,18 @@ mod tests {
     }
 
     #[test]
+    fn talks_come_once_until_they_are_wanted_at_every_visit() {
+        let mut game = opened("settings", PHONE);
+        assert!(!Game::new(Some("sound on\nbest 31 90")).shared.save.settings.retold, "an old save");
+        for (now, next, retold) in [("Talks once", "Talks at", true), ("Talks at", "Talks once", false)] {
+            tap(&mut game, now);
+            assert!(names(&game).iter().any(|name| name.starts_with(next)));
+            let kept = Game::new(Some(&game.shared.save.to_string())).shared.save.settings;
+            assert_eq!((kept, kept.retold), (game.shared.save.settings, retold));
+        }
+    }
+
+    #[test]
     fn sound_and_music_leave_each_other_as_they_are() {
         for (name, left) in [("Sound", [false, true]), ("Music", [true, false])] {
             let mut game = opened("settings", PHONE);
@@ -506,7 +534,16 @@ mod tests {
             let (before, controls, picture) = (kept(&game), names(&game), game.picture().tones.clone());
             assert_eq!(before.1.len(), 1);
             tap(&mut game, "Settings");
-            let all = ["Sound on", "Music on", "Motion off", "Speed 1", "Language", "Privacy policy", "Back"];
+            let all = [
+                "Sound on",
+                "Music on",
+                "Motion off",
+                "Speed 1",
+                "Language",
+                "Talks once",
+                "Privacy policy",
+                "Back",
+            ];
             assert_eq!(names(&game), all);
             assert!(game.goes_back());
             // Two taps from the pause to the languages, and as many steps back.
@@ -534,12 +571,12 @@ mod tests {
         tap(&mut game, "Settings");
         let (picture, before) = (game.picture().tones.clone(), names(&game));
         let links: Vec<_> = game.controls().iter().map(Control::kind).collect();
-        assert_eq!(links, [1, 1, 1, 1, 1, 2, 1]);
+        assert_eq!(links, [1, 1, 1, 1, 1, 1, 2, 1]);
         tap(&mut game, "Privacy");
         assert_eq!((game.link(), game.link()), (Some("https://krateron.com/privacy"), None));
         assert_eq!(game.frame(0.1).save, None);
         assert!(names(&game) == before && game.picture().tones == picture);
-        (0..6).for_each(|_| game.input(Input::Key(Key::Next)));
+        (0..7).for_each(|_| game.input(Input::Key(Key::Next)));
         assert_eq!(game.said(), format!("Privacy policy\nSettings\n{}", version()));
         game.input(Input::Key(Key::Accept));
         assert_eq!(game.link(), Some(PRIVACY));

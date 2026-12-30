@@ -312,10 +312,14 @@ impl Teach {
             let first = planets().iter().find(tells);
             let from = Some(here).filter(tells).or_else(|| first.filter(|_| !moment.is_here()))?;
             let key = moment.key(if moment == Moment::Start { level.id } else { from.id }, first);
-            // The turns that are left are counted each time, all else is said once.
-            if moment != Moment::Count && shared.save.heard.contains(&key)
-                || moment.is_sure() && shared.save.has_played(from)
-            {
+            // A galaxy begins again only where one enters it.
+            let own = from.id == here.id && (moment != Moment::Begin || level.after.is_empty());
+            let known = match shared.save.retold().filter(|_| own) {
+                Some(told) => told.contains(&key),
+                None => shared.save.heard.contains(&key) || moment.is_sure() && shared.save.has_played(from),
+            };
+            // The turns that are left are counted each time.
+            if known && moment != Moment::Count {
                 return None;
             }
             let at = moment.seen(game, &here.first)?;
@@ -378,6 +382,9 @@ impl Teach {
         let how = speech.keys.iter().any(|key| key == Moment::Claim.word());
         self.drags = how && !shared.save.heard.contains(DRAGGED);
         shared.save.said = Some((words::spoken().into(), speech.keys.clone()));
+        if let Some(told) = &mut shared.save.told {
+            told.extend(speech.keys.iter().cloned());
+        }
         shared.save.heard.extend(speech.keys);
         keep(shared);
     }
@@ -406,11 +413,19 @@ impl Teach {
     }
 
     /// A command was carried out. What was done by oneself nobody has to be told.
-    pub fn right(&mut self, heard: &mut BTreeSet<String>, command: Command) {
-        match command {
-            Command::Learn(..) => drop(heard.insert(Moment::Skill.word().into())),
-            Command::Unit(_) | Command::Beyond { .. } => drop(heard.insert(Moment::Ore.word().into())),
-            _ => {}
+    pub fn right(
+        &mut self,
+        heard: &mut BTreeSet<String>,
+        told: &mut Option<BTreeSet<String>>,
+        command: Command,
+    ) {
+        let done = match command {
+            Command::Learn(..) => Some(Moment::Skill),
+            Command::Unit(_) | Command::Beyond { .. } => Some(Moment::Ore),
+            _ => None,
+        };
+        for list in [heard].into_iter().chain(told) {
+            list.extend(done.map(|moment| moment.word().to_owned()));
         }
         (self.fresh, self.shown, self.quiet, self.wrong, self.missed) = (false, false, 0.0, 0, None);
     }
@@ -956,6 +971,43 @@ mod tests {
         }
     }
 
+    #[test]
+    fn a_won_planet_tells_all_again_in_each_match_but_not_after_a_break() {
+        let won = format!("best 31 100\nhard 31 100\n{HEARD}");
+        let told = |saved: &str, play: Play| {
+            let mut seat = Seat::new(play, Some(saved), None);
+            let words = seat.words();
+            seat.go_on();
+            seat.claim();
+            seat.go_on();
+            (words, seat.told.len(), seat.shared.save.to_string())
+        };
+        let every = format!("{won}talks every\n");
+        for hard in [false, true] {
+            assert_eq!(told(&won, Play::start(31, hard)).1, 0);
+            let (first, count, saved) = told(&every, Play::start(31, hard));
+            assert_eq!(first, words("start").first().cloned());
+            assert_eq!(count, words("start").len() + words("claim").len());
+            // Opened again in the middle.
+            assert_eq!(told(&saved, Play::left()).1, 0);
+            // And a new match, then once more only once: what was heard stays heard.
+            assert_eq!(told(&saved, Play::start(31, hard)).1, count);
+            assert_eq!(told(&saved.replace("talks every", "talks once"), Play::start(31, hard)).1, 0);
+        }
+    }
+
+    #[test]
+    fn at_every_visit_a_galaxy_begins_where_one_enters_it() {
+        let begins = |id: u32| {
+            let saved = "best 47 90\nbest 34 90\nheard begin-obsidian start47 start34\ntalks every\n";
+            let mut shared = Shared::new(Some(saved));
+            begin(&mut shared, id, false, false);
+            let speech = Teach::of(&shared).speech(&shared).unwrap();
+            speech.pages[0].moment.clone()
+        };
+        assert_eq!((begins(47), begins(34)), ("begin".into(), "start".into()));
+    }
+
     /// A small planet with these lines of its galaxy and its own, that stands in the place of one of the map.
     fn tale(id: u32, all: &str, own: &str) -> Level {
         let level = format!(
@@ -1023,7 +1075,7 @@ mod tests {
     #[test]
     fn two_wrong_taps_bring_the_line_and_the_same_one_makes_signs_hop_higher() {
         let (game, mut teach) = taught(1);
-        teach.right(&mut BTreeSet::new(), Command::End);
+        teach.right(&mut BTreeSet::new(), &mut None, Command::End);
         let mut tap = |tile, before, now| {
             teach.tapped(&game, tile, before, now);
             teach.step(&game, 0.0);
@@ -1035,7 +1087,7 @@ mod tests {
         assert_eq!(tap(Some(4), unit, None), (false, 1));
         assert_eq!(tap(Some(4), None, None), (true, 2));
         assert_eq!(tap(None, None, None), (true, 1));
-        teach.right(&mut BTreeSet::new(), Command::End);
+        teach.right(&mut BTreeSet::new(), &mut None, Command::End);
         assert_eq!((teach.shown, teach.high()), (false, 1));
     }
 
@@ -1046,7 +1098,7 @@ mod tests {
             let mut told = || {
                 let mut signs = signs::signs(&game, &Hand::default(), None);
                 teach.first(&game, &mut signs);
-                teach.right(&mut BTreeSet::new(), Command::End);
+                teach.right(&mut BTreeSet::new(), &mut None, Command::End);
                 signs.iter().map(|sign| (sign.name, sign.at)).collect::<Vec<_>>()
             };
             (told(), told())

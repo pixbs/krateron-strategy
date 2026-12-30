@@ -85,6 +85,9 @@ key.motion: Ruch
 key.speed-1: Tempo 1
 key.speed-2: Tempo 2
 key.speed-3: Tempo 3
+key.talks: Dialogi
+said.talks-once: Dialogi: raz
+said.talks-every: Dialogi: przy każdej wizycie
 # A link to a page.
 key.privacy: Dane
 pause.privacy: Polityka prywatności
