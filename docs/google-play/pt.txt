@@ -1,0 +1,15 @@
+Estratégia por turnos num pequeno planeta. Tome terra, minério e bases.
+
+Cada partida é um pequeno planeta, e toda a terra dele pode ser tomada.
+
+Suas unidades avançam para novas casas, e as casas passam a ser suas. Terra e painéis dão energia, bases e brocas dão minério. Minério compra unidades, energia as mantém acesas. Se gastar demais, uma unidade se apaga.
+
+- Seis galáxias com 21 planetas. Os primeiros são pequenos e ensinam uma coisa de cada vez.
+- Seis povos, cada um com suas construções, suas unidades e seu planeta.
+- Sete personagens com algo a dizer, de Aro, seu guia, a uma máquina presa num ciclo sem fim.
+- Dez técnicas. Um planeta vencido pode dar uma a você para sempre.
+- Jogo livre: um planeta novo a cada vez. Com o número dele, um amigo joga no mesmo.
+- “Desfazer” reverte tudo o que você fez no turno.
+- Pontos para cada planeta e um modo difícil para os que você já conhece.
+
+Sem anúncios, sem compras, sem conta. O jogo nunca se conecta à internet.

@@ -1,0 +1,15 @@
+Estrategia por turnos en un pequeño planeta. Toma terreno, mineral y bases.
+
+Cada partida es un pequeño planeta, y todo su terreno se puede tomar.
+
+Tus unidades avanzan a casillas nuevas, y esas casillas son tuyas. El terreno y los paneles dan energía; las bases y los taladros dan mineral. Con mineral se compran unidades, y la energía las mantiene encendidas. Si gastas demasiado, una unidad se apaga.
+
+- Seis galaxias con 21 planetas. Los primeros son pequeños y enseñan una cosa a la vez.
+- Seis pueblos, cada uno con sus edificios, sus unidades y su planeta.
+- Siete personajes con algo que decir, desde Ring, tu guía, hasta una máquina atascada en un bucle.
+- Diez habilidades. Un planeta ganado puede darte una para siempre.
+- Juego libre: un planeta nuevo cada vez. Con su número, un amigo juega en el mismo.
+- «Deshacer» anula todo lo que hiciste en tu turno.
+- Puntos por cada planeta y un modo difícil para los que ya conoces.
+
+Sin anuncios, sin compras, sin cuenta. El juego nunca se conecta a internet.

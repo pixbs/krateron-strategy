@@ -1,0 +1,15 @@
+Küçük bir gezegende sıra tabanlı strateji. Toprak al, cevher çıkar, üs kap.
+
+Her maç küçük bir gezegende geçer, gezegenin her karışı alınacak topraktır.
+
+Birimlerin yeni karolara yürür, o karolar artık senindir. Toprak ve panel enerji verir, üs ve matkap cevher verir. Cevherle birim alırsın, enerji ışıklarını açık tutar. Fazla harcarsan bir birim söner.
+
+- Altı galaksi, 21 gezegen. İlkleri küçüktür ve her seferinde tek bir şey öğretir.
+- Altı halk; her birinin kendi binaları, kendi birimleri ve kendi gezegeni var.
+- Söyleyecek sözü olan yedi karakter: rehberin Çember’den döngüye takılmış bir makineye kadar.
+- On beceri. Kazandığın bir gezegen sana birini temelli verebilir.
+- Serbest oyun: her seferinde yeni bir gezegen. Numarasıyla bir arkadaşın da aynısını oynar.
+- “Geri al” turunda yaptığın her şeyi geri alır.
+- Her gezegen için puan, bildiklerin için de zor mod.
+
+Reklam yok, satın alma yok, hesap yok. Oyun asla internete bağlanmaz.

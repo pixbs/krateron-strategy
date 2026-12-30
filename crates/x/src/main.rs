@@ -19,7 +19,7 @@ use rules::{Level, planets};
 const HELP: &str = "cargo x check                         all that the checks run: format, lint, tests
 cargo x check long                    for the end of a milestone: the campaign on every screen
 cargo x look <scene> [size] [language] [scale]
-                                      a picture of a scene in .look; size: phone, tablet, window, desktop, play, banner
+                                      a picture of a scene in .look; size: phone, tablet, window, desktop, play, play-wide, banner
 cargo x look all [size] [language]    every scene
                                       language: its two letters, or long, a made-up one a third wider
 cargo x words <language>              what is missing or wrong in a language, each with its line
@@ -134,12 +134,13 @@ fn screen(size: &str) -> Result<Screen, String> {
         "window" => (1170, 1490, 2.0, [0.0; 4]),
         "desktop" => (1440, 900, 1.0, [0.0; 4]),
         "play" => (1080, 1920, 3.0, [0.0; 4]), // the store page, drawn with the scale 4
+        "play-wide" => (2560, 1440, 2.0, [0.0; 4]), // the same for tablets, with the scale 5
         "banner" => (1400, 500, 1.0, [0.0; 4]), // its banner before the keys are cut off, with the scale 2
         "duo-open" => (2853, 2007, 3.0, [0.0, 84.0, 34.0, 0.0]), // iPhone Duo in the App Store, with the scale 6
         "duo-closed" => (1398, 2034, 3.0, [0.0, 84.0, 34.0, 0.0]), // the same, with the scale 5
         _ => {
             return Err(format!(
-                "no such size: {size}. Known: phone, tablet, window, desktop, play, banner, duo-open, duo-closed"
+                "no such size: {size}. Known: phone, tablet, window, desktop, play, play-wide, banner, duo-open, duo-closed"
             ));
         }
     };
