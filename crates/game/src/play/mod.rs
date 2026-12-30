@@ -32,6 +32,7 @@ use rules::{Command, Event, Level, Purchase, Side, State, TileId};
 use crate::match_::{Match, PLAYER, begin, find, played};
 use crate::place::{self, Frame, Go, Place, Shared};
 use crate::sound::{Ear, Sound};
+use crate::words::word;
 use crate::{Control, Input, Key, controls};
 use ending::{Ended, Ending};
 use hand::Hand;
@@ -455,7 +456,7 @@ impl Play {
             inside && self.on_bar([*x, *y]) && !hud::is_key(&view, zones, (*x, *y))
         };
         let [x, y] = spots.find(is_free)?;
-        Some(Control { name: "Goal".into(), place: [x - 6, y - 6, 13, 13], on: true })
+        Some(Control { name: word!("goal.name").into(), place: [x - 6, y - 6, 13, 13], on: true })
     }
 
     /// The rival goes on faster.
@@ -1045,7 +1046,7 @@ impl Place for Play {
                 if let Some(watch) = &self.watch {
                     watch.draw_edge(picture, still);
                     let [_, plate, ..] =
-                        view.plate(&zones, &Told { words: "They move now.", ..Told::default() });
+                        view.plate(&zones, &Told { words: line::theirs(), ..Told::default() });
                     watch.draw_learnt(picture, &zones, plate);
                 }
             }
