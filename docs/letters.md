@@ -1,7 +1,7 @@
 # The letters
 
 Drawn by hand in `crates/kit/sprites/letters.txt` and `letters-big.txt`, made for this game. Every letter, old or new, keeps the rules below, or stands under Exceptions with its reason.
-Scenes: `letters` shows all of them, `letters-lines` how they stand beside each other.
+Scenes: `letters` shows all of the small size and a sentence in each language, `letters-big` the big size, `letters-lines` how they stand beside each other.
 
 ## Small size
 
@@ -12,7 +12,7 @@ Scenes: `letters` shows all of them, `letters-lines` how they stand beside each 
 | −2 −1 | marks over capitals |
 | 0 to 8 | capitals, figures, `b d f h k l t`, brackets |
 | 3 to 8 | small letters. Marks over them stand in 0 and 1, row 2 stays free |
-| 9 10 | tails: `g j p q y`, `,` `;` one row only |
+| 9 10 | tails: `g j p q y`, the hooks of `ç ş ą ę`, `¿ ¡`, `,` `;` one row only |
 
 From line to line 14 rows, so a tail and a mark below it never touch.
 
@@ -34,17 +34,38 @@ Cyrillic against Н, a guide and no law: Ж 1.6, Ю 1.4, Ш Щ М Ы 1.3, Д Л 
 
 **Space.** A letter fills its box: none has space of its own at a side. Between two letters 1 px. First this space, then pairs: a pair is moved only when all letters stand right. Two letters never touch, not by a corner either.
 
-**Marks.** One free row between mark and letter, always. A mark of one row, as the dots of Ä, fits over a capital of 9. A mark of two rows, as a breve or an accent, does not: the capital under it is 8 high, rows 1 to 8.
+**Marks.** Latin and Cyrillic share these.
+
+- One free row between mark and letter, always.
+- Capital, mark of one row (dots): row −2, the letter stays 9 high. Mark of two rows (all others): rows −2 and −1, the letter is 8 high, rows 1 to 8. The row it loses is a straight one above the middle: the bar of `É` stays on the row of `E`. `N` alone loses its last.
+- Small letter: a mark of two rows on rows 0 and 1, dots on row 1.
+- As heavy as the letter: 2 px where it goes up or slants, 1 px where it is level. The same drawing in every letter of its size.
+
+| Mark | Small | Stands |
+|---|---|---|
+| dots | `##..##`, one dot `##` | middle |
+| acute | `.##` `##.` | from the middle to the right |
+| grave | `##.` `.##` | from the left to the middle |
+| circumflex | `..##..` `##..##` | middle |
+| breve | `##..##` `.####.` | middle |
+| tilde | `.##..#` `#..##.` | middle |
+| cedilla | `..##.` `###..` | touches, rows 9 and 10, to the left |
+| ogonek | `##.` `.##` | touches, rows 9 and 10, under the right stroke |
+| bar of `ł` | `.###` `###.` | through the stroke, rows 3 and 4 |
+
+Under `i` the box is as wide as the mark. `I` keeps its bars, so `İ` and `I`, `i` and `ı` differ by the dot alone, with two free rows under the one of `i`.
 
 **Figures.** All of one width, so a number that counts stands still.
 
 **Signs.** Weight as the letters. `+ - = < >` share one axis, row 4, the middle of a figure. `-` is minus and hyphen: on row 4 it still stands between small letters.
 
-**Twins.** No two characters are the same drawing. Only a letter that two alphabets share is drawn once: А is A. `0` has a slash and `O` has none, `I` has bars and `l` has none.
+**Twins.** No two characters are the same drawing. Only a letter that two alphabets share is drawn once: А is A. `0` has a slash and `O` has none, `I` has bars and `l` has none. `’` has a tail that turns back, `'` a straight one. `–` is 8 wide, `-` 5. There is no `—`: `–` stands for it.
 
 ## Big size
 
-All of it twice: 26 rows, uprights 4, level strokes 2, 2 px between letters. Stairs are 1 px. `art/interface/sprites.mjs` makes it from the small size. It is looked at for itself: what doubling spoils is drawn by hand and stands in `BY_HAND` there, so a run leaves it alone: `0 Q f t *`.
+All of it twice: 26 rows, uprights 4, level strokes 2, 2 px between letters. Stairs are 1 px. `art/interface/sprites.mjs` makes it from the small size. It is looked at for itself: what doubling spoils is drawn by hand and stands in `BY_HAND` there, so a run leaves it alone: `0 Q f t *`, `ï î`, all with a circumflex or a tilde, `ł Ł`, quotes with a tail. A chain of single pixels, corner to corner, always needs the hand.
+
+Big text stands in rows 23 apart in the game: enough for English. A mark under a tail needs 28.
 
 ## Order of work
 
@@ -63,7 +84,11 @@ All of it twice: 26 rows, uprights 4, level strokes 2, 2 px between letters. Sta
 | `w` | 10 wide as `m`, but `W` is 8 | at 8 its insides are 1 px: a dark spot in a word. `W` with three whole strokes is as heavy as a block |
 | `N` | the darkest broad letter, 78 % of its box is ink, `H` 70 % | lighter ones lose the slant or are 7 wide, and it stands in the name on the title |
 | `i` `j` | dot on row 0, two rows free | as high as `l` beside it |
-| `é` | accent on rows 0 and 1, `ä ö ü` have their dots on row 1 | a slant needs two rows |
+| `ï` `î` | 4 wide, marks `#..#` and `.##.` `#..#` | 6 wide they leave a hole in the word |
+| tilde | ends in 1 px, as `~` | with 2 px it is a bar |
+| `¿` `¡` | rows 2 to 10 | on the line `¡` is an `i` |
+| `æ` `œ` `Æ` `Œ` | 10 wide | two letters share one stroke |
+| `‘ ’ ‚ “ ” „` | tail of 1 px | as the comma |
 | `" ' , ;` | end in 1 px | a tail, else a comma is a full stop |
 | `~` | ends in 1 px | a wave of three rows has no room for more |
 | `$` | 1 px inside | the bar takes the middle |

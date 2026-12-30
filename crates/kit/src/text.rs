@@ -141,6 +141,47 @@ mod tests {
         }
     }
 
+    /// The letters beside A to Z and the signs beside ASCII that a language is written with.
+    const LANGUAGES: [(&str, &str); 8] = [
+        ("German", "äöüßÄÖÜ„“‚‘–…"),
+        ("French", "àâæçèéêëîïôœùûüÿÀÂÆÇÈÉÊËÎÏÔŒÙÛÜŸ«»“”’–…"),
+        ("Spanish", "áéíñóúüÁÉÍÑÓÚÜ¿¡«»“”‘’–…"),
+        ("Portuguese", "àáâãçéêíóôõúÀÁÂÃÇÉÊÍÓÔÕÚ“”‘’–…"),
+        ("Italian", "àèéìíîòóùúÀÈÉÌÍÎÒÓÙÚ«»“”’–…"),
+        ("Polish", "ąćęłńóśźżĄĆĘŁŃÓŚŹŻ„”«»‚’–…"),
+        ("Turkish", "âçğıîöşûüÂÇĞİÎÖŞÛÜ“”‘’–…"),
+        ("Indonesian", "éÉ“”‘’–…"),
+    ];
+
+    #[test]
+    fn each_language_has_all_its_letters() {
+        for (language, own) in LANGUAGES {
+            for letter in (' '..='~').skip(1).chain(own.chars()) {
+                for sheet in [Sheet::Letters, Sheet::LettersBig] {
+                    let name = letter.to_string();
+                    assert!(sheet.sprite(&name).is_some(), "{language} in {sheet:?}: {letter}");
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn one_free_row_is_between_a_mark_and_its_letter() {
+        let marked = "ÀÁÂÃÄÈÉÊËÌÍÎÏÑÒÓÔÕÖÙÚÛÜàáâãäèéêëìíîïñòóôõöùúûüÿĆćĞğİŃńŚśŸŹźŻż";
+        for (sheet, scale) in [(Sheet::Letters, 1), (Sheet::LettersBig, 2)] {
+            for letter in marked.chars() {
+                let sprite = sheet.sprite(&letter.to_string()).expect("the file has it");
+                let ink = |y| (0..sprite.width).any(|x| sprite.tone(x, y, Paint::default()).is_some());
+                let mark = (0..sprite.height).skip_while(|&y| !ink(y)).take_while(|&y| ink(y));
+                let last = mark.last().expect("a mark");
+                assert!(
+                    (1..=scale).all(|k| !ink(last + k)) && ink(last + scale + 1),
+                    "{letter} in {sheet:?}"
+                );
+            }
+        }
+    }
+
     #[test]
     fn a_number_that_counts_stands_still() {
         for big in [false, true] {
