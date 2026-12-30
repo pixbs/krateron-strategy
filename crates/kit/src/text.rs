@@ -125,6 +125,32 @@ mod tests {
     }
 
     #[test]
+    fn no_two_letters_are_the_same_drawing() {
+        for sheet in [Sheet::Letters, Sheet::LettersBig] {
+            let drawn = |sprite: &Sprite| {
+                (0..sprite.height)
+                    .flat_map(|y| (0..sprite.width).map(move |x| (x, y)))
+                    .filter(|&(x, y)| sprite.tone(x, y, Paint::default()).is_some())
+                    .collect::<Vec<_>>()
+            };
+            for (at, one) in sheet.sprites().iter().enumerate() {
+                for other in &sheet.sprites()[..at] {
+                    assert!(drawn(one) != drawn(other), "{} and {}", other.name, one.name);
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn a_number_that_counts_stands_still() {
+        for big in [false, true] {
+            for figure in '0'..='9' {
+                assert_eq!(letter(figure, big).width, letter('0', big).width, "{figure}");
+            }
+        }
+    }
+
+    #[test]
     fn two_lines_break_between_words() {
         let text = "Hold 60% of the land. Three turns.";
         assert_eq!(broken(text, width(text, false), false), (text, None));

@@ -21,9 +21,9 @@ nwwwwwn
 
 | File | What | Made by |
 |---|---|---|
-| `letters.txt` | ASCII, Ä Ö Ü ä ö ü ß é. The name is the letter itself, the blank is `space`. All 13 high: 2 rows for the dots of capitals, 9 for a capital, 2 below the line. 1 pixel between letters | hand |
+| `letters.txt` | the rules: `docs/letters.md`. ASCII, Ä Ö Ü ä ö ü ß é. The name is the letter itself, the blank is `space`. All 13 high: 2 rows for the dots of capitals, 9 for a capital, 2 below the line. 1 pixel between letters | hand |
 | `signs.txt` | signs of the interface | hand |
-| `letters-big.txt`, `signs-big.txt` | the same twice as large, stairs of 1 pixel. 26 high, 2 pixels between letters | `sprites.mjs` |
+| `letters-big.txt`, `signs-big.txt` | the same twice as large, stairs of 1 pixel. 26 high, 2 pixels between letters | `sprites.mjs`. Big letters named in its `BY_HAND`: hand, a run leaves them |
 | `tiles.txt` | tops of tiles, 52 wide, from the approved tiles | `sprites.mjs` |
 | `figures.txt` | what stands on a tile besides: the towers, the tops of the skills. 52 wide, the last two rows as in `tiles.txt` | hand, the towers from `art/source/races/towers/page`: basalt at 0.36 of the loop, where the rings are open and black |
 | `units.txt` | a squad of each rank on a plain tile | `art/source/squads/signs.py`, from `figure.json` beside it |

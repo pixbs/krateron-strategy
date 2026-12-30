@@ -24,7 +24,7 @@ From line to line 14 rows, so a tail and a mark below it never touch.
 |---|---|
 | two uprights, or arms: `H` `O` `E` `T` `n` `o`, figures | 6, inside 2 |
 | one side open: `c r s z J L` | 5 |
-| one stroke with a hook or a bar: `f j t`, brackets | 4 |
+| one stroke with a hook or a bar: `f j t I`, brackets | 4 |
 | one stroke: `i l`, `. , : ; ! '` | 2 |
 | three uprights | 10, inside 2 and 2, or 8, inside 1 and 1 |
 | signs | 5 or 6, a slash 4, <code>&#96;</code> 3 |
@@ -38,13 +38,13 @@ Cyrillic against Н, a guide and no law: Ж 1.6, Ю 1.4, Ш Щ М Ы 1.3, Д Л 
 
 **Figures.** All of one width, so a number that counts stands still.
 
-**Signs.** Weight as the letters. `+ - = < >` share one axis. `-` is minus and hyphen, so it has to fit between small letters too.
+**Signs.** Weight as the letters. `+ - = < >` share one axis, row 4, the middle of a figure. `-` is minus and hyphen: on row 4 it still stands between small letters.
 
-**Twins.** No two characters are the same drawing. Only a letter that two alphabets share is drawn once: А is A.
+**Twins.** No two characters are the same drawing. Only a letter that two alphabets share is drawn once: А is A. `0` has a slash and `O` has none, `I` has bars and `l` has none.
 
 ## Big size
 
-All of it twice: 26 rows, uprights 4, level strokes 2, 2 px between letters. Stairs are 1 px. `art/interface/sprites.mjs` makes it from the small size. It is looked at for itself: what doubling spoils is drawn by hand.
+All of it twice: 26 rows, uprights 4, level strokes 2, 2 px between letters. Stairs are 1 px. `art/interface/sprites.mjs` makes it from the small size. It is looked at for itself: what doubling spoils is drawn by hand and stands in `BY_HAND` there, so a run leaves it alone: `0 Q f t *`.
 
 ## Order of work
 
@@ -60,6 +60,8 @@ All of it twice: 26 rows, uprights 4, level strokes 2, 2 px between letters. Sta
 |---|---|---|
 | `M` `W` | 8 wide, the middle stroke is short | three whole ones would be a black block |
 | `R` `X` `k` `*` | slants meet in two full rows | a joint of 2 px slants cannot be thinner |
+| `w` | 10 wide as `m`, but `W` is 8 | at 8 its insides are 1 px: a dark spot in a word. `W` with three whole strokes is as heavy as a block |
+| `N` | the darkest broad letter, 78 % of its box is ink, `H` 70 % | lighter ones lose the slant or are 7 wide, and it stands in the name on the title |
 | `i` `j` | dot on row 0, two rows free | as high as `l` beside it |
 | `é` | accent on rows 0 and 1, `ä ö ü` have their dots on row 1 | a slant needs two rows |
 | `" ' , ;` | end in 1 px | a tail, else a comma is a full stop |
@@ -69,22 +71,6 @@ All of it twice: 26 rows, uprights 4, level strokes 2, 2 px between letters. Sta
 | <code>&#124;</code> | rows 0 to 10 | else it is `l` |
 | `_` | row 9 | it is a line under the letters |
 | `*` `^` <code>&#96;</code> `"` `'` | hang high | they belong to the top of what stands beside them |
-
-## Faults
-
-To be mended before new letters are drawn.
-
-| Letter | Fault |
-|---|---|
-| `0` `O`, `I` `l` | twins, in both sizes |
-| `/` `\` | slants of 1 px |
-| `%` | squares of 2 px, slant of 1 |
-| `1` | 4 wide, all other figures 6 |
-| `+ - = < >` | three axes: `+ < >` on row 4, `-` on row 5, `=` between |
-| `w` | 10 wide, but `W` is 8 |
-| `N` | the darkest broad letter: 78 % of its box is ink, `H` 70 %, `O` 67 % |
-| big `t` `f` | the bar is only a stump of 1 px at its ends |
-| big `Q` | the bowl is open below, the tail hangs loose |
 
 ## Sources
 
