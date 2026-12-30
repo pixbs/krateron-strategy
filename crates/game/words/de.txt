@@ -1,19 +1,36 @@
-# All words of the game in German. How a line looks and is proven: docs/words.md.
+# All words of the game in German. How a line looks and is proven: docs/words.md. The world: docs/story.md.
+#
+# Who speaks, by what one sees or by the role:
+#   Ring       Ring. No article, no pronoun where it can be helped
+#   Hood       Kapuze, he: `jemand namens Kapuze`, `er`. His cloak is `Umhang`
+#   Machine    Maschine, `sie`       Officer    Beamter, at a counter too
+#   Lady       Dame                  Commander  Kommandant
+#
+# The galaxies, by the everyday name of the rock:
+#   Tuff, Obsidian, Bleiglanz (galena), Bernstein (amber), Feuerstein (flint), Granit
 #
 # One word for one thing:
 #   base Basis, Basen          panels Paneele                drill Bohrer
-#   tower Turm                 high tower Hochturm           spires Felsen
-#   unit Einheit               rank Rang                     raise a unit befördern
-#   ore Erz                    energy Energie                goes dark erlischt
-#   skill Technik, Techniken   learn lernen                  store Lager
-#   tile Feld                  land, realm Land              rival Gegner
+#   tower Turm                 high tower Hochturm           spires Zacken, one is `der Zacken`
+#   unit Einheit               rank Rang, `ein Rang 2`       raise a unit befördern
+#   ore Erz                    energy Energie                skill Technik, Techniken
+#   tile Feld                  land Land                     rival Gegner
 #   turn Zug                   move ziehen                   guarded bewacht
-#   coin Münze                 score Punkte                  goal Ziel
-#   Crossing Sprung            Again Nochmal                 Harvest Ernte
-#   Deep drill Tiefbohrer      sharp stark                   free play freies Spiel
-#   leader Anführer            columns Säulen                counter Schalter
+#   store Lager                coin Münze                    score Punkte
+#   win gewinnen, the key Sieg clear spires räumen           columns Säulen
+#   leader Anführer            counter Schalter              line Linie, of panels and to wait behind
+#   the field Acker, never Feld: that is a tile              main building Zentrale
 #
-# The player is `du`. The sides are names without an article: Blau, Rang 2 von Blau.
+# The pictures: units and buildings `fressen` energy, panels `füttern` drills and `machen` units `satt`,
+# a unit without energy `erlischt`.
+# Two words: the planet once more is `Von vorn`, the skill is `Doppelzug`, its key `Nochmal ziehen`.
+# Harvest is `Abbau`, not crops. Crossing is `Sprung`. Sharp is `Schläue`, `schlau`: how cleverly rivals play.
+#
+# Who says what: the interface, Ring and Hood say `du` to the player. Ring and Hood say `du` to each other.
+# Hood says `du` to everybody, at a counter too. Officer, Lady and Commander say `Sie` to all, and Ring says `Sie` to them.
+# The Commander to his soldier: a bare infinitive, `Aufschreiben.` The Machine speaks to nobody: no `ich`, no `du`.
+# The player has no gender: `jemand anders`, never `der` or `die`.
+# The sides are names without an article: `Blau`, `Rang 2 von Blau`.
 
 list.commas: {text}, {next}
 list.last: {list} und {last}
@@ -31,7 +48,7 @@ whose.green: Grün
 whose.blue: Blau
 
 thing.land: Land
-thing.spires: Felsen
+thing.spires: Zacken
 thing.base: Basis
 thing.panels: Paneele
 thing.drill: Bohrer
@@ -50,7 +67,7 @@ key.map: Karte
 key.go-on: Spielen
 key.next-line: Weiter
 key.next-planet: Weiter
-key.again: Nochmal
+key.again: Von vorn
 key.easier: Leicht +{ore}
 key.hard: Schwer
 key.language: Sprache
@@ -65,7 +82,7 @@ key.next-page: Nächste
 key.find: Suchen
 key.size: Größe
 key.rivals: Gegner
-key.sharp: Stärke
+key.sharp: Schläue
 key.new: Neu
 key.unit: Einheit
 key.rank-up: Befördern
@@ -76,7 +93,7 @@ key.high-tower: Hoch~turm
 key.rank: Rang {rank}
 key.base: Basis
 key.build: Bauen
-key.move-again: Nochmal
+key.move-again: Nochmal ziehen
 key.skills: Techniken
 key.learn: Lernen
 key.sound: Ton
@@ -99,7 +116,7 @@ name.panels: Paneele
 name.drill: Bohrer
 name.tower: Turm
 name.high-tower: Hochturm
-# Freie Felsen, freie Basis, freie Paneele. The others have another ending.
+# Freie Zacken, freie Basis, freie Paneele. The others have another ending.
 name.free thing=land: Freies {thing}
 name.free thing=drill: Freier {thing}
 name.free thing=tower: Freier {thing}
@@ -108,7 +125,7 @@ name.free: Freie {thing}
 name.theirs: {side}, {thing}
 
 takes.land: Land
-takes.spires: Felsen
+takes.spires: Zacken
 takes.panels: Paneele
 takes.rank-1: Rang 1
 takes.drills: Bohrer
@@ -147,8 +164,8 @@ yours.far units=1: Deine ist zu weit weg.
 water.name: Wasser
 water.text: Hier geht niemand.
 water.crossing: Mit Sprung kommst du über ein Feld.
-spires.name: Felsen
-spires.text: Geben nichts und breiten sich aus. Geh hinein, dann sind sie weg.
+spires.name: Zacken
+spires.text: Geben nichts und wuchern. Geh hinein, dann sind sie weg.
 land.name: Leeres Land
 land.gives: Gibt 1 Energie pro Zug.
 land.walk: Hier gehen deine Einheiten.
@@ -156,7 +173,7 @@ land.tower: Ein Turm bewacht das Land daneben.
 
 base.gives-both: Gibt 1 Erz und 1 Energie pro Zug.
 base.gives-ore: Gibt 1 Erz pro Zug.
-base.seat: Von hier führst du dein Land.
+base.seat: Das Herz deines Landes.
 base.units: Von hier kommen Einheiten.
 base.new-unit: Eine neue Einheit zieht auf deinem Land noch, auf neuem Land erst nächsten Zug.
 panels.text: Geben 2 Energie pro Zug.
@@ -191,9 +208,9 @@ starves.text units=one: {units} Einheit erlischt am Ende dieses Zugs.
 starves.text: {units} Einheiten erlöschen am Ende dieses Zugs.
 wins.name: {side}: noch {turns} Züge
 wins.name turns=1: {side}: noch {turns} Zug
-wins.text: Dann siegen sie. Nimm mehr Land, als sie zurückholen können.
-can-win.name: Du kannst siegen
-can-win.text: Siege jetzt, oder spiel weiter, bis dir der ganze Planet gehört.
+wins.text: Dann gewinnen sie. Nimm mehr Land, als sie zurückholen können.
+can-win.name: Du kannst gewinnen
+can-win.text: Gewinne jetzt, oder spiel weiter, bis dir der ganze Planet gehört.
 hold.name: Genug Land
 hold.text turns=one: Halte es noch {turns} Zug, dann gewinnst du.
 hold.text: Halte es noch {turns} Züge, dann gewinnst du.
@@ -281,7 +298,7 @@ lesson.panels: Sie geben 2 Energie pro Zug. Bau sie auf leeres Land.
 lesson.drill: Er macht aus 3 Energie 2 Erz pro Zug. Bau ihn auf leeres Land.
 lesson.tower: Er stoppt Rang 1 und 2, hier und daneben.
 lesson.high-tower: Stock einen Turm auf. Er hält alle auf, für 3 Energie pro Zug.
-lesson.harvest: Felsen bringen 2 Erz. Schick eine Einheit hin.
+lesson.harvest: Zacken bringen 2 Erz. Schick eine Einheit hin.
 lesson.crossing: Einheiten springen über ein Feld Wasser. Versuch es drüben.
 lesson.again: Eine Einheit, die fertig ist, zieht für 3 Energie noch einmal.
 lesson.deep-drill: Deine Bohrer geben 3 Erz statt 2. Beende den Zug.
@@ -292,9 +309,9 @@ skill.rank-2: Rang 2
 skill.rank-3: Rang 3
 skill.panels: Paneele
 skill.crossing: Sprung
-skill.again: Nochmal
+skill.again: Doppel~zug
 skill.drill: Bohrer
-skill.harvest: Ernte
+skill.harvest: Abbau
 skill.deep-drill: Tief~bohrer
 skill.tower: Turm
 skill.high-tower: Hoch~turm
@@ -304,7 +321,7 @@ skill-text.panels: Bau Paneele. Sie geben 2 Energie pro Zug.
 skill-text.crossing: Einheiten springen über ein Feld Wasser.
 skill-text.again: Eine Einheit zieht für 3 Energie noch einmal.
 skill-text.drill: Bau Bohrer. Sie machen aus 3 Energie 2 Erz.
-skill-text.harvest: Felsen räumen bringt 2 Erz.
+skill-text.harvest: Zacken räumen bringt 2 Erz.
 skill-text.deep-drill: Jeder Bohrer gibt 3 Erz statt 2.
 skill-text.tower: Stoppt Rang 1 und 2, auf seinem Feld und daneben.
 skill-text.high-tower: Stock einen Turm auf. Mit Energie hält er alle auf.
@@ -316,11 +333,11 @@ skill.win-planet: Gewinne dafür: {planet}.
 gift.free: Frei
 gift.size-6: Größe 6
 gift.rivals-3: 3 Gegner
-gift.sharp: Stark
+gift.sharp: Schlau
 gift-text.free: Planeten ohne Namen.
 gift-text.size-6: Größe 6 im freien Spiel.
 gift-text.rivals-3: Ein dritter Gegner im freien Spiel.
-gift-text.sharp: Die stärksten Gegner im freien Spiel.
+gift-text.sharp: Die schlausten Gegner im freien Spiel.
 
 # THE END of a match
 end.name: {planet}|gehört {side}
@@ -369,7 +386,7 @@ free.planet: Planet {number}
 free.number: Diese Nummer ist immer dieser Planet.
 free.size: Zuerst seine Größe.
 free.rivals: Dann, wie viele Gegner.
-free.sharp: Dann, wie stark sie sind.
+free.sharp: Dann, wie schlau sie sind.
 free.digits: Dann vier beliebige Ziffern.
 
 # THE GUIDE
@@ -390,7 +407,7 @@ guide.energy: Ein leeres Feld gibt 1, Paneele geben 2. Einheiten fressen 1 oder 
 guide.skills: Ein gewonnener Planet gibt dir eine Technik, für immer. In einer Partie lernst du sie für Erz. Mit jeder wird die nächste teurer.
 guide.bases: Rang 2 kann eine Basis nehmen. Land ohne Basis gründet eine neue, wo keine Einheit steht. Geht das nicht, ist alles verloren, auch die Einheiten.
 guide.towers: Ein Turm bewacht sein Feld und deine Felder daneben: Rang 1 und 2 bleiben draußen. Ein Hochturm hält alle auf, für 3 Energie pro Zug. Ohne Energie hilft er nichts.
-guide.win: Halte Land bis zum Strich, meist 3 Züge lang, oder nimm alle Basen der Gegner. Dann siege oder spiel weiter. Du verlierst ohne Basis, oder wenn ein Gegner siegt.
+guide.win: Halte Land bis zum Strich, meist 3 Züge lang, oder nimm alle Basen der Gegner. Dann gewinne oder spiel weiter. Du verlierst ohne Basis, oder wenn ein Gegner gewinnt.
 
 # WHO SPEAKS
 who.ring: Ring
@@ -475,7 +492,7 @@ said.page-before: Vorige Seite
 said.next-page: Nächste Seite
 said.size: Größe {size}
 said.rivals: Gegner {rivals}
-said.sharp: Stärke {sharp}
+said.sharp: Schläue {sharp}
 said.number: Nummer {number}
 
 # The web page
