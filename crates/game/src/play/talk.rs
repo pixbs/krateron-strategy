@@ -16,6 +16,7 @@ use crate::match_::{Match, PLAYER, find};
 use crate::place::{Frame, Place, Shared};
 use crate::scenes::Scene;
 use crate::sound::Sound;
+use crate::words::word;
 use crate::{Control, Input, Key, Output};
 
 /// Half as wide as a base: so far from him and his sheet it stands free.
@@ -198,7 +199,7 @@ impl Talk {
 
     /// `Game::said`, behind what the match says.
     pub fn said(&self) -> Option<String> {
-        self.says().map(|say| format!("{}: {}", figure::name(say.who), say.words))
+        self.says().map(|say| word!("said.speaks", who = figure::name(say.who), words = say.words.as_str()))
     }
 }
 

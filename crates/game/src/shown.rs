@@ -22,6 +22,7 @@ use crate::play::signs;
 use crate::play::skills::drawing;
 use crate::play::stage::{Room, Stage};
 use crate::scenes::Scene;
+use crate::words::word;
 use crate::{Control, Input};
 
 /// Seconds for a command, and how long all stands still before the first one and after the last: together 1.6.
@@ -540,8 +541,8 @@ impl Shown {
         {
             // By its name too: two bars alone are read as a pause.
             let needs = match rank {
-                Some(rank) => (format!("Rank {}", rank as u8), signs::rank(rank)),
-                None => ("Nobody".into(), "high-tower"),
+                Some(rank) => (word!("name.rank", rank = rank as u8), signs::rank(rank)),
+                None => (word!("guarded.nobody").into(), "high-tower"),
             };
             plate(picture, &[needs], [x, y + HIGH / 2 - hop(EDGE)]);
         }

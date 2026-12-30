@@ -7,6 +7,7 @@ use rules::{Figure, Mood, Say};
 use super::hud::Zones;
 use super::sheet::{Sheet, draw_skip};
 use crate::Output;
+use crate::words::word;
 
 /// Milliseconds until a new one has come in from his side, and from how far.
 const COMES: f64 = 280.0;
@@ -22,13 +23,13 @@ const REACH: i32 = 176;
 /// The name on the sheet, and the drawing. Without one the sheet is there alone.
 fn known(who: Figure) -> (&'static str, Option<Who>) {
     match who {
-        Figure::Ring => ("Ring", Some(Who::Ring)),
-        Figure::Hood => ("Hood", Some(Who::Hood)),
-        Figure::Machine => ("Machine", Some(Who::Lid)),
-        Figure::Officer => ("Officer", Some(Who::Cap)),
-        Figure::Ticket => ("Officer", Some(Who::Ticket)),
-        Figure::Lady => ("Lady", Some(Who::Harp)),
-        Figure::Commander => ("Commander", Some(Who::Hat)),
+        Figure::Ring => (word!("who.ring"), Some(Who::Ring)),
+        Figure::Hood => (word!("who.hood"), Some(Who::Hood)),
+        Figure::Machine => (word!("who.machine"), Some(Who::Lid)),
+        Figure::Officer => (word!("who.officer"), Some(Who::Cap)),
+        Figure::Ticket => (word!("who.ticket"), Some(Who::Ticket)),
+        Figure::Lady => (word!("who.lady"), Some(Who::Harp)),
+        Figure::Commander => (word!("who.commander"), Some(Who::Hat)),
     }
 }
 

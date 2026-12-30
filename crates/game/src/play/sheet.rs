@@ -9,6 +9,7 @@ use rules::Say;
 use super::hud::{Zones, pause};
 use crate::Control;
 use crate::place::{Main, Row, places};
+use crate::words::word;
 
 /// Between the words and the left edge.
 const LEFT: i32 = 16;
@@ -53,7 +54,14 @@ impl<'a> Sheet<'a> {
         let (x, letters, size) =
             (x + width / 2, if self.upright { 18 } else { 9 }, if self.upright { 1.0 } else { 0.8 });
         let word = y + height - letters;
-        text::centred(picture, if last { "Play" } else { "Next" }, x, word, self.upright, Tone::Night);
+        text::centred(
+            picture,
+            if last { word!("key.go-on") } else { word!("key.next-line") },
+            x,
+            word,
+            self.upright,
+            Tone::Night,
+        );
         let radius = (17.0 + motion::beat(ms)) * size;
         let y = word - 4 - radius.round() as i32;
         shape::star(picture, [x, y], radius * 0.6, true, Tone::Shade);
@@ -77,8 +85,8 @@ pub(super) fn is_skip(zones: &Zones, (x, y): (i32, i32)) -> bool {
 /// What can be pressed while the first of these is said.
 pub(super) fn controls(zones: &Zones, says: &[Say]) -> Vec<Control> {
     let control = |name: &str, place| Control { name: name.into(), place, on: true };
-    let on = says.first().map(|say| control("Go on", Sheet::new(zones, &say.words).star));
-    on.into_iter().chain((says.len() > 1).then(|| control("Skip", skip(zones)))).collect()
+    let on = says.first().map(|say| control(word!("said.go-on"), Sheet::new(zones, &say.words).star));
+    on.into_iter().chain((says.len() > 1).then(|| control(word!("said.skip"), skip(zones)))).collect()
 }
 
 pub(super) fn draw_skip(picture: &mut Picture, zones: &Zones) {

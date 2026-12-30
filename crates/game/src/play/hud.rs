@@ -21,8 +21,8 @@ use super::{Play, skills};
 use crate::match_::{Match, PLAYER, knows_energy};
 use crate::place::{Main, Places, Row, THINGS, places};
 use crate::scenes::Scene;
-use crate::words::word;
-use crate::{Control, Input, Screen};
+use crate::words::{Named, named, word};
+use crate::{Control, Input, Screen, controls};
 
 /// Where things stand: `docs/interface.md`, "Zones". In pixels of the picture.
 #[derive(Clone, Copy, Debug)]
@@ -288,7 +288,7 @@ impl View<'_> {
             Err(Refusal::LacksEnergy { price, .. }) => (Look::Dear, price),
             Err(_) => return None,
         };
-        let stand = Stand::new("twice", "Move again", Press::Again(at));
+        let stand = Stand::new("twice", word!("key.move-again"), Press::Again(at));
         Some(Stand { form: Form::Energy(price), look, ..stand })
     }
 
@@ -297,18 +297,19 @@ impl View<'_> {
         let holding = self.game.answers().holding(at)?;
         let price = holding.prices.iter().find(|(known, _)| *known == what)?.1;
         let (now, _) = self.stock()?;
-        let (sign, word, name) = match what {
-            Purchase::Unit => ("key-rank-1", "Unit", "Unit"),
-            Purchase::Rank2 => ("key-rank-2", "Rank 2", "Rank up"),
-            Purchase::Rank3 => ("key-rank-3", "Rank 3", "Rank up"),
-            Purchase::Panels => ("panels", "Panels", "Panels"),
-            Purchase::Drill => ("drill", "Drill", "Drill"),
-            Purchase::Tower => ("tower", "Tower", "Tower"),
-            Purchase::High => ("high-tower", "High tower", "High tower"),
+        let name = controls::thing(what).text;
+        let (sign, word) = match what {
+            Purchase::Unit => ("key-rank-1", name.to_owned()),
+            Purchase::Rank2 => ("key-rank-2", word!("key.rank", rank = 2)),
+            Purchase::Rank3 => ("key-rank-3", word!("key.rank", rank = 3)),
+            Purchase::Panels => ("panels", name.into()),
+            Purchase::Drill => ("drill", name.into()),
+            Purchase::Tower => ("tower", name.into()),
+            Purchase::High => ("high-tower", name.into()),
         };
         let look = if now.ore < price { Look::Dear } else { Look::Ready };
         let stand = Stand::new(sign, name, Press::Buy(what));
-        Some(Stand { word: word.into(), form: Form::Price(price), look, ..stand })
+        Some(Stand { word, form: Form::Price(price), look, ..stand })
     }
 
     /// What the chosen tile sells, or what a unit can get.
@@ -338,21 +339,24 @@ impl View<'_> {
     fn things(&self, most: usize) -> Vec<Stand> {
         let useful = &self.game.answers().useful;
         let rank = |at: &TileId| {
-            let (sign, word) = match self.game.state().tiles[*at].unit.map(|unit| unit.rank) {
-                Some(Rank::Three) => ("key-rank-3", "Rank 3"),
-                Some(Rank::Two) => ("key-rank-2", "Rank 2"),
-                _ => ("key-rank-1", "Rank 1"),
+            let rank = self.game.state().tiles[*at].unit.map_or(Rank::One, |unit| unit.rank);
+            let sign = match rank {
+                Rank::Three => "key-rank-3",
+                Rank::Two => "key-rank-2",
+                Rank::One => "key-rank-1",
             };
-            Stand::thing(sign, word, "Unit", Press::Go(*at))
+            let word = word!("key.rank", rank = rank as u8);
+            Stand::thing(sign, word, word!("key.unit"), Press::Go(*at))
         };
         // Each base has a store of its own: with more than one the ore tells them apart.
         let many = useful.bases.len() > 1;
         let base = |at: &TileId| {
-            let stand = Stand::thing("base", "Base", "Base", Press::Go(*at));
+            let stand = Stand::thing("base", word!("key.base"), word!("key.base"), Press::Go(*at));
             let ore = self.game.state().stores.get(at).filter(|_| many).map(|store| store.ore);
             Stand { form: ore.map_or(stand.form, Form::Holds), ..stand }
         };
-        let land = |at: &TileId| Stand::thing("panels", "Build", "Build", Press::Go(*at));
+        let land =
+            |at: &TileId| Stand::thing("panels", word!("key.build"), word!("key.build"), Press::Go(*at));
         let mut row: Vec<Stand> = useful.units.iter().map(rank).collect();
         row.extend(useful.bases.iter().map(base));
         row.extend(useful.land.iter().map(land));
@@ -367,7 +371,8 @@ impl View<'_> {
             row.insert(known.unwrap_or(row.len()).min(most - 1), lead);
         }
         row.truncate(most);
-        row.extend(skills.then(|| Stand::thing("skills", "Skills", "Skills", Press::Skills)));
+        let word = word!("key.skills");
+        row.extend(skills.then(|| Stand::thing("skills", word, word, Press::Skills)));
         row
     }
 
@@ -423,14 +428,14 @@ impl View<'_> {
             return Keys::default();
         }
         if !self.own_turn() {
-            return Keys { main: vec![Stand::star("Faster", Press::Faster)], ..Keys::default() };
+            return Keys { main: vec![Stand::star(word!("key.faster"), Press::Faster)], ..Keys::default() };
         }
         let mut row = match self.own() {
             Some(chosen) => self.purchases(chosen),
             None => self.placed(THINGS[usize::from(zones.upright)] as usize),
         };
         let wins = self.game.answers().forecast.wins;
-        let win = wins.then(|| Stand { look: Look::Next, ..Stand::new("win", "Win", Press::Win) });
+        let win = wins.then(|| Stand { look: Look::Next, ..Stand::new("win", word!("key.win"), Press::Win) });
         let look = if !wins && self.is_done() { Look::Next } else { Look::Ready };
         if !wins && look == Look::Ready {
             let leads =
@@ -439,8 +444,8 @@ impl View<'_> {
         }
         let end = Stand { look, ..Stand::star(word!("key.end"), Press::End) };
         let left = match self.chosen {
-            Some(_) => Some(Stand::new("close", "Close", Press::Close)),
-            None => self.game.can_undo().then(|| Stand::new("undo", "Undo", Press::Undo)),
+            Some(_) => Some(Stand::new("close", word!("key.close"), Press::Close)),
+            None => self.game.can_undo().then(|| Stand::new("undo", word!("key.undo"), Press::Undo)),
         };
         Keys { main: left.into_iter().chain([end]).collect(), win, row }
     }
@@ -540,7 +545,7 @@ impl View<'_> {
 
     /// What the level has taught of the store: spoken names and numbers.
     /// `comes`: ore that is still on its way to a base.
-    fn stocks(&self, zones: &Zones, comes: Option<(TileId, i32)>) -> Vec<(&'static str, Stock)> {
+    fn stocks(&self, zones: &Zones, comes: Option<(TileId, i32)>) -> Vec<(Named, Stock)> {
         let Some((now, next)) = self.stock().filter(|_| self.runs()) else { return Vec::new() };
         let ore = Stock { sign: zones.sign("ore"), broken: None, now: now.ore, next: next.ore };
         let energy = Stock {
@@ -554,17 +559,17 @@ impl View<'_> {
         let mut stocks = Vec::new();
         let state = self.game.state();
         if !state.allow.is_empty() || !learnable(state, PLAYER).is_empty() {
-            stocks.push(("Ore", ore));
+            stocks.push((named!("stock.ore"), ore));
         }
         if knows_energy(self.game.state()) {
-            stocks.push(("Energy", energy));
+            stocks.push((named!("stock.energy"), energy));
         }
         stocks
     }
 }
 
 /// Draws the store and gives its place.
-fn draw_store(picture: &mut Picture, zones: &Zones, stocks: &[(&str, Stock)]) -> Place {
+fn draw_store(picture: &mut Picture, zones: &Zones, stocks: &[(Named, Stock)]) -> Place {
     let stocks: Vec<Stock> = stocks.iter().map(|(_, stock)| *stock).collect();
     store(picture, 10, zones.store(), zones.big, &stocks)
 }
@@ -734,7 +739,7 @@ impl Hud {
         let flag = sprite(Sheet::SignsBig, "win");
         let ink = Paint { ink: Some(Tone::Night), ..Paint::default() };
         flag.draw(picture, x - flag.width / 2, y - 8 - flag.height / 2, ink);
-        text::centred(picture, "Win", x, y + 7, false, Tone::Night);
+        text::centred(picture, word!("key.win"), x, y + 7, false, Tone::Night);
     }
 
     /// The key that has just refused a tap.
@@ -826,14 +831,15 @@ impl Hud {
         let mut controls: Vec<Control> = keys.map(control).collect();
         if view.runs() {
             let place = finger(pause(zones), zones.points);
-            controls.push(Control { name: "Pause".into(), place, on: true });
+            controls.push(Control { name: word!("said.pause").into(), place, on: true });
         }
         let stocks = view.stocks(zones, self.comes);
         let mut left = 10;
         for (i, (name, Stock { now, next, .. })) in stocks.iter().enumerate() {
             let [x, y, width, height] = draw_store(&mut zones.floor(), zones, &stocks[..=i]);
             let place = [left, y, x + width - left, height];
-            controls.push(Control { name: format!("{name} {now} {}", signed(*next)), place, on: false });
+            let name = word!("said.stock", what = *name, now = *now, next = signed(*next));
+            controls.push(Control { name, place, on: false });
             left = x + width;
         }
         controls

@@ -19,6 +19,7 @@ use crate::place::Shared;
 use crate::save::Save;
 use crate::scenes::Scene;
 use crate::shown::Shown;
+use crate::words::word;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(crate) enum Lesson {
@@ -67,23 +68,26 @@ impl Lesson {
 
     pub fn words(self) -> Words {
         let (name, text) = match self {
-            Lesson::Land => ("Land", "A unit takes one tile a turn. Tap it, then a bright tile."),
-            Lesson::Unit => ("Unit", "Your base sells units for ore. Each one takes a tile a turn."),
-            Lesson::Energy => ("Energy", "Units eat it, land gives it. Take land, or a unit goes dark."),
-            Lesson::Skills => ("Skills", "Pay ore to learn one. It lasts for this planet."),
-            Lesson::Bases => ("Bases", "Rank 2 walks into a base. A quarter of its ore is yours."),
-            Lesson::Skill(skill) => match skill {
-                Skill::Rank2 => ("Rank 2", "Raise a unit. It takes rank 1, drills and bases."),
-                Skill::Rank3 => ("Rank 3", "Raise a rank 2. It takes everything, and eats 1 ore a turn."),
-                Skill::Panels => ("Panels", "They give 2 energy a turn. Build one on empty land."),
-                Skill::Drill => ("Drill", "It turns 3 energy into 2 ore a turn. Build one on empty land."),
-                Skill::Tower => ("Tower", "It keeps rank 1 and 2 out, here and beside it."),
-                Skill::High => ("High tower", "Raise a tower. It stops all, for 3 energy a turn."),
-                Skill::Harvest => ("Harvest", "Spires pay 2 ore. Send a unit there."),
-                Skill::Crossing => ("Crossing", "Units step over one tile of water. Try the far side."),
-                Skill::Again => ("Again", "A unit that is done moves once more for 3 energy."),
-                Skill::Deep => ("Deep drill", "Your drills give 3 ore instead of 2. End the turn."),
-            },
+            Lesson::Land => (word!("lesson-name.land"), word!("lesson.land")),
+            Lesson::Unit => (word!("lesson-name.unit"), word!("lesson.unit")),
+            Lesson::Energy => (word!("lesson-name.energy"), word!("lesson.energy")),
+            Lesson::Skills => (word!("lesson-name.skills"), word!("lesson.skills")),
+            Lesson::Bases => (word!("lesson-name.bases"), word!("lesson.bases")),
+            Lesson::Skill(skill) => {
+                let text = match skill {
+                    Skill::Rank2 => word!("lesson.rank-2"),
+                    Skill::Rank3 => word!("lesson.rank-3"),
+                    Skill::Panels => word!("lesson.panels"),
+                    Skill::Drill => word!("lesson.drill"),
+                    Skill::Tower => word!("lesson.tower"),
+                    Skill::High => word!("lesson.high-tower"),
+                    Skill::Harvest => word!("lesson.harvest"),
+                    Skill::Crossing => word!("lesson.crossing"),
+                    Skill::Again => word!("lesson.again"),
+                    Skill::Deep => word!("lesson.deep-drill"),
+                };
+                (skills::name(skill).text, text)
+            }
         };
         Words::new(name, text)
     }

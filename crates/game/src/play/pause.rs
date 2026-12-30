@@ -14,6 +14,7 @@ use crate::match_::{Match, find};
 use crate::place::{Frame, Go, Main, Place, Row, Shared, places};
 use crate::save::Settings;
 use crate::scenes::Scene;
+use crate::words::{named, word};
 use crate::{Control, Input, Key, Sound, map};
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -110,21 +111,21 @@ impl Pause {
     fn key(&self, item: Item, shared: &Shared) -> Cap<'static> {
         let settings = &shared.save.settings;
         let (sign, word, on) = match item {
-            Item::Play if self.map => ("", "Map", true),
-            Item::Play => ("", "Play", true),
-            Item::Map => ("map", "Map", true),
-            Item::Again => ("again", "Again", true),
-            Item::Guide => ("guide", "Guide", true),
-            Item::Sound if settings.sound => ("sound", "Sound", true),
-            Item::Sound => ("sound-off", "Sound", false),
-            Item::Music if settings.music => ("music", "Music", true),
-            Item::Music => ("music-off", "Music", false),
-            Item::Motion if shared.motion() => ("motion", "Motion", true),
-            Item::Motion => ("motion-off", "Motion", false),
+            Item::Play if self.map => ("", word!("key.map"), true),
+            Item::Play => ("", word!("key.go-on"), true),
+            Item::Map => ("map", word!("key.map"), true),
+            Item::Again => ("again", word!("key.again"), true),
+            Item::Guide => ("guide", word!("key.guide"), true),
+            Item::Sound if settings.sound => ("sound", word!("key.sound"), true),
+            Item::Sound => ("sound-off", word!("key.sound"), false),
+            Item::Music if settings.music => ("music", word!("key.music"), true),
+            Item::Music => ("music-off", word!("key.music"), false),
+            Item::Motion if shared.motion() => ("motion", word!("key.motion"), true),
+            Item::Motion => ("motion-off", word!("key.motion"), false),
             Item::Rival => match settings.rival {
-                ..=1 => ("fast-1", "Speed 1", true),
-                2 => ("fast-2", "Speed 2", true),
-                3.. => ("fast-3", "Speed 3", true),
+                ..=1 => ("fast-1", word!("key.speed-1"), true),
+                2 => ("fast-2", word!("key.speed-2"), true),
+                3.. => ("fast-3", word!("key.speed-3"), true),
             },
         };
         let (form, state) = match item {
@@ -137,11 +138,13 @@ impl Pause {
     /// For people who do not see whether it is off.
     fn name(&self, item: Item, shared: &Shared) -> String {
         let Cap { word, state, .. } = self.key(item, shared);
-        match item {
-            Item::Sound | Item::Music | Item::Motion if state == Look::Dear => format!("{word} off"),
-            Item::Sound | Item::Music | Item::Motion => format!("{word} on"),
-            _ => word.into(),
-        }
+        let what = match item {
+            Item::Sound => named!("key.sound"),
+            Item::Music => named!("key.music"),
+            Item::Motion => named!("key.motion"),
+            _ => return word.into(),
+        };
+        if state == Look::Dear { word!("said.off", what = what) } else { word!("said.on", what = what) }
     }
 
     /// Each key with its place, and the place of a plate with these words.

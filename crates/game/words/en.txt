@@ -32,6 +32,27 @@ thing.unit: unit
 
 # KEYS. A word has room for about 10 letters.
 key.end: End turn
+# While a rival moves: he goes on faster.
+key.faster: Faster
+key.win: Win
+key.close: Close
+key.undo: Undo
+key.back: Back
+# To the map of the planets.
+key.map: Map
+# From the pause back to the match, and the last tap of a talk.
+key.go-on: Play
+# The next sentence of a talk.
+key.next-line: Next
+# Another planet of free play, after a win.
+key.next-planet: Next
+# The same planet from the start. With {ore} more ore, or with sharper rivals.
+key.again: Again
+key.easier: Easier +{ore}
+key.hard: Hard
+key.guide: Guide
+# After the last win of all: the name of the game, to its title.
+key.title: Krateron
 # What can be bought.
 key.unit: Unit
 key.rank-up: Rank up
@@ -39,6 +60,22 @@ key.panels: Panels
 key.drill: Drill
 key.tower: Tower
 key.high-tower: High tower
+key.rank: Rank {rank}
+key.base: Base
+# Leads to a tile where something can be built.
+key.build: Build
+key.move-again: Move again
+key.skills: Skills
+key.learn: Learn
+# On the pause.
+key.sound: Sound
+key.music: Music
+# Whether pictures move.
+key.motion: Motion
+# How fast the rivals move.
+key.speed-1: Speed 1
+key.speed-2: Speed 2
+key.speed-3: Speed 3
 
 # PLATE above the keys: a name, and under it what is good to know, three rows of about 30 letters.
 # Names of things and units.
@@ -132,6 +169,8 @@ guarded.tower: A tower stands beside it.
 guarded.high-tower: A high tower stands beside it.
 guarded.needs: Needs rank {rank}.
 guarded.never: Nobody gets in while it has energy.
+# On a small plate over a tile that no unit can enter.
+guarded.nobody: Nobody
 missed.name: Not there
 missed.text: Nothing was bought.
 dear.name: Too dear
@@ -226,6 +265,110 @@ since.dark: Your unit had no energy.
 since.cut-off: Your unit was cut off, with no room for a base.
 since.land: It was yours a turn ago.
 
+# LESSONS: a plate with a small scene. A name, and four rows of about 22 letters.
+lesson-name.land: Land
+lesson-name.unit: Unit
+lesson-name.energy: Energy
+lesson-name.skills: Skills
+lesson-name.bases: Bases
+lesson.land: A unit takes one tile a turn. Tap it, then a bright tile.
+lesson.unit: Your base sells units for ore. Each one takes a tile a turn.
+lesson.energy: Units eat it, land gives it. Take land, or a unit goes dark.
+lesson.skills: Pay ore to learn one. It lasts for this planet.
+lesson.bases: Rank 2 walks into a base. A quarter of its ore is yours.
+# Those of the skills have their names, `skill.rank-2`.
+lesson.rank-2: Raise a unit. It takes rank 1, drills and bases.
+lesson.rank-3: Raise a rank 2. It takes everything, and eats 1 ore a turn.
+lesson.panels: They give 2 energy a turn. Build one on empty land.
+lesson.drill: It turns 3 energy into 2 ore a turn. Build one on empty land.
+lesson.tower: It keeps rank 1 and 2 out, here and beside it.
+lesson.high-tower: Raise a tower. It stops all, for 3 energy a turn.
+lesson.harvest: Spires pay 2 ore. Send a unit there.
+lesson.crossing: Units step over one tile of water. Try the far side.
+lesson.again: A unit that is done moves once more for 3 energy.
+lesson.deep-drill: Your drills give 3 ore instead of 2. End the turn.
+
+# SKILLS: their screen, the map, the guide and the receipt after a win. A name, and what it does.
+skills.title: Skills
+skill.rank-2: Rank 2
+skill.rank-3: Rank 3
+skill.panels: Panels
+skill.crossing: Crossing
+skill.again: Again
+skill.drill: Drill
+skill.harvest: Harvest
+skill.deep-drill: Deep drill
+skill.tower: Tower
+skill.high-tower: High tower
+skill-text.rank-2: Raise a unit. It takes rank 1, drills and bases.
+skill-text.rank-3: It takes everything, and eats 1 ore a turn.
+skill-text.panels: Build panels. They give 2 energy a turn.
+skill-text.crossing: Units step over one tile of water.
+skill-text.again: A unit moves once more for 3 energy.
+skill-text.drill: Build drills. They turn 3 energy into 2 ore.
+skill-text.harvest: Clearing spires pays 2 ore.
+skill-text.deep-drill: Each drill gives 3 ore instead of 2.
+skill-text.tower: Stops rank 1 and 2, on its tile and beside it.
+skill-text.high-tower: Raise a tower. It stops all, while you have energy.
+# Under them: why it cannot be learnt now.
+skill.learnt: Learnt.
+skill.you-have: You have {ore}.
+skill.learn-first: Learn {skill} first.
+skill.win-planet: Win {planet} to get it.
+
+# What a planet gives besides skills: more choice in free play.
+gift.free: Free
+gift.size-6: Size 6
+gift.rivals-3: 3 rivals
+gift.sharp: Sharp
+gift-text.free: Planets without a name.
+gift-text.size-6: Size 6 in free play.
+gift-text.rivals-3: A third rival in free play.
+gift-text.sharp: The sharpest rivals in free play.
+
+# THE END of a match, on a receipt. The first row is big: | is where it breaks if the name is long.
+# {planet} is a name, {side} who has won.
+end.name: {planet}|is {side}
+end.name side=red: {planet}|is yours
+# What was counted, one row each, about 24 letters. {par}: a good number of turns.
+end.turns: Turns
+end.units-lost: Units lost
+end.bases-lost: Bases lost
+end.turns-of: Turns {turns}, good is {par}
+end.units-lost-of: Units lost {units}
+end.bases-lost-of: Bases lost {bases}
+end.score: Score
+end.coins: {coins} coins
+end.coins coins=1: Coin
+end.of-all: {now} of {all}
+end.opens: {galaxy} is open.
+end.open-more: {galaxies} galaxies are open
+end.open-names: {names}.
+# What would have given a better score.
+end.more-turns: In {turns} turns it is worth more.
+end.more-bases: With no base lost it is worth more.
+end.more-units: With no unit lost it is worth more.
+# Lost: why.
+end.held: {side} held {wanted} of {land} tiles for {turns} turns.
+end.held turns=1: {side} held {wanted} of {land} tiles.
+end.last-base: Turn {turn}: rank {rank} took your last base.|No free tile was left for a new one.
+# And what to do better.
+advice.starved: Your units starved. Count the energy before you buy.
+advice.base: They came past rank 1. Keep a rank 2 beside the base, or strike first.
+advice.units: They had more units. Each one takes a tile a turn.
+advice.ore: You kept your ore. In the store it does nothing.
+advice.faster: They were faster. Look at the whole planet and take the empty side first.
+
+# WHO SPEAKS, over his words.
+who.ring: Ring
+who.hood: Hood
+who.machine: Machine
+who.officer: Officer
+# The officer at counter 1 and counter 2, another figure. docs/story.md says who they are.
+who.ticket: Officer
+who.lady: Lady
+who.commander: Commander
+
 # SCREEN READER. Never seen, only heard, for people who play without seeing. Room for as much as is needed.
 # A tile: what stands there, whose it is, what can be done. "unit, rank 1, can move", "base, blue, can be taken".
 said.unit: unit, rank {rank}
@@ -268,3 +411,27 @@ said.goal-energy: Goal: {wanted} energy more in one turn
 said.can-win: You can win
 # A skill that a rival has learnt.
 said.has-it: {side} has it
+# A skill in words: "Drill, 11 ore, can be learnt, blue has it".
+said.costs: {ore} ore
+said.learnt: learnt
+said.can-learn: can be learnt
+said.too-dear: too dear
+said.needs-before: needs the skill before
+said.not-found: not found
+# The store: what there is, and how much comes or goes with the turn. "Ore 5 +2".
+said.stock: {what} {now} {next}
+stock.ore: Ore
+stock.energy: Energy
+# Signs and keys.
+said.pause: Pause
+said.on: {what} on
+said.off: {what} off
+said.go-on: Go on
+said.skip: Skip
+said.easier: Easier, ore +{ore}
+said.hard-coin: Hard, coin +1
+said.another-planet: Another planet
+# A talk and the receipt.
+said.speaks: {who}: {words}
+said.count: {what}: {less}.
+said.score: Score {score}.

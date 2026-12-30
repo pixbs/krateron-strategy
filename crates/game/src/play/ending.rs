@@ -11,8 +11,8 @@ use rules::{Command, Cover, FREE, Figure, Goal, Level, Mood, Say, Side, Skill, S
 
 use super::figure::{self, Turns};
 use super::hud::Zones;
-use super::sheet;
 use super::stage::{Room, Stage};
+use super::{line, sheet, skills};
 use crate::ball;
 use crate::match_::{EASIER, Match, PLAYER, begin, find, played};
 use crate::place::{Frame, Go, Main, Place, Row, Shared, places};
@@ -20,7 +20,8 @@ use crate::save::Win;
 use crate::scenes::Scene;
 use crate::score::Score;
 use crate::sound::Sound;
-use crate::{Control, Input, Key};
+use crate::words::{self, word};
+use crate::{Control, Input, Key, controls};
 
 /// From the edges of the receipt to what is printed.
 const EDGE: i32 = 16;
@@ -142,30 +143,26 @@ fn sprite(sheet: Sheet, name: &str) -> &'static Sprite {
 /// By the word in `Level::gives`. The end gives nothing to use.
 pub(crate) fn gift(word: &str) -> Option<Gift> {
     let thing = |sheet, stands, name, line| Some(Gift { stands: sprite(sheet, stands), name, line });
+    if let Ok(skill) = word.parse() {
+        let (sheet, stands) = match skill {
+            Skill::Rank2 => (Sheet::Units, "unit-2"),
+            Skill::Rank3 => (Sheet::Units, "unit-3"),
+            Skill::Panels => (Sheet::Tiles, "panels"),
+            Skill::Crossing => (Sheet::Figures, "skill-crossing"),
+            Skill::Again => (Sheet::Figures, "skill-again"),
+            Skill::Drill => (Sheet::Tiles, "drill"),
+            Skill::Harvest => (Sheet::Figures, "skill-harvest"),
+            Skill::Deep => (Sheet::Figures, "skill-deep"),
+            Skill::Tower => (Sheet::Figures, "tower"),
+            Skill::High => (Sheet::Figures, "high-tower"),
+        };
+        return thing(sheet, stands, skills::name(skill).text, skills::line(skill));
+    }
     match word {
-        "rank2" => {
-            thing(Sheet::Units, "unit-2", "Rank 2", "Raise a unit. It takes rank 1, drills and bases.")
-        }
-        "rank3" => thing(Sheet::Units, "unit-3", "Rank 3", "It takes everything, and eats 1 ore a turn."),
-        "panels" => thing(Sheet::Tiles, "panels", "Panels", "Build panels. They give 2 energy a turn."),
-        "crossing" => {
-            thing(Sheet::Figures, "skill-crossing", "Crossing", "Units step over one tile of water.")
-        }
-        "again" => thing(Sheet::Figures, "skill-again", "Again", "A unit moves once more for 3 energy."),
-        "drill" => thing(Sheet::Tiles, "drill", "Drill", "Build drills. They turn 3 energy into 2 ore."),
-        "harvest" => thing(Sheet::Figures, "skill-harvest", "Harvest", "Clearing spires pays 2 ore."),
-        "deep" => thing(Sheet::Figures, "skill-deep", "Deep drill", "Each drill gives 3 ore instead of 2."),
-        "tower" => thing(Sheet::Figures, "tower", "Tower", "Stops rank 1 and 2, on its tile and beside it."),
-        "high" => thing(
-            Sheet::Figures,
-            "high-tower",
-            "High tower",
-            "Raise a tower. It stops all, while you have energy.",
-        ),
-        "free" => thing(Sheet::Tiles, "plain", "Free", "Planets without a name."),
-        "size6" => thing(Sheet::Tiles, "plain", "Size 6", "Size 6 in free play."),
-        "rivals3" => thing(Sheet::Tiles, "plain", "3 rivals", "A third rival in free play."),
-        "sharp3" => thing(Sheet::Units, "unit-3", "Sharp", "The sharpest rivals in free play."),
+        "free" => thing(Sheet::Tiles, "plain", word!("gift.free"), word!("gift-text.free")),
+        "size6" => thing(Sheet::Tiles, "plain", word!("gift.size-6"), word!("gift-text.size-6")),
+        "rivals3" => thing(Sheet::Tiles, "plain", word!("gift.rivals-3"), word!("gift-text.rivals-3")),
+        "sharp3" => thing(Sheet::Units, "unit-3", word!("gift.sharp"), word!("gift-text.sharp")),
         _ => None,
     }
 }
@@ -190,13 +187,12 @@ pub(crate) fn flat(word: &str) -> &'static str {
 /// What would have given more: the row that took most.
 fn more(score: &Score, par: u32) -> Option<String> {
     let Score { turns, units, bases } = *score;
-    let what = match turns.less.max(units.less).max(bases.less) {
+    Some(match turns.less.max(units.less).max(bases.less) {
         0 => return None,
-        most if most == turns.less => format!("In {par} turns"),
-        most if most == bases.less => "With no base lost".to_owned(),
-        _ => "With no unit lost".to_owned(),
-    };
-    Some(format!("{what} it is worth more."))
+        most if most == turns.less => word!("end.more-turns", turns = par),
+        most if most == bases.less => word!("end.more-bases").into(),
+        _ => word!("end.more-units").into(),
+    })
 }
 
 /// Why the match is lost, and what to do better: `docs/play.md`, "Who speaks".
@@ -204,7 +200,6 @@ fn lesson(game: &Match, winner: Side) -> (String, &'static str) {
     let (state, tally) = (game.state(), game.tally());
     let alive = state.tiles.iter().any(|tile| tile.side == Some(PLAYER) && tile.cover == Cover::Base);
     let why = if alive {
-        let name = ["Red", "Yellow", "Green", "Blue"][winner as usize];
         let (percent, turns) = match state.goal {
             Goal::Land { percent, turns } => (percent, turns),
             // R-VIC-03.
@@ -212,22 +207,21 @@ fn lesson(game: &Match, winner: Side) -> (String, &'static str) {
         };
         let land = state.tiles.iter().filter(|tile| tile.land).count();
         let wanted = (percent as usize * land).div_ceil(100);
-        let long = if turns > 1 { format!(" for {turns} turns") } else { String::new() };
-        format!("{name} held {wanted} of {land} tiles{long}.")
+        word!("end.held", side = line::side(winner), wanted = wanted, land = land, turns = turns)
     } else {
         // The land that fell with the base belongs to nobody. Who took it stands on the last one that has a side.
         let taken = game.lost().land.iter().rfind(|at| state.tiles[**at].side.is_some());
         let rank = taken.and_then(|at| state.tiles[*at].unit).map_or(2, |unit| unit.rank as u32);
-        format!("Turn {}: rank {rank} took your last base.|No free tile was left for a new one.", tally.turns)
+        word!("end.last-base", turn = tally.turns, rank = rank)
     };
     let better = match () {
-        () if tally.dark >= 2 => "Your units starved. Count the energy before you buy.",
-        () if !alive => "They came past rank 1. Keep a rank 2 beside the base, or strike first.",
+        () if tally.dark >= 2 => word!("advice.starved"),
+        () if !alive => word!("advice.base"),
         () if tally.bought[winner as usize] > tally.bought[PLAYER as usize] => {
-            "They had more units. Each one takes a tile a turn."
+            word!("advice.units")
         }
-        () if tally.ore >= 5 => "You kept your ore. In the store it does nothing.",
-        () => "They were faster. Look at the whole planet and take the empty side first.",
+        () if tally.ore >= 5 => word!("advice.ore"),
+        () => word!("advice.faster"),
     };
     (why, better)
 }
@@ -311,7 +305,7 @@ impl Line {
         match self {
             Line::Name(name) => {
                 for (row, name) in (0..).zip(whose(name, room)) {
-                    text::line(picture, name, x, y + (BIG + 5) * row, true, Tone::Night);
+                    text::line(picture, &name, x, y + (BIG + 5) * row, true, Tone::Night);
                 }
             }
             Line::Count(what, less) => {
@@ -321,7 +315,7 @@ impl Line {
             Line::Rule => picture.fill(x, y, room, 1, Tone::Night),
             Line::Score(score) => {
                 right(&score.to_string(), true);
-                text::line(picture, "Score", x, y + 5, false, Tone::Night);
+                text::line(picture, word!("end.score"), x, y + 5, false, Tone::Night);
             }
             Line::Thing { sign, name, number, words, page } => {
                 right(number, false);
@@ -354,13 +348,14 @@ impl Line {
 
     fn said(&self) -> String {
         match self {
-            Line::Name(name) => name.clone(),
-            Line::Count(what, less) => format!("{what}: {less}."),
+            Line::Name(name) => name.replace('|', " "),
+            Line::Count(what, less) => {
+                word!("said.count", what = what.as_str(), less = less.as_str())
+            }
             Line::Rule => String::new(),
-            Line::Score(score) => format!("Score {score}."),
+            Line::Score(score) => word!("said.score", score = *score),
             Line::Thing { name, number, words, .. } => {
-                let parts = [name, number, words].into_iter().filter(|part| !part.is_empty());
-                parts.map(|part| part.replace('|', " ")).collect::<Vec<_>>().join(". ")
+                words::said(&[name, number, words].map(|part| part.replace('|', " ")))
             }
         }
     }
@@ -378,13 +373,14 @@ impl Line {
 }
 
 /// The name of a planet and whose it is, in one row or, where that is too wide, in two or three.
-fn whose(name: &str, room: i32) -> Vec<&str> {
-    match name.rfind(" is ").filter(|_| text::width(name, true) > room) {
-        Some(at) => {
-            let (first, second) = text::broken(&name[..at], room, true);
-            [Some(first), second, Some(&name[at + 1..])].into_iter().flatten().collect()
+fn whose(name: &str, room: i32) -> Vec<String> {
+    let row = name.replace('|', " ");
+    match name.split_once('|').filter(|_| text::width(&row, true) > room) {
+        Some((planet, whose)) => {
+            let (first, second) = text::broken(planet, room, true);
+            [Some(first), second, Some(whose)].into_iter().flatten().map(str::to_owned).collect()
         }
-        None => vec![name],
+        None => vec![row],
     }
 }
 
@@ -419,13 +415,13 @@ struct Brought {
 
 impl Ending {
     fn new(level: &Level, winner: Side, state: State) -> Self {
-        let whose = ["is yours", "is yellow", "is green", "is blue"][winner as usize];
+        let name = word!("end.name", planet = level.title.as_str(), side = controls::whose(winner));
         Self {
             level: level.id,
             hard: false,
             won: winner == PLAYER,
             state,
-            lines: vec![Line::Name(format!("{} {whose}", level.title))],
+            lines: vec![Line::Name(name)],
             says: Vec::new(),
             said: 0,
             turns: Turns::default(),
@@ -477,23 +473,27 @@ impl Ending {
         let Score { turns, units, bases } = win.score;
         let Some(par) = level.par else {
             // Without a score they are only counted.
-            let rows = [("Turns", turns), ("Units lost", units), ("Bases lost", bases)];
+            let rows = [
+                (word!("end.turns"), turns),
+                (word!("end.units-lost"), units),
+                (word!("end.bases-lost"), bases),
+            ];
             new.lines.extend(rows.map(|(what, row)| Line::Count(what.into(), row.count.to_string())));
             return new;
         };
         let less = |less: u32| if less > 0 { format!("-{less}") } else { "0".to_owned() };
         new.lines.extend([
-            Line::Count(format!("Turns {}, good is {par}", turns.count), less(turns.less)),
-            Line::Count(format!("Units lost {}", units.count), less(units.less)),
-            Line::Count(format!("Bases lost {}", bases.count), less(bases.less)),
+            Line::Count(word!("end.turns-of", turns = turns.count, par = par), less(turns.less)),
+            Line::Count(word!("end.units-lost-of", units = units.count), less(units.less)),
+            Line::Count(word!("end.bases-lost-of", bases = bases.count), less(bases.less)),
             Line::Rule,
             Line::Score(win.score.points()),
         ]);
         if win.coins > 0 {
             new.lines.push(Line::Thing {
                 sign: "coin-flat",
-                name: if win.coins == 1 { "Coin".into() } else { format!("{} coins", win.coins) },
-                number: format!("{} of {}", brought.coins[0], brought.coins[1]),
+                name: word!("end.coins", coins = win.coins),
+                number: word!("end.of-all", now = brought.coins[0], all = brought.coins[1]),
                 words: String::new(),
                 page: None,
             });
@@ -509,10 +509,14 @@ impl Ending {
         }
         match &brought.opens[..] {
             [] => {}
-            [one] => new.lines.push(Line::thing("galaxy", &format!("{one} is open."), "")),
+            [one] => new.lines.push(Line::thing("galaxy", &word!("end.opens", galaxy = *one), "")),
             more => {
-                let name = format!("{} galaxies are open", more.len());
-                new.lines.push(Line::thing("galaxy", &name, &format!("{}.", more.join(", "))));
+                let name = word!("end.open-more", galaxies = more.len());
+                new.lines.push(Line::thing(
+                    "galaxy",
+                    &name,
+                    &word!("end.open-names", names = words::commas(more)),
+                ));
             }
         }
         new.lines.extend(more(&win.score, par).map(|words| Line::thing("again", "", &words)));
@@ -549,8 +553,8 @@ impl Ending {
             (12, zones.width - 24, top - 12)
         } else {
             // Wider only for the longest names: they have two rows.
-            let name = self.lines[0].said();
-            let name = name.rfind(" is ").map_or(0, |at| text::width(&name[..at], true));
+            let Line::Name(name) = &self.lines[0] else { unreachable!("the name comes first") };
+            let name = name.split_once('|').map_or(0, |(planet, _)| text::width(planet, true));
             let width = WIDE.max(name + 2 * EDGE);
             (left - 10 - width, width, zones.height)
         };
@@ -689,10 +693,16 @@ impl Ending {
             };
             let state = if i == last { key::State::Next } else { key::State::Ready };
             let (sign, word) = item.look();
-            let more = format!("{word} +{EASIER}");
-            let word = if *item == Item::Easier { &more } else { word };
             let form = if i == last { key::Form::Star } else { key::Form::Beside };
-            let key = key::Key { sign, word, form, state, touch, ms: seconds * 1000.0, ..Default::default() };
+            let key = key::Key {
+                sign,
+                word: &word,
+                form,
+                state,
+                touch,
+                ms: seconds * 1000.0,
+                ..Default::default()
+            };
             let ms = self.ms - motion::FLAP_NEXT * (last - i) as f64;
             key.appear(picture, place, ms);
         }
@@ -860,7 +870,10 @@ impl Ending {
         let now = self.items(zones).iter().position(|(item, _)| self.over == Some(*item));
         let mut said = vec![now.map_or(String::new(), |now| self.controls(zones).swap_remove(now).name)];
         if let Some(say) = self.says.get(self.said) {
-            said.extend([self.lines[0].said(), format!("{}: {}", figure::name(say.who), say.words)]);
+            said.extend([
+                self.lines[0].said(),
+                word!("said.speaks", who = figure::name(say.who), words = say.words.as_str()),
+            ]);
         } else {
             said.extend(self.lines.iter().map(Line::said).filter(|line| !line.is_empty()));
         }
@@ -872,35 +885,32 @@ impl Ending {
             return sheet::controls(zones, &self.says[self.said..]);
         }
         let items = self.items(zones).into_iter();
-        items.map(|(item, place)| Control { name: item.name().into(), place, on: true }).collect()
+        items.map(|(item, place)| Control { name: item.name(), place, on: true }).collect()
     }
 }
 
 impl Item {
-    fn name(self) -> &'static str {
+    fn name(self) -> String {
         match self {
-            Item::Again => "Again",
-            Item::Easier => "Easier, ore +5",
-            Item::Hard { coin: true } => "Hard, coin +1",
-            Item::Hard { coin: false } => "Hard",
-            Item::Other => "Another planet",
-            Item::Map => "Map",
-            Item::Title => "Krateron",
-            Item::Guide(_) => "Guide",
+            Item::Easier => word!("said.easier", ore = EASIER),
+            Item::Hard { coin: true } => word!("said.hard-coin").into(),
+            Item::Other => word!("said.another-planet").into(),
+            _ => self.look().1,
         }
     }
 
     /// The sign and the word on its key.
-    fn look(self) -> (&'static str, &'static str) {
-        match self {
-            Item::Again => ("again", "Again"),
-            Item::Easier => ("again", "Easier"),
-            Item::Hard { .. } => ("hard", "Hard"),
-            Item::Title => ("play", "Krateron"),
-            Item::Other => ("next", "Next"),
-            Item::Map => ("map", "Map"),
-            Item::Guide(_) => ("guide", "Guide"),
-        }
+    fn look(self) -> (&'static str, String) {
+        let (sign, word) = match self {
+            Item::Again => ("again", word!("key.again")),
+            Item::Easier => return ("again", word!("key.easier", ore = EASIER)),
+            Item::Hard { .. } => ("hard", word!("key.hard")),
+            Item::Title => ("play", word!("key.title")),
+            Item::Other => ("next", word!("key.next-planet")),
+            Item::Map => ("map", word!("key.map")),
+            Item::Guide(_) => ("guide", word!("key.guide")),
+        };
+        (sign, word.into())
     }
 }
 
@@ -1210,7 +1220,7 @@ mod tests {
         let mut shared = Shared::new(None);
         let level = Level { first: state.parse().unwrap(), ..campaign().swap_remove(15) };
         shared.save.playing = Some(Match::start(&level));
-        let name = Line::Name(format!("{} is blue", level.title));
+        let name = Line::Name(format!("{}|is blue", level.title));
         assert_eq!(Ending::of(&mut shared).unwrap().lines[0], name);
     }
 

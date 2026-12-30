@@ -188,7 +188,7 @@ fn taken(state: &State, at: TileId, thing: Named) -> String {
 }
 
 /// `Blue`.
-fn side(side: Side) -> Named {
+pub(crate) fn side(side: Side) -> Named {
     match side {
         Side::Red => named!("side.red"),
         Side::Yellow => named!("side.yellow"),
