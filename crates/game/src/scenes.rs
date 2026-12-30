@@ -401,13 +401,14 @@ const LINES: [&str; 4] = [
     "HHOHOO nnonoo",
     "naobncodneofn ngohniojnkoln nmopnqorn nsotnuovn nwoxnyozn",
     "HAOBHCODHEOFH HGOIHJOKHLOMH HNOPHQORH HSOTHUOVH HWOXHYOZH",
-    "r. ra Ta f. LT AV",
+    "r. ra Ta f. LT AV P. L’ moja naïf mía",
 ];
 
-const CYRILLIC_LINES: [&str; 3] = [
+const CYRILLIC_LINES: [&str; 4] = [
     "ННОНОО нноноо",
     "наобнвогнґодн неоєнёожнзоин ніоїнйокнломн нпорнсотнуофн нхоцнчошнщоън ныоьнэоюняо",
     "НАОБНВОГНҐОДН НЕОЄНЁОЖНЗОИН НІОЇНЙОКНЛОМН НПОРНСОТНУОФН НХОЦНЧОШНЩОЪН НЫОЬНЭОЮНЯО",
+    "г. т. Гора Ґанок Тот Рада глаз будьте мої Мој Ғалам",
 ];
 
 /// The alphabets of Ukrainian and Russian, and a paragraph in each.

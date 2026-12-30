@@ -1,5 +1,7 @@
 //! Letters in two sizes.
 
+use std::sync::LazyLock;
+
 use crate::sprite::{Paint, Sheet, Sprite};
 use crate::{Picture, Tone};
 
@@ -17,25 +19,54 @@ fn gap(big: bool) -> i32 {
     if big { 2 } else { 1 }
 }
 
+/// Letters, what may follow them, and by how many pixels that stands closer. The small size, then the big one.
+type Pairs = [Vec<(&'static str, &'static str, i32)>; 2];
+
+static PAIRS: LazyLock<Pairs> = LazyLock::new(|| {
+    let mut sizes = include_str!("../sprites/pairs.txt").split("big").map(|size| {
+        let words = size.lines().map(|line| line.split(' ').collect::<Vec<_>>());
+        words
+            .filter_map(|line| match line[..] {
+                [before, after, by] => Some((before, after, by.parse().expect("a number of pixels"))),
+                _ => None,
+            })
+            .collect()
+    });
+    [(); 2].map(|()| sizes.next().expect("two sizes"))
+});
+
+/// How many pixels closer than others these two stand.
+fn closer(before: char, after: char, big: bool) -> i32 {
+    let pair = PAIRS[usize::from(big)].iter().find(|pair| pair.0.contains(before) && pair.1.contains(after));
+    pair.map_or(0, |pair| pair.2)
+}
+
+/// Each letter and how far from the start of the line it stands.
+fn places(text: &str, big: bool) -> impl Iterator<Item = (i32, &'static Sprite)> {
+    let (mut x, mut before) = (0, None);
+    text.chars().map(move |character| {
+        let sprite = letter(character, big);
+        let at = x - before.map_or(0, |before| closer(before, character, big));
+        (x, before) = (at + sprite.width + gap(big), Some(character));
+        (at, sprite)
+    })
+}
+
 /// From the capitals of one line to those of the next.
 pub fn line_height(big: bool) -> i32 {
     if big { 26 } else { 14 }
 }
 
 pub fn width(text: &str, big: bool) -> i32 {
-    let all: i32 = text.chars().map(|character| letter(character, big).width + gap(big)).sum();
-    (all - gap(big)).max(0)
+    places(text, big).last().map_or(0, |(x, sprite)| x + sprite.width)
 }
 
 /// One line from `x`. `y` is the top of the capitals: dots and tails reach beyond the line.
 pub fn line(picture: &mut Picture, text: &str, x: i32, y: i32, big: bool, tone: Tone) {
     let paint = Paint { ink: Some(tone), ..Paint::default() };
     let above = if big { 4 } else { 2 };
-    let mut x = x;
-    for character in text.chars() {
-        let sprite = letter(character, big);
-        sprite.draw(picture, x, y - above, paint);
-        x += sprite.width + gap(big);
+    for (at, sprite) in places(text, big) {
+        sprite.draw(picture, x + at, y - above, paint);
     }
 }
 
@@ -208,6 +239,49 @@ mod tests {
         }
     }
 
+    /// The free pixels of [`gap`] stay between the ink of two letters, to the side and from corner to corner.
+    #[test]
+    fn no_two_letters_touch() {
+        for (sheet, big) in [(Sheet::Letters, false), (Sheet::LettersBig, true)] {
+            let ink = |sprite: &Sprite, y| {
+                let inked = |&x: &i32| sprite.tone(x, y, Paint::default()).is_some();
+                Some(((0..sprite.width).find(inked)?, (0..sprite.width).rev().find(inked)?))
+            };
+            let letters = sheet.sprites().iter().filter(|sprite| sprite.name != "space");
+            let letters: Vec<_> = letters
+                .map(|sprite| {
+                    let rows: Vec<_> = (0..sprite.height).map(|y| ink(sprite, y)).collect();
+                    (sprite, sprite.name.chars().next().expect("a name"), rows)
+                })
+                .collect();
+            for (one, before, left) in &letters {
+                for (_, after, right) in &letters {
+                    let by = closer(*before, *after, big);
+                    assert!(by == 0 || !(before.is_ascii_digit() || after.is_ascii_digit()));
+                    for (y, ends) in (0..).zip(left) {
+                        let near = (y - gap(big)).max(0)..(y + gap(big) + 1).min(one.height);
+                        for begins in near.filter_map(|row| right[row as usize]) {
+                            let free =
+                                one.width + gap(big) - by + begins.0 - ends.map_or(-9, |ends| ends.1) - 1;
+                            assert!(free >= gap(big), "{before}{after}, big {big}, row {y}");
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn a_line_grows_with_each_letter() {
+        for big in [false, true] {
+            for text in ["To war. Far off, Pa.", "Tja, L’île naïve major."] {
+                let ends = text.char_indices().map(|(at, _)| width(&text[..at], big));
+                let ends: Vec<_> = ends.chain([width(text, big)]).collect();
+                assert!(ends.is_sorted_by(|one, next| one < next), "{ends:?}");
+            }
+        }
+    }
+
     #[test]
     fn two_lines_break_between_words() {
         let text = "Hold 60% of the land. Three turns.";
@@ -225,7 +299,7 @@ mod tests {
 
     #[test]
     fn a_letter_that_comes_stands_where_it_will_stay() {
-        let text = "Guards its tile and those|beside it.";
+        let text = "To war. Take his far tile.|Pa.";
         let draw = |letters| {
             let mut picture = Picture::new(100, 60, Tone::Glacier);
             first(&mut picture, &split(text, 100, false), letters, [0, 8, 14], false, Tone::Night);

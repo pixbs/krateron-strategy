@@ -34,6 +34,15 @@ Cyrillic against Н, a guide and no law: Ж 1.6, Ю 1.4, Ш Щ М Ы 1.3, Д Л 
 
 **Space.** A letter fills its box: none has space of its own at a side. Between two letters 1 px. First this space, then pairs: a pair is moved only when all letters stand right. Two letters never touch, not by a corner either.
 
+**Pairs.** `crates/kit/sprites/pairs.txt`: letters, what may follow them, how many pixels closer. The first line that fits counts. A pair gets in like this:
+
+1. It leaves a hole in a real word, not only in a list: an arm over nothing (`T F r Г Ґ Т`), a foot under nothing (`L`), a tail or a mark that makes the box wider than the stroke (`j ј ï ї î í`).
+2. Its whole group goes in, letters with marks too. No line for a single pair.
+3. The space of all letters stays free between the ink, from corner to corner too: 1 px small, 2 px big. A test holds this for all pairs.
+4. Under an arm the letter stops 2 px from the stem, in the big size 3: closer, `T` and `r` are one block.
+5. Each size has its own table: big is looked at for itself.
+6. Figures have none: a number that counts stands still.
+
 **Marks.** Latin and Cyrillic share these.
 
 - One free row between mark and letter, always.
