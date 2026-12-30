@@ -2413,6 +2413,21 @@ nnn.n....n.
 ....n...nn.
 ...........
 
+品 11 13
+...........
+..nnnnnnnn.
+..nn....nn.
+..nn....nn.
+..nn....nn.
+..nnnnnnnn.
+...........
+nnnnn.nnnnn
+nn.nn.nn.nn
+nn.nn.nn.nn
+nn.nn.nn.nn
+nnnnn.nnnnn
+...........
+
 哎 11 13
 ...........
 .....nn.nn.

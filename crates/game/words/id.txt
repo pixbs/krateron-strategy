@@ -107,6 +107,7 @@ anew.gone: Hilang selamanya: {all}.
 anew.planets: {planets} planet
 anew.coins: {coins} koin
 anew.skills: {skills} keahlian
+anew.bought: {things} barang dari toko
 anew.match: permainan di {planet}
 anew.hold: Tahan 3 detik
 anew.then: Semuanya kembali seperti saat pertama dibuka. Ini tidak bisa dibatalkan.

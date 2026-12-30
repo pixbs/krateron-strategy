@@ -107,6 +107,7 @@ anew.gone: Kalıcı olarak silinecek: {all}.
 anew.planets: {planets} gezegen
 anew.coins: {coins} jeton
 anew.skills: {skills} beceri
+anew.bought: {things} mağaza ürünü
 anew.match: {planet} maçı
 anew.hold: 3 saniye basılı tut
 anew.then: Sonra her şey ilk açılıştaki gibi olur. Bu geri alınamaz.

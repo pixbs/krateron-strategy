@@ -114,6 +114,9 @@ anew.coins: {coins} монет
 anew.skills skills=one: {skills} навичка
 anew.skills skills=few: {skills} навички
 anew.skills: {skills} навичок
+anew.bought things=one: {things} покупка з крамниці
+anew.bought things=few: {things} покупки з крамниці
+anew.bought: {things} покупок з крамниці
 anew.match: партія на планеті {planet}
 anew.hold: Тримай 3 секунди
 anew.then: Усе стане як під час першого запуску. Скасувати це не можна.

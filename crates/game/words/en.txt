@@ -140,8 +140,8 @@ key.anew: Start anew
 # The two keys beside Back when it is asked. Hold: a command, the finger stays on the key. Room: 80 pixels, 2 rows.
 key.yes: Yes
 key.hold: Hold
-# The plates of these questions: a name, then a sentence. {all}: some of the four below, `7 planets, 12 coins, 3 skills,
-# the match on Huasca`. {planet} can be the number of a free planet, `23 0471`.
+# The plates of these questions: a name, then a sentence. {all}: some of the five below, `7 planets, 12 coins, 3 skills,
+# 2 things from the store, the match on Huasca`. Things: looks that coins have bought, `THE STORE`. {planet} can be the number of a free planet, `23 0471`.
 anew.name: Start the game anew?
 anew.gone: Gone for good: {all}.
 anew.planets planets=one: {planets} planet
@@ -150,6 +150,8 @@ anew.coins coins=one: {coins} coin
 anew.coins: {coins} coins
 anew.skills skills=one: {skills} skill
 anew.skills: {skills} skills
+anew.bought things=one: {things} thing from the store
+anew.bought: {things} things from the store
 anew.match: the match on {planet}
 # The second question. The key is held until it is full. A screen reader calls it so too.
 anew.hold: Hold for 3 seconds

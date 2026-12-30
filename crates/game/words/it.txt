@@ -111,6 +111,8 @@ anew.planets: {planets} pianeti
 anew.coins coins=one: {coins} moneta
 anew.coins: {coins} monete
 anew.skills: {skills} abilità
+anew.bought things=one: {things} acquisto nel negozio
+anew.bought: {things} acquisti nel negozio
 anew.match: la partita su {planet}
 anew.hold: Tieni premuto 3 secondi
 anew.then: Tutto torna come al primo avvio. Non si può annullare.

@@ -111,6 +111,8 @@ anew.coins coins=one: {coins} moeda
 anew.coins: {coins} moedas
 anew.skills skills=one: {skills} técnica
 anew.skills: {skills} técnicas
+anew.bought things=one: {things} compra na loja
+anew.bought: {things} compras na loja
 anew.match: a partida em {planet}
 anew.hold: Segure por 3 segundos
 anew.then: Tudo volta a ser como na primeira vez. Não dá para desfazer.

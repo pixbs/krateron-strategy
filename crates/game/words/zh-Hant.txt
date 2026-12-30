@@ -101,6 +101,7 @@ anew.gone: 將永遠失去：{all}。
 anew.planets: {planets}顆星球
 anew.coins: {coins}枚金幣
 anew.skills: {skills}項技能
+anew.bought: {things}件商店物品
 anew.match: {planet}上的這一局
 anew.hold: 按住3秒
 anew.then: 一切都會回到第一次打開時的樣子。無法復原。
