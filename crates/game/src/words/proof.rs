@@ -122,9 +122,10 @@ fn faults(line: &Line, english: &[&Line]) -> Vec<String> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::words::word;
     use crate::{Game, Input, Screen, languages, scenes, speak};
 
-    /// A Japanese word has no Latin letters, so all that has some was not translated.
+    /// A Japanese word has no Latin letters, so all that has some was not translated, but for the name of the game.
     #[test]
     fn no_scene_says_anything_in_english() {
         speak("ja");
@@ -135,7 +136,9 @@ mod tests {
             game.frame(0.0);
             let named = game.controls().into_iter().filter(|control| control.language() == "ja");
             for said in named.map(|control| control.name).chain([game.said()]) {
-                let is_word = |word: &str| word.chars().filter(char::is_ascii_alphabetic).count() > 1;
+                let is_word = |word: &str| {
+                    word != word!("key.title") && word.chars().filter(char::is_ascii_alphabetic).count() > 1
+                };
                 if said.split(|letter: char| !letter.is_ascii_alphanumeric()).any(is_word) {
                     faults.push(format!("{scene}: {said}"));
                 }

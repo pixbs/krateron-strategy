@@ -1365,7 +1365,7 @@ impl Place for Map {
     fn controls(&self, shared: &Shared) -> Vec<Control> {
         let zones = Zones::new(&shared.screen);
         if self.pause.is_open() {
-            return self.pause.controls(shared, &zones);
+            return self.pause.controls(&zones);
         }
         let control = |item| Control { name: self.name(item), place: self.place(item, &zones), on: true };
         let coins = word!("said.coins", now = self.coins);
@@ -1384,9 +1384,9 @@ impl Place for Map {
         }
     }
 
-    fn said(&self, shared: &Shared) -> Vec<String> {
+    fn said(&self, _shared: &Shared) -> Vec<String> {
         if self.pause.is_open() {
-            return self.pause.said(shared);
+            return self.pause.said();
         }
         let thing = match self.at {
             At::Galaxies => Item::Galaxy(self.galaxy),

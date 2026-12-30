@@ -141,8 +141,10 @@ mod tests {
         game.input(Input::Away(false));
         press(&mut game, "Back", &mut songs);
         assert_eq!(songs, ["orbit 126", "thaw 144"], "the pause and its guide");
+        press(&mut game, "Settings", &mut songs);
         press(&mut game, "Music on", &mut songs);
         press(&mut game, "Music off", &mut songs);
+        press(&mut game, "Back", &mut songs);
         press(&mut game, "Map", &mut songs);
         assert_eq!(songs, ["orbit 126", "thaw 144", "", "thaw 144", "orbit 126"]);
     }

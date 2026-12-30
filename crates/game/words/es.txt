@@ -88,6 +88,10 @@ key.speed-2: Ritmo 2
 key.speed-3: Ritmo 3
 key.privacy: Datos
 pause.privacy: Política de privacidad
+key.settings: Ajustes
+settings.picture: Sonido e imagen
+settings.words: Textos
+settings.about: Info
 language.name: Español
 language.system: Idioma del sistema
 
