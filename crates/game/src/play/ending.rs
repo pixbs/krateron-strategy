@@ -972,11 +972,7 @@ impl Shown {
     fn end(&mut self) -> &mut (Ending, Stage) {
         self.end.get_or_insert_with(|| {
             let ending = (self.make)();
-            let mut stage = Stage::of(&ending.state, self.scenery);
-            let base = |tile: &rules::Tile| tile.side == Some(PLAYER) && tile.cover == Cover::Base;
-            if let Some(at) = ending.state.tiles.iter().position(base) {
-                stage.turn_to(at);
-            }
+            let stage = Stage::of(&ending.state, self.scenery);
             (ending, stage)
         })
     }
