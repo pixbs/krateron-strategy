@@ -6,13 +6,18 @@
 #   drill           świder               ore             ruda
 #   tower           wieża                energy          energia
 #   high tower      wysoka wieża         skill           zdolność. Learn: poznać
-#   spires          skały. Clear: kruszyć                coin      moneta
+#   spires          iglice. Clear: kruszyć               coin      moneta
 #   realm, land     twoja ziemia         turn            tura. Move: ruch
 #   tile            pole                 goes dark       gaśnie
 #   side            czerwoni, żółci, zieloni, niebiescy  rival     rywal
 #   raise           awansować (a unit), podwyższyć (a tower)
 #   take            brać, wziąć; land: zająć             cut off   odciąć
 #   planet that is won   zdobyć          hard            trudno
+#   sharp           spryt                harvest         urobek: stone, not crops
+#   again           od nowa (the planet), drugi ruch (the skill)
+#   eat, feed       je, żywi: the pictures of the game stay
+#
+# Names: Pierścień, Kaptur, Maszyna, Urzędnik, Dama, Komendant. The galaxies are the rocks: pl-story.txt.
 #
 # The player is «ty» and has no past tense that tells a man from a woman. Keys are commands or nouns.
 
@@ -32,7 +37,7 @@ whose.green: zieloni
 whose.blue: niebiescy
 
 thing.land: ziemia
-thing.spires: skały
+thing.spires: iglice
 thing.base: baza
 thing.panels: panele
 thing.drill: świder
@@ -65,7 +70,7 @@ key.next-page: Dalej
 key.find: Znajdź
 key.size: Rozmiar
 key.rivals: Rywale
-key.sharp: Siła
+key.sharp: Spryt
 key.new: Nowa
 key.unit: Oddział
 key.rank-up: Awansuj
@@ -142,7 +147,7 @@ name.theirs: {side}: {thing}
 
 # After „bierze”.
 takes.land: ziemię
-takes.spires: skały
+takes.spires: iglice
 takes.panels: panele
 takes.rank-1: rangę 1
 takes.drills: świdry
@@ -180,7 +185,7 @@ yours.far units=1: Twoja jest za daleko.
 water.name: Woda
 water.text: Nikt tędy nie chodzi.
 water.crossing: Bród prowadzi przez jedno pole.
-spires.name: Skały
+spires.name: Iglice
 spires.text: Nic nie dają i rosną. Wejdź, a je skruszysz.
 land.name: Pusta ziemia
 land.gives: Daje 1 energię na turę.
@@ -263,7 +268,7 @@ goal.left: Zostało {tiles} pól.
 goal.left tiles=one: Zostało {tiles} pole.
 goal.left tiles=few: Zostały {tiles} pola.
 
-# The plate at the start of a turn: „1 oddział i 2 pola. Sprawca: ranga 2 niebieskich.”
+# The plate at the start of a turn: „1 oddział i 2 pola. To ranga 2 niebieskich.”
 # The sides always come in this order: blue, green, yellow.
 lost.name: Twoje straty
 lost.all: {list}.
@@ -276,20 +281,20 @@ lost.tiles: {tiles} pól
 lost.bases bases=one: {bases} baza
 lost.bases bases=few: {bases} bazy
 lost.bases: {bases} baz
-lost.took: Sprawca: {side}, ranga {rank}.
-lost.took side=yellow: Sprawca: ranga {rank} żółtych.
-lost.took side=green: Sprawca: ranga {rank} zielonych.
-lost.took side=blue: Sprawca: ranga {rank} niebieskich.
-lost.took-two: Sprawcy: {side}, ranga {rank}, i {other}, ranga {other_rank}.
-lost.took-two side=blue other=blue: Sprawcy: rangi {rank} i {other_rank} niebieskich.
-lost.took-two side=green other=green: Sprawcy: rangi {rank} i {other_rank} zielonych.
-lost.took-two side=yellow other=yellow: Sprawcy: rangi {rank} i {other_rank} żółtych.
-lost.took-two side=blue other=green: Sprawcy: ranga {rank} niebieskich i ranga {other_rank} zielonych.
-lost.took-two side=blue other=yellow: Sprawcy: ranga {rank} niebieskich i ranga {other_rank} żółtych.
-lost.took-two side=green other=yellow: Sprawcy: ranga {rank} zielonych i ranga {other_rank} żółtych.
-lost.took-many: Sprawcy: {units} oddziałów.
-lost.took-many units=one: Sprawca: {units} oddział.
-lost.took-many units=few: Sprawcy: {units} oddziały.
+lost.took: To {side}, ranga {rank}.
+lost.took side=yellow: To ranga {rank} żółtych.
+lost.took side=green: To ranga {rank} zielonych.
+lost.took side=blue: To ranga {rank} niebieskich.
+lost.took-two: To {side}, ranga {rank}, i {other}, ranga {other_rank}.
+lost.took-two side=blue other=blue: To rangi {rank} i {other_rank} niebieskich.
+lost.took-two side=green other=green: To rangi {rank} i {other_rank} zielonych.
+lost.took-two side=yellow other=yellow: To rangi {rank} i {other_rank} żółtych.
+lost.took-two side=blue other=green: To ranga {rank} niebieskich i ranga {other_rank} zielonych.
+lost.took-two side=blue other=yellow: To ranga {rank} niebieskich i ranga {other_rank} żółtych.
+lost.took-two side=green other=yellow: To ranga {rank} zielonych i ranga {other_rank} żółtych.
+lost.took-many: To {units} oddziałów.
+lost.took-many units=one: To {units} oddział.
+lost.took-many units=few: To {units} oddziały.
 lost.cut: Odcięci przez: {side}, ranga {rank}. Na bazę nie było miejsca.
 lost.cut side=yellow: Odcięła je ranga {rank} żółtych. Na bazę nie było miejsca.
 lost.cut side=green: Odcięła je ranga {rank} zielonych. Na bazę nie było miejsca.
@@ -359,7 +364,7 @@ lesson.panels: Dają 2 energii na turę. Zbuduj je na pustej ziemi.
 lesson.drill: Robi z 3 energii 2 rudy na turę. Zbuduj go na pustej ziemi.
 lesson.tower: Zatrzymuje rangi 1 i 2, tu i obok.
 lesson.high-tower: Podwyższ wieżę. Zatrzymuje każdego za 3 energii na turę.
-lesson.harvest: Za skały są 2 rudy. Wyślij tam oddział.
+lesson.harvest: Za iglice są 2 rudy. Wyślij tam oddział.
 lesson.crossing: Oddziały przechodzą nad jednym polem wody. Spróbuj na drugi brzeg.
 lesson.again: Oddział po ruchu ruszy się znowu za 3 energii.
 lesson.deep-drill: Twoje świdry dają 3 rudy zamiast 2. Zakończ turę.
@@ -372,7 +377,7 @@ skill.panels: Panele
 skill.crossing: Bród
 skill.again: Drugi ruch
 skill.drill: Świder
-skill.harvest: Zbiory
+skill.harvest: Urobek
 skill.deep-drill: Głęboki świder
 skill.tower: Wieża
 skill.high-tower: Wysoka wieża
@@ -382,7 +387,7 @@ skill-text.panels: Zbuduj panele. Dają 2 energii na turę.
 skill-text.crossing: Oddziały przechodzą nad jednym polem wody.
 skill-text.again: Oddział rusza się znowu za 3 energii.
 skill-text.drill: Zbuduj świder. Robi z 3 energii 2 rudy.
-skill-text.harvest: Za skruszone skały są 2 rudy.
+skill-text.harvest: Za skruszone iglice są 2 rudy.
 skill-text.deep-drill: Każdy świder daje 3 rudy zamiast 2.
 skill-text.tower: Zatrzymuje rangi 1 i 2 na swoim polu i obok.
 skill-text.high-tower: Podwyższ wieżę. Zatrzyma każdego, póki masz energię.
@@ -394,11 +399,11 @@ skill.win-planet: Nagroda za planetę „{planet}”.
 gift.free: Wolna gra
 gift.size-6: Rozmiar 6
 gift.rivals-3: 3 rywali
-gift.sharp: Siła
+gift.sharp: Spryt
 gift-text.free: Planety bez nazwy.
 gift-text.size-6: Rozmiar 6 w wolnej grze.
 gift-text.rivals-3: Trzeci rywal w wolnej grze.
-gift-text.sharp: Najsilniejsi rywale w wolnej grze.
+gift-text.sharp: Najsprytniejsi rywale w wolnej grze.
 
 # THE END. „Taras: zwycięstwo”: the name of a planet has no case and any gender.
 end.name: {planet}:|górą {side}
@@ -468,7 +473,7 @@ free.planet: Planeta {number}
 free.number: Ten numer to zawsze ta planeta.
 free.size: Najpierw jej rozmiar.
 free.rivals: Teraz liczba rywali.
-free.sharp: Teraz ich siła.
+free.sharp: Teraz ich spryt.
 free.digits: Teraz dowolne cztery cyfry.
 
 # THE GUIDE
@@ -571,7 +576,7 @@ said.page-before: Poprzednia strona
 said.next-page: Następna strona
 said.size: Rozmiar {size}
 said.rivals: Rywale {rivals}
-said.sharp: Siła {sharp}
+said.sharp: Spryt {sharp}
 said.number: Numer {number}
 
 # The web page.
