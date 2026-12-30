@@ -111,6 +111,14 @@ All of it twice: 26 rows, uprights 4, level strokes 2, 2 px between letters. Sta
 
 Big text stands in rows 23 apart in the game: enough for English. A mark under a tail needs 28.
 
+## Where a row ends
+
+At a blank, and at `~` in a long word. These have more:
+
+- **Japanese** and **Chinese** have no blanks: a row may end behind any character. None starts with a sign that closes (`、 ， 。 」 》 ！ ？ …`), a small kana or `ー`, none ends with one that opens (`「 《 （`). A Latin word or a number stays whole, and a number stays with the character behind it. A last row never holds a single character: it takes one more from the row above.
+- **Korean** breaks at its blanks. Only a word wider than the whole row breaks between two syllables.
+- A `~` in these is taken before any other place, and there is no hyphen: `ハイ~タワー`.
+
 ## Order of work
 
 1. Find the letter it is made of: `H O n o` first, then what shares their parts.
