@@ -2,6 +2,7 @@
 
 use kit::Picture;
 use planet::View;
+use planet::build::world::Race;
 use rules::{
     Command, Cover, Figure, Level, Mood, Rank, Side, Store, Tile, TileId, Unit, neighbours, planets,
 };
@@ -12,7 +13,8 @@ use super::hud::{self, Zones};
 use super::sheet::{self, Sheet};
 use super::stage::Stage;
 use super::{Begin, Play};
-use crate::match_::{Match, PLAYER, find};
+use crate::free::scenery;
+use crate::match_::{Match, PLAYER, Terms, find};
 use crate::place::{Frame, Place, Shared};
 use crate::scenes::Scene;
 use crate::sound::Sound;
@@ -267,8 +269,8 @@ fn tale(says: &[(Figure, Mood, &str)]) -> Play {
     Play::new(Begin::Tale(says.iter().map(say).collect()), Hand::default())
 }
 
-/// A tale from its second message on.
-struct Answered(Play);
+/// A talk from this message on.
+struct Answered(Play, usize);
 
 impl Place for Answered {
     fn input(&mut self, shared: &mut Shared, input: Input) {
@@ -281,7 +283,7 @@ impl Place for Answered {
         if spoke || !self.0.talk.speaks() {
             return frame;
         }
-        (self.0.talk.page, self.0.talk.turns, self.0.changed) = (1, Turns::default(), true);
+        (self.0.talk.page, self.0.talk.turns, self.0.changed) = (self.1, Turns::default(), true);
         self.0.frame(shared, 0.0, picture)
     }
 
@@ -301,12 +303,18 @@ fn two() -> [(Figure, Mood, &'static str); 3] {
 pub(crate) const SCENES: &[Scene] = &[
     ("talk", || Box::new(Play::start(31, false))),
     ("talk-two", || Box::new(tale(&two()))),
-    ("talk-answer", || Box::new(Answered(tale(&two())))),
+    ("talk-answer", || Box::new(Answered(tale(&two()), 1))),
+    ("talk-bought", || {
+        let level = find(&[], 52).expect("a planet of the map");
+        let scenery = scenery(level).with(Race::Keep.into());
+        let game = Match::with(level, Terms { scenery, ..Terms::default() });
+        Box::new(Answered(Play::new(Begin::Told(Box::new(game)), Hand::default()), 3))
+    }),
     ("talk-name", || {
         Box::new(tale(&[(Figure::Commander, Mood::Worried, story::line("galaxy.granite.begin.3.commander"))]))
     }),
     ("talk-long", || {
-        let says = planets().iter().flat_map(story::all);
+        let says = planets().iter().flat_map(|level| story::all(level, Race::Basalt));
         let long = says.max_by_key(|say| say.words.len()).expect("they speak");
         Box::new(tale(&[(long.who, long.mood, &long.words)]))
     }),
