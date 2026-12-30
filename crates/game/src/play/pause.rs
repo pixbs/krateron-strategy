@@ -3,7 +3,7 @@
 use kit::column;
 use kit::key::{self as cap, Form, Key as Cap, State as Look, Touch};
 use kit::plate::Told;
-use kit::{Picture, motion};
+use kit::{Picture, motion, text};
 use rules::{Goal, Level, campaign};
 
 use super::Play;
@@ -27,10 +27,12 @@ enum Item {
     Map,
     /// Goes on: with the match, or on the map.
     Play,
+    /// No key: a small line in the lower left corner, only on the map.
+    Privacy,
 }
 
 impl Item {
-    /// As they stand and as Tab goes through them, the star last.
+    /// The keys as they stand and as Tab goes through them, the star last.
     const ALL: [Item; 8] = [
         Item::Sound,
         Item::Music,
@@ -45,6 +47,14 @@ impl Item {
 
 /// Milliseconds from one picture of the star to the next.
 const PICTURE: f64 = 1000.0 / 12.0;
+
+/// What a shell opens in the browser of the system, and the line that leads there.
+const PRIVACY: &str = "https://krateron.com/privacy";
+pub(crate) const LINK: &str = "Privacy policy";
+/// From the left edge to that line, clear of the round corner of a phone.
+const EDGE: i32 = 14;
+/// How high its letters are.
+const CAPITALS: i32 = 9;
 
 /// What the place does after an input.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -113,10 +123,11 @@ impl Pause {
         Pause { open: true, map, ms: f64::INFINITY, ..Pause::default() }
     }
 
-    /// What has a key, as Tab goes through them.
+    /// What can be tapped, as Tab goes through it.
     fn items(&self) -> impl Iterator<Item = Item> + use<> {
         let map = self.map;
-        Item::ALL.into_iter().filter(move |item| !map || !matches!(item, Item::Map | Item::Again))
+        let keys = Item::ALL.into_iter().filter(move |item| !map || !matches!(item, Item::Map | Item::Again));
+        keys.chain(map.then_some(Item::Privacy))
     }
 
     fn key(&self, item: Item, shared: &Shared) -> Cap<'static> {
@@ -124,6 +135,7 @@ impl Pause {
         let (sign, word, on) = match item {
             Item::Play if self.map => ("", "Map", true),
             Item::Play => ("", "Play", true),
+            Item::Privacy => ("", LINK, true),
             Item::Map => ("map", "Map", true),
             Item::Again => ("again", "Again", true),
             Item::Guide => ("guide", "Guide", true),
@@ -156,11 +168,21 @@ impl Pause {
         }
     }
 
-    /// Each key with its place, and the place of a plate with these words.
+    /// Each item with its place, and the place of a plate with these words.
     fn laid(&self, zones: &Zones, told: &Told) -> (Vec<(Item, column::Place)>, column::Place) {
         let main = if self.map { Main::Outside(1) } else { Main::Match(1) };
-        let places = places(zones, main, Row::Comb(self.items().count() as i32 - 1), told);
-        (self.items().zip(places.row.into_iter().chain(places.main)).collect(), places.plate)
+        let hexagons = self.items().filter(|item| !matches!(item, Item::Play | Item::Privacy)).count();
+        let mut places = places(zones, main, Row::Comb(hexagons as i32), told);
+        let link = self.map.then(|| {
+            // Level with the word of the star, whose place gives way to a finger here. The star itself stays.
+            let [x, y, wide, high] = &mut places.main[0];
+            let line = [EDGE - 4, *y + *high - CAPITALS, text::width(LINK, false) + 8, CAPITALS];
+            let link = column::finger(line, zones.points);
+            let less = (link[0] + link[2] + 2 - *x).max(0);
+            (*x, *wide) = (*x + less, *wide - 2 * less);
+            link
+        });
+        (self.items().zip(places.row.into_iter().chain(places.main).chain(link)).collect(), places.plate)
     }
 
     pub fn is_open(&self) -> bool {
@@ -245,6 +267,10 @@ impl Pause {
         match item {
             Item::Map => return Paused::Go(Go::Map),
             Item::Guide => return Paused::Go(Go::Guide(None)),
+            Item::Privacy => {
+                shared.link = Some(PRIVACY);
+                return Paused::Held;
+            }
             Item::Play => {
                 *self = Pause::default();
                 return Paused::Held;
@@ -302,6 +328,12 @@ impl Pause {
             };
             let changed = self.changed.filter(|(changed, _)| *changed == item);
             let ms = changed.map_or(self.ms - motion::FLAP_NEXT * i as f64, |(_, ms)| ms);
+            if item == Item::Privacy {
+                if ms >= 0.0 {
+                    draw_link(picture, place, touch != Touch::None);
+                }
+                continue;
+            }
             Cap { touch, ms: self.clock, ..self.key(item, shared) }.appear(picture, place, ms);
         }
     }
@@ -320,6 +352,16 @@ impl Pause {
         };
         self.items().filter_map(control).collect()
     }
+}
+
+/// The line in the middle of its place, as quiet as the word of a key that is off.
+fn draw_link(picture: &mut Picture, [x, y, width, height]: column::Place, touched: bool) {
+    let (x, y) = (x + width / 2, y + (height - CAPITALS) / 2);
+    let (sky, [loud, quiet]) = (picture.sky, picture.ink());
+    for (u, v) in [(-1, 0), (1, 0), (0, -1), (0, 1)] {
+        text::centred(picture, LINK, x + u, y + v, false, sky);
+    }
+    text::centred(picture, LINK, x, y, false, if touched { loud } else { quiet });
 }
 
 /// A pause, and settings that show all there is.
@@ -453,6 +495,61 @@ mod tests {
             tap(&mut game, "Pause");
             assert_eq!(names(&game)[0], "Sound off");
         }
+    }
+
+    /// Phones with and without a bar at the lower edge, a tablet, windows, a low one, a phone that lies.
+    #[test]
+    fn the_line_of_the_policy_asks_once_for_its_address_and_changes_nothing() {
+        for (width, height, density, bottom) in [
+            (780, 1688, 2.0, 34.0),
+            (750, 1334, 2.0, 0.0),
+            (1080, 2340, 3.0, 24.0),
+            (1640, 2360, 2.0, 20.0),
+            (585, 745, 1.0, 0.0),
+            (1440, 900, 1.0, 0.0),
+            (1440, 420, 1.0, 0.0),
+            (400, 300, 1.0, 0.0),
+            (2532, 1170, 3.0, 21.0),
+        ] {
+            let mut game = Game::scene("pause-map").unwrap();
+            game.input(Input::Still(true));
+            game.input(Input::Screen(Screen { width, height, density, covered: [0.0, 0.0, bottom, 0.0] }));
+            game.frame(0.0);
+            let (picture, before) = (game.picture().tones.clone(), names(&game));
+            let controls = game.controls();
+            let link = controls.last().unwrap();
+            assert_eq!((link.name.as_str(), link.kind()), ("Privacy policy", 2));
+            let points = game.scale() as f32 / density;
+            for Control { name, place: [_, _, wide, high], .. } in &controls {
+                assert!(*wide.min(high) as f32 * points >= 44.0, "{name} on {width} x {height}");
+            }
+            tap(&mut game, "Privacy");
+            assert_eq!(game.link(), Some("https://krateron.com/privacy"));
+            assert_eq!(game.link(), None);
+            let output = game.frame(0.1);
+            assert_eq!((output.save, game.link()), (None, None));
+            assert_eq!(names(&game), before);
+            assert!(game.picture().tones == picture, "{width} x {height}");
+        }
+    }
+
+    #[test]
+    fn keys_reach_the_policy_and_the_tap_that_opens_the_pause_does_not() {
+        let mut game = Game::scene("map").unwrap();
+        game.input(Input::Screen(PHONE));
+        game.frame(1.0);
+        let pause = game.controls().into_iter().find(|control| control.name == "Pause").unwrap();
+        let (x, y) = pause.finger(&PHONE);
+        for _ in 0..2 {
+            game.input(Input::Press { id: 1, x, y });
+            game.input(Input::Release { id: 1, x, y });
+            assert_eq!(game.link(), None);
+        }
+        assert_eq!(names(&game).last().unwrap(), "Privacy policy");
+        (0..names(&game).len()).for_each(|_| game.input(Input::Key(Key::Next)));
+        assert_eq!(game.said(), "Privacy policy");
+        game.input(Input::Key(Key::Accept));
+        assert_eq!(game.link(), Some(PRIVACY));
     }
 
     #[test]

@@ -74,11 +74,16 @@ fn frame(seconds: f64) -> bool {
     })
 }
 
-/// What can be pressed, one a line: left, top, width, height, on, name.
+/// The address to open: `Game::link`. Empty: none.
+fn link() -> String {
+    with(|shell| shell.game.link().unwrap_or_default().into())
+}
+
+/// What can be pressed, one a line: left, top, width, height, `Control::kind`, name.
 fn controls() -> String {
     let line = |control: &game::Control| {
         let [left, top, width, height] = control.place;
-        format!("{left} {top} {width} {height} {} {}", u8::from(control.on), control.name)
+        format!("{left} {top} {width} {height} {} {}", control.kind(), control.name)
     };
     with(|shell| shell.game.controls().iter().map(line).collect::<Vec<_>>().join("\n"))
 }

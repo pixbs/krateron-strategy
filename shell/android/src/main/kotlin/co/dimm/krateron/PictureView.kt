@@ -1,12 +1,15 @@
 package co.dimm.krateron
 
 import android.annotation.SuppressLint
+import android.content.ActivityNotFoundException
 import android.content.Context
+import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Insets
 import android.graphics.Paint
 import android.graphics.Rect
+import android.net.Uri
 import android.os.VibrationEffect
 import android.os.Vibrator
 import android.view.Choreographer
@@ -53,6 +56,7 @@ class PictureView(context: Context, private val sounds: Sounds, private val keep
         Game.read(Game.save()).let { if (it.isNotEmpty()) keep(it) }
         Game.read(Game.sounds()).let { if (it.isNotEmpty()) sounds.play(it.split('\n')) }
         sounds.music.play(Game.read(Game.music()))
+        Game.read(Game.link()).let { if (it.isNotEmpty()) open(it) }
         when (Game.tap()) {
             1 -> VibrationEffect.EFFECT_TICK
             2 -> VibrationEffect.EFFECT_CLICK
@@ -61,6 +65,14 @@ class PictureView(context: Context, private val sounds: Sounds, private val keep
         }?.let { motor.vibrate(VibrationEffect.createPredefined(it)) }
         val next = Game.next()
         if (next == 0.0) wake() else if (next > 0) postDelayed(waker, (next * 1000).toLong())
+    }
+
+    private fun open(address: String) {
+        try {
+            context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(address)))
+        } catch (_: ActivityNotFoundException) {
+            // A device without a browser.
+        }
     }
 
     private fun take() {
