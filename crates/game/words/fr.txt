@@ -1,0 +1,542 @@
+# All words of the game in French. What each line is for and how much room it has: en.txt. How it is written: docs/words.md.
+#
+# One word for one thing:
+#   base            base (f)               panels         panneaux (m)
+#   drill           foreuse (f)            deep drill     forage profond (m)
+#   tower           bastion (m), as `tour` is the turn    high tower     haut bastion (m)
+#   spires          aiguilles (f)          clear them     dégager
+#   unit            unité (f)              rank           rang (m): `un rang 2` is a unit of rank 2
+#   raise a unit    monter (au rang 2)     goes dark      s'éteint
+#   ore             minerai (m), counted: 1 minerai, 2 minerais
+#   energy          énergie (f), counted: 1 énergie, 2 énergies
+#   skill           talent (m)             learn          apprendre
+#   crossing        passage                again          encore        harvest   récolte
+#   coin            pièce (f)              turn           tour (m)
+#   realm, your land  ton territoire       land           terrain (m)   tile      case (f)
+#   sides           les Rouges, les Jaunes, les Verts, les Bleus: always many, `Les Bleus gagnent`
+# The player is `tu`, and no line tells whether a man or a woman plays.
+# Before : ; ! ? and inside « » stands a blank where no row breaks, U+00A0.
+
+list.commas: {text}, {next}
+list.last: {list} et {last}
+list.sentences: {text} {next}
+list.rows: {text} {next}
+list.said: {text}. {next}
+
+side.red: Les Rouges
+side.yellow: Les Jaunes
+side.green: Les Verts
+side.blue: Les Bleus
+# Behind a thing or a planet: `base, aux Bleus`, `est aux Bleus`. Where a sentence needs `des Bleus` it has a line for each.
+whose.red: aux Rouges
+whose.yellow: aux Jaunes
+whose.green: aux Verts
+whose.blue: aux Bleus
+
+thing.land: terrain
+thing.spires: aiguilles
+thing.base: base
+thing.panels: panneaux
+thing.drill: foreuse
+thing.tower: bastion
+thing.high-tower: haut bastion
+thing.unit: unité
+
+# KEYS.
+key.end: Fin du tour
+key.faster: Plus vite
+key.win: Gagner
+key.close: Fermer
+key.undo: Annuler
+key.back: Retour
+key.map: Carte
+key.go-on: Jouer
+key.next-line: Suite
+key.next-planet: Suivante
+key.again: Rejouer
+key.easier: Facile +{ore}
+key.hard: Difficile
+key.guide: Guide
+key.title: Krateron
+key.play: Jouer
+key.free: Jeu libre
+key.galaxies: Galaxies
+key.page-before: Précédent
+key.next-page: Suivant
+key.find: Chercher
+key.size: Taille
+key.rivals: Rivaux
+key.sharp: Force
+key.new: Autre
+key.unit: Unité
+key.rank-up: Monter
+key.panels: Panneau
+key.drill: Foreuse
+key.tower: Bastion
+key.high-tower: Haut bastion
+key.rank: Rang {rank}
+key.base: Base
+key.build: Construire
+key.move-again: Encore
+key.skills: Talents
+key.learn: Apprendre
+key.sound: Son
+key.music: Musique
+key.motion: Animation
+key.speed-1: Vitesse 1
+key.speed-2: Vitesse 2
+key.speed-3: Vitesse 3
+pause.privacy: Politique de confidentialité
+
+# PLATE above the keys.
+name.unit: Unité
+name.rank: Rang {rank}
+name.their-rank side=yellow: Rang {rank} des Jaunes
+name.their-rank side=green: Rang {rank} des Verts
+name.their-rank side=blue: Rang {rank} des Bleus
+name.their-rank: {side} : rang {rank}
+name.base: Base
+name.panels: Panneaux
+name.drill: Foreuse
+name.tower: Bastion
+name.high-tower: Haut bastion
+name.free thing=land: Terrain libre
+name.free thing=base: Base libre
+name.free thing=panels: Panneaux libres
+name.free thing=drill: Foreuse libre
+name.free thing=tower: Bastion libre
+name.free thing=high-tower: Haut bastion libre
+name.free: Libre : {thing}
+name.theirs side=yellow thing=land: Terrain jaune
+name.theirs side=yellow thing=base: Base jaune
+name.theirs side=yellow thing=panels: Panneaux jaunes
+name.theirs side=yellow thing=drill: Foreuse jaune
+name.theirs side=yellow thing=tower: Bastion jaune
+name.theirs side=yellow thing=high-tower: Haut bastion jaune
+name.theirs side=green thing=land: Terrain vert
+name.theirs side=green thing=base: Base verte
+name.theirs side=green thing=panels: Panneaux verts
+name.theirs side=green thing=drill: Foreuse verte
+name.theirs side=green thing=tower: Bastion vert
+name.theirs side=green thing=high-tower: Haut bastion vert
+name.theirs side=blue thing=land: Terrain bleu
+name.theirs side=blue thing=base: Base bleue
+name.theirs side=blue thing=panels: Panneaux bleus
+name.theirs side=blue thing=drill: Foreuse bleue
+name.theirs side=blue thing=tower: Bastion bleu
+name.theirs side=blue thing=high-tower: Haut bastion bleu
+name.theirs: {side} : {thing}
+
+takes.land: le terrain
+takes.spires: les aiguilles
+takes.panels: les panneaux
+takes.rank-1: le rang 1
+takes.drills: les foreuses
+takes.bases: les bases
+takes.all: tout
+takes.all-but-high: tout, sauf un haut bastion
+
+unit.takes: Prend {what}.
+unit.tower-stops: Un bastion l’arrête.
+unit.eats: Mange 2 énergies et 1 minerai.
+unit.raising: Monter en rang lui coûte son coup.
+unit.raised: Monter en rang lui a coûté son coup. Elle rejoue au prochain tour.
+unit.done: A fini pour ce tour.
+
+buy.rank-2: Prendra {what}.
+buy.rank-3: Prendra {what}, et mangera 1 minerai par tour.
+buy.panels: Construis des panneaux. Ils donnent 2 énergies par tour.
+buy.drill: Construis une foreuse. Elle change 3 énergies en {ore} minerais.
+buy.tower: Arrête les rangs 1 et 2, sur sa case et à côté.
+buy.high-tower: Rehausse un bastion. Il arrête tout, tant que tu as de l’énergie.
+
+taken.any: N’importe quelle unité la prend.
+taken.any thing=land: N’importe quelle unité le prend.
+taken.any thing=panels: N’importe quelle unité les prend.
+taken.any thing=base: N’importe quelle unité la prend, et un quart de son minerai.
+taken.rank: Un rang {rank} la prend.
+taken.rank thing=land: Un rang {rank} le prend.
+taken.rank thing=tower: Un rang {rank} le prend.
+taken.rank thing=high-tower: Un rang {rank} le prend.
+taken.rank thing=panels: Un rang {rank} les prend.
+taken.rank thing=base: Un rang {rank} la prend, et un quart de son minerai.
+taken.only: Seul un rang {rank} la prend.
+taken.only thing=land: Seul un rang {rank} le prend.
+taken.only thing=tower: Seul un rang {rank} le prend.
+taken.only thing=high-tower: Seul un rang {rank} le prend.
+taken.only thing=panels: Seul un rang {rank} les prend.
+taken.only thing=base: Seul un rang {rank} la prend, et un quart de son minerai.
+taken.none-here: Seul un rang {rank} la prend. Tu n’en as pas ici.
+taken.none-here thing=land: Seul un rang {rank} le prend. Tu n’en as pas ici.
+taken.none-here thing=tower: Seul un rang {rank} le prend. Tu n’en as pas ici.
+taken.none-here thing=high-tower: Seul un rang {rank} le prend. Tu n’en as pas ici.
+taken.none-here thing=panels: Seul un rang {rank} les prend. Tu n’en as pas ici.
+taken.never: Personne ne la prend tant que le haut bastion a de l’énergie.
+taken.never thing=land: Personne ne le prend tant que le haut bastion a de l’énergie.
+taken.never thing=tower: Personne ne le prend tant que le haut bastion a de l’énergie.
+taken.never thing=high-tower: Personne ne le prend tant qu’il a de l’énergie.
+taken.never thing=panels: Personne ne les prend tant que le haut bastion a de l’énergie.
+yours.done: Les tiennes ont fini pour ce tour.
+yours.done units=1: La tienne a fini pour ce tour.
+yours.far: Les tiennes sont trop loin.
+yours.far units=1: La tienne est trop loin.
+
+water.name: Eau
+water.text: Personne ne marche ici.
+water.crossing: Avec Passage, une unité franchit une case d’eau.
+spires.name: Aiguilles
+spires.text: Ne donnent rien et s’étendent. Envoie une unité dessus pour les dégager.
+land.name: Terrain vide
+land.gives: Donne 1 énergie par tour.
+land.walk: Tes unités y marchent.
+land.tower: Un bastion garde le terrain d’à côté.
+
+base.gives-both: Donne 1 minerai et 1 énergie par tour.
+base.gives-ore: Donne 1 minerai par tour.
+base.seat: Le centre de ton territoire.
+base.units: Les unités sortent d’ici.
+base.new-unit: Une unité posée chez toi peut encore bouger. Ailleurs, son coup est joué.
+panels.text: Donnent 2 énergies par tour.
+drill.text: Change 3 énergies en {ore} minerais par tour.
+tower.text: Arrête les rangs 1 et 2, ici et à côté.
+high-tower.text: Arrête tout, ici et à côté. Mange {energy} énergies par tour.
+again.name: Encore
+again.text: Une unité bouge une fois de plus pour {energy} énergies.
+
+far.name: Trop loin
+far.text: Une unité traverse ton territoire, puis fait un pas dehors.
+guarded.name: Sous garde
+guarded.tower: Il y a un bastion à côté.
+guarded.high-tower: Il y a un haut bastion à côté.
+guarded.needs: Il faut un rang {rank}.
+guarded.never: Personne n’entre tant qu’il a de l’énergie.
+guarded.nobody: Personne
+missed.name: Pas là
+missed.text: Rien n’a été acheté.
+dear.name: Trop cher
+dear.ore price=1: Coûte {price} minerai, tu en as {ore}.
+dear.ore: Coûte {price} minerais, tu en as {ore}.
+dear.energy: Coûte {price} énergies, tu en as {energy}.
+
+turn.theirs: À eux de jouer.
+climbs.name: Les prix montent
+climbs.text thing=panels: Les prochains {thing} coûtent {price} minerais. Chaque panneau que tu as ajoute 1.
+climbs.text: La prochaine {thing} coûte {price} minerais. Chaque {thing} que tu as ajoute 1.
+starves.name: Trop peu d’énergie
+starves.text units=one: {units} unité s’éteint à la fin de ce tour.
+starves.text: {units} unités s’éteignent à la fin de ce tour.
+wins.name: {side} gagnent dans {turns} tours
+wins.name turns=1: {side} gagnent au prochain tour
+wins.text: Prends plus de terrain qu’ils ne peuvent en reprendre.
+can-win.name: Tu peux gagner
+can-win.text: Gagne maintenant, ou joue jusqu’à avoir toute la planète.
+hold.name: Assez de terrain
+hold.text turns=one: Tiens-le encore {turns} tour, et tu gagnes.
+hold.text: Tiens-le encore {turns} tours, et tu gagnes.
+cut.name: Ton territoire est coupé
+cut.text: Chaque partie a sa base et sa réserve. Réunis-les.
+rival.lost-base: {side} ont perdu une base
+rival.lost-base-text: Bien : une part de leur minerai est à toi. Ils en fondent une autre.
+rival.cut: {side} sont coupés en deux
+rival.cut-energy: 1 minerai de plus pour eux. Tant mieux si leurs unités y manquent d’énergie.
+rival.cut-ore: Mauvais pour toi : la nouvelle base leur donne 1 minerai de plus.
+rival.lost-units units=one: {side} ont perdu {units} unité
+rival.lost-units: {side} ont perdu {units} unités
+rival.lost-units-text: Isolées, sans place pour une base.
+
+goal.name: But
+goal.hold: Tiens {wanted} cases sur {land} pendant {turns} tours.
+goal.hold turns=1: Tiens {wanted} cases sur {land}.
+goal.you-hold: Tu en tiens {own}.
+goal.ore: Produis {wanted} minerais par tour.
+goal.you-make-ore: Tu en produis {ore}.
+goal.energy: Produis {wanted} énergies par tour.
+goal.you-make-energy: Tu en produis {energy}.
+goal.take-all side=yellow: Prends toutes les cases des Jaunes.
+goal.take-all side=green: Prends toutes les cases des Verts.
+goal.take-all side=blue: Prends toutes les cases des Bleus.
+goal.take-all: Prends tout ce qui est {side}.
+goal.take-all-others: Prends toutes les cases des autres.
+goal.left: Il en reste {tiles}.
+
+# What is lost is always feminine: une unité, une case, une base.
+lost.name: Tu as perdu
+lost.all: {list}.
+lost.units units=one: {units} unité
+lost.units: {units} unités
+lost.tiles tiles=one: {tiles} case
+lost.tiles: {tiles} cases
+lost.bases bases=one: {bases} base
+lost.bases: {bases} bases
+lost.took count=1: {side} l’ont prise avec un rang {rank}.
+lost.took: {side} les ont prises avec un rang {rank}.
+lost.took-two other=red: {side} (rang {rank}) et les Rouges (rang {other_rank}) les ont prises.
+lost.took-two other=yellow: {side} (rang {rank}) et les Jaunes (rang {other_rank}) les ont prises.
+lost.took-two other=green: {side} (rang {rank}) et les Verts (rang {other_rank}) les ont prises.
+lost.took-two other=blue: {side} (rang {rank}) et les Bleus (rang {other_rank}) les ont prises.
+lost.took-two: {side} (rang {rank}), puis {other} (rang {other_rank}) les ont prises.
+lost.took-many: {units} unités les ont prises.
+lost.cut: {side} les ont isolées avec un rang {rank}, sans place pour une base.
+lost.cut-two other=red: {side} (rang {rank}) et les Rouges (rang {other_rank}) les ont isolées, sans place pour une base.
+lost.cut-two other=yellow: {side} (rang {rank}) et les Jaunes (rang {other_rank}) les ont isolées, sans place pour une base.
+lost.cut-two other=green: {side} (rang {rank}) et les Verts (rang {other_rank}) les ont isolées, sans place pour une base.
+lost.cut-two other=blue: {side} (rang {rank}) et les Bleus (rang {other_rank}) les ont isolées, sans place pour une base.
+lost.cut-two: {side} (rang {rank}), puis {other} (rang {other_rank}) les ont isolées, sans place pour une base.
+lost.cut-many: {units} unités les ont isolées, sans place pour une base.
+lost.cut-some units=one: {units} unité était isolée, sans place pour une base.
+lost.cut-some: {units} unités étaient isolées, sans place pour une base.
+lost.dark count=1: Elle n’avait plus d’énergie.
+lost.dark: Elles n’avaient plus d’énergie.
+lost.dark-some units=one: {units} n’avait plus d’énergie.
+lost.dark-some: {units} n’avaient plus d’énergie.
+
+since.took: {side} ont pris ta {thing} avec un rang {rank}.
+since.took thing=land: {side} ont pris ton {thing} avec un rang {rank}.
+since.took thing=tower: {side} ont pris ton {thing} avec un rang {rank}.
+since.took thing=high-tower: {side} ont pris ton {thing} avec un rang {rank}.
+since.took thing=panels: {side} ont pris tes {thing} avec un rang {rank}.
+since.took-unit: {side} ont pris ton rang {lost} avec un rang {rank}.
+since.took-both: {side} ont pris ton rang {lost} et ta {thing} avec un rang {rank}.
+since.took-both thing=land: {side} ont pris ton rang {lost} et ton {thing} avec un rang {rank}.
+since.took-both thing=tower: {side} ont pris ton rang {lost} et ton {thing} avec un rang {rank}.
+since.took-both thing=high-tower: {side} ont pris ton rang {lost} et ton {thing} avec un rang {rank}.
+since.took-both thing=panels: {side} ont pris ton rang {lost} et tes {thing} avec un rang {rank}.
+since.it-took: Il a pris ta {thing}.
+since.it-took thing=land: Il a pris ton {thing}.
+since.it-took thing=tower: Il a pris ton {thing}.
+since.it-took thing=high-tower: Il a pris ton {thing}.
+since.it-took thing=panels: Il a pris tes {thing}.
+since.it-took-unit: Il a pris ton rang {lost}.
+since.it-took-both: Il a pris ton rang {lost} et ta {thing}.
+since.it-took-both thing=land: Il a pris ton rang {lost} et ton {thing}.
+since.it-took-both thing=tower: Il a pris ton rang {lost} et ton {thing}.
+since.it-took-both thing=high-tower: Il a pris ton rang {lost} et ton {thing}.
+since.it-took-both thing=panels: Il a pris ton rang {lost} et tes {thing}.
+since.base: Ta base est tombée. Une nouvelle se dresse ici.
+since.dark: Ton unité n’avait plus d’énergie.
+since.cut-off: Ton unité était isolée, sans place pour une base.
+since.land: C’était à toi il y a un tour.
+
+# LESSONS: four rows of about 22 letters.
+lesson-name.land: Terrain
+lesson-name.unit: Unité
+lesson-name.energy: Énergie
+lesson-name.skills: Talents
+lesson-name.bases: Bases
+lesson.land: Une unité prend une case par tour. Touche-la, puis une case claire.
+lesson.unit: Ta base vend des unités contre du minerai. Chacune prend une case par tour.
+lesson.energy: Les unités en mangent, le terrain en donne. Prends-en, ou une unité s’éteint.
+lesson.skills: Paie en minerai pour en apprendre un. Il vaut pour cette planète.
+lesson.bases: Un rang 2 entre dans une base. Un quart de son minerai est à toi.
+lesson.rank-2: Monte une unité au rang 2. Elle prend le rang 1, les foreuses et les bases.
+lesson.rank-3: Monte un rang 2 au rang 3. Il prend tout, et mange 1 minerai par tour.
+lesson.panels: Ils donnent 2 énergies par tour. Construis-en sur un terrain vide.
+lesson.drill: Elle change 3 énergies en 2 minerais par tour. Construis-en une.
+lesson.tower: Il arrête les rangs 1 et 2, ici et à côté.
+lesson.high-tower: Rehausse un bastion. Il arrête tout, pour 3 énergies par tour.
+lesson.harvest: Les aiguilles rapportent 2 minerais. Envoie une unité dessus.
+lesson.crossing: Les unités passent une case d’eau. Essaie l’autre rive.
+lesson.again: Une unité qui a fini bouge encore, pour 3 énergies.
+lesson.deep-drill: Tes foreuses donnent 3 minerais au lieu de 2. Finis le tour.
+
+# SKILLS.
+skills.title: Talents
+skill.rank-2: Rang 2
+skill.rank-3: Rang 3
+skill.panels: Panneaux
+skill.crossing: Passage
+skill.again: Encore
+skill.drill: Foreuse
+skill.harvest: Récolte
+skill.deep-drill: Forage profond
+skill.tower: Bastion
+skill.high-tower: Haut bastion
+skill-text.rank-2: Monte une unité au rang 2. Elle prend le rang 1, les foreuses et les bases.
+skill-text.rank-3: Il prend tout, et mange 1 minerai par tour.
+skill-text.panels: Construis des panneaux. Ils donnent 2 énergies par tour.
+skill-text.crossing: Les unités passent une case d’eau.
+skill-text.again: Une unité bouge une fois de plus pour 3 énergies.
+skill-text.drill: Construis des foreuses. Elles changent 3 énergies en 2 minerais.
+skill-text.harvest: Dégager des aiguilles rapporte 2 minerais.
+skill-text.deep-drill: Chaque foreuse donne 3 minerais au lieu de 2.
+skill-text.tower: Arrête les rangs 1 et 2, sur sa case et à côté.
+skill-text.high-tower: Rehausse un bastion. Il arrête tout, tant que tu as de l’énergie.
+skill.learnt: Appris.
+skill.you-have: Tu en as {ore}.
+skill.learn-first: Apprends d’abord {skill}.
+skill.win-planet: Pour l’avoir, gagne : {planet}.
+
+gift.free: Libre
+gift.size-6: Taille 6
+gift.rivals-3: 3 rivaux
+gift.sharp: Force 3
+gift-text.free: Des planètes sans nom.
+gift-text.size-6: La taille 6 en jeu libre.
+gift-text.rivals-3: Un troisième rival en jeu libre.
+gift-text.sharp: Les rivaux les plus forts en jeu libre.
+
+# THE END of a match, on a receipt.
+end.name: {planet}|est {side}
+end.name side=red: {planet}|est à toi
+end.turns: Tours
+end.units-lost: Unités perdues
+end.bases-lost: Bases perdues
+end.turns-of: Tours {turns}, bien : {par}
+end.units-lost-of: Unités perdues {units}
+end.bases-lost-of: Bases perdues {bases}
+end.score: Score
+end.coins: {coins} pièces
+end.coins coins=1: Pièce
+end.of-all: {now} sur {all}
+end.opens: {galaxy} est ouverte.
+end.open-more: {galaxies} galaxies sont ouvertes
+end.open-names: {names}.
+end.more-turns: En {turns} tours, ça vaut plus.
+end.more-bases: Sans perdre de base, ça vaut plus.
+end.more-units: Sans perdre d’unité, ça vaut plus.
+end.held: {side} ont tenu {wanted} cases sur {land} pendant {turns} tours.
+end.held turns=1: {side} ont tenu {wanted} cases sur {land}.
+end.last-base: Tour {turn} : un rang {rank} a pris ta dernière base.|Plus une case libre pour en fonder une autre.
+advice.starved: Tes unités ont manqué d’énergie. Compte-la avant d’acheter.
+advice.base: Ils ont passé tes rangs 1. Garde un rang 2 près de la base, ou frappe en premier.
+advice.units: Ils avaient plus d’unités. Chacune prend une case par tour.
+advice.ore: Tu as gardé ton minerai. En réserve, il ne sert à rien.
+advice.faster: Ils ont été plus rapides. Regarde toute la planète et prends d’abord le côté vide.
+
+# THE MAP.
+map.galaxies: Galaxies
+map.tap-galaxy: {won} planètes sur {all} sont à toi. Touche une galaxie.
+map.tap-galaxy won=one: {won} planète sur {all} est à toi. Touche une galaxie.
+map.tap-planet: {won} planètes sur {all} sont à toi. Touche une planète.
+map.tap-planet won=one: {won} planète sur {all} est à toi. Touche une planète.
+map.closed: Fermée
+map.win-first: Gagne d’abord : {planets}.
+map.win-some: Gagnes-en {needs} : {names}.|Tu en as {won}.
+map.of-all: {now} sur {all}
+map.win: Gagne {galaxy}
+map.win-of: Gagnes-en {needs} sur {all}
+map.you-have: Tu as
+map.you-get: À gagner
+
+# FREE PLAY.
+free.planet: Planète {number}
+free.number: Ce numéro donne toujours cette planète.
+free.size: D’abord sa taille.
+free.rivals: Puis le nombre de rivaux.
+free.sharp: Puis leur force.
+free.digits: Puis quatre chiffres au choix.
+
+# THE GUIDE.
+guide.title: Guide
+guide.page: {page} sur {all}
+guide-name.land: Terrain
+guide-name.ore: Minerai
+guide-name.units: Unités
+guide-name.energy: Énergie
+guide-name.skills: Talents
+guide-name.bases: Bases
+guide-name.towers: Bastions
+guide-name.win: Gagner et perdre
+guide.land: Une unité prend une case par tour, à côté de ton territoire. En chemin, elle y traverse jusqu’à 4 cases.
+guide.ore: Ta base donne 1 minerai par tour, une foreuse 2. Plus tu as d’une chose, plus la prochaine coûte cher.
+guide.units: Rang 1, un trait : prend le terrain vide, même à un rival. Rang 2, deux traits : prend le rang 1, les foreuses et les bases. Rang 3 : prend aussi les bastions, et toutes les unités.
+guide.energy: Une case vide en donne 1, des panneaux 2. Une unité en mange 1 ou 2, une foreuse 3. S’il en manque, des unités s’éteignent.
+guide.skills: Une planète gagnée donne un talent pour de bon. En partie, tu paies en minerai pour l’apprendre. Chacun rend le suivant plus cher.
+guide.bases: Un rang 2 peut prendre une base. Un territoire qui a perdu la sienne ou s’est fait couper en fonde une sur une case sans unité. S’il n’y en a pas, tout est perdu, les unités aussi.
+guide.towers: Un bastion garde sa case et les tiennes à côté : les rangs 1 et 2 n’entrent pas. Un haut bastion arrête tout, pour 3 énergies par tour. Sans énergie, il n’arrête personne.
+guide.win: Tiens du terrain jusqu’au trait, le plus souvent 3 tours, ou ne laisse aucune base aux rivaux : gagne, ou joue encore. Tu perds si un rival y arrive, ou s’il ne te reste aucune base.
+
+# WHO SPEAKS. Ring and Hood are names, the others are what they are.
+who.ring: Ring
+who.hood: Hood
+who.machine: Machine
+who.officer: Agent
+who.ticket: Agent
+who.lady: Madame
+who.commander: Commandant
+
+# SCREEN READER. What stands behind a thing fits all of them, he, she and many: `base, sous garde`, `panneaux, à prendre`.
+said.unit: unité, rang {rank}
+said.free: libre
+said.yours: à toi
+said.chosen: sélection
+said.can-move: peut bouger
+said.can-build: place pour construire
+said.goes-dark: va s’éteindre
+said.can-be-taken: à prendre
+said.lost: perte récente
+said.no-energy: sans énergie
+said.takes-energy: coûte 1 énergie
+said.joins: rejoint ton territoire
+said.guarded: sous garde
+said.guarded-rank-2: sous garde, il faut un rang 2
+said.guarded-rank-3: sous garde, il faut un rang 3
+said.guarded-never: sous garde, personne n’entre
+said.needs-rank-2: il faut un rang 2
+said.needs-rank-3: il faut un rang 3
+said.price ore=one: {thing}, {ore} minerai
+said.price: {thing}, {ore} minerais
+said.choose: choisis une case
+said.choose-for: {thing} : choisis une case
+said.turn: Tour {turn}
+said.turn-of side=yellow: Au tour des Jaunes
+said.turn-of side=green: Au tour des Verts
+said.turn-of side=blue: Au tour des Bleus
+said.turn-of: La main est {side}
+said.rival units=one: {side} : {land} cases, {units} unité
+said.rival: {side} : {land} cases, {units} unités
+said.lost-units units=one: {units} unité perdue
+said.lost-units: {units} unités perdues
+said.lost-land land=one: {land} case perdue
+said.lost-land: {land} cases perdues
+said.lost-bases bases=one: {bases} base perdue
+said.lost-bases: {bases} bases perdues
+said.goal-last land=one: But : prends la dernière case du rival, {land} seule
+said.goal-last: But : prends les {land} dernières cases du rival
+said.goal-land: But : {own} cases sur {wanted}, tenues {held} tours sur {turns}
+said.goal-land turns=1: But : {own} cases sur {wanted}
+said.goal-ore: But : {wanted} minerais de plus en un tour
+said.goal-energy: But : {wanted} énergies de plus en un tour
+said.can-win: Tu peux gagner
+said.has-it side=yellow: les Jaunes l’ont
+said.has-it side=green: les Verts l’ont
+said.has-it side=blue: les Bleus l’ont
+said.has-it: déjà {side}
+said.costs ore=one: {ore} minerai
+said.costs: {ore} minerais
+said.learnt: appris
+said.can-learn: à apprendre
+said.too-dear: trop cher
+said.needs-before: il faut d’abord le talent précédent
+said.not-found: pas encore trouvé
+said.stock: {what} {now} {next}
+stock.ore: Minerai
+stock.energy: Énergie
+said.pause: Pause
+said.on: {what} : oui
+said.off: {what} : non
+said.go-on: Continuer
+said.skip: Passer
+said.easier: Plus facile, minerai +{ore}
+said.hard-coin: Difficile, pièce +1
+said.another-planet: Une autre planète
+said.speaks: {who} : {words}
+said.count: {what} : {less}.
+said.score: Score {score}.
+said.points: Score {score}
+said.closed: fermée
+said.open: ouverte
+said.won: gagnée
+said.won-hard: gagnée en difficile
+said.final: finale
+said.gives: donne {gift}
+said.coins: Pièces, {now} sur {all}
+said.page-before: Page précédente
+said.next-page: Page suivante
+said.size: Taille {size}
+said.rivals: Rivaux {rivals}
+said.sharp: Force {sharp}
+said.number: Numéro {number}
+
+page.name: Krateron
+page.text: Stratégie au tour par tour sur une petite planète de glace et de basalte.
