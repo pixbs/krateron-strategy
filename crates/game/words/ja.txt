@@ -1,0 +1,446 @@
+# All words of the game in Japanese. How a line looks and is proven: docs/words.md.
+#
+# One word for one thing:
+#   base 基地                  panels パネル                 drill ドリル
+#   tower 塔                   high tower 高い塔            spires 岩
+#   unit ユニット, 1体         rank ランク                   raise a unit 上げる, ランクアップ
+#   ore 鉱石                   energy 電力                   goes dark 消える
+#   skill スキル               learn 習得                    store 倉庫
+#   tile マス                  land 土地, empty 空き地       realm 領土
+#   turn ターン                move 動く, 行動               rival 敵
+#   coin コイン                score スコア                  goal 目標
+#   Crossing 水越え            Again 再行動                  Harvest 採石
+#   Deep drill 深掘り          sharp 強い, 強敵              guarded 守られている
+#   planet 星                  galaxy 銀河                   free play 自由対戦
+#   leader リーダー            columns 柱                    counter 窓口, stamp 判
+#
+# The interface speaks in short plain sentences, without です and without a word for "you".
+# A character is 13 pixels wide in small letters. Figures and blanks are those of the other languages, 、。？！： are wide.
+
+list.commas: {text}、{next}
+list.last: {list}、{last}
+list.sentences: {text}{next}
+list.rows: {text}{next}
+list.said: {text}。{next}
+
+side.red: 赤
+side.yellow: 黄色
+side.green: 緑
+side.blue: 青
+whose.red: 赤
+whose.yellow: 黄色
+whose.green: 緑
+whose.blue: 青
+
+thing.land: 土地
+thing.spires: 岩
+thing.base: 基地
+thing.panels: パネル
+thing.drill: ドリル
+thing.tower: 塔
+thing.high-tower: 高い塔
+thing.unit: ユニット
+
+# KEYS
+key.end: ターン終了
+key.faster: 早送り
+key.win: 勝利
+key.close: 閉じる
+key.undo: 取り消す
+key.back: 戻る
+# Back to the match: "to the game".
+key.go-on: ゲームへ
+key.next-line: 次へ
+key.next-planet: 次の星
+key.easier: 簡単 +{ore}
+key.hard: ハード
+key.title: Krateron
+key.play: はじめる
+key.free: 自由対戦
+key.galaxies: 銀河
+key.page-before: 前へ
+key.next-page: 次へ
+key.find: 探す
+key.size: サイズ
+# How many.
+key.rivals: 敵の数
+# How strong.
+key.sharp: 強さ
+# Another planet.
+key.new: 別の星
+key.unit: ユニット
+key.panels: パネル
+key.drill: ドリル
+key.tower: 塔
+key.high-tower: 高い塔
+key.rank: ランク{rank}
+key.move-again: 再行動
+key.rank-up: ランクアップ
+key.base: 基地
+key.build: 建設
+key.skills: スキル
+key.learn: 習得
+key.sound: 効果音
+key.music: 音楽
+key.guide: ガイド
+key.again: やり直す
+key.map: マップ
+key.motion: 動き
+key.speed-1: 速さ1
+key.speed-2: 速さ2
+key.speed-3: 速さ3
+pause.privacy: プライバシーポリシー
+
+# PLATE
+name.unit: ユニット
+name.rank: ランク{rank}
+name.their-rank: {side}のランク{rank}
+name.base: 基地
+name.panels: パネル
+name.drill: ドリル
+name.tower: 塔
+name.high-tower: 高い塔
+name.free thing=land: 空き地
+name.free: 中立の{thing}
+name.theirs: {side}の{thing}
+
+takes.land: 土地
+takes.spires: 岩
+takes.panels: パネル
+takes.rank-1: ランク1
+takes.drills: ドリル
+takes.bases: 基地
+takes.all: すべて
+takes.all-but-high: 高い塔以外のすべて
+
+unit.takes: {what}を取れる。
+unit.tower-stops: 塔には止められてしまう。
+unit.eats: 電力2と鉱石1を食う。
+unit.raising: 上げると、このターンは動けない。
+unit.raised: 上げたので、もう動けない。次のターンにまた動ける。
+unit.done: このターンは行動ずみ。
+
+buy.rank-2: {what}を取れるようになる。
+buy.rank-3: {what}を取れる。毎ターン鉱石を1食う。
+buy.panels: パネルを建てる。毎ターン電力2を生む。
+buy.drill: ドリルを建てる。電力3を鉱石{ore}に変える。
+buy.tower: このマスと隣のマスで、ランク1と2を止める。
+buy.high-tower: 塔を高くする。電力があるかぎり、すべてを止める。
+
+taken.any: どのユニットでも取れる。
+taken.any thing=base: どのユニットでも取れる。鉱石の4分の1も手に入る。
+taken.rank: ランク{rank}で取れる。
+taken.rank thing=base: ランク{rank}で取れる。鉱石の4分の1も手に入る。
+taken.only: ランク{rank}でしか取れない。
+taken.only thing=base: ランク{rank}でしか取れない。鉱石の4分の1も手に入る。
+taken.none-here: ランク{rank}でしか取れない。ここには1体もいない。
+taken.never: 高い塔に電力があるうちは、取れない。
+yours.done: 取れるユニットは、もう行動ずみ。
+yours.far: 取れるユニットは、遠すぎる。
+
+water.name: 水
+water.text: ここは歩けない。
+water.crossing: 水越えなら、1マス越えられる。
+spires.name: 岩
+spires.text: 何も生まず、広がっていく。ユニットが入れば片づく。
+land.name: 空き地
+land.gives: 毎ターン電力1を生む。
+land.walk: ユニットが通れる。
+land.tower: 隣の土地は塔が守る。
+
+base.gives-both: 毎ターン鉱石1と電力1を生む。
+base.gives-ore: 毎ターン鉱石1を生む。
+base.seat: 領土の中心。
+base.units: ユニットはここで生まれる。
+base.new-unit: 新しいユニットは、自分の土地ならすぐ動ける。外に置くと行動ずみ。
+panels.text: 毎ターン電力2を生む。
+drill.text: 毎ターン電力3を鉱石{ore}に変える。
+tower.text: このマスと隣のマスで、ランク1と2を止める。
+high-tower.text: このマスと隣のマスで、すべてを止める。毎ターン電力が{energy}必要。
+again.name: 再行動
+again.text: 電力{energy}で、もう一度動ける。
+
+far.name: 遠すぎる
+far.text: ユニットは自分の土地を通り、その外へ1マス出られる。
+guarded.name: 守られている
+guarded.tower: 隣に塔がある。
+guarded.high-tower: 隣に高い塔がある。
+guarded.needs: ランク{rank}が必要。
+guarded.never: 電力があるうちは、誰も入れない。
+guarded.nobody: 不可
+missed.name: そこは無理
+missed.text: 何も買わなかった。
+dear.name: 足りない
+dear.ore: 鉱石が{price}必要。今は{ore}。
+dear.energy: 電力が{price}必要。今は{energy}。
+
+turn.theirs: 敵が動く番。
+climbs.name: 値上がり
+climbs.text: 次の{thing}は鉱石{price}。ひとつ持つごとに1上がる。
+climbs.text thing=unit: 次の{thing}は鉱石{price}。1体いるごとに1上がる。
+starves.name: 電力不足
+starves.text: このターンの終わりに、ユニットが{units}体消える。
+wins.name: {side}の勝ちまで{turns}ターン
+wins.name turns=1: 次のターンで{side}の勝ち
+wins.text: 取り返しきれないほど、土地を奪おう。
+can-win.name: 勝てる
+can-win.text: ここで勝つか、星をすべて取るか。
+hold.name: 土地は十分
+hold.text: あと{turns}ターン守れば勝ち。
+cut.name: 領土が切れた
+cut.text: 基地も倉庫も別々になった。またつなごう。
+rival.lost-base: {side}が基地を失った
+rival.lost-base-text: 鉱石の一部が手に入った。敵は新しい基地を作った。
+rival.cut: {side}の領土が割れた
+rival.cut-energy: 敵の鉱石は1増える。そこのユニットが電力切れになれば、こちらの得。
+rival.cut-ore: こちらの損。新しい基地が、敵に鉱石を1多く生む。
+rival.lost-units: {side}が{units}体失った
+rival.lost-units-text: 切り離されて、基地を作る場所もなかった。
+
+goal.name: 目標
+goal.hold: {land}マス中{wanted}マスを{turns}ターン守る。
+goal.hold turns=1: {land}マス中{wanted}マスを取る。
+goal.you-hold: 今は{own}マス。
+goal.ore: 鉱石を毎ターン{wanted}にする。
+goal.you-make-ore: 今は{ore}。
+goal.energy: 電力を毎ターン{wanted}にする。
+goal.you-make-energy: 今は{energy}。
+goal.take-all: {side}の土地をすべて取る。
+goal.take-all-others: 敵の土地をすべて取る。
+goal.left: 残り{tiles}マス。
+
+lost.name: 失ったもの
+lost.all: {list}。
+lost.units: ユニット{units}体
+lost.tiles: 土地{tiles}マス
+lost.bases: 基地{bases}つ
+lost.took: {side}のランク{rank}に取られた。
+lost.took-two: {side}のランク{rank}と、{other}のランク{other_rank}に取られた。
+lost.took-many: {units}体のユニットに取られた。
+lost.cut: {side}のランク{rank}に切り離された。基地を作る場所もなかった。
+lost.cut-two: {side}のランク{rank}と、{other}のランク{other_rank}に切り離された。基地を作る場所もなかった。
+lost.cut-many: {units}体のユニットに切り離された。基地を作る場所もなかった。
+lost.cut-some: {units}体は切り離された。基地を作る場所もなかった。
+lost.dark: 電力が足りなかった。
+lost.dark-some: {units}体は電力が足りなかった。
+
+since.took: {side}のランク{rank}に、{thing}を取られた。
+since.took-unit: {side}のランク{rank}に、ランク{lost}を取られた。
+since.took-both: {side}のランク{rank}に、ランク{lost}と{thing}を取られた。
+since.it-took: ここの{thing}を取られた。
+since.it-took-unit: ここのランク{lost}を取られた。
+since.it-took-both: ここのランク{lost}と{thing}を取られた。
+since.base: 基地が落ちた。ここに新しい基地ができた。
+since.dark: ユニットの電力が足りなかった。
+since.cut-off: ユニットが切り離された。基地を作る場所もなかった。
+since.land: 前のターンまで、自分の土地だった。
+
+# LESSONS
+lesson-name.land: 土地
+lesson-name.unit: ユニット
+lesson-name.energy: 電力
+lesson-name.skills: スキル
+lesson-name.bases: 基地
+lesson.land: ユニットは毎ターン1マス取れる。タップして、光るマスを選ぼう。
+lesson.unit: 鉱石があれば、基地でユニットを買える。1体が毎ターン1マス取る。
+lesson.energy: ユニットが食い、土地が生む。土地を取らないと、ユニットが消える。
+lesson.skills: 鉱石で習得する。この星のあいだ続く。
+lesson.bases: ランク2は基地に入れる。鉱石の4分の1が手に入る。
+lesson.rank-2: ユニットを上げよう。ランク1、ドリル、基地を取れる。
+lesson.rank-3: ランク2を上げよう。何でも取れるが、毎ターン鉱石を1食う。
+lesson.panels: 毎ターン電力2を生む。空き地に建てよう。
+lesson.drill: 毎ターン電力3を鉱石2に変える。空き地に建てよう。
+lesson.tower: このマスと隣のマスに、ランク1と2を入れない。
+lesson.high-tower: 塔を高くしよう。毎ターン電力3で、すべてを止める。
+lesson.harvest: 岩は鉱石2になる。ユニットを送ろう。
+lesson.crossing: ユニットは水を1マス越えられる。向こう岸へ行ってみよう。
+lesson.again: 行動ずみのユニットが、電力3でもう一度動ける。
+lesson.deep-drill: ドリルの鉱石が2から3になる。ターンを終えてみよう。
+
+# SKILLS
+skills.title: スキル
+skill.rank-2: ランク2
+skill.rank-3: ランク3
+skill.panels: パネル
+skill.crossing: 水越え
+skill.again: 再行動
+skill.drill: ドリル
+skill.harvest: 採石
+skill.deep-drill: 深掘り
+skill.tower: 塔
+skill.high-tower: 高い塔
+skill-text.rank-2: ユニットを上げる。ランク1、ドリル、基地を取れる。
+skill-text.rank-3: 何でも取れるが、毎ターン鉱石を1食う。
+skill-text.panels: パネルを建てる。毎ターン電力2を生む。
+skill-text.crossing: ユニットが水を1マス越えられる。
+skill-text.again: 電力3で、もう一度動ける。
+skill-text.drill: ドリルを建てる。電力3を鉱石2に変える。
+skill-text.harvest: 岩を片づけると、鉱石2になる。
+skill-text.deep-drill: ドリルの鉱石が2から3になる。
+skill-text.tower: このマスと隣のマスで、ランク1と2を止める。
+skill-text.high-tower: 塔を高くする。電力があるかぎり、すべてを止める。
+skill.learnt: 習得ずみ。
+skill.you-have: 今は{ore}。
+skill.learn-first: 先に{skill}を習得する。
+skill.win-planet: {planet}で勝つと手に入る。
+
+gift.free: 自由
+gift.size-6: サイズ6
+gift.rivals-3: 敵の数3
+gift.sharp: 強敵
+gift-text.free: 名前のない星で遊べる。
+gift-text.size-6: 自由対戦にサイズ6。
+gift-text.rivals-3: 自由対戦に敵の数3。
+gift-text.sharp: 自由対戦にいちばん強い敵。
+
+# THE END
+end.name: {planet}は|{side}の手に
+end.name side=red: {planet}を|手に入れた
+end.turns: ターン
+end.units-lost: 失ったユニット
+end.bases-lost: 失った基地
+end.turns-of: ターン{turns}、目安は{par}
+end.units-lost-of: 失ったユニット{units}
+end.bases-lost-of: 失った基地{bases}
+end.score: スコア
+end.coins: コイン{coins}枚
+end.coins coins=1: コイン
+end.of-all: {now}/{all}
+end.opens: {galaxy}が開いた。
+end.open-more: {galaxies}つの銀河が開いた
+end.open-names: {names}。
+end.more-turns: {turns}ターンならスコアが上がる。
+end.more-bases: 基地を失わなければスコアが上がる。
+end.more-units: ユニットを失わなければスコアが上がる。
+end.held: {side}が{land}マス中{wanted}マスを{turns}ターン守った。
+end.held turns=1: {side}が{land}マス中{wanted}マスを取った。
+end.last-base: {turn}ターン目、ランク{rank}に最後の基地を取られた。|新しい基地を作る空き地もなかった。
+advice.starved: ユニットの電力が切れた。買う前に電力を数えよう。
+advice.base: ランク1では防げなかった。基地の隣にランク2を置くか、先に攻めよう。
+advice.units: 敵のほうがユニットが多かった。1体が毎ターン1マス取る。
+advice.ore: 鉱石が余っていた。倉庫に置いても、何も生まない。
+advice.faster: 敵のほうが速かった。星をぐるりと見て、空いた側から取ろう。
+
+# THE MAP
+map.galaxies: 銀河
+map.tap-galaxy: 取った星 {won}/{all}。銀河をタップ。
+map.tap-planet: 取った星 {won}/{all}。星をタップ。
+map.closed: まだ行けない
+map.win-first: 先に勝つ星：{planets}。
+map.win-some: {needs}つで勝利：{names}。|今は{won}。
+map.of-all: {now}/{all}
+map.win: {galaxy}で勝つ
+map.win-of: {all}つのうち{needs}つ
+map.you-have: 獲得ずみ
+map.you-get: ごほうび
+
+# FREE PLAY
+free.planet: 星{number}
+free.number: この番号は、いつもこの星。
+free.size: まず、星のサイズ。
+free.rivals: 次に、敵の数。
+free.sharp: 次に、敵の強さ。
+free.digits: 最後に、好きな数字を4桁。
+
+# THE GUIDE
+guide.title: ガイド
+guide.page: {page}/{all}
+guide-name.land: 土地
+guide-name.ore: 鉱石
+guide-name.units: ユニット
+guide-name.energy: 電力
+guide-name.skills: スキル
+guide-name.bases: 基地
+guide-name.towers: 塔
+guide-name.win: 勝ちと負け
+guide.land: ユニットは毎ターン、自分の土地に接したマスをひとつ取れる。自分の土地の中は4マスまで通れる。
+guide.ore: 毎ターン、基地は鉱石1、ドリルは2を生む。何でも、多く持つほど次が高くなる。
+guide.units: ランク1は線1本。空いた土地を、敵の分も取れる。ランク2は線2本。ランク1、ドリル、基地も取れる。ランク3は塔も、どのユニットも取れる。
+guide.energy: 空き地は1、パネルは2を生む。ユニットは1か2、ドリルは3を食う。足りないと、ユニットが消える。
+guide.skills: 星で勝つと、スキルがずっと使える。試合の中では、鉱石で習得する。ひとつ習得するごとに、次が高くなる。
+guide.bases: ランク2は基地を取れる。基地をなくした土地や切り離された土地では、ユニットのいないマスに新しい基地ができる。そのマスがなければ、ユニットごと失う。
+guide.towers: 塔は、そのマスと隣の自分のマスを守り、ランク1と2を入れない。高い塔は毎ターン電力3で、すべてを止める。電力がなくなると、何も止められない。
+guide.win: 土地を線まで取り、たいてい3ターン守る。または敵の基地をなくす。そこで勝つか、続けるかを選べる。敵に同じことをされるか、自分の基地がなくなると負け。
+
+# WHO SPEAKS
+who.ring: リング
+who.hood: フード
+who.machine: 機械
+who.officer: 係員
+who.ticket: 係員
+who.lady: 貴婦人
+who.commander: 司令官
+
+# SCREEN READER
+said.unit: ユニット、ランク{rank}
+said.free: 中立
+said.yours: 自分の
+said.chosen: 選択中
+said.can-move: 動ける
+said.can-build: 建てられる
+said.goes-dark: 消える
+said.can-be-taken: 取れる
+said.lost: 失った
+said.no-energy: 電力なし
+said.takes-energy: 電力を1食う
+said.joins: 自分の土地につながる
+said.guarded: 守られている
+said.guarded-rank-2: 守られている、ランク2が必要
+said.guarded-rank-3: 守られている、ランク3が必要
+said.guarded-never: 守られている、誰も入れない
+said.needs-rank-2: ランク2が必要
+said.needs-rank-3: ランク3が必要
+said.price: {thing}、鉱石{ore}
+said.choose: マスを選ぶ
+said.choose-for: {thing}：マスを選ぶ
+said.turn: ターン{turn}
+said.turn-of: {side}の番
+said.rival: {side}：土地{land}、ユニット{units}体
+said.lost-units: ユニットを{units}体失った
+said.lost-land: 土地を{land}失った
+said.lost-bases: 基地を{bases}つ失った
+said.goal-last: 目標：敵の最後の土地{land}を取る
+said.goal-land: 目標：土地{wanted}のうち{own}、{turns}ターンのうち{held}ターン守った
+said.goal-land turns=1: 目標：土地{wanted}のうち{own}
+said.goal-ore: 目標：1ターンで鉱石を{wanted}増やす
+said.goal-energy: 目標：1ターンで電力を{wanted}増やす
+said.can-win: 勝てる
+said.has-it: {side}が習得ずみ
+said.costs: 鉱石{ore}
+said.learnt: 習得ずみ
+said.can-learn: 習得できる
+said.too-dear: 鉱石が足りない
+said.needs-before: 前のスキルが必要
+said.not-found: まだ見つけていない
+said.stock: {what}{now}、{next}
+stock.ore: 鉱石
+stock.energy: 電力
+said.pause: 一時停止
+said.on: {what}オン
+said.off: {what}オフ
+said.go-on: 続ける
+said.skip: スキップ
+said.easier: 簡単、鉱石+{ore}
+said.hard-coin: ハード、コイン+1
+said.another-planet: 別の星
+said.speaks: {who}：{words}
+said.count: {what}：{less}。
+said.score: スコア{score}。
+said.points: スコア{score}
+said.closed: まだ行けない
+said.open: 行ける
+said.won: 勝った
+said.won-hard: ハードで勝った
+said.final: 最後の星
+said.gives: {gift}が手に入る
+said.coins: コイン、{all}枚のうち{now}枚
+said.page-before: 前のページ
+said.next-page: 次のページ
+said.size: サイズ{size}
+said.rivals: 敵の数{rivals}
+said.sharp: 強さ{sharp}
+said.number: 番号{number}
+
+# The web page
+page.name: Krateron
+page.text: 氷と玄武岩の小さな星で戦う、ターン制の戦略ゲーム。
