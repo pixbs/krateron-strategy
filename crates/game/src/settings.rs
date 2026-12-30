@@ -8,7 +8,7 @@ use kit::{Picture, Tone, motion, text};
 use crate::place::{Frame, Go, Main, Place, Row, Shared, places};
 use crate::play::hud::Zones;
 use crate::play::pause::{AIR, LEAST};
-use crate::save::Settings;
+use crate::save::{Save, Settings};
 use crate::scenes::Scene;
 use crate::space::{Camera, draw_stars};
 use crate::words::{named, word};
@@ -367,17 +367,17 @@ impl Place for Page {
     }
 }
 
-/// A place with these settings.
+/// A place with another save.
 struct Shown {
     place: Box<dyn Place>,
     /// Until the first input.
-    settings: Option<Settings>,
+    change: Option<Box<dyn FnOnce(&mut Save)>>,
 }
 
 impl Place for Shown {
     fn input(&mut self, shared: &mut Shared, input: Input) {
-        if let Some(settings) = self.settings.take() {
-            shared.save.settings = settings;
+        if let Some(change) = self.change.take() {
+            change(&mut shared.save);
             shared.settle();
         }
         self.place.input(shared, input);
@@ -397,15 +397,15 @@ impl Place for Shown {
 }
 
 /// For a scene.
-pub(crate) fn with(place: Box<dyn Place>, settings: Settings) -> Box<dyn Place> {
-    Box::new(Shown { place, settings: Some(settings) })
+pub(crate) fn with(place: Box<dyn Place>, change: impl FnOnce(&mut Save) + 'static) -> Box<dyn Place> {
+    Box::new(Shown { place, change: Some(Box::new(change)) })
 }
 
 pub(crate) const SCENES: &[Scene] = &[
     ("settings", || Box::new(Page { ms: f64::INFINITY, ..Page::default() })),
     ("settings-off", || {
         let settings = Settings { sound: false, music: false, motion: Some(false), rival: 3, language: None };
-        with(Box::new(Page::default()), settings)
+        with(Box::new(Page::default()), move |save| save.settings = settings)
     }),
 ];
 

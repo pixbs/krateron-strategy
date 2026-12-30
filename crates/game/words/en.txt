@@ -427,6 +427,27 @@ map.win-of: Win {needs} of {all}
 map.you-have: You have
 map.you-get: You get
 
+# THE STORE: coins buy another look for the player's own side, nothing else. The title of that screen, what the coins on
+# the map lead to, and the star of its pause. One word. Room: 92 pixels.
+key.store: Store
+# In a hexagon, above a price in coins. Units: how all his units look. Buildings: base, drill, panels and towers. Planet:
+# the ground free play stands on. Room: 49 pixels, 2 rows.
+store.units: Units
+store.buildings: Buildings
+store.planet: Planet
+# Under the star: pay the coins for it. Then: his side looks so from now on. Room: 92 pixels.
+store.buy: Buy
+store.use: Use
+# On the plate, beside the name of a galaxy: his side looks so now, he has bought it, so many coins are missing.
+# Room: 112 pixels.
+store.in-use: In use
+store.yours: Yours
+store.short coins=one: {coins} coin short
+store.short: {coins} coins short
+# Only heard: what it costs.
+store.price coins=one: {coins} coin
+store.price: {coins} coins
+
 # FREE PLAY: under the number of the planet, and while it is typed.
 free.planet: Planet {number}
 free.number: This number is always this planet.

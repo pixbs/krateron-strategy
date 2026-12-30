@@ -3,6 +3,7 @@
 use kit::plate::{self, FREE, Told};
 use kit::sprite::{Paint, Sheet, Sprite};
 use kit::{Picture, Tone, column, key, motion, shape, text};
+use planet::build::world::Look;
 use rules::{Cover, Galaxy, Level, Skill, State, Tile, TileId, galaxies, neighbours, planets};
 
 use crate::ball::{self, Ball, Spot};
@@ -53,6 +54,8 @@ enum Item {
     Play,
     /// The plate of what a planet gives: to its page in the guide.
     Thing,
+    /// To the store.
+    Coins,
     Pause,
 }
 
@@ -92,6 +95,7 @@ pub(crate) struct Map {
     worlds: Vec<World>,
     /// Those that can be spent.
     coins: u32,
+    look: Look,
     free: bool,
     /// How each closed galaxy can be opened.
     gates: Vec<Option<String>>,
@@ -323,6 +327,7 @@ impl Map {
         let mut new = Self {
             gates: (0..galaxies().len()).map(gate).collect(),
             coins: save.purse(),
+            look: save.look,
             free: save.given().contains(&"free"),
             at: At::Sun(of(next)),
             flight: None,
@@ -477,6 +482,16 @@ impl Map {
         Space::new(zones, [width, low], middle, radius)
     }
 
+    /// After the store there are other coins and another look.
+    fn renew(&mut self, save: &Save) {
+        self.coins = save.purse();
+        if self.look != save.look {
+            self.look = save.look;
+            self.worlds.iter_mut().for_each(|world| world.scenery = world.scenery.with(save.look));
+            self.near.forget();
+        }
+    }
+
     fn camera(&self, space: &Space) -> Camera {
         match &self.flight {
             Some(flight) => space.flies(flight, self.time),
@@ -492,11 +507,8 @@ impl Map {
                 self.around(item, &space, &space.stand(self.at, self.time))
             }
             Item::Thing => self.thing(zones).map_or([0; 4], |(_, place)| place),
-            Item::Pause => {
-                let sign = zones.sign("pause");
-                let [x, y] = pause(zones);
-                column::finger([x, y, sign.width, sign.height], zones.points)
-            }
+            Item::Coins => corners(zones, self.coins)[0],
+            Item::Pause => corners(zones, self.coins)[1],
             _ => {
                 let keys = self.keys();
                 let key = keys.iter().find(|(key, ..)| *key == item);
@@ -518,7 +530,8 @@ impl Map {
 
     fn under(&self, zones: &Zones, spot: (i32, i32)) -> Option<Item> {
         let thing = self.page().map(|_| Item::Thing);
-        let mut keys = self.keys().into_iter().map(|(item, ..)| item).chain(thing).chain([Item::Pause]);
+        let mut keys =
+            self.keys().into_iter().map(|(item, ..)| item).chain(thing).chain([Item::Coins, Item::Pause]);
         let key = keys.find(|item| inside(self.place(*item, zones), spot));
         if key.is_some() {
             return key;
@@ -549,7 +562,11 @@ impl Map {
 
     fn items(&self) -> Vec<Item> {
         let keys = self.keys().into_iter().rev().map(|(item, ..)| item);
-        self.things().chain(keys).chain(self.page().map(|_| Item::Thing)).chain([Item::Pause]).collect()
+        self.things()
+            .chain(keys)
+            .chain(self.page().map(|_| Item::Thing))
+            .chain([Item::Coins, Item::Pause])
+            .collect()
     }
 
     /// What a key does there: another planet or galaxy makes it another key.
@@ -604,6 +621,10 @@ impl Map {
             }
             Item::Pause => {
                 self.pause.open_on_map();
+                Sound::Tap
+            }
+            Item::Coins => {
+                self.go = Some(Go::Store);
                 Sound::Tap
             }
             Item::Thing => {
@@ -1088,25 +1109,6 @@ impl Map {
         }
     }
 
-    /// The coins that can be spent, and the pause sign.
-    fn draw_head(&self, picture: &mut Picture, zones: &Zones) {
-        let coin = zones.sign("coin");
-        let words = self.coins.to_string();
-        let (x, y) = (8, zones.top + 5);
-        picture.fill(
-            x - 2,
-            y - 2,
-            coin.width + 12 + text::width(&words, false),
-            coin.height + 4,
-            Tone::Night,
-        );
-        coin.draw(picture, x, y, Paint::default());
-        text::line(picture, &words, x + coin.width + 6, y + coin.height / 2 - 5, false, Tone::Snow);
-        let ([x, y], sign) = (pause(zones), zones.sign("pause"));
-        picture.fill(x - 2, y - 2, sign.width + 4, sign.height + 4, Tone::Night);
-        sign.draw(picture, x, y, Paint { ink: Some(Tone::Snow), ..Paint::default() });
-    }
-
     fn draw_keys(&self, picture: &mut Picture, zones: &Zones) {
         let (keys, seats) = (self.keys(), seats(zones));
         let count = keys.len();
@@ -1154,7 +1156,7 @@ impl Map {
             self.draw_about(picture, zones);
         }
         if self.dusk.is_none() {
-            self.draw_head(picture, zones);
+            draw_head(picture, zones, self.coins);
         }
         self.draw_keys(picture, zones);
     }
@@ -1210,6 +1212,9 @@ impl Map {
                 words::commas(&[story::galaxy(&galaxies()[galaxy]), stands])
             }
             Item::Thing => word!("key.guide").into(),
+            Item::Coins => {
+                words::commas(&[word!("said.coins", now = self.coins).as_str(), word!("key.store")])
+            }
             Item::Pause => word!("said.pause").into(),
             _ => named(item).unwrap_or_default(),
         }
@@ -1229,6 +1234,31 @@ fn edge(zones: &Zones) -> f64 {
 /// Whether this planet ends the story of its galaxy.
 fn is_final(level: &Level) -> bool {
     galaxies().iter().any(|galaxy| galaxy.last() == level.id)
+}
+
+/// The coins that can be spent, and the pause sign.
+pub(crate) fn draw_head(picture: &mut Picture, zones: &Zones, coins: u32) {
+    let coin = zones.sign("coin");
+    let words = coins.to_string();
+    let [x, y, wide, high] = purse(zones, coins);
+    picture.fill(x - 2, y - 2, wide + 6, high + 4, Tone::Night);
+    coin.draw(picture, x, y, Paint::default());
+    text::line(picture, &words, x + coin.width + 6, y + high / 2 - 5, false, Tone::Snow);
+    let ([x, y], sign) = (pause(zones), zones.sign("pause"));
+    picture.fill(x - 2, y - 2, sign.width + 4, sign.height + 4, Tone::Night);
+    sign.draw(picture, x, y, Paint { ink: Some(Tone::Snow), ..Paint::default() });
+}
+
+/// Where a finger hits the coins, and the pause sign.
+pub(crate) fn corners(zones: &Zones, coins: u32) -> [[i32; 4]; 2] {
+    let ([x, y], sign) = (pause(zones), zones.sign("pause"));
+    [purse(zones, coins), [x, y, sign.width, sign.height]].map(|place| column::finger(place, zones.points))
+}
+
+/// The coin and its number.
+fn purse(zones: &Zones, coins: u32) -> [i32; 4] {
+    let coin = zones.sign("coin");
+    [8, zones.top + 5, coin.width + 6 + text::width(&coins.to_string(), false), coin.height]
 }
 
 /// The upper left corner of the pause sign.
@@ -1317,6 +1347,7 @@ impl Place for Map {
 
     fn frame(&mut self, shared: &mut Shared, seconds: f64, picture: &mut Picture) -> Frame {
         shared.save.opened.clear();
+        self.renew(&shared.save);
         let (zones, still) = (Zones::new(&shared.screen), shared.still);
         let (space, ms) = (self.space(&zones), seconds * 1000.);
         if self.leaves.is_some() {
@@ -1368,9 +1399,7 @@ impl Place for Map {
             return self.pause.controls(&zones);
         }
         let control = |item| Control { name: self.name(item), place: self.place(item, &zones), on: true };
-        let coins = word!("said.coins", now = self.coins);
-        let coins = Control { name: coins, place: [10, zones.top + 4, 40, 24], on: false };
-        self.items().into_iter().map(control).chain([coins]).collect()
+        self.items().into_iter().map(control).collect()
     }
 
     fn press(&mut self, shared: &mut Shared, control: usize) {
@@ -1607,7 +1636,10 @@ mod tests {
             let guide = page.map(|_| Item::Thing);
             assert_eq!(
                 all.0.items(),
-                [Some(Item::Out), guide, Some(Item::Pause)].into_iter().flatten().collect::<Vec<_>>()
+                [Some(Item::Out), guide, Some(Item::Coins), Some(Item::Pause)]
+                    .into_iter()
+                    .flatten()
+                    .collect::<Vec<_>>()
             );
         }
     }

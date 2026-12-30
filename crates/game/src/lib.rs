@@ -23,6 +23,7 @@ mod settings;
 mod shown;
 pub mod sound;
 mod space;
+mod store;
 mod story;
 mod title;
 mod trails;
@@ -138,7 +139,7 @@ pub struct Output {
 pub struct Game {
     shared: Shared,
     place: Box<dyn Place>,
-    /// Where the guide, the settings or the list of languages were opened, as long as they are: the last one on top.
+    /// Where the store, the guide, the settings or the list of languages were opened, as long as they are: the last one on top.
     waits: Vec<Box<dyn Place>>,
     picture: Picture,
     /// Pictures that had a sound.
@@ -250,7 +251,7 @@ impl Game {
             Go::Play { level, .. } => Some(level),
             _ => self.shared.save.playing.as_ref().map(|game| game.level()).or(self.shared.last),
         };
-        let over = matches!(go, Go::Guide(_) | Go::Settings | Go::Languages);
+        let over = matches!(go, Go::Store | Go::Guide(_) | Go::Settings | Go::Languages);
         let waits = self.waits.pop_if(|_| go == Go::Back);
         self.in_match = match go {
             Go::Play { .. } | Go::Left => true,
