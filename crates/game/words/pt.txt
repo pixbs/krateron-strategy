@@ -165,7 +165,7 @@ buy.rank-2: Passa a tomar {what}.
 buy.rank-3: Toma {what} e come 1 de minério por turno.
 buy.panels: Construa painéis. Eles dão 2 de energia por turno.
 buy.drill: Construa brocas. Elas transformam 3 de energia em {ore} de minério.
-buy.tower: Barra patentes 1 e 2, na casa dela e ao lado.
+buy.tower: Barra patentes 1 e 2, na própria casa e ao lado.
 buy.high-tower: Aumente uma torre. Ela vira torreão e barra todos, enquanto houver energia.
 
 taken.any: Qualquer unidade toma.
@@ -335,7 +335,7 @@ skill-text.again: Uma unidade joga mais uma vez por 3 de energia.
 skill-text.drill: Construa brocas. Elas transformam 3 de energia em 2 de minério.
 skill-text.harvest: Limpar agulhas rende 2 de minério.
 skill-text.deep-drill: Cada broca dá 3 de minério em vez de 2.
-skill-text.tower: Barra patentes 1 e 2, na casa dela e ao lado.
+skill-text.tower: Barra patentes 1 e 2, na própria casa e ao lado.
 skill-text.high-tower: Aumente uma torre. Ela vira torreão e barra todos, enquanto houver energia.
 skill.learnt: Já aprendida.
 skill.you-have: Você tem {ore}.

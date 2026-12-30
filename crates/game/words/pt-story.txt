@@ -11,7 +11,7 @@ planet.31.start.3.ring: Esta é a sua unidade. Toque nela. Ela pode ir a qualque
 planet.31.claim.1.ring: Essa terra agora é sua. Cada unidade joga uma vez por turno.
 planet.31.claim.2.ring: Arraste o planeta para girar. Do outro lado também tem terra.
 planet.31.ore.1.ring: Esta base é sua. Dá 1 de minério por turno, e minério compra unidades.
-planet.31.rival.1.ring: O Azul também toma terra. Segure 9 das 14 casas antes dele.
+planet.31.rival.1.ring: O Azul também toma terra. Segure 9 das 14 casas antes que ele consiga.
 planet.31.warn.1.ring: Falta pouco para o Azul vencer. Tome terra dele, já.
 planet.31.win.1.ring: O primeiro planeta voltou. A partir de agora, você pode aprender a Patente 2.
 planet.31.win.2.ring: Faltam dois. Agora eles sabem que estamos chegando.
@@ -84,7 +84,7 @@ planet.49: Base roubada
 planet.49.card: Retome a base dele. A torre|protege a base, não a porta.
 planet.49.start.1.hood: Lá está ela. A minha base. Viu como está tristinha?
 planet.49.start.2.ring: Está bem guardada. Vá com calma, e tome primeiro a terra em volta.
-planet.49.start.3.ring: Uma torre barra patentes 1 e 2, na casa dela e ao lado. A porta e a base estão abertas.
+planet.49.start.3.ring: Uma torre barra patentes 1 e 2 na própria casa e ao lado. A porta e a base estão abertas.
 planet.49.falls.1.hood: A porta. Cuidado com a porta, por favor.
 planet.49.win.1.ring: Você conseguiu. Vou olhar os registros. Talvez digam quem são os ladrões.
 planet.49.win.2.ring: Estranho. Esta base só teve um dono, do primeiro dia até hoje.
@@ -192,7 +192,7 @@ planet.35.win.2.officer: Ih. Este é o formulário errado.
 planet.35.win.3.hood: Anel, respira.
 planet.35.win.4.ring: Eu não respiro.
 planet.35.win.5.officer: O certo se retira no guichê 1.
-planet.35.win.6.ring: O portão está aberto. Leve a gente para o outro lado, antes que surja mais um formulário.
+planet.35.win.6.ring: O portão está aberto. Nos leve para o outro lado, antes que surja mais um formulário.
 
 # White shell, the new neighbour.
 galaxy.flint: Sílex
@@ -240,7 +240,7 @@ planet.45: Melhor vista
 planet.45.card: Tome a melhor vista de todas,|e a Senhora terá que conversar.
 planet.45.start.1.ring: Uma carta dela. "Prezados vizinhos. Saiam. Cordialmente."
 planet.45.start.2.hood: A caligrafia é linda mesmo.
-planet.45.start.3.ring: Ela mora aqui, por causa da melhor vista de todas. Tome a vista, e ela terá que falar com a gente.
+planet.45.start.3.ring: Ela mora aqui, por causa da melhor vista de todas. Tome a vista, e ela terá que falar conosco.
 planet.45.start.4.ring: A terra tem três braços. Quem segura o meio segura os três.
 planet.45.claim.1.lady: Vocês estão bem no meio da vista!
 planet.45.win.1.lady: Agora a melhor vista é sua. E eu fiquei sem nenhuma.
@@ -255,7 +255,7 @@ planet.45.win.7.lady bought=1: Atrás da base.
 
 # Desert fortress. It has waited for visitors for a hundred years.
 galaxy.granite: Granito
-galaxy.granite.begin.1.commander: Bom dia. Faz cem anos que construímos muralhas.
+galaxy.granite.begin.1.commander: Bom dia. Há cem anos estamos construindo muralhas.
 galaxy.granite.begin.2.commander: Nunca veio ninguém.
 galaxy.granite.begin.3.commander: Poderiam nos atacar, por favor? Um ataque de verdade, com tudo o que têm.
 galaxy.granite.begin.4.hood: Gostei dele.
@@ -263,8 +263,8 @@ galaxy.granite.loss.1.commander: Já? Voltem amanhã, por favor.
 
 planet.40: Muralha externa
 planet.40.card: Muralha de ponta a ponta. Ache|a única brecha, e entre.
-planet.40.start.1.commander: A muralha externa. Não liguem para aquele do bloquinho.
-planet.40.start.2.ring: Uma torre protege a casa dela e as que estão ao lado. Procure uma brecha.
+planet.40.start.1.commander: A muralha externa. Não liguem para o soldado do bloquinho.
+planet.40.start.2.ring: Uma torre protege a própria casa e as casas ao lado. Procure uma brecha.
 planet.40.claim.1.commander: Maravilha. Anote isso, soldado.
 planet.40.win.1.commander: A página um já encheu. Poderiam repetir, só que mais devagar?
 planet.40.win.2.ring: Não.
