@@ -8,7 +8,6 @@ use kit::{Picture, Tone, bar, motion, shape, text};
 use rules::{Command, Side, Skill, TileId, learnable, planets, skill_price};
 
 use super::Play;
-use super::ending::{Gift, gift};
 use super::hand::{self, Hand, RED};
 use super::hud::{Zones, sprite};
 use crate::match_::{Match, PLAYER};
@@ -16,7 +15,7 @@ use crate::place::{Main, Row, places};
 use crate::scenes::Scene;
 use crate::shown::Shown;
 use crate::space::{Camera, draw_stars};
-use crate::words::{self, word};
+use crate::words::{self, Named, named, word};
 use crate::{Control, Input, Key, controls};
 
 /// Milliseconds until light has climbed to what was learnt.
@@ -78,9 +77,36 @@ pub(crate) fn drawing(skill: Skill) -> &'static str {
     }
 }
 
-/// Its thing, its name and what it does, as the planet that gives it says it.
-fn about(skill: Skill) -> Gift {
-    gift(&skill.to_string()).expect("every skill is given by a planet")
+/// Its name.
+pub(crate) fn name(skill: Skill) -> Named {
+    match skill {
+        Skill::Rank2 => named!("skill.rank-2"),
+        Skill::Rank3 => named!("skill.rank-3"),
+        Skill::Panels => named!("skill.panels"),
+        Skill::Crossing => named!("skill.crossing"),
+        Skill::Again => named!("skill.again"),
+        Skill::Drill => named!("skill.drill"),
+        Skill::Harvest => named!("skill.harvest"),
+        Skill::Deep => named!("skill.deep-drill"),
+        Skill::Tower => named!("skill.tower"),
+        Skill::High => named!("skill.high-tower"),
+    }
+}
+
+/// What it does.
+pub(crate) fn line(skill: Skill) -> &'static str {
+    match skill {
+        Skill::Rank2 => word!("skill-text.rank-2"),
+        Skill::Rank3 => word!("skill-text.rank-3"),
+        Skill::Panels => word!("skill-text.panels"),
+        Skill::Crossing => word!("skill-text.crossing"),
+        Skill::Again => word!("skill-text.again"),
+        Skill::Drill => word!("skill-text.drill"),
+        Skill::Harvest => word!("skill-text.harvest"),
+        Skill::Deep => word!("skill-text.deep-drill"),
+        Skill::Tower => word!("skill-text.tower"),
+        Skill::High => word!("skill-text.high-tower"),
+    }
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -110,20 +136,20 @@ fn state(game: &Match, skill: Skill) -> State {
 fn why(game: &Match, skill: Skill) -> Option<String> {
     match state(game, skill) {
         State::Learnt | State::Open => None,
-        State::Dear(ore) => Some(format!("You have {ore}.")),
+        State::Dear(ore) => Some(word!("skill.you-have", ore = ore)),
         State::Closed(before) => Some(closed(before)),
         State::Missing => missing(skill),
     }
 }
 
 fn closed(before: Skill) -> String {
-    format!("Learn {} first.", about(before).name)
+    word!("skill.learn-first", skill = name(before))
 }
 
 fn missing(skill: Skill) -> Option<String> {
     let word = skill.to_string();
     let gives = planets().iter().find(|planet| planet.gives.as_ref() == Some(&word))?;
-    Some(format!("Win {} to get it.", gives.title))
+    Some(word!("skill.win-planet", planet = gives.title.as_str()))
 }
 
 /// What a touch did.
@@ -209,7 +235,7 @@ impl Plan {
         let most = |skill: Skill| {
             let ends = [skill.before().map(closed), missing(skill)].into_iter().flatten();
             let ends = ends.map(|words| text::rows(&words, plan.room())).max().unwrap_or(0);
-            plan.tall(text::rows(about(skill).line, plan.room()) + ends.max(2))
+            plan.tall(text::rows(line(skill), plan.room()) + ends.max(2))
         };
         let most = Skill::ALL.into_iter().map(most).max().unwrap_or(0);
         // What is left on a high screen stands half above and half below.
@@ -244,7 +270,7 @@ impl Plan {
     /// How high the plate of a skill is.
     fn high(&self, game: &Match, skill: Skill) -> i32 {
         let row = |words: &str| text::rows(words, self.room());
-        let rows = row(about(skill).line)
+        let rows = row(line(skill))
             + ending(game, skill).map_or(0, |words| row(&words))
             + i32::from(has_price(game, skill));
         self.tall(rows)
@@ -461,8 +487,8 @@ impl Tree {
         let plan = Plan::new(zones);
         let tile = |skill| Control { name: said(game, skill), place: plan.place(skill), on: true };
         let key = |(spot, place)| match spot {
-            Spot::Learn => Control { name: "Learn".into(), place, on: true },
-            _ => Control { name: "Back".into(), place, on: true },
+            Spot::Learn => Control { name: word!("key.learn").into(), place, on: true },
+            _ => Control { name: word!("key.back").into(), place, on: true },
         };
         let keys = self.keys(game, &plan).into_iter().map(key);
         Skill::ALL.into_iter().map(tile).chain(keys).collect()
@@ -471,8 +497,8 @@ impl Tree {
     /// The one in hand, in words, and what stands on the plate.
     pub fn said(&self, game: &Match) -> String {
         let words = |skill| {
-            let why = why(game, skill).map_or(String::new(), |why| format!(" {why}"));
-            format!("{}. {}{why}", said(game, skill), about(skill).line)
+            let why = why(game, skill).unwrap_or_default();
+            words::said(&[said(game, skill), words::sentences([line(skill), &why])])
         };
         self.hand.map_or(String::new(), words)
     }
@@ -499,9 +525,10 @@ impl Tree {
             _ => Touch::None,
         };
         let key = |spot, sign, word| Cap { sign, word, touch: touch(spot), ms, ..Cap::default() };
-        key(Spot::Back, "back", "Back").appear(picture, plan.back, self.flaps.ms(0, self.ms));
+        key(Spot::Back, "back", word!("key.back")).appear(picture, plan.back, self.flaps.ms(0, self.ms));
         if state(game, hand) == State::Open {
-            let learn = Cap { form: Form::Star, state: Next::Next, ..key(Spot::Learn, "", "Learn") };
+            let learn =
+                Cap { form: Form::Star, state: Next::Next, ..key(Spot::Learn, "", word!("key.learn")) };
             learn.appear(picture, plan.learn, self.flaps.ms(1, self.ms));
         }
     }
@@ -539,7 +566,7 @@ impl Tree {
         let paint = Paint { ink: Some(ink), ..Paint::default() };
         sign.draw(picture, x + shaken - sign.width / 2, y - sign.height / 2, paint);
 
-        let (name, top) = (about(skill).name, y + NAME);
+        let (name, top) = (name(skill).text, y + NAME);
         let wide = text::width(name, false);
         // The way ends below the name.
         picture.fill(x - wide / 2 - 1, top - 2, wide + 2, LETTERS + 4, Tone::Night);
@@ -569,7 +596,8 @@ fn draw_head(picture: &mut Picture, game: &Match, zones: &Zones, plan: &Plan) {
         }
     }
     let right = if zones.upright { zones.width - 12 } else { plan.plate[0] - 12 };
-    text::line(picture, "Skills", right - text::width("Skills", true), y, true, Tone::Snow);
+    let title = word!("skills.title");
+    text::line(picture, title, right - text::width(title, true), y, true, Tone::Snow);
 }
 
 /// The plate of the one in hand: a scene, its name, what it does, its price, and why it cannot be learnt now.
@@ -581,9 +609,9 @@ fn draw_plate(picture: &mut Picture, game: &Match, plan: &Plan, skill: Skill) {
     } else {
         (place[0] + plate::FREE, top + high + plate::FREE)
     };
-    let (about, row) = (about(skill), text::line_height(false));
-    text::line(picture, about.name, x, y, false, Tone::Night);
-    y += row + text::words(picture, about.line, x, y + row, plan.room(), Tone::Shade) * row;
+    let row = text::line_height(false);
+    text::line(picture, name(skill).text, x, y, false, Tone::Night);
+    y += row + text::words(picture, line(skill), x, y + row, plan.room(), Tone::Shade) * row;
     if has_price(game, skill) {
         let price = price(game, skill).to_string();
         text::line(picture, &price, x, y, false, Tone::Night);
@@ -603,7 +631,7 @@ fn has_price(game: &Match, skill: Skill) -> bool {
 
 /// The last words of the plate.
 fn ending(game: &Match, skill: Skill) -> Option<String> {
-    if has(game, skill) { Some("Learnt.".into()) } else { why(game, skill) }
+    if has(game, skill) { Some(word!("skill.learnt").into()) } else { why(game, skill) }
 }
 
 fn rivals(game: &Match, skill: Skill) -> Vec<Side> {
@@ -616,15 +644,15 @@ fn rivals(game: &Match, skill: Skill) -> Vec<Side> {
 fn said(game: &Match, skill: Skill) -> String {
     let state = state(game, skill);
     let what = match state {
-        State::Learnt => "learnt",
-        State::Open => "can be learnt",
-        State::Dear(_) => "too dear",
-        State::Closed(_) => "needs the skill before",
-        State::Missing => "not found",
+        State::Learnt => word!("said.learnt"),
+        State::Open => word!("said.can-learn"),
+        State::Dear(_) => word!("said.too-dear"),
+        State::Closed(_) => word!("said.needs-before"),
+        State::Missing => word!("said.not-found"),
     };
-    let mut words = vec![about(skill).name.to_owned()];
+    let mut words = vec![name(skill).text.to_owned()];
     if state != State::Learnt {
-        words.push(format!("{} ore", price(game, skill)));
+        words.push(word!("said.costs", ore = price(game, skill)));
     }
     words.push(what.into());
     words.extend(
@@ -836,7 +864,7 @@ mod tests {
                 let plan = Plan::new(&zones);
                 let case = format!("{} x {}, tier {}", zones.width, zones.height, plan.tier);
                 let names = |skill: Skill| {
-                    let half = text::width(about(skill).name, false) / 2;
+                    let half = text::width(name(skill).text, false) / 2;
                     [plan.spot(skill)[0] - half, plan.spot(skill)[0] + half]
                 };
                 assert!(
