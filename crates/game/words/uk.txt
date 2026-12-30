@@ -434,6 +434,22 @@ map.win-of: Здобудь {needs} з {all}
 map.you-have: Маєш
 map.you-get: Приз
 
+# THE STORE. Coins buy another look for his own side: units, buildings, planet.
+key.store: Крамниця
+store.units: Загони
+store.buildings: Будівлі
+store.planet: Планета
+store.buy: Купити
+store.use: Вибрати
+store.in-use: Вибрано
+store.yours: Маєш
+store.short coins=one: Бракує {coins} монети
+store.short coins=few: Бракує {coins} монет
+store.short: Бракує {coins} монет
+store.price coins=one: {coins} монета
+store.price coins=few: {coins} монети
+store.price: {coins} монет
+
 # FREE PLAY
 free.planet: Планета {number}
 free.number: Під цим номером завжди ця планета.

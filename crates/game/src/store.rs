@@ -285,14 +285,18 @@ impl Plan {
         }
         // Lying, the comb has the height above the star.
         let [x, y, wide, high] = main[0];
-        let back = if zones.upright { [x, y, wide, high] } else { [x - 56, y + 56, wide, high] };
+        let (back, star) = if zones.upright {
+            ([x, y, wide, high], star)
+        } else {
+            ([x - 56, y + 56, wide, high], [star[0] + 18, star[1], star[2] - 36, star[3]])
+        };
         Self { title: [0; 2], window: Some(window), comb, tall, back, star }
     }
 
     /// Where a finger hits a hexagon of the comb: these places never meet.
     fn cell(&self, [x, y]: [i32; 2]) -> Area {
         if self.window.is_some() {
-            let high = NEXT[1] + if self.tall { SECOND } else { 0 };
+            let high = if self.tall { 2 * THING - 4 } else { NEXT[1] };
             [x - NEXT[0] / 2, y - high / 2, NEXT[0], high]
         } else {
             [x - 27, y - RACE - MORE, 54, 60]
@@ -741,7 +745,9 @@ impl Store {
     /// The own side with what is chosen in the place of its kind.
     fn draw_window(&mut self, picture: &mut Picture, save: &Save, window: Area, time: Option<f64>) {
         let [x, y, width, height] = window;
-        plate::plate(picture, [x - EDGE, y - EDGE, width + 2 * EDGE, height + FOOT]);
+        let [left, top, wide, high] = [x - EDGE, y - EDGE, width + 2 * EDGE, height + FOOT];
+        plate::cut(picture, [left - 1, top - 1, wide + 2, high + 2], Tone::Night, 3);
+        plate::cut(picture, [left, top, wide, high], Tone::Snow, 3);
         let low = y + height + EDGE;
         text::line(picture, self.shelf().name(), x, low, false, Tone::Night);
         let told = self.told(save);
@@ -918,10 +924,10 @@ fn shown(
     })
 }
 
-/// Buys these for nothing and uses the last one of each kind.
+/// These are bought, and the last one of each kind is used.
 fn take(save: &mut Save, wares: &'static [Ware], names: &[&str]) {
     for ware in wares.iter().filter(|ware| names.contains(&ware.name)) {
-        save.bought.insert(ware.name, 0);
+        save.bought.insert(ware.name, ware.price);
         save.choose(ware.skin);
     }
 }
@@ -949,19 +955,214 @@ pub(crate) const SCENES: &[Scene] = &[
     ("store-first", || shown(&WARES, 0, [None; 2], |_| ())),
     ("store-races", || shown(&WARES, 11, [Some(2), None], |save| take(save, &WARES, &["keep-units"]))),
     ("store-closed", || shown(&WARES, 11, [Some(5), None], |_| ())),
-    ("store-dear", || {
-        shown(&WARES, 7, [Some(1), Some(1)], |save| {
-            take(save, &WARES, &["keep-planet"]);
-            save.bought.insert("keep-planet", 9);
-        })
-    }),
+    ("store-dear", || shown(&WARES, 7, [Some(1), Some(1)], |save| take(save, &WARES, &["keep-units"]))),
     ("store-all", || {
         shown(&WARES, planets().len(), [Some(3), Some(2)], |save| {
             WARES.iter().for_each(|ware| take(save, &WARES, &[ware.name]));
         })
     }),
     ("store-many", || {
-        shown(many(), 18, [Some(7), Some(2)], |save| take(save, many(), &["7-1", "7-3", "7-6"]))
+        shown(many(), 18, [Some(7), Some(2)], |save| take(save, many(), &["6-1", "6-3", "6-6"]))
     }),
-    ("store-many-races", || shown(many(), 18, [Some(7), None], |save| take(save, many(), &["7-1", "7-3"]))),
+    ("store-many-races", || shown(many(), 18, [Some(7), None], |save| take(save, many(), &["6-1", "6-3"]))),
 ];
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::{Game, Screen};
+
+    fn screens() -> impl Iterator<Item = Screen> {
+        let sizes = [
+            (780, 1688, 2., [47., 34.]),
+            (1688, 780, 2., [0., 21.]),
+            (640, 1136, 2., [20., 0.]),
+            (1136, 640, 2., [0.; 2]),
+            (2796, 1290, 3., [0., 21.]),
+            (1640, 2360, 2., [24., 20.]),
+            (1440, 900, 1., [0.; 2]),
+            (585, 745, 1., [0.; 2]),
+            (1920, 1080, 1., [0.; 2]),
+        ];
+        sizes.into_iter().map(|(width, height, density, [top, low])| Screen {
+            width,
+            height,
+            density,
+            covered: [top, 0., low, 0.],
+        })
+    }
+
+    /// With enough coins for everything, and all galaxies won.
+    fn rich(screen: Screen) -> Shared {
+        let mut shared = crate::map::shown(planets().len(), planets().len());
+        shared.screen = screen;
+        shared
+    }
+
+    fn press(store: &mut Store, shared: &mut Shared, item: Item) {
+        let zones = Zones::new(&shared.screen);
+        let at = store.items(&zones, &shared.save).iter().position(|(one, _)| *one == item);
+        store.press(shared, at.unwrap_or_else(|| panic!("no {item:?} on {zones:?}")));
+    }
+
+    /// To a hexagon that may lie outside of what is seen: nearer and nearer.
+    fn reach(store: &mut Store, shared: &mut Shared, i: usize) {
+        for _ in 0..40 {
+            let zones = Zones::new(&shared.screen);
+            let all: Vec<usize> = store.plan(&zones).comb.iter().map(|(i, _)| *i).collect();
+            let near = *all.iter().min_by_key(|one| one.abs_diff(i)).unwrap();
+            let item = store.comb(near);
+            if item != store.mark() {
+                press(store, shared, item);
+            }
+            if near == i {
+                return;
+            }
+        }
+        panic!("{i} is out of reach: {:?}", store.plan(&Zones::new(&shared.screen)).comb);
+    }
+
+    #[test]
+    fn everything_is_bought_and_used_by_finger_and_by_keyboard() {
+        for wares in [&WARES[..], many()] {
+            for (screen, keys) in screens().flat_map(|screen| [(screen, false), (screen, true)]) {
+                let mut store = Store::of(wares);
+                let mut shared = rich(screen);
+                for race in 0..store.shelves.len() {
+                    for thing in 0..store.shelves[race].things.len() {
+                        // Each thing costs all there is anew.
+                        shared.save.bought.clear();
+                        if keys {
+                            while store.race != race {
+                                store.key(Key::Right, &mut shared);
+                            }
+                            store.key(Key::Accept, &mut shared);
+                            while store.thing != thing {
+                                store.key(Key::Down, &mut shared);
+                            }
+                            store.key(Key::Accept, &mut shared);
+                            store.key(Key::Accept, &mut shared);
+                            store.key(Key::Back, &mut shared);
+                        } else {
+                            reach(&mut store, &mut shared, race);
+                            press(&mut store, &mut shared, Item::Star);
+                            reach(&mut store, &mut shared, thing);
+                            while store.star(&shared.save).is_some() {
+                                press(&mut store, &mut shared, Item::Star);
+                            }
+                            press(&mut store, &mut shared, Item::Back);
+                        }
+                        let one = &store.shelves[race].things[thing];
+                        assert_eq!(
+                            one.state(&shared.save),
+                            State::Used,
+                            "{race} {thing} on {screen:?}, {keys}"
+                        );
+                        assert_eq!(shared.save.bought.values().sum::<u32>(), one.price());
+                    }
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn what_is_closed_or_too_dear_shakes_and_nothing_is_bought() {
+        let mut shared = crate::map::shown(7, 0);
+        let mut store = Store::default();
+        for (race, gate) in [(1, None), (2, Some("Win Galena"))] {
+            press(&mut store, &mut shared, Item::Race(race));
+            assert_eq!((store.gate(&shared.save).as_deref(), store.shaken.is_some()), (gate, gate.is_some()));
+            assert_eq!(store.star(&shared.save).is_some(), gate.is_none());
+        }
+        store.key(Key::Accept, &mut shared);
+        assert!(!store.inside);
+        press(&mut store, &mut shared, Item::Race(1));
+        press(&mut store, &mut shared, Item::Race(1));
+        assert!(store.inside, "the same again leads in");
+        press(&mut store, &mut shared, Item::Thing(1));
+        assert_eq!((store.told(&shared.save).as_str(), store.shaken.is_some()), ("3 coins short", true));
+        store.key(Key::Accept, &mut shared);
+        assert!(shared.save.bought.is_empty() && shared.output.save.is_none());
+    }
+
+    #[test]
+    fn from_the_coins_of_the_map_and_back_to_it_as_it_was() {
+        let mut game = Game::new(Some(&crate::map::shown(7, 7).save.to_string()));
+        game.input(Input::Still(true));
+        let mut tap = |name: &str| {
+            let names: Vec<String> = game.controls().into_iter().map(|control| control.name).collect();
+            let at = names.iter().position(|one| one.starts_with(name));
+            game.input(Input::Control(at.unwrap_or_else(|| panic!("no {name} in {names:?}"))));
+            (0..4).for_each(|_| drop(game.frame(0.5)));
+            game.controls().into_iter().map(|control| control.name).collect::<Vec<_>>()
+        };
+        tap("Play");
+        tap("Back");
+        let before = tap("Galaxies");
+        assert!(before.contains(&"Coins, 14, Store".to_owned()), "{before:?}");
+        tap("Coins");
+        tap("Obsidian");
+        tap("Obsidian");
+        tap("Buildings, 10 coins");
+        tap("Buy");
+        let used = tap("Use");
+        assert!(used.contains(&"Buildings, In use".to_owned()) && !used.contains(&"Use".to_owned()));
+        tap("Pause");
+        tap("Store");
+        tap("Back");
+        let after = tap("Map");
+        let same: Vec<String> = before.iter().map(|name| name.replace("14", "4")).collect();
+        assert_eq!(after, same);
+        assert_eq!(game.shared.save.look.buildings, Race::Keep);
+    }
+
+    #[test]
+    fn all_stands_on_the_screen_with_room_for_a_finger_and_its_words() {
+        words::in_each(|| {
+            for (wares, screen) in screens().flat_map(|screen| [(&WARES[..], screen), (many(), screen)]) {
+                let (zones, name) = (Zones::new(&screen), format!("{screen:?} in {}", words::spoken()));
+                let shared = rich(screen);
+                for race in 0..Store::of(wares).shelves.len() {
+                    for inside in [false, true] {
+                        let store = Store { race, inside, ..Store::of(wares) };
+                        let (items, plan) = (store.items(&zones, &shared.save), store.plan(&zones));
+                        let lowest = zones.height - zones.bottom;
+                        for (i, (item, place)) in items.iter().enumerate() {
+                            let [x, y, wide, high] = *place;
+                            // The pause sign may be hit beside the screen too.
+                            assert!(
+                                *item == Item::Pause || x >= 0 && y >= 0 && x + wide <= zones.width,
+                                "{item:?} {place:?}, {name}"
+                            );
+                            assert!(y + high <= lowest + 20, "{item:?}, {name}");
+                            let least = wide.min(high) as f32 * zones.points;
+                            assert!(least >= 43. || zones.points < 1.4, "{item:?} {least}, {name}");
+                            let apart = |[a, b, w, h]: Area| {
+                                x + wide <= a || a + w <= x || y + high <= b || b + h <= y
+                            };
+                            let is_sign = |item: &Item| *item == Item::Pause;
+                            let other = items[..i]
+                                .iter()
+                                .find(|(other, place)| !is_sign(item) && !is_sign(other) && !apart(*place));
+                            assert!(other.is_none(), "{item:?} lies on {other:?}, {name}");
+                        }
+                        if let Some([_, y, width, height]) = plan.window {
+                            assert!(
+                                width >= 180 && height >= 60 && y + height + FOOT - EDGE <= lowest,
+                                "{name}"
+                            );
+                            let told = [
+                                word!("store.short", coins = 10),
+                                word!("store.yours").into(),
+                                word!("store.in-use").into(),
+                            ];
+                            let told = told.iter().map(|told| text::width(told, false)).max().unwrap();
+                            let all = text::width(store.shelf().name(), false) + told;
+                            assert!(all + 8 <= width, "{} {all} of {width}, {name}", store.shelf().name());
+                        }
+                    }
+                }
+            }
+        });
+    }
+}
