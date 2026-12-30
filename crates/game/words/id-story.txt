@@ -1,11 +1,20 @@
 # The story in Indonesian: the names of planets, the cards and all that is said.
 # The moments and their order: the top of en-story.txt. Who the figures are: docs/story.md.
 #
-# Ring and Hood say "aku" and "kamu", "kita" with the player, "kami" to strangers. Hood speaks as one speaks with friends.
+# Ring and Hood say "aku" and "kamu", "kita" with the player, "kami" to strangers. Hood is close with everybody,
+# but speaks no slang of one town: no "nggak", "dong", "sih", "kok", "lho".
 # The officers, the lady and the commander say "saya" or "kami" and "Anda". The machine speaks in bare commands.
 
+# Decided for this language:
+#   Ring       Cincin                       Hood       Tudung, he, as in "Si Tudung Merah"
+#   Machine    Mesin: "ia"                  Officer    Petugas, the same at both counters
+#   Lady       Nyonya                       Commander  Komandan
+#   Galaxies   the everyday names of the rocks: Tuf, Obsidian, Galena, Ambar, Batu api, Granit
+#   rank       pangkat: "naik pangkat"      leader     pemimpin
+#   the owners who left the machines: penghuni
+#
 # Home
-galaxy.tuff: Tuff
+galaxy.tuff: Tuf
 
 planet.31: Langkah pertama
 planet.31.card: Separuh kaummu pergi.|Rebut lagi planet pertama.
@@ -17,14 +26,14 @@ planet.31.claim.2.ring: Geser planetnya untuk memutarnya. Di sisi sana juga ada 
 planet.31.ore.1.ring: Markas ini milikmu. Ia memberi 1 bijih per giliran, untuk membeli unit.
 planet.31.rival.1.ring: Biru juga merebut lahan. Kuasai 9 dari 14 petak sebelum mereka.
 planet.31.warn.1.ring: Lahan mereka hampir cukup. Rebut sebagian, sekarang.
-planet.31.win.1.ring: Planet pertama kembali. Sekarang kamu bisa mempelajari Level 2.
+planet.31.win.1.ring: Planet pertama kembali. Sekarang kamu bisa mempelajari Pangkat 2.
 planet.31.win.2.ring: Tinggal dua. Sekarang mereka tahu kita datang.
 
 planet.32: Gerbang tertutup
 planet.32.card: Bor mereka menutup gerbang.|Di bawah es, panel tertidur.
-planet.32.start.1.ring: Bor mereka menutup jalan keluarmu. Level 1 tak bisa merebutnya. Level 2 bisa.
-planet.32.start.2.ring: Bayar bijih untuk Level 2, lalu naikkan level satu unit. Hanya di planet ini.
-planet.32.start.3.ring: Unit makan energi, lahan memberinya. Naikkan dua unit, satu akan padam.
+planet.32.start.1.ring: Bor mereka menutup jalan keluarmu. Pangkat 1 tak bisa merebutnya. Pangkat 2 bisa.
+planet.32.start.2.ring: Bayar bijih untuk Pangkat 2, lalu naikkan pangkat satu unit. Hanya di planet ini.
+planet.32.start.3.ring: Unit makan energi, lahan memberinya. Naikkan keduanya, dan cahaya salah satunya padam.
 planet.32.skill.1.ring: Bijihmu cukup untuk satu keahlian. Buka lewat tombol Keahlian.
 planet.32.energy.1.ring: Lihat tanda petirnya. Giliran depan energinya habis, dan satu unit padam.
 planet.32.dark.1.ring: Cahaya itu sudah padam. Kurangi unit, atau tambah lahan.
@@ -38,7 +47,7 @@ planet.32.win.2.ring: Ada unit mereka yang pindah ke kita. Mereka sudah lelah be
 
 planet.33: Pemimpin lain
 planet.33.card: Markas pemimpin mereka di sini.|Rebut, atau markasmu hilang.
-planet.33.start.1.ring: Ini markas besar mereka. Level 2 bisa masuk markas. Level 2 mereka juga.
+planet.33.start.1.ring: Ini markas besar mereka. Pangkat 2 bisa masuk markas. Pangkat 2 mereka juga.
 planet.33.start.2.ring: Pelajari lagi di sini, naikkan satu unit, dan rebut markas mereka duluan.
 planet.33.start.3.ring: Bormu: 3 energi jadi 2 bijih. Kamu punya Panel: satu untuk dua unit.
 planet.33.base.1.ring: Markasmu jatuh. Yang baru sudah berdiri, tapi lebih miskin. Jaga baik-baik.
@@ -54,12 +63,12 @@ galaxy.obsidian.loss.1.hood: Itu tadi cuma latihan, kan?
 planet.47: Pertemuan
 planet.47.card: Satu danau, dua jalan memutar.|Satu markas, satu lawan.
 planet.47.start.1.hood: Sst. Sebelah sini. Jangan, jangan lihat aku. Biasa saja.
-planet.47.start.2.ring: Semua orang bisa melihatmu, Tudung. Cuma kamu yang berbisik-bisik.
+planet.47.start.2.ring: Semua bisa melihatmu, Tudung. Cuma kamu yang berbisik-bisik.
 planet.47.start.3.hood: Aku butuh yang jago. Kamu jago? Coba lawan pasukanku, sebentar saja.
 planet.47.start.4.ring: Ada dua jalan mengitari danau. Serang lewat yang satu, jaga yang lain.
-planet.47.rival.1.hood: Hati-hati, dong. Itu unit terbaikku.
+planet.47.rival.1.hood: Hati-hati, ya. Itu unit terbaikku.
 planet.47.win.1.hood: Kamu jago. Kamu diterima.
-planet.47.win.2.hood: Markasku dicuri maling. Markasku yang cantik. Sejak itu aku nggak bisa tidur.
+planet.47.win.2.hood: Markasku dicuri maling. Markasku yang cantik. Sejak itu aku tak bisa tidur.
 planet.47.win.3.ring: Kapan kejadiannya?
 planet.47.win.4.hood: Tadi pagi.
 
@@ -67,14 +76,14 @@ planet.34: Pos pantau
 planet.34.card: Dari tengah semua jalan terlihat.|Sekarang Biru yang di sana.
 planet.34.start.1.hood: Dari planet ini para maling mengawasi jalan ke markasku.
 planet.34.start.2.ring: Dia benar. Tanpa pos ini mereka buta. Silakan, giliranmu.
-planet.34.start.3.ring: Semua jalan bertemu di tengah. Level 2 mengusir unit mereka dari sana.
+planet.34.start.3.ring: Semua jalan bertemu di tengah. Pangkat 2 mengusir unit mereka dari sana.
 planet.34.claim.1.hood: Wah, ini bukan pertama kalinya, ya.
 planet.34.win.1.ring: Kerja bagus. Dari sisi ini jalan ke markasnya sudah terbuka.
 planet.34.win.2.hood: Ingatkan aku: jangan pernah mencuri darimu.
 
 planet.48: Planet sunyi
 planet.48.card: Di sini energi yang menang:|13 per giliran, sebelum Biru.
-planet.48.start.1.hood: Ini juga punyaku dulu. Tempatku yang sunyi. Aku ke sini kalau mau mikir.
+planet.48.start.1.hood: Ini juga punyaku dulu. Tempatku yang sunyi. Aku ke sini kalau mau berpikir.
 planet.48.start.2.ring: Dan mereka ambil juga?
 planet.48.start.3.hood: Pertama markasku, lalu kesunyianku. Tolong rebut lagi untukku, ya.
 planet.48.start.4.ring: Kamu menang dengan 13 energi per giliran. Cadas tak pernah tumbuh di panel.
@@ -87,23 +96,23 @@ planet.49: Markas curian
 planet.49.card: Rebut lagi markasnya. Menaranya|menjaga markas, bukan pintunya.
 planet.49.start.1.hood: Itu dia. Markasku. Lihat, sedih sekali mukanya.
 planet.49.start.2.ring: Penjagaannya ketat. Tak usah buru-buru, rebut dulu lahan di sekitarnya.
-planet.49.start.3.ring: Menara menahan level 1 dan 2, juga di sebelahnya. Pintu dan markas terbuka.
+planet.49.start.3.ring: Menara menahan pangkat 1 dan 2, juga di sebelahnya. Pintu dan markas terbuka.
 planet.49.falls.1.hood: Pintunya. Tolong, hati-hati pintunya.
 planet.49.win.1.ring: Kamu berhasil. Aku periksa catatannya dulu. Barangkali ketahuan siapa malingnya.
 planet.49.win.2.ring: Aneh. Pemilik markas ini cuma satu, dari hari pertama sampai sekarang.
 planet.49.win.3.ring: Tudung. Ini tak pernah dicuri. Kamu suruh kami lawan pasukanmu sendiri.
 planet.49.win.4.hood: Dicuri itu kata yang berat. Anggap saja: aku meleng sebentar.
 planet.49.win.5.ring: Jangan bilang ke aku. Bilang ke yang sudah bertarung untukmu.
-planet.49.win.6.hood: Kamu benar. Maaf. Nggak ada yang mampir ke markas. Kalau dicuri, ramai.
+planet.49.win.6.hood: Kamu benar. Maaf. Tak ada yang mampir ke markas. Kalau dicuri, ramai.
 planet.49.win.7.hood: Lagi pula kamu hebat sekali tadi. Aku boleh ikut?
-planet.49.win.8.ring: Itu bukan keputusanku. Tanya pemimpin kita.
-planet.49.win.9.hood: Nggak bilang apa-apa.
-planet.49.win.10.hood: Berarti nggak dilarang. Aku ambil jubahku dulu.
+planet.49.win.8.ring: Itu bukan keputusanku. Kamu yang memimpin kami.
+planet.49.win.9.hood: Kamu diam saja.
+planet.49.win.10.hood: Berarti tidak ditolak. Aku ambil jubahku dulu.
 
 # Saucer
 galaxy.galena: Galena
-galaxy.galena.begin.1.ring: Dulu ada yang tinggal di sini. Mereka pergi, mesinnya tak diberi tahu.
-galaxy.galena.begin.2.hood: Nggak ada siapa-siapa di rumah? Aku nggak suka. Terlalu rapi.
+galaxy.galena.begin.1.ring: Dulu ada penghuni di sini. Mereka pergi, dan mesin-mesinnya tak diberi tahu.
+galaxy.galena.begin.2.hood: Tak ada siapa-siapa di rumah? Aku tak suka. Terlalu rapi.
 galaxy.galena.begin.3.ring: Tiap hari mesin-mesin itu merebut lahan. Harus ada yang mematikannya.
 galaxy.galena.loss.1.machine: Silakan datang kembali. Tempat Anda kami simpan.
 
@@ -112,7 +121,7 @@ planet.38.card: Mesinnya menanam dan menanam.|Tiap hari lahannya bertambah.
 planet.38.start.1.machine: Tanam. Siram. Panen. Gudang penuh. Buang. Tanam.
 planet.38.start.2.hood: Halo?
 planet.38.start.3.machine: Benda tak dikenal di ladang 12. Itu gulma. Cabut gulma.
-planet.38.start.4.ring: Ia tak melihatmu. Satu langkah, lalu berikutnya, lalu semuanya dari awal.
+planet.38.start.4.ring: Tudung, ia tak melihatmu. Satu langkah, lalu berikutnya, lalu semuanya dari awal.
 planet.38.start.5.ring: Ia dapat 2 bijih dari tiap cadas. Bersihkan cadasnya duluan.
 planet.38.claim.1.machine: Tanam. Siram. Gulma ditemukan. Banyak gulma ditemukan.
 planet.38.win.1.machine: Ladang tidak ada. Pergi ke ladang. Ladang tidak ada. Pergi ke ladang.
@@ -122,7 +131,7 @@ planet.38.win.3.hood: Aku dibilang gulma.
 planet.39: Bengkel
 planet.39.card: Ia merusak yang ia perbaiki.|12 bijih per giliran: menang.
 planet.39.start.1.machine: Onderdil rusak ditemukan. Perbaiki. Tidak ada yang rusak. Rusakkan.
-planet.39.start.2.hood: Lho, barusan dia sendiri yang merusaknya?
+planet.39.start.2.hood: Barusan dia sendiri yang merusaknya?
 planet.39.start.3.ring: Ia harus memperbaiki. Jadi harus ada yang rusak. Bertahun-tahun begini.
 planet.39.start.4.ring: Di sini bijih yang menang, 12 per giliran. Bor makan 3 energi: lahan dulu.
 planet.39.claim.1.machine: Onderdil rusak ditemukan. Onderdil rusak ditemukan. Onderdil rusak ditemukan.
@@ -147,7 +156,7 @@ planet.50.win.5.machine: Satu lampu tetap menyala. Alasan: mungkin ada yang pula
 planet.50.win.6.hood: Visorku kelilipan. Jangan lihat aku.
 
 # Tether
-galaxy.amber: Amber
+galaxy.amber: Ambar
 galaxy.amber.loss.1.officer: Kunjungan Anda selesai. Mohon beri penilaian atas layanan kami.
 
 planet.51: Kedatangan
@@ -167,7 +176,7 @@ planet.36.card: Satu cap dari loket 1.|Satu petugas, dua meja.
 planet.36.start.1.ticket: Ini loket 1. Kami hanya mengecap yang sudah dicap loket 2.
 planet.36.start.2.ring: Lalu loket 2 mengecap apa?
 planet.36.start.3.ticket: Hanya yang sudah kami cap.
-planet.36.start.4.ring: Dia punya dua markas, bijihnya masing-masing. Tutup satu, lalu yang lain.
+planet.36.start.4.ring: Dia punya dua markas, bijihnya masing-masing. Rebut satu, lalu yang lain.
 planet.36.win.1.ticket: Ini cap Anda. Tolong jangan bilang ke loket 2.
 planet.36.win.2.hood: Aku ambil satu pulpen.
 planet.36.win.3.ring: Kembalikan.
@@ -180,15 +189,15 @@ planet.37.start.2.hood: Iya.
 planet.37.start.3.ticket: Loket 1 belum pernah mengirim siapa pun.
 planet.37.start.4.ring: Dua markas, dua kali bijih. Jangan satukan lahan kita: nanti tinggal satu.
 planet.37.win.1.ticket: Anda merebut seluruh loket. Untuk itu belum ada formulirnya.
-planet.37.win.2.hood: Ya bikin, dong.
+planet.37.win.2.hood: Ya, buat saja.
 planet.37.win.3.ticket: Formulir baru. Sudah bertahun-tahun saya menunggu ini.
 
 planet.35: Gerbang terakhir
-planet.35.card: Gerbang ke planet berikutnya.|Satu level 3 menghadang.
+planet.35.card: Gerbang ke planet berikutnya.|Satu pangkat 3 menghadang.
 planet.35.start.1.officer: Dua cap, bagus sekali. Gerbang akan dibuka empat puluh tahun lagi.
-planet.35.start.2.hood: Aku sih nggak buru-buru.
+planet.35.start.2.hood: Aku tak buru-buru.
 planet.35.start.3.ring: Kita buru-buru. Gerbangnya diatur dari markas besar di sini. Rebut, lalu buka sendiri.
-planet.35.start.4.ring: Jangan lawan level 3. Potong jalur sempit di belakangnya: ia kelaparan.
+planet.35.start.4.ring: Jangan lawan pangkat 3. Potong jalur sempit di belakangnya: ia kelaparan.
 planet.35.claim.1.officer: Anda nomor 9.214. Mohon tunggu sampai nomor Anda dipanggil.
 planet.35.win.1.officer: Anda membukanya sendiri. Kalau begitu, saya tinggal memeriksa formulirnya.
 planet.35.win.2.officer: Oh. Formulirnya salah.
@@ -198,7 +207,7 @@ planet.35.win.5.officer: Yang benar bisa Anda ambil di loket 1.
 planet.35.win.6.ring: Gerbangnya terbuka. Ayo jalan, sebelum ada formulir lagi.
 
 # White shell
-galaxy.flint: Flint
+galaxy.flint: Batu api
 galaxy.flint.loss.1.lady: Ah. Begini baru pemandangan.
 
 planet.52: Tetangga baru
@@ -224,7 +233,7 @@ planet.42.start.3.lady: Tidak ada. Tanaman hanya merusak garisnya.
 planet.42.start.4.ring: Dua lawan. Biarkan mereka bertemu, lalu ambil lahan yang tak terjaga.
 planet.42.rival.1.lady: Kuning dan Hijau berselisih soal letak bangku. Jangan dilihat.
 planet.42.win.1.lady: Anda berjalan menembus taman saya.
-planet.42.win.2.hood: Aku tetap di jalan setapak, kok.
+planet.42.win.2.hood: Aku tetap di jalan setapak.
 planet.42.win.3.lady: Tidak ada jalan setapak.
 planet.42.win.4.hood: Sekarang ada.
 
@@ -241,10 +250,10 @@ planet.43.win.3.lady: Bukan apa-apa. Silakan pergi.
 
 planet.45: Panorama indah
 planet.45.card: Pemandangan terindah. Rebut,|dan dia harus bicara denganmu.
-planet.45.start.1.ring: Ada surat darinya. “Para tetangga yang terhormat. Pergilah. Salam hangat.”
+planet.45.start.1.ring: Ada surat darinya. “Para tetangga yang terhormat. Pergilah. Hormat kami.”
 planet.45.start.2.hood: Tulisan tangannya memang indah.
 planet.45.start.3.ring: Dia di sini demi pemandangan. Rebut, dan dia harus bicara pada kita.
-planet.45.start.4.ring: Siapa menguasai yang tengah, menguasai ketiganya.
+planet.45.start.4.ring: Siapa menguasai tengah, menguasai ketiga lengannya.
 planet.45.claim.1.lady: Anda berdiri di tengah lukisan!
 planet.45.win.1.lady: Sekarang pemandangan terindah milik Anda. Dan saya tidak punya apa-apa.
 planet.45.win.2.ring: Boleh Anda ambil lagi. Kami cuma mau tempat untuk tinggal.
@@ -257,11 +266,11 @@ planet.45.win.7.lady bought=1: Di belakang markas.
 planet.45.win.7.lady: Di belakang tiang.
 
 # Desert fortress
-galaxy.granite: Granite
+galaxy.granite: Granit
 galaxy.granite.begin.1.commander: Selamat pagi. Sudah seratus tahun kami membangun tembok.
 galaxy.granite.begin.2.commander: Belum pernah ada yang datang.
 galaxy.granite.begin.3.commander: Sudikah Anda menyerang kami? Serangan sungguhan, dengan segala daya.
-galaxy.granite.begin.4.hood: Aku suka orang ini.
+galaxy.granite.begin.4.hood: Aku suka dia.
 galaxy.granite.loss.1.commander: Sudah selesai? Besok datang lagi, ya.
 
 planet.40: Tembok luar
@@ -287,13 +296,13 @@ planet.41.card: Menara tinggi makan energi.|Panel di luar memberinya makan.
 planet.41.start.1.commander: Jantung benteng. Belum pernah ada yang berdiri di dalamnya.
 planet.41.start.2.commander: Sudah cukup istirahat? Tidurnya nyenyak? Saya ingin pertarungan yang adil.
 planet.41.start.3.ring: Maksudnya kamu. Kurasa kamu sudah siap.
-planet.41.start.4.ring: Menara tinggi menahan semua level dan makan 3 energi. Tanpa panel, padam.
+planet.41.start.4.ring: Menara tinggi menahan semua pangkat dan makan 3 energi. Tanpa panel, padam.
 planet.41.win.1.commander: Anda sudah di dalam. Ini hari terbaik dalam seratus tahun.
 planet.41.win.2.commander: Saya punya beberapa pertanyaan. Ini halaman satu dari sembilan puluh.
 planet.41.win.3.hood: Lari.
 planet.41.win.4.ring: Satu pertanyaan saja. Tanya yang merebut tembok Anda.
 planet.41.win.5.commander: Tembok mana yang paling Anda suka?
-planet.41.win.6.hood: Nggak bilang apa-apa. Memang begitu orangnya.
+planet.41.win.6.hood: Tak bilang apa-apa. Memang selalu begitu.
 planet.41.win.7.commander: Sampai kehabisan kata-kata. Catat itu.
 
 # Real places with columns of rock. Seen only in a match that was left in version 1.1.
