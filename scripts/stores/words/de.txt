@@ -1,0 +1,73 @@
+first.name: Erstes Licht
+first.text: Gewinne einen Planeten
+skill.name: Schnellkurs
+skill.text: Lerne in einer Partie eine Technik
+base.name: Offene Tür
+base.text: Nimm eine Basis
+whole.name: Alle da
+whole.text: Gewinne einen Planeten ohne verlorene Einheit
+tuff.name: Wieder vereint
+tuff.text: Gewinne Tuff
+obsidian.name: Ein Gefallen für Kapuze
+obsidian.text: Gewinne Obsidian
+galena.name: Abgeschaltet
+galena.text: Gewinne Galena
+amber.name: Sie sind dran
+amber.text: Gewinne Amber
+flint.name: Gute Nachbarn
+flint.text: Gewinne Flint
+granite.name: Mauern geprüft
+granite.text: Gewinne Granite
+planets21.name: Einundzwanzig
+planets21.text: Gewinne 21 Planeten
+hard1.name: Noch einmal
+hard1.text: Gewinne einen Planeten auf Schwer
+hard10.name: Schärfer
+hard10.text: Gewinne 10 Planeten auf Schwer
+hard21.name: Schärfer geht nicht
+hard21.text: Gewinne 21 Planeten auf Schwer
+full1.name: Dem ist nichts hinzuzufügen
+full1.text: Hol 100 Punkte auf einem Planeten
+full10.name: Punktgenau
+full10.text: Hol 100 Punkte auf 10 Planeten
+coins30.name: Kleingeld
+coins30.text: Verdiene 30 Münzen
+skills8.name: Belesen
+skills8.text: Finde 8 Techniken
+look.name: Neue Kleider
+look.text: Kauf einen Look
+land.name: Kein Feld mehr frei
+land.text: Gewinne mit dem ganzen Land
+cut.name: Abgeschnitten
+cut.text: Schneide Land ab und nimm so zwei Einheiten auf einmal
+three.name: Viel zu tun
+three.text: Nimm drei Einheiten in einem Zug
+late.name: Heute nicht
+late.text: Ein Gegner hatte schon genug Land. Gewinne trotzdem
+moved.name: Umgezogen
+moved.text: Gewinne nach dem Verlust deiner Basis
+learn5.name: Schnell von Begriff
+learn5.text: Lerne 5 Techniken in einer Partie
+spires50.name: Zähl die Felsen
+spires50.text: Räume 50 Felsen
+free1.name: Neuland
+free1.text: Gewinne einen Planeten im freien Spiel
+free10.name: Weit weg von daheim
+free10.text: Gewinne 10 Planeten im freien Spiel
+rivals3.name: Drei gegen einen
+rivals3.text: Gewinne im freien Spiel gegen drei Gegner
+sharp3.name: Starke Gesellschaft
+sharp3.text: Gewinne im freien Spiel bei Stärke 3
+week1.name: Diese Woche
+week1.text: Gewinne den Planeten der Woche
+week5.name: Stammgast
+week5.text: Gewinne den Planeten der Woche in 5 Wochen
+
+board.score.name: Punkte
+board.score.text: Die besten Punkte aller Planeten, normal und schwer, zusammengezählt
+board.week.name: Planet der Woche
+board.week.text: Dein bester Versuch der Woche. Weniger Züge und Verluste bringen mehr Punkte
+challenge.week.name: Planet der Woche
+challenge.week.text: Derselbe Planet für euch alle. Wer holt mehr Punkte?
+activity.week.name: Planet der Woche
+activity.week.text: Ein Planet für alle, bis Sonntag

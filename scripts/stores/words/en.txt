@@ -1,0 +1,78 @@
+# What the stores show of the achievements, the leaderboards, the challenge and the activity. The game never shows it.
+# Every other language has a file like this one, with the same names. How a line looks: docs/words.md.
+# A name has 30 letters at most, a text 80. No comma in those of the achievements: the import of a store breaks at it.
+
+first.name: First light
+first.text: Win a planet
+skill.name: Quick study
+skill.text: Learn a skill in a match
+base.name: Open door
+base.text: Take a base
+whole.name: All present
+whole.text: Win a planet without losing a unit
+tuff.name: One people
+tuff.text: Win Tuff
+obsidian.name: A favour for Hood
+obsidian.text: Win Obsidian
+galena.name: Switched off
+galena.text: Win Galena
+amber.name: Next in line
+amber.text: Win Amber
+flint.name: Good neighbours
+flint.text: Win Flint
+granite.name: Walls tested
+granite.text: Win Granite
+planets21.name: Twenty-one
+planets21.text: Win 21 planets
+hard1.name: Once more
+hard1.text: Win a planet on hard
+hard10.name: Sharper
+hard10.text: Win 10 planets on hard
+hard21.name: Sharpest
+hard21.text: Win 21 planets on hard
+full1.name: Nothing to add
+full1.text: Score 100 on a planet
+full10.name: To the point
+full10.text: Score 100 on 10 planets
+coins30.name: Small change
+coins30.text: Earn 30 coins
+skills8.name: Well read
+skills8.text: Find 8 skills
+look.name: New clothes
+look.text: Buy a look
+land.name: Not a tile left
+land.text: Win with all the land
+cut.name: Cut off
+cut.text: Take two units at once by cutting off their land
+three.name: Busy turn
+three.text: Take three units in one turn
+late.name: Not today
+late.text: Win after a rival held enough land
+moved.name: Moved house
+moved.text: Win after your base was taken
+learn5.name: Fast learner
+learn5.text: Learn 5 skills in one match
+spires50.name: Count the spires
+spires50.text: Clear 50 spires
+free1.name: New ground
+free1.text: Win a planet in free play
+free10.name: Far from home
+free10.text: Win 10 planets in free play
+rivals3.name: Three against one
+rivals3.text: Win in free play against three rivals
+sharp3.name: Sharp company
+sharp3.text: Win in free play at Sharp 3
+week1.name: This week
+week1.text: Win the planet of the week
+week5.name: Regular
+week5.text: Win the planet of the week in 5 weeks
+
+# From here on a comma does no harm.
+board.score.name: Score
+board.score.text: The best scores of all planets, normal and hard, added
+board.week.name: Planet of the week
+board.week.text: Your best try this week. Fewer turns and fewer losses score more
+challenge.week.name: Planet of the week
+challenge.week.text: The same planet for all of you. Who scores more?
+activity.week.name: Planet of the week
+activity.week.text: One planet for everybody, until Sunday

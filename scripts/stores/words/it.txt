@@ -1,0 +1,73 @@
+first.name: Prima luce
+first.text: Vinci un pianeta
+skill.name: Corso lampo
+skill.text: Impara un'abilità durante una partita
+base.name: Porta aperta
+base.text: Prendi una base
+whole.name: Tutti presenti
+whole.text: Vinci un pianeta senza perdere un'unità
+tuff.name: Un popolo solo
+tuff.text: Vinci Tuff
+obsidian.name: Un favore a Cappuccio
+obsidian.text: Vinci Obsidian
+galena.name: Spento
+galena.text: Vinci Galena
+amber.name: Avanti il prossimo
+amber.text: Vinci Amber
+flint.name: Buon vicinato
+flint.text: Vinci Flint
+granite.name: Mura collaudate
+granite.text: Vinci Granite
+planets21.name: Ventuno
+planets21.text: Vinci 21 pianeti
+hard1.name: Ancora una volta
+hard1.text: Vinci un pianeta a difficile
+hard10.name: Più tosto
+hard10.text: Vinci 10 pianeti a difficile
+hard21.name: Tostissimo
+hard21.text: Vinci 21 pianeti a difficile
+full1.name: Niente da aggiungere
+full1.text: Fai 100 punti su un pianeta
+full10.name: Dritto al punto
+full10.text: Fai 100 punti su 10 pianeti
+coins30.name: Spiccioli
+coins30.text: Guadagna 30 monete
+skills8.name: Buone letture
+skills8.text: Trova 8 abilità
+look.name: Vestiti nuovi
+look.text: Compra un aspetto
+land.name: Neanche una casella
+land.text: Vinci con tutta la terra
+cut.name: Tagliate fuori
+cut.text: Taglia fuori della terra e prendi così due unità insieme
+three.name: Turno pieno
+three.text: Prendi tre unità in un turno
+late.name: Non oggi
+late.text: A un rivale la terra bastava già. Vinci lo stesso
+moved.name: Trasloco
+moved.text: Vinci dopo aver perso la base
+learn5.name: Tutto al volo
+learn5.text: Impara 5 abilità in una partita
+spires50.name: Conta le guglie
+spires50.text: Abbatti 50 guglie
+free1.name: Terra nuova
+free1.text: Vinci un pianeta nel gioco libero
+free10.name: Lontano da casa
+free10.text: Vinci 10 pianeti nel gioco libero
+rivals3.name: Tre contro uno
+rivals3.text: Vinci nel gioco libero contro tre rivali
+sharp3.name: Vecchie volpi
+sharp3.text: Vinci nel gioco libero con Astuzia 3
+week1.name: Questa settimana
+week1.text: Vinci il pianeta della settimana
+week5.name: Di casa
+week5.text: Vinci il pianeta della settimana in 5 settimane
+
+board.score.name: Punti
+board.score.text: I punti migliori di tutti i pianeti, normale e difficile, sommati
+board.week.name: Pianeta della settimana
+board.week.text: Il tuo miglior tentativo della settimana. Meno turni e perdite, più punti
+challenge.week.name: Pianeta della settimana
+challenge.week.text: Lo stesso pianeta per tutti voi. Chi fa più punti?
+activity.week.name: Pianeta della settimana
+activity.week.text: Un pianeta per tutti, fino a domenica

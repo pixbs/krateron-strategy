@@ -1,0 +1,73 @@
+first.name: Перше світло
+first.text: Здобудь планету
+skill.name: Перший урок
+skill.text: Вивчи навичку під час гри
+base.name: Відчинені двері
+base.text: Забери базу
+whole.name: Усі на місці
+whole.text: Здобудь планету без втрачених загонів
+tuff.name: Знову разом
+tuff.text: Здобудь Туф
+obsidian.name: Послуга для Каптура
+obsidian.text: Здобудь Обсидіан
+galena.name: Вимкнено
+galena.text: Здобудь Галену
+amber.name: Ваша черга
+amber.text: Здобудь Амбер
+flint.name: Добрі сусіди
+flint.text: Здобудь Флінт
+granite.name: Мури перевірено
+granite.text: Здобудь Граніт
+planets21.name: Двадцять одна
+planets21.text: Здобудь 21 планету
+hard1.name: Ще раз
+hard1.text: Здобудь планету на важкому рівні
+hard10.name: Гостріше
+hard10.text: Здобудь 10 планет на важкому рівні
+hard21.name: Гостріше нікуди
+hard21.text: Здобудь 21 планету на важкому рівні
+full1.name: Нічого додати
+full1.text: Набери 100 очок на планеті
+full10.name: У яблучко
+full10.text: Набери по 100 очок на 10 планетах
+coins30.name: Жменя дрібних
+coins30.text: Зароби 30 монет
+skills8.name: Вісім томів
+skills8.text: Знайди 8 навичок
+look.name: Нове вбрання
+look.text: Купи новий вигляд
+land.name: Ані клітинки більше
+land.text: Виграй з усією землею
+cut.name: Відрізано
+cut.text: Відріж землю і забери так два загони водночас
+three.name: Насичений хід
+three.text: Забери три загони за один хід
+late.name: Не сьогодні
+late.text: Суперник уже мав досить землі. Однаково виграй
+moved.name: Переїзд
+moved.text: Виграй після втрати бази
+learn5.name: Усе на льоту
+learn5.text: Вивчи 5 навичок за одну гру
+spires50.name: Лічи шпилі
+spires50.text: Розчисти 50 шпилів
+free1.name: Нові краї
+free1.text: Здобудь планету у вільній грі
+free10.name: Далеко від дому
+free10.text: Здобудь 10 планет у вільній грі
+rivals3.name: Троє на одного
+rivals3.text: Виграй у вільній грі проти трьох суперників
+sharp3.name: Сильне товариство
+sharp3.text: Виграй у вільній грі за сили 3
+week1.name: Цього тижня
+week1.text: Здобудь планету тижня
+week5.name: Уже традиція
+week5.text: Здобувай планету тижня протягом 5 тижнів
+
+board.score.name: Рахунок
+board.score.text: Найкращі рахунки всіх планет, звичайні й важкі, разом
+board.week.name: Планета тижня
+board.week.text: Твоя найкраща спроба за тиждень. Менше ходів і втрат, більше очок
+challenge.week.name: Планета тижня
+challenge.week.text: Одна планета для вас усіх. Хто набере більше?
+activity.week.name: Планета тижня
+activity.week.text: Одна планета для всіх, до неділі

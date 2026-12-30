@@ -1,0 +1,73 @@
+first.name: Cahaya pertama
+first.text: Menangkan satu planet
+skill.name: Kursus kilat
+skill.text: Pelajari satu keahlian dalam laga
+base.name: Pintu terbuka
+base.text: Rebut satu markas
+whole.name: Semua hadir
+whole.text: Menangkan planet tanpa kehilangan unit
+tuff.name: Bersatu lagi
+tuff.text: Menangkan Tuff
+obsidian.name: Bantuan untuk Tudung
+obsidian.text: Menangkan Obsidian
+galena.name: Dimatikan
+galena.text: Menangkan Galena
+amber.name: Nomor berikutnya
+amber.text: Menangkan Amber
+flint.name: Tetangga baik
+flint.text: Menangkan Flint
+granite.name: Tembok teruji
+granite.text: Menangkan Granite
+planets21.name: Dua puluh satu
+planets21.text: Menangkan 21 planet
+hard1.name: Sekali lagi
+hard1.text: Menangkan satu planet di tingkat sulit
+hard10.name: Makin tajam
+hard10.text: Menangkan 10 planet di tingkat sulit
+hard21.name: Paling tajam
+hard21.text: Menangkan 21 planet di tingkat sulit
+full1.name: Tak perlu ditambah
+full1.text: Raih skor 100 di satu planet
+full10.name: Tepat sasaran
+full10.text: Raih skor 100 di 10 planet
+coins30.name: Uang receh
+coins30.text: Dapatkan 30 koin
+skills8.name: Kutu buku
+skills8.text: Temukan 8 keahlian
+look.name: Baju baru
+look.text: Beli satu tampilan
+land.name: Tak ada petak tersisa
+land.text: Menang dengan seluruh lahan
+cut.name: Terputus
+cut.text: Putus lahan lawan dan rebut dua unit sekaligus
+three.name: Giliran sibuk
+three.text: Rebut tiga unit dalam satu giliran
+late.name: Bukan hari ini
+late.text: Lahan lawan sudah cukup. Tetaplah menang
+moved.name: Pindah rumah
+moved.text: Menang setelah markasmu direbut
+learn5.name: Cepat paham
+learn5.text: Pelajari 5 keahlian dalam satu laga
+spires50.name: Hitung cadas
+spires50.text: Bersihkan 50 cadas
+free1.name: Lahan baru
+free1.text: Menangkan satu planet di main bebas
+free10.name: Jauh dari rumah
+free10.text: Menangkan 10 planet di main bebas
+rivals3.name: Tiga lawan satu
+rivals3.text: Menang di main bebas melawan tiga lawan
+sharp3.name: Kumpulan jagoan
+sharp3.text: Menang di main bebas dengan Tangguh 3
+week1.name: Pekan ini
+week1.text: Menangkan planet pekan ini
+week5.name: Langganan
+week5.text: Menangkan planet pekan ini di 5 pekan
+
+board.score.name: Skor
+board.score.text: Skor terbaik semua planet, normal dan sulit, dijumlahkan
+board.week.name: Planet pekan ini
+board.week.text: Percobaan terbaikmu pekan ini. Makin sedikit giliran dan rugi, makin tinggi
+challenge.week.name: Planet pekan ini
+challenge.week.text: Planet yang sama untuk kalian semua. Siapa skornya lebih tinggi?
+activity.week.name: Planet pekan ini
+activity.week.text: Satu planet untuk semua, sampai Minggu
