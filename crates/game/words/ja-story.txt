@@ -160,7 +160,7 @@ planet.50.win.6.hood: バイザーにごみが入っただけ。こっち見な�
 galaxy.amber: 琥珀
 galaxy.amber.loss.1.officer: ご訪問は終了です。よろしければ、アンケートにご協力ください。
 
-planet.51: 到着ロビー
+planet.51: 到着口
 planet.51.card: 先へ進む道は、ここだけ。|パネルが横一線に並び、ふさぐ。
 planet.51.start.1.officer: ステーションへようこそ。許可証をご提示ください。
 planet.51.start.2.ring: 通り抜けたいだけです。
