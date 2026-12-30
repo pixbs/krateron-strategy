@@ -25,6 +25,7 @@ nwwwwwn
 | `pairs.txt` | which letters stand closer: a table for `small`, one for `big`. A line is `letters what-follows pixels`, no sprites. The rules: `docs/letters.md` | hand |
 | `signs.txt` | signs of the interface | hand |
 | `letters-big.txt`, `signs-big.txt` | the same twice as large, stairs of 1 pixel. 26 high, 2 pixels between letters | `sprites.mjs`. Big letters named in its `BY_HAND`: hand, a run leaves them |
+| `letters-ja.txt`, `letters-ko.txt`, `letters-zh-Hans.txt`, `letters-zh-Hant.txt` | the characters of these languages that our words use, 11 wide and 13 high, sorted by code point. The big size is made when they are read. Under their own licence, `LICENSE-LETTERS` | `art/source/letters/characters.py` |
 | `tiles.txt` | tops of tiles, 52 wide, from the approved tiles | `sprites.mjs` |
 | `figures.txt` | what stands on a tile besides: the towers, the tops of the skills. 52 wide, the last two rows as in `tiles.txt` | hand, the towers from `art/source/races/towers/page`: basalt at 0.36 of the loop, where the rings are open and black |
 | `units.txt` | a squad of each rank on a plain tile | `art/source/squads/signs.py`, from `figure.json` beside it |

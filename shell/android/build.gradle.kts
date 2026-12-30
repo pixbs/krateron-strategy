@@ -35,6 +35,7 @@ android {
     sourceSets.getByName("main") {
         jniLibs.directories.add("build/rust")
         assets.directories.add("../sounds")
+        assets.directories.add("build/licence")
     }
 }
 
@@ -53,4 +54,8 @@ val rust = tasks.register<Sync>("rust") {
     into("build/rust")
     for ((folder, target) in targets) from("$root/target/$target/release/libphone.so") { into(folder) }
 }
-tasks.named("preBuild") { dependsOn(rust) }
+val licence = tasks.register<Sync>("licence") {
+    from("$root/LICENSE-LETTERS")
+    into("build/licence")
+}
+tasks.named("preBuild") { dependsOn(rust, licence) }

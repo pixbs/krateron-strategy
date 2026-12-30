@@ -3,6 +3,8 @@
 use std::cell::RefCell;
 use std::sync::LazyLock;
 
+use crate::script::own;
+pub use crate::script::speak;
 use crate::sprite::{Paint, Sheet, Sprite};
 use crate::{Picture, Tone};
 
@@ -12,18 +14,20 @@ const FIXED: char = '\u{a0}';
 /// A letter the file does not have is a blank.
 fn letter(character: char, big: bool) -> &'static Sprite {
     let sheet = if big { Sheet::LettersBig } else { Sheet::Letters };
-    let character = if character == FIXED { ' ' } else { character };
-    sheet
-        .sprite(character.encode_utf8(&mut [0; 4]))
+    let mut room = [0; 4];
+    let name = if character == FIXED { " " } else { character.encode_utf8(&mut room) };
+    own(name, big)
+        .or_else(|| sheet.sprite(name))
         .or_else(|| sheet.sprite("space"))
         .expect("the file has a blank")
 }
 
-/// Whether somebody drew this letter, small and big.
+/// Whether somebody drew this letter, small and big, for the language that is spoken now.
 pub fn has(character: char) -> bool {
     let mut room = [0; 4];
     let name = if [' ', FIXED].contains(&character) { "space" } else { character.encode_utf8(&mut room) };
-    [Sheet::Letters, Sheet::LettersBig].iter().all(|sheet| sheet.sprite(name).is_some())
+    own(name, false).is_some()
+        || [Sheet::Letters, Sheet::LettersBig].iter().all(|sheet| sheet.sprite(name).is_some())
 }
 
 /// Rows of a large letter over its capitals, and from one row of them to the next.

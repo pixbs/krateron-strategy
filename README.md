@@ -44,4 +44,5 @@ Krateron is source-available, not open source. You may use it for any non-commer
 
 - The code is under the [PolyForm Noncommercial License 1.0.0](LICENSE). Its "Required Notice" line is the attribution, and every copy keeps it.
 - The design, the pictures, the sounds and the texts are under [CC BY-NC 4.0](LICENSE-DESIGN).
+- The Japanese, Korean and Chinese characters come from [Fusion Pixel Font](https://github.com/TakWolf/fusion-pixel-font) and stay under the [SIL Open Font License 1.1](LICENSE-LETTERS).
 - Not licensed at all: the name and the mark.
