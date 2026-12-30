@@ -1,0 +1,45 @@
+# All words of the game in English. Every other language has a file like this one, with the same names.
+# How a line looks, how a word is counted, how a language is added: docs/words.md.
+
+# How parts follow each other: 1 unit, 12 tiles and 1 base.
+list.more: {list}, {next}
+list.last: {list} and {last}
+# Two sentences, one behind the other.
+list.sentences: {text} {next}
+
+# The sides, as a name at the start of a sentence. In the place {side} of other texts.
+side.red: Red
+side.yellow: Yellow
+side.green: Green
+side.blue: Blue
+
+# Keys. A word has room for about 10 letters.
+key.end: End turn
+
+# The plate at the start of a turn, when rivals took something. Under the name first what is gone, then who took it,
+# then what else happened: "1 unit and 2 tiles. Blue's rank 2 took them."
+lost.name: You lost
+lost.all: {list}.
+# Each stands in the list above.
+lost.units units=one: {units} unit
+lost.units: {units} units
+lost.tiles tiles=one: {tiles} tile
+lost.tiles: {tiles} tiles
+lost.bases bases=one: {bases} base
+lost.bases: {bases} bases
+# Who took it: one unit, two units, or more. {count}: how many things are gone.
+lost.took count=1: {side}'s rank {rank} took it.
+lost.took: {side}'s rank {rank} took them.
+lost.took-two: {side}'s rank {rank} and {other}'s rank {other_rank} took them.
+lost.took-many: {units} units took them.
+# Who cut off the land your units stood on. It was too small for a base of its own, so they fell.
+lost.cut: {side}'s rank {rank} cut them off, with no room for a base.
+lost.cut-two: {side}'s rank {rank} and {other}'s rank {other_rank} cut them off, with no room for a base.
+lost.cut-many: {units} units cut them off, with no room for a base.
+# Only some of the lost units fell that way.
+lost.cut-some units=one: {units} unit was cut off, with no room for a base.
+lost.cut-some: {units} units were cut off, with no room for a base.
+# Your units that had no energy: all that is gone, or some of it.
+lost.dark count=1: It had no energy.
+lost.dark: They had no energy.
+lost.dark-some: {units} had no energy.

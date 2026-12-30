@@ -1,0 +1,56 @@
+# The words
+
+All words of the game stand in `crates/game/words`, one file for each language: `en.txt`, `uk.txt`. English is the source. A line that a language does not have yet is shown in English.
+
+## A line
+
+```
+# Seen on the plate above the keys.
+lost.name: You lost
+lost.units units=one: {units} unit
+lost.units: {units} units
+```
+
+- A name, a colon, a blank, the text. The name is never translated.
+- `#` starts a comment: where the words are seen, how much room they have.
+- `{units}` is a place. The game puts a number or a name there. It may stand anywhere in the sentence, and may be left out.
+- `units=one` is a case: this line holds only when the place has that value. The line without a case holds for all the rest, and every name needs one.
+
+## Cases
+
+| Case | Holds |
+|---|---|
+| `units=one`, `units=few` | the form of a counted word, by the rules of the language |
+| `count=1`, `rank=3` | exactly this number |
+| `side=blue` | this word: the end of its name, `side.blue` |
+
+- Forms: `one` and `few` in Polish, Ukrainian, Russian (1; 2 to 4; the rest). `one` in English, German, French, Spanish, Italian, Portuguese, Turkish. None in Indonesian, Japanese, Korean. French and Portuguese count 0 like 1. Ukrainian and Russian count 21 like 1: write `{units}`, not `1`.
+- Two cases in one line: both have to hold. The line with the most cases wins, of two alike the upper one.
+- **A side, a rank or a building needs another ending in your language? Give it a line of its own**, English needs one line where Ukrainian may need four:
+
+```
+lost.took: {side}'s rank {rank} took them.          en.txt
+
+lost.took side=blue: Синій {rank} рангу забрав їх.  uk.txt
+lost.took side=green: Зелений {rank} рангу забрав їх.
+lost.took: {side}: {rank} ранг забрав їх.
+```
+
+- A name of a planet has no case. Build the sentence so that it stands as it is: `{planet}: your planet`.
+- Any place that English gives, in its text, its cases or the comment above, can be used in any line of that name.
+
+## In the code
+
+`word!("lost.name")`, `word!("lost.units", units = 3)`, and `named!("side.blue")` for a word that comes into the place of another text.
+
+- Whole sentences. A word is never glued to another one: that is a place, or a line of its own.
+- Two spots share a line only if they mean the same. `Build` on a key is a command, elsewhere it is a noun.
+- Give every number and every side a sentence is about, also one that the English text does not use.
+- Several things in a row: `words::list`. Several sentences: `words::sentences`.
+- A name that is not there, or a place that is not given, does not build. A wrong line stops the build with its file and number.
+
+## A new language
+
+1. Copy `en.txt` to its two letters, `de.txt`. Translate the texts, add or take away lines with cases.
+2. Counts it in another way than English? One line in `form`, `crates/game/src/words/read.rs`.
+3. `cargo x check`.

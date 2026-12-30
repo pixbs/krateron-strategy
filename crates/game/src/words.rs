@@ -1,0 +1,290 @@
+//! All words a player sees or hears: `docs/words.md`. They stand in `words/en.txt`, one file for each language.
+
+mod read;
+
+use std::sync::LazyLock;
+
+/// The words with this name, in the language of the game. What the text needs is given with its place:
+/// `word!("key.end")`, `word!("lost.units", units = 3)`. A name that no file has, or a place that is not given,
+/// does not build.
+macro_rules! word {
+    ($name:literal) => {
+        $crate::words::plain(const { $crate::words::find($name, &[]) })
+    };
+    ($name:literal, $($place:ident = $value:expr),+) => {
+        $crate::words::filled(
+            const { $crate::words::find($name, &[$(stringify!($place)),+]) },
+            &[$((stringify!($place), $value.into())),+],
+        )
+    };
+}
+
+/// A word that is put into the place of another text: `named!("side.blue")`. A language can have a line of its own
+/// for each, `side=blue`.
+macro_rules! named {
+    ($name:literal) => {
+        $crate::words::Named::new($name, word!($name))
+    };
+}
+
+pub(crate) use {named, word};
+
+/// All names in order, each with the places that a language asks for.
+const NAMES: &[(&str, &[&str])] = include!(concat!(env!("OUT_DIR"), "/names.rs"));
+
+const fn same(one: &str, other: &str) -> bool {
+    let (one, other) = (one.as_bytes(), other.as_bytes());
+    let mut at = 0;
+    while at < one.len() && at < other.len() && one[at] == other[at] {
+        at += 1;
+    }
+    at == one.len() && at == other.len()
+}
+
+/// Where a name stands in [`NAMES`]. For [`word!`], while the game is built.
+pub(crate) const fn find(name: &str, given: &[&str]) -> usize {
+    let mut at = 0;
+    while at < NAMES.len() && !same(NAMES[at].0, name) {
+        at += 1;
+    }
+    assert!(at < NAMES.len(), "words/en.txt has no line with this name");
+    let (mut place, places) = (0, NAMES[at].1);
+    while place < places.len() {
+        let mut one = 0;
+        while one < given.len() && !same(given[one], places[place]) {
+            one += 1;
+        }
+        assert!(one < given.len(), "this text has a place that is not given here");
+        place += 1;
+    }
+    at
+}
+
+/// A word with the end of its name.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(crate) struct Named {
+    case: &'static str,
+    pub text: &'static str,
+}
+
+impl Named {
+    pub fn new(name: &'static str, text: &'static str) -> Self {
+        Self { case: name.rsplit('.').next().unwrap_or(name), text }
+    }
+}
+
+/// What comes into a place.
+pub(crate) enum Value {
+    Number(i64),
+    Text(String),
+    Named(Named),
+}
+
+impl Value {
+    fn is(&self, case: &str, language: &str) -> bool {
+        match self {
+            Self::Number(number) => {
+                case.parse() == Ok(*number) || read::form(language, number.unsigned_abs()) == case
+            }
+            Self::Text(_) => false,
+            Self::Named(named) => named.case == case,
+        }
+    }
+}
+
+macro_rules! numbers {
+    ($($kind:ty),+) => {
+        $(impl From<$kind> for Value {
+            fn from(number: $kind) -> Self {
+                Self::Number(number as i64)
+            }
+        })+
+    };
+}
+
+numbers!(u8, u32, i32, usize);
+
+impl From<String> for Value {
+    fn from(text: String) -> Self {
+        Self::Text(text)
+    }
+}
+
+impl From<&str> for Value {
+    fn from(text: &str) -> Self {
+        Self::Text(text.into())
+    }
+}
+
+impl From<Named> for Value {
+    fn from(named: Named) -> Self {
+        Self::Named(named)
+    }
+}
+
+/// One language.
+struct Words {
+    language: &'static str,
+    /// For each of [`NAMES`] its lines. None: the language has no words for it yet.
+    lines: Vec<Vec<read::Line<'static>>>,
+}
+
+static ENGLISH: LazyLock<Words> = LazyLock::new(|| Words::new("en", include_str!("../words/en.txt")));
+
+impl Words {
+    fn new(language: &'static str, file: &'static str) -> Self {
+        let mut lines: Vec<Vec<_>> = NAMES.iter().map(|_| Vec::new()).collect();
+        for (_, line) in read::read(file).unwrap_or_else(|(line, why)| panic!("{language}.txt:{line}: {why}"))
+        {
+            let at =
+                NAMES.binary_search_by_key(&line.name, |(name, _)| name).expect("the build knows all names");
+            lines[at].push(line);
+        }
+        Self { language, lines }
+    }
+
+    /// The line with the most cases that hold, the first of them. Else the English one.
+    fn text(&self, at: usize, given: &[(&str, Value)]) -> &'static str {
+        let holds = |line: &&read::Line| {
+            let is = |(place, case): &(&str, &str)| {
+                given.iter().any(|(name, value)| name == place && value.is(case, self.language))
+            };
+            line.cases.iter().all(is)
+        };
+        let lines = self.lines[at].iter().rev().filter(holds);
+        lines.max_by_key(|line| line.cases.len()).map_or_else(|| ENGLISH.text(at, given), |line| line.text)
+    }
+
+    fn filled(&self, at: usize, given: &[(&str, Value)]) -> String {
+        let mut parts = self.text(at, given).split(['{', '}']);
+        let mut text = parts.next().unwrap_or_default().to_owned();
+        while let (Some(place), Some(after)) = (parts.next(), parts.next()) {
+            match given.iter().find(|(name, _)| *name == place) {
+                Some((_, Value::Number(number))) => text += &number.to_string(),
+                Some((_, Value::Text(value))) => text += value,
+                Some((_, Value::Named(named))) => text += named.text,
+                None => {}
+            }
+            text += after;
+        }
+        text
+    }
+}
+
+/// The language of the game.
+fn now() -> &'static Words {
+    &ENGLISH
+}
+
+/// For [`word!`].
+pub(crate) fn plain(at: usize) -> &'static str {
+    now().text(at, &[])
+}
+
+/// For [`word!`].
+pub(crate) fn filled(at: usize, given: &[(&str, Value)]) -> String {
+    now().filled(at, given)
+}
+
+/// 1 unit, 12 tiles and 1 base.
+pub(crate) fn list(parts: &[String]) -> String {
+    let Some((last, first)) = parts.split_last() else { return String::new() };
+    let first = first.iter().cloned().reduce(|list, next| word!("list.more", list = list, next = next));
+    first.map_or_else(|| last.clone(), |list| word!("list.last", list = list, last = last.as_str()))
+}
+
+/// One sentence behind the other. An empty one is left out.
+pub(crate) fn sentences(all: impl IntoIterator<Item = String>) -> String {
+    let all = all.into_iter().filter(|sentence| !sentence.is_empty());
+    all.reduce(|text, next| word!("list.sentences", text = text, next = next)).unwrap_or_default()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    const UNITS: usize = find("lost.units", &["units"]);
+
+    fn counts(language: &'static str, file: &'static str) -> String {
+        let words = Words::new(language, file);
+        let count = |units: i32| words.filled(UNITS, &[("units", units.into())]);
+        [0, 1, 2, 5, 11, 21, 22, 100].map(count).join(" ")
+    }
+
+    #[test]
+    fn each_language_counts_by_its_rules() {
+        const ONE: &str = "lost.units units=one: {units}a\nlost.units: {units}c";
+        const FEW: &str =
+            "lost.units units=one: {units}a\nlost.units units=few: {units}b\nlost.units: {units}c";
+        for (language, file, says) in [
+            ("pl", FEW, "0c 1a 2b 5c 11c 21c 22b 100c"),
+            ("uk", FEW, "0c 1a 2b 5c 11c 21a 22b 100c"),
+            ("ru", FEW, "0c 1a 2b 5c 11c 21a 22b 100c"),
+            ("fr", ONE, "0a 1a 2c 5c 11c 21c 22c 100c"),
+            ("en", ONE, "0c 1a 2c 5c 11c 21c 22c 100c"),
+            ("ja", "lost.units: {units}c", "0c 1c 2c 5c 11c 21c 22c 100c"),
+        ] {
+            assert_eq!(counts(language, file), says, "{language}");
+            let lines = read::read(file).unwrap();
+            assert_eq!(read::check(language, &lines, &["lost.units"]), Ok(()), "{language}");
+        }
+    }
+
+    #[test]
+    fn the_line_with_the_most_cases_holds_and_a_missing_one_is_english() {
+        const TOOK: usize = find("lost.took", &["side", "rank", "count"]);
+        let words = Words::new(
+            "uk",
+            "lost.took: {rank} / {side}\nlost.took side=blue: B{rank}\nlost.took side=blue rank=2: B2\n\
+             lost.took side=blue count=1: B1",
+        );
+        let took = |side: Named, rank: u8, count: usize| {
+            words.filled(TOOK, &[("side", side.into()), ("rank", rank.into()), ("count", count.into())])
+        };
+        let (blue, green) = (named!("side.blue"), named!("side.green"));
+        assert_eq!(took(green, 2, 1), "2 / Green");
+        assert_eq!([took(blue, 3, 4), took(blue, 2, 4), took(blue, 2, 1)], ["B3", "B2", "B2"]);
+        // English words count the English way.
+        assert_eq!(words.filled(UNITS, &[("units", 21.into())]), "21 units");
+    }
+
+    #[test]
+    fn a_wrong_line_has_its_number_and_a_reason() {
+        let wrong = |language, line: &str| {
+            let file = format!("# Seen on a plate.\n\na.one: Eins\n{line}");
+            let lines = read::read(&file);
+            let lines = lines.and_then(|lines| read::check(language, &lines, &["a.one", "a.two"]));
+            lines.err().map(|(line, why)| {
+                assert_eq!(line, 4, "{why}");
+                why
+            })
+        };
+        for line in [
+            "a.two Zwei",
+            "a.two: ",
+            "a.two:",
+            "a.two:  Zwei",
+            "A.two: Zwei",
+            "a.two one: Zwei",
+            "a.two: {units Zwei",
+            "a.two: units} Zwei",
+            "a.two: {Units} Zwei",
+            "a.one: Zwei",
+            "a.three: Drei",
+            "a.two units=one: Zwei",
+            "a.one units=few: Zwei",
+            "a.one side=three: Zwei",
+        ] {
+            assert!(wrong("de", line).is_some(), "{line}");
+        }
+        assert_eq!(wrong("de", "a.one units=one: {units} Zwei"), None);
+        assert!(wrong("uk", "a.one units=one: {units} Zwei").unwrap().contains("few"));
+    }
+
+    #[test]
+    fn a_list_has_commas_and_one_and() {
+        let say = |parts: &[&str]| list(&parts.iter().map(|part| part.to_string()).collect::<Vec<_>>());
+        assert_eq!([say(&[]), say(&["a"]), say(&["a", "b"])], ["", "a", "a and b"]);
+        assert_eq!(say(&["a", "b", "c", "d"]), "a, b, c and d");
+    }
+}

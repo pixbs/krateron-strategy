@@ -21,6 +21,7 @@ use super::{Play, skills};
 use crate::match_::{Match, PLAYER, knows_energy};
 use crate::place::{Main, Places, Row, THINGS, places};
 use crate::scenes::Scene;
+use crate::words::word;
 use crate::{Control, Input, Screen};
 
 /// Where things stand: `docs/interface.md`, "Zones". In pixels of the picture.
@@ -436,7 +437,7 @@ impl View<'_> {
                 |stand: &&mut Stand| stand.on() && !stand.gone && self.leads.contains(&Some(stand.press));
             row.iter_mut().filter(leads).for_each(|stand| stand.look = Look::Next);
         }
-        let end = Stand { look, ..Stand::star("End turn", Press::End) };
+        let end = Stand { look, ..Stand::star(word!("key.end"), Press::End) };
         let left = match self.chosen {
             Some(_) => Some(Stand::new("close", "Close", Press::Close)),
             None => self.game.can_undo().then(|| Stand::new("undo", "Undo", Press::Undo)),
