@@ -6763,6 +6763,21 @@ nnnnn.nn.nn
 ......nn.nn
 ...........
 
+템 11 13
+...........
+nnnnn.nn.nn
+nn....nn.nn
+nnnnn.nn.nn
+nn...nnn.nn
+nn....nn.nn
+nnnnn.nn.nn
+...........
+.nnnnnnnnnn
+.nn......nn
+.nn......nn
+.nnnnnnnnnn
+...........
+
 토 11 13
 ...........
 .nnnnnnnnn.

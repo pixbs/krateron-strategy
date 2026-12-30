@@ -58,6 +58,14 @@ fn main() {
         let asked: Vec<_> = asked.iter().collect();
         format!("    ({name:?}, &{asked:?}),\n")
     });
+    // Each language by its own name, in the same order.
+    let own = |language: &String| {
+        let mut lines = files.iter().filter(|(file, _)| file == language).flat_map(|(_, lines)| lines);
+        let line = lines.find(|(_, line)| line.name == "language.name");
+        let (_, line) = line.unwrap_or_else(|| wrong(language, (1, "`language.name` is missing".into())));
+        format!("    {:?},\n", line.text)
+    };
+    let own = texts.keys().map(own).collect();
     let texts = texts.iter().map(|(language, texts)| format!("    ({language:?}, &[{texts}]),\n"));
     let out = env::var("OUT_DIR").expect("cargo says where");
     let write = |file: &str, list: String| {
@@ -65,4 +73,5 @@ fn main() {
     };
     write("names.rs", list.collect());
     write("languages.rs", texts.collect());
+    write("own.rs", own);
 }

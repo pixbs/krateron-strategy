@@ -415,6 +415,23 @@ nnnnnn....nnnnnn
 nnnnnn....nnnnnn
 nnnnnn....nnnnnn
 
+language 21 15
+...nnn........nnnnnnn
+..nnnnn......nnnnnnnn
+..nnnnn.....nnn...nnn
+.nnn.nnn....nnn...nnn
+.nnn.nnn....nnn...nnn
+nnn...nnn...nnn...nnn
+nnn...nnn....nnnnnnnn
+nnn...nnn.....nnnnnnn
+nnnnnnnnn......nnnnnn
+nnnnnnnnn.....nnn.nnn
+nnn...nnn.....nnn.nnn
+nnn...nnn....nnn..nnn
+nnn...nnn....nnn..nnn
+nnn...nnn...nnn...nnn
+nnn...nnn...nnn...nnn
+
 privacy 18 20
 ........nn........
 ......nnnnnn......

@@ -7,15 +7,20 @@ use std::sync::LazyLock;
 
 use crate::sprite::{Paint, Sprite, parse};
 
-/// The small size, then the big one, each sorted by name.
-type Sizes = [Vec<Sprite>; 2];
-
-/// Read when somebody first speaks the language.
-static OWN: [(&str, LazyLock<Sizes>); 4] = [
+/// The small size, sorted by name. Read when the first of them is drawn.
+static OWN: [(&str, LazyLock<Vec<Sprite>>); 4] = [
     ("ja", LazyLock::new(|| read(include_str!("../sprites/letters-ja.txt")))),
     ("ko", LazyLock::new(|| read(include_str!("../sprites/letters-ko.txt")))),
     ("zh-Hans", LazyLock::new(|| read(include_str!("../sprites/letters-zh-Hans.txt")))),
     ("zh-Hant", LazyLock::new(|| read(include_str!("../sprites/letters-zh-Hant.txt")))),
+];
+
+/// The big size, by itself: the list of languages has the small one of all, and making this takes a moment.
+static BIG: [LazyLock<Vec<Sprite>>; 4] = [
+    LazyLock::new(|| twice(0)),
+    LazyLock::new(|| twice(1)),
+    LazyLock::new(|| twice(2)),
+    LazyLock::new(|| twice(3)),
 ];
 
 thread_local! {
@@ -30,20 +35,20 @@ pub fn speak(language: &str) -> &'static str {
 
 /// A character as the language of the game writes it. None: it has none of its own.
 pub(crate) fn own(name: &str, big: bool) -> Option<&'static Sprite> {
-    let sprites = &OWN[NOW.get()?].1[usize::from(big)];
+    let at = NOW.get()?;
+    let sprites = if big { &BIG[at] } else { &OWN[at].1 };
     sprites.binary_search_by(|sprite| sprite.name.cmp(name)).ok().map(|at| &sprites[at])
 }
 
-fn read(file: &'static str) -> Sizes {
-    let small = parse(file).expect("the tests read every file");
-    let big = parse(twice(&small).leak()).expect("made here");
-    [small, big]
+fn read(file: &'static str) -> Vec<Sprite> {
+    parse(file).expect("the tests read every file")
 }
 
-/// The file of the big size. Each pixel is four, and the step inside a stair is filled, so that a slant holds together.
-fn twice(small: &[Sprite]) -> String {
+/// The big size of this language. Each pixel is four, and the step inside a stair is filled, so that a slant holds
+/// together.
+fn twice(language: usize) -> Vec<Sprite> {
     let mut file = String::new();
-    for sprite in small {
+    for sprite in OWN[language].1.iter() {
         let ink = |x, y| sprite.tone(x, y, Paint::default()).is_some();
         let (width, height) = (2 * sprite.width, 2 * sprite.height);
         writeln!(file, "{} {width} {height}", sprite.name).expect("a text takes all");
@@ -58,7 +63,7 @@ fn twice(small: &[Sprite]) -> String {
         }
         file.push('\n');
     }
-    file
+    parse(file.leak()).expect("made here")
 }
 
 #[cfg(test)]
@@ -67,8 +72,8 @@ mod tests {
 
     #[test]
     fn characters_can_be_found_and_leave_a_pixel_between_two() {
-        for (language, sizes) in &OWN {
-            for (sprites, scale) in sizes.iter().zip(1..) {
+        for ((language, small), big) in OWN.iter().zip(&BIG) {
+            for (sprites, scale) in [small, big].into_iter().zip(1..) {
                 assert!(sprites.is_sorted_by_key(|sprite| sprite.name), "{language}");
                 let fits = |sprite: &Sprite| [sprite.width, sprite.height] == [11 * scale, 13 * scale];
                 assert!(!sprites.is_empty() && sprites.iter().all(fits), "{language}");
@@ -81,12 +86,12 @@ mod tests {
 
     #[test]
     fn no_two_characters_of_a_language_are_the_same_drawing() {
-        for (language, sizes) in &OWN {
+        for (language, small) in &OWN {
             let drawn = |sprite: &Sprite| -> Vec<_> {
                 let row = |y| (0..sprite.width).map(move |x| sprite.tone(x, y, Paint::default()).is_some());
                 (0..sprite.height).flat_map(row).collect()
             };
-            let mut drawn: Vec<_> = sizes[0].iter().map(|sprite| (drawn(sprite), sprite.name)).collect();
+            let mut drawn: Vec<_> = small.iter().map(|sprite| (drawn(sprite), sprite.name)).collect();
             drawn.sort_unstable();
             for two in drawn.windows(2).filter(|two| two[0].0 == two[1].0) {
                 assert!(ALIKE.contains(two[0].1) && ALIKE.contains(two[1].1), "{language}: {two:?}");

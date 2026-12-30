@@ -12,8 +12,11 @@ uint8_t *game_text(size_t length);
 /// Bytes of the text that waits, after a call that gives text.
 size_t game_text_length(void);
 
-/// The game speaks the first of these languages that it knows, from now on: "uk-UA,en". Before the start.
+/// The languages of the system, before the start: "uk-UA,en". The game speaks the first that it knows, until the player
+/// chooses another one.
 void game_language(void);
+/// Three lines about the game: the language it speaks now, its name and what it is.
+const uint8_t *game_about(void);
 /// Starts the game with the saved text.
 void game_start(void);
 /// Starts with the scene of this name. False if there is none.
@@ -55,7 +58,8 @@ const uint8_t *game_save(void);
 /// The address to open in the browser of the system. Length 0: none.
 const uint8_t *game_link(void);
 
-/// What can be pressed, one a line: left, top, width, height in pixels of the picture, 0 off, 1 on or 2 a link, name.
+/// What can be pressed, one a line: left, top, width, height in pixels of the picture, 0 off, 1 on or 2 a link,
+/// the language of the name, name.
 const uint8_t *game_controls(void);
 /// The control in this line is pressed.
 void game_control(size_t line);

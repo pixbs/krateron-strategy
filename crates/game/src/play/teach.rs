@@ -17,6 +17,7 @@ use crate::match_::{Match, PLAYER, find, played};
 use crate::place::{Place, Shared};
 use crate::scenes::Scene;
 use crate::story::{self, Page};
+use crate::words;
 
 /// Seconds without a tap until the last word of the guide stands in the line.
 const QUIET: f64 = 8.0;
@@ -376,8 +377,17 @@ impl Teach {
         }
         let how = speech.keys.iter().any(|key| key == Moment::Claim.word());
         self.drags = how && !shared.save.heard.contains(DRAGGED);
+        shared.save.said = Some((words::spoken().into(), speech.keys.clone()));
         shared.save.heard.extend(speech.keys);
         keep(shared);
+    }
+
+    /// The help was said in another language, and so was the last talk: `again`, it comes once more.
+    pub fn reword(&mut self, again: bool) {
+        self.line.clear();
+        if again {
+            self.spoke = None;
+        }
     }
 
     /// The player turns the planet by hand: nobody has to tell him how.
@@ -778,8 +788,8 @@ mod tests {
             assert_eq!(seat.words().as_ref(), Some(&page));
             let names = seat.play.controls(&seat.shared).into_iter().map(|control| control.name);
             assert!(
-                names.into_iter().all(|name| name == "Go on" || name == "Skip"),
-                "only he can be pressed"
+                names.into_iter().all(|name| ["Go on", "Skip", "Pause"].contains(&&*name)),
+                "only he and the pause can be pressed"
             );
             // A tap while the letters come only shows them all.
             while seat.words().as_ref() == Some(&page) {

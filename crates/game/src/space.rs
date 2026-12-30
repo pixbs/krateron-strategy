@@ -132,15 +132,15 @@ fn soft(part: f64) -> f64 {
 }
 
 impl Space {
-    /// `low`: where the words begin that stand below an upright map.
-    pub fn new(zones: &Zones, low: i32, stands: [i32; 2], grand: f64) -> Self {
+    /// `ends`: how far a lying map goes to the right, and where the words begin that stand below an upright one.
+    pub fn new(zones: &Zones, [right, low]: [i32; 2], stands: [i32; 2], grand: f64) -> Self {
         let upright = zones.upright;
         let narrow = upright && !zones.low();
         let window = if upright {
             let top = zones.top + 20;
             [0, top, zones.width, low - top]
         } else {
-            [0, 8, zones.width - 126, zones.height - 12]
+            [0, 8, right, zones.height - 12]
         };
         let [left, top, width, height] = window.map(f64::from);
         // A name of two rows and a score stand below the lowest planet, one row and a score where there is width.
@@ -516,7 +516,7 @@ mod tests {
         for (width, height) in [(780, 1688), (640, 1136), (1640, 2360), (1440, 900), (2796, 1290)] {
             let density = if width == 1440 { 1. } else { 2.5 };
             let zones = Zones::new(&Screen { width, height, density, covered: [0.; 4] });
-            let space = Space::new(&zones, zones.height - 100, [100; 2], 80.);
+            let space = Space::new(&zones, [zones.width - 126, zones.height - 100], [100; 2], 80.);
             let all = space.stand(At::Galaxies, 0.);
             let seen: Vec<_> = space.suns.iter().map(|sun| space.seen(&all, *sun)).collect();
             for (i, [x, y]) in seen.iter().enumerate() {

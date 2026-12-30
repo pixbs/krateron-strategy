@@ -7048,6 +7048,21 @@ n.nn.n..n.n
 nnn...nnn..
 ...........
 
+語 11 13
+...........
+.nn.nnnnnnn
+......n....
+nnn.nnnnnn.
+.....nn.nn.
+nnn..nn.nn.
+...nnnnnnnn
+nnn........
+....nnnnnnn
+nnn.nn...nn
+n.n.nn...nn
+nnn.nnnnnnn
+...........
+
 誰 11 13
 ...........
 .nn..nn..n.

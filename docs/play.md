@@ -44,7 +44,7 @@ How they are drawn: `docs/interface.md`, "Marks on the ground". Picture: [phone]
 
 | Moment | On the planet | In the interface |
 |---|---|---|
-| The ring speaks | The planet turns to what it speaks of. Nothing hops | Keys are away. It stands at the left behind a white sheet with its words. A tap shows all letters, the next one goes on, Skip ends it. In the middle of a turn a tap on a tile sends it away and counts for the tile |
+| The ring speaks | The planet turns to what it speaks of. Nothing hops | Keys are away. It stands at the left behind a white sheet with its words. A tap shows all letters, the next one goes on, Skip ends it, the pause opens. In the middle of a turn a tap on a tile sends it away and counts for the tile |
 | Nothing chosen | Over what is ready something hops, all else is still | End turn is quiet. A key for each unit that can act and each base that can buy, with its ore where there are several, `Build` if only land can. A tap on one chooses it |
 | A unit chosen | Its lines, where it can go, all else dark, the own base and own towers too | Its name and one line. One key: rank up, with the price |
 | A base chosen | Its lines, where a new unit can stand, on own land and on any other beside it that rank 1 may enter, a rival's too. `target` over his panels. All else dark | Its name and one line: on own land the unit can still move, on new land it has moved. One key: unit, with the price. The tiles are bright at once. A tap on one buys it. The new unit is chosen, but not where it has moved: there it kneels and nothing is chosen. The base and the towers are never among them |
@@ -428,6 +428,13 @@ Seven songs, one at a time, without an end: `crates/game/src/music.rs`. The game
 
 - The race of the first rival counts, in free play too. The song stays in the pause, at the end, and in the guide opened from the match.
 - Music and sound have a key each in the pause: one off leaves the other. Off: nothing of the music is loaded. A save from before the key has the music as its sound.
+
+## The language
+
+- The game speaks the language of the system. The first start leads straight into a match, so the key Language is in the pause of a match too, and the pause opens while somebody speaks.
+- Behind it: all languages, each by its own name in its own letters. Who opened a wrong one finds the way back. First stands that of the system.
+- A tap changes it at once, on this screen too. Back leads to the pause, and the match goes on as it was.
+- No talk is lost: what is said right then begins again in the new language. So does what was heard or skipped, until a command is given.
 
 ## The guide
 

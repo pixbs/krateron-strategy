@@ -53,6 +53,7 @@ key.next-planet: Sonraki
 key.again: Tekrar
 key.easier: Kolay +{ore}
 key.hard: Zor
+key.language: Dil
 key.guide: Rehber
 key.title: Krateron
 key.play: Oyna
@@ -86,6 +87,8 @@ key.speed-3: Hız 3
 # The pause of the map: a link that opens the page in the browser.
 key.privacy: Gizlilik
 pause.privacy: Gizlilik politikası
+language.name: Türkçe
+language.system: Sistem dili
 
 # PLATE above the keys
 name.unit: Birim

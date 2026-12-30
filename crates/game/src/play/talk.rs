@@ -8,7 +8,7 @@ use rules::{
 
 use super::figure::{self, Turns};
 use super::hand::Hand;
-use super::hud::Zones;
+use super::hud::{self, Zones};
 use super::sheet::{self, Sheet};
 use super::stage::Stage;
 use super::{Begin, Play};
@@ -82,7 +82,7 @@ impl Talk {
 
     pub fn begin(&mut self, speech: Speech, stage: &mut Stage, zones: &Zones) {
         (self.speech, self.page, self.held, self.turns) = (Some(speech), 0, None, Turns::default());
-        self.from = Some(stage.heads());
+        self.from.get_or_insert(stage.heads());
         self.turns_to = true;
         self.look(stage, zones);
     }
@@ -105,6 +105,11 @@ impl Talk {
 
     /// The match began anew: nothing of what he spoke of is there.
     pub fn stop(&mut self) {
+        (self.speech, self.from) = (None, None);
+    }
+
+    /// It is said once more from its first page, in another language. The planet still goes back to where it was.
+    pub fn again(&mut self) {
         self.speech = None;
     }
 
@@ -195,7 +200,11 @@ impl Talk {
     }
 
     pub fn controls(&self, zones: &Zones) -> Vec<Control> {
-        self.speech.as_ref().map_or(Vec::new(), |speech| sheet::controls(zones, &speech.pages[self.page..]))
+        self.speech.as_ref().map_or(Vec::new(), |speech| {
+            let mut controls = sheet::controls(zones, &speech.pages[self.page..]);
+            controls.push(hud::control_pause(zones));
+            controls
+        })
     }
 
     /// `Game::said`, behind what the match says.

@@ -31,6 +31,11 @@ extern "C" fn game_language() {
 }
 
 #[unsafe(no_mangle)]
+extern "C" fn game_about() -> *const u8 {
+    hand_over(game::about().join("\n"))
+}
+
+#[unsafe(no_mangle)]
 extern "C" fn game_start() {
     crate::start();
 }

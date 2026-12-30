@@ -11,7 +11,7 @@ use crate::match_::Match;
 use crate::play::hud::Zones;
 use crate::play::stage::Room;
 use crate::save::Save;
-use crate::{Control, Input, Output, Screen, free, guide, map, play, title};
+use crate::{Control, Input, Output, Screen, free, guide, languages, map, play, title};
 
 /// One place: it takes touches, draws itself and says where to go next.
 pub(crate) trait Place {
@@ -21,6 +21,10 @@ pub(crate) trait Place {
     fn frame(&mut self, shared: &mut Shared, seconds: f64, picture: &mut Picture) -> Frame;
 
     fn controls(&self, shared: &Shared) -> Vec<Control>;
+
+    /// The game speaks another language now: words that are kept are made anew. `again`: what was said last is said once
+    /// more.
+    fn reword(&mut self, _shared: &Shared, _again: bool) {}
 
     /// One of the controls is pressed by its name.
     fn press(&mut self, shared: &mut Shared, control: usize) {
@@ -147,6 +151,8 @@ pub(crate) enum Go {
     Left,
     /// The guide, at the page of a skill or at the newest one. The place it was opened from waits as it is.
     Guide(Option<Skill>),
+    /// The list of languages. The pause it was opened from waits as it is.
+    Languages,
     /// To the place that waits.
     Back,
 }
@@ -164,6 +170,7 @@ pub(crate) fn open(go: Go, shared: &Shared) -> Box<dyn Place> {
         Go::Play { level, hard } => Box::new(play::Play::start(level, hard)),
         Go::Left => Box::new(play::Play::left()),
         Go::Guide(thing) => Box::new(guide::Guide::at(thing)),
+        Go::Languages => Box::new(languages::Languages::default()),
     }
 }
 
@@ -184,7 +191,8 @@ pub(crate) enum Row {
     /// So many things that can be bought, `Form::Price`.
     Buys(i32),
     /// So many hexagons with their word, `Form::Beside`: settings, figures. The widest word is so wide.
-    Comb(i32, i32),
+    /// The last number: from the middle of one to the next it is so far at least.
+    Comb(i32, i32, i32),
 }
 
 /// So many things have a place in a row, lying and upright.
@@ -259,34 +267,33 @@ pub(crate) fn places(zones: &Zones, main: Main, row: Row, told: &Told) -> Places
             };
             (0..count).map(place).collect()
         }
-        Row::Comb(count, wide) => {
+        Row::Comb(count, wide, apart) => {
             // Lying in pairs above the star, or where keys stand there at their left.
             let across = match () {
                 () if upright && count > 4 => (count + 1) / 2,
                 () if upright => count,
                 // In pairs, if they fit one above the other.
-                () if low - 125 - (count - 1) / 2 * 54 < 2 => 3,
-                () => 2,
+                () if low - 125 - (count - 1) / 2 * 54 >= 2 => 2,
+                // A match keeps the planet in the middle, the map can move.
+                () if in_match && low - 125 - (count - 1) / 3 * 54 >= 2 => 3,
+                () => 4,
             };
             let lines = (count + across - 1) / across;
             // First more room for a long word, then a second row.
-            let step = 56.max(wide + 4).min((width - 14) / across);
+            let step = 56.max(wide + 4).min((width - 14) / across).max(apart);
             let second = if wide > step - 2 { key::SECOND } else { 0 };
+            let named = |x: i32, y| named(x, y, step.min(2 * x.min(width - x)));
             let place = |i| {
                 let (line, at) = (i / across, i % across);
                 let far = aside(at, across.min(count - line * across), step);
                 if upright {
-                    return named(
-                        width / 2 + far,
-                        low - 140 - second - (lines - 1 - line) * (66 + second),
-                        step,
-                    );
+                    return named(width / 2 + far, low - 140 - second - (lines - 1 - line) * (66 + second));
                 }
                 let (x, y) = match keys.len() {
                     1 => ((width - 54).min(width - 1 - across * step / 2), low - 106),
                     _ => (width - 104 - across * step / 2, low - 44),
                 };
-                named(x + far, y - second - (lines - 1 - line) * (54 + second), step)
+                named(x + far, y - second - (lines - 1 - line) * (54 + second))
             };
             (0..count).map(place).collect()
         }
@@ -387,7 +394,7 @@ mod tests {
             let told = Told { name: "You can win", words: long, ..Told::default() };
             let rows = (1..=9).map(Row::Things).chain((1..=3).map(Row::Buys)).chain([Row::None]);
             let combs = [Main::Match(1), Main::Outside(1), Main::Outside(3)].into_iter();
-            let combs = combs.flat_map(|main| [4, 6, 7].map(|count| (main, Row::Comb(count, 0))));
+            let combs = combs.flat_map(|main| [4, 7, 8].map(|count| (main, Row::Comb(count, 0, 0))));
             for (main, row) in [Main::Match(2), Main::Match(1)]
                 .into_iter()
                 .flat_map(|main| rows.clone().map(move |row| (main, row)))

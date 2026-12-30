@@ -34,7 +34,7 @@ final class Controls: NSObject {
         let size = CGFloat(game_scale()) / view.traitCollection.displayScale
         var before = controls
         controls = text.split(separator: "\n").enumerated().map { at, line in
-            let words = line.split(separator: " ", maxSplits: 5)
+            let words = line.split(separator: " ", maxSplits: 6)
             let numbers = words[..<4].map { CGFloat(Int($0) ?? 0) * size }
             let place = CGRect(x: numbers[0], y: numbers[1], width: numbers[2], height: numbers[3])
             let same = before.firstIndex { $0.accessibilityFrameInContainerSpace == place }
@@ -48,7 +48,8 @@ final class Controls: NSObject {
                 case "2": .link
                 default: .button
                 }
-            control.accessibilityLabel = String(words[5])
+            control.accessibilityLanguage = String(words[5])
+            control.accessibilityLabel = String(words[6])
             return control
         }
         return controls
@@ -71,9 +72,13 @@ final class Controls: NSObject {
         said = lines
         if news.isEmpty { return }
         // In the queue, or the name of the pressed control would cut it off.
+        // The language of the game may be another one than that of the phone.
+        let language = Krateron.read(game_about()).prefix { $0 != "\n" }
         let words = NSAttributedString(
             string: news.map { String($0.element) }.joined(separator: ". "),
-            attributes: [.accessibilitySpeechQueueAnnouncement: true])
+            attributes: [
+                .accessibilitySpeechQueueAnnouncement: true, .accessibilitySpeechLanguage: String(language),
+            ])
         UIAccessibility.post(notification: .announcement, argument: words)
     }
 

@@ -40,7 +40,7 @@ key.end: End turn
 key.faster: Faster
 # On a star of its own. Room: 50 pixels.
 key.win: Win
-# Room: 64 pixels, 2 rows.
+# Room: 60 pixels, 2 rows.
 key.close: Close
 key.undo: Undo
 key.back: Back
@@ -48,22 +48,22 @@ key.back: Back
 key.go-on: Play
 # The next sentence of a talk. Room: 92 pixels.
 key.next-line: Next
-# Another planet of free play, after a win. Room: 64 pixels, 2 rows.
+# Another planet of free play, after a win. Room: 60 pixels, 2 rows.
 key.next-planet: Next
-# The same planet with {ore} more ore, or with sharper rivals. Room: 64 pixels, 2 rows.
+# The same planet with {ore} more ore, or with sharper rivals. Room: 60 pixels, 2 rows.
 key.easier: Easier +{ore}
 key.hard: Hard
 # After the last win of all: the name of the game, to its title. Room: 92 pixels.
 key.title: Krateron
 # On the title and the map: begin. Room: 92 pixels.
 key.play: Play
-# To free play, and to all galaxies. Room: 64 pixels, 2 rows.
+# To free play, and to all galaxies. Room: 60 pixels, 2 rows.
 key.free: Free play
 key.galaxies: Galaxies
-# In the guide. Room: 64 pixels, 2 rows.
+# In the guide. Room: 60 pixels, 2 rows.
 key.page-before: Before
 key.next-page: Next
-# In free play: type the number of a planet. Room: 64 pixels, 2 rows.
+# In free play: type the number of a planet. Room: 60 pixels, 2 rows.
 key.find: Find
 # How large, how many rivals, how sharp they are, another one by chance: four side by side. Room: 59 pixels, 2 rows.
 key.size: Size
@@ -99,10 +99,16 @@ key.motion: Motion
 key.speed-1: Speed 1
 key.speed-2: Speed 2
 key.speed-3: Speed 3
+# To the list of languages, below the sign with letters. It is the title of that list too: one word. Room: 59 pixels.
+key.language: Language
 # To the privacy policy, only on the pause of the map, below a shield. A short word that is true, `Data` does too. Room: 47 pixels.
 key.privacy: Privacy
 # Only heard: the same key, a link that opens the page in the browser. The usual name of such a page.
 pause.privacy: Privacy policy
+# In the list of languages. Its own name, in its own language and letters. Room: 100 pixels.
+language.name: English
+# The first of the list: the one of the phone or the browser. Room: 112 pixels.
+language.system: System language
 
 # PLATE above the keys: a name, and under it what is good to know, three rows of about 30 letters.
 # Names of things and units. Room: 104 pixels, 2 rows.

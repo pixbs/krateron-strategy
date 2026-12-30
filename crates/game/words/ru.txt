@@ -54,6 +54,7 @@ key.next-planet: Дальше
 key.again: Ещё раз
 key.easier: Легче +{ore}
 key.hard: Сложно
+key.language: Язык
 key.guide: Справка
 key.title: Krateron
 key.play: Играть
@@ -87,6 +88,8 @@ key.speed-3: Темп 3
 # A link to a page.
 key.privacy: Данные
 pause.privacy: Политика конфиденциальности
+language.name: Русский
+language.system: Язык системы
 
 # PLATE above the keys
 name.unit: Отряд

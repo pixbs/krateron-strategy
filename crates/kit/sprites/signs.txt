@@ -231,6 +231,17 @@ nnn..nnn
 nnn..nnn
 nnn..nnn
 
+language 13 9
+..nn....nnnnn
+.nnnn..nn..nn
+nn..nn.nn..nn
+nn..nn.nn..nn
+nn..nn..nnnnn
+nnnnnn...nnnn
+nn..nn..nn.nn
+nn..nn.nn..nn
+nn..nn.nn..nn
+
 privacy 9 10
 ....n....
 ..nnnnn..

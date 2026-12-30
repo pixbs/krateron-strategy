@@ -115,7 +115,7 @@ Big text stands in rows 23 apart in the game: enough for English. A mark under a
 
 Not drawn here. `art/source/letters/characters.py` takes the characters that our words use from Fusion Pixel Font, 12 px, and writes `crates/kit/sprites/letters-ja.txt`, `-ko`, `-zh-Hans`, `-zh-Hant`. A new character in a line: `cargo x words ja` names it, run the script again. Its first lines say which file of the font it needs. Licence: `LICENSE-LETTERS`.
 
-- **One file for each language.** `直 骨 角 今` are one character with another form in each. The kit takes that of the language that is spoken, `text::speak`, and what is not in its file is one of our letters: figures, Latin words, all signs of ASCII. Signs of full width, and `… “ ”` in Japanese and Chinese, come from the font.
+- **One file for each language.** `直 骨 角 今` are one character with another form in each. The kit takes that of the language that is spoken, `text::speak`, in the list of languages that of each name: its characters come with `language.name` of its own file, and what is not in its file is one of our letters: figures, Latin words, all signs of ASCII. Signs of full width, and `… “ ”` in Japanese and Chinese, come from the font.
 - **Place.** A box of 11 in rows −1 to 9, one row over our capitals and one under the line. 1 px to the next one, no pairs.
 - **Strokes.** The font has 1 px. An upright one of 3 rows or more gets 2, whole or not at all. It stays thin where not 1 px would stay free beside it, where a tick would be swallowed (`하` became `히`), and where a counter would close.
 - **Big size.** The small one twice as large, the step inside a stair filled. Made when the language is first spoken, it stands in no file.

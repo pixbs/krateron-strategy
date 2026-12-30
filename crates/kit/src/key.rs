@@ -108,7 +108,8 @@ impl Key<'_> {
                     self.hexagon(picture, [x, y + high / 2], high / 2)
                 });
                 let ink = picture.ink()[usize::from(self.state == State::Dear)];
-                let edge = 2 * x.min(picture.width as i32 - x) - 4;
+                // 4 stay free to the edge of the screen.
+                let edge = 2 * x.min(picture.width as i32 - x) - 8;
                 let (first, second) = text::broken(self.word, width.max(self.room.min(edge)), false);
                 for (row, word) in (0..).zip([Some(first), second].into_iter().flatten()) {
                     name(picture, word, [x, y + high + 3 + row * SECOND], false, ink);

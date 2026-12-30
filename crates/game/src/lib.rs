@@ -8,6 +8,7 @@ mod controls;
 mod crowd;
 mod free;
 mod guide;
+mod languages;
 mod map;
 pub mod match_;
 mod music;
@@ -36,7 +37,7 @@ pub use screen::Screen;
 pub use sound::Sound;
 pub use story::name;
 pub use words::proof::{Proof, prove};
-pub use words::{about, languages, speak, speak_long};
+pub use words::{about, languages, speak, speak_long, speak_only};
 
 use kit::character::Who;
 use kit::text::BREAK;
@@ -136,14 +137,12 @@ pub struct Output {
 pub struct Game {
     shared: Shared,
     place: Box<dyn Place>,
-    /// How it was opened. None: a scene.
-    at: Option<Go>,
-    /// Where the guide was opened, as long as it is.
-    waits: Option<(Option<Go>, Box<dyn Place>)>,
+    /// Where the guide or the list of languages was opened, as long as it is.
+    waits: Option<Box<dyn Place>>,
     picture: Picture,
     /// Pictures that had a sound.
     heard: usize,
-    /// A match has the screen, or the guide that was opened from it.
+    /// A match has the screen, or what was opened from it.
     in_match: bool,
     song: Song,
 }
@@ -151,10 +150,12 @@ pub struct Game {
 impl Game {
     /// `saved` is the last text of [`Output::save`]. What cannot be read counts as nothing.
     pub fn new(saved: Option<&str>) -> Self {
-        let shared = Shared::new(saved);
+        let mut shared = Shared::new(saved);
+        words::kept(shared.save.settings.language);
+        shared.save.speaks(words::spoken());
         let start = title::start(&shared);
         let place = place::open(start, &shared);
-        Self { at: Some(start), ..Self::at(shared, place, start == Go::Left) }
+        Self::at(shared, place, start == Go::Left)
     }
 
     /// One screen in one state, as `cargo x look` and `?scene=` show it.
@@ -175,7 +176,7 @@ impl Game {
     fn at(shared: Shared, place: Box<dyn Place>, in_match: bool) -> Self {
         let picture = shared.screen.picture();
         let song = Song::default();
-        let mut new = Self { shared, place, at: None, waits: None, picture, heard: 0, in_match, song };
+        let mut new = Self { shared, place, waits: None, picture, heard: 0, in_match, song };
         new.listen();
         new
     }
@@ -208,10 +209,12 @@ impl Game {
         self.shared.quiet = 0.0;
         self.shared.settle();
         self.shared.stale = true;
+        let before = words::spoken();
         match input {
             Input::Control(index) => self.place.press(&mut self.shared, index),
             _ => self.place.input(&mut self.shared, input),
         }
+        self.reword(before);
     }
 
     /// `seconds` since the last frame.
@@ -249,38 +252,34 @@ impl Game {
         let waits = self.waits.take().filter(|_| go == Go::Back);
         self.in_match = match go {
             Go::Play { .. } | Go::Left => true,
-            Go::Guide(_) => self.in_match,
+            Go::Guide(_) | Go::Languages => self.in_match,
             _ => self.in_match && waits.is_some(),
         };
-        let (at, next) = waits.unwrap_or_else(|| (Some(go), place::open(go, &self.shared)));
-        let before = (std::mem::replace(&mut self.at, at), std::mem::replace(&mut self.place, next));
-        self.waits = matches!(go, Go::Guide(_)).then_some(before);
+        let next = waits.unwrap_or_else(|| place::open(go, &self.shared));
+        let before = std::mem::replace(&mut self.place, next);
+        self.waits = matches!(go, Go::Guide(_) | Go::Languages).then_some(before);
         self.shared.stale = true;
     }
 
-    /// The system speaks another language now: [`speak`]. What stands there is opened anew, for it keeps words of the
-    /// old one. A match goes on from its last command.
+    /// The system speaks another language now: [`speak`]. What the player has chosen wins over it.
     pub fn speak(&mut self, wanted: &str) {
-        if speak(wanted) {
-            self.open_anew();
-        }
+        let before = words::spoken();
+        speak(wanted);
+        words::kept(self.shared.save.settings.language);
+        self.reword(before);
     }
 
-    fn open_anew(&mut self) {
-        let again = |at: &mut Option<Go>, place: &mut Box<dyn Place>, shared: &Shared| {
-            let go = match at.take() {
-                None => return,
-                Some(Go::Play { .. } | Go::Left) if shared.save.playing.is_some() => Go::Left,
-                Some(Go::Play { .. } | Go::Left | Go::Back) => Go::Map,
-                Some(other) => other,
-            };
-            *place = place::open(go, shared);
-            *at = Some(go);
-        };
-        again(&mut self.at, &mut self.place, &self.shared);
-        if let Some((at, place)) = &mut self.waits {
-            again(at, place, &self.shared);
+    /// After the language may have changed: what holds words of the one before takes new ones. A talk that stands there,
+    /// or was the last thing that happened, is said once more.
+    fn reword(&mut self, before: &str) {
+        if words::spoken() == before {
+            return;
         }
+        let again = self.shared.save.speaks(words::spoken());
+        for place in [&mut self.place].into_iter().chain(&mut self.waits) {
+            place.reword(&self.shared, again);
+        }
+        self.shared.output.save = Some(self.shared.save.to_string());
         self.shared.stale = true;
     }
 
@@ -321,24 +320,172 @@ mod tests {
     use rules::Command;
 
     use super::*;
+    use crate::words::word;
+
+    fn settle(game: &mut Game) {
+        (0..40).for_each(|_| drop(game.frame(0.1)));
+    }
+
+    fn names(game: &Game) -> Vec<String> {
+        game.controls().into_iter().map(|control| control.name).collect()
+    }
+
+    fn tap(game: &mut Game, name: &str) {
+        let at = names(game).iter().position(|one| one == name);
+        game.input(Input::Control(at.unwrap_or_else(|| panic!("no {name} in {:?}", names(game)))));
+        settle(game);
+    }
+
+    /// The star, whatever its word is.
+    fn star(game: &mut Game) {
+        let last = names(game).pop().unwrap();
+        tap(game, &last);
+    }
+
+    /// From the match through both screens to another language, and back.
+    fn turn_to(game: &mut Game, language: &str) {
+        for key in [word!("said.pause"), word!("key.language"), language] {
+            tap(game, key);
+        }
+        star(game);
+        star(game);
+    }
+
+    /// The first start, in this language: the first talk of the first planet.
+    fn first(language: &str) -> (Game, String) {
+        speak(language);
+        let mut game = Game::new(None);
+        settle(&mut game);
+        let said = talk(&game).expect("the ring speaks first");
+        (game, said)
+    }
+
+    fn talk(game: &Game) -> Option<String> {
+        let skips = names(game).iter().any(|name| name == word!("said.skip"));
+        skips.then(|| game.said().lines().last().unwrap_or_default().to_owned())
+    }
+
+    fn state(game: &Game) -> (String, Vec<Command>) {
+        let playing = game.shared.save.playing.as_ref().unwrap();
+        (playing.state().to_string(), playing.kept().to_vec())
+    }
 
     #[test]
-    fn a_match_goes_on_in_another_language() {
-        let mut game = Game::new(None);
-        game.lead(Go::Play { level: 31, hard: false });
-        game.frame(0.1);
-        game.shared.save.playing.as_mut().unwrap().send(Command::End).unwrap();
-        game.lead(Go::Guide(None));
-        let saved = game.shared.save.to_string();
-        game.open_anew();
-        assert_eq!((game.at, game.waits.as_ref().unwrap().0), (Some(Go::Guide(None)), Some(Go::Left)));
-        game.lead(Go::Back);
-        game.frame(0.1);
-        assert_eq!((game.at, game.shared.save.to_string()), (Some(Go::Left), saved));
+    fn no_talk_is_lost_by_another_language() {
+        let german = first("de").1;
+        // It stands there, on its second page.
+        let (mut game, english) = first("en");
+        tap(&mut game, word!("said.go-on"));
+        tap(&mut game, word!("said.go-on"));
+        turn_to(&mut game, "Deutsch");
+        assert_ne!(german, english);
+        assert_eq!(talk(&game).as_ref(), Some(&german));
 
-        // It is won and no longer kept: there is nothing to go on with.
-        game.shared.save.playing = None;
-        game.open_anew();
-        assert_eq!(game.at, Some(Go::Map));
+        // It was skipped just now, in this start of the game or in the one before.
+        for again in [false, true] {
+            let (mut game, _) = first("en");
+            tap(&mut game, word!("said.skip"));
+            assert_eq!(talk(&game), None);
+            if again {
+                game = Game::new(Some(&game.shared.save.to_string()));
+                settle(&mut game);
+                assert_eq!(talk(&game), None);
+            }
+            turn_to(&mut game, "Deutsch");
+            assert_eq!(talk(&game).as_ref(), Some(&german));
+            // Heard in German, and the same language chosen once more: that is enough.
+            tap(&mut game, word!("said.skip"));
+            turn_to(&mut game, "Deutsch");
+            assert_eq!(talk(&game), None);
+        }
+    }
+
+    #[test]
+    fn after_a_command_another_language_says_nothing_again_and_changes_nothing() {
+        let (mut game, _) = first("en");
+        tap(&mut game, word!("said.skip"));
+        let speaks = |game: &Game| names(game).iter().any(|name| name == word!("said.go-on"));
+        // Until a turn begins in which nobody has anything to say.
+        game.input(Input::Key(Key::End));
+        settle(&mut game);
+        while speaks(&game) {
+            while speaks(&game) {
+                tap(&mut game, word!("said.go-on"));
+            }
+            game.input(Input::Key(Key::End));
+            settle(&mut game);
+        }
+        let before = (state(&game), game.shared.save.heard.clone());
+        turn_to(&mut game, "Українська");
+        assert!(!speaks(&game), "{}", game.said());
+        assert_eq!((state(&game), game.shared.save.heard.clone()), before);
+    }
+
+    #[test]
+    fn the_pause_opens_at_any_moment_of_a_match() {
+        for scene in ["talk", "talk-two", "talk-dark", "unit", "base", "lesson"] {
+            speak("en");
+            let mut game = Game::scene(scene).unwrap();
+            game.frame(0.02);
+            game.frame(0.02);
+            tap(&mut game, word!("said.pause"));
+            assert!(names(&game).contains(&word!("key.language").to_owned()), "{scene}");
+        }
+    }
+
+    #[test]
+    fn the_choice_is_kept_and_wins_over_the_system() {
+        let (mut game, _) = first("fr-CA");
+        turn_to(&mut game, "日本語");
+        assert_eq!(about()[0], "ja");
+        // The system comes with its own again: the app is back in front.
+        game.speak("fr");
+        assert_eq!(about()[0], "ja");
+        let kept = game.shared.save.to_string();
+        speak("fr");
+        let mut game = Game::new(Some(&kept));
+        assert_eq!(about()[0], "ja");
+        settle(&mut game);
+        tap(&mut game, word!("said.pause"));
+        tap(&mut game, word!("key.language"));
+        let first = names(&game).swap_remove(0);
+        assert!(first.ends_with("Français"), "{first}");
+        tap(&mut game, &first);
+        assert_eq!(about()[0], "fr");
+        let kept = game.shared.save.to_string();
+        speak("de");
+        Game::new(Some(&kept));
+        assert_eq!(about()[0], "de");
+    }
+
+    #[test]
+    fn an_old_save_has_the_language_of_the_system_and_one_to_look_at_wins_over_all() {
+        speak("pl");
+        Game::new(Some("sound on\nmusic on\nmotion system\nrival 1\nmap 2\n"));
+        assert_eq!(about()[0], "pl");
+        speak_only("uk");
+        let mut game = Game::new(Some("language de\n"));
+        assert_eq!(about()[0], "uk");
+        settle(&mut game);
+        turn_to(&mut game, "Deutsch");
+        assert_eq!((about()[0], game.shared.save.settings.language), ("de", Some("de")));
+    }
+
+    #[test]
+    fn the_map_speaks_the_new_language_and_its_pause_stays() {
+        speak("en");
+        let mut game = Game::new(None);
+        game.lead(Go::Map);
+        settle(&mut game);
+        let before = game.said();
+        tap(&mut game, word!("said.pause"));
+        tap(&mut game, word!("key.language"));
+        tap(&mut game, "Italiano");
+        star(&mut game);
+        assert!(names(&game).contains(&word!("pause.privacy").to_owned()));
+        star(&mut game);
+        let all = game.said();
+        let words = |said: &str| said.lines().nth(1).map(String::from);
+        assert!(words(&all).is_some() && words(&all) != words(&before), "{all}");
     }
 }
