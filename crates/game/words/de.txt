@@ -10,8 +10,8 @@
 #   Tuff, Obsidian, Bleiglanz (galena), Bernstein (amber), Feuerstein (flint), Granit
 #
 # One word for one thing:
-#   base Basis, Basen          panels Paneele                drill Bohrer
-#   tower Turm                 high tower Hochturm           spires Zacken, one is `der Zacken`
+#   base Basis, Basen          panels Solarzellen               drill Bohrer
+#   tower Turm                 high tower Hochturm           spires Felsnadeln, one is `die Felsnadel`
 #   unit Einheit               rank Rang, `ein Rang 2`       raise a unit befördern
 #   ore Erz                    energy Energie                skill Technik, Techniken
 #   tile Feld                  land Land                     rival Gegner
@@ -24,7 +24,7 @@
 # The pictures: units and buildings `fressen` energy, panels `füttern` drills and `machen` units `satt`,
 # a unit without energy `erlischt`.
 # Two words: the planet once more is `Von vorn`, the skill is `Doppelzug`, its key `Nochmal ziehen`.
-# Harvest is `Abbau`, not crops. Crossing is `Sprung`. Sharp is `Schläue`, `schlau`: how cleverly rivals play.
+# Harvest is `Steinbruch`, not crops. Crossing is `Sprung`. Sharp is `Schläue`, `schlau`: how cleverly rivals play.
 #
 # Who says what: the interface, Ring and Hood say `du` to the player. Ring and Hood say `du` to each other.
 # Hood says `du` to everybody, at a counter too. Officer, Lady and Commander say `Sie` to all, and Ring says `Sie` to them.
@@ -48,16 +48,16 @@ whose.green: Grün
 whose.blue: Blau
 
 thing.land: Land
-thing.spires: Zacken
+thing.spires: Felsnadeln
 thing.base: Basis
-thing.panels: Paneele
+thing.panels: Solarzellen
 thing.drill: Bohrer
 thing.tower: Turm
 thing.high-tower: Hochturm
 thing.unit: Einheit
 
 # KEYS
-key.end: Zug fertig
+key.end: Zug beenden
 key.faster: Schneller
 key.win: Sieg
 key.close: Schließen
@@ -86,7 +86,7 @@ key.sharp: Schläue
 key.new: Neu
 key.unit: Einheit
 key.rank-up: Befördern
-key.panels: Paneele
+key.panels: Solar~zellen
 key.drill: Bohrer
 key.tower: Turm
 key.high-tower: Hoch~turm
@@ -112,11 +112,11 @@ name.unit: Einheit
 name.rank: Rang {rank}
 name.their-rank: {side}, Rang {rank}
 name.base: Basis
-name.panels: Paneele
+name.panels: Solarzellen
 name.drill: Bohrer
 name.tower: Turm
 name.high-tower: Hochturm
-# Freie Zacken, freie Basis, freie Paneele. The others have another ending.
+# Freie Felsnadeln, freie Basis, freie Solarzellen. The others have another ending.
 name.free thing=land: Freies {thing}
 name.free thing=drill: Freier {thing}
 name.free thing=tower: Freier {thing}
@@ -125,8 +125,8 @@ name.free: Freie {thing}
 name.theirs: {side}, {thing}
 
 takes.land: Land
-takes.spires: Zacken
-takes.panels: Paneele
+takes.spires: Felsnadeln
+takes.panels: Solarzellen
 takes.rank-1: Rang 1
 takes.drills: Bohrer
 takes.bases: Basen
@@ -142,7 +142,7 @@ unit.done: Fertig für diesen Zug.
 
 buy.rank-2: Nimmt {what}.
 buy.rank-3: Nimmt {what} und frisst 1 Erz pro Zug.
-buy.panels: Bau Paneele. Sie geben 2 Energie pro Zug.
+buy.panels: Bau Solarzellen. Sie geben 2 Energie pro Zug.
 buy.drill: Bau Bohrer. Sie machen aus 3 Energie {ore} Erz.
 buy.tower: Stoppt Rang 1 und 2, auf seinem Feld und daneben.
 buy.high-tower: Stock einen Turm auf. Mit Energie hält er alle auf.
@@ -164,7 +164,7 @@ yours.far units=1: Deine ist zu weit weg.
 water.name: Wasser
 water.text: Hier geht niemand.
 water.crossing: Mit Sprung kommst du über ein Feld.
-spires.name: Zacken
+spires.name: Felsnadeln
 spires.text: Geben nichts und wuchern. Geh hinein, dann sind sie weg.
 land.name: Leeres Land
 land.gives: Gibt 1 Energie pro Zug.
@@ -246,11 +246,11 @@ lost.tiles tiles=one: {tiles} Feld
 lost.tiles: {tiles} Felder
 lost.bases bases=one: {bases} Basis
 lost.bases: {bases} Basen
-lost.took: Das war Rang {rank} von {side}.
-lost.took-two: Das waren Rang {rank} von {side} und Rang {other_rank} von {other}.
+lost.took: Das war ein Rang {rank} von {side}.
+lost.took-two: Das waren ein Rang {rank} von {side} und ein Rang {other_rank} von {other}.
 lost.took-many: Das waren {units} Einheiten.
-lost.cut: Rang {rank} von {side} schnitt sie ab, ohne Platz für eine Basis.
-lost.cut-two: Rang {rank} von {side} und Rang {other_rank} von {other} schnitten sie ab, ohne Platz für eine Basis.
+lost.cut: Ein Rang {rank} von {side} schnitt sie ab, ohne Platz für eine Basis.
+lost.cut-two: Ein Rang {rank} von {side} und ein Rang {other_rank} von {other} schnitten sie ab, ohne Platz für eine Basis.
 lost.cut-many: {units} Einheiten schnitten sie ab, ohne Platz für eine Basis.
 lost.cut-some units=one: {units} Einheit war abgeschnitten, ohne Platz für eine Basis.
 lost.cut-some: {units} Einheiten waren abgeschnitten, ohne Platz für eine Basis.
@@ -259,22 +259,22 @@ lost.dark: Ihnen fehlte Energie.
 lost.dark-some units=1: Einer fehlte Energie.
 lost.dark-some: {units} davon fehlte Energie.
 
-# Deine Basis, Paneele, Einheit. The others have another ending.
-since.took thing=land: Rang {rank} von {side} nahm dein {thing}.
-since.took thing=drill: Rang {rank} von {side} nahm deinen {thing}.
-since.took thing=tower: Rang {rank} von {side} nahm deinen {thing}.
-since.took thing=high-tower: Rang {rank} von {side} nahm deinen {thing}.
-since.took: Rang {rank} von {side} nahm deine {thing}.
-since.took-unit: Rang {rank} von {side} nahm deinen Rang {lost}.
-since.took-both thing=panels: Rang {rank} von {side} nahm deinen Rang {lost} samt Paneelen.
-since.took-both: Rang {rank} von {side} nahm deinen Rang {lost} samt {thing}.
+# Deine Basis, Solarzellen, Einheit. The others have another ending.
+since.took thing=land: Ein Rang {rank} von {side} nahm dein {thing}.
+since.took thing=drill: Ein Rang {rank} von {side} nahm deinen {thing}.
+since.took thing=tower: Ein Rang {rank} von {side} nahm deinen {thing}.
+since.took thing=high-tower: Ein Rang {rank} von {side} nahm deinen {thing}.
+since.took: Ein Rang {rank} von {side} nahm deine {thing}.
+since.took-unit: Ein Rang {rank} von {side} nahm deinen Rang {lost}.
+since.took-both thing=panels: Ein Rang {rank} von {side} nahm deinen Rang {lost} samt Solarzellen.
+since.took-both: Ein Rang {rank} von {side} nahm deinen Rang {lost} samt {thing}.
 since.it-took thing=land: Nahm dein {thing}.
 since.it-took thing=drill: Nahm deinen {thing}.
 since.it-took thing=tower: Nahm deinen {thing}.
 since.it-took thing=high-tower: Nahm deinen {thing}.
 since.it-took: Nahm deine {thing}.
 since.it-took-unit: Nahm deinen Rang {lost}.
-since.it-took-both thing=panels: Nahm deinen Rang {lost} samt Paneelen.
+since.it-took-both thing=panels: Nahm deinen Rang {lost} samt Solarzellen.
 since.it-took-both: Nahm deinen Rang {lost} samt {thing}.
 since.base: Deine Basis ist gefallen. Hier steht eine neue.
 since.dark: Deiner Einheit fehlte Energie.
@@ -298,7 +298,7 @@ lesson.panels: Sie geben 2 Energie pro Zug. Bau sie auf leeres Land.
 lesson.drill: Er macht aus 3 Energie 2 Erz pro Zug. Bau ihn auf leeres Land.
 lesson.tower: Er stoppt Rang 1 und 2, hier und daneben.
 lesson.high-tower: Stock einen Turm auf. Er hält alle auf, für 3 Energie pro Zug.
-lesson.harvest: Zacken bringen 2 Erz. Schick eine Einheit hin.
+lesson.harvest: Felsnadeln bringen 2 Erz. Schick eine Einheit hin.
 lesson.crossing: Einheiten springen über ein Feld Wasser. Versuch es drüben.
 lesson.again: Eine Einheit, die fertig ist, zieht für 3 Energie noch einmal.
 lesson.deep-drill: Deine Bohrer geben 3 Erz statt 2. Beende den Zug.
@@ -307,21 +307,21 @@ lesson.deep-drill: Deine Bohrer geben 3 Erz statt 2. Beende den Zug.
 skills.title: Techniken
 skill.rank-2: Rang 2
 skill.rank-3: Rang 3
-skill.panels: Paneele
+skill.panels: Solar~zellen
 skill.crossing: Sprung
 skill.again: Doppel~zug
 skill.drill: Bohrer
-skill.harvest: Abbau
+skill.harvest: Stein~bruch
 skill.deep-drill: Tief~bohrer
 skill.tower: Turm
 skill.high-tower: Hoch~turm
 skill-text.rank-2: Befördere eine Einheit. Sie nimmt Rang 1, Bohrer und Basen.
 skill-text.rank-3: Nimmt alles und frisst 1 Erz pro Zug.
-skill-text.panels: Bau Paneele. Sie geben 2 Energie pro Zug.
+skill-text.panels: Bau Solarzellen. Sie geben 2 Energie pro Zug.
 skill-text.crossing: Einheiten springen über ein Feld Wasser.
 skill-text.again: Eine Einheit zieht für 3 Energie noch einmal.
 skill-text.drill: Bau Bohrer. Sie machen aus 3 Energie 2 Erz.
-skill-text.harvest: Zacken räumen bringt 2 Erz.
+skill-text.harvest: Felsnadeln räumen bringt 2 Erz.
 skill-text.deep-drill: Jeder Bohrer gibt 3 Erz statt 2.
 skill-text.tower: Stoppt Rang 1 und 2, auf seinem Feld und daneben.
 skill-text.high-tower: Stock einen Turm auf. Mit Energie hält er alle auf.
@@ -403,10 +403,10 @@ guide-name.win: Sieg und Niederlage
 guide.land: Eine Einheit nimmt 1 Feld pro Zug, direkt neben deinem Land. Vorher geht sie bis zu 4 Felder durch dein eigenes.
 guide.ore: Deine Basis gibt 1 Erz pro Zug, ein Bohrer 2. Alles kostet mehr, je mehr du davon hast.
 guide.units: Rang 1, ein Strich, nimmt leeres Land, auch vom Gegner. Rang 2, zwei Striche, nimmt Rang 1, Bohrer und Basen. Rang 3 nimmt auch Türme und jede Einheit.
-guide.energy: Ein leeres Feld gibt 1, Paneele geben 2. Einheiten fressen 1 oder 2, ein Bohrer 3. Reicht es nicht, erlöschen Einheiten.
+guide.energy: Ein leeres Feld gibt 1, Solarzellen geben 2. Einheiten fressen 1 oder 2, ein Bohrer 3. Reicht es nicht, erlöschen Einheiten.
 guide.skills: Ein gewonnener Planet gibt dir eine Technik, für immer. In einer Partie lernst du sie für Erz. Mit jeder wird die nächste teurer.
 guide.bases: Rang 2 kann eine Basis nehmen. Land ohne Basis gründet eine neue, wo keine Einheit steht. Geht das nicht, ist alles verloren, auch die Einheiten.
-guide.towers: Ein Turm bewacht sein Feld und deine Felder daneben: Rang 1 und 2 bleiben draußen. Ein Hochturm hält alle auf, für 3 Energie pro Zug. Ohne Energie hilft er nichts.
+guide.towers: Ein Turm bewacht sein Feld und deine Felder daneben: Rang 1 und 2 bleiben draußen. Ein Hochturm hält alle auf, für 3 Energie pro Zug. Ohne Energie hält er niemanden auf.
 guide.win: Halte Land bis zum Strich, meist 3 Züge lang, oder nimm alle Basen der Gegner. Dann gewinne oder spiel weiter. Du verlierst ohne Basis, oder wenn ein Gegner gewinnt.
 
 # WHO SPEAKS
