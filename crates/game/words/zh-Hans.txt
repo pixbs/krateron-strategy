@@ -82,6 +82,10 @@ key.speed-3: 速度3
 key.talks: 对话
 said.talks-once: 对话，只说一次
 said.talks-every: 对话，每次都说
+key.unhear: 重听对话
+said.unheard: 全部对话都会重来
+talks.name: 重听全部对话？
+talks.then: 所有对话都会重来，赢下的星球上也一样。星球、金币和技能都保留。
 key.privacy: 隐私
 pause.privacy: 隐私政策
 key.settings: 设置

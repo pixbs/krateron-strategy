@@ -460,7 +460,11 @@ impl Ending {
             return Some(Self::lost(&level, game, winner));
         }
         let (state, own) = (game.state().clone(), game.scenery().looks[PLAYER as usize].buildings);
-        let tells = !shared.save.has_played(&level) || shared.save.retold().is_some();
+        let known = match shared.save.unheard {
+            Some(_) if level.id < FREE => !shared.save.heard.insert(format!("win{}", level.id)),
+            _ => shared.save.has_played(&level),
+        };
+        let tells = !known || shared.save.retold().is_some();
         let before = open(shared);
         let win = shared.save.win(&level)?;
         let brought = Brought {
@@ -1229,6 +1233,10 @@ mod tests {
         assert!(words(PLAYER).is_empty());
         shared.save.settings.retold = true;
         assert_eq!(ended(&mut shared, &level, false, PLAYER).says.len(), 3);
+        shared.save.settings.retold = false;
+        shared.save.unhear();
+        let mut lines = || ended(&mut shared, &level, false, PLAYER).says.len();
+        assert_eq!([lines(), lines()], [3, 0]);
     }
 
     #[test]
