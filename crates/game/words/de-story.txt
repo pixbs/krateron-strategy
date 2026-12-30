@@ -1,0 +1,315 @@
+# The story in German. What a name means and when a line is said: en-story.txt. How each figure talks: docs/story.md.
+# Officers, lady and commander say `Sie`, and Ring says it back to them. All others say `du`.
+# Hood is `Kapuze`, he. The machine is `die Maschine`, she.
+
+# Home
+galaxy.tuff: Tuff
+
+planet.31: Erste Schritte
+planet.31.card: Dein halbes Volk ist fort.|Hol den ersten Planeten zurück.
+planet.31.start.1.ring: Gut, du bist wach. Ich bin Ring. Ich helfe dir, unser Volk zu führen.
+planet.31.start.2.ring: Die Hälfte folgt jetzt einem anderen Anführer. Achte auf das blaue Licht.
+planet.31.start.3.ring: Das hier ist deine Einheit. Tipp sie an. Sie kann auf jedes helle Feld.
+planet.31.claim.1.ring: Das Land gehört jetzt dir. Eine Einheit zieht nur einmal pro Zug.
+planet.31.claim.2.ring: Schieb den Planeten, dann dreht er sich. Auf der Rückseite ist auch Land.
+planet.31.ore.1.ring: Das ist deine Basis. Sie gibt 1 Erz pro Zug, und für Erz bekommst du Einheiten.
+planet.31.rival.1.ring: Blau nimmt auch Land. Sei schneller: Halte 9 von 14 Feldern.
+planet.31.warn.1.ring: Blau hat fast genug. Nimm ihnen Land weg, jetzt gleich.
+planet.31.win.1.ring: Den ersten Planeten haben wir wieder. Ab jetzt kannst du Rang 2 lernen.
+planet.31.win.2.ring: Noch zwei. Jetzt wissen sie, dass wir kommen.
+
+planet.32: Das Tor
+planet.32.card: Blaus Bohrer versperrt das Tor.|Unterm Eis schlafen Paneele.
+planet.32.start.1.ring: Der Bohrer von Blau versperrt deinen einzigen Weg hinaus. Rang 1 kann ihn nicht nehmen. Rang 2 schon.
+planet.32.start.2.ring: Bezahl Erz und lerne Rang 2, dann befördere eine Einheit. Was du lernst, gilt nur auf diesem Planeten.
+planet.32.start.3.ring: Einheiten fressen Energie, Land gibt sie. Befördere beide, und eine erlischt.
+planet.32.skill.1.ring: Dein Erz reicht für eine Technik. Du findest sie unter Techniken.
+planet.32.energy.1.ring: Sieh dir den Blitz an. Im nächsten Zug geht die Energie aus, und eine Einheit erlischt.
+planet.32.dark.1.ring: Dieses Licht ist erloschen. Weniger Einheiten oder mehr Land.
+planet.32.count.1.ring turns=1: {who} gewinnt im nächsten Zug. Nimm mehr Land, als {who} zurückholen kann.
+planet.32.count.1.ring: {who} gewinnt in {turns} Zügen. Nimm mehr Land, als {who} zurückholen kann.
+planet.32.hold.1.ring: Das Land reicht. Jetzt halte es, bis du gewinnen kannst.
+planet.32.hold.2.ring turns=one: Halte es noch {turns} Zug, dann gewinnst du.
+planet.32.hold.2.ring: Halte es noch {turns} Züge, dann gewinnst du.
+planet.32.founds.1.ring: Diese Basis hat niemand gebaut. Land ohne Basis gründet selbst eine, deins auch.
+planet.32.win.1.ring: Unter dem Eis haben Paneele geschlafen. Jedes ernährt zwei. Nimm sie mit.
+planet.32.win.2.ring: Ein paar ihrer Einheiten sind jetzt bei uns. Sie haben das alles satt.
+
+planet.33: Der andere
+planet.33.card: Die Basis ihres Anführers.|Nimm sie, oder verlier deine.
+planet.33.start.1.ring: Hier hat ihr Anführer seine Hauptbasis. Rang 2 kommt in Basen hinein. Ihr Rang 2 auch in deine.
+planet.33.start.2.ring: Lerne ihn auch hier, befördere eine Einheit und nimm ihre Basis, bevor sie deine nehmen.
+planet.33.start.3.ring: Dein Bohrer macht aus 3 Energie 2 Erz. Paneele hast du hier schon gelernt: Jedes ernährt zwei.
+planet.33.base.1.ring: Deine Basis ist gefallen. Dafür steht eine neue da, eine ärmere. Pass auf sie auf.
+planet.33.poor.1.ring: Du hast Energie übrig und wenig Erz. Ein Bohrer macht jeden Zug aus 3 Energie 2 Erz.
+planet.33.win.1.ring: Basalt ist wieder ein Volk. Der Bohrer gehört dir.
+planet.33.win.2.ring: Ihr Anführer wollte Arbeit. Ich habe gesagt: Zähl die Felsen.
+planet.33.win.3.ring: Eine Nachricht, von jemandem namens Kapuze. Es ist dringend, sagt er, und sehr traurig.
+
+# Stealth keep
+galaxy.obsidian: Obsidian
+galaxy.obsidian.loss.1.hood: Das war nur zum Üben, oder?
+
+planet.47: Das Treffen
+planet.47.card: Ein See, zwei Wege drum herum.|Eine Basis, ein Gegner.
+planet.47.start.1.hood: Pst. Hier drüben. Nein, guck nicht her. Guck normal.
+planet.47.start.2.ring: Dich sehen alle, Kapuze. Du bist der Einzige, der flüstert.
+planet.47.start.3.hood: Ich brauche jemanden, der gut ist. Bist du gut? Kämpf gegen meine Truppe, nur ein bisschen.
+planet.47.start.4.ring: Um den See führen zwei Wege. Greif auf dem einen an und bewache den anderen.
+planet.47.rival.1.hood: Vorsicht. Das sind meine besten Einheiten.
+planet.47.win.1.hood: Du bist gut. Du hast den Job.
+planet.47.win.2.hood: Diebe haben meine Basis gestohlen. Meine schöne Basis. Seitdem habe ich nicht mehr geschlafen.
+planet.47.win.3.ring: Wann war das?
+planet.47.win.4.hood: Heute früh.
+
+planet.34: Der Ausguck
+planet.34.card: Wer die Mitte hat, sieht jeden|Weg. Noch hat sie Blau.
+planet.34.start.1.hood: Von diesem Planeten aus beobachten die Diebe den Weg zu meiner Basis.
+planet.34.start.2.ring: Stimmt. Ohne ihn sind sie blind. Du bist am Zug.
+planet.34.start.3.ring: Alle Wege treffen sich in der Mitte. Mit Rang 2 vertreibst du dort ihre Einheiten.
+planet.34.claim.1.hood: Das machst du nicht zum ersten Mal, was?
+planet.34.win.1.ring: Gut gemacht. Auf dieser Seite ist der Weg zu seiner Basis frei.
+planet.34.win.2.hood: Erinnere mich daran, dich nie zu bestehlen.
+
+planet.48: Der stille Planet
+planet.48.card: Hier zählt Energie: 13 pro Zug,|bevor Blau das Land hat.
+planet.48.start.1.hood: Der Planet hier war auch meiner. Mein stiller. Hier war ich immer zum Nachdenken.
+planet.48.start.2.ring: Und den haben sie dir auch genommen?
+planet.48.start.3.hood: Erst meine Basis, dann meine Ruhe. Bitte hol sie mir zurück.
+planet.48.start.4.ring: Gewinne mit 13 Energie pro Zug. Felsen wachsen auf leerem Land, aber nie auf Paneelen.
+planet.48.claim.1.hood: Nicht so laut. Das ist der stille Planet.
+planet.48.win.1.hood: Hör mal. Alles wieder still.
+planet.48.win.2.hood: Ich hatte vergessen, wie langweilig das ist.
+planet.48.win.3.ring: Du bist seiner Basis einen Schritt näher.
+
+planet.49: Die gestohlene Basis
+planet.49.card: Hol seine Basis zurück. Ein Turm|bewacht sie, aber nicht die Tür.
+planet.49.start.1.hood: Da ist sie. Meine Basis. Siehst du, wie traurig sie guckt?
+planet.49.start.2.ring: Sie ist gut bewacht. Lass dir Zeit und nimm zuerst das Land ringsum.
+planet.49.start.3.ring: Ein Turm hält auf seinem Feld und daneben Rang 1 und 2 auf. Die Tür und die Basis liegen frei.
+planet.49.falls.1.hood: Die Tür. Bitte Vorsicht mit der Tür.
+planet.49.win.1.ring: Geschafft. Ich sehe die Akten durch. Vielleicht finden wir heraus, wer die Diebe sind.
+planet.49.win.2.ring: Seltsam. Diese Basis hatte immer nur einen Besitzer, vom ersten Tag bis heute.
+planet.49.win.3.ring: Kapuze. Die hat niemand gestohlen. Du hast uns gegen deine eigene Truppe geschickt.
+planet.49.win.4.hood: Gestohlen ist ein großes Wort. Sagen wir: Ich habe kurz nicht hingesehen.
+planet.49.win.5.ring: Sag das nicht mir. Ich habe nicht für dich gekämpft.
+planet.49.win.6.hood: Du hast recht. Tut mir leid. Eine Basis besucht keiner. Eine gestohlene bekommt Besuch.
+planet.49.win.7.hood: Und du warst so gut darin. Nimmst du mich mit?
+planet.49.win.8.ring: Das habe ich nicht zu entscheiden. Du führst uns.
+planet.49.win.9.hood: Kein Wort.
+planet.49.win.10.hood: Also auch kein Nein. Ich hole meinen Umhang.
+
+# Saucer
+galaxy.galena: Galena
+galaxy.galena.begin.1.ring: Hier haben einmal Leute gewohnt. Dann sind sie fort, und niemand hat es den Maschinen gesagt.
+galaxy.galena.begin.2.hood: Keiner zu Hause? Das gefällt mir nicht. Es ist zu ordentlich.
+galaxy.galena.begin.3.ring: Sie nehmen jeden Tag mehr Land. Jemand muss sie abschalten.
+galaxy.galena.loss.1.machine: Beehren Sie uns bald wieder. Ihr Platz bleibt frei.
+
+planet.38: Der Acker
+planet.38.card: Die Maschinen säen und säen.|Jeden Tag ist es mehr Land.
+planet.38.start.1.machine: Säen. Gießen. Ernten. Lager ist voll. Wegwerfen. Säen.
+planet.38.start.2.hood: Hallo?
+planet.38.start.3.machine: Unbekanntes Ding auf Acker 12. Es ist Unkraut. Unkraut entfernen.
+planet.38.start.4.ring: Sie sieht dich nicht. Sie macht einen Schritt, dann den nächsten, dann alles von vorn.
+planet.38.start.5.ring: Für jeden Felsen, den sie wegräumt, bekommt sie 2 Erz. Räum die Felsen vor ihr weg.
+planet.38.claim.1.machine: Säen. Gießen. Unkraut gefunden. Viel Unkraut gefunden.
+planet.38.win.1.machine: Acker ist weg. Gehe zum Acker. Acker ist weg. Gehe zum Acker.
+planet.38.win.2.ring: Das sagt sie jetzt, bis jemand sie abstellt.
+planet.38.win.3.hood: Sie hat mich Unkraut genannt.
+
+planet.39: Die Werkstatt
+planet.39.card: Sie zerstört, was sie repariert.|Du gewinnst mit 12 Erz pro Zug.
+planet.39.start.1.machine: Kaputtes Teil gefunden. Reparieren. Kein kaputtes Teil gefunden. Teil kaputt machen.
+planet.39.start.2.hood: Hat sie das gerade selbst kaputt gemacht?
+planet.39.start.3.ring: Sie muss reparieren. Also braucht sie etwas Kaputtes. Das geht seit Jahren so.
+planet.39.start.4.ring: Hier entscheidet Erz: 12 pro Zug. Jeder Bohrer frisst 3 Energie, also nimm zuerst Land.
+planet.39.claim.1.machine: Kaputtes Teil gefunden. Kaputtes Teil gefunden. Kaputtes Teil gefunden.
+planet.39.win.1.machine: Kein Teil gefunden. Suchen. Kein Teil gefunden. Suchen.
+planet.39.win.2.hood: Mein Umhang hat ein Loch.
+planet.39.win.3.machine: Kaputtes Teil gefunden.
+
+planet.50: Die Zentrale
+planet.50.card: Die Zentrale gibt alle Befehle.|Nimm sie, und alle hören zu.
+planet.50.start.1.machine: Frage an die Bewohner: Ist es genug? Keine Antwort. Weitermachen.
+planet.50.start.2.ring: Darum also. Sie sollten weitermachen, bis jemand Stopp sagt.
+planet.50.start.3.hood: Stopp!
+planet.50.start.4.machine: Stimme kommt nicht aus der Zentrale. Weitermachen.
+planet.50.start.5.ring: Sie hört nur auf den, dem die Zentrale gehört. Also muss sie dir gehören.
+planet.50.start.6.ring: Die Paneele versorgen ihre Bohrer. Nimm sie, und die Bohrer stehen still.
+planet.50.claim.1.machine: Unbekanntes Ding an der Tür. Sind es Bewohner? Keine Antwort. Weitermachen.
+planet.50.win.1.machine: Frage an die Bewohner: Ist es genug?
+planet.50.win.2.ring: Die Zentrale gehört dir. Die Maschine fragt dich.
+planet.50.win.3.machine: Antwort gefunden. Es ist genug.
+planet.50.win.4.machine: Acker aus. Werkstatt aus. Licht aus.
+planet.50.win.5.machine: Ein Licht bleibt an. Grund: Vielleicht kommt jemand nach Hause.
+planet.50.win.6.hood: Mir ist was ins Visier geflogen. Guck nicht her.
+
+# Tether
+galaxy.amber: Amber
+galaxy.amber.loss.1.officer: Ihr Besuch ist beendet. Bitte bewerten Sie uns.
+
+planet.51: Die Ankunft
+planet.51.card: Der Weg führt hier hindurch.|Eine Reihe Paneele sperrt ihn.
+planet.51.start.1.officer: Willkommen auf der Station. Ihren Passierschein, bitte.
+planet.51.start.2.ring: Wir wollen nur durch.
+planet.51.start.3.officer: Dann brauchen Sie den Passierschein zum Passieren.
+planet.51.start.4.hood: Ich habe einen Bücherei~ausweis.
+planet.51.start.5.ring: Die Paneele in der Reihe versorgen seine Bohrer. Nimm sie, und die Bohrer stehen still.
+planet.51.claim.1.officer: Bitte warten Sie hinter der Linie. Hinter der Linie!
+planet.51.win.1.officer: Sie können hier nicht einfach herein~spazieren.
+planet.51.win.2.ring: Sind wir aber gerade.
+planet.51.win.3.officer: Dann gehen Sie bitte zu einem Schalter. Egal zu welchem.
+
+planet.36: Schalter 1
+planet.36.card: Ein Stempel von Schalter 1.|Ein Beamter an zwei Tischen.
+planet.36.start.1.ticket: Hier ist Schalter 1. Wir stempeln nur, was Schalter 2 gestempelt hat.
+planet.36.start.2.ring: Und was stempelt Schalter 2?
+planet.36.start.3.ticket: Nur, was wir gestempelt haben.
+planet.36.start.4.ring: Er hat zwei Basen, jede mit eigenem Erz. Mach erst die eine zu, dann die andere.
+planet.36.win.1.ticket: Hier ist Ihr Stempel. Bitte kein Wort zu Schalter 2.
+planet.36.win.2.hood: Ich habe einen Stift mitgenommen.
+planet.36.win.3.ring: Leg ihn zurück.
+planet.36.win.4.hood: Beide Stifte?
+
+planet.37: Schalter 2
+planet.37.card: Ein Stempel von Schalter 2.|Du stehst doppelt an.
+planet.37.start.1.ticket: Hier ist Schalter 2. Schickt Sie Schalter 1?
+planet.37.start.2.hood: Ja.
+planet.37.start.3.ticket: Schalter 1 hat noch nie jemanden geschickt.
+planet.37.start.4.ring: Zwei Basen geben doppelt so viel Erz. Verbinde unser Land nicht, sonst bleibt nur eine Basis.
+planet.37.win.1.ticket: Sie haben den ganzen Schalter mitgenommen. Dafür gibt es kein Formular.
+planet.37.win.2.hood: Dann mach eins.
+planet.37.win.3.ticket: Ein neues Formular. Darauf warte ich seit Jahren.
+
+planet.35: Das letzte Tor
+planet.35.card: Hinter dem Tor geht es weiter.|Ein Rang 3 steht im Weg.
+planet.35.start.1.officer: Zwei Stempel, sehr gut. Das Tor öffnet sich für Sie in vierzig Jahren.
+planet.35.start.2.hood: Ich habe Zeit.
+planet.35.start.3.ring: Wir nicht. Das Tor wird von der Hauptbasis hier gesteuert. Nimm sie und mach es selbst auf.
+planet.35.start.4.ring: Kämpf nicht gegen den Rang 3. Er frisst 2 Energie und 1 Erz pro Zug. Schneide das Land hinter ihm ab.
+planet.35.claim.1.officer: Sie haben die Nummer 9.214. Bitte warten Sie, bis Sie aufgerufen werden.
+planet.35.win.1.officer: Sie haben es selbst geöffnet. Dann muss ich nur noch Ihr Formular prüfen.
+planet.35.win.2.officer: Oh. Das ist das falsche Formular.
+planet.35.win.3.hood: Ring, tief durchatmen.
+planet.35.win.4.ring: Ich atme nicht.
+planet.35.win.5.officer: Das richtige bekommen Sie an Schalter 1.
+planet.35.win.6.ring: Das Tor ist offen. Bring uns durch, bevor es noch ein Formular gibt.
+
+# White shell
+galaxy.flint: Flint
+galaxy.flint.loss.1.lady: Ah. Die Aussicht.
+
+planet.52: Neue Nachbarn
+planet.52.card: Sie war zuerst hier.|Dir gefällt es hier auch.
+planet.52.start.1.ring: Eine neue Galaxie. Sieht leer aus, und der Platz ist gut für unsere Basis.
+planet.52.start.2.lady: Verzeihung. Was ist das?
+planet.52.start.3.ring: Unsere Basis. Wir sind gerade angekommen.
+planet.52.start.4.lady: Sie ist schwarz. Sie hat Ecken. Und sie verstellt mir die Aussicht.
+planet.52.start.5.lady: Bitte nehmen Sie das weg. Sonst tun wir es.
+planet.52.start.6.ring: Ihr Land zieht sich als lange Linie um dich herum. Schneide es durch, und jeder Teil ist ärmer.
+planet.52.win.1.lady: Es ist immer noch da.
+planet.52.win.2.hood: Es ist sogar gewachsen.
+planet.52.win.3.lady: Sie hören von uns. In Schönschrift.
+
+planet.42: Der Garten
+planet.42.card: Dein Schatten liegt im Garten.|Sie kommt von zwei Seiten.
+planet.42.start.1.lady: Ihre Säulen werfen Schatten auf meinen Garten. Jeden Tag ab vier Uhr.
+planet.42.start.2.hood: Was wächst da denn?
+planet.42.start.3.lady: Nichts. Pflanzen würden die Linien verderben.
+planet.42.start.4.ring: Zwei Gegner. Lass die beiden streiten und nimm, was frei bleibt.
+planet.42.rival.1.lady: Gelb und Grün sind sich uneins, wo die Bank stehen soll. Sehen Sie weg.
+planet.42.win.1.lady: Sie sind durch meinen Garten gelaufen.
+planet.42.win.2.hood: Ich bin auf dem Weg geblieben.
+planet.42.win.3.lady: Da ist kein Weg.
+planet.42.win.4.hood: Jetzt schon.
+
+planet.43: Die Terrasse
+planet.43.card: Hier sah sie so gern nichts.|Jetzt sieht sie dich.
+planet.43.start.1.lady: Von dieser Terrasse aus sah man überhaupt nichts. Es war vollkommen.
+planet.43.start.2.lady: Jetzt sieht man Sie.
+planet.43.start.3.ring: Sie könnten die Stühle umdrehen.
+planet.43.start.4.ring: Die Gegner haben anfangs mehr Land als du. Der Berg ist deine Mauer.
+planet.43.win.1.lady: Im Abendlicht sind Ihre Säulen beinahe...
+planet.43.win.2.ring: Beinahe was?
+planet.43.win.3.lady: Nichts. Gehen Sie.
+
+planet.45: Beste Aussicht
+planet.45.card: Die schönste Aussicht. Nimm sie,|dann muss sie mit dir reden.
+planet.45.start.1.ring: Ein Brief von ihr. „Liebe Nachbarn. Ziehen Sie weg. Mit freundlichen Grüßen.“
+planet.45.start.2.hood: Die Schrift ist wirklich schön.
+planet.45.start.3.ring: Sie wohnt hier, wegen der schönsten Aussicht von allen. Nimm sie ihr, dann muss sie mit uns reden.
+planet.45.start.4.ring: Wer die Mitte hat, hat alle drei.
+planet.45.claim.1.lady: Sie stehen im Bild!
+planet.45.win.1.lady: Jetzt haben Sie die schönste Aussicht. Und ich habe keine.
+planet.45.win.2.ring: Sie können sie wiederhaben. Wir wollen nur einen Platz zum Bleiben.
+planet.45.win.3.lady: Einfach so?
+planet.45.win.4.lady: Dann bleiben Sie. Aber ein wenig weiter links. Noch ein Stück. Halt.
+planet.45.win.5.lady: Sehen Sie. Ihre Säule steht nicht mehr vor der Aussicht. Sie ist die Aussicht.
+planet.45.win.6.hood: Und wo stehe ich?
+planet.45.win.7.lady: Hinter der Säule.
+
+# Desert fortress
+galaxy.granite: Granite
+galaxy.granite.begin.1.commander: Guten Morgen. Wir bauen seit hundert Jahren Mauern.
+galaxy.granite.begin.2.commander: Es ist nie jemand gekommen.
+galaxy.granite.begin.3.commander: Würden Sie uns bitte angreifen? So richtig, mit allem, was Sie haben?
+galaxy.granite.begin.4.hood: Den mag ich.
+galaxy.granite.loss.1.commander: Schon vorbei? Bitte kommen Sie morgen wieder.
+
+planet.40: Die Außenmauer
+planet.40.card: Mauern ringsum, eine Lücke.|Finde sie, und du bist drin.
+planet.40.start.1.commander: Die Außenmauer. Den mit dem Notizblock beachten Sie bitte gar nicht.
+planet.40.start.2.ring: Ein Turm bewacht sein Feld und die daneben. Such eine Lücke.
+planet.40.claim.1.commander: Herrlich. Mitschreiben.
+planet.40.win.1.commander: Seite eins ist voll. Könnten Sie das noch einmal machen, nur langsamer?
+planet.40.win.2.ring: Nein.
+
+planet.44: Die Hintertür
+planet.44.card: Den breiten Weg sichern Mauern.|Den schmalen bewacht niemand.
+planet.44.start.1.commander: Moment. Die Mauern sind auf der anderen Seite. Hier gibt es nichts anzugreifen.
+planet.44.start.2.ring: Eben darum sind wir hier. Er will einen richtigen Angriff, und diese Seite ist offen.
+planet.44.start.3.hood: Ich nehme immer die Hintertür.
+planet.44.falls.1.commander: Ist das erlaubt?
+planet.44.win.1.commander: Hundert Jahre Mauern. Und alle vorne.
+planet.44.win.2.ring: Jetzt wissen Sie, wo die nächste hinmuss.
+planet.44.win.3.commander: Arbeit für weitere hundert Jahre. Danke.
+
+planet.41: Das Herz
+planet.41.card: Hochtürme fressen Energie. Die|Paneele draußen geben sie.
+planet.41.start.1.commander: Das Herz der Festung. Da drin hat noch nie jemand gestanden.
+planet.41.start.2.commander: Sind Sie ausgeruht? Gut geschlafen? Es soll fair zugehen.
+planet.41.start.3.ring: Er meint dich. Ich glaube, du bist so weit.
+planet.41.start.4.ring: Ein Hochturm hält alle Ränge auf, frisst aber 3 Energie. Ohne die Paneele geht er aus.
+planet.41.win.1.commander: Sie sind drin. Das ist der schönste Tag seit hundert Jahren.
+planet.41.win.2.commander: Ich hätte da ein paar Fragen. Das hier ist Seite eins von neunzig.
+planet.41.win.3.hood: Lauf.
+planet.41.win.4.ring: Eine Frage. Aber nicht an mich. Ihre Mauern hat jemand anders genommen.
+planet.41.win.5.commander: Welche Mauer hat Ihnen am besten gefallen?
+planet.41.win.6.hood: Kein Wort. Das ist normal.
+planet.41.win.7.commander: Sprachlos. Mitschreiben.
+
+# Real places
+planet.1: Stolpen
+planet.2: Garni
+planet.3: Fingal
+planet.4: Hirtstein
+planet.5: Hofsos
+planet.6: Detunata
+planet.7: Penghu
+planet.8: Genbudo
+planet.9: Causeway
+planet.10: Boyabat
+planet.11: Huasca
+planet.12: Svartifoss
+planet.13: Postpile
+planet.14: Aldeyjar
+planet.15: Sheepeater
+planet.16: Postpile
+planet.17: Jusangjeolli
+planet.18: Panska
+planet.19: Tojinbo
+planet.20: Studlagil
+planet.21: Takachiho
+planet.22: Alcantara
+planet.23: Reynisfjara

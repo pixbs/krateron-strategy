@@ -24,7 +24,7 @@ targets:
       path: Info.plist # not in build: xcodebuild keeps one of its own there
       properties:
         CFBundleDisplayName: Krateron
-        CFBundleLocalizations: [en]
+        CFBundleLocalizations: [de, en]
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         LSApplicationCategoryType: public.app-category.strategy-games

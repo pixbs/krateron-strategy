@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- What the system offers as the language of this app: all that stand in crates/game/words. -->
 <locale-config xmlns:android="http://schemas.android.com/apk/res/android">
+    <locale android:name="de" />
     <locale android:name="en" />
 </locale-config>

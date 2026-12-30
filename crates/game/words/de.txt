@@ -1,0 +1,479 @@
+# All words of the game in German. How a line looks and is proven: docs/words.md.
+#
+# One word for one thing:
+#   base Basis, Basen          panels Paneele                drill Bohrer
+#   tower Turm                 high tower Hochturm           spires Felsen
+#   unit Einheit               rank Rang                     raise a unit befördern
+#   ore Erz                    energy Energie                goes dark erlischt
+#   skill Technik, Techniken   learn lernen                  store Lager
+#   tile Feld                  land, realm Land              rival Gegner
+#   turn Zug                   move ziehen                   guarded bewacht
+#   coin Münze                 score Punkte                  goal Ziel
+#   Crossing Sprung            Again Nochmal                 Harvest Ernte
+#   Deep drill Tiefbohrer      sharp stark                   free play freies Spiel
+#   leader Anführer            columns Säulen                counter Schalter
+#
+# The player is `du`. The sides are names without an article: Blau, Rang 2 von Blau.
+
+list.commas: {text}, {next}
+list.last: {list} und {last}
+list.sentences: {text} {next}
+list.rows: {text} {next}
+list.said: {text}. {next}
+
+side.red: Rot
+side.yellow: Gelb
+side.green: Grün
+side.blue: Blau
+whose.red: Rot
+whose.yellow: Gelb
+whose.green: Grün
+whose.blue: Blau
+
+thing.land: Land
+thing.spires: Felsen
+thing.base: Basis
+thing.panels: Paneele
+thing.drill: Bohrer
+thing.tower: Turm
+thing.high-tower: Hochturm
+thing.unit: Einheit
+
+# KEYS
+key.end: Zug fertig
+key.faster: Schneller
+key.win: Sieg
+key.close: Schließen
+key.undo: Rück~gängig
+key.back: Zurück
+key.map: Karte
+key.go-on: Spielen
+key.next-line: Weiter
+key.next-planet: Weiter
+key.again: Nochmal
+key.easier: Leichter +{ore}
+key.hard: Schwer
+key.guide: Hilfe
+key.title: Krateron
+key.play: Spielen
+key.free: Freies Spiel
+key.galaxies: Galaxien
+# A page: Vorige, Nächste.
+key.page-before: Vorige
+key.next-page: Nächste
+key.find: Suchen
+key.size: Größe
+key.rivals: Gegner
+key.sharp: Stärke
+key.new: Neu
+key.unit: Einheit
+key.rank-up: Befördern
+key.panels: Paneele
+key.drill: Bohrer
+key.tower: Turm
+key.high-tower: Hoch~turm
+key.rank: Rang {rank}
+key.base: Basis
+key.build: Bauen
+key.move-again: Nochmal
+key.skills: Techniken
+key.learn: Lernen
+key.sound: Ton
+key.music: Musik
+key.motion: Bewegt
+key.speed-1: Tempo 1
+key.speed-2: Tempo 2
+key.speed-3: Tempo 3
+pause.privacy: Datenschutzerklärung
+
+# PLATE above the keys
+name.unit: Einheit
+name.rank: Rang {rank}
+name.their-rank: {side}, Rang {rank}
+name.base: Basis
+name.panels: Paneele
+name.drill: Bohrer
+name.tower: Turm
+name.high-tower: Hochturm
+# Freie Felsen, freie Basis, freie Paneele. The others have another ending.
+name.free thing=land: Freies {thing}
+name.free thing=drill: Freier {thing}
+name.free thing=tower: Freier {thing}
+name.free thing=high-tower: Freier {thing}
+name.free: Freie {thing}
+name.theirs: {side}, {thing}
+
+takes.land: Land
+takes.spires: Felsen
+takes.panels: Paneele
+takes.rank-1: Rang 1
+takes.drills: Bohrer
+takes.bases: Basen
+takes.all: alles
+takes.all-but-high: alles außer Hochtürmen
+
+unit.takes: Nimmt {what}.
+unit.tower-stops: Kommt an keinem Turm vorbei.
+unit.eats: Frisst 2 Energie und 1 Erz.
+unit.raising: Befördern kostet den Zug.
+unit.raised: Frisch befördert. Zieht nächsten Zug wieder.
+unit.done: Fertig für diesen Zug.
+
+buy.rank-2: Nimmt {what}.
+buy.rank-3: Nimmt {what} und frisst 1 Erz pro Zug.
+buy.panels: Bau Paneele. Sie geben 2 Energie pro Zug.
+buy.drill: Bau Bohrer. Sie machen aus 3 Energie {ore} Erz.
+buy.tower: Stoppt Rang 1 und 2, auf seinem Feld und daneben.
+buy.high-tower: Stock einen Turm auf. Mit Energie hält er alle auf.
+
+# No word for "it": that would be es, sie or ihn, by what stands there.
+taken.any: Dafür reicht jede Einheit.
+taken.any thing=base: Jede Einheit nimmt sie und ein Viertel vom Erz.
+taken.rank: Dafür reicht Rang {rank}.
+taken.rank thing=base: Rang {rank} nimmt sie und ein Viertel vom Erz.
+taken.only: Das schafft nur Rang {rank}.
+taken.only thing=base: Nur Rang {rank} nimmt sie und ein Viertel vom Erz.
+taken.none-here: Das schafft nur Rang {rank}. Du hast hier keinen.
+taken.never: Das schafft niemand, solange der Hochturm Energie hat.
+yours.done: Deine haben schon gezogen.
+yours.done units=1: Deine hat schon gezogen.
+yours.far: Deine sind zu weit weg.
+yours.far units=1: Deine ist zu weit weg.
+
+water.name: Wasser
+water.text: Hier geht niemand.
+water.crossing: Mit Sprung kommst du über ein Feld.
+spires.name: Felsen
+spires.text: Geben nichts und breiten sich aus. Geh hinein, dann sind sie weg.
+land.name: Leeres Land
+land.gives: Gibt 1 Energie pro Zug.
+land.walk: Hier gehen deine Einheiten.
+land.tower: Ein Turm bewacht das Land daneben.
+
+base.gives-both: Gibt 1 Erz und 1 Energie pro Zug.
+base.gives-ore: Gibt 1 Erz pro Zug.
+base.seat: Von hier führst du dein Land.
+base.units: Von hier kommen Einheiten.
+base.new-unit: Eine neue Einheit zieht auf deinem Land noch, auf neuem Land erst nächsten Zug.
+panels.text: Geben 2 Energie pro Zug.
+drill.text: Macht aus 3 Energie {ore} Erz pro Zug.
+tower.text: Stoppt Rang 1 und 2, hier und daneben.
+high-tower.text: Stoppt alle, hier und daneben. Frisst {energy} Energie pro Zug.
+again.name: Nochmal ziehen
+again.text: Eine Einheit zieht für {energy} Energie noch einmal.
+
+far.name: Zu weit
+far.text: Eine Einheit geht durch dein Land, dann einen Schritt hinaus.
+guarded.name: Bewacht
+guarded.tower: Daneben steht ein Turm.
+guarded.high-tower: Daneben steht ein Hochturm.
+guarded.needs: Hier braucht es Rang {rank}.
+guarded.never: Solange er Energie hat, kommt niemand hinein.
+guarded.nobody: Niemand
+missed.name: Daneben
+missed.text: Es wurde nichts gekauft.
+dear.name: Zu teuer
+dear.ore: Kostet {price} Erz, du hast {ore}.
+dear.energy: Kostet {price} Energie, du hast {energy}.
+
+# News of the match.
+turn.theirs: Jetzt ziehen sie.
+climbs.name: Preise steigen
+climbs.text thing=unit: Die nächste {thing} kostet {price} Erz. Jede, die du hast, macht 1 mehr.
+climbs.text thing=panels: Die nächsten {thing} kosten {price} Erz. Alle, die du hast, machen je 1 mehr.
+climbs.text: Der nächste {thing} kostet {price} Erz. Jeder, den du hast, macht 1 mehr.
+starves.name: Zu wenig Energie
+starves.text units=one: {units} Einheit erlischt am Ende dieses Zugs.
+starves.text: {units} Einheiten erlöschen am Ende dieses Zugs.
+wins.name: {side}: noch {turns} Züge
+wins.name turns=1: {side}: noch {turns} Zug
+wins.text: Dann siegen sie. Nimm mehr Land, als sie zurückholen können.
+can-win.name: Du kannst siegen
+can-win.text: Siege jetzt, oder spiel weiter, bis dir der ganze Planet gehört.
+hold.name: Genug Land
+hold.text turns=one: Halte es noch {turns} Zug, dann gewinnst du.
+hold.text: Halte es noch {turns} Züge, dann gewinnst du.
+cut.name: Land geteilt
+cut.text: Jeder Teil hat eigene Basis und eigenes Lager. Verbinde die Teile.
+rival.lost-base: {side}: Basis weg
+rival.lost-base-text: Gut: Ein Teil vom Erz gehört dir. Sie gründen eine neue.
+rival.cut: {side} ist geteilt
+rival.cut-energy: 1 Erz mehr für sie. Gut, wenn dort ihre Einheiten erlöschen.
+rival.cut-ore: Schlecht für dich: Die neue Basis gibt ihnen 1 Erz mehr.
+rival.lost-units: {side}: {units} verloren
+rival.lost-units-text: Ihre Einheiten waren abgeschnitten, ohne Platz für eine Basis.
+
+goal.name: Ziel
+goal.hold: Halte {wanted} von {land} Feldern {turns} Züge lang.
+goal.hold turns=1: Halte {wanted} von {land} Feldern.
+goal.you-hold: Du hältst {own}.
+goal.ore: Schaff {wanted} Erz pro Zug.
+goal.you-make-ore: Du schaffst {ore}.
+goal.energy: Schaff {wanted} Energie pro Zug.
+goal.you-make-energy: Du schaffst {energy}.
+goal.take-all: Nimm {side} jedes Feld ab.
+goal.take-all-others: Nimm den anderen jedes Feld ab.
+goal.left: Noch {tiles} Felder.
+goal.left tiles=1: Noch {tiles} Feld.
+
+# "Deine Verluste: 1 Einheit und 2 Felder. Das war Rang 2 von Blau."
+lost.name: Deine Verluste
+lost.all: {list}.
+lost.units units=one: {units} Einheit
+lost.units: {units} Einheiten
+lost.tiles tiles=one: {tiles} Feld
+lost.tiles: {tiles} Felder
+lost.bases bases=one: {bases} Basis
+lost.bases: {bases} Basen
+lost.took: Das war Rang {rank} von {side}.
+lost.took-two: Das waren Rang {rank} von {side} und Rang {other_rank} von {other}.
+lost.took-many: Das waren {units} Einheiten.
+lost.cut: Rang {rank} von {side} schnitt sie ab, ohne Platz für eine Basis.
+lost.cut-two: Rang {rank} von {side} und Rang {other_rank} von {other} schnitten sie ab, ohne Platz für eine Basis.
+lost.cut-many: {units} Einheiten schnitten sie ab, ohne Platz für eine Basis.
+lost.cut-some units=one: {units} Einheit war abgeschnitten, ohne Platz für eine Basis.
+lost.cut-some: {units} Einheiten waren abgeschnitten, ohne Platz für eine Basis.
+lost.dark count=1: Ihr fehlte Energie.
+lost.dark: Ihnen fehlte Energie.
+lost.dark-some units=1: Einer fehlte Energie.
+lost.dark-some: {units} davon fehlte Energie.
+
+# Deine Basis, Paneele, Einheit. The others have another ending.
+since.took thing=land: Rang {rank} von {side} nahm dein {thing}.
+since.took thing=drill: Rang {rank} von {side} nahm deinen {thing}.
+since.took thing=tower: Rang {rank} von {side} nahm deinen {thing}.
+since.took thing=high-tower: Rang {rank} von {side} nahm deinen {thing}.
+since.took: Rang {rank} von {side} nahm deine {thing}.
+since.took-unit: Rang {rank} von {side} nahm deinen Rang {lost}.
+since.took-both thing=panels: Rang {rank} von {side} nahm deinen Rang {lost} samt Paneelen.
+since.took-both: Rang {rank} von {side} nahm deinen Rang {lost} samt {thing}.
+since.it-took thing=land: Nahm dein {thing}.
+since.it-took thing=drill: Nahm deinen {thing}.
+since.it-took thing=tower: Nahm deinen {thing}.
+since.it-took thing=high-tower: Nahm deinen {thing}.
+since.it-took: Nahm deine {thing}.
+since.it-took-unit: Nahm deinen Rang {lost}.
+since.it-took-both thing=panels: Nahm deinen Rang {lost} samt Paneelen.
+since.it-took-both: Nahm deinen Rang {lost} samt {thing}.
+since.base: Deine Basis ist gefallen. Hier steht eine neue.
+since.dark: Deiner Einheit fehlte Energie.
+since.cut-off: Deine Einheit war abgeschnitten, ohne Platz für eine Basis.
+since.land: Das gehörte vor einem Zug noch dir.
+
+# LESSONS
+lesson-name.land: Land
+lesson-name.unit: Einheit
+lesson-name.energy: Energie
+lesson-name.skills: Techniken
+lesson-name.bases: Basen
+lesson.land: Einheiten nehmen 1 Feld pro Zug. Tipp eine an, dann ein helles Feld.
+lesson.unit: Deine Basis gibt Einheiten für Erz. Jede nimmt 1 Feld pro Zug.
+lesson.energy: Einheiten fressen sie, Land gibt sie. Nimm Land, sonst erlischt eine.
+lesson.skills: Bezahl Erz und lerne eine. Sie gilt nur auf diesem Planeten.
+lesson.bases: Rang 2 nimmt Basen. Ein Viertel vom Erz gehört dann dir.
+lesson.rank-2: Befördere eine Einheit. Sie nimmt Rang 1, Bohrer und Basen.
+lesson.rank-3: Befördere einen Rang 2. Er nimmt alles und frisst 1 Erz pro Zug.
+lesson.panels: Sie geben 2 Energie pro Zug. Bau sie auf leeres Land.
+lesson.drill: Er macht aus 3 Energie 2 Erz pro Zug. Bau ihn auf leeres Land.
+lesson.tower: Er stoppt Rang 1 und 2, hier und daneben.
+lesson.high-tower: Stock einen Turm auf. Er hält alle auf, für 3 Energie pro Zug.
+lesson.harvest: Felsen bringen 2 Erz. Schick eine Einheit hin.
+lesson.crossing: Einheiten springen über ein Feld Wasser. Versuch es drüben.
+lesson.again: Eine Einheit, die fertig ist, zieht für 3 Energie noch einmal.
+lesson.deep-drill: Deine Bohrer geben 3 Erz statt 2. Beende den Zug.
+
+# SKILLS
+skills.title: Techniken
+skill.rank-2: Rang 2
+skill.rank-3: Rang 3
+skill.panels: Paneele
+skill.crossing: Sprung
+skill.again: Nochmal
+skill.drill: Bohrer
+skill.harvest: Ernte
+skill.deep-drill: Tief~bohrer
+skill.tower: Turm
+skill.high-tower: Hoch~turm
+skill-text.rank-2: Befördere eine Einheit. Sie nimmt Rang 1, Bohrer und Basen.
+skill-text.rank-3: Nimmt alles und frisst 1 Erz pro Zug.
+skill-text.panels: Bau Paneele. Sie geben 2 Energie pro Zug.
+skill-text.crossing: Einheiten springen über ein Feld Wasser.
+skill-text.again: Eine Einheit zieht für 3 Energie noch einmal.
+skill-text.drill: Bau Bohrer. Sie machen aus 3 Energie 2 Erz.
+skill-text.harvest: Felsen räumen bringt 2 Erz.
+skill-text.deep-drill: Jeder Bohrer gibt 3 Erz statt 2.
+skill-text.tower: Stoppt Rang 1 und 2, auf seinem Feld und daneben.
+skill-text.high-tower: Stock einen Turm auf. Mit Energie hält er alle auf.
+skill.learnt: Gelernt.
+skill.you-have: Du hast {ore}.
+skill.learn-first: Lerne erst {skill}.
+skill.win-planet: Gewinne dafür: {planet}.
+
+gift.free: Frei
+gift.size-6: Größe 6
+gift.rivals-3: 3 Gegner
+gift.sharp: Stark
+gift-text.free: Planeten ohne Namen.
+gift-text.size-6: Größe 6 im freien Spiel.
+gift-text.rivals-3: Ein dritter Gegner im freien Spiel.
+gift-text.sharp: Die stärksten Gegner im freien Spiel.
+
+# THE END of a match
+end.name: {planet}|gehört {side}
+end.name side=red: {planet}|gehört dir
+end.turns: Züge
+end.units-lost: Einheiten verloren
+end.bases-lost: Basen verloren
+end.turns-of: Züge {turns}, gut sind {par}
+end.units-lost-of: Einheiten verloren {units}
+end.bases-lost-of: Basen verloren {bases}
+end.score: Punkte
+end.coins: {coins} Münzen
+end.coins coins=1: Münze
+end.of-all: {now} von {all}
+end.opens: {galaxy} ist offen.
+end.open-more: {galaxies} Galaxien sind offen
+end.open-names: {names}.
+end.more-turns: Mit {turns} Zügen gibt es mehr.
+end.more-bases: Ohne verlorene Basis gibt es mehr.
+end.more-units: Ohne verlorene Einheit gibt es mehr.
+end.held: {side} hielt {wanted} von {land} Feldern {turns} Züge lang.
+end.held turns=1: {side} hielt {wanted} von {land} Feldern.
+end.last-base: Zug {turn}: Rang {rank} nahm deine letzte Basis.|Für eine neue war kein Feld mehr frei.
+advice.starved: Deine Einheiten sind erloschen. Zähl die Energie, bevor du kaufst.
+advice.base: Der Gegner kam an Rang 1 vorbei. Lass einen Rang 2 bei der Basis, oder schlag zuerst zu.
+advice.units: Der Gegner hatte mehr Einheiten. Jede nimmt 1 Feld pro Zug.
+advice.ore: Du hast dein Erz gespart. Im Lager nützt es nichts.
+advice.faster: Der Gegner war schneller. Sieh dir den ganzen Planeten an und nimm zuerst die leere Seite.
+
+# THE MAP
+map.galaxies: Galaxien
+map.tap-galaxy won=1: {won} von {all} Planeten gehört dir. Tipp auf eine Galaxie.
+map.tap-galaxy: {won} von {all} Planeten gehören dir. Tipp auf eine Galaxie.
+map.tap-planet won=1: {won} von {all} Planeten gehört dir. Tipp auf einen Planeten.
+map.tap-planet: {won} von {all} Planeten gehören dir. Tipp auf einen Planeten.
+map.closed: Geschlossen
+map.win-first: Gewinne erst: {planets}.
+map.win-some: Gewinne {needs} von {names}.|Du hast {won}.
+map.of-all: {now} von {all}
+map.win: Gewinne {galaxy}
+map.win-of: Gewinne {needs} von {all}
+map.you-have: Du hast
+map.you-get: Zu holen
+
+free.planet: Planet {number}
+free.number: Diese Nummer ist immer dieser Planet.
+free.size: Zuerst seine Größe.
+free.rivals: Dann, wie viele Gegner.
+free.sharp: Dann, wie stark sie sind.
+free.digits: Dann vier beliebige Ziffern.
+
+# THE GUIDE
+guide.title: Hilfe
+guide.page: {page} von {all}
+guide-name.land: Land
+guide-name.ore: Erz
+guide-name.units: Einheiten
+guide-name.energy: Energie
+guide-name.skills: Techniken
+guide-name.bases: Basen
+guide-name.towers: Türme
+guide-name.win: Sieg und Niederlage
+guide.land: Eine Einheit nimmt 1 Feld pro Zug, direkt neben deinem Land. Vorher geht sie bis zu 4 Felder durch dein eigenes.
+guide.ore: Deine Basis gibt 1 Erz pro Zug, ein Bohrer 2. Alles kostet mehr, je mehr du davon hast.
+guide.units: Rang 1, ein Strich, nimmt leeres Land, auch vom Gegner. Rang 2, zwei Striche, nimmt Rang 1, Bohrer und Basen. Rang 3 nimmt auch Türme und jede Einheit.
+guide.energy: Ein leeres Feld gibt 1, Paneele geben 2. Einheiten fressen 1 oder 2, ein Bohrer 3. Reicht es nicht, erlöschen Einheiten.
+guide.skills: Ein gewonnener Planet gibt dir eine Technik, für immer. In einer Partie lernst du sie für Erz. Mit jeder wird die nächste teurer.
+guide.bases: Rang 2 kann eine Basis nehmen. Land ohne Basis gründet eine neue, wo keine Einheit steht. Geht das nicht, ist alles verloren, auch die Einheiten.
+guide.towers: Ein Turm bewacht sein Feld und deine Felder daneben: Rang 1 und 2 bleiben draußen. Ein Hochturm hält alle auf, für 3 Energie pro Zug. Ohne Energie hilft er nichts.
+guide.win: Halte Land bis zum Strich, meist 3 Züge lang, oder nimm alle Basen der Gegner. Dann siege oder spiel weiter. Du verlierst ohne Basis, oder wenn ein Gegner siegt.
+
+# WHO SPEAKS
+who.ring: Ring
+who.hood: Kapuze
+who.machine: Maschine
+who.officer: Beamter
+who.ticket: Beamter
+who.lady: Dame
+who.commander: Kommandant
+
+# SCREEN READER
+said.unit: Einheit, Rang {rank}
+said.free: frei
+said.yours: gehört dir
+said.chosen: gewählt
+said.can-move: kann ziehen
+said.can-build: hier kannst du bauen
+said.goes-dark: erlischt
+said.can-be-taken: kannst du nehmen
+said.lost: verloren
+said.no-energy: ohne Energie
+said.takes-energy: kostet 1 Energie
+said.joins: verbindet dein Land
+said.guarded: bewacht
+said.guarded-rank-2: bewacht, braucht Rang 2
+said.guarded-rank-3: bewacht, braucht Rang 3
+said.guarded-never: bewacht, niemand kommt hinein
+said.needs-rank-2: braucht Rang 2
+said.needs-rank-3: braucht Rang 3
+said.price: {thing} {ore} Erz
+said.choose: wähle ein Feld
+said.choose-for: {thing}: wähle ein Feld
+said.turn: Zug {turn}
+said.turn-of: {side} ist am Zug
+said.rival land=one units=one: {side}: {land} Feld, {units} Einheit
+said.rival land=one: {side}: {land} Feld, {units} Einheiten
+said.rival units=one: {side}: {land} Felder, {units} Einheit
+said.rival: {side}: {land} Felder, {units} Einheiten
+said.lost-units units=one: {units} Einheit verloren
+said.lost-units: {units} Einheiten verloren
+said.lost-land land=one: {land} Feld verloren
+said.lost-land: {land} Felder verloren
+said.lost-bases bases=one: {bases} Basis verloren
+said.lost-bases: {bases} Basen verloren
+said.goal-last land=1: Ziel: Nimm dem Gegner sein letztes Feld
+said.goal-last: Ziel: Nimm dem Gegner die letzten {land} Felder
+said.goal-land: Ziel: {own} von {wanted} Feldern, {held} von {turns} Zügen gehalten
+said.goal-land turns=1: Ziel: {own} von {wanted} Feldern
+said.goal-ore: Ziel: {wanted} Erz mehr in einem Zug
+said.goal-energy: Ziel: {wanted} Energie mehr in einem Zug
+said.can-win: Du kannst gewinnen
+said.has-it: {side} kann es
+said.costs: {ore} Erz
+said.learnt: gelernt
+said.can-learn: kannst du lernen
+said.too-dear: zu teuer
+said.needs-before: braucht erst die Technik davor
+said.not-found: noch nicht gefunden
+said.stock: {what} {now} {next}
+stock.ore: Erz
+stock.energy: Energie
+said.pause: Pause
+said.on: {what} an
+said.off: {what} aus
+said.go-on: Weiter
+said.skip: Überspringen
+said.easier: Leichter, Erz +{ore}
+said.hard-coin: Schwer, Münze +1
+said.another-planet: Anderer Planet
+said.speaks: {who}: {words}
+said.count: {what}: {less}.
+said.score: {score} Punkte.
+said.points: {score} Punkte
+said.closed: geschlossen
+said.open: offen
+said.won: gewonnen
+said.won-hard: schwer gewonnen
+said.final: Finale
+said.gives: gibt {gift}
+said.coins: Münzen, {now} von {all}
+said.page-before: Vorige Seite
+said.next-page: Nächste Seite
+said.size: Größe {size}
+said.rivals: Gegner {rivals}
+said.sharp: Stärke {sharp}
+said.number: Nummer {number}
+
+# The web page
+page.name: Krateron
+page.text: Rundenstrategie auf einem kleinen Planeten aus Eis und Basalt.
