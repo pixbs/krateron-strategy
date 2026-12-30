@@ -18,8 +18,9 @@ use rules::{Level, planets};
 
 const HELP: &str = "cargo x check                         all that the checks run: format, lint, tests
 cargo x check long                    for the end of a milestone: the campaign on every screen
-cargo x look <scene> [size] [scale]   a picture of a scene in .look; size: phone, tablet, window, desktop, play, banner
-cargo x look all [size]               every scene
+cargo x look <scene> [size] [language] [scale]
+                                      a picture of a scene in .look; size: phone, tablet, window, desktop, play, banner
+cargo x look all [size] [language]    every scene
 cargo x play [planet] [matches]       bots play a galaxy, a planet or all that are finished: is it fair?
 cargo x play free|skills [matches]    the same for free play, and for what its rivals learn
 THREADS=8 cargo x play ...            with more threads than 3
@@ -117,10 +118,20 @@ fn screen(size: &str) -> Result<Screen, String> {
 }
 
 fn look(scene: &str, rest: &[&str]) -> Outcome {
-    let size = *rest.first().unwrap_or(&"phone");
-    let enlarge =
-        rest.get(1).map_or(Ok(3), |scale| scale.parse()).map_err(|_| "the scale is a whole number")?;
-    let screen = screen(size)?;
+    let (mut size, mut enlarge, mut spoken) = ("phone", 3, "");
+    for word in rest {
+        match word.parse() {
+            Ok(scale) => enlarge = scale,
+            Err(_) if game::languages().any(|language| language == *word) => {
+                game::speak(word);
+                spoken = word;
+            }
+            Err(_) => size = word,
+        }
+    }
+    let screen = screen(size)
+        .map_err(|why| format!("{why}. Languages: {}", game::languages().collect::<Vec<_>>().join(", ")))?;
+    let ending = if spoken.is_empty() { size.to_owned() } else { format!("{size}-{spoken}") };
     let wanted = if scene == "all" { scenes() } else { vec![scene] };
     let folder = root().join(".look");
     fs::create_dir_all(&folder).map_err(|why| why.to_string())?;
@@ -136,9 +147,9 @@ fn look(scene: &str, rest: &[&str]) -> Outcome {
         } else {
             png::write(picture, enlarge)
         };
-        let file = folder.join(format!("{scene}-{size}.png"));
+        let file = folder.join(format!("{scene}-{ending}.png"));
         fs::write(&file, bytes).map_err(|why| why.to_string())?;
-        println!(".look/{scene}-{size}.png");
+        println!(".look/{scene}-{ending}.png");
     }
     Ok(())
 }

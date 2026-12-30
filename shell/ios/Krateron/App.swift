@@ -11,6 +11,9 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options: UIScene.ConnectionOptions) {
         guard let scene = scene as? UIWindowScene else { return }
         let kept = UserDefaults.standard
+        // What the system chose of CFBundleLocalizations. A new choice in Settings starts the app anew.
+        write(Bundle.main.preferredLocalizations.joined(separator: ","))
+        game_language()
         write(kept.string(forKey: "scene") ?? "")
         let single = kept.string(forKey: "scene") != nil && game_start_scene()
         if !single {

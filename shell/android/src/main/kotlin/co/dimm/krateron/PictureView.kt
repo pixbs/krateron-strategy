@@ -26,10 +26,6 @@ class PictureView(context: Context, private val sounds: Sounds, private val keep
     private val waker = Runnable { wake() }
     private val controls = Controls(this, ::wake)
 
-    init {
-        contentDescription = "Krateron"
-    }
-
     override fun getAccessibilityNodeProvider() = controls
 
     override fun dispatchHoverEvent(event: MotionEvent) = controls.explore(event) || super.dispatchHoverEvent(event)

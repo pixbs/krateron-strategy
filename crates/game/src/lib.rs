@@ -33,6 +33,7 @@ pub use score::Score;
 pub use screen::Screen;
 pub use sound::Sound;
 pub use story::name;
+pub use words::{about, languages, speak};
 
 use kit::character::Who;
 use place::{Go, Place, Shared};
@@ -131,8 +132,10 @@ pub struct Output {
 pub struct Game {
     shared: Shared,
     place: Box<dyn Place>,
+    /// How it was opened. None: a scene.
+    at: Option<Go>,
     /// Where the guide was opened, as long as it is.
-    waits: Option<Box<dyn Place>>,
+    waits: Option<(Option<Go>, Box<dyn Place>)>,
     picture: Picture,
     /// Pictures that had a sound.
     heard: usize,
@@ -147,7 +150,7 @@ impl Game {
         let shared = Shared::new(saved);
         let start = title::start(&shared);
         let place = place::open(start, &shared);
-        Self::at(shared, place, start == Go::Left)
+        Self { at: Some(start), ..Self::at(shared, place, start == Go::Left) }
     }
 
     /// One screen in one state, as `cargo x look` and `?scene=` show it.
@@ -168,7 +171,7 @@ impl Game {
     fn at(shared: Shared, place: Box<dyn Place>, in_match: bool) -> Self {
         let picture = shared.screen.picture();
         let song = Song::default();
-        let mut new = Self { shared, place, waits: None, picture, heard: 0, in_match, song };
+        let mut new = Self { shared, place, at: None, waits: None, picture, heard: 0, in_match, song };
         new.listen();
         new
     }
@@ -245,9 +248,35 @@ impl Game {
             Go::Guide(_) => self.in_match,
             _ => self.in_match && waits.is_some(),
         };
-        let next = waits.unwrap_or_else(|| place::open(go, &self.shared));
-        let before = std::mem::replace(&mut self.place, next);
+        let (at, next) = waits.unwrap_or_else(|| (Some(go), place::open(go, &self.shared)));
+        let before = (std::mem::replace(&mut self.at, at), std::mem::replace(&mut self.place, next));
         self.waits = matches!(go, Go::Guide(_)).then_some(before);
+        self.shared.stale = true;
+    }
+
+    /// The system speaks another language now: [`speak`]. What stands there is opened anew, for it keeps words of the
+    /// old one. A match goes on from its last command.
+    pub fn speak(&mut self, wanted: &str) {
+        if speak(wanted) {
+            self.open_anew();
+        }
+    }
+
+    fn open_anew(&mut self) {
+        let again = |at: &mut Option<Go>, place: &mut Box<dyn Place>, shared: &Shared| {
+            let go = match at.take() {
+                None => return,
+                Some(Go::Play { .. } | Go::Left) if shared.save.playing.is_some() => Go::Left,
+                Some(Go::Play { .. } | Go::Left | Go::Back) => Go::Map,
+                Some(other) => other,
+            };
+            *place = place::open(go, shared);
+            *at = Some(go);
+        };
+        again(&mut self.at, &mut self.place, &self.shared);
+        if let Some((at, place)) = &mut self.waits {
+            again(at, place, &self.shared);
+        }
         self.shared.stale = true;
     }
 
@@ -273,5 +302,32 @@ impl Game {
     /// that is another one than before is news.
     pub fn said(&self) -> String {
         self.place.said(&self.shared).join("\n")
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use rules::Command;
+
+    use super::*;
+
+    #[test]
+    fn a_match_goes_on_in_another_language() {
+        let mut game = Game::new(None);
+        game.lead(Go::Play { level: 31, hard: false });
+        game.frame(0.1);
+        game.shared.save.playing.as_mut().unwrap().send(Command::End).unwrap();
+        game.lead(Go::Guide(None));
+        let saved = game.shared.save.to_string();
+        game.open_anew();
+        assert_eq!((game.at, game.waits.as_ref().unwrap().0), (Some(Go::Guide(None)), Some(Go::Left)));
+        game.lead(Go::Back);
+        game.frame(0.1);
+        assert_eq!((game.at, game.shared.save.to_string()), (Some(Go::Left), saved));
+
+        // It is won and no longer kept: there is nothing to go on with.
+        game.shared.save.playing = None;
+        game.open_anew();
+        assert_eq!(game.at, Some(Go::Map));
     }
 }

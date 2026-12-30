@@ -2,7 +2,8 @@
 
 mod read;
 
-use std::sync::LazyLock;
+use std::cell::Cell;
+use std::sync::OnceLock;
 
 /// The words with this name, in the language of the game. What the text needs is given with its place:
 /// `word!("key.end")`, `word!("lost.units", units = 3)`. A name that no file has, or a place that is not given,
@@ -128,15 +129,25 @@ impl From<Named> for Value {
 }
 
 /// One language.
-struct Words {
+pub(crate) struct Words {
     language: &'static str,
     /// For each of [`NAMES`] its lines. None: the language has no words for it yet.
     lines: Vec<Vec<read::Line<'static>>>,
 }
 
-static ENGLISH: LazyLock<Words> = LazyLock::new(|| {
-    Words::new("en", &[include_str!("../words/en.txt"), include_str!("../words/en-story.txt")])
-});
+/// Each language and its files. Whoever adds one names it on both phones too, a test asks for it.
+const LANGUAGES: &[(&str, &[&str])] = include!(concat!(env!("OUT_DIR"), "/languages.rs"));
+
+/// A language is read when somebody first wants it.
+fn read(language: &str) -> Option<&'static Words> {
+    static ALL: [OnceLock<Words>; LANGUAGES.len()] = [const { OnceLock::new() }; LANGUAGES.len()];
+    let at = LANGUAGES.iter().position(|(name, _)| *name == language)?;
+    Some(ALL[at].get_or_init(|| Words::new(LANGUAGES[at].0, LANGUAGES[at].1)))
+}
+
+fn english() -> &'static Words {
+    read("en").expect("the build has read it")
+}
 
 impl Words {
     fn new(language: &'static str, files: &[&'static str]) -> Self {
@@ -159,7 +170,7 @@ impl Words {
             line.cases.iter().all(is)
         };
         let lines = self.lines[at].iter().rev().filter(holds);
-        lines.max_by_key(|line| line.cases.len()).map_or_else(|| ENGLISH.text(at, given), |line| line.text)
+        lines.max_by_key(|line| line.cases.len()).map_or_else(|| english().text(at, given), |line| line.text)
     }
 
     fn filled(&self, at: usize, given: &[(&str, Value)]) -> String {
@@ -178,9 +189,33 @@ impl Words {
     }
 }
 
-/// The language of the game.
+thread_local! {
+    /// The language of the game. None: English, as nobody has chosen one.
+    static NOW: Cell<Option<&'static Words>> = const { Cell::new(None) };
+}
+
 fn now() -> &'static Words {
-    &ENGLISH
+    NOW.get().unwrap_or_else(english)
+}
+
+/// Takes the first of these languages that the game has, else English: `uk-UA,de`. True if it was another one before.
+/// A game that runs already is told by [`crate::Game::speak`].
+pub fn speak(wanted: &str) -> bool {
+    let mut names = wanted.split(',').filter_map(|one| one.trim().split(['-', '_']).next());
+    let words = names.find_map(|name| read(&name.to_ascii_lowercase())).unwrap_or_else(english);
+    let before = now().language;
+    NOW.set(Some(words));
+    before != words.language
+}
+
+/// All languages of the game, each with its two letters.
+pub fn languages() -> impl Iterator<Item = &'static str> {
+    LANGUAGES.iter().map(|(name, _)| *name)
+}
+
+/// What a page or a screen reader says of the game itself: its language, its name, and what it is.
+pub fn about() -> [&'static str; 3] {
+    [now().language, word!("page.name"), word!("page.text")]
 }
 
 /// For [`word!`].
@@ -384,9 +419,31 @@ mod tests {
         }
         for (name, _) in NAMES {
             let asked = code.iter().any(|(_, code)| code.contains(&format!("\"{name}\"")));
-            // `list` stands in this file, those of the story are asked for while the game runs.
-            let elsewhere = ["list", "galaxy", "planet"].contains(&name.split('.').next().unwrap());
+            // `list` and `page` stand in this file, those of the story are asked for while the game runs.
+            let elsewhere = ["list", "page", "galaxy", "planet"].contains(&name.split('.').next().unwrap());
             assert!(asked || elsewhere, "nobody asks for `{name}`");
         }
+    }
+
+    #[test]
+    fn the_first_language_that_is_known_is_taken_else_english() {
+        for (wanted, language) in
+            [("", "en"), ("xx", "en"), ("tlh-Latn,en-GB", "en"), ("EN_us", "en"), ("english", "en")]
+        {
+            speak(wanted);
+            assert_eq!(about()[0], language, "{wanted}");
+        }
+        assert!(!speak("en"), "it is the same one");
+    }
+
+    #[test]
+    fn both_phones_know_all_languages() {
+        let iphone = include_str!("../../../shell/ios/project.yml");
+        let (_, iphone) = iphone.split_once("CFBundleLocalizations: [").unwrap();
+        let iphone = iphone.split_once(']').unwrap().0.split(", ").map(|name| &name[..2]);
+        let android = include_str!("../../../shell/android/src/main/res/xml/languages.xml");
+        let android = android.split("android:name=\"").skip(1).map(|name| &name[..2]);
+        assert!(iphone.eq(languages()), "shell/ios/project.yml, sorted");
+        assert!(android.eq(languages()), "shell/android/src/main/res/xml/languages.xml, sorted");
     }
 }

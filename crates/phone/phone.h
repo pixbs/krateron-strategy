@@ -12,6 +12,8 @@ uint8_t *game_text(size_t length);
 /// Bytes of the text that waits, after a call that gives text.
 size_t game_text_length(void);
 
+/// The game speaks the first of these languages that it knows, from now on: "uk-UA,en". Before the start.
+void game_language(void);
 /// Starts the game with the saved text.
 void game_start(void);
 /// Starts with the scene of this name. False if there is none.

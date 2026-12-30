@@ -500,3 +500,7 @@ said.size: Size {size}
 said.rivals: Rivals {rivals}
 said.sharp: Sharp {sharp}
 said.number: Number {number}
+
+# The web page, for search engines and for screen readers: its name, and what the game is, about 60 letters.
+page.name: Krateron
+page.text: Turn-based strategy on a small planet of ice and basalt.

@@ -43,6 +43,14 @@ fn begin(game: Game) {
     SHELL.set(Some(Shell { game, output: Output::default(), rgba: Vec::new() }));
 }
 
+/// The game speaks the first of the languages in the buffer that it knows, from now on: `uk-UA,en`.
+fn language() {
+    SHELL.with_borrow_mut(|shell| match shell {
+        Some(shell) => shell.game.speak(&text()),
+        None => drop(game::speak(&text())),
+    });
+}
+
 /// Starts the game with the saved text in the buffer.
 fn start() {
     let saved = text();
