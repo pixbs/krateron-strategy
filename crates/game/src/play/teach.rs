@@ -976,36 +976,38 @@ mod tests {
         let won = format!("best 31 100\nhard 31 100\n{HEARD}");
         let told = |saved: &str, play: Play| {
             let mut seat = Seat::new(play, Some(saved), None);
-            let words = seat.words();
             seat.go_on();
-            seat.claim();
-            seat.go_on();
-            (words, seat.told.len(), seat.shared.save.to_string())
+            if seat.game().kept().is_empty() {
+                seat.claim();
+                seat.go_on();
+            }
+            let words: Vec<_> = seat.told.into_iter().map(|(_, words)| words).collect();
+            (words, seat.shared.save.to_string())
         };
-        let every = format!("{won}talks every\n");
+        let all = [words("start"), words("claim")].concat();
         for hard in [false, true] {
-            assert_eq!(told(&won, Play::start(31, hard)).1, 0);
-            let (first, count, saved) = told(&every, Play::start(31, hard));
-            assert_eq!(first, words("start").first().cloned());
-            assert_eq!(count, words("start").len() + words("claim").len());
-            // Opened again in the middle.
-            assert_eq!(told(&saved, Play::left()).1, 0);
-            // And a new match, then once more only once: what was heard stays heard.
-            assert_eq!(told(&saved, Play::start(31, hard)).1, count);
-            assert_eq!(told(&saved.replace("talks every", "talks once"), Play::start(31, hard)).1, 0);
+            let start = || Play::start(31, hard);
+            assert!(told(&won, start()).0.is_empty());
+            let (first, saved) = told(&format!("{won}talks every\n"), start());
+            assert_eq!(first, all);
+            // Opened again in the middle: only what was not said yet.
+            assert!(told(&saved, Play::left()).0.iter().all(|words| !all.contains(words)));
+            assert_eq!(told(&saved, start()).0, all);
+            // Once again: what was heard stays heard.
+            assert!(told(&saved.replace("talks every", "talks once"), start()).0.is_empty());
         }
     }
 
     #[test]
     fn at_every_visit_a_galaxy_begins_where_one_enters_it() {
         let begins = |id: u32| {
-            let saved = "best 47 90\nbest 34 90\nheard begin-obsidian start47 start34\ntalks every\n";
+            let saved = "best 38 90\nbest 50 90\nheard begin-galena start38 start50\ntalks every\n";
             let mut shared = Shared::new(Some(saved));
             begin(&mut shared, id, false, false);
             let speech = Teach::of(&shared).speech(&shared).unwrap();
             speech.pages[0].moment.clone()
         };
-        assert_eq!((begins(47), begins(34)), ("begin".into(), "start".into()));
+        assert_eq!((begins(38), begins(50)), ("begin".into(), "start".into()));
     }
 
     /// A small planet with these lines of its galaxy and its own, that stands in the place of one of the map.
