@@ -1,0 +1,38 @@
+# GitHub cancels a job that gets no machine for 15 minutes, and Macs are few. Then the release stays
+# stopped until somebody starts it again. This does it, when nothing but a missing machine was wrong.
+# It checks nothing out and runs nothing of the run it looks at.
+name: again
+
+on:
+  workflow_run:
+    workflows: [release]
+    types: [completed]
+
+permissions: {}
+
+jobs:
+  again:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write # starts the failed jobs again
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      RUN: ${{ github.event.workflow_run.id }}
+      ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
+    steps:
+      - name: Start it again if it got no machine
+        run: |
+          stay() { echo "Run $RUN, attempt $ATTEMPT, stays as it is: $1"; exit 0; }
+          attempt="repos/$GH_REPO/actions/runs/$RUN/attempts/$ATTEMPT"
+          ended="$(gh api "$attempt" --jq .conclusion)"
+          jobs="$(gh api "$attempt/jobs?per_page=100")"
+          failed="$(jq -r '[.jobs[] | select(.conclusion == "failure" or .conclusion == "timed_out") | .name] | join(", ")' <<< "$jobs")"
+          waited="$(jq -r '[.jobs[] | select(.conclusion == "cancelled" and (.runner_name // "") == "" and (.steps | length) == 0) | .name] | join(", ")' <<< "$jobs")"
+          [ "$ended" = failure ] || stay "it ended as $ended"
+          [ -z "$failed" ] || stay "a real error in $failed"
+          [ -n "$waited" ] || stay "every job got a machine"
+          [ "$ATTEMPT" -le 10 ] || stay "that was attempt $ATTEMPT, a person has to look"
+          echo "Run $RUN, attempt $ATTEMPT, starts again: no machine for $waited"
+          gh run rerun "$RUN" --failed

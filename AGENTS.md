@@ -30,7 +30,7 @@ Once for each clone: `git config core.hooksPath .githooks`.
 - The middle number goes up for a milestone, and that version gets a name. The last one goes up for a mend of what is released, without a name. The first one only when the owner says so.
 - The owner picks the name and says when to release.
 - A merge goes to https://main-krateron.hey-41c.workers.dev only. The live web, TestFlight and GitHub get a version together, from one tag: `release.yml`.
-- To release: all issues of the milestone closed, `main` green, then `git tag v1.2.0 origin/main` and `git push origin v1.2.0`. A published release and its tag cannot be changed any more.
+- To release: all issues of the milestone closed, `main` green, then `git tag v1.2.0 origin/main` and `git push origin v1.2.0`. A published release and its tag cannot be changed any more. A run that got no Mac from GitHub starts again by itself, ten times at most: `again.yml`.
 - Android and iPhone always carry the same version and build number, else `release.yml` stops.
 - After a release a pull request with the next version in `Cargo.toml` follows at once: until then `ci` is red.
 - Testers get a build of `main` in between with `gh workflow run release`. The same commit can be released later, it is not uploaded twice.
