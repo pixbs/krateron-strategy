@@ -21,9 +21,9 @@ planet.32: Das Tor ist zu
 planet.32.card: Blaus Bohrer versperrt das Tor.|Unterm Eis schlafen Solarzellen.
 planet.32.start.1.ring: Der Bohrer von Blau versperrt deinen einzigen Weg hinaus. Rang 1 kann ihn nicht nehmen. Rang 2 schon.
 planet.32.start.2.ring: Bezahl Erz und lerne Rang 2, dann befördere eine Einheit. Was du lernst, gilt für diesen Planeten.
-planet.32.start.3.ring: Einheiten fressen Energie, Land gibt sie. Beförderst du beide, erlischt bei einer das Licht.
+planet.32.start.3.ring: Einheiten fressen Energie, Land gibt sie. Beförderst du deine beiden Einheiten, erlischt bei einer das Licht.
 planet.32.skill.1.ring: Dein Erz reicht für eine Technik. Die Taste Techniken zeigt sie dir.
-planet.32.energy.1.ring: Sieh dir den Blitz an. Nächsten Zug geht die Energie aus, und eine Einheit erlischt.
+planet.32.energy.1.ring: Sieh dir den Blitz an. Im nächsten Zug geht die Energie aus, und eine Einheit erlischt.
 planet.32.dark.1.ring: Dieses Licht ist erloschen. Weniger Einheiten, oder mehr Land.
 planet.32.count.1.ring turns=1: {who} gewinnt im nächsten Zug. Nimm mehr Land, als {who} zurückholen kann.
 planet.32.count.1.ring: {who} gewinnt in {turns} Zügen. Nimm mehr Land, als {who} zurückholen kann.
@@ -35,14 +35,14 @@ planet.32.win.1.ring: Unter diesem Eis schliefen Solarzellen. Sie machen zwei Ei
 planet.32.win.2.ring: Ein paar Einheiten von Blau sind zu uns gekommen. Sie sind den Streit leid.
 
 planet.33: Der andere Anführer
-planet.33.card: Hier sitzt Blaus Anführer.|Seine Basis fällt, oder deine.
-planet.33.start.1.ring: Hier hat Blaus Anführer seine Hauptbasis. Ein Rang 2 geht in Basen hinein. Ein blauer auch in deine.
+planet.33.card: Hier sitzt Blaus Anführer.|Seine Basis fällt oder deine.
+planet.33.start.1.ring: Hier hat Blaus Anführer seine Hauptbasis. Ein Rang 2 geht in Basen hinein. Ein Rang 2 von Blau auch in deine.
 planet.33.start.2.ring: Lerne Rang 2 auch hier, befördere eine Einheit und nimm die Basis von Blau, bevor Blau deine nimmt.
-planet.33.start.3.ring: Dein Bohrer macht aus 3 Energie 2 Erz. Solarzellen kannst du hier schon: Sie machen zwei Einheiten satt.
+planet.33.start.3.ring: Dein Bohrer macht aus 3 Energie 2 Erz. Solarzellen hast du hier schon gelernt: Sie machen zwei Einheiten satt.
 planet.33.base.1.ring: Deine Basis ist gefallen. Eine neue steht schon, aber sie ist ärmer. Pass gut auf sie auf.
 planet.33.poor.1.ring: Du hast Energie übrig und wenig Erz. Ein Bohrer macht pro Zug aus 3 Energie 2 Erz.
 planet.33.win.1.ring: Basalt ist wieder ein einziges Volk. Der Bohrer gehört dir.
-planet.33.win.2.ring: Der Anführer von Blau hat um Arbeit gebeten. Ich habe gesagt: Zähl die Felsnadeln.
+planet.33.win.2.ring: Der Anführer von Blau hat um Arbeit gebeten. Ich habe gesagt: „Zähl die Felsnadeln.“
 planet.33.win.3.ring: Eine Nachricht. Jemand namens Kapuze. Es sei dringend, sagt er, und sehr traurig.
 
 # Stealth keep
@@ -106,7 +106,7 @@ galaxy.galena.begin.3.ring: Sie nehmen jeden Tag mehr Land. Jemand muss sie absc
 galaxy.galena.loss.1.machine: Bitte wiederkommen. Der Platz wird freigehalten.
 
 planet.38: Der Acker
-planet.38.card: Die Maschinen säen und säen.|Jeden Tag wird es mehr Land.
+planet.38.card: Die Maschinen säen und säen.|Jeden Tag nehmen sie mehr Land.
 planet.38.start.1.machine: Säen. Gießen. Ernten. Lager ist voll. Wegwerfen. Säen.
 planet.38.start.2.hood: Hallo?
 planet.38.start.3.machine: Unbekanntes Ding auf Acker 12. Es ist Unkraut. Unkraut entfernen.

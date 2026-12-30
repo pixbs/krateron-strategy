@@ -30,7 +30,7 @@ planet.32.hold.1.ring: Tu as assez de terrain. Maintenant, tiens-le jusqu’à p
 planet.32.hold.2.ring turns=one: Tiens-le encore {turns} tour, et tu gagnes.
 planet.32.hold.2.ring: Tiens-le encore {turns} tours, et tu gagnes.
 planet.32.founds.1.ring: Cette base, personne ne l’a construite. Un territoire sans base en fonde une tout seul, le tien aussi.
-planet.32.win.1.ring: Des panneaux dormaient sous cette glace. Ils nourrissent deux unités. Emporte-les.
+planet.32.win.1.ring: Des panneaux solaires dormaient sous cette glace. Ils nourrissent deux unités. Emporte-les.
 planet.32.win.2.ring: Quelques-unes de leurs unités sont passées chez nous. Elles en ont assez, de tout ça.
 
 planet.33: L’autre chef
@@ -41,7 +41,7 @@ planet.33.start.3.ring: Ta foreuse change 3 d’énergie en 2 de minerai. Ici, t
 planet.33.base.1.ring: Ta base est tombée. Une nouvelle se dresse, plus pauvre. Garde-la bien.
 planet.33.poor.1.ring: Tu as de l’énergie en trop, et peu de minerai. Une foreuse change 3 d’énergie en 2 de minerai par tour.
 planet.33.win.1.ring: Le basalte ne fait plus qu’un seul peuple. La foreuse est à toi.
-planet.33.win.2.ring: Leur chef a demandé du travail. J’ai dit : compte les aiguilles.
+planet.33.win.2.ring: Leur chef a demandé du travail. J’ai dit : compte les aiguilles de roche.
 planet.33.win.3.ring: Un message. D’un certain Capuche. Il dit que c’est urgent, et très triste.
 
 # Stealth keep.
@@ -74,7 +74,7 @@ planet.48.card: Ici, il faut 13 d’énergie par tour,|avant que tout soit bleu.
 planet.48.start.1.hood: Cette planète aussi était à moi. Mon coin tranquille. J’y venais pour réfléchir.
 planet.48.start.2.ring: Et ils te l’ont prise aussi ?
 planet.48.start.3.hood: D’abord ma base, ensuite mon calme. Rends-le-moi, s’il te plaît.
-planet.48.start.4.ring: Ici, on gagne avec 13 d’énergie par tour. Les aiguilles poussent sur le terrain vide, jamais sur les panneaux.
+planet.48.start.4.ring: Ici, on gagne avec 13 d’énergie par tour. Les aiguilles de roche poussent sur le terrain vide, jamais sur les panneaux.
 planet.48.claim.1.hood: Moins fort. C’est la planète calme.
 planet.48.win.1.hood: Écoute. Plus un bruit.
 planet.48.win.2.hood: J’avais oublié à quel point c’est ennuyeux.
@@ -160,7 +160,7 @@ planet.51.win.2.ring: Apparemment, si.
 planet.51.win.3.officer: Alors veuillez vous présenter à un guichet. N’importe lequel.
 
 planet.36: Le guichet 1
-planet.36.card: Un tampon du guichet 1.|Un seul agent, deux bureaux.
+planet.36.card: Un tampon du guichet 1.|Un seul agent, deux guichets.
 planet.36.start.1.ticket: Ici le guichet 1. Nous ne tamponnons que ce que le guichet 2 a tamponné.
 planet.36.start.2.ring: Et le guichet 2, il tamponne quoi ?
 planet.36.start.3.ticket: Uniquement ce que nous avons tamponné.

@@ -209,7 +209,7 @@ water.name: Eau
 water.text: Personne ne marche ici.
 water.crossing: Avec Passage, une unité franchit une case d’eau.
 spires.name: Aiguilles
-spires.text: Ne donnent rien et s’étendent. Envoie une unité dessus pour les dégager.
+spires.text: Roche sauvage : ne donne rien et s’étend. Envoie une unité dessus pour la dégager.
 land.name: Terrain vide
 land.gives: Donne 1 d’énergie par tour.
 land.walk: Tes unités y marchent.
@@ -499,7 +499,6 @@ said.guarded-rank-3: sous garde, il faut un rang 3
 said.guarded-never: sous garde, personne n’entre
 said.needs-rank-2: il faut un rang 2
 said.needs-rank-3: il faut un rang 3
-said.price ore=one: {thing}, {ore} de minerai
 said.price: {thing}, {ore} de minerai
 said.choose: choisis une case
 said.choose-for: {thing} : choisis une case
@@ -527,13 +526,12 @@ said.has-it side=yellow: les Jaunes l’ont
 said.has-it side=green: les Verts l’ont
 said.has-it side=blue: les Bleus l’ont
 said.has-it: déjà {side}
-said.costs ore=one: {ore} de minerai
 said.costs: {ore} de minerai
-said.learnt: appris
+said.learnt: apprise
 said.can-learn: à apprendre
-said.too-dear: trop cher
-said.needs-before: il faut d’abord le talent précédent
-said.not-found: pas encore trouvé
+said.too-dear: trop chère
+said.needs-before: il faut d’abord la technique précédente
+said.not-found: pas encore trouvée
 said.stock: {what} {now} {next}
 stock.ore: Minerai
 stock.energy: Énergie
