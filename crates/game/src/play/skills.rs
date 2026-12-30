@@ -16,7 +16,8 @@ use crate::place::{Main, Row, places};
 use crate::scenes::Scene;
 use crate::shown::Shown;
 use crate::space::{Camera, draw_stars};
-use crate::{Control, Input, Key};
+use crate::words::{self, word};
+use crate::{Control, Input, Key, controls};
 
 /// Milliseconds until light has climbed to what was learnt.
 const CLIMBS: f64 = 500.0;
@@ -627,9 +628,9 @@ fn said(game: &Match, skill: Skill) -> String {
     }
     words.push(what.into());
     words.extend(
-        rivals(game, skill).into_iter().map(|side| format!("{} has it", crate::controls::name(side))),
+        rivals(game, skill).into_iter().map(|side| word!("said.has-it", side = controls::whose(side))),
     );
-    words.join(", ")
+    words::commas(&words)
 }
 
 const ALL: &str = "skills rank2 rank3 panels crossing again drill harvest deep tower high";

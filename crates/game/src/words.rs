@@ -186,17 +186,36 @@ pub(crate) fn filled(at: usize, given: &[(&str, Value)]) -> String {
     now().filled(at, given)
 }
 
-/// 1 unit, 12 tiles and 1 base.
-pub(crate) fn list(parts: &[String]) -> String {
-    let Some((last, first)) = parts.split_last() else { return String::new() };
-    let first = first.iter().cloned().reduce(|list, next| word!("list.more", list = list, next = next));
-    first.map_or_else(|| last.clone(), |list| word!("list.last", list = list, last = last.as_str()))
+/// Yours, can move, goes dark.
+pub(crate) fn commas(parts: &[impl AsRef<str>]) -> String {
+    joined(parts.iter().map(AsRef::as_ref), |text, next| word!("list.commas", text = text, next = next))
 }
 
-/// One sentence behind the other. An empty one is left out.
-pub(crate) fn sentences(all: impl IntoIterator<Item = String>) -> String {
-    let all = all.into_iter().filter(|sentence| !sentence.is_empty());
-    all.reduce(|text, next| word!("list.sentences", text = text, next = next)).unwrap_or_default()
+/// 1 unit, 12 tiles and 1 base.
+pub(crate) fn list(parts: &[impl AsRef<str>]) -> String {
+    match parts {
+        [first @ .., last] if !first.is_empty() => {
+            word!("list.last", list = commas(first), last = last.as_ref())
+        }
+        _ => commas(parts),
+    }
+}
+
+/// Sentences on a plate, one behind the other.
+pub(crate) fn sentences<const N: usize>(all: [&str; N]) -> String {
+    joined(all, |text, next| word!("list.sentences", text = text, next = next))
+}
+
+/// What only a screen reader says, one after the other: these have no full stop.
+pub(crate) fn said<'a>(all: impl IntoIterator<Item = &'a String>) -> String {
+    joined(all.into_iter().map(String::as_str), |text, next| word!("list.said", text = text, next = next))
+}
+
+/// An empty part is left out.
+fn joined<'a>(parts: impl IntoIterator<Item = &'a str>, two: impl Fn(String, &str) -> String) -> String {
+    let mut parts = parts.into_iter().filter(|part| !part.is_empty());
+    let first = parts.next().unwrap_or_default().to_owned();
+    parts.fold(first, two)
 }
 
 #[cfg(test)]
@@ -283,8 +302,7 @@ mod tests {
 
     #[test]
     fn a_list_has_commas_and_one_and() {
-        let say = |parts: &[&str]| list(&parts.iter().map(|part| part.to_string()).collect::<Vec<_>>());
-        assert_eq!([say(&[]), say(&["a"]), say(&["a", "b"])], ["", "a", "a and b"]);
-        assert_eq!(say(&["a", "b", "c", "d"]), "a, b, c and d");
+        assert_eq!([list(&[""; 0]), list(&["a"]), list(&["a", "b"])], ["", "a", "a and b"]);
+        assert_eq!(list(&["a", "b", "c", "d"]), "a, b, c and d");
     }
 }

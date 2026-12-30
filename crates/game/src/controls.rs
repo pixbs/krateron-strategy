@@ -11,8 +11,9 @@ use crate::play::hand::{self, Hand};
 use crate::play::hud::{Chosen, Zones};
 use crate::play::signs::{self, Sign};
 use crate::play::stage::Stage;
-use crate::play::{Play, lost};
+use crate::play::{Play, line, lost};
 use crate::scenes::Scene;
+use crate::words::{self, Named, named, word};
 use crate::{Input, Screen};
 
 #[derive(Clone, Debug, PartialEq)]
@@ -71,25 +72,27 @@ pub(crate) fn stops(game: &Match, hand: &Hand) -> Vec<Stop> {
         }
         let sign = signs.iter().find(|sign| sign.at == at).map(|sign| sign.name);
         let more = match sign {
-            _ if chosen == Some(at) => "chosen",
-            Some("lamp") => "can move",
-            Some("ore") => "can build",
-            Some("dark") => "goes dark",
-            Some("target") => "can be taken",
-            Some("rubble") => "lost",
-            Some("energy-out") => "without energy",
-            Some("cost") => "takes 1 energy",
-            Some("link") => "joins your land",
-            Some("need-2" | "need-3" | "high-tower") if state.tiles[at].side == Some(PLAYER) => "guarded",
-            Some("need-2") if guarded(state, at) => "guarded, needs rank 2",
-            Some("need-3") if guarded(state, at) => "guarded, needs rank 3",
-            Some("high-tower") => "guarded, nobody gets in",
-            Some("need-2") => "needs rank 2",
-            Some("need-3") => "needs rank 3",
-            _ if sites.contains(&at) => "can build",
+            _ if chosen == Some(at) => word!("said.chosen"),
+            Some("lamp") => word!("said.can-move"),
+            Some("ore") => word!("said.can-build"),
+            Some("dark") => word!("said.goes-dark"),
+            Some("target") => word!("said.can-be-taken"),
+            Some("rubble") => word!("said.lost"),
+            Some("energy-out") => word!("said.no-energy"),
+            Some("cost") => word!("said.takes-energy"),
+            Some("link") => word!("said.joins"),
+            Some("need-2" | "need-3" | "high-tower") if state.tiles[at].side == Some(PLAYER) => {
+                word!("said.guarded")
+            }
+            Some("need-2") if guarded(state, at) => word!("said.guarded-rank-2"),
+            Some("need-3") if guarded(state, at) => word!("said.guarded-rank-3"),
+            Some("high-tower") => word!("said.guarded-never"),
+            Some("need-2") => word!("said.needs-rank-2"),
+            Some("need-3") => word!("said.needs-rank-3"),
+            _ if sites.contains(&at) => word!("said.can-build"),
             _ => "",
         };
-        stops.push(Stop { at, name: listed(&[&tile(state, at), more]), on });
+        stops.push(Stop { at, name: words::commas(&[&tile(state, at), more]), on });
     }
     stops
 }
@@ -100,35 +103,29 @@ fn guarded(state: &State, at: TileId) -> bool {
     neighbours(state.n, at).iter().any(by)
 }
 
-fn listed(words: &[&str]) -> String {
-    words.iter().filter(|word| !word.is_empty()).copied().collect::<Vec<_>>().join(", ")
-}
-
 /// What stands on a tile and whose it is: "unit, rank 1", "base, blue", "land, free".
 fn tile(state: &State, at: TileId) -> String {
     let tile = &state.tiles[at];
-    let cover = match tile.cover {
-        Cover::Empty => "",
-        Cover::Base => "base",
-        Cover::Panels => "panels",
-        Cover::Drill => "drill",
-        Cover::Spires => "spires",
-        Cover::Tower => "tower",
-        Cover::High => "high tower",
-    };
-    let unit = tile.unit.map_or(String::new(), |unit| format!("unit, rank {}", unit.rank as u8));
-    let land = if tile.cover == Cover::Empty && tile.unit.is_none() { "land" } else { "" };
+    let unit = tile.unit.map_or(String::new(), |unit| word!("said.unit", rank = unit.rank as u8));
+    let land = tile.cover == Cover::Empty && tile.unit.is_none();
+    let cover = if tile.cover == Cover::Empty && !land { "" } else { line::thing_of(tile.cover).text };
     let whose = match tile.side {
-        None => "free",
-        Some(PLAYER) if land.is_empty() => "",
-        Some(PLAYER) => "yours",
-        Some(side) => name(side),
+        None => word!("said.free"),
+        Some(PLAYER) if !land => "",
+        Some(PLAYER) => word!("said.yours"),
+        Some(side) => whose(side).text,
     };
-    listed(&[land, cover, &unit, whose])
+    words::commas(&[cover, &unit, whose])
 }
 
-pub(crate) fn name(side: Side) -> &'static str {
-    ["red", "yellow", "green", "blue"][side as usize]
+/// `blue`, where no sentence starts.
+pub(crate) fn whose(side: Side) -> Named {
+    match side {
+        Side::Red => named!("whose.red"),
+        Side::Yellow => named!("whose.yellow"),
+        Side::Green => named!("whose.green"),
+        Side::Blue => named!("whose.blue"),
+    }
 }
 
 /// The tiles as controls. One that is turned away waits at the left edge.
@@ -148,16 +145,16 @@ pub(crate) fn tiles(stops: Vec<Stop>, n: usize, stage: &Stage, zones: &Zones) ->
 pub(crate) fn said(game: &Match, hand: &Hand) -> Vec<String> {
     let state = game.state();
     if state.side != PLAYER {
-        return vec![String::new(), format!("Turn of {}", name(state.side))];
+        return vec![String::new(), word!("said.turn-of", side = whose(state.side))];
     }
-    vec![chosen(game, hand), format!("Turn {}", state.turn + 1), news(game), goal(game)]
+    vec![chosen(game, hand), word!("said.turn", turn = state.turn + 1), news(game), goal(game)]
 }
 
 /// The tile in hand and what can be bought there.
 fn chosen(game: &Match, hand: &Hand) -> String {
     let Some(Chosen::Unit(at) | Chosen::Tile(at)) = hand.chosen else { return String::new() };
     if let Some(what) = hand.buying {
-        return format!("{}: choose a tile", thing(what));
+        return word!("said.choose-for", thing = thing(what));
     }
     let state = game.state();
     let own = state.tiles[at].side == Some(PLAYER);
@@ -170,29 +167,24 @@ fn chosen(game: &Match, hand: &Hand) -> String {
     };
     let prices = game.answers().holding(at).filter(|_| own).map_or(&[][..], |holding| &holding.prices);
     let prices = prices.iter().filter(|(what, _)| fits(what));
-    let prices: Vec<String> = prices.map(|(what, ore)| format!("{} {ore} ore", thing(*what))).collect();
-    let mut words = vec![tile(state, at), "chosen".into()];
-    words.extend(prices);
+    let mut words = vec![tile(state, at), word!("said.chosen").into()];
+    words.extend(prices.map(|(what, ore)| word!("said.price", thing = thing(*what), ore = *ore)));
     if matches!(hand.chosen, Some(Chosen::Tile(_))) && !hand.stops(game).is_empty() {
-        words.push("choose a tile".into());
+        words.push(word!("said.choose").into());
     }
-    words.join(", ")
+    words::commas(&words)
 }
 
-fn thing(what: Purchase) -> &'static str {
+/// A thing on a key, by its spoken name.
+pub(crate) fn thing(what: Purchase) -> Named {
     match what {
-        Purchase::Unit => "Unit",
-        Purchase::Rank2 | Purchase::Rank3 => "Rank up",
-        Purchase::Panels => "Panels",
-        Purchase::Drill => "Drill",
-        Purchase::Tower => "Tower",
-        Purchase::High => "High tower",
+        Purchase::Unit => named!("key.unit"),
+        Purchase::Rank2 | Purchase::Rank3 => named!("key.rank-up"),
+        Purchase::Panels => named!("key.panels"),
+        Purchase::Drill => named!("key.drill"),
+        Purchase::Tower => named!("key.tower"),
+        Purchase::High => named!("key.high-tower"),
     }
-}
-
-fn many(count: usize, what: &str) -> String {
-    let more = if count == 1 || what == "land" { "" } else { "s" };
-    format!("{count} {what}{more}")
 }
 
 fn news(game: &Match) -> String {
@@ -201,15 +193,18 @@ fn news(game: &Match) -> String {
     for &side in state.sides.iter().filter(|side| **side != PLAYER) {
         let own = || state.tiles.iter().filter(|tile| tile.side == Some(side));
         let units = own().filter(|tile| tile.unit.is_some()).count();
-        let units = many(units, "unit");
-        parts.push(format!("{}: {} land, {units}", name(side), own().count()));
+        parts.push(word!("said.rival", side = whose(side), land = own().count(), units = units));
     }
     if let Some(lost) = lost::open(game) {
-        let counts = [("unit", lost.units.len()), ("land", lost.land.len()), ("base", lost.bases.len())];
-        let counts = counts.iter().filter(|(_, count)| *count > 0);
-        parts.extend(counts.map(|(what, count)| format!("lost {}", many(*count, what))));
+        let (units, land, bases) = (lost.units.len(), lost.land.len(), lost.bases.len());
+        let counts = [
+            (units, word!("said.lost-units", units = units)),
+            (land, word!("said.lost-land", land = land)),
+            (bases, word!("said.lost-bases", bases = bases)),
+        ];
+        parts.extend(counts.into_iter().filter(|(count, _)| *count > 0).map(|(_, words)| words));
     }
-    parts.join(". ")
+    words::said(&parts)
 }
 
 fn goal(game: &Match) -> String {
@@ -223,17 +218,17 @@ fn goal(game: &Match) -> String {
             let held = answers.forecast.state.streak[PLAYER as usize].min(turns);
             let rival =
                 state.tiles.iter().filter(|tile| tile.side.is_some_and(|side| side != PLAYER)).count();
-            let turns = if turns > 1 { format!(", held {held} of {turns} turns") } else { String::new() };
             if percent == 100 && rival > 0 {
-                format!("Goal: take the last {rival} land of the rival")
+                word!("said.goal-last", land = rival)
             } else {
-                format!("Goal: {own} of {wanted} land{turns}")
+                word!("said.goal-land", own = own, wanted = wanted, held = held, turns = turns)
             }
         }
-        Goal::Ore(wanted) => format!("Goal: {wanted} ore more in one turn"),
-        Goal::Energy(wanted) => format!("Goal: {wanted} energy more in one turn"),
+        Goal::Ore(wanted) => word!("said.goal-ore", wanted = wanted),
+        Goal::Energy(wanted) => word!("said.goal-energy", wanted = wanted),
     };
-    if answers.forecast.wins { format!("{goal}. You can win") } else { goal }
+    let can_win = if answers.forecast.wins { word!("said.can-win") } else { "" };
+    words::said(&[goal, can_win.into()])
 }
 
 /// Four sides on the largest planet, all in one colour: they are told apart without it.
@@ -271,7 +266,7 @@ pub(crate) const SCENES: &[Scene] = &[("sides", || {
     }
     let mut state = String::from("planet 6\nsides red yellow green blue\nland");
     taken.iter().for_each(|(at, _)| state += &format!(" {at}"));
-    for (side, name) in Side::ALL.map(name).iter().enumerate() {
+    for (side, name) in ["red", "yellow", "green", "blue"].iter().enumerate() {
         let own: Vec<_> = taken.iter().filter(|(_, whose)| *whose == side).map(|(at, _)| at).collect();
         state += &format!("\n{name}");
         own.iter().for_each(|at| state += &format!(" {at}"));

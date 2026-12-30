@@ -2,19 +2,188 @@
 # How a line looks, how a word is counted, how a language is added: docs/words.md.
 
 # How parts follow each other: 1 unit, 12 tiles and 1 base.
-list.more: {list}, {next}
+list.commas: {text}, {next}
 list.last: {list} and {last}
-# Two sentences, one behind the other.
+# Two sentences on a plate, one behind the other.
 list.sentences: {text} {next}
+# Two things only a screen reader says. They have no full stop of their own.
+list.said: {text}. {next}
 
-# The sides, as a name at the start of a sentence. In the place {side} of other texts.
+# The sides as names, where a sentence starts. In the place {side}.
 side.red: Red
 side.yellow: Yellow
 side.green: Green
 side.blue: Blue
+# The sides in the middle of a sentence or a list.
+whose.red: red
+whose.yellow: yellow
+whose.green: green
+whose.blue: blue
 
-# Keys. A word has room for about 10 letters.
+# What stands on a tile, in the middle of a sentence. In the place {thing}. A screen reader also says it alone.
+thing.land: land
+thing.spires: spires
+thing.base: base
+thing.panels: panels
+thing.drill: drill
+thing.tower: tower
+thing.high-tower: high tower
+thing.unit: unit
+
+# KEYS. A word has room for about 10 letters.
 key.end: End turn
+# What can be bought.
+key.unit: Unit
+key.rank-up: Rank up
+key.panels: Panels
+key.drill: Drill
+key.tower: Tower
+key.high-tower: High tower
+
+# PLATE above the keys: a name, and under it what is good to know, three rows of about 30 letters.
+# Names of things and units.
+name.unit: Unit
+name.rank: Rank {rank}
+name.their-rank: {side}, rank {rank}
+name.base: Base
+name.panels: Panels
+name.drill: Drill
+name.tower: Tower
+name.high-tower: High tower
+# Land, or what stands on it: nobody's, or a rival's.
+name.free: Free {thing}
+name.theirs: {side} {thing}
+
+# What a unit can enter, as the list {what} in the lines below: Takes land, spires and panels.
+takes.land: land
+takes.spires: spires
+takes.panels: panels
+takes.rank-1: rank 1
+takes.drills: drills
+takes.bases: bases
+takes.all: everything
+takes.all-but-high: all but a high tower
+
+# An own unit is chosen.
+unit.takes: Takes {what}.
+unit.tower-stops: A tower stops it.
+unit.eats: Eats 2 energy and 1 ore.
+unit.raising: Raising is its move.
+unit.raised: Raising was its move. It acts again next turn.
+unit.done: Done for this turn.
+
+# The finger is on a key that buys something. "It" is the unit after it was raised.
+buy.rank-2: It takes {what}.
+buy.rank-3: Takes {what}, and eats 1 ore a turn.
+buy.panels: Build panels. They give 2 energy a turn.
+buy.drill: Build drills. They turn 3 energy into {ore} ore.
+buy.tower: Stops rank 1 and 2, on its tile and beside it.
+buy.high-tower: Raise a tower. It stops all, while you have energy.
+
+# Something of a rival or free land is chosen: which of your units can take it. {thing}: what it is.
+taken.any: Any unit takes it.
+taken.any thing=panels: Any unit takes them.
+taken.any thing=base: Any unit takes it, and a quarter of its ore.
+taken.rank: Rank {rank} takes it.
+taken.rank thing=panels: Rank {rank} takes them.
+taken.rank thing=base: Rank {rank} takes it, and a quarter of its ore.
+taken.only: Only rank {rank} takes it.
+taken.only thing=panels: Only rank {rank} takes them.
+taken.only thing=base: Only rank {rank} takes it, and a quarter of its ore.
+taken.none-here: Only rank {rank} takes it. You have none here.
+taken.none-here thing=panels: Only rank {rank} takes them. You have none here.
+taken.never: Nobody takes it while the high tower has energy.
+taken.never thing=panels: Nobody takes them while the high tower has energy.
+# Your units that could take it, but not now. {units}: how many.
+yours.done: Yours are done for this turn.
+yours.done units=1: Yours is done for this turn.
+yours.far: Yours are too far away.
+yours.far units=1: Yours is too far away.
+
+# Water, wild rock, own land.
+water.name: Water
+water.text: Nobody walks here.
+water.crossing: Crossing steps over one tile.
+spires.name: Spires
+spires.text: Give nothing and spread. Walk in to clear them.
+land.name: Empty land
+land.gives: Gives 1 energy a turn.
+land.walk: Your units walk here.
+land.tower: A tower guards land beside it.
+
+# Own things.
+base.gives-both: Gives 1 ore and 1 energy a turn.
+base.gives-ore: Gives 1 ore a turn.
+base.seat: The seat of your land.
+base.units: Units come from here.
+base.new-unit: On your land it can still move. On new land it has moved.
+panels.text: Give 2 energy a turn.
+drill.text: Turns 3 energy into {ore} ore a turn.
+tower.text: Stops rank 1 and 2, here and beside it.
+high-tower.text: Stops all, here and beside it. Needs {energy} energy a turn.
+again.name: Move again
+again.text: A unit moves once more for {energy} energy.
+
+# Why a tap did nothing.
+far.name: Too far
+far.text: A unit walks through your land, then one step out.
+guarded.name: Guarded
+guarded.tower: A tower stands beside it.
+guarded.high-tower: A high tower stands beside it.
+guarded.needs: Needs rank {rank}.
+guarded.never: Nobody gets in while it has energy.
+missed.name: Not there
+missed.text: Nothing was bought.
+dear.name: Too dear
+dear.ore: Costs {price} ore, you have {ore}.
+dear.energy: Costs {price} energy, you have {energy}.
+
+# News of the match.
+turn.theirs: They move now.
+climbs.name: Prices climb
+climbs.text: The next {thing} costs {price} ore. Each one you have adds 1.
+climbs.text thing=panels: The next {thing} cost {price} ore. Each one you have adds 1.
+starves.name: Too little energy
+starves.text units=one: {units} unit goes dark at the end of this turn.
+starves.text: {units} units go dark at the end of this turn.
+wins.name: {side} wins in {turns} turns
+wins.name turns=1: {side} wins next turn
+wins.text: Take more land than they can take back.
+# The same moment, in the talk of a level: Blue wins in 2 turns.
+wins.when: in {turns} turns
+wins.when turns=1: next turn
+can-win.name: You can win
+can-win.text: Win now, or play on until the whole planet is yours.
+hold.name: Enough land
+hold.text turns=one: Hold it for {turns} more turn, then you win.
+hold.text: Hold it for {turns} more turns, then you win.
+hold.more turns=one: {turns} more turn
+hold.more: {turns} more turns
+cut.name: Your land is cut
+cut.text: Each part has its own base and store. Join them.
+rival.lost-base: {side} lost a base
+rival.lost-base-text: Good: some of their ore is yours. They found a new one.
+rival.cut: {side} is cut in two
+rival.cut-energy: 1 ore more for them. Good if their units starve there.
+rival.cut-ore: Bad for you: the new base gives them 1 ore more.
+rival.lost-units units=one: {side} lost {units} unit
+rival.lost-units: {side} lost {units} units
+rival.lost-units-text: Cut off, with no room for a base.
+
+# What wins: on the plate, and on the pause in two rows.
+goal.name: Goal
+goal.hold: Hold {wanted} of {land} tiles for {turns} turns.
+goal.hold turns=1: Hold {wanted} of {land} tiles.
+goal.you-hold: You hold {own}.
+goal.ore: Make {wanted} ore a turn.
+goal.you-make-ore: You make {ore}.
+goal.energy: Make {wanted} energy a turn.
+goal.you-make-energy: You make {energy}.
+# All land has to be yours. {tiles}: how many the rivals still have.
+goal.take-all: Take every tile of {side}.
+goal.take-all-others: Take every tile of the others.
+goal.left: {tiles} are left.
+goal.left tiles=1: {tiles} is left.
 
 # The plate at the start of a turn, when rivals took something. Under the name first what is gone, then who took it,
 # then what else happened: "1 unit and 2 tiles. Blue's rank 2 took them."
@@ -43,3 +212,59 @@ lost.cut-some: {units} units were cut off, with no room for a base.
 lost.dark count=1: It had no energy.
 lost.dark: They had no energy.
 lost.dark-some: {units} had no energy.
+
+# A tile that a rival took since your last turn is chosen: what stood there. {rank}: of his unit, {lost}: of yours.
+since.took: {side}'s rank {rank} took your {thing}.
+since.took-unit: {side}'s rank {rank} took your rank {lost}.
+since.took-both: {side}'s rank {rank} took your rank {lost} and {thing}.
+# The same while his unit still stands there and has its name on the plate.
+since.it-took: It took your {thing}.
+since.it-took-unit: It took your rank {lost}.
+since.it-took-both: It took your rank {lost} and {thing}.
+since.base: Your base fell. A new one stands here.
+since.dark: Your unit had no energy.
+since.cut-off: Your unit was cut off, with no room for a base.
+since.land: It was yours a turn ago.
+
+# SCREEN READER. Never seen, only heard, for people who play without seeing. Room for as much as is needed.
+# A tile: what stands there, whose it is, what can be done. "unit, rank 1, can move", "base, blue, can be taken".
+said.unit: unit, rank {rank}
+said.free: free
+said.yours: yours
+said.chosen: chosen
+said.can-move: can move
+said.can-build: can build
+said.goes-dark: goes dark
+said.can-be-taken: can be taken
+said.lost: lost
+said.no-energy: without energy
+said.takes-energy: takes 1 energy
+said.joins: joins your land
+said.guarded: guarded
+said.guarded-rank-2: guarded, needs rank 2
+said.guarded-rank-3: guarded, needs rank 3
+said.guarded-never: guarded, nobody gets in
+said.needs-rank-2: needs rank 2
+said.needs-rank-3: needs rank 3
+# {thing}: one of the keys that buy something.
+said.price: {thing} {ore} ore
+said.choose: choose a tile
+said.choose-for: {thing}: choose a tile
+# The match: "Turn 4. blue: 12 land, 3 units. lost 1 unit".
+said.turn: Turn {turn}
+said.turn-of: Turn of {side}
+said.rival units=one: {side}: {land} land, {units} unit
+said.rival: {side}: {land} land, {units} units
+said.lost-units units=one: lost {units} unit
+said.lost-units: lost {units} units
+said.lost-land: lost {land} land
+said.lost-bases bases=one: lost {bases} base
+said.lost-bases: lost {bases} bases
+said.goal-last: Goal: take the last {land} land of the rival
+said.goal-land: Goal: {own} of {wanted} land, held {held} of {turns} turns
+said.goal-land turns=1: Goal: {own} of {wanted} land
+said.goal-ore: Goal: {wanted} ore more in one turn
+said.goal-energy: Goal: {wanted} energy more in one turn
+said.can-win: You can win
+# A skill that a rival has learnt.
+said.has-it: {side} has it

@@ -4,13 +4,13 @@ use kit::column;
 use kit::key::{self as cap, Form, Key as Cap, State as Look, Touch};
 use kit::plate::Told;
 use kit::{Picture, motion};
-use rules::{Goal, Level, campaign};
+use rules::{Level, campaign};
 
 use super::Play;
-use super::hand::Hand;
 use super::hud::Zones;
+use super::line;
 use super::stage::Room;
-use crate::match_::{Match, PLAYER, find};
+use crate::match_::{Match, find};
 use crate::place::{Frame, Go, Main, Place, Row, Shared, places};
 use crate::save::Settings;
 use crate::scenes::Scene;
@@ -84,19 +84,7 @@ fn level(shared: &Shared) -> Option<&Level> {
 
 /// What wins this match, and in a row of its own how much of it the player has.
 fn goal(game: &Match) -> String {
-    let state = game.state();
-    let comes = || Hand::default().view(game).comes();
-    match state.goal {
-        Goal::Land { percent, turns } => {
-            let land = state.tiles.iter().filter(|tile| tile.land).count();
-            let own = state.tiles.iter().filter(|tile| tile.side == Some(PLAYER)).count();
-            let wanted = (percent as usize * land).div_ceil(100);
-            let long = if turns > 1 { format!(" for {turns} turns") } else { String::new() };
-            format!("Hold {wanted} of {land} tiles{long}.|You hold {own}.")
-        }
-        Goal::Ore(wanted) => format!("Make {wanted} ore a turn.|You make {}.", comes().ore),
-        Goal::Energy(wanted) => format!("Make {wanted} energy a turn.|You make {}.", comes().energy),
-    }
+    line::wins(game).join("|")
 }
 
 impl Pause {
