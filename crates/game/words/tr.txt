@@ -2,9 +2,13 @@
 #
 # The words for things. One word for one thing:
 #   base üs            panels panel        drill matkap       tower kule         high tower yüksek kule
-#   spires dikit       unit birim          rank rütbe         ore cevher         energy enerji
+#   spires sivri kaya  unit birim          rank rütbe         ore cevher         energy enerji
 #   skill beceri       coin jeton          realm, land toprak turn tur           tile karo
 #   move yürümek, hamle raise yükseltmek   goes dark söner    guard korumak      sharp çetin       hard zor
+#   harvest taş kırma: stone, not crops     again: yine (the planet), yine yürü (the skill)
+#   eat, feed: yer, doyurur (units), besler (drills): the pictures of the game stay
+#
+# Names: Çember, Kukuleta, Makine, Memur, Hanımefendi, Komutan. The galaxies are the rocks: tr-story.txt.
 #
 # The player is "sen". Officers, the lady and the commander say "siz", and are called so.
 # A rank is written as a number with a full stop: the ending then follows "rütbe", never the number.
@@ -31,7 +35,7 @@ whose.blue: mavi
 
 # What stands on a tile.
 thing.land: toprak
-thing.spires: dikitler
+thing.spires: sivri kayalar
 thing.base: üs
 thing.panels: panel
 thing.drill: matkap
@@ -128,9 +132,9 @@ name.free: Sahipsiz {thing}
 name.free thing=high-tower: Boş yüksek kule
 name.theirs: {side} {thing}
 
-# The list {what} below, right before "alır": toprak, dikit ve panel alır.
+# The list {what} below, right before "alır": toprak, sivri kaya ve panel alır.
 takes.land: toprak
-takes.spires: dikit
+takes.spires: sivri kaya
 takes.panels: panel
 takes.rank-1: 1. rütbe
 takes.drills: matkap
@@ -172,7 +176,7 @@ yours.far units=1: Seninki çok uzakta.
 water.name: Su
 water.text: Burada kimse yürüyemez.
 water.crossing: Geçiş, bir karo suyu aşar.
-spires.name: Dikitler
+spires.name: Sivri kayalar
 spires.text: Bir şey vermez, yayılır. Üstüne yürü, temizle.
 land.name: Boş toprak
 land.gives: Turda 1 enerji verir.
@@ -262,11 +266,11 @@ lost.dark-some: {units} birimin enerjisi yoktu.
 
 # A tile that a rival took since your last turn. The thing stands last, so it needs no ending.
 since.took: {side}, {rank}. rütbeyle senden aldı: {thing}.
-since.took-unit: {side}, {rank}. rütbeyle senin {lost}. rütbeni aldı.
-since.took-both: {side}, {rank}. rütbeyle senden aldı: {lost}. rütbe ve {thing}.
+since.took-unit: {side}, {rank}. rütbeyle senin {lost}. rütbe birimini aldı.
+since.took-both: {side}, {rank}. rütbeyle senden aldı: {lost}. rütbe birim ve {thing}.
 since.it-took: Senden aldı: {thing}.
-since.it-took-unit: Senin {lost}. rütbeni aldı.
-since.it-took-both: Senden aldı: {lost}. rütbe ve {thing}.
+since.it-took-unit: Senin {lost}. rütbe birimini aldı.
+since.it-took-both: Senden aldı: {lost}. rütbe birim ve {thing}.
 since.base: Üssün düştü. Burada yenisi duruyor.
 since.dark: Biriminin enerjisi yoktu.
 since.cut-off: Biriminin bağlantısı kesildi, üs için yer yoktu.
@@ -289,7 +293,7 @@ lesson.panels: Turda 2 enerji verir. Boş toprağa bir panel kur.
 lesson.drill: Turda 3 enerjiyi 2 cevhere çevirir. Boş toprağa bir tane kur.
 lesson.tower: Burada ve yanında 1. ve 2. rütbeyi içeri sokmaz.
 lesson.high-tower: Bir kuleyi yükselt. Herkesi durdurur, turda 3 enerji yer.
-lesson.harvest: Dikitler 2 cevher eder. Oraya bir birim gönder.
+lesson.harvest: Sivri kayalar 2 cevher eder. Oraya bir birim gönder.
 lesson.crossing: Birimler bir karo suyu aşar. Karşı kıyıyı dene.
 lesson.again: Hamlesi biten birim 3 enerjiyle bir kez daha yürür.
 lesson.deep-drill: Matkapların 2 yerine 3 cevher verir. Turu bitir.
@@ -302,7 +306,7 @@ skill.panels: Panel
 skill.crossing: Geçiş
 skill.again: Yine yürü
 skill.drill: Matkap
-skill.harvest: Hasat
+skill.harvest: Taş kırma
 skill.deep-drill: Derin matkap
 skill.tower: Kule
 skill.high-tower: Yüksek kule
@@ -312,7 +316,7 @@ skill-text.panels: Panel kur. Turda 2 enerji verir.
 skill-text.crossing: Birimler bir karo suyu aşar.
 skill-text.again: Bir birim 3 enerjiyle bir kez daha yürür.
 skill-text.drill: Matkap kur. 3 enerjiyi 2 cevhere çevirir.
-skill-text.harvest: Temizlenen dikitler 2 cevher verir.
+skill-text.harvest: Temizlenen sivri kayalar 2 cevher verir.
 skill-text.deep-drill: Her matkap 2 yerine 3 cevher verir.
 skill-text.tower: Kendi karosunda ve yanında 1. ve 2. rütbeyi durdurur.
 skill-text.high-tower: Bir kuleyi yükselt. Enerjin varken herkesi durdurur.
@@ -332,7 +336,7 @@ gift-text.rivals-3: Serbest oyunda üçüncü bir rakip.
 gift-text.sharp: Serbest oyunda en çetin rakipler.
 
 # THE END of a match
-end.name: {planet}|{side} oldu
+end.name: {planet}:|{side} kazandı
 end.name side=red: {planet}|senin oldu
 end.turns: Tur
 end.units-lost: Kayıp birim
