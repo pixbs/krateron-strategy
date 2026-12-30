@@ -108,6 +108,12 @@ key.speed-2: Speed 2
 key.speed-3: Speed 3
 # To the list of languages, below the sign with letters. It is the title of that list too: one word. Room: 59 pixels.
 key.language: Language
+# How often the figures of the story talk, below a speech bubble: once, or at every visit to a planet. The plural of a
+# talk between several. Room: 59 pixels, 2 rows.
+key.talks: Talks
+# Only heard: the same key, when they come once, and when they come at every visit.
+said.talks-once: Talks once
+said.talks-every: Talks at every visit
 # To the privacy policy, in the settings, below a shield. A short word that is true, `Data` does too. Room: 47 pixels.
 key.privacy: Privacy
 # Only heard: the same key, a link that opens the page in the browser. The usual name of such a page.

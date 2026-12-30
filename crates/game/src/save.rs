@@ -19,6 +19,8 @@ pub struct Save {
     pub settings: Settings,
     /// What the ring has said already, by its word, and the lessons that were done.
     pub heard: BTreeSet<String>,
+    /// The same for the match that runs, from its start. None: it began before 1.3.1, `heard` alone counts.
+    pub told: Option<BTreeSet<String>>,
     /// The words of the last talk, and its language, until a command is given: in another one it is said once more.
     pub said: Option<(String, Vec<String>)>,
     /// By `Level::id`: the best score, and the best one played hard.
@@ -64,11 +66,13 @@ pub struct Settings {
     pub rival: u8,
     /// None: that of the system.
     pub language: Option<&'static str>,
+    /// Each match tells all of its planet again.
+    pub retold: bool,
 }
 
 impl Default for Settings {
     fn default() -> Self {
-        Self { sound: true, music: true, motion: None, rival: 1, language: None }
+        Self { sound: true, music: true, motion: None, rival: 1, language: None, retold: false }
     }
 }
 
@@ -78,6 +82,7 @@ impl Default for Save {
         Self {
             settings: Settings::default(),
             heard: BTreeSet::new(),
+            told: None,
             said: None,
             best: BTreeMap::new(),
             hard: BTreeMap::new(),
@@ -130,12 +135,14 @@ impl Save {
                 ("language", _) => {
                     save.settings.language = languages().find(|language| *language == value);
                 }
+                ("talks", _) => save.settings.retold = value == "every",
                 ("free", _) => {
                     let known = value.parse().ok().and_then(Free::of);
                     save.free = known.unwrap_or(save.free);
                 }
                 ("found", _) => found = Some(value),
                 ("heard", _) => save.heard = value.split_whitespace().map(String::from).collect(),
+                ("told", _) => save.told = Some(value.split_whitespace().map(String::from).collect()),
                 ("said", _) => {
                     let mut words = value.split_whitespace().map(String::from);
                     save.said = words.next().map(|language| (language, words.collect()));
@@ -207,9 +214,16 @@ impl Save {
     pub fn speaks(&mut self, language: &str) -> bool {
         let said = self.said.take_if(|(said, _)| said != language);
         if let Some((_, words)) = &said {
-            self.heard.retain(|word| !words.contains(word));
+            for list in [&mut self.heard].into_iter().chain(&mut self.told) {
+                list.retain(|word| !words.contains(word));
+            }
         }
         said.is_some()
+    }
+
+    /// What the match that runs has told, if it tells all of its planet again.
+    pub fn retold(&self) -> Option<&BTreeSet<String>> {
+        self.told.as_ref().filter(|_| self.settings.retold)
     }
 
     fn close(&mut self, key: &str, head: &str, lines: &[&str], levels: &[Level], rules: u32) {
@@ -475,6 +489,7 @@ impl fmt::Display for Save {
         writeln!(f, "motion {}", self.settings.motion.map_or("system", word))?;
         writeln!(f, "rival {}", self.settings.rival)?;
         writeln!(f, "language {}", self.settings.language.unwrap_or("system"))?;
+        writeln!(f, "talks {}", if self.settings.retold { "every" } else { "once" })?;
         writeln!(f, "free {}", self.free.number())?;
         writeln!(f, "rules 11")?;
         writeln!(f, "map 2")?;
@@ -483,6 +498,9 @@ impl fmt::Display for Save {
         }
         if !self.heard.is_empty() {
             writeln!(f, "heard{}", self.heard.iter().map(|word| format!(" {word}")).collect::<String>())?;
+        }
+        if let Some(told) = &self.told {
+            writeln!(f, "told{}", told.iter().map(|word| format!(" {word}")).collect::<String>())?;
         }
         if let Some((language, words)) = &self.said {
             writeln!(f, "said {language} {}", words.join(" "))?;

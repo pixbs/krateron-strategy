@@ -79,6 +79,9 @@ key.motion: 動畫
 key.speed-1: 速度1
 key.speed-2: 速度2
 key.speed-3: 速度3
+key.talks: 對話
+said.talks-once: 對話，只說一次
+said.talks-every: 對話，每次都說
 key.privacy: 隱私權
 pause.privacy: 隱私權政策
 key.settings: 設定

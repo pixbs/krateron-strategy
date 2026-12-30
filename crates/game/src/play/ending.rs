@@ -419,8 +419,8 @@ struct Brought {
     coins: [u32; 2],
     /// The galaxies that opened.
     opens: Vec<&'static str>,
-    /// It was not won before.
-    first: bool,
+    /// The end of its story is told.
+    tells: bool,
     /// A hard win still gives a coin.
     coin: bool,
 }
@@ -460,13 +460,14 @@ impl Ending {
             return Some(Self::lost(&level, game, winner));
         }
         let (state, own) = (game.state().clone(), game.scenery().looks[PLAYER as usize].buildings);
-        let (first, before) = (!shared.save.has_played(&level), open(shared));
+        let tells = !shared.save.has_played(&level) || shared.save.retold().is_some();
+        let before = open(shared);
         let win = shared.save.win(&level)?;
         let brought = Brought {
             own,
             coins: [shared.save.coins(), shared.save.all_coins()],
             opens: open(shared).into_iter().filter(|title| !before.contains(title)).collect(),
-            first,
+            tells,
             coin: !shared.save.hard.contains_key(&level.id),
         };
         shared.output.save = Some(shared.save.to_string());
@@ -482,7 +483,7 @@ impl Ending {
         items.extend((level.id >= FREE).then_some(Item::Other));
         items.push(if win.gives == Some("end") { Item::Title } else { Item::Map });
         let says =
-            if brought.first { story::pages(level, "win", brought.own, Vec::new()) } else { Vec::new() };
+            if brought.tells { story::pages(level, "win", brought.own, Vec::new()) } else { Vec::new() };
         let mut new = Self { hard, items, says, ..Self::new(level, PLAYER, state) };
         let Score { turns, units, bases } = win.score;
         let Some(par) = level.par else {
@@ -1016,7 +1017,7 @@ fn detunata(hard: bool, coins: u32, gives: Option<&'static str>, opens: Vec<&'st
     // As the hard one says it: it has no harder one.
     let good = Level { hard: good.hard.filter(|_| !hard), says: Vec::new(), ..good };
     let brought =
-        Brought { coins: [9, 46], opens, first: gives.is_some(), coin: !hard, ..Brought::default() };
+        Brought { coins: [9, 46], opens, tells: gives.is_some(), coin: !hard, ..Brought::default() };
     Ending::won(&good, state, Win { score, coins, gives }, hard, brought)
 }
 
@@ -1047,7 +1048,7 @@ fn idle(level: &Level) -> Match {
 fn quick(level: &Level, gives: Option<&'static str>) -> Ending {
     let coins = if gives.is_some() { level.coins } else { 0 };
     let win = Win { score: Score::new(level.par, 14, 3, 0), coins, gives };
-    let brought = Brought { coins: [40, 46], first: gives.is_some(), coin: true, ..Brought::default() };
+    let brought = Brought { coins: [40, 46], tells: gives.is_some(), coin: true, ..Brought::default() };
     Ending::won(level, level.first.clone(), win, false, brought)
 }
 
@@ -1226,6 +1227,8 @@ mod tests {
             [say("win", Figure::Machine), say("win", Figure::Ring), say("win", Figure::Hood)]
         );
         assert!(words(PLAYER).is_empty());
+        shared.save.settings.retold = true;
+        assert_eq!(ended(&mut shared, &level, false, PLAYER).says.len(), 3);
     }
 
     #[test]
@@ -1377,7 +1380,7 @@ mod tests {
                 own: Race::Basalt,
                 coins: [40, 46],
                 opens: vec![long, long],
-                first: true,
+                tells: true,
                 coin: true,
             };
             let win = Win { score, coins: 2, gives };
