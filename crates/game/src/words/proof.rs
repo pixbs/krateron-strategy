@@ -14,7 +14,7 @@ const CARD: i32 = 222;
 /// What was found, each with its file and line.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct Proof {
-    /// Lines that are still shown in English.
+    /// English lines that the language lacks, each with the file it belongs in.
     pub missing: Vec<String>,
     pub wrong: Vec<String>,
 }
@@ -43,7 +43,10 @@ fn look(language: &str, files: &[(&str, &str)]) -> Proof {
     for (file, number, line) in &english {
         if !known.contains(&line.name) {
             known.push(line.name);
-            proof.missing.push(format!("{file}.txt:{number}: `{}` is missing: {}", line.name, line.text));
+            let lacks = file.replacen("en", language, 1);
+            proof
+                .missing
+                .push(format!("{lacks}.txt: `{}` is missing. {file}.txt:{number}: {}", line.name, line.text));
         }
     }
     let of = |name| english.iter().map(|(.., line)| line).filter(move |line| line.name == name);
@@ -179,7 +182,11 @@ mod tests {
             );
         }
         assert_eq!(proof.wrong.len(), told.len(), "{:#?}", proof.wrong);
-        assert!(proof.missing.iter().any(|line| line.ends_with("`planet.31` is missing: First steps")));
+        let lacks = |line: &String| {
+            line.starts_with("de-story.txt: `planet.31` is missing. en-story.txt:")
+                && line.ends_with(": First steps")
+        };
+        assert!(proof.missing.iter().any(lacks));
         assert!(!proof.missing.iter().any(|line| line.contains("`key.end`")));
         // The forms of a counted word, by the rules of the language.
         let forms = look("uk", &[("uk", "lost.units units=one: {units} a\nlost.units: {units} b")]).wrong;
@@ -196,18 +203,20 @@ mod tests {
         assert!(wrong(1).is_empty() && wrong(2).is_empty());
     }
 
-    /// A line that is missing is no fault here: a new one is shown in English until somebody writes it.
     #[test]
-    fn nothing_is_wrong_in_any_language() {
-        for language in languages() {
-            assert_eq!(prove(language).wrong, Vec::<String>::new());
-        }
-        assert_eq!(prove("en"), Proof::default());
+    fn every_language_is_whole_and_nothing_is_wrong() {
+        let proofs = languages().map(prove);
+        let faults: Vec<_> = proofs.flat_map(|proof| [proof.missing, proof.wrong].concat()).collect();
+        assert!(
+            faults.is_empty(),
+            "\nin crates/game/words:\n{}\nWrite a missing line in every language now, in the same pull request: docs/words.md, \"A new line\"",
+            faults.join("\n")
+        );
     }
 
     #[test]
     #[ignore = "the end of a milestone"]
-    fn every_language_is_whole_and_opens_every_scene() {
+    fn every_language_opens_every_scene() {
         let screen = |width, height, density| Screen { width, height, density, covered: [0.0; 4] };
         let screens = [screen(780, 1688, 2.0), screen(1640, 2360, 2.0), screen(1440, 900, 1.0)];
         let all: Vec<_> = languages().collect();
@@ -215,7 +224,6 @@ mod tests {
             std::thread::scope(|scope| {
                 for language in some {
                     scope.spawn(move || {
-                        assert_eq!(prove(language), Proof::default(), "{language}");
                         speak(language);
                         for (scene, screen) in
                             scenes().into_iter().flat_map(|scene| screens.map(|screen| (scene, screen)))

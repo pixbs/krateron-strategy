@@ -22,10 +22,11 @@ Once for each clone: `git config core.hooksPath .githooks`.
 7. Above about 800 hand-written lines: stop, merge what stands on its own, go on in a second pull request.
 8. `main` is red: that comes before everything else. Mend it or revert.
 9. A part, a shared change or a mend of `main` gets a small issue of its own first (`gh issue create`, same milestone), and its pull request closes that one. Only the last part closes the big issue.
+10. A feature with words comes in all languages, in the same pull request: `docs/words.md`, "A new line". Its issue says so, and has `crates/game/words/*.txt` and the four files of characters, `crates/kit/sprites/letters-{ja,ko,zh-Hans,zh-Hant}.txt`, under "Files". So two of those never run at the same time.
 
 ## Versions
 
-- One milestone is one version and is called so: number, then name. Every issue stands in the version it ships with. "Later" is no version: an issue leaves it before work on it starts. `conventions` enforces it.
+- One milestone is one version and is called so: number, then name. One that raises only the last number is called by its number alone, such as `1.3.1`. Every issue stands in the version it ships with. "Later" is no version: an issue leaves it before work on it starts. `conventions` enforces it.
 - `main` carries the next version, in `Cargo.toml` only. `ci` is red when that version has a tag. The build number is the count of commits, nobody types it.
 - The middle number goes up for a milestone, and that version gets a name. The last one goes up for a mend of what is released, without a name. The first one only when the owner says so.
 - The owner picks the name and says when to release.
