@@ -440,6 +440,16 @@ Seven songs, one at a time, without an end: `crates/game/src/music.rs`. The game
 - A tap changes it at once, on this screen too. Back leads to the settings, from there to the pause, and the match goes on as it was.
 - No talk is lost: what is said right then begins again in the new language. So does what was heard or skipped, until a command is given.
 
+## A new start
+
+For a second round, or for somebody else on the same device. The key Start anew in the settings.
+
+- The first question says what goes, in the numbers of this player: planets, coins that can be spent, skills, the match that runs. What is 0 is not named.
+- The second one has a key that is held for 3 seconds. Let go, moved off it, turned the phone or left the game before that: it is empty again and nothing has happened. Enter is held the same way.
+- A screen reader cannot hold a key: pressed there it leads to a third question, Yes or Back. In its list Back takes the place of the key that was pressed.
+- Gone: all that was won, found, bought and heard, the match, free play. The settings stay. Then it is the first start: the title, and by itself the first planet with its first talk.
+- There is no copy, and no way back.
+
 ## The guide
 
 In the pause, and from the map. One page for each thing: a small real scene that moves, a name, two or three lines. Picture: [phone](interface/guide-phone.png), [desktop](interface/guide-desktop.png). A page is there from the moment its thing was met. Behind them stands one for each skill that was found: its scene, its name and the line of the planet that gives it.

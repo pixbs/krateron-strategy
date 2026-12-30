@@ -95,6 +95,25 @@ key.settings: Опции
 settings.picture: Звук и картинка
 settings.words: Слова
 settings.about: Об игре
+settings.game: Игра
+key.anew: Начать заново
+key.yes: Да
+key.hold: Держать
+anew.name: Начать игру заново?
+anew.gone: Пропадёт навсегда: {all}.
+anew.planets planets=one: {planets} планета
+anew.planets planets=few: {planets} планеты
+anew.planets: {planets} планет
+anew.coins coins=one: {coins} монета
+anew.coins coins=few: {coins} монеты
+anew.coins: {coins} монет
+anew.skills skills=one: {skills} навык
+anew.skills skills=few: {skills} навыка
+anew.skills: {skills} навыков
+anew.match: партия на планете {planet}
+anew.hold: Держи 3 секунды
+anew.then: Всё станет как при первом запуске. Отменить это нельзя.
+anew.sure: Точно?
 language.name: Русский
 language.system: Язык системы
 
