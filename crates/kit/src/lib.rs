@@ -8,6 +8,7 @@ pub mod key;
 pub mod motion;
 mod picture;
 pub mod plate;
+mod script;
 pub mod shape;
 pub mod sprite;
 pub mod store;

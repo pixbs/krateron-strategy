@@ -106,7 +106,7 @@ impl Sprite {
 }
 
 /// The sprites of a file, or what is wrong with it and on which line.
-fn parse(file: &'static str) -> Result<Vec<Sprite>, String> {
+pub(crate) fn parse(file: &'static str) -> Result<Vec<Sprite>, String> {
     let wrong = |at: usize, what: &str| format!("line {}: {what}", at + 1);
     let mut lines = file.lines().enumerate();
     let mut sprites: Vec<Sprite> = Vec::new();

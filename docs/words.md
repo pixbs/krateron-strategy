@@ -102,7 +102,8 @@ The region does not count: `es-MX` is `es`, `pt-PT` is `pt`. But Chinese has two
 1. Copy `en.txt` to its letters, `de.txt` or `zh-Hans.txt`, and `en-story.txt` to `de-story.txt`. Translate the texts, add or take away lines with cases.
 2. Counts it in another way than English? One line in `form`, `crates/game/src/words/read.rs`.
 3. Name it on both phones, sorted: in the two files above. Portuguese is `pt-BR` there.
-4. `cargo x words de` until it says `whole`. Then look: `cargo x look all phone de`, tablet and desktop too.
-5. `cargo x check`.
+4. Japanese, Korean, Chinese: `python3 art/source/letters/characters.py` takes the characters that the words use, `docs/letters.md`. Another such language needs a line in it and in `crates/kit/src/script.rs`.
+5. `cargo x words de` until it says `whole`. Then look: `cargo x look all phone de`, tablet and desktop too.
+6. `cargo x check`.
 
 How much room there is shows a made-up language, a third wider than English, before any translation is there: `cargo x look <scene> <screen> long`. It is made from `en.txt` by `crates/game/src/words/long.rs`, and no player ever gets it. All tests of the layout run in it too, the quick ones in every language, the long ones in every language with `cargo x check long`.

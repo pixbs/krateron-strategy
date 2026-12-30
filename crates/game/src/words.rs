@@ -7,6 +7,8 @@ mod read;
 use std::cell::Cell;
 use std::sync::{LazyLock, OnceLock};
 
+use kit::text;
+
 /// The words with this name, in the language of the game. What the text needs is given with its place:
 /// `word!("key.end")`, `word!("lost.units", units = 3)`. A name that no file has, or a place that is not given,
 /// does not build.
@@ -200,6 +202,12 @@ thread_local! {
     static NOW: Cell<Option<&'static Words>> = const { Cell::new(None) };
 }
 
+/// The letters have the form of the same language.
+fn choose(words: Option<&'static Words>) {
+    NOW.set(words);
+    text::speak(now().language);
+}
+
 fn now() -> &'static Words {
     NOW.get().unwrap_or_else(english)
 }
@@ -222,7 +230,7 @@ fn known(wanted: &str) -> String {
 pub fn speak(wanted: &str) -> bool {
     let words = wanted.split(',').find_map(|one| read(&known(one))).unwrap_or_else(english);
     let before = now().language;
-    NOW.set(Some(words));
+    choose(Some(words));
     before != words.language
 }
 
@@ -243,7 +251,7 @@ pub fn speak_long() {
         let file: &str = Box::leak(file.into_boxed_str());
         Words::new("long", [file])
     });
-    NOW.set(Some(&LONG));
+    choose(Some(&LONG));
 }
 
 /// A test of the layout: in English, and in the language that is a third wider.
@@ -252,7 +260,7 @@ pub(crate) fn in_widest(test: impl Fn()) {
     test();
     speak_long();
     test();
-    NOW.set(None);
+    choose(None);
 }
 
 /// The same in all languages of the game too. For quick ones, and at the end of a milestone.
@@ -264,7 +272,7 @@ pub(crate) fn in_each(test: impl Fn()) {
         speak(language);
         test();
     }
-    NOW.set(None);
+    choose(None);
 }
 
 /// For [`word!`].

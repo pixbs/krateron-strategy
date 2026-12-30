@@ -27,6 +27,7 @@ pub fn build() -> Outcome {
         }
     }
     copy(root().join("shell/android/src/main/res/drawable-xxxhdpi/icon.png"), "icon.png")?;
+    copy(root().join("LICENSE-LETTERS"), "letters-licence.txt")?;
     fs::write(dist.join("share.png"), share()?).map_err(|why| why.to_string())?;
     fs::write(dist.join("version.txt"), version()?).map_err(|why| why.to_string())?;
     // A preview, all that GitHub builds without a tag, has no service worker, so that nobody looks at an old build.
@@ -57,8 +58,10 @@ fn share() -> Result<Vec<u8>, String> {
 fn stamp(dist: &Path, worker: &Path) -> std::io::Result<()> {
     let mut names = Vec::new();
     list(dist, "", &mut names)?;
-    // The game never asks for these two, and a new commit alone is no new game.
-    names.retain(|name| !["sw.js", "share.png", "version.txt"].contains(&name.as_str()));
+    // The game never asks for these, and a new commit alone is no new game.
+    names.retain(|name| {
+        !["sw.js", "share.png", "version.txt", "letters-licence.txt"].contains(&name.as_str())
+    });
     names.sort();
     let mut sum = DefaultHasher::new();
     let script = fs::read_to_string(worker)?;

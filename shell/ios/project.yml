@@ -20,6 +20,8 @@ targets:
       - Krateron
       - path: ../sounds
         buildPhase: resources
+      - path: ../../LICENSE-LETTERS
+        buildPhase: resources
     info:
       path: Info.plist # not in build: xcodebuild keeps one of its own there
       properties:

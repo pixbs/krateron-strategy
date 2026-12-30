@@ -36,6 +36,8 @@ fn all<'a>(files: &'a [(&str, &'a str)]) -> impl Iterator<Item = (&'a str, usize
 fn look(language: &str, files: &[(&str, &str)]) -> Proof {
     let (_, english) = LANGUAGES.iter().find(|(name, _)| *name == "en").expect("the build has read it");
     let (english, lines): (Vec<_>, Vec<_>) = (all(english).collect(), all(files).collect());
+    // Its characters, and how wide they are.
+    let before = text::speak(language);
     let mut proof = Proof::default();
     let mut known: Vec<&str> = lines.iter().map(|(.., line)| line.name).collect();
     for (file, number, line) in &english {
@@ -48,8 +50,8 @@ fn look(language: &str, files: &[(&str, &str)]) -> Proof {
     let offered = NAMES.iter().map(|(name, _)| (*name, of(*name).flat_map(Line::offers).collect()));
     let offered: Vec<(&str, Vec<&str>)> = offered.collect();
     let offered: Vec<_> = offered.iter().map(|(name, places)| (*name, places.as_slice())).collect();
-    for (file, text) in files {
-        let wrong = match read::read(text) {
+    for (file, words) in files {
+        let wrong = match read::read(words) {
             Ok(lines) => read::check(language, &lines, &offered),
             Err(why) => vec![why],
         };
@@ -62,6 +64,7 @@ fn look(language: &str, files: &[(&str, &str)]) -> Proof {
         wrong.sort_by_key(|(number, _)| *number);
         proof.wrong.extend(wrong.into_iter().map(|(number, why)| format!("{file}.txt:{number}: {why}")));
     }
+    text::speak(before);
     proof
 }
 
