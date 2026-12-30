@@ -1,9 +1,9 @@
 //! Free play: a planet from size, rivals, how sharp they are, and the number that holds all of it. What it shares
 //! with the map stands here too.
 
-use kit::key::{Form, Key as Cap, State, Touch};
+use kit::key::{ALONE, Form, Key as Cap, State, Touch};
 use kit::plate::Told;
-use kit::{Picture, Tone, motion};
+use kit::{Picture, Tone, motion, text};
 use planet::Frame as Space;
 use planet::build::world::{Race, Races};
 use rules::{Free, Level, Random, planets};
@@ -231,13 +231,14 @@ impl Setup {
     /// The main keys, the star last if there is one, and those above them.
     fn keys(&self) -> [Vec<(Item, Cap<'static>)>; 2] {
         let main = |sign, word| Cap { sign, word, ..Cap::default() };
+        let alone = |sign, word| Cap { room: ALONE, ..main(sign, word) };
         let figure = |value: u32| FIGURES[value as usize];
         let Some(typed) = &self.typed else {
             let Free { size, rivals, sharp, .. } = self.free;
             return [
                 vec![
-                    (Item::Map, main("map", word!("key.map"))),
-                    (Item::Number, main("next", word!("key.find"))),
+                    (Item::Map, alone("map", word!("key.map"))),
+                    (Item::Number, alone("next", word!("key.find"))),
                     (Item::Play, Cap { form: Form::Star, state: State::Next, ..main("", word!("key.play")) }),
                 ],
                 vec![
@@ -252,9 +253,9 @@ impl Setup {
             let state = if self.takes(typed, digit) { State::Ready } else { State::Dear };
             (Item::Digit(digit), Cap { state, form: Form::Thing, ..main(figure(digit), "") })
         };
-        let undo = (!typed.is_empty()).then_some((Item::Undo, main("undo", word!("key.undo"))));
+        let undo = (!typed.is_empty()).then_some((Item::Undo, alone("undo", word!("key.undo"))));
         [
-            [(Item::Back, main("back", word!("key.back")))].into_iter().chain(undo).collect(),
+            [(Item::Back, alone("back", word!("key.back")))].into_iter().chain(undo).collect(),
             (1..10).chain([0]).map(digit).collect(),
         ]
     }
@@ -263,7 +264,8 @@ impl Setup {
     fn laid(&self, zones: &Zones) -> Laid {
         let ([main, row], name, words) = (self.keys(), self.name(), self.words());
         let told = Told { name: &name, words: &words, ..Told::default() };
-        let mut all = places(zones, Main::Outside(3), Row::Comb(4), &told);
+        let wide = row.iter().map(|(_, key)| text::width(key.word, false)).max().unwrap_or(0);
+        let mut all = places(zones, Main::Outside(3), Row::Comb(4, wide), &told);
         if self.typed.is_some() {
             all.row = digits(zones);
             let [x, y, wide, high] = all.plate;

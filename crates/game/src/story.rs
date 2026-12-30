@@ -26,6 +26,11 @@ pub(crate) fn galaxy(galaxy: &Galaxy) -> &'static str {
     words::seen(&format!("galaxy.{}", galaxy.id)).unwrap_or_default()
 }
 
+/// One line by its name in the file, for the scenes.
+pub(crate) fn line(name: &str) -> &'static str {
+    words::seen(name).expect("the story has it")
+}
+
 /// What a level is called. A free planet has only its number.
 pub fn name(level: &Level) -> String {
     Free::of(level.id).map_or_else(|| planet(level.id).into(), free::title)

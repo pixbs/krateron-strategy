@@ -63,30 +63,40 @@ impl Told<'_> {
         })
     }
 
+    /// The rows of the name on a plate of this width, how wide they are, and what the numbers behind them take.
+    fn names(&self, width: i32) -> (Vec<&str>, i32, i32) {
+        let changes: i32 = self.changes().map(|(.., wide)| wide + 4).sum();
+        let changes = if changes > 0 { AFTER + changes - 4 } else { 0 };
+        let rows = text::split(self.name, width - 2 * FREE - changes, false);
+        let wide = rows.iter().map(|row| text::width(row, false)).max().unwrap_or(0);
+        (rows, wide, changes)
+    }
+
     /// Width and height of its plate: as wide as its words, and no wider than `most`.
     pub fn size(&self, most: i32) -> [i32; 2] {
-        let mut wide = text::width(self.name, false);
-        let changes: i32 = self.changes().map(|(.., wide)| wide + 4).sum();
-        wide += if changes > 0 { AFTER + changes - 4 } else { 0 };
+        let (names, wide, changes) = self.names(most);
+        let mut wide = wide + changes;
         if !self.words.is_empty() {
             wide = wide.max(text::widest(self.words, most - 2 * FREE));
         }
         let width = (wide + 2 * FREE).min(most);
-        [width, height(self.words, width)]
+        [width, height(self.words, width) + (names.len() as i32 - 1) * text::line_height(false)]
     }
 
     pub fn draw(&self, picture: &mut Picture, place: Place) {
         let [x, y, width, _] = place;
         bare(picture, place);
         let (x, y) = (x + FREE, y + FREE);
-        text::line(picture, self.name, x, y, false, Tone::Night);
-        let mut left = x + text::width(self.name, false) + AFTER;
+        let (names, wide, _) = self.names(width);
+        text::first(picture, &names, usize::MAX, [x, y, text::line_height(false)], false, Tone::Night);
+        let mut left = x + wide + AFTER;
         for (number, sign, wide) in self.changes() {
             text::line(picture, &number, left, y, false, Tone::Night);
             sign.draw(picture, left + wide - sign.width, y + 4 - sign.height / 2, Paint::default());
             left += wide + 4;
         }
-        text::words(picture, self.words, x, y + text::line_height(false), width - 2 * FREE, Tone::Shade);
+        let below = y + names.len() as i32 * text::line_height(false);
+        text::words(picture, self.words, x, below, width - 2 * FREE, Tone::Shade);
     }
 }
 
@@ -103,5 +113,9 @@ mod tests {
         let [wide, three] =
             told("Gives 2 ore a turn, and costs 3 energy as long as it stands there.").size(128);
         assert!(wide <= 128 && three > one);
+        let long =
+            Told { name: "The panels of the other side", changes: &[(-3, "energy")], ..Told::default() };
+        let [wide, high] = long.size(128);
+        assert!(wide <= 128 && high == 33 + 2 * text::line_height(false), "{wide} {high}");
     }
 }

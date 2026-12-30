@@ -48,6 +48,9 @@ pub struct Key<'a> {
     /// A sign in one tone, by its name in `signs.txt`, or a figure from 0 to 9.
     pub sign: &'a str,
     pub word: &'a str,
+    /// So wide the word of a hexagon may be if nothing stands beside it, up to the edge of the screen. A wider one has
+    /// two rows. 0: as wide as its place.
+    pub room: i32,
     pub form: Form,
     pub state: State,
     pub touch: Touch,
@@ -66,6 +69,10 @@ const LETTERS: i32 = 9;
 const LETTERS_BIG: i32 = 18;
 /// What stands below the hexagon of [`Form::Beside`]: a gap, its word, the tails of the letters.
 pub const BELOW: i32 = 14;
+/// The [`Key::room`] of a hexagon that stands alone beside the star.
+pub const ALONE: i32 = 80;
+/// From the word of a hexagon to its second row, where it is too wide for one.
+pub const SECOND: i32 = 12;
 /// From this height of its place on a star is as on a phone, below it is smaller.
 const TALL: i32 = 56;
 /// From this radius on signs are big.
@@ -73,6 +80,11 @@ const LARGE: i32 = 22;
 
 /// Between the word of a star and the key beside it, or the edge of the screen.
 const FREE: i32 = 6;
+
+/// How wide a word can be in a hexagon, under its sign and over its price.
+pub const fn inside(radius: i32) -> i32 {
+    2 * radius * 5 / 6
+}
 
 impl Key<'_> {
     /// The place decides the size: a hexagon is as high as it, a star stands at its lower edge.
@@ -96,7 +108,11 @@ impl Key<'_> {
                     self.hexagon(picture, [x, y + high / 2], high / 2)
                 });
                 let ink = picture.ink()[usize::from(self.state == State::Dear)];
-                self.name(picture, [x, y + high + 3], false, ink);
+                let edge = 2 * x.min(picture.width as i32 - x) - 4;
+                let (first, second) = text::broken(self.word, width.max(self.room.min(edge)), false);
+                for (row, word) in (0..).zip([Some(first), second].into_iter().flatten()) {
+                    name(picture, word, [x, y + high + 3 + row * SECOND], false, ink);
+                }
             }
             _ => {
                 let around = [x - height / 2, y, height, height];
@@ -124,7 +140,8 @@ impl Key<'_> {
         let x = (x + width / 2).min(most);
         let slot = low - if tall { LETTERS_BIG } else { LETTERS };
         let word = if tall && !big { slot + 5 } else { slot };
-        self.name(picture, [x, word], big, picture.ink()[0]);
+        let ink = picture.ink()[0];
+        name(picture, self.word, [x, word], big, ink);
         let next = self.state == State::Next;
         let radius = match self.side {
             _ if next => 17.0 + motion::beat(self.ms),
@@ -140,22 +157,6 @@ impl Key<'_> {
         }
         let tone = self.side.map_or(Tone::Snow, Tone::side);
         shape::star(picture, [x, y], radius * there, false, tone);
-    }
-
-    /// The word on the sky, with a line of the sky around it where it lies over something else. Dark letters turn white
-    /// over the dark parts of a planet.
-    fn name(&self, picture: &mut Picture, [x, y]: [i32; 2], big: bool, ink: Tone) {
-        let wide = text::width(self.word, big);
-        let under = (y..y + text::line_height(big))
-            .flat_map(|row| (x - wide / 2..x + wide / 2).map(move |column| [column, row]))
-            .filter_map(|[column, row]| picture.at(column, row));
-        let lost = under.filter(|tone| [Tone::Night, Tone::Dusk].contains(tone)).count() as i32;
-        let turns = !picture.is_dark() && 5 * lost > wide * text::line_height(big);
-        let (ink, edge) = if turns { (Tone::Snow, Tone::Night) } else { (ink, picture.sky) };
-        for (u, v) in [(-1, 0), (1, 0), (0, -1), (0, 1)] {
-            text::centred(picture, self.word, x + u, y + v, big, edge);
-        }
-        text::centred(picture, self.word, x, y, big, ink);
     }
 
     fn hexagon(&self, picture: &mut Picture, [x, y]: [i32; 2], radius: i32) {
@@ -185,7 +186,7 @@ impl Key<'_> {
             _ => return self.sign(picture, [x, y], radius >= LARGE, ink),
         };
         // A long name takes a line more.
-        let (first, second) = text::broken(self.word, 2 * radius * 5 / 6, false);
+        let (first, second) = text::broken(self.word, inside(radius), false);
         let up = if second.is_some() { 8 } else { 0 };
         self.sign(picture, [x, y - 14 - up], false, ink);
         text::centred(picture, first, x, y - 4 - up, false, ink);
@@ -224,6 +225,22 @@ impl Key<'_> {
         text::line(picture, number, left, y, false, ink);
         sign.draw(picture, left + wide, y - 2, paint);
     }
+}
+
+/// The word on the sky, with a line of the sky around it where it lies over something else. Dark letters turn white
+/// over the dark parts of a planet.
+fn name(picture: &mut Picture, word: &str, [x, y]: [i32; 2], big: bool, ink: Tone) {
+    let wide = text::width(word, big);
+    let under = (y..y + text::line_height(big))
+        .flat_map(|row| (x - wide / 2..x + wide / 2).map(move |column| [column, row]))
+        .filter_map(|[column, row]| picture.at(column, row));
+    let lost = under.filter(|tone| [Tone::Night, Tone::Dusk].contains(tone)).count() as i32;
+    let turns = !picture.is_dark() && 5 * lost > wide * text::line_height(big);
+    let (ink, edge) = if turns { (Tone::Snow, Tone::Night) } else { (ink, picture.sky) };
+    for (u, v) in [(-1, 0), (1, 0), (0, -1), (0, 1)] {
+        text::centred(picture, word, x + u, y + v, big, edge);
+    }
+    text::centred(picture, word, x, y, big, ink);
 }
 
 fn sprite(sheet: Sheet, name: &str) -> &'static Sprite {

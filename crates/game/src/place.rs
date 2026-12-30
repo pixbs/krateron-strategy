@@ -180,8 +180,8 @@ pub(crate) enum Row {
     Things(i32),
     /// So many things that can be bought, `Form::Price`.
     Buys(i32),
-    /// So many hexagons with their word, `Form::Beside`: settings, figures.
-    Comb(i32),
+    /// So many hexagons with their word, `Form::Beside`: settings, figures. The widest word is so wide.
+    Comb(i32, i32),
 }
 
 /// So many things have a place in a row, lying and upright.
@@ -256,7 +256,7 @@ pub(crate) fn places(zones: &Zones, main: Main, row: Row, told: &Told) -> Places
             };
             (0..count).map(place).collect()
         }
-        Row::Comb(count) => {
+        Row::Comb(count, wide) => {
             // Lying in pairs above the star, or where keys stand there at their left.
             let across = match () {
                 () if upright && count > 4 => (count + 1) / 2,
@@ -266,18 +266,24 @@ pub(crate) fn places(zones: &Zones, main: Main, row: Row, told: &Told) -> Places
                 () => 2,
             };
             let lines = (count + across - 1) / across;
-            let step = 56.min((width - 14) / across);
+            // First more room for a long word, then a second row.
+            let step = 56.max(wide + 4).min((width - 14) / across);
+            let second = if wide > step - 2 { key::SECOND } else { 0 };
             let place = |i| {
                 let (line, at) = (i / across, i % across);
                 let far = aside(at, across.min(count - line * across), step);
                 if upright {
-                    return named(width / 2 + far, low - 140 - (lines - 1 - line) * 66, step);
+                    return named(
+                        width / 2 + far,
+                        low - 140 - second - (lines - 1 - line) * (66 + second),
+                        step,
+                    );
                 }
                 let (x, y) = match keys.len() {
-                    1 => ((width - 54).min(width - 1 - across * 28), low - 106),
+                    1 => ((width - 54).min(width - 1 - across * step / 2), low - 106),
                     _ => (width - 104 - across * step / 2, low - 44),
                 };
-                named(x + far, y - (lines - 1 - line) * 54, step)
+                named(x + far, y - second - (lines - 1 - line) * (54 + second), step)
             };
             (0..count).map(place).collect()
         }
@@ -292,9 +298,12 @@ pub(crate) fn places(zones: &Zones, main: Main, row: Row, told: &Told) -> Places
         [12, height - 12.max(zones.bottom) - high, wide, high]
     } else {
         // Beside the keys, where they leave it no room above them.
-        let [wide, high] = told.size(142);
         let all = || row.iter().chain(&keys);
-        let is_free = all().all(|[_, y, ..]| 12 + high <= *y);
+        let free = |high: i32| all().all(|[_, y, ..]| 12 + high <= *y);
+        // More words make it wider before it stands beside the keys.
+        let sizes = [142, 160, 178, 196].map(|most| told.size(most));
+        let [wide, high] = sizes.into_iter().find(|[_, high]| free(*high)).unwrap_or(sizes[0]);
+        let is_free = free(high);
         let right = if is_free { width - 34 } else { all().map(|[x, ..]| x - 8).min().unwrap_or(width) };
         [right - wide, 8, wide, high]
     };
@@ -375,7 +384,7 @@ mod tests {
             let told = Told { name: "You can win", words: long, ..Told::default() };
             let rows = (1..=9).map(Row::Things).chain((1..=3).map(Row::Buys)).chain([Row::None]);
             let combs = [Main::Match(1), Main::Outside(1), Main::Outside(3)].into_iter();
-            let combs = combs.flat_map(|main| [4, 6, 7].map(|count| (main, Row::Comb(count))));
+            let combs = combs.flat_map(|main| [4, 6, 7].map(|count| (main, Row::Comb(count, 0))));
             for (main, row) in [Main::Match(2), Main::Match(1)]
                 .into_iter()
                 .flat_map(|main| rows.clone().map(move |row| (main, row)))

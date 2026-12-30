@@ -4,6 +4,8 @@
 
 mod ball;
 mod controls;
+#[cfg(test)]
+mod crowd;
 mod free;
 mod guide;
 mod map;
@@ -34,9 +36,10 @@ pub use screen::Screen;
 pub use sound::Sound;
 pub use story::name;
 pub use words::proof::{Proof, prove};
-pub use words::{about, languages, speak};
+pub use words::{about, languages, speak, speak_long};
 
 use kit::character::Who;
+use kit::text::BREAK;
 use place::{Go, Place, Shared};
 use rules::Level;
 
@@ -291,7 +294,8 @@ impl Game {
     }
 
     pub fn controls(&self) -> Vec<Control> {
-        self.place.controls(&self.shared)
+        let whole = |control: Control| Control { name: control.name.replace(BREAK, ""), ..control };
+        self.place.controls(&self.shared).into_iter().map(whole).collect()
     }
 
     /// Whether [`Key::Back`] does something here. If not, the back gesture of a phone leaves the app.
@@ -302,7 +306,7 @@ impl Game {
     /// What a screen reader says of this moment, one thing a line: first what has the focus of the keys. A line
     /// that is another one than before is news.
     pub fn said(&self) -> String {
-        self.place.said(&self.shared).join("\n")
+        self.place.said(&self.shared).join("\n").replace(BREAK, "")
     }
 }
 

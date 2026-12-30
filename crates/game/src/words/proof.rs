@@ -83,7 +83,7 @@ fn faults(line: &Line, english: &[&Line]) -> Vec<String> {
         .map(|(i, part)| if i % 2 == 0 { part } else { "00" })
         .collect();
     let mut strange: Vec<char> =
-        text.chars().filter(|letter| *letter != '|' && !text::has(*letter)).collect();
+        text.chars().filter(|letter| !['|', text::BREAK].contains(letter) && !text::has(*letter)).collect();
     strange.sort_unstable();
     strange.dedup();
     if !strange.is_empty() {
@@ -91,10 +91,17 @@ fn faults(line: &Line, english: &[&Line]) -> Vec<String> {
     }
     let rows: Vec<&str> = text.split('|').collect();
     let is_card = line.name.ends_with(".card");
-    let room = if is_card { Some(CARD) } else { first.room() };
-    for row in rows.iter().filter(|row| room.is_some_and(|room| text::width(row, false) > room)) {
-        let (wide, room) = (text::width(row, false), room.unwrap_or_default());
-        wrong.push(format!("is {wide} pixels wide, there is room for {room}: {row}"));
+    let (room, most) = if is_card { (CARD, 1) } else { first.room().unwrap_or((i32::MAX, 1)) };
+    for row in &rows {
+        // Where there is a second row it breaks.
+        let broken = if most > 1 { text::split(row, room, false) } else { vec![*row] };
+        for row in broken.iter().filter(|row| text::width(row, false) > room) {
+            let wide = text::width(row, false);
+            wrong.push(format!("is {wide} pixels wide, there is room for {room}: {row}"));
+        }
+        if broken.len() > most {
+            wrong.push(format!("needs {} rows of {room} pixels, there are {most}: {row}", broken.len()));
+        }
     }
     if is_card && rows.len() > ROWS {
         wrong.push(format!("has {} rows, there is room for {ROWS}", rows.len()));
@@ -110,6 +117,15 @@ fn faults(line: &Line, english: &[&Line]) -> Vec<String> {
 mod tests {
     use super::*;
     use crate::{Game, Input, Screen, languages, scenes, speak};
+
+    #[test]
+    fn a_word_breaks_only_where_there_is_a_second_row() {
+        let told = |line: &str| look("de", &[("de", line)]).wrong.concat();
+        assert_eq!(told("key.high-tower: Hoch~turm"), "");
+        assert!(told("key.high-tower: Verteidigungsturm").contains("room for 53"));
+        assert!(told("key.high-tower: Der sehr hohe alte Turm").contains("needs 3 rows"));
+        assert!(told("key.end: Diesen Zug nun beenden").contains("room for 92"));
+    }
 
     #[test]
     fn a_language_is_told_each_kind_of_fault_with_its_line() {

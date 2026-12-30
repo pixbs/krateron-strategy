@@ -3,7 +3,7 @@
 
 use kit::bar::Bar;
 use kit::column::{Place, finger, signed};
-use kit::key::{Form, Key, State as Look, Touch as Held};
+use kit::key::{ALONE, Form, Key, State as Look, Touch as Held};
 use kit::motion::Flaps;
 use kit::plate::Told;
 use kit::sprite::{Paint, Sheet, Sprite};
@@ -722,7 +722,7 @@ impl Hud {
             let (ms, done) = (if self.still { 0.0 } else { self.now }, view.done(&self.flies));
             let side = (stand.press == Press::Faster).then_some(view.game.state().side as u8);
             let (word, state) = (&stand.word, look);
-            let key = Key { sign, word, form, state, touch, side, done, ms, freed };
+            let key = Key { sign, word, room: ALONE, form, state, touch, side, done, ms, freed };
             let aside = self.shaken.filter(|(press, _)| *press == stand.press);
             let place = [x + aside.map_or(0, |(_, ms)| motion::shake(ms)), y, width, height];
             let ms = self.flaps.ms(number(i, &keys), self.now);
@@ -734,7 +734,10 @@ impl Hud {
     fn draw_win(&self, picture: &mut Picture, [x, y, width, height]: Place, larger: i32) {
         let up = if self.still { 0.0 } else { (self.now * 0.0017).sin() * 2.0 };
         let (x, y) = (x + width / 2, y + height / 2 + up.round() as i32);
-        let radius = f64::from(width / 2 - 4 + larger);
+        // A long word makes the star larger: its lower corners lie in the round part of it.
+        let word = f64::from(text::width(word!("key.win"), false)) / 2.0;
+        let least = (word.hypot(16.0) / shape::DEEP).min(37.0);
+        let radius = f64::from(width / 2 - 4).max(least) + f64::from(larger);
         shape::burst(picture, [x, y], radius, [Tone::Snow, Tone::Night]);
         let flag = sprite(Sheet::SignsBig, "win");
         let ink = Paint { ink: Some(Tone::Night), ..Paint::default() };

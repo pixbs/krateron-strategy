@@ -1,7 +1,7 @@
 //! The skills: a constellation of four chains, and a plate that shows what the one in hand does. It covers the planet.
 
 use kit::column;
-use kit::key::{Form, Key as Cap, State as Next, Touch};
+use kit::key::{ALONE, Form, Key as Cap, SECOND, State as Next, Touch};
 use kit::plate::{self, Told};
 use kit::sprite::{Paint, Sheet};
 use kit::{Picture, Tone, bar, motion, shape, text};
@@ -183,6 +183,8 @@ struct Plan {
     /// The middle of the first skills, and from one skill of a chain to the next.
     low: i32,
     tier: i32,
+    /// From the middle of the lowest hexagons to the end of their names.
+    end: i32,
     /// Left, top and width of the plate, and the edge it never reaches.
     plate: [i32; 3],
     floor: i32,
@@ -193,15 +195,41 @@ struct Plan {
     learn: column::Place,
 }
 
+/// The left edge of the first chain, from one chain to the next, and the edge that names stay away from.
+type Columns = [i32; 3];
+
+fn middle(skill: Skill, [left, apart, _]: Columns) -> i32 {
+    let (chain, tier) = skill.place();
+    left + apart * (2 * chain as i32 + 1) / 2 + ASIDE[tier]
+}
+
+/// The name below its hexagon, in two rows where it comes too near to the one beside it or to an edge.
+fn named(skill: Skill, columns: Columns) -> (&'static str, Option<&'static str>) {
+    let [_, apart, edge] = columns;
+    let wide = |skill| text::width(name(skill).text, false);
+    let (chain, tier) = skill.place();
+    let beside = |other: &Skill| other.place().1 == tier && other.place().0.abs_diff(chain) == 1;
+    let mut beside = Skill::ALL.into_iter().filter(beside);
+    let near = beside.any(|other| (wide(skill) + wide(other) + 1) / 2 + 4 > apart);
+    let x = middle(skill, columns);
+    let near = near || wide(skill) / 2 + 2 > x.min(edge - x);
+    text::broken(name(skill).text, if near { apart - 4 } else { i32::MAX }, false)
+}
+
 impl Plan {
     fn new(zones: &Zones) -> Self {
         let Zones { width, height, upright, .. } = *zones;
         let main = places(zones, Main::Outside(2), Row::None, &Told::default()).main;
         let (back, learn) = (main[0], main[1]);
+        let end = |columns: Columns| {
+            let mut low = Skill::ALL.into_iter().filter(|skill| skill.place().1 == 0);
+            END + if low.any(|skill| named(skill, columns).1.is_some()) { SECOND } else { 0 }
+        };
         if !upright {
             let (aside, lower) = ((width - 484).max(0) / 3, (height - 300).max(0) / 2);
-            let low = (height - 52 - lower).min(height - zones.bottom - END - 4);
             let left = 252 + aside;
+            let end = end([12 + aside, 58, left]);
+            let low = (height - 52 - lower).min(height - zones.bottom - end - 4);
             // Beside the keys, or above them where that is too narrow for words.
             let beside = learn[0] - 2 - left;
             let is_free = beside >= 110;
@@ -211,6 +239,7 @@ impl Plan {
                 apart: 58,
                 low,
                 tier: ((low - 30) / 2).min(82),
+                end,
                 plate: [left, 34 + lower, wide],
                 floor: if is_free { height - 8.max(zones.bottom) } else { back[1] - 4 },
                 scene: [wide - 2 * FRAME, 92],
@@ -219,47 +248,68 @@ impl Plan {
                 learn,
             };
         }
-        let floor = learn[1] - 4;
-        let mut plan = Self {
-            left: 12,
-            apart: (width - 24) / 4,
-            low: 0,
-            tier: 0,
-            plate: [12, 0, width - 24],
-            floor,
-            scene: [if zones.low() { 68 } else { 96 }, 76],
-            upright,
-            back,
-            learn,
+        let upper = |scene: i32, floor: i32| {
+            let mut plan = Self {
+                left: 12,
+                apart: (width - 24) / 4,
+                low: 0,
+                tier: 0,
+                end: end([12, (width - 24) / 4, width]),
+                plate: [12, 0, width - 24],
+                floor,
+                scene: [scene, 76],
+                upright,
+                back,
+                learn,
+            };
+            // The tree never moves, whatever is learnt: the plate has room for the longest words.
+            let most = |skill: Skill| {
+                let ends = [skill.before().map(closed), missing(skill)].into_iter().flatten();
+                let ends = ends.map(|words| text::rows(&words, plan.room())).max().unwrap_or(0);
+                plan.tall(text::rows(line(skill), plan.room()) + ends.max(2))
+            };
+            let most = Skill::ALL.into_iter().map(most).max().unwrap_or(0);
+            // What is left on a high screen stands half above and half below.
+            let first = zones.top + RADIUS + LARGER + 1;
+            let free = floor - most - plan.end - 5 - first;
+            plan.tier = (free / 2).min(72);
+            let rest = (free - 2 * plan.tier).max(0);
+            plan.low = first + 2 * plan.tier + rest / 2;
+            plan.plate[1] = plan.low + plan.end + 5 + (rest / 4).min(6);
+            plan
         };
-        // The tree never moves, whatever is learnt: the plate has room for the longest words.
-        let most = |skill: Skill| {
-            let ends = [skill.before().map(closed), missing(skill)].into_iter().flatten();
-            let ends = ends.map(|words| text::rows(&words, plan.room())).max().unwrap_or(0);
-            plan.tall(text::rows(line(skill), plan.room()) + ends.max(2))
+        let first = upper(if zones.low() { 68 } else { 96 }, learn[1] - 4);
+        // Where long words leave the names too little room the scene is smaller, and then there is none.
+        let fits = |plan: &Self| {
+            let [below, step] = plan.rows();
+            let long = Skill::ALL.into_iter().any(|skill| named(skill, plan.columns()).1.is_some());
+            plan.tier >= LETTERS + RADIUS + if long { below + step } else { NAME }
         };
-        let most = Skill::ALL.into_iter().map(most).max().unwrap_or(0);
-        // What is left on a high screen stands half above and half below.
-        let first = zones.top + RADIUS + LARGER + 1;
-        let free = floor - most - END - 5 - first;
-        plan.tier = (free / 2).min(72);
-        let rest = (free - 2 * plan.tier).max(0);
-        plan.low = first + 2 * plan.tier + rest / 2;
-        plan.plate[1] = plan.low + END + 5 + (rest / 4).min(6);
-        plan
+        let less = [44, 0].into_iter().map(|scene| upper(scene, learn[1]));
+        [first].into_iter().chain(less).find(fits).unwrap_or_else(|| upper(0, learn[1]))
     }
 
     /// The middle of a hexagon.
     fn spot(&self, skill: Skill) -> [i32; 2] {
-        let (chain, tier) = skill.place();
-        let x = self.left + self.apart * (2 * chain as i32 + 1) / 2 + ASIDE[tier];
-        [x, self.low - tier as i32 * self.tier]
+        let (_, tier) = skill.place();
+        [middle(skill, self.columns()), self.low - tier as i32 * self.tier]
+    }
+
+    /// Upright names go nearly up to the edge of the screen, lying up to the plate.
+    fn columns(&self) -> Columns {
+        let [left, _, wide] = self.plate;
+        [self.left, self.apart, if self.upright { left + wide + 10 } else { left }]
+    }
+
+    /// From the middle of a hexagon to a name of two rows, and from one row to the next. Closer on a low screen.
+    fn rows(&self) -> [i32; 2] {
+        if self.tier < NAME + SECOND + LETTERS + RADIUS { [NAME - 5, SECOND - 1] } else { [NAME, SECOND] }
     }
 
     /// Where a finger hits a skill: with its name, as wide as the chain.
     fn place(&self, skill: Skill) -> column::Place {
         let [x, y] = self.spot(skill);
-        [x - self.apart / 2 + 2, y - RADIUS - 3, self.apart - 4, (RADIUS + 3 + END).min(self.tier)]
+        [x - self.apart / 2 + 2, y - RADIUS - 3, self.apart - 4, (RADIUS + 3 + self.end).min(self.tier)]
     }
 
     /// How wide the words on the plate can be.
@@ -350,7 +400,11 @@ impl Tree {
             self.shown = Some((skill, Shown::skill(skill)));
         }
         let [_, place] = Plan::new(zones).plate(game, skill);
-        let shown = self.shown.as_mut().is_some_and(|(_, shown)| shown.step(seconds, place, still));
+        let shown = self
+            .shown
+            .as_mut()
+            .filter(|_| place[2] > 0)
+            .is_some_and(|(_, shown)| shown.step(seconds, place, still));
         let fresh = shown || moves || self.moves;
         self.moves = moves;
         fresh
@@ -517,7 +571,7 @@ impl Tree {
             self.draw_skill(picture, game, &plan, skill);
         }
         draw_plate(picture, game, &plan, hand);
-        if let Some((_, shown)) = &self.shown {
+        if let Some((_, shown)) = self.shown.as_ref().filter(|_| plan.scene[0] > 0) {
             shown.draw(picture);
         }
         let touch = |spot| match self.held {
@@ -525,7 +579,8 @@ impl Tree {
             None if self.over == Some(spot) => Touch::Over,
             _ => Touch::None,
         };
-        let key = |spot, sign, word| Cap { sign, word, touch: touch(spot), ms, ..Cap::default() };
+        let key =
+            |spot, sign, word| Cap { sign, word, room: ALONE, touch: touch(spot), ms, ..Cap::default() };
         key(Spot::Back, "back", word!("key.back")).appear(picture, plan.back, self.flaps.ms(0, self.ms));
         if state(game, hand) == State::Open {
             let learn =
@@ -567,11 +622,17 @@ impl Tree {
         let paint = Paint { ink: Some(ink), ..Paint::default() };
         sign.draw(picture, x + shaken - sign.width / 2, y - sign.height / 2, paint);
 
-        let (name, top) = (name(skill).text, y + NAME);
-        let wide = text::width(name, false);
+        let (first, second) = named(skill, plan.columns());
+        let (names, [below, step]) = ([Some(first), second].into_iter().flatten(), plan.rows());
+        let top = y + if second.is_some() { below } else { NAME };
+        let wide = names.clone().map(|name| text::width(name, false)).max().unwrap_or(0);
+        let high = LETTERS + if second.is_some() { step } else { 0 };
         // The way ends below the name.
-        picture.fill(x - wide / 2 - 1, top - 2, wide + 2, LETTERS + 4, Tone::Night);
-        text::centred(picture, name, x, top, false, if chosen { Tone::Snow } else { Tone::Glacier });
+        picture.fill(x - wide / 2 - 1, top - 2, wide + 2, high + 4, Tone::Night);
+        for (row, name) in (0..).zip(names) {
+            let tone = if chosen { Tone::Snow } else { Tone::Glacier };
+            text::centred(picture, name, x, top + row * step, false, tone);
+        }
         // A stone for each rival that has it, on the right end of the name.
         let sides = rivals(game, skill);
         let left = x + wide / 2 + 3 - 8 * sides.len() as i32;
@@ -598,7 +659,11 @@ fn draw_head(picture: &mut Picture, game: &Match, zones: &Zones, plan: &Plan) {
     }
     let right = if zones.upright { zones.width - 12 } else { plan.plate[0] - 12 };
     let title = word!("skills.title");
-    text::line(picture, title, right - text::width(title, true), y, true, Tone::Snow);
+    // On a low screen the highest hexagon stands beside it: a long one is written small.
+    let [x, middle] = plan.spot(Skill::Deep);
+    let beside = middle - RADIUS - LARGER < y + LETTERS_BIG;
+    let big = !beside || right - text::width(title, true) > x + RADIUS;
+    text::line(picture, title, right - text::width(title, big), y, big, Tone::Snow);
 }
 
 /// The plate of the one in hand: a scene, its name, what it does, its price, and why it cannot be learnt now.
@@ -842,53 +907,60 @@ mod tests {
     /// Phones, tablets and windows: nothing lies on something else, and the longest words fit on the plate.
     #[test]
     fn all_stands_apart_on_every_screen() {
-        let screens = [
-            (780, 1688, 2.0, 47.0, 34.0),
-            (1170, 2532, 3.0, 47.0, 34.0),
-            (640, 1136, 2.0, 20.0, 0.0),
-            (1640, 2360, 2.0, 24.0, 20.0),
-            (1170, 1490, 2.0, 0.0, 0.0),
-            (520, 740, 2.0, 0.0, 0.0),
-            (2360, 1640, 2.0, 24.0, 20.0),
-            (2532, 1170, 3.0, 0.0, 21.0),
-            (1440, 900, 1.0, 0.0, 0.0),
-            (1920, 1080, 1.0, 0.0, 0.0),
-        ];
-        let game = |more: &str| {
-            let first = hand::land(&format!("{RED}\n{more}\nstore 40 0 0"));
-            Match::start(&Level { first, ..campaign().swap_remove(10) })
-        };
-        let (poor, new) = (game(ALL), game("skills red panels"));
-        for (width, height, density, above, below) in screens {
-            let zones = Zones::new(&Screen { width, height, density, covered: [above, 0.0, below, 0.0] });
-            for game in [&poor, &new] {
-                let plan = Plan::new(&zones);
-                let case = format!("{} x {}, tier {}", zones.width, zones.height, plan.tier);
-                let names = |skill: Skill| {
-                    let half = text::width(name(skill).text, false) / 2;
-                    [plan.spot(skill)[0] - half, plan.spot(skill)[0] + half]
-                };
-                assert!(
-                    names(Skill::Rank2)[0] >= 0 && names(Skill::Harvest)[1] < names(Skill::High)[0],
-                    "{case}"
-                );
-                let end = if zones.upright { zones.width } else { plan.plate[0] };
-                assert!(names(Skill::High)[1] < end, "{case}");
-                assert!(plan.tier >= NAME + LETTERS + RADIUS, "{case}");
-                assert!(plan.spot(Skill::Deep)[1] - RADIUS - LARGER >= zones.top, "{case}");
-                assert!(plan.low + END <= zones.height - zones.bottom, "{case}");
-                for skill in Skill::ALL {
-                    let [[x, y, wide, high], [.., tall]] = plan.plate(game, skill);
+        crate::words::in_each(|| {
+            let screens = [
+                (780, 1688, 2.0, 47.0, 34.0),
+                (1170, 2532, 3.0, 47.0, 34.0),
+                (640, 1136, 2.0, 20.0, 0.0),
+                (1640, 2360, 2.0, 24.0, 20.0),
+                (1170, 1490, 2.0, 0.0, 0.0),
+                (520, 740, 2.0, 0.0, 0.0),
+                (2360, 1640, 2.0, 24.0, 20.0),
+                (2532, 1170, 3.0, 0.0, 21.0),
+                (1440, 900, 1.0, 0.0, 0.0),
+                (1920, 1080, 1.0, 0.0, 0.0),
+            ];
+            let game = |more: &str| {
+                let first = hand::land(&format!("{RED}\n{more}\nstore 40 0 0"));
+                Match::start(&Level { first, ..campaign().swap_remove(10) })
+            };
+            let (poor, new) = (game(ALL), game("skills red panels"));
+            for (width, height, density, above, below) in screens {
+                let zones = Zones::new(&Screen { width, height, density, covered: [above, 0.0, below, 0.0] });
+                for game in [&poor, &new] {
+                    let plan = Plan::new(&zones);
+                    let case = format!("{} x {}, tier {}", zones.width, zones.height, plan.tier);
+                    let names = |skill: Skill| {
+                        let (first, second) = named(skill, plan.columns());
+                        let wide = |name| text::width(name, false);
+                        let half = wide(first).max(second.map_or(0, wide)) / 2;
+                        [plan.spot(skill)[0] - half, plan.spot(skill)[0] + half]
+                    };
                     assert!(
-                        y > if zones.upright { plan.low + END } else { 0 } && tall > 40,
-                        "{case}: {skill}"
+                        names(Skill::Rank2)[0] >= 0 && names(Skill::Harvest)[1] < names(Skill::High)[0],
+                        "{case}"
                     );
-                    let apart = |[left, top, ..]: column::Place| y + high < top || x + wide < left;
-                    assert!([plan.back, plan.learn].into_iter().all(apart), "{case}: {skill}");
-                    assert!(x + wide <= zones.width && y + high <= zones.height, "{case}: {skill}");
+                    let end = if zones.upright { zones.width } else { plan.plate[0] };
+                    assert!(names(Skill::High)[1] < end, "{case}");
+                    let [below, step] = plan.rows();
+                    let long = Skill::ALL.into_iter().any(|skill| named(skill, plan.columns()).1.is_some());
+                    let name = if long { below + step } else { NAME };
+                    assert!(plan.tier >= name + LETTERS + RADIUS, "{case}");
+                    assert!(plan.spot(Skill::Deep)[1] - RADIUS - LARGER >= zones.top, "{case}");
+                    assert!(plan.low + plan.end <= zones.height - zones.bottom, "{case}");
+                    for skill in Skill::ALL {
+                        let [[x, y, wide, high], [.., tall]] = plan.plate(game, skill);
+                        assert!(
+                            y > if zones.upright { plan.low + plan.end } else { 0 } && tall > 40,
+                            "{case}: {skill}"
+                        );
+                        let apart = |[left, top, ..]: column::Place| y + high < top || x + wide < left;
+                        assert!([plan.back, plan.learn].into_iter().all(apart), "{case}: {skill}");
+                        assert!(x + wide <= zones.width && y + high <= zones.height, "{case}: {skill}");
+                    }
                 }
             }
-        }
+        });
     }
 
     /// Who taps End turn twice does not learn.

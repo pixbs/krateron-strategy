@@ -23,6 +23,12 @@ use crate::{Control, Input, Key, Sound};
 
 /// From one row of words to the next.
 const ROW: i32 = 14;
+/// So wide a galaxy may say how it opens, in one row: the next one stands beside it.
+const SAYS: i32 = 74;
+/// A name that would leave the screen has two rows from this width on.
+const NARROW: i32 = 60;
+/// And then a row for each word.
+const LEAST: i32 = 40;
 /// Milliseconds until the light of the place before is gone.
 const DUSK: f64 = 400.;
 /// Pictures a second of planets that turn by themselves: beside their sun, and near.
@@ -219,7 +225,13 @@ impl Plan {
     fn card(&self, zones: &Zones, gift: &Gift, above: i32) -> [i32; 4] {
         let [x, wide, low] = self.card;
         let high = high(gift.line, wide, zones.upright);
-        [x, if zones.upright { low - high } else { (low - high / 2).max(above) }, wide, high]
+        let star = seats(zones)[STAR][1];
+        [
+            x,
+            if zones.upright { low - high } else { (low - high / 2).min(star - 4 - high).max(above) },
+            wide,
+            high,
+        ]
     }
 }
 
@@ -235,27 +247,46 @@ fn seats(zones: &Zones) -> [[i32; 4]; 3] {
     [main[0], main[1], main[2]]
 }
 
+/// Whether two places lie on each other.
+fn meets([a, b, c, d]: [i32; 4], [x, y, w, h]: [i32; 4]) -> bool {
+    a < x + w && x < a + c && b < y + h && y < b + d
+}
+
 /// What a planet or a galaxy says beside it: rows of words, where the first begins, and how wide the widest is.
 struct Label {
     rows: Vec<(String, Tone)>,
     place: [i32; 4],
+    /// From one row to the next.
+    step: i32,
 }
 
 impl Label {
     /// Below `at`, or above it.
     fn new(rows: Vec<(String, Tone)>, [x, y]: [i32; 2], far: i32, above: bool, window: [i32; 4]) -> Self {
+        Self::close(ROW, rows, [x, y], far, above, window)
+    }
+
+    /// The same with its rows so far apart.
+    fn close(
+        step: i32,
+        rows: Vec<(String, Tone)>,
+        [x, y]: [i32; 2],
+        far: i32,
+        above: bool,
+        window: [i32; 4],
+    ) -> Self {
         let wide = rows.iter().map(|(words, _)| text::width(words, false)).max().unwrap_or(0) + 4;
-        let high = ROW * rows.len() as i32 - 2;
+        let high = step * rows.len() as i32 - 2;
         let most = (window[0] + window[2] - wide - 2).max(2);
         let top = if above { y - far - high } else { y + far };
-        Self { rows, place: [(x - wide / 2).clamp(2, most), top, wide, high] }
+        Self { rows, place: [(x - wide / 2).clamp(2, most), top, wide, high], step }
     }
 
     fn draw(&self, picture: &mut Picture) {
         let [x, y, wide, high] = self.place;
         picture.fill(x, y - 1, wide, high + 1, Tone::Night);
         for (i, (words, tone)) in self.rows.iter().enumerate() {
-            text::centred(picture, words, x + wide / 2, y + i as i32 * ROW, false, *tone);
+            text::centred(picture, words, x + wide / 2, y + i as i32 * self.step, false, *tone);
         }
     }
 }
@@ -403,9 +434,17 @@ impl Map {
         if near && zones.upright {
             let plan = Plan::of(zones);
             let [wide, high] = told.size((plan.room + 4).min(zones.width - 28));
-            return Some([plan.column - wide / 2, plan.name + 21, wide, high]);
+            let y = plan.name + 21 - self.risen(zones, high);
+            return Some([plan.column - wide / 2, y, wide, high]);
         }
         Some(places(zones, Main::Outside(3), Row::None, &told).plate)
+    }
+
+    /// How far the name of a closed planet and its plate, so high, stand higher: below them is what the planet gives.
+    fn risen(&self, zones: &Zones, high: i32) -> i32 {
+        let gift = self.worlds[self.hand].level.gives.as_deref().and_then(gift);
+        let plan = Plan::of(zones);
+        gift.map_or(0, |gift| (plan.name + 21 + high + 2 - plan.card(zones, &gift, 0)[1]).max(0))
     }
 
     /// What the planet that is near gives, and its plate.
@@ -441,14 +480,10 @@ impl Map {
 
     /// Where a finger hits it.
     fn place(&self, item: Item, zones: &Zones) -> [i32; 4] {
-        let around = |[x, y]: [i32; 2], far: i32| [x - far, y - far, 2 * far + 1, 2 * far + 1];
-        let space = self.space(zones);
-        let camera = space.stand(self.at, self.time);
         match item {
-            Item::Galaxy(galaxy) => around(space.seen(&camera, space.sun(galaxy)), 14),
-            Item::Planet(planet) => {
-                let at = space.seen(&camera, space.planet(planet, self.time));
-                around(at, space.size(planet) as i32 + 2)
+            Item::Galaxy(_) | Item::Planet(_) => {
+                let space = self.space(zones);
+                self.around(item, &space, &space.stand(self.at, self.time))
             }
             Item::Thing => self.thing(zones).map_or([0; 4], |(_, place)| place),
             Item::Pause => {
@@ -462,6 +497,17 @@ impl Map {
                 key.map_or([0; 4], |(.., seat)| seats(zones)[*seat])
             }
         }
+    }
+
+    /// Where a finger hits a galaxy or a planet.
+    fn around(&self, item: Item, space: &Space, camera: &Camera) -> [i32; 4] {
+        let (at, far) = match item {
+            Item::Planet(planet) => (space.planet(planet, self.time), space.size(planet) as i32 + 2),
+            Item::Galaxy(galaxy) => (space.sun(galaxy), 14),
+            _ => return [0; 4],
+        };
+        let [x, y] = space.seen(camera, at);
+        [x - far, y - far, 2 * far + 1, 2 * far + 1]
     }
 
     fn under(&self, zones: &Zones, spot: (i32, i32)) -> Option<Item> {
@@ -704,36 +750,99 @@ impl Map {
         self.balls[planet].as_ref().map_or(&[], |(_, spots)| spots)
     }
 
-    /// The names beside a sun, or below all suns.
-    fn labels(&self, space: &Space, camera: &Camera, plate: Option<[i32; 4]>) -> Vec<(Item, Label)> {
+    /// The name of a planet beside its sun. `room`: a wider one has two rows. `turned`: on the other side of it.
+    fn planet_label(
+        &self,
+        (space, camera, plate): (&Space, &Camera, Option<[i32; 4]>),
+        planet: usize,
+        room: i32,
+        turned: bool,
+    ) -> Label {
         let [bright, quiet] = NIGHT;
-        let planet = |planet: usize| {
-            let world = &self.worlds[planet];
-            let at = space.seen(camera, space.planet(planet, self.time));
-            let sun = space.seen(camera, space.sun(of(planet)));
-            let tone = if self.is_open(planet) { bright } else { quiet };
-            let name = story::planet(world.level.id);
-            // Two short rows have more room between the edges of a phone.
-            let (first, second) = text::broken(name, space.name, false);
-            let names = [Some(first), second].into_iter().flatten().map(|name| (name.to_string(), tone));
-            let score = world.score.map(|score| (score.to_string(), quiet));
-            let far = space.size(planet) as i32 + if is_final(world.level) { 10 } else { 7 };
-            let mut label = Label::new(names.chain(score).collect(), at, far, at[1] < sun[1], space.window);
-            // Beside the sun it makes room for it.
-            let [x, y, wide, high] = &mut label.place;
-            let glow = space.glow(of(planet), camera.zoom) as i32 + 1;
-            if *y < sun[1] + glow && *y + *high > sun[1] - glow {
-                *x = if at[0] > sun[0] { (*x).max(sun[0] + glow) } else { (*x).min(sun[0] - glow - *wide) };
-            }
-            // And for the plate, which lying stands at the upper right.
-            if let Some([left, top, _, tall]) = plate.filter(|_| !space.is_upright())
-                && *y < top + tall + 2
-            {
-                *x = (*x).min(left - 3 - *wide);
-            }
-            label
+        let world = &self.worlds[planet];
+        let at = space.seen(camera, space.planet(planet, self.time));
+        let sun = space.seen(camera, space.sun(of(planet)));
+        let tone = if self.is_open(planet) { bright } else { quiet };
+        let name = story::planet(world.level.id);
+        let (first, second) = text::broken(name, room, false);
+        let rows = if room == LEAST {
+            text::split(name, room, false)
+        } else {
+            [first].into_iter().chain(second).collect()
         };
-        let galaxy = |galaxy: usize| {
+        let names = rows.into_iter().map(|name| (name.to_owned(), tone));
+        let score = world.score.map(|score| (score.to_string(), quiet));
+        let far = space.size(planet) as i32 + if is_final(world.level) { 10 } else { 7 };
+        let above = (at[1] < sun[1]) != turned;
+        let mut label = Label::new(names.chain(score).collect(), at, far, above, space.window);
+        // Beside the sun it makes room for it.
+        let [x, y, wide, high] = &mut label.place;
+        let glow = space.glow(of(planet), camera.zoom) as i32 + 1;
+        if *y < sun[1] + glow && *y + *high > sun[1] - glow {
+            *x = if at[0] > sun[0] { (*x).max(sun[0] + glow) } else { (*x).min(sun[0] - glow - *wide) };
+        }
+        // And for the plate, which lying stands at the upper right.
+        if let Some([left, top, _, tall]) = plate.filter(|_| !space.is_upright())
+            && *y < top + tall + 2
+        {
+            *x = (*x).min(left - 3 - *wide);
+        }
+        label
+    }
+
+    /// The names of the planets of a sun.
+    fn planet_labels(&self, all: (&Space, &Camera, Option<[i32; 4]>), galaxy: usize) -> Vec<(Item, Label)> {
+        let (space, camera, plate) = all;
+        let stands = |planet: usize| self.around(Item::Planet(planet), space, camera);
+        let ([x, y], far) = (space.seen(camera, space.sun(galaxy)), space.glow(galaxy, 1.) as i32);
+        let sun = [x - far, y - far * 4 / 5, 2 * far, 2 * far * 4 / 5];
+        let mut labels: Vec<(Item, Label)> = Vec::new();
+        for one in within(galaxy) {
+            let mut label = self.planet_label(all, one, space.name, false);
+            // Two that meet on a low screen: the later one goes aside.
+            for (_, other) in &labels {
+                let ([x, _, wide, _], [u, _, w, _]) = (label.place, other.place);
+                if meets(label.place, other.place) {
+                    label.place[0] = if 2 * x + wide > 2 * u + w { u + w } else { u - wide };
+                }
+            }
+            let is_free = |label: &Label| {
+                let ([x, y, wide, high], [left, top, width, _]) = (label.place, space.window);
+                let is_seen = x >= left + 2 && x + wide <= left + width - 2 && y >= top - 4;
+                let taken = within(galaxy).map(stands).chain(plate).chain([sun]);
+                let mut taken = taken.chain(labels.iter().map(|(_, one)| one.place));
+                let low = plate.filter(|_| space.is_upright()).map_or(i32::MAX, |[_, y, ..]| y);
+                is_seen && y + high <= low && !taken.any(|other| meets(label.place, other))
+            };
+            // Where that is no good place either it has other rows, stands on the other side of its planet, goes back
+            // over the light of its sun at the edge of the screen, or goes aside.
+            if !is_free(&label) {
+                let rooms = [NARROW, space.name, LEAST, i32::MAX].into_iter();
+                let others = rooms.flat_map(|room| [(room, false), (room, true)]);
+                let others: Vec<Label> =
+                    others.map(|(room, turned)| self.planet_label(all, one, room, turned)).collect();
+                let [left, _, width, _] = space.window;
+                let aside = |by: i32| {
+                    let moved = move |label: &Label| {
+                        let [x, y, wide, high] = label.place;
+                        let x = (x + by).min(left + width - 2 - wide).max(left + 2);
+                        Label { rows: label.rows.clone(), place: [x, y, wide, high], ..*label }
+                    };
+                    others.iter().map(moved)
+                };
+                let all = others.iter().map(|label| Label { rows: label.rows.clone(), ..*label });
+                let mut all = all.chain([0, -8, 8, -16, 16].into_iter().flat_map(aside));
+                label = all.find(is_free).unwrap_or(label);
+            }
+            labels.push((Item::Planet(one), label));
+        }
+        labels
+    }
+
+    /// The names below all suns, and how each one opens.
+    fn galaxy_labels(&self, space: &Space, camera: &Camera) -> Vec<(Item, Label)> {
+        let [bright, quiet] = NIGHT;
+        let label = |galaxy: usize, room: i32, above: bool| {
             let one = &galaxies()[galaxy];
             let won = within(galaxy).filter(|planet| self.worlds[*planet].stands >= Stands::Won).count();
             let says = match (&self.gates[galaxy], &one.after[..]) {
@@ -745,28 +854,59 @@ impl Map {
                 (_, before) => word!("map.win-of", needs = one.needs, all = before.len()),
             };
             let tone = if galaxy == self.galaxy { bright } else { quiet };
-            let rows = vec![(story::galaxy(one).to_owned(), tone), (says, quiet)];
+            let (first, second) = text::broken(&says, room, false);
+            let says = [Some(first), second].into_iter().flatten().map(|says| (says.to_owned(), quiet));
+            let rows = [(story::galaxy(one).to_owned(), tone)].into_iter().chain(says).collect();
             let far = (space.orbit(within(galaxy).last().unwrap_or(0))[1] * camera.zoom) as i32 + 8;
-            Label::new(rows, space.seen(camera, space.sun(galaxy)), far.max(12), false, space.window)
+            // Three rows stand closer: there is little room above the next galaxy.
+            let step = if second.is_some() { ROW - 2 } else { ROW };
+            let at = space.seen(camera, space.sun(galaxy));
+            Label::close(step, rows, at, far.max(12), above, space.window)
         };
+        let all = 0..galaxies().len();
+        let mut labels: Vec<Label> = all.clone().map(|galaxy| label(galaxy, SAYS, false)).collect();
+        // Long words can lie on what stands beside or below: then they go aside, stand above their sun or have more rows.
+        // Twice: one that has moved can be in the way of an earlier one.
+        for galaxy in all.clone().chain(all.clone()) {
+            let is_free = |labels: &[Label], one: &Label| {
+                let suns = all.clone().filter(|other| *other != galaxy).map(|other| {
+                    let [x, y] = space.seen(camera, space.sun(other));
+                    [x - 9, y - 10, 19, 21]
+                });
+                let names = labels.iter().enumerate().filter(|(other, _)| *other != galaxy);
+                let mut taken = suns.chain(names.map(|(_, other)| other.place));
+                let ([x, y, wide, _], [left, top, width, _]) = (one.place, space.window);
+                let is_seen = y >= top - 4 && x + wide <= left + width - 2;
+                is_seen && !taken.any(|other| meets(one.place, other))
+            };
+            if !is_free(&labels, &labels[galaxy]) {
+                let aside = |(room, above, by): (i32, bool, i32)| {
+                    let mut one = label(galaxy, room, above);
+                    one.place[0] = (one.place[0] + by).max(2);
+                    one
+                };
+                let others = [SAYS, NARROW].into_iter().flat_map(|room| {
+                    [0, -6, 6, -12, 12, -18, 18]
+                        .map(|by| (room, false, by))
+                        .into_iter()
+                        .chain([(room, true, 0)])
+                });
+                if let Some(other) = others.map(aside).find(|one| is_free(&labels, one)) {
+                    labels[galaxy] = other;
+                }
+            }
+        }
+        labels.into_iter().enumerate().map(|(galaxy, label)| (Item::Galaxy(galaxy), label)).collect()
+    }
+
+    /// The names beside a sun, or below all suns.
+    fn labels(&self, space: &Space, camera: &Camera, plate: Option<[i32; 4]>) -> Vec<(Item, Label)> {
         match self.at {
             At::Planet(_) => Vec::new(),
             At::Sun(galaxy) if self.flight.is_none_or(|flight| !flight.over) => {
-                let mut labels: Vec<(Item, Label)> = Vec::new();
-                for one in within(galaxy) {
-                    let mut label = planet(one);
-                    // Two that meet on a low screen: the later one goes aside.
-                    for (_, other) in &labels {
-                        let ([x, y, wide, high], [u, v, w, h]) = (label.place, other.place);
-                        if x < u + w && u < x + wide && y < v + h && v < y + high {
-                            label.place[0] = if 2 * x + wide > 2 * u + w { u + w } else { u - wide };
-                        }
-                    }
-                    labels.push((Item::Planet(one), label));
-                }
-                labels
+                self.planet_labels((space, camera, plate), galaxy)
             }
-            _ => (0..galaxies().len()).map(|i| (Item::Galaxy(i), galaxy(i))).collect(),
+            _ => self.galaxy_labels(space, camera),
         }
     }
 
@@ -851,7 +991,10 @@ impl Map {
         let big = text::width(name, true) <= room;
         let closed = world.stands == Stands::Closed;
         // The plate that says how it opens lies right below.
-        let up = if closed && zones.upright { 4 } else { 0 };
+        let up = match self.plate(zones).filter(|_| closed && zones.upright) {
+            Some([.., high]) => 4 + self.risen(zones, high),
+            None => 0,
+        };
         row(name, y - up + if big { 0 } else { 5 }, big, Tone::Snow);
         if closed {
             return;
@@ -920,8 +1063,11 @@ impl Map {
         looks_out(picture, [x + 38, y + 38], gift.stands, if has { Tone::Glacier } else { Tone::Shade });
         let left = x + if zones.upright { ASIDE } else { ASIDE - 4 };
         let whose = if has { word!("map.you-have") } else { word!("map.you-get") };
-        text::line(picture, whose, left, y + FREE, false, Tone::Shade);
-        text::line(picture, gift.name, left, y + FREE + ROW, false, Tone::Night);
+        // Lying the page sign stands beside the first row.
+        let room = x + wide - 28 - left;
+        let below = text::words(picture, whose, left, y + FREE, room, Tone::Shade);
+        let room = x + wide - FREE - left;
+        text::words(picture, gift.name, left, y + FREE + below * ROW, room, Tone::Night);
         let (from, row) = if zones.upright { (left, y + FREE + 2 * ROW) } else { (x + FREE, y + ASIDE) };
         text::words(picture, gift.line, from, row, x + wide - FREE - from, Tone::Shade);
         if self.page().is_some() {
@@ -970,7 +1116,8 @@ impl Map {
             let is_main = seat == STAR;
             let state = if is_main { key::State::Next } else { key::State::Ready };
             let form = if is_main { key::Form::Star } else { key::Form::Beside };
-            let key = key::Key { sign, word, form, state, touch, ms: now, ..key::Key::default() };
+            let key =
+                key::Key { sign, word, room: key::ALONE, form, state, touch, ms: now, ..Default::default() };
             let ms = self.flaps.ms(count - 1 - i, now);
             key.appear(picture, seats[seat], ms);
         }
@@ -1236,8 +1383,8 @@ impl Place for Map {
         };
         let [name, words] = self.about();
         let words = match (self.at, self.mark()) {
-            (At::Planet(_), _) => vec![words.replace('|', " ")],
-            (_, Some(planet)) => vec![self.worlds[planet].words.replace('|', " "), name, words],
+            (At::Planet(_), _) => vec![words::whole(&words)],
+            (_, Some(planet)) => vec![words::whole(&self.worlds[planet].words), name, words],
             _ => vec![name, words],
         };
         let planet = if let Item::Planet(planet) = thing { self.worlds[planet].score } else { None };
@@ -1519,13 +1666,8 @@ mod tests {
         assert_eq!((map.at, map.near.held), (At::Planet(1), false));
     }
 
-    fn over([a, b, c, d]: [i32; 4], [x, y, w, h]: [i32; 4]) -> bool {
-        a < x + w && x < a + c && b < y + h && y < b + d
-    }
-
     /// With all scores, all around the sun, and with all that is closed.
-    #[test]
-    fn no_name_lies_over_a_name_a_planet_a_sun_or_the_plate() {
+    fn names_apart() {
         let mut faults = std::collections::BTreeMap::new();
         for (screen, won) in SCREENS.into_iter().flat_map(|screen| [(screen, planets().len()), (screen, 3)]) {
             let (mut map, ..) = begin(shown(won, 0), screen, Map::far);
@@ -1537,7 +1679,8 @@ mod tests {
                 let camera = space.stand(at, map.time);
                 let plate = map.plate(&zones).unwrap();
                 let labels = map.labels(&space, &camera, Some(plate));
-                let mut taken: Vec<[i32; 4]> = map.things().map(|item| map.place(item, &zones)).collect();
+                let around = |item| map.around(item, &space, &camera);
+                let mut taken: Vec<[i32; 4]> = map.things().map(around).collect();
                 let mut fault = |what: String| {
                     faults.entry(format!("{at:?} {} {won}", screen.width)).or_insert((turn, what));
                 };
@@ -1547,7 +1690,7 @@ mod tests {
                     taken.push([x - far, y - far * 4 / 5, 2 * far, 2 * far * 4 / 5]);
                     for planet in within(galaxy) {
                         let [x, y] = space.seen(&camera, space.planet(planet, map.time));
-                        if over([x, y, 1, 1], plate) {
+                        if meets([x, y, 1, 1], plate) {
                             fault("an orbit runs below the plate".into());
                         }
                     }
@@ -1565,7 +1708,7 @@ mod tests {
                         fault(format!("{item:?} {:?} lies over the edge", label.place));
                     }
                     for other in taken.iter().chain(labels[..i].iter().map(|(_, label)| &label.place)) {
-                        if over(label.place, *other) {
+                        if meets(label.place, *other) {
                             fault(format!("{item:?} {:?} lies over {other:?}", label.place));
                         }
                     }
@@ -1576,7 +1719,17 @@ mod tests {
     }
 
     #[test]
-    fn all_about_a_planet_stands_apart() {
+    fn no_name_lies_over_a_name_a_planet_a_sun_or_the_plate() {
+        crate::words::in_widest(names_apart);
+    }
+
+    #[test]
+    #[ignore = "the end of a milestone"]
+    fn no_name_lies_over_a_name_a_planet_a_sun_or_the_plate_in_every_language() {
+        crate::words::in_each(names_apart);
+    }
+
+    fn planets_apart() {
         for (screen, won) in SCREENS.into_iter().flat_map(|screen| [(screen, planets().len()), (screen, 0)]) {
             let (mut map, ..) = begin(shown(won, 0), screen, Map::far);
             let zones = Zones::new(&screen);
@@ -1588,7 +1741,9 @@ mod tests {
                 let far = radius as i32;
                 // Its corners are empty: what stands beside it may be there.
                 let ball = [x - far * 3 / 4, y - far * 3 / 4, far * 3 / 2, far * 3 / 2];
-                let mut all = vec![ball, [column - room / 2, name + 1, room, 16]];
+                let plate = map.plate(&zones).filter(|_| zones.upright);
+                let up = plate.map_or(0, |[.., high]| map.risen(&zones, high));
+                let mut all = vec![ball, [column - room / 2, name - up + 1, room, 16]];
                 if map.is_open(planet) {
                     all.push([column - wide / 2, text, wide, words.len() as i32 * ROW - 5]);
                 }
@@ -1605,10 +1760,21 @@ mod tests {
                         a >= 0 && b >= zones.top && a + w <= zones.width && b + h <= zones.height,
                         "{place}"
                     );
-                    assert!(all[..i].iter().all(|other| !over(*other, [a, b, w, h])), "{place}");
+                    assert!(all[..i].iter().all(|other| !meets(*other, [a, b, w, h])), "{place}");
                 }
             }
         }
+    }
+
+    #[test]
+    fn all_about_a_planet_stands_apart() {
+        crate::words::in_widest(planets_apart);
+    }
+
+    #[test]
+    #[ignore = "the end of a milestone"]
+    fn all_about_a_planet_stands_apart_in_every_language() {
+        crate::words::in_each(planets_apart);
     }
 
     #[test]

@@ -1,10 +1,11 @@
 //! All words a player sees or hears: `docs/words.md`. They stand in `words/en.txt`, one file for each language.
 
+mod long;
 pub mod proof;
 mod read;
 
 use std::cell::Cell;
-use std::sync::OnceLock;
+use std::sync::{LazyLock, OnceLock};
 
 /// The words with this name, in the language of the game. What the text needs is given with its place:
 /// `word!("key.end")`, `word!("lost.units", units = 3)`. A name that no file has, or a place that is not given,
@@ -203,11 +204,23 @@ fn now() -> &'static Words {
     NOW.get().unwrap_or_else(english)
 }
 
+/// The name of its file for a language of the system: `uk-UA` is `uk`. Chinese has two scripts, Taiwan, Hong Kong and
+/// Macau write the traditional one.
+fn known(wanted: &str) -> String {
+    let wanted = wanted.trim().to_ascii_lowercase();
+    let parts: Vec<&str> = wanted.split(['-', '_']).collect();
+    let has = |names: &[&str]| parts.iter().any(|part| names.contains(part));
+    match parts[0] {
+        "zh" if has(&["hant"]) || !has(&["hans"]) && has(&["tw", "hk", "mo"]) => "zh-Hant".into(),
+        "zh" => "zh-Hans".into(),
+        other => other.into(),
+    }
+}
+
 /// Takes the first of these languages that the game has, else English: `uk-UA,de`. True if it was another one before.
 /// A game that runs already is told by [`crate::Game::speak`].
 pub fn speak(wanted: &str) -> bool {
-    let mut names = wanted.split(',').filter_map(|one| one.trim().split(['-', '_']).next());
-    let words = names.find_map(|name| read(&name.to_ascii_lowercase())).unwrap_or_else(english);
+    let words = wanted.split(',').find_map(|one| read(&known(one))).unwrap_or_else(english);
     let before = now().language;
     NOW.set(Some(words));
     before != words.language
@@ -221,6 +234,37 @@ pub fn languages() -> impl Iterator<Item = &'static str> {
 /// What a page or a screen reader says of the game itself: its language, its name, and what it is.
 pub fn about() -> [&'static str; 3] {
     [now().language, word!("page.name"), word!("page.text")]
+}
+
+/// The made-up language that is a third wider than English, for looks and tests. No player ever sees it.
+pub fn speak_long() {
+    static LONG: LazyLock<Words> = LazyLock::new(|| {
+        let file = long::long(include_str!("../words/en.txt"));
+        let file: &str = Box::leak(file.into_boxed_str());
+        Words::new("long", [file])
+    });
+    NOW.set(Some(&LONG));
+}
+
+/// A test of the layout: in English, and in the language that is a third wider.
+#[cfg(test)]
+pub(crate) fn in_widest(test: impl Fn()) {
+    test();
+    speak_long();
+    test();
+    NOW.set(None);
+}
+
+/// The same in all languages of the game too. For quick ones, and at the end of a milestone.
+#[cfg(test)]
+pub(crate) fn in_each(test: impl Fn()) {
+    in_widest(&test);
+    for language in languages().filter(|language| *language != "en") {
+        println!("in {language}");
+        speak(language);
+        test();
+    }
+    NOW.set(None);
 }
 
 /// For [`word!`].
@@ -268,6 +312,11 @@ pub(crate) fn sentences<const N: usize>(all: [&str; N]) -> String {
     joined(all, |text, next| word!("list.sentences", text = text, next = next))
 }
 
+/// The rows of a card or a name as one: `|` is where they break.
+pub(crate) fn whole(text: &str) -> String {
+    joined(text.split('|'), |text, next| word!("list.rows", text = text, next = next))
+}
+
 /// What only a screen reader says, one after the other: these have no full stop.
 pub(crate) fn said<'a>(all: impl IntoIterator<Item = &'a String>) -> String {
     joined(all.into_iter().map(String::as_str), |text, next| word!("list.said", text = text, next = next))
@@ -304,6 +353,7 @@ mod tests {
             ("fr", ONE, "0a 1a 2c 5c 11c 21c 22c 100c"),
             ("en", ONE, "0c 1a 2c 5c 11c 21c 22c 100c"),
             ("ja", "lost.units: {units}c", "0c 1c 2c 5c 11c 21c 22c 100c"),
+            ("zh-Hant", "lost.units: {units}c", "0c 1c 2c 5c 11c 21c 22c 100c"),
         ] {
             assert_eq!(counts(language, file), says, "{language}");
             let lines = read::read(file).unwrap();
@@ -380,12 +430,21 @@ mod tests {
                 let name = path.file_name().unwrap().to_string_lossy().into_owned();
                 if path.is_dir() {
                     folders.push(path);
-                } else if !["words.rs", "read.rs", "proof.rs", "scenes.rs", "table.rs", "whole.rs"]
-                    .contains(&&*name)
+                } else if ![
+                    "words.rs",
+                    "read.rs",
+                    "proof.rs",
+                    "long.rs",
+                    "crowd.rs",
+                    "scenes.rs",
+                    "table.rs",
+                    "whole.rs",
+                ]
+                .contains(&&*name)
                 {
                     let text = std::fs::read_to_string(&path).unwrap();
-                    let ends = ["mod tests {", "const SCENES:", "const TWO:"]
-                        .map(|end| text.find(end).unwrap_or(text.len()));
+                    let ends =
+                        ["mod tests {", "const SCENES:"].map(|end| text.find(end).unwrap_or(text.len()));
                     let lines = text[..ends.into_iter().min().unwrap_or(0)].lines();
                     let lines = lines.filter(|line| !line.trim_start().starts_with("//"));
                     files.push((name, lines.collect::<Vec<_>>().join("\n")));
@@ -430,6 +489,8 @@ mod tests {
             let asked = code.iter().any(|(_, code)| code.contains(&format!("\"{name}\"")));
             // `list` and `page` stand in this file, those of the story are asked for while the game runs.
             let elsewhere = ["list", "page", "galaxy", "planet"].contains(&name.split('.').next().unwrap());
+            // The code of #708 asks for it: then this line goes.
+            let elsewhere = elsewhere || *name == "pause.privacy";
             assert!(asked || elsewhere, "nobody asks for `{name}`");
         }
     }
@@ -446,12 +507,28 @@ mod tests {
     }
 
     #[test]
+    fn chinese_has_two_scripts() {
+        for (wanted, language) in [
+            ("zh", "zh-Hans"),
+            ("zh-CN", "zh-Hans"),
+            ("zh-Hans-HK", "zh-Hans"),
+            ("zh_TW", "zh-Hant"),
+            ("zh-MO", "zh-Hant"),
+            ("zh-Hant-HK", "zh-Hant"),
+            ("pt-BR", "pt"),
+        ] {
+            assert_eq!(known(wanted), language, "{wanted}");
+        }
+    }
+
+    #[test]
     fn both_phones_know_all_languages() {
         let iphone = include_str!("../../../shell/ios/project.yml");
         let (_, iphone) = iphone.split_once("CFBundleLocalizations: [").unwrap();
-        let iphone = iphone.split_once(']').unwrap().0.split(", ").map(|name| &name[..2]);
+        let iphone = iphone.split_once(']').unwrap().0.split(", ").map(known);
         let android = include_str!("../../../shell/android/src/main/res/xml/languages.xml");
-        let android = android.split("android:name=\"").skip(1).map(|name| &name[..2]);
+        let android =
+            android.split("android:name=\"").skip(1).map(|name| known(name.split('"').next().unwrap()));
         assert!(iphone.eq(languages()), "shell/ios/project.yml, sorted");
         assert!(android.eq(languages()), "shell/android/src/main/res/xml/languages.xml, sorted");
     }

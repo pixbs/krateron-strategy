@@ -3,7 +3,7 @@
 use kit::column;
 use kit::key::{self as cap, Form, Key as Cap, State as Look, Touch};
 use kit::plate::Told;
-use kit::{Picture, motion};
+use kit::{Picture, motion, text};
 use rules::{Level, campaign};
 
 use super::Play;
@@ -151,7 +151,21 @@ impl Pause {
     /// Each key with its place, and the place of a plate with these words.
     fn laid(&self, zones: &Zones, told: &Told) -> (Vec<(Item, column::Place)>, column::Place) {
         let main = if self.map { Main::Outside(1) } else { Main::Match(1) };
-        let places = places(zones, main, Row::Comb(self.items().count() as i32 - 1), told);
+        // All words a small key can have: no key moves when one is changed.
+        let words = [
+            word!("key.sound"),
+            word!("key.music"),
+            word!("key.motion"),
+            word!("key.speed-1"),
+            word!("key.speed-2"),
+            word!("key.speed-3"),
+            word!("key.guide"),
+            word!("key.again"),
+            word!("key.map"),
+        ];
+        let wide = words.iter().map(|word| text::width(word, false)).max().unwrap_or(0);
+        let row = Row::Comb(self.items().count() as i32 - 1, wide);
+        let places = places(zones, main, row, told);
         (self.items().zip(places.row.into_iter().chain(places.main)).collect(), places.plate)
     }
 
@@ -488,42 +502,47 @@ mod tests {
 
     #[test]
     fn all_fits_and_every_word_is_whole() {
-        let mut shared = Shared::new(None);
-        let levels = campaign();
-        let largest = rules::Free { size: 6, rivals: 3, sharp: 1, planet: 1 }.level();
-        let goals = levels.iter().chain([&largest]).map(|level| goal(&Match::start(level)));
-        let words = goals.max_by_key(|goal| text::width(goal, false)).unwrap();
-        for (width, height, density) in [
-            (780, 1688, 3.0),
-            (640, 1136, 2.0),
-            (1440, 900, 1.0),
-            (1334, 750, 2.0),
-            (2532, 1170, 3.0),
-            (400, 300, 1.0),
-        ] {
-            let screen = Screen { width, height, density, covered: [0.0, 0.0, 21.0, 0.0] };
-            let zones = Zones::new(&screen);
-            for (map, motion, sound) in [(false, true, false), (false, false, true), (true, false, false)] {
-                shared.save.settings = Settings { sound, music: sound, motion: Some(motion), rival: 3 };
-                let pause = Pause { open: true, map, ..Pause::default() };
-                let (keys, plate) =
-                    pause.laid(&zones, &Told { name: "The outer wall", words: &words, ..Told::default() });
-                assert_eq!(keys.len(), pause.items().count());
-                let mut places = vec![plate];
-                for (item, place) in keys {
-                    let word = pause.key(item, &shared).word;
-                    assert!(text::width(word, false) + 4 <= place[2], "{word} on {width} x {height}");
-                    places.push(place);
-                }
-                for (i, &[x, y, wide, high]) in places.iter().enumerate() {
-                    assert!(x >= 0 && y >= 0 && x + wide <= zones.width && y + high <= zones.height);
-                    let apart = |&[left, top, w, h]: &column::Place| {
-                        x + wide < left || left + w < x || y + high < top || top + h < y
-                    };
-                    assert!(places[..i].iter().all(apart), "{places:?} on {width} x {height}");
+        crate::words::in_each(|| {
+            let mut shared = Shared::new(None);
+            let levels = campaign();
+            let largest = rules::Free { size: 6, rivals: 3, sharp: 1, planet: 1 }.level();
+            let goals = levels.iter().chain([&largest]).map(|level| goal(&Match::start(level)));
+            let words = goals.max_by_key(|goal| text::width(goal, false)).unwrap();
+            for (width, height, density) in [
+                (780, 1688, 3.0),
+                (640, 1136, 2.0),
+                (1440, 900, 1.0),
+                (1334, 750, 2.0),
+                (2532, 1170, 3.0),
+                (400, 300, 1.0),
+            ] {
+                let screen = Screen { width, height, density, covered: [0.0, 0.0, 21.0, 0.0] };
+                let zones = Zones::new(&screen);
+                for (map, motion, sound) in [(false, true, false), (false, false, true), (true, false, false)]
+                {
+                    shared.save.settings = Settings { sound, music: sound, motion: Some(motion), rival: 3 };
+                    let pause = Pause { open: true, map, ..Pause::default() };
+                    let (keys, plate) = pause
+                        .laid(&zones, &Told { name: "The outer wall", words: &words, ..Told::default() });
+                    assert_eq!(keys.len(), pause.items().count());
+                    let mut places = vec![plate];
+                    for (item, place) in keys {
+                        let word = pause.key(item, &shared).word;
+                        let rows = text::split(word, place[2], false);
+                        let fits = |row: &&str| text::width(row, false) <= place[2];
+                        assert!(rows.len() <= 2 && rows.iter().all(fits), "{word} on {width} x {height}");
+                        places.push(place);
+                    }
+                    for (i, &[x, y, wide, high]) in places.iter().enumerate() {
+                        assert!(x >= 0 && y >= 0 && x + wide <= zones.width && y + high <= zones.height);
+                        let apart = |&[left, top, w, h]: &column::Place| {
+                            x + wide < left || left + w < x || y + high < top || top + h < y
+                        };
+                        assert!(places[..i].iter().all(apart), "{places:?} on {width} x {height}");
+                    }
                 }
             }
-        }
+        });
     }
 
     #[test]

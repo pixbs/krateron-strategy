@@ -7,7 +7,7 @@ use crate::{Picture, Tone};
 /// Every second point of a star is so near to its middle.
 const THIN: f64 = 0.22;
 /// Those of Win are wide.
-const DEEP: f64 = 0.8;
+pub const DEEP: f64 = 0.8;
 /// Half a hexagon is so much narrower than it is high.
 const NARROW: f64 = 0.866;
 

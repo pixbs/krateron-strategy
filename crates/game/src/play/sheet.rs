@@ -13,14 +13,15 @@ use crate::words::word;
 
 /// Between the words and the left edge.
 const LEFT: i32 = 16;
-/// From one row to the next, big and small.
-const STEP: i32 = 23;
-const SMALL: i32 = 14;
+/// So many rows of large letters have room at least.
+const ROWS: i32 = 3 * 23;
 
 pub(super) struct Sheet<'a> {
     pub top: i32,
     rows: Vec<&'a str>,
     big: bool,
+    /// From one row to the next.
+    step: i32,
     upright: bool,
     /// The place of the star with its word.
     pub star: column::Place,
@@ -34,10 +35,11 @@ impl<'a> Sheet<'a> {
         let large = text::split(words, room, true);
         let big = large.len() < 4 || upright && !zones.low();
         let rows = if big { large } else { text::split(words, room, false) };
-        let high = rows.len() as i32 * if big { STEP } else { SMALL };
+        let step = if big { text::step(&rows) } else { text::line_height(false) };
+        let high = rows.len() as i32 * step;
         // Below the words the star stands, lying it stands beside them.
-        let above = if upright { 60 + high.max(3 * STEP) } else { 36 };
-        Self { top: star[1] - above, rows, big, upright, star }
+        let above = if upright { 60 + high.max(ROWS) } else { 36 };
+        Self { top: star[1] - above, rows, big, step, upright, star }
     }
 
     /// `last`: nothing is said after it. `ms`: the clock by which the star beats.
@@ -46,7 +48,7 @@ impl<'a> Sheet<'a> {
         picture.fill(0, self.top, width, height - self.top, Tone::Snow);
         picture.fill(0, self.top, width, 1, Tone::Night);
         text::line(picture, name, LEFT, self.top + 14, false, Tone::Shade);
-        let (y, step) = (self.top + if self.upright { 34 } else { 32 }, if self.big { STEP } else { SMALL });
+        let (y, step) = (self.top + if self.upright { 34 } else { 32 }, self.step);
         text::first(picture, &self.rows, letters, [LEFT, y, step], self.big, Tone::Night);
 
         // As `key::Form::Star`, but by day on white: night.
@@ -134,10 +136,9 @@ mod tests {
                 let sheet = Sheet::new(&zones, &words);
                 let wide = sheet.rows.iter().map(|row| text::width(row, sheet.big)).max();
                 let [left, star, ..] = sheet.star;
-                let step = if sheet.big { STEP } else { SMALL };
                 let (right, low) = if zones.upright { (zones.width, star) } else { (left, zones.height) };
                 assert!(Some(right - LEFT) >= wide.map(|wide| wide + LEFT), "{screen:?}: {words}");
-                assert!(sheet.top + 30 + sheet.rows.len() as i32 * step <= low, "{screen:?}: {words}");
+                assert!(sheet.top + 30 + sheet.rows.len() as i32 * sheet.step <= low, "{screen:?}: {words}");
                 // Enough of who says it, and the pause.
                 assert!(sheet.top > zones.top + 90, "{screen:?}: {words}");
             }

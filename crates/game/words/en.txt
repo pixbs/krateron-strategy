@@ -6,6 +6,8 @@ list.commas: {text}, {next}
 list.last: {list} and {last}
 # Two sentences on a plate, one behind the other.
 list.sentences: {text} {next}
+# The rows of a card or of a name, where they stand in one row.
+list.rows: {text} {next}
 # Two things only a screen reader says. They have no full stop of their own.
 list.said: {text}. {next}
 
@@ -30,67 +32,79 @@ thing.tower: tower
 thing.high-tower: high tower
 thing.unit: unit
 
-# KEYS. A word has room for about 10 letters.
+# KEYS. Those below stand alone, some under a star, some under a hexagon, where a longer word takes two rows.
+# "Room" is the width of one row in pixels, a letter has about 6. ~ is where a long word may break: docs/words.md.
+# Room: 92 pixels.
 key.end: End turn
-# While a rival moves: he goes on faster.
+# While a rival moves: he goes on faster. Room: 92 pixels.
 key.faster: Faster
+# On a star of its own. Room: 50 pixels.
 key.win: Win
+# Room: 64 pixels, 2 rows.
 key.close: Close
 key.undo: Undo
 key.back: Back
-# To the map of the planets.
-key.map: Map
-# From the pause back to the match, and the last tap of a talk.
+# From the pause back to the match, and the last tap of a talk. Room: 92 pixels.
 key.go-on: Play
-# The next sentence of a talk.
+# The next sentence of a talk. Room: 92 pixels.
 key.next-line: Next
-# Another planet of free play, after a win.
+# Another planet of free play, after a win. Room: 64 pixels, 2 rows.
 key.next-planet: Next
-# The same planet from the start. With {ore} more ore, or with sharper rivals.
-key.again: Again
+# The same planet with {ore} more ore, or with sharper rivals. Room: 64 pixels, 2 rows.
 key.easier: Easier +{ore}
 key.hard: Hard
-key.guide: Guide
-# After the last win of all: the name of the game, to its title.
+# After the last win of all: the name of the game, to its title. Room: 92 pixels.
 key.title: Krateron
-# On the title and the map: begin.
+# On the title and the map: begin. Room: 92 pixels.
 key.play: Play
+# To free play, and to all galaxies. Room: 64 pixels, 2 rows.
 key.free: Free play
 key.galaxies: Galaxies
+# In the guide. Room: 64 pixels, 2 rows.
 key.page-before: Before
 key.next-page: Next
-# In free play: type the number of a planet. How large, how many rivals, how sharp they are, another one by chance.
+# In free play: type the number of a planet. Room: 64 pixels, 2 rows.
 key.find: Find
+# How large, how many rivals, how sharp they are, another one by chance: four side by side. Room: 59 pixels, 2 rows.
 key.size: Size
 key.rivals: Rivals
 key.sharp: Sharp
 key.new: New
-# What can be bought.
+# What can be bought, in a hexagon between its sign and its price. Room: 53 pixels, 2 rows.
 key.unit: Unit
-key.rank-up: Rank up
 key.panels: Panels
 key.drill: Drill
 key.tower: Tower
 key.high-tower: High tower
 key.rank: Rank {rank}
-key.base: Base
-# Leads to a tile where something can be built.
-key.build: Build
+# A unit that is done moves once more. Room: 53 pixels, 2 rows.
 key.move-again: Move again
+# Only heard.
+key.rank-up: Rank up
+key.base: Base
+# Only heard: leads to a tile where something can be built.
+key.build: Build
 key.skills: Skills
+# A skill, for ore. Room: 92 pixels.
 key.learn: Learn
-# On the pause.
+# On the pause, four side by side. To the guide, the same planet from the start, to the map. Room: 59 pixels, 2 rows.
 key.sound: Sound
 key.music: Music
-# Whether pictures move.
+key.guide: Guide
+key.again: Again
+key.map: Map
+# Whether pictures move. Room: 59 pixels, 2 rows.
 key.motion: Motion
-# How fast the rivals move.
+# How fast the rivals move. Room: 59 pixels, 2 rows.
 key.speed-1: Speed 1
 key.speed-2: Speed 2
 key.speed-3: Speed 3
+# The pause of the map, one small line at the very bottom: a link that opens the page in the browser.
+# The usual name of such a page in your language. Room: 220 pixels.
+pause.privacy: Privacy policy
 
 # PLATE above the keys: a name, and under it what is good to know, three rows of about 30 letters.
-# Names of things and units.
+# Names of things and units. Room: 104 pixels, 2 rows.
 name.unit: Unit
 name.rank: Rank {rank}
 name.their-rank: {side}, rank {rank}
@@ -99,7 +113,7 @@ name.panels: Panels
 name.drill: Drill
 name.tower: Tower
 name.high-tower: High tower
-# Land, or what stands on it: nobody's, or a rival's.
+# Land, or what stands on it: nobody's, or a rival's. Room: 104 pixels, 2 rows.
 name.free: Free {thing}
 name.theirs: {side} {thing}
 
@@ -295,8 +309,10 @@ lesson.crossing: Units step over one tile of water. Try the far side.
 lesson.again: A unit that is done moves once more for 3 energy.
 lesson.deep-drill: Your drills give 3 ore instead of 2. End the turn.
 
-# SKILLS: their screen, the map, the guide and the receipt after a win. A name, and what it does.
+# SKILLS: their screen, the map, the guide and the receipt after a win.
+# The title of the screen, in the big letters. Room: 80 pixels.
 skills.title: Skills
+# Names, in one row or two. Room: 55 pixels, 2 rows.
 skill.rank-2: Rank 2
 skill.rank-3: Rank 3
 skill.panels: Panels
@@ -307,6 +323,7 @@ skill.harvest: Harvest
 skill.deep-drill: Deep drill
 skill.tower: Tower
 skill.high-tower: High tower
+# What each one does.
 skill-text.rank-2: Raise a unit. It takes rank 1, drills and bases.
 skill-text.rank-3: It takes everything, and eats 1 ore a turn.
 skill-text.panels: Build panels. They give 2 energy a turn.
@@ -337,7 +354,7 @@ gift-text.sharp: The sharpest rivals in free play.
 # {planet} is a name, {side} who has won.
 end.name: {planet}|is {side}
 end.name side=red: {planet}|is yours
-# What was counted, one row each, about 24 letters. {par}: a good number of turns.
+# What was counted, one row each. {par}: a good number of turns. Room: 170 pixels.
 end.turns: Turns
 end.units-lost: Units lost
 end.bases-lost: Bases lost
@@ -368,16 +385,19 @@ advice.faster: They were faster. Look at the whole planet and take the empty sid
 
 # THE MAP. {won} of {all}: planets. On a plate, two rows of about 40 letters.
 map.galaxies: Galaxies
+# On a plate, small on a desktop. Room: 118 pixels, 3 rows.
 map.tap-galaxy: {won} of {all} planets are yours. Tap a galaxy.
 map.tap-planet: {won} of {all} planets are yours. Tap a planet.
+# How a closed one opens.
 map.closed: Closed
 map.win-first: Win {planets} first.
 map.win-some: Win {needs} of {names}.|You have {won}.
-# Small, under the name of a galaxy. Coins are counted like this too.
+# Small, under the name of a galaxy. Coins are counted like this too. Room: 74 pixels.
 map.of-all: {now} of {all}
+# How a closed one opens. Room: 74 pixels, 2 rows.
 map.win: Win {galaxy}
 map.win-of: Win {needs} of {all}
-# Over what a planet gives: it is won, or not yet.
+# Over what a planet gives: it is won, or not yet. Room: 58 pixels.
 map.you-have: You have
 map.you-get: You get
 
