@@ -243,6 +243,7 @@ planet.43.start.1.lady: Bu terastan bakınca hiçbir şey görünmezdi. Kusursuz
 planet.43.start.2.lady: Şimdi siz görünüyorsunuz.
 planet.43.start.3.ring: Sandalyeleri öbür yana çevirebilirsiniz.
 planet.43.start.4.ring: Onlar senden çok toprakla başlıyor. Dağ senin duvarın.
+planet.43.win.1.lady bought=1: Akşam ışığında üssünüz neredeyse...
 planet.43.win.1.lady: Akşam ışığında sütunlarınız neredeyse...
 planet.43.win.2.ring: Neredeyse ne?
 planet.43.win.3.lady: Hiç. Gidin buradan.
