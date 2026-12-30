@@ -14,6 +14,7 @@ use crate::play::hud::Zones;
 use crate::play::stage::{Room, Stage};
 use crate::scenes::Scene;
 use crate::space::{Camera, disc, draw_stars};
+use crate::words::{self, word};
 use crate::{Control, Input, Key, Sound};
 
 /// Digits of a number, and how many of them come before the gap.
@@ -234,15 +235,15 @@ impl Setup {
             let Free { size, rivals, sharp, .. } = self.free;
             return [
                 vec![
-                    (Item::Map, main("map", "Map")),
-                    (Item::Number, main("next", "Find")),
-                    (Item::Play, Cap { form: Form::Star, state: State::Next, ..main("", "Play") }),
+                    (Item::Map, main("map", word!("key.map"))),
+                    (Item::Number, main("next", word!("key.find"))),
+                    (Item::Play, Cap { form: Form::Star, state: State::Next, ..main("", word!("key.play")) }),
                 ],
                 vec![
-                    (Item::Size, main(figure(size), "Size")),
-                    (Item::Rivals, main(figure(rivals), "Rivals")),
-                    (Item::Sharp, main(figure(sharp), "Sharp")),
-                    (Item::Planet, main("again", "New")),
+                    (Item::Size, main(figure(size), word!("key.size"))),
+                    (Item::Rivals, main(figure(rivals), word!("key.rivals"))),
+                    (Item::Sharp, main(figure(sharp), word!("key.sharp"))),
+                    (Item::Planet, main("again", word!("key.new"))),
                 ],
             ];
         };
@@ -250,9 +251,9 @@ impl Setup {
             let state = if self.takes(typed, digit) { State::Ready } else { State::Dear };
             (Item::Digit(digit), Cap { state, form: Form::Thing, ..main(figure(digit), "") })
         };
-        let undo = (!typed.is_empty()).then_some((Item::Undo, main("undo", "Undo")));
+        let undo = (!typed.is_empty()).then_some((Item::Undo, main("undo", word!("key.undo"))));
         [
-            [(Item::Back, main("back", "Back"))].into_iter().chain(undo).collect(),
+            [(Item::Back, main("back", word!("key.back")))].into_iter().chain(undo).collect(),
             (1..10).chain([0]).map(digit).collect(),
         ]
     }
@@ -309,23 +310,23 @@ impl Setup {
     fn first(&self) -> Option<String> {
         let part = self.missing?;
         let planet = planets().iter().find(|planet| planet.gives.as_deref() == Some(part))?;
-        Some(format!("Win {} first.", planet.title))
+        Some(word!("map.win-first", planets = planet.title.as_str()))
     }
 
     /// What stands under the number.
     fn words(&self) -> String {
         let words = match self.typed.as_ref().map(Vec::len) {
-            None => "This number is always this planet.",
-            Some(0) => "First its size.",
-            Some(1) => "Then how many rivals.",
-            Some(2) => "Then how sharp they are.",
-            Some(_) => "Then any four digits.",
+            None => word!("free.number"),
+            Some(0) => word!("free.size"),
+            Some(1) => word!("free.rivals"),
+            Some(2) => word!("free.sharp"),
+            Some(_) => word!("free.digits"),
         };
         self.first().unwrap_or(words.into())
     }
 
     fn name(&self) -> String {
-        format!("Planet {}", self.number())
+        word!("free.planet", number = self.number())
     }
 
     /// The number, with a line for each digit that is missing.
@@ -362,16 +363,16 @@ impl Setup {
 
     fn controls(&self, zones: &Zones) -> Vec<Control> {
         let name = |item| match item {
-            Item::Map => "Map".into(),
-            Item::Size => format!("Size {}", self.free.size),
-            Item::Rivals => format!("Rivals {}", self.free.rivals),
-            Item::Sharp => format!("Sharp {}", self.free.sharp),
-            Item::Play => "Play".into(),
-            Item::Number => format!("Number {}", self.number()),
-            Item::Planet => "Another planet".into(),
+            Item::Map => word!("key.map").into(),
+            Item::Size => word!("said.size", size = self.free.size),
+            Item::Rivals => word!("said.rivals", rivals = self.free.rivals),
+            Item::Sharp => word!("said.sharp", sharp = self.free.sharp),
+            Item::Play => word!("key.play").into(),
+            Item::Number => word!("said.number", number = self.number()),
+            Item::Planet => word!("said.another-planet").into(),
             Item::Digit(digit) => digit.to_string(),
-            Item::Undo => "Undo".into(),
-            Item::Back => "Back".into(),
+            Item::Undo => word!("key.undo").into(),
+            Item::Back => word!("key.back").into(),
         };
         let on = |item| match (item, &self.typed) {
             // One that is not there yet can be pressed: it says what gives it.
@@ -386,7 +387,7 @@ impl Setup {
     }
 
     fn said(&self) -> Vec<String> {
-        [format!("Free play, {}", self.number())].into_iter().chain(self.first()).collect()
+        [words::commas(&[word!("key.free"), &self.number()])].into_iter().chain(self.first()).collect()
     }
 }
 

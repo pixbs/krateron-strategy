@@ -17,6 +17,7 @@ use crate::play::stage::Stage;
 use crate::save::Save;
 use crate::scenes::Scene;
 use crate::space::{self, At, Camera, Flight, Space, Sun, of, within};
+use crate::words::{self, word};
 use crate::{Control, Input, Key, Sound};
 
 /// From one row of words to the next.
@@ -118,7 +119,7 @@ fn how(save: &Save, level: &Level) -> String {
     if !level.after.is_empty() {
         let won = |id: &&u32| planets().iter().any(|planet| planet.id == **id && save.has_won(planet));
         let missing: Vec<&str> = level.after.iter().filter(|id| !won(id)).filter_map(title).collect();
-        return format!("Win {} first.", missing.join(" and "));
+        return word!("map.win-first", planets = words::list(&missing));
     }
     let galaxy = galaxies().iter().find(|galaxy| galaxy.planets.contains(&level.id));
     galaxy.map_or(String::new(), |galaxy| gate(save, galaxy))
@@ -132,7 +133,7 @@ fn gate(save: &Save, galaxy: &Galaxy) -> String {
         _ => {
             let names: Vec<&str> = before.iter().map(|one| one.title.as_str()).collect();
             let (needs, won) = (galaxy.needs, save.galaxies_won(galaxy));
-            format!("Win {needs} of {}.|You have {won}.", names.join(", "))
+            word!("map.win-some", needs = needs, names = words::commas(&names), won = won)
         }
     }
 }
@@ -140,7 +141,7 @@ fn gate(save: &Save, galaxy: &Galaxy) -> String {
 /// What has to be won, by the number of the planet.
 fn first(id: u32) -> String {
     let title = planets().iter().find(|planet| planet.id == id).map_or("", |planet| &planet.title);
-    format!("Win {title} first.")
+    word!("map.win-first", planets = title)
 }
 
 /// The first planet that can be won next: what the last win opened, else the nearest to the one played last.
@@ -366,25 +367,25 @@ impl Map {
         match self.at {
             At::Galaxies => {
                 if self.free {
-                    keys.push((Item::Free, "free", "Free play", 0));
+                    keys.push((Item::Free, "free", word!("key.free"), 0));
                 }
                 if self.gates[self.galaxy].is_none() {
                     keys.push((Item::In, "", &*galaxies()[self.galaxy].title, STAR));
                 }
             }
             At::Sun(_) => {
-                keys.push((Item::Out, "galaxies", "Galaxies", 0));
+                keys.push((Item::Out, "galaxies", word!("key.galaxies"), 0));
                 if let Some(planet) = self.mark() {
                     keys.push((Item::In, "", &self.worlds[planet].level.title, STAR));
                 }
             }
             At::Planet(planet) => {
-                keys.push((Item::Out, "back", "Back", 0));
+                keys.push((Item::Out, "back", word!("key.back"), 0));
                 if self.worlds[planet].stands >= Stands::Won {
-                    keys.push((Item::Hard, "hard", "Hard", 1));
+                    keys.push((Item::Hard, "hard", word!("key.hard"), 1));
                 }
                 if self.is_open(planet) {
-                    keys.push((Item::Play, "", "Play", STAR));
+                    keys.push((Item::Play, "", word!("key.play"), STAR));
                 }
             }
         }
@@ -424,7 +425,7 @@ impl Map {
 
     fn space(&self, zones: &Zones) -> Space {
         // As the plate of a sun: that of a closed galaxy may be higher, where only the first sun is.
-        let told = format!("{0} of {0} planets are yours. Tap a planet.", planets().len());
+        let told = word!("map.tap-planet", won = planets().len(), all = planets().len());
         let low =
             seats(zones)[STAR][1] - 18 - Told { words: &told, ..Told::default() }.size(zones.width - 28)[1];
         let Plan { middle, radius, .. } = Plan::of(zones);
@@ -736,12 +737,12 @@ impl Map {
             let one = &galaxies()[galaxy];
             let won = within(galaxy).filter(|planet| self.worlds[*planet].stands >= Stands::Won).count();
             let says = match (&self.gates[galaxy], &one.after[..]) {
-                (None, _) => format!("{won} of {}", one.planets.len()),
+                (None, _) => word!("map.of-all", now = won, all = one.planets.len()),
                 (_, [before]) => {
                     let title = galaxies().iter().find(|one| one.id == *before).map_or("", |one| &one.title);
-                    format!("Win {title}")
+                    word!("map.win", galaxy = title)
                 }
-                (_, before) => format!("Win {} of {}", one.needs, before.len()),
+                (_, before) => word!("map.win-of", needs = one.needs, all = before.len()),
             };
             let tone = if galaxy == self.galaxy { bright } else { quiet };
             let rows = vec![(one.title.clone(), tone), (says, quiet)];
@@ -887,16 +888,16 @@ impl Map {
         match self.at {
             At::Galaxies => {
                 let (won, all) = (won(&mut (0..planets().len())), planets().len());
-                ["Galaxies".into(), format!("{won} of {all} planets are yours. Tap a galaxy.")]
+                [word!("map.galaxies").into(), word!("map.tap-galaxy", won = won, all = all)]
             }
             At::Sun(galaxy) => {
                 let one = &galaxies()[galaxy];
                 let (won, all) = (won(&mut within(galaxy)), one.planets.len());
-                [one.title.clone(), format!("{won} of {all} planets are yours. Tap a planet.")]
+                [one.title.clone(), word!("map.tap-planet", won = won, all = all)]
             }
             At::Planet(planet) => {
                 let world = &self.worlds[planet];
-                [if self.is_open(planet) { "" } else { "Closed" }.into(), world.words.clone()]
+                [if self.is_open(planet) { "" } else { word!("map.closed") }.into(), world.words.clone()]
             }
         }
     }
@@ -918,7 +919,8 @@ impl Map {
         plate::bare(picture, place);
         looks_out(picture, [x + 38, y + 38], gift.stands, if has { Tone::Glacier } else { Tone::Shade });
         let left = x + if zones.upright { ASIDE } else { ASIDE - 4 };
-        text::line(picture, if has { "You have" } else { "You get" }, left, y + FREE, false, Tone::Shade);
+        let whose = if has { word!("map.you-have") } else { word!("map.you-get") };
+        text::line(picture, whose, left, y + FREE, false, Tone::Shade);
         text::line(picture, gift.name, left, y + FREE + ROW, false, Tone::Night);
         let (from, row) = if zones.upright { (left, y + FREE + 2 * ROW) } else { (x + FREE, y + ASIDE) };
         text::words(picture, gift.line, from, row, x + wide - FREE - from, Tone::Shade);
@@ -937,7 +939,7 @@ impl Map {
     /// The coins there are, and the pause sign.
     fn draw_head(&self, picture: &mut Picture, zones: &Zones) {
         let coin = zones.sign("coin");
-        let words = format!("{} of {}", self.coins, self.all_coins);
+        let words = word!("map.of-all", now = self.coins, all = self.all_coins);
         let (x, y) = (8, zones.top + 5);
         picture.fill(
             x - 2,
@@ -1039,21 +1041,22 @@ impl Map {
             Item::Planet(planet) => {
                 let world = &self.worlds[planet];
                 let stands = match world.stands {
-                    Stands::Closed => "closed",
-                    Stands::Open => "open",
-                    Stands::Won => "won",
-                    Stands::Hard => "won hard",
+                    Stands::Closed => word!("said.closed"),
+                    Stands::Open => word!("said.open"),
+                    Stands::Won => word!("said.won"),
+                    Stands::Hard => word!("said.won-hard"),
                 };
                 let gives = world.level.gives.as_deref().and_then(gift);
-                let gives = gives.map_or(String::new(), |gift| format!(", gives {}", gift.name));
-                let last = if is_final(world.level) { ", final" } else { "" };
-                format!("{}{last}, {stands}{gives}", world.level.title)
+                let gives = gives.map_or(String::new(), |gift| word!("said.gives", gift = gift.name));
+                let last = if is_final(world.level) { word!("said.final") } else { "" };
+                words::commas(&[world.level.title.as_str(), last, stands, &gives])
             }
             Item::Galaxy(galaxy) => {
-                let stands = if self.gates[galaxy].is_none() { "open" } else { "closed" };
-                format!("{}, {stands}", galaxies()[galaxy].title)
+                let stands =
+                    if self.gates[galaxy].is_none() { word!("said.open") } else { word!("said.closed") };
+                words::commas(&[galaxies()[galaxy].title.as_str(), stands])
             }
-            Item::Thing => "Guide".into(),
+            Item::Thing => word!("key.guide").into(),
             _ => named(item).unwrap_or(format!("{item:?}")),
         }
     }
@@ -1206,7 +1209,7 @@ impl Place for Map {
             return self.pause.controls(shared, &zones);
         }
         let control = |item| Control { name: self.name(item), place: self.place(item, &zones), on: true };
-        let coins = format!("Coins, {} of {}", self.coins, self.all_coins);
+        let coins = word!("said.coins", now = self.coins, all = self.all_coins);
         let coins = Control { name: coins, place: [10, zones.top + 4, 40, 24], on: false };
         self.items().into_iter().map(control).chain([coins]).collect()
     }
@@ -1238,7 +1241,7 @@ impl Place for Map {
             _ => vec![name, words],
         };
         let planet = if let Item::Planet(planet) = thing { self.worlds[planet].score } else { None };
-        let score = planet.map(|score| format!("Score {score}"));
+        let score = planet.map(|score| word!("said.points", score = score));
         [self.name(self.over.unwrap_or(thing))].into_iter().chain(words).chain(score).collect()
     }
 }

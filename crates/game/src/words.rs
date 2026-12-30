@@ -305,4 +305,64 @@ mod tests {
         assert_eq!([list(&[""; 0]), list(&["a"]), list(&["a", "b"])], ["", "a", "a and b"]);
         assert_eq!(list(&["a", "b", "c", "d"]), "a, b, c and d");
     }
+
+    /// The code of the game without comments, tests and the scenes, whose people say something for a look.
+    fn code() -> Vec<(String, String)> {
+        let mut folders = vec![std::path::PathBuf::from(concat!(env!("CARGO_MANIFEST_DIR"), "/src"))];
+        let mut files = Vec::new();
+        while let Some(folder) = folders.pop() {
+            for entry in std::fs::read_dir(folder).unwrap() {
+                let path = entry.unwrap().path();
+                let name = path.file_name().unwrap().to_string_lossy().into_owned();
+                if path.is_dir() {
+                    folders.push(path);
+                } else if !["words.rs", "read.rs", "scenes.rs", "table.rs", "whole.rs"].contains(&&*name) {
+                    let text = std::fs::read_to_string(&path).unwrap();
+                    let ends = ["mod tests {", "const SCENES:", "const TWO:"]
+                        .map(|end| text.find(end).unwrap_or(text.len()));
+                    let lines = text[..ends.into_iter().min().unwrap_or(0)].lines();
+                    let lines = lines.filter(|line| !line.trim_start().starts_with("//"));
+                    files.push((name, lines.collect::<Vec<_>>().join("\n")));
+                }
+            }
+        }
+        files
+    }
+
+    #[test]
+    fn no_english_is_left_in_the_code_and_no_word_without_a_place() {
+        // What stops the game for whoever builds it, and the lines a state is read from.
+        const QUIET: [&str; 5] = ["expect(", "unreachable!(", "panic!(", "assert!(", "reason = "];
+        const STATE: [&str; 6] = ["sides ", "goal ", "skills ", "learnt ", "allow ", "race "];
+        let code = code();
+        for (file, code) in &code {
+            let code = code.replace("\\\"", "").replace("'\"'", "");
+            let parts: Vec<&str> = code.split('"').collect();
+            for (before, text) in parts.iter().step_by(2).zip(parts.iter().skip(1).step_by(2)) {
+                let quiet = QUIET.iter().any(|quiet| before.ends_with(quiet));
+                let lines = text.split("\\n").filter(|line| !STATE.iter().any(|word| line.starts_with(word)));
+                let says = |line: &str| {
+                    let words: Vec<&str> =
+                        line.split(' ').map(|word| word.trim_matches([',', '.', ':'])).collect();
+                    let small = |word: &str| {
+                        !word.is_empty() && word.chars().all(|letter| letter.is_ascii_lowercase())
+                    };
+                    let large = |word: &&str| {
+                        let mut letters = word.chars();
+                        letters.next().is_some_and(|first| first.is_ascii_uppercase())
+                            && small(letters.as_str())
+                    };
+                    words.iter().any(large) || words.windows(2).any(|two| small(two[0]) && small(two[1]))
+                };
+                assert!(
+                    quiet || !lines.into_iter().any(says),
+                    "{file}: \"{text}\" belongs into words/en.txt"
+                );
+            }
+        }
+        for (name, _) in NAMES {
+            let asked = code.iter().any(|(_, code)| code.contains(&format!("\"{name}\"")));
+            assert!(asked || name.starts_with("list."), "nobody asks for `{name}`");
+        }
+    }
 }

@@ -10,69 +10,27 @@ use rules::Skill;
 
 use crate::match_::find;
 use crate::place::{Frame, Go, Main, Place, Row, Shared, places};
-use crate::play::ending::gift;
 use crate::play::hud::Zones;
+use crate::play::skills;
 use crate::save::Save;
 use crate::scenes::Scene;
 use crate::shown::Shown;
 use crate::space::{Camera, draw_stars};
+use crate::words::{self, word};
 use crate::{Control, Input, Key, Sound};
 
-struct Page {
-    name: &'static str,
-    text: &'static str,
-    /// The planets where its thing can be met first, by `Level::id`.
-    from: &'static [u32],
-}
-
-/// In the order of `docs/play.md`, "The guide", and of `Shown::page`.
-const PAGES: [Page; 8] = [
-    Page {
-        name: "Land",
-        text: "A unit takes one tile a turn, beside your land. On the way it walks up to 4 tiles through your own.",
-        from: &[31],
-    },
-    Page {
-        name: "Ore",
-        text: "Your base gives 1 ore a turn, a drill 2. Everything costs more, the more of it you have.",
-        from: &[31],
-    },
-    Page {
-        name: "Units",
-        text: "Rank 1, one line, takes empty land, a rival's too. Rank 2, two lines, takes rank 1, drills \
-               and bases. Rank 3 takes towers too, and every unit.",
-        from: &[31],
-    },
-    Page {
-        name: "Energy",
-        text: "A free tile gives 1, panels give 2. Units eat 1 or 2, a drill 3. Too little, and units go dark.",
-        from: &[32],
-    },
-    Page {
-        name: "Skills",
-        text: "A planet you win gives a skill for good. In a match you pay ore to learn it. \
-               Each one makes the next dearer.",
-        from: &[32],
-    },
-    Page {
-        name: "Bases",
-        text: "Rank 2 can take a base. Land that lost its base or was cut off founds a new one where \
-               no unit stands. Else all of it is lost, units too.",
-        from: &[33],
-    },
-    Page {
-        name: "Towers",
-        text: "A tower guards its tile and your tiles beside it: rank 1 and 2 stay out. A high tower stops \
-               all, for 3 energy a turn. With no energy left it stops nobody.",
-        // The outer wall, The back door, and free play, which The stolen base opens.
-        from: &[40, 44, 49],
-    },
-    Page {
-        name: "Win and lose",
-        text: "Hold land up to the line, mostly for 3 turns, or leave no rival a base: then win or play \
-               on. You lose when a rival does it, or when no base is left to you.",
-        from: &[31],
-    },
+/// Where the thing of a page can be met first, by `Level::id`. In the order of `docs/play.md`, "The guide", of
+/// `Shown::page` and of [`words`].
+const PAGES: [&[u32]; 8] = [
+    &[31],
+    &[31],
+    &[31],
+    &[32],
+    &[32],
+    &[33],
+    // The outer wall, The back door, and free play, which The stolen base opens.
+    &[40, 44, 49],
+    &[31],
 ];
 
 /// So many pages there are at most: behind [`PAGES`] one for each skill.
@@ -85,17 +43,24 @@ fn skill(page: usize) -> Option<Skill> {
 
 /// The name of a page and its words.
 fn words(page: usize) -> (&'static str, &'static str) {
-    match skill(page) {
-        Some(skill) => gift(&skill.to_string()).map_or(("", ""), |gift| (gift.name, gift.line)),
-        None => (PAGES[page].name, PAGES[page].text),
-    }
+    let pages = [
+        (word!("guide-name.land"), word!("guide.land")),
+        (word!("guide-name.ore"), word!("guide.ore")),
+        (word!("guide-name.units"), word!("guide.units")),
+        (word!("guide-name.energy"), word!("guide.energy")),
+        (word!("guide-name.skills"), word!("guide.skills")),
+        (word!("guide-name.bases"), word!("guide.bases")),
+        (word!("guide-name.towers"), word!("guide.towers")),
+        (word!("guide-name.win"), word!("guide.win")),
+    ];
+    skill(page).map_or_else(|| pages[page], |skill| (skills::name(skill).text, skills::line(skill)))
 }
 
 /// The pages whose thing was met, and those of the skills that were found. Those of the first planet are always there.
 fn met(save: &Save) -> Vec<usize> {
     let playing = save.playing.as_ref().map(|game| game.level());
     let was_on = |id: &u32| {
-        *id == PAGES[0].from[0]
+        *id == PAGES[0][0]
             || playing == Some(*id)
             || save.heard.contains(&format!("start{id}"))
             || find(&[], *id).is_some_and(|planet| save.has_won(planet))
@@ -103,7 +68,7 @@ fn met(save: &Save) -> Vec<usize> {
     let found = save.found();
     let is_there = |page: &usize| match skill(*page) {
         Some(skill) => found.contains(&skill),
-        None => PAGES[*page].from.iter().any(was_on),
+        None => PAGES[*page].iter().any(was_on),
     };
     (0..ALL).filter(is_there).collect()
 }
@@ -131,9 +96,9 @@ impl Item {
 
     fn draw(self, picture: &mut Picture, zones: &Zones, touch: Touch, ms: f64) {
         let (sign, word, form) = match self {
-            Item::Back => ("", "Back", Form::Star),
-            Item::Before => ("before", "Before", Form::Beside),
-            Item::Next => ("play", "Next", Form::Beside),
+            Item::Back => ("", word!("key.back"), Form::Star),
+            Item::Before => ("before", word!("key.page-before"), Form::Beside),
+            Item::Next => ("play", word!("key.next-page"), Form::Beside),
         };
         let state = if self == Item::Back { State::Next } else { State::Ready };
         Cap { sign, word, form, state, touch, ms, ..Cap::default() }.draw(picture, self.place(zones));
@@ -230,7 +195,7 @@ impl Guide {
     fn page(&self, shared: &Shared) -> usize {
         let newest = || {
             let pages = self.pages(shared).into_iter().filter(|page| *page < PAGES.len());
-            pages.min_by_key(|page| Reverse(PAGES[*page].from[0]))
+            pages.min_by_key(|page| Reverse(PAGES[*page][0]))
         };
         self.page.or_else(newest).unwrap_or(0)
     }
@@ -238,7 +203,8 @@ impl Guide {
     /// "7 of 14".
     fn count(&self, shared: &Shared) -> String {
         let (pages, page) = (self.pages(shared), self.page(shared));
-        format!("{} of {}", pages.iter().filter(|other| **other <= page).count(), pages.len())
+        let count = pages.iter().filter(|other| **other <= page).count();
+        word!("guide.page", page = count, all = pages.len())
     }
 
     fn tap(&mut self, shared: &mut Shared, item: Item) {
@@ -260,7 +226,7 @@ impl Guide {
         let (name, words) = words(self.page(shared));
         draw_stars(picture, &Camera { at: [0.; 2], zoom: 1. }, self.time);
         if let Some((x, y)) = plan.head {
-            text::centred(picture, "Guide", x, y, true, Tone::Snow);
+            text::centred(picture, word!("guide.title"), x, y, true, Tone::Snow);
         }
         plate::bare(picture, plan.page);
         if let Some((_, shown)) = &self.shown {
@@ -352,9 +318,9 @@ impl Place for Guide {
     fn controls(&self, shared: &Shared) -> Vec<Control> {
         let zones = Zones::new(&shared.screen);
         let name = |item| match item {
-            Item::Back => "Back",
-            Item::Before => "Page before",
-            Item::Next => "Next page",
+            Item::Back => word!("key.back"),
+            Item::Before => word!("said.page-before"),
+            Item::Next => word!("said.next-page"),
         };
         let control = |item: Item| Control { name: name(item).into(), place: item.place(&zones), on: true };
         Item::ALL.map(control).into()
@@ -366,7 +332,8 @@ impl Place for Guide {
 
     fn said(&self, shared: &Shared) -> Vec<String> {
         let (name, words) = words(self.page(shared));
-        vec!["Guide".into(), format!("{name}, {}", self.count(shared)), words.into()]
+        let name = words::commas(&[name, &self.count(shared)]);
+        vec![word!("guide.title").into(), name, words.into()]
     }
 }
 
@@ -424,8 +391,8 @@ mod tests {
     #[test]
     fn the_numbers_are_those_of_the_rules() {
         let numbers = |name: &str| -> Vec<i32> {
-            let page = PAGES.iter().find(|page| page.name == name).unwrap();
-            page.text.split(|c: char| !c.is_ascii_digit()).filter_map(|word| word.parse().ok()).collect()
+            let (_, text) = (0..PAGES.len()).map(words).find(|(title, _)| *title == name).unwrap();
+            text.split(|c: char| !c.is_ascii_digit()).filter_map(|word| word.parse().ok()).collect()
         };
         assert_eq!(numbers("Land"), [STEPS as i32]);
         assert_eq!(numbers("Ore"), [income(Cover::Base).ore, DRILL_GIVES]);
