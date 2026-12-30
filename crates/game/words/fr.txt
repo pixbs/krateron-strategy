@@ -86,6 +86,7 @@ key.motion: Animation
 key.speed-1: Vitesse 1
 key.speed-2: Vitesse 2
 key.speed-3: Vitesse 3
+key.privacy: Données
 pause.privacy: Politique de confidentialité
 
 # PLATE above the keys.

@@ -25,6 +25,8 @@ enum Item {
     Motion,
     Rival,
     Guide,
+    /// Only on the map: out to the privacy policy, in the browser of the system.
+    Privacy,
     Again,
     Map,
     /// Goes on: with the match, or on the map.
@@ -33,12 +35,13 @@ enum Item {
 
 impl Item {
     /// As they stand and as Tab goes through them, the star last.
-    const ALL: [Item; 8] = [
+    const ALL: [Item; 9] = [
         Item::Sound,
         Item::Music,
         Item::Motion,
         Item::Rival,
         Item::Guide,
+        Item::Privacy,
         Item::Again,
         Item::Map,
         Item::Play,
@@ -47,6 +50,13 @@ impl Item {
 
 /// Milliseconds from one picture of the star to the next.
 const PICTURE: f64 = 1000.0 / 12.0;
+
+/// What a shell opens: `Game::link`.
+const PRIVACY: &str = "https://krateron.com/privacy";
+/// Between two words side by side on the map, as between Speed 1 and Guide.
+const AIR: i32 = 18;
+/// From a word to the right edge there, as from the pause sign.
+const EDGE: i32 = 10;
 
 /// What the place does after an input.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -106,7 +116,11 @@ impl Pause {
     /// What has a key, as Tab goes through them.
     fn items(&self) -> impl Iterator<Item = Item> + use<> {
         let map = self.map;
-        Item::ALL.into_iter().filter(move |item| !map || !matches!(item, Item::Map | Item::Again))
+        Item::ALL.into_iter().filter(move |item| match item {
+            Item::Map | Item::Again => !map,
+            Item::Privacy => map,
+            _ => true,
+        })
     }
 
     fn key(&self, item: Item, shared: &Shared) -> Cap<'static> {
@@ -117,6 +131,7 @@ impl Pause {
             Item::Map => ("map", word!("key.map"), true),
             Item::Again => ("again", word!("key.again"), true),
             Item::Guide => ("guide", word!("key.guide"), true),
+            Item::Privacy => ("privacy", word!("key.privacy"), true),
             Item::Sound if settings.sound => ("sound", word!("key.sound"), true),
             Item::Sound => ("sound-off", word!("key.sound"), false),
             Item::Music if settings.music => ("music", word!("key.music"), true),
@@ -143,30 +158,47 @@ impl Pause {
             Item::Sound => named!("key.sound"),
             Item::Music => named!("key.music"),
             Item::Motion => named!("key.motion"),
+            Item::Privacy => return word!("pause.privacy").into(),
             _ => return word.into(),
         };
         if state == Look::Dear { word!("said.off", what = what) } else { word!("said.on", what = what) }
     }
 
+    /// The widest word this key can have: no key moves when one is changed.
+    fn widest(item: Item) -> i32 {
+        let words: &[&str] = match item {
+            Item::Sound => &[word!("key.sound")],
+            Item::Music => &[word!("key.music")],
+            Item::Motion => &[word!("key.motion")],
+            Item::Rival => &[word!("key.speed-1"), word!("key.speed-2"), word!("key.speed-3")],
+            Item::Guide => &[word!("key.guide")],
+            Item::Privacy => &[word!("key.privacy")],
+            Item::Again => &[word!("key.again")],
+            Item::Map | Item::Play => &[word!("key.map")],
+        };
+        words.iter().map(|word| text::width(word, false)).max().unwrap_or(0)
+    }
+
     /// Each key with its place, and the place of a plate with these words.
     fn laid(&self, zones: &Zones, told: &Told) -> (Vec<(Item, column::Place)>, column::Place) {
         let main = if self.map { Main::Outside(1) } else { Main::Match(1) };
-        // All words a small key can have: no key moves when one is changed.
-        let words = [
-            word!("key.sound"),
-            word!("key.music"),
-            word!("key.motion"),
-            word!("key.speed-1"),
-            word!("key.speed-2"),
-            word!("key.speed-3"),
-            word!("key.guide"),
-            word!("key.again"),
-            word!("key.map"),
-        ];
-        let wide = words.iter().map(|word| text::width(word, false)).max().unwrap_or(0);
-        let row = Row::Comb(self.items().count() as i32 - 1, wide);
-        let places = places(zones, main, row, told);
-        (self.items().zip(places.row.into_iter().chain(places.main)).collect(), places.plate)
+        let words: Vec<_> = self.items().filter(|item| *item != Item::Play).map(Self::widest).collect();
+        let comb = |wide| places(zones, main, Row::Comb(words.len() as i32, wide), told);
+        let wide = words.iter().copied().max().unwrap_or(0);
+        let mut all = comb(wide);
+        if self.map {
+            let beside = (1..words.len()).filter(|i| all.row[i - 1][1] == all.row[*i][1]);
+            // `places` leaves 4 between two words that are as wide as the widest.
+            let pair = beside.map(|i| (words[i - 1] + words[i] + 1) / 2 + AIR - 4).max().unwrap_or(0);
+            // Even, or half a step loses a pixel.
+            all = comb((wide.max(pair) + 1) / 2 * 2);
+            if !zones.upright {
+                let end = |([x, _, width, _], word): (&column::Place, &i32)| x + width / 2 + word / 2;
+                let over = all.row.iter().zip(&words).map(end).max().unwrap_or(0) + EDGE - zones.width;
+                all.row.iter_mut().for_each(|place| place[0] -= over.max(0));
+            }
+        }
+        (self.items().zip(all.row.into_iter().chain(all.main)).collect(), all.plate)
     }
 
     pub fn is_open(&self) -> bool {
@@ -251,6 +283,10 @@ impl Pause {
         match item {
             Item::Map => return Paused::Go(Go::Map),
             Item::Guide => return Paused::Go(Go::Guide(None)),
+            Item::Privacy => {
+                shared.link = Some(PRIVACY);
+                return Paused::Held;
+            }
             Item::Play => {
                 *self = Pause::default();
                 return Paused::Held;
@@ -462,6 +498,69 @@ mod tests {
     }
 
     #[test]
+    fn privacy_asks_once_for_its_address_and_changes_nothing() {
+        let screen = |width, height, density| Screen { width, height, density, covered: [0.0; 4] };
+        for screen in [PHONE, screen(585, 745, 1.0), screen(1440, 900, 1.0), screen(1440, 420, 1.0)] {
+            let mut game = Game::scene("pause-map").unwrap();
+            game.input(Input::Still(true));
+            game.input(Input::Screen(screen));
+            game.frame(0.0);
+            let (picture, before) = (game.picture().tones.clone(), names(&game));
+            assert_eq!(before[4..], ["Guide", "Privacy policy", "Map"]);
+            let links: Vec<_> = game.controls().iter().map(Control::kind).collect();
+            assert_eq!(links, [1, 1, 1, 1, 1, 2, 1]);
+            tap(&mut game, "Privacy");
+            assert_eq!(game.link(), Some("https://krateron.com/privacy"));
+            assert_eq!(game.link(), None);
+            let output = game.frame(0.1);
+            assert_eq!((output.save, game.link()), (None, None));
+            assert_eq!(names(&game), before);
+            assert!(game.picture().tones == picture);
+            (0..6).for_each(|_| game.input(Input::Key(Key::Next)));
+            assert_eq!(game.said(), "Privacy policy");
+            game.input(Input::Key(Key::Accept));
+            assert_eq!(game.link(), Some(PRIVACY));
+        }
+    }
+
+    #[test]
+    fn all_words_on_the_map_have_air_around_them() {
+        crate::words::in_each(|| {
+            let mut shared = Shared::new(None);
+            for (width, height, density) in [
+                (780, 1688, 2.0),
+                (1080, 2340, 3.0),
+                (585, 745, 1.0),
+                (1640, 2360, 2.0),
+                (1440, 900, 1.0),
+                (2532, 1170, 3.0),
+                (1440, 420, 1.0),
+            ] {
+                let zones = Zones::new(&Screen { width, height, density, covered: [0.0; 4] });
+                for rival in 1..=3 {
+                    shared.save.settings.rival = rival;
+                    let pause = Pause::rests(true);
+                    let (mut keys, _) = pause.laid(&zones, &Told::default());
+                    keys.pop();
+                    let ends = keys.iter().map(|(item, [x, y, wide, _])| {
+                        let word = text::width(pause.key(*item, &shared).word, false);
+                        assert!(word <= *wide, "{item:?} is broken on {width} x {height}");
+                        (*y, x + wide / 2 - (word + 1) / 2, x + wide / 2 + word / 2)
+                    });
+                    let ends: Vec<_> = ends.collect();
+                    let name = format!("{width} x {height}: {ends:?}");
+                    assert!(
+                        ends.iter().all(|(_, from, to)| *from >= EDGE && to + EDGE <= zones.width),
+                        "{name}"
+                    );
+                    let apart = |two: &[(i32, i32, i32)]| two[0].0 != two[1].0 || two[1].1 - two[0].2 >= AIR;
+                    assert!(ends.windows(2).all(apart), "{name}");
+                }
+            }
+        });
+    }
+
+    #[test]
     fn the_guide_leads_back_to_the_match_as_it_was() {
         let mut game = paused(PHONE);
         // So that the star does not beat.
@@ -525,7 +624,8 @@ mod tests {
                     let (keys, plate) = pause
                         .laid(&zones, &Told { name: "The outer wall", words: &words, ..Told::default() });
                     assert_eq!(keys.len(), pause.items().count());
-                    let mut places = vec![plate];
+                    // The map has no plate.
+                    let mut places = if map { vec![] } else { vec![plate] };
                     for (item, place) in keys {
                         let word = pause.key(item, &shared).word;
                         let rows = text::split(word, place[2], false);

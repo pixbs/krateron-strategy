@@ -12,7 +12,7 @@ box.addEventListener('click', (event) => {
   if (button && button.ariaDisabled !== 'true') press([...box.children].indexOf(button))
 })
 
-/** `controls`: one a line, left top width height on name; `said`: one thing a line, a line that changes is read out; `size`: CSS pixels for a pixel of the picture; `use` presses the control of a line. */
+/** `controls`: one a line, left top width height kind name, kind 0 off, 1 on, 2 a link; `said`: one thing a line, a line that changes is read out; `size`: CSS pixels for a pixel of the picture; `use` presses the control of a line. */
 export function show(controls, said, size, use) {
   press = use
   const now = `${size}\n${controls}\n\n${said}`
@@ -25,11 +25,13 @@ export function show(controls, said, size, use) {
     box.lastChild.remove()
   }
   lines.forEach((line, i) => {
-    const [left, top, width, height, on, ...name] = line.split(' ')
+    const [left, top, width, height, kind, ...name] = line.split(' ')
     const button = box.children[i] ?? box.appendChild(Object.assign(document.createElement('button'), { type: 'button', tabIndex: -1 }))
     Object.assign(button.style, { left: `${left * size}px`, top: `${top * size}px`, width: `${width * size}px`, height: `${height * size}px` })
     write(button, name.join(' '))
-    button.ariaDisabled = on === '1' ? 'false' : 'true'
+    button.ariaDisabled = kind === '0' ? 'true' : 'false'
+    if (kind === '2') button.setAttribute('role', 'link')
+    else button.removeAttribute('role')
   })
   said.split('\n').forEach((line, i) => write(told.children[i] ?? told.appendChild(document.createElement('p')), line))
   while (told.children.length > said.split('\n').length) told.lastChild.remove()

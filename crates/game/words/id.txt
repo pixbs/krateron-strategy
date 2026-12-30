@@ -84,6 +84,7 @@ key.speed-1: Laju 1
 key.speed-2: Laju 2
 key.speed-3: Laju 3
 # The pause of the map: a link that opens the page in the browser.
+key.privacy: Privasi
 pause.privacy: Kebijakan privasi
 
 # PLATE above the keys

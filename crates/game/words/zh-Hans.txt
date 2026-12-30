@@ -78,6 +78,7 @@ key.motion: 动画
 key.speed-1: 速度1
 key.speed-2: 速度2
 key.speed-3: 速度3
+key.privacy: 隐私
 pause.privacy: 隐私政策
 
 # The plate above the keys.

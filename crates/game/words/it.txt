@@ -86,6 +86,7 @@ key.motion: Effetti
 key.speed-1: Ritmo 1
 key.speed-2: Ritmo 2
 key.speed-3: Ritmo 3
+key.privacy: Privacy
 pause.privacy: Informativa sulla privacy
 
 name.unit: Unità

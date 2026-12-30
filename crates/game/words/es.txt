@@ -85,6 +85,7 @@ key.motion: Animación
 key.speed-1: Ritmo 1
 key.speed-2: Ritmo 2
 key.speed-3: Ritmo 3
+key.privacy: Datos
 pause.privacy: Política de privacidad
 
 # PLATE above the keys.

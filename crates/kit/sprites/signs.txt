@@ -231,6 +231,18 @@ nnn..nnn
 nnn..nnn
 nnn..nnn
 
+privacy 9 10
+....n....
+..nnnnn..
+nnnnnnnnn
+nnnnnnnnn
+nnnnnnnnn
+nnnnnnnnn
+.nnnnnnn.
+.nnnnnnn.
+..nnnnn..
+....n....
+
 again 10 10
 ....n.....
 ....nn....
