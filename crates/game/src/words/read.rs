@@ -5,16 +5,40 @@ pub struct Line<'a> {
     pub name: &'a str,
     pub cases: Vec<(&'a str, &'a str)>,
     pub text: &'a str,
+    /// The comment above it.
+    pub note: &'a str,
+}
+
+/// All `{places}` of a text.
+fn places(text: &str) -> impl Iterator<Item = &str> {
+    text.split('{').skip(1).filter_map(|part| Some(part.split_once('}')?.0))
 }
 
 impl<'a> Line<'a> {
     /// The places its text and its cases name.
     pub fn places(&self) -> impl Iterator<Item = &'a str> {
-        let text = self.text.split('{').skip(1).filter_map(|part| Some(part.split_once('}')?.0));
-        text.chain(self.cases.iter().map(|(place, _)| *place))
+        places(self.text).chain(self.cases.iter().map(|(place, _)| *place))
     }
 
-    fn new(line: &'a str) -> Result<Self, String> {
+    /// Those too that only the comment above names: any language may use them.
+    #[allow(dead_code, reason = "the build asks")]
+    pub fn offers(&self) -> impl Iterator<Item = &'a str> {
+        self.places().chain(places(self.note))
+    }
+
+    /// `Room: 62 pixels` in the comment above: how wide it may be in small letters.
+    #[allow(dead_code, reason = "the proof asks")]
+    pub fn room(&self) -> Option<i32> {
+        self.note.split_once("Room: ")?.1.split(' ').next()?.parse().ok()
+    }
+
+    /// Somebody says it: `planet.47.start.1.hood`.
+    #[allow(dead_code, reason = "the proof asks")]
+    pub fn is_said(&self) -> bool {
+        matches!(self.name.split('.').collect::<Vec<_>>()[..], ["galaxy" | "planet", _, _, _, _])
+    }
+
+    fn new(line: &'a str, note: &'a str) -> Result<Self, String> {
         let (head, text) = line.split_once(": ").ok_or("no colon and blank after the name")?;
         let mut head = head.split(' ');
         let name = head.next().unwrap_or_default();
@@ -31,7 +55,7 @@ impl<'a> Line<'a> {
             let case = part.split_once('=').filter(|(place, value)| plain(place, "_") && plain(value, "-"));
             case.ok_or(format!("`{part}` is no case: `units=one`"))
         };
-        let line = Self { name, cases: head.map(case).collect::<Result<_, _>>()?, text };
+        let line = Self { name, cases: head.map(case).collect::<Result<_, _>>()?, text, note };
         if text.trim() != text || text.is_empty() {
             return Err("no text, or a blank before or after it".into());
         }
@@ -48,10 +72,16 @@ impl<'a> Line<'a> {
 /// All lines, or what is wrong with one and its number. `#` starts a comment.
 pub fn read(file: &str) -> Result<Vec<(usize, Line<'_>)>, (usize, String)> {
     let mut lines: Vec<(usize, Line)> = Vec::new();
-    for (number, line) in (1..).zip(file.lines()) {
-        if !line.is_empty() && !line.starts_with('#') {
-            lines.push((number, Line::new(line).map_err(|why| (number, why))?));
+    // Where the last comment stands, and where the line that is read begins.
+    let (mut note, mut from) = (0..0, 0);
+    for (number, whole) in (1..).zip(file.split_inclusive('\n')) {
+        let line = whole.trim_end_matches(['\n', '\r']);
+        if line.starts_with('#') {
+            note = if note.end == from { note.start } else { from }..from + whole.len();
+        } else if !line.is_empty() {
+            lines.push((number, Line::new(line, &file[note.clone()]).map_err(|why| (number, why))?));
         }
+        from += whole.len();
     }
     Ok(lines)
 }
@@ -76,42 +106,44 @@ pub fn form(language: &str, number: u64) -> &'static str {
     }
 }
 
-/// What only the whole file shows. `names`: those of the English one.
-#[allow(dead_code, reason = "the build asks")]
-pub fn check(language: &str, lines: &[(usize, Line)], names: &[&str]) -> Result<(), (usize, String)> {
+/// What only the whole file shows: each mistake with the number of its line. `names`: those of the English files, with
+/// the places each of them offers.
+pub fn check(language: &str, lines: &[(usize, Line)], names: &[(&str, &[&str])]) -> Vec<(usize, String)> {
     let forms: Vec<&str> =
         ["one", "few"].into_iter().filter(|form| (0..9).any(|n| self::form(language, n) == *form)).collect();
     // The case of a word that is put into a place is the last part of its name.
     let known = |value: &str| {
         value.parse::<u32>().is_ok()
             || forms.contains(&value)
-            || names.iter().any(|name| name.rsplit_once('.').is_some_and(|(_, last)| last == value))
+            || names.iter().any(|(name, _)| name.rsplit_once('.').is_some_and(|(_, last)| last == value))
     };
+    let mut all = Vec::new();
     for (at, (number, line)) in lines.iter().enumerate() {
-        let wrong = |why: String| Err((*number, why));
+        let mut wrong = |why: String| all.push((*number, why));
         let alike = || lines.iter().map(|(_, other)| other).filter(|other| other.name == line.name);
-        if !names.contains(&line.name) {
-            return wrong(format!("the English file has no `{}`", line.name));
-        }
+        let Some((_, offered)) = names.iter().find(|(name, _)| *name == line.name) else {
+            wrong(format!("`{}` is left over, English has no such name", line.name));
+            continue;
+        };
         if lines[..at].iter().any(|(_, other)| other.name == line.name && other.cases == line.cases) {
-            return wrong(format!("`{}` is there twice", line.name));
+            wrong(format!("`{}` is there twice", line.name));
         }
         if !alike().any(|other| other.cases.is_empty()) {
-            return wrong(format!("`{}` needs a line without a case, for all the rest", line.name));
+            wrong(format!("`{}` needs a line without a case, for all the rest", line.name));
+        }
+        for place in line.places().filter(|place| !offered.contains(place)) {
+            wrong(format!("`{}` has no place `{{{place}}}`", line.name));
         }
         for (place, value) in &line.cases {
             if !known(value) {
-                return wrong(format!(
-                    "`{place}={value}`: a number, {}, or the end of a name",
-                    forms.join(", ")
-                ));
+                wrong(format!("`{place}={value}`: a number, {}, or the end of a name", forms.join(", ")));
             }
             for form in forms.iter().filter(|_| forms.contains(value)) {
                 if !alike().any(|other| other.cases.contains(&(place, form))) {
-                    return wrong(format!("`{}` has no line for `{place}={form}`", line.name));
+                    wrong(format!("`{}` has no line for `{place}={form}`", line.name));
                 }
             }
         }
     }
-    Ok(())
+    all
 }

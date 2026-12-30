@@ -77,9 +77,10 @@ Where text and picture disagree, the picture wins.
 | Command | Does |
 |---|---|
 | `cargo x check` | format, lint, tests: all that the checks run |
-| `cargo x check long` | the campaign from the first start to the last win on phone, tablet and desktop, and taps without looking: a minute. Not the measure of towers, some 15 minutes: `cargo test --release -p rivals --test towers -- --ignored --nocapture` |
+| `cargo x check long` | the campaign from the first start to the last win on phone, tablet and desktop, taps without looking, and every scene in every language: a minute. Not the measure of towers, some 15 minutes: `cargo test --release -p rivals --test towers -- --ignored --nocapture` |
 | `cargo x look <scene> [phone\|tablet\|desktop] [language]` | a picture in `.look`, without a browser |
 | `cargo x look all` | every scene |
+| `cargo x words [language]` | what is missing or wrong in a language, each with its line. No word: one line for each language |
 | `cargo x play <galaxy\|planet>` | bots play it, normal and hard: what passes, what fails and by how much, `par`. Under a minute on 3 threads; `THREADS=8` before it for more. A number behind it: so many matches, however long. No word: all planets whose file says `checked` |
 | `cargo x tap <planet> [hard] "x,y ..."` | plays by hand: the picture after these taps and a log of them, in `.look` |
 | `cargo x song <name>` | a song of the game as a file in `.look`, and how long it took. `art/source/music/compare.py` holds it against the approved one |

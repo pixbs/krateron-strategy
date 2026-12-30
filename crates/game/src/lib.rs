@@ -33,6 +33,7 @@ pub use score::Score;
 pub use screen::Screen;
 pub use sound::Sound;
 pub use story::name;
+pub use words::proof::{Proof, prove};
 pub use words::{about, languages, speak};
 
 use kit::character::Who;

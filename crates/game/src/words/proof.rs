@@ -1,0 +1,198 @@
+//! Whether a language is whole and fits: `cargo x words`.
+
+use kit::text;
+
+use super::read::{self, Line};
+use super::{LANGUAGES, NAMES};
+
+/// The most letters of something that is said. More does not fit on the sheet of a small phone.
+const SAID: usize = 136;
+/// The rows of a card, and the room of one on a phone.
+const ROWS: usize = 2;
+const CARD: i32 = 222;
+
+/// What was found, each with its file and line.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct Proof {
+    /// Lines that are still shown in English.
+    pub missing: Vec<String>,
+    pub wrong: Vec<String>,
+}
+
+/// Looks through a language of the game. One that the game does not have misses all.
+pub fn prove(language: &str) -> Proof {
+    let files = LANGUAGES.iter().find(|(name, _)| *name == language).map_or(&[][..], |(_, files)| files);
+    look(language, files)
+}
+
+/// All lines of these files, each with the name of its file.
+fn all<'a>(files: &'a [(&str, &'a str)]) -> impl Iterator<Item = (&'a str, usize, Line<'a>)> {
+    files.iter().flat_map(|(file, text)| {
+        let lines = read::read(text).unwrap_or_default().into_iter();
+        lines.map(|(number, line)| (*file, number, line))
+    })
+}
+
+fn look(language: &str, files: &[(&str, &str)]) -> Proof {
+    let (_, english) = LANGUAGES.iter().find(|(name, _)| *name == "en").expect("the build has read it");
+    let (english, lines): (Vec<_>, Vec<_>) = (all(english).collect(), all(files).collect());
+    let mut proof = Proof::default();
+    let mut known: Vec<&str> = lines.iter().map(|(.., line)| line.name).collect();
+    for (file, number, line) in &english {
+        if !known.contains(&line.name) {
+            known.push(line.name);
+            proof.missing.push(format!("{file}.txt:{number}: `{}` is missing: {}", line.name, line.text));
+        }
+    }
+    let of = |name| english.iter().map(|(.., line)| line).filter(move |line| line.name == name);
+    let offered = NAMES.iter().map(|(name, _)| (*name, of(*name).flat_map(Line::offers).collect()));
+    let offered: Vec<(&str, Vec<&str>)> = offered.collect();
+    let offered: Vec<_> = offered.iter().map(|(name, places)| (*name, places.as_slice())).collect();
+    for (file, text) in files {
+        let wrong = match read::read(text) {
+            Ok(lines) => read::check(language, &lines, &offered),
+            Err(why) => vec![why],
+        };
+        let lines = lines.iter().filter(|(of, ..)| of == file);
+        let faults = lines.flat_map(|(_, number, line)| {
+            let faults = faults(line, &of(line.name).collect::<Vec<_>>()).into_iter();
+            faults.map(move |why| (*number, format!("`{}` {why}", line.name)))
+        });
+        let mut wrong: Vec<_> = wrong.into_iter().chain(faults).collect();
+        wrong.sort_by_key(|(number, _)| *number);
+        proof.wrong.extend(wrong.into_iter().map(|(number, why)| format!("{file}.txt:{number}: {why}")));
+    }
+    proof
+}
+
+/// What is wrong with a line beside the English ones of its name.
+fn faults(line: &Line, english: &[&Line]) -> Vec<String> {
+    let mut wrong = Vec::new();
+    let Some(first) = english.first() else { return wrong };
+    let has = |line: &Line, place: &str| line.places().any(|one| one == place);
+    let mut needed: Vec<&str> =
+        first.places().filter(|place| english.iter().all(|line| has(line, place))).collect();
+    needed.sort_unstable();
+    needed.dedup();
+    for place in needed.into_iter().filter(|place| !has(line, place)) {
+        wrong.push(format!("does not say `{{{place}}}`, and no case does"));
+    }
+    // What the game puts into a place is not known here: as much as two figures.
+    let text: String = (0..)
+        .zip(line.text.split(['{', '}']))
+        .map(|(i, part)| if i % 2 == 0 { part } else { "00" })
+        .collect();
+    let mut strange: Vec<char> =
+        text.chars().filter(|letter| *letter != '|' && !text::has(*letter)).collect();
+    strange.sort_unstable();
+    strange.dedup();
+    if !strange.is_empty() {
+        wrong.push(format!("has letters that nobody drew: {}", strange.iter().collect::<String>()));
+    }
+    let rows: Vec<&str> = text.split('|').collect();
+    let is_card = line.name.ends_with(".card");
+    let room = if is_card { Some(CARD) } else { first.room() };
+    for row in rows.iter().filter(|row| room.is_some_and(|room| text::width(row, false) > room)) {
+        let (wide, room) = (text::width(row, false), room.unwrap_or_default());
+        wrong.push(format!("is {wide} pixels wide, there is room for {room}: {row}"));
+    }
+    if is_card && rows.len() > ROWS {
+        wrong.push(format!("has {} rows, there is room for {ROWS}", rows.len()));
+    }
+    let letters = text.chars().count();
+    if line.is_said() && letters > SAID {
+        wrong.push(format!("has {letters} letters, there is room for {SAID}"));
+    }
+    wrong
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::{Game, Input, Screen, languages, scenes, speak};
+
+    #[test]
+    fn a_language_is_told_each_kind_of_fault_with_its_line() {
+        let long = "Ja ".repeat(46);
+        let story = format!(
+            "planet.31.card: Eins|Zwei|Drei\nplanet.32.card: {}\nplanet.31.start.1.ring: {}\n",
+            "W".repeat(40),
+            long.trim()
+        );
+        let words = "# Wer?\nkey.end: Zug\u{4e00}\nkey.start: Los\nlost.units: Einheiten\nlost.tiles tiles=one: {tiles} {rank}\nlost.tiles: {tiles}\nlost.took side=grau: {side} {rank}\nlost.took: {side} {rank}\n";
+        let proof = look("de", &[("de", words), ("de-story", &story)]);
+        let told = [
+            "de.txt:2: `key.end` has letters that nobody drew: \u{4e00}",
+            "de.txt:3: `key.start` is left over",
+            "de.txt:4: `lost.units` does not say `{units}`",
+            "de.txt:5: `lost.tiles` has no place `{rank}`",
+            "de.txt:7: `side=grau`: a number, one, or the end of a name",
+            "de-story.txt:1: `planet.31.card` has 3 rows",
+            "de-story.txt:2: `planet.32.card` is ",
+            "de-story.txt:3: `planet.31.start.1.ring` has 137 letters",
+        ];
+        for one in told {
+            assert_eq!(
+                proof.wrong.iter().filter(|wrong| wrong.starts_with(one)).count(),
+                1,
+                "{one}: {:#?}",
+                proof.wrong
+            );
+        }
+        assert_eq!(proof.wrong.len(), told.len(), "{:#?}", proof.wrong);
+        assert!(proof.missing.iter().any(|line| line.ends_with("`planet.31` is missing: First steps")));
+        assert!(!proof.missing.iter().any(|line| line.contains("`key.end`")));
+        // The forms of a counted word, by the rules of the language.
+        let forms = look("uk", &[("uk", "lost.units units=one: {units} a\nlost.units: {units} b")]).wrong;
+        assert_eq!(forms, ["uk.txt:1: `lost.units` has no line for `units=few`"]);
+    }
+
+    #[test]
+    fn a_comment_says_how_much_room_the_lines_below_have() {
+        let english = "# Keys. Room: 40 pixels.\nkey.end: End\n\nkey.go: Go\n# On a plate.\nkey.far: Far\n";
+        let english = read::read(english).unwrap();
+        let german = read::read("key.end: Zug beenden\nkey.go: Los\nkey.far: Weit weg von hier").unwrap();
+        let wrong = |at: usize| faults(&german[at].1, &[&english[at].1]);
+        assert!(wrong(0).len() == 1 && wrong(0)[0].ends_with("there is room for 40: Zug beenden"));
+        assert!(wrong(1).is_empty() && wrong(2).is_empty());
+    }
+
+    /// A line that is missing is no fault here: a new one is shown in English until somebody writes it.
+    #[test]
+    fn nothing_is_wrong_in_any_language() {
+        for language in languages() {
+            assert_eq!(prove(language).wrong, Vec::<String>::new());
+        }
+        assert_eq!(prove("en"), Proof::default());
+    }
+
+    #[test]
+    #[ignore = "the end of a milestone"]
+    fn every_language_is_whole_and_opens_every_scene() {
+        let screen = |width, height, density| Screen { width, height, density, covered: [0.0; 4] };
+        let screens = [screen(780, 1688, 2.0), screen(1640, 2360, 2.0), screen(1440, 900, 1.0)];
+        let all: Vec<_> = languages().collect();
+        for some in all.chunks(3) {
+            std::thread::scope(|scope| {
+                for language in some {
+                    scope.spawn(move || {
+                        assert_eq!(prove(language), Proof::default(), "{language}");
+                        speak(language);
+                        for (scene, screen) in
+                            scenes().into_iter().flat_map(|scene| screens.map(|screen| (scene, screen)))
+                        {
+                            let mut game = Game::scene(scene).unwrap();
+                            game.input(Input::Still(true));
+                            game.input(Input::Screen(screen));
+                            assert!(game.frame(0.0).fresh, "{language}, {scene}");
+                            assert!(
+                                game.controls().iter().all(|control| !control.name.is_empty()),
+                                "{language}, {scene}"
+                            );
+                        }
+                    });
+                }
+            });
+        }
+    }
+}
