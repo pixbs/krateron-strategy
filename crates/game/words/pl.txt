@@ -114,6 +114,9 @@ anew.coins: {coins} monet
 anew.skills skills=one: {skills} zdolność
 anew.skills skills=few: {skills} zdolności
 anew.skills: {skills} zdolności
+anew.bought things=one: {things} rzecz ze sklepu
+anew.bought things=few: {things} rzeczy ze sklepu
+anew.bought: {things} rzeczy ze sklepu
 anew.match: rozgrywka na planecie {planet}
 anew.hold: Przytrzymaj 3 sekundy
 anew.then: Wszystko będzie jak przy pierwszym uruchomieniu. Tego nie da się cofnąć.

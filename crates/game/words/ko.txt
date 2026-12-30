@@ -113,6 +113,7 @@ anew.gone: 영영 사라진다: {all}.
 anew.planets: 별 {planets}개
 anew.coins: 코인 {coins}개
 anew.skills: 기술 {skills}개
+anew.bought: 상점에서 산 것 {things}개
 anew.match: {planet}에서 하던 게임
 anew.hold: 3초 동안 꾹 누르기
 anew.then: 모든 것이 처음 켰을 때로 돌아간다. 되돌릴 수 없다.

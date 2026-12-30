@@ -112,6 +112,7 @@ anew.gone: 完全に消える：{all}。
 anew.planets: 星{planets}個
 anew.coins: コイン{coins}枚
 anew.skills: スキル{skills}個
+anew.bought: ストアで買った物{things}個
 anew.match: {planet}の対戦
 anew.hold: 3秒間長押し
 anew.then: すべて最初の状態に戻る。取り消せない。

@@ -112,6 +112,8 @@ anew.coins coins=one: {coins} pièce
 anew.coins: {coins} pièces
 anew.skills skills=one: {skills} talent
 anew.skills: {skills} talents
+anew.bought things=one: {things} achat à la boutique
+anew.bought: {things} achats à la boutique
 anew.match: la partie sur {planet}
 anew.hold: Maintiens appuyé 3 secondes
 anew.then: Tout redevient comme au premier lancement. C’est irréversible.

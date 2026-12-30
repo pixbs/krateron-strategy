@@ -114,6 +114,9 @@ anew.coins: {coins} монет
 anew.skills skills=one: {skills} навык
 anew.skills skills=few: {skills} навыка
 anew.skills: {skills} навыков
+anew.bought things=one: {things} покупка из магазина
+anew.bought things=few: {things} покупки из магазина
+anew.bought: {things} покупок из магазина
 anew.match: партия на планете {planet}
 anew.hold: Держи 3 секунды
 anew.then: Всё станет как при первом запуске. Отменить это нельзя.
