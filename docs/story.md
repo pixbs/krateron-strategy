@@ -3,15 +3,15 @@
 For everybody who writes words, in any language. What each language decides first: `docs/words.md`.
 
 - Krateron is a small planet of ice and basalt. Basalt breaks into six-sided columns, like the pipes of an organ.
-- Its people do not build. They raise, level and split the columns. What they tend is level and stands in blocks: base, drill, panels. What nobody tends is pointed, grows in bundles and has no light: spires. The "columns" of the Lady and the wild spires are the same rock.
+- Its people are called basalt too, like their rock. They do not build. They raise, level and split the columns. What they tend is level and stands in blocks: base, drill, panels. What nobody tends is pointed, grows in bundles and has no light: spires. The "columns" of the Lady and the wild spires are the same rock.
 - Light is life and ownership. One net of light in a side's colour joins all that side has. Red is the player. Blue, yellow and green are rivals: sides, not persons.
-- A unit is a squad of three in long coats, without faces. The head is a disc of light. "A rank 2" is a squad of that rank.
+- A unit is a squad of three in long coats, without faces. The head is a disc of light. It has rank 1, 2 or 3, and "a rank 2" is a squad of that rank. What each thing does: `docs/rules.md`, "Words".
 - A unit without energy goes dark: its light goes out and it is gone. Nobody bleeds, nobody dies in words.
 - The game speaks in pictures of food and light: units eat, panels feed, a unit goes dark. They are meant.
 - All who speak are robots with a sound wave for a face: no eyes, no mouth, no breath. "The people" who left the machines are their owners of old.
 - The player has no name and no gender. The others notice the silence and joke about it.
 - Six short comedies. No war, no villain: each rival is a neighbour with a quirk. A galaxy is named after a kind of rock.
-- Short, warm, dry. Small words, whole sentences, no slang. English never shortens "do not": a calm ground, against which Hood and the officials stand out.
+- Short, warm, dry. Small words, whole sentences, no slang. English never shortens "do not". Figures differ by what they say, not by slang or broken grammar.
 
 ## Rules of the story
 
@@ -52,7 +52,7 @@ The four names are working names. The drawings: `art/source/characters`.
 
 ### How each talks
 
-Read from the approved lines. A name is what the figure looks like, or its role.
+Read from the approved lines. A name stands over the figure's words and is what it looks like, or its role.
 
 | Figure | Looks like | Talks | Never |
 |---|---|---|---|
