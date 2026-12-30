@@ -1,20 +1,41 @@
 # All words of the game in Spanish. What each line is for and how much room it has: en.txt. How it is written: docs/words.md.
+# The world: docs/story.md.
+#
+# Who speaks, by what one sees or by the role:
+#   Ring       Anillo. No article: `Soy Anillo`
+#   Hood       Capucha, he: `un tal Capucha`. His cloak is `capa`
+#   Machine    Máquina, `ella`       Officer    Funcionario, at a counter too
+#   Lady       Señora                Commander  Comandante
+#
+# The galaxies, by the everyday name of the rock:
+#   Toba (tuff), Obsidiana, Galena, Ámbar, Pedernal (flint), Granito
 #
 # One word for one thing:
 #   base            base (f)               panels         paneles (m)
 #   drill           taladro (m)            deep drill     taladro hondo
 #   tower           torre (f)              high tower     torre alta
-#   spires          agujas (f)             clear them     despejar
+#   spires          agujas (f), of rock    clear them     despejar
 #   unit            unidad (f)             rank           rango (m): `un rango 2` is a unit of rank 2
 #   raise a unit    ascender, ascenso      goes dark      se apaga
 #   ore, energy     mineral (m), energía (f), never counted: 2 de mineral, 3 de energía
 #   skill           habilidad (f)          learn          aprender
-#   crossing        cruce                  again          otra vez        harvest   cosecha
-#   coin            moneda (f)             turn           turno (m)
-#   realm, your land  tu territorio        land           terreno (m)     tile      casilla (f)
-#   sides           los rojos, los amarillos, los verdes, los azules: always many, `Los azules ganan`
-# One text for Spain and Latin America: the player is `tú`, several are `ustedes`, `tomar` and never `coger`.
-# No line tells whether a man or a woman plays.
+#   coin            moneda (f)             turn           turno (m)       move      moverse, `su jugada`
+#   your land       tu territorio          land           terreno (m)     tile      casilla (f)
+#   leader          líder                  columns        columnas        counter   ventanilla
+#   line            línea, of panels and to wait behind                   permit    permiso
+#   sides           los rojos, los amarillos, los verdes, los azules: always many, `Los azules ganan`.
+#                   Never a bare `su`: it is his, her, their and your. Say `azul`, `de los azules`.
+#
+# The pictures: units and buildings `comen` energy, panels `alimentan`, a unit without energy `se apaga`.
+# Two words: the planet once more is `Repetir`, the skill is `Doble jugada`, its key `Mover otra vez`.
+# Harvest is `Cantera`, not crops. Crossing is `Cruce`. Sharp is `Astucia`, `astuto`: how cleverly rivals play.
+#
+# Who says what: the interface, Ring and Hood say `tú` to the player. Ring and Hood say `tú` to each other.
+# Hood says `tú` to everybody, at a counter too. Officer, Lady and Commander say `usted`, to the party `ustedes`,
+# and Ring says `usted` to them. The Commander to his soldier: `Apunte eso, soldado.`
+# The Machine speaks to nobody: infinitives, no `yo`, no `usted`.
+# One text for Spain and Latin America: no vosotros, `tomar` and never `coger`.
+# The player has no gender: no line tells whether a man or a woman plays.
 
 list.commas: {text}, {next}
 list.last: {list} y {last}
@@ -66,7 +87,7 @@ key.next-page: Siguiente
 key.find: Buscar
 key.size: Tamaño
 key.rivals: Rivales
-key.sharp: Fuerza
+key.sharp: Astucia
 key.new: Otro
 key.unit: Unidad
 key.rank-up: Ascender
@@ -77,7 +98,7 @@ key.high-tower: Torre alta
 key.rank: Rango {rank}
 key.base: Base
 key.build: Construir
-key.move-again: Otra vez
+key.move-again: Mover otra vez
 key.skills: Habilidades
 key.learn: Aprender
 key.sound: Sonido
@@ -185,7 +206,7 @@ water.name: Agua
 water.text: Por aquí no camina nadie.
 water.crossing: Con Cruce se pasa una casilla.
 spires.name: Agujas
-spires.text: No dan nada y se extienden. Entra para despejarlas.
+spires.text: Roca salvaje: no da nada y se extiende. Entra para despejarla.
 land.name: Terreno vacío
 land.gives: Da 1 de energía por turno.
 land.walk: Tus unidades caminan por aquí.
@@ -193,14 +214,14 @@ land.tower: Una torre protege el terreno de al lado.
 
 base.gives-both: Da 1 de mineral y 1 de energía por turno.
 base.gives-ore: Da 1 de mineral por turno.
-base.seat: El centro de tu territorio.
+base.seat: El corazón de tu territorio.
 base.units: De aquí salen las unidades.
 base.new-unit: Una unidad nueva en tu territorio aún puede moverse. Fuera de él, ya gastó su jugada.
 panels.text: Dan 2 de energía por turno.
 drill.text: Convierte 3 de energía en {ore} de mineral por turno.
 tower.text: Detiene los rangos 1 y 2, aquí y al lado.
 high-tower.text: Detiene a todos, aquí y al lado. Come {energy} de energía por turno.
-again.name: Otra vez
+again.name: Mover otra vez
 again.text: Una unidad se mueve una vez más por {energy} de energía.
 
 far.name: Demasiado lejos
@@ -258,7 +279,7 @@ goal.left: Quedan {tiles}.
 goal.left tiles=1: Queda {tiles}.
 
 # What is lost is always feminine: una unidad, una casilla, una base.
-lost.name: Perdiste
+lost.name: Tus pérdidas
 lost.all: {list}.
 lost.units units=one: {units} unidad
 lost.units: {units} unidades
@@ -321,7 +342,7 @@ lesson.drill: Convierte 3 de energía en 2 de mineral por turno. Pon uno en terr
 lesson.tower: No deja entrar a los rangos 1 y 2, aquí y al lado.
 lesson.high-tower: Eleva una torre. Detiene a todos por 3 de energía por turno.
 lesson.harvest: Las agujas pagan 2 de mineral. Envía una unidad.
-lesson.crossing: Las unidades pasan una casilla de agua. Prueba la otra orilla.
+lesson.crossing: Las unidades cruzan una casilla de agua. Prueba la otra orilla.
 lesson.again: Una unidad que terminó se mueve otra vez por 3 de energía.
 lesson.deep-drill: Tus taladros dan 3 de mineral en vez de 2. Termina el turno.
 
@@ -331,16 +352,16 @@ skill.rank-2: Rango 2
 skill.rank-3: Rango 3
 skill.panels: Paneles
 skill.crossing: Cruce
-skill.again: Otra vez
+skill.again: Doble jugada
 skill.drill: Taladro
-skill.harvest: Cosecha
+skill.harvest: Cantera
 skill.deep-drill: Taladro hondo
 skill.tower: Torre
 skill.high-tower: Torre alta
 skill-text.rank-2: Asciende una unidad al rango 2. Puede tomar rango 1, taladros y bases.
 skill-text.rank-3: Puede tomarlo todo, y come 1 de mineral por turno.
 skill-text.panels: Construye paneles. Dan 2 de energía por turno.
-skill-text.crossing: Las unidades pasan una casilla de agua.
+skill-text.crossing: Las unidades cruzan una casilla de agua.
 skill-text.again: Una unidad se mueve una vez más por 3 de energía.
 skill-text.drill: Construye taladros. Convierten 3 de energía en 2 de mineral.
 skill-text.harvest: Despejar agujas paga 2 de mineral.
@@ -355,11 +376,11 @@ skill.win-planet: Para conseguirla, gana: {planet}.
 gift.free: Libre
 gift.size-6: Tamaño 6
 gift.rivals-3: 3 rivales
-gift.sharp: Fuerza 3
+gift.sharp: Astucia 3
 gift-text.free: Planetas sin nombre.
 gift-text.size-6: Tamaño 6 en juego libre.
 gift-text.rivals-3: Un tercer rival en juego libre.
-gift-text.sharp: Los rivales más fuertes en juego libre.
+gift-text.sharp: Los rivales más astutos en juego libre.
 
 # THE END of a match, on a receipt. `te pertenece`, as the names of planets are he and she.
 end.name: {planet}|es {side}
@@ -407,7 +428,7 @@ free.planet: Planeta {number}
 free.number: Este número es siempre este planeta.
 free.size: Primero, el tamaño.
 free.rivals: Luego, cuántos rivales.
-free.sharp: Luego, su fuerza.
+free.sharp: Luego, su astucia.
 free.digits: Luego, cuatro cifras cualesquiera.
 
 # THE GUIDE.
@@ -431,11 +452,11 @@ guide.towers: Una torre protege su casilla y las tuyas de al lado: los rangos 1 
 guide.win: Llega con tu terreno hasta la marca, casi siempre 3 turnos, o deja a los rivales sin bases: gana, o sigue jugando. Pierdes si lo hace un rival, o si no te queda ninguna base.
 
 # WHO SPEAKS. Ring and Hood are names, the others are what they are.
-who.ring: Ring
-who.hood: Hood
+who.ring: Anillo
+who.hood: Capucha
 who.machine: Máquina
-who.officer: Agente
-who.ticket: Agente
+who.officer: Funcionario
+who.ticket: Funcionario
 who.lady: Señora
 who.commander: Comandante
 
@@ -511,7 +532,7 @@ said.page-before: Página anterior
 said.next-page: Página siguiente
 said.size: Tamaño {size}
 said.rivals: Rivales {rivals}
-said.sharp: Fuerza {sharp}
+said.sharp: Astucia {sharp}
 said.number: Número {number}
 
 page.name: Krateron

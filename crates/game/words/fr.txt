@@ -16,7 +16,7 @@
 #   tower           bastion (m), as `tour` is the turn    high tower     haut bastion (m)
 #   spires          aiguilles (f), of rock                clear them     dégager
 #   unit            unité (f)              rank           rang (m): `un rang 2` is a unit of rank 2
-#   raise a unit    élever (au rang 2), the key `Monter en rang`
+#   raise a unit    faire monter (au rang 2), the key `Monter en rang`
 #   ore             minerai (m), never counted like apples: `2 de minerai`
 #   energy          énergie (f), the same: `3 d’énergie`
 #   skill           technique (f)          learn          apprendre
@@ -27,7 +27,7 @@
 #   sides           les Rouges, les Jaunes, les Verts, les Bleus: always many, `Les Bleus gagnent`
 #
 # The pictures: units and buildings `mangent` energy, panels `nourrissent`, a unit without energy `s’éteint`.
-# Two words: the planet once more is `Rejouer`, the skill is `Coup double`, its key `Bouger encore`.
+# Two words: the planet once more is `Rejouer`, the skill is `Double pas`, its key `Bouger encore`.
 # Harvest is `Extraction`, not crops. Crossing is `Passage`. Sharp is `Ruse`, `rusé`: how cleverly rivals play.
 #
 # Who says what: the interface, Ring and Hood say `tu` to the player. Ring and Hood say `tu` to each other.
@@ -285,7 +285,7 @@ goal.take-all-others: Prends toutes les cases des autres.
 goal.left: Il en reste {tiles}.
 
 # What is lost is always feminine: une unité, une case, une base.
-lost.name: Tu as perdu
+lost.name: Tes pertes
 lost.all: {list}.
 lost.units units=one: {units} unité
 lost.units: {units} unités
@@ -353,14 +353,14 @@ lesson.unit: Ta base vend des unités contre du minerai. Chacune prend une case 
 lesson.energy: Les unités en mangent, le terrain en donne. Prends-en, ou une unité s’éteint.
 lesson.skills: Paie en minerai pour en apprendre une. Elle vaut pour cette planète.
 lesson.bases: Un rang 2 entre dans une base. Un quart de son minerai est à toi.
-lesson.rank-2: Élève une unité au rang 2. Elle prend le rang 1, les foreuses et les bases.
-lesson.rank-3: Élève un rang 2 au rang 3. Il prend tout, et mange 1 de minerai par tour.
+lesson.rank-2: Fais monter une unité au rang 2. Elle prend le rang 1, les foreuses et les bases.
+lesson.rank-3: Fais monter un rang 2 au rang 3. Il prend tout, et mange 1 de minerai par tour.
 lesson.panels: Ils donnent 2 d’énergie par tour. Construis-en sur un terrain vide.
 lesson.drill: Elle change 3 d’énergie en 2 de minerai par tour. Construis-en une.
 lesson.tower: Il arrête les rangs 1 et 2, ici et à côté.
 lesson.high-tower: Rehausse un bastion. Il arrête tout, pour 3 d’énergie par tour.
 lesson.harvest: Les aiguilles rapportent 2 de minerai. Envoie une unité dessus.
-lesson.crossing: Les unités passent une case d’eau. Essaie l’autre rive.
+lesson.crossing: Les unités traversent une case d’eau. Essaie l’autre rive.
 lesson.again: Une unité qui a fini bouge encore, pour 3 d’énergie.
 lesson.deep-drill: Tes foreuses donnent 3 de minerai au lieu de 2. Finis le tour.
 
@@ -370,16 +370,16 @@ skill.rank-2: Rang 2
 skill.rank-3: Rang 3
 skill.panels: Panneaux
 skill.crossing: Passage
-skill.again: Coup double
+skill.again: Double pas
 skill.drill: Foreuse
 skill.harvest: Extrac~tion
 skill.deep-drill: Forage profond
 skill.tower: Bastion
 skill.high-tower: Haut bastion
-skill-text.rank-2: Élève une unité au rang 2. Elle prend le rang 1, les foreuses et les bases.
+skill-text.rank-2: Fais monter une unité au rang 2. Elle prend le rang 1, les foreuses et les bases.
 skill-text.rank-3: Il prend tout, et mange 1 de minerai par tour.
 skill-text.panels: Construis des panneaux. Ils donnent 2 d’énergie par tour.
-skill-text.crossing: Les unités passent une case d’eau.
+skill-text.crossing: Les unités traversent une case d’eau.
 skill-text.again: Une unité bouge une fois de plus pour 3 d’énergie.
 skill-text.drill: Construis des foreuses. Elles changent 3 d’énergie en 2 de minerai.
 skill-text.harvest: Dégager des aiguilles rapporte 2 de minerai.
@@ -468,7 +468,7 @@ guide.units: Rang 1, un trait : prend le terrain vide, même à un rival. Rang 
 guide.energy: Une case vide en donne 1, des panneaux 2. Une unité en mange 1 ou 2, une foreuse 3. S’il en manque, des unités s’éteignent.
 guide.skills: Une planète gagnée donne une technique pour de bon. En partie, tu paies en minerai pour l’apprendre. Chacune rend la suivante plus chère.
 guide.bases: Un rang 2 peut prendre une base. Un territoire qui a perdu la sienne ou s’est fait couper en fonde une sur une case sans unité. S’il n’y en a pas, tout est perdu, les unités aussi.
-guide.towers: Un bastion garde sa case et les tiennes à côté : les rangs 1 et 2 n’entrent pas. Un haut bastion arrête tout, pour 3 d’énergie par tour. Sans énergie, il n’arrête personne.
+guide.towers: Un bastion garde sa case et tes cases voisines : les rangs 1 et 2 n’entrent pas. Un haut bastion arrête tout, pour 3 d’énergie par tour. Sans énergie, il n’arrête personne.
 guide.win: Tiens du terrain jusqu’au trait, le plus souvent 3 tours, ou ne laisse aucune base aux rivaux : gagne, ou joue encore. Tu perds si un rival y arrive, ou s’il ne te reste aucune base.
 
 # WHO SPEAKS. Ring and Hood are names, the others are what they are.
