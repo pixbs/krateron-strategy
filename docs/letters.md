@@ -1,7 +1,7 @@
 # The letters
 
 Drawn by hand in `crates/kit/sprites/letters.txt` and `letters-big.txt`, made for this game. Every letter, old or new, keeps the rules below, or stands under Exceptions with its reason.
-Scenes: `letters` shows all of the small size and a sentence in each language, `letters-big` the big size, `letters-lines` how they stand beside each other.
+Scenes: `letters` shows all of the small size and a sentence in each language, `letters-cyrillic` the same for Cyrillic, `letters-big` the big size, `letters-lines` how they stand beside each other.
 
 ## Small size
 
@@ -12,7 +12,7 @@ Scenes: `letters` shows all of the small size and a sentence in each language, `
 | −2 −1 | marks over capitals |
 | 0 to 8 | capitals, figures, `b d f h k l t`, brackets |
 | 3 to 8 | small letters. Marks over them stand in 0 and 1, row 2 stays free |
-| 9 10 | tails: `g j p q y`, the hooks of `ç ş ą ę`, `¿ ¡`, `,` `;` one row only |
+| 9 10 | tails: `g j p q y ф Д Ц Щ`, the hooks of `ç ş ą ę`, `¿ ¡`, `,` `;` one row only |
 
 From line to line 14 rows, so a tail and a mark below it never touch.
 
@@ -59,11 +59,28 @@ Under `i` the box is as wide as the mark. `I` keeps its bars, so `İ` and `I`, `
 
 **Signs.** Weight as the letters. `+ - = < >` share one axis, row 4, the middle of a figure. `-` is minus and hyphen: on row 4 it still stands between small letters.
 
-**Twins.** No two characters are the same drawing. Only a letter that two alphabets share is drawn once: А is A. `0` has a slash and `O` has none, `I` has bars and `l` has none. `’` has a tail that turns back, `'` a straight one. `–` is 8 wide, `-` 5. There is no `—`: `–` stands for it.
+**Twins.** No two characters are the same drawing. Only a letter that two alphabets share is drawn once: А is A. `0` has a slash and `O` has none, `I` has bars and `l` has none. `’` has a tail that turns back, `'` a straight one. `-` is 5 wide, `–` 8, `—` 10.
+
+## Cyrillic
+
+74 letters for Ukrainian and Russian, never the Bulgarian forms. 24 take a Latin drawing: `АВЕЁІЇКМНОРСТХ аеёіїорсух`.
+
+| Letter | Is | Because |
+|---|---|---|
+| `Ж` `Ш` `Ф` | 10 wide, insides of 2 px | with 8 their insides are 1 px: a dark spot |
+| `Ю` `Ы` | 9 wide, 1 px between upright and bowl | they hold together, with 2 px they are two letters |
+| `Д` | 8 wide | two uprights and legs that stand out by 1 px on each side |
+| `Л` | 7 wide, a foot to the left | else it is `П` |
+| `Г` `Ґ` | 5 and 6 wide, `Ґ` rises into rows −2 −1 | the rise is a part of the letter, no mark, so it has no free row |
+| `Д` `Ц` `Щ` | legs and tails of 2 rows | with one row `Щ` is `Ш` in a word |
+| `З` | flat ends | `3` has hooks |
+| `И` `и` | as dark as `N` | the slant tells it from `Н` |
+| `Ъ` | the flag stands out by 2 px | else it is `Ь` |
+| `Й` | 8 high under a breve of 2 rows | the breve is as heavy as the letter |
 
 ## Big size
 
-All of it twice: 26 rows, uprights 4, level strokes 2, 2 px between letters. Stairs are 1 px. `art/interface/sprites.mjs` makes it from the small size. It is looked at for itself: what doubling spoils is drawn by hand and stands in `BY_HAND` there, so a run leaves it alone: `0 Q f t *`, `ï î`, all with a circumflex or a tilde, `ł Ł`, quotes with a tail. A chain of single pixels, corner to corner, always needs the hand.
+All of it twice: 26 rows, uprights 4, level strokes 2, 2 px between letters. Stairs are 1 px. `art/interface/sprites.mjs` makes it from the small size. It is looked at for itself: what doubling spoils is drawn by hand and stands in `BY_HAND` there, so a run leaves it alone: `0 Q f t *`, `ï î`, all with a circumflex or a tilde, `ł Ł`, quotes with a tail, `И Й Д Ц Щ` in both cases, `Ф ї є э`. A chain of single pixels, corner to corner, always needs the hand.
 
 Big text stands in rows 23 apart in the game: enough for English. A mark under a tail needs 28.
 

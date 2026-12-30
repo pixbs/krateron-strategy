@@ -8,7 +8,7 @@ const read = f => parse(fs.readFileSync(path.join(OUT, f), "utf8")), write = (f,
 const twice = rows => { const at = (x, y) => rows[y]?.[x] ?? "."; return rows.flatMap((r, y) => [-1, 1].map(dy => [...r].map((c, x) => [-1, 1].map(dx => { const v = at(x, y + dy), h = at(x + dx, y); return v === h && RANK.indexOf(v) < RANK.indexOf(c) && (at(x - dx, y + dy) === c || at(x + dx, y - dy) === c) ? v : c; }).join("")).join(""))); };
 
 /** Big letters that doubling spoils: what stands in letters-big.txt stays. */
-const BY_HAND = "*0QftâêîôûÂÊÎÔÛãñõÃÑÕïłŁ’‘‚”“„";
+const BY_HAND = "*0QftâêîôûÂÊÎÔÛãñõÃÑÕïłŁ’‘‚”“„иИйЙДдЦцЩщФїєэ";
 
 /** The approved picture of a tile, 80 x 80 px, the sky left out. */
 const picture = f => {

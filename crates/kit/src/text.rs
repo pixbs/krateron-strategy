@@ -124,8 +124,12 @@ mod tests {
         }
     }
 
+    /// Letters of Cyrillic that take the drawing of a Latin one, and those.
+    const SHARED: [&str; 2] = ["АВЕЁІЇКМНОРСТХаеёіїорсух", "ABEËIÏKMHOPCTXaeëiïopcyx"];
+
     #[test]
-    fn no_two_letters_are_the_same_drawing() {
+    fn no_two_letters_are_the_same_drawing_but_the_shared_ones() {
+        let shared: Vec<_> = SHARED[0].chars().zip(SHARED[1].chars()).collect();
         for sheet in [Sheet::Letters, Sheet::LettersBig] {
             let drawn = |sprite: &Sprite| {
                 (0..sprite.height)
@@ -135,14 +139,17 @@ mod tests {
             };
             for (at, one) in sheet.sprites().iter().enumerate() {
                 for other in &sheet.sprites()[..at] {
-                    assert!(drawn(one) != drawn(other), "{} and {}", other.name, one.name);
+                    let is_shared = shared
+                        .iter()
+                        .any(|(new, old)| one.name == new.to_string() && other.name == old.to_string());
+                    assert_eq!(drawn(one) == drawn(other), is_shared, "{} and {}", other.name, one.name);
                 }
             }
         }
     }
 
     /// The letters beside A to Z and the signs beside ASCII that a language is written with.
-    const LANGUAGES: [(&str, &str); 8] = [
+    const LANGUAGES: [(&str, &str); 10] = [
         ("German", "äöüßÄÖÜ„“‚‘–…"),
         ("French", "àâæçèéêëîïôœùûüÿÀÂÆÇÈÉÊËÎÏÔŒÙÛÜŸ«»“”’–…"),
         ("Spanish", "áéíñóúüÁÉÍÑÓÚÜ¿¡«»“”‘’–…"),
@@ -151,6 +158,8 @@ mod tests {
         ("Polish", "ąćęłńóśźżĄĆĘŁŃÓŚŹŻ„”«»‚’–…"),
         ("Turkish", "âçğıîöşûüÂÇĞİÎÖŞÛÜ“”‘’–…"),
         ("Indonesian", "éÉ“”‘’–…"),
+        ("Ukrainian", "абвгґдеєжзиіїйклмнопрстуфхцчшщьюяАБВГҐДЕЄЖЗИІЇЙКЛМНОПРСТУФХЦЧШЩЬЮЯ’«»„“—"),
+        ("Russian", "абвгдеёжзийклмнопрстуфхцчшщъыьэюяАБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ«»„“—"),
     ];
 
     #[test]
@@ -167,7 +176,7 @@ mod tests {
 
     #[test]
     fn one_free_row_is_between_a_mark_and_its_letter() {
-        let marked = "ÀÁÂÃÄÈÉÊËÌÍÎÏÑÒÓÔÕÖÙÚÛÜàáâãäèéêëìíîïñòóôõöùúûüÿĆćĞğİŃńŚśŸŹźŻż";
+        let marked = "ÀÁÂÃÄÈÉÊËÌÍÎÏÑÒÓÔÕÖÙÚÛÜàáâãäèéêëìíîïñòóôõöùúûüÿĆćĞğİŃńŚśŸŹźŻżЁёЇїЙй";
         for (sheet, scale) in [(Sheet::Letters, 1), (Sheet::LettersBig, 2)] {
             for letter in marked.chars() {
                 let sprite = sheet.sprite(&letter.to_string()).expect("the file has it");

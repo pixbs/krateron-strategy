@@ -30,7 +30,9 @@ const PARTS: &[Scene] = &[
     ("palette", || Box::new(Still(palette))),
     ("letters", || Box::new(Still(letters))),
     ("letters-big", || Box::new(Still(letters_big))),
-    ("letters-lines", || Box::new(Still(letters_lines))),
+    ("letters-lines", || Box::new(Still(|picture| lines(picture, &LINES)))),
+    ("letters-lines-cyrillic", || Box::new(Still(|picture| lines(picture, &CYRILLIC_LINES)))),
+    ("letters-cyrillic", || Box::new(Still(|picture| lines(picture, &CYRILLIC)))),
     ("signs", || Box::new(Still(flat_signs))),
     ("signs-tones", || Box::new(Still(signs_tones))),
     ("keys", || Box::new(Still(keys))),
@@ -353,7 +355,7 @@ fn palette(picture: &mut Picture) {
 }
 
 /// One for each language, with the letters only it has.
-const SENTENCES: [&str; 9] = [
+const SENTENCES: [&str; 11] = [
     "Hold 60% of the land. Three turns.",
     "„Überall Eis“, sagt Änne, „und Öl für größere Häuser.“",
     "« Ça gêne Noël, le maître naïf : où est l’île brûlée ? » À l’œuvre…",
@@ -363,6 +365,8 @@ const SENTENCES: [&str; 9] = [
     "„Pchnąć w tę łódź jeża lub ośm skrzyń fig” – to żart.",
     "“Işık İzmir’de söndü,” dedi üşüyen çoban, ağır ağır.",
     "Kota ini jatuh dalam tiga giliran. Jaga wilayahmu!",
+    CYRILLIC[2],
+    CYRILLIC[3],
 ];
 
 /// All letters of the small size, then a sentence in each language.
@@ -399,10 +403,25 @@ const LINES: [&str; 4] = [
     "r. ra Ta f. LT AV",
 ];
 
-fn letters_lines(picture: &mut Picture) {
+const CYRILLIC_LINES: [&str; 3] = [
+    "ННОНОО нноноо",
+    "наобнвогнґодн неоєнёожнзоин ніоїнйокнломн нпорнсотнуофн нхоцнчошнщоън ныоьнэоюняо",
+    "НАОБНВОГНҐОДН НЕОЄНЁОЖНЗОИН НІОЇНЙОКНЛОМН НПОРНСОТНУОФН НХОЦНЧОШНЩОЪН НЫОЬНЭОЮНЯО",
+];
+
+/// The alphabets of Ukrainian and Russian, and a paragraph in each.
+const CYRILLIC: [&str; 4] = [
+    "АБВГҐДЕЄЁЖЗИІЇЙКЛ МНОПРСТУФХЦЧШЩ ЪЫЬЭЮЯ",
+    "абвгґдеєёжзиіїйкл мнопрстуфхцчшщ ъыьэюя",
+    "Її база горить. Ґанок замело, щит піднято. Об’єднай загони — і «Юхим» забере цю фортецю.",
+    "Эй, офицер! Подъём: щит снят, база чужая. Жди ещё три хода, и юг твой.",
+];
+
+/// These texts, small and then big.
+fn lines(picture: &mut Picture, texts: &[&str]) {
     let mut y = 8;
     for big in [false, true] {
-        for text in LINES {
+        for text in texts {
             let (step, rows) = (text::line_height(big), text::split(text, picture.width as i32 - 8, big));
             text::first(picture, &rows, usize::MAX, [4, y, step], big, Tone::Night);
             y += rows.len() as i32 * step;
