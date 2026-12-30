@@ -12,15 +12,15 @@ planet.31.claim.1.ring: Essa terra agora é sua. Cada unidade joga uma vez por t
 planet.31.claim.2.ring: Arraste o planeta para girar. Do outro lado também tem terra.
 planet.31.ore.1.ring: Esta base é sua. Dá 1 de minério por turno, e minério compra unidades.
 planet.31.rival.1.ring: O Azul também toma terra. Segure 9 das 14 casas antes dele.
-planet.31.warn.1.ring: Falta pouco para o Azul. Tome terra dele, já.
+planet.31.warn.1.ring: Falta pouco para o Azul vencer. Tome terra dele, já.
 planet.31.win.1.ring: O primeiro planeta voltou. A partir de agora, você pode aprender a Patente 2.
 planet.31.win.2.ring: Faltam dois. Agora eles sabem que estamos chegando.
 
 planet.32: Portão fechado
 planet.32.card: A broca do Azul tranca o portão.|Sob o gelo dormem painéis solares.
-planet.32.start.1.ring: A broca do Azul fecha a sua única saída. Uma patente 1 não toma brocas. Uma patente 2, sim.
+planet.32.start.1.ring: A broca do Azul fecha a única saída que você tem. Uma patente 1 não toma brocas. Uma patente 2, sim.
 planet.32.start.2.ring: Pague minério para aprender a Patente 2 e promova uma unidade. O que você aprende vale para este planeta.
-planet.32.start.3.ring: Unidades comem energia, a terra dá. Se você promover as suas duas unidades, a luz de uma se apaga.
+planet.32.start.3.ring: Unidades comem energia, e a terra dá energia. Se você promover as suas duas unidades, a luz de uma se apaga.
 planet.32.skill.1.ring: Você já tem minério para uma técnica. Elas ficam no botão Técnicas.
 planet.32.energy.1.ring: Olhe o raio. No próximo turno a energia acaba, e uma unidade se apaga.
 planet.32.dark.1.ring: Aquela luz se apagou. Menos unidades, ou mais terra.
@@ -29,8 +29,8 @@ planet.32.count.1.ring: O {who} vence em {turns} turnos. Tome mais terra do que 
 planet.32.hold.1.ring: Já é terra suficiente. Agora segure até poder vencer.
 planet.32.hold.2.ring turns=one: Segure por mais {turns} turno e você vence.
 planet.32.hold.2.ring: Segure por mais {turns} turnos e você vence.
-planet.32.founds.1.ring: Ninguém construiu aquela base. Terra sem base funda uma sozinha. A sua também.
-planet.32.win.1.ring: Painéis solares dormiam sob este gelo. Cada um alimenta duas unidades. Leve com você.
+planet.32.founds.1.ring: Ninguém construiu aquela base. Terra sem base cria uma base sozinha. A sua também.
+planet.32.win.1.ring: Painéis solares dormiam sob este gelo. Cada um alimenta duas unidades. Leve os painéis com você.
 planet.32.win.2.ring: Algumas unidades do Azul passaram para o nosso lado. Cansaram dessa briga.
 
 planet.33: O outro líder
@@ -50,9 +50,9 @@ galaxy.obsidian.loss.1.hood: Foi só um treino, né?
 
 planet.47: Encontro
 planet.47.card: Um lago e dois caminhos.|Uma base, um rival.
-planet.47.start.1.hood: Psiu. Aqui. Não, não olhe para mim. Disfarce.
+planet.47.start.1.hood: Psiu. Aqui. Não, não olha para mim. Disfarça.
 planet.47.start.2.ring: Todo mundo está vendo você, Capuz. Só você está cochichando.
-planet.47.start.3.hood: Preciso de alguém que saiba lutar. Você sabe? Lute contra a minha tropa, só um pouquinho.
+planet.47.start.3.hood: Preciso de alguém que saiba lutar. Você sabe? Luta contra a minha tropa, só um pouquinho.
 planet.47.start.4.ring: Dois caminhos dão a volta no lago. Ataque por um e vigie o outro.
 planet.47.rival.1.hood: Cuidado. Essas são as minhas melhores unidades.
 planet.47.win.1.hood: Você sabe mesmo. A vaga é sua.
@@ -61,22 +61,22 @@ planet.47.win.3.ring: E quando foi isso?
 planet.47.win.4.hood: Hoje de manhã.
 
 planet.34: Mirante
-planet.34.card: Do meio se vê todo caminho.|E no meio está o Azul.
+planet.34.card: Do meio se veem todos os caminhos.|E no meio está o Azul.
 planet.34.start.1.hood: Deste planeta, os ladrões vigiam o caminho até a minha base.
 planet.34.start.2.ring: Ele tem razão. Sem este planeta, ficam cegos. A jogada é sua.
 planet.34.start.3.ring: Todos os caminhos se cruzam no meio. A patente 2 expulsa as unidades do Azul.
 planet.34.claim.1.hood: Não é a sua primeira vez, pelo visto.
 planet.34.win.1.ring: Muito bem. Deste lado, o caminho até a base dele está livre.
-planet.34.win.2.hood: Me lembre de nunca roubar nada de você.
+planet.34.win.2.hood: Me lembra de nunca roubar nada de você.
 
 planet.48: Planeta sossegado
 planet.48.card: Aqui se vence com energia: 13|por turno, antes que o Azul domine.
 planet.48.start.1.hood: Este planeta também era meu. O meu sossego. Eu vinha aqui pensar.
 planet.48.start.2.ring: E tomaram este também?
-planet.48.start.3.hood: Primeiro a minha base, depois o meu sossego. Traga de volta, por favor.
+planet.48.start.3.hood: Primeiro a minha base, depois o meu sossego. Traz de volta, por favor.
 planet.48.start.4.ring: Vença com 13 de energia por turno. Agulhas crescem em terra vazia, mas nunca em painéis.
 planet.48.claim.1.hood: Mais baixo. É o planeta sossegado.
-planet.48.win.1.hood: Ouça. Que sossego.
+planet.48.win.1.hood: Escuta. Que sossego.
 planet.48.win.2.hood: Eu tinha esquecido como isso é chato.
 planet.48.win.3.ring: Você está um passo mais perto da base dele.
 
@@ -109,7 +109,7 @@ planet.38.card: As máquinas plantam e plantam.|A cada dia, mais terra.
 planet.38.start.1.machine: Plantar. Regar. Colher. Estoque cheio. Jogar fora. Plantar.
 planet.38.start.2.hood: Oi?
 planet.38.start.3.machine: Coisa desconhecida no campo 12. É erva daninha. Remover erva daninha.
-planet.38.start.4.ring: Ela não vê você, Capuz. Dá um passo, depois o próximo, depois tudo de novo.
+planet.38.start.4.ring: Ela não vê você, Capuz. Ela dá um passo, depois o próximo, depois tudo de novo.
 planet.38.start.5.ring: Ela ganha 2 de minério por agulha que limpa. Limpe as agulhas antes dela.
 planet.38.claim.1.machine: Plantar. Regar. Erva daninha encontrada. Muitas ervas daninhas encontradas.
 planet.38.win.1.machine: Campo sumiu. Ir ao campo. Campo sumiu. Ir ao campo.
@@ -121,7 +121,7 @@ planet.39.card: A máquina quebra o que conserta.|Vença com 12 de minério por 
 planet.39.start.1.machine: Peça quebrada encontrada. Consertar. Nenhuma peça quebrada. Quebrar peça.
 planet.39.start.2.hood: Foi ela mesma que quebrou isso agora?
 planet.39.start.3.ring: Ela tem que consertar. Então precisa de algo quebrado. Faz isso há anos.
-planet.39.start.4.ring: Aqui o minério vence: 12 por turno. Cada broca come 3 de energia, então tome terra antes.
+planet.39.start.4.ring: Aqui se vence com minério: 12 por turno. Cada broca come 3 de energia, então tome terra antes.
 planet.39.claim.1.machine: Peça quebrada encontrada. Peça quebrada encontrada. Peça quebrada encontrada.
 planet.39.win.1.machine: Nenhuma peça encontrada. Procurar. Nenhuma peça encontrada. Procurar.
 planet.39.win.2.hood: A minha capa está com um furo.
@@ -133,7 +133,7 @@ planet.50.start.1.machine: Pergunta aos moradores: já chega? Sem resposta. Cont
 planet.50.start.2.ring: Então é por isso. A ordem era continuar até alguém dizer chega.
 planet.50.start.3.hood: Chega!
 planet.50.start.4.machine: Voz não vem do prédio principal. Continuar.
-planet.50.start.5.ring: Ela só escuta quem está com o prédio. Tem que ser você.
+planet.50.start.5.ring: Ela só escuta quem manda no prédio. Tem que ser você.
 planet.50.start.6.ring: Os painéis alimentam as brocas dela. Tome os painéis, e as brocas param.
 planet.50.claim.1.machine: Coisa desconhecida na porta. É um morador? Sem resposta. Continuar.
 planet.50.win.1.machine: Pergunta aos moradores: já chega?
@@ -141,7 +141,7 @@ planet.50.win.2.ring: O prédio é seu. Ela está perguntando a você.
 planet.50.win.3.machine: Resposta encontrada. Já chega.
 planet.50.win.4.machine: Campo desligado. Oficina desligada. Luzes desligadas.
 planet.50.win.5.machine: Uma luz fica acesa. Motivo: alguém pode voltar para casa.
-planet.50.win.6.hood: Caiu um cisco no meu visor. Não olhe para mim.
+planet.50.win.6.hood: Caiu um cisco no meu visor. Não olha para mim.
 
 # Tether, a station with officers and counters.
 galaxy.amber: Âmbar
@@ -206,7 +206,7 @@ planet.52.start.3.ring: A nossa base. Acabamos de chegar.
 planet.52.start.4.lady: É preta. Tem quinas. E está tapando a minha vista.
 planet.52.start.4.lady bought=1: Vocês compraram isso. Dá para ver. E está tapando a minha vista.
 planet.52.start.5.lady: Tirem isso daí, por favor. Ou tiramos nós.
-planet.52.start.6.ring: A terra da Senhora cerca você numa longa faixa. Corte a faixa, e cada parte fica mais pobre.
+planet.52.start.6.ring: A terra da Senhora cerca você com uma longa faixa. Corte a faixa, e cada parte fica mais pobre.
 planet.52.win.1.lady: Isso continua aí.
 planet.52.win.2.hood: E até cresceu.
 planet.52.win.3.lady: Vocês terão notícias nossas. Em linda caligrafia.
@@ -237,10 +237,10 @@ planet.43.win.2.ring: Quase o quê?
 planet.43.win.3.lady: Nada. Vão embora.
 
 planet.45: Melhor vista
-planet.45.card: A melhor vista de todas. Tome,|e ela terá que conversar.
+planet.45.card: Tome a melhor vista de todas,|e a Senhora terá que conversar.
 planet.45.start.1.ring: Uma carta dela. "Prezados vizinhos. Saiam. Cordialmente."
 planet.45.start.2.hood: A caligrafia é linda mesmo.
-planet.45.start.3.ring: Ela mora aqui, pela melhor vista de todas. Tome a vista, e ela terá que falar com a gente.
+planet.45.start.3.ring: Ela mora aqui, por causa da melhor vista de todas. Tome a vista, e ela terá que falar com a gente.
 planet.45.start.4.ring: A terra tem três braços. Quem segura o meio segura os três.
 planet.45.claim.1.lady: Vocês estão bem no meio da vista!
 planet.45.win.1.lady: Agora a melhor vista é sua. E eu fiquei sem nenhuma.
@@ -290,7 +290,7 @@ planet.41.win.2.commander: Tenho algumas perguntas. Esta é a página um de nove
 planet.41.win.3.hood: Corre.
 planet.41.win.4.ring: Uma pergunta só. Faça a quem tomou as suas muralhas.
 planet.41.win.5.commander: De qual muralha você mais gostou?
-planet.41.win.6.hood: Não diz nada. É normal.
+planet.41.win.6.hood: Nunca diz nada. É normal.
 planet.41.win.7.commander: Sem palavras. Anote isso.
 
 # Real places with columns of rock. Seen only in a match that was left in version 1.1.

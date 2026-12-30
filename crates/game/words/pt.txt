@@ -26,7 +26,7 @@
 #   line            linha, of panels and to wait behind      permit   autorização
 #
 # The pictures: units and buildings "comem" energy, panels "alimentam", a unit without energy "se apaga".
-# Two words: the planet once more is "Do início", the skill is "Jogada dupla", its key "Jogar de novo".
+# Two words: the planet once more is "Reiniciar", the skill is "Jogada dupla", its key "Jogar de novo".
 # Harvest is "Pedreira", a quarry, not crops. Crossing is "Travessia". Deep drill is "Broca funda".
 # Sharp is "Astúcia", "astuto": how cleverly rivals play.
 #
@@ -61,7 +61,7 @@ thing.tower: torre
 thing.high-tower: torreão
 thing.unit: unidade
 
-key.end: Passar vez
+key.end: Passar a vez
 key.faster: Acelerar
 key.win: Vencer
 key.close: Fechar
@@ -69,9 +69,9 @@ key.undo: Desfazer
 key.back: Voltar
 key.map: Mapa
 key.go-on: Jogar
-key.next-line: Seguir
+key.next-line: Continuar
 key.next-planet: Próximo
-key.again: Do início
+key.again: Reiniciar
 key.easier: Mais fácil +{ore}
 key.hard: Difícil
 key.language: Idioma
@@ -373,10 +373,10 @@ end.held: O {side} segurou {wanted} de {land} casas por {turns} turnos.
 end.held turns=1: O {side} segurou {wanted} de {land} casas.
 end.last-base: Turno {turn}: uma patente {rank} tomou sua última base.|Não sobrou casa livre para outra.
 advice.starved: Faltou energia para suas unidades. Faça as contas antes de comprar.
-advice.base: Passaram pela patente 1. Deixe uma patente 2 ao lado da base ou ataque primeiro.
-advice.units: Eles tinham mais unidades. Cada uma toma uma casa por turno.
+advice.base: Ele passou pela patente 1. Deixe uma patente 2 ao lado da base ou ataque primeiro.
+advice.units: Ele tinha mais unidades. Cada uma toma uma casa por turno.
 advice.ore: Você guardou seu minério. Parado no estoque, ele não serve para nada.
-advice.faster: Eles foram mais rápidos. Olhe o planeta inteiro e tome primeiro o lado vazio.
+advice.faster: Ele foi mais rápido. Olhe o planeta inteiro e tome primeiro o lado vazio.
 
 map.galaxies: Galáxias
 map.tap-galaxy: Seus planetas: {won} de {all}. Toque numa galáxia.
@@ -413,7 +413,7 @@ guide.units: A patente 1, um traço, toma terra vazia, também a dos rivais. A p
 guide.energy: Uma casa vazia dá 1, painéis dão 2. Unidades comem 1 ou 2, uma broca come 3. Se faltar, unidades se apagam.
 guide.skills: Um planeta vencido dá uma técnica para sempre. Na partida, você paga minério para aprendê-la. Cada uma encarece a próxima.
 guide.bases: A patente 2 toma bases. Terra que perdeu a base ou ficou isolada funda outra onde não há unidade. Se não der, perde-se tudo, unidades também.
-guide.towers: Uma torre protege a casa dela e as casas ao lado que são suas: patentes 1 e 2 não entram. Um torreão barra todos, por 3 de energia por turno. Sem energia, não barra ninguém.
+guide.towers: Uma torre protege a própria casa e as suas casas ao lado: patentes 1 e 2 não entram. Um torreão barra todas as patentes, por 3 de energia por turno. Sem energia, não barra ninguém.
 guide.win: Segure terra até a marca, quase sempre por 3 turnos, ou deixe os rivais sem base: então vença ou siga jogando. Você perde se um rival fizer isso, ou se você ficar sem base.
 
 who.ring: Anel

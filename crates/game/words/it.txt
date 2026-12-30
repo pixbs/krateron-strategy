@@ -80,8 +80,8 @@ key.title: Krateron
 key.play: Gioca
 key.free: Gioco libero
 key.galaxies: Galassie
-key.page-before: Pagina prima
-key.next-page: Pagina dopo
+key.page-before: Prima
+key.next-page: Dopo
 key.find: Cerca
 key.size: Misura
 key.rivals: Rivali
@@ -309,7 +309,7 @@ lesson.rank-3: Promuovi un grado 2. Prende tutto e mangia 1 di minerale a turno.
 lesson.panels: Danno 2 di energia a turno. Costruiscili su terra vuota.
 lesson.drill: Trasforma 3 di energia in 2 di minerale a turno. Costruiscila su terra vuota.
 lesson.tower: Tiene fuori i gradi 1 e 2, qui e accanto.
-lesson.high-tower: Alza una torre. Ferma tutti, per 3 di energia a turno.
+lesson.high-tower: Alza una torre. Ferma tutti, ma mangia 3 di energia a turno.
 lesson.harvest: Le guglie rendono 2 di minerale. Manda lì un'unità.
 lesson.crossing: Le unità guadano una casella d'acqua. Prova l'altra riva.
 lesson.again: Un'unità che ha già mosso si muove un'altra volta per 3 di energia.
@@ -412,7 +412,7 @@ guide.units: Il grado 1, una linea, prende terra vuota, anche dei rivali. Il gra
 guide.energy: Una casella vuota dà 1, i pannelli 2. Le unità mangiano 1 o 2, una trivella 3. Se manca, le unità si spengono.
 guide.skills: Un pianeta vinto dà un'abilità per sempre. In partita la impari pagando minerale. Ognuna rende più cara la prossima.
 guide.bases: Il grado 2 prende le basi. La terra che perde la base o resta tagliata fuori ne fonda una dove non c'è un'unità. Se non può, è tutto perso, unità comprese.
-guide.towers: Una torre protegge la sua casella e le tue accanto: i gradi 1 e 2 restano fuori. Un torrione ferma tutti, per 3 di energia a turno. Senza energia non ferma nessuno.
+guide.towers: Una torre protegge la sua casella e le tue accanto: i gradi 1 e 2 restano fuori. Un torrione ferma tutti, ma mangia 3 di energia a turno. Senza energia non ferma nessuno.
 guide.win: Tieni terra fino al segno, di solito per 3 turni, o lascia i rivali senza base: poi vinci o continua. Perdi se ci riesce un rivale, o se resti senza base.
 
 who.ring: Anello

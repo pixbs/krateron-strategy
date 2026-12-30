@@ -161,7 +161,7 @@ planet.51.win.3.officer: Allora rivolgetevi a uno sportello, prego. Uno qualsias
 
 planet.36: Sportello 1
 planet.36.card: Un timbro dello sportello 1.|Un impiegato, due sportelli.
-planet.36.start.1.ticket: Qui è lo sportello 1. Timbriamo solo ciò che ha timbrato lo sportello 2.
+planet.36.start.1.ticket: Questo è lo sportello 1. Timbriamo solo ciò che ha timbrato lo sportello 2.
 planet.36.start.2.ring: E lo sportello 2 che cosa timbra?
 planet.36.start.3.ticket: Solo ciò che abbiamo timbrato noi.
 planet.36.start.4.ring: Ha due basi, e ognuna ha il suo minerale. Chiudi uno sportello, poi l'altro.
@@ -172,7 +172,7 @@ planet.36.win.4.hood: Tutte e due?
 
 planet.37: Sportello 2
 planet.37.card: Un timbro dello sportello 2.|Ti tocca fare due file.
-planet.37.start.1.ticket: Qui è lo sportello 2. Vi manda lo sportello 1?
+planet.37.start.1.ticket: Questo è lo sportello 2. Vi manda lo sportello 1?
 planet.37.start.2.hood: Sì.
 planet.37.start.3.ticket: Lo sportello 1 non ha mai mandato nessuno.
 planet.37.start.4.ring: Due basi danno il doppio del minerale. Non unire le tue due terre, o resta una base sola.
@@ -182,7 +182,7 @@ planet.37.win.3.ticket: Un modulo nuovo. Lo aspettavo da anni.
 
 planet.35: Ultimo cancello
 planet.35.card: Il cancello verso altri pianeti.|Un grado 3 sbarra la strada.
-planet.35.start.1.officer: Due timbri, molto bene. Il cancello si apre per voi tra quarant'anni.
+planet.35.start.1.officer: Due timbri, molto bene. Il cancello si aprirà per voi tra quarant'anni.
 planet.35.start.2.hood: Io ho tempo.
 planet.35.start.3.ring: Noi no. Il cancello si comanda dalla base principale, qui. Prendila, e aprilo tu.
 planet.35.start.4.ring: Non combattere il grado 3. Mangia 2 di energia e 1 di minerale a turno. Taglia la striscia di terra dietro di lui.
@@ -206,7 +206,7 @@ planet.52.start.3.ring: La nostra base. Siamo appena arrivati.
 planet.52.start.4.lady: È nera. Ha gli spigoli. E mi rovina la vista.
 planet.52.start.4.lady bought=1: L'avete comprata. Si vede. E mi rovina la vista.
 planet.52.start.5.lady: Toglietela, per cortesia. Oppure lo faremo noi.
-planet.52.start.6.ring: La terra della Signora ti gira intorno in una lunga striscia. Tagliala, e ogni parte sarà più povera.
+planet.52.start.6.ring: La terra della Signora ti circonda con una lunga striscia. Tagliala, e ogni parte sarà più povera.
 planet.52.win.1.lady: È ancora lì.
 planet.52.win.2.hood: È perfino cresciuta.
 planet.52.win.3.lady: Riceverete nostre notizie. In bella calligrafia.
@@ -245,7 +245,7 @@ planet.45.start.4.ring: La terra ha tre bracci. Chi tiene il centro li tiene tut
 planet.45.claim.1.lady: Siete proprio in mezzo alla vista!
 planet.45.win.1.lady: Adesso la vista più bella è vostra. E io non ne ho più.
 planet.45.win.2.ring: Può riprenderla, Signora. Noi vogliamo solo un posto dove stare.
-planet.45.win.3.lady: Così, e basta?
+planet.45.win.3.lady: Tutto qui?
 planet.45.win.4.lady: Allora restate. Ma un po' più a sinistra. Ancora. Ecco, lì.
 planet.45.win.5.lady: Guardate. La vostra colonna non è più davanti alla vista. È la vista.
 planet.45.win.5.lady bought=1: Guardate. La vostra base non è più davanti alla vista. È la vista.
@@ -288,10 +288,10 @@ planet.41.start.4.ring: Un torrione ferma tutti i gradi, ma mangia 3 di energia.
 planet.41.win.1.commander: Siete dentro. È il giorno più bello da cent'anni.
 planet.41.win.2.commander: Avrei qualche domanda. Questa è pagina uno di novanta.
 planet.41.win.3.hood: Scappa.
-planet.41.win.4.ring: Una domanda sola. La faccia a chi ha preso le sue mura.
+planet.41.win.4.ring: Una domanda sola. La rivolga a chi ha preso le sue mura.
 planet.41.win.5.commander: Quale muro vi è piaciuto di più?
 planet.41.win.6.hood: Non dice niente. È normale.
-planet.41.win.7.commander: Senza parole. Prendi nota.
+planet.41.win.7.commander: Senza parole. Soldato, prendi nota.
 
 # Real places with columns of rock. Seen only in a match that was left in version 1.1.
 planet.1: Stolpen
