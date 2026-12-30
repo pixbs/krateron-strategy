@@ -1,4 +1,4 @@
-// node sprites.mjs: makes the files that follow from others: letters-big, signs-big and tiles in crates/kit/sprites, and title beside this file. letters.txt and signs.txt are drawn by hand.
+// node sprites.mjs: makes the files that follow from others: letters-big, signs-big and tiles in crates/kit/sprites, and title beside this file. letters.txt, signs.txt and the big letters in BY_HAND are drawn by hand.
 import fs from "node:fs"; import path from "node:path"; import zlib from "node:zlib"; import {fileURLToPath} from "node:url";
 const ART = path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".."), OUT = path.resolve(ART, "../crates/kit/sprites"), RANK = ".wgsno";
 export const parse = text => text.replaceAll("\r", "").trim().split("\n\n").map(b => { const [head, ...rows] = b.split("\n"), [name, w, h] = head.split(" "); if (rows.length !== +h || rows.some(r => r.length !== +w)) throw Error("size of " + name); return {name, rows}; });
@@ -6,6 +6,9 @@ export const print = list => list.map(({name, rows}) => `${name} ${rows[0].lengt
 const read = f => parse(fs.readFileSync(path.join(OUT, f), "utf8")), write = (f, list) => { fs.writeFileSync(path.join(OUT, f), print(list)); console.log(f, list.length); };
 /** Twice as large. A stair of two becomes a stair of one, a square corner stays square. */
 const twice = rows => { const at = (x, y) => rows[y]?.[x] ?? "."; return rows.flatMap((r, y) => [-1, 1].map(dy => [...r].map((c, x) => [-1, 1].map(dx => { const v = at(x, y + dy), h = at(x + dx, y); return v === h && RANK.indexOf(v) < RANK.indexOf(c) && (at(x - dx, y + dy) === c || at(x + dx, y - dy) === c) ? v : c; }).join("")).join(""))); };
+
+/** Big letters that doubling spoils: what stands in letters-big.txt stays. */
+const BY_HAND = "*0Qft";
 
 /** The approved picture of a tile, 80 x 80 px, the sky left out. */
 const picture = f => {
@@ -26,7 +29,7 @@ const pillar = ({name, rows}) => {
   return {name, rows: out.map(r => r.join(""))};
 };
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const letters = read("letters.txt"); write("letters-big.txt", letters.map(l => ({...l, rows: twice(l.rows)}))); write("signs-big.txt", read("signs.txt").map(s => ({...s, rows: twice(s.rows)})));
+  const letters = read("letters.txt"), big = read("letters-big.txt"); write("letters-big.txt", letters.map(l => BY_HAND.includes(l.name) ? big.find(b => b.name === l.name) : {...l, rows: twice(l.rows)})); write("signs-big.txt", read("signs.txt").map(s => ({...s, rows: twice(s.rows)})));
   write("tiles.txt", [tile("plain", "land-0", true), tile("land", "land-0"), tile("base", "capital-0"), tile("panels", "field-0"), tile("drill", "town-0"), tile("spires", "forest-0")]);
   write("../../../art/interface/title.txt", [..."KRATEON"].map(c => pillar(letters.find(l => l.name === c))));
 }
