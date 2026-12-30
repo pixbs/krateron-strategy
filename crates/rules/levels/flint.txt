@@ -1,21 +1,20 @@
 # Flint, the white shell. The form of the lines: `map.txt`.
 checked
 
-say loss lady glad: Ah. The view.
+say loss lady glad
 
-level 52 The new neighbour
+level 52
 coins 1
 par 5
-card She was here first.|You like it here too.
-say start ring glad: A new galaxy. It looks empty, and this is a good place for our base.
-say start lady surprised: Excuse me. What is that?
-say start ring calm: Our base. We have just arrived.
-say start lady worried: It is black. It has corners. And it stands in my view.
-say start lady calm: Please take it away. Or we will.
-say start ring thinking: Her land lies around you in one long line. Cut it, and each part is poorer.
-say win lady surprised: It is still there.
-say win hood glad: It has even grown.
-say win lady angry: You will hear from us. In beautiful handwriting.
+say start ring glad
+say start lady surprised
+say start ring calm
+say start lady worried
+say start lady calm
+say start ring thinking
+say win lady surprised
+say win hood glad
+say win lady angry
 planet 4
 allow unit
 skills red rank2 panels drill
@@ -41,21 +40,20 @@ hard blue rank1 19 12
 hard rival blue greedy hostility 40
 hard par 8
 
-level 42 The garden
+level 42
 gives size6
 coins 2
 par 8
 was 12
-card Your columns shade her garden.|She comes from two sides.
-say start lady low: Your columns throw a shadow on my garden. Every day from four o'clock.
-say start hood thinking: What grows in there?
-say start lady calm: Nothing. Plants would spoil the lines.
-say start ring thinking: Two rivals. Let them meet, and take what stays open.
-say rival lady worried: Yellow and Green cannot agree where the bench should stand. Look away.
-say win lady surprised: You walked through my garden.
-say win hood calm: I stayed on the path.
-say win lady angry: There is no path.
-say win hood glad: There is now.
+say start lady low
+say start hood thinking
+say start lady calm
+say start ring thinking
+say rival lady worried
+say win lady surprised
+say win hood calm
+say win lady angry
+say win hood glad
 planet 5
 allow unit
 skills red rank2 panels drill
@@ -93,19 +91,18 @@ hard stock yellow 0 8
 hard stock green 0 8
 hard par 15
 
-level 43 The terrace
+level 43
 gives rivals3
 coins 2
 par 7
 was 13
-card She liked to see nothing here.|Now she sees you.
-say start lady low: From this terrace one could see nothing at all. It was perfect.
-say start lady angry: Now one sees you.
-say start ring calm: You could turn the chairs around.
-say start ring thinking: They start larger than you. The mountain is your wall.
-say win lady thinking: In the evening light, your columns are almost...
-say win ring surprised: Almost what?
-say win lady calm: Nothing. Go away.
+say start lady low
+say start lady angry
+say start ring calm
+say start ring thinking
+say win lady thinking
+say win ring surprised
+say win lady calm
 planet 5
 allow unit
 skills red rank2 panels drill
@@ -145,24 +142,23 @@ hard stock red 6 8
 hard red rank2
 hard par 19
 
-level 45 The best view
+level 45
 gives sharp3
 coins 2
 par 20
 was 17
-card The best view of all. Take it,|and she has to talk to you.
-say start ring calm: A letter from her. "Dear neighbours. Leave. With kind regards."
-say start hood surprised: The handwriting really is beautiful.
-say start ring thinking: She lives here, for the best view of all. Take it, and she has to talk to us.
-say start ring thinking: Who holds the middle holds all three.
-say claim lady alarm: You are standing in the picture!
-say win lady low: Now you have the best view. And I have none.
-say win ring calm: You can have it back. We only want a place to stay.
-say win lady surprised: Just like that?
-say win lady thinking: Then stay. But a little to the left. More. Stop.
-say win lady glad: Look. Your column is not in the view any more. It is the view.
-say win hood glad: And where do I stand?
-say win lady calm: Behind the column.
+say start ring calm
+say start hood surprised
+say start ring thinking
+say start ring thinking
+say claim lady alarm
+say win lady low
+say win ring calm
+say win lady surprised
+say win lady thinking
+say win lady glad
+say win hood glad
+say win lady calm
 planet 6
 allow unit
 skills red rank2 panels drill

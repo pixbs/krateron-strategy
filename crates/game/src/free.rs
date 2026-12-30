@@ -14,6 +14,7 @@ use crate::play::hud::Zones;
 use crate::play::stage::{Room, Stage};
 use crate::scenes::Scene;
 use crate::space::{Camera, disc, draw_stars};
+use crate::story;
 use crate::words::{self, word};
 use crate::{Control, Input, Key, Sound};
 
@@ -310,7 +311,7 @@ impl Setup {
     fn first(&self) -> Option<String> {
         let part = self.missing?;
         let planet = planets().iter().find(|planet| planet.gives.as_deref() == Some(part))?;
-        Some(word!("map.win-first", planets = planet.title.as_str()))
+        Some(word!("map.win-first", planets = story::planet(planet.id)))
     }
 
     /// What stands under the number.
@@ -789,7 +790,7 @@ mod tests {
     #[test]
     fn a_file_says_how_a_side_looks() {
         let text =
-            "level 1 A\nplanet 2\nland 0-9\nred 0\nblue 9\nbase 0 9\nrace blue saucer\nhard race blue keep";
+            "level 1\nplanet 2\nland 0-9\nred 0\nblue 9\nbase 0 9\nrace blue saucer\nhard race blue keep";
         let level = rules::read_levels(text).unwrap().remove(0);
         let blue = |level: &Level| races(level)[rules::Side::Blue as usize];
         assert_eq!((blue(&level), blue(level.hard.as_ref().unwrap())), (Race::Saucer, Race::Keep));
@@ -917,7 +918,7 @@ mod tests {
         let (_, mut shared, _) = begin();
         shared.save.won.clear();
         shared.save.parts.clear();
-        let last = planets().iter().position(|planet| planet.title == title).unwrap();
+        let last = planets().iter().position(|planet| story::planet(planet.id) == title).unwrap();
         for planet in &planets()[..last + usize::from(itself)] {
             shared.save.best.insert(planet.id, 60);
         }

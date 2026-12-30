@@ -154,7 +154,7 @@ Size of the planet, tiles, the store of each side (`stock`), which actions exist
 - `skills blue rank2 rank3`: the same for one side, in place of the line for all. `skills blue` alone: it can learn nothing. In the campaign red can learn what it has found: the game writes that line when a match begins.
 - `learnt blue rank2 rank3`: what a side has at the start (R-SKL-05). It stands after `skills`.
 - `tower 12 14`, `high 15`: towers on the map, as `panels` and `drill`.
-- `gives`, `coins`, `par`, `card`, `say`, `was`, `hard`: `docs/play.md`, "A level as text". They change nothing in the rules but which level is played.
+- `gives`, `coins`, `par`, `say`, `was`, `hard`: `docs/play.md`, "A level as text". They change nothing in the rules but which level is played.
 
 ## Where an engine goes wrong
 

@@ -186,7 +186,7 @@ mod tests {
             format!("{base} {}", around.join(" "))
         };
         let text = format!(
-            "level 1 Rush\nplanet {n}\nland 0-{}\nallow unit\nskills rank2 rank3 drill harvest deep
+            "level 1\nplanet {n}\nland 0-{}\nallow unit\nskills rank2 rank3 drill harvest deep
             rival blue greedy hostility 50\nred {}\nblue {}\nbase {red} {blue}
             red rank1 {}\nblue rank1 {}\n{more}",
             10 * n * n + 1,
@@ -365,7 +365,7 @@ mod tests {
         let list = |tiles: &[TileId]| tiles.iter().map(TileId::to_string).collect::<Vec<_>>().join(" ");
         let worth = |tower: &str, rank: u32, at: usize| {
             let text = format!(
-                "level 1 Thread\nplanet 4\nland {}\nrival blue greedy hostility 50\nred {}\nblue {}
+                "level 1\nplanet 4\nland {}\nrival blue greedy hostility 50\nred {}\nblue {}
                 base {} {}\n{tower}\nblue rank{rank} {}",
                 list(&way),
                 list(&way[..2]),
@@ -385,7 +385,7 @@ mod tests {
 
     #[test]
     fn a_base_behind_one_tile_of_water_is_open_to_who_crosses() {
-        let text = "level 1 Bay\nplanet 3\nland 1-2 4 8-9 40 42\nskills panels crossing
+        let text = "level 1\nplanet 3\nland 1-2 4 8-9 40 42\nskills panels crossing
             rival blue greedy hostility 50\nred 1-2 4\nblue 8-9 40 42\nbase 1 8\nred rank2 2";
         let state = read_levels(text).unwrap().remove(0).first;
         let mut over = state.clone();

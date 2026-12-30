@@ -1,6 +1,6 @@
 # The words
 
-All words of the game stand in `crates/game/words`, one file for each language: `en.txt`, `uk.txt`. English is the source. A line that a language does not have yet is shown in English.
+All words of the game stand in `crates/game/words`, two files for each language: `uk.txt` holds what the game says, `uk-story.txt` the names of galaxies and planets, the cards and the talks. English is the source. A line that a language does not have yet is shown in English.
 
 ## A line
 
@@ -39,6 +39,19 @@ lost.took: {side}: {rank} ранг забрав їх.
 - A name of a planet has no case. Build the sentence so that it stands as it is: `{planet}: your planet`.
 - Any place that English gives, in its text, its cases or the comment above, can be used in any line of that name.
 
+## The story
+
+```
+planet.47: The meeting
+planet.47.start.1.hood: Psst. Over here. No, do not look at me. Look normal.
+planet.47.start.2.ring: Everybody can see you, Hood. You are the only one who whispers.
+```
+
+- The name tells the planet, the moment, the place in the talk and who speaks. The top of `en-story.txt` lists the moments.
+- Read a talk from its first line to its last, then write it. How each figure talks: `docs/story.md`.
+- 136 letters at most in a line, 30 in a row of a card.
+- A level says who speaks and in which mood: `say start hood calm` in `crates/rules/levels`. A new `say` there needs its line here, a test asks for it.
+
 ## In the code
 
 `word!("lost.name")`, `word!("lost.units", units = 3)`, and `named!("side.blue")` for a word that comes into the place of another text.
@@ -46,11 +59,12 @@ lost.took: {side}: {rank} ранг забрав їх.
 - Whole sentences. A word is never glued to another one: that is a place, or a line of its own.
 - Two spots share a line only if they mean the same. `Build` on a key is a command, elsewhere it is a noun.
 - Give every number and every side a sentence is about, also one that the English text does not use.
+- Names of planets and what is said: `crates/game/src/story.rs`.
 - Several things in a row: `words::list`. Several sentences: `words::sentences`.
 - A name that is not there, or a place that is not given, does not build. A wrong line stops the build with its file and number.
 
 ## A new language
 
-1. Copy `en.txt` to its two letters, `de.txt`. Translate the texts, add or take away lines with cases.
+1. Copy `en.txt` to its two letters, `de.txt`, and `en-story.txt` to `de-story.txt`. Translate the texts, add or take away lines with cases.
 2. Counts it in another way than English? One line in `form`, `crates/game/src/words/read.rs`.
 3. `cargo x check`.

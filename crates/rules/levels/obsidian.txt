@@ -3,21 +3,20 @@
 # 48: a round wood without water, 13 energy a turn. 49: two keeps, each with one door. 70 % is all that lies outside.
 # The tower reaches five of his eight tiles: the door, the base and two tiles behind it stay open for rank 2.
 checked
-say loss hood calm: That was only practice, yes?
+say loss hood calm
 
-level 47 The meeting
+level 47
 coins 1
 par 4
-card A lake, and two ways around.|One base, one rival.
-say start hood calm: Psst. Over here. No, do not look at me. Look normal.
-say start ring calm: Everybody can see you, Hood. You are the only one who whispers.
-say start hood thinking: I need somebody good. Are you good? Fight my troop, just a little.
-say start Two ways lead around the lake. Strike on one, and guard the other.
-say rival hood surprised: Careful. Those are my best units.
-say win hood glad: You are good. You are hired.
-say win hood low: Thieves stole my base. My beautiful base. I have not slept since.
-say win ring thinking: When was that?
-say win hood calm: This morning.
+say start hood calm
+say start ring calm
+say start hood thinking
+say start
+say rival hood surprised
+say win hood glad
+say win hood low
+say win ring thinking
+say win hood calm
 planet 3
 allow unit
 skills red rank2 panels drill
@@ -42,17 +41,16 @@ hard stock blue 4 5
 hard blue rank1 29
 hard blue rank2 8
 
-level 34 The lookout
+level 34
 coins 1
 par 8
 was 4
-card Who holds the middle|sees every way. Blue holds it.
-say start hood calm: From this planet the thieves watch the way to my base.
-say start ring calm: He is right. Without it they are blind. It is your move.
-say start All ways meet in the middle. Rank 2 drives his units out.
-say claim hood glad: You have done this before, I see.
-say win ring glad: Well done. On this side the way to his base is open.
-say win hood thinking: Remind me never to steal from you.
+say start hood calm
+say start ring calm
+say start
+say claim hood glad
+say win ring glad
+say win hood thinking
 planet 4
 allow unit
 skills red rank2 panels drill
@@ -76,18 +74,17 @@ hard stock blue 2 6
 hard blue rank1 3
 hard blue rank2 2
 
-level 48 The quiet planet
+level 48
 coins 1
 par 5
-card Here energy wins. 13 a turn,|before Blue has the land.
-say start hood low: This planet was mine too. My quiet one. I came here to think.
-say start ring thinking: And they took it as well?
-say start hood angry: First my base, then my quiet. Please get it back for me.
-say start Win with 13 energy a turn. Spires grow on empty land, but never on panels.
-say claim hood worried: Not so loud. It is the quiet planet.
-say win hood glad: Listen. All quiet again.
-say win hood thinking: I had forgotten how boring that is.
-say win ring calm: You are one step closer to his base.
+say start hood low
+say start ring thinking
+say start hood angry
+say start
+say claim hood worried
+say win hood glad
+say win hood thinking
+say win ring calm
 planet 4
 allow unit
 skills red rank2 panels drill
@@ -112,25 +109,24 @@ hard par 7
 hard spread 30
 hard rival blue greedy hostility 0
 
-level 49 The stolen base
+level 49
 gives free
 coins 1
 par 7
-card Get his base back. One tower|guards it, but not the door.
-say start hood low: There it is. My base. Do you see how sad it looks?
-say start ring calm: It is well guarded. Take your time, and take the land around it first.
-say start A tower stops rank 1 and 2 on its tile and beside it. The door and the base lie open.
-say falls hood alarm: The door. Please mind the door.
-say win ring glad: You did it. I will look through the records. Maybe we find out who the thieves are.
-say win ring thinking: Strange. This base has had one owner, from the first day until now.
-say win ring angry: Hood. Nobody stole it. You sent us against your own troop.
-say win hood worried: Stolen is a big word. Let us say: I looked away for a moment.
-say win ring angry: Do not tell me. Tell the one who fought for you.
-say win hood low: You are right. I am sorry. Nobody visits a base. A stolen one gets visitors.
-say win hood glad: And you were so good at it. Take me with you?
-say win ring calm: That is not for me to say. You lead us.
-say win hood thinking: Not a word.
-say win hood glad: So it is not a no. I will get my cloak.
+say start hood low
+say start ring calm
+say start
+say falls hood alarm
+say win ring glad
+say win ring thinking
+say win ring angry
+say win hood worried
+say win ring angry
+say win hood low
+say win hood glad
+say win ring calm
+say win hood thinking
+say win hood glad
 planet 4
 allow unit
 skills red rank2 panels drill

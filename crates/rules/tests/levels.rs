@@ -66,7 +66,7 @@ fn every_level_is_whole() {
 #[test]
 fn a_mistake_names_its_line() {
     let read = |text: &str| read_levels(text).unwrap_err().to_string();
-    let good = "level 1 One\n\n# a word\nplanet 2\nland 0-3\nred 0-1\nbase 0\n";
+    let good = "level 1\n\n# a word\nplanet 2\nland 0-3\nred 0-1\nbase 0\n";
     assert_eq!(read_levels(good).unwrap()[0].first.stores[&0], Store { ore: 5, energy: 5 });
     let with = |line: &str| read(&format!("{good}{line}"));
     assert_eq!(with("red rank1 9"), "line 8: tile 9 is not land");
@@ -141,7 +141,7 @@ fn every_planet_is_whole_normal_and_hard() {
     let kept = read_levels(include_str!("../levels/krateron.txt")).unwrap();
     for planet in planets().iter().chain(&kept) {
         let hard = planet.hard.as_deref().expect("every planet can be played hard");
-        for (level, name) in [(planet, planet.title.clone()), (hard, format!("{}, hard", planet.title))] {
+        for (level, name) in [(planet, planet.id.to_string()), (hard, format!("{}, hard", planet.id))] {
             let state = &level.first;
             // The way around may be under water when red has Crossing for certain.
             let crosses = level.hard.is_none() && learnable(state, Side::Red).contains(&Skill::Crossing);
@@ -177,14 +177,9 @@ fn what_planets_give_and_say_fits() {
     // All there are, with one more for each planet won hard.
     assert_eq!(planets().iter().map(|planet| planet.coins + 1).sum::<u32>(), 46);
     for planet in planets() {
-        assert!(planet.par.is_some(), "{}", planet.title);
-        let rows: Vec<&str> = planet.card.as_deref().unwrap().split('|').collect();
-        assert!(rows.len() <= 2 && rows.iter().all(|row| row.len() <= 30), "{rows:?}");
+        assert!(planet.par.is_some(), "{}", planet.id);
         for moment in ["start", "win"] {
-            assert!(planet.says.iter().any(|say| say.moment == moment), "{}: {moment}", planet.title);
-        }
-        for Say { words, .. } in &planet.says {
-            assert!((1..=136).contains(&words.chars().count()), "{}: {words}", planet.title);
+            assert!(planet.says.iter().any(|say| say.moment == moment), "{}: {moment}", planet.id);
         }
     }
 }
@@ -199,7 +194,7 @@ fn every_rival_has_the_race_of_his_galaxy() {
                 for side in &level.first.sides {
                     let race = level.races.iter().find(|(of, _)| of == side).map(|(_, race)| race.as_str());
                     let wanted = home.filter(|_| *side != Side::Red);
-                    assert_eq!(race, wanted, "{}: {side:?}", planet.title);
+                    assert_eq!(race, wanted, "{}: {side:?}", planet.id);
                 }
             }
         }
@@ -226,16 +221,16 @@ fn a_galaxy_names_what_opens_it() {
     assert_eq!(galaxies()[5].last(), 41);
 }
 
-const SMALL: &str = "level 1 One\nplanet 2\nland 0-9\nspread 10\nred 0-1\nblue 3-5\nbase 0 4\nred rank1 1\n\
+const SMALL: &str = "level 1\nplanet 2\nland 0-9\nspread 10\nred 0-1\nblue 3-5\nbase 0 4\nred rank1 1\n\
                      blue rank1 3\nblue rank2 5\nstock red 1 1\nstock blue 2 2\nrival blue greedy hostility 90\n\
-                     say start Go.\nsay win Good.\n";
+                     say start\nsay win\n";
 
 #[test]
 fn a_hard_line_takes_the_place_of_its_like() {
     let read = |lines: &str| read_levels(&format!("{SMALL}{lines}")).unwrap().remove(0);
     assert!(read("").hard.is_none());
     let level = read(
-        "hard blue rank1 4\nhard stock blue 9 9\nhard say win Hm.\nhard base 0 3 8\nhard green 7-8\n\
+        "hard blue rank1 4\nhard stock blue 9 9\nhard say win hood low\nhard base 0 3 8\nhard green 7-8\n\
          hard rival green short hostility 5\n",
     );
     let hard = level.hard.unwrap();
@@ -247,8 +242,8 @@ fn a_hard_line_takes_the_place_of_its_like() {
     assert!(
         hard.says
             .iter()
-            .map(|say| (say.moment.as_str(), say.words.as_str()))
-            .eq([("start", "Go."), ("win", "Hm.")])
+            .map(|say| (say.moment.as_str(), say.who, say.mood))
+            .eq([("start", Figure::GUIDE, Mood::Calm), ("win", Figure::Hood, Mood::Low)])
     );
     // Blue is one step sharper by itself, the line of Green is taken as it stands.
     let rival = |side, logic, hostility| Rival { side, logic, hostility };
@@ -258,32 +253,33 @@ fn a_hard_line_takes_the_place_of_its_like() {
 
 #[test]
 fn a_line_names_who_speaks_and_a_file_says_what_all_its_planets_say() {
-    let top = "say begin ring low: Nobody is home.\nsay loss machine calm: Come again.\n";
-    let level = read_levels(&format!("{top}{SMALL}say falls hood alarm: The door.\n")).unwrap().remove(0);
-    let says = level.says.iter().map(|say| (say.moment.as_str(), say.who, say.mood, say.words.as_str()));
+    let top = "say begin ring low\nsay loss machine calm\n";
+    let level = read_levels(&format!("{top}{SMALL}say falls hood alarm drill\n")).unwrap().remove(0);
+    let says = level.says.iter().map(|say| (say.moment.as_str(), say.who, say.mood, say.about));
     assert!(says.eq([
-        ("begin", Figure::Ring, Mood::Low, "Nobody is home."),
-        ("loss", Figure::Machine, Mood::Calm, "Come again."),
-        ("start", Figure::GUIDE, Mood::Calm, "Go."),
-        ("win", Figure::GUIDE, Mood::Glad, "Good."),
-        ("falls", Figure::Hood, Mood::Alarm, "The door."),
+        ("begin", Figure::Ring, Mood::Low, None),
+        ("loss", Figure::Machine, Mood::Calm, None),
+        ("start", Figure::GUIDE, Mood::Calm, None),
+        ("win", Figure::GUIDE, Mood::Glad, None),
+        ("falls", Figure::Hood, Mood::Alarm, Some(Cover::Drill)),
     ]));
     let wrong = |line: &str| read_levels(&format!("{SMALL}{line}")).unwrap_err().what;
-    assert!(wrong("say start hod calm: Hm.").starts_with("`hod` is none of: ring"));
-    assert!(wrong("say start hood sad: Hm.").starts_with("`sad` is none of: calm, glad"));
-    assert_eq!(wrong("say warn hood alarm: Hm."), "only ring speaks at `warn`");
+    assert!(wrong("say start hod calm").starts_with("`hod` is none of: ring"));
+    assert!(wrong("say start hood sad").starts_with("`sad` is none of: calm, glad"));
+    assert_eq!(wrong("say warn hood alarm"), "only ring speaks at `warn`");
+    assert_eq!(wrong("say start hood"), "somebody speaks like this: `say start hood calm`");
 }
 
 #[test]
 fn a_mistake_on_the_map_names_file_and_line() {
-    let map = "galaxy tuff Tuff\nplanet 1\n";
+    let map = "galaxy tuff\nplanet 1\n";
     let read = |map: &str, tuff: &str| read_map(&[("map", map), ("tuff", tuff)]).map(|(_, planets)| planets);
     let of = |map: &str, tuff: &str| read(map, tuff).unwrap_err();
     assert!(!read(map, SMALL).unwrap()[0].checked);
     assert!(read(map, &format!("# Tuff\nchecked\n{SMALL}")).unwrap()[0].checked);
     assert_eq!(
         of("planet 1", SMALL),
-        "map.txt, line 1: a galaxy is `galaxy flint Flint after obsidian`, then `planet 45 after 42 43`"
+        "map.txt, line 1: a galaxy is `galaxy flint after obsidian`, then `planet 45 after 42 43`"
     );
     assert_eq!(of(&map.replace("tuff", "ruff"), SMALL), "map.txt, line 1: there is no file `ruff.txt`");
     assert_eq!(
@@ -295,10 +291,10 @@ fn a_mistake_on_the_map_names_file_and_line() {
         "map.txt, line 2: no planet 2 of this galaxy stands before this one"
     );
     assert_eq!(
-        of(&map.replace("Tuff", "Tuff after ruff"), SMALL),
+        of(&map.replace("tuff", "tuff after ruff"), SMALL),
         "map.txt, line 1: no galaxy `ruff` stands before this one"
     );
-    assert_eq!(of(&map.replace("Tuff", "Tuff after 2 of"), SMALL), "map.txt, line 1: 2 of 0 galaxies");
+    assert_eq!(of(&map.replace("tuff", "tuff after 2 of"), SMALL), "map.txt, line 1: 2 of 0 galaxies");
     let with = |line: &str| of(map, &format!("{SMALL}{line}"));
     assert_eq!(with("hard"), "tuff.txt, line 16: after `hard` comes a whole line");
     assert_eq!(
@@ -310,7 +306,7 @@ fn a_mistake_on_the_map_names_file_and_line() {
         "tuff.txt, line 16: a planet gives a skill or one of: free, size6, rivals3, sharp3, end"
     );
     assert_eq!(
-        with("say never Hm."),
+        with("say never"),
         "tuff.txt, line 16: somebody speaks at one of: begin, start, claim, ore, skill, energy, dark, rival, base, \
          falls, warn, holds, count, hold, founds, poor, win, loss"
     );

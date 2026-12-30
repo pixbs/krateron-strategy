@@ -1,6 +1,7 @@
 //! The planets of the galaxies, from `levels/map.txt` and a file for each galaxy, and the levels of 1.1,
 //! from `levels/campaign.txt`.
 
+use std::fmt;
 use std::sync::OnceLock;
 
 use crate::ask::needs;
@@ -56,6 +57,13 @@ const FIGURES: [(&str, Figure); 7] = [
     ("commander", Figure::Commander),
 ];
 
+impl fmt::Display for Figure {
+    fn fmt(&self, form: &mut fmt::Formatter) -> fmt::Result {
+        let (name, _) = FIGURES.iter().find(|(_, who)| who == self).expect("each has a name");
+        form.write_str(name)
+    }
+}
+
 impl Figure {
     /// Who says a line without a name, and all that is the same on every planet.
     pub const GUIDE: Figure = Figure::Ring;
@@ -89,7 +97,7 @@ const MOODS: [(&str, Mood); 8] = [
     ("alarm", Mood::Alarm),
 ];
 
-/// One plate of words.
+/// Somebody says one plate of words. The words themselves are the business of the game.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Say {
     pub moment: String,
@@ -97,7 +105,6 @@ pub struct Say {
     pub mood: Mood,
     /// What of a rival he speaks of, if it is that.
     pub about: Option<Cover>,
-    pub words: String,
 }
 
 /// By name: the map, then the planets of each galaxy.
@@ -135,7 +142,6 @@ impl Rival {
 pub struct Galaxy {
     /// The name of its file.
     pub id: String,
-    pub title: String,
     /// So many of these galaxies must be won before it opens, by their ids.
     pub needs: usize,
     pub after: Vec<String>,
@@ -152,7 +158,6 @@ impl Galaxy {
 #[derive(Clone, Debug)]
 pub struct Level {
     pub id: u32,
-    pub title: String,
     /// The planets of its galaxy that must be won before it opens. None: it opens with the galaxy.
     pub after: Vec<u32>,
     /// The one new thing it teaches.
@@ -164,8 +169,6 @@ pub struct Level {
     pub first: State,
     /// What the win gives, by its word: a skill or a part of free play.
     pub gives: Option<String>,
-    /// What the map says. `|` breaks the line.
-    pub card: Option<String>,
     /// Several of one moment follow each other. What the whole galaxy says stands before them.
     pub says: Vec<Say>,
     /// The good number of turns.
@@ -219,7 +222,7 @@ pub fn read_map(files: &[(&str, &str)]) -> Result<(Vec<Galaxy>, Vec<Level>), Str
             None => (&words[..], &[][..]),
         };
         match (head, read.last_mut()) {
-            (["galaxy", id, title @ ..], _) => {
+            (["galaxy", id], _) => {
                 let (needs, after) = match after {
                     [needs, "of", after @ ..] => (number(needs).map_err(mistake)?, after),
                     _ => (after.len(), after),
@@ -232,8 +235,11 @@ pub fn read_map(files: &[(&str, &str)]) -> Result<(Vec<Galaxy>, Vec<Level>), Str
                     return Err(mistake(format!("{needs} of {} galaxies", after.len())));
                 }
                 let after = after.iter().map(|id| id.to_string()).collect();
-                let (id, title) = (id.to_string(), title.join(" "));
-                read.push((line, Galaxy { id, title, needs, after, planets: Vec::new() }, Vec::new()));
+                read.push((
+                    line,
+                    Galaxy { id: id.to_string(), needs, after, planets: Vec::new() },
+                    Vec::new(),
+                ));
             }
             (["planet", id], Some((_, galaxy, afters))) => {
                 let ids = after.iter().map(|id| number(id)).collect::<Result<Vec<u32>, _>>();
@@ -245,7 +251,7 @@ pub fn read_map(files: &[(&str, &str)]) -> Result<(Vec<Galaxy>, Vec<Level>), Str
                 afters.push(ids);
             }
             _ => {
-                let what = "a galaxy is `galaxy flint Flint after obsidian`, then `planet 45 after 42 43`";
+                let what = "a galaxy is `galaxy flint after obsidian`, then `planet 45 after 42 43`";
                 return Err(mistake(what.into()));
             }
         }
@@ -325,19 +331,17 @@ fn subject<'a>(words: &[&'a str]) -> (&'a str, Option<&'a str>) {
 
 fn read_level((head, words): &Line, lines: &[Line], checked: bool) -> Result<Level, Mistake> {
     let mistake = |line: usize| move |what| Mistake { line, what };
-    let ["level", id, title @ ..] = &words[..] else {
-        return Err(mistake(*head)("the first line is `level`, a number and a title".into()));
+    let ["level", id] = &words[..] else {
+        return Err(mistake(*head)("the first line is `level` and a number".into()));
     };
     let mut level = Level {
         id: number(id).map_err(mistake(*head))?,
-        title: title.join(" "),
         after: Vec::new(),
         idea: None,
         rivals: Vec::new(),
         races: Vec::new(),
         first: blank(),
         gives: None,
-        card: None,
         says: Vec::new(),
         par: None,
         coins: 0,
@@ -361,7 +365,6 @@ fn read_level_line(level: &mut Level, stock: &mut [Store; 4], words: &[&str]) ->
             level.gives = Some(word.to_string());
         }
         ["gives", ..] => return Err(format!("a planet gives a skill or one of: {}", GIFTS.join(", "))),
-        ["card", rest @ ..] => level.card = Some(rest.join(" ")),
         ["say", moment, rest @ ..] if MOMENTS.contains(moment) => level.says.push(say(moment, rest)?),
         ["say", ..] => return Err(format!("somebody speaks at one of: {}", MOMENTS.join(", "))),
         ["par", turns] => level.par = Some(number(turns)?),
@@ -385,17 +388,12 @@ fn read_level_line(level: &mut Level, stock: &mut [Store; 4], words: &[&str]) ->
     Ok(())
 }
 
-/// `hood calm: Psst.`, `ring calm drill: Their drill.`, or only words.
+/// `hood calm`, `ring calm drill`, or nothing.
 fn say(moment: &str, words: &[&str]) -> Result<Say, String> {
-    let (who, mood, about, words) = match words {
-        [who, mood, words @ ..] if mood.ends_with(':') => {
-            (named(&FIGURES, who)?, named(&MOODS, mood.trim_end_matches(':'))?, None, words)
-        }
-        [who, mood, about, words @ ..] if about.ends_with(':') && named(&FIGURES, who).is_ok() => {
-            let about = named(&COVERS, about.trim_end_matches(':'))?;
-            (named(&FIGURES, who)?, named(&MOODS, mood)?, Some(about), words)
-        }
-        _ => {
+    let (who, mood, about) = match words {
+        [who, mood] => (named(&FIGURES, who)?, named(&MOODS, mood)?, None),
+        [who, mood, about] => (named(&FIGURES, who)?, named(&MOODS, mood)?, Some(named(&COVERS, about)?)),
+        [] => {
             let mood = match moment {
                 "win" => Mood::Glad,
                 "loss" => Mood::Low,
@@ -406,13 +404,14 @@ fn say(moment: &str, words: &[&str]) -> Result<Say, String> {
                 "warn" | "count" => Mood::Alarm,
                 _ => Mood::Calm,
             };
-            (Figure::GUIDE, mood, None, words)
+            (Figure::GUIDE, mood, None)
         }
+        _ => return Err("somebody speaks like this: `say start hood calm`".into()),
     };
     if matches!(moment, "warn" | "count" | "hold") && !who.is_guide() {
         return Err(format!("only ring speaks at `{moment}`"));
     }
-    Ok(Say { moment: moment.into(), who, mood, about, words: words.join(" ") })
+    Ok(Say { moment: moment.into(), who, mood, about })
 }
 
 /// Gives every base its store.

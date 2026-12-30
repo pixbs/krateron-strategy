@@ -1,22 +1,21 @@
 # Tuff, home. The form of the lines: `map.txt`.
 checked
 
-level 31 First steps
+level 31
 gives rank2
 coins 1
 par 4
 was 1
-card Half your people left.|Win the first planet back.
-say start ring calm: Good, you are awake. I am Ring. I help you lead our people.
-say start ring low base: Half of them follow another leader now. Look for the blue light.
-say start ring calm: This is your unit. Tap it. It can go to every bright tile.
-say claim ring calm: That land is yours now. A unit moves once a turn.
-say claim Drag the planet to turn it. There is land on the far side too.
-say ore ring calm: This base is yours. It gives 1 ore a turn, and ore buys units.
-say rival ring thinking: Blue takes land too. Hold 9 of 14 tiles before they do.
-say warn ring alarm: They have almost enough. Take land from them, now.
-say win ring glad: The first planet is back. From now on you can learn Rank 2.
-say win ring calm: Two to go. Now they know that we are coming.
+say start ring calm
+say start ring low base
+say start ring calm
+say claim ring calm
+say claim
+say ore ring calm
+say rival ring thinking
+say warn ring alarm
+say win ring glad
+say win ring calm
 planet 2
 allow unit
 spread 0
@@ -36,24 +35,23 @@ hard stock red 4 5
 hard stock blue 2 5
 hard par 3
 
-level 32 The closed gate
+level 32
 gives panels
 coins 1
 par 5
 was 2
-card Their drill shuts the gate.|Panels sleep under the ice.
-say start ring calm drill: Their drill shuts your only way out. Rank 1 cannot take it. Rank 2 can.
-say start ring calm: Pay ore to learn Rank 2, then raise a unit. What you learn lasts for this planet.
-say start ring calm: Units eat energy, land gives it. Raise both, and one goes dark.
-say skill You have ore for a skill. The key Skills opens them.
-say energy Look at the lightning. Next turn it runs out, and a unit goes dark.
-say dark ring low: That light is gone. Fewer units, or more land.
-say count {who} wins {when}. Take more land than they can take back.
-say hold ring calm: That is enough land. Now hold it until you can win.
-say hold Hold it for {more}, then you win.
-say founds Nobody built that base. Land without one founds it by itself, yours too.
-say win ring glad: Panels slept under this ice. They feed two. Take them with you.
-say win ring thinking: Some of their units came over to us. They are tired of this.
+say start ring calm drill
+say start ring calm
+say start ring calm
+say skill
+say energy
+say dark ring low
+say count
+say hold ring calm
+say hold
+say founds
+say win ring glad
+say win ring thinking
 planet 3
 allow unit
 skills red rank2
@@ -76,20 +74,19 @@ hard stock blue 4 5
 hard par 6
 hard blue rank1 5 29
 
-level 33 The other leader
+level 33
 gives drill
 coins 1
 par 4
 was 3
-card Their leader has a base here.|Take it, or lose yours.
-say start ring worried base: Their leader has the main base here. Rank 2 walks into bases. Theirs into yours too.
-say start ring thinking base: Learn it here too, raise a unit, and take their base first.
-say start ring calm: Your drill turns 3 energy into 2 ore. You know Panels here: each feeds two.
-say base ring surprised: Your base fell. A new one stands, poorer. Guard it.
-say poor You have energy to spare, and little ore. A drill turns 3 energy into 2 ore each turn.
-say win ring glad: Basalt is one people again. The drill is yours.
-say win ring calm: Their leader asked for work. I said: count the spires.
-say win ring surprised: A message. Somebody called Hood. He says it is urgent, and very sad.
+say start ring worried base
+say start ring thinking base
+say start ring calm
+say base ring surprised
+say poor
+say win ring glad
+say win ring calm
+say win ring surprised
 planet 3
 allow unit
 skills red rank2 panels

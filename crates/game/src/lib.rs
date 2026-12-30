@@ -19,6 +19,7 @@ mod screen;
 mod shown;
 pub mod sound;
 mod space;
+mod story;
 mod title;
 mod trails;
 mod words;
@@ -31,6 +32,7 @@ pub use scenes::scenes;
 pub use score::Score;
 pub use screen::Screen;
 pub use sound::Sound;
+pub use story::name;
 
 use kit::character::Who;
 use place::{Go, Place, Shared};

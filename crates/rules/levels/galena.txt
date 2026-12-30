@@ -1,25 +1,24 @@
 # Galena, the saucer: the machines. The form of the lines: `map.txt`.
 checked
-say begin ring calm: People lived here once. Then they left, and nobody told the machines.
-say begin hood worried: Nobody is home? I do not like it. It is too tidy.
-say begin ring thinking: They take more land each day. Somebody has to switch them off.
-say loss machine calm: Please come again. We keep your place.
+say begin ring calm
+say begin hood worried
+say begin ring thinking
+say loss machine calm
 
-level 38 The field
+level 38
 gives harvest
 coins 1
 par 6
 was 20
-card The machines plant and plant.|Each day it is more land.
-say start machine calm: Plant. Water. Harvest. Store is full. Throw away. Plant.
-say start hood calm: Hello?
-say start machine calm: Unknown thing on field 12. It is a weed. Remove weed.
-say start ring thinking: It does not see you. It does one step, then the next, then all again.
-say start ring calm: It earns 2 ore for each spire it clears. Clear them first.
-say claim machine calm: Plant. Water. Weed found. Many weeds found.
-say win machine low: Field is gone. Go to field. Field is gone. Go to field.
-say win ring low: It will say that until somebody stops it.
-say win hood worried: It called me a weed.
+say start machine calm
+say start hood calm
+say start machine calm
+say start ring thinking
+say start ring calm
+say claim machine calm
+say win machine low
+say win ring low
+say win hood worried
 planet 4
 allow unit
 skills red rank2 panels drill
@@ -44,19 +43,18 @@ hard stock blue 2 8
 hard rival blue greedy hostility 50
 hard par 8
 
-level 39 The workshop
+level 39
 coins 1
 par 5
 was 21
-card It breaks what it repairs.|Make 12 ore a turn to win.
-say start machine calm: Broken part found. Repair. No broken part found. Break part.
-say start hood surprised: Did it just break that itself?
-say start ring thinking: It has to repair. So it needs something broken. It has done this for years.
-say start ring calm: Here ore wins, 12 a turn. Each drill eats 3 energy, so take land first.
-say claim machine glad: Broken part found. Broken part found. Broken part found.
-say win machine low: No part found. Search. No part found. Search.
-say win hood thinking: My cloak has a hole.
-say win machine glad: Broken part found.
+say start machine calm
+say start hood surprised
+say start ring thinking
+say start ring calm
+say claim machine glad
+say win machine low
+say win hood thinking
+say win machine glad
 planet 4
 allow unit
 skills red rank2 panels drill
@@ -86,24 +84,23 @@ hard stock blue 2 8
 hard rival blue greedy hostility 0
 hard par 6
 
-level 50 The main building
+level 50
 gives deep
 coins 1
 par 8
-card All orders come from here.|Take it, and they will listen.
-say start machine calm: Question to the people: is it enough? No answer. Go on.
-say start ring surprised: So that is why. They were told to go on until somebody says stop.
-say start hood calm: Stop!
-say start machine calm: Voice is not from the main building. Go on.
-say start ring thinking base: It only listens to who holds the building. That has to be you.
-say start ring calm panels: The panels feed its drills. Take them, and the drills stand still.
-say claim machine worried: Unknown thing at the door. Is it people? No answer. Go on.
-say win machine calm: Question to the people: is it enough?
-say win ring calm: You hold the building. It is asking you.
-say win machine surprised: Answer found. It is enough.
-say win machine calm: Field off. Workshop off. Lights off.
-say win machine low: One light stays on. Reason: somebody may come home.
-say win hood low: There is something in my visor. Do not look at me.
+say start machine calm
+say start ring surprised
+say start hood calm
+say start machine calm
+say start ring thinking base
+say start ring calm panels
+say claim machine worried
+say win machine calm
+say win ring calm
+say win machine surprised
+say win machine calm
+say win machine low
+say win hood low
 planet 4
 allow unit
 skills red rank2 panels drill

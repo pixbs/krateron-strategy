@@ -175,7 +175,7 @@ mod tests {
     use super::*;
     use crate::{Command, State, Store, apply, campaign, forecast, legal, reach, read_levels};
 
-    const LEVEL: &str = "level 1 Tree
+    const LEVEL: &str = "level 1
         planet 2
         allow unit panels
         skills rank2 rank3 drill
@@ -314,7 +314,7 @@ mod tests {
     /// A level that lists the first eight. Tiles 0, 1 4, 2 5 7 and 3 6 8 9 are the rows of a triangle.
     fn tree(lines: &str) -> State {
         let text = format!(
-            "level 1 Tree
+            "level 1
             planet 3
             skills rank2 rank3 panels crossing again drill harvest deep
             {lines}"

@@ -3,7 +3,7 @@
 use std::collections::BTreeSet;
 
 use rules::{
-    Command, Cover, DRILL_EATS, Event, Free, Goal, Level, Purchase, Say, Side, Skill, State, Store, TileId,
+    Command, Cover, DRILL_EATS, Event, Free, Goal, Level, Purchase, Side, Skill, State, Store, TileId,
     campaign, galaxies, neighbours, planets,
 };
 
@@ -16,6 +16,7 @@ use super::{Begin, Play, keep, line, rival, skills};
 use crate::match_::{Match, PLAYER, find, played};
 use crate::place::{Place, Shared};
 use crate::scenes::Scene;
+use crate::story::{self, Page};
 
 /// Seconds without a tap until the last word of the guide stands in the line.
 const QUIET: f64 = 8.0;
@@ -247,6 +248,8 @@ enum Spoke {
 #[derive(Default)]
 pub(crate) struct Teach {
     idea: String,
+    /// For a scene: said at the start in place of what the level says.
+    pub tale: Vec<Page>,
     /// Somebody speaks here: on the planets of the map.
     speaks: bool,
     spoke: Option<Spoke>,
@@ -315,25 +318,24 @@ impl Teach {
                 return None;
             }
             let at = moment.seen(game, &here.first)?;
-            let mut pages: Vec<_> = from.says.iter().filter(|say| say.moment == word).cloned().collect();
+            let mut given = Vec::new();
+            if let Some((side, left)) = rival::counts(game.state()).filter(|_| moment == Moment::Count) {
+                given = vec![("who", line::side(side).into()), ("turns", left.into())];
+            }
+            if let Some(left) = line::left(game).filter(|_| moment == Moment::Hold) {
+                given = vec![("turns", left.into())];
+            }
+            let mut pages = story::pages(from, word, &given);
+            if moment == Moment::Start && !self.tale.is_empty() {
+                pages.clone_from(&self.tale);
+            }
             if key == Moment::Claim.word() && shared.save.heard.contains(DRAGGED) {
                 pages.truncate(1);
-            }
-            if let Some((side, left)) = rival::counts(game.state()).filter(|_| moment == Moment::Count) {
-                let (who, when) = (line::owner(side), line::within(left));
-                for say in &mut pages {
-                    say.words = say.words.replace("{who}", &who).replace("{when}", &when);
-                }
-            }
-            if let Some(more) = line::more(game).filter(|_| moment == Moment::Hold) {
-                for say in &mut pages {
-                    say.words = say.words.replace("{more}", &more);
-                }
             }
             let helps = pages.iter().rposition(|say| say.who.is_guide());
             // After an own move the planet stays, but for the tile that was just claimed.
             let turns = !game.can_undo() || moment == Moment::Claim;
-            let looks = |(page, say): (usize, &Say)| match say.about {
+            let looks = |(page, say): (usize, &Page)| match say.about {
                 Some(what) => nearest(game.state(), at, what),
                 None => (turns && helps == Some(page)).then_some(at),
             };
@@ -368,7 +370,7 @@ impl Teach {
         let turn = Spoke::Turn(game.state().turn);
         self.spoke = Some(if game.kept().is_empty() { Spoke::Start } else { turn });
         // The turns that are left are no help later: `hold` leaves that to the plate.
-        let lasts = |say: &rules::Say| say.who.is_guide() && say.moment != Moment::Hold.word();
+        let lasts = |say: &Page| say.who.is_guide() && say.moment != Moment::Hold.word();
         if let Some(say) = speech.pages.into_iter().rfind(lasts) {
             self.line = say.words;
         }
@@ -763,8 +765,7 @@ mod tests {
 
     /// What Stolpen says at a moment.
     fn words(moment: &str) -> Vec<String> {
-        let says = planets()[0].says.iter().filter(|say| say.moment == moment);
-        says.map(|say| say.words.clone()).collect()
+        story::pages(&planets()[0], moment, &[]).into_iter().map(|say| say.words).collect()
     }
 
     #[test]
@@ -944,7 +945,7 @@ mod tests {
     /// A small planet with these lines of its galaxy and its own, that stands in the place of one of the map.
     fn tale(id: u32, all: &str, own: &str) -> Level {
         let level = format!(
-            "{all}level {id} One\nplanet 2\nspread 0\ngoal land 60 turns 3\nrival blue still hostility 0\n\
+            "{all}level {id}\nplanet 2\nspread 0\ngoal land 60 turns 3\nrival blue still hostility 0\n\
              gives end\nland 0-9\nred 0-1\nblue 2-9\nbase 0 4\nred rank2 1\nstock red 0 9\nhard spread 5\n{own}"
         );
         read_levels(&level).unwrap().remove(0)
@@ -952,28 +953,30 @@ mod tests {
 
     #[test]
     fn a_galaxy_begins_on_the_planet_that_is_opened_first() {
-        let says = "say begin ring calm: Nobody is home.\nsay begin hood low: Too tidy.\n";
+        let says = "say begin ring calm\nsay begin hood low\n";
         let mut shared = Shared::new(None);
         let mut told = |id| {
-            shared.levels = vec![tale(id, says, "say start ring calm: Go.\n")];
+            shared.levels = vec![tale(id, says, "say start ring calm\n")];
             begin(&mut shared, id, false, false);
             let mut teach = Teach::of(&shared);
             let speech = teach.speech(&shared)?;
-            let words = speech.pages.iter().map(|say| say.words.clone()).collect::<Vec<_>>();
+            let who = speech.pages.iter().map(|say| (say.moment.clone(), say.who)).collect::<Vec<_>>();
             teach.heard(&mut shared, speech);
             assert!(teach.speech(&shared).is_none());
-            Some(words)
+            Some(who)
         };
-        assert_eq!(told(39).unwrap(), ["Nobody is home.", "Too tidy.", "Go."]);
-        assert_eq!(told(38).unwrap(), ["Go."]);
+        let begins = [("begin", Figure::Ring), ("begin", Figure::Hood), ("start", Figure::Ring)];
+        let begins = begins.map(|(moment, who)| (moment.to_owned(), who));
+        assert_eq!(told(39).unwrap(), begins);
+        assert_eq!(told(38).unwrap(), begins[2..]);
         assert_eq!(told(38), None);
         // Another galaxy has its own beginning.
-        assert_eq!(told(36).unwrap(), ["Nobody is home.", "Too tidy.", "Go."]);
+        assert_eq!(told(36).unwrap(), begins);
     }
 
     #[test]
     fn the_story_speaks_when_a_base_falls_and_when_the_rival_holds_enough() {
-        let level = tale(38, "", "say falls machine calm: falls\nsay holds machine calm: holds\n");
+        let level = tale(38, "", "say falls machine calm\nsay holds machine calm\n");
         let mut shared = Shared { levels: vec![level.clone()], ..Shared::new(None) };
         let mut told = |command: Command| {
             let mut game = Match::start(&level);

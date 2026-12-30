@@ -60,6 +60,11 @@ pub(crate) const fn find(name: &str, given: &[&str]) -> usize {
     at
 }
 
+/// Where a name stands that only the running game knows.
+fn place(name: &str) -> Option<usize> {
+    NAMES.binary_search_by_key(&name, |(name, _)| name).ok()
+}
+
 /// A word with the end of its name.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(crate) struct Named {
@@ -129,16 +134,18 @@ struct Words {
     lines: Vec<Vec<read::Line<'static>>>,
 }
 
-static ENGLISH: LazyLock<Words> = LazyLock::new(|| Words::new("en", include_str!("../words/en.txt")));
+static ENGLISH: LazyLock<Words> = LazyLock::new(|| {
+    Words::new("en", &[include_str!("../words/en.txt"), include_str!("../words/en-story.txt")])
+});
 
 impl Words {
-    fn new(language: &'static str, file: &'static str) -> Self {
+    fn new(language: &'static str, files: &[&'static str]) -> Self {
         let mut lines: Vec<Vec<_>> = NAMES.iter().map(|_| Vec::new()).collect();
-        for (_, line) in read::read(file).unwrap_or_else(|(line, why)| panic!("{language}.txt:{line}: {why}"))
-        {
-            let at =
-                NAMES.binary_search_by_key(&line.name, |(name, _)| name).expect("the build knows all names");
-            lines[at].push(line);
+        for file in files {
+            let read = read::read(file).unwrap_or_else(|(line, why)| panic!("{language}, {line}: {why}"));
+            for (_, line) in read {
+                lines[place(line.name).expect("the build knows all names")].push(line);
+            }
         }
         Self { language, lines }
     }
@@ -186,6 +193,21 @@ pub(crate) fn filled(at: usize, given: &[(&str, Value)]) -> String {
     now().filled(at, given)
 }
 
+/// The words with a name that only the running game knows: those of the story. None: there are none.
+pub(crate) fn seen(name: &str) -> Option<&'static str> {
+    place(name).map(plain)
+}
+
+/// The same, with places.
+pub(crate) fn told(name: &str, given: &[(&str, Value)]) -> Option<String> {
+    place(name).map(|at| filled(at, given))
+}
+
+#[cfg(test)]
+pub(crate) fn names() -> impl Iterator<Item = &'static str> {
+    NAMES.iter().map(|(name, _)| *name)
+}
+
 /// Yours, can move, goes dark.
 pub(crate) fn commas(parts: &[impl AsRef<str>]) -> String {
     joined(parts.iter().map(AsRef::as_ref), |text, next| word!("list.commas", text = text, next = next))
@@ -225,7 +247,7 @@ mod tests {
     const UNITS: usize = find("lost.units", &["units"]);
 
     fn counts(language: &'static str, file: &'static str) -> String {
-        let words = Words::new(language, file);
+        let words = Words::new(language, &[file]);
         let count = |units: i32| words.filled(UNITS, &[("units", units.into())]);
         [0, 1, 2, 5, 11, 21, 22, 100].map(count).join(" ")
     }
@@ -254,8 +276,8 @@ mod tests {
         const TOOK: usize = find("lost.took", &["side", "rank", "count"]);
         let words = Words::new(
             "uk",
-            "lost.took: {rank} / {side}\nlost.took side=blue: B{rank}\nlost.took side=blue rank=2: B2\n\
-             lost.took side=blue count=1: B1",
+            &["lost.took: {rank} / {side}\nlost.took side=blue: B{rank}\nlost.took side=blue rank=2: B2\n\
+               lost.took side=blue count=1: B1"],
         );
         let took = |side: Named, rank: u8, count: usize| {
             words.filled(TOOK, &[("side", side.into()), ("rank", rank.into()), ("count", count.into())])
@@ -362,7 +384,9 @@ mod tests {
         }
         for (name, _) in NAMES {
             let asked = code.iter().any(|(_, code)| code.contains(&format!("\"{name}\"")));
-            assert!(asked || name.starts_with("list."), "nobody asks for `{name}`");
+            // `list` stands in this file, those of the story are asked for while the game runs.
+            let elsewhere = ["list", "galaxy", "planet"].contains(&name.split('.').next().unwrap());
+            assert!(asked || elsewhere, "nobody asks for `{name}`");
         }
     }
 }

@@ -475,8 +475,7 @@ fn r_unit_11_no_unit_stands_on_a_base_or_a_tower_of_its_own() {
 
 #[test]
 fn r_unit_11_a_level_with_a_unit_on_its_base_names_the_tile() {
-    let mistake =
-        read_levels("level 1 Full\nplanet 3\nland 0-1\nred 0-1\nbase 0\nred rank1 0-1").unwrap_err();
+    let mistake = read_levels("level 1\nplanet 3\nland 0-1\nred 0-1\nbase 0\nred rank1 0-1").unwrap_err();
     assert_eq!(mistake.what, "tile 0 holds a unit on a base or a tower of its own side");
 }
 

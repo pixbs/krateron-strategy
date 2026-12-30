@@ -14,6 +14,7 @@ use crate::match_::{Match, find};
 use crate::place::{Frame, Go, Main, Place, Row, Shared, places};
 use crate::save::Settings;
 use crate::scenes::Scene;
+use crate::story;
 use crate::words::{named, word};
 use crate::{Control, Input, Key, Sound, map};
 
@@ -279,10 +280,10 @@ impl Pause {
     /// The keys, and in a match the plate, over whatever stands there.
     pub fn draw(&self, picture: &mut Picture, shared: &Shared, zones: &Zones) {
         let words = shared.save.playing.as_ref().filter(|_| !self.map).map(goal).unwrap_or_default();
-        let title = level(shared).map_or("", |level| &level.title);
-        let (keys, place) = self.laid(zones, &Told { name: title, words: &words, ..Told::default() });
-        if let Some(level) = level(shared).filter(|_| !self.map) {
-            Told { name: &level.title, words: &words, ..Told::default() }.draw(picture, place);
+        let title = level(shared).map(story::name).unwrap_or_default();
+        let (keys, place) = self.laid(zones, &Told { name: &title, words: &words, ..Told::default() });
+        if level(shared).is_some() && !self.map {
+            Told { name: &title, words: &words, ..Told::default() }.draw(picture, place);
         }
         for (i, (item, place)) in keys.into_iter().enumerate() {
             let touch = match () {

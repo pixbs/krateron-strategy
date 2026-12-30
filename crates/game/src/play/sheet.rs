@@ -4,7 +4,7 @@ use kit::column::{self, finger};
 use kit::sprite::Paint;
 use kit::{Picture, Tone, motion, plate, shape, text};
 
-use rules::Say;
+use crate::story::Page;
 
 use super::hud::{Zones, pause};
 use crate::Control;
@@ -83,7 +83,7 @@ pub(super) fn is_skip(zones: &Zones, (x, y): (i32, i32)) -> bool {
 }
 
 /// What can be pressed while the first of these is said.
-pub(super) fn controls(zones: &Zones, says: &[Say]) -> Vec<Control> {
+pub(super) fn controls(zones: &Zones, says: &[Page]) -> Vec<Control> {
     let control = |name: &str, place| Control { name: name.into(), place, on: true };
     let on = says.first().map(|say| control(word!("said.go-on"), Sheet::new(zones, &say.words).star));
     on.into_iter().chain((says.len() > 1).then(|| control(word!("said.skip"), skip(zones)))).collect()
@@ -96,37 +96,28 @@ pub(super) fn draw_skip(picture: &mut Picture, zones: &Zones) {
 
 #[cfg(test)]
 mod tests {
-    use rules::{planets, read_levels};
+    use rules::planets;
 
     use super::*;
-    use crate::Screen;
+    use crate::{Screen, story};
 
-    /// Every spoken line of the stories, as a level says it.
-    fn story() -> Vec<Say> {
+    /// Every spoken line of the stories.
+    fn lines() -> Vec<String> {
         let rows = include_str!("../../../../docs/story.md").lines();
         let cells = rows.map(|row| row.split(" | ").collect::<Vec<_>>());
         let lines = cells.filter_map(|cells| match cells[..] {
-            [when, who, words] => {
-                let moment = match when {
-                    "| before" => "start",
-                    "| match" => "claim",
-                    "| after" => "win",
-                    "| loss" => "loss",
-                    _ => return None,
-                };
-                let who = who.replace(',', "").to_lowercase();
-                Some(format!("say {moment} {who}: {}\n", words.trim_end_matches(" |")))
+            ["| before" | "| match" | "| after" | "| loss", _, words] => {
+                Some(words.trim_end_matches(" |").to_owned())
             }
             _ => None,
         });
-        let level = format!("level 1 One\nplanet 2\nland 0\nred 0\nbase 0\n{}", lines.collect::<String>());
-        read_levels(&level).unwrap().remove(0).says
+        lines.collect()
     }
 
     #[test]
     fn every_message_fits_on_every_screen() {
-        let story = story();
-        assert_eq!(story.len(), 180);
+        let told = lines();
+        assert_eq!(told.len(), 180);
         let screen = |width, height, density| Screen { width, height, density, covered: [0.0; 4] };
         let covered = |screen, covered| Screen { covered, ..screen };
         for screen in [
@@ -138,16 +129,17 @@ mod tests {
             screen(1440, 900, 1.0),
         ] {
             let zones = Zones::new(&screen);
-            for say in planets().iter().flat_map(|planet| &planet.says).chain(&story) {
-                let sheet = Sheet::new(&zones, &say.words);
+            let shown = planets().iter().flat_map(story::all).map(|page| page.words);
+            for words in shown.chain(told.iter().cloned()) {
+                let sheet = Sheet::new(&zones, &words);
                 let wide = sheet.rows.iter().map(|row| text::width(row, sheet.big)).max();
                 let [left, star, ..] = sheet.star;
                 let step = if sheet.big { STEP } else { SMALL };
                 let (right, low) = if zones.upright { (zones.width, star) } else { (left, zones.height) };
-                assert!(Some(right - LEFT) >= wide.map(|wide| wide + LEFT), "{screen:?}: {}", say.words);
-                assert!(sheet.top + 30 + sheet.rows.len() as i32 * step <= low, "{screen:?}: {}", say.words);
+                assert!(Some(right - LEFT) >= wide.map(|wide| wide + LEFT), "{screen:?}: {words}");
+                assert!(sheet.top + 30 + sheet.rows.len() as i32 * step <= low, "{screen:?}: {words}");
                 // Enough of who says it, and the pause.
-                assert!(sheet.top > zones.top + 90, "{screen:?}: {}", say.words);
+                assert!(sheet.top > zones.top + 90, "{screen:?}: {words}");
             }
         }
     }

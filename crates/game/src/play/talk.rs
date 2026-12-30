@@ -3,7 +3,7 @@
 use kit::Picture;
 use planet::View;
 use rules::{
-    Command, Cover, Figure, Level, Mood, Rank, Say, Side, Store, Tile, TileId, Unit, neighbours, planets,
+    Command, Cover, Figure, Level, Mood, Rank, Side, Store, Tile, TileId, Unit, neighbours, planets,
 };
 
 use super::figure::{self, Turns};
@@ -16,6 +16,7 @@ use crate::match_::{Match, PLAYER, find};
 use crate::place::{Frame, Place, Shared};
 use crate::scenes::Scene;
 use crate::sound::Sound;
+use crate::story::{self, Page};
 use crate::words::word;
 use crate::{Control, Input, Key, Output};
 
@@ -28,7 +29,7 @@ pub(crate) struct Speech {
     /// The words for it in `Save::heard`.
     pub keys: Vec<String>,
     /// One sheet after the other.
-    pub pages: Vec<Say>,
+    pub pages: Vec<Page>,
     /// Where they look with each of them, if it speaks of something on the planet.
     pub at: Vec<Option<TileId>>,
 }
@@ -189,7 +190,7 @@ impl Talk {
         if self.speaks() { self.turns.next(shared.still) } else { None }
     }
 
-    fn says(&self) -> Option<&Say> {
+    fn says(&self) -> Option<&Page> {
         self.speech.as_ref().map(|speech| &speech.pages[self.page])
     }
 
@@ -204,7 +205,7 @@ impl Talk {
 }
 
 /// What the one who says the last of these leaves free: left, top, right and lower edge for the middle of a tile.
-fn free(says: &[Say], zones: &Zones) -> [i32; 4] {
+fn free(says: &[Page], zones: &Zones) -> [i32; 4] {
     let low = says.last().map_or(zones.height, |say| Sheet::new(zones, &say.words).top);
     let [left, right] = figure::free(zones, figure::is_right(says));
     [left + ASIDE, zones.top + 3 * ASIDE, right - ASIDE, low - ASIDE]
@@ -247,16 +248,14 @@ fn astray(level: &Level) -> [TileId; 2] {
 
 /// The first planet, but these begin.
 fn tale(says: &[(Figure, Mood, &str)]) -> Play {
-    let say = |&(who, mood, words): &_| Say {
+    let say = |&(who, mood, words): &_| Page {
         moment: "start".into(),
         who,
         mood,
         about: None,
         words: str::to_owned(words),
     };
-    let level = find(&[], 31).expect("a planet of the map").clone();
-    let level = Level { says: says.iter().map(say).collect(), ..level };
-    Play::new(Begin::Tale(Box::new(level)), Hand::default())
+    Play::new(Begin::Tale(says.iter().map(say).collect()), Hand::default())
 }
 
 /// A tale from its second message on.
@@ -300,7 +299,7 @@ pub(crate) const SCENES: &[Scene] = &[
         )]))
     }),
     ("talk-long", || {
-        let says = planets().iter().flat_map(|planet| &planet.says);
+        let says = planets().iter().flat_map(story::all);
         let long = says.max_by_key(|say| say.words.len()).expect("they speak");
         Box::new(tale(&[(long.who, long.mood, &long.words)]))
     }),
@@ -364,7 +363,7 @@ mod tests {
     #[test]
     fn a_tap_shows_all_letters_and_the_next_one_goes_on() {
         for (still, taps) in [(false, 2), (true, 1)] {
-            let page = |words: &str| Say {
+            let page = |words: &str| Page {
                 moment: "start".into(),
                 who: Figure::GUIDE,
                 mood: Mood::Calm,
@@ -388,7 +387,7 @@ mod tests {
 
     #[test]
     fn skip_ends_all_but_there_is_none_with_the_last_message() {
-        let say = |words: &str| Say {
+        let say = |words: &str| Page {
             moment: "start".into(),
             who: Figure::GUIDE,
             mood: Mood::Calm,

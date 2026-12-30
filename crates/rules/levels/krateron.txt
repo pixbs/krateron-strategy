@@ -1,15 +1,22 @@
 # Krateron. The form of the lines: `map.txt`.
 checked
+#
+# Its words, until it stands on the map. Then they go to `crates/game/words/en-story.txt`.
+#   name    Krateron
+#   card    The great organ.|All three wait there.
+#   start   Here the light broke. Each of them holds a part.
+#   start   Bring it together, red one, before Blue does.
+#   win     Listen.
+#   win     All columns, one light.
 
-level 46 Krateron
+level 46
 gives end
 coins 2
 par 28
-card The great organ.|All three wait there.
-say start Here the light broke. Each of them holds a part.
-say start Bring it together, red one, before Blue does.
-say win Listen.
-say win All columns, one light.
+say start
+say start
+say win
+say win
 planet 6
 allow unit
 skills red rank2 panels drill
