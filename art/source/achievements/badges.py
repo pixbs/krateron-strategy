@@ -2,16 +2,16 @@
 Nothing is drawn by hand and nothing is stretched: one pixel here is one pixel of the game. python -I badges.py
 
 The parts: tiles, units and signs from crates/kit/sprites. The hexagon, the burst and the star are those of
-crates/kit/src/shape.rs, a thing stands out of its hexagon as in `looks_out` of crates/game/src/map.rs. Hood is carved
-from his solid at half the size of a talk, by ../characters/carve.mjs. planet.png is a planet of the scene `map`."""
-import math, os, re, subprocess, tempfile
+crates/kit/src/shape.rs, a thing stands out of its hexagon as in `looks_out` of crates/game/src/map.rs. The characters are
+carved from their solids at half the size of a talk, by figure.mjs. planet.png is a planet of the scene `map`."""
+import json, math, os, re, subprocess
 from pathlib import Path
 from PIL import Image, ImageDraw
 
 HERE = Path(__file__).parent
 SPRITES = HERE / "../../../crates/kit/sprites"
 TONES = {"n": (12, 10, 30), "s": (54, 58, 130), "g": (95, 152, 168), "w": (239, 249, 247),
-         "r": (255, 59, 59), "b": (31, 125, 255)}
+         "r": (255, 59, 59), "b": (31, 125, 255), "d": (33, 31, 80), "t": (74, 104, 150), "p": (143, 186, 196), "f": (195, 220, 223)}
 NAME = {v: k for k, v in TONES.items()}
 GROUND, N = (40, 40, 44), 64
 
@@ -35,23 +35,7 @@ def letters(file):
     return found
 
 
-TILES, UNITS, SIGNS = sprites("tiles.txt"), sprites("units.txt"), sprites("signs-big.txt")
-
-
-def twice(rows):
-    """Twice as large, as art/interface/sprites.mjs does it: a stair of two becomes a stair of one."""
-    rank = ".wgsno"
-    at = lambda x, y: rows[y][x] if 0 <= y < len(rows) and 0 <= x < len(rows[y]) else "."
-    out = []
-    for y, row in enumerate(rows):
-        for dy in (-1, 1):
-            line = ""
-            for x, c in enumerate(row):
-                for dx in (-1, 1):
-                    v, h = at(x, y + dy), at(x + dx, y)
-                    line += v if v == h and rank.index(v) < rank.index(c) and (at(x - dx, y + dy) == c or at(x + dx, y - dy) == c) else c
-            out.append(line)
-    return out
+TILES, UNITS, FIGURES = sprites("tiles.txt"), sprites("units.txt"), sprites("figures.txt")
 
 
 def new(tone):
@@ -133,39 +117,27 @@ def tile(rows, paint=None):
     return lambda p, x, y, r: draw(p, rows, x - len(rows[0]) // 2, y + round(r * 2 / 3) - len(rows), paint or {"o": "r"})
 
 
-def carved(name, big):
-    """A character from its solid, in the size asked for. The air around it is left out."""
-    with tempfile.TemporaryDirectory() as folder:
-        out = os.path.join(folder, "a.png")
-        subprocess.run(["node", "carve.mjs", out, "1", name], cwd=HERE / "../characters", env={**os.environ, "BIG": str(big)}, check=True)
-        im = Image.open(out).convert("RGB")
-    wide, high = round(104 * big), round(128 * big)
-    rows = [[NAME[im.getpixel((x, y))] for x in range(wide)] for y in range(high)]
-    go = [(x, y) for x in range(wide) for y in (0, high - 1)] + [(x, y) for y in range(high) for x in (0, wide - 1)]
-    while go:
-        x, y = go.pop()
-        if 0 <= x < wide and 0 <= y < high and rows[y][x] == "g":
-            rows[y][x] = "."
-            go += [(x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)]
-    return ["".join(row) for row in rows]
+def carved(name, mood, right=0, fixed=None):
+    """A character from its solid, at half the size of a talk, whole: figure.mjs. Carved twice: the second time so
+    high that the top of its head lies one pixel below the edge of the picture. `fixed`: middle and paint of a
+    figure with painted cloth, which cannot be moved up."""
+    def once(*more):
+        made = subprocess.run(["node", "figure.mjs", name, mood, str(right), *map(str, more)], cwd=HERE,
+                              env={**os.environ, "BIG": "0.5"}, check=True, capture_output=True, text=True)
+        return json.loads(made.stdout)
+    if fixed:
+        return once(*fixed)
+    top = next(j for j, row in enumerate(once(80)) if row.strip("."))
+    return once(80 - 2 * (top - 1))
 
 
 def figure(rows):
-    """A character: the head in the middle, its top one pixel below the edge of the picture."""
-    top = next(j for j, row in enumerate(rows) if row.strip("."))
-    head = [i for i, c in enumerate(rows[top + 8]) if c != "."]
-    return lambda p, x, y, r: draw(p, rows, x - (head[0] + head[-1]) // 2, 1 - top, {})
+    """A character stands in the middle of the picture and fills it down to the lower edge."""
+    return lambda p, x, y, r: draw(p, rows, x - len(rows[0]) // 2, 0, {})
 
 
-def sign(rows, tone):
-    return lambda p, x, y, r: draw(p, rows, x - len(rows[0]) // 2, y - len(rows) // 2, {"n": tone})
-
-
-def three(p, x, y, r):
-    """Three units of a rival, rank 1 to 3, as the signs over a tile, on bare land."""
-    tile(TILES["plain"])(p, x, y, r)
-    for name, dx, dy in (("rank-2", -11, -29), ("rank-1", -24, -11), ("rank-3", 2, -11)):
-        draw(p, SIGNS[name], x + dx, y + dy, {"o": "b"})
+def middle(rows):
+    return lambda p, x, y, r: draw(p, rows, x - len(rows[0]) // 2, y - len(rows) // 2, {})
 
 
 def cut_out(file):
@@ -176,12 +148,12 @@ def cut_out(file):
 
 def things():
     return [
-        ("hood", "A favour for Hood", "g", figure(carved("hood", 0.5))),
-        ("busy", "Busy turn", "g", three),
-        ("spires", "Count the spires", "g", tile(TILES["spires"])),
-        ("twentyone", "Twenty-one", "s", sign(twice(SIGNS["win"]), "w")),
-        ("sharpest", "Sharpest", "s", sign(twice(SIGNS["hard"]), "w")),
-        ("week", "This week", "n", sign(cut_out("planet.png"), "n")),
+        ("hood", "A favour for Hood", "g", figure(carved("hood", "calm", 0, (46, 17)))),
+        ("busy", "Busy turn", "g", tile(UNITS["unit-3"])),
+        ("spires", "Count the spires", "g", tile(FIGURES["skill-harvest"])),
+        ("twentyone", "Twenty-one", "g", figure(carved("ring", "glad"))),
+        ("sharpest", "Sharpest", "g", figure(carved("hat", "surprise"))),
+        ("week", "This week", "n", middle(cut_out("planet.png"))),
     ]
 
 

@@ -61,7 +61,7 @@ const brush=(o,mat,dep,dx=0,warp=null)=>{const put=(t,x,y)=>{x=round(x+dx);y=rou
 // the wave as part of the model, for the views from all sides
 const w3=(name,p)=>{const h=(u,n,a,s)=>{const i=round(u),e=max(0,1-abs(i)/(n+1));return a*Math.pow(e,.7)*abs(sin((i+s)*.9+1.3)*sin((i+s)*.31+.4))*1.3+.6};
   const k=33;if(name==='ring'){const x=p[0]*k,y=(p[1]-.30)*k;return hypot(x,y)<25&&abs(y)<=h(x,25,16,3)}if(name==='siren')return abs((p[1]-.42)*k)<=h(p[0]*k,30,15,7);if(name==='knight')return abs(p[0]*k)<=h(-(p[1]-.02)*k,31,7,4);if(name==='pilot')return abs((p[1]-.17)*k)<=h(atan2(p[0],p[2]+.1)*.97*k,33,13,5);return abs((p[1]-.10)*k)<=h((p[0]-.02)*k,18,6,2)};
-export function render(name,opt={}){const st=opt.st;const K=(VIEW[name]?.K??33.5)*BIG,CX=(VIEW[name]?.CX??49)*BIG,CY=(VIEW[name]?.CY??55)*BIG;const vw=opt.view?{...VIEW[name],...opt.view}:VIEW[name]||{},G=vw.f||DESIGN[name],F=(x,y,z)=>G(x,y,z,st),yaw=opt.yaw??vw.yaw??.50,pit=opt.pit??vw.pit??.05,cy=cos(yaw),sy=sin(yaw),cp=cos(pit),sp=sin(pit);
+export function render(name,opt={}){const st=opt.st;const vw=opt.view?{...VIEW[name],...opt.view}:VIEW[name]||{},K=(vw.K??33.5)*BIG,CX=(vw.CX??49)*BIG,CY=(vw.CY??55)*BIG,G=vw.f||DESIGN[name],F=(x,y,z)=>G(x,y,z,st),yaw=opt.yaw??vw.yaw??.50,pit=opt.pit??vw.pit??.05,cy=cos(yaw),sy=sin(yaw),cp=cos(pit),sp=sin(pit);
   const R=(x,y,z)=>{const y1=y*cp+z*sp,z1=-y*sp+z*cp;return[x*cy-z1*sy,y1,x*sy+z1*cy]},L=R(...norm([.62,.62,.50])),RIM=R(...norm([-.9,.35,-.35])),f=(p)=>F(p[0],p[1],p[2]).d;
   const shoot=(u,v)=>{const O=R(u,v,5),d=R(0,0,-1);let t=2.5,h=9;for(let i=0;i<110;i++){h=f([O[0]+d[0]*t,O[1]+d[1]*t,O[2]+d[2]*t]);if(h<.003)break;t+=h*.72;if(t>8)return null}if(h>.02)return null;
     const p=[O[0]+d[0]*t,O[1]+d[1]*t,O[2]+d[2]*t],m=F(...p).m,e=.012,b=f(p);const n=norm([f([p[0]+e,p[1],p[2]])-b,f([p[0],p[1]+e,p[2]])-b,f([p[0],p[1],p[2]+e])-b]);
@@ -87,7 +87,7 @@ export function render(name,opt={}){const st=opt.st;const K=(VIEW[name]?.K??33.5
   const proj=([X,Y,Z])=>{const x=X*cy+Z*sy,z=-X*sy+Z*cy;return[CX+x*K,CY-(Y*cp-z*sp)*K]};
   // the middle of a wave that lies on a joint, and its slope
   const mid=up=>{const[a,b]=vw.mid(st).map(proj),x=b[0]-a[0],y=b[1]-a[1];return[round((a[0]+b[0])/2),round((a[1]+b[1])/2),+(up?x/y:y/x).toFixed(3)]};
-  const lay=[];for(const v of vw.waves||[]){const w={...v,half:v.half*BIG,amp:v.amp*BIG};const[mx,my,sl]=vw.mid?mid(w.up):[...proj(w.at).map(round),0],n=w.half;for(let i=-n;i<=n;i++){const e=max(0,1-abs(i)/(n+1)),s=i/BIG+(w.seed||0),h=round(w.amp*Math.pow(e,.7)*abs(sin(s*.9+1.3)*sin(s*.31+.4))*1.3);
+  const lay=[];for(const v of vw.waves||[]){const w={...v,half:v.half*BIG,amp:v.amp*BIG};const[mx,my,sl]=vw.mid?mid(w.up):[...proj(w.at).map(round),0],n=round(w.half);for(let i=-n;i<=n;i++){const e=max(0,1-abs(i)/(n+1)),s=i/BIG+(w.seed||0),h=round(w.amp*Math.pow(e,.7)*abs(sin(s*.9+1.3)*sin(s*.31+.4))*1.3);
     for(let k=-h;k<=h;k++){const o=round(i*sl),x=w.up?mx+k+o:mx+i,y=w.up?my+i:my+k+o,j=y*W+x;if(x<0||y<0||x>=W||y>=H)continue;if(w.on==='paper'?mat[j]===14:w.on==='strings'?out[j]===255||mat[j]===10:w.on==='glass'?mat[j]===2:w.on==='air'?out[j]===255:w.on==='all'||out[j]===255||mat[j]===2)lay.push(j)}}}
   // no crumbs
   const seen=new Uint8Array(N);for(let s=0;s<N;s++){if(seen[s]||o2[s]===255||mat[s]===2||mat[s]===8)continue;const v=o2[s],q=[s];seen[s]=1;for(let k=0;k<q.length;k++){const x=q[k]%W,y=q[k]/W|0;for(let a=-1;a<2;a++)for(let b=-1;b<2;b++){const X=x+a,Y=y+b,j=Y*W+X;if(X<0||Y<0||X>=W||Y>=H||seen[j]||o2[j]!==v)continue;seen[j]=1;q.push(j)}}
