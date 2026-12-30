@@ -105,8 +105,12 @@ fn screen(size: &str) -> Result<Screen, String> {
         "desktop" => (1440, 900, 1.0, [0.0; 4]),
         "play" => (1080, 1920, 3.0, [0.0; 4]), // the store page, drawn with the scale 4
         "banner" => (1400, 500, 1.0, [0.0; 4]), // its banner before the keys are cut off, with the scale 2
+        "duo-open" => (2853, 2007, 3.0, [0.0, 84.0, 34.0, 0.0]), // iPhone Duo in the App Store, with the scale 6
+        "duo-closed" => (1398, 2034, 3.0, [0.0, 84.0, 34.0, 0.0]), // the same, with the scale 5
         _ => {
-            return Err(format!("no such size: {size}. Known: phone, tablet, window, desktop, play, banner"));
+            return Err(format!(
+                "no such size: {size}. Known: phone, tablet, window, desktop, play, banner, duo-open, duo-closed"
+            ));
         }
     };
     Ok(Screen { width, height, density, covered })
@@ -126,8 +130,14 @@ fn look(scene: &str, rest: &[&str]) -> Outcome {
         game.input(Input::Still(true));
         game.input(Input::Screen(screen));
         game.frame(0.0);
+        let picture = game.picture();
+        let bytes = if enlarge == screen.scale() as usize {
+            png::cut(picture, enlarge, screen.width as usize, screen.height as usize)
+        } else {
+            png::write(picture, enlarge)
+        };
         let file = folder.join(format!("{scene}-{size}.png"));
-        fs::write(&file, png::write(game.picture(), enlarge)).map_err(|why| why.to_string())?;
+        fs::write(&file, bytes).map_err(|why| why.to_string())?;
         println!(".look/{scene}-{size}.png");
     }
     Ok(())
