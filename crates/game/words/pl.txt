@@ -57,7 +57,7 @@ key.go-on: Graj
 key.next-line: Dalej
 key.next-planet: Dalej
 key.again: Od nowa
-key.easier: Lżej +{ore}
+key.easier: Łatwiej +{ore}
 key.hard: Trudno
 key.language: Język
 key.guide: Poradnik
@@ -366,7 +366,7 @@ lesson.panels: Dają 2 energii na turę. Zbuduj je na pustej ziemi.
 lesson.drill: Robi z 3 energii 2 rudy na turę. Zbuduj go na pustej ziemi.
 lesson.tower: Zatrzymuje rangi 1 i 2, tu i obok.
 lesson.high-tower: Podwyższ wieżę. Zatrzymuje każdego za 3 energii na turę.
-lesson.harvest: Za iglice są 2 rudy. Wyślij tam oddział.
+lesson.harvest: Za skruszenie iglic dostajesz 2 rudy. Wyślij tam oddział.
 lesson.crossing: Oddziały przechodzą przez jedno pole wody. Spróbuj przejść na drugi brzeg.
 lesson.again: Oddział po ruchu ruszy się znowu za 3 energii.
 lesson.deep-drill: Twoje świdry dają 3 rudy zamiast 2. Zakończ turę.
@@ -389,7 +389,7 @@ skill-text.panels: Zbuduj panele. Dają 2 energii na turę.
 skill-text.crossing: Oddziały przechodzą przez jedno pole wody.
 skill-text.again: Oddział rusza się znowu za 3 energii.
 skill-text.drill: Zbuduj świder. Robi z 3 energii 2 rudy.
-skill-text.harvest: Za skruszone iglice są 2 rudy.
+skill-text.harvest: Za skruszenie iglic dostajesz 2 rudy.
 skill-text.deep-drill: Każdy świder daje 3 rudy zamiast 2.
 skill-text.tower: Zatrzymuje rangi 1 i 2 na swoim polu i obok.
 skill-text.high-tower: Podwyższ wieżę. Zatrzyma każdego, póki masz energię.
@@ -493,10 +493,10 @@ guide.land: Oddział zajmuje jedno pole na turę, obok twojej ziemi. Po drodze p
 guide.ore: Baza daje 1 rudę na turę, świder 2. Im więcej czegoś masz, tym więcej kosztuje następne.
 guide.units: Ranga 1, jedna kreska, bierze pustą ziemię, też cudzą. Ranga 2, dwie kreski, bierze rangę 1, świdry i bazy. Ranga 3 bierze też wieże i każdy oddział.
 guide.energy: Wolne pole daje 1, panele 2. Oddziały jedzą 1 albo 2, świder 3. Gdy brakuje, oddziały gasną.
-guide.skills: Zdobyta planeta daje zdolność na zawsze. W grze opanowujesz ją za rudę. Po każdej następna jest droższa.
+guide.skills: Zdobyta planeta daje zdolność na zawsze. W grze opanowujesz ją za rudę. Każda kolejna kosztuje więcej.
 guide.bases: Ranga 2 może wziąć bazę. Ziemia bez bazy albo odcięta stawia nową tam, gdzie nie stoi oddział. Gdy nie ma gdzie, przepada cała, z oddziałami.
 guide.towers: Wieża strzeże swojego pola i twoich pól obok: rangi 1 i 2 nie wejdą. Wysoka zatrzymuje każdego za 3 energii na turę. Bez energii nie zatrzyma nikogo.
-guide.win: Trzymaj ziemię aż do kreski, zwykle przez 3 tury, albo zabierz rywalom wszystkie bazy. Wtedy wygraj albo graj dalej. Przegrywasz, gdy zrobi to rywal albo gdy nie masz już bazy.
+guide.win: Trzymaj ziemię aż do znacznika na pasku, zwykle przez 3 tury, albo zabierz rywalom wszystkie bazy. Wtedy wygraj albo graj dalej. Przegrywasz, gdy zrobi to rywal albo gdy nie masz już bazy.
 
 # WHO SPEAKS
 who.ring: Pierścień

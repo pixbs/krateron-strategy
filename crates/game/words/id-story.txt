@@ -37,13 +37,13 @@ planet.32.start.3.ring: Unit makan energi, lahan memberinya. Kalau dua unitmu na
 planet.32.skill.1.ring: Bijihmu cukup untuk satu keahlian. Buka lewat tombol Keahlian.
 planet.32.energy.1.ring: Lihat tanda petirnya. Giliran depan energinya habis, dan satu unit padam.
 planet.32.dark.1.ring: Cahaya itu sudah padam. Kurangi unit, atau tambah lahan.
-planet.32.count.1.ring turns=1: {who} menang giliran depan. Rebut lebih banyak lahan daripada yang bisa mereka rebut balik.
-planet.32.count.1.ring: {turns} giliran lagi {who} menang. Rebut lebih banyak lahan daripada yang bisa mereka rebut balik.
+planet.32.count.1.ring turns=1: {who} menang giliran depan. Rebut lahan lebih cepat daripada mereka merebutnya kembali.
+planet.32.count.1.ring: {turns} giliran lagi {who} menang. Rebut lahan lebih cepat daripada mereka merebutnya kembali.
 planet.32.hold.1.ring: Lahannya sudah cukup. Sekarang pertahankan sampai kamu bisa menang.
 planet.32.hold.2.ring: Bertahan {turns} giliran lagi, lalu kamu menang.
 planet.32.founds.1.ring: Markas itu tak dibangun siapa pun. Lahan tanpa markas mendirikannya sendiri. Lahanmu juga.
 planet.32.win.1.ring: Ada panel tidur di bawah es ini. Satu memberi makan dua unit. Bawa saja.
-planet.32.win.2.ring: Ada unit mereka yang pindah ke kita. Mereka sudah lelah begini terus.
+planet.32.win.2.ring: Ada unit mereka yang pindah ke kita. Mereka sudah lelah hidup begini.
 
 planet.33: Pemimpin lain
 planet.33.card: Markas pemimpin mereka di sini.|Rebut, atau markasmu hilang.
@@ -96,7 +96,7 @@ planet.49: Markas curian
 planet.49.card: Rebut lagi markasnya. Menaranya|menjaga markas, bukan pintunya.
 planet.49.start.1.hood: Itu dia. Markasku. Lihat, sedih sekali mukanya.
 planet.49.start.2.ring: Penjagaannya ketat. Tak usah buru-buru, rebut dulu lahan di sekitarnya.
-planet.49.start.3.ring: Menara menahan pangkat 1 dan 2, juga di sebelahnya. Pintu dan markas terbuka.
+planet.49.start.3.ring: Menara menahan pangkat 1 dan 2, juga di sebelahnya. Pintu dan markasnya tak dijaga.
 planet.49.falls.1.hood: Pintunya. Tolong, hati-hati pintunya.
 planet.49.win.1.ring: Kamu berhasil. Aku periksa catatannya dulu. Barangkali ketahuan siapa malingnya.
 planet.49.win.2.ring: Aneh. Pemilik markas ini cuma satu, dari hari pertama sampai sekarang.
@@ -106,7 +106,7 @@ planet.49.win.5.ring: Jangan bilang ke aku. Bilang ke yang sudah bertarung untuk
 planet.49.win.6.hood: Kamu benar. Maaf. Tak ada yang mampir ke markas. Kalau dicuri, ramai.
 planet.49.win.7.hood: Lagi pula kamu hebat sekali tadi. Aku boleh ikut?
 planet.49.win.8.ring: Itu bukan keputusanku. Kamu yang memimpin kami.
-planet.49.win.9.hood: Kamu diam saja.
+planet.49.win.9.hood: Kamu tak bilang apa-apa.
 planet.49.win.10.hood: Berarti tidak ditolak. Aku ambil jubahku dulu.
 
 # Saucer
@@ -187,7 +187,7 @@ planet.37.card: Satu cap dari loket 2.|Kamu mengantre di dua tempat.
 planet.37.start.1.ticket: Ini loket 2. Apakah Anda dikirim loket 1?
 planet.37.start.2.hood: Iya.
 planet.37.start.3.ticket: Loket 1 belum pernah mengirim siapa pun.
-planet.37.start.4.ring: Dua markas, dua kali bijih. Jangan satukan lahan kita: nanti tinggal satu.
+planet.37.start.4.ring: Dua markas, dua kali bijih. Jangan satukan lahan kita: nanti markasnya tinggal satu.
 planet.37.win.1.ticket: Anda merebut seluruh loket. Untuk itu belum ada formulirnya.
 planet.37.win.2.hood: Ya, buat saja.
 planet.37.win.3.ticket: Formulir baru. Sudah bertahun-tahun saya menunggu ini.
@@ -208,7 +208,7 @@ planet.35.win.6.ring: Gerbangnya terbuka. Ayo jalan, sebelum ada formulir lagi.
 
 # White shell
 galaxy.flint: Batu api
-galaxy.flint.loss.1.lady: Ah. Begini baru pemandangan.
+galaxy.flint.loss.1.lady: Nah, ini baru pemandangan.
 
 planet.52: Tetangga baru
 planet.52.card: Dia lebih dulu di sini.|Kamu juga suka tempat ini.
@@ -300,9 +300,9 @@ planet.41.start.4.ring: Menara tinggi menahan semua pangkat dan makan 3 energi. 
 planet.41.win.1.commander: Anda sudah di dalam. Ini hari terbaik dalam seratus tahun.
 planet.41.win.2.commander: Saya punya beberapa pertanyaan. Ini halaman satu dari sembilan puluh.
 planet.41.win.3.hood: Lari.
-planet.41.win.4.ring: Satu pertanyaan saja. Tanya yang merebut tembok Anda.
+planet.41.win.4.ring: Satu pertanyaan saja. Tanyakan pada yang merebut tembok Anda.
 planet.41.win.5.commander: Tembok mana yang paling Anda suka?
-planet.41.win.6.hood: Tak bilang apa-apa. Memang selalu begitu.
+planet.41.win.6.hood: Dia diam saja. Memang selalu begitu.
 planet.41.win.7.commander: Sampai kehabisan kata-kata. Catat itu.
 
 # Real places with columns of rock. Seen only in a match that was left in version 1.1.

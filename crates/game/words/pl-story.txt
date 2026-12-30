@@ -44,7 +44,7 @@ planet.32.hold.2.ring turns=one: Utrzymaj ją jeszcze {turns} turę i wygrywasz.
 planet.32.hold.2.ring turns=few: Utrzymaj ją jeszcze {turns} tury i wygrywasz.
 planet.32.hold.2.ring: Utrzymaj ją jeszcze {turns} tur i wygrywasz.
 planet.32.founds.1.ring: Tej bazy nikt nie budował. Ziemia bez bazy sama stawia sobie nową, twoja też.
-planet.32.win.1.ring: Pod tym lodem spały panele. Wyżywią dwa oddziały. Weź je ze sobą.
+planet.32.win.1.ring: Pod tym lodem spały panele. Wyżywią dwa oddziały. Zabierz panele ze sobą.
 planet.32.win.2.ring: Część ich oddziałów przeszła do nas. Mają już tego wszystkiego dość.
 
 planet.33: Drugi przywódca
@@ -54,7 +54,7 @@ planet.33.start.2.ring: Opanuj ją i tutaj, awansuj oddział i weź ich bazę, z
 planet.33.start.3.ring: Twój świder robi z 3 energii 2 rudy. Panele już znasz: żywią dwa oddziały.
 planet.33.base.1.ring: Twoja baza padła. Stoi nowa, uboższa. Pilnuj jej.
 planet.33.poor.1.ring: Energii masz w nadmiarze, a rudy mało. Świder co turę robi z 3 energii 2 rudy.
-planet.33.win.1.ring: Bazalt to znowu jeden lud. Świder jest twój.
+planet.33.win.1.ring: Lud bazaltu znów jest jeden. Świder jest twój.
 planet.33.win.2.ring: Ich przywódca poprosił o pracę. Powiedziałem: licz iglice.
 planet.33.win.3.ring: Wiadomość. Od jakiegoś Kaptura. Pisze, że to pilne i bardzo smutne.
 
@@ -103,9 +103,9 @@ planet.49.falls.1.hood: Drzwi. Proszę, uważaj na drzwi.
 planet.49.win.1.ring: Udało się! Zajrzę do zapisków. Może się dowiemy, kim są złodzieje.
 planet.49.win.2.ring: Dziwne. Ta baza miała zawsze jednego właściciela, od pierwszego dnia do dziś.
 planet.49.win.3.ring: Kapturze. Nikt jej nie ukradł. Napuściłeś nas na swoich.
-planet.49.win.4.hood: „Skradziona” to wielkie słowo. Powiedzmy, że na chwilę odwróciłem wzrok.
+planet.49.win.4.hood: „Skradziona” to za dużo powiedziane. Powiedzmy, że na chwilę odwróciłem wzrok.
 planet.49.win.5.ring: Nie mów tego mnie. Powiedz temu, kto za ciebie walczył.
-planet.49.win.6.hood: Masz rację. Przepraszam. Zwykłej bazy nikt nie odwiedza. A skradzioną od razu.
+planet.49.win.6.hood: Masz rację. Przepraszam. Zwykłej bazy nikt nie odwiedza. Do skradzionej od razu ktoś przyleci.
 planet.49.win.7.hood: A tobie tak dobrze szło. Weźmiesz mnie ze sobą?
 planet.49.win.8.ring: Nie ja o tym decyduję. To ty nas prowadzisz.
 planet.49.win.9.hood: Milczysz.
@@ -116,7 +116,7 @@ galaxy.galena: Galena
 galaxy.galena.begin.1.ring: Kiedyś mieszkali tu gospodarze. Odeszli, a maszynom nikt nic nie powiedział.
 galaxy.galena.begin.2.hood: Nikogo nie ma w domu? Nie podoba mi się to. Za czysto tu.
 galaxy.galena.begin.3.ring: Co dzień zajmują więcej ziemi. Ktoś musi je wyłączyć.
-galaxy.galena.loss.1.machine: Zapraszamy ponownie. Miejsce zostaje zarezerwowane.
+galaxy.galena.loss.1.machine: Zapraszamy ponownie. Miejsce pozostaje zarezerwowane.
 
 planet.38: Pole
 planet.38.card: Maszyny sadzą i sadzą.|Co dzień mają więcej ziemi.

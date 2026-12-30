@@ -187,7 +187,7 @@ yours.far: Unitmu terlalu jauh.
 # Water, wild rock, own land.
 water.name: Air
 water.text: Tak ada yang bisa lewat sini.
-water.crossing: Seberang melompati satu petak air.
+water.crossing: Dengan Menyeberang, unit melompati satu petak air.
 spires.name: Karang
 spires.text: Tak memberi apa-apa dan terus menyebar. Injak untuk membersihkannya.
 land.name: Lahan kosong
@@ -231,7 +231,7 @@ starves.name: Energi kurang
 starves.text: {units} unit padam di akhir giliran ini.
 # The name of a plate has room for some 19 letters: what happens then stands in the text.
 wins.name: {side}: {turns} giliran
-wins.text: Lalu mereka menang. Rebut lebih banyak lahan daripada yang bisa mereka rebut balik.
+wins.text: Lalu mereka menang. Rebut lahan lebih cepat daripada mereka merebutnya kembali.
 can-win.name: Kamu bisa menang
 can-win.text: Menang sekarang, atau main terus sampai seluruh planet milikmu.
 hold.name: Lahan cukup
@@ -241,8 +241,8 @@ cut.text: Tiap bagian punya markas dan gudang sendiri. Satukan lagi.
 rival.lost-base: {side} kehilangan markas
 rival.lost-base-text: Bagus: sebagian bijihnya jadi milikmu. Mereka mendirikan yang baru.
 rival.cut: {side} terbelah
-rival.cut-energy: Mereka dapat 1 bijih lebih. Bagus kalau unit mereka kelaparan di sana.
-rival.cut-ore: Buruk bagimu: markas barunya memberi mereka 1 bijih lebih.
+rival.cut-energy: Mereka dapat tambahan 1 bijih. Bagus kalau unit mereka kelaparan di sana.
+rival.cut-ore: Buruk bagimu: markas barunya memberi mereka tambahan 1 bijih.
 rival.lost-units: {side} kehilangan {units} unit
 rival.lost-units-text: Terputus, tanpa tempat untuk markas.
 
@@ -265,15 +265,15 @@ lost.all: {list}.
 lost.units: {units} unit
 lost.tiles: {tiles} petak
 lost.bases: {bases} markas
-lost.took: Direbut pangkat {rank} milik {side}.
-lost.took-two: Direbut pangkat {rank} milik {side} dan pangkat {other_rank} milik {other}.
+lost.took: Direbut unit {side} pangkat {rank}.
+lost.took-two: Direbut unit {side} pangkat {rank} dan unit {other} pangkat {other_rank}.
 lost.took-many: Direbut {units} unit.
-lost.cut: Diputus {side} pangkat {rank}, tanpa tempat untuk markas.
-lost.cut-two: Diputus {side} pangkat {rank} dan {other} pangkat {other_rank}, tanpa tempat untuk markas.
-lost.cut-many: Diputus {units} unit, tanpa tempat untuk markas.
+lost.cut: Terputus oleh unit {side} pangkat {rank}, tanpa tempat untuk markas.
+lost.cut-two: Terputus oleh unit {side} pangkat {rank} dan unit {other} pangkat {other_rank}, tanpa tempat untuk markas.
+lost.cut-many: Terputus oleh {units} unit, tanpa tempat untuk markas.
 lost.cut-some: {units} unit terputus, tanpa tempat untuk markas.
 lost.dark: Energinya habis.
-lost.dark-some: {units} kehabisan energi.
+lost.dark-some: {units} unit kehabisan energi.
 
 # A tile that a rival took since your last turn.
 since.took: {side} pangkat {rank} merebut {thing} milikmu.
