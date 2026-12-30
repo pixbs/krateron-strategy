@@ -53,6 +53,18 @@ key.hard: Hard
 key.guide: Guide
 # After the last win of all: the name of the game, to its title.
 key.title: Krateron
+# On the title and the map: begin.
+key.play: Play
+key.free: Free play
+key.galaxies: Galaxies
+key.page-before: Before
+key.next-page: Next
+# In free play: type the number of a planet. How large, how many rivals, how sharp they are, another one by chance.
+key.find: Find
+key.size: Size
+key.rivals: Rivals
+key.sharp: Sharp
+key.new: New
 # What can be bought.
 key.unit: Unit
 key.rank-up: Rank up
@@ -359,6 +371,49 @@ advice.units: They had more units. Each one takes a tile a turn.
 advice.ore: You kept your ore. In the store it does nothing.
 advice.faster: They were faster. Look at the whole planet and take the empty side first.
 
+# THE MAP. {won} of {all}: planets. On a plate, two rows of about 40 letters.
+map.galaxies: Galaxies
+map.tap-galaxy: {won} of {all} planets are yours. Tap a galaxy.
+map.tap-planet: {won} of {all} planets are yours. Tap a planet.
+map.closed: Closed
+map.win-first: Win {planets} first.
+map.win-some: Win {needs} of {names}.|You have {won}.
+# Small, under the name of a galaxy. Coins are counted like this too.
+map.of-all: {now} of {all}
+map.win: Win {galaxy}
+map.win-of: Win {needs} of {all}
+# Over what a planet gives: it is won, or not yet.
+map.you-have: You have
+map.you-get: You get
+
+# FREE PLAY: under the number of the planet, and while it is typed.
+free.planet: Planet {number}
+free.number: This number is always this planet.
+free.size: First its size.
+free.rivals: Then how many rivals.
+free.sharp: Then how sharp they are.
+free.digits: Then any four digits.
+
+# THE GUIDE. A name, and six rows of about 35 letters.
+guide.title: Guide
+guide.page: {page} of {all}
+guide-name.land: Land
+guide-name.ore: Ore
+guide-name.units: Units
+guide-name.energy: Energy
+guide-name.skills: Skills
+guide-name.bases: Bases
+guide-name.towers: Towers
+guide-name.win: Win and lose
+guide.land: A unit takes one tile a turn, beside your land. On the way it walks up to 4 tiles through your own.
+guide.ore: Your base gives 1 ore a turn, a drill 2. Everything costs more, the more of it you have.
+guide.units: Rank 1, one line, takes empty land, a rival's too. Rank 2, two lines, takes rank 1, drills and bases. Rank 3 takes towers too, and every unit.
+guide.energy: A free tile gives 1, panels give 2. Units eat 1 or 2, a drill 3. Too little, and units go dark.
+guide.skills: A planet you win gives a skill for good. In a match you pay ore to learn it. Each one makes the next dearer.
+guide.bases: Rank 2 can take a base. Land that lost its base or was cut off founds a new one where no unit stands. Else all of it is lost, units too.
+guide.towers: A tower guards its tile and your tiles beside it: rank 1 and 2 stay out. A high tower stops all, for 3 energy a turn. With no energy left it stops nobody.
+guide.win: Hold land up to the line, mostly for 3 turns, or leave no rival a base: then win or play on. You lose when a rival does it, or when no base is left to you.
+
 # WHO SPEAKS, over his words.
 who.ring: Ring
 who.hood: Hood
@@ -435,3 +490,18 @@ said.another-planet: Another planet
 said.speaks: {who}: {words}
 said.count: {what}: {less}.
 said.score: Score {score}.
+said.points: Score {score}
+# The map, the guide, free play. A planet: "Fingal, final, won, gives Rank 2".
+said.closed: closed
+said.open: open
+said.won: won
+said.won-hard: won hard
+said.final: final
+said.gives: gives {gift}
+said.coins: Coins, {now} of {all}
+said.page-before: Page before
+said.next-page: Next page
+said.size: Size {size}
+said.rivals: Rivals {rivals}
+said.sharp: Sharp {sharp}
+said.number: Number {number}

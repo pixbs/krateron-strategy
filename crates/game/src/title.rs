@@ -15,6 +15,7 @@ use crate::play::stage::Stage;
 use crate::scenes::Scene;
 use crate::space::{Camera, disc, draw_stars};
 use crate::trails::Trails;
+use crate::words::word;
 use crate::{Control, Input, Key, Sound};
 
 const NAME: [&str; 8] = ["K", "R", "A", "T", "E", "R", "O", "N"];
@@ -122,11 +123,11 @@ impl Title {
             return Vec::new();
         }
         let key = |sign, word| Cap { sign, word, ms: self.sky * 1000., ..Cap::default() };
-        let mut keys = vec![(Item::Guide, key("guide", "Guide"))];
+        let mut keys = vec![(Item::Guide, key("guide", word!("key.guide")))];
         if self.free {
-            keys.push((Item::Free, key("free", "Free play")));
+            keys.push((Item::Free, key("free", word!("key.free"))));
         }
-        keys.push((Item::Play, Cap { form: Form::Star, state: State::Next, ..key("", "Play") }));
+        keys.push((Item::Play, Cap { form: Form::Star, state: State::Next, ..key("", word!("key.play")) }));
         let main = places(zones, Main::Outside(keys.len() as i32), Row::None, &Told::default()).main;
         keys.into_iter().zip(main).map(|((item, key), place)| (item, key, place)).collect()
     }
@@ -327,7 +328,8 @@ impl Place for Title {
     fn controls(&self, shared: &Shared) -> Vec<Control> {
         let zones = Zones::new(&shared.screen);
         if self.is_first() {
-            return vec![Control { name: "Play".into(), place: [0, 0, zones.width, zones.height], on: true }];
+            let place = [0, 0, zones.width, zones.height];
+            return vec![Control { name: word!("key.play").into(), place, on: true }];
         }
         let control = |(_, key, place): (Item, Cap, _)| Control { name: key.word.into(), place, on: true };
         self.keys(&zones).into_iter().map(control).collect()
