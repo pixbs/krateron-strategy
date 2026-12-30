@@ -506,7 +506,7 @@ said.won: ganado
 said.won-hard: ganado en difícil
 said.final: final
 said.gives: da {gift}
-said.coins: Monedas, {now} de {all}
+said.coins: Monedas, {now}
 said.page-before: Página anterior
 said.next-page: Página siguiente
 said.size: Tamaño {size}

@@ -156,7 +156,7 @@ fn the_first_start_leads_over_the_first_planet_to_the_map_and_the_second() {
         for name in [
             "First steps, won, gives Rank 2",
             "The other leader, final, closed, gives Drill",
-            "Coins, 1 of 46",
+            "Coins, 1",
         ] {
             assert!(blind.game.controls().iter().any(|control| control.name == name), "{name}");
         }

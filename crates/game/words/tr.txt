@@ -449,7 +449,7 @@ said.won: kazanıldı
 said.won-hard: zorda kazanıldı
 said.final: final
 said.gives: {gift} verir
-said.coins: Jeton, {all} içinden {now}
+said.coins: Jeton, {now}
 said.page-before: Önceki sayfa
 said.next-page: Sonraki sayfa
 said.size: Boyut {size}

@@ -4,7 +4,7 @@
 use kit::key::{ALONE, Form, Key as Cap, State, Touch};
 use kit::plate::Told;
 use kit::{Picture, Tone, motion, text};
-use planet::build::world::{Looks, Race};
+use planet::build::world::{Look, Looks, Race};
 use planet::{Frame as Space, Home};
 use rules::{Free, Level, Random, planets};
 
@@ -69,7 +69,7 @@ enum Did {
 }
 
 /// How a planet and its sides look: as its file says. In free play every rival has a race of his own, by the number of
-/// the planet, and red stays basalt.
+/// the planet. Red is basalt here: `Scenery::with` gives him what he has chosen.
 pub(crate) fn scenery(level: &Level) -> Scenery {
     let mut looks = Looks::default();
     for (side, word) in &level.races {
@@ -429,6 +429,8 @@ impl Finger {
 /// Free play as a place: the planet of the number, and its keys.
 pub(crate) struct FreePlay {
     setup: Setup,
+    /// What the player has chosen.
+    own: Look,
     /// None: this planet was not painted yet.
     stage: Option<Stage>,
     shot: Option<Shot>,
@@ -448,11 +450,22 @@ impl FreePlay {
         let playing = shared.save.playing.as_ref().map(|game| game.level());
         let left = shared.free().filter(|free| playing == Some(free.number()));
         let given = shared.save.given();
-        Self::of(Setup { given, ..Setup::new(left.unwrap_or(shared.save.free)) })
+        let setup = Setup { given, ..Setup::new(left.unwrap_or(shared.save.free)) };
+        Self { own: shared.save.look, ..Self::of(setup) }
     }
 
     fn of(setup: Setup) -> Self {
-        Self { setup, stage: None, shot: None, turned: None, time: 0., finger: None, leaves: None, go: None }
+        Self {
+            setup,
+            own: Look::default(),
+            stage: None,
+            shot: None,
+            turned: None,
+            time: 0.,
+            finger: None,
+            leaves: None,
+            go: None,
+        }
     }
 
     /// What a tap or a key did.
@@ -485,10 +498,10 @@ impl FreePlay {
     }
 
     fn stage(&mut self) -> &mut Stage {
-        let free = self.setup.free;
+        let (free, own) = (self.setup.free, self.own);
         self.stage.get_or_insert_with(|| {
             let level = free.level();
-            Stage::of(&level.first, scenery(&level))
+            Stage::of(&level.first, scenery(&level).with(own))
         })
     }
 

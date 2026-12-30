@@ -461,7 +461,7 @@ said.won: vinto
 said.won-hard: vinto a difficile
 said.final: finale
 said.gives: dà {gift}
-said.coins: Monete, {now} di {all}
+said.coins: Monete, {now}
 said.page-before: Pagina precedente
 said.next-page: Pagina successiva
 said.size: Misura {size}

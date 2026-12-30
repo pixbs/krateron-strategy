@@ -7,7 +7,7 @@ use rules::{Cover, Galaxy, Level, Skill, State, Tile, TileId, galaxies, neighbou
 
 use crate::ball::{self, Ball, Spot};
 use crate::free::{Finger, NEARER, eased, inside, nearer, scenery};
-use crate::match_::{PLAYER, played};
+use crate::match_::{PLAYER, Scenery, played};
 use crate::near::{self, Near, PUSH};
 use crate::place::{Frame, Go, Main, Place, Row, Shared, places};
 use crate::play::ending::{Gift, gift};
@@ -16,6 +16,7 @@ use crate::play::pause::{Pause, Paused};
 use crate::play::stage::Stage;
 use crate::save::Save;
 use crate::scenes::Scene;
+use crate::score::WARES;
 use crate::space::{self, At, Camera, Flight, Space, Sun, of, within};
 use crate::story;
 use crate::words::{self, word};
@@ -69,6 +70,8 @@ struct World {
     stands: Stands,
     /// As its ball shows it.
     state: State,
+    /// As it looks from near.
+    scenery: Scenery,
     /// Of the best win.
     score: Option<u32>,
     /// What waits there, or how it can be opened.
@@ -87,8 +90,8 @@ type Shown = Option<((i32, u64), Vec<Spot>)>;
 
 pub(crate) struct Map {
     worlds: Vec<World>,
+    /// Those that can be spent.
     coins: u32,
-    all_coins: u32,
     free: bool,
     /// How each closed galaxy can be opened.
     gates: Vec<Option<String>>,
@@ -307,7 +310,8 @@ impl Map {
                 _ => story::card(level).into(),
             };
             let score = save.best.get(&level.id).max(save.hard.get(&level.id)).copied();
-            World { level, stands, state: save.stands(level).clone(), score, words }
+            let scenery = scenery(level).with(save.look);
+            World { level, stands, state: save.stands(level).clone(), scenery, score, words }
         };
         let worlds: Vec<World> = planets().iter().map(world).collect();
         let gate = |galaxy: usize| {
@@ -318,8 +322,7 @@ impl Map {
         let place = |id: u32| planets().iter().position(|planet| planet.id == id);
         let mut new = Self {
             gates: (0..galaxies().len()).map(gate).collect(),
-            coins: save.coins(),
-            all_coins: save.all_coins(),
+            coins: save.purse(),
             free: save.given().contains(&"free"),
             at: At::Sun(of(next)),
             flight: None,
@@ -632,7 +635,7 @@ impl Map {
             Some(game) => (Go::Left, game.state(), game.scenery()),
             None => {
                 let first = played(level, hard);
-                (Go::Play { level: level.id, hard }, &first.first, scenery(first))
+                (Go::Play { level: level.id, hard }, &first.first, scenery(first).with(shared.save.look))
             }
         };
         self.leaves = Some(Leaves { go, stage: Some(Stage::of(state, scenery)), ms: 0. });
@@ -1085,10 +1088,10 @@ impl Map {
         }
     }
 
-    /// The coins there are, and the pause sign.
+    /// The coins that can be spent, and the pause sign.
     fn draw_head(&self, picture: &mut Picture, zones: &Zones) {
         let coin = zones.sign("coin");
-        let words = word!("map.of-all", now = self.coins, all = self.all_coins);
+        let words = self.coins.to_string();
         let (x, y) = (8, zones.top + 5);
         picture.fill(
             x - 2,
@@ -1215,7 +1218,7 @@ impl Map {
 
 /// The planet as it stands on the map.
 fn stage(world: &World) -> Stage {
-    Stage::of(&world.state, scenery(world.level))
+    Stage::of(&world.state, world.scenery)
 }
 
 /// Pixels from corner to corner: so far day reaches at most.
@@ -1365,7 +1368,7 @@ impl Place for Map {
             return self.pause.controls(shared, &zones);
         }
         let control = |item| Control { name: self.name(item), place: self.place(item, &zones), on: true };
-        let coins = word!("said.coins", now = self.coins, all = self.all_coins);
+        let coins = word!("said.coins", now = self.coins);
         let coins = Control { name: coins, place: [10, zones.top + 4, 40, 24], on: false };
         self.items().into_iter().map(control).chain([coins]).collect()
     }
@@ -1454,6 +1457,17 @@ fn some() -> Shared {
     shared
 }
 
+/// Three galaxies are won, and red wears what he bought of two races.
+pub(crate) fn bought() -> Shared {
+    let mut shared = shown(11, 11);
+    for name in ["keep-units", "saucer-buildings"] {
+        let ware = WARES.iter().find(|ware| ware.name == name).expect("it is for sale");
+        shared.save.bought.insert(ware.name, ware.price);
+        shared.save.choose(ware.skin);
+    }
+    shared
+}
+
 /// Nothing comes up any more.
 fn rests(at: At, map: Map) -> Box<dyn Place> {
     let (galaxy, hand) = match at {
@@ -1474,6 +1488,7 @@ fn gives(word: &str, won: bool) -> Box<dyn Place> {
 pub(crate) const SCENES: &[Scene] = &[
     ("map", || rests(At::Sun(1), Map::new(&some()))),
     ("map-first", || rests(At::Sun(0), Map::new(&shown(0, 0)))),
+    ("map-bought", || rests(At::Planet(4), Map::new(&bought()))),
     ("map-closed", || rests(At::Planet(18), Map::new(&shown(3, 1)))),
     ("map-all", || rests(At::Sun(5), Map::new(&shown(planets().len(), 12)))),
     ("map-galena", || rests(At::Sun(2), Map::new(&some()))),

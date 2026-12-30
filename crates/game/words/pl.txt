@@ -517,7 +517,7 @@ said.won: zdobyta
 said.won-hard: zdobyta na trudno
 said.final: ostatnia
 said.gives: daje: {gift}
-said.coins: Monety, {now} z {all}
+said.coins: Monety, {now}
 said.page-before: Poprzednia strona
 said.next-page: Następna strona
 said.size: Rozmiar {size}

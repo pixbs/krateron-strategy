@@ -1,12 +1,62 @@
-//! What a win is worth: the score with its three rows, and the coins.
+//! What a win is worth: the score with its three rows, the coins, and what they buy.
 
+use planet::Home;
+use planet::build::world::{Dress, Race};
 use rules::{Level, planets};
 
-use crate::match_::{Match, PLAYER};
+use crate::match_::{Match, PLAYER, begin};
+use crate::play::Play;
 use crate::save::Save;
 use crate::scenes::Scene;
 
-pub(crate) const SCENES: &[Scene] = &[];
+pub(crate) const SCENES: &[Scene] = &[("match-bought", || {
+    let mut shared = crate::map::bought();
+    begin(&mut shared, 52, false, false);
+    Box::new(Play::scene(shared.save.playing.expect("it has just begun")))
+})];
+
+/// A look that coins buy.
+#[derive(Debug)]
+pub struct Ware {
+    /// Saves keep it by this name: it never changes, and no other thing gets it.
+    pub name: &'static str,
+    /// A race can have several things of a kind.
+    pub race: &'static str,
+    pub skin: Skin,
+    pub price: u32,
+    /// The galaxy whose win puts it up for sale.
+    pub after: &'static str,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Skin {
+    Units(Dress),
+    Buildings(Race),
+    Planet(Home),
+}
+
+const fn ware(name: &'static str, race: &'static str, skin: Skin, price: u32, after: &'static str) -> Ware {
+    Ware { name, race, skin, price, after }
+}
+
+/// All there is for sale, race by race.
+pub static WARES: [Ware; 15] = [
+    ware("keep-units", "keep", Skin::Units(Dress::Keep), 6, "obsidian"),
+    ware("keep-buildings", "keep", Skin::Buildings(Race::Keep), 10, "obsidian"),
+    ware("keep-planet", "keep", Skin::Planet(Home::Lava), 4, "obsidian"),
+    ware("saucer-units", "saucer", Skin::Units(Dress::Saucer), 6, "galena"),
+    ware("saucer-buildings", "saucer", Skin::Buildings(Race::Saucer), 10, "galena"),
+    ware("saucer-planet", "saucer", Skin::Planet(Home::Moss), 4, "galena"),
+    ware("tether-units", "tether", Skin::Units(Dress::Tether), 6, "amber"),
+    ware("tether-buildings", "tether", Skin::Buildings(Race::Tether), 10, "amber"),
+    ware("tether-planet", "tether", Skin::Planet(Home::Moor), 4, "amber"),
+    ware("shell-units", "shell", Skin::Units(Dress::Shell), 6, "flint"),
+    ware("shell-buildings", "shell", Skin::Buildings(Race::Shell), 10, "flint"),
+    ware("shell-planet", "shell", Skin::Planet(Home::Pearl), 4, "flint"),
+    ware("fortress-units", "fortress", Skin::Units(Dress::Fortress), 6, "granite"),
+    ware("fortress-buildings", "fortress", Skin::Buildings(Race::Fortress), 10, "granite"),
+    ware("fortress-planet", "fortress", Skin::Planet(Home::Sand), 4, "granite"),
+];
 
 /// So many of one thing, and what they take from 100.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -57,6 +107,11 @@ impl Save {
         planets().iter().filter(first).map(|planet| planet.coins).sum::<u32>()
             + hard as u32
             + self.coins_kept()
+    }
+
+    /// R-STAT-05. The coins that can be spent.
+    pub fn purse(&self) -> u32 {
+        self.coins().saturating_sub(self.bought.values().sum())
     }
 
     /// As many as there can be: one more for each hard win.

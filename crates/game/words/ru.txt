@@ -524,7 +524,7 @@ said.won: пройдена
 said.won-hard: пройдена на сложном
 said.final: последняя
 said.gives: даёт: {gift}
-said.coins: Монеты, {now} из {all}
+said.coins: Монеты, {now}
 said.page-before: Предыдущая страница
 said.next-page: Следующая страница
 said.size: Размер {size}

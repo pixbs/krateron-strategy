@@ -428,7 +428,7 @@ said.won: 已攻下
 said.won-hard: 困難已攻下
 said.final: 最後一關
 said.gives: 給{gift}
-said.coins: 金幣，{now}枚，共{all}枚
+said.coins: 金幣，{now}枚
 said.page-before: 上一頁
 said.next-page: 下一頁
 said.size: 大小{size}

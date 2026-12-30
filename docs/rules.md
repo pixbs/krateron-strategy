@@ -145,6 +145,7 @@ Only in a level that lists them. Four chains: `rank2 rank3`, `panels crossing ag
 | R-STAT-02 | A match is its level and its list of commands. Replaying them gives the same end. |
 | R-STAT-03 | Score of a match that was won: 100, less a part of 50 for the turns over the level's `par`: as large a part as they are of `par`, cut toward zero. So twice as many turns take 50. −3 for each own unit lost, those gone dark and those cut off (R-CAP-02) too, −10 for each own base lost. 10 at least. Turns after the one that ended with the goal met for the first time do not count, units and bases lost count to the end. The turn in which R-VIC-06 wins counts. |
 | R-STAT-04 | Coins: a planet gives its `coins` when it is won for the first time, and 1 more when it is won hard for the first time. They are counted from the wins, never stored. |
+| R-STAT-05 | Coins buy a look: the units, the buildings or the planet of another race, each once its galaxy is won. What can be spent is counted too: the coins less what was paid. A price that changes later changes nothing that was bought. No look changes a rule, a price in a match or what a rival does. |
 
 ## What a level can set
 

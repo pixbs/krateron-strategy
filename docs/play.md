@@ -378,7 +378,9 @@ Shown when a planet is won: [phone](interface/win-phone.png), [desktop](interfac
 - **Score**: 100, less 3 for each unit lost, 10 for each base lost, and for turns over the good number a part of 50: twice as many take 50. Never below 10. Who meets the goal and plays on pays for no turn after that one, but for each unit and base he still loses. 100 is for a planet played really well, a first win is worth 60 to 90. The three rows are shown, and the ring says of the one that took most: "In 9 turns it is worth more." Or: "With no unit lost", "With no base lost". The best is kept and stands on the card of the map.
 - **Coins**: 1 for a planet, 2 for 42 to 45. **Hard** gives 1 more. 46 in all. Each is given once.
 - **Easier**, after a loss: the same match with 5 ore more, which its key says. A hard one stays hard. The win counts like any other.
-- Coins are counted and shown. Nothing can be bought with them yet.
+- **Coins buy a look**, R-STAT-05: 6 for the units of a race, 10 for its buildings, 4 for its planet. The stealth keep is for sale once Obsidian is won, the saucer with Galena, the tether with Amber, the white shell with Flint, the desert fortress with Granite. The list: `WARES` in `crates/game/src/score.rs`, a line for each thing.
+- The map shows the coins that can be spent, the receipt all that were earned.
+- The save keeps by name what was bought, what was paid and what is chosen.
 
 ## A level as text
 
@@ -405,7 +407,8 @@ Shown when a planet is won: [phone](interface/win-phone.png), [desktop](interfac
 
 A race is how the base, the drills, the panels, the towers and the units of a side look. Nothing else: rules, prices, what a unit can do and what a rival does are the same for all.
 
-- Red is always basalt. A planet's file gives the rivals theirs, free play by its number.
+- Red is basalt until he buys another look. His units and his buildings are chosen apart. A new match shows what is chosen, and so does the near planet on the map. A match that runs keeps its look.
+- A planet's file gives the rivals theirs, free play by its number.
 - The side is told by its colour and the cuts of its border, never by its race. Two sides may have the same one.
 - What is taken gets the look of its new side at once, on the same place. A unit keeps its clothes on any land.
 - The store shows a drill and panels as basalt has them.
@@ -459,7 +462,7 @@ A planet from a number, `crates/rules/src/make.rs`. Size, rivals and how sharp t
 - Bases lie as far apart as all of them fit within 50° of the middle. On size 4 that is too near for four sides: whoever began won 58 %, the one beside it 2 %. So size 4 has two rivals at most.
 - 36 to 44 % of the ball is land. One continent, or in 4 of 10 a strait between the sides with one bridge over the middle. All land is in reach on foot. About one tile in nine is spires, in groups.
 - All ten skills for every side, also those red has not found. One unit of rank 1, 5 ore and 5 energy for each side.
-- Red is basalt. Each rival gets one of the other five races from the number of the planet, no two the same: `scenery` in `crates/game/src/free.rs`. A kept match keeps its races and its planet.
+- Red has the look he has chosen. Each rival gets one of the other five races from the number of the planet, no two the same: `scenery` in `crates/game/src/free.rs`. A kept match keeps its races and its planet.
 - Sharp 1: random, hostility 30. 2: short, 40. 3: greedy, 50, as good as the good bot, which then wins its share and not 60 %.
 
 60 planets of each kind (bot, 2026-12-28). Equals: all sides are the good bot, red begins. The rest up to 100 % had no winner after 100 turns.

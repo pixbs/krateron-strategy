@@ -447,7 +447,7 @@ said.won: 이김
 said.won-hard: 어렵게 이김
 said.final: 마지막 별
 said.gives: 얻는 것: {gift}
-said.coins: 코인 {all}개 중 {now}개
+said.coins: 코인 {now}개
 said.page-before: 이전 쪽
 said.next-page: 다음 쪽
 said.size: 크기 {size}
