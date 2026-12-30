@@ -60,7 +60,6 @@ final class PictureView: UIView {
             let styles: [UIImpactFeedbackGenerator.FeedbackStyle] = [.light, .medium, .heavy]
             UIImpactFeedbackGenerator(style: styles[tap - 1]).impactOccurred()
         }
-        if let address = URL(string: read(game_link())) { UIApplication.shared.open(address) }
         controls.update()
         let next = game_next()
         if next == 0 { wake() } else if next > 0 { perform(#selector(wake), with: nil, afterDelay: next) }

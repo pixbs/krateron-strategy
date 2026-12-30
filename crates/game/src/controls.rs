@@ -9,7 +9,6 @@ use crate::match_::{Match, PLAYER};
 use crate::place::{Frame, Place, Shared};
 use crate::play::hand::{self, Hand};
 use crate::play::hud::{Chosen, Zones};
-use crate::play::pause::LINK;
 use crate::play::signs::{self, Sign};
 use crate::play::stage::Stage;
 use crate::play::{Play, lost};
@@ -25,11 +24,6 @@ pub struct Control {
 }
 
 impl Control {
-    /// For a border: 0 off, 1 on, 2 on and a link that leaves the game.
-    pub fn kind(&self) -> u8 {
-        if self.name == LINK { 2 } else { self.on.into() }
-    }
-
     /// Where a finger presses it, in screen pixels.
     pub(crate) fn finger(&self, screen: &Screen) -> (f32, f32) {
         let [x, y, width, height] = self.place;

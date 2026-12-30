@@ -51,7 +51,7 @@ function draw(now) {
   const sounds = read(game.sounds())
   if (sounds) play(sounds.split('\n'))
   sing(read(game.music()), context)
-  show(read(game.controls()), read(game.said()), game.scale() / devicePixelRatio, (line) => { game.control(line); leave(); wake() })
+  show(read(game.controls()), read(game.said()), game.scale() / devicePixelRatio, (line) => { game.control(line); wake() })
   const strength = game.tap()
   if (strength) navigator.vibrate?.(strength * 8)
   const next = game.next()
@@ -59,17 +59,11 @@ function draw(now) {
   else if (next > 0) waiting = setTimeout(wake, next * 1000)
 }
 
-/** Opens the address the game asks for. At once: a browser lets only the hand that taps open a tab. */
-function leave() {
-  const address = read(game.link())
-  if (address) open(address, '_blank', 'noopener')
-}
-
 const point = (event) => [event.offsetX * devicePixelRatio, event.offsetY * devicePixelRatio]
 const hand = (kind) => (event) => { game.pointer(kind, event.pointerId, ...point(event)); wake() }
 canvas.addEventListener('pointerdown', (event) => { canvas.setPointerCapture(event.pointerId); hand(0)(event) })
 canvas.addEventListener('pointermove', (event) => hand(event.buttons || event.pointerType !== 'mouse' ? 1 : 4)(event))
-canvas.addEventListener('pointerup', (event) => { hand(2)(event); leave() })
+canvas.addEventListener('pointerup', hand(2))
 canvas.addEventListener('pointercancel', hand(3))
 canvas.addEventListener('contextmenu', (event) => event.preventDefault())
 canvas.addEventListener('wheel', (event) => {
@@ -85,7 +79,6 @@ canvas.addEventListener('keydown', (event) => {
   if (key === undefined || (event.key === 'Tab' && event.shiftKey)) return
   event.preventDefault()
   game.key(key)
-  leave()
   wake()
 })
 

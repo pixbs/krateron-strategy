@@ -50,10 +50,7 @@ size_t game_song_length(void);
 /// The text to store. Length 0: nothing new.
 const uint8_t *game_save(void);
 
-/// The address to open in the browser of the system. Length 0: none.
-const uint8_t *game_link(void);
-
-/// What can be pressed, one a line: left, top, width, height in pixels of the picture, 0 off, 1 on or 2 a link, name.
+/// What can be pressed, one a line: left, top, width, height in pixels of the picture, 1 if it is on, name.
 const uint8_t *game_controls(void);
 /// The control in this line is pressed.
 void game_control(size_t line);

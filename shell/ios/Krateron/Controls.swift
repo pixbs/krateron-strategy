@@ -42,12 +42,7 @@ final class Controls: NSObject {
             control.line = at
             control.wake = wake
             control.accessibilityFrameInContainerSpace = place
-            control.accessibilityTraits =
-                switch words[4] {
-                case "0": [.button, .notEnabled]
-                case "2": .link
-                default: .button
-                }
+            control.accessibilityTraits = words[4] == "1" ? .button : [.button, .notEnabled]
             control.accessibilityLabel = String(words[5])
             return control
         }
