@@ -92,6 +92,10 @@ key.speed-2: 速さ2
 key.speed-3: 速さ3
 key.privacy: 個人情報
 pause.privacy: プライバシーポリシー
+key.settings: 設定
+settings.picture: 音と動き
+settings.words: ことば
+settings.about: 情報
 language.name: 日本語
 language.system: システムの言語
 

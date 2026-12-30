@@ -19,6 +19,7 @@ pub mod save;
 mod scenes;
 mod score;
 mod screen;
+mod settings;
 mod shown;
 pub mod sound;
 mod space;
@@ -137,8 +138,8 @@ pub struct Output {
 pub struct Game {
     shared: Shared,
     place: Box<dyn Place>,
-    /// Where the guide or the list of languages was opened, as long as it is.
-    waits: Option<Box<dyn Place>>,
+    /// Where the guide, the settings or the list of languages were opened, as long as they are: the last one on top.
+    waits: Vec<Box<dyn Place>>,
     picture: Picture,
     /// Pictures that had a sound.
     heard: usize,
@@ -176,7 +177,7 @@ impl Game {
     fn at(shared: Shared, place: Box<dyn Place>, in_match: bool) -> Self {
         let picture = shared.screen.picture();
         let song = Song::default();
-        let mut new = Self { shared, place, waits: None, picture, heard: 0, in_match, song };
+        let mut new = Self { shared, place, waits: Vec::new(), picture, heard: 0, in_match, song };
         new.listen();
         new
     }
@@ -249,15 +250,20 @@ impl Game {
             Go::Play { level, .. } => Some(level),
             _ => self.shared.save.playing.as_ref().map(|game| game.level()).or(self.shared.last),
         };
-        let waits = self.waits.take().filter(|_| go == Go::Back);
+        let over = matches!(go, Go::Guide(_) | Go::Settings | Go::Languages);
+        let waits = self.waits.pop_if(|_| go == Go::Back);
         self.in_match = match go {
             Go::Play { .. } | Go::Left => true,
-            Go::Guide(_) | Go::Languages => self.in_match,
+            _ if over => self.in_match,
             _ => self.in_match && waits.is_some(),
         };
         let next = waits.unwrap_or_else(|| place::open(go, &self.shared));
         let before = std::mem::replace(&mut self.place, next);
-        self.waits = matches!(go, Go::Guide(_) | Go::Languages).then_some(before);
+        if over {
+            self.waits.push(before);
+        } else if go != Go::Back {
+            self.waits.clear();
+        }
         self.shared.stale = true;
     }
 
@@ -344,9 +350,10 @@ mod tests {
 
     /// From the match through both screens to another language, and back.
     fn turn_to(game: &mut Game, language: &str) {
-        for key in [word!("said.pause"), word!("key.language"), language] {
+        for key in [word!("said.pause"), word!("key.settings"), word!("key.language"), language] {
             tap(game, key);
         }
+        star(game);
         star(game);
         star(game);
     }
@@ -429,7 +436,7 @@ mod tests {
             game.frame(0.02);
             game.frame(0.02);
             tap(&mut game, word!("said.pause"));
-            assert!(names(&game).contains(&word!("key.language").to_owned()), "{scene}");
+            assert!(names(&game).contains(&word!("key.settings").to_owned()), "{scene}");
         }
     }
 
@@ -447,6 +454,7 @@ mod tests {
         assert_eq!(about()[0], "ja");
         settle(&mut game);
         tap(&mut game, word!("said.pause"));
+        tap(&mut game, word!("key.settings"));
         tap(&mut game, word!("key.language"));
         let first = names(&game).swap_remove(0);
         assert!(first.ends_with("Français"), "{first}");
@@ -479,10 +487,13 @@ mod tests {
         settle(&mut game);
         let before = game.said();
         tap(&mut game, word!("said.pause"));
+        tap(&mut game, word!("key.settings"));
         tap(&mut game, word!("key.language"));
         tap(&mut game, "Italiano");
         star(&mut game);
         assert!(names(&game).contains(&word!("pause.privacy").to_owned()));
+        star(&mut game);
+        assert!(names(&game).contains(&word!("key.guide").to_owned()));
         star(&mut game);
         let all = game.said();
         let words = |said: &str| said.lines().nth(1).map(String::from);

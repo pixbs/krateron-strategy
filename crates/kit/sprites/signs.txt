@@ -669,3 +669,49 @@ nnnn..nnnn
 .nnnnnnnn.
 .nnnnnnnn.
 ...nnnn...
+
+settings 10 10
+....nn....
+.nn.nn.nn.
+.nnnnnnnn.
+..nn..nn..
+nnn....nnn
+nnn....nnn
+..nn..nn..
+.nnnnnnnn.
+.nn.nn.nn.
+....nn....
+
+talk 10 10
+.nnnnnnnn.
+nnnnnnnnnn
+nnnnnnnnnn
+nnnnnnnnnn
+nnnnnnnnnn
+nnnnnnnnnn
+.nnnnnnnn.
+..nnn.....
+..nn......
+..n.......
+
+talk-once 10 10
+.nnnnnnnn.
+nnnnnnnnnn
+nnnn..nnnn
+nnn...nnnn
+nnnn..nnnn
+nnnn..nnnn
+.nnnnnnnn.
+..nnn.....
+..nn......
+..n.......
+
+anew 10 8
+....n....n
+...nn...nn
+..nnn..nnn
+.nnnn.nnnn
+.nnnn.nnnn
+..nnn..nnn
+...nn...nn
+....n....n
