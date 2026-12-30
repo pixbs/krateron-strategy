@@ -1,0 +1,469 @@
+# All words of the game in Italian. What a line is for and how much room it has stands in en.txt, how a line looks in
+# docs/words.md.
+#
+# The words for things, one word for one thing:
+#   base            base                  ore       minerale, counted "2 di minerale"
+#   panels          pannelli              energy    energia, counted "2 di energia"
+#   drill           trivella              skill     abilità
+#   tower           torre                 coin      moneta
+#   high tower      torrione              realm     terra: "la tua terra"
+#   spires          guglie                tile      casella
+#   unit            unità                 turn      turno; "mossa" is the one move of a unit
+#   rank            grado                 store     scorte
+#   take            prendere              raise     promuovere a unit, alzare a tower
+#   stop            fermare               guard     proteggere
+#   eat             consumare             go dark   spegnersi
+#   clear           abbattere             step over guadare
+#   Again           bis                   Crossing  guado
+#   Harvest         raccolto              sharp     astuzia
+# A side is a team, always in the plural: "i Blu", "la base dei Blu". The player is "tu", and no word says whether he
+# or she.
+
+list.commas: {text}, {next}
+list.last: {list} e {last}
+list.sentences: {text} {next}
+list.rows: {text} {next}
+list.said: {text}. {next}
+
+side.red: Rossi
+side.yellow: Gialli
+side.green: Verdi
+side.blue: Blu
+whose.red: Rossi
+whose.yellow: Gialli
+whose.green: Verdi
+whose.blue: Blu
+
+thing.land: terra
+thing.spires: guglie
+thing.base: base
+thing.panels: pannelli
+thing.drill: trivella
+thing.tower: torre
+thing.high-tower: torrione
+thing.unit: unità
+
+key.end: Fine turno
+key.faster: Accelera
+key.win: Vinci
+key.close: Chiudi
+key.undo: Annulla
+key.back: Indietro
+key.map: Mappa
+key.go-on: Gioca
+key.next-line: Avanti
+key.next-planet: Prossimo
+key.again: Rigioca
+key.easier: Più facile +{ore}
+key.hard: Difficile
+key.guide: Guida
+key.title: Krateron
+key.play: Gioca
+key.free: Gioco libero
+key.galaxies: Galassie
+key.page-before: Prima
+key.next-page: Dopo
+key.find: Cerca
+key.size: Misura
+key.rivals: Rivali
+key.sharp: Astuzia
+key.new: A caso
+key.unit: Unità
+key.rank-up: Promuovi
+key.panels: Pannelli
+key.drill: Trivella
+key.tower: Torre
+key.high-tower: Torrione
+key.rank: Grado {rank}
+key.base: Base
+key.build: Costruisci
+key.move-again: Bis
+key.skills: Abilità
+key.learn: Impara
+key.sound: Suoni
+key.music: Musica
+key.motion: Effetti
+key.speed-1: Ritmo 1
+key.speed-2: Ritmo 2
+key.speed-3: Ritmo 3
+pause.privacy: Informativa sulla privacy
+
+name.unit: Unità
+name.rank: Grado {rank}
+name.their-rank: Grado {rank} dei {side}
+name.base: Base
+name.panels: Pannelli
+name.drill: Trivella
+name.tower: Torre
+name.high-tower: Torrione
+name.free thing=land: Terra libera
+name.free thing=spires: Guglie libere
+name.free thing=base: Base libera
+name.free thing=panels: Pannelli liberi
+name.free thing=drill: Trivella libera
+name.free thing=tower: Torre libera
+name.free thing=high-tower: Torrione libero
+name.free thing=unit: Unità libera
+name.free: Libero: {thing}
+name.theirs thing=land: Terra dei {side}
+name.theirs thing=spires: Guglie dei {side}
+name.theirs thing=base: Base dei {side}
+name.theirs thing=panels: Pannelli dei {side}
+name.theirs thing=drill: Trivella dei {side}
+name.theirs thing=tower: Torre dei {side}
+name.theirs thing=high-tower: Torrione dei {side}
+name.theirs thing=unit: Unità dei {side}
+name.theirs: {side}: {thing}
+
+takes.land: terra
+takes.spires: guglie
+takes.panels: pannelli
+takes.rank-1: grado 1
+takes.drills: trivelle
+takes.bases: basi
+takes.all: tutto
+takes.all-but-high: tutto, tranne i torrioni
+
+unit.takes: Prende {what}.
+unit.tower-stops: Una torre la ferma.
+unit.eats: Consuma 2 di energia e 1 di minerale.
+unit.raising: La promozione vale come mossa.
+unit.raised: La promozione era la sua mossa. Al prossimo turno si muove di nuovo.
+unit.done: Per questo turno ha finito.
+
+buy.rank-2: Prenderà {what}.
+buy.rank-3: Prende {what} e consuma 1 di minerale a turno.
+buy.panels: Costruisci pannelli. Danno 2 di energia a turno.
+buy.drill: Costruisci trivelle. Trasformano 3 di energia in {ore} di minerale.
+buy.tower: Ferma i gradi 1 e 2, sulla sua casella e accanto.
+buy.high-tower: Alza una torre. Ferma tutti, finché hai energia.
+
+taken.any: Basta qualsiasi unità.
+taken.any thing=base: Basta qualsiasi unità. Un quarto del minerale è tuo.
+taken.rank: Basta il grado {rank}.
+taken.rank thing=base: Basta il grado {rank}. Un quarto del minerale è tuo.
+taken.only: Serve il grado {rank}.
+taken.only thing=base: Serve il grado {rank}. Un quarto del minerale è tuo.
+taken.none-here: Serve il grado {rank}. Qui non ne hai.
+taken.never: Nessuno passa finché il torrione ha energia.
+yours.done: Le tue per questo turno hanno finito.
+yours.done units=1: La tua per questo turno ha finito.
+yours.far: Le tue sono troppo lontane.
+yours.far units=1: La tua è troppo lontana.
+
+water.name: Acqua
+water.text: Qui non passa nessuno.
+water.crossing: Con Guado si supera una casella.
+spires.name: Guglie
+spires.text: Non danno nulla e si allargano. Entra per abbatterle.
+land.name: Terra vuota
+land.gives: Dà 1 di energia a turno.
+land.walk: Qui camminano le tue unità.
+land.tower: Una torre protegge la terra accanto.
+
+base.gives-both: Dà 1 di minerale e 1 di energia a turno.
+base.gives-ore: Dà 1 di minerale a turno.
+base.seat: Il centro della tua terra.
+base.units: Le unità escono da qui.
+base.new-unit: Sulla tua terra l'unità può ancora muovere. Su terra nuova ha già mosso.
+panels.text: Danno 2 di energia a turno.
+drill.text: Trasforma 3 di energia in {ore} di minerale a turno.
+tower.text: Ferma i gradi 1 e 2, qui e accanto.
+high-tower.text: Ferma tutti, qui e accanto. Consuma {energy} di energia a turno.
+again.name: Bis
+again.text: Un'unità si muove un'altra volta per {energy} di energia.
+
+far.name: Troppo lontano
+far.text: Un'unità attraversa la tua terra, poi fa un passo fuori.
+guarded.name: Protetta
+guarded.tower: Accanto c'è una torre.
+guarded.high-tower: Accanto c'è un torrione.
+guarded.needs: Serve il grado {rank}.
+guarded.never: Finché ha energia, non entra nessuno.
+guarded.nobody: Nessuno
+missed.name: Lì no
+missed.text: Non hai comprato nulla.
+dear.name: Troppo caro
+dear.ore: Costa {price} di minerale, tu hai {ore}.
+dear.energy: Costa {price} di energia, tu hai {energy}.
+
+turn.theirs: Ora tocca a loro.
+climbs.name: I prezzi salgono
+climbs.text: La prossima {thing} costa {price} di minerale. Ognuna che hai aggiunge 1.
+climbs.text thing=panels: I prossimi {thing} costano {price} di minerale. Ognuno che hai aggiunge 1.
+starves.name: Poca energia
+starves.text units=one: {units} unità si spegne alla fine di questo turno.
+starves.text: {units} unità si spengono alla fine di questo turno.
+wins.name: {side}: {turns} turni
+wins.name turns=1: {side}: 1 turno
+wins.text: Poi vincono loro. Prendi più terra di quanta ne riprendano.
+can-win.name: Puoi vincere
+can-win.text: Vinci ora, o gioca finché tutto il pianeta è tuo.
+hold.name: La terra basta
+hold.text turns=one: Tienila ancora per {turns} turno e vinci.
+hold.text: Tienila ancora per {turns} turni e vinci.
+cut.name: Terra divisa
+cut.text: Ogni parte ha base e scorte sue. Riuniscile.
+rival.lost-base: {side}: -1 base
+rival.lost-base-text: Bene: parte del minerale è tua. Ne fondano un'altra.
+rival.cut: {side} divisi
+rival.cut-energy: 1 di minerale in più per loro. Bene se lì le loro unità restano senza energia.
+rival.cut-ore: Male per te: la nuova base dà loro 1 di minerale in più.
+rival.lost-units units=one: {side}: -{units} unità
+rival.lost-units: {side}: -{units} unità
+rival.lost-units-text: Tagliate fuori, senza posto per una base.
+
+goal.name: Obiettivo
+goal.hold: Tieni {wanted} caselle su {land} per {turns} turni.
+goal.hold turns=1: Tieni {wanted} caselle su {land}.
+goal.you-hold: Ne hai {own}.
+goal.ore: Produci {wanted} di minerale a turno.
+goal.you-make-ore: Ne produci {ore}.
+goal.energy: Produci {wanted} di energia a turno.
+goal.you-make-energy: Ne produci {energy}.
+goal.take-all: Prendi tutte le caselle dei {side}.
+goal.take-all-others: Prendi tutte le caselle degli altri.
+goal.left: Ne restano {tiles}.
+goal.left tiles=1: Ne resta {tiles}.
+
+lost.name: Hai perso
+lost.all: {list}.
+lost.units units=one: {units} unità
+lost.units: {units} unità
+lost.tiles tiles=one: {tiles} casella
+lost.tiles: {tiles} caselle
+lost.bases bases=one: {bases} base
+lost.bases: {bases} basi
+lost.took: È stato il grado {rank} dei {side}.
+lost.took-two: Sono stati il grado {rank} dei {side} e il grado {other_rank} dei {other}.
+lost.took-many: Sono state {units} unità.
+lost.cut: Il grado {rank} dei {side} ha tagliato la via, e non c'era posto per una base.
+lost.cut-two: Il grado {rank} dei {side} e il grado {other_rank} dei {other} hanno tagliato la via, e non c'era posto per una base.
+lost.cut-many: {units} unità hanno tagliato la via, e non c'era posto per una base.
+lost.cut-some units=one: {units} unità era tagliata fuori, senza posto per una base.
+lost.cut-some: {units} unità erano tagliate fuori, senza posto per una base.
+lost.dark: Mancava l'energia.
+lost.dark-some: Senza energia: {units}.
+
+since.took thing=panels: Il grado {rank} dei {side} ha preso i tuoi {thing}.
+since.took thing=high-tower: Il grado {rank} dei {side} ha preso il tuo {thing}.
+since.took: Il grado {rank} dei {side} ha preso la tua {thing}.
+since.took-unit: Il grado {rank} dei {side} ha preso il tuo grado {lost}.
+since.took-both thing=panels: Il grado {rank} dei {side} ha preso il tuo grado {lost} e i tuoi {thing}.
+since.took-both thing=high-tower: Il grado {rank} dei {side} ha preso il tuo grado {lost} e il tuo {thing}.
+since.took-both: Il grado {rank} dei {side} ha preso il tuo grado {lost} e la tua {thing}.
+since.it-took thing=panels: Ha preso i tuoi {thing}.
+since.it-took thing=high-tower: Ha preso il tuo {thing}.
+since.it-took: Ha preso la tua {thing}.
+since.it-took-unit: Ha preso il tuo grado {lost}.
+since.it-took-both thing=panels: Ha preso il tuo grado {lost} e i tuoi {thing}.
+since.it-took-both thing=high-tower: Ha preso il tuo grado {lost} e il tuo {thing}.
+since.it-took-both: Ha preso il tuo grado {lost} e la tua {thing}.
+since.base: La tua base è caduta. Qui ce n'è una nuova.
+since.dark: La tua unità non aveva energia.
+since.cut-off: La tua unità era tagliata fuori, senza posto per una base.
+since.land: Un turno fa era tua.
+
+lesson-name.land: Terra
+lesson-name.unit: Unità
+lesson-name.energy: Energia
+lesson-name.skills: Abilità
+lesson-name.bases: Basi
+lesson.land: Un'unità prende una casella a turno. Toccala, poi tocca una casella accesa.
+lesson.unit: La base vende unità in cambio di minerale. Ognuna prende una casella a turno.
+lesson.energy: Le unità la consumano, la terra la dà. Prendi terra, o un'unità si spegne.
+lesson.skills: Paga minerale per impararne una. Vale su questo pianeta.
+lesson.bases: Il grado 2 entra nelle basi. Un quarto del minerale è tuo.
+lesson.rank-2: Promuovi un'unità. Prende grado 1, trivelle e basi.
+lesson.rank-3: Promuovi un grado 2. Prende tutto e consuma 1 di minerale a turno.
+lesson.panels: Danno 2 di energia a turno. Costruiscili su terra vuota.
+lesson.drill: Trasforma 3 di energia in 2 di minerale a turno. Costruiscila su terra vuota.
+lesson.tower: Tiene fuori i gradi 1 e 2, qui e accanto.
+lesson.high-tower: Alza una torre. Ferma tutti, per 3 di energia a turno.
+lesson.harvest: Le guglie rendono 2 di minerale. Manda lì un'unità.
+lesson.crossing: Le unità guadano una casella d'acqua. Prova l'altra riva.
+lesson.again: Un'unità che ha già mosso si muove un'altra volta per 3 di energia.
+lesson.deep-drill: Le tue trivelle danno 3 di minerale invece di 2. Finisci il turno.
+
+skills.title: Abilità
+skill.rank-2: Grado 2
+skill.rank-3: Grado 3
+skill.panels: Pannelli
+skill.crossing: Guado
+skill.again: Bis
+skill.drill: Trivella
+skill.harvest: Raccolto
+skill.deep-drill: Scavo
+skill.tower: Torre
+skill.high-tower: Torrione
+skill-text.rank-2: Promuovi un'unità. Prende grado 1, trivelle e basi.
+skill-text.rank-3: Prende tutto e consuma 1 di minerale a turno.
+skill-text.panels: Costruisci pannelli. Danno 2 di energia a turno.
+skill-text.crossing: Le unità guadano una casella d'acqua.
+skill-text.again: Un'unità si muove un'altra volta per 3 di energia.
+skill-text.drill: Costruisci trivelle. Trasformano 3 di energia in 2 di minerale.
+skill-text.harvest: Abbattere guglie rende 2 di minerale.
+skill-text.deep-drill: Ogni trivella dà 3 di minerale invece di 2.
+skill-text.tower: Ferma i gradi 1 e 2, sulla sua casella e accanto.
+skill-text.high-tower: Alza una torre. Ferma tutti, finché hai energia.
+skill.learnt: Già imparata.
+skill.you-have: Hai {ore}.
+skill.learn-first: Prima impara {skill}.
+skill.win-planet: Vinci {planet} per averla.
+
+gift.free: Libero
+gift.size-6: Misura 6
+gift.rivals-3: 3 rivali
+gift.sharp: Astuzia
+gift-text.free: Pianeti senza nome.
+gift-text.size-6: Misura 6 nel gioco libero.
+gift-text.rivals-3: Un terzo rivale nel gioco libero.
+gift-text.sharp: I rivali più astuti nel gioco libero.
+
+end.name: {planet}|è in mano ai {side}
+end.name side=red: {planet}|è in mano tua
+end.turns: Turni
+end.units-lost: Unità perse
+end.bases-lost: Basi perse
+end.turns-of: Turni {turns}, ideale {par}
+end.units-lost-of: Unità perse {units}
+end.bases-lost-of: Basi perse {bases}
+end.score: Punti
+end.coins: {coins} monete
+end.coins coins=1: Moneta
+end.of-all: {now} di {all}
+end.opens: {galaxy} è aperta.
+end.open-more: {galaxies} galassie aperte
+end.open-names: {names}.
+end.more-turns: In {turns} turni vale di più.
+end.more-bases: Senza perdere basi vale di più.
+end.more-units: Senza perdere unità vale di più.
+end.held: I {side} hanno tenuto {wanted} caselle su {land} per {turns} turni.
+end.held turns=1: I {side} hanno tenuto {wanted} caselle su {land}.
+end.last-base: Turno {turn}: il grado {rank} ha preso la tua ultima base.|Non restava una casella per un'altra.
+advice.starved: Alle tue unità mancava energia. Fai i conti prima di comprare.
+advice.base: Hanno superato il grado 1. Tieni un grado 2 accanto alla base, o attacca prima tu.
+advice.units: Avevano più unità. Ognuna prende una casella a turno.
+advice.ore: Hai tenuto da parte il minerale. Fermo nelle scorte non serve a niente.
+advice.faster: Sono stati più veloci. Guarda tutto il pianeta e prendi prima il lato vuoto.
+
+map.galaxies: Galassie
+map.tap-galaxy: Pianeti tuoi: {won} su {all}. Tocca una galassia.
+map.tap-planet: Pianeti tuoi: {won} su {all}. Tocca un pianeta.
+map.closed: Chiuso
+map.win-first: Prima vinci {planets}.
+map.win-some: Vinci {needs} tra {names}.|Ne hai {won}.
+map.of-all: {now} di {all}
+map.win: Vinci {galaxy}
+map.win-of: Vinci {needs}/{all}
+map.you-have: Hai
+map.you-get: Ottieni
+
+free.planet: Pianeta {number}
+free.number: Questo numero dà sempre questo pianeta.
+free.size: Prima la misura.
+free.rivals: Poi quanti rivali.
+free.sharp: Poi la loro astuzia.
+free.digits: Poi quattro cifre a piacere.
+
+guide.title: Guida
+guide.page: {page} di {all}
+guide-name.land: Terra
+guide-name.ore: Minerale
+guide-name.units: Unità
+guide-name.energy: Energia
+guide-name.skills: Abilità
+guide-name.bases: Basi
+guide-name.towers: Torri
+guide-name.win: Vincere e perdere
+guide.land: Un'unità prende una casella a turno, accanto alla tua terra. Prima può fare fino a 4 passi sulle tue caselle.
+guide.ore: La base dà 1 di minerale a turno, una trivella 2. Più ne hai di un tipo, più costa la prossima.
+guide.units: Il grado 1, una linea, prende terra vuota, anche dei rivali. Il grado 2, due linee, prende grado 1, trivelle e basi. Il grado 3 prende anche torri e ogni unità.
+guide.energy: Una casella vuota dà 1, i pannelli 2. Le unità consumano 1 o 2, una trivella 3. Se manca, le unità si spengono.
+guide.skills: Un pianeta vinto dà un'abilità per sempre. In partita la impari pagando minerale. Ognuna rende più cara la prossima.
+guide.bases: Il grado 2 prende le basi. La terra che perde la base o resta tagliata fuori ne fonda una dove non c'è un'unità. Se non può, è tutto perso, unità comprese.
+guide.towers: Una torre protegge la sua casella e le tue accanto: i gradi 1 e 2 restano fuori. Un torrione ferma tutti, per 3 di energia a turno. Senza energia non ferma nessuno.
+guide.win: Tieni terra fino al segno, di solito per 3 turni, o lascia i rivali senza base: poi vinci o continua. Perdi se ci riesce un rivale, o se resti senza base.
+
+who.ring: Anello
+who.hood: Cappuccio
+who.machine: Macchina
+who.officer: Impiegato
+who.ticket: Impiegato
+who.lady: Signora
+who.commander: Comandante
+
+said.unit: unità, grado {rank}
+said.free: libera
+said.yours: tua
+said.chosen: scelta
+said.can-move: può muoversi
+said.can-build: si può costruire
+said.goes-dark: sta per spegnersi
+said.can-be-taken: si può prendere
+said.lost: persa
+said.no-energy: senza energia
+said.takes-energy: consuma 1 di energia
+said.joins: si unisce alla tua terra
+said.guarded: protetta
+said.guarded-rank-2: protetta, serve il grado 2
+said.guarded-rank-3: protetta, serve il grado 3
+said.guarded-never: protetta, non entra nessuno
+said.needs-rank-2: serve il grado 2
+said.needs-rank-3: serve il grado 3
+said.price: {thing} {ore} di minerale
+said.choose: scegli una casella
+said.choose-for: {thing}: scegli una casella
+said.turn: Turno {turn}
+said.turn-of: Tocca ai {side}
+said.rival units=one: {side}: {land} di terra, {units} unità
+said.rival: {side}: {land} di terra, {units} unità
+said.lost-units units=one: persa {units} unità
+said.lost-units: perse {units} unità
+said.lost-land: persi {land} di terra
+said.lost-bases bases=one: persa {bases} base
+said.lost-bases: perse {bases} basi
+said.goal-last: Obiettivo: prendi l'ultima terra del rivale, ne restano {land}
+said.goal-land: Obiettivo: {own} di terra su {wanted}, tenuta per {held} turni su {turns}
+said.goal-land turns=1: Obiettivo: {own} di terra su {wanted}
+said.goal-ore: Obiettivo: {wanted} di minerale in più in un turno
+said.goal-energy: Obiettivo: {wanted} di energia in più in un turno
+said.can-win: Puoi vincere
+said.has-it: i {side} l'hanno
+said.costs: {ore} di minerale
+said.learnt: già imparata
+said.can-learn: si può imparare
+said.too-dear: troppo cara
+said.needs-before: serve l'abilità precedente
+said.not-found: non ancora trovata
+said.stock: {what} {now} {next}
+stock.ore: Minerale
+stock.energy: Energia
+said.pause: Pausa
+said.on: {what}: sì
+said.off: {what}: no
+said.go-on: Continua
+said.skip: Salta
+said.easier: Più facile, minerale +{ore}
+said.hard-coin: Difficile, moneta +1
+said.another-planet: Un altro pianeta
+said.speaks: {who}: {words}
+said.count: {what}: {less}.
+said.score: Punti: {score}.
+said.points: Punti {score}
+said.closed: accesso chiuso
+said.open: accesso aperto
+said.won: vinto
+said.won-hard: vinto a difficile
+said.final: finale
+said.gives: dà {gift}
+said.coins: Monete, {now} di {all}
+said.page-before: Pagina precedente
+said.next-page: Pagina successiva
+said.size: Misura {size}
+said.rivals: Rivali {rivals}
+said.sharp: Astuzia {sharp}
+said.number: Numero {number}
+
+page.name: Krateron
+page.text: Strategia a turni su un piccolo pianeta di ghiaccio e basalto.
