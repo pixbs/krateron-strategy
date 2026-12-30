@@ -3,9 +3,14 @@
 use kit::Picture;
 
 pub fn write(picture: &Picture, enlarge: usize) -> Vec<u8> {
-    let (width, height) = (picture.width * enlarge, picture.height * enlarge);
+    cut(picture, enlarge, picture.width * enlarge, picture.height * enlarge)
+}
+
+/// As a screen of this size shows it: without what hangs over it above and at the right.
+pub fn cut(picture: &Picture, enlarge: usize, width: usize, height: usize) -> Vec<u8> {
     let mut rows = Vec::with_capacity((width / 2 + 2) * height);
-    for y in 0..height {
+    let end = picture.height * enlarge;
+    for y in end - height..end {
         let row = &picture.tones[y / enlarge * picture.width..][..picture.width];
         rows.push(0);
         for x in (0..width).step_by(2) {
