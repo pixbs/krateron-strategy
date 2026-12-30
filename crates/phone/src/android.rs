@@ -150,11 +150,6 @@ extern "system" fn Java_co_dimm_krateron_Game_save(env: Env, _: Object) -> Objec
 }
 
 #[unsafe(no_mangle)]
-extern "system" fn Java_co_dimm_krateron_Game_link(env: Env, _: Object) -> Object {
-    lend_text(env, crate::link().into_bytes())
-}
-
-#[unsafe(no_mangle)]
 extern "system" fn Java_co_dimm_krateron_Game_controls(env: Env, _: Object) -> Object {
     lend_text(env, crate::controls().into_bytes())
 }

@@ -63,8 +63,6 @@ pub(crate) struct Shared {
     pub stale: bool,
     /// Sounds, taps and the text to keep are put here.
     pub output: Output,
-    /// `Game::link`.
-    pub link: Option<&'static str>,
     /// The campaign, and behind it the free planet that is played.
     pub levels: Vec<Level>,
     /// What stays when the app ends. Whoever changes it puts its text into `output.save`.
@@ -85,7 +83,6 @@ impl Shared {
             away: false,
             stale: true,
             output: Output::default(),
-            link: None,
             levels,
             last: save.playing.as_ref().map(Match::level),
             save,

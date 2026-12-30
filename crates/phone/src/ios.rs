@@ -125,11 +125,6 @@ extern "C" fn game_save() -> *const u8 {
 }
 
 #[unsafe(no_mangle)]
-extern "C" fn game_link() -> *const u8 {
-    hand_over(crate::link())
-}
-
-#[unsafe(no_mangle)]
 extern "C" fn game_controls() -> *const u8 {
     hand_over(crate::controls())
 }

@@ -11,7 +11,7 @@ import android.view.accessibility.AccessibilityNodeProvider
 
 /** The game once more in words, for TalkBack: its controls as unseen buttons over the picture. */
 class Controls(private val view: View, private val wake: () -> Unit) : AccessibilityNodeProvider() {
-    private class Control(val place: Rect, val on: Boolean, val link: Boolean, val name: String)
+    private class Control(val place: Rect, val on: Boolean, val name: String)
 
     private val manager = view.context.getSystemService(AccessibilityManager::class.java)
     private var text = ""
@@ -49,7 +49,7 @@ class Controls(private val view: View, private val wake: () -> Unit) : Accessibi
         controls = now.lines().filter { it.isNotEmpty() }.map { line ->
             val words = line.split(' ', limit = 6)
             val (left, top, width, height) = words.map { (it.toIntOrNull() ?: 0) * scale }
-            Control(Rect(left, top, left + width, top + height), words[4] != "0", words[4] == "2", words[5])
+            Control(Rect(left, top, left + width, top + height), words[4] == "1", words[5])
         }
         return true
     }
@@ -68,8 +68,6 @@ class Controls(private val view: View, private val wake: () -> Unit) : Accessibi
             packageName = view.context.packageName
             className = "android.widget.Button"
             contentDescription = control.name
-            // As AndroidX says it: the system has no class for a link.
-            if (control.link) extras.putCharSequence("AccessibilityNodeInfo.roleDescription", "link")
             setParent(view)
             setBoundsInScreen(Rect(control.place).apply { offset(corner[0], corner[1]) })
             isVisibleToUser = true

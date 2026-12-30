@@ -44,10 +44,7 @@ object Game {
     external fun song(): ByteBuffer
     external fun save(): ByteBuffer
 
-    /** The address to open in the browser of the system. Empty: none. */
-    external fun link(): ByteBuffer
-
-    /** What can be pressed, one a line: left, top, width, height, 0 off, 1 on or 2 a link, name. [control] presses the one in this line. */
+    /** What can be pressed, one a line: left, top, width, height, on, name. [control] presses the one in this line. */
     external fun controls(): ByteBuffer
     external fun control(line: Int)
 
