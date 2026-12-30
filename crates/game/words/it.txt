@@ -80,8 +80,8 @@ key.title: Krateron
 key.play: Gioca
 key.free: Gioco libero
 key.galaxies: Galassie
-key.page-before: Prima
-key.next-page: Dopo
+key.page-before: Pagina prima
+key.next-page: Pagina dopo
 key.find: Cerca
 key.size: Misura
 key.rivals: Rivali
@@ -218,7 +218,7 @@ starves.text units=one: {units} unità si spegne alla fine di questo turno.
 starves.text: {units} unità si spengono alla fine di questo turno.
 wins.name: {side}: {turns} turni
 wins.name turns=1: {side}: 1 turno
-wins.text: Poi vincono loro. Prendi più terra di quanta ne riprendano.
+wins.text: Poi vincono loro. Prendi più terra di quella che possono riprendersi.
 can-win.name: Puoi vincere
 can-win.text: Vinci ora, o gioca finché tutto il pianeta è tuo.
 hold.name: La terra basta

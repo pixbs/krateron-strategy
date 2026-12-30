@@ -19,7 +19,7 @@ planet.31.win.2.ring: Quedan dos. Y ahora saben que vamos.
 planet.32: La puerta cerrada
 planet.32.card: Un taladro azul bloquea la puerta.|Bajo el hielo, paneles solares.
 planet.32.start.1.ring: Un taladro azul bloquea tu única salida. Un rango 1 no puede tomarlo. Un rango 2, sí.
-planet.32.start.2.ring: Paga con mineral para aprender el Rango 2 y asciende una unidad. Lo que aprendes vale para este planeta.
+planet.32.start.2.ring: Paga con mineral para aprender el Rango 2 y asciende una unidad. Lo que aprendes solo vale en este planeta.
 planet.32.start.3.ring: Las unidades comen energía, el terreno la da. Si asciendes tus dos unidades, a una se le apaga la luz.
 planet.32.skill.1.ring: Tienes mineral para una habilidad. El botón Habilidades las abre.
 planet.32.energy.1.ring: Mira el rayo. El próximo turno se acaba la energía, y una unidad se apaga.
@@ -35,7 +35,7 @@ planet.32.win.2.ring: Algunas unidades azules se pasaron a nuestro lado. Están 
 
 planet.33: El otro líder
 planet.33.card: Aquí está el líder azul.|Cae su base, o cae la tuya.
-planet.33.start.1.ring: El líder azul tiene aquí su base principal. Un rango 2 entra en las bases. Uno azul, también en la tuya.
+planet.33.start.1.ring: El líder azul tiene aquí su base principal. Un rango 2 entra en las bases. Un rango 2 azul entra también en la tuya.
 planet.33.start.2.ring: Aprende el Rango 2 también aquí, asciende una unidad y toma la base azul antes de que tomen la tuya.
 planet.33.start.3.ring: Tu taladro convierte 3 de energía en 2 de mineral. Aquí ya tienes los Paneles: cada uno alimenta a dos unidades.
 planet.33.base.1.ring: Tu base cayó. Se levanta otra, más pobre. Protégela.
@@ -117,7 +117,7 @@ planet.38.win.2.ring: Va a decir eso hasta que alguien la pare.
 planet.38.win.3.hood: Me llamó mala hierba.
 
 planet.39: El taller
-planet.39.card: La máquina rompe lo que repara.|Gana con 12 de mineral por turno.
+planet.39.card: La máquina rompe lo que repara.|Ganas con 12 de mineral por turno.
 planet.39.start.1.machine: Pieza rota encontrada. Reparar. Ninguna pieza rota encontrada. Romper pieza.
 planet.39.start.2.hood: ¿Esa no la acaba de romper ella misma?
 planet.39.start.3.ring: Tiene que reparar. Así que necesita algo roto. Lleva años haciendo esto.
@@ -226,7 +226,7 @@ planet.43: La terraza
 planet.43.card: Le gustaba no ver nada aquí.|Ahora te ve a ti.
 planet.43.start.1.lady: Desde esta terraza no se veía absolutamente nada. Era perfecto.
 planet.43.start.2.lady: Ahora se les ve a ustedes.
-planet.43.start.3.ring: Podría darles la vuelta a las sillas.
+planet.43.start.3.ring: Usted podría darles la vuelta a las sillas.
 planet.43.start.4.ring: Los rivales empiezan con más terreno que tú. La montaña es tu muralla.
 planet.43.win.1.lady: Con la luz de la tarde, sus columnas son casi...
 planet.43.win.2.ring: ¿Casi qué?

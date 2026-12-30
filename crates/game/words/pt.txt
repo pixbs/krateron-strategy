@@ -1,22 +1,41 @@
 # All words of the game in Portuguese, as it is spoken in Brazil. What a line is for and how much room it has stands
-# in en.txt, how a line looks in docs/words.md.
+# in en.txt, how a line looks in docs/words.md. The world: docs/story.md.
+#
+# Who speaks, by what one sees or by the role:
+#   Ring       Anel. No article: "Eu sou Anel"
+#   Hood       Capuz, he. His cloak is "capa"
+#   Machine    Máquina, "ela"         Officer    Funcionário, at a counter too
+#   Lady       Senhora                Commander  Comandante
+#
+# The galaxies, by the everyday name of the rock:
+#   Tufo, Obsidiana, Galena, Âmbar, Sílex (flint), Granito
 #
 # The words for things, one word for one thing:
 #   base            base                  ore       minério, counted "2 de minério"
 #   panels          painéis               energy    energia, counted "2 de energia"
 #   drill           broca                 skill     técnica
 #   tower           torre                 coin      moeda
-#   high tower      torreão               realm     terra: "sua terra"
-#   spires          agulhas               tile      casa
+#   high tower      torreão               land      terra: "sua terra"
+#   spires          agulhas, of rock      tile      casa
 #   unit            unidade               turn      turno; "jogada" is the one move of a unit
-#   rank            nível                 store     estoque
+#   rank            patente: "uma patente 2". Never "nível", that reads as how hard a planet is
 #   take            tomar                 raise     promover a unit, aumentar a tower
 #   stop            barrar                guard     proteger
-#   eat             gastar                go dark   apagar-se
-#   clear           limpar                step over pular
-#   Again           bis                   Crossing  travessia
-#   Harvest         colheita              sharp     astúcia
-# A side is somebody: "o Azul", "a base do Azul". The player is "você", and no word says whether he or she.
+#   clear           limpar                leader    líder
+#   columns         colunas               counter   guichê
+#   line            linha, of panels and to wait behind      permit   autorização
+#
+# The pictures: units and buildings "comem" energy, panels "alimentam", a unit without energy "se apaga".
+# Two words: the planet once more is "Do início", the skill is "Jogada dupla", its key "Jogar de novo".
+# Harvest is "Pedreira", a quarry, not crops. Crossing is "Travessia". Deep drill is "Broca funda".
+# Sharp is "Astúcia", "astuto": how cleverly rivals play.
+#
+# Who says what: everybody says "você". Close is the plain verb: Ring and Hood to the player and to each other,
+# Hood to everybody, at a counter too ("Então faz um."). Formal is the wording: Officer, Lady and Commander say
+# "vocês" to the party with "por favor" and whole forms. Ring says "a senhora" to the Lady, "o comandante" to the Commander.
+# The Commander to his soldier: "Anote isso, soldado." The Machine speaks to nobody: infinitives, no "eu", no "você".
+# A side is somebody, as at a board game: "o Azul", "a base do Azul", "ele". Never "eles" for one side.
+# The player has no gender: no word says whether he or she.
 
 list.commas: {text}, {next}
 list.last: {list} e {last}
@@ -52,7 +71,7 @@ key.map: Mapa
 key.go-on: Jogar
 key.next-line: Seguir
 key.next-planet: Próximo
-key.again: De novo
+key.again: Do início
 key.easier: Mais fácil +{ore}
 key.hard: Difícil
 key.language: Idioma
@@ -74,10 +93,10 @@ key.panels: Painéis
 key.drill: Broca
 key.tower: Torre
 key.high-tower: Torreão
-key.rank: Nível {rank}
+key.rank: Patente {rank}
 key.base: Base
 key.build: Construir
-key.move-again: Bis
+key.move-again: Jogar de novo
 key.skills: Técnicas
 key.learn: Aprender
 key.sound: Som
@@ -92,8 +111,8 @@ language.name: Português
 language.system: Idioma do sistema
 
 name.unit: Unidade
-name.rank: Nível {rank}
-name.their-rank: Nível {rank} do {side}
+name.rank: Patente {rank}
+name.their-rank: Patente {rank} do {side}
 name.base: Base
 name.panels: Painéis
 name.drill: Broca
@@ -122,7 +141,7 @@ name.theirs: {side}: {thing}
 takes.land: terra
 takes.spires: agulhas
 takes.panels: painéis
-takes.rank-1: nível 1
+takes.rank-1: patente 1
 takes.drills: brocas
 takes.bases: bases
 takes.all: tudo
@@ -130,25 +149,25 @@ takes.all-but-high: tudo, menos torreão
 
 unit.takes: Toma {what}.
 unit.tower-stops: Uma torre barra a passagem.
-unit.eats: Gasta 2 de energia e 1 de minério.
+unit.eats: Come 2 de energia e 1 de minério.
 unit.raising: A promoção gasta a jogada.
 unit.raised: A promoção gastou a jogada. No próximo turno, joga de novo.
 unit.done: Já jogou neste turno.
 
 buy.rank-2: Passa a tomar {what}.
-buy.rank-3: Toma {what} e gasta 1 de minério por turno.
+buy.rank-3: Toma {what} e come 1 de minério por turno.
 buy.panels: Construa painéis. Eles dão 2 de energia por turno.
 buy.drill: Construa brocas. Elas transformam 3 de energia em {ore} de minério.
-buy.tower: Barra níveis 1 e 2, na casa dela e ao lado.
+buy.tower: Barra patentes 1 e 2, na casa dela e ao lado.
 buy.high-tower: Aumente uma torre. Ela vira torreão e barra todos, enquanto houver energia.
 
 taken.any: Qualquer unidade toma.
 taken.any thing=base: Qualquer unidade toma e leva um quarto do minério.
-taken.rank: O nível {rank} toma.
-taken.rank thing=base: O nível {rank} toma e leva um quarto do minério.
-taken.only: Só o nível {rank} toma.
-taken.only thing=base: Só o nível {rank} toma, e leva um quarto do minério.
-taken.none-here: Só o nível {rank} toma. Você não tem nenhum aqui.
+taken.rank: A patente {rank} toma.
+taken.rank thing=base: A patente {rank} toma e leva um quarto do minério.
+taken.only: Só a patente {rank} toma.
+taken.only thing=base: Só a patente {rank} toma, e leva um quarto do minério.
+taken.none-here: Só a patente {rank} toma. Você não tem nenhuma aqui.
 taken.never: Ninguém toma enquanto o torreão tiver energia.
 yours.done: As suas já jogaram neste turno.
 yours.done units=1: A sua já jogou neste turno.
@@ -159,7 +178,7 @@ water.name: Água
 water.text: Ninguém anda aqui.
 water.crossing: A Travessia pula uma casa.
 spires.name: Agulhas
-spires.text: Não dão nada e se espalham. Entre para limpar.
+spires.text: Rocha selvagem: não dá nada e se espalha. Entre para limpar.
 land.name: Terra vazia
 land.gives: Dá 1 de energia por turno.
 land.walk: Suas unidades andam aqui.
@@ -167,14 +186,14 @@ land.tower: Uma torre protege a terra ao lado.
 
 base.gives-both: Dá 1 de minério e 1 de energia por turno.
 base.gives-ore: Dá 1 de minério por turno.
-base.seat: A sede da sua terra.
+base.seat: O coração da sua terra.
 base.units: As unidades saem daqui.
 base.new-unit: Na sua terra, a unidade ainda joga. Em terra nova, já jogou.
 panels.text: Dão 2 de energia por turno.
 drill.text: Transforma 3 de energia em {ore} de minério por turno.
-tower.text: Barra níveis 1 e 2, aqui e ao lado.
-high-tower.text: Barra todos, aqui e ao lado. Gasta {energy} de energia por turno.
-again.name: Bis
+tower.text: Barra patentes 1 e 2, aqui e ao lado.
+high-tower.text: Barra todos, aqui e ao lado. Come {energy} de energia por turno.
+again.name: Jogar de novo
 again.text: Uma unidade joga mais uma vez por {energy} de energia.
 
 far.name: Longe demais
@@ -182,7 +201,7 @@ far.text: Uma unidade anda pela sua terra e dá um passo para fora.
 guarded.name: Protegida
 guarded.tower: Há uma torre ao lado.
 guarded.high-tower: Há um torreão ao lado.
-guarded.needs: Precisa de nível {rank}.
+guarded.needs: Precisa de patente {rank}.
 guarded.never: Ninguém entra enquanto ele tiver energia.
 guarded.nobody: Ninguém
 missed.name: Aí não
@@ -200,7 +219,7 @@ starves.text units=one: {units} unidade se apaga no fim deste turno.
 starves.text: {units} unidades se apagam no fim deste turno.
 wins.name: {side}: {turns} turnos
 wins.name turns=1: {side}: 1 turno
-wins.text: Falta isso para eles vencerem. Tome mais terra do que conseguem retomar.
+wins.text: Depois disso ele vence. Tome mais terra do que ele consegue retomar.
 can-win.name: Você pode vencer
 can-win.text: Vença agora ou jogue até o planeta ser todo seu.
 hold.name: Terra suficiente
@@ -209,10 +228,10 @@ hold.text: Segure por mais {turns} turnos e você vence.
 cut.name: Terra dividida
 cut.text: Cada parte tem base e estoque próprios. Junte as partes.
 rival.lost-base: {side}: -1 base
-rival.lost-base-text: Bom: parte do minério é sua. Eles fundam outra.
+rival.lost-base-text: Bom: parte do minério é sua. Ele funda outra.
 rival.cut: {side} dividido
-rival.cut-energy: Mais 1 de minério para eles. Bom, se as unidades de lá ficarem sem energia.
-rival.cut-ore: Ruim para você: a nova base dá a eles mais 1 de minério.
+rival.cut-energy: Mais 1 de minério para ele. Bom, se as unidades de lá ficarem sem energia.
+rival.cut-ore: Ruim para você: a nova base dá a ele mais 1 de minério.
 rival.lost-units units=one: {side}: -{units}
 rival.lost-units: {side}: -{units}
 rival.lost-units-text: Unidades isoladas, sem espaço para uma base.
@@ -230,7 +249,7 @@ goal.take-all-others: Tome todas as casas dos outros.
 goal.left: Faltam {tiles}.
 goal.left tiles=1: Falta {tiles}.
 
-lost.name: Você perdeu
+lost.name: Suas perdas
 lost.all: {list}.
 lost.units units=one: {units} unidade
 lost.units: {units} unidades
@@ -238,11 +257,11 @@ lost.tiles tiles=one: {tiles} casa
 lost.tiles: {tiles} casas
 lost.bases bases=one: {bases} base
 lost.bases: {bases} bases
-lost.took: Foi o nível {rank} do {side}.
-lost.took-two: Foram o nível {rank} do {side} e o nível {other_rank} do {other}.
+lost.took: Foi uma patente {rank} do {side}.
+lost.took-two: Foram uma patente {rank} do {side} e uma patente {other_rank} do {other}.
 lost.took-many: Foram {units} unidades.
-lost.cut: O nível {rank} do {side} cortou a ligação, e não cabia outra base.
-lost.cut-two: O nível {rank} do {side} e o nível {other_rank} do {other} cortaram a ligação, e não cabia outra base.
+lost.cut: Uma patente {rank} do {side} cortou a ligação, e não cabia outra base.
+lost.cut-two: Uma patente {rank} do {side} e uma patente {other_rank} do {other} cortaram a ligação, e não cabia outra base.
 lost.cut-many: {units} unidades cortaram a ligação, e não cabia outra base.
 lost.cut-some units=one: {units} unidade ficou isolada, sem espaço para uma base.
 lost.cut-some: {units} unidades ficaram isoladas, sem espaço para uma base.
@@ -250,20 +269,20 @@ lost.dark: Faltou energia.
 lost.dark-some units=one: Faltou energia para {units} delas.
 lost.dark-some: Faltou energia para {units} delas.
 
-since.took thing=panels: O nível {rank} do {side} tomou seus {thing}.
-since.took thing=high-tower: O nível {rank} do {side} tomou seu {thing}.
-since.took: O nível {rank} do {side} tomou sua {thing}.
-since.took-unit: O nível {rank} do {side} tomou seu nível {lost}.
-since.took-both thing=panels: O nível {rank} do {side} tomou seu nível {lost} e seus {thing}.
-since.took-both thing=high-tower: O nível {rank} do {side} tomou seu nível {lost} e seu {thing}.
-since.took-both: O nível {rank} do {side} tomou seu nível {lost} e sua {thing}.
+since.took thing=panels: Uma patente {rank} do {side} tomou seus {thing}.
+since.took thing=high-tower: Uma patente {rank} do {side} tomou seu {thing}.
+since.took: Uma patente {rank} do {side} tomou sua {thing}.
+since.took-unit: Uma patente {rank} do {side} tomou sua patente {lost}.
+since.took-both thing=panels: Uma patente {rank} do {side} tomou sua patente {lost} e seus {thing}.
+since.took-both thing=high-tower: Uma patente {rank} do {side} tomou sua patente {lost} e seu {thing}.
+since.took-both: Uma patente {rank} do {side} tomou sua patente {lost} e sua {thing}.
 since.it-took thing=panels: Tomou seus {thing}.
 since.it-took thing=high-tower: Tomou seu {thing}.
 since.it-took: Tomou sua {thing}.
-since.it-took-unit: Tomou seu nível {lost}.
-since.it-took-both thing=panels: Tomou seu nível {lost} e seus {thing}.
-since.it-took-both thing=high-tower: Tomou seu nível {lost} e seu {thing}.
-since.it-took-both: Tomou seu nível {lost} e sua {thing}.
+since.it-took-unit: Tomou sua patente {lost}.
+since.it-took-both thing=panels: Tomou sua patente {lost} e seus {thing}.
+since.it-took-both thing=high-tower: Tomou sua patente {lost} e seu {thing}.
+since.it-took-both: Tomou sua patente {lost} e sua {thing}.
 since.base: Sua base caiu. Há uma nova aqui.
 since.dark: Faltou energia para sua unidade.
 since.cut-off: Sua unidade ficou isolada, sem espaço para uma base.
@@ -276,14 +295,14 @@ lesson-name.skills: Técnicas
 lesson-name.bases: Bases
 lesson.land: Uma unidade toma uma casa por turno. Toque nela, depois numa casa acesa.
 lesson.unit: Sua base vende unidades por minério. Cada uma toma uma casa por turno.
-lesson.energy: Unidades gastam, a terra dá. Tome terra, ou uma unidade se apaga.
+lesson.energy: As unidades comem energia, a terra dá. Tome terra, ou uma unidade se apaga.
 lesson.skills: Pague minério para aprender uma. Ela vale neste planeta.
-lesson.bases: O nível 2 entra em bases. Um quarto do minério fica com você.
-lesson.rank-2: Promova uma unidade. Ela toma nível 1, brocas e bases.
-lesson.rank-3: Promova um nível 2. Ele toma tudo e gasta 1 de minério por turno.
+lesson.bases: A patente 2 entra em bases. Um quarto do minério fica com você.
+lesson.rank-2: Promova uma unidade. Ela toma patente 1, brocas e bases.
+lesson.rank-3: Promova uma patente 2. Ela toma tudo e come 1 de minério por turno.
 lesson.panels: Dão 2 de energia por turno. Construa em terra vazia.
 lesson.drill: Transforma 3 de energia em 2 de minério por turno. Construa em terra vazia.
-lesson.tower: Barra níveis 1 e 2, aqui e ao lado.
+lesson.tower: Barra patentes 1 e 2, aqui e ao lado.
 lesson.high-tower: Aumente uma torre. Ela vira torreão e barra todos, por 3 de energia por turno.
 lesson.harvest: Agulhas rendem 2 de minério. Mande uma unidade até lá.
 lesson.crossing: Unidades pulam uma casa de água. Tente a outra margem.
@@ -291,25 +310,25 @@ lesson.again: Uma unidade que já jogou joga mais uma vez por 3 de energia.
 lesson.deep-drill: Suas brocas dão 3 de minério em vez de 2. Passe a vez.
 
 skills.title: Técnicas
-skill.rank-2: Nível 2
-skill.rank-3: Nível 3
+skill.rank-2: Patente 2
+skill.rank-3: Patente 3
 skill.panels: Painéis
 skill.crossing: Travessia
-skill.again: Bis
+skill.again: Jogada dupla
 skill.drill: Broca
-skill.harvest: Colheita
-skill.deep-drill: Mina
+skill.harvest: Pedreira
+skill.deep-drill: Broca funda
 skill.tower: Torre
 skill.high-tower: Torreão
-skill-text.rank-2: Promova uma unidade. Ela toma nível 1, brocas e bases.
-skill-text.rank-3: Toma tudo e gasta 1 de minério por turno.
+skill-text.rank-2: Promova uma unidade. Ela toma patente 1, brocas e bases.
+skill-text.rank-3: Toma tudo e come 1 de minério por turno.
 skill-text.panels: Construa painéis. Eles dão 2 de energia por turno.
 skill-text.crossing: Unidades pulam uma casa de água.
 skill-text.again: Uma unidade joga mais uma vez por 3 de energia.
 skill-text.drill: Construa brocas. Elas transformam 3 de energia em 2 de minério.
 skill-text.harvest: Limpar agulhas rende 2 de minério.
 skill-text.deep-drill: Cada broca dá 3 de minério em vez de 2.
-skill-text.tower: Barra níveis 1 e 2, na casa dela e ao lado.
+skill-text.tower: Barra patentes 1 e 2, na casa dela e ao lado.
 skill-text.high-tower: Aumente uma torre. Ela vira torreão e barra todos, enquanto houver energia.
 skill.learnt: Já aprendida.
 skill.you-have: Você tem {ore}.
@@ -345,9 +364,9 @@ end.more-bases: Sem perder nenhuma base, vale mais.
 end.more-units: Sem perder nenhuma unidade, vale mais.
 end.held: O {side} segurou {wanted} de {land} casas por {turns} turnos.
 end.held turns=1: O {side} segurou {wanted} de {land} casas.
-end.last-base: Turno {turn}: o nível {rank} tomou sua última base.|Não sobrou casa livre para outra.
+end.last-base: Turno {turn}: uma patente {rank} tomou sua última base.|Não sobrou casa livre para outra.
 advice.starved: Faltou energia para suas unidades. Faça as contas antes de comprar.
-advice.base: Passaram pelo nível 1. Deixe um nível 2 ao lado da base ou ataque primeiro.
+advice.base: Passaram pela patente 1. Deixe uma patente 2 ao lado da base ou ataque primeiro.
 advice.units: Eles tinham mais unidades. Cada uma toma uma casa por turno.
 advice.ore: Você guardou seu minério. Parado no estoque, ele não serve para nada.
 advice.faster: Eles foram mais rápidos. Olhe o planeta inteiro e tome primeiro o lado vazio.
@@ -383,22 +402,22 @@ guide-name.towers: Torres
 guide-name.win: Vencer e perder
 guide.land: Uma unidade toma uma casa por turno, ao lado da sua terra. No caminho, ela anda até 4 casas pela sua terra.
 guide.ore: Sua base dá 1 de minério por turno, uma broca dá 2. Quanto mais você tem de uma coisa, mais cara fica a próxima.
-guide.units: O nível 1, um traço, toma terra vazia, também a dos rivais. O nível 2, dois traços, toma nível 1, brocas e bases. O nível 3 toma também torres e qualquer unidade.
-guide.energy: Uma casa vazia dá 1, painéis dão 2. Unidades gastam 1 ou 2, uma broca gasta 3. Se faltar, unidades se apagam.
+guide.units: A patente 1, um traço, toma terra vazia, também a dos rivais. A patente 2, dois traços, toma patente 1, brocas e bases. A patente 3 toma também torres e qualquer unidade.
+guide.energy: Uma casa vazia dá 1, painéis dão 2. Unidades comem 1 ou 2, uma broca come 3. Se faltar, unidades se apagam.
 guide.skills: Um planeta vencido dá uma técnica para sempre. Na partida, você paga minério para aprendê-la. Cada uma encarece a próxima.
-guide.bases: O nível 2 toma bases. Terra que perdeu a base ou ficou isolada funda outra onde não há unidade. Se não der, perde-se tudo, unidades também.
-guide.towers: Uma torre protege a casa dela e as casas ao lado que são suas: níveis 1 e 2 não entram. Um torreão barra todos, por 3 de energia por turno. Sem energia, não barra ninguém.
+guide.bases: A patente 2 toma bases. Terra que perdeu a base ou ficou isolada funda outra onde não há unidade. Se não der, perde-se tudo, unidades também.
+guide.towers: Uma torre protege a casa dela e as casas ao lado que são suas: patentes 1 e 2 não entram. Um torreão barra todos, por 3 de energia por turno. Sem energia, não barra ninguém.
 guide.win: Segure terra até a marca, quase sempre por 3 turnos, ou deixe os rivais sem base: então vença ou siga jogando. Você perde se um rival fizer isso, ou se você ficar sem base.
 
-who.ring: Aro
+who.ring: Anel
 who.hood: Capuz
 who.machine: Máquina
-who.officer: Fiscal
-who.ticket: Fiscal
-who.lady: Dama
+who.officer: Funcionário
+who.ticket: Funcionário
+who.lady: Senhora
 who.commander: Comandante
 
-said.unit: unidade, nível {rank}
+said.unit: unidade, patente {rank}
 said.free: livre
 said.yours: sua
 said.chosen: em foco
@@ -411,11 +430,11 @@ said.no-energy: sem energia
 said.takes-energy: gasta 1 de energia
 said.joins: une a sua terra
 said.guarded: protegida
-said.guarded-rank-2: protegida, precisa de nível 2
-said.guarded-rank-3: protegida, precisa de nível 3
+said.guarded-rank-2: protegida, precisa de patente 2
+said.guarded-rank-3: protegida, precisa de patente 3
 said.guarded-never: protegida, ninguém entra
-said.needs-rank-2: precisa de nível 2
-said.needs-rank-3: precisa de nível 3
+said.needs-rank-2: precisa de patente 2
+said.needs-rank-3: precisa de patente 3
 said.price: {thing} {ore} de minério
 said.choose: escolha uma casa
 said.choose-for: {thing}: escolha uma casa
