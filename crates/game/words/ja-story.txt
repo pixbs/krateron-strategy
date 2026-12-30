@@ -122,7 +122,7 @@ planet.38.card: 機械は植える。ただ植える。|畑は日ごとに広が
 planet.38.start.1.machine: 植える。水をやる。刈り取る。倉庫、満杯。捨てる。植える。
 planet.38.start.2.hood: もしもーし？
 planet.38.start.3.machine: 12番の畑に不明物体。雑草と判定。雑草、抜く。
-planet.38.start.4.ring: ずきんのことは見えていない。作業をひとつ、また次をひとつ。終わると最初からだ。
+planet.38.start.4.ring: ずきんは見えていない。作業をひとつ、また次をひとつ。終わると最初からだ。
 planet.38.start.5.ring: 機械はとがった岩を片づけるたび、鉱石を2得る。先に片づけてしまおう。
 planet.38.claim.1.machine: 植える。水をやる。雑草あり。雑草、多数。
 planet.38.win.1.machine: 畑、なし。畑へ行く。畑、なし。畑へ行く。
@@ -177,7 +177,7 @@ planet.36.card: 1番窓口で、ハンコをもらう。|机はふたつ、係�
 planet.36.start.1.ticket: 1番窓口です。2番窓口のハンコがある書類にだけ、ハンコを押します。
 planet.36.start.2.ring: では、2番窓口は何にハンコを押すんです？
 planet.36.start.3.ticket: 当窓口のハンコがある書類だけです。
-planet.36.start.4.ring: 係員の基地はふたつ、鉱石も別々だ。まずひとつ取って閉鎖だ。それから、もうひとつ。
+planet.36.start.4.ring: 係員の基地はふたつ、鉱石も別々だ。ひとつ取って閉鎖、次にもうひとつだ。
 planet.36.win.1.ticket: ハンコを押しました。2番窓口には、どうかご内密に。
 planet.36.win.2.hood: ペン、もらってきちゃった。
 planet.36.win.3.ring: 返してこい。
