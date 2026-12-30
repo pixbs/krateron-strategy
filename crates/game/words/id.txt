@@ -87,6 +87,10 @@ key.speed-3: Laju 3
 key.talks: Dialog
 said.talks-once: Dialog sekali
 said.talks-every: Dialog di setiap kunjungan
+key.unhear: Dengar lagi
+said.unheard: Semua dialog akan muncul lagi
+talks.name: Dengar semua dialog lagi?
+talks.then: Semuanya diceritakan lagi, juga di planet yang sudah kamu menangkan. Planet, koin, dan keahlian tetap ada.
 # The pause of the map: a link that opens the page in the browser.
 key.privacy: Privasi
 pause.privacy: Kebijakan privasi

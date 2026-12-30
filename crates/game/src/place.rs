@@ -169,6 +169,8 @@ pub(crate) enum Go {
     Languages,
     /// The questions before the game starts anew. The settings wait as they are.
     Anew,
+    /// The question before all talks come anew. The settings wait as they are.
+    Unhear,
     /// To the place that waits, the last one first.
     Back,
 }
@@ -190,6 +192,7 @@ pub(crate) fn open(go: Go, shared: &Shared) -> Box<dyn Place> {
         Go::Settings => Box::new(settings::Page::default()),
         Go::Languages => Box::new(languages::Languages::default()),
         Go::Anew => Box::new(anew::Page::new(shared)),
+        Go::Unhear => Box::new(anew::Page::talks()),
     }
 }
 

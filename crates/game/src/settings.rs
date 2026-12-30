@@ -41,6 +41,8 @@ enum Item {
     Language,
     /// Once, or at every visit.
     Talks,
+    /// Everything counts as not heard.
+    Unhear,
     /// All that was won goes.
     Anew,
     /// Out to the privacy policy, in the browser of the system.
@@ -68,15 +70,15 @@ type Cell = [i32; 2];
 /// The grid: rows, and half steps from its first key to its last.
 const GRID: [Cell; 2] = [[3, 6], [2, 10]];
 
-/// All keys but the star as Tab goes through them, with their places on the grid upright and lying. Free are those for
-/// all talks anew, `[1, 5]` in both.
-const KEYS: [(Item, Group, [Cell; 2]); 8] = [
+/// All keys but the star as Tab goes through them, with their places on the grid upright and lying.
+const KEYS: [(Item, Group, [Cell; 2]); 9] = [
     (Item::Sound, Group::Picture, [[0, 0], [0, 0]]),
     (Item::Music, Group::Picture, [[0, 2], [0, 2]]),
     (Item::Motion, Group::Picture, [[0, 4], [0, 4]]),
     (Item::Rival, Group::Picture, [[0, 6], [0, 6]]),
     (Item::Language, Group::Words, [[1, 1], [1, 1]]),
     (Item::Talks, Group::Words, [[1, 3], [1, 3]]),
+    (Item::Unhear, Group::Words, [[1, 5], [1, 5]]),
     (Item::Anew, Group::Game, [[2, 2], [0, 10]]),
     (Item::Privacy, Group::About, [[2, 4], [1, 9]]),
 ];
@@ -112,6 +114,7 @@ impl Item {
             Item::Language => ("language", word!("key.language"), true),
             Item::Talks if settings.retold => ("talk", word!("key.talks"), true),
             Item::Talks => ("talk-once", word!("key.talks"), true),
+            Item::Unhear => ("anew", word!("key.unhear"), !shared.save.is_unheard()),
             Item::Anew => ("again", word!("key.anew"), true),
             Item::Privacy => ("privacy", word!("key.privacy"), true),
             Item::Back => ("", word!("key.back"), true),
@@ -132,6 +135,7 @@ impl Item {
             Item::Motion => named!("key.motion"),
             Item::Talks if shared.save.settings.retold => return word!("said.talks-every").into(),
             Item::Talks => return word!("said.talks-once").into(),
+            Item::Unhear if state == State::Dear => return word!("said.unheard").into(),
             Item::Privacy => return word!("pause.privacy").into(),
             _ => return word.into(),
         };
@@ -147,6 +151,7 @@ impl Item {
             Item::Rival => &[word!("key.speed-1"), word!("key.speed-2"), word!("key.speed-3")],
             Item::Language => &[word!("key.language")],
             Item::Talks => &[word!("key.talks")],
+            Item::Unhear => &[word!("key.unhear")],
             Item::Anew => &[word!("key.anew")],
             Item::Privacy => &[word!("key.privacy")],
             Item::Back => &[word!("key.back")],
@@ -267,12 +272,16 @@ pub(crate) struct Page {
 
 impl Page {
     fn tap(&mut self, shared: &mut Shared, item: Item) {
+        if item == Item::Unhear && shared.save.is_unheard() {
+            return shared.output.sounds.push(Sound::No);
+        }
         shared.output.sounds.push(Sound::Tap);
         let still = shared.still;
         let settings = &mut shared.save.settings;
         match item {
             Item::Back => return self.go = Some(Go::Back),
             Item::Language => return self.go = Some(Go::Languages),
+            Item::Unhear => return self.go = Some(Go::Unhear),
             Item::Anew => return self.go = Some(Go::Anew),
             Item::Privacy => return shared.link = Some(PRIVACY),
             Item::Sound => settings.sound = !settings.sound,
@@ -521,6 +530,41 @@ mod tests {
     }
 
     #[test]
+    fn all_talks_come_anew_after_one_question_and_nothing_else_changes() {
+        let mut shared = crate::map::bought();
+        shared.save.settings = Settings { sound: false, rival: 3, retold: true, ..Settings::default() };
+        shared.save.heard = ["start31", "claim", "did-land", "did-drag", "dear"].map(String::from).into();
+        crate::match_::begin(&mut shared, 31, false, false);
+        let before = shared.save.to_string();
+        let mut game = Game::new(Some(&before));
+        game.input(Input::Still(true));
+        game.input(Input::Screen(PHONE));
+        game.lead(Go::Settings);
+        game.frame(0.1);
+        for (key, left) in [("Back", true), ("Yes", false)] {
+            tap(&mut game, "Talks anew");
+            assert_eq!(names(&game), ["Yes", "Back"]);
+            tap(&mut game, key);
+            assert_eq!(game.shared.save.to_string() == before, left);
+            assert_eq!(names(&game).contains(&"Talks anew".into()), left);
+        }
+        assert!(names(&game).contains(&word!("said.unheard").into()));
+        let rest = |text: &str| {
+            let heard = |line: &&str| ["heard", "told", "unheard"].contains(&line.split(' ').next().unwrap());
+            text.lines().filter(|line| !heard(line)).map(String::from).collect::<Vec<_>>()
+        };
+        let after = game.shared.save.to_string();
+        assert_eq!(rest(&after), rest(&before));
+        // Closed and opened, and nothing left that could come anew.
+        let mut game = Game::new(Some(&after));
+        assert!(game.shared.save.is_unheard() && game.shared.save.to_string() == after);
+        game.lead(Go::Settings);
+        game.frame(0.1);
+        tap(&mut game, word!("said.unheard"));
+        assert!(names(&game).len() > 2 && game.shared.save.to_string() == after);
+    }
+
+    #[test]
     fn sound_and_music_leave_each_other_as_they_are() {
         for (name, left) in [("Sound", [false, true]), ("Music", [true, false])] {
             let mut game = opened("settings", PHONE);
@@ -559,6 +603,7 @@ mod tests {
                 "Speed 1",
                 "Language",
                 "Talks once",
+                word!("said.unheard"),
                 "Start anew",
                 "Privacy policy",
                 "Back",
@@ -590,12 +635,12 @@ mod tests {
         tap(&mut game, "Settings");
         let (picture, before) = (game.picture().tones.clone(), names(&game));
         let links: Vec<_> = game.controls().iter().map(Control::kind).collect();
-        assert_eq!(links, [1, 1, 1, 1, 1, 1, 1, 2, 1]);
+        assert_eq!(links, [1, 1, 1, 1, 1, 1, 1, 1, 2, 1]);
         tap(&mut game, "Privacy");
         assert_eq!((game.link(), game.link()), (Some("https://krateron.com/privacy"), None));
         assert_eq!(game.frame(0.1).save, None);
         assert!(names(&game) == before && game.picture().tones == picture);
-        (0..8).for_each(|_| game.input(Input::Key(Key::Next)));
+        (0..9).for_each(|_| game.input(Input::Key(Key::Next)));
         assert_eq!(game.said(), format!("Privacy policy\nSettings\n{}", version()));
         game.input(Input::Key(Key::Accept));
         assert_eq!(game.link(), Some(PRIVACY));

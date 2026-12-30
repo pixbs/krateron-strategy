@@ -21,6 +21,9 @@ pub struct Save {
     pub heard: BTreeSet<String>,
     /// The same for the match that runs, from its start. None: it began before 1.3.1, `heard` alone counts.
     pub told: Option<BTreeSet<String>>,
+    /// All talks were wanted anew: since then a win does not say that its planet was heard. In it the starts that were
+    /// heard before, the guide still knows them.
+    pub unheard: Option<BTreeSet<String>>,
     /// The words of the last talk, and its language, until a command is given: in another one it is said once more.
     pub said: Option<(String, Vec<String>)>,
     /// By `Level::id`: the best score, and the best one played hard.
@@ -83,6 +86,7 @@ impl Default for Save {
             settings: Settings::default(),
             heard: BTreeSet::new(),
             told: None,
+            unheard: None,
             said: None,
             best: BTreeMap::new(),
             hard: BTreeMap::new(),
@@ -143,6 +147,7 @@ impl Save {
                 ("found", _) => found = Some(value),
                 ("heard", _) => save.heard = value.split_whitespace().map(String::from).collect(),
                 ("told", _) => save.told = Some(value.split_whitespace().map(String::from).collect()),
+                ("unheard", _) => save.unheard = Some(value.split_whitespace().map(String::from).collect()),
                 ("said", _) => {
                     let mut words = value.split_whitespace().map(String::from);
                     save.said = words.next().map(|language| (language, words.collect()));
@@ -224,6 +229,19 @@ impl Save {
             }
         }
         said.is_some()
+    }
+
+    /// Everything counts as not heard: talks, what the ring explains, lessons, the ends.
+    pub fn unhear(&mut self) {
+        let heard = std::mem::take(&mut self.heard).into_iter();
+        self.unheard.get_or_insert_default().extend(heard.filter(|word| word.starts_with("start")));
+        self.told = self.told.take().map(|_| BTreeSet::new());
+        self.said = None;
+    }
+
+    /// Whether there is nothing that could come anew.
+    pub fn is_unheard(&self) -> bool {
+        self.heard.is_empty() && (self.unheard.is_some() || self.best.is_empty() && self.hard.is_empty())
     }
 
     /// What the match that runs has told, if it tells all of its planet again.
@@ -522,6 +540,9 @@ impl fmt::Display for Save {
         }
         if !self.heard.is_empty() {
             writeln!(f, "heard{}", self.heard.iter().map(|word| format!(" {word}")).collect::<String>())?;
+        }
+        if let Some(before) = &self.unheard {
+            writeln!(f, "unheard{}", before.iter().map(|word| format!(" {word}")).collect::<String>())?;
         }
         if let Some(told) = &self.told {
             writeln!(f, "told{}", told.iter().map(|word| format!(" {word}")).collect::<String>())?;

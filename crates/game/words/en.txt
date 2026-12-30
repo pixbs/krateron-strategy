@@ -114,6 +114,14 @@ key.talks: Talks
 # Only heard: the same key, when they come once, and when they come at every visit.
 said.talks-once: Talks once
 said.talks-every: Talks at every visit
+# Beside it: everything the figures have said is said once more, as if it was never heard. Nothing else changes. Room: 59
+# pixels, 2 rows.
+key.unhear: Talks anew
+# Only heard: the same key when that was done, or nothing was said yet.
+said.unheard: All talks come anew
+# The plate with the question before it, answered with Yes or Back: a name, then what happens.
+talks.name: Hear all talks anew?
+talks.then: All is told once more, on planets you have won too. Planets, coins and skills stay.
 # To the privacy policy, in the settings, below a shield. A short word that is true, `Data` does too. Room: 47 pixels.
 key.privacy: Privacy
 # Only heard: the same key, a link that opens the page in the browser. The usual name of such a page.

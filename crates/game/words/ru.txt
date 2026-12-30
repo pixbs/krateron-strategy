@@ -88,6 +88,10 @@ key.speed-3: Темп 3
 key.talks: Диалоги
 said.talks-once: Диалоги: один раз
 said.talks-every: Диалоги: при каждом визите
+key.unhear: Повторить диалоги
+said.unheard: Все диалоги прозвучат снова
+talks.name: Повторить все диалоги?
+talks.then: Всё расскажут ещё раз, и на пройденных планетах тоже. Планеты, монеты и навыки останутся.
 # A link to a page.
 key.privacy: Данные
 pause.privacy: Политика конфиденциальности

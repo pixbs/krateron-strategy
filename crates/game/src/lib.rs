@@ -254,7 +254,8 @@ impl Game {
             Go::Play { level, .. } => Some(level),
             _ => self.shared.save.playing.as_ref().map(|game| game.level()).or(self.shared.last),
         };
-        let over = matches!(go, Go::Store | Go::Guide(_) | Go::Settings | Go::Languages | Go::Anew);
+        let over =
+            matches!(go, Go::Store | Go::Guide(_) | Go::Settings | Go::Languages | Go::Anew | Go::Unhear);
         let waits = self.waits.pop_if(|_| go == Go::Back);
         self.in_match = match go {
             Go::Play { .. } | Go::Left => true,

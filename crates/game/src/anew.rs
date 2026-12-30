@@ -1,5 +1,5 @@
 //! The game from its first start once more. Nothing takes that back, so it is asked twice, and the second key has to be
-//! held.
+//! held. All talks once more is asked here too, once: that takes nothing away.
 
 use kit::column::Place as Area;
 use kit::key::{ALONE, Form, Key as Cap, State, Touch};
@@ -32,6 +32,8 @@ enum Step {
     Hold,
     /// In place of holding, for a screen reader.
     Sure,
+    /// The only one before all talks come anew.
+    Talks,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -114,11 +116,16 @@ impl Page {
         Self { gone: Gone::of(shared), ..Self::default() }
     }
 
+    pub fn talks() -> Self {
+        Self { step: Step::Talks, ..Self::default() }
+    }
+
     fn plan(&self, zones: &Zones) -> Plan {
         let (name, words) = match self.step {
             Step::First => (word!("anew.name"), self.gone.words()),
             Step::Hold => (word!("anew.hold"), word!("anew.then").into()),
             Step::Sure => (word!("anew.sure"), word!("anew.then").into()),
+            Step::Talks => (word!("talks.name"), word!("talks.then").into()),
         };
         // Yes stands where the first key beside the star stands, Hold where the second one does.
         let main = places(zones, Main::Outside(3), Row::None, &Told::default()).main;
@@ -147,6 +154,11 @@ impl Page {
         match (item, self.step) {
             (Item::Back, _) => self.go = Some(Go::Back),
             (Item::Yes, Step::First) => self.turn(Step::Hold),
+            (Item::Yes, Step::Talks) => {
+                shared.save.unhear();
+                shared.output.save = Some(shared.save.to_string());
+                self.go = Some(Go::Back);
+            }
             (Item::Yes, _) => return self.start(shared),
             (Item::Hold, _) => return,
         }
@@ -182,7 +194,8 @@ impl Page {
             };
             let key = |sign, word| Cap { sign, word, touch, room: ALONE, ..Cap::default() };
             match item {
-                Item::Yes => key("again", word!("key.yes")).appear(picture, place, self.ms),
+                Item::Yes => key(if self.step == Step::Talks { "anew" } else { "again" }, word!("key.yes"))
+                    .appear(picture, place, self.ms),
                 Item::Hold => {
                     let key = key("again", word!("key.hold"));
                     key.appear(picture, place, self.ms);
@@ -198,7 +211,8 @@ impl Page {
                 }
                 Item::Back => {
                     // It stays from step to step.
-                    let ms = if self.step == Step::First { self.ms } else { f64::INFINITY };
+                    let ms =
+                        if matches!(self.step, Step::First | Step::Talks) { self.ms } else { f64::INFINITY };
                     let ground = Cap { form: Form::Star, state: State::Next, ..key("", word!("key.back")) };
                     let beat = if shared.still { 0. } else { self.time * 1000. };
                     Cap { ms: beat, ..ground }.appear(picture, place, ms);
@@ -329,6 +343,7 @@ pub(crate) const SCENES: &[Scene] = &[
     ("anew-hold", || shown(Step::Hold, None)),
     ("anew-held", || shown(Step::Hold, Some(HOLD / 2.))),
     ("anew-sure", || shown(Step::Sure, None)),
+    ("talks-anew", || shown(Step::Talks, None)),
 ];
 
 #[cfg(test)]

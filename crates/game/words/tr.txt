@@ -87,6 +87,10 @@ key.speed-3: Hız 3
 key.talks: Diyaloglar
 said.talks-once: Diyaloglar bir kez
 said.talks-every: Diyaloglar her ziyarette
+key.unhear: Baştan dinle
+said.unheard: Tüm diyaloglar tekrar gelecek
+talks.name: Tüm diyaloglar baştan dinlensin mi?
+talks.then: Her şey yeniden anlatılır, kazandığın gezegenlerde de. Gezegenler, jetonlar ve beceriler kalır.
 # The pause of the map: a link that opens the page in the browser.
 key.privacy: Gizlilik
 pause.privacy: Gizlilik politikası

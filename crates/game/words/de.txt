@@ -88,6 +88,10 @@ key.speed-3: Tempo 3
 key.talks: Dialoge
 said.talks-once: Dialoge einmal
 said.talks-every: Dialoge bei jedem Besuch
+key.unhear: Nochmal hören
+said.unheard: Alle Dialoge kommen nochmal
+talks.name: Alle Dialoge nochmal hören?
+talks.then: Alles wird noch einmal erzählt, auch auf gewonnenen Planeten. Planeten, Münzen und Techniken bleiben.
 key.privacy: Daten
 pause.privacy: Datenschutzerklärung
 key.settings: Optionen
