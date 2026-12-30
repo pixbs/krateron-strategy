@@ -1,3 +1,18 @@
+## The world
+
+For everybody who writes words, in any language. What each language decides first: `docs/words.md`.
+
+- Krateron is a small planet of ice and basalt. Basalt breaks into six-sided columns, like the pipes of an organ.
+- Its people do not build. They raise, level and split the columns. What they tend is level and stands in blocks: base, drill, panels. What nobody tends is pointed, grows in bundles and has no light: spires. The "columns" of the Lady and the wild spires are the same rock.
+- Light is life and ownership. One net of light in a side's colour joins all that side has. Red is the player. Blue, yellow and green are rivals: sides, not persons.
+- A unit is a squad of three in long coats, without faces. The head is a disc of light. "A rank 2" is a squad of that rank.
+- A unit without energy goes dark: its light goes out and it is gone. Nobody bleeds, nobody dies in words.
+- The game speaks in pictures of food and light: units eat, panels feed, a unit goes dark. They are meant.
+- All who speak are robots with a sound wave for a face: no eyes, no mouth, no breath. "The people" who left the machines are their owners of old.
+- The player has no name and no gender. The others notice the silence and joke about it.
+- Six short comedies. No war, no villain: each rival is a neighbour with a quirk. A galaxy is named after a kind of rock.
+- Short, warm, dry. Small words, whole sentences, no slang. English never shortens "do not": a calm ground, against which Hood and the officials stand out.
+
 ## Rules of the story
 
 - One story is one galaxy, one chapter is one planet, one planet is one match. The rules of a match stay.
@@ -34,6 +49,39 @@
 | Commander | desert fortress | yes, `hat` |
 
 The four names are working names. The drawings: `art/source/characters`.
+
+### How each talks
+
+Read from the approved lines. A name is what the figure looks like, or its role.
+
+| Figure | Looks like | Talks | Never |
+|---|---|---|---|
+| Ring, it | a ring over a short neck, no head | calm, exact, dry. Two short sentences explain a thing. The straight one in every joke. Angry only at Hood and at the forms | chatty, cute, talking down or up |
+| Hood, he | a visor under a loose cloth | vain, sly, sorry for himself, likeable. Lies badly. Short, often the last word of a talk | clever, cool, slang |
+| Machine, it | a wide pale lid on a hose | orders and reports to itself. No "I", no "you", no feeling. Its last lines are the warmest of the game and keep that flat form | evil, broken grammar for fun |
+| Officer, he | a uniform with nobody in it. At a counter a ticket machine in the same uniform: one officer at two desks | polite officialese, never moved. The calm is the joke. "We" for his counter | rude |
+| Lady, she | a harp on a gown | refined, cool, hurt by ugliness. Polite on top, sharp below. Says "one" and "we". Softens at the end and does not admit it | shrill, a villain |
+| Commander, he | a head of stone under a general's hat | a courteous old soldier, glad to be attacked at last, a little lonely. Short and very polite | a brute, a clown |
+
+### Who says which "you"
+
+For a language with two forms.
+
+| From | To | Form |
+|---|---|---|
+| Ring | the player | close, one person. The player leads, Ring is the second: equals in trust |
+| Ring | Hood | close, from the first line |
+| Ring | Officer, Lady, Commander | formal, cool |
+| Hood | everybody | close. He has no sense of rank, at a counter too |
+| Officer, Lady | everybody | formal, to the whole party |
+| Commander | his guests | formal. To his soldier with the notepad: a short order |
+| Machine | | speaks to nobody |
+| The interface | the player | close, one person |
+
+- No form gives the player a gender. But who is meant comes first: "the one who fought for you" stays one person.
+- Japanese, Korean: Ring stands neither above nor below the player.
+- Where "I said" shows a gender and the word for Ring does not fit, turn the sentence. Its point stays.
+- To whom a line is said, where its words do not tell: the `#` above it in `crates/game/words/en-story.txt`.
 
 # The words
 
