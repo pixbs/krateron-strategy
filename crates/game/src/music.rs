@@ -107,7 +107,7 @@ mod tests {
         }
         for planet in 0..10 {
             let level = Free { size: 5, rivals: 3, sharp: 1, planet }.level();
-            let race = crate::free::races(&level)[level.rivals[0].side as usize];
+            let race = crate::free::scenery(&level).looks[level.rivals[0].side as usize].buildings;
             assert_eq!(song(Game::level(&level, false)), format!("{} 144", Song::of(race).name()));
         }
         let mut alone = planets()[0].clone();

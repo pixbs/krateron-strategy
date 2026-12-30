@@ -5,7 +5,7 @@
 use kit::{PALETTE, Palette};
 
 use crate::Colour::{self, Dusk, Frost, Glacier, Night, Pale, Shade, Snow, Steel};
-use crate::build::world::{Race, Races};
+use crate::build::world::{Look, Race};
 
 /// The home of each race.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
@@ -72,9 +72,9 @@ impl Home {
         ("moor", Home::Moor),
     ];
 
-    /// Where the sides of these races meet: on the planet of the first one that is not basalt.
-    pub fn of(races: Races) -> Home {
-        match races.into_iter().find(|race| *race != Race::Basalt) {
+    /// Where one plays against these rivals: on the planet of the first one that is not basalt.
+    pub fn of(rivals: &[Look]) -> Home {
+        match rivals.iter().map(|rival| rival.buildings).find(|race| *race != Race::Basalt) {
             Some(Race::Shell) => Home::Pearl,
             Some(Race::Saucer) => Home::Moss,
             Some(Race::Keep) => Home::Lava,
@@ -82,6 +82,14 @@ impl Home {
             Some(Race::Tether) => Home::Moor,
             _ => Home::Ice,
         }
+    }
+
+    pub fn named(word: &str) -> Option<Home> {
+        Self::ALL.iter().find(|(name, _)| *name == word).map(|(_, home)| *home)
+    }
+
+    pub fn name(self) -> &'static str {
+        Self::ALL[self as usize].0
     }
 
     pub fn style(self) -> Style {

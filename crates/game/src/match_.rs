@@ -3,7 +3,8 @@
 use std::cell::OnceCell;
 use std::collections::VecDeque;
 
-use planet::build::world::{Race, Races};
+use planet::Home;
+use planet::build::world::{Looks, Race};
 use rivals::Mind;
 use rules::{
     Command, Cover, Event, Forecast, Level, Purchase, Rank, Realm, Refusal, Rival, Side, Skill, State, Tile,
@@ -11,13 +12,20 @@ use rules::{
     reach, realms, useful,
 };
 
-use crate::free::races;
+use crate::free::scenery;
 use crate::place::Shared;
 
 /// Who holds the device.
 pub const PLAYER: Side = Side::Red;
 /// Ore that Easier adds.
 pub(crate) const EASIER: i32 = 5;
+
+/// How a match looks: each side, and the planet they stand on.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub(crate) struct Scenery {
+    pub looks: Looks,
+    pub home: Home,
+}
 
 /// How a match begins, besides its level.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
@@ -27,8 +35,7 @@ pub(crate) struct Terms {
     pub easier: bool,
     /// What the player can learn. None: what the level says.
     pub found: Option<Vec<Skill>>,
-    /// How each side looks.
-    pub races: Races,
+    pub scenery: Scenery,
 }
 
 pub struct Match {
@@ -150,8 +157,8 @@ pub(crate) fn begin(shared: &mut Shared, number: u32, hard: bool, easier: bool) 
         found.dedup();
         found
     });
-    let races = races(played(level, hard));
-    shared.save.playing = Some(Match::with(level, Terms { hard, easier, found, races }));
+    let scenery = scenery(played(level, hard));
+    shared.save.playing = Some(Match::with(level, Terms { hard, easier, found, scenery }));
     shared.output.save = Some(shared.save.to_string());
     true
 }
@@ -196,12 +203,12 @@ pub struct Ways {
 impl Match {
     /// The same level begins the same match each time.
     pub fn start(level: &Level) -> Match {
-        Match::with(level, Terms { races: races(level), ..Terms::default() })
+        Match::with(level, Terms { scenery: scenery(level), ..Terms::default() })
     }
 
     /// The level with 5 more ore for the player.
     pub fn easier(level: &Level) -> Match {
-        Match::with(level, Terms { easier: true, races: races(level), ..Terms::default() })
+        Match::with(level, Terms { easier: true, scenery: scenery(level), ..Terms::default() })
     }
 
     pub(crate) fn with(level: &Level, terms: Terms) -> Match {
@@ -260,13 +267,15 @@ impl Match {
         &self.state
     }
 
-    pub(crate) fn races(&self) -> Races {
-        self.terms.races
+    pub(crate) fn scenery(&self) -> Scenery {
+        self.terms.scenery
     }
 
     /// The race of the first rival. Without one the planet is all basalt.
     pub(crate) fn opponent(&self) -> Race {
-        self.rivals.first().map_or(Race::Basalt, |rival| self.terms.races[rival.side as usize])
+        self.rivals
+            .first()
+            .map_or(Race::Basalt, |rival| self.terms.scenery.looks[rival.side as usize].buildings)
     }
 
     /// Who has won. A player without a base gets no turn any more and never comes back: that is a loss, and nobody has

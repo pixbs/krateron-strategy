@@ -6,7 +6,7 @@ use kit::{Picture, Tone, column, key, motion, shape, text};
 use rules::{Cover, Galaxy, Level, Skill, State, Tile, TileId, galaxies, neighbours, planets};
 
 use crate::ball::{self, Ball, Spot};
-use crate::free::{Finger, NEARER, eased, inside, nearer, races};
+use crate::free::{Finger, NEARER, eased, inside, nearer, scenery};
 use crate::match_::{PLAYER, played};
 use crate::near::{self, Near, PUSH};
 use crate::place::{Frame, Go, Main, Place, Row, Shared, places};
@@ -628,14 +628,14 @@ impl Map {
             shared.save.playing.as_ref().filter(|game| {
                 game.level() == level.id && game.winner().is_none() && (!hard || game.is_hard())
             });
-        let (go, state, races) = match left {
-            Some(game) => (Go::Left, game.state(), game.races()),
+        let (go, state, scenery) = match left {
+            Some(game) => (Go::Left, game.state(), game.scenery()),
             None => {
                 let first = played(level, hard);
-                (Go::Play { level: level.id, hard }, &first.first, races(first))
+                (Go::Play { level: level.id, hard }, &first.first, scenery(first))
             }
         };
-        self.leaves = Some(Leaves { go, stage: Some(Stage::of(state, races)), ms: 0. });
+        self.leaves = Some(Leaves { go, stage: Some(Stage::of(state, scenery)), ms: 0. });
     }
 
     fn key(&mut self, key: Key, zones: &Zones, shared: &mut Shared) {
@@ -1215,7 +1215,7 @@ impl Map {
 
 /// The planet as it stands on the map.
 fn stage(world: &World) -> Stage {
-    Stage::of(&world.state, races(world.level))
+    Stage::of(&world.state, scenery(world.level))
 }
 
 /// Pixels from corner to corner: so far day reaches at most.

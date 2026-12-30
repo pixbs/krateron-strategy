@@ -12,7 +12,7 @@ use super::city::seen;
 use super::materials::Stuff;
 use super::mesh::{Maker, Top};
 use super::sphere::{self, Ground, Point2, Point3, add, length, lerp, mul, sides, sub};
-use super::world::{Kind, Race, World};
+use super::world::{Dress, Kind, Race, World};
 use crate::maths::{cos, sin};
 use crate::{Head, Home, Mesh, Only, Point};
 
@@ -135,16 +135,71 @@ pub fn squad(world: &World, id: usize) -> [Feet; 3] {
     })
 }
 
-/// Pixels forward and to the left, and a radius: what of a figure of each race must not be in a wall. His body, then what
-/// he holds.
-const ROOM: [&[(Point2, f64)]; 6] = [
-    &[([0., 0.], 5.4), ([3.2, -7.2], 1.8), ([4.6, 1.], 2.), ([4.6, 5.2], 2.6)],
-    &[([-1.1, 0.], 4.8), ([2.6, 6.2], 2.)],
-    &[([0., 0.], 7.)],
-    &[([-0.5, 0.], 5.4), ([-1., 5.], 2.4), ([3.2, -7.2], 1.8), ([5., 2.2], 4.4)],
-    &[([0., 0.], 4.8), ([5., 7.], 2.4), ([3.2, -7.4], 2.4)],
-    &[([-0.4, 0.], 5.4), ([3.6, -5.4], 2.), ([4., 3.], 2.), ([4.1, 7.4], 2.)],
+/// What the units of a look bring with them.
+pub(super) struct Outfit {
+    /// The faces of a figure.
+    shapes: &'static str,
+    /// How far a gown or a coat flies when he runs.
+    pub trails: f64,
+    /// Without legs: it glides.
+    pub glides: bool,
+    /// His cloth flies in the wind.
+    pub flies: bool,
+    /// From rank 2 on a spear stands over his head.
+    spear: bool,
+    /// Pixels forward and to the left, and a radius: what must not be in a wall. His body, then what he holds.
+    room: &'static [(Point2, f64)],
+}
+
+const PLAIN: Outfit = Outfit { shapes: "", trails: 1., glides: false, flies: false, spear: false, room: &[] };
+
+/// In the order of [`Dress`].
+static OUTFITS: [Outfit; 6] = [
+    Outfit {
+        shapes: include_str!("../../shapes/squads.txt"),
+        spear: true,
+        room: &[([0., 0.], 5.4), ([3.2, -7.2], 1.8), ([4.6, 1.], 2.), ([4.6, 5.2], 2.6)],
+        ..PLAIN
+    },
+    Outfit {
+        shapes: include_str!("../../shapes/shell.txt"),
+        // a gown that flies as far as a coat looks like one more figure
+        trails: 0.25,
+        room: &[([-1.1, 0.], 4.8), ([2.6, 6.2], 2.)],
+        ..PLAIN
+    },
+    Outfit {
+        shapes: include_str!("../../shapes/saucer.txt"),
+        trails: 0.,
+        glides: true,
+        room: &[([0., 0.], 7.)],
+        ..PLAIN
+    },
+    Outfit {
+        shapes: include_str!("../../shapes/keep.txt"),
+        spear: true,
+        room: &[([-0.5, 0.], 5.4), ([-1., 5.], 2.4), ([3.2, -7.2], 1.8), ([5., 2.2], 4.4)],
+        ..PLAIN
+    },
+    Outfit {
+        shapes: include_str!("../../shapes/fortress.txt"),
+        flies: true,
+        room: &[([0., 0.], 4.8), ([5., 7.], 2.4), ([3.2, -7.4], 2.4)],
+        ..PLAIN
+    },
+    Outfit {
+        shapes: include_str!("../../shapes/tether.txt"),
+        room: &[([-0.4, 0.], 5.4), ([3.6, -5.4], 2.), ([4., 3.], 2.), ([4.1, 7.4], 2.)],
+        ..PLAIN
+    },
 ];
+
+impl Dress {
+    pub(super) fn outfit(self) -> &'static Outfit {
+        &OUTFITS[self as usize]
+    }
+}
+
 /// Between the feet of two figures, and from there to the border of the tile.
 const APART: f64 = 3.6;
 const INSIDE: f64 = 1.7;
@@ -187,7 +242,7 @@ pub fn settle(world: &mut World, ground: &Mesh) {
         let mut free = squad(world, id);
         let rock = world.home == Home::Sand && world.sites[id].kind == Kind::Spires;
         for k in 0..free.len() {
-            let room = ROOM[world.sites[id].race as usize];
+            let room = world.sites[id].dress.outfit().room;
             free[k] =
                 nearest(&world.tiles[id].outline, (world.home, rock), &things, room, free[k], &free[..k]);
         }
@@ -304,7 +359,7 @@ fn turned([f, l]: Point2, [c, s]: Point2) -> Point2 {
     [f * c - l * s, f * s + l * c]
 }
 
-/// The clothes of a race.
+/// The faces of a figure, with their corners.
 struct Clothes {
     sides: Vec<Side>,
     corners: Vec<Corner>,
@@ -331,20 +386,12 @@ struct Side {
     fold: f64,
 }
 
-/// In the order of [`Race`].
+/// In the order of [`Dress`].
 static FIGURES: LazyLock<[Clothes; 6]> = LazyLock::new(|| {
-    [
-        include_str!("../../shapes/squads.txt"),
-        include_str!("../../shapes/shell.txt"),
-        include_str!("../../shapes/saucer.txt"),
-        include_str!("../../shapes/keep.txt"),
-        include_str!("../../shapes/fortress.txt"),
-        include_str!("../../shapes/tether.txt"),
-    ]
-    .map(|file| {
+    OUTFITS.each_ref().map(|outfit| {
         let mut corners = Vec::new();
         let mut places = HashMap::new();
-        let sides = file.lines().map(|line| side(line, &mut corners, &mut places)).collect();
+        let sides = outfit.shapes.lines().map(|line| side(line, &mut corners, &mut places)).collect();
         Clothes { sides, corners }
     })
 });
@@ -437,7 +484,7 @@ pub fn squads(world: &World, maker: &mut Maker, stances: &[(usize, u8, [Stance; 
         let ground = world.tiles[*id].ground;
         maker.on(&world.tiles[*id]);
         for (k, (feet, stance)) in squad(world, *id).into_iter().zip(stances).enumerate() {
-            figure(maker, (feet, &ground), (world.sites[*id].race, *rank), stance, k == 0);
+            figure(maker, (feet, &ground), (world.sites[*id].dress, *rank), stance, k == 0);
         }
     }
 }
@@ -445,7 +492,7 @@ pub fn squads(world: &World, maker: &mut Maker, stances: &[(usize, u8, [Stance; 
 pub(super) fn figure(
     maker: &mut Maker,
     (feet, ground): (Feet, &Ground),
-    (race, rank): (Race, u8),
+    (dress, rank): (Dress, u8),
     stance: &Stance,
     leads: bool,
 ) {
@@ -453,7 +500,7 @@ pub(super) fn figure(
         return;
     }
     let rank = rank - u8::from(stance.before);
-    let stance = &stance.worn(race, rank);
+    let stance = &stance.worn(dress.outfit(), rank);
     let [x, y, z] = feet.at;
     let looks = turned(feet.turned, [cos(stance.faces), sin(stance.faces)]);
     let place = |[f, l, up]: Point3| {
@@ -465,7 +512,7 @@ pub(super) fn figure(
     if stance.small >= 1. {
         return;
     }
-    let Clothes { sides, corners } = &FIGURES[race as usize];
+    let Clothes { sides, corners } = &FIGURES[dress as usize];
     let now = |corner: &Corner| match corner.part {
         _ if !corner.ranks[usize::from(rank)] => [0.; 3],
         Part::Cloth => place(stance.cloth(corner.at, corner.follows, wind)),
@@ -496,7 +543,7 @@ pub(super) fn tops(world: &World, id: usize, rank: u8, stances: &[Stance; 3]) ->
     let feet = squad(world, id).map(|feet| feet.at);
     let over = |k: usize, high: f64| [feet[k][0], feet[k][1], feet[k][2] + high];
     let head = |k: usize| over(k, stances[k].neck(NECK * PIXEL[1])[2] + f64::from(Head::RADIUS));
-    let spear = rank > 1 && matches!(world.sites[id].race, Race::Basalt | Race::Keep);
+    let spear = rank > 1 && world.sites[id].dress.outfit().spear;
     [[0, 1, 2].map(head), [0, 1, 2].map(|k| over(k, if spear { SPEAR } else { 0. }))]
 }
 
@@ -507,7 +554,7 @@ mod tests {
 
     #[test]
     fn light_runs_along_the_folds_and_none_blinks() {
-        let cloth = FIGURES[Race::Fortress as usize].sides.iter().filter(|side| side.part == Part::Cloth);
+        let cloth = FIGURES[Dress::Fortress as usize].sides.iter().filter(|side| side.part == Part::Cloth);
         for side in cloth {
             let tone = |picture: u32| {
                 let breeze = Breeze::at(f64::from(picture) / 12., 0.3, 1);

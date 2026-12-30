@@ -7,7 +7,8 @@ use std::f64::consts::TAU;
 use super::chance::hash;
 use super::moving::Move;
 use super::sphere::{Point2, Point3, add, length, lerp, mul, sub};
-use super::world::{Pose, Race, Stand, Unit, World};
+use super::units::Outfit;
+use super::world::{Pose, Stand, Unit, World};
 use crate::State;
 use crate::maths::{cos, sin};
 
@@ -291,18 +292,12 @@ impl Stance {
         }
     }
 
-    /// The same in the clothes of a race.
-    pub(super) fn worn(mut self, race: Race, rank: u8) -> Self {
-        let bare = rank == 1 || race == Race::Saucer;
+    /// The same in these clothes.
+    pub(super) fn worn(mut self, outfit: &Outfit, rank: u8) -> Self {
+        let bare = rank == 1 || outfit.glides;
         self.lunge = if bare { 2.6 } else { 0.5 };
-        // a gown that flies as far as a coat looks like one more figure
-        self.trails = match race {
-            Race::Shell => 0.25,
-            Race::Saucer => 0.,
-            _ => 1.,
-        };
-        // it has no legs: it glides
-        if race == Race::Saucer {
+        self.trails = outfit.trails;
+        if outfit.glides {
             self.floats -= BOB * self.gait.bound;
             (self.gait.part, self.gait.bound) = (0., 0.);
         }
@@ -537,7 +532,7 @@ impl Acts {
                 Act::Done => self.since.get(&id).map(|since| time.min(f64::from(*since) + KNEELS)),
                 _ => Some(time),
             };
-            if windy && world.sites[id].race == Race::Fortress {
+            if windy && world.sites[id].dress.outfit().flies {
                 now.breeze = blows.map_or_else(Breeze::default, |time| Breeze::at(time, squad, figure));
             }
             now.alive(time, squad, figure, unit.rank)

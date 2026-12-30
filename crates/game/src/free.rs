@@ -4,10 +4,11 @@
 use kit::key::{ALONE, Form, Key as Cap, State, Touch};
 use kit::plate::Told;
 use kit::{Picture, Tone, motion, text};
-use planet::Frame as Space;
-use planet::build::world::{Race, Races};
+use planet::build::world::{Looks, Race};
+use planet::{Frame as Space, Home};
 use rules::{Free, Level, Random, planets};
 
+use crate::match_::{PLAYER, Scenery};
 use crate::near;
 use crate::place::{Frame, Go, Main, Place, Row, Shared, places, room};
 use crate::play::hud::Zones;
@@ -67,12 +68,12 @@ enum Did {
     Map,
 }
 
-/// How the sides of a planet look: as its file says. In free play every rival has a race of his own, by the number of
+/// How a planet and its sides look: as its file says. In free play every rival has a race of his own, by the number of
 /// the planet, and red stays basalt.
-pub(crate) fn races(level: &Level) -> Races {
-    let mut races = Races::default();
+pub(crate) fn scenery(level: &Level) -> Scenery {
+    let mut looks = Looks::default();
     for (side, word) in &level.races {
-        races[*side as usize] = Race::named(word).expect("a test reads the races of all planets");
+        looks[*side as usize] = Race::named(word).expect("a test reads the races of all planets").into();
     }
     if Free::of(level.id).is_some() {
         let mut left: Vec<Race> = Race::ALL[1..].iter().map(|(_, race)| *race).collect();
@@ -80,10 +81,10 @@ pub(crate) fn races(level: &Level) -> Races {
         for rival in &level.rivals {
             let race = random.pick(&left);
             left.retain(|other| *other != race);
-            races[rival.side as usize] = race;
+            looks[rival.side as usize] = race.into();
         }
     }
-    races
+    Scenery { looks, home: Home::of(&looks[PLAYER as usize + 1..]) }
 }
 
 pub(crate) struct Setup {
@@ -487,7 +488,7 @@ impl FreePlay {
         let free = self.setup.free;
         self.stage.get_or_insert_with(|| {
             let level = free.level();
-            Stage::of(&level.first, races(&level))
+            Stage::of(&level.first, scenery(&level))
         })
     }
 
@@ -776,7 +777,9 @@ mod tests {
 
     #[test]
     fn every_rival_has_a_race_of_his_own() {
-        let of = |rivals, planet| races(&Free { size: 5, rivals, sharp: 1, planet }.level());
+        let of = |rivals, planet| {
+            scenery(&Free { size: 5, rivals, sharp: 1, planet }.level()).looks.map(|look| look.buildings)
+        };
         assert_eq!(of(3, 471), of(3, 471));
         let mut seen = Vec::new();
         for planet in 0..30 {
@@ -794,10 +797,13 @@ mod tests {
         let text =
             "level 1\nplanet 2\nland 0-9\nred 0\nblue 9\nbase 0 9\nrace blue saucer\nhard race blue keep";
         let level = rules::read_levels(text).unwrap().remove(0);
-        let blue = |level: &Level| races(level)[rules::Side::Blue as usize];
-        assert_eq!((blue(&level), blue(level.hard.as_ref().unwrap())), (Race::Saucer, Race::Keep));
+        let blue = |level: &Level| scenery(level).looks[rules::Side::Blue as usize];
+        assert_eq!(
+            (blue(&level), blue(level.hard.as_ref().unwrap())),
+            (Race::Saucer.into(), Race::Keep.into())
+        );
         planets().iter().flat_map(|level| [Some(level), level.hard.as_deref()]).flatten().for_each(|level| {
-            races(level);
+            scenery(level);
         });
     }
 
