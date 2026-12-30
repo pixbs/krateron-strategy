@@ -6,13 +6,18 @@
 #   drill           бур                  ore             руда
 #   tower           башня                energy          энергия
 #   high tower      высокая башня        skill           навык. Learn: изучить
-#   spires          скалы. Clear: снести coin            монета
+#   spires          шпили. Clear: снести coin            монета
 #   realm, land     твоя земля           turn, move      ход, ходить
 #   tile            клетка               goes dark       гаснет
 #   side            красные, жёлтые, зелёные, синие      rival     соперник
 #   raise           повысить (a unit), надстроить (a tower)
 #   take            взять, брать         cut off         отрезать
 #   planet that is won   пройти          hard            сложно
+#   sharp           хитрость             harvest         добыча
+#   again           ещё раз (the planet), ещё ход (the skill)
+#   eat, feed       ест, кормит: the pictures of the game stay
+#
+# Names: Кольцо, Капюшон, Машина, Чиновник, Дама, Комендант. The galaxies are the rocks: ru-story.txt.
 #
 # The player is «ты» and has no past tense that tells a man from a woman. Keys are infinitives.
 
@@ -32,7 +37,7 @@ whose.green: зелёные
 whose.blue: синие
 
 thing.land: земля
-thing.spires: скалы
+thing.spires: шпили
 thing.base: база
 thing.panels: панели
 thing.drill: бур
@@ -58,14 +63,14 @@ key.language: Язык
 key.guide: Справка
 key.title: Krateron
 key.play: Играть
-key.free: Своя игра
+key.free: Свободная игра
 key.galaxies: Галактики
 key.page-before: Раньше
 key.next-page: Дальше
 key.find: Найти
 key.size: Размер
 key.rivals: Сопер~ники
-key.sharp: Сила
+key.sharp: Хитрость
 key.new: Новая
 key.unit: Отряд
 key.rank-up: Повысить
@@ -144,7 +149,7 @@ name.theirs: {side}: {thing}
 
 # After «берёт».
 takes.land: землю
-takes.spires: скалы
+takes.spires: шпили
 takes.panels: панели
 takes.rank-1: ранг 1
 takes.drills: буры
@@ -182,7 +187,7 @@ yours.far: Твои слишком далеко.
 water.name: Вода
 water.text: Здесь никто не ходит.
 water.crossing: Брод ведёт через одну клетку.
-spires.name: Скалы
+spires.name: Шпили
 spires.text: Ничего не дают и растут. Войди, чтобы снести их.
 land.name: Пустая земля
 land.gives: Даёт 1 энергию за ход.
@@ -191,7 +196,7 @@ land.tower: Башня охраняет землю рядом с собой.
 
 base.gives-both: Даёт 1 руду и 1 энергию за ход.
 base.gives-ore: Даёт 1 руду за ход.
-base.seat: Главное место твоей земли.
+base.seat: Сердце твоей земли.
 base.units: Отсюда выходят отряды.
 base.new-unit: На твоей земле новый отряд ещё может ходить. На чужой он уже сходил.
 panels.text: Дают 2 энергии за ход.
@@ -361,7 +366,7 @@ lesson.panels: Дают 2 энергии за ход. Построй их на �
 lesson.drill: Делает из 3 энергии 2 руды за ход. Построй его на пустой земле.
 lesson.tower: Не пускает ранги 1 и 2 сюда и рядом.
 lesson.high-tower: Надстрой башню. Она не пускает никого и ест 3 энергии за ход.
-lesson.harvest: За скалы дают 2 руды. Отправь туда отряд.
+lesson.harvest: За шпили дают 2 руды. Отправь туда отряд.
 lesson.crossing: Отряды шагают через одну клетку воды. Попробуй на тот берег.
 lesson.again: Отряд уже сходил, но за 3 энергии пойдёт ещё раз.
 lesson.deep-drill: Твои буры дают 3 руды вместо 2. Закончи ход.
@@ -384,7 +389,7 @@ skill-text.panels: Построй панели. Они дают 2 энергии
 skill-text.crossing: Отряды шагают через одну клетку воды.
 skill-text.again: Отряд ходит ещё раз за 3 энергии.
 skill-text.drill: Построй бур. Он делает из 3 энергии 2 руды.
-skill-text.harvest: За снесённые скалы дают 2 руды.
+skill-text.harvest: За снесённые шпили дают 2 руды.
 skill-text.deep-drill: Каждый бур даёт 3 руды вместо 2.
 skill-text.tower: Не пускает ранги 1 и 2 к себе и на клетки рядом.
 skill-text.high-tower: Надстрой башню. Не пустит никого, пока есть энергия.
@@ -393,14 +398,14 @@ skill.you-have: У тебя {ore}.
 skill.learn-first: Сначала изучи: {skill}.
 skill.win-planet: Награда за планету «{planet}».
 
-gift.free: Своя игра
+gift.free: Свободная игра
 gift.size-6: Размер 6
 gift.rivals-3: 3 соперника
-gift.sharp: Сила
+gift.sharp: Хитрость
 gift-text.free: Планеты без имени.
-gift-text.size-6: Размер 6 в своей игре.
-gift-text.rivals-3: Третий соперник в своей игре.
-gift-text.sharp: Самые сильные соперники в своей игре.
+gift-text.size-6: Размер 6 в свободной игре.
+gift-text.rivals-3: Третий соперник в свободной игре.
+gift-text.sharp: Самые хитрые соперники в свободной игре.
 
 # THE END. «Сад за тобой»: the planet is yours, whatever its name is.
 end.name: {planet}:|{side}
@@ -475,7 +480,7 @@ free.planet: Планета {number}
 free.number: Под этим номером всегда эта планета.
 free.size: Сначала её размер.
 free.rivals: Теперь сколько соперников.
-free.sharp: Теперь их сила.
+free.sharp: Теперь их хитрость.
 free.digits: Теперь любые четыре цифры.
 
 # THE GUIDE
@@ -502,9 +507,9 @@ guide.win: Держи землю до черты, обычно 3 хода, ил�
 who.ring: Кольцо
 who.hood: Капюшон
 who.machine: Машина
-who.officer: Дежурный
-who.ticket: Дежурный
-who.lady: Леди
+who.officer: Чиновник
+who.ticket: Чиновник
+who.lady: Дама
 who.commander: Комендант
 
 # SCREEN READER
@@ -578,7 +583,7 @@ said.page-before: Предыдущая страница
 said.next-page: Следующая страница
 said.size: Размер {size}
 said.rivals: Соперники {rivals}
-said.sharp: Сила {sharp}
+said.sharp: Хитрость {sharp}
 said.number: Номер {number}
 
 # The web page.

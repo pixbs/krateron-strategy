@@ -13,6 +13,11 @@
 #   goes dark    гасне                learn     вивчити
 #   win a match  виграти, перемога    win a planet   здобути
 #   raise a unit підвищити            raise a tower  надбудувати
+#   sharp        хитрість             harvest        видобуток: stone, not crops
+#   again        ще раз (the planet), ще хід (the skill)
+#   eat, feed    їсть, годує (units), живить (drills): the pictures of the game stay
+#
+# Names: Кільце, Каптур, Машина, Чиновник, Пані, Комендант. The galaxies are the rocks: uk-story.txt.
 #
 # The player is ти and has no gender: no verb in the past, no `сам`. The sides are teams: Сині, Жовті, Зелені.
 # The apostrophe is ’, quotes are « ». Between "рангом" and its number stands a blank that never breaks.
@@ -66,7 +71,7 @@ key.next-page: Далі
 key.find: Знайти
 key.size: Розмір
 key.rivals: Супер~ники
-key.sharp: Сила
+key.sharp: Хитрість
 key.new: Інша
 key.unit: Загін
 key.rank-up: Підвищити
@@ -269,7 +274,7 @@ goal.take-all side=blue: Забери в синіх усі клітинки.
 goal.take-all-others: Забери в суперників усі клітинки.
 goal.left: Лишилося {tiles}.
 
-# What was lost: "1 загін та 2 клітинки. Винен синій ранг 2." Not "Забрав синій ранг 2": that also means somebody took it.
+# What was lost: "1 загін та 2 клітинки. Це зробив синій ранг 2." Not "Забрав синій ранг 2": that also means somebody took it.
 lost.name: Втрати
 lost.all: {list}.
 lost.units units=one: {units} загін
@@ -281,21 +286,21 @@ lost.tiles: {tiles} клітинок
 lost.bases bases=one: {bases} база
 lost.bases bases=few: {bases} бази
 lost.bases: {bases} баз
-lost.took: Винні {side}, ранг {rank}.
-lost.took side=yellow: Винен жовтий ранг {rank}.
-lost.took side=green: Винен зелений ранг {rank}.
-lost.took side=blue: Винен синій ранг {rank}.
+lost.took: Це зробили {side}, ранг {rank}.
+lost.took side=yellow: Це зробив жовтий ранг {rank}.
+lost.took side=green: Це зробив зелений ранг {rank}.
+lost.took side=blue: Це зробив синій ранг {rank}.
 # The first is blue before green before yellow, the second is the same or comes after it.
-lost.took-two: {side}, ранг {rank}, і {other}, ранг {other_rank}: це вони винні.
-lost.took-two side=blue other=blue: Винні сині ранги {rank} і {other_rank}.
-lost.took-two side=blue other=green: Винні синій ранг {rank} і зелений ранг {other_rank}.
-lost.took-two side=blue other=yellow: Винні синій ранг {rank} і жовтий ранг {other_rank}.
-lost.took-two side=green other=green: Винні зелені ранги {rank} і {other_rank}.
-lost.took-two side=green other=yellow: Винні зелений ранг {rank} і жовтий ранг {other_rank}.
-lost.took-two side=yellow other=yellow: Винні жовті ранги {rank} і {other_rank}.
-lost.took-many units=one: Винен {units} загін.
-lost.took-many units=few: Винні {units} загони.
-lost.took-many: Винні {units} загонів.
+lost.took-two: Це зробили {side}, ранг {rank}, і {other}, ранг {other_rank}.
+lost.took-two side=blue other=blue: Це зробили сині ранги {rank} і {other_rank}.
+lost.took-two side=blue other=green: Це зробили синій ранг {rank} і зелений ранг {other_rank}.
+lost.took-two side=blue other=yellow: Це зробили синій ранг {rank} і жовтий ранг {other_rank}.
+lost.took-two side=green other=green: Це зробили зелені ранги {rank} і {other_rank}.
+lost.took-two side=green other=yellow: Це зробили зелений ранг {rank} і жовтий ранг {other_rank}.
+lost.took-two side=yellow other=yellow: Це зробили жовті ранги {rank} і {other_rank}.
+lost.took-many units=one: Це зробив {units} загін.
+lost.took-many units=few: Це зробили {units} загони.
+lost.took-many: Це зробили {units} загонів.
 lost.cut: Землю відрізали {side}, ранг {rank}, а для бази не було місця.
 lost.cut side=yellow: Землю відрізав жовтий ранг {rank}, а для бази не було місця.
 lost.cut side=green: Землю відрізав зелений ранг {rank}, а для бази не було місця.
@@ -386,7 +391,7 @@ skill.panels: Панелі
 skill.crossing: Брід
 skill.again: Ще хід
 skill.drill: Бур
-skill.harvest: Жнива
+skill.harvest: Видо~буток
 skill.deep-drill: Глибокий бур
 skill.tower: Вежа
 skill.high-tower: Висока вежа
@@ -408,11 +413,11 @@ skill.win-planet: Дасть планета «{planet}».
 gift.free: Вільна гра
 gift.size-6: Розмір 6
 gift.rivals-3: 3 суперники
-gift.sharp: Сила
+gift.sharp: Хитрість
 gift-text.free: Планети без назви.
 gift-text.size-6: Розмір 6 у вільній грі.
 gift-text.rivals-3: Третій суперник у вільній грі.
-gift-text.sharp: Найсильніші суперники у вільній грі.
+gift-text.sharp: Найхитріші суперники у вільній грі.
 
 # THE END
 end.name: {planet}:|виграли {side}
@@ -484,7 +489,7 @@ free.planet: Планета {number}
 free.number: Під цим номером завжди ця планета.
 free.size: Спершу її розмір.
 free.rivals: Потім скільки суперників.
-free.sharp: Потім яка в них сила.
+free.sharp: Потім які вони хитрі.
 free.digits: Потім будь-які чотири цифри.
 
 # THE GUIDE
@@ -508,11 +513,11 @@ guide.towers: Вежа стереже свою клітинку й твої по
 guide.win: Тримай землю до позначки, зазвичай 3 ходи, або забери в суперників усі бази. Тоді вигравай або грай далі. Поразка, якщо це вдасться супернику або в тебе не лишиться бази.
 
 # WHO SPEAKS. Обруч, Каптур, the officer and the commander are he, the machine and the lady she.
-who.ring: Обруч
+who.ring: Кільце
 who.hood: Каптур
 who.machine: Машина
-who.officer: Черговий
-who.ticket: Черговий
+who.officer: Чиновник
+who.ticket: Чиновник
 who.lady: Пані
 who.commander: Комендант
 
@@ -584,7 +589,7 @@ said.page-before: Попередня сторінка
 said.next-page: Наступна сторінка
 said.size: Розмір {size}
 said.rivals: Суперники {rivals}
-said.sharp: Сила {sharp}
+said.sharp: Хитрість {sharp}
 said.number: Номер {number}
 
 page.name: Krateron
