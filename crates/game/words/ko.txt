@@ -100,6 +100,19 @@ key.settings: 설정
 settings.picture: 소리와 화면
 settings.words: 말과 글
 settings.about: 정보
+settings.game: 게임
+key.anew: 새로 시작
+key.yes: 예
+key.hold: 길게 누르기
+anew.name: 게임을 새로 시작할까?
+anew.gone: 영영 사라진다: {all}.
+anew.planets: 별 {planets}개
+anew.coins: 코인 {coins}개
+anew.skills: 기술 {skills}개
+anew.match: {planet}에서 하던 게임
+anew.hold: 3초 동안 꾹 누르기
+anew.then: 모든 것이 처음 켰을 때로 돌아간다. 되돌릴 수 없다.
+anew.sure: 정말 새로 시작할까?
 language.name: 한국어
 language.system: 시스템 언어
 

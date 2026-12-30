@@ -114,6 +114,21 @@ key.settings: Opzioni
 settings.picture: Suono e immagine
 settings.words: Testi
 settings.about: Info
+settings.game: Gioco
+key.anew: Riparti da zero
+key.yes: Sì
+key.hold: Tieni premuto
+anew.name: Ripartire da zero?
+anew.gone: Perdi per sempre: {all}.
+anew.planets planets=one: {planets} pianeta
+anew.planets: {planets} pianeti
+anew.coins coins=one: {coins} moneta
+anew.coins: {coins} monete
+anew.skills: {skills} abilità
+anew.match: la partita su {planet}
+anew.hold: Tieni premuto 3 secondi
+anew.then: Tutto torna come al primo avvio. Non si può annullare.
+anew.sure: Davvero?
 language.name: Italiano
 language.system: Lingua di sistema
 

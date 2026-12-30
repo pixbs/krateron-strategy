@@ -11,7 +11,7 @@ use crate::match_::Match;
 use crate::play::hud::Zones;
 use crate::play::stage::Room;
 use crate::save::Save;
-use crate::{Control, Input, Output, Screen, free, guide, languages, map, play, settings, title};
+use crate::{Control, Input, Output, Screen, anew, free, guide, languages, map, play, settings, title};
 
 /// One place: it takes touches, draws itself and says where to go next.
 pub(crate) trait Place {
@@ -106,6 +106,14 @@ impl Shared {
         self.levels.extend(free.map(Free::level));
     }
 
+    /// As on the first start, but for the settings.
+    pub fn anew(&mut self) {
+        self.save.anew();
+        self.output.save = Some(self.save.to_string());
+        self.set_free(None);
+        self.last = None;
+    }
+
     /// The free planet behind the campaign.
     pub fn free(&self) -> Option<Free> {
         self.levels.last().and_then(|level| Free::of(level.id))
@@ -155,6 +163,8 @@ pub(crate) enum Go {
     Settings,
     /// The list of languages. The settings wait as they are.
     Languages,
+    /// The questions before the game starts anew. The settings wait as they are.
+    Anew,
     /// To the place that waits, the last one first.
     Back,
 }
@@ -174,6 +184,7 @@ pub(crate) fn open(go: Go, shared: &Shared) -> Box<dyn Place> {
         Go::Guide(thing) => Box::new(guide::Guide::at(thing)),
         Go::Settings => Box::new(settings::Page::default()),
         Go::Languages => Box::new(languages::Languages::default()),
+        Go::Anew => Box::new(anew::Page::new(shared)),
     }
 }
 

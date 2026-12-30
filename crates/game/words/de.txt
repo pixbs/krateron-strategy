@@ -111,6 +111,22 @@ key.settings: Optionen
 settings.picture: Ton und Bild
 settings.words: Worte
 settings.about: Über
+settings.game: Spiel
+key.anew: Neu beginnen
+key.yes: Ja
+key.hold: Halten
+anew.name: Das Spiel neu beginnen?
+anew.gone: Für immer weg: {all}.
+anew.planets planets=one: {planets} Planet
+anew.planets: {planets} Planeten
+anew.coins coins=one: {coins} Münze
+anew.coins: {coins} Münzen
+anew.skills skills=one: {skills} Technik
+anew.skills: {skills} Techniken
+anew.match: die Partie auf {planet}
+anew.hold: 3 Sekunden halten
+anew.then: Danach ist alles wie beim ersten Start. Es gibt kein Zurück.
+anew.sure: Ganz sicher?
 language.name: Deutsch
 language.system: Systemsprache
 

@@ -2,6 +2,7 @@
 //! sounds and a text to keep. The web page, the phone apps, the tests and `cargo x look` are all
 //! such shells, so what works in one works in all.
 
+mod anew;
 mod ball;
 mod controls;
 #[cfg(test)]
@@ -81,6 +82,8 @@ pub enum Input {
         notches: f32,
     },
     Key(Key),
+    /// The key of [`Key::Accept`] is let go, or the keyboard has left the game.
+    KeyUp,
     /// The control with this place in [`Game::controls`] is pressed, by its name and not by a finger.
     Control(usize),
     /// The system asks for less motion.
@@ -138,7 +141,7 @@ pub struct Output {
 pub struct Game {
     shared: Shared,
     place: Box<dyn Place>,
-    /// Where the guide, the settings or the list of languages were opened, as long as they are: the last one on top.
+    /// Where the guide, the settings, the list of languages or the new start were opened, as long as they are: the last one on top.
     waits: Vec<Box<dyn Place>>,
     picture: Picture,
     /// Pictures that had a sound.
@@ -250,7 +253,7 @@ impl Game {
             Go::Play { level, .. } => Some(level),
             _ => self.shared.save.playing.as_ref().map(|game| game.level()).or(self.shared.last),
         };
-        let over = matches!(go, Go::Guide(_) | Go::Settings | Go::Languages);
+        let over = matches!(go, Go::Guide(_) | Go::Settings | Go::Languages | Go::Anew);
         let waits = self.waits.pop_if(|_| go == Go::Back);
         self.in_match = match go {
             Go::Play { .. } | Go::Left => true,

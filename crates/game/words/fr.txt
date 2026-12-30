@@ -116,6 +116,22 @@ key.settings: Réglages
 settings.picture: Son et image
 settings.words: Textes
 settings.about: À propos
+settings.game: Jeu
+key.anew: Repartir de zéro
+key.yes: Oui
+key.hold: Maintenir
+anew.name: Repartir de zéro ?
+anew.gone: Perdu pour toujours : {all}.
+anew.planets planets=one: {planets} planète
+anew.planets: {planets} planètes
+anew.coins coins=one: {coins} pièce
+anew.coins: {coins} pièces
+anew.skills skills=one: {skills} talent
+anew.skills: {skills} talents
+anew.match: la partie sur {planet}
+anew.hold: Maintiens appuyé 3 secondes
+anew.then: Tout redevient comme au premier lancement. C’est irréversible.
+anew.sure: Vraiment ?
 language.name: Français
 language.system: Langue du système
 

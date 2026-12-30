@@ -100,10 +100,15 @@ canvas.addEventListener('keydown', (event) => {
   const key = held && letter === 'z' ? 6 : KEYS[event.key] ?? (held || event.altKey ? undefined : LETTERS[letter])
   if (key === undefined || (event.key === 'Tab' && event.shiftKey)) return
   event.preventDefault()
+  // Enter that is held down counts once: it can be the key that has to be held.
+  if (event.repeat && event.key === 'Enter') return
   game.key(key)
   leave()
   wake()
 })
+const free = () => { game.key_up(); wake() }
+canvas.addEventListener('keyup', (event) => { if (event.key === 'Enter') free() })
+canvas.addEventListener('blur', free)
 
 const calm = matchMedia('(prefers-reduced-motion: reduce)'), slow = () => { game.still(calm.matches); wake() }
 calm.addEventListener('change', slow)
