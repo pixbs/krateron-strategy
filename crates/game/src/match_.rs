@@ -1,7 +1,7 @@
 //! One match: whose turn, undo, rivals, what the screen asks at every moment. Draws nothing.
 
 use std::cell::OnceCell;
-use std::collections::VecDeque;
+use std::collections::{BTreeSet, VecDeque};
 
 use planet::Home;
 use planet::build::world::{Look, Looks, Race};
@@ -170,6 +170,7 @@ pub(crate) fn begin(shared: &mut Shared, number: u32, hard: bool, easier: bool) 
         scenery.home = shared.save.home;
     }
     shared.save.playing = Some(Match::with(level, Terms { hard, easier, found, scenery }));
+    shared.save.told = Some(BTreeSet::new());
     shared.output.save = Some(shared.save.to_string());
     true
 }

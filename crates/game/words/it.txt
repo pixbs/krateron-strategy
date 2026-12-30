@@ -87,6 +87,9 @@ key.motion: Effetti
 key.speed-1: Ritmo 1
 key.speed-2: Ritmo 2
 key.speed-3: Ritmo 3
+key.talks: Dialoghi
+said.talks-once: Dialoghi: una volta
+said.talks-every: Dialoghi: a ogni visita
 key.privacy: Privacy
 pause.privacy: Informativa sulla privacy
 key.settings: Opzioni

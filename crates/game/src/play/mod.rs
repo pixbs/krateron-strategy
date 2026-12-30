@@ -246,7 +246,7 @@ impl Play {
         };
         shared.save.said = None;
         self.teach.goes_on(offered);
-        self.teach.right(&mut shared.save.heard, command);
+        self.teach.right(&mut shared.save.heard, &mut shared.save.told, command);
         self.lessons.end(&mut shared.save.heard, done);
         self.fled = fled(command, &events);
         let mut sounds = self.ear.hear(&events);
