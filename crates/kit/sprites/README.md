@@ -22,6 +22,7 @@ nwwwwwn
 | File | What | Made by |
 |---|---|---|
 | `letters.txt` | the rules: `docs/letters.md`. ASCII, and what German, French, Spanish, Portuguese, Italian, Polish, Turkish and Indonesian need. In the order of their code points. The name is the letter itself, the blank is `space`. All 13 high: 2 rows for the dots of capitals, 9 for a capital, 2 below the line. 1 pixel between letters | hand |
+| `pairs.txt` | which letters stand closer: a table for `small`, one for `big`. A line is `letters what-follows pixels`, no sprites. The rules: `docs/letters.md` | hand |
 | `signs.txt` | signs of the interface | hand |
 | `letters-big.txt`, `signs-big.txt` | the same twice as large, stairs of 1 pixel. 26 high, 2 pixels between letters | `sprites.mjs`. Big letters named in its `BY_HAND`: hand, a run leaves them |
 | `tiles.txt` | tops of tiles, 52 wide, from the approved tiles | `sprites.mjs` |
