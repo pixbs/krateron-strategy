@@ -29,8 +29,10 @@ pub(crate) type Scene = (&'static str, fn() -> Box<dyn Place>);
 const PARTS: &[Scene] = &[
     ("palette", || Box::new(Still(palette))),
     ("letters", || Box::new(Still(letters))),
+    ("letters-big", || Box::new(Still(letters_big))),
     ("letters-lines", || Box::new(Still(letters_lines))),
     ("signs", || Box::new(Still(flat_signs))),
+    ("signs-tones", || Box::new(Still(signs_tones))),
     ("keys", || Box::new(Still(keys))),
     ("store", || Box::new(Still(stores))),
     ("motion", || Box::new(Still(moments))),
@@ -350,17 +352,40 @@ fn palette(picture: &mut Picture) {
     }
 }
 
+/// One for each language, with the letters only it has.
+const SENTENCES: [&str; 9] = [
+    "Hold 60% of the land. Three turns.",
+    "„Überall Eis“, sagt Änne, „und Öl für größere Häuser.“",
+    "« Ça gêne Noël, le maître naïf : où est l’île brûlée ? » À l’œuvre…",
+    "¿Quién guardó aquí el carbón? ¡Mañana habrá más!",
+    "Às três, você verá: a nação não põe só um avô à prova.",
+    "Perché la città è più giù? Così può andare lì.",
+    "„Pchnąć w tę łódź jeża lub ośm skrzyń fig” – to żart.",
+    "“Işık İzmir’de söndü,” dedi üşüyen çoban, ağır ağır.",
+    "Kota ini jatuh dalam tiga giliran. Jaga wilayahmu!",
+];
+
+/// All letters of the small size, then a sentence in each language.
 fn letters(picture: &mut Picture) {
-    let middle = picture.width as i32 / 2;
-    text::centred(picture, "Huasca", middle, 8, true, Tone::Night);
-    let mut y = 34;
-    let (first, second) = text::broken("Hold 60% of the land. Three turns.", 150, false);
-    for line in [Some(first), second].into_iter().flatten() {
-        text::centred(picture, line, middle, y, false, Tone::Night);
-        y += text::line_height(false);
+    let mut y = rows(picture, Sheet::Letters, 1, 2) + 6;
+    for text in SENTENCES {
+        let room = picture.width as i32 - 8;
+        y += text::words(picture, text, 4, y, room, Tone::Night) * text::line_height(false) + 3;
     }
-    for (sheet, gap) in [(Sheet::Letters, 1), (Sheet::LettersBig, 2), (Sheet::Signs, 4), (Sheet::SignsBig, 6)]
-    {
+}
+
+/// All letters of the big size, then a word or two from each language.
+fn letters_big(picture: &mut Picture) {
+    const WORDS: &str = "Größe naïf maître ¿año? nação città łódź Żółć İzmir ağır kota";
+    let y = rows(picture, Sheet::LettersBig, 2, 2) + 10;
+    let words = text::split(WORDS, picture.width as i32 - 8, true);
+    text::first(picture, &words, usize::MAX, [4, y, 30], true, Tone::Night);
+}
+
+/// The signs of several tones in both sizes, then in every look.
+fn signs_tones(picture: &mut Picture) {
+    let mut y = 8;
+    for (sheet, gap) in [(Sheet::Signs, 4), (Sheet::SignsBig, 6)] {
         y = rows(picture, sheet, gap, y) + 8;
     }
     looks(picture, y);
