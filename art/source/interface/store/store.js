@@ -46,71 +46,74 @@ const sideKey = (x, y, sign, word) => { const r = L.up ? 19 : 15; hexa(x, y, r, 
 const next = word => { if (!word) return; const x = L.up ? L.w / 2 : L.w - 54, wy = L.up ? L.h - 48 : L.h - 36, r = L.up ? 14 : 11; spark(Math.round(x), wy - 4 - r, r, W); sayRim(word, x, wy, W, L.up, .5) }
 const back = (word = 'Back', sign = 'back') => L.up ? sideKey(34, L.h - 62, sign, word) : sideKey(L.w - 54, L.h - 106, sign, word)
 const price = (n, x, y, c) => { const q = icon('coin-flat', false), w = wide(n) + 3 + q.w; say(n, x - w / 2, y, c); sprite(q, x - w / 2 + wide(n) + 3, y - 1, {ink: c}) }
-/** A house of a race looks out of a hexagon. Not won yet: nobody knows it. */
-const house = (S_, race, x, y, r, chosen) => { if (!race.open) { hexa(x, y, r, N, S); mark('guide', x, y, false, {ink: ICE}) } else { const pic = S_.house(race.look); hexa(x, y, r, through(pic, pic.at[0], pic.at[1] - 5, x, y), chosen ? W : ICE) } }
-/** What can be bought looks out of a hexagon too, its word and its price below it. */
-const thing = (S_, m, k, x, y, chosen) => {
-  const skins = m.race.kinds[k], s = chosen ? m.skin : Math.max(0, skins.findIndex(t => t.state === 'use')), t = skins[s], r = chosen ? 33 : 29, [id, word, sign] = KINDS[k], open = m.race.open, home = S_.home
-  if (!open) { hexa(x, y, r, N, S); mark(sign, x, y, true, {ink: ICE}) } else if (id === 'planet') { const pic = S_.small(HOMES[m.race.look]), d = discOf(pic); hexa(x, y, r, N, chosen ? W : ICE); paste(pic, x - d.cx, y - d.cy) } else { const pic = id === 'units' ? S_.squad(m.race.look, home) : S_.near(m.race.look, home), [u, v] = id === 'units' ? pic.ring[4 + s % 2] : pic.at; hexa(x, y, r, through(pic, u, v - (id === 'units' ? 9 : 7), x, y), chosen ? W : ICE) }
-  let ty = y + (chosen ? r - 4 : r) + 6; if (skins.length > 1) skins.forEach((q, i) => rect(x - skins.length * 3 + 1 + i * 6, ty + 4, 4, 4, i === s ? W : S)); if (m.race.kinds.some(q => q.length > 1)) ty += 13
-  sayRim(word, x, ty, open ? W : ICE, false, .5)
-  if (t.state === 'sale') price(t.price, x, ty + 14, open && t.price <= m.coins ? W : ICE); else sayRim(t.state === 'use' ? 'In use' : 'Yours', x, ty + 14, t.state === 'use' ? W : ICE, false, .5)
+/** A house of a race looks out of a hexagon, its galaxy stands below. Not won yet: nobody knows it. */
+const house = (S_, race, x, y, r, chosen, below = '') => {
+  if (!race.open) { hexa(x, y, r, N, S); mark('guide', x, y, false, {ink: ICE}) } else { const pic = S_.house(race.look); hexa(x, y, r, through(pic, pic.at[0], pic.at[1] - 5, x, y), chosen ? W : ICE) }
+  sayRim(race.name, x, y + r + 6, race.open ? W : ICE, false, .5); if (below) sayRim(below, x, y + r + 19, ICE, false, .5)
 }
-/** One short line, only when there is something to say. */
+const SIGNS = [['key-rank-1', 'key-rank-2', 'key-rank-3'], ['base', 'tower', 'high-tower'], ['free']]
+/** What can be bought: the hexagon of the match, with sign, word and price in it. In use: snow. Not won yet: night. */
+const thing = (m, k, s, x, y, r) => {
+  const t = m.race.kinds[k][s], chosen = k === m.kind && s === m.skin, open = m.race.open, used = t.state === 'use', ink = !open ? ICE : used ? N : W
+  hexa(x, y, r + (chosen ? 4 : 0), !open ? N : used ? W : S, chosen ? W : open ? ICE : S)
+  mark(SIGNS[k][s], x, y - 14, false, {ink}); say(KINDS[k][1], x, y - 4, ink, false, .5)
+  if (t.state === 'sale') price(t.price, x, y + 10, open && t.price <= m.coins ? ink : ICE); else say(used ? 'In use' : 'Yours', x, y + 10, used ? N : ICE, false, .5)
+}
+/** All things of one race as a comb. x: its middle upright, its left edge lying. Gives its lower edge. */
+const things = (m, x, y) => {
+  const all = m.race.kinds.flatMap((skins, k) => skins.map((_, s) => [k, s])), up = L.up, r = 31, w = Math.round(r * 1.732), gx = w + (up ? 8 : 4), gy = Math.round(r * 1.5) + (up ? 7 : 5), per = up ? Math.min(4, all.length) : 3, rows = []
+  for (let i = 0; i < all.length;) { const many = Math.min(all.length - i, rows.length % 2 ? per - 1 : per); rows.push(all.slice(i, i + many)); i += many }
+  const keys = rows.flatMap((list, j) => list.map(([k, s], n) => [k, s, Math.round(up ? x + (n - (list.length - 1) / 2) * gx : x + w / 2 + (j % 2 ? gx / 2 : 0) + n * gx), y + r + j * gy]))
+  for (const on of [false, true]) for (const [k, s, u, v] of keys) if ((k === m.kind && s === m.skin) === on) thing(m, k, s, u, v, r)
+  return y + 2 * r + (rows.length - 1) * gy
+}
+/** One short line where the star would stand, only when there is no next step. */
 const why = m => !m.race.open ? 'Win ' + m.race.name : m.dear ? `${m.thing.price - m.coins} coin${m.thing.price - m.coins > 1 ? 's' : ''} short` : ''
 const step = m => !m.race.open || m.dear || m.thing.state === 'use' ? '' : m.thing.state === 'own' ? 'Use' : 'Buy'
-const things = (S_, m, xs, y) => m.race.kinds.forEach((_, k) => thing(S_, m, k, xs[k], y, k === m.kind))
+const end = m => { next(step(m)); const s = why(m); if (s) sayRim(s, L.up ? L.w / 2 : L.w - 54, L.up ? L.h - 43 : L.h - 36, W, false, .5) }
 /** Every tone of the interface becomes that of the planet one stands at. */
 const tinted = base => { for (let i = 0; i < P.t.length; i++) if (P.t[i] < 12) P.t[i] += base }
+const mine = race => race.kinds.flat().filter(t => t.state !== 'sale').length
 
 // ---------------------------------------------------------------- 1: the fitting room
 const way1 = (S_, m) => {
   space(); const up = L.up, pl = S_.own(up), {cx, cy, R} = discOf(pl); paste(pl, 0, 0)
   const RW = R + (up ? 31 : 29), gap = up ? .5 : .46
-  m.races.forEach((race, i) => { const d = i - m.at, a = d * gap; if (Math.abs(a) > 1.1) return; const x = Math.round(cx + RW * (up ? Math.sin(a) : Math.cos(a))), y = Math.round(cy + RW * (up ? Math.cos(a) : Math.sin(a))), r = d ? 19 : 24; house(S_, race, x, y, r, !d); if (race.used) { const [u, v] = up ? [x, y + r + 5] : [x + r + 4, y]; rect(u - 1, v - 1, 3, 3, W) } })
-  head(m)
-  if (up) { const ny = cy + RW + 35; say(m.race.name, cx, ny, W, true, .5); const ty = ny + 18 + 14 + 33; things(S_, m, [52, 130, 208], ty); sayRim(why(m), L.w / 2, L.h - 96, W, false, .5) }
-  else { const x0 = cx + RW + 36; say(m.race.name, x0, 30, W, true, 0); things(S_, m, [x0 + 30, x0 + 92, x0 + 154], 100); sayRim(why(m), x0, 186, W, false, 0) }
-  back(); next(step(m))
+  m.races.forEach((race, i) => { const d = i - m.at, a = d * gap; if (Math.abs(a) > 1.1) return; const x = Math.round(cx + RW * (up ? Math.sin(a) : Math.cos(a))), y = Math.round(cy + RW * (up ? Math.cos(a) : Math.sin(a))), r = d ? 19 : 24; house(S_, race, x, y, r, !d); if (race.used) rect(x - 1, y - r - 6, 3, 3, W) })
+  head(m); things(m, up ? cx : cx + RW + 36, up ? cy + RW + 24 + 24 : 12); back(); end(m)
 }
 
 // ---------------------------------------------------------------- 2: the journey
-const SKY = [[.5, 1], [.5, .8], [.1, .86], [.12, .62], [.9, .84], [.88, .6], [.5, .56], [.1, .36], [.5, .33], [.9, .36], [.14, .1], [.52, .1], [.9, .12]]
+const SKY = [[.5, 1], [.5, .78], [.08, .84], [.08, .58], [.92, .84], [.92, .58], [.5, .54], [.08, .3], [.5, .3], [.92, .3], [.08, .03], [.5, .06], [.92, .03]]
 const WAYS = [[0, 1], [1, 2], [1, 4], [2, 3], [4, 5], [1, 6], [3, 7], [6, 8], [5, 9], [7, 10], [8, 11], [9, 12]]
 const way2sky = (S_, m) => {
-  space(); const up = L.up, [x0, y0, w, h] = up ? [40, L.top + 50, L.w - 80, 270] : [40, 30, 300, 230], at = i => [Math.round(x0 + SKY[i][0] * w), Math.round(y0 + SKY[i][1] * h)]
-  for (const [a, b] of WAYS) if (a < m.races.length && b < m.races.length) { const [p, q] = [at(a), at(b)]; line(p[0], p[1], q[0], q[1], S, 2, 3) }
-  m.races.forEach((race, i) => { const [x, y] = at(i), on = i === m.at; disc(x, y, 9, N); if (i % 4 === 1) { circle(x, y, 7, W); circle(x, y, 6, W); disc(x, y, 2, W) } else { circle(x, y, 8, ICE); disc(x, y, 5, W) } if (on) for (const [u, v] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) { rect(x + u * 14 - (u > 0 ? 4 : 0), y + v * 14, 5, 1, W); rect(x + u * 14, y + v * 14 - (v > 0 ? 4 : 0), 1, 5, W) }
-    const own = race.kinds.flat().filter(t => t.state !== 'sale').length, all = race.kinds.flat().length; sayRim(race.name, x, y + 16, race.open ? W : ICE, false, .5); sayRim(race.open ? `${own} of ${all}` : 'Win ' + race.name, x, y + 29, ICE, false, .5) })
-  head(m); const body = 'Looks for your side. Tap a galaxy.', bw = Math.min(L.w - 28, wide(body) + 24)
-  if (up) { plate((L.w - bw) / 2, L.h - 152, bw, 47); say('Store', (L.w - bw) / 2 + 12, L.h - 140, N); say(body, (L.w - bw) / 2 + 12, L.h - 126, S) } else { plate(L.w - 34 - 142, 8, 142, 61); say('Store', L.w - 164, 20, N); words(body, L.w - 164, 34, 118, S) }
+  space(); const up = L.up, [x0, y0, w, h] = up ? [40, L.top + 40, L.w - 80, 296] : [40, 30, 300, 230], at = i => [Math.round(x0 + SKY[i][0] * w), Math.round(y0 + SKY[i][1] * h)]
+  for (const [a, b] of WAYS) if (a < m.races.length && b < m.races.length) { const [p, q] = [at(a), at(b)]; line(p[0], p[1], q[0], q[1], S, 1, 3) }
+  m.races.forEach((race, i) => { const [x, y] = at(i), on = i === m.at; disc(x, y, 24, N); house(S_, race, x, y, on ? 21 : 17, on, race.open ? `${mine(race)} of ${race.kinds.flat().length}` : 'Win ' + race.name) })
+  head(m); const body = 'Tap a galaxy.', bw = wide(body) + 24
+  if (up) { plate(Math.round((L.w - bw) / 2), L.h - 139, bw, 47); say('Store', Math.round((L.w - bw) / 2) + 12, L.h - 127, N); say(body, Math.round((L.w - bw) / 2) + 12, L.h - 113, S) } else { plate(L.w - 34 - bw, 8, bw, 47); say('Store', L.w - 22 - bw, 20, N); say(body, L.w - 22 - bw, 34, S) }
   back('Map', 'map'); next(m.race.name)
 }
 const way2 = (S_, m) => {
   space(); const up = L.up, home = HOMES[m.race.look], pl = S_.visit(m.race.open ? m.race.look : 'basalt', home, up), {cx, cy, R} = discOf(pl); paste(pl, 0, 0); head(m)
-  if (up) { const ny = cy + R + 16; say(m.race.name, cx, ny, W, true, .5); things({...S_, home}, m, [52, 130, 208], ny + 18 + 14 + 33); sayRim(why(m), L.w / 2, L.h - 96, W, false, .5) }
-  else { const x0 = cx + R + 34; say(m.race.name, x0, 30, W, true, 0); things({...S_, home}, m, [x0 + 30, x0 + 92, x0 + 154], 100); sayRim(why(m), x0, 186, W, false, 0) }
-  back('Galaxies', 'galaxies'); next(step(m)); tinted(pl.base)
+  if (up) { const ny = cy + R + 14; say(m.race.name, cx, ny, W, true, .5); things(m, cx, ny + 18 + 12) } else { const x0 = cx + R + 30; things(m, x0, 12); say(m.race.name, x0, L.h - 50, W, true, 0) }
+  back('Galaxies', 'galaxies'); end(m); tinted(pl.base)
 }
 
 // ---------------------------------------------------------------- 3: the window
 const way3comb = (S_, m) => {
   space(); head(m); const up = L.up, n = m.races.length, rows = up ? (n > 6 ? [4, 3, 4, 2] : [3, 3]) : n > 6 ? [5, 4, 4] : [3, 3], gx = up ? 58 : 54, gy = up ? 68 : 64, x0 = up ? L.w / 2 : 150, y0 = up ? L.top + (n > 6 ? 96 : 130) : n > 6 ? 62 : 92
   say('Store', up ? L.w / 2 : x0, up ? L.top + 40 : 10, W, true, .5)
-  let i = 0; rows.forEach((many, row) => { for (let k = 0; k < many && i < n; k++, i++) { const race = m.races[i], on = i === m.at, x = Math.round(x0 + (k - (many - 1) / 2) * gx), y = y0 + row * gy, r = on ? 25 : 21; house(S_, race, x, y, r, on); if (race.used) rect(x - 1, y - r - 6, 3, 3, W); sayRim(race.name, x, y + r + 6, race.open ? W : ICE, false, .5) } })
-  const own = m.race.kinds.flat().filter(t => t.state !== 'sale').length, all = m.race.kinds.flat().length, body = m.race.open ? `${all} looks. ${own ? own + (own > 1 ? ' are' : ' is') + ' yours.' : 'None is yours yet.'}` : 'Win ' + m.race.name + '.', bw = Math.max(wide(body), wide(m.race.name)) + 24
-  if (up) { plate(Math.round((L.w - bw) / 2), L.h - 152, bw, 47); say(m.race.name, Math.round((L.w - bw) / 2) + 12, L.h - 140, N); say(body, Math.round((L.w - bw) / 2) + 12, L.h - 126, S) } else { plate(L.w - 34 - bw, 8, bw, 47); say(m.race.name, L.w - 22 - bw, 20, N); say(body, L.w - 22 - bw, 34, S) }
+  let i = 0; rows.forEach((many, row) => { for (let k = 0; k < many && i < n; k++, i++) { const race = m.races[i], on = i === m.at, x = Math.round(x0 + (k - (many - 1) / 2) * gx), y = y0 + row * gy, r = on ? 25 : 21; house(S_, race, x, y, r, on); if (race.used) rect(x - 1, y - r - 6, 3, 3, W) } })
+  const own = mine(m.race), all = m.race.kinds.flat().length, body = m.race.open ? `${all} looks. ${own ? own + (own > 1 ? ' are' : ' is') + ' yours.' : 'None is yours yet.'}` : 'Win ' + m.race.name + '.', bw = Math.max(wide(body), wide(m.race.name)) + 24
+  if (up) { plate(Math.round((L.w - bw) / 2), L.h - 139, bw, 47); say(m.race.name, Math.round((L.w - bw) / 2) + 12, L.h - 127, N); say(body, Math.round((L.w - bw) / 2) + 12, L.h - 113, S) } else { plate(L.w - 34 - bw, 8, bw, 47); say(m.race.name, L.w - 22 - bw, 20, N); say(body, L.w - 22 - bw, 34, S) }
   back('Map', 'map'); next(m.race.open ? m.race.name : '')
 }
 const way3 = (S_, m) => {
-  space(); head(m); const up = L.up, [id, word] = KINDS[m.kind], all = m.race.kinds.flat(), at = m.race.kinds.slice(0, m.kind).flat().length + m.skin, t = m.thing
-  const [pw, ph] = up ? [L.w - 52, 220] : [250, 176], x = up ? 14 : 22, y = up ? L.top + 44 : 34, high = ph + 12 + 12 + 9 + 14 + 9 + 12
+  space(); head(m); const up = L.up, [id, word] = KINDS[m.kind], many = m.race.kinds.flat().length, t = m.thing
+  const [pw, ph] = up ? [L.w - 52, many > 4 ? 178 : 220] : [236, 190], x = up ? 14 : 14, y = up ? L.top + 40 : 28, high = ph + 12 + 12 + 9 + 12
   plate(x, y, pw + 24, high); const pic = S_.scene(m.race.look, id, m.skin, pw, ph); for (let b = 0; b < ph; b++) for (let a = 0; a < pw; a++) px(x + 12 + a, y + 12 + b, pic.base + (pic.t[b * pic.w + a] & 127))
-  const ty = y + 12 + ph + 12; say(m.race.name + ' ' + word.toLowerCase(), x + 12, ty, N); say(`${at + 1} of ${all.length}`, x + 12 + pw, ty, S, false, 1)
-  if (t.state === 'sale') { const s = why(m) || t.price + ' coins'; say(s, x + 12, ty + 14, S) } else say(t.state === 'use' ? 'In use' : 'Yours', x + 12, ty + 14, S)
-  const py = y + high + (up ? 30 : 0), keys = up ? [[44, py], [L.w - 44, py]] : [[x + pw + 24 + 34, 60], [x + pw + 24 + 34, 120]], r = up ? 19 : 15
-  keys.forEach(([u, v], i) => { hexa(u, v, r, S, ICE); const q = up ? 9 : 6, d = i ? 1 : -1; for (let j = -q; j < q; j++) { const len = Math.round(1.5 * q * (1 - Math.abs(j + .5) / q)); rect(d > 0 ? u - q / 2 : u + q / 2 - len, v + j, len, 1, W) } sayRim(i ? 'Next' : 'Before', u, v + r + 7, W, false, .5) })
-  if (up) all.forEach((q, i) => rect(L.w / 2 - all.length * 4 + 1 + i * 8, py - 2, 5, 5, i === at ? W : q.state === 'sale' ? S : ICE))
-  back(); next(step(m))
+  const ty = y + 12 + ph + 12; say(m.race.name + ' ' + word.toLowerCase(), x + 12, ty, N); if (t.state !== 'sale') say(t.state === 'use' ? 'In use' : 'Yours', x + 12 + pw, ty, S, false, 1)
+  things(m, up ? L.w / 2 : x + pw + 24 + 12, up ? y + high + 14 : 12); back(); end(m)
 }
 if (typeof module !== 'undefined') module.exports = {}

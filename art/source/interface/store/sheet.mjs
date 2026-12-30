@@ -21,12 +21,9 @@ const frame = up => up ? {w: 260, h: 562} : {w: 236, h: 300}
 /** What the screens ask for. wear: the planet, the houses and the units that are worn or tried on. */
 const shots = wear => ({
   home: wear.home,
-  near: (look, home) => shot({home, race: look, w: 240, h: 240, zoom: 1, dlat: -16}),
   house: look => shot({race: look, units: 0, mode: 'lone', w: 260, h: 260, zoom: .12, dlat: -16}),
-  squad: (look, home) => shot({home, race: look, w: 260, h: 260, zoom: 1.7, dlat: -16}),
-  small: home => shot({home, units: 0, mode: 'bare', w: 64, h: 64, dlat: -10}),
   own: up => { const f = {...frame(up), home: wear.home, ...(up ? {above: 60, below: 310} : {above: 30, below: 30})}; return K.mixed(shot({...f, race: wear.houses, units: 0}), shot({...f, race: wear.units}), shot({...f, race: wear.units, units: 0})) },
-  visit: (look, home, up) => shot({...frame(up), home, race: look, ...(up ? {above: 50, below: 262} : {above: 14, below: 14})}),
+  visit: (look, home, up) => shot({...frame(up), home, race: look, ...(up ? {above: 50, below: 272} : {above: 20, below: 20})}),
   scene: (look, kind, skin, w, h) => shot(kind === 'planet' ? {home: HOME[look], units: 0, mode: 'bare', w, h, zoom: .25} : {race: look, w, h, zoom: kind === 'units' ? 2.2 : 1.5, dlat: kind === 'units' ? -30 : -22, dlon: kind === 'units' ? 5 : 0}),
 })
 const HOME = {basalt: 'ice', keep: 'lava', saucer: 'moss', tether: 'moor', shell: 'pearl', fortress: 'sand'}
@@ -44,9 +41,9 @@ const STATES = {
 }
 const screen = (way, state, up) => { const [full, o, wear] = STATES[state], w = up ? 260 : 480, h = up ? 562 : 300; Object.assign(K.L, {w, h, up, top: up ? 32 : 0}); Object.assign(K.P, {w, h, t: new Uint8Array(w * h)}); K[way](shots(wear), K.stock(full, o)); return {w, h, t: K.P.t} }
 const ROWS = [
-  ['1  Fitting room', 'Your own planet wears it. The races stand on a wheel around it, their things below.', [['way1', 'own', 1, 'phone, now: basalt'], ['way1', 'buy', 1, 'phone, now: for sale'], ['way1', 'use', 1, 'phone, full: bought'], ['way1', 'closed', 0, 'desktop, now: not won yet'], ['way1', 'dear', 0, 'desktop, full: too dear']]],
-  ['2  Journey', 'The galaxies are the shelves. Each race shows its things at home, in its own light.', [['way2sky', 'far', 1, 'phone, full: first step'], ['way2', 'buy', 1, 'phone, now: for sale'], ['way2', 'use', 1, 'phone, full: bought'], ['way2', 'closed', 0, 'desktop, now: not won yet'], ['way2', 'dear', 0, 'desktop, full: too dear']]],
-  ['3  Window', 'A comb of races, then one thing a page, in a window that plays.', [['way3comb', 'far', 1, 'phone, full: first step'], ['way3', 'buy', 1, 'phone, now: for sale'], ['way3', 'use', 1, 'phone, full: bought'], ['way3comb', 'closed', 0, 'desktop, now: not won yet'], ['way3', 'dear', 0, 'desktop, full: too dear']]],
+  ['1  Fitting room', 'Your own planet wears what is tried on. The races stand on a wheel around it, their things in a comb.', [['way1', 'own', 1, 'phone, now: basalt'], ['way1', 'buy', 1, 'phone, now: for sale'], ['way1', 'use', 1, 'phone, full: bought'], ['way1', 'closed', 0, 'desktop, now: not won yet'], ['way1', 'dear', 0, 'desktop, full: too dear']]],
+  ['2  Journey', 'The galaxies first, as the skills stand. Each race shows its things at home, in its own light.', [['way2sky', 'far', 1, 'phone, full: first step'], ['way2', 'buy', 1, 'phone, now: for sale'], ['way2', 'use', 1, 'phone, full: bought'], ['way2', 'closed', 0, 'desktop, now: not won yet'], ['way2', 'dear', 0, 'desktop, full: too dear']]],
+  ['3  Window', 'A comb of races, then a window that plays what is chosen in the comb of things.', [['way3comb', 'far', 1, 'phone, full: first step'], ['way3', 'buy', 1, 'phone, now: for sale'], ['way3', 'use', 1, 'phone, full: bought'], ['way3comb', 'closed', 0, 'desktop, now: not won yet'], ['way3', 'dear', 0, 'desktop, full: too dear']]],
 ]
 const all = () => ROWS.map(([, , list]) => list.map(([way, state, up]) => screen(way, state, !!up)))
 all(); dry = false
