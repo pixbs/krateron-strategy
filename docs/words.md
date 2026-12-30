@@ -60,7 +60,7 @@ planet.47.start.2.ring: Everybody can see you, Hood. You are the only one who wh
 
 | Told | Means |
 |---|---|
-| missing | still shown in English. Behind it stands the English text |
+| missing | the language lacks this line. Behind it stand the English line and its text |
 | left over | English has no such name any more |
 | does not say `{units}` | the English line has this place. Say it, or have a line with a case for it |
 | has no place `{rank}` | neither the English lines nor the comment above them name it |
@@ -70,8 +70,17 @@ planet.47.start.2.ring: Everybody can see you, Hood. You are the only one who wh
 | has 140 letters | something that is said has 136 at most |
 
 - Room for a word stands in the English file, in the comment above: `Room: 62 pixels`, or `Room: 62 pixels, 2 rows` where it may break. It holds up to the next comment.
-- `cargo x check` proves all but what is missing: whoever adds an English line need not write all languages at once. `cargo x check long` wants every language whole, and opens every scene in it.
+- `cargo x check` proves all of it in every language: a line that stands in English only makes it red. `cargo x check long` opens every scene in every language.
 - A line that cannot be read stops the build, so does any mistake in the English files.
+
+### A new line
+
+All fifteen languages, in the pull request that brings the English line.
+
+1. Write it in each from its meaning, not word for word.
+2. Japanese, Korean, Chinese: a character that is new comes from `art/source/letters/characters.py`, `docs/letters.md`.
+3. Somebody who did not write it reads each language once.
+4. `cargo x words` says `whole` for each.
 
 ## In the code
 
