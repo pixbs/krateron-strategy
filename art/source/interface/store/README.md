@@ -1,30 +1,30 @@
-# The store: three ways
+# The store
 
-The look of the store, for #753. One way is chosen, then it becomes a sketch to play here and stands in `docs/interface.md`.
+The look of the store, as a page one can play: open `index.html`. A comb of races, then a window that plays what is chosen in the comb of things. Its sizes, places and words stand in `docs/interface.md`, "The store".
 
-![three ways](look/ways.png)
+| | | |
+|---|---|---|
+| ![the races](look/races-many-phone.png) | ![a thing for sale](look/buy-phone.png) | ![twelve races, seven things](look/many-phone.png) |
 
-| Way | Idea |
+The row at the top of the page is no part of the game: now (five races, one of each) or full (twelve races with three units, three buildings and a planet), four sizes, three languages, ten coins more.
+
+| File | Holds |
 |---|---|
-| 1 Fitting room | Your own planet wears what is tried on. The races stand on a wheel around it, their things in a comb |
-| 2 Journey | The galaxies first, as the skills stand. Each race shows its things at home, in its own light |
-| 3 Window | A comb of races, then a window that plays what is chosen in the comb of things |
-
-Races, things, prices and the way back stand on hexagons in every way. A thing is the hexagon of the match: sign, word, price. In use it is snow, not won yet it is night.
-
-Each way twice filled: now, five races with units, buildings and a planet each, and full, twelve races with three units, three buildings and a planet each. The states: basalt, for sale, bought, not won yet, too dear.
+| `store.js` | What is for sale, what a tap changes, how both screens are drawn |
+| `index.html` | The page around it: sizes, languages, taps, keys |
+| `data.js` | Made by `build.mjs`: ground, houses and units as the game draws them, its letters and signs |
+| `look.mjs` | Draws `look/` and the pictures in `docs/interface` |
+| `dump.diff` | A scene that writes planets as tones, for the game at commit `1b6a0a4`. Never committed to the game |
+| `look/` | Every screen, one pixel each. `ways.png`: the three ways that were shown, this is the third |
 
 ```sh
 git apply art/source/interface/store/dump.diff
 cargo build -p x
-node art/source/interface/store/sheet.mjs
+node art/source/interface/store/build.mjs
 git apply -R art/source/interface/store/dump.diff
+node art/source/interface/store/look.mjs
 ```
 
-| File | Holds |
-|---|---|
-| `store.js` | The three ways, drawn with `../kit.js` |
-| `sheet.mjs` | Asks the game for the planets, lays out the sheet |
-| `dump.diff` | A scene that writes planets as tones. Never committed to the game |
+The window lays three pictures on each other: the ground of a planet, the houses of one race as what they change in it, the units of another the same way. So every mix of 6 planets, 6 kinds of houses and 6 of units is there from 150 pictures.
 
-Assumed: basalt is called by its galaxy, Tuff. Each skin is a hexagon of its own. The seven names after Granite and their houses only fill the places of races to come.
+Assumed: basalt is called by its galaxy, Tuff. The seven names after Granite, and what their things look like, only fill the places of races to come. German, Russian and Japanese words are for the widths only: the game's own come with the store.

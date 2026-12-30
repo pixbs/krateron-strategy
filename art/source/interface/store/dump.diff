@@ -1,5 +1,5 @@
 diff --git a/crates/game/src/scenes.rs b/crates/game/src/scenes.rs
-index c28ee6f..c73f66a 100644
+index c28ee6f..8991624 100644
 --- a/crates/game/src/scenes.rs
 +++ b/crates/game/src/scenes.rs
 @@ -28,6 +28,7 @@ pub(crate) type Scene = (&'static str, fn() -> Box<dyn Place>);
@@ -10,7 +10,7 @@ index c28ee6f..c73f66a 100644
      ("letters", || Box::new(Still(letters))),
      ("letters-big", || Box::new(Still(letters_big))),
      ("letters-lines", || Box::new(Still(|picture| lines(picture, &LINES)))),
-@@ -877,3 +878,80 @@ mod tests {
+@@ -877,3 +878,81 @@ mod tests {
          }
      }
  }
@@ -49,10 +49,11 @@ index c28ee6f..c73f66a 100644
 +            (Kind::Empty, 3),
 +            (Kind::Empty, 2),
 +        ];
-+        stands[base] = Stand { kind: Kind::Base, side: 1, unit: None };
++        let bare = p[5] == "lone" || p[5] == "none";
++        stands[base] = Stand { kind: if p[5] == "none" { Kind::Empty } else { Kind::Base }, side: 1, unit: None };
 +        for (id, (kind, rank)) in ring.iter().zip(what) {
 +            let unit = (rank > 0 && p[4] != "0").then_some(Unit { rank, pose: Pose::Ready });
-+            stands[*id] = Stand { kind: if p[5] == "lone" { Kind::Empty } else { kind }, side: 1, unit };
++            stands[*id] = Stand { kind: if bare { Kind::Empty } else { kind }, side: 1, unit };
 +        }
 +        if p[5] == "bare" {
 +            for s in &mut stands {
