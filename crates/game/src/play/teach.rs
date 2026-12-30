@@ -2,6 +2,7 @@
 
 use std::collections::BTreeSet;
 
+use planet::build::world::Race;
 use rules::{
     Command, Cover, DRILL_EATS, Event, Free, Goal, Level, Purchase, Side, Skill, State, Store, TileId,
     campaign, galaxies, neighbours, planets,
@@ -326,7 +327,7 @@ impl Teach {
             if let Some(left) = line::left(game).filter(|_| moment == Moment::Hold) {
                 given = vec![("turns", left.into())];
             }
-            let mut pages = story::pages(from, word, &given);
+            let mut pages = story::pages(from, word, game.scenery().looks[PLAYER as usize].buildings, given);
             if moment == Moment::Start && !self.tale.is_empty() {
                 pages.clone_from(&self.tale);
             }
@@ -590,6 +591,7 @@ pub(crate) const SCENES: &[Scene] = &[
 #[cfg(test)]
 mod tests {
     use kit::Picture;
+    use planet::build::world::Race;
     use rules::{Figure, legal, read_levels};
 
     use super::*;
@@ -775,7 +777,10 @@ mod tests {
 
     /// What Stolpen says at a moment.
     fn words(moment: &str) -> Vec<String> {
-        story::pages(&planets()[0], moment, &[]).into_iter().map(|say| say.words).collect()
+        story::pages(&planets()[0], moment, Race::Basalt, Vec::new())
+            .into_iter()
+            .map(|say| say.words)
+            .collect()
     }
 
     #[test]

@@ -207,6 +207,7 @@ planet.52.card: Ona była tu pierwsza.|Tobie też się tu podoba.
 planet.52.start.1.ring: Nowa galaktyka. Wygląda na pustą, a miejsce na bazę jest dobre.
 planet.52.start.2.lady: Przepraszam. Co to jest?
 planet.52.start.3.ring: Nasza baza. Właśnie przybyliśmy.
+planet.52.start.4.lady bought=1: Kupili ją Państwo. To widać. A do tego zasłania mi widok.
 planet.52.start.4.lady: Jest czarna. Ma kanty. I zasłania mi widok.
 planet.52.start.5.lady: Proszę ją zabrać. Albo my to zrobimy.
 planet.52.start.6.ring: Jej ziemia otacza cię długą wstęgą. Przetnij ją, a każda część zbiednieje.
@@ -215,7 +216,9 @@ planet.52.win.2.hood: Nawet urosła.
 planet.52.win.3.lady: Odezwiemy się do Państwa. Pięknym pismem.
 
 planet.42: Ogród
+planet.42.card bought=1: Twoja baza zacienia jej ogród.|Dama nadchodzi z dwóch stron.
 planet.42.card: Jej ogród jest w twoim cieniu.|Nadchodzi z dwóch stron.
+planet.42.start.1.lady bought=1: Baza, którą Państwo kupili, rzuca cień na mój ogród. Codziennie od czwartej.
 planet.42.start.1.lady: Państwa kolumny rzucają cień na mój ogród. Codziennie od czwartej.
 planet.42.start.2.hood: A co tam rośnie?
 planet.42.start.3.lady: Nic. Rośliny popsułyby linie.
@@ -232,8 +235,11 @@ planet.43.start.1.lady: Z tego tarasu nie było widać zupełnie nic. Ideał.
 planet.43.start.2.lady: A teraz widać Państwa.
 planet.43.start.3.ring: Można obrócić krzesła.
 planet.43.start.4.ring: Na początku mają więcej ziemi niż ty. Góra to twój mur.
+planet.43.win.1.lady bought=1: W wieczornym świetle Państwa baza jest prawie...
 planet.43.win.1.lady: W wieczornym świetle Państwa kolumny są prawie...
+planet.43.win.2.ring bought=1: Prawie jaka?
 planet.43.win.2.ring: Prawie jakie?
+planet.43.win.3.lady bought=1: Żadna. Proszę odejść.
 planet.43.win.3.lady: Żadne. Proszę odejść.
 
 planet.45: Najlepszy widok
@@ -247,8 +253,10 @@ planet.45.win.1.lady: Teraz to Państwo mają najlepszy widok. A ja żadnego.
 planet.45.win.2.ring: Może go pani wziąć z powrotem. Chcemy tylko miejsca dla siebie.
 planet.45.win.3.lady: Tak po prostu?
 planet.45.win.4.lady: W takim razie proszę zostać. Ale trochę w lewo. Jeszcze. Stop.
+planet.45.win.5.lady bought=1: Proszę spojrzeć. Państwa baza już nie zasłania widoku. Sama jest widokiem.
 planet.45.win.5.lady: Proszę spojrzeć. Państwa kolumna już nie zasłania widoku. Sama jest widokiem.
 planet.45.win.6.hood: A gdzie ja mam stanąć?
+planet.45.win.7.lady bought=1: Za bazą.
 planet.45.win.7.lady: Za kolumną.
 
 # Desert fortress.

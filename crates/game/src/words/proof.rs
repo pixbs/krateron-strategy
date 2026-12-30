@@ -49,6 +49,17 @@ fn look(language: &str, files: &[(&str, &str)]) -> Proof {
                 .push(format!("{lacks}.txt: `{}` is missing. {file}.txt:{number}: {}", line.name, line.text));
         }
     }
+    // Else she would speak of columns there: the line without this case holds too, so nothing else tells it.
+    let bought = |line: &Line| line.cases.contains(&("bought", "1"));
+    for (file, number, line) in english.iter().filter(|(.., line)| bought(line)) {
+        if !lines.iter().any(|(.., other)| other.name == line.name && bought(other)) {
+            let lacks = file.replacen("en", language, 1);
+            proof.missing.push(format!(
+                "{lacks}.txt: `{} bought=1` is missing. {file}.txt:{number}: {}",
+                line.name, line.text
+            ));
+        }
+    }
     let of = |name| english.iter().map(|(.., line)| line).filter(move |line| line.name == name);
     let offered = NAMES.iter().map(|(name, _)| (*name, of(*name).flat_map(Line::offers).collect()));
     let offered: Vec<(&str, Vec<&str>)> = offered.collect();

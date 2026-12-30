@@ -201,6 +201,7 @@ planet.52.card: 是她先來的。|你也喜歡這裡。
 planet.52.start.1.ring: 新的星系。看起來沒有人，很適合放我們的基地。
 planet.52.start.2.lady: 不好意思。那是什麼？
 planet.52.start.3.ring: 我們的基地。我們剛到。
+planet.52.start.4.lady bought=1: 這是您買來的。看得出來。而且，它擋住了我的風景。
 planet.52.start.4.lady: 它是黑的。它有稜有角。而且，它擋住了我的風景。
 planet.52.start.5.lady: 麻煩您搬走。不然，我們來搬。
 planet.52.start.6.ring: 她的土地排成長長一條，圍著你。切斷它，每一段都會變窮。
@@ -209,7 +210,9 @@ planet.52.win.2.hood: 還長大了呢。
 planet.52.win.3.lady: 您會收到我們的信。字會非常漂亮。
 
 planet.42: 花園
+planet.42.card bought=1: 你的基地遮住了她的花園。|她從兩邊來。
 planet.42.card: 你的石柱遮住了她的花園。|她從兩邊來。
+planet.42.start.1.lady bought=1: 您買的那座基地，影子落在我的花園裡。每天下午四點開始。
 planet.42.start.1.lady: 您的石柱，影子落在我的花園裡。每天下午四點開始。
 planet.42.start.2.hood: 裡面種了什麼？
 planet.42.start.3.lady: 什麼都沒種。植物會破壞線條。
@@ -226,6 +229,7 @@ planet.43.start.1.lady: 以前從這個露台看出去，什麼都沒有。完�
 planet.43.start.2.lady: 現在，看得到您。
 planet.43.start.3.ring: 您可以把椅子轉過去。
 planet.43.start.4.ring: 他們一開始地盤就比你大。那座山就是你的牆。
+planet.43.win.1.lady bought=1: 在夕陽下，您的基地幾乎……
 planet.43.win.1.lady: 在夕陽下，您的石柱幾乎……
 planet.43.win.2.ring: 幾乎什麼？
 planet.43.win.3.lady: 沒什麼。請您離開。
@@ -241,8 +245,10 @@ planet.45.win.1.lady: 現在，最美的風景是您的了。我什麼都沒有�
 planet.45.win.2.ring: 可以還給您。我們只想有個地方落腳。
 planet.45.win.3.lady: 就這樣？
 planet.45.win.4.lady: 那就留下吧。不過，往左一點。再左一點。停。
+planet.45.win.5.lady bought=1: 您看。您的基地不再擋住風景了。它就是風景。
 planet.45.win.5.lady: 您看。您的石柱不再擋住風景了。它就是風景。
 planet.45.win.6.hood: 那我站哪裡？
+planet.45.win.7.lady bought=1: 基地後面。
 planet.45.win.7.lady: 石柱後面。
 
 galaxy.granite: 花崗岩

@@ -384,7 +384,7 @@ Shown when a planet is won: [phone](interface/win-phone.png), [desktop](interfac
 
 ## A level as text
 
-`crates/rules/levels/map.txt` holds the galaxies, `crates/rules/levels/<galaxy>.txt` the levels of one. A new galaxy is a file, its name in `FILES` in `crates/rules/src/level.rs`, and a few lines in `map.txt`. No words stand there: names, cards and all that is said are in `crates/game/words/en-story.txt`, by the number of the planet, the moment, the place in the talk and who speaks. All lines of 1.1 stay, these are new:
+`crates/rules/levels/map.txt` holds the galaxies, `crates/rules/levels/<galaxy>.txt` the levels of one. A new galaxy is a file, its name in `FILES` in `crates/rules/src/level.rs`, and a few lines in `map.txt`. No words stand there: names, cards and all that is said are in `crates/game/words/en-story.txt`, by the number of the planet, the moment, the place in the talk and who speaks. `bought=1` behind that name: these words take the place of the line below when the player's buildings were bought, whatever they are, `docs/story.md`. All lines of 1.1 stay, these are new:
 
 | Line | Means |
 |---|---|

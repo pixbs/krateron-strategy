@@ -307,7 +307,7 @@ impl Map {
             };
             let words = match stands {
                 Stands::Closed => how(save, level),
-                _ => story::card(level).into(),
+                _ => story::card(level, save.look.buildings),
             };
             let score = save.best.get(&level.id).max(save.hard.get(&level.id)).copied();
             let scenery = scenery(level).with(save.look);

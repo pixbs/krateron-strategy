@@ -329,6 +329,18 @@ You are new in their galaxy and stand in their view. You fight for your right to
 | after | Hood, glad | And where do I stand? |
 | after | Lady, calm | Behind the column. |
 
+### With bought buildings
+If the player's buildings were bought, there are no columns. Then these words take the place of the lady's, whatever race the buildings are of. Moods and all other lines stay. The match that is played decides, on the map the choice of now.
+
+| Planet | Line | With bought buildings |
+|---|---|---|
+| 15 | It is black. It has corners. And it stands in my view. | You bought that. One can see it. And it stands in my view. |
+| 16, card | Your columns shade her garden. | Your base shades her garden. |
+| 16 | Your columns throw a shadow on my garden. Every day from four o'clock. | The base you bought throws a shadow on my garden. Every day from four o'clock. |
+| 17 | In the evening light, your columns are almost... | In the evening light, your base is almost... |
+| 18 | Look. Your column is not in the view any more. It is the view. | Look. Your base is not in the view any more. It is the view. |
+| 18 | Behind the column. | Behind the base. |
+
 ## Desert fortress: please attack us
 You fight its defenders, because they asked for it. No entrance: the first planet you open begins with these lines.
 
