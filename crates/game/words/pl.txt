@@ -1,0 +1,526 @@
+# All words of the game in Polish. What each line is for and how much room it has: en.txt.
+#
+# The words for things, one for each:
+#   base            baza                 unit            oddział. Three figures on a tile
+#   panels          panele               rank            ranga. „Ranga 2” is also the unit that has it
+#   drill           świder               ore             ruda
+#   tower           wieża                energy          energia
+#   high tower      wysoka wieża         skill           zdolność. Learn: poznać
+#   spires          skały. Clear: kruszyć                coin      moneta
+#   realm, land     twoja ziemia         turn            tura. Move: ruch
+#   tile            pole                 goes dark       gaśnie
+#   side            czerwoni, żółci, zieloni, niebiescy  rival     rywal
+#   raise           awansować (a unit), podwyższyć (a tower)
+#   take            brać, wziąć; land: zająć             cut off   odciąć
+#   planet that is won   zdobyć          hard            trudno
+#
+# The player is «ty» and has no past tense that tells a man from a woman. Keys are commands or nouns.
+
+list.commas: {text}, {next}
+list.last: {list} i {last}
+list.sentences: {text} {next}
+list.rows: {text} {next}
+list.said: {text}. {next}
+
+side.red: Czerwoni
+side.yellow: Żółci
+side.green: Zieloni
+side.blue: Niebiescy
+whose.red: czerwoni
+whose.yellow: żółci
+whose.green: zieloni
+whose.blue: niebiescy
+
+thing.land: ziemia
+thing.spires: skały
+thing.base: baza
+thing.panels: panele
+thing.drill: świder
+thing.tower: wieża
+thing.high-tower: wysoka wieża
+thing.unit: oddział
+
+# KEYS
+key.end: Koniec tury
+key.faster: Szybciej
+key.win: Wygraj
+key.close: Zamknij
+key.undo: Cofnij
+key.back: Wróć
+key.map: Mapa
+key.go-on: Graj
+key.next-line: Dalej
+key.next-planet: Dalej
+key.again: Od nowa
+key.easier: Lżej +{ore}
+key.hard: Trudno
+key.guide: Poradnik
+key.title: Krateron
+key.play: Graj
+key.free: Wolna gra
+key.galaxies: Galaktyki
+key.page-before: Wcześniej
+key.next-page: Dalej
+key.find: Znajdź
+key.size: Rozmiar
+key.rivals: Rywale
+key.sharp: Siła
+key.new: Nowa
+key.unit: Oddział
+key.rank-up: Awansuj
+key.panels: Panele
+key.drill: Świder
+key.tower: Wieża
+key.high-tower: Wysoka wieża
+key.rank: Ranga {rank}
+key.base: Baza
+key.build: Buduj
+key.move-again: Drugi ruch
+key.skills: Zdolności
+key.learn: Poznaj
+key.sound: Dźwięk
+key.music: Muzyka
+key.motion: Ruch
+key.speed-1: Tempo 1
+key.speed-2: Tempo 2
+key.speed-3: Tempo 3
+# A link to a page.
+pause.privacy: Polityka prywatności
+
+# PLATE above the keys
+name.unit: Oddział
+name.rank: Ranga {rank}
+name.their-rank: {side}, ranga {rank}
+name.base: Baza
+name.panels: Panele
+name.drill: Świder
+name.tower: Wieża
+name.high-tower: Wysoka wieża
+name.free: Niczyja {thing}
+name.free thing=drill: Niczyj {thing}
+name.free thing=unit: Niczyj {thing}
+name.free thing=panels: Niczyje {thing}
+name.free thing=spires: Niczyje {thing}
+name.theirs: {side}: {thing}
+
+# After „bierze”.
+takes.land: ziemię
+takes.spires: skały
+takes.panels: panele
+takes.rank-1: rangę 1
+takes.drills: świdry
+takes.bases: bazy
+takes.all: wszystko
+takes.all-but-high: wszystko prócz wysokiej wieży
+
+unit.takes: Bierze {what}.
+unit.tower-stops: Nie minie wieży.
+unit.eats: Je 2 energii i 1 rudę.
+unit.raising: Awans to jej ruch.
+unit.raised: Awans był jej ruchem. Znów ruszy w następnej turze.
+unit.done: W tej turze już się ruszyła.
+
+buy.rank-2: Bierze {what}.
+buy.rank-3: Bierze {what}. Je 1 rudę na turę.
+buy.panels: Zbuduj panele. Dają 2 energii na turę.
+buy.drill: Zbuduj świder. Robi z 3 energii {ore} rudy.
+buy.tower: Zatrzymuje rangi 1 i 2 na swoim polu i obok.
+buy.high-tower: Podwyższ wieżę. Zatrzyma każdego, póki masz energię.
+
+taken.any: Starczy każdy oddział.
+taken.any thing=base: Starczy każdy oddział. Ćwierć jej rudy jest twoja.
+taken.rank: Starczy ranga {rank}.
+taken.rank thing=base: Starczy ranga {rank}. Ćwierć jej rudy jest twoja.
+taken.only: Trzeba rangi {rank}.
+taken.only thing=base: Trzeba rangi {rank}. Ćwierć jej rudy jest twoja.
+taken.none-here: Trzeba rangi {rank}. Nie masz tu takiej.
+taken.never: Nikt tego nie weźmie, póki wysoka wieża ma energię.
+yours.done: Twoje już się w tej turze ruszyły.
+yours.done units=1: Twoja już się w tej turze ruszyła.
+yours.far: Twoje są za daleko.
+yours.far units=1: Twoja jest za daleko.
+
+water.name: Woda
+water.text: Nikt tędy nie chodzi.
+water.crossing: Bród prowadzi przez jedno pole.
+spires.name: Skały
+spires.text: Nic nie dają i rosną. Wejdź, a je skruszysz.
+land.name: Pusta ziemia
+land.gives: Daje 1 energię na turę.
+land.walk: Tędy chodzą twoje oddziały.
+land.tower: Wieża strzeże ziemi obok siebie.
+
+base.gives-both: Daje 1 rudę i 1 energię na turę.
+base.gives-ore: Daje 1 rudę na turę.
+base.seat: Serce twojej ziemi.
+base.units: Stąd ruszają oddziały.
+base.new-unit: Na twojej ziemi nowy oddział może się jeszcze ruszyć. Na cudzej już się ruszył.
+panels.text: Dają 2 energii na turę.
+drill.text: Robi z 3 energii {ore} rudy na turę.
+tower.text: Zatrzymuje rangi 1 i 2, tu i obok.
+high-tower.text: Zatrzymuje każdego, tu i obok. Je {energy} energii na turę.
+again.name: Drugi ruch
+again.text: Oddział rusza się znowu za {energy} energii.
+
+# Why a tap did nothing.
+far.name: Za daleko
+far.text: Oddział idzie przez twoją ziemię i robi jeden krok dalej.
+guarded.name: Pod strażą
+guarded.tower: Obok stoi wieża.
+guarded.high-tower: Obok stoi wysoka wieża.
+guarded.needs: Trzeba rangi {rank}.
+guarded.never: Nikt nie wejdzie, póki wieża ma energię.
+guarded.nobody: Nikt
+missed.name: Nie tutaj
+missed.text: Nic nie kupiono.
+dear.name: Za drogo
+dear.ore: Kosztuje {price} rudy, masz {ore}.
+dear.ore price=1: Kosztuje {price} rudę, masz {ore}.
+dear.energy: Kosztuje {price} energii, masz {energy}.
+
+# News of the match.
+turn.theirs: Teraz ruszają się oni.
+climbs.name: Ceny rosną
+climbs.text: Następny {thing} kosztuje {price} rudy. Każdy twój dodaje 1.
+climbs.text thing=panels: Następne {thing} kosztują {price} rudy. Każde twoje dodają 1.
+starves.name: Za mało energii
+starves.text units=one: {units} oddział zgaśnie z końcem tej tury.
+starves.text units=few: {units} oddziały zgasną z końcem tej tury.
+starves.text: {units} oddziałów zgaśnie z końcem tej tury.
+wins.name turns=one: {side} wygrają za {turns} turę
+wins.name turns=few: {side} wygrają za {turns} tury
+wins.name: {side} wygrają za {turns} tur
+wins.text: Zajmij więcej ziemi, niż zdołają odbić.
+can-win.name: Możesz wygrać
+can-win.text: Wygraj teraz albo graj, aż cała planeta będzie twoja.
+hold.name: Ziemi wystarczy
+hold.text turns=one: Utrzymaj ją jeszcze {turns} turę i wygrywasz.
+hold.text turns=few: Utrzymaj ją jeszcze {turns} tury i wygrywasz.
+hold.text: Utrzymaj ją jeszcze {turns} tur i wygrywasz.
+cut.name: Ziemia przecięta
+cut.text: Każda część ma własną bazę i własny zapas. Połącz je.
+rival.lost-base: {side} bez bazy
+rival.lost-base-text: Dobrze: część ich rudy jest twoja. Stawiają nową bazę.
+rival.cut: {side}: rozłam
+rival.cut-energy: Mają o 1 rudę więcej. Dobrze, jeśli ich oddziały tam zgasną.
+rival.cut-ore: Dla ciebie to źle: nowa baza daje im 1 rudę więcej.
+rival.lost-units: {side}: -{units}
+rival.lost-units-text: Tyle oddziałów odcięto, a na bazę nie było miejsca.
+
+# What wins.
+goal.name: Cel
+goal.hold: Utrzymaj {wanted} z {land} pól przez {turns} tur.
+goal.hold turns=few: Utrzymaj {wanted} z {land} pól przez {turns} tury.
+goal.hold turns=one: Utrzymaj {wanted} z {land} pól.
+goal.you-hold: Masz {own}.
+goal.ore: Zdobywaj {wanted} rudy na turę.
+goal.you-make-ore: Teraz {ore}.
+goal.energy: Zdobywaj {wanted} energii na turę.
+goal.you-make-energy: Teraz {energy}.
+goal.take-all: Weź wszystkie pola: {side}.
+goal.take-all side=yellow: Weź wszystkie pola żółtych.
+goal.take-all side=green: Weź wszystkie pola zielonych.
+goal.take-all side=blue: Weź wszystkie pola niebieskich.
+goal.take-all-others: Weź wszystkie pola rywali.
+goal.left: Zostało {tiles} pól.
+goal.left tiles=one: Zostało {tiles} pole.
+goal.left tiles=few: Zostały {tiles} pola.
+
+# The plate at the start of a turn: „1 oddział i 2 pola. Sprawca: ranga 2 niebieskich.”
+# The sides always come in this order: blue, green, yellow.
+lost.name: Twoje straty
+lost.all: {list}.
+lost.units units=one: {units} oddział
+lost.units units=few: {units} oddziały
+lost.units: {units} oddziałów
+lost.tiles tiles=one: {tiles} pole
+lost.tiles tiles=few: {tiles} pola
+lost.tiles: {tiles} pól
+lost.bases bases=one: {bases} baza
+lost.bases bases=few: {bases} bazy
+lost.bases: {bases} baz
+lost.took: Sprawca: {side}, ranga {rank}.
+lost.took side=yellow: Sprawca: ranga {rank} żółtych.
+lost.took side=green: Sprawca: ranga {rank} zielonych.
+lost.took side=blue: Sprawca: ranga {rank} niebieskich.
+lost.took-two: Sprawcy: {side}, ranga {rank}, i {other}, ranga {other_rank}.
+lost.took-two side=blue other=blue: Sprawcy: rangi {rank} i {other_rank} niebieskich.
+lost.took-two side=green other=green: Sprawcy: rangi {rank} i {other_rank} zielonych.
+lost.took-two side=yellow other=yellow: Sprawcy: rangi {rank} i {other_rank} żółtych.
+lost.took-two side=blue other=green: Sprawcy: ranga {rank} niebieskich i ranga {other_rank} zielonych.
+lost.took-two side=blue other=yellow: Sprawcy: ranga {rank} niebieskich i ranga {other_rank} żółtych.
+lost.took-two side=green other=yellow: Sprawcy: ranga {rank} zielonych i ranga {other_rank} żółtych.
+lost.took-many: Sprawcy: {units} oddziałów.
+lost.took-many units=one: Sprawca: {units} oddział.
+lost.took-many units=few: Sprawcy: {units} oddziały.
+lost.cut: Odcięci przez: {side}, ranga {rank}. Na bazę nie było miejsca.
+lost.cut side=yellow: Odcięła je ranga {rank} żółtych. Na bazę nie było miejsca.
+lost.cut side=green: Odcięła je ranga {rank} zielonych. Na bazę nie było miejsca.
+lost.cut side=blue: Odcięła je ranga {rank} niebieskich. Na bazę nie było miejsca.
+lost.cut-two: Odcięli je {side}, ranga {rank}, i {other}, ranga {other_rank}. Na bazę nie było miejsca.
+lost.cut-two side=blue other=blue: Odcięły je rangi {rank} i {other_rank} niebieskich. Na bazę nie było miejsca.
+lost.cut-two side=green other=green: Odcięły je rangi {rank} i {other_rank} zielonych. Na bazę nie było miejsca.
+lost.cut-two side=yellow other=yellow: Odcięły je rangi {rank} i {other_rank} żółtych. Na bazę nie było miejsca.
+lost.cut-two side=blue other=green: Odcięły je ranga {rank} niebieskich i ranga {other_rank} zielonych. Na bazę nie było miejsca.
+lost.cut-two side=blue other=yellow: Odcięły je ranga {rank} niebieskich i ranga {other_rank} żółtych. Na bazę nie było miejsca.
+lost.cut-two side=green other=yellow: Odcięły je ranga {rank} zielonych i ranga {other_rank} żółtych. Na bazę nie było miejsca.
+lost.cut-many: Odcięło je {units} oddziałów rywali. Na bazę nie było miejsca.
+lost.cut-many units=one: Odciął je {units} oddział rywala. Na bazę nie było miejsca.
+lost.cut-many units=few: Odcięły je {units} oddziały rywali. Na bazę nie było miejsca.
+lost.cut-some units=one: {units} oddział odcięto, a na bazę nie było miejsca.
+lost.cut-some units=few: {units} oddziały odcięto, a na bazę nie było miejsca.
+lost.cut-some: {units} oddziałów odcięto, a na bazę nie było miejsca.
+lost.dark: Zabrakło energii.
+lost.dark-some: Bez energii: {units}.
+
+# „Niebiescy rangą 2 wzięli twoją bazę.”
+since.took thing=land: {side} rangą {rank} wzięli twoją ziemię.
+since.took thing=panels: {side} rangą {rank} wzięli twoje {thing}.
+since.took: {side} rangą {rank} wzięli twój {thing}.
+since.took thing=base: {side} rangą {rank} wzięli twoją bazę.
+since.took thing=tower: {side} rangą {rank} wzięli twoją wieżę.
+since.took thing=high-tower: {side} rangą {rank} wzięli twoją wysoką wieżę.
+since.took-unit: {side} rangą {rank} wzięli twoją rangę {lost}.
+since.took-both thing=land: {side} rangą {rank} wzięli twoją rangę {lost} i ziemię.
+since.took-both thing=panels: {side} rangą {rank} wzięli twoją rangę {lost} i {thing}.
+since.took-both: {side} rangą {rank} wzięli twoją rangę {lost} i {thing}.
+since.took-both thing=base: {side} rangą {rank} wzięli twoją rangę {lost} i bazę.
+since.took-both thing=tower: {side} rangą {rank} wzięli twoją rangę {lost} i wieżę.
+since.took-both thing=high-tower: {side} rangą {rank} wzięli twoją rangę {lost} i wysoką wieżę.
+since.it-took thing=land: Wzięła twoją ziemię.
+since.it-took thing=panels: Wzięła twoje {thing}.
+since.it-took: Wzięła twój {thing}.
+since.it-took thing=base: Wzięła twoją bazę.
+since.it-took thing=tower: Wzięła twoją wieżę.
+since.it-took thing=high-tower: Wzięła twoją wysoką wieżę.
+since.it-took-unit: Wzięła twoją rangę {lost}.
+since.it-took-both thing=land: Wzięła twoją rangę {lost} i ziemię.
+since.it-took-both thing=panels: Wzięła twoją rangę {lost} i {thing}.
+since.it-took-both: Wzięła twoją rangę {lost} i {thing}.
+since.it-took-both thing=base: Wzięła twoją rangę {lost} i bazę.
+since.it-took-both thing=tower: Wzięła twoją rangę {lost} i wieżę.
+since.it-took-both thing=high-tower: Wzięła twoją rangę {lost} i wysoką wieżę.
+since.base: Twoja baza padła. Nowa stoi tutaj.
+since.dark: Twojemu oddziałowi zabrakło energii.
+since.cut-off: Twój oddział odcięto, a na bazę nie było miejsca.
+since.land: Turę temu było twoje.
+
+# LESSONS
+lesson-name.land: Ziemia
+lesson-name.unit: Oddział
+lesson-name.energy: Energia
+lesson-name.skills: Zdolności
+lesson-name.bases: Bazy
+lesson.land: Oddział zajmuje jedno pole na turę. Dotknij go, potem jasnego pola.
+lesson.unit: Baza sprzedaje oddziały za rudę. Każdy zajmuje jedno pole na turę.
+lesson.energy: Oddziały ją jedzą, ziemia ją daje. Zajmij ziemię, bo oddział zgaśnie.
+lesson.skills: Zapłać rudą i poznaj jedną. Działa tylko na tej planecie.
+lesson.bases: Ranga 2 wchodzi do bazy. Ćwierć jej rudy jest twoja.
+lesson.rank-2: Awansuj oddział. Bierze rangę 1, świdry i bazy.
+lesson.rank-3: Awansuj rangę 2. Bierze wszystko i je 1 rudę na turę.
+lesson.panels: Dają 2 energii na turę. Zbuduj je na pustej ziemi.
+lesson.drill: Robi z 3 energii 2 rudy na turę. Zbuduj go na pustej ziemi.
+lesson.tower: Zatrzymuje rangi 1 i 2, tu i obok.
+lesson.high-tower: Podwyższ wieżę. Zatrzymuje każdego za 3 energii na turę.
+lesson.harvest: Za skały są 2 rudy. Wyślij tam oddział.
+lesson.crossing: Oddziały przechodzą nad jednym polem wody. Spróbuj na drugi brzeg.
+lesson.again: Oddział po ruchu ruszy się znowu za 3 energii.
+lesson.deep-drill: Twoje świdry dają 3 rudy zamiast 2. Zakończ turę.
+
+# SKILLS
+skills.title: Zdolności
+skill.rank-2: Ranga 2
+skill.rank-3: Ranga 3
+skill.panels: Panele
+skill.crossing: Bród
+skill.again: Drugi ruch
+skill.drill: Świder
+skill.harvest: Zbiory
+skill.deep-drill: Głęboki świder
+skill.tower: Wieża
+skill.high-tower: Wysoka wieża
+skill-text.rank-2: Awansuj oddział. Bierze rangę 1, świdry i bazy.
+skill-text.rank-3: Bierze wszystko i je 1 rudę na turę.
+skill-text.panels: Zbuduj panele. Dają 2 energii na turę.
+skill-text.crossing: Oddziały przechodzą nad jednym polem wody.
+skill-text.again: Oddział rusza się znowu za 3 energii.
+skill-text.drill: Zbuduj świder. Robi z 3 energii 2 rudy.
+skill-text.harvest: Za skruszone skały są 2 rudy.
+skill-text.deep-drill: Każdy świder daje 3 rudy zamiast 2.
+skill-text.tower: Zatrzymuje rangi 1 i 2 na swoim polu i obok.
+skill-text.high-tower: Podwyższ wieżę. Zatrzyma każdego, póki masz energię.
+skill.learnt: Poznana.
+skill.you-have: Masz {ore}.
+skill.learn-first: Najpierw poznaj: {skill}.
+skill.win-planet: Nagroda za planetę „{planet}”.
+
+gift.free: Wolna gra
+gift.size-6: Rozmiar 6
+gift.rivals-3: 3 rywali
+gift.sharp: Siła
+gift-text.free: Planety bez nazwy.
+gift-text.size-6: Rozmiar 6 w wolnej grze.
+gift-text.rivals-3: Trzeci rywal w wolnej grze.
+gift-text.sharp: Najsilniejsi rywale w wolnej grze.
+
+# THE END. „Taras: zwycięstwo”: the name of a planet has no case and any gender.
+end.name: {planet}:|górą {side}
+end.name side=red: {planet}:|wygrana!
+end.turns: Tury
+end.units-lost: Stracone oddziały
+end.bases-lost: Stracone bazy
+end.turns-of: Tury: {turns}, norma {par}
+end.units-lost-of: Stracone oddziały: {units}
+end.bases-lost-of: Stracone bazy: {bases}
+end.score: Wynik
+end.coins: {coins} monet
+end.coins coins=few: {coins} monety
+end.coins coins=one: Moneta
+end.of-all: {now} z {all}
+end.opens: {galaxy} stoi otworem.
+end.open-more: {galaxies} galaktyk stoi otworem
+end.open-more galaxies=one: {galaxies} galaktyka stoi otworem
+end.open-more galaxies=few: {galaxies} galaktyki stoją otworem
+end.open-names: {names}.
+end.more-turns: {turns} tur da więcej.
+end.more-turns turns=one: {turns} tura da więcej.
+end.more-turns turns=few: {turns} tury dadzą więcej.
+end.more-bases: Bez straty bazy będzie więcej.
+end.more-units: Bez straty oddziału będzie więcej.
+end.held: {side} utrzymali {wanted} z {land} pól przez {turns} tur.
+end.held turns=few: {side} utrzymali {wanted} z {land} pól przez {turns} tury.
+end.held turns=one: {side} utrzymali {wanted} z {land} pól.
+end.last-base: Tura {turn}: ranga {rank} wzięła twoją ostatnią bazę.|Na nową nie zostało wolnego pola.
+advice.starved: Twoje oddziały zgasły. Policz energię, zanim coś kupisz.
+advice.base: Przeszli obok rangi 1. Trzymaj rangę 2 przy bazie albo uderz wcześniej.
+advice.units: Mieli więcej oddziałów. Każdy zajmuje jedno pole na turę.
+advice.ore: Ruda leżała w zapasie. Tam nic nie daje.
+advice.faster: Byli szybsi. Obejrzyj całą planetę i zacznij od pustej strony.
+
+# THE MAP
+map.galaxies: Galaktyki
+map.tap-galaxy: Twoje planety: {won} z {all}. Dotknij galaktyki.
+map.tap-planet: Twoje planety: {won} z {all}. Dotknij planety.
+map.closed: Zamknięte
+map.win-first: Najpierw zdobądź: {planets}.
+map.win-some: Zdobądź {needs} z nich: {names}.|Masz już {won}.
+map.of-all: {now} z {all}
+map.win: Zdobądź {galaxy}
+map.win-of: Zdobądź {needs} z {all}
+map.you-have: Masz
+map.you-get: Nagroda
+
+# FREE PLAY
+free.planet: Planeta {number}
+free.number: Ten numer to zawsze ta planeta.
+free.size: Najpierw jej rozmiar.
+free.rivals: Teraz liczba rywali.
+free.sharp: Teraz ich siła.
+free.digits: Teraz dowolne cztery cyfry.
+
+# THE GUIDE
+guide.title: Poradnik
+guide.page: {page} z {all}
+guide-name.land: Ziemia
+guide-name.ore: Ruda
+guide-name.units: Oddziały
+guide-name.energy: Energia
+guide-name.skills: Zdolności
+guide-name.bases: Bazy
+guide-name.towers: Wieże
+guide-name.win: Wygrana
+guide.land: Oddział zajmuje jedno pole na turę, obok twojej ziemi. Po drodze przechodzi do 4 twoich pól.
+guide.ore: Baza daje 1 rudę na turę, świder 2. Im więcej czegoś masz, tym więcej kosztuje następne.
+guide.units: Ranga 1, jedna kreska, bierze pustą ziemię, też cudzą. Ranga 2, dwie kreski, bierze rangę 1, świdry i bazy. Ranga 3 bierze też wieże i każdy oddział.
+guide.energy: Wolne pole daje 1, panele 2. Oddziały jedzą 1 albo 2, świder 3. Gdy brakuje, oddziały gasną.
+guide.skills: Zdobyta planeta daje zdolność na zawsze. W grze poznajesz ją za rudę. Po każdej następna jest droższa.
+guide.bases: Ranga 2 może wziąć bazę. Ziemia bez bazy albo odcięta stawia nową tam, gdzie nie stoi oddział. Gdy nie ma gdzie, przepada cała, z oddziałami.
+guide.towers: Wieża strzeże siebie i twoich pól obok: rangi 1 i 2 nie wejdą. Wysoka zatrzymuje każdego za 3 energii na turę. Bez energii nie zatrzyma nikogo.
+guide.win: Trzymaj ziemię aż do kreski, zwykle przez 3 tury, albo zabierz rywalom wszystkie bazy. Wtedy wygraj albo graj dalej. Przegrywasz, gdy zrobi to rywal albo gdy nie masz już bazy.
+
+# WHO SPEAKS
+who.ring: Pierścień
+who.hood: Kaptur
+who.machine: Maszyna
+who.officer: Urzędnik
+who.ticket: Urzędnik
+who.lady: Dama
+who.commander: Komendant
+
+# SCREEN READER
+said.unit: oddział, ranga {rank}
+said.free: bez właściciela
+said.yours: twoja
+said.chosen: wybrane
+said.can-move: może się ruszyć
+said.can-build: można budować
+said.goes-dark: zgaśnie
+said.can-be-taken: można wziąć
+said.lost: stracone
+said.no-energy: bez energii
+said.takes-energy: bierze 1 energię
+said.joins: łączy twoją ziemię
+said.guarded: pod strażą
+said.guarded-rank-2: pod strażą, potrzebna ranga 2
+said.guarded-rank-3: pod strażą, potrzebna ranga 3
+said.guarded-never: pod strażą, nikt nie wejdzie
+said.needs-rank-2: potrzebna ranga 2
+said.needs-rank-3: potrzebna ranga 3
+said.price: {thing} {ore} rudy
+said.price ore=1: {thing} {ore} ruda
+said.choose: wybierz pole
+said.choose-for: {thing}: wybierz pole
+said.turn: Tura {turn}
+said.turn-of: Tura: {side}
+said.rival: {side}: ziemia {land}, oddziały {units}
+said.lost-units: stracone oddziały: {units}
+said.lost-land: stracona ziemia: {land}
+said.lost-bases: stracone bazy: {bases}
+said.goal-last: Cel: wziąć ostatnią ziemię rywala, pola: {land}
+said.goal-land: Cel: ziemia, {own} z {wanted}, tury, {held} z {turns}
+said.goal-land turns=1: Cel: ziemia, {own} z {wanted}
+said.goal-ore: Cel: {wanted} rudy więcej w jednej turze
+said.goal-ore wanted=1: Cel: {wanted} ruda więcej w jednej turze
+said.goal-energy: Cel: {wanted} energii więcej w jednej turze
+said.goal-energy wanted=1: Cel: {wanted} energia więcej w jednej turze
+said.can-win: Możesz wygrać
+said.has-it: {side} ją znają
+said.costs: {ore} rudy
+said.costs ore=1: {ore} ruda
+said.learnt: poznana
+said.can-learn: można poznać
+said.too-dear: za droga
+said.needs-before: najpierw potrzebna wcześniejsza zdolność
+said.not-found: nie znaleziono
+said.stock: {what} {now} {next}
+stock.ore: Ruda
+stock.energy: Energia
+said.pause: Pauza
+said.on: {what}: włączone
+said.off: {what}: wyłączone
+said.go-on: Dalej
+said.skip: Pomiń
+said.easier: Łatwiej, ruda +{ore}
+said.hard-coin: Trudno, moneta +1
+said.another-planet: Inna planeta
+said.speaks: {who}: {words}
+said.count: {what}, wynik {less}.
+said.score: Wynik {score}.
+said.points: Wynik {score}
+said.closed: zamknięta
+said.open: otwarta
+said.won: zdobyta
+said.won-hard: zdobyta na trudno
+said.final: ostatnia
+said.gives: daje: {gift}
+said.coins: Monety, {now} z {all}
+said.page-before: Poprzednia strona
+said.next-page: Następna strona
+said.size: Rozmiar {size}
+said.rivals: Rywale {rivals}
+said.sharp: Siła {sharp}
+said.number: Numer {number}
+
+# The web page.
+page.name: Krateron
+page.text: Strategia turowa na małej planecie z lodu i bazaltu.
