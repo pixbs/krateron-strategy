@@ -150,6 +150,12 @@ pub extern "C" fn key(number: u32) {
     }
 }
 
+/// Enter is let go, or the keyboard has left the picture.
+#[unsafe(no_mangle)]
+pub extern "C" fn key_up() {
+    input(Input::KeyUp);
+}
+
 #[unsafe(no_mangle)]
 pub extern "C" fn still(on: bool) {
     input(Input::Still(on));

@@ -95,6 +95,22 @@ key.settings: Ajustes
 settings.picture: Som e imagem
 settings.words: Textos
 settings.about: Sobre
+settings.game: Jogo
+key.anew: Começar do zero
+key.yes: Sim
+key.hold: Segurar
+anew.name: Começar do zero?
+anew.gone: Você perde para sempre: {all}.
+anew.planets planets=one: {planets} planeta
+anew.planets: {planets} planetas
+anew.coins coins=one: {coins} moeda
+anew.coins: {coins} moedas
+anew.skills skills=one: {skills} técnica
+anew.skills: {skills} técnicas
+anew.match: a partida em {planet}
+anew.hold: Segure por 3 segundos
+anew.then: Tudo volta a ser como na primeira vez. Não dá para desfazer.
+anew.sure: Tem certeza?
 language.name: Português
 language.system: Idioma do sistema
 
