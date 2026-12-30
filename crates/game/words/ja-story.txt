@@ -2,14 +2,15 @@
 # How a line looks and is proven: docs/words.md. The world: docs/story.md. The list of names and words: the top of ja.txt.
 #
 # The level of each figure, how it says I and how its sentences end:
-#   ring       私. To the player plain and level: だ, よう, あなた only where a word for "you" must stand.
+#   ring       私. To the player plain and level: だ, よう. What is the player's is こちらの or 私たちの: Ring is of the
+#              same side. あなた only where the player is meant as the one who leads or is asked.
 #              Never 君, てくれ, ごらん: that talks down. To Hood plain and curt, by his name.
 #              To the officer, the lady and the commander です and ます, cool
 #   hood       ぼく, きみ, to everybody, at a counter too: だよ, なんだ, でしょ, してよ
 #   machine    no I, no you, no です. Notes: a noun, a bare verb. 故障品あり。直す。
 #   officer    never I. 当窓口 for "we". Announcements: ご提示ください, ございません
-#   lady       わたくし, わたくしども for "we". ですわ, ますの, くださいな. おたくの for "your"
-#   commander  我々. An old soldier: very polite to guests, short. To his soldier a short order: 書き留めよ。
+#   lady       わたくし, こちら for "we". ですわ, ますの, くださいな. お宅の for "your"
+#   commander  我々. An old soldier: very polite to guests, short. To his soldier a short order: 記録せよ。
 #
 # 36 characters at most in what is said, so that three rows of large letters do on a desktop. 17 in a row of a card.
 
@@ -18,42 +19,42 @@ galaxy.tuff: 凝灰岩
 
 planet.31: はじめの一歩
 planet.31.card: 仲間の半分が去った。|最初の星を取り戻そう。
-planet.31.start.1.ring: よかった、目が覚めたようだ。私はリング。仲間を率いるあなたを支える。
+planet.31.start.1.ring: よかった、目が覚めたね。私はリング。仲間を率いるのはあなた、支えるのが私だ。
 planet.31.start.2.ring: 仲間の半分は今、別のリーダーに従っている。青い光を探そう。
-planet.31.start.3.ring: これがあなたのユニットだ。タップしよう。光るマスなら、どこへでも行ける。
-planet.31.claim.1.ring: その土地は、もうあなたのものだ。ユニットは1ターンに1回動ける。
+planet.31.start.3.ring: これが味方のユニットだ。タップしよう。光るマスなら、どこへでも行ける。
+planet.31.claim.1.ring: その土地は、もうこちらのものだ。ユニットは1ターンに1回動ける。
 planet.31.claim.2.ring: 星はドラッグで回せる。裏側にも土地がある。
-planet.31.ore.1.ring: これはあなたの基地だ。毎ターン鉱石を1生む。鉱石でユニットが買える。
+planet.31.ore.1.ring: これがこちらの基地だ。毎ターン鉱石を1生む。鉱石でユニットが買える。
 planet.31.rival.1.ring: 青も土地を取っていく。先に14マスのうち9マスを押さえよう。
-planet.31.warn.1.ring: 青の土地は、もう少しで足りてしまう。今すぐ、青から土地を奪おう。
-planet.31.win.1.ring: 最初の星が戻った。これからはランク2を覚えられる。
+planet.31.warn.1.ring: 青は、もう少しで勝てるだけの土地になる。今すぐ、青から土地を奪おう。
+planet.31.win.1.ring: 最初の星が戻った。これからはランク2を習得できる。
 planet.31.win.2.ring: あとふたつ。私たちが来ることは、もう向こうも知っている。
 
 planet.32: 閉ざされた門
 planet.32.card: 青のドリルが門をふさぐ。|氷の下にはパネルが眠る。
 planet.32.start.1.ring: 唯一の出口を青のドリルがふさぐ。ランク1では取れないが、2なら取れる。
-planet.32.start.2.ring: 鉱石でランク2を覚え、ユニットを上げよう。覚えたら、この星のあいだ使える。
-planet.32.start.3.ring: ユニットは電力を食い、土地が生む。両方上げると、片方の明かりが消える。
-planet.32.skill.1.ring: スキルを覚えられるだけの鉱石がある。「スキル」を押すと開く。
+planet.32.start.2.ring: 鉱石でランク2を習得し、ユニットを上げよう。習得したら、この星のあいだ使える。
+planet.32.start.3.ring: ユニットは電力を食い、土地が生む。ふたつとも上げると、片方の明かりが消える。
+planet.32.skill.1.ring: スキルを習得できるだけの鉱石がある。「スキル」を押すと開く。
 planet.32.energy.1.ring: 稲妻を見よう。次のターンで電力が尽き、ユニットの明かりがひとつ消える。
-planet.32.dark.1.ring: 明かりがひとつ消えた。ユニットを減らすか、土地を増やすかだ。
-planet.32.count.1.ring turns=1: 次のターンで{who}が勝つ。取り返しきれないほど、土地を奪おう。
-planet.32.count.1.ring: {who}があと{turns}ターンで勝つ。取り返しきれないほど、土地を奪おう。
-planet.32.hold.1.ring: 土地は十分だ。あとは、勝てるときまで守り抜こう。
-planet.32.hold.2.ring: あと{turns}ターン守れば、あなたの勝ちだ。
-planet.32.founds.1.ring: あの基地はひとりでにできた。基地のない土地にはできる。あなたの土地にも。
+planet.32.dark.1.ring: 明かりが消え、ユニットをひとつ失った。数を減らすか、土地を増やすかだ。
+planet.32.count.1.ring turns=1: 次のターンで{who}が勝つ。{who}が取り返せないくらい、多くの土地を奪おう。
+planet.32.count.1.ring: {who}があと{turns}ターンで勝つ。{who}が取り返せないくらい、土地を奪おう。
+planet.32.hold.1.ring: 土地は十分だ。あとは守り抜くだけだ。
+planet.32.hold.2.ring: あと{turns}ターン守れば、こちらの勝ちだ。
+planet.32.founds.1.ring: あの基地は勝手にできた。基地のない土地にはそうなる。こちらの土地でも同じだ。
 planet.32.win.1.ring: 氷の下にパネルが眠っていた。1枚で2ユニットを養う。持っていこう。
 planet.32.win.2.ring: 青のユニットがいくつか、こちらに来た。もう争いに疲れたそうだ。
 
 planet.33: 向こうのリーダー
 planet.33.card: 青のリーダーの基地がある。|取るか、取られるかだ。
 planet.33.start.1.ring: ここが青の本拠地だ。ランク2は基地に踏みこめる。それは向こうも同じだ。
-planet.33.start.2.ring: ここでもランク2を覚えよう。ユニットを上げて、先に青の基地を取ろう。
-planet.33.start.3.ring: ドリルは電力3を鉱石2に変える。パネルは覚えずみだ。1枚で2ユニット養える。
-planet.33.base.1.ring: 基地が落ちた。新しい基地が立ったが、前より貧しい。今度は守ろう。
+planet.33.start.2.ring: ここでもランク2を習得しよう。ユニットを上げて、先に青の基地を取ろう。
+planet.33.start.3.ring: ドリルは電力3を鉱石2に変える。パネルは習得ずみだ。1枚で2ユニット養える。
+planet.33.base.1.ring: 基地を取られた。新しい基地ができたが、鉱石は減った。今度は守ろう。
 planet.33.poor.1.ring: 電力は余り、鉱石は足りない。ドリルなら毎ターン、電力3を鉱石2に変える。
-planet.33.win.1.ring: 玄武岩の民は、またひとつになった。ドリルはあなたのものだ。
-planet.33.win.2.ring: 向こうのリーダーが仕事をくれと言う。とがり岩を数えてくれ、と答えておいた。
+planet.33.win.1.ring: 玄武岩の民は、またひとつになった。ドリルは、もう私たちのものだ。
+planet.33.win.2.ring: 向こうのリーダーが仕事をくれと言う。とがった岩を数えてくれ、と答えておいた。
 planet.33.win.3.ring: 通信だ。ずきんと名乗る者から。急ぎで、とても悲しい話だそうだ。
 
 # Stealth keep. Before the last win nobody says that the thieves are Hood's own troop.
@@ -61,9 +62,9 @@ galaxy.obsidian: 黒曜石
 galaxy.obsidian.loss.1.hood: 今のは練習だよね？
 
 planet.47: 密会
-planet.47.card: 湖がひとつ、道はふたつ。|基地はひとつ、相手もひとつ。
+planet.47.card: 湖がひとつ、道はふたつ。|基地はひとつ、相手もひとり。
 planet.47.start.1.hood: しっ。こっち、こっち。あ、こっち見ないで。自然にしてて。
-planet.47.start.2.ring: ずきん、丸見えだ。ひそひそ話しているのも、ひとりだけだ。
+planet.47.start.2.ring: 丸見えだ、ずきん。小声で話しているのも、ずきんだけだ。
 planet.47.start.3.hood: 強い人を探してるんだ。きみ、強い？ぼくの部隊と戦ってよ。ちょっとだけ。
 planet.47.start.4.ring: 湖を回る道はふたつ。片方で攻めて、もう片方は守ろう。
 planet.47.rival.1.hood: やさしくしてよ。うちの精鋭なんだから。
@@ -75,18 +76,18 @@ planet.47.win.4.hood: 今朝。
 planet.34: 見張り台
 planet.34.card: 真ん中からは道がぜんぶ見える。|今は青が押さえている。
 planet.34.start.1.hood: 泥棒たちはこの星から、ぼくの基地への道を見張ってるんだ。
-planet.34.start.2.ring: ずきんの言うとおりだ。この星を失えば、泥棒は何も見えない。あなたの番だ。
+planet.34.start.2.ring: ずきんの言うとおりだ。ここを取れば、泥棒は何も見えない。あなたの一手だ。
 planet.34.start.3.ring: 道はすべて真ん中で出会う。青のユニットは、ランク2で追い出せる。
 planet.34.claim.1.hood: さては、初めてじゃないね？
 planet.34.win.1.ring: 見事だ。こちら側は、ずきんの基地への道が開いた。
 planet.34.win.2.hood: きみから物を盗むのだけは、やめておくよ。
 
 planet.48: 静かな星
-planet.48.card: ここは電力で勝つ。毎ターン13。|青が土地を押さえる前に。
+planet.48.card: 毎ターン電力13を生めば勝ち。|青が土地を押さえる前に。
 planet.48.start.1.hood: ここもぼくの星だったんだ。静かな星でね。考えごとをしに来てた。
 planet.48.start.2.ring: ここも盗まれたのか？
-planet.48.start.3.hood: まず基地、次は静けさまで。お願い、取り返して。
-planet.48.start.4.ring: 毎ターン電力13で勝ちだ。とがり岩は空き地に生えるが、パネルには生えない。
+planet.48.start.3.hood: 基地の次は、静けさまで盗まれたんだ。お願い、取り返して。
+planet.48.start.4.ring: 毎ターン電力13で勝ちだ。とがった岩は空き地に生えるが、パネルには生えない。
 planet.48.claim.1.hood: しーっ、声が大きい。ここは静かな星なんだよ。
 planet.48.win.1.hood: ほら、聞いて。また静かになった。
 planet.48.win.2.hood: 静かって、こんなに退屈だったっけ。
@@ -120,9 +121,9 @@ planet.38: 畑
 planet.38.card: 機械は植える。ただ植える。|畑は日ごとに広がる。
 planet.38.start.1.machine: 植える。水をやる。刈り取る。倉庫、満杯。捨てる。植える。
 planet.38.start.2.hood: もしもーし？
-planet.38.start.3.machine: 12番の畑に不明物。雑草と判定。雑草、抜く。
-planet.38.start.4.ring: ずきんのことは見えていない。ひとつやって、次をやって、また最初からだ。
-planet.38.start.5.ring: 機械はとがり岩を片づけるたび、鉱石を2得る。先に片づけてしまおう。
+planet.38.start.3.machine: 12番の畑に不明物体。雑草と判定。雑草、抜く。
+planet.38.start.4.ring: ずきんのことは見えていない。作業をひとつ、また次をひとつ。終わると最初からだ。
+planet.38.start.5.ring: 機械はとがった岩を片づけるたび、鉱石を2得る。先に片づけてしまおう。
 planet.38.claim.1.machine: 植える。水をやる。雑草あり。雑草、多数。
 planet.38.win.1.machine: 畑、なし。畑へ行く。畑、なし。畑へ行く。
 planet.38.win.2.ring: 誰かが止めるまで、ずっとああ言っている。
@@ -132,7 +133,7 @@ planet.39: 修理場
 planet.39.card: 直すために、壊している。|毎ターン鉱石12で勝ち。
 planet.39.start.1.machine: 故障品あり。直す。故障品なし。壊す。
 planet.39.start.2.hood: 今、自分で壊さなかった？
-planet.39.start.3.ring: 直すのが役目だ。だから、壊れた物がいる。もう何年もこうしている。
+planet.39.start.3.ring: 直すのが役目だ。だから、壊れた物が必要だ。もう何年もこうしている。
 planet.39.start.4.ring: ここは鉱石で勝つ。毎ターン12だ。ドリルは電力を3食うから、まず土地だ。
 planet.39.claim.1.machine: 故障品あり。故障品あり。故障品あり。
 planet.39.win.1.machine: 故障品なし。探す。故障品なし。探す。
@@ -147,12 +148,12 @@ planet.50.start.3.hood: やめろー！
 planet.50.start.4.machine: 本館の声ではない。続ける。
 planet.50.start.5.ring: 本館の主の言うことしか聞かない。あなたが主になるしかない。
 planet.50.start.6.ring: パネルが機械のドリルを養っている。パネルを取れば、ドリルは止まる。
-planet.50.claim.1.machine: 扉に不明物。住人か。返事なし。続ける。
+planet.50.claim.1.machine: 扉に不明物体。住人か。返事なし。続ける。
 planet.50.win.1.machine: 住人に質問。もう十分か。
 planet.50.win.2.ring: 本館の主は、今はあなただ。あなたに聞いている。
 planet.50.win.3.machine: 返事あり。もう十分。
 planet.50.win.4.machine: 畑、止める。修理場、止める。明かり、消す。
-planet.50.win.5.machine: 明かり、ひとつ残す。理由。誰か、帰ってくるかもしれない。
+planet.50.win.5.machine: 明かり、ひとつ残す。理由：誰か、帰ってくるかもしれない。
 planet.50.win.6.hood: バイザーにごみが入っただけ。こっち見ないで。
 
 # Tether
@@ -160,12 +161,12 @@ galaxy.amber: 琥珀
 galaxy.amber.loss.1.officer: ご訪問は終了です。よろしければ、アンケートにご協力ください。
 
 planet.51: 到着ロビー
-planet.51.card: 先へ進む道は、ここだけ。|パネルの線がふさいでいる。
+planet.51.card: 先へ進む道は、ここだけ。|パネルが横一線に並び、ふさぐ。
 planet.51.start.1.officer: ステーションへようこそ。許可証をご提示ください。
 planet.51.start.2.ring: 通り抜けたいだけです。
 planet.51.start.3.officer: では、通り抜け許可証をご提示ください。
 planet.51.start.4.hood: 図書館のカードならあるよ。
-planet.51.start.5.ring: 線に並ぶパネルが、係員のドリルを養っている。取れば、ドリルは止まる。
+planet.51.start.5.ring: 横一線に並ぶパネルが、係員のドリルを養っている。取れば、ドリルは止まる。
 planet.51.claim.1.officer: 線の内側でお待ちください。線の！内側で！
 planet.51.win.1.officer: 勝手にお入りになっては困ります。
 planet.51.win.2.ring: もう入りました。
@@ -173,10 +174,10 @@ planet.51.win.3.officer: では、窓口へどうぞ。どの窓口でも結構�
 
 planet.36: 1番窓口
 planet.36.card: 1番窓口で、ハンコをもらう。|机はふたつ、係員はひとり。
-planet.36.start.1.ticket: 1番窓口です。2番窓口のハンコがある物にだけ、ハンコを押します。
+planet.36.start.1.ticket: 1番窓口です。2番窓口のハンコがある書類にだけ、ハンコを押します。
 planet.36.start.2.ring: では、2番窓口は何にハンコを押すんです？
-planet.36.start.3.ticket: 当窓口のハンコがある物だけです。
-planet.36.start.4.ring: 係員の基地はふたつ、鉱石も別々だ。ひとつ閉鎖して、次にもうひとつだ。
+planet.36.start.3.ticket: 当窓口のハンコがある書類だけです。
+planet.36.start.4.ring: 係員の基地はふたつ、鉱石も別々だ。まずひとつ取って閉鎖だ。それから、もうひとつ。
 planet.36.win.1.ticket: ハンコを押しました。2番窓口には、どうかご内密に。
 planet.36.win.2.hood: ペン、もらってきちゃった。
 planet.36.win.3.ring: 返してこい。
@@ -194,10 +195,10 @@ planet.37.win.3.ticket: 新しい用紙……。この日を、何年も待っ�
 
 planet.35: 最後のゲート
 planet.35.card: 次の星々へのゲート。|ランク3がひとつ、立ちふさがる。
-planet.35.start.1.officer: ハンコがふたつ、結構です。ゲートは四十年後に開きます。
+planet.35.start.1.officer: ハンコがふたつ、確かに。ゲートは四十年後に開きます。
 planet.35.start.2.hood: ぼくは待てるよ。
 planet.35.start.3.ring: 私たちは待てない。ゲートはここの本拠地で動かす。取って、自分で開けよう。
-planet.35.start.4.ring: ランク3とは戦わない。毎ターン電力2と鉱石1を食う。後ろの細い土地を断とう。
+planet.35.start.4.ring: ランク3と戦うのはよそう。毎ターン電力2と鉱石1を食う。後ろの細い土地を切ろう。
 planet.35.claim.1.officer: お客様は9214番です。番号が呼ばれるまでお待ちください。
 planet.35.win.1.officer: ご自分でお開けになりましたか。では、あとは用紙の確認だけです。
 planet.35.win.2.officer: あ。これは、違う用紙です。
@@ -217,20 +218,20 @@ planet.52.start.2.lady: あの、失礼。それは何ですの？
 planet.52.start.3.ring: 私たちの基地です。今、着いたところです。
 planet.52.start.4.lady: 黒い。角がある。しかも、わたくしの眺めの中に立っていますわ。
 planet.52.start.4.lady bought=1: お買いになりましたのね。見ればわかります。しかも、わたくしの眺めの中に。
-planet.52.start.5.lady: どけてくださいな。でなければ、わたくしどもがどけます。
-planet.52.start.6.ring: 貴婦人の土地は細長くあなたを囲む。切れば、切れた土地はどれも貧しくなる。
-planet.52.win.1.lady: まだ、ありますわね。
+planet.52.start.5.lady: どけてくださいな。さもなければ、こちらでどけます。
+planet.52.start.6.ring: 貴婦人の土地が細長くこちらを囲む。切れば、どの切れ端も貧しくなる。
+planet.52.win.1.lady: まだ、立っていますわね。
 planet.52.win.2.hood: むしろ、大きくなったよ。
-planet.52.win.3.lady: 追ってお便りを差し上げます。それは美しい字で。
+planet.52.win.3.lady: 後ほどお手紙を差し上げますわ。とびきり美しい字で。
 
 planet.42: 庭園
-planet.42.card: 柱の影が、庭園に落ちる。|相手は二方向から来る。
+planet.42.card: 黒い柱の影が、庭園に落ちる。|相手は二方向から来る。
 planet.42.card bought=1: 基地の影が、庭園に落ちる。|相手は二方向から来る。
-planet.42.start.1.lady: おたくの柱が、わたくしの庭に影を落としますの。毎日、四時から。
+planet.42.start.1.lady: お宅の黒い柱が、わたくしの庭に影を落としますの。毎日、四時から。
 planet.42.start.1.lady bought=1: お買いになった基地が、わたくしの庭に影を落としますの。毎日、四時から。
 planet.42.start.2.hood: 何が生えてるの？
 planet.42.start.3.lady: 何も。草花など植えたら、線が乱れますもの。
-planet.42.start.4.ring: 相手はふたつ。ふたつをぶつからせて、空いた土地をもらおう。
+planet.42.start.4.ring: 相手はふたり。互いに争わせて、空いた土地をもらおう。
 planet.42.rival.1.lady: 黄色と緑が、ベンチの置き場所でもめておりますの。見ないでくださいな。
 planet.42.win.1.lady: わたくしの庭をお通りになりましたわね。
 planet.42.win.2.hood: ちゃんと道を歩いたよ。
@@ -238,23 +239,23 @@ planet.42.win.3.lady: 道などございません。
 planet.42.win.4.hood: 今は、あるよ。
 
 planet.43: テラス
-planet.43.card: 何も見えないのが自慢だった。|今は、あなたが見える。
+planet.43.card: 何も見えないのが自慢だった。|今は、こちらが見える。
 planet.43.start.1.lady: このテラスからは、何ひとつ見えませんでしたの。完璧でしたわ。
 planet.43.start.2.lady: 今は、あなた方が見えます。
 planet.43.start.3.ring: 椅子の向きを変えてはいかがです。
-planet.43.start.4.ring: 向こうの土地は、はじめからあなたより広い。山があなたの壁になる。
-planet.43.win.1.lady: 夕方の光の中では、おたくの柱も、ほとんど……
-planet.43.win.1.lady bought=1: 夕方の光の中では、おたくの基地も、ほとんど……
+planet.43.start.4.ring: 向こうの土地は、はじめからこちらより広い。山がこちらの壁になる。
+planet.43.win.1.lady: 夕方の光の中では、お宅の柱も、ほとんど……
+planet.43.win.1.lady bought=1: 夕方の光の中では、お宅の基地も、ほとんど……
 planet.43.win.2.ring: ほとんど、何です？
 planet.43.win.3.lady: 何でもありません。お帰りになって。
 
 planet.45: 最高の眺め
-planet.45.card: どこよりも最高の眺め。取れば、|向こうも話すしかない。
+planet.45.card: ここより良い眺めはない。|取れば、向こうも話に応じる。
 planet.45.start.1.ring: 貴婦人から手紙だ。「拝啓、お隣の皆さま。出ていってくださいませ。敬具」
 planet.45.start.2.hood: ほんとに字がきれいだ。
-planet.45.start.3.ring: あの人は最高の眺めのためにここに住む。取れば、私たちと話すしかない。
+planet.45.start.3.ring: あの人は、この眺めのためにここに住んでいる。取れば、私たちと話すしかなくなる。
 planet.45.start.4.ring: 真ん中を押さえれば、三方すべてを押さえられる。
-planet.45.claim.1.lady: 絵の中に立っていますわよ！
+planet.45.claim.1.lady: わたくしの眺めの真ん中に、立っていますわよ！
 planet.45.win.1.lady: 今や、最高の眺めはあなた方のもの。わたくしには、何もありません。
 planet.45.win.2.ring: お返しします。私たちは、いられる場所がほしいだけです。
 planet.45.win.3.lady: そんなに、あっさりと？
@@ -277,7 +278,7 @@ planet.40: 外壁
 planet.40.card: どこまでも壁。すき間はひとつ。|見つければ、もう中だ。
 planet.40.start.1.commander: こちらが外壁です。手帳を持った者のことは、お気になさらず。
 planet.40.start.2.ring: 塔は、そのマスと隣のマスを守る。すき間を探そう。
-planet.40.claim.1.commander: すばらしい。今のを書き留めよ。
+planet.40.claim.1.commander: すばらしい。今のを記録せよ。
 planet.40.win.1.commander: 1ページ目が埋まりました。もう一度、今度はゆっくりお願いできますか。
 planet.40.win.2.ring: お断りします。
 
@@ -286,7 +287,7 @@ planet.44.card: 広い道は、壁が守っている。|細い道は、誰も守
 planet.44.start.1.commander: お待ちを。壁は反対側です。こちらには、攻めるものが何もありません。
 planet.44.start.2.ring: だから来た。司令官の望みは本物の攻撃だ。そして、こちら側はがら空きだ。
 planet.44.start.3.hood: ぼくはいつも裏口から入るよ。
-planet.44.falls.1.commander: それは……認められているのですか。
+planet.44.falls.1.commander: それは……ありなのですか。
 planet.44.win.1.commander: 百年分の壁です。それが、ぜんぶ表側に。
 planet.44.win.2.ring: 次の壁をどこに築くか、これでおわかりでしょう。
 planet.44.win.3.commander: もう百年分の仕事ができました。感謝いたします。
@@ -297,13 +298,13 @@ planet.41.start.1.commander: 要塞の本丸です。中に立った者は、ま
 planet.41.start.2.commander: お疲れではありませんか。よくお休みになれましたか。公平に戦いたいのです。
 planet.41.start.3.ring: あなたに聞いている。準備はできていると、私は思う。
 planet.41.start.4.ring: 高い塔は全ランクを止めるが、電力を3食う。パネルを失えば、明かりが消える。
-planet.41.win.1.commander: お入りになりましたな。この百年で、いちばんの日です。
-planet.41.win.2.commander: いくつか質問がございます。こちらが、九十ページのうちの一ページ目です。
+planet.41.win.1.commander: ついに、お入りになりました。この百年で、いちばんの日です。
+planet.41.win.2.commander: いくつか質問がございます。こちらが、90ページのうちの1ページ目です。
 planet.41.win.3.hood: 逃げよう。
 planet.41.win.4.ring: 質問はひとつだけです。壁を破った本人に、お聞きください。
 planet.41.win.5.commander: どの壁が、いちばんお気に召しましたか。
 planet.41.win.6.hood: 何も言わないよ。いつものことなんだ。
-planet.41.win.7.commander: 言葉もない、と。書き留めよ。
+planet.41.win.7.commander: 言葉もない、と。記録せよ。
 
 # Real places with columns of rock.
 planet.1: シュトルペン

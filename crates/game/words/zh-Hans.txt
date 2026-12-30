@@ -26,9 +26,9 @@
 #   eat 吃               feed 养                  starve 挨饿           give 给
 #   go dark 熄灭         its light goes out. The machine's lamp is 灯
 # Words that are two:
-#   key.again 重来       the planet once more       skill.again 再动     a unit moves once more
-#   sharp 精明            how cleverly the rivals play. Never 强度 or 强敌
-#   Crossing 渡水        Harvest 采石: quarrying, not crops          Deep drill 深层钻机
+#   key.again 重来       the planet once more       skill.again 再动一次     a unit moves once more
+#   sharp 智力, 聪明对手  how cleverly the rivals play. Never 强度 or 强敌
+#   Crossing 涉水        Harvest 采石: quarrying, not crops          Deep drill 深层钻机
 # Who says which "you": the top of zh-Hans-story.txt. The game says 你.
 #
 # Full width for 。，：？！、 and “ ”, no blank beside a number. Large, a row of a talk holds 12 characters.
@@ -78,7 +78,7 @@ key.next-page: 下一页
 key.find: 查找
 key.size: 大小
 key.rivals: 对手
-key.sharp: 精明
+key.sharp: 智力
 key.new: 换一颗
 key.unit: 小队
 key.panels: 光能板
@@ -91,7 +91,7 @@ key.rank-up: 升级
 key.base: 基地
 key.build: 建造
 key.skills: 技能
-key.learn: 学习
+key.learn: 学会
 key.sound: 音效
 key.music: 音乐
 key.language: 语言
@@ -156,15 +156,15 @@ unit.takes: 能拿下{what}。
 unit.tower-stops: 哨塔拦得住它。
 unit.eats: 吃2点能量和1块矿石。
 unit.raising: 升级也算行动。
-unit.raised: 这回合用来升级了，下回合再行动。
+unit.raised: 这回合升过级，下回合才能动。
 unit.done: 这回合行动过了。
 
 buy.rank-2: 升级后能拿下{what}。
 buy.rank-3: 能拿下{what}，每回合吃1块矿石。
 buy.panels: 铺设光能板，每回合给2点能量。
 buy.drill: 建造钻机，把3点能量变成{ore}块矿石。
-buy.tower: 拦住1级和2级小队，守住本格和相邻的格子。
-buy.high-tower: 把哨塔升级成高塔。只要有能量，谁都拦得住。
+buy.tower: 拦住1级和2级小队，守住这一格和相邻的格子。
+buy.high-tower: 把哨塔升级成高塔。只要有能量，所有小队都进不来。
 
 taken.any: 哪支小队都能拿下。
 taken.any thing=base: 哪支小队都能拿下，还能得到它四分之一的矿石。
@@ -181,9 +181,9 @@ yours.far units=1: 你的小队离得太远。
 
 water.name: 水面
 water.text: 谁也走不过去。
-water.crossing: 学会渡水，就能迈过一格。
+water.crossing: 学会涉水，就能跨过一格。
 spires.name: 石林
-spires.text: 什么也不给，还会蔓延。走进去就能清掉。
+spires.text: 什么也不给，还会越长越多。走进去就能清掉。
 land.name: 空地
 land.gives: 每回合给1点能量。
 land.walk: 你的小队可以在这里走。
@@ -191,13 +191,13 @@ land.tower: 哨塔守护相邻的土地。
 
 base.gives-both: 每回合给1块矿石和1点能量。
 base.gives-ore: 每回合给1块矿石。
-base.seat: 你这片土地的中心。
+base.seat: 这片土地的中心。
 base.units: 小队从这里出发。
-base.new-unit: 放在自己的土地上，新小队还能行动；放到新的土地上，就不能了。
+base.new-unit: 新小队放在自己地上，这回合还能动；直接放到新地上，就不能动了。
 panels.text: 每回合给2点能量。
 drill.text: 每回合把3点能量变成{ore}块矿石。
-tower.text: 拦住1级和2级小队，守住本格和相邻的格子。
-high-tower.text: 谁都拦得住，守住本格和相邻的格子。每回合要{energy}点能量。
+tower.text: 拦住1级和2级小队，守住这一格和相邻的格子。
+high-tower.text: 所有小队都进不来，守住这一格和相邻的格子。每回合要{energy}点能量。
 again.name: 再动一次
 again.text: 花{energy}点能量，让一支小队再动一次。
 
@@ -225,7 +225,7 @@ starves.name: 能量不够
 starves.text: 这回合结束时，会有{units}支小队熄灭。
 wins.name: {side}{turns}回合后获胜
 wins.name turns=1: {side}下回合获胜
-wins.text: 多抢些地，让他们抢不回来。
+wins.text: 快去抢地，别让他们占够。
 can-win.name: 你可以获胜了
 can-win.text: 现在就获胜，或者继续玩，直到整颗星球都归你。
 hold.name: 土地够了
@@ -235,7 +235,7 @@ cut.text: 每一块都有自己的基地和仓库。把它们连起来。
 rival.lost-base: {side}丢了基地
 rival.lost-base-text: 好事：一部分矿石归你了。他们又建了一座。
 rival.cut: {side}被切成两块
-rival.cut-energy: 他们会多得1块矿石。要是那边的小队挨饿，对你就是好事。
+rival.cut-energy: 他们每回合多1块矿石。但那边的小队要是挨饿，你就赚了。
 rival.cut-ore: 对你不利：新基地会多给他们1块矿石。
 rival.lost-units: {side}损失{units}支小队
 rival.lost-units-text: 被切断了，又没有地方建基地。
@@ -244,16 +244,16 @@ goal.name: 目标
 goal.hold: 占住{land}格中的{wanted}格，守{turns}回合。
 goal.hold turns=1: 占住{land}格中的{wanted}格。
 goal.you-hold: 你有{own}格。
-goal.ore: 每回合赚{wanted}块矿石。
-goal.you-make-ore: 你赚{ore}块。
-goal.energy: 每回合赚{wanted}点能量。
-goal.you-make-energy: 你赚{energy}点。
+goal.ore: 每回合产出{wanted}块矿石。
+goal.you-make-ore: 你产出{ore}块。
+goal.energy: 每回合产出{wanted}点能量。
+goal.you-make-energy: 你产出{energy}点。
 goal.take-all: 拿下{side}的每一格土地。
 goal.take-all-others: 拿下对手的每一格土地。
 goal.left: 还剩{tiles}格。
 
 # What rivals took since the last turn.
-lost.name: 你失去了
+lost.name: 你的损失
 lost.all: {list}。
 lost.units: {units}支小队
 lost.tiles: {tiles}格土地
@@ -288,16 +288,16 @@ lesson-name.bases: 基地
 lesson.land: 小队每回合能拿下一格。先点小队，再点发亮的格子。
 lesson.unit: 在基地用矿石买小队。每支小队每回合能拿下一格。
 lesson.energy: 小队吃能量，土地给能量。多占些地，不然小队会熄灭。
-lesson.skills: 花矿石学会一个技能。只在这颗星球上有效。
+lesson.skills: 花矿石学会一个技能。只管这一颗星球。
 lesson.bases: 2级小队能走进基地。四分之一的矿石归你。
 lesson.rank-2: 升级一支小队。它能拿下1级小队、钻机和基地。
 lesson.rank-3: 升级一支2级小队。它能拿下一切，每回合吃1块矿石。
 lesson.panels: 每回合给2点能量。在空地上铺一块。
 lesson.drill: 每回合把3点能量变成2块矿石。在空地上建一台。
-lesson.tower: 不让1级和2级小队进来，守住本格和相邻的格子。
-lesson.high-tower: 把哨塔升级成高塔。谁都拦得住，每回合要3点能量。
+lesson.tower: 不让1级和2级小队进来，守住这一格和相邻的格子。
+lesson.high-tower: 把哨塔升级成高塔。所有小队都进不来，每回合要3点能量。
 lesson.harvest: 清掉石林能得2块矿石。派一支小队过去。
-lesson.crossing: 小队能迈过一格水面。去对岸试试。
+lesson.crossing: 小队能跨过一格水面。去对岸试试。
 lesson.again: 行动过的小队，花3点能量就能再动一次。
 lesson.deep-drill: 你的钻机给3块矿石，不再是2块。结束回合吧。
 
@@ -306,8 +306,8 @@ skills.title: 技能
 skill.rank-2: 2级小队
 skill.rank-3: 3级小队
 skill.panels: 光能板
-skill.crossing: 渡水
-skill.again: 再动
+skill.crossing: 涉水
+skill.again: 再动一次
 skill.drill: 钻机
 skill.harvest: 采石
 skill.deep-drill: 深层钻机
@@ -316,13 +316,13 @@ skill.high-tower: 高塔
 skill-text.rank-2: 升级一支小队，它就能拿下1级小队、钻机和基地。
 skill-text.rank-3: 能拿下一切，每回合吃1块矿石。
 skill-text.panels: 铺设光能板，每回合给2点能量。
-skill-text.crossing: 小队能迈过一格宽的水面。
+skill-text.crossing: 小队能跨过一格宽的水面。
 skill-text.again: 花3点能量，让一支小队再动一次。
 skill-text.drill: 建造钻机，把3点能量变成2块矿石。
 skill-text.harvest: 清掉石林，能得2块矿石。
 skill-text.deep-drill: 每台钻机给3块矿石，不再是2块。
-skill-text.tower: 拦住1级和2级小队，守住本格和相邻的格子。
-skill-text.high-tower: 把哨塔升级成高塔。只要有能量，谁都拦得住。
+skill-text.tower: 拦住1级和2级小队，守住这一格和相邻的格子。
+skill-text.high-tower: 把哨塔升级成高塔。只要有能量，所有小队都进不来。
 skill.learnt: 已学会。
 skill.you-have: 你有{ore}块。
 skill.learn-first: 先学会{skill}。
@@ -331,11 +331,11 @@ skill.win-planet: 赢下“{planet}”就能得到。
 gift.free: 自由模式
 gift.size-6: 大小6
 gift.rivals-3: 3个对手
-gift.sharp: 精明对手
+gift.sharp: 聪明对手
 gift-text.free: 没有名字的星球。
 gift-text.size-6: 自由模式里有大小6的星球。
 gift-text.rivals-3: 自由模式里可以有第三个对手。
-gift-text.sharp: 自由模式里有最精明的对手。
+gift-text.sharp: 自由模式里有最聪明的对手。
 
 # The end of a match.
 end.name: {planet}|归{side}了
@@ -359,9 +359,9 @@ end.held: {side}占住{land}格中的{wanted}格，守了{turns}回合。
 end.held turns=1: {side}占住{land}格中的{wanted}格。
 end.last-base: 第{turn}回合：{rank}级小队拿下了你最后的基地。|没有空地再建一座了。
 advice.starved: 你的小队挨饿了。买之前先算算能量。
-advice.base: 他们越过了你的1级小队。在基地旁留一支2级小队，或者先下手。
+advice.base: 他们打穿了你的1级小队。在基地旁留一支2级小队，或者先下手。
 advice.units: 他们的小队更多。每支每回合都能拿下一格。
-advice.ore: 你的矿石一直攒着没花。放在仓库里，它什么也做不了。
+advice.ore: 矿石堆着没用，花出去才算数。
 advice.faster: 他们更快。先看看整颗星球，从没人的一边占起。
 
 # The map.
@@ -370,7 +370,7 @@ map.tap-galaxy: 已赢下{won}颗，共{all}颗。点一个星系。
 map.tap-planet: 已赢下{won}颗，共{all}颗。点一颗星球。
 map.closed: 未开放
 map.win-first: 先赢下{planets}。
-map.win-some: 在{names}中赢下{needs}个。|已赢下{won}个。
+map.win-some: {names}，赢下其中{needs}个。|已赢下{won}个。
 map.of-all: {now}/{all}
 map.win: 赢下{galaxy}
 map.win-of: {all}个中赢下{needs}个
@@ -391,10 +391,10 @@ store.price: {coins}枚金币
 
 # Free play.
 free.planet: 星球{number}
-free.number: 同一个号码，总是同一颗星球。
+free.number: 同一个编号，总是同一颗星球。
 free.size: 先选星球大小。
 free.rivals: 再选几个对手。
-free.sharp: 再选对手有多精明。
+free.sharp: 再选对手的智力。
 free.digits: 最后随便输四个数字。
 
 # The guide.
@@ -412,10 +412,10 @@ guide.land: 小队每回合能拿下一格，要挨着你的土地。途中最�
 guide.ore: 基地每回合给1块矿石，钻机给2块。同样的东西，你有得越多，下一个就越贵。
 guide.units: 1级，一道杠：能拿下空着的土地，对手的也行。2级，两道杠：能拿下1级小队、钻机和基地。3级还能拿下哨塔和所有小队。
 guide.energy: 一格空地给1点，光能板给2点。小队吃1点或2点，钻机吃3点。能量不够，小队就会熄灭。
-guide.skills: 赢下一颗星球，就永远得到它的技能。每一局里要花矿石才能学会，学得越多，下一个越贵。
-guide.bases: 2级小队能拿下基地。丢了基地或被切断的土地，会在没有小队的格子上另建一座。建不了，就全部丢掉，小队也一样。
-guide.towers: 哨塔守护它那一格，还有旁边属于你的格子，1级和2级小队进不来。高塔谁都拦得住，每回合要3点能量。能量没了，就谁也拦不住。
-guide.win: 占地占到标线，多半要守3回合，或者让对手一座基地也不剩，就可以获胜，也可以继续玩。对手先做到，或者你一座基地也没有了，你就输了。
+guide.skills: 赢下一颗星球，就永远得到它的技能。但每一局都要花矿石重新学，学得越多，下一个越贵。
+guide.bases: 2级小队能拿下基地。丢了基地或被切断的土地，会在没有小队的格子上冒出一座。没地方建，这片土地和上面的小队就全没了。
+guide.towers: 哨塔守护它那一格，还有旁边属于你的格子，1级和2级小队进不来。高塔让所有小队都进不来，每回合要3点能量。能量没了，就什么都拦不住。
+guide.win: 占地占到目标线，多半要守3回合，就能获胜。打掉对手所有基地也行。之后可以接着玩。对手先做到，或者你一座基地都不剩，你就输了。
 
 who.ring: 小环
 who.hood: 兜帽
@@ -492,7 +492,7 @@ said.page-before: 上一页
 said.next-page: 下一页
 said.size: 大小{size}
 said.rivals: {rivals}个对手
-said.sharp: 精明{sharp}
+said.sharp: 智力{sharp}
 said.number: 号码{number}
 
 page.name: Krateron
