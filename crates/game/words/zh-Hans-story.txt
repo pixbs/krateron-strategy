@@ -16,7 +16,7 @@ galaxy.tuff: 凝灰岩
 
 planet.31: 第一步
 planet.31.card: 一半族人跟别人走了。|夺回第一颗星球。
-planet.31.start.1.ring: 很好，你醒了。我是小环。带领族人的是你，我来帮忙。
+planet.31.start.1.ring: 你醒了，太好了。我是小环。族人归你带，我给你帮忙。
 planet.31.start.2.ring: 如今一半族人跟了另一个首领。找找蓝色的光。
 planet.31.start.3.ring: 这是你的小队。点一下。发亮的格子，它都能去。
 planet.31.claim.1.ring: 那块地归你了。小队每回合能动一次。
@@ -30,7 +30,7 @@ planet.31.win.2.ring: 还有两颗。这下他们知道我们要来了。
 planet.32: 紧闭的大门
 planet.32.card: 他们的钻机堵住了大门。|光能板在冰下沉睡。
 planet.32.start.1.ring: 他们的钻机堵住了你唯一的出路。1级小队拿不下它，2级可以。
-planet.32.start.2.ring: 花矿石学会“2级小队”，再升级一支。学会的技能，只管这一颗星球。
+planet.32.start.2.ring: 花矿石学会“2级小队”，再升级一支。学会的技能，只在这颗星球上有效。
 planet.32.start.3.ring: 小队吃能量，土地给能量。两支都升级，就会有一支熄灭。
 planet.32.skill.1.ring: 你的矿石够学一个技能了。点“技能”看看。
 planet.32.energy.1.ring: 看那道闪电。下回合能量就用完了，会有一支小队熄灭。
@@ -39,15 +39,15 @@ planet.32.count.1.ring turns=1: {who}下回合就赢了。快去抢地，别让�
 planet.32.count.1.ring: {who}再过{turns}回合就赢了。快去抢地，别让他们占够。
 planet.32.hold.1.ring: 地够了。现在守住就行。
 planet.32.hold.2.ring: 再守{turns}回合，你就赢了。
-planet.32.founds.1.ring: 那座基地不是谁建的。一片地没了基地，会自己冒出一座。你的地也是。
+planet.32.founds.1.ring: 那座基地没人建，是自己冒出来的。哪片地没了基地，都会再冒一座，你的也一样。
 planet.32.win.1.ring: 光能板在这冰下沉睡。一块能养两支小队。带上它们。
 planet.32.win.2.ring: 他们有几支小队投奔了我们。他们也厌倦了。
 
 planet.33: 另一个首领
 planet.33.card: 他们首领的基地在这里。|拿下它，不然丢的是你的。
 planet.33.start.1.ring: 他们首领的主基地就在这里。2级小队能走进基地。你能进去，他们也能进来。
-planet.33.start.2.ring: 到这里还得再学一次，升级一支小队，抢先拿下他们的基地。
-planet.33.start.3.ring: 你的钻机把3点能量变成2块矿石。光能板在这里不用再学：一块养两支小队。
+planet.33.start.2.ring: “2级小队”在这里得重新学。学会了就升级一支，抢先拿下他们的基地。
+planet.33.start.3.ring: 钻机把3点能量变成2块矿石。光能板你已赢到手，不用再学：一块养两支小队。
 planet.33.base.1.ring: 你的基地丢了。新的冒出来了，就是家底薄了。守住它。
 planet.33.poor.1.ring: 你能量有余，矿石不足。钻机每回合把3点能量变成2块矿石。
 planet.33.win.1.ring: 玄武岩的族人又是一家了。钻机归你了。
@@ -62,7 +62,7 @@ planet.47.card: 一片湖，两条路。|一座基地，一个对手。
 planet.47.start.1.hood: 嘘。这边。别，别看我。装得自然点。
 planet.47.start.2.ring: 谁都看得见你，兜帽。这里只有你在说悄悄话。
 planet.47.start.3.hood: 我要找个能打的。你能打吗？跟我的队伍过两招，就两招。
-planet.47.start.4.ring: 绕过湖有两条路。走一条进攻，另一条守住。
+planet.47.start.4.ring: 绕湖有两条路。一条进攻，一条防守。
 planet.47.rival.1.hood: 小心点啊。那可是我最好的小队。
 planet.47.win.1.hood: 你真能打。录用了。
 planet.47.win.2.hood: 我的基地被贼偷了。我漂亮的基地啊。从那以后，我就没合过眼。
@@ -82,7 +82,7 @@ planet.48: 安静的星球
 planet.48.card: 这里靠能量取胜：每回合13点，|要赶在蓝方占够地之前。
 planet.48.start.1.hood: 这颗星球本来也是我的。图个清静。我来这儿想事情。
 planet.48.start.2.ring: 也被他们抢走了？
-planet.48.start.3.hood: 先是我的基地，再是我的清静。求你了，帮我拿回来吧。
+planet.48.start.3.hood: 基地没了，连清静也没了。求你了，帮我拿回来吧。
 planet.48.start.4.ring: 每回合产出13点能量就能赢。石林会长到空地上，但长不到光能板上。
 planet.48.claim.1.hood: 小声点。这可是安静的星球。
 planet.48.win.1.hood: 你听。又安静了。
@@ -98,16 +98,16 @@ planet.49.falls.1.hood: 门！轻点儿，那可是我的门啊。
 planet.49.win.1.ring: 成了。我去翻翻记录，也许能查出贼是谁。
 planet.49.win.2.ring: 奇怪。从第一天到现在，这座基地只有过一个主人。
 planet.49.win.3.ring: 兜帽。根本没人偷它。你让我们打的，是你自己的队伍。
-planet.49.win.4.hood: 说“偷”就太重了。我不过是走了一小会儿神。
+planet.49.win.4.hood: “偷”字说重了。我就是一时没看住。
 planet.49.win.5.ring: 别跟我说。跟替你打仗的那位说。
-planet.49.win.6.hood: 你说得对。对不起。没人会来看一座基地。被偷了，才有人来。
+planet.49.win.6.hood: 你说得对。对不起。基地好好的，没人来看。说被偷了，才有人来。
 planet.49.win.7.hood: 再说，你打得多好啊。带上我吧？
-planet.49.win.8.ring: 这我说了不算。领头的是你。
+planet.49.win.8.ring: 这我说了不算，兜帽。领头的另有其人。你说呢？
 planet.49.win.9.hood: 你一个字也没说。
 planet.49.win.10.hood: 那就是没说不行。我去拿斗篷。
 
 galaxy.galena: 方铅矿
-galaxy.galena.begin.1.ring: 这里从前有主人。后来他们走了，谁也没告诉机器。
+galaxy.galena.begin.1.ring: 这里从前有主人。后来他们走了，忘了跟机器说一声。
 galaxy.galena.begin.2.hood: 家里没人？我可不喜欢。这也太整齐了。
 galaxy.galena.begin.3.ring: 它们占的地一天比一天多。得有人去关掉它们。
 galaxy.galena.loss.1.machine: 请再来。位置已保留。
@@ -141,7 +141,7 @@ planet.50.start.1.machine: 请示主人：够了吗？无人回答。继续。
 planet.50.start.2.ring: 原来是这样。有人吩咐它们一直干下去，直到有人喊停。
 planet.50.start.3.hood: 停！
 planet.50.start.4.machine: 声音并非来自主楼。继续。
-planet.50.start.5.ring: 谁占着主楼，它就只听谁的。那就得是你。
+planet.50.start.5.ring: 谁占着主楼，它就听谁的。所以得你来占。
 planet.50.start.6.ring: 光能板养着它的钻机。拿下光能板，钻机就停了。
 planet.50.claim.1.machine: 门口发现不明物体。是主人吗？无人回答。继续。
 planet.50.win.1.machine: 请示主人：够了吗？
@@ -152,7 +152,7 @@ planet.50.win.5.machine: 保留一盏灯。原因：也许有人回家。
 planet.50.win.6.hood: 我面罩里进沙子了。别看我。
 
 galaxy.amber: 琥珀
-galaxy.amber.loss.1.officer: 您的来访已结束。请对本次服务作出评价。
+galaxy.amber.loss.1.officer: 您的业务已办理完毕。请对本次服务作出评价。
 
 planet.51: 抵达
 planet.51.card: 往前走，必须经过这里。|光能板排成一线，拦住了路。
@@ -171,7 +171,7 @@ planet.36.card: 得去1号窗口盖个章。|一个办事员，两张桌子。
 planet.36.start.1.ticket: 这里是1号窗口。2号窗口盖过章的，本窗口才盖章。
 planet.36.start.2.ring: 那2号窗口给什么盖章？
 planet.36.start.3.ticket: 本窗口盖过章的。
-planet.36.start.4.ring: 他有两座基地，矿石各算各的。先关掉一座，再关另一座。
+planet.36.start.4.ring: 他有两座基地，矿石各算各的。先关停一座，再关停另一座。
 planet.36.win.1.ticket: 您的章盖好了。请不要告诉2号窗口。
 planet.36.win.2.hood: 我拿了支笔。
 planet.36.win.3.ring: 放回去。
@@ -192,7 +192,7 @@ planet.35.card: 门后是别的星球。|一支3级小队拦在路上。
 planet.35.start.1.officer: 两个章，很好。四十年后，大门将为您打开。
 planet.35.start.2.hood: 我有的是时间。
 planet.35.start.3.ring: 我们没有。大门由这里的主基地控制。拿下它，自己开门。
-planet.35.start.4.ring: 别跟3级小队硬拼。它每回合吃2点能量和1块矿石。切断它身后那条窄地。
+planet.35.start.4.ring: 别跟3级小队硬拼。它每回合吃2点能量和1块矿石。切断它身后那条细长的地。
 planet.35.claim.1.officer: 您是9214号。请等候叫号。
 planet.35.win.1.officer: 您自己把门打开了。那就只差核对表格了。
 planet.35.win.2.officer: 哎呀。这张表不对。
@@ -232,9 +232,9 @@ planet.42.win.3.lady: 那里没有小路。
 planet.42.win.4.hood: 现在有了。
 
 planet.43: 露台
-planet.43.card: 她就喜欢这里一片空旷。|现在，空旷里多了个你。
+planet.43.card: 她就喜欢这里空空荡荡。|现在多了个你。
 planet.43.start.1.lady: 从前在这露台上望出去，什么都没有。完美。
-planet.43.start.2.lady: 现在，看得见您。
+planet.43.start.2.lady: 现在倒好，一眼就看见您。
 planet.43.start.3.ring: 您可以把椅子转过去。
 planet.43.start.4.ring: 他们一开始地盘就比你大。那座山就是你的墙。
 planet.43.win.1.lady bought=1: 在夕阳里，您的基地几乎……
@@ -248,8 +248,8 @@ planet.45.start.1.ring: 她来信了。“亲爱的邻居：请搬走。此致�
 planet.45.start.2.hood: 字还真漂亮。
 planet.45.start.3.ring: 她住在这里，就为了这片最美的风景。拿下它，她就得跟我们谈。
 planet.45.start.4.ring: 占住中间，三面都在你手里。
-planet.45.claim.1.lady: 您站到我的画面里了！
-planet.45.win.1.lady: 现在，最美的风景是您的了。我没得看了。
+planet.45.claim.1.lady: 您挡着我的风景了！
+planet.45.win.1.lady: 现在，最美的风景是您的了。我什么也没有了。
 planet.45.win.2.ring: 可以还给您。我们只想有个落脚的地方。
 planet.45.win.3.lady: 就这么简单？
 planet.45.win.4.lady: 那就留下吧。不过，往左一点。再往左。停。
@@ -260,9 +260,9 @@ planet.45.win.7.lady bought=1: 基地后面。
 planet.45.win.7.lady: 石柱后面。
 
 galaxy.granite: 花岗岩
-galaxy.granite.begin.1.commander: 早上好。我们修了一百年的城墙。
+galaxy.granite.begin.1.commander: 早上好。我们修城墙，修了一百年。
 galaxy.granite.begin.2.commander: 从来没有人来过。
-galaxy.granite.begin.3.commander: 能不能请您来攻打我们？真打，用全力。
+galaxy.granite.begin.3.commander: 能不能请您来攻打我们？要动真格的，千万别手下留情。
 galaxy.granite.begin.4.hood: 我喜欢他。
 galaxy.granite.loss.1.commander: 这就完了？请您明天再来。
 
@@ -277,9 +277,9 @@ planet.40.win.2.ring: 不能。
 planet.44: 后门
 planet.44.card: 宽的路口有墙守着。|窄的路口没人守。
 planet.44.start.1.commander: 等等。墙在另一边。这边没什么可打的。
-planet.44.start.2.ring: 所以我们才来。他要的是真打，这边正好敞着。
+planet.44.start.2.ring: 所以我们才来。他要我们动真格的。动真格的，就不会往墙上撞。
 planet.44.start.3.hood: 我向来走后门。
-planet.44.falls.1.commander: 这也行？
+planet.44.falls.1.commander: 还能这样？
 planet.44.win.1.commander: 一百年的城墙。全修在了正面。
 planet.44.win.2.ring: 现在您知道下一道该修在哪儿了。
 planet.44.win.3.commander: 又有一百年的活儿了。谢谢您。

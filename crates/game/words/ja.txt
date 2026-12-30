@@ -12,7 +12,7 @@
 #   base 基地             panels パネル, 1枚          drill ドリル          tower 塔, high tower 高い塔
 #   spires とがった岩    pointed rock that grows: 生える. Never plain 岩
 #   columns 柱            the player's basalt, as the lady sees it
-#   unit ユニット        a squad of three. Counted {n}ユニット, never 体: that counts one body
+#   unit ユニット        a squad of three. Counted ユニット{n}体, as every game does
 #   rank ランク          raise a unit 上げる, ランクを上げる. Heard on its key: ランクアップ
 #   ore 鉱石              energy 電力                 store 倉庫            skill スキル, learn 習得
 #   tile マス             land 土地, empty 空き地. No second word for the land of a side
@@ -199,7 +199,7 @@ land.tower: 塔は隣の土地も守る。
 
 base.gives-both: 毎ターン鉱石1と電力1を生む。
 base.gives-ore: 毎ターン鉱石1を生む。
-base.seat: この土地のかなめ。
+base.seat: この土地の中心。
 base.units: ユニットはここから出てくる。
 base.new-unit: 新しいユニットは、自分の土地に置けばまだ動ける。外に置くと行動ずみ。
 panels.text: 毎ターン電力2を生む。
@@ -227,7 +227,7 @@ turn.theirs: 相手の番。
 climbs.name: 値上がり
 climbs.text: 次の{thing}は鉱石{price}。多く持つほど値が上がる。
 starves.name: 電力不足
-starves.text: このターンの終わりに、{units}ユニットの明かりが消える。
+starves.text: このターンの終わりに、ユニット{units}体の明かりが消える。
 wins.name: {side}の勝ちまで{turns}ターン
 wins.name turns=1: 次のターンで{side}の勝ち
 wins.text: 取り返しきれないほど、土地を奪おう。
@@ -236,13 +236,13 @@ can-win.text: 今ここで勝つか、星がまるごと手に入るまで続け
 hold.name: 土地は十分
 hold.text: あと{turns}ターン守れば勝ち。
 cut.name: 土地が分断された
-cut.text: 分かれた土地ごとに、基地と倉庫が別になる。つなぎ直そう。
+cut.text: 分かれた土地ごとに、基地も鉱石も電力も別になる。つなぎ直そう。
 rival.lost-base: {side}が基地を失った
 rival.lost-base-text: いい知らせ。相手の鉱石の一部が手に入った。相手には新しい基地ができた。
 rival.cut: {side}の土地が分断された
 rival.cut-energy: 相手の鉱石が1増える。そこのユニットが飢えれば、こちらの得。
 rival.cut-ore: こちらの損。新しい基地が、相手の鉱石を1増やす。
-rival.lost-units: {side}が{units}ユニットを失った
+rival.lost-units: {side}がユニットを{units}体失った
 rival.lost-units-text: 切り離されて、基地を作る場所もなかった。
 
 goal.name: 目標
@@ -257,21 +257,21 @@ goal.take-all: {side}のマスをすべて取る。
 goal.take-all-others: 相手のマスをすべて取る。
 goal.left: 残り{tiles}マス。
 
-# One plate, read from top to bottom: 失ったもの / 1ユニットと土地2マス。青のランク2に取られた。
+# One plate, read from top to bottom: 失ったもの / ユニット1体と土地2マス。青のランク2に取られた。
 lost.name: 失ったもの
 lost.all: {list}。
-lost.units: {units}ユニット
+lost.units: ユニット{units}体
 lost.tiles: 土地{tiles}マス
 lost.bases: 基地{bases}か所
 lost.took: {side}のランク{rank}に取られた。
 lost.took-two: {side}のランク{rank}と、{other}のランク{other_rank}に取られた。
-lost.took-many: {units}ユニットに取られた。
+lost.took-many: ユニット{units}体に取られた。
 lost.cut: {side}のランク{rank}に切り離された。基地を作る場所もなかった。
 lost.cut-two: {side}のランク{rank}と、{other}のランク{other_rank}に切り離された。基地を作る場所もなかった。
-lost.cut-many: {units}ユニットに切り離された。基地を作る場所もなかった。
-lost.cut-some: {units}ユニットは切り離された。基地を作る場所もなかった。
+lost.cut-many: ユニット{units}体に切り離された。基地を作る場所もなかった。
+lost.cut-some: {units}体は切り離された。基地を作る場所もなかった。
 lost.dark: 電力が切れていた。
-lost.dark-some: {units}ユニットは電力が切れていた。
+lost.dark-some: {units}体は電力が切れていた。
 
 since.took: {side}のランク{rank}に、{thing}を取られた。
 since.took-unit: {side}のランク{rank}に、ランク{lost}を取られた。
@@ -292,12 +292,12 @@ lesson-name.energy: 電力
 lesson-name.skills: スキル
 lesson-name.bases: 基地
 lesson.land: ユニットは毎ターン1マス取れる。タップして、光るマスを選ぼう。
-lesson.unit: 鉱石があれば、基地でユニットを買える。1ユニットが毎ターン1マス取る。
+lesson.unit: 鉱石があれば、基地でユニットを買える。1体が毎ターン1マス取る。
 lesson.energy: ユニットが食い、土地が生む。土地を取らないと、ユニットの明かりが消える。
 lesson.skills: 鉱石を払って習得する。この星のあいだ使える。
 lesson.bases: ランク2は基地に入れる。その鉱石の4分の1が手に入る。
 lesson.rank-2: ユニットのランクを上げよう。ランク1、ドリル、基地を取れる。
-lesson.rank-3: ランク2を上げよう。何でも取れるが、毎ターン鉱石を1食う。
+lesson.rank-3: ランク2をランク3に上げよう。何でも取れるが、毎ターン鉱石を1食う。
 lesson.panels: 毎ターン電力2を生む。空き地に建てよう。
 lesson.drill: 毎ターン電力3を鉱石2に変える。空き地に建てよう。
 lesson.tower: ここと隣のマスに、ランク1と2を入れない。
@@ -367,7 +367,7 @@ end.held turns=1: {side}が{land}マス中{wanted}マスを押さえた。
 end.last-base: {turn}ターン目、ランク{rank}に最後の基地を取られた。|新しい基地を作る空き地もなかった。
 advice.starved: ユニットが飢えた。買う前に、電力を数えよう。
 advice.base: ランク1では止められなかった。基地の隣にランク2を置くか、先に攻めよう。
-advice.units: 相手のほうがユニットが多かった。1ユニットが毎ターン1マス取る。
+advice.units: 相手のほうがユニットが多かった。1体が毎ターン1マス取る。
 advice.ore: 鉱石を使わずにいた。倉庫の中では、何も生まない。
 advice.faster: 相手のほうが速かった。星全体を見て、空いている側から取ろう。
 
@@ -417,12 +417,12 @@ guide-name.towers: 塔
 guide-name.win: 勝ちと負け
 guide.land: ユニットは毎ターン、自分の土地の隣のマスをひとつ取れる。そこまでは、自分の土地の中を4マスまで歩ける。
 guide.ore: 毎ターン、基地は鉱石1、ドリルは2を生む。何でも、多く持つほど値が上がる。
-guide.units: ランク1は線が1本。空き地を取れる。相手の空き地も。ランク2は線が2本。ランク1、ドリル、基地を取れる。ランク3は塔も、どのユニットも取れる。
+guide.units: ランク1は印の線が1本。空き地を取れる。相手の空き地も。ランク2は線が2本。ランク1、ドリル、基地を取れる。ランク3は塔も、どのユニットも取れる。
 guide.energy: 空き地は1、パネルは2を生む。ユニットは1か2、ドリルは3を食う。足りないと、ユニットの明かりが消える。
 guide.skills: 星で勝つと、スキルがずっと自分のものになる。試合の中では、鉱石を払って習得する。ひとつ習得するたび、次の値が上がる。
 guide.bases: ランク2は基地を取れる。基地を失った土地や分断された土地は、ユニットのいないマスに新しい基地を作る。作れなければ、ユニットごとすべて失う。
-guide.towers: 塔は、そのマスと隣の自分のマスを守る。ランク1と2は入れない。高い塔は毎ターン電力3で、すべてを止める。電力が尽きると、誰も止められない。
-guide.win: 土地を目印の線まで増やし、たいてい3ターン守る。または、相手の基地をすべてなくす。そこで勝つか、続けるかを選べる。相手に同じことをされるか、自分の基地がなくなると負け。
+guide.towers: 塔は、そのマスと隣の自分のマスを守る。ランク1と2は入れない。高い塔は毎ターン電力3で、すべてを止める。電力が尽きると、何も止められなくなる。
+guide.win: 土地を目印の線まで増やして守りきる。たいてい3ターンだ。または、相手の基地をすべてなくす。そこで勝つか、続けるかを選べる。相手に同じことをされるか、自分の基地がなくなると負け。
 
 # WHO SPEAKS
 who.ring: リング
@@ -457,8 +457,8 @@ said.choose: マスを選ぶ
 said.choose-for: {thing}：マスを選ぶ
 said.turn: ターン{turn}
 said.turn-of: {side}の番
-said.rival: {side}：土地{land}、{units}ユニット
-said.lost-units: {units}ユニット失った
+said.rival: {side}：土地{land}、ユニット{units}体
+said.lost-units: ユニットを{units}体失った
 said.lost-land: 土地を{land}失った
 said.lost-bases: 基地を{bases}か所失った
 said.goal-last: 目標：相手の最後の土地{land}を取る
