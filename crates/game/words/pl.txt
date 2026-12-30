@@ -5,7 +5,7 @@
 #   panels          panele               rank            ranga. „Ranga 2” is also the unit that has it
 #   drill           świder               ore             ruda
 #   tower           wieża                energy          energia
-#   high tower      wysoka wieża         skill           zdolność. Learn: poznać
+#   high tower      wysoka wieża         skill           zdolność. Learn: opanować
 #   spires          iglice. Clear: kruszyć               coin      moneta
 #   realm, land     twoja ziemia         turn            tura. Move: ruch
 #   tile            pole                 goes dark       gaśnie
@@ -65,7 +65,7 @@ key.title: Krateron
 key.play: Graj
 key.free: Wolna gra
 key.galaxies: Galaktyki
-key.page-before: Wcześniej
+key.page-before: Wstecz
 key.next-page: Dalej
 key.find: Znajdź
 key.size: Rozmiar
@@ -83,7 +83,7 @@ key.base: Baza
 key.build: Buduj
 key.move-again: Drugi ruch
 key.skills: Zdolności
-key.learn: Poznaj
+key.learn: Opanuj
 key.sound: Dźwięk
 key.music: Muzyka
 key.motion: Ruch
@@ -156,10 +156,10 @@ takes.all: wszystko
 takes.all-but-high: wszystko prócz wysokiej wieży
 
 unit.takes: Bierze {what}.
-unit.tower-stops: Nie minie wieży.
+unit.tower-stops: Nie przejdzie obok wieży.
 unit.eats: Je 2 energii i 1 rudę.
-unit.raising: Awans to jej ruch.
-unit.raised: Awans był jej ruchem. Znów ruszy w następnej turze.
+unit.raising: Awans zużywa jej ruch.
+unit.raised: Awans zużył jej ruch. Znów ruszy w następnej turze.
 unit.done: W tej turze już się ruszyła.
 
 buy.rank-2: Bierze {what}.
@@ -223,8 +223,10 @@ dear.energy: Kosztuje {price} energii, masz {energy}.
 # News of the match.
 turn.theirs: Teraz ruszają się oni.
 climbs.name: Ceny rosną
-climbs.text: Następny {thing} kosztuje {price} rudy. Każdy twój dodaje 1.
-climbs.text thing=panels: Następne {thing} kosztują {price} rudy. Każde twoje dodają 1.
+climbs.text: Następny {thing} kosztuje {price} rudy. Każdy, który już masz, podnosi cenę o 1.
+climbs.text thing=panels: Następne {thing} kosztują {price} rudy. Każde, które już masz, podnoszą cenę o 1.
+climbs.text thing=tower: Następna {thing} kosztuje {price} rudy. Każda, którą już masz, podnosi cenę o 1.
+climbs.text thing=high-tower: Następna {thing} kosztuje {price} rudy. Każda, którą już masz, podnosi cenę o 1.
 starves.name: Za mało energii
 starves.text units=one: {units} oddział zgaśnie z końcem tej tury.
 starves.text units=few: {units} oddziały zgasną z końcem tej tury.
@@ -268,7 +270,7 @@ goal.left: Zostało {tiles} pól.
 goal.left tiles=one: Zostało {tiles} pole.
 goal.left tiles=few: Zostały {tiles} pola.
 
-# The plate at the start of a turn: „1 oddział i 2 pola. To ranga 2 niebieskich.”
+# The plate at the start of a turn: „1 oddział i 2 pola. Zrobiła to ranga 2 niebieskich.”
 # The sides always come in this order: blue, green, yellow.
 lost.name: Twoje straty
 lost.all: {list}.
@@ -281,20 +283,20 @@ lost.tiles: {tiles} pól
 lost.bases bases=one: {bases} baza
 lost.bases bases=few: {bases} bazy
 lost.bases: {bases} baz
-lost.took: To {side}, ranga {rank}.
-lost.took side=yellow: To ranga {rank} żółtych.
-lost.took side=green: To ranga {rank} zielonych.
-lost.took side=blue: To ranga {rank} niebieskich.
-lost.took-two: To {side}, ranga {rank}, i {other}, ranga {other_rank}.
-lost.took-two side=blue other=blue: To rangi {rank} i {other_rank} niebieskich.
-lost.took-two side=green other=green: To rangi {rank} i {other_rank} zielonych.
-lost.took-two side=yellow other=yellow: To rangi {rank} i {other_rank} żółtych.
-lost.took-two side=blue other=green: To ranga {rank} niebieskich i ranga {other_rank} zielonych.
-lost.took-two side=blue other=yellow: To ranga {rank} niebieskich i ranga {other_rank} żółtych.
-lost.took-two side=green other=yellow: To ranga {rank} zielonych i ranga {other_rank} żółtych.
-lost.took-many: To {units} oddziałów.
-lost.took-many units=one: To {units} oddział.
-lost.took-many units=few: To {units} oddziały.
+lost.took: Zrobili to {side}, ranga {rank}.
+lost.took side=yellow: Zrobiła to ranga {rank} żółtych.
+lost.took side=green: Zrobiła to ranga {rank} zielonych.
+lost.took side=blue: Zrobiła to ranga {rank} niebieskich.
+lost.took-two: Zrobili to {side}, ranga {rank}, i {other}, ranga {other_rank}.
+lost.took-two side=blue other=blue: Zrobiły to rangi {rank} i {other_rank} niebieskich.
+lost.took-two side=green other=green: Zrobiły to rangi {rank} i {other_rank} zielonych.
+lost.took-two side=yellow other=yellow: Zrobiły to rangi {rank} i {other_rank} żółtych.
+lost.took-two side=blue other=green: Zrobiły to ranga {rank} niebieskich i ranga {other_rank} zielonych.
+lost.took-two side=blue other=yellow: Zrobiły to ranga {rank} niebieskich i ranga {other_rank} żółtych.
+lost.took-two side=green other=yellow: Zrobiły to ranga {rank} zielonych i ranga {other_rank} żółtych.
+lost.took-many: Zrobiło to {units} oddziałów.
+lost.took-many units=one: Zrobił to {units} oddział.
+lost.took-many units=few: Zrobiły to {units} oddziały.
 lost.cut: Odcięci przez: {side}, ranga {rank}. Na bazę nie było miejsca.
 lost.cut side=yellow: Odcięła je ranga {rank} żółtych. Na bazę nie było miejsca.
 lost.cut side=green: Odcięła je ranga {rank} zielonych. Na bazę nie było miejsca.
@@ -316,19 +318,19 @@ lost.dark: Zabrakło energii.
 lost.dark-some: Bez energii: {units}.
 
 # „Niebiescy rangą 2 wzięli twoją bazę.”
-since.took thing=land: {side} rangą {rank} wzięli twoją ziemię.
-since.took thing=panels: {side} rangą {rank} wzięli twoje {thing}.
-since.took: {side} rangą {rank} wzięli twój {thing}.
-since.took thing=base: {side} rangą {rank} wzięli twoją bazę.
-since.took thing=tower: {side} rangą {rank} wzięli twoją wieżę.
-since.took thing=high-tower: {side} rangą {rank} wzięli twoją wysoką wieżę.
-since.took-unit: {side} rangą {rank} wzięli twoją rangę {lost}.
-since.took-both thing=land: {side} rangą {rank} wzięli twoją rangę {lost} i ziemię.
-since.took-both thing=panels: {side} rangą {rank} wzięli twoją rangę {lost} i {thing}.
-since.took-both: {side} rangą {rank} wzięli twoją rangę {lost} i {thing}.
-since.took-both thing=base: {side} rangą {rank} wzięli twoją rangę {lost} i bazę.
-since.took-both thing=tower: {side} rangą {rank} wzięli twoją rangę {lost} i wieżę.
-since.took-both thing=high-tower: {side} rangą {rank} wzięli twoją rangę {lost} i wysoką wieżę.
+since.took thing=land: {side}: ranga {rank} wzięła twoją ziemię.
+since.took thing=panels: {side}: ranga {rank} wzięła twoje {thing}.
+since.took: {side}: ranga {rank} wzięła twój {thing}.
+since.took thing=base: {side}: ranga {rank} wzięła twoją bazę.
+since.took thing=tower: {side}: ranga {rank} wzięła twoją wieżę.
+since.took thing=high-tower: {side}: ranga {rank} wzięła twoją wysoką wieżę.
+since.took-unit: {side}: ranga {rank} wzięła twoją rangę {lost}.
+since.took-both thing=land: {side}: ranga {rank} wzięła twoją rangę {lost} i ziemię.
+since.took-both thing=panels: {side}: ranga {rank} wzięła twoją rangę {lost} i {thing}.
+since.took-both: {side}: ranga {rank} wzięła twoją rangę {lost} i {thing}.
+since.took-both thing=base: {side}: ranga {rank} wzięła twoją rangę {lost} i bazę.
+since.took-both thing=tower: {side}: ranga {rank} wzięła twoją rangę {lost} i wieżę.
+since.took-both thing=high-tower: {side}: ranga {rank} wzięła twoją rangę {lost} i wysoką wieżę.
 since.it-took thing=land: Wzięła twoją ziemię.
 since.it-took thing=panels: Wzięła twoje {thing}.
 since.it-took: Wzięła twój {thing}.
@@ -356,7 +358,7 @@ lesson-name.bases: Bazy
 lesson.land: Oddział zajmuje jedno pole na turę. Dotknij go, potem jasnego pola.
 lesson.unit: Baza sprzedaje oddziały za rudę. Każdy zajmuje jedno pole na turę.
 lesson.energy: Oddziały ją jedzą, ziemia ją daje. Zajmij ziemię, bo oddział zgaśnie.
-lesson.skills: Zapłać rudą i poznaj jedną. Działa tylko na tej planecie.
+lesson.skills: Zapłać rudą i opanuj jedną. Działa tylko na tej planecie.
 lesson.bases: Ranga 2 wchodzi do bazy. Ćwierć jej rudy jest twoja.
 lesson.rank-2: Awansuj oddział. Bierze rangę 1, świdry i bazy.
 lesson.rank-3: Awansuj rangę 2. Bierze wszystko i je 1 rudę na turę.
@@ -365,7 +367,7 @@ lesson.drill: Robi z 3 energii 2 rudy na turę. Zbuduj go na pustej ziemi.
 lesson.tower: Zatrzymuje rangi 1 i 2, tu i obok.
 lesson.high-tower: Podwyższ wieżę. Zatrzymuje każdego za 3 energii na turę.
 lesson.harvest: Za iglice są 2 rudy. Wyślij tam oddział.
-lesson.crossing: Oddziały przechodzą nad jednym polem wody. Spróbuj na drugi brzeg.
+lesson.crossing: Oddziały przechodzą przez jedno pole wody. Spróbuj przejść na drugi brzeg.
 lesson.again: Oddział po ruchu ruszy się znowu za 3 energii.
 lesson.deep-drill: Twoje świdry dają 3 rudy zamiast 2. Zakończ turę.
 
@@ -384,16 +386,16 @@ skill.high-tower: Wysoka wieża
 skill-text.rank-2: Awansuj oddział. Bierze rangę 1, świdry i bazy.
 skill-text.rank-3: Bierze wszystko i je 1 rudę na turę.
 skill-text.panels: Zbuduj panele. Dają 2 energii na turę.
-skill-text.crossing: Oddziały przechodzą nad jednym polem wody.
+skill-text.crossing: Oddziały przechodzą przez jedno pole wody.
 skill-text.again: Oddział rusza się znowu za 3 energii.
 skill-text.drill: Zbuduj świder. Robi z 3 energii 2 rudy.
 skill-text.harvest: Za skruszone iglice są 2 rudy.
 skill-text.deep-drill: Każdy świder daje 3 rudy zamiast 2.
 skill-text.tower: Zatrzymuje rangi 1 i 2 na swoim polu i obok.
 skill-text.high-tower: Podwyższ wieżę. Zatrzyma każdego, póki masz energię.
-skill.learnt: Poznana.
+skill.learnt: Opanowana.
 skill.you-have: Masz {ore}.
-skill.learn-first: Najpierw poznaj: {skill}.
+skill.learn-first: Najpierw opanuj: {skill}.
 skill.win-planet: Nagroda za planetę „{planet}”.
 
 gift.free: Wolna gra
@@ -424,11 +426,11 @@ end.open-more: {galaxies} galaktyk stoi otworem
 end.open-more galaxies=one: {galaxies} galaktyka stoi otworem
 end.open-more galaxies=few: {galaxies} galaktyki stoją otworem
 end.open-names: {names}.
-end.more-turns: {turns} tur da więcej.
-end.more-turns turns=one: {turns} tura da więcej.
-end.more-turns turns=few: {turns} tury dadzą więcej.
-end.more-bases: Bez straty bazy będzie więcej.
-end.more-units: Bez straty oddziału będzie więcej.
+end.more-turns: W {turns} tur wynik będzie wyższy.
+end.more-turns turns=one: W {turns} turę wynik będzie wyższy.
+end.more-turns turns=few: W {turns} tury wynik będzie wyższy.
+end.more-bases: Bez straty bazy wynik będzie wyższy.
+end.more-units: Bez straty oddziału wynik będzie wyższy.
 end.held: {side} utrzymali {wanted} z {land} pól przez {turns} tur.
 end.held turns=few: {side} utrzymali {wanted} z {land} pól przez {turns} tury.
 end.held turns=one: {side} utrzymali {wanted} z {land} pól.
@@ -491,9 +493,9 @@ guide.land: Oddział zajmuje jedno pole na turę, obok twojej ziemi. Po drodze p
 guide.ore: Baza daje 1 rudę na turę, świder 2. Im więcej czegoś masz, tym więcej kosztuje następne.
 guide.units: Ranga 1, jedna kreska, bierze pustą ziemię, też cudzą. Ranga 2, dwie kreski, bierze rangę 1, świdry i bazy. Ranga 3 bierze też wieże i każdy oddział.
 guide.energy: Wolne pole daje 1, panele 2. Oddziały jedzą 1 albo 2, świder 3. Gdy brakuje, oddziały gasną.
-guide.skills: Zdobyta planeta daje zdolność na zawsze. W grze poznajesz ją za rudę. Po każdej następna jest droższa.
+guide.skills: Zdobyta planeta daje zdolność na zawsze. W grze opanowujesz ją za rudę. Po każdej następna jest droższa.
 guide.bases: Ranga 2 może wziąć bazę. Ziemia bez bazy albo odcięta stawia nową tam, gdzie nie stoi oddział. Gdy nie ma gdzie, przepada cała, z oddziałami.
-guide.towers: Wieża strzeże siebie i twoich pól obok: rangi 1 i 2 nie wejdą. Wysoka zatrzymuje każdego za 3 energii na turę. Bez energii nie zatrzyma nikogo.
+guide.towers: Wieża strzeże swojego pola i twoich pól obok: rangi 1 i 2 nie wejdą. Wysoka zatrzymuje każdego za 3 energii na turę. Bez energii nie zatrzyma nikogo.
 guide.win: Trzymaj ziemię aż do kreski, zwykle przez 3 tury, albo zabierz rywalom wszystkie bazy. Wtedy wygraj albo graj dalej. Przegrywasz, gdy zrobi to rywal albo gdy nie masz już bazy.
 
 # WHO SPEAKS
@@ -545,8 +547,8 @@ said.can-win: Możesz wygrać
 said.has-it: {side} ją znają
 said.costs: {ore} rudy
 said.costs ore=1: {ore} ruda
-said.learnt: poznana
-said.can-learn: można poznać
+said.learnt: opanowana
+said.can-learn: można opanować
 said.too-dear: za droga
 said.needs-before: najpierw potrzebna wcześniejsza zdolność
 said.not-found: nie znaleziono

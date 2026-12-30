@@ -4,8 +4,8 @@
 #   base üs            panels panel        drill matkap       tower kule         high tower yüksek kule
 #   spires sivri kaya  unit birim          rank rütbe         ore cevher         energy enerji
 #   skill beceri       coin jeton          realm, land toprak turn tur           tile karo
-#   move yürümek, hamle raise yükseltmek   goes dark söner    guard korumak      sharp çetin       hard zor
-#   harvest taş kırma: stone, not crops     again: tekrar (the planet), yine yürü (the skill)
+#   move yürümek, hamle raise yükseltmek   goes dark söner    guard korumak      sharp kurnaz      hard zor
+#   harvest taş kırma: stone, not crops     again: tekrar (the planet), ek hamle (the skill)
 #   eat, feed: yer, doyurur (units), besler (drills): the pictures of the game stay
 #
 # Names: Çember, Kukuleta, Makine, Memur, Hanımefendi, Komutan. The galaxies are the rocks: tr-story.txt.
@@ -68,7 +68,7 @@ key.next-page: Sonraki
 key.find: Bul
 key.size: Boyut
 key.rivals: Rakip
-key.sharp: Çetinlik
+key.sharp: Kurnaz~lık
 key.new: Yeni
 key.unit: Birim
 key.rank-up: Yükselt
@@ -79,7 +79,7 @@ key.high-tower: Yüksek kule
 key.rank: {rank}. rütbe
 key.base: Üs
 key.build: Kur
-key.move-again: Yine yürü
+key.move-again: Ek hamle
 key.skills: Beceriler
 key.learn: Öğren
 key.sound: Ses
@@ -193,7 +193,7 @@ panels.text: Turda 2 enerji verir.
 drill.text: Turda 3 enerjiyi {ore} cevhere çevirir.
 tower.text: Burada ve yanında 1. ve 2. rütbeyi durdurur.
 high-tower.text: Burada ve yanında herkesi durdurur. Turda {energy} enerji ister.
-again.name: Yine yürü
+again.name: Ek hamle
 again.text: Bir birim {energy} enerjiyle bir kez daha yürür.
 
 # Why a tap did nothing.
@@ -219,7 +219,7 @@ starves.name: Enerji yetmiyor
 starves.text: Bu turun sonunda {units} birim söner.
 # The name of a plate has room for some 19 letters: what happens then stands in the text.
 wins.name: {side}: {turns} tur kaldı
-wins.text: Sonra kazanırlar. Geri alabileceklerinden çok toprak al.
+wins.text: Sonra kazanırlar. Öyle çok toprak al ki hepsini geri alamasınlar.
 can-win.name: Kazanabilirsin
 can-win.text: Şimdi kazan ya da bütün gezegen senin olana dek oyna.
 hold.name: Toprak yeter
@@ -229,7 +229,7 @@ cut.text: Her parçanın kendi üssü ve deposu var. Onları birleştir.
 rival.lost-base: {side} bir üs yitirdi
 rival.lost-base-text: Güzel: onların cevherinden bir kısmı senin. Yeni bir üs kurdular.
 rival.cut: {side} ikiye bölündü
-rival.cut-energy: Onlara 1 cevher fazla. Birimleri orada aç kalırsa iyi.
+rival.cut-energy: Yeni üs onlara 1 cevher fazla verir. Ama oradaki birimleri aç kalırsa işine gelir.
 rival.cut-ore: Senin için kötü: yeni üs onlara 1 cevher fazla verir.
 rival.lost-units: {side} {units} birim yitirdi
 rival.lost-units-text: Bağlantıları kesildi, üs için yer yoktu.
@@ -266,11 +266,11 @@ lost.dark-some: {units} birimin enerjisi yoktu.
 
 # A tile that a rival took since your last turn. The thing stands last, so it needs no ending.
 since.took: {side}, {rank}. rütbeyle senden aldı: {thing}.
-since.took-unit: {side}, {rank}. rütbeyle senin {lost}. rütbe birimini aldı.
-since.took-both: {side}, {rank}. rütbeyle senden aldı: {lost}. rütbe birim ve {thing}.
+since.took-unit: {side}, {rank}. rütbeyle senin {lost}. rütbeden bir birimini aldı.
+since.took-both: {side}, {rank}. rütbeyle senden aldı: {lost}. rütbeden bir birim ve {thing}.
 since.it-took: Senden aldı: {thing}.
-since.it-took-unit: Senin {lost}. rütbe birimini aldı.
-since.it-took-both: Senden aldı: {lost}. rütbe birim ve {thing}.
+since.it-took-unit: Senin {lost}. rütbeden bir birimini aldı.
+since.it-took-both: Senden aldı: {lost}. rütbeden bir birim ve {thing}.
 since.base: Üssün düştü. Burada yenisi duruyor.
 since.dark: Biriminin enerjisi yoktu.
 since.cut-off: Biriminin bağlantısı kesildi, üs için yer yoktu.
@@ -284,10 +284,10 @@ lesson-name.skills: Beceriler
 lesson-name.bases: Üsler
 lesson.land: Birim turda bir karo alır. Ona dokun, sonra parlak bir karoya.
 lesson.unit: Üssün cevherle birim satar. Her biri turda bir karo alır.
-lesson.energy: Birim yer, toprak verir. Toprak al, yoksa bir birim söner.
+lesson.energy: Birimler enerji yer, toprak enerji verir. Toprak al, yoksa bir birim söner.
 lesson.skills: Cevherle bir beceri öğren. Bu gezegen bitene dek kalır.
 lesson.bases: 2. rütbe üsse girer. Cevherinin dörtte biri senin olur.
-lesson.rank-2: Bir birimi yükselt. 1. rütbe, matkap ve üs alır.
+lesson.rank-2: Bir birimi yükselt. 2. rütbe olur: 1. rütbeyi, matkabı ve üssü alır.
 lesson.rank-3: Bir 2. rütbeyi yükselt. Her şeyi alır, turda 1 cevher yer.
 lesson.panels: Turda 2 enerji verir. Boş toprağa bir panel kur.
 lesson.drill: Turda 3 enerjiyi 2 cevhere çevirir. Boş toprağa bir tane kur.
@@ -304,13 +304,13 @@ skill.rank-2: 2. rütbe
 skill.rank-3: 3. rütbe
 skill.panels: Panel
 skill.crossing: Geçiş
-skill.again: Yine yürü
+skill.again: Ek hamle
 skill.drill: Matkap
 skill.harvest: Taş kırma
 skill.deep-drill: Derin matkap
 skill.tower: Kule
 skill.high-tower: Yüksek kule
-skill-text.rank-2: Bir birimi yükselt. 1. rütbe, matkap ve üs alır.
+skill-text.rank-2: Bir birimi yükselt. 2. rütbe olur: 1. rütbeyi, matkabı ve üssü alır.
 skill-text.rank-3: Her şeyi alır, turda 1 cevher yer.
 skill-text.panels: Panel kur. Turda 2 enerji verir.
 skill-text.crossing: Birimler bir karo suyu aşar.
@@ -329,11 +329,11 @@ skill.win-planet: {planet} gezegenini kazan, senin olsun.
 gift.free: Serbest
 gift.size-6: Boyut 6
 gift.rivals-3: 3 rakip
-gift.sharp: Çetin
+gift.sharp: Kurnaz
 gift-text.free: Adı olmayan gezegenler.
 gift-text.size-6: Serbest oyunda boyut 6.
 gift-text.rivals-3: Serbest oyunda üçüncü bir rakip.
-gift-text.sharp: Serbest oyunda en çetin rakipler.
+gift-text.sharp: Serbest oyunda en kurnaz rakipler.
 
 # THE END of a match
 end.name: {planet}:|{side} kazandı
@@ -396,7 +396,7 @@ free.planet: Gezegen {number}
 free.number: Bu numara hep bu gezegendir.
 free.size: Önce boyutu.
 free.rivals: Sonra kaç rakip olduğu.
-free.sharp: Sonra ne kadar çetin oldukları.
+free.sharp: Sonra ne kadar kurnaz oldukları.
 free.digits: Sonra herhangi dört rakam.
 
 # THE GUIDE: six rows of about 35 letters.
@@ -416,8 +416,8 @@ guide.units: 1. rütbe, tek çizgi, boş toprağı alır, rakibinkini de. 2. rü
 guide.energy: Boş karo 1 verir, panel 2. Birimler 1 ya da 2 yer, matkap 3. Yetmezse birimler söner.
 guide.skills: Kazandığın gezegenin becerisi hep senindir. Maçta onu cevherle öğrenirsin. Her beceri sonrakini pahalılaştırır.
 guide.bases: 2. rütbe üs alabilir. Üssünü yitiren ya da bölünen toprak, birimsiz bir karoda yenisini kurar. Öyle karo yoksa hepsi gider, birimler de.
-guide.towers: Kule kendi karosunu ve yanındaki karolarını korur: 1. ve 2. rütbe giremez. Yüksek kule turda 3 enerjiyle herkesi durdurur. Enerji biterse kimseyi.
-guide.win: Toprağın çizgiye varsın, çoğu zaman 3 tur tut, ya da rakiplere üs bırakma: kazan ya da oyna. Rakip bunu yaparsa ya da üssün kalmazsa kaybedersin.
+guide.towers: Kule kendi karosunu ve yanındaki karolarını korur: 1. ve 2. rütbe giremez. Yüksek kule turda 3 enerjiyle herkesi durdurur. Enerjin biterse kimseyi durduramaz.
+guide.win: Toprağın çizgiye varsın ve çoğu zaman 3 tur orada kalsın, ya da rakiplerin üssü kalmasın: kazanırsın. İstersen oynamaya devam et. Rakip bunu yaparsa ya da üssün kalmazsa kaybedersin.
 
 # WHO SPEAKS
 who.ring: Çember
@@ -495,7 +495,7 @@ said.page-before: Önceki sayfa
 said.next-page: Sonraki sayfa
 said.size: Boyut {size}
 said.rivals: Rakip {rivals}
-said.sharp: Çetinlik {sharp}
+said.sharp: Kurnazlık {sharp}
 said.number: Numara {number}
 
 # The web page

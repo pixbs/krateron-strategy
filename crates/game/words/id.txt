@@ -2,12 +2,12 @@
 #
 # The words for things. One word for one thing:
 #   base markas        panels panel        drill bor          tower menara       high tower menara tinggi
-#   spires cadas       unit unit           rank pangkat       ore bijih          energy energi
+#   spires karang       unit unit           rank pangkat       ore bijih          energy energi
 #   skill keahlian     coin koin           realm, land lahan  turn giliran       tile petak
 #   move jalan         raise naikkan       goes dark padam    guard jaga         take rebut
 #   sharp tangguh      hard sulit
 #   harvest bongkar: stone, not crops      again: ulangi (the planet), jalan lagi (the skill)
-#   eat, feed: makan, memberi makan: the pictures of the game stay
+#   eat, feed: makan, memberi makan (units), memasok (drills): the pictures of the game stay
 #
 # Names: Cincin, Tudung, Mesin, Petugas, Nyonya, Komandan. The galaxies are the rocks: id-story.txt.
 #
@@ -35,7 +35,7 @@ whose.blue: biru
 
 # What stands on a tile.
 thing.land: lahan
-thing.spires: cadas
+thing.spires: karang
 thing.base: markas
 thing.panels: panel
 thing.drill: bor
@@ -63,7 +63,7 @@ key.title: Krateron
 key.play: Main
 key.free: Bebas
 key.galaxies: Galaksi
-key.page-before: Mundur
+key.page-before: Sebelum~nya
 key.next-page: Lanjut
 key.find: Cari
 key.size: Ukuran
@@ -130,7 +130,7 @@ name.tower: Menara
 name.high-tower: Menara tinggi
 # The thing stands first and needs a capital.
 name.free thing=land: Lahan bebas
-name.free thing=spires: Cadas bebas
+name.free thing=spires: Karang bebas
 name.free thing=base: Markas bebas
 name.free thing=panels: Panel bebas
 name.free thing=drill: Bor bebas
@@ -138,7 +138,7 @@ name.free thing=tower: Menara bebas
 name.free thing=high-tower: Menara tinggi bebas
 name.free: Bebas: {thing}
 name.theirs thing=land: Lahan {side}
-name.theirs thing=spires: Cadas {side}
+name.theirs thing=spires: Karang {side}
 name.theirs thing=base: Markas {side}
 name.theirs thing=panels: Panel {side}
 name.theirs thing=drill: Bor {side}
@@ -146,9 +146,9 @@ name.theirs thing=tower: Menara {side}
 name.theirs thing=high-tower: Menara tinggi {side}
 name.theirs: {side}: {thing}
 
-# The list {what} below: merebut lahan, cadas dan panel.
+# The list {what} below: merebut lahan, karang dan panel.
 takes.land: lahan
-takes.spires: cadas
+takes.spires: karang
 takes.panels: panel
 takes.rank-1: pangkat 1
 takes.drills: bor
@@ -188,7 +188,7 @@ yours.far: Unitmu terlalu jauh.
 water.name: Air
 water.text: Tak ada yang bisa lewat sini.
 water.crossing: Seberang melompati satu petak air.
-spires.name: Cadas
+spires.name: Karang
 spires.text: Tak memberi apa-apa dan terus menyebar. Injak untuk membersihkannya.
 land.name: Lahan kosong
 land.gives: Memberi 1 energi per giliran.
@@ -285,7 +285,7 @@ since.it-took-both: Ia merebut unit pangkat {lost} dan {thing} milikmu.
 since.base: Markasmu jatuh. Di sini berdiri yang baru.
 since.dark: Unitmu kehabisan energi.
 since.cut-off: Unitmu terputus, tanpa tempat untuk markas.
-since.land: Satu giliran lalu ini milikmu.
+since.land: Satu giliran lalu, ini masih milikmu.
 
 # LESSONS: four rows of about 22 letters.
 lesson-name.land: Lahan
@@ -304,7 +304,7 @@ lesson.panels: Memberi 2 energi per giliran. Bangun satu di lahan kosong.
 lesson.drill: Mengubah 3 energi jadi 2 bijih per giliran. Bangun satu di lahan kosong.
 lesson.tower: Pangkat 1 dan 2 tak bisa masuk, di sini dan di sebelahnya.
 lesson.high-tower: Tinggikan satu menara. Semua tertahan, dengan 3 energi per giliran.
-lesson.harvest: Cadas berharga 2 bijih. Kirim satu unit ke sana.
+lesson.harvest: Karang berharga 2 bijih. Kirim satu unit ke sana.
 lesson.crossing: Unit melompati satu petak air. Coba ke seberang.
 lesson.again: Unit yang sudah selesai jalan sekali lagi dengan 3 energi.
 lesson.deep-drill: Bormu memberi 3 bijih, bukan 2. Selesaikan giliran.
@@ -314,7 +314,7 @@ skills.title: Keahlian
 skill.rank-2: Pangkat 2
 skill.rank-3: Pangkat 3
 skill.panels: Panel
-skill.crossing: Seberang
+skill.crossing: Menye~berang
 skill.again: Jalan lagi
 skill.drill: Bor
 skill.harvest: Bongkar
@@ -327,7 +327,7 @@ skill-text.panels: Bangun panel. Memberi 2 energi per giliran.
 skill-text.crossing: Unit melompati satu petak air.
 skill-text.again: Satu unit jalan sekali lagi dengan 3 energi.
 skill-text.drill: Bangun bor. Mengubah 3 energi jadi 2 bijih.
-skill-text.harvest: Membersihkan cadas memberi 2 bijih.
+skill-text.harvest: Membersihkan karang memberi 2 bijih.
 skill-text.deep-drill: Tiap bor memberi 3 bijih, bukan 2.
 skill-text.tower: Menahan pangkat 1 dan 2, di petaknya dan di sebelahnya.
 skill-text.high-tower: Tinggikan satu menara. Semua tertahan selama kamu punya energi.
@@ -352,7 +352,7 @@ end.name side=red: {planet}|kini milikmu
 end.turns: Giliran
 end.units-lost: Unit hilang
 end.bases-lost: Markas hilang
-end.turns-of: Giliran {turns}, bagusnya {par}
+end.turns-of: Giliran {turns}, target {par}
 end.units-lost-of: Unit hilang {units}
 end.bases-lost-of: Markas hilang {bases}
 end.score: Skor
@@ -371,7 +371,7 @@ end.last-base: Giliran {turn}: pangkat {rank} merebut markas terakhirmu.|Tak ada
 advice.starved: Unitmu kelaparan. Hitung energinya sebelum membeli.
 advice.base: Mereka lolos dari pangkat 1. Taruh pangkat 2 di sebelah markas, atau serang duluan.
 advice.units: Unit mereka lebih banyak. Tiap unit merebut satu petak per giliran.
-advice.ore: Bijihmu kamu simpan saja. Di gudang ia tak berguna.
+advice.ore: Bijihmu cuma menumpuk di gudang. Pakailah.
 advice.faster: Mereka lebih cepat. Lihat seluruh planet dan ambil sisi yang kosong dulu.
 
 # THE MAP
@@ -425,7 +425,7 @@ guide.energy: Petak kosong memberi 1, panel memberi 2. Unit makan 1 atau 2, bor 
 guide.skills: Planet yang kamu menangkan memberi keahlian untuk selamanya. Di tiap laga kamu pelajari dengan bijih. Tiap keahlian membuat yang berikutnya lebih mahal.
 guide.bases: Pangkat 2 bisa merebut markas. Lahan tanpa markas mendirikan yang baru di petak tanpa unit. Kalau tak ada petak begitu, semuanya hilang, unit juga.
 guide.towers: Menara menjaga petaknya dan petakmu di sebelahnya: pangkat 1 dan 2 tak bisa masuk. Menara tinggi menahan semua, 3 energi per giliran. Energi habis, tak ada yang ditahan.
-guide.win: Kuasai lahan sampai garis, biasanya 3 giliran, atau habisi semua markas lawan: lalu menang atau main terus. Kamu kalah kalau lawan yang begitu, atau markasmu habis.
+guide.win: Kuasai lahan sampai garis, biasanya 3 giliran, atau habisi semua markas lawan: lalu menang atau main terus. Kamu kalah kalau lawan lebih dulu melakukannya, atau markasmu habis.
 
 # WHO SPEAKS
 who.ring: Cincin

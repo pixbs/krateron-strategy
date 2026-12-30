@@ -20,10 +20,10 @@ planet.31: Langkah pertama
 planet.31.card: Separuh kaummu pergi.|Rebut lagi planet pertama.
 planet.31.start.1.ring: Bagus, kamu sudah bangun. Aku Cincin. Kubantu kamu memimpin kaum kita.
 planet.31.start.2.ring: Separuh dari mereka sekarang ikut pemimpin lain. Cari cahaya biru.
-planet.31.start.3.ring: Ini unitmu. Ketuk dia. Dia bisa pergi ke semua petak yang terang.
+planet.31.start.3.ring: Ini unitmu. Ketuk unit itu. Ia bisa pergi ke semua petak yang terang.
 planet.31.claim.1.ring: Lahan itu sekarang milikmu. Tiap unit jalan sekali per giliran.
 planet.31.claim.2.ring: Geser planetnya untuk memutarnya. Di sisi sana juga ada lahan.
-planet.31.ore.1.ring: Markas ini milikmu. Ia memberi 1 bijih per giliran, untuk membeli unit.
+planet.31.ore.1.ring: Markas ini milikmu. Tiap giliran kamu dapat 1 bijih, untuk membeli unit.
 planet.31.rival.1.ring: Biru juga merebut lahan. Kuasai 9 dari 14 petak sebelum mereka.
 planet.31.warn.1.ring: Lahan mereka hampir cukup. Rebut sebagian, sekarang.
 planet.31.win.1.ring: Planet pertama kembali. Sekarang kamu bisa mempelajari Pangkat 2.
@@ -33,15 +33,15 @@ planet.32: Gerbang tertutup
 planet.32.card: Bor mereka menutup gerbang.|Di bawah es, panel tertidur.
 planet.32.start.1.ring: Bor mereka menutup jalan keluarmu. Pangkat 1 tak bisa merebutnya. Pangkat 2 bisa.
 planet.32.start.2.ring: Bayar bijih untuk Pangkat 2, lalu naikkan pangkat satu unit. Hanya di planet ini.
-planet.32.start.3.ring: Unit makan energi, lahan memberinya. Naikkan keduanya, dan cahaya salah satunya padam.
+planet.32.start.3.ring: Unit makan energi, lahan memberinya. Kalau dua unitmu naik pangkat, cahaya salah satunya padam.
 planet.32.skill.1.ring: Bijihmu cukup untuk satu keahlian. Buka lewat tombol Keahlian.
 planet.32.energy.1.ring: Lihat tanda petirnya. Giliran depan energinya habis, dan satu unit padam.
 planet.32.dark.1.ring: Cahaya itu sudah padam. Kurangi unit, atau tambah lahan.
-planet.32.count.1.ring turns=1: {who} menang giliran depan. Rebut lahan sampai mereka kewalahan.
-planet.32.count.1.ring: {turns} giliran lagi {who} menang. Rebut lahan sampai mereka kewalahan.
+planet.32.count.1.ring turns=1: {who} menang giliran depan. Rebut lebih banyak lahan daripada yang bisa mereka rebut balik.
+planet.32.count.1.ring: {turns} giliran lagi {who} menang. Rebut lebih banyak lahan daripada yang bisa mereka rebut balik.
 planet.32.hold.1.ring: Lahannya sudah cukup. Sekarang pertahankan sampai kamu bisa menang.
 planet.32.hold.2.ring: Bertahan {turns} giliran lagi, lalu kamu menang.
-planet.32.founds.1.ring: Markas itu muncul sendiri. Lahan tanpa markas begitu, lahanmu juga.
+planet.32.founds.1.ring: Markas itu tak dibangun siapa pun. Lahan tanpa markas mendirikannya sendiri. Lahanmu juga.
 planet.32.win.1.ring: Ada panel tidur di bawah es ini. Satu memberi makan dua unit. Bawa saja.
 planet.32.win.2.ring: Ada unit mereka yang pindah ke kita. Mereka sudah lelah begini terus.
 
@@ -53,7 +53,7 @@ planet.33.start.3.ring: Bormu: 3 energi jadi 2 bijih. Kamu punya Panel: satu unt
 planet.33.base.1.ring: Markasmu jatuh. Yang baru sudah berdiri, tapi lebih miskin. Jaga baik-baik.
 planet.33.poor.1.ring: Energimu banyak, bijihmu sedikit. Satu bor mengubah 3 energi jadi 2 bijih.
 planet.33.win.1.ring: Kaum basal bersatu lagi. Bornya sekarang milikmu.
-planet.33.win.2.ring: Pemimpin mereka minta pekerjaan. Kubilang: hitung cadas saja sana.
+planet.33.win.2.ring: Pemimpin mereka minta pekerjaan. Kubilang: hitung karang saja sana.
 planet.33.win.3.ring: Ada pesan. Dari yang namanya Tudung. Katanya mendesak, dan sedih sekali.
 
 # Stealth keep
@@ -77,7 +77,7 @@ planet.34.card: Dari tengah semua jalan terlihat.|Sekarang Biru yang di sana.
 planet.34.start.1.hood: Dari planet ini para maling mengawasi jalan ke markasku.
 planet.34.start.2.ring: Dia benar. Tanpa pos ini mereka buta. Silakan, giliranmu.
 planet.34.start.3.ring: Semua jalan bertemu di tengah. Pangkat 2 mengusir unit mereka dari sana.
-planet.34.claim.1.hood: Wah, ini bukan pertama kalinya, ya.
+planet.34.claim.1.hood: Wah, kamu sudah sering begini, ya.
 planet.34.win.1.ring: Kerja bagus. Dari sisi ini jalan ke markasnya sudah terbuka.
 planet.34.win.2.hood: Ingatkan aku: jangan pernah mencuri darimu.
 
@@ -86,7 +86,7 @@ planet.48.card: Di sini energi yang menang:|13 per giliran, sebelum Biru.
 planet.48.start.1.hood: Ini juga punyaku dulu. Tempatku yang sunyi. Aku ke sini kalau mau berpikir.
 planet.48.start.2.ring: Dan mereka ambil juga?
 planet.48.start.3.hood: Pertama markasku, lalu kesunyianku. Tolong rebut lagi untukku, ya.
-planet.48.start.4.ring: Kamu menang dengan 13 energi per giliran. Cadas tak pernah tumbuh di panel.
+planet.48.start.4.ring: Kamu menang dengan 13 energi per giliran. Karang tak pernah tumbuh di panel.
 planet.48.claim.1.hood: Jangan berisik. Ini planet sunyi.
 planet.48.win.1.hood: Dengar. Sudah sunyi lagi.
 planet.48.win.2.hood: Aku lupa, sunyi itu ternyata membosankan.
@@ -122,7 +122,7 @@ planet.38.start.1.machine: Tanam. Siram. Panen. Gudang penuh. Buang. Tanam.
 planet.38.start.2.hood: Halo?
 planet.38.start.3.machine: Benda tak dikenal di ladang 12. Itu gulma. Cabut gulma.
 planet.38.start.4.ring: Tudung, ia tak melihatmu. Satu langkah, lalu berikutnya, lalu semuanya dari awal.
-planet.38.start.5.ring: Ia dapat 2 bijih dari tiap cadas. Bersihkan cadasnya duluan.
+planet.38.start.5.ring: Ia dapat 2 bijih dari tiap karang. Bersihkan karangnya duluan.
 planet.38.claim.1.machine: Tanam. Siram. Gulma ditemukan. Banyak gulma ditemukan.
 planet.38.win.1.machine: Ladang tidak ada. Pergi ke ladang. Ladang tidak ada. Pergi ke ladang.
 planet.38.win.2.ring: Ia akan bilang begitu terus sampai ada yang menghentikannya.
@@ -146,7 +146,7 @@ planet.50.start.2.ring: Oh, pantas. Mereka disuruh jalan terus sampai ada yang b
 planet.50.start.3.hood: Berhenti!
 planet.50.start.4.machine: Suara bukan dari gedung utama. Lanjutkan.
 planet.50.start.5.ring: Ia hanya menurut pada yang menguasai gedungnya. Berarti harus kamu.
-planet.50.start.6.ring: Panelnya memberi makan bornya. Rebut panelnya, dan bornya berhenti.
+planet.50.start.6.ring: Panelnya memasok energi ke bornya. Rebut panelnya, dan bornya berhenti.
 planet.50.claim.1.machine: Benda tak dikenal di pintu. Apakah penghuni? Tidak ada jawaban. Lanjutkan.
 planet.50.win.1.machine: Pertanyaan untuk penghuni: sudah cukup?
 planet.50.win.2.ring: Gedungnya di tanganmu. Ia bertanya padamu.
@@ -165,7 +165,7 @@ planet.51.start.1.officer: Selamat datang di stasiun. Tolong surat izinnya.
 planet.51.start.2.ring: Kami cuma mau lewat.
 planet.51.start.3.officer: Kalau begitu, Anda perlu surat izin lewat.
 planet.51.start.4.hood: Aku punya kartu perpustakaan.
-planet.51.start.5.ring: Panel di garis itu memberi makan bornya. Rebut, dan bornya berhenti.
+planet.51.start.5.ring: Panel di garis itu memasok energi ke bornya. Rebut, dan bornya berhenti.
 planet.51.claim.1.officer: Mohon tunggu di belakang garis. Di belakang garis!
 planet.51.win.1.officer: Anda tidak bisa masuk begitu saja.
 planet.51.win.2.ring: Barusan bisa.
@@ -218,7 +218,7 @@ planet.52.start.3.ring: Markas kami. Kami baru saja tiba.
 planet.52.start.4.lady bought=1: Anda membelinya. Kelihatan sekali. Dan berdirinya di pemandangan saya.
 planet.52.start.4.lady: Warnanya hitam. Banyak sudutnya. Dan berdirinya di pemandangan saya.
 planet.52.start.5.lady: Mohon disingkirkan. Kalau tidak, kami yang menyingkirkan.
-planet.52.start.6.ring: Lahannya segaris panjang di sekitarmu. Potong, tiap bagian makin miskin.
+planet.52.start.6.ring: Lahannya memanjang di sekitarmu. Potong, dan tiap bagiannya jadi miskin.
 planet.52.win.1.lady: Masih ada di situ.
 planet.52.win.2.hood: Malah tambah besar.
 planet.52.win.3.lady: Anda akan menerima surat dari kami. Dengan tulisan tangan yang indah.
@@ -253,7 +253,7 @@ planet.45.card: Pemandangan terindah. Rebut,|dan dia harus bicara denganmu.
 planet.45.start.1.ring: Ada surat darinya. “Para tetangga yang terhormat. Pergilah. Hormat kami.”
 planet.45.start.2.hood: Tulisan tangannya memang indah.
 planet.45.start.3.ring: Dia di sini demi pemandangan. Rebut, dan dia harus bicara pada kita.
-planet.45.start.4.ring: Siapa menguasai tengah, menguasai ketiga lengannya.
+planet.45.start.4.ring: Siapa menguasai tengah, menguasai ketiga cabangnya.
 planet.45.claim.1.lady: Anda berdiri di tengah lukisan!
 planet.45.win.1.lady: Sekarang pemandangan terindah milik Anda. Dan saya tidak punya apa-apa.
 planet.45.win.2.ring: Boleh Anda ambil lagi. Kami cuma mau tempat untuk tinggal.

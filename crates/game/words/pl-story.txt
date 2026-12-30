@@ -25,13 +25,13 @@ planet.31.claim.2.ring: Przeciągnij planetę, żeby ją obrócić. Po drugiej s
 planet.31.ore.1.ring: Ta baza jest twoja. Daje 1 rudę na turę, a za rudę kupuje się oddziały.
 planet.31.rival.1.ring: Niebiescy też zajmują ziemię. Utrzymaj 9 z 14 pól, zanim oni to zrobią.
 planet.31.warn.1.ring: Mają już prawie dość ziemi. Odbierz im ją, i to już.
-planet.31.win.1.ring: Pierwsza planeta znów jest nasza. Od teraz możesz poznać rangę 2.
+planet.31.win.1.ring: Pierwsza planeta znów jest nasza. Od teraz możesz opanować rangę 2.
 planet.31.win.2.ring: Zostały dwie. Teraz już wiedzą, że idziemy.
 
 planet.32: Zamknięta brama
 planet.32.card: Ich świder zamyka bramę.|Pod lodem śpią panele.
 planet.32.start.1.ring: Ich świder zamyka jedyne wyjście. Ranga 1 go nie ruszy. Ranga 2 owszem.
-planet.32.start.2.ring: Zapłać rudą, poznaj rangę 2 i awansuj oddział. Zdolność działa na tej planecie.
+planet.32.start.2.ring: Zapłać rudą, opanuj rangę 2 i awansuj oddział. Zdolność działa na tej planecie.
 planet.32.start.3.ring: Oddziały jedzą energię, ziemia ją daje. Awansuj oba, a jednemu zgaśnie światło.
 planet.32.skill.1.ring: Starczy ci rudy na zdolność. Dotknij „Zdolności” i wybieraj.
 planet.32.energy.1.ring: Widzisz błyskawicę? W następnej turze energia się skończy i oddział zgaśnie.
@@ -50,7 +50,7 @@ planet.32.win.2.ring: Część ich oddziałów przeszła do nas. Mają już tego
 planet.33: Drugi przywódca
 planet.33.card: Tu jest baza ich przywódcy.|Weź ją albo stracisz swoją.
 planet.33.start.1.ring: Tu ich przywódca ma główną bazę. Ranga 2 wchodzi do baz. Ich ranga 2 też.
-planet.33.start.2.ring: Poznaj ją i tutaj, awansuj oddział i weź ich bazę, zanim oni wezmą twoją.
+planet.33.start.2.ring: Opanuj ją i tutaj, awansuj oddział i weź ich bazę, zanim oni wezmą twoją.
 planet.33.start.3.ring: Twój świder robi z 3 energii 2 rudy. Panele już znasz: żywią dwa oddziały.
 planet.33.base.1.ring: Twoja baza padła. Stoi nowa, uboższa. Pilnuj jej.
 planet.33.poor.1.ring: Energii masz w nadmiarze, a rudy mało. Świder co turę robi z 3 energii 2 rudy.
@@ -88,7 +88,7 @@ planet.48.card: Tu liczy się energia: 13 na turę,|zanim niebiescy wezmą ziemi
 planet.48.start.1.hood: Ta planeta też była moja. Moja cicha planeta. Przylatywałem tu pomyśleć.
 planet.48.start.2.ring: I ją też ukradli?
 planet.48.start.3.hood: Najpierw bazę, potem ciszę. Odzyskaj mi ją, proszę.
-planet.48.start.4.ring: Wygrywa 13 energii na turę. Iglice rosną na pustej ziemi, ale nie na panelach.
+planet.48.start.4.ring: Wygrasz, gdy dojdziesz do 13 energii na turę. Iglice rosną na pustej ziemi, ale nie na panelach.
 planet.48.claim.1.hood: Nie tak głośno. To cicha planeta.
 planet.48.win.1.hood: Słyszysz? Znowu cisza.
 planet.48.win.2.hood: Już zapomniałem, jakie to nudne.
@@ -196,7 +196,7 @@ planet.37.win.3.ticket: Nowy formularz. Czekałem na to latami.
 
 planet.35: Ostatnia brama
 planet.35.card: Brama do dalszych planet.|Drogę zamyka jedna ranga 3.
-planet.35.start.1.officer: Dwie pieczątki, bardzo dobrze. Brama otworzy się Państwu za czterdzieści lat.
+planet.35.start.1.officer: Dwie pieczątki, bardzo dobrze. Brama otworzy się przed Państwem za czterdzieści lat.
 planet.35.start.2.hood: Mam czas.
 planet.35.start.3.ring: A my nie. Bramą steruje główna baza. Weź ją i otwórz bramę bez niego.
 planet.35.start.4.ring: Nie walcz z rangą 3. Je 2 energii i 1 rudę na turę. Przetnij pasek ziemi za nią.
@@ -271,7 +271,7 @@ planet.45.win.7.lady: Za kolumną.
 galaxy.granite: Granit
 galaxy.granite.begin.1.commander: Dzień dobry. Od stu lat budujemy mury.
 galaxy.granite.begin.2.commander: Nikt nigdy nie przyszedł.
-galaxy.granite.begin.3.commander: Czy mogliby Państwo na nas napaść? Tak naprawdę, z całych sił.
+galaxy.granite.begin.3.commander: Czy mogliby Państwo na nas napaść? Tak na serio, z całych sił.
 galaxy.granite.begin.4.hood: Lubię go.
 galaxy.granite.loss.1.commander: Już? Proszę wrócić jutro.
 
