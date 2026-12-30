@@ -711,6 +711,39 @@ mod tests {
     }
 
     #[test]
+    fn free_play_stands_on_the_planet_that_is_chosen_and_the_campaign_does_not() {
+        let free = Free { size: 5, rivals: 2, sharp: 1, planet: 471 };
+        let begun = |save: &Save, number: u32| {
+            let mut shared = Shared::new(Some(&save.to_string()));
+            shared.set_free(Free::of(number));
+            assert!(begin(&mut shared, number, false, false));
+            shared.save
+        };
+        let game = |save: &Save| save.playing.as_ref().unwrap().scenery();
+        for planet in 0..30 {
+            assert_eq!(game(&begun(&Save::default(), Free { planet, ..free }.number())).home, Home::Ice);
+        }
+        let ice = begun(&Save::default(), free.number());
+        let sold = || WARES.iter().filter(|ware| matches!(ware.skin, Skin::Planet(_)));
+        assert_eq!(sold().count(), 5);
+        for ware in sold() {
+            let Skin::Planet(home) = ware.skin else { unreachable!() };
+            let mut save = Save { bought: [(ware.name, ware.price)].into(), ..Save::default() };
+            save.choose(ware.skin);
+            let mut save = begun(&save, free.number());
+            assert_eq!(game(&save), Scenery { home, ..game(&ice) }, "the rivals keep their races");
+            let [here, there] = [&save, &ice].map(|save| save.playing.as_ref().unwrap().state());
+            assert_eq!(here, there, "the same number is the same match");
+            save.choose(Skin::Planet(Home::Ice));
+            let left = Save::read(&save.to_string(), &[]);
+            assert_eq!((left.home, game(&left).home), (Home::Ice, home), "one that was left goes on there");
+
+            save.choose(ware.skin);
+            assert_eq!(game(&begun(&save, 34)), scenery(find(planets(), 34).unwrap()));
+        }
+    }
+
+    #[test]
     fn a_look_nobody_knows_does_not_lose_the_match() {
         let head =
             "match 34 hard looks moon/keep keep/moon basalt/basalt basalt/basalt planet cheese found rank2";
