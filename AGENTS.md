@@ -47,6 +47,7 @@ Nobody answers questions during the build. A step that is refused is not worked 
 | The rules, and the words for things | `docs/rules.md`, proven by `tests/golden` |
 | What the player sees at each moment, the campaign | `docs/play.md` |
 | The look of the interface, every screen | `docs/interface.md` and its pictures |
+| How a letter is drawn, small and big | `docs/letters.md` |
 | The look of the planet, tiles and units | `art/basalt/STYLE.md`. Read only the sections its first table names |
 | The look of the planets of the five other races, do's and don'ts | `art/source/home-planets/README.md` |
 | Who says what, and why a planet is fought for | `docs/story.md` |
