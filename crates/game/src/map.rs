@@ -1460,7 +1460,7 @@ fn some() -> Shared {
 /// Three galaxies are won, and red wears what he bought of two races.
 pub(crate) fn bought() -> Shared {
     let mut shared = shown(11, 11);
-    for name in ["keep-units", "saucer-buildings"] {
+    for name in ["saucer-units", "keep-buildings"] {
         let ware = WARES.iter().find(|ware| ware.name == name).expect("it is for sale");
         shared.save.bought.insert(ware.name, ware.price);
         shared.save.choose(ware.skin);

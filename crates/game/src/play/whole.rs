@@ -153,11 +153,9 @@ fn the_first_start_leads_over_the_first_planet_to_the_map_and_the_second() {
         blind.press("Map");
         let said = blind.game.said();
         assert!(said.starts_with("The closed gate, open, gives Panels"), "{said}");
-        for name in [
-            "First steps, won, gives Rank 2",
-            "The other leader, final, closed, gives Drill",
-            "Coins, 1",
-        ] {
+        for name in
+            ["First steps, won, gives Rank 2", "The other leader, final, closed, gives Drill", "Coins, 1"]
+        {
             assert!(blind.game.controls().iter().any(|control| control.name == name), "{name}");
         }
         blind.press("The closed gate");
