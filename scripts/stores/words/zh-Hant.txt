@@ -21,11 +21,11 @@ granite.text: 攻下花崗岩
 planets21.name: 二十一顆
 planets21.text: 攻下21顆星球
 hard1.name: 再來一次
-hard1.text: 在困難下攻下一顆星球
+hard1.text: 在困難模式下攻下一顆星球
 hard10.name: 更上一層樓
-hard10.text: 在困難下攻下10顆星球
+hard10.text: 在困難模式下攻下10顆星球
 hard21.name: 登峰造極
-hard21.text: 在困難下攻下21顆星球
+hard21.text: 在困難模式下攻下21顆星球
 full1.name: 無可挑剔
 full1.text: 在一顆星球上拿到100分
 full10.name: 百發百中
@@ -61,7 +61,7 @@ sharp3.text: 在自由模式裡以強度3獲勝
 week1.name: 就在本週
 week1.text: 攻下本週星球
 week5.name: 常客
-week5.text: 在5個星期裡攻下本週星球
+week5.text: 累計5個星期攻下本週星球
 
 board.score.name: 分數
 board.score.text: 所有星球的最高分加總，普通和困難都算

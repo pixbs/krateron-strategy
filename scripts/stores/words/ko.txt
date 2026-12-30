@@ -21,11 +21,11 @@ granite.text: 화강암에서 이긴다
 planets21.name: 스물하나
 planets21.text: 별 21곳에서 이긴다
 hard1.name: 한 번 더
-hard1.text: 별 1곳에서 어렵게로 이긴다
+hard1.text: 어렵게 난이도로 별 1곳에서 이긴다
 hard10.name: 더 날카롭게
-hard10.text: 별 10곳에서 어렵게로 이긴다
+hard10.text: 어렵게 난이도로 별 10곳에서 이긴다
 hard21.name: 가장 날카롭게
-hard21.text: 별 21곳에서 어렵게로 이긴다
+hard21.text: 어렵게 난이도로 별 21곳에서 이긴다
 full1.name: 더할 나위 없이
 full1.text: 별 1곳에서 100점을 받는다
 full10.name: 백발백중

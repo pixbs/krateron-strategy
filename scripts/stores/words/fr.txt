@@ -36,9 +36,9 @@ skills8.name: Tête bien pleine
 skills8.text: Trouve 8 talents
 look.name: Nouveaux habits
 look.text: Achète une apparence
-land.name: Plus une case
+land.name: Plus une seule case
 land.text: Gagne avec tout le terrain
-cut.name: Coupés de tout
+cut.name: Coupées de tout
 cut.text: Isole un terrain et prends ainsi deux unités d’un coup
 three.name: Tour chargé
 three.text: Prends trois unités en un tour
@@ -68,6 +68,6 @@ board.score.text: Les meilleurs scores de toutes les planètes, normal et diffic
 board.week.name: Planète de la semaine
 board.week.text: Ton meilleur essai de la semaine. Moins de tours et de pertes, plus de points
 challenge.week.name: Planète de la semaine
-challenge.week.text: La même planète pour vous tous. Qui marque le plus ?
+challenge.week.text: La même planète pour vous tous. Qui marque le plus ?
 activity.week.name: Planète de la semaine
 activity.week.text: Une planète pour tout le monde, jusqu’à dimanche

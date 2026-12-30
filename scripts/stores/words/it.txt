@@ -6,7 +6,7 @@ base.name: Porta aperta
 base.text: Prendi una base
 whole.name: Tutti presenti
 whole.text: Vinci un pianeta senza perdere un'unità
-tuff.name: Un popolo solo
+tuff.name: Un solo popolo
 tuff.text: Vinci Tuff
 obsidian.name: Un favore a Cappuccio
 obsidian.text: Vinci Obsidian
@@ -61,7 +61,7 @@ sharp3.text: Vinci nel gioco libero con Astuzia 3
 week1.name: Questa settimana
 week1.text: Vinci il pianeta della settimana
 week5.name: Di casa
-week5.text: Vinci il pianeta della settimana in 5 settimane
+week5.text: Vinci il pianeta della settimana in 5 settimane diverse
 
 board.score.name: Punti
 board.score.text: I punti migliori di tutti i pianeti, normale e difficile, sommati

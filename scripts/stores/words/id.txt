@@ -39,11 +39,11 @@ look.text: Beli satu tampilan
 land.name: Tak ada petak tersisa
 land.text: Menang dengan seluruh lahan
 cut.name: Terputus
-cut.text: Putus lahan lawan dan rebut dua unit sekaligus
+cut.text: Putuskan lahan lawan dan rebut dua unit sekaligus
 three.name: Giliran sibuk
 three.text: Rebut tiga unit dalam satu giliran
 late.name: Bukan hari ini
-late.text: Lahan lawan sudah cukup. Tetaplah menang
+late.text: Menang setelah lawan punya cukup lahan
 moved.name: Pindah rumah
 moved.text: Menang setelah markasmu direbut
 learn5.name: Cepat paham
@@ -55,18 +55,18 @@ free1.text: Menangkan satu planet di main bebas
 free10.name: Jauh dari rumah
 free10.text: Menangkan 10 planet di main bebas
 rivals3.name: Tiga lawan satu
-rivals3.text: Menang di main bebas melawan tiga lawan
+rivals3.text: Menang di main bebas menghadapi tiga lawan
 sharp3.name: Kumpulan jagoan
 sharp3.text: Menang di main bebas dengan Tangguh 3
 week1.name: Pekan ini
 week1.text: Menangkan planet pekan ini
 week5.name: Langganan
-week5.text: Menangkan planet pekan ini di 5 pekan
+week5.text: Menangkan planet pekan ini di 5 pekan berbeda
 
 board.score.name: Skor
 board.score.text: Skor terbaik semua planet, normal dan sulit, dijumlahkan
 board.week.name: Planet pekan ini
-board.week.text: Percobaan terbaikmu pekan ini. Makin sedikit giliran dan rugi, makin tinggi
+board.week.text: Skor terbaikmu pekan ini. Makin sedikit giliran dan unit hilang, makin tinggi
 challenge.week.name: Planet pekan ini
 challenge.week.text: Planet yang sama untuk kalian semua. Siapa skornya lebih tinggi?
 activity.week.name: Planet pekan ini

@@ -12,7 +12,7 @@ obsidian.name: Un favor para Hood
 obsidian.text: Gana Obsidian
 galena.name: Apagado
 galena.text: Gana Galena
-amber.name: Su turno
+amber.name: Siguiente
 amber.text: Gana Amber
 flint.name: Buenos vecinos
 flint.text: Gana Flint
@@ -61,13 +61,13 @@ sharp3.text: Gana en juego libre con Fuerza 3
 week1.name: Esta semana
 week1.text: Gana el planeta de la semana
 week5.name: Como de la casa
-week5.text: Gana el planeta de la semana en 5 semanas
+week5.text: Gana el planeta de la semana en 5 semanas distintas
 
 board.score.name: Puntos
 board.score.text: Los mejores puntos de todos los planetas, normal y difícil, sumados
 board.week.name: Planeta de la semana
 board.week.text: Tu mejor intento de la semana. Menos turnos y menos pérdidas dan más puntos
 challenge.week.name: Planeta de la semana
-challenge.week.text: El mismo planeta para todos ustedes. ¿Quién suma más?
+challenge.week.text: El mismo planeta para todos. ¿Quién suma más?
 activity.week.name: Planeta de la semana
 activity.week.text: Un planeta para todo el mundo, hasta el domingo

@@ -61,7 +61,7 @@ sharp3.text: Gewinne im freien Spiel bei Stärke 3
 week1.name: Diese Woche
 week1.text: Gewinne den Planeten der Woche
 week5.name: Stammgast
-week5.text: Gewinne den Planeten der Woche in 5 Wochen
+week5.text: Gewinne den Planeten der Woche in 5 verschiedenen Wochen
 
 board.score.name: Punkte
 board.score.text: Die besten Punkte aller Planeten, normal und schwer, zusammengezählt

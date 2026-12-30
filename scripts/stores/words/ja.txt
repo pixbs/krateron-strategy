@@ -49,13 +49,13 @@ moved.text: 基地を取られたあとで勝つ
 learn5.name: のみこみが早い
 learn5.text: 1試合でスキルを5つ習得する
 spires50.name: 岩の数でも数えて
-spires50.text: 岩を50片づける
+spires50.text: 岩を50個片づける
 free1.name: 新天地
 free1.text: 自由対戦の星で勝つ
 free10.name: 故郷は遠く
 free10.text: 自由対戦の10の星で勝つ
 rivals3.name: 三対一
-rivals3.text: 自由対戦で敵の数3に勝つ
+rivals3.text: 自由対戦で3人の敵に勝つ
 sharp3.name: 手ごわい面々
 sharp3.text: 自由対戦で強さ3に勝つ
 week1.name: 今週の一勝

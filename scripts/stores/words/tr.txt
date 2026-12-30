@@ -21,11 +21,11 @@ granite.text: Granite galaksisini kazan
 planets21.name: Yirmi bir
 planets21.text: 21 gezegen kazan
 hard1.name: Bir daha
-hard1.text: Zorda bir gezegen kazan
+hard1.text: Zor modda bir gezegen kazan
 hard10.name: Daha çetin
-hard10.text: Zorda 10 gezegen kazan
+hard10.text: Zor modda 10 gezegen kazan
 hard21.name: En çetini
-hard21.text: Zorda 21 gezegen kazan
+hard21.text: Zor modda 21 gezegen kazan
 full1.name: Eklenecek bir şey yok
 full1.text: Bir gezegende 100 puan al
 full10.name: Tam puan
@@ -39,11 +39,11 @@ look.text: Bir görünüm satın al
 land.name: Boş karo kalmadı
 land.text: Bütün toprağı alarak kazan
 cut.name: Bağlantı koptu
-cut.text: Topraklarını kesip iki birimi birden al
+cut.text: Rakibin toprağını kesip iki birimi birden al
 three.name: Yoğun tur
 three.text: Bir turda üç birim al
 late.name: Bugün olmaz
-late.text: Bir rakibe toprak yetmişken yine de kazan
+late.text: Bir rakip yeterince toprak aldıktan sonra yine de kazan
 moved.name: Taşındık
 moved.text: Üssünü yitirdikten sonra kazan
 learn5.name: Çabuk kapıyor
@@ -64,7 +64,7 @@ week5.name: Müdavim
 week5.text: Haftanın gezegenini 5 ayrı haftada kazan
 
 board.score.name: Puan
-board.score.text: Bütün gezegenlerin en iyi puanları, normal ve zor, toplam
+board.score.text: Bütün gezegenlerdeki en iyi puanların toplamı, normal ve zor
 board.week.name: Haftanın gezegeni
 board.week.text: Bu haftaki en iyi denemen. Az tur ve az kayıp daha çok puan getirir
 challenge.week.name: Haftanın gezegeni

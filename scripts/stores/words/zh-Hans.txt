@@ -21,11 +21,11 @@ granite.text: 赢下花岗岩
 planets21.name: 二十一颗
 planets21.text: 赢下21颗星球
 hard1.name: 再来一次
-hard1.text: 在困难下赢下一颗星球
+hard1.text: 在困难模式下赢下一颗星球
 hard10.name: 更上一层楼
-hard10.text: 在困难下赢下10颗星球
+hard10.text: 在困难模式下赢下10颗星球
 hard21.name: 登峰造极
-hard21.text: 在困难下赢下21颗星球
+hard21.text: 在困难模式下赢下21颗星球
 full1.name: 无可挑剔
 full1.text: 在一颗星球上得100分
 full10.name: 百发百中
@@ -61,7 +61,7 @@ sharp3.text: 在自由模式里以强度3获胜
 week1.name: 就在本周
 week1.text: 赢下本周星球
 week5.name: 常客
-week5.text: 在5个星期里赢下本周星球
+week5.text: 累计5个星期赢下本周星球
 
 board.score.name: 得分
 board.score.text: 所有星球的最高得分之和，普通和困难都算
