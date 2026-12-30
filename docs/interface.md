@@ -307,6 +307,42 @@ Phone and desktop for each. Tablet: [turn](interface/turn-tablet.png).
 - A key is never smaller than a finger, 44 × 44 CSS pixels. Everywhere no key is, drag, wheel and two fingers move the planet. On pause: 44 × 44 CSS pixels.
 - Keys: Esc pause, Space end, Backspace Close, then undo, arrows turn the planet, M the whole planet and back, Tab goes through tiles that are bright or have a sign, then through keys, Enter taps. First steps is won so in a test. The ring: Enter or Space goes on. On the skills: arrows go through the tree, Enter learns, Esc goes back. On the languages: up, down and Tab go through the rows from the chosen one on, Enter takes one, Esc goes back. On the map: arrows go to the next galaxy or planet, on a planet that is near they turn it. Enter does what the main key does, H plays hard, Esc and Backspace go out, from the galaxies to the title.
 
+## The store
+
+Coins buy looks: the units, the buildings and the planet of a race. Two screens on the night of the map, reached from the coins there. The sketch to play is `art/source/interface/store`, with pictures of every size in its `look`. Where it and this text disagree, the picture wins.
+
+| | |
+|---|---|
+| ![the races](interface/store-races-phone.png) | ![the things of a race](interface/store-phone.png) |
+
+Twelve races, seven things each: [phone](interface/store-many-phone.png), [desktop](interface/store-many-desktop.png), [tablet](interface/store-tablet.png). Too dear: [phone](interface/store-dear-phone.png). [Races](interface/store-races-desktop.png) and [things](interface/store-desktop.png) on a desktop.
+
+**All that can be pressed is a hexagon or the star**: races, things with their prices, the way back. Nothing is a row, a card or a tab.
+
+| Screen | What is there | A tap |
+|---|---|---|
+| Races | the coins that are left, pause, `Store` in big letters, a hexagon for each race, Map beside the star. The star says the galaxy of the chosen race. Not won yet: no star, `Win Granite` stands in its place | a race: chosen. The same again, or the star: its things. Map: the map |
+| Things of a race | coins, pause, the window, the comb of things, Back, the star | a thing: chosen, and the window shows it. Buy: bought, the coins go down, the star says Use. Use: in use, its key turns snow. Back: the races |
+
+- **A race** is the base of that race, looking out of a hexagon of 21, its galaxy 6 below. Chosen: 25, the border snow. Not won yet: night, `guide` in glacier, the name in glacier. A dot of snow, 3 wide, 6 above it: something of this race is in use.
+- **A thing** is a hexagon of 34: its sign 15 above the middle, its word in the middle, 11 below it the price with `coin-flat`. At 32 `Buildings` touches the border, at 34 it has 4 free on both sides. Chosen: 4 larger, the border snow, drawn last. In use: snow, sign and word night. Bought: no price. Too dear: the price in glacier.
+- **A word wider than 49** breaks where its language says so, into two rows 12 apart. Then sign and price stand 6 farther out and the rows of the comb 12 farther apart. Tried in English, German (`Ein-heiten`), Russian and Japanese: `look/many-phone-de.png` and beside it.
+- **Each skin is a thing of its own**: units first, then buildings, then planets. A race with one skin of a kind has one key for it, no empty place and no key for none. Basalt is the first race, all of it is there for nothing.
+- **The window** shows the own side on its planet: what is in use, and in the place of its kind what is chosen. Units are seen from near (zoom 2.2), buildings from 1.5, a planet whole, so that ground and woods are seen. The window has the sky and the tones of the planet it shows, the keys keep those of ice.
+- Below the picture one row: the galaxy in night, at its right in shade `In use`, `Yours`, or what is missing: `2 coins short`.
+
+| Thing | Upright | Lying |
+|---|---|---|
+| `Store` | in the middle, top + 40, on a low screen top + 12 | in the middle, 10 |
+| Races | in the middle. Rows of four and three in turn, 58 from middle to middle, the rows 68 apart, the first at top + 96. On a low screen 60 apart, from top + 62. Up to six: two rows of three, set off by half a one | in the middle of the picture. Rows of five and four, 54 from middle to middle, 64 apart |
+| Window | a plate from 14 to 14 before the right edge, from top + 40. 12 free around the picture, 45 more below it for the row. As high as the comb leaves: 220 at most, 60 at least | at the left, 14 from the edge, from 28 to 12 above the lower edge, as wide as the comb leaves |
+| Comb of things | in the middle, 12 below the window. Four in a row, then three, 63 from middle to middle, the rows 56 apart | at the right edge, 14 before it, 16 below the upper one. Three in a row, then two. From a width of 520 on four, then three |
+| Back | as everywhere, with its word 3 below it | at the left of the star, 56 from its middle: the comb has the height |
+
+- Keys: arrows go through the hexagons, Enter is the star, Esc goes back.
+- Not drawn: the shake of a thing that is too dear, the way from the coins on the map, a sign of its own for each skin. The sketch takes the signs of ranks and towers for them, and names the races that are still to come after kinds of rock.
+- Weak: on a tablet of 274 × 394 the window is only 89 high.
+
 ## Motion
 
 Only whole pixels, no blur, no fade. 12 pictures a second for what lives, up to 60 for what answers a finger.
@@ -348,6 +384,7 @@ Everything the game writes. Short, small words, two short sentences at most. One
 | Title | KRATERON. Play, Guide, Free play |
 | Galaxies | Tuff, Obsidian, Galena, Amber, Flint, Granite: kinds of rock, placeholders for the races of `docs/story.md` |
 | Planets | what one finds there, `docs/play.md`, "The planets". Their cards and all that the ring says stand there and in `crates/rules/levels` |
+| The store | Store. Units, Buildings, Planet. Buy, Use, Back, Map. In use, Yours. 2 coins short. Win Granite |
 | Keys outside a match | Play, Hard, Free, Free play, Galaxies, Back, Map, Again, Easier. Free play: Size, Rivals, Sharp, New, Find, Undo |
 | Free play, the plate | Planet 523 0471. This number is always this planet. / Planet 52- ----. First its size. / Then how many rivals. / Then how sharp they are. / Then any four digits. / Win The best view first. |
 | Keys of a match | End turn, Close, Undo, Faster, Rank 1 to 3, Base, Build, Skills, Unit, Tower, High tower, Panels, Drill, Move again. Skills: Back, Learn. Guide: Back, Before, Next |
