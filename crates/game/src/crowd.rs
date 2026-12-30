@@ -20,7 +20,7 @@ const SCREENS: [Screen; 4] = [
 ];
 
 /// Those that show parts of the game side by side, or two people one after the other.
-const PARTS: [&str; 5] = ["letters", "line", "keys", "shown", "talk-answer"];
+const PARTS: [&str; 6] = ["letters", "line", "keys", "shown", "talk-answer", "talk-bought"];
 
 /// What stands wrong among these lines. Signs and numbers may stand close.
 fn wrong(lines: &[Written], [width, height]: [i32; 2]) -> Vec<String> {
