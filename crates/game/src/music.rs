@@ -101,7 +101,7 @@ mod tests {
             for planet in &galaxy.planets {
                 let level = find(planets(), *planet).unwrap();
                 for hard in [false, true] {
-                    assert_eq!(song(Game::level(level, hard)), name, "{}, hard: {hard}", level.title);
+                    assert_eq!(song(Game::level(level, hard)), name, "{}, hard: {hard}", level.id);
                 }
             }
         }

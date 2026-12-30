@@ -27,11 +27,12 @@ use kit::bar::Bar;
 use kit::plate::Told;
 use kit::{Picture, Tone};
 use planet::build::marks::Marks;
-use rules::{Command, Event, Level, Purchase, Side, State, TileId};
+use rules::{Command, Event, Purchase, Side, State, TileId, planets};
 
 use crate::match_::{Match, PLAYER, begin, find, played};
 use crate::place::{self, Frame, Go, Place, Shared};
 use crate::sound::{Ear, Sound};
+use crate::story::Page;
 use crate::words::word;
 use crate::{Control, Input, Key, controls};
 use ending::{Ended, Ending};
@@ -107,8 +108,8 @@ enum Begin {
     Scene(Box<Match>),
     /// The same, and the ring speaks in it.
     Told(Box<Match>),
-    /// A level for a scene, from its start.
-    Tale(Box<Level>),
+    /// The first planet for a scene, but these begin.
+    Tale(Vec<Page>),
 }
 
 impl Play {
@@ -173,10 +174,11 @@ impl Play {
                 shared.save.playing = Some(*game);
                 return self.again(shared);
             }
-            Some(Begin::Tale(level)) => {
-                self.begin = Some(Begin::Level { level: level.id, hard: false });
-                shared.levels.push(*level);
-                return self.ready(shared);
+            Some(Begin::Tale(pages)) => {
+                self.begin = Some(Begin::Level { level: planets()[0].id, hard: false });
+                self.ready(shared);
+                self.teach.tale = pages;
+                return;
             }
             Some(Begin::Scene(game)) => {
                 let first = (game.state().clone(), game.races());

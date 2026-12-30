@@ -446,7 +446,7 @@ mod tests {
     use crate::place::Shared;
     use rules::{Side, campaign, read_levels};
 
-    const LEVEL: &str = "level 18 Tree
+    const LEVEL: &str = "level 18
         planet 2
         allow unit
         skills rank2 rank3 panels crossing again
@@ -571,11 +571,11 @@ mod tests {
         for planet in planets() {
             let old = read(3, planet.id);
             let game = old.playing.as_ref().unwrap();
-            assert_eq!((game.level(), game.kept().len()), (planet.id, 0), "{}", planet.title);
-            assert!(game.terms().hard && game.terms().found == Some(vec![Skill::Rank2]), "{}", planet.title);
-            assert_eq!(game.races(), races(planet), "{}", planet.title);
+            assert_eq!((game.level(), game.kept().len()), (planet.id, 0), "{}", planet.id);
+            assert!(game.terms().hard && game.terms().found == Some(vec![Skill::Rank2]), "{}", planet.id);
+            assert_eq!(game.races(), races(planet), "{}", planet.id);
             assert_eq!((old.best[&31], old.hard[&31], old.found()), (90, 80, vec![Skill::Rank2]));
-            assert_eq!(read(11, planet.id).playing.unwrap().kept().len(), 1, "{}", planet.title);
+            assert_eq!(read(11, planet.id).playing.unwrap().kept().len(), 1, "{}", planet.id);
         }
     }
 
@@ -592,7 +592,7 @@ mod tests {
         };
         let mut gifts = Vec::new();
         for planet in planets() {
-            assert!(save.is_open(planet), "{} is open in its turn", planet.title);
+            assert!(save.is_open(planet), "{} is open in its turn", planet.id);
             let win = win(&mut save, planet, false, 2);
             assert_eq!((win.score.points(), win.coins), (94, planet.coins));
             gifts.extend(win.gives);

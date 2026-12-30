@@ -7,7 +7,7 @@ use kit::sprite::{Paint, Sheet, Sprite};
 use kit::{Picture, Tone, motion, shape, text};
 use planet::Frame as Free;
 use planet::build::marks::Marks;
-use rules::{Command, Cover, FREE, Figure, Goal, Level, Mood, Say, Side, Skill, State, galaxies, planets};
+use rules::{Command, Cover, FREE, Figure, Goal, Level, Mood, Side, Skill, State, galaxies, planets};
 
 use super::figure::{self, Turns};
 use super::hud::Zones;
@@ -20,6 +20,7 @@ use crate::save::Win;
 use crate::scenes::Scene;
 use crate::score::Score;
 use crate::sound::Sound;
+use crate::story::{self, Page};
 use crate::words::{self, word};
 use crate::{Control, Input, Key, controls};
 
@@ -107,7 +108,7 @@ pub(crate) struct Ending {
     /// What the receipt says.
     lines: Vec<Line>,
     /// What is said before it, one after the other, and how much of it is over.
-    says: Vec<Say>,
+    says: Vec<Page>,
     said: usize,
     turns: Turns,
     /// From left to right, the last one is the next step.
@@ -397,7 +398,7 @@ fn corner(page: Option<Skill>) -> i32 {
 /// Which galaxies are open, by their names.
 fn open(shared: &Shared) -> Vec<&'static str> {
     let is_open = |galaxy: &&rules::Galaxy| shared.save.galaxies_won(galaxy) >= galaxy.needs;
-    galaxies().iter().filter(is_open).map(|galaxy| &galaxy.title[..]).collect()
+    galaxies().iter().filter(is_open).map(story::galaxy).collect()
 }
 
 /// What a win brought beside its score: what is said of it on the receipt.
@@ -415,7 +416,7 @@ struct Brought {
 
 impl Ending {
     fn new(level: &Level, winner: Side, state: State) -> Self {
-        let name = word!("end.name", planet = level.title.as_str(), side = controls::whose(winner));
+        let name = word!("end.name", planet = story::name(level), side = controls::whose(winner));
         Self {
             level: level.id,
             hard: false,
@@ -468,7 +469,7 @@ impl Ending {
         items.extend(level.hard.is_some().then_some(Item::Hard { coin: brought.coin }));
         items.extend((level.id >= FREE).then_some(Item::Other));
         items.push(if win.gives == Some("end") { Item::Title } else { Item::Map });
-        let says = level.says.iter().filter(|say| brought.first && say.moment == "win").cloned().collect();
+        let says = if brought.first { story::pages(level, "win", &[]) } else { Vec::new() };
         let mut new = Self { hard, items, says, ..Self::new(level, PLAYER, state) };
         let Score { turns, units, bases } = win.score;
         let Some(par) = level.par else {
@@ -527,7 +528,7 @@ impl Ending {
         let (why, better) = lesson(game, winner);
         let mut new = Self {
             hard: game.is_hard(),
-            says: level.says.iter().filter(|say| say.moment == "loss").cloned().collect(),
+            says: story::pages(level, "loss", &[]),
             items: vec![Item::Map, Item::Easier, Item::Again],
             ..Self::new(level, winner, game.state().clone())
         };
@@ -977,7 +978,7 @@ fn detunata(hard: bool, coins: u32, gives: Option<&'static str>, opens: Vec<&'st
 
 /// With these lines before it.
 fn said(ending: Ending, moment: &str, lines: &[(Figure, Mood, &str)]) -> Ending {
-    let say = |&(who, mood, words): &(Figure, Mood, &str)| Say {
+    let say = |&(who, mood, words): &(Figure, Mood, &str)| Page {
         moment: moment.to_owned(),
         who,
         mood,
@@ -1148,24 +1149,20 @@ mod tests {
 
     #[test]
     fn a_story_ends_at_the_first_win_and_the_rival_speaks_first_at_a_loss() {
-        let say = |moment: &str, words: &str| Say {
-            moment: moment.into(),
-            who: Figure::Machine,
-            mood: Mood::Calm,
-            about: None,
-            words: words.into(),
-        };
-        let says = vec![say("loss", "Come again."), say("win", "It is enough."), say("win", "Lights off.")];
-        let level = Level { says, gives: None, ..planet(38).clone() };
+        let level = Level { gives: None, ..planet(38).clone() };
         let mut shared = Shared::new(None);
         shared.levels.push(level.clone());
         let mut words = |winner| {
             let says = ended(&mut shared, &level, false, winner).says;
-            says.into_iter().map(|say| say.words).collect::<Vec<_>>()
+            says.into_iter().map(|say| (say.moment, say.who)).collect::<Vec<_>>()
         };
-        assert_eq!(words(Side::Blue), ["Come again."]);
-        assert_eq!(words(PLAYER), ["It is enough.", "Lights off."]);
-        assert_eq!(words(PLAYER), Vec::<String>::new());
+        let say = |moment: &str, who| (moment.to_owned(), who);
+        assert_eq!(words(Side::Blue), [say("loss", Figure::Machine)]);
+        assert_eq!(
+            words(PLAYER),
+            [say("win", Figure::Machine), say("win", Figure::Ring), say("win", Figure::Hood)]
+        );
+        assert!(words(PLAYER).is_empty());
     }
 
     #[test]
@@ -1193,7 +1190,7 @@ mod tests {
         // Red stands beside blue, or alone on an island.
         let lost = |own: u32| {
             let level = format!(
-                "level 1 Row\nplanet 3\nspread 0\ngoal land 60 turns 3\nrival blue short hostility 40\n\
+                "level 1\nplanet 3\nspread 0\ngoal land 60 turns 3\nrival blue short hostility 40\n\
                  land 0-19 {own}\nred {own}\nblue 13 15-18\nbase {own} 18\nblue rank2 13"
             );
             let game = idle(&read_levels(&level).unwrap()[0]);
@@ -1220,7 +1217,7 @@ mod tests {
         let mut shared = Shared::new(None);
         let level = Level { first: state.parse().unwrap(), ..campaign().swap_remove(15) };
         shared.save.playing = Some(Match::start(&level));
-        let name = Line::Name(format!("{}|is blue", level.title));
+        let name = Line::Name(format!("{}|is blue", story::name(&level)));
         assert_eq!(Ending::of(&mut shared).unwrap().lines[0], name);
     }
 
@@ -1243,27 +1240,22 @@ mod tests {
         shared.save.kept.insert(rules::Skill::High);
         shared.save.best =
             planets().iter().map(|planet| (planet.id, 90)).filter(|(id, _)| *id != 41).collect();
-        let level = Level {
-            says: ["Listen.", "All."]
-                .map(|words| Say {
-                    moment: "win".into(),
-                    who: Figure::GUIDE,
-                    mood: Mood::Glad,
-                    about: None,
-                    words: words.into(),
-                })
-                .into(),
-            ..planet(41).clone()
-        };
+        let mut level = planet(41).clone();
+        level.says.retain(|say| say.moment == "win");
+        level.says.truncate(2);
+        let said: Vec<_> = story::pages(&level, "win", &[])
+            .iter()
+            .map(|page| format!("{}: {}", figure::name(page.who), page.words))
+            .collect();
         shared.levels.push(level.clone());
         let mut ending = ended(&mut shared, &level, false, PLAYER);
         let zones = Zones::new(&PHONE);
         let names: Vec<_> = ending.controls(&zones).into_iter().map(|control| control.name).collect();
         assert_eq!(names, ["Go on", "Skip"]);
         ending.input(&mut shared, Input::Key(Key::Accept));
-        assert_eq!(ending.said(&zones).last().unwrap(), "Ring: Listen.");
+        assert_eq!(ending.said(&zones).last(), said.first());
         ending.input(&mut shared, Input::Key(Key::Accept));
-        assert!(ending.said(&zones).last().unwrap().starts_with("Ring: All."));
+        assert!(ending.said(&zones).last().unwrap().starts_with(&said[1]));
         // The letters that have not come yet, then he goes, then the paper is all there.
         for _ in 0..3 {
             assert_eq!(ending.input(&mut shared, Input::Key(Key::Accept)), Ended::Held);
@@ -1312,7 +1304,7 @@ mod tests {
 
     #[test]
     fn every_receipt_is_whole_and_leaves_the_planet_its_air() {
-        let titles: Vec<_> = galaxies().iter().map(|galaxy| &galaxy.title[..]).collect();
+        let titles: Vec<_> = galaxies().iter().map(story::galaxy).collect();
         let long = titles.iter().max_by_key(|title| text::width(title, false)).unwrap();
         let screen = |width, height| Screen { width, height, density: 1.0, covered: [0.0; 4] };
         for level in planets() {
@@ -1332,7 +1324,7 @@ mod tests {
                 let paper = ending.paper(&Zones::new(&PHONE));
                 let [_, y, radius] = paper.planet;
                 let air = paper.low - paper.high - y - radius;
-                assert!(air >= ROOM, "{}: {air}", level.title);
+                assert!(air >= ROOM, "{}: {air}", level.id);
             }
         }
     }

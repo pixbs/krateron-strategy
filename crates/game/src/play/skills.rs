@@ -15,6 +15,7 @@ use crate::place::{Main, Row, places};
 use crate::scenes::Scene;
 use crate::shown::Shown;
 use crate::space::{Camera, draw_stars};
+use crate::story;
 use crate::words::{self, Named, named, word};
 use crate::{Control, Input, Key, controls};
 
@@ -149,7 +150,7 @@ fn closed(before: Skill) -> String {
 fn missing(skill: Skill) -> Option<String> {
     let word = skill.to_string();
     let gives = planets().iter().find(|planet| planet.gives.as_ref() == Some(&word))?;
-    Some(word!("skill.win-planet", planet = gives.title.as_str()))
+    Some(word!("skill.win-planet", planet = story::planet(gives.id)))
 }
 
 /// What a touch did.

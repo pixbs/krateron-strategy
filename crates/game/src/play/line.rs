@@ -197,7 +197,7 @@ pub(crate) fn side(side: Side) -> Named {
     }
 }
 
-pub(crate) fn owner(side: Side) -> String {
+fn owner(side: Side) -> String {
     self::side(side).text.into()
 }
 
@@ -332,11 +332,6 @@ fn again(energy: i32) -> Words {
     Words::new(word!("again.name"), word!("again.text", energy = energy))
 }
 
-/// So many turns from now, for the talk of a level.
-pub(crate) fn within(turns: u32) -> String {
-    word!("wins.when", turns = turns)
-}
-
 /// At the start of the player's turn: whose turns run, that the own land was cut, and what was lost.
 pub(crate) fn news(game: &Match) -> Option<Words> {
     let state = game.state();
@@ -356,15 +351,10 @@ pub(crate) fn offer() -> Words {
 }
 
 /// So many turns the player's land has still to be held, if it is enough.
-fn left(game: &Match) -> Option<u32> {
+pub(crate) fn left(game: &Match) -> Option<u32> {
     let Goal::Land { turns, .. } = game.state().goal else { return None };
     let held = game.answers().forecast.state.streak[PLAYER as usize];
     turns.checked_sub(held).filter(|left| held > 0 && *left > 0)
-}
-
-/// The same, for the talk of a level.
-pub(crate) fn more(game: &Match) -> Option<String> {
-    left(game).map(|turns| word!("hold.more", turns = turns))
 }
 
 /// The player has enough land, and it has to be held.

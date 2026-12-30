@@ -37,6 +37,8 @@ The four names are working names. The drawings: `art/source/characters`.
 
 # The words
 
+The game reads them from `crates/game/words/en-story.txt`. Here they stand with who says them and how.
+
 `before`: when the match opens. `match`: once, at the moment that fits, see #323. `after`: at the win. Behind a name stands the mood.
 
 ## Home: Basalt

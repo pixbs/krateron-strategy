@@ -6,21 +6,20 @@
 # for the 2 it eats, and it goes dark.
 checked
 
-say loss officer calm: Your visit is over. Please tell us how we did.
+say loss officer calm
 
-level 51 The arrival
+level 51
 coins 1
 par 4
-card The way on goes through here.|A line of panels bars it.
-say start officer calm: Welcome to the station. Your permit, please.
-say start ring calm: We only want to pass through.
-say start officer calm: Then you need the permit for passing through.
-say start hood glad: I have a library card.
-say start ring calm panels: The panels on the line feed his drills. Take them, and his drills stand still.
-say claim officer alarm: Please wait behind the line. Behind the line!
-say win officer surprised: You cannot just walk in here.
-say win ring calm: We just did.
-say win officer calm: Then please go to a counter. Any counter.
+say start officer calm
+say start ring calm
+say start officer calm
+say start hood glad
+say start ring calm panels
+say claim officer alarm
+say win officer surprised
+say win ring calm
+say win officer calm
 planet 3
 allow unit
 skills red rank2 panels drill
@@ -46,19 +45,18 @@ hard blue rank1 1 2 22 23
 hard stock red 13 4
 hard par 4
 
-level 36 Counter 1
+level 36
 coins 1
 par 7
 was 22
-card A stamp from counter 1.|One officer at two desks.
-say start ticket calm: This is counter 1. We only stamp what counter 2 has stamped.
-say start ring worried: And what does counter 2 stamp?
-say start ticket calm: Only what we have stamped.
-say start ring calm base: He has two bases, and each has its own ore. Close one, then the other.
-say win ticket low: Here is your stamp. Please do not tell counter 2.
-say win hood glad: I took a pen.
-say win ring angry: Put it back.
-say win hood low: Both pens?
+say start ticket calm
+say start ring worried
+say start ticket calm
+say start ring calm base
+say win ticket low
+say win hood glad
+say win ring angry
+say win hood low
 planet 4
 allow unit
 skills red rank2 panels drill
@@ -82,18 +80,17 @@ hard stock blue 9 8
 hard blue rank1 26 35 59 61
 hard par 7
 
-level 37 Counter 2
+level 37
 coins 1
 par 7
 was 23
-card A stamp from counter 2.|You stand in line twice.
-say start ticket calm: This is counter 2. Did counter 1 send you?
-say start hood calm: Yes.
-say start ticket thinking: Counter 1 has never sent anybody.
-say start ring calm: Two bases give twice the ore. Do not join our land: then only one base stays.
-say win ticket surprised: You took the whole counter. There is no form for that.
-say win hood glad: Then make one.
-say win ticket glad: A new form. I have waited years for this.
+say start ticket calm
+say start hood calm
+say start ticket thinking
+say start ring calm
+say win ticket surprised
+say win hood glad
+say win ticket glad
 planet 4
 allow unit
 skills red rank2 panels drill
@@ -117,23 +114,22 @@ hard stock blue 12 6
 hard stock red 5 8
 hard par 7
 
-level 35 The last gate
+level 35
 gives rank3
 coins 1
 par 9
 was 9
-card The gate to the next planets.|One rank 3 stands in the way.
-say start officer calm: Two stamps, very good. The gate opens for you in forty years.
-say start hood calm: I have time.
-say start ring angry base: We do not. The gate is worked from the main base here. Take it, and open it yourself.
-say start ring calm: Do not fight the rank 3. It eats 2 energy and 1 ore a turn. Cut the rock behind it.
-say claim officer alarm: You are number 9,214. Please wait for your number.
-say win officer surprised: You opened it yourself. Then I only have to check your form.
-say win officer worried: Oh. This is the wrong form.
-say win hood worried: Ring, breathe.
-say win ring angry: I do not breathe.
-say win officer calm: You get the right one at counter 1.
-say win ring calm: The gate is open. Lead us through, before there is another form.
+say start officer calm
+say start hood calm
+say start ring angry base
+say start ring calm
+say claim officer alarm
+say win officer surprised
+say win officer worried
+say win hood worried
+say win ring angry
+say win officer calm
+say win ring calm
 planet 4
 allow unit
 skills red rank2 panels drill

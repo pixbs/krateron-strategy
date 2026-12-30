@@ -2,6 +2,7 @@
 //! that is not there does not build either.
 
 use std::collections::{BTreeMap, BTreeSet};
+use std::path::PathBuf;
 use std::{env, fs, process};
 
 #[path = "src/words/read.rs"]
@@ -11,24 +12,33 @@ fn main() {
     println!("cargo::rerun-if-changed=words");
     let folder = env::current_dir().expect("the build has a folder").join("words");
     let entries = fs::read_dir(&folder).expect("the words are there");
-    let mut files: Vec<_> = entries.map(|entry| entry.expect("a file can be read").path()).collect();
-    // English first: it has all names.
-    files.sort_by_key(|file| (!file.ends_with("en.txt"), file.clone()));
-    let mut names: BTreeMap<String, BTreeSet<String>> = BTreeMap::new();
-    for file in &files {
-        let language = file.file_stem().expect("a file has a name").to_string_lossy();
-        let text = fs::read_to_string(file).expect("words are text");
-        let wrong = |(line, why)| -> ! {
-            println!("cargo::error=crates/game/words/{language}.txt:{line}: {why}");
-            process::exit(1)
-        };
-        let lines = read::read(&text).unwrap_or_else(|why| wrong(why));
-        if language == "en" {
-            names.extend(lines.iter().map(|(_, line)| (line.name.to_owned(), BTreeSet::new())));
-        }
-        let known: Vec<&str> = names.keys().map(String::as_str).collect();
-        read::check(&language, &lines, &known).unwrap_or_else(|why| wrong(why));
-        for (_, line) in &lines {
+    let file = |path: PathBuf| {
+        let name = path.file_stem().expect("a file has a name").to_string_lossy().into_owned();
+        (name, fs::read_to_string(path).expect("words are text"))
+    };
+    let mut files: Vec<_> = entries.map(|entry| file(entry.expect("a file can be read").path())).collect();
+    files.sort();
+    let wrong = |file: &str, (line, why): (usize, String)| -> ! {
+        println!("cargo::error=crates/game/words/{file}.txt:{line}: {why}");
+        process::exit(1)
+    };
+    let read = files.iter().map(|(file, text)| {
+        let lines = read::read(text).unwrap_or_else(|why| wrong(file, why));
+        (file.as_str(), lines)
+    });
+    let files: Vec<_> = read.collect();
+    // `en-story` is English too.
+    let language = |file: &str| file[..2].to_owned();
+    let english = files.iter().filter(|(file, _)| language(file) == "en");
+    let mut names: BTreeMap<String, BTreeSet<String>> = english
+        .flat_map(|(_, lines)| lines)
+        .map(|(_, line)| (line.name.to_owned(), BTreeSet::new()))
+        .collect();
+    let known: Vec<String> = names.keys().cloned().collect();
+    let known: Vec<&str> = known.iter().map(String::as_str).collect();
+    for (file, lines) in &files {
+        read::check(&language(file), lines, &known).unwrap_or_else(|why| wrong(file, why));
+        for (_, line) in lines {
             names.get_mut(line.name).expect("checked").extend(line.places().map(str::to_owned));
         }
     }

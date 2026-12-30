@@ -337,7 +337,7 @@ fn play_planets(levels: &[&Level], games: Option<u32>, seconds: u64) -> Outcome 
             lines.push((format!("{} {line}", if row.hard { "hard" } else { "normal" }), faults, false));
         }
         for (at, (line, faults, close)) in lines.iter().enumerate() {
-            let name = if at == 0 { &level.title } else { "" };
+            let name = if at == 0 { game::name(level) } else { String::new() };
             let sure = if *close { "?" } else { "" };
             let verdict = match &faults[..] {
                 [] => format!("pass{sure}"),
@@ -347,7 +347,7 @@ fn play_planets(levels: &[&Level], games: Option<u32>, seconds: u64) -> Outcome 
         }
         println!();
         if lines.iter().any(|(_, faults, _)| !faults.is_empty()) {
-            failed.push(level.title.as_str());
+            failed.push(game::name(level));
         }
     }
     println!("{} of {} planets pass", levels.len() - failed.len(), levels.len());
@@ -390,7 +390,7 @@ fn play_free(planets: u32) -> Outcome {
             let first = level(3, planet).first;
             let (land, all) = in_reach(&first);
             if land != all {
-                return Err(format!("{}: {land} of {all} tiles in reach", level(3, planet).title));
+                return Err(format!("{}: {land} of {all} tiles in reach", level(3, planet).id));
             }
             lands.push(all);
             let view = first_view(&first, &phone);
@@ -895,11 +895,11 @@ mod tests {
                 all_faults.extend(
                     faults
                         .iter()
-                        .map(|fault| format!("{}, {}, hard {}: {fault}", level.title, row.who, row.hard)),
+                        .map(|fault| format!("{}, {}, hard {}: {fault}", level.id, row.who, row.hard)),
                 );
             }
             let (_, faults) = first_picture(level);
-            all_faults.extend(faults.iter().map(|fault| format!("{}, first picture: {fault}", level.title)));
+            all_faults.extend(faults.iter().map(|fault| format!("{}, first picture: {fault}", level.id)));
         }
         assert!(all_faults.is_empty(), "{all_faults:#?}");
     }
@@ -907,7 +907,7 @@ mod tests {
     /// Two bases on a planet of 42 tiles, all of it land. What fails, for nobody and for the good bot.
     fn faults(more: &str) -> [Vec<String>; 2] {
         let text = format!(
-            "level 1 Made up\nplanet 2\nland 0-41\nallow unit\nred 0-5\nblue 36-41\nbase 0 41
+            "level 1\nplanet 2\nland 0-41\nallow unit\nred 0-5\nblue 36-41\nbase 0 41
             red rank1 1\nblue rank1 36\n{more}"
         );
         let level = read_levels(&text).unwrap().remove(0);
@@ -935,7 +935,7 @@ mod tests {
     fn the_good_bot_plays_for_ore_and_energy() {
         for goal in ["ore 15", "energy 30"] {
             let text = format!(
-                "level 1 Made up\nplanet 2\nland 0-41\nallow unit\nred 0-20\nblue 36-41\nbase 0 41
+                "level 1\nplanet 2\nland 0-41\nallow unit\nred 0-20\nblue 36-41\nbase 0 41
                 red rank1 1\nblue rank3 37-40\nstock red 9 20\nstock blue 90 90\ngoal {goal}\nrival blue still hostility 0"
             );
             let level = read_levels(&text).unwrap().remove(0);

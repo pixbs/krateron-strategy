@@ -75,11 +75,7 @@ impl Free {
             |tiles: &mut dyn Iterator<Item = TileId>| tiles.map(|at| format!(" {at}")).collect::<String>();
         let marked = |marks: &[bool]| list(&mut (0..marks.len()).filter(|at| marks[*at]));
         let mut text = format!(
-            "level {number} {}{}{} {:04}\nplanet {n}\nallow unit\nskills {SKILLS}\nspread 10\ngoal land 60 turns 3\nland{}\nspires{}\n",
-            self.size,
-            self.rivals,
-            self.sharp,
-            self.planet,
+            "level {number}\nplanet {n}\nallow unit\nskills {SKILLS}\nspread 10\ngoal land 60 turns 3\nland{}\nspires{}\n",
             marked(&map.land),
             marked(&map.spires),
         );

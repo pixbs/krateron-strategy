@@ -2,11 +2,12 @@
 
 use kit::Picture;
 use kit::character::{self, Character, Now, Speech, Who};
-use rules::{Figure, Mood, Say};
+use rules::{Figure, Mood};
 
 use super::hud::Zones;
 use super::sheet::{Sheet, draw_skip};
 use crate::Output;
+use crate::story::Page;
 use crate::words::word;
 
 /// Milliseconds until a new one has come in from his side, and from how far.
@@ -39,7 +40,7 @@ pub(super) fn name(who: Figure) -> &'static str {
 
 /// Whether the one who says the last of these stands at the right. Who comes first stands at the left, who answers at
 /// the right. A third one takes the place of the one who spoke longer ago.
-pub(super) fn is_right(says: &[Say]) -> bool {
+pub(super) fn is_right(says: &[Page]) -> bool {
     let (mut stand, mut last) = ([None; 2], 1);
     for say in says {
         last = stand.iter().position(|who| *who == Some(say.who)).unwrap_or(1 - last);
@@ -82,7 +83,7 @@ pub(super) struct Turns {
 
 impl Turns {
     /// Goes on by some seconds, while this is said. True if there is a new picture.
-    pub fn step(&mut self, output: &mut Output, seconds: f64, still: bool, say: &Say) -> bool {
+    pub fn step(&mut self, output: &mut Output, seconds: f64, still: bool, say: &Page) -> bool {
         // While one comes there is time to load the voice.
         let who = known(say.who).1;
         if !still && self.called != who {
@@ -138,7 +139,7 @@ impl Turns {
     }
 
     /// Goes on from one message to the next.
-    pub fn go_on(&mut self, now: &Say, next: &Say) {
+    pub fn go_on(&mut self, now: &Page, next: &Page) {
         (self.said, self.changed) = (0.0, true);
         if now.who == next.who {
             self.stand();
@@ -153,7 +154,7 @@ impl Turns {
     }
 
     /// Who says one of these, the sheet before him, and the sign to skip the rest.
-    pub fn draw(&mut self, picture: &mut Picture, zones: &Zones, (says, at): (&[Say], usize), still: bool) {
+    pub fn draw(&mut self, picture: &mut Picture, zones: &Zones, (says, at): (&[Page], usize), still: bool) {
         let (say, last) = (&says[at], at + 1 == says.len());
         let sheet = Sheet::new(zones, &say.words);
         let speech = if self.said > 0.0 { speech(say, self.said) } else { Speech::default() };
@@ -176,7 +177,7 @@ impl Turns {
     }
 }
 
-fn speech(say: &Say, seconds: f64) -> Speech {
+fn speech(say: &Page, seconds: f64) -> Speech {
     Speech::of(&say.words, drawn(say.mood), seconds)
 }
 
@@ -200,7 +201,7 @@ mod tests {
     #[test]
     fn who_answers_stands_opposite() {
         use Figure::{Hood, Lady, Ring};
-        let says = [Ring, Ring, Hood, Ring, Lady, Hood].map(|who| Say {
+        let says = [Ring, Ring, Hood, Ring, Lady, Hood].map(|who| Page {
             moment: "start".into(),
             who,
             mood: Mood::Calm,

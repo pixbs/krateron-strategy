@@ -92,7 +92,7 @@ fn check() -> Outcome {
 
 /// A planet of the map by its name or number.
 fn planet(word: &str) -> Option<&'static Level> {
-    let is_it = |level: &&Level| level.title.eq_ignore_ascii_case(word) || level.id.to_string() == word;
+    let is_it = |level: &&Level| game::name(level).eq_ignore_ascii_case(word) || level.id.to_string() == word;
     planets().iter().find(is_it)
 }
 

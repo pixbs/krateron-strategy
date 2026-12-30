@@ -200,16 +200,11 @@ starves.text: {units} units go dark at the end of this turn.
 wins.name: {side} wins in {turns} turns
 wins.name turns=1: {side} wins next turn
 wins.text: Take more land than they can take back.
-# The same moment, in the talk of a level: Blue wins in 2 turns.
-wins.when: in {turns} turns
-wins.when turns=1: next turn
 can-win.name: You can win
 can-win.text: Win now, or play on until the whole planet is yours.
 hold.name: Enough land
 hold.text turns=one: Hold it for {turns} more turn, then you win.
 hold.text: Hold it for {turns} more turns, then you win.
-hold.more turns=one: {turns} more turn
-hold.more: {turns} more turns
 cut.name: Your land is cut
 cut.text: Each part has its own base and store. Join them.
 rival.lost-base: {side} lost a base

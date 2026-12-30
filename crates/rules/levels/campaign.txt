@@ -1,7 +1,7 @@
 # The campaign. A word at the start of each line, then values. Lines may come in any order but this:
 # `level` first, `planet` before the tiles, `land` before what lies on it, a side's tiles before its base.
 #
-#   level 3 Fingal                    number and name: a real place with columns of rock
+#   level 3                           its number. The name stands in `crates/game/words/en-story.txt`
 #   idea                              what it teaches
 #   planet 3                          size: 10n² + 2 tiles, ids from 0
 #   allow unit rank2 rank3 panels drill, or: allow nothing
@@ -14,7 +14,7 @@
 #   base, panels, drill, spires       what stands on a tile
 #   red rank1 9                       units
 
-level 1 Stolpen
+level 1
 idea move
 planet 2
 allow nothing
@@ -26,7 +26,7 @@ red 2 4
 base 2
 red rank1 4
 
-level 2 Garni
+level 2
 idea recruit
 planet 2
 allow unit
@@ -37,7 +37,7 @@ land 0 2-4 6 8
 red 2
 base 2
 
-level 3 Fingal
+level 3
 idea rival
 planet 3
 allow unit
@@ -53,7 +53,7 @@ base 1 42
 red rank1 9
 red rank2 40
 
-level 4 Hirtstein
+level 4
 idea rank-2
 planet 3
 allow unit rank2
@@ -69,7 +69,7 @@ base 1 8
 red rank1 7
 blue rank1 0 4
 
-level 5 Hofsos
+level 5
 idea panels
 planet 2
 allow panels
@@ -82,7 +82,7 @@ base 19
 panels 20-21
 red rank2 20-21
 
-level 6 Detunata
+level 6
 idea drill
 planet 3
 allow unit panels drill
@@ -94,7 +94,7 @@ red 6-9 40
 base 8
 red rank1 7
 
-level 7 Penghu
+level 7
 idea spires
 planet 3
 allow unit
@@ -107,7 +107,7 @@ base 7
 spires 2-3 6 37
 red rank1 8
 
-level 8 Genbudo
+level 8
 idea rank-3
 planet 3
 allow unit rank2 rank3 panels drill
@@ -123,7 +123,7 @@ base 0 9
 red rank2 8
 blue rank2 1 4
 
-level 9 Causeway
+level 9
 idea cut
 planet 4
 allow unit rank2 rank3 panels drill
@@ -140,7 +140,7 @@ red rank1 3
 red rank2 24
 blue rank1 5
 
-level 10 Boyabat
+level 10
 idea rival-moves
 planet 4
 allow unit rank2 rank3 panels drill
@@ -155,7 +155,7 @@ blue 0 15-16
 base 8 15
 red rank1 4 11
 
-level 11 Huasca
+level 11
 idea hold
 planet 4
 allow unit rank2 rank3 panels drill
@@ -171,7 +171,7 @@ base 35 60
 spires 10 13 17 20
 red rank1 3 24
 
-level 12 Svartifoss
+level 12
 planet 4
 allow unit rank2 rank3 panels drill
 spread 10
@@ -186,7 +186,7 @@ base 25 61
 spires 9 23 45-46 55 58
 red rank1 4
 
-level 13 Postpile
+level 13
 planet 5
 allow unit rank2 rank3 panels drill
 spread 10
@@ -203,7 +203,7 @@ green 27-28 30-31
 base 31 71 101
 spires 0-1 4-6 10 18-20 42 112 226
 
-level 14 Aldeyjar
+level 14
 planet 5
 allow unit rank2 rank3 panels drill
 spread 10
@@ -224,7 +224,7 @@ yellow rank1 72
 green rank2 30
 green rank1 22
 
-level 15 Sheepeater
+level 15
 planet 5
 allow unit rank2 rank3 panels drill
 spread 10
@@ -238,7 +238,7 @@ blue 0 36 51 56
 base 51 91
 spires 12 15 31-32 72 77
 
-level 16 Postpile
+level 16
 planet 5
 allow unit rank2 rank3 panels drill
 spread 10
@@ -255,7 +255,7 @@ green 27-28 30-31
 base 31 71 101
 spires 0-1 4-6 10 18-20 42 112 226
 
-level 17 Jusangjeolli
+level 17
 planet 6
 allow unit rank2 rank3 panels drill
 spread 10
@@ -273,7 +273,7 @@ base 40 97 139
 spires 39 56 60-61 93 138 155 159-160 314 317-318
 red rank1 134
 
-level 18 Panska
+level 18
 idea learn
 planet 2
 allow unit
@@ -289,7 +289,7 @@ blue 3
 base 2 3
 red rank1 4
 
-level 19 Tojinbo
+level 19
 planet 3
 allow unit panels drill
 skills rank2
@@ -309,7 +309,7 @@ panels 40 43
 red rank2 6-7
 blue rank2 0 2 4
 
-level 20 Studlagil
+level 20
 idea harvest
 planet 3
 allow unit
@@ -324,7 +324,7 @@ base 42
 spires 0-8 10 13 15 22 28-29 37
 red rank3 9
 
-level 21 Takachiho
+level 21
 idea deep
 planet 2
 allow nothing
@@ -341,7 +341,7 @@ panels 0 2 4-5 8
 spires 9 12
 red rank1 0
 
-level 22 Alcantara
+level 22
 idea crossing
 planet 3
 allow unit
@@ -358,7 +358,7 @@ blue 1-2 4
 base 1 42
 red rank2 9
 
-level 23 Reynisfjara
+level 23
 idea again
 planet 3
 allow unit

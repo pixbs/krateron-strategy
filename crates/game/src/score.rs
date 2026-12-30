@@ -73,7 +73,7 @@ mod tests {
     use crate::match_::Tally;
 
     /// Blue stands beside the base of red, who cannot feed two units of rank 3.
-    const LEVEL: &str = "level 1 Row
+    const LEVEL: &str = "level 1
         planet 2
         sides red blue
         spread 0

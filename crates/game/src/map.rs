@@ -17,6 +17,7 @@ use crate::play::stage::Stage;
 use crate::save::Save;
 use crate::scenes::Scene;
 use crate::space::{self, At, Camera, Flight, Space, Sun, of, within};
+use crate::story;
 use crate::words::{self, word};
 use crate::{Control, Input, Key, Sound};
 
@@ -115,10 +116,10 @@ pub(crate) struct Map {
 
 /// How a closed planet can be opened.
 fn how(save: &Save, level: &Level) -> String {
-    let title = |id: &u32| planets().iter().find(|planet| planet.id == *id).map(|planet| &planet.title[..]);
     if !level.after.is_empty() {
         let won = |id: &&u32| planets().iter().any(|planet| planet.id == **id && save.has_won(planet));
-        let missing: Vec<&str> = level.after.iter().filter(|id| !won(id)).filter_map(title).collect();
+        let missing: Vec<&str> =
+            level.after.iter().filter(|id| !won(id)).map(|id| story::planet(*id)).collect();
         return word!("map.win-first", planets = words::list(&missing));
     }
     let galaxy = galaxies().iter().find(|galaxy| galaxy.planets.contains(&level.id));
@@ -131,7 +132,7 @@ fn gate(save: &Save, galaxy: &Galaxy) -> String {
     match before[..] {
         [one] => first(one.last()),
         _ => {
-            let names: Vec<&str> = before.iter().map(|one| one.title.as_str()).collect();
+            let names: Vec<&str> = before.iter().map(|one| story::galaxy(one)).collect();
             let (needs, won) = (galaxy.needs, save.galaxies_won(galaxy));
             word!("map.win-some", needs = needs, names = words::commas(&names), won = won)
         }
@@ -140,8 +141,7 @@ fn gate(save: &Save, galaxy: &Galaxy) -> String {
 
 /// What has to be won, by the number of the planet.
 fn first(id: u32) -> String {
-    let title = planets().iter().find(|planet| planet.id == id).map_or("", |planet| &planet.title);
-    word!("map.win-first", planets = title)
+    word!("map.win-first", planets = story::planet(id))
 }
 
 /// The first planet that can be won next: what the last win opened, else the nearest to the one played last.
@@ -273,7 +273,7 @@ impl Map {
             };
             let words = match stands {
                 Stands::Closed => how(save, level),
-                _ => level.card.clone().unwrap_or_default(),
+                _ => story::card(level).into(),
             };
             let score = save.best.get(&level.id).max(save.hard.get(&level.id)).copied();
             World { level, stands, state: save.stands(level).clone(), score, words }
@@ -370,13 +370,13 @@ impl Map {
                     keys.push((Item::Free, "free", word!("key.free"), 0));
                 }
                 if self.gates[self.galaxy].is_none() {
-                    keys.push((Item::In, "", &*galaxies()[self.galaxy].title, STAR));
+                    keys.push((Item::In, "", story::galaxy(&galaxies()[self.galaxy]), STAR));
                 }
             }
             At::Sun(_) => {
                 keys.push((Item::Out, "galaxies", word!("key.galaxies"), 0));
                 if let Some(planet) = self.mark() {
-                    keys.push((Item::In, "", &self.worlds[planet].level.title, STAR));
+                    keys.push((Item::In, "", story::planet(self.worlds[planet].level.id), STAR));
                 }
             }
             At::Planet(planet) => {
@@ -527,7 +527,7 @@ impl Map {
             Item::Galaxy(galaxy) => {
                 self.galaxy = galaxy;
                 if let Some(gate) = &self.gates[galaxy] {
-                    self.told = Some([galaxies()[galaxy].title.clone(), gate.clone()]);
+                    self.told = Some([story::galaxy(&galaxies()[galaxy]).into(), gate.clone()]);
                     self.shaken = Some((item, 0.));
                     Sound::No
                 } else {
@@ -615,8 +615,8 @@ impl Map {
                 (self.told, self.over) = (None, Some(to));
                 if let Item::Galaxy(galaxy) = to {
                     self.galaxy = galaxy;
-                    let name = &galaxies()[galaxy].title;
-                    self.told = self.gates[galaxy].as_ref().map(|gate| [name.clone(), gate.clone()]);
+                    let name = story::galaxy(&galaxies()[galaxy]);
+                    self.told = self.gates[galaxy].as_ref().map(|gate| [name.into(), gate.clone()]);
                 }
                 shared.output.sounds.push(Sound::Choose);
             }
@@ -712,7 +712,7 @@ impl Map {
             let at = space.seen(camera, space.planet(planet, self.time));
             let sun = space.seen(camera, space.sun(of(planet)));
             let tone = if self.is_open(planet) { bright } else { quiet };
-            let name = &world.level.title;
+            let name = story::planet(world.level.id);
             // Two short rows have more room between the edges of a phone.
             let (first, second) = text::broken(name, space.name, false);
             let names = [Some(first), second].into_iter().flatten().map(|name| (name.to_string(), tone));
@@ -739,13 +739,13 @@ impl Map {
             let says = match (&self.gates[galaxy], &one.after[..]) {
                 (None, _) => word!("map.of-all", now = won, all = one.planets.len()),
                 (_, [before]) => {
-                    let title = galaxies().iter().find(|one| one.id == *before).map_or("", |one| &one.title);
+                    let title = galaxies().iter().find(|one| one.id == *before).map_or("", story::galaxy);
                     word!("map.win", galaxy = title)
                 }
                 (_, before) => word!("map.win-of", needs = one.needs, all = before.len()),
             };
             let tone = if galaxy == self.galaxy { bright } else { quiet };
-            let rows = vec![(one.title.clone(), tone), (says, quiet)];
+            let rows = vec![(story::galaxy(one).to_owned(), tone), (says, quiet)];
             let far = (space.orbit(within(galaxy).last().unwrap_or(0))[1] * camera.zoom) as i32 + 8;
             Label::new(rows, space.seen(camera, space.sun(galaxy)), far.max(12), false, space.window)
         };
@@ -847,7 +847,7 @@ impl Map {
             picture.fill(column - wide / 2 - 2, y - 2, wide + 4, if big { 24 } else { 14 }, Tone::Night);
             text::centred(picture, words, column, y, big, tone);
         };
-        let name = &world.level.title;
+        let name = story::planet(world.level.id);
         let big = text::width(name, true) <= room;
         let closed = world.stands == Stands::Closed;
         // The plate that says how it opens lies right below.
@@ -893,7 +893,7 @@ impl Map {
             At::Sun(galaxy) => {
                 let one = &galaxies()[galaxy];
                 let (won, all) = (won(&mut within(galaxy)), one.planets.len());
-                [one.title.clone(), word!("map.tap-planet", won = won, all = all)]
+                [story::galaxy(one).into(), word!("map.tap-planet", won = won, all = all)]
             }
             At::Planet(planet) => {
                 let world = &self.worlds[planet];
@@ -1049,12 +1049,12 @@ impl Map {
                 let gives = world.level.gives.as_deref().and_then(gift);
                 let gives = gives.map_or(String::new(), |gift| word!("said.gives", gift = gift.name));
                 let last = if is_final(world.level) { word!("said.final") } else { "" };
-                words::commas(&[world.level.title.as_str(), last, stands, &gives])
+                words::commas(&[story::planet(world.level.id), last, stands, &gives])
             }
             Item::Galaxy(galaxy) => {
                 let stands =
                     if self.gates[galaxy].is_none() { word!("said.open") } else { word!("said.closed") };
-                words::commas(&[galaxies()[galaxy].title.as_str(), stands])
+                words::commas(&[story::galaxy(&galaxies()[galaxy]), stands])
             }
             Item::Thing => word!("key.guide").into(),
             _ => named(item).unwrap_or(format!("{item:?}")),
@@ -1332,7 +1332,7 @@ pub(crate) const SCENES: &[Scene] = &[
     ("space-hard", || rests(At::Planet(1), Map::new(&some()))),
     ("space-gate", || {
         let map = Map::new(&shown(3, 1));
-        let told = map.gates[5].clone().map(|gate| [galaxies()[5].title.clone(), gate]);
+        let told = map.gates[5].clone().map(|gate| [story::galaxy(&galaxies()[5]).into(), gate]);
         rests(At::Galaxies, Map { galaxy: 5, told, ..map })
     }),
 ];
