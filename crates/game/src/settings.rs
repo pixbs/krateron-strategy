@@ -367,11 +367,14 @@ impl Place for Page {
     }
 }
 
+/// What a scene changes in the save.
+type Change = Box<dyn FnOnce(&mut Save)>;
+
 /// A place with another save.
 struct Shown {
     place: Box<dyn Place>,
     /// Until the first input.
-    change: Option<Box<dyn FnOnce(&mut Save)>>,
+    change: Option<Change>,
 }
 
 impl Place for Shown {
