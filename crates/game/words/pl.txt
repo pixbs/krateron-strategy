@@ -95,6 +95,25 @@ key.settings: Opcje
 settings.picture: Dźwięk i obraz
 settings.words: Teksty
 settings.about: O grze
+settings.game: Gra
+key.anew: Zacznij od zera
+key.yes: Tak
+key.hold: Przytrzymaj
+anew.name: Zacząć grę od zera?
+anew.gone: Przepadnie na zawsze: {all}.
+anew.planets planets=one: {planets} planeta
+anew.planets planets=few: {planets} planety
+anew.planets: {planets} planet
+anew.coins coins=one: {coins} moneta
+anew.coins coins=few: {coins} monety
+anew.coins: {coins} monet
+anew.skills skills=one: {skills} zdolność
+anew.skills skills=few: {skills} zdolności
+anew.skills: {skills} zdolności
+anew.match: rozgrywka na planecie {planet}
+anew.hold: Przytrzymaj 3 sekundy
+anew.then: Wszystko będzie jak przy pierwszym uruchomieniu. Tego nie da się cofnąć.
+anew.sure: Na pewno?
 language.name: Polski
 language.system: Język systemu
 

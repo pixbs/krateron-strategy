@@ -124,6 +124,30 @@ settings.picture: Sound and picture
 settings.words: Words
 # The head above the privacy policy: about the game. Room: 54 pixels.
 settings.about: About
+# The head above the next key, about the game that is played. Room: 54 pixels.
+settings.game: Game
+# In the settings: the whole game from its first start once more, all that was won is lost. Not `Again`, which is one
+# planet. Room: 59 pixels, 2 rows.
+key.anew: Start anew
+# The two keys beside Back when it is asked. Hold: a command, the finger stays on the key. Room: 80 pixels, 2 rows.
+key.yes: Yes
+key.hold: Hold
+# The plates of these questions: a name, then a sentence. {all}: some of the four below, `7 planets, 12 coins, 3 skills,
+# the match on Huasca`. {planet} can be the number of a free planet, `23 0471`.
+anew.name: Start the game anew?
+anew.gone: Gone for good: {all}.
+anew.planets planets=one: {planets} planet
+anew.planets: {planets} planets
+anew.coins coins=one: {coins} coin
+anew.coins: {coins} coins
+anew.skills skills=one: {skills} skill
+anew.skills: {skills} skills
+anew.match: the match on {planet}
+# The second question. The key is held until it is full. A screen reader calls it so too.
+anew.hold: Hold for 3 seconds
+anew.then: Then all is as on the first start. It cannot be undone.
+# In place of holding, for who cannot hold a key: asked once more, answered with Yes or Back.
+anew.sure: Are you sure?
 # In the list of languages. Its own name, in its own language and letters. Room: 100 pixels.
 language.name: English
 # The first of the list: the one of the phone or the browser. Room: 112 pixels.

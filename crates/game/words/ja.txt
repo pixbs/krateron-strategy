@@ -99,6 +99,19 @@ key.settings: 設定
 settings.picture: 音と動き
 settings.words: ことば
 settings.about: 情報
+settings.game: ゲーム
+key.anew: 最初から
+key.yes: はい
+key.hold: 長押し
+anew.name: 最初から始める？
+anew.gone: 完全に消える：{all}。
+anew.planets: 星{planets}個
+anew.coins: コイン{coins}枚
+anew.skills: スキル{skills}個
+anew.match: {planet}の対戦
+anew.hold: 3秒間長押し
+anew.then: すべて最初の状態に戻る。取り消せない。
+anew.sure: 本当に最初から始める？
 language.name: 日本語
 language.system: システムの言語
 

@@ -88,6 +88,19 @@ key.settings: 設定
 settings.picture: 聲音與畫面
 settings.words: 文字
 settings.about: 關於
+settings.game: 遊戲
+key.anew: 從頭開始
+key.yes: 是
+key.hold: 按住
+anew.name: 從頭開始遊戲？
+anew.gone: 將永遠失去：{all}。
+anew.planets: {planets}顆星球
+anew.coins: {coins}枚金幣
+anew.skills: {skills}項技能
+anew.match: {planet}上的這一局
+anew.hold: 按住3秒
+anew.then: 一切都會回到第一次打開時的樣子。無法復原。
+anew.sure: 確定嗎？
 language.name: 繁體中文
 language.system: 系統語言
 

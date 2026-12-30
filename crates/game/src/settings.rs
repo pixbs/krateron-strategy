@@ -41,6 +41,8 @@ enum Item {
     Language,
     /// Once, or at every visit.
     Talks,
+    /// All that was won goes.
+    Anew,
     /// Out to the privacy policy, in the browser of the system.
     Privacy,
     Back,
@@ -51,6 +53,7 @@ enum Item {
 enum Group {
     Picture,
     Words,
+    Game,
     About,
 }
 
@@ -66,24 +69,26 @@ type Cell = [i32; 2];
 const GRID: [Cell; 2] = [[3, 6], [2, 10]];
 
 /// All keys but the star as Tab goes through them, with their places on the grid upright and lying. Free are those for
-/// all talks anew, `[1, 5]` in both, and for a new start, `[2, 2]` and `[0, 10]`.
-const KEYS: [(Item, Group, [Cell; 2]); 7] = [
+/// all talks anew, `[1, 5]` in both.
+const KEYS: [(Item, Group, [Cell; 2]); 8] = [
     (Item::Sound, Group::Picture, [[0, 0], [0, 0]]),
     (Item::Music, Group::Picture, [[0, 2], [0, 2]]),
     (Item::Motion, Group::Picture, [[0, 4], [0, 4]]),
     (Item::Rival, Group::Picture, [[0, 6], [0, 6]]),
     (Item::Language, Group::Words, [[1, 1], [1, 1]]),
     (Item::Talks, Group::Words, [[1, 3], [1, 3]]),
+    (Item::Anew, Group::Game, [[2, 2], [0, 10]]),
     (Item::Privacy, Group::About, [[2, 4], [1, 9]]),
 ];
 
 impl Group {
-    const ALL: [Group; 3] = [Group::Picture, Group::Words, Group::About];
+    const ALL: [Group; 4] = [Group::Picture, Group::Words, Group::Game, Group::About];
 
     fn head(self) -> &'static str {
         match self {
             Group::Picture => word!("settings.picture"),
             Group::Words => word!("settings.words"),
+            Group::Game => word!("settings.game"),
             Group::About => word!("settings.about"),
         }
     }
@@ -107,6 +112,7 @@ impl Item {
             Item::Language => ("language", word!("key.language"), true),
             Item::Talks if settings.retold => ("talk", word!("key.talks"), true),
             Item::Talks => ("talk-once", word!("key.talks"), true),
+            Item::Anew => ("again", word!("key.anew"), true),
             Item::Privacy => ("privacy", word!("key.privacy"), true),
             Item::Back => ("", word!("key.back"), true),
         };
@@ -141,6 +147,7 @@ impl Item {
             Item::Rival => &[word!("key.speed-1"), word!("key.speed-2"), word!("key.speed-3")],
             Item::Language => &[word!("key.language")],
             Item::Talks => &[word!("key.talks")],
+            Item::Anew => &[word!("key.anew")],
             Item::Privacy => &[word!("key.privacy")],
             Item::Back => &[word!("key.back")],
         };
@@ -177,7 +184,9 @@ impl Plan {
         // Lying, the star stands to the right of all.
         let (width, edge) = if zones.upright { (zones.width, 6) } else { (star[0] + 12, 10) };
         let end = |half| keys.iter().filter(|(.., [_, at])| *at == half).map(|(item, ..)| wide(*item)).max();
-        let ends = end(0).max(end(span)).unwrap_or(0).max(HIGH[lying]);
+        // Lying the last word has room above the star.
+        let last = if zones.upright { end(span) } else { None };
+        let ends = end(0).max(last).unwrap_or(0).max(HIGH[lying]);
         let most = (width - 2 * edge - ends) * 2 / span;
         // Even, or half a step loses a pixel.
         let apart = (pairs().map(pair).max().unwrap_or(0) + AIR + 1).max(APART).min(most) / 2 * 2;
@@ -188,7 +197,12 @@ impl Plan {
             .map(|(one, other)| if wide(one) > wide(other) { one } else { other })
             .collect();
         let room = |item| if near.contains(&item) { place } else { wide(item).max(place) };
-        let has_second = near.iter().any(|item| text::broken(item.widest(), place, false).1.is_some());
+        let is_broken = |item| near.contains(&item) && text::broken(item.widest(), place, false).1.is_some();
+        // What the second rows of words above this row take.
+        let more = |row: i32| {
+            let has_second = |one: &i32| keys.iter().any(|(item, _, [at, _])| at == one && is_broken(*item));
+            (0..row).filter(has_second).count() as i32 * SECOND
+        };
 
         let (top, low) = if zones.upright {
             (zones.top + 9, star[1] - 8)
@@ -197,8 +211,8 @@ impl Plan {
         };
         // Where there is no room the title goes, then the hexagons get small.
         let fits = |(high, title): (i32, i32)| {
-            let row = HEAD + high + BELOW + if has_second { SECOND } else { 0 };
-            let free = low - top - title - rows * row - FOOT;
+            let row = HEAD + high + BELOW;
+            let free = low - top - title - rows * row - more(rows) - FOOT;
             let gap = free / (rows + i32::from(title > 0));
             (gap >= GAP[0]).then_some((high, title, row, gap.min(GAP[1])))
         };
@@ -206,10 +220,10 @@ impl Plan {
         let least = (HIGH[1], 0, HEAD + HIGH[1] + BELOW, 4);
         let (high, title, row, gap) = tried.into_iter().find_map(fits).unwrap_or(least);
         let title_high = if title > 0 { title + gap } else { 0 };
-        let from = top + (low - top - title_high - rows * (row + gap) - FOOT) / 2;
+        let from = top + (low - top - title_high - rows * (row + gap) - more(rows) - FOOT) / 2;
         let first = from + title_high;
         let x = |half: i32| (width - span * apart / 2) / 2 + half * apart / 2;
-        let y = |line: i32| first + line * (row + gap);
+        let y = |line: i32| first + line * (row + gap) + more(line);
 
         let head = |group: Group| {
             let own = || keys.iter().filter(|(_, one, _)| *one == group).map(|(.., cell)| *cell);
@@ -259,6 +273,7 @@ impl Page {
         match item {
             Item::Back => return self.go = Some(Go::Back),
             Item::Language => return self.go = Some(Go::Languages),
+            Item::Anew => return self.go = Some(Go::Anew),
             Item::Privacy => return shared.link = Some(PRIVACY),
             Item::Sound => settings.sound = !settings.sound,
             Item::Music => settings.music = !settings.music,
@@ -544,6 +559,7 @@ mod tests {
                 "Speed 1",
                 "Language",
                 "Talks once",
+                "Start anew",
                 "Privacy policy",
                 "Back",
             ];
@@ -574,12 +590,12 @@ mod tests {
         tap(&mut game, "Settings");
         let (picture, before) = (game.picture().tones.clone(), names(&game));
         let links: Vec<_> = game.controls().iter().map(Control::kind).collect();
-        assert_eq!(links, [1, 1, 1, 1, 1, 1, 2, 1]);
+        assert_eq!(links, [1, 1, 1, 1, 1, 1, 1, 2, 1]);
         tap(&mut game, "Privacy");
         assert_eq!((game.link(), game.link()), (Some("https://krateron.com/privacy"), None));
         assert_eq!(game.frame(0.1).save, None);
         assert!(names(&game) == before && game.picture().tones == picture);
-        (0..7).for_each(|_| game.input(Input::Key(Key::Next)));
+        (0..8).for_each(|_| game.input(Input::Key(Key::Next)));
         assert_eq!(game.said(), format!("Privacy policy\nSettings\n{}", version()));
         game.input(Input::Key(Key::Accept));
         assert_eq!(game.link(), Some(PRIVACY));

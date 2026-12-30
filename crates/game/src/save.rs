@@ -183,6 +183,11 @@ impl Save {
         save
     }
 
+    /// Back to the first start. Only the settings stay.
+    pub fn anew(&mut self) {
+        *self = Self { settings: self.settings, ..Self::read("", &[]) };
+    }
+
     /// From the map of eight systems: what its planets gave and which of them were open.
     fn take_over(&mut self) {
         let won: Vec<u32> = EIGHT
