@@ -794,14 +794,14 @@ mod tests {
 
     #[test]
     fn a_file_says_how_a_side_looks() {
-        let text =
-            "level 1\nplanet 2\nland 0-9\nred 0\nblue 9\nbase 0 9\nrace blue saucer\nhard race blue keep";
+        let text = "level 1\nplanet 2\nland 0-9\nred 0\nblue 9\nbase 0 9\nrace red shell\nrace blue saucer\nhard race blue keep";
         let level = rules::read_levels(text).unwrap().remove(0);
         let blue = |level: &Level| scenery(level).looks[rules::Side::Blue as usize];
         assert_eq!(
             (blue(&level), blue(level.hard.as_ref().unwrap())),
             (Race::Saucer.into(), Race::Keep.into())
         );
+        assert_eq!(scenery(&level).home, Home::Moss, "never the planet of red");
         planets().iter().flat_map(|level| [Some(level), level.hard.as_deref()]).flatten().for_each(|level| {
             scenery(level);
         });
