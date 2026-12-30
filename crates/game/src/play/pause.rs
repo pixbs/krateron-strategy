@@ -1,4 +1,4 @@
-//! Pause and the four settings.
+//! Pause and the settings.
 
 use kit::column;
 use kit::key::{self as cap, Form, Key as Cap, State as Look, Touch};
@@ -24,6 +24,7 @@ enum Item {
     Music,
     Motion,
     Rival,
+    Language,
     Guide,
     /// Only on the map: out to the privacy policy, in the browser of the system.
     Privacy,
@@ -35,11 +36,12 @@ enum Item {
 
 impl Item {
     /// As they stand and as Tab goes through them, the star last.
-    const ALL: [Item; 9] = [
+    const ALL: [Item; 10] = [
         Item::Sound,
         Item::Music,
         Item::Motion,
         Item::Rival,
+        Item::Language,
         Item::Guide,
         Item::Privacy,
         Item::Again,
@@ -53,10 +55,28 @@ const PICTURE: f64 = 1000.0 / 12.0;
 
 /// What a shell opens: `Game::link`.
 const PRIVACY: &str = "https://krateron.com/privacy";
-/// Between two words side by side on the map, as between Speed 1 and Guide.
+/// Between two words side by side, and where there is no room for it. Nearer than that a word breaks.
 const AIR: i32 = 18;
-/// From a word to the right edge there, as from the pause sign.
+const LEAST: i32 = 12;
+/// From a word to the right edge, as from the pause sign.
 const EDGE: i32 = 10;
+/// The same in a match, lying.
+const CLOSE: i32 = 4;
+/// The same upright, to both sides, and half a hexagon.
+const SIDE_FREE: i32 = 6;
+const SIDE: i32 = 20;
+
+/// From the edge of the air around the planet to the outer line of its bar.
+const BAR: f64 = 9.;
+
+/// Where all stands.
+struct Laid {
+    keys: Vec<(Item, column::Place)>,
+    /// That of a plate with words.
+    plate: column::Place,
+    /// Every word stands in one row.
+    whole: bool,
+}
 
 /// What the place does after an input.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -130,6 +150,7 @@ impl Pause {
             Item::Play => ("", word!("key.go-on"), true),
             Item::Map => ("map", word!("key.map"), true),
             Item::Again => ("again", word!("key.again"), true),
+            Item::Language => ("language", word!("key.language"), true),
             Item::Guide => ("guide", word!("key.guide"), true),
             Item::Privacy => ("privacy", word!("key.privacy"), true),
             Item::Sound if settings.sound => ("sound", word!("key.sound"), true),
@@ -171,6 +192,7 @@ impl Pause {
             Item::Music => &[word!("key.music")],
             Item::Motion => &[word!("key.motion")],
             Item::Rival => &[word!("key.speed-1"), word!("key.speed-2"), word!("key.speed-3")],
+            Item::Language => &[word!("key.language")],
             Item::Guide => &[word!("key.guide")],
             Item::Privacy => &[word!("key.privacy")],
             Item::Again => &[word!("key.again")],
@@ -180,25 +202,37 @@ impl Pause {
     }
 
     /// Each key with its place, and the place of a plate with these words.
-    fn laid(&self, zones: &Zones, told: &Told) -> (Vec<(Item, column::Place)>, column::Place) {
+    fn laid(&self, zones: &Zones, told: &Told) -> Laid {
         let main = if self.map { Main::Outside(1) } else { Main::Match(1) };
         let words: Vec<_> = self.items().filter(|item| *item != Item::Play).map(Self::widest).collect();
-        let comb = |wide| places(zones, main, Row::Comb(words.len() as i32, wide), told);
-        let wide = words.iter().copied().max().unwrap_or(0);
-        let mut all = comb(wide);
-        if self.map {
-            let beside = (1..words.len()).filter(|i| all.row[i - 1][1] == all.row[*i][1]);
-            // `places` leaves 4 between two words that are as wide as the widest.
-            let pair = beside.map(|i| (words[i - 1] + words[i] + 1) / 2 + AIR - 4).max().unwrap_or(0);
-            // Even, or half a step loses a pixel.
-            all = comb((wide.max(pair) + 1) / 2 * 2);
-            if !zones.upright {
-                let end = |([x, _, width, _], word): (&column::Place, &i32)| x + width / 2 + word / 2;
-                let over = all.row.iter().zip(&words).map(end).max().unwrap_or(0) + EDGE - zones.width;
-                all.row.iter_mut().for_each(|place| place[0] -= over.max(0));
-            }
+        let comb = |wide, apart| places(zones, main, Row::Comb(words.len() as i32, wide, apart), told);
+        let row = comb(0, 0).row;
+        let beside = (1..words.len()).filter(|i| row[i - 1][1] == row[*i][1]);
+        let pair = beside.map(|i| (words[i - 1] + words[i] + 1) / 2).max().unwrap_or(0);
+        // Upright a row has the whole width, but for half of its first and of its last word.
+        let across = row.iter().filter(|[_, y, ..]| *y == row[0][1]).count();
+        let ends = words.chunks_exact(across).flat_map(|row| [row[0], row[across - 1]]).max().unwrap_or(0);
+        let ends = ends.max(2 * SIDE);
+        let most =
+            if zones.upright { (zones.width - 2 * SIDE_FREE - ends) / (across as i32 - 1) } else { i32::MAX };
+        // Even, or half a step loses a pixel.
+        // Lying, the keys of a match stand close to the edge: beside them is the planet with its bar.
+        let is_close = !self.map && !zones.upright;
+        let air = if is_close { LEAST } else { AIR };
+        let apart = (pair + air + 1).min(most) / 2 * 2;
+        let whole = apart >= pair + LEAST;
+        let mut all = if whole { comb(0, apart) } else { comb(words.iter().copied().max().unwrap_or(0), 0) };
+        if !zones.upright {
+            let edge = if is_close { CLOSE } else { EDGE };
+            let end = |([x, _, width, _], word): (&column::Place, &i32)| x + width / 2 + word / 2;
+            let over = all.row.iter().zip(&words).map(end).max().unwrap_or(0) + edge - zones.width;
+            all.row.iter_mut().for_each(|place| place[0] -= over.max(0));
+            // The star stands below the middle of the keys.
+            let ([left, ..], [right, _, wide, _]) = (all.row[0], all.row[across - 1]);
+            all.main[0][0] = (left + right + wide - all.main[0][2]) / 2;
         }
-        (self.items().zip(all.row.into_iter().chain(all.main)).collect(), all.plate)
+        let keys = self.items().zip(all.row.into_iter().chain(all.main)).collect();
+        Laid { keys, plate: all.plate, whole }
     }
 
     pub fn is_open(&self) -> bool {
@@ -209,18 +243,35 @@ impl Pause {
     pub fn room(&self, zones: &Zones) -> Room {
         let mut room = Room::of(zones);
         if self.open && zones.upright {
-            let (keys, _) = self.laid(zones, &Told::default());
+            let keys = self.laid(zones, &Told::default()).keys;
             let [_, y, _, high] = keys[0].1;
             room.frame.below = room.frame.below.max(f64::from(zones.height - y - high + cap::BELOW));
         }
+        if let Some(left) = self.left(zones) {
+            // The bar ends 63 degrees beside the middle, BAR outside the air.
+            let frame = &mut room.frame;
+            let radius = (frame.height as f64 - frame.above - frame.below) / 2.;
+            let most = f64::from(left - 2 - zones.width / 2) / 63_f64.to_radians().sin() - BAR;
+            let less = (radius - most).max(0.);
+            (frame.above, frame.below) = (frame.above + less, frame.below + less);
+        }
         room
+    }
+
+    /// Lying, the left end of its keys and words: so much is free for the map. None: it is upright, or closed.
+    pub fn left(&self, zones: &Zones) -> Option<i32> {
+        let keys = (self.open && !zones.upright).then(|| self.laid(zones, &Told::default()).keys)?;
+        let left = |(item, [x, _, wide, _]): &(Item, column::Place)| {
+            x + wide / 2 - (Self::widest(*item) / 2).max(SIDE)
+        };
+        keys.iter().map(left).min()
     }
 
     /// The key at this place of the screen.
     fn under(&self, shared: &Shared, x: f32, y: f32) -> Option<Item> {
         let zones = Zones::new(&shared.screen);
         let (x, y) = zones.pixel(x, y);
-        let (keys, _) = self.laid(&zones, &Told::default());
+        let keys = self.laid(&zones, &Told::default()).keys;
         let hit = |[left, top, width, height]: column::Place| {
             (left..left + width).contains(&x) && (top..top + height).contains(&y)
         };
@@ -282,6 +333,7 @@ impl Pause {
         let settings = &mut shared.save.settings;
         match item {
             Item::Map => return Paused::Go(Go::Map),
+            Item::Language => return Paused::Go(Go::Languages),
             Item::Guide => return Paused::Go(Go::Guide(None)),
             Item::Privacy => {
                 shared.link = Some(PRIVACY);
@@ -331,9 +383,10 @@ impl Pause {
     pub fn draw(&self, picture: &mut Picture, shared: &Shared, zones: &Zones) {
         let words = shared.save.playing.as_ref().filter(|_| !self.map).map(goal).unwrap_or_default();
         let title = level(shared).map(story::name).unwrap_or_default();
-        let (keys, place) = self.laid(zones, &Told { name: &title, words: &words, ..Told::default() });
+        let Laid { keys, plate, whole } =
+            self.laid(zones, &Told { name: &title, words: &words, ..Told::default() });
         if level(shared).is_some() && !self.map {
-            Told { name: &title, words: &words, ..Told::default() }.draw(picture, place);
+            Told { name: &title, words: &words, ..Told::default() }.draw(picture, plate);
         }
         for (i, (item, place)) in keys.into_iter().enumerate() {
             let touch = match () {
@@ -344,7 +397,8 @@ impl Pause {
             };
             let changed = self.changed.filter(|(changed, _)| *changed == item);
             let ms = changed.map_or(self.ms - motion::FLAP_NEXT * i as f64, |(_, ms)| ms);
-            Cap { touch, ms: self.clock, ..self.key(item, shared) }.appear(picture, place, ms);
+            let room = if whole { cap::ALONE } else { 0 };
+            Cap { touch, room, ms: self.clock, ..self.key(item, shared) }.appear(picture, place, ms);
         }
     }
 
@@ -354,7 +408,7 @@ impl Pause {
     }
 
     pub fn controls(&self, shared: &Shared, zones: &Zones) -> Vec<Control> {
-        let (keys, _) = self.laid(zones, &Told::default());
+        let keys = self.laid(zones, &Told::default()).keys;
         let place = |item| keys.iter().find(|(there, _)| *there == item).map(|(_, place)| *place);
         let control = |item| {
             let name = self.name(item, shared);
@@ -364,7 +418,7 @@ impl Pause {
     }
 }
 
-/// A pause, and settings that show all there is.
+/// A place with these settings.
 struct Shown {
     place: Box<dyn Place>,
     /// Until the first input.
@@ -387,12 +441,20 @@ impl Place for Shown {
     fn controls(&self, shared: &Shared) -> Vec<Control> {
         self.place.controls(shared)
     }
+
+    fn reword(&mut self, shared: &Shared, again: bool) {
+        self.place.reword(shared, again);
+    }
+}
+
+/// For a scene.
+pub(crate) fn with(place: Box<dyn Place>, settings: Settings) -> Box<dyn Place> {
+    Box::new(Shown { place, settings: Some(settings) })
 }
 
 /// With sound and music on or off.
 fn shown(place: Box<dyn Place>, on: bool) -> Box<dyn Place> {
-    let settings = Settings { sound: on, music: on, motion: None, rival: 2 };
-    Box::new(Shown { place, settings: Some(settings) })
+    with(place, Settings { sound: on, music: on, rival: 2, ..Settings::default() })
 }
 
 fn in_match() -> Box<dyn Place> {
@@ -488,7 +550,17 @@ mod tests {
             for name in ["Sound", "Music", "Motion", "Speed"] {
                 tap(&mut game, name);
             }
-            let all = ["Sound off", "Music off", "Motion off", "Speed 3", "Guide", "Again", "Map", "Play"];
+            let all = [
+                "Sound off",
+                "Music off",
+                "Motion off",
+                "Speed 3",
+                "Language",
+                "Guide",
+                "Again",
+                "Map",
+                "Play",
+            ];
             assert_eq!(names(&game), all);
             tap(&mut game, "Play");
             game.frame(0.2);
@@ -506,9 +578,9 @@ mod tests {
             game.input(Input::Screen(screen));
             game.frame(0.0);
             let (picture, before) = (game.picture().tones.clone(), names(&game));
-            assert_eq!(before[4..], ["Guide", "Privacy policy", "Map"]);
+            assert_eq!(before[4..], ["Language", "Guide", "Privacy policy", "Map"]);
             let links: Vec<_> = game.controls().iter().map(Control::kind).collect();
-            assert_eq!(links, [1, 1, 1, 1, 1, 2, 1]);
+            assert_eq!(links, [1, 1, 1, 1, 1, 1, 2, 1]);
             tap(&mut game, "Privacy");
             assert_eq!(game.link(), Some("https://krateron.com/privacy"));
             assert_eq!(game.link(), None);
@@ -516,7 +588,7 @@ mod tests {
             assert_eq!((output.save, game.link()), (None, None));
             assert_eq!(names(&game), before);
             assert!(game.picture().tones == picture);
-            (0..6).for_each(|_| game.input(Input::Key(Key::Next)));
+            (0..7).for_each(|_| game.input(Input::Key(Key::Next)));
             assert_eq!(game.said(), "Privacy policy");
             game.input(Input::Key(Key::Accept));
             assert_eq!(game.link(), Some(PRIVACY));
@@ -524,36 +596,45 @@ mod tests {
     }
 
     #[test]
-    fn all_words_on_the_map_have_air_around_them() {
+    fn all_words_have_air_around_them() {
         crate::words::in_each(|| {
-            let mut shared = Shared::new(None);
             for (width, height, density) in [
                 (780, 1688, 2.0),
                 (1080, 2340, 3.0),
                 (585, 745, 1.0),
                 (1640, 2360, 2.0),
                 (1440, 900, 1.0),
+                (1688, 780, 2.0),
                 (2532, 1170, 3.0),
                 (1440, 420, 1.0),
             ] {
                 let zones = Zones::new(&Screen { width, height, density, covered: [0.0; 4] });
-                for rival in 1..=3 {
-                    shared.save.settings.rival = rival;
-                    let pause = Pause::rests(true);
-                    let (mut keys, _) = pause.laid(&zones, &Told::default());
+                for map in [false, true] {
+                    let Laid { mut keys, whole, .. } = Pause::rests(map).laid(&zones, &Told::default());
+                    let name =
+                        format!("{} on {width} x {height}, map {map}: {keys:?}", crate::words::spoken());
+                    // Only the made-up language is so wide that its words break.
+                    assert!(whole || crate::words::spoken() == "long", "{name}");
                     keys.pop();
-                    let ends = keys.iter().map(|(item, [x, y, wide, _])| {
-                        let word = text::width(pause.key(*item, &shared).word, false);
-                        assert!(word <= *wide, "{item:?} is broken on {width} x {height}");
-                        (*y, x + wide / 2 - (word + 1) / 2, x + wide / 2 + word / 2)
-                    });
-                    let ends: Vec<_> = ends.collect();
-                    let name = format!("{width} x {height}: {ends:?}");
+                    let ends: Vec<_> = keys
+                        .iter()
+                        .filter(|_| whole)
+                        .map(|(item, [x, y, wide, _])| {
+                            let (middle, word) = (x + wide / 2, Pause::widest(*item));
+                            (*y, middle - (word + 1) / 2, middle + word / 2)
+                        })
+                        .collect();
+                    let edge = match () {
+                        () if zones.upright => SIDE_FREE - 1,
+                        () if map => EDGE,
+                        () => CLOSE,
+                    };
                     assert!(
-                        ends.iter().all(|(_, from, to)| *from >= EDGE && to + EDGE <= zones.width),
+                        ends.iter().all(|(_, from, to)| *from >= edge && to + edge <= zones.width),
                         "{name}"
                     );
-                    let apart = |two: &[(i32, i32, i32)]| two[0].0 != two[1].0 || two[1].1 - two[0].2 >= AIR;
+                    let apart =
+                        |two: &[(i32, i32, i32)]| two[0].0 != two[1].0 || two[1].1 - two[0].2 >= LEAST;
                     assert!(ends.windows(2).all(apart), "{name}");
                 }
             }
@@ -614,27 +695,33 @@ mod tests {
                 (1334, 750, 2.0),
                 (2532, 1170, 3.0),
                 (400, 300, 1.0),
+                (1440, 420, 1.0),
             ] {
                 let screen = Screen { width, height, density, covered: [0.0, 0.0, 21.0, 0.0] };
                 let zones = Zones::new(&screen);
                 for (map, motion, sound) in [(false, true, false), (false, false, true), (true, false, false)]
                 {
-                    shared.save.settings = Settings { sound, music: sound, motion: Some(motion), rival: 3 };
+                    shared.save.settings =
+                        Settings { sound, music: sound, motion: Some(motion), rival: 3, language: None };
                     let pause = Pause { open: true, map, ..Pause::default() };
-                    let (keys, plate) = pause
+                    let Laid { keys, plate, whole } = pause
                         .laid(&zones, &Told { name: "The outer wall", words: &words, ..Told::default() });
                     assert_eq!(keys.len(), pause.items().count());
                     // The map has no plate.
                     let mut places = if map { vec![] } else { vec![plate] };
                     for (item, place) in keys {
                         let word = pause.key(item, &shared).word;
-                        let rows = text::split(word, place[2], false);
-                        let fits = |row: &&str| text::width(row, false) <= place[2];
+                        let room = if whole { cap::ALONE } else { place[2] };
+                        let rows = text::split(word, room, false);
+                        let fits = |row: &&str| text::width(row, false) <= room;
                         assert!(rows.len() <= 2 && rows.iter().all(fits), "{word} on {width} x {height}");
                         places.push(place);
                     }
                     for (i, &[x, y, wide, high]) in places.iter().enumerate() {
-                        assert!(x >= 0 && y >= 0 && x + wide <= zones.width && y + high <= zones.height);
+                        assert!(
+                            x >= 0 && y >= 0 && x + wide <= zones.width && y + high <= zones.height,
+                            "{places:?} on {width} x {height}"
+                        );
                         let apart = |&[left, top, w, h]: &column::Place| {
                             x + wide < left || left + w < x || y + high < top || top + h < y
                         };

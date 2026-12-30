@@ -26,8 +26,19 @@ pub struct Control {
 
 impl Control {
     /// For a border: 0 off, 1 on, 2 on and a link that leaves the game.
-    pub fn kind(&self) -> u8 {
+    pub(crate) fn kind(&self) -> u8 {
         if self.name == word!("pause.privacy") { 2 } else { self.on.into() }
+    }
+
+    /// In which language its name is read: that of the game, but a language in the list is named in its own.
+    pub(crate) fn language(&self) -> &'static str {
+        words::own().find(|(_, own)| *own == self.name).map_or(words::spoken(), |(language, _)| language)
+    }
+
+    /// For a border, in one line: left, top, width, height in pixels of the picture, kind, language, name.
+    pub fn line(&self) -> String {
+        let [left, top, width, height] = self.place;
+        format!("{left} {top} {width} {height} {} {} {}", self.kind(), self.language(), self.name)
     }
 
     /// Where a finger presses it, in screen pixels.

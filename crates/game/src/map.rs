@@ -468,7 +468,10 @@ impl Map {
         let low =
             seats(zones)[STAR][1] - 18 - Told { words: &told, ..Told::default() }.size(zones.width - 28)[1];
         let Plan { middle, radius, .. } = Plan::of(zones);
-        Space::new(zones, low, middle, radius)
+        // What the keys leave free, with a little air.
+        let width =
+            self.pause.left(zones).map_or(zones.width - 126, |left| (left - 8).min(zones.width - 126));
+        Space::new(zones, [width, low], middle, radius)
     }
 
     fn camera(&self, space: &Space) -> Camera {
@@ -1204,7 +1207,8 @@ impl Map {
                 words::commas(&[story::galaxy(&galaxies()[galaxy]), stands])
             }
             Item::Thing => word!("key.guide").into(),
-            _ => named(item).unwrap_or(format!("{item:?}")),
+            Item::Pause => word!("said.pause").into(),
+            _ => named(item).unwrap_or_default(),
         }
     }
 }
@@ -1344,6 +1348,11 @@ impl Place for Map {
             () => (!still).then_some(self.rest.max(0.001)),
         };
         Frame { fresh, next, go: self.go.take() }
+    }
+
+    fn reword(&mut self, shared: &Shared, _again: bool) {
+        let Map { worlds, gates, .. } = Map::new(shared);
+        (self.worlds, self.gates, self.told) = (worlds, gates, None);
     }
 
     fn goes_back(&self) -> bool {

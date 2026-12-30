@@ -82,6 +82,7 @@ key.skills: 기술
 key.learn: 배우기
 key.sound: 소리
 key.music: 음악
+key.language: 언어
 key.guide: 도움말
 # From the start.
 key.again: 처음부터
@@ -92,6 +93,8 @@ key.speed-2: 속도 2
 key.speed-3: 속도 3
 key.privacy: 개인정보
 pause.privacy: 개인정보 처리방침
+language.name: 한국어
+language.system: 시스템 언어
 
 # PLATE
 name.unit: 유닛

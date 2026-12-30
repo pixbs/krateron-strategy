@@ -121,6 +121,26 @@ mod tests {
     use super::*;
     use crate::{Game, Input, Screen, languages, scenes, speak};
 
+    /// A Japanese word has no Latin letters, so all that has some was not translated.
+    #[test]
+    fn no_scene_says_anything_in_english() {
+        speak("ja");
+        let mut faults = Vec::new();
+        for scene in scenes() {
+            let mut game = Game::scene(scene).unwrap();
+            game.input(Input::Still(true));
+            game.frame(0.0);
+            let named = game.controls().into_iter().filter(|control| control.language() == "ja");
+            for said in named.map(|control| control.name).chain([game.said()]) {
+                let is_word = |word: &str| word.chars().filter(char::is_ascii_alphabetic).count() > 1;
+                if said.split(|letter: char| !letter.is_ascii_alphanumeric()).any(is_word) {
+                    faults.push(format!("{scene}: {said}"));
+                }
+            }
+        }
+        assert!(faults.is_empty(), "{faults:#?}");
+    }
+
     #[test]
     fn a_word_breaks_only_where_there_is_a_second_row() {
         let told = |line: &str| look("de", &[("de", line)]).wrong.concat();

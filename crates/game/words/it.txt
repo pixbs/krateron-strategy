@@ -56,6 +56,7 @@ key.next-planet: Prossimo
 key.again: Rigioca
 key.easier: Più facile +{ore}
 key.hard: Difficile
+key.language: Lingua
 key.guide: Guida
 key.title: Krateron
 key.play: Gioca
@@ -88,6 +89,8 @@ key.speed-2: Ritmo 2
 key.speed-3: Ritmo 3
 key.privacy: Privacy
 pause.privacy: Informativa sulla privacy
+language.name: Italiano
+language.system: Lingua di sistema
 
 name.unit: Unità
 name.rank: Grado {rank}

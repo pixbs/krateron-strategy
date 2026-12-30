@@ -51,8 +51,9 @@ key.go-on: Spielen
 key.next-line: Weiter
 key.next-planet: Weiter
 key.again: Nochmal
-key.easier: Leichter +{ore}
+key.easier: Leicht +{ore}
 key.hard: Schwer
+key.language: Sprache
 key.guide: Hilfe
 key.title: Krateron
 key.play: Spielen
@@ -86,6 +87,8 @@ key.speed-2: Tempo 2
 key.speed-3: Tempo 3
 key.privacy: Daten
 pause.privacy: Datenschutzerklärung
+language.name: Deutsch
+language.system: Systemsprache
 
 # PLATE above the keys
 name.unit: Einheit

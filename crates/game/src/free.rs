@@ -265,7 +265,7 @@ impl Setup {
         let ([main, row], name, words) = (self.keys(), self.name(), self.words());
         let told = Told { name: &name, words: &words, ..Told::default() };
         let wide = row.iter().map(|(_, key)| text::width(key.word, false)).max().unwrap_or(0);
-        let mut all = places(zones, Main::Outside(3), Row::Comb(4, wide), &told);
+        let mut all = places(zones, Main::Outside(3), Row::Comb(4, wide, 0), &told);
         if self.typed.is_some() {
             all.row = digits(zones);
             let [x, y, wide, high] = all.plate;

@@ -71,6 +71,7 @@ key.skills: 技能
 key.learn: 學習
 key.sound: 音效
 key.music: 音樂
+key.language: 語言
 key.guide: 說明
 key.again: 重來
 key.map: 地圖
@@ -80,6 +81,8 @@ key.speed-2: 速度2
 key.speed-3: 速度3
 key.privacy: 隱私權
 pause.privacy: 隱私權政策
+language.name: 繁體中文
+language.system: 系統語言
 
 # The plate above the keys.
 name.unit: 小隊

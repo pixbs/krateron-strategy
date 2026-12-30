@@ -87,23 +87,29 @@ planet.47.start.2.ring: Everybody can see you, Hood. You are the only one who wh
 
 ## Which language
 
-The game takes the first language of the system that it has, else English. There is no switch in it, and a save knows nothing of the language.
+1. `?lang=uk` on the web shows one, whatever else is chosen, until the player taps another one. `?scene=map&lang=uk` too.
+2. What the player has chosen: the key Language in both pauses, `crates/game/src/languages.rs`. It is kept with the settings, the line `language` of the save, and holds on web, iPhone and Android.
+3. The first language of the system that the game has. So it is for a new player and an old save, `language system`, and after a tap on the first row of the list.
+4. English.
 
-| Where | Who chooses |
+| Where | The language of the system is |
 |---|---|
-| Web | the languages of the browser. `?lang=uk` shows one, `?scene=map&lang=uk` too |
+| Web | the languages of the browser |
 | iPhone | Settings, the app, Language: among those of `CFBundleLocalizations` in `shell/ios/project.yml` |
 | Android | from 13 on Settings, the app, Language: among those of `shell/android/src/main/res/xml/languages.xml`. Before that the language of the phone |
 
-The region does not count: `es-MX` is `es`, `pt-PT` is `pt`. But Chinese has two files: `zh-Hant` for Taiwan, Hong Kong and Macau, `zh-Hans` for all else. When it changes, the place on the screen is opened anew and a match goes on from its last command.
+The region does not count: `es-MX` is `es`, `pt-PT` is `pt`. But Chinese has two files: `zh-Hant` for Taiwan, Hong Kong and Macau, `zh-Hans` for all else.
+
+When it changes, by the player or by the system, every place stays as it is and takes new words: `Place::reword`. A match keeps its state, its planet and its open pause. **A talk is never lost by it**: one that stands there begins again at its first page. One that was heard or skipped is said once more, as long as no command was given after it: the line `said` of the save holds its language and its words in `Save::heard`. A lost end begins again too, a won one leads to the map.
 
 ## A new language
 
 1. Copy `en.txt` to its letters, `de.txt` or `zh-Hans.txt`, and `en-story.txt` to `de-story.txt`. Translate the texts, add or take away lines with cases.
 2. Counts it in another way than English? One line in `form`, `crates/game/src/words/read.rs`.
-3. Name it on both phones, sorted: in the two files above. Portuguese is `pt-BR` there.
-4. Japanese, Korean, Chinese: `python3 art/source/letters/characters.py` takes the characters that the words use, `docs/letters.md`. Another such language needs a line in it and in `crates/kit/src/script.rs`.
-5. `cargo x words de` until it says `whole`. Then look: `cargo x look all phone de`, tablet and desktop too.
-6. `cargo x check`.
+3. `language.name` is what it calls itself, in its own letters: so it stands in the list. `language.system` and `key.language` are what a player reads who looks for the list.
+4. Name it on both phones, sorted: in the two files above. Portuguese is `pt-BR` there.
+5. Japanese, Korean, Chinese: `python3 art/source/letters/characters.py` takes the characters that the words use, `docs/letters.md`. Another such language needs a line in it and in `crates/kit/src/script.rs`.
+6. `cargo x words de` until it says `whole`. Then look: `cargo x look all phone de`, tablet and desktop too.
+7. `cargo x check`.
 
 How much room there is shows a made-up language, a third wider than English, before any translation is there: `cargo x look <scene> <screen> long`. It is made from `en.txt` by `crates/game/src/words/long.rs`, and no player ever gets it. All tests of the layout run in it too, the quick ones in every language, the long ones in every language with `cargo x check long`.

@@ -2,16 +2,20 @@ package co.dimm.krateron
 
 import android.graphics.Rect
 import android.os.Bundle
+import android.text.SpannableString
+import android.text.Spanned
+import android.text.style.LocaleSpan
 import android.view.MotionEvent
 import android.view.View
 import android.view.accessibility.AccessibilityEvent
 import android.view.accessibility.AccessibilityManager
 import android.view.accessibility.AccessibilityNodeInfo
 import android.view.accessibility.AccessibilityNodeProvider
+import java.util.Locale
 
 /** The game once more in words, for TalkBack: its controls as unseen buttons over the picture. */
 class Controls(private val view: View, private val wake: () -> Unit) : AccessibilityNodeProvider() {
-    private class Control(val place: Rect, val on: Boolean, val link: Boolean, val name: String)
+    private class Control(val place: Rect, val on: Boolean, val link: Boolean, val name: CharSequence)
 
     private val manager = view.context.getSystemService(AccessibilityManager::class.java)
     private var text = ""
@@ -37,7 +41,7 @@ class Controls(private val view: View, private val wake: () -> Unit) : Accessibi
         val news = lines.filterIndexed { at, line -> line.isNotEmpty() && line != said.getOrNull(at) }
         said = lines
         @Suppress("DEPRECATION")
-        if (news.isNotEmpty()) view.announceForAccessibility(news.joinToString(". "))
+        if (news.isNotEmpty()) view.announceForAccessibility(spoken(news.joinToString(". "), Game.read(Game.about()).lines()[0]))
     }
 
     /** True if something is new. */
@@ -47,11 +51,16 @@ class Controls(private val view: View, private val wake: () -> Unit) : Accessibi
         text = now
         val scale = Game.scale()
         controls = now.lines().filter { it.isNotEmpty() }.map { line ->
-            val words = line.split(' ', limit = 6)
+            val words = line.split(' ', limit = 7)
             val (left, top, width, height) = words.map { (it.toIntOrNull() ?: 0) * scale }
-            Control(Rect(left, top, left + width, top + height), words[4] != "0", words[4] == "2", words[5])
+            Control(Rect(left, top, left + width, top + height), words[4] != "0", words[4] == "2", spoken(words[6], words[5]))
         }
         return true
+    }
+
+    /** Read in this language: that of the game may be another one than that of the phone. */
+    private fun spoken(text: String, language: String): CharSequence = SpannableString(text).apply {
+        setSpan(LocaleSpan(Locale.forLanguageTag(language)), 0, length, Spanned.SPAN_INCLUSIVE_INCLUSIVE)
     }
 
     override fun createAccessibilityNodeInfo(id: Int): AccessibilityNodeInfo? {

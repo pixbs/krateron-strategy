@@ -66,13 +66,15 @@ pub extern "C" fn song_length() -> usize {
     SONG.with_borrow(Vec::len)
 }
 
-/// The game speaks the first of the languages in the buffer that it knows, from now on: `uk-UA,en`.
+/// The languages of the system: the game speaks the first in the buffer that it knows, `uk-UA,en`, until the player
+/// chooses another one. `only`, before the start: whatever he has chosen.
 #[unsafe(no_mangle)]
-pub extern "C" fn language() {
+pub extern "C" fn language(only: bool) {
     let wanted = TEXT.with_borrow(|buffer| String::from_utf8_lossy(buffer).into_owned());
     SHELL.with_borrow_mut(|shell| match shell {
         Some(shell) => shell.game.speak(&wanted),
-        None => drop(game::speak(&wanted)),
+        None if only => game::speak_only(&wanted),
+        None => game::speak(&wanted),
     });
 }
 
@@ -225,15 +227,11 @@ pub extern "C" fn link() -> *const u8 {
     hand_over(with(|shell| shell.game.link().unwrap_or_default().into()))
 }
 
-/// What can be pressed, one a line: left, top, width, height, `Control::kind`, name.
+/// What can be pressed, one a line: `Control::line`.
 #[unsafe(no_mangle)]
 pub extern "C" fn controls() -> *const u8 {
     hand_over(with(|shell| {
-        let line = |control: &game::Control| {
-            let [left, top, width, height] = control.place;
-            format!("{left} {top} {width} {height} {} {}", control.kind(), control.name)
-        };
-        shell.game.controls().iter().map(line).collect::<Vec<_>>().join("\n")
+        shell.game.controls().iter().map(game::Control::line).collect::<Vec<_>>().join("\n")
     }))
 }
 

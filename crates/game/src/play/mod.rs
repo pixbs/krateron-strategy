@@ -244,6 +244,7 @@ impl Play {
             }
             return shared.output.sounds.push(Sound::No);
         };
+        shared.save.said = None;
         self.teach.goes_on(offered);
         self.teach.right(&mut shared.save.heard, command);
         self.lessons.end(&mut shared.save.heard, done);
@@ -799,6 +800,12 @@ impl Place for Play {
             }
         }
         if self.talk.speaks() {
+            if self.talk.lifts(input) && hud::is_pause(&zones, input) {
+                self.pause.open();
+                self.stop();
+                shared.output.sounds.push(Sound::Tap);
+                return;
+            }
             let beside = self.talk.is_beside(&zones, input);
             // In the middle of a turn a tap on the board is meant for the board.
             if self.talk.cuts_in
@@ -1105,6 +1112,18 @@ impl Place for Play {
         } else {
             place::touch(self, shared, control);
         }
+    }
+
+    fn reword(&mut self, _shared: &Shared, again: bool) {
+        if self.begin.is_some() {
+            return;
+        }
+        self.teach.reword(again);
+        self.talk.again();
+        self.line = Line::default();
+        // A lost end begins once more, a won match is not kept: from there it goes to the map.
+        self.ending = None;
+        self.changed = true;
     }
 
     fn goes_back(&self) -> bool {

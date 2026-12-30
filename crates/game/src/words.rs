@@ -142,6 +142,9 @@ pub(crate) struct Words {
 /// Each language and its files. Whoever adds one names it on both phones too, a test asks for it.
 const LANGUAGES: &[(&str, &[(&str, &str)])] = include!(concat!(env!("OUT_DIR"), "/languages.rs"));
 
+/// What each of [`LANGUAGES`] calls itself: `language.name` of its file.
+const OWN: &[&str] = include!(concat!(env!("OUT_DIR"), "/own.rs"));
+
 /// A language is read when somebody first wants it.
 fn read(language: &str) -> Option<&'static Words> {
     static ALL: [OnceLock<Words>; LANGUAGES.len()] = [const { OnceLock::new() }; LANGUAGES.len()];
@@ -200,6 +203,10 @@ impl Words {
 thread_local! {
     /// The language of the game. None: English, as nobody has chosen one.
     static NOW: Cell<Option<&'static Words>> = const { Cell::new(None) };
+    /// The one that the system asks for: [`speak`]. None: English.
+    static SYSTEM: Cell<Option<&'static Words>> = const { Cell::new(None) };
+    /// It wins over what the player has chosen: [`speak_only`].
+    static ONLY: Cell<bool> = const { Cell::new(false) };
 }
 
 /// The letters have the form of the same language.
@@ -225,18 +232,58 @@ fn known(wanted: &str) -> String {
     }
 }
 
-/// Takes the first of these languages that the game has, else English: `uk-UA,de`. True if it was another one before.
-/// A game that runs already is told by [`crate::Game::speak`].
-pub fn speak(wanted: &str) -> bool {
+/// The languages of the system. Takes the first that the game has, else English: `uk-UA,de`. What the player has chosen
+/// wins over it, as soon as his save is read. A game that runs already is told by [`crate::Game::speak`].
+pub fn speak(wanted: &str) {
     let words = wanted.split(',').find_map(|one| read(&known(one))).unwrap_or_else(english);
-    let before = now().language;
+    SYSTEM.set(Some(words));
+    ONLY.set(false);
     choose(Some(words));
-    before != words.language
+}
+
+/// The same, to look at one, whatever the save says: `?lang=`. Until the player chooses another one.
+pub fn speak_only(wanted: &str) {
+    speak(wanted);
+    ONLY.set(true);
+}
+
+/// What the save says. None: that of the system.
+pub(crate) fn kept(language: Option<&'static str>) {
+    if !ONLY.get() {
+        choose(language.and_then(read).or(SYSTEM.get()));
+    }
+}
+
+/// The player has chosen it. None: that of the system.
+pub(crate) fn take(language: Option<&'static str>) {
+    ONLY.set(false);
+    kept(language);
+}
+
+/// The language that is spoken now, and that of the system.
+pub(crate) fn spoken() -> &'static str {
+    now().language
+}
+
+pub(crate) fn system() -> &'static str {
+    SYSTEM.get().unwrap_or_else(english).language
 }
 
 /// All languages of the game, each with its two letters.
 pub fn languages() -> impl Iterator<Item = &'static str> {
     LANGUAGES.iter().map(|(name, _)| *name)
+}
+
+/// All languages, each with what it calls itself, in its own letters, and in the order of these names: Latin letters,
+/// Cyrillic, then `ja ko zh-Hans zh-Hant`.
+pub(crate) fn own() -> impl Iterator<Item = (&'static str, &'static str)> {
+    static SORTED: LazyLock<Vec<(&str, &str)>> = LazyLock::new(|| {
+        let mut own: Vec<_> = languages().zip(OWN.iter().copied()).collect();
+        let is_wide = |own: &str| own.chars().any(|character| character >= '\u{2e80}');
+        own.sort_by_key(|(language, own)| if is_wide(own) { (true, *language) } else { (false, *own) });
+        own
+    });
+    SORTED.iter().copied()
 }
 
 /// What a page or a screen reader says of the game itself: its language, its name, and what it is.
@@ -260,7 +307,7 @@ pub(crate) fn in_widest(test: impl Fn()) {
     test();
     speak_long();
     test();
-    choose(None);
+    speak("");
 }
 
 /// The same in all languages of the game too. For quick ones, and at the end of a milestone.
@@ -272,7 +319,7 @@ pub(crate) fn in_each(test: impl Fn()) {
         speak(language);
         test();
     }
-    choose(None);
+    speak("");
 }
 
 /// For [`word!`].
@@ -495,8 +542,10 @@ mod tests {
         }
         for (name, _) in NAMES {
             let asked = code.iter().any(|(_, code)| code.contains(&format!("\"{name}\"")));
-            // `list` and `page` stand in this file, those of the story are asked for while the game runs.
-            let elsewhere = ["list", "page", "galaxy", "planet"].contains(&name.split('.').next().unwrap());
+            // `list` and `page` stand in this file, `language.name` in the build, those of the story are asked for while
+            // the game runs.
+            let elsewhere = ["list", "page", "galaxy", "planet"].contains(&name.split('.').next().unwrap())
+                || *name == "language.name";
             assert!(asked || elsewhere, "nobody asks for `{name}`");
         }
     }
@@ -509,7 +558,6 @@ mod tests {
             speak(wanted);
             assert_eq!(about()[0], language, "{wanted}");
         }
-        assert!(!speak("en"), "it is the same one");
     }
 
     #[test]

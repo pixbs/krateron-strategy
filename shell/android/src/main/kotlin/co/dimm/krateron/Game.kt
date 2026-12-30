@@ -11,7 +11,8 @@ object Game {
     /** Room for [length] bytes of text, for [language], [start] and [startScene]. */
     external fun text(length: Int): ByteBuffer
 
-    /** The game speaks the first of the written languages that it knows, from now on: `uk-UA,en`. */
+    /** The languages of the system are written, `uk-UA,en`: the game speaks the first that it knows, until the player
+     *  chooses another one. */
     external fun language()
 
     /** Three lines about the game: its language, its name and what it is. */
@@ -53,7 +54,8 @@ object Game {
     /** The address to open in the browser of the system. Empty: none. */
     external fun link(): ByteBuffer
 
-    /** What can be pressed, one a line: left, top, width, height, 0 off, 1 on or 2 a link, name. [control] presses the one in this line. */
+    /** What can be pressed, one a line: left, top, width, height, 0 off, 1 on or 2 a link, the language of the name, name.
+     *  [control] presses the one in this line. */
     external fun controls(): ByteBuffer
     external fun control(line: Int)
 

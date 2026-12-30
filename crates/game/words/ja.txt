@@ -82,6 +82,7 @@ key.skills: スキル
 key.learn: 習得
 key.sound: 効果音
 key.music: 音楽
+key.language: 言語
 key.guide: ガイド
 key.again: やり直す
 key.map: マップ
@@ -91,6 +92,8 @@ key.speed-2: 速さ2
 key.speed-3: 速さ3
 key.privacy: 個人情報
 pause.privacy: プライバシーポリシー
+language.name: 日本語
+language.system: システムの言語
 
 # PLATE
 name.unit: ユニット

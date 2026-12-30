@@ -55,6 +55,7 @@ key.next-planet: Siguiente
 key.again: Repetir
 key.easier: Fácil +{ore}
 key.hard: Difícil
+key.language: Idioma
 key.guide: Guía
 key.title: Krateron
 key.play: Jugar
@@ -87,6 +88,8 @@ key.speed-2: Ritmo 2
 key.speed-3: Ritmo 3
 key.privacy: Datos
 pause.privacy: Política de privacidad
+language.name: Español
+language.system: Idioma del sistema
 
 # PLATE above the keys.
 name.unit: Unidad

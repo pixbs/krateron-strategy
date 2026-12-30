@@ -43,11 +43,12 @@ fn begin(game: Game) {
     SHELL.set(Some(Shell { game, output: Output::default(), rgba: Vec::new() }));
 }
 
-/// The game speaks the first of the languages in the buffer that it knows, from now on: `uk-UA,en`.
+/// The languages of the system: the game speaks the first in the buffer that it knows, `uk-UA,en`, until the player
+/// chooses another one.
 fn language() {
     SHELL.with_borrow_mut(|shell| match shell {
         Some(shell) => shell.game.speak(&text()),
-        None => drop(game::speak(&text())),
+        None => game::speak(&text()),
     });
 }
 
@@ -87,13 +88,9 @@ fn link() -> String {
     with(|shell| shell.game.link().unwrap_or_default().into())
 }
 
-/// What can be pressed, one a line: left, top, width, height, `Control::kind`, name.
+/// What can be pressed, one a line: `Control::line`.
 fn controls() -> String {
-    let line = |control: &game::Control| {
-        let [left, top, width, height] = control.place;
-        format!("{left} {top} {width} {height} {} {}", control.kind(), control.name)
-    };
-    with(|shell| shell.game.controls().iter().map(line).collect::<Vec<_>>().join("\n"))
+    with(|shell| shell.game.controls().iter().map(game::Control::line).collect::<Vec<_>>().join("\n"))
 }
 
 /// The text to store. Empty: nothing new.

@@ -46,7 +46,7 @@ key.end: Кінець ходу
 key.faster: Швидше
 key.win: Виграти
 key.close: Закрити
-key.undo: Скасувати
+key.undo: Скасу~вати
 key.back: Назад
 key.map: Мапа
 key.go-on: Грати
@@ -55,6 +55,7 @@ key.next-planet: Наступна
 key.again: Ще раз
 key.easier: Легше +{ore}
 key.hard: Важко
+key.language: Мова
 key.guide: Довідка
 key.title: Krateron
 key.play: Грати
@@ -87,6 +88,8 @@ key.speed-2: Темп 2
 key.speed-3: Темп 3
 key.privacy: Дані
 pause.privacy: Політика конфіденційності
+language.name: Українська
+language.system: Мова системи
 
 # PLATE
 name.unit: Загін

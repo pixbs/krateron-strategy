@@ -833,8 +833,7 @@ impl Hud {
             |(stand, place): (&Stand, _)| Control { name: stand.name.into(), place, on: stand.on() };
         let mut controls: Vec<Control> = keys.map(control).collect();
         if view.runs() {
-            let place = finger(pause(zones), zones.points);
-            controls.push(Control { name: word!("said.pause").into(), place, on: true });
+            controls.push(control_pause(zones));
         }
         let stocks = view.stocks(zones, self.comes);
         let mut left = 10;
@@ -860,6 +859,17 @@ pub(super) fn draw_pause(picture: &mut Picture, zones: &Zones) {
     let [x, y, ..] = pause(zones);
     let ink = Paint { ink: Some(picture.ink()[0]), ..Paint::default() };
     zones.sign("pause").draw(picture, x, y, ink);
+}
+
+pub(super) fn control_pause(zones: &Zones) -> Control {
+    Control { name: word!("said.pause").into(), place: finger(pause(zones), zones.points), on: true }
+}
+
+/// Whether a finger lifts on the pause sign.
+pub(super) fn is_pause(zones: &Zones, input: Input) -> bool {
+    let Input::Release { x, y, .. } = input else { return false };
+    let ((x, y), [left, top, width, height]) = (zones.pixel(x, y), finger(pause(zones), zones.points));
+    (left..left + width).contains(&x) && (top..top + height).contains(&y)
 }
 
 /// Whether a key has this pixel.
