@@ -212,6 +212,7 @@ planet.52.card: Ela chegou aqui primeiro.|Você também gosta daqui.
 planet.52.start.1.ring: Uma galáxia nova. Parece vazia, e aqui é um bom lugar para a nossa base.
 planet.52.start.2.lady: Com licença. O que é isso?
 planet.52.start.3.ring: A nossa base. Acabamos de chegar.
+planet.52.start.4.lady bought=1: Vocês compraram isso. Nota-se. E está tapando a minha vista.
 planet.52.start.4.lady: É preta. Tem quinas. E está tapando a minha vista.
 planet.52.start.5.lady: Tirem isso daí, por favor. Ou tiramos nós.
 planet.52.start.6.ring: A terra dela cerca você numa só linha. Corte, e cada parte fica mais pobre.
@@ -220,7 +221,9 @@ planet.52.win.2.hood: E até cresceu.
 planet.52.win.3.lady: Vocês terão notícias nossas. Em linda caligrafia.
 
 planet.42: Jardim
+planet.42.card bought=1: Sua base faz sombra no jardim.|A dama vem por dois lados.
 planet.42.card: Sua sombra cai no jardim dela.|Ela vem por dois lados.
+planet.42.start.1.lady bought=1: A base que vocês compraram faz sombra no meu jardim. Todo dia, a partir das quatro.
 planet.42.start.1.lady: Suas colunas fazem sombra no meu jardim. Todo dia, a partir das quatro.
 planet.42.start.2.hood: E o que cresce lá?
 planet.42.start.3.lady: Nada. Plantas estragariam as linhas.
@@ -237,6 +240,7 @@ planet.43.start.1.lady: Deste terraço não se via absolutamente nada. Era perfe
 planet.43.start.2.lady: Agora o que se vê são vocês.
 planet.43.start.3.ring: É só virar as cadeiras.
 planet.43.start.4.ring: Eles começam maiores que você. A montanha é o seu muro.
+planet.43.win.1.lady bought=1: À luz do entardecer, a sua base é quase...
 planet.43.win.1.lady: À luz do entardecer, as suas colunas são quase...
 planet.43.win.2.ring: Quase o quê?
 planet.43.win.3.lady: Nada. Vão embora.
@@ -252,8 +256,10 @@ planet.45.win.1.lady: Agora a melhor vista é sua. E eu fiquei sem nenhuma.
 planet.45.win.2.ring: Pode ficar com ela. Só queremos um cantinho para nós.
 planet.45.win.3.lady: Simples assim?
 planet.45.win.4.lady: Então fiquem. Mas um pouco mais para a esquerda. Mais. Aí.
+planet.45.win.5.lady bought=1: Vejam. A base não está mais na frente da vista. Ela é a vista.
 planet.45.win.5.lady: Vejam. A coluna não está mais na frente da vista. Ela é a vista.
 planet.45.win.6.hood: E eu, onde fico?
+planet.45.win.7.lady bought=1: Atrás da base.
 planet.45.win.7.lady: Atrás da coluna.
 
 # Desert fortress. It has waited for visitors for a hundred years.
