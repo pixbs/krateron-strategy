@@ -51,6 +51,12 @@ final class Games {
     private var isAwaited = false
     private var watch: NSKeyValueObservation?
     private var wasOpen = false
+    /// Hears who comes from Apple's Games app. It has to be held here.
+    private var listener: NSObject?
+    /// Somebody has come for the weekly planet, and does not see it yet.
+    private var comes = false
+    /// The last time somebody came, and whether Apple named the activity or only said that one waits.
+    private var came: (named: Bool, since: Date)?
 
     init(_ picture: PictureView, _ store: UserDefaults) {
         self.picture = picture
@@ -63,11 +69,32 @@ final class Games {
         let lines = list.split(separator: "\n").filter { !$0.hasPrefix("#") }.map { $0.split(separator: " ") }
         steps = Dictionary(uniqueKeysWithValues: lines.map { (String($0[0]), $0.count > 3 ? Int($0[3]) ?? 1 : 1) })
         game_service(1, 0)
+        guard #available(iOS 26, *) else { return }
+        let listener = Listener { @Sendable [weak self] in Task { @MainActor in self?.come(named: true) } }
+        self.listener = listener
+        // Neither of the two connects. The listener may hear of it only when the player is signed in, too late for one who
+        // never was: so it asks too whether an activity waits.
+        GKLocalPlayer.local.register(listener)
+        GKGameActivity.checkPendingGameActivityExistence { @Sendable [weak self] isThere in
+            if isThere { Task { @MainActor in self?.come(named: false) } }
+        }
+    }
+
+    /// From a challenge or an activity: there is one of each, both lead to the weekly planet.
+    private func come(named: Bool) {
+        // The same one, said the second way: by now a try may have begun.
+        if let last = came, last.named != named, last.since.timeIntervalSinceNow > -120 {
+            came = nil
+            return
+        }
+        came = (named, .now)
+        comes = true
+        picture.wake()
     }
 
     /// After each frame: `game_asks` and `game_achieved`.
     func hear(_ asks: String, _ achieved: String) {
-        if asks.isEmpty && achieved.isEmpty { return }
+        if asks.isEmpty && achieved.isEmpty && !comes { return }
         var isTapped = false
         for line in asks.split(separator: "\n") {
             let words = line.split(separator: " ")
@@ -97,6 +124,13 @@ final class Games {
         if !achieved.isEmpty {
             let lines = achieved.split(separator: "\n").map { $0.split(separator: " ") }
             far = Dictionary(uniqueKeysWithValues: lines.map { (String($0[0]), Int($0[1]) ?? 0) })
+        }
+        if comes {
+            comes = false
+            // Who is not connected is asked there, and only a yes gives "on".
+            game_week()
+            picture.wake()
+            if isOn == true { isTapped = true }
         }
         if isTapped { tapped() }
         settle()
@@ -262,5 +296,19 @@ final class Games {
         UIAccessibility.post(notification: .layoutChanged, argument: focus)
         focus = nil
         settle()
+    }
+}
+
+@available(iOS 26, *)
+private final class Listener: NSObject, GKLocalPlayerListener {
+    private let come: @Sendable () -> Void
+
+    init(_ come: @escaping @Sendable () -> Void) { self.come = come }
+
+    func player(
+        _ player: GKPlayer, wantsToPlay activity: GKGameActivity, completionHandler: @escaping @Sendable (Bool) -> Void
+    ) {
+        come()
+        completionHandler(true)
     }
 }
