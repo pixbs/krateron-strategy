@@ -2863,6 +2863,21 @@ nnnnnnnnnnn
 ...nnnn....
 ...........
 
+存 11 13
+...........
+....n......
+nnnnnnnnnnn
+...n.......
+..n..nnnnn.
+..n.....n..
+.nn....nn..
+n.n....nn..
+..n.nnnnnnn
+..n....nn..
+..n....nn..
+..n...nnn..
+...........
+
 學 11 13
 ...........
 ..n.n.n.nn.
@@ -5488,6 +5503,21 @@ n.n..nnnnn.
 ..n.nnnnnnn
 ...........
 
+榜 11 13
+...........
+..n....n...
+..n.nnnnnnn
+nnnn.n...n.
+..n.nnnnnnn
+..n.n.....n
+.nn....n...
+.nn.nnnnnnn
+n.nn..n....
+..n...nnnnn
+..n..n....n
+..n.n...nn.
+...........
+
 樂 11 13
 ...........
 .n...n...n.
@@ -6671,6 +6701,21 @@ n.........n
 .nnnnnnnnn.
 .n...n...n.
 .nnnnnnnnn.
+...........
+
+登 11 13
+...........
+.nnnn.n..n.
+....n.n.n..
+.n.n...n...
+..n.....n.n
+.nnnnnnnnn.
+n.........n
+..nnnnnnn..
+..n.....n..
+..nnnnnnn..
+...n...n...
+nnnnnnnnnnn
 ...........
 
 發 11 13
@@ -9461,6 +9506,21 @@ nn.......nn
 ..n..n..n..
 ...n.n.n...
 nnnnnnnnnnn
+...........
+
+鈕 11 13
+...........
+..n..nnnnn.
+.n.n..nn.n.
+n.....nn.n.
+.nnn..nn.n.
+..n...nn.n.
+nnnn.nnnnnn
+..n...nn.n.
+n.nn..nn.n.
+.nn...nn.n.
+..nn..nn.n.
+nn..nnnnnnn
 ...........
 
 鉛 11 13

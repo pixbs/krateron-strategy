@@ -717,3 +717,50 @@ anew 10 8
 ..nnn..nnn
 ...nn...nn
 ....n....n
+
+trophy 10 10
+..nnnnnn..
+nnnnnnnnnn
+n.nnnnnn.n
+n.nnnnnn.n
+nnnnnnnnnn
+..nnnnnn..
+...nnnn...
+....nn....
+....nn....
+..nnnnnn..
+
+podium 13 9
+....nnnnn....
+....nn.nn....
+....n..nn....
+nnn.nn.nn....
+nnn.nn.nn....
+nnn.nn.nn.nnn
+nnn.nnnnn.nnn
+nnn.nnnnn.nnn
+nnn.nnnnn.nnn
+
+controller 13 10
+...nn...nn...
+..nnnnnnnnn..
+.nnnnnnnnnnn.
+.nn.nnnn.nnn.
+.n...nn.n.nn.
+nnn.nnnn.nnnn
+nnnnnnnnnnnnn
+nnnn.....nnnn
+nnn.......nnn
+.n.........n.
+
+controller-off 13 10
+n..nn...nn...
+.nn.nnnnnnn..
+..nn.nnnnnnn.
+.n..n..n.nnn.
+.n...nn.n.nn.
+nnn.n.nn.nnnn
+nnnnnn..n..nn
+nnnn.....nn.n
+nnn.......nn.
+.n..........n

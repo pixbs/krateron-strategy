@@ -83,6 +83,15 @@ key.build: Bangun
 key.move-again: Jalan lagi
 key.skills: Keahlian
 key.learn: Pelajari
+key.achievements: Pencapaian
+key.leaderboards: Papan peringkat
+key.game-center: Game Center
+key.play-games: Play Game
+service.new: Belum terhubung
+service.new-text: Ketukan pertama menghubungkanmu. Bisa dimatikan di setelan.
+service.other: Ada akun orang lain
+service.other-text: Kemajuan ini bukan miliknya.
+service.ring: {service} bisa menyimpan pencapaianmu. Tombolnya ada di jeda peta.
 key.sound: Suara
 key.music: Musik
 key.motion: Animasi

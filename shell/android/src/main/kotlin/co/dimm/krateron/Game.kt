@@ -54,6 +54,24 @@ object Game {
     /** The address to open in the browser of the system. Empty: none. */
     external fun link(): ByteBuffer
 
+    /** The time before each frame, seconds since 1970. */
+    external fun time(seconds: Double)
+
+    /** What the device has for achievements and leaderboards, as soon as it is known and when it changes. Kind: 0 nothing,
+     *  as at the start, 1 Game Center, 2 Play Games. Player: 0 nobody is signed in, 1 whose progress this is, 2 somebody
+     *  else. */
+    external fun service(kind: Int, player: Int)
+
+    /** What to do with it, one a line, after the start and after each frame. Empty: nothing, as always in a scene. First how
+     *  the switch stands: `never` before the first tap, `on` or `off`, and again when it changes. Only `on` lets the app
+     *  connect. `anew`: the game was started anew, what the app keeps about the player goes. `achievements` and
+     *  `leaderboards`: open them. */
+    external fun asks(): ByteBuffer
+
+    /** All that was achieved, after each frame, or it is lost. One a line with how far it is, `planets21 14`, then
+     *  `score 1312`. Sent twice it changes nothing. Empty: nothing new. */
+    external fun achieved(): ByteBuffer
+
     /** What can be pressed, one a line: left, top, width, height, 0 off, 1 on or 2 a link, the language of the name, name.
      *  [control] presses the one in this line. */
     external fun controls(): ByteBuffer

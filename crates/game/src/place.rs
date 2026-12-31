@@ -11,8 +11,10 @@ use crate::match_::Match;
 use crate::play::hud::Zones;
 use crate::play::stage::Room;
 use crate::save::Save;
+use crate::words::word;
 use crate::{
-    Control, Input, Output, Screen, anew, free, guide, languages, map, play, settings, store, title,
+    Control, Input, Output, Player, Screen, Service, anew, free, guide, languages, map, play, settings,
+    store, title,
 };
 
 /// One place: it takes touches, draws itself and says where to go next.
@@ -71,6 +73,12 @@ pub(crate) struct Shared {
     pub output: Output,
     /// `Game::link`.
     pub link: Option<&'static str>,
+    /// `Input::Service`.
+    pub service: Option<(Service, Player)>,
+    /// `Game::asks`.
+    pub asks: Vec<&'static str>,
+    /// `Game::time`.
+    pub now: f64,
     /// The campaign, and behind it the free planet that is played.
     pub levels: Vec<Level>,
     /// What stays when the app ends. Whoever changes it puts its text into `output.save`.
@@ -92,6 +100,9 @@ impl Shared {
             stale: true,
             output: Output::default(),
             link: None,
+            service: None,
+            asks: Vec::new(),
+            now: 0.0,
             levels,
             last: save.playing.as_ref().map(Match::level),
             save,
@@ -114,6 +125,24 @@ impl Shared {
         self.output.save = Some(self.save.to_string());
         self.set_free(None);
         self.last = None;
+        self.asks.push("anew");
+    }
+
+    /// The switch of [`Service`]. Whoever turns it writes the save.
+    pub fn connect(&mut self, on: bool) {
+        self.save.settings.service = Some(on);
+        self.asks.push(if on { "on" } else { "off" });
+    }
+
+    /// How its keys stand. None: the device has nothing.
+    pub fn joined(&self) -> Option<(Service, Joined)> {
+        let (service, player) = self.service?;
+        let joined = match (self.save.settings.service, player) {
+            (Some(true), Player::Own) => Joined::Yes,
+            (Some(true), Player::Other) => Joined::Other,
+            _ => Joined::No,
+        };
+        Some((service, joined))
     }
 
     /// The free planet behind the campaign.
@@ -129,6 +158,25 @@ impl Shared {
     /// After the system or the player changed the motion, or time went by.
     pub fn settle(&mut self) {
         self.still = !self.motion() || self.quiet >= REST;
+    }
+}
+
+/// Whether the player is connected to a [`Service`].
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(crate) enum Joined {
+    /// Nobody is, or the switch is off. The next tap connects.
+    No,
+    Yes,
+    /// Somebody else is signed in.
+    Other,
+}
+
+impl Service {
+    pub(crate) fn name(self) -> &'static str {
+        match self {
+            Service::GameCenter => word!("key.game-center"),
+            Service::PlayGames => word!("key.play-games"),
+        }
     }
 }
 

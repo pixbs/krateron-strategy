@@ -75,11 +75,21 @@ pub struct Settings {
     pub language: Option<&'static str>,
     /// Each match tells all of its planet again.
     pub retold: bool,
+    /// Game Center or Play Games, on or off. None: never tapped.
+    pub service: Option<bool>,
 }
 
 impl Default for Settings {
     fn default() -> Self {
-        Self { sound: true, music: true, motion: None, rival: 1, language: None, retold: false }
+        Self {
+            sound: true,
+            music: true,
+            motion: None,
+            rival: 1,
+            language: None,
+            retold: false,
+            service: None,
+        }
     }
 }
 
@@ -146,6 +156,7 @@ impl Save {
                     save.settings.language = languages().find(|language| *language == value);
                 }
                 ("talks", _) => save.settings.retold = value == "every",
+                ("service", _) => save.settings.service = on(value),
                 ("free", _) => {
                     let known = value.parse().ok().and_then(Free::of);
                     save.free = known.unwrap_or(save.free);
@@ -554,6 +565,7 @@ impl fmt::Display for Save {
         writeln!(f, "rival {}", self.settings.rival)?;
         writeln!(f, "language {}", self.settings.language.unwrap_or("system"))?;
         writeln!(f, "talks {}", if self.settings.retold { "every" } else { "once" })?;
+        writeln!(f, "service {}", self.settings.service.map_or("never", word))?;
         writeln!(f, "free {}", self.free.number())?;
         writeln!(f, "rules 12")?;
         writeln!(f, "map 2")?;

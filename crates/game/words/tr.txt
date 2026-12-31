@@ -83,6 +83,15 @@ key.build: Kur
 key.move-again: Ek hamle
 key.skills: Beceriler
 key.learn: Öğren
+key.achievements: Başarılar
+key.leaderboards: Skor tabloları
+key.game-center: Game Center
+key.play-games: Play Games
+service.new: Henüz bağlı değil
+service.new-text: İlk dokunuş seni bağlar. Ayarlardan kapatabilirsin.
+service.other: Başka biri oturum açmış
+service.other-text: Bu ilerleme onun değil.
+service.ring: {service}, başarılarını saklayabilir. Düğmesi haritanın duraklat ekranında.
 key.sound: Ses
 key.music: Müzik
 key.motion: Animasyon

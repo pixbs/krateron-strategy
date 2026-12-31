@@ -88,10 +88,28 @@ pub enum Input {
     KeyUp,
     /// The control with this place in [`Game::controls`] is pressed, by its name and not by a finger.
     Control(usize),
+    /// What the device has for achievements and leaderboards, and who is signed in there. None, as at the start: nothing.
+    Service(Option<(Service, Player)>),
     /// The system asks for less motion.
     Still(bool),
     /// The game is covered or in the background: nothing is drawn until it is back.
     Away(bool),
+}
+
+/// Where achievements and leaderboards are kept.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Service {
+    GameCenter,
+    PlayGames,
+}
+
+/// Who is signed in there.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Player {
+    Nobody,
+    /// Whose progress this is.
+    Own,
+    Other,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -159,6 +177,8 @@ pub struct Game {
     song: Song,
     /// The last text of [`Output::achieved`]. None: nobody has looked yet.
     achieved: Option<String>,
+    /// It says itself what the device has, and asks nothing of the shell.
+    is_scene: bool,
 }
 
 impl Game {
@@ -167,6 +187,11 @@ impl Game {
         let mut shared = Shared::new(saved);
         words::kept(shared.save.settings.language);
         shared.save.speaks(words::spoken());
+        shared.asks.push(match shared.save.settings.service {
+            None => "never",
+            Some(true) => "on",
+            Some(false) => "off",
+        });
         let start = title::start(&shared);
         let place = place::open(start, &shared);
         Self::at(shared, place, start == Go::Left)
@@ -174,7 +199,7 @@ impl Game {
 
     /// One screen in one state, as `cargo x look` and `?scene=` show it.
     pub fn scene(name: &str) -> Option<Self> {
-        Some(Self::at(Shared::new(None), scenes::open(name)?, true))
+        Some(Self { is_scene: true, ..Self::at(Shared::new(None), scenes::open(name)?, true) })
     }
 
     /// A match of this level from its start, whether or not the game leads to it.
@@ -190,8 +215,17 @@ impl Game {
     fn at(shared: Shared, place: Box<dyn Place>, in_match: bool) -> Self {
         let picture = shared.screen.picture();
         let song = Song::default();
-        let mut new =
-            Self { shared, place, waits: Vec::new(), picture, heard: 0, in_match, song, achieved: None };
+        let mut new = Self {
+            shared,
+            place,
+            waits: Vec::new(),
+            picture,
+            heard: 0,
+            in_match,
+            song,
+            achieved: None,
+            is_scene: false,
+        };
         new.listen();
         new
     }
@@ -210,6 +244,14 @@ impl Game {
     }
 
     pub fn input(&mut self, input: Input) {
+        if let Input::Service(service) = input {
+            // Nobody has touched anything.
+            if !self.is_scene {
+                self.shared.service = service;
+                self.shared.stale = true;
+            }
+            return;
+        }
         match input {
             Input::Screen(screen) => {
                 self.picture = screen.picture();
@@ -252,7 +294,7 @@ impl Game {
             output.vary(self.heard);
             self.heard += 1;
         }
-        if output.save.is_some() || self.achieved.is_none() {
+        if !self.is_scene && (output.save.is_some() || self.achieved.is_none()) {
             let now = self.shared.save.achieved();
             let is_new = !now.is_empty() && self.achieved.as_ref() != Some(&now);
             output.achieved = is_new.then(|| now.clone());
@@ -328,6 +370,22 @@ impl Game {
     /// after the input: a web browser opens nothing later.
     pub fn link(&mut self) -> Option<&'static str> {
         self.shared.link.take()
+    }
+
+    /// What the shell has to do with [`Service`], one a line, each once. After the start the first line says how the switch
+    /// stands: `never` before the first tap, `on` or `off`. Only `on` lets it connect. Then the same when it changes,
+    /// `anew` when the game was started anew: what the shell keeps about the player goes. `achievements` and
+    /// `leaderboards` open them.
+    pub fn asks(&mut self) -> Option<String> {
+        let asks = std::mem::take(&mut self.shared.asks);
+        (!self.is_scene && !asks.is_empty()).then(|| asks.join("\n"))
+    }
+
+    /// The time before each frame, seconds since 1970: the game cannot count on by itself, a shell cuts a pause short.
+    pub fn time(&mut self, seconds: f64) {
+        if !self.is_scene {
+            self.shared.now = seconds;
+        }
     }
 
     /// Whether [`Key::Back`] does something here. If not, the back gesture of a phone leaves the app.
@@ -533,5 +591,88 @@ mod tests {
         let all = game.said();
         let words = |said: &str| said.lines().nth(1).map(String::from);
         assert!(words(&all).is_some() && words(&all) != words(&before), "{all}");
+    }
+
+    /// On the map, in its pause, the first galaxy won.
+    fn paused(saved: &str, player: Player) -> Game {
+        speak("en");
+        let mut game = Game::new(Some(saved));
+        game.input(Input::Service(Some((Service::GameCenter, player))));
+        game.lead(Go::Map);
+        settle(&mut game);
+        tap(&mut game, word!("said.pause"));
+        game
+    }
+
+    #[test]
+    fn a_tap_asks_once_for_exactly_this_and_changes_nothing_else() {
+        let mut game = paused("best 31 90\nbest 32 90\nbest 33 90\n", Player::Nobody);
+        assert_eq!((game.asks().as_deref(), game.asks()), (Some("never"), None));
+        let before = game.shared.save.to_string();
+        tap(&mut game, "Achievements");
+        assert_eq!((game.asks().as_deref(), game.asks()), (Some("on\nachievements"), None));
+        let on = before.replace("service never", "service on");
+        assert!(on != before && game.shared.save.to_string() == on);
+        // Signed in by now.
+        game.input(Input::Service(Some((Service::GameCenter, Player::Own))));
+        settle(&mut game);
+        let (before, picture) = (names(&game), game.picture().tones.clone());
+        for (name, asked) in [("Leaderboards", "leaderboards"), ("Achievements", "achievements")] {
+            tap(&mut game, name);
+            assert_eq!((game.asks().as_deref(), game.asks()), (Some(asked), None));
+        }
+        assert_eq!(game.shared.save.to_string(), on);
+        assert!(names(&game) == before && game.picture().tones.len() == picture.len());
+        // Somebody else: nothing is opened.
+        game.input(Input::Service(Some((Service::GameCenter, Player::Other))));
+        settle(&mut game);
+        assert!(game.said().ends_with("Somebody else is signed in\nThis progress is not theirs."));
+        tap(&mut game, "Achievements");
+        assert_eq!(game.asks(), None);
+        // The device has nothing.
+        game.input(Input::Service(None));
+        settle(&mut game);
+        assert_eq!(names(&game), ["Settings", "Guide", "Map"]);
+    }
+
+    #[test]
+    fn switched_off_the_shell_hears_it_before_anything_else() {
+        let mut game = paused("best 31 90\nservice on\n", Player::Own);
+        assert_eq!(game.asks().as_deref(), Some("on"));
+        tap(&mut game, "Settings");
+        tap(&mut game, "Game Center on");
+        assert_eq!(game.asks().as_deref(), Some("off"));
+        let mut game = Game::new(Some(&game.shared.save.to_string()));
+        assert_eq!(game.asks().as_deref(), Some("off"));
+        settle(&mut game);
+        assert_eq!(game.asks(), None);
+        game.shared.anew();
+        assert_eq!((game.asks().as_deref(), game.shared.save.settings.service), (Some("anew"), Some(false)));
+    }
+
+    #[test]
+    fn a_scene_asks_nothing_and_the_ring_tells_only_once_and_only_if_nobody_has_tapped() {
+        speak("en");
+        let mut scene = Game::scene("feats-first").unwrap();
+        scene.input(Input::Screen(Screen::default()));
+        scene.input(Input::Service(None));
+        settle(&mut scene);
+        tap(&mut scene, "Achievements");
+        assert_eq!(scene.asks(), None);
+        let won = |saved: &str, service, id: u32| {
+            let mut shared = Shared::new(Some(saved));
+            shared.service = service;
+            let mut level = match_::find(&shared.levels, id).unwrap().clone();
+            level.first.winner = Some(match_::PLAYER);
+            shared.save.playing = Some(match_::Match::start(&level));
+            let before = shared.save.heard.contains("service");
+            play::ending::Ending::of(&mut shared).unwrap();
+            (before, shared.save.heard.contains("service"))
+        };
+        let center = Some((Service::GameCenter, Player::Nobody));
+        assert_eq!(won("best 31 90\nbest 32 90\n", center, 33), (false, true));
+        assert_eq!(won("best 31 90\nbest 32 90\n", None, 33), (false, false));
+        assert_eq!(won("service off\nbest 31 90\nbest 32 90\n", center, 33), (false, false));
+        assert_eq!(won("best 31 90\n", center, 32), (false, false));
     }
 }

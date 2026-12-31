@@ -54,6 +54,7 @@ function draw(now) {
   wake.asked = false
   const seconds = Math.min(0.1, (now - last) / 1000)
   last = now
+  game.time(Date.now() / 1000)
   if (game.frame(seconds)) {
     const width = game.picture_width(), height = game.picture_height(), size = game.scale() / devicePixelRatio
     if (canvas.width !== width || canvas.height !== height) Object.assign(canvas, { width, height })

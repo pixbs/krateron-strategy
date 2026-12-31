@@ -10,8 +10,8 @@ use crate::play::hud::Zones;
 use crate::save::{Save, Settings};
 use crate::scenes::Scene;
 use crate::space::{Camera, draw_stars};
-use crate::words::{named, word};
-use crate::{Control, Input, Key, Sound};
+use crate::words::{Named, named, word};
+use crate::{Control, Input, Key, Player, Service, Sound};
 
 /// What a shell opens: `Game::link`.
 const PRIVACY: &str = "https://krateron.com/privacy";
@@ -28,6 +28,8 @@ const GAP: [i32; 2] = [8, 16];
 const HIGH: [i32; 2] = [46, 38];
 /// From one key to the next at least: their hexagons do not touch, and a finger has room.
 const APART: i32 = 56;
+/// Between two words side by side, however long they are.
+const WORDS: i32 = 6;
 /// Pictures a second of the star and the night.
 const BEAT: f64 = 12.;
 
@@ -42,6 +44,8 @@ enum Item {
     Talks,
     /// Everything counts as not heard.
     Unhear,
+    /// Connected or not.
+    Service(Service),
     /// All that was won goes.
     Anew,
     /// Out to the privacy policy, in the browser of the system.
@@ -66,11 +70,14 @@ fn version() -> String {
 /// A row, and how many half steps to the right of the first key. In the next row all stand half a step beside.
 type Cell = [i32; 2];
 
-/// The grid: rows, and half steps from its first key to its last.
-const GRID: [Cell; 2] = [[3, 6], [2, 10]];
+/// A key and its places on the grid, upright and lying.
+type Seat = (Item, Group, [Cell; 2]);
 
-/// All keys but the star as Tab goes through them, with their places on the grid upright and lying.
-const KEYS: [(Item, Group, [Cell; 2]); 9] = [
+/// Lying, the keys of the game stand behind this half step.
+const GRID_GAP: i32 = 8;
+
+/// All keys but the star as Tab goes through them.
+const KEYS: [Seat; 9] = [
     (Item::Sound, Group::Picture, [[0, 0], [0, 0]]),
     (Item::Music, Group::Picture, [[0, 2], [0, 2]]),
     (Item::Motion, Group::Picture, [[0, 4], [0, 4]]),
@@ -81,6 +88,18 @@ const KEYS: [(Item, Group, [Cell; 2]); 9] = [
     (Item::Anew, Group::Game, [[2, 2], [0, 10]]),
     (Item::Privacy, Group::About, [[2, 4], [1, 9]]),
 ];
+
+/// The same on a device with a [`Service`].
+fn keys(service: Option<Service>) -> Vec<Seat> {
+    let Some(service) = service else { return KEYS.into() };
+    let [before @ .., _, _] = KEYS;
+    let more = [
+        (Item::Service(service), Group::Game, [[2, 0], [0, 10]]),
+        (Item::Anew, Group::Game, [[2, 2], [0, 12]]),
+        (Item::Privacy, Group::About, [[2, 6], [1, 11]]),
+    ];
+    before.into_iter().chain(more).collect()
+}
 
 impl Group {
     const ALL: [Group; 4] = [Group::Picture, Group::Words, Group::Game, Group::About];
@@ -114,6 +133,8 @@ impl Item {
             Item::Talks if settings.retold => ("talk", word!("key.talks-every"), true),
             Item::Talks => ("talk-once", word!("key.talks-once"), true),
             Item::Unhear => ("anew", word!("key.unhear"), !shared.save.is_unheard()),
+            Item::Service(service) if settings.service == Some(true) => ("controller", service.name(), true),
+            Item::Service(service) => ("controller-off", service.name(), false),
             Item::Anew => ("again", word!("key.anew"), true),
             Item::Privacy => ("privacy", word!("key.privacy"), true),
             Item::Back => ("", word!("key.back"), true),
@@ -132,6 +153,7 @@ impl Item {
             Item::Sound => named!("key.sound"),
             Item::Music => named!("key.music"),
             Item::Motion => named!("key.motion"),
+            Item::Service(service) => Named::new("", service.name()),
             Item::Unhear if state == State::Dear => return word!("said.unheard").into(),
             Item::Privacy => return word!("pause.privacy").into(),
             _ => return word.into(),
@@ -149,6 +171,7 @@ impl Item {
             Item::Language => &[word!("key.language")],
             Item::Talks => &[word!("key.talks-once"), word!("key.talks-every")],
             Item::Unhear => &[word!("key.unhear")],
+            Item::Service(service) => &[service.name()],
             Item::Anew => &[word!("key.anew")],
             Item::Privacy => &[word!("key.privacy")],
             Item::Back => &[word!("key.back")],
@@ -161,6 +184,8 @@ impl Item {
 type Line = (&'static str, [i32; 2]);
 
 struct Plan {
+    /// Some words have less than [`WORDS`] between them.
+    is_tight: bool,
     /// Where there is room for it.
     title: Option<Line>,
     heads: Vec<Line>,
@@ -171,11 +196,22 @@ struct Plan {
 }
 
 impl Plan {
-    fn of(zones: &Zones) -> Self {
+    fn of(zones: &Zones, service: Option<(Service, Player)>) -> Self {
+        let plan = Self::laid(zones, service, false);
+        // Lying, long words get the free place between the groups.
+        let is_tight = service.is_some() && !zones.upright && plan.is_tight;
+        if is_tight { Self::laid(zones, service, true) } else { plan }
+    }
+
+    fn laid(zones: &Zones, service: Option<(Service, Player)>, close: bool) -> Self {
         let star = places(zones, Main::Outside(1), Row::None, &Told::default()).main[0];
         let lying = usize::from(!zones.upright);
-        let [rows, span] = GRID[lying];
-        let keys = KEYS.map(|(item, group, cells)| (item, group, cells[lying]));
+        let seats = keys(service.map(|(service, _)| service)).into_iter();
+        let nearer = |[row, half]: Cell| [row, if close && half > GRID_GAP { half - 2 } else { half }];
+        let keys: Vec<_> = seats.map(|(item, group, cells)| (item, group, nearer(cells[lying]))).collect();
+        // Rows, and half steps from the first key to the last.
+        let rows = keys.iter().map(|(.., [row, _])| row + 1).max().unwrap_or(0);
+        let span = keys.iter().map(|(.., [_, half])| *half).max().unwrap_or(0);
         let wide = |item: Item| text::width(item.widest(), false);
         let beside = |[row, half]: Cell| {
             keys.iter().find(|(.., cell)| *cell == [row, half + 2]).map(|(item, ..)| *item)
@@ -185,16 +221,28 @@ impl Plan {
 
         // Lying, the star stands to the right of all.
         let (width, edge) = if zones.upright { (zones.width, 6) } else { (star[0] + 12, 10) };
-        let end = |half| keys.iter().filter(|(.., [_, at])| *at == half).map(|(item, ..)| wide(*item)).max();
+        // The widest row of a word that is broken in any case.
+        let least_row = |item: Item| {
+            let (first, second) = text::whole(item.widest(), 0);
+            text::width(first, false).max(second.map_or(0, |row| text::width(row, false)))
+        };
+        // The name of a service takes no room from the others.
+        let of_end = |item: Item| if matches!(item, Item::Service(_)) { least_row(item) } else { wide(item) };
+        let end =
+            |half| keys.iter().filter(|(.., [_, at])| *at == half).map(|(item, ..)| of_end(*item)).max();
         // Lying the last word has room above the star.
         let last = if zones.upright { end(span) } else { None };
         let ends = end(0).max(last).unwrap_or(0).max(HIGH[lying]);
         let most = (width - 2 * edge - ends) * 2 / span;
         // Even, or half a step loses a pixel.
         let apart = (pairs().map(pair).max().unwrap_or(0) + AIR + 1).max(APART).min(most) / 2 * 2;
+        // At the edge of the screen the name of a service breaks in any case.
+        let at_edge = || keys.iter().filter(|(.., [_, half])| *half == 0).map(|(item, ..)| *item);
+        let names = at_edge().filter(|item| of_end(*item) < wide(*item));
+        let apart = names.map(|item| (wide(item) + LEAST - 1) / 2 * 2).fold(apart, i32::min);
         let place = apart - LEAST;
         // Of two words that come too near the wider one breaks.
-        let mut near: Vec<Item> = Vec::new();
+        let mut near: Vec<Item> = at_edge().filter(|item| of_end(*item) < wide(*item)).collect();
         let widest_row = |item: Item| match text::whole(item.widest(), place) {
             (first, Some(second)) => text::width(first, false).max(text::width(second, false)),
             _ => wide(item),
@@ -207,6 +255,8 @@ impl Plan {
         }) {
             near.push(item);
         }
+        let is_tight =
+            pairs().any(|(one, other)| (least_row(one) + least_row(other) + 1) / 2 + WORDS > apart);
         let room = |item| if near.contains(&item) { place } else { wide(item).max(place) };
         let is_broken = |item| near.contains(&item) && text::whole(item.widest(), place).1.is_some();
         // What the second rows of words above this row take.
@@ -245,10 +295,11 @@ impl Plan {
             (item, [x(half) - place / 2, y(line) + HEAD, place, high + BELOW], room(item))
         };
         Self {
+            is_tight,
             title: (title > 0).then_some((word!("key.settings"), [width / 2, from])),
             heads: Group::ALL.into_iter().filter_map(head).collect(),
             version: [width / 2, y(rows)],
-            keys: keys.map(key).into_iter().chain([(Item::Back, star, 0)]).collect(),
+            keys: keys.iter().copied().map(key).chain([(Item::Back, star, 0)]).collect(),
         }
     }
 
@@ -285,6 +336,10 @@ impl Page {
         let still = shared.still;
         let settings = &mut shared.save.settings;
         match item {
+            Item::Service(_) => {
+                let on = settings.service == Some(true);
+                shared.connect(!on);
+            }
             Item::Back => return self.go = Some(Go::Back),
             Item::Language => return self.go = Some(Go::Languages),
             Item::Unhear => return self.go = Some(Go::Unhear),
@@ -303,7 +358,7 @@ impl Page {
 
     /// A key flaps.
     fn moves(&self) -> bool {
-        self.changed.is_some() || self.ms < motion::FLAP + motion::FLAP_NEXT * KEYS.len() as f64
+        self.changed.is_some() || self.ms < motion::FLAP + motion::FLAP_NEXT * (KEYS.len() + 1) as f64
     }
 
     fn step(&mut self, seconds: f64, still: bool) {
@@ -316,7 +371,7 @@ impl Page {
 
     fn draw(&self, shared: &Shared, zones: &Zones, picture: &mut Picture) {
         draw_stars(picture, &Camera { at: [0.; 2], zoom: 1. }, self.time);
-        let plan = Plan::of(zones);
+        let plan = Plan::of(zones, shared.service);
         if let Some((title, [x, y])) = plan.title {
             text::centred(picture, title, x, y, true, Tone::Snow);
         }
@@ -342,7 +397,8 @@ impl Page {
 impl Place for Page {
     fn input(&mut self, shared: &mut Shared, input: Input) {
         let zones = Zones::new(&shared.screen);
-        let under = |x, y| Plan::of(&zones).at(zones.pixel(x, y));
+        let service = shared.service;
+        let under = |x, y| Plan::of(&zones, service).at(zones.pixel(x, y));
         match input {
             Input::Press { id, x, y } if self.held.is_none() => {
                 (self.over, self.held) = (None, under(x, y).map(|item| (id, item, true)));
@@ -367,7 +423,8 @@ impl Place for Page {
             Input::Hover { x, y } => (self.over, self.focus) = (under(x, y), false),
             Input::Key(Key::Back) => self.tap(shared, Item::Back),
             Input::Key(Key::Next) => {
-                let all = KEYS.map(|(item, ..)| item).into_iter().chain([Item::Back]);
+                let seats = keys(service.map(|(service, _)| service)).into_iter();
+                let all = seats.map(|(item, ..)| item).chain([Item::Back]);
                 let next = all.skip_while(|item| self.over.is_some_and(|over| over != *item)).nth(1);
                 (self.over, self.focus) = (next.filter(|_| self.over.is_some()).or(Some(KEYS[0].0)), true);
             }
@@ -392,7 +449,7 @@ impl Place for Page {
     }
 
     fn controls(&self, shared: &Shared) -> Vec<Control> {
-        let keys = Plan::of(&Zones::new(&shared.screen)).keys.into_iter();
+        let keys = Plan::of(&Zones::new(&shared.screen), shared.service).keys.into_iter();
         keys.map(|(item, place, _)| Control { name: item.name(shared), place, on: true }).collect()
     }
 
@@ -406,8 +463,8 @@ impl Place for Page {
     }
 }
 
-/// What a scene changes in the save.
-type Change = Box<dyn FnOnce(&mut Save)>;
+/// What a scene changes.
+type Change = Box<dyn FnOnce(&mut Shared)>;
 
 /// A place with another save.
 struct Shown {
@@ -419,7 +476,7 @@ struct Shown {
 impl Place for Shown {
     fn input(&mut self, shared: &mut Shared, input: Input) {
         if let Some(change) = self.change.take() {
-            change(&mut shared.save);
+            change(shared);
             shared.settle();
         }
         self.place.input(shared, input);
@@ -448,7 +505,18 @@ impl Place for Shown {
 
 /// For a scene.
 pub(crate) fn with(place: Box<dyn Place>, change: impl FnOnce(&mut Save) + 'static) -> Box<dyn Place> {
+    Box::new(Shown { place, change: Some(Box::new(|shared| change(&mut shared.save))) })
+}
+
+/// The same on a device with this.
+pub(crate) fn on(service: Service, player: Player, place: Box<dyn Place>) -> Box<dyn Place> {
+    let change = move |shared: &mut Shared| shared.service = Some((service, player));
     Box::new(Shown { place, change: Some(Box::new(change)) })
+}
+
+fn switch(service: Service, switched: bool) -> Box<dyn Place> {
+    let page = Box::new(Page { ms: f64::INFINITY, ..Page::default() });
+    on(service, Player::Own, with(page, move |save| save.settings.service = Some(switched)))
 }
 
 pub(crate) const SCENES: &[Scene] = &[
@@ -461,9 +529,14 @@ pub(crate) const SCENES: &[Scene] = &[
             rival: 3,
             language: None,
             retold: true,
+            service: None,
         };
         with(Box::new(Page::default()), move |save| save.settings = settings)
     }),
+    ("switch", || switch(Service::GameCenter, true)),
+    ("switch-off", || switch(Service::GameCenter, false)),
+    ("switch-android", || switch(Service::PlayGames, true)),
+    ("switch-android-off", || switch(Service::PlayGames, false)),
 ];
 
 #[cfg(test)]
@@ -703,13 +776,21 @@ mod tests {
     #[test]
     fn all_fits_has_air_and_room_for_a_finger() {
         words::in_each(|| {
-            for (screen, retold) in screens().flat_map(|screen| [(screen, false), (screen, true)]) {
+            let kinds = [
+                (false, None),
+                (true, None),
+                (false, Some(Service::GameCenter)),
+                (false, Some(Service::PlayGames)),
+            ];
+            for (screen, (retold, service)) in screens().flat_map(|screen| kinds.map(|kind| (screen, kind))) {
                 let mut shared = Shared::new(None);
                 shared.screen = screen;
+                shared.service = service.map(|service| (service, Player::Own));
                 shared.save.settings.retold = retold;
                 let zones = Zones::new(&shared.screen);
                 let name = format!("{} x {} in {}", screen.width, screen.height, words::spoken());
-                let places: Vec<_> = Plan::of(&zones).keys.iter().map(|(_, place, _)| *place).collect();
+                let places: Vec<_> =
+                    Plan::of(&zones, shared.service).keys.iter().map(|(_, place, _)| *place).collect();
                 for (i, &[x, y, wide, high]) in places.iter().enumerate() {
                     assert!(wide.min(high) as f32 * zones.points >= 44.0, "{name}: {places:?}");
                     let apart =

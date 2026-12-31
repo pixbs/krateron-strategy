@@ -50,6 +50,7 @@ final class PictureView: UIView {
         guard !bounds.isEmpty else { return }  // measure() wakes the game as soon as there is a size
         let seconds = min(0.1, link.timestamp - last)
         last = link.timestamp
+        game_time(Date().timeIntervalSince1970)
         if game_frame(seconds) { take() }
         let saved = read(game_save())
         if !saved.isEmpty { keep(saved) }

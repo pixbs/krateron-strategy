@@ -166,6 +166,12 @@ pub extern "C" fn away(on: bool) {
     input(Input::Away(on));
 }
 
+/// The time before each frame, seconds since 1970.
+#[unsafe(no_mangle)]
+pub extern "C" fn time(seconds: f64) {
+    with(|shell| shell.game.time(seconds));
+}
+
 /// Goes on by some seconds. True if there is a new picture.
 #[unsafe(no_mangle)]
 pub extern "C" fn frame(seconds: f64) -> bool {

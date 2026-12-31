@@ -24,7 +24,7 @@ use crate::score::Score;
 use crate::sound::Sound;
 use crate::story::{self, Page};
 use crate::words::{self, word};
-use crate::{Control, Input, Key, controls};
+use crate::{Control, Input, Key, Service, controls};
 
 /// From the edges of the receipt to what is printed.
 const EDGE: i32 = 16;
@@ -425,6 +425,25 @@ struct Brought {
     coin: bool,
 }
 
+/// Once, as soon as the first galaxy is won and nobody has tapped yet: where achievements can be kept.
+fn ring_tells(shared: &mut Shared) -> Option<Page> {
+    let (service, _) = shared.service?;
+    let is_won = shared.save.has_won_number(galaxies()[0].last());
+    let tells =
+        is_won && shared.save.settings.service.is_none() && shared.save.heard.insert("service".into());
+    tells.then(|| ring_on(service))
+}
+
+fn ring_on(service: Service) -> Page {
+    Page {
+        moment: "win".into(),
+        who: Figure::Ring,
+        mood: Mood::Calm,
+        about: None,
+        words: word!("service.ring", service = service.name()),
+    }
+}
+
 impl Ending {
     fn new(level: &Level, winner: Side, state: State) -> Self {
         let name = word!("end.name", planet = story::name(level), side = controls::whose(winner));
@@ -474,9 +493,12 @@ impl Ending {
             tells,
             coin: !shared.save.hard.contains_key(&level.id),
         };
+        let more = ring_tells(shared);
         shared.output.save = Some(shared.save.to_string());
         shared.output.sounds.push(Sound::Win);
-        Some(Self::won(&level, state, win, hard, brought))
+        let mut new = Self::won(&level, state, win, hard, brought);
+        new.says.extend(more);
+        Some(new)
     }
 
     fn won(level: &Level, state: State, win: Win, hard: bool, brought: Brought) -> Self {
@@ -1084,6 +1106,12 @@ pub(crate) const SCENES: &[Scene] = &[
         Shown::scene(|| {
             let ring = (Figure::Ring, Mood::Glad, story::line("planet.31.win.1.ring"));
             said(detunata(false, 1, Some("tower"), Vec::new()), "win", &[ring])
+        })
+    }),
+    ("feats-told", || {
+        Shown::scene(|| {
+            let says = vec![ring_on(Service::GameCenter)];
+            Ending { says, ..detunata(false, 1, Some("tower"), Vec::new()) }
         })
     }),
     ("win-bought", || {

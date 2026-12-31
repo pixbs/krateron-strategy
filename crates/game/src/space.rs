@@ -11,6 +11,8 @@ use crate::play::hud::Zones;
 const ROUND: f64 = 150.;
 /// From one rank of galaxies to the next, in pixels of a sun that is near.
 const APART: f64 = 900.;
+/// How far a planet and its ring reach over their orbit.
+const REACH: f64 = 22.;
 /// What burns in the middle of a galaxy.
 #[derive(Clone, Copy, PartialEq, Eq)]
 enum Star {
@@ -181,6 +183,16 @@ impl Space {
             new.lay_planets(galaxy);
         }
         new
+    }
+
+    /// The same between these two rows, as large as it was or smaller.
+    pub fn above(mut self, top: i32, low: i32) -> Self {
+        // A planet reaches beyond its orbit, a final one with a ring.
+        let (top, low) = (f64::from(top) + REACH, f64::from(low) - REACH);
+        self.field[1] = self.field[1].min((low - top) / 2.).max(0.);
+        self.field[0] = self.field[0].min(self.field[1] * 3.);
+        self.middle[1] = self.middle[1].min(low - self.field[1]);
+        self
     }
 
     /// Those opened later lie farther on, those opened at the same time beside each other.
