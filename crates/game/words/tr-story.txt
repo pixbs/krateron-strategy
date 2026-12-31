@@ -9,7 +9,7 @@
 #   Ring       Çember. Not "Halka": that is also "to the people", and Ring speaks of "halkımız"
 #   Hood       Kukuleta, he                 Machine    Makine
 #   Officer    Memur, the same at both counters           Lady  Hanımefendi       Commander  Komutan
-#   Galaxies   the everyday names of the rocks: Tüf, Obsidyen, Galen, Kehribar, Çakmaktaşı, Granit
+#   Galaxies   the everyday names of the rocks: Tüf, Obsidyen, Galen, Kehribar, Çakmak taşı, Granit
 #   leader     lider                        the owners who left the machines: sakinler
 #   Kukuleta says "sen" to everybody, at a counter too.
 
@@ -207,7 +207,7 @@ planet.35.win.5.officer: Doğrusunu 1. gişeden alabilirsiniz.
 planet.35.win.6.ring: Kapı açık. Sen öne geç, başka bir form daha çıkmadan.
 
 # White shell
-galaxy.flint: Çakmaktaşı
+galaxy.flint: Çakmak taşı
 galaxy.flint.loss.1.lady: Ah. Manzara.
 
 planet.52: Yeni komşu
