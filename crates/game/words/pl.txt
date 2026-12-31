@@ -460,7 +460,7 @@ end.held: {side} utrzymali {wanted} z {land} pól przez {turns} tur.
 end.held turns=few: {side} utrzymali {wanted} z {land} pól przez {turns} tury.
 end.held turns=one: {side} utrzymali {wanted} z {land} pól.
 end.last-base: Tura {turn}: oddział rangi {rank} wziął twoją ostatnią bazę.|Na nową nie zostało wolnego pola.
-end.stuck: Nikt nie mógł już zająć pola. Wtedy przegrywasz.
+end.stuck: Nikt nie mógł już zająć pola. Dlatego przegrywasz.
 advice.starved: Twoim oddziałom zabrakło energii. Policz ją, zanim coś kupisz.
 advice.base: Przeszli obok twoich oddziałów rangi 1. Trzymaj przy bazie oddział rangi 2 albo uderz wcześniej.
 advice.units: Mieli więcej oddziałów. Każdy zajmuje jedno pole na turę.

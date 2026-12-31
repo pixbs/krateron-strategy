@@ -262,7 +262,7 @@ cut.name: 땅이 끊겼다
 cut.text: 이제 땅마다 기지도 광석도 따로다. 다시 잇자.
 stuck.name: 더는 아무도 나아갈 수 없다
 stuck.text: 이번 턴이 끝나면 진다.
-stuck.open: 유닛 하나를 경계에서 물리면 계속된다.
+stuck.open: 유닛 하나를 경계에서 빼면 계속된다.
 rival.lost-base: {side}이 기지를 잃었다
 rival.lost-base-text: 잘됐다. 광석 일부를 얻었다. 상대는 새 기지를 세웠다.
 rival.cut: {side}의 땅이 둘로 끊겼다
@@ -398,7 +398,7 @@ end.more-units: 유닛을 잃지 않으면 점수가 오른다.
 end.held: {side}이 {land}칸 중 {wanted}칸을 {turns}턴 동안 지켰다.
 end.held turns=1: {side}이 {land}칸 중 {wanted}칸을 차지했다.
 end.last-base: {turn}턴째, 랭크 {rank} 유닛에게 마지막 기지를 빼앗겼다.|새 기지를 세울 빈 칸이 없었다.
-end.stuck: 더는 아무도 칸을 차지할 수 없었다. 그러면 진다.
+end.stuck: 더는 아무도 칸을 차지할 수 없었다. 그래서 졌다.
 advice.starved: 전기가 모자라 유닛의 불이 꺼졌다. 사기 전에 전기를 세어 보자.
 advice.base: 랭크 1로는 못 막았다. 기지 옆에 랭크 2를 두거나, 먼저 치자.
 advice.units: 상대 유닛이 더 많았다. 유닛마다 턴당 한 칸씩 차지한다.

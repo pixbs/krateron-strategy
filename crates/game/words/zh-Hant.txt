@@ -258,7 +258,7 @@ cut.name: 土地被切斷
 cut.text: 每一塊都有自己的基地和礦石，連起來才能一起用。
 stuck.name: 誰也無法前進
 stuck.text: 本回合結束後你就輸了。
-stuck.open: 把一支小隊撤離邊界，就能繼續。
+stuck.open: 讓一支小隊遠離對手，就能繼續。
 rival.lost-base: {side}失去基地
 rival.lost-base-text: 很好，一部分礦石是你的了。他們有了一座新基地。
 rival.cut: {side}被切成兩塊
@@ -385,7 +385,7 @@ end.more-units: 不損失小隊，分數更高。
 end.held: {side}佔領{wanted}/{land}格，守住{turns}回合。
 end.held turns=1: {side}佔領了{wanted}/{land}格。
 end.last-base: 第{turn}回合：{rank}級小隊拿下你最後一座基地。|沒有空地可建新基地了。
-end.stuck: 誰也佔不了新的格子了。這樣就算你輸。
+end.stuck: 誰也佔不了新的格子了。所以你輸了。
 advice.starved: 小隊能量不足，熄滅了。買小隊前先算好能量。
 advice.base: 他們越過了你的1級小隊。在基地旁邊留一支2級小隊，或是先下手為強。
 advice.units: 他們的小隊比較多。每支每回合都能拿下一格。

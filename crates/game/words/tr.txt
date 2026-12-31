@@ -381,7 +381,7 @@ end.more-units: Birim kaybetmezsen puan artar.
 end.held: {side}, {land} karodan {wanted} tanesini {turns} tur elinde tuttu.
 end.held turns=1: {side}, {land} karodan {wanted} tanesini elinde tuttu.
 end.last-base: {turn}. tur: {rank}. rütbe birim son üssünü aldı.|Yenisi için boş karo kalmadı.
-end.stuck: Artık kimse karo alamıyordu. O zaman kaybedersin.
+end.stuck: Artık kimse karo alamıyordu. Bu yüzden kaybettin.
 advice.starved: Birimlerin aç kaldı. Yenisini almadan önce enerjiyi say.
 advice.base: 1. rütbe birimlerini aşıp geldiler. Üssün yanında 2. rütbe bir birim tut ya da ilk sen vur.
 advice.units: Rakibin birimi daha çoktu. Her birim turda bir karo alır.

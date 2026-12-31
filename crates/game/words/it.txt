@@ -418,7 +418,7 @@ end.more-units: Senza perdere unità fai più punti.
 end.held: I {side} hanno tenuto {wanted} caselle su {land} per {turns} turni.
 end.held turns=1: I {side} hanno tenuto {wanted} caselle su {land}.
 end.last-base: Turno {turn}: il grado {rank} ha preso la tua ultima base.|Non restava una casella per un'altra.
-end.stuck: Nessuno poteva più prendere una casella. Allora perdi.
+end.stuck: Nessuno poteva più prendere una casella. Così hai perso.
 advice.starved: Alle tue unità mancava energia. Fai i conti prima di comprare.
 advice.base: Hanno superato il grado 1. Tieni un grado 2 accanto alla base, o attacca prima tu.
 advice.units: Avevano più unità. Ognuna prende una casella a turno.

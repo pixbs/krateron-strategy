@@ -260,7 +260,7 @@ cut.name: 土地が分断された
 cut.text: 分かれた土地ごとに、基地も鉱石も電力も別になる。つなぎ直そう。
 stuck.name: もう誰も進めない
 stuck.text: このターンが終わると負け。
-stuck.open: ユニットを1体、境界から離せば続く。
+stuck.open: ユニットを1体、相手から離せば続く。
 rival.lost-base: {side}が基地を失った
 rival.lost-base-text: いい知らせ。相手の鉱石の一部が手に入った。相手には新しい基地ができた。
 rival.cut: {side}の土地が分断された
@@ -389,7 +389,7 @@ end.more-units: ユニットを失わなければスコアが上がる。
 end.held: {side}が{land}マス中{wanted}マスを{turns}ターン維持した。
 end.held turns=1: {side}が{land}マス中{wanted}マスを押さえた。
 end.last-base: {turn}ターン目、ランク{rank}に最後の基地を取られた。|新しい基地を作る空き地もなかった。
-end.stuck: もう誰もマスを取れなかった。この場合は負け。
+end.stuck: もう誰もマスを取れなかった。それで負けになった。
 advice.starved: 電力が足りず、ユニットの明かりが消えた。買う前に電力を確かめよう。
 advice.base: ランク1では止められなかった。基地の隣にランク2を置くか、先に攻めよう。
 advice.units: 相手のほうがユニットが多かった。ユニットが多いほど、多くのマスを取れる。

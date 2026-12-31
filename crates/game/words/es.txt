@@ -456,7 +456,7 @@ end.more-units: No pierdas unidades y tendrás más puntos.
 end.held: {side} controlaron {wanted} de {land} casillas durante {turns} turnos.
 end.held turns=1: {side} controlaron {wanted} de {land} casillas.
 end.last-base: Turno {turn}: un rango {rank} tomó tu última base.|No quedaba casilla libre para otra.
-end.stuck: Ya nadie podía tomar una casilla. Entonces pierdes.
+end.stuck: Ya nadie podía tomar una casilla. Por eso has perdido.
 advice.starved: Tus unidades se quedaron sin energía. Mira cuánta tienes antes de comprar.
 advice.base: Pasaron por encima de tus rangos 1. Deja un rango 2 junto a la base, o ataca antes.
 advice.units: Tenían más unidades. Cada una toma una casilla por turno.
