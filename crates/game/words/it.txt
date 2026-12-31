@@ -503,7 +503,7 @@ guide.energy: Una casella vuota dà 1, i pannelli 2. Le unità mangiano 1 o 2, u
 guide.skills: Un pianeta vinto dà un'abilità per sempre. In partita la impari pagando minerale. Ognuna rende più cara la prossima.
 guide.bases: Il grado 2 prende le basi. La terra che perde la base o resta tagliata fuori ne fonda una dove non c'è un'unità. Se non può, è tutto perso, unità comprese.
 guide.towers: Una torre protegge la sua casella e le tue accanto: i gradi 1 e 2 restano fuori. Un torrione ferma tutti, ma mangia 3 di energia a turno. Senza energia non ferma nessuno.
-guide.win: Tieni terra fino al segno, di solito per 3 turni, o lascia i rivali senza base: poi vinci o continua. Perdi se ci riesce un rivale, o se resti senza base. Se nessuno può più prendere caselle, vince chi ne ha di più.
+guide.win: Tieni terra fino al segno, di solito per 3 turni, o lascia i rivali senza base: poi vinci o continua. Perdi se ci riesce un rivale, o se resti senza base. Se nessuno avanza più, vince chi ha più caselle.
 
 who.ring: Anello
 who.hood: Cappuccio

@@ -552,7 +552,7 @@ guide.energy: Une case vide en donne 1, des panneaux 2. Une unité en mange 1 ou
 guide.skills: Une planète gagnée donne une technique pour de bon. En partie, tu paies en minerai pour l’apprendre. Chacune rend la suivante plus chère.
 guide.bases: Un rang 2 peut prendre une base. Un territoire qui a perdu la sienne ou s’est fait couper en fonde une sur une case sans unité. S’il n’y en a pas, tout est perdu, les unités aussi.
 guide.towers: Un bastion garde sa case et tes cases voisines : les rangs 1 et 2 n’entrent pas. Un haut bastion arrête tout, pour 3 d’énergie par tour. Sans énergie, il n’arrête personne.
-guide.win: Tiens du terrain jusqu’au trait, le plus souvent 3 tours, ou ne laisse aucune base aux rivaux : gagne, ou joue encore. Tu perds si un rival y arrive, ou s’il ne te reste aucune base. Si plus personne ne peut prendre une case, le plus grand terrain gagne.
+guide.win: Tiens du terrain jusqu’au trait, le plus souvent 3 tours, ou ne laisse aucune base aux rivaux : gagne, ou joue encore. Tu perds si un rival y arrive, ou s’il ne te reste aucune base. Si plus personne n’avance, gagne qui a le plus de cases.
 
 # WHO SPEAKS. Ring and Hood are names, the others are what they are.
 who.ring: Anneau

@@ -547,7 +547,7 @@ In the pause, and from the map. One page for each thing: a small real scene that
 | Skills | A planet you win gives a skill for good. In a match you pay ore to learn it. Each one makes the next dearer. | The closed gate |
 | Bases | Rank 2 can take a base. Land that lost its base or was cut off founds a new one where no unit stands. Else all of it is lost, units too. | The other leader |
 | Towers | A tower guards its tile and your tiles beside it: rank 1 and 2 stay out. A high tower stops all, for 3 energy a turn. With no energy left it stops nobody. | 40 or 44, or free play |
-| Win and lose | Hold land up to the line, mostly for 3 turns, or leave no rival a base: then win or play on. You lose when a rival does it, or when no base is left to you. If nobody can take a tile any more, the most tiles win. | First steps |
+| Win and lose | Hold land up to the line, mostly for 3 turns, or leave no rival a base: then win or play on. A rival wins the same way. If nobody can go on, the most tiles win. | First steps |
 
 ## Free play
 

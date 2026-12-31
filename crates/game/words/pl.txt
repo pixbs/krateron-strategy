@@ -456,7 +456,7 @@ end.held turns=one: {side} utrzymali {wanted} z {land} pól.
 end.last-base: Tura {turn}: oddział rangi {rank} wziął twoją ostatnią bazę.|Na nową nie zostało wolnego pola.
 end.stuck side=red: Nikt nie mógł już zająć pola. Twoje pola: {own}, rywala: {theirs}.
 end.stuck: Nikt nie mógł już zająć pola. {side} mieli {theirs}, ty {own}.
-end.stuck-equal: Nikt nie mógł już zająć pola. Pól jest po równo, {theirs}: wtedy wygrywa rywal.
+end.stuck-equal: Nikt nie mógł już zająć pola. Pól było tyle samo, po {theirs}: wtedy wygrywa rywal.
 advice.starved: Twoim oddziałom zabrakło energii. Policz ją, zanim coś kupisz.
 advice.base: Przeszli obok twoich oddziałów rangi 1. Trzymaj przy bazie oddział rangi 2 albo uderz wcześniej.
 advice.units: Mieli więcej oddziałów. Każdy zajmuje jedno pole na turę.
@@ -555,7 +555,7 @@ guide.energy: Wolne pole daje 1, panele 2. Oddziały jedzą 1 albo 2, świder 3.
 guide.skills: Zdobyta planeta daje zdolność na zawsze. W grze odblokowujesz ją za rudę. Każda kolejna kosztuje więcej.
 guide.bases: Oddział rangi 2 może wziąć bazę. Ziemia bez bazy albo odcięta stawia nową tam, gdzie nie stoi oddział. Gdy nie ma gdzie, przepada cała, z oddziałami.
 guide.towers: Wieża strzeże swojego pola i twoich pól obok: oddziały rangi 1 i 2 nie wejdą. Wysoka zatrzymuje każdego za 3 energii na turę. Bez energii nie zatrzyma nikogo.
-guide.win: Trzymaj ziemię aż do znacznika na pasku, zwykle przez 3 tury, albo zabierz rywalom wszystkie bazy. Wtedy wygraj albo graj dalej. Przegrywasz, gdy zrobi to rywal albo gdy nie masz już bazy. Gdy nikt nie może już zająć pola, wygrywa ten, kto ma ich najwięcej.
+guide.win: Trzymaj ziemię aż do znacznika na pasku, zwykle przez 3 tury, albo zabierz rywalom wszystkie bazy. Wtedy wygraj albo graj dalej. Rywal wygrywa tak samo. Gdy nikt nie ruszy dalej, wygrywa ten, kto ma najwięcej pól.
 
 # WHO SPEAKS
 who.ring: Pierścień

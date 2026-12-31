@@ -544,7 +544,7 @@ guide.energy: Una casilla vacía da 1, los paneles dan 2. Una unidad come 1 o 2,
 guide.skills: Un planeta ganado da una habilidad para siempre. En la partida pagas con mineral para aprenderla. Cada una encarece la siguiente.
 guide.bases: Un rango 2 puede tomar una base. Un territorio que perdió la suya, o quedó cortado, funda otra donde no haya una unidad. Si no puede, se pierde todo, también las unidades.
 guide.towers: Una torre protege su casilla y las tuyas de al lado: los rangos 1 y 2 no entran. Una torre alta detiene a todos a cambio de 3 de energía por turno. Sin energía no detiene a nadie.
-guide.win: Llega con tu terreno hasta la marca, casi siempre 3 turnos, o deja a los rivales sin bases: gana, o sigue jugando. Pierdes si lo hace un rival, o si no te queda ninguna base. Si nadie puede tomar más casillas, gana quien tiene más.
+guide.win: Llega con tu terreno hasta la marca, casi siempre 3 turnos, o deja a los rivales sin bases: gana, o sigue jugando. Pierdes si lo hace un rival, o si no te queda ninguna base. Si nadie puede avanzar, gana quien tiene más casillas.
 
 # WHO SPEAKS. Ring and Hood are names, the others are what they are.
 who.ring: Anillo

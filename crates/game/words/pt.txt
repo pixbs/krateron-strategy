@@ -504,7 +504,7 @@ guide.energy: Uma casa vazia dá 1, painéis dão 2. Unidades comem 1 ou 2, uma 
 guide.skills: Um planeta vencido dá uma técnica para sempre. Na partida, você paga minério para aprendê-la. Cada uma encarece a próxima.
 guide.bases: A patente 2 toma bases. Terra que perdeu a base ou ficou isolada funda outra onde não há unidade. Se não der, perde-se tudo, unidades também.
 guide.towers: Uma torre protege a própria casa e as suas casas ao lado: patentes 1 e 2 não entram. Um torreão barra todas as patentes, por 3 de energia por turno. Sem energia, não barra ninguém.
-guide.win: Segure terra até a marca, quase sempre por 3 turnos, ou deixe os rivais sem base: então vença ou siga jogando. Você perde se um rival fizer isso, ou se você ficar sem base. Se ninguém pode mais tomar uma casa, vence quem tem mais.
+guide.win: Segure terra até a marca, quase sempre por 3 turnos, ou deixe os rivais sem base: então vença ou siga jogando. Você perde se um rival fizer isso, ou se você ficar sem base. Se ninguém avançar mais, vence quem tiver mais casas.
 
 who.ring: Anel
 who.hood: Capuz
