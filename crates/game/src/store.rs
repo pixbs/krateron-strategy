@@ -158,8 +158,9 @@ fn shelves(wares: &'static [Ware]) -> Vec<Shelf> {
     all
 }
 
-fn galaxy(id: &str) -> &'static str {
-    galaxies().iter().find(|galaxy| galaxy.id == id).map_or("", story::galaxy)
+/// Its name. What is none is one: `INVENTED`.
+fn galaxy(id: &'static str) -> &'static str {
+    galaxies().iter().find(|galaxy| galaxy.id == id).map_or(id, story::galaxy)
 }
 
 /// What can be tapped.
@@ -920,7 +921,10 @@ fn shown(
     change: fn(&mut Save),
 ) -> Box<dyn Place> {
     let race = race.unwrap_or(0);
-    let store = Store { race, inside: thing.is_some(), thing: thing.unwrap_or(0), ..Store::of(wares) };
+    let mut store = Store { race, inside: thing.is_some(), thing: thing.unwrap_or(0), ..Store::of(wares) };
+    for (shelf, name) in store.shelves.iter_mut().skip(galaxies().len()).zip(INVENTED) {
+        shelf.galaxy = name;
+    }
     with(Box::new(store), move |save| {
         *save = crate::map::shown(won, won).save;
         change(save);
@@ -969,6 +973,9 @@ pub(crate) const SCENES: &[Scene] = &[
     }),
     ("store-many-races", || shown(many(), 18, [Some(7), None], |save| take(save, many(), &["6-1", "6-3"]))),
 ];
+
+/// The names of the races behind Granite. No player sees them, so they are the same in every language.
+pub(crate) const INVENTED: [&str; 7] = ["Marble", "Slate", "Chalk", "Gneiss", "Jasper", "Pumice", "Schist"];
 
 #[cfg(test)]
 mod tests {

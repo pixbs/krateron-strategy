@@ -778,7 +778,7 @@ impl Place for Play {
         }
         match self.pause.input(shared, input) {
             Paused::Past => {}
-            Paused::Held => {
+            held @ (Paused::Held | Paused::Again) => {
                 if !open {
                     self.stop();
                 }
@@ -788,7 +788,7 @@ impl Place for Play {
                     self.again(shared);
                 }
                 let fresh = shared.save.playing.as_ref().is_some_and(|game| game.kept().is_empty());
-                if fresh && !self.teach.is_fresh() {
+                if held == Paused::Again || fresh && !self.teach.is_fresh() {
                     self.teach = Teach::of(shared);
                     self.talk.stop();
                 }

@@ -90,9 +90,8 @@ key.motion: 動き
 key.speed-1: 速さ1
 key.speed-2: 速さ2
 key.speed-3: 速さ3
-key.talks: 会話
-said.talks-once: 会話は1回だけ
-said.talks-every: 会話は毎回
+key.talks-once: 会話 1回だけ
+key.talks-every: 会話 毎回
 key.unhear: 聞き直す
 said.unheard: 会話がまた全部聞ける
 talks.name: 会話をすべてもう一度聞く？

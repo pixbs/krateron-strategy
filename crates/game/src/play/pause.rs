@@ -1,5 +1,7 @@
 //! The pause: the match stands still, or the map waits.
 
+use std::collections::BTreeSet;
+
 use kit::column;
 use kit::key::{self as cap, Form, Key as Cap, State as Look, Touch};
 use kit::plate::Told;
@@ -65,6 +67,8 @@ pub(crate) enum Paused {
     Past,
     /// The match stands still.
     Held,
+    /// It stands at its start, and whoever spoke begins anew.
+    Again,
     /// Out of the match.
     Go(Go),
 }
@@ -285,7 +289,10 @@ impl Pause {
                 if let (Some(level), Some(game)) = (level, &mut shared.save.playing) {
                     game.again(&level);
                 }
+                shared.save.told = Some(BTreeSet::new());
                 shared.output.save = Some(shared.save.to_string());
+                *self = Pause::default();
+                return Paused::Again;
             }
         }
         *self = Pause::default();
@@ -540,7 +547,7 @@ mod tests {
         game.send(first).unwrap();
         let left = game.state().clone();
         assert_eq!(pause.input(&mut shared, Input::Key(Key::Back)), Paused::Held);
-        assert_eq!(pause.tap(&mut shared, Item::Again), Paused::Held);
+        assert_eq!(pause.tap(&mut shared, Item::Again), Paused::Again);
         let game = shared.save.playing.as_mut().unwrap();
         assert_eq!(game.state(), &shared.levels[10].first);
         assert!(game.undo());
