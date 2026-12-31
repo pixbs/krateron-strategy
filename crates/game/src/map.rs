@@ -928,8 +928,8 @@ impl Map {
                 let (first, second) = text::broken(words, room, false);
                 [Some(first), second].into_iter().flatten().map(|row| (row.to_owned(), tone)).collect()
             };
-            // Three rows at most: closed it needs two for how it opens.
-            let whole = if gate.is_some() { SAYS } else { room };
+            // Closed it needs its rows for how it opens.
+            let whole = if gate.is_some() { room.max(NARROW) } else { room };
             let name: Vec<_> = rows(word!("key.free"), whole, if is_free_chosen { bright } else { quiet });
             let gate = gate.map_or(Vec::new(), |gate| rows(&gate, room, quiet));
             let rows = [name, gate].concat();
