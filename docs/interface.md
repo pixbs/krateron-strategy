@@ -388,7 +388,7 @@ For 1.5.0. All of it is in the game. The names are Weekly planet, Achievements, 
 **Progress from another device.** In a match nobody sees it, but for First steps on a new device.
 
 - In First steps Ring says it when the next own turn begins: [phone](interface/progress-phone.png), [desktop](interface/progress-desktop.png). `Your progress from another device is here: 9 of 21 planets are yours.` The star is Map, to the player's own map. Skip plays on. Scene `progress`.
-- On the map the plate of the galaxies says it once, until the next tap: [phone](interface/progress-map-phone.png), [desktop](interface/progress-map-desktop.png). `Your progress from another device is here. 12 of 21 planets are yours.` The map opens at the galaxies then. Who stands nearer reads it when he comes out. Scene `progress-map`.
+- On the map the plate of the galaxies says it once, until the next tap: [phone](interface/progress-map-phone.png), [desktop](interface/progress-map-desktop.png). `Your progress from another device is here. 9 of 21 planets are yours.` The map opens at the galaxies then. Who stands nearer reads it when he comes out. Scene `progress-map`.
 
 **Words stay whole**, in every language. In this order:
 
