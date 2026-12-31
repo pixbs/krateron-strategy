@@ -1,5 +1,6 @@
 //! Commands for working on the game: `cargo x <command>`.
 
+mod pictures;
 mod play;
 mod png;
 mod song;
@@ -32,6 +33,7 @@ cargo x tap <planet> [hard] <taps>    plays by hand from the terminal
 cargo x times                         milliseconds for each step of a picture
 cargo x sounds                        writes the sound files
 cargo x song <name>                   a song of the game as a file in .look, and how long it took
+cargo x pictures                      the pictures of the achievements for the stores, in .look/stores
 cargo x web                           the web build, in dist
 cargo x serve [port]                  the web build in a browser, http://localhost:8080
 cargo x scenes                        the names of all scenes";
@@ -66,6 +68,7 @@ fn main() -> ExitCode {
         ["song", name, ref rest @ ..] => song::run(name, rest),
         ["web"] => web::build(),
         ["serve", ref rest @ ..] => web::serve(rest.first().unwrap_or(&"8080")),
+        ["pictures"] => pictures::run(),
         ["scenes"] => {
             println!("{}", scenes().join("\n"));
             Ok(())

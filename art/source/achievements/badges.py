@@ -234,6 +234,13 @@ ALL = [
 ]
 
 
+# The two leaderboards: the planets of an achievement, and the key that leads to the leaderboards in the game.
+BOARDS = [
+    ("board.score", "Score", "n", lambda: planets((2, -7, -4), (3, 7, -4), (1, 0, 7)), "podium", False),
+    ("board.week", "Weekly planet", "n", lambda: planets((3, 0, 0)), "podium", False),
+]
+
+
 # ---- The sheet.
 
 def image(p):
@@ -267,12 +274,14 @@ BIG, ROUND, GAP, ACROSS = 256, 120, 24, 8
 if __name__ == "__main__":
     small, wrong = letters("letters.txt"), []
     row = 30 + BIG + 12 + ROUND + GAP
-    sheet = Image.new("RGB", (GAP + ACROSS * (BIG + GAP), GAP + math.ceil(len(ALL) / ACROSS) * row + 30), GROUND)
+    sheet = Image.new("RGB", (GAP + ACROSS * (BIG + GAP), GAP + math.ceil(len(ALL + BOARDS) / ACROSS) * row + 30), GROUND)
     (HERE / "look/badges").mkdir(parents=True, exist_ok=True)
-    for k, (key, name, face, thing, mark, over) in enumerate(ALL):
+    text = []
+    for k, (key, name, face, thing, mark, over) in enumerate(ALL + BOARDS):
         layer, ends, *how = thing()
         p, faults = compose(layer, ends, face, mark, *(how or ["out" if over else "whole"]))
         wrong += [f"{name}: {fault}" for fault in faults]
+        text.append(f"{key} {N} {N}\n" + "\n".join("".join(row) for row in p) + "\n")
         im = image(p)
         im.save(HERE / f"look/badges/{key}.png", optimize=True)
         x, y = GAP + k % ACROSS * (BIG + GAP), GAP + k // ACROSS * row
@@ -283,5 +292,7 @@ if __name__ == "__main__":
             sheet.paste(round_, (x + j * (ROUND + 16), y + 30 + BIG + 12), mask)
     word(sheet, small, "Below each: in a circle at 60 points, and grey, as before it is achieved.", GAP, sheet.height - 36, 2, "g")
     sheet.save(HERE / "look/sheet.png", optimize=True)
+    # For `cargo x pictures`, which enlarges them for the stores: it reads no PNG.
+    (HERE / "look/badges.txt").write_text("\n".join(text))
     if wrong:
         sys.exit("Cut where it should not be:\n" + "\n".join(wrong))

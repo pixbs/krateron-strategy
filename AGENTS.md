@@ -86,6 +86,7 @@ Where text and picture disagree, the picture wins.
 | `cargo x play <galaxy\|planet>` | bots play it, normal and hard: what passes, what fails and by how much, `par`. Under a minute on 3 threads; `THREADS=8` before it for more. A number behind it: so many matches, however long. No word: all planets whose file says `checked` |
 | `cargo x tap <planet> [hard] "x,y ..."` | plays by hand: the picture after these taps and a log of them, in `.look` |
 | `cargo x song <name>` | a song of the game as a file in `.look`, and how long it took. `art/source/music/compare.py` holds it against the approved one |
+| `cargo x pictures` | the pictures of the achievements, the leaderboards and the week for the stores, in `.look/stores`. How they look: `art/source/achievements/README.md` |
 | `cargo x web`, `cargo x serve` | the web build, and the web build in a browser. On Windows stop `serve` before the next `cargo x` |
 
 ## The style in five lines
