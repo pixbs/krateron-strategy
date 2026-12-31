@@ -832,6 +832,17 @@ impl Place for Play {
                 }
                 return self.hand(shared, Some(at));
             }
+            // He says how the planet is turned: who does it at once has understood.
+            if let Some(press) = self.talk.is_shown(&zones, input)
+                && let Some(speech) = self.talk.leave()
+            {
+                self.changed = true;
+                self.talk.stay();
+                self.heard(shared, speech);
+                self.turn(&zones, press);
+                self.turn(&zones, input);
+                return self.teach.dragged(&mut shared.save.heard);
+            }
             let said = self.talk.input(shared, &zones, input);
             if let Some(stage) = &mut self.stage {
                 self.talk.look(stage, &zones);

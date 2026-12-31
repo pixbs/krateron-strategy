@@ -271,6 +271,13 @@ pub(crate) struct Teach {
     passed: bool,
 }
 
+impl Speech {
+    /// Whether the player reads in it how the planet is turned.
+    pub fn tells_how(&self) -> bool {
+        self.keys.iter().any(|key| key == Moment::Claim.word())
+    }
+}
+
 impl Teach {
     /// For the match in `Shared::save`, which may have begun long ago.
     pub fn of(shared: &Shared) -> Self {
@@ -382,13 +389,12 @@ impl Teach {
         let Some(game) = &shared.save.playing else { return };
         let turn = Spoke::Turn(game.state().turn);
         self.spoke = Some(if game.kept().is_empty() { Spoke::Start } else { turn });
+        self.drags = speech.tells_how() && !shared.save.heard.contains(DRAGGED);
         // The turns that are left are no help later: `hold` leaves that to the plate.
         let lasts = |say: &Page| say.who.is_guide() && say.moment != Moment::Hold.word();
         if let Some(say) = speech.pages.into_iter().rfind(lasts) {
             self.line = say.words;
         }
-        let how = speech.keys.iter().any(|key| key == Moment::Claim.word());
-        self.drags = how && !shared.save.heard.contains(DRAGGED);
         shared.save.said = Some((words::spoken().into(), speech.keys.clone()));
         if let Some(told) = &mut shared.save.told {
             told.extend(speech.keys.iter().cloned());
@@ -851,6 +857,26 @@ mod tests {
         let mut teach = Teach { line: "Drag".into(), drags: true, shown: true, ..Teach::default() };
         teach.dragged(&mut BTreeSet::new());
         assert_eq!(teach.says(false), None);
+    }
+
+    #[test]
+    fn who_drags_while_he_says_how_turns_the_planet() {
+        let mut seat = Seat::new(Play::start(31, false), None, None);
+        seat.go_on();
+        let view = |seat: &Seat| seat.play.stage.as_ref().unwrap().heads();
+        seat.claim();
+        // The first tap only ends the writing.
+        (0..2).for_each(|_| seat.press("Go on"));
+        assert_eq!(seat.words(), words("claim").get(1).cloned());
+        let (before, y) = (view(&seat), 700.0);
+        seat.play.input(&mut seat.shared, Input::Press { id: 1, x: 500.0, y });
+        for x in [495.0, 470.0, 400.0, 300.0] {
+            seat.play.input(&mut seat.shared, Input::Move { id: 1, x, y });
+        }
+        seat.play.input(&mut seat.shared, Input::Release { id: 1, x: 300.0, y });
+        seat.pass(1.0);
+        assert!(seat.words().is_none() && view(&seat) != before);
+        assert!(seat.shared.save.heard.contains(DRAGGED));
     }
 
     const HEARD: &str = "heard start31 claim ore rival warn energy dark base skill founds poor\n";

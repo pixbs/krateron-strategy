@@ -185,6 +185,21 @@ impl Talk {
         self.down.is_some_and(|(down, left, top)| down == id && (x - left).hypot(y - top) < 24.0)
     }
 
+    /// Where the finger came down that drags the planet beside him now, while he says how that is done.
+    pub fn is_shown(&self, zones: &Zones, input: Input) -> Option<Input> {
+        let (Input::Move { id, x, y }, Some((down, left, top))) = (input, self.down) else { return None };
+        let speech = self.speech.as_ref().filter(|speech| self.page + 1 == speech.pages.len())?;
+        let tells = self.page > 0 && speech.tells_how();
+        let is_far = down == id && (x - left).hypot(y - top) >= 24.0;
+        let beside = self.is_beside(zones, Input::Release { id, x: left, y: top });
+        (tells && is_far && beside).then_some(Input::Press { id, x: left, y: top })
+    }
+
+    /// The planet stays where the player turns it.
+    pub fn stay(&mut self) {
+        self.from = None;
+    }
+
     /// He goes before all is said.
     pub fn leave(&mut self) -> Option<Speech> {
         self.speech.take()
