@@ -22,6 +22,8 @@ targets:
         buildPhase: resources
       - path: ../../LICENSE-LETTERS
         buildPhase: resources
+      - path: ../../crates/game/achievements.txt # Game Center wants percent: how many steps each one has
+        buildPhase: resources
     info:
       path: Info.plist # not in build: xcodebuild keeps one of its own there
       properties:
