@@ -292,11 +292,11 @@ planet.44.win.2.ring: Sekarang Anda tahu tembok berikutnya harus di mana.
 planet.44.win.3.commander: Pekerjaan untuk seratus tahun lagi. Terima kasih.
 
 planet.41: Jantung benteng
-planet.41.card: Menara tinggi makan energi.|Panel di luar memberinya makan.
+planet.41.card: Menara tinggi makan energi.|Panel dan lahan memberinya makan.
 planet.41.start.1.commander: Jantung benteng. Belum pernah ada yang berdiri di dalamnya.
 planet.41.start.2.commander: Sudah cukup istirahat? Tidurnya nyenyak? Saya ingin pertarungan yang adil.
 planet.41.start.3.ring: Maksudnya kamu. Kurasa kamu sudah siap.
-planet.41.start.4.ring: Menara tinggi menahan unit semua pangkat dan makan 3 energi. Tanpa panel, padam.
+planet.41.start.4.ring: Selama punya energi, menara tinggi menahan unit semua pangkat. Energinya dari panel dan lahan. Rebut keduanya.
 planet.41.win.1.commander: Anda sudah di dalam. Ini hari terbaik dalam seratus tahun.
 planet.41.win.2.commander: Saya punya beberapa pertanyaan. Ini halaman satu dari sembilan puluh.
 planet.41.win.3.hood: Lari.

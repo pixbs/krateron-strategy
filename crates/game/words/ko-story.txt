@@ -294,11 +294,11 @@ planet.44.win.2.ring: 다음 성벽은 어디에 쌓으셔야 할지 아시겠�
 planet.44.win.3.commander: 백 년 치 일이 또 생겼습니다. 감사합니다.
 
 planet.41: 심장부
-planet.41.card: 높은 탑은 전기를 먹는다.|바깥 패널이 먹여 살린다.
+planet.41.card: 높은 탑은 전기를 먹는다.|패널과 땅이 먹여 살린다.
 planet.41.start.1.commander: 요새의 심장부입니다. 아직 아무도 저 안에 선 적이 없습니다.
 planet.41.start.2.commander: 푹 쉬셨습니까? 잠은 잘 주무셨습니까? 공정하게 겨루고 싶습니다.
 planet.41.start.3.ring: 그쪽한테 묻는 거예요. 내가 보기엔 준비된 것 같아요.
-planet.41.start.4.ring: 높은 탑은 모든 랭크를 막지만 전기 3을 먹어요. 패널이 없으면 꺼져요.
+planet.41.start.4.ring: 높은 탑은 전기가 있는 동안 모든 랭크를 막아요. 전기는 패널과 땅에서 나와요. 둘 다 차지하세요.
 planet.41.win.1.commander: 들어오셨군요. 백 년 만에 가장 좋은 날입니다.
 planet.41.win.2.commander: 몇 가지 여쭙겠습니다. 전부 아흔 장인데, 이게 첫 장입니다.
 planet.41.win.3.hood: 도망가자.

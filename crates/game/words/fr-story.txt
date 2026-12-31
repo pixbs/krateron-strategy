@@ -280,11 +280,11 @@ planet.44.win.2.ring: Maintenant, vous savez où mettre le prochain.
 planet.44.win.3.commander: Du travail pour cent ans de plus. Merci.
 
 planet.41: Le cœur
-planet.41.card: Les hauts bastions ont faim.|Les panneaux dehors les nourrissent.
+planet.41.card: Les hauts bastions ont faim.|Panneaux et terrain les nourrissent.
 planet.41.start.1.commander: Le cœur de la forteresse. Personne n’y a jamais mis les pieds.
 planet.41.start.2.commander: Vous êtes en forme ? Vous avez bien dormi ? Je tiens à ce que ce soit équitable.
 planet.41.start.3.ring: C’est à toi qu’il parle. Je pense que tu es à la hauteur.
-planet.41.start.4.ring: Un haut bastion arrête tous les rangs, mais mange 3 d’énergie. Sans les panneaux, il s’éteint.
+planet.41.start.4.ring: Un haut bastion arrête tous les rangs tant qu’il a de l’énergie. Panneaux et terrain en donnent. Prends les deux.
 planet.41.win.1.commander: Vous y êtes. En cent ans, c’est mon plus beau jour.
 planet.41.win.2.commander: J’ai quelques questions. Voici la page un sur quatre-vingt-dix.
 planet.41.win.3.hood: Cours.

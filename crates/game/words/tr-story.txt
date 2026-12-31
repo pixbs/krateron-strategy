@@ -292,11 +292,11 @@ planet.44.win.2.ring: Sıradakini nereye öreceğinizi artık biliyorsunuz.
 planet.44.win.3.commander: Yüz yıllık iş daha çıktı. Teşekkür ederim.
 
 planet.41: Kalenin kalbi
-planet.41.card: Yüksek kuleler enerji yer.|Onları dışarıdaki panel besler.
+planet.41.card: Yüksek kuleler enerji yer.|Onları panel ve toprak besler.
 planet.41.start.1.commander: Kalenin kalbi. Buraya hiç kimse ayak basmadı.
 planet.41.start.2.commander: Dinlendiniz mi? İyi uyudunuz mu? Adil bir dövüş olsun istiyorum.
 planet.41.start.3.ring: Sana soruyor. Bence hazırsın.
-planet.41.start.4.ring: Yüksek kule bütün rütbeleri durdurur ama 3 enerji yer. Paneller olmadan söner.
+planet.41.start.4.ring: Yüksek kule, enerjisi varken bütün rütbeleri durdurur. Enerjiyi panel ve toprak verir. İkisini de al.
 planet.41.win.1.commander: İçeridesiniz. Bu, yüz yılın en güzel günü.
 planet.41.win.2.commander: Birkaç sorum var. Bu, doksan sayfanın ilki.
 planet.41.win.3.hood: Kaçalım.

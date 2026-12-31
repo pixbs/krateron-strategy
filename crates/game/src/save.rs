@@ -331,9 +331,10 @@ impl Save {
             terms.scenery = scenery(&level);
         }
         // With `rules 10` no unit stands on its own base, and land that is cut off needs room for one. Rivals play by
-        // it, and what they do is not in the text. With `rules 11` a new unit goes onto land of a rival. With `rules 12`
-        // some planets begin with another map.
-        let lines = if rules < 11 || rules < 12 && REDRAWN.contains(&id) { &[] } else { lines };
+        // it, and what they do is not in the text. With `rules 11` a new unit goes onto land of a rival. Some planets
+        // have had another map since.
+        let is_redrawn = REDRAWN.iter().any(|(planet, since)| *planet == id && rules < *since);
+        let lines = if rules < 11 || is_redrawn { &[] } else { lines };
         let game = replay(Match::with(&level, terms), lines);
         *(if key == "match" { &mut self.playing } else { &mut self.aside }) = game;
     }
@@ -553,8 +554,9 @@ const EIGHT: [(usize, &[(u32, &str)]); 8] = [
     (13, &[(46, "end")]),
 ];
 
-/// The planets whose map is another one since `rules 12`: no unit begins on spires or outside its land.
-const REDRAWN: [u32; 4] = [32, 33, 35, 43];
+/// The planets whose map is another one, and since which `rules`: no unit begins on spires or outside its land, and all
+/// panels of The heart lie near Red.
+const REDRAWN: [(u32, u32); 5] = [(32, 12), (33, 12), (35, 12), (43, 12), (41, 13)];
 
 /// A skill of the time before the line `rules`. No level has it any more.
 const GUARD: &str = " guard";
@@ -656,7 +658,7 @@ impl Save {
     }
 
     fn write_progress(&self, f: &mut String) -> fmt::Result {
-        writeln!(f, "rules 12\nmap 2")?;
+        writeln!(f, "rules 13\nmap 2")?;
         for (key, times) in [("round", self.round), ("forgot", self.forgot)] {
             if times > 0 {
                 writeln!(f, "{key} {times}")?;
@@ -1043,9 +1045,11 @@ mod tests {
             assert!(game.terms().hard && game.terms().found == Some(vec![Skill::Rank2]), "{}", planet.id);
             assert_eq!(game.scenery(), scenery(planet), "{}", planet.id);
             assert_eq!((old.best[&31], old.hard[&31], old.found()), (90, 80, vec![Skill::Rank2]));
-            let same = usize::from(!REDRAWN.contains(&planet.id));
-            assert_eq!(read(11, planet.id).playing.unwrap().kept().len(), same, "{}", planet.id);
-            assert_eq!(read(12, planet.id).playing.unwrap().kept().len(), 1, "{}", planet.id);
+            let since = REDRAWN.iter().find(|(id, _)| *id == planet.id).map_or(11, |(_, since)| *since);
+            for rules in 11..=13 {
+                let kept = read(rules, planet.id).playing.unwrap().kept().len();
+                assert_eq!(kept, usize::from(rules >= since), "{} by rules {rules}", planet.id);
+            }
         }
     }
 
