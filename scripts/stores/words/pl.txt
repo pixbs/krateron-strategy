@@ -1,23 +1,23 @@
 first.name: Pierwsze światło
 first.text: Zdobądź planetę
 skill.name: Szybki kurs
-skill.text: Poznaj zdolność w trakcie gry
+skill.text: Odblokuj zdolność w trakcie gry
 base.name: Otwarte drzwi
 base.text: Weź bazę
 whole.name: Wszyscy obecni
 whole.text: Zdobądź planetę bez straty oddziału
 tuff.name: Znowu razem
-tuff.text: Zdobądź Tuff
+tuff.text: Zdobądź Tuf
 obsidian.name: Przysługa dla Kaptura
-obsidian.text: Zdobądź Obsidian
+obsidian.text: Zdobądź Obsydian
 galena.name: Wyłączone
 galena.text: Zdobądź Galena
 amber.name: Kolejka się ruszyła
-amber.text: Zdobądź Amber
+amber.text: Zdobądź Bursztyn
 flint.name: Dobrzy sąsiedzi
-flint.text: Zdobądź Flint
+flint.text: Zdobądź Krzemień
 granite.name: Mury sprawdzone
-granite.text: Zdobądź Granite
+granite.text: Zdobądź Granit
 planets21.name: Dwadzieścia jeden
 planets21.text: Zdobądź 21 planet
 hard1.name: Jeszcze raz
@@ -47,17 +47,17 @@ late.text: Rywalowi wystarczało już ziemi. I tak wygraj
 moved.name: Przeprowadzka
 moved.text: Wygraj po utracie bazy
 learn5.name: Wszystko w lot
-learn5.text: Poznaj 5 zdolności w jednej grze
-spires50.name: Licz skały
-spires50.text: Skrusz 50 skał
+learn5.text: Odblokuj 5 zdolności w jednej grze
+spires50.name: Licz iglice
+spires50.text: Skrusz 50 iglic
 free1.name: Nowe tereny
 free1.text: Zdobądź planetę w wolnej grze
 free10.name: Daleko od domu
 free10.text: Zdobądź 10 planet w wolnej grze
 rivals3.name: Trzech na jednego
 rivals3.text: Wygraj w wolnej grze z trzema rywalami
-sharp3.name: Silne towarzystwo
-sharp3.text: Wygraj w wolnej grze przy sile 3
+sharp3.name: Sprytne towarzystwo
+sharp3.text: Wygraj w wolnej grze przy sprycie 3
 week1.name: W tym tygodniu
 week1.text: Zdobądź planetę tygodnia
 week5.name: Jak co tydzień

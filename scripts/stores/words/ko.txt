@@ -21,11 +21,11 @@ granite.text: 화강암에서 이긴다
 planets21.name: 스물하나
 planets21.text: 별 21곳에서 이긴다
 hard1.name: 한 번 더
-hard1.text: 어렵게 난이도로 별 1곳에서 이긴다
+hard1.text: 어려움으로 별 1곳에서 이긴다
 hard10.name: 더 날카롭게
-hard10.text: 어렵게 난이도로 별 10곳에서 이긴다
+hard10.text: 어려움으로 별 10곳에서 이긴다
 hard21.name: 가장 날카롭게
-hard21.text: 어렵게 난이도로 별 21곳에서 이긴다
+hard21.text: 어려움으로 별 21곳에서 이긴다
 full1.name: 더할 나위 없이
 full1.text: 별 1곳에서 100점을 받는다
 full10.name: 백발백중
@@ -48,23 +48,23 @@ moved.name: 이사
 moved.text: 기지를 빼앗긴 뒤에 이긴다
 learn5.name: 하나를 들으면 열
 learn5.text: 한 경기에서 기술 5개를 배운다
-spires50.name: 바위나 세어 보기
-spires50.text: 바위 50개를 치운다
+spires50.name: 뾰족바위나 세어 보기
+spires50.text: 뾰족바위 50개를 치운다
 free1.name: 새로운 땅
-free1.text: 자유 게임 별에서 이긴다
+free1.text: 자유 대전 별에서 이긴다
 free10.name: 집에서 멀리
-free10.text: 자유 게임 별 10곳에서 이긴다
+free10.text: 자유 대전 별 10곳에서 이긴다
 rivals3.name: 3대 1
-rivals3.text: 자유 게임에서 상대 셋을 이긴다
+rivals3.text: 자유 대전에서 상대 셋을 이긴다
 sharp3.name: 만만찮은 상대
-sharp3.text: 자유 게임에서 실력 3을 이긴다
+sharp3.text: 자유 대전에서 똑똑함 3을 이긴다
 week1.name: 이번 주
 week1.text: 이번 주의 별에서 이긴다
 week5.name: 단골
 week5.text: 이번 주의 별에서 5주 이긴다
 
 board.score.name: 점수
-board.score.text: 모든 별의 최고 점수 합계. 보통과 어렵게 모두
+board.score.text: 모든 별의 최고 점수 합계. 보통과 어려움 모두
 board.week.name: 이번 주의 별
 board.week.text: 이번 주 최고 기록. 턴과 손실이 적을수록 점수가 높다
 challenge.week.name: 이번 주의 별

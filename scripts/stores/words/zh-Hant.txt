@@ -57,7 +57,7 @@ free10.text: 在自由模式裡攻下10顆星球
 rivals3.name: 以一敵三
 rivals3.text: 在自由模式裡戰勝三個對手
 sharp3.name: 棋逢對手
-sharp3.text: 在自由模式裡以強度3獲勝
+sharp3.text: 在自由模式裡以智力3獲勝
 week1.name: 就在本週
 week1.text: 攻下本週星球
 week5.name: 常客

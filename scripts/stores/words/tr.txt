@@ -7,17 +7,17 @@ base.text: Bir üs al
 whole.name: Herkes burada
 whole.text: Hiç birim yitirmeden bir gezegen kazan
 tuff.name: Yeniden bir arada
-tuff.text: Tuff galaksisini kazan
+tuff.text: Tüf galaksisini kazan
 obsidian.name: Kukuleta için bir iyilik
-obsidian.text: Obsidian galaksisini kazan
+obsidian.text: Obsidyen galaksisini kazan
 galena.name: Kapatıldı
-galena.text: Galena galaksisini kazan
+galena.text: Galen galaksisini kazan
 amber.name: Sıradaki gelsin
-amber.text: Amber galaksisini kazan
+amber.text: Kehribar galaksisini kazan
 flint.name: İyi komşular
-flint.text: Flint galaksisini kazan
+flint.text: Sileks galaksisini kazan
 granite.name: Duvarlar denendi
-granite.text: Granite galaksisini kazan
+granite.text: Granit galaksisini kazan
 planets21.name: Yirmi bir
 planets21.text: 21 gezegen kazan
 hard1.name: Bir daha
@@ -48,8 +48,8 @@ moved.name: Taşındık
 moved.text: Üssünü yitirdikten sonra kazan
 learn5.name: Çabuk kapıyor
 learn5.text: Bir maçta 5 beceri öğren
-spires50.name: Dikitleri say
-spires50.text: 50 dikit temizle
+spires50.name: Sivri kayaları say
+spires50.text: 50 sivri kaya temizle
 free1.name: Yeni topraklar
 free1.text: Serbest oyunda bir gezegen kazan
 free10.name: Evden uzakta
@@ -57,7 +57,7 @@ free10.text: Serbest oyunda 10 gezegen kazan
 rivals3.name: Üçe karşı bir
 rivals3.text: Serbest oyunda üç rakibe karşı kazan
 sharp3.name: Çetin cevizler
-sharp3.text: Serbest oyunda Çetinlik 3 ile kazan
+sharp3.text: Serbest oyunda Kurnazlık 3 ile kazan
 week1.name: Bu hafta
 week1.text: Haftanın gezegenini kazan
 week5.name: Müdavim

@@ -8,7 +8,7 @@ whole.name: 全員無事
 whole.text: ユニットを失わずに星で勝つ
 tuff.name: ふたたびひとつに
 tuff.text: 凝灰岩で勝つ
-obsidian.name: フードの頼み
+obsidian.name: ずきんの頼み
 obsidian.text: 黒曜石で勝つ
 galena.name: 電源オフ
 galena.text: 方鉛鉱で勝つ
@@ -21,11 +21,11 @@ granite.text: 花崗岩で勝つ
 planets21.name: 二十一
 planets21.text: 21の星で勝つ
 hard1.name: もう一度
-hard1.text: ハードで星に勝つ
+hard1.text: 難しいほうで星に勝つ
 hard10.name: もっと鋭く
-hard10.text: ハードで10の星に勝つ
+hard10.text: 難しいほうで10の星に勝つ
 hard21.name: いちばん鋭く
-hard21.text: ハードで21の星に勝つ
+hard21.text: 難しいほうで21の星に勝つ
 full1.name: 文句なし
 full1.text: ひとつの星でスコア100を取る
 full10.name: 満点続き
@@ -48,8 +48,8 @@ moved.name: 引っ越し
 moved.text: 基地を取られたあとで勝つ
 learn5.name: のみこみが早い
 learn5.text: 1試合でスキルを5つ習得する
-spires50.name: 岩の数でも数えて
-spires50.text: 岩を50個片づける
+spires50.name: とがった岩でも数えて
+spires50.text: とがった岩を50個壊す
 free1.name: 新天地
 free1.text: 自由対戦の星で勝つ
 free10.name: 故郷は遠く
@@ -57,14 +57,14 @@ free10.text: 自由対戦の10の星で勝つ
 rivals3.name: 三対一
 rivals3.text: 自由対戦で3人の敵に勝つ
 sharp3.name: 手ごわい面々
-sharp3.text: 自由対戦で強さ3に勝つ
+sharp3.text: 自由対戦で賢さ3に勝つ
 week1.name: 今週の一勝
 week1.text: 今週の星で勝つ
 week5.name: 常連
 week5.text: 今週の星で5週勝つ
 
 board.score.name: スコア
-board.score.text: すべての星のベストスコアの合計。ノーマルもハードも
+board.score.text: すべての星のベストスコアの合計。ノーマルも難しいほうも
 board.week.name: 今週の星
 board.week.text: 今週いちばんの結果。ターンも損失も少ないほど高スコア
 challenge.week.name: 今週の星

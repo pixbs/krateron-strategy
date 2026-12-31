@@ -7,17 +7,17 @@ base.text: Rebut satu markas
 whole.name: Semua hadir
 whole.text: Menangkan planet tanpa kehilangan unit
 tuff.name: Bersatu lagi
-tuff.text: Menangkan Tuff
+tuff.text: Menangkan Tuf
 obsidian.name: Bantuan untuk Tudung
 obsidian.text: Menangkan Obsidian
 galena.name: Dimatikan
 galena.text: Menangkan Galena
 amber.name: Nomor berikutnya
-amber.text: Menangkan Amber
+amber.text: Menangkan Ambar
 flint.name: Tetangga baik
-flint.text: Menangkan Flint
+flint.text: Menangkan Batu api
 granite.name: Tembok teruji
-granite.text: Menangkan Granite
+granite.text: Menangkan Granit
 planets21.name: Dua puluh satu
 planets21.text: Menangkan 21 planet
 hard1.name: Sekali lagi
@@ -48,8 +48,8 @@ moved.name: Pindah rumah
 moved.text: Menang setelah markasmu direbut
 learn5.name: Cepat paham
 learn5.text: Pelajari 5 keahlian dalam satu laga
-spires50.name: Hitung cadas
-spires50.text: Bersihkan 50 cadas
+spires50.name: Hitung karang
+spires50.text: Bongkar 50 karang
 free1.name: Lahan baru
 free1.text: Menangkan satu planet di main bebas
 free10.name: Jauh dari rumah

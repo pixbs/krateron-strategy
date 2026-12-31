@@ -11,11 +11,11 @@ tuff.text: Пройди Туф
 obsidian.name: Услуга для Капюшона
 obsidian.text: Пройди Обсидиан
 galena.name: Выключено
-galena.text: Пройди Галену
+galena.text: Пройди Галенит
 amber.name: Ваша очередь
-amber.text: Пройди Амбер
+amber.text: Пройди Янтарь
 flint.name: Добрые соседи
-flint.text: Пройди Флинт
+flint.text: Пройди Кремень
 granite.name: Стены проверены
 granite.text: Пройди Гранит
 planets21.name: Двадцать одна
@@ -48,16 +48,16 @@ moved.name: Переезд
 moved.text: Победи после потери базы
 learn5.name: Всё на лету
 learn5.text: Изучи 5 навыков за одну партию
-spires50.name: Считай скалы
-spires50.text: Снеси 50 скал
+spires50.name: Считай шпили
+spires50.text: Снеси 50 шпилей
 free1.name: Новые края
-free1.text: Пройди планету в своей игре
+free1.text: Пройди планету в свободной игре
 free10.name: Далеко от дома
-free10.text: Пройди 10 планет в своей игре
+free10.text: Пройди 10 планет в свободной игре
 rivals3.name: Трое на одного
-rivals3.text: Победи в своей игре трёх соперников
-sharp3.name: Сильная компания
-sharp3.text: Победи в своей игре при силе 3
+rivals3.text: Победи в свободной игре трёх соперников
+sharp3.name: Хитрая компания
+sharp3.text: Победи в свободной игре при хитрости 3
 week1.name: На этой неделе
 week1.text: Пройди планету недели
 week5.name: Уже традиция
