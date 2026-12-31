@@ -9,7 +9,7 @@
 #   high      висока вежа             turn      хід
 #   spires    шпилі. Clear: знести    tile      клітинка
 #   unit      загін                   realm     земля
-#   rank      ранг                    rival     суперник
+#   rank      ранг. A unit of it: загін рангу 2, never "ранг 2" that acts     rival     суперник
 #   goes dark    гасне                learn     вивчити
 #   win a match  виграти, перемога    win a planet   здобути
 #   raise a unit підвищити            raise a tower  надбудувати

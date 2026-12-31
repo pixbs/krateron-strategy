@@ -2,7 +2,7 @@
 #
 # The words for things, one for each:
 #   base            baza                 unit            oddział. Three figures on a tile
-#   panels          panele               rank            ranga. „Ranga 2” is also the unit that has it
+#   panels          panele               rank            ranga. A unit of it: oddział rangi 2
 #   drill           świder               ore             ruda
 #   tower           wieża                energy          energia
 #   high tower      wysoka wieża         skill           zdolność. Learn: odblokować

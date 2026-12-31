@@ -12,6 +12,7 @@
 #
 # The player is "sen". Officers, the lady and the commander say "siz", and are called so.
 # A rank is written as a number with a full stop: the ending then follows "rütbe", never the number.
+# A unit of a rank is "2. rütbe birim": a rank alone never acts.
 # A colour stands as it is, "mavi üs" or "Mavi, 2. rütbeyle": no ending has to follow its sound.
 # A counted word has one form in Turkish: "1 birim", "3 birim". The game never makes a capital out of a small letter,
 # so "i" and "ı" stand here as they are seen.

@@ -2,7 +2,7 @@
 #
 # The words for things, one for each:
 #   base            база                 unit            отряд. Three figures on a tile
-#   panels          панели               rank            ранг. «Ранг 2» is also the unit that has it
+#   panels          панели               rank            ранг. A unit of it: отряд ранга 2
 #   drill           бур                  ore             руда
 #   tower           башня                energy          энергия
 #   high tower      высокая башня        skill           навык. Learn: изучить
