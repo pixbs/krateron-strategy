@@ -142,7 +142,7 @@ anew.skills: {skills}項技能
 anew.bought: {things}件商店物品
 anew.match: {planet}上的這一局
 anew.all: 所有裝置都會如此。成就會保留。
-anew.only: 只有這台裝置如此。
+anew.only: 只在這台裝置上。
 anew.hold: 按住3秒
 anew.then: 一切都會回到第一次打開時的樣子。無法復原。
 anew.sure: 確定嗎？

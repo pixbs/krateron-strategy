@@ -148,7 +148,7 @@ anew.skills: スキル{skills}個
 anew.bought: ストアで買った物{things}個
 anew.match: {planet}での試合
 anew.all: すべてのデバイスで消える。実績は残る。
-anew.only: このデバイスだけで消える。
+anew.only: このデバイスからだけ消える。
 anew.hold: 3秒間長押し
 anew.then: すべてが最初の状態に戻る。取り消せない。
 anew.sure: 本当に初期化する？

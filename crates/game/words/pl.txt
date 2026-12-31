@@ -94,8 +94,8 @@ service.new-text: Pierwsze dotknięcie łączy. W opcjach można to wyłączyć.
 service.other: Zalogowany jest ktoś inny
 service.other-text: Te postępy do niego nie należą.
 service.ring: {service} może przechować twoje osiągnięcia. Przycisk jest w pauzie mapy.
-progress.map: Są już twoje postępy z innego urządzenia. Twoje planety: {won} z {all}.
-progress.ring: Są już twoje postępy z innego urządzenia. Twoje planety: {won} z {all}.
+progress.map: Dotarły twoje postępy z innego urządzenia. Twoje planety: {won} z {all}.
+progress.ring: Dotarły twoje postępy z innego urządzenia. Twoje planety: {won} z {all}.
 progress.line: Planety: {won} z {all}
 key.sound: Dźwięk
 key.music: Muzyka

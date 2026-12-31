@@ -147,7 +147,7 @@ anew.skills: {skills} habilidades
 anew.bought things=one: {things} compra en la tienda
 anew.bought: {things} compras en la tienda
 anew.match: la partida en {planet}
-anew.all: En todos tus dispositivos. Los logros se quedan.
+anew.all: En todos tus dispositivos. Los logros se conservan.
 anew.only: Solo en este dispositivo.
 anew.hold: Mantén pulsado 3 segundos
 anew.then: Todo vuelve a estar como al principio. No se puede deshacer.
