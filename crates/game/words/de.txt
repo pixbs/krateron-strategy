@@ -113,7 +113,7 @@ key.privacy: Daten
 pause.privacy: Datenschutzerklärung
 key.settings: Optionen
 settings.picture: Ton und Bild
-settings.words: Worte
+settings.words: Text
 settings.about: Über
 settings.game: Spiel
 key.anew: Neu beginnen
@@ -417,9 +417,9 @@ store.units: Einheiten
 store.buildings: Gebäude
 store.planet: Planet
 store.buy: Kaufen
-store.use: Benutzen
-store.in-use: In Benutzung
-store.yours: Im Besitz
+store.use: Wählen
+store.in-use: Gewählt
+store.yours: Gehört dir
 store.short coins=one: {coins} Münze fehlt
 store.short: {coins} Münzen fehlen
 store.price coins=one: {coins} Münze
