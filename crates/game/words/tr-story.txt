@@ -31,7 +31,7 @@ planet.31.win.2.ring: Kaldı iki. Geldiğimizi artık biliyorlar.
 
 planet.32: Kapalı kapı
 planet.32.card: Onların matkabı kapıyı kapamış.|Paneller buzun altında uyuyor.
-planet.32.start.1.ring: Tek çıkışını onların matkabı kapatıyor. 1. rütbe onu alamaz. 2. rütbe alır.
+planet.32.start.1.ring: Tek çıkışını onların matkabı kapatıyor. 1. rütbe birim onu alamaz. 2. rütbe alır.
 planet.32.start.2.ring: Cevherle 2. rütbeyi öğren, birim yükselt. Beceri bu gezegende kalır.
 planet.32.start.3.ring: Birimler enerji yer, enerjiyi toprak verir. İki birimini de yükseltirsen birinin ışığı söner.
 planet.32.skill.1.ring: Bir beceriye yetecek cevherin var. Beceriler tuşuna bas.
@@ -47,7 +47,7 @@ planet.32.win.2.ring: Onların birimlerinden birkaçı bize geçti. Bu kavgadan 
 
 planet.33: Öteki lider
 planet.33.card: Liderlerinin üssü burada.|Onu al, yoksa seninki gider.
-planet.33.start.1.ring: Liderlerinin ana üssü burada. 2. rütbe üslere girer. Onlarınki de seninkine.
+planet.33.start.1.ring: Liderlerinin ana üssü burada. 2. rütbe birim üslere girer. Onlarınki de seninkine.
 planet.33.start.2.ring: 2. rütbeyi burada da öğren, bir birimi yükselt ve onların üssünü önce sen al.
 planet.33.start.3.ring: Matkap 3 enerjiyi 2 cevher yapar. Paneli biliyorsun: iki birim doyurur.
 planet.33.base.1.ring: Üssün düştü. Yerine yenisi kuruldu, daha yoksulu. Onu iyi koru.
@@ -72,11 +72,11 @@ planet.47.win.2.hood: Hırsızlar üssümü çaldı. Güzelim üssümü. O gün 
 planet.47.win.3.ring: Ne zaman oldu bu?
 planet.47.win.4.hood: Bu sabah.
 
-planet.34: Gözcü yeri
+planet.34: Gözcü noktası
 planet.34.card: Ortayı tutan her yolu görür.|Orası şimdi Mavi'nin elinde.
 planet.34.start.1.hood: Hırsızlar üssümün yolunu bu gezegenden gözlüyor.
 planet.34.start.2.ring: Haklı. Burası olmadan kör kalırlar. Hamle senin.
-planet.34.start.3.ring: Bütün yollar ortada buluşuyor. 2. rütbe onların birimlerini oradan atar.
+planet.34.start.3.ring: Bütün yollar ortada buluşuyor. 2. rütbe birim onlarınkini oradan atar.
 planet.34.claim.1.hood: Bakıyorum da ilk seferin değil.
 planet.34.win.1.ring: İyi iş çıkardın. Bu yandan onun üssüne giden yol açık.
 planet.34.win.2.hood: Hatırlat da senden asla bir şey çalmayayım.
@@ -96,7 +96,7 @@ planet.49: Çalınan üs
 planet.49.card: Onun üssünü geri al. Tek kule|onu korur, ama kapıyı değil.
 planet.49.start.1.hood: İşte orada. Üssüm. Görüyor musun, ne kadar üzgün duruyor?
 planet.49.start.2.ring: İyi korunuyor. Acele etme, önce çevresindeki toprağı al.
-planet.49.start.3.ring: Kule, kendi karosunda ve komşu karolarda 1. ve 2. rütbeyi durdurur. Kapı da üs de korumasız.
+planet.49.start.3.ring: Kule, kendi karosunda ve komşu karolarda 1. ve 2. rütbe birimleri durdurur. Kapı da üs de korumasız.
 planet.49.falls.1.hood: Kapı. Lütfen kapıya dikkat.
 planet.49.win.1.ring: Başardın. Kayıtlara bir bakayım. Belki hırsızlar kimmiş, öğreniriz.
 planet.49.win.2.ring: Tuhaf. İlk günden bugüne bu üssün tek bir sahibi var.
@@ -193,11 +193,11 @@ planet.37.win.2.hood: Yapıver bir tane.
 planet.37.win.3.ticket: Yeni bir form. Yıllardır bunu bekliyordum.
 
 planet.35: Son kapı
-planet.35.card: Sonraki gezegenlerin kapısı.|Yolda bir 3. rütbe duruyor.
+planet.35.card: Sonraki gezegenlerin kapısı.|Yolda 3. rütbe bir birim duruyor.
 planet.35.start.1.officer: İki damga, çok güzel. Kapı size kırk yıl sonra açılacak.
 planet.35.start.2.hood: Benim vaktim var.
 planet.35.start.3.ring: Bizim yok. Kapı buradaki ana üsten açılıyor. Orayı al ve kapıyı kendin aç.
-planet.35.start.4.ring: 3. rütbeyle dövüşme. Çok enerji yer; arkasındaki ince toprak şeridini kes, aç kalsın.
+planet.35.start.4.ring: 3. rütbe birimle dövüşme. Çok enerji yer; arkasındaki ince toprak şeridini kes, aç kalsın.
 planet.35.claim.1.officer: Sıra numaranız 9.214. Lütfen sıranızı bekleyin.
 planet.35.win.1.officer: Kapıyı kendiniz açmışsınız. Bana yalnızca formunuza bakmak kalıyor.
 planet.35.win.2.officer: Ah. Bu yanlış form.

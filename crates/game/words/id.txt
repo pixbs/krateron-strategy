@@ -84,10 +84,10 @@ key.skills: Keahlian
 key.learn: Pelajari
 key.sound: Suara
 key.music: Musik
-key.motion: Gerak
-key.speed-1: Laju 1
-key.speed-2: Laju 2
-key.speed-3: Laju 3
+key.motion: Animasi
+key.speed-1: Tempo 1
+key.speed-2: Tempo 2
+key.speed-3: Tempo 3
 key.talks: Dialog
 said.talks-once: Dialog sekali
 said.talks-every: Dialog di setiap kunjungan
@@ -160,7 +160,7 @@ takes.all-but-high: apa saja selain menara tinggi
 unit.takes: Bisa merebut {what}.
 unit.tower-stops: Menara menahannya.
 unit.eats: Makan 2 energi dan 1 bijih.
-unit.raising: Naik pangkat memakai jatah jalannya.
+unit.raising: Setelah naik pangkat, tak bisa jalan.
 unit.raised: Baru naik pangkat. Giliran depan bisa jalan lagi.
 unit.done: Sudah selesai untuk giliran ini.
 
@@ -169,7 +169,7 @@ buy.rank-2: Nanti bisa merebut {what}.
 buy.rank-3: Bisa merebut {what}, tapi makan 1 bijih per giliran.
 buy.panels: Bangun panel. Memberi 2 energi per giliran.
 buy.drill: Bangun bor. Mengubah 3 energi jadi {ore} bijih.
-buy.tower: Menahan unit pangkat 1 dan 2, di petaknya dan di sebelahnya.
+buy.tower: Menahan unit pangkat 1 dan 2 di petaknya dan sekitarnya.
 buy.high-tower: Tinggikan menara. Semua tertahan selama kamu punya energi.
 
 # Something of a rival or free land is chosen.
@@ -187,23 +187,23 @@ yours.far: Unitmu terlalu jauh.
 # Water, wild rock, own land.
 water.name: Air
 water.text: Tak ada yang bisa lewat sini.
-water.crossing: Dengan Menyeberang, unit melompati satu petak air.
+water.crossing: Dengan Menyeberang, unit bisa menyeberangi satu petak air.
 spires.name: Karang
 spires.text: Tak memberi apa-apa dan terus menyebar. Injak untuk membersihkannya.
 land.name: Lahan kosong
 land.gives: Memberi 1 energi per giliran.
 land.walk: Unitmu bisa lewat sini.
-land.tower: Menara menjaga lahan di sebelahnya.
+land.tower: Menara menjaga lahan di sekitarnya.
 
 # Own things.
 base.gives-both: Memberi 1 bijih dan 1 energi per giliran.
 base.gives-ore: Memberi 1 bijih per giliran.
 base.seat: Pusat lahanmu.
-base.units: Unit datang dari sini.
-base.new-unit: Di lahanmu ia masih bisa jalan. Di lahan baru jatah jalannya habis.
+base.units: Unit baru muncul di sini.
+base.new-unit: Di lahanmu, unit baru bisa langsung jalan. Di lahan lain tidak.
 panels.text: Memberi 2 energi per giliran.
 drill.text: Mengubah 3 energi jadi {ore} bijih per giliran.
-tower.text: Menahan unit pangkat 1 dan 2, di sini dan di sebelahnya.
+tower.text: Menahan unit pangkat 1 dan 2 di petak ini dan sekitarnya.
 high-tower.text: Menahan semua, di sini dan di sebelahnya. Butuh {energy} energi per giliran.
 again.name: Jalan lagi
 again.text: Satu unit jalan sekali lagi dengan {energy} energi.
@@ -260,7 +260,7 @@ goal.take-all-others: Rebut semua petak lawan.
 goal.left: Tersisa {tiles}.
 
 # The plate at the start of a turn, when rivals took something: "1 unit dan 2 petak. Direbut Biru pangkat 2."
-lost.name: Kamu kehilangan
+lost.name: Kerugianmu
 lost.all: {list}.
 lost.units: {units} unit
 lost.tiles: {tiles} petak
@@ -268,10 +268,10 @@ lost.bases: {bases} markas
 lost.took: Direbut unit {side} pangkat {rank}.
 lost.took-two: Direbut unit {side} pangkat {rank} dan unit {other} pangkat {other_rank}.
 lost.took-many: Direbut {units} unit.
-lost.cut: Terputus oleh unit {side} pangkat {rank}, tanpa tempat untuk markas.
-lost.cut-two: Terputus oleh unit {side} pangkat {rank} dan unit {other} pangkat {other_rank}, tanpa tempat untuk markas.
-lost.cut-many: Terputus oleh {units} unit, tanpa tempat untuk markas.
-lost.cut-some: {units} unit terputus, tanpa tempat untuk markas.
+lost.cut: Lahannya diputus unit {side} pangkat {rank}. Tak ada tempat untuk markas.
+lost.cut-two: Lahannya diputus unit {side} pangkat {rank} dan unit {other} pangkat {other_rank}. Tak ada tempat untuk markas.
+lost.cut-many: Lahannya diputus {units} unit. Tak ada tempat untuk markas.
+lost.cut-some: {units} unit terputus. Tak ada tempat untuk markas.
 lost.dark: Energinya habis.
 lost.dark-some: {units} unit kehabisan energi.
 
@@ -302,10 +302,10 @@ lesson.rank-2: Naikkan pangkat satu unit. Ia bisa merebut pangkat 1, bor dan mar
 lesson.rank-3: Naikkan pangkat 2. Ia merebut apa saja, tapi makan 1 bijih per giliran.
 lesson.panels: Memberi 2 energi per giliran. Bangun satu di lahan kosong.
 lesson.drill: Mengubah 3 energi jadi 2 bijih per giliran. Bangun satu di lahan kosong.
-lesson.tower: Unit pangkat 1 dan 2 tak bisa masuk, di sini dan di sebelahnya.
+lesson.tower: Unit pangkat 1 dan 2 tak bisa masuk, di sini dan sekitarnya.
 lesson.high-tower: Tinggikan satu menara. Semua tertahan, dengan 3 energi per giliran.
 lesson.harvest: Karang berharga 2 bijih. Kirim satu unit ke sana.
-lesson.crossing: Unit melompati satu petak air. Coba ke seberang.
+lesson.crossing: Unit bisa menyeberangi satu petak air. Coba ke seberang.
 lesson.again: Unit yang sudah selesai jalan sekali lagi dengan 3 energi.
 lesson.deep-drill: Bormu memberi 3 bijih, bukan 2. Selesaikan giliran.
 
@@ -324,12 +324,12 @@ skill.high-tower: Menara tinggi
 skill-text.rank-2: Naikkan pangkat satu unit. Ia bisa merebut pangkat 1, bor dan markas.
 skill-text.rank-3: Merebut apa saja, tapi makan 1 bijih per giliran.
 skill-text.panels: Bangun panel. Memberi 2 energi per giliran.
-skill-text.crossing: Unit melompati satu petak air.
+skill-text.crossing: Unit bisa menyeberangi satu petak air.
 skill-text.again: Satu unit jalan sekali lagi dengan 3 energi.
 skill-text.drill: Bangun bor. Mengubah 3 energi jadi 2 bijih.
-skill-text.harvest: Membersihkan karang memberi 2 bijih.
+skill-text.harvest: Bongkar karang, dapat 2 bijih.
 skill-text.deep-drill: Tiap bor memberi 3 bijih, bukan 2.
-skill-text.tower: Menahan unit pangkat 1 dan 2, di petaknya dan di sebelahnya.
+skill-text.tower: Menahan unit pangkat 1 dan 2 di petaknya dan sekitarnya.
 skill-text.high-tower: Tinggikan satu menara. Semua tertahan selama kamu punya energi.
 skill.learnt: Sudah dipelajari.
 skill.you-have: Kamu punya {ore}.
@@ -347,7 +347,7 @@ gift-text.rivals-3: Lawan ketiga di main bebas.
 gift-text.sharp: Lawan paling tangguh di main bebas.
 
 # THE END of a match
-end.name: {planet}|kini milik {side}
+end.name: {planet}|direbut {side}
 end.name side=red: {planet}|kini milikmu
 end.turns: Giliran
 end.units-lost: Unit hilang
@@ -362,13 +362,13 @@ end.of-all: {now}/{all}
 end.opens: {galaxy} terbuka.
 end.open-more: {galaxies} galaksi terbuka
 end.open-names: {names}.
-end.more-turns: Dalam {turns} giliran skornya naik.
-end.more-bases: Tanpa kehilangan markas, skornya naik.
-end.more-units: Tanpa kehilangan unit, skornya naik.
+end.more-turns: Menang dalam {turns} giliran, skor naik.
+end.more-bases: Tanpa kehilangan markas, skor naik.
+end.more-units: Tanpa kehilangan unit, skor naik.
 end.held: {side} menguasai {wanted} dari {land} petak selama {turns} giliran.
 end.held turns=1: {side} menguasai {wanted} dari {land} petak.
 end.last-base: Giliran {turn}: unit pangkat {rank} merebut markas terakhirmu.|Tak ada petak kosong untuk yang baru.
-advice.starved: Unitmu kelaparan. Hitung energinya sebelum membeli.
+advice.starved: Unitmu kehabisan energi. Hitung dulu sebelum membeli.
 advice.base: Mereka lolos dari unit pangkat 1 milikmu. Taruh unit pangkat 2 di sebelah markas, atau serang duluan.
 advice.units: Unit mereka lebih banyak. Tiap unit merebut satu petak per giliran.
 advice.ore: Bijihmu cuma menumpuk di gudang. Pakailah.
@@ -380,7 +380,7 @@ map.tap-galaxy: {won} dari {all} planet milikmu. Ketuk satu galaksi.
 map.tap-planet: {won} dari {all} planet milikmu. Ketuk salah satu.
 map.closed: Terkunci
 map.win-first: Menangkan {planets} dulu.
-map.win-some: Menangkan {needs} dari {names}.|Kamu punya {won}.
+map.win-some: Menangkan {needs} dari {names}.|Baru {won}.
 map.of-all: {now}/{all}
 map.win: {galaxy} dulu
 map.win-of: Raih {needs}/{all}
@@ -390,7 +390,7 @@ map.you-get: Hadiah
 # THE STORE. Coins buy another look for his own side: units, buildings, planet.
 key.store: Toko
 store.units: Unit
-store.buildings: Bangun~an
+store.buildings: Gedung
 store.planet: Planet
 store.buy: Beli
 store.use: Pakai
@@ -401,10 +401,10 @@ store.price: {coins} koin
 
 # FREE PLAY
 free.planet: Planet {number}
-free.number: Nomor ini selalu planet ini.
+free.number: Nomor ini selalu memberi planet yang sama.
 free.size: Ukurannya dulu.
 free.rivals: Lalu jumlah lawan.
-free.sharp: Lalu seberapa tangguh mereka.
+free.sharp: Lalu seberapa tangguh lawanmu.
 free.digits: Lalu empat angka apa saja.
 
 # THE GUIDE: six rows of about 35 letters.

@@ -84,7 +84,7 @@ key.skills: Beceriler
 key.learn: Öğren
 key.sound: Ses
 key.music: Müzik
-key.motion: Hareket
+key.motion: Animas~yon
 key.speed-1: Hız 1
 key.speed-2: Hız 2
 key.speed-3: Hız 3
@@ -136,36 +136,36 @@ name.theirs: {side} {thing}
 takes.land: toprak
 takes.spires: sivri kaya
 takes.panels: panel
-takes.rank-1: 1. rütbe
+takes.rank-1: 1. rütbe birim
 takes.drills: matkap
 takes.bases: üs
 takes.all: her şeyi
 takes.all-but-high: yüksek kule dışında her şeyi
 
 # An own unit is chosen.
-unit.takes: Bu birim {what} alır.
+unit.takes: {what} ele geçirir.
 unit.tower-stops: Kule onu durdurur.
 unit.eats: 2 enerji ve 1 cevher yer.
-unit.raising: Yükselirse hamlesi biter.
+unit.raising: Yükseltirsen hamlesi biter.
 unit.raised: Yükseldi, hamlesi bitti. Sonraki tur yine yürür.
 unit.done: Bu turluk işi bitti.
 
 # The finger is on a key that buys something.
-buy.rank-2: Yükselince {what} alır.
-buy.rank-3: Yükselince {what} alır, turda 1 cevher yer.
+buy.rank-2: Yükselince {what} ele geçirir.
+buy.rank-3: Yükselince {what} ele geçirir, turda 1 cevher yer.
 buy.panels: Panel kur. Turda 2 enerji verir.
 buy.drill: Matkap kur. 3 enerjiyi {ore} cevhere çevirir.
-buy.tower: Kendi karosunda ve yanında 1. ve 2. rütbeyi durdurur.
+buy.tower: Karosunu ve çevresini 1. ve 2. rütbe birimlerden korur.
 buy.high-tower: Kuleyi yükselt. Enerjin varken herkesi durdurur.
 
 # Something of a rival or free land is chosen.
 taken.any: Her birim alabilir.
 taken.any thing=base: Her birim alabilir, cevherinin dörtte biri de senin olur.
-taken.rank: {rank}. rütbe alabilir.
-taken.rank thing=base: {rank}. rütbe alabilir, cevherinin dörtte biri de senin olur.
-taken.only: Yalnız {rank}. rütbe alabilir.
-taken.only thing=base: Yalnız {rank}. rütbe alabilir, cevherinin dörtte biri de senin olur.
-taken.none-here: Yalnız {rank}. rütbe alabilir. Burada sende yok.
+taken.rank: {rank}. rütbe birim alabilir.
+taken.rank thing=base: {rank}. rütbe birim alabilir, cevherinin dörtte biri de senin olur.
+taken.only: Yalnız {rank}. rütbe birim alabilir.
+taken.only thing=base: Yalnız {rank}. rütbe birim alabilir, cevherinin dörtte biri de senin olur.
+taken.none-here: Yalnız {rank}. rütbe birim alabilir. Burada sende yok.
 taken.never: Yüksek kulenin enerjisi varken kimse alamaz.
 yours.done: Seninkilerin bu turluk işi bitti.
 yours.done units=1: Seninkinin bu turluk işi bitti.
@@ -179,19 +179,19 @@ water.crossing: Geçiş, bir karo suyu aşar.
 spires.name: Sivri kayalar
 spires.text: Bir şey vermez, yayılır. Üstüne yürü, temizle.
 land.name: Boş toprak
-land.gives: Turda 1 enerji verir.
+land.gives: Her tur 1 enerji verir.
 land.walk: Birimlerin burada yürür.
 land.tower: Kule, yanındaki toprağı korur.
 
 # Own things.
-base.gives-both: Turda 1 cevher ve 1 enerji verir.
-base.gives-ore: Turda 1 cevher verir.
+base.gives-both: Her tur 1 cevher ve 1 enerji verir.
+base.gives-ore: Her tur 1 cevher verir.
 base.seat: Toprağının merkezi.
 base.units: Birimler buradan çıkar.
-base.new-unit: Kendi toprağında hemen yürüyebilir. Yeni toprakta hamlesi biter.
-panels.text: Turda 2 enerji verir.
-drill.text: Turda 3 enerjiyi {ore} cevhere çevirir.
-tower.text: Burada ve yanında 1. ve 2. rütbeyi durdurur.
+base.new-unit: Yeni birim kendi toprağında hemen yürür. Dışarı çıkarsa hamlesi biter.
+panels.text: Her tur 2 enerji verir.
+drill.text: Her tur 3 enerjiyi {ore} cevhere çevirir.
+tower.text: Bu karoyu ve çevresini 1. ve 2. rütbe birimlerden korur.
 high-tower.text: Burada ve yanında herkesi durdurur. Turda {energy} enerji ister.
 again.name: Ek hamle
 again.text: Bir birim {energy} enerjiyle bir kez daha yürür.
@@ -202,7 +202,7 @@ far.text: Birim kendi toprağından geçer, sonra dışarı bir adım atar.
 guarded.name: Korunuyor
 guarded.tower: Yanında bir kule var.
 guarded.high-tower: Yanında bir yüksek kule var.
-guarded.needs: {rank}. rütbe gerekir.
+guarded.needs: {rank}. rütbe birim gerekir.
 guarded.never: Enerjisi varken kimse giremez.
 guarded.nobody: Girilmez
 missed.name: Orası olmaz
@@ -212,7 +212,7 @@ dear.ore: {price} cevher ister, sende {ore} var.
 dear.energy: {price} enerji ister, sende {energy} var.
 
 # News of the match.
-turn.theirs: Şimdi sıra onlarda.
+turn.theirs: Sıra rakipte.
 climbs.name: Fiyat artıyor
 climbs.text: Sonraki {thing} {price} cevher. Sendeki her {thing} 1 ekler.
 starves.name: Enerji yetmiyor
@@ -247,19 +247,19 @@ goal.take-all: Bütün {side} karoları al.
 goal.take-all-others: Rakiplerin bütün karolarını al.
 goal.left: {tiles} karo kaldı.
 
-# The plate at the start of a turn, when rivals took something: "1 birim ve 2 karo. Mavi, 2. rütbeyle aldı."
+# The plate at the start of a turn, when rivals took something: "1 birim ve 2 karo. Mavi, 2. rütbe birimle aldı."
 lost.name: Kayıpların
 lost.all: {list}.
 lost.units: {units} birim
 lost.tiles: {tiles} karo
 lost.bases: {bases} üs
-lost.took: {side}, {rank}. rütbeyle aldı.
-lost.took-two: {side} {rank}., {other} {other_rank}. rütbeyle aldı.
+lost.took: {side}, {rank}. rütbe birimle aldı.
+lost.took-two: {side} {rank}., {other} {other_rank}. rütbe birimle aldı.
 lost.took-many: {units} birim birden aldı.
-lost.cut: {side}, {rank}. rütbeyle bağlantıyı kesti, üs için yer yoktu.
-lost.cut-two: {side} {rank}., {other} {other_rank}. rütbeyle bağlantıyı kesti, üs için yer yoktu.
-lost.cut-many: {units} birim bağlantıyı kesti, üs için yer yoktu.
-lost.cut-some: {units} birimin bağlantısı kesildi, üs için yer yoktu.
+lost.cut: {side}, {rank}. rütbe birimle bağlantını kesti. Üsse yer kalmadı.
+lost.cut-two: {side} {rank}., {other} {other_rank}. rütbe birimle bağlantını kesti. Üsse yer kalmadı.
+lost.cut-many: {units} birim bağlantını kesti. Üsse yer kalmadı.
+lost.cut-some: {units} birimin bağlantısı kesildi. Üsse yer kalmadı.
 lost.dark: Enerjileri yoktu.
 lost.dark count=1: Enerjisi yoktu.
 lost.dark-some: {units} birimin enerjisi yoktu.
@@ -286,15 +286,15 @@ lesson.land: Birim turda bir karo alır. Ona dokun, sonra parlak bir karoya.
 lesson.unit: Üssün cevherle birim satar. Her biri turda bir karo alır.
 lesson.energy: Birimler enerji yer, toprak enerji verir. Toprak al, yoksa bir birim söner.
 lesson.skills: Cevherle bir beceri öğren. Bu gezegen bitene dek kalır.
-lesson.bases: 2. rütbe üsse girer. Cevherinin dörtte biri senin olur.
-lesson.rank-2: Bir birimi yükselt. 2. rütbe olur: 1. rütbeyi, matkabı ve üssü alır.
-lesson.rank-3: Bir 2. rütbeyi yükselt. Her şeyi alır, turda 1 cevher yer.
-lesson.panels: Turda 2 enerji verir. Boş toprağa bir panel kur.
-lesson.drill: Turda 3 enerjiyi 2 cevhere çevirir. Boş toprağa bir tane kur.
-lesson.tower: Burada ve yanında 1. ve 2. rütbeyi içeri sokmaz.
+lesson.bases: 2. rütbe birim üsse girer. Cevherinin dörtte biri senin olur.
+lesson.rank-2: Bir birimi yükselt. 2. rütbe olur: 1. rütbe birimi, matkabı ve üssü alır.
+lesson.rank-3: 2. rütbe bir birimi yükselt. Her şeyi alır, turda 1 cevher yer.
+lesson.panels: Her tur 2 enerji verir. Boş toprağa bir panel kur.
+lesson.drill: Her tur 3 enerjiyi 2 cevhere çevirir. Boş toprağa bir tane kur.
+lesson.tower: Burayı ve çevresini 1. ve 2. rütbe birimlerden korur.
 lesson.high-tower: Bir kuleyi yükselt. Herkesi durdurur, turda 3 enerji yer.
 lesson.harvest: Sivri kayalar 2 cevher eder. Oraya bir birim gönder.
-lesson.crossing: Birimler bir karo suyu aşar. Karşı kıyıyı dene.
+lesson.crossing: Birimler bir karoluk suyu geçer. Karşı kıyıyı dene.
 lesson.again: Hamlesi biten birim 3 enerjiyle bir kez daha yürür.
 lesson.deep-drill: Matkapların 2 yerine 3 cevher verir. Turu bitir.
 
@@ -310,15 +310,15 @@ skill.harvest: Taş kırma
 skill.deep-drill: Derin matkap
 skill.tower: Kule
 skill.high-tower: Yüksek kule
-skill-text.rank-2: Bir birimi yükselt. 2. rütbe olur: 1. rütbeyi, matkabı ve üssü alır.
+skill-text.rank-2: Bir birimi yükselt. 2. rütbe olur: 1. rütbe birimi, matkabı ve üssü alır.
 skill-text.rank-3: Her şeyi alır, turda 1 cevher yer.
 skill-text.panels: Panel kur. Turda 2 enerji verir.
-skill-text.crossing: Birimler bir karo suyu aşar.
+skill-text.crossing: Birimler bir karoluk suyu geçer.
 skill-text.again: Bir birim 3 enerjiyle bir kez daha yürür.
 skill-text.drill: Matkap kur. 3 enerjiyi 2 cevhere çevirir.
 skill-text.harvest: Temizlenen sivri kayalar 2 cevher verir.
 skill-text.deep-drill: Her matkap 2 yerine 3 cevher verir.
-skill-text.tower: Kendi karosunda ve yanında 1. ve 2. rütbeyi durdurur.
+skill-text.tower: Karosunu ve çevresini 1. ve 2. rütbe birimlerden korur.
 skill-text.high-tower: Bir kuleyi yükselt. Enerjin varken herkesi durdurur.
 skill.learnt: Öğrenildi.
 skill.you-have: Sende {ore} var.
@@ -339,11 +339,11 @@ gift-text.sharp: Serbest oyunda en kurnaz rakipler.
 end.name: {planet}:|{side} kazandı
 end.name side=red: {planet}|senin oldu
 end.turns: Tur
-end.units-lost: Kayıp birim
-end.bases-lost: Kayıp üs
+end.units-lost: Birim kaybı
+end.bases-lost: Üs kaybı
 end.turns-of: {turns} tur, hedef {par}
-end.units-lost-of: Kayıp birim {units}
-end.bases-lost-of: Kayıp üs {bases}
+end.units-lost-of: Birim kaybı {units}
+end.bases-lost-of: Üs kaybı {bases}
 end.score: Puan
 end.coins: {coins} jeton
 end.coins coins=1: Jeton
@@ -354,12 +354,12 @@ end.open-names: {names}.
 end.more-turns: {turns} turda bitirirsen puan artar.
 end.more-bases: Üs kaybetmezsen puan artar.
 end.more-units: Birim kaybetmezsen puan artar.
-end.held: {side}, {land} karodan {wanted} tanesini {turns} tur tuttu.
-end.held turns=1: {side}, {land} karodan {wanted} tanesini tuttu.
-end.last-base: {turn}. tur: {rank}. rütbe son üssünü aldı.|Yenisi için boş karo kalmadı.
+end.held: {side}, {land} karodan {wanted} tanesini {turns} tur elinde tuttu.
+end.held turns=1: {side}, {land} karodan {wanted} tanesini elinde tuttu.
+end.last-base: {turn}. tur: {rank}. rütbe birim son üssünü aldı.|Yenisi için boş karo kalmadı.
 advice.starved: Birimlerin aç kaldı. Yenisini almadan önce enerjiyi say.
-advice.base: 1. rütbeyi aşıp geldiler. Üssün yanında bir 2. rütbe tut ya da ilk sen vur.
-advice.units: Onların birimi daha çoktu. Her biri turda bir karo alır.
+advice.base: 1. rütbe birimlerini aşıp geldiler. Üssün yanında 2. rütbe bir birim tut ya da ilk sen vur.
+advice.units: Rakibin birimi daha çoktu. Her birim turda bir karo alır.
 advice.ore: Cevherini sakladın. Depoda hiçbir işe yaramaz.
 advice.faster: Daha hızlıydılar. Bütün gezegene bak, önce boş tarafı al.
 
@@ -369,10 +369,10 @@ map.tap-galaxy: {all} gezegenden {won} tanesi senin. Bir galaksiye dokun.
 map.tap-galaxy won=0: {all} gezegenden hiçbiri senin değil. Bir galaksi seç.
 map.tap-planet won=0: {all} gezegenden hiçbiri senin değil. Bir gezegen seç.
 map.tap-planet: {all} gezegenden {won} tanesi senin. Bir gezegene dokun.
-map.closed: Kapalı
+map.closed: Kilitli
 map.win-first: Önce şunu kazan: {planets}.
-map.win-some: {needs} tanesini kazan: {names}.|Sende {won} var.
-map.win-some won=0: {needs} tanesini kazan: {names}.|Sende hiç yok.
+map.win-some: Şunlardan {needs} tanesini kazan: {names}.|Sende {won} var.
+map.win-some won=0: Şunlardan {needs} tanesini kazan: {names}.|Henüz hiçbiri senin değil.
 map.of-all: {now}/{all}
 map.win: Önce {galaxy}
 map.win-of: {needs}/{all} kazan
@@ -393,10 +393,10 @@ store.price: {coins} jeton
 
 # FREE PLAY
 free.planet: Gezegen {number}
-free.number: Bu numara hep bu gezegendir.
+free.number: Bu numara hep aynı gezegeni açar.
 free.size: Önce boyutu.
 free.rivals: Sonra kaç rakip olduğu.
-free.sharp: Sonra ne kadar kurnaz oldukları.
+free.sharp: Sonra rakiplerin kurnazlığı.
 free.digits: Sonra herhangi dört rakam.
 
 # THE GUIDE: six rows of about 35 letters.
@@ -412,10 +412,10 @@ guide-name.towers: Kuleler
 guide-name.win: Kazanmak, kaybetmek
 guide.land: Bir birim turda bir karo alır, toprağının hemen yanından. Oraya giderken kendi toprağında 4 karoya kadar yürür.
 guide.ore: Üssün turda 1 cevher verir, matkap 2. Bir şeyden ne kadar çok varsa sonraki o kadar pahalıdır.
-guide.units: 1. rütbe, tek çizgi, boş toprağı alır, rakibinkini de. 2. rütbe, iki çizgi, 1. rütbeyi, matkabı ve üssü alır. 3. rütbe kuleyi de alır, her birimi de.
+guide.units: 1. rütbe birim, tek çizgi, boş toprağı alır, rakibinkini de. 2. rütbe, iki çizgi, 1. rütbe birimi, matkabı ve üssü alır. 3. rütbe kuleyi de alır, her birimi de.
 guide.energy: Boş karo 1 verir, panel 2. Birimler 1 ya da 2 yer, matkap 3. Yetmezse birimler söner.
 guide.skills: Kazandığın gezegenin becerisi hep senindir. Maçta onu cevherle öğrenirsin. Her beceri sonrakini pahalılaştırır.
-guide.bases: 2. rütbe üs alabilir. Üssünü yitiren ya da bölünen toprak, birimsiz bir karoda yenisini kurar. Öyle karo yoksa hepsi gider, birimler de.
+guide.bases: 2. rütbe birim üs alabilir. Üssünü yitiren ya da bölünen toprak, birimsiz bir karoda yenisini kurar. Öyle karo yoksa hepsi gider, birimler de.
 guide.towers: Kule kendi karosunu ve yanındaki karolarını korur: 1. ve 2. rütbe giremez. Yüksek kule turda 3 enerjiyle herkesi durdurur. Enerjin biterse kimseyi durduramaz.
 guide.win: Toprağın çizgiye ulaşır ve çoğu zaman 3 tur orada kalırsa ya da rakiplerin üssü kalmazsa kazanırsın. İstersen oynamaya devam et. Rakip bunu yaparsa ya da üssün kalmazsa kaybedersin.
 
