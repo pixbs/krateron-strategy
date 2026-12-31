@@ -59,15 +59,15 @@ rivals3.text: 自由対戦で3人の敵に勝つ
 sharp3.name: 手ごわい面々
 sharp3.text: 自由対戦で賢さ3に勝つ
 week1.name: 今週の一勝
-week1.text: 今週の星で勝つ
+week1.text: 日曜の星で勝つ
 week5.name: 常連
-week5.text: 今週の星で5週勝つ
+week5.text: 日曜の星で5週勝つ
 
 board.score.name: スコア
 board.score.text: すべての星のベストスコアの合計。ノーマルも難しいほうも
-board.week.name: 今週の星
+board.week.name: 日曜の星
 board.week.text: 今週いちばんの結果。ターンも損失も少ないほど高スコア
-challenge.week.name: 今週の星
+challenge.week.name: 日曜の星
 challenge.week.text: みんな同じ星。スコアが高いのは誰？
-activity.week.name: 今週の星
+activity.week.name: 日曜の星
 activity.week.text: みんなでひとつの星。日曜日まで

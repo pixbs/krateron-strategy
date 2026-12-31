@@ -59,15 +59,15 @@ rivals3.text: Gewinne im freien Spiel gegen drei Gegner
 sharp3.name: Schlaue Gesellschaft
 sharp3.text: Gewinne im freien Spiel bei Schläue 3
 week1.name: Diese Woche
-week1.text: Gewinne den Planeten der Woche
+week1.text: Gewinne den Wochenplaneten
 week5.name: Stammgast
-week5.text: Gewinne den Planeten der Woche in 5 verschiedenen Wochen
+week5.text: Gewinne den Wochenplaneten in 5 verschiedenen Wochen
 
 board.score.name: Punkte
 board.score.text: Die besten Punkte aller Planeten, normal und schwer, zusammengezählt
-board.week.name: Planet der Woche
+board.week.name: Wochenplanet
 board.week.text: Dein bester Versuch der Woche. Weniger Züge und Verluste bringen mehr Punkte
-challenge.week.name: Planet der Woche
+challenge.week.name: Wochenplanet
 challenge.week.text: Derselbe Planet für euch alle. Wer holt mehr Punkte?
-activity.week.name: Planet der Woche
+activity.week.name: Wochenplanet
 activity.week.text: Ein Planet für alle, bis Sonntag
