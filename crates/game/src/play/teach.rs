@@ -316,7 +316,10 @@ impl Teach {
             let own = from.id == here.id && (moment != Moment::Begin || level.after.is_empty());
             let known = match shared.save.retold().filter(|_| own) {
                 Some(told) => told.contains(&key),
-                None => shared.save.heard.contains(&key) || moment.is_sure() && shared.save.has_played(from),
+                None => {
+                    shared.save.heard.contains(&key)
+                        || moment.is_sure() && shared.save.unheard.is_none() && shared.save.has_played(from)
+                }
             };
             // The turns that are left are counted each time.
             if known && moment != Moment::Count {
@@ -996,6 +999,31 @@ mod tests {
             // Once again: what was heard stays heard.
             assert!(told(&saved.replace("talks every", "talks once"), start()).0.is_empty());
         }
+    }
+
+    #[test]
+    fn a_won_planet_begins_with_its_first_talk_when_all_come_anew() {
+        let mut shared = Shared::new(Some(&format!("best 31 100\n{HEARD}")));
+        shared.save.unhear();
+        for hears in [true, false] {
+            let saved = shared.save.to_string();
+            shared = Shared::new(Some(&saved));
+            begin(&mut shared, 31, false, false);
+            let mut teach = Teach::of(&shared);
+            let speech = teach.speech(&shared);
+            assert_eq!(
+                speech.as_ref().map(|speech| speech.pages.len()),
+                hears.then_some(words("start").len())
+            );
+            if let Some(speech) = speech {
+                teach.heard(&mut shared, speech);
+            }
+        }
+        // What was met stays in the guide.
+        let mut shared = Shared::new(Some("heard start32\n"));
+        let pages = crate::guide::met(&shared.save);
+        shared.save.unhear();
+        assert_eq!(crate::guide::met(&Shared::new(Some(&shared.save.to_string())).save), pages);
     }
 
     #[test]

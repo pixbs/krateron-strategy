@@ -87,6 +87,10 @@ key.speed-3: Hız 3
 key.talks: Diyaloglar
 said.talks-once: Diyaloglar bir kez
 said.talks-every: Diyaloglar her ziyarette
+key.unhear: Baştan dinle
+said.unheard: Tüm diyaloglar tekrar gelecek
+talks.name: Tüm diyaloglar baştan dinlensin mi?
+talks.then: Her şey yeniden anlatılır, kazandığın gezegenlerde de. Gezegenler, jetonlar ve beceriler kalır.
 # The pause of the map: a link that opens the page in the browser.
 key.privacy: Gizlilik
 pause.privacy: Gizlilik politikası
@@ -103,6 +107,7 @@ anew.gone: Kalıcı olarak silinecek: {all}.
 anew.planets: {planets} gezegen
 anew.coins: {coins} jeton
 anew.skills: {skills} beceri
+anew.bought: {things} mağaza ürünü
 anew.match: {planet} maçı
 anew.hold: 3 saniye basılı tut
 anew.then: Sonra her şey ilk açılıştaki gibi olur. Bu geri alınamaz.
@@ -369,6 +374,18 @@ map.win: Önce {galaxy}
 map.win-of: {needs}/{all} kazan
 map.you-have: Sende
 map.you-get: Ödül
+
+# THE STORE. Coins buy another look for his own side: units, buildings, planet.
+key.store: Mağaza
+store.units: Birimler
+store.buildings: Binalar
+store.planet: Gezegen
+store.buy: Satın al
+store.use: Kullan
+store.in-use: Kullanımda
+store.yours: Sende var
+store.short: {coins} jeton eksik
+store.price: {coins} jeton
 
 # FREE PLAY
 free.planet: Gezegen {number}

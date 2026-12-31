@@ -1,5 +1,5 @@
 //! The game from its first start once more. Nothing takes that back, so it is asked twice, and the second key has to be
-//! held.
+//! held. All talks once more is asked here too, once: that takes nothing away.
 
 use kit::column::Place as Area;
 use kit::key::{ALONE, Form, Key as Cap, State, Touch};
@@ -32,6 +32,8 @@ enum Step {
     Hold,
     /// In place of holding, for a screen reader.
     Sure,
+    /// The only one before all talks come anew.
+    Talks,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -53,6 +55,8 @@ struct Gone {
     planets: usize,
     coins: u32,
     skills: usize,
+    /// What coins have bought.
+    things: usize,
     /// Where the match runs.
     on: Option<Level>,
 }
@@ -64,16 +68,18 @@ impl Gone {
             planets: planets().iter().filter(|planet| save.has_won(planet)).count(),
             coins: save.purse(),
             skills: save.found().len(),
+            things: save.bought.len(),
             on: save.playing.as_ref().and_then(|game| find(&shared.levels, game.level())).cloned(),
         }
     }
 
     fn words(&self) -> String {
-        let Self { planets, coins, skills, ref on } = *self;
+        let Self { planets, coins, skills, things, ref on } = *self;
         let all: Vec<String> = [
             (planets > 0).then(|| word!("anew.planets", planets = planets)),
             (coins > 0).then(|| word!("anew.coins", coins = coins)),
             (skills > 0).then(|| word!("anew.skills", skills = skills)),
+            (things > 0).then(|| word!("anew.bought", things = things)),
             on.as_ref().map(|level| word!("anew.match", planet = story::name(level))),
         ]
         .into_iter()
@@ -114,11 +120,16 @@ impl Page {
         Self { gone: Gone::of(shared), ..Self::default() }
     }
 
+    pub fn talks() -> Self {
+        Self { step: Step::Talks, ..Self::default() }
+    }
+
     fn plan(&self, zones: &Zones) -> Plan {
         let (name, words) = match self.step {
             Step::First => (word!("anew.name"), self.gone.words()),
             Step::Hold => (word!("anew.hold"), word!("anew.then").into()),
             Step::Sure => (word!("anew.sure"), word!("anew.then").into()),
+            Step::Talks => (word!("talks.name"), word!("talks.then").into()),
         };
         // Yes stands where the first key beside the star stands, Hold where the second one does.
         let main = places(zones, Main::Outside(3), Row::None, &Told::default()).main;
@@ -147,6 +158,11 @@ impl Page {
         match (item, self.step) {
             (Item::Back, _) => self.go = Some(Go::Back),
             (Item::Yes, Step::First) => self.turn(Step::Hold),
+            (Item::Yes, Step::Talks) => {
+                shared.save.unhear();
+                shared.output.save = Some(shared.save.to_string());
+                self.go = Some(Go::Back);
+            }
             (Item::Yes, _) => return self.start(shared),
             (Item::Hold, _) => return,
         }
@@ -182,7 +198,8 @@ impl Page {
             };
             let key = |sign, word| Cap { sign, word, touch, room: ALONE, ..Cap::default() };
             match item {
-                Item::Yes => key("again", word!("key.yes")).appear(picture, place, self.ms),
+                Item::Yes => key(if self.step == Step::Talks { "anew" } else { "again" }, word!("key.yes"))
+                    .appear(picture, place, self.ms),
                 Item::Hold => {
                     let key = key("again", word!("key.hold"));
                     key.appear(picture, place, self.ms);
@@ -198,7 +215,8 @@ impl Page {
                 }
                 Item::Back => {
                     // It stays from step to step.
-                    let ms = if self.step == Step::First { self.ms } else { f64::INFINITY };
+                    let ms =
+                        if matches!(self.step, Step::First | Step::Talks) { self.ms } else { f64::INFINITY };
                     let ground = Cap { form: Form::Star, state: State::Next, ..key("", word!("key.back")) };
                     let beat = if shared.still { 0. } else { self.time * 1000. };
                     Cap { ms: beat, ..ground }.appear(picture, place, ms);
@@ -319,16 +337,31 @@ fn name(item: Item) -> &'static str {
     }
 }
 
+/// The longest list there can be.
+fn most() -> Gone {
+    let long = planets().iter().max_by_key(|planet| story::name(planet).chars().count());
+    Gone { planets: 21, coins: 12, skills: 10, things: 11, on: long.cloned() }
+}
+
 fn shown(step: Step, filled: Option<f64>) -> Box<dyn Place> {
-    let gone = Gone { planets: 7, coins: 12, skills: 3, on: find(&campaign(), 11).cloned() };
+    asks(
+        Gone { planets: 7, coins: 12, skills: 3, things: 0, on: find(&campaign(), 11).cloned() },
+        step,
+        filled,
+    )
+}
+
+fn asks(gone: Gone, step: Step, filled: Option<f64>) -> Box<dyn Place> {
     Box::new(Page { gone, step, filled, ms: f64::INFINITY, ..Page::default() })
 }
 
 pub(crate) const SCENES: &[Scene] = &[
     ("anew", || shown(Step::First, None)),
+    ("anew-bought", || asks(most(), Step::First, None)),
     ("anew-hold", || shown(Step::Hold, None)),
     ("anew-held", || shown(Step::Hold, Some(HOLD / 2.))),
     ("anew-sure", || shown(Step::Sure, None)),
+    ("talks-anew", || shown(Step::Talks, None)),
 ];
 
 #[cfg(test)]
@@ -430,6 +463,17 @@ mod tests {
     }
 
     #[test]
+    fn what_was_bought_is_named_only_if_there_is_something() {
+        let mut shared = map::bought();
+        let words = |shared: &Shared| Gone::of(shared).words();
+        assert!(words(&shared).contains(", 2 things from the store"), "{}", words(&shared));
+        shared.save.bought.pop_first();
+        assert!(words(&shared).contains(", 1 thing from the store"), "{}", words(&shared));
+        shared.save.bought.clear();
+        assert!(!words(&shared).contains("store"), "{}", words(&shared));
+    }
+
+    #[test]
     fn held_it_is_the_first_start_but_for_the_settings() {
         let mut game = asked(PHONE);
         let settings = game.shared.save.settings;
@@ -519,10 +563,8 @@ mod tests {
         words::in_each(|| {
             for screen in SCREENS {
                 let zones = Zones::new(&screen);
-                for (step, on) in [(Step::First, 11), (Step::Hold, 11), (Step::Sure, 11)] {
-                    let on = find(&campaign(), on).cloned();
-                    let gone = Gone { planets: 21, coins: 42, skills: 10, on };
-                    let plan = Page { gone, step, ..Page::default() }.plan(&zones);
+                for step in [Step::First, Step::Hold, Step::Sure] {
+                    let plan = Page { gone: most(), step, ..Page::default() }.plan(&zones);
                     let [x, y, wide, high] = plan.plate;
                     let name = format!("{screen:?} in {}: {:?}", words::spoken(), plan.told);
                     assert!(x >= 4 && y >= zones.top.max(4) && y + high < zones.height, "{name}");

@@ -110,6 +110,10 @@ key.speed-3: Allure 3
 key.talks: Dialogues
 said.talks-once: Dialogues : une fois
 said.talks-every: Dialogues : à chaque visite
+key.unhear: Réécouter
+said.unheard: Tous les dialogues reviennent
+talks.name: Réécouter tous les dialogues ?
+talks.then: Tout sera raconté de nouveau, même sur les planètes déjà gagnées. Planètes, pièces et talents restent.
 key.privacy: Données
 pause.privacy: Politique de confidentialité
 key.settings: Réglages
@@ -128,6 +132,8 @@ anew.coins coins=one: {coins} pièce
 anew.coins: {coins} pièces
 anew.skills skills=one: {skills} technique
 anew.skills: {skills} techniques
+anew.bought things=one: {things} achat à la boutique
+anew.bought: {things} achats à la boutique
 anew.match: la partie sur {planet}
 anew.hold: Maintiens appuyé 3 secondes
 anew.then: Tout redevient comme au premier lancement. C’est irréversible.
@@ -465,6 +471,20 @@ map.win: Gagne {galaxy}
 map.win-of: Gagnes-en {needs} sur {all}
 map.you-have: Tu as
 map.you-get: À gagner
+
+# THE STORE. Coins buy another look for his own side: units, buildings, planet.
+key.store: Boutique
+store.units: Unités
+store.buildings: Bâti~ments
+store.planet: Planète
+store.buy: Acheter
+store.use: Utiliser
+store.in-use: En usage
+store.yours: Déjà à toi
+store.short coins=one: Il manque {coins} pièce
+store.short: Il manque {coins} pièces
+store.price coins=one: {coins} pièce
+store.price: {coins} pièces
 
 # FREE PLAY.
 free.planet: Planète {number}

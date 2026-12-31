@@ -93,6 +93,10 @@ key.speed-3: 速さ3
 key.talks: 会話
 said.talks-once: 会話は1回だけ
 said.talks-every: 会話は毎回
+key.unhear: 聞き直す
+said.unheard: 会話がまた全部聞ける
+talks.name: 会話をすべてもう一度聞く？
+talks.then: 勝った星でも、すべてはじめから聞ける。星、コイン、スキルはそのまま。
 key.privacy: 個人情報
 pause.privacy: プライバシーポリシー
 key.settings: 設定
@@ -108,6 +112,7 @@ anew.gone: 完全に消える：{all}。
 anew.planets: 星{planets}個
 anew.coins: コイン{coins}枚
 anew.skills: スキル{skills}個
+anew.bought: ストアで買った物{things}個
 anew.match: {planet}の対戦
 anew.hold: 3秒間長押し
 anew.then: すべて最初の状態に戻る。取り消せない。
@@ -357,6 +362,18 @@ map.win: {galaxy}で勝つ
 map.win-of: {all}つのうち{needs}つ
 map.you-have: 獲得ずみ
 map.you-get: ごほうび
+
+# THE STORE. Coins buy another look for his own side: units, buildings, planet.
+key.store: ストア
+store.units: ユニット
+store.buildings: 建物
+store.planet: 星
+store.buy: 買う
+store.use: 使う
+store.in-use: 使用中
+store.yours: 入手ずみ
+store.short: コイン{coins}枚不足
+store.price: コイン{coins}枚
 
 # FREE PLAY
 free.planet: 星{number}

@@ -114,6 +114,14 @@ key.talks: Talks
 # Only heard: the same key, when they come once, and when they come at every visit.
 said.talks-once: Talks once
 said.talks-every: Talks at every visit
+# Beside it: everything the figures have said is said once more, as if it was never heard. Nothing else changes. Room: 59
+# pixels, 2 rows.
+key.unhear: Talks anew
+# Only heard: the same key when that was done, or nothing was said yet.
+said.unheard: All talks come anew
+# The plate with the question before it, answered with Yes or Back: a name, then what happens.
+talks.name: Hear all talks anew?
+talks.then: All is told once more, on planets you have won too. Planets, coins and skills stay.
 # To the privacy policy, in the settings, below a shield. A short word that is true, `Data` does too. Room: 47 pixels.
 key.privacy: Privacy
 # Only heard: the same key, a link that opens the page in the browser. The usual name of such a page.
@@ -132,8 +140,8 @@ key.anew: Start anew
 # The two keys beside Back when it is asked. Hold: a command, the finger stays on the key. Room: 80 pixels, 2 rows.
 key.yes: Yes
 key.hold: Hold
-# The plates of these questions: a name, then a sentence. {all}: some of the four below, `7 planets, 12 coins, 3 skills,
-# the match on Huasca`. {planet} can be the number of a free planet, `23 0471`.
+# The plates of these questions: a name, then a sentence. {all}: some of the five below, `7 planets, 12 coins, 3 skills,
+# 2 things from the store, the match on Huasca`. Things: looks that coins have bought, `THE STORE`. {planet} can be the number of a free planet, `23 0471`.
 anew.name: Start the game anew?
 anew.gone: Gone for good: {all}.
 anew.planets planets=one: {planets} planet
@@ -142,6 +150,8 @@ anew.coins coins=one: {coins} coin
 anew.coins: {coins} coins
 anew.skills skills=one: {skills} skill
 anew.skills: {skills} skills
+anew.bought things=one: {things} thing from the store
+anew.bought: {things} things from the store
 anew.match: the match on {planet}
 # The second question. The key is held until it is full. A screen reader calls it so too.
 anew.hold: Hold for 3 seconds
@@ -456,6 +466,27 @@ map.win-of: Win {needs} of {all}
 # Over what a planet gives: it is won, or not yet. Room: 58 pixels.
 map.you-have: You have
 map.you-get: You get
+
+# THE STORE: coins buy another look for the player's own side, nothing else. The title of that screen, what the coins on
+# the map lead to, and the star of its pause. One word. Room: 92 pixels.
+key.store: Store
+# In a hexagon, above a price in coins. Units: how all his units look. Buildings: base, drill, panels and towers. Planet:
+# the ground free play stands on. Room: 49 pixels, 2 rows.
+store.units: Units
+store.buildings: Buildings
+store.planet: Planet
+# Under the star: pay the coins for it. Then: his side looks so from now on. Room: 60 pixels.
+store.buy: Buy
+store.use: Use
+# On the plate, beside the name of a galaxy: his side looks so now, it is his, so many coins are missing.
+# Room: 136 pixels.
+store.in-use: In use
+store.yours: Yours
+store.short coins=one: {coins} coin short
+store.short: {coins} coins short
+# Only heard: what it costs.
+store.price coins=one: {coins} coin
+store.price: {coins} coins
 
 # FREE PLAY: under the number of the planet, and while it is typed.
 free.planet: Planet {number}

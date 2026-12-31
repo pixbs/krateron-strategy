@@ -105,6 +105,10 @@ key.speed-3: Tempo 3
 key.talks: Dialoge
 said.talks-once: Dialoge einmal
 said.talks-every: Dialoge bei jedem Besuch
+key.unhear: Nochmal hören
+said.unheard: Alle Dialoge kommen nochmal
+talks.name: Alle Dialoge nochmal hören?
+talks.then: Alles wird noch einmal erzählt, auch auf gewonnenen Planeten. Planeten, Münzen und Techniken bleiben.
 key.privacy: Daten
 pause.privacy: Datenschutzerklärung
 key.settings: Optionen
@@ -123,6 +127,8 @@ anew.coins coins=one: {coins} Münze
 anew.coins: {coins} Münzen
 anew.skills skills=one: {skills} Technik
 anew.skills: {skills} Techniken
+anew.bought things=one: {things} Kauf im Shop
+anew.bought: {things} Käufe im Shop
 anew.match: die Partie auf {planet}
 anew.hold: 3 Sekunden halten
 anew.then: Danach ist alles wie beim ersten Start. Es gibt kein Zurück.
@@ -404,6 +410,20 @@ map.win: Gewinne {galaxy}
 map.win-of: Gewinne {needs} von {all}
 map.you-have: Du hast
 map.you-get: Zu holen
+
+# THE STORE. Coins buy another look for his own side: units, buildings, planet.
+key.store: Shop
+store.units: Ein~heiten
+store.buildings: Gebäude
+store.planet: Planet
+store.buy: Kaufen
+store.use: Benutzen
+store.in-use: In Benutzung
+store.yours: Im Besitz
+store.short coins=one: {coins} Münze fehlt
+store.short: {coins} Münzen fehlen
+store.price coins=one: {coins} Münze
+store.price: {coins} Münzen
 
 free.planet: Planet {number}
 free.number: Diese Nummer ist immer dieser Planet.

@@ -89,6 +89,10 @@ key.speed-3: Темп 3
 key.talks: Діалоги
 said.talks-once: Діалоги: один раз
 said.talks-every: Діалоги: під час кожного візиту
+key.unhear: Повторити діалоги
+said.unheard: Усі діалоги прозвучать знову
+talks.name: Повторити всі діалоги?
+talks.then: Усе розкажуть ще раз, і на здобутих планетах теж. Планети, монети й навички залишаться.
 key.privacy: Дані
 pause.privacy: Політика конфіденційності
 key.settings: Опції
@@ -110,6 +114,9 @@ anew.coins: {coins} монет
 anew.skills skills=one: {skills} навичка
 anew.skills skills=few: {skills} навички
 anew.skills: {skills} навичок
+anew.bought things=one: {things} покупка з крамниці
+anew.bought things=few: {things} покупки з крамниці
+anew.bought: {things} покупок з крамниці
 anew.match: партія на планеті {planet}
 anew.hold: Тримай 3 секунди
 anew.then: Усе стане як під час першого запуску. Скасувати це не можна.
@@ -455,6 +462,22 @@ map.win: Здобудь: {galaxy}
 map.win-of: Здобудь {needs} з {all}
 map.you-have: Маєш
 map.you-get: Приз
+
+# THE STORE. Coins buy another look for his own side: units, buildings, planet.
+key.store: Крамниця
+store.units: Загони
+store.buildings: Будівлі
+store.planet: Планета
+store.buy: Купити
+store.use: Вибрати
+store.in-use: Вибрано
+store.yours: Вже маєш
+store.short coins=one: Бракує {coins} монети
+store.short coins=few: Бракує {coins} монет
+store.short: Бракує {coins} монет
+store.price coins=one: {coins} монета
+store.price coins=few: {coins} монети
+store.price: {coins} монет
 
 # FREE PLAY
 free.planet: Планета {number}

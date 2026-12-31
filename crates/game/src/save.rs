@@ -13,7 +13,7 @@ use crate::free::scenery;
 use crate::languages;
 use crate::match_::{Match, PLAYER, Scenery, Terms, find, played};
 use crate::play::lesson;
-use crate::score::{Score, Skin, WARES, Ware};
+use crate::score::{Offer, Score, Skin, WARES, Ware};
 
 pub struct Save {
     pub settings: Settings,
@@ -21,6 +21,9 @@ pub struct Save {
     pub heard: BTreeSet<String>,
     /// The same for the match that runs, from its start. None: it began before 1.3.1, `heard` alone counts.
     pub told: Option<BTreeSet<String>>,
+    /// All talks were wanted anew: since then a win does not say that its planet was heard. In it the starts that were
+    /// heard before, the guide still knows them.
+    pub unheard: Option<BTreeSet<String>>,
     /// The words of the last talk, and its language, until a command is given: in another one it is said once more.
     pub said: Option<(String, Vec<String>)>,
     /// By `Level::id`: the best score, and the best one played hard.
@@ -83,6 +86,7 @@ impl Default for Save {
             settings: Settings::default(),
             heard: BTreeSet::new(),
             told: None,
+            unheard: None,
             said: None,
             best: BTreeMap::new(),
             hard: BTreeMap::new(),
@@ -143,6 +147,7 @@ impl Save {
                 ("found", _) => found = Some(value),
                 ("heard", _) => save.heard = value.split_whitespace().map(String::from).collect(),
                 ("told", _) => save.told = Some(value.split_whitespace().map(String::from).collect()),
+                ("unheard", _) => save.unheard = Some(value.split_whitespace().map(String::from).collect()),
                 ("said", _) => {
                     let mut words = value.split_whitespace().map(String::from);
                     save.said = words.next().map(|language| (language, words.collect()));
@@ -226,6 +231,19 @@ impl Save {
         said.is_some()
     }
 
+    /// Everything counts as not heard: talks, what the ring explains, lessons, the ends.
+    pub fn unhear(&mut self) {
+        let heard = std::mem::take(&mut self.heard).into_iter();
+        self.unheard.get_or_insert_default().extend(heard.filter(|word| word.starts_with("start")));
+        self.told = self.told.take().map(|_| BTreeSet::new());
+        self.said = None;
+    }
+
+    /// Whether there is nothing that could come anew.
+    pub fn is_unheard(&self) -> bool {
+        self.heard.is_empty() && (self.unheard.is_some() || self.best.is_empty() && self.hard.is_empty())
+    }
+
     /// What the match that runs has told, if it tells all of its planet again.
     pub fn retold(&self) -> Option<&BTreeSet<String>> {
         self.told.as_ref().filter(|_| self.settings.retold)
@@ -284,6 +302,25 @@ impl Save {
     /// Whether the galaxy is won that puts this up for sale.
     pub fn sells(&self, ware: &Ware) -> bool {
         galaxies().iter().any(|galaxy| galaxy.id == ware.after && self.has_won_number(galaxy.last()))
+    }
+
+    /// How this stands for the player.
+    pub fn offer(&self, ware: &Ware) -> Offer {
+        match ware.price.checked_sub(self.purse()) {
+            _ if self.bought.contains_key(ware.name) => Offer::Bought,
+            _ if !self.sells(ware) => Offer::Closed,
+            Some(short) if short > 0 => Offer::Short(short),
+            _ => Offer::Open,
+        }
+    }
+
+    /// Pays for it. False, and nothing changes, if it cannot be bought: this is the only way to buy.
+    pub fn buy(&mut self, ware: &'static Ware) -> bool {
+        let is_open = self.offer(ware) == Offer::Open;
+        if is_open {
+            self.bought.insert(ware.name, ware.price);
+        }
+        is_open
     }
 
     /// Matches that begin from now on show it. One that runs keeps its look.
@@ -504,6 +541,9 @@ impl fmt::Display for Save {
         if !self.heard.is_empty() {
             writeln!(f, "heard{}", self.heard.iter().map(|word| format!(" {word}")).collect::<String>())?;
         }
+        if let Some(before) = &self.unheard {
+            writeln!(f, "unheard{}", before.iter().map(|word| format!(" {word}")).collect::<String>())?;
+        }
         if let Some(told) = &self.told {
             writeln!(f, "told{}", told.iter().map(|word| format!(" {word}")).collect::<String>())?;
         }
@@ -703,6 +743,35 @@ mod tests {
             assert_eq!((read.look, read.home), (save.look, save.home), "{}", ware.name);
             assert!(read.uses(ware.skin) && galaxies().iter().any(|galaxy| galaxy.id == ware.after));
         }
+    }
+
+    #[test]
+    fn nothing_is_bought_twice_without_coins_or_before_its_galaxy_is_won() {
+        let ware = |name: &str| WARES.iter().find(|ware| ware.name == name).unwrap();
+        let [units, buildings, planet, saucer] =
+            ["keep-units", "keep-buildings", "keep-planet", "saucer-units"].map(ware);
+        let won = |ids: &[u32]| -> String {
+            ids.iter().map(|id| format!("best {id} 90\nhard {id} 90\n")).collect()
+        };
+        let mut save = Save::read(&format!("map 2\n{}", won(&[31, 32, 33, 47, 34, 48])), &[]);
+        assert_eq!((save.purse(), save.offer(units), save.buy(units)), (12, Offer::Closed, false));
+        save.best.insert(49, 90);
+        for (ware, offer, bought, left) in [
+            (saucer, Offer::Closed, false, 13),
+            (units, Offer::Open, true, 7),
+            (units, Offer::Bought, false, 7),
+            (buildings, Offer::Short(3), false, 7),
+            (planet, Offer::Open, true, 3),
+        ] {
+            assert_eq!(
+                (save.offer(ware), save.buy(ware), save.purse()),
+                (offer, bought, left),
+                "{}",
+                ware.name
+            );
+        }
+        assert_eq!(save.bought, [("keep-planet", 4), ("keep-units", 6)].into());
+        assert_eq!(save.look, Look::default(), "to buy is not to use");
     }
 
     #[test]

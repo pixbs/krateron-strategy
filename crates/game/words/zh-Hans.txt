@@ -82,6 +82,10 @@ key.speed-3: 速度3
 key.talks: 对话
 said.talks-once: 对话，只说一次
 said.talks-every: 对话，每次都说
+key.unhear: 重听对话
+said.unheard: 全部对话都会重来
+talks.name: 重听全部对话？
+talks.then: 所有对话都会重来，赢下的星球上也一样。星球、金币和技能都保留。
 key.privacy: 隐私
 pause.privacy: 隐私政策
 key.settings: 设置
@@ -97,6 +101,7 @@ anew.gone: 将永远失去：{all}。
 anew.planets: {planets}颗星球
 anew.coins: {coins}枚金币
 anew.skills: {skills}项技能
+anew.bought: {things}件商店物品
 anew.match: {planet}上的这一局
 anew.hold: 按住3秒
 anew.then: 一切都会回到第一次打开时的样子。无法撤销。
@@ -349,6 +354,18 @@ map.win: 赢下{galaxy}
 map.win-of: {all}个中赢下{needs}个
 map.you-have: 已得到
 map.you-get: 能得到
+
+# THE STORE. Coins buy another look for his own side: units, buildings, planet.
+key.store: 商店
+store.units: 小队
+store.buildings: 建筑
+store.planet: 星球
+store.buy: 购买
+store.use: 使用
+store.in-use: 使用中
+store.yours: 已拥有
+store.short: 还差{coins}枚金币
+store.price: {coins}枚金币
 
 # Free play.
 free.planet: 星球{number}

@@ -11,7 +11,9 @@ use crate::match_::Match;
 use crate::play::hud::Zones;
 use crate::play::stage::Room;
 use crate::save::Save;
-use crate::{Control, Input, Output, Screen, anew, free, guide, languages, map, play, settings, title};
+use crate::{
+    Control, Input, Output, Screen, anew, free, guide, languages, map, play, settings, store, title,
+};
 
 /// One place: it takes touches, draws itself and says where to go next.
 pub(crate) trait Place {
@@ -159,12 +161,16 @@ pub(crate) enum Go {
     Left,
     /// The guide, at the page of a skill or at the newest one. The place it was opened from waits as it is.
     Guide(Option<Skill>),
+    /// Where coins buy looks. The map waits as it is.
+    Store,
     /// The settings. The pause they were opened from waits as it is.
     Settings,
     /// The list of languages. The settings wait as they are.
     Languages,
     /// The questions before the game starts anew. The settings wait as they are.
     Anew,
+    /// The question before all talks come anew. The settings wait as they are.
+    Unhear,
     /// To the place that waits, the last one first.
     Back,
 }
@@ -182,9 +188,11 @@ pub(crate) fn open(go: Go, shared: &Shared) -> Box<dyn Place> {
         Go::Play { level, hard } => Box::new(play::Play::start(level, hard)),
         Go::Left => Box::new(play::Play::left()),
         Go::Guide(thing) => Box::new(guide::Guide::at(thing)),
+        Go::Store => Box::new(store::Store::default()),
         Go::Settings => Box::new(settings::Page::default()),
         Go::Languages => Box::new(languages::Languages::default()),
         Go::Anew => Box::new(anew::Page::new(shared)),
+        Go::Unhear => Box::new(anew::Page::talks()),
     }
 }
 
