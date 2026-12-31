@@ -408,10 +408,10 @@ week.name: 每周星球
 week.left: 还剩{days}天
 week.ready: 今天的机会还在
 week.is-open: 有一局没打完
-week.best: 本周最高分：{score}
-week.last: 上周最高分：{score}
+week.best: 你本周的最高分：{score}
+week.last: 你上周的最高分：{score}
 week.new: 大家同玩一颗星球
-week.a-day: 每天一次机会。
+week.a-day: 每天一次机会。取最高得分。
 week.ends: {days}天后结束。
 week.next: {hours}小时后可再试一次。
 week.open ago=0: 今天的这局还没打完。

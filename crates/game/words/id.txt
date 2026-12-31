@@ -417,10 +417,10 @@ week.name: Planet pekan ini
 week.left: Sisa {days} hari
 week.ready: Percobaan hari ini siap
 week.is-open: Belum selesai
-week.best: Skor terbaik pekan ini: {score}
-week.last: Skor terbaik pekan lalu: {score}
+week.best: Skor terbaikmu pekan ini: {score}
+week.last: Skor terbaikmu pekan lalu: {score}
 week.new: Planet yang sama untuk semua
-week.a-day: Sehari satu kali coba.
+week.a-day: Coba sekali sehari. Skor terbaik yang dihitung.
 week.ends: Berakhir {days} hari lagi.
 week.next: Bisa coba lagi dalam {hours} jam.
 week.open ago=0: Percobaan hari ini belum selesai.

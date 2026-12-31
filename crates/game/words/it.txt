@@ -443,10 +443,10 @@ week.left days=one: Ancora {days} giorno
 week.left: Ancora {days} giorni
 week.ready: Il tentativo di oggi è pronto
 week.is-open: Tentativo in corso
-week.best: Record di questa settimana: {score}
-week.last: Record della settimana scorsa: {score}
+week.best: Il tuo record di questa settimana: {score}
+week.last: Il tuo record della settimana scorsa: {score}
 week.new: Lo stesso pianeta per tutti
-week.a-day: Un tentativo al giorno.
+week.a-day: Un tentativo al giorno. Conta il punteggio migliore.
 week.ends days=one: Finisce tra {days} giorno.
 week.ends: Finisce tra {days} giorni.
 week.next hours=one: Prossimo tentativo tra {hours} ora.

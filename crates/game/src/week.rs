@@ -453,7 +453,7 @@ mod tests {
             game.input(Input::Service(Some((Service::PlayGames, Player::Own))));
             tap(&mut game, "Map");
             assert!(
-                game.said().contains(&format!("Best score this week: {score}")) == (score > 0),
+                game.said().contains(&format!("Your best score this week: {score}")) == (score > 0),
                 "{}",
                 game.said()
             );
@@ -521,8 +521,8 @@ mod tests {
     fn its_screen_tells_of_last_week_until_a_try_begins_and_never_of_nothing() {
         let first = |text: &str| read(text).week(SUN).words().0;
         let at = week(SUN);
-        assert_eq!(first(&format!("week {} 104\n", at - 1)), "Best score last week: 104");
-        assert_eq!(first(&format!("week {} 104\nweek {at} 90\n", at - 1)), "Best score this week: 90");
+        assert_eq!(first(&format!("week {} 104\n", at - 1)), "Your best score last week: 104");
+        assert_eq!(first(&format!("week {} 104\nweek {at} 90\n", at - 1)), "Your best score this week: 90");
         for text in [
             format!("week {} 0\n", at - 1),
             format!("week {} 104\n", at - 2),
