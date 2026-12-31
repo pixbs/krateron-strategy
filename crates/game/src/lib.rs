@@ -294,7 +294,7 @@ impl Game {
             output.vary(self.heard);
             self.heard += 1;
         }
-        if output.save.is_some() || self.achieved.is_none() {
+        if !self.is_scene && (output.save.is_some() || self.achieved.is_none()) {
             let now = self.shared.save.achieved();
             let is_new = !now.is_empty() && self.achieved.as_ref() != Some(&now);
             output.achieved = is_new.then(|| now.clone());

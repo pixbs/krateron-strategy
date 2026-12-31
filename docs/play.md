@@ -386,7 +386,7 @@ Shown when a planet is won: [phone](interface/win-phone.png), [desktop](interfac
 
 ## Achievements
 
-32 of them, the same on every device. The game finds out what was achieved and tells its shell, which hands it to the stores. No screen of the game shows them. The list is `crates/game/achievements.txt`: id, points, steps, in the order players see them.
+32 of them, the same on every device. The game finds out what was achieved and tells its shell, which hands it to the stores. No screen of the game shows them: two keys in the pause of the map open those of the phone. The list is `crates/game/achievements.txt`: id, points, steps, in the order players see them.
 
 | Id | Name | What one does | Points | Steps | From |
 |---|---|---|---|---|---|
@@ -429,6 +429,17 @@ Shown when a planet is won: [phone](interface/win-phone.png), [desktop](interfac
 - Nothing brings `week1` and `week5` yet.
 - **Told** in `Output::achieved`, once after the start, then when it has changed: all that has begun, one a line with how far it is, `first 1`, `planets21 14`. Then `score 1312`: the best scores of all planets of the map, normal and hard, added. A first start tells nothing.
 - Each line says how far it is and not how much came, so a store can get it twice and counts it once. After a new start the game counts from nothing: what is told then is lower than what a store has, and changes nothing there.
+
+### Game Center and Play Games
+
+`Input::Service`: what the device has, and who is signed in there. `Game::asks`: what the shell has to do. On the web and in the app from GitHub there is nothing, so no key and no word of it.
+
+- **Nothing connects before the player has tapped.** `service never` in the save. A tap on Achievements, Leaderboards or the switch in the settings turns it `on`, the switch turns it `off`, both at once. It is kept with the settings, a new start leaves it.
+- After each start the shell hears first how it stands, before the first picture. Then only what is new: `on`, `off`, `anew` after a new start, `achievements` and `leaderboards` to open them.
+- As long as the shell says that nobody is connected, the plate above the keys says so too. With somebody else signed in the keys do nothing.
+- Ring tells of it once, with the first win after which Tuff is won, if nobody has tapped. `heard service`. Talks anew brings it again.
+- A scene says itself what the device has, asks nothing and hands out nothing.
+- `Game::time`: the seconds since 1970, before each frame.
 
 ## A level as text
 

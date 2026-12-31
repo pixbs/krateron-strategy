@@ -1,4 +1,4 @@
-Signs of 1.4.0, as `crates/kit/sprites/README.md` writes them: small, then big.
+A sign of 1.5.0, as `crates/kit/sprites/README.md` writes them: small, then big.
 
 week 11 9
 ..n.....n..
@@ -10,53 +10,6 @@ n.........n
 n.n.n.n...n
 n.........n
 nnnnnnnnnnn
-
-podium 13 9
-....nnnnn....
-....nn.nn....
-....n..nn....
-nnn.nn.nn....
-nnn.nn.nn....
-nnn.nn.nn.nnn
-nnn.nnnnn.nnn
-nnn.nnnnn.nnn
-nnn.nnnnn.nnn
-
-trophy 10 10
-..nnnnnn..
-nnnnnnnnnn
-n.nnnnnn.n
-n.nnnnnn.n
-nnnnnnnnnn
-..nnnnnn..
-...nnnn...
-....nn....
-....nn....
-..nnnnnn..
-
-controller 13 10
-...nn...nn...
-..nnnnnnnnn..
-.nnnnnnnnnnn.
-.nn.nnnn.nnn.
-.n...nn.n.nn.
-nnn.nnnn.nnnn
-nnnnnnnnnnnnn
-nnnn.....nnnn
-nnn.......nnn
-.n.........n.
-
-controller-off 13 10
-n..nn...nn...
-.nn.nnnnnnn..
-..nn.nnnnnnn.
-.n..n..n.nnn.
-.n...nn.n.nn.
-nnn.n.nn.nnnn
-nnnnnn..n..nn
-nnnn.....nn.n
-nnn.......nn.
-.n..........n
 
 week 22 19
 ....nn..........nn....
@@ -78,80 +31,3 @@ nn..................nn
 nn..................nn
 nnnnnnnnnnnnnnnnnnnnnn
 .nnnnnnnnnnnnnnnnnnnn.
-
-podium 22 18
-.......nnnnnnnn.......
-.......nnnnnnnn.......
-.......nnnnnnnn.......
-.......nnn..nnn.......
-.......nn...nnn.......
-.......n....nnn.......
-.......nnn..nnn.......
-nnnnnn.nnn..nnn.......
-nnnnnn.nnn..nnn.......
-nnnnnn.nnn..nnn.......
-nnnnnn.nnn..nnn.......
-nnnnnn.nnn..nnn.nnnnnn
-nnnnnn.nnnnnnnn.nnnnnn
-nnnnnn.nnnnnnnn.nnnnnn
-nnnnnn.nnnnnnnn.nnnnnn
-nnnnnn.nnnnnnnn.nnnnnn
-nnnnnn.nnnnnnnn.nnnnnn
-nnnnnn.nnnnnnnn.nnnnnn
-
-trophy 20 19
-....nnnnnnnnnnnn....
-....nnnnnnnnnnnn....
-nnnnnnnnnnnnnnnnnnnn
-nnnnnnnnnnnnnnnnnnnn
-nn..nnnnnnnnnnnn..nn
-nn..nnnnnnnnnnnn..nn
-nn..nnnnnnnnnnnn..nn
-nnn.nnnnnnnnnnnn.nnn
-.nnnnnnnnnnnnnnnnnn.
-..nnnnnnnnnnnnnnnn..
-.....nnnnnnnnnn.....
-......nnnnnnnn......
-........nnnn........
-.........nn.........
-.........nn.........
-........nnnn........
-......nnnnnnnn......
-.....nnnnnnnnnn.....
-.....nnnnnnnnnn.....
-
-controller 24 16
-......nnnnnnnnnnnn......
-....nnnnnnnnnnnnnnnn....
-...nnnnnnnnnnnnnnnnnn...
-..nnnnnnnnnnnnnnnnnnnn..
-..nnnn..nnnnnnnnn..nnn..
-..nnnn..nnnnnnnnn..nnn..
-.nnn......nnnnn..nn..nn.
-.nnn......nnnnn..nn..nn.
-.nnnnn..nnnnnnnnn..nnnn.
-.nnnnn..nnnnnnnnn..nnnn.
-nnnnnnnnnnnnnnnnnnnnnnnn
-nnnnnnnnnnnnnnnnnnnnnnnn
-nnnnnnn..........nnnnnnn
-nnnnnn............nnnnnn
-nnnnn..............nnnnn
-.nnn................nnn.
-
-controller-off 24 16
-nn....nnnnnnnnnnnn......
-.nnn..nnnnnnnnnnnnnn....
-..nnn...nnnnnnnnnnnnn...
-....nnn...nnnnnnnnnnnn..
-.....nnn...nnnnnn..nnn..
-..nn...nnn...nnnn..nnn..
-.nnn....nnn...n..nn..nn.
-.nnn......nnn....nn..nn.
-.nnnnn.....nnn.....nnnn.
-.nnnnn..nn...nnn...nnnn.
-nnnnnnnnnnn...nnn...nnnn
-nnnnnnnnnnnnn...nnn...nn
-nnnnnnn..........nnn...n
-nnnnnn.............nnn..
-nnnnn...............nnn.
-.nnn..................nn
