@@ -260,6 +260,7 @@ stuck.name: 誰也無法前進
 stuck.text: 本回合結束後你就輸了。
 stuck.open: 讓一支小隊遠離對手，就能繼續。
 rival.lost-base: {side}失去基地
+rival.lost-base-text ore=0: 他們有了一座新基地。
 rival.lost-base-text: 很好，一部分礦石是你的了。他們有了一座新基地。
 rival.cut: {side}被切成兩塊
 rival.cut-energy: 他們每回合多1塊礦石。但切出去的小隊要是能量不足，對你就是好事。

@@ -264,6 +264,7 @@ stuck.name: 더는 아무도 나아갈 수 없다
 stuck.text: 이번 턴이 끝나면 진다.
 stuck.open: 유닛 하나를 경계에서 빼면 계속된다.
 rival.lost-base: {side}이 기지를 잃었다
+rival.lost-base-text ore=0: 상대는 새 기지를 세웠다.
 rival.lost-base-text: 잘됐다. 광석 일부를 얻었다. 상대는 새 기지를 세웠다.
 rival.cut: {side}의 땅이 둘로 끊겼다
 rival.cut-energy: 상대는 광석을 1 더 얻지만, 거기 유닛의 전기가 떨어지면 내게 이득이다.
