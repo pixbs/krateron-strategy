@@ -34,7 +34,7 @@ planet.32.founds.1.ring: Diese Basis hat niemand gebaut. Auf Land ohne Basis ent
 planet.32.win.1.ring: Unter diesem Eis schliefen Solarzellen. Sie machen zwei Einheiten satt. Nimm sie mit.
 planet.32.win.2.ring: Ein paar Einheiten von Blau sind zu uns gekommen. Sie sind den Streit leid.
 
-planet.33: Der andere Anführer
+planet.33: Blaus Anführer
 planet.33.card: Hier sitzt Blaus Anführer.|Seine Basis fällt oder deine.
 planet.33.start.1.ring: Hier hat Blaus Anführer seine Hauptbasis. Ein Rang 2 geht in Basen hinein. Ein Rang 2 von Blau auch in deine.
 planet.33.start.2.ring: Lerne Rang 2 auch hier, befördere eine Einheit und nimm die Basis von Blau, bevor Blau deine nimmt.
@@ -237,14 +237,14 @@ planet.43.win.1.lady bought=1: Im Abendlicht ist Ihre Basis beinahe ...
 planet.43.win.2.ring: Beinahe was?
 planet.43.win.3.lady: Nichts. Gehen Sie.
 
-planet.45: Die schönste Aussicht
-planet.45.card: Die schönste Aussicht. Nimm sie,|dann muss sie mit dir reden.
+planet.45: Beste Aussicht
+planet.45.card: Die beste Aussicht. Nimm sie,|dann muss sie mit dir reden.
 planet.45.start.1.ring: Ein Brief von ihr. „Sehr geehrte Nachbarn. Ziehen Sie fort. Mit freundlichen Grüßen.“
 planet.45.start.2.hood: Die Handschrift ist wirklich schön.
-planet.45.start.3.ring: Hier wohnt sie, wegen der schönsten Aussicht von allen. Nimm sie ihr, dann muss sie mit uns reden.
+planet.45.start.3.ring: Hier wohnt sie, wegen der besten Aussicht von allen. Nimm sie ihr, dann muss sie mit uns reden.
 planet.45.start.4.ring: Das Land hat drei Arme. Wer die Mitte hält, hält alle drei.
 planet.45.claim.1.lady: Sie stehen im Bild!
-planet.45.win.1.lady: Jetzt haben Sie die schönste Aussicht. Und ich habe keine.
+planet.45.win.1.lady: Jetzt haben Sie die beste Aussicht. Und ich habe keine.
 planet.45.win.2.ring: Sie können sie zurückhaben. Wir wollen nur einen Platz zum Bleiben.
 planet.45.win.3.lady: Einfach so?
 planet.45.win.4.lady: Dann bleiben Sie. Aber ein wenig weiter links. Noch etwas. Halt.

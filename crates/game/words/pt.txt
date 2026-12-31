@@ -389,9 +389,9 @@ end.of-all: {now} de {all}
 end.opens: {galaxy} está aberta.
 end.open-more: {galaxies} galáxias abertas
 end.open-names: {names}.
-end.more-turns: Vença em {turns} turnos e ganhe mais pontos.
-end.more-bases: Não perca nenhuma base e ganhe mais pontos.
-end.more-units: Não perca nenhuma unidade e ganhe mais pontos.
+end.more-turns: Em {turns} turnos você faz mais pontos.
+end.more-bases: Sem perder base você faz mais pontos.
+end.more-units: Sem perder unidade você faz mais pontos.
 end.held: O {side} dominou {wanted} de {land} casas por {turns} turnos.
 end.held turns=1: O {side} dominou {wanted} de {land} casas.
 end.last-base: Turno {turn}: uma patente {rank} tomou sua última base.|Não sobrou casa livre para outra.

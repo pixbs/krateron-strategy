@@ -8,7 +8,8 @@
 #   Lady       Madame                Commander  Commandant
 #
 # The galaxies, by the everyday name of the rock:
-#   Tuf, Obsidienne, Galène (galena), Ambre, Silex (flint), Granit
+#   Tuf, Obsidian, Galène (galena), Ambre, Silex (flint), Granit. `Obsidienne` is the word, and 7 pixels too wide:
+#   on the map of galaxies three closed ones say `Gagne Obsidienne` side by side. Take it when the map gives room.
 #
 # One word for one thing:
 #   base            base (f)               panels         panneaux (m)
@@ -430,9 +431,9 @@ end.of-all: {now} sur {all}
 end.opens: {galaxy} est ouverte.
 end.open-more: {galaxies} galaxies sont ouvertes
 end.open-names: {names}.
-end.more-turns: Finis en {turns} tours pour un meilleur score.
-end.more-bases: Ne perds aucune base pour un meilleur score.
-end.more-units: Ne perds aucune unité pour un meilleur score.
+end.more-turns: En {turns} tours, le score monte.
+end.more-bases: Sans perdre de base, le score monte.
+end.more-units: Sans perdre d’unité, le score monte.
 end.held: {side} ont tenu {wanted} cases sur {land} pendant {turns} tours.
 end.held turns=1: {side} ont tenu {wanted} cases sur {land}.
 end.last-base: Tour {turn} : un rang {rank} a pris ta dernière base.|Plus une case libre pour en fonder une autre.

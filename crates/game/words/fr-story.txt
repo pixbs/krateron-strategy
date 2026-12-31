@@ -45,7 +45,7 @@ planet.33.win.2.ring: Leur chef a demandé du travail. J’ai dit : compte les a
 planet.33.win.3.ring: Un message. D’un certain Capuche. Il dit que c’est urgent, et très triste.
 
 # Stealth keep.
-galaxy.obsidian: Obsidienne
+galaxy.obsidian: Obsidian
 galaxy.obsidian.loss.1.hood: C’était juste un entraînement, hein ?
 
 planet.47: La rencontre
