@@ -35,14 +35,15 @@ thing.high-tower: high tower
 thing.unit: unit
 
 # KEYS. Those below stand alone, some under a star, some under a hexagon, where a longer word takes two rows.
-# "Room" is the width of one row in pixels, a letter has about 6. ~ is where a long word may break: docs/words.md.
+# "Room" is the width of one row in pixels, a letter has about 6. ~ is where a long word may break,
+# but never on a key: docs/words.md.
 # Room: 92 pixels.
 key.end: End turn
 # While a rival moves: he goes on faster. Room: 92 pixels.
 key.faster: Faster
 # On a star of its own. Room: 50 pixels.
 key.win: Win
-# Room: 60 pixels, 2 rows.
+# Beside the star. Room: 72 pixels, 2 rows.
 key.close: Close
 key.undo: Undo
 key.back: Back
@@ -59,15 +60,16 @@ key.hard: Hard
 key.title: Krateron
 # On the title and the map: begin. Room: 92 pixels.
 key.play: Play
-# To free play, and to all galaxies. Room: 60 pixels, 2 rows.
+# To free play. Room: 66 pixels, 2 rows.
 key.free: Free play
+# To all galaxies, beside the long name of a planet. Room: 60 pixels, 2 rows.
 key.galaxies: Galaxies
-# In the guide. Room: 60 pixels, 2 rows.
+# In the guide. Room: 72 pixels, 2 rows.
 key.page-before: Before
 key.next-page: Next
-# In free play: type the number of a planet. Room: 60 pixels, 2 rows.
+# In free play: type the number of a planet. Room: 72 pixels, 2 rows.
 key.find: Find
-# How large, how many rivals, how sharp they are, another one by chance: four side by side. Room: 59 pixels, 2 rows.
+# How large, how many rivals, how sharp they are, another one by chance: four side by side. Room: 62 pixels, 2 rows.
 # Sharp: how cleverly the rivals play, 1 to 3. Not how strong their units are.
 key.size: Size
 key.rivals: Rivals
@@ -100,13 +102,13 @@ key.map: Map
 # In the settings: on or off. Room: 59 pixels, 2 rows.
 key.sound: Sound
 key.music: Music
-# Whether pictures move. Room: 59 pixels, 2 rows.
+# Whether pictures move. Room: 62 pixels, 2 rows.
 key.motion: Motion
 # How fast the rivals move. Room: 59 pixels, 2 rows.
 key.speed-1: Speed 1
 key.speed-2: Speed 2
 key.speed-3: Speed 3
-# To the list of languages, below the sign with letters. It is the title of that list too: one word. Room: 59 pixels.
+# To the list of languages, below the usual sign, 文A. It is the title of that list too: one word. Room: 59 pixels.
 key.language: Language
 # How often the figures of the story talk, below a speech bubble. One of the two stands there and says how it is set:
 # they talk once, or again at every visit to a planet, each time a match begins there. Room: 59 pixels, 2 rows.
@@ -469,7 +471,7 @@ map.you-get: You get
 # the map lead to, and the star of its pause. One word. Room: 92 pixels.
 key.store: Store
 # In a hexagon, above a price in coins. Units: how all his units look. Buildings: base, drill, panels and towers. Planet:
-# the ground free play stands on. Room: 49 pixels, 2 rows.
+# the ground free play stands on. Room: 53 pixels, 2 rows.
 store.units: Units
 store.buildings: Buildings
 store.planet: Planet

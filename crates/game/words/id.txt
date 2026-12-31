@@ -385,7 +385,7 @@ map.you-get: Hadiah
 # THE STORE. Coins buy another look for his own side: units, buildings, planet.
 key.store: Toko
 store.units: Unit
-store.buildings: Bangun~an
+store.buildings: Gedung
 store.planet: Planet
 store.buy: Beli
 store.use: Pakai

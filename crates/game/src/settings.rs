@@ -5,9 +5,8 @@ use kit::key::{BELOW, Form, Key as Cap, SECOND, State, Touch};
 use kit::plate::Told;
 use kit::{Picture, Tone, motion, text};
 
-use crate::place::{Frame, Go, Main, Place, Row, Shared, places};
+use crate::place::{AIR, Frame, Go, LEAST, Main, Place, Row, Shared, places};
 use crate::play::hud::Zones;
-use crate::play::pause::{AIR, LEAST};
 use crate::save::{Save, Settings};
 use crate::scenes::Scene;
 use crate::space::{Camera, draw_stars};
@@ -196,7 +195,7 @@ impl Plan {
         let place = apart - LEAST;
         // Of two words that come too near the wider one breaks.
         let mut near: Vec<Item> = Vec::new();
-        let widest_row = |item: Item| match text::broken(item.widest(), place, false) {
+        let widest_row = |item: Item| match text::whole(item.widest(), place) {
             (first, Some(second)) => text::width(first, false).max(text::width(second, false)),
             _ => wide(item),
         };
@@ -209,7 +208,7 @@ impl Plan {
             near.push(item);
         }
         let room = |item| if near.contains(&item) { place } else { wide(item).max(place) };
-        let is_broken = |item| near.contains(&item) && text::broken(item.widest(), place, false).1.is_some();
+        let is_broken = |item| near.contains(&item) && text::whole(item.widest(), place).1.is_some();
         // What the second rows of words above this row take.
         let more = |row: i32| {
             let has_second = |one: &i32| keys.iter().any(|(item, _, [at, _])| at == one && is_broken(*item));

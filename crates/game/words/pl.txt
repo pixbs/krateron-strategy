@@ -448,7 +448,7 @@ map.you-get: Nagroda
 
 # THE STORE. Coins buy another look for his own side: units, buildings, planet.
 key.store: Sklep
-store.units: Od~działy
+store.units: Oddziały
 store.buildings: Budynki
 store.planet: Planeta
 store.buy: Kup

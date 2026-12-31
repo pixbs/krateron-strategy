@@ -432,8 +432,8 @@ map.you-get: Consigues
 
 # THE STORE. Coins buy another look for his own side: units, buildings, planet.
 key.store: Tienda
-store.units: Uni~dades
-store.buildings: Edi~ficios
+store.units: Unidades
+store.buildings: Edificios
 store.planet: Planeta
 store.buy: Comprar
 store.use: Usar

@@ -10,7 +10,7 @@
 #   turn Zug                   move ziehen                   guarded bewacht
 #   coin Münze                 score Punkte                  goal Ziel
 #   Crossing Sprung            Again Nochmal                 Harvest Ernte
-#   Deep drill Tiefbohrer      sharp stark                   free play freies Spiel
+#   Deep drill Tiefer Bohrer      sharp stark                   free play freies Spiel
 #   leader Anführer            columns Säulen                counter Schalter
 #
 # The player is `du`. The sides are names without an article: Blau, Rang 2 von Blau.
@@ -44,7 +44,7 @@ key.end: Zug fertig
 key.faster: Schneller
 key.win: Sieg
 key.close: Schließen
-key.undo: Rück~gängig
+key.undo: Rückgängig
 key.back: Zurück
 key.map: Karte
 key.go-on: Spielen
@@ -72,7 +72,7 @@ key.rank-up: Befördern
 key.panels: Paneele
 key.drill: Bohrer
 key.tower: Turm
-key.high-tower: Hoch~turm
+key.high-tower: Hoher Turm
 key.rank: Rang {rank}
 key.base: Basis
 key.build: Bauen
@@ -323,9 +323,9 @@ skill.crossing: Sprung
 skill.again: Nochmal
 skill.drill: Bohrer
 skill.harvest: Ernte
-skill.deep-drill: Tief~bohrer
+skill.deep-drill: Tiefer Bohrer
 skill.tower: Turm
-skill.high-tower: Hoch~turm
+skill.high-tower: Hoher Turm
 skill-text.rank-2: Befördere eine Einheit. Sie nimmt Rang 1, Bohrer und Basen.
 skill-text.rank-3: Nimmt alles und frisst 1 Erz pro Zug.
 skill-text.panels: Bau Paneele. Sie geben 2 Energie pro Zug.
@@ -395,7 +395,7 @@ map.you-get: Zu holen
 
 # THE STORE. Coins buy another look for his own side: units, buildings, planet.
 key.store: Shop
-store.units: Ein~heiten
+store.units: Einheiten
 store.buildings: Gebäude
 store.planet: Planet
 store.buy: Kaufen
