@@ -237,7 +237,7 @@ ALL = [
 # The two leaderboards: the planets of an achievement, and the key that leads to the leaderboards in the game.
 BOARDS = [
     ("board.score", "Score", "n", lambda: planets((2, -7, -4), (3, 7, -4), (1, 0, 7)), "podium", False),
-    ("board.week", "Weekly planet", "n", lambda: planets((3, 0, -2)), ("again", "podium"), False),
+    ("board.week", "Weekly planet", "n", lambda: planets((3, 0, -6)), ("again", "podium"), False),
 ]
 
 

@@ -18,7 +18,8 @@ const LETTERS: &str = "nsgwryebdtpf";
 const WIDE: i32 = 480;
 const HIGH: i32 = 270;
 /// The planet of the week: a scene of a planet alone, and the screen that makes it as large as it is wanted here.
-const WEEK: (&str, Screen) = ("planet-3", Screen { width: 420, height: 240, density: 1.0, covered: [0.0; 4] });
+const WEEK: (&str, Screen) =
+    ("planet-3", Screen { width: 420, height: 240, density: 1.0, covered: [0.0; 4] });
 
 pub fn run(words: &[&str]) -> Outcome {
     let text = fs::read_to_string(root().join(BADGES)).map_err(|why| format!("{BADGES}: {why}"))?;
@@ -88,8 +89,11 @@ fn lines(picture: &mut Picture, mut left: HashSet<[i32; 2]>, bands: &[(Tone, usi
     for &(tone, thick) in bands {
         for _ in 0..thick {
             let around = |[x, y]: [i32; 2]| [[x - 1, y], [x + 1, y], [x, y - 1], [x, y + 1]];
-            let edge: Vec<_> =
-                left.iter().copied().filter(|at| around(*at).iter().any(|near| !left.contains(near))).collect();
+            let edge: Vec<_> = left
+                .iter()
+                .copied()
+                .filter(|at| around(*at).iter().any(|near| !left.contains(near)))
+                .collect();
             for [x, y] in edge {
                 picture.set(x, y, tone);
                 left.remove(&[x, y]);
@@ -120,7 +124,9 @@ fn framed(space: &Picture) -> Result<Picture, String> {
     }
     let planet: Vec<[i32; 2]> =
         (0..high).flat_map(|y| (0..wide).map(move |x| [x, y])).filter(|at| !sky.contains(at)).collect();
-    let span = |i: usize| planet.iter().fold([i32::MAX, i32::MIN], |[least, most], at| [least.min(at[i]), most.max(at[i])]);
+    let span = |i: usize| {
+        planet.iter().fold([i32::MAX, i32::MIN], |[least, most], at| [least.min(at[i]), most.max(at[i])])
+    };
 
     // Space without its planet: what lies at the right of it.
     let mut picture = cut(space, [space.width as i32 - WIDE / 2, space.height as i32 / 2]);
@@ -161,12 +167,14 @@ fn space() -> Result<Picture, String> {
     Ok(game.picture().clone())
 }
 
-/// The middle of the planet in space: of the columns and rows with much snow. Stars have a pixel of it, lines none.
+/// The middle of the planet in space, with all that stands on it: of the columns and rows with much that is
+/// neither night nor shade. A star is one pixel, the lines of the orbits are shade.
 fn middle(space: &Picture) -> [i32; 2] {
-    let snow = |x: i32, y: i32| space.at(x, y) == Some(Tone::Snow);
+    let planet =
+        |x: i32, y: i32| space.at(x, y).is_some_and(|tone| tone != Tone::Night && tone != Tone::Shade);
     let (wide, high) = (space.width as i32, space.height as i32);
-    let columns: Vec<i32> = (0..wide).filter(|x| (0..high).filter(|y| snow(*x, *y)).count() > 5).collect();
-    let rows: Vec<i32> = (0..high).filter(|y| (0..wide).filter(|x| snow(*x, *y)).count() > 5).collect();
+    let columns: Vec<i32> = (0..wide).filter(|x| (0..high).filter(|y| planet(*x, *y)).count() > 5).collect();
+    let rows: Vec<i32> = (0..high).filter(|y| (0..wide).filter(|x| planet(*x, *y)).count() > 5).collect();
     [columns, rows].map(|found| (found.first().unwrap_or(&0) + found.last().unwrap_or(&0)) / 2)
 }
 
