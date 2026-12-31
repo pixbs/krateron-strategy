@@ -199,7 +199,7 @@ class Games(private val activity: Activity, private val wake: () -> Unit) {
         val there = when {
             opened == null -> emptyList()
             conflict != null -> listOf(conflict.snapshot, conflict.conflictingSnapshot)
-            else -> listOf(opened.data)
+            else -> listOfNotNull(opened.data)
         }
         val texts = there.mapNotNull(::text)
         if (there.isEmpty() || texts.size < there.size || !isOn || player != OWN || left == 0) {
