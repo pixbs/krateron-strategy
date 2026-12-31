@@ -29,7 +29,10 @@ pub fn tie(state: &State) -> Option<Side> {
         return None;
     }
     let tiles = |side: Side| state.tiles.iter().filter(|tile| tile.side == Some(side)).count();
-    living.into_iter().rev().max_by_key(|&side| (tiles(side), side != Side::Red))
+    let most = living.iter().copied().rev().max_by_key(|&side| (tiles(side), side != Side::Red))?;
+    // Who holds the land the level asks for wins by that, though another may have more.
+    let holds = |side: &Side| *side != most && state.streak[*side as usize] > 0;
+    (!living.iter().any(holds)).then_some(most)
 }
 
 /// Whether the realm could take a tile beside it, with all the ore there is. Its side knows all it can learn.
@@ -115,6 +118,8 @@ mod tests {
         assert_eq!(tie(&red), Some(Side::Red));
         let equal = state(&format!("{FIRST}\nred 11\nblue 8 16 18\nred rank1 6\nblue rank1 8"));
         assert_eq!(tie(&equal), Some(Side::Blue));
+        let holds = state(&format!("{equal}\nstreak 1 0 0 0"));
+        assert_eq!(tie(&holds), None, "red wins by the land it holds");
     }
 
     #[test]
