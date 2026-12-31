@@ -62,7 +62,7 @@ All from `.look`, drawn by the game.
 
 For the first bundle with Play Games, 1.5.0. Not filled in yet: the owner says yes first. The policy at https://krateron.com/privacy says the same and is online before it.
 
-Nothing goes to Google before the player has tapped Achievements, Leaderboards or the switch in the settings. The app has no permission for the net, Google's services on the phone do the sending. Its library adds no permission. The one provider that would start with the app is taken out of the manifest.
+Nothing goes to Google before the player has tapped Achievements, Leaderboards or Connect, beside words that say what goes there. The app has no permission for the net, Google's services on the phone do the sending. Its library adds no permission. The one provider that would start with the app is taken out of the manifest.
 
 | What goes to Google | Kind in the form | From where we know |
 |---|---|---|

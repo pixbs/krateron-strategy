@@ -30,7 +30,7 @@ In English, for the field in App Store Connect:
 
 > Krateron has no account of its own and needs no sign-in. The campaign, free play and the weekly planet work without a connection.
 >
-> Game Center is optional. The game does not sign in at its start. It connects when the player taps Achievements or Leaderboards in the pause of the map, or Game Center in the settings, or comes to the weekly planet from the Games app. From then on it connects at each start. The switch in the settings turns it off.
+> Game Center is optional. The game does not sign in at its start. It connects when the player taps Achievements or Leaderboards in the pause of the map, where the plate above them says what goes to Apple. From everywhere else, such as the switch in the settings or the Games app, it asks first and connects on Connect. From then on it connects at each start. The switch in the settings turns it off.
 >
 > The weekly planet is one planet for all players, new every Sunday at 07:00 UTC, with one try a day. There are no prizes and nothing to buy. It opens once the planet "The stolen base" is won, the last one of the second galaxy. Challenges use the leaderboard of the weekly planet, from iOS 26 on.
 >
