@@ -203,7 +203,7 @@ impl Space {
     pub fn above(mut self, top: i32, low: i32) -> Self {
         // A planet reaches beyond its orbit, a final one with a ring.
         let (top, low) = (f64::from(top) + REACH, f64::from(low) - REACH);
-        self.field[1] = self.field[1].min((low - top) / 2.).max(0.);
+        self.field[1] = self.field[1].min((low - top) / 2.).max(1.);
         self.field[0] = self.field[0].min(self.field[1] * 3.);
         self.middle[1] = self.middle[1].min(low - self.field[1]);
         self
