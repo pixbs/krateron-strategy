@@ -19,7 +19,7 @@ pub struct Save {
     pub settings: Settings,
     /// What the ring has said already, by its word, and the lessons that were done.
     pub heard: BTreeSet<String>,
-    /// The same for the match that runs, from its start. None: it began before 1.3.1, `heard` alone counts.
+    /// The same for the match that runs, from its start. None: it began before 1.4.0, `heard` alone counts.
     pub told: Option<BTreeSet<String>>,
     /// All talks were wanted anew: since then a win does not say that its planet was heard. In it the starts that were
     /// heard before, the guide still knows them.
