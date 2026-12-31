@@ -144,7 +144,7 @@ takes.all: her şeyi
 takes.all-but-high: yüksek kule dışında her şeyi
 
 # An own unit is chosen.
-unit.takes: {what} ele geçirir.
+unit.takes: Bu birim {what} ele geçirir.
 unit.tower-stops: Kule onu durdurur.
 unit.eats: 2 enerji ve 1 cevher yer.
 unit.raising: Yükseltirsen hamlesi biter.
