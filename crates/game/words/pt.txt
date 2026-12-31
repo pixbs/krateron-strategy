@@ -277,8 +277,8 @@ hold.text: Segure por mais {turns} turnos e você vence.
 cut.name: Terra dividida
 cut.text: Cada parte tem base e estoque próprios. Junte as partes.
 stuck.name: Ninguém avança mais
-stuck.text side=red: Você vence após este turno: {own} casas, o rival tem {theirs}.
-stuck.text: O {side} vence após este turno: {theirs} casas, você tem {own}.
+stuck.text: Após este turno, você perde.
+stuck.open: Recue uma unidade e o jogo continua.
 rival.lost-base: O {side} perdeu uma base
 rival.lost-base-text: Bom: parte do minério é sua. Ele funda outra.
 rival.cut: O {side} foi dividido em dois
@@ -419,9 +419,7 @@ end.more-units: Sem perder unidade você faz mais pontos.
 end.held: O {side} dominou {wanted} de {land} casas por {turns} turnos.
 end.held turns=1: O {side} dominou {wanted} de {land} casas.
 end.last-base: Turno {turn}: uma patente {rank} tomou sua última base.|Não sobrou casa livre para outra.
-end.stuck side=red: Ninguém podia mais tomar uma casa. Você tinha {own}, o rival {theirs}.
-end.stuck: Ninguém podia mais tomar uma casa. O {side} tinha {theirs}, você {own}.
-end.stuck-equal: Ninguém podia mais tomar uma casa. Com {theirs} casas cada um, o rival vence.
+end.stuck: Ninguém podia mais tomar uma casa. Por isso você perdeu.
 advice.starved: Faltou energia para suas unidades. Faça as contas antes de comprar.
 advice.base: Ele passou pela patente 1. Deixe uma patente 2 ao lado da base ou ataque primeiro.
 advice.units: Ele tinha mais unidades. Cada uma toma uma casa por turno.
@@ -510,7 +508,7 @@ guide.energy: Uma casa vazia dá 1, painéis dão 2. Unidades comem 1 ou 2, uma 
 guide.skills: Um planeta vencido dá uma técnica para sempre. Na partida, você paga minério para aprendê-la. Cada uma encarece a próxima.
 guide.bases: A patente 2 toma bases. Terra que perdeu a base ou ficou isolada funda outra onde não há unidade. Se não der, perde-se tudo, unidades também.
 guide.towers: Uma torre protege a própria casa e as suas casas ao lado: patentes 1 e 2 não entram. Um torreão barra todas as patentes, por 3 de energia por turno. Sem energia, não barra ninguém.
-guide.win: Segure terra até a marca, quase sempre por 3 turnos, ou deixe os rivais sem base: então vença ou siga jogando. Você perde se um rival fizer isso, ou se você ficar sem base. Se ninguém avançar mais, vence quem tiver mais casas.
+guide.win: Segure terra até a marca, quase sempre por 3 turnos, ou deixe os rivais sem base: então vença ou siga jogando. Você perde se um rival fizer isso, ou se você ficar sem base. Se ninguém avançar mais, você perde.
 
 who.ring: Anel
 who.hood: Capuz

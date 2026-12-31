@@ -192,7 +192,7 @@ struct Played {
     towers: Vec<u32>,
     /// Matches where a high tower stood.
     high: u32,
-    /// Matches that ended because nobody could take a tile any more.
+    /// Matches that were lost because nobody could take a tile any more.
     tied: u32,
 }
 
@@ -300,7 +300,7 @@ fn play_planets(levels: &[&Level], games: Option<u32>, seconds: u64) -> Outcome 
     }
     println!(
         "turns: until the win, for nobody until the loss. open: not over in {OPEN} turns, for nobody in {IDLE}. \
-         tied: so many ended because nobody could take a tile any more"
+         tied: so many were lost because nobody could take a tile any more"
     );
     println!("\u{b1}: how far the share may be off. ?: a limit lies within that, more matches would tell\n");
     println!(

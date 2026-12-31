@@ -43,7 +43,7 @@ pub(crate) const SCENES: &[Scene] = &[
     ("starved", || Box::new(told(starved()))),
     ("cut-off", || Box::new(told(cut_off(WALK)))),
     ("stuck", || {
-        let level = Level { first: stuck(Side::Blue), ..campaign().swap_remove(10) };
+        let level = Level { first: stuck(), ..campaign().swap_remove(10) };
         let mut game = Match::start(&level);
         for _ in 0..2 {
             game.send(Command::End).expect("the turn can always end");
@@ -58,17 +58,11 @@ pub(crate) const SCENES: &[Scene] = &[
     }),
 ];
 
-/// First steps where nobody gets any farther, and this side has more tiles or as many.
-pub(super) fn stuck(side: Side) -> State {
-    let rest = if side == PLAYER {
-        "red 0 3 6 8-9 11-12 15\nblue 2 4 16 18-19 21\nred rank1 3 8\nblue rank1 4 16 18"
-    } else {
-        "red 0 3 6 9 11-12 15\nblue 2 4 8 16 18-19 21\nred rank1 3 6\nblue rank1 4 8"
-    };
-    let text = format!(
-        "planet 2\nsides red blue\nallow unit\nspread 0\ngoal land 60 turns 1\nturn 9 red
-        land 0 2-4 6 8-9 11-12 15-16 18-19 21\n{rest}\nbase 0 2\nstore 0 3 9\nstore 2 2 9"
-    );
+/// First steps where nobody gets any farther, though the player has more tiles.
+pub(super) fn stuck() -> State {
+    let text = "planet 2\nsides red blue\nallow unit\nspread 0\ngoal land 60 turns 1\nturn 9 red
+        land 0 2-4 6 8-9 11-12 15-16 18-19 21\nred 0 3 6 8-9 11-12 15\nblue 2 4 16 18-19 21
+        red rank1 3 8\nblue rank1 4 16 18\nbase 0 2\nstore 0 3 9\nstore 2 2 9";
     text.parse().expect("a scene has a state that can be read")
 }
 
