@@ -97,6 +97,15 @@ key.build: Bauen
 key.move-again: Nochmal ziehen
 key.skills: Techniken
 key.learn: Lernen
+key.achievements: Erfolge
+key.leaderboards: Bestenlisten
+key.game-center: Game Center
+key.play-games: Play Spiele
+service.new: Noch nicht verbunden
+service.new-text: Der erste Tipp verbindet dich. In den Optionen lässt es sich beenden.
+service.other: Jemand anders ist angemeldet
+service.other-text: Dieser Fortschritt gehört nicht dazu.
+service.ring: {service} kann deine Erfolge aufbewahren. Der Knopf dafür ist in der Pause der Karte.
 key.sound: Ton
 key.music: Musik
 key.motion: Bewegt

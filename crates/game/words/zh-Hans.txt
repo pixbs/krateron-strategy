@@ -93,6 +93,15 @@ key.base: 基地
 key.build: 建造
 key.skills: 技能
 key.learn: 学习
+key.achievements: 成就
+key.leaderboards: 排行榜
+key.game-center: Game Center
+key.play-games: Play 游戏
+service.new: 尚未连接
+service.new-text: 第一次点按就会连接。可在设置中关闭。
+service.other: 登录的是别人
+service.other-text: 这份进度不属于对方。
+service.ring: {service}可以保存你的成就。按钮在地图的暂停画面里。
 key.sound: 音效
 key.music: 音乐
 key.language: 语言

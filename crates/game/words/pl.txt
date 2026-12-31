@@ -84,6 +84,15 @@ key.build: Buduj
 key.move-again: Drugi ruch
 key.skills: Zdolności
 key.learn: Odblokuj
+key.achievements: Osiągnięcia
+key.leaderboards: Tabele wyników
+key.game-center: Game Center
+key.play-games: Play Games
+service.new: Jeszcze bez połączenia
+service.new-text: Pierwsze dotknięcie łączy. W opcjach można to wyłączyć.
+service.other: Zalogowany jest ktoś inny
+service.other-text: Te postępy do niego nie należą.
+service.ring: {service} może przechować twoje osiągnięcia. Przycisk jest w pauzie mapy.
 key.sound: Dźwięk
 key.music: Muzyka
 key.motion: Animacje

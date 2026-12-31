@@ -99,6 +99,15 @@ key.build: Construir
 key.move-again: Jogar de novo
 key.skills: Técnicas
 key.learn: Aprender
+key.achievements: Conquistas
+key.leaderboards: Placares
+key.game-center: Game Center
+key.play-games: Play Games
+service.new: Ainda sem conexão
+service.new-text: O primeiro toque conecta você. Nos ajustes dá para sair.
+service.other: Outra pessoa está conectada
+service.other-text: Este progresso não é dela.
+service.ring: O {service} pode guardar suas conquistas. O botão fica na pausa do mapa.
 key.sound: Som
 key.music: Música
 key.motion: Animação

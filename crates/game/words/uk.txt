@@ -85,6 +85,15 @@ key.build: Будувати
 key.move-again: Ще хід
 key.skills: Навички
 key.learn: Вивчити
+key.achievements: Досягнення
+key.leaderboards: Таблиці лідерів
+key.game-center: Game Center
+key.play-games: Play Ігри
+service.new: Ще не з’єднано
+service.new-text: Перший дотик з’єднає. В опціях це можна вимкнути.
+service.other: Тут хтось інший
+service.other-text: Цей поступ належить не йому.
+service.ring: {service} може зберігати твої досягнення. Кнопка в паузі мапи.
 key.sound: Звук
 key.music: Музика
 key.motion: Анімація

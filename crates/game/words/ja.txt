@@ -101,6 +101,15 @@ key.base: 基地
 key.build: 建てる
 key.skills: スキル
 key.learn: 習得
+key.achievements: 実績
+key.leaderboards: リーダーボード
+key.game-center: Game Center
+key.play-games: Play ゲーム
+service.new: まだ接続していない
+service.new-text: 最初のタップで接続する。設定でいつでも切れる。
+service.other: 別の人がサインイン中
+service.other-text: この進み具合は、その人のものではない。
+service.ring: {service}に実績を残せる。ボタンは、マップの一時停止の中だ。
 key.sound: 効果音
 key.music: 音楽
 key.language: 言語

@@ -100,6 +100,15 @@ key.base: 기지
 key.build: 짓기
 key.skills: 기술
 key.learn: 배우기
+key.achievements: 업적
+key.leaderboards: 리더보드
+key.game-center: Game Center
+key.play-games: Play 게임즈
+service.new: 아직 연결 안 됨
+service.new-text: 처음 누르면 연결된다. 설정에서 끌 수 있다.
+service.other: 다른 사람이 로그인함
+service.other-text: 이 진행 상황은 그 사람 것이 아니다.
+service.ring: {service}에 업적을 남길 수 있어요. 버튼은 지도의 일시 정지 화면에 있어요.
 key.sound: 소리
 key.music: 음악
 key.language: 언어

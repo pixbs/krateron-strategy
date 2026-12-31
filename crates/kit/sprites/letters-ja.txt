@@ -4018,6 +4018,21 @@ n.........n
 n.....nnnnn
 ...........
 
+実 11 13
+...........
+.....nn....
+nnnnnnnnnnn
+n....nn...n
+.nnnnnnnnn.
+.....nn....
+.nnnnnnnnn.
+.....nn....
+nnnnnnnnnnn
+....n.n....
+..nn...nn..
+nn.......nn
+...........
+
 客 11 13
 ...........
 .....n.....
@@ -4931,6 +4946,21 @@ nn..nnnnnnn
 .n....nnn..
 .n...n.n.n.
 nn..n..n..n
+...........
+
+接 11 13
+...........
+.n.....n...
+.n..nnnnnnn
+nnn..n...n.
+.n....n.n..
+.n..nnnnnnn
+.nn....n...
+nn..nnnnnnn
+.n....n..n.
+.n...n..n..
+.n....nnn..
+nn..nn...nn
 ...........
 
 提 11 13
@@ -6821,6 +6851,21 @@ n.n.nnnnnnn
 n.nn..nnn..
 n.n..n.n.n.
 ..n.n..n..n
+...........
+
+績 11 13
+...........
+.n.....nn..
+.n..nnnnnnn
+n..n...nn..
+nnn..nnnnn.
+.n.n...nn..
+nnnnnnnnnnn
+..n..nn.nn.
+n.nn.nnnnn.
+n.nn.nn.nn.
+n.n..nnnnn.
+..n.nnn.nnn
 ...........
 
 置 11 13
