@@ -199,7 +199,7 @@ planet.35.card: 다음 별들로 가는 관문.|랭크 3 하나가 막고 있다
 planet.35.start.1.officer: 도장 두 개, 아주 좋습니다. 관문은 40년 뒤에 열립니다.
 planet.35.start.2.hood: 난 시간 많아.
 planet.35.start.3.ring: 우린 없어, 후드. 관문은 여기 본거지에서 여닫아요. 차지해서 직접 열죠.
-planet.35.start.4.ring: 랭크 3과 싸우지 마세요. 턴마다 전기 2, 광석 1을 먹어요. 뒤를 끊으면 굶어요.
+planet.35.start.4.ring: 랭크 3과 싸우지 마세요. 턴마다 전기 2, 광석 1을 먹어요. 뒤를 끊으면 불이 꺼져요.
 planet.35.claim.1.officer: 고객님은 9214번입니다. 번호를 부를 때까지 기다려 주십시오.
 planet.35.win.1.officer: 직접 여셨군요. 그러면 양식만 확인하면 됩니다.
 planet.35.win.2.officer: 아. 이건 잘못된 양식입니다.

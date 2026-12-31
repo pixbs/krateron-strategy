@@ -2983,6 +2983,21 @@ n.n...n..nn
 n.n.nn..nn.
 ...........
 
+化 11 13
+...........
+..n.nn.....
+..n.nn.....
+.nn.nn...n.
+.nn.nn..n..
+nnn.nn.n...
+.nn.nnn....
+.nn.nn.....
+.nn.nn.....
+.nn.nn...nn
+.nn.nn...nn
+.nn...nnnnn
+...........
+
 十 11 13
 ...........
 .....nn....
@@ -4138,6 +4153,21 @@ nn.nn..nn.n
 n..nnnnnnnn
 ...........
 
+届 11 13
+...........
+nnnnnnnnnnn
+nn.......nn
+nn.......nn
+nnnnnnnnnnn
+nn.....nn..
+nn.nnnnnnnn
+nn.nn..nn.n
+nn.nnnnnnnn
+nn.nn..nn.n
+nn.nn..nn.n
+n..nnnnnnnn
+...........
+
 層 11 13
 ...........
 nnnnnnnnnnn
@@ -5263,6 +5293,21 @@ nnnnn.nn..n
 ..nn.n...nn
 ...........
 
+期 11 13
+...........
+.nn.n..nnnn
+nnnnnn.nn.n
+.nn.n..nn.n
+.nnnn..nnnn
+.nn.n..nn.n
+.nnnn..nn.n
+.nn.n..nnnn
+nnnnnn.nn.n
+.......nn.n
+.n..n.n...n
+n....n...nn
+...........
+
 本 11 13
 ...........
 .....n.....
@@ -6028,6 +6073,21 @@ n.n..n...n.
 ..n.n.....n
 ...........
 
+獲 11 13
+...........
+..n...nn.n.
+n.n.nnnnnnn
+.n....nn.n.
+.n...nnnnnn
+n.n.nnn.n..
+..n..nnnnnn
+.nn..nn.n..
+n.n.nnnnnnn
+..n..nn..n.
+..n...nnn..
+nn..nn...nn
+...........
+
 玄 11 13
 ...........
 .....nn....
@@ -6731,6 +6791,21 @@ n.nn..n.n..
 n.nn..n.n..
 n.n..n..n.n
 ..n.n...nnn
+...........
+
+維 11 13
+...........
+.n....n..n.
+.n....n.nn.
+n..n.nnnnnn
+nnn.nnn.nn.
+.n.n.nnnnnn
+nnnn.nn.nn.
+..n..nn.nn.
+n.nn.nnnnnn
+n.nn.nn.nn.
+n.n..nn.nn.
+..n..nnnnnn
 ...........
 
 緑 11 13
@@ -7678,6 +7753,21 @@ nnnnnnnn.nn
 .nnnnn.n...
 ...........
 
+酬 11 13
+...........
+nnnnn.n.n.n
+.n.n..n.n.n
+.n.n..n.n.n
+nnnnn.nnn.n
+n.n.nnn.nnn
+n.n.n.n.n.n
+nn.nn.n.n.n
+n...n.n.n.n
+nnnnn.n.n.n
+n...n.n.n.n
+nnnnnn..n.n
+...........
+
 鉛 11 13
 ...........
 ..n...nn.nn
@@ -8098,21 +8188,6 @@ nn...n...nn
 .nnn.....nn
 ...........
 
-飢 11 13
-...........
-.nn..nnnn..
-n..n.nn.n..
-..n..nn.n..
-nnnn.nn.n..
-n..n.nn.n..
-nnnn.nn.n..
-n..n.nn.n..
-nnnn.nn.n..
-n....nn.n.n
-n.n.n...n.n
-nn.n....nnn
-...........
-
 養 11 13
 ...........
 ...n...n...
@@ -8216,6 +8291,36 @@ n...n..n..n
 ...........
 .....n.....
 ...........
+...........
+
+（ 11 13
+...........
+.........n.
+........n..
+........n..
+.......nn..
+.......nn..
+.......nn..
+.......nn..
+.......nn..
+........n..
+........n..
+.........n.
+...........
+
+） 11 13
+...........
+.n.........
+..n........
+..n........
+...nn......
+...nn......
+...nn......
+...nn......
+...nn......
+..n........
+..n........
+.n.........
 ...........
 
 ： 11 13
