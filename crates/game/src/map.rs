@@ -1900,7 +1900,7 @@ pub(crate) const SCENES: &[Scene] = &[
     ("space-galaxies", || rests(At::Galaxies, some())),
     ("progress-map", || {
         settings::once(rests(At::Galaxies, some()), |shared| {
-            shared.news = Some(News::More);
+            (shared.news, shared.now) = (Some(News::More), week::SHOWN);
         })
     }),
     ("space-free-closed", || {
