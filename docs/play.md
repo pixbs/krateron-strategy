@@ -257,7 +257,7 @@ Opens after Obsidian. `flint.txt`. All other words: `docs/story.md`. Every rival
 |---|---|---|---|---|---|---|---|
 | 52 The new neighbour | Red stands in the middle, her land lies around it in one long line that can be cut | Nothing | 4, 29 | blue random 40; it can learn Rank 2 | 60 % for 3 turns | She closes the line around Red | 5 |
 | 42 The garden | Two rivals, who also fight each other | Size 6 in free play | 5, 81, a ring around a sea | yellow short 40, green greedy 20, Drill each; both can learn Rank 2 | 40 % for 3 turns | One of them eats the other | 8 |
-| 43 The terrace | A mountain in the middle. Red has a unit of rank 2 beside it | A third rival in free play | 5, 72 | yellow short 40, green short 60, Rank 2 and Panels each | 36 % for 3 turns | The other two meet behind the mountain first | 7 |
+| 43 The terrace | Spires in the middle, which stop nobody. Red has a unit of rank 2 beside them | A third rival in free play | 5, 72 | yellow short 40, green short 60, Rank 2 and Panels each | 36 % for 3 turns | The other two meet behind the spires first | 7 |
 | 45 The best view (final) | Three arms, one middle | The sharpest rivals in free play | 6, 85 | yellow short 50, Rank 2; green greedy 50, Panels | 55 % for 2 turns | The middle is lost | 20 |
 
 With three sides nobody gets half of the land before another one falls: the share is lower here, so that no match drags.
@@ -266,7 +266,7 @@ With three sides nobody gets half of the land before another one falls: the shar
 |---|---|---|---|
 | 52 | She was here first. You like it here too. | Her land lies around you in one long line. Cut it, and each part is poorer. | |
 | 42 | Your columns shade her garden. She comes from two sides. | Two rivals. Let them meet, and take what stays open. | `rival`, the lady: Yellow and Green cannot agree where the bench should stand. Look away. |
-| 43 | She liked to see nothing here. Now she sees you. | They start larger than you. The mountain is your wall. | |
+| 43 | She liked to see nothing here. Now she sees you. | They start larger than you. The spires in the middle stop nobody. | |
 | 45 | The best view of all. Take it, and she has to talk to you. | Who holds the middle holds all three. | `claim`, the lady: You are standing in the picture! |
 
 | Planet | Hard, the second time |
