@@ -214,7 +214,7 @@ jobs:
           xcodebuild -exportArchive -archivePath Krateron.xcarchive -exportOptionsPlist options.plist -exportPath out \
             -allowProvisioningUpdates -authenticationKeyPath "$RUNNER_TEMP/key.p8" \
             -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER"
-          unzip -q out/Krateron.ipa -d out
+          unzip -q out/*.ipa -d out
           bash shell/ios/entitlements.sh check out/Payload/Krateron.app "$TEAM"
 
       - name: Upload
