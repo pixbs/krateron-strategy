@@ -914,9 +914,6 @@ impl Place for Store {
 }
 
 /// A scene: this race is chosen, or something it has. `won`: so many planets, all of them hard.
-/// The names of the races behind Granite, in scenes only.
-const INVENTED: [&str; 7] = ["Marble", "Slate", "Chalk", "Gneiss", "Jasper", "Pumice", "Schist"];
-
 fn shown(
     wares: &'static [Ware],
     won: usize,
@@ -976,6 +973,9 @@ pub(crate) const SCENES: &[Scene] = &[
     }),
     ("store-many-races", || shown(many(), 18, [Some(7), None], |save| take(save, many(), &["6-1", "6-3"]))),
 ];
+
+/// The names of the races behind Granite. No player sees them, so they are the same in every language.
+pub(crate) const INVENTED: [&str; 7] = ["Marble", "Slate", "Chalk", "Gneiss", "Jasper", "Pumice", "Schist"];
 
 #[cfg(test)]
 mod tests {
