@@ -11,6 +11,7 @@ mod random;
 mod skill;
 mod state;
 mod text;
+mod tie;
 mod turn;
 
 pub use act::*;
@@ -22,4 +23,5 @@ pub use random::*;
 pub use skill::*;
 pub use state::*;
 pub use text::*;
+pub use tie::*;
 pub use turn::*;
