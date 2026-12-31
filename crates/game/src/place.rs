@@ -196,8 +196,8 @@ pub(crate) enum Go {
     Map,
     /// The same, with the planet that comes next near.
     Near,
-    /// The same, with all galaxies.
-    Far,
+    /// The same, out from the planet of free play to all galaxies. So many degrees it has turned.
+    Far(i32),
     /// A planet without a name.
     Free,
     /// A level from its start, by its number.
@@ -232,7 +232,7 @@ pub(crate) fn open(go: Go, shared: &Shared) -> Box<dyn Place> {
         // Without a place that waits, as in a scene, back leads to the map.
         Go::Map | Go::Back => Box::new(map::Map::new(shared)),
         Go::Near => Box::new(map::Map::near(shared)),
-        Go::Far => Box::new(map::Map::far(shared)),
+        Go::Far(east) => Box::new(map::Map::far(shared, east)),
         Go::Play { level, hard } => Box::new(play::Play::start(level, hard)),
         Go::Left => Box::new(play::Play::left()),
         Go::Guide(thing) => Box::new(guide::Guide::at(thing)),
