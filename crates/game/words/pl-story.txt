@@ -30,7 +30,7 @@ planet.31.win.2.ring: Zostały dwie. Teraz już wiedzą, że idziemy.
 
 planet.32: Zamknięta brama
 planet.32.card: Ich świder zamyka bramę.|Pod lodem śpią panele.
-planet.32.start.1.ring: Ich świder zamyka jedyne wyjście. Ranga 1 go nie ruszy. Ranga 2 owszem.
+planet.32.start.1.ring: Ich świder zamyka jedyne wyjście. Oddział rangi 1 go nie ruszy. Rangi 2 owszem.
 planet.32.start.2.ring: Zapłać rudą, opanuj rangę 2 i awansuj oddział. Zdolność działa na tej planecie.
 planet.32.start.3.ring: Oddziały jedzą energię, ziemia ją daje. Awansuj oba, a jednemu zgaśnie światło.
 planet.32.skill.1.ring: Starczy ci rudy na zdolność. Dotknij „Zdolności” i wybieraj.
@@ -49,7 +49,7 @@ planet.32.win.2.ring: Część ich oddziałów przeszła do nas. Mają już tego
 
 planet.33: Drugi przywódca
 planet.33.card: Tu jest baza ich przywódcy.|Weź ją albo stracisz swoją.
-planet.33.start.1.ring: Tu ich przywódca ma główną bazę. Ranga 2 wchodzi do baz. Ich ranga 2 też.
+planet.33.start.1.ring: Tu ich przywódca ma główną bazę. Oddział rangi 2 wchodzi do baz. Ich oddział też.
 planet.33.start.2.ring: Opanuj ją i tutaj, awansuj oddział i weź ich bazę, zanim oni wezmą twoją.
 planet.33.start.3.ring: Twój świder robi z 3 energii 2 rudy. Panele już znasz: żywią dwa oddziały.
 planet.33.base.1.ring: Twoja baza padła. Stoi nowa, uboższa. Pilnuj jej.
@@ -78,7 +78,7 @@ planet.34: Czatownia
 planet.34.card: Ze środka widać każdą drogę.|W środku są niebiescy.
 planet.34.start.1.hood: Z tej planety złodzieje pilnują drogi do mojej bazy.
 planet.34.start.2.ring: Ma rację. Bez niej są ślepi. Twój ruch.
-planet.34.start.3.ring: Wszystkie drogi schodzą się w środku. Ranga 2 wygoni stamtąd ich oddziały.
+planet.34.start.3.ring: Wszystkie drogi schodzą się w środku. Oddział rangi 2 wygoni ich stamtąd.
 planet.34.claim.1.hood: Widzę, że to nie twój pierwszy raz.
 planet.34.win.1.ring: Świetnie. Z tej strony droga do jego bazy stoi otworem.
 planet.34.win.2.hood: Przypomnij mi, żebym nigdy cię nie okradał.
@@ -98,7 +98,7 @@ planet.49: Skradziona baza
 planet.49.card: Odzyskaj jego bazę. Wieża|pilnuje jej, ale nie drzwi.
 planet.49.start.1.hood: Oto ona. Moja baza. Widzisz, jaka jest smutna?
 planet.49.start.2.ring: Dobrze jej pilnują. Nie spiesz się, najpierw zajmij ziemię wokół.
-planet.49.start.3.ring: Wieża zatrzymuje rangi 1 i 2 na swoim polu i obok. Drzwi i baza stoją otworem.
+planet.49.start.3.ring: Wieża zatrzymuje oddziały rang 1 i 2 na swoim polu i obok. Drzwi i baza stoją otworem.
 planet.49.falls.1.hood: Drzwi. Proszę, uważaj na drzwi.
 planet.49.win.1.ring: Udało się! Zajrzę do zapisków. Może się dowiemy, kim są złodzieje.
 planet.49.win.2.ring: Dziwne. Ta baza miała zawsze jednego właściciela, od pierwszego dnia do dziś.
@@ -195,11 +195,11 @@ planet.37.win.2.hood: To go zrób.
 planet.37.win.3.ticket: Nowy formularz. Czekałem na to latami.
 
 planet.35: Ostatnia brama
-planet.35.card: Brama do dalszych planet.|Drogę zamyka jedna ranga 3.
+planet.35.card: Brama do dalszych planet.|Drogę zamyka oddział rangi 3.
 planet.35.start.1.officer: Dwie pieczątki, bardzo dobrze. Brama otworzy się przed Państwem za czterdzieści lat.
 planet.35.start.2.hood: Mam czas.
 planet.35.start.3.ring: A my nie. Bramą steruje główna baza. Weź ją i otwórz bramę bez niego.
-planet.35.start.4.ring: Nie walcz z rangą 3. Je 2 energii i 1 rudę na turę. Przetnij pasek ziemi za nią.
+planet.35.start.4.ring: Nie walcz z oddziałem rangi 3. Je 2 energii i 1 rudę na turę. Przetnij pasek ziemi za nim.
 planet.35.claim.1.officer: Mają Państwo numer 9214. Proszę czekać na swoją kolej.
 planet.35.win.1.officer: Otworzyli Państwo sami. To zostaje mi tylko sprawdzić formularz.
 planet.35.win.2.officer: Oj. To nie ten formularz.
@@ -298,7 +298,7 @@ planet.41.card: Wysokie wieże jedzą energię.|Żywią je panele na zewnątrz.
 planet.41.start.1.commander: Serce twierdzy. Nikt nigdy tu nie wszedł.
 planet.41.start.2.commander: Są Państwo wypoczęci? Dobrze się spało? Chcę, żeby było uczciwie.
 planet.41.start.3.ring: To do ciebie. Moim zdaniem dasz radę.
-planet.41.start.4.ring: Wysoka wieża zatrzymuje wszystkie rangi, ale je 3 energii. Bez paneli zgaśnie.
+planet.41.start.4.ring: Wysoka wieża zatrzymuje oddziały wszystkich rang, ale je 3 energii. Bez paneli zgaśnie.
 planet.41.win.1.commander: Są Państwo w środku. To najlepszy dzień od stu lat.
 planet.41.win.2.commander: Mam kilka pytań. To strona pierwsza z dziewięćdziesięciu.
 planet.41.win.3.hood: W nogi.

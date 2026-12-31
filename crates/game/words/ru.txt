@@ -48,7 +48,7 @@ thing.unit: отряд
 # KEYS
 key.end: Конец хода
 key.faster: Быстрее
-key.win: Финал
+key.win: Победа
 key.close: Закрыть
 key.undo: Отменить
 key.back: Назад
@@ -63,7 +63,7 @@ key.language: Язык
 key.guide: Справка
 key.title: Krateron
 key.play: Играть
-key.free: Вольная игра
+key.free: Свобод~ная игра
 key.galaxies: Галактики
 key.page-before: Раньше
 key.next-page: Дальше
@@ -151,7 +151,7 @@ name.theirs: {side}: {thing}
 takes.land: землю
 takes.spires: шпили
 takes.panels: панели
-takes.rank-1: ранг 1
+takes.rank-1: отряды ранга 1
 takes.drills: буры
 takes.bases: базы
 takes.all: всё
@@ -168,16 +168,16 @@ buy.rank-2: Берёт {what}.
 buy.rank-3: Берёт {what}. Ест 1 руду за ход.
 buy.panels: Построй панели. Они дают 2 энергии за ход.
 buy.drill: Построй бур. Он делает из 3 энергии {ore} руды.
-buy.tower: Не пускает ранги 1 и 2 к себе и на клетки рядом.
+buy.tower: Не пускает отряды рангов 1 и 2 к себе и на клетки рядом.
 buy.high-tower: Надстрой башню. Не пустит никого, пока есть энергия.
 
 taken.any: Хватит любого отряда.
 taken.any thing=base: Хватит любого отряда. Четверть её руды твоя.
-taken.rank: Хватит ранга {rank}.
-taken.rank thing=base: Хватит ранга {rank}. Четверть её руды твоя.
-taken.only: Нужен ранг {rank}.
-taken.only thing=base: Нужен ранг {rank}. Четверть её руды твоя.
-taken.none-here: Нужен ранг {rank}. Здесь у тебя такого нет.
+taken.rank: Хватит отряда ранга {rank}.
+taken.rank thing=base: Хватит отряда ранга {rank}. Четверть её руды твоя.
+taken.only: Нужен отряд ранга {rank}.
+taken.only thing=base: Нужен отряд ранга {rank}. Четверть её руды твоя.
+taken.none-here: Нужен отряд ранга {rank}. Здесь у тебя такого нет.
 taken.never: Никому не взять, пока у высокой башни есть энергия.
 yours.done units=1: Твой на этом ходу уже сходил.
 yours.done: Твои на этом ходу уже сходили.
@@ -201,7 +201,7 @@ base.units: Отсюда выходят отряды.
 base.new-unit: На твоей земле новый отряд ещё может ходить. На чужой он уже сходил.
 panels.text: Дают 2 энергии за ход.
 drill.text: Делает из 3 энергии {ore} руды за ход.
-tower.text: Не пускает ранги 1 и 2 сюда и рядом.
+tower.text: Не пускает отряды рангов 1 и 2 сюда и рядом.
 high-tower.text: Не пускает никого сюда и рядом. Ест {energy} энергии за ход.
 again.name: Ещё ход
 again.text: Отряд ходит ещё раз за {energy} энергии.
@@ -212,7 +212,7 @@ far.text: Отряд идёт по твоей земле, потом ещё од
 guarded.name: Под охраной
 guarded.tower: Рядом стоит башня.
 guarded.high-tower: Рядом стоит высокая башня.
-guarded.needs: Нужен ранг {rank}.
+guarded.needs: Нужен отряд ранга {rank}.
 guarded.never: Никто не войдёт, пока у неё есть энергия.
 guarded.nobody: Никто
 missed.name: Не сюда
@@ -246,20 +246,30 @@ hold.text turns=few: Удержи её ещё {turns} хода, и победа 
 hold.text: Удержи её ещё {turns} ходов, и победа твоя.
 cut.name: Земля разрезана
 cut.text: У каждой части своя база и свой запас. Соедини их.
-rival.lost-base: {side} без базы
+rival.lost-base: {side} потеряли базу
 rival.lost-base-text: Хорошо: часть их руды твоя. Они ставят новую базу.
-rival.cut: {side}: раскол
+rival.cut: {side} разрезаны надвое
 rival.cut-energy: У них на 1 руду больше. Хорошо, если их отряды там погаснут.
 rival.cut-ore: Для тебя это плохо: новая база даёт им ещё 1 руду.
-rival.lost-units: {side}: -{units}
-rival.lost-units-text: Столько отрядов отрезано, для базы не было места.
+rival.lost-units: {side} потеряли {units} отрядов
+rival.lost-units units=one: {side} потеряли {units} отряд
+rival.lost-units units=few: {side} потеряли {units} отряда
+rival.lost-units-text: Их отрезали, а для базы не было места.
 
 # What wins. The number of tiles stands alone: «из 14 клеток», but «из 21 клетки».
 goal.name: Цель
-goal.hold turns=1: Удержи клетки: {wanted} из {land}.
-goal.hold: Удержи клетки: {wanted} из {land}, {turns} ходов.
-goal.hold turns=one: Удержи клетки: {wanted} из {land}, {turns} ход.
-goal.hold turns=few: Удержи клетки: {wanted} из {land}, {turns} хода.
+goal.hold turns=1 land=one: Удержи {wanted} из {land} клетки.
+goal.hold turns=1 land=few: Удержи {wanted} из {land} клеток.
+goal.hold turns=1: Удержи {wanted} из {land} клеток.
+goal.hold turns=one land=one: Удержи {wanted} из {land} клетки {turns} ход.
+goal.hold turns=one land=few: Удержи {wanted} из {land} клеток {turns} ход.
+goal.hold turns=one: Удержи {wanted} из {land} клеток {turns} ход.
+goal.hold turns=few land=one: Удержи {wanted} из {land} клетки {turns} хода.
+goal.hold turns=few land=few: Удержи {wanted} из {land} клеток {turns} хода.
+goal.hold turns=few: Удержи {wanted} из {land} клеток {turns} хода.
+goal.hold land=one: Удержи {wanted} из {land} клетки {turns} ходов.
+goal.hold land=few: Удержи {wanted} из {land} клеток {turns} ходов.
+goal.hold: Удержи {wanted} из {land} клеток {turns} ходов.
 goal.you-hold: У тебя {own}.
 goal.ore: Добывай {wanted} руды за ход.
 goal.you-make-ore: Сейчас {ore}.
@@ -274,7 +284,7 @@ goal.left: Осталось {tiles} клеток.
 goal.left tiles=one: Осталась {tiles} клетка.
 goal.left tiles=few: Осталось {tiles} клетки.
 
-# The plate at the start of a turn: «1 отряд и 2 клетки. Взяли синие, ранг 2.»
+# The plate at the start of a turn: «1 отряд и 2 клетки. Это сделал отряд синих ранга 2.»
 # The sides always come in this order: blue, green, yellow.
 lost.name: Твои потери
 lost.all: {list}.
@@ -287,31 +297,31 @@ lost.tiles: {tiles} клеток
 lost.bases bases=one: {bases} база
 lost.bases bases=few: {bases} базы
 lost.bases: {bases} баз
-lost.took: Взяли: {side}, ранг {rank}.
-lost.took side=yellow: Взяли жёлтые, ранг {rank}.
-lost.took side=green: Взяли зелёные, ранг {rank}.
-lost.took side=blue: Взяли синие, ранг {rank}.
+lost.took: Это сделал отряд ранга {rank}: {side}.
+lost.took side=yellow: Это сделал отряд жёлтых ранга {rank}.
+lost.took side=green: Это сделал отряд зелёных ранга {rank}.
+lost.took side=blue: Это сделал отряд синих ранга {rank}.
 lost.took-two: Взяли: {side}, ранг {rank}, и {other}, ранг {other_rank}.
-lost.took-two side=blue other=blue: Взяли синие, ранги {rank} и {other_rank}.
-lost.took-two side=green other=green: Взяли зелёные, ранги {rank} и {other_rank}.
-lost.took-two side=yellow other=yellow: Взяли жёлтые, ранги {rank} и {other_rank}.
-lost.took-two side=blue other=green: Взяли синие, ранг {rank}, и зелёные, ранг {other_rank}.
-lost.took-two side=blue other=yellow: Взяли синие, ранг {rank}, и жёлтые, ранг {other_rank}.
-lost.took-two side=green other=yellow: Взяли зелёные, ранг {rank}, и жёлтые, ранг {other_rank}.
+lost.took-two side=blue other=blue: Это сделали отряды синих рангов {rank} и {other_rank}.
+lost.took-two side=green other=green: Это сделали отряды зелёных рангов {rank} и {other_rank}.
+lost.took-two side=yellow other=yellow: Это сделали отряды жёлтых рангов {rank} и {other_rank}.
+lost.took-two side=blue other=green: Это сделали отряд синих ранга {rank} и отряд зелёных ранга {other_rank}.
+lost.took-two side=blue other=yellow: Это сделали отряд синих ранга {rank} и отряд жёлтых ранга {other_rank}.
+lost.took-two side=green other=yellow: Это сделали отряд зелёных ранга {rank} и отряд жёлтых ранга {other_rank}.
 lost.took-many: Это сделали {units} отрядов соперника.
 lost.took-many units=one: Это сделал {units} отряд соперника.
 lost.took-many units=few: Это сделали {units} отряда соперника.
 lost.cut: Отрезали: {side}, ранг {rank}. Для базы не было места.
-lost.cut side=yellow: Отрезали жёлтые, ранг {rank}. Для базы не было места.
-lost.cut side=green: Отрезали зелёные, ранг {rank}. Для базы не было места.
-lost.cut side=blue: Отрезали синие, ранг {rank}. Для базы не было места.
+lost.cut side=yellow: Землю отрезал отряд жёлтых ранга {rank}. Для базы не было места.
+lost.cut side=green: Землю отрезал отряд зелёных ранга {rank}. Для базы не было места.
+lost.cut side=blue: Землю отрезал отряд синих ранга {rank}. Для базы не было места.
 lost.cut-two: Отрезали: {side}, ранг {rank}, и {other}, ранг {other_rank}. Для базы не было места.
-lost.cut-two side=blue other=blue: Отрезали синие, ранги {rank} и {other_rank}. Для базы не было места.
-lost.cut-two side=green other=green: Отрезали зелёные, ранги {rank} и {other_rank}. Для базы не было места.
-lost.cut-two side=yellow other=yellow: Отрезали жёлтые, ранги {rank} и {other_rank}. Для базы не было места.
-lost.cut-two side=blue other=green: Отрезали синие, ранг {rank}, и зелёные, ранг {other_rank}. Для базы не было места.
-lost.cut-two side=blue other=yellow: Отрезали синие, ранг {rank}, и жёлтые, ранг {other_rank}. Для базы не было места.
-lost.cut-two side=green other=yellow: Отрезали зелёные, ранг {rank}, и жёлтые, ранг {other_rank}. Для базы не было места.
+lost.cut-two side=blue other=blue: Землю отрезали отряды синих рангов {rank} и {other_rank}. Для базы не было места.
+lost.cut-two side=green other=green: Землю отрезали отряды зелёных рангов {rank} и {other_rank}. Для базы не было места.
+lost.cut-two side=yellow other=yellow: Землю отрезали отряды жёлтых рангов {rank} и {other_rank}. Для базы не было места.
+lost.cut-two side=blue other=green: Землю отрезали отряд синих ранга {rank} и отряд зелёных ранга {other_rank}. Для базы не было места.
+lost.cut-two side=blue other=yellow: Землю отрезали отряд синих ранга {rank} и отряд жёлтых ранга {other_rank}. Для базы не было места.
+lost.cut-two side=green other=yellow: Землю отрезали отряд зелёных ранга {rank} и отряд жёлтых ранга {other_rank}. Для базы не было места.
 lost.cut-many: Их отрезали {units} отрядов соперника. Для базы не было места.
 lost.cut-many units=one: Их отрезал {units} отряд соперника. Для базы не было места.
 lost.cut-many units=few: Их отрезали {units} отряда соперника. Для базы не было места.
@@ -322,18 +332,18 @@ lost.dark: Не хватило энергии.
 lost.dark-some: Без энергии: {units}.
 
 # After «взяли».
-since.took: {side}, ранг {rank}, взяли твой {thing}.
-since.took thing=panels: {side}, ранг {rank}, взяли твои {thing}.
-since.took thing=land: {side}, ранг {rank}, взяли твою землю.
-since.took thing=base: {side}, ранг {rank}, взяли твою базу.
-since.took thing=tower: {side}, ранг {rank}, взяли твою башню.
-since.took thing=high-tower: {side}, ранг {rank}, взяли твою высокую башню.
-since.took-unit: {side}, ранг {rank}, взяли твой отряд ранга {lost}.
-since.took-both: {side}, ранг {rank}, взяли твой отряд ранга {lost} и {thing}.
-since.took-both thing=land: {side}, ранг {rank}, взяли твой отряд ранга {lost} и землю.
-since.took-both thing=base: {side}, ранг {rank}, взяли твой отряд ранга {lost} и базу.
-since.took-both thing=tower: {side}, ранг {rank}, взяли твой отряд ранга {lost} и башню.
-since.took-both thing=high-tower: {side}, ранг {rank}, взяли твой отряд ранга {lost} и высокую башню.
+since.took: {side}: отряд ранга {rank} взял твой {thing}.
+since.took thing=panels: {side}: отряд ранга {rank} взял твои {thing}.
+since.took thing=land: {side}: отряд ранга {rank} взял твою землю.
+since.took thing=base: {side}: отряд ранга {rank} взял твою базу.
+since.took thing=tower: {side}: отряд ранга {rank} взял твою башню.
+since.took thing=high-tower: {side}: отряд ранга {rank} взял твою высокую башню.
+since.took-unit: {side}: отряд ранга {rank} взял твой отряд ранга {lost}.
+since.took-both: {side}: отряд ранга {rank} взял твой отряд ранга {lost} и {thing}.
+since.took-both thing=land: {side}: отряд ранга {rank} взял твой отряд ранга {lost} и землю.
+since.took-both thing=base: {side}: отряд ранга {rank} взял твой отряд ранга {lost} и базу.
+since.took-both thing=tower: {side}: отряд ранга {rank} взял твой отряд ранга {lost} и башню.
+since.took-both thing=high-tower: {side}: отряд ранга {rank} взял твой отряд ранга {lost} и высокую башню.
 since.it-took: Он взял твой {thing}.
 since.it-took thing=panels: Он взял твои {thing}.
 since.it-took thing=land: Он взял твою землю.
@@ -361,12 +371,12 @@ lesson.land: Отряд берёт одну клетку за ход. Косни
 lesson.unit: База продаёт отряды за руду. Каждый берёт клетку за ход.
 lesson.energy: Отряды её едят, земля даёт. Бери землю, или отряд погаснет.
 lesson.skills: Потрать руду и изучи навык. Он действует на этой планете.
-lesson.bases: Ранг 2 входит в базу. Четверть её руды твоя.
-lesson.rank-2: Повысь отряд. Он берёт ранг 1, буры и базы.
-lesson.rank-3: Повысь ранг 2. Он берёт всё и ест 1 руду за ход.
+lesson.bases: Отряд ранга 2 входит в базу. Четверть её руды твоя.
+lesson.rank-2: Повысь отряд. Он берёт отряды ранга 1, буры и базы.
+lesson.rank-3: Повысь отряд ранга 2. Он берёт всё и ест 1 руду за ход.
 lesson.panels: Дают 2 энергии за ход. Построй их на пустой земле.
 lesson.drill: Делает из 3 энергии 2 руды за ход. Построй его на пустой земле.
-lesson.tower: Не пускает ранги 1 и 2 сюда и рядом.
+lesson.tower: Не пускает отряды рангов 1 и 2 сюда и рядом.
 lesson.high-tower: Надстрой башню. Она не пускает никого и ест 3 энергии за ход.
 lesson.harvest: За шпили дают 2 руды. Отправь туда отряд.
 lesson.crossing: Отряды перешагивают одну клетку воды. Переберись на тот берег.
@@ -385,7 +395,7 @@ skill.harvest: Добыча
 skill.deep-drill: Глубокий бур
 skill.tower: Башня
 skill.high-tower: Высокая башня
-skill-text.rank-2: Повысь отряд. Он берёт ранг 1, буры и базы.
+skill-text.rank-2: Повысь отряд. Он берёт отряды ранга 1, буры и базы.
 skill-text.rank-3: Берёт всё и ест 1 руду за ход.
 skill-text.panels: Построй панели. Они дают 2 энергии за ход.
 skill-text.crossing: Отряды перешагивают одну клетку воды.
@@ -393,21 +403,21 @@ skill-text.again: Отряд ходит ещё раз за 3 энергии.
 skill-text.drill: Построй бур. Он делает из 3 энергии 2 руды.
 skill-text.harvest: За снесённые шпили дают 2 руды.
 skill-text.deep-drill: Каждый бур даёт 3 руды вместо 2.
-skill-text.tower: Не пускает ранги 1 и 2 к себе и на клетки рядом.
+skill-text.tower: Не пускает отряды рангов 1 и 2 к себе и на клетки рядом.
 skill-text.high-tower: Надстрой башню. Не пустит никого, пока есть энергия.
 skill.learnt: Изучено.
 skill.you-have: У тебя {ore}.
 skill.learn-first: Сначала изучи: {skill}.
 skill.win-planet: Награда за планету «{planet}».
 
-gift.free: Вольная игра
+gift.free: Свобод~ная игра
 gift.size-6: Размер 6
 gift.rivals-3: 3 соперника
 gift.sharp: Хитрость
 gift-text.free: Планеты без имени.
-gift-text.size-6: Размер 6 в вольной игре.
-gift-text.rivals-3: Третий соперник в вольной игре.
-gift-text.sharp: Самые хитрые соперники в вольной игре.
+gift-text.size-6: Размер 6 в свободной игре.
+gift-text.rivals-3: Третий соперник в свободной игре.
+gift-text.sharp: Самые хитрые соперники в свободной игре.
 
 # THE END. «Сад за тобой»: the planet is yours, whatever its name is.
 end.name: {planet}:|{side}
@@ -437,13 +447,21 @@ end.more-turns turns=one: Уложись в {turns} ход, и счёт буде
 end.more-turns turns=few: Уложись в {turns} хода, и счёт будет выше.
 end.more-bases: Если не терять базы, счёт будет выше.
 end.more-units: Если не терять отряды, счёт будет выше.
-end.held turns=1: {side} удержали клетки: {wanted} из {land}.
-end.held: {side} удержали клетки: {wanted} из {land}, {turns} ходов.
-end.held turns=one: {side} удержали клетки: {wanted} из {land}, {turns} ход.
-end.held turns=few: {side} удержали клетки: {wanted} из {land}, {turns} хода.
-end.last-base: Ход {turn}: ранг {rank} взял твою последнюю базу.|Свободной клетки для новой не осталось.
+end.held turns=1 land=one: {side} удержали {wanted} из {land} клетки.
+end.held turns=1 land=few: {side} удержали {wanted} из {land} клеток.
+end.held turns=1: {side} удержали {wanted} из {land} клеток.
+end.held turns=one land=one: {side} удержали {wanted} из {land} клетки {turns} ход.
+end.held turns=one land=few: {side} удержали {wanted} из {land} клеток {turns} ход.
+end.held turns=one: {side} удержали {wanted} из {land} клеток {turns} ход.
+end.held turns=few land=one: {side} удержали {wanted} из {land} клетки {turns} хода.
+end.held turns=few land=few: {side} удержали {wanted} из {land} клеток {turns} хода.
+end.held turns=few: {side} удержали {wanted} из {land} клеток {turns} хода.
+end.held land=one: {side} удержали {wanted} из {land} клетки {turns} ходов.
+end.held land=few: {side} удержали {wanted} из {land} клеток {turns} ходов.
+end.held: {side} удержали {wanted} из {land} клеток {turns} ходов.
+end.last-base: Ход {turn}: отряд ранга {rank} взял твою последнюю базу.|Свободной клетки для новой не осталось.
 advice.starved: Твои отряды погасли. Считай энергию, прежде чем покупать.
-advice.base: Они прошли мимо ранга 1. Держи ранг 2 у базы или бей раньше них.
+advice.base: Они прошли мимо твоих отрядов ранга 1. Держи у базы отряд ранга 2 или бей раньше них.
 advice.units: У них было больше отрядов. Каждый берёт клетку за ход.
 advice.ore: Ты копишь руду. В запасе от неё нет толку.
 advice.faster: Они тебя опередили. Осмотри всю планету и начни с пустой стороны.
@@ -481,9 +499,9 @@ store.price: {coins} монет
 free.planet: Планета {number}
 free.number: Под этим номером всегда эта планета.
 free.size: Сначала её размер.
-free.rivals: Теперь сколько соперников.
-free.sharp: Теперь их хитрость.
-free.digits: Теперь любые четыре цифры.
+free.rivals: Потом сколько соперников.
+free.sharp: Потом насколько они хитрые.
+free.digits: Потом любые четыре цифры.
 
 # THE GUIDE
 guide.title: Справка
@@ -498,11 +516,11 @@ guide-name.towers: Башни
 guide-name.win: Победа
 guide.land: Отряд берёт одну клетку за ход, рядом с твоей землёй. По дороге он проходит до 4 своих клеток.
 guide.ore: База даёт 1 руду за ход, бур — 2. Чем больше у тебя чего-то, тем дороже следующее.
-guide.units: Ранг 1, одна полоска, берёт пустую землю, чужую тоже. Ранг 2, две полоски, берёт ранг 1, буры и базы. Ранг 3 берёт и башни, и любой отряд.
+guide.units: Отряд ранга 1, одна полоска, берёт пустую землю, чужую тоже. Ранга 2, две полоски, берёт отряды ранга 1, буры и базы. Ранга 3 берёт и башни, и любой отряд.
 guide.energy: Свободная клетка даёт 1, панели — 2. Отряды едят 1 или 2, бур — 3. Не хватит, и отряды погаснут.
 guide.skills: Пройденная планета даёт навык навсегда. В партии его изучают за руду. Каждый следующий стоит дороже.
-guide.bases: Ранг 2 может взять базу. Земля, которая потеряла базу или отрезана, ставит новую там, где нет отряда. Негде — пропадёт вся, и отряды тоже.
-guide.towers: Башня охраняет себя и твои клетки рядом: ранги 1 и 2 не войдут. Высокая не пускает никого, но ест 3 энергии за ход. Без энергии она не остановит никого.
+guide.bases: Отряд ранга 2 может взять базу. Земля, которая потеряла базу или отрезана, ставит новую там, где нет отряда. Негде — пропадёт вся, и отряды тоже.
+guide.towers: Башня охраняет себя и твои клетки рядом: отряды рангов 1 и 2 не войдут. Высокая не пускает никого, но ест 3 энергии за ход. Без энергии она не остановит никого.
 guide.win: Держи землю до черты, обычно 3 хода, или оставь соперников без баз. Потом победи или играй дальше. Ты проиграешь, если соперник удержит землю первым или у тебя нет ни одной базы.
 
 # WHO SPEAKS
