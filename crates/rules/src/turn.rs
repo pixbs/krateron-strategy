@@ -85,7 +85,7 @@ fn finish(state: &State, goes_on: bool) -> (State, Vec<Event>) {
 }
 
 /// Income, then upkeep, then drills.
-fn settle(state: &mut State, realm: &Realm, base: TileId, events: &mut Vec<Event>) {
+pub(crate) fn settle(state: &mut State, realm: &Realm, base: TileId, events: &mut Vec<Event>) {
     let side = realm.side;
     let before = state.stores.get(&base).copied().unwrap_or_default();
     let mut store = before;

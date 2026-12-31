@@ -1,0 +1,181 @@
+//! Nobody can ever take anything any more: R-VIC-07.
+
+use crate::ask::{beside, needs};
+use crate::board::neighbours;
+use crate::skill::{Skill, learnable};
+use crate::state::{Cover, Goal, Purchase, Rank, Realm, Side, State, TileId, living, realms};
+use crate::turn::settle;
+
+/// After so many turns the drills leave over the same again: `DRILL_EATS`.
+const ROUND: u32 = 3;
+
+/// Who wins if nobody can ever take a tile any more, None while somebody could: the side with the most tiles, and as
+/// many are a rival's win. One step is enough to look at: what stands in the way goes only where something is taken.
+pub fn tie(state: &State) -> Option<Side> {
+    let living = living(state);
+    if state.winner.is_some() || living.len() < 2 || !matches!(state.goal, Goal::Land { .. }) {
+        return None;
+    }
+    let realms = realms(state);
+    let is_open = |state: &State| {
+        let mut all = state.clone();
+        for &side in &living {
+            all.learnt[side as usize] = learnable(state, side).to_vec();
+        }
+        realms.iter().filter(|realm| living.contains(&realm.side)).any(|realm| opens(&all, realm))
+    };
+    // Mostly somebody can go on right now, and that is quick to see.
+    if is_open(state) || is_open(&lasting(state, &realms)) {
+        return None;
+    }
+    let tiles = |side: Side| state.tiles.iter().filter(|tile| tile.side == Some(side)).count();
+    living.into_iter().rev().max_by_key(|&side| (tiles(side), side != Side::Red))
+}
+
+/// Whether the realm could take a tile beside it, with all the ore there is. Its side knows all it can learn.
+fn opens(state: &State, realm: &Realm) -> bool {
+    let Some(rank) = highest(state, realm) else { return false };
+    beside(state, realm).into_iter().any(|at| needs(state, at, realm.side).is_some_and(|needs| needs <= rank))
+}
+
+/// The highest rank this realm has or could buy.
+fn highest(state: &State, realm: &Realm) -> Option<Rank> {
+    let has = |what, skill| state.allow.contains(&what) || learnable(state, realm.side).contains(&skill);
+    let units = realm.tiles.iter().filter_map(|&at| state.tiles[at].unit).map(|unit| unit.rank);
+    let mut rank = units.max().or(state.allow.contains(&Purchase::Unit).then_some(Rank::One))?;
+    if rank == Rank::One && has(Purchase::Rank2, Skill::Rank2) {
+        rank = Rank::Two;
+    }
+    if rank == Rank::Two && has(Purchase::Rank3, Skill::Rank3) {
+        rank = Rank::Three;
+    }
+    Some(rank)
+}
+
+/// What is left once nobody does anything for long: no unit that goes dark, no light in a high tower that loses it
+/// for a turn.
+fn lasting(state: &State, realms: &[Realm]) -> State {
+    let mut state = state.clone();
+    overgrow(&mut state);
+    for realm in realms {
+        let Some(base) = realm.base else { continue };
+        let mut goes_out = false;
+        loop {
+            let before = state.stores.get(&base).copied().unwrap_or_default();
+            for _ in 0..ROUND {
+                settle(&mut state, realm, base, &mut Vec::new());
+                goes_out |= state.stores[&base].energy <= 0;
+            }
+            let store = state.stores[&base];
+            if store.ore >= before.ore && store.energy >= before.energy {
+                break;
+            }
+        }
+        if goes_out {
+            state.stores.entry(base).or_default().energy = 0;
+        }
+    }
+    state
+}
+
+/// Spires on all land they can ever reach: R-FOR-03.
+fn overgrow(state: &mut State) {
+    let is_spires = |at: &TileId| state.tiles[*at].cover == Cover::Spires;
+    let mut spires: Vec<TileId> = (0..state.tiles.len()).filter(is_spires).collect();
+    while state.spires > 0
+        && let Some(from) = spires.pop()
+    {
+        for &at in neighbours(state.n, from) {
+            let tile = &mut state.tiles[at];
+            if tile.land && tile.cover == Cover::Empty && tile.unit.is_none() {
+                tile.cover = Cover::Spires;
+                spires.push(at);
+            }
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn state(text: &str) -> State {
+        text.parse().unwrap_or_else(|mistake| panic!("{mistake}"))
+    }
+
+    /// First steps, where nobody has more than rank 1. Every way to the other side has a unit on it.
+    const FIRST: &str = "planet 2\nsides red blue\nallow unit\nspread 0\ngoal land 60 turns 1
+        land 0 2-4 6 8-9 11-12 15-16 18-19 21
+        red 0 3 6 9 12 15\nblue 2 4 19 21\nbase 0 2\nstore 0 9 9\nstore 2 9 9
+        red rank1 3\nblue rank1 4";
+
+    #[test]
+    fn who_has_more_tiles_wins_and_the_rival_with_as_many() {
+        let red = state(&format!("{FIRST}\nred 8 11\nblue 16 18\nred rank1 8\nblue rank1 16 18"));
+        assert_eq!(tie(&red), Some(Side::Red));
+        let equal = state(&format!("{FIRST}\nred 11\nblue 8 16 18\nred rank1 6\nblue rank1 8"));
+        assert_eq!(tie(&equal), Some(Side::Blue));
+    }
+
+    #[test]
+    fn no_tie_while_a_tile_or_a_skill_is_left() {
+        let free = format!("{FIRST}\nblue 8 16 18\nred rank1 6\nblue rank1 8");
+        assert_eq!(tie(&state(&free)), None, "11 belongs to nobody");
+        let shut = format!("{free}\nred 11");
+        assert!(tie(&state(&shut)).is_some());
+        for more in ["skills rank2", "skills blue rank2", "allow unit rank2", "goal ore 9", "winner red"] {
+            assert_eq!(tie(&state(&format!("{shut}\n{more}"))), None, "{more}");
+        }
+        assert_eq!(tie(&state(&shut.replace("red rank1 6", ""))), None, "nobody stands on 6");
+    }
+
+    /// The heart: all land of blue is guarded by three high towers. Red has rank 2 on each tile beside it.
+    const HEART: &str = "planet 4\nsides red blue\nallow unit\nspread 0\ngoal land 72 turns 3
+        skills red rank2 panels drill\nskills blue rank2\nlearnt red rank2 panels
+        land 1-2 4-5 7-10 12-13 15-17 20-22 24-26 29 32 35-36 39-40 42 45-46 55 58 60-61 65 68
+        red 4 9 12-13 16-17 21 25-26 29 32 35-36 39-40 42 45-46 55 58 60-61 65 68
+        blue 1-2 5 7-8 10 15 20 22 24\nbase 2 39\nhigh 1 7 22
+        panels 4 9 12-13 16-17 21 25-26 29 32
+        red rank2 4 9 12-13 16-17 21 25 29 35 45 58 60-61 65\nstore 39 5 5\nstore 2 5 3";
+
+    #[test]
+    fn high_towers_close_as_long_as_they_have_energy() {
+        assert_eq!(tie(&state(&format!("{HEART}\npanels 5 8 10"))), Some(Side::Red));
+        let left = state(HEART);
+        let after = |state: &State| {
+            let realms = realms(state);
+            let blue = realms.iter().find(|realm| realm.side == Side::Blue).unwrap();
+            let mut next = state.clone();
+            settle(&mut next, blue, 2, &mut Vec::new());
+            next
+        };
+        assert_eq!([after(&left).stores[&2].energy, after(&after(&left)).stores[&2].energy], [1, 0]);
+        assert_eq!(tie(&left), None, "no energy in two turns");
+        let learns = format!("{HEART}\npanels 5 8 10\nskills blue rank2 rank3");
+        assert_eq!(tie(&state(&learns)), None, "rank 3 is left to learn");
+    }
+
+    #[test]
+    fn a_unit_that_goes_dark_does_not_stand_in_the_way() {
+        let shut = format!("{FIRST}\nred 11\nblue 8 16 18\nred rank1 6\nblue rank1 8");
+        let hungry = state(&format!("{shut}\ndrill 8 16 18-19 21\nblue rank1 18\nstore 2 9 9"));
+        assert_eq!(tie(&hungry), None);
+    }
+
+    #[test]
+    fn spires_take_the_energy_of_a_unit() {
+        let shut = format!("{FIRST}\nred 11\nblue 8 16 18\nspires 21\nred rank1 6\nblue rank1 8")
+            .replace("rank1", "rank2");
+        assert_eq!(tie(&state(&shut)), Some(Side::Blue));
+        assert_eq!(tie(&state(&format!("{shut}\nspread 10"))), None);
+    }
+
+    /// Four islands. Crossing leads from one to the other.
+    #[test]
+    fn of_several_rivals_the_one_with_the_most_tiles_wins() {
+        let islands = "planet 3\nsides red yellow blue\nallow unit\nland 0-1 6-7 40-42
+            red 0-1\nyellow 40-42\nblue 6-7\nbase 0 6 40\nstore 0 5 5\nstore 6 5 5\nstore 40 5 5";
+        assert_eq!(tie(&state(islands)), Some(Side::Yellow));
+        assert_eq!(tie(&state(&format!("{islands}\nskills red panels crossing"))), None);
+    }
+}
