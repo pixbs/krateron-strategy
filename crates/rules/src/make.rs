@@ -5,7 +5,7 @@ use std::collections::{HashSet, VecDeque};
 use crate::board::neighbours;
 use crate::level::{Level, read_levels};
 use crate::random::Random;
-use crate::state::TileId;
+use crate::state::{State, TileId};
 
 /// The lowest number of a free planet. No level of the campaign comes near it.
 pub const FREE: u32 = 1_000_000;
@@ -23,6 +23,8 @@ const TRIES: usize = 20;
 /// What can be learnt there. No draw hangs on it: a number stays the same planet.
 const SKILLS: &str = "rank2 rank3 panels crossing again drill harvest deep tower high";
 
+/// A try on the planet of a week has this and the number of its week for its number: no other level comes near it.
+pub const WEEK: u32 = 9_000_000;
 /// One planet for each week of three years: its number in free play, and its `par`.
 const WEEKS: &str = include_str!("../levels/weeks.txt");
 
@@ -32,6 +34,16 @@ pub fn weeks() -> impl Iterator<Item = (Free, u32)> {
         let read = |(free, par): (&str, &str)| Some((Free::of(free.parse().ok()?)?, par.parse().ok()?));
         line.split_once(' ').and_then(read).expect("a line is a number of free play and a `par`")
     })
+}
+
+/// The planet of the week with this number. It is another match than in free play, the same for everybody.
+pub fn weekly(week: u32) -> Level {
+    let at = week as usize % weeks().count();
+    let (free, par) = weeks().nth(at).expect("it is one of them");
+    let level = free.level();
+    let id = WEEK + week;
+    let random = Random(id.wrapping_mul(0x9e37_79b9) as i32);
+    Level { id, par: Some(par), first: State { random, ..level.first }, ..level }
 }
 
 /// What the seven digits of a number say.

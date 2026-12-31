@@ -76,10 +76,12 @@ pub struct Row {
     pub less: u32,
 }
 
-/// R-STAT-03.
+/// R-STAT-03 and 06.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Score {
     pub turns: Row,
+    /// What turns fewer than `par` add, on the weekly planet.
+    pub more: u32,
     /// Units lost, those gone dark too.
     pub units: Row,
     /// Bases lost.
@@ -91,7 +93,11 @@ impl Score {
         let tally = game.tally();
         // Turns that were played on do not count.
         let turns = tally.met.unwrap_or(tally.turns);
-        Score::new(par, turns, game.state().lost[PLAYER as usize], tally.bases)
+        let more = match par {
+            Some(par) if game.is_try() => par.saturating_sub(turns) * 50 / par,
+            _ => 0,
+        };
+        Score { more, ..Score::new(par, turns, game.state().lost[PLAYER as usize], tally.bases) }
     }
 
     /// `par`: the good number of turns, twice as many take 50. None: turns take nothing.
@@ -99,14 +105,15 @@ impl Score {
         let late = par.map_or(0, |par| turns.saturating_sub(par) * 50 / par);
         Score {
             turns: Row { count: turns, less: late },
+            more: 0,
             units: Row { count: units, less: units * 3 },
             bases: Row { count: bases, less: bases * 10 },
         }
     }
 
-    /// 10 to 100.
+    /// 10 to 100, on the weekly planet over 100 too.
     pub fn points(&self) -> u32 {
-        100u32.saturating_sub(self.turns.less + self.units.less + self.bases.less).max(10)
+        (100 + self.more).saturating_sub(self.turns.less + self.units.less + self.bases.less).max(10)
     }
 }
 

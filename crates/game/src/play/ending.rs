@@ -190,7 +190,7 @@ pub(crate) fn flat(word: &str) -> &'static str {
 
 /// What would have given more: the row that took most.
 fn more(score: &Score, par: u32) -> Option<String> {
-    let Score { turns, units, bases } = *score;
+    let Score { turns, units, bases, .. } = *score;
     Some(match turns.less.max(units.less).max(bases.less) {
         0 => return None,
         most if most == turns.less => word!("end.more-turns", turns = par),
@@ -511,7 +511,7 @@ impl Ending {
         let says =
             if brought.tells { story::pages(level, "win", brought.own, Vec::new()) } else { Vec::new() };
         let mut new = Self { hard, items, says, ..Self::new(level, PLAYER, state) };
-        let Score { turns, units, bases } = win.score;
+        let Score { turns, units, bases, .. } = win.score;
         let Some(par) = level.par else {
             // Without a score they are only counted.
             let rows = [

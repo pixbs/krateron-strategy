@@ -6,7 +6,7 @@ use kit::plate::Told;
 use kit::{Picture, Tone, motion, text};
 use planet::build::world::{Look, Looks, Race};
 use planet::{Frame as Space, Home};
-use rules::{Free, Level, Random, State as Board, planets};
+use rules::{FREE, Free, Level, Random, State as Board, planets};
 
 use crate::match_::{PLAYER, Scenery};
 use crate::near;
@@ -68,15 +68,15 @@ enum Did {
     Map,
 }
 
-/// How a planet and its sides look: as its file says. In free play every rival has a race of his own, by the number of
-/// the planet, and stands on ice as long as no other planet is chosen: `Save::home`. Red is basalt here:
+/// How a planet and its sides look: as its file says. In free play and on the weekly planet every rival has a race of his
+/// own, by the number of the planet, and stands on ice as long as no other planet is chosen: `Save::home`. Red is basalt here:
 /// `Scenery::with` gives him what he has chosen.
 pub(crate) fn scenery(level: &Level) -> Scenery {
     let mut looks = Looks::default();
     for (side, word) in &level.races {
         looks[*side as usize] = Race::named(word).expect("a test reads the races of all planets").into();
     }
-    if Free::of(level.id).is_some() {
+    if level.id >= FREE {
         let mut left: Vec<Race> = Race::ALL[1..].iter().map(|(_, race)| *race).collect();
         let mut random = Random(level.id as i32);
         for rival in &level.rivals {

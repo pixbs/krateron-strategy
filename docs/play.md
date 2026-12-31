@@ -426,7 +426,7 @@ Shown when a planet is won: [phone](interface/win-phone.png), [desktop](interfac
 - **From the save**: counted each time from the wins, the skills, the coins and what was bought. So who comes from an older version has them at once. 46 is not on the map and counts for its coins only. Coins that were spent count too.
 - **From the match**: noted in the save when the turn or the match ends, for Undo can take a turn back. `done` holds the ids, `count spires 12` and `count free 3` what goes on over many matches. A match that is opened again is played again from its commands, and that notes nothing.
 - A unit that falls with its land counts for `cut` and for `three`. A rival held enough land when one of his turns ended with the share the planet asks for. `whole`, `land`, `late` and `moved` can be won in free play too, and Easier counts like any other win.
-- Nothing brings `week1` and `week5` yet.
+- `week1` and `week5` count the weeks whose best score is over 0. A win there counts for `free1` and `free10` too.
 - **Told** in `Output::achieved`, once after the start, then when it has changed: all that has begun, one a line with how far it is, `first 1`, `planets21 14`. Then `score 1312`: the best scores of all planets of the map, normal and hard, added. A first start tells nothing.
 - Each line says how far it is and not how much came, so a store can get it twice and counts it once. After a new start the game counts from nothing: what is told then is lower than what a store has, and changes nothing there.
 
@@ -551,6 +551,19 @@ A planet from a number, `crates/rules/src/make.rs`. Size, rivals and how sharp t
 **In bold: 3 turns over the limit of 45.**
 
 - With two sides whoever begins wins more. 1 ore more for the other turns it around, 38 to 49 % on size 5: so all start the same.
+
+## The weekly planet
+
+One planet for everybody, from Sunday to Sunday, 07:00 UTC. Then the weekly leaderboards of Google begin anew too. How it looks: `docs/interface.md`, "The week, achievements, leaderboards".
+
+- `crates/rules/levels/weeks.txt` holds 156 planets of free play, one for each week of three years, then from the start again. Size 4 and 5, one or two rivals, Sharp 2: all that The stolen base opens.
+- **One try a day**, a day begins at 07:00 UTC too. The same commands bring the same end, so without a limit the list would go to whoever repeats most.
+- The number is shown nowhere, and what the rivals do and where spires grow is not as in free play: else one could practise there.
+- A try begins with its match and ends with it. It has a place of its own beside the other match, neither costs the other. No Again, no Easier, no Hard.
+- An open try goes first. Given up, it is lost. With its week it ends by itself.
+- Its score: `docs/rules.md`, R-STAT-06. A try that ends after its week does not count.
+- **In the save**: `days 20884 20885`, the days on which a try began, only these are closed. `week 2983 114`, the best of each week, 0 if all its tries were lost. The match that has the screen stands under `match`, the one that waits beside it under `left`. The level of a try is 9000000 and the number of its week.
+- **Handed out** when it ends, once, won or lost: `week 114 1804402800`, the score and the second in which it stops counting.
 
 ## Three checks without a person
 
