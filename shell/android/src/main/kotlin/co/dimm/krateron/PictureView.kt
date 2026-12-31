@@ -19,8 +19,12 @@ import android.view.WindowInsets
 
 /** Shows the picture of the game, hands touches in, and lets the game sleep until it wants the next frame. */
 @SuppressLint("ViewConstructor")
-class PictureView(context: Context, private val sounds: Sounds, private val keep: (String) -> Unit) :
-    View(context), Choreographer.FrameCallback {
+class PictureView(
+    context: Context,
+    private val sounds: Sounds,
+    private val games: Games?,
+    private val keep: (String) -> Unit,
+) : View(context), Choreographer.FrameCallback {
     private val motor = context.getSystemService(Vibrator::class.java)
     private val sharp = Paint().apply { isFilterBitmap = false }
     private val place = Rect()
@@ -53,6 +57,7 @@ class PictureView(context: Context, private val sounds: Sounds, private val keep
         Game.read(Game.save()).let { if (it.isNotEmpty()) keep(it) }
         Game.read(Game.sounds()).let { if (it.isNotEmpty()) sounds.play(it.split('\n')) }
         sounds.music.play(Game.read(Game.music()))
+        games?.hear(Game.read(Game.asks()), Game.read(Game.achieved()))
         Game.read(Game.link()).let { if (it.isNotEmpty()) open(it) }
         when (Game.tap()) {
             1 -> VibrationEffect.EFFECT_TICK

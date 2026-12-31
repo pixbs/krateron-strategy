@@ -13,6 +13,7 @@ import android.window.OnBackInvokedDispatcher
 class Main : Activity() {
     private lateinit var picture: PictureView
     private lateinit var sounds: Sounds
+    private var games: Games? = null
 
     override fun onCreate(state: Bundle?) {
         super.onCreate(state)
@@ -23,9 +24,11 @@ class Main : Activity() {
         if (!scene) {
             Game.write(kept.getString("game", "").orEmpty())
             Game.start()
+            // Before the activity starts: the library signs in as it does.
+            games = Games(this) { picture.wake() }.also { it.hear(Game.read(Game.asks()), "") }
         }
         sounds = Sounds(this)
-        picture = PictureView(this, sounds) { if (!scene) kept.edit().putString("game", it).apply() }
+        picture = PictureView(this, sounds, games) { if (!scene) kept.edit().putString("game", it).apply() }
         setContentView(picture)
         picture.contentDescription = name()
         window.setDecorFitsSystemWindows(false)
@@ -65,6 +68,7 @@ class Main : Activity() {
         Game.still(!ValueAnimator.areAnimatorsEnabled())
         Game.away(false)
         sounds.music.start()
+        games?.look()
         picture.wake()
     }
 

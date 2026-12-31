@@ -39,6 +39,11 @@ android {
     }
 }
 
+dependencies {
+    // Only in the bundle for Google Play: the app from GitHub has no code of Google.
+    releaseImplementation("com.google.android.gms:play-services-games-v2:22.1.0")
+}
+
 val cargo = tasks.register<Exec>("cargo") {
     val tools = androidComponents.sdkComponents.ndkDirectory.get().dir("toolchains/llvm/prebuilt").asFile
     workingDir = root
