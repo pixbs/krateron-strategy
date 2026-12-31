@@ -28,7 +28,12 @@ class Main : Activity() {
         // After Games: a library that starts when the activity is there already signs nobody in by itself.
         super.onCreate(state)
         sounds = Sounds(this)
-        picture = PictureView(this, sounds, games) { if (!scene) kept.edit().putString("game", it).apply() }
+        picture = PictureView(this, sounds, games) {
+            if (!scene) {
+                kept.edit().putString("game", it).apply()
+                games?.saved()
+            }
+        }
         setContentView(picture)
         picture.contentDescription = name()
         window.setDecorFitsSystemWindows(false)
@@ -75,6 +80,7 @@ class Main : Activity() {
     override fun onStop() {
         Game.away(true)
         sounds.music.stop()
+        games?.sleep()
         super.onStop()
     }
 
