@@ -163,7 +163,7 @@ def compose(layer, ends, face, mark=None, how="out", chin=None):
     with the hexagon. "over": above the middle it may stand out, over the upright sides too: the rule of map.rs,
     for a hat wider than the hexagon. "whole": all of it is inside, for what floats in space.
     `chin`: the row where the head of a character ends. Above it nothing of it is cut. Ground may be cut: it
-    fills the hexagon. `mark`: a small key of the game at the lower right, or two of them: left, right."""
+    fills the hexagon. `mark`: a small key of the game at the lower right."""
     p = [["n"] * N for _ in range(N)]
     window = lines(p, hexagon(X, Y, R), BANDS)
     for i, j in window:
@@ -184,13 +184,13 @@ def compose(layer, ends, face, mark=None, how="out", chin=None):
         faults.append("its own picture ends inside")
     for q in shown:
         p[q[1]][q[0]] = layer[q]
-    for x, name in zip((18, 46), mark if isinstance(mark, tuple) else (None, mark)):
-        if name:
-            for i, j in lines(p, hexagon(x, 48, 10), [("n", 1)]):
-                p[j][i] = "s"
-            sign = SMALL[name]
-            for (i, j), t in sprite(sign, x - len(sign[0]) // 2, 48 - len(sign) // 2, {"n": "w"}).items():
-                p[j][i] = t
+    if mark:
+        key = hexagon(46, 48, 10)
+        for i, j in lines(p, key, [("n", 1)]):
+            p[j][i] = "s"
+        sign = SMALL[mark]
+        for (i, j), t in sprite(sign, 46 - len(sign[0]) // 2, 48 - len(sign) // 2, {"n": "w"}).items():
+            p[j][i] = t
     if any(p[j][i] != "n" and math.hypot(i - 31.5, j - 31.5) > 32 for j in range(N) for i in range(N)):
         faults.append("is cut by the circle of a store")
     return p, faults
@@ -237,7 +237,7 @@ ALL = [
 # The two leaderboards: the planets of an achievement, and the key that leads to the leaderboards in the game.
 BOARDS = [
     ("board.score", "Score", "n", lambda: planets((2, -7, -4), (3, 7, -4), (1, 0, 7)), "podium", False),
-    ("board.week", "Weekly planet", "n", lambda: planets((3, 0, -6)), ("again", "podium"), False),
+    ("board.week", "Weekly planet", "n", lambda: planets((3, 0, 0)), "podium", False),
 ]
 
 
