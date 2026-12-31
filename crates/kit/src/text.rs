@@ -203,6 +203,18 @@ pub fn broken(text: &str, room: i32, big: bool) -> (&str, Option<&str>) {
         .map_or((text, None), |(first, second)| (first, Some(second)))
 }
 
+/// The word of a key: as it is, or where it is wider than `room` in two rows. A row ends only between two words, never
+/// inside one, so a word without a blank stays whole, however wide it is.
+pub fn whole(text: &str, room: i32) -> (&str, Option<&str>) {
+    if width(text, false) <= room {
+        return (text, None);
+    }
+    let halves = text.match_indices(' ').map(|(at, _)| (&text[..at], &text[at + 1..]));
+    halves
+        .min_by_key(|(first, second)| width(first, false).max(width(second, false)))
+        .map_or((text, None), |(first, second)| (first, Some(second)))
+}
+
 /// The rows of a text: broken where [`breaks`] allows it and it is wider than `room`, and at every `|`.
 pub fn split(text: &str, room: i32, big: bool) -> Vec<&str> {
     let mut rows = Vec::new();
@@ -438,6 +450,10 @@ mod tests {
         assert_eq!(split(text, 110, false), ["Die Vertei~digungs~", "türme halten"]);
         assert_eq!(split(text, 60, false), ["Die", "Vertei~", "digungs~", "türme", "halten"]);
         assert_eq!(broken("Solar~felder", 50, false), ("Solar~", Some("felder")));
+        // On a key a row ends only between two words.
+        assert_eq!(whole("Einstellungen", 50), ("Einstellungen", None));
+        assert_eq!(whole("Hoher Turm", 50), ("Hoher", Some("Turm")));
+        assert_eq!(whole("もう一度最初から", 50), ("もう一度最初から", None));
     }
 
     /// The rows of a text, with room for `first`.

@@ -9,6 +9,7 @@ use rules::{
 
 use super::hand::Hand;
 use super::hud::{Chosen, Press};
+use super::lesson::hungry;
 use super::line::Words;
 use super::signs::Sign;
 use super::talk::Speech;
@@ -143,7 +144,7 @@ impl Moment {
             Moment::Dark => game.lost().dark.first().copied(),
             Moment::Holds | Moment::Count => front(state, rival::counts(state)?.0),
             Moment::Warn => taken(game, strongest(state).filter(|side| is_near(state, *side))?),
-            Moment::Energy => answers.dark.first().copied(),
+            Moment::Energy => hungry(game),
             Moment::Hold => {
                 let holds = |state: &State| state.streak[PLAYER as usize] > 0;
                 let first = !holds(state) && holds(&answers.forecast.state) && !answers.forecast.wins;

@@ -65,7 +65,7 @@ How they are drawn: `docs/interface.md`, "Marks on the ground". Picture: [phone]
 | Land is cut off with no room for a base | Its units break apart, and it is nobody's in the same picture | A rival's: the line says how many units he lost, and why |
 | A base founds itself | It rises from the ground, stones lie on its way | The line says why, and whether it is good or bad: his base fell, his land is cut in two, yours is |
 | The base moved | It flies in an arc from the old tile to the new one. A rival's: the stones of its way lie there until the next command, also to the second base of a land that was cut | |
-| Energy runs out next turn | The very units that will go dark show a cracked light | Energy shows the stock now and next turn, with the broken sign. No question asked |
+| Energy runs out next turn | The very units that will go dark show a cracked light | Energy shows the stock now and what the turn takes, those units counted as if they ate: `0-1`, with the broken sign. No question asked |
 
 - Next turn's ore and energy, who goes dark and whether this turn wins come from one place: end the turn on a copy of the state. No second set of formulas.
 - Always there: the goal, undo, or close while something is chosen, end turn. On a phone under the thumb. A tap on the goal says it in words.
@@ -309,8 +309,8 @@ The ring is a ring of light on a stand, and its voice is the wave in it. Eight m
 - It is dry and short. Two sentences at a time, no exclamation mark, no praise for nothing.
 - They speak at a moment, about what is on the screen just then. Each moment once, never twice in a row, never while something moves.
 - What was heard is kept. On a planet that was won he is silent at the start. A win of 1.1 does not count for that: who comes from there has not met what it teaches now, and the map puts the first such planet in hand.
-- The key Talks in the settings: once, as above and at first, or at every visit. Then each new match on a planet of the campaign tells what stands in its own file again, start, middle, win, on planets that are won too, played hard too. What it takes from another planet is said once. A galaxy begins again only on a planet that is open from its start. A match that is gone on with repeats nothing: the line `told` of the save. It holds from the next match on. The lessons below come once either way. Back to once: what was heard stays heard.
-- The key Talks anew: after one question everything counts as not heard, the talks of all planets, what the ring explains, the lessons, the end of each galaxy, on planets that are won too. Nothing else changes, the guide keeps its pages, and a match that runs goes on: its next moment speaks. The line `unheard` of the save.
+- The key Talks in the settings: once, as above and at first, or at every visit. Then each new match on a planet of the campaign tells what stands in its own file again, start, middle, win, on planets that are won too, played hard too. What it takes from another planet is said once. A galaxy begins again only on a planet that is open from its start. A match that is gone on with repeats nothing: the line `told` of the save. It holds from the next match on, Again is one too. The lessons below come once either way. Back to once: what was heard stays heard.
+- The key Talks anew: after one question everything counts as not heard, the talks of all planets, what the ring explains, the lessons, the end of each galaxy, on planets that are won too. Nothing else changes, the guide keeps its pages, and a match that runs goes on: its next moment speaks. Again tells from the first talk. The line `unheard` of the save.
 - What the player did unasked, a skill learnt, a unit bought, he does not explain any more.
 - A tap on what his last word speaks of ends it and chooses that thing.
 - A planet without words for a moment takes those of the first planet that has them. Not for `begin`, `rival`, `falls` and `holds`: they belong to their planet.
@@ -324,7 +324,7 @@ The ring is a ring of light on a stand, and its voice is the wave in it. Eight m
 | `claim` | the first tile was taken. Said once on each planet that has words of its own for it |
 | `ore` | the base can pay for something for the first time |
 | `skill` | a skill can be paid for the first time |
-| `energy` | next turn there is too little energy |
+| `energy` | together with the lesson Energy: this turn or the next one ends with too little energy |
 | `dark` | a unit went dark |
 | `rival` | the first turn of a rival is over |
 | `base` | an own base has fallen |
@@ -365,7 +365,7 @@ A new thing shows itself at work until the player has done it once: a small scen
 |---|---|---|---|
 | Land | on First steps | a tile was taken | page Land |
 | Unit | a base can buy one | one was bought | a base sells a unit |
-| Energy | a unit will go dark | a turn ended with none gone dark | page Energy |
+| Energy | a unit goes dark at the end of this turn, or of the next one if no land is taken: `hungry` in `lesson.rs` | at once when that is no longer so, and it is back with an undo. For good after a turn that ended so | page Energy |
 | Skills | there is ore for the first one | one was learnt | page Skills |
 | Rank 2, Rank 3 | learnt, and there is ore | a unit was raised | its skill |
 | Bases | rank 2 reaches a rival's base | one was taken | page Bases |

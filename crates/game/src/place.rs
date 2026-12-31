@@ -212,8 +212,8 @@ pub(crate) enum Row {
     Things(i32),
     /// So many things that can be bought, `Form::Price`.
     Buys(i32),
-    /// So many hexagons with their word, `Form::Beside`: settings, figures. The widest word is so wide.
-    /// The last number: from the middle of one to the next it is so far at least.
+    /// So many hexagons with their word, `Form::Beside`: the pause, figures. Upright in so many rows at least.
+    /// The last number: from the middle of one to the next it is so far at least. [`comb`] finds both.
     Comb(i32, i32, i32),
 }
 
@@ -289,11 +289,13 @@ pub(crate) fn places(zones: &Zones, main: Main, row: Row, told: &Told) -> Places
             };
             (0..count).map(place).collect()
         }
-        Row::Comb(count, wide, apart) => {
+        Row::Comb(count, lines, apart) => {
             // Lying in pairs above the star, or where keys stand there at their left.
             let across = match () {
-                () if upright && count > 4 => (count + 1) / 2,
-                () if upright => count,
+                () if upright => {
+                    let lines = lines.max((count + 3) / 4);
+                    (count + lines - 1) / lines
+                }
                 // In pairs, if they fit one above the other.
                 () if low - 125 - (count - 1) / 2 * 54 >= 2 => 2,
                 // A match keeps the planet in the middle, the map can move.
@@ -301,21 +303,19 @@ pub(crate) fn places(zones: &Zones, main: Main, row: Row, told: &Told) -> Places
                 () => 4,
             };
             let lines = (count + across - 1) / across;
-            // First more room for a long word, then a second row.
-            let step = 56.max(wide + 4).min((width - 14) / across).max(apart);
-            let second = if wide > step - 2 { key::SECOND } else { 0 };
+            let step = 56.min((width - 14) / across).max(apart);
             let named = |x: i32, y| named(x, y, step.min(2 * x.min(width - x)));
             let place = |i| {
                 let (line, at) = (i / across, i % across);
                 let far = aside(at, across.min(count - line * across), step);
                 if upright {
-                    return named(width / 2 + far, low - 140 - second - (lines - 1 - line) * (66 + second));
+                    return named(width / 2 + far, low - 140 - (lines - 1 - line) * 66);
                 }
                 let (x, y) = match keys.len() {
                     1 => ((width - 54).min(width - 1 - across * step / 2), low - 106),
                     _ => (width - 104 - across * step / 2, low - 44),
                 };
-                named(x + far, y - second - (lines - 1 - line) * (54 + second))
+                named(x + far, y - (lines - 1 - line) * 54)
             };
             (0..count).map(place).collect()
         }
@@ -340,6 +340,38 @@ pub(crate) fn places(zones: &Zones, main: Main, row: Row, told: &Told) -> Places
         [right - wide, 8, wide, high]
     };
     Places { main: keys, row, plate }
+}
+
+/// Between two words side by side, and where there is no room for it.
+pub(crate) const AIR: i32 = 18;
+pub(crate) const LEAST: i32 = 12;
+/// From a word to the side of the screen upright, and half a hexagon.
+pub(crate) const SIDE_FREE: i32 = 6;
+pub(crate) const SIDE: i32 = 20;
+
+/// The same with keys whose words are so wide, at best `air` apart. A word stays whole: the keys stand as far apart as two
+/// words side by side need, and where a row has no room for that there are two rows with half of them.
+pub(crate) fn comb(zones: &Zones, main: Main, words: &[i32], air: i32, told: &Told) -> Places {
+    let placed = |lines, apart| places(zones, main, Row::Comb(words.len() as i32, lines, apart), told);
+    let apart = |lines| {
+        let row = placed(lines, 0).row;
+        let beside = (1..words.len()).filter(|i| row[i - 1][1] == row[*i][1]);
+        let pair = beside.map(|i| (words[i - 1] + words[i] + 1) / 2).max().unwrap_or(0);
+        // Upright a row has the whole width, but for half of its first and of its last word.
+        let across = row.iter().filter(|[_, y, ..]| *y == row[0][1]).count();
+        let ends = words.chunks_exact(across).flat_map(|row| [row[0], row[across - 1]]).max().unwrap_or(0);
+        let most = match across as i32 - 1 {
+            steps if zones.upright && steps > 0 => (zones.width - 2 * SIDE_FREE - ends.max(2 * SIDE)) / steps,
+            _ => i32::MAX,
+        };
+        // Even, or half a step loses a pixel.
+        let apart = (pair + air + 1).min(most) / 2 * 2;
+        (apart, apart >= pair + LEAST)
+    };
+    match [apart(1), apart(2)] {
+        [(apart, true), _] => placed(1, apart),
+        [_, (apart, _)] => placed(2, apart),
+    }
 }
 
 /// The picture of a planet that is seen whole, with a third more above it for what stands there.
@@ -416,7 +448,7 @@ mod tests {
             let told = Told { name: "You can win", words: long, ..Told::default() };
             let rows = (1..=9).map(Row::Things).chain((1..=3).map(Row::Buys)).chain([Row::None]);
             let combs = [Main::Match(1), Main::Outside(1), Main::Outside(3)].into_iter();
-            let combs = combs.flat_map(|main| [4, 7, 8].map(|count| (main, Row::Comb(count, 0, 0))));
+            let combs = combs.flat_map(|main| [4, 7, 8].map(|count| (main, Row::Comb(count, 1, 0))));
             for (main, row) in [Main::Match(2), Main::Match(1)]
                 .into_iter()
                 .flat_map(|main| rows.clone().map(move |row| (main, row)))
@@ -443,6 +475,26 @@ mod tests {
                     }
                 }
             }
+        }
+    }
+
+    /// The second one is the pause with `Einstellungen`.
+    #[test]
+    fn long_words_get_two_rows_and_stay_whole() {
+        let screen = Screen { width: 780, height: 1688, density: 2.0, covered: [47.0, 0.0, 34.0, 0.0] };
+        let zones = Zones::new(&screen);
+        for (words, rows) in [([49, 24, 47, 31], 1), ([87, 24, 47, 31], 2), ([87, 87, 87, 87], 2)] {
+            let row = comb(&zones, Main::Match(1), &words, AIR, &Told::default()).row;
+            let mut heights: Vec<_> = row.iter().map(|[_, y, ..]| *y).collect();
+            heights.dedup();
+            assert_eq!(heights.len(), rows, "{words:?}: {row:?}");
+            let ends = |i: usize| {
+                let middle = row[i][0] + row[i][2] / 2;
+                [middle - (words[i] + 1) / 2, middle + words[i] / 2]
+            };
+            assert!((0..4).all(|i| ends(i)[0] >= SIDE_FREE - 1 && ends(i)[1] < zones.width - 4), "{row:?}");
+            let apart = |i: usize| row[i - 1][1] != row[i][1] || ends(i)[0] - ends(i - 1)[1] >= LEAST;
+            assert!((1..4).all(apart), "{words:?}: {row:?}");
         }
     }
 

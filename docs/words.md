@@ -14,7 +14,7 @@ lost.units: {units} units
 - A name, a colon, a blank, the text. The name is never translated.
 - `#` starts a comment: where the words are seen, how much room they have.
 - `{units}` is a place. The game puts a number or a name there. It may stand anywhere in the sentence. It may be left out only where a case says it, `rank=2`.
-- `~` is where a long word may break: `Vertei~digungs~turm`. It is not seen in a row, at its end it is a hyphen. `|` always starts a new row, but in `end.name`, where it does so only if the name is too long.
+- `~` is where a long word may break in a sentence or on a plate: `Vertei~digungs~turm`. It is not seen in a row, at its end it is a hyphen. **Never on a key**: `key.*`, `skill.*`, `store.units`, `store.buildings`, `store.planet`. There a row ends only at a blank, so take a shorter word or two words, `Hoher Turm`. `|` always starts a new row, but in `end.name`, where it does so only if the name is too long.
 - A blank that never breaks, U+00A0, stands where French wants one before `:` and `?`.
 - `units=one` is a case: this line holds only when the place has that value. The line without a case holds for all the rest, and every name needs one.
 
@@ -67,6 +67,7 @@ planet.47.start.2.ring: Everybody can see you, Hood. You are the only one who wh
 | has no place `{rank}` | neither the English lines nor the comment above them name it |
 | has no line for `units=few` | a form of the counted word is missing |
 | letters that nobody drew | not in both sizes in `crates/kit/sprites` |
+| never breaks inside a word | `~` in the word of a key |
 | is 70 pixels wide | more than its room: the widest row, in small letters |
 | has 140 letters | something that is said has 136 at most |
 

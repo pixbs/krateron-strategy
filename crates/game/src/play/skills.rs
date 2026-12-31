@@ -213,7 +213,7 @@ fn named(skill: Skill, columns: Columns) -> (&'static str, Option<&'static str>)
     let near = beside.any(|other| (wide(skill) + wide(other) + 1) / 2 + 4 > apart);
     let x = middle(skill, columns);
     let near = near || wide(skill) / 2 + 2 > x.min(edge - x);
-    text::broken(name(skill).text, if near { apart - 4 } else { i32::MAX }, false)
+    text::whole(name(skill).text, if near { apart - 4 } else { i32::MAX })
 }
 
 impl Plan {

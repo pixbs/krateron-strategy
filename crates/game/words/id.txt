@@ -84,9 +84,8 @@ key.motion: Gerak
 key.speed-1: Laju 1
 key.speed-2: Laju 2
 key.speed-3: Laju 3
-key.talks: Dialog
-said.talks-once: Dialog sekali
-said.talks-every: Dialog di setiap kunjungan
+key.talks-once: Dialog sekali
+key.talks-every: Dialog setiap kali
 key.unhear: Dengar lagi
 said.unheard: Semua dialog akan muncul lagi
 talks.name: Dengar semua dialog lagi?
@@ -386,7 +385,7 @@ map.you-get: Hadiah
 # THE STORE. Coins buy another look for his own side: units, buildings, planet.
 key.store: Toko
 store.units: Unit
-store.buildings: Bangun~an
+store.buildings: Gedung
 store.planet: Planet
 store.buy: Beli
 store.use: Pakai

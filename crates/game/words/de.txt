@@ -23,8 +23,9 @@
 #
 # The pictures: units and buildings `fressen` energy, panels `füttern` drills and `machen` units `satt`,
 # a unit without energy `erlischt`.
-# Two words: the planet once more is `Von vorn`, the skill is `Doppelzug`, its key `Nochmal ziehen`.
-# Harvest is `Steinbruch`, not crops. Crossing is `Sprung`. Sharp is `Schläue`, `schlau`: how cleverly rivals play.
+# On a key and as a skill panels are `Solar`, the high tower `Hoher Turm`, the deep drill `Tiefer Bohrer`: no word breaks there.
+# Two words: the planet once more is `Von vorn`, the skill is `Zwei Züge`, its key `Nochmal ziehen`.
+# Harvest is `Abbau`, not crops. Crossing is `Sprung`. Sharp is `Schläue`, `schlau`: how cleverly rivals play.
 #
 # Who says what: the interface, Ring and Hood say `du` to the player. Ring and Hood say `du` to each other.
 # Hood says `du` to everybody, at a counter too. Officer, Lady and Commander say `Sie` to all, and Ring says `Sie` to them.
@@ -61,7 +62,7 @@ key.end: Zug fertig
 key.faster: Schneller
 key.win: Sieg
 key.close: Schließen
-key.undo: Rück~gängig
+key.undo: Rückgängig
 key.back: Zurück
 key.map: Karte
 key.go-on: Spielen
@@ -86,10 +87,10 @@ key.sharp: Schläue
 key.new: Neu
 key.unit: Einheit
 key.rank-up: Befördern
-key.panels: Solar~zellen
+key.panels: Solar
 key.drill: Bohrer
 key.tower: Turm
-key.high-tower: Hoch~turm
+key.high-tower: Hoher Turm
 key.rank: Rang {rank}
 key.base: Basis
 key.build: Bauen
@@ -102,9 +103,8 @@ key.motion: Bewegt
 key.speed-1: Tempo 1
 key.speed-2: Tempo 2
 key.speed-3: Tempo 3
-key.talks: Dialoge
-said.talks-once: Dialoge einmal
-said.talks-every: Dialoge bei jedem Besuch
+key.talks-once: Dialoge einmal
+key.talks-every: Dialoge jedes Mal
 key.unhear: Nochmal hören
 said.unheard: Alle Dialoge kommen nochmal
 talks.name: Alle Dialoge nochmal hören?
@@ -336,14 +336,14 @@ lesson.deep-drill: Deine Bohrer geben 3 Erz statt 2. Beende den Zug.
 skills.title: Techniken
 skill.rank-2: Rang 2
 skill.rank-3: Rang 3
-skill.panels: Solar~zellen
+skill.panels: Solar
 skill.crossing: Sprung
-skill.again: Doppel~zug
+skill.again: Zwei Züge
 skill.drill: Bohrer
-skill.harvest: Stein~bruch
-skill.deep-drill: Tief~bohrer
+skill.harvest: Abbau
+skill.deep-drill: Tiefer Bohrer
 skill.tower: Turm
-skill.high-tower: Hoch~turm
+skill.high-tower: Hoher Turm
 skill-text.rank-2: Befördere eine Einheit. Sie nimmt Rang 1, Bohrer und Basen.
 skill-text.rank-3: Nimmt alles und frisst 1 Erz pro Zug.
 skill-text.panels: Bau Solarzellen. Sie geben 2 Energie pro Zug.
@@ -413,7 +413,7 @@ map.you-get: Belohnung
 
 # THE STORE. Coins buy another look for his own side: units, buildings, planet.
 key.store: Shop
-store.units: Ein~heiten
+store.units: Einheiten
 store.buildings: Gebäude
 store.planet: Planet
 store.buy: Kaufen

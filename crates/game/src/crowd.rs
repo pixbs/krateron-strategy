@@ -104,6 +104,27 @@ fn no_word_leaves_the_screen_or_lies_on_another() {
     );
 }
 
+/// The kit breaks the word of a key only at a blank, and the proof lets no key have a mark for a break. So what is left
+/// is room: each of these words is whole on the screen and lies on no other.
+#[test]
+fn no_word_of_a_key_is_broken_in_any_language() {
+    look(
+        &[
+            "settings",
+            "pause",
+            "pause-map",
+            "free",
+            "free-number",
+            "build",
+            "again",
+            "skills-all",
+            "store",
+            "store-all",
+        ],
+        |test| in_each(test),
+    );
+}
+
 #[test]
 #[ignore = "the end of a milestone"]
 fn no_word_of_any_scene_leaves_the_screen_or_lies_on_another() {
@@ -130,7 +151,7 @@ fn what_can_be_bought_has_room_in_its_hexagon() {
             &ranks[1],
         ];
         for word in words {
-            let (first, second) = text::broken(word, inside(32), false);
+            let (first, second) = text::whole(word, inside(32));
             let wide = text::width(first, false).max(second.map_or(0, |second| text::width(second, false)));
             assert!(wide <= inside(32), "{word}: {wide}");
         }

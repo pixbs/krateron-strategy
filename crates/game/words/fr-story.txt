@@ -230,7 +230,7 @@ planet.43.card: D’ici, elle aimait ne rien voir.|Maintenant, elle te voit.
 planet.43.start.1.lady: De cette terrasse, on ne voyait absolument rien. C’était parfait.
 planet.43.start.2.lady: À présent, on vous voit.
 planet.43.start.3.ring: Vous pourriez tourner les chaises.
-planet.43.start.4.ring: Les rivaux ont plus de terrain que toi au départ. La montagne est ton mur.
+planet.43.start.4.ring: Les rivaux ont plus de terrain que toi au départ. Les aiguilles de roche au milieu n’arrêtent personne.
 planet.43.win.1.lady: Dans la lumière du soir, vos colonnes sont presque...
 planet.43.win.1.lady bought=1: Dans la lumière du soir, votre base est presque...
 planet.43.win.2.ring: Presque quoi ?

@@ -10,7 +10,7 @@ use rules::{Free, Level, Random, planets};
 
 use crate::match_::{PLAYER, Scenery};
 use crate::near;
-use crate::place::{Frame, Go, Main, Place, Row, Shared, places, room};
+use crate::place::{AIR, Frame, Go, Main, Place, Shared, comb, room};
 use crate::play::hud::Zones;
 use crate::play::stage::{Room, Stage};
 use crate::scenes::Scene;
@@ -245,10 +245,10 @@ impl Setup {
                     (Item::Play, Cap { form: Form::Star, state: State::Next, ..main("", word!("key.play")) }),
                 ],
                 vec![
-                    (Item::Size, main(figure(size), word!("key.size"))),
-                    (Item::Rivals, main(figure(rivals), word!("key.rivals"))),
-                    (Item::Sharp, main(figure(sharp), word!("key.sharp"))),
-                    (Item::Planet, main("again", word!("key.new"))),
+                    (Item::Size, alone(figure(size), word!("key.size"))),
+                    (Item::Rivals, alone(figure(rivals), word!("key.rivals"))),
+                    (Item::Sharp, alone(figure(sharp), word!("key.sharp"))),
+                    (Item::Planet, alone("again", word!("key.new"))),
                 ],
             ];
         };
@@ -267,8 +267,8 @@ impl Setup {
     fn laid(&self, zones: &Zones) -> Laid {
         let ([main, row], name, words) = (self.keys(), self.name(), self.words());
         let told = Told { name: &name, words: &words, ..Told::default() };
-        let wide = row.iter().map(|(_, key)| text::width(key.word, false)).max().unwrap_or(0);
-        let mut all = places(zones, Main::Outside(3), Row::Comb(4, wide, 0), &told);
+        let words: Vec<_> = row.iter().map(|(_, key)| text::width(key.word, false)).take(4).collect();
+        let mut all = comb(zones, Main::Outside(3), &words, AIR, &told);
         if self.typed.is_some() {
             all.row = digits(zones);
             let [x, y, wide, high] = all.plate;

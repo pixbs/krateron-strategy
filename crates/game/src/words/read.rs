@@ -35,6 +35,14 @@ impl<'a> Line<'a> {
         Some((room, rows.unwrap_or(1)))
     }
 
+    /// A key writes it below its hexagon or in it: its words stay whole, and a second row starts only between two.
+    #[allow(dead_code, reason = "the proof asks")]
+    pub fn is_on_key(name: &str) -> bool {
+        name.starts_with("key.")
+            || name.starts_with("skill.")
+            || ["store.units", "store.buildings", "store.planet"].contains(&name)
+    }
+
     /// Somebody says it: `planet.47.start.1.hood`.
     #[allow(dead_code, reason = "the proof asks")]
     pub fn is_said(&self) -> bool {

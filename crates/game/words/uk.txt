@@ -46,7 +46,7 @@ key.end: Кінець ходу
 key.faster: Швидше
 key.win: Виграти
 key.close: Закрити
-key.undo: Скасу~вати
+key.undo: Скасувати
 key.back: Назад
 key.map: Мапа
 key.go-on: Грати
@@ -65,7 +65,7 @@ key.page-before: Раніше
 key.next-page: Далі
 key.find: Знайти
 key.size: Розмір
-key.rivals: Супер~ники
+key.rivals: Суперники
 key.sharp: Сила
 key.new: Інша
 key.unit: Загін
@@ -86,9 +86,8 @@ key.motion: Рух
 key.speed-1: Темп 1
 key.speed-2: Темп 2
 key.speed-3: Темп 3
-key.talks: Діалоги
-said.talks-once: Діалоги: один раз
-said.talks-every: Діалоги: під час кожного візиту
+key.talks-once: Діалоги один раз
+key.talks-every: Діалоги щоразу
 key.unhear: Повторити діалоги
 said.unheard: Усі діалоги прозвучать знову
 talks.name: Повторити всі діалоги?

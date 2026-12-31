@@ -19,7 +19,7 @@ use rules::{Level, planets};
 const HELP: &str = "cargo x check                         all that the checks run: format, lint, tests
 cargo x check long                    for the end of a milestone: the campaign on every screen
 cargo x look <scene> [size] [language] [scale]
-                                      a picture of a scene in .look; size: phone, tablet, window, desktop, play, play-wide, banner
+                                      a picture of a scene in .look; size: phone, lying, tablet, window, desktop, play, play-wide, banner
 cargo x look all [size] [language]    every scene
                                       language: its two letters, or long, a made-up one a third wider
 cargo x words <language>              what is missing or wrong in a language, each with its line
@@ -130,6 +130,7 @@ fn planet(word: &str) -> Option<&'static Level> {
 fn screen(size: &str) -> Result<Screen, String> {
     let (width, height, density, covered) = match size {
         "phone" => (780, 1688, 2.0, [47.0, 0.0, 34.0, 0.0]),
+        "lying" => (1688, 780, 2.0, [0.0, 0.0, 21.0, 0.0]),
         "tablet" => (1640, 2360, 2.0, [24.0, 0.0, 20.0, 0.0]),
         "window" => (1170, 1490, 2.0, [0.0; 4]),
         "desktop" => (1440, 900, 1.0, [0.0; 4]),
@@ -140,7 +141,7 @@ fn screen(size: &str) -> Result<Screen, String> {
         "duo-closed" => (1398, 2034, 3.0, [0.0, 84.0, 34.0, 0.0]), // the same, with the scale 5
         _ => {
             return Err(format!(
-                "no such size: {size}. Known: phone, tablet, window, desktop, play, play-wide, banner, duo-open, duo-closed"
+                "no such size: {size}. Known: phone, lying, tablet, window, desktop, play, play-wide, banner, duo-open, duo-closed"
             ));
         }
     };

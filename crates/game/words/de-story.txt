@@ -231,7 +231,7 @@ planet.43.card: Hier sah sie so gern nichts.|Jetzt sieht sie dich.
 planet.43.start.1.lady: Von dieser Terrasse aus sah man gar nichts. Es war vollkommen.
 planet.43.start.2.lady: Jetzt sieht man Sie.
 planet.43.start.3.ring: Sie könnten die Stühle umdrehen.
-planet.43.start.4.ring: Die Gegner beginnen mit mehr Land als du. Der Berg ist deine Mauer.
+planet.43.start.4.ring: Die Gegner beginnen mit mehr Land als du. Die Felsnadeln in der Mitte halten niemanden auf.
 planet.43.win.1.lady: Im Abendlicht sind Ihre Säulen beinahe ...
 planet.43.win.1.lady bought=1: Im Abendlicht ist Ihre Basis beinahe ...
 planet.43.win.2.ring: Beinahe was?

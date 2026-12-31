@@ -1,5 +1,7 @@
 //! The pause: the match stands still, or the map waits.
 
+use std::collections::BTreeSet;
+
 use kit::column;
 use kit::key::{self as cap, Form, Key as Cap, State as Look, Touch};
 use kit::plate::Told;
@@ -11,7 +13,7 @@ use super::hud::Zones;
 use super::line;
 use super::stage::Room;
 use crate::match_::{Match, find};
-use crate::place::{Go, Main, Place, Row, Shared, places};
+use crate::place::{AIR, Go, LEAST, Main, Place, SIDE, Shared, comb};
 use crate::scenes::Scene;
 use crate::story;
 use crate::words::word;
@@ -35,16 +37,10 @@ impl Item {
 /// Milliseconds from one picture of the star to the next.
 const PICTURE: f64 = 1000.0 / 12.0;
 
-/// Between two words side by side, and where there is no room for it. Nearer than that a word breaks.
-pub(crate) const AIR: i32 = 18;
-pub(crate) const LEAST: i32 = 12;
 /// From a word to the right edge, as from the pause sign.
 const EDGE: i32 = 10;
 /// The same in a match, lying.
 const CLOSE: i32 = 4;
-/// The same upright, to both sides, and half a hexagon.
-const SIDE_FREE: i32 = 6;
-const SIDE: i32 = 20;
 
 /// From the edge of the air around the planet to the outer line of its bar.
 const BAR: f64 = 9.;
@@ -54,8 +50,6 @@ struct Laid {
     keys: Vec<(Item, column::Place)>,
     /// That of a plate with words.
     plate: column::Place,
-    /// Every word stands in one row.
-    whole: bool,
 }
 
 /// What the place does after an input.
@@ -65,6 +59,8 @@ pub(crate) enum Paused {
     Past,
     /// The match stands still.
     Held,
+    /// It stands at its start, and whoever spoke begins anew.
+    Again,
     /// Out of the match.
     Go(Go),
 }
@@ -152,34 +148,21 @@ impl Pause {
         let main = if self.map { Main::Outside(1) } else { Main::Match(1) };
         let words: Vec<_> =
             self.items().filter(|item| *item != Item::Play).map(|item| self.wide(item)).collect();
-        let comb = |wide, apart| places(zones, main, Row::Comb(words.len() as i32, wide, apart), told);
-        let row = comb(0, 0).row;
-        let beside = (1..words.len()).filter(|i| row[i - 1][1] == row[*i][1]);
-        let pair = beside.map(|i| (words[i - 1] + words[i] + 1) / 2).max().unwrap_or(0);
-        // Upright a row has the whole width, but for half of its first and of its last word.
-        let across = row.iter().filter(|[_, y, ..]| *y == row[0][1]).count();
-        let ends = words.chunks_exact(across).flat_map(|row| [row[0], row[across - 1]]).max().unwrap_or(0);
-        let ends = ends.max(2 * SIDE);
-        let most =
-            if zones.upright { (zones.width - 2 * SIDE_FREE - ends) / (across as i32 - 1) } else { i32::MAX };
-        // Even, or half a step loses a pixel.
         // Lying, the keys of a match stand close to the edge: beside them is the planet with its bar.
         let is_close = !self.map && !zones.upright;
-        let air = if is_close { LEAST } else { AIR };
-        let apart = (pair + air + 1).min(most) / 2 * 2;
-        let whole = apart >= pair + LEAST;
-        let mut all = if whole { comb(0, apart) } else { comb(words.iter().copied().max().unwrap_or(0), 0) };
+        let mut all = comb(zones, main, &words, if is_close { LEAST } else { AIR }, told);
         if !zones.upright {
             let edge = if is_close { CLOSE } else { EDGE };
             let end = |([x, _, width, _], word): (&column::Place, &i32)| x + width / 2 + word / 2;
             let over = all.row.iter().zip(&words).map(end).max().unwrap_or(0) + edge - zones.width;
             all.row.iter_mut().for_each(|place| place[0] -= over.max(0));
             // The star stands below the middle of the keys.
+            let across = all.row.iter().filter(|[_, y, ..]| *y == all.row[0][1]).count();
             let ([left, ..], [right, _, wide, _]) = (all.row[0], all.row[across - 1]);
             all.main[0][0] = (left + right + wide - all.main[0][2]) / 2;
         }
         let keys = self.items().zip(all.row.into_iter().chain(all.main)).collect();
-        Laid { keys, plate: all.plate, whole }
+        Laid { keys, plate: all.plate }
     }
 
     pub fn is_open(&self) -> bool {
@@ -285,7 +268,10 @@ impl Pause {
                 if let (Some(level), Some(game)) = (level, &mut shared.save.playing) {
                     game.again(&level);
                 }
+                shared.save.told = Some(BTreeSet::new());
                 shared.output.save = Some(shared.save.to_string());
+                *self = Pause::default();
+                return Paused::Again;
             }
         }
         *self = Pause::default();
@@ -312,8 +298,7 @@ impl Pause {
     pub fn draw(&self, picture: &mut Picture, shared: &Shared, zones: &Zones) {
         let words = shared.save.playing.as_ref().filter(|_| !self.map).map(goal).unwrap_or_default();
         let title = level(shared).map(story::name).unwrap_or_default();
-        let Laid { keys, plate, whole } =
-            self.laid(zones, &Told { name: &title, words: &words, ..Told::default() });
+        let Laid { keys, plate } = self.laid(zones, &Told { name: &title, words: &words, ..Told::default() });
         if level(shared).is_some() && !self.map {
             Told { name: &title, words: &words, ..Told::default() }.draw(picture, plate);
         }
@@ -325,8 +310,7 @@ impl Pause {
                 () => Touch::Over,
             };
             let ms = self.ms - motion::FLAP_NEXT * i as f64;
-            let room = if whole { cap::ALONE } else { 0 };
-            Cap { touch, room, ms: self.clock, ..self.key(item) }.appear(picture, place, ms);
+            Cap { touch, room: self.wide(item), ms: self.clock, ..self.key(item) }.appear(picture, place, ms);
         }
     }
 
@@ -359,6 +343,7 @@ mod tests {
     use kit::text;
 
     use super::*;
+    use crate::place::SIDE_FREE;
     use crate::{Game, Screen};
 
     const PHONE: Screen = Screen { width: 780, height: 1688, density: 2.0, covered: [47.0, 0.0, 34.0, 0.0] };
@@ -411,16 +396,13 @@ mod tests {
             ] {
                 let zones = Zones::new(&Screen { width, height, density, covered: [0.0; 4] });
                 for map in [false, true] {
-                    let Laid { mut keys, whole, .. } = Pause::rests(map).laid(&zones, &Told::default());
+                    let Laid { mut keys, .. } = Pause::rests(map).laid(&zones, &Told::default());
                     let name =
                         format!("{} on {width} x {height}, map {map}: {keys:?}", crate::words::spoken());
-                    // Only the made-up language is so wide that its words break.
-                    assert!(whole || crate::words::spoken() == "long", "{name}");
                     keys.pop();
                     let pause = Pause::rests(map);
                     let ends: Vec<_> = keys
                         .iter()
-                        .filter(|_| whole)
                         .map(|(item, [x, y, wide, _])| {
                             let (middle, word) = (x + wide / 2, pause.wide(*item));
                             (*y, middle - (word + 1) / 2, middle + word / 2)
@@ -483,7 +465,7 @@ mod tests {
     }
 
     #[test]
-    fn all_fits_and_every_word_is_whole() {
+    fn all_fits() {
         crate::words::in_each(|| {
             let levels = campaign();
             let largest = rules::Free { size: 6, rivals: 3, sharp: 1, planet: 1 }.level();
@@ -502,19 +484,12 @@ mod tests {
                 let zones = Zones::new(&screen);
                 for map in [false, true] {
                     let pause = Pause { open: true, map, ..Pause::default() };
-                    let Laid { keys, plate, whole } = pause
+                    let Laid { keys, plate } = pause
                         .laid(&zones, &Told { name: "The outer wall", words: &words, ..Told::default() });
                     assert_eq!(keys.len(), pause.items().count());
                     // The map has no plate.
                     let mut places = if map { vec![] } else { vec![plate] };
-                    for (item, place) in keys {
-                        let word = pause.key(item).word;
-                        let room = if whole { cap::ALONE } else { place[2] };
-                        let rows = text::split(word, room, false);
-                        let fits = |row: &&str| text::width(row, false) <= room;
-                        assert!(rows.len() <= 2 && rows.iter().all(fits), "{word} on {width} x {height}");
-                        places.push(place);
-                    }
+                    places.extend(keys.into_iter().map(|(_, place)| place));
                     for (i, &[x, y, wide, high]) in places.iter().enumerate() {
                         assert!(
                             x >= 0 && y >= 0 && x + wide <= zones.width && y + high <= zones.height,
@@ -540,7 +515,7 @@ mod tests {
         game.send(first).unwrap();
         let left = game.state().clone();
         assert_eq!(pause.input(&mut shared, Input::Key(Key::Back)), Paused::Held);
-        assert_eq!(pause.tap(&mut shared, Item::Again), Paused::Held);
+        assert_eq!(pause.tap(&mut shared, Item::Again), Paused::Again);
         let game = shared.save.playing.as_mut().unwrap();
         assert_eq!(game.state(), &shared.levels[10].first);
         assert!(game.undo());

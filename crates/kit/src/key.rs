@@ -103,14 +103,17 @@ impl Key<'_> {
             Form::Star => self.star(picture, place, (ms / motion::FLAP).min(1.0)),
             Form::Beside => {
                 let high = height - BELOW;
+                // 4 stay free to the edge of the screen: a key whose word is too long for that moves in.
+                let edge = 2 * x.min(picture.width as i32 - x) - 8;
+                let (first, second) = text::whole(self.word, width.max(self.room.min(edge)));
+                let widest = text::width(first, false).max(second.map_or(0, |row| text::width(row, false)));
+                let half = 4 + (widest + 1) / 2;
+                let x = x.min(picture.width as i32 - half).max(half);
                 let around = [x - high / 2, y, high, high];
                 motion::flap(picture, around, ms, |picture| {
                     self.hexagon(picture, [x, y + high / 2], high / 2)
                 });
                 let ink = picture.ink()[usize::from(self.state == State::Dear)];
-                // 4 stay free to the edge of the screen.
-                let edge = 2 * x.min(picture.width as i32 - x) - 8;
-                let (first, second) = text::broken(self.word, width.max(self.room.min(edge)), false);
                 for (row, word) in (0..).zip([Some(first), second].into_iter().flatten()) {
                     name(picture, word, [x, y + high + 3 + row * SECOND], false, ink);
                 }
@@ -187,7 +190,7 @@ impl Key<'_> {
             _ => return self.sign(picture, [x, y], radius >= LARGE, ink),
         };
         // A long name takes a line more.
-        let (first, second) = text::broken(self.word, inside(radius), false);
+        let (first, second) = text::whole(self.word, inside(radius));
         let up = if second.is_some() { 8 } else { 0 };
         self.sign(picture, [x, y - 14 - up], false, ink);
         text::centred(picture, first, x, y - 4 - up, false, ink);

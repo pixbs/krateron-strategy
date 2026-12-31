@@ -5,8 +5,8 @@ use std::collections::BTreeSet;
 use kit::column::Place;
 use kit::{Picture, Tone, plate, text};
 use rules::{
-    Command, Cover, Level, Purchase, Rank, Skill, State, TileId, apply, forecast, learnable, neighbours,
-    planets, reach,
+    Command, Cover, Event, Level, Purchase, Rank, Skill, State, TileId, apply, forecast, learnable,
+    neighbours, planets, reach,
 };
 
 use super::hand::Hand;
@@ -120,7 +120,7 @@ impl Lesson {
             Lesson::Land if game.level() != planets()[0].id => None,
             Lesson::Land => goes(unit(&|_, ways| !ways.claim.is_empty())),
             Lesson::Unit => buys(answers.useful.bases.first().copied(), Purchase::Unit),
-            Lesson::Energy => (!answers.dark.is_empty()).then_some([None; 2]),
+            Lesson::Energy => hungry(game).map(|_| [None; 2]),
             Lesson::Skills => {
                 let ((_, ore), next) = (skills::payer(game)?, skills::cheapest(game)?);
                 (ore >= skills::price(game, next)).then_some([Some(Press::Skills), None])
@@ -159,7 +159,7 @@ impl Lesson {
             Lesson::Land => to(&|_, to| state.tiles[to].side != Some(PLAYER)),
             Lesson::Unit => matches!(command, Command::Unit(_) | Command::Beyond { .. }),
             // `Lessons::done` asks this only after a unit was about to go dark.
-            Lesson::Energy => command == Command::End && game.answers().dark.is_empty(),
+            Lesson::Energy => command == Command::End && hungry(game).is_none(),
             Lesson::Skills => matches!(command, Command::Learn(..)),
             Lesson::Bases => {
                 to(&|_, to| state.tiles[to].cover == Cover::Base && state.tiles[to].side != Some(PLAYER))
@@ -218,6 +218,18 @@ fn on_foot(state: &State, from: TileId) -> Vec<TileId> {
     reach(&state, from)
 }
 
+/// A unit that goes dark with the end of this turn, or of the next one if the land stays as it is.
+pub(crate) fn hungry(game: &Match) -> Option<TileId> {
+    let (state, answers) = (game.state(), game.answers());
+    let next = || {
+        // Only the stores are those of the next turn: what spires and rivals do until then nobody can know.
+        let next = State { stores: answers.forecast.state.stores.clone(), ..state.clone() };
+        let dark = |event: &Event| if let Event::Dark { at, .. } = event { Some(*at) } else { None };
+        forecast(&next).events.iter().find_map(dark)
+    };
+    answers.dark.first().copied().or_else(|| next().filter(|_| !answers.forecast.wins))
+}
+
 /// A drill of the player will work at the end of this turn.
 fn digs(game: &Match) -> bool {
     let (tiles, idle) = (&game.state().tiles, &game.answers().idle);
@@ -237,7 +249,7 @@ fn ground(game: &Match, build: fn(TileId) -> Command) -> Option<TileId> {
     let calls = |at: &TileId| answers.useful.land.contains(at);
     let can = |at: &TileId| {
         apply(state, build(*at)).is_ok_and(|(next, _)| {
-            let dark = |event: &&rules::Event| matches!(event, rules::Event::Dark { .. });
+            let dark = |event: &&Event| matches!(event, Event::Dark { .. });
             forecast(&next).events.iter().filter(dark).count() <= answers.dark.len()
         })
     };
@@ -268,6 +280,8 @@ struct Now {
     leads: Leads,
     /// The last turn in which it could be done.
     turn: u32,
+    /// Nobody is hungry any more: the warning goes at once, and is back with an undo.
+    fed: bool,
     scene: Shown,
     /// The planet has not turned yet for it.
     new: bool,
@@ -295,6 +309,7 @@ impl Lessons {
         if let Some(now) = &mut self.now {
             let leads = now.lesson.leads(game);
             now.leads = leads.unwrap_or_default();
+            now.fed = now.lesson == Lesson::Energy && leads.is_none();
             if leads.is_some() {
                 now.turn = turn;
             }
@@ -304,7 +319,7 @@ impl Lessons {
         }
         let mut next = Lesson::ALL.into_iter().filter(|lesson| open(*lesson));
         if let Some((lesson, leads)) = next.find_map(|lesson| Some((lesson, lesson.leads(game)?))) {
-            self.now = Some(Now { lesson, leads, turn, scene: lesson.shown(), new: true });
+            self.now = Some(Now { lesson, leads, turn, fed: false, scene: lesson.shown(), new: true });
         }
         true
     }
@@ -327,12 +342,12 @@ impl Lessons {
     }
 
     pub fn words(&self) -> Option<Words> {
-        self.now.as_ref().map(|now| now.lesson.words())
+        self.now.as_ref().filter(|now| !now.fed).map(|now| now.lesson.words())
     }
 
     /// Where its plate stands.
     pub fn place(&self, zones: &Zones, low: i32) -> Option<Place> {
-        self.now.as_ref().map(|now| laid(now.lesson, zones, low).plate)
+        self.now.as_ref().filter(|now| !now.fed).map(|now| laid(now.lesson, zones, low).plate)
     }
 
     pub fn leads(&self) -> Leads {
@@ -417,15 +432,34 @@ fn laid(lesson: Lesson, zones: &Zones, low: i32) -> Laid {
 fn scene(hand: Hand) -> Box<Play> {
     let red =
         "allow unit rank2\nskills panels\nlearnt red panels\nred 6 38-42 63\nred rank1 38 39!\nred rank2 63";
-    let mut play = hand::scene(red, 6, false, hand);
-    let lesson = Lesson::Skill(Skill::Panels);
-    let now = Now { lesson, leads: [None; 2], turn: 0, scene: lesson.shown(), new: false };
+    teaches(Lesson::Skill(Skill::Panels), hand::scene(red, 6, false, hand))
+}
+
+/// One unit was raised on The closed gate, and it is the next turn. `fed`: it takes land.
+fn hungry_scene(fed: bool) -> Box<Play> {
+    let level = planets().iter().find(|planet| planet.id == 32).expect("it is in the campaign");
+    let mut game = Match::start(level);
+    let mut give = |command| {
+        game.send(command).expect("a scene plays by the rules");
+        while game.rival().is_some() {}
+    };
+    [Command::Learn(42, Skill::Rank2), Command::Rank(41), Command::End].into_iter().for_each(&mut give);
+    if fed {
+        give(Command::Move { from: 41, to: 43 });
+    }
+    teaches(Lesson::Energy, Box::new(Play::scene(game)))
+}
+
+fn teaches(lesson: Lesson, mut play: Box<Play>) -> Box<Play> {
+    let now = Now { lesson, leads: [None; 2], turn: 0, fed: false, scene: lesson.shown(), new: false };
     play.lessons = Lessons { on: true, now: Some(now), stale: true };
     play
 }
 
 pub(crate) const SCENES: &[Scene] = &[
     ("lesson", || scene(Hand::default())),
+    ("lesson-energy", || hungry_scene(false)),
+    ("lesson-energy-fed", || hungry_scene(true)),
     ("lesson-build", || scene(Hand { chosen: Some(Chosen::Tile(41)), ..Hand::default() })),
 ];
 
@@ -485,7 +519,7 @@ mod tests {
                 }
                 last = now;
                 let Some(command) = next(table.game(), now) else {
-                    let done = now == Some(Lesson::Energy) && table.game().answers().dark.is_empty();
+                    let done = now == Some(Lesson::Energy) && hungry(table.game()).is_none();
                     table.end();
                     assert!(!done || read(&table) != now, "{now:?} goes with the end of the turn");
                     continue;
@@ -509,6 +543,91 @@ mod tests {
             (33, skill(Skill::Panels)),
         ];
         assert_eq!(came, expected);
+    }
+
+    /// Ends this turn and the next one, with rivals who only watch, spires that do not grow and nobody who wins.
+    fn loses_a_unit(game: &Match) -> bool {
+        let goal = rules::Goal::Land { percent: 101, turns: 9 };
+        let mut state = State { spires: 0, goal, ..game.state().clone() };
+        for _ in 0..2 {
+            while state.side != PLAYER {
+                state = apply(&state, Command::End).unwrap().0;
+            }
+            let (next, events) = apply(&state, Command::End).unwrap();
+            if events.iter().any(|event| matches!(event, Event::Dark { .. })) {
+                return true;
+            }
+            state = next;
+        }
+        false
+    }
+
+    /// The answer to a tap may lie on the plate for a while.
+    fn warned(table: &Table) -> bool {
+        table.play.lessons.words() == Some(Lesson::Energy.words())
+    }
+
+    /// The lightning as it is read aloud.
+    fn lightning(table: &Table) -> Option<String> {
+        let names =
+            crate::place::Place::controls(&table.play, &table.shared).into_iter().map(|control| control.name);
+        names.into_iter().find(|name| name.starts_with("Energy"))
+    }
+
+    const FED: &str = "rules 6\nheard did-land did-unit did-skills did-bases did-rank2 did-panels did-drill did-tower did-again did-crossing";
+
+    #[test]
+    fn the_warning_of_energy_stands_exactly_while_a_unit_would_go_dark() {
+        let mut seen = [0; 2];
+        for planet in &planets()[..4] {
+            // One buys and takes no land, one buys first, one takes land first.
+            for way in 0..3 {
+                let mut table = Table::on(PHONE, Some(FED), Play::start(planet.id, false));
+                let runs = |game: &Match| game.winner().is_none() && game.state().turn < 9;
+                while table.shared.save.playing.as_ref().is_some_and(runs) {
+                    let game = table.game();
+                    if !game.answers().forecast.wins {
+                        let hungry = loses_a_unit(game);
+                        let state = game.state();
+                        assert_eq!(warned(&table), hungry, "{}: {state}", planet.id);
+                        seen[usize::from(hungry)] += 1;
+                    }
+                    let tiles = 0..game.state().tiles.len();
+                    let buys = tiles.flat_map(|at| [Command::Rank(at), Command::Unit(at)]);
+                    let buys =
+                        buys.chain(skills::payer(game).map(|(base, _)| Command::Learn(base, Skill::Rank2)));
+                    let buy = buys.into_iter().find(|command| apply(game.state(), *command).is_ok());
+                    let walk = next(game, None);
+                    let command = [buy, buy.or(walk), walk.or(buy)][way];
+                    table.play.act(&mut table.shared, command.or(Some(Command::End)));
+                    table.shared.save.heard.remove("did-energy");
+                    table.wait();
+                }
+            }
+        }
+        assert!(seen.iter().all(|times| *times > 9), "{seen:?}");
+    }
+
+    #[test]
+    fn who_raises_one_unit_and_takes_land_is_warned_only_until_then() {
+        let mut table = Table::on(PHONE, Some(FED), Play::start(32, false));
+        let give = |table: &mut Table, command| {
+            table.play.act(&mut table.shared, Some(command));
+            table.wait();
+            (warned(table), lightning(table).unwrap())
+        };
+        assert_eq!(give(&mut table, Command::Learn(42, Skill::Rank2)), (false, "Energy 1 +0".into()));
+        assert_eq!(give(&mut table, Command::Rank(41)), (true, "Energy 1 -1".into()));
+        assert_eq!(give(&mut table, Command::End), (true, "Energy 0 -1".into()));
+        let land = Command::Move { from: 41, to: 43 };
+        assert_eq!(give(&mut table, land), (false, "Energy 0 +0".into()));
+        table.press("Undo");
+        table.wait();
+        assert!(warned(&table), "it is back with an undo");
+        assert!(!give(&mut table, land).0);
+        give(&mut table, Command::End);
+        assert!(table.shared.save.heard.contains("did-energy"));
+        assert_eq!(table.game().tally().dark, 0);
     }
 
     /// A tablet has no room for the scene, and what nobody sees asks for no picture.

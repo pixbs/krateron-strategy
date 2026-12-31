@@ -230,7 +230,7 @@ planet.43.card: Ela gostava de não ver nada.|Agora ela vê você.
 planet.43.start.1.lady: Deste terraço não se via absolutamente nada. Era perfeito.
 planet.43.start.2.lady: Agora o que se vê são vocês.
 planet.43.start.3.ring: A senhora poderia virar as cadeiras.
-planet.43.start.4.ring: Os rivais começam com mais terra que você. A montanha é o seu muro.
+planet.43.start.4.ring: Os rivais começam com mais terra que você. As agulhas de rocha no meio não barram ninguém.
 planet.43.win.1.lady: À luz do entardecer, as suas colunas são quase...
 planet.43.win.1.lady bought=1: À luz do entardecer, a base de vocês é quase...
 planet.43.win.2.ring: Quase o quê?

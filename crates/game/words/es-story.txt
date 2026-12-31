@@ -230,7 +230,7 @@ planet.43.card: Le gustaba no ver nada aquí.|Ahora te ve a ti.
 planet.43.start.1.lady: Desde esta terraza no se veía absolutamente nada. Era perfecto.
 planet.43.start.2.lady: Ahora se les ve a ustedes.
 planet.43.start.3.ring: Usted podría darles la vuelta a las sillas.
-planet.43.start.4.ring: Los rivales empiezan con más terreno que tú. La montaña es tu muralla.
+planet.43.start.4.ring: Los rivales empiezan con más terreno que tú. Las agujas de roca del centro no detienen a nadie.
 planet.43.win.1.lady: Con la luz de la tarde, sus columnas son casi...
 planet.43.win.1.lady bought=1: Con la luz de la tarde, su base es casi...
 planet.43.win.2.ring: ¿Casi qué?
