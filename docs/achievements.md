@@ -50,7 +50,7 @@ export ASC_KEY="$(cat AuthKey_....p8)" ASC_KEY_ID=... ASC_ISSUER_ID=...
 
 No achievement says "all planets": the next galaxy would move the goal.
 
-**Points**: 650 of 1,000 are given, 350 are left (1.4.0). Apple allows 100 for one and 100 achievements, Google wants steps of 5.
+**Points**: 650 of 1,000 are given, 350 are left (1.5.0). Apple allows 100 for one and 100 achievements, Google wants steps of 5.
 
 ## What can never be changed
 
