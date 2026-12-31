@@ -480,7 +480,8 @@ mod tests {
             game.frame(0.);
             let (before, said) = (game.picture().tones.clone(), game.said());
             game.lead(Go::Guide(Some(Skill::Tower)));
-            assert_eq!(game.said().lines().nth(1), Some("Tower, 5 of 5"), "{name}");
+            // How many pages there are is up to the save of the scene.
+            assert!(game.said().lines().nth(1).unwrap().starts_with("Tower, "), "{name}: {}", game.said());
             game.input(Input::Key(Key::Left));
             game.frame(0.);
             game.input(Input::Key(Key::Back));

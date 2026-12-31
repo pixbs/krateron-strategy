@@ -430,6 +430,14 @@ impl Place for Shown {
     fn reword(&mut self, shared: &Shared, again: bool) {
         self.place.reword(shared, again);
     }
+
+    fn goes_back(&self) -> bool {
+        self.place.goes_back()
+    }
+
+    fn said(&self, shared: &Shared) -> Vec<String> {
+        self.place.said(shared)
+    }
 }
 
 /// For a scene.
