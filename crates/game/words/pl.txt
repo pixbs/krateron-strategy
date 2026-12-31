@@ -475,7 +475,10 @@ week.name: Planeta tygodnia
 week.left days=one: Jeszcze {days} dzień
 week.left days=few: Jeszcze {days} dni
 week.left: Jeszcze {days} dni
-week.best: Twój rekord: {score}
+week.ready: Dzisiejsza próba czeka
+week.is-open: Próba wciąż trwa
+week.best: Rekord tego tygodnia: {score}
+week.last: Rekord zeszłego tygodnia: {score}
 week.new: Ta sama planeta dla wszystkich
 week.a-day: Jedna próba dziennie.
 week.ends days=one: Koniec za {days} dzień.
@@ -487,13 +490,20 @@ week.next: Następna próba za {hours} godzin.
 week.open ago=0: Dzisiejsza próba wciąż trwa.
 week.open ago=1: Wczorajsza próba wciąż trwa.
 week.open: Twoja ostatnia próba wciąż trwa.
+week.waits: Dokończenie nic nie kosztuje. Dzisiejsza czeka.
+week.pause ago=1: Wczorajsza próba. Dzisiejsza czeka.
+week.pause: Wcześniejsza próba. Dzisiejsza czeka.
 week.give-up: Poddać się?
-week.give-up-text: Liczy się jako przegrana. Następna będzie jutro.
-week.give-up-text now=1: Liczy się jako przegrana. Następną możesz zacząć od razu.
+week.give-up-text hours=0: To przegrana. Następną próbę możesz zacząć od razu.
+week.give-up-text hours=one: To przegrana. Następna próba za {hours} godzinę.
+week.give-up-text hours=few: To przegrana. Następna próba za {hours} godziny.
+week.give-up-text: To przegrana. Następna próba za {hours} godzin.
 week.lost: {planet}:|przegrana
 week.best-of: Rekord tygodnia
-week.again: Następna próba będzie jutro.
-week.again now=1: Następną próbę możesz zacząć od razu.
+week.again hours=0: Następną próbę możesz zacząć od razu.
+week.again hours=one: Następna próba za {hours} godzinę.
+week.again hours=few: Następna próba za {hours} godziny.
+week.again: Następna próba za {hours} godzin.
 week.over: Tydzień skończył się w trakcie gry. Ta próba się nie liczy.
 week.opens: Co niedzielę, dla wszystkich.
 

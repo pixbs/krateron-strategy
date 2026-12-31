@@ -7,12 +7,16 @@ use kit::plate::Told;
 use kit::{Picture, motion};
 use rules::{Level, campaign, planets};
 
+use crate::map;
 use crate::match_::find;
+use crate::near::Near;
 use crate::place::{Frame, Go, Main, News, Place, Row, Shared, places, touch};
 use crate::play::hud::Zones;
+use crate::play::stage::Stage;
 use crate::scenes::Scene;
 use crate::space::{Camera, draw_stars};
 use crate::story;
+use crate::week;
 use crate::words::{self, word};
 use crate::{Control, Input, Key, Sound};
 
@@ -34,8 +38,8 @@ enum Step {
     Sure,
     /// The only one before all talks come anew.
     Talks,
-    /// The only one before a try on the weekly planet is given up. True: the next one can begin at once.
-    GiveUp(bool),
+    /// The only one before a try on the weekly planet is given up. So many hours until the next one can begin.
+    GiveUp(u32),
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -123,6 +127,9 @@ pub(crate) struct Page {
     time: f64,
     /// `Shared::came` when it was asked.
     came: u32,
+    /// The planet that is meant stands behind the question, where it stands on the map.
+    behind: Option<Stage>,
+    near: Near,
     go: Option<Go>,
 }
 
@@ -145,7 +152,8 @@ impl Page {
     }
 
     pub fn give_up(shared: &Shared) -> Self {
-        Self { step: Step::GiveUp(!shared.save.has_tried(shared.now)), ..Self::default() }
+        let behind = shared.save.trial().map(|game| Stage::of(game.state(), game.scenery()));
+        Self { step: Step::GiveUp(shared.save.hours(shared.now)), behind, ..Self::default() }
     }
 
     fn plan(&self, zones: &Zones) -> Plan {
@@ -154,9 +162,7 @@ impl Page {
             Step::Hold => (word!("anew.hold"), word!("anew.then").into()),
             Step::Sure => (word!("anew.sure"), word!("anew.then").into()),
             Step::Talks => (word!("talks.name"), word!("talks.then").into()),
-            Step::GiveUp(at_once) => {
-                (word!("week.give-up"), word!("week.give-up-text", now = u32::from(at_once)))
-            }
+            Step::GiveUp(hours) => (word!("week.give-up"), word!("week.give-up-text", hours = hours)),
         };
         // Yes stands where the first key beside the star stands, Hold where the second one does.
         let main = places(zones, Main::Outside(3), Row::None, &Told::default()).main;
@@ -168,7 +174,14 @@ impl Page {
         } else {
             let width = star[0] + 12;
             let [wide, high] = told.size(WIDE.min(width - 20));
-            [(width - wide) / 2, (zones.height - high) / 2, wide, high]
+            match self.step {
+                // Below the planet, as its name on the map.
+                Step::GiveUp(_) => {
+                    let (middle, top) = map::below(zones);
+                    [(middle - wide / 2).max(8), top.min(zones.height - 8 - high), wide, high]
+                }
+                _ => [(width - wide) / 2, (zones.height - high) / 2, wide, high],
+            }
         };
         let keys = match self.step {
             Step::Hold => [(Item::Back, star), (Item::Hold, main[1])],
@@ -225,8 +238,13 @@ impl Page {
         self.go = Some(Go::Title);
     }
 
-    fn draw(&self, shared: &Shared, zones: &Zones, picture: &mut Picture) {
+    fn draw(&mut self, shared: &Shared, zones: &Zones, picture: &mut Picture) {
         draw_stars(picture, &Camera { at: [0.; 2], zoom: 1. }, self.time);
+        let (middle, radius) = map::stands(zones);
+        if let Some(stage) = self.behind.take() {
+            self.near.prepare(0, stage, radius, zones);
+        }
+        self.near.draw(picture, 0, middle, radius, zones);
         let Plan { told: [name, words], plate, keys } = self.plan(zones);
         Told { name: &name, words: &words, ..Told::default() }.draw(picture, plate);
         for (item, place) in keys {
@@ -405,7 +423,13 @@ pub(crate) const SCENES: &[Scene] = &[
     ("anew-held", || shown(Step::Hold, Some(HOLD / 2.))),
     ("anew-sure", || shown(Step::Sure, None)),
     ("talks-anew", || shown(Step::Talks, None)),
-    ("week-give-up", || shown(Step::GiveUp(false), None)),
+    ("week-give-up", || {
+        let mut shared = Shared::new(None);
+        shared.now = week::SHOWN;
+        shared.save.parts.insert("free");
+        shared.save.begin_try(shared.now);
+        Box::new(Page { ms: f64::INFINITY, ..Page::give_up(&shared) })
+    }),
 ];
 
 #[cfg(test)]

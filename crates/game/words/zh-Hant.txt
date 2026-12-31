@@ -398,7 +398,10 @@ map.you-get: 獎勵
 # THE WEEKLY PLANET
 week.name: 每週星球
 week.left: 還剩{days}天
-week.best: 你的最高分：{score}
+week.ready: 今天的機會還在
+week.is-open: 有一局沒打完
+week.best: 本週最高分：{score}
+week.last: 上週最高分：{score}
 week.new: 大家同玩一顆星球
 week.a-day: 每天一次機會。
 week.ends: {days}天後結束。
@@ -406,13 +409,16 @@ week.next: {hours}小時後可再試一次。
 week.open ago=0: 今天的這局還沒打完。
 week.open ago=1: 昨天的那局還沒打完。
 week.open: 上一局還沒打完。
+week.waits: 打完這局沒有損失，今天的機會還在。
+week.pause ago=1: 這是昨天的那局。今天的機會還在。
+week.pause: 這是之前的一局。今天的機會還在。
 week.give-up: 放棄這一局？
-week.give-up-text: 算你輸。明天可以再試一次。
-week.give-up-text now=1: 算你輸。現在就可以再試一次。
+week.give-up-text hours=0: 算你輸。現在就可以再試一次。
+week.give-up-text: 算你輸。{hours}小時後可再試一次。
 week.lost: {planet}|沒攻下來
 week.best-of: 本週最高分
-week.again: 明天可以再試一次。
-week.again now=1: 現在就可以再試一次。
+week.again hours=0: 現在就可以再試一次。
+week.again: {hours}小時後可再試一次。
 week.over: 還沒打完，這一週就過去了。這局不算數。
 week.opens: 每個星期日換新，大家同玩。
 

@@ -35,6 +35,11 @@ pub(crate) fn of(level: u32) -> Option<u32> {
     level.checked_sub(WEEK)
 }
 
+/// So many of these are left, the one that has begun too.
+fn left(seconds: f64, long: f64) -> u32 {
+    (seconds / long).ceil().max(1.) as u32
+}
+
 /// A try that has ended.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Tried {
@@ -63,7 +68,10 @@ pub(crate) struct Stands {
     pub week: u32,
     /// So many days it can be played, this one too.
     pub days: u32,
+    /// The best score, if a try was won.
     pub best: Option<u32>,
+    /// That of the week before, until a try begins in this one.
+    pub last: Option<u32>,
     /// So many days ago the open try began.
     pub open: Option<u32>,
     /// Hours until the next try. None: one can begin now, or goes on.
@@ -71,15 +79,31 @@ pub(crate) struct Stands {
 }
 
 impl Stands {
+    /// Whether something can be played now.
+    pub fn is_ready(&self) -> bool {
+        self.next.is_none()
+    }
+
+    /// What stands below its name on the map.
+    pub fn short(&self) -> String {
+        match (self.open, self.next) {
+            (Some(_), _) => word!("week.is-open").into(),
+            (_, None) => word!("week.ready").into(),
+            _ => word!("week.left", days = self.days),
+        }
+    }
+
     /// What its screen says: first what is brighter.
     pub fn words(&self) -> (String, [String; 2]) {
-        let first = match self.best {
-            Some(best) => word!("week.best", score = best),
-            None => word!("week.new").into(),
+        let first = match (self.best, self.last) {
+            (Some(best), _) => word!("week.best", score = best),
+            (_, Some(last)) => word!("week.last", score = last),
+            _ => word!("week.new").into(),
         };
         let ends = word!("week.ends", days = self.days);
         let more = match (self.open, self.next) {
-            (Some(ago), _) => [word!("week.open", ago = ago), String::new()],
+            (Some(0), _) => [word!("week.open", ago = 0), ends],
+            (Some(ago), _) => [word!("week.open", ago = ago), word!("week.waits").into()],
             (_, Some(hours)) => [word!("week.next", hours = hours), ends],
             _ => [word!("week.a-day").into(), ends],
         };
@@ -92,15 +116,22 @@ impl Save {
     pub(crate) fn week(&self, now: f64) -> Stands {
         let (today, trial) = (day(now), self.trial());
         let at = trial.and_then(|game| of(game.level())).unwrap_or(week(now));
-        let left = |until: f64, long: f64| ((until - now) / long).ceil().max(1.) as u32;
-        let tomorrow = f64::from(today + 1) * DAY + HOUR;
+        let score = |week: u32| self.weeks.get(&week).copied().filter(|best| *best > 0);
+        let is_new = trial.is_none() && !self.weeks.contains_key(&at);
         Stands {
             week: at,
-            days: left(ends(at) as f64, DAY),
-            best: self.weeks.get(&at).copied(),
+            days: left(ends(at) as f64 - now, DAY),
+            best: score(at),
+            last: at.checked_sub(1).filter(|_| is_new).and_then(score),
             open: trial.map(|_| self.days.range(..=today).next_back().map_or(0, |day| today - day)),
-            next: (trial.is_none() && self.has_tried(now)).then(|| left(tomorrow, 3_600.)),
+            next: Some(self.hours(now)).filter(|hours| trial.is_none() && *hours > 0),
         }
+    }
+
+    /// Hours until a try can begin, if none is open. 0: at once.
+    pub(crate) fn hours(&self, now: f64) -> u32 {
+        let tomorrow = f64::from(day(now) + 1) * DAY + HOUR;
+        if self.has_tried(now) { left(tomorrow - now, 3_600.) } else { 0 }
     }
 
     /// The try that has not ended, whether it has the screen or not.
@@ -342,7 +373,8 @@ mod tests {
     fn the_shell_leads_to_it_and_no_match_is_lost_and_none_begins() {
         let mut game = shown(SUN);
         assert!(
-            game.said().starts_with("Weekly planet, open\nThe same planet for everybody"),
+            game.said()
+                .starts_with("Weekly planet, open, Today's try is ready\nThe same planet for everybody"),
             "{}",
             game.said()
         );
@@ -356,7 +388,7 @@ mod tests {
         settle(&mut closed);
         assert!(closed.said().contains("Win The stolen base first."), "{}", closed.said());
         tap(&mut game, "Back");
-        assert!(names(&game).iter().any(|name| name == "Weekly planet, open"));
+        assert!(names(&game).iter().any(|name| name == "Weekly planet, open, Today's try is ready"));
     }
 
     #[test]
@@ -389,14 +421,14 @@ mod tests {
         tap(&mut game, "Play");
         tap(&mut game, "Pause");
         tap(&mut game, "Give up");
-        assert!(game.said().contains("It counts as lost. The next one is tomorrow."), "{}", game.said());
+        assert!(game.said().contains("It counts as lost. The next one is in 24 hours."), "{}", game.said());
         tap(&mut game, "Back");
         tap(&mut game, "Give up");
         drop(game.asks());
         tap(&mut game, "Give up");
         assert_eq!((game.asks().as_deref(), game.asks()), (Some("week 0 1805007600"), None));
         assert!(
-            game.said().contains("Your best: 0\nNext try in 24 hours. Ends in 7 days."),
+            game.said().contains("The same planet for everybody\nNext try in 24 hours. Ends in 7 days."),
             "{}",
             game.said()
         );
@@ -417,10 +449,14 @@ mod tests {
             let told = format!("week {score} 1805007600");
             assert_eq!((game.asks(), game.asks()), (Some(told), None));
             assert_eq!(names(&game), ["Map"]);
-            assert!(game.said().contains("The next try is tomorrow."), "{}", game.said());
+            assert!(game.said().contains("The next try is in 24 hours."), "{}", game.said());
             game.input(Input::Service(Some((Service::PlayGames, Player::Own))));
             tap(&mut game, "Map");
-            assert!(game.said().contains(&format!("Your best: {score}")), "{}", game.said());
+            assert!(
+                game.said().contains(&format!("Best score this week: {score}")) == (score > 0),
+                "{}",
+                game.said()
+            );
             tap(&mut game, "Leaderboards");
             assert_eq!(game.asks().as_deref(), Some("on\nleaderboard-week"));
             let mut game = start_again(&game, SUN);
@@ -447,5 +483,45 @@ mod tests {
         assert_eq!(game.asks(), None);
         assert!(game.said().contains("This try does not count."), "{}", game.said());
         assert!(game.shared.save.weeks.is_empty());
+    }
+
+    #[test]
+    fn the_first_map_after_the_stolen_base_shows_all_galaxies_and_the_second_does_not() {
+        speak("en");
+        let won: String = [31, 32, 33, 47, 34, 48].map(|id| format!("best {id} 90\n")).concat();
+        let mut game = Game::new(Some(&format!("map 2\nmotion off\n{won}")));
+        game.time(SUN);
+        let mut level = rules::planets().iter().find(|planet| planet.id == 49).unwrap().clone();
+        level.first.winner = Some(PLAYER);
+        for all in [true, false] {
+            game.lead(Go::Play { level: 49, hard: false });
+            settle(&mut game);
+            game.shared.save.playing = Some(Match::start(&level));
+            settle(&mut game);
+            while names(&game).iter().any(|name| name == "Skip") {
+                tap(&mut game, "Skip");
+            }
+            // The first tap may print the receipt to its end.
+            game.input(Input::Key(Key::Next));
+            tap(&mut game, "Map");
+            let sees = |name: &str| names(&game).iter().any(|one| one == name);
+            assert_eq!(sees("Weekly planet, open, Today's try is ready"), all, "{:?}", names(&game));
+            assert_eq!(sees("Galaxies"), !all);
+        }
+    }
+
+    #[test]
+    fn its_screen_tells_of_last_week_until_a_try_begins_and_never_of_nothing() {
+        let first = |text: &str| read(text).week(SUN).words().0;
+        let at = week(SUN);
+        assert_eq!(first(&format!("week {} 104\n", at - 1)), "Best score last week: 104");
+        assert_eq!(first(&format!("week {} 104\nweek {at} 90\n", at - 1)), "Best score this week: 90");
+        for text in [
+            format!("week {} 0\n", at - 1),
+            format!("week {} 104\n", at - 2),
+            format!("week {} 104\nweek {at} 0\n", at - 1),
+        ] {
+            assert_eq!(first(&text), "The same planet for everybody", "{text}");
+        }
     }
 }

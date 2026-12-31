@@ -124,6 +124,18 @@ impl Shared {
         new
     }
 
+    /// Whether the way to the map leads to all galaxies this time: once, as soon as the weekly planet is open.
+    pub fn shows_week(&mut self) -> bool {
+        let is_new = self.free().is_none()
+            && self.last.and_then(week::of).is_none()
+            && self.save.given().contains(&"free")
+            && self.save.heard.insert("week".into());
+        if is_new {
+            self.output.save = Some(self.save.to_string());
+        }
+        is_new
+    }
+
     /// The try on the weekly planet gets the screen: the one that is open, else that of today. False: there is none now.
     pub fn go_on_trying(&mut self) -> bool {
         let is_there = self.save.bring(true) || self.save.begin_try(self.now);
@@ -289,6 +301,8 @@ pub(crate) enum Go {
     Far(i32),
     /// A planet without a name.
     Free,
+    /// The same, out to all galaxies: the weekly planet is new there.
+    All,
     /// The weekly planet, near on the map.
     Week,
     /// The match on it: the try that is open, else that of today.
@@ -323,6 +337,7 @@ pub(crate) fn open(go: Go, shared: &Shared) -> Box<dyn Place> {
         Go::Title => Box::new(title::Title::new(shared)),
         Go::Free => Box::new(free::FreePlay::new(shared)),
         // A free match leads back to where it was set up.
+        Go::All => Box::new(map::Map::all(shared)),
         Go::Week => Box::new(map::Map::week(shared)),
         Go::Map if shared.last.and_then(week::of).is_some() => Box::new(map::Map::week(shared)),
         Go::Map if shared.free().is_some() => Box::new(free::FreePlay::new(shared)),

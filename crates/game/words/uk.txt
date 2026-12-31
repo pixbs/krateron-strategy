@@ -505,7 +505,10 @@ week.name: Планета тижня
 week.left days=one: Ще {days} день
 week.left days=few: Ще {days} дні
 week.left: Ще {days} днів
-week.best: Твій рекорд: {score}
+week.ready: Сьогоднішня спроба чекає
+week.is-open: Спроба ще триває
+week.best: Рекорд цього тижня: {score}
+week.last: Рекорд минулого тижня: {score}
 week.new: Одна планета для всіх
 week.a-day: Одна спроба на день.
 week.ends days=one: Кінець через {days} день.
@@ -517,13 +520,20 @@ week.next: Наступна спроба через {hours} годин.
 week.open ago=0: Сьогоднішня спроба ще триває.
 week.open ago=1: Вчорашня спроба ще триває.
 week.open: Твоя остання спроба ще триває.
+week.waits: Дограй її. Сьогоднішня не пропаде.
+week.pause ago=1: Вчорашня спроба. Сьогоднішня чекає.
+week.pause: Давніша спроба. Сьогоднішня чекає.
 week.give-up: Здатися?
-week.give-up-text: Це буде поразка. Наступна спроба завтра.
-week.give-up-text now=1: Це буде поразка. Наступну спробу можна почати відразу.
+week.give-up-text hours=0: Це буде поразка. Наступну спробу можна почати відразу.
+week.give-up-text hours=one: Це буде поразка. Наступна спроба через {hours} годину.
+week.give-up-text hours=few: Це буде поразка. Наступна спроба через {hours} години.
+week.give-up-text: Це буде поразка. Наступна спроба через {hours} годин.
 week.lost: {planet}:|поразка
 week.best-of: Рекорд тижня
-week.again: Наступна спроба завтра.
-week.again now=1: Наступну спробу можна почати відразу.
+week.again hours=0: Наступну спробу можна почати відразу.
+week.again hours=one: Наступна спроба через {hours} годину.
+week.again hours=few: Наступна спроба через {hours} години.
+week.again: Наступна спроба через {hours} годин.
 week.over: Тиждень скінчився посеред партії. Ця спроба не рахується.
 week.opens: Щонеділі нова, для всіх.
 

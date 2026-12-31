@@ -498,7 +498,10 @@ week.name: Планета недели
 week.left days=one: Ещё {days} день
 week.left days=few: Ещё {days} дня
 week.left: Ещё {days} дней
-week.best: Твой рекорд: {score}
+week.ready: Есть новая попытка
+week.is-open: Попытка ещё идёт
+week.best: Рекорд этой недели: {score}
+week.last: Рекорд прошлой недели: {score}
 week.new: Одна планета для всех
 week.a-day: Одна попытка в день.
 week.ends days=one: Конец через {days} день.
@@ -510,13 +513,20 @@ week.next: Новая попытка через {hours} часов.
 week.open ago=0: Сегодняшняя попытка ещё идёт.
 week.open ago=1: Вчерашняя попытка ещё идёт.
 week.open: Твоя последняя попытка ещё идёт.
+week.waits: Доиграй её. Сегодняшняя не пропадёт.
+week.pause ago=1: Вчерашняя попытка. Сегодняшняя ждёт.
+week.pause: Прежняя попытка. Сегодняшняя ждёт.
 week.give-up: Сдаться?
-week.give-up-text: Это будет поражение. Новая попытка завтра.
-week.give-up-text now=1: Это будет поражение. Новую попытку можно начать сразу.
+week.give-up-text hours=0: Это будет поражение. Новую попытку можно начать сразу.
+week.give-up-text hours=one: Это будет поражение. Новая попытка через {hours} час.
+week.give-up-text hours=few: Это будет поражение. Новая попытка через {hours} часа.
+week.give-up-text: Это будет поражение. Новая попытка через {hours} часов.
 week.lost: {planet}:|поражение
 week.best-of: Рекорд недели
-week.again: Новая попытка завтра.
-week.again now=1: Новую попытку можно начать сразу.
+week.again hours=0: Новую попытку можно начать сразу.
+week.again hours=one: Новая попытка через {hours} час.
+week.again hours=few: Новая попытка через {hours} часа.
+week.again: Новая попытка через {hours} часов.
 week.over: Неделя кончилась посреди партии. Эта попытка не в счёт.
 week.opens: По воскресеньям, для всех.
 
