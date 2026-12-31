@@ -101,7 +101,15 @@ fn a_save_of_1_1_with_free_play_opens() {
     let save = Save::read(include_str!("saves/1.1-free.txt"), &levels);
     assert_eq!(
         save.settings,
-        Settings { sound: false, music: false, motion: Some(false), rival: 3, language: None, retold: false }
+        Settings {
+            sound: false,
+            music: false,
+            motion: Some(false),
+            rival: 3,
+            language: None,
+            retold: false,
+            service: None
+        }
     );
     assert_eq!(save.free.number(), 5_220_472);
     assert!(save.won.keys().copied().eq(1..=23));
@@ -163,6 +171,7 @@ fn a_broken_text_costs_only_itself() {
         rival: 3,
         language: Some("uk"),
         retold: true,
+        service: Some(false),
     };
     save.won.insert(1, levels[0].first.clone());
     save.won.insert(4, levels[3].first.clone());

@@ -5,7 +5,8 @@ use std::collections::BTreeSet;
 use kit::column;
 use kit::key::{self as cap, Form, Key as Cap, State as Look, Touch};
 use kit::plate::Told;
-use kit::{Picture, motion, text};
+use kit::sprite::{Paint, Sheet};
+use kit::{Picture, Tone, motion, text};
 use rules::{Level, campaign};
 
 use super::Play;
@@ -13,14 +14,17 @@ use super::hud::Zones;
 use super::line;
 use super::stage::Room;
 use crate::match_::{Match, find};
-use crate::place::{AIR, Go, LEAST, Main, Place, SIDE, Shared, comb};
+use crate::place::{AIR, Go, Joined, LEAST, Main, Place, SIDE, Shared, comb};
 use crate::scenes::Scene;
 use crate::story;
 use crate::words::word;
-use crate::{Control, Input, Key, Sound};
+use crate::{Control, Input, Key, Service, Sound};
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 enum Item {
+    /// These two open what a `Service` keeps. Only on the map.
+    Achievements,
+    Leaderboards,
     Settings,
     Guide,
     Again,
@@ -31,7 +35,15 @@ enum Item {
 
 impl Item {
     /// As they stand and as Tab goes through them, the star last.
-    const ALL: [Item; 5] = [Item::Settings, Item::Guide, Item::Again, Item::Map, Item::Play];
+    const ALL: [Item; 7] = [
+        Item::Achievements,
+        Item::Leaderboards,
+        Item::Settings,
+        Item::Guide,
+        Item::Again,
+        Item::Map,
+        Item::Play,
+    ];
 }
 
 /// Milliseconds from one picture of the star to the next.
@@ -45,11 +57,21 @@ const CLOSE: i32 = 4;
 /// From the edge of the air around the planet to the outer line of its bar.
 const BAR: f64 = 9.;
 
+/// From the head above the two keys of a service to their hexagons, and from the plate to it.
+const HEAD: i32 = 16;
+const ABOVE: i32 = 8;
+/// From key to key at least where there are those two.
+const APART: i32 = 66;
+/// How wide their plate may be where the screen lies.
+const WIDE: i32 = 196;
+
 /// Where all stands.
 struct Laid {
     keys: Vec<(Item, column::Place)>,
     /// That of a plate with words.
     plate: column::Place,
+    /// The middle of the head above the keys of a service, and its top.
+    head: [i32; 2],
 }
 
 /// What the place does after an input.
@@ -73,6 +95,8 @@ pub(crate) struct Pause {
     map: bool,
     /// The same in the store.
     store: bool,
+    /// What `Shared::joined` says, on the map.
+    joined: Option<(Service, Joined)>,
     /// Milliseconds since it was opened.
     ms: f64,
     /// The finger that is down, its key, and whether it is still there.
@@ -113,11 +137,17 @@ impl Pause {
         Pause { open: true, map, ms: f64::INFINITY, ..Pause::default() }
     }
 
+    /// What the device has can change while it is open.
+    pub fn know(&mut self, shared: &Shared) {
+        self.joined = shared.joined().filter(|_| self.map && !self.store);
+    }
+
     /// What has a key, as Tab goes through them.
     fn items(&self) -> impl Iterator<Item = Item> + use<> {
-        let map = self.map;
+        let (map, joined) = (self.map, self.joined.is_some());
         Item::ALL.into_iter().filter(move |item| match item {
             Item::Map | Item::Again => !map,
+            Item::Achievements | Item::Leaderboards => joined,
             _ => true,
         })
     }
@@ -131,12 +161,31 @@ impl Pause {
             Item::Again => ("again", word!("key.again")),
             Item::Guide => ("guide", word!("key.guide")),
             Item::Settings => ("settings", word!("key.settings")),
+            Item::Achievements => ("trophy", word!("key.achievements")),
+            Item::Leaderboards => ("podium", word!("key.leaderboards")),
         };
         let (form, state) = match item {
             Item::Play => (Form::Star, Look::Next),
+            _ if !self.is_on(item) => (Form::Beside, Look::Dear),
             _ => (Form::Beside, Look::Ready),
         };
         Cap { sign, word, form, state, ..Cap::default() }
+    }
+
+    /// With somebody else signed in nothing is opened.
+    fn is_on(&self, item: Item) -> bool {
+        !matches!(item, Item::Achievements | Item::Leaderboards)
+            || self.joined.is_none_or(|(_, joined)| joined != Joined::Other)
+    }
+
+    /// The plate above the keys of a service: a name and words.
+    fn news(&self) -> Option<Told<'static>> {
+        let (name, words) = match self.joined?.1 {
+            Joined::Yes => return None,
+            Joined::No => (word!("service.new"), word!("service.new-text")),
+            Joined::Other => (word!("service.other"), word!("service.other-text")),
+        };
+        Some(Told { name, words, ..Told::default() })
     }
 
     fn wide(&self, item: Item) -> i32 {
@@ -150,7 +199,15 @@ impl Pause {
             self.items().filter(|item| *item != Item::Play).map(|item| self.wide(item)).collect();
         // Lying, the keys of a match stand close to the edge: beside them is the planet with its bar.
         let is_close = !self.map && !zones.upright;
-        let mut all = comb(zones, main, &words, if is_close { LEAST } else { AIR }, told);
+        let air = match self.joined {
+            Some(_) => {
+                let pair = words.chunks(2).map(|row| (row.iter().sum::<i32>() + 1) / 2).max();
+                AIR.max(APART - 1 - pair.unwrap_or(0))
+            }
+            None if is_close => LEAST,
+            None => AIR,
+        };
+        let mut all = comb(zones, main, &words, air, told);
         if !zones.upright {
             let edge = if is_close { CLOSE } else { EDGE };
             let end = |([x, _, width, _], word): (&column::Place, &i32)| x + width / 2 + word / 2;
@@ -161,8 +218,41 @@ impl Pause {
             let ([left, ..], [right, _, wide, _]) = (all.row[0], all.row[across - 1]);
             all.main[0][0] = (left + right + wide - all.main[0][2]) / 2;
         }
-        let keys = self.items().zip(all.row.into_iter().chain(all.main)).collect();
-        Laid { keys, plate: all.plate }
+        let keys: Vec<_> = self.items().zip(all.row.into_iter().chain(all.main)).collect();
+        let ([left, top, ..], [right, _, wide, _]) = (keys[0].1, keys[1].1);
+        let head = [(left + right + wide) / 2, top - HEAD];
+        let plate = self.news().map_or(all.plate, |told| Self::above(zones, head, &told, &keys));
+        Laid { keys, plate, head }
+    }
+
+    /// The place of the plate above the head. Lying it may be wider, and where it has no room there it stands beside the
+    /// keys, in the night.
+    fn above(zones: &Zones, [x, y]: [i32; 2], told: &Told, keys: &[(Item, column::Place)]) -> column::Place {
+        if zones.upright {
+            let [wide, high] = told.size(zones.width - 28);
+            return [(zones.width - wide) / 2, y - ABOVE - high, wide, high];
+        }
+        let [wide, high] = told.size(WIDE);
+        let free = y - ABOVE - high;
+        if free >= ABOVE {
+            return [(x - wide / 2).min(zones.width - 12 - wide), ABOVE + (free - ABOVE) / 2, wide, high];
+        }
+        let left = keys.iter().map(|(_, [x, ..])| *x).min().unwrap_or(zones.width);
+        let [wide, high] = told.size(WIDE.min(left - 2 * ABOVE));
+        [(left - wide) / 2, (zones.height - high) / 2, wide, high]
+    }
+
+    /// Where the night begins that the map has to leave free above the keys of a service: at the plate, or at the head.
+    pub fn roof(&self, zones: &Zones) -> Option<i32> {
+        self.joined.filter(|_| self.open && zones.upright)?;
+        let Laid { plate, head, .. } = self.laid(zones, &Told::default());
+        Some(if self.news().is_some() { plate[1] } else { head[1] })
+    }
+
+    /// Whether the plate stands where the map would be.
+    pub fn covers(&self, zones: &Zones) -> bool {
+        let Laid { keys, plate: [x, _, wide, _], .. } = self.laid(zones, &Told::default());
+        self.open && !zones.upright && self.news().is_some() && x + wide <= keys[0].1[0]
     }
 
     pub fn is_open(&self) -> bool {
@@ -193,7 +283,9 @@ impl Pause {
         let keys = (self.open && !zones.upright).then(|| self.laid(zones, &Told::default()).keys)?;
         let left =
             |(item, [x, _, wide, _]): &(Item, column::Place)| x + wide / 2 - (self.wide(*item) / 2).max(SIDE);
-        keys.iter().map(left).min()
+        let plate =
+            self.news().filter(|_| !self.covers(zones)).map(|_| self.laid(zones, &Told::default()).plate[0]);
+        keys.iter().map(left).chain(plate).min()
     }
 
     /// The key at this place of the screen.
@@ -216,6 +308,7 @@ impl Pause {
             self.open();
             return Paused::Held;
         }
+        self.know(shared);
         match input {
             Input::Press { id, x, y } if self.held.is_none() => {
                 self.over = None;
@@ -257,11 +350,23 @@ impl Pause {
     }
 
     fn tap(&mut self, shared: &mut Shared, item: Item) -> Paused {
+        if !self.is_on(item) {
+            shared.output.sounds.push(Sound::No);
+            return Paused::Held;
+        }
         shared.output.sounds.push(Sound::Tap);
         match item {
             Item::Map => return Paused::Go(Go::Map),
             Item::Settings => return Paused::Go(Go::Settings),
             Item::Guide => return Paused::Go(Go::Guide(None)),
+            Item::Achievements | Item::Leaderboards => {
+                if shared.save.settings.service != Some(true) {
+                    shared.connect(true);
+                    shared.output.save = Some(shared.save.to_string());
+                }
+                shared.asks.push(if item == Item::Achievements { "achievements" } else { "leaderboards" });
+                return Paused::Held;
+            }
             Item::Play => {}
             Item::Again => {
                 let level = level(shared).cloned();
@@ -282,7 +387,7 @@ impl Pause {
     pub fn step(&mut self, seconds: f64, still: bool) -> bool {
         let ms = if still { f64::INFINITY } else { seconds * 1000.0 };
         self.ms += ms;
-        let all = motion::FLAP + motion::FLAP_NEXT * (Item::ALL.len() - 1) as f64;
+        let all = motion::FLAP + motion::FLAP_NEXT * self.items().count() as f64;
         let before = self.clock;
         self.clock += if still { 0.0 } else { seconds * 1000.0 };
         let beats = (before / PICTURE).floor() != (self.clock / PICTURE).floor();
@@ -298,7 +403,14 @@ impl Pause {
     pub fn draw(&self, picture: &mut Picture, shared: &Shared, zones: &Zones) {
         let words = shared.save.playing.as_ref().filter(|_| !self.map).map(goal).unwrap_or_default();
         let title = level(shared).map(story::name).unwrap_or_default();
-        let Laid { keys, plate } = self.laid(zones, &Told { name: &title, words: &words, ..Told::default() });
+        let Laid { keys, plate, head } =
+            self.laid(zones, &Told { name: &title, words: &words, ..Told::default() });
+        if let Some((service, _)) = self.joined {
+            draw_head(picture, service, head);
+        }
+        if let Some(news) = self.news() {
+            news.draw(picture, plate);
+        }
         if level(shared).is_some() && !self.map {
             Told { name: &title, words: &words, ..Told::default() }.draw(picture, plate);
         }
@@ -316,7 +428,10 @@ impl Pause {
 
     /// What has the focus.
     pub fn said(&self) -> Vec<String> {
-        vec![self.over.map_or(String::new(), |item| self.key(item).word.into())]
+        let focus = self.over.map_or(String::new(), |item| self.key(item).word.into());
+        let service = self.joined.map(|(service, _)| service.name().into());
+        let news = self.news().into_iter().flat_map(|told| [told.name.into(), told.words.into()]);
+        [focus].into_iter().chain(service).chain(news).collect()
     }
 
     pub fn controls(&self, zones: &Zones) -> Vec<Control> {
@@ -324,10 +439,23 @@ impl Pause {
         let place = |item| keys.iter().find(|(there, _)| *there == item).map(|(_, place)| *place);
         let control = |item| {
             let name = self.key(item).word.into();
-            Some(Control { name, place: place(item)?, on: true })
+            Some(Control { name, place: place(item)?, on: self.is_on(item) })
         };
         self.items().filter_map(control).collect()
     }
+}
+
+/// Where the two keys below lead. Google wants its controller beside its own.
+fn draw_head(picture: &mut Picture, service: Service, [x, y]: [i32; 2]) {
+    let sign = (service == Service::PlayGames).then(|| Sheet::Signs.sprite("controller")).flatten();
+    let word = text::width(service.name(), false);
+    let wide = word + sign.map_or(0, |sign| sign.width + 5);
+    let left = x - wide / 2;
+    picture.fill(left - 3, y - 2, wide + 6, 14, Tone::Night);
+    if let Some(sign) = sign {
+        sign.draw(picture, left, y, Paint { ink: Some(Tone::Glacier), ..Paint::default() });
+    }
+    text::line(picture, service.name(), left + wide - word, y, false, Tone::Glacier);
 }
 
 fn in_match() -> Box<dyn Place> {
@@ -381,6 +509,15 @@ mod tests {
         }
     }
 
+    /// In a match, on the map, and there with all that can stand above the keys of a service.
+    fn pauses() -> impl Iterator<Item = Pause> {
+        let joined = [Service::GameCenter, Service::PlayGames].into_iter().flat_map(|service| {
+            [Joined::No, Joined::Yes, Joined::Other].map(|joined| Some((service, joined)))
+        });
+        let on_map = [None].into_iter().chain(joined).map(|joined| Pause { joined, ..Pause::rests(true) });
+        [Pause::rests(false)].into_iter().chain(on_map)
+    }
+
     #[test]
     fn all_words_have_air_around_them() {
         crate::words::in_each(|| {
@@ -395,12 +532,12 @@ mod tests {
                 (1440, 420, 1.0),
             ] {
                 let zones = Zones::new(&Screen { width, height, density, covered: [0.0; 4] });
-                for map in [false, true] {
-                    let Laid { mut keys, .. } = Pause::rests(map).laid(&zones, &Told::default());
+                for pause in pauses() {
+                    let map = pause.map;
+                    let Laid { mut keys, .. } = pause.laid(&zones, &Told::default());
                     let name =
                         format!("{} on {width} x {height}, map {map}: {keys:?}", crate::words::spoken());
                     keys.pop();
-                    let pause = Pause::rests(map);
                     let ends: Vec<_> = keys
                         .iter()
                         .map(|(item, [x, y, wide, _])| {
@@ -482,13 +619,16 @@ mod tests {
             ] {
                 let screen = Screen { width, height, density, covered: [0.0, 0.0, 21.0, 0.0] };
                 let zones = Zones::new(&screen);
-                for map in [false, true] {
-                    let pause = Pause { open: true, map, ..Pause::default() };
-                    let Laid { keys, plate } = pause
+                for pause in pauses() {
+                    let Laid { keys, plate, head } = pause
                         .laid(&zones, &Told { name: "The outer wall", words: &words, ..Told::default() });
                     assert_eq!(keys.len(), pause.items().count());
-                    // The map has no plate.
-                    let mut places = if map { vec![] } else { vec![plate] };
+                    // The map has only that of a service.
+                    let mut places = if pause.map && pause.news().is_none() { vec![] } else { vec![plate] };
+                    if let Some((service, _)) = pause.joined {
+                        let wide = text::width(service.name(), false) + 18;
+                        places.push([head[0] - wide / 2, head[1], wide, 9]);
+                    }
                     places.extend(keys.into_iter().map(|(_, place)| place));
                     for (i, &[x, y, wide, high]) in places.iter().enumerate() {
                         assert!(

@@ -99,6 +99,27 @@ key.settings: Settings
 key.guide: Guide
 key.again: Again
 key.map: Map
+# On the pause of the map, on a phone. They open the lists that the phone itself keeps: what the player has achieved, and
+# who has the most points. As Apple and Google call them in your language. Room: 110 pixels.
+key.achievements: Achievements
+key.leaderboards: Leaderboards
+# What keeps them: the name of Apple's service on iPhone, and of Google's on Android without `Google`, as each writes it in
+# your language. The head above the two keys, and a key of the settings, on or off. Room: 59 pixels, 2 rows.
+key.game-center: Game Center
+key.play-games: Play Games
+# The plate above the two keys: nothing is sent there yet. A name, then what a tap does. The settings: `key.settings`, there
+# it is switched off again. Room: 172 pixels, 2 rows.
+service.new: Not connected yet
+# Room: 172 pixels, 4 rows.
+service.new-text: The first tap connects you. The settings can end it.
+# The same plate when another person is signed in on this phone: what was won here is not theirs, so nothing is sent.
+# Room: 172 pixels, 2 rows.
+service.other: Somebody else is signed in
+# Room: 172 pixels, 4 rows.
+service.other-text: This progress is not theirs.
+# Ring says it once, after the first galaxy is won. {service}: Game Center or Play Games. The key: Achievements. 100 letters
+# at most.
+service.ring: {service} can keep your achievements. The key is in the pause of the map.
 # In the settings: on or off. Room: 59 pixels, 2 rows.
 key.sound: Sound
 key.music: Music

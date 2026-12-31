@@ -22,7 +22,7 @@ use crate::settings;
 use crate::space::{self, At, Camera, Flight, Space, Sun, of, within};
 use crate::story;
 use crate::words::{self, word};
-use crate::{Control, Input, Key, Sound};
+use crate::{Control, Input, Key, Player, Service, Sound};
 
 /// From one row of words to the next.
 const ROW: i32 = 14;
@@ -191,6 +191,8 @@ struct Plan {
 
 /// From the left edge of the plate of a thing to its words, upright.
 const ASIDE: i32 = 76;
+/// With less room above the keys of the pause there is no map behind them.
+const LOW: i32 = 96;
 /// The hexagon a thing looks out of.
 const LOOKS: i32 = 30;
 
@@ -480,7 +482,15 @@ impl Map {
         // What the keys leave free, with a little air.
         let width =
             self.pause.left(zones).map_or(zones.width - 126, |left| (left - 8).min(zones.width - 126));
-        Space::new(zones, [width, low], middle, radius)
+        let Some(roof) = self.pause.roof(zones) else {
+            return Space::new(zones, [width, low], middle, radius);
+        };
+        // The pause has more keys: what is seen of the map stands above them.
+        let top = zones.top + 4;
+        let low = if matches!(self.at, At::Sun(_)) { low } else { low.min(roof) };
+        let radius = radius.min(f64::from(roof - top) / 2.4);
+        let middle = [middle[0], middle[1].min(roof - (radius * 1.2) as i32)];
+        Space::new(zones, [width, low], middle, radius).above(top, roof)
     }
 
     /// After the store there are other coins and another look.
@@ -622,6 +632,7 @@ impl Map {
             }
             Item::Pause => {
                 self.pause.open_on_map();
+                self.pause.know(shared);
                 Sound::Tap
             }
             Item::Coins => {
@@ -1134,7 +1145,12 @@ impl Map {
 
     fn draw(&mut self, picture: &mut Picture, shared: &Shared, zones: &Zones, space: &Space) {
         if self.pause.is_open() {
-            self.draw_space(picture, zones, space, 0., true);
+            let is_low = self.pause.roof(zones).is_some_and(|roof| roof - zones.top < LOW);
+            if is_low || self.pause.covers(zones) {
+                space::draw_stars(picture, &Camera { at: [0.; 2], zoom: 1. }, self.time);
+            } else {
+                self.draw_space(picture, zones, space, 0., true);
+            }
             return self.pause.draw(picture, shared, zones);
         }
         let dusk = self.dusk.map_or(0., |ms| 1. - (ms / DUSK).min(1.));
@@ -1350,6 +1366,7 @@ impl Place for Map {
         shared.save.opened.clear();
         self.renew(&shared.save);
         let (zones, still) = (Zones::new(&shared.screen), shared.still);
+        self.pause.know(shared);
         let (space, ms) = (self.space(&zones), seconds * 1000.);
         if self.leaves.is_some() {
             let ms = if still { NEARER } else { ms };
@@ -1521,6 +1538,14 @@ fn gives(word: &str, won: bool) -> Box<dyn Place> {
     rests(At::Planet(planet), shown(planet + usize::from(won), 0))
 }
 
+/// The pause on a device that keeps achievements.
+fn feats(service: Service, player: Player, switched: Option<bool>) -> Box<dyn Place> {
+    let mut shared = some();
+    shared.save.settings.service = switched;
+    let paused = changed(At::Sun(1), shared, |map| Map { pause: Pause::rests(true), ..map });
+    settings::on(service, player, paused)
+}
+
 pub(crate) const SCENES: &[Scene] = &[
     ("map", || rests(At::Sun(1), some())),
     ("map-first", || rests(At::Sun(0), shown(0, 0))),
@@ -1534,6 +1559,11 @@ pub(crate) const SCENES: &[Scene] = &[
     ("space-sun", || rests(At::Sun(3), some())),
     ("space-planet", || rests(At::Planet(8), some())),
     ("pause-map", || changed(At::Sun(1), some(), |map| Map { pause: Pause::rests(true), ..map })),
+    ("feats", || feats(Service::GameCenter, Player::Own, Some(true))),
+    ("feats-first", || feats(Service::GameCenter, Player::Nobody, None)),
+    ("feats-other", || feats(Service::GameCenter, Player::Other, Some(true))),
+    ("feats-android", || feats(Service::PlayGames, Player::Own, Some(true))),
+    ("feats-android-first", || feats(Service::PlayGames, Player::Nobody, None)),
     ("space-galaxies", || rests(At::Galaxies, some())),
     ("space-won", || rests(At::Planet(4), some())),
     ("space-hard", || rests(At::Planet(1), some())),
