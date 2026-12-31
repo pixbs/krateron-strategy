@@ -53,6 +53,7 @@ key.close: Закрыть
 key.undo: Отменить
 key.back: Назад
 key.map: Карта
+key.give-up: Сдаться
 key.go-on: Играть
 key.next-line: Дальше
 key.next-planet: Дальше
@@ -486,6 +487,33 @@ map.win: Пройди {galaxy}
 map.win-of: Пройди {needs} из {all}
 map.you-have: Уже твоё
 map.you-get: Награда
+
+# THE WEEKLY PLANET
+week.name: Планета недели
+week.left days=one: Ещё {days} день
+week.left days=few: Ещё {days} дня
+week.left: Ещё {days} дней
+week.best: Твой рекорд: {score}
+week.new: Одна планета для всех
+week.a-day: Одна попытка в день.
+week.ends days=one: Конец через {days} день.
+week.ends days=few: Конец через {days} дня.
+week.ends: Конец через {days} дней.
+week.next hours=one: Новая попытка через {hours} час.
+week.next hours=few: Новая попытка через {hours} часа.
+week.next: Новая попытка через {hours} часов.
+week.open ago=0: Сегодняшняя попытка ещё идёт.
+week.open ago=1: Вчерашняя попытка ещё идёт.
+week.open: Твоя последняя попытка ещё идёт.
+week.give-up: Сдаться?
+week.give-up-text: Это будет поражение. Новая попытка завтра.
+week.give-up-text now=1: Это будет поражение. Новую попытку можно начать сразу.
+week.lost: {planet}:|поражение
+week.best-of: Рекорд недели
+week.again: Новая попытка завтра.
+week.again now=1: Новую попытку можно начать сразу.
+week.over: Неделя кончилась посреди партии. Эта попытка не в счёт.
+week.opens: По воскресеньям, для всех.
 
 # THE STORE. Coins buy another look for his own side: units, buildings, planet.
 key.store: Магазин

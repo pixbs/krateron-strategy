@@ -6,7 +6,8 @@ use rules::{Cover, Figure, Free, Galaxy, Level, Mood, Say, Side, galaxies};
 
 use crate::free;
 use crate::play::line;
-use crate::words::{self, Value};
+use crate::week;
+use crate::words::{self, Value, word};
 
 /// One plate of words, and who says it.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -32,9 +33,13 @@ pub(crate) fn line(name: &str) -> &'static str {
     words::seen(name).expect("the story has it")
 }
 
-/// What a level is called. A free planet has only its number.
+/// What a level is called. A free planet has only its number, and that of the week is shown nowhere.
 pub fn name(level: &Level) -> String {
-    Free::of(level.id).map_or_else(|| planet(level.id).into(), free::title)
+    match (Free::of(level.id), week::of(level.id)) {
+        (Some(free), _) => free::title(free),
+        (_, Some(_)) => word!("week.name").into(),
+        _ => planet(level.id).into(),
+    }
 }
 
 /// Whether the player's buildings were bought: the lady has other words for them, `bought=1`.

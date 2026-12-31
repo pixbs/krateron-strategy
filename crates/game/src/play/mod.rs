@@ -302,7 +302,7 @@ impl Play {
                 None
             }
             Press::Pause => {
-                self.pause.open();
+                self.pause.open(shared);
                 self.stop();
                 None
             }
@@ -770,7 +770,7 @@ impl Place for Play {
                 Ended::Held => {}
                 Ended::Begun => self.again(shared),
                 Ended::Go(go) => self.go = Some(go),
-                Ended::Pause => self.pause.open(),
+                Ended::Pause => self.pause.open(shared),
             }
             return;
         }
@@ -802,7 +802,7 @@ impl Place for Play {
         }
         if self.talk.speaks() {
             if self.talk.lifts(input) && hud::is_pause(&zones, input) {
-                self.pause.open();
+                self.pause.open(shared);
                 self.stop();
                 shared.output.sounds.push(Sound::Tap);
                 return;

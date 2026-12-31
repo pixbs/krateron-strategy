@@ -435,7 +435,7 @@ Shown when a planet is won: [phone](interface/win-phone.png), [desktop](interfac
 `Input::Service`: what the device has, and who is signed in there. `Game::asks`: what the shell has to do. On the web and in the app from GitHub there is nothing, so no key and no word of it.
 
 - **Nothing connects before the player has tapped.** `service never` in the save. A tap on Achievements, Leaderboards or the switch in the settings turns it `on`, the switch turns it `off`, both at once. It is kept with the settings, a new start leaves it.
-- After each start the shell hears first how it stands, before the first picture. Then only what is new: `on`, `off`, `anew` after a new start, `achievements` and `leaderboards` to open them.
+- After each start the shell hears first how it stands, before the first picture. Then only what is new: `on`, `off`, `anew` after a new start, `achievements`, `leaderboards` and `leaderboard-week` to open them, and each try on the weekly planet that has ended: "The weekly planet".
 - As long as the shell says that nobody is connected, the plate above the keys says so too. With somebody else signed in the keys do nothing.
 - Ring tells of it once, with the first win after which Tuff is won, if nobody has tapped. `heard service`. Talks anew brings it again.
 - A scene says itself what the device has, asks nothing and hands out nothing.
@@ -563,7 +563,8 @@ One planet for everybody, from Sunday to Sunday, 07:00 UTC. Then the weekly lead
 - An open try goes first. Given up, it is lost. With its week it ends by itself.
 - Its score: `docs/rules.md`, R-STAT-06. A try that ends after its week does not count.
 - **In the save**: `days 20884 20885`, the days on which a try began, only these are closed. `week 2983 114`, the best of each week, 0 if all its tries were lost. The match that has the screen stands under `match`, the one that waits beside it under `left`. The level of a try is 9000000 and the number of its week.
-- **Handed out** when it ends, once, won or lost: `week 114 1804402800`, the score and the second in which it stops counting.
+- **Handed out** by `Game::asks` when it ends, once, won or lost, whatever the switch says: `week 114 1804402800`, the score and the second in which it stops counting.
+- `Game::week` shows it, for a shell that somebody opened from outside for it. A match waits as it is, none begins.
 
 ## Three checks without a person
 

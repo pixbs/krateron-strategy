@@ -505,13 +505,17 @@ impl Place for Shown {
 
 /// For a scene.
 pub(crate) fn with(place: Box<dyn Place>, change: impl FnOnce(&mut Save) + 'static) -> Box<dyn Place> {
-    Box::new(Shown { place, change: Some(Box::new(|shared| change(&mut shared.save))) })
+    once(place, |shared| change(&mut shared.save))
+}
+
+/// The same with all that the places share.
+pub(crate) fn once(place: Box<dyn Place>, change: impl FnOnce(&mut Shared) + 'static) -> Box<dyn Place> {
+    Box::new(Shown { place, change: Some(Box::new(change)) })
 }
 
 /// The same on a device with this.
 pub(crate) fn on(service: Service, player: Player, place: Box<dyn Place>) -> Box<dyn Place> {
-    let change = move |shared: &mut Shared| shared.service = Some((service, player));
-    Box::new(Shown { place, change: Some(Box::new(change)) })
+    once(place, move |shared| shared.service = Some((service, player)))
 }
 
 fn switch(service: Service, switched: bool) -> Box<dyn Place> {

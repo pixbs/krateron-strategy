@@ -7,7 +7,7 @@ use kit::key::{self as cap, Form, Key as Cap, State as Look, Touch};
 use kit::plate::Told;
 use kit::sprite::{Paint, Sheet};
 use kit::{Picture, Tone, motion, text};
-use rules::{Level, campaign};
+use rules::{Level, campaign, weekly};
 
 use super::Play;
 use super::hud::Zones;
@@ -16,7 +16,9 @@ use super::stage::Room;
 use crate::match_::{Match, find};
 use crate::place::{AIR, Go, Joined, LEAST, Main, Place, SIDE, Shared, comb};
 use crate::scenes::Scene;
+use crate::settings;
 use crate::story;
+use crate::week;
 use crate::words::word;
 use crate::{Control, Input, Key, Service, Sound};
 
@@ -28,6 +30,8 @@ enum Item {
     Settings,
     Guide,
     Again,
+    /// In its place in a try on the weekly planet.
+    GiveUp,
     Map,
     /// Goes on: with the match, or on the map.
     Play,
@@ -35,12 +39,13 @@ enum Item {
 
 impl Item {
     /// As they stand and as Tab goes through them, the star last.
-    const ALL: [Item; 7] = [
+    const ALL: [Item; 8] = [
         Item::Achievements,
         Item::Leaderboards,
         Item::Settings,
         Item::Guide,
         Item::Again,
+        Item::GiveUp,
         Item::Map,
         Item::Play,
     ];
@@ -95,6 +100,8 @@ pub(crate) struct Pause {
     map: bool,
     /// The same in the store.
     store: bool,
+    /// The match is a try on the weekly planet.
+    tries: bool,
     /// What `Shared::joined` says, on the map.
     joined: Option<(Service, Joined)>,
     /// Milliseconds since it was opened.
@@ -120,8 +127,9 @@ fn goal(game: &Match) -> String {
 }
 
 impl Pause {
-    pub fn open(&mut self) {
+    pub fn open(&mut self, shared: &Shared) {
         *self = Pause { open: true, ..Pause::default() };
+        self.know(shared);
     }
 
     pub fn open_on_map(&mut self) {
@@ -140,13 +148,16 @@ impl Pause {
     /// What the device has can change while it is open.
     pub fn know(&mut self, shared: &Shared) {
         self.joined = shared.joined().filter(|_| self.map && !self.store);
+        self.tries = !self.map && shared.save.playing.as_ref().is_some_and(Match::is_try);
     }
 
     /// What has a key, as Tab goes through them.
     fn items(&self) -> impl Iterator<Item = Item> + use<> {
-        let (map, joined) = (self.map, self.joined.is_some());
+        let (map, tries, joined) = (self.map, self.tries, self.joined.is_some());
         Item::ALL.into_iter().filter(move |item| match item {
-            Item::Map | Item::Again => !map,
+            Item::Map => !map,
+            Item::Again => !map && !tries,
+            Item::GiveUp => tries,
             Item::Achievements | Item::Leaderboards => joined,
             _ => true,
         })
@@ -159,6 +170,7 @@ impl Pause {
             Item::Play => ("", word!("key.go-on")),
             Item::Map => ("map", word!("key.map")),
             Item::Again => ("again", word!("key.again")),
+            Item::GiveUp => ("close", word!("key.give-up")),
             Item::Guide => ("guide", word!("key.guide")),
             Item::Settings => ("settings", word!("key.settings")),
             Item::Achievements => ("trophy", word!("key.achievements")),
@@ -299,7 +311,7 @@ impl Pause {
             if input != Input::Key(Key::Back) {
                 return Paused::Past;
             }
-            self.open();
+            self.open(shared);
             return Paused::Held;
         }
         self.know(shared);
@@ -351,14 +363,11 @@ impl Pause {
         shared.output.sounds.push(Sound::Tap);
         match item {
             Item::Map => return Paused::Go(Go::Map),
+            Item::GiveUp => return Paused::Go(Go::GiveUp),
             Item::Settings => return Paused::Go(Go::Settings),
             Item::Guide => return Paused::Go(Go::Guide(None)),
             Item::Achievements | Item::Leaderboards => {
-                if shared.save.settings.service != Some(true) {
-                    shared.connect(true);
-                    shared.output.save = Some(shared.save.to_string());
-                }
-                shared.asks.push(if item == Item::Achievements { "achievements" } else { "leaderboards" });
+                shared.open(if item == Item::Achievements { "achievements" } else { "leaderboards" });
                 return Paused::Held;
             }
             Item::Play => {}
@@ -458,7 +467,14 @@ fn in_match() -> Box<dyn Place> {
     Box::new(play)
 }
 
-pub(crate) const SCENES: &[Scene] = &[("pause", in_match)];
+fn in_try() -> Box<dyn Place> {
+    let level = weekly(week::week(week::SHOWN));
+    let mut play = Play::scene(Match::start(&level));
+    play.pause = Pause { tries: true, ..Pause::rests(false) };
+    settings::once(Box::new(play), |shared| shared.levels.push(level))
+}
+
+pub(crate) const SCENES: &[Scene] = &[("pause", in_match), ("week-try", in_try)];
 
 #[cfg(test)]
 mod tests {
@@ -661,7 +677,7 @@ mod tests {
         let mut shared = Shared::new(None);
         let mut pause = Pause::default();
         assert_eq!(pause.input(&mut shared, Input::Key(Key::End)), Paused::Past);
-        pause.open();
+        pause.open(&shared);
         assert!(pause.step(0.1, false) && !pause.step(0.3, true));
         assert_eq!(pause.input(&mut shared, Input::Key(Key::End)), Paused::Held);
         pause.input(&mut shared, Input::Key(Key::Back));

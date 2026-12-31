@@ -5,12 +5,16 @@ use rules::{WEEK, weekly};
 use crate::match_::{Match, Terms};
 use crate::save::Save;
 use crate::score::Score;
+use crate::words::word;
 
 const DAY: f64 = 86_400.;
 /// Days and weeks begin at 07:00 UTC, the weeks on Sunday: then the leaderboards of Google begin anew.
 const HOUR: f64 = 7. * 3_600.;
 /// The first Sunday since 1970 was the day with this number.
 const SUNDAY: u32 = 3;
+
+/// The moment of the scenes: the week goes on for 5 days, the day for 9 hours.
+pub(crate) const SHOWN: f64 = 1_804_402_800. + 2.625 * DAY;
 
 /// The number of the day, by the seconds since 1970.
 pub fn day(now: f64) -> u32 {
@@ -52,15 +56,66 @@ impl Tried {
     }
 }
 
+/// How the weekly planet stands now.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub(crate) struct Stands {
+    /// The week of its planet: that of the open try.
+    pub week: u32,
+    /// So many days it can be played, this one too.
+    pub days: u32,
+    pub best: Option<u32>,
+    /// So many days ago the open try began.
+    pub open: Option<u32>,
+    /// Hours until the next try. None: one can begin now, or goes on.
+    pub next: Option<u32>,
+}
+
+impl Stands {
+    /// What its screen says: first what is brighter.
+    pub fn words(&self) -> (String, [String; 2]) {
+        let first = match self.best {
+            Some(best) => word!("week.best", score = best),
+            None => word!("week.new").into(),
+        };
+        let ends = word!("week.ends", days = self.days);
+        let more = match (self.open, self.next) {
+            (Some(ago), _) => [word!("week.open", ago = ago), String::new()],
+            (_, Some(hours)) => [word!("week.next", hours = hours), ends],
+            _ => [word!("week.a-day").into(), ends],
+        };
+        (first, more)
+    }
+}
+
 impl Save {
+    /// How the weekly planet stands. Nobody asks as long as it is closed.
+    pub(crate) fn week(&self, now: f64) -> Stands {
+        let (today, trial) = (day(now), self.trial());
+        let at = trial.and_then(|game| of(game.level())).unwrap_or(week(now));
+        let left = |until: f64, long: f64| ((until - now) / long).ceil().max(1.) as u32;
+        let tomorrow = f64::from(today + 1) * DAY + HOUR;
+        Stands {
+            week: at,
+            days: left(ends(at) as f64, DAY),
+            best: self.weeks.get(&at).copied(),
+            open: trial.map(|_| self.days.range(..=today).next_back().map_or(0, |day| today - day)),
+            next: (trial.is_none() && self.has_tried(now)).then(|| left(tomorrow, 3_600.)),
+        }
+    }
+
     /// The try that has not ended, whether it has the screen or not.
     pub fn trial(&self) -> Option<&Match> {
         [&self.playing, &self.aside].into_iter().flatten().find(|game| game.is_try())
     }
 
+    /// Whether the try of today has begun.
+    pub fn has_tried(&self, now: f64) -> bool {
+        self.days.contains(&day(now))
+    }
+
     /// Whether a try can begin now: none is open, and none began today.
     pub fn can_try(&self, now: f64) -> bool {
-        self.given().contains(&"free") && self.trial().is_none() && !self.days.contains(&day(now))
+        self.given().contains(&"free") && self.trial().is_none() && !self.has_tried(now)
     }
 
     /// Begins the try of the day. The other match waits. False if there is none now.
@@ -77,8 +132,9 @@ impl Save {
 
     /// Ends the try that has the screen, won or not. After it there is no match on the screen.
     pub fn end_try(&mut self, now: f64) -> Option<Tried> {
+        self.playing.as_ref().filter(|game| game.is_try())?;
         self.note();
-        let game = self.playing.take_if(|game| game.is_try())?;
+        let game = self.playing.take()?;
         let at = of(game.level())?;
         let score = game.is_won().then(|| {
             self.note_win(&game);
@@ -100,6 +156,8 @@ mod tests {
 
     use super::*;
     use crate::match_::PLAYER;
+    use crate::place::Go;
+    use crate::{Game, Input, Key, Player, Service, speak};
 
     /// Sunday, 2027-03-07, 07:00 UTC.
     const SUN: f64 = 1_804_402_800.;
@@ -207,7 +265,7 @@ mod tests {
         let mut save = read("");
         save.begin_try(SUN);
         let mut game = save.playing.unwrap();
-        let (free, _) = weeks().nth(week(SUN) as usize % 156).unwrap();
+        let (free, _) = weeks().nth(week(SUN) as usize % weeks().count()).unwrap();
         let mut other = Match::start(&free.level());
         assert_eq!(start(&free.level(), game.state().random.0), *game.state(), "the same land");
         for _ in 0..6 {
@@ -236,5 +294,158 @@ mod tests {
             end(&mut save, None, SUN);
             assert_eq!(again(&save).aside.unwrap().state(), &kept);
         }
+    }
+
+    fn settle(game: &mut Game) {
+        (0..40).for_each(|_| drop(game.frame(0.1)));
+    }
+
+    fn names(game: &Game) -> Vec<String> {
+        game.controls().into_iter().map(|control| control.name).collect()
+    }
+
+    fn tap(game: &mut Game, name: &str) {
+        let at = names(game).iter().position(|one| one == name);
+        game.input(Input::Control(at.unwrap_or_else(|| panic!("no {name} in {:?}", names(game)))));
+        settle(game);
+    }
+
+    /// The stolen base is won and another match was left. The shell shows the weekly planet.
+    fn shown(now: f64) -> Game {
+        speak("en");
+        let other = "best 49 90\nmap 2\nrules 12\nmatch 34 hard found rank2\nend\n.\n";
+        let mut game = Game::new(Some(other));
+        game.time(now);
+        settle(&mut game);
+        game.week();
+        settle(&mut game);
+        game
+    }
+
+    fn start_again(game: &Game, now: f64) -> Game {
+        let mut game = Game::new(Some(&game.shared.save.to_string()));
+        game.time(now);
+        settle(&mut game);
+        game
+    }
+
+    /// The try on the screen ends with the next picture.
+    fn finish(game: &mut Game, winner: Side) {
+        let mut level = weekly(of(game.shared.save.trial().unwrap().level()).unwrap());
+        level.first.winner = Some(winner);
+        game.shared.save.playing = Some(Match::start(&level));
+        game.input(Input::Still(true));
+        settle(game);
+    }
+
+    #[test]
+    fn the_shell_leads_to_it_and_no_match_is_lost_and_none_begins() {
+        let mut game = shown(SUN);
+        assert!(
+            game.said().starts_with("Weekly planet, open\nThe same planet for everybody"),
+            "{}",
+            game.said()
+        );
+        let save = &game.shared.save;
+        assert!(save.trial().is_none() && save.days.is_empty());
+        let left = save.left().unwrap();
+        assert_eq!((left.level(), left.kept().is_empty()), (34, false));
+        // Closed, it says how it opens.
+        let mut closed = Game::new(Some("best 31 90\n"));
+        closed.week();
+        settle(&mut closed);
+        assert!(closed.said().contains("Win The stolen base first."), "{}", closed.said());
+        tap(&mut game, "Back");
+        assert!(names(&game).iter().any(|name| name == "Weekly planet, open"));
+    }
+
+    #[test]
+    fn a_try_that_was_left_goes_on_and_so_does_the_other_match() {
+        let mut game = shown(SUN);
+        tap(&mut game, "Play");
+        assert_eq!(game.shared.save.trial().unwrap().kept().len(), 0);
+        game.input(Input::Key(Key::End));
+        settle(&mut game);
+        // Closed in it, it goes on at once.
+        let mut game = start_again(&game, SUN + DAY);
+        tap(&mut game, "Pause");
+        assert_eq!(names(&game), ["Settings", "Guide", "Give up", "Map", "Play"]);
+        tap(&mut game, "Map");
+        assert!(game.said().contains("Yesterday's try is still open."), "{}", game.said());
+        assert_eq!(names(&game)[..3], ["Play", "Give up", "Back"]);
+        let mut game = start_again(&game, SUN + DAY);
+        assert!(game.shared.save.playing.as_ref().unwrap().is_try());
+        assert!(!game.shared.save.trial().unwrap().kept().is_empty());
+        // The other one, from the map.
+        game.lead(Go::Left);
+        settle(&mut game);
+        let playing = game.shared.save.playing.as_ref().unwrap();
+        assert_eq!((playing.level(), game.shared.save.trial().is_some()), (34, true));
+    }
+
+    #[test]
+    fn who_gives_up_is_asked_once_and_has_lost() {
+        let mut game = shown(SUN);
+        tap(&mut game, "Play");
+        tap(&mut game, "Pause");
+        tap(&mut game, "Give up");
+        assert!(game.said().contains("It counts as lost. The next one is tomorrow."), "{}", game.said());
+        tap(&mut game, "Back");
+        tap(&mut game, "Give up");
+        drop(game.asks());
+        tap(&mut game, "Give up");
+        assert_eq!((game.asks().as_deref(), game.asks()), (Some("week 0 1805007600"), None));
+        assert!(
+            game.said().contains("Your best: 0\nNext try in 24 hours. Ends in 7 days."),
+            "{}",
+            game.said()
+        );
+        assert!(!names(&game).contains(&"Play".into()));
+        assert_eq!(game.shared.save.left().unwrap().level(), 34);
+        game.time(SUN + DAY);
+        settle(&mut game);
+        assert_eq!(names(&game)[0], "Play");
+    }
+
+    #[test]
+    fn its_receipt_hands_it_out_once_and_has_no_way_to_play_it_again() {
+        for (winner, score) in [(PLAYER, 150), (Side::Blue, 0)] {
+            let mut game = shown(SUN);
+            tap(&mut game, "Play");
+            drop(game.asks());
+            finish(&mut game, winner);
+            let told = format!("week {score} 1805007600");
+            assert_eq!((game.asks(), game.asks()), (Some(told), None));
+            assert_eq!(names(&game), ["Map"]);
+            assert!(game.said().contains("The next try is tomorrow."), "{}", game.said());
+            game.input(Input::Service(Some((Service::PlayGames, Player::Own))));
+            tap(&mut game, "Map");
+            assert!(game.said().contains(&format!("Your best: {score}")), "{}", game.said());
+            tap(&mut game, "Leaderboards");
+            assert_eq!(game.asks().as_deref(), Some("on\nleaderboard-week"));
+            let mut game = start_again(&game, SUN);
+            assert!(!game.asks().unwrap().contains("week"));
+        }
+    }
+
+    #[test]
+    fn with_its_week_an_open_try_ends() {
+        let next = SUN + 7. * DAY;
+        let mut game = shown(SUN + 6. * DAY);
+        tap(&mut game, "Play");
+        // Opened again after it.
+        let mut late = start_again(&game, next);
+        assert!(late.shared.save.trial().is_none() && late.asks().as_deref() == Some("never"));
+        assert_eq!(late.shared.save.left().unwrap().level(), 34);
+        assert!(names(&late).contains(&"Play".into()), "the new planet is there: {}", late.said());
+        // The app stayed open.
+        drop(game.asks());
+        game.time(next);
+        settle(&mut game);
+        assert!(game.shared.save.trial().is_some(), "who plays is not stopped");
+        finish(&mut game, PLAYER);
+        assert_eq!(game.asks(), None);
+        assert!(game.said().contains("This try does not count."), "{}", game.said());
+        assert!(game.shared.save.weeks.is_empty());
     }
 }

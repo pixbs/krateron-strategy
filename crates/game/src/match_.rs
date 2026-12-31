@@ -334,8 +334,7 @@ impl Match {
         &self.tally
     }
 
-    /// As if the player had played so many turns.
-    #[cfg(test)]
+    /// As if the player had played so many turns: for scenes and tests.
     pub(crate) fn set_turns(&mut self, turns: u32) {
         self.tally.turns = turns;
     }

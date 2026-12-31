@@ -307,6 +307,19 @@ impl Save {
         self.playing = Some(game);
     }
 
+    /// Gives the screen to the try, or to the other match. False, and nothing changes: there is none.
+    pub(crate) fn bring(&mut self, is_try: bool) -> bool {
+        if let Some(game) = self.aside.take_if(|game| game.is_try() == is_try) {
+            self.put(game);
+        }
+        self.playing.as_ref().is_some_and(|game| game.is_try() == is_try)
+    }
+
+    /// The match that was left and is no try, whether it has the screen or not.
+    pub(crate) fn left(&self) -> Option<&Match> {
+        [&self.playing, &self.aside].into_iter().flatten().find(|game| !game.is_try())
+    }
+
     /// How a level looks that is no planet of the map, to this player.
     pub(crate) fn free_scenery(&self, level: &Level) -> Scenery {
         Scenery { home: self.home, ..scenery(level).with(self.look) }

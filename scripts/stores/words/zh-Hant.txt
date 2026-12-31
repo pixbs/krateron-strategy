@@ -59,15 +59,15 @@ rivals3.text: 在自由模式裡戰勝三個對手
 sharp3.name: 棋逢對手
 sharp3.text: 在自由模式裡以智力3獲勝
 week1.name: 就在本週
-week1.text: 攻下本週星球
+week1.text: 攻下每週星球
 week5.name: 常客
-week5.text: 累計5個星期攻下本週星球
+week5.text: 累計5個星期攻下每週星球
 
 board.score.name: 分數
 board.score.text: 所有星球的最高分加總，普通和困難都算
-board.week.name: 本週星球
+board.week.name: 每週星球
 board.week.text: 你本週最好的一次。回合越少，損失越少，分數越高
-challenge.week.name: 本週星球
+challenge.week.name: 每週星球
 challenge.week.text: 你們玩的是同一顆星球。誰的分數更高？
-activity.week.name: 本週星球
+activity.week.name: 每週星球
 activity.week.text: 大家同玩一顆星球，到星期日為止

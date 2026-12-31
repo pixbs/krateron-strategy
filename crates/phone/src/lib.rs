@@ -118,6 +118,11 @@ fn time(seconds: f64) {
     with(|shell| shell.game.time(seconds));
 }
 
+/// Shows the weekly planet: `Game::week`.
+fn week() {
+    with(|shell| shell.game.week());
+}
+
 /// What can be pressed, one a line: `Control::line`.
 fn controls() -> String {
     with(|shell| shell.game.controls().iter().map(game::Control::line).collect::<Vec<_>>().join("\n"))

@@ -65,12 +65,16 @@ object Game {
     /** What to do with it, one a line, after the start and after each frame. Empty: nothing, as always in a scene. First how
      *  the switch stands: `never` before the first tap, `on` or `off`, and again when it changes. Only `on` lets the app
      *  connect. `anew`: the game was started anew, what the app keeps about the player goes. `achievements` and
-     *  `leaderboards`: open them. */
+     *  `leaderboards`: open them, `leaderboard-week`: that of the weekly planet. `week 114 1804402800`: a try on it has
+     *  ended, its score, and the second since 1970 in which that stops counting. It comes once, whatever the switch says. */
     external fun asks(): ByteBuffer
 
     /** All that was achieved, after each frame, or it is lost. One a line with how far it is, `planets21 14`, then
      *  `score 1312`. Sent twice it changes nothing. Empty: nothing new. */
     external fun achieved(): ByteBuffer
+
+    /** Shows the weekly planet, wherever the game is: somebody came from outside for it. A match waits, none begins. */
+    external fun week()
 
     /** What can be pressed, one a line: left, top, width, height, 0 off, 1 on or 2 a link, the language of the name, name.
      *  [control] presses the one in this line. */

@@ -99,6 +99,8 @@ key.settings: Settings
 key.guide: Guide
 key.again: Again
 key.map: Map
+# In the pause of a try on the weekly planet, in the place of Again, and beside its star: it is lost then. Room: 59 pixels, 2 rows.
+key.give-up: Give up
 # On the pause of the map, on a phone. They open the lists that the phone itself keeps: what the player has achieved, and
 # who has the most points. As Apple and Google call them in your language. Room: 110 pixels.
 key.achievements: Achievements
@@ -487,6 +489,44 @@ map.win-of: Win {needs} of {all}
 # Over what a planet gives: it is won, or not yet. Room: 58 pixels.
 map.you-have: You have
 map.you-get: You get
+
+# THE WEEKLY PLANET: one planet, the same for everybody, a new one every Sunday. One try a day, the best score of the week
+# counts. Its name, below its sun on the map and big on its screen, as the stores say it: scripts/stores/words, `board.week.name`.
+# Room: 118 pixels.
+week.name: Weekly planet
+# Below its name on the map: so long it can be played. Room: 74 pixels, 2 rows.
+week.left days=one: {days} day left
+week.left: {days} days left
+# Its screen, on the night. First the best score of this week, or as long as there is none what the planet is. Room: 200 pixels, 2 rows.
+week.best: Your best: {score}
+week.new: The same planet for everybody
+# Below it, one or two of these. A day begins at 07:00 UTC: tomorrow is after that.
+week.a-day: One try a day.
+week.ends days=one: Ends in {days} day.
+week.ends: Ends in {days} days.
+week.next hours=one: Next try in {hours} hour.
+week.next: Next try in {hours} hours.
+# A try that was left before its end: it goes first. {ago}: it began today, 0, or yesterday, 1, or earlier.
+week.open ago=0: Today's try is still open.
+week.open ago=1: Yesterday's try is still open.
+week.open: Your last try is still open.
+# The question when it is given up: a name, then what happens. {now}: 1 if the next try can begin at once.
+# Room: 172 pixels, 2 rows.
+week.give-up: Give up this try?
+# Room: 172 pixels, 4 rows.
+week.give-up-text: It counts as lost. The next one is tomorrow.
+week.give-up-text now=1: It counts as lost. The next one can begin at once.
+# On the receipt of a try. The first row is big, as `end.name`. {planet}: `week.name`.
+week.lost: {planet}|is lost
+# The best score of the week, a number at the right. Room: 150 pixels.
+week.best-of: Best of the week
+# {now}: 1 if the next try can begin at once.
+week.again: The next try is tomorrow.
+week.again now=1: The next try can begin at once.
+# In place of the best score, when a new week had begun before the end.
+week.over: Its week was over before the end. This try does not count.
+# On the receipt of the planet that opens it, below its name. That receipt is long: one row. Room: 184 pixels.
+week.opens: New every Sunday, for all.
 
 # THE STORE: coins buy another look for the player's own side, nothing else. The title of that screen, what the coins on
 # the map lead to, and the star of its pause. One word. Room: 92 pixels.

@@ -34,6 +34,8 @@ enum Step {
     Sure,
     /// The only one before all talks come anew.
     Talks,
+    /// The only one before a try on the weekly planet is given up. True: the next one can begin at once.
+    GiveUp(bool),
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -124,12 +126,19 @@ impl Page {
         Self { step: Step::Talks, ..Self::default() }
     }
 
+    pub fn give_up(shared: &Shared) -> Self {
+        Self { step: Step::GiveUp(!shared.save.has_tried(shared.now)), ..Self::default() }
+    }
+
     fn plan(&self, zones: &Zones) -> Plan {
         let (name, words) = match self.step {
             Step::First => (word!("anew.name"), self.gone.words()),
             Step::Hold => (word!("anew.hold"), word!("anew.then").into()),
             Step::Sure => (word!("anew.sure"), word!("anew.then").into()),
             Step::Talks => (word!("talks.name"), word!("talks.then").into()),
+            Step::GiveUp(at_once) => {
+                (word!("week.give-up"), word!("week.give-up-text", now = u32::from(at_once)))
+            }
         };
         // Yes stands where the first key beside the star stands, Hold where the second one does.
         let main = places(zones, Main::Outside(3), Row::None, &Told::default()).main;
@@ -150,6 +159,15 @@ impl Page {
         Plan { told: [name.into(), words], plate, keys }
     }
 
+    fn name(&self, item: Item) -> &'static str {
+        match item {
+            Item::Yes if matches!(self.step, Step::GiveUp(_)) => word!("key.give-up"),
+            Item::Yes => word!("key.yes"),
+            Item::Hold => word!("anew.hold"),
+            Item::Back => word!("key.back"),
+        }
+    }
+
     fn turn(&mut self, step: Step) {
         *self = Self { gone: std::mem::take(&mut self.gone), step, time: self.time, ..Self::default() };
     }
@@ -162,6 +180,10 @@ impl Page {
                 shared.save.unhear();
                 shared.output.save = Some(shared.save.to_string());
                 self.go = Some(Go::Back);
+            }
+            (Item::Yes, Step::GiveUp(_)) => {
+                shared.end_try();
+                self.go = Some(Go::Week);
             }
             (Item::Yes, _) => return self.start(shared),
             (Item::Hold, _) => return,
@@ -198,8 +220,14 @@ impl Page {
             };
             let key = |sign, word| Cap { sign, word, touch, room: ALONE, ..Cap::default() };
             match item {
-                Item::Yes => key(if self.step == Step::Talks { "anew" } else { "again" }, word!("key.yes"))
-                    .appear(picture, place, self.ms),
+                Item::Yes => {
+                    let sign = match self.step {
+                        Step::Talks => "anew",
+                        Step::GiveUp(_) => "close",
+                        _ => "again",
+                    };
+                    key(sign, self.name(item)).appear(picture, place, self.ms);
+                }
                 Item::Hold => {
                     let key = key("again", word!("key.hold"));
                     key.appear(picture, place, self.ms);
@@ -215,8 +243,8 @@ impl Page {
                 }
                 Item::Back => {
                     // It stays from step to step.
-                    let ms =
-                        if matches!(self.step, Step::First | Step::Talks) { self.ms } else { f64::INFINITY };
+                    let is_next = matches!(self.step, Step::Hold | Step::Sure);
+                    let ms = if is_next { f64::INFINITY } else { self.ms };
                     let ground = Cap { form: Form::Star, state: State::Next, ..key("", word!("key.back")) };
                     let beat = if shared.still { 0. } else { self.time * 1000. };
                     Cap { ms: beat, ..ground }.appear(picture, place, ms);
@@ -316,7 +344,7 @@ impl Place for Page {
 
     fn controls(&self, shared: &Shared) -> Vec<Control> {
         let keys = self.plan(&Zones::new(&shared.screen)).keys.into_iter();
-        keys.map(|(item, place)| Control { name: name(item).into(), place, on: true }).collect()
+        keys.map(|(item, place)| Control { name: self.name(item).into(), place, on: true }).collect()
     }
 
     fn goes_back(&self) -> bool {
@@ -325,15 +353,7 @@ impl Place for Page {
 
     fn said(&self, shared: &Shared) -> Vec<String> {
         let [asked, words] = self.plan(&Zones::new(&shared.screen)).told;
-        vec![self.over.map_or("", name).into(), asked, words]
-    }
-}
-
-fn name(item: Item) -> &'static str {
-    match item {
-        Item::Yes => word!("key.yes"),
-        Item::Hold => word!("anew.hold"),
-        Item::Back => word!("key.back"),
+        vec![self.over.map_or("", |item| self.name(item)).into(), asked, words]
     }
 }
 
@@ -362,6 +382,7 @@ pub(crate) const SCENES: &[Scene] = &[
     ("anew-held", || shown(Step::Hold, Some(HOLD / 2.))),
     ("anew-sure", || shown(Step::Sure, None)),
     ("talks-anew", || shown(Step::Talks, None)),
+    ("week-give-up", || shown(Step::GiveUp(false), None)),
 ];
 
 #[cfg(test)]
