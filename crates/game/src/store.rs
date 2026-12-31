@@ -158,8 +158,9 @@ fn shelves(wares: &'static [Ware]) -> Vec<Shelf> {
     all
 }
 
-fn galaxy(id: &str) -> &'static str {
-    galaxies().iter().find(|galaxy| galaxy.id == id).map_or("", story::galaxy)
+/// Its name. What is none is one: `INVENTED`.
+fn galaxy(id: &'static str) -> &'static str {
+    galaxies().iter().find(|galaxy| galaxy.id == id).map_or(id, story::galaxy)
 }
 
 /// What can be tapped.
@@ -913,6 +914,9 @@ impl Place for Store {
 }
 
 /// A scene: this race is chosen, or something it has. `won`: so many planets, all of them hard.
+/// The names of the races behind Granite, in scenes only.
+const INVENTED: [&str; 7] = ["Marble", "Slate", "Chalk", "Gneiss", "Jasper", "Pumice", "Schist"];
+
 fn shown(
     wares: &'static [Ware],
     won: usize,
@@ -920,7 +924,10 @@ fn shown(
     change: fn(&mut Save),
 ) -> Box<dyn Place> {
     let race = race.unwrap_or(0);
-    let store = Store { race, inside: thing.is_some(), thing: thing.unwrap_or(0), ..Store::of(wares) };
+    let mut store = Store { race, inside: thing.is_some(), thing: thing.unwrap_or(0), ..Store::of(wares) };
+    for (shelf, name) in store.shelves.iter_mut().skip(galaxies().len()).zip(INVENTED) {
+        shelf.galaxy = name;
+    }
     with(Box::new(store), move |save| {
         *save = crate::map::shown(won, won).save;
         change(save);
