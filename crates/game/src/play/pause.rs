@@ -109,6 +109,8 @@ pub(crate) struct Pause {
     tries: bool,
     /// What `Shared::joined` says, on the map.
     joined: Option<(Service, Joined)>,
+    /// The words before the first tap have no room here: a question says them.
+    asks: bool,
     /// Milliseconds since it was opened.
     ms: f64,
     /// The finger that is down, its key, and whether it is still there.
@@ -154,17 +156,27 @@ impl Pause {
     pub fn know(&mut self, shared: &Shared) {
         self.joined = shared.joined().filter(|_| self.map && !self.store);
         self.tries = !self.map && shared.save.playing.as_ref().is_some_and(Match::is_try);
+        self.fit(&Zones::new(&shared.screen));
+    }
+
+    fn fit(&mut self, zones: &Zones) {
+        self.asks = false;
+        if self.joined.is_some_and(|(_, joined)| joined == Joined::No) {
+            let [_, y, _, high] = self.laid(zones, &Told::default()).plate;
+            self.asks = y < zones.top || y + high > zones.height;
+        }
     }
 
     /// What has a key, as Tab goes through them.
     fn items(&self) -> impl Iterator<Item = Item> + use<> {
-        let (map, tries, joined) = (self.map, self.tries, self.joined.map(|(_, joined)| joined));
+        let (map, tries, asks) = (self.map, self.tries, self.asks);
+        let joined = self.joined.map(|(_, joined)| joined);
         Item::ALL.into_iter().filter(move |item| match item {
             Item::Map => !map,
             Item::Again => !map && !tries,
             Item::GiveUp => tries,
             Item::Achievements | Item::Leaderboards => joined.is_some(),
-            Item::Privacy => joined == Some(Joined::No),
+            Item::Privacy => joined == Some(Joined::No) && !asks,
             _ => true,
         })
     }
@@ -201,6 +213,7 @@ impl Pause {
     fn news(&self) -> Option<(&'static str, String)> {
         match self.joined? {
             (_, Joined::Yes) => None,
+            (_, Joined::No) if self.asks => None,
             (service, Joined::No) => {
                 let words = [word!("service.tap"), &service.tells()].join("|");
                 Some((word!("service.new"), words))
@@ -402,7 +415,11 @@ impl Pause {
             Item::Settings => return Paused::Go(Go::Settings),
             Item::Guide => return Paused::Go(Go::Guide(None)),
             Item::Achievements | Item::Leaderboards => {
-                shared.open(if item == Item::Achievements { "achievements" } else { "leaderboards" });
+                let what = if item == Item::Achievements { "achievements" } else { "leaderboards" };
+                if self.asks {
+                    return Paused::Go(Go::Connect(Some(what)));
+                }
+                shared.open(what);
                 return Paused::Held;
             }
             Item::Privacy => {
@@ -591,7 +608,8 @@ mod tests {
                 (1440, 420, 1.0),
             ] {
                 let zones = Zones::new(&Screen { width, height, density, covered: [0.0; 4] });
-                for pause in pauses() {
+                for mut pause in pauses() {
+                    pause.fit(&zones);
                     let map = pause.map;
                     let Laid { mut keys, .. } = pause.laid(&zones, &Told::default());
                     let name =
@@ -678,11 +696,8 @@ mod tests {
             ] {
                 let screen = Screen { width, height, density, covered: [0.0, 0.0, 21.0, 0.0] };
                 let zones = Zones::new(&screen);
-                for pause in pauses() {
-                    // Words a third longer than ours before the first tap are too many for the smallest window.
-                    if width == 400 && crate::words::spoken() == "long" && pause.covers(&zones) {
-                        continue;
-                    }
+                for mut pause in pauses() {
+                    pause.fit(&zones);
                     let Laid { keys, plate, head } = pause
                         .laid(&zones, &Told { name: "The outer wall", words: &words, ..Told::default() });
                     assert_eq!(keys.len(), pause.items().count());

@@ -781,6 +781,16 @@ mod tests {
         let mut game = paused("best 31 90\n", Player::Nobody);
         drop(game.asks());
         read(&mut game, "Apple");
+        // Where the plate has no room the keys ask.
+        let screen = game.shared.screen;
+        game.input(Input::Screen(Screen { width: 1170, height: 1490, density: 2.0, covered: [0.0; 4] }));
+        settle(&mut game);
+        assert!(!game.said().contains("Apple"));
+        tap(&mut game, "Achievements");
+        read(&mut game, "Apple");
+        tap(&mut game, "Back");
+        game.input(Input::Screen(screen));
+        settle(&mut game);
         // The switch asks too, each time.
         tap(&mut game, "Settings");
         tap(&mut game, "Game Center off");
