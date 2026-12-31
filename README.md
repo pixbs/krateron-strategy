@@ -2,7 +2,7 @@
 
 ![A small planet of ice between two bases, the keys below it](docs/interface/turn-desktop.png)
 
-Turn-based strategy on a small planet of ice and basalt. Claim land, lay panels for energy, drill for ore, raise your units and take the other bases. For the web, iOS and Android. No server, no account, no tracking: [privacy](https://krateron.com/privacy).
+Turn-based strategy on a small planet of ice and basalt. Claim land, lay panels for energy, drill for ore, raise your units and take the other bases. For the web, iOS and Android. No server and no account of ours, no tracking: [privacy](https://krateron.com/privacy). Achievements, leaderboards and one progress on all devices lie with Game Center, iCloud and Play Games, in the player's own account there. The web game and the Android app from GitHub use none of them.
 
 ## How to play
 

@@ -1,6 +1,6 @@
 # Krateron: rules for coding agents
 
-Turn-based strategy on a small planet of ice and basalt, for web, iOS and Android. Written in Rust. The whole game, planet and interface, is one small picture in twelve colours that Rust draws by itself. A thin shell for each platform shows it enlarged and hands touches in. No server, no accounts, no tracking.
+Turn-based strategy on a small planet of ice and basalt, for web, iOS and Android. Written in Rust. The whole game, planet and interface, is one small picture in twelve colours that Rust draws by itself. A thin shell for each platform shows it enlarged and hands touches in. No server and no accounts of ours, no tracking. Game Center, iCloud and Play Games are the player's own. The web game and the app from GitHub use none of them.
 
 ## Enforced, not asked
 
@@ -54,6 +54,8 @@ Nobody answers questions during the build. A step that is refused is not worked 
 | The look of the pictures of the achievements, how to add one | `art/source/achievements/README.md` |
 | Every word a player sees or hears, one file for each language | `docs/words.md`, `crates/game/words` |
 | Who says what, and why a planet is fought for | `docs/story.md` |
+| What goes to Apple and Google, and what their forms were told | `docs/app-store.md`, `docs/google-play.md` |
+| How achievements and leaderboards get into the stores | `docs/achievements.md`, `scripts/stores` |
 | How the planet is drawn, what is hard | `docs/engine.md` |
 
 Where text and picture disagree, the picture wins.
@@ -69,7 +71,7 @@ Where text and picture disagree, the picture wins.
 | `music` | Makes the songs from lists of notes, which `art/source/music/notes.py` writes down | nothing |
 | `game` | Screens, one match, saving. The only place where all meet | all above but `music` |
 | `web` | The border to the web page in `shell/web` | game, music |
-| `x` | The commands below | game, music |
+| `x` | The commands below | game, kit, music, rivals, rules |
 
 - `art`: style guide, pictures, Blender sources, the code that makes the music (`art/source/music`), the first planet in JavaScript. Never needed to build or check the game.
 - Every screen in every state has a name in `crates/game/src/scenes.rs`. A new state gets one. `cargo x look <name>` and `?scene=<name>` on a preview show it.
@@ -84,6 +86,8 @@ Where text and picture disagree, the picture wins.
 | `cargo x look all` | every scene |
 | `cargo x words [language]` | what is missing or wrong in a language, each with its line. No word: one line for each language |
 | `cargo x play <galaxy\|planet>` | bots play it, normal and hard: what passes, what fails and by how much, `par`. Under a minute on 3 threads; `THREADS=8` before it for more. A number behind it: so many matches, however long. No word: all planets whose file says `checked` |
+| `cargo x play weeks` | the same for the 156 weekly planets, `crates/rules/levels/weeks.txt` |
+| `cargo x pictures` | the pictures of the achievements and leaderboards for the stores, in `.look/stores` |
 | `cargo x tap <planet> [hard] "x,y ..."` | plays by hand: the picture after these taps and a log of them, in `.look` |
 | `cargo x song <name>` | a song of the game as a file in `.look`, and how long it took. `art/source/music/compare.py` holds it against the approved one |
 | `cargo x pictures` | the pictures of the achievements, the leaderboards and the week for the stores, in `.look/stores`. How they look: `art/source/achievements/README.md` |
@@ -111,4 +115,4 @@ Where text and picture disagree, the picture wins.
 
 ## Smallest diff that passes
 
-Only what the issue lists. No function without a caller. A comment is one sentence that says why. No new dependency: what the game needs is small enough to write. No `unsafe` outside the borders to the platforms.
+Only what the issue lists. No function without a caller. A comment is one sentence that says why. No new dependency: what the game needs is small enough to write. One exception: `play-services-games-v2`, Google's library for Play Games, only in the bundle for Google Play. No `unsafe` outside the borders to the platforms.

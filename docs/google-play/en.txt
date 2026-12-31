@@ -9,7 +9,9 @@ Your squads step onto new tiles, and the tiles are yours. Land and panels give e
 - Seven figures with something to say, from Ring, your guide, to a machine stuck in a loop.
 - Ten skills. A planet you win can give you one for good.
 - Free play: a new planet every time. Its number gives a friend the same one.
+- The weekly planet: the same for everybody, one try a day, a new one every Sunday.
+- 32 achievements, two leaderboards and one progress on all your devices, with Play Games.
 - Undo takes back everything in your turn.
 - A score for every planet, and a hard mode for those you know.
 
-No ads, no purchases, no account. It never goes online.
+No ads, no purchases, no account needed. It goes online only for Play Games, and only once you have tapped it.
