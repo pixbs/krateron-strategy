@@ -296,7 +296,7 @@ planet.43.start.1.lady: From this terrace one could see nothing at all. It was p
 planet.43.start.2.lady: Now one sees you.
 # Ring to the Lady, helpful and dry.
 planet.43.start.3.ring: You could turn the chairs around.
-planet.43.start.4.ring: They start larger than you. The mountain is your wall.
+planet.43.start.4.ring: They start larger than you. The spires in the middle stop nobody.
 # She almost says "beautiful". {bought}: what is said here can have the gender of the columns or of the base.
 planet.43.win.1.lady bought=1: In the evening light, your base is almost...
 planet.43.win.1.lady: In the evening light, your columns are almost...
