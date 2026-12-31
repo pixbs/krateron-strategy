@@ -244,7 +244,7 @@ planet.43.card: 아무것도 안 보여서 좋던 곳.|이제 우리가 보인�
 planet.43.start.1.lady: 이 테라스에서는 아무것도 보이지 않았어요. 완벽했지요.
 planet.43.start.2.lady: 이제는 여러분이 보이는군요.
 planet.43.start.3.ring: 의자를 돌려놓으시면 됩니다.
-planet.43.start.4.ring: 저쪽 땅이 처음부터 우리보다 넓어요. 산이 벽이 되어 줄 거예요.
+planet.43.start.4.ring: 저쪽 땅이 처음부터 우리보다 넓어요. 가운데 뾰족바위는 아무도 못 막아요.
 planet.43.win.1.lady: 저녁 빛을 받으니, 댁의 기둥도 거의...
 planet.43.win.1.lady bought=1: 저녁 빛을 받으니, 댁의 기지도 거의...
 planet.43.win.2.ring: 거의... 뭡니까?

@@ -124,19 +124,19 @@ settings.picture: 音と動き
 settings.words: ことば
 settings.about: 情報
 settings.game: ゲーム
-key.anew: データ~初期化
+key.anew: データ 初期化
 key.yes: はい
 key.hold: 長押し
-anew.name: 最初から始める？
+anew.name: データを初期化する？
 anew.gone: 完全に消える：{all}。
 anew.planets: 星{planets}個
 anew.coins: コイン{coins}枚
 anew.skills: スキル{skills}個
 anew.bought: ストアで買った物{things}個
-anew.match: {planet}の対戦
+anew.match: {planet}での試合
 anew.hold: 3秒間長押し
-anew.then: すべて最初の状態に戻る。取り消せない。
-anew.sure: 本当に最初から始める？
+anew.then: すべてが最初の状態に戻る。取り消せない。
+anew.sure: 本当に初期化する？
 language.name: 日本語
 language.system: システムの言語
 
@@ -316,7 +316,7 @@ skill.crossing: 水渡り
 skill.again: 再行動
 skill.drill: ドリル
 skill.harvest: 採石
-skill.deep-drill: 深層~ドリル
+skill.deep-drill: 深層 ドリル
 skill.tower: 塔
 skill.high-tower: 高い塔
 skill-text.rank-2: ユニットのランクを上げる。ランク1、ドリル、基地を取れる。

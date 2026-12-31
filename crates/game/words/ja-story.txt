@@ -243,7 +243,7 @@ planet.43.card: 何も見えないのが自慢だった。|今は、こちらが
 planet.43.start.1.lady: このテラスからは、何ひとつ見えませんでしたの。完璧でしたわ。
 planet.43.start.2.lady: 今は、あなた方が見えますの。
 planet.43.start.3.ring: 椅子の向きを変えてはいかがです。
-planet.43.start.4.ring: 向こうの土地は、はじめからこちらより広い。山がこちらの壁になる。
+planet.43.start.4.ring: 向こうの土地は、はじめからこちらより広い。真ん中のとがった岩は、誰も止めない。
 planet.43.win.1.lady: 夕方の光の中では、お宅の柱も、ほとんど……
 planet.43.win.1.lady bought=1: 夕方の光の中では、お宅の基地も、ほとんど……
 planet.43.win.2.ring: ほとんど、何です？

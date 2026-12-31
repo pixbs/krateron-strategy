@@ -568,21 +568,6 @@ nn..n....nn
 .n.nnnnnnnn
 ...........
 
-低 11 13
-...........
-..n.....nn.
-..n.nnnnn..
-.nn.nn.nn..
-.nn.nn.nn..
-nnn.nnnnnnn
-.nn.nn.nn..
-.nn.nn.nn..
-.nn.nn..n..
-.nn.nnn.n.n
-.nn......nn
-.nn.nnnn..n
-...........
-
 住 11 13
 ...........
 ..n...n....
@@ -3221,21 +3206,6 @@ nnnn.n.n..n
 nn.nnnnn..n
 nn...n..n.n
 n.nnnnnn.nn
-...........
-
-山 11 13
-...........
-.....nn....
-.....nn....
-.....nn....
-nn...nn..nn
-nn...nn..nn
-nn...nn..nn
-nn...nn..nn
-nn...nn..nn
-nn...nn..nn
-nn...nn..nn
-nnnnnnnnnnn
 ...........
 
 岩 11 13
@@ -9686,21 +9656,6 @@ n.n.nnnn.n.
 nnn......n.
 n........n.
 n......nnn.
-...........
-
-降 11 13
-...........
-nnn...n....
-n.n...nnnn.
-n.n.nn...n.
-n.n...nnn..
-nn.nnn...nn
-n.n....n...
-n.nnnnnnnnn
-n.n.nn.n...
-nnn.nn.n...
-n...nnnnnnn
-n......n...
 ...........
 
 除 11 13

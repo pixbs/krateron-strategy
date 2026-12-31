@@ -236,7 +236,7 @@ planet.43.card: 她就喜欢这里空空荡荡。|现在多了个你。
 planet.43.start.1.lady: 从前在这露台上望出去，什么都没有。完美。
 planet.43.start.2.lady: 现在倒好，一眼就看见您。
 planet.43.start.3.ring: 您可以把椅子转过去。
-planet.43.start.4.ring: 他们一开始地盘就比你大。那座山就是你的墙。
+planet.43.start.4.ring: 他们一开始地盘就比你大。中间的石林挡不住任何人。
 planet.43.win.1.lady bought=1: 在夕阳里，您的基地几乎……
 planet.43.win.1.lady: 在夕阳里，您的石柱几乎……
 planet.43.win.2.ring: 几乎什么？

@@ -236,7 +236,7 @@ planet.43.card: 她就喜歡這裡一片空曠。|現在，空曠裡多了個你
 planet.43.start.1.lady: 以前從這個露台看出去，什麼都沒有。完美。
 planet.43.start.2.lady: 現在，看得到您。
 planet.43.start.3.ring: 您可以把椅子轉過去。
-planet.43.start.4.ring: 他們一開始地盤就比你大。那座山就是你的牆。
+planet.43.start.4.ring: 他們一開始地盤就比你大。中間的石林擋不住任何人。
 planet.43.win.1.lady bought=1: 在夕陽下，您的基地幾乎……
 planet.43.win.1.lady: 在夕陽下，您的石柱幾乎……
 planet.43.win.2.ring: 幾乎什麼？

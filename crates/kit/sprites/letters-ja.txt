@@ -3883,21 +3883,6 @@ nnnnnnnnnnn
 nnn.....nnn
 ...........
 
-始 11 13
-...........
-.nn....n...
-.nn....n...
-nnnn..n..n.
-.n.n.n...n.
-.n.nnnnnn.n
-.n.n.......
-n..n.nnnnnn
-.n.n.nn..nn
-..n..nn..nn
-.n.n.nn..nn
-n....nnnnnn
-...........
-
 婦 11 13
 ...........
 .nn..nnnnn.
@@ -4181,21 +4166,6 @@ nn..n....n.
 n...nnnnnn.
 n...n....n.
 ....nnnnnn.
-...........
-
-山 11 13
-...........
-.....nn....
-.....nn....
-.....nn....
-nn...nn..nn
-nn...nn..nn
-nn...nn..nn
-nn...nn..nn
-nn...nn..nn
-nn...nn..nn
-nn...nn..nn
-nnnnnnnnnnn
 ...........
 
 岩 11 13

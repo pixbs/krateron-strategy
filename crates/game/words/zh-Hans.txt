@@ -68,7 +68,7 @@ key.back: 返回
 key.go-on: 继续
 key.next-line: 下一句
 key.next-planet: 下一颗
-key.easier: 降低~难度 +{ore}
+key.easier: 简单 +{ore}
 key.hard: 困难
 key.title: Krateron
 key.play: 开始

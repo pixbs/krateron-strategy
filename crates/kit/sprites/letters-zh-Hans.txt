@@ -748,6 +748,21 @@ nn...nn..nn
 .n..n....nn
 ...........
 
+任 11 13
+...........
+..n.....nn.
+..n.nnnnn..
+.n.....nn..
+.n.....nn..
+nn.....nn..
+.n.nnnnnnnn
+.n.....nn..
+.n.....nn..
+.n.....nn..
+.n.....nn..
+.n..nnnnnn.
+...........
+
 份 11 13
 ...........
 ..n..n..n..
@@ -853,21 +868,6 @@ nn..n....nn
 .n.nnnnnnnn
 ...........
 
-低 11 13
-...........
-..n.....nn.
-..n.nnnnn..
-.nn.n..nn..
-.nn.n..nn..
-nnn.n..nn..
-.nn.nnnnnnn
-.nn.n..nn..
-.nn.n...n..
-.nn.n...n.n
-.nn.n.n..nn
-.nn.nn.n..n
-...........
-
 住 11 13
 ...........
 ..n...n....
@@ -896,6 +896,21 @@ nn...nnn...
 .nn.nnnnn.n
 .n....n....
 .n....n....
+...........
+
+何 11 13
+...........
+..n.nnnnnnn
+..n......n.
+.nn......n.
+.nn.nnnn.n.
+nnn.nn.n.n.
+.nn.nn.n.n.
+.nn.nn.n.n.
+.nn.nnnn.n.
+.nn......n.
+.nn......n.
+.nn....nnn.
 ...........
 
 余 11 13
@@ -3611,21 +3626,6 @@ nn....n....
 nnnnnnnnnnn
 n.n...n.n.n
 n.n.nnnn.nn
-...........
-
-山 11 13
-...........
-.....nn....
-.....nn....
-.....nn....
-nn...nn..nn
-nn...nn..nn
-nn...nn..nn
-nn...nn..nn
-nn...nn..nn
-nn...nn..nn
-nn...nn..nn
-nnnnnnnnnnn
 ...........
 
 岗 11 13
@@ -9806,21 +9806,6 @@ n.n.nnnn.n.
 nnn......n.
 n........n.
 n......nnn.
-...........
-
-降 11 13
-...........
-nnn...n....
-n.n...nnnn.
-n.n.nn...n.
-n.n...nnn..
-nn.nnn...nn
-n.n....n...
-n.nnnnnnnnn
-n.n.nn.n...
-nnn.nn.n...
-n...nnnnnnn
-n......n...
 ...........
 
 除 11 13
