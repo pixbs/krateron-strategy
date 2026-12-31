@@ -78,6 +78,7 @@ final class Games {
                 kept = Kept()
                 owner = nil
                 far = [:]
+                asked = [:]
             case "achievements", "leaderboards", "leaderboard-week":
                 isTapped = true
                 opens = (String(line), .now)
