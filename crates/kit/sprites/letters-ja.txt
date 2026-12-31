@@ -4363,6 +4363,21 @@ n.....nn...
 ..nnnnnnnnn
 ...........
 
+己 11 13
+...........
+.nnnnnnnnnn
+.........nn
+.........nn
+.........nn
+.........nn
+.nnnnnnnnnn
+.nn........
+.nn........
+.nn......nn
+.nn......nn
+..nnnnnnnnn
+...........
+
 帰 11 13
 ...........
 ..n..nnnnn.
@@ -5396,6 +5411,21 @@ nnnnnnnnnnn
 .n.nn..n.n.
 nnn.n...n..
 ....n.nn.nn
+...........
+
+有 11 13
+...........
+....n......
+nnnnnnnnnnn
+...n.......
+..nn.......
+..nnnnnnnn.
+.nnn.....n.
+n.nnnnnnnn.
+..nn.....n.
+..nnnnnnnn.
+..nn.....n.
+..nn...nnn.
 ...........
 
 望 11 13

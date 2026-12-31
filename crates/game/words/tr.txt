@@ -414,7 +414,7 @@ week.is-open: Bir deneme sürüyor
 week.best: Bu haftaki rekorun: {score}
 week.last: Geçen haftaki rekorun: {score}
 week.new: Herkese aynı gezegen
-week.a-day: Günde tek deneme.
+week.a-day: Günde tek deneme. En iyi puan geçerli.
 week.ends days=one: {days} gün sonra bitiyor.
 week.ends: {days} gün sonra bitiyor.
 week.next hours=one: Yeni deneme {hours} saat sonra.
