@@ -68,7 +68,7 @@ fn main() -> ExitCode {
         ["song", name, ref rest @ ..] => song::run(name, rest),
         ["web"] => web::build(),
         ["serve", ref rest @ ..] => web::serve(rest.first().unwrap_or(&"8080")),
-        ["pictures", ref rest @ ..] => pictures::run(rest),
+        ["pictures"] => pictures::run(),
         ["scenes"] => {
             println!("{}", scenes().join("\n"));
             Ok(())

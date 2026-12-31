@@ -21,7 +21,7 @@ const HIGH: i32 = 270;
 const WEEK: (&str, Screen) =
     ("planet-3", Screen { width: 420, height: 240, density: 1.0, covered: [0.0; 4] });
 
-pub fn run(words: &[&str]) -> Outcome {
+pub fn run() -> Outcome {
     let text = fs::read_to_string(root().join(BADGES)).map_err(|why| format!("{BADGES}: {why}"))?;
     let stores = root().join(".look/stores");
     let mut count = 0;
@@ -33,12 +33,7 @@ pub fn run(words: &[&str]) -> Outcome {
         save(&stores.join("google"), id, &png::write(&badge, 8))?;
         count += 1;
     }
-    let space = space()?;
-    if words.first() == Some(&"ways") {
-        save(&stores.join("try"), "week-framed", &png::write(&framed(&space)?, 8))?;
-        save(&stores.join("try"), "week-space", &png::write(&cut(&space, middle(&space)), 8))?;
-    }
-    save(&stores.join("apple"), "week", &png::write(&framed(&space)?, 8))?;
+    save(&stores.join("apple"), "week", &png::write(&framed(&space()?)?, 8))?;
     println!(".look/stores: {count} for apple and for google, and week.png");
     Ok(())
 }
@@ -165,17 +160,6 @@ fn space() -> Result<Picture, String> {
     game.frame(0.0);
     game.frame(0.0);
     Ok(game.picture().clone())
-}
-
-/// The middle of the planet in space, with all that stands on it: of the columns and rows with much that is
-/// neither night nor shade. A star is one pixel, the lines of the orbits are shade.
-fn middle(space: &Picture) -> [i32; 2] {
-    let planet =
-        |x: i32, y: i32| space.at(x, y).is_some_and(|tone| tone != Tone::Night && tone != Tone::Shade);
-    let (wide, high) = (space.width as i32, space.height as i32);
-    let columns: Vec<i32> = (0..wide).filter(|x| (0..high).filter(|y| planet(*x, *y)).count() > 5).collect();
-    let rows: Vec<i32> = (0..high).filter(|y| (0..wide).filter(|x| planet(*x, *y)).count() > 5).collect();
-    [columns, rows].map(|found| (found.first().unwrap_or(&0) + found.last().unwrap_or(&0)) / 2)
 }
 
 /// A part of a picture as large as the picture of the week, around this middle.

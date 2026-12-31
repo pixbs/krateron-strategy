@@ -4,7 +4,7 @@
 
 ![all 32](look/sheet.png)
 
-`python -I badges.py` draws them: `look/badges/<id>.png`, 64 × 64, and the sheet. It needs Node for the characters. A store gets each one enlarged to 1024 or 512, pixel by pixel, never smoothed.
+`python -I badges.py` draws them: `look/badges/<id>.png`, 64 × 64, and the sheet. It needs Node for the characters. A store gets each one enlarged to 1024 or 512, pixel by pixel, never smoothed: "For the stores" below.
 
 ## The rule
 
@@ -71,6 +71,21 @@ What an achievement is, its id, points and words stand elsewhere: `docs/play.md`
 | `planets(spots)` | planets of the map, won | each spot: number of the planet, right, down |
 | `person(name, mood, yaw)` | a character, as near as its head stays whole | names and moods: `../characters/moods.mjs`. `yaw` 0: from the front. Left out: as in a talk |
 
+## For the stores
+
+`cargo x pictures` writes all of them into `.look/stores`, with the names and sizes of `docs/achievements.md`. It reads `look/badges.txt`, which `badges.py` writes: after a change `badges.py` runs first.
+
+| Picture | Shows | Size |
+|---|---|---|
+| the 32 | as above | Apple 1024: 16 screen pixels for one. Google 512: 8 for one |
+| `board.score` | three planets, as Twenty-one, and the key of the leaderboards at the lower right, the sign `podium` | as the 32 at Google. Apple shows only the middle of a leaderboard, 1024 × 624: there 9 for one, night around it |
+| `board.week` | one planet and the same key | as `board.score` |
+| `week` | the planet of level 3, near, as the game draws it, in the white hexagon with the turning arrow of the week. Around it the space of the map with its stars | 3840 × 2160 for Apple alone, 8 for one. Hexagon, lines and key three times those of the 32. All of it in the middle 2930 × 1534, which Apple always shows |
+
+- The two leaderboards stand in `BOARDS` of `badges.py`, a line as one of the 32, with the key `podium`.
+- `week` is put together in `crates/x/src/pictures.rs`, from two pictures the game draws: a planet alone, and space when Play is tapped on the map.
+- A leaderboard and the wide picture follow "The rule" and "Never" as the 32 do.
+
 ## Decided by the owner
 
 As of 2026-12-31. Not changed without the owner.
@@ -127,9 +142,9 @@ As of 2026-12-31. Not changed without the owner.
 
 | File | Holds |
 |---|---|
-| `badges.py` | the frame, the things, the check, the table of the 32 |
+| `badges.py` | the frame, the things, the check, the table of the 32 and of the two leaderboards |
 | `figure.mjs` | a character from its solid as rows of tones: `BIG=0.625 node figure.mjs hood mood=glad yaw=0` |
 | `map.png` | the look picture of the scene `map`, phone, of 2026-12-29, at the size of the game. The map of today draws another one: the 32 are approved, so this one stays |
 | `planet-1.png` to `planet-3.png` | planets cut out of `map.png` |
 | `planets.py` | cuts them again, the same to the pixel: `python -I planets.py`. Holds the middle of each planet |
-| `look/` | made |
+| `look/` | made. `look/badges.txt`: all 34 as letters of tones, for `cargo x pictures` |
