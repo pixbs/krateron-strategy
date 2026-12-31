@@ -153,48 +153,78 @@ jobs:
     timeout-minutes: 30
     permissions:
       actions: read
+      contents: read
     env:
       READY: ${{ secrets.ASC_KEY != '' && secrets.ASC_KEY_ID != '' && secrets.ASC_ISSUER_ID != '' && vars.APPLE_TEAM != '' }}
+      TEAM: ${{ vars.APPLE_TEAM }}
     steps:
       - name: No key
         if: env.READY != 'true'
         run: echo "::warning::Nothing goes to TestFlight without ASC_KEY, ASC_KEY_ID, ASC_ISSUER_ID and APPLE_TEAM"
 
-      - name: Fetch the archive
+      # TestFlight takes a build number once: testers may have this commit from a run by hand.
+      # It asks for the step that uploads by its name, "Upload".
+      - name: Is it there already
         if: env.READY == 'true'
+        id: there
         env:
           GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
+        run: |
+          there="$(for run in $(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/release.yml/runs?head_sha=$GITHUB_SHA" --jq '.workflow_runs[].id'); do
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/jobs?filter=all" --jq '.jobs[].steps[] | select(.name == "Upload" and .conclusion == "success") | .name'
+          done)"
+          [ -z "$there" ] || { echo "::notice::This commit is at TestFlight already"; exit 0; }
+          echo "send=true" >> "$GITHUB_OUTPUT"
+
+      - name: Check out
+        if: steps.there.outputs.send == 'true'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Fetch the archive
+        if: steps.there.outputs.send == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           gh run download "$GITHUB_RUN_ID" --name ios-archive
           tar -xf Krateron.xcarchive.tar
 
-      - name: Sign and upload
-        if: env.READY == 'true'
+      # Exported twice, to a file and to TestFlight, by the same command: an upload leaves no app to look at.
+      # Not altool: some report that it ends with 0 when an upload has failed. Not tried here.
+      - name: Sign and check
+        if: steps.there.outputs.send == 'true'
         env:
           KEY: ${{ secrets.ASC_KEY }}
           KEY_ID: ${{ secrets.ASC_KEY_ID }}
           ISSUER: ${{ secrets.ASC_ISSUER_ID }}
-          TEAM: ${{ vars.APPLE_TEAM }}
-          GH_TOKEN: ${{ github.token }}
         run: |
-          # TestFlight takes a build number once: testers may have this commit from a run by hand.
-          there="$(for run in $(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/release.yml/runs?head_sha=$GITHUB_SHA" --jq '.workflow_runs[].id'); do
-            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/jobs?filter=all" --jq '.jobs[].steps[] | select(.name == "Sign and upload" and .conclusion == "success") | .name'
-          done)"
-          [ -z "$there" ] || { echo "::notice::This commit is at TestFlight already"; exit 0; }
+          bash shell/ios/entitlements.sh sign Krateron.xcarchive/Products/Applications/Krateron.app Krateron.entitlements "$TEAM"
           printf '%s\n' "$KEY" > "$RUNNER_TEMP/key.p8"
           cat > options.plist <<END
           <?xml version="1.0" encoding="UTF-8"?>
           <plist version="1.0"><dict>
             <key>method</key><string>app-store-connect</string>
-            <key>destination</key><string>upload</string>
+            <key>destination</key><string>export</string>
             <key>signingStyle</key><string>automatic</string>
             <key>teamID</key><string>$TEAM</string>
             <key>manageAppVersionAndBuildNumber</key><false/>
           </dict></plist>
           END
           xcodebuild -exportArchive -archivePath Krateron.xcarchive -exportOptionsPlist options.plist -exportPath out \
+            -allowProvisioningUpdates -authenticationKeyPath "$RUNNER_TEMP/key.p8" \
+            -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER"
+          unzip -q out/*.ipa -d out
+          bash shell/ios/entitlements.sh check out/Payload/Krateron.app "$TEAM"
+
+      - name: Upload
+        if: steps.there.outputs.send == 'true'
+        env:
+          KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ISSUER: ${{ secrets.ASC_ISSUER_ID }}
+        run: |
+          plutil -replace destination -string upload options.plist
+          xcodebuild -exportArchive -archivePath Krateron.xcarchive -exportOptionsPlist options.plist -exportPath sent \
             -allowProvisioningUpdates -authenticationKeyPath "$RUNNER_TEMP/key.p8" \
             -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER"
 

@@ -49,6 +49,11 @@ targets:
           - UIInterfaceOrientationPortraitUpsideDown
           - UIInterfaceOrientationLandscapeLeft
           - UIInterfaceOrientationLandscapeRight
+    entitlements:
+      path: Krateron.entitlements # in the archive of phones.yml too: entitlements.sh puts them into the signature
+      properties:
+        com.apple.developer.game-center: true
+        com.apple.developer.ubiquity-kvstore-identifier: $(TeamIdentifierPrefix)$(CFBundleIdentifier) # iCloud
     settings:
       PRODUCT_BUNDLE_IDENTIFIER: co.dimm.krateron
       SWIFT_VERSION: 6.0
