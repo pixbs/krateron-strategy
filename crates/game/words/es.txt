@@ -74,7 +74,7 @@ key.go-on: Jugar
 key.next-line: Seguir
 key.next-planet: Siguiente
 key.again: Repetir
-key.easier: Fácil +{ore}
+key.easier: Más fácil +{ore}
 key.hard: Difícil
 key.language: Idioma
 key.guide: Guía
@@ -194,7 +194,7 @@ unit.tower-stops: Una torre la detiene.
 unit.eats: Come 2 de energía y 1 de mineral.
 unit.raising: El ascenso gasta su jugada.
 unit.raised: El ascenso gastó su jugada. Vuelve a actuar el próximo turno.
-unit.done: Ya terminó este turno.
+unit.done: Ya jugó este turno.
 
 buy.rank-2: Podrá tomar {what}.
 buy.rank-3: Podrá tomar {what}, y comerá 1 de mineral por turno.
@@ -226,10 +226,10 @@ taken.never thing=land: Nadie lo toma mientras la torre alta tenga energía.
 taken.never thing=drill: Nadie lo toma mientras la torre alta tenga energía.
 taken.never thing=panels: Nadie los toma mientras la torre alta tenga energía.
 taken.never thing=high-tower: Nadie la toma mientras tenga energía.
-yours.done: Las tuyas ya terminaron este turno.
-yours.done units=1: La tuya ya terminó este turno.
-yours.far: Las tuyas están demasiado lejos.
-yours.far units=1: La tuya está demasiado lejos.
+yours.done: Tus unidades ya jugaron este turno.
+yours.done units=1: Tu unidad ya jugó este turno.
+yours.far: Tus unidades están demasiado lejos.
+yours.far units=1: Tu unidad está demasiado lejos.
 
 water.name: Agua
 water.text: Por aquí no camina nadie.
@@ -244,7 +244,7 @@ land.tower: Una torre protege el terreno de al lado.
 base.gives-both: Da 1 de mineral y 1 de energía por turno.
 base.gives-ore: Da 1 de mineral por turno.
 base.seat: El corazón de tu territorio.
-base.units: De aquí salen las unidades.
+base.units: De aquí salen tus unidades.
 base.new-unit: Una unidad nueva en tu territorio aún puede moverse. Fuera de él, ya gastó su jugada.
 panels.text: Dan 2 de energía por turno.
 drill.text: Convierte 3 de energía en {ore} de mineral por turno.
@@ -417,7 +417,7 @@ end.name side=red: {planet}|te pertenece
 end.turns: Turnos
 end.units-lost: Unidades perdidas
 end.bases-lost: Bases perdidas
-end.turns-of: Turnos {turns}, bien: {par}
+end.turns-of: Turnos: {turns}. Lo bueno son {par}
 end.units-lost-of: Unidades perdidas {units}
 end.bases-lost-of: Bases perdidas {bases}
 end.score: Puntos
@@ -427,9 +427,9 @@ end.of-all: {now} de {all}
 end.opens: Se abre {galaxy}.
 end.open-more: Se abren {galaxies} galaxias
 end.open-names: {names}.
-end.more-turns: En {turns} turnos vale más.
-end.more-bases: Sin perder bases vale más.
-end.more-units: Sin perder unidades vale más.
+end.more-turns: En {turns} turnos vale más puntos.
+end.more-bases: Sin perder bases vale más puntos.
+end.more-units: Sin perder unidades vale más puntos.
 end.held: {side} mantuvieron {wanted} de {land} casillas durante {turns} turnos.
 end.held turns=1: {side} mantuvieron {wanted} de {land} casillas.
 end.last-base: Turno {turn}: un rango {rank} tomó tu última base.|No quedaba casilla libre para otra.

@@ -68,7 +68,7 @@ key.go-on: Spielen
 key.next-line: Weiter
 key.next-planet: Weiter
 key.again: Von vorn
-key.easier: Leicht +{ore}
+key.easier: Leichter +{ore}
 key.hard: Schwer
 key.language: Sprache
 key.guide: Hilfe
@@ -166,8 +166,8 @@ unit.takes: Nimmt {what}.
 unit.tower-stops: Kommt an keinem Turm vorbei.
 unit.eats: Frisst 2 Energie und 1 Erz.
 unit.raising: Befördern kostet den Zug.
-unit.raised: Frisch befördert. Zieht nächsten Zug wieder.
-unit.done: Fertig für diesen Zug.
+unit.raised: Wurde gerade befördert. Zieht im nächsten Zug wieder.
+unit.done: Hat in diesem Zug schon gezogen.
 
 buy.rank-2: Nimmt {what}.
 buy.rank-3: Nimmt {what} und frisst 1 Erz pro Zug.
@@ -177,18 +177,18 @@ buy.tower: Stoppt Rang 1 und 2, auf seinem Feld und daneben.
 buy.high-tower: Stock einen Turm auf. Mit Energie hält er alle auf.
 
 # No word for "it": that would be es, sie or ihn, by what stands there.
-taken.any: Dafür reicht jede Einheit.
+taken.any: Jede Einheit kann das nehmen.
 taken.any thing=base: Jede Einheit nimmt sie und ein Viertel vom Erz.
-taken.rank: Dafür reicht Rang {rank}.
-taken.rank thing=base: Rang {rank} nimmt sie und ein Viertel vom Erz.
-taken.only: Das schafft nur Rang {rank}.
-taken.only thing=base: Nur Rang {rank} nimmt sie und ein Viertel vom Erz.
-taken.none-here: Das schafft nur Rang {rank}. Du hast hier keinen.
-taken.never: Das schafft niemand, solange der Hochturm Energie hat.
-yours.done: Deine haben schon gezogen.
-yours.done units=1: Deine hat schon gezogen.
-yours.far: Deine sind zu weit weg.
-yours.far units=1: Deine ist zu weit weg.
+taken.rank: Ein Rang {rank} kann das nehmen.
+taken.rank thing=base: Ein Rang {rank} nimmt sie und ein Viertel vom Erz.
+taken.only: Das kann nur ein Rang {rank} nehmen.
+taken.only thing=base: Nur ein Rang {rank} nimmt sie und ein Viertel vom Erz.
+taken.none-here: Das kann nur ein Rang {rank} nehmen. Du hast hier keinen.
+taken.never: Niemand kann das nehmen, solange der Hochturm Energie hat.
+yours.done: Deine Einheiten haben schon gezogen.
+yours.done units=1: Deine Einheit hat schon gezogen.
+yours.far: Deine Einheiten sind zu weit weg.
+yours.far units=1: Deine Einheit ist zu weit weg.
 
 water.name: Wasser
 water.text: Hier geht niemand.
@@ -203,8 +203,8 @@ land.tower: Ein Turm bewacht das Land daneben.
 base.gives-both: Gibt 1 Erz und 1 Energie pro Zug.
 base.gives-ore: Gibt 1 Erz pro Zug.
 base.seat: Das Herz deines Landes.
-base.units: Von hier kommen Einheiten.
-base.new-unit: Eine neue Einheit zieht auf deinem Land noch, auf neuem Land erst nächsten Zug.
+base.units: Hier entstehen deine Einheiten.
+base.new-unit: Auf deinem Land kann eine neue Einheit sofort ziehen, auf neuem Land erst im nächsten Zug.
 panels.text: Geben 2 Energie pro Zug.
 drill.text: Macht aus 3 Energie {ore} Erz pro Zug.
 tower.text: Stoppt Rang 1 und 2, hier und daneben.
@@ -217,7 +217,7 @@ far.text: Eine Einheit geht durch dein Land, dann einen Schritt hinaus.
 guarded.name: Bewacht
 guarded.tower: Daneben steht ein Turm.
 guarded.high-tower: Daneben steht ein Hochturm.
-guarded.needs: Hier braucht es Rang {rank}.
+guarded.needs: Hier brauchst du einen Rang {rank}.
 guarded.never: Solange er Energie hat, kommt niemand hinein.
 guarded.nobody: Niemand
 missed.name: Daneben
@@ -257,10 +257,10 @@ goal.name: Ziel
 goal.hold: Halte {wanted} von {land} Feldern {turns} Züge lang.
 goal.hold turns=1: Halte {wanted} von {land} Feldern.
 goal.you-hold: Du hältst {own}.
-goal.ore: Schaff {wanted} Erz pro Zug.
-goal.you-make-ore: Du schaffst {ore}.
-goal.energy: Schaff {wanted} Energie pro Zug.
-goal.you-make-energy: Du schaffst {energy}.
+goal.ore: Fördere {wanted} Erz pro Zug.
+goal.you-make-ore: Du förderst {ore}.
+goal.energy: Erzeuge {wanted} Energie pro Zug.
+goal.you-make-energy: Du erzeugst {energy}.
 goal.take-all: Nimm {side} jedes Feld ab.
 goal.take-all-others: Nimm den anderen jedes Feld ab.
 goal.left: Noch {tiles} Felder.
@@ -278,15 +278,15 @@ lost.bases: {bases} Basen
 lost.took: Das war ein Rang {rank} von {side}.
 lost.took-two: Das waren ein Rang {rank} von {side} und ein Rang {other_rank} von {other}.
 lost.took-many: Das waren {units} Einheiten.
-lost.cut: Ein Rang {rank} von {side} schnitt sie ab, ohne Platz für eine Basis.
-lost.cut-two: Ein Rang {rank} von {side} und ein Rang {other_rank} von {other} schnitten sie ab, ohne Platz für eine Basis.
-lost.cut-many: {units} Einheiten schnitten sie ab, ohne Platz für eine Basis.
+lost.cut: Ein Rang {rank} von {side} hat sie abgeschnitten. Für eine Basis war kein Platz.
+lost.cut-two: Ein Rang {rank} von {side} und ein Rang {other_rank} von {other} haben sie abgeschnitten. Für eine Basis war kein Platz.
+lost.cut-many: {units} Einheiten haben sie abgeschnitten. Für eine Basis war kein Platz.
 lost.cut-some units=one: {units} Einheit war abgeschnitten, ohne Platz für eine Basis.
 lost.cut-some: {units} Einheiten waren abgeschnitten, ohne Platz für eine Basis.
-lost.dark count=1: Ihr fehlte Energie.
-lost.dark: Ihnen fehlte Energie.
-lost.dark-some units=1: Einer fehlte Energie.
-lost.dark-some: {units} davon fehlte Energie.
+lost.dark count=1: Sie hatte keine Energie mehr.
+lost.dark: Sie hatten keine Energie mehr.
+lost.dark-some units=1: Eine davon hatte keine Energie mehr.
+lost.dark-some: {units} davon hatten keine Energie mehr.
 
 # Deine Basis, Solarzellen, Einheit. The others have another ending.
 since.took thing=land: Ein Rang {rank} von {side} nahm dein {thing}.
@@ -384,9 +384,9 @@ end.of-all: {now} von {all}
 end.opens: {galaxy} ist offen.
 end.open-more: {galaxies} Galaxien sind offen
 end.open-names: {names}.
-end.more-turns: Mit {turns} Zügen gibt es mehr.
-end.more-bases: Ohne verlorene Basis gibt es mehr.
-end.more-units: Ohne verlorene Einheit gibt es mehr.
+end.more-turns: In {turns} Zügen gibt es mehr Punkte.
+end.more-bases: Ohne verlorene Basis gibt es mehr Punkte.
+end.more-units: Ohne verlorene Einheit gibt es mehr Punkte.
 end.held: {side} hielt {wanted} von {land} Feldern {turns} Züge lang.
 end.held turns=1: {side} hielt {wanted} von {land} Feldern.
 end.last-base: Zug {turn}: Rang {rank} nahm deine letzte Basis.|Für eine neue war kein Feld mehr frei.

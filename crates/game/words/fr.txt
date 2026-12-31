@@ -74,7 +74,7 @@ key.go-on: Jouer
 key.next-line: Suite
 key.next-planet: Suivante
 key.again: Rejouer
-key.easier: Facile +{ore}
+key.easier: Plus facile +{ore}
 key.hard: Difficile
 key.language: Langue
 key.guide: Guide
@@ -113,7 +113,7 @@ said.talks-every: Dialogues : à chaque visite
 key.unhear: Réécouter
 said.unheard: Tous les dialogues reviennent
 talks.name: Réécouter tous les dialogues ?
-talks.then: Tout sera raconté de nouveau, même sur les planètes déjà gagnées. Planètes, pièces et talents restent.
+talks.then: Tout sera raconté de nouveau, même sur les planètes déjà gagnées. Planètes, pièces et techniques restent.
 key.privacy: Données
 pause.privacy: Politique de confidentialité
 key.settings: Réglages
@@ -194,7 +194,7 @@ unit.tower-stops: Un bastion l’arrête.
 unit.eats: Mange 2 d’énergie et 1 de minerai.
 unit.raising: Changer de rang lui coûte son coup.
 unit.raised: Changer de rang lui a coûté son coup. Elle rejoue au prochain tour.
-unit.done: A fini pour ce tour.
+unit.done: Elle a déjà joué ce tour.
 
 buy.rank-2: Prendra {what}.
 buy.rank-3: Prendra {what}, et mangera 1 de minerai par tour.
@@ -229,10 +229,10 @@ taken.never thing=land: Personne ne le prend tant que le haut bastion a de l’�
 taken.never thing=tower: Personne ne le prend tant que le haut bastion a de l’énergie.
 taken.never thing=high-tower: Personne ne le prend tant qu’il a de l’énergie.
 taken.never thing=panels: Personne ne les prend tant que le haut bastion a de l’énergie.
-yours.done: Les tiennes ont fini pour ce tour.
-yours.done units=1: La tienne a fini pour ce tour.
-yours.far: Les tiennes sont trop loin.
-yours.far units=1: La tienne est trop loin.
+yours.done: Tes unités ont déjà joué ce tour.
+yours.done units=1: Ton unité a déjà joué ce tour.
+yours.far: Tes unités sont trop loin.
+yours.far units=1: Ton unité est trop loin.
 
 water.name: Eau
 water.text: Personne ne marche ici.
@@ -247,7 +247,7 @@ land.tower: Un bastion garde le terrain d’à côté.
 base.gives-both: Donne 1 de minerai et 1 d’énergie par tour.
 base.gives-ore: Donne 1 de minerai par tour.
 base.seat: Le cœur de ton territoire.
-base.units: Les unités sortent d’ici.
+base.units: Tes unités sortent d’ici.
 base.new-unit: Une unité posée chez toi peut encore bouger. Ailleurs, son coup est joué.
 panels.text: Donnent 2 d’énergie par tour.
 drill.text: Change 3 d’énergie en {ore} de minerai par tour.
@@ -435,7 +435,7 @@ end.name side=red: {planet}|est à toi
 end.turns: Tours
 end.units-lost: Unités perdues
 end.bases-lost: Bases perdues
-end.turns-of: Tours {turns}, bien : {par}
+end.turns-of: Tours : {turns}, c’est bien à {par}
 end.units-lost-of: Unités perdues {units}
 end.bases-lost-of: Bases perdues {bases}
 end.score: Score
@@ -445,9 +445,9 @@ end.of-all: {now} sur {all}
 end.opens: {galaxy} est ouverte.
 end.open-more: {galaxies} galaxies sont ouvertes
 end.open-names: {names}.
-end.more-turns: En {turns} tours, ça vaut plus.
-end.more-bases: Sans perdre de base, ça vaut plus.
-end.more-units: Sans perdre d’unité, ça vaut plus.
+end.more-turns: En {turns} tours, le score est meilleur.
+end.more-bases: Sans perdre de base, le score est meilleur.
+end.more-units: Sans perdre d’unité, le score est meilleur.
 end.held: {side} ont tenu {wanted} cases sur {land} pendant {turns} tours.
 end.held turns=1: {side} ont tenu {wanted} cases sur {land}.
 end.last-base: Tour {turn} : un rang {rank} a pris ta dernière base.|Plus une case libre pour en fonder une autre.

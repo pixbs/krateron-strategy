@@ -179,7 +179,7 @@ unit.tower-stops: Una torre la ferma.
 unit.eats: Mangia 2 di energia e 1 di minerale.
 unit.raising: La promozione vale come mossa.
 unit.raised: La promozione era la sua mossa. Al prossimo turno si muove di nuovo.
-unit.done: Per questo turno ha finito.
+unit.done: Ha già mosso in questo turno.
 
 buy.rank-2: Prenderà {what}.
 buy.rank-3: Prende {what} e mangia 1 di minerale a turno.
@@ -188,18 +188,18 @@ buy.drill: Costruisci trivelle. Trasformano 3 di energia in {ore} di minerale.
 buy.tower: Ferma i gradi 1 e 2, sulla sua casella e accanto.
 buy.high-tower: Alza una torre. Ferma tutti, finché hai energia.
 
-taken.any: Basta qualsiasi unità.
-taken.any thing=base: Basta qualsiasi unità. Un quarto del minerale è tuo.
-taken.rank: Basta il grado {rank}.
-taken.rank thing=base: Basta il grado {rank}. Un quarto del minerale è tuo.
-taken.only: Serve il grado {rank}.
-taken.only thing=base: Serve il grado {rank}. Un quarto del minerale è tuo.
-taken.none-here: Serve il grado {rank}. Qui non ne hai.
+taken.any: Basta una qualsiasi unità.
+taken.any thing=base: Basta una qualsiasi unità. Un quarto del minerale è tuo.
+taken.rank: Basta un grado {rank}.
+taken.rank thing=base: Basta un grado {rank}. Un quarto del minerale è tuo.
+taken.only: Serve un grado {rank}.
+taken.only thing=base: Serve un grado {rank}. Un quarto del minerale è tuo.
+taken.none-here: Serve un grado {rank}. Qui non ne hai.
 taken.never: Nessuno passa finché il torrione ha energia.
-yours.done: Le tue per questo turno hanno finito.
-yours.done units=1: La tua per questo turno ha finito.
-yours.far: Le tue sono troppo lontane.
-yours.far units=1: La tua è troppo lontana.
+yours.done: Le tue unità hanno già mosso in questo turno.
+yours.done units=1: La tua unità ha già mosso in questo turno.
+yours.far: Le tue unità sono troppo lontane.
+yours.far units=1: La tua unità è troppo lontana.
 
 water.name: Acqua
 water.text: Qui non passa nessuno.
@@ -214,8 +214,8 @@ land.tower: Una torre protegge la terra accanto.
 base.gives-both: Dà 1 di minerale e 1 di energia a turno.
 base.gives-ore: Dà 1 di minerale a turno.
 base.seat: Il cuore della tua terra.
-base.units: Le unità escono da qui.
-base.new-unit: Sulla tua terra l'unità può ancora muovere. Su terra nuova ha già mosso.
+base.units: Le tue unità escono da qui.
+base.new-unit: Sulla tua terra una nuova unità può muovere subito. Su terra nuova ha già mosso.
 panels.text: Danno 2 di energia a turno.
 drill.text: Trasforma 3 di energia in {ore} di minerale a turno.
 tower.text: Ferma i gradi 1 e 2, qui e accanto.
@@ -244,9 +244,9 @@ climbs.text thing=panels: I prossimi {thing} costano {price} di minerale. Ognuno
 starves.name: Poca energia
 starves.text units=one: {units} unità si spegne alla fine di questo turno.
 starves.text: {units} unità si spengono alla fine di questo turno.
-wins.name: {side}: {turns} turni
-wins.name turns=1: {side}: 1 turno
-wins.text: Poi vincono loro. Prendi più terra di quella che possono riprendersi.
+wins.name: I {side} vincono tra {turns} turni
+wins.name turns=1: I {side} vincono al prossimo turno
+wins.text: Prendi più terra di quella che possono riprendersi.
 can-win.name: Puoi vincere
 can-win.text: Vinci ora, o gioca finché tutto il pianeta è tuo.
 hold.name: La terra basta
@@ -254,13 +254,13 @@ hold.text turns=one: Tienila ancora per {turns} turno e vinci.
 hold.text: Tienila ancora per {turns} turni e vinci.
 cut.name: Terra divisa
 cut.text: Ogni parte ha base e scorte sue. Riuniscile.
-rival.lost-base: {side}: -1 base
+rival.lost-base: I {side} hanno perso una base
 rival.lost-base-text: Bene: parte del minerale è tua. Ne fondano un'altra.
-rival.cut: {side} divisi
+rival.cut: I {side} sono divisi in due
 rival.cut-energy: 1 di minerale in più per loro. Bene se lì le loro unità restano senza energia.
 rival.cut-ore: Male per te: la nuova base dà loro 1 di minerale in più.
-rival.lost-units units=one: {side}: -{units} unità
-rival.lost-units: {side}: -{units} unità
+rival.lost-units units=one: I {side} hanno perso {units} unità
+rival.lost-units: I {side} hanno perso {units} unità
 rival.lost-units-text: Tagliate fuori, senza posto per una base.
 
 goal.name: Obiettivo
@@ -287,12 +287,13 @@ lost.bases: {bases} basi
 lost.took: È stato un grado {rank} dei {side}.
 lost.took-two: Sono stati un grado {rank} dei {side} e un grado {other_rank} dei {other}.
 lost.took-many: Sono state {units} unità.
-lost.cut: Un grado {rank} dei {side} ha tagliato la via, e non c'era posto per una base.
-lost.cut-two: Un grado {rank} dei {side} e un grado {other_rank} dei {other} hanno tagliato la via, e non c'era posto per una base.
-lost.cut-many: {units} unità hanno tagliato la via, e non c'era posto per una base.
+lost.cut: Un grado {rank} dei {side} le ha tagliate fuori. Non c'era posto per una base.
+lost.cut-two: Un grado {rank} dei {side} e un grado {other_rank} dei {other} le hanno tagliate fuori. Non c'era posto per una base.
+lost.cut-many: {units} unità le hanno tagliate fuori. Non c'era posto per una base.
 lost.cut-some units=one: {units} unità era tagliata fuori, senza posto per una base.
 lost.cut-some: {units} unità erano tagliate fuori, senza posto per una base.
-lost.dark: Mancava l'energia.
+lost.dark: Non avevano più energia.
+lost.dark count=1: Non aveva più energia.
 lost.dark-some: {units} non avevano energia.
 lost.dark-some units=one: {units} non aveva energia.
 
@@ -376,7 +377,7 @@ end.name side=red: {planet}|è in mano tua
 end.turns: Turni
 end.units-lost: Unità perse
 end.bases-lost: Basi perse
-end.turns-of: Turni {turns}, ideale {par}
+end.turns-of: Turni: {turns}. L'ideale è {par}
 end.units-lost-of: Unità perse {units}
 end.bases-lost-of: Basi perse {bases}
 end.score: Punti
@@ -386,9 +387,9 @@ end.of-all: {now} di {all}
 end.opens: {galaxy} è aperta.
 end.open-more: {galaxies} galassie aperte
 end.open-names: {names}.
-end.more-turns: In {turns} turni vale di più.
-end.more-bases: Senza perdere basi vale di più.
-end.more-units: Senza perdere unità vale di più.
+end.more-turns: In {turns} turni vale più punti.
+end.more-bases: Senza perdere basi vale più punti.
+end.more-units: Senza perdere unità vale più punti.
 end.held: I {side} hanno tenuto {wanted} caselle su {land} per {turns} turni.
 end.held turns=1: I {side} hanno tenuto {wanted} caselle su {land}.
 end.last-base: Turno {turn}: il grado {rank} ha preso la tua ultima base.|Non restava una casella per un'altra.
@@ -406,7 +407,7 @@ map.win-first: Prima vinci {planets}.
 map.win-some: Vinci {needs} tra {names}.|Ne hai {won}.
 map.of-all: {now} di {all}
 map.win: Vinci {galaxy}
-map.win-of: Vinci {needs}/{all}
+map.win-of: Vinci {needs} su {all}
 map.you-have: Hai
 map.you-get: Ottieni
 
