@@ -299,6 +299,9 @@ hold.text turns=one: Mantenlo {turns} turno más y ganas.
 hold.text: Mantenlo {turns} turnos más y ganas.
 cut.name: Tu territorio está cortado
 cut.text: Cada parte tiene su base y su reserva. Únelas.
+stuck.name: Nadie puede avanzar
+stuck.text side=red: Ganas tras este turno: {own} casillas, el rival {theirs}.
+stuck.text: {side} ganan tras este turno: {theirs} casillas, tú {own}.
 rival.lost-base: {side} perdieron una base
 rival.lost-base-text: Bien: parte de su mineral es tuyo. Ellos fundan otra.
 rival.cut: {side} están partidos en dos
@@ -447,6 +450,9 @@ end.more-units: No pierdas unidades y tendrás más puntos.
 end.held: {side} controlaron {wanted} de {land} casillas durante {turns} turnos.
 end.held turns=1: {side} controlaron {wanted} de {land} casillas.
 end.last-base: Turno {turn}: un rango {rank} tomó tu última base.|No quedaba casilla libre para otra.
+end.stuck side=red: Ya nadie podía tomar una casilla. Tenías {own}, el rival {theirs}.
+end.stuck: Ya nadie podía tomar una casilla. {side} tenían {theirs}, tú {own}.
+end.stuck-equal: Ya nadie podía tomar una casilla. Con {theirs} cada uno, gana el rival.
 advice.starved: Tus unidades se quedaron sin energía. Mira cuánta tienes antes de comprar.
 advice.base: Pasaron por encima de tus rangos 1. Deja un rango 2 junto a la base, o ataca antes.
 advice.units: Tenían más unidades. Cada una toma una casilla por turno.
@@ -538,7 +544,7 @@ guide.energy: Una casilla vacía da 1, los paneles dan 2. Una unidad come 1 o 2,
 guide.skills: Un planeta ganado da una habilidad para siempre. En la partida pagas con mineral para aprenderla. Cada una encarece la siguiente.
 guide.bases: Un rango 2 puede tomar una base. Un territorio que perdió la suya, o quedó cortado, funda otra donde no haya una unidad. Si no puede, se pierde todo, también las unidades.
 guide.towers: Una torre protege su casilla y las tuyas de al lado: los rangos 1 y 2 no entran. Una torre alta detiene a todos a cambio de 3 de energía por turno. Sin energía no detiene a nadie.
-guide.win: Llega con tu terreno hasta la marca, casi siempre 3 turnos, o deja a los rivales sin bases: gana, o sigue jugando. Pierdes si lo hace un rival, o si no te queda ninguna base.
+guide.win: Llega con tu terreno hasta la marca, casi siempre 3 turnos, o deja a los rivales sin bases: gana, o sigue jugando. Pierdes si lo hace un rival, o si no te queda ninguna base. Si nadie puede tomar más casillas, gana quien tiene más.
 
 # WHO SPEAKS. Ring and Hood are names, the others are what they are.
 who.ring: Anillo

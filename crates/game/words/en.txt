@@ -319,6 +319,11 @@ hold.text turns=one: Hold it for {turns} more turn, then you win.
 hold.text: Hold it for {turns} more turns, then you win.
 cut.name: Your land is cut
 cut.text: Each part has its own base and store. Join them.
+# Nobody can take a tile any more, now or later: the match ends after this turn. {own}: tiles of the player,
+# {theirs}: tiles of {side}, or of the strongest rival where the player wins. Name and text of a plate.
+stuck.name: Nobody can go on
+stuck.text side=red: You win after this turn: {own} tiles, a rival has {theirs}.
+stuck.text: {side} wins after this turn: {theirs} tiles, you have {own}.
 rival.lost-base: {side} lost a base
 rival.lost-base-text: Good: some of their ore is yours. They found a new one.
 rival.cut: {side} is cut in two
@@ -476,6 +481,10 @@ end.more-units: With no unit lost it is worth more.
 end.held: {side} held {wanted} of {land} tiles for {turns} turns.
 end.held turns=1: {side} held {wanted} of {land} tiles.
 end.last-base: Turn {turn}: rank {rank} took your last base.|No free tile was left for a new one.
+# Nobody could take a tile any more, so the match was over. Won or lost: why.
+end.stuck side=red: Nobody could take a tile any more. You held {own}, a rival {theirs}.
+end.stuck: Nobody could take a tile any more. {side} held {theirs}, you held {own}.
+end.stuck-equal: Nobody could take a tile any more. With {theirs} tiles each, the rival wins.
 # And what to do better.
 advice.starved: Your units starved. Count the energy before you buy.
 advice.base: They came past rank 1. Keep a rank 2 beside the base, or strike first.
@@ -598,7 +607,7 @@ guide.energy: A free tile gives 1, panels give 2. Units eat 1 or 2, a drill 3. T
 guide.skills: A planet you win gives a skill for good. In a match you pay ore to learn it. Each one makes the next dearer.
 guide.bases: Rank 2 can take a base. Land that lost its base or was cut off founds a new one where no unit stands. Else all of it is lost, units too.
 guide.towers: A tower guards its tile and your tiles beside it: rank 1 and 2 stay out. A high tower stops all, for 3 energy a turn. With no energy left it stops nobody.
-guide.win: Hold land up to the line, mostly for 3 turns, or leave no rival a base: then win or play on. You lose when a rival does it, or when no base is left to you.
+guide.win: Hold land up to the line, mostly for 3 turns, or leave no rival a base: then win or play on. You lose when a rival does it, or when no base is left to you. If nobody can take a tile any more, the most tiles win.
 
 # WHO SPEAKS, over his words.
 # A name is what the figure looks like, or its role: the everyday word of the language for it.

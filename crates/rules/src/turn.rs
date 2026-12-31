@@ -6,6 +6,7 @@ use crate::act::Event;
 use crate::board::neighbours;
 use crate::skill::{Skill, knows};
 use crate::state::{Cover, Goal, Realm, Side, State, Store, TileId, living, realms};
+use crate::tie::tie;
 
 /// Energy a drill takes a turn: R-ECO-04.
 pub const DRILL_EATS: i32 = 3;
@@ -69,7 +70,15 @@ fn finish(state: &State, goes_on: bool) -> (State, Vec<Event>) {
     }
     state.winner = winner(&mut state, &events).filter(|&side| !(goes_on && side == Side::Red));
     if round_done {
+        let most = tie(&state);
+        // Only the second time, so that everybody has a turn in which he knows.
+        if state.shut {
+            state.winner = state.winner.or(most);
+        }
+        state.shut = most.is_some();
         state.turn += 1;
+    } else if state.winner.is_some() {
+        state.shut = false;
     }
     if let Some(side) = state.winner {
         events.push(Event::Won { side });

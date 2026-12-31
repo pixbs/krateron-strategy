@@ -241,6 +241,9 @@ hold.name: Toprak yeter
 hold.text: {turns} tur daha tut, sonra kazanırsın.
 cut.name: Toprağın bölündü
 cut.text: Her parçanın kendi üssü ve deposu var. Onları birleştir.
+stuck.name: Kimse ilerleyemiyor
+stuck.text side=red: Bu turdan sonra kazanırsın: {own} karo, rakipte {theirs}.
+stuck.text: {side} bu turdan sonra kazanır: {theirs} karo, sende {own}.
 rival.lost-base: {side} bir üs yitirdi
 rival.lost-base-text: Güzel: onların cevherinden bir kısmı senin. Yeni bir üs kurdular.
 rival.cut: {side} ikiye bölündü
@@ -372,6 +375,9 @@ end.more-units: Birim kaybetmezsen puan artar.
 end.held: {side}, {land} karodan {wanted} tanesini {turns} tur elinde tuttu.
 end.held turns=1: {side}, {land} karodan {wanted} tanesini elinde tuttu.
 end.last-base: {turn}. tur: {rank}. rütbe birim son üssünü aldı.|Yenisi için boş karo kalmadı.
+end.stuck side=red: Artık kimse karo alamıyordu. Sende {own}, rakipte {theirs} vardı.
+end.stuck: Artık kimse karo alamıyordu. {side}: {theirs}, sen: {own}.
+end.stuck-equal: Artık kimse karo alamıyordu. Karolar eşit, {theirs}: o zaman rakip kazanır.
 advice.starved: Birimlerin aç kaldı. Yenisini almadan önce enerjiyi say.
 advice.base: 1. rütbe birimlerini aşıp geldiler. Üssün yanında 2. rütbe bir birim tut ya da ilk sen vur.
 advice.units: Rakibin birimi daha çoktu. Her birim turda bir karo alır.
@@ -464,7 +470,7 @@ guide.energy: Boş karo 1 verir, panel 2. Birimler 1 ya da 2 yer, matkap 3. Yetm
 guide.skills: Kazandığın gezegenin becerisi hep senindir. Maçta onu cevherle öğrenirsin. Her beceri sonrakini pahalılaştırır.
 guide.bases: 2. rütbe birim üs alabilir. Üssünü yitiren ya da bölünen toprak, birimsiz bir karoda yenisini kurar. Öyle karo yoksa hepsi gider, birimler de.
 guide.towers: Kule kendi karosunu ve yanındaki karolarını korur: 1. ve 2. rütbe giremez. Yüksek kule turda 3 enerjiyle herkesi durdurur. Enerjin biterse kimseyi durduramaz.
-guide.win: Toprağın çizgiye ulaşır ve çoğu zaman 3 tur orada kalırsa ya da rakiplerin üssü kalmazsa kazanırsın. İstersen oynamaya devam et. Rakip bunu yaparsa ya da üssün kalmazsa kaybedersin.
+guide.win: Toprağın çizgiye ulaşır ve çoğu zaman 3 tur orada kalırsa ya da rakiplerin üssü kalmazsa kazanırsın. İstersen oynamaya devam et. Rakip bunu yaparsa ya da üssün kalmazsa kaybedersin. Artık kimse karo alamıyorsa en çok karosu olan kazanır.
 
 # WHO SPEAKS
 who.ring: Çember

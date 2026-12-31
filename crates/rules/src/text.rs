@@ -138,6 +138,7 @@ pub(crate) fn blank() -> State {
         lost: [0; 4],
         earned: [0; 4],
         streak: [0; 4],
+        shut: false,
         winner: None,
         random: Random(0),
     }
@@ -229,6 +230,7 @@ pub(crate) fn read_line(state: &mut State, words: &[&str]) -> Result<(), String>
         "lost" => state.lost = numbers(rest)?,
         "earned" => state.earned = numbers(rest)?,
         "streak" => state.streak = numbers(rest)?,
+        "shut" => state.shut = true,
         "again" => {
             let [at, given] = numbers::<u32, 2>(rest)?;
             state.again.insert(at as TileId, given);
@@ -363,6 +365,9 @@ impl fmt::Display for State {
         write_list(f, "lost", self.lost.iter().map(u32::to_string))?;
         write_list(f, "earned", self.earned.iter().map(i32::to_string))?;
         write_list(f, "streak", self.streak.iter().map(u32::to_string))?;
+        if self.shut {
+            writeln!(f, "shut")?;
+        }
 
         write_spans(f, "land", self, |t| t.land)?;
         for (word, side) in SIDES {

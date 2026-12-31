@@ -101,6 +101,7 @@ fn overgrow(state: &mut State) {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::{Command, Event, apply};
 
     fn state(text: &str) -> State {
         text.parse().unwrap_or_else(|mistake| panic!("{mistake}"))
@@ -120,6 +121,24 @@ mod tests {
         assert_eq!(tie(&equal), Some(Side::Blue));
         let holds = state(&format!("{equal}\nstreak 1 0 0 0"));
         assert_eq!(tie(&holds), None, "red wins by the land it holds");
+    }
+
+    #[test]
+    fn the_match_ends_a_round_after_it_was_known() {
+        let first = state(&format!("{FIRST}\nred 11\nblue 8 16 18\nred rank1 6\nblue rank1 8"));
+        let end = |state: &State| apply(state, Command::End).unwrap().0;
+        let half = end(&first);
+        assert!(!half.shut, "the round is not complete");
+        let known = end(&half);
+        assert_eq!((known.shut, known.winner), (true, None));
+        assert_eq!(known.to_string().parse(), Ok(known.clone()));
+        let (over, events) = apply(&end(&known), Command::End).unwrap();
+        assert_eq!((over.shut, over.winner), (true, Some(Side::Blue)));
+        assert_eq!(events.last(), Some(&Event::Won { side: Side::Blue }));
+
+        let opened = apply(&known, Command::Move { from: 6, to: 9 }).unwrap().0;
+        let goes_on = end(&end(&opened));
+        assert_eq!((goes_on.shut, goes_on.winner), (false, None), "6 is open to blue");
     }
 
     #[test]

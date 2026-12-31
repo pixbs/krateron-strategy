@@ -1,6 +1,6 @@
 //! What the rival took, until the first own action.
 
-use rules::{Command, Level, Logic, Rival, Side, TileId, campaign};
+use rules::{Command, Level, Logic, Rival, Side, State, TileId, campaign};
 
 use super::{Play, hand, line, rival};
 use crate::match_::{Lost, Match, PLAYER};
@@ -42,6 +42,14 @@ pub(crate) const SCENES: &[Scene] = &[
     ("aim", || Box::new(told(Match::start(&campaign().swap_remove(10))))),
     ("starved", || Box::new(told(starved()))),
     ("cut-off", || Box::new(told(cut_off(WALK)))),
+    ("stuck", || {
+        let level = Level { first: stuck(Side::Blue), ..campaign().swap_remove(10) };
+        let mut game = Match::start(&level);
+        for _ in 0..2 {
+            game.send(Command::End).expect("the turn can always end");
+        }
+        Box::new(told(game))
+    }),
     ("grown", || Box::new(Play::scene(grown()))),
     ("idle", || {
         let red = "red 6 38-42 63\nred rank1 38 39!\nred rank2 63\ndrill 41\nstore 40 3 3";
@@ -49,6 +57,20 @@ pub(crate) const SCENES: &[Scene] = &[
         Box::new(Play::scene(Match::start(&level)))
     }),
 ];
+
+/// First steps where nobody gets any farther, and this side has more tiles or as many.
+pub(super) fn stuck(side: Side) -> State {
+    let rest = if side == PLAYER {
+        "red 0 3 6 8-9 11-12 15\nblue 2 4 16 18-19 21\nred rank1 3 8\nblue rank1 4 16 18"
+    } else {
+        "red 0 3 6 9 11-12 15\nblue 2 4 8 16 18-19 21\nred rank1 3 6\nblue rank1 4 8"
+    };
+    let text = format!(
+        "planet 2\nsides red blue\nallow unit\nspread 0\ngoal land 60 turns 1\nturn 9 red
+        land 0 2-4 6 8-9 11-12 15-16 18-19 21\n{rest}\nbase 0 2\nstore 0 3 9\nstore 2 2 9"
+    );
+    text.parse().expect("a scene has a state that can be read")
+}
 
 /// With the line that begins the turn.
 fn told(game: Match) -> Play {
