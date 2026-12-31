@@ -10,7 +10,7 @@ use crate::ball::{self, Ball, Spot};
 use crate::free::{Finger, FreePlay, NEARER, eased, inside, nearer, scenery};
 use crate::match_::{Match, PLAYER, Scenery, played};
 use crate::near::{self, Near, PUSH};
-use crate::place::{Frame, Go, Joined, Main, Place, Row, Shared, make_room, places};
+use crate::place::{Frame, Go, Joined, Main, News, Place, Row, Shared, make_room, places};
 use crate::play::ending::{Gift, gift};
 use crate::play::hud::Zones;
 use crate::play::pause::{Pause, Paused};
@@ -113,6 +113,8 @@ pub(crate) struct Map {
     trial: Option<(State, Scenery)>,
     /// What `Shared::joined` says.
     joined: Option<(Service, Joined)>,
+    /// `Shared::came` when it was last looked at.
+    came: u32,
     /// The screen of free play as it opens: the flight ends on its planet.
     free: FreePlay,
     /// Where one stands, or will stand after the flights.
@@ -356,6 +358,7 @@ impl Map {
             week: save.week(shared.now),
             trial: save.trial().map(|game| (game.state().clone(), game.scenery())),
             joined: shared.joined(),
+            came: shared.came,
             free: FreePlay::new(shared),
             at: At::Sun(of(next)),
             flight: None,
@@ -385,6 +388,10 @@ impl Map {
             (new.hand, new.flight) = (last, Some(Flight { from, to, ms: 0., over: false }));
             // The match is left as it is: it was day there.
             new.dusk = save.left().is_some().then_some(0.);
+        }
+        if shared.news.is_some() {
+            // The plate of the galaxies says it.
+            (new.at, new.flight, new.dusk) = (At::Galaxies, None, None);
         }
         new
     }
@@ -555,6 +562,15 @@ impl Map {
     /// After the store there are other coins and another look.
     fn renew(&mut self, shared: &Shared) {
         let save = &shared.save;
+        if std::mem::replace(&mut self.came, shared.came) != shared.came {
+            let Map { worlds, gates, free_gate, free, balls, next, .. } = Map::new(shared);
+            (self.worlds, self.gates, self.free_gate, self.free) = (worlds, gates, free_gate, free);
+            (self.balls, self.next, self.told) = (balls, next, None);
+            self.near.forget();
+            if self.free_gate.is_some() && matches!(self.at, At::Free | At::Week) {
+                (self.at, self.flight) = (At::Galaxies, None);
+            }
+        }
         self.coins = save.purse();
         if self.free.is_old(save) {
             self.free = FreePlay::new(shared);
@@ -606,6 +622,16 @@ impl Map {
             seats[1][1] -= (rows - 1) * (ROW - 4);
         }
         seats
+    }
+
+    /// The plate of the galaxies says once what came from another device, until the next tap.
+    fn tell(&mut self, shared: &mut Shared) {
+        let is_free = self.at == At::Galaxies && self.flight.is_none() && self.leaves.is_none();
+        if is_free && !self.pause.is_open() && shared.news.take().is_some() {
+            let (won, all) = News::count(&shared.save);
+            self.told = Some([word!("map.galaxies").into(), word!("progress.map", won = won, all = all)]);
+            shared.stale = true;
+        }
     }
 
     fn camera(&self, space: &Space) -> Camera {
@@ -1629,6 +1655,7 @@ impl Place for Map {
         shared.save.opened.clear();
         shared.end_week();
         self.renew(shared);
+        self.tell(shared);
         let (zones, still) = (Zones::new(&shared.screen), shared.still);
         self.pause.know(shared);
         let (space, ms) = (self.space(&zones), seconds * 1000.);
@@ -1777,7 +1804,7 @@ pub(crate) fn bought() -> Shared {
     let mut shared = shown(11, 11);
     for name in ["saucer-units", "keep-buildings"] {
         let ware = WARES.iter().find(|ware| ware.name == name).expect("it is for sale");
-        shared.save.bought.insert(ware.name, ware.price);
+        shared.save.bought.insert(ware.name.into(), ware.price);
         shared.save.choose(ware.skin);
     }
     shared
@@ -1871,6 +1898,7 @@ pub(crate) const SCENES: &[Scene] = &[
     ("feats-android", || feats(Service::PlayGames, Player::Own, Some(true))),
     ("feats-android-first", || feats(Service::PlayGames, Player::Nobody, None)),
     ("space-galaxies", || rests(At::Galaxies, some())),
+    ("progress-map", || settings::once(rests(At::Galaxies, some()), |shared| shared.news = Some(News::More))),
     ("space-free-closed", || {
         changed(At::Galaxies, shown(6, 1), |map| {
             let told = map.free_gate.clone().map(|gate| [word!("key.free").into(), gate]);

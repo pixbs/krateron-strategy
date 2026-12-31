@@ -7,7 +7,7 @@
 
 #pragma clang assume_nonnull begin
 
-/// Makes room for `length` bytes of text, for `game_start` and `game_start_scene`.
+/// Makes room for `length` bytes of text, for `game_start`, `game_start_scene` and `game_join`.
 uint8_t *game_text(size_t length);
 /// Bytes of the text that waits, after a call that gives text.
 size_t game_text_length(void);
@@ -74,6 +74,20 @@ const uint8_t *game_asks(void);
 const uint8_t *game_achieved(void);
 /// Shows the weekly planet, wherever the game is: somebody came from outside for it. A match waits as it is, none begins.
 void game_week(void);
+
+/// One progress on all devices of a player. Outside lies one text that all of them share. Always in this order: read it,
+/// `game_join`, then `game_progress`, write that, `game_written`. In a scene nothing is joined or written.
+/// Joins the save from outside whose text lies in `game_text`, at any moment. Nobody loses anything, a match sees nothing.
+void game_join(void);
+/// What has to lie outside, once each time it has changed: the seconds played, a line about it for people, "9 of 21
+/// planets", and from the third line on the text. Length 0: it lies there already, or there is nothing yet.
+const uint8_t *game_progress(void);
+/// The last `game_progress` lies outside now. Only for what was really written: from then on a new start holds for all
+/// devices. The frame after it, and after a `game_join`, has a `game_save`.
+void game_written(void);
+/// Whether what lies outside belongs to somebody else, after each start and when it changes. Then nothing is joined or
+/// written until the game was started anew, "anew" in `game_asks`: from there on it is theirs.
+void game_stranger(bool is);
 
 /// What can be pressed, one a line: left, top, width, height in pixels of the picture, 0 off, 1 on or 2 a link,
 /// the language of the name, name.

@@ -934,7 +934,7 @@ fn shown(
 /// These are bought, and the last one of each kind is used.
 fn take(save: &mut Save, wares: &'static [Ware], names: &[&str]) {
     for ware in wares.iter().filter(|ware| names.contains(&ware.name)) {
-        save.bought.insert(ware.name, ware.price);
+        save.bought.insert(ware.name.into(), ware.price);
         save.choose(ware.skin);
     }
 }

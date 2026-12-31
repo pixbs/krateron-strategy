@@ -93,6 +93,9 @@ service.new-text: İlk dokunuş seni bağlar. Ayarlardan kapatabilirsin.
 service.other: Başka biri oturum açmış
 service.other-text: Bu ilerleme onun değil.
 service.ring: {service}, başarılarını saklayabilir. Düğmesi haritanın duraklat ekranında.
+progress.map: Başka bir cihazdaki ilerlemen geldi. {all} gezegenden {won} tanesi senin.
+progress.ring: Başka bir cihazdaki ilerlemen geldi. {all} gezegenden {won} tanesi senin.
+progress.line: Gezegenler: {won}/{all}
 key.sound: Ses
 key.music: Müzik
 key.motion: Animasyon
@@ -123,6 +126,8 @@ anew.coins: {coins} jeton
 anew.skills: {skills} beceri
 anew.bought: {things} mağaza ürünü
 anew.match: {planet} maçı
+anew.all: Tüm cihazlarında. Başarılar kalır.
+anew.only: Yalnızca bu cihazda.
 anew.hold: 3 saniye basılı tut
 anew.then: Sonra her şey ilk açılıştaki gibi olur. Bu geri alınamaz.
 anew.sure: Emin misin?

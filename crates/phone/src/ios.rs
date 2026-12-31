@@ -165,6 +165,26 @@ extern "C" fn game_week() {
 }
 
 #[unsafe(no_mangle)]
+extern "C" fn game_join() {
+    crate::join();
+}
+
+#[unsafe(no_mangle)]
+extern "C" fn game_progress() -> *const u8 {
+    hand_over(crate::progress())
+}
+
+#[unsafe(no_mangle)]
+extern "C" fn game_written() {
+    crate::written();
+}
+
+#[unsafe(no_mangle)]
+extern "C" fn game_stranger(is: bool) {
+    crate::stranger(is);
+}
+
+#[unsafe(no_mangle)]
 extern "C" fn game_controls() -> *const u8 {
     hand_over(crate::controls())
 }

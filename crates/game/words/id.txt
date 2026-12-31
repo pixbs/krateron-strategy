@@ -93,6 +93,9 @@ service.new-text: Ketukan pertama menghubungkanmu. Bisa dimatikan di setelan.
 service.other: Ada akun orang lain
 service.other-text: Kemajuan ini bukan miliknya.
 service.ring: {service} bisa menyimpan pencapaianmu. Tombolnya ada di jeda peta.
+progress.map: Kemajuanmu dari perangkat lain sudah ada di sini. {won} dari {all} planet milikmu.
+progress.ring: Kemajuanmu dari perangkat lain sudah ada di sini. {won} dari {all} planet milikmu.
+progress.line: {won} dari {all} planet
 key.sound: Suara
 key.music: Musik
 key.motion: Animasi
@@ -123,6 +126,8 @@ anew.coins: {coins} koin
 anew.skills: {skills} keahlian
 anew.bought: {things} barang dari toko
 anew.match: permainan di {planet}
+anew.all: Di semua perangkatmu. Pencapaian tetap ada.
+anew.only: Hanya di perangkat ini.
 anew.hold: Tahan 3 detik
 anew.then: Semuanya kembali seperti saat pertama dibuka. Ini tidak bisa dibatalkan.
 anew.sure: Kamu yakin?

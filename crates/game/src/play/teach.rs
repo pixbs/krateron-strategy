@@ -15,7 +15,7 @@ use super::signs::Sign;
 use super::talk::Speech;
 use super::{Begin, Play, keep, line, rival, skills};
 use crate::match_::{Match, PLAYER, find, played};
-use crate::place::{Place, Shared};
+use crate::place::{News, Place, Shared};
 use crate::scenes::Scene;
 use crate::story::{self, Page};
 use crate::words;
@@ -301,6 +301,10 @@ impl Teach {
     /// What there is to say now.
     pub fn speech(&self, shared: &Shared) -> Option<Speech> {
         let game = shared.save.playing.as_ref().filter(|game| self.speaks && own_turn(game))?;
+        if shared.news == Some(News::First) && game.level() == planets()[0].id && !game.can_undo() {
+            let (won, all) = News::count(&shared.save);
+            return Some(Speech { keys: Vec::new(), pages: vec![Page::news(won, all)], at: vec![None] });
+        }
         let rests = self.spoke.is_some_and(|spoke| match spoke {
             Spoke::Start => game.kept().is_empty(),
             Spoke::Turn(turn) => turn == game.state().turn,

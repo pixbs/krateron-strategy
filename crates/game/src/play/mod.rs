@@ -47,7 +47,7 @@ use signs::Sign;
 use skills::{Touched, Tree};
 use sky::Sky;
 use stage::{Room, Stage, Tap};
-use talk::Talk;
+use talk::{Speech, Talk};
 use teach::{Missed, Teach};
 
 /// Pictures a second while signs hop.
@@ -377,6 +377,16 @@ impl Play {
         self.talk.begin(speech, stage, &Zones::new(&shared.screen));
         self.talk.cuts_in = cuts_in;
         true
+    }
+
+    /// It was said. The news lead to the map, or are over with Skip.
+    fn heard(&mut self, shared: &mut Shared, speech: Speech) {
+        if speech.pages.iter().any(Page::is_news) {
+            shared.news = None;
+            self.go = self.talk.ended.then_some(Go::Map);
+        } else {
+            self.teach.heard(shared, speech);
+        }
     }
 
     /// What was done to the pipes. False if it was not for them.
@@ -816,7 +826,7 @@ impl Place for Play {
                 && let Some(speech) = self.talk.leave()
             {
                 self.changed = true;
-                self.teach.heard(shared, speech);
+                self.heard(shared, speech);
                 if let Some(stage) = &mut self.stage {
                     self.talk.free(stage);
                 }
@@ -831,7 +841,7 @@ impl Place for Play {
                 // A tap on what he speaks of ends his last word and chooses it.
                 let on = |at: &TileId| beside && self.under(shared, &zones, input) == Some(*at);
                 let at = speech.at.last().copied().flatten().filter(on);
-                self.teach.heard(shared, speech);
+                self.heard(shared, speech);
                 if let Some(stage) = &mut self.stage {
                     self.talk.free(stage);
                 }

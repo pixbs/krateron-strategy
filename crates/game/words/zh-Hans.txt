@@ -102,6 +102,9 @@ service.new-text: 第一次点按就会连接。可在设置中关闭。
 service.other: 登录的是别人
 service.other-text: 这份进度不属于对方。
 service.ring: {service}可以保存你的成就。按钮在地图的暂停画面里。
+progress.map: 你在另一台设备上的进度到了。已赢下{won}/{all}颗。
+progress.ring: 你在另一台设备上的进度到了：{all}颗星球里，你已赢下{won}颗。
+progress.line: 已赢下{won}/{all}颗星球
 key.sound: 音效
 key.music: 音乐
 key.language: 语言
@@ -136,6 +139,8 @@ anew.coins: {coins}枚金币
 anew.skills: {skills}项技能
 anew.bought: {things}件商店物品
 anew.match: {planet}上的这一局
+anew.all: 所有设备上都会消失。成就会保留。
+anew.only: 只在这台设备上消失。
 anew.hold: 按住3秒
 anew.then: 一切都会回到第一次打开时的样子。无法撤销。
 anew.sure: 确定吗？

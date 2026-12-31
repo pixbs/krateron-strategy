@@ -107,6 +107,9 @@ service.new-text: Tippen verbindet dich. Abschalten geht in den Optionen.
 service.other: Jemand anders ist angemeldet
 service.other-text: Dieser Fortschritt gehört nicht zum Konto.
 service.ring: {service} kann deine Erfolge aufbewahren. Der Knopf dafür ist in der Pause der Karte.
+progress.map: Dein Fortschritt von einem anderen Gerät ist da. Deine Planeten: {won} von {all}.
+progress.ring: Dein Fortschritt von einem anderen Gerät ist da. Deine Planeten: {won} von {all}.
+progress.line: {won} von {all} Planeten
 key.sound: Ton
 key.music: Musik
 key.motion: Bewegt
@@ -140,6 +143,8 @@ anew.skills: {skills} Techniken
 anew.bought things=one: {things} Kauf im Shop
 anew.bought: {things} Käufe im Shop
 anew.match: die Partie auf {planet}
+anew.all: Auf allen deinen Geräten. Erfolge bleiben.
+anew.only: Nur auf diesem Gerät.
 anew.hold: 3 Sekunden halten
 anew.then: Danach ist alles wie beim ersten Start. Es gibt kein Zurück.
 anew.sure: Ganz sicher?

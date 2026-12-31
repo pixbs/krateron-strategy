@@ -15,12 +15,12 @@ use super::stage::Stage;
 use super::{Begin, Play};
 use crate::free::scenery;
 use crate::match_::{Match, PLAYER, Terms, find};
-use crate::place::{Frame, Place, Shared};
+use crate::place::{Frame, News, Place, Shared};
 use crate::scenes::Scene;
 use crate::sound::Sound;
 use crate::story::{self, Page};
 use crate::words::word;
-use crate::{Control, Input, Key, Output};
+use crate::{Control, Input, Key, Output, map, settings};
 
 /// Half as wide as a base: so far from him and his sheet it stands free.
 const ASIDE: i32 = 26;
@@ -54,6 +54,8 @@ pub(crate) struct Talk {
     down: Option<(u32, f32, f32)>,
     /// He came in the middle of a turn.
     pub cuts_in: bool,
+    /// What he said last ended with a tap on its star, and not with Skip.
+    pub ended: bool,
 }
 
 impl Talk {
@@ -86,6 +88,7 @@ impl Talk {
         (self.speech, self.page, self.held, self.turns) = (Some(speech), 0, None, Turns::default());
         self.from.get_or_insert(stage.heads());
         self.turns_to = true;
+        self.ended = false;
         self.look(stage, zones);
     }
 
@@ -165,12 +168,15 @@ impl Talk {
             self.turns_to = true;
             return None;
         }
+        self.ended = true;
         self.speech.take()
     }
 
-    /// Not with the last message: a tap does the same there.
+    /// Not with the last message: a tap does the same there, but where the star leads away.
     fn skips(&self) -> bool {
-        self.speech.as_ref().is_some_and(|speech| self.page + 1 < speech.pages.len())
+        let is_more =
+            |speech: &Speech| self.page + 1 < speech.pages.len() || speech.pages[self.page].is_news();
+        self.speech.as_ref().is_some_and(is_more)
     }
 
     /// Whether a finger lifts where it came down.
@@ -302,6 +308,12 @@ fn two() -> [(Figure, Mood, &'static str); 3] {
 
 pub(crate) const SCENES: &[Scene] = &[
     ("talk", || Box::new(Play::start(31, false))),
+    ("progress", || {
+        settings::once(Box::new(Play::start(31, false)), |shared| {
+            shared.save = map::shown(9, 0).save;
+            shared.news = Some(News::First);
+        })
+    }),
     ("talk-two", || Box::new(tale(&two()))),
     ("talk-answer", || Box::new(Answered(tale(&two()), 1))),
     ("talk-bought", || {

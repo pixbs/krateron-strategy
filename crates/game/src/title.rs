@@ -67,6 +67,8 @@ pub(crate) struct Title {
     /// Under the pointer, and with the focus of the keys.
     over: Option<Item>,
     focus: Option<Item>,
+    /// `Shared::came` when it began.
+    came: u32,
     go: Option<Go>,
 }
 
@@ -108,6 +110,7 @@ impl Title {
             finger: None,
             over: None,
             focus: None,
+            came: shared.came,
             go: None,
         }
     }
@@ -292,6 +295,10 @@ impl Place for Title {
     }
 
     fn frame(&mut self, shared: &mut Shared, seconds: f64, picture: &mut Picture) -> Frame {
+        if self.came != shared.came && self.leaves.is_none() {
+            // Another planet comes next, and it is no first start any more.
+            *self = Self { time: self.time, sky: self.sky, ..Self::new(shared) };
+        }
         let (zones, still) = (Zones::new(&shared.screen), shared.still);
         let before = self.time;
         self.time += seconds * 1000.;

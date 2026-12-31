@@ -111,6 +111,9 @@ service.new-text: El primer toque te conecta. Se desactiva en los ajustes.
 service.other: Hay otra persona conectada
 service.other-text: Este progreso no es suyo.
 service.ring: {service} puede guardar tus logros. El botón está en la pausa del mapa.
+progress.map: Tu progreso de otro dispositivo ya está aquí. Tienes {won} de {all} planetas.
+progress.ring: Tu progreso de otro dispositivo ya está aquí. Tienes {won} de {all} planetas.
+progress.line: {won} de {all} planetas
 key.sound: Sonido
 key.music: Música
 key.motion: Animación
@@ -144,6 +147,8 @@ anew.skills: {skills} habilidades
 anew.bought things=one: {things} compra en la tienda
 anew.bought: {things} compras en la tienda
 anew.match: la partida en {planet}
+anew.all: En todos tus dispositivos. Los logros se quedan.
+anew.only: Solo en este dispositivo.
 anew.hold: Mantén pulsado 3 segundos
 anew.then: Todo vuelve a estar como al principio. No se puede deshacer.
 anew.sure: ¿De verdad?

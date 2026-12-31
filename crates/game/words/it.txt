@@ -109,6 +109,10 @@ service.new-text: Il primo tocco ti collega. Si disattiva dalle opzioni.
 service.other: È attivo un altro account
 service.other-text: Questi progressi non sono suoi.
 service.ring: {service} può conservare i tuoi obiettivi. Il tasto è nella pausa della mappa.
+progress.map: I tuoi progressi da un altro dispositivo sono qui. Pianeti tuoi: {won} su {all}.
+progress.ring: I tuoi progressi da un altro dispositivo sono qui. Pianeti tuoi: {won} su {all}.
+progress.line won=one: {won} pianeta su {all}
+progress.line: {won} pianeti su {all}
 key.sound: Suoni
 key.music: Musica
 key.motion: Effetti
@@ -141,6 +145,8 @@ anew.skills: {skills} abilità
 anew.bought things=one: {things} acquisto nel negozio
 anew.bought: {things} acquisti nel negozio
 anew.match: la partita su {planet}
+anew.all: Su tutti i tuoi dispositivi. Gli obiettivi restano.
+anew.only: Solo su questo dispositivo.
 anew.hold: Tieni premuto 3 secondi
 anew.then: Tutto torna come al primo avvio. Non si può annullare.
 anew.sure: Davvero?

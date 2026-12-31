@@ -643,7 +643,9 @@ mod tests {
         }
         assert!(names(&game).contains(&word!("said.unheard").into()));
         let rest = |text: &str| {
-            let heard = |line: &&str| ["heard", "told", "unheard"].contains(&line.split(' ').next().unwrap());
+            let heard = |line: &&str| {
+                ["heard", "told", "unheard", "forgot"].contains(&line.split(' ').next().unwrap())
+            };
             text.lines().filter(|line| !heard(line)).map(String::from).collect::<Vec<_>>()
         };
         let after = game.shared.save.to_string();
