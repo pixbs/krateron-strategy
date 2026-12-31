@@ -260,6 +260,9 @@ hold.text turns=one: Halte es noch {turns} Zug, dann gewinnst du.
 hold.text: Halte es noch {turns} Züge, dann gewinnst du.
 cut.name: Land geteilt
 cut.text: Jeder Teil hat eigene Basis und eigenes Lager. Verbinde die Teile.
+stuck.name: Keiner kommt weiter
+stuck.text side=red: Du gewinnst nach diesem Zug: {own} Felder, der Gegner hat {theirs}.
+stuck.text: {side} gewinnt nach diesem Zug: {theirs} Felder, du hast {own}.
 rival.lost-base: {side}: Basis weg
 rival.lost-base-text: Gut: Ein Teil vom Erz gehört dir. Sie gründen eine neue.
 rival.cut: {side} ist geteilt
@@ -405,6 +408,9 @@ end.more-units: Wer keine Einheit verliert, bekommt mehr Punkte.
 end.held: {side} hielt {wanted} von {land} Feldern {turns} Züge lang.
 end.held turns=1: {side} hielt {wanted} von {land} Feldern.
 end.last-base: Zug {turn}: Rang {rank} nahm deine letzte Basis.|Für eine neue war kein Feld mehr frei.
+end.stuck side=red: Niemand konnte mehr ein Feld nehmen. Du hieltest {own}, der Gegner {theirs}.
+end.stuck: Niemand konnte mehr ein Feld nehmen. {side} hielt {theirs}, du {own}.
+end.stuck-equal: Niemand konnte mehr ein Feld nehmen. Bei je {theirs} Feldern gewinnt der Gegner.
 advice.starved: Deine Einheiten sind erloschen. Rechne die Energie nach, bevor du kaufst.
 advice.base: Der Gegner kam an Rang 1 vorbei. Lass einen Rang 2 bei der Basis, oder schlag zuerst zu.
 advice.units: Der Gegner hatte mehr Einheiten. Jede nimmt 1 Feld pro Zug.
@@ -497,7 +503,7 @@ guide.energy: Ein leeres Feld gibt 1, Solarzellen geben 2. Einheiten fressen 1 o
 guide.skills: Ein gewonnener Planet gibt dir eine Technik, für immer. In einer Partie lernst du sie für Erz. Mit jeder wird die nächste teurer.
 guide.bases: Rang 2 kann eine Basis nehmen. Land ohne Basis gründet eine neue, wo keine Einheit steht. Geht das nicht, ist alles verloren, auch die Einheiten.
 guide.towers: Ein Turm bewacht sein Feld und deine Felder daneben: Rang 1 und 2 bleiben draußen. Ein Hochturm hält alle auf, für 3 Energie pro Zug. Ohne Energie hält er niemanden auf.
-guide.win: Halte Land bis zum Strich, meist 3 Züge lang, oder nimm alle Basen der Gegner. Dann gewinne oder spiel weiter. Du verlierst ohne Basis, oder wenn ein Gegner gewinnt.
+guide.win: Halte Land bis zum Strich, meist 3 Züge lang, oder nimm alle Basen der Gegner. Dann gewinne oder spiel weiter. Du verlierst ohne Basis, oder wenn ein Gegner gewinnt. Kommt keiner weiter, gewinnt, wer die meisten Felder hat.
 
 # WHO SPEAKS
 who.ring: Ring

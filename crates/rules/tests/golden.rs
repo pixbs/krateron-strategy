@@ -146,6 +146,7 @@ fn first(game: &Value) -> State {
         lost: [0; 4],
         earned: [0; 4],
         streak: [0; 4],
+        shut: false,
         winner: None,
         random: Random(0),
     };

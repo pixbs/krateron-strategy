@@ -9,8 +9,8 @@ use game::{Score, first_view};
 use rivals::Mind;
 use rules::{
     Command, Cover, Event, Free, Goal, Level, Logic, Purchase, Random, Rival, Side, Skill, State, TileId,
-    Useful, apply, forecast, galaxies, learnable, legal, neighbours, planets, realm, recruits, start, tie,
-    useful, weeks,
+    Useful, apply, forecast, galaxies, learnable, legal, neighbours, planets, realm, recruits, start, useful,
+    weeks,
 };
 
 use crate::{Outcome, planet, screen};
@@ -192,7 +192,7 @@ struct Played {
     towers: Vec<u32>,
     /// Matches where a high tower stood.
     high: u32,
-    /// Open matches where nobody could take a tile any more.
+    /// Matches that ended because nobody could take a tile any more.
     tied: u32,
 }
 
@@ -300,7 +300,7 @@ fn play_planets(levels: &[&Level], games: Option<u32>, seconds: u64) -> Outcome 
     }
     println!(
         "turns: until the win, for nobody until the loss. open: not over in {OPEN} turns, for nobody in {IDLE}. \
-         tied: so many of these, where nobody could take a tile any more"
+         tied: so many ended because nobody could take a tile any more"
     );
     println!("\u{b1}: how far the share may be off. ?: a limit lies within that, more matches would tell\n");
     println!(
@@ -748,9 +748,8 @@ fn one_game(level: &Level, bot: Bot, seed: u32, most: u32) -> Played {
         played.points.push(score.points());
     } else if state.winner.is_some() || !red_lives(&state) {
         played.lost.push(turns);
-    } else {
-        played.tied = tie(&state).is_some().into();
     }
+    played.tied = (state.winner.is_some() && state.shut).into();
     played
 }
 

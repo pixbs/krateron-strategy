@@ -200,12 +200,12 @@ fn went(game: &Match) -> Option<TileId> {
     }
 }
 
-fn land(state: &State, side: Side) -> usize {
+pub(super) fn land(state: &State, side: Side) -> usize {
     state.tiles.iter().filter(|tile| tile.side == Some(side)).count()
 }
 
 /// The rival with the most land.
-fn strongest(state: &State) -> Option<Side> {
+pub(super) fn strongest(state: &State) -> Option<Side> {
     state.sides.iter().copied().filter(|side| *side != PLAYER).max_by_key(|side| land(state, *side))
 }
 

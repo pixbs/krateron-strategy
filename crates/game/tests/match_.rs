@@ -420,3 +420,24 @@ fn a_rival_who_meets_his_goal_wins() {
     game.send(Command::End).unwrap();
     assert_eq!(game.winner(), Some(Side::Blue));
 }
+
+/// Red has 8 tiles and blue 6, all shut by units, and nobody has more than rank 1.
+#[test]
+fn a_match_in_which_nobody_can_go_on_is_won_with_the_most_tiles() {
+    let mut level = planet(31).clone();
+    level.rivals.clear();
+    level.first = "planet 2\nsides red blue\nallow unit\nspread 0\ngoal land 60 turns 1
+        land 0 2-4 6 8-9 11-12 15-16 18-19 21\nred 0 3 6 8-9 11-12 15\nblue 2 4 16 18-19 21\nbase 0 2
+        red rank1 3 8\nblue rank1 4 16 18\nstore 0 3 9\nstore 2 2 9"
+        .parse()
+        .unwrap();
+    let mut game = Match::start(&level);
+    for turn in 1..=2 {
+        assert_eq!(game.winner(), None);
+        game.send(Command::End).unwrap();
+        game.send(Command::End).unwrap();
+        assert_eq!((game.state().shut, game.tally().turns), (true, turn));
+    }
+    assert_eq!(game.winner(), Some(PLAYER));
+    assert_eq!(opened(&text(game), &level).winner(), Some(PLAYER));
+}

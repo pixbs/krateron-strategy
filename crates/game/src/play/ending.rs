@@ -15,7 +15,7 @@ use rules::{
 use super::figure::{self, Turns};
 use super::hud::Zones;
 use super::stage::{Room, Stage};
-use super::{line, sheet, skills};
+use super::{line, lost, sheet, skills};
 use crate::ball;
 use crate::free::scenery;
 use crate::match_::{EASIER, Match, PLAYER, Scenery, begin, find, played};
@@ -218,11 +218,23 @@ fn more(score: &Score, par: u32) -> Option<String> {
     })
 }
 
+/// It ended because nobody could take a tile any more, and what each had: R-VIC-07.
+fn stuck(state: &State, winner: Side) -> Option<String> {
+    let [own, theirs] = line::held(state, winner);
+    let side = line::side(winner);
+    state.shut.then(|| match own == theirs {
+        true => word!("end.stuck-equal", side = side, theirs = theirs),
+        false => word!("end.stuck", side = side, own = own, theirs = theirs),
+    })
+}
+
 /// Why the match is lost, and what to do better: `docs/play.md`, "Who speaks".
 fn lesson(game: &Match, winner: Side) -> (String, &'static str) {
     let (state, tally) = (game.state(), game.tally());
     let alive = state.tiles.iter().any(|tile| tile.side == Some(PLAYER) && tile.cover == Cover::Base);
-    let why = if alive {
+    let why = if let Some(why) = stuck(state, winner).filter(|_| state.winner.is_some()) {
+        why
+    } else if alive {
         let (percent, turns) = match state.goal {
             Goal::Land { percent, turns } => (percent, turns),
             // R-VIC-03.
@@ -466,12 +478,13 @@ fn ring_on(service: Service) -> Page {
 impl Ending {
     fn new(level: &Level, winner: Side, state: State) -> Self {
         let name = word!("end.name", planet = story::name(level), side = controls::whose(winner));
+        let why = stuck(&state, winner).filter(|_| winner == PLAYER);
         Self {
             level: level.id,
             hard: false,
             won: winner == PLAYER,
             state,
-            lines: vec![Line::Name(name)],
+            lines: [Line::Name(name)].into_iter().chain(why.map(|why| Line::thing("", "", &why))).collect(),
             says: Vec::new(),
             said: 0,
             turns: Turns::default(),
@@ -599,7 +612,8 @@ impl Ending {
                 sign: flat(word),
                 name: gift.name.into(),
                 number: String::new(),
-                words: gift.line.into(),
+                // The reason of the end takes their room.
+                words: if new.state.shut { "" } else { gift.line }.into(),
                 page: word.parse().ok(),
             });
         }
@@ -619,7 +633,7 @@ impl Ending {
             }
         }
         // The receipt that opens free play is full without it.
-        let tip = more(&win.score, par).filter(|_| win.gives != Some("free"));
+        let tip = more(&win.score, par).filter(|_| win.gives != Some("free") && !new.state.shut);
         new.lines.extend(tip.map(|words| Line::thing("again", "", &words)));
         new
     }
@@ -1246,6 +1260,27 @@ pub(crate) const SCENES: &[Scene] = &[
         };
         Box::new(Shown { make, scenery: scenery(view()).with(Race::Keep.into()), end: None })
     }),
+    ("win-stuck", || {
+        Shown::scene(|| {
+            let mut level = find(planets(), 41).expect("a planet of the map").clone();
+            level.first = lost::stuck(PLAYER);
+            let win = Win { score: Score::new(level.par, 21, 1, 0), coins: 1, gives: Some("high") };
+            Ending::won(
+                &level,
+                State { winner: Some(PLAYER), shut: true, ..level.first.clone() },
+                win,
+                false,
+                Brought { coins: [9, 46], coin: true, ..Brought::default() },
+            )
+        })
+    }),
+    ("loss-stuck", || {
+        Shown::scene(|| {
+            let mut level = find(planets(), 31).expect("a planet of the map").clone();
+            level.first = State { winner: Some(Side::Blue), shut: true, ..lost::stuck(Side::Blue) };
+            Ending { says: Vec::new(), ..Ending::lost(&level, &Match::start(&level), Side::Blue) }
+        })
+    }),
     ("loss", || Shown::scene(|| Ending { says: Vec::new(), ..lost(40) })),
     ("loss-base", || Shown::scene(|| Ending { says: Vec::new(), ..lost(33) })),
     ("loss-two", || {
@@ -1542,12 +1577,15 @@ mod tests {
                 coin: true,
             };
             let win = Win { score, coins: 2, gives };
+            let shut = State { shut: true, ..level.first.clone() };
+            let tied = Win { score: Score::new(level.par, 14, 3, 1), ..win };
+            let tied = Ending::won(level, shut, tied, false, brought());
             let won = Ending::won(level, level.first.clone(), win, false, brought());
             let mut lost = Ending::lost(level, &Match::start(level), Side::Yellow);
             let why = "Turn 40: rank 3 took your last base.|No free tile was left for a new one.";
             let better = "They came past rank 1. Keep a rank 2 beside the base, or strike first.";
             lost.lines.splice(1.., [Line::thing("", "", why), Line::thing("again", "", better)]);
-            for ending in [&won, &lost] {
+            for ending in [&won, &tied, &lost] {
                 for screen in [PHONE, WINDOW, screen(585, 745), screen(390, 560)] {
                     is_whole(ending, &Zones::new(&screen));
                 }

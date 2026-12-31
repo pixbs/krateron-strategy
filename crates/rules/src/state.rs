@@ -157,6 +157,8 @@ pub struct State {
     pub lost: [u32; 4],
     pub earned: [i32; 4],
     pub streak: [u32; 4],
+    /// Nobody could take anything any more when the last round was complete: R-VIC-07.
+    pub shut: bool,
     pub winner: Option<Side>,
     pub random: Random,
 }
