@@ -65,7 +65,7 @@ How they are drawn: `docs/interface.md`, "Marks on the ground". Picture: [phone]
 | Land is cut off with no room for a base | Its units break apart, and it is nobody's in the same picture | A rival's: the line says how many units he lost, and why |
 | A base founds itself | It rises from the ground, stones lie on its way | The line says why, and whether it is good or bad: his base fell, his land is cut in two, yours is |
 | The base moved | It flies in an arc from the old tile to the new one. A rival's: the stones of its way lie there until the next command, also to the second base of a land that was cut | |
-| Energy runs out next turn | The very units that will go dark show a cracked light | Energy shows the stock now and next turn, with the broken sign. No question asked |
+| Energy runs out next turn | The very units that will go dark show a cracked light | Energy shows the stock now and what the turn takes, those units counted as if they ate: `0-1`, with the broken sign. No question asked |
 
 - Next turn's ore and energy, who goes dark and whether this turn wins come from one place: end the turn on a copy of the state. No second set of formulas.
 - Always there: the goal, undo, or close while something is chosen, end turn. On a phone under the thumb. A tap on the goal says it in words.
@@ -324,7 +324,7 @@ The ring is a ring of light on a stand, and its voice is the wave in it. Eight m
 | `claim` | the first tile was taken. Said once on each planet that has words of its own for it |
 | `ore` | the base can pay for something for the first time |
 | `skill` | a skill can be paid for the first time |
-| `energy` | next turn there is too little energy |
+| `energy` | together with the lesson Energy: this turn or the next one ends with too little energy |
 | `dark` | a unit went dark |
 | `rival` | the first turn of a rival is over |
 | `base` | an own base has fallen |
@@ -365,7 +365,7 @@ A new thing shows itself at work until the player has done it once: a small scen
 |---|---|---|---|
 | Land | on First steps | a tile was taken | page Land |
 | Unit | a base can buy one | one was bought | a base sells a unit |
-| Energy | a unit will go dark | a turn ended with none gone dark | page Energy |
+| Energy | a unit goes dark at the end of this turn, or of the next one if no land is taken: `hungry` in `lesson.rs` | at once when that is no longer so, and it is back with an undo. For good after a turn that ended so | page Energy |
 | Skills | there is ore for the first one | one was learnt | page Skills |
 | Rank 2, Rank 3 | learnt, and there is ore | a unit was raised | its skill |
 | Bases | rank 2 reaches a rival's base | one was taken | page Bases |

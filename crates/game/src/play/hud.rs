@@ -264,7 +264,8 @@ impl View<'_> {
         answers.holding(at)?.realm.base
     }
 
-    /// Its store: now, and what the next turn brings. In a rival's turn nobody can count on that.
+    /// Its store: now, and what the next turn brings. Units that go dark count as if they ate, so it says why they do.
+    /// In a rival's turn nobody can count on that.
     fn stock(&self) -> Option<(Store, Store)> {
         let state = self.game.state();
         if state.side != PLAYER {
@@ -276,6 +277,10 @@ impl View<'_> {
         let now = *state.stores.get(&base)?;
         let mut next = *answers.forecast.state.stores.get(&base)?;
         next -= now;
+        let here =
+            |at: &&TileId| answers.holding(**at).is_some_and(|holding| holding.realm.base == Some(base));
+        let dark = answers.dark.iter().filter(here).filter_map(|at| state.tiles[*at].unit);
+        dark.for_each(|unit| next -= unit.rank.upkeep());
         Some((now, next))
     }
 
