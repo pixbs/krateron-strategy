@@ -73,7 +73,8 @@ object Game {
      *  `score 1312`. Sent twice it changes nothing. Empty: nothing new. */
     external fun achieved(): ByteBuffer
 
-    /** Shows the weekly planet, wherever the game is: somebody came from outside for it. A match waits, none begins. */
+    /** Shows the weekly planet, wherever the game is: somebody came from outside for it. A match waits, none begins. Who
+     *  is not connected is asked first: `on` follows only after a yes. */
     external fun week()
 
     /** One progress on all devices of a player. Outside lies one text that all of them share. Always in this order: read

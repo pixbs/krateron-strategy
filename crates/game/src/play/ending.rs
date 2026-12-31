@@ -1010,8 +1010,7 @@ impl Ending {
             Item::Map => false,
             Item::Title => return Ended::Go(Go::Title),
             Item::Board(_) => {
-                shared.open("leaderboard-week");
-                return Ended::Held;
+                return shared.open_week().map_or(Ended::Held, Ended::Go);
             }
             Item::Guide(skill) => return Ended::Go(Go::Guide(Some(skill))),
             Item::Other => {

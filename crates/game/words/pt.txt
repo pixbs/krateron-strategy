@@ -105,7 +105,13 @@ key.leaderboards: Placares
 key.game-center: Game Center
 key.play-games: Play Games
 service.new: Ainda falta conectar
-service.new-text: O primeiro toque conecta você. Dá para desligar nos ajustes.
+service.tap: Um toque em Conquistas ou Placares conecta você.
+service.apple: A Apple passa a saber quando você joga, suas conquistas e seus pontos.
+service.google: O Google passa a saber quando você joga, suas conquistas e pontos, e copia seu progresso.
+service.seen: Os outros veem seu nome, sua imagem e seus pontos.
+service.ends: Dá para desligar nos ajustes.
+service.ask: Conectar ao {service}?
+key.connect: Conectar
 service.other: Outra pessoa está conectada
 service.other-text: Este progresso não é dela.
 service.ring: O {service} pode guardar suas conquistas. O botão fica na pausa do mapa.

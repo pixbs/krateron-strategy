@@ -171,7 +171,16 @@ impl Shared {
         }
     }
 
-    /// Opens something that a [`Service`] keeps. The first tap connects the player.
+    /// The leaderboard of the weekly planet. Who is not connected is asked first, and led there.
+    pub fn open_week(&mut self) -> Option<Go> {
+        let is_on = self.save.settings.service == Some(true);
+        if is_on {
+            self.open(BOARD);
+        }
+        (!is_on).then_some(Go::Connect(Some(BOARD)))
+    }
+
+    /// Opens something that a [`Service`] keeps, and connects the player: he has read what that sends.
     pub fn open(&mut self, what: &str) {
         if self.save.settings.service != Some(true) {
             self.connect(true);
@@ -264,7 +273,19 @@ pub(crate) enum Joined {
     Other,
 }
 
+/// `leaderboard-week` of `Game::asks`.
+const BOARD: &str = "leaderboard-week";
+
 impl Service {
+    /// What goes to whom from the first tap on, who sees it, and how it ends: each in a row of its own.
+    pub(crate) fn tells(self) -> String {
+        let sends = match self {
+            Service::GameCenter => word!("service.apple"),
+            Service::PlayGames => word!("service.google"),
+        };
+        [sends, word!("service.seen"), word!("service.ends")].join("|")
+    }
+
     /// The sign of the leaderboards where they stand alone. Google wants its controller beside whatever leads to it.
     pub(crate) fn board(self) -> &'static str {
         match self {
@@ -307,6 +328,8 @@ pub(crate) enum Go {
     Week,
     /// The match on it: the try that is open, else that of today.
     Try,
+    /// The question before the player is connected, and what opens after a yes. The place it was opened from waits as it is.
+    Connect(Option<&'static str>),
     /// The question before a try is given up. The place it was opened from waits as it is.
     GiveUp,
     /// A level from its start, by its number.
@@ -347,6 +370,7 @@ pub(crate) fn open(go: Go, shared: &Shared) -> Box<dyn Place> {
         Go::Far(east) => Box::new(map::Map::far(shared, east)),
         Go::Play { level, hard } => Box::new(play::Play::start(level, hard)),
         Go::Left | Go::Try => Box::new(play::Play::left()),
+        Go::Connect(opens) => Box::new(anew::Page::connect(shared, opens)),
         Go::GiveUp => Box::new(anew::Page::give_up(shared)),
         Go::Guide(thing) => Box::new(guide::Guide::at(thing)),
         Go::Store => Box::new(store::Store::default()),

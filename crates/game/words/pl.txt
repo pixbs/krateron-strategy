@@ -90,7 +90,13 @@ key.leaderboards: Tabele wyników
 key.game-center: Game Center
 key.play-games: Play Games
 service.new: Jeszcze nie połączono
-service.new-text: Pierwsze dotknięcie łączy. W opcjach można to wyłączyć.
+service.tap: Dotknij Osiągnięć lub Tabel wyników, by połączyć.
+service.apple: Apple dowie się, kiedy grasz, i pozna twoje osiągnięcia i wyniki.
+service.google: Google dowie się, kiedy grasz, pozna twoje osiągnięcia i wyniki i zachowa kopię postępów.
+service.seen: Inni widzą twój nick, awatar i wyniki.
+service.ends: W opcjach można to wyłączyć.
+service.ask: Połączyć z {service}?
+key.connect: Połącz
 service.other: Zalogowany jest ktoś inny
 service.other-text: Te postępy do niego nie należą.
 service.ring: {service} może przechować twoje osiągnięcia. Przycisk jest w pauzie mapy.

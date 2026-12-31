@@ -109,11 +109,26 @@ key.leaderboards: Leaderboards
 # your language. The head above the two keys, and a key of the settings, on or off. Room: 59 pixels, 2 rows.
 key.game-center: Game Center
 key.play-games: Play Games
-# The plate above the two keys: nothing is sent there yet. A name, then what a tap does. The settings: `key.settings`, there
-# it is switched off again. Room: 172 pixels, 2 rows.
+# The plate above the two keys: nothing is sent there yet. Room: 172 pixels, 2 rows.
 service.new: Not connected yet
-# Room: 172 pixels, 4 rows.
-service.new-text: The first tap connects you. The settings can end it.
+# Below it four sentences, each in a row of its own: what connects, what then goes to Apple or Google, who else sees it, how it
+# ends. The law wants them to be true and easy to read: no fact may be lost. This one names the two keys as
+# `key.achievements` and `key.leaderboards` do. Room: 172 pixels, 3 rows.
+service.tap: A tap on Achievements or Leaderboards connects you.
+# On iPhone, with Game Center. What somebody has achieved: `key.achievements`. Room: 172 pixels, 3 rows.
+service.apple: Apple then learns when you play, your achievements and scores.
+# On Android, with Play Games. Google also keeps a copy of the progress. Room: 172 pixels, 4 rows.
+service.google: Google then learns when you play, your achievements and scores, and keeps a copy of your progress.
+# Other players, in the leaderboards. The picture: the one they have chosen for themselves there. Room: 172 pixels, 3 rows.
+service.seen: Others see your name, picture and scores.
+# The settings: `key.settings`, there it is switched off again. Room: 172 pixels, 2 rows.
+service.ends: You can end it in the settings.
+# The question before somebody is connected who comes from elsewhere: from a challenge of a friend, from the weekly planet or
+# from the settings. Below it the same sentences without the first. {service}: Game Center or Play Games. Room: 172 pixels,
+# 2 rows.
+service.ask: Connect to {service}?
+# The key that says yes to it, beside Back. Room: 80 pixels, 2 rows.
+key.connect: Connect
 # The same plate when another person is signed in on this phone: what was won here is not theirs, so nothing is sent.
 # Room: 172 pixels, 2 rows.
 service.other: Somebody else is signed in

@@ -105,7 +105,13 @@ key.leaderboards: Classifiche
 key.game-center: Game Center
 key.play-games: Play Games
 service.new: Collegamento non attivo
-service.new-text: Il primo tocco ti collega. Si disattiva dalle opzioni.
+service.tap: Un tocco su Obiettivi o Classifiche ti collega.
+service.apple: Apple saprà quando giochi, i tuoi obiettivi e i tuoi punti.
+service.google: Google saprà quando giochi, i tuoi obiettivi e i tuoi punti, e terrà una copia dei tuoi progressi.
+service.seen: Gli altri vedono il tuo nome, la tua immagine e i tuoi punti.
+service.ends: Si disattiva dalle opzioni.
+service.ask: Collegarsi a {service}?
+key.connect: Collega
 service.other: È attivo un altro account
 service.other-text: Questi progressi non sono suoi.
 service.ring: {service} può conservare i tuoi obiettivi. Il tasto è nella pausa della mappa.

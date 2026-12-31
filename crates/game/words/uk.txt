@@ -91,7 +91,13 @@ key.leaderboards: Таблиці лідерів
 key.game-center: Game Center
 key.play-games: Play Ігри
 service.new: Ще не підключено
-service.new-text: Перший дотик підключить. В опціях це можна вимкнути.
+service.tap: Підключить кнопка «Досягнення» або «Таблиці лідерів».
+service.apple: Apple дізнається, коли ти граєш, твої досягнення й рахунок.
+service.google: Google дізнається, коли ти граєш, твої досягнення й рахунок та збереже копію твого поступу.
+service.seen: Інші бачать твоє ім’я, аватар і рахунок.
+service.ends: В опціях це можна вимкнути.
+service.ask: Підключити {service}?
+key.connect: Підключити
 service.other: Тут інший акаунт
 service.other-text: Цей поступ належить не йому.
 service.ring: Сервіс {service} може зберігати твої досягнення. Кнопка в паузі мапи.

@@ -14,7 +14,7 @@ use crate::words::{Named, named, word};
 use crate::{Control, Input, Key, Player, Service, Sound};
 
 /// What a shell opens: `Game::link`.
-const PRIVACY: &str = "https://krateron.com/privacy";
+pub(crate) const PRIVACY: &str = "https://krateron.com/privacy";
 
 /// Large letters above the keys, and what is free below them.
 const TITLE: i32 = 34;
@@ -336,10 +336,8 @@ impl Page {
         let still = shared.still;
         let settings = &mut shared.save.settings;
         match item {
-            Item::Service(_) => {
-                let on = settings.service == Some(true);
-                shared.connect(!on);
-            }
+            Item::Service(_) if settings.service == Some(true) => shared.connect(false),
+            Item::Service(_) => return self.go = Some(Go::Connect(None)),
             Item::Back => return self.go = Some(Go::Back),
             Item::Language => return self.go = Some(Go::Languages),
             Item::Unhear => return self.go = Some(Go::Unhear),

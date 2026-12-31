@@ -73,6 +73,7 @@ const uint8_t *game_asks(void);
 /// "score 1312". Sent twice it changes nothing. Length 0: nothing new.
 const uint8_t *game_achieved(void);
 /// Shows the weekly planet, wherever the game is: somebody came from outside for it. A match waits as it is, none begins.
+/// Who is not connected is asked first what the first tap on a key says: "on" follows only after a yes.
 void game_week(void);
 
 /// One progress on all devices of a player. Outside lies one text that all of them share. Always in this order: read it,

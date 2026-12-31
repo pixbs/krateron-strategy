@@ -436,7 +436,7 @@ Shown when a planet is won: [phone](interface/win-phone.png), [desktop](interfac
 
 `Input::Service`: what the device has, and who is signed in there. `Game::asks`: what the shell has to do. On the web and in the app from GitHub there is nothing, so no key and no word of it.
 
-- **Nothing connects before the player has tapped.** `service never` in the save. A tap on Achievements, Leaderboards or the switch in the settings turns it `on`, the switch turns it `off`, both at once. It is kept with the settings, a new start leaves it.
+- **Nothing connects before the player has tapped.** `service never` in the save. A tap on Achievements or Leaderboards in the pause of the map turns it `on`, for the plate above them says what goes to whom. Where the plate has no room, and from everywhere else, the weekly planet, its receipt, the switch, `Game::week` from outside, the question `Go::Connect` says the same first, and only Connect turns it `on`. The switch turns it `off` at once. It is kept with the settings, a new start leaves it.
 - After each start the shell hears first how it stands, before the first picture. Then only what is new: `on`, `off`, `anew` after a new start, `achievements`, `leaderboards` and `leaderboard-week` to open them, and each try on the weekly planet that has ended: "The weekly planet".
 - As long as the shell says that nobody is connected, the plate above the keys says so too. With somebody else signed in the keys do nothing.
 - Ring tells of it once, with the first win after which Tuff is won, if nobody has tapped. `heard service`. Talks anew brings it again.
