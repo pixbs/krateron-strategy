@@ -157,7 +157,9 @@ pub struct State {
     pub lost: [u32; 4],
     pub earned: [i32; 4],
     pub streak: [u32; 4],
-    /// Nobody could take anything any more when the last round was complete: R-VIC-07.
+    /// So many rounds were complete when a tile last changed its side, or red could take one: R-VIC-08.
+    pub since: u32,
+    /// Red has lost if it is so once more when this round is complete: R-VIC-07, R-VIC-08.
     pub shut: bool,
     pub winner: Option<Side>,
     pub random: Random,

@@ -1,4 +1,4 @@
-//! Nobody can ever take anything any more: R-VIC-07.
+//! Red can never take anything any more: R-VIC-07, R-VIC-08.
 
 use crate::ask::{beside, needs};
 use crate::board::neighbours;
@@ -9,31 +9,47 @@ use crate::turn::settle;
 /// After so many turns the drills leave over the same again: `DRILL_EATS`.
 const ROUND: u32 = 3;
 
-/// Who wins if nobody can ever take a tile any more, None while somebody could: the rival with the most tiles, however
-/// many red has. One step is enough to look at: what stands in the way goes only where something is taken.
+/// So many rounds without a change are enough, and before the last of them it is said: R-VIC-08.
+const PATIENCE: u32 = 10;
+
+/// Who wins if red can never take a tile any more, and nobody else can or has for long. None while it is open: the rival
+/// with the most tiles, however many red has.
 pub fn tie(state: &State) -> Option<Side> {
     let living = living(state);
-    if state.winner.is_some() || living.len() < 2 || !matches!(state.goal, Goal::Land { .. }) {
+    let is_over = state.winner.is_some() || living.len() < 2 || !living.contains(&Side::Red);
+    if is_over || !matches!(state.goal, Goal::Land { .. }) || !shut_in(state) {
         return None;
     }
-    let realms = realms(state);
-    let is_open = |state: &State| {
-        let mut all = state.clone();
-        for &side in &living {
-            all.learnt[side as usize] = learnable(state, side).to_vec();
-        }
-        realms.iter().filter(|realm| living.contains(&realm.side)).any(|realm| opens(&all, realm))
-    };
-    // Mostly somebody can go on right now, and that is quick to see.
-    if is_open(state) || is_open(&lasting(state, &realms)) {
+    let rivals = || living.iter().copied().filter(|side| *side != Side::Red);
+    let stands_still = state.turn.saturating_sub(state.since) + 1 >= PATIENCE;
+    if !stands_still && !is_shut(state, &rivals().collect::<Vec<_>>()) {
         return None;
     }
     let tiles = |side: Side| state.tiles.iter().filter(|tile| tile.side == Some(side)).count();
-    let rivals = living.iter().copied().rev().filter(|side| *side != Side::Red);
-    let most = rivals.max_by_key(|&side| tiles(side))?;
+    let most = rivals().rev().max_by_key(|&side| tiles(side))?;
     // Who holds the land the level asks for wins by that.
     let holds = |side: &Side| *side != most && state.streak[*side as usize] > 0;
     (!living.iter().any(holds)).then_some(most)
+}
+
+/// Whether red can never take a tile any more.
+pub(crate) fn shut_in(state: &State) -> bool {
+    is_shut(state, &[Side::Red])
+}
+
+/// Whether none of these sides can ever take a tile any more. One step is enough to look at: what stands in the way goes
+/// only where something is taken.
+fn is_shut(state: &State, sides: &[Side]) -> bool {
+    let realms = realms(state);
+    let is_open = |state: &State| {
+        let mut all = state.clone();
+        for &side in sides {
+            all.learnt[side as usize] = learnable(state, side).to_vec();
+        }
+        realms.iter().filter(|realm| sides.contains(&realm.side)).any(|realm| opens(&all, realm))
+    };
+    // Mostly somebody can go on right now, and that is quick to see.
+    !is_open(state) && !is_open(&lasting(state, &realms))
 }
 
 /// Whether the realm could take a tile beside it, with all the ore there is. Its side knows all it can learn.
@@ -207,6 +223,55 @@ mod tests {
             .replace("rank1", "rank2");
         assert_eq!(tie(&state(&shut)), Some(Side::Blue));
         assert_eq!(tie(&state(&format!("{shut}\nspread 10"))), None);
+    }
+
+    /// First steps with four free tiles behind blue, and red can take nothing.
+    fn siege() -> State {
+        state(
+            &format!("{FIRST}\nred 11\nblue 8\nred rank1 6\nblue rank1 8")
+                .replace("blue 2 4 19 21", "blue 2 4"),
+        )
+    }
+
+    fn round(state: &State) -> State {
+        let end = |state: &State| apply(state, Command::End).unwrap().0;
+        end(&end(state))
+    }
+
+    #[test]
+    fn ten_rounds_without_a_change_are_a_loss() {
+        let mut first = siege();
+        first.tiles[18].side = Some(Side::Blue);
+        let known = (0..9).fold(first, |state, _| {
+            assert!(!state.shut && state.winner.is_none(), "round {}", state.turn);
+            round(&state)
+        });
+        assert_eq!((known.shut, known.winner), (true, None));
+        assert_eq!(known.to_string().parse(), Ok(known.clone()));
+        let over = round(&known);
+        assert_eq!((over.shut, over.winner, over.turn), (true, Some(Side::Blue), 10));
+
+        // A unit of blue steps back in the last round: that opens 8 for red.
+        let half = apply(&known, Command::End).unwrap().0;
+        let opened = apply(&half, Command::Move { from: 8, to: 18 }).unwrap().0;
+        let goes_on = apply(&opened, Command::End).unwrap().0;
+        assert_eq!((goes_on.shut, goes_on.winner, goes_on.since), (false, None, 10));
+    }
+
+    #[test]
+    fn a_siege_with_a_tile_every_eighth_round_goes_on() {
+        let mut state = siege();
+        for at in [18, 19, 21, 16] {
+            for _ in 0..7 {
+                state = round(&state);
+                assert_eq!((state.shut, state.winner), (false, None), "round {}", state.turn);
+            }
+            let half = apply(&state, Command::End).unwrap().0;
+            let taken = apply(&half, Command::Beyond { base: 2, at }).unwrap().0;
+            state = apply(&taken, Command::End).unwrap().0;
+            assert_eq!(state.since, state.turn);
+        }
+        assert!(state.shut, "now nobody can take anything");
     }
 
     /// Four islands. Crossing leads from one to the other.

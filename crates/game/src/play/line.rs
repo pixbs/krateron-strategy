@@ -345,7 +345,7 @@ pub(crate) fn news(game: &Match) -> Option<Words> {
     stuck(state).or(warns).or_else(cut).or_else(|| lost(game)).or_else(|| holds(game))
 }
 
-/// Nobody gets any farther, and this is the last turn: R-VIC-07. One step back opens the way for a rival, mostly.
+/// Nobody gets any farther, and this is the last turn: R-VIC-07, R-VIC-08. One step back opens the way for a rival, mostly.
 fn stuck(state: &State) -> Option<Words> {
     tie(state).filter(|_| state.shut)?;
     let opens = |command| apply(state, command).is_ok_and(|(next, _)| tie(&next).is_none());
