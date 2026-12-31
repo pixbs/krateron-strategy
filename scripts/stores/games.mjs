@@ -185,7 +185,7 @@ function wanted(list) {
     attributes: {
       referenceName: id, defaultFormatter: 'INTEGER', scoreSortType: 'DESC', submissionType: 'BEST_SCORE', visibility: 'SHOW_FOR_ALL',
       scoreRangeStart: String(from), scoreRangeEnd: String(to),
-      ...(weekly && { recurrenceStartDate: nextSunday(), recurrenceDuration: 'P7D', recurrenceRule: 'FREQ=WEEKLY;INTERVAL=1' }),
+      ...(weekly && { recurrenceStartDate: nextSunday(), recurrenceDuration: 'PT168H', recurrenceRule: 'FREQ=DAILY;INTERVAL=7' }),
     },
   }));
   const wide = picture('apple', 'week', 3840, 2160);
@@ -353,10 +353,9 @@ async function differences(items, words) {
     }
   }
 
-  const challenge = found.challenge.week;
-  if (challenge && challenge.relationships.leaderboardV2?.data?.id !== ids.leaderboard.week) {
-    const type = 'gameCenterChallenges';
-    changes.push({ say: 'challenge week stands on another leaderboard', run: () => call('PATCH', `/v1/${type}/${challenge.id}`, { type, id: challenge.id, relationships: { leaderboardV2: ref('gameCenterLeaderboards', ids.leaderboard.week) } }) });
+  // Apple drops the leaderboard without a word when the challenge is made or changed: only this address takes it.
+  if (!ids.challenge.week || found.challenge.week?.relationships.leaderboardV2?.data?.id !== ids.leaderboard.week) {
+    changes.push({ say: 'challenge week does not stand on the leaderboard week', run: () => call('PATCH', `/v1/gameCenterChallenges/${ids.challenge.week}/relationships/leaderboardV2`, { type: 'gameCenterLeaderboards', id: ids.leaderboard.week }) });
   }
   if (!ids.activity.week || found.leaderboard.week?.relationships.activity?.data?.id !== ids.activity.week) {
     changes.push({ say: 'activity week does not lead to the leaderboard week', run: () => call('PATCH', `/v2/gameCenterLeaderboards/${ids.leaderboard.week}/relationships/activity`, { type: 'gameCenterActivities', id: ids.activity.week }) });
