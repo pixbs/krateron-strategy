@@ -9,8 +9,8 @@ use game::{Score, first_view};
 use rivals::Mind;
 use rules::{
     Command, Cover, Event, Free, Goal, Level, Logic, Purchase, Random, Rival, Side, Skill, State, TileId,
-    Useful, apply, forecast, galaxies, learnable, legal, neighbours, planets, realm, recruits, start, useful,
-    weeks,
+    Useful, apply, forecast, galaxies, learnable, legal, neighbours, planets, realm, recruits, start, tie,
+    useful, weeks,
 };
 
 use crate::{Outcome, planet, screen};
@@ -192,6 +192,8 @@ struct Played {
     towers: Vec<u32>,
     /// Matches where a high tower stood.
     high: u32,
+    /// Open matches where nobody could take a tile any more.
+    tied: u32,
 }
 
 impl Played {
@@ -206,6 +208,7 @@ impl Played {
             all.first.extend(one.first);
             all.towers.extend(one.towers);
             all.high += one.high;
+            all.tied += one.tied;
         }
         all.won.sort_unstable();
         all.lost.sort_unstable();
@@ -296,11 +299,12 @@ fn play_planets(levels: &[&Level], games: Option<u32>, seconds: u64) -> Outcome 
         return Ok(());
     }
     println!(
-        "turns: until the win, for nobody until the loss. open: not over in {OPEN} turns, for nobody in {IDLE}"
+        "turns: until the win, for nobody until the loss. open: not over in {OPEN} turns, for nobody in {IDLE}. \
+         tied: so many of these, where nobody could take a tile any more"
     );
     println!("\u{b1}: how far the share may be off. ?: a limit lies within that, more matches would tell\n");
     println!(
-        "planet       level  who plays        matches    won     lost open turns longest points best first skill"
+        "planet       level  who plays        matches    won     lost open tied turns longest points best first skill"
     );
     let mut failed = Vec::new();
     for level in levels {
@@ -320,11 +324,12 @@ fn play_planets(levels: &[&Level], games: Option<u32>, seconds: u64) -> Outcome 
                 _ => format!("\u{b1}{}", played.chance(2.)),
             };
             let line = format!(
-                "{:<6} {:<16} {:>7} {won:>4} % {:<3} {lost:>3} % {open:>2} % {:>5} {:>7} {:>6} {:>4} {first}",
+                "{:<6} {:<16} {:>7} {won:>4} % {:<3} {lost:>3} % {open:>2} % {:>4} {:>5} {:>7} {:>6} {:>4} {first}",
                 if row.hard { "hard" } else { "normal" },
                 row.who,
                 played.games,
                 sure,
+                played.tied,
                 turns(middle(ends)),
                 turns(ends.last().copied()),
                 turns(middle(&played.points)),
@@ -347,7 +352,7 @@ fn play_planets(levels: &[&Level], games: Option<u32>, seconds: u64) -> Outcome 
                 [] => format!("pass{sure}"),
                 faults => format!("FAIL{sure} {}", faults.join(", ")),
             };
-            println!("{name:<12} {line:<94} {verdict}");
+            println!("{name:<12} {line:<99} {verdict}");
         }
         println!();
         if lines.iter().any(|(_, faults, _)| !faults.is_empty()) {
@@ -743,6 +748,8 @@ fn one_game(level: &Level, bot: Bot, seed: u32, most: u32) -> Played {
         played.points.push(score.points());
     } else if state.winner.is_some() || !red_lives(&state) {
         played.lost.push(turns);
+    } else {
+        played.tied = tie(&state).is_some().into();
     }
     played
 }
