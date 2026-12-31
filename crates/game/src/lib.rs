@@ -652,7 +652,9 @@ mod tests {
 
     #[test]
     fn a_scene_asks_nothing_and_the_ring_tells_only_once_and_only_if_nobody_has_tapped() {
+        speak("en");
         let mut scene = Game::scene("feats-first").unwrap();
+        scene.input(Input::Screen(Screen::default()));
         scene.input(Input::Service(None));
         settle(&mut scene);
         tap(&mut scene, "Achievements");

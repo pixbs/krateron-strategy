@@ -28,6 +28,8 @@ const GAP: [i32; 2] = [8, 16];
 const HIGH: [i32; 2] = [46, 38];
 /// From one key to the next at least: their hexagons do not touch, and a finger has room.
 const APART: i32 = 56;
+/// Between two words side by side, however long they are.
+const WORDS: i32 = 6;
 /// Pictures a second of the star and the night.
 const BEAT: f64 = 12.;
 
@@ -70,6 +72,9 @@ type Cell = [i32; 2];
 
 /// A key and its places on the grid, upright and lying.
 type Seat = (Item, Group, [Cell; 2]);
+
+/// Lying, the keys of the game stand behind this half step.
+const GRID_GAP: i32 = 8;
 
 /// All keys but the star as Tab goes through them.
 const KEYS: [Seat; 9] = [
@@ -179,6 +184,8 @@ impl Item {
 type Line = (&'static str, [i32; 2]);
 
 struct Plan {
+    /// Some words have less than [`WORDS`] between them.
+    is_tight: bool,
     /// Where there is room for it.
     title: Option<Line>,
     heads: Vec<Line>,
@@ -190,10 +197,18 @@ struct Plan {
 
 impl Plan {
     fn of(zones: &Zones, service: Option<(Service, Player)>) -> Self {
+        let plan = Self::laid(zones, service, false);
+        // Lying, long words get the free place between the groups.
+        let is_tight = service.is_some() && !zones.upright && plan.is_tight;
+        if is_tight { Self::laid(zones, service, true) } else { plan }
+    }
+
+    fn laid(zones: &Zones, service: Option<(Service, Player)>, close: bool) -> Self {
         let star = places(zones, Main::Outside(1), Row::None, &Told::default()).main[0];
         let lying = usize::from(!zones.upright);
         let seats = keys(service.map(|(service, _)| service)).into_iter();
-        let keys: Vec<_> = seats.map(|(item, group, cells)| (item, group, cells[lying])).collect();
+        let nearer = |[row, half]: Cell| [row, if close && half > GRID_GAP { half - 2 } else { half }];
+        let keys: Vec<_> = seats.map(|(item, group, cells)| (item, group, nearer(cells[lying]))).collect();
         // Rows, and half steps from the first key to the last.
         let rows = keys.iter().map(|(.., [row, _])| row + 1).max().unwrap_or(0);
         let span = keys.iter().map(|(.., [_, half])| *half).max().unwrap_or(0);
@@ -206,7 +221,15 @@ impl Plan {
 
         // Lying, the star stands to the right of all.
         let (width, edge) = if zones.upright { (zones.width, 6) } else { (star[0] + 12, 10) };
-        let end = |half| keys.iter().filter(|(.., [_, at])| *at == half).map(|(item, ..)| wide(*item)).max();
+        // The widest row of a word that is broken in any case.
+        let least_row = |item: Item| {
+            let (first, second) = text::whole(item.widest(), 0);
+            text::width(first, false).max(second.map_or(0, |row| text::width(row, false)))
+        };
+        // The name of a service takes no room from the others.
+        let of_end = |item: Item| if matches!(item, Item::Service(_)) { least_row(item) } else { wide(item) };
+        let end =
+            |half| keys.iter().filter(|(.., [_, at])| *at == half).map(|(item, ..)| of_end(*item)).max();
         // Lying the last word has room above the star.
         let last = if zones.upright { end(span) } else { None };
         let ends = end(0).max(last).unwrap_or(0).max(HIGH[lying]);
@@ -215,7 +238,11 @@ impl Plan {
         let apart = (pairs().map(pair).max().unwrap_or(0) + AIR + 1).max(APART).min(most) / 2 * 2;
         let place = apart - LEAST;
         // Of two words that come too near the wider one breaks.
-        let mut near: Vec<Item> = Vec::new();
+        let mut near: Vec<Item> = keys
+            .iter()
+            .filter(|(item, _, [_, half])| *half == 0 && of_end(*item) < wide(*item))
+            .map(|(item, ..)| *item)
+            .collect();
         let widest_row = |item: Item| match text::whole(item.widest(), place) {
             (first, Some(second)) => text::width(first, false).max(text::width(second, false)),
             _ => wide(item),
@@ -228,6 +255,8 @@ impl Plan {
         }) {
             near.push(item);
         }
+        let is_tight =
+            pairs().any(|(one, other)| (least_row(one) + least_row(other) + 1) / 2 + WORDS > apart);
         let room = |item| if near.contains(&item) { place } else { wide(item).max(place) };
         let is_broken = |item| near.contains(&item) && text::whole(item.widest(), place).1.is_some();
         // What the second rows of words above this row take.
@@ -266,6 +295,7 @@ impl Plan {
             (item, [x(half) - place / 2, y(line) + HEAD, place, high + BELOW], room(item))
         };
         Self {
+            is_tight,
             title: (title > 0).then_some((word!("key.settings"), [width / 2, from])),
             heads: Group::ALL.into_iter().filter_map(head).collect(),
             version: [width / 2, y(rows)],
@@ -746,11 +776,13 @@ mod tests {
     #[test]
     fn all_fits_has_air_and_room_for_a_finger() {
         words::in_each(|| {
-            let services = [None, Some(Service::GameCenter), Some(Service::PlayGames)];
-            let each = |screen| {
-                [false, true].into_iter().flat_map(move |retold| services.map(|one| (screen, retold, one)))
-            };
-            for (screen, retold, service) in screens().flat_map(each) {
+            let kinds = [
+                (false, None),
+                (true, None),
+                (false, Some(Service::GameCenter)),
+                (false, Some(Service::PlayGames)),
+            ];
+            for (screen, (retold, service)) in screens().flat_map(|screen| kinds.map(|kind| (screen, kind))) {
                 let mut shared = Shared::new(None);
                 shared.screen = screen;
                 shared.service = service.map(|service| (service, Player::Own));

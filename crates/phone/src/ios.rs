@@ -140,6 +140,26 @@ extern "C" fn game_link() -> *const u8 {
 }
 
 #[unsafe(no_mangle)]
+extern "C" fn game_time(seconds: f64) {
+    crate::time(seconds);
+}
+
+#[unsafe(no_mangle)]
+extern "C" fn game_service(kind: i32, player: i32) {
+    crate::service(kind, player);
+}
+
+#[unsafe(no_mangle)]
+extern "C" fn game_asks() -> *const u8 {
+    hand_over(crate::asks())
+}
+
+#[unsafe(no_mangle)]
+extern "C" fn game_achieved() -> *const u8 {
+    hand_over(crate::achieved())
+}
+
+#[unsafe(no_mangle)]
 extern "C" fn game_controls() -> *const u8 {
     hand_over(crate::controls())
 }

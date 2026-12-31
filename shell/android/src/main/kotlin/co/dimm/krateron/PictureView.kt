@@ -47,6 +47,7 @@ class PictureView(context: Context, private val sounds: Sounds, private val keep
         if (width == 0) return // measure() wakes the game as soon as there is a size
         val seconds = ((now - last) / 1e9).coerceAtMost(0.1)
         last = now
+        Game.time(System.currentTimeMillis() / 1e3)
         if (Game.frame(seconds)) take()
         controls.update()
         Game.read(Game.save()).let { if (it.isNotEmpty()) keep(it) }

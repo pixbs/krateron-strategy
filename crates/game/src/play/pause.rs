@@ -199,15 +199,9 @@ impl Pause {
             self.items().filter(|item| *item != Item::Play).map(|item| self.wide(item)).collect();
         // Lying, the keys of a match stand close to the edge: beside them is the planet with its bar.
         let is_close = !self.map && !zones.upright;
-        let air = match self.joined {
-            Some(_) => {
-                let pair = words.chunks(2).map(|row| (row.iter().sum::<i32>() + 1) / 2).max();
-                AIR.max(APART - 1 - pair.unwrap_or(0))
-            }
-            None if is_close => LEAST,
-            None => AIR,
-        };
-        let mut all = comb(zones, main, &words, air, told);
+        let least = if self.joined.is_some() { APART - AIR } else { 0 };
+        let rooms: Vec<_> = words.iter().map(|word| least.max(*word)).collect();
+        let mut all = comb(zones, main, &rooms, if is_close { LEAST } else { AIR }, told);
         if !zones.upright {
             let edge = if is_close { CLOSE } else { EDGE };
             let end = |([x, _, width, _], word): (&column::Place, &i32)| x + width / 2 + word / 2;

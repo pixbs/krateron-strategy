@@ -7,7 +7,7 @@ mod ios;
 
 use std::cell::RefCell;
 
-use game::{Game, Input, Output};
+use game::{Game, Input, Output, Player, Service};
 
 struct Shell {
     game: Game,
@@ -86,6 +86,36 @@ fn frame(seconds: f64) -> bool {
 /// The address to open: `Game::link`. Empty: none.
 fn link() -> String {
     with(|shell| shell.game.link().unwrap_or_default().into())
+}
+
+/// What the device has: 0 nothing, 1 Game Center, 2 Play Games. Who is signed in there: 0 nobody, 1 whose progress this is,
+/// 2 somebody else.
+fn service(kind: i32, player: i32) {
+    let player = match player {
+        1 => Player::Own,
+        2 => Player::Other,
+        _ => Player::Nobody,
+    };
+    input(Input::Service(match kind {
+        1 => Some((Service::GameCenter, player)),
+        2 => Some((Service::PlayGames, player)),
+        _ => None,
+    }));
+}
+
+/// What to do with it: `Game::asks`. Empty: nothing.
+fn asks() -> String {
+    with(|shell| shell.game.asks().unwrap_or_default())
+}
+
+/// All that was achieved: `Output::achieved`. Empty: nothing new.
+fn achieved() -> String {
+    with(|shell| shell.output.achieved.take().unwrap_or_default())
+}
+
+/// The time before each frame, seconds since 1970.
+fn time(seconds: f64) {
+    with(|shell| shell.game.time(seconds));
 }
 
 /// What can be pressed, one a line: `Control::line`.

@@ -165,6 +165,27 @@ extern "system" fn Java_co_dimm_krateron_Game_link(env: Env, _: Object) -> Objec
     lend_text(env, crate::link().into_bytes())
 }
 
+/// The time before each frame, seconds since 1970.
+#[unsafe(no_mangle)]
+extern "system" fn Java_co_dimm_krateron_Game_time(_: Env, _: Object, seconds: f64) {
+    crate::time(seconds);
+}
+
+#[unsafe(no_mangle)]
+extern "system" fn Java_co_dimm_krateron_Game_service(_: Env, _: Object, kind: i32, player: i32) {
+    crate::service(kind, player);
+}
+
+#[unsafe(no_mangle)]
+extern "system" fn Java_co_dimm_krateron_Game_asks(env: Env, _: Object) -> Object {
+    lend_text(env, crate::asks().into_bytes())
+}
+
+#[unsafe(no_mangle)]
+extern "system" fn Java_co_dimm_krateron_Game_achieved(env: Env, _: Object) -> Object {
+    lend_text(env, crate::achieved().into_bytes())
+}
+
 #[unsafe(no_mangle)]
 extern "system" fn Java_co_dimm_krateron_Game_controls(env: Env, _: Object) -> Object {
     lend_text(env, crate::controls().into_bytes())

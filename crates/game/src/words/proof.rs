@@ -145,8 +145,8 @@ mod tests {
     use crate::words::word;
     use crate::{Game, Input, Screen, languages, scenes, speak};
 
-    /// A Japanese word has no Latin letters, so all that has some was not translated, but for the name of the game and
-    /// the races that a scene of the store makes up.
+    /// A Japanese word has no Latin letters, so all that has some was not translated, but for the name of the game,
+    /// of Game Center and Play Games, and the races that a scene of the store makes up.
     #[test]
     fn no_scene_says_anything_in_english() {
         speak("ja");
@@ -159,6 +159,9 @@ mod tests {
             for said in named.map(|control| control.name).chain([game.said()]) {
                 let is_word = |word: &str| {
                     word != word!("key.title")
+                        && ![word!("key.game-center"), word!("key.play-games")]
+                            .iter()
+                            .any(|name| name.contains(word))
                         && !INVENTED.contains(&word)
                         && word.chars().filter(char::is_ascii_alphabetic).count() > 1
                 };
