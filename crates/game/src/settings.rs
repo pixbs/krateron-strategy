@@ -236,13 +236,13 @@ impl Plan {
         let most = (width - 2 * edge - ends) * 2 / span;
         // Even, or half a step loses a pixel.
         let apart = (pairs().map(pair).max().unwrap_or(0) + AIR + 1).max(APART).min(most) / 2 * 2;
+        // At the edge of the screen the name of a service breaks in any case.
+        let at_edge = || keys.iter().filter(|(.., [_, half])| *half == 0).map(|(item, ..)| *item);
+        let names = at_edge().filter(|item| of_end(*item) < wide(*item));
+        let apart = names.map(|item| (wide(item) + LEAST - 1) / 2 * 2).fold(apart, i32::min);
         let place = apart - LEAST;
         // Of two words that come too near the wider one breaks.
-        let mut near: Vec<Item> = keys
-            .iter()
-            .filter(|(item, _, [_, half])| *half == 0 && of_end(*item) < wide(*item))
-            .map(|(item, ..)| *item)
-            .collect();
+        let mut near: Vec<Item> = at_edge().filter(|item| of_end(*item) < wide(*item)).collect();
         let widest_row = |item: Item| match text::whole(item.widest(), place) {
             (first, Some(second)) => text::width(first, false).max(text::width(second, false)),
             _ => wide(item),
