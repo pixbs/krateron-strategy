@@ -24,9 +24,9 @@ Nothing is drawn for an achievement. A picture is put together from what the gam
 ## How a thing meets the hexagon
 
 - **Out.** Above the row of the two upper corners it may stand out, as on the plate "You have". Below that row it ends with the hexagon.
-- **In.** A head too wide to stand out stands inside, under the upper point.
+- **Over.** A hat wider than the hexagon stands out over the frame, the upright sides too, down to the middle: the rule of the plate itself. Today: the Machine and the Commander.
 - **Whole.** What floats in space stays inside, all of it.
-- A head wider than the hexagon fills it: both upright sides cut it alike, and nothing stands out. Today: the Machine and the Commander.
+- A character is never set down into its hexagon to make it fit. It is carved smaller, or it stands out further.
 - Ground may be cut by the sides. It fills the hexagon.
 
 ## What kind of picture

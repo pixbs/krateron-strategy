@@ -128,14 +128,11 @@ def carved(name, big, **how):
     return CARVED[key]
 
 
-WIDE = []
-
-
 def person(name, mood="calm", yaw=None):
     """A character as near as it can be while its head is whole. Its head stands out of the hexagon, one pixel
-    below the upper edge of the picture, or a little lower. A head too wide for that stands inside, under the
-    upper point. A head wider than the hexagon fills it: both upright sides cut it alike, nothing stands out.
-    From 0.625 on a mood can be read in the wave. A mood is a loop of poses: the first that fits is taken."""
+    below the upper edge of the picture, or a little lower. It is never set down into the hexagon: a hat too wide
+    stands out over the frame, as map.rs lets it. From 0.625 on a mood can be read in the wave.
+    A mood is a loop of poses: the first that fits is taken."""
     how = {"mood": mood, **({} if yaw is None else {"yaw": yaw})}
     def placed(big, down, step):
         rows = carved(name, big, **how, step=step)
@@ -145,39 +142,40 @@ def person(name, mood="calm", yaw=None):
         ends = {(x0 + i, y0 + j) for j, row in enumerate(rows) for i in (0, len(row) - 1) if row[i] != "."}
         ends |= {(x0 + i, y0 + len(rows) - 1) for i, c in enumerate(rows[-1]) if c != "."}
         return sprite(rows, x0, y0), ends
-    for whole in (True, False):
+    tried = []
+    for meets, downs in (("out", (1, 3, 5, 7)), ("over", (1, 3, 5, 7, 9, 11, 13))):
         for big in (0.75, 0.625, 0.5):
-            for step, (meets, down) in ((s, m) for s in ((0,) if mood == "calm" else (0, 2, 4, 6))
-                                        for m in (("out", 1), ("out", 3), ("out", 5), ("out", 7), ("in", 9), ("in", 12), ("in", 15))):
-                if whole or meets == "in":
+            for step in ((0,) if mood == "calm" else (0, 2, 4, 6)):
+                for down in downs:
                     layer, ends = placed(big, down, step)
-                    chin = down + round(44 * big) if whole else None
-                    if not compose(layer, ends, "g", None, meets, chin)[1]:
-                        WIDE.extend([] if whole else [f"{name} {mood}"])
+                    chin = down + round(44 * big)
+                    faults = compose(layer, ends, "g", None, meets, chin)[1]
+                    if not faults:
                         return layer, ends, meets, chin
-    sys.exit(f"{name} {mood}: no place without a cut")
+                    tried.append(f"{meets} {big} {down}: {', '.join(faults)}")
+    sys.exit(f"{name} {mood}: no place without a cut\n" + "\n".join(tried[-24:]))
 
 
 # ---- A picture: the white hexagon, the thing, what is wrong with it.
 
 def compose(layer, ends, face, mark=None, how="out", chin=None):
     """`how` a thing meets the hexagon. "out": above the row of the upper corners it may stand out, below it ends
-    with the hexagon. "in": it ends with the hexagon at the sides and below, above that row all of it is inside.
-    "whole": all of it is inside, for what floats in space. `chin`: the row where the head of a
-    character ends. Above it nothing of it is cut. Ground may be cut: it fills the hexagon. `mark`: a small key of the game at the lower right."""
+    with the hexagon. "over": above the middle it may stand out, over the upright sides too: the rule of map.rs,
+    for a hat wider than the hexagon. "whole": all of it is inside, for what floats in space.
+    `chin`: the row where the head of a character ends. Above it nothing of it is cut. Ground may be cut: it
+    fills the hexagon. `mark`: a small key of the game at the lower right."""
     p = [["n"] * N for _ in range(N)]
     window = lines(p, hexagon(X, Y, R), BANDS)
     for i, j in window:
         p[j][i] = face
     inside = lambda q: 0 <= q[0] < N and 0 <= q[1] < N
-    shown = {q for q in layer if q in window or (how == "out" and q[1] < CORNER and inside(q))}
+    until = {"out": CORNER, "over": Y}.get(how, 0)
+    shown = {q for q in layer if q in window or (q[1] < until and inside(q))}
     hidden, faults = set(layer) - shown, []
-    if how == "out" and any(q[1] < CORNER and not inside(q) for q in layer):
+    if any(q[1] < until and not inside(q) for q in layer):
         faults.append("leaves the picture")
     if how == "whole" and hidden:
         faults.append("does not fit into the hexagon")
-    if how == "in" and any(q[1] < CORNER for q in hidden):
-        faults.append("is cut by the upper edges")
     if chin and any(q[1] < chin for q in hidden):
         faults.append("its head is cut")
     if any(q not in window and {(q[0] - 1, q[1]), (q[0] + 1, q[1]), (q[0], q[1] + 1)} & hidden for q in shown):
@@ -285,7 +283,5 @@ if __name__ == "__main__":
             sheet.paste(round_, (x + j * (ROUND + 16), y + 30 + BIG + 12), mask)
     word(sheet, small, "Below each: in a circle at 60 points, and grey, as before it is achieved.", GAP, sheet.height - 36, 2, "g")
     sheet.save(HERE / "look/sheet.png", optimize=True)
-    if WIDE:
-        print("Wider than the hexagon, they fill it:", ", ".join(WIDE))
     if wrong:
         sys.exit("Cut where it should not be:\n" + "\n".join(wrong))
