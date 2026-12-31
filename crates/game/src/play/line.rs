@@ -387,7 +387,13 @@ pub(crate) fn climbs(game: &Match, command: Command) -> Option<Words> {
 pub(crate) fn brought(game: &Match, command: Command, events: &[Event]) -> Option<Words> {
     let base = events.iter().find_map(|event| match *event {
         Event::BaseMoved { side, .. } if side != PLAYER => {
-            Some(Words::new(word!("rival.lost-base", side = self::side(side)), word!("rival.lost-base-text")))
+            // A quarter of little is nothing.
+            let ore = events.iter().find_map(|event| match event {
+                Event::BaseTaken { ore, .. } => Some(*ore),
+                _ => None,
+            });
+            let text = word!("rival.lost-base-text", ore = ore.unwrap_or_default());
+            Some(Words::new(word!("rival.lost-base", side = self::side(side)), text))
         }
         Event::BaseFounded { side, .. } if side != PLAYER => Some(Words::new(
             word!("rival.cut", side = self::side(side)),
@@ -724,7 +730,7 @@ fn all() -> Vec<Words> {
     let yellow = side(Side::Yellow);
     all.push(Words::new(word!("wins.name", side = yellow, turns = 1), word!("wins.text")));
     all.push(Words::new(word!("rival.cut", side = yellow), word!("rival.cut-energy")));
-    all.push(Words::new(word!("rival.lost-base", side = yellow), word!("rival.lost-base-text")));
+    all.push(Words::new(word!("rival.lost-base", side = yellow), word!("rival.lost-base-text", ore = 1)));
     let fell = word!("rival.lost-units", side = yellow, units = 12);
     all.push(Words::new(fell, word!("rival.lost-units-text")));
     all.push(Words::new(word!("cut.name"), word!("cut.text")));
@@ -831,6 +837,19 @@ mod tests {
             super::super::hand::land("red 6 38-42 63\nred rank1 38 39!\nred rank2 63\nstore 40 1 7");
         first.tiles[36].cover = Cover::Tower;
         Match::start(&Level { first, ..campaign().swap_remove(10) })
+    }
+
+    #[test]
+    fn ore_of_a_base_is_named_only_if_there_was_some() {
+        let told = |ore| {
+            let events = [
+                Event::BaseTaken { at: 35, side: Side::Blue, by: PLAYER, ore },
+                Event::BaseMoved { from: 35, to: 36, side: Side::Blue },
+            ];
+            brought(&table(), Command::Move { from: 38, to: 35 }, &events).unwrap().text
+        };
+        assert_eq!(told(0), "They found a new one.");
+        assert_eq!(told(2), "Good: some of their ore is yours. They found a new one.");
     }
 
     #[test]

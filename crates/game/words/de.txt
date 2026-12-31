@@ -270,6 +270,7 @@ stuck.name: Keiner kommt weiter
 stuck.text: Nach diesem Zug hast du verloren.
 stuck.open: Zieh eine Einheit zurück, dann geht es weiter.
 rival.lost-base: {side}: Basis weg
+rival.lost-base-text ore=0: Sie gründen eine neue.
 rival.lost-base-text: Gut: Ein Teil vom Erz gehört dir. Sie gründen eine neue.
 rival.cut: {side} ist geteilt
 rival.cut-energy: 1 Erz mehr für sie. Gut, wenn dort ihre Einheiten erlöschen.

@@ -262,6 +262,7 @@ stuck.name: もう誰も進めない
 stuck.text: このターンが終わると負け。
 stuck.open: ユニットを1体、相手から離せば続く。
 rival.lost-base: {side}が基地を失った
+rival.lost-base-text ore=0: 相手には新しい基地ができた。
 rival.lost-base-text: いい知らせ。相手の鉱石の一部が手に入った。相手には新しい基地ができた。
 rival.cut: {side}の土地が分断された
 rival.cut-energy: 相手の鉱石が1増える。そこのユニットの電力が切れれば、こちらの得。

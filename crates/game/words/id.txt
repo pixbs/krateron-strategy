@@ -263,6 +263,7 @@ stuck.name: Semua buntu
 stuck.text: Setelah giliran ini kamu kalah.
 stuck.open: Tarik mundur satu unit, lalu permainan berlanjut.
 rival.lost-base: {side} kehilangan markas
+rival.lost-base-text ore=0: Mereka mendirikan yang baru.
 rival.lost-base-text: Bagus: sebagian bijihnya jadi milikmu. Mereka mendirikan yang baru.
 rival.cut: {side} terbelah
 rival.cut-energy: Mereka dapat tambahan 1 bijih. Bagus kalau unit mereka kelaparan di sana.

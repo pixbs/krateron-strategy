@@ -251,6 +251,7 @@ stuck.name: Kimse ilerleyemiyor
 stuck.text: Bu turdan sonra kaybedersin.
 stuck.open: Bir birimi geri çek, oyun devam etsin.
 rival.lost-base: {side} bir üs yitirdi
+rival.lost-base-text ore=0: Yeni bir üs kurdular.
 rival.lost-base-text: Güzel: onların cevherinden bir kısmı senin. Yeni bir üs kurdular.
 rival.cut: {side} ikiye bölündü
 rival.cut-energy: Yeni üs onlara fazladan 1 cevher verir. Ama oradaki birimleri aç kalırsa işine gelir.

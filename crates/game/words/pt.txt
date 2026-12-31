@@ -280,6 +280,7 @@ stuck.name: Ninguém avança mais
 stuck.text: Após este turno, você perde.
 stuck.open: Recue uma unidade e o jogo continua.
 rival.lost-base: O {side} perdeu uma base
+rival.lost-base-text ore=0: Ele funda outra.
 rival.lost-base-text: Bom: parte do minério é sua. Ele funda outra.
 rival.cut: O {side} foi dividido em dois
 rival.cut-energy: Mais 1 de minério para ele. Bom, se as unidades de lá ficarem sem energia.

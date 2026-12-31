@@ -267,6 +267,7 @@ stuck.name: Nikt nie ruszy dalej
 stuck.text: Po tej turze przegrywasz.
 stuck.open: Cofnij oddział, a gra potoczy się dalej.
 rival.lost-base: {side} stracili bazę
+rival.lost-base-text ore=0: Stawiają nową bazę.
 rival.lost-base-text: Dobrze: część ich rudy jest twoja. Stawiają nową bazę.
 rival.cut: {side} rozcięci na dwoje
 rival.cut-energy: Mają o 1 rudę więcej. Dobrze, jeśli ich oddziały tam zgasną.
