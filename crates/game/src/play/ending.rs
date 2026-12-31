@@ -612,7 +612,8 @@ impl Ending {
                 sign: flat(word),
                 name: gift.name.into(),
                 number: String::new(),
-                words: gift.line.into(),
+                // The reason of the end takes their room.
+                words: if new.state.shut { "" } else { gift.line }.into(),
                 page: word.parse().ok(),
             });
         }
@@ -1261,9 +1262,9 @@ pub(crate) const SCENES: &[Scene] = &[
     }),
     ("win-stuck", || {
         Shown::scene(|| {
-            let mut level = find(planets(), 49).expect("a planet of the map").clone();
+            let mut level = find(planets(), 41).expect("a planet of the map").clone();
             level.first = lost::stuck(PLAYER);
-            let win = Win { score: Score::new(Some(7), 13, 1, 0), coins: 1, gives: Some("free") };
+            let win = Win { score: Score::new(level.par, 21, 1, 0), coins: 1, gives: Some("high") };
             Ending::won(
                 &level,
                 State { winner: Some(PLAYER), shut: true, ..level.first.clone() },
@@ -1576,12 +1577,15 @@ mod tests {
                 coin: true,
             };
             let win = Win { score, coins: 2, gives };
+            let shut = State { shut: true, ..level.first.clone() };
+            let tied = Win { score: Score::new(level.par, 14, 3, 1), ..win };
+            let tied = Ending::won(level, shut, tied, false, brought());
             let won = Ending::won(level, level.first.clone(), win, false, brought());
             let mut lost = Ending::lost(level, &Match::start(level), Side::Yellow);
             let why = "Turn 40: rank 3 took your last base.|No free tile was left for a new one.";
             let better = "They came past rank 1. Keep a rank 2 beside the base, or strike first.";
             lost.lines.splice(1.., [Line::thing("", "", why), Line::thing("again", "", better)]);
-            for ending in [&won, &lost] {
+            for ending in [&won, &tied, &lost] {
                 for screen in [PHONE, WINDOW, screen(585, 745), screen(390, 560)] {
                     is_whole(ending, &Zones::new(&screen));
                 }
