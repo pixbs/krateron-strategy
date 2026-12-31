@@ -9,7 +9,7 @@ whole.text: Gagne une planète sans perdre une unité
 tuff.name: Un seul peuple
 tuff.text: Gagne Tuf
 obsidian.name: Un service pour Capuche
-obsidian.text: Gagne Obsidienne
+obsidian.text: Gagne Obsidian
 galena.name: Hors tension
 galena.text: Gagne Galène
 amber.name: Au suivant
