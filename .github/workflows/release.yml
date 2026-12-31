@@ -191,7 +191,7 @@ jobs:
           tar -xf Krateron.xcarchive.tar
 
       # Exported twice, to a file and to TestFlight, by the same command: an upload leaves no app to look at.
-      # Not altool: that of Xcode 26 is said to end well when an upload has failed.
+      # Not altool: some report that it ends with 0 when an upload has failed. Not tried here.
       - name: Sign and check
         if: steps.there.outputs.send == 'true'
         env:
