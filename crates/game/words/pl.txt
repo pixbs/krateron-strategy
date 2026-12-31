@@ -114,6 +114,9 @@ anew.coins: {coins} monet
 anew.skills skills=one: {skills} zdolność
 anew.skills skills=few: {skills} zdolności
 anew.skills: {skills} zdolności
+anew.bought things=one: {things} rzecz ze sklepu
+anew.bought things=few: {things} rzeczy ze sklepu
+anew.bought: {things} rzeczy ze sklepu
 anew.match: rozgrywka na planecie {planet}
 anew.hold: Przytrzymaj 3 sekundy
 anew.then: Wszystko będzie jak przy pierwszym uruchomieniu. Tego nie da się cofnąć.
@@ -443,6 +446,22 @@ map.win: Zdobądź {galaxy}
 map.win-of: Zdobądź {needs} z {all}
 map.you-have: Masz
 map.you-get: Nagroda
+
+# THE STORE. Coins buy another look for his own side: units, buildings, planet.
+key.store: Sklep
+store.units: Od~działy
+store.buildings: Budynki
+store.planet: Planeta
+store.buy: Kup
+store.use: Użyj
+store.in-use: W użyciu
+store.yours: Już masz
+store.short coins=one: Brakuje {coins} monety
+store.short coins=few: Brakuje {coins} monet
+store.short: Brakuje {coins} monet
+store.price coins=one: {coins} moneta
+store.price coins=few: {coins} monety
+store.price: {coins} monet
 
 # FREE PLAY
 free.planet: Planeta {number}

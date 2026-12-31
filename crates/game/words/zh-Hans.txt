@@ -101,6 +101,7 @@ anew.gone: 将永远失去：{all}。
 anew.planets: {planets}颗星球
 anew.coins: {coins}枚金币
 anew.skills: {skills}项技能
+anew.bought: {things}件商店物品
 anew.match: {planet}上的这一局
 anew.hold: 按住3秒
 anew.then: 一切都会回到第一次打开时的样子。无法撤销。
@@ -353,6 +354,18 @@ map.win: 赢下{galaxy}
 map.win-of: {all}个中赢下{needs}个
 map.you-have: 已得到
 map.you-get: 能得到
+
+# THE STORE. Coins buy another look for his own side: units, buildings, planet.
+key.store: 商店
+store.units: 小队
+store.buildings: 建筑
+store.planet: 星球
+store.buy: 购买
+store.use: 使用
+store.in-use: 使用中
+store.yours: 已拥有
+store.short: 还差{coins}枚金币
+store.price: {coins}枚金币
 
 # Free play.
 free.planet: 星球{number}

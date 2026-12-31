@@ -111,6 +111,8 @@ anew.coins coins=one: {coins} moeda
 anew.coins: {coins} moedas
 anew.skills skills=one: {skills} técnica
 anew.skills: {skills} técnicas
+anew.bought things=one: {things} compra na loja
+anew.bought: {things} compras na loja
 anew.match: a partida em {planet}
 anew.hold: Segure por 3 segundos
 anew.then: Tudo volta a ser como na primeira vez. Não dá para desfazer.
@@ -390,6 +392,20 @@ map.win: Vença {galaxy}
 map.win-of: Vença {needs}/{all}
 map.you-have: Você tem
 map.you-get: Prêmio
+
+# THE STORE. Coins buy another look for his own side: units, buildings, planet.
+key.store: Loja
+store.units: Uni~dades
+store.buildings: Edi~fícios
+store.planet: Planeta
+store.buy: Comprar
+store.use: Usar
+store.in-use: Em uso
+store.yours: Você já tem
+store.short coins=one: Falta {coins} moeda
+store.short: Faltam {coins} moedas
+store.price coins=one: {coins} moeda
+store.price: {coins} moedas
 
 free.planet: Planeta {number}
 free.number: Este número é sempre este planeta.

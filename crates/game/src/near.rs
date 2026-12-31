@@ -79,6 +79,11 @@ impl Near {
         self.held || self.speed.iter().any(|speed| speed.abs() > 2.)
     }
 
+    /// They look another way now.
+    pub fn forget(&mut self) {
+        self.stages.clear();
+    }
+
     pub fn knows(&self, planet: usize) -> bool {
         self.stages.iter().any(|(known, _)| *known == planet)
     }

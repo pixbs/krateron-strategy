@@ -381,7 +381,7 @@ Shown when a planet is won: [phone](interface/win-phone.png), [desktop](interfac
 - **Coins**: 1 for a planet, 2 for 42 to 45. **Hard** gives 1 more. 46 in all. Each is given once.
 - **Easier**, after a loss: the same match with 5 ore more, which its key says. A hard one stays hard. The win counts like any other.
 - **Coins buy a look**, R-STAT-05: 6 for the units of a race, 10 for its buildings, 4 for its planet. The stealth keep is for sale once Obsidian is won, the saucer with Galena, the tether with Amber, the white shell with Flint, the desert fortress with Granite. The list: `WARES` in `crates/game/src/score.rs`, a line for each thing.
-- The map shows the coins that can be spent, the receipt all that were earned.
+- The map shows the coins that can be spent, the receipt all that were earned. A tap on the coins of the map leads to the store, and from there back to the map as it was: `docs/interface.md`, "The store". `Save::buy` is the only way to buy: it asks for the coins, the galaxy, and whether it is there already.
 - The save keeps by name what was bought, what was paid and what is chosen.
 
 ## A level as text
@@ -445,7 +445,7 @@ Seven songs, one at a time, without an end: `crates/game/src/music.rs`. The game
 
 For a second round, or for somebody else on the same device. The key Start anew in the settings.
 
-- The first question says what goes, in the numbers of this player: planets, coins that can be spent, skills, the match that runs. What is 0 is not named.
+- The first question says what goes, in the numbers of this player: planets, coins that can be spent, skills, things from the store, the match that runs. What is 0 is not named.
 - The second one has a key that is held for 3 seconds. Let go, moved off it, turned the phone or left the game before that: it is empty again and nothing has happened. Enter is held the same way.
 - A screen reader cannot hold a key: pressed there it leads to a third question, Yes or Back. In its list Back takes the place of the key that was pressed.
 - Gone: all that was won, found, bought and heard, the match, free play. The settings stay. Then it is the first start: the title, and by itself the first planet with its first talk.
