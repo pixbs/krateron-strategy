@@ -320,8 +320,9 @@ mod tests {
     /// What the rival thinks of each tower that is worth it. Beside its drill stands this unit of red.
     fn towers(unit: &str, more: &str) -> Vec<(TileId, i64)> {
         let (drill, stand) = beside_a_drill();
-        let more =
-            format!("skills blue tower high\nlearnt blue tower high\ndrill {drill}\n{unit} {stand}\n{more}");
+        let more = format!(
+            "skills blue tower high\nlearnt blue tower high\ndrill {drill}\nred {stand}\n{unit} {stand}\n{more}"
+        );
         let state = apply(&level(4, 40, 0, &more), Command::End).unwrap().0;
         let scores = scores(&state, rival(50, Logic::Greedy)).into_iter();
         scores
