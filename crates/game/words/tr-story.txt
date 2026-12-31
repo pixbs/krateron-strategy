@@ -4,9 +4,17 @@
 # Ring and Hood say "sen" to the player and to each other. The officers, the lady and the commander say "siz", and Ring
 # says it to them. The machine speaks in short commands, only after a loss like the desk of a hotel.
 # "Orders" of the commander like "Yaz bunu" go to the one with the notepad, not to the player.
+#
+# Decided for this language:
+#   Ring       Çember. Not "Halka": that is also "to the people", and Ring speaks of "halkımız"
+#   Hood       Kukuleta, he                 Machine    Makine
+#   Officer    Memur, the same at both counters           Lady  Hanımefendi       Commander  Komutan
+#   Galaxies   the everyday names of the rocks: Tüf, Obsidyen, Galen, Kehribar, Sileks (çakmak taşı is too wide for the map), Granit
+#   leader     lider                        the owners who left the machines: sakinler
+#   Kukuleta says "sen" to everybody, at a counter too.
 
 # Home
-galaxy.tuff: Tuff
+galaxy.tuff: Tüf
 
 planet.31: İlk adımlar
 planet.31.card: Halkının yarısı gitti.|İlk gezegeni geri kazan.
@@ -23,14 +31,14 @@ planet.31.win.2.ring: Kaldı iki. Geldiğimizi artık biliyorlar.
 
 planet.32: Kapalı kapı
 planet.32.card: Onların matkabı kapıyı kapamış.|Paneller buzun altında uyuyor.
-planet.32.start.1.ring: Tek çıkışını onların matkabı kapatıyor. 1. rütbe onu alamaz. 2. rütbe alır.
+planet.32.start.1.ring: Tek çıkışını onların matkabı kapatıyor. 1. rütbe birim onu alamaz. 2. rütbe alır.
 planet.32.start.2.ring: Cevherle 2. rütbeyi öğren, birim yükselt. Beceri bu gezegende kalır.
-planet.32.start.3.ring: Birimler enerji yer, enerjiyi toprak verir. İki birimi de yükseltirsen biri söner.
+planet.32.start.3.ring: Birimler enerji yer, enerjiyi toprak verir. İki birimini de yükseltirsen birinin ışığı söner.
 planet.32.skill.1.ring: Bir beceriye yetecek cevherin var. Beceriler tuşuna bas.
 planet.32.energy.1.ring: Şimşeğe bak. Gelecek tur enerji bitiyor, bir birim sönecek.
 planet.32.dark.1.ring: O ışık söndü. Ya daha az birim ya daha çok toprak.
-planet.32.count.1.ring turns=1: {who} gelecek tur kazanır. Geri alabileceklerinden çok toprak al.
-planet.32.count.1.ring: {who} {turns} turda kazanır. Geri alabileceklerinden çok toprak al.
+planet.32.count.1.ring turns=1: {who} gelecek tur kazanır. Öyle çok toprak al ki hepsini geri alamasınlar.
+planet.32.count.1.ring: {who} {turns} turda kazanır. Öyle çok toprak al ki hepsini geri alamasınlar.
 planet.32.hold.1.ring: Bu kadar toprak yeter. Şimdi kazanana dek elinde tut.
 planet.32.hold.2.ring: {turns} tur daha tut, sonra kazanırsın.
 planet.32.founds.1.ring: O üssü kimse kurmadı. Üssü olmayan toprak kendine bir tane kurar, seninki de.
@@ -39,24 +47,24 @@ planet.32.win.2.ring: Onların birimlerinden birkaçı bize geçti. Bu kavgadan 
 
 planet.33: Öteki lider
 planet.33.card: Liderlerinin üssü burada.|Onu al, yoksa seninki gider.
-planet.33.start.1.ring: Liderlerinin ana üssü burada. 2. rütbe üslere girer. Onlarınki de seninkine.
+planet.33.start.1.ring: Liderlerinin ana üssü burada. 2. rütbe birim üslere girer. Onlarınki de seninkine.
 planet.33.start.2.ring: 2. rütbeyi burada da öğren, bir birimi yükselt ve onların üssünü önce sen al.
 planet.33.start.3.ring: Matkap 3 enerjiyi 2 cevher yapar. Paneli biliyorsun: iki birim doyurur.
 planet.33.base.1.ring: Üssün düştü. Yerine yenisi kuruldu, daha yoksulu. Onu iyi koru.
 planet.33.poor.1.ring: Enerjin bol, cevherin az. Bir matkap her tur 3 enerjiyi 2 cevhere çevirir.
-planet.33.win.1.ring: Bazalt yeniden tek bir halk. Matkap artık senin.
-planet.33.win.2.ring: Liderleri iş istedi. Git dikitleri say, dedim.
+planet.33.win.1.ring: Bazalt halkı yeniden bir. Matkap artık senin.
+planet.33.win.2.ring: Liderleri iş istedi. Git sivri kayaları say, dedim.
 planet.33.win.3.ring: Bir mesaj var. Kukuleta diye biri. Çok acilmiş, bir de çok üzücüymüş.
 
 # Stealth keep
-galaxy.obsidian: Obsidian
+galaxy.obsidian: Obsidyen
 galaxy.obsidian.loss.1.hood: Bu sadece antrenmandı, değil mi?
 
 planet.47: Buluşma
 planet.47.card: Bir göl, çevresinde iki yol.|Bir üs, bir rakip.
 planet.47.start.1.hood: Hişt. Buradayım. Hayır, bana bakma. Normal davran.
 planet.47.start.2.ring: Seni herkes görüyor, Kukuleta. Fısıldayan tek kişi sensin.
-planet.47.start.3.hood: İşini bilen biri lazım. Bilir misin işini? Tayfamla bir dövüş, azıcık.
+planet.47.start.3.hood: İşini bilen biri lazım. Bilir misin işini? Tayfamla ufak bir dövüş, o kadar.
 planet.47.start.4.ring: Gölün çevresinde iki yol var. Birinden saldır, ötekini koru.
 planet.47.rival.1.hood: Dikkat et. Onlar benim en iyi birimlerim.
 planet.47.win.1.hood: İşini biliyorsun. İşe alındın.
@@ -64,21 +72,21 @@ planet.47.win.2.hood: Hırsızlar üssümü çaldı. Güzelim üssümü. O gün 
 planet.47.win.3.ring: Ne zaman oldu bu?
 planet.47.win.4.hood: Bu sabah.
 
-planet.34: Gözcü yeri
+planet.34: Gözcü noktası
 planet.34.card: Ortayı tutan her yolu görür.|Orası şimdi Mavi'nin elinde.
 planet.34.start.1.hood: Hırsızlar üssümün yolunu bu gezegenden gözlüyor.
 planet.34.start.2.ring: Haklı. Burası olmadan kör kalırlar. Hamle senin.
-planet.34.start.3.ring: Bütün yollar ortada buluşuyor. 2. rütbe onun birimlerini oradan atar.
+planet.34.start.3.ring: Bütün yollar ortada buluşuyor. 2. rütbe birim onlarınkini oradan atar.
 planet.34.claim.1.hood: Bakıyorum da ilk seferin değil.
 planet.34.win.1.ring: İyi iş çıkardın. Bu yandan onun üssüne giden yol açık.
 planet.34.win.2.hood: Hatırlat da senden asla bir şey çalmayayım.
 
 planet.48: Sessiz gezegen
-planet.48.card: Burada enerji kazandırır: turda|13, Mavi toprağı almadan önce.
+planet.48.card: Turda 13 enerjiye ulaşan|kazanır. Mavi'den önce ulaş.
 planet.48.start.1.hood: Bu gezegen de benimdi. Sessiz gezegenim. Buraya düşünmeye gelirdim.
 planet.48.start.2.ring: Burayı da mı aldılar?
 planet.48.start.3.hood: Önce üssümü, sonra sessizliğimi. Ne olur, onu bana geri al.
-planet.48.start.4.ring: Turda 13 enerji kazandırır. Dikitler boş toprakta büyür, panelde asla.
+planet.48.start.4.ring: Burada turda 13 enerjiye ulaşan kazanır. Sivri kayalar boş toprakta büyür, panelde asla.
 planet.48.claim.1.hood: Yavaş, gürültü etme. Burası sessiz gezegen.
 planet.48.win.1.hood: Dinle. Yine çıt yok.
 planet.48.win.2.hood: Ne kadar sıkıcı olduğunu unutmuşum.
@@ -88,22 +96,22 @@ planet.49: Çalınan üs
 planet.49.card: Onun üssünü geri al. Tek kule|onu korur, ama kapıyı değil.
 planet.49.start.1.hood: İşte orada. Üssüm. Görüyor musun, ne kadar üzgün duruyor?
 planet.49.start.2.ring: İyi korunuyor. Acele etme, önce çevresindeki toprağı al.
-planet.49.start.3.ring: Kule kendi ve komşu karoda 1. ve 2. rütbeyi durdurur. Kapıyla üs açık.
+planet.49.start.3.ring: Kule, kendi karosunda ve komşu karolarda 1. ve 2. rütbe birimleri durdurur. Kapı da üs de korumasız.
 planet.49.falls.1.hood: Kapı. Lütfen kapıya dikkat.
 planet.49.win.1.ring: Başardın. Kayıtlara bir bakayım. Belki hırsızlar kimmiş, öğreniriz.
 planet.49.win.2.ring: Tuhaf. İlk günden bugüne bu üssün tek bir sahibi var.
 planet.49.win.3.ring: Kukuleta. Onu kimse çalmamış. Bizi kendi tayfanın üstüne saldın.
 planet.49.win.4.hood: Çalındı demek ağır olur. Şöyle diyelim: bir an başka yere bakmışım.
 planet.49.win.5.ring: Bana anlatma. Senin için dövüşene anlat.
-planet.49.win.6.hood: Haklısın. Özür dilerim. Üsse kimse gelmez. Çalınanı görmeye gelirler.
+planet.49.win.6.hood: Haklısın. Özür dilerim. Sıradan bir üsse kimse uğramaz. Çalınmış olanı görmeye herkes gelir.
 planet.49.win.7.hood: Hem sen bu işte çok iyiydin. Beni de yanına alır mısın?
 planet.49.win.8.ring: Ona ben karar veremem. Liderimiz sensin.
-planet.49.win.9.hood: Tek kelime etmiyor.
+planet.49.win.9.hood: Tek kelime etmiyorsun.
 planet.49.win.10.hood: Demek ki hayır değil. Pelerinimi alıp geliyorum.
 
 # Saucer
-galaxy.galena: Galena
-galaxy.galena.begin.1.ring: Eskiden burada yaşayanlar gitmiş. Makinelere haber veren olmamış.
+galaxy.galena: Galen
+galaxy.galena.begin.1.ring: Eskiden burada birileri yaşarmış. Sonra gitmişler, makinelere de haber veren olmamış.
 galaxy.galena.begin.2.hood: Evde kimse yok mu? Hiç hoşuma gitmedi. Fazla derli toplu.
 galaxy.galena.begin.3.ring: Her gün daha çok toprak alıyorlar. Birinin onları kapatması gerek.
 galaxy.galena.loss.1.machine: Yine bekleriz. Yeriniz ayrılmıştır.
@@ -113,8 +121,8 @@ planet.38.card: Makineler ekiyor da ekiyor.|Her gün biraz daha toprak.
 planet.38.start.1.machine: Ek. Sula. Biç. Depo dolu. Dök. Ek.
 planet.38.start.2.hood: Merhaba?
 planet.38.start.3.machine: 12. tarlada bilinmeyen cisim. Yabani ot. Otu sök.
-planet.38.start.4.ring: Seni görmüyor. Bir adımı yapıyor, sonra ötekini, sonra hepsini baştan.
-planet.38.start.5.ring: Temizlediği her dikitten 2 cevher kazanıyor. Dikitleri ondan önce sen temizle.
+planet.38.start.4.ring: Kukuleta, seni görmüyor. Bir işi bitiriyor, ötekine geçiyor, sonra hepsi baştan.
+planet.38.start.5.ring: Temizlediği her sivri kayadan 2 cevher kazanıyor. Onları ondan önce sen temizle.
 planet.38.claim.1.machine: Ek. Sula. Yabani ot bulundu. Çok yabani ot bulundu.
 planet.38.win.1.machine: Tarla yok. Tarlaya git. Tarla yok. Tarlaya git.
 planet.38.win.2.ring: Biri durdurana kadar bunu söyleyecek.
@@ -125,7 +133,7 @@ planet.39.card: Tamir ettiğini bozuyor.|Kazanmak için turda 12 cevher.
 planet.39.start.1.machine: Bozuk parça bulundu. Tamir et. Bozuk parça bulunamadı. Parça boz.
 planet.39.start.2.hood: Onu az önce kendisi mi bozdu?
 planet.39.start.3.ring: Tamir etmesi gerek. Demek ki ona bozuk bir şey lazım. Yıllardır böyle yapıyor.
-planet.39.start.4.ring: Burada cevher kazandırır, turda 12. Her matkap 3 enerji yer, önce toprak al.
+planet.39.start.4.ring: Burada turda 12 cevhere ulaşan kazanır. Her matkap 3 enerji yer, önce toprak al.
 planet.39.claim.1.machine: Bozuk parça bulundu. Bozuk parça bulundu. Bozuk parça bulundu.
 planet.39.win.1.machine: Parça bulunamadı. Ara. Parça bulunamadı. Ara.
 planet.39.win.2.hood: Pelerinimde bir delik var.
@@ -133,14 +141,14 @@ planet.39.win.3.machine: Bozuk parça bulundu.
 
 planet.50: Ana bina
 planet.50.card: Bütün emirler buradan çıkar.|Burayı al, seni dinlesinler.
-planet.50.start.1.machine: Sakinlere soru: Yeterli mi? Cevap yok. Devam.
-planet.50.start.2.ring: Demek bundan. Onlara, biri dur diyene kadar devam edin, denmiş.
+planet.50.start.1.machine: Bina sakinlerine soru: Yeterli mi? Cevap yok. Devam.
+planet.50.start.2.ring: Demek sebebi buymuş. Onlara, biri dur diyene kadar devam edin, denmiş.
 planet.50.start.3.hood: Dur!
 planet.50.start.4.machine: Ses ana binadan gelmiyor. Devam.
 planet.50.start.5.ring: Yalnızca binayı elinde tutanı dinliyor. O da sen olmalısın.
 planet.50.start.6.ring: Onun matkaplarını paneller besliyor. Panelleri al, matkaplar durur.
-planet.50.claim.1.machine: Kapıda bilinmeyen cisim. Sakinler mi? Cevap yok. Devam.
-planet.50.win.1.machine: Sakinlere soru: Yeterli mi?
+planet.50.claim.1.machine: Kapıda bilinmeyen cisim. Bina sakinleri mi? Cevap yok. Devam.
+planet.50.win.1.machine: Bina sakinlerine soru: Yeterli mi?
 planet.50.win.2.ring: Bina senin elinde. Sana soruyor.
 planet.50.win.3.machine: Cevap bulundu. Yeterli.
 planet.50.win.4.machine: Tarla kapalı. Atölye kapalı. Işıklar kapalı.
@@ -148,14 +156,14 @@ planet.50.win.5.machine: Bir ışık açık kalacak. Sebep: Eve dönen olabilir.
 planet.50.win.6.hood: Vizörüme bir şey kaçtı. Bana bakma.
 
 # Tether
-galaxy.amber: Amber
+galaxy.amber: Kehribar
 galaxy.amber.loss.1.officer: Ziyaretiniz sona erdi. Lütfen hizmetimizi değerlendirin.
 
 planet.51: Varış
 planet.51.card: Yolun devamı buradan geçiyor.|Bir sıra panel önünü kesiyor.
 planet.51.start.1.officer: İstasyona hoş geldiniz. İzin belgeniz, lütfen.
 planet.51.start.2.ring: Biz sadece geçip gitmek istiyoruz.
-planet.51.start.3.officer: O hâlde geçip gitme izin belgesi gerekiyor.
+planet.51.start.3.officer: O hâlde geçip gitme izni gerekiyor.
 planet.51.start.4.hood: Benim kütüphane kartım var.
 planet.51.start.5.ring: Çizgideki paneller matkapları besler. Panelleri al, matkaplar durur.
 planet.51.claim.1.officer: Lütfen çizginin gerisinde bekleyin. Çizginin gerisinde!
@@ -168,7 +176,7 @@ planet.36.card: 1. gişeden bir damga.|İki masa, tek memur.
 planet.36.start.1.ticket: Burası 1. gişe. Biz yalnızca 2. gişenin damgaladığını damgalarız.
 planet.36.start.2.ring: Peki 2. gişe neyi damgalar?
 planet.36.start.3.ticket: Yalnızca bizim damgaladığımızı.
-planet.36.start.4.ring: İki üssü var, her birinin cevheri ayrı. Önce birini kapat, sonra ötekini.
+planet.36.start.4.ring: İki üssü var, her birinin cevheri ayrı. Önce birini al, sonra ötekini.
 planet.36.win.1.ticket: Buyurun damganız. Lütfen 2. gişeye söylemeyin.
 planet.36.win.2.hood: Bir kalem aldım.
 planet.36.win.3.ring: Yerine koy.
@@ -185,21 +193,21 @@ planet.37.win.2.hood: Yapıver bir tane.
 planet.37.win.3.ticket: Yeni bir form. Yıllardır bunu bekliyordum.
 
 planet.35: Son kapı
-planet.35.card: Sonraki gezegenlerin kapısı.|Yolda bir 3. rütbe duruyor.
+planet.35.card: Sonraki gezegenlerin kapısı.|Yolda 3. rütbe bir birim duruyor.
 planet.35.start.1.officer: İki damga, çok güzel. Kapı size kırk yıl sonra açılacak.
 planet.35.start.2.hood: Benim vaktim var.
 planet.35.start.3.ring: Bizim yok. Kapı buradaki ana üsten açılıyor. Orayı al ve kapıyı kendin aç.
-planet.35.start.4.ring: 3. rütbeyle dövüşme, çok yer. Arkasındaki kaya şeridini kes, aç kalsın.
+planet.35.start.4.ring: 3. rütbe birimle dövüşme. Çok enerji yer; arkasındaki ince toprak şeridini kes, aç kalsın.
 planet.35.claim.1.officer: Sıra numaranız 9.214. Lütfen sıranızı bekleyin.
 planet.35.win.1.officer: Kapıyı kendiniz açmışsınız. Bana yalnızca formunuza bakmak kalıyor.
 planet.35.win.2.officer: Ah. Bu yanlış form.
 planet.35.win.3.hood: Çember, nefes al.
 planet.35.win.4.ring: Ben nefes almam.
 planet.35.win.5.officer: Doğrusunu 1. gişeden alabilirsiniz.
-planet.35.win.6.ring: Kapı açık. Bizi geçir, başka bir form daha çıkmadan.
+planet.35.win.6.ring: Kapı açık. Sen öne geç, başka bir form daha çıkmadan.
 
 # White shell
-galaxy.flint: Flint
+galaxy.flint: Sileks
 galaxy.flint.loss.1.lady: Ah. Manzara.
 
 planet.52: Yeni komşu
@@ -234,7 +242,7 @@ planet.43.card: Burada hiçliği seyrederdi.|Şimdi seni görüyor.
 planet.43.start.1.lady: Bu terastan bakınca hiçbir şey görünmezdi. Kusursuzdu.
 planet.43.start.2.lady: Şimdi siz görünüyorsunuz.
 planet.43.start.3.ring: Sandalyeleri öbür yana çevirebilirsiniz.
-planet.43.start.4.ring: Senden büyük başlıyorlar. Dağ senin duvarın.
+planet.43.start.4.ring: Onlar senden çok toprakla başlıyor. Ortadaki sivri kayalar kimseyi durdurmaz.
 planet.43.win.1.lady bought=1: Akşam ışığında üssünüz neredeyse...
 planet.43.win.1.lady: Akşam ışığında sütunlarınız neredeyse...
 planet.43.win.2.ring: Neredeyse ne?
@@ -242,10 +250,10 @@ planet.43.win.3.lady: Hiç. Gidin buradan.
 
 planet.45: En güzel manzara
 planet.45.card: En güzel manzara. Onu al,|seninle konuşmak zorunda.
-planet.45.start.1.ring: Ondan bir mektup. “Sevgili komşular. Gidin. Saygılarımla.”
+planet.45.start.1.ring: Ondan bir mektup. “Sayın komşular. Gidin. Saygılarımla.”
 planet.45.start.2.hood: El yazısı gerçekten güzelmiş.
 planet.45.start.3.ring: Manzara için burada yaşıyor. Burayı al, bizimle konuşmak zorunda kalır.
-planet.45.start.4.ring: Ortayı tutan üçünü de tutar.
+planet.45.start.4.ring: Ortayı tutan üç kolu da tutar.
 planet.45.claim.1.lady: Tablonun tam ortasında duruyorsunuz!
 planet.45.win.1.lady: Artık en güzel manzara sizde. Bende hiç kalmadı.
 planet.45.win.2.ring: Geri alabilirsiniz. Biz sadece kalacak bir yer istiyoruz.
@@ -258,7 +266,7 @@ planet.45.win.7.lady bought=1: Üssün arkasında.
 planet.45.win.7.lady: Sütunun arkasında.
 
 # Desert fortress
-galaxy.granite: Granite
+galaxy.granite: Granit
 galaxy.granite.begin.1.commander: Günaydın. Yüz yıldır duvar örüyoruz.
 galaxy.granite.begin.2.commander: Gelen giden olmadı.
 galaxy.granite.begin.3.commander: Bize saldırır mısınız, lütfen? Gerçek bir saldırı, elinizde ne varsa.
@@ -267,7 +275,7 @@ galaxy.granite.loss.1.commander: Bitti mi hemen? Yarın yine buyurun, lütfen.
 
 planet.40: Dış duvar
 planet.40.card: Boydan boya duvar, tek gedik.|Onu bul, içeridesin.
-planet.40.start.1.commander: Dış duvar. Not defterli olana aldırmayın.
+planet.40.start.1.commander: Dış duvar. Elinde defter olana aldırmayın.
 planet.40.start.2.ring: Kule, kendi karosunu ve yanındakileri korur. Bir gedik ara.
 planet.40.claim.1.commander: Harika. Yaz bunu.
 planet.40.win.1.commander: Birinci sayfa doldu. Bir daha yapar mısınız, ama daha yavaş?
@@ -281,7 +289,7 @@ planet.44.start.3.hood: Ben hep arka kapıdan girerim.
 planet.44.falls.1.commander: Buna izin var mı?
 planet.44.win.1.commander: Yüz yıllık duvar. Hepsi de ön tarafta.
 planet.44.win.2.ring: Sıradakini nereye öreceğinizi artık biliyorsunuz.
-planet.44.win.3.commander: Bir yüz yıllık iş daha çıktı. Teşekkür ederim.
+planet.44.win.3.commander: Yüz yıllık iş daha çıktı. Teşekkür ederim.
 
 planet.41: Kalenin kalbi
 planet.41.card: Yüksek kuleler enerji yer.|Onları dışarıdaki panel besler.
@@ -292,7 +300,7 @@ planet.41.start.4.ring: Yüksek kule bütün rütbeleri durdurur ama 3 enerji ye
 planet.41.win.1.commander: İçeridesiniz. Bu, yüz yılın en güzel günü.
 planet.41.win.2.commander: Birkaç sorum var. Bu, doksan sayfanın ilki.
 planet.41.win.3.hood: Kaçalım.
-planet.41.win.4.ring: Tek soru. Duvarlarınızı alana sorun.
+planet.41.win.4.ring: Tek soru hakkınız var. Onu da duvarlarınızı alana sorun.
 planet.41.win.5.commander: En çok hangi duvarı beğendiniz?
 planet.41.win.6.hood: Tek kelime etmiyor. Normaldir.
 planet.41.win.7.commander: Nutku tutuldu. Yaz bunu.
