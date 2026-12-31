@@ -471,7 +471,8 @@ impl Game {
         if [&self.there, &self.given].into_iter().flatten().any(|text| *text == now) {
             return None;
         }
-        if self.there.is_none() && now == Save::read("", &[]).progress() {
+        // What was handed out before the game was started anew may lie there.
+        if self.there.is_none() && self.given.is_none() && now == Save::read("", &[]).progress() {
             return None;
         }
         self.given = Some(now);
@@ -499,6 +500,11 @@ impl Game {
             (self.there, self.given) = (None, None);
             self.changed();
         }
+    }
+
+    /// Whether that still holds.
+    pub fn is_stranger(&self) -> bool {
+        self.shared.stranger
     }
 
     /// Something outside has changed what the game knows of itself.
