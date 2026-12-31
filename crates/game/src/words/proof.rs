@@ -106,12 +106,20 @@ fn faults(line: &Line, english: &[&Line]) -> Vec<String> {
     if !strange.is_empty() {
         wrong.push(format!("has letters that nobody drew: {}", strange.iter().collect::<String>()));
     }
+    let on_key = Line::is_on_key(line.name);
+    if on_key && text.contains(text::BREAK) {
+        wrong.push(format!("is on a key and never breaks inside a word: {text}"));
+    }
     let rows: Vec<&str> = text.split('|').collect();
     let is_card = line.name.ends_with(".card");
     let (room, most) = if is_card { (CARD, 1) } else { first.room().unwrap_or((i32::MAX, 1)) };
     for row in &rows {
         // Where there is a second row it breaks.
-        let broken = if most > 1 { text::split(row, room, false) } else { vec![*row] };
+        let broken = match text::whole(row, room) {
+            _ if most == 1 => vec![*row],
+            (first, second) if on_key => [first].into_iter().chain(second).collect(),
+            _ => text::split(row, room, false),
+        };
         for row in broken.iter().filter(|row| text::width(row, false) > room) {
             let wide = text::width(row, false);
             wrong.push(format!("is {wide} pixels wide, there is room for {room}: {row}"));
@@ -165,9 +173,13 @@ mod tests {
     #[test]
     fn a_word_breaks_only_where_there_is_a_second_row() {
         let told = |line: &str| look("de", &[("de", line)]).wrong.concat();
-        assert_eq!(told("key.high-tower: Hoch~turm"), "");
+        assert_eq!(told("key.high-tower: Hoher Turm"), "");
+        assert!(told("key.high-tower: Hoch~turm").contains("never breaks inside a word"));
         assert!(told("key.high-tower: Verteidigungsturm").contains("room for 53"));
-        assert!(told("key.high-tower: Der sehr hohe alte Turm").contains("needs 3 rows"));
+        assert_eq!(told("name.high-tower: Verteidigungs~turm"), "");
+        assert!(
+            told("name.high-tower: Der sehr hohe alte Turm auf dem Berg am See").contains("needs 3 rows")
+        );
         assert!(told("key.end: Diesen Zug nun beenden").contains("room for 92"));
     }
 

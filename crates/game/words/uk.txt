@@ -46,7 +46,7 @@ key.end: Кінець ходу
 key.faster: Швидше
 key.win: Виграти
 key.close: Закрити
-key.undo: Скасу~вати
+key.undo: Скасувати
 key.back: Назад
 key.map: Мапа
 key.go-on: Грати
@@ -65,7 +65,7 @@ key.page-before: Раніше
 key.next-page: Далі
 key.find: Знайти
 key.size: Розмір
-key.rivals: Супер~ники
+key.rivals: Суперники
 key.sharp: Сила
 key.new: Інша
 key.unit: Загін

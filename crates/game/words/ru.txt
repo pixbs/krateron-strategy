@@ -64,7 +64,7 @@ key.page-before: Раньше
 key.next-page: Дальше
 key.find: Найти
 key.size: Размер
-key.rivals: Сопер~ники
+key.rivals: Соперники
 key.sharp: Сила
 key.new: Новая
 key.unit: Отряд
@@ -81,7 +81,7 @@ key.skills: Навыки
 key.learn: Изучить
 key.sound: Звук
 key.music: Музыка
-key.motion: Движе~ние
+key.motion: Движение
 key.speed-1: Темп 1
 key.speed-2: Темп 2
 key.speed-3: Темп 3
