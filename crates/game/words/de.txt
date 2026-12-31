@@ -268,7 +268,7 @@ cut.name: Land geteilt
 cut.text: Jeder Teil hat eigene Basis und eigenes Lager. Verbinde die Teile.
 stuck.name: Keiner kommt weiter
 stuck.text: Nach diesem Zug hast du verloren.
-stuck.open: Zieh eine Einheit von der Grenze weg, dann geht es weiter.
+stuck.open: Zieh eine Einheit zurück, dann geht es weiter.
 rival.lost-base: {side}: Basis weg
 rival.lost-base-text: Gut: Ein Teil vom Erz gehört dir. Sie gründen eine neue.
 rival.cut: {side} ist geteilt

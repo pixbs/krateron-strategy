@@ -265,7 +265,7 @@ cut.name: Ziemia przecięta
 cut.text: Każda część ma własną bazę i własny zapas. Połącz je.
 stuck.name: Nikt nie ruszy dalej
 stuck.text: Po tej turze przegrywasz.
-stuck.open: Odsuń oddział od granicy, a gra potoczy się dalej.
+stuck.open: Cofnij oddział, a gra potoczy się dalej.
 rival.lost-base: {side} stracili bazę
 rival.lost-base-text: Dobrze: część ich rudy jest twoja. Stawiają nową bazę.
 rival.cut: {side} rozcięci na dwoje

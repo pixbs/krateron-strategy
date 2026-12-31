@@ -261,7 +261,7 @@ cut.name: Lahanmu terbelah
 cut.text: Tiap bagian punya markas dan gudang sendiri. Satukan lagi.
 stuck.name: Semua buntu
 stuck.text: Setelah giliran ini kamu kalah.
-stuck.open: Tarik satu unit dari perbatasan, lalu permainan berlanjut.
+stuck.open: Tarik mundur satu unit, lalu permainan berlanjut.
 rival.lost-base: {side} kehilangan markas
 rival.lost-base-text: Bagus: sebagian bijihnya jadi milikmu. Mereka mendirikan yang baru.
 rival.cut: {side} terbelah

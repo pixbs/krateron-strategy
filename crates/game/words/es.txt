@@ -307,7 +307,7 @@ cut.name: Tu territorio está cortado
 cut.text: Cada parte tiene su base y su reserva. Únelas.
 stuck.name: Nadie puede avanzar
 stuck.text: Tras este turno habrás perdido.
-stuck.open: Aleja una unidad de la frontera y la partida sigue.
+stuck.open: Retira una unidad y la partida sigue.
 rival.lost-base: {side} perdieron una base
 rival.lost-base-text: Bien: parte de su mineral es tuyo. Ellos fundan otra.
 rival.cut: {side} están partidos en dos

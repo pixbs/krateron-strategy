@@ -278,7 +278,7 @@ cut.name: Terra dividida
 cut.text: Cada parte tem base e estoque próprios. Junte as partes.
 stuck.name: Ninguém avança mais
 stuck.text: Após este turno, você perde.
-stuck.open: Afaste uma unidade da fronteira e o jogo continua.
+stuck.open: Recue uma unidade e o jogo continua.
 rival.lost-base: O {side} perdeu uma base
 rival.lost-base-text: Bom: parte do minério é sua. Ele funda outra.
 rival.cut: O {side} foi dividido em dois

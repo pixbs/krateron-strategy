@@ -299,7 +299,7 @@ cut.name: Ton territoire est coupé
 cut.text: Chaque partie a sa base et sa réserve. Réunis-les.
 stuck.name: Plus personne n’avance
 stuck.text: Après ce tour, tu auras perdu.
-stuck.open: Éloigne une unité de la frontière, et la partie continue.
+stuck.open: Recule une unité, et la partie continue.
 rival.lost-base: {side} ont perdu une base
 rival.lost-base-text: Bien : une part de leur minerai est à toi. Ils en fondent une autre.
 rival.cut: {side} sont coupés en deux
