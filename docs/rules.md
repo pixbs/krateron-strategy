@@ -28,6 +28,7 @@ One word for one thing, in the code, the interface and the issues.
 | guarded | none | land a tower keeps closed (R-GRD-01) |
 | score, coins | none | how well a match was won, and what it is worth |
 | hard | none | a planet once more, sharper |
+| achievement | none | a deed that Game Center and Play Games know by its name |
 
 Nobody's land is bare snow or spires. A map never holds panels, drills or towers without an owner.
 

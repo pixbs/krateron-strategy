@@ -384,6 +384,52 @@ Shown when a planet is won: [phone](interface/win-phone.png), [desktop](interfac
 - The map shows the coins that can be spent, the receipt all that were earned. A tap on the coins of the map leads to the store, and from there back to the map as it was: `docs/interface.md`, "The store". `Save::buy` is the only way to buy: it asks for the coins, the galaxy, and whether it is there already.
 - The save keeps by name what was bought, what was paid and what is chosen.
 
+## Achievements
+
+32 of them, the same on every device. The game finds out what was achieved and tells its shell, which hands it to the stores. No screen of the game shows them. The list is `crates/game/achievements.txt`: id, points, steps, in the order players see them.
+
+| Id | Name | What one does | Points | Steps | From |
+|---|---|---|---|---|---|
+| `first` | First light | Win a planet | 10 | | save |
+| `skill` | Quick study | Learn a skill in a match | 5 | | match |
+| `base` | Open door | Take a base | 10 | | match |
+| `whole` | All present | Win a planet without losing a unit | 10 | | match |
+| `tuff` | One people | Win Tuff | 15 | | save |
+| `obsidian` | A favour for Hood | Win Obsidian | 20 | | save |
+| `galena` | Switched off | Win Galena | 20 | | save |
+| `amber` | Next in line | Win Amber | 20 | | save |
+| `flint` | Good neighbours | Win Flint | 20 | | save |
+| `granite` | Walls tested | Win Granite | 30 | | save |
+| `planets21` | Twenty-one | Win 21 planets | 50 | 21 | save |
+| `hard1` | Once more | Win a planet on hard | 15 | | save |
+| `hard10` | Sharper | Win 10 planets on hard | 30 | 10 | save |
+| `hard21` | Sharpest | Win 21 planets on hard | 50 | 21 | save |
+| `full1` | Nothing to add | Score 100 on a planet | 15 | | save |
+| `full10` | To the point | Score 100 on 10 planets | 40 | 10 | save |
+| `coins30` | Small change | Earn 30 coins | 20 | 30 | save |
+| `skills8` | Well read | Find 8 skills | 25 | 8 | save |
+| `look` | New clothes | Buy a look | 15 | | save |
+| `land` | Not a tile left | Win with all the land | 15 | | match |
+| `cut` | Cut off | Take two units at once by cutting off their land | 15 | | match |
+| `three` | Busy turn | Take three units in one turn | 15 | | match |
+| `late` | Not today | Win after a rival held enough land | 15 | | match |
+| `moved` | Moved house | Win after your base was taken | 15 | | match |
+| `learn5` | Fast learner | Learn 5 skills in one match | 15 | | match |
+| `spires50` | Count the spires | Clear 50 spires | 20 | 50 | match |
+| `free1` | New ground | Win a planet in free play | 10 | | match |
+| `free10` | Far from home | Win 10 planets in free play | 25 | 10 | match |
+| `rivals3` | Three against one | Win in free play against three rivals | 20 | | match |
+| `sharp3` | Sharp company | Win in free play at Sharp 3 | 25 | | match |
+| `week1` | This week | Win the planet of the week | 10 | | match |
+| `week5` | Regular | Win the planet of the week in 5 different weeks | 30 | 5 | match |
+
+- **From the save**: counted each time from the wins, the skills, the coins and what was bought. So who comes from an older version has them at once. 46 is not on the map and counts for its coins only. Coins that were spent count too.
+- **From the match**: noted in the save when the turn or the match ends, for Undo can take a turn back. `done` holds the ids, `count spires 12` and `count free 3` what goes on over many matches. A match that is opened again is played again from its commands, and that notes nothing.
+- A unit that falls with its land counts for `cut` and for `three`. A rival held enough land when one of his turns ended with the share the planet asks for. `whole`, `land`, `late` and `moved` can be won in free play too, and Easier counts like any other win.
+- Nothing brings `week1` and `week5` yet.
+- **Told** in `Output::achieved`, once after the start, then when it has changed: all that has begun, one a line with how far it is, `first 1`, `planets21 14`. Then `score 1312`: the best scores of all planets of the map, normal and hard, added. A first start tells nothing.
+- Each line says how far it is and not how much came, so a store can get it twice and counts it once. After a new start the game counts from nothing: what is told then is lower than what a store has, and changes nothing there.
+
 ## A level as text
 
 `crates/rules/levels/map.txt` holds the galaxies, `crates/rules/levels/<galaxy>.txt` the levels of one. A new galaxy is a file, its name in `FILES` in `crates/rules/src/level.rs`, and a few lines in `map.txt`. No words stand there: names, cards and all that is said are in `crates/game/words/en-story.txt`, by the number of the planet, the moment, the place in the talk and who speaks. `bought=1` behind that name: these words take the place of the line below when the player's buildings were bought, whatever they are, `docs/story.md`. All lines of 1.1 stay, these are new:
@@ -448,7 +494,7 @@ For a second round, or for somebody else on the same device. The key Start anew 
 - The first question says what goes, in the numbers of this player: planets, coins that can be spent, skills, things from the store, the match that runs. What is 0 is not named.
 - The second one has a key that is held for 3 seconds. Let go, moved off it, turned the phone or left the game before that: it is empty again and nothing has happened. Enter is held the same way.
 - A screen reader cannot hold a key: pressed there it leads to a third question, Yes or Back. In its list Back takes the place of the key that was pressed.
-- Gone: all that was won, found, bought and heard, the match, free play. The settings stay. Then it is the first start: the title, and by itself the first planet with its first talk.
+- Gone: all that was won, found, bought, achieved and heard, the match, free play. What the stores know as achieved stays there. The settings stay. Then it is the first start: the title, and by itself the first planet with its first talk.
 - There is no copy, and no way back.
 
 ## The guide
