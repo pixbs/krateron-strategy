@@ -452,13 +452,14 @@ impl Pause {
 fn draw_head(picture: &mut Picture, service: Service, [x, y]: [i32; 2]) {
     let sign = (service == Service::PlayGames).then(|| Sheet::Signs.sprite("controller")).flatten();
     let word = text::width(service.name(), false);
+    let quiet = picture.quiet(Tone::Night);
     let wide = word + sign.map_or(0, |sign| sign.width + 5);
     let left = x - wide / 2;
     picture.fill(left - 3, y - 2, wide + 6, 14, Tone::Night);
     if let Some(sign) = sign {
-        sign.draw(picture, left, y, Paint { ink: Some(Tone::Glacier), ..Paint::default() });
+        sign.draw(picture, left, y, Paint { ink: Some(quiet), ..Paint::default() });
     }
-    text::line(picture, service.name(), left + wide - word, y, false, Tone::Glacier);
+    text::line(picture, service.name(), left + wide - word, y, false, quiet);
 }
 
 fn in_match() -> Box<dyn Place> {

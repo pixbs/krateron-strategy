@@ -129,6 +129,7 @@ All numbers here are pixels of the picture, unless they say otherwise. Names in 
 | Sun | its planets on their orbits, each with name and best score. Four corners around the one that comes next | Galaxies. The name of that planet, none once all are won |
 | Planet | large, it turns, a finger turns it. Name, coins, best score, what waits there, the plate of what it gives | Back, Hard at the right once it is won. Play once it is open |
 
+- **An open galaxy has the twelve colours of its planets**, and all that stands over it: names, plate, keys, coins, pause. All galaxies, Free play and the weekly planet have those of ice, or of the planet that is near. They change at once, in the middle of the flight between galaxies and sun, `Space::opened`.
 - The ground is night with 150 stars. Some blink, they move a twentieth of what is near.
 - In the middle of a galaxy, `draw_star` in `space.rs`, all in flat tones. Smaller where the inner orbit leaves less room: no orbit lies in its rings.
   - A sun: bands of snow, glacier and shade that flow slowly around its middle, two flat rings, 1.2 and 1.5 of its radius. Tuff 15, Amber 17, Granite 21. Galena has two, 10 and 7.5, that circle each other in 25 s.
@@ -244,7 +245,7 @@ Its squads, rank 1, 2, 3:
 | Desert fortress | slim people under wide cloth, a scarf in the wind | a short wrap | a cloak, a long gun | strips of it, two short blades |
 | Tether | officers | the short jacket | a long coat, a cape, a rifle | slim armour, a heavy gun |
 
-Each has a home planet in its own style. A match of the campaign stands on that of the first race in it that is not basalt, and so does the map when it is near. Free play stands on ice, or on the one that is chosen in the store. Words, keys and plates take its tones too.
+Each has a home planet in its own style. A match of the campaign stands on that of the first race in it that is not basalt, and so does its galaxy on the map once it is open. Free play stands on ice, or on the one that is chosen in the store. Words, keys and plates take its tones too.
 
 | Race | Its planet |
 |---|---|
@@ -377,7 +378,7 @@ For 1.5.0. All of it is in the game. The names are Weekly planet, Achievements, 
 
 **Achievements and Leaderboards** stand in the pause of the map, [phone](interface/feats-phone.png), [lying](interface/feats-lying.png), [tablet](interface/feats-tablet.png), [desktop](interface/feats-desktop.png), iPhone Duo [closed](interface/feats-duo-closed.png) and [open](interface/feats-duo-open.png), [Russian](interface/feats-phone-ru.png). Where nothing is behind them, on the web and in the app from GitHub, neither they nor their head nor the switch is there.
 
-- They stand above Settings and Guide, which stay where they are. Signs `trophy` and `podium`. Above both a head in glacier says where they lead: `Game Center`, on Android the sign `controller` and `Play Games`. It begins 16 above the hexagons. Scenes `feats`, `feats-android`.
+- They stand above Settings and Guide, which stay where they are. Signs `trophy` and `podium`. Above both a head in glacier, on the planet of the stealth keep pale, says where they lead: `Game Center`, on Android the sign `controller` and `Play Games`. It begins 16 above the hexagons. Scenes `feats`, `feats-android`.
 - A tap on one opens the screen of Apple or Google. The pause stays as it is. In the pause of the store they are not.
 - [Before the first tap](interface/feats-first-phone.png), [tablet](interface/feats-first-tablet.png), [desktop](interface/feats-first-desktop.png), [German](interface/feats-first-phone-de.png), [Japanese](interface/feats-first-phone-ja.png), scene `feats-first`: a plate 8 above the head: `Not connected yet`, `The first tap connects you. The settings can end it.` It stands there as long as nobody is connected, also when the switch is off: a tap turns it on again. Lying it is up to 196 wide. The galaxy stands so much higher, and gets lower where it has to. In a low window the plate stands in the night, without the galaxy, [lying](interface/feats-first-lying.png) at the left of the keys.
 - [Somebody else is signed in](interface/feats-other-phone.png): `Somebody else is signed in`, `This progress is not theirs.` Both keys are dark. Scene `feats-other`.
