@@ -9,7 +9,9 @@ Birimlerin yeni karolara yürür, o karolar artık senindir. Toprak ve panel ene
 - Söyleyecek sözü olan yedi karakter: rehberin Çember’den döngüye takılmış bir makineye kadar.
 - On beceri. Kazandığın bir gezegen sana birini temelli verebilir.
 - Serbest oyun: her seferinde yeni bir gezegen. Numarasıyla bir arkadaşın da aynısını oynar.
+- Haftalık gezegen: herkese aynı, günde tek deneme, her pazar yenisi.
+- 32 başarı, iki skor tablosu ve bütün cihazlarında aynı ilerleme, Play Games ile.
 - “Geri al” turunda yaptığın her şeyi geri alır.
 - Her gezegen için puan, bildiklerin için de zor mod.
 
-Reklam yok, satın alma yok, hesap yok. Oyun asla internete bağlanmaz.
+Reklam yok, satın alma yok, hesap gerekmez. Oyun yalnızca Play Games için internete bağlanır, o da ancak sen ona dokununca.
