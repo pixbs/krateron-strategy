@@ -163,7 +163,7 @@ def compose(layer, ends, face, mark=None, how="out", chin=None):
     with the hexagon. "over": above the middle it may stand out, over the upright sides too: the rule of map.rs,
     for a hat wider than the hexagon. "whole": all of it is inside, for what floats in space.
     `chin`: the row where the head of a character ends. Above it nothing of it is cut. Ground may be cut: it
-    fills the hexagon. `mark`: a small key of the game at the lower right."""
+    fills the hexagon. `mark`: a small key of the game at the lower right, or two of them: left, right."""
     p = [["n"] * N for _ in range(N)]
     window = lines(p, hexagon(X, Y, R), BANDS)
     for i, j in window:
@@ -184,13 +184,13 @@ def compose(layer, ends, face, mark=None, how="out", chin=None):
         faults.append("its own picture ends inside")
     for q in shown:
         p[q[1]][q[0]] = layer[q]
-    if mark:
-        key = hexagon(46, 48, 10)
-        for i, j in lines(p, key, [("n", 1)]):
-            p[j][i] = "s"
-        sign = SMALL[mark]
-        for (i, j), t in sprite(sign, 46 - len(sign[0]) // 2, 48 - len(sign) // 2, {"n": "w"}).items():
-            p[j][i] = t
+    for x, name in zip((18, 46), mark if isinstance(mark, tuple) else (None, mark)):
+        if name:
+            for i, j in lines(p, hexagon(x, 48, 10), [("n", 1)]):
+                p[j][i] = "s"
+            sign = SMALL[name]
+            for (i, j), t in sprite(sign, x - len(sign[0]) // 2, 48 - len(sign) // 2, {"n": "w"}).items():
+                p[j][i] = t
     if any(p[j][i] != "n" and math.hypot(i - 31.5, j - 31.5) > 32 for j in range(N) for i in range(N)):
         faults.append("is cut by the circle of a store")
     return p, faults
@@ -234,6 +234,13 @@ ALL = [
 ]
 
 
+# The two leaderboards: the planets of an achievement, and the key that leads to the leaderboards in the game.
+BOARDS = [
+    ("board.score", "Score", "n", lambda: planets((2, -7, -4), (3, 7, -4), (1, 0, 7)), "podium", False),
+    ("board.week", "Weekly planet", "n", lambda: planets((3, 0, -2)), ("again", "podium"), False),
+]
+
+
 # ---- The sheet.
 
 def image(p):
@@ -267,12 +274,14 @@ BIG, ROUND, GAP, ACROSS = 256, 120, 24, 8
 if __name__ == "__main__":
     small, wrong = letters("letters.txt"), []
     row = 30 + BIG + 12 + ROUND + GAP
-    sheet = Image.new("RGB", (GAP + ACROSS * (BIG + GAP), GAP + math.ceil(len(ALL) / ACROSS) * row + 30), GROUND)
+    sheet = Image.new("RGB", (GAP + ACROSS * (BIG + GAP), GAP + math.ceil(len(ALL + BOARDS) / ACROSS) * row + 30), GROUND)
     (HERE / "look/badges").mkdir(parents=True, exist_ok=True)
-    for k, (key, name, face, thing, mark, over) in enumerate(ALL):
+    text = []
+    for k, (key, name, face, thing, mark, over) in enumerate(ALL + BOARDS):
         layer, ends, *how = thing()
         p, faults = compose(layer, ends, face, mark, *(how or ["out" if over else "whole"]))
         wrong += [f"{name}: {fault}" for fault in faults]
+        text.append(f"{key} {N} {N}\n" + "\n".join("".join(row) for row in p) + "\n")
         im = image(p)
         im.save(HERE / f"look/badges/{key}.png", optimize=True)
         x, y = GAP + k % ACROSS * (BIG + GAP), GAP + k // ACROSS * row
@@ -283,5 +292,7 @@ if __name__ == "__main__":
             sheet.paste(round_, (x + j * (ROUND + 16), y + 30 + BIG + 12), mask)
     word(sheet, small, "Below each: in a circle at 60 points, and grey, as before it is achieved.", GAP, sheet.height - 36, 2, "g")
     sheet.save(HERE / "look/sheet.png", optimize=True)
+    # For `cargo x pictures`, which enlarges them for the stores: it reads no PNG.
+    (HERE / "look/badges.txt").write_text("\n".join(text))
     if wrong:
         sys.exit("Cut where it should not be:\n" + "\n".join(wrong))

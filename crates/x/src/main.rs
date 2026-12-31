@@ -1,6 +1,7 @@
 //! Commands for working on the game: `cargo x <command>`.
 
 mod play;
+mod pictures;
 mod png;
 mod song;
 mod sounds;
@@ -66,6 +67,7 @@ fn main() -> ExitCode {
         ["song", name, ref rest @ ..] => song::run(name, rest),
         ["web"] => web::build(),
         ["serve", ref rest @ ..] => web::serve(rest.first().unwrap_or(&"8080")),
+        ["pictures", ref rest @ ..] => pictures::run(rest),
         ["scenes"] => {
             println!("{}", scenes().join("\n"));
             Ok(())
