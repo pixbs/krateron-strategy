@@ -478,7 +478,10 @@ map.you-get: À gagner
 week.name: Planète hebdo
 week.left days=one: Encore {days} jour
 week.left: Encore {days} jours
-week.best: Ton record : {score}
+week.ready: L’essai du jour est prêt
+week.is-open: Un essai est en cours
+week.best: Record de la semaine : {score}
+week.last: Record semaine passée : {score}
 week.new: La même planète pour tout le monde
 week.a-day: Un essai par jour.
 week.ends days=one: Fin dans {days} jour.
@@ -488,13 +491,18 @@ week.next: Prochain essai dans {hours} heures.
 week.open ago=0: L’essai d’aujourd’hui est encore en cours.
 week.open ago=1: L’essai d’hier est encore en cours.
 week.open: Ton dernier essai est encore en cours.
+week.waits: Le finir ne coûte rien. Celui du jour attend.
+week.pause ago=1: Essai d’hier. Celui du jour attend.
+week.pause: Ancien essai. Celui du jour attend.
 week.give-up: Renoncer à cet essai ?
-week.give-up-text: Il compte comme perdu. Le prochain, c’est demain.
-week.give-up-text now=1: Il compte comme perdu. Le prochain peut commencer tout de suite.
+week.give-up-text hours=0: Il compte comme perdu. Le prochain peut commencer tout de suite.
+week.give-up-text hours=one: Il compte comme perdu. Le prochain sera dans {hours} heure.
+week.give-up-text: Il compte comme perdu. Le prochain sera dans {hours} heures.
 week.lost: {planet}|est perdue
 week.best-of: Record de la semaine
-week.again: Prochain essai demain.
-week.again now=1: Le prochain essai peut commencer tout de suite.
+week.again hours=0: Le prochain essai peut commencer tout de suite.
+week.again hours=one: Prochain essai dans {hours} heure.
+week.again: Prochain essai dans {hours} heures.
 week.over: La semaine s’est terminée en pleine partie. Cet essai ne compte pas.
 week.opens: Chaque dimanche, pour tous.
 

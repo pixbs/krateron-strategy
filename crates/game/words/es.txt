@@ -470,7 +470,10 @@ map.you-get: Consigues
 week.name: Planeta semanal
 week.left days=one: Queda {days} día
 week.left: Quedan {days} días
-week.best: Tu récord: {score}
+week.ready: Intento de hoy listo
+week.is-open: Intento abierto
+week.best: Récord de esta semana: {score}
+week.last: Récord de la semana pasada: {score}
 week.new: El mismo planeta para todos
 week.a-day: Un intento al día.
 week.ends days=one: Termina en {days} día.
@@ -480,13 +483,18 @@ week.next: Próximo intento en {hours} horas.
 week.open ago=0: El intento de hoy sigue abierto.
 week.open ago=1: El intento de ayer sigue abierto.
 week.open: Tu último intento sigue abierto.
+week.waits: Terminarlo no cuesta nada. El de hoy te espera.
+week.pause ago=1: Intento de ayer. El de hoy te espera.
+week.pause: Intento anterior. El de hoy te espera.
 week.give-up: ¿Rendirse?
-week.give-up-text: Cuenta como perdido. El próximo, mañana.
-week.give-up-text now=1: Cuenta como perdido. El próximo puede empezar ya.
+week.give-up-text hours=0: Cuenta como derrota. Ya puedes reintentarlo.
+week.give-up-text hours=one: Cuenta como derrota. Próximo intento en {hours} hora.
+week.give-up-text: Cuenta como derrota. Próximo intento en {hours} horas.
 week.lost: {planet}|perdido
 week.best-of: Récord de la semana
-week.again: El próximo intento es mañana.
-week.again now=1: El próximo intento puede empezar ya.
+week.again hours=0: El próximo intento puede empezar ya.
+week.again hours=one: Próximo intento en {hours} hora.
+week.again: Próximo intento en {hours} horas.
 week.over: La semana acabó a mitad de la partida. Este intento no cuenta.
 week.opens: Uno cada domingo, para todos.
 

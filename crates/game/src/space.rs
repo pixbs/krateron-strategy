@@ -423,7 +423,13 @@ impl Space {
     }
 
     /// One orbit with one planet.
-    fn draw_week(&self, picture: &mut Picture, camera: &Camera, seconds: f64, Sun { open, aside, .. }: Sun) {
+    fn draw_week(
+        &self,
+        picture: &mut Picture,
+        camera: &Camera,
+        seconds: f64,
+        Sun { open, calls, aside, .. }: Sun,
+    ) {
         let (zoom, [x, y]) = (camera.zoom, self.seen(camera, self.week));
         // From far away it stays clear of its sun.
         let radii = [0, 1].map(|k| (self.field[k] * zoom).max([8., 4.][k]));
@@ -438,7 +444,12 @@ impl Space {
         // It grows until it is painted over it.
         let radius = (self.size_free() * zoom).clamp(1.6, SMALL);
         disc(picture, self.seen(camera, at), radius + 1., Tone::Night);
-        disc(picture, self.seen(camera, at), radius, if open { Tone::Snow } else { Tone::Glacier });
+        let tone = match () {
+            () if !open => Tone::Shade,
+            () if calls => Tone::Snow,
+            () => Tone::Glacier,
+        };
+        disc(picture, self.seen(camera, at), radius, tone);
         if zoom < 3. {
             draw_sun(picture, [x + aside, y], self.radius(0, zoom), seconds);
         }
@@ -476,6 +487,8 @@ impl Space {
 pub(crate) struct Sun {
     pub open: bool,
     pub won: bool,
+    /// The weekly planet: something can be played there now.
+    pub calls: bool,
     /// So many pixels to the side: it shakes.
     pub aside: i32,
 }

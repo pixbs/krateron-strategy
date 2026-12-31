@@ -398,7 +398,10 @@ map.you-get: Ödül
 week.name: Haftalık gezegen
 week.left days=one: {days} gün kaldı
 week.left: {days} gün kaldı
-week.best: Rekorun: {score}
+week.ready: Bugünkü deneme hazır
+week.is-open: Bir deneme sürüyor
+week.best: Bu haftaki rekorun: {score}
+week.last: Geçen haftaki rekorun: {score}
 week.new: Herkese aynı gezegen
 week.a-day: Günde tek deneme.
 week.ends days=one: {days} gün sonra bitiyor.
@@ -408,13 +411,18 @@ week.next: Yeni deneme {hours} saat sonra.
 week.open ago=0: Bugünkü denemen hâlâ sürüyor.
 week.open ago=1: Dünkü denemen hâlâ sürüyor.
 week.open: Son denemen hâlâ sürüyor.
+week.waits: Bitirmek bir şey kaybettirmez. Bugünkü bekliyor.
+week.pause ago=1: Dünkü deneme. Bugünkü bekliyor.
+week.pause: Eski bir deneme. Bugünkü bekliyor.
 week.give-up: Pes ediyor musun?
-week.give-up-text: Yenilgi sayılır. Yeni deneme yarın.
-week.give-up-text now=1: Yenilgi sayılır. Yenisi hemen başlayabilir.
+week.give-up-text hours=0: Yenilgi sayılır. Hemen yine deneyebilirsin.
+week.give-up-text hours=one: Yenilgi sayılır. Yeni deneme {hours} saat sonra.
+week.give-up-text: Yenilgi sayılır. Yeni deneme {hours} saat sonra.
 week.lost: {planet}|kaybedildi
 week.best-of: Haftanın rekoru
-week.again: Yeni deneme yarın.
-week.again now=1: Yeni deneme hemen başlayabilir.
+week.again hours=0: Yeni deneme hemen başlayabilir.
+week.again hours=one: Yeni deneme {hours} saat sonra.
+week.again: Yeni deneme {hours} saat sonra.
 week.over: Haftası sen bitirmeden doldu. Bu deneme sayılmaz.
 week.opens: Her pazar yeni, herkese aynı.
 

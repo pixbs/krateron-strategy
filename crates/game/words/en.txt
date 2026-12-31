@@ -508,8 +508,13 @@ week.name: Weekly planet
 # Below its name on the map: so long it can be played. Room: 74 pixels, 2 rows.
 week.left days=one: {days} day left
 week.left: {days} days left
-# Its screen, on the night. First the best score of this week, or as long as there is none what the planet is. Room: 200 pixels, 2 rows.
-week.best: Your best: {score}
+# In its place, and the name is brighter: today's try has not begun yet. Or one that was left goes on.
+week.ready: Today's try is ready
+week.is-open: A try is open
+# Its screen, on the night. First the best score of this week, or that of the week before as long as no try has begun,
+# else what the planet is. Room: 200 pixels, 2 rows.
+week.best: Best score this week: {score}
+week.last: Best score last week: {score}
 week.new: The same planet for everybody
 # Below it, one or two of these. A day begins at 07:00 UTC: tomorrow is after that.
 week.a-day: One try a day.
@@ -521,19 +526,26 @@ week.next: Next try in {hours} hours.
 week.open ago=0: Today's try is still open.
 week.open ago=1: Yesterday's try is still open.
 week.open: Your last try is still open.
-# The question when it is given up: a name, then what happens. {now}: 1 if the next try can begin at once.
+# Behind one of yesterday or earlier: today's try is not lost by it. It: the open one.
+week.waits: Finishing costs nothing. Today's waits.
+# On the plate of the pause in such a try, above the goal of the match. {ago}: it began yesterday, 1, or earlier. Room: 172 pixels, 3 rows.
+week.pause ago=1: Yesterday's try. Today's waits.
+week.pause: An earlier try. Today's waits.
+# The question when it is given up: a name, then what happens. {hours}: until the next try can begin, 0: at once.
 # Room: 172 pixels, 2 rows.
 week.give-up: Give up this try?
 # Room: 172 pixels, 4 rows.
-week.give-up-text: It counts as lost. The next one is tomorrow.
-week.give-up-text now=1: It counts as lost. The next one can begin at once.
+week.give-up-text hours=0: It counts as lost. The next one can begin at once.
+week.give-up-text hours=one: It counts as lost. The next one is in {hours} hour.
+week.give-up-text: It counts as lost. The next one is in {hours} hours.
 # On the receipt of a try. The first row is big, as `end.name`. {planet}: `week.name`.
 week.lost: {planet}|is lost
 # The best score of the week, a number at the right. Room: 150 pixels.
 week.best-of: Best of the week
-# {now}: 1 if the next try can begin at once.
-week.again: The next try is tomorrow.
-week.again now=1: The next try can begin at once.
+# {hours}: until the next try can begin, 0: at once.
+week.again hours=0: The next try can begin at once.
+week.again hours=one: The next try is in {hours} hour.
+week.again: The next try is in {hours} hours.
 # In place of the best score, when a new week had begun before the end.
 week.over: Its week was over before the end. This try does not count.
 # On the receipt of the planet that opens it, below its name. That receipt is long: one row. Room: 184 pixels.

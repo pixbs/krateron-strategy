@@ -552,8 +552,8 @@ impl Ending {
                     page: None,
                 });
             }
-            let now = u32::from(shared.save.can_try(shared.now));
-            new.lines.push(Line::thing("again", "", &word!("week.again", now = now)));
+            let hours = shared.save.hours(shared.now);
+            new.lines.push(Line::thing("again", "", &word!("week.again", hours = hours)));
             let board = shared.joined().filter(|(_, joined)| *joined != Joined::Other);
             new.items.extend(board.map(|(service, _)| Item::Board(service)));
         } else {

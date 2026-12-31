@@ -584,7 +584,8 @@ One planet for everybody, from Sunday to Sunday, 07:00 UTC. Then the weekly lead
 - **One try a day**, a day begins at 07:00 UTC too. The same commands bring the same end, so without a limit the list would go to whoever repeats most.
 - The number is shown nowhere, and what the rivals do and where spires grow is not as in free play: else one could practise there.
 - A try begins with its match and ends with it. It has a place of its own beside the other match, neither costs the other. No Again, no Easier, no Hard.
-- An open try goes first. Given up, it is lost. With its week it ends by itself.
+- **It calls.** The first way to the map after The stolen base shows all galaxies, once. There its name is brighter as long as a try is ready.
+- An open try goes first, and it takes nothing from today's: that one waits. Given up, it is lost. With its week it ends by itself.
 - Its score: `docs/rules.md`, R-STAT-06. A try that ends after its week does not count.
 - **In the save**: `days 20884 20885`, the days on which a try began, only these are closed. `week 2983 114`, the best of each week, 0 if all its tries were lost. The match that has the screen stands under `match`, the one that waits beside it under `left`. The level of a try is 9000000 and the number of its week.
 - **Handed out** by `Game::asks` when it ends, once, won or lost, whatever the switch says: `week 114 1804402800`, the score and the second in which it stops counting.

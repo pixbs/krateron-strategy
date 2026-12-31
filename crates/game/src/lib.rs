@@ -336,6 +336,7 @@ impl Game {
         let go = match go {
             // The day is over or the clock was changed while the screen went there.
             Go::Try if !self.shared.go_on_trying() => Go::Week,
+            Go::Map if self.shared.shows_week() => Go::All,
             Go::Left => {
                 self.shared.save.bring(false);
                 go

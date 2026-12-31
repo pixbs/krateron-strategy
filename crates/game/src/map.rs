@@ -268,6 +268,18 @@ impl Plan {
     }
 }
 
+/// The middle and the radius of a planet that is near.
+pub(crate) fn stands(zones: &Zones) -> ([i32; 2], f64) {
+    let Plan { middle, radius, .. } = Plan::of(zones);
+    (middle, radius)
+}
+
+/// The middle and the top of the words below it.
+pub(crate) fn below(zones: &Zones) -> (i32, i32) {
+    let Plan { column, name, .. } = Plan::of(zones);
+    (column, name)
+}
+
 /// How high the plate of a thing is with this line.
 fn high(line: &str, wide: i32, upright: bool) -> i32 {
     let rows = text::rows(line, wide - if upright { ASIDE } else { FREE } - FREE);
@@ -395,6 +407,13 @@ impl Map {
             (new.at, new.flight, new.dusk) = (At::Galaxies, None, None);
         }
         new
+    }
+
+    /// After the match one flies out to all galaxies.
+    pub fn all(shared: &Shared) -> Self {
+        let new = Self::new(shared);
+        let flight = new.flight.map(|flight| Flight { to: At::Galaxies, ..flight });
+        Self { at: At::Galaxies, flight, ..new }
     }
 
     /// The weekly planet is near. As long as it is closed all galaxies, and how it opens.
@@ -1062,7 +1081,7 @@ impl Map {
             let galaxy = story::galaxy(&galaxies()[of(gives_free())]);
             let says = match &self.free_gate {
                 Some(_) => Some(word!("map.win", galaxy = galaxy)),
-                None => (i == week).then(|| word!("week.left", days = self.week.days)),
+                None => (i == week).then(|| self.week.short()),
             };
             let rows = |words: &str, room: i32, tone: Tone| {
                 let (first, second) = text::broken(words, room, false);
@@ -1074,7 +1093,8 @@ impl Map {
                 _ if says.is_some() => (i32::MAX, room),
                 _ => (room, room),
             };
-            let tone = if self.over == Some(item(i)) { bright } else { quiet };
+            let calls = i == week && self.free_gate.is_none() && self.week.is_ready();
+            let tone = if calls || self.over == Some(item(i)) { bright } else { quiet };
             let name: Vec<_> = rows(own(item(i)), whole, tone);
             let says = says.map_or(Vec::new(), |says| rows(&says, room, quiet));
             let rows = [name, says].concat();
@@ -1168,11 +1188,13 @@ impl Map {
         let sun = |galaxy: usize| Sun {
             open: self.gates[galaxy].is_none(),
             won: within(galaxy).last().is_some_and(won),
+            calls: false,
             aside: aside(Item::Galaxy(galaxy)),
         };
-        let own = [Item::Free, Item::Week].map(|item| Sun {
+        let own = [(Item::Free, false), (Item::Week, self.week.is_ready())].map(|(item, calls)| Sun {
             open: self.free_gate.is_none(),
             won: false,
+            calls,
             aside: aside(item),
         });
         space.draw(picture, &camera, self.time, sun, own);
@@ -1513,7 +1535,8 @@ impl Map {
             Item::Free | Item::Week => {
                 let is_open = self.free_gate.is_none();
                 let stands = if is_open { word!("said.open") } else { word!("said.closed") };
-                words::commas(&[own(item), stands])
+                let short = (is_open && item == Item::Week).then(|| self.week.short());
+                words::commas(&[own(item), stands, short.as_deref().unwrap_or_default()])
             }
             Item::Thing => word!("key.guide").into(),
             Item::Coins => {
@@ -1884,7 +1907,11 @@ pub(crate) const SCENES: &[Scene] = &[
     ("week-used", || weeks(At::Week, Service::GameCenter, used)),
     ("week-open", || weeks(At::Week, Service::GameCenter, open)),
     ("week-android", || weeks(At::Week, Service::PlayGames, best)),
+    ("week-last", || {
+        weeks(At::Week, Service::GameCenter, |save| save.weeks.extend([(week::week(week::SHOWN) - 1, 104)]))
+    }),
     ("week-map", || weeks(At::Galaxies, Service::GameCenter, best)),
+    ("week-map-used", || weeks(At::Galaxies, Service::GameCenter, used)),
     ("week-closed", || {
         changed(At::Galaxies, shown(6, 1), |map| {
             let told = map.free_gate.clone().map(|gate| [word!("week.name").into(), gate]);

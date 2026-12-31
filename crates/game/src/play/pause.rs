@@ -404,7 +404,10 @@ impl Pause {
 
     /// The keys, and in a match the plate, over whatever stands there.
     pub fn draw(&self, picture: &mut Picture, shared: &Shared, zones: &Zones) {
-        let words = shared.save.playing.as_ref().filter(|_| !self.map).map(goal).unwrap_or_default();
+        let mut words = shared.save.playing.as_ref().filter(|_| !self.map).map(goal).unwrap_or_default();
+        if let Some(ago) = shared.save.week(shared.now).open.filter(|ago| self.tries && *ago > 0) {
+            words = [word!("week.pause", ago = ago), words].join("|");
+        }
         let title = level(shared).map(story::name).unwrap_or_default();
         let Laid { keys, plate, head } =
             self.laid(zones, &Told { name: &title, words: &words, ..Told::default() });
@@ -468,14 +471,20 @@ fn in_match() -> Box<dyn Place> {
     Box::new(play)
 }
 
-fn in_try() -> Box<dyn Place> {
+/// In a try on the weekly planet that began so many days ago.
+fn in_try(ago: u32) -> Box<dyn Place> {
     let level = weekly(week::week(week::SHOWN));
     let mut play = Play::scene(Match::start(&level));
     play.pause = Pause { tries: true, ..Pause::rests(false) };
-    settings::once(Box::new(play), |shared| shared.levels.push(level))
+    settings::once(Box::new(play), move |shared| {
+        shared.levels.push(level);
+        shared.now = week::SHOWN;
+        shared.save.days.insert(week::day(week::SHOWN) - ago);
+    })
 }
 
-pub(crate) const SCENES: &[Scene] = &[("pause", in_match), ("week-try", in_try)];
+pub(crate) const SCENES: &[Scene] =
+    &[("pause", in_match), ("week-try", || in_try(0)), ("week-try-old", || in_try(1))];
 
 #[cfg(test)]
 mod tests {
