@@ -17,7 +17,7 @@ So the public link of TestFlight has no twin at first. The nearest thing is a cl
 
 ## An upload
 
-A tag brings its version here by itself, `release.yml`: the signed bundle goes into the closed test, under the name of the milestone, with what is new from `scripts/stores/new.txt` in all languages. A run by hand on `main` asks Google whether it would take the bundle, and changes nothing there.
+A tag brings its version here by itself, `release.yml`: the signed bundle goes into the closed test, under the name of the milestone, with what is new from `scripts/stores/new.txt` in all languages. A run by hand on `main` asks Google whether it would take the bundle, and changes nothing there. By hand with `-f testers=true` the bundle goes into the closed test, under the number of the version. A tag on the same commit later finds the bundle there, and only gives it the name of the milestone.
 
 - **The first file of an app** goes in by hand, Google [wants it so](https://developers.google.com/android-publisher/edits). Done on 30 December 2026: 1.3.0, build 342.
 - **Before Google has reviewed the app once** it takes a draft only. The run says so, and a person sends it in the Play Console.
