@@ -18,8 +18,9 @@ import com.google.android.gms.games.snapshot.SnapshotMetadataChange
 import com.google.android.gms.tasks.Task
 import java.io.IOException
 
-/** Achievements, leaderboards and the saved game of Play Games. Its library sends data from its start on, so it starts only while the
- *  switch in the settings is on, which the first tap on one of the keys does. The ids: `res/values/games.xml`. */
+/** Achievements, leaderboards and the saved game of Play Games. Its library sends data from its start on, so it starts
+ *  only while the switch in the settings is on, which the first tap on one of the keys does. The ids:
+ *  `res/values/games.xml`. */
 class Games(private val activity: Activity, private val wake: () -> Unit) {
     private val kept = activity.getSharedPreferences("games", MODE_PRIVATE)
     private val hand = Handler(Looper.getMainLooper())
