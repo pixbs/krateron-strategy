@@ -94,6 +94,9 @@ service.new-text: Первое касание подключит. В опция�
 service.other: Здесь другой аккаунт
 service.other-text: Этот прогресс принадлежит не ему.
 service.ring: Сервис {service} может хранить твои достижения. Кнопка в паузе карты.
+progress.map: Твой прогресс с другого устройства уже здесь. Твои планеты: {won} из {all}.
+progress.ring: Твой прогресс с другого устройства уже здесь. Твои планеты: {won} из {all}.
+progress.line: Планеты: {won} из {all}
 key.sound: Звук
 key.music: Музыка
 key.motion: Анимация
@@ -132,6 +135,8 @@ anew.bought things=one: {things} покупка из магазина
 anew.bought things=few: {things} покупки из магазина
 anew.bought: {things} покупок из магазина
 anew.match: партия на планете {planet}
+anew.all: На всех твоих устройствах. Достижения останутся.
+anew.only: Только на этом устройстве.
 anew.hold: Держи 3 секунды
 anew.then: Всё станет как при первом запуске. Отменить это нельзя.
 anew.sure: Точно?

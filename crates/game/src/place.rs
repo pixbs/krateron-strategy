@@ -6,7 +6,7 @@ use kit::column::Place as Area;
 use kit::plate::Told;
 use kit::{Picture, Tone, key, text};
 use planet::Frame as Space;
-use rules::{FREE, Free, Level, Skill, campaign, weekly};
+use rules::{FREE, Free, Level, Skill, campaign, planets, weekly};
 
 use crate::match_::Match;
 use crate::play::hud::Zones;
@@ -81,6 +81,12 @@ pub(crate) struct Shared {
     pub asks: Vec<String>,
     /// `Game::time`.
     pub now: f64,
+    /// What lies outside belongs to somebody else: `Game::stranger`.
+    pub stranger: bool,
+    /// How often something came from outside: who keeps what the save says looks again.
+    pub came: u32,
+    /// It brought planets that nobody was told of yet.
+    pub news: Option<News>,
     /// The campaign, and behind it the free planet that is played.
     pub levels: Vec<Level>,
     /// What stays when the app ends. Whoever changes it puts its text into `output.save`.
@@ -105,6 +111,9 @@ impl Shared {
             service: None,
             asks: Vec::new(),
             now: 0.0,
+            stranger: false,
+            came: 0,
+            news: None,
             levels,
             last: save.playing.as_ref().map(Match::level),
             save,
@@ -165,9 +174,19 @@ impl Shared {
         self.levels.extend(free.map(Free::level));
     }
 
-    /// As on the first start, but for the settings.
+    /// Whether the other devices of this player follow a new start.
+    pub fn leads(&self) -> bool {
+        self.save.outside && !self.stranger
+    }
+
+    /// As on the first start, but for the settings. Whoever is signed in now is the player from here on: what he has on
+    /// other devices has never met this save.
     pub fn anew(&mut self) {
+        if std::mem::take(&mut self.stranger) {
+            (self.save.outside, self.save.round) = (false, 0);
+        }
         self.save.anew();
+        self.news = None;
         self.output.save = Some(self.save.to_string());
         self.set_free(None);
         self.last = None;
@@ -204,6 +223,22 @@ impl Shared {
     /// After the system or the player changed the motion, or time went by.
     pub fn settle(&mut self) {
         self.still = !self.motion() || self.quiet >= REST;
+    }
+}
+
+/// Planets that were won on another device.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(crate) enum News {
+    /// Nothing was won here before: a new device.
+    First,
+    More,
+}
+
+impl News {
+    /// So many of all planets are won now.
+    pub fn count(save: &Save) -> (usize, usize) {
+        let all = planets();
+        (all.iter().filter(|planet| save.has_won(planet)).count(), all.len())
     }
 }
 

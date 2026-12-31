@@ -123,6 +123,27 @@ fn week() {
     with(|shell| shell.game.week());
 }
 
+/// Joins the save from outside that lies in the buffer: `Game::join`.
+fn join() {
+    with(|shell| shell.game.join(&text()));
+}
+
+/// `Game::progress`: the seconds, the line about it, then the text. Empty: nothing to write.
+fn progress() -> String {
+    let told = |game::Progress { seconds, about, text }| format!("{seconds}\n{about}\n{text}");
+    with(|shell| shell.game.progress().map(told).unwrap_or_default())
+}
+
+/// `Game::written`.
+fn written() {
+    with(|shell| shell.game.written());
+}
+
+/// `Game::stranger`.
+fn stranger(is: bool) {
+    with(|shell| shell.game.stranger(is));
+}
+
 /// What can be pressed, one a line: `Control::line`.
 fn controls() -> String {
     with(|shell| shell.game.controls().iter().map(game::Control::line).collect::<Vec<_>>().join("\n"))

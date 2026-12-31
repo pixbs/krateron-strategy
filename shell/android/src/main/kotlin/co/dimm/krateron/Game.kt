@@ -8,7 +8,7 @@ object Game {
         System.loadLibrary("phone")
     }
 
-    /** Room for [length] bytes of text, for [language], [start] and [startScene]. */
+    /** Room for [length] bytes of text, for [language], [start], [startScene] and [join]. */
     external fun text(length: Int): ByteBuffer
 
     /** The languages of the system are written, `uk-UA,en`: the game speaks the first that it knows, until the player
@@ -75,6 +75,24 @@ object Game {
 
     /** Shows the weekly planet, wherever the game is: somebody came from outside for it. A match waits, none begins. */
     external fun week()
+
+    /** One progress on all devices of a player. Outside lies one text that all of them share. Always in this order: read
+     *  it, [join], then [progress], write that, [written]. In a scene nothing is joined or written.
+     *
+     *  Joins the save from outside whose text was written, at any moment. Nobody loses anything, a match sees nothing. */
+    external fun join()
+
+    /** What has to lie outside, once each time it has changed: the seconds played, a line about it for people,
+     *  `9 of 21 planets`, and from the third line on the text. Empty: it lies there already, or there is nothing yet. */
+    external fun progress(): ByteBuffer
+
+    /** The last [progress] lies outside now. Only for what was really written: from then on a new start holds for all
+     *  devices. The frame after it, and after a [join], has a [save]. */
+    external fun written()
+
+    /** Whether what lies outside belongs to somebody else, after each start and when it changes. Then nothing is joined
+     *  or written until the game was started anew, `anew` in [asks]: from there on it is theirs. */
+    external fun stranger(yes: Boolean)
 
     /** What can be pressed, one a line: left, top, width, height, 0 off, 1 on or 2 a link, the language of the name, name.
      *  [control] presses the one in this line. */

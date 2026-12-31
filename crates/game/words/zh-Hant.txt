@@ -104,6 +104,9 @@ service.new-text: 點一下就會連結。可在設定中關閉。
 service.other: 登入的是別人
 service.other-text: 這份進度不屬於對方。
 service.ring: {service}可以保存你的成就。按鈕在地圖的暫停畫面裡。
+progress.map: 你在另一台裝置上的進度到了。已攻下{won}/{all}顆。
+progress.ring: 你在另一台裝置上的進度到了：{all}顆星球裡，你已攻下{won}顆。
+progress.line: 已攻下{won}/{all}顆星球
 key.sound: 音效
 key.music: 音樂
 key.language: 語言
@@ -138,6 +141,8 @@ anew.coins: {coins}枚金幣
 anew.skills: {skills}項技能
 anew.bought: {things}件商店物品
 anew.match: {planet}上的這一局
+anew.all: 所有裝置都會如此。成就會保留。
+anew.only: 只在這台裝置上。
 anew.hold: 按住3秒
 anew.then: 一切都會回到第一次打開時的樣子。無法復原。
 anew.sure: 確定嗎？

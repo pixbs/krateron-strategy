@@ -94,6 +94,9 @@ service.new-text: Pierwsze dotknięcie łączy. W opcjach można to wyłączyć.
 service.other: Zalogowany jest ktoś inny
 service.other-text: Te postępy do niego nie należą.
 service.ring: {service} może przechować twoje osiągnięcia. Przycisk jest w pauzie mapy.
+progress.map: Dotarły twoje postępy z innego urządzenia. Twoje planety: {won} z {all}.
+progress.ring: Dotarły twoje postępy z innego urządzenia. Twoje planety: {won} z {all}.
+progress.line: Planety: {won} z {all}
 key.sound: Dźwięk
 key.music: Muzyka
 key.motion: Animacje
@@ -132,6 +135,8 @@ anew.bought things=one: {things} rzecz ze sklepu
 anew.bought things=few: {things} rzeczy ze sklepu
 anew.bought: {things} rzeczy ze sklepu
 anew.match: rozgrywka na planecie {planet}
+anew.all: Na wszystkich twoich urządzeniach. Osiągnięcia zostają.
+anew.only: Tylko na tym urządzeniu.
 anew.hold: Przytrzymaj 3 sekundy
 anew.then: Wszystko będzie jak przy pierwszym uruchomieniu. Tego nie da się cofnąć.
 anew.sure: Na pewno?

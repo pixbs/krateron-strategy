@@ -10,6 +10,7 @@ mod controls;
 mod crowd;
 mod free;
 mod guide;
+mod join;
 mod languages;
 mod map;
 pub mod match_;
@@ -46,8 +47,10 @@ pub use words::{about, languages, speak, speak_long, speak_only};
 
 use kit::character::Who;
 use kit::text::BREAK;
-use place::{Go, Place, Shared};
+use place::{Go, News, Place, Shared};
 use rules::Level;
+use save::Save;
+use words::word;
 
 /// What a shell tells the game. Places are screen pixels from the upper left.
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -162,8 +165,20 @@ pub struct Output {
     pub next: Option<f64>,
 }
 
+/// What has to lie outside, where the other devices of the player find it: [`Game::progress`].
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Progress {
+    /// For [`Game::join`], on any device.
+    pub text: String,
+    /// Seconds played, and a line about it, `9 of 21 planets`.
+    pub seconds: u32,
+    pub about: String,
+}
+
 /// So many seconds a shell counts for a picture at most. A longer wait would hardly go by.
 const COUNTS: f64 = 0.1;
+/// Seconds from one frame to the next that count as played at most: nobody thinks longer.
+const THINKS: f64 = 60.;
 
 pub struct Game {
     shared: Shared,
@@ -178,6 +193,11 @@ pub struct Game {
     song: Song,
     /// The last text of [`Output::achieved`]. None: nobody has looked yet.
     achieved: Option<String>,
+    /// What lies outside, and what was handed out last to lie there, both as `Save::progress`.
+    there: Option<String>,
+    given: Option<String>,
+    /// The save has changed since somebody asked for it.
+    is_new: bool,
     /// It says itself what the device has, and asks nothing of the shell.
     is_scene: bool,
 }
@@ -225,6 +245,9 @@ impl Game {
             in_match,
             song,
             achieved: None,
+            there: None,
+            given: None,
+            is_new: true,
             is_scene: false,
         };
         new.listen();
@@ -295,6 +318,7 @@ impl Game {
             output.vary(self.heard);
             self.heard += 1;
         }
+        self.is_new |= output.save.is_some();
         if !self.is_scene && (output.save.is_some() || self.achieved.is_none()) {
             let now = self.shared.save.achieved();
             let is_new = !now.is_empty() && self.achieved.as_ref() != Some(&now);
@@ -402,12 +426,79 @@ impl Game {
     pub fn time(&mut self, seconds: f64) {
         if !self.is_scene {
             let is_first = self.shared.now == 0.;
-            self.shared.now = seconds;
+            let gone = seconds - std::mem::replace(&mut self.shared.now, seconds);
             if is_first {
                 // One that was left goes on at once, but not after its week.
                 self.shared.end_week();
+            } else {
+                self.shared.save.played += gone.clamp(0., THINKS);
             }
         }
+    }
+
+    /// The save that lies outside, at any moment: this one and that one become one. Nobody loses anything by it, and a
+    /// match does not see it.
+    pub fn join(&mut self, text: &str) {
+        if self.is_scene || self.shared.stranger {
+            return;
+        }
+        let shared = &mut self.shared;
+        let there = Save::read(text, &[]);
+        (self.there, self.given) = (Some(there.progress()), None);
+        let before = News::count(&shared.save).0;
+        shared.save.meet(there);
+        if News::count(&shared.save).0 > before {
+            shared.news = Some(if before == 0 { News::First } else { News::More });
+        }
+        self.changed();
+    }
+
+    /// What has to lie outside, once each time it has changed. None: it lies there, or there is nothing yet.
+    pub fn progress(&mut self) -> Option<Progress> {
+        if self.is_scene || self.shared.stranger || !std::mem::take(&mut self.is_new) {
+            return None;
+        }
+        let save = &self.shared.save;
+        let now = save.progress();
+        if [&self.there, &self.given].into_iter().flatten().any(|text| *text == now) {
+            return None;
+        }
+        if self.there.is_none() && now == Save::read("", &[]).progress() {
+            return None;
+        }
+        self.given = Some(now);
+        let (won, all) = News::count(save);
+        let about = word!("progress.line", won = won, all = all);
+        Some(Progress { text: save.sent(), seconds: save.seconds(), about })
+    }
+
+    /// What [`Game::progress`] gave last lies outside now.
+    pub fn written(&mut self) {
+        if let Some(given) = self.given.take().filter(|_| !self.shared.stranger) {
+            self.there = Some(given);
+            if !self.shared.save.outside {
+                self.shared.save.outside = true;
+                self.changed();
+            }
+        }
+    }
+
+    /// Whether what lies outside belongs to somebody else. Then nothing is joined or handed out until the game was
+    /// started anew: from there on it is his.
+    pub fn stranger(&mut self, is: bool) {
+        if !self.is_scene && self.shared.stranger != is {
+            self.shared.stranger = is;
+            (self.there, self.given) = (None, None);
+            self.changed();
+        }
+    }
+
+    /// Something outside has changed what the game knows of itself.
+    fn changed(&mut self) {
+        self.is_new = true;
+        self.shared.came += 1;
+        self.shared.stale = true;
+        self.shared.output.save = Some(self.shared.save.to_string());
     }
 
     /// Shows the weekly planet, wherever the game is. A match waits as it is, and none begins.
@@ -434,7 +525,6 @@ mod tests {
     use rules::Command;
 
     use super::*;
-    use crate::words::word;
 
     fn settle(game: &mut Game) {
         (0..40).for_each(|_| drop(game.frame(0.1)));

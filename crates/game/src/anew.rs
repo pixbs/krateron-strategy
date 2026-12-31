@@ -8,7 +8,7 @@ use kit::{Picture, motion};
 use rules::{Level, campaign, planets};
 
 use crate::match_::find;
-use crate::place::{Frame, Go, Main, Place, Row, Shared, places, touch};
+use crate::place::{Frame, Go, Main, News, Place, Row, Shared, places, touch};
 use crate::play::hud::Zones;
 use crate::scenes::Scene;
 use crate::space::{Camera, draw_stars};
@@ -61,22 +61,25 @@ struct Gone {
     things: usize,
     /// Where the match runs.
     on: Option<Level>,
+    /// It is gone on all other devices too.
+    everywhere: bool,
 }
 
 impl Gone {
     fn of(shared: &Shared) -> Self {
         let save = &shared.save;
         Self {
-            planets: planets().iter().filter(|planet| save.has_won(planet)).count(),
+            planets: News::count(save).0,
             coins: save.purse(),
             skills: save.found().len(),
             things: save.bought.len(),
             on: save.playing.as_ref().and_then(|game| find(&shared.levels, game.level())).cloned(),
+            everywhere: shared.leads(),
         }
     }
 
     fn words(&self) -> String {
-        let Self { planets, coins, skills, things, ref on } = *self;
+        let Self { planets, coins, skills, things, ref on, everywhere } = *self;
         let all: Vec<String> = [
             (planets > 0).then(|| word!("anew.planets", planets = planets)),
             (coins > 0).then(|| word!("anew.coins", coins = coins)),
@@ -87,7 +90,11 @@ impl Gone {
         .into_iter()
         .flatten()
         .collect();
-        if all.is_empty() { word!("anew.then").into() } else { word!("anew.gone", all = words::commas(&all)) }
+        let gone = match &all[..] {
+            [] => word!("anew.then").into(),
+            all => word!("anew.gone", all = words::commas(all)),
+        };
+        words::sentences([&gone, if everywhere { word!("anew.all") } else { word!("anew.only") }])
     }
 }
 
@@ -114,12 +121,23 @@ pub(crate) struct Page {
     ms: f64,
     /// Seconds of the star and the night.
     time: f64,
+    /// `Shared::came` when it was asked.
+    came: u32,
     go: Option<Go>,
 }
 
 impl Page {
     pub fn new(shared: &Shared) -> Self {
-        Self { gone: Gone::of(shared), ..Self::default() }
+        Self { gone: Gone::of(shared), came: shared.came, ..Self::default() }
+    }
+
+    /// Something came from outside since it was asked, so another thing would be lost than was said: it is asked anew.
+    fn is_old(&mut self, shared: &Shared) -> bool {
+        let is_old = self.came != shared.came && matches!(self.step, Step::First | Step::Hold | Step::Sure);
+        if is_old {
+            *self = Self { time: self.time, ..Self::new(shared) };
+        }
+        is_old
     }
 
     pub fn talks() -> Self {
@@ -169,7 +187,8 @@ impl Page {
     }
 
     fn turn(&mut self, step: Step) {
-        *self = Self { gone: std::mem::take(&mut self.gone), step, time: self.time, ..Self::default() };
+        let gone = std::mem::take(&mut self.gone);
+        *self = Self { gone, step, time: self.time, came: self.came, ..Self::default() };
     }
 
     fn tap(&mut self, shared: &mut Shared, item: Item) {
@@ -256,6 +275,9 @@ impl Page {
 
 impl Place for Page {
     fn input(&mut self, shared: &mut Shared, input: Input) {
+        if self.is_old(shared) {
+            return;
+        }
         let zones = Zones::new(&shared.screen);
         let keys = self.plan(&zones).keys;
         let under = |x, y| {
@@ -313,6 +335,9 @@ impl Place for Page {
     }
 
     fn press(&mut self, shared: &mut Shared, control: usize) {
+        if self.is_old(shared) {
+            return;
+        }
         let keys = self.plan(&Zones::new(&shared.screen)).keys;
         if keys.get(control).is_some_and(|(item, _)| *item == Item::Hold) {
             shared.output.sounds.push(Sound::Tap);
@@ -322,6 +347,7 @@ impl Place for Page {
     }
 
     fn frame(&mut self, shared: &mut Shared, seconds: f64, picture: &mut Picture) -> Frame {
+        self.is_old(shared);
         let flaps = |ms: f64| ms < motion::FLAP;
         let (moved, beat) = (flaps(self.ms) || self.holds(), (self.time * BEAT) as u64);
         self.ms += if shared.still { f64::INFINITY } else { seconds * 1000. };
@@ -360,15 +386,12 @@ impl Place for Page {
 /// The longest list there can be.
 fn most() -> Gone {
     let long = planets().iter().max_by_key(|planet| story::name(planet).chars().count());
-    Gone { planets: 21, coins: 12, skills: 10, things: 11, on: long.cloned() }
+    Gone { planets: 21, coins: 12, skills: 10, things: 11, on: long.cloned(), everywhere: true }
 }
 
 fn shown(step: Step, filled: Option<f64>) -> Box<dyn Place> {
-    asks(
-        Gone { planets: 7, coins: 12, skills: 3, things: 0, on: find(&campaign(), 11).cloned() },
-        step,
-        filled,
-    )
+    let on = find(&campaign(), 11).cloned();
+    asks(Gone { planets: 7, coins: 12, skills: 3, things: 0, on, everywhere: false }, step, filled)
 }
 
 fn asks(gone: Gone, step: Step, filled: Option<f64>) -> Box<dyn Place> {

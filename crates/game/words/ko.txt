@@ -109,6 +109,9 @@ service.new-text: 처음 누르면 연결된다. 설정에서 끌 수 있다.
 service.other: 다른 사람이 로그인함
 service.other-text: 이 진행 상황은 그 사람 것이 아니다.
 service.ring: {service}에 업적을 저장할 수 있어요. 버튼은 지도의 일시 정지 화면에 있어요.
+progress.map: 다른 기기의 진행 상황이 도착했다. 내 별 {won}/{all}.
+progress.ring: 다른 기기의 진행 상황이 도착했어요. 별 {all}개 중 {won}개를 얻었어요.
+progress.line: 내 별 {won}/{all}
 key.sound: 소리
 key.music: 음악
 key.language: 언어
@@ -144,6 +147,8 @@ anew.coins: 코인 {coins}개
 anew.skills: 기술 {skills}개
 anew.bought: 상점에서 산 것 {things}개
 anew.match: {planet}에서 하던 게임
+anew.all: 모든 기기에서 사라진다. 업적은 남는다.
+anew.only: 이 기기에서만 사라진다.
 anew.hold: 3초 동안 꾹 누르기
 anew.then: 모든 것이 처음 켰을 때로 돌아간다. 되돌릴 수 없다.
 anew.sure: 정말 새로 시작할까?

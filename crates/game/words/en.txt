@@ -122,6 +122,13 @@ service.other-text: This progress is not theirs.
 # Ring says it once, after the first galaxy is won. {service}: Game Center or Play Games. The key: Achievements. 100 letters
 # at most.
 service.ring: {service} can keep your achievements. The key is in the pause of the map.
+# The progress of the same player came from another device of his: planets he won there are won here now. {won} of {all}:
+# planets. On a plate of the map, under the name Galaxies. Room: 172 pixels, 4 rows.
+progress.map: Your progress from another device is here. {won} of {all} planets are yours.
+# Ring says it in the first match on a new device. The key below leads to the map. 136 letters at most.
+progress.ring: Your progress from another device is here: {won} of {all} planets are yours.
+# How far somebody is, in the list of saved games of Google, outside the game.
+progress.line: {won} of {all} planets
 # In the settings: on or off. Room: 59 pixels, 2 rows.
 key.sound: Sound
 key.music: Music
@@ -176,6 +183,10 @@ anew.skills: {skills} skills
 anew.bought things=one: {things} thing from the store
 anew.bought: {things} things from the store
 anew.match: the match on {planet}
+# Behind what is lost: it is lost on all devices of the player, or only on this one, which was never connected to others.
+# Achievements: those that Apple or Google keep, as in `key.achievements`.
+anew.all: On all your devices. Achievements stay.
+anew.only: Only on this device.
 # The second question. The key is held until it is full. A screen reader calls it so too.
 anew.hold: Hold for 3 seconds
 anew.then: Then all is as on the first start. It cannot be undone.

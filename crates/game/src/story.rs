@@ -20,6 +20,21 @@ pub(crate) struct Page {
     pub words: String,
 }
 
+impl Page {
+    /// Ring says on a new device that the progress of the player is here: the star leads to it, Skip plays on.
+    pub fn news(won: usize, all: usize) -> Self {
+        let words = word!("progress.ring", won = won, all = all);
+        Self { moment: NEWS.into(), who: Figure::GUIDE, mood: Mood::Glad, about: None, words }
+    }
+
+    pub fn is_news(&self) -> bool {
+        self.moment == NEWS
+    }
+}
+
+/// No planet writes this one.
+const NEWS: &str = "news";
+
 pub(crate) fn planet(id: u32) -> &'static str {
     words::seen(&format!("planet.{id}")).unwrap_or_default()
 }

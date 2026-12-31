@@ -95,6 +95,9 @@ service.new-text: Перший дотик підключить. В опціях 
 service.other: Тут інший акаунт
 service.other-text: Цей поступ належить не йому.
 service.ring: Сервіс {service} може зберігати твої досягнення. Кнопка в паузі мапи.
+progress.map: Твій поступ з іншого пристрою вже тут. Твої планети: {won} з {all}.
+progress.ring: Твій поступ з іншого пристрою вже тут. Твої планети: {won} з {all}.
+progress.line: Планети: {won} з {all}
 key.sound: Звук
 key.music: Музика
 key.motion: Анімація
@@ -132,6 +135,8 @@ anew.bought things=one: {things} покупка з крамниці
 anew.bought things=few: {things} покупки з крамниці
 anew.bought: {things} покупок з крамниці
 anew.match: партія на планеті {planet}
+anew.all: На всіх твоїх пристроях. Досягнення залишаться.
+anew.only: Лише на цьому пристрої.
 anew.hold: Тримай 3 секунди
 anew.then: Усе стане як під час першого запуску. Скасувати це не можна.
 anew.sure: Точно?

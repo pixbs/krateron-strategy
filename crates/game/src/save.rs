@@ -1,9 +1,9 @@
 //! The text the game keeps: the match, the planets won, what was heard, the settings.
 //! A word at the start of each line, then values. `won` and `match` go on to a line with a dot:
-//! without the dot they were cut off and do not count. A line nobody knows is passed over.
+//! without the dot they were cut off and do not count. What this version does not know is kept as it is: [`Later`].
 
 use std::collections::{BTreeMap, BTreeSet};
-use std::fmt;
+use std::fmt::{self, Write as _};
 
 use planet::Home;
 use planet::build::world::{Dress, Look, Race};
@@ -49,14 +49,33 @@ pub struct Save {
     pub weeks: BTreeMap<u32, u32>,
     /// The planet that comes next in free play.
     pub free: Free,
-    /// By `Ware::name`: what was paid for it, whatever it costs now.
-    pub bought: BTreeMap<&'static str, u32>,
+    /// By `Ware::name`: what was paid for it, whatever it costs now. A thing of a later version too.
+    pub bought: BTreeMap<String, u32>,
     /// What was achieved in a match, by its id, and what is counted over all of them.
     pub done: BTreeSet<String>,
     pub counts: BTreeMap<String, u32>,
     /// What the player has chosen for his side, and the planet for free play.
     pub look: Look,
     pub home: Home,
+    /// How often the game was started anew since other devices have this save, and how often all talks were wanted
+    /// anew: the higher one wins, [`Save::join`].
+    pub round: u32,
+    pub forgot: u32,
+    /// It lies outside too, or was joined with what lay there: other devices follow a new start.
+    pub outside: bool,
+    /// Seconds played.
+    pub played: f64,
+    pub later: Later,
+}
+
+/// What a later version wrote and this one does not know. A device that is behind takes nothing away from the others.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct Later {
+    pub lines: BTreeSet<String>,
+    /// Words of the line `found`.
+    pub found: BTreeSet<String>,
+    /// Won planets whose state cannot be read, by what stands behind `won`.
+    pub won: BTreeMap<String, String>,
 }
 
 /// What a win brought.
@@ -125,6 +144,11 @@ impl Default for Save {
             counts: BTreeMap::new(),
             look: Look::default(),
             home: Home::default(),
+            round: 0,
+            forgot: 0,
+            outside: false,
+            played: 0.,
+            later: Later::default(),
         }
     }
 }
@@ -142,6 +166,7 @@ impl Save {
         for line in text.lines() {
             let (key, value) = line.split_once(' ').unwrap_or((line, ""));
             match (key, &mut open) {
+                ("" | ".", None) => {}
                 ("won" | "match" | "left", _) => open = Some((key, value, Vec::new())),
                 (".", _) => {
                     if let Some((key, id, lines)) = open.take() {
@@ -153,6 +178,12 @@ impl Save {
                 ("map", _) => before = false,
                 ("open", _) => {
                     save.open = value.split(' ').filter_map(|id| id.parse().ok()).collect();
+                }
+                ("round", _) => save.round = value.parse().unwrap_or(0),
+                ("forgot", _) => save.forgot = value.parse().unwrap_or(0),
+                ("outside", _) => save.outside = true,
+                ("played", _) => {
+                    save.played = f64::from(value.parse::<u32>().unwrap_or(0));
                 }
                 ("sound", _) => save.settings.sound = value != "off",
                 ("music", _) => music = on(value),
@@ -178,15 +209,15 @@ impl Save {
                     let mut words = value.split_whitespace().map(String::from);
                     save.said = words.next().map(|language| (language, words.collect()));
                 }
-                ("bought", _) => save.bought.extend(paid(value)),
+                ("bought", _) if let Some(paid) = named_number(value) => save.bought.extend([paid]),
                 ("done", _) => save.done = value.split_whitespace().map(String::from).collect(),
-                ("count", _) => save.counts.extend(count(value)),
+                ("count", _) if let Some(count) = named_number(value) => save.counts.extend([count]),
                 ("chosen", _) => chosen = value,
                 ("days", _) => save.days = value.split(' ').filter_map(|day| day.parse().ok()).collect(),
-                ("week", _) => save.weeks.extend(pair(value)),
-                ("best", _) => save.best.extend(points(value)),
-                ("hard", _) => save.hard.extend(points(value)),
-                _ => {}
+                ("week", _) if let Some(week) = pair(value) => save.weeks.extend([week]),
+                ("best", _) if let Some(best) = points(value) => save.best.extend([best]),
+                ("hard", _) if let Some(hard) = points(value) => save.hard.extend([hard]),
+                _ => drop(save.later.lines.insert(line.into())),
             }
         }
         // Before it had its own word the sound was off for the music too.
@@ -198,6 +229,11 @@ impl Save {
         }
         let words = || found.iter().flat_map(|words| words.split_whitespace());
         save.parts = GIFTS.into_iter().filter(|part| words().any(|word| word == *part)).collect();
+        let is_known =
+            |word: &&str| GIFTS.contains(word) || word.parse::<Skill>().is_ok() || *word == "guard";
+        save.later.found = words().filter(|word| !is_known(word)).map(String::from).collect();
+        // 1.4.0 did not count.
+        save.forgot = save.forgot.max(u32::from(save.unheard.is_some()));
         save.kept = match found {
             Some(words) => words.split_whitespace().filter_map(|word| word.parse().ok()).collect(),
             // Without that line it is from the time when these two gave the other's skill.
@@ -218,9 +254,11 @@ impl Save {
         save
     }
 
-    /// Back to the first start. Only the settings stay.
+    /// Back to the first start. Only the settings stay. Where others have this save too they follow.
     pub fn anew(&mut self) {
-        *self = Self { settings: self.settings, ..Self::read("", &[]) };
+        let Self { settings, outside, .. } = *self;
+        let round = self.round + u32::from(outside);
+        *self = Self { settings, outside, round, ..Self::read("", &[]) };
     }
 
     /// From the map of eight systems: what its planets gave and which of them were open.
@@ -265,6 +303,7 @@ impl Save {
     pub fn unhear(&mut self) {
         let heard = std::mem::take(&mut self.heard).into_iter();
         self.unheard.get_or_insert_default().extend(heard.filter(|word| word.starts_with("start")));
+        self.forgot += 1;
         self.told = self.told.take().map(|_| BTreeSet::new());
         self.said = None;
     }
@@ -280,23 +319,30 @@ impl Save {
     }
 
     fn close(&mut self, key: &str, head: &str, lines: &[&str], levels: &[Level], rules: u32) {
+        if key == "won" {
+            return self.keep(head, &lines.iter().map(|line| format!("{line}\n")).collect::<String>());
+        }
         let Some((id, mut terms)) = terms(head) else { return };
         let level = find(levels, id).cloned();
         let made = || Free::of(id).map(Free::level).or_else(|| week::of(id).map(weekly));
         let Some(level) = level.or_else(made) else { return };
-        if key != "won" {
-            // With `rules 4` all planets have other maps: the moves on the old ones do not fit.
-            if rules < 4 && find(&[], id).is_some() {
-                terms.scenery = scenery(&level);
-            }
-            // With `rules 10` no unit stands on its own base, and land that is cut off needs room for one. Rivals play by
-            // it, and what they do is not in the text. With `rules 11` a new unit goes onto land of a rival. With `rules 12`
-            // some planets begin with another map.
-            let lines = if rules < 11 || rules < 12 && REDRAWN.contains(&id) { &[] } else { lines };
-            let game = replay(Match::with(&level, terms), lines);
-            *(if key == "match" { &mut self.playing } else { &mut self.aside }) = game;
-        } else if let Ok(state) = lines.join("\n").replace(GUARD, "").parse() {
-            self.won.insert(level.id, state);
+        // With `rules 4` all planets have other maps: the moves on the old ones do not fit.
+        if rules < 4 && find(&[], id).is_some() {
+            terms.scenery = scenery(&level);
+        }
+        // With `rules 10` no unit stands on its own base, and land that is cut off needs room for one. Rivals play by
+        // it, and what they do is not in the text. With `rules 11` a new unit goes onto land of a rival. With `rules 12`
+        // some planets begin with another map.
+        let lines = if rules < 11 || rules < 12 && REDRAWN.contains(&id) { &[] } else { lines };
+        let game = replay(Match::with(&level, terms), lines);
+        *(if key == "match" { &mut self.playing } else { &mut self.aside }) = game;
+    }
+
+    /// How a planet was won: its number, and its state as text.
+    pub(crate) fn keep(&mut self, planet: &str, state: &str) {
+        match (planet.parse(), state.replace(GUARD, "").parse()) {
+            (Ok(id), Ok(state)) => drop(self.won.insert(id, state)),
+            _ => drop(self.later.won.insert(planet.into(), state.into())),
         }
     }
 
@@ -376,7 +422,7 @@ impl Save {
     pub fn buy(&mut self, ware: &'static Ware) -> bool {
         let is_open = self.offer(ware) == Offer::Open;
         if is_open {
-            self.bought.insert(ware.name, ware.price);
+            self.bought.insert(ware.name.into(), ware.price);
         }
         is_open
     }
@@ -456,6 +502,7 @@ impl Save {
         };
         if better {
             self.won.insert(id, game.state().clone());
+            self.later.won.remove(&id.to_string());
         }
         if par.is_some() {
             let list = if game.is_hard() { &mut self.hard } else { &mut self.best };
@@ -470,10 +517,9 @@ impl Save {
     }
 }
 
-/// A planet of the map and its score.
+/// A planet and its score.
 fn points(value: &str) -> Option<(u32, u32)> {
-    let (id, points) = pair(value)?;
-    ((id == AWAY.0 || find(planets(), id).is_some()) && (10..=100).contains(&points)).then_some((id, points))
+    pair(value).filter(|(_, points)| (10..=100).contains(points))
 }
 
 fn pair(value: &str) -> Option<(u32, u32)> {
@@ -485,16 +531,10 @@ fn named(ware: &str) -> Option<&'static Ware> {
     WARES.iter().find(|known| known.name == ware)
 }
 
-/// A thing and what was paid for it.
-fn paid(value: &str) -> Option<(&'static str, u32)> {
-    let (ware, price) = value.split_once(' ')?;
-    Some((named(ware)?.name, price.parse().ok()?))
-}
-
-/// What is counted, and how often it was there.
-fn count(value: &str) -> Option<(String, u32)> {
-    let (what, times) = value.split_once(' ')?;
-    Some((what.into(), times.parse().ok()?))
+/// A thing and what was paid for it, or what is counted and how often it was there.
+fn named_number(value: &str) -> Option<(String, u32)> {
+    let (name, number) = value.split_once(' ')?;
+    Some((name.into(), number.parse().ok()?))
 }
 
 /// The planet that waits for a later galaxy, and its coins.
@@ -598,6 +638,52 @@ fn command(line: &str) -> Option<Command> {
     })
 }
 
+impl Save {
+    /// What travels to the other devices of the player, but for the seconds: they alone are no reason to write.
+    pub fn progress(&self) -> String {
+        let mut text = String::new();
+        self.write_progress(&mut text).expect("a text takes all");
+        text
+    }
+
+    /// The same with them.
+    pub fn sent(&self) -> String {
+        format!("played {}\n{}", self.seconds(), self.progress())
+    }
+
+    pub fn seconds(&self) -> u32 {
+        self.played as u32
+    }
+
+    fn write_progress(&self, f: &mut String) -> fmt::Result {
+        writeln!(f, "rules 12\nmap 2")?;
+        for (key, times) in [("round", self.round), ("forgot", self.forgot)] {
+            if times > 0 {
+                writeln!(f, "{key} {times}")?;
+            }
+        }
+        write_list(f, "open", &self.open)?;
+        write_list(f, "heard", &self.heard)?;
+        if let Some(before) = &self.unheard {
+            writeln!(f, "unheard{}", listed(before))?;
+        }
+        let skills = self.found().into_iter().map(|skill| skill.to_string());
+        let given = self.given();
+        let parts = GIFTS.iter().filter(|part| given.contains(part)).map(|part| part.to_string());
+        write_list(f, "found", skills.chain(parts).chain(self.later.found.iter().cloned()))?;
+        self.bought.iter().try_for_each(|(ware, price)| writeln!(f, "bought {ware} {price}"))?;
+        write_list(f, "done", &self.done)?;
+        self.counts.iter().try_for_each(|(what, times)| writeln!(f, "count {what} {times}"))?;
+        write_list(f, "days", &self.days)?;
+        for (key, list) in [("week", &self.weeks), ("best", &self.best), ("hard", &self.hard)] {
+            list.iter().try_for_each(|(planet, points)| writeln!(f, "{key} {planet} {points}"))?;
+        }
+        self.later.lines.iter().try_for_each(|line| writeln!(f, "{line}"))?;
+        self.won.iter().try_for_each(|(planet, state)| writeln!(f, "won {planet}\n{state}."))?;
+        self.later.won.iter().try_for_each(|(planet, state)| writeln!(f, "won {planet}\n{state}."))
+    }
+}
+
 impl fmt::Display for Save {
     fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
         let word = |on| if on { "on" } else { "off" };
@@ -609,53 +695,41 @@ impl fmt::Display for Save {
         writeln!(f, "talks {}", if self.settings.retold { "every" } else { "once" })?;
         writeln!(f, "service {}", self.settings.service.map_or("never", word))?;
         writeln!(f, "free {}", self.free.number())?;
-        writeln!(f, "rules 12")?;
-        writeln!(f, "map 2")?;
-        if !self.open.is_empty() {
-            writeln!(f, "open{}", self.open.iter().map(|id| format!(" {id}")).collect::<String>())?;
+        if self.outside {
+            writeln!(f, "outside")?;
         }
-        if !self.heard.is_empty() {
-            writeln!(f, "heard{}", self.heard.iter().map(|word| format!(" {word}")).collect::<String>())?;
-        }
-        if let Some(before) = &self.unheard {
-            writeln!(f, "unheard{}", before.iter().map(|word| format!(" {word}")).collect::<String>())?;
+        if self.played >= 1. {
+            writeln!(f, "played {}", self.seconds())?;
         }
         if let Some(told) = &self.told {
-            writeln!(f, "told{}", told.iter().map(|word| format!(" {word}")).collect::<String>())?;
+            writeln!(f, "told{}", listed(told))?;
         }
         if let Some((language, words)) = &self.said {
             writeln!(f, "said {language} {}", words.join(" "))?;
         }
-        let skills = self.found().into_iter().map(|skill| skill.to_string());
-        let parts = self.given().into_iter().filter(|word| GIFTS.contains(word)).map(String::from);
-        let found: Vec<String> = skills.chain(parts).collect();
-        if !found.is_empty() {
-            writeln!(f, "found {}", found.join(" "))?;
-        }
-        self.bought.iter().try_for_each(|(ware, price)| writeln!(f, "bought {ware} {price}"))?;
-        let chosen: String =
-            WARES.iter().filter(|ware| self.uses(ware.skin)).map(|ware| format!(" {}", ware.name)).collect();
-        if !chosen.is_empty() {
-            writeln!(f, "chosen{chosen}")?;
-        }
-        if !self.done.is_empty() {
-            writeln!(f, "done{}", self.done.iter().map(|id| format!(" {id}")).collect::<String>())?;
-        }
-        self.counts.iter().try_for_each(|(what, times)| writeln!(f, "count {what} {times}"))?;
-        if !self.days.is_empty() {
-            writeln!(f, "days{}", self.days.iter().map(|day| format!(" {day}")).collect::<String>())?;
-        }
-        for (key, list) in [("week", &self.weeks), ("best", &self.best), ("hard", &self.hard)] {
-            list.iter().try_for_each(|(planet, points)| writeln!(f, "{key} {planet} {points}"))?;
-        }
-        for (level, state) in &self.won {
-            writeln!(f, "won {level}\n{state}.")?;
-        }
+        let chosen = WARES.iter().filter(|ware| self.uses(ware.skin)).map(|ware| ware.name);
+        write_list(f, "chosen", chosen)?;
+        f.write_str(&self.progress())?;
         for (key, game) in [("left", &self.aside), ("match", &self.playing)] {
             game.iter().try_for_each(|game| write_match(f, key, game))?;
         }
         Ok(())
     }
+}
+
+/// Each with a blank before it.
+fn listed(words: impl IntoIterator<Item = impl fmt::Display>) -> String {
+    words.into_iter().map(|word| format!(" {word}")).collect()
+}
+
+/// Nothing in it, no line.
+fn write_list(
+    f: &mut impl fmt::Write,
+    key: &str,
+    words: impl IntoIterator<Item = impl fmt::Display>,
+) -> fmt::Result {
+    let words = listed(words);
+    if words.is_empty() { Ok(()) } else { writeln!(f, "{key}{words}") }
 }
 
 fn write_match(f: &mut fmt::Formatter, key: &str, game: &Match) -> fmt::Result {
@@ -820,13 +894,14 @@ mod tests {
         );
         let kept = Save::read(&new.to_string(), &[]);
         for save in [new, kept] {
-            assert_eq!(save.bought, [("keep-planet", 1), ("keep-units", 2)].into());
-            assert_eq!(save.purse(), save.coins() - 3, "what was paid, not what it costs now");
+            let paid = [("keep-planet", 1), ("keep-units", 2), ("moon-planet", 5)];
+            assert_eq!(save.bought, paid.map(|(ware, price)| (ware.into(), price)).into());
+            assert_eq!(save.purse(), save.coins() - 8, "what was paid, not what it costs now");
             let look = Look { units: Dress::Keep, buildings: Race::Basalt };
             assert_eq!((save.look, save.home), (look, Home::Ice), "only what was bought can be chosen");
         }
         for ware in &WARES {
-            let mut save = Save { bought: [(ware.name, ware.price)].into(), ..Save::default() };
+            let mut save = Save { bought: [(ware.name.into(), ware.price)].into(), ..Save::default() };
             save.choose(ware.skin);
             let read = Save::read(&save.to_string(), &[]);
             assert_eq!((read.look, read.home), (save.look, save.home), "{}", ware.name);
@@ -859,7 +934,7 @@ mod tests {
                 ware.name
             );
         }
-        assert_eq!(save.bought, [("keep-planet", 4), ("keep-units", 6)].into());
+        assert_eq!(save.bought, [("keep-planet".into(), 4), ("keep-units".into(), 6)].into());
         assert_eq!(save.look, Look::default(), "to buy is not to use");
     }
 
@@ -909,7 +984,7 @@ mod tests {
         assert_eq!(sold().count(), 5);
         for ware in sold() {
             let Skin::Planet(home) = ware.skin else { unreachable!() };
-            let mut save = Save { bought: [(ware.name, ware.price)].into(), ..Save::default() };
+            let mut save = Save { bought: [(ware.name.into(), ware.price)].into(), ..Save::default() };
             save.choose(ware.skin);
             let mut save = begun(&save, free.number());
             assert_eq!(game(&save), Scenery { home, ..game(&ice) }, "the rivals keep their races");
@@ -1049,7 +1124,7 @@ mod tests {
         assert!(!open(&one).contains(&40));
         let two = [&one[..], &[52, 42, 43, 45]].concat();
         assert!(open(&two).ends_with(&[40, 44]) && !open(&two).contains(&36));
-        assert_eq!(Save::read("best 31 9\nbest 99 90\nbest\nbest 31\n", &[]).best.len(), 0, "no such one");
+        assert_eq!(Save::read("best 31 9\nbest\nbest 31\n", &[]).best.len(), 0, "no such one");
     }
 
     /// Saves from the map of eight systems.

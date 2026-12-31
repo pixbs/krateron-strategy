@@ -192,6 +192,26 @@ extern "system" fn Java_co_dimm_krateron_Game_week(_: Env, _: Object) {
 }
 
 #[unsafe(no_mangle)]
+extern "system" fn Java_co_dimm_krateron_Game_join(_: Env, _: Object) {
+    crate::join();
+}
+
+#[unsafe(no_mangle)]
+extern "system" fn Java_co_dimm_krateron_Game_progress(env: Env, _: Object) -> Object {
+    lend_text(env, crate::progress().into_bytes())
+}
+
+#[unsafe(no_mangle)]
+extern "system" fn Java_co_dimm_krateron_Game_written(_: Env, _: Object) {
+    crate::written();
+}
+
+#[unsafe(no_mangle)]
+extern "system" fn Java_co_dimm_krateron_Game_stranger(_: Env, _: Object, is: bool) {
+    crate::stranger(is);
+}
+
+#[unsafe(no_mangle)]
 extern "system" fn Java_co_dimm_krateron_Game_controls(env: Env, _: Object) -> Object {
     lend_text(env, crate::controls().into_bytes())
 }

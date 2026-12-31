@@ -42,8 +42,8 @@ impl<'a> Sheet<'a> {
         Self { top: star[1] - above, rows, big, step, upright, star }
     }
 
-    /// `last`: nothing is said after it. `ms`: the clock by which the star beats.
-    pub fn draw(&self, picture: &mut Picture, name: &str, letters: usize, last: bool, ms: f64) {
+    /// `star`: its word. `ms`: the clock by which it beats.
+    pub fn draw(&self, picture: &mut Picture, name: &str, letters: usize, star: &str, ms: f64) {
         let (width, height) = (picture.width as i32, picture.height as i32);
         picture.fill(0, self.top, width, height - self.top, Tone::Snow);
         picture.fill(0, self.top, width, 1, Tone::Night);
@@ -56,14 +56,7 @@ impl<'a> Sheet<'a> {
         let (x, letters, size) =
             (x + width / 2, if self.upright { 18 } else { 9 }, if self.upright { 1.0 } else { 0.8 });
         let word = y + height - letters;
-        text::centred(
-            picture,
-            if last { word!("key.go-on") } else { word!("key.next-line") },
-            x,
-            word,
-            self.upright,
-            Tone::Night,
-        );
+        text::centred(picture, star, x, word, self.upright, Tone::Night);
         let radius = (17.0 + motion::beat(ms)) * size;
         let y = word - 4 - radius.round() as i32;
         shape::star(picture, [x, y], radius * 0.6, true, Tone::Shade);
@@ -87,8 +80,11 @@ pub(super) fn is_skip(zones: &Zones, (x, y): (i32, i32)) -> bool {
 /// What can be pressed while the first of these is said.
 pub(super) fn controls(zones: &Zones, says: &[Page]) -> Vec<Control> {
     let control = |name: &str, place| Control { name: name.into(), place, on: true };
-    let on = says.first().map(|say| control(word!("said.go-on"), Sheet::new(zones, &say.words).star));
-    on.into_iter().chain((says.len() > 1).then(|| control(word!("said.skip"), skip(zones)))).collect()
+    let Some(say) = says.first() else { return Vec::new() };
+    let star = if say.is_news() { word!("key.map") } else { word!("said.go-on") };
+    let skips = says.len() > 1 || say.is_news();
+    let on = control(star, Sheet::new(zones, &say.words).star);
+    [on].into_iter().chain(skips.then(|| control(word!("said.skip"), skip(zones)))).collect()
 }
 
 pub(super) fn draw_skip(picture: &mut Picture, zones: &Zones) {

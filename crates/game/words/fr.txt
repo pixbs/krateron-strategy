@@ -112,6 +112,10 @@ service.new-text: Le premier appui te connecte. Ça se coupe dans les réglages.
 service.other: Un autre compte est connecté
 service.other-text: Cette progression n’est pas la sienne.
 service.ring: {service} peut garder tes succès. Le bouton est dans la pause de la carte.
+progress.map: Ta progression d’un autre appareil est là. Tes planètes : {won} sur {all}.
+progress.ring: Ta progression d’un autre appareil est là. Tes planètes : {won} sur {all}.
+progress.line won=one: {won} planète sur {all}
+progress.line: {won} planètes sur {all}
 key.sound: Son
 key.music: Musique
 key.motion: Animation
@@ -145,6 +149,8 @@ anew.skills: {skills} techniques
 anew.bought things=one: {things} achat à la boutique
 anew.bought: {things} achats à la boutique
 anew.match: la partie sur {planet}
+anew.all: Sur tous tes appareils. Les succès restent.
+anew.only: Seulement sur cet appareil.
 anew.hold: Maintiens appuyé 3 secondes
 anew.then: Tout redevient comme au premier lancement. C’est irréversible.
 anew.sure: Vraiment ?

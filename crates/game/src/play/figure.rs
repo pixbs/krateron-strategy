@@ -170,8 +170,13 @@ impl Turns {
             figure.draw(picture, [x + if right { aside } else { -aside }, y], right, picture.sky, &now);
         }
         let ms = if still { 0.0 } else { self.seconds * 1000.0 };
-        sheet.draw(picture, name(say.who), speech.letters, last, ms);
-        if !last {
+        let star = match () {
+            () if say.is_news() => word!("key.map"),
+            () if last => word!("key.go-on"),
+            () => word!("key.next-line"),
+        };
+        sheet.draw(picture, name(say.who), speech.letters, star, ms);
+        if !last || say.is_news() {
             draw_skip(picture, zones);
         }
     }
