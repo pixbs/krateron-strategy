@@ -44,7 +44,7 @@ export ASC_KEY="$(cat AuthKey_....p8)" ASC_KEY_ID=... ASC_ISSUER_ID=...
 
 1. A line in `achievements.txt`, where players shall see it, and what brings it in the game.
 2. Its name and its text in all fifteen files of `scripts/stores/words`: 30 and 80 letters at most, no comma, no quote. No name twice.
-3. Its two pictures.
+3. Its picture, as `art/source/achievements/README.md` says, then both sizes of it.
 4. 200 more for each new planet in the limit of `score`, in `games.mjs`. It is sent before the version ships: Apple deletes a score above the limit. At Google it is typed in.
 5. `apple --send`, then the review. `google <id>`, then the import. At Google the numbers of the list behind it are moved by hand.
 
