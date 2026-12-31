@@ -6,5 +6,7 @@ import android.app.Activity
 @Suppress("UNUSED_PARAMETER")
 class Games(activity: Activity, wake: () -> Unit) {
     fun look() = Unit
+    fun sleep() = Unit
+    fun saved() = Unit
     fun hear(asks: String, achieved: String) = Unit
 }
