@@ -1,0 +1,100 @@
+# The pictures of the achievements
+
+32 achievements, one picture each. Both stores show it small, Apple in a circle, and grey before it is achieved.
+
+![all 32](look/sheet.png)
+
+`python -I badges.py` draws them: `look/badges/<id>.png`, 64 × 64, and the sheet. It needs Node for the characters. A store gets each one enlarged to 1024 or 512, pixel by pixel, never smoothed.
+
+## The rule
+
+Nothing is drawn for an achievement. A picture is put together from what the game has, in the game's own pixels. A new thing is drawn for the game first, then it may stand here.
+
+| | |
+|---|---|
+| Grid | 64 × 64. One pixel is one pixel of the game: the same size in all 32 |
+| Frame | a white hexagon on its point, as the tiles: middle at 32, 34, radius 29. From the outside in: 2 of snow, 1 of night, then the face |
+| Around it | night |
+| Face | glacier for what is on a planet and for a character, as in a talk. Night for what is in space |
+| Tones | the twelve. Red is the player, blue, yellow and green are rivals. Never a colour for its own sake |
+| Light | as the part has it in the game. Nothing is lit again |
+| Grey | the stores make it. Glacier, red and blue go grey, so it can be told apart at a glance |
+| How near | a tile as on the plate "You have", 52 wide. A character as near as its head stays whole, from 0.5 to 0.75 of half a talk. From 0.625 on its mood can be read in the wave |
+
+## How a thing meets the hexagon
+
+- **Out.** Above the row of the two upper corners it may stand out, as on the plate "You have". Below that row it ends with the hexagon.
+- **In.** A head too wide to stand out stands inside, under the upper point.
+- **Whole.** What floats in space stays inside, all of it.
+- A head wider than the hexagon fills it: both upright sides cut it alike, and nothing stands out. Today: the Machine and the Commander.
+- Ground may be cut by the sides. It fills the hexagon.
+
+## What kind of picture
+
+| The achievement is about | Shows | From |
+|---|---|---|
+| the last win of a galaxy, or a turn of its story | who speaks for it, in the mood of that moment | `figure.mjs`: any character of `../characters`, any mood, from any side |
+| something built or learnt | the picture the game gives for it on "You have" | `tiles.txt`, `figures.txt`, `units.txt` |
+| units, taken or met | their signs over a tile, in the colour of their side, with the sign the game uses for it | `signs-big.txt`, `signs.txt` |
+| planets won | planets of the map, red where the land is the player's: one, two or three | `planet-1.png` to `planet-3.png` |
+| the same in another way of playing | the same planets, and a small key of the game at the lower right: the skull for hard, the disc for free play, the turning arrow for the week | `signs.txt` |
+
+## Never
+
+`badges.py` stops and names the picture when one of the first five happens.
+
+- A thing that stands out and is cut right below.
+- A head that is cut.
+- A carved picture that ends inside the hexagon: a shoulder with a straight edge.
+- Something outside the circle a store cuts.
+- A planet that does not fit into the hexagon.
+- A letter or a digit: one picture serves fifteen languages.
+- A sign alone, where the game has the thing itself.
+- A part made larger or smaller by stretching. A character is carved again in its size.
+- Two pictures alike.
+
+## The 32
+
+| Id | Name | Shows |
+|---|---|---|
+| `first` | First light | one planet of the map, won |
+| `skill` | Quick study | panels on their tile |
+| `base` | Open door | a base in the blue of a rival |
+| `whole` | All present | a squad of rank 1 on its tile, all three there |
+| `tuff` | One people | Ring, glad |
+| `obsidian` | A favour for Hood | Hood, glad |
+| `galena` | Switched off | the Machine, low |
+| `amber` | Next in line | the Officer at his counter, calm |
+| `flint` | Good neighbours | the Lady, glad |
+| `granite` | Walls tested | the Commander, glad |
+| `planets21` | Twenty-one | three planets |
+| `hard1` | Once more | one planet, the skull |
+| `hard10` | Sharper | two planets, the skull |
+| `hard21` | Sharpest | three planets, the skull |
+| `full1` | Nothing to add | Ring, surprised: its marks fly off |
+| `full10` | To the point | Ring from the front, thinking |
+| `coins30` | Small change | three coins |
+| `skills8` | Well read | the picture of Crossing |
+| `look` | New clothes | Hood from the front, in a plain cloth |
+| `land` | Not a tile left | a tile of land |
+| `cut` | Cut off | two units of a rival, over them the sign "no energy" |
+| `three` | Busy turn | three units of a rival, rank 1 to 3, under the sign "a tap takes it" |
+| `late` | Not today | the Officer, surprised: his cap floats |
+| `moved` | Moved house | Hood, low |
+| `learn5` | Fast learner | the picture of Again |
+| `spires50` | Count the spires | the picture of Harvest |
+| `free1` | New ground | one planet, the disc of free play |
+| `free10` | Far from home | two planets, the disc of free play |
+| `rivals3` | Three against one | four units, yellow, green, blue and red |
+| `sharp3` | Sharp company | the Lady, angry |
+| `week1` | This week | one planet, the turning arrow |
+| `week5` | Regular | two planets, the turning arrow |
+
+## Files
+
+| File | Holds |
+|---|---|
+| `badges.py` | the frame, the things, the check, the table of the 32 |
+| `figure.mjs` | a character from its solid as rows of tones: `BIG=0.625 node figure.mjs hood mood=glad yaw=0` |
+| `planet-1.png` to `planet-3.png` | planets of the scene `map`, phone, cut from its look picture at a third of its size. Made again when the map draws planets in another way |
+| `look/` | made |
