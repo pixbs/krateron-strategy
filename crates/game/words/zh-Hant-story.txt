@@ -1,50 +1,58 @@
-# The story in traditional Chinese, for Taiwan. The form of a line: docs/words.md. The moments of a talk: en-story.txt.
+# The story in traditional Chinese, for Taiwan: the names of galaxies and planets, the cards and all that is said.
+# How a line looks and is proven: docs/words.md. The world: docs/story.md. The list of names and words: the top of zh-Hant.txt.
 #
-# 小環 is calm, short, plain. The name is not 圓環, that is a roundabout there. 兜帽 chats, with 啦, 喔, 嘛. 機器 speaks
-# like a machine at the wall, and names nobody but 主人, those who left. 承辦人 speaks like a public office, 請 and 您.
-# 夫人 is polite as a knife, 您. 指揮官 is an old gentleman who is happy at last, 您.
+# How each figure talks, and which "you" it says:
+#   小環      我. Calm, short, plain. 你 to the player and to Hood, to Hood by his name and curt.
+#             您 to the officer, the lady and the commander, cool
+#   兜帽      我, 你 to everybody, at a counter too. Chats, with 啦, 喔, 嘛
+#   機器      no 我, no 你, no 您. Speaks like a machine at the wall. Names nobody but 主人, those who left
+#   辦事員    never 我, 本櫃 for "we". Speaks like a public office: 請, 您
+#   夫人      我, 我們 for "we". Polite as a knife: 您
+#   指揮官    我們. An old gentleman who is happy at last: 您. To his soldier a short order: 記下來。
+#
+# 36 characters at most in what is said, so that three rows of large letters do on a desktop. 17 in a row of a card.
 
 galaxy.tuff: 凝灰岩
 
 planet.31: 第一步
-planet.31.card: 一半的族人離開了。|奪回第一顆星球。
-planet.31.start.1.ring: 很好，你醒了。我是小環，來幫你帶領我們的族人。
-planet.31.start.2.ring: 現在有一半族人跟了另一個首領。注意藍色的光。
+planet.31.card: 一半的族人跟別人走了。|奪回第一顆星球。
+planet.31.start.1.ring: 你醒啦，太好了。我是小環。族人由你帶，我來幫忙。
+planet.31.start.2.ring: 現在有一半族人跟了另一個首領。找找藍色的光。
 planet.31.start.3.ring: 這是你的小隊。點一下。發亮的格子，它都能去。
 planet.31.claim.1.ring: 那塊地是你的了。小隊每回合可以行動一次。
 planet.31.claim.2.ring: 拖一下，星球就會轉。背面也有土地。
 planet.31.ore.1.ring: 這座基地是你的。它每回合給1塊礦石，礦石可以買小隊。
-planet.31.rival.1.ring: 藍方也在佔地。搶在他們前面，佔住14格中的9格。
+planet.31.rival.1.ring: 藍方也在佔地。搶在他們前面，14格裡佔住9格。
 planet.31.warn.1.ring: 他們快佔夠了。快，把他們的地搶過來。
 planet.31.win.1.ring: 第一顆星球回來了。從現在起，你可以學「2級小隊」了。
 planet.31.win.2.ring: 還有兩顆。這下他們知道我們要來了。
 
 planet.32: 緊閉的大門
-planet.32.card: 他們的鑽機擋住了大門。|冰層下睡著光電板。
+planet.32.card: 他們的鑽機擋住了大門。|光能板在冰層下沉睡。
 planet.32.start.1.ring: 他們的鑽機擋住你唯一的出路。1級小隊拿不下它，2級可以。
-planet.32.start.2.ring: 花礦石學「2級小隊」，再升級一支。學會的，只在這顆星球上有效。
+planet.32.start.2.ring: 花礦石學「2級小隊」，再升級一支。技能只在這顆星球有效，下一顆要重學。
 planet.32.start.3.ring: 小隊吃能量，土地給能量。兩支都升級，就會有一支熄滅。
 planet.32.skill.1.ring: 你的礦石夠學一個技能了。點「技能」看看。
 planet.32.energy.1.ring: 看那個閃電。下回合能量就用完了，會有一支小隊熄滅。
-planet.32.dark.1.ring: 那盞燈熄了。要嘛少幾支小隊，要嘛多佔幾塊地。
-planet.32.count.1.ring turns=1: {who}下回合就贏了。多搶一些土地，讓他們搶不回來。
-planet.32.count.1.ring: {who}再{turns}回合就贏了。多搶一些土地，讓他們搶不回來。
-planet.32.hold.1.ring: 土地夠了。現在守住，守到你能獲勝。
+planet.32.dark.1.ring: 那盞燈熄了，那支小隊沒了。要嘛少幾支小隊，要嘛多佔幾塊地。
+planet.32.count.1.ring turns=1: {who}下回合就贏了。快去搶地，別讓他們佔夠。
+planet.32.count.1.ring: {who}再過{turns}回合就贏了。快去搶地，別讓他們佔夠。
+planet.32.hold.1.ring: 土地夠了。現在守住就好。
 planet.32.hold.2.ring: 再守{turns}回合，你就贏了。
-planet.32.founds.1.ring: 那座基地沒有人蓋。沒有基地的領地會自己長出一座，你的也一樣。
-planet.32.win.1.ring: 冰層下睡著光電板。一片能養兩支小隊。帶它們走。
+planet.32.founds.1.ring: 那座基地不是誰蓋的。一塊地沒了基地，會自己冒出一座。你的地也一樣。
+planet.32.win.1.ring: 光能板在這冰層下沉睡。一片能養兩支小隊。帶它們走。
 planet.32.win.2.ring: 他們有幾支小隊來投靠我們。他們也累了。
 
 planet.33: 另一個首領
-planet.33.card: 他們首領的基地在這裡。|拿下它，不然你的就沒了。
+planet.33.card: 他們首領的基地在這裡。|拿下它，不然就換你的被拿下。
 planet.33.start.1.ring: 他們首領的主基地就在這裡。2級小隊可以走進基地。你進得去，他們也進得來。
 planet.33.start.2.ring: 這裡也要先學「2級小隊」，再升級一支，搶先拿下他們的基地。
-planet.33.start.3.ring: 你的鑽機把3點能量變成2塊礦石。光電板這裡已經會了：一片養兩支小隊。
-planet.33.base.1.ring: 你的基地沒了。新的蓋好了，不過比較窮。守好它。
+planet.33.start.3.ring: 鑽機把3點能量變成2塊礦石。光能板你已經贏到了，不用再學：一片養兩支小隊。
+planet.33.base.1.ring: 你的基地沒了。新的冒出來了，不過比較窮。守好它。
 planet.33.poor.1.ring: 你能量很多，礦石很少。鑽機每回合把3點能量變成2塊礦石。
 planet.33.win.1.ring: 玄武岩的族人又是一家人了。鑽機是你的了。
 planet.33.win.2.ring: 他們的首領來找工作。我說：去數石林吧，一根一根數。
-planet.33.win.3.ring: 有訊息。一個叫兜帽的。他說事情很急，而且很慘。
+planet.33.win.3.ring: 有人傳訊息來，自稱兜帽。說事情很急，而且非常傷心。
 
 galaxy.obsidian: 黑曜石
 galaxy.obsidian.loss.1.hood: 剛剛那是練習，對吧？
@@ -54,7 +62,7 @@ planet.47.card: 一座湖，兩條路。|一座基地，一個對手。
 planet.47.start.1.hood: 噓。這邊。不要，不要看我。自然一點。
 planet.47.start.2.ring: 大家都看得到你，兜帽。這裡只有你在講悄悄話。
 planet.47.start.3.hood: 我要找個厲害的。你厲害嗎？跟我的隊伍打一下，一下下就好。
-planet.47.start.4.ring: 繞過湖有兩條路。一條進攻，一條守住。
+planet.47.start.4.ring: 繞過湖有兩條路。一條拿來進攻，另一條要守好。
 planet.47.rival.1.hood: 小心一點啦。那可是我最好的小隊。
 planet.47.win.1.hood: 你很厲害耶。錄取了。
 planet.47.win.2.hood: 我的基地被小偷偷了。我漂亮的基地。從那之後，我就沒睡過覺。
@@ -62,24 +70,24 @@ planet.47.win.3.ring: 什麼時候的事？
 planet.47.win.4.hood: 今天早上。
 
 planet.34: 瞭望台
-planet.34.card: 誰佔住中間，誰就看得到|每一條路。現在藍方佔著。
+planet.34.card: 佔住中間，每條路都看得到。|現在藍方佔著。
 planet.34.start.1.hood: 那群小偷就在這顆星球上，盯著去我基地的路。
-planet.34.start.2.ring: 他說得對。沒了這裡，他們什麼都看不到。換你出手了。
-planet.34.start.3.ring: 所有的路都在中間會合。用2級小隊把藍方趕出去。
+planet.34.start.2.ring: 他說得對。少了這座瞭望台，小偷就什麼都看不到。換你出手了。
+planet.34.start.3.ring: 所有的路都在中間交會。用2級小隊把藍方的小隊趕出去。
 planet.34.claim.1.hood: 看得出來，你是老手喔。
-planet.34.win.1.ring: 做得好。這一邊，去他基地的路通了。
-planet.34.win.2.hood: 記得提醒我，千萬不要偷你的東西。
+planet.34.win.1.ring: 做得好。這一邊，去兜帽基地的路通了。
+planet.34.win.2.hood: 以後要偷，也絕對不偷你的。
 
 planet.48: 安靜的星球
-planet.48.card: 這裡比的是能量：每回合13點，|要趕在藍方佔夠地之前。
+planet.48.card: 每回合產出13點能量就贏，|要比藍方佔夠地更快。
 planet.48.start.1.hood: 這顆星球本來也是我的。很安靜。我都來這裡想事情。
 planet.48.start.2.ring: 也被他們搶走了？
-planet.48.start.3.hood: 先是我的基地，再來是我的安靜。拜託，幫我要回來。
-planet.48.start.4.ring: 每回合賺13點能量就贏。石林會長到空地上，但不會長到光電板上。
+planet.48.start.3.hood: 先搶我的基地，現在連清靜都不給我。拜託，幫我要回來。
+planet.48.start.4.ring: 每回合產出13點能量就贏。石林會一直往空地長，但長不到光能板上。
 planet.48.claim.1.hood: 小聲一點啦。這是安靜的星球耶。
 planet.48.win.1.hood: 你聽。又安靜了。
 planet.48.win.2.hood: 我都忘了，安靜有多無聊。
-planet.48.win.3.ring: 離他的基地又近了一步。
+planet.48.win.3.ring: 離兜帽的基地又近了一步。
 
 planet.49: 被偷的基地
 planet.49.card: 幫他奪回基地。有一座哨塔|守著，但門它守不到。
@@ -94,22 +102,22 @@ planet.49.win.4.hood: 「偷」這個字太重了啦。應該說：我恍神了�
 planet.49.win.5.ring: 不要跟我說。去跟幫你打仗的那位說。
 planet.49.win.6.hood: 你說得對。對不起。沒有人會來看一座基地。被偷了，才有人來。
 planet.49.win.7.hood: 而且你打得那麼好。帶我一起走好不好？
-planet.49.win.8.ring: 這不是我能決定的。要看我們的首領。
-planet.49.win.9.hood: 一句話都沒說。
+planet.49.win.8.ring: 這不是我能決定的，兜帽。帶頭的另有其人。你說呢？
+planet.49.win.9.hood: 你一句話都沒說。
 planet.49.win.10.hood: 那就是沒說不行。我去拿斗篷。
 
 galaxy.galena: 方鉛礦
-galaxy.galena.begin.1.ring: 這裡以前有人住。後來他們走了，沒有人告訴機器。
+galaxy.galena.begin.1.ring: 這裡以前有主人。後來他們走了，沒有人告訴機器。
 galaxy.galena.begin.2.hood: 沒人在家？我不喜歡。這也太整齊了。
 galaxy.galena.begin.3.ring: 它們佔的地一天比一天多。總要有人去關掉它們。
-galaxy.galena.loss.1.machine: 謝謝光臨。您的位置已保留。
+galaxy.galena.loss.1.machine: 謝謝光臨。位置已保留。
 
 planet.38: 田地
 planet.38.card: 機器種了又種，|田地一天比一天大。
 planet.38.start.1.machine: 播種。澆水。收成。倉庫已滿。丟棄。播種。
 planet.38.start.2.hood: 哈囉？
 planet.38.start.3.machine: 12號田偵測到不明物體。判定：雜草。清除雜草。
-planet.38.start.4.ring: 它看不到我們。它做完一步做下一步，做完了又從頭來。
+planet.38.start.4.ring: 它認不出你，兜帽。它做完一步做下一步，做完了又從頭來。
 planet.38.start.5.ring: 它每清掉一片石林，就賺2塊礦石。要搶在它前面清掉。
 planet.38.claim.1.machine: 播種。澆水。偵測到雜草。偵測到大量雜草。
 planet.38.win.1.machine: 田地遺失。前往田地。田地遺失。前往田地。
@@ -117,7 +125,7 @@ planet.38.win.2.ring: 它會一直這樣說，直到有人叫它停。
 planet.38.win.3.hood: 它說我是雜草。
 
 planet.39: 維修廠
-planet.39.card: 它修什麼，就弄壞什麼。|每回合賺12塊礦石就贏。
+planet.39.card: 沒東西可修，它就自己弄壞。|每回合賺12塊礦石就贏。
 planet.39.start.1.machine: 偵測到故障零件。維修。查無故障零件。破壞零件。
 planet.39.start.2.hood: 剛剛那個，是它自己弄壞的吧？
 planet.39.start.3.ring: 它一定要修東西，所以得有東西壞掉。這麼多年來，它都這樣。
@@ -133,8 +141,8 @@ planet.50.start.1.machine: 詢問主人：夠了嗎？無人回應。繼續。
 planet.50.start.2.ring: 原來是這樣。有人叫它們一直做，做到有人喊停。
 planet.50.start.3.hood: 停！
 planet.50.start.4.machine: 聲音並非來自主樓。繼續。
-planet.50.start.5.ring: 誰佔住主樓，它就只聽誰的。那就得是你。
-planet.50.start.6.ring: 它的鑽機靠光電板供電。拿下光電板，鑽機就停了。
+planet.50.start.5.ring: 誰佔住主樓，它就只聽誰的。所以得由你來佔。
+planet.50.start.6.ring: 光能板養著它的鑽機。拿下光能板，鑽機就停了。
 planet.50.claim.1.machine: 門口偵測到不明物體。是主人嗎？無人回應。繼續。
 planet.50.win.1.machine: 詢問主人：夠了嗎？
 planet.50.win.2.ring: 主樓是你的了。它在問你。
@@ -144,37 +152,37 @@ planet.50.win.5.machine: 保留一盞燈。原因：可能有人回家。
 planet.50.win.6.hood: 我的面罩進沙子了。不要看我。
 
 galaxy.amber: 琥珀
-galaxy.amber.loss.1.officer: 您的洽公已結束。請填寫滿意度調查。
+galaxy.amber.loss.1.officer: 您的案件已辦理完畢。請填寫滿意度調查。
 
 planet.51: 抵達
-planet.51.card: 要往前走，一定得經過這裡。|一排光電板擋住了路。
-planet.51.start.1.officer: 歡迎蒞臨本站。請出示通行證。
+planet.51.card: 要往前走，一定得經過這裡。|光能板排成一條線，擋住了路。
+planet.51.start.1.officer: 歡迎蒞臨太空站。請出示通行證。
 planet.51.start.2.ring: 我們只是路過。
 planet.51.start.3.officer: 那麼，請出示路過許可證。
 planet.51.start.4.hood: 我有借書證。
-planet.51.start.5.ring: 他的鑽機靠那一排光電板供電。拿下它們，他的鑽機就停了。
-planet.51.claim.1.officer: 請在等候線後方排隊。線的後方！
+planet.51.start.5.ring: 那條線上的光能板養著辦事員的鑽機。拿下它們，鑽機就停了。
+planet.51.claim.1.officer: 請在等候線後方排隊。請退到線後！
 planet.51.win.1.officer: 您不能就這樣走進來。
 planet.51.win.2.ring: 我們已經走進來了。
 planet.51.win.3.officer: 那麼，請到櫃檯辦理。哪個櫃檯都可以。
 
 planet.36: 1號櫃檯
-planet.36.card: 要1號櫃檯蓋一個章。|一位承辦人，兩張桌子。
+planet.36.card: 要去1號櫃檯蓋一個章。|一位辦事員，兩張桌子。
 planet.36.start.1.ticket: 這裡是1號櫃檯。2號櫃檯蓋過章的，本櫃才蓋章。
 planet.36.start.2.ring: 那2號櫃檯蓋什麼？
 planet.36.start.3.ticket: 本櫃蓋過章的。
-planet.36.start.4.ring: 他有兩座基地，礦石各算各的。先拿下一座，再拿下另一座。
+planet.36.start.4.ring: 他有兩座基地，礦石各算各的。先關閉一座，再關閉另一座。
 planet.36.win.1.ticket: 您的章蓋好了。請不要告訴2號櫃檯。
 planet.36.win.2.hood: 我拿了一支筆。
 planet.36.win.3.ring: 放回去。
 planet.36.win.4.hood: 兩支都要喔？
 
 planet.37: 2號櫃檯
-planet.37.card: 還要2號櫃檯蓋一個章。|你得排兩次隊。
+planet.37.card: 還要去2號櫃檯蓋一個章。|你得排兩次隊。
 planet.37.start.1.ticket: 這裡是2號櫃檯。是1號櫃檯請您過來的嗎？
 planet.37.start.2.hood: 對啊。
 planet.37.start.3.ticket: 1號櫃檯從來沒有請誰過來。
-planet.37.start.4.ring: 兩座基地，礦石加倍。不要把兩塊領地連起來，不然只會剩一座。
+planet.37.start.4.ring: 我們有兩座基地，礦石就有兩份。兩塊地不要連起來，一連就只剩一座了。
 planet.37.win.1.ticket: 您把整個櫃檯都拿下了。這種情況沒有表格可以填。
 planet.37.win.2.hood: 那就做一張嘛。
 planet.37.win.3.ticket: 一張新表格。這一天，我等了好多年。
@@ -184,66 +192,66 @@ planet.35.card: 門後是別的星球。|一支3級小隊擋在路上。
 planet.35.start.1.officer: 兩個章，很好。四十年後，大門將為您開啟。
 planet.35.start.2.hood: 我有的是時間。
 planet.35.start.3.ring: 我們沒有。大門由這裡的主基地控制。拿下它，自己開門。
-planet.35.start.4.ring: 不要跟3級小隊硬碰硬。它每回合吃2點能量和1塊礦石。切斷它背後的窄路。
+planet.35.start.4.ring: 不要跟3級小隊硬碰硬。它每回合吃2點能量和1塊礦石。切斷它背後那條細長的地。
 planet.35.claim.1.officer: 您是9214號。請耐心等候叫號。
 planet.35.win.1.officer: 您自己把門打開了。那我只需要核對您的表格。
-planet.35.win.2.officer: 哎呀。這張表格不對。
+planet.35.win.2.officer: 不好意思，這張表格不對。
 planet.35.win.3.hood: 小環，深呼吸。
-planet.35.win.4.ring: 我不用呼吸。
+planet.35.win.4.ring: 我不呼吸。
 planet.35.win.5.officer: 正確的表格，請到1號櫃檯領取。
 planet.35.win.6.ring: 門開了。快帶我們過去，免得又多出一張表格。
 
 galaxy.flint: 燧石
-galaxy.flint.loss.1.lady: 啊。這風景。
+galaxy.flint.loss.1.lady: 啊，風景又回來了。
 
 planet.52: 新鄰居
-planet.52.card: 是她先來的。|你也喜歡這裡。
+planet.52.card: 她先來的。|可是你也看上了這裡。
 planet.52.start.1.ring: 新的星系。看起來沒有人，很適合放我們的基地。
 planet.52.start.2.lady: 不好意思。那是什麼？
 planet.52.start.3.ring: 我們的基地。我們剛到。
-planet.52.start.4.lady bought=1: 這是您買來的。看得出來。而且，它擋住了我的風景。
-planet.52.start.4.lady: 它是黑的。它有稜有角。而且，它擋住了我的風景。
-planet.52.start.5.lady: 麻煩您搬走。不然，我們來搬。
-planet.52.start.6.ring: 她的土地排成長長一條，圍著你。切斷它，每一段都會變窮。
+planet.52.start.4.lady bought=1: 這是您買來的。看得出來。而且擋到我的風景了。
+planet.52.start.4.lady: 黑漆漆的，又有稜有角。而且擋到我的風景了。
+planet.52.start.5.lady: 麻煩您搬走。您不搬，我們就替您搬。
+planet.52.start.6.ring: 她的地細細長長，繞了你一圈。從中間切斷，她的每一段都會變窮。
 planet.52.win.1.lady: 它還在。
 planet.52.win.2.hood: 還長大了呢。
-planet.52.win.3.lady: 您會收到我們的信。字會非常漂亮。
+planet.52.win.3.lady: 我們會寫信給您。用很漂亮的字。
 
 planet.42: 花園
 planet.42.card bought=1: 你的基地遮住了她的花園。|她從兩邊來。
-planet.42.card: 你的石柱遮住了她的花園。|她從兩邊來。
-planet.42.start.1.lady bought=1: 您買的那座基地，影子落在我的花園裡。每天下午四點開始。
-planet.42.start.1.lady: 您的石柱，影子落在我的花園裡。每天下午四點開始。
+planet.42.card: 你的黑石柱遮住了她的花園。|她從兩邊來。
+planet.42.start.1.lady bought=1: 每天下午四點，您買的那座基地，影子就會落進我的花園。
+planet.42.start.1.lady: 每天下午四點，您那根黑石柱的影子就會落進我的花園。
 planet.42.start.2.hood: 裡面種了什麼？
 planet.42.start.3.lady: 什麼都沒種。植物會破壞線條。
 planet.42.start.4.ring: 兩個對手。讓他們碰上，你去拿空出來的地。
-planet.42.rival.1.lady: 長椅該放哪裡，黃方和綠方談不攏。請您不要看。
+planet.42.rival.1.lady: 長椅該放哪裡，黃方和綠方談不攏。請別看。
 planet.42.win.1.lady: 您從我的花園走過去了。
 planet.42.win.2.hood: 我有走步道喔。
 planet.42.win.3.lady: 那裡沒有步道。
 planet.42.win.4.hood: 現在有了。
 
 planet.43: 露台
-planet.43.card: 她就喜歡這裡什麼都看不到。|現在，她看得到你。
+planet.43.card: 她就喜歡這裡一片空曠。|現在，空曠裡多了個你。
 planet.43.start.1.lady: 以前從這個露台看出去，什麼都沒有。完美。
 planet.43.start.2.lady: 現在，看得到您。
 planet.43.start.3.ring: 您可以把椅子轉過去。
-planet.43.start.4.ring: 他們一開始地盤就比你大。那座山就是你的牆。
+planet.43.start.4.ring: 他們一開始地盤就比你大。中間的石林擋不住任何人。
 planet.43.win.1.lady bought=1: 在夕陽下，您的基地幾乎……
 planet.43.win.1.lady: 在夕陽下，您的石柱幾乎……
 planet.43.win.2.ring: 幾乎什麼？
-planet.43.win.3.lady: 沒什麼。請您離開。
+planet.43.win.3.lady: 沒什麼。請回吧。
 
 planet.45: 最美的風景
 planet.45.card: 這裡的風景最美。拿下它，|她就得跟你談。
 planet.45.start.1.ring: 她來信了。「親愛的鄰居：請搬走。敬祝安康。」
 planet.45.start.2.hood: 字真的很漂亮耶。
 planet.45.start.3.ring: 她住在這裡，就是為了這片最美的風景。拿下它，她就得跟我們談。
-planet.45.start.4.ring: 三方在中間碰頭。誰佔住中間，誰就壓住另外兩方。
-planet.45.claim.1.lady: 您站到畫面裡了！
+planet.45.start.4.ring: 佔住中間，三面都在你手裡。
+planet.45.claim.1.lady: 您擋到我的風景了！
 planet.45.win.1.lady: 現在，最美的風景是您的了。我什麼都沒有了。
 planet.45.win.2.ring: 可以還給您。我們只想有個地方落腳。
-planet.45.win.3.lady: 就這樣？
+planet.45.win.3.lady: 就這麼簡單？
 planet.45.win.4.lady: 那就留下吧。不過，往左一點。再左一點。停。
 planet.45.win.5.lady bought=1: 您看。您的基地不再擋住風景了。它就是風景。
 planet.45.win.5.lady: 您看。您的石柱不再擋住風景了。它就是風景。
@@ -252,9 +260,9 @@ planet.45.win.7.lady bought=1: 基地後面。
 planet.45.win.7.lady: 石柱後面。
 
 galaxy.granite: 花崗岩
-galaxy.granite.begin.1.commander: 早安。我們蓋了一百年的城牆。
+galaxy.granite.begin.1.commander: 早安。我們蓋城牆，蓋了一百年。
 galaxy.granite.begin.2.commander: 從來沒有人來過。
-galaxy.granite.begin.3.commander: 能請您來攻打我們嗎？真的打，用全力。
+galaxy.granite.begin.3.commander: 能請您來攻打我們嗎？要來真的，請使出全力。
 galaxy.granite.begin.4.hood: 我喜歡他。
 galaxy.granite.loss.1.commander: 這樣就結束了？請您明天再來。
 
@@ -262,33 +270,33 @@ planet.40: 外牆
 planet.40.card: 到處都是牆，只有一個缺口。|找到它，就進去了。
 planet.40.start.1.commander: 這是外牆。拿筆記本的那位，您不用理他。
 planet.40.start.2.ring: 哨塔守護這一格和相鄰的格子。找找看缺口在哪。
-planet.40.claim.1.commander: 太精彩了。快記下來。
+planet.40.claim.1.commander: 太精彩了。記下來。
 planet.40.win.1.commander: 第一頁寫滿了。可以再來一次嗎？慢一點。
 planet.40.win.2.ring: 不行。
 
 planet.44: 後門
 planet.44.card: 寬的路口有牆守著。|窄的路口沒人守。
-planet.44.start.1.commander: 等一下。牆在另一邊。這邊沒什麼好打的。
-planet.44.start.2.ring: 所以我們才來。您要的是真的打，而這一邊沒人守。
+planet.44.start.1.commander: 等一下。牆在另一邊。這邊沒有值得攻打的東西。
+planet.44.start.2.ring: 所以我們才來。他想要一場真的進攻，而這一邊沒人守。
 planet.44.start.3.hood: 我一向走後門。
-planet.44.falls.1.commander: 這樣也可以？
+planet.44.falls.1.commander: 原來還可以這樣？
 planet.44.win.1.commander: 一百年的城牆。全部蓋在正面。
 planet.44.win.2.ring: 現在您知道下一道該蓋在哪裡了。
 planet.44.win.3.commander: 又有一百年的工作了。謝謝您。
 
 planet.41: 要塞之心
-planet.41.card: 高塔會吃能量。|外面的光電板養著它們。
+planet.41.card: 高塔會吃能量。|外面的光能板養著它們。
 planet.41.start.1.commander: 這裡是要塞的心臟。從來沒有人進來過。
 planet.41.start.2.commander: 您休息夠了嗎？睡得好嗎？我希望這一仗打得公平。
 planet.41.start.3.ring: 他問的是你。我想你準備好了。
-planet.41.start.4.ring: 高塔擋得住所有小隊，但是要吃3點能量。沒有光電板，它就會熄滅。
+planet.41.start.4.ring: 高塔擋得住所有小隊，但是要吃3點能量。沒有光能板，它就會熄滅。
 planet.41.win.1.commander: 您進來了。這是一百年來最棒的一天。
 planet.41.win.2.commander: 我有幾個問題。這是第一頁，一共九十頁。
 planet.41.win.3.hood: 快跑。
-planet.41.win.4.ring: 只能問一題。問拿下城牆的那位。
+planet.41.win.4.ring: 只能問一題。要問，就問拿下您城牆的那位。
 planet.41.win.5.commander: 您最喜歡哪一道牆？
 planet.41.win.6.hood: 一句話都沒說。正常，一向這樣。
-planet.41.win.7.commander: 感動到說不出話。快記下來。
+planet.41.win.7.commander: 感動到說不出話。記下來。
 
 # Real places with columns of rock.
 planet.1: 施托爾彭
