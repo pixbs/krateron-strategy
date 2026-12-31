@@ -2,6 +2,7 @@
 //! sounds and a text to keep. The web page, the phone apps, the tests and `cargo x look` are all
 //! such shells, so what works in one works in all.
 
+mod achievements;
 mod anew;
 mod ball;
 mod controls;
@@ -135,6 +136,9 @@ pub struct Output {
     pub tap: Option<u8>,
     /// Text to store in place of the last one.
     pub save: Option<String>,
+    /// All that was achieved, for the stores: once after the start, then when it has changed. One a line with how far it
+    /// is, `planets21 14`, then `score 1312`. What is not in it has not begun.
+    pub achieved: Option<String>,
     /// Seconds until the game wants the next frame. None: not before the next input.
     pub next: Option<f64>,
 }
@@ -153,6 +157,8 @@ pub struct Game {
     /// A match has the screen, or what was opened from it.
     in_match: bool,
     song: Song,
+    /// The last text of [`Output::achieved`]. None: nobody has looked yet.
+    achieved: Option<String>,
 }
 
 impl Game {
@@ -184,7 +190,8 @@ impl Game {
     fn at(shared: Shared, place: Box<dyn Place>, in_match: bool) -> Self {
         let picture = shared.screen.picture();
         let song = Song::default();
-        let mut new = Self { shared, place, waits: Vec::new(), picture, heard: 0, in_match, song };
+        let mut new =
+            Self { shared, place, waits: Vec::new(), picture, heard: 0, in_match, song, achieved: None };
         new.listen();
         new
     }
@@ -244,6 +251,12 @@ impl Game {
         if !output.sounds.is_empty() || !output.soft.is_empty() {
             output.vary(self.heard);
             self.heard += 1;
+        }
+        if output.save.is_some() || self.achieved.is_none() {
+            let now = self.shared.save.achieved();
+            let is_new = !now.is_empty() && self.achieved.as_ref() != Some(&now);
+            output.achieved = is_new.then(|| now.clone());
+            self.achieved = Some(now);
         }
         output.song = self.song();
         output.fresh = frame.fresh;

@@ -12,6 +12,7 @@ use rules::{
     range, reach, realms, useful,
 };
 
+use crate::achievements::Feats;
 use crate::free::scenery;
 use crate::place::Shared;
 
@@ -63,6 +64,11 @@ pub struct Match {
     mind: Option<Mind>,
     ahead: VecDeque<Ahead>,
     lost: Lost,
+    /// How many skills the player knew at the start.
+    knew: usize,
+    /// A rival has held enough land at the end of his turn.
+    late: bool,
+    pub(crate) feats: Feats,
     /// The match that was left for this one, until the first turn is over.
     before: Option<Box<Match>>,
     answers: OnceCell<Answers>,
@@ -235,6 +241,7 @@ impl Match {
             state.own_skills[PLAYER as usize] = Some(found.clone());
         }
         let mut new = Match {
+            knew: state.learnt[PLAYER as usize].len(),
             level: level.id,
             terms,
             rivals: rivals.clone(),
@@ -247,6 +254,8 @@ impl Match {
             mind: None,
             ahead: VecDeque::new(),
             lost: Lost::default(),
+            late: false,
+            feats: Feats::default(),
             before: None,
             answers: OnceCell::new(),
         };
@@ -302,6 +311,10 @@ impl Match {
         living.into_iter().max_by_key(land)
     }
 
+    pub(crate) fn was_late(&self) -> bool {
+        self.late
+    }
+
     pub fn lost(&self) -> &Lost {
         &self.lost
     }
@@ -331,7 +344,10 @@ impl Match {
         }
         self.take(command, next, &events);
         // The turn of the last tile counts too, though nobody ends it.
-        self.tally.turns += u32::from(whole && command != Command::End);
+        if whole && command != Command::End {
+            self.tally.turns += 1;
+            self.reckon();
+        }
         if met {
             self.tally.met.get_or_insert(self.tally.turns);
         }
@@ -363,10 +379,23 @@ impl Match {
             self.lost.add(events, &before);
         }
         if command == Command::End {
+            self.late |= self.state.streak[PLAYER as usize + 1..].iter().any(|turns| *turns > 0);
+            if side == PLAYER {
+                self.reckon();
+            }
             self.before = None;
             self.begin();
         } else if self.mind.is_none() {
             self.undo.push((before, tally));
+        }
+    }
+
+    /// What the player's turn has brought, now that nothing of it can be taken back.
+    fn reckon(&mut self) {
+        let commands = self.commands[self.begun..].iter().copied();
+        self.feats.add(self.undo.iter().map(|(before, _)| before).zip(commands));
+        if self.state.learnt[PLAYER as usize].len() >= self.knew + 5 {
+            self.feats.done.push("learn5");
         }
     }
 
