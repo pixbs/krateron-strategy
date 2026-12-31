@@ -45,6 +45,8 @@ final class Games {
     /// The key that was tapped, until its screen opens.
     private var opens: (what: String, since: Date)?
     private var focus: Any?
+    /// To sign in, up to iOS 18.
+    private var window: UIViewController?
     private var watch: NSKeyValueObservation?
     private var wasOpen = false
 
@@ -94,8 +96,20 @@ final class Games {
             let lines = achieved.split(separator: "\n").map { $0.split(separator: " ") }
             far = Dictionary(uniqueKeysWithValues: lines.map { (String($0[0]), Int($0[1]) ?? 0) })
         }
-        if isTapped && !(wasCalled && GKLocalPlayer.local.isAuthenticated) { connect() }
+        if isTapped { tapped() }
         settle()
+    }
+
+    private func tapped() {
+        if !wasCalled {
+            connect()
+        } else if let window {
+            self.window = nil
+            picture.window?.rootViewController?.present(window, animated: true)
+        } else if !GKLocalPlayer.local.isAuthenticated {
+            // Who has once refused is not asked again by the handler. The screen of Apple says what is missing.
+            open()
+        }
     }
 
     /// Does what is due. Called whenever something may have changed, also when the app comes to the front: the handler of
@@ -156,12 +170,10 @@ final class Games {
     }
 
     private func answered(_ window: UIViewController?, _ failed: Bool) {
-        // Only after a tap: at a start nothing lies over the game.
-        if let window, opens != nil {
-            picture.window?.rootViewController?.present(window, animated: true)
-        } else if failed {
-            opens = nil
-        }
+        self.window = window
+        if failed { opens = nil }
+        // At a start nothing lies over the game: the window waits for a tap.
+        if window != nil && opens != nil { tapped() }
         settle()
     }
 
