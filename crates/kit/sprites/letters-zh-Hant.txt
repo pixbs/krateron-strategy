@@ -2818,6 +2818,21 @@ n..nn..nn..
 n....nnnn..
 ...........
 
+如 11 13
+...........
+..nn.......
+..nn..nnnnn
+nnnnn.nn.nn
+.nn.n.nn.nn
+.nn.n.nn.nn
+n...n.nn.nn
+n..n..nn.nn
+.n.n..nn.nn
+..n...nn.nn
+.n.n..nnnnn
+n...n......
+...........
+
 始 11 13
 ...........
 .nn....n...
@@ -5743,6 +5758,21 @@ nnnnnnnnnnn
 nnnnnnnnnnn
 ...........
 
+此 11 13
+...........
+...nn..nn..
+...nn..nn..
+...nn..nn..
+.n.nn..nn..
+.n.nnn.nnnn
+.n.nn..nn..
+.n.nn..nn..
+.n.nn..nn..
+.n.nn..nn.n
+.n.nnn.nn.n
+nnn.....nnn
+...........
+
 步 11 13
 ...........
 .....nn....
@@ -8366,6 +8396,21 @@ nnn.n.n..nn
 .n..n...n..
 .n..n..n.n.
 .n.n.nn...n
+...........
+
+裝 11 13
+...........
+n...n...nn.
+nnnnnnnnnnn
+....n...nn.
+nnnnn...nn.
+..n.n.nnnnn
+.n..n......
+nnnnnnnnnnn
+...n.n..nn.
+nnn...n.nn.
+..n....nn..
+.nnnnn...nn
 ...........
 
 裡 11 13

@@ -383,7 +383,7 @@ mod tests {
     }
 
     /// Won on another device.
-    const THERE: &str = "rules 12\nmap 2\nbest 31 90\nbest 32 80\n";
+    const THERE: &str = "rules 12\nmap 2\nopen 31\nfound rank2 panels\nbest 31 90\nbest 32 80\n";
 
     fn open(saved: Option<&str>) -> Game {
         speak("en");
@@ -518,10 +518,10 @@ mod tests {
         let mut game = Game::new(None);
         speak("en");
         game.frame(0.1);
-        assert!(names(&game).iter().all(|name| name != "Play"));
+        assert!(!names(&game).contains(&"Guide".into()), "it goes on by itself");
         game.join(THERE);
         settle(&mut game);
-        assert!(names(&game).contains(&"Play".into()), "no first start any more: {:?}", names(&game));
+        assert!(names(&game).contains(&"Guide".into()), "no first start any more: {:?}", names(&game));
 
         let mut game = open(Some(THERE));
         tap(&mut game, "Play");

@@ -110,8 +110,8 @@ service.new-text: 最初のタップで接続する。設定でオフにでき�
 service.other: 別の人がサインイン中
 service.other-text: この進み具合は、その人のものではない。
 service.ring: {service}に実績を記録できる。ボタンは、マップの一時停止の中だ。
-progress.map: 別の端末の進み具合が届いた。獲得した星 {won}/{all}。
-progress.ring: 別の端末の進み具合が届いた。{all}個の星のうち、{won}個を獲得している。
+progress.map: 別のデバイスの進み具合が届いた。獲得した星 {won}/{all}。
+progress.ring: 別のデバイスの進み具合が届いた。{all}個の星のうち、{won}個を獲得している。
 progress.line: 獲得した星 {won}/{all}
 key.sound: 効果音
 key.music: 音楽
@@ -147,8 +147,8 @@ anew.coins: コイン{coins}枚
 anew.skills: スキル{skills}個
 anew.bought: ストアで買った物{things}個
 anew.match: {planet}での試合
-anew.all: すべての端末で消える。実績は残る。
-anew.only: この端末だけで消える。
+anew.all: すべてのデバイスで消える。実績は残る。
+anew.only: このデバイスだけで消える。
 anew.hold: 3秒間長押し
 anew.then: すべてが最初の状態に戻る。取り消せない。
 anew.sure: 本当に初期化する？

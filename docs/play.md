@@ -502,11 +502,35 @@ Seven songs, one at a time, without an end: `crates/game/src/music.rs`. The game
 
 For a second round, or for somebody else on the same device. The key Start anew in the settings.
 
-- The first question says what goes, in the numbers of this player: planets, coins that can be spent, skills, things from the store, the match that runs. What is 0 is not named.
+- The first question says what goes, in the numbers of this player: planets, coins that can be spent, skills, things from the store, the match that runs. What is 0 is not named. Then whether it goes on all devices of the player or only on this one: "One progress on all devices". Does that change while it is asked, it is asked anew.
 - The second one has a key that is held for 3 seconds. Let go, moved off it, turned the phone or left the game before that: it is empty again and nothing has happened. Enter is held the same way.
 - A screen reader cannot hold a key: pressed there it leads to a third question, Yes or Back. In its list Back takes the place of the key that was pressed.
 - Gone: all that was won, found, bought, achieved and heard, the match, free play. What the stores know as achieved stays there. The settings stay. Then it is the first start: the title, and by itself the first planet with its first talk.
 - There is no copy, and no way back.
+
+## One progress on all devices
+
+A player with two devices has two saves. The game makes one of them that has the best of both. Nobody is asked which one to keep, and no switch turns it off. `crates/game/src/join.rs`, its tests prove each line here.
+
+| What | The joined save has |
+|---|---|
+| Best score of a planet, normal and hard, best of a week | the higher one |
+| A planet as it was won | the one with the better score, else with fewer turns |
+| Heard, found, opened, achieved, the days of the weekly planet | both together |
+| Bought | both together, each at the lower price. Were the same coins spent twice, both things stay, 0 coins are left, and new coins first pay what is missing |
+| `count` | the higher number, not the sum: joined twice it is the same |
+| `played`, the seconds | the higher number. They alone are no reason to write |
+| Settings, the look, the matches that run, the last free planet | what this device has. They do not travel |
+
+- **In any order and any number of times the same comes out.** So two devices never write in turns for ever.
+- `round 1`: how often the game was started anew. The higher round wins as a whole, and the other devices follow. A match that runs there goes on, and its win counts in the new round.
+- The round goes up only if the save was outside before, `outside`: written there or joined. If it never was, only this device is emptied.
+- A save that was never outside takes the round it finds there, and both are joined: what was won before the device was connected is not lost. A new start on another device, long before, does not reach it.
+- `Game::stranger`: what lies outside is somebody else's. Nothing is joined or written until the game was started anew. Then the round is 0, the save was never outside, and all that this person has elsewhere comes.
+- `forgot 1`: how often all talks were wanted anew. What was heard comes from the higher number, the guide keeps the pages of both.
+- **What a version does not know is kept and written back**: a line, a planet, a thing, a word of `found` or `done`, a won planet whose state it cannot read. So a later version brings lines and no new blocks, and reads a line that stands there twice as two saves to be joined.
+- On the map the plate of the galaxies says once that planets came. In First steps on a new device Ring says it at the start of an own turn, and leads to the map. In any other match nothing is seen.
+- For the shell, in this order: `Game::join` with what lies outside, `Game::progress`, which has something only if that lacks something, then `Game::written` once it lies there.
 
 ## The guide
 

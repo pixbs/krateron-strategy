@@ -1898,7 +1898,11 @@ pub(crate) const SCENES: &[Scene] = &[
     ("feats-android", || feats(Service::PlayGames, Player::Own, Some(true))),
     ("feats-android-first", || feats(Service::PlayGames, Player::Nobody, None)),
     ("space-galaxies", || rests(At::Galaxies, some())),
-    ("progress-map", || settings::once(rests(At::Galaxies, some()), |shared| shared.news = Some(News::More))),
+    ("progress-map", || {
+        settings::once(rests(At::Galaxies, some()), |shared| {
+            shared.news = Some(News::More);
+        })
+    }),
     ("space-free-closed", || {
         changed(At::Galaxies, shown(6, 1), |map| {
             let told = map.free_gate.clone().map(|gate| [word!("key.free").into(), gate]);

@@ -668,7 +668,8 @@ impl Save {
             writeln!(f, "unheard{}", listed(before))?;
         }
         let skills = self.found().into_iter().map(|skill| skill.to_string());
-        let parts = self.given().into_iter().filter(|word| GIFTS.contains(word)).map(String::from);
+        let given = self.given();
+        let parts = GIFTS.iter().filter(|part| given.contains(part)).map(|part| part.to_string());
         write_list(f, "found", skills.chain(parts).chain(self.later.found.iter().cloned()))?;
         self.bought.iter().try_for_each(|(ware, price)| writeln!(f, "bought {ware} {price}"))?;
         write_list(f, "done", &self.done)?;
