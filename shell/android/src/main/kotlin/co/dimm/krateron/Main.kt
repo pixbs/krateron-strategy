@@ -13,9 +13,9 @@ import android.window.OnBackInvokedDispatcher
 class Main : Activity() {
     private lateinit var picture: PictureView
     private lateinit var sounds: Sounds
+    private var games: Games? = null
 
     override fun onCreate(state: Bundle?) {
-        super.onCreate(state)
         val kept = getSharedPreferences("krateron", MODE_PRIVATE)
         speak()
         Game.write(intent.getStringExtra("scene").orEmpty())
@@ -23,9 +23,12 @@ class Main : Activity() {
         if (!scene) {
             Game.write(kept.getString("game", "").orEmpty())
             Game.start()
+            games = Games(this) { picture.wake() }.also { it.hear(Game.read(Game.asks()), "") }
         }
+        // After Games: a library that starts when the activity is there already signs nobody in by itself.
+        super.onCreate(state)
         sounds = Sounds(this)
-        picture = PictureView(this, sounds) { if (!scene) kept.edit().putString("game", it).apply() }
+        picture = PictureView(this, sounds, games) { if (!scene) kept.edit().putString("game", it).apply() }
         setContentView(picture)
         picture.contentDescription = name()
         window.setDecorFitsSystemWindows(false)
@@ -65,6 +68,7 @@ class Main : Activity() {
         Game.still(!ValueAnimator.areAnimatorsEnabled())
         Game.away(false)
         sounds.music.start()
+        games?.look()
         picture.wake()
     }
 

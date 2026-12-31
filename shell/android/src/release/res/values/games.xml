@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The ids of the Play Games project, from the Play Console. Without the first the app has no key for it, one that is
+     empty is not sent. "steps" are those with steps in crates/game/achievements.txt, "one" those without. -->
+<resources>
+    <string name="play_games_app" translatable="false"></string>
+    <string name="play_games_board_score" translatable="false"></string>
+    <string name="play_games_board_week" translatable="false"></string>
+    <string name="play_games_one_first" translatable="false"></string>
+    <string name="play_games_one_skill" translatable="false"></string>
+    <string name="play_games_one_base" translatable="false"></string>
+    <string name="play_games_one_whole" translatable="false"></string>
+    <string name="play_games_one_tuff" translatable="false"></string>
+    <string name="play_games_one_obsidian" translatable="false"></string>
+    <string name="play_games_one_galena" translatable="false"></string>
+    <string name="play_games_one_amber" translatable="false"></string>
+    <string name="play_games_one_flint" translatable="false"></string>
+    <string name="play_games_one_granite" translatable="false"></string>
+    <string name="play_games_steps_planets21" translatable="false"></string>
+    <string name="play_games_one_hard1" translatable="false"></string>
+    <string name="play_games_steps_hard10" translatable="false"></string>
+    <string name="play_games_steps_hard21" translatable="false"></string>
+    <string name="play_games_one_full1" translatable="false"></string>
+    <string name="play_games_steps_full10" translatable="false"></string>
+    <string name="play_games_steps_coins30" translatable="false"></string>
+    <string name="play_games_steps_skills8" translatable="false"></string>
+    <string name="play_games_one_look" translatable="false"></string>
+    <string name="play_games_one_land" translatable="false"></string>
+    <string name="play_games_one_cut" translatable="false"></string>
+    <string name="play_games_one_three" translatable="false"></string>
+    <string name="play_games_one_late" translatable="false"></string>
+    <string name="play_games_one_moved" translatable="false"></string>
+    <string name="play_games_one_learn5" translatable="false"></string>
+    <string name="play_games_steps_spires50" translatable="false"></string>
+    <string name="play_games_one_free1" translatable="false"></string>
+    <string name="play_games_steps_free10" translatable="false"></string>
+    <string name="play_games_one_rivals3" translatable="false"></string>
+    <string name="play_games_one_sharp3" translatable="false"></string>
+    <string name="play_games_one_week1" translatable="false"></string>
+    <string name="play_games_steps_week5" translatable="false"></string>
+</resources>
