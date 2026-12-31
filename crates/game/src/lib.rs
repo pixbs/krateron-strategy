@@ -139,6 +139,9 @@ pub struct Output {
     pub next: Option<f64>,
 }
 
+/// So many seconds a shell counts for a picture at most. A longer wait would hardly go by.
+const COUNTS: f64 = 0.1;
+
 pub struct Game {
     shared: Shared,
     place: Box<dyn Place>,
@@ -244,7 +247,7 @@ impl Game {
         }
         output.song = self.song();
         output.fresh = frame.fresh;
-        output.next = if self.shared.stale { Some(0.0) } else { frame.next };
+        output.next = if self.shared.stale { Some(0.0) } else { frame.next.map(|next| next.min(COUNTS)) };
         output
     }
 
@@ -380,6 +383,20 @@ mod tests {
     fn state(game: &Game) -> (String, Vec<Command>) {
         let playing = game.shared.save.playing.as_ref().unwrap();
         (playing.state().to_string(), playing.kept().to_vec())
+    }
+
+    #[test]
+    fn with_less_motion_the_first_start_goes_on_as_quickly() {
+        speak("en");
+        let mut game = Game::new(None);
+        game.input(Input::Still(true));
+        // As the shells do it.
+        let (mut time, mut next) = (0.0, Some(0.0_f64));
+        while let Some(wait) = next.filter(|_| time < 2.0) {
+            time += wait.max(1.0 / 60.0);
+            next = game.frame(wait.clamp(1.0 / 60.0, COUNTS)).next;
+        }
+        assert!(talk(&game).is_some(), "{:?}", names(&game));
     }
 
     #[test]
