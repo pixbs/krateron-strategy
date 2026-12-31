@@ -7,7 +7,7 @@ use std::fmt;
 
 use planet::Home;
 use planet::build::world::{Dress, Look, Race};
-use rules::{Command, FREE, Free, GIFTS, Galaxy, Level, Skill, State, galaxies, planets};
+use rules::{Command, FREE, Free, GIFTS, Galaxy, Level, Skill, State, galaxies, planets, weekly};
 
 use crate::achievements::Feats;
 use crate::free::scenery;
@@ -15,6 +15,7 @@ use crate::languages;
 use crate::match_::{Match, PLAYER, Scenery, Terms, find, played};
 use crate::play::lesson;
 use crate::score::{Offer, Score, Skin, WARES, Ware};
+use crate::week;
 
 pub struct Save {
     pub settings: Settings,
@@ -41,6 +42,11 @@ pub struct Save {
     /// The planets that wins have opened, until the map has shown them. Not in the text.
     pub opened: Vec<u32>,
     pub playing: Option<Match>,
+    /// A try on the weekly planet and another match do not cost each other: the one that has not the screen waits here.
+    pub aside: Option<Match>,
+    /// The days on which a try began, and the best score of each week, 0 if all its tries were lost: `week`.
+    pub days: BTreeSet<u32>,
+    pub weeks: BTreeMap<u32, u32>,
     /// The planet that comes next in free play.
     pub free: Free,
     /// By `Ware::name`: what was paid for it, whatever it costs now.
@@ -110,6 +116,9 @@ impl Default for Save {
             open: BTreeSet::new(),
             opened: Vec::new(),
             playing: None,
+            aside: None,
+            days: BTreeSet::new(),
+            weeks: BTreeMap::new(),
             free,
             bought: BTreeMap::new(),
             done: BTreeSet::new(),
@@ -133,7 +142,7 @@ impl Save {
         for line in text.lines() {
             let (key, value) = line.split_once(' ').unwrap_or((line, ""));
             match (key, &mut open) {
-                ("won" | "match", _) => open = Some((key, value, Vec::new())),
+                ("won" | "match" | "left", _) => open = Some((key, value, Vec::new())),
                 (".", _) => {
                     if let Some((key, id, lines)) = open.take() {
                         save.close(key, id, &lines, levels, rules);
@@ -173,6 +182,8 @@ impl Save {
                 ("done", _) => save.done = value.split_whitespace().map(String::from).collect(),
                 ("count", _) => save.counts.extend(count(value)),
                 ("chosen", _) => chosen = value,
+                ("days", _) => save.days = value.split(' ').filter_map(|day| day.parse().ok()).collect(),
+                ("week", _) => save.weeks.extend(pair(value)),
                 ("best", _) => save.best.extend(points(value)),
                 ("hard", _) => save.hard.extend(points(value)),
                 _ => {}
@@ -271,8 +282,9 @@ impl Save {
     fn close(&mut self, key: &str, head: &str, lines: &[&str], levels: &[Level], rules: u32) {
         let Some((id, mut terms)) = terms(head) else { return };
         let level = find(levels, id).cloned();
-        let Some(level) = level.or_else(|| Free::of(id).map(Free::level)) else { return };
-        if key == "match" {
+        let made = || Free::of(id).map(Free::level).or_else(|| week::of(id).map(weekly));
+        let Some(level) = level.or_else(made) else { return };
+        if key != "won" {
             // With `rules 4` all planets have other maps: the moves on the old ones do not fit.
             if rules < 4 && find(&[], id).is_some() {
                 terms.scenery = scenery(&level);
@@ -281,10 +293,23 @@ impl Save {
             // it, and what they do is not in the text. With `rules 11` a new unit goes onto land of a rival. With `rules 12`
             // some planets begin with another map.
             let lines = if rules < 11 || rules < 12 && REDRAWN.contains(&id) { &[] } else { lines };
-            self.playing = replay(Match::with(&level, terms), lines);
+            let game = replay(Match::with(&level, terms), lines);
+            *(if key == "match" { &mut self.playing } else { &mut self.aside }) = game;
         } else if let Ok(state) = lines.join("\n").replace(GUARD, "").parse() {
             self.won.insert(level.id, state);
         }
+    }
+
+    /// This match gets the screen. One that is no try leaves a try as it is, and the other way round.
+    pub(crate) fn put(&mut self, game: Match) {
+        let left = [self.playing.take(), self.aside.take()].into_iter().flatten();
+        self.aside = left.into_iter().find(|left| left.is_try() != game.is_try());
+        self.playing = Some(game);
+    }
+
+    /// How a level looks that is no planet of the map, to this player.
+    pub(crate) fn free_scenery(&self, level: &Level) -> Scenery {
+        Scenery { home: self.home, ..scenery(level).with(self.look) }
     }
 
     /// Whether this planet is won, by itself or as the level of 1.1 that had its place.
@@ -434,9 +459,13 @@ impl Save {
 
 /// A planet of the map and its score.
 fn points(value: &str) -> Option<(u32, u32)> {
-    let (id, points) = value.split_once(' ')?;
-    let (id, points) = (id.parse().ok()?, points.parse().ok()?);
+    let (id, points) = pair(value)?;
     ((id == AWAY.0 || find(planets(), id).is_some()) && (10..=100).contains(&points)).then_some((id, points))
+}
+
+fn pair(value: &str) -> Option<(u32, u32)> {
+    let (one, other) = value.split_once(' ')?;
+    Some((one.parse().ok()?, other.parse().ok()?))
 }
 
 fn named(ware: &str) -> Option<&'static Ware> {
@@ -600,42 +629,51 @@ impl fmt::Display for Save {
             writeln!(f, "done{}", self.done.iter().map(|id| format!(" {id}")).collect::<String>())?;
         }
         self.counts.iter().try_for_each(|(what, times)| writeln!(f, "count {what} {times}"))?;
-        for (key, list) in [("best", &self.best), ("hard", &self.hard)] {
+        if !self.days.is_empty() {
+            writeln!(f, "days{}", self.days.iter().map(|day| format!(" {day}")).collect::<String>())?;
+        }
+        for (key, list) in [("week", &self.weeks), ("best", &self.best), ("hard", &self.hard)] {
             list.iter().try_for_each(|(planet, points)| writeln!(f, "{key} {planet} {points}"))?;
         }
         for (level, state) in &self.won {
             writeln!(f, "won {level}\n{state}.")?;
         }
-        let Some(game) = &self.playing else { return Ok(()) };
-        let Terms { hard, easier, found, scenery } = game.terms();
-        write!(f, "match {}", game.level())?;
-        write!(f, "{}{}", if *hard { " hard" } else { "" }, if *easier { " easier" } else { "" })?;
-        // Without it all are basalt on ice, as in a save from before there were races.
-        if *scenery != Scenery::default() {
-            let look = |Look { buildings, units }| format!(" {}/{}", buildings.name(), units.name());
-            write!(f, " looks{} planet {}", scenery.looks.map(look).concat(), scenery.home.name())?;
+        for (key, game) in [("left", &self.aside), ("match", &self.playing)] {
+            game.iter().try_for_each(|game| write_match(f, key, game))?;
         }
-        if let Some(found) = found {
-            write!(f, " found{}", found.iter().map(|skill| format!(" {skill}")).collect::<String>())?;
-        }
-        writeln!(f)?;
-        for (i, command) in game.kept().iter().enumerate() {
-            match command {
-                Command::Move { from, to } => writeln!(f, "move {from} {to}")?,
-                Command::Unit(at) => writeln!(f, "unit {at}")?,
-                Command::Beyond { base, at } => writeln!(f, "unit {at} {base}")?,
-                Command::Rank(at) => writeln!(f, "rank {at}")?,
-                Command::Panels(at) => writeln!(f, "panels {at}")?,
-                Command::Drill(at) => writeln!(f, "drill {at}")?,
-                Command::Tower(at) => writeln!(f, "tower {at}")?,
-                Command::High(at) => writeln!(f, "high {at}")?,
-                Command::Learn(at, skill) => writeln!(f, "learn {at} {skill}")?,
-                Command::Again(at) => writeln!(f, "again {at}")?,
-                Command::End => writeln!(f, "{}", if game.has_passed(i) { "on" } else { "end" })?,
-            }
-        }
-        writeln!(f, ".")
+        Ok(())
     }
+}
+
+fn write_match(f: &mut fmt::Formatter, key: &str, game: &Match) -> fmt::Result {
+    let Terms { hard, easier, found, scenery } = game.terms();
+    write!(f, "{key} {}", game.level())?;
+    write!(f, "{}{}", if *hard { " hard" } else { "" }, if *easier { " easier" } else { "" })?;
+    // Without it all are basalt on ice, as in a save from before there were races.
+    if *scenery != Scenery::default() {
+        let look = |Look { buildings, units }| format!(" {}/{}", buildings.name(), units.name());
+        write!(f, " looks{} planet {}", scenery.looks.map(look).concat(), scenery.home.name())?;
+    }
+    if let Some(found) = found {
+        write!(f, " found{}", found.iter().map(|skill| format!(" {skill}")).collect::<String>())?;
+    }
+    writeln!(f)?;
+    for (i, command) in game.kept().iter().enumerate() {
+        match command {
+            Command::Move { from, to } => writeln!(f, "move {from} {to}")?,
+            Command::Unit(at) => writeln!(f, "unit {at}")?,
+            Command::Beyond { base, at } => writeln!(f, "unit {at} {base}")?,
+            Command::Rank(at) => writeln!(f, "rank {at}")?,
+            Command::Panels(at) => writeln!(f, "panels {at}")?,
+            Command::Drill(at) => writeln!(f, "drill {at}")?,
+            Command::Tower(at) => writeln!(f, "tower {at}")?,
+            Command::High(at) => writeln!(f, "high {at}")?,
+            Command::Learn(at, skill) => writeln!(f, "learn {at} {skill}")?,
+            Command::Again(at) => writeln!(f, "again {at}")?,
+            Command::End => writeln!(f, "{}", if game.has_passed(i) { "on" } else { "end" })?,
+        }
+    }
+    writeln!(f, ".")
 }
 
 #[cfg(test)]

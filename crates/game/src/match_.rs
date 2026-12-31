@@ -15,6 +15,7 @@ use rules::{
 use crate::achievements::Feats;
 use crate::free::scenery;
 use crate::place::Shared;
+use crate::week;
 
 /// Who holds the device.
 pub const PLAYER: Side = Side::Red;
@@ -171,11 +172,12 @@ pub(crate) fn begin(shared: &mut Shared, number: u32, hard: bool, easier: bool) 
         found.dedup();
         found
     });
-    let mut scenery = scenery(played(level, hard)).with(shared.save.look);
-    if Free::of(number).is_some() {
-        scenery.home = shared.save.home;
-    }
-    shared.save.playing = Some(Match::with(level, Terms { hard, easier, found, scenery }));
+    let scenery = match Free::of(number) {
+        Some(_) => shared.save.free_scenery(level),
+        None => scenery(played(level, hard)).with(shared.save.look),
+    };
+    let game = Match::with(level, Terms { hard, easier, found, scenery });
+    shared.save.put(game);
     shared.save.told = Some(BTreeSet::new());
     shared.output.save = Some(shared.save.to_string());
     true
@@ -276,6 +278,15 @@ impl Match {
         self.level
     }
 
+    /// Whether it is a try on the weekly planet.
+    pub(crate) fn is_try(&self) -> bool {
+        week::of(self.level).is_some()
+    }
+
+    pub(crate) fn is_won(&self) -> bool {
+        self.winner() == Some(PLAYER)
+    }
+
     pub(crate) fn is_hard(&self) -> bool {
         self.terms.hard
     }
@@ -321,6 +332,12 @@ impl Match {
 
     pub fn tally(&self) -> &Tally {
         &self.tally
+    }
+
+    /// As if the player had played so many turns.
+    #[cfg(test)]
+    pub(crate) fn set_turns(&mut self, turns: u32) {
+        self.tally.turns = turns;
     }
 
     /// Computed at the first question about a state, then kept until it changes.

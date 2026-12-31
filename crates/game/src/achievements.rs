@@ -3,7 +3,7 @@
 
 use std::fmt::Write;
 
-use rules::{Command, Cover, Event, Free, State, apply, galaxies, is_whole, planets};
+use rules::{Command, Cover, Event, FREE, Free, State, apply, galaxies, is_whole, planets};
 
 use crate::match_::{Match, PLAYER};
 use crate::save::Save;
@@ -66,7 +66,7 @@ impl Save {
             ("sharp3", free.is_some_and(|free| free.sharp == 3)),
         ];
         self.done.extend(done.iter().filter(|(_, is_done)| *is_done).map(|(id, _)| String::from(*id)));
-        if free.is_some() {
+        if game.level() >= FREE {
             *self.counts.entry("free".into()).or_default() += 1;
         }
     }
@@ -108,6 +108,7 @@ impl Save {
             "look" => self.bought.len() as u32,
             "spires50" => counted("spires"),
             "free1" | "free10" => counted("free"),
+            "week1" | "week5" => self.weeks.values().filter(|best| **best > 0).count() as u32,
             _ => match galaxies().iter().find(|galaxy| galaxy.id == id) {
                 Some(galaxy) => u32::from(self.has_won_number(galaxy.last())),
                 None => u32::from(self.done.contains(id)),

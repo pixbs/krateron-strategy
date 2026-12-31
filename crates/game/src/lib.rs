@@ -29,6 +29,7 @@ mod store;
 mod story;
 mod title;
 mod trails;
+pub mod week;
 mod words;
 
 pub use controls::Control;
