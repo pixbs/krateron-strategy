@@ -430,6 +430,16 @@ fn fill(state: &mut State, stock: [Store; 4]) -> Result<(), String> {
     if let Some(at) = (0..state.tiles.len()).find(shut) {
         return Err(format!("tile {at} holds a unit on a base or a tower of its own side"));
     }
+    // In play a unit clears the spires it ends on, and the tile becomes its side's: R-FOR-02, R-UNIT-10.
+    for (at, tile) in state.tiles.iter().enumerate() {
+        let Some(unit) = tile.unit else { continue };
+        if tile.cover == Cover::Spires {
+            return Err(format!("tile {at} holds a unit on spires"));
+        }
+        if tile.side != Some(unit.side) {
+            return Err(format!("tile {at} holds a unit outside the land of its side"));
+        }
+    }
     let has_base = |side| state.stores.keys().any(|&at| state.tiles[at].side == Some(side));
     match state.sides.iter().find(|&&side| !has_base(side)) {
         Some(side) => Err(format!("this level has no base for {side:?}")),

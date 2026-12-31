@@ -78,6 +78,11 @@ fn a_mistake_names_its_line() {
         "line 8: `tanks` is none of: unit, rank2, rank3, panels, drill, tower, high"
     );
     assert_eq!(with("rival green greedy hostility 5"), "line 1: this level has no base for Green");
+    assert_eq!(with("spires 1\nred rank1 1"), "line 1: tile 1 holds a unit on spires");
+    let outside = |at| format!("line 1: tile {at} holds a unit outside the land of its side");
+    assert_eq!(with("red rank1 2"), outside(2));
+    assert_eq!(with("blue 3\nbase 3\nblue rank1 1"), outside(1));
+    assert_eq!(with("red rank1 1\nhard red rank1 2"), outside(2));
 }
 
 /// Steps from a tile to every tile.

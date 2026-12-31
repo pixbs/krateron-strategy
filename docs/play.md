@@ -141,8 +141,8 @@ Open from the start. One planet after the other. Blue is the other half of basal
 | Planet | New idea | It gives | n, land | Rivals: how they play, hostility, has | Won by | How it is lost | Turns |
 |---|---|---|---|---|---|---|---|
 | 31 First steps | Land, ore, units | Rank 2 | 2, 14 | blue random 0 | 60 % for 1 turn | Blue has 60 % first | 4 |
-| 32 The closed gate | Energy, upkeep, going dark, the first skill: a drill shuts the only way out. Raising a unit eats into the store: in turn 2 the lightning shows who goes dark, unless new land feeds him | Panels | 3, 22 | blue random 20, a drill | 60 % for 2 turns | Without Rank 2 nobody gets out. Too many units: they go dark, and Blue takes the land | 5 |
-| 33 The other leader (final) | Taking a base, a cut. Red has Panels and a drill, but land for two of three units: energy is ore. Blue has no ore and learns Rank 2 late, so who goes for his base at once gets in | Drill | 3, 26 | blue random 80, can learn Rank 2 | 60 % for 2 turns, or no other base left | Rank 2 takes the base | 4 |
+| 32 The closed gate | Energy, upkeep, going dark, the first skill: a drill shuts the only way out. A unit of Red stands on an own drill, which gives no energy. Raising a unit eats into the store: in turn 2 the lightning shows who goes dark, unless new land feeds him | Panels | 3, 22 | blue random 20, a drill | 60 % for 2 turns | Without Rank 2 nobody gets out. Too many units: they go dark, and Blue takes the land | 5 |
+| 33 The other leader (final) | Taking a base, a cut. Red has Panels and two drills, but land for two of three units: energy is ore. Blue has no ore and learns Rank 2 late, so who goes for his base at once gets in | Drill | 3, 26 | blue random 80, can learn Rank 2 | 60 % for 2 turns, or no other base left | Rank 2 takes the base | 4 |
 
 | Planet | Card | `start` | `win` |
 |---|---|---|---|
@@ -153,7 +153,7 @@ Open from the start. One planet after the other. Blue is the other half of basal
 | Planet | Hard, the second time |
 |---|---|
 | 31 | Blue starts with a tile, a unit and 1 ore more. Red has 3 ore more |
-| 32 | Red knows Rank 2, but starts with 1 ore. Blue starts with a unit and 2 ore more |
+| 32 | Red knows Rank 2, but starts with 1 ore and without a drill. Blue starts with a unit and 2 ore more |
 | 33 | Blue plays greedy, has Rank 2 and 7 ore, starts with a unit of rank 2 at the neck, and 60 % has to be held for 3 turns |
 
 The other moments, first heard here:
