@@ -432,6 +432,12 @@ mod tests {
         game.time(9_000.);
         settle(&mut game);
         assert_eq!((game.progress(), read(&both.text).best.len()), (None, 3));
+        // Handed out, nobody knows whether it lies there, and then started anew: the empty one goes over it.
+        let mut game = open(Some(THERE));
+        game.progress().unwrap();
+        game.shared.anew();
+        settle(&mut game);
+        assert!(!game.progress().unwrap().text.contains("best"));
         let mut scene = Game::scene("map").unwrap();
         scene.join(THERE);
         assert_eq!(scene.progress(), None);

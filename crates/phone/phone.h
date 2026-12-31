@@ -89,6 +89,8 @@ void game_written(void);
 /// Whether what lies outside belongs to somebody else, after each start and when it changes. Then nothing is joined or
 /// written until the game was started anew, "anew" in `game_asks`: from there on it is theirs.
 void game_stranger(bool is);
+/// Whether that still holds. False again as soon as the game was started anew.
+bool game_is_stranger(void);
 
 /// What can be pressed, one a line: left, top, width, height in pixels of the picture, 0 off, 1 on or 2 a link,
 /// the language of the name, name.

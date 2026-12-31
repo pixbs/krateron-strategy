@@ -7,6 +7,8 @@ final class AppDelegate: UIResponder, UIApplicationDelegate {}
 final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     var window: UIWindow?
     private var picture: PictureView?
+    /// nil in a scene.
+    private var cloud: Cloud?
 
     func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options: UIScene.ConnectionOptions) {
         guard let scene = scene as? UIWindowScene else { return }
@@ -20,9 +22,18 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
             write(kept.string(forKey: "game") ?? "")
             game_start()
         }
-        let picture = PictureView { if !single { kept.set($0, forKey: "game") } }
+        let picture = PictureView { [weak self] in
+            if single { return }
+            kept.set($0, forKey: "game")
+            self?.cloud?.saved()
+        }
         self.picture = picture
-        if !single { picture.games = Games(picture, kept) }
+        if !single {
+            picture.games = Games(picture, kept)
+            cloud = Cloud(
+                kept, NSUbiquitousKeyValueStore.default, forget: { [weak picture] in picture?.games?.hear("anew", "") },
+                wake: { [weak picture] in picture?.wake() })
+        }
         let window = UIWindow(windowScene: scene)
         window.rootViewController = Controller(picture)
         window.makeKeyAndVisible()
@@ -35,6 +46,7 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     }
 
     func sceneDidEnterBackground(_ scene: UIScene) {
+        cloud?.send()
         picture?.isBehind = true
     }
 
@@ -58,7 +70,7 @@ private final class Controller: UIViewController {
 }
 
 /// Hands a text to the game.
-private func write(_ text: String) {
+func write(_ text: String) {
     let bytes = Array(text.utf8)
     game_text(bytes.count).update(from: bytes, count: bytes.count)
 }
