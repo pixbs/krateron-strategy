@@ -29,7 +29,7 @@ Once for each clone: `git config core.hooksPath .githooks`.
 - One milestone is one version and is called so: number, then name. One that raises only the last number is called by its number alone, such as `1.3.1`. Every issue stands in the version it ships with. "Later" is no version: an issue leaves it before work on it starts. `conventions` enforces it.
 - `main` carries the next version, in `Cargo.toml` only. `ci` is red when that version has a tag. The build number is the count of commits, nobody types it.
 - The middle number goes up for a milestone, and that version gets a name. The last one goes up for a mend of what is released, without a name. The first one only when the owner says so.
-- The owner picks the name and says when to release.
+- Each version has one lead, who takes it from the plan to published without asking: merges, forms and texts at the stores, builds for testers, the tag, the reviews. The owner picks the name, types passwords and codes and accepts terms, nobody else does.
 - A merge goes to https://main-krateron.hey-41c.workers.dev only. The live web, TestFlight, the closed test on Google Play and GitHub get a version together, from one tag: `release.yml`.
 - To release: all issues of the milestone closed, what is new in all languages in `scripts/stores/new.txt`, `main` green, then `git tag v1.2.0 origin/main` and `git push origin v1.2.0`. A published release and its tag cannot be changed any more. A run that got no Mac from GitHub starts again by itself, ten times at most: `again.yml`.
 - Android and iPhone always carry the same version and build number, else `release.yml` stops.
