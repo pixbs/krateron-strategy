@@ -26,6 +26,7 @@ cargo x words <language>              what is missing or wrong in a language, ea
 cargo x words                         one line for each language
 cargo x play [planet] [matches]       bots play a galaxy, a planet or all that are finished: is it fair?
 cargo x play free|skills [matches]    the same for free play, and for what its rivals learn
+cargo x play weeks [matches]          the same for the planets of the weeks
 THREADS=8 cargo x play ...            with more threads than 3
 cargo x tap <planet> [hard] <taps>    plays by hand from the terminal
 cargo x times                         milliseconds for each step of a picture

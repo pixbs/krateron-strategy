@@ -566,6 +566,7 @@ They cost little and find what is confusing, dead, too long or unfair. No bot pr
 | The good bot with the three skills of Tuff | every planet after Tuff: of the galaxies that give more one can be left out | wins 60 to 95 %, 60 % or more on those that open with their galaxy |
 | The good bot with the eight skills of the campaign | every planet, hard | wins 35 to 75 % |
 | The good bot | everywhere | 45 turns at most. `par` is the turn in which the fastest quarter of its wins ends, normal and hard. On The closed gate it never learns Rank 2: there `par` is a turn less than the lights need |
+| The good bot, `cargo x play weeks`, each planet of `weeks.txt`, 40 matches | the weekly planet | wins 60 % or more, 45 turns at most, and `par` as on the map |
 | The good bot, `cargo x play free`, 200 planets of each kind | free play | wins 60 % or more against sharp 1 and 2, 45 turns at most |
 | First picture | every planet | the own base and unit in it, tiles of 44 CSS pixels or more |
 

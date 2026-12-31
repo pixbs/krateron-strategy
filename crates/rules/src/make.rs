@@ -23,6 +23,17 @@ const TRIES: usize = 20;
 /// What can be learnt there. No draw hangs on it: a number stays the same planet.
 const SKILLS: &str = "rank2 rank3 panels crossing again drill harvest deep tower high";
 
+/// One planet for each week of three years: its number in free play, and its `par`.
+const WEEKS: &str = include_str!("../levels/weeks.txt");
+
+/// The planets of the weeks, each with its `par`. After the last week the first comes again.
+pub fn weeks() -> impl Iterator<Item = (Free, u32)> {
+    WEEKS.lines().filter(|line| !line.starts_with('#')).map(|line| {
+        let read = |(free, par): (&str, &str)| Some((Free::of(free.parse().ok()?)?, par.parse().ok()?));
+        line.split_once(' ').and_then(read).expect("a line is a number of free play and a `par`")
+    })
+}
+
 /// What the seven digits of a number say.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Free {
