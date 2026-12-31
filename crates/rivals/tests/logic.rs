@@ -88,3 +88,28 @@ fn no_rival_stands_on_its_own_base_or_tower() {
         }
     }
 }
+
+/// The heart: blue has a strip outside, red has rank 2 on each tile beside him but 29. Red can take nothing, and blue does
+/// not want 29.
+#[test]
+fn a_match_that_stands_still_ends() {
+    let mut state: State =
+        "planet 4\nsides red blue\nallow unit\nspread 0\ngoal land 72 turns 3\nturn 20 red\nsince 20
+        skills red rank2 panels drill\nskills blue rank2\nlearnt red rank2 panels drill
+        land 1-2 4-5 7-10 12-13 15-17 20-22 24-26 29 32 35-36 39-40 42 45-46 55 58 60-61 65 68
+        red 9 12-13 16-17 21 25-26 29 32 35-36 39-40 42 45-46 55
+        blue 1-2 4-5 7-8 10 15 20 22 24 58 60-61 65 68\nbase 2 39\nhigh 1 7 22
+        panels 9 12-13 16-17 21 25-26 32 36 40
+        red rank2 9 12-13 16-17 21 25 35 45 55\nblue rank2 58 68\nstore 39 6 12\nstore 2 3 5"
+            .parse()
+            .unwrap();
+    while state.winner.is_none() && state.turn < 40 {
+        assert_eq!(state.shut, state.turn == 29);
+        state = apply(&state, Command::End).unwrap().0;
+        let mut mind = Mind::new(&state, Rival { side: Side::Blue, hostility: 40, logic: Logic::Greedy }, 7);
+        while state.side == Side::Blue && state.winner.is_none() {
+            state = apply(&state, mind.choose(&state)).unwrap().0;
+        }
+    }
+    assert_eq!((state.winner, state.turn), (Some(Side::Blue), 30));
+}

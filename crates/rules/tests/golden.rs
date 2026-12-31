@@ -146,6 +146,7 @@ fn first(game: &Value) -> State {
         lost: [0; 4],
         earned: [0; 4],
         streak: [0; 4],
+        since: 0,
         shut: false,
         winner: None,
         random: Random(0),
@@ -273,6 +274,8 @@ fn games_and_refusals() {
             let mut wanted = state.clone();
             patch(&mut wanted, step);
             let (next, events) = apply(&state, command(text(&step["c"]))).expect(&place);
+            // The logs do not know it.
+            wanted.since = next.since;
             assert_eq!(next, wanted, "{place}");
             assert_eq!(next.to_string().parse(), Ok(wanted), "{place}: as text");
             check_legal(&next, step, &place);

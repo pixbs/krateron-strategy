@@ -270,6 +270,7 @@ fn arrive(state: &mut State, to: TileId, side: Side, events: &mut Vec<Event>) {
     let claims = before != Some(side);
     if claims {
         tile.side = Some(side);
+        state.since = state.turn + 1;
         events.push(Event::Claimed { at: to, side, before });
     }
     let built = matches!(cover, Cover::Panels | Cover::Drill | Cover::Tower | Cover::High);
