@@ -54,6 +54,7 @@ key.close: Закрити
 key.undo: Скасувати
 key.back: Назад
 key.map: Мапа
+key.give-up: Здатися
 key.go-on: Грати
 key.next-line: Далі
 key.next-planet: Наступна
@@ -493,6 +494,33 @@ map.win: Здобудь: {galaxy}
 map.win-of: Здобудь {needs} з {all}
 map.you-have: Маєш
 map.you-get: Приз
+
+# THE WEEKLY PLANET
+week.name: Планета тижня
+week.left days=one: Ще {days} день
+week.left days=few: Ще {days} дні
+week.left: Ще {days} днів
+week.best: Твій рекорд: {score}
+week.new: Одна планета для всіх
+week.a-day: Одна спроба на день.
+week.ends days=one: Кінець через {days} день.
+week.ends days=few: Кінець через {days} дні.
+week.ends: Кінець через {days} днів.
+week.next hours=one: Наступна спроба через {hours} годину.
+week.next hours=few: Наступна спроба через {hours} години.
+week.next: Наступна спроба через {hours} годин.
+week.open ago=0: Сьогоднішня спроба ще триває.
+week.open ago=1: Вчорашня спроба ще триває.
+week.open: Твоя остання спроба ще триває.
+week.give-up: Здатися?
+week.give-up-text: Це буде поразка. Наступна спроба завтра.
+week.give-up-text now=1: Це буде поразка. Наступну спробу можна почати відразу.
+week.lost: {planet}:|поразка
+week.best-of: Рекорд тижня
+week.again: Наступна спроба завтра.
+week.again now=1: Наступну спробу можна почати відразу.
+week.over: Тиждень скінчився посеред партії. Ця спроба не рахується.
+week.opens: Щонеділі нова, для всіх.
 
 # THE STORE. Coins buy another look for his own side: units, buildings, planet.
 key.store: Крамниця

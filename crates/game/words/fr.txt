@@ -71,6 +71,7 @@ key.close: Fermer
 key.undo: Annuler
 key.back: Retour
 key.map: Carte
+key.give-up: Renoncer
 key.go-on: Jouer
 key.next-line: Suite
 key.next-planet: Suivante
@@ -466,6 +467,30 @@ map.win: Gagne {galaxy}
 map.win-of: Gagnes-en {needs} sur {all}
 map.you-have: Tu as
 map.you-get: À gagner
+
+# THE WEEKLY PLANET
+week.name: Planète hebdo
+week.left days=one: Encore {days} jour
+week.left: Encore {days} jours
+week.best: Ton record : {score}
+week.new: La même planète pour tout le monde
+week.a-day: Un essai par jour.
+week.ends days=one: Fin dans {days} jour.
+week.ends: Fin dans {days} jours.
+week.next hours=one: Prochain essai dans {hours} heure.
+week.next: Prochain essai dans {hours} heures.
+week.open ago=0: L’essai d’aujourd’hui est encore en cours.
+week.open ago=1: L’essai d’hier est encore en cours.
+week.open: Ton dernier essai est encore en cours.
+week.give-up: Renoncer à cet essai ?
+week.give-up-text: Il compte comme perdu. Le prochain, c’est demain.
+week.give-up-text now=1: Il compte comme perdu. Le prochain peut commencer tout de suite.
+week.lost: {planet}|est perdue
+week.best-of: Record de la semaine
+week.again: Prochain essai demain.
+week.again now=1: Le prochain essai peut commencer tout de suite.
+week.over: La semaine s’est terminée en pleine partie. Cet essai ne compte pas.
+week.opens: Chaque dimanche, pour tous.
 
 # THE STORE. Coins buy another look for his own side: units, buildings, planet.
 key.store: Boutique

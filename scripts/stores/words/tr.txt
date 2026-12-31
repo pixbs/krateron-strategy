@@ -59,15 +59,15 @@ rivals3.text: Serbest oyunda üç rakibe karşı kazan
 sharp3.name: Çetin cevizler
 sharp3.text: Serbest oyunda Kurnazlık 3 ile kazan
 week1.name: Bu hafta
-week1.text: Haftanın gezegenini kazan
+week1.text: Haftalık gezegeni kazan
 week5.name: Müdavim
-week5.text: Haftanın gezegenini 5 ayrı haftada kazan
+week5.text: Haftalık gezegeni 5 ayrı haftada kazan
 
 board.score.name: Puan
 board.score.text: Bütün gezegenlerdeki en iyi puanların toplamı, normal ve zor
-board.week.name: Haftanın gezegeni
+board.week.name: Haftalık gezegen
 board.week.text: Bu haftaki en iyi denemen. Az tur ve az kayıp daha çok puan getirir
-challenge.week.name: Haftanın gezegeni
+challenge.week.name: Haftalık gezegen
 challenge.week.text: Hepinize aynı gezegen. Kim daha çok puan alacak?
-activity.week.name: Haftanın gezegeni
+activity.week.name: Haftalık gezegen
 activity.week.text: Herkese tek gezegen, pazara kadar

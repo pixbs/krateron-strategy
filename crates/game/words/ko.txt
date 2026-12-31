@@ -116,6 +116,7 @@ key.guide: 도움말
 # From the start.
 key.again: 처음부터
 key.map: 지도
+key.give-up: 포기
 key.motion: 화면 효과
 key.speed-1: 속도 1
 key.speed-2: 속도 2
@@ -401,6 +402,27 @@ map.win: {galaxy}에서 승리
 map.win-of: {all}곳 중 {needs}곳
 map.you-have: 받은 보상
 map.you-get: 보상
+
+# THE WEEKLY PLANET
+week.name: 이번 주의 별
+week.left: {days}일 남음
+week.best: 최고 점수: {score}
+week.new: 모두에게 같은 별
+week.a-day: 도전은 하루 한 번.
+week.ends: {days}일 뒤에 끝난다.
+week.next: 다음 도전은 {hours}시간 뒤.
+week.open ago=0: 오늘의 도전이 아직 안 끝났다.
+week.open ago=1: 어제의 도전이 아직 안 끝났다.
+week.open: 지난 도전이 아직 안 끝났다.
+week.give-up: 이 도전을 포기할까?
+week.give-up-text: 패배로 친다. 다음 도전은 내일.
+week.give-up-text now=1: 패배로 친다. 다음 도전은 바로 할 수 있다.
+week.lost: {planet},|패배
+week.best-of: 이번 주 최고 점수
+week.again: 다음 도전은 내일.
+week.again now=1: 다음 도전은 바로 할 수 있다.
+week.over: 끝나기 전에 주가 바뀌었다. 이 도전은 기록되지 않는다.
+week.opens: 일요일마다 새 별, 모두에게.
 
 # THE STORE. Coins buy another look for his own side: units, buildings, planet.
 key.store: 상점

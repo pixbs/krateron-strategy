@@ -187,6 +187,11 @@ extern "system" fn Java_co_dimm_krateron_Game_achieved(env: Env, _: Object) -> O
 }
 
 #[unsafe(no_mangle)]
+extern "system" fn Java_co_dimm_krateron_Game_week(_: Env, _: Object) {
+    crate::week();
+}
+
+#[unsafe(no_mangle)]
 extern "system" fn Java_co_dimm_krateron_Game_controls(env: Env, _: Object) -> Object {
     lend_text(env, crate::controls().into_bytes())
 }

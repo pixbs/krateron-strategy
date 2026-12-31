@@ -8,7 +8,9 @@ use kit::{Picture, Tone, motion, shape, text};
 use planet::Frame as Free;
 use planet::build::marks::Marks;
 use planet::build::world::Race;
-use rules::{Command, Cover, FREE, Figure, Goal, Level, Mood, Side, Skill, State, galaxies, planets};
+use rules::{
+    Command, Cover, FREE, Figure, Goal, Level, Mood, Side, Skill, State, WEEK, galaxies, planets, weekly,
+};
 
 use super::figure::{self, Turns};
 use super::hud::Zones;
@@ -17,14 +19,15 @@ use super::{line, sheet, skills};
 use crate::ball;
 use crate::free::scenery;
 use crate::match_::{EASIER, Match, PLAYER, Scenery, begin, find, played};
-use crate::place::{Frame, Go, Main, Place, Row, Shared, places};
+use crate::place::{Frame, Go, Joined, Main, Place, Row, Shared, make_room, places};
 use crate::save::Win;
 use crate::scenes::Scene;
 use crate::score::Score;
 use crate::sound::Sound;
 use crate::story::{self, Page};
+use crate::week;
 use crate::words::{self, word};
-use crate::{Control, Input, Key, Service, controls};
+use crate::{Control, Input, Key, Player, Service, controls};
 
 /// From the edges of the receipt to what is printed.
 const EDGE: i32 = 16;
@@ -65,6 +68,8 @@ enum Item {
     Other,
     Map,
     Title,
+    /// The leaderboard of the week.
+    Board(Service),
     /// The page of what the planet gives.
     Guide(Skill),
 }
@@ -186,6 +191,20 @@ pub(crate) fn flat(word: &str) -> &'static str {
         "high" => "high-tower",
         _ => "free",
     }
+}
+
+/// The rows of the score.
+fn counted(score: &Score, par: u32) -> [Line; 5] {
+    let Score { turns, units, bases, more } = *score;
+    let takes = |less: u32| if less > 0 { format!("-{less}") } else { "0".to_owned() };
+    let early = if more > 0 { format!("+{more}") } else { takes(turns.less) };
+    [
+        Line::Count(word!("end.turns-of", turns = turns.count, par = par), early),
+        Line::Count(word!("end.units-lost-of", units = units.count), takes(units.less)),
+        Line::Count(word!("end.bases-lost-of", bases = bases.count), takes(bases.less)),
+        Line::Rule,
+        Line::Score(score.points()),
+    ]
 }
 
 /// What would have given more: the row that took most.
@@ -474,6 +493,9 @@ impl Ending {
         let game = shared.save.playing.as_ref()?;
         let (winner, hard) = (game.winner()?, game.is_hard());
         let level = find(&shared.levels, game.level())?.clone();
+        if game.is_try() {
+            return Self::tried(&level, winner, shared);
+        }
         if winner != PLAYER {
             shared.output.sounds.push(Sound::Loss);
             return Some(Self::lost(&level, game, winner));
@@ -501,6 +523,46 @@ impl Ending {
         Some(new)
     }
 
+    /// The end of a try on the weekly planet. It leaves the save, won or not.
+    fn tried(level: &Level, winner: Side, shared: &mut Shared) -> Option<Self> {
+        let game = shared.save.playing.as_ref()?;
+        let (state, why) = (game.state().clone(), lesson(game, winner).0);
+        let tried = shared.end_try()?;
+        shared.output.sounds.push(if tried.score.is_some() { Sound::Win } else { Sound::Loss });
+        let mut new = Self::new(level, winner, state);
+        match (&tried.score, level.par) {
+            (Some(score), Some(par)) => new.lines.extend(counted(score, par)),
+            _ => {
+                let name = story::name(level);
+                new.lines = vec![
+                    Line::Name(word!("week.lost", planet = name)),
+                    Line::thing("", "", &why),
+                    Line::Rule,
+                    Line::Score(0),
+                ];
+            }
+        }
+        if let Some(best) = tried.best {
+            if tried.score.is_some() {
+                new.lines.push(Line::Thing {
+                    sign: "week",
+                    name: word!("week.best-of").into(),
+                    number: best.to_string(),
+                    words: String::new(),
+                    page: None,
+                });
+            }
+            let now = u32::from(shared.save.can_try(shared.now));
+            new.lines.push(Line::thing("again", "", &word!("week.again", now = now)));
+            let board = shared.joined().filter(|(_, joined)| *joined != Joined::Other);
+            new.items.extend(board.map(|(service, _)| Item::Board(service)));
+        } else {
+            new.lines.push(Line::thing("", "", word!("week.over")));
+        }
+        new.items.push(Item::Map);
+        Some(new)
+    }
+
     fn won(level: &Level, state: State, win: Win, hard: bool, brought: Brought) -> Self {
         let level = played(level, hard);
         let mut items = vec![Item::Again];
@@ -522,14 +584,7 @@ impl Ending {
             new.lines.extend(rows.map(|(what, row)| Line::Count(what.into(), row.count.to_string())));
             return new;
         };
-        let less = |less: u32| if less > 0 { format!("-{less}") } else { "0".to_owned() };
-        new.lines.extend([
-            Line::Count(word!("end.turns-of", turns = turns.count, par = par), less(turns.less)),
-            Line::Count(word!("end.units-lost-of", units = units.count), less(units.less)),
-            Line::Count(word!("end.bases-lost-of", bases = bases.count), less(bases.less)),
-            Line::Rule,
-            Line::Score(win.score.points()),
-        ]);
+        new.lines.extend(counted(&win.score, par));
         if win.coins > 0 {
             new.lines.push(Line::Thing {
                 sign: "coin-flat",
@@ -548,6 +603,9 @@ impl Ending {
                 page: word.parse().ok(),
             });
         }
+        if win.gives == Some("free") {
+            new.lines.push(Line::thing("week", word!("week.name"), word!("week.opens")));
+        }
         match &brought.opens[..] {
             [] => {}
             [one] => new.lines.push(Line::thing("galaxy", &word!("end.opens", galaxy = *one), "")),
@@ -560,7 +618,9 @@ impl Ending {
                 ));
             }
         }
-        new.lines.extend(more(&win.score, par).map(|words| Line::thing("again", "", &words)));
+        // The receipt that opens free play is full without it.
+        let tip = more(&win.score, par).filter(|_| win.gives != Some("free"));
+        new.lines.extend(tip.map(|words| Line::thing("again", "", &words)));
         new
     }
 
@@ -582,6 +642,18 @@ impl Ending {
     }
 
     fn keys(&self, zones: &Zones) -> Vec<[i32; 4]> {
+        if let [Item::Board(_), _] = self.items[..] {
+            // It stands at the right of the star, as on the screen of the week.
+            let mut main = places(zones, Main::Outside(3), Row::None, &Told::default()).main;
+            main.remove(0);
+            if let [board, star] = &mut main[..]
+                && zones.upright
+            {
+                let words = [Item::Map, self.items[0]].map(|item| item.look().1);
+                make_room((star, &words[0]), &mut [(board, &words[1])], zones.width);
+            }
+            return main;
+        }
         places(zones, Main::Outside(self.items.len() as i32), Row::None, &Told::default()).main
     }
 
@@ -652,7 +724,7 @@ impl Ending {
         let radius = beside(GAP).max(beside(TIGHT).min(good)).clamp(good.min(58), zones.width * 4 / 10);
         // A long name takes some of the planet, not of the air around it.
         let small = !zones.low() && lay(LEAST).high > all - 2 * air(radius);
-        let radius = if small { beside(LEAST).clamp(40, radius) } else { radius };
+        let radius = if small { beside(LEAST).clamp(32, radius) } else { radius };
         let most = all - 2 * air(radius);
         let paper = fits(TIGHT..=LOOSE, most);
         // Little to print: it stays short, and the planet comes down to it. In a very low window it goes over its foot.
@@ -910,7 +982,8 @@ impl Ending {
                 return self.tap(shared, self.over.unwrap_or(last));
             }
             Input::Key(Key::Back) => {
-                return if self.won { Ended::Go(Go::Map) } else { Ended::Pause };
+                // After a try there is no match to come back to.
+                return if self.won || self.level >= WEEK { Ended::Go(Go::Map) } else { Ended::Pause };
             }
             _ => return Ended::Past,
         }
@@ -922,6 +995,10 @@ impl Ending {
         let begun = match item {
             Item::Map => false,
             Item::Title => return Ended::Go(Go::Title),
+            Item::Board(_) => {
+                shared.open("leaderboard-week");
+                return Ended::Held;
+            }
             Item::Guide(skill) => return Ended::Go(Go::Guide(Some(skill))),
             Item::Other => {
                 let next = rules::Free::of(self.level);
@@ -978,6 +1055,7 @@ impl Item {
             Item::Title => ("play", word!("key.title")),
             Item::Other => ("next", word!("key.next-planet")),
             Item::Map => ("map", word!("key.map")),
+            Item::Board(service) => (service.board(), word!("key.leaderboards")),
             Item::Guide(_) => ("guide", word!("key.guide")),
         };
         (sign, word.into())
@@ -1032,7 +1110,17 @@ fn detunata(hard: bool, coins: u32, gives: Option<&'static str>, opens: Vec<&'st
     let good = Level { par: Some(9), ..level.clone() };
     let score = Score::new(good.par, 11, 2, 0);
     // What Blue gets when nobody stops him, in the other colour.
-    let mut state = idle(level).state().clone();
+    let state = swapped(idle(level).state());
+    // As the hard one says it: it has no harder one.
+    let good = Level { hard: good.hard.filter(|_| !hard), says: Vec::new(), ..good };
+    let brought =
+        Brought { coins: [9, 46], opens, tells: gives.is_some(), coin: !hard, ..Brought::default() };
+    Ending::won(&good, state, Win { score, coins, gives }, hard, brought)
+}
+
+/// What Blue has is the player's, and the other way round.
+fn swapped(state: &State) -> State {
+    let mut state = state.clone();
     for tile in &mut state.tiles {
         let sides = [tile.side.as_mut(), tile.unit.as_mut().map(|unit| &mut unit.side)];
         sides
@@ -1040,11 +1128,7 @@ fn detunata(hard: bool, coins: u32, gives: Option<&'static str>, opens: Vec<&'st
             .flatten()
             .for_each(|side| *side = if *side == PLAYER { Side::Blue } else { PLAYER });
     }
-    // As the hard one says it: it has no harder one.
-    let good = Level { hard: good.hard.filter(|_| !hard), says: Vec::new(), ..good };
-    let brought =
-        Brought { coins: [9, 46], opens, tells: gives.is_some(), coin: !hard, ..Brought::default() };
-    Ending::won(&good, state, Win { score, coins, gives }, hard, brought)
+    state
 }
 
 /// With these lines before it.
@@ -1084,7 +1168,45 @@ fn lost(id: u32) -> Ending {
     Ending::lost(level, &game, game.winner().unwrap_or(Side::Blue))
 }
 
+/// A try on the weekly planet that ends so much later than it began, won or not.
+fn tried(is_won: bool, later: f64) -> Ending {
+    let mut shared = Shared::new(None);
+    shared.now = week::SHOWN + later;
+    (shared.service, shared.save.settings.service) = (Some((Service::GameCenter, Player::Own)), Some(true));
+    shared.save.parts.insert("free");
+    shared.save.begin_try(week::SHOWN);
+    let mut level = weekly(week::week(week::SHOWN));
+    let mut game = idle(&level);
+    if is_won {
+        shared.save.weeks.insert(week::week(week::SHOWN), 118);
+        level.first = swapped(game.state());
+        (level.first.winner, level.first.lost[PLAYER as usize]) = (Some(PLAYER), 1);
+        game = Match::start(&level);
+        game.set_turns(level.par.unwrap_or(0) - 2);
+    }
+    let winner = game.winner().expect("it has ended");
+    shared.save.playing = Some(game);
+    Ending::tried(&level, winner, &mut shared).expect("a try has ended")
+}
+
 pub(crate) const SCENES: &[Scene] = &[
+    ("week-won", || Shown::scene(|| tried(true, 0.))),
+    ("week-lost", || Shown::scene(|| tried(false, 0.))),
+    ("week-over", || Shown::scene(|| tried(true, 7. * 86_400.))),
+    ("week-opens", || {
+        Shown::scene(|| {
+            let mut shared = Shared::new(None);
+            for planet in &planets()[..6] {
+                shared.save.best.insert(planet.id, 90);
+            }
+            let mut level = find(planets(), 49).expect("a planet of the map").clone();
+            (level.first.winner, level.first.lost[PLAYER as usize]) = (Some(PLAYER), 3);
+            let mut game = Match::start(&level);
+            game.set_turns(14);
+            shared.save.playing = Some(game);
+            Ending { says: Vec::new(), ..Ending::of(&mut shared).expect("it is won") }
+        })
+    }),
     ("win", || Shown::scene(|| detunata(false, 1, Some("tower"), Vec::new()))),
     ("win-all", || {
         Shown::scene(|| {
@@ -1433,6 +1555,11 @@ mod tests {
                 let [_, y, radius] = paper.planet;
                 let air = paper.low - paper.high - y - radius;
                 assert!(air >= ROOM, "{}: {air}", level.id);
+            }
+        }
+        for (is_won, later) in [(true, 0.), (false, 0.), (true, 7. * 86_400.)] {
+            for screen in [PHONE, WINDOW, screen(585, 745), screen(390, 560)] {
+                is_whole(&tried(is_won, later), &Zones::new(&screen));
             }
         }
     }

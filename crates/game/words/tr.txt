@@ -52,6 +52,7 @@ key.close: Kapat
 key.undo: Geri al
 key.back: Geri
 key.map: Harita
+key.give-up: Pes et
 key.go-on: Oyna
 key.next-line: Devam
 key.next-planet: Sonraki
@@ -387,6 +388,30 @@ map.win: Önce {galaxy}
 map.win-of: {needs}/{all} kazan
 map.you-have: Sende
 map.you-get: Ödül
+
+# THE WEEKLY PLANET
+week.name: Haftalık gezegen
+week.left days=one: {days} gün kaldı
+week.left: {days} gün kaldı
+week.best: Rekorun: {score}
+week.new: Herkese aynı gezegen
+week.a-day: Günde tek deneme.
+week.ends days=one: {days} gün sonra bitiyor.
+week.ends: {days} gün sonra bitiyor.
+week.next hours=one: Yeni deneme {hours} saat sonra.
+week.next: Yeni deneme {hours} saat sonra.
+week.open ago=0: Bugünkü denemen hâlâ sürüyor.
+week.open ago=1: Dünkü denemen hâlâ sürüyor.
+week.open: Son denemen hâlâ sürüyor.
+week.give-up: Pes ediyor musun?
+week.give-up-text: Yenilgi sayılır. Yeni deneme yarın.
+week.give-up-text now=1: Yenilgi sayılır. Yenisi hemen başlayabilir.
+week.lost: {planet}|kaybedildi
+week.best-of: Haftanın rekoru
+week.again: Yeni deneme yarın.
+week.again now=1: Yeni deneme hemen başlayabilir.
+week.over: Haftası sen bitirmeden doldu. Bu deneme sayılmaz.
+week.opens: Her pazar yeni, herkese aynı.
 
 # THE STORE. Coins buy another look for his own side: units, buildings, planet.
 key.store: Mağaza

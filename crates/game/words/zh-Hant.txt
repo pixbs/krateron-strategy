@@ -110,6 +110,7 @@ key.language: 語言
 key.guide: 說明
 key.again: 重來
 key.map: 地圖
+key.give-up: 放棄
 key.motion: 動畫
 key.speed-1: 速度1
 key.speed-2: 速度2
@@ -388,6 +389,27 @@ map.win: 攻下{galaxy}
 map.win-of: {all}個中攻下{needs}個
 map.you-have: 已獲得
 map.you-get: 獎勵
+
+# THE WEEKLY PLANET
+week.name: 每週星球
+week.left: 還剩{days}天
+week.best: 你的最高分：{score}
+week.new: 大家同玩一顆星球
+week.a-day: 每天一次機會。
+week.ends: {days}天後結束。
+week.next: {hours}小時後可再試一次。
+week.open ago=0: 今天的這局還沒打完。
+week.open ago=1: 昨天的那局還沒打完。
+week.open: 上一局還沒打完。
+week.give-up: 放棄這一局？
+week.give-up-text: 算你輸。明天可以再試一次。
+week.give-up-text now=1: 算你輸。現在就可以再試一次。
+week.lost: {planet}|沒攻下來
+week.best-of: 本週最高分
+week.again: 明天可以再試一次。
+week.again now=1: 現在就可以再試一次。
+week.over: 還沒打完，這一週就過去了。這局不算數。
+week.opens: 每個星期日換新，大家同玩。
 
 # THE STORE. Coins buy another look for his own side: units, buildings, planet.
 key.store: 商店

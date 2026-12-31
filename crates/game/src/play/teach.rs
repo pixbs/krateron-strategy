@@ -3,7 +3,7 @@
 use std::collections::BTreeSet;
 
 use rules::{
-    Command, Cover, DRILL_EATS, Event, Free, Goal, Level, Purchase, Side, Skill, State, Store, TileId,
+    Command, Cover, DRILL_EATS, Event, FREE, Goal, Level, Purchase, Side, Skill, State, Store, TileId,
     campaign, galaxies, neighbours, planets,
 };
 
@@ -290,7 +290,7 @@ impl Teach {
     pub fn has_lessons(shared: &Shared) -> bool {
         let level = shared.save.playing.as_ref().map(Match::level);
         level.is_some_and(|id| {
-            Free::of(id).is_some() || find(&shared.levels, id).is_some_and(|level| level.hard.is_some())
+            id >= FREE || find(&shared.levels, id).is_some_and(|level| level.hard.is_some())
         })
     }
 

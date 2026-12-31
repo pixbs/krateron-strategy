@@ -58,7 +58,7 @@ fn words(page: usize) -> (&'static str, &'static str) {
 
 /// The pages whose thing was met, and those of the skills that were found. Those of the first planet are always there.
 pub(crate) fn met(save: &Save) -> Vec<usize> {
-    let playing = save.playing.as_ref().map(|game| game.level());
+    let playing = save.left().map(|game| game.level());
     let was_on = |id: &u32| {
         *id == PAGES[0][0]
             || playing == Some(*id)

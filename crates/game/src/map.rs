@@ -4,13 +4,13 @@ use kit::plate::{self, FREE, Told};
 use kit::sprite::{Paint, Sheet, Sprite};
 use kit::{Picture, Tone, column, key, motion, shape, text};
 use planet::build::world::Look;
-use rules::{Cover, Galaxy, Level, Skill, State, Tile, TileId, galaxies, neighbours, planets};
+use rules::{Cover, Galaxy, Level, Skill, State, Tile, TileId, galaxies, neighbours, planets, weekly};
 
 use crate::ball::{self, Ball, Spot};
 use crate::free::{Finger, FreePlay, NEARER, eased, inside, nearer, scenery};
-use crate::match_::{PLAYER, Scenery, played};
+use crate::match_::{Match, PLAYER, Scenery, played};
 use crate::near::{self, Near, PUSH};
-use crate::place::{Frame, Go, Main, Place, Row, Shared, places};
+use crate::place::{Frame, Go, Joined, Main, Place, Row, Shared, make_room, places};
 use crate::play::ending::{Gift, gift};
 use crate::play::hud::Zones;
 use crate::play::pause::{Pause, Paused};
@@ -21,6 +21,7 @@ use crate::score::WARES;
 use crate::settings;
 use crate::space::{self, At, Camera, Flight, Space, Sun, of, within};
 use crate::story;
+use crate::week;
 use crate::words::{self, word};
 use crate::{Control, Input, Key, Player, Service, Sound};
 
@@ -52,6 +53,12 @@ enum Item {
     In,
     /// The sun of free play.
     Free,
+    /// That of the weekly planet.
+    Week,
+    /// Its leaderboard.
+    Board,
+    /// The try that is open is given up.
+    GiveUp,
     Hard,
     Play,
     /// The plate of what a planet gives: to its page in the guide.
@@ -101,6 +108,11 @@ pub(crate) struct Map {
     /// How each closed galaxy can be opened, and free play.
     gates: Vec<Option<String>>,
     free_gate: Option<String>,
+    /// How the weekly planet stands, as it opens with free play, and the try that is open.
+    week: week::Stands,
+    trial: Option<(State, Scenery)>,
+    /// What `Shared::joined` says.
+    joined: Option<(Service, Joined)>,
     /// The screen of free play as it opens: the flight ends on its planet.
     free: FreePlay,
     /// Where one stands, or will stand after the flights.
@@ -165,7 +177,7 @@ fn first(id: u32) -> String {
 fn next(shared: &Shared) -> usize {
     let save = &shared.save;
     let place = |id: u32| planets().iter().position(|planet| planet.id == id);
-    if let Some(left) = save.playing.as_ref().and_then(|game| place(game.level())) {
+    if let Some(left) = save.left().and_then(|game| place(game.level())) {
         return left;
     }
     let opened: Vec<usize> = save.opened.iter().filter_map(|id| place(*id)).collect();
@@ -341,6 +353,9 @@ impl Map {
             coins: save.purse(),
             look: save.look,
             free_gate: (!save.given().contains(&"free")).then(|| first(planets()[gives_free()].id)),
+            week: save.week(shared.now),
+            trial: save.trial().map(|game| (game.state().clone(), game.scenery())),
+            joined: shared.joined(),
             free: FreePlay::new(shared),
             at: At::Sun(of(next)),
             flight: None,
@@ -369,9 +384,21 @@ impl Map {
             let from = new.space(&Zones::new(&shared.screen)).stand(from, 0.);
             (new.hand, new.flight) = (last, Some(Flight { from, to, ms: 0., over: false }));
             // The match is left as it is: it was day there.
-            new.dusk = save.playing.is_some().then_some(0.);
+            new.dusk = save.left().is_some().then_some(0.);
         }
         new
+    }
+
+    /// The weekly planet is near. As long as it is closed all galaxies, and how it opens.
+    pub fn week(shared: &Shared) -> Self {
+        let new = Self { flight: None, dusk: None, ..Self::new(shared) };
+        if let Some(gate) = &new.free_gate {
+            let told = Some([word!("week.name").into(), gate.clone()]);
+            return Self { at: At::Galaxies, over: Some(Item::Week), told, ..new };
+        }
+        // The try is left as it is: it was day there.
+        let is_left = shared.save.playing.as_ref().is_some_and(Match::is_try);
+        Self { at: At::Week, dusk: is_left.then_some(0.), ..new }
     }
 
     /// The planet that comes next is near.
@@ -422,6 +449,17 @@ impl Map {
         let mut keys = Vec::new();
         match self.at {
             At::Free => {}
+            At::Week => {
+                keys.push((Item::Out, "back", word!("key.back"), 0));
+                if self.week.open.is_some() {
+                    keys.push((Item::GiveUp, "close", word!("key.give-up"), 1));
+                } else if let Some((service, _)) = self.joined {
+                    keys.push((Item::Board, service.board(), word!("key.leaderboards"), 1));
+                }
+                if self.week.next.is_none() {
+                    keys.push((Item::Play, "", word!("key.play"), STAR));
+                }
+            }
             At::Galaxies => {
                 if self.gates[self.galaxy].is_none() {
                     keys.push((Item::In, "", story::galaxy(&galaxies()[self.galaxy]), STAR));
@@ -446,10 +484,15 @@ impl Map {
         keys
     }
 
+    /// With somebody else signed in the leaderboard is not opened.
+    fn is_on(&self, item: Item) -> bool {
+        item != Item::Board || self.joined.is_none_or(|(_, joined)| joined != Joined::Other)
+    }
+
     /// The plate with the name of the place. A planet has one as long as it is closed.
     fn plate(&self, zones: &Zones) -> Option<[i32; 4]> {
-        let near = matches!(self.at, At::Planet(_));
-        if near && self.is_open(self.hand) {
+        let near = self.is_near();
+        if self.at == At::Week || near && self.is_open(self.hand) {
             return None;
         }
         let [name, words] = self.about();
@@ -522,6 +565,47 @@ impl Map {
             self.worlds.iter_mut().for_each(|world| world.scenery = world.scenery.with(save.look));
             self.near.forget();
         }
+        let week = save.week(shared.now);
+        if (week.week, week.open.is_some()) != (self.week.week, self.week.open.is_some()) {
+            // Another planet, or the open try has ended.
+            self.trial = None;
+            self.near.forget();
+        }
+        self.week = week;
+        self.joined = shared.joined();
+    }
+
+    /// Whether a planet is near, one of the map or that of the week.
+    fn is_near(&self) -> bool {
+        matches!(self.at, At::Planet(_) | At::Week)
+    }
+
+    /// The weekly planet as the open try has it, else as it begins.
+    fn stage_week(&self) -> Stage {
+        if let Some((state, scenery)) = &self.trial {
+            return Stage::of(state, *scenery);
+        }
+        let level = weekly(self.week.week);
+        Stage::of(&level.first, self.free.scenery(&level))
+    }
+
+    /// The places of its own keys. Those beside the weekly planet make room for longer words.
+    fn seats(&self, zones: &Zones) -> [[i32; 4]; 3] {
+        let mut seats = seats(zones);
+        if self.at != At::Week {
+            return seats;
+        }
+        let keys = self.keys();
+        let word = |seat: usize| keys.iter().find(|key| key.3 == seat).map_or("", |key| key.2);
+        if zones.upright {
+            let [left, right, star] = &mut seats;
+            make_room((star, word(STAR)), &mut [(left, word(0)), (right, word(1))], zones.width);
+        } else {
+            // Lying the second one stands above the first: a second row of its word needs room between them.
+            let rows = 1 + text::whole(word(1), key::ALONE).1.map_or(0, |_| 1);
+            seats[1][1] -= (rows - 1) * (ROW - 4);
+        }
+        seats
     }
 
     fn camera(&self, space: &Space) -> Camera {
@@ -534,7 +618,7 @@ impl Map {
     /// Where a finger hits it.
     fn place(&self, item: Item, zones: &Zones) -> [i32; 4] {
         match item {
-            Item::Galaxy(_) | Item::Planet(_) | Item::Free => {
+            Item::Galaxy(_) | Item::Planet(_) | Item::Free | Item::Week => {
                 let space = self.space(zones);
                 self.around(item, &space, &space.stand(self.at, self.time))
             }
@@ -544,7 +628,7 @@ impl Map {
             _ => {
                 let keys = self.keys();
                 let key = keys.iter().find(|(key, ..)| *key == item);
-                key.map_or([0; 4], |(.., seat)| seats(zones)[*seat])
+                key.map_or([0; 4], |(.., seat)| self.seats(zones)[*seat])
             }
         }
     }
@@ -555,6 +639,7 @@ impl Map {
             Item::Planet(planet) => (space.planet(planet, self.time), space.size(planet) as i32 + 2),
             Item::Galaxy(galaxy) => (space.sun(galaxy), 14),
             Item::Free => (space.free, 14),
+            Item::Week => (space.week, 14),
             _ => return [0; 4],
         };
         let [x, y] = space.seen(camera, at);
@@ -587,9 +672,9 @@ impl Map {
     /// The suns or planets that can be tapped.
     fn things(&self) -> Box<dyn Iterator<Item = Item>> {
         match self.at {
-            At::Galaxies => Box::new((0..galaxies().len()).map(Item::Galaxy).chain([Item::Free])),
+            At::Galaxies => Box::new((0..galaxies().len()).map(Item::Galaxy).chain([Item::Free, Item::Week])),
             At::Sun(galaxy) => Box::new(within(galaxy).map(Item::Planet)),
-            At::Planet(_) | At::Free => Box::new(std::iter::empty()),
+            At::Planet(_) | At::Free | At::Week => Box::new(std::iter::empty()),
         }
     }
 
@@ -614,11 +699,11 @@ impl Map {
             self.hand = planet;
             self.near.comes(self.spin(planet).to_degrees());
         }
-        if to == At::Free {
+        if matches!(to, At::Free | At::Week) {
             self.near.comes(0.);
         }
         self.galaxy = match to {
-            At::Galaxies | At::Free => self.galaxy,
+            At::Galaxies | At::Free | At::Week => self.galaxy,
             At::Sun(galaxy) => galaxy,
             At::Planet(planet) => of(planet),
         };
@@ -668,15 +753,24 @@ impl Map {
                 self.go = Some(Go::Guide(self.page()));
                 Sound::Tap
             }
-            Item::Free => {
+            Item::Free | Item::Week => {
                 if let Some(gate) = &self.free_gate {
-                    self.told = Some([word!("key.free").into(), gate.clone()]);
+                    self.told = Some([own(item).into(), gate.clone()]);
                     self.shaken = Some((item, 0.));
                     Sound::No
                 } else {
-                    self.fly(At::Free, zones);
+                    self.fly(if item == Item::Free { At::Free } else { At::Week }, zones);
                     Sound::Choose
                 }
+            }
+            Item::Board if !self.is_on(item) => Sound::No,
+            Item::Board => {
+                shared.open("leaderboard-week");
+                Sound::Tap
+            }
+            Item::GiveUp => {
+                self.go = Some(Go::GiveUp);
+                Sound::Tap
             }
             Item::Hard | Item::Play => {
                 self.flight = None;
@@ -690,11 +784,15 @@ impl Map {
 
     /// Into a match on the planet that is near.
     fn play(&mut self, hard: bool, shared: &Shared) {
+        if self.at == At::Week {
+            self.leaves = Some(Leaves { go: Go::Try, stage: self.stage_week(), ms: 0. });
+            return;
+        }
         let level = self.worlds[self.hand].level;
-        let left =
-            shared.save.playing.as_ref().filter(|game| {
-                game.level() == level.id && game.winner().is_none() && (!hard || game.is_hard())
-            });
+        let left = shared
+            .save
+            .left()
+            .filter(|game| game.level() == level.id && game.winner().is_none() && (!hard || game.is_hard()));
         let (go, state, scenery) = match left {
             Some(game) => (Go::Left, game.state(), game.scenery()),
             None => {
@@ -712,7 +810,7 @@ impl Map {
             _ => 0,
         };
         match key {
-            _ if step != 0 && matches!(self.at, At::Planet(_)) => {
+            _ if step != 0 && self.is_near() => {
                 self.near.push(match key {
                     Key::Left => [-PUSH, 0.],
                     Key::Right => [PUSH, 0.],
@@ -724,7 +822,7 @@ impl Map {
             _ if step != 0 => {
                 let things: Vec<Item> = self.things().collect();
                 let now = self.mark().map_or(Item::Galaxy(self.galaxy), Item::Planet);
-                let now = self.over.filter(|over| *over == Item::Free).unwrap_or(now);
+                let now = self.over.filter(|over| matches!(over, Item::Free | Item::Week)).unwrap_or(now);
                 let now = things.iter().position(|item| *item == now);
                 let count = things.len() as i32;
                 let to = now.map_or(if step > 0 { 0 } else { count - 1 }, |now| now as i32 + step);
@@ -736,8 +834,8 @@ impl Map {
                     let name = story::galaxy(&galaxies()[galaxy]);
                     self.told = self.gates[galaxy].as_ref().map(|gate| [name.into(), gate.clone()]);
                 }
-                if to == Item::Free {
-                    self.told = self.free_gate.as_ref().map(|gate| [word!("key.free").into(), gate.clone()]);
+                if matches!(to, Item::Free | Item::Week) {
+                    self.told = self.free_gate.as_ref().map(|gate| [own(to).into(), gate.clone()]);
                 }
                 shared.output.sounds.push(Sound::Choose);
             }
@@ -783,7 +881,7 @@ impl Map {
                 self.flight = (flight.to != to).then_some(Flight { from, to, ms: 0., over: true });
             }
         }
-        if matches!(self.at, At::Planet(_)) {
+        if self.is_near() {
             self.near.step(ms / 1000., radius, false);
         }
         self.rest -= ms / 1000.;
@@ -917,33 +1015,49 @@ impl Map {
     /// The names below all suns, and how each one opens.
     fn galaxy_labels(&self, space: &Space, camera: &Camera) -> Vec<(Item, Label)> {
         let [bright, quiet] = NIGHT;
-        // Behind the galaxies free play.
-        let free = galaxies().len();
-        let sun = |i: usize| space.seen(camera, if i == free { space.free } else { space.sun(i) });
-        let is_free_chosen = self.over == Some(Item::Free);
-        let free_label = |room: i32, above: bool| {
+        // Behind the galaxies free play and the weekly planet.
+        let [free, week] = [0, 1].map(|i| galaxies().len() + i);
+        let sun = |i: usize| {
+            let at = match i {
+                _ if i == free => space.free,
+                _ if i == week => space.week,
+                _ => space.sun(i),
+            };
+            space.seen(camera, at)
+        };
+        let item = |i: usize| match i {
+            _ if i == free => Item::Free,
+            _ if i == week => Item::Week,
+            _ => Item::Galaxy(i),
+        };
+        let is_own_chosen = matches!(self.over, Some(Item::Free | Item::Week));
+        let own_label = |i: usize, room: i32, above: bool| {
             let galaxy = story::galaxy(&galaxies()[of(gives_free())]);
-            let gate = self.free_gate.as_ref().map(|_| word!("map.win", galaxy = galaxy));
+            let says = match &self.free_gate {
+                Some(_) => Some(word!("map.win", galaxy = galaxy)),
+                None => (i == week).then(|| word!("week.left", days = self.week.days)),
+            };
             let rows = |words: &str, room: i32, tone: Tone| {
                 let (first, second) = text::broken(words, room, false);
                 [Some(first), second].into_iter().flatten().map(|row| (row.to_owned(), tone)).collect()
             };
-            // Closed it needs two rows for how it opens: its name has two only where nothing else is left.
+            // What it says needs two rows: its name has two only where nothing else is left.
             let (whole, room) = match room {
                 NARROW => (NARROW, LEAST),
-                _ if gate.is_some() => (i32::MAX, room),
+                _ if says.is_some() => (i32::MAX, room),
                 _ => (room, room),
             };
-            let name: Vec<_> = rows(word!("key.free"), whole, if is_free_chosen { bright } else { quiet });
-            let gate = gate.map_or(Vec::new(), |gate| rows(&gate, room, quiet));
-            let rows = [name, gate].concat();
+            let tone = if self.over == Some(item(i)) { bright } else { quiet };
+            let name: Vec<_> = rows(own(item(i)), whole, tone);
+            let says = says.map_or(Vec::new(), |says| rows(&says, room, quiet));
+            let rows = [name, says].concat();
             let step = if rows.len() > 2 { ROW - 2 } else { ROW };
             let far = (space.orbit(gives_free())[1] * camera.zoom) as i32 + 8;
-            Label::close(step, rows, sun(free), far.max(12), above, space.window)
+            Label::close(step, rows, sun(i), far.max(12), above, space.window)
         };
         let label = |galaxy: usize, room: i32, above: bool| {
-            if galaxy == free {
-                return free_label(room, above);
+            if galaxy >= free {
+                return own_label(galaxy, room, above);
             }
             let one = &galaxies()[galaxy];
             let won = within(galaxy).filter(|planet| self.worlds[*planet].stands >= Stands::Won).count();
@@ -955,7 +1069,7 @@ impl Map {
                 }
                 (_, before) => word!("map.win-of", needs = one.needs, all = before.len()),
             };
-            let tone = if galaxy == self.galaxy && !is_free_chosen { bright } else { quiet };
+            let tone = if galaxy == self.galaxy && !is_own_chosen { bright } else { quiet };
             let (first, second) = text::broken(&says, room, false);
             let says = [Some(first), second].into_iter().flatten().map(|says| (says.to_owned(), quiet));
             let rows = [(story::galaxy(one).to_owned(), tone)].into_iter().chain(says).collect();
@@ -964,7 +1078,7 @@ impl Map {
             let step = if second.is_some() { ROW - 2 } else { ROW };
             Label::close(step, rows, sun(galaxy), far.max(12), above, space.window)
         };
-        let all = 0..free + 1;
+        let all = 0..week + 1;
         // In a low window free play and Tuff stand close beside each other.
         let low = space.is_upright() && space.name > NARROW;
         let room = |i: usize| if i == free && low { LEAST } else { SAYS };
@@ -975,7 +1089,7 @@ impl Map {
         for galaxy in all.clone().chain(all.clone()) {
             let is_free = |labels: &[Label], one: &Label| {
                 let suns = all.clone().filter(|other| *other != galaxy).map(sun);
-                let suns = suns.chain([space.seen(camera, space.week)]).map(|[x, y]| [x - 9, y - 10, 19, 21]);
+                let suns = suns.map(|[x, y]| [x - 9, y - 10, 19, 21]);
                 let names = labels.iter().enumerate().filter(|(other, _)| *other != galaxy);
                 let mut taken = suns.chain(names.map(|(_, other)| other.place));
                 let ([x, y, wide, high], [left, top, width, _]) = (one.place, space.window);
@@ -988,7 +1102,7 @@ impl Map {
                     one.place[0] = (one.place[0] + by).max(2);
                     one
                 };
-                let rooms = if galaxy == free { &[LEAST, NARROW, SAYS][..] } else { &[SAYS, NARROW] };
+                let rooms = if galaxy >= free { &[LEAST, NARROW, SAYS][..] } else { &[SAYS, NARROW] };
                 let others = rooms.iter().flat_map(|&room| {
                     [0, -6, 6, -12, 12, -18, 18]
                         .map(|by| (room, false, by))
@@ -1001,14 +1115,13 @@ impl Map {
                 }
             }
         }
-        let item = |i: usize| if i == free { Item::Free } else { Item::Galaxy(i) };
         labels.into_iter().enumerate().map(|(i, label)| (item(i), label)).collect()
     }
 
     /// The names beside a sun, or below all suns.
     fn labels(&self, space: &Space, camera: &Camera, plate: Option<[i32; 4]>) -> Vec<(Item, Label)> {
         match self.at {
-            At::Planet(_) | At::Free => Vec::new(),
+            At::Planet(_) | At::Free | At::Week => Vec::new(),
             At::Sun(galaxy) if self.flight.is_none_or(|flight| !flight.over) => {
                 self.planet_labels((space, camera, plate), galaxy)
             }
@@ -1030,8 +1143,12 @@ impl Map {
             won: within(galaxy).last().is_some_and(won),
             aside: aside(Item::Galaxy(galaxy)),
         };
-        let free = Sun { open: self.free_gate.is_none(), won: false, aside: aside(Item::Free) };
-        space.draw(picture, &camera, self.time, sun, free);
+        let own = [Item::Free, Item::Week].map(|item| Sun {
+            open: self.free_gate.is_none(),
+            won: false,
+            aside: aside(item),
+        });
+        space.draw(picture, &camera, self.time, sun, own);
         let (width, height) = (zones.width, zones.height);
         let is_seen = |[x, y]: [i32; 2], far: i32| {
             (-far..width + far).contains(&x) && (-far..height + far).contains(&y)
@@ -1049,10 +1166,21 @@ impl Map {
         if self.free_gate.is_none() && radius > space::SMALL && is_seen(at, radius as i32) {
             self.near.draw(picture, planets().len(), at, radius, zones);
         }
+        let week = space.seen(&camera, space.weekly(self.time));
+        let is_week = self.at == At::Week;
         let radius = space.size(self.hand) * zoom;
         let at = space.seen(&camera, space.planet(self.hand, self.time));
         if day > 0. {
-            space::disc(picture, at, day, self.near.sky(self.hand));
+            let (at, planet) = if is_week { (week, WEEK) } else { (at, self.hand) };
+            space::disc(picture, at, day, self.near.sky(planet));
+        }
+        let wide = space.size_free() * zoom;
+        if self.free_gate.is_none()
+            && (planet || !is_week)
+            && wide > space::SMALL
+            && is_seen(week, 2 * wide as i32)
+        {
+            self.near.draw(picture, WEEK, week, wide, zones);
         }
         // Out of sight it would still give the picture its colours.
         if planet && radius > space.size(self.hand) + 3. && is_seen(at, 2 * radius as i32) {
@@ -1102,6 +1230,32 @@ impl Map {
             picture.fill(column - wide / 2 - 2, y - 2, wide + 4, if big { 24 } else { 14 }, Tone::Night);
             text::centred(picture, words, column, y, big, tone);
         };
+        if self.at == At::Week {
+            let name = word!("week.name");
+            let big = text::width(name, true) <= room;
+            let (first, more) = self.week.words();
+            // Lying there is room beside, not below.
+            let more =
+                if zones.upright { more.to_vec() } else { vec![words::sentences([&more[0], &more[1]])] };
+            let split = |words: &str| -> Vec<String> {
+                text::split(words, room, false).into_iter().map(String::from).collect()
+            };
+            let first = split(&first).into_iter().map(|words| (words, Tone::Snow));
+            let more = more
+                .iter()
+                .filter(|words| !words.is_empty())
+                .flat_map(|words| split(words))
+                .map(|words| (words, quiet));
+            let rows: Vec<_> = first.chain(more).collect();
+            // Lying long words need more rows than there are: then all of it stands higher.
+            let from = text - ROW - 1;
+            let up = (from + rows.len() as i32 * ROW - (zones.height - 4)).max(0);
+            row(name, y - up + if big { 0 } else { 5 }, big, Tone::Snow);
+            for (i, (words, tone)) in rows.into_iter().enumerate() {
+                row(&words, from - up + i as i32 * ROW, false, tone);
+            }
+            return;
+        }
         let name = story::planet(world.level.id);
         let big = text::width(name, true) <= room;
         let closed = world.stands == Stands::Closed;
@@ -1147,6 +1301,10 @@ impl Map {
             At::Galaxies | At::Free => {
                 let (won, all) = (won(&mut (0..planets().len())), planets().len());
                 [word!("map.galaxies").into(), word!("map.tap-galaxy", won = won, all = all)]
+            }
+            At::Week => {
+                let (first, more) = self.week.words();
+                [first, words::sentences([&more[0], &more[1]])]
             }
             At::Sun(galaxy) => {
                 let one = &galaxies()[galaxy];
@@ -1198,7 +1356,7 @@ impl Map {
     }
 
     fn draw_keys(&self, picture: &mut Picture, zones: &Zones) {
-        let (keys, seats) = (self.keys(), seats(zones));
+        let (keys, seats) = (self.keys(), self.seats(zones));
         let count = keys.len();
         let now = self.time * 1000.;
         for (i, (item, sign, word, seat)) in keys.into_iter().enumerate() {
@@ -1210,7 +1368,11 @@ impl Map {
                 () => key::Touch::None,
             };
             let is_main = seat == STAR;
-            let state = if is_main { key::State::Next } else { key::State::Ready };
+            let state = match () {
+                () if is_main => key::State::Next,
+                () if !self.is_on(item) => key::State::Dear,
+                () => key::State::Ready,
+            };
             let form = if is_main { key::Form::Star } else { key::Form::Beside };
             let key =
                 key::Key { sign, word, room: key::ALONE, form, state, touch, ms: now, ..Default::default() };
@@ -1243,7 +1405,7 @@ impl Map {
             }
         }
         if self.flight.is_none() && self.dusk.is_none() && self.at != At::Free {
-            if matches!(self.at, At::Planet(_)) {
+            if self.is_near() {
                 self.draw_name(picture, zones);
             }
             self.draw_about(picture, zones);
@@ -1273,6 +1435,10 @@ impl Map {
         let free = planets().len();
         if matches!(self.at, At::Galaxies | At::Free) && self.free_gate.is_none() && !self.near.knows(free) {
             self.near.prepare(free, self.free.planet(), space.lands.1, zones);
+            return true;
+        }
+        if matches!(self.at, At::Galaxies | At::Week) && self.free_gate.is_none() && !self.near.knows(WEEK) {
+            self.near.prepare(WEEK, self.stage_week(), space.grand, zones);
             return true;
         }
         let now = (self.flight.is_some() || matches!(self.at, At::Planet(_))).then_some(self.hand);
@@ -1307,10 +1473,10 @@ impl Map {
                     if self.gates[galaxy].is_none() { word!("said.open") } else { word!("said.closed") };
                 words::commas(&[story::galaxy(&galaxies()[galaxy]), stands])
             }
-            Item::Free => {
+            Item::Free | Item::Week => {
                 let is_open = self.free_gate.is_none();
                 let stands = if is_open { word!("said.open") } else { word!("said.closed") };
-                words::commas(&[word!("key.free"), stands])
+                words::commas(&[own(item), stands])
             }
             Item::Thing => word!("key.guide").into(),
             Item::Coins => {
@@ -1324,7 +1490,15 @@ impl Map {
 
 /// What lies in space, and is no key.
 fn is_thing(item: &Item) -> bool {
-    matches!(item, Item::Galaxy(_) | Item::Planet(_) | Item::Free)
+    matches!(item, Item::Galaxy(_) | Item::Planet(_) | Item::Free | Item::Week)
+}
+
+/// The place of the weekly planet in [`Near`], behind those of the map and that of free play.
+const WEEK: usize = usize::MAX;
+
+/// The name of a sun that is no galaxy.
+fn own(item: Item) -> &'static str {
+    if item == Item::Week { word!("week.name") } else { word!("key.free") }
 }
 
 /// The planet as it stands on the map.
@@ -1414,7 +1588,7 @@ impl Place for Map {
                 // A touch ends the flight. Only a key is meant already.
                 let held = held.filter(|item| !flies || !is_thing(item));
                 self.over = None;
-                self.near.held = held.is_none() && matches!(self.at, At::Planet(_));
+                self.near.held = held.is_none() && self.is_near();
                 self.finger = Some((Finger { id, from, drags: false }, held, from));
             }
             Input::Move { id, x, y } => {
@@ -1453,6 +1627,7 @@ impl Place for Map {
 
     fn frame(&mut self, shared: &mut Shared, seconds: f64, picture: &mut Picture) -> Frame {
         shared.save.opened.clear();
+        shared.end_week();
         self.renew(shared);
         let (zones, still) = (Zones::new(&shared.screen), shared.still);
         self.pause.know(shared);
@@ -1477,12 +1652,12 @@ impl Place for Map {
         self.flaps.turn(now, still, keys);
         let moves = moves || flapped || self.flaps.moves(now);
         let busy = self.flight.is_some() || self.dusk.is_some();
-        let needed = self.flight.is_some() || matches!(self.at, At::Planet(_));
+        let needed = self.flight.is_some() || self.is_near();
         let painted = (needed || !busy) && self.prepare(&zones, &space);
         let fresh = shared.stale || moves || !still && self.rest <= 0.;
         if fresh {
             self.draw(picture, shared, &zones, &space);
-            self.rest = 1. / BEATS[usize::from(matches!(self.at, At::Planet(_)))];
+            self.rest = 1. / BEATS[usize::from(self.is_near())];
         }
         let next = match () {
             () if moves || painted => Some(0.),
@@ -1506,7 +1681,8 @@ impl Place for Map {
         if self.pause.is_open() {
             return self.pause.controls(&zones);
         }
-        let control = |item| Control { name: self.name(item), place: self.place(item, &zones), on: true };
+        let control =
+            |item| Control { name: self.name(item), place: self.place(item, &zones), on: self.is_on(item) };
         self.items().into_iter().map(control).collect()
     }
 
@@ -1528,6 +1704,7 @@ impl Place for Map {
         let thing = match self.at {
             At::Galaxies => Item::Galaxy(self.galaxy),
             At::Free => Item::Free,
+            At::Week => Item::Week,
             At::Planet(planet) => Item::Planet(planet),
             At::Sun(_) => self.mark().map_or(Item::Out, Item::Planet),
         };
@@ -1614,7 +1791,7 @@ fn rests(at: At, shared: Shared) -> Box<dyn Place> {
 fn changed(at: At, shared: Shared, change: impl FnOnce(Map) -> Map) -> Box<dyn Place> {
     let map = change(Map::new(&shared));
     let (galaxy, hand) = match at {
-        At::Galaxies | At::Free => (map.galaxy, map.hand),
+        At::Galaxies | At::Free | At::Week => (map.galaxy, map.hand),
         At::Sun(galaxy) => (galaxy, map.hand),
         At::Planet(planet) => (of(planet), planet),
     };
@@ -1637,7 +1814,45 @@ fn feats(service: Service, player: Player, switched: Option<bool>) -> Box<dyn Pl
     settings::on(service, player, paused)
 }
 
+/// The weekly planet, on a device that keeps leaderboards.
+fn weeks(at: At, service: Service, change: fn(&mut Save)) -> Box<dyn Place> {
+    let mut shared = some();
+    shared.now = week::SHOWN;
+    shared.save.settings.service = Some(true);
+    change(&mut shared.save);
+    let place = changed(at, shared, |map| map);
+    settings::on(service, Player::Own, settings::once(place, |shared| shared.now = week::SHOWN))
+}
+
+/// The best try of the week so far.
+fn best(save: &mut Save) {
+    save.weeks.insert(week::week(week::SHOWN), 118);
+}
+
+fn used(save: &mut Save) {
+    best(save);
+    save.days.insert(week::day(week::SHOWN));
+}
+
+/// A try of yesterday.
+fn open(save: &mut Save) {
+    best(save);
+    save.begin_try(week::SHOWN - 86_400.);
+}
+
 pub(crate) const SCENES: &[Scene] = &[
+    ("week", || weeks(At::Week, Service::GameCenter, best)),
+    ("week-new", || weeks(At::Week, Service::GameCenter, |_| {})),
+    ("week-used", || weeks(At::Week, Service::GameCenter, used)),
+    ("week-open", || weeks(At::Week, Service::GameCenter, open)),
+    ("week-android", || weeks(At::Week, Service::PlayGames, best)),
+    ("week-map", || weeks(At::Galaxies, Service::GameCenter, best)),
+    ("week-closed", || {
+        changed(At::Galaxies, shown(6, 1), |map| {
+            let told = map.free_gate.clone().map(|gate| [word!("week.name").into(), gate]);
+            Map { over: Some(Item::Week), told, ..map }
+        })
+    }),
     ("map", || rests(At::Sun(1), some())),
     ("map-first", || rests(At::Sun(0), shown(0, 0))),
     ("map-bought", || rests(At::Planet(4), bought())),
@@ -1842,15 +2057,17 @@ mod tests {
     fn arrows_lead_to_everything_and_the_way_out_is_the_title() {
         let mut all = begin(shown(3, 0), PHONE, far);
         let mut seen = Vec::new();
-        for _ in 0..=galaxies().len() {
+        let mut own = Vec::new();
+        for _ in 0..galaxies().len() + 2 {
             key(&mut all, Key::Right);
             match all.0.over {
                 Some(Item::Galaxy(galaxy)) => seen.push(galaxy),
-                _ => assert_eq!(all.0.said(&all.1)[0], "Free play, closed"),
+                _ => own.push(all.0.said(&all.1).swap_remove(0)),
             }
         }
         seen.sort_unstable();
         assert_eq!(seen, [0, 1, 2, 3, 4, 5]);
+        assert_eq!(own, ["Free play, closed", "Weekly planet, closed"]);
         all.0.fly(At::Sun(1), &Zones::new(&PHONE));
         let mut seen: Vec<_> = (0..4)
             .map(|_| {

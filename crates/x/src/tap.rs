@@ -46,17 +46,22 @@ struct Hand {
 }
 
 impl Hand {
-    /// A planet of the map, a level of 1.1 or a free planet.
+    /// A planet of the map, a level of 1.1, a free planet or that of a week: 9000000 and its number.
     fn new(word: &str, hard: bool) -> Result<Self, String> {
         let number = word.parse().ok();
         let old = || rules::campaign().into_iter().find(|level| Some(level.id) == number);
         let free = || rules::Free::of(number?).map(rules::Free::level);
-        let level = planet(word).cloned().or_else(old).or_else(free);
+        let week = number.and_then(|number: u32| number.checked_sub(rules::WEEK));
+        let level = planet(word).cloned().or_else(old).or_else(free).or_else(|| week.map(rules::weekly));
         let mut level = level.ok_or(format!("no such planet: {word}"))?;
         if hard {
             level = *level.hard.ok_or(format!("{word} is not played hard"))?;
         }
         let mut game = Game::level(&level, hard);
+        if let Some(week) = week {
+            // In its last second, so that the try counts.
+            game.time((game::week::ends(week) - 1) as f64);
+        }
         game.input(Input::Still(true));
         game.input(Input::Screen(screen("phone")?));
         let mut hand = Self { game, log: Vec::new(), counts: [0; 3] };

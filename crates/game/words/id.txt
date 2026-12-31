@@ -52,6 +52,7 @@ key.close: Tutup
 key.undo: Batal
 key.back: Kembali
 key.map: Peta
+key.give-up: Menyerah
 key.go-on: Main
 key.next-line: Lanjut
 key.next-planet: Lanjut
@@ -395,6 +396,27 @@ map.win: {galaxy} dulu
 map.win-of: Raih {needs}/{all}
 map.you-have: Punyamu
 map.you-get: Hadiah
+
+# THE WEEKLY PLANET
+week.name: Planet pekan ini
+week.left: Sisa {days} hari
+week.best: Skor terbaikmu: {score}
+week.new: Planet yang sama untuk semua
+week.a-day: Sehari satu kali coba.
+week.ends: Berakhir {days} hari lagi.
+week.next: Bisa coba lagi dalam {hours} jam.
+week.open ago=0: Percobaan hari ini belum selesai.
+week.open ago=1: Percobaan kemarin belum selesai.
+week.open: Percobaan terakhirmu belum selesai.
+week.give-up: Menyerah di percobaan ini?
+week.give-up-text: Dihitung kalah. Percobaan berikutnya besok.
+week.give-up-text now=1: Dihitung kalah. Percobaan berikutnya bisa langsung dimulai.
+week.lost: {planet}|gagal direbut
+week.best-of: Terbaik pekan ini
+week.again: Percobaan berikutnya besok.
+week.again now=1: Percobaan berikutnya bisa langsung dimulai.
+week.over: Pekan berganti sebelum kamu selesai. Percobaan ini tidak dihitung.
+week.opens: Untuk semua, tiap hari Minggu.
 
 # THE STORE. Coins buy another look for his own side: units, buildings, planet.
 key.store: Toko

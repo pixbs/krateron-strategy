@@ -451,7 +451,7 @@ pub(crate) struct FreePlay {
 impl FreePlay {
     /// The planet whose match was left, or the one that comes next.
     pub fn new(shared: &Shared) -> Self {
-        let left = shared.save.playing.as_ref().filter(|game| game.winner().is_none());
+        let left = shared.save.left().filter(|game| game.winner().is_none());
         let free = left.and_then(|game| Free::of(game.level()));
         let left = left.filter(|_| free.is_some());
         let left = left.map(|game| (game.level(), game.state().clone(), game.scenery()));
@@ -462,6 +462,11 @@ impl FreePlay {
     /// The store has changed what its planet looks like.
     pub fn is_old(&self, save: &Save) -> bool {
         (self.own, self.home) != (save.look, save.home)
+    }
+
+    /// How a planet without a name looks to this player.
+    pub fn scenery(&self, level: &Level) -> Scenery {
+        Scenery { home: self.home, ..scenery(level).with(self.own) }
     }
 
     /// The middle and the radius of its planet, for the flight to it.
@@ -527,7 +532,7 @@ impl FreePlay {
             return Stage::of(state, *scenery);
         }
         let level = self.setup.free.level();
-        Stage::of(&level.first, Scenery { home: self.home, ..scenery(&level).with(self.own) })
+        Stage::of(&level.first, self.scenery(&level))
     }
 
     fn stage(&mut self) -> &mut Stage {

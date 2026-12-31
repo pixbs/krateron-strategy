@@ -1403,3 +1403,24 @@ nnnnnnn..........nnn...n
 nnnnnn.............nnn..
 nnnnn...............nnn.
 .nnn..................nn
+
+week 22 19
+....nn..........nn....
+....nn..........nn....
+.nnnnnnnnnnnnnnnnnnnn.
+nnnnnnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnnnnnn
+nn..................nn
+nn..................nn
+nn..nn..nn..nn..nn..nn
+nn..nn..nn..nn..nn..nn
+nn..................nn
+nn..................nn
+nn..nn..nn..nn......nn
+nn..nn..nn..nn......nn
+nn..................nn
+nn..................nn
+nnnnnnnnnnnnnnnnnnnnnn
+.nnnnnnnnnnnnnnnnnnnn.

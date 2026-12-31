@@ -59,15 +59,15 @@ rivals3.text: Gana en juego libre contra tres rivales
 sharp3.name: Zorros viejos
 sharp3.text: Gana en juego libre con Astucia 3
 week1.name: Esta semana
-week1.text: Gana el planeta de la semana
+week1.text: Gana el planeta semanal
 week5.name: Como de la casa
-week5.text: Gana el planeta de la semana en 5 semanas distintas
+week5.text: Gana el planeta semanal en 5 semanas distintas
 
 board.score.name: Puntos
 board.score.text: Los mejores puntos de todos los planetas, normal y difícil, sumados
-board.week.name: Planeta de la semana
+board.week.name: Planeta semanal
 board.week.text: Tu mejor intento de la semana. Menos turnos y menos pérdidas dan más puntos
-challenge.week.name: Planeta de la semana
+challenge.week.name: Planeta semanal
 challenge.week.text: El mismo planeta para todos. ¿Quién suma más?
-activity.week.name: Planeta de la semana
+activity.week.name: Planeta semanal
 activity.week.text: Un planeta para todo el mundo, hasta el domingo

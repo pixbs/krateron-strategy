@@ -58,6 +58,8 @@ pub(crate) enum At {
     Planet(usize),
     /// The planet of free play. There its own screen begins.
     Free,
+    /// The weekly planet.
+    Week,
 }
 
 /// What lies in the middle, and how large: 1 where a sun is seen with its planets.
@@ -80,7 +82,7 @@ impl Flight {
     pub fn long(&self) -> f64 {
         match self.to {
             _ if self.over => 1500.,
-            At::Planet(_) | At::Free => 700.,
+            At::Planet(_) | At::Free | At::Week => 700.,
             _ => 800.,
         }
     }
@@ -101,7 +103,7 @@ pub(crate) struct Space {
     pub grand: f64,
     small: f64,
     suns: Vec<[f64; 2]>,
-    /// The suns that are no galaxies: free play, and the place that is kept for the weekly planet.
+    /// The suns that are no galaxies: free play, and the one of the weekly planet.
     pub free: [f64; 2],
     pub week: [f64; 2],
     /// Where the planet of free play stands on its own screen, and its radius there.
@@ -296,9 +298,15 @@ impl Space {
         self.small + planets()[planet].first.n as f64
     }
 
-    /// The same of the planet of free play.
+    /// The same of a planet that is not on the map: of free play, of the week.
     pub fn size_free(&self) -> f64 {
         self.small + 5.
+    }
+
+    /// Where the weekly planet stands, alone around its sun.
+    pub fn weekly(&self, seconds: f64) -> [f64; 2] {
+        let (sin, cos) = ((0.88 + seconds / ROUND) * TAU).sin_cos();
+        [self.week[0] + self.field[0] * cos, self.week[1] + self.field[1] * sin]
     }
 
     /// Where one stands to see it.
@@ -315,6 +323,7 @@ impl Space {
                 near(self.planet(planet, seconds), self.size(planet), (self.stands, self.grand))
             }
             At::Free => near(self.belt(0, seconds), self.size_free(), self.lands),
+            At::Week => near(self.weekly(seconds), self.size_free(), (self.stands, self.grand)),
         }
     }
 
@@ -362,14 +371,14 @@ impl Space {
         self.radius(galaxy, zoom) * star(galaxy).0.reach() + 1.
     }
 
-    /// All but the planets. `sun` tells how each galaxy stands, `free` how free play does.
+    /// All but the planets. `sun` tells how each galaxy stands, the last two how free play and the weekly planet do.
     pub fn draw(
         &self,
         picture: &mut Picture,
         camera: &Camera,
         seconds: f64,
         sun: impl Fn(usize) -> Sun,
-        free: Sun,
+        [free, week]: [Sun; 2],
     ) {
         draw_stars(picture, camera, seconds);
         let (zoom, all) = (camera.zoom, 0..galaxies().len());
@@ -402,6 +411,29 @@ impl Space {
             }
         }
         self.draw_free(picture, camera, seconds, free);
+        self.draw_week(picture, camera, seconds, week);
+    }
+
+    /// One orbit with one planet.
+    fn draw_week(&self, picture: &mut Picture, camera: &Camera, seconds: f64, Sun { open, aside, .. }: Sun) {
+        let (zoom, [x, y]) = (camera.zoom, self.seen(camera, self.week));
+        // From far away it stays clear of its sun.
+        let radii = [0, 1].map(|k| (self.field[k] * zoom).max([8., 4.][k]));
+        if zoom < 0.5 {
+            disc(picture, [x, y], radii[0].max(radii[1]) + 4., Tone::Night);
+        }
+        if radii[0] < 1600. {
+            circle(picture, [x, y], radii, Tone::Shade, !open);
+        }
+        let spot = self.weekly(seconds);
+        let at = [0, 1].map(|k| self.week[k] + (spot[k] - self.week[k]) * radii[k] / (self.field[k] * zoom));
+        // It grows until it is painted over it.
+        let radius = (self.size_free() * zoom).clamp(1.6, SMALL);
+        disc(picture, self.seen(camera, at), radius + 1., Tone::Night);
+        disc(picture, self.seen(camera, at), radius, if open { Tone::Snow } else { Tone::Glacier });
+        if zoom < 3. {
+            draw_sun(picture, [x + aside, y], self.radius(0, zoom), seconds);
+        }
     }
 
     /// The sun of free play. It has no orbit: from its planets one can choose any.

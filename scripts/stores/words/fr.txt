@@ -59,15 +59,15 @@ rivals3.text: Gagne en jeu libre contre trois rivaux
 sharp3.name: Fines mouches
 sharp3.text: Gagne en jeu libre à Ruse 3
 week1.name: Cette semaine
-week1.text: Gagne la planète de la semaine
+week1.text: Gagne la planète hebdo
 week5.name: Fidèle au poste
-week5.text: Gagne la planète de la semaine 5 semaines différentes
+week5.text: Gagne la planète hebdo 5 semaines différentes
 
 board.score.name: Score
 board.score.text: Les meilleurs scores de toutes les planètes, normal et difficile, additionnés
-board.week.name: Planète de la semaine
+board.week.name: Planète hebdo
 board.week.text: Ton meilleur essai de la semaine. Moins de tours et de pertes, plus de points
-challenge.week.name: Planète de la semaine
+challenge.week.name: Planète hebdo
 challenge.week.text: La même planète pour vous tous. Qui marque le plus ?
-activity.week.name: Planète de la semaine
+activity.week.name: Planète hebdo
 activity.week.text: Une planète pour tout le monde, jusqu’à dimanche

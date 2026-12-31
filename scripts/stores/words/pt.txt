@@ -59,15 +59,15 @@ rivals3.text: Vença no jogo livre contra três rivais
 sharp3.name: Raposas velhas
 sharp3.text: Vença no jogo livre com Astúcia 3
 week1.name: Esta semana
-week1.text: Vença o planeta da semana
+week1.text: Vença o planeta semanal
 week5.name: Já é de casa
-week5.text: Vença o planeta da semana em 5 semanas diferentes
+week5.text: Vença o planeta semanal em 5 semanas diferentes
 
 board.score.name: Pontos
 board.score.text: Os melhores pontos de todos os planetas, normal e difícil, somados
-board.week.name: Planeta da semana
+board.week.name: Planeta semanal
 board.week.text: Sua melhor tentativa da semana. Menos turnos e menos perdas valem mais pontos
-challenge.week.name: Planeta da semana
+challenge.week.name: Planeta semanal
 challenge.week.text: O mesmo planeta para todos vocês. Quem faz mais pontos?
-activity.week.name: Planeta da semana
+activity.week.name: Planeta semanal
 activity.week.text: Um planeta para todo mundo, até domingo

@@ -2,15 +2,17 @@
 
 use std::f64::consts::PI;
 
+use kit::column::Place as Area;
 use kit::plate::Told;
-use kit::{Picture, Tone, key};
+use kit::{Picture, Tone, key, text};
 use planet::Frame as Space;
-use rules::{FREE, Free, Level, Skill, campaign};
+use rules::{FREE, Free, Level, Skill, campaign, weekly};
 
 use crate::match_::Match;
 use crate::play::hud::Zones;
 use crate::play::stage::Room;
 use crate::save::Save;
+use crate::week::{self, Tried};
 use crate::words::word;
 use crate::{
     Control, Input, Output, Player, Screen, Service, anew, free, guide, languages, map, play, settings,
@@ -76,7 +78,7 @@ pub(crate) struct Shared {
     /// `Input::Service`.
     pub service: Option<(Service, Player)>,
     /// `Game::asks`.
-    pub asks: Vec<&'static str>,
+    pub asks: Vec<String>,
     /// `Game::time`.
     pub now: f64,
     /// The campaign, and behind it the free planet that is played.
@@ -107,10 +109,54 @@ impl Shared {
             last: save.playing.as_ref().map(Match::level),
             save,
         };
-        let left = new.save.playing.as_ref().map(|game| game.level());
-        new.set_free(left.and_then(Free::of));
+        new.set_free(new.last.and_then(Free::of));
+        new.levels.extend(new.last.and_then(week::of).map(weekly));
         new.settle();
         new
+    }
+
+    /// The try on the weekly planet gets the screen: the one that is open, else that of today. False: there is none now.
+    pub fn go_on_trying(&mut self) -> bool {
+        let is_there = self.save.bring(true) || self.save.begin_try(self.now);
+        if is_there {
+            self.set_free(None);
+            self.levels
+                .extend(self.save.playing.as_ref().and_then(|game| week::of(game.level())).map(weekly));
+            self.output.save = Some(self.save.to_string());
+        }
+        is_there
+    }
+
+    /// The try has ended, or is given up. Its score is handed out.
+    pub fn end_try(&mut self) -> Option<Tried> {
+        self.save.bring(true);
+        let tried = self.save.end_try(self.now)?;
+        self.asks.extend(tried.told());
+        self.output.save = Some(self.save.to_string());
+        Some(tried)
+    }
+
+    /// An open try ends with its week, without a score.
+    pub fn end_week(&mut self) {
+        if self
+            .save
+            .trial()
+            .and_then(|game| week::of(game.level()))
+            .is_some_and(|at| at < week::week(self.now))
+        {
+            self.save.bring(true);
+            self.save.playing = None;
+            self.output.save = Some(self.save.to_string());
+        }
+    }
+
+    /// Opens something that a [`Service`] keeps. The first tap connects the player.
+    pub fn open(&mut self, what: &str) {
+        if self.save.settings.service != Some(true) {
+            self.connect(true);
+            self.output.save = Some(self.save.to_string());
+        }
+        self.asks.push(what.into());
     }
 
     /// Puts this free planet behind the campaign, or none.
@@ -125,13 +171,13 @@ impl Shared {
         self.output.save = Some(self.save.to_string());
         self.set_free(None);
         self.last = None;
-        self.asks.push("anew");
+        self.asks.push("anew".into());
     }
 
     /// The switch of [`Service`]. Whoever turns it writes the save.
     pub fn connect(&mut self, on: bool) {
         self.save.settings.service = Some(on);
-        self.asks.push(if on { "on" } else { "off" });
+        self.asks.push(if on { "on" } else { "off" }.into());
     }
 
     /// How its keys stand. None: the device has nothing.
@@ -172,6 +218,14 @@ pub(crate) enum Joined {
 }
 
 impl Service {
+    /// The sign of the leaderboards where they stand alone. Google wants its controller beside whatever leads to it.
+    pub(crate) fn board(self) -> &'static str {
+        match self {
+            Service::GameCenter => "podium",
+            Service::PlayGames => "controller",
+        }
+    }
+
     pub(crate) fn name(self) -> &'static str {
         match self {
             Service::GameCenter => word!("key.game-center"),
@@ -200,6 +254,12 @@ pub(crate) enum Go {
     Far(i32),
     /// A planet without a name.
     Free,
+    /// The weekly planet, near on the map.
+    Week,
+    /// The match on it: the try that is open, else that of today.
+    Try,
+    /// The question before a try is given up. The place it was opened from waits as it is.
+    GiveUp,
     /// A level from its start, by its number.
     Play {
         level: u32,
@@ -228,19 +288,49 @@ pub(crate) fn open(go: Go, shared: &Shared) -> Box<dyn Place> {
         Go::Title => Box::new(title::Title::new(shared)),
         Go::Free => Box::new(free::FreePlay::new(shared)),
         // A free match leads back to where it was set up.
+        Go::Week => Box::new(map::Map::week(shared)),
+        Go::Map if shared.last.and_then(week::of).is_some() => Box::new(map::Map::week(shared)),
         Go::Map if shared.free().is_some() => Box::new(free::FreePlay::new(shared)),
         // Without a place that waits, as in a scene, back leads to the map.
         Go::Map | Go::Back => Box::new(map::Map::new(shared)),
         Go::Near => Box::new(map::Map::near(shared)),
         Go::Far(east) => Box::new(map::Map::far(shared, east)),
         Go::Play { level, hard } => Box::new(play::Play::start(level, hard)),
-        Go::Left => Box::new(play::Play::left()),
+        Go::Left | Go::Try => Box::new(play::Play::left()),
+        Go::GiveUp => Box::new(anew::Page::give_up(shared)),
         Go::Guide(thing) => Box::new(guide::Guide::at(thing)),
         Go::Store => Box::new(store::Store::default()),
         Go::Settings => Box::new(settings::Page::default()),
         Go::Languages => Box::new(languages::Languages::default()),
         Go::Anew => Box::new(anew::Page::new(shared)),
         Go::Unhear => Box::new(anew::Page::talks()),
+    }
+}
+
+/// Upright, room for long words below the hexagons beside the star, on a picture so wide. The longest ends 4 before the
+/// edge: all hexagons move in as far. Where one at the right reaches the word of the star, that one goes aside, and one at
+/// the left moves only as far as there is room.
+pub(crate) fn make_room(star: (&mut Area, &str), beside: &mut [(&mut Area, &str)], wide: i32) {
+    let middle = |place: &Area| place[0] + place[2] / 2;
+    let half = |word: &str| {
+        let (first, second) = text::whole(word, key::ALONE);
+        (text::width(first, false).max(second.map_or(0, |row| text::width(row, false))) + 1) / 2
+    };
+    let lacks = |(place, word): &(&mut Area, &str)| half(word) + 4 - middle(place).min(wide - middle(place));
+    let far = beside.iter().map(lacks).max().unwrap_or(0).max(0);
+    let (star, word) = star;
+    let (at, reach) = (middle(star), text::width(word, true) / 2 + 4);
+    // First those at the right: the ones at the left keep away from where the star then is.
+    beside.sort_by_key(|(place, _)| -middle(place));
+    for (place, word) in beside {
+        if middle(place) > at {
+            place[0] -= far;
+            star[0] -= (middle(star) + reach - (middle(place) - half(word))).max(0);
+        } else {
+            let own = (half(word) + 4 - middle(place)).max(0);
+            let room = middle(star) - reach - half(word) - middle(place);
+            place[0] += far.min(room.max(own));
+        }
     }
 }
 

@@ -116,6 +116,7 @@ key.language: 言語
 key.guide: 遊び方
 key.again: やり直す
 key.map: マップ
+key.give-up: 降参
 key.motion: 動き
 key.speed-1: 速さ1
 key.speed-2: 速さ2
@@ -392,6 +393,27 @@ map.win: {galaxy}で勝つ
 map.win-of: {all}つのうち{needs}つ
 map.you-have: 獲得済み
 map.you-get: 報酬
+
+# THE WEEKLY PLANET
+week.name: 日曜の星
+week.left: 残り{days}日
+week.best: 自己ベスト：{score}
+week.new: みんな同じ星
+week.a-day: 挑戦は1日1回。
+week.ends: 残り{days}日。
+week.next: 次の挑戦は{hours}時間後。
+week.open ago=0: 今日の挑戦がまだ途中。
+week.open ago=1: 昨日の挑戦がまだ途中。
+week.open: 前の挑戦がまだ途中。
+week.give-up: 降参する？
+week.give-up-text: 負けになる。次の挑戦は明日。
+week.give-up-text now=1: 負けになる。次の挑戦はすぐ始められる。
+week.lost: {planet}で|負けた
+week.best-of: 今週のベスト
+week.again: 次の挑戦は明日。
+week.again now=1: 次の挑戦はすぐ始められる。
+week.over: 終わる前に週が変わった。この挑戦は記録に残らない。
+week.opens: 毎週日曜、みんな同じ星。
 
 # THE STORE. Coins buy another look for his own side: units, buildings, planet.
 key.store: ストア

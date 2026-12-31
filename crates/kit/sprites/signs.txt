@@ -764,3 +764,14 @@ nnnnnn..n..nn
 nnnn.....nn.n
 nnn.......nn.
 .n..........n
+
+week 11 9
+..n.....n..
+nnnnnnnnnnn
+nnnnnnnnnnn
+n.........n
+n.n.n.n.n.n
+n.........n
+n.n.n.n...n
+n.........n
+nnnnnnnnnnn

@@ -160,6 +160,11 @@ extern "C" fn game_achieved() -> *const u8 {
 }
 
 #[unsafe(no_mangle)]
+extern "C" fn game_week() {
+    crate::week();
+}
+
+#[unsafe(no_mangle)]
 extern "C" fn game_controls() -> *const u8 {
     hand_over(crate::controls())
 }

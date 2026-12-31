@@ -189,9 +189,9 @@ impl Game {
         words::kept(shared.save.settings.language);
         shared.save.speaks(words::spoken());
         shared.asks.push(match shared.save.settings.service {
-            None => "never",
-            Some(true) => "on",
-            Some(false) => "off",
+            None => "never".into(),
+            Some(true) => "on".into(),
+            Some(false) => "off".into(),
         });
         let start = title::start(&shared);
         let place = place::open(start, &shared);
@@ -309,15 +309,30 @@ impl Game {
 
     /// To another place.
     fn lead(&mut self, go: Go) {
+        let go = match go {
+            // The day is over or the clock was changed while the screen went there.
+            Go::Try if !self.shared.go_on_trying() => Go::Week,
+            Go::Left => {
+                self.shared.save.bring(false);
+                go
+            }
+            Go::Week => {
+                self.shared.set_free(None);
+                go
+            }
+            _ => go,
+        };
         self.shared.last = match go {
             Go::Play { level, .. } => Some(level),
             _ => self.shared.save.playing.as_ref().map(|game| game.level()).or(self.shared.last),
         };
-        let over =
-            matches!(go, Go::Store | Go::Guide(_) | Go::Settings | Go::Languages | Go::Anew | Go::Unhear);
+        let over = matches!(
+            go,
+            Go::Store | Go::Guide(_) | Go::Settings | Go::Languages | Go::Anew | Go::Unhear | Go::GiveUp
+        );
         let waits = self.waits.pop_if(|_| go == Go::Back);
         self.in_match = match go {
-            Go::Play { .. } | Go::Left => true,
+            Go::Play { .. } | Go::Left | Go::Try => true,
             _ if over => self.in_match,
             _ => self.in_match && waits.is_some(),
         };
@@ -376,7 +391,8 @@ impl Game {
     /// What the shell has to do with [`Service`], one a line, each once. After the start the first line says how the switch
     /// stands: `never` before the first tap, `on` or `off`. Only `on` lets it connect. Then the same when it changes,
     /// `anew` when the game was started anew: what the shell keeps about the player goes. `achievements` and
-    /// `leaderboards` open them.
+    /// `leaderboards` open them, `leaderboard-week` that of the weekly planet. `week 114 1804402800`: a try on it has ended,
+    /// its score, and the second since 1970 in which that stops counting. It comes whatever the switch says.
     pub fn asks(&mut self) -> Option<String> {
         let asks = std::mem::take(&mut self.shared.asks);
         (!self.is_scene && !asks.is_empty()).then(|| asks.join("\n"))
@@ -385,7 +401,19 @@ impl Game {
     /// The time before each frame, seconds since 1970: the game cannot count on by itself, a shell cuts a pause short.
     pub fn time(&mut self, seconds: f64) {
         if !self.is_scene {
+            let is_first = self.shared.now == 0.;
             self.shared.now = seconds;
+            if is_first {
+                // One that was left goes on at once, but not after its week.
+                self.shared.end_week();
+            }
+        }
+    }
+
+    /// Shows the weekly planet, wherever the game is. A match waits as it is, and none begins.
+    pub fn week(&mut self) {
+        if !self.is_scene {
+            self.lead(Go::Week);
         }
     }
 
