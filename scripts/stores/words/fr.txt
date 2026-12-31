@@ -1,23 +1,23 @@
 first.name: Premières lueurs
 first.text: Gagne une planète
 skill.name: Cours express
-skill.text: Apprends un talent en pleine partie
+skill.text: Apprends une technique en pleine partie
 base.name: Porte ouverte
 base.text: Prends une base
 whole.name: Tous présents
 whole.text: Gagne une planète sans perdre une unité
 tuff.name: Un seul peuple
-tuff.text: Gagne Tuff
-obsidian.name: Un service pour Hood
-obsidian.text: Gagne Obsidian
+tuff.text: Gagne Tuf
+obsidian.name: Un service pour Capuche
+obsidian.text: Gagne Obsidienne
 galena.name: Hors tension
-galena.text: Gagne Galena
+galena.text: Gagne Galène
 amber.name: Au suivant
-amber.text: Gagne Amber
+amber.text: Gagne Ambre
 flint.name: Bons voisins
-flint.text: Gagne Flint
+flint.text: Gagne Silex
 granite.name: Murs testés
-granite.text: Gagne Granite
+granite.text: Gagne Granit
 planets21.name: Vingt et une
 planets21.text: Gagne 21 planètes
 hard1.name: Encore une fois
@@ -33,9 +33,9 @@ full10.text: Marque 100 points sur 10 planètes
 coins30.name: Petite monnaie
 coins30.text: Gagne 30 pièces
 skills8.name: Tête bien pleine
-skills8.text: Trouve 8 talents
+skills8.text: Trouve 8 techniques
 look.name: Nouveaux habits
-look.text: Achète une apparence
+look.text: Achète une apparence à la boutique
 land.name: Plus une seule case
 land.text: Gagne avec tout le terrain
 cut.name: Coupées de tout
@@ -47,7 +47,7 @@ late.text: Un rival avait déjà assez de terrain. Gagne quand même
 moved.name: Déménagement
 moved.text: Gagne après avoir perdu ta base
 learn5.name: Esprit vif
-learn5.text: Apprends 5 talents dans une même partie
+learn5.text: Apprends 5 techniques dans une même partie
 spires50.name: Compte les aiguilles
 spires50.text: Dégage 50 aiguilles
 free1.name: Terre inconnue
@@ -56,8 +56,8 @@ free10.name: Loin de la maison
 free10.text: Gagne 10 planètes en jeu libre
 rivals3.name: Trois contre un
 rivals3.text: Gagne en jeu libre contre trois rivaux
-sharp3.name: Fortes têtes
-sharp3.text: Gagne en jeu libre à Force 3
+sharp3.name: Fines mouches
+sharp3.text: Gagne en jeu libre à Ruse 3
 week1.name: Cette semaine
 week1.text: Gagne la planète de la semaine
 week5.name: Fidèle au poste

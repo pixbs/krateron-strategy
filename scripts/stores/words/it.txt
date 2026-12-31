@@ -7,17 +7,17 @@ base.text: Prendi una base
 whole.name: Tutti presenti
 whole.text: Vinci un pianeta senza perdere un'unità
 tuff.name: Un solo popolo
-tuff.text: Vinci Tuff
+tuff.text: Vinci Tufo
 obsidian.name: Un favore a Cappuccio
-obsidian.text: Vinci Obsidian
+obsidian.text: Vinci Ossidiana
 galena.name: Spento
 galena.text: Vinci Galena
 amber.name: Avanti il prossimo
-amber.text: Vinci Amber
+amber.text: Vinci Ambra
 flint.name: Buon vicinato
-flint.text: Vinci Flint
+flint.text: Vinci Selce
 granite.name: Mura collaudate
-granite.text: Vinci Granite
+granite.text: Vinci Granito
 planets21.name: Ventuno
 planets21.text: Vinci 21 pianeti
 hard1.name: Ancora una volta
@@ -35,7 +35,7 @@ coins30.text: Guadagna 30 monete
 skills8.name: Buone letture
 skills8.text: Trova 8 abilità
 look.name: Vestiti nuovi
-look.text: Compra un aspetto
+look.text: Compra un aspetto nel negozio
 land.name: Neanche una casella
 land.text: Vinci con tutta la terra
 cut.name: Tagliate fuori

@@ -11,13 +11,13 @@ tuff.text: Gewinne Tuff
 obsidian.name: Ein Gefallen für Kapuze
 obsidian.text: Gewinne Obsidian
 galena.name: Abgeschaltet
-galena.text: Gewinne Galena
+galena.text: Gewinne Bleiglanz
 amber.name: Sie sind dran
-amber.text: Gewinne Amber
+amber.text: Gewinne Bernstein
 flint.name: Gute Nachbarn
-flint.text: Gewinne Flint
+flint.text: Gewinne Feuerstein
 granite.name: Mauern geprüft
-granite.text: Gewinne Granite
+granite.text: Gewinne Granit
 planets21.name: Einundzwanzig
 planets21.text: Gewinne 21 Planeten
 hard1.name: Noch einmal
@@ -35,7 +35,7 @@ coins30.text: Verdiene 30 Münzen
 skills8.name: Belesen
 skills8.text: Finde 8 Techniken
 look.name: Neue Kleider
-look.text: Kauf einen Look
+look.text: Kauf einen Look im Shop
 land.name: Kein Feld mehr frei
 land.text: Gewinne mit dem ganzen Land
 cut.name: Abgeschnitten
@@ -48,16 +48,16 @@ moved.name: Umgezogen
 moved.text: Gewinne nach dem Verlust deiner Basis
 learn5.name: Schnell von Begriff
 learn5.text: Lerne 5 Techniken in einer Partie
-spires50.name: Zähl die Felsen
-spires50.text: Räume 50 Felsen
+spires50.name: Zähl die Felsnadeln
+spires50.text: Räume 50 Felsnadeln
 free1.name: Neuland
 free1.text: Gewinne einen Planeten im freien Spiel
 free10.name: Weit weg von daheim
 free10.text: Gewinne 10 Planeten im freien Spiel
 rivals3.name: Drei gegen einen
 rivals3.text: Gewinne im freien Spiel gegen drei Gegner
-sharp3.name: Starke Gesellschaft
-sharp3.text: Gewinne im freien Spiel bei Stärke 3
+sharp3.name: Schlaue Gesellschaft
+sharp3.text: Gewinne im freien Spiel bei Schläue 3
 week1.name: Diese Woche
 week1.text: Gewinne den Planeten der Woche
 week5.name: Stammgast

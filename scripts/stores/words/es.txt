@@ -7,17 +7,17 @@ base.text: Toma una base
 whole.name: No falta nadie
 whole.text: Gana un planeta sin perder una unidad
 tuff.name: Un solo pueblo
-tuff.text: Gana Tuff
-obsidian.name: Un favor para Hood
-obsidian.text: Gana Obsidian
+tuff.text: Gana Toba
+obsidian.name: Un favor para Capucha
+obsidian.text: Gana Obsidiana
 galena.name: Apagado
 galena.text: Gana Galena
 amber.name: Siguiente
-amber.text: Gana Amber
+amber.text: Gana Ámbar
 flint.name: Buenos vecinos
-flint.text: Gana Flint
+flint.text: Gana Pedernal
 granite.name: Murallas a prueba
-granite.text: Gana Granite
+granite.text: Gana Granito
 planets21.name: Veintiuno
 planets21.text: Gana 21 planetas
 hard1.name: Una vez más
@@ -35,7 +35,7 @@ coins30.text: Gana 30 monedas
 skills8.name: Mucha escuela
 skills8.text: Encuentra 8 habilidades
 look.name: Ropa nueva
-look.text: Compra un aspecto
+look.text: Compra un aspecto en la tienda
 land.name: Ni una casilla libre
 land.text: Gana con todo el terreno
 cut.name: Sin salida
@@ -56,8 +56,8 @@ free10.name: Lejos de casa
 free10.text: Gana 10 planetas en juego libre
 rivals3.name: Tres contra uno
 rivals3.text: Gana en juego libre contra tres rivales
-sharp3.name: Pesos pesados
-sharp3.text: Gana en juego libre con Fuerza 3
+sharp3.name: Zorros viejos
+sharp3.text: Gana en juego libre con Astucia 3
 week1.name: Esta semana
 week1.text: Gana el planeta de la semana
 week5.name: Como de la casa
