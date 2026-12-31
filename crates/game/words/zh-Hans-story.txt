@@ -22,7 +22,7 @@ planet.31.start.3.ring: 这是你的小队。点一下。发亮的格子，它�
 planet.31.claim.1.ring: 那块地归你了。小队每回合能动一次。
 planet.31.claim.2.ring: 拖一拖，星球就会转。背面也有土地。
 planet.31.ore.1.ring: 这座基地是你的。它每回合给1块矿石，矿石能买小队。
-planet.31.rival.1.ring: 蓝方也在占地。抢在他们前面，占住14格中的9格。
+planet.31.rival.1.ring: 蓝方也在占地。抢在他们前面，14格里占住9格。
 planet.31.warn.1.ring: 他们快占够了。快，从他们手里抢地。
 planet.31.win.1.ring: 第一颗星球夺回来了。从现在起，你可以学“2级小队”了。
 planet.31.win.2.ring: 还有两颗。这下他们知道我们要来了。

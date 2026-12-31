@@ -9193,6 +9193,21 @@ n.n....nn..
 n..nnnnnnnn
 ...........
 
+退 11 13
+...........
+n...nnnnnn.
+.n..n....n.
+....nnnnnn.
+....n....n.
+nnn.nnnnnn.
+.nn.n.n...n
+.nn.n..n.n.
+.nn.n.n.n..
+.nn.nn...nn
+n.n........
+n..nnnnnnnn
+...........
+
 选 11 13
 ...........
 n...n..nn..

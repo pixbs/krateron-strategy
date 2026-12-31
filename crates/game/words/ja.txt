@@ -29,7 +29,7 @@
 #   go dark 明かりが消える   its light goes out. The machine's last lights are 明かり too
 # Words that are two:
 #   key.again やり直す   the planet once more       skill.again 再行動   a unit moves once more
-#   done for this turn 行動ずみ
+#   done for this turn 行動済み
 #   sharp 賢さ, 賢い相手  how cleverly the rivals play. Never 強さ
 #   Crossing 水渡り      Harvest 採石: quarrying, not crops          Deep drill 深層ドリル
 # Who says which "you": the top of ja-story.txt. The interface speaks in short plain sentences,
@@ -165,9 +165,9 @@ takes.all-but-high: 高い塔以外のすべて
 unit.takes: {what}を取れる。
 unit.tower-stops: 塔には止められる。
 unit.eats: 電力2と鉱石1を食う。
-unit.raising: ランクを上げるのも1手。
-unit.raised: ランクを上げたのが、このターンの1手。次のターンにまた動ける。
-unit.done: このターンは行動ずみ。
+unit.raising: ランクを上げると、このターンは動けない。
+unit.raised: ランクを上げたので、このターンは動けない。次のターンにまた動ける。
+unit.done: このターンは行動済み。
 
 buy.rank-2: {what}を取れるようになる。
 buy.rank-3: {what}を取れる。毎ターン鉱石を1食う。
@@ -178,18 +178,18 @@ buy.high-tower: 塔を高くする。電力があるかぎり、すべてを止�
 
 taken.any: どのユニットでも取れる。
 taken.any thing=base: どのユニットでも取れる。その鉱石の4分の1も手に入る。
-taken.rank: ランク{rank}で取れる。
-taken.rank thing=base: ランク{rank}で取れる。その鉱石の4分の1も手に入る。
-taken.only: ランク{rank}でしか取れない。
-taken.only thing=base: ランク{rank}でしか取れない。その鉱石の4分の1も手に入る。
-taken.none-here: ランク{rank}でしか取れない。ここにはいない。
+taken.rank: ランク{rank}なら取れる。
+taken.rank thing=base: ランク{rank}なら取れる。その鉱石の4分の1も手に入る。
+taken.only: ランク{rank}でないと取れない。
+taken.only thing=base: ランク{rank}でないと取れない。その鉱石の4分の1も手に入る。
+taken.none-here: ランク{rank}でないと取れない。ここにはいない。
 taken.never: 高い塔に電力があるうちは、誰にも取れない。
-yours.done: 取れるユニットは、もう行動ずみ。
-yours.far: 取れるユニットは、遠すぎる。
+yours.done: 取れるユニットは、もう行動済み。
+yours.far: 取れるユニットが近くにいない。
 
 water.name: 水
 water.text: ここは誰も歩けない。
-water.crossing: 水渡りなら、1マスまたげる。
+water.crossing: 水渡りなら、1マス越えられる。
 spires.name: とがった岩
 spires.text: 何も生まず、広がっていく。ユニットが入れば片づく。
 land.name: 空き地
@@ -201,7 +201,7 @@ base.gives-both: 毎ターン鉱石1と電力1を生む。
 base.gives-ore: 毎ターン鉱石1を生む。
 base.seat: この土地の中心。
 base.units: ユニットはここから出てくる。
-base.new-unit: 新しいユニットは、自分の土地に置けばまだ動ける。外に置くと行動ずみ。
+base.new-unit: 新しいユニットは、自分の土地に置けばまだ動ける。外に置くと行動済み。
 panels.text: 毎ターン電力2を生む。
 drill.text: 毎ターン電力3を鉱石{ore}に変える。
 tower.text: ここと隣のマスで、ランク1と2を止める。
@@ -217,18 +217,18 @@ guarded.high-tower: 隣に高い塔がある。
 guarded.needs: ランク{rank}が必要。
 guarded.never: 電力があるうちは、誰も入れない。
 guarded.nobody: 入れない
-missed.name: そこは無理
-missed.text: 何も買わなかった。
+missed.name: そこには置けない
+missed.text: 何も買っていない。
 dear.name: 足りない
 dear.ore: 鉱石が{price}必要。今は{ore}。
 dear.energy: 電力が{price}必要。今は{energy}。
 
-turn.theirs: 相手の番。
+turn.theirs: 相手のターン。
 climbs.name: 値上がり
 climbs.text: 次の{thing}は鉱石{price}。多く持つほど値が上がる。
 starves.name: 電力不足
 starves.text: このターンの終わりに、ユニット{units}体の明かりが消える。
-wins.name: {side}の勝ちまで{turns}ターン
+wins.name: あと{turns}ターンで{side}の勝ち
 wins.name turns=1: 次のターンで{side}の勝ち
 wins.text: 取り返しきれないほど、土地を奪おう。
 can-win.name: 勝てる
@@ -243,18 +243,18 @@ rival.cut: {side}の土地が分断された
 rival.cut-energy: 相手の鉱石が1増える。そこのユニットが飢えれば、こちらの得。
 rival.cut-ore: こちらの損。新しい基地が、相手の鉱石を1増やす。
 rival.lost-units: {side}がユニットを{units}体失った
-rival.lost-units-text: 切り離されて、基地を作る場所もなかった。
+rival.lost-units-text: 分断されて、新しい基地を作るマスがなかった。
 
 goal.name: 目標
-goal.hold: {land}マス中{wanted}マスを{turns}ターン守る。
-goal.hold turns=1: {land}マス中{wanted}マスを押さえる。
+goal.hold: {land}マス中{wanted}マスを{turns}ターン守れば勝ち。
+goal.hold turns=1: {land}マス中{wanted}マスを押さえれば勝ち。
 goal.you-hold: 今は{own}マス。
-goal.ore: 鉱石を毎ターン{wanted}生む。
+goal.ore: 毎ターンの鉱石を{wanted}にすれば勝ち。
 goal.you-make-ore: 今は{ore}。
-goal.energy: 電力を毎ターン{wanted}生む。
+goal.energy: 毎ターンの電力を{wanted}にすれば勝ち。
 goal.you-make-energy: 今は{energy}。
-goal.take-all: {side}のマスをすべて取る。
-goal.take-all-others: 相手のマスをすべて取る。
+goal.take-all: {side}のマスをすべて取れば勝ち。
+goal.take-all-others: 相手のマスをすべて取れば勝ち。
 goal.left: 残り{tiles}マス。
 
 # One plate, read from top to bottom: 失ったもの / ユニット1体と土地2マス。青のランク2に取られた。
@@ -266,12 +266,12 @@ lost.bases: 基地{bases}か所
 lost.took: {side}のランク{rank}に取られた。
 lost.took-two: {side}のランク{rank}と、{other}のランク{other_rank}に取られた。
 lost.took-many: ユニット{units}体に取られた。
-lost.cut: {side}のランク{rank}に切り離された。基地を作る場所もなかった。
-lost.cut-two: {side}のランク{rank}と、{other}のランク{other_rank}に切り離された。基地を作る場所もなかった。
-lost.cut-many: ユニット{units}体に切り離された。基地を作る場所もなかった。
-lost.cut-some: {units}体は切り離された。基地を作る場所もなかった。
-lost.dark: 電力が切れていた。
-lost.dark-some: {units}体は電力が切れていた。
+lost.cut: {side}のランク{rank}に分断された。新しい基地を作るマスがなかった。
+lost.cut-two: {side}のランク{rank}と、{other}のランク{other_rank}に分断された。新しい基地を作るマスがなかった。
+lost.cut-many: ユニット{units}体に分断された。新しい基地を作るマスがなかった。
+lost.cut-some: {units}体は分断された。新しい基地を作るマスがなかった。
+lost.dark: 電力が足りず、明かりが消えた。
+lost.dark-some: {units}体は電力が足りず、明かりが消えた。
 
 since.took: {side}のランク{rank}に、{thing}を取られた。
 since.took-unit: {side}のランク{rank}に、ランク{lost}を取られた。
@@ -281,8 +281,8 @@ since.it-took: このユニットが、ここの{thing}を取った。
 since.it-took-unit: このユニットが、ここのランク{lost}を取った。
 since.it-took-both: このユニットが、ここのランク{lost}と{thing}を取った。
 since.base: 基地が落ちた。ここに新しい基地ができた。
-since.dark: ユニットの電力が切れた。
-since.cut-off: ユニットが切り離された。基地を作る場所もなかった。
+since.dark: 電力が足りず、ユニットの明かりが消えた。
+since.cut-off: ユニットが分断された。新しい基地を作るマスがなかった。
 since.land: 1ターン前までは、自分の土地だった。
 
 # LESSONS
@@ -303,8 +303,8 @@ lesson.drill: 毎ターン電力3を鉱石2に変える。空き地に建てよ�
 lesson.tower: ここと隣のマスに、ランク1と2を入れない。
 lesson.high-tower: 塔を高くしよう。毎ターン電力3で、すべてを止める。
 lesson.harvest: とがった岩は鉱石2になる。ユニットを送ろう。
-lesson.crossing: ユニットは水を1マスまたげる。向こう岸を試そう。
-lesson.again: 行動ずみのユニットが、電力3でもう一度動ける。
+lesson.crossing: ユニットは水を1マス越えられる。向こう岸を試そう。
+lesson.again: 行動済みのユニットが、電力3でもう一度動ける。
 lesson.deep-drill: ドリルの鉱石が2から3になる。ターンを終えよう。
 
 # SKILLS
@@ -322,15 +322,15 @@ skill.high-tower: 高い塔
 skill-text.rank-2: ユニットのランクを上げる。ランク1、ドリル、基地を取れる。
 skill-text.rank-3: 何でも取れるが、毎ターン鉱石を1食う。
 skill-text.panels: パネルを建てる。毎ターン電力2を生む。
-skill-text.crossing: ユニットが水を1マスまたげる。
+skill-text.crossing: ユニットが水を1マス越えられる。
 skill-text.again: 電力3で、ユニットがもう一度動ける。
 skill-text.drill: ドリルを建てる。電力3を鉱石2に変える。
 skill-text.harvest: とがった岩を片づけると、鉱石2になる。
 skill-text.deep-drill: ドリルの鉱石が2から3になる。
 skill-text.tower: このマスと隣のマスで、ランク1と2を止める。
 skill-text.high-tower: 塔を高くする。電力があるかぎり、すべてを止める。
-skill.learnt: 習得ずみ。
-skill.you-have: 手持ちは{ore}。
+skill.learnt: 習得済み。
+skill.you-have: 手持ちの鉱石は{ore}。
 skill.learn-first: 先に{skill}を習得する。
 skill.win-planet: {planet}で勝つと手に入る。
 
@@ -373,11 +373,11 @@ advice.faster: 相手のほうが速かった。星全体を見て、空いて�
 
 # THE MAP
 map.galaxies: 銀河
-map.tap-galaxy: 取った星 {won}/{all}。銀河をタップ。
-map.tap-planet: 取った星 {won}/{all}。星をタップ。
+map.tap-galaxy: 取った星は{won}/{all}。銀河をタップしよう。
+map.tap-planet: 取った星は{won}/{all}。星をタップしよう。
 map.closed: まだ行けない
 map.win-first: 先に{planets}で勝とう。
-map.win-some: {names}のうち{needs}つで勝つ。|今は{won}。
+map.win-some: {names}のうち{needs}つで勝つと開く。|今は{won}。
 map.of-all: {now}/{all}
 map.win: {galaxy}で勝つ
 map.win-of: {all}つのうち{needs}つ
@@ -392,13 +392,13 @@ store.planet: 星
 store.buy: 買う
 store.use: 使う
 store.in-use: 使用中
-store.yours: 入手ずみ
+store.yours: 入手済み
 store.short: コイン{coins}枚不足
 store.price: コイン{coins}枚
 
 # FREE PLAY
 free.planet: 星{number}
-free.number: この番号は、いつもこの星。
+free.number: この番号なら、いつも同じ星になる。
 free.size: まず、星のサイズ。
 free.rivals: 次に、相手の数。
 free.sharp: 次に、相手の賢さ。
@@ -467,9 +467,9 @@ said.goal-land turns=1: 目標：土地{wanted}のうち{own}
 said.goal-ore: 目標：1ターンの鉱石をあと{wanted}増やす
 said.goal-energy: 目標：1ターンの電力をあと{wanted}増やす
 said.can-win: 勝てる
-said.has-it: {side}は習得ずみ
+said.has-it: {side}は習得済み
 said.costs: 鉱石{ore}
-said.learnt: 習得ずみ
+said.learnt: 習得済み
 said.can-learn: 習得できる
 said.too-dear: 鉱石が足りない
 said.needs-before: 前のスキルが必要

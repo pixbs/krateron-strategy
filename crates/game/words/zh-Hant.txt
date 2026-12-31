@@ -240,16 +240,16 @@ rival.cut: {side}被切成兩塊
 rival.cut-energy: 他們每回合多1塊礦石。但切出去的小隊要是挨餓，對你就是好事。
 rival.cut-ore: 對你不利：新基地會多給他們1塊礦石。
 rival.lost-units: {side}損失{units}支小隊
-rival.lost-units-text: 被切斷了，又沒地方蓋基地。
+rival.lost-units-text: 被切斷了退路，又沒地方冒出基地。
 
 goal.name: 目標
-goal.hold: 佔住{land}格中的{wanted}格，守{turns}回合。
-goal.hold turns=1: 佔住{land}格中的{wanted}格。
-goal.you-hold: 你有{own}格。
-goal.ore: 每回合產出{wanted}塊礦石。
-goal.you-make-ore: 你產出{ore}塊。
-goal.energy: 每回合產出{wanted}點能量。
-goal.you-make-energy: 你產出{energy}點。
+goal.hold: {land}格裡佔住{wanted}格，守住{turns}回合就贏。
+goal.hold turns=1: {land}格裡佔住{wanted}格就贏。
+goal.you-hold: 現在{own}格。
+goal.ore: 每回合產出{wanted}塊礦石就贏。
+goal.you-make-ore: 現在{ore}塊。
+goal.energy: 每回合產出{wanted}點能量就贏。
+goal.you-make-energy: 現在{energy}點。
 goal.take-all: 拿下{side}的每一格土地。
 goal.take-all-others: 拿下對手的每一格土地。
 goal.left: 還剩{tiles}格。
@@ -260,13 +260,13 @@ lost.all: {list}。
 lost.units: {units}支小隊
 lost.tiles: {tiles}格土地
 lost.bases: {bases}座基地
-lost.took: 被{side}{rank}級小隊拿下。
-lost.took-two: 被{side}{rank}級小隊和{other}{other_rank}級小隊拿下。
-lost.took-many: 被{units}支小隊拿下。
-lost.cut: 被{side}{rank}級小隊切斷，又沒地方蓋基地。
-lost.cut-two: 被{side}{rank}級小隊和{other}{other_rank}級小隊切斷，又沒地方蓋基地。
-lost.cut-many: 被{units}支小隊切斷，又沒地方蓋基地。
-lost.cut-some: 有{units}支小隊被切斷，又沒地方蓋基地。
+lost.took: 是{side}{rank}級小隊拿下的。
+lost.took-two: 是{side}{rank}級小隊和{other}{other_rank}級小隊拿下的。
+lost.took-many: 是{units}支小隊拿下的。
+lost.cut: {side}{rank}級小隊切斷了退路，又沒地方冒出基地。
+lost.cut-two: {side}{rank}級小隊和{other}{other_rank}級小隊切斷了退路，又沒地方冒出基地。
+lost.cut-many: {units}支小隊切斷了退路，又沒地方冒出基地。
+lost.cut-some: 有{units}支小隊被切斷退路，又沒地方冒出基地。
 lost.dark: 沒有能量，熄滅了。
 lost.dark-some: 有{units}支沒有能量，熄滅了。
 
@@ -278,7 +278,7 @@ since.it-took-unit: 它拿下了你的{lost}級小隊。
 since.it-took-both: 它拿下了你的{lost}級小隊和{thing}。
 since.base: 你的基地沒了。新的在這裡冒了出來。
 since.dark: 你的小隊沒有能量，熄滅了。
-since.cut-off: 你的小隊被切斷，又沒地方蓋基地。
+since.cut-off: 你的小隊被切斷退路，又沒地方冒出基地。
 since.land: 上回合還是你的。
 
 # Lessons.
@@ -357,8 +357,8 @@ end.open-names: {names}。
 end.more-turns: {turns}回合內贏，分數更高。
 end.more-bases: 不失去基地，分數更高。
 end.more-units: 不損失小隊，分數更高。
-end.held: {side}佔住{land}格中的{wanted}格，守了{turns}回合。
-end.held turns=1: {side}佔住{land}格中的{wanted}格。
+end.held: {side}在{land}格裡佔住{wanted}格，守了{turns}回合。
+end.held turns=1: {side}在{land}格裡佔住了{wanted}格。
 end.last-base: 第{turn}回合：{rank}級小隊拿下你最後一座基地。|沒有空地可以再冒一座了。
 advice.starved: 你的小隊挨餓了。買之前先算一下能量。
 advice.base: 他們越過了你的1級小隊。在基地旁邊留一支2級小隊，或是先下手為強。

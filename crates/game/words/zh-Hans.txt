@@ -172,7 +172,7 @@ taken.rank: {rank}级小队能拿下。
 taken.rank thing=base: {rank}级小队能拿下，还能得到它四分之一的矿石。
 taken.only: 只有{rank}级小队能拿下。
 taken.only thing=base: 只有{rank}级小队能拿下，还能得到它四分之一的矿石。
-taken.none-here: 只有{rank}级小队能拿下。你在这里没有。
+taken.none-here: 只有{rank}级小队能拿下。你这里还没有。
 taken.never: 高塔有能量时，谁也拿不下。
 yours.done: 你的小队这回合都行动过了。
 yours.done units=1: 你的小队这回合已经行动过了。
@@ -238,16 +238,16 @@ rival.cut: {side}被切成两块
 rival.cut-energy: 他们每回合多1块矿石。但切出去的小队要是挨饿，对你就是好事。
 rival.cut-ore: 对你不利：新基地会多给他们1块矿石。
 rival.lost-units: {side}损失{units}支小队
-rival.lost-units-text: 被切断了，又没有地方建基地。
+rival.lost-units-text: 被切断了退路，又没有地方冒出基地。
 
 goal.name: 目标
-goal.hold: 占住{land}格中的{wanted}格，守{turns}回合。
-goal.hold turns=1: 占住{land}格中的{wanted}格。
-goal.you-hold: 你有{own}格。
-goal.ore: 每回合产出{wanted}块矿石。
-goal.you-make-ore: 你产出{ore}块。
-goal.energy: 每回合产出{wanted}点能量。
-goal.you-make-energy: 你产出{energy}点。
+goal.hold: {land}格里占住{wanted}格，守住{turns}回合就赢。
+goal.hold turns=1: {land}格里占住{wanted}格就赢。
+goal.you-hold: 现在{own}格。
+goal.ore: 每回合产出{wanted}块矿石就赢。
+goal.you-make-ore: 现在{ore}块。
+goal.energy: 每回合产出{wanted}点能量就赢。
+goal.you-make-energy: 现在{energy}点。
 goal.take-all: 拿下{side}的每一格土地。
 goal.take-all-others: 拿下对手的每一格土地。
 goal.left: 还剩{tiles}格。
@@ -258,13 +258,13 @@ lost.all: {list}。
 lost.units: {units}支小队
 lost.tiles: {tiles}格土地
 lost.bases: {bases}座基地
-lost.took: 被{side}{rank}级小队拿下。
-lost.took-two: 被{side}{rank}级小队和{other}{other_rank}级小队拿下。
-lost.took-many: 被{units}支小队拿下。
-lost.cut: 被{side}{rank}级小队切断，又没有地方建基地。
-lost.cut-two: 被{side}{rank}级小队和{other}{other_rank}级小队切断，又没有地方建基地。
-lost.cut-many: 被{units}支小队切断，又没有地方建基地。
-lost.cut-some: 有{units}支小队被切断，又没有地方建基地。
+lost.took: 是{side}{rank}级小队拿下的。
+lost.took-two: 是{side}{rank}级小队和{other}{other_rank}级小队拿下的。
+lost.took-many: 是{units}支小队拿下的。
+lost.cut: {side}{rank}级小队切断了退路，又没有地方冒出基地。
+lost.cut-two: {side}{rank}级小队和{other}{other_rank}级小队切断了退路，又没有地方冒出基地。
+lost.cut-many: {units}支小队切断了退路，又没有地方冒出基地。
+lost.cut-some: 有{units}支小队被切断退路，又没有地方冒出基地。
 lost.dark: 没有能量，熄灭了。
 lost.dark-some: 有{units}支没有能量，熄灭了。
 
@@ -276,7 +276,7 @@ since.it-took-unit: 它拿下了你的{lost}级小队。
 since.it-took-both: 它拿下了你的{lost}级小队和{thing}。
 since.base: 你的基地丢了。新的在这里冒了出来。
 since.dark: 你的小队没有能量，熄灭了。
-since.cut-off: 你的小队被切断，又没有地方建基地。
+since.cut-off: 你的小队被切断退路，又没有地方冒出基地。
 since.land: 上回合还是你的。
 
 # Lessons.
@@ -355,8 +355,8 @@ end.open-names: {names}。
 end.more-turns: {turns}回合内赢，得分更高。
 end.more-bases: 不丢基地，得分更高。
 end.more-units: 不损失小队，得分更高。
-end.held: {side}占住{land}格中的{wanted}格，守了{turns}回合。
-end.held turns=1: {side}占住{land}格中的{wanted}格。
+end.held: {side}在{land}格里占住{wanted}格，守了{turns}回合。
+end.held turns=1: {side}在{land}格里占住了{wanted}格。
 end.last-base: 第{turn}回合：{rank}级小队拿下了你最后的基地。|没有空地再冒一座了。
 advice.starved: 你的小队挨饿了。买之前先算算能量。
 advice.base: 他们打穿了你的1级小队。在基地旁留一支2级小队，或者先下手。
