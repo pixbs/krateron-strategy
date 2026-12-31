@@ -179,25 +179,25 @@ takes.all-but-high: tudo, menos torreão
 unit.takes: Toma {what}.
 unit.tower-stops: Uma torre barra a passagem.
 unit.eats: Come 2 de energia e 1 de minério.
-unit.raising: A promoção gasta a jogada.
-unit.raised: A promoção gastou a jogada. Ela joga de novo no próximo turno.
+unit.raising: Promover gasta a jogada.
+unit.raised: Foi promovida e gastou a jogada. Ela joga de novo no próximo turno.
 unit.done: Ela já jogou neste turno.
 
 buy.rank-2: Passa a tomar {what}.
 buy.rank-3: Toma {what} e come 1 de minério por turno.
 buy.panels: Construa painéis. Eles dão 2 de energia por turno.
 buy.drill: Construa brocas. Elas transformam 3 de energia em {ore} de minério.
-buy.tower: Barra patentes 1 e 2, na própria casa e ao lado.
+buy.tower: Barra patentes 1 e 2 na própria casa e nas vizinhas.
 buy.high-tower: Aumente uma torre. Ela vira torreão e barra todos, enquanto houver energia.
 
-taken.any: Qualquer unidade toma isso.
-taken.any thing=base: Qualquer unidade toma a base e leva um quarto do minério.
-taken.rank: Uma patente {rank} toma isso.
-taken.rank thing=base: Uma patente {rank} toma a base e leva um quarto do minério.
-taken.only: Só uma patente {rank} toma isso.
-taken.only thing=base: Só uma patente {rank} toma a base, e leva um quarto do minério.
-taken.none-here: Só uma patente {rank} toma isso. Você não tem nenhuma aqui.
-taken.never: Ninguém toma isso enquanto o torreão tiver energia.
+taken.any: Basta qualquer unidade.
+taken.any thing=base: Basta qualquer unidade. Um quarto do minério vem junto.
+taken.rank: Basta uma patente {rank}.
+taken.rank thing=base: Basta uma patente {rank}. Um quarto do minério vem junto.
+taken.only: Só com uma patente {rank}.
+taken.only thing=base: Só com uma patente {rank}. Um quarto do minério vem junto.
+taken.none-here: Só com uma patente {rank}. Você não tem nenhuma aqui.
+taken.never: Ninguém passa enquanto o torreão tiver energia.
 yours.done: As suas unidades já jogaram neste turno.
 yours.done units=1: A sua unidade já jogou neste turno.
 yours.far: As suas unidades estão longe demais.
@@ -209,18 +209,18 @@ water.crossing: A Travessia pula uma casa.
 spires.name: Agulhas
 spires.text: Rocha selvagem: não dá nada e se espalha. Entre para limpar.
 land.name: Terra vazia
-land.gives: Dá 1 de energia por turno.
+land.gives: Gera 1 de energia por turno.
 land.walk: Suas unidades andam aqui.
-land.tower: Uma torre protege a terra ao lado.
+land.tower: Uma torre protege as casas vizinhas.
 
-base.gives-both: Dá 1 de minério e 1 de energia por turno.
-base.gives-ore: Dá 1 de minério por turno.
+base.gives-both: Gera 1 de minério e 1 de energia por turno.
+base.gives-ore: Gera 1 de minério por turno.
 base.seat: O coração da sua terra.
-base.units: As suas unidades saem daqui.
-base.new-unit: Na sua terra, uma unidade nova ainda joga. Em terra nova, ela já jogou.
+base.units: Suas unidades surgem aqui.
+base.new-unit: Na sua terra, a unidade nova já pode jogar. Em terra recém-tomada, só no próximo turno.
 panels.text: Dão 2 de energia por turno.
 drill.text: Transforma 3 de energia em {ore} de minério por turno.
-tower.text: Barra patentes 1 e 2, aqui e ao lado.
+tower.text: Barra patentes 1 e 2, aqui e nas casas vizinhas.
 high-tower.text: Barra todos, aqui e ao lado. Come {energy} de energia por turno.
 again.name: Jogar de novo
 again.text: Uma unidade joga mais uma vez por {energy} de energia.
@@ -239,7 +239,7 @@ dear.name: Caro demais
 dear.ore: Custa {price} de minério, você tem {ore}.
 dear.energy: Custa {price} de energia, você tem {energy}.
 
-turn.theirs: Agora é a vez deles.
+turn.theirs: Agora é a vez dele.
 climbs.name: Os preços sobem
 climbs.text: A próxima {thing} custa {price} de minério. Cada uma que você tem soma 1.
 climbs.text thing=panels: Os próximos {thing} custam {price} de minério. Cada um que você tem soma 1.
@@ -286,12 +286,13 @@ lost.tiles tiles=one: {tiles} casa
 lost.tiles: {tiles} casas
 lost.bases bases=one: {bases} base
 lost.bases: {bases} bases
-lost.took: Foi uma patente {rank} do {side}.
-lost.took-two: Foram uma patente {rank} do {side} e uma patente {other_rank} do {other}.
-lost.took-many: Foram {units} unidades.
-lost.cut: Uma patente {rank} do {side} isolou as suas unidades. Não cabia outra base.
-lost.cut-two: Uma patente {rank} do {side} e uma patente {other_rank} do {other} isolaram as suas unidades. Não cabia outra base.
-lost.cut-many: {units} unidades isolaram as suas. Não cabia outra base.
+lost.took: Foram tomadas por uma patente {rank} do {side}.
+lost.took count=1: Foi tomada por uma patente {rank} do {side}.
+lost.took-two: Foram tomadas por uma patente {rank} do {side} e uma patente {other_rank} do {other}.
+lost.took-many: Foram tomadas por {units} unidades.
+lost.cut: Uma patente {rank} do {side} isolou as suas unidades. Não havia espaço para outra base.
+lost.cut-two: Uma patente {rank} do {side} e uma patente {other_rank} do {other} isolaram as suas unidades. Não havia espaço para outra base.
+lost.cut-many: {units} unidades isolaram as suas. Não havia espaço para outra base.
 lost.cut-some units=one: {units} unidade ficou isolada, sem espaço para uma base.
 lost.cut-some: {units} unidades ficaram isoladas, sem espaço para uma base.
 lost.dark: Elas ficaram sem energia.
@@ -358,7 +359,7 @@ skill-text.again: Uma unidade joga mais uma vez por 3 de energia.
 skill-text.drill: Construa brocas. Elas transformam 3 de energia em 2 de minério.
 skill-text.harvest: Limpar agulhas rende 2 de minério.
 skill-text.deep-drill: Cada broca dá 3 de minério em vez de 2.
-skill-text.tower: Barra patentes 1 e 2, na própria casa e ao lado.
+skill-text.tower: Barra patentes 1 e 2 na própria casa e nas vizinhas.
 skill-text.high-tower: Aumente uma torre. Ela vira torreão e barra todos, enquanto houver energia.
 skill.learnt: Já aprendida.
 skill.you-have: Você tem {ore}.
@@ -374,7 +375,7 @@ gift-text.size-6: Tamanho 6 no jogo livre.
 gift-text.rivals-3: Um terceiro rival no jogo livre.
 gift-text.sharp: Os rivais mais astutos no jogo livre.
 
-end.name: {planet}|está com o {side}
+end.name: {planet}|ficou com o {side}
 end.name side=red: {planet}|está com você
 end.turns: Turnos
 end.units-lost: Unidades perdidas
@@ -389,11 +390,11 @@ end.of-all: {now} de {all}
 end.opens: {galaxy} está aberta.
 end.open-more: {galaxies} galáxias abertas
 end.open-names: {names}.
-end.more-turns: Em {turns} turnos, vale mais pontos.
-end.more-bases: Sem perder nenhuma base, vale mais pontos.
-end.more-units: Sem perder nenhuma unidade, vale mais pontos.
-end.held: O {side} segurou {wanted} de {land} casas por {turns} turnos.
-end.held turns=1: O {side} segurou {wanted} de {land} casas.
+end.more-turns: Vença em {turns} turnos e ganhe mais pontos.
+end.more-bases: Não perca nenhuma base e ganhe mais pontos.
+end.more-units: Não perca nenhuma unidade e ganhe mais pontos.
+end.held: O {side} dominou {wanted} de {land} casas por {turns} turnos.
+end.held turns=1: O {side} dominou {wanted} de {land} casas.
 end.last-base: Turno {turn}: uma patente {rank} tomou sua última base.|Não sobrou casa livre para outra.
 advice.starved: Faltou energia para suas unidades. Faça as contas antes de comprar.
 advice.base: Ele passou pela patente 1. Deixe uma patente 2 ao lado da base ou ataque primeiro.
@@ -404,9 +405,9 @@ advice.faster: Ele foi mais rápido. Olhe o planeta inteiro e tome primeiro o la
 map.galaxies: Galáxias
 map.tap-galaxy: Seus planetas: {won} de {all}. Toque numa galáxia.
 map.tap-planet: Seus planetas: {won} de {all}. Toque num planeta.
-map.closed: Fechado
+map.closed: Bloqueado
 map.win-first: Vença {planets} primeiro.
-map.win-some: Vença {needs} de {names}.|Você tem {won}.
+map.win-some: Vença {needs} destas galáxias: {names}.|Você venceu {won}.
 map.of-all: {now} de {all}
 map.win: Vença {galaxy}
 map.win-of: Vença {needs} de {all}
@@ -428,7 +429,7 @@ store.price coins=one: {coins} moeda
 store.price: {coins} moedas
 
 free.planet: Planeta {number}
-free.number: Este número é sempre este planeta.
+free.number: Este número sempre gera o mesmo planeta.
 free.size: Primeiro, o tamanho.
 free.rivals: Depois, quantos rivais.
 free.sharp: Depois, a astúcia deles.

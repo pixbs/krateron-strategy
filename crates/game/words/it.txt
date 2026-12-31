@@ -177,7 +177,7 @@ takes.all-but-high: tutto, tranne i torrioni
 unit.takes: Prende {what}.
 unit.tower-stops: Una torre la ferma.
 unit.eats: Mangia 2 di energia e 1 di minerale.
-unit.raising: La promozione vale come mossa.
+unit.raising: Promuoverla consuma la mossa.
 unit.raised: La promozione era la sua mossa. Al prossimo turno si muove di nuovo.
 unit.done: Ha già mosso in questo turno.
 
@@ -185,16 +185,16 @@ buy.rank-2: Prenderà {what}.
 buy.rank-3: Prende {what} e mangia 1 di minerale a turno.
 buy.panels: Costruisci pannelli. Danno 2 di energia a turno.
 buy.drill: Costruisci trivelle. Trasformano 3 di energia in {ore} di minerale.
-buy.tower: Ferma i gradi 1 e 2, sulla sua casella e accanto.
+buy.tower: Ferma i gradi 1 e 2 sulla sua casella e su quelle vicine.
 buy.high-tower: Alza una torre. Ferma tutti, finché hai energia.
 
-taken.any: Basta una qualsiasi unità.
-taken.any thing=base: Basta una qualsiasi unità. Un quarto del minerale è tuo.
-taken.rank: Basta un grado {rank}.
-taken.rank thing=base: Basta un grado {rank}. Un quarto del minerale è tuo.
-taken.only: Serve un grado {rank}.
-taken.only thing=base: Serve un grado {rank}. Un quarto del minerale è tuo.
-taken.none-here: Serve un grado {rank}. Qui non ne hai.
+taken.any: Qui basta una qualsiasi unità.
+taken.any thing=base: Qui basta una qualsiasi unità. Un quarto del minerale è tuo.
+taken.rank: Qui basta un grado {rank}.
+taken.rank thing=base: Qui basta un grado {rank}. Un quarto del minerale è tuo.
+taken.only: Qui serve un grado {rank}.
+taken.only thing=base: Qui serve un grado {rank}. Un quarto del minerale è tuo.
+taken.none-here: Qui serve un grado {rank}. Tu qui non ne hai.
 taken.never: Nessuno passa finché il torrione ha energia.
 yours.done: Le tue unità hanno già mosso in questo turno.
 yours.done units=1: La tua unità ha già mosso in questo turno.
@@ -207,18 +207,18 @@ water.crossing: Con Guado si supera una casella.
 spires.name: Guglie
 spires.text: Roccia selvatica: non dà nulla e si allarga. Entra per abbatterla.
 land.name: Terra vuota
-land.gives: Dà 1 di energia a turno.
+land.gives: Produce 1 di energia a turno.
 land.walk: Qui camminano le tue unità.
-land.tower: Una torre protegge la terra accanto.
+land.tower: Una torre protegge le caselle vicine.
 
-base.gives-both: Dà 1 di minerale e 1 di energia a turno.
-base.gives-ore: Dà 1 di minerale a turno.
+base.gives-both: Produce 1 di minerale e 1 di energia a turno.
+base.gives-ore: Produce 1 di minerale a turno.
 base.seat: Il cuore della tua terra.
 base.units: Le tue unità escono da qui.
-base.new-unit: Sulla tua terra una nuova unità può muovere subito. Su terra nuova ha già mosso.
+base.new-unit: Sulla tua terra una nuova unità può muoversi subito. Su terra appena presa, dal prossimo turno.
 panels.text: Danno 2 di energia a turno.
 drill.text: Trasforma 3 di energia in {ore} di minerale a turno.
-tower.text: Ferma i gradi 1 e 2, qui e accanto.
+tower.text: Ferma i gradi 1 e 2, qui e sulle caselle vicine.
 high-tower.text: Ferma tutti, qui e accanto. Mangia {energy} di energia a turno.
 again.name: Muovi ancora
 again.text: Un'unità si muove un'altra volta per {energy} di energia.
@@ -284,9 +284,10 @@ lost.tiles tiles=one: {tiles} casella
 lost.tiles: {tiles} caselle
 lost.bases bases=one: {bases} base
 lost.bases: {bases} basi
-lost.took: È stato un grado {rank} dei {side}.
-lost.took-two: Sono stati un grado {rank} dei {side} e un grado {other_rank} dei {other}.
-lost.took-many: Sono state {units} unità.
+lost.took: Le ha prese un grado {rank} dei {side}.
+lost.took count=1: L'ha presa un grado {rank} dei {side}.
+lost.took-two: Le hanno prese un grado {rank} dei {side} e un grado {other_rank} dei {other}.
+lost.took-many: Le hanno prese {units} unità.
 lost.cut: Un grado {rank} dei {side} le ha tagliate fuori. Non c'era posto per una base.
 lost.cut-two: Un grado {rank} dei {side} e un grado {other_rank} dei {other} le hanno tagliate fuori. Non c'era posto per una base.
 lost.cut-many: {units} unità le hanno tagliate fuori. Non c'era posto per una base.
@@ -351,12 +352,12 @@ skill.high-tower: Torrione
 skill-text.rank-2: Promuovi un'unità. Prende grado 1, trivelle e basi.
 skill-text.rank-3: Prende tutto e mangia 1 di minerale a turno.
 skill-text.panels: Costruisci pannelli. Danno 2 di energia a turno.
-skill-text.crossing: Le unità guadano una casella d'acqua.
+skill-text.crossing: Le unità possono attraversare una casella d'acqua.
 skill-text.again: Un'unità si muove un'altra volta per 3 di energia.
 skill-text.drill: Costruisci trivelle. Trasformano 3 di energia in 2 di minerale.
 skill-text.harvest: Abbattere guglie rende 2 di minerale.
 skill-text.deep-drill: Ogni trivella dà 3 di minerale invece di 2.
-skill-text.tower: Ferma i gradi 1 e 2, sulla sua casella e accanto.
+skill-text.tower: Ferma i gradi 1 e 2 sulla sua casella e su quelle vicine.
 skill-text.high-tower: Alza una torre. Ferma tutti, finché hai energia.
 skill.learnt: Già imparata.
 skill.you-have: Hai {ore}.
@@ -387,9 +388,9 @@ end.of-all: {now} di {all}
 end.opens: {galaxy} è aperta.
 end.open-more: {galaxies} galassie aperte
 end.open-names: {names}.
-end.more-turns: In {turns} turni vale più punti.
-end.more-bases: Senza perdere basi vale più punti.
-end.more-units: Senza perdere unità vale più punti.
+end.more-turns: In {turns} turni fai più punti.
+end.more-bases: Senza perdere basi fai più punti.
+end.more-units: Senza perdere unità fai più punti.
 end.held: I {side} hanno tenuto {wanted} caselle su {land} per {turns} turni.
 end.held turns=1: I {side} hanno tenuto {wanted} caselle su {land}.
 end.last-base: Turno {turn}: il grado {rank} ha preso la tua ultima base.|Non restava una casella per un'altra.
@@ -402,14 +403,14 @@ advice.faster: Sono stati più veloci. Guarda tutto il pianeta e prendi prima il
 map.galaxies: Galassie
 map.tap-galaxy: Pianeti tuoi: {won} su {all}. Tocca una galassia.
 map.tap-planet: Pianeti tuoi: {won} su {all}. Tocca un pianeta.
-map.closed: Chiuso
+map.closed: Bloccato
 map.win-first: Prima vinci {planets}.
-map.win-some: Vinci {needs} tra {names}.|Ne hai {won}.
+map.win-some: Vinci {needs} di queste galassie: {names}.|Finora: {won}.
 map.of-all: {now} di {all}
 map.win: Vinci {galaxy}
 map.win-of: Vinci {needs} su {all}
 map.you-have: Hai
-map.you-get: Ottieni
+map.you-get: Premio
 
 # THE STORE. Coins buy another look for his own side: units, buildings, planet.
 key.store: Negozio
@@ -426,7 +427,7 @@ store.price coins=one: {coins} moneta
 store.price: {coins} monete
 
 free.planet: Pianeta {number}
-free.number: Questo numero dà sempre questo pianeta.
+free.number: Con questo numero ritrovi sempre lo stesso pianeta.
 free.size: Prima la misura.
 free.rivals: Poi quanti rivali.
 free.sharp: Poi la loro astuzia.

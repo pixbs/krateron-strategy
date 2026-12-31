@@ -192,38 +192,24 @@ takes.all-but-high: tout, sauf un haut bastion
 unit.takes: Prend {what}.
 unit.tower-stops: Un bastion l’arrête.
 unit.eats: Mange 2 d’énergie et 1 de minerai.
-unit.raising: Changer de rang lui coûte son coup.
-unit.raised: Changer de rang lui a coûté son coup. Elle rejoue au prochain tour.
-unit.done: Elle a déjà joué ce tour.
+unit.raising: Si elle change de rang, elle ne bouge plus ce tour.
+unit.raised: Elle a changé de rang. Elle rejoue au prochain tour.
+unit.done: A déjà joué ce tour.
 
 buy.rank-2: Prendra {what}.
 buy.rank-3: Prendra {what}, et mangera 1 de minerai par tour.
 buy.panels: Construis des panneaux. Ils donnent 2 d’énergie par tour.
 buy.drill: Construis une foreuse. Elle change 3 d’énergie en {ore} de minerai.
-buy.tower: Arrête les rangs 1 et 2, sur sa case et à côté.
+buy.tower: Arrête les rangs 1 et 2 sur sa case et les cases voisines.
 buy.high-tower: Rehausse un bastion. Il arrête tout, tant que tu as de l’énergie.
 
-taken.any: N’importe quelle unité la prend.
-taken.any thing=land: N’importe quelle unité le prend.
-taken.any thing=panels: N’importe quelle unité les prend.
-taken.any thing=base: N’importe quelle unité la prend, et un quart de son minerai.
-taken.rank: Un rang {rank} la prend.
-taken.rank thing=land: Un rang {rank} le prend.
-taken.rank thing=tower: Un rang {rank} le prend.
-taken.rank thing=high-tower: Un rang {rank} le prend.
-taken.rank thing=panels: Un rang {rank} les prend.
-taken.rank thing=base: Un rang {rank} la prend, et un quart de son minerai.
-taken.only: Seul un rang {rank} la prend.
-taken.only thing=land: Seul un rang {rank} le prend.
-taken.only thing=tower: Seul un rang {rank} le prend.
-taken.only thing=high-tower: Seul un rang {rank} le prend.
-taken.only thing=panels: Seul un rang {rank} les prend.
-taken.only thing=base: Seul un rang {rank} la prend, et un quart de son minerai.
-taken.none-here: Seul un rang {rank} la prend. Tu n’en as pas ici.
-taken.none-here thing=land: Seul un rang {rank} le prend. Tu n’en as pas ici.
-taken.none-here thing=tower: Seul un rang {rank} le prend. Tu n’en as pas ici.
-taken.none-here thing=high-tower: Seul un rang {rank} le prend. Tu n’en as pas ici.
-taken.none-here thing=panels: Seul un rang {rank} les prend. Tu n’en as pas ici.
+taken.any: N’importe quelle unité suffit.
+taken.any thing=base: N’importe quelle unité suffit. Un quart de son minerai sera à toi.
+taken.rank: Un rang {rank} suffit.
+taken.rank thing=base: Un rang {rank} suffit. Un quart de son minerai sera à toi.
+taken.only: Il faut un rang {rank}.
+taken.only thing=base: Il faut un rang {rank}. Un quart de son minerai sera à toi.
+taken.none-here: Il faut un rang {rank}. Tu n’en as pas ici.
 taken.never: Personne ne la prend tant que le haut bastion a de l’énergie.
 taken.never thing=land: Personne ne le prend tant que le haut bastion a de l’énergie.
 taken.never thing=tower: Personne ne le prend tant que le haut bastion a de l’énergie.
@@ -240,18 +226,18 @@ water.crossing: Avec Gué, une unité franchit une case d’eau.
 spires.name: Aiguilles
 spires.text: Roche sauvage : ne donne rien et s’étend. Envoie une unité dessus pour la dégager.
 land.name: Terrain vide
-land.gives: Donne 1 d’énergie par tour.
+land.gives: Produit 1 d’énergie par tour.
 land.walk: Tes unités y marchent.
-land.tower: Un bastion garde le terrain d’à côté.
+land.tower: Un bastion protège les cases voisines.
 
-base.gives-both: Donne 1 de minerai et 1 d’énergie par tour.
-base.gives-ore: Donne 1 de minerai par tour.
+base.gives-both: Produit 1 de minerai et 1 d’énergie par tour.
+base.gives-ore: Produit 1 de minerai par tour.
 base.seat: Le cœur de ton territoire.
-base.units: Tes unités sortent d’ici.
-base.new-unit: Une unité posée chez toi peut encore bouger. Ailleurs, son coup est joué.
+base.units: Tes unités apparaissent ici.
+base.new-unit: Une unité créée sur ton territoire peut encore bouger. Ailleurs, elle attend le prochain tour.
 panels.text: Donnent 2 d’énergie par tour.
 drill.text: Change 3 d’énergie en {ore} de minerai par tour.
-tower.text: Arrête les rangs 1 et 2, ici et à côté.
+tower.text: Arrête les rangs 1 et 2, ici et sur les cases voisines.
 high-tower.text: Arrête tout, ici et à côté. Mange {energy} d’énergie par tour.
 again.name: Bouger encore
 again.text: Une unité bouge une fois de plus pour {energy} d’énergie.
@@ -330,15 +316,15 @@ lost.took-two other=green: {side} (rang {rank}) et les Verts (rang {other_rank})
 lost.took-two other=blue: {side} (rang {rank}) et les Bleus (rang {other_rank}) les ont prises.
 lost.took-two: {side} (rang {rank}), puis {other} (rang {other_rank}) les ont prises.
 lost.took-many: {units} unités les ont prises.
-lost.cut: {side} les ont isolées avec un rang {rank}, sans place pour une base.
-lost.cut-two other=red: {side} (rang {rank}) et les Rouges (rang {other_rank}) les ont isolées, sans place pour une base.
-lost.cut-two other=yellow: {side} (rang {rank}) et les Jaunes (rang {other_rank}) les ont isolées, sans place pour une base.
-lost.cut-two other=green: {side} (rang {rank}) et les Verts (rang {other_rank}) les ont isolées, sans place pour une base.
-lost.cut-two other=blue: {side} (rang {rank}) et les Bleus (rang {other_rank}) les ont isolées, sans place pour une base.
-lost.cut-two: {side} (rang {rank}), puis {other} (rang {other_rank}) les ont isolées, sans place pour une base.
-lost.cut-many: {units} unités les ont isolées, sans place pour une base.
-lost.cut-some units=one: {units} unité était isolée, sans place pour une base.
-lost.cut-some: {units} unités étaient isolées, sans place pour une base.
+lost.cut: {side} les ont isolées avec un rang {rank}. Il n’y avait pas la place pour une base.
+lost.cut-two other=red: {side} (rang {rank}) et les Rouges (rang {other_rank}) les ont isolées. Il n’y avait pas la place pour une base.
+lost.cut-two other=yellow: {side} (rang {rank}) et les Jaunes (rang {other_rank}) les ont isolées. Il n’y avait pas la place pour une base.
+lost.cut-two other=green: {side} (rang {rank}) et les Verts (rang {other_rank}) les ont isolées. Il n’y avait pas la place pour une base.
+lost.cut-two other=blue: {side} (rang {rank}) et les Bleus (rang {other_rank}) les ont isolées. Il n’y avait pas la place pour une base.
+lost.cut-two: {side} (rang {rank}), puis {other} (rang {other_rank}) les ont isolées. Il n’y avait pas la place pour une base.
+lost.cut-many: {units} unités les ont isolées. Il n’y avait pas la place pour une base.
+lost.cut-some units=one: {units} unité était isolée. Il n’y avait pas la place pour une base.
+lost.cut-some: {units} unités étaient isolées. Il n’y avait pas la place pour une base.
 lost.dark count=1: Elle n’avait plus d’énergie.
 lost.dark: Elles n’avaient plus d’énergie.
 lost.dark-some units=one: {units} n’avait plus d’énergie.
@@ -368,7 +354,7 @@ since.it-took-both thing=high-tower: Il a pris ton rang {lost} et ton {thing}.
 since.it-took-both thing=panels: Il a pris ton rang {lost} et tes {thing}.
 since.base: Ta base est tombée. Une nouvelle se dresse ici.
 since.dark: Ton unité n’avait plus d’énergie.
-since.cut-off: Ton unité était isolée, sans place pour une base.
+since.cut-off: Ton unité était isolée. Il n’y avait pas la place pour une base.
 since.land: C’était à toi il y a un tour.
 
 # LESSONS: four rows of about 22 letters.
@@ -413,7 +399,7 @@ skill-text.again: Une unité bouge une fois de plus pour 3 d’énergie.
 skill-text.drill: Construis des foreuses. Elles changent 3 d’énergie en 2 de minerai.
 skill-text.harvest: Dégager des aiguilles rapporte 2 de minerai.
 skill-text.deep-drill: Chaque foreuse donne 3 de minerai au lieu de 2.
-skill-text.tower: Arrête les rangs 1 et 2, sur sa case et à côté.
+skill-text.tower: Arrête les rangs 1 et 2 sur sa case et les cases voisines.
 skill-text.high-tower: Rehausse un bastion. Il arrête tout, tant que tu as de l’énergie.
 skill.learnt: Apprise.
 skill.you-have: Tu en as {ore}.
@@ -435,7 +421,7 @@ end.name side=red: {planet}|est à toi
 end.turns: Tours
 end.units-lost: Unités perdues
 end.bases-lost: Bases perdues
-end.turns-of: Tours : {turns}, c’est bien à {par}
+end.turns-of: Tours : {turns} (objectif : {par})
 end.units-lost-of: Unités perdues {units}
 end.bases-lost-of: Bases perdues {bases}
 end.score: Score
@@ -445,13 +431,13 @@ end.of-all: {now} sur {all}
 end.opens: {galaxy} est ouverte.
 end.open-more: {galaxies} galaxies sont ouvertes
 end.open-names: {names}.
-end.more-turns: En {turns} tours, le score est meilleur.
-end.more-bases: Sans perdre de base, le score est meilleur.
-end.more-units: Sans perdre d’unité, le score est meilleur.
+end.more-turns: Finis en {turns} tours pour un meilleur score.
+end.more-bases: Ne perds aucune base pour un meilleur score.
+end.more-units: Ne perds aucune unité pour un meilleur score.
 end.held: {side} ont tenu {wanted} cases sur {land} pendant {turns} tours.
 end.held turns=1: {side} ont tenu {wanted} cases sur {land}.
 end.last-base: Tour {turn} : un rang {rank} a pris ta dernière base.|Plus une case libre pour en fonder une autre.
-advice.starved: Tes unités ont manqué d’énergie. Compte-la avant d’acheter.
+advice.starved: Tes unités ont manqué d’énergie. Vérifie ton énergie avant d’acheter.
 advice.base: Ils ont passé tes rangs 1. Garde un rang 2 près de la base, ou frappe en premier.
 advice.units: Ils avaient plus d’unités. Chacune prend une case par tour.
 advice.ore: Tu as gardé ton minerai. En réserve, il ne sert à rien.
@@ -465,7 +451,7 @@ map.tap-planet: {won} planètes sur {all} sont à toi. Touche une planète.
 map.tap-planet won=one: {won} planète sur {all} est à toi. Touche une planète.
 map.closed: Fermée
 map.win-first: Gagne d’abord : {planets}.
-map.win-some: Gagnes-en {needs} : {names}.|Tu en as {won}.
+map.win-some: Gagne {needs} de ces galaxies : {names}.|Gagnées : {won}.
 map.of-all: {now} sur {all}
 map.win: Gagne {galaxy}
 map.win-of: Gagnes-en {needs} sur {all}
@@ -488,7 +474,7 @@ store.price: {coins} pièces
 
 # FREE PLAY.
 free.planet: Planète {number}
-free.number: Ce numéro donne toujours cette planète.
+free.number: Ce numéro donne toujours la même planète.
 free.size: D’abord sa taille.
 free.rivals: Puis le nombre de rivaux.
 free.sharp: Puis leur ruse.
