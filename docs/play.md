@@ -420,8 +420,8 @@ Shown when a planet is won: [phone](interface/win-phone.png), [desktop](interfac
 | `free10` | Far from home | Win 10 planets in free play | 25 | 10 | match |
 | `rivals3` | Three against one | Win in free play against three rivals | 20 | | match |
 | `sharp3` | Sharp company | Win in free play at Sharp 3 | 25 | | match |
-| `week1` | This week | Win the planet of the week | 10 | | match |
-| `week5` | Regular | Win the planet of the week in 5 different weeks | 30 | 5 | match |
+| `week1` | This week | Win the weekly planet | 10 | | match |
+| `week5` | Regular | Win the weekly planet in 5 different weeks | 30 | 5 | match |
 
 - **From the save**: counted each time from the wins, the skills, the coins and what was bought. So who comes from an older version has them at once. 46 is not on the map and counts for its coins only. Coins that were spent count too.
 - **From the match**: noted in the save when the turn or the match ends, for Undo can take a turn back. `done` holds the ids, `count spires 12` and `count free 3` what goes on over many matches. A match that is opened again is played again from its commands, and that notes nothing.

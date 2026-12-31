@@ -15,23 +15,23 @@ const WORDS = join(ROOT, 'scripts/stores/words');
 const PICTURES = join(ROOT, '.look/stores');
 const APP = 'co.dimm.krateron';
 
-// The file of a language, what it is called at Apple, and at Google. Spanish stands for Mexico too: 16 countries read that one.
+// The file of a language, what it is called at Apple, and at Google. Spanish stands for Latin America too, there Apple shows the one of Mexico.
 const LANGUAGES = [
-  ['en', ['en-US'], 'en-US'],
-  ['de', ['de-DE'], 'de-DE'],
-  ['es', ['es-ES', 'es-MX'], 'es-ES'],
-  ['fr', ['fr-FR'], 'fr-FR'],
-  ['id', ['id'], 'id'],
-  ['it', ['it'], 'it-IT'],
-  ['ja', ['ja'], 'ja-JP'],
-  ['ko', ['ko'], 'ko-KR'],
-  ['pl', ['pl'], 'pl-PL'],
-  ['pt', ['pt-BR'], 'pt-BR'],
-  ['ru', ['ru'], 'ru-RU'],
-  ['tr', ['tr'], 'tr-TR'],
-  ['uk', ['uk'], 'uk'],
-  ['zh-Hans', ['zh-Hans'], 'zh-CN'],
-  ['zh-Hant', ['zh-Hant'], 'zh-TW'],
+  ['en', ['en-US'], ['en-US']],
+  ['de', ['de-DE'], ['de-DE']],
+  ['es', ['es-ES', 'es-MX'], ['es-ES', 'es-419']],
+  ['fr', ['fr-FR'], ['fr-FR']],
+  ['id', ['id'], ['id']],
+  ['it', ['it'], ['it-IT']],
+  ['ja', ['ja'], ['ja-JP']],
+  ['ko', ['ko'], ['ko-KR']],
+  ['pl', ['pl'], ['pl-PL']],
+  ['pt', ['pt-BR'], ['pt-BR']],
+  ['ru', ['ru'], ['ru-RU']],
+  ['tr', ['tr'], ['tr-TR']],
+  ['uk', ['uk'], ['uk']],
+  ['zh-Hans', ['zh-Hans'], ['zh-CN']],
+  ['zh-Hant', ['zh-Hant'], ['zh-TW']],
 ];
 
 const WEEK = 7 * 24 * 60 * 60 * 1000;
@@ -444,9 +444,9 @@ function google(list, words, only) {
     if (only.length && !only.includes(id)) continue;
     const { name, text } = words.en(id);
     metadata.push([name, text, steps ? 'True' : 'False', steps ?? '', 'Revealed', points, at + 1]);
-    for (const [language, , locale] of LANGUAGES.slice(1)) {
+    for (const [language, , locales] of LANGUAGES.slice(1)) {
       const here = words[language](id);
-      localizations.push([name, here.name, here.text, locale]);
+      for (const locale of locales) localizations.push([name, here.name, here.text, locale]);
     }
     const icon = picture('google', id, 512, 512);
     if (!icon) continue;
@@ -455,7 +455,7 @@ function google(list, words, only) {
   }
   const boards = BOARDS.flatMap(({ id, from, to }, at) => [
     `${id}: numbers without decimals, larger is better, limits ${from} to ${to}, list order ${at + 1}`,
-    ...LANGUAGES.map(([language, , locale]) => `  ${locale}  ${words[language](`board.${id}`).name}`),
+    ...LANGUAGES.map(([language, , locales]) => `  ${locales.join(', ')}  ${words[language](`board.${id}`).name}`),
   ]);
   for (const { id } of BOARDS) picture('google', `board.${id}`, 512, 512);
   halt();

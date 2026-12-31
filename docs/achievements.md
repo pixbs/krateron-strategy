@@ -35,7 +35,7 @@ export ASC_KEY="$(cat AuthKey_....p8)" ASC_KEY_ID=... ASC_ISSUER_ID=...
 
 1. Pictures and all fifteen languages are there.
 2. Apple: `apple`, read it, `apple --send`, look at it in App Store Connect.
-3. Google: the fifteen languages stand in the Play Games project first, or the import does not know them. Then the import, saved as a draft, and the leaderboards.
+3. Google: the languages stand in the Play Games project first, Spanish twice, `es-ES` and `es-419`, or the import does not know them. Then the import, saved as a draft, and the leaderboards.
 4. Apple: Game Center is ticked on the version of the app. The first time all of it goes into the same submission as the app, later it can go alone. Scores of testers are deleted before.
 5. Google: the Play Games project is published, two hours before the app at least.
 6. The app.

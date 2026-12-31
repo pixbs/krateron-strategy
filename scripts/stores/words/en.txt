@@ -63,16 +63,16 @@ rivals3.text: Win in free play against three rivals
 sharp3.name: Sharp company
 sharp3.text: Win in free play at Sharp 3
 week1.name: This week
-week1.text: Win the planet of the week
+week1.text: Win the weekly planet
 week5.name: Regular
-week5.text: Win the planet of the week in 5 different weeks
+week5.text: Win the weekly planet in 5 different weeks
 
 # From here on a comma does no harm.
 board.score.name: Score
 board.score.text: The best scores of all planets, normal and hard, added
-board.week.name: Planet of the week
+board.week.name: Weekly planet
 board.week.text: Your best try this week. Fewer turns and fewer losses score more
-challenge.week.name: Planet of the week
+challenge.week.name: Weekly planet
 challenge.week.text: The same planet for all of you. Who scores more?
-activity.week.name: Planet of the week
+activity.week.name: Weekly planet
 activity.week.text: One planet for everybody, until Sunday
