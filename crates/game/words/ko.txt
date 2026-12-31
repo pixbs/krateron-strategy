@@ -1,22 +1,42 @@
-# All words of the game in Korean. How a line looks and is proven: docs/words.md.
+# All words of the game in Korean. How a line looks and is proven: docs/words.md. The world: docs/story.md.
 #
-# One word for one thing:
-#   base 기지                  panels 패널                   drill 드릴
-#   tower 탑                   high tower 높은 탑            spires 바위
-#   unit 유닛, 1기             rank 랭크                     raise a unit 승급
-#   ore 광석                   energy 전기                   goes dark 꺼진다
-#   skill 기술                 learn 배우다                  store 창고
-#   tile 칸                    land, realm 땅, empty 빈 땅   guarded 방어 중
-#   turn 턴                    move 움직이다                 rival 상대
-#   coin 코인                  score 점수                    goal 목표
-#   Crossing 건너기            Again 한 번 더                Harvest 채석
-#   Deep drill 깊이 파기       sharp 실력, 센                take 가져가다, 뺏다
-#   planet 별                  galaxy 은하                   free play 자유 게임
-#   leader 대장                columns 기둥                  counter 창구, stamp 도장
+# THE LIST. Decided first, and all of both files follows it. Who writes later keeps to it.
 #
-# The interface speaks in short plain sentences, 한다. What is the player's is 내.
+# Figures: what one sees, or the role.
+#   Ring 고리            a ring, as of a planet. Not 링: that is a boxing ring first
+#   Hood 후드            the hood of a coat. Not 두건: that is a kerchief, or worn at a funeral
+#   Machine 기계          Officer 담당자, at a counter too      Lady 귀부인        Commander 사령관
+# Galaxies: the six rocks by their Korean names.
+#   Tuff 응회암          Obsidian 흑요석            Galena 방연석
+#   Amber 호박석          Flint 부싯돌                Granite 화강암
+# Things: one word each.
+#   base 기지             panels 패널                 drill 드릴            tower 탑, high tower 높은 탑
+#   spires 뾰족바위      pointed rock that grows: 자라다. Never plain 바위
+#   columns 기둥          the player's basalt, as the lady sees it
+#   unit 유닛            a squad of three. Counted 유닛 {n}개, in a talk 하나, 둘
+#   rank 랭크            raise a unit 올리다, 랭크를 올리다. Heard on its key: 랭크 올리기
+#   ore 광석              energy 전기                 store 창고            skill 기술, learn 배우다
+#   tile 칸               land 땅, empty 빈 땅        turn 턴               rival 상대
+#   leader 대장: only the one of the other half. Nobody calls the player so
+#   planet 별             galaxy 은하                 free play 자유 대전
+#   people 우리, once 겨레       the people who left the machines 주민
+#   troop 부대: only Hood's      counter 창구          stamp 도장            form 양식
+#   the line of panels and of the waiting room (51) 선         the two gates: 문 at home, 관문 at the station
+#   take: 차지하다 what is free or chosen, 빼앗다 from a rival. A unit's list says where it can enter: 들어갈 수 있는 곳
+# The pictures of the game: one choice each.
+#   eat 먹다              전기를 먹다 is everyday Korean
+#   feed 먹여 살리다           no second picture for a unit without energy: its light goes out
+#   give 주다
+#   go dark 불이 꺼지다   its light goes out. On a key and for a tower 꺼지다
+# Words that are two:
+#   key.again 처음부터   the planet once more       skill.again 재이동   a unit moves once more
+#   sharp 똑똑함, 똑똑한 상대   how cleverly the rivals play. Never 실력 or 센
+#   Crossing 건너기      Harvest 채석: quarrying, not crops          Deep drill 깊이 파기
+# Who says which "you": the top of ko-story.txt. The interface speaks in short plain sentences, 한다.
+# What is the player's is 내.
+#
 # Particles: a side ends in a consonant, 빨강 노랑 초록 파랑, so {side}이 is right for each. 랭크 {rank} is always
-# followed by 유닛 or by 에게. A thing gets a line of its own for 기지 and 바위, the only ones that end in a vowel.
+# followed by 유닛 or by 에게. A thing gets a line of its own for 기지 and 뾰족바위, the only ones that end in a vowel.
 
 list.commas: {text}, {next}
 list.last: {list}, {last}
@@ -34,7 +54,7 @@ whose.green: 초록
 whose.blue: 파랑
 
 thing.land: 땅
-thing.spires: 바위
+thing.spires: 뾰족바위
 thing.base: 기지
 thing.panels: 패널
 thing.drill: 드릴
@@ -44,7 +64,7 @@ thing.unit: 유닛
 
 # KEYS
 key.end: 턴 종료
-key.faster: 더 빨리
+key.faster: 빨리 감기
 key.win: 승리
 key.close: 닫기
 key.undo: 되돌리기
@@ -52,11 +72,11 @@ key.back: 뒤로
 key.go-on: 계속
 key.next-line: 다음
 key.next-planet: 다음 별
-key.easier: 쉽게 +{ore}
-key.hard: 어렵게
+key.easier: 쉬움 +{ore}
+key.hard: 어려움
 key.title: Krateron
 key.play: 시작
-key.free: 자유 게임
+key.free: 자유 대전
 key.galaxies: 은하
 key.page-before: 이전
 key.next-page: 다음
@@ -64,8 +84,8 @@ key.find: 찾기
 key.size: 크기
 # How many.
 key.rivals: 상대 수
-# How good.
-key.sharp: 실력
+# How cleverly they play.
+key.sharp: 똑똑함
 # Another planet.
 key.new: 새 별
 key.unit: 유닛
@@ -74,8 +94,8 @@ key.drill: 드릴
 key.tower: 탑
 key.high-tower: 높은 탑
 key.rank: 랭크 {rank}
-key.move-again: 한 번 더
-key.rank-up: 승급
+key.move-again: 재이동
+key.rank-up: 랭크 올리기
 key.base: 기지
 key.build: 짓기
 key.skills: 기술
@@ -87,7 +107,7 @@ key.guide: 도움말
 # From the start.
 key.again: 처음부터
 key.map: 지도
-key.motion: 움직임
+key.motion: 화면 효과
 key.speed-1: 속도 1
 key.speed-2: 속도 2
 key.speed-3: 속도 3
@@ -101,7 +121,7 @@ key.privacy: 개인정보
 pause.privacy: 개인정보 처리방침
 key.settings: 설정
 settings.picture: 소리와 화면
-settings.words: 말과 글
+settings.words: 언어와 대화
 settings.about: 정보
 settings.game: 게임
 key.anew: 새로 시작
@@ -134,7 +154,7 @@ name.free: 주인 없는 {thing}
 name.theirs: {side}의 {thing}
 
 takes.land: 땅
-takes.spires: 바위
+takes.spires: 뾰족바위
 takes.panels: 패널
 takes.rank-1: 랭크 1
 takes.drills: 드릴
@@ -142,37 +162,37 @@ takes.bases: 기지
 takes.all: 전부
 takes.all-but-high: 높은 탑만 빼고 전부
 
-unit.takes: 가져갈 수 있는 것: {what}.
+unit.takes: 들어갈 수 있는 곳: {what}.
 unit.tower-stops: 탑에는 막힌다.
 unit.eats: 전기 2와 광석 1을 먹는다.
-unit.raising: 승급하면 이번 턴은 끝이다.
-unit.raised: 승급해서 이번 턴은 끝났다. 다음 턴에 다시 움직인다.
-unit.done: 이번 턴에 할 일을 마쳤다.
+unit.raising: 랭크를 올리면 이번 턴에는 못 움직인다.
+unit.raised: 랭크를 올려서 이번 턴은 끝났다. 다음 턴에 다시 움직인다.
+unit.done: 이번 턴에는 다 움직였다.
 
-buy.rank-2: 가져갈 수 있는 것: {what}.
-buy.rank-3: 가져갈 수 있는 것: {what}. 턴마다 광석 1을 먹는다.
+buy.rank-2: 들어갈 수 있는 곳: {what}.
+buy.rank-3: 들어갈 수 있는 곳: {what}. 턴마다 광석 1을 먹는다.
 buy.panels: 패널을 짓는다. 턴마다 전기 2를 준다.
 buy.drill: 드릴을 짓는다. 전기 3을 광석 {ore}로 바꾼다.
 buy.drill ore=3: 드릴을 짓는다. 전기 3을 광석 {ore}으로 바꾼다.
 buy.tower: 이 칸과 옆 칸에서 랭크 1과 2를 막는다.
 buy.high-tower: 탑을 높인다. 전기가 있는 동안 전부 막는다.
 
-taken.any: 어느 유닛으로든 가져갈 수 있다.
-taken.any thing=base: 어느 유닛으로든 가져갈 수 있다. 광석의 4분의 1도 얻는다.
-taken.rank: 랭크 {rank} 유닛으로 가져갈 수 있다.
-taken.rank thing=base: 랭크 {rank} 유닛으로 가져갈 수 있다. 광석의 4분의 1도 얻는다.
-taken.only: 랭크 {rank} 유닛으로만 가져갈 수 있다.
-taken.only thing=base: 랭크 {rank} 유닛으로만 가져갈 수 있다. 광석의 4분의 1도 얻는다.
-taken.none-here: 랭크 {rank} 유닛으로만 가져갈 수 있다. 여기엔 하나도 없다.
-taken.never: 높은 탑에 전기가 있는 동안은 아무도 못 가져간다.
-yours.done: 가져갈 유닛이 이번 턴에 할 일을 마쳤다.
-yours.far: 가져갈 유닛이 너무 멀리 있다.
+taken.any: 어느 유닛으로든 차지할 수 있다.
+taken.any thing=base: 어느 유닛으로든 차지할 수 있다. 광석의 4분의 1도 얻는다.
+taken.rank: 랭크 {rank} 유닛으로 차지할 수 있다.
+taken.rank thing=base: 랭크 {rank} 유닛으로 차지할 수 있다. 광석의 4분의 1도 얻는다.
+taken.only: 랭크 {rank} 유닛으로만 차지할 수 있다.
+taken.only thing=base: 랭크 {rank} 유닛으로만 차지할 수 있다. 광석의 4분의 1도 얻는다.
+taken.none-here: 랭크 {rank} 유닛으로만 차지할 수 있다. 여기엔 하나도 없다.
+taken.never: 높은 탑에 전기가 있는 동안은 아무도 차지하지 못한다.
+yours.done: 그런 유닛은 이번 턴에 다 움직였다.
+yours.far: 그런 유닛이 너무 멀리 있다.
 
 water.name: 물
 water.text: 아무도 걸어갈 수 없다.
 water.crossing: 건너기를 배우면 한 칸을 건넌다.
-spires.name: 바위
-spires.text: 아무것도 주지 않고 퍼진다. 유닛이 들어가면 치워진다.
+spires.name: 뾰족바위
+spires.text: 아무것도 주지 않고 퍼진다. 유닛이 들어가면 사라진다.
 land.name: 빈 땅
 land.gives: 턴마다 전기 1을 준다.
 land.walk: 내 유닛이 지나다닌다.
@@ -182,94 +202,95 @@ base.gives-both: 턴마다 광석 1과 전기 1을 준다.
 base.gives-ore: 턴마다 광석 1을 준다.
 base.seat: 내 땅의 중심.
 base.units: 유닛은 여기서 나온다.
-base.new-unit: 새 유닛은 내 땅에서는 바로 움직인다. 새 땅에 놓으면 이미 움직인 것이다.
+base.new-unit: 새 유닛은 내 땅에 놓으면 바로 움직인다. 새 땅에 놓으면 다음 턴부터 움직인다.
 panels.text: 턴마다 전기 2를 준다.
 drill.text: 턴마다 전기 3을 광석 {ore}로 바꾼다.
 drill.text ore=3: 턴마다 전기 3을 광석 {ore}으로 바꾼다.
 tower.text: 이 칸과 옆 칸에서 랭크 1과 2를 막는다.
-high-tower.text: 이 칸과 옆 칸에서 전부 막는다. 턴마다 드는 전기: {energy}.
-again.name: 한 번 더
+high-tower.text: 이 칸과 옆 칸에서 전부 막는다. 턴마다 전기가 {energy} 든다.
+again.name: 재이동
 again.text: 전기 {energy}만 쓰면 한 번 더 움직인다.
 
 far.name: 너무 멀다
 far.text: 유닛은 내 땅을 지나, 밖으로 한 칸 나간다.
-guarded.name: 방어 중
+guarded.name: 지키는 중
 guarded.tower: 바로 옆에 탑이 있다.
 guarded.high-tower: 바로 옆에 높은 탑이 있다.
 guarded.needs: 랭크 {rank} 유닛이 필요하다.
 guarded.never: 전기가 있는 동안은 아무도 못 들어간다.
-guarded.nobody: 불가
-missed.name: 거긴 안 된다
+guarded.nobody: 못 들어감
+missed.name: 거기엔 못 짓는다
 missed.text: 아무것도 사지 않았다.
-dear.name: 모자라다
-dear.ore: 드는 광석: {price}. 지금 {ore}.
-dear.energy: 드는 전기: {price}. 지금 {energy}.
+dear.name: 모자람
+dear.ore: 광석이 {price} 필요하다. 지금은 {ore}.
+dear.energy: 전기가 {price} 필요하다. 지금은 {energy}.
 
-turn.theirs: 상대가 움직인다.
+turn.theirs: 상대 차례다.
 climbs.name: 값이 오른다
 climbs.text: 다음 {thing} 값은 광석 {price}. 하나 가질 때마다 1씩 오른다.
 starves.name: 전기 부족
-starves.text: 이번 턴이 끝나면 유닛 {units}기가 꺼진다.
+starves.text: 이번 턴이 끝나면 유닛 {units}개의 불이 꺼진다.
 wins.name: {turns}턴 뒤 {side} 승리
 wins.name turns=1: 다음 턴 {side} 승리
-wins.text: 다 되찾지 못할 만큼 땅을 빼앗자.
+wins.text: 상대가 다 되찾지 못할 만큼 땅을 빼앗자.
 can-win.name: 이길 수 있다
-can-win.text: 지금 이기거나, 별을 다 차지할 때까지 계속한다.
+can-win.text: 지금 끝내도 되고, 별을 다 차지할 때까지 계속해도 된다.
 hold.name: 땅은 충분하다
 hold.text: {turns}턴만 더 지키면 이긴다.
 cut.name: 땅이 끊겼다
-cut.text: 이제 기지도 창고도 따로다. 다시 잇자.
+cut.text: 이제 땅마다 기지도 광석도 따로다. 다시 잇자.
 rival.lost-base: {side}이 기지를 잃었다
 rival.lost-base-text: 잘됐다. 광석 일부를 얻었다. 상대는 새 기지를 세웠다.
 rival.cut: {side}의 땅이 둘로 끊겼다
-rival.cut-energy: 상대는 광석을 1 더 얻는다. 거기 유닛이 굶으면 이득이다.
+rival.cut-energy: 상대는 광석을 1 더 얻지만, 거기 유닛의 전기가 떨어지면 내게 이득이다.
 rival.cut-ore: 손해다. 새 기지가 상대에게 광석을 1 더 준다.
-rival.lost-units: {side}이 유닛 {units}기를 잃었다
+rival.lost-units: {side}이 유닛 {units}개를 잃었다
 rival.lost-units-text: 끊긴 땅에 기지를 세울 자리가 없었다.
 
 goal.name: 목표
-goal.hold: {land}칸 중 {wanted}칸을 {turns}턴 동안 지킨다.
-goal.hold turns=1: {land}칸 중 {wanted}칸을 차지한다.
-goal.you-hold: 지금 {own}칸.
-goal.ore: 턴마다 버는 광석: {wanted}.
-goal.you-make-ore: 지금 {ore}.
-goal.energy: 턴마다 버는 전기: {wanted}.
-goal.you-make-energy: 지금 {energy}.
-goal.take-all: {side}의 땅을 전부 차지한다.
-goal.take-all-others: 상대의 땅을 전부 차지한다.
+goal.hold: {land}칸 중 {wanted}칸을 {turns}턴 동안 지키면 이긴다.
+goal.hold turns=1: {land}칸 중 {wanted}칸을 차지하면 이긴다.
+goal.you-hold: 지금은 {own}칸.
+goal.ore: 광석을 턴마다 {wanted}씩 벌면 이긴다.
+goal.you-make-ore: 지금은 {ore}.
+goal.energy: 전기를 턴마다 {wanted}씩 벌면 이긴다.
+goal.you-make-energy: 지금은 {energy}.
+goal.take-all: {side}의 땅을 전부 차지하면 이긴다.
+goal.take-all-others: 상대의 땅을 전부 차지하면 이긴다.
 goal.left: {tiles}칸 남았다.
 
-lost.name: 잃은 것
+lost.name: 손실
 lost.all: {list}.
-lost.units: 유닛 {units}기
+lost.units: 유닛 {units}개
 lost.tiles: 땅 {tiles}칸
 lost.bases: 기지 {bases}곳
-lost.took: {side} 랭크 {rank}에게 빼앗겼다.
-lost.took-two: {side} 랭크 {rank}, {other} 랭크 {other_rank}에게 빼앗겼다.
-lost.took-many: 유닛 {units}기에게 빼앗겼다.
-lost.cut: {side} 랭크 {rank} 유닛이 땅을 끊었다. 기지를 세울 자리가 없었다.
-lost.cut-two: {side} 랭크 {rank}, {other} 랭크 {other_rank} 유닛이 땅을 끊었다. 기지를 세울 자리가 없었다.
-lost.cut-many: 유닛 {units}기가 땅을 끊었다. 기지를 세울 자리가 없었다.
-lost.cut-some: 유닛 {units}기는 땅이 끊겼고, 기지를 세울 자리가 없었다.
-lost.dark: 전기가 모자랐다.
-lost.dark-some: {units}기는 전기가 모자랐다.
+lost.took: {side} 랭크 {rank} 유닛에게 빼앗겼다.
+lost.took-two: {side} 랭크 {rank} 유닛과 {other} 랭크 {other_rank} 유닛에게 빼앗겼다.
+lost.took-many: 유닛 {units}개에게 빼앗겼다.
+lost.cut: {side} 랭크 {rank} 유닛 때문에 땅이 끊겼다. 기지를 세울 자리가 없었다.
+lost.cut-two: {side} 랭크 {rank} 유닛과 {other} 랭크 {other_rank} 유닛 때문에 땅이 끊겼다. 기지를 세울 자리가 없었다.
+lost.cut-many: 유닛 {units}개 때문에 땅이 끊겼다. 기지를 세울 자리가 없었다.
+lost.cut-some: 유닛 {units}개는 땅이 끊겼고, 기지를 세울 자리가 없었다.
+lost.dark: 전기가 없어서 불이 꺼졌다.
+lost.dark-some: 유닛 {units}개는 전기가 없어서 불이 꺼졌다.
 
-since.took: {side} 랭크 {rank}에게 {thing}을 빼앗겼다.
-since.took thing=base: {side} 랭크 {rank}에게 {thing}를 빼앗겼다.
-since.took thing=spires: {side} 랭크 {rank}에게 {thing}를 빼앗겼다.
-since.took-unit: {side} 랭크 {rank}에게 랭크 {lost} 유닛을 빼앗겼다.
-since.took-both: {side} 랭크 {rank}에게 랭크 {lost} 유닛과 {thing}을 빼앗겼다.
-since.took-both thing=base: {side} 랭크 {rank}에게 랭크 {lost} 유닛과 {thing}를 빼앗겼다.
-since.took-both thing=spires: {side} 랭크 {rank}에게 랭크 {lost} 유닛과 {thing}를 빼앗겼다.
-since.it-took: 여기 있던 {thing}을 빼앗겼다.
-since.it-took thing=base: 여기 있던 {thing}를 빼앗겼다.
-since.it-took thing=spires: 여기 있던 {thing}를 빼앗겼다.
-since.it-took-unit: 여기 있던 랭크 {lost} 유닛을 빼앗겼다.
-since.it-took-both: 여기 있던 랭크 {lost} 유닛과 {thing}을 빼앗겼다.
-since.it-took-both thing=base: 여기 있던 랭크 {lost} 유닛과 {thing}를 빼앗겼다.
-since.it-took-both thing=spires: 여기 있던 랭크 {lost} 유닛과 {thing}를 빼앗겼다.
+since.took: {side} 랭크 {rank} 유닛에게 {thing}을 빼앗겼다.
+since.took thing=base: {side} 랭크 {rank} 유닛에게 {thing}를 빼앗겼다.
+since.took thing=spires: {side} 랭크 {rank} 유닛에게 {thing}를 빼앗겼다.
+since.took-unit: {side} 랭크 {rank} 유닛에게 랭크 {lost} 유닛을 빼앗겼다.
+since.took-both: {side} 랭크 {rank} 유닛에게 랭크 {lost} 유닛과 {thing}을 빼앗겼다.
+since.took-both thing=base: {side} 랭크 {rank} 유닛에게 랭크 {lost} 유닛과 {thing}를 빼앗겼다.
+since.took-both thing=spires: {side} 랭크 {rank} 유닛에게 랭크 {lost} 유닛과 {thing}를 빼앗겼다.
+# Under the name of his unit: it did this.
+since.it-took: 이 유닛이 여기 있던 {thing}을 빼앗았다.
+since.it-took thing=base: 이 유닛이 여기 있던 {thing}를 빼앗았다.
+since.it-took thing=spires: 이 유닛이 여기 있던 {thing}를 빼앗았다.
+since.it-took-unit: 이 유닛이 여기 있던 랭크 {lost} 유닛을 빼앗았다.
+since.it-took-both: 이 유닛이 여기 있던 랭크 {lost} 유닛과 {thing}을 빼앗았다.
+since.it-took-both thing=base: 이 유닛이 여기 있던 랭크 {lost} 유닛과 {thing}를 빼앗았다.
+since.it-took-both thing=spires: 이 유닛이 여기 있던 랭크 {lost} 유닛과 {thing}를 빼앗았다.
 since.base: 내 기지가 무너졌다. 여기 새 기지가 섰다.
-since.dark: 내 유닛에 전기가 모자랐다.
+since.dark: 전기가 없어서 내 유닛의 불이 꺼졌다.
 since.cut-off: 내 유닛의 땅이 끊겼고, 기지를 세울 자리가 없었다.
 since.land: 한 턴 전에는 내 땅이었다.
 
@@ -280,20 +301,20 @@ lesson-name.energy: 전기
 lesson-name.skills: 기술
 lesson-name.bases: 기지
 lesson.land: 유닛은 턴마다 한 칸을 차지한다. 유닛을 누르고, 밝은 칸을 누르자.
-lesson.unit: 기지에서 광석으로 유닛을 산다. 하나가 턴마다 한 칸을 차지한다.
-lesson.energy: 유닛이 먹고, 땅이 준다. 땅을 늘리지 않으면 유닛이 꺼진다.
-lesson.skills: 광석을 내고 배운다. 이 별에서만 이어진다.
+lesson.unit: 기지에서 광석으로 유닛을 산다. 유닛마다 턴당 한 칸씩 차지한다.
+lesson.energy: 유닛은 전기를 먹고, 땅은 전기를 낸다. 땅을 늘리지 않으면 유닛의 불이 꺼진다.
+lesson.skills: 광석을 내고 배운다. 이 별에 있는 동안 남는다.
 lesson.bases: 랭크 2는 기지에 들어간다. 광석의 4분의 1을 얻는다.
-lesson.rank-2: 유닛을 승급시키자. 랭크 1, 드릴, 기지를 가져간다.
-lesson.rank-3: 랭크 2를 승급시키자. 전부 가져가지만, 턴마다 광석 1을 먹는다.
+lesson.rank-2: 유닛의 랭크를 올리자. 랭크 1, 드릴, 기지를 빼앗는다.
+lesson.rank-3: 랭크 2를 올리자. 전부 빼앗지만, 턴마다 광석 1을 먹는다.
 lesson.panels: 턴마다 전기 2를 준다. 빈 땅에 지어 보자.
 lesson.drill: 턴마다 전기 3을 광석 2로 바꾼다. 빈 땅에 지어 보자.
 lesson.tower: 이 칸과 옆 칸에 랭크 1과 2가 못 들어온다.
 lesson.high-tower: 탑을 높이자. 턴마다 전기 3으로 전부 막는다.
-lesson.harvest: 바위를 치우면 광석 2를 얻는다. 유닛을 보내 보자.
+lesson.harvest: 뾰족바위를 치우면 광석 2를 얻는다. 유닛을 보내 보자.
 lesson.crossing: 유닛이 물 한 칸을 건넌다. 건너편으로 가 보자.
 lesson.again: 다 움직인 유닛이 전기 3으로 한 번 더 움직인다.
-lesson.deep-drill: 드릴이 주는 광석이 2에서 3으로 는다. 턴을 끝내 보자.
+lesson.deep-drill: 드릴이 주는 광석이 2에서 3으로 늘어난다. 턴을 끝내 보자.
 
 # SKILLS
 skills.title: 기술
@@ -301,39 +322,39 @@ skill.rank-2: 랭크 2
 skill.rank-3: 랭크 3
 skill.panels: 패널
 skill.crossing: 건너기
-skill.again: 한 번 더
+skill.again: 재이동
 skill.drill: 드릴
 skill.harvest: 채석
 skill.deep-drill: 깊이 파기
 skill.tower: 탑
 skill.high-tower: 높은 탑
-skill-text.rank-2: 유닛을 승급시킨다. 랭크 1, 드릴, 기지를 가져간다.
-skill-text.rank-3: 전부 가져가지만, 턴마다 광석 1을 먹는다.
+skill-text.rank-2: 유닛의 랭크를 올린다. 랭크 1, 드릴, 기지를 빼앗는다.
+skill-text.rank-3: 전부 빼앗지만, 턴마다 광석 1을 먹는다.
 skill-text.panels: 패널을 짓는다. 턴마다 전기 2를 준다.
 skill-text.crossing: 유닛이 물 한 칸을 건넌다.
 skill-text.again: 유닛이 전기 3으로 한 번 더 움직인다.
 skill-text.drill: 드릴을 짓는다. 전기 3을 광석 2로 바꾼다.
-skill-text.harvest: 바위를 치우면 광석 2를 얻는다.
-skill-text.deep-drill: 드릴이 주는 광석이 2에서 3으로 는다.
+skill-text.harvest: 뾰족바위를 치우면 광석 2를 얻는다.
+skill-text.deep-drill: 드릴이 주는 광석이 2에서 3으로 늘어난다.
 skill-text.tower: 이 칸과 옆 칸에서 랭크 1과 2를 막는다.
 skill-text.high-tower: 탑을 높인다. 전기가 있는 동안 전부 막는다.
 skill.learnt: 배웠다.
-skill.you-have: 지금 {ore}.
+skill.you-have: 보유 광석 {ore}
 skill.learn-first: {skill}부터 배워야 한다.
 skill.win-planet: {planet}에서 이기면 얻는다.
 
-gift.free: 자유
+gift.free: 자유 대전
 gift.size-6: 크기 6
 gift.rivals-3: 상대 셋
-gift.sharp: 강적
-gift-text.free: 이름 없는 별들.
-gift-text.size-6: 자유 게임에 크기 6.
-gift-text.rivals-3: 자유 게임에 세 번째 상대.
-gift-text.sharp: 자유 게임에 가장 센 상대.
+gift.sharp: 똑똑한 상대
+gift-text.free: 이름 없는 별에서 논다.
+gift-text.size-6: 자유 대전에서 크기 6을 고를 수 있다.
+gift-text.rivals-3: 자유 대전에서 세 번째 상대를 고를 수 있다.
+gift-text.sharp: 자유 대전에서 가장 똑똑한 상대를 고를 수 있다.
 
 # THE END
-end.name: {planet},|{side}의 별
-end.name side=red: {planet},|이제 내 별
+end.name: {planet},|{side}이 차지
+end.name side=red: {planet}|차지!
 end.turns: 턴
 end.units-lost: 잃은 유닛
 end.bases-lost: 잃은 기지
@@ -347,30 +368,30 @@ end.of-all: {now}/{all}
 end.opens: {galaxy} 은하가 열렸다.
 end.open-more: 은하 {galaxies}곳이 열렸다
 end.open-names: {names}.
-end.more-turns: {turns}턴이면 점수가 더 높다.
-end.more-bases: 기지를 잃지 않으면 점수가 더 높다.
-end.more-units: 유닛을 잃지 않으면 점수가 더 높다.
+end.more-turns: {turns}턴 안에 이기면 점수가 오른다.
+end.more-bases: 기지를 잃지 않으면 점수가 오른다.
+end.more-units: 유닛을 잃지 않으면 점수가 오른다.
 end.held: {side}이 {land}칸 중 {wanted}칸을 {turns}턴 동안 지켰다.
 end.held turns=1: {side}이 {land}칸 중 {wanted}칸을 차지했다.
-end.last-base: {turn}턴째, 랭크 {rank}에게 마지막 기지를 빼앗겼다.|새 기지를 세울 빈 칸이 없었다.
-advice.starved: 유닛이 굶었다. 사기 전에 전기를 세어 보자.
+end.last-base: {turn}턴째, 랭크 {rank} 유닛에게 마지막 기지를 빼앗겼다.|새 기지를 세울 빈 칸이 없었다.
+advice.starved: 전기가 모자라 유닛의 불이 꺼졌다. 사기 전에 전기를 세어 보자.
 advice.base: 랭크 1로는 못 막았다. 기지 옆에 랭크 2를 두거나, 먼저 치자.
-advice.units: 상대 유닛이 더 많았다. 하나가 턴마다 한 칸을 차지한다.
-advice.ore: 광석을 쌓아 두었다. 창고에서는 아무 일도 안 한다.
+advice.units: 상대 유닛이 더 많았다. 유닛마다 턴당 한 칸씩 차지한다.
+advice.ore: 광석을 쌓아 두기만 했다. 쓰지 않으면 소용없다.
 advice.faster: 상대가 더 빨랐다. 별을 한 바퀴 보고, 빈 쪽부터 차지하자.
 
 # THE MAP
 map.galaxies: 은하
 map.tap-galaxy: 내 별 {won}/{all}. 은하를 누르자.
 map.tap-planet: 내 별 {won}/{all}. 별을 누르자.
-map.closed: 닫힘
+map.closed: 잠김
 map.win-first: 먼저 이길 별: {planets}.
-map.win-some: {names} 중 {needs}곳에서 이긴다.|지금 {won}곳.
+map.win-some: {names} 중 {needs}곳에서 이기면 열린다.|지금 {won}곳.
 map.of-all: {now}/{all}
 map.win: {galaxy}에서 승리
 map.win-of: {all}곳 중 {needs}곳
-map.you-have: 얻은 것
-map.you-get: 얻을 것
+map.you-have: 받은 보상
+map.you-get: 보상
 
 # THE STORE. Coins buy another look for his own side: units, buildings, planet.
 key.store: 상점
@@ -386,10 +407,10 @@ store.price: 코인 {coins}개
 
 # FREE PLAY
 free.planet: 별 {number}
-free.number: 이 번호는 언제나 이 별이다.
-free.size: 먼저 별의 크기.
-free.rivals: 다음은 상대의 수.
-free.sharp: 다음은 상대의 실력.
+free.number: 번호가 같으면 별도 같다.
+free.size: 첫 숫자는 별의 크기.
+free.rivals: 다음 숫자는 상대 수.
+free.sharp: 다음 숫자는 상대의 똑똑함.
 free.digits: 끝으로 아무 숫자나 네 자리.
 
 # THE GUIDE
@@ -405,15 +426,15 @@ guide-name.towers: 탑
 guide-name.win: 승리와 패배
 guide.land: 유닛은 턴마다 내 땅에 닿은 칸 하나를 차지한다. 가는 길에 내 땅은 4칸까지 지난다.
 guide.ore: 턴마다 기지는 광석 1, 드릴은 2를 준다. 무엇이든 많이 가질수록 값이 오른다.
-guide.units: 랭크 1은 줄 하나. 빈 땅을 가져간다. 상대의 빈 땅도 된다. 랭크 2는 줄 둘. 랭크 1, 드릴, 기지도 가져간다. 랭크 3은 탑과 모든 유닛까지 가져간다.
-guide.energy: 빈 땅은 1, 패널은 2를 준다. 유닛은 1이나 2, 드릴은 3을 먹는다. 모자라면 유닛이 꺼진다.
-guide.skills: 별에서 이기면 기술을 영영 얻는다. 경기에서는 광석을 내고 배운다. 하나 배울 때마다 다음 값이 오른다.
-guide.bases: 랭크 2는 기지를 가져갈 수 있다. 기지를 잃거나 끊긴 땅에는 유닛이 없는 칸에 새 기지가 선다. 그런 칸이 없으면 유닛까지 전부 잃는다.
+guide.units: 랭크 1은 줄무늬가 하나. 빈 땅을 차지한다. 상대의 빈 땅도 된다. 랭크 2는 줄무늬가 둘. 랭크 1, 드릴, 기지도 빼앗는다. 랭크 3은 탑과 모든 유닛까지 빼앗는다.
+guide.energy: 빈 땅은 1, 패널은 2를 준다. 유닛은 1이나 2, 드릴은 3을 먹는다. 모자라면 유닛의 불이 꺼진다.
+guide.skills: 별에서 이기면 기술을 얻어 계속 쓴다. 게임 중에는 광석을 내고 배운다. 하나 배울 때마다 다음 값이 오른다.
+guide.bases: 랭크 2는 기지를 빼앗을 수 있다. 기지를 잃은 땅이나 끊긴 땅에는 유닛이 없는 칸에 새 기지가 선다. 그런 칸이 없으면 유닛까지 전부 잃는다.
 guide.towers: 탑은 제 칸과 옆의 내 칸을 지켜 랭크 1과 2를 막는다. 높은 탑은 턴마다 전기 3으로 전부 막는다. 전기가 떨어지면 아무것도 못 막는다.
-guide.win: 땅을 선까지 채워 보통 3턴 지키거나, 상대의 기지를 모두 없앤다. 그러면 이기거나 계속할 수 있다. 상대가 그렇게 하거나 내 기지가 다 없어지면 진다.
+guide.win: 목표 선까지 땅을 차지해 보통 3턴 지키거나, 상대의 기지를 모두 없앤다. 그러면 이기거나 계속할 수 있다. 상대가 먼저 그렇게 하거나 내 기지가 다 없어지면 진다.
 
 # WHO SPEAKS
-who.ring: 링
+who.ring: 고리
 who.hood: 후드
 who.machine: 기계
 who.officer: 담당자
@@ -428,16 +449,16 @@ said.yours: 내 것
 said.chosen: 선택됨
 said.can-move: 움직일 수 있음
 said.can-build: 지을 수 있음
-said.goes-dark: 꺼짐
-said.can-be-taken: 가져갈 수 있음
+said.goes-dark: 불이 꺼짐
+said.can-be-taken: 차지할 수 있음
 said.lost: 잃음
 said.no-energy: 전기 없음
 said.takes-energy: 전기 1을 먹음
 said.joins: 내 땅과 이어짐
-said.guarded: 방어 중
-said.guarded-rank-2: 방어 중, 랭크 2 필요
-said.guarded-rank-3: 방어 중, 랭크 3 필요
-said.guarded-never: 방어 중, 아무도 못 들어감
+said.guarded: 지키는 중
+said.guarded-rank-2: 지키는 중, 랭크 2 필요
+said.guarded-rank-3: 지키는 중, 랭크 3 필요
+said.guarded-never: 지키는 중, 아무도 못 들어감
 said.needs-rank-2: 랭크 2 필요
 said.needs-rank-3: 랭크 3 필요
 said.price: {thing}, 광석 {ore}
@@ -445,8 +466,8 @@ said.choose: 칸 고르기
 said.choose-for: {thing}: 칸 고르기
 said.turn: {turn}턴
 said.turn-of: {side} 차례
-said.rival: {side}: 땅 {land}칸, 유닛 {units}기
-said.lost-units: 유닛 {units}기 잃음
+said.rival: {side}: 땅 {land}칸, 유닛 {units}개
+said.lost-units: 유닛 {units}개 잃음
 said.lost-land: 땅 {land}칸 잃음
 said.lost-bases: 기지 {bases}곳 잃음
 said.goal-last: 목표: 상대의 마지막 땅 {land}칸 차지하기
@@ -470,17 +491,17 @@ said.on: {what} 켜짐
 said.off: {what} 꺼짐
 said.go-on: 계속
 said.skip: 건너뛰기
-said.easier: 쉽게, 광석 +{ore}
-said.hard-coin: 어렵게, 코인 +1
+said.easier: 쉬움, 광석 +{ore}
+said.hard-coin: 어려움, 코인 +1
 said.another-planet: 다른 별
 said.speaks: {who}: {words}
 said.count: {what}: {less}.
 said.score: 점수 {score}.
 said.points: 점수 {score}
-said.closed: 닫힘
+said.closed: 잠김
 said.open: 열림
 said.won: 이김
-said.won-hard: 어렵게 이김
+said.won-hard: 어려움으로 이김
 said.final: 마지막 별
 said.gives: 얻는 것: {gift}
 said.coins: 코인 {now}개
@@ -488,7 +509,7 @@ said.page-before: 이전 쪽
 said.next-page: 다음 쪽
 said.size: 크기 {size}
 said.rivals: 상대 수 {rivals}
-said.sharp: 실력 {sharp}
+said.sharp: 똑똑함 {sharp}
 said.number: 번호 {number}
 
 # The web page
