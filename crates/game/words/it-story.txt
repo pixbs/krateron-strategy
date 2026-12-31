@@ -280,11 +280,11 @@ planet.44.win.2.ring: Adesso sa dove va il prossimo muro, Comandante.
 planet.44.win.3.commander: Lavoro per altri cent'anni. Grazie.
 
 planet.41: Cuore
-planet.41.card: I torrioni mangiano energia.|I pannelli fuori li sfamano.
+planet.41.card: I torrioni mangiano energia.|Pannelli e terra li sfamano.
 planet.41.start.1.commander: Il cuore della fortezza. Là dentro non è mai entrato nessuno.
 planet.41.start.2.commander: Avete riposato? Dormito bene? Ci tengo che sia uno scontro leale.
 planet.41.start.3.ring: Dice a te. Secondo me ce la fai.
-planet.41.start.4.ring: Un torrione ferma tutti i gradi, ma mangia 3 di energia. Senza i pannelli si spegne.
+planet.41.start.4.ring: Finché ha energia, un torrione ferma tutti i gradi. Gliela danno i pannelli e la terra. Prendi entrambi.
 planet.41.win.1.commander: Siete dentro. È il giorno più bello da cent'anni.
 planet.41.win.2.commander: Avrei qualche domanda. Questa è pagina uno di novanta.
 planet.41.win.3.hood: Scappa.

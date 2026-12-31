@@ -280,11 +280,11 @@ planet.44.win.2.ring: Ahora ya sabe dónde va la próxima.
 planet.44.win.3.commander: Trabajo para otros cien años. Gracias.
 
 planet.41: El corazón
-planet.41.card: Las torres altas comen energía.|Se la dan los paneles de fuera.
+planet.41.card: Las torres altas comen energía.|Se la dan paneles y terreno.
 planet.41.start.1.commander: El corazón de la fortaleza. Nadie ha puesto nunca un pie ahí dentro.
 planet.41.start.2.commander: ¿Ha descansado? ¿Ha dormido bien? Quiero una pelea justa.
 planet.41.start.3.ring: Te habla a ti. Yo creo que ha llegado tu momento.
-planet.41.start.4.ring: Una torre alta detiene todos los rangos, pero come 3 de energía. Sin los paneles se apaga.
+planet.41.start.4.ring: Con energía, una torre alta detiene a todos los rangos. Se la dan los paneles y el terreno. Toma ambos.
 planet.41.win.1.commander: Están dentro. Es el mejor día en cien años.
 planet.41.win.2.commander: Tengo unas preguntas. Esta es la página uno de noventa.
 planet.41.win.3.hood: Corre.

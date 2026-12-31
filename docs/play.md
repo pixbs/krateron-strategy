@@ -284,13 +284,13 @@ Opens after any two of Galena, Amber and Flint. `granite.txt`. The commander ask
 |---|---|---|---|---|---|---|---|
 | 40 The outer wall | A tower guards its tile and those beside it. Two towers close the middle and one end, the other end is open | Tower | 4, 36 | blue random 80, 16 ore, two towers | 60 % for 3 turns | Red stands before the wall while Blue comes out through the gap | 10 |
 | 44 The back door | A ring around a sea. Two towers close the wide way, nobody guards the thin one, and it ends at the base | Nothing | 5, 39 | blue short 0, two towers | 60 % for 3 turns | Red holds the wide way only, 15 tiles of the 24 needed | 9 |
-| 41 The heart (final) | A high tower stops every rank, but eats 3 energy. Three of them eat 9, the land they guard gives 7: who takes the land outside puts them out | High tower | 4, 34, the base in the middle | blue greedy 40, Rank 2, three high towers | 72 % for 3 turns, one tile more than lies outside | Blue keeps his three panels, buys Rank 2 and takes the land outside | 16 |
+| 41 The heart (final) | A high tower stops every rank, but eats 3 energy. Three of them eat 9. Blue's base, three panels and seven empty tiles give 14, two units eat 2: 3 are left each turn, and he saves them. Without the panels he loses 3 a turn, with three empty tiles more nothing. So who wants the towers out takes both, and they go out when the store is empty | High tower | 4, 34, the base in the middle | blue greedy 40, Rank 2, three high towers | 72 % for 3 turns, one tile more than lies outside | Blue buys Rank 2 and takes the land outside: it feeds the towers without panels too | 16 |
 
 | Planet | Card | The ring says |
 |---|---|---|
 | 40 | Walls all along, one gap. Find it, and you are inside. | A tower guards its tile and those beside it. Look for a gap. |
 | 44 | Walls guard the wide way in. Nobody guards the thin one. | That is why we came. He wants a real attack, and this side is open. |
-| 41 | High towers eat energy. The panels outside feed them. | A high tower stops all ranks, but eats 3 energy. Without the panels it goes out. |
+| 41 | High towers eat energy. Panels and land feed them. | A high tower stops all ranks while it has energy. Panels and land give it. Take both. |
 
 | Planet | Hard, the second time |
 |---|---|
@@ -298,7 +298,8 @@ Opens after any two of Galena, Amber and Flint. `granite.txt`. The commander ask
 | 44 | Blue plays greedy, has Rank 2. Both start with less ore |
 | 41 | Blue has Rank 2 from the start. Red starts with 9 ore more |
 
-- Blue builds no towers here, only those of the map stand. So no planet can be closed for good: 40 and 44 have more open land than the 60 %, and in The heart the towers go out.
+- Blue builds no towers here, only those of the map stand. So no planet can be closed for good: 40 and 44 have more open land than the 60 %, and in The heart the towers go out once Blue has too little land and no panels.
+- All three tiles of panels in The heart lie on the side of Red, at 9, 16 and 17. The ring around the fortress is one tile wide on the far side: nobody has to hold it for the panels. Good bot, 500 matches, before and after they moved: wins 72 and 73 % normal, 38 and 65 % hard, land of Red cut in 414 and 388 matches normal, 440 and 401 hard. Once the panels are gone the towers go out after some ten turns, or not at all where Blue holds the land.
 
 ## Who speaks
 

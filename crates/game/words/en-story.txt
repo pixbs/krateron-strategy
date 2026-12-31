@@ -354,12 +354,12 @@ planet.44.win.2.ring: Now you know where the next one has to go.
 planet.44.win.3.commander: Work for another hundred years. Thank you.
 
 planet.41: The heart
-planet.41.card: High towers eat energy.|The panels outside feed them.
+planet.41.card: High towers eat energy.|Panels and land feed them.
 planet.41.start.1.commander: The heart of the fortress. Nobody has ever stood in there.
 planet.41.start.2.commander: Are you rested? Did you sleep well? I want this to be fair.
 # Ring to the player.
 planet.41.start.3.ring: He means you. I think you are ready.
-planet.41.start.4.ring: A high tower stops all ranks, but eats 3 energy. Without the panels it goes out.
+planet.41.start.4.ring: A high tower stops all ranks while it has energy. Panels and land give it. Take both.
 planet.41.win.1.commander: You are in. This is the best day in a hundred years.
 planet.41.win.2.commander: I have a few questions. This is page one of ninety.
 planet.41.win.3.hood: Run.

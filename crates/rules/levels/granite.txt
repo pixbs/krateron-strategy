@@ -1,6 +1,7 @@
 # Granite, the desert fortress. The form of the lines: `map.txt`.
 # 40: a wall of two towers with a gap at one end. 44: a ring around a sea, walls on the wide way, none on the thin one.
-# 41: three high towers eat 9 energy a turn. The land they guard gives 7: who holds the rest puts them out.
+# 41: three high towers eat 9 energy a turn. Without the panels the base and all 7 empty tiles give 8. Each tile of
+# Red's that Blue takes is 1 more, and what he has saved lasts too: who wants them out takes panels and land.
 checked
 say begin commander calm
 say begin commander low
@@ -105,9 +106,9 @@ stock blue 1 3
 rival blue greedy hostility 40
 land 1-2 4-5 7-10 12-13 15-17 20-22 24-26 29 32 35-36 39-40 42 45-46 55 58 60-61 65 68
 red 25 35 39-40 42
-blue 1-2 4-5 7-10 15-16 20 22 24
+blue 1-2 4-5 7-10 15-17 20 22 24
 base 2 39
-panels 4 9 16
+panels 9 16-17
 high 1 7 22
 red rank1 25 35 42
 blue rank1 20 8

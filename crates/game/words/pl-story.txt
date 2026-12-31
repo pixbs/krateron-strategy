@@ -294,11 +294,11 @@ planet.44.win.2.ring: Teraz już pan wie, gdzie postawić następny.
 planet.44.win.3.commander: Pracy na kolejne sto lat. Dziękuję.
 
 planet.41: Serce
-planet.41.card: Wysokie wieże jedzą energię.|Żywią je panele na zewnątrz.
+planet.41.card: Wysokie wieże jedzą energię.|Żywią je panele i ziemia.
 planet.41.start.1.commander: Serce twierdzy. Nikt nigdy tu nie wszedł.
 planet.41.start.2.commander: Są Państwo wypoczęci? Dobrze się spało? Chcę, żeby było uczciwie.
 planet.41.start.3.ring: To do ciebie. Moim zdaniem dasz radę.
-planet.41.start.4.ring: Wysoka wieża zatrzymuje oddziały wszystkich rang, ale je 3 energii. Bez paneli zgaśnie.
+planet.41.start.4.ring: Wysoka wieża zatrzymuje oddziały wszystkich rang, póki ma energię. Dają ją panele i ziemia. Zajmij jedno i drugie.
 planet.41.win.1.commander: Są Państwo w środku. To najlepszy dzień od stu lat.
 planet.41.win.2.commander: Mam kilka pytań. To strona pierwsza z dziewięćdziesięciu.
 planet.41.win.3.hood: W nogi.

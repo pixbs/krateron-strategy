@@ -281,11 +281,11 @@ planet.44.win.2.ring: Jetzt wissen Sie, wohin die nächste gehört.
 planet.44.win.3.commander: Arbeit für weitere hundert Jahre. Ich danke Ihnen.
 
 planet.41: Das Herz
-planet.41.card: Hochtürme fressen Energie.|Die Solarzellen draußen füttern sie.
+planet.41.card: Hochtürme fressen Energie.|Solarzellen und Land geben sie.
 planet.41.start.1.commander: Das Herz der Festung. Dort drin hat noch nie jemand gestanden.
 planet.41.start.2.commander: Sind Sie ausgeruht? Haben Sie gut geschlafen? Es soll gerecht zugehen.
 planet.41.start.3.ring: Er meint dich. Ich glaube, du bist bereit.
-planet.41.start.4.ring: Ein Hochturm hält alle Ränge auf, frisst aber 3 Energie. Ohne die Solarzellen geht er aus.
+planet.41.start.4.ring: Mit Energie hält ein Hochturm alle Ränge auf. Solarzellen und Land geben sie. Nimm beides.
 planet.41.win.1.commander: Sie sind drin. Das ist der schönste Tag seit hundert Jahren.
 planet.41.win.2.commander: Ich habe ein paar Fragen. Das ist Seite eins von neunzig.
 planet.41.win.3.hood: Lauf.

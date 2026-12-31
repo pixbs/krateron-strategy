@@ -285,11 +285,11 @@ planet.44.win.2.ring: 现在您知道下一道该修在哪儿了。
 planet.44.win.3.commander: 又有一百年的活儿了。谢谢您。
 
 planet.41: 要塞之心
-planet.41.card: 高塔吃能量。|外面的光能板养着它们。
+planet.41.card: 高塔吃能量。|光能板和土地养着它们。
 planet.41.start.1.commander: 这里是要塞的心脏。从来没有人踏进来过。
 planet.41.start.2.commander: 您休息好了吗？睡得好吗？我想堂堂正正打一仗。
 planet.41.start.3.ring: 他问的是你。我看你准备好了。
-planet.41.start.4.ring: 高塔拦得住所有小队，但要吃3点能量。没有光能板，它就会熄灭。
+planet.41.start.4.ring: 高塔有能量时，拦得住所有小队。能量来自光能板和土地，两样都要拿下。
 planet.41.win.1.commander: 您进来了。这是一百年来最好的一天。
 planet.41.win.2.commander: 我有几个问题。这是第一页，一共九十页。
 planet.41.win.3.hood: 快跑。

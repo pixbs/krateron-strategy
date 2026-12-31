@@ -280,11 +280,11 @@ planet.44.win.2.ring: Agora o comandante sabe onde vai a próxima.
 planet.44.win.3.commander: Trabalho para mais cem anos. Obrigado.
 
 planet.41: Coração
-planet.41.card: Torreões comem energia.|Os painéis de fora os alimentam.
+planet.41.card: Torreões comem energia.|Painéis e terra os alimentam.
 planet.41.start.1.commander: O coração da fortaleza. Ninguém jamais pisou lá dentro.
 planet.41.start.2.commander: Descansou? Dormiu bem? Quero que seja uma luta justa.
 planet.41.start.3.ring: Ele está falando com você. Acho que chegou a hora.
-planet.41.start.4.ring: Um torreão barra todas as patentes, mas come 3 de energia. Sem os painéis, ele se apaga.
+planet.41.start.4.ring: Um torreão barra todas as patentes enquanto tem energia. Ela vem dos painéis e da terra. Tome os dois.
 planet.41.win.1.commander: Vocês entraram. É o melhor dia em cem anos.
 planet.41.win.2.commander: Tenho algumas perguntas. Esta é a página um de noventa.
 planet.41.win.3.hood: Corre.
