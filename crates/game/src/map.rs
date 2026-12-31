@@ -18,6 +18,7 @@ use crate::play::stage::Stage;
 use crate::save::Save;
 use crate::scenes::Scene;
 use crate::score::WARES;
+use crate::settings;
 use crate::space::{self, At, Camera, Flight, Space, Sun, of, within};
 use crate::story;
 use crate::words::{self, word};
@@ -1498,42 +1499,49 @@ pub(crate) fn bought() -> Shared {
 }
 
 /// Nothing comes up any more.
-fn rests(at: At, map: Map) -> Box<dyn Place> {
+fn rests(at: At, shared: Shared) -> Box<dyn Place> {
+    changed(at, shared, |map| map)
+}
+
+fn changed(at: At, shared: Shared, change: impl FnOnce(Map) -> Map) -> Box<dyn Place> {
+    let map = change(Map::new(&shared));
     let (galaxy, hand) = match at {
         At::Galaxies => (map.galaxy, map.hand),
         At::Sun(galaxy) => (galaxy, map.hand),
         At::Planet(planet) => (of(planet), planet),
     };
-    Box::new(Map { at, galaxy, hand, flight: None, dusk: None, ..map })
+    let map = Map { at, galaxy, hand, flight: None, dusk: None, ..map };
+    settings::with(Box::new(map), move |save| *save = shared.save)
 }
 
 /// The planet that gives this, before it is won or after.
 fn gives(word: &str, won: bool) -> Box<dyn Place> {
     let planet = planets().iter().position(|planet| planet.gives.as_deref() == Some(word));
     let planet = planet.expect("a planet gives it");
-    rests(At::Planet(planet), Map::new(&shown(planet + usize::from(won), 0)))
+    rests(At::Planet(planet), shown(planet + usize::from(won), 0))
 }
 
 pub(crate) const SCENES: &[Scene] = &[
-    ("map", || rests(At::Sun(1), Map::new(&some()))),
-    ("map-first", || rests(At::Sun(0), Map::new(&shown(0, 0)))),
-    ("map-bought", || rests(At::Planet(4), Map::new(&bought()))),
-    ("map-closed", || rests(At::Planet(18), Map::new(&shown(3, 1)))),
-    ("map-all", || rests(At::Sun(5), Map::new(&shown(planets().len(), 12)))),
-    ("map-galena", || rests(At::Sun(2), Map::new(&some()))),
+    ("map", || rests(At::Sun(1), some())),
+    ("map-first", || rests(At::Sun(0), shown(0, 0))),
+    ("map-bought", || rests(At::Planet(4), bought())),
+    ("map-closed", || rests(At::Planet(18), shown(3, 1))),
+    ("map-all", || rests(At::Sun(5), shown(planets().len(), 12))),
+    ("map-galena", || rests(At::Sun(2), some())),
     ("map-tower", || gives("tower", false)),
     ("map-high-tower", || gives("high", true)),
-    ("map-flint", || rests(At::Sun(4), Map::new(&some()))),
-    ("space-sun", || rests(At::Sun(3), Map::new(&some()))),
-    ("space-planet", || rests(At::Planet(8), Map::new(&some()))),
-    ("pause-map", || rests(At::Sun(1), Map { pause: Pause::rests(true), ..Map::new(&some()) })),
-    ("space-galaxies", || rests(At::Galaxies, Map::new(&some()))),
-    ("space-won", || rests(At::Planet(4), Map::new(&some()))),
-    ("space-hard", || rests(At::Planet(1), Map::new(&some()))),
+    ("map-flint", || rests(At::Sun(4), some())),
+    ("space-sun", || rests(At::Sun(3), some())),
+    ("space-planet", || rests(At::Planet(8), some())),
+    ("pause-map", || changed(At::Sun(1), some(), |map| Map { pause: Pause::rests(true), ..map })),
+    ("space-galaxies", || rests(At::Galaxies, some())),
+    ("space-won", || rests(At::Planet(4), some())),
+    ("space-hard", || rests(At::Planet(1), some())),
     ("space-gate", || {
-        let map = Map::new(&shown(3, 1));
-        let told = map.gates[5].clone().map(|gate| [story::galaxy(&galaxies()[5]).into(), gate]);
-        rests(At::Galaxies, Map { galaxy: 5, told, ..map })
+        changed(At::Galaxies, shown(3, 1), |map| {
+            let told = map.gates[5].clone().map(|gate| [story::galaxy(&galaxies()[5]).into(), gate]);
+            Map { galaxy: 5, told, ..map }
+        })
     }),
 ];
 
@@ -1550,6 +1558,16 @@ mod tests {
     const LOW: Screen = Screen { width: 2796, height: 1290, density: 3., covered: [0., 59., 21., 59.] };
     const WINDOW: Screen = Screen { width: 585, height: 745, density: 1., covered: [0.; 4] };
     const SCREENS: [Screen; 6] = [PHONE, SMALL, TABLET, DESKTOP, LOW, WINDOW];
+
+    #[test]
+    fn a_scene_shows_the_coins_of_its_own_save() {
+        let mut game = crate::Game::scene("space-sun").unwrap();
+        game.input(Input::Screen(PHONE));
+        game.frame(0.);
+        let coins = word!("said.coins", now = some().save.purse());
+        let names: Vec<_> = game.controls().into_iter().map(|control| control.name).collect();
+        assert!(some().save.purse() > 0 && names.iter().any(|name| name.starts_with(&coins)), "{names:?}");
+    }
 
     /// After all flights.
     fn begin(mut shared: Shared, screen: Screen, new: fn(&Shared) -> Map) -> (Map, Shared, Picture) {

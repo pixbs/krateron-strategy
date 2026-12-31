@@ -5,9 +5,8 @@ use kit::key::{BELOW, Form, Key as Cap, SECOND, State, Touch};
 use kit::plate::Told;
 use kit::{Picture, Tone, motion, text};
 
-use crate::place::{Frame, Go, Main, Place, Row, Shared, places};
+use crate::place::{AIR, Frame, Go, LEAST, Main, Place, Row, Shared, places};
 use crate::play::hud::Zones;
-use crate::play::pause::{AIR, LEAST};
 use crate::save::{Save, Settings};
 use crate::scenes::Scene;
 use crate::space::{Camera, draw_stars};
@@ -112,8 +111,8 @@ impl Item {
                 3.. => ("fast-3", word!("key.speed-3"), true),
             },
             Item::Language => ("language", word!("key.language"), true),
-            Item::Talks if settings.retold => ("talk", word!("key.talks"), true),
-            Item::Talks => ("talk-once", word!("key.talks"), true),
+            Item::Talks if settings.retold => ("talk", word!("key.talks-every"), true),
+            Item::Talks => ("talk-once", word!("key.talks-once"), true),
             Item::Unhear => ("anew", word!("key.unhear"), !shared.save.is_unheard()),
             Item::Anew => ("again", word!("key.anew"), true),
             Item::Privacy => ("privacy", word!("key.privacy"), true),
@@ -133,8 +132,6 @@ impl Item {
             Item::Sound => named!("key.sound"),
             Item::Music => named!("key.music"),
             Item::Motion => named!("key.motion"),
-            Item::Talks if shared.save.settings.retold => return word!("said.talks-every").into(),
-            Item::Talks => return word!("said.talks-once").into(),
             Item::Unhear if state == State::Dear => return word!("said.unheard").into(),
             Item::Privacy => return word!("pause.privacy").into(),
             _ => return word.into(),
@@ -150,7 +147,7 @@ impl Item {
             Item::Motion => &[word!("key.motion")],
             Item::Rival => &[word!("key.speed-1"), word!("key.speed-2"), word!("key.speed-3")],
             Item::Language => &[word!("key.language")],
-            Item::Talks => &[word!("key.talks")],
+            Item::Talks => &[word!("key.talks-once"), word!("key.talks-every")],
             Item::Unhear => &[word!("key.unhear")],
             Item::Anew => &[word!("key.anew")],
             Item::Privacy => &[word!("key.privacy")],
@@ -197,12 +194,21 @@ impl Plan {
         let apart = (pairs().map(pair).max().unwrap_or(0) + AIR + 1).max(APART).min(most) / 2 * 2;
         let place = apart - LEAST;
         // Of two words that come too near the wider one breaks.
-        let near: Vec<Item> = pairs()
-            .filter(|two| pair(*two) + LEAST > apart)
-            .map(|(one, other)| if wide(one) > wide(other) { one } else { other })
-            .collect();
+        let mut near: Vec<Item> = Vec::new();
+        let widest_row = |item: Item| match text::whole(item.widest(), place) {
+            (first, Some(second)) => text::width(first, false).max(text::width(second, false)),
+            _ => wide(item),
+        };
+        // A word that has broken can still be too near for the one on its other side.
+        while let Some(item) = pairs().find_map(|(one, other)| {
+            let now = |item: Item| if near.contains(&item) { widest_row(item) } else { wide(item) };
+            let whole = [one, other].into_iter().filter(|item| !near.contains(item));
+            whole.max_by_key(|item| wide(*item)).filter(|_| (now(one) + now(other) + 1) / 2 + LEAST > apart)
+        }) {
+            near.push(item);
+        }
         let room = |item| if near.contains(&item) { place } else { wide(item).max(place) };
-        let is_broken = |item| near.contains(&item) && text::broken(item.widest(), place, false).1.is_some();
+        let is_broken = |item| near.contains(&item) && text::whole(item.widest(), place).1.is_some();
         // What the second rows of words above this row take.
         let more = |row: i32| {
             let has_second = |one: &i32| keys.iter().any(|(item, _, [at, _])| at == one && is_broken(*item));
@@ -430,6 +436,14 @@ impl Place for Shown {
     fn reword(&mut self, shared: &Shared, again: bool) {
         self.place.reword(shared, again);
     }
+
+    fn goes_back(&self) -> bool {
+        self.place.goes_back()
+    }
+
+    fn said(&self, shared: &Shared) -> Vec<String> {
+        self.place.said(shared)
+    }
 }
 
 /// For a scene.
@@ -521,7 +535,9 @@ mod tests {
     fn talks_come_once_until_they_are_wanted_at_every_visit() {
         let mut game = opened("settings", PHONE);
         assert!(!Game::new(Some("sound on\nbest 31 90")).shared.save.settings.retold, "an old save");
-        for (now, next, retold) in [("Talks once", "Talks at", true), ("Talks at", "Talks once", false)] {
+        for (now, next, retold) in
+            [("Talks once", "Talks each visit", true), ("Talks each visit", "Talks once", false)]
+        {
             tap(&mut game, now);
             assert!(names(&game).iter().any(|name| name.starts_with(next)));
             let kept = Game::new(Some(&game.shared.save.to_string())).shared.save.settings;
@@ -562,6 +578,41 @@ mod tests {
         game.frame(0.1);
         tap(&mut game, word!("said.unheard"));
         assert!(names(&game).len() > 2 && game.shared.save.to_string() == after);
+    }
+
+    #[test]
+    fn after_talks_anew_the_key_again_tells_from_the_first_talk() {
+        // Before the first command, and after it. Somebody speaks of a skill as the pause opens.
+        for moved in [false, true] {
+            let mut shared = Shared::new(Some("best 52 90\nheard start52 begin-flint claim ore rival"));
+            crate::match_::begin(&mut shared, 52, false, false);
+            let mut game = Game::new(Some(&shared.save.to_string()));
+            game.input(Input::Still(true));
+            game.input(Input::Screen(PHONE));
+            game.lead(Go::Left);
+            let wait = |game: &mut Game| (0..40).for_each(|_| drop(game.frame(0.1)));
+            wait(&mut game);
+            let first = &crate::story::pages(
+                crate::match_::find(&[], 52).unwrap(),
+                "start",
+                Default::default(),
+                Vec::new(),
+            )[0];
+            assert!(!game.said().contains(&first.words));
+            if moved {
+                while names(&game).iter().any(|name| name == word!("said.go-on")) {
+                    tap(&mut game, word!("said.go-on"));
+                }
+                let playing = game.shared.save.playing.as_mut().unwrap();
+                let command = rules::legal(playing.state())[0];
+                playing.send(command).unwrap();
+            }
+            for key in ["Pause", "Settings", "Talks anew", "Yes", "Back", "Again"] {
+                tap(&mut game, key);
+            }
+            wait(&mut game);
+            assert!(game.said().contains(&first.words), "{moved}: {}", game.said());
+        }
     }
 
     #[test]
@@ -652,9 +703,10 @@ mod tests {
     #[test]
     fn all_fits_has_air_and_room_for_a_finger() {
         words::in_each(|| {
-            for screen in screens() {
+            for (screen, retold) in screens().flat_map(|screen| [(screen, false), (screen, true)]) {
                 let mut shared = Shared::new(None);
                 shared.screen = screen;
+                shared.save.settings.retold = retold;
                 let zones = Zones::new(&shared.screen);
                 let name = format!("{} x {} in {}", screen.width, screen.height, words::spoken());
                 let places: Vec<_> = Plan::of(&zones).keys.iter().map(|(_, place, _)| *place).collect();

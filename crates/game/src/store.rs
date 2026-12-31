@@ -41,7 +41,7 @@ const NEXT: [i32; 2] = [63, 56];
 /// How much larger the one that is chosen is.
 const MORE: i32 = 4;
 /// So wide a word in a hexagon may be.
-const ROOM: i32 = 49;
+const ROOM: i32 = 53;
 /// Around the picture in the window, and below it with the row of words.
 const EDGE: i32 = 12;
 const FOOT: i32 = 45;
@@ -158,8 +158,9 @@ fn shelves(wares: &'static [Ware]) -> Vec<Shelf> {
     all
 }
 
-fn galaxy(id: &str) -> &'static str {
-    galaxies().iter().find(|galaxy| galaxy.id == id).map_or("", story::galaxy)
+/// Its name. What is none is one: `INVENTED`.
+fn galaxy(id: &'static str) -> &'static str {
+    galaxies().iter().find(|galaxy| galaxy.id == id).map_or(id, story::galaxy)
 }
 
 /// What can be tapped.
@@ -248,7 +249,7 @@ impl Plan {
         let main = places(zones, Main::Outside(2), Row::None, &Told::default()).main;
         let (star, width) = (main[1], zones.width);
         let kinds = [word!("store.units"), word!("store.buildings"), word!("store.planet")];
-        let tall = kinds.iter().any(|word| text::broken(word, ROOM, false).1.is_some());
+        let tall = kinds.iter().any(|word| text::whole(word, ROOM).1.is_some());
         let step = NEXT[1] + if tall { SECOND } else { 0 };
         let across = match () {
             () if zones.upright => ((width - 8) / NEXT[0]).clamp(2, 4),
@@ -730,7 +731,7 @@ impl Store {
         shape::hexagon(picture, [x, y], radius, [face, border]);
         let more = if tall { SECOND / 2 } else { 0 };
         mark(picture, shelf.sign(i), [x, y - 15 - more], ink);
-        let (first, second) = text::broken(thing.skin.word(), ROOM, false);
+        let (first, second) = text::whole(thing.skin.word(), ROOM);
         let up = if second.is_some() { SECOND / 2 } else { 0 };
         text::centred(picture, first, x, y - 4 - up, false, ink);
         text::centred(picture, second.unwrap_or_default(), x, y - 4 + up, false, ink);
@@ -920,7 +921,10 @@ fn shown(
     change: fn(&mut Save),
 ) -> Box<dyn Place> {
     let race = race.unwrap_or(0);
-    let store = Store { race, inside: thing.is_some(), thing: thing.unwrap_or(0), ..Store::of(wares) };
+    let mut store = Store { race, inside: thing.is_some(), thing: thing.unwrap_or(0), ..Store::of(wares) };
+    for (shelf, name) in store.shelves.iter_mut().skip(galaxies().len()).zip(INVENTED) {
+        shelf.galaxy = name;
+    }
     with(Box::new(store), move |save| {
         *save = crate::map::shown(won, won).save;
         change(save);
@@ -969,6 +973,9 @@ pub(crate) const SCENES: &[Scene] = &[
     }),
     ("store-many-races", || shown(many(), 18, [Some(7), None], |save| take(save, many(), &["6-1", "6-3"]))),
 ];
+
+/// The names of the races behind Granite. No player sees them, so they are the same in every language.
+pub(crate) const INVENTED: [&str; 7] = ["Marble", "Slate", "Chalk", "Gneiss", "Jasper", "Pumice", "Schist"];
 
 #[cfg(test)]
 mod tests {

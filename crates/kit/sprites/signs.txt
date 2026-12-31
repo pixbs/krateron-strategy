@@ -231,16 +231,18 @@ nnn..nnn
 nnn..nnn
 nnn..nnn
 
-language 13 9
-..nn....nnnnn
-.nnnn..nn..nn
-nn..nn.nn..nn
-nn..nn.nn..nn
-nn..nn..nnnnn
-nnnnnn...nnnn
-nn..nn..nn.nn
-nn..nn.nn..nn
-nn..nn.nn..nn
+language 15 11
+...n...........
+nnnnnnn........
+.n...n.........
+.n...n....n....
+..n.n....nnn...
+...n.....n.n...
+..n.n...nn.nn..
+nn...nn.n...n..
+.......nnnnnnn.
+.......n.....n.
+......nn.....nn
 
 privacy 9 10
 ....n....

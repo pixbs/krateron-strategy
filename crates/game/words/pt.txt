@@ -86,9 +86,8 @@ key.motion: Animação
 key.speed-1: Ritmo 1
 key.speed-2: Ritmo 2
 key.speed-3: Ritmo 3
-key.talks: Diálogos
-said.talks-once: Diálogos: uma vez
-said.talks-every: Diálogos: a cada visita
+key.talks-once: Diálogos uma vez
+key.talks-every: Diálogos toda vez
 key.unhear: Ouvir de novo
 said.unheard: Todos os diálogos voltam
 talks.name: Ouvir todos os diálogos de novo?
@@ -395,8 +394,8 @@ map.you-get: Prêmio
 
 # THE STORE. Coins buy another look for his own side: units, buildings, planet.
 key.store: Loja
-store.units: Uni~dades
-store.buildings: Edi~fícios
+store.units: Unidades
+store.buildings: Edifícios
 store.planet: Planeta
 store.buy: Comprar
 store.use: Usar

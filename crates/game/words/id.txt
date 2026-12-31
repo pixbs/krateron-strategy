@@ -89,9 +89,8 @@ key.motion: Animasi
 key.speed-1: Tempo 1
 key.speed-2: Tempo 2
 key.speed-3: Tempo 3
-key.talks: Dialog
-said.talks-once: Dialog sekali
-said.talks-every: Dialog di setiap kunjungan
+key.talks-once: Dialog sekali
+key.talks-every: Dialog setiap kali
 key.unhear: Dengar lagi
 said.unheard: Semua dialog akan muncul lagi
 talks.name: Dengar semua dialog lagi?

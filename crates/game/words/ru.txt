@@ -69,7 +69,7 @@ key.page-before: Раньше
 key.next-page: Дальше
 key.find: Найти
 key.size: Размер
-key.rivals: Сопер~ники
+key.rivals: Соперники
 key.sharp: Хитрость
 key.new: Новая
 key.unit: Отряд
@@ -86,13 +86,12 @@ key.skills: Навыки
 key.learn: Изучить
 key.sound: Звук
 key.music: Музыка
-key.motion: Анима~ция
+key.motion: Анимация
 key.speed-1: Темп 1
 key.speed-2: Темп 2
 key.speed-3: Темп 3
-key.talks: Диалоги
-said.talks-once: Диалоги: один раз
-said.talks-every: Диалоги: при каждом визите
+key.talks-once: Диалоги один раз
+key.talks-every: Диалоги всегда
 key.unhear: Повторить диалоги
 said.unheard: Все диалоги прозвучат снова
 talks.name: Повторить все диалоги?

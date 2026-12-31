@@ -91,9 +91,8 @@ key.motion: 움직임
 key.speed-1: 속도 1
 key.speed-2: 속도 2
 key.speed-3: 속도 3
-key.talks: 대화
-said.talks-once: 대화 한 번만
-said.talks-every: 대화 방문할 때마다
+key.talks-once: 대화 한 번만
+key.talks-every: 대화 매번
 key.unhear: 다시 듣기
 said.unheard: 모든 대화가 다시 나온다
 talks.name: 모든 대화를 다시 들을까?
