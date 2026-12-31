@@ -2,6 +2,10 @@ import UIKit
 
 /// Shows the picture of the game, hands touches in, and lets the game sleep until it wants the next frame.
 final class PictureView: UIView {
+    /// nil in a scene.
+    var games: Games?
+    /// Another app has the screen.
+    var isBehind = false { didSet { rest() } }
     private let picture = CALayer()
     private let sounds = Sounds()
     private let keep: (String) -> Void
@@ -35,6 +39,12 @@ final class PictureView: UIView {
         link.isPaused = false
     }
 
+    /// The game rests behind another app, and behind the screens of Game Center.
+    func rest() {
+        game_away(isBehind || games?.isOpen == true)
+        wake()
+    }
+
     func end() {
         NSObject.cancelPreviousPerformRequests(withTarget: self)
         link.invalidate()
@@ -55,12 +65,13 @@ final class PictureView: UIView {
         let saved = read(game_save())
         if !saved.isEmpty { keep(saved) }
         sounds.play(read(game_sounds()).split(separator: "\n"))
-        sounds.music.play(read(game_music()))
+        sounds.music.play(games?.isOpen == true ? "" : read(game_music()))
         let tap = Int(game_tap())
         if tap > 0 {
             let styles: [UIImpactFeedbackGenerator.FeedbackStyle] = [.light, .medium, .heavy]
             UIImpactFeedbackGenerator(style: styles[tap - 1]).impactOccurred()
         }
+        games?.hear(read(game_asks()), read(game_achieved()))
         if let address = URL(string: read(game_link())) { UIApplication.shared.open(address) }
         controls.update()
         let next = game_next()

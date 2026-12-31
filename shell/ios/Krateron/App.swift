@@ -22,6 +22,7 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         }
         let picture = PictureView { if !single { kept.set($0, forKey: "game") } }
         self.picture = picture
+        if !single { picture.games = Games(picture, kept) }
         let window = UIWindow(windowScene: scene)
         window.rootViewController = Controller(picture)
         window.makeKeyAndVisible()
@@ -29,12 +30,12 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     }
 
     func sceneWillEnterForeground(_ scene: UIScene) {
-        game_away(false)
-        picture?.wake()
+        picture?.isBehind = false
+        picture?.games?.settle()
     }
 
     func sceneDidEnterBackground(_ scene: UIScene) {
-        game_away(true)
+        picture?.isBehind = true
     }
 
     func sceneDidDisconnect(_ scene: UIScene) {
