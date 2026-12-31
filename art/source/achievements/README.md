@@ -129,6 +129,7 @@ As of 2026-12-31. Not changed without the owner.
 |---|---|
 | `badges.py` | the frame, the things, the check, the table of the 32 |
 | `figure.mjs` | a character from its solid as rows of tones: `BIG=0.625 node figure.mjs hood mood=glad yaw=0` |
-| `planet-1.png` to `planet-3.png` | planets of the scene `map`, phone, cut from its look picture at a third of its size |
-| `planets.py` | cuts them again when the map draws planets in another way: `cargo x look map phone`, then `python -I planets.py` |
+| `map.png` | the look picture of the scene `map`, phone, of 2026-12-29, at the size of the game. The map of today draws another one: the 32 are approved, so this one stays |
+| `planet-1.png` to `planet-3.png` | planets cut out of `map.png` |
+| `planets.py` | cuts them again, the same to the pixel: `python -I planets.py`. Holds the middle of each planet |
 | `look/` | made |
