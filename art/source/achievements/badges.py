@@ -3,7 +3,7 @@ Nothing is drawn by hand and nothing is stretched: one pixel here is one pixel o
 
 The parts: tiles, units and signs from crates/kit/sprites. The hexagon, the burst and the star are those of
 crates/kit/src/shape.rs, a thing stands out of its hexagon as in `looks_out` of crates/game/src/map.rs. The characters are
-carved from their solids at half the size of a talk, by figure.mjs. planet.png is a planet of the scene `map`."""
+carved from their solids at half the size of a talk, by figure.mjs. planet-1 to 3 are planets of the scene `map`, phone, cut from its look picture at a third of its size."""
 import json, math, os, re, subprocess
 from pathlib import Path
 from PIL import Image, ImageDraw
@@ -36,6 +36,7 @@ def letters(file):
 
 
 TILES, UNITS, FIGURES = sprites("tiles.txt"), sprites("units.txt"), sprites("figures.txt")
+SIGNS, SMALL_SIGNS = sprites("signs-big.txt"), sprites("signs.txt")
 
 
 def new(tone):
@@ -94,19 +95,32 @@ def draw(p, rows, x, y, paint):
                 put(p, x + i, y + j, paint.get(c, c))
 
 
-def looks_out(p, x, y, r, face, thing):
+def rim(p, x, y, r, bands):
+    """A hexagon with lines around it, each as thick as said, from the outside in. Every line is the border that
+    shape.rs draws, taken off again and again, so all are equally thick on every side. Gives what is left inside."""
+    inner = in_hexagon(r)
+    left = {(x - r + i, y - r + j) for i in range(2 * r) for j in range(2 * r) if inner(i - (r - 0.5), j - (r - 0.5))}
+    for tone, thick in bands:
+        for _ in range(thick):
+            edge = {(i, j) for (i, j) in left if not {(i - 1, j), (i + 1, j), (i, j - 1), (i, j + 1)} <= left}
+            for i, j in edge:
+                put(p, i, j, tone)
+            left -= edge
+    return left
+
+
+def looks_out(p, x, y, r, bands, face, thing, over=True):
     """map.rs: a thing on a hexagon. Above its middle it may stand out, below it ends with the hexagon.
-    New here: it stands out only over the two upper edges, the upright sides keep their border."""
-    hexagon(p, x, y, r, face, "n")
+    New here: it stands out only above the two upper corners, the upright sides keep their lines.
+    `over`: false for what floats in space, it stays inside."""
+    window = rim(p, x, y, r, bands)
+    for i, j in window:
+        put(p, i, j, face)
     before = [row[:] for row in p]
     thing(p, x, y, r)
-    inner, wide = in_hexagon(r), int(r * 0.866)
-    is_ = lambda i, j: inner(i - (r - 0.5), j - (r - 0.5))
     for py in range(N):
         for px in range(N):
-            i, j = px - (x - r), py - (y - r)
-            within = is_(i, j) and is_(i - 1, j) and is_(i + 1, j) and is_(i, j - 1) and is_(i, j + 1)
-            if not within and (j >= r / 2 or not (r - wide < i < r + wide - 1)):
+            if (px, py) not in window and not (over and py < y - r / 2):
                 p[py][px] = before[py][px]
 
 
@@ -117,23 +131,25 @@ def tile(rows, paint=None):
     return lambda p, x, y, r: draw(p, rows, x - len(rows[0]) // 2, y + round(r * 2 / 3) - len(rows), paint or {"o": "r"})
 
 
-def carved(name, mood, right=0, fixed=None):
-    """A character from its solid, at half the size of a talk, whole: figure.mjs. Carved twice: the second time so
-    high that the top of its head lies one pixel below the edge of the picture. `fixed`: middle and paint of a
-    figure with painted cloth, which cannot be moved up."""
-    def once(*more):
-        made = subprocess.run(["node", "figure.mjs", name, mood, str(right), *map(str, more)], cwd=HERE,
-                              env={**os.environ, "BIG": "0.5"}, check=True, capture_output=True, text=True)
+def carved(name, big=0.5, **how):
+    """A character from its solid, whole, in a mood and from a side: figure.mjs. `big`: 1 is half the size of a
+    talk on a phone, the nearest that fits, so that the wave in a face can be read. Never stretched: carved so.
+    Carved twice: the second time so high that the top of its head lies one pixel below the edge of the picture.
+    Hood in his painted cloth cannot be moved up: his middle stays where a talk has it."""
+    def once(**more):
+        made = subprocess.run(["node", "figure.mjs", name, *(f"{k}={v}" for k, v in {**how, **more}.items())], cwd=HERE,
+                              env={**os.environ, "BIG": str(big)}, check=True, capture_output=True, text=True)
         return json.loads(made.stdout)
-    if fixed:
-        return once(*fixed)
-    top = next(j for j, row in enumerate(once(80)) if row.strip("."))
-    return once(80 - 2 * (top - 1))
+    if name == "hood" and "yaw" not in how:
+        return once(middle=46)
+    top = next(j for j, row in enumerate(once(middle=80)) if row.strip("."))
+    return once(middle=80 - round((top - 1) / big))
 
 
 def figure(rows):
-    """A character stands in the middle of the picture and fills it down to the lower edge."""
-    return lambda p, x, y, r: draw(p, rows, x - len(rows[0]) // 2, 0, {})
+    """A character stands in the middle of the picture, the top of its head one pixel below the edge."""
+    top = next(j for j, row in enumerate(rows) if row.strip("."))
+    return lambda p, x, y, r: draw(p, rows, x - len(rows[0]) // 2, 1 - top, {})
 
 
 def middle(rows):
@@ -141,57 +157,88 @@ def middle(rows):
 
 
 def cut_out(file):
+    """A planet of the map with its first ring: round its land, red and blue, and three pixels more."""
     im = Image.open(HERE / file).convert("RGB")
-    mid = (im.width - 1) / 2
-    return ["".join(NAME[im.getpixel((x, y))] if math.hypot(x - mid, y - mid) <= im.width / 2 else "." for x in range(im.width)) for y in range(im.height)]
+    tone = lambda x, y: NAME[im.getpixel((x, y))]
+    land = [(x, y) for x in range(8, im.width - 8) for y in range(8, im.height - 8) if tone(x, y) in "rb"]
+    mx, my = (min(x for x, _ in land) + max(x for x, _ in land)) / 2, (min(y for _, y in land) + max(y for _, y in land)) / 2
+    radius = max(math.hypot(x - mx, y - my) for x, y in land) + 3
+    return ["".join(tone(x, y) if math.hypot(x - mx, y - my) <= radius else "." for x in range(im.width)) for y in range(im.height)]
 
 
+def planets(files):
+    """Planets of the map, won: red is the player's land."""
+    spots = {1: [(0, 0)], 3: [(-8, -9), (9, -3), (-3, 10)]}[len(files)]
+    def thing(p, x, y, r):
+        for file, (dx, dy) in zip(files, spots):
+            rows = cut_out(file)
+            draw(p, rows, x + dx - len(rows[0]) // 2, y + dy - len(rows) // 2, {})
+    return thing
+
+
+def taken(p, x, y, r):
+    """Three units of a rival, rank 1 to 3, as the signs over a tile, under the sign "a tap takes it"."""
+    tile(TILES["plain"])(p, x, y, r)
+    for name, dx, dy in (("rank-2", -11, -27), ("rank-1", -22, -9), ("rank-3", 0, -9)):
+        draw(p, SIGNS[name], x + dx, y + dy, {"o": "b"})
+    draw(p, SMALL_SIGNS["target"], x - 6, y - 14, {})
+
+
+# name, what it is called, the face of the hexagon, the thing, a small key at the lower right, may it stand out
 def things():
+    three = planets(["planet-2.png", "planet-3.png", "planet-1.png"])
     return [
-        ("hood", "A favour for Hood", "g", figure(carved("hood", "calm", 0, (46, 17)))),
-        ("busy", "Busy turn", "g", tile(UNITS["unit-3"])),
-        ("spires", "Count the spires", "g", tile(FIGURES["skill-harvest"])),
-        ("twentyone", "Twenty-one", "g", figure(carved("ring", "glad"))),
-        ("sharpest", "Sharpest", "g", figure(carved("hat", "surprise"))),
-        ("week", "This week", "n", middle(cut_out("planet.png"))),
+        ("hood", "A favour for Hood", "g", figure(carved("hood", 0.75, mood="glad", right=-8)), None, True),
+        ("busy", "Busy turn", "g", taken, None, True),
+        ("spires", "Count the spires", "g", tile(FIGURES["skill-harvest"]), None, True),
+        ("twentyone", "Twenty-one", "n", three, None, False),
+        ("sharpest", "Sharpest", "n", three, "hard", False),
+        ("week", "This week", "n", planets(["planet-1.png"]), None, False),
     ]
 
 
-# ---- The frames. Each gets the face of the hexagon and the thing.
+def galaxies():
+    """Who speaks for a galaxy stands on the picture of its last win, in the mood of its story."""
+    return [
+        ("tuff", "One people", "g", figure(carved("ring", 0.625, mood="glad")), None, True),
+        ("galena", "Switched off", "g", figure(carved("lid", 0.625, mood="low")), None, True),
+        ("amber", "Next in line", "g", figure(carved("cap", 0.625, mood="calm", yaw=0)), None, True),
+        ("flint", "Good neighbours", "g", figure(carved("harp", 0.625, mood="glad")), None, True),
+        ("granite", "Walls tested", "g", figure(carved("hat", 0.625, mood="surprise")), None, True),
+        ("late", "Not today", "g", figure(carved("hood", 0.75, mood="surprise", yaw=-0.46)), None, True),
+    ]
 
-def plate(face, thing):
-    """1 Plate: the hexagon of "You have", nothing more."""
+
+def moods():
+    return [(mood, "Hood, " + mood, "g", figure(carved("hood", 0.75, mood=mood, right=-8)), None, True)
+            for mood in ("calm", "low", "think", "surprise", "angry", "alarm")]
+
+
+def sides():
+    return [(f"{name}{i}", says, "g", figure(carved(name, big, yaw=yaw)), None, True) for i, (name, says, big, yaw) in enumerate((
+        ("hood", "Hood, front", 0.75, 0), ("hood", "Hood, from the left", 0.75, -0.46), ("ring", "Ring, from the left", 0.625, -0.36),
+        ("hat", "Commander, front", 0.625, 0), ("cap", "Officer, from the left", 0.625, -0.42), ("lid", "Machine, front", 0.625, 0)))]
+
+
+# ---- The frame: a white hexagon. Two ways to read "a double border".
+
+ONE = [("w", 2), ("n", 1)]
+TWO = [("w", 1), ("n", 1), ("w", 1), ("n", 1)]
+
+
+def badge(bands, face, thing, mark=None, over=True):
     p = new("n")
-    looks_out(p, 32, 34, 30, face, thing)
+    looks_out(p, 32, 34, 29, bands, face, thing, over)
+    if mark:
+        hexagon(p, 50, 52, 10, "s", "n")
+        sign = SMALL_SIGNS[mark]
+        draw(p, sign, 50 - len(sign[0]) // 2, 52 - len(sign) // 2, {"n": "w"})
     return p
 
 
-def key(face, thing):
-    """2 Key: a key of the game around it, shade with a light edge."""
-    p = new("n")
-    hexagon(p, 32, 32, 32, "s", "g")
-    looks_out(p, 32, 33, 27, face, thing)
-    return p
-
-
-def seal(face, thing):
-    """3 Seal: the star of Win behind it."""
-    p = new("n")
-    burst(p, 32, 32, 32, "w", "n")
-    looks_out(p, 32, 33, 25, face, thing)
-    return p
-
-
-def rays(face, thing):
-    """4 Star: the star of the keys behind it, a snow rim around the hexagon."""
-    p = new("n")
-    star(p, 32, 32, 32, "w")
-    hexagon(p, 32, 32, 26, "w", "n")
-    looks_out(p, 32, 33, 23, face, thing)
-    return p
-
-
-FRAMES = [("plate", "1 Plate", plate), ("key", "2 Key", key), ("seal", "3 Seal", seal), ("star", "4 Star", rays)]
+ROWS = [("band", "A white band, a dark line", ONE, things), ("lines", "Two white lines", TWO, things),
+        ("band", "The six galaxies, in the white band", ONE, galaxies), ("band", "Hood in his moods", ONE, moods),
+        ("band", "From other sides", ONE, sides)]
 
 
 # ---- The sheet.
@@ -225,22 +272,23 @@ def circle(im, grey, small=120):
 BIG, SMALL, GAP = 256, 120, 24
 
 if __name__ == "__main__":
-    big, small, six = letters("letters-big.txt"), letters("letters.txt"), things()
-    row = 60 + BIG + 12 + SMALL + GAP * 2
-    sheet = Image.new("RGB", (GAP + len(six) * (BIG + GAP), 48 + len(FRAMES) * row + 28), GROUND)
-    for i, (_, name, _, _) in enumerate(six):
-        word(sheet, small, name, GAP + i * (BIG + GAP), 18, 2, "g")
+    big, small = letters("letters-big.txt"), letters("letters.txt")
+    row = 84 + BIG + 12 + SMALL + GAP
+    sheet = Image.new("RGB", (GAP + 6 * (BIG + GAP), 16 + len(ROWS) * row + 40), GROUND)
     (HERE / "look/badges").mkdir(parents=True, exist_ok=True)
-    for k, (key_, title, frame) in enumerate(FRAMES):
-        y = 56 + k * row
+    made = {}
+    for k, (key_, title, bands, which) in enumerate(ROWS):
+        y = 16 + k * row
         word(sheet, big, title, GAP, y, 2)
-        for i, (name, _, face, thing) in enumerate(six):
-            im = image(frame(face, thing))
+        made[which] = made.get(which) or which()
+        for i, (name, says, face, thing, mark, over) in enumerate(made[which]):
+            im = image(badge(bands, face, thing, mark, over))
             im.save(HERE / f"look/badges/{key_}-{name}.png", optimize=True)
             x = GAP + i * (BIG + GAP)
-            sheet.paste(im.resize((BIG, BIG), Image.NEAREST), (x, y + 60))
+            word(sheet, small, says, x, y + 56, 2, "g")
+            sheet.paste(im.resize((BIG, BIG), Image.NEAREST), (x, y + 84))
             for j, grey in enumerate((False, True)):
                 round_, mask = circle(im, grey)
-                sheet.paste(round_, (x + j * (SMALL + 16), y + 60 + BIG + 12), mask)
-    word(sheet, small, "Below each: in a circle at 60 points, and grey, as before it is achieved.", GAP, sheet.height - 40, 2, "g")
+                sheet.paste(round_, (x + j * (SMALL + 16), y + 84 + BIG + 12), mask)
+    word(sheet, small, "Below each: in a circle at 60 points, and grey, as before it is achieved.", GAP, sheet.height - 36, 2, "g")
     sheet.save(HERE / "look/badges.png", optimize=True)
