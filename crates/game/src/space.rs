@@ -347,6 +347,14 @@ impl Space {
         Camera { at: way(part), zoom }
     }
 
+    /// The galaxy that is open: nearer than the middle of the flight from all of them to a sun, and no other sun is nearer.
+    pub fn opened(&self, camera: &Camera) -> Option<usize> {
+        let far = |[x, y]: &[f64; 2]| (x - camera.at[0]).hypot(y - camera.at[1]);
+        let suns = self.suns.iter().chain([&self.free, &self.week]).map(far).enumerate();
+        let (sun, _) = suns.min_by(|a, b| a.1.total_cmp(&b.1))?;
+        (camera.zoom > self.all.zoom.sqrt() && sun < self.suns.len()).then_some(sun)
+    }
+
     pub fn is_upright(&self) -> bool {
         self.upright
     }

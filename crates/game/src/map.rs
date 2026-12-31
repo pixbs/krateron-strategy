@@ -319,7 +319,8 @@ impl Label {
         let [x, y, wide, high] = self.place;
         picture.fill(x, y - 1, wide, high + 1, Tone::Night);
         for (i, (words, tone)) in self.rows.iter().enumerate() {
-            text::centred(picture, words, x + wide / 2, y + i as i32 * self.step, false, *tone);
+            let tone = if *tone == NIGHT[1] { picture.quiet(Tone::Night) } else { *tone };
+            text::centred(picture, words, x + wide / 2, y + i as i32 * self.step, false, tone);
         }
     }
 }
@@ -1175,6 +1176,7 @@ impl Map {
             aside: aside(item),
         });
         space.draw(picture, &camera, self.time, sun, own);
+        self.tint(picture, space);
         let (width, height) = (zones.width, zones.height);
         let is_seen = |[x, y]: [i32; 2], far: i32| {
             (-far..width + far).contains(&x) && (-far..height + far).contains(&y)
@@ -1218,8 +1220,16 @@ impl Map {
         }
     }
 
+    /// An open galaxy has the colours of its planets.
+    fn tint(&self, picture: &mut Picture, space: &Space) {
+        let planet = space.opened(&self.camera(space)).and_then(|galaxy| within(galaxy).next());
+        if let Some(planet) = planet {
+            picture.palette = self.worlds[planet].scenery.home.style().palette;
+        }
+    }
+
     fn draw_planet(&mut self, picture: &mut Picture, planet: usize, at: [i32; 2], radius: f64) {
-        let tone = if self.is_open(planet) { Tone::Glacier } else { Tone::Shade };
+        let tone = if self.is_open(planet) { picture.quiet(Tone::Night) } else { Tone::Shade };
         if radius < 2.5 {
             let won = self.worlds[planet].stands >= Stands::Won;
             return picture.fill(at[0], at[1], 2, 2, if won { Tone::Snow } else { Tone::Glacier });
@@ -1412,6 +1422,7 @@ impl Map {
             let is_low = self.pause.roof(zones).is_some_and(|roof| roof - zones.top < LOW);
             if is_low || self.pause.covers(zones) {
                 space::draw_stars(picture, &Camera { at: [0.; 2], zoom: 1. }, self.time);
+                self.tint(picture, space);
             } else {
                 self.draw_space(picture, zones, space, 0., true);
             }
@@ -1941,6 +1952,57 @@ mod tests {
         let coins = word!("said.coins", now = some().save.purse());
         let names: Vec<_> = game.controls().into_iter().map(|control| control.name).collect();
         assert!(some().save.purse() > 0 && names.iter().any(|name| name.starts_with(&coins)), "{names:?}");
+    }
+
+    #[test]
+    fn an_open_galaxy_has_the_colours_of_its_planets() {
+        let ice = kit::PALETTE;
+        for screen in SCREENS {
+            let shared = Shared { screen, ..shown(planets().len(), 0) };
+            let zones = Zones::new(&screen);
+            let mut map = Map { flight: None, ..Map::far(&shared, 0) };
+            let mut flown = |to: At, over: bool| {
+                map.fly(to, &zones);
+                map.flight = map.flight.map(|flight| Flight { over, ..flight });
+                let space = map.space(&zones);
+                let (mut picture, mut colours) = (Picture::new(1, 1, Tone::Night), Vec::new());
+                while map.flight.is_some() {
+                    map.step(20., false, &space);
+                    picture.clear(Tone::Night);
+                    map.tint(&mut picture, &space);
+                    colours.push(picture.palette);
+                }
+                colours.dedup();
+                colours
+            };
+            for to in [At::Free, At::Galaxies, At::Week, At::Galaxies] {
+                assert_eq!(flown(to, false), [ice], "{to:?} on {screen:?}");
+            }
+            let own = |galaxy: usize| {
+                let homes: Vec<_> =
+                    within(galaxy).map(|one| scenery(&planets()[one]).home.style().palette).collect();
+                assert!(homes.iter().all(|one| *one == homes[0]), "a planet of {galaxy} has other colours");
+                homes[0]
+            };
+            let turns = |mut colours: Vec<kit::Palette>| {
+                colours.dedup();
+                colours
+            };
+            for galaxy in 0..galaxies().len() {
+                let (sun, home) = (At::Sun(galaxy), own(galaxy));
+                assert_eq!(flown(sun, false), turns(vec![ice, home]), "to {galaxy} on {screen:?}");
+                for to in within(galaxy).flat_map(|planet| [At::Planet(planet), sun]) {
+                    assert_eq!(flown(to, false), [home], "{to:?} on {screen:?}");
+                }
+                assert_eq!(flown(At::Galaxies, false), turns(vec![home, ice]), "from {galaxy} on {screen:?}");
+                for other in (0..galaxies().len()).filter(|other| *other != galaxy) {
+                    flown(sun, false);
+                    let over = flown(At::Sun(other), true);
+                    assert_eq!(over, turns(vec![home, ice, own(other)]), "{galaxy} to {other} on {screen:?}");
+                }
+                flown(At::Galaxies, false);
+            }
+        }
     }
 
     fn far(shared: &Shared) -> Map {
