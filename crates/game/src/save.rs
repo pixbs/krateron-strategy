@@ -9,6 +9,7 @@ use planet::Home;
 use planet::build::world::{Dress, Look, Race};
 use rules::{Command, FREE, Free, GIFTS, Galaxy, Level, Skill, State, galaxies, planets};
 
+use crate::achievements::Feats;
 use crate::free::scenery;
 use crate::languages;
 use crate::match_::{Match, PLAYER, Scenery, Terms, find, played};
@@ -44,6 +45,9 @@ pub struct Save {
     pub free: Free,
     /// By `Ware::name`: what was paid for it, whatever it costs now.
     pub bought: BTreeMap<&'static str, u32>,
+    /// What was achieved in a match, by its id, and what is counted over all of them.
+    pub done: BTreeSet<String>,
+    pub counts: BTreeMap<String, u32>,
     /// What the player has chosen for his side, and the planet for free play.
     pub look: Look,
     pub home: Home,
@@ -98,6 +102,8 @@ impl Default for Save {
             playing: None,
             free,
             bought: BTreeMap::new(),
+            done: BTreeSet::new(),
+            counts: BTreeMap::new(),
             look: Look::default(),
             home: Home::default(),
         }
@@ -153,6 +159,8 @@ impl Save {
                     save.said = words.next().map(|language| (language, words.collect()));
                 }
                 ("bought", _) => save.bought.extend(paid(value)),
+                ("done", _) => save.done = value.split_whitespace().map(String::from).collect(),
+                ("count", _) => save.counts.extend(count(value)),
                 ("chosen", _) => chosen = value,
                 ("best", _) => save.best.extend(points(value)),
                 ("hard", _) => save.hard.extend(points(value)),
@@ -342,7 +350,7 @@ impl Save {
         }
     }
 
-    fn has_won_number(&self, id: u32) -> bool {
+    pub(crate) fn has_won_number(&self, id: u32) -> bool {
         find(planets(), id).is_some_and(|planet| self.has_won(planet))
     }
 
@@ -378,7 +386,9 @@ impl Save {
 
     /// Ends the match on this level, if the player has won it, and keeps all it brought.
     pub fn win(&mut self, level: &Level) -> Option<Win> {
+        self.note();
         let game = self.playing.take_if(|game| game.winner() == Some(PLAYER))?;
+        self.note_win(&game);
         let (id, par) = (level.id, played(level, game.is_hard()).par);
         let score = Score::of(&game, par);
         if id >= FREE {
@@ -426,6 +436,12 @@ fn named(ware: &str) -> Option<&'static Ware> {
 fn paid(value: &str) -> Option<(&'static str, u32)> {
     let (ware, price) = value.split_once(' ')?;
     Some((named(ware)?.name, price.parse().ok()?))
+}
+
+/// What is counted, and how often it was there.
+fn count(value: &str) -> Option<(String, u32)> {
+    let (what, times) = value.split_once(' ')?;
+    Some((what.into(), times.parse().ok()?))
 }
 
 /// The planet that waits for a later galaxy, and its coins.
@@ -505,6 +521,8 @@ fn replay(mut game: Match, lines: &[&str]) -> Option<Match> {
             _ => drop(game.send(command(line)?).ok()?),
         }
     }
+    // The save has noted it already.
+    game.feats = Feats::default();
     Some(game)
 }
 
@@ -566,6 +584,10 @@ impl fmt::Display for Save {
         if !chosen.is_empty() {
             writeln!(f, "chosen{chosen}")?;
         }
+        if !self.done.is_empty() {
+            writeln!(f, "done{}", self.done.iter().map(|id| format!(" {id}")).collect::<String>())?;
+        }
+        self.counts.iter().try_for_each(|(what, times)| writeln!(f, "count {what} {times}"))?;
         for (key, list) in [("best", &self.best), ("hard", &self.hard)] {
             list.iter().try_for_each(|(planet, points)| writeln!(f, "{key} {planet} {points}"))?;
         }

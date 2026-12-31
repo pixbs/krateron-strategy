@@ -265,6 +265,7 @@ impl Play {
             sounds.push(Sound::Turn);
         }
         shared.output.sounds.append(&mut sounds);
+        shared.save.note();
         keep(shared);
     }
 
