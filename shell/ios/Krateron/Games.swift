@@ -47,6 +47,8 @@ final class Games {
     private var focus: Any?
     /// To sign in, up to iOS 18.
     private var window: UIViewController?
+    /// The player's own tap has begun the connecting: its window comes at once.
+    private var isAwaited = false
     private var watch: NSKeyValueObservation?
     private var wasOpen = false
 
@@ -102,6 +104,7 @@ final class Games {
 
     private func tapped() {
         if !wasCalled {
+            isAwaited = true
             connect()
         } else if let window {
             self.window = nil
@@ -173,7 +176,8 @@ final class Games {
         self.window = window
         if failed { opens = nil }
         // At a start nothing lies over the game: the window waits for a tap.
-        if window != nil && opens != nil { tapped() }
+        if window != nil && (isAwaited || opens != nil) { tapped() }
+        isAwaited = false
         settle()
     }
 
