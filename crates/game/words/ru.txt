@@ -468,8 +468,8 @@ advice.faster: Они тебя опередили. Осмотри всю пла�
 
 # THE MAP
 map.galaxies: Галактики
-map.tap-galaxy: Твоих планет: {won} из {all}. Коснись галактики.
-map.tap-planet: Твоих планет: {won} из {all}. Коснись планеты.
+map.tap-galaxy: Твои планеты: {won} из {all}. Коснись галактики.
+map.tap-planet: Твои планеты: {won} из {all}. Коснись планеты.
 map.closed: Закрыто
 map.win-first: Сначала пройди: {planets}.
 map.win-some: Пройди {needs} из них: {names}.|Уже пройдено: {won}.
