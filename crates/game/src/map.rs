@@ -928,8 +928,12 @@ impl Map {
                 let (first, second) = text::broken(words, room, false);
                 [Some(first), second].into_iter().flatten().map(|row| (row.to_owned(), tone)).collect()
             };
-            // Closed it needs its rows for how it opens.
-            let whole = if gate.is_some() { room.max(NARROW) } else { room };
+            // Closed it needs two rows for how it opens: its name has two only where nothing else is left.
+            let (whole, room) = match room {
+                NARROW => (NARROW, LEAST),
+                _ if gate.is_some() => (i32::MAX, room),
+                _ => (room, room),
+            };
             let name: Vec<_> = rows(word!("key.free"), whole, if is_free_chosen { bright } else { quiet });
             let gate = gate.map_or(Vec::new(), |gate| rows(&gate, room, quiet));
             let rows = [name, gate].concat();
@@ -965,6 +969,7 @@ impl Map {
         let low = space.is_upright() && space.name > NARROW;
         let room = |i: usize| if i == free && low { LEAST } else { SAYS };
         let mut labels: Vec<Label> = all.clone().map(|i| label(i, room(i), false)).collect();
+        let lowest = space.window[1] + space.window[3];
         // Long words can lie on what stands beside or below: then they go aside, stand above their sun or have more rows.
         // Twice: one that has moved can be in the way of an earlier one.
         for galaxy in all.clone().chain(all.clone()) {
@@ -973,8 +978,8 @@ impl Map {
                 let suns = suns.chain([space.seen(camera, space.week)]).map(|[x, y]| [x - 9, y - 10, 19, 21]);
                 let names = labels.iter().enumerate().filter(|(other, _)| *other != galaxy);
                 let mut taken = suns.chain(names.map(|(_, other)| other.place));
-                let ([x, y, wide, _], [left, top, width, _]) = (one.place, space.window);
-                let is_seen = y >= top - 4 && x + wide <= left + width - 2;
+                let ([x, y, wide, high], [left, top, width, _]) = (one.place, space.window);
+                let is_seen = y >= top - 4 && y + high <= lowest && x + wide <= left + width - 2;
                 is_seen && !taken.any(|other| meets(one.place, other))
             };
             if !is_free(&labels, &labels[galaxy]) {
@@ -983,13 +988,14 @@ impl Map {
                     one.place[0] = (one.place[0] + by).max(2);
                     one
                 };
-                let rooms = if galaxy == free { [LEAST, SAYS] } else { [SAYS, NARROW] };
-                let others = rooms.into_iter().flat_map(|room| {
+                let rooms = if galaxy == free { &[LEAST, NARROW, SAYS][..] } else { &[SAYS, NARROW] };
+                let others = rooms.iter().flat_map(|&room| {
                     [0, -6, 6, -12, 12, -18, 18]
                         .map(|by| (room, false, by))
                         .into_iter()
                         .chain([(room, true, 0)])
                 });
+                let others = others.chain([(SAYS, false, -24), (SAYS, false, 24)]);
                 if let Some(other) = others.map(aside).find(|one| is_free(&labels, one)) {
                     labels[galaxy] = other;
                 }
