@@ -53,6 +53,39 @@ Nothing is drawn for an achievement. A picture is put together from what the gam
 - A part made larger or smaller by stretching. A character is carved again in its size.
 - Two pictures alike.
 
+## To add one
+
+What an achievement is, its id, points and words stand elsewhere: `docs/play.md`, "Achievements". Here only its picture.
+
+1. Say in one line what the player did. The picture shows that. Its kind: the table above.
+2. A part the game does not have: it is drawn for the game first, in an issue of its own.
+3. One line in `ALL` of `badges.py`: id, English name, face (`g` glacier, `n` night), the thing, the small key (`hard`, `free`, `again` or `None`), may it stand out.
+4. `python -I badges.py`. It stops and names a cut: the thing is changed, never the check.
+5. Look at `look/sheet.png`, large, at 60 points and in grey. Like another one: change it.
+6. Its line in "The 32" below, and the number 32 wherever this file says it.
+
+| The thing | Draws | Takes |
+|---|---|---|
+| `tile(rows, paint)` | a tile, a unit or a picture of "You have" on its place | rows of `TILES`, `UNITS`, `FIGURES`. `paint`: the tone of the side, red if left out |
+| `over_land(signs, land=)` | signs over a tile, or alone on night | each sign: name, tone, right, down. A small sign: `-` before its name |
+| `planets(spots)` | planets of the map, won | each spot: number of the planet, right, down |
+| `person(name, mood, yaw)` | a character, as near as its head stays whole | names and moods: `../characters/moods.mjs`. `yaw` 0: from the front. Left out: as in a talk |
+
+## Decided by the owner
+
+As of 2026-12-31. Not changed without the owner.
+
+| Decided | Rejected before it |
+|---|---|
+| Only parts of the game, in the pixels of the game | three styles drawn by hand for the pictures |
+| The thing itself: a unit, a planet, a character in a mood, a picture of "You have" | a sign alone, as for Twenty-one and Sharpest at first |
+| The picture says what was achieved | a picture that needs its name to be understood |
+| The frame: a white band and a dark line, equally thick on every side | rays around the hexagon, two white lines, a border thicker on some sides |
+| A thing stands a little out of the hexagon, as on "You have" | all of it inside |
+| A character keeps its place. A wide hat stands out over the frame | a character set down into the hexagon to make it fit |
+| A mood can be read, a character can be shown from any side | one pose for all |
+| Nothing is cut in a way that looks like a fault | a shoulder with a straight edge, a head cut by the frame |
+
 ## The 32
 
 | Id | Name | Shows |
@@ -96,5 +129,6 @@ Nothing is drawn for an achievement. A picture is put together from what the gam
 |---|---|
 | `badges.py` | the frame, the things, the check, the table of the 32 |
 | `figure.mjs` | a character from its solid as rows of tones: `BIG=0.625 node figure.mjs hood mood=glad yaw=0` |
-| `planet-1.png` to `planet-3.png` | planets of the scene `map`, phone, cut from its look picture at a third of its size. Made again when the map draws planets in another way |
+| `planet-1.png` to `planet-3.png` | planets of the scene `map`, phone, cut from its look picture at a third of its size |
+| `planets.py` | cuts them again when the map draws planets in another way: `cargo x look map phone`, then `python -I planets.py` |
 | `look/` | made |
