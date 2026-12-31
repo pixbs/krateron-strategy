@@ -102,9 +102,9 @@ key.leaderboards: Bestenlisten
 key.game-center: Game Center
 key.play-games: Play Spiele
 service.new: Noch nicht verbunden
-service.new-text: Der erste Tipp verbindet dich. In den Optionen lässt es sich beenden.
+service.new-text: Tippen verbindet dich. Abschalten geht in den Optionen.
 service.other: Jemand anders ist angemeldet
-service.other-text: Dieser Fortschritt gehört nicht dazu.
+service.other-text: Dieser Fortschritt gehört nicht zum Konto.
 service.ring: {service} kann deine Erfolge aufbewahren. Der Knopf dafür ist in der Pause der Karte.
 key.sound: Ton
 key.music: Musik

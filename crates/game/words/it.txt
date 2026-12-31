@@ -103,9 +103,9 @@ key.achievements: Obiettivi
 key.leaderboards: Classifiche
 key.game-center: Game Center
 key.play-games: Play Games
-service.new: Non ancora in linea
-service.new-text: Il primo tocco ti collega. Dalle opzioni puoi uscire.
-service.other: C’è un altro account
+service.new: Collegamento non attivo
+service.new-text: Il primo tocco ti collega. Si disattiva dalle opzioni.
+service.other: È attivo un altro account
 service.other-text: Questi progressi non sono suoi.
 service.ring: {service} può conservare i tuoi obiettivi. Il tasto è nella pausa della mappa.
 key.sound: Suoni

@@ -88,7 +88,7 @@ key.achievements: Osiągnięcia
 key.leaderboards: Tabele wyników
 key.game-center: Game Center
 key.play-games: Play Games
-service.new: Jeszcze bez połączenia
+service.new: Jeszcze nie połączono
 service.new-text: Pierwsze dotknięcie łączy. W opcjach można to wyłączyć.
 service.other: Zalogowany jest ktoś inny
 service.other-text: Te postępy do niego nie należą.

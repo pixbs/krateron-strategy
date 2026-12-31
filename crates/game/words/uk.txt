@@ -89,11 +89,11 @@ key.achievements: Досягнення
 key.leaderboards: Таблиці лідерів
 key.game-center: Game Center
 key.play-games: Play Ігри
-service.new: Ще не з’єднано
-service.new-text: Перший дотик з’єднає. В опціях це можна вимкнути.
-service.other: Тут хтось інший
+service.new: Ще не підключено
+service.new-text: Перший дотик підключить. В опціях це можна вимкнути.
+service.other: Тут інший акаунт
 service.other-text: Цей поступ належить не йому.
-service.ring: {service} може зберігати твої досягнення. Кнопка в паузі мапи.
+service.ring: Сервіс {service} може зберігати твої досягнення. Кнопка в паузі мапи.
 key.sound: Звук
 key.music: Музика
 key.motion: Анімація

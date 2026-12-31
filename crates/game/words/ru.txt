@@ -90,9 +90,9 @@ key.game-center: Game Center
 key.play-games: Play Игры
 service.new: Ещё не подключено
 service.new-text: Первое касание подключит. В опциях это можно выключить.
-service.other: Здесь кто-то другой
+service.other: Здесь другой аккаунт
 service.other-text: Этот прогресс принадлежит не ему.
-service.ring: {service} может хранить твои достижения. Кнопка в паузе карты.
+service.ring: Сервис {service} может хранить твои достижения. Кнопка в паузе карты.
 key.sound: Звук
 key.music: Музыка
 key.motion: Анимация
