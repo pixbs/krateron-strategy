@@ -1,0 +1,73 @@
+first.name: Pierwsze światło
+first.text: Zdobądź planetę
+skill.name: Szybki kurs
+skill.text: Odblokuj zdolność w trakcie gry
+base.name: Otwarte drzwi
+base.text: Weź bazę
+whole.name: Wszyscy obecni
+whole.text: Zdobądź planetę bez straty oddziału
+tuff.name: Znowu razem
+tuff.text: Zdobądź Tuf
+obsidian.name: Przysługa dla Kaptura
+obsidian.text: Zdobądź Obsydian
+galena.name: Wyłączone
+galena.text: Zdobądź Galena
+amber.name: Kolejka się ruszyła
+amber.text: Zdobądź Bursztyn
+flint.name: Dobrzy sąsiedzi
+flint.text: Zdobądź Krzemień
+granite.name: Mury sprawdzone
+granite.text: Zdobądź Granit
+planets21.name: Dwadzieścia jeden
+planets21.text: Zdobądź 21 planet
+hard1.name: Jeszcze raz
+hard1.text: Zdobądź planetę na trudno
+hard10.name: Ostrzej
+hard10.text: Zdobądź 10 planet na trudno
+hard21.name: Ostrzej się nie da
+hard21.text: Zdobądź 21 planet na trudno
+full1.name: Nic dodać
+full1.text: Zdobądź 100 punktów na planecie
+full10.name: W punkt
+full10.text: Zdobądź po 100 punktów na 10 planetach
+coins30.name: Drobne
+coins30.text: Zarób 30 monet
+skills8.name: Osiem tomów
+skills8.text: Znajdź 8 zdolności
+look.name: Nowe ubranie
+look.text: Kup nowy wygląd
+land.name: Ani jednego wolnego pola
+land.text: Zajmij całą ziemię i wygraj
+cut.name: Odcięte
+cut.text: Odetnij ziemię i weź tak dwa oddziały naraz
+three.name: Pracowita tura
+three.text: Weź trzy oddziały w jednej turze
+late.name: Nie dzisiaj
+late.text: Rywalowi wystarczało już ziemi. I tak wygraj
+moved.name: Przeprowadzka
+moved.text: Wygraj po utracie bazy
+learn5.name: Wszystko w lot
+learn5.text: Odblokuj 5 zdolności w jednej grze
+spires50.name: Licz iglice
+spires50.text: Skrusz 50 iglic
+free1.name: Nowe tereny
+free1.text: Zdobądź planetę w wolnej grze
+free10.name: Daleko od domu
+free10.text: Zdobądź 10 planet w wolnej grze
+rivals3.name: Trzech na jednego
+rivals3.text: Wygraj w wolnej grze z trzema rywalami
+sharp3.name: Sprytne towarzystwo
+sharp3.text: Wygraj w wolnej grze przy sprycie 3
+week1.name: W tym tygodniu
+week1.text: Zdobądź planetę tygodnia
+week5.name: Jak co tydzień
+week5.text: Zdobądź planetę tygodnia w 5 różnych tygodniach
+
+board.score.name: Wynik
+board.score.text: Najlepsze wyniki ze wszystkich planet, zwykłe i trudne, razem
+board.week.name: Planeta tygodnia
+board.week.text: Twoja najlepsza próba w tygodniu. Mniej tur i strat to więcej punktów
+challenge.week.name: Planeta tygodnia
+challenge.week.text: Ta sama planeta dla was wszystkich. Kto zdobędzie więcej?
+activity.week.name: Planeta tygodnia
+activity.week.text: Jedna planeta dla wszystkich, do niedzieli

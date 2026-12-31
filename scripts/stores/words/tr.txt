@@ -1,0 +1,73 @@
+first.name: İlk ışık
+first.text: Bir gezegen kazan
+skill.name: Hızlı kurs
+skill.text: Maçta bir beceri öğren
+base.name: Açık kapı
+base.text: Bir üs al
+whole.name: Herkes burada
+whole.text: Hiç birim yitirmeden bir gezegen kazan
+tuff.name: Yeniden bir arada
+tuff.text: Tüf galaksisini kazan
+obsidian.name: Kukuleta için bir iyilik
+obsidian.text: Obsidyen galaksisini kazan
+galena.name: Kapatıldı
+galena.text: Galen galaksisini kazan
+amber.name: Sıradaki gelsin
+amber.text: Kehribar galaksisini kazan
+flint.name: İyi komşular
+flint.text: Sileks galaksisini kazan
+granite.name: Duvarlar denendi
+granite.text: Granit galaksisini kazan
+planets21.name: Yirmi bir
+planets21.text: 21 gezegen kazan
+hard1.name: Bir daha
+hard1.text: Zor modda bir gezegen kazan
+hard10.name: Daha çetin
+hard10.text: Zor modda 10 gezegen kazan
+hard21.name: En çetini
+hard21.text: Zor modda 21 gezegen kazan
+full1.name: Eklenecek bir şey yok
+full1.text: Bir gezegende 100 puan al
+full10.name: Tam puan
+full10.text: 10 gezegende 100 puan al
+coins30.name: Bozuk para
+coins30.text: 30 jeton kazan
+skills8.name: Çok okumuş
+skills8.text: 8 beceri bul
+look.name: Yeni kıyafet
+look.text: Bir görünüm satın al
+land.name: Boş karo kalmadı
+land.text: Bütün toprağı alarak kazan
+cut.name: Bağlantı koptu
+cut.text: Rakibin toprağını kesip iki birimi birden al
+three.name: Yoğun tur
+three.text: Bir turda üç birim al
+late.name: Bugün olmaz
+late.text: Bir rakip yeterince toprak aldıktan sonra yine de kazan
+moved.name: Taşındık
+moved.text: Üssünü yitirdikten sonra kazan
+learn5.name: Çabuk kapıyor
+learn5.text: Bir maçta 5 beceri öğren
+spires50.name: Sivri kayaları say
+spires50.text: 50 sivri kaya temizle
+free1.name: Yeni topraklar
+free1.text: Serbest oyunda bir gezegen kazan
+free10.name: Evden uzakta
+free10.text: Serbest oyunda 10 gezegen kazan
+rivals3.name: Üçe karşı bir
+rivals3.text: Serbest oyunda üç rakibe karşı kazan
+sharp3.name: Çetin cevizler
+sharp3.text: Serbest oyunda Kurnazlık 3 ile kazan
+week1.name: Bu hafta
+week1.text: Haftanın gezegenini kazan
+week5.name: Müdavim
+week5.text: Haftanın gezegenini 5 ayrı haftada kazan
+
+board.score.name: Puan
+board.score.text: Bütün gezegenlerdeki en iyi puanların toplamı, normal ve zor
+board.week.name: Haftanın gezegeni
+board.week.text: Bu haftaki en iyi denemen. Az tur ve az kayıp daha çok puan getirir
+challenge.week.name: Haftanın gezegeni
+challenge.week.text: Hepinize aynı gezegen. Kim daha çok puan alacak?
+activity.week.name: Haftanın gezegeni
+activity.week.text: Herkese tek gezegen, pazara kadar

@@ -1,0 +1,73 @@
+first.name: Первый свет
+first.text: Пройди планету
+skill.name: Первый урок
+skill.text: Изучи навык во время партии
+base.name: Открытая дверь
+base.text: Возьми базу
+whole.name: Все на месте
+whole.text: Пройди планету без потерянных отрядов
+tuff.name: Снова вместе
+tuff.text: Пройди Туф
+obsidian.name: Услуга для Капюшона
+obsidian.text: Пройди Обсидиан
+galena.name: Выключено
+galena.text: Пройди Галенит
+amber.name: Ваша очередь
+amber.text: Пройди Янтарь
+flint.name: Добрые соседи
+flint.text: Пройди Кремень
+granite.name: Стены проверены
+granite.text: Пройди Гранит
+planets21.name: Двадцать одна
+planets21.text: Пройди 21 планету
+hard1.name: Ещё раз
+hard1.text: Пройди планету на сложном
+hard10.name: Острее
+hard10.text: Пройди 10 планет на сложном
+hard21.name: Острее некуда
+hard21.text: Пройди 21 планету на сложном
+full1.name: Нечего добавить
+full1.text: Набери 100 очков на планете
+full10.name: В самую точку
+full10.text: Набери по 100 очков на 10 планетах
+coins30.name: Мелочь
+coins30.text: Заработай 30 монет
+skills8.name: Восемь томов
+skills8.text: Найди 8 навыков
+look.name: Новый наряд
+look.text: Купи новый облик
+land.name: Ни одной свободной клетки
+land.text: Победи со всей землёй
+cut.name: Отрезано
+cut.text: Отрежь землю и возьми так два отряда сразу
+three.name: Насыщенный ход
+three.text: Возьми три отряда за один ход
+late.name: Не сегодня
+late.text: У соперника уже было достаточно земли. Всё равно победи
+moved.name: Переезд
+moved.text: Победи после потери базы
+learn5.name: Всё на лету
+learn5.text: Изучи 5 навыков за одну партию
+spires50.name: Считай шпили
+spires50.text: Снеси 50 шпилей
+free1.name: Новые края
+free1.text: Пройди планету в свободной игре
+free10.name: Далеко от дома
+free10.text: Пройди 10 планет в свободной игре
+rivals3.name: Трое на одного
+rivals3.text: Победи в свободной игре трёх соперников
+sharp3.name: Хитрая компания
+sharp3.text: Победи в свободной игре при хитрости 3
+week1.name: На этой неделе
+week1.text: Пройди планету недели
+week5.name: Уже традиция
+week5.text: Пройди 5 планет недели
+
+board.score.name: Счёт
+board.score.text: Лучшие результаты всех планет вместе, обычные и на сложном
+board.week.name: Планета недели
+board.week.text: Твоя лучшая попытка за неделю. Меньше ходов и потерь — больше очков
+challenge.week.name: Планета недели
+challenge.week.text: Одна планета для вас всех. Кто наберёт больше?
+activity.week.name: Планета недели
+activity.week.text: Одна планета для всех, до воскресенья

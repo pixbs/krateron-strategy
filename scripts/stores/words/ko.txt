@@ -1,0 +1,73 @@
+first.name: 첫 새벽
+first.text: 별에서 이긴다
+skill.name: 속성 강의
+skill.text: 경기 중에 기술을 배운다
+base.name: 열린 문
+base.text: 기지를 차지한다
+whole.name: 전원 이상 무
+whole.text: 유닛을 잃지 않고 별에서 이긴다
+tuff.name: 다시 하나로
+tuff.text: 응회암에서 이긴다
+obsidian.name: 후드의 부탁
+obsidian.text: 흑요석에서 이긴다
+galena.name: 전원 끔
+galena.text: 방연석에서 이긴다
+amber.name: 다음 분
+amber.text: 호박석에서 이긴다
+flint.name: 좋은 이웃
+flint.text: 부싯돌에서 이긴다
+granite.name: 성벽 점검 끝
+granite.text: 화강암에서 이긴다
+planets21.name: 스물하나
+planets21.text: 별 21곳에서 이긴다
+hard1.name: 한 번 더
+hard1.text: 어려움으로 별 1곳에서 이긴다
+hard10.name: 더 날카롭게
+hard10.text: 어려움으로 별 10곳에서 이긴다
+hard21.name: 가장 날카롭게
+hard21.text: 어려움으로 별 21곳에서 이긴다
+full1.name: 더할 나위 없이
+full1.text: 별 1곳에서 100점을 받는다
+full10.name: 백발백중
+full10.text: 별 10곳에서 100점을 받는다
+coins30.name: 잔돈
+coins30.text: 코인 30개를 번다
+skills8.name: 박학다식
+skills8.text: 기술 8개를 찾는다
+look.name: 새 옷
+look.text: 겉모습을 하나 산다
+land.name: 한 칸도 안 남았다
+land.text: 땅을 전부 차지하고 이긴다
+cut.name: 고립
+cut.text: 땅을 끊어 유닛 2기를 한꺼번에 잡는다
+three.name: 바쁜 턴
+three.text: 한 턴에 유닛 3기를 잡는다
+late.name: 오늘은 안 돼
+late.text: 상대의 땅이 충분해진 뒤에 이긴다
+moved.name: 이사
+moved.text: 기지를 빼앗긴 뒤에 이긴다
+learn5.name: 하나를 들으면 열
+learn5.text: 한 경기에서 기술 5개를 배운다
+spires50.name: 뾰족바위나 세어 보기
+spires50.text: 뾰족바위 50개를 치운다
+free1.name: 새로운 땅
+free1.text: 자유 대전 별에서 이긴다
+free10.name: 집에서 멀리
+free10.text: 자유 대전 별 10곳에서 이긴다
+rivals3.name: 3대 1
+rivals3.text: 자유 대전에서 상대 셋을 이긴다
+sharp3.name: 만만찮은 상대
+sharp3.text: 자유 대전에서 똑똑함 3을 이긴다
+week1.name: 이번 주
+week1.text: 이번 주의 별에서 이긴다
+week5.name: 단골
+week5.text: 이번 주의 별에서 5주 이긴다
+
+board.score.name: 점수
+board.score.text: 모든 별의 최고 점수 합계. 보통과 어려움 모두
+board.week.name: 이번 주의 별
+board.week.text: 이번 주 최고 기록. 턴과 손실이 적을수록 점수가 높다
+challenge.week.name: 이번 주의 별
+challenge.week.text: 모두 같은 별. 누구 점수가 더 높을까?
+activity.week.name: 이번 주의 별
+activity.week.text: 모두에게 같은 별 하나. 일요일까지

@@ -1,0 +1,73 @@
+first.name: Premières lueurs
+first.text: Gagne une planète
+skill.name: Cours express
+skill.text: Apprends une technique en pleine partie
+base.name: Porte ouverte
+base.text: Prends une base
+whole.name: Tous présents
+whole.text: Gagne une planète sans perdre une unité
+tuff.name: Un seul peuple
+tuff.text: Gagne Tuf
+obsidian.name: Un service pour Capuche
+obsidian.text: Gagne Obsidian
+galena.name: Hors tension
+galena.text: Gagne Galène
+amber.name: Au suivant
+amber.text: Gagne Ambre
+flint.name: Bons voisins
+flint.text: Gagne Silex
+granite.name: Murs testés
+granite.text: Gagne Granit
+planets21.name: Vingt et une
+planets21.text: Gagne 21 planètes
+hard1.name: Encore une fois
+hard1.text: Gagne une planète en difficile
+hard10.name: Plus corsé
+hard10.text: Gagne 10 planètes en difficile
+hard21.name: On ne peut plus corsé
+hard21.text: Gagne 21 planètes en difficile
+full1.name: Rien à ajouter
+full1.text: Marque 100 points sur une planète
+full10.name: Droit au but
+full10.text: Marque 100 points sur 10 planètes
+coins30.name: Petite monnaie
+coins30.text: Gagne 30 pièces
+skills8.name: Tête bien pleine
+skills8.text: Trouve 8 techniques
+look.name: Nouveaux habits
+look.text: Achète une apparence à la boutique
+land.name: Plus une seule case
+land.text: Gagne avec tout le terrain
+cut.name: Coupées de tout
+cut.text: Isole un terrain et prends ainsi deux unités d’un coup
+three.name: Tour chargé
+three.text: Prends trois unités en un tour
+late.name: Pas aujourd’hui
+late.text: Un rival avait déjà assez de terrain. Gagne quand même
+moved.name: Déménagement
+moved.text: Gagne après avoir perdu ta base
+learn5.name: Esprit vif
+learn5.text: Apprends 5 techniques dans une même partie
+spires50.name: Compte les aiguilles
+spires50.text: Dégage 50 aiguilles
+free1.name: Terre inconnue
+free1.text: Gagne une planète en jeu libre
+free10.name: Loin de la maison
+free10.text: Gagne 10 planètes en jeu libre
+rivals3.name: Trois contre un
+rivals3.text: Gagne en jeu libre contre trois rivaux
+sharp3.name: Fines mouches
+sharp3.text: Gagne en jeu libre à Ruse 3
+week1.name: Cette semaine
+week1.text: Gagne la planète de la semaine
+week5.name: Fidèle au poste
+week5.text: Gagne la planète de la semaine 5 semaines différentes
+
+board.score.name: Score
+board.score.text: Les meilleurs scores de toutes les planètes, normal et difficile, additionnés
+board.week.name: Planète de la semaine
+board.week.text: Ton meilleur essai de la semaine. Moins de tours et de pertes, plus de points
+challenge.week.name: Planète de la semaine
+challenge.week.text: La même planète pour vous tous. Qui marque le plus ?
+activity.week.name: Planète de la semaine
+activity.week.text: Une planète pour tout le monde, jusqu’à dimanche
