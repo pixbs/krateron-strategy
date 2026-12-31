@@ -6,13 +6,14 @@ use kit::plate::Told;
 use kit::{Picture, Tone, motion, text};
 use planet::build::world::{Look, Looks, Race};
 use planet::{Frame as Space, Home};
-use rules::{Free, Level, Random, planets};
+use rules::{Free, Level, Random, State as Board, planets};
 
 use crate::match_::{PLAYER, Scenery};
 use crate::near;
 use crate::place::{AIR, Frame, Go, Main, Place, Shared, comb, room};
 use crate::play::hud::Zones;
 use crate::play::stage::{Room, Stage};
+use crate::save::Save;
 use crate::scenes::Scene;
 use crate::space::{Camera, disc, draw_stars};
 use crate::story;
@@ -39,7 +40,6 @@ const SLACK: f32 = 8.;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 enum Item {
-    Map,
     Size,
     Rivals,
     Sharp,
@@ -51,7 +51,7 @@ enum Item {
     Digit(u32),
     /// The last digit goes.
     Undo,
-    /// No number is typed in any more.
+    /// No number is typed in any more, or to the map.
     Back,
 }
 
@@ -168,7 +168,7 @@ impl Setup {
             there().find(|digit| *digit > value).or(there().next()).unwrap_or(value)
         };
         match item {
-            Item::Map => return Did::Map,
+            Item::Back if self.typed.is_none() => return Did::Map,
             Item::Play => {
                 let digits = [size, rivals, sharp];
                 self.missing = (0..FIRST).find_map(|at| self.lacks(&digits[..at], digits[at]));
@@ -240,7 +240,7 @@ impl Setup {
             let Free { size, rivals, sharp, .. } = self.free;
             return [
                 vec![
-                    (Item::Map, alone("map", word!("key.map"))),
+                    (Item::Back, alone("back", word!("key.back"))),
                     (Item::Number, alone("next", word!("key.find"))),
                     (Item::Play, Cap { form: Form::Star, state: State::Next, ..main("", word!("key.play")) }),
                 ],
@@ -369,7 +369,6 @@ impl Setup {
 
     fn controls(&self, zones: &Zones) -> Vec<Control> {
         let name = |item| match item {
-            Item::Map => word!("key.map").into(),
             Item::Size => word!("said.size", size = self.free.size),
             Item::Rivals => word!("said.rivals", rivals = self.free.rivals),
             Item::Sharp => word!("said.sharp", sharp = self.free.sharp),
@@ -434,6 +433,8 @@ pub(crate) struct FreePlay {
     /// What the player has chosen.
     own: Look,
     home: Home,
+    /// The match that was left: its number, how it stands and how it looks.
+    left: Option<(u32, Board, Scenery)>,
     /// None: this planet was not painted yet.
     stage: Option<Stage>,
     shot: Option<Shot>,
@@ -450,11 +451,23 @@ pub(crate) struct FreePlay {
 impl FreePlay {
     /// The planet whose match was left, or the one that comes next.
     pub fn new(shared: &Shared) -> Self {
-        let playing = shared.save.playing.as_ref().map(|game| game.level());
-        let left = shared.free().filter(|free| playing == Some(free.number()));
-        let given = shared.save.given();
-        let setup = Setup { given, ..Setup::new(left.unwrap_or(shared.save.free)) };
-        Self { own: shared.save.look, home: shared.save.home, ..Self::of(setup) }
+        let left = shared.save.playing.as_ref().filter(|game| game.winner().is_none());
+        let free = left.and_then(|game| Free::of(game.level()));
+        let left = left.filter(|_| free.is_some());
+        let left = left.map(|game| (game.level(), game.state().clone(), game.scenery()));
+        let setup = Setup { given: shared.save.given(), ..Setup::new(free.unwrap_or(shared.save.free)) };
+        Self { own: shared.save.look, home: shared.save.home, left, ..Self::of(setup) }
+    }
+
+    /// The store has changed what its planet looks like.
+    pub fn is_old(&self, save: &Save) -> bool {
+        (self.own, self.home) != (save.look, save.home)
+    }
+
+    /// The middle and the radius of its planet, for the flight to it.
+    pub fn lands(&self, zones: &Zones) -> ([i32; 2], f64) {
+        let [x, y, size] = self.setup.square(zones);
+        ([x + size / 2, y + size / 2], f64::from(size) * RADIUS)
     }
 
     fn of(setup: Setup) -> Self {
@@ -462,6 +475,7 @@ impl FreePlay {
             setup,
             own: Look::default(),
             home: Home::default(),
+            left: None,
             stage: None,
             shot: None,
             turned: None,
@@ -492,21 +506,35 @@ impl FreePlay {
                 self.leaves = Some(0.);
             }
             Did::Map => {
-                shared.output.sounds.push(Sound::Tap);
+                shared.output.sounds.push(Sound::Step);
                 // From here on the way out of a match leads to the map again.
                 shared.set_free(None);
                 shared.save.free = free;
-                self.go = Some(Go::Far);
+                let east = (self.time * TURN + 180.).rem_euclid(360.) - 180.;
+                self.go = Some(Go::Far(east.round() as i32));
             }
         }
     }
 
+    /// The match that was left, if its planet is chosen.
+    fn is_left(&self) -> Option<&(u32, Board, Scenery)> {
+        self.left.as_ref().filter(|(number, ..)| *number == self.setup.free.number())
+    }
+
+    /// Its planet as it stands there.
+    pub fn planet(&self) -> Stage {
+        if let Some((_, state, scenery)) = self.is_left() {
+            return Stage::of(state, *scenery);
+        }
+        let level = self.setup.free.level();
+        Stage::of(&level.first, Scenery { home: self.home, ..scenery(&level).with(self.own) })
+    }
+
     fn stage(&mut self) -> &mut Stage {
-        let (free, own, home) = (self.setup.free, self.own, self.home);
-        self.stage.get_or_insert_with(|| {
-            let level = free.level();
-            Stage::of(&level.first, Scenery { home, ..scenery(&level).with(own) })
-        })
+        if self.stage.is_none() {
+            self.stage = Some(self.planet());
+        }
+        self.stage.as_mut().expect("it was made")
     }
 
     fn take(&mut self, size: i32, east: f64, zones: &Zones) -> Shot {
@@ -602,7 +630,8 @@ impl Place for FreePlay {
             disc(picture, [x + size / 2, y + size / 2], eased(ms) * corner, stage.sky());
             nearer(stage, picture, &zones, [x, y, size], ms);
             let level = self.setup.free.number();
-            let go = (ms >= NEARER).then_some(Go::Play { level, hard: false });
+            let go = if self.is_left().is_some() { Go::Left } else { Go::Play { level, hard: false } };
+            let go = (ms >= NEARER).then_some(go);
             return Frame { fresh: true, next: Some(0.), go };
         }
         let [.., size] = self.setup.square(&zones);
@@ -620,6 +649,10 @@ impl Place for FreePlay {
             self.draw(picture, &zones);
         }
         Frame { fresh, next, go: self.go.take() }
+    }
+
+    fn goes_back(&self) -> bool {
+        true
     }
 
     fn controls(&self, shared: &Shared) -> Vec<Control> {
@@ -868,7 +901,7 @@ mod tests {
         shared.save.best.insert(49, 80);
         press(&mut place, &mut shared, "Another planet");
         let chosen = place.said(&shared);
-        for (name, to) in [("Map", Go::Far), ("Free play", Go::Free), ("Map", Go::Far)] {
+        for (name, to) in [("Back", Go::Far(0)), ("Free play, open", Go::Free), ("Back", Go::Far(0))] {
             press(&mut place, &mut shared, name);
             let go = place.frame(&mut shared, 0.2, &mut picture).go;
             assert_eq!(go, Some(to));
@@ -876,6 +909,27 @@ mod tests {
             place.frame(&mut shared, 1., &mut picture);
             assert_eq!(place.said(&shared) == chosen, to == Go::Free, "{:?}", place.said(&shared));
         }
+    }
+
+    #[test]
+    fn a_match_that_was_left_is_found_from_the_map() {
+        let (mut place, mut shared, mut picture) = begin();
+        press(&mut place, &mut shared, "Another planet");
+        press(&mut place, &mut shared, "Play");
+        let Some(Go::Play { level, hard }) = place.frame(&mut shared, 1., &mut picture).go else {
+            panic!("no match begins");
+        };
+        crate::match_::begin(&mut shared, level, hard, false);
+        place = open(Go::Map, &shared);
+        for (name, to) in [("Back", Go::Far(0)), ("Free play, open", Go::Free), ("Play", Go::Left)] {
+            place.frame(&mut shared, 1., &mut picture);
+            press(&mut place, &mut shared, name);
+            assert_eq!(place.frame(&mut shared, 1., &mut picture).go, Some(to));
+            if to != Go::Left {
+                place = open(to, &shared);
+            }
+        }
+        assert_eq!(shared.free().map(|free| free.number()), Some(level), "the match finds its planet");
     }
 
     #[test]
