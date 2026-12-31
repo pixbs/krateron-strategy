@@ -257,8 +257,8 @@ hold.text: 再守{turns}回合，你就贏了。
 cut.name: 土地被切斷
 cut.text: 每一塊都有自己的基地和礦石，連起來才能一起用。
 stuck.name: 誰也無法前進
-stuck.text side=red: 本回合結束後你獲勝：{own}格，對手有{theirs}格。
-stuck.text: 本回合結束後{side}獲勝：{theirs}格，你有{own}格。
+stuck.text: 本回合結束後你就輸了。
+stuck.open: 把一支小隊撤離邊界，就能繼續。
 rival.lost-base: {side}失去基地
 rival.lost-base-text: 很好，一部分礦石是你的了。他們有了一座新基地。
 rival.cut: {side}被切成兩塊
@@ -385,9 +385,7 @@ end.more-units: 不損失小隊，分數更高。
 end.held: {side}佔領{wanted}/{land}格，守住{turns}回合。
 end.held turns=1: {side}佔領了{wanted}/{land}格。
 end.last-base: 第{turn}回合：{rank}級小隊拿下你最後一座基地。|沒有空地可建新基地了。
-end.stuck side=red: 誰也佔不了新的格子了。你{own}格，對手{theirs}格。
-end.stuck: 誰也佔不了新的格子了。{side}{theirs}格，你{own}格。
-end.stuck-equal: 誰也佔不了新的格子了。你和對手都是{theirs}格：這時對手獲勝。
+end.stuck: 誰也佔不了新的格子了。這樣就算你輸。
 advice.starved: 小隊能量不足，熄滅了。買小隊前先算好能量。
 advice.base: 他們越過了你的1級小隊。在基地旁邊留一支2級小隊，或是先下手為強。
 advice.units: 他們的小隊比較多。每支每回合都能拿下一格。
@@ -472,7 +470,7 @@ guide.energy: 一格空地給1點，光能板給2點。小隊吃1點或2點，�
 guide.skills: 攻下一顆星球，就解鎖它的技能。每一局還是要花礦石學，學得越多，下一個越貴。
 guide.bases: 2級小隊可以拿下基地。失去基地或被切斷的土地，會在沒有小隊的格子上冒出一座。沒地方冒，就全部失去，小隊也一樣。
 guide.towers: 哨塔守護它那一格，還有旁邊屬於你的格子，1級和2級小隊進不來。高塔讓任何小隊都進不來，每回合要3點能量。能量用完，就什麼都擋不了。
-guide.win: 土地佔到目標線，通常要守3回合，就能獲勝。讓對手一座基地都不剩，也算贏。獲勝後可以繼續玩。對手先做到，或是你一座基地都沒了，你就輸了。誰也無法前進時，格子最多的一方獲勝。
+guide.win: 土地佔到目標線，通常要守3回合，就能獲勝。讓對手一座基地都不剩，也算贏。獲勝後可以繼續玩。對手先做到，或是你一座基地都沒了，你就輸了。誰也無法前進時，你就輸了。
 
 who.ring: 小環
 who.hood: 兜帽

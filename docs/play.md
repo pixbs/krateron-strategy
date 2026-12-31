@@ -55,7 +55,7 @@ How they are drawn: `docs/interface.md`, "Marks on the ground". Picture: [phone]
 | A tap that does nothing | | One line says why: guarded, too far, water, done for this turn. A second tap on a rival's unit gets the same answer |
 | Nothing left to do | The planet is calm | The star of End turn is large and beats. It is the only thing that moves |
 | The goal is met | The own land lights up from the base outwards | A key Win of its own, away from End turn, as long as the goal is met: R-VIC-05. It is the only next step. The plate says `You can win` until the first own action, one time in a match. End turn plays on |
-| Nobody can go on: R-VIC-07 | | The plate says it at the start of the last turn, who wins after it, and how many tiles both have: `Nobody can go on`. It comes before all other news. Who opens a tile of his own goes on. The receipt says why it ended |
+| Nobody can go on: R-VIC-07 | | The plate says it at the start of the last turn: `Nobody can go on`, and that he has lost after it, however much land he holds. It comes before all other news. If a step back from the border lets a rival in, it says that too: then the match goes on. The receipt says why it is lost |
 | All land is his | | The match is won with the last tile, no button is needed |
 | A rival's thing tapped | Its lines and the tiles it can reach in his colour, all else dark. Own units it can take show a target | Its name, and which rank takes it. If a unit of the player has that rank but cannot do it now: that it is too far away or done |
 | The rival's turn | The camera goes to each move. A line from start to end. Changed tiles flash once | The rival's colour owns the edge of the screen. The only key is Faster. 8 seconds at most |
@@ -547,7 +547,7 @@ In the pause, and from the map. One page for each thing: a small real scene that
 | Skills | A planet you win gives a skill for good. In a match you pay ore to learn it. Each one makes the next dearer. | The closed gate |
 | Bases | Rank 2 can take a base. Land that lost its base or was cut off founds a new one where no unit stands. Else all of it is lost, units too. | The other leader |
 | Towers | A tower guards its tile and your tiles beside it: rank 1 and 2 stay out. A high tower stops all, for 3 energy a turn. With no energy left it stops nobody. | 40 or 44, or free play |
-| Win and lose | Hold land up to the line, mostly for 3 turns, or leave no rival a base: then win or play on. A rival wins the same way. If nobody can go on, the most tiles win. | First steps |
+| Win and lose | Hold land up to the line, mostly for 3 turns, or leave no rival a base: then win or play on. A rival wins the same way. If nobody can go on, you lose. | First steps |
 
 ## Free play
 

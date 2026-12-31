@@ -298,8 +298,8 @@ hold.text: Tiens-le encore {turns} tours, et tu gagnes.
 cut.name: Ton territoire est coupé
 cut.text: Chaque partie a sa base et sa réserve. Réunis-les.
 stuck.name: Plus personne n’avance
-stuck.text side=red: Tu gagnes après ce tour : {own} cases, le rival en a {theirs}.
-stuck.text: {side} gagnent après ce tour : {theirs} cases, tu en as {own}.
+stuck.text: Après ce tour, tu auras perdu.
+stuck.open: Éloigne une unité de la frontière, et la partie continue.
 rival.lost-base: {side} ont perdu une base
 rival.lost-base-text: Bien : une part de leur minerai est à toi. Ils en fondent une autre.
 rival.cut: {side} sont coupés en deux
@@ -462,9 +462,7 @@ end.more-units: Sans perdre d’unité, le score monte.
 end.held: {side} ont tenu {wanted} cases sur {land} pendant {turns} tours.
 end.held turns=1: {side} ont tenu {wanted} cases sur {land}.
 end.last-base: Tour {turn} : un rang {rank} a pris ta dernière base.|Plus une case libre pour en fonder une autre.
-end.stuck side=red: Plus personne ne pouvait prendre une case. Tu en tenais {own}, le rival {theirs}.
-end.stuck: Plus personne ne pouvait prendre une case. {side} en tenaient {theirs}, toi {own}.
-end.stuck-equal: Plus personne ne pouvait prendre une case. À {theirs} cases chacun, le rival gagne.
+end.stuck: Plus personne ne pouvait prendre une case. Alors tu perds.
 advice.starved: Tes unités ont manqué d’énergie. Vérifie ton énergie avant d’acheter.
 advice.base: Ils ont passé tes rangs 1. Garde un rang 2 près de la base, ou frappe en premier.
 advice.units: Ils avaient plus d’unités. Chacune prend une case par tour.
@@ -558,7 +556,7 @@ guide.energy: Une case vide en donne 1, des panneaux 2. Une unité en mange 1 ou
 guide.skills: Une planète gagnée donne une technique pour de bon. En partie, tu paies en minerai pour l’apprendre. Chacune rend la suivante plus chère.
 guide.bases: Un rang 2 peut prendre une base. Un territoire qui a perdu la sienne ou s’est fait couper en fonde une sur une case sans unité. S’il n’y en a pas, tout est perdu, les unités aussi.
 guide.towers: Un bastion garde sa case et tes cases voisines : les rangs 1 et 2 n’entrent pas. Un haut bastion arrête tout, pour 3 d’énergie par tour. Sans énergie, il n’arrête personne.
-guide.win: Tiens du terrain jusqu’au trait, le plus souvent 3 tours, ou ne laisse aucune base aux rivaux : gagne, ou joue encore. Tu perds si un rival y arrive, ou s’il ne te reste aucune base. Si plus personne n’avance, gagne qui a le plus de cases.
+guide.win: Tiens du terrain jusqu’au trait, le plus souvent 3 tours, ou ne laisse aucune base aux rivaux : gagne, ou joue encore. Tu perds si un rival y arrive, ou s’il ne te reste aucune base. Si plus personne n’avance, tu perds.
 
 # WHO SPEAKS. Ring and Hood are names, the others are what they are.
 who.ring: Anneau

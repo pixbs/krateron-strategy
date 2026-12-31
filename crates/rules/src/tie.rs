@@ -9,8 +9,8 @@ use crate::turn::settle;
 /// After so many turns the drills leave over the same again: `DRILL_EATS`.
 const ROUND: u32 = 3;
 
-/// Who wins if nobody can ever take a tile any more, None while somebody could: the side with the most tiles, and as
-/// many are a rival's win. One step is enough to look at: what stands in the way goes only where something is taken.
+/// Who wins if nobody can ever take a tile any more, None while somebody could: the rival with the most tiles, however
+/// many red has. One step is enough to look at: what stands in the way goes only where something is taken.
 pub fn tie(state: &State) -> Option<Side> {
     let living = living(state);
     if state.winner.is_some() || living.len() < 2 || !matches!(state.goal, Goal::Land { .. }) {
@@ -29,8 +29,9 @@ pub fn tie(state: &State) -> Option<Side> {
         return None;
     }
     let tiles = |side: Side| state.tiles.iter().filter(|tile| tile.side == Some(side)).count();
-    let most = living.iter().copied().rev().max_by_key(|&side| (tiles(side), side != Side::Red))?;
-    // Who holds the land the level asks for wins by that, though another may have more.
+    let rivals = living.iter().copied().rev().filter(|side| *side != Side::Red);
+    let most = rivals.max_by_key(|&side| tiles(side))?;
+    // Who holds the land the level asks for wins by that.
     let holds = |side: &Side| *side != most && state.streak[*side as usize] > 0;
     (!living.iter().any(holds)).then_some(most)
 }
@@ -114,9 +115,9 @@ mod tests {
         red rank1 3\nblue rank1 4";
 
     #[test]
-    fn who_has_more_tiles_wins_and_the_rival_with_as_many() {
+    fn red_has_lost_with_more_tiles_too() {
         let red = state(&format!("{FIRST}\nred 8 11\nblue 16 18\nred rank1 8\nblue rank1 16 18"));
-        assert_eq!(tie(&red), Some(Side::Red));
+        assert_eq!(tie(&red), Some(Side::Blue));
         let equal = state(&format!("{FIRST}\nred 11\nblue 8 16 18\nred rank1 6\nblue rank1 8"));
         assert_eq!(tie(&equal), Some(Side::Blue));
         let holds = state(&format!("{equal}\nstreak 1 0 0 0"));
@@ -164,7 +165,7 @@ mod tests {
 
     #[test]
     fn high_towers_close_as_long_as_they_have_energy() {
-        assert_eq!(tie(&state(&format!("{HEART}\npanels 5 8 10"))), Some(Side::Red));
+        assert_eq!(tie(&state(&format!("{HEART}\npanels 5 8 10"))), Some(Side::Blue));
         let left = state(HEART);
         let after = |state: &State| {
             let realms = realms(state);
@@ -177,6 +178,20 @@ mod tests {
         assert_eq!(tie(&left), None, "no energy in two turns");
         let learns = format!("{HEART}\npanels 5 8 10\nskills blue rank2 rank3");
         assert_eq!(tie(&state(&learns)), None, "rank 3 is left to learn");
+    }
+
+    /// Blue has a unit on the way out of its fortress at each end.
+    #[test]
+    fn red_with_twenty_of_the_heart_has_lost() {
+        let text = "red 9 12-13 16-17 21 25-26 29 32 35-36 39-40 42 45-46 55 65 68
+            blue 1-2 4-5 7-8 10 15 20 22 24 58 60-61\nbase 2 39\nhigh 1 7 22
+            panels 5 8-10 12-13 16-17 21 25-26 29 32
+            red rank2 9 12-13 16-17 21 25 29 35 45 55 65\nblue rank2 58 61\nstore 39 5 5\nstore 2 5 3\nshut";
+        let head = HEART.split("red 4").next().unwrap();
+        let first = state(&format!("{head}{text}"));
+        assert_eq!(first.tiles.iter().filter(|tile| tile.side == Some(Side::Red)).count(), 20);
+        let end = |state: &State| apply(state, Command::End).unwrap().0;
+        assert_eq!(end(&end(&first)).winner, Some(Side::Blue));
     }
 
     #[test]

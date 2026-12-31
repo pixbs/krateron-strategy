@@ -276,8 +276,8 @@ hold.text: Tienila ancora per {turns} turni e vinci.
 cut.name: Terra divisa
 cut.text: Ogni parte ha base e scorte sue. Riuniscile.
 stuck.name: Nessuno avanza più
-stuck.text side=red: Vinci dopo questo turno: {own} caselle, il rivale {theirs}.
-stuck.text: I {side} vincono dopo questo turno: {theirs} caselle, tu {own}.
+stuck.text: Dopo questo turno avrai perso.
+stuck.open: Allontana un'unità dal confine e si continua.
 rival.lost-base: I {side} hanno perso una base
 rival.lost-base-text: Bene: parte del minerale è tua. Ne fondano un'altra.
 rival.cut: I {side} sono divisi in due
@@ -418,9 +418,7 @@ end.more-units: Senza perdere unità fai più punti.
 end.held: I {side} hanno tenuto {wanted} caselle su {land} per {turns} turni.
 end.held turns=1: I {side} hanno tenuto {wanted} caselle su {land}.
 end.last-base: Turno {turn}: il grado {rank} ha preso la tua ultima base.|Non restava una casella per un'altra.
-end.stuck side=red: Nessuno poteva più prendere una casella. Tu ne avevi {own}, il rivale {theirs}.
-end.stuck: Nessuno poteva più prendere una casella. I {side} ne avevano {theirs}, tu {own}.
-end.stuck-equal: Nessuno poteva più prendere una casella. Con {theirs} a testa vince il rivale.
+end.stuck: Nessuno poteva più prendere una casella. Allora perdi.
 advice.starved: Alle tue unità mancava energia. Fai i conti prima di comprare.
 advice.base: Hanno superato il grado 1. Tieni un grado 2 accanto alla base, o attacca prima tu.
 advice.units: Avevano più unità. Ognuna prende una casella a turno.
@@ -509,7 +507,7 @@ guide.energy: Una casella vuota dà 1, i pannelli 2. Le unità mangiano 1 o 2, u
 guide.skills: Un pianeta vinto dà un'abilità per sempre. In partita la impari pagando minerale. Ognuna rende più cara la prossima.
 guide.bases: Il grado 2 prende le basi. La terra che perde la base o resta tagliata fuori ne fonda una dove non c'è un'unità. Se non può, è tutto perso, unità comprese.
 guide.towers: Una torre protegge la sua casella e le tue accanto: i gradi 1 e 2 restano fuori. Un torrione ferma tutti, ma mangia 3 di energia a turno. Senza energia non ferma nessuno.
-guide.win: Tieni terra fino al segno, di solito per 3 turni, o lascia i rivali senza base: poi vinci o continua. Perdi se ci riesce un rivale, o se resti senza base. Se nessuno avanza più, vince chi ha più caselle.
+guide.win: Tieni terra fino al segno, di solito per 3 turni, o lascia i rivali senza base: poi vinci o continua. Perdi se ci riesce un rivale, o se resti senza base. Se nessuno avanza più, perdi.
 
 who.ring: Anello
 who.hood: Cappuccio

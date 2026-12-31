@@ -260,8 +260,8 @@ hold.text: Bertahan {turns} giliran lagi, lalu kamu menang.
 cut.name: Lahanmu terbelah
 cut.text: Tiap bagian punya markas dan gudang sendiri. Satukan lagi.
 stuck.name: Semua buntu
-stuck.text side=red: Kamu menang setelah giliran ini: {own} petak, lawan {theirs}.
-stuck.text: {side} menang setelah giliran ini: {theirs} petak, kamu {own}.
+stuck.text: Setelah giliran ini kamu kalah.
+stuck.open: Tarik satu unit dari perbatasan, lalu permainan berlanjut.
 rival.lost-base: {side} kehilangan markas
 rival.lost-base-text: Bagus: sebagian bijihnya jadi milikmu. Mereka mendirikan yang baru.
 rival.cut: {side} terbelah
@@ -392,9 +392,7 @@ end.more-units: Tanpa kehilangan unit, skor naik.
 end.held: {side} menguasai {wanted} dari {land} petak selama {turns} giliran.
 end.held turns=1: {side} menguasai {wanted} dari {land} petak.
 end.last-base: Giliran {turn}: unit pangkat {rank} merebut markas terakhirmu.|Tak ada petak kosong untuk yang baru.
-end.stuck side=red: Tak ada lagi yang bisa merebut petak. Kamu punya {own}, lawan {theirs}.
-end.stuck: Tak ada lagi yang bisa merebut petak. {side} punya {theirs}, kamu {own}.
-end.stuck-equal: Tak ada lagi yang bisa merebut petak. Sama-sama {theirs}, jadi lawan menang.
+end.stuck: Tak ada lagi yang bisa merebut petak. Artinya kamu kalah.
 advice.starved: Unitmu kehabisan energi. Hitung dulu sebelum membeli.
 advice.base: Mereka lolos dari unit pangkat 1 milikmu. Taruh unit pangkat 2 di sebelah markas, atau serang duluan.
 advice.units: Unit mereka lebih banyak. Tiap unit merebut satu petak per giliran.
@@ -479,7 +477,7 @@ guide.energy: Petak kosong memberi 1, panel memberi 2. Unit makan 1 atau 2, bor 
 guide.skills: Planet yang kamu menangkan memberi keahlian untuk selamanya. Di tiap laga kamu pelajari dengan bijih. Tiap keahlian membuat yang berikutnya lebih mahal.
 guide.bases: Unit pangkat 2 bisa merebut markas. Lahan tanpa markas mendirikan yang baru di petak tanpa unit. Kalau tak ada petak begitu, semuanya hilang, unit juga.
 guide.towers: Menara menjaga petaknya dan petakmu di sebelahnya: unit pangkat 1 dan 2 tak bisa masuk. Menara tinggi menahan semua, 3 energi per giliran. Energi habis, tak ada yang ditahan.
-guide.win: Kuasai lahan sampai garis, biasanya 3 giliran, atau habisi semua markas lawan: lalu menang atau main terus. Kamu kalah kalau lawan lebih dulu melakukannya, atau markasmu habis. Kalau semua buntu, pemilik petak terbanyak menang.
+guide.win: Kuasai lahan sampai garis, biasanya 3 giliran, atau habisi semua markas lawan: lalu menang atau main terus. Kamu kalah kalau lawan lebih dulu melakukannya, atau markasmu habis. Kalau semua buntu, kamu kalah.
 
 # WHO SPEAKS
 who.ring: Cincin

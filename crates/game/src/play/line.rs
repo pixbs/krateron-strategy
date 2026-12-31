@@ -8,7 +8,7 @@ use kit::Picture;
 use kit::plate::Told;
 use rules::{
     Command, Cover, DRILL_EATS, Event, Figure, Goal, HIGH_EATS, Level, Purchase, Rank, Refusal, Side, Skill,
-    State, Store, Tile, TileId, Unit, apply, campaign, drill_gives, guard, income, learnable, needs,
+    State, Store, Tile, TileId, Unit, apply, campaign, drill_gives, guard, income, learnable, legal, needs,
     neighbours, range, tie,
 };
 
@@ -17,7 +17,6 @@ use super::hand::{Hand, pays};
 use super::hud::{Chosen, Press};
 use super::lost;
 use super::rival;
-use super::teach::{land, strongest};
 use crate::controls;
 use crate::match_::{Lost, Match, PLAYER, knows, knows_energy};
 use crate::place::Still;
@@ -346,18 +345,13 @@ pub(crate) fn news(game: &Match) -> Option<Words> {
     stuck(state).or(warns).or_else(cut).or_else(|| lost(game)).or_else(|| holds(game))
 }
 
-/// Nobody gets any farther, and this is the last turn: R-VIC-07.
+/// Nobody gets any farther, and this is the last turn: R-VIC-07. One step back opens the way for a rival, mostly.
 fn stuck(state: &State) -> Option<Words> {
-    let winner = tie(state).filter(|_| state.shut)?;
-    let [own, theirs] = held(state, winner);
-    let text = word!("stuck.text", side = side(winner), own = own, theirs = theirs);
-    Some(Words::new(word!("stuck.name"), text))
-}
-
-/// The tiles of the player, and those of who wins or else of the strongest rival.
-pub(super) fn held(state: &State, winner: Side) -> [usize; 2] {
-    let rival = Some(winner).filter(|side| *side != PLAYER).or_else(|| strongest(state));
-    [land(state, PLAYER), rival.map_or(0, |rival| land(state, rival))]
+    tie(state).filter(|_| state.shut)?;
+    let opens = |command| apply(state, command).is_ok_and(|(next, _)| tie(&next).is_none());
+    let mut moves = legal(state).into_iter().filter(|command| matches!(command, Command::Move { .. }));
+    let open = if moves.any(opens) { word!("stuck.open") } else { "" };
+    Some(Words::new(word!("stuck.name"), words::sentences([word!("stuck.text"), open])))
 }
 
 /// The goal is met.
@@ -734,10 +728,8 @@ fn all() -> Vec<Words> {
     let fell = word!("rival.lost-units", side = yellow, units = 12);
     all.push(Words::new(fell, word!("rival.lost-units-text")));
     all.push(Words::new(word!("cut.name"), word!("cut.text")));
-    for winner in [Side::Yellow, PLAYER] {
-        let text = word!("stuck.text", side = side(winner), own = 24, theirs = 24);
-        all.push(Words::new(word!("stuck.name"), text));
-    }
+    let text = words::sentences([word!("stuck.text"), word!("stuck.open")]);
+    all.push(Words::new(word!("stuck.name"), text));
     all.push(offer());
     let by = |side, rank| Unit { side, rank, born: 0, acted: true };
     let (yellow, green) = (by(Side::Yellow, Rank::Two), by(Side::Green, Rank::Three));
