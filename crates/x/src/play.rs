@@ -10,6 +10,7 @@ use rivals::Mind;
 use rules::{
     Command, Cover, Event, Free, Goal, Level, Logic, Purchase, Random, Rival, Side, Skill, State, TileId,
     Useful, apply, forecast, galaxies, learnable, legal, neighbours, planets, realm, recruits, start, useful,
+    weeks,
 };
 
 use crate::{Outcome, planet, screen};
@@ -31,6 +32,8 @@ const THREADS: usize = 3;
 const SECONDS: [u64; 2] = [50, 20];
 /// Matches of each kind of free play.
 const FREE: u32 = 100;
+/// Matches on the planet of each week.
+const WEEK: u32 = 40;
 /// A rival that weighs its own gain and the loss of others alike.
 const GOOD: Rival = Rival { side: Side::Red, hostility: 50, logic: Logic::Greedy };
 /// How much better a tower makes the position before the good bot builds it: 2 ore. With less it won less often.
@@ -239,7 +242,7 @@ fn middle(turns: &[u32]) -> Option<u32> {
 }
 
 /// A galaxy, a planet by name or number, or nothing: all galaxies that are finished. `free` in place of it:
-/// planets of free play. `skills`: all of them, on a planet of its own for each match. `towers`: what they bring red.
+/// planets of free play. `weeks`: the planet of each week. `skills`: all of them, on a planet of its own for each match. `towers`: what they bring red.
 pub fn run(words: &[&str]) -> Outcome {
     let number = |word: Option<&&str>| {
         word.map(|word| word.parse::<u32>().ok().filter(|&n| n > 0).ok_or(format!("`{word}` is no number")))
@@ -258,6 +261,7 @@ pub fn run(words: &[&str]) -> Outcome {
             Ok(())
         }
         "free" => play_free(games.unwrap_or(2 * FREE)),
+        "weeks" => play_weeks(games.unwrap_or(WEEK)),
         "towers" => {
             play_towers(games.unwrap_or(FREE));
             Ok(())
@@ -430,6 +434,38 @@ fn play_free(planets: u32) -> Outcome {
         );
     }
     Ok(())
+}
+
+/// The planet of each week, so many times each: the limits of free play, and `par` as on the map.
+fn play_weeks(games: u32) -> Outcome {
+    let phone = screen("phone")?;
+    let levels: Vec<Level> = weeks().map(|(free, par)| Level { par: Some(par), ..free.level() }).collect();
+    let mut ends = shared(levels.len() as u32 * games, None, |job| {
+        let level = &levels[(job / games) as usize];
+        one_game(level, Bot::Good, seed(level.id, job % games), MOST)
+    });
+    println!("planet   good bot         par");
+    let mut failed = 0;
+    for level in &levels {
+        let good = Played::of(ends.drain(..games as usize).collect());
+        let (won, turns) = (good.percent(&good.won), middle(&good.won).unwrap_or(0));
+        let (land, all) = in_reach(&level.first);
+        let view = first_view(&level.first, &phone);
+        let (line, mut faults) = par(level, quarter(&good.won));
+        for (is_wrong, fault) in [
+            (won < 60, "wins too few"),
+            (turns > LONG, "takes too long"),
+            (good.empty * 10 > good.turns, "too many empty turns"),
+            (land != all, "land out of reach"),
+            (!view.seen || view.tile < 44., "not seen at once"),
+        ] {
+            faults.extend(is_wrong.then(|| fault.to_owned()));
+        }
+        failed += u32::from(!faults.is_empty());
+        let verdict = if faults.is_empty() { "pass".into() } else { format!("FAIL {}", faults.join(", ")) };
+        println!("{}  {won:>3} %, {turns:>2} turns  {line:<24} {verdict}", level.id);
+    }
+    if failed == 0 { Ok(()) } else { Err(format!("FAIL: {failed} of {}", levels.len())) }
 }
 
 /// What greedy sides learn in a level with skills, and whether it pays: the limits of `docs/more.md`.
