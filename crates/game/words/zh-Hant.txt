@@ -100,7 +100,13 @@ key.leaderboards: 排行榜
 key.game-center: Game Center
 key.play-games: Play Games
 service.new: 尚未連結
-service.new-text: 點一下就會連結。可在設定中關閉。
+service.tap: 點一下成就或排行榜就會連結。
+service.apple: Apple會知道你何時遊玩，以及你的成就和分數。
+service.google: Google會知道你何時遊玩，以及你的成就和分數，並保存一份進度副本。
+service.seen: 別人能看到你的名稱、頭像和分數。
+service.ends: 可在設定中關閉。
+service.ask: 連結{service}？
+key.connect: 連結
 service.other: 登入的是別人
 service.other-text: 這份進度不屬於對方。
 service.ring: {service}可以保存你的成就。按鈕在地圖的暫停畫面裡。

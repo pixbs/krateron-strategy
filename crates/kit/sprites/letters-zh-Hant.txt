@@ -928,6 +928,21 @@ nn..nn...n.
 .n..n..n.nn
 ...........
 
+像 11 13
+...........
+..n..nnnn..
+..n.nn..n..
+.n.nnnnnnnn
+.n..nn.n..n
+nn..nnnnnnn
+.n...nnn...
+.n.nn..nn.n
+.n...nn.nn.
+.n.nn..nn.n
+.n...nn.n.n
+.n.nn..nn..
+...........
+
 價 11 13
 ...........
 ..nnnnnnnnn
@@ -1363,6 +1378,21 @@ nn.n.nn.n.n
 n..n..n.nnn
 ...........
 
+副 11 13
+...........
+nnnnnnn...n
+........n.n
+.nnnnn..n.n
+.n...n..n.n
+.nnnnn..n.n
+........n.n
+nnnnnnn.n.n
+n..n..n.n.n
+nnnnnnn...n
+n..n..n...n
+nnnnnnn.nnn
+...........
+
 力 11 13
 ...........
 .....nn....
@@ -1631,6 +1661,21 @@ nnnnnnnnnnn
 ....n.n....
 ..nn...nn..
 nn.......nn
+...........
+
+及 11 13
+...........
+nnnnnnnnn..
+.nn.....n..
+.nn....n...
+.nn...n....
+.nnnnnnnnn.
+.nnn.....n.
+.nn.n...n..
+.nn..n.n...
+.n....n....
+.n..nn.nn..
+n.nn.....nn
 ...........
 
 取 11 13

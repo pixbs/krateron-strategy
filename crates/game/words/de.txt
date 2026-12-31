@@ -103,7 +103,13 @@ key.leaderboards: Bestenlisten
 key.game-center: Game Center
 key.play-games: Play Spiele
 service.new: Noch nicht verbunden
-service.new-text: Tippen verbindet dich. Abschalten geht in den Optionen.
+service.tap: Ein Tipp auf Erfolge oder Bestenlisten verbindet dich.
+service.apple: Apple erfährt so, wann du spielst, deine Erfolge und Punkte.
+service.google: Google erfährt so, wann du spielst, deine Erfolge und Punkte und speichert eine Kopie deines Fortschritts.
+service.seen: Andere sehen deinen Namen, dein Bild und deine Punkte.
+service.ends: Abschalten geht in den Optionen.
+service.ask: Mit {service} verbinden?
+key.connect: Verbinden
 service.other: Jemand anders ist angemeldet
 service.other-text: Dieser Fortschritt gehört nicht zum Konto.
 service.ring: {service} kann deine Erfolge aufbewahren. Der Knopf dafür ist in der Pause der Karte.

@@ -98,7 +98,13 @@ key.leaderboards: 排行榜
 key.game-center: Game Center
 key.play-games: Play 游戏
 service.new: 尚未连接
-service.new-text: 第一次点按就会连接。可在设置中关闭。
+service.tap: 点按成就或排行榜就会连接。
+service.apple: Apple会知道你何时游玩，以及你的成就和得分。
+service.google: Google会知道你何时游玩，以及你的成就和得分，并保存一份进度副本。
+service.seen: 别人能看到你的名字、头像和得分。
+service.ends: 可在设置中关闭。
+service.ask: 连接{service}？
+key.connect: 连接
 service.other: 登录的是别人
 service.other-text: 这份进度不属于对方。
 service.ring: {service}可以保存你的成就。按钮在地图的暂停画面里。

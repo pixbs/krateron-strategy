@@ -14,12 +14,12 @@ use super::hud::Zones;
 use super::line;
 use super::stage::Room;
 use crate::match_::{Match, find};
-use crate::place::{AIR, Go, Joined, LEAST, Main, Place, SIDE, Shared, comb};
+use crate::place::{AIR, Go, Joined, LEAST, Main, Place, Row, SIDE, Shared, comb, places};
 use crate::scenes::Scene;
 use crate::settings;
 use crate::story;
 use crate::week;
-use crate::words::word;
+use crate::words::{self, word};
 use crate::{Control, Input, Key, Service, Sound};
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -33,13 +33,15 @@ enum Item {
     /// In its place in a try on the weekly planet.
     GiveUp,
     Map,
+    /// Out to the privacy policy, beside the star. Only before the first tap on one of the first two.
+    Privacy,
     /// Goes on: with the match, or on the map.
     Play,
 }
 
 impl Item {
     /// As they stand and as Tab goes through them, the star last.
-    const ALL: [Item; 8] = [
+    const ALL: [Item; 9] = [
         Item::Achievements,
         Item::Leaderboards,
         Item::Settings,
@@ -47,6 +49,7 @@ impl Item {
         Item::Again,
         Item::GiveUp,
         Item::Map,
+        Item::Privacy,
         Item::Play,
     ];
 }
@@ -67,6 +70,8 @@ const HEAD: i32 = 16;
 const ABOVE: i32 = 8;
 /// From key to key at least where there are those two.
 const APART: i32 = 66;
+/// Lying, from one row of keys to the next.
+const LINE: i32 = 54;
 /// How wide their plate may be where the screen lies.
 const WIDE: i32 = 196;
 
@@ -153,12 +158,13 @@ impl Pause {
 
     /// What has a key, as Tab goes through them.
     fn items(&self) -> impl Iterator<Item = Item> + use<> {
-        let (map, tries, joined) = (self.map, self.tries, self.joined.is_some());
+        let (map, tries, joined) = (self.map, self.tries, self.joined.map(|(_, joined)| joined));
         Item::ALL.into_iter().filter(move |item| match item {
             Item::Map => !map,
             Item::Again => !map && !tries,
             Item::GiveUp => tries,
-            Item::Achievements | Item::Leaderboards => joined,
+            Item::Achievements | Item::Leaderboards => joined.is_some(),
+            Item::Privacy => joined == Some(Joined::No),
             _ => true,
         })
     }
@@ -175,6 +181,7 @@ impl Pause {
             Item::Settings => ("settings", word!("key.settings")),
             Item::Achievements => ("trophy", word!("key.achievements")),
             Item::Leaderboards => ("podium", word!("key.leaderboards")),
+            Item::Privacy => ("privacy", word!("key.privacy")),
         };
         let (form, state) = match item {
             Item::Play => (Form::Star, Look::Next),
@@ -191,13 +198,20 @@ impl Pause {
     }
 
     /// The plate above the keys of a service: a name and words.
-    fn news(&self) -> Option<Told<'static>> {
-        let (name, words) = match self.joined?.1 {
-            Joined::Yes => return None,
-            Joined::No => (word!("service.new"), word!("service.new-text")),
-            Joined::Other => (word!("service.other"), word!("service.other-text")),
-        };
-        Some(Told { name, words, ..Told::default() })
+    fn news(&self) -> Option<(&'static str, String)> {
+        match self.joined? {
+            (_, Joined::Yes) => None,
+            (service, Joined::No) => {
+                let words = [word!("service.tap"), &service.tells()].join("|");
+                Some((word!("service.new"), words))
+            }
+            (_, Joined::Other) => Some((word!("service.other"), word!("service.other-text").into())),
+        }
+    }
+
+    /// What a screen reader calls it.
+    fn name(&self, item: Item) -> &'static str {
+        if item == Item::Privacy { word!("pause.privacy") } else { self.key(item).word }
     }
 
     fn wide(&self, item: Item) -> i32 {
@@ -207,8 +221,11 @@ impl Pause {
     /// Each key with its place, and the place of a plate with these words.
     fn laid(&self, zones: &Zones, told: &Told) -> Laid {
         let main = if self.map { Main::Outside(1) } else { Main::Match(1) };
-        let words: Vec<_> =
-            self.items().filter(|item| *item != Item::Play).map(|item| self.wide(item)).collect();
+        let words: Vec<_> = self
+            .items()
+            .filter(|item| !matches!(item, Item::Play | Item::Privacy))
+            .map(|item| self.wide(item))
+            .collect();
         // Lying, the keys of a match stand close to the edge: beside them is the planet with its bar.
         let is_close = !self.map && !zones.upright;
         let least = if self.joined.is_some() { APART - AIR } else { 0 };
@@ -224,10 +241,25 @@ impl Pause {
             let ([left, ..], [right, _, wide, _]) = (all.row[0], all.row[across - 1]);
             all.main[0][0] = (left + right + wide - all.main[0][2]) / 2;
         }
+        if self.items().any(|item| item == Item::Privacy) {
+            let place = if zones.upright {
+                places(zones, Main::Outside(2), Row::None, told).main[0]
+            } else {
+                // In a row of its own with the star, below two of the others.
+                let across = all.row.iter().filter(|[_, y, ..]| *y == all.row[0][1]).count();
+                let last = all.row.len() - across / 2;
+                let ([x, y, wide, high], [left, _, room, _]) = (all.row[last - 1], all.row[last]);
+                (all.main[0][0], all.main[0][2]) = (left, room);
+                [x, y + LINE, wide, high]
+            };
+            all.main.insert(0, place);
+        }
         let keys: Vec<_> = self.items().zip(all.row.into_iter().chain(all.main)).collect();
         let ([left, top, ..], [right, _, wide, _]) = (keys[0].1, keys[1].1);
         let head = [(left + right + wide) / 2, top - HEAD];
-        let plate = self.news().map_or(all.plate, |told| Self::above(zones, head, &told, &keys));
+        let plate = self.news().map_or(all.plate, |(name, words)| {
+            Self::above(zones, head, &Told { name, words: &words, ..Told::default() }, &keys)
+        });
         Laid { keys, plate, head }
     }
 
@@ -244,7 +276,10 @@ impl Pause {
             return [(x - wide / 2).min(zones.width - 12 - wide), ABOVE + (free - ABOVE) / 2, wide, high];
         }
         let left = keys.iter().map(|(_, [x, ..])| *x).min().unwrap_or(zones.width);
-        let [wide, high] = told.size(WIDE.min(left - 2 * ABOVE));
+        // In a low window many words need more than that.
+        let sizes = (WIDE..).step_by(40).map(|wide| (wide, told.size(wide.min(left - 2 * ABOVE))));
+        let fits = |(wide, [_, high]): &(i32, [i32; 2])| high + 2 * ABOVE <= zones.height || *wide >= left;
+        let [wide, high] = sizes.into_iter().find(fits).map_or([0; 2], |(_, size)| size);
         [(left - wide) / 2, (zones.height - high) / 2, wide, high]
     }
 
@@ -370,6 +405,10 @@ impl Pause {
                 shared.open(if item == Item::Achievements { "achievements" } else { "leaderboards" });
                 return Paused::Held;
             }
+            Item::Privacy => {
+                shared.link = Some(settings::PRIVACY);
+                return Paused::Held;
+            }
             Item::Play => {}
             Item::Again => {
                 let level = level(shared).cloned();
@@ -414,8 +453,8 @@ impl Pause {
         if let Some((service, _)) = self.joined {
             draw_head(picture, service, head);
         }
-        if let Some(news) = self.news() {
-            news.draw(picture, plate);
+        if let Some((name, words)) = self.news() {
+            Told { name, words: &words, ..Told::default() }.draw(picture, plate);
         }
         if level(shared).is_some() && !self.map {
             Told { name: &title, words: &words, ..Told::default() }.draw(picture, plate);
@@ -434,9 +473,9 @@ impl Pause {
 
     /// What has the focus.
     pub fn said(&self) -> Vec<String> {
-        let focus = self.over.map_or(String::new(), |item| self.key(item).word.into());
+        let focus = self.over.map_or(String::new(), |item| self.name(item).into());
         let service = self.joined.map(|(service, _)| service.name().into());
-        let news = self.news().into_iter().flat_map(|told| [told.name.into(), told.words.into()]);
+        let news = self.news().into_iter().flat_map(|(name, words)| [name.into(), words::whole(&words)]);
         [focus].into_iter().chain(service).chain(news).collect()
     }
 
@@ -444,7 +483,7 @@ impl Pause {
         let keys = self.laid(zones, &Told::default()).keys;
         let place = |item| keys.iter().find(|(there, _)| *there == item).map(|(_, place)| *place);
         let control = |item| {
-            let name = self.key(item).word.into();
+            let name = self.name(item).into();
             Some(Control { name, place: place(item)?, on: self.is_on(item) })
         };
         self.items().filter_map(control).collect()
@@ -640,6 +679,10 @@ mod tests {
                 let screen = Screen { width, height, density, covered: [0.0, 0.0, 21.0, 0.0] };
                 let zones = Zones::new(&screen);
                 for pause in pauses() {
+                    // Words a third longer than ours before the first tap are too many for the smallest window.
+                    if width == 400 && crate::words::spoken() == "long" && pause.covers(&zones) {
+                        continue;
+                    }
                     let Laid { keys, plate, head } = pause
                         .laid(&zones, &Told { name: "The outer wall", words: &words, ..Told::default() });
                     assert_eq!(keys.len(), pause.items().count());

@@ -108,7 +108,13 @@ key.leaderboards: Classements
 key.game-center: Game Center
 key.play-games: Play Jeux
 service.new: Pas encore de connexion
-service.new-text: Le premier appui te connecte. Ça se coupe dans les réglages.
+service.tap: Un appui sur Succès ou Classements te connecte.
+service.apple: Apple voit alors quand tu joues, tes succès et tes scores.
+service.google: Google voit alors quand tu joues, tes succès et tes scores, et garde une copie de ta progression.
+service.seen: Les autres voient ton nom, ta photo et tes scores.
+service.ends: Ça se coupe dans les réglages.
+service.ask: Se connecter à {service} ?
+key.connect: Connecter
 service.other: Un autre compte est connecté
 service.other-text: Cette progression n’est pas la sienne.
 service.ring: {service} peut garder tes succès. Le bouton est dans la pause de la carte.

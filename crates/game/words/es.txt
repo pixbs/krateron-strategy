@@ -107,7 +107,13 @@ key.leaderboards: Clasificaciones
 key.game-center: Game Center
 key.play-games: Play Juegos
 service.new: Aún sin conectar
-service.new-text: El primer toque te conecta. Se desactiva en los ajustes.
+service.tap: Tocar Logros o Clasificaciones te conecta.
+service.apple: Apple sabrá entonces cuándo juegas, tus logros y tus puntos.
+service.google: Google sabrá entonces cuándo juegas, tus logros y tus puntos, y guardará una copia de tu progreso.
+service.seen: Los demás ven tu nombre, tu imagen y tus puntos.
+service.ends: Se desactiva en los ajustes.
+service.ask: ¿Conectar con {service}?
+key.connect: Conectar
 service.other: Hay otra persona conectada
 service.other-text: Este progreso no es suyo.
 service.ring: {service} puede guardar tus logros. El botón está en la pausa del mapa.

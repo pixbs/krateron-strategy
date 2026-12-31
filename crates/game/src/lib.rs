@@ -353,7 +353,14 @@ impl Game {
         };
         let over = matches!(
             go,
-            Go::Store | Go::Guide(_) | Go::Settings | Go::Languages | Go::Anew | Go::Unhear | Go::GiveUp
+            Go::Store
+                | Go::Guide(_)
+                | Go::Settings
+                | Go::Languages
+                | Go::Anew
+                | Go::Unhear
+                | Go::GiveUp
+                | Go::Connect(_)
         );
         let waits = self.waits.pop_if(|_| go == Go::Back);
         self.in_match = match go {
@@ -502,10 +509,14 @@ impl Game {
         self.shared.output.save = Some(self.shared.save.to_string());
     }
 
-    /// Shows the weekly planet, wherever the game is. A match waits as it is, and none begins.
+    /// Shows the weekly planet, wherever the game is. A match waits as it is, and none begins. Who is not connected is
+    /// asked first: a yes gives `on`.
     pub fn week(&mut self) {
         if !self.is_scene {
             self.lead(Go::Week);
+            if self.shared.service.is_some() && self.shared.save.settings.service != Some(true) {
+                self.lead(Go::Connect(None));
+            }
         }
     }
 
@@ -753,6 +764,48 @@ mod tests {
         game.input(Input::Service(None));
         settle(&mut game);
         assert_eq!(names(&game), ["Settings", "Guide", "Map"]);
+    }
+
+    #[test]
+    fn before_a_yes_one_reads_what_goes_to_whom_and_the_policy_is_one_tap_away() {
+        let read = |game: &mut Game, whom: &str| {
+            let said = game.said();
+            for part in
+                [whom, "when you play", "achievements", "Others see your name", "end it in the settings"]
+            {
+                assert!(said.contains(part), "no {part}: {said}");
+            }
+            tap(game, "Privacy policy");
+            assert_eq!((game.link(), game.asks()), (Some(settings::PRIVACY), None));
+        };
+        let mut game = paused("best 31 90\n", Player::Nobody);
+        drop(game.asks());
+        read(&mut game, "Apple");
+        // The switch asks too, each time.
+        tap(&mut game, "Settings");
+        tap(&mut game, "Game Center off");
+        read(&mut game, "Apple");
+        tap(&mut game, "Back");
+        assert!(names(&game).contains(&"Game Center off".into()));
+        tap(&mut game, "Game Center off");
+        tap(&mut game, "Connect");
+        assert_eq!(game.asks().as_deref(), Some("on"));
+        assert!(names(&game).contains(&"Game Center on".into()));
+        // From outside: asked unless it is on, and in either case the weekly planet stands there after it.
+        for (saved, key, asks) in [("never", "Connect", Some("on")), ("off", "Back", None), ("on", "", None)]
+        {
+            let mut game = Game::new(Some(&format!("best 31 90\nservice {saved}\n")));
+            game.input(Input::Service(Some((Service::PlayGames, Player::Nobody))));
+            game.week();
+            settle(&mut game);
+            drop(game.asks());
+            if !key.is_empty() {
+                read(&mut game, "Google");
+                tap(&mut game, key);
+            }
+            assert_eq!(game.asks().as_deref(), asks);
+            assert!(game.said().contains("Weekly planet"), "{saved}: {}", game.said());
+        }
     }
 
     #[test]

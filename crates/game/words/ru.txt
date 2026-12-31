@@ -90,7 +90,13 @@ key.leaderboards: Таблицы лидеров
 key.game-center: Game Center
 key.play-games: Play Игры
 service.new: Ещё не подключено
-service.new-text: Первое касание подключит. В опциях это можно выключить.
+service.tap: Подключит кнопка «Достижения» или «Таблицы лидеров».
+service.apple: Apple узнает, когда ты играешь, твои достижения и счёт.
+service.google: Google узнает, когда ты играешь, твои достижения и счёт и сохранит копию твоего прогресса.
+service.seen: Другие видят твоё имя, аватар и счёт.
+service.ends: В опциях это можно выключить.
+service.ask: Подключить {service}?
+key.connect: Подключить
 service.other: Здесь другой аккаунт
 service.other-text: Этот прогресс принадлежит не ему.
 service.ring: Сервис {service} может хранить твои достижения. Кнопка в паузе карты.

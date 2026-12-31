@@ -458,7 +458,14 @@ mod tests {
                 game.said()
             );
             tap(&mut game, "Leaderboards");
+            assert_eq!(
+                (game.asks(), names(&game)),
+                (None, vec!["Connect".into(), "Privacy policy".into(), "Back".into()])
+            );
+            tap(&mut game, "Connect");
             assert_eq!(game.asks().as_deref(), Some("on\nleaderboard-week"));
+            tap(&mut game, "Leaderboards");
+            assert_eq!(game.asks().as_deref(), Some("leaderboard-week"));
             let mut game = start_again(&game, SUN);
             assert!(!game.asks().unwrap().contains("week"));
         }

@@ -811,7 +811,7 @@ impl Map {
             }
             Item::Board if !self.is_on(item) => Sound::No,
             Item::Board => {
-                shared.open("leaderboard-week");
+                self.go = shared.open_week();
                 Sound::Tap
             }
             Item::GiveUp => {

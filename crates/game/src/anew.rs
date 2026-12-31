@@ -1,5 +1,5 @@
 //! The game from its first start once more. Nothing takes that back, so it is asked twice, and the second key has to be
-//! held. All talks once more is asked here too, once: that takes nothing away.
+//! held. All talks once more is asked here too, once: that takes nothing away. So is the first connection to a service.
 
 use kit::column::Place as Area;
 use kit::key::{ALONE, Form, Key as Cap, State, Touch};
@@ -14,11 +14,12 @@ use crate::place::{Frame, Go, Main, News, Place, Row, Shared, places, touch};
 use crate::play::hud::Zones;
 use crate::play::stage::Stage;
 use crate::scenes::Scene;
+use crate::settings::{self, PRIVACY};
 use crate::space::{Camera, draw_stars};
 use crate::story;
 use crate::week;
 use crate::words::{self, word};
-use crate::{Control, Input, Key, Sound};
+use crate::{Control, Input, Key, Player, Service, Sound};
 
 /// So many seconds the key is held.
 const HOLD: f64 = 3.;
@@ -40,12 +41,16 @@ enum Step {
     Talks,
     /// The only one before a try on the weekly planet is given up. So many hours until the next one can begin.
     GiveUp(u32),
+    /// The only one before the player is connected, and what opens then.
+    Connect(Service, Option<&'static str>),
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 enum Item {
     Yes,
     Hold,
+    /// Out to the privacy policy.
+    Privacy,
     Back,
 }
 
@@ -107,7 +112,7 @@ struct Plan {
     told: [String; 2],
     plate: Area,
     /// As a screen reader finds them. Where the last key was stands Back: who taps twice loses nothing.
-    keys: [(Item, Area); 2],
+    keys: Vec<(Item, Area)>,
 }
 
 #[derive(Default)]
@@ -156,8 +161,18 @@ impl Page {
         Self { step: Step::GiveUp(shared.save.hours(shared.now)), behind, ..Self::default() }
     }
 
+    pub fn connect(shared: &Shared, opens: Option<&'static str>) -> Self {
+        let service = shared.service.map_or(Service::GameCenter, |(service, _)| service);
+        Self { step: Step::Connect(service, opens), ..Self::default() }
+    }
+
     fn plan(&self, zones: &Zones) -> Plan {
+        let asked;
         let (name, words) = match self.step {
+            Step::Connect(service, _) => {
+                asked = word!("service.ask", service = service.name());
+                (&*asked, service.tells())
+            }
             Step::First => (word!("anew.name"), self.gone.words()),
             Step::Hold => (word!("anew.hold"), word!("anew.then").into()),
             Step::Sure => (word!("anew.sure"), word!("anew.then").into()),
@@ -184,8 +199,9 @@ impl Page {
             }
         };
         let keys = match self.step {
-            Step::Hold => [(Item::Back, star), (Item::Hold, main[1])],
-            _ => [(Item::Yes, main[0]), (Item::Back, star)],
+            Step::Hold => vec![(Item::Back, star), (Item::Hold, main[1])],
+            Step::Connect(..) => vec![(Item::Yes, main[0]), (Item::Privacy, main[1]), (Item::Back, star)],
+            _ => vec![(Item::Yes, main[0]), (Item::Back, star)],
         };
         Plan { told: [name.into(), words], plate, keys }
     }
@@ -193,7 +209,9 @@ impl Page {
     fn name(&self, item: Item) -> &'static str {
         match item {
             Item::Yes if matches!(self.step, Step::GiveUp(_)) => word!("key.give-up"),
+            Item::Yes if matches!(self.step, Step::Connect(..)) => word!("key.connect"),
             Item::Yes => word!("key.yes"),
+            Item::Privacy => word!("pause.privacy"),
             Item::Hold => word!("anew.hold"),
             Item::Back => word!("key.back"),
         }
@@ -217,6 +235,13 @@ impl Page {
                 shared.end_try();
                 self.go = Some(Go::Week);
             }
+            (Item::Yes, Step::Connect(_, opens)) => {
+                shared.connect(true);
+                shared.asks.extend(opens.map(String::from));
+                shared.output.save = Some(shared.save.to_string());
+                self.go = Some(Go::Back);
+            }
+            (Item::Privacy, _) => shared.link = Some(PRIVACY),
             (Item::Yes, _) => return self.start(shared),
             (Item::Hold, _) => return,
         }
@@ -261,10 +286,12 @@ impl Page {
                     let sign = match self.step {
                         Step::Talks => "anew",
                         Step::GiveUp(_) => "close",
+                        Step::Connect(..) => "controller",
                         _ => "again",
                     };
                     key(sign, self.name(item)).appear(picture, place, self.ms);
                 }
+                Item::Privacy => key("privacy", word!("key.privacy")).appear(picture, place, self.ms),
                 Item::Hold => {
                     let key = key("again", word!("key.hold"));
                     key.appear(picture, place, self.ms);
@@ -336,8 +363,8 @@ impl Place for Page {
             Input::Key(Key::Back) => self.tap(shared, Item::Back),
             // Back is the first one.
             Input::Key(Key::Next) if self.held.is_none() => {
-                let other = keys.iter().map(|(item, _)| *item).find(|item| *item != Item::Back);
-                self.over = if self.over == Some(Item::Back) { other } else { Some(Item::Back) };
+                let now = keys.iter().position(|(item, _)| self.over == Some(*item));
+                self.over = now.map_or(Some(Item::Back), |now| Some(keys[(now + 1) % keys.len()].0));
                 self.focus = true;
             }
             Input::Key(Key::Accept) if self.held.is_none() => match self.over {
@@ -397,7 +424,7 @@ impl Place for Page {
 
     fn said(&self, shared: &Shared) -> Vec<String> {
         let [asked, words] = self.plan(&Zones::new(&shared.screen)).told;
-        vec![self.over.map_or("", |item| self.name(item)).into(), asked, words]
+        vec![self.over.map_or("", |item| self.name(item)).into(), asked, words::whole(&words)]
     }
 }
 
@@ -416,6 +443,11 @@ fn asks(gone: Gone, step: Step, filled: Option<f64>) -> Box<dyn Place> {
     Box::new(Page { gone, step, filled, ms: f64::INFINITY, ..Page::default() })
 }
 
+fn connects(service: Service) -> Box<dyn Place> {
+    let step = Step::Connect(service, None);
+    settings::on(service, Player::Nobody, Box::new(Page { step, ms: f64::INFINITY, ..Page::default() }))
+}
+
 pub(crate) const SCENES: &[Scene] = &[
     ("anew", || shown(Step::First, None)),
     ("anew-bought", || asks(most(), Step::First, None)),
@@ -423,6 +455,8 @@ pub(crate) const SCENES: &[Scene] = &[
     ("anew-held", || shown(Step::Hold, Some(HOLD / 2.))),
     ("anew-sure", || shown(Step::Sure, None)),
     ("talks-anew", || shown(Step::Talks, None)),
+    ("connect", || connects(Service::GameCenter)),
+    ("connect-android", || connects(Service::PlayGames)),
     ("week-give-up", || {
         let mut shared = Shared::new(None);
         shared.now = week::SHOWN;
@@ -631,7 +665,9 @@ mod tests {
         words::in_each(|| {
             for screen in SCREENS {
                 let zones = Zones::new(&screen);
-                for step in [Step::First, Step::Hold, Step::Sure] {
+                let asks =
+                    [Service::GameCenter, Service::PlayGames].map(|service| Step::Connect(service, None));
+                for step in [Step::First, Step::Hold, Step::Sure].into_iter().chain(asks) {
                     let plan = Page { gone: most(), step, ..Page::default() }.plan(&zones);
                     let [x, y, wide, high] = plan.plate;
                     let name = format!("{screen:?} in {}: {:?}", words::spoken(), plan.told);
