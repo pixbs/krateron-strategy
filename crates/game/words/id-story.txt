@@ -242,7 +242,7 @@ planet.43.card: Dulu dia tak melihat apa-apa.|Kini dia melihatmu.
 planet.43.start.1.lady: Dari teras ini dulu tidak terlihat apa-apa sama sekali. Sempurna.
 planet.43.start.2.lady: Sekarang terlihat Anda.
 planet.43.start.3.ring: Kursinya bisa Anda putar ke arah lain.
-planet.43.start.4.ring: Sejak awal mereka lebih besar darimu. Gunung itu tembokmu.
+planet.43.start.4.ring: Sejak awal mereka lebih besar darimu. Karang di tengah tak menahan siapa pun.
 planet.43.win.1.lady bought=1: Dalam cahaya senja, markas Anda hampir...
 planet.43.win.1.lady: Dalam cahaya senja, tiang-tiang Anda hampir...
 planet.43.win.2.ring: Hampir apa?

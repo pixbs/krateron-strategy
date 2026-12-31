@@ -13,7 +13,7 @@
 #   goes dark    гасне                learn     вивчити
 #   win a match  виграти, перемога    win a planet   здобути
 #   raise a unit підвищити            raise a tower  надбудувати
-#   sharp        хитрість             harvest        видобуток: stone, not crops
+#   sharp        хитрість             harvest        здобич: what clearing spires pays
 #   again        ще раз (the planet), ще хід (the skill)
 #   eat, feed    їсть, годує (units), живить (drills): the pictures of the game stay
 #
@@ -87,7 +87,7 @@ key.skills: Навички
 key.learn: Вивчити
 key.sound: Звук
 key.music: Музика
-key.motion: Аніма~ція
+key.motion: Анімація
 key.speed-1: Темп 1
 key.speed-2: Темп 2
 key.speed-3: Темп 3
@@ -400,7 +400,7 @@ skill.panels: Панелі
 skill.crossing: Брід
 skill.again: Ще хід
 skill.drill: Бур
-skill.harvest: Видо~буток
+skill.harvest: Здобич
 skill.deep-drill: Глибокий бур
 skill.tower: Вежа
 skill.high-tower: Висока вежа

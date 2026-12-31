@@ -244,7 +244,7 @@ planet.43.card: Lubiła widok na nic.|Teraz ma widok na ciebie.
 planet.43.start.1.lady: Z tego tarasu nie było widać zupełnie nic. Ideał.
 planet.43.start.2.lady: A teraz widać Państwa.
 planet.43.start.3.ring: Można obrócić krzesła.
-planet.43.start.4.ring: Na początku mają więcej ziemi niż ty. Góra to twój mur.
+planet.43.start.4.ring: Na początku mają więcej ziemi niż ty. Iglice pośrodku nikogo nie zatrzymają.
 planet.43.win.1.lady bought=1: W wieczornym świetle Państwa baza jest prawie...
 planet.43.win.1.lady: W wieczornym świetle Państwa kolumny są prawie...
 planet.43.win.2.ring: Prawie co?

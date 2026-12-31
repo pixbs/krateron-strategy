@@ -63,7 +63,7 @@ key.language: Язык
 key.guide: Справка
 key.title: Krateron
 key.play: Играть
-key.free: Свобод~ная игра
+key.free: Свободная игра
 key.galaxies: Галактики
 key.page-before: Раньше
 key.next-page: Дальше

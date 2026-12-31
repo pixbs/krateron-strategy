@@ -69,7 +69,7 @@ key.next-page: Sonraki
 key.find: Bul
 key.size: Boyut
 key.rivals: Rakip
-key.sharp: Kurnaz~lık
+key.sharp: Kurnazlık
 key.new: Yeni
 key.unit: Birim
 key.rank-up: Yükselt
@@ -85,7 +85,7 @@ key.skills: Beceriler
 key.learn: Öğren
 key.sound: Ses
 key.music: Müzik
-key.motion: Animas~yon
+key.motion: Animasyon
 key.speed-1: Hız 1
 key.speed-2: Hız 2
 key.speed-3: Hız 3

@@ -242,7 +242,7 @@ planet.43.card: Burada hiçliği seyrederdi.|Şimdi seni görüyor.
 planet.43.start.1.lady: Bu terastan bakınca hiçbir şey görünmezdi. Kusursuzdu.
 planet.43.start.2.lady: Şimdi siz görünüyorsunuz.
 planet.43.start.3.ring: Sandalyeleri öbür yana çevirebilirsiniz.
-planet.43.start.4.ring: Onlar senden çok toprakla başlıyor. Dağ senin duvarın.
+planet.43.start.4.ring: Onlar senden çok toprakla başlıyor. Ortadaki sivri kayalar kimseyi durdurmaz.
 planet.43.win.1.lady bought=1: Akşam ışığında üssünüz neredeyse...
 planet.43.win.1.lady: Akşam ışığında sütunlarınız neredeyse...
 planet.43.win.2.ring: Neredeyse ne?

@@ -86,7 +86,7 @@ key.skills: Zdolności
 key.learn: Odblokuj
 key.sound: Dźwięk
 key.music: Muzyka
-key.motion: Anima~cje
+key.motion: Animacje
 key.speed-1: Tempo 1
 key.speed-2: Tempo 2
 key.speed-3: Tempo 3

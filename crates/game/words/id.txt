@@ -64,7 +64,7 @@ key.title: Krateron
 key.play: Main
 key.free: Bebas
 key.galaxies: Galaksi
-key.page-before: Sebelum~nya
+key.page-before: Sebelumnya
 key.next-page: Lanjut
 key.find: Cari
 key.size: Ukuran
@@ -187,7 +187,7 @@ yours.far: Unitmu terlalu jauh.
 # Water, wild rock, own land.
 water.name: Air
 water.text: Tak ada yang bisa lewat sini.
-water.crossing: Dengan Menyeberang, unit bisa menyeberangi satu petak air.
+water.crossing: Dengan Lintas air, unit bisa menyeberangi satu petak air.
 spires.name: Karang
 spires.text: Tak memberi apa-apa dan terus menyebar. Injak untuk membersihkannya.
 land.name: Lahan kosong
@@ -314,7 +314,7 @@ skills.title: Keahlian
 skill.rank-2: Pangkat 2
 skill.rank-3: Pangkat 3
 skill.panels: Panel
-skill.crossing: Menye~berang
+skill.crossing: Lintas air
 skill.again: Jalan lagi
 skill.drill: Bor
 skill.harvest: Bongkar
