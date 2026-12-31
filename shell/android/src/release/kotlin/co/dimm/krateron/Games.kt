@@ -22,6 +22,7 @@ class Games(private val activity: Activity, private val wake: () -> Unit) {
         GoogleApiAvailability.getInstance().isGooglePlayServicesAvailable(activity) == ConnectionResult.SUCCESS
     private var isOn = false
     private var isStarted = false
+    private var isSeen = false
     private var player = NOBODY
     private var achieved = emptySet<String>()
     private var sent = emptySet<String>()
@@ -40,7 +41,12 @@ class Games(private val activity: Activity, private val wake: () -> Unit) {
     fun hear(asks: String, achieved: String) {
         if (!isThere) return
         for (line in asks.lines()) when (line.substringBefore(' ')) {
-            "on" -> connect()
+            "on" -> {
+                isOn = true
+                if (!isStarted) PlayGamesSdk.initialize(activity.applicationContext)
+                isStarted = true
+                if (isSeen && '\n' !in asks) enter {}
+            }
             "off" -> {
                 isOn = false
                 tell(NOBODY)
@@ -58,15 +64,11 @@ class Games(private val activity: Activity, private val wake: () -> Unit) {
         if (asks.isNotEmpty() || achieved.isNotEmpty()) send()
     }
 
-    private fun connect() {
-        isOn = true
-        if (!isStarted) PlayGamesSdk.initialize(activity.applicationContext)
-        isStarted = true
-        look()
-    }
-
     /** Who is signed in now: it may be another one each time the app comes to the front. */
-    fun look() = look {}
+    fun look() {
+        isSeen = true
+        look {}
+    }
 
     private fun look(then: () -> Unit) {
         if (!isOn) return
@@ -93,12 +95,12 @@ class Games(private val activity: Activity, private val wake: () -> Unit) {
         wake()
     }
 
-    /** Signing in has no limit of time: the player may be making a profile in the window of Google. */
-    private fun open(board: String) = look {
-        if (player == OWN) show(board)
-        if (player == NOBODY) PlayGames.getGamesSignInClient(activity).signIn().addOnCompleteListener {
-            look { if (player == OWN) show(board) }
-        }
+    private fun open(board: String) = enter { if (player == OWN) show(board) }
+
+    /** After a tap. Signing in has no limit of time: the player may be making a profile in the window of Google. */
+    private fun enter(then: () -> Unit) = look {
+        if (player != NOBODY) return@look then()
+        PlayGames.getGamesSignInClient(activity).signIn().addOnCompleteListener { look(then) }
     }
 
     @SuppressLint("WrongConstant")
