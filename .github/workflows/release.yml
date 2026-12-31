@@ -201,23 +201,20 @@ jobs:
         run: |
           bash shell/ios/entitlements.sh sign Krateron.xcarchive/Products/Applications/Krateron.app Krateron.entitlements "$TEAM"
           printf '%s\n' "$KEY" > "$RUNNER_TEMP/key.p8"
-          cat > export.sh <<'END'
-          cat > options.plist <<PLIST
+          cat > options.plist <<END
           <?xml version="1.0" encoding="UTF-8"?>
           <plist version="1.0"><dict>
             <key>method</key><string>app-store-connect</string>
-            <key>destination</key><string>$1</string>
+            <key>destination</key><string>export</string>
             <key>signingStyle</key><string>automatic</string>
             <key>teamID</key><string>$TEAM</string>
             <key>manageAppVersionAndBuildNumber</key><false/>
           </dict></plist>
-          PLIST
-          xcodebuild -exportArchive -archivePath Krateron.xcarchive -exportOptionsPlist options.plist -exportPath "out/$1" \
+          END
+          xcodebuild -exportArchive -archivePath Krateron.xcarchive -exportOptionsPlist options.plist -exportPath out \
             -allowProvisioningUpdates -authenticationKeyPath "$RUNNER_TEMP/key.p8" \
             -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER"
-          END
-          bash export.sh export
-          unzip -q out/export/Krateron.ipa -d out
+          unzip -q out/Krateron.ipa -d out
           bash shell/ios/entitlements.sh check out/Payload/Krateron.app "$TEAM"
 
       - name: Upload
@@ -225,7 +222,11 @@ jobs:
         env:
           KEY_ID: ${{ secrets.ASC_KEY_ID }}
           ISSUER: ${{ secrets.ASC_ISSUER_ID }}
-        run: bash export.sh upload
+        run: |
+          plutil -replace destination -string upload options.plist
+          xcodebuild -exportArchive -archivePath Krateron.xcarchive -exportOptionsPlist options.plist -exportPath sent \
+            -allowProvisioningUpdates -authenticationKeyPath "$RUNNER_TEMP/key.p8" \
+            -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER"
 
   # On a tag into the closed test. By hand Google says whether it would take it, and nothing changes there.
   play:
