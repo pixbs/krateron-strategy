@@ -197,7 +197,7 @@ Opens after Tuff. `obsidian.txt`. Blue has the buildings of the stealth keep. Re
 | 47 | Blue plays greedy. One of his units has rank 2, and he starts with 4 ore more |
 | 34 | A unit of rank 2 stands in the middle, and Blue starts with 1 ore more |
 | 48 | Spires spread twice as fast, and Blue starts with 5 ore more |
-| 49 | Blue has Rank 2 and Rank 3. He starts with 1 ore more, Red with 3 |
+| 49 | Blue has Rank 2 and Rank 3. He starts with 1 ore more, Red with 4 |
 
 ### Galena, the saucer
 
