@@ -75,15 +75,15 @@ What an achievement is, its id, points and words stand elsewhere: `docs/play.md`
 
 As of 2026-12-31. Not changed without the owner.
 
-| Decided | Rejected before it |
+| Decided | Instead of |
 |---|---|
 | Only parts of the game, in the pixels of the game | three styles drawn by hand for the pictures |
 | The thing itself: a unit, a planet, a character in a mood, a picture of "You have" | a sign alone, as for Twenty-one and Sharpest at first |
 | The picture says what was achieved | a picture that needs its name to be understood |
 | The frame: a white band and a dark line, equally thick on every side | rays around the hexagon, two white lines, a border thicker on some sides |
-| A thing stands a little out of the hexagon, as on "You have" | all of it inside |
+| A thing stands a little out of the hexagon, as on "You have" | |
 | A character keeps its place. A wide hat stands out over the frame | a character set down into the hexagon to make it fit |
-| A mood can be read, a character can be shown from any side | one pose for all |
+| A mood can be read, a character can be shown from any side | a mood that did not show, one side only |
 | Nothing is cut in a way that looks like a fault | a shoulder with a straight edge, a head cut by the frame |
 
 ## The 32
