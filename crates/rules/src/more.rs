@@ -155,7 +155,7 @@ const MORE: [System; 19] = [
         ["lava", "The last door", "Behind it lies the planet.|Nobody has a key that fits."],
         ["ice", "Krateron", "It was promised to you too.|So go and take it."],
     ]),
-    system("sky", "Ossa", ["keep", "shell"], &[
+    system("sky", "Nadir", ["keep", "shell"], &[
         ["moor", "Vire", "No map has this one. He has|sold three of them."],
         ["lava", "Telm", "A light is on down there.|Please switch it off."],
         ["moss", "Ruun", "He asks for a signature.|There is no parcel."],

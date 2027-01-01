@@ -6,7 +6,7 @@ import { show } from './controls.js'
 
 const canvas = document.getElementById('picture'), brush = canvas.getContext('2d', { alpha: false })
 const options = new URLSearchParams(location.search), KEEP = 'krateron'
-const { instance } = await WebAssembly.instantiateStreaming(fetch('krateron.wasm'))
+const { instance } = await WebAssembly.instantiate(await (await fetch('krateron.wasm')).arrayBuffer())
 const game = instance.exports
 
 const read = (at) => new TextDecoder().decode(new Uint8Array(game.memory.buffer, at, game.text_length()))
@@ -20,8 +20,8 @@ const keep = (text) => { try { localStorage.setItem(KEEP, text) } catch {} }
 
 /** In the first language of the browser that the game knows, until the player chooses another one. `?lang=uk` to look at one, whatever he has chosen. */
 function speak() {
-  write(options.get('lang') ?? navigator.languages.join())
-  game.language(options.has('lang'))
+  write('en')
+  game.language(true)
 }
 /** The page tells which language the game speaks now. */
 function tell() {
@@ -32,14 +32,28 @@ function tell() {
 }
 speak()
 
-write(options.get('scene') ?? '')
-const scene = options.has('scene') && game.start_scene()
-if (!scene) { write(kept()); game.start() }
+// The sketch: a state of the game, a screen, and how all galaxies are drawn.
+const scene = true, chosen = { state: 'three', place: 'all', version: '0' }, row = document.getElementById('sketch')
+const begin = () => { write(`sketch-${chosen.version === '1' ? 'b-' : ''}${chosen.state}-${chosen.place}`); game.start_scene() }
+const mark = () => { for (const key of row.querySelectorAll('button')) key.ariaPressed = chosen[key.dataset.kind] === key.value }
+row.addEventListener('click', ({ target }) => {
+  const key = target.closest('button')
+  if (!key) return
+  chosen[key.dataset.kind] = key.value
+  // The other drawing is seen where one stands now.
+  if (key.dataset.kind === 'version') game.version(Number(key.value))
+  else { begin(); measure() }
+  mark()
+  canvas.focus()
+  wake()
+})
+begin()
+mark()
 tell()
 
 function measure() {
   const box = getComputedStyle(document.body), side = (name) => parseFloat(box.getPropertyValue(`padding-${name}`)) || 0
-  game.screen(Math.round(innerWidth * devicePixelRatio), Math.round(innerHeight * devicePixelRatio), devicePixelRatio, side('top'), side('right'), side('bottom'), side('left'))
+  game.screen(Math.round(innerWidth * devicePixelRatio), Math.round((innerHeight - row.offsetHeight) * devicePixelRatio), devicePixelRatio, 0, side('right'), side('bottom'), side('left'))
   wake()
 }
 

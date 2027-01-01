@@ -2,7 +2,7 @@
 // worker. What a program once took it never gives back, so `music.js` ends this one after its song.
 const RATE = 32000
 
-WebAssembly.instantiateStreaming(fetch('krateron.wasm')).then(({ instance: { exports: game } }) => {
+fetch('krateron.wasm').then((file) => file.arrayBuffer()).then((bytes) => WebAssembly.instantiate(bytes)).then(({ instance: { exports: game } }) => {
   // Each call can move the memory, so the place comes first.
   const name = new TextEncoder().encode(self.name), room = game.text(name.length)
   new Uint8Array(game.memory.buffer, room, name.length).set(name)

@@ -460,9 +460,9 @@ impl Map {
 
     /// From the planet of free play, turned so many degrees, out to all galaxies.
     pub fn far(shared: &Shared, east: i32) -> Self {
-        let mut new = Self { at: At::Galaxy(0), galaxy: 0, dusk: None, ..Self::new(shared) };
+        let mut new = Self { at: At::All, dusk: None, ..Self::new(shared) };
         let from = new.space(&Zones::new(&shared.screen)).stand(At::Free, 0.);
-        new.flight = Some(Flight { from, to: At::Galaxy(0), ms: 0., over: false });
+        new.flight = Some(Flight { from, to: At::All, ms: 0., over: false });
         new.near.comes(east.into());
         new
     }
@@ -879,12 +879,8 @@ impl Map {
                 let to = match self.at {
                     At::Planet(_) => At::Sun(self.galaxy),
                     At::Sun(galaxy) if galaxy < SYSTEMS => At::Galaxy(cluster(galaxy)),
-                    At::Week | At::Free => At::Galaxy(0),
                     _ => At::All,
                 };
-                if to == At::Galaxy(0) && cluster(self.galaxy) != 0 {
-                    self.galaxy = self.meant_in(0);
-                }
                 self.fly(to, zones);
                 Sound::Step
             }
@@ -1294,7 +1290,7 @@ impl Map {
             let is_open = self.cluster_gate(one).is_none();
             let says = match one {
                 SKY if is_open => "No end".to_owned(),
-                SKY => format!("All {PLANETS}"),
+                SKY => format!("Win all {PLANETS}"),
                 _ if is_open => word!("map.of-all", now = won, all = all),
                 _ => format!("Win 4 of {EACH}"),
             };
@@ -1376,7 +1372,7 @@ impl Map {
                 self.draw_planet(picture, self.hand, at, radius);
             }
             if self.flight.is_none() {
-                self.draw_lights(picture, self.hand, at, radius + 9.);
+                self.draw_lights(picture, self.hand, at, radius + 7.);
             }
         }
     }
@@ -1617,7 +1613,7 @@ impl Map {
             };
             let form = if is_main { key::Form::Star } else { key::Form::Beside };
             // Those beside the long name of a galaxy have two rows.
-            let room = if self.at == At::All { 44 } else { key::ALONE };
+            let room = if self.at == At::All && zones.upright { 44 } else { key::ALONE };
             let key =
                 key::Key { sign, word, room, form, state, touch, ms: now, ..Default::default() };
             let ms = self.flaps.ms(count - 1 - i, now);

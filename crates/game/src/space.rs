@@ -312,7 +312,7 @@ impl Space {
         };
         // Its name stands below it, in two rows.
         let under = 34.;
-        let (small, hubs): (f64, [[f64; 2]; 5]) = if self.upright {
+        let (small, hubs): (f64, [[f64; 2]; 5]) = if self.upright && height > 200. {
             // Two beside each other, each a step higher than the one before; the sky lies above.
             let high = ((height - 64. - 2. * under) / 4.).clamp(12., half[1] * 0.62);
             let small = (high / half[1]).min((width / 4. - 8.) / half[0]);
@@ -323,8 +323,8 @@ impl Space {
             let sky = 16. - height / 2.;
             (small, [[-side, low], [side, low - step], [-side, low - row], [side, low - row - step], [-side, sky]])
         } else {
-            let step = ((width - 96.) / 4.).min(96.);
-            let small = ((step - 8.) / half[0]).min((height / 2. - under - 12.) / 2. / half[1]).min(0.46);
+            let small = ((width * 0.15) / half[0]).min((height / 2. - under - 8.) / 2. / half[1]).min(0.46);
+            let step = ((width - 2. * (small * half[0] + 8.).max(36.)) / 4.).min(96.);
             let up = (height / 2. - under).min(2. * small * half[1] + under + 10.) / 2. + 6.;
             let at = |i: f64, up: f64| [(i - 2.) * step, up - 12.];
             (small, [at(0., up), at(1., -up), at(2., up), at(3., -up), at(4., up)])

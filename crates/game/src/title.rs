@@ -130,7 +130,7 @@ impl Title {
         // The guide stands in every pause too: it makes room for the weekly planet.
         let mut keys = match self.free {
             true => {
-                let week = Cap { room: 44, ..key("week", word!("week.name")) };
+                let week = Cap { room: if zones.upright { 44 } else { ALONE }, ..key("week", word!("week.name")) };
                 vec![(Item::Free, key("free", word!("key.free"))), (Item::Week, week)]
             }
             false => vec![(Item::Guide, key("guide", word!("key.guide")))],
