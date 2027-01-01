@@ -1,19 +1,41 @@
 # App Store
 
-What stands on the page of the game, what Apple's forms are told, and the pictures for iPhone Duo. App id `co.dimm.krateron`. Nothing here is sent by itself: a person does it in App Store Connect, after the owner's yes.
+What stands on the page of the game, what Apple's forms are told, and how a version gets there. App id `co.dimm.krateron`.
 
-## From 1.5.0 on
+## How a version gets there
 
-What changes there, not done yet.
+```bash
+export ASC_KEY="$(cat AuthKey_....p8)" ASC_KEY_ID=... ASC_ISSUER_ID=...
+```
 
-| Where | What | Why |
+1. Its tag is set, and its build stands in App Store Connect.
+2. `cargo x pictures page` on the commit of the tag draws the pictures: 28 in each language, 9 for iPhone, 9 for iPad, 10 for iPhone Duo.
+3. `node scripts/stores/page.mjs 1.5.1` says what differs. It writes nothing.
+4. The version before is still with the review? `page.mjs 1.5.1 --withdraw` takes it out, and its place in the line is gone. Apple has one open version at a time.
+5. `page.mjs 1.5.1 --send` writes what differs, then reads all of it again. Broken off? Start it again. All pictures anew take some 10 to 30 minutes.
+6. `games.mjs apple` says that nothing differs: `docs/achievements.md`.
+7. `page.mjs 1.5.1 --review` sends the version, and with it each part of Game Center that no player has yet. If anything differs, it sends nothing.
+
+A new version goes live by itself after Apple's yes. By hand instead: App Store Connect, or `releaseType` `MANUAL`. 1.5.0 is by hand.
+
+Tried on 1 January 2027: step 3, against 1.5.0 in the review. The steps that write did the same calls for 1.5.0 from an earlier script, this one has not written yet. Never seen so far: a second version, with its "What is new".
+
+| What | Where |
+|---|---|
+| Texts, one file for each language. Without keywords it takes the English ones, without a subtitle it has none | `docs/app-store` |
+| Notes for the review, in English | `docs/app-store/review.txt` |
+| What is new. The first version of all has none, Apple refuses it | `scripts/stores/new.txt` |
+| Which pictures, in which order | `PAGE` in `crates/x/src/pictures.rs` |
+| Answers on age | `AGE` in `scripts/stores/page.mjs` |
+| The contact for the review, App Privacy | App Store Connect only, by hand |
+
+## The forms, from 1.5.0 on
+
+| What | Answer | Why |
 |---|---|---|
-| Description | no "no account", no "never goes online". New: the weekly planet, 32 achievements, two leaderboards, challenges from iOS 26 on, one progress on iPhone and iPad | it has to be true on the day of the release |
-| What is new | `scripts/stores/new.txt`. Was 1.4.0 never sent to Apple, its text goes in too: `git show v1.4.0:scripts/stores/new.txt` | who updates comes from the version before |
-| App Privacy | stays "Data Not Collected". Assumed, the owner decides | below |
-| Age | contests: frequent, so 13+ instead of 9+. Assumed, the owner decides | Apple: contests let users ["compete with one another for rankings"](https://developer.apple.com/help/app-store-connect/reference/app-information/age-ratings-values-and-definitions). There is a weekly planet with a list each week. "Infrequent" would be 4+. Whether a leaderboard counts is not said |
-| Privacy policy | https://krateron.com/privacy, online before the version is sent | it names Game Center and iCloud |
-| Game Center | ticked on the version, the achievements go into the same submission: `docs/achievements.md` | |
+| App Privacy | "Data Not Collected". A judgement, not confirmed by the owner | below |
+| Age | contests: frequent, so 13+. Assumed, the owner decides | Apple: contests let users ["compete with one another for rankings"](https://developer.apple.com/help/app-store-connect/reference/app-information/age-ratings-values-and-definitions). There is a weekly planet with a list each week. "Infrequent" would be 4+. Whether a leaderboard counts is not said |
+| Privacy policy | https://krateron.com/privacy, online before a version is sent | it names Game Center and iCloud |
 
 No text and no picture names another store or system: Apple [refuses it](https://developer.apple.com/app-store/review/guidelines/) (2.3.10). That holds for the notes for the review too.
 
@@ -24,30 +46,15 @@ No text and no picture names another store or system: Apple [refuses it](https:/
 - Against it: the same page wants "Gameplay Content" declared for an app with game saves, and names CloudKit, but neither Game Center nor iCloud's key-value store.
 - `shell/ios/Krateron/PrivacyInfo.xcprivacy` says the same as the form. One changes, both change.
 
-### Notes for the review
+## The pictures
 
-In English, for the field in App Store Connect:
+Sizes from [Apple](https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications/), as of 30 December 2026: PNG without alpha, ten at most for a screen. iPhone Duo has one set for both displays and is needed from April 2027. One alone: `cargo x look <scene> <size> <scale> <language>`.
 
-> Krateron has no account of its own and needs no sign-in. The campaign, free play and the weekly planet work without a connection.
->
-> Game Center is optional. The game does not sign in at its start. It connects when the player taps Achievements or Leaderboards in the pause of the map, where the plate above them says what goes to Apple. From everywhere else, such as the switch in the settings or the Games app, it asks first and connects on Connect. From then on it connects at each start. The switch in the settings turns it off.
->
-> The weekly planet is one planet for all players, new every Sunday at 07:00 UTC, with one try a day. There are no prizes and nothing to buy. It opens once the planet "The stolen base" is won, the last one of the second galaxy. Challenges use the leaderboard of the weekly planet, from iOS 26 on.
->
-> The progress is kept in the player's own iCloud key-value store, if iCloud is on.
-
-## The pictures for iPhone Duo
-
-Drawn by the game into `.look`. Sizes from [Apple](https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications/), as of 30 December 2026: PNG without alpha, needed from April 2027. Both displays share one set of ten at most.
-
-| Display | Size | Command |
+| Screen | Size | Name and scale |
 |---|---|---|
-| Open, lying | 2853 x 2007 | `cargo x look <scene> duo-open 6` |
-| Closed, upright | 1398 x 2034 | `cargo x look <scene> duo-closed 5` |
+| iPhone, 6.9 inches | 1320 x 2868 | `store-phone 5` |
+| iPad, 13 inches | 2064 x 2752 | `store-pad 7` |
+| iPhone Duo open, lying | 2853 x 2007 | `duo-open 6` |
+| iPhone Duo closed, upright | 1398 x 2034 | `duo-closed 5` |
 
-In this order:
-
-1. Open: `title`, `turn`, `home-fortress`, `home-shell`, `unit`, `home-keep`, `talk`
-2. Closed: `home-saucer`, `home-tether`, `skills`
-
-The covered edges, 84 points at the right and 34 below, are from [safearea.info](https://safearea.info/iphone-duo.md), not measured.
+The covered edges of iPhone Duo, 84 points at the right and 34 below, are from [safearea.info](https://safearea.info/iphone-duo.md), not measured.
