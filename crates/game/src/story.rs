@@ -36,11 +36,12 @@ impl Page {
 const NEWS: &str = "news";
 
 pub(crate) fn planet(id: u32) -> &'static str {
-    words::seen(&format!("planet.{id}")).unwrap_or_default()
+    let more = rules::planets().iter().find(|planet| planet.id == id).and_then(|planet| planet.more);
+    more.map_or_else(|| words::seen(&format!("planet.{id}")).unwrap_or_default(), |more| more.title)
 }
 
 pub(crate) fn galaxy(galaxy: &Galaxy) -> &'static str {
-    words::seen(&format!("galaxy.{}", galaxy.id)).unwrap_or_default()
+    galaxy.title.or_else(|| words::seen(&format!("galaxy.{}", galaxy.id))).unwrap_or_default()
 }
 
 /// One line by its name in the file, for the scenes.
@@ -64,6 +65,9 @@ fn bought(own: Race) -> (&'static str, Value) {
 
 /// What the map says of a planet, to a player with these buildings. `|` breaks the line.
 pub(crate) fn card(level: &Level, own: Race) -> String {
+    if let Some(more) = level.more {
+        return more.card.into();
+    }
     words::told(&format!("planet.{}.card", level.id), &[bought(own)]).unwrap_or_default()
 }
 

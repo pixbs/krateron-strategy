@@ -147,6 +147,8 @@ pub struct Galaxy {
     pub after: Vec<String>,
     /// Their numbers. The last one is the final planet: who has won it has won the galaxy.
     pub planets: Vec<u32>,
+    /// Of the sketch: what it is called.
+    pub title: Option<&'static str>,
 }
 
 impl Galaxy {
@@ -181,6 +183,8 @@ pub struct Level {
     pub hard: Option<Box<Level>>,
     /// It is finished: the bots test it.
     pub checked: bool,
+    /// Of the sketch.
+    pub more: Option<crate::more::More>,
 }
 
 /// The first state of a match. Every `random` is another match.
@@ -204,7 +208,11 @@ pub fn planets() -> &'static [Level] {
 
 fn map() -> &'static (Vec<Galaxy>, Vec<Level>) {
     static MAP: OnceLock<(Vec<Galaxy>, Vec<Level>)> = OnceLock::new();
-    MAP.get_or_init(|| read_map(FILES).unwrap_or_else(|mistake| panic!("{mistake}")))
+    MAP.get_or_init(|| {
+        let (mut galaxies, mut planets) = read_map(FILES).unwrap_or_else(|mistake| panic!("{mistake}"));
+        crate::more::add(&mut galaxies, &mut planets);
+        (galaxies, planets)
+    })
 }
 
 /// The galaxies and planets of these files, each a name and a text. A mistake names its file and line.
@@ -237,7 +245,7 @@ pub fn read_map(files: &[(&str, &str)]) -> Result<(Vec<Galaxy>, Vec<Level>), Str
                 let after = after.iter().map(|id| id.to_string()).collect();
                 read.push((
                     line,
-                    Galaxy { id: id.to_string(), needs, after, planets: Vec::new() },
+                    Galaxy { id: id.to_string(), needs, after, planets: Vec::new(), title: None },
                     Vec::new(),
                 ));
             }
@@ -348,6 +356,7 @@ fn read_level((head, words): &Line, lines: &[Line], checked: bool) -> Result<Lev
         was: None,
         hard: None,
         checked,
+        more: None,
     };
     // The store of each side: R-ECO-07.
     let mut stock = [Store { ore: 5, energy: 5 }; 4];

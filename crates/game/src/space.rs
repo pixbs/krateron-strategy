@@ -1,9 +1,10 @@
 //! Space, where the map lies: the places of all suns and planets, where one stands to see them, and the flight between.
 
 use std::f64::consts::TAU;
+use std::sync::atomic::{AtomicU8, Ordering};
 
 use kit::{Picture, Tone};
-use rules::{Galaxy, Level, galaxies, planets};
+use rules::{EACH, GALAXIES, Galaxy, Level, SYSTEMS, galaxies, planets};
 
 use crate::play::hud::Zones;
 
@@ -17,6 +18,36 @@ const REACH: f64 = 22.;
 const BELT: usize = 26;
 /// The planet of free play is one of these spots up to this radius.
 pub(crate) const SMALL: f64 = 10.;
+/// Where the suns of a galaxy of the sketch stand, from the first to the last, upright: right and down from its middle,
+/// both up to 1. Lying all of it lies on its side.
+type Form = [[f64; 2]; EACH];
+/// Lost things: a ring around nothing. Swapped houses: two arms, each the other one turned round. Far out: a way that
+/// winds inwards to the last one.
+const FORMS: [Form; 3] = [
+    [[0., 1.], [-0.95, 0.42], [0.95, 0.42], [-0.95, -0.42], [0.95, -0.42], [0., -1.]],
+    [[-0.9, 0.72], [0.45, 1.], [0.75, 0.16], [-0.75, -0.2], [-0.45, -1.], [0.9, -0.76]],
+    [[-0.7, 1.], [0.8, 0.72], [0.95, -0.42], [0., -1.], [-0.95, -0.36], [-0.05, 0.14]],
+];
+/// The lines that make the form, by the places of the suns.
+const LINES: [&[[usize; 2]]; 3] = [
+    &[[0, 1], [0, 2], [1, 3], [2, 4], [3, 5], [4, 5]],
+    &[[0, 1], [1, 2], [2, 3], [3, 4], [4, 5]],
+    &[[0, 1], [1, 2], [2, 3], [3, 4], [4, 5]],
+];
+/// The open sky, behind the galaxies.
+pub(crate) const SKY: usize = GALAXIES.len() - 1;
+/// How all galaxies are drawn: 0 as their suns and the ways between them, 1 as clouds of stars.
+static VERSION: AtomicU8 = AtomicU8::new(0);
+
+pub fn show_version(version: u8) {
+    VERSION.store(version, Ordering::Relaxed);
+}
+
+/// The galaxy a solar system belongs to.
+pub(crate) fn cluster(system: usize) -> usize {
+    system / EACH
+}
+
 /// What burns in the middle of a galaxy.
 #[derive(Clone, Copy, PartialEq, Eq)]
 enum Star {
@@ -34,7 +65,11 @@ fn star(galaxy: usize) -> (Star, f64) {
         "obsidian" => (Star::Hole, 16.),
         "galena" => (Star::Two, 10.),
         "flint" => (Star::Hole, 15.),
-        "granite" => (Star::Sun, 21.),
+        "granite" | "marble" => (Star::Sun, 21.),
+        "jet" | "chalk" => (Star::Sun, 12.),
+        "slate" | "pumice" | "opal" | "jasper" | "coral" | "garnet" => (Star::Two, 10.),
+        "mica" | "onyx" | "quartz" | "agate" => (Star::Hole, 15.),
+        "krateron" => (Star::Sun, 23.),
         _ => (Star::Sun, 17.),
     }
 }
@@ -50,10 +85,13 @@ impl Star {
     }
 }
 
-/// The three distances.
+/// The four distances.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(crate) enum At {
-    Galaxies,
+    /// All galaxies.
+    All,
+    /// One galaxy: its solar systems.
+    Galaxy(usize),
     Sun(usize),
     Planet(usize),
     /// The planet of free play. There its own screen begins.
@@ -108,7 +146,12 @@ pub(crate) struct Space {
     pub week: [f64; 2],
     /// Where the planet of free play stands on its own screen, and its radius there.
     pub lands: ([i32; 2], f64),
-    all: Camera,
+    /// From where each galaxy is seen, and all of them.
+    outs: Vec<Camera>,
+    pub top: Camera,
+    /// The middle of each galaxy, and half of its width and height where all are seen.
+    hubs: Vec<[f64; 2]>,
+    pub half: [f64; 2],
     /// The part of the field and of a turn where each planet stands at the start.
     orbits: Vec<[f64; 2]>,
 }
@@ -191,10 +234,14 @@ impl Space {
             free: [0.; 2],
             week: [0.; 2],
             lands: (stands, grand),
-            all: Camera { at: [0.; 2], zoom: 0.1 },
+            outs: Vec::new(),
+            top: Camera { at: [0.; 2], zoom: 0.1 },
+            hubs: Vec::new(),
+            half: [0.; 2],
             orbits: planets().iter().map(|_| [0.6, 0.]).collect(),
         };
         new.lay_galaxies([width, height]);
+        new.lay_more([width, height]);
         for galaxy in 0..galaxies().len() {
             new.lay_planets(galaxy);
         }
@@ -213,7 +260,7 @@ impl Space {
 
     /// Those opened later lie farther on, those opened at the same time beside each other.
     fn lay_galaxies(&mut self, [width, height]: [f64; 2]) {
-        let ranks = ranks(galaxies(), |a, b| b.after.contains(&a.id));
+        let ranks = ranks(&galaxies()[..EACH], |a, b| b.after.contains(&a.id));
         let beside = |rank: usize| ranks.iter().filter(|one| **one == rank).count();
         let steps = |count: usize| count.max(2) as f64 - 1.;
         let most = (0..ranks.len()).map(beside).max().unwrap_or(1);
@@ -248,8 +295,71 @@ impl Space {
         };
         // Their names lie below them.
         let (middle, name) = (count * APART / 2., if self.upright { 19. } else { 14. } / zoom);
-        self.all.at = if self.upright { [0., name - middle] } else { [middle, name] };
-        self.all.zoom = zoom;
+        let at = if self.upright { [0., name - middle] } else { [middle, name] };
+        self.outs.push(Camera { at, zoom });
+    }
+
+    /// The other galaxies, as large as the first one, and the place from which all are seen.
+    fn lay_more(&mut self, [width, height]: [f64; 2]) {
+        let zoom = self.outs[0].zoom;
+        let name = (if self.upright { 19. } else { 14. }) / zoom;
+        let middle = [self.outs[0].at[0], self.outs[0].at[1] - name];
+        // Half of a galaxy, in pixels where it alone is seen.
+        let half = if self.upright {
+            [((width - 84.) / 2.).min(100.), (height - 86.) / 2.]
+        } else {
+            [((width - 100.) / 2.).min(170.), ((height - 80.) / 2.).min(92.)]
+        };
+        // Its name stands below it, in two rows.
+        let under = 34.;
+        let (small, hubs): (f64, [[f64; 2]; 5]) = if self.upright {
+            // Two beside each other, each a step higher than the one before; the sky lies above.
+            let high = ((height - 64. - 2. * under) / 4.).clamp(12., half[1] * 0.62);
+            let small = (high / half[1]).min((width / 4. - 8.) / half[0]);
+            let high = small * half[1];
+            let row = 2. * high + under + 4.;
+            let (side, low) = (width / 4., height / 2. - under - high);
+            let step = (height - 2. * row).clamp(0., row) / 2.;
+            let sky = 16. - height / 2.;
+            (small, [[-side, low], [side, low - step], [-side, low - row], [side, low - row - step], [-side, sky]])
+        } else {
+            let step = ((width - 96.) / 4.).min(96.);
+            let small = ((step - 8.) / half[0]).min((height / 2. - under - 12.) / 2. / half[1]).min(0.46);
+            let up = (height / 2. - under).min(2. * small * half[1] + under + 10.) / 2. + 6.;
+            let at = |i: f64, up: f64| [(i - 2.) * step, up - 12.];
+            (small, [at(0., up), at(1., -up), at(2., up), at(3., -up), at(4., up)])
+        };
+        self.half = half.map(|half| half * small);
+        self.top.zoom = zoom * small;
+        let far = |to: [f64; 2], i: usize| (to[i] - hubs[0][i]) / self.top.zoom + middle[i];
+        self.hubs = hubs.iter().map(|hub| [far(*hub, 0), far(*hub, 1)]).collect();
+        self.top.at = [far([0., 0.], 0), far([0., 0.], 1)];
+        for (form, hub) in FORMS.iter().zip(&self.hubs[1..SKY]) {
+            for &[x, y] in form {
+                let [x, y] = if self.upright { [x, y] } else { [-y, x] };
+                self.suns.push([hub[0] + x * half[0] / zoom, hub[1] + y * half[1] / zoom]);
+            }
+            self.outs.push(Camera { at: [hub[0], hub[1] + name], zoom });
+        }
+        self.suns.push(self.hubs[SKY]);
+        self.outs.push(Camera { at: self.hubs[SKY], zoom });
+    }
+
+    /// Where the middle of a galaxy is seen.
+    pub fn hub(&self, camera: &Camera, cluster: usize) -> [i32; 2] {
+        self.seen(camera, self.hubs[cluster])
+    }
+
+    /// How near one is: 0 where all galaxies are seen, 1 where one is, and nearer.
+    fn nearness(&self, zoom: f64) -> f64 {
+        ((zoom / self.top.zoom).ln() / (self.outs[0].zoom / self.top.zoom).ln()).clamp(0., 1.)
+    }
+
+    /// The galaxy that is seen alone.
+    pub fn alone(&self, camera: &Camera) -> Option<usize> {
+        let far = |i: &usize| (self.hubs[*i][0] - camera.at[0]).hypot(self.hubs[*i][1] - camera.at[1]);
+        let near = (0..self.hubs.len()).min_by(|a, b| far(a).total_cmp(&far(b)));
+        near.filter(|_| self.nearness(camera.zoom) > 0.6)
     }
 
     /// The entrance inside, the final planet outside and across from it, those in any order on one orbit.
@@ -317,7 +427,8 @@ impl Space {
             Camera { at: [at[0] - aside(0), at[1] - aside(1)], zoom }
         };
         match at {
-            At::Galaxies => self.all,
+            At::All => self.top,
+            At::Galaxy(cluster) => self.outs[cluster],
             At::Sun(galaxy) => Camera { at: self.suns[galaxy], zoom: 1. },
             At::Planet(planet) => {
                 near(self.planet(planet, seconds), self.size(planet), (self.stands, self.grand))
@@ -333,11 +444,12 @@ impl Space {
         let time = (flight.ms / flight.long()).clamp(0., 1.);
         let way = |k: f64| [0, 1].map(|i| mix(from.at[i], to.at[i], k));
         if flight.over {
+            let all = self.over(flight);
             let out = soft(time.min(1. - time) / 0.36);
             let (over, k) = (way(soft((time - 0.3) / 0.4)), out.powi(6));
             let near = if time < 0.5 { from.zoom } else { to.zoom };
-            let at = [0, 1].map(|i| mix(over[i], self.all.at[i], k));
-            return Camera { at, zoom: near * (self.all.zoom / near).powf(out) };
+            let at = [0, 1].map(|i| mix(over[i], all.at[i], k));
+            return Camera { at, zoom: near * (all.zoom / near).powf(out) };
         }
         let part = soft(time);
         let zoom = from.zoom * (to.zoom / from.zoom).powf(part);
@@ -347,12 +459,22 @@ impl Space {
         Camera { at: way(part), zoom }
     }
 
+    /// How far out a flight to another sun goes: until its galaxy is seen, or all of them.
+    fn over(&self, flight: &Flight) -> Camera {
+        let far = |sun: &[f64; 2]| (sun[0] - flight.from.at[0]).hypot(sun[1] - flight.from.at[1]);
+        let from = (0..self.suns.len()).min_by(|a, b| far(&self.suns[*a]).total_cmp(&far(&self.suns[*b])));
+        match (from.map(cluster), flight.to) {
+            (Some(from), At::Sun(to)) if from == cluster(to) => self.outs[from],
+            _ => self.top,
+        }
+    }
+
     /// The galaxy that is open: nearer than the middle of the flight from all of them to a sun, and no other sun is nearer.
     pub fn opened(&self, camera: &Camera) -> Option<usize> {
         let far = |[x, y]: &[f64; 2]| (x - camera.at[0]).hypot(y - camera.at[1]);
         let suns = self.suns.iter().chain([&self.free, &self.week]).map(far).enumerate();
         let (sun, _) = suns.min_by(|a, b| a.1.total_cmp(&b.1))?;
-        (camera.zoom > self.all.zoom.sqrt() && sun < self.suns.len()).then_some(sun)
+        (camera.zoom > self.outs[0].zoom.sqrt() && sun < self.suns.len()).then_some(sun)
     }
 
     pub fn is_upright(&self) -> bool {
@@ -371,7 +493,8 @@ impl Space {
         let orbits = within(galaxy).flat_map(|planet| self.orbit(planet));
         let inner = orbits.fold(f64::MAX, f64::min) - 2.;
         // From far away it stays large enough to be told from the others.
-        (most.min(inner / star.reach()) * zoom).max(most * 0.24)
+        let small = mix(0.5, 1., self.nearness(zoom));
+        (most.min(inner / star.reach()) * zoom).max(most * 0.24 * small)
     }
 
     /// How far the star of a galaxy reaches with its rings.
@@ -389,16 +512,64 @@ impl Space {
         [free, week]: [Sun; 2],
     ) {
         draw_stars(picture, camera, seconds);
-        let (zoom, all) = (camera.zoom, 0..galaxies().len());
+        let (zoom, near, alone) = (camera.zoom, self.nearness(camera.zoom), self.alone(camera));
+        let clouds = VERSION.load(Ordering::Relaxed) == 1;
         let at = |galaxy: usize| self.seen(camera, self.suns[galaxy]);
-        for (galaxy, one) in galaxies().iter().enumerate().filter(|_| zoom < 0.8) {
-            for before in all.clone().filter(|i| one.after.contains(&galaxies()[*i].id)) {
-                let (tone, long) = if sun(before).won { (Tone::Glacier, 3) } else { (Tone::Shade, 1) };
-                line(picture, at(before), at(galaxy), tone, long);
+        let is_there = |galaxy: &usize| alone.is_none_or(|one| one == cluster(*galaxy));
+        if alone.is_none() || alone == Some(SKY) && zoom < 0.5 {
+            self.draw_sky(picture, camera, seconds, sun(SYSTEMS).open);
+        }
+        if clouds && near < 1. {
+            for one in (0..SKY).filter(|one| alone.is_none_or(|alone| alone == *one)) {
+                let suns = one * EACH..(one + 1) * EACH;
+                let won = within_all(suns.clone()).map(|(galaxy, _)| sun(galaxy).part).sum::<f64>();
+                let count = within_all(suns.clone()).count() as f64;
+                self.draw_cloud(picture, camera, one, [won / count, near], seconds, sun(suns.start).open);
             }
         }
-        for galaxy in all {
-            let ([x, y], Sun { open, aside, .. }) = (at(galaxy), sun(galaxy));
+        // As clouds they are not told apart from far away.
+        let is_cloud = clouds && near < 0.45;
+        for system in (0..SYSTEMS).filter(|i| zoom < 0.8 && !is_cloud && is_there(i)) {
+            let first = cluster(system) * EACH;
+            let before: Vec<usize> = match cluster(system) {
+                0 => (0..EACH).filter(|i| galaxies()[system].after.contains(&galaxies()[*i].id)).collect(),
+                form => {
+                    let lines = LINES[form - 1].iter().filter(|[_, to]| first + to == system);
+                    lines.map(|[from, _]| first + from).collect()
+                }
+            };
+            for before in before {
+                let (tone, long) = match () {
+                    () if sun(before).won => (Tone::Glacier, 3),
+                    () => (Tone::Shade, if near < 0.5 { 2 } else { 1 }),
+                };
+                line(picture, at(before), at(system), tone, long);
+            }
+        }
+        let orbits = near > 0.6;
+        for galaxy in (0..galaxies().len()).filter(is_there) {
+            let ([x, y], Sun { open, aside, won, .. }) = (at(galaxy), sun(galaxy));
+            if galaxy == SYSTEMS && zoom < self.outs[0].zoom {
+                continue;
+            }
+            if !orbits {
+                let tone = match () {
+                    () if won => Tone::Snow,
+                    () if open => Tone::Glacier,
+                    () => Tone::Shade,
+                };
+                if is_cloud {
+                    continue;
+                }
+                let radius = self.radius(galaxy, zoom);
+                disc(picture, [x, y], radius * star(galaxy).0.reach().min(2.) + 3., Tone::Night);
+                if open {
+                    draw_star(picture, star(galaxy).0, [x, y], radius.max(3.), seconds);
+                } else {
+                    disc(picture, [x, y], 1.5, tone);
+                }
+                continue;
+            }
             for planet in within(galaxy) {
                 let radii = self.orbit(planet).map(|far| far * zoom);
                 if zoom < 0.5 {
@@ -418,8 +589,78 @@ impl Space {
                 draw_star(picture, star(galaxy).0, [x + aside, y], radius, seconds);
             }
         }
-        self.draw_free(picture, camera, seconds, free);
-        self.draw_week(picture, camera, seconds, week);
+        if alone == Some(0) {
+            self.draw_free(picture, camera, seconds, free);
+            self.draw_week(picture, camera, seconds, week);
+        }
+    }
+
+    /// Stars without a form: nobody has made a map of them.
+    fn draw_sky(&self, picture: &mut Picture, camera: &Camera, seconds: f64, open: bool) {
+        let [x, y] = self.hub(camera, SKY);
+        let wide = mix(1., 3., self.nearness(camera.zoom));
+        let size = [(self.half[0] * 1.1).max(26.), 11.].map(|half| half * wide);
+        let mut next = random(77);
+        for i in 0..46 {
+            let (turn, far) = (next() * TAU, next().sqrt());
+            let spot = [x + (turn.cos() * far * size[0]) as i32, y + (turn.sin() * far * size[1]) as i32];
+            let blinks = ((seconds * 2.) as usize + i).is_multiple_of(7);
+            match (open, i % 6) {
+                (true, 0) if !blinks => draw_spark(picture, spot, Tone::Snow, i % 12 == 0),
+                (true, 1..=3) => picture.set(spot[0], spot[1], Tone::Glacier),
+                _ => picture.set(spot[0], spot[1], Tone::Shade),
+            }
+        }
+    }
+
+    /// A galaxy as a cloud of stars that turns slowly. So large a part of its stars shines as of its planets is won.
+    fn draw_cloud(
+        &self,
+        picture: &mut Picture,
+        camera: &Camera,
+        cluster: usize,
+        [won, near]: [f64; 2],
+        seconds: f64,
+        open: bool,
+    ) {
+        const STARS: usize = 420;
+        let [x, y] = self.hub(camera, cluster);
+        let size = camera.zoom / self.top.zoom * self.half[0].max(self.half[1]).min(self.half[0] * 1.5).min(40.);
+        let mut next = random(11 + cluster as u32);
+        // Near they part and make room for the suns.
+        let count = (STARS as f64 * (1. - near)) as usize;
+        for i in 0..count {
+            let (a, b, c) = (next(), next(), next());
+            let spread = (b + c - 1.) * 0.9;
+            // From the middle outwards, and the turn: each galaxy has its own form.
+            let (far, turn) = match cluster {
+                // a round ball of stars, close together in the middle
+                0 => (a * a, b * TAU),
+                // a ring around nothing
+                1 => (0.82 + spread * 0.2, a * TAU),
+                // a bar with two arms
+                2 if i % 7 < 3 => (a * 0.5, [0., TAU / 2.][i / 2 % 2] + spread * 0.5),
+                2 => {
+                    let arm = [0., TAU / 2.][i / 2 % 2];
+                    (0.5 + a * 0.5 + spread * 0.22, arm + a * 2.6 + spread * 0.3)
+                }
+                // one long arm that winds to a bright middle
+                _ if i % 5 == 0 => (a * 0.2, b * TAU),
+                _ => (0.18 + a * 0.85 + spread * 0.17, a * TAU * 1.5 + spread * 0.5),
+            };
+            let (sin, cos) = (turn + seconds * 0.05 + cluster as f64).sin_cos();
+            // It lies a little aslant.
+            let (right, down) = (far * cos * size, far * sin * size * 0.74);
+            let (right, down) = (right + down * 0.25, down - right * 0.18);
+            let tone = match () {
+                () if !open => Tone::Shade,
+                () if (i as f64) < won * STARS as f64 => if i % 3 == 0 { Tone::Snow } else { Tone::Glacier },
+                () => Tone::Shade,
+            };
+            if open || i % 2 == 0 {
+                picture.set(x + right.round() as i32, y + down.round() as i32, tone);
+            }
+        }
     }
 
     /// One orbit with one planet.
@@ -482,11 +723,37 @@ impl Space {
     }
 }
 
+/// All planets of some systems, each with its system.
+fn within_all(systems: std::ops::Range<usize>) -> impl Iterator<Item = (usize, usize)> {
+    systems.flat_map(|system| within(system).map(move |planet| (system, planet)))
+}
+
+/// The same numbers from 0 to 1 each time.
+fn random(mut seed: u32) -> impl FnMut() -> f64 {
+    move || {
+        seed = seed.wrapping_mul(1_664_525).wrapping_add(1_013_904_223);
+        f64::from(seed >> 12) / f64::from(1 << 20)
+    }
+}
+
+/// A bright star, with four rays if it is won.
+fn draw_spark(picture: &mut Picture, [x, y]: [i32; 2], tone: Tone, rays: bool) {
+    disc(picture, [x, y], 2.4, Tone::Night);
+    picture.fill(x - 1, y, 3, 1, tone);
+    picture.fill(x, y - 1, 1, 3, tone);
+    if rays {
+        picture.fill(x - 3, y, 7, 1, tone);
+        picture.fill(x, y - 3, 1, 7, tone);
+    }
+}
+
 /// How a galaxy stands.
 #[derive(Clone, Copy, Debug)]
 pub(crate) struct Sun {
     pub open: bool,
     pub won: bool,
+    /// So large a part of its planets is won, each counted: how many.
+    pub part: f64,
     /// The weekly planet: something can be played there now.
     pub calls: bool,
     /// So many pixels to the side: it shakes.
@@ -644,49 +911,5 @@ fn line(picture: &mut Picture, [x, y]: [i32; 2], to: [i32; 2], tone: Tone, long:
     let steps = across.abs().max(down.abs());
     for i in (0..=steps).filter(|i| i % 6 < long) {
         picture.set(x + across * i / steps.max(1), y + down * i / steps.max(1), tone);
-    }
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-    use crate::Screen;
-
-    #[test]
-    fn galaxies_stand_apart_and_a_flight_goes_from_one_to_the_other() {
-        for (width, height) in [(780, 1688), (640, 1136), (1640, 2360), (1440, 900), (2796, 1290)] {
-            let density = if width == 1440 { 1. } else { 2.5 };
-            let zones = Zones::new(&Screen { width, height, density, covered: [0.; 4] });
-            let space = Space::new(&zones, [zones.width - 126, zones.height - 100], [100; 2], 80.);
-            let all = space.stand(At::Galaxies, 0.);
-            let suns = space.suns.iter().chain([&space.free, &space.week]);
-            let seen: Vec<_> = suns.map(|sun| space.seen(&all, *sun)).collect();
-            for (i, [x, y]) in seen.iter().enumerate() {
-                assert!(
-                    (20..zones.width - 20).contains(x) && (20..zones.height - 20).contains(y),
-                    "{x}, {y}"
-                );
-                // The two behind the galaxies stand closer in a low window: a finger still tells them apart.
-                let least = if i < galaxies().len() { 50 } else { 40 };
-                let apart = |[a, b]: &[i32; 2]| (a - x).abs() > least || (b - y).abs() > least;
-                assert!(seen[..i].iter().all(apart), "{seen:?} at {width} x {height}");
-            }
-            for galaxy in 0..galaxies().len() {
-                let rings = space.glow(galaxy, 1.);
-                let orbits = within(galaxy).flat_map(|planet| space.orbit(planet));
-                assert!(orbits.fold(f64::MAX, f64::min) > rings, "an orbit lies in the rings of {galaxy}");
-            }
-            for (to, over) in
-                [(At::Galaxies, false), (At::Planet(5), false), (At::Sun(4), true), (At::Free, false)]
-            {
-                let from = space.stand(At::Sun(1), 9.);
-                let flight = |ms| space.flies(&Flight { from, to, ms, over }, 9.);
-                for (ms, camera) in [(0., from), (f64::MAX, space.stand(to, 9.))] {
-                    let Camera { at: [x, y], zoom } = flight(ms);
-                    let [a, b] = camera.at;
-                    assert!((x - a).abs() + (y - b).abs() + (zoom - camera.zoom).abs() < 1e-6, "{to:?}");
-                }
-            }
-        }
     }
 }

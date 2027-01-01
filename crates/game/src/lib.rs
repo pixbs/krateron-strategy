@@ -41,6 +41,7 @@ pub use scenes::scenes;
 pub use score::Score;
 pub use screen::Screen;
 pub use sound::Sound;
+pub use space::show_version;
 pub use story::name;
 pub use words::proof::{Proof, prove};
 pub use words::{about, languages, speak, speak_long, speak_only};
@@ -220,6 +221,14 @@ impl Game {
 
     /// One screen in one state, as `cargo x look` and `?scene=` show it.
     pub fn scene(name: &str) -> Option<Self> {
+        // A screen of the sketch: `sketch-three-all`, `sketch-b-three-all`.
+        if let Some(name) = name.strip_prefix("sketch-") {
+            let (version, name) = name.strip_prefix("b-").map_or((0, name), |name| (1, name));
+            space::show_version(version);
+            let (state, place) = name.split_once('-')?;
+            let place = map::sketched_at(state, place);
+            return Some(Self { is_scene: true, ..Self::at(Shared::new(None), place, false) });
+        }
         Some(Self { is_scene: true, ..Self::at(Shared::new(None), scenes::open(name)?, true) })
     }
 

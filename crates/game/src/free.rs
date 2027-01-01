@@ -4,7 +4,7 @@
 use kit::key::{ALONE, Form, Key as Cap, State, Touch};
 use kit::plate::Told;
 use kit::{Picture, Tone, motion, text};
-use planet::build::world::{Look, Looks, Race};
+use planet::build::world::{Dress, Look, Looks, Race};
 use planet::{Frame as Space, Home};
 use rules::{FREE, Free, Level, Random, State as Board, planets};
 
@@ -75,6 +75,14 @@ pub(crate) fn scenery(level: &Level) -> Scenery {
     let mut looks = Looks::default();
     for (side, word) in &level.races {
         looks[*side as usize] = Race::named(word).expect("a test reads the races of all planets").into();
+    }
+    if let Some(more) = level.more {
+        for (rival, [units, buildings]) in level.rivals.iter().zip(more.looks) {
+            let (race, units) = (Race::named(buildings), Dress::named(units));
+            let (buildings, units) = (race.expect("a race"), units.expect("its units"));
+            looks[rival.side as usize] = Look { buildings, units };
+        }
+        return Scenery { looks, home: Home::named(more.ground).expect("a home") };
     }
     if level.id >= FREE {
         let mut left: Vec<Race> = Race::ALL[1..].iter().map(|(_, race)| *race).collect();

@@ -42,6 +42,7 @@ const COMES: f64 = -40.;
 enum Item {
     Guide,
     Free,
+    Week,
     Play,
 }
 
@@ -126,10 +127,14 @@ impl Title {
             return Vec::new();
         }
         let key = |sign, word| Cap { sign, word, room: ALONE, ms: self.sky * 1000., ..Cap::default() };
-        let mut keys = vec![(Item::Guide, key("guide", word!("key.guide")))];
-        if self.free {
-            keys.push((Item::Free, key("free", word!("key.free"))));
-        }
+        // The guide stands in every pause too: it makes room for the weekly planet.
+        let mut keys = match self.free {
+            true => {
+                let week = Cap { room: 44, ..key("week", word!("week.name")) };
+                vec![(Item::Free, key("free", word!("key.free"))), (Item::Week, week)]
+            }
+            false => vec![(Item::Guide, key("guide", word!("key.guide")))],
+        };
         keys.push((Item::Play, Cap { form: Form::Star, state: State::Next, ..key("", word!("key.play")) }));
         let main = places(zones, Main::Outside(keys.len() as i32), Row::None, &Told::default()).main;
         keys.into_iter().zip(main).map(|((item, key), place)| (item, key, place)).collect()
@@ -146,6 +151,7 @@ impl Title {
         match item {
             Item::Guide => self.go = Some(Go::Guide(None)),
             Item::Free => self.go = Some(Go::Free),
+            Item::Week => self.go = Some(Go::Week),
             Item::Play => self.leaves = Some(0.),
         }
     }
