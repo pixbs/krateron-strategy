@@ -401,8 +401,11 @@ impl Setup {
         let count = self.party().rivals() + 1;
         let adds = usize::from(self.can_add() && self.version != Version::Machine);
         // What the keys leave.
-        let (top, right, down) =
-            if upright { (zones.top + 8, width, low - 170) } else { (8, width - 130, low - 6) };
+        let (top, right, down) = match () {
+            () if self.aside(zones) => (zones.top + 8, width - 60, low - 98),
+            () if upright => (zones.top + 8, width, low - 170),
+            () => (8, width - 130, low - 6),
+        };
         let mut plan = Plan {
             planet: [0; 3],
             name: [right / 2, top],
@@ -454,15 +457,15 @@ impl Setup {
                 let below = floor - plan.figure[1] - 10;
                 let space = below - top - 26;
                 // The next planet, and the ring behind it.
-                let size = (space * 11 / 20).min(right * 11 / 20);
+                let size = (space * 21 / 50).min(right * 2 / 5);
                 let ring = f64::from(space - size / 2 - size / 7) / 2.;
                 plan.planet = [right / 2 - size / 2, below - size, size];
-                let wide = (f64::from(right) / 2. - f64::from(size) * 0.22).min(ring * 3.2);
+                let wide = (f64::from(right) / 2. - f64::from(size) * 0.38).min(ring * 3.2);
                 plan.reach = [wide, ring.min(wide * 0.8)];
                 plan.sun = [right / 2, below - size / 2 - plan.reach[1] as i32];
             }
             Version::Machine => {
-                let side = right - 56 - if upright { 8 } else { 0 };
+                let side = right - 56 - if upright && !self.aside(zones) { 8 } else { 0 };
                 plan.figure =
                     if side / 4 >= MIDDLE[0] + 2 && down - top > 420 { MIDDLE } else { SMALL };
                 let people = plan.figure[1] + 22;
@@ -478,7 +481,11 @@ impl Setup {
                 plan.name = [8 + side / 2, above - 24];
                 plan.planet = square(8 + side / 2, above + 10, above + sky - 6, side);
                 let floor = above + sky + 6 + people - 14;
-                plan.seats = (0..count as i32).map(|i| [8 + (2 * i + 1) * side / 8, floor]).collect();
+                // The own column is narrower: its word is short.
+                let own = side / 5;
+                let step = (side - own) / 3;
+                plan.seats = vec![[8 + own / 2, floor]];
+                plan.seats.extend((0..count as i32 - 1).map(|i| [8 + own + step * i + step / 2, floor]));
             }
         }
         plan
@@ -560,7 +567,9 @@ impl Setup {
         let count = row.len() as i32;
         let low = zones.height - (zones.bottom - 20).max(0);
         for (i, (item, face)) in (0..).zip(row) {
-            let place = if zones.upright {
+            let place = if self.aside(zones) {
+                [zones.width - 60, zones.top + 8 + 60 * i, 54, 46 + BELOW]
+            } else if zones.upright {
                 let step = ((zones.width - 14) / count).min(64);
                 let x = zones.width / 2 + (2 * i - count + 1) * step / 2;
                 [x - step / 2 + 1, low - 163, step - 2, 46 + BELOW]
@@ -574,6 +583,11 @@ impl Setup {
             keys.push((Item::Pull, cap("again", "Pull"), [x, y + self.lever as i32, wide, 38 + BELOW]));
         }
         keys
+    }
+
+    /// Low and upright the ring and the machine have the keys of the row at their right.
+    fn aside(&self, zones: &Zones) -> bool {
+        zones.low() && self.version != Version::Table
     }
 
     fn land_at(&self) -> usize {
@@ -911,6 +925,12 @@ impl Setup {
         is_new
     }
 
+    /// The colour of the seat that is open.
+    fn side(&self) -> Tone {
+        let Page::Chair(seat) = self.page else { return Tone::Red };
+        Tone::side(sides(self.party().free.rivals)[seat] as u8)
+    }
+
     fn house(&self, race: Race) -> Option<&Picture> {
         self.houses.iter().find(|(one, _)| *one == race).map(|(_, house)| house)
     }
@@ -924,8 +944,10 @@ impl Setup {
         let is_open = self.page == Page::Chair(seat);
         let Seat { sharp, look, since, .. } = party.seats[seat];
         if sharp.is_none() {
+            // An empty chair: its back, and its seat.
             let radius = own_high(plan.figure) / 2 - 2;
-            looks_out(picture, [x, floor - radius - 3], radius, self.house(look.buildings), side);
+            shape::hexagon(picture, [x, floor - radius - 3], radius, [side; 2]);
+            shape::hexagon(picture, [x, floor - radius - 3], radius - 3, [Tone::Shade, Tone::Night]);
         }
         stool(picture, [x, floor], wide * 2 / 5, if is_open { Tone::Snow } else { side }, side);
         if let Some(sharp) = sharp.filter(|_| figure) {
@@ -972,11 +994,13 @@ impl Setup {
                 }
                 Face::Troop(units) => {
                     let troop = self.troops.iter().find(|(one, _)| *one == units).map(|(_, troop)| troop);
-                    looks_out(picture, [x, y + radius], radius - less, troop, border);
+                    let troop = troop.map(|troop| tinted(troop, self.side()));
+                    looks_out(picture, [x, y + radius], radius - less, troop.as_ref(), border);
                     edged(picture, word!("store.units"), [x, y + 2 * radius + 3], false);
                 }
                 Face::House(race) => {
-                    looks_out(picture, [x, y + radius], radius - less, self.house(race), border);
+                    let house = self.house(race).map(|house| tinted(house, self.side()));
+                    looks_out(picture, [x, y + radius], radius - less, house.as_ref(), border);
                     edged(picture, word!("store.buildings"), [x, y + 2 * radius + 3], false);
                 }
             }
@@ -1188,6 +1212,13 @@ fn now(ms: f64, sharp: u32, stirred: bool, still: bool) -> Now {
 fn reel(part: f64, last: i32) -> (i32, f64) {
     let way = (1. - (1. - part.clamp(0., 1.)).powf(2.2)) * f64::from(last);
     (way.floor() as i32, way.fract())
+}
+
+/// A picture of red in the colour of another side.
+fn tinted(picture: &Picture, side: Tone) -> Picture {
+    let mut tinted = picture.clone();
+    tinted.tones.iter_mut().filter(|tone| **tone == Tone::Red).for_each(|tone| *tone = side);
+    tinted
 }
 
 /// A hexagon that lies flat, with its edge below.

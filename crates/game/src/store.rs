@@ -323,6 +323,11 @@ struct Scenery {
 impl Scenery {
     /// `alone`: nothing stands there but the base.
     fn new(look: Look, home: Home, alone: bool) -> Self {
+        Self::with(look, home, alone, false)
+    }
+
+    /// `one`: nothing but one unit.
+    fn with(look: Look, home: Home, alone: bool, one: bool) -> Self {
         let level = find(&[], GROUND).expect("a planet of the map");
         let tiles = sphere(level.first.n);
         let mut stands: Vec<Stand> = (0..tiles.len()).map(|id| stand(&level.first, id)).collect();
@@ -341,8 +346,11 @@ impl Scenery {
         let built = [Kind::Drill, Kind::Tower { high: false }, Kind::Panels];
         let kinds = built.into_iter().map(|kind| (kind, 0)).chain([1, 3, 2].map(|rank| (Kind::Empty, rank)));
         for (id, (kind, rank)) in ring.iter().zip(kinds) {
-            let unit = (rank > 0 && !alone).then_some(Unit { rank, pose: Pose::Ready });
-            stands[*id] = Stand { kind: if alone { Kind::Empty } else { kind }, side: 1, unit };
+            let unit = (rank > 0 && !alone && (rank == 1 || !one)).then_some(Unit { rank, pose: Pose::Ready });
+            stands[*id] = Stand { kind: if alone || one { Kind::Empty } else { kind }, side: 1, unit };
+        }
+        if one {
+            stands[base].kind = Kind::Empty;
         }
         let up = tiles[base].ground.up;
         let at = [up[0].atan2(up[2]).to_degrees(), up[1].asin().to_degrees()];
@@ -419,8 +427,8 @@ pub(crate) fn house(race: Race) -> Picture {
 /// A unit of these people, cut out the same way.
 pub(crate) fn troop(units: Dress) -> Picture {
     let look = Look { units, ..Look::default() };
-    let mut scenery = Scenery::new(look, Home::Ice, false);
-    let whole = scenery.paint([5., -30., 1.2], [320; 2], None);
+    let mut scenery = Scenery::with(look, Home::Ice, false, true);
+    let whole = scenery.paint([5., -30., 0.9], [320; 2], None);
     let [x, y] = scenery.globe.at(scenery.units[0], 0.).unwrap_or([160; 2]);
     let [width, height] = HOUSE;
     let mut cut = Picture::new(width as usize, height as usize, Tone::Snow);

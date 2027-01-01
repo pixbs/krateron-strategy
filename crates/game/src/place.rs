@@ -15,7 +15,7 @@ use crate::save::Save;
 use crate::week::{self, Tried};
 use crate::words::word;
 use crate::{
-    Control, Input, Output, Player, Screen, Service, anew, free, guide, languages, map, play, settings,
+    Control, Input, Output, Player, Screen, Service, anew, guide, languages, map, play, settings,
     store, table, title,
 };
 
