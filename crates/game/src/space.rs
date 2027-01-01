@@ -308,7 +308,7 @@ impl Space {
         let half = if self.upright {
             [((width - 84.) / 2.).min(100.), (height - 86.) / 2.]
         } else {
-            [((width - 100.) / 2.).min(170.), ((height - 80.) / 2.).min(92.)]
+            [((width - 100.) / 2.).min(195.), ((height - 80.) / 2.).min(92.)]
         };
         // Its name stands below it, in two rows.
         let under = 34.;
