@@ -465,7 +465,7 @@ impl Setup {
                 plan.sun = [right / 2, below - size / 2 - plan.reach[1] as i32];
             }
             Version::Machine => {
-                let side = right - 56 - if upright && !self.aside(zones) { 8 } else { 0 };
+                let side = right - if self.aside(zones) { 50 } else { 56 + if upright { 8 } else { 0 } };
                 plan.figure =
                     if side / 4 >= MIDDLE[0] + 2 && down - top > 420 { MIDDLE } else { SMALL };
                 let people = plan.figure[1] + 22;
@@ -477,12 +477,12 @@ impl Setup {
                     [8, above + sky + 6, side, people],
                     [8, above + sky + people + 12, side, 20],
                 ];
-                plan.lever = [side + 16, above, 44, all];
+                plan.lever = [side + if self.aside(zones) { 10 } else { 16 }, above, 44, all];
                 plan.name = [8 + side / 2, above - 24];
                 plan.planet = square(8 + side / 2, above + 10, above + sky - 6, side);
                 let floor = above + sky + 6 + people - 14;
                 // The own column is narrower: its word is short.
-                let own = side / 5;
+                let own = side / 6;
                 let step = (side - own) / 3;
                 plan.seats = vec![[8 + own / 2, floor]];
                 plan.seats.extend((0..count as i32 - 1).map(|i| [8 + own + step * i + step / 2, floor]));

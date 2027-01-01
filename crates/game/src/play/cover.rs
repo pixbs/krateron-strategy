@@ -9,6 +9,7 @@ use super::hud::Zones;
 use super::line;
 use super::sheet::Sheet;
 use crate::free::HERE;
+use crate::match_::called;
 use crate::space::draw_stars;
 use crate::{Input, Key, ball};
 
@@ -55,7 +56,7 @@ impl Cover {
     pub fn draw(&mut self, picture: &mut Picture, zones: &Zones, seconds: f64) {
         self.time += seconds;
         draw_stars(picture, &HERE, self.time);
-        let words = format!("{}, it is your turn.", line::side(self.side).text);
+        let words = format!("{}, it is your turn.", line::side(called(self.side)).text);
         let sheet = Sheet::new(zones, &words);
         let radius = (zones.width.min(sheet.top) * 2 / 5).min(150);
         let middle = zones.width / 2;
