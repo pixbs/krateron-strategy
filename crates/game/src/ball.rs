@@ -25,12 +25,17 @@ impl Ball {
     /// `view`: right, up and the middle of what is seen, as from `Stage::view` or [`opens`]. `radius`: pixels from
     /// the middle to the edge. The night side and the line of the air lie up to 4 pixels outside.
     pub fn spots(&self, state: &State, view: [Vec3; 3], radius: i32) -> Vec<Spot> {
+        self.rim(state, view, radius, radius + 4)
+    }
+
+    /// The same down to this row, for one so large that only its upper rim is seen.
+    pub fn rim(&self, state: &State, view: [Vec3; 3], radius: i32, low: i32) -> Vec<Spot> {
         let [right, up, middle] = view.map(point);
         let size = f64::from(radius) + 0.5;
         let core = self.tiles[0].room / self.tiles[0].ground.radius * 0.6;
         let mut near = tile_at(&self.tiles, middle, None);
-        let mut spots = around(radius, true);
-        for (x, y) in disc(radius) {
+        let mut spots = around(radius, true, low);
+        for (x, y) in disc(radius).take_while(|(_, y)| *y <= low) {
             let (a, b) = (f64::from(x) / size, f64::from(-y) / size);
             let c = (1. - a * a - b * b).max(0.).sqrt();
             let to: Point3 = std::array::from_fn(|i| right[i] * a + up[i] * b + middle[i] * c);
@@ -73,7 +78,7 @@ pub(crate) fn closed(radius: i32) -> Vec<Spot> {
     let size = f64::from(radius) + 0.5;
     let night = |x: i32, y: i32| sun(f64::from(x) / size, f64::from(-y) / size) < -0.42;
     let ball = disc(radius).map(|(x, y)| (x, y, if night(x, y) { Tone::Night } else { Tone::Shade }));
-    around(radius, false).into_iter().chain(ball).collect()
+    around(radius, false, radius + 4).into_iter().chain(ball).collect()
 }
 
 pub(crate) fn draw(picture: &mut Picture, spots: &[Spot], [x, y]: [i32; 2]) {
@@ -131,10 +136,10 @@ pub(crate) fn opens(state: &State, ball: &Ball) -> [Vec3; 3] {
 }
 
 /// The night side of the rim, and the line of the air on the other.
-fn around(radius: i32, air: bool) -> Vec<Spot> {
+fn around(radius: i32, air: bool, low: i32) -> Vec<Spot> {
     let size = f64::from(radius) + 0.5;
     let reach = radius + 4;
-    let all = (-reach..=reach).flat_map(|y| (-reach..=reach).map(move |x| (x, y)));
+    let all = (-reach..=reach.min(low)).flat_map(|y| (-reach..=reach).map(move |x| (x, y)));
     let tone = |(x, y): (i32, i32)| {
         let (a, b) = (f64::from(x) / size, f64::from(-y) / size);
         let away = a.hypot(b) * size - size;

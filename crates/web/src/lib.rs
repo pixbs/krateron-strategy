@@ -101,6 +101,12 @@ pub extern "C" fn start_scene() -> bool {
     true
 }
 
+/// Another version of the skills: `Game::sketch`.
+#[unsafe(no_mangle)]
+pub extern "C" fn sketch(look: usize) {
+    with(|shell| shell.game.sketch(look));
+}
+
 #[unsafe(no_mangle)]
 pub extern "C" fn screen(
     width: u32,

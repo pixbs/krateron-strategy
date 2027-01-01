@@ -223,6 +223,12 @@ impl Game {
         Some(Self { is_scene: true, ..Self::at(Shared::new(None), scenes::open(name)?, true) })
     }
 
+    /// Another version of the skills: 0 sky, 1 organ, 2 hive. Their screen opens.
+    pub fn sketch(&mut self, look: usize) {
+        play::skills::sketch(look);
+        self.shared.stale = true;
+    }
+
     /// A match of this level from its start, whether or not the game leads to it.
     pub fn level(level: &Level, hard: bool) -> Self {
         let mut shared = Shared::new(None);

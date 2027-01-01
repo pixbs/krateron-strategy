@@ -365,7 +365,7 @@ impl View<'_> {
         let mut row: Vec<Stand> = useful.units.iter().map(rank).collect();
         row.extend(useful.bases.iter().map(base));
         row.extend(useful.land.iter().map(land));
-        let skills = skills::cheapest(self.game).is_some();
+        let skills = !skills::found(self.game).is_empty();
         let most = most - usize::from(skills);
         // The way to the lesson is there, also where nothing else calls for it.
         if let Some(Press::Go(at)) = self.leads[0] {

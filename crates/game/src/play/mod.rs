@@ -251,7 +251,7 @@ impl Play {
         self.fled = fled(command, &events);
         let mut sounds = self.ear.hear(&events);
         if matches!(command, Command::Learn(..)) {
-            sounds.push(Sound::Build);
+            sounds.clear();
         }
         // The first price that climbs is told, once in a save.
         let heard = &mut shared.save.heard;
@@ -342,7 +342,7 @@ impl Play {
         self.hand = Hand::default();
         self.line = Line::default();
         self.hud = Hud::default();
-        self.tree = Tree::default();
+        self.tree.close();
         self.moving = None;
         self.focus = None;
         self.changed = true;
@@ -986,7 +986,13 @@ impl Place for Play {
             }
         }
         if !paused {
+            if !self.talk.speaks() && self.moving.is_none() && !watches && skills::asked() && !self.tree.is_open() {
+                self.tree.open(game);
+                self.hand = Hand::default();
+                self.changed = true;
+            }
             fresh |= self.tree.step(game, &zones, seconds, still);
+            shared.output.sounds.append(&mut self.tree.sounds);
         }
         let view = self.view(game);
         if !paused {
