@@ -6,7 +6,7 @@ import { show } from './controls.js'
 
 const canvas = document.getElementById('picture'), brush = canvas.getContext('2d', { alpha: false })
 const options = new URLSearchParams(location.search), KEEP = 'krateron'
-const { instance } = await WebAssembly.instantiateStreaming(fetch('krateron.wasm'))
+const { instance } = await WebAssembly.instantiate(await (await fetch('krateron.wasm')).arrayBuffer())
 const game = instance.exports
 
 const read = (at) => new TextDecoder().decode(new Uint8Array(game.memory.buffer, at, game.text_length()))
@@ -25,21 +25,22 @@ function speak() {
 }
 /** The page tells which language the game speaks now. */
 function tell() {
-  const [language, name, text] = read(game.about()).split('\n')
+  const [language, name] = read(game.about()).split('\n')
   document.documentElement.lang = language
-  document.title = canvas.ariaLabel = name
-  document.querySelector('meta[name=description]').content = text
+  canvas.ariaLabel = name
 }
 speak()
 
-write(options.get('scene') ?? '')
-const scene = options.has('scene') && game.start_scene()
-if (!scene) { write(kept()); game.start() }
+// The sketch: nothing is kept.
+const LOOKS = ['sky', 'organ', 'hive'], MOMENTS = ['start', 'middle', 'all'], BAR = 44
+const scene = true, chosen = { looks: 0, moments: 0 }
+const begin = (name) => { write(name); game.start_scene() }
+begin('sky-start')
 tell()
 
 function measure() {
   const box = getComputedStyle(document.body), side = (name) => parseFloat(box.getPropertyValue(`padding-${name}`)) || 0
-  game.screen(Math.round(innerWidth * devicePixelRatio), Math.round(innerHeight * devicePixelRatio), devicePixelRatio, side('top'), side('right'), side('bottom'), side('left'))
+  game.screen(Math.round(innerWidth * devicePixelRatio), Math.round((innerHeight - BAR) * devicePixelRatio), devicePixelRatio, side('top'), side('right'), side('bottom'), side('left'))
   wake()
 }
 
@@ -119,3 +120,26 @@ addEventListener('resize', measure)
 slow()
 measure()
 canvas.focus()
+
+function mark() {
+  for (const [id, at] of Object.entries(chosen)) [...document.getElementById(id).children].forEach((button, i) => { button.ariaPressed = i === at })
+}
+for (const id of ['looks', 'moments']) {
+  document.getElementById(id).addEventListener('click', (event) => {
+    const at = [...event.currentTarget.children].indexOf(event.target)
+    if (at < 0) return
+    chosen[id] = at
+    if (id === 'looks') game.sketch(at)
+    else {
+      // Only the screen of the skills knows this name.
+      const open = read(game.controls()).includes('Salvage')
+      begin(`${open ? LOOKS[chosen.looks] : 'turn'}-${MOMENTS[at]}`)
+      slow()
+      measure()
+    }
+    mark()
+    canvas.focus()
+    wake()
+  })
+}
+mark()

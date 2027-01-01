@@ -2,42 +2,35 @@
 <html lang="en">
   <head>
     <meta charset="utf-8">
-    <title>Krateron</title>
+    <title>Krateron: three skill screens</title>
+    <meta name="claude:search" content="A playable sketch of the strategy game Krateron, in pixel art. Three versions of its skill tree: a sky of constellations around a planet, an organ of basalt columns, and a hive of hexagons. One learns skills for ore in a running match and switches between the versions.">
     <meta name="description" content="Turn-based strategy on a small planet of ice and basalt.">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="theme-color" content="#5f98a8">
-    <link rel="manifest" href="manifest.webmanifest">
     <link rel="icon" href="icon.png">
     <link rel="apple-touch-icon" href="icon.png">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="Krateron">
-    <meta property="og:description" content="Turn-based strategy on a small planet of ice and basalt.">
-    <meta property="og:image" content="share.png">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
-    <meta name="twitter:card" content="summary_large_image">
     <style>
       html, body { height: 100%; margin: 0; overflow: hidden; overscroll-behavior: none; background: #5f98a8; }
       body { padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); box-sizing: border-box; }
-      canvas { position: fixed; top: 0; left: 0; display: block; image-rendering: pixelated; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; outline: none; }
+      canvas { position: fixed; top: 44px; left: 0; display: block; image-rendering: pixelated; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; outline: none; }
       /* Until the first picture the canvas would be a black box. */
       html:not([data-ready]) canvas { visibility: hidden; }
       /* The game's controls once more as real buttons, unseen: for screen readers and the keyboard. */
+      #controls { position: fixed; top: 44px; left: 0; transform: translateZ(0); }
+      nav { position: fixed; top: 0; left: 0; right: 0; height: 44px; display: flex; justify-content: center; gap: 20px; background: #211f50; }
+      nav div { display: flex; }
+      nav button { font: 600 14px system-ui, sans-serif; min-width: 44px; padding: 0 9px; border: 0; color: #8fbac4; background: none; cursor: pointer; }
+      nav button[aria-pressed=true] { color: #0c0a1e; background: #eff9f7; }
+      nav button:focus-visible { outline: 2px solid #eff9f7; outline-offset: -4px; }
       #controls button { position: fixed; margin: 0; padding: 0; border: 0; opacity: 0; pointer-events: none; }
     </style>
   </head>
   <body>
+    <nav><div id="looks"><button>Sky</button><button>Organ</button><button>Hive</button></div><div id="moments"><button>Start</button><button>Middle</button><button>All</button></div></nav>
     <canvas id="picture" tabindex="0" role="application" aria-label="Krateron"></canvas>
     <div id="controls"></div>
     <script type="module" src="shell.js"></script>
-    <script>
-      // A start without a net: the build is kept. On this machine only with `?offline`, so that nobody
-      // looks at an old build. A preview has no sw.js at all.
-      if (!['localhost', '127.0.0.1'].includes(location.hostname) || location.search === '?offline') {
-        navigator.serviceWorker?.register('sw.js').catch(() => {})
-      }
-    </script>
   </body>
 </html>

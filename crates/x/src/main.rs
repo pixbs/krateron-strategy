@@ -57,6 +57,7 @@ fn main() -> ExitCode {
             "towers_on_free_planets",
         ]),
         ["look", scene, ref rest @ ..] => look(scene, rest),
+        ["moment", scene, size, control] => moment(scene, size, control),
         ["words"] => {
             languages().for_each(|language| println!("{language}: {}", state(&game::prove(language))));
             Ok(())
@@ -185,6 +186,27 @@ fn look(scene: &str, rest: &[&str]) -> Outcome {
         println!(".look/{scene}-{ending}.png");
     }
     Ok(())
+}
+
+/// A control is pressed, and a picture every 0.17 seconds after it.
+fn moment(scene: &str, size: &str, control: &str) -> Outcome {
+    let mut game = Game::scene(scene).ok_or("no such scene")?;
+    game.input(Input::Screen(screen(size)?));
+    (0..20).for_each(|_| drop(game.frame(0.05)));
+    game.input(Input::Control(control.parse().map_err(|_| "a number")?));
+    let mut all: Option<kit::Picture> = None;
+    for at in 0..10 {
+        let one = game.picture().clone();
+        let mut wide = all.unwrap_or_else(|| kit::Picture::new(one.width * 5, one.height * 2, kit::Tone::Night));
+        for (i, tone) in one.tones.iter().enumerate() {
+            let (x, y) = (i % one.width + at % 5 * one.width, i / one.width + at / 5 * one.height);
+            wide.set(x as i32, y as i32, *tone);
+        }
+        all = Some(wide);
+        (0..10).for_each(|_| drop(game.frame(0.017)));
+    }
+    let file = root().join(format!(".look/moment-{scene}-{size}.png"));
+    fs::write(file, png::write(&all.expect("ten pictures"), 1)).map_err(|why| why.to_string())
 }
 
 /// A scene that stands still, on this screen, as the bytes of a file.

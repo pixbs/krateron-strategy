@@ -433,6 +433,8 @@ struct Moment {
     /// What was seen before, and the ore.
     was: [State; ALL],
     ore: (i32, i32),
+    /// The next one is dearer at once: the plate keeps what was paid.
+    price: i32,
 }
 
 /// The finger that is down.
@@ -746,18 +748,18 @@ impl Tree {
         match self.own.state(game, id) {
             State::Learnt => Touched::Held,
             State::Open => {
-                let was = self.own.states(game);
+                let (was, price) = (self.own.states(game), Own::price(game, id));
                 self.sounds.push(Sound::Claim(4));
                 self.moves = true;
                 match NODES[id].skill() {
                     Some(skill) => {
-                        let ore = (ore, ore - Own::price(game, id));
-                        self.moment = Some(Moment { id, ms: 0.0, was, ore });
+                        let ore = (ore, ore - price);
+                        self.moment = Some(Moment { id, ms: 0.0, was, ore, price });
                         Touched::Learn(Command::Learn(base, skill))
                     }
                     None => {
                         self.own.learnt[id] = true;
-                        self.moment = Some(Moment { id, ms: 0.0, was, ore: (ore, ore) });
+                        self.moment = Some(Moment { id, ms: 0.0, was, ore: (ore, ore), price });
                         Touched::Held
                     }
                 }
@@ -850,7 +852,19 @@ impl Tree {
             draw_stars(picture, &Camera { at: [0.0; 2], zoom: 1.0 }, ms / 1000.0);
         }
         if let Some((_, spots)) = &self.ball {
-            ball::draw(picture, spots, layout.ground.at);
+            // One so large goes down behind the plate in stripes.
+            let [_, top, ..] = plan.field;
+            let sinks = top + plan.field[3] - layout.ground.at[1];
+            let is_there = |row: i32| {
+                let (band, line) = ((row - sinks).div_euclid(6), (row - sinks).rem_euclid(6));
+                band < 0 || line < 5 - band
+            };
+            if look() == 1 && plan.upright {
+                let spots: Vec<_> = spots.iter().copied().filter(|(_, row, _)| is_there(*row)).collect();
+                ball::draw(picture, &spots, layout.ground.at);
+            } else {
+                ball::draw(picture, spots, layout.ground.at);
+            }
         }
         match look() {
             0 => self.draw_ways(picture, &layout, &states),
@@ -871,7 +885,8 @@ impl Tree {
             draw_falling(picture, self.target(&layout, moment.id), moment.ms);
         }
         self.draw_head(picture, game, zones, &plan);
-        draw_plate(picture, game, &plan, hand, states[hand]);
+        let price = self.moment.as_ref().map_or_else(|| Own::price(game, hand), |moment| moment.price);
+        draw_plate(picture, game, &plan, hand, (states[hand], price));
         if let Some((_, shown)) = &self.shown {
             shown.draw(picture);
         }
@@ -950,15 +965,20 @@ impl Tree {
         let radius = layout.spots[0].radius;
         let Some(([x, y], free)) = layout.cells.split_last() else { return };
         for cell in free {
-            for corner in 0..6 {
-                let (sin, cos) = (f64::from(corner) * std::f64::consts::FRAC_PI_3).sin_cos();
-                let far = f64::from(radius);
-                picture.fill(cell[0] + (sin * far) as i32, cell[1] - (cos * far) as i32, 2, 2, Tone::Shade);
+            let mut dots = Picture::new(2 * radius as usize, 2 * radius as usize, Tone::Snow);
+            ring(&mut dots, [radius; 2], radius, Tone::Shade);
+            for (at, _) in dots.tones.iter().enumerate().filter(|(_, tone)| **tone == Tone::Shade) {
+                let [x, y] = [at as i32 % (2 * radius) - radius, at as i32 / (2 * radius) - radius];
+                if (x + 2 * y).rem_euclid(5) == 0 {
+                    picture.set(cell[0] + x, cell[1] + y, Tone::Shade);
+                }
             }
         }
-        let sign = sprite(Sheet::SignsBig, "ore");
-        sign.draw(picture, x - sign.width / 2, y - sign.height / 2 - 6, Paint::default());
-        text::centred(picture, &self.ore(game).to_string(), *x, y + 9, false, Tone::Snow);
+        let big = radius > 21;
+        let sign = sprite(if big { Sheet::SignsBig } else { Sheet::Signs }, "ore");
+        let up = sign.height / 2 + if big { 6 } else { 5 };
+        sign.draw(picture, x - sign.width / 2, y - up, Paint::default());
+        text::centred(picture, &self.ore(game).to_string(), *x, y + if big { 9 } else { 3 }, false, Tone::Snow);
     }
 
     /// Hive: the doors between the cells of a chain. Light goes through them.
@@ -975,13 +995,11 @@ impl Tree {
                 _ => (1.0, Tone::Shade),
             };
             let middle = [(x + u) / 2.0, (y + v) / 2.0];
-            for along in -8..=8 {
-                for aside in -16..=16 {
-                    let (along, aside) = (f64::from(along) / 2.0, f64::from(aside) / 2.0);
-                    if aside.abs() <= half {
-                        let at = [middle[0] + right * along - down * aside, middle[1] + down * along + right * aside];
-                        picture.set(at[0].round() as i32, at[1].round() as i32, tone);
-                    }
+            for (right_of, below) in (-12..=12).flat_map(|y| (-12..=12).map(move |x| (x, y))) {
+                let at = [middle[0].floor() + f64::from(right_of), middle[1].floor() + f64::from(below)];
+                let [a, b] = [at[0] + 0.5 - middle[0], at[1] + 0.5 - middle[1]];
+                if (a * right + b * down).abs() <= 2.6 && (b * right - a * down).abs() <= half {
+                    picture.set(at[0] as i32, at[1] as i32, tone);
                 }
             }
         }
@@ -1004,7 +1022,8 @@ impl Tree {
         };
         let [x, y] = spot.at;
         let x = x + self.shaken.filter(|_| chosen).map_or(0, motion::shake);
-        let radius = spot.radius + if chosen { LARGER } else { 0 };
+        let larger = if spot.radius > 12 { LARGER } else { 1 };
+        let radius = spot.radius + if chosen { larger } else { 0 };
         // What changes flaps over, and what opened sends out a ring.
         let since = self.moment.as_ref().map_or(f64::INFINITY, |moment| {
             let at = if moment.id == id { TURNS } else { OPENS };
@@ -1020,6 +1039,9 @@ impl Tree {
                 shape::hexagon(picture, [x, y], radius, [face, if state == State::Learnt { Tone::Snow } else { Tone::Night }]);
             } else {
                 shape::hexagon(picture, [x, y], radius, [face, border]);
+            }
+            if spot.radius < 10 {
+                return;
             }
             let sheet = if spot.radius >= BIG { Sheet::SignsBig } else { Sheet::Signs };
             let sign = sprite(sheet, if state == State::Missing { "guide" } else { NODES[id].sign() });
@@ -1140,7 +1162,7 @@ fn draw_falling(picture: &mut Picture, [x, y]: [i32; 2], ms: f64) {
 }
 
 /// The plate of the one in hand: a scene, its name, what it does, its price, and why it cannot be learnt now.
-fn draw_plate(picture: &mut Picture, game: &Match, plan: &Plan, id: usize, state: State) {
+fn draw_plate(picture: &mut Picture, game: &Match, plan: &Plan, id: usize, (state, price): (State, i32)) {
     let [place, scene] = plan.plate(id, state);
     let [left, top, wide, high] = scene;
     plate::bare(picture, place);
@@ -1160,7 +1182,7 @@ fn draw_plate(picture: &mut Picture, game: &Match, plan: &Plan, id: usize, state
     }
     y += row + text::words(picture, NODES[id].line(), x, y + row, plan.room(), Tone::Shade) * row;
     if has_price(state) {
-        let price = Own::price(game, id).to_string();
+        let price = price.to_string();
         text::line(picture, &price, x, y, false, Tone::Night);
         let right = x + text::width(&price, false) + 3;
         sprite(Sheet::Signs, "ore").draw(picture, right, y - 2, Paint::default());

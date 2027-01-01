@@ -16,9 +16,9 @@ fn drop(radius: i32, aside: i32) -> i32 {
 /// `wide`: for each chain how much of the room for names it has, 1 in all.
 pub(super) fn layout([left, top, width, height]: [i32; 4], wide: &[f64; CHAINS.len()]) -> Layout {
     let many = CHAINS.len() as i32;
-    let radius = ((width - 76) / many / 2).min((height - 40) / 7).clamp(11, 17);
+    let radius = ((width - 78) / many / 2).min((height - 40) / 7).clamp(11, 17);
     let each = 2 * (f64::from(radius) * NARROW) as i32 + 4;
-    let width_all = (many * each + 84).min(width - 4);
+    let width_all = (many * each + 84).min(width - 14);
     let room = width_all - many * each;
     let left = left + (width - width_all) / 2;
     let planet = (width * 5 / 4).max(260);
@@ -30,7 +30,7 @@ pub(super) fn layout([left, top, width, height]: [i32; 4], wide: &[f64; CHAINS.l
         (x, drop(planet, x - middle))
     };
     let ground = top + height - 24;
-    let step = ((height - 24 - 24 - 2 * radius) * 10 / 28).clamp(2 * radius + 3, 62);
+    let step = ((height - 24 - 24 - 2 * radius) * 10 / 28).clamp(2 * radius + 3, 66);
     let spot = |id: usize| {
         let node = &NODES[id];
         let (x, low) = foot(node.chain);
