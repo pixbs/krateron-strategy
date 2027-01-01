@@ -3,11 +3,12 @@
 //   games.mjs apple            says what differs between the repo and App Store Connect
 //   games.mjs apple --send     writes that and nothing else
 //   games.mjs google [id ...]  writes the file for "Import achievements" in the Play Console, of all or of these
-import { createHash, sign } from 'node:crypto';
+import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { crc32 } from 'node:zlib';
+import { all, call, missing, ref, upload as put } from './apple.mjs';
 
 const ROOT = fileURLToPath(new URL('../..', import.meta.url));
 const LIST = join(ROOT, 'crates/game/achievements.txt');
@@ -124,46 +125,6 @@ function halt() {
 
 // ---- Apple
 
-let token;
-let signedAt = 0;
-function bearer() {
-  if (Date.now() - signedAt < 10 * 60 * 1000) return token;
-  const now = Math.floor(Date.now() / 1000);
-  const encode = (value) => Buffer.from(JSON.stringify(value)).toString('base64url');
-  const head = encode({ alg: 'ES256', kid: process.env.ASC_KEY_ID, typ: 'JWT' });
-  const body = encode({ iss: process.env.ASC_ISSUER_ID, iat: now, exp: now + 15 * 60, aud: 'appstoreconnect-v1' });
-  const signature = sign('sha256', Buffer.from(`${head}.${body}`), { key: process.env.ASC_KEY, dsaEncoding: 'ieee-p1363' });
-  signedAt = Date.now();
-  token = `${head}.${body}.${signature.toString('base64url')}`;
-  return token;
-}
-
-async function call(method, path, data, more) {
-  const answer = await fetch(new URL(path, 'https://api.appstoreconnect.apple.com'), {
-    method,
-    headers: { authorization: `Bearer ${bearer()}`, ...(data && { 'content-type': 'application/json' }) },
-    body: data && JSON.stringify({ data, ...more }),
-  });
-  const text = await answer.text();
-  if (answer.ok) return text ? JSON.parse(text) : {};
-  if (answer.status === 404 && method === 'GET') return {};
-  const why = answer.status === 429 ? "Apple's limit for one hour is used up" : text.slice(0, 1000);
-  throw new Error(`${method} ${path}: ${answer.status} ${why}\nAsk again later: it goes on where it stopped.`);
-}
-
-async function all(path) {
-  const found = { data: [], included: [] };
-  for (let next = path; next; ) {
-    const page = await call('GET', next);
-    found.data.push(...(page.data ?? []));
-    found.included.push(...(page.included ?? []));
-    next = page.links?.next;
-  }
-  return found;
-}
-
-const ref = (type, id) => ({ data: { type, id } });
-
 // Achievements and leaderboards have their versions in v2 and a picture for each language, the other two in v1 and one for all.
 const KINDS = {
   achievement: { type: 'gameCenterAchievements', one: 'gameCenterAchievement', api: '/v2', list: 'gameCenterAchievementsV2', include: 'versions' },
@@ -215,13 +176,7 @@ async function upload(kind, to, file, old) {
   const { one, api } = KINDS[kind];
   const type = `${one}Images`;
   if (old) await call('DELETE', `${api}/${type}/${old.id}`);
-  const made = await call('POST', `${api}/${type}`, { type, attributes: { fileName: file.name, fileSize: file.data.length }, relationships: to });
-  for (const { method, url, offset, length, requestHeaders } of made.data.attributes.uploadOperations) {
-    const headers = Object.fromEntries(requestHeaders.map(({ name, value }) => [name, value]));
-    const answer = await fetch(url, { method, headers, body: file.data.subarray(offset, offset + length) });
-    if (!answer.ok) throw new Error(`The picture ${file.name} did not arrive: ${answer.status}`);
-  }
-  await call('PATCH', `${api}/${type}/${made.data.id}`, { type, id: made.data.id, attributes: { uploaded: true } });
+  await put(`${api}/${type}`, type, to, file);
 }
 
 const arrived = (image, file) => image?.attributes.fileName === file.name && ['UPLOAD_COMPLETE', 'COMPLETE'].includes(image.attributes.assetDeliveryState?.state);
@@ -382,7 +337,7 @@ async function differences(items, words) {
 }
 
 async function apple(list, words, send) {
-  for (const name of ['ASC_KEY', 'ASC_KEY_ID', 'ASC_ISSUER_ID']) if (!process.env[name]) stops.push(`${name} is not set`);
+  stops.push(...missing());
   const items = wanted(list);
   halt();
   const changes = await differences(items, words);

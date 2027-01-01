@@ -4,11 +4,11 @@ use std::collections::HashSet;
 use std::fs;
 use std::path::Path;
 
-use game::{Game, Input, Screen};
+use game::{Game, Input, Screen, languages};
 use kit::sprite::{Paint, Sheet};
 use kit::{Picture, Tone};
 
-use crate::{Outcome, png, root};
+use crate::{Outcome, draw, png, root, screen};
 
 /// The achievements and the two leaderboards, 64 pixels each, as text: `badges.py` beside it draws them.
 const BADGES: &str = "art/source/achievements/look/badges.txt";
@@ -20,6 +20,53 @@ const HIGH: i32 = 270;
 /// The planet of the week: a scene of a planet alone, and the screen that makes it as large as it is wanted here.
 const WEEK: (&str, Screen) =
     ("planet-3", Screen { width: 420, height: 240, density: 1.0, covered: [0.0; 4] });
+
+/// The nine of iPhone and iPad.
+const NINE: &[&str] = &[
+    "title",
+    "turn",
+    "home-fortress",
+    "home-shell",
+    "unit",
+    "home-saucer",
+    "space-galaxies",
+    "skills",
+    "win",
+];
+/// The page in the App Store: Apple's name for a screen, our size, its scenes in the order they stand there. iPhone
+/// Duo has one set for both of its displays.
+const PAGE: [(&str, &str, &[&str]); 4] = [
+    ("APP_IPHONE_67", "store-phone", NINE),
+    ("APP_IPAD_PRO_3GEN_129", "store-pad", NINE),
+    (
+        "APP_IPHONE_DUO",
+        "duo-open",
+        &["title", "turn", "home-fortress", "home-shell", "unit", "home-keep", "talk"],
+    ),
+    ("APP_IPHONE_DUO", "duo-closed", &["home-saucer", "home-tether", "skills"]),
+];
+
+/// The pictures of the page in every language, in folders as `scripts/stores/page.mjs` reads them.
+pub fn page() -> Outcome {
+    let stores = root().join(".look/stores/page");
+    if stores.exists() {
+        fs::remove_dir_all(&stores).map_err(|why| why.to_string())?;
+    }
+    for language in languages() {
+        game::speak(language);
+        let mut count = 0;
+        for (place, size, scenes) in PAGE {
+            let screen = screen(size)?;
+            for scene in scenes {
+                count += 1;
+                let bytes = draw(scene, screen, screen.scale() as usize)?;
+                save(&stores.join(language).join(place), &format!("{count:02}-{scene}"), &bytes)?;
+            }
+        }
+        println!(".look/stores/page/{language}: {count}");
+    }
+    Ok(())
+}
 
 pub fn run() -> Outcome {
     let text = fs::read_to_string(root().join(BADGES)).map_err(|why| format!("{BADGES}: {why}"))?;

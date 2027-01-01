@@ -34,6 +34,7 @@ cargo x times                         milliseconds for each step of a picture
 cargo x sounds                        writes the sound files
 cargo x song <name>                   a song of the game as a file in .look, and how long it took
 cargo x pictures                      the pictures of the achievements for the stores, in .look/stores
+cargo x pictures page                 those of the App Store page in all languages, in .look/stores/page
 cargo x web                           the web build, in dist
 cargo x serve [port]                  the web build in a browser, http://localhost:8080
 cargo x scenes                        the names of all scenes";
@@ -69,6 +70,7 @@ fn main() -> ExitCode {
         ["web"] => web::build(),
         ["serve", ref rest @ ..] => web::serve(rest.first().unwrap_or(&"8080")),
         ["pictures"] => pictures::run(),
+        ["pictures", "page"] => pictures::page(),
         ["scenes"] => {
             println!("{}", scenes().join("\n"));
             Ok(())
@@ -143,9 +145,11 @@ fn screen(size: &str) -> Result<Screen, String> {
         "banner" => (1400, 500, 1.0, [0.0; 4]), // its banner before the keys are cut off, with the scale 2
         "duo-open" => (2853, 2007, 3.0, [0.0, 84.0, 34.0, 0.0]), // iPhone Duo in the App Store, with the scale 6
         "duo-closed" => (1398, 2034, 3.0, [0.0, 84.0, 34.0, 0.0]), // the same, with the scale 5
+        "store-phone" => (1320, 2868, 3.0, [62.0, 0.0, 34.0, 0.0]), // the largest iPhone there, with the scale 5
+        "store-pad" => (2064, 2752, 2.0, [24.0, 0.0, 20.0, 0.0]), // the largest iPad there, with the scale 7
         _ => {
             return Err(format!(
-                "no such size: {size}. Known: phone, lying, tablet, window, desktop, play, play-wide, banner, duo-open, duo-closed"
+                "no such size: {size}. Known: phone, lying, tablet, window, desktop, play, play-wide, banner, duo-open, duo-closed, store-phone, store-pad"
             ));
         }
     };
@@ -175,20 +179,25 @@ fn look(scene: &str, rest: &[&str]) -> Outcome {
     let folder = root().join(".look");
     fs::create_dir_all(&folder).map_err(|why| why.to_string())?;
     for scene in wanted {
-        let mut game =
-            Game::scene(scene).ok_or(format!("no such scene: {scene}. Known: {}", scenes().join(", ")))?;
-        game.input(Input::Still(true));
-        game.input(Input::Screen(screen));
-        game.frame(0.0);
-        let picture = game.picture();
-        let bytes = if enlarge == screen.scale() as usize {
-            png::cut(picture, enlarge, screen.width as usize, screen.height as usize)
-        } else {
-            png::write(picture, enlarge)
-        };
+        let bytes = draw(scene, screen, enlarge)?;
         let file = folder.join(format!("{scene}-{ending}.png"));
         fs::write(&file, bytes).map_err(|why| why.to_string())?;
         println!(".look/{scene}-{ending}.png");
     }
     Ok(())
+}
+
+/// A scene that stands still, on this screen, as the bytes of a file.
+fn draw(scene: &str, screen: Screen, enlarge: usize) -> Result<Vec<u8>, String> {
+    let mut game =
+        Game::scene(scene).ok_or(format!("no such scene: {scene}. Known: {}", scenes().join(", ")))?;
+    game.input(Input::Still(true));
+    game.input(Input::Screen(screen));
+    game.frame(0.0);
+    let picture = game.picture();
+    Ok(if enlarge == screen.scale() as usize {
+        png::cut(picture, enlarge, screen.width as usize, screen.height as usize)
+    } else {
+        png::write(picture, enlarge)
+    })
 }

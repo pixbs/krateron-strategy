@@ -1,0 +1,18 @@
+Krateron has no account of its own and needs no sign-in. The campaign, free play and the weekly planet work without a connection. There are no ads and no purchases: the Store inside the game takes only coins that are won by playing.
+
+How to test:
+1. Open the app. On the first start the first planet opens by itself, and a figure named Ring explains the goal. Tap to go on, or Skip.
+2. Tap a unit (a light hops over it), then a raised tile. The unit goes there and the tile is yours.
+3. Tap your base to buy a unit.
+4. Tap End turn. The rival moves.
+5. Hold enough land for the number of turns the game asks for, and you win the planet. The other planets open one after another.
+
+Game Center is optional. How to reach it: tap the pause sign at the top right. On a planet tap Map, then the pause sign of the map. There are the keys Achievements and Leaderboards, and the plate above them says what goes to Apple. The game does not sign in at its start. It connects when the player taps one of these two keys. From everywhere else, such as the switch in the settings or the Games app, it asks first and connects on Connect. From then on it connects at each start. The switch in the settings turns it off.
+
+The weekly planet is one planet for all players, new every Sunday at 07:00 UTC, with one try a day. There are no prizes and nothing to buy. It opens once the planet "The stolen base" is won, the last one of the second galaxy. Challenges use the leaderboard of the weekly planet, from iOS 26 on.
+
+The progress is kept on the device and in the player's own iCloud key-value store, if iCloud is on. The game has no server of its own: scores and achievements go to Game Center and saves to the player's own iCloud, both from Apple.
+
+Privacy policy inside the app: the key Privacy in the pause of the map. It opens https://krateron.com/privacy in the browser.
+
+The app follows the language of the device. The key Language in the settings changes it. It runs on iPhone and iPad.

@@ -22,7 +22,7 @@ export ASC_KEY="$(cat AuthKey_....p8)" ASC_KEY_ID=... ASC_ISSUER_ID=...
 - `node scripts/stores/games.mjs apple --send` writes that and nothing else, then reads all of it again. Broken off? Start it again, it goes on where it stopped.
 - The first time it sends about 1,700 calls. Apple counts them by the hour, its example says 3,500.
 - A change to a name, a text or a picture that is live becomes a new version. Players see it after a review.
-- It sends nothing to the review. That is done by hand, in App Store Connect.
+- It sends nothing to the review. `page.mjs --review` does, together with the version: `docs/app-store.md`.
 - Seen at the first sending on 31 December 2026, which took about 70 minutes:
   - A week is `PT168H`, for `P7D` is refused, and comes back with `FREQ=DAILY;INTERVAL=7`: Apple knows no `WEEKLY`.
   - A challenge gets its leaderboard only by a call to `relationships/leaderboardV2`. Named when the challenge is made, it is dropped without an error.
