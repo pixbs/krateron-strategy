@@ -1,7 +1,7 @@
 //! What stands on the screen during a turn: stock, goal and pause above, keys below.
 //! A key is there only while it can be used. All in the hand of the player decides which ones.
 
-use kit::bar::Bar;
+use kit::bar::{self, Bar};
 use kit::column::{Place, finger, signed};
 use kit::key::{ALONE, Form, Key, State as Look, Touch as Held};
 use kit::motion::Flaps;
@@ -488,7 +488,9 @@ impl View<'_> {
     /// The bar of land, behind all but the sky.
     pub fn draw_goal(&self, picture: &mut Picture, stage: &Stage) {
         let Some(circle) = stage.circle() else { return };
-        let state = self.game.state();
+        // What lies in the fog is no part of it.
+        let veiled = stage.veiled(self.game.state());
+        let state = &*veiled;
         // On the night of a rival's turn a line of night would be lost.
         let border = if picture.sky == Tone::Night { Tone::Shade } else { Tone::Night };
         let mut draw = |parts: &[_], goals: &[_], cut| {
@@ -509,10 +511,13 @@ impl View<'_> {
                 };
                 let rivals = || state.sides.iter().copied().filter(|side| *side != PLAYER);
                 let mut end = 1.0 - rivals().map(own).sum::<f64>();
-                let mut parts = vec![(own(PLAYER), mine), (end, None)];
+                let knows = |at: &usize| stage.fog.as_ref().is_none_or(|fog| fog.knows(*at));
+                let dark = (0..state.tiles.len()).filter(|at| state.tiles[*at].land && !knows(at)).count();
+                let free = end - dark as f64 / land;
+                let mut parts = vec![(own(PLAYER), mine), (free, None), (end, Some(bar::OPEN))];
                 let goal = (f64::from(percent) * land / 100.0).ceil() / land;
                 let mut goals = vec![(goal, mine.filter(|_| own(PLAYER) >= goal))];
-                let counts = super::rival::counts(state).map(|(side, _)| side);
+                let counts = super::rival::counts(self.game.state()).map(|(side, _)| side);
                 for side in rivals() {
                     end += own(side);
                     parts.push((end, Some(side as u8)));

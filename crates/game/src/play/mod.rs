@@ -2,6 +2,7 @@
 
 pub(crate) mod ending;
 mod figure;
+pub(crate) mod fog;
 pub(crate) mod hand;
 pub(crate) mod hud;
 pub(crate) mod lesson;
@@ -26,6 +27,7 @@ mod whole;
 use kit::bar::Bar;
 use kit::plate::Told;
 use kit::{Picture, Tone};
+use planet::Cloth;
 use planet::build::marks::Marks;
 use rules::{Command, Event, Purchase, Side, State, TileId, planets};
 
@@ -36,6 +38,7 @@ use crate::story::Page;
 use crate::words::word;
 use crate::{Control, Input, Key, controls};
 use ending::{Ended, Ending};
+use fog::Fog;
 use hand::Hand;
 use hud::{Chosen, Hud, MOST, Press, Touch, View, Way, Zones};
 use lesson::Lessons;
@@ -95,6 +98,8 @@ pub(crate) struct Play {
     /// Which of the things for the keys has the focus.
     focus: Option<usize>,
     go: Option<Go>,
+    /// It opens with the whole planet.
+    pub whole: bool,
 }
 
 enum Begin {
@@ -106,6 +111,8 @@ enum Begin {
     Left,
     /// A match for a scene, and what is in hand.
     Scene(Box<Match>),
+    /// A match in fog, and what was seen of it so far.
+    Fog(Box<Match>, Vec<State>),
     /// The same, and the ring speaks in it.
     Told(Box<Match>),
     /// The first planet for a scene, but these begin.
@@ -162,6 +169,44 @@ impl Play {
             time: 0.0,
             focus: None,
             go: None,
+            whole: false,
+        }
+    }
+
+    /// A match in fog.
+    pub fn fog(game: Match, seen: Vec<State>) -> Self {
+        let mut new = Self::new(Begin::Fog(Box::new(game), seen), Hand::default());
+        new.tapped = false;
+        new
+    }
+
+    /// The switches beside the picture are as they stand there.
+    fn switched(&mut self, shared: &mut Shared) {
+        let (Some(to), Some(stage), Some(game)) = (fog::switches(), &mut self.stage, &mut shared.save.playing) else {
+            return;
+        };
+        let Some(known) = &mut stage.fog else { return };
+        if game.winner().is_some() {
+            // All is seen in the end.
+            if self.moving.is_none() && known.cloth != Cloth::Off {
+                known.cloth = Cloth::Off;
+                self.changed = true;
+            }
+            return;
+        }
+        if stage.home != to.home {
+            game.set_home(to.home);
+            let fresh = Stage::fogged(game.state(), game.scenery(), known.clone());
+            let last = std::mem::replace(stage, fresh);
+            stage.follows_on(last);
+            self.changed = true;
+        }
+        let Some(known) = &mut stage.fog else { return };
+        if (known.cloth, known.range) != (to.cloth, to.range) {
+            (known.cloth, known.range) = (to.cloth, to.range);
+            known.look(game.state());
+            self.hand = Hand::default();
+            self.changed = true;
         }
     }
 
@@ -178,6 +223,22 @@ impl Play {
                 self.begin = Some(Begin::Level { level: planets()[0].id, hard: false });
                 self.ready(shared);
                 self.teach.tale = pages;
+                return;
+            }
+            Some(Begin::Fog(mut game, seen)) => {
+                let Some(switches) = fog::switches() else { return };
+                game.set_home(switches.home);
+                let (first, scenery) = (seen[0].clone(), game.scenery());
+                let mut known = Fog::new(first.tiles.len(), switches);
+                seen.iter().for_each(|state| known.look(state));
+                known.look(game.state());
+                let mut stage = Stage::fogged(&first, scenery, known);
+                if self.whole {
+                    stage.aside(0.0, 0.0);
+                }
+                self.stage = Some(stage);
+                shared.save.playing = Some(*game);
+                self.lessons = Lessons::default();
                 return;
             }
             Some(Begin::Scene(game)) => {
@@ -520,6 +581,10 @@ impl Play {
             return;
         }
         let tile = means(game, stage, &self.hand, &self.teach, tap);
+        if tile.is_some_and(|at| !stage.sees(at)) {
+            self.hand.focus = None;
+            return self.hand(shared, tile);
+        }
         // What is in hand goes where it can go: that tap is no look at the planet.
         let goes = |at| self.hand.chosen.is_some() && self.hand.stops(game).contains(&at);
         if tile.is_some_and(|at| !goes(at) && stage.nearer(at)) {
@@ -540,6 +605,15 @@ impl Play {
     /// The hand taps a tile, or the sky.
     fn hand(&mut self, shared: &mut Shared, tile: Option<TileId>) {
         let Some(game) = &shared.save.playing else { return };
+        if let (Some(at), Some(stage)) = (tile, &self.stage)
+            && !stage.sees(at)
+        {
+            self.hand = Hand::default();
+            let known = stage.fog.as_ref().is_some_and(|fog| fog.knows(at));
+            self.line.answer(Some((line::fog(game, &stage.veiled(game.state()), at, known), !known)));
+            shared.output.sounds.push(Sound::Tap);
+            return self.act(shared, None);
+        }
         let before = self.hand.chosen;
         let buys = self.hand.buying.is_some();
         let sends = self.hand.unit(game).is_some_and(|(_, side, _)| side == PLAYER);
@@ -687,7 +761,10 @@ impl Play {
         stage.step(seconds, room, still);
         let mut marks = self.hand.marks(game);
         marks.reach = self.hand.guards(game, Some(what)).into_iter().map(|(at, _)| at).collect();
+        let holds = |stage: &mut Stage, on| stage.fog.iter_mut().for_each(|fog| fog.holds = on);
+        holds(stage, true);
         self.ghost = Some((what, ghost(stage, game.state(), &with, &marks, room, still)));
+        holds(stage, false);
         true
     }
 
@@ -931,6 +1008,7 @@ impl Place for Play {
 
     fn frame(&mut self, shared: &mut Shared, seconds: f64, picture: &mut Picture) -> Frame {
         self.ready(shared);
+        self.switched(shared);
         let still = shared.still;
         let zones = Zones::new(&shared.screen);
         let mut moves = self.pause.step(seconds, still);
@@ -1027,6 +1105,7 @@ impl Place for Play {
                 }
                 let mut signs = signs::signs(game, &self.hand, self.hud.pressed());
                 self.teach.first(game, &mut signs);
+                signs.retain(|sign| stage.sees(sign.at) || sign.name == "rubble");
                 // Nothing is bought while the pipes stand there, and no more than three things are hinted at.
                 signs.retain(|sign| !self.tree.is_open() || matches!(sign.name, "lamp" | "dark"));
                 signs.retain(|sign| !self.talk.speaks() || self.talk.is_about(sign.at));
@@ -1038,7 +1117,8 @@ impl Place for Play {
                 });
                 signs.extend(hops.into_iter().map(|(at, up)| Sign::ore(at, up)));
                 // The base itself flies there first.
-                for &(side, ends) in self.fled.iter().filter(|_| self.moving.is_none()) {
+                for &(side, ends) in self.fled.iter().filter(|(_, ends)| self.moving.is_none() && ends.iter().all(|at| stage.sees(*at)))
+                {
                     rival::way(picture, stage, side, ends, rival::STONES);
                 }
                 if let (Some(to), Some((from, side, _))) = (self.hand.aim, self.hand.unit(game)) {

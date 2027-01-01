@@ -232,6 +232,22 @@ impl Game {
         Self::at(shared, place, true)
     }
 
+    /// The sketch of the fog: a match on this free planet, from its start. False if there is no such planet.
+    pub fn fog(number: u32, switches: [u32; 3]) -> Option<Self> {
+        play::fog::switch(play::fog::read(switches));
+        let level = rules::Free::of(number)?.level();
+        let (mut shared, game) = (Shared::new(None), match_::Match::start(&level));
+        shared.levels.push(level);
+        let seen = vec![game.state().clone()];
+        Some(Self { is_scene: true, ..Self::at(shared, Box::new(play::Play::fog(game, seen)), true) })
+    }
+
+    /// The switches beside it. The match goes on.
+    pub fn switch(&mut self, switches: [u32; 3]) {
+        play::fog::switch(play::fog::read(switches));
+        self.shared.stale = true;
+    }
+
     /// `in_match`: a match has the screen as soon as there is one.
     fn at(shared: Shared, place: Box<dyn Place>, in_match: bool) -> Self {
         let picture = shared.screen.picture();

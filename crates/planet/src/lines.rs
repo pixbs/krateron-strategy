@@ -8,7 +8,7 @@ use crate::scene::Part;
 use crate::sight::Sight;
 use crate::solid::Figure;
 use crate::steps::{Field, GLACIER, NIGHT, SHADE, SNOW, TONE, colour};
-use crate::{Colour, Head, Line, State, Style, Vec3};
+use crate::{Colour, Head, Line, State, Style, Veil, Vec3};
 
 /// What the lines are drawn over.
 pub struct Canvas<'a> {
@@ -17,6 +17,7 @@ pub struct Canvas<'a> {
     pub inked: &'a Field<u8>,
     pub out: &'a mut Field<u8>,
     pub stood: &'a mut Vec<(usize, u16)>,
+    pub veil: &'a Veil,
 }
 
 /// An end of a line, in the middle of a pixel.
@@ -50,6 +51,9 @@ impl Canvas<'_> {
         let camera = sight.camera;
         let style = sight.scene.planet.home.style();
         for border in &sight.scene.planet.borders {
+            if border.tiles.iter().any(|t| self.veil.hides(usize::from(*t))) {
+                continue;
+            }
             let [one, two] = border.tiles.map(|t| &sight.tiles[usize::from(t)]);
             // at the rim the lines would lie on each other
             if one.near || two.near || one.up.dot(one.look).min(two.up.dot(two.look)) < 0.14 {
@@ -119,7 +123,7 @@ impl Canvas<'_> {
             self.line(sight, line, 0);
         }
         for line in lines.iter().filter(|l| l.net) {
-            if let Some((ends, tone)) = place(sight, line, 0) {
+            if let Some((ends, tone)) = place(sight, line, 0).filter(|_| !self.veil.hides(line.tile.into())) {
                 for end in ends {
                     self.dot(sight, line, end, tone);
                 }
@@ -144,6 +148,9 @@ impl Canvas<'_> {
     }
 
     fn line(&mut self, sight: &Sight, line: &Line, down: i32) {
+        if self.veil.hides(line.tile.into()) {
+            return;
+        }
         if let Some(([a, b], tone)) = place(sight, line, down) {
             for p in steps(a, b) {
                 self.dot(sight, line, p, tone);

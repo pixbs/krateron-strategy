@@ -3,6 +3,8 @@
 //! Its tiles are those of the rules, but turned: the player's base lies low and that of a rival high. So `Stage` has two
 //! numbers for a tile, and only here they meet.
 
+use std::borrow::Cow;
+
 use kit::bar;
 use kit::plate::Told;
 use kit::{Picture, Tone};
@@ -10,9 +12,10 @@ use planet::build::marks::Marks;
 use planet::build::moving::Move;
 use planet::build::sphere::{Point3, Tile, acos, cross, dot, lerp, mul, radius, sphere, sub, tile_at, unit};
 use planet::build::world::{Dress, Kind, Look, Pose, Race, Stand, Unit};
-use planet::{Blanket, Camera, Control, Frame, Globe, Vec3, View, between};
+use planet::{Blanket, Camera, Control, Frame, Globe, Home, Vec3, View, between};
 use rules::{Cover, Level, State, TileId, campaign, neighbours};
 
+use super::fog::Fog;
 use super::hud::Zones;
 use crate::match_::{Match, PLAYER, Scenery};
 use crate::place::{self, Place, Shared};
@@ -151,6 +154,8 @@ pub(crate) struct Stage {
     /// The shell tells of a pointer without a button: a mouse, more exact than a finger.
     mouse: bool,
     time: f64,
+    pub fog: Option<Fog>,
+    pub home: Home,
 }
 
 impl Stage {
@@ -160,17 +165,35 @@ impl Stage {
     }
 
     pub(crate) fn of(state: &State, Scenery { looks, home }: Scenery) -> Self {
-        Self::shown(|stands| Globe::at_home(home, state.n, stands, looks), state)
+        Self::shown(|stands| Globe::at_home(home, state.n, stands, looks), state, state)
+    }
+
+    /// The same in fog. It opens on the own base: where the rivals are is not told.
+    pub fn fogged(state: &State, Scenery { looks, home }: Scenery, mut fog: Fog) -> Self {
+        fog.look(state);
+        let mut opens = state.clone();
+        for tile in opens.tiles.iter_mut().filter(|tile| tile.side != Some(PLAYER)) {
+            *tile = rules::Tile { land: false, side: None, cover: Cover::Empty, base_born: None, unit: None };
+        }
+        let mut stage = Self::shown(|stands| Globe::at_home(home, state.n, stands, looks), state, &opens);
+        (stage.fog, stage.home) = (Some(fog), home);
+        stage
+    }
+
+    /// Where the planet of another ground takes over from this one: it lies as this one did.
+    pub fn follows_on(&mut self, last: Stage) {
+        (self.control, self.near, self.room) = (last.control, last.near, last.room);
+        (self.untouched, self.mouse, self.time) = (last.untouched, last.mouse, last.time);
     }
 
     /// The same where something else than snow covers the planet.
     fn covered(blanket: Blanket, state: &State, looks: [Look; 4]) -> Self {
-        Self::shown(|stands| Globe::covered(blanket, state.n, stands, looks), state)
+        Self::shown(|stands| Globe::covered(blanket, state.n, stands, looks), state, state)
     }
 
-    fn shown(globe: impl Fn(Vec<Stand>) -> Globe, state: &State) -> Self {
+    fn shown(globe: impl Fn(Vec<Stand>) -> Globe, state: &State, opens: &State) -> Self {
         let tiles = sphere(state.n);
-        let Opening { places, middle } = Opening::of(state, &tiles);
+        let Opening { places, middle } = Opening::of(opens, &tiles);
         let mut ids = vec![0; places.len()];
         places.iter().enumerate().for_each(|(id, place)| ids[*place] = id);
         let stands = ids.iter().map(|id| stand(state, *id)).collect();
@@ -214,6 +237,8 @@ impl Stage {
             lazy: false,
             mouse: false,
             time: 0.,
+            fog: None,
+            home: Home::Ice,
         }
     }
 
@@ -226,11 +251,28 @@ impl Stage {
     /// The same on the way to the next state, with what moves.
     pub fn play(&mut self, state: &State, marks: &Marks, moves: Vec<Move>) {
         let (stands, marks) = self.turned(state, marks);
-        let moves = moves.into_iter().map(|step| step.turned(|id| self.places[id])).collect();
+        let shows = |step: &Move| self.fog.as_ref().is_none_or(|fog| fog.shows(step));
+        let moves = moves.into_iter().filter(shows).map(|step| step.turned(|id| self.places[id])).collect();
         self.globe.play(stands, marks, moves);
     }
 
+    /// Whether the player sees this tile now.
+    pub fn sees(&self, id: TileId) -> bool {
+        self.fog.as_ref().is_none_or(|fog| fog.sees(id))
+    }
+
+    /// The state as the player knows it.
+    pub fn veiled<'a>(&self, state: &'a State) -> Cow<'a, State> {
+        self.fog.as_ref().map_or(Cow::Borrowed(state), |fog| Cow::Owned(fog.veiled(state)))
+    }
+
     fn turned(&mut self, state: &State, marks: &Marks) -> (Vec<Stand>, Marks) {
+        if let Some(fog) = &mut self.fog {
+            fog.look(state);
+            self.globe.veil(fog.veil(&self.ids));
+        }
+        let veiled = self.veiled(state);
+        let state = &*veiled;
         let stands = self.ids.iter().map(|id| stand(state, *id)).collect();
         let runs = |id: &TileId| {
             let tile = &state.tiles[*id];

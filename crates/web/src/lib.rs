@@ -101,6 +101,19 @@ pub extern "C" fn start_scene() -> bool {
     true
 }
 
+/// The sketch of the fog: a new match on this free planet.
+#[unsafe(no_mangle)]
+pub extern "C" fn fog(number: u32, cloth: u32, range: u32, home: u32) -> bool {
+    let Some(game) = Game::fog(number, [cloth, range, home]) else { return false };
+    SHELL.set(Some(Shell { game, output: Output::default(), rgba: Vec::new() }));
+    true
+}
+
+#[unsafe(no_mangle)]
+pub extern "C" fn switch_fog(cloth: u32, range: u32, home: u32) {
+    with(|shell| shell.game.switch([cloth, range, home]));
+}
+
 #[unsafe(no_mangle)]
 pub extern "C" fn screen(
     width: u32,

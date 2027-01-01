@@ -4,12 +4,14 @@ use std::cmp::Ordering;
 
 use kit::sprite::Paint;
 use kit::{Picture, Tone};
+use planet::Cloth;
 use planet::build::marks::Marks;
 use rules::{
     Command, Event, Goal, Level, Logic, RIVAL_WINS, Rank, Rival, Side, Skill, State, TileId, Unit, campaign,
 };
 
 use super::Play;
+use super::fog;
 use super::hand;
 use super::hud::Zones;
 use super::lost::Loss;
@@ -159,14 +161,22 @@ impl Watch {
 
     fn begin(&mut self, game: &mut Match, stage: &mut Stage, speed: u8, still: bool) {
         // What nobody can see takes no time.
-        while game.ahead().front().is_some_and(|first| !seen(first)) {
+        let fogged = stage.fog.as_ref().is_some_and(|fog| fog.cloth != Cloth::Off);
+        while let Some(first) = game.ahead().front().filter(|first| !seen(first, stage)) {
+            // A turn that is not seen is no flash of night.
+            if fogged && first.command == Command::End && self.time < fog::HOLDS {
+                return;
+            }
             game.rival();
         }
         // The planet turns for the next move too.
-        while game.ahead().iter().filter(|ahead| seen(ahead)).count() == 1 && game.think() {}
+        let mut more = if fogged { 2 } else { usize::MAX };
+        while more > 0 && game.ahead().iter().filter(|ahead| seen(ahead, stage)).count() == 1 && game.think() {
+            more -= 1;
+        }
         let quiet: Vec<bool> = {
             let states = std::iter::once(game.state()).chain(game.ahead().iter().map(|ahead| &ahead.next));
-            let seen = states.zip(game.ahead()).filter(|(_, ahead)| seen(ahead));
+            let seen = states.zip(game.ahead()).filter(|(_, ahead)| seen(ahead, stage));
             seen.map(|(before, ahead)| touched(before, ahead).is_empty()).collect()
         };
         if quiet.is_empty() {
@@ -181,15 +191,15 @@ impl Watch {
         let slot = slot.min(left / steps as f64).max(0.02);
         let (first, last) = (&game.ahead()[0], &game.ahead()[count - 1]);
         let way = match first.command {
-            Command::Move { from, to } if count == 1 => Some([from, to]),
+            Command::Move { from, to } if count == 1 && stage.sees(from) && stage.sees(to) => Some([from, to]),
             _ => None,
         };
         let learnt = match first.command {
-            Command::Learn(_, skill) if count == 1 => Some(skill),
+            Command::Learn(_, skill) if count == 1 && !fogged => Some(skill),
             _ => None,
         };
         let events: Vec<Event> =
-            game.ahead().iter().take(count).flat_map(|ahead| ahead.events.clone()).collect();
+            game.ahead().iter().take(count).filter(|ahead| seen(ahead, stage)).flat_map(|ahead| ahead.events.clone()).collect();
         let sounds = self.ear.hear(&events);
         if !std::mem::replace(&mut self.announced, true) {
             self.sounds.push(Sound::Rival);
@@ -205,7 +215,7 @@ impl Watch {
         let rate = (natural / slot).max(1.0);
         // Quick moves: the planet would jump about if it turned for each of them.
         let more = (MOVE / slot).ceil() as usize - 1;
-        let look = lists(game, count, more.max(1));
+        let look = lists(game, stage, count, more.max(1));
         let long = natural.max(slot * rate);
         self.step = Some(Step {
             motion,
@@ -277,8 +287,15 @@ impl Watch {
 }
 
 /// The planet shows it, or the edge.
-fn seen(ahead: &Ahead) -> bool {
-    matches!(ahead.command, Command::Learn(..)) || !places(ahead).is_empty()
+fn seen(ahead: &Ahead, stage: &Stage) -> bool {
+    let fogged = stage.fog.as_ref().is_some_and(|fog| fog.cloth != Cloth::Off);
+    matches!(ahead.command, Command::Learn(..)) && !fogged
+        || places(ahead).iter().chain(&from(ahead)).any(|at| stage.sees(*at))
+}
+
+/// Where a unit leaves.
+fn from(ahead: &Ahead) -> Option<TileId> {
+    if let Command::Move { from, .. } = ahead.command { Some(from) } else { None }
 }
 
 /// Stones from one tile to another in the colour of a side, `laid` of them at most.
@@ -355,17 +372,17 @@ fn touched(before: &State, ahead: &Ahead) -> Vec<TileId> {
 
 /// What the player has to see of the next `count` commands: with the `more` moves after them, with ever fewer of these,
 /// alone, and at least the end of it.
-fn lists(game: &Match, count: usize, more: usize) -> Vec<Vec<TileId>> {
+fn lists(game: &Match, stage: &Stage, count: usize, more: usize) -> Vec<Vec<TileId>> {
     let before = std::iter::once(game.state()).chain(game.ahead().iter().map(|ahead| &ahead.next));
     let mut moves = before.zip(game.ahead()).map(|(state, ahead)| (look(state, ahead), ahead));
     let ends: Vec<TileId> = moves.by_ref().take(count).flat_map(|(look, _)| look).collect();
-    let from = |ahead: &Ahead| if let Command::Move { from, .. } = ahead.command { Some(from) } else { None };
     let mut lists = vec![ends.clone()];
     lists.push(ends.into_iter().chain(from(&game.ahead()[0]).filter(|_| count == 1)).collect());
-    for (look, ahead) in moves.filter(|(_, ahead)| seen(ahead)).take(more) {
+    for (look, ahead) in moves.filter(|(_, ahead)| seen(ahead, stage)).take(more) {
         let last = lists[lists.len() - 1].clone();
         lists.push(last.into_iter().chain(look).chain(from(ahead)).collect());
     }
+    lists.iter_mut().for_each(|list| list.retain(|at| stage.sees(*at)));
     lists.retain(|list| !list.is_empty());
     lists.reverse();
     lists

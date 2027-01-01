@@ -299,6 +299,10 @@ impl Match {
         &self.state
     }
 
+    pub(crate) fn set_home(&mut self, home: Home) {
+        self.terms.scenery.home = home;
+    }
+
     pub(crate) fn scenery(&self) -> Scenery {
         self.terms.scenery
     }

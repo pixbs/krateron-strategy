@@ -499,6 +499,15 @@ fn since(game: &Match, at: TileId, words: Words) -> Words {
     Words::new(words.name, words::sentences([&text, more]))
 }
 
+/// A tile that is not seen now. `veiled`: as the player knows it.
+pub(crate) fn fog(game: &Match, veiled: &State, at: TileId, known: bool) -> Words {
+    let words = match known {
+        true => Words::new(ground(veiled, at).name, "As you last saw it."),
+        false => Words::new("Fog", "Your light does not reach here."),
+    };
+    since(game, at, words)
+}
+
 fn starves(units: usize) -> Words {
     Words::new(word!("starves.name"), word!("starves.text", units = units))
 }

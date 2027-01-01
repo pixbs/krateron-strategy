@@ -46,8 +46,8 @@ use tower::{Moments, Turning};
 use world::{Kind, Look, Looks, Stand, World, small};
 
 use crate::{
-    Blanket, Camera, Control, Detail, Frame, Fresh, Home, Joints, Mesh, Only, Painter, Planet, Scene, Vec3,
-    View,
+    Blanket, Camera, Cloth, Control, Detail, Frame, Fresh, Home, Joints, Known, Mesh, Only, Painter, Planet,
+    Scene, Vec3, Veil, View,
 };
 
 /// A planet with all that stands on it and the picture of it. Builds and keeps the three layers.
@@ -191,6 +191,12 @@ impl Globe {
     /// built anew only if something else changed.
     pub fn show(&mut self, stands: Vec<Stand>, marks: Marks) {
         self.set(stands, marks, Vec::new(), false);
+    }
+
+    /// What lies over the tiles that are not seen: one entry for each tile, by id.
+    pub fn veil(&mut self, veil: Veil) {
+        self.changed = true;
+        self.painter.veil = veil;
     }
 
     /// The same on the way from one state to the next, with what moves. It leaves no trace: the net of wires goes on from
@@ -343,9 +349,13 @@ impl Globe {
     fn mark(&self, picture: &mut kit::Picture, time: f32, still: bool) {
         let (marks, Some(camera)) = (&self.marks, &self.camera) else { return };
         let style = self.world.home.style();
-        if !marks.reach.is_empty() {
-            let mut lit = vec![false; self.world.tiles.len()];
+        let veil = Some(&self.painter.veil).filter(|veil| veil.cloth != Cloth::Off);
+        if !marks.reach.is_empty() || veil.is_some() {
+            let mut lit = vec![marks.reach.is_empty(); self.world.tiles.len()];
             marks.reach.iter().chain(&marks.chosen).for_each(|id| lit[*id] = true);
+            for (lit, known) in lit.iter_mut().zip(veil.map_or(&[][..], |veil| &veil.tiles)) {
+                *lit &= *known == Known::Seen;
+            }
             self.painter.darken(picture, &lit, &style);
         }
         let tone = Tone::side(marks.side.max(1) - 1);
