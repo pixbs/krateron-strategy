@@ -7,9 +7,9 @@ use planet::build::world::Look;
 use rules::{Cover, Galaxy, Level, Skill, State, Tile, TileId, galaxies, neighbours, planets, weekly};
 
 use crate::ball::{self, Ball, Spot};
-use crate::free::{Finger, FreePlay, NEARER, eased, inside, nearer, scenery};
+use crate::free::{Finger, FreePlay, NEARER, eased, inside, scenery};
 use crate::match_::{Match, PLAYER, Scenery, played};
-use crate::near::{self, Near, PUSH};
+use crate::near::{self, Near};
 use crate::place::{Frame, Go, Joined, Main, News, Place, Row, Shared, make_room, places};
 use crate::play::ending::{Gift, gift};
 use crate::play::hud::Zones;
@@ -132,6 +132,7 @@ pub(crate) struct Map {
     grounds: Vec<(usize, Ball)>,
     balls: Vec<Shown>,
     near: Near,
+    still: bool,
     /// The finger, what it holds, and where it was last.
     finger: Option<(Finger, Option<Item>, (i32, i32))>,
     /// Under the pointer or with the focus of the keys.
@@ -384,6 +385,7 @@ impl Map {
             grounds: Vec::new(),
             balls: worlds.iter().map(|_| None).collect(),
             near: Near::default(),
+            still: shared.still,
             finger: None,
             over: None,
             shaken: None,
@@ -856,14 +858,7 @@ impl Map {
             _ => 0,
         };
         match key {
-            _ if step != 0 && self.is_near() => {
-                self.near.push(match key {
-                    Key::Left => [-PUSH, 0.],
-                    Key::Right => [PUSH, 0.],
-                    Key::Up => [0., PUSH],
-                    _ => [0., -PUSH],
-                });
-            }
+            _ if step != 0 && self.is_near() => {}
             _ if step != 0 && self.at == At::Free => {}
             _ if step != 0 => {
                 let things: Vec<Item> = self.things().collect();
@@ -907,16 +902,14 @@ impl Map {
 
     /// Goes on by some milliseconds. True if everything is drawn again at once.
     fn step(&mut self, ms: f64, still: bool, space: &Space) -> bool {
-        let radius = space.grand;
+        let _ = space.grand;
         if still {
-            let moved =
-                self.flight.is_some() || self.dusk.is_some() || self.shaken.is_some() || self.near.moves();
+            let moved = self.flight.is_some() || self.dusk.is_some() || self.shaken.is_some();
             (self.flight, self.dusk, self.shaken) = (None, None, None);
-            self.near.step(ms / 1000., radius, true);
             return moved;
         }
         self.time += ms / 1000.;
-        let mut moves = self.shaken.is_some() || self.dusk.is_some() || self.near.moves();
+        let mut moves = self.shaken.is_some() || self.dusk.is_some();
         self.shaken = self.shaken.map(|(item, before)| (item, before + ms)).filter(|(_, ms)| *ms < 240.);
         self.dusk = self.dusk.map(|before| before + ms).filter(|ms| *ms < DUSK);
         if let Some(flight) = &mut self.flight {
@@ -926,9 +919,6 @@ impl Map {
                 let (from, to) = (space.stand(flight.to, self.time), self.at);
                 self.flight = (flight.to != to).then_some(Flight { from, to, ms: 0., over: true });
             }
-        }
-        if self.is_near() {
-            self.near.step(ms / 1000., radius, false);
         }
         self.rest -= ms / 1000.;
         moves
@@ -1178,6 +1168,7 @@ impl Map {
 
     /// The light of day around the planet that is near, `day` pixels far. `planet`: whether it is drawn itself.
     fn draw_space(&mut self, picture: &mut Picture, zones: &Zones, space: &Space, day: f64, planet: bool) {
+        let still = self.still;
         let camera = self.camera(space);
         let zoom = camera.zoom;
         let won = |planet: usize| self.worlds[planet].stands >= Stands::Won;
@@ -1230,11 +1221,17 @@ impl Map {
             && wide > space::SMALL
             && is_seen(week, 2 * wide as i32)
         {
-            self.near.draw(picture, WEEK, week, wide, zones);
+            if self.flight.is_none() && self.near.is_live(WEEK) {
+                self.near.draw_live(picture, (week, wide), zones, still);
+            } else {
+                self.near.draw(picture, WEEK, week, wide, zones);
+            }
         }
         // Out of sight it would still give the picture its colours.
         if planet && radius > space.size(self.hand) + 3. && is_seen(at, 2 * radius as i32) {
-            if self.is_open(self.hand) {
+            if self.flight.is_none() && self.near.is_live(self.hand) {
+                self.near.draw_live(picture, (at, radius), zones, still);
+            } else if self.is_open(self.hand) {
                 self.near.draw(picture, self.hand, at, radius, zones);
             } else {
                 self.draw_planet(picture, self.hand, at, radius);
@@ -1464,10 +1461,14 @@ impl Map {
             }
         }
         if self.flight.is_none() && self.dusk.is_none() && self.at != At::Free {
-            if self.is_near() {
+            // A planet that came nearer needs the room of its words.
+            let is_zoomed = self.is_near() && self.near.is_zoomed();
+            if self.is_near() && !is_zoomed {
                 self.draw_name(picture, zones);
             }
-            self.draw_about(picture, zones);
+            if !is_zoomed {
+                self.draw_about(picture, zones);
+            }
         }
         if self.dusk.is_none() {
             draw_head(picture, zones, self.coins);
@@ -1481,10 +1482,8 @@ impl Map {
         leaves.ms += ms;
         let (ms, go) = (leaves.ms, leaves.go);
         self.draw_space(picture, zones, space, eased(ms) * edge(zones), false);
-        let [east, north] = self.near.turned.map(|far| far * (1. - eased(ms)));
-        leaves.stage.aside(east, 0.);
-        leaves.stage.tilt(north);
-        nearer(&mut leaves.stage, picture, zones, self.rests(zones), ms);
+        let from = (space.stands, space.grand);
+        near::leave(&mut leaves.stage, picture, zones, from, (self.near.view(), eased(ms)));
         self.leaves = Some(leaves);
         (ms >= NEARER).then_some(go)
     }
@@ -1640,6 +1639,16 @@ impl Place for Map {
         if self.leaves.is_some() {
             return;
         }
+        if self.is_near() && self.flight.is_none() {
+            let free = match input {
+                Input::Press { x, y, .. } => self.under(&zones, zones.pixel(x, y)).is_none() && self.finger.is_none(),
+                _ => false,
+            };
+            if self.near.input(input, &zones, free) {
+                self.over = None;
+                return;
+            }
+        }
         match input {
             Input::Press { id, x, y } if self.finger.is_none() => {
                 let from = zones.pixel(x, y);
@@ -1693,6 +1702,7 @@ impl Place for Map {
         let (zones, still) = (Zones::new(&shared.screen), shared.still);
         self.pause.know(shared);
         let (space, ms) = (self.space(&zones), seconds * 1000.);
+        self.still = still;
         if self.leaves.is_some() {
             let ms = if still { NEARER } else { ms };
             let go = self.leave(ms, picture, &zones, &space);
@@ -1715,7 +1725,15 @@ impl Place for Map {
         let busy = self.flight.is_some() || self.dusk.is_some();
         let needed = self.flight.is_some() || self.is_near();
         let painted = (needed || !busy) && self.prepare(&zones, &space);
-        let fresh = shared.stale || moves || !still && self.rest <= 0.;
+        let near = match self.at {
+            At::Planet(planet) => Some(planet),
+            At::Week => Some(WEEK),
+            _ => None,
+        };
+        let near = near.filter(|_| self.flight.is_none());
+        let live = near.map(|planet| self.near.live(planet, (space.stands, space.grand), &zones, seconds, still));
+        let (turned, wants) = live.unwrap_or_default();
+        let fresh = shared.stale || moves || turned || !still && self.rest <= 0.;
         if fresh {
             self.draw(picture, shared, &zones, &space);
             self.rest = 1. / BEATS[usize::from(self.is_near())];
@@ -1724,6 +1742,7 @@ impl Place for Map {
             () if moves || painted => Some(0.),
             () => (!still).then_some(self.rest.max(0.001)),
         };
+        let next = [next, wants].into_iter().flatten().reduce(f64::min);
         let lands = (self.at == At::Free && self.flight.is_none()).then_some(Go::Free);
         Frame { fresh, next, go: self.go.take().or(lands) }
     }
@@ -1947,6 +1966,7 @@ pub(crate) const SCENES: &[Scene] = &[
             Map { over: Some(Item::Free), told, ..map }
         })
     }),
+    ("sketch-map", || rests(At::Planet(11), some())),
     ("space-won", || rests(At::Planet(4), some())),
     ("space-hard", || rests(At::Planet(1), some())),
     ("space-gate", || {

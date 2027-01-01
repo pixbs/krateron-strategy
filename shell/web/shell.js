@@ -6,7 +6,7 @@ import { show } from './controls.js'
 
 const canvas = document.getElementById('picture'), brush = canvas.getContext('2d', { alpha: false })
 const options = new URLSearchParams(location.search), KEEP = 'krateron'
-const { instance } = await WebAssembly.instantiateStreaming(fetch('krateron.wasm'))
+const { instance } = await WebAssembly.instantiate(await (await fetch('krateron.wasm')).arrayBuffer())
 const game = instance.exports
 
 const read = (at) => new TextDecoder().decode(new Uint8Array(game.memory.buffer, at, game.text_length()))
@@ -27,19 +27,22 @@ function speak() {
 function tell() {
   const [language, name, text] = read(game.about()).split('\n')
   document.documentElement.lang = language
-  document.title = canvas.ariaLabel = name
+  canvas.ariaLabel = name
   document.querySelector('meta[name=description]').content = text
 }
 speak()
 
 write(options.get('scene') ?? '')
-const scene = options.has('scene') && game.start_scene()
-if (!scene) { write(kept()); game.start() }
+let scene = options.has('scene') && game.start_scene()
+if (!scene) { game.sketch(0, false); scene = true }
 tell()
+const bar = document.getElementById('bar')
 
 function measure() {
+  canvas.style.top = `${bar.offsetHeight}px`
+  document.getElementById('controls').style.transform = `translateY(${bar.offsetHeight}px)`
   const box = getComputedStyle(document.body), side = (name) => parseFloat(box.getPropertyValue(`padding-${name}`)) || 0
-  game.screen(Math.round(innerWidth * devicePixelRatio), Math.round(innerHeight * devicePixelRatio), devicePixelRatio, side('top'), side('right'), side('bottom'), side('left'))
+  game.screen(Math.round(innerWidth * devicePixelRatio), Math.round((innerHeight - bar.offsetHeight) * devicePixelRatio), devicePixelRatio, 0, side('right'), side('bottom'), side('left'))
   wake()
 }
 
@@ -89,11 +92,34 @@ canvas.addEventListener('pointermove', (event) => hand(event.buttons || event.po
 canvas.addEventListener('pointerup', (event) => { hand(2)(event); leave() })
 canvas.addEventListener('pointercancel', hand(3))
 canvas.addEventListener('contextmenu', (event) => event.preventDefault())
+// A mouse wheel comes in whole notches. What does not is two fingers on a trackpad.
+const mac = /Mac/.test(navigator.platform)
+let pad = false, rolled = -1e9
 canvas.addEventListener('wheel', (event) => {
   event.preventDefault()
-  game.wheel(...point(event), -event.deltaY / (event.deltaMode ? 3 : 100))
+  const { deltaX, deltaY, wheelDeltaY = 0 } = event
+  if (event.ctrlKey) game.wheel(...point(event), Math.max(-1, Math.min(1, -deltaY / 15)))
+  else {
+    if (event.timeStamp - rolled > 250) {
+      const notched = mac ? deltaY % 1 !== 0 && wheelDeltaY % 12 === 0 : wheelDeltaY % 120 === 0 && wheelDeltaY !== -3 * deltaY
+      pad = event.deltaMode === 0 && (deltaX !== 0 || !notched)
+    }
+    rolled = event.timeStamp
+    if (pad) game.slide(-deltaX * devicePixelRatio, -deltaY * devicePixelRatio)
+    else game.wheel(...point(event), -deltaY / (event.deltaMode ? 3 : 100))
+  }
   wake()
 }, { passive: false })
+// Safari tells of a pinch on a trackpad in its own way.
+let wide = 1
+canvas.addEventListener('gesturestart', (event) => { event.preventDefault(); wide = 1 })
+canvas.addEventListener('gesturechange', (event) => {
+  event.preventDefault()
+  if (matchMedia('(pointer: coarse)').matches) return
+  game.wheel(...point(event), Math.log(event.scale / wide) * 5)
+  wide = event.scale
+  wake()
+})
 
 const KEYS = { ArrowLeft: 0, ArrowRight: 1, ArrowUp: 2, ArrowDown: 3, Enter: 4, Escape: 5, Backspace: 6, Tab: 7, ' ': 8 }, LETTERS = { m: 9, h: 10 }
 canvas.addEventListener('keydown', (event) => {
@@ -119,3 +145,15 @@ addEventListener('resize', measure)
 slow()
 measure()
 canvas.focus()
+
+const keys = [...bar.querySelectorAll('button')]
+const press = (group, chosen) => keys.filter((key) => key.dataset[group]).forEach((key) => { key.ariaPressed = key === chosen })
+let here = '0'
+keys.forEach((key) => key.addEventListener('click', () => {
+  const { screen, way, follow } = key.dataset
+  if (screen) { game.sketch(Number(screen), screen === here); here = screen; press('screen', key); slow(); measure() }
+  if (way) { game.switch(0, way === 'b'); press('way', key) }
+  if (follow) { const on = key.ariaPressed !== 'true'; game.switch(1, on); key.ariaPressed = on }
+  wake()
+  canvas.focus()
+}))

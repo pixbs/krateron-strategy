@@ -193,7 +193,7 @@ impl Play {
                 (game.state().clone(), game.scenery())
             }
         };
-        let stage = self.stage.insert(Stage::of(&first, scenery));
+        let stage = self.stage.insert(Stage::played(&first, scenery));
         if let Some(Chosen::Tile(at)) = self.hand.chosen {
             stage.turn_to(at);
         }
@@ -203,7 +203,7 @@ impl Play {
     fn again(&mut self, shared: &Shared) {
         let Some(game) = &shared.save.playing else { return };
         if let Some(level) = find(&shared.levels, game.level()) {
-            self.stage = Some(Stage::of(&played(level, game.is_hard()).first, game.scenery()));
+            self.stage = Some(Stage::played(&played(level, game.is_hard()).first, game.scenery()));
         }
         self.teach = Teach::of(shared);
         self.lessons = Lessons::of(shared);
@@ -506,6 +506,9 @@ impl Play {
             Input::Wheel { x, y, notches } => {
                 let (x, y) = place(x, y);
                 Input::Wheel { x, y, notches }
+            }
+            Input::Slide { right, down } => {
+                Input::Slide { right: zones.length(right), down: zones.length(down) }
             }
             other => other,
         };
@@ -1024,6 +1027,7 @@ impl Place for Play {
                 self.sky.draw(picture, stage);
                 if !self.talk.speaks() {
                     view.draw_goal(picture, stage);
+                    stage.draw_marks(picture);
                 }
                 let mut signs = signs::signs(game, &self.hand, self.hud.pressed());
                 self.teach.first(game, &mut signs);

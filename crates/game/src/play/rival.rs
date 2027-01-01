@@ -90,7 +90,7 @@ impl Watch {
             Input::Press { .. } => self.down = true,
             Input::Release { .. } if tap.is_some() => self.hurry(stage),
             Input::Release { .. } => self.free |= self.down,
-            Input::Wheel { .. } | Input::Key(_) => self.free = true,
+            Input::Wheel { .. } | Input::Slide { .. } | Input::Key(_) => self.free = true,
             _ => {}
         }
     }

@@ -760,14 +760,6 @@ impl Ending {
         Room { x: x - width / 2, y: 0, frame }
     }
 
-    /// Degrees a second the planet turns by itself: slowly where its land is. 0 as long as a finger was just there.
-    fn rolls(&self, still: bool, stage: &Stage) -> f64 {
-        if still || self.grip.is_some() || self.idle < REST {
-            return 0.0;
-        }
-        TURNS * (1.0 - 0.8 * stage.away()[0].to_radians().cos())
-    }
-
     /// Goes on by some seconds. True if there is a new picture.
     pub fn step(&mut self, seconds: f64, shared: &mut Shared, stage: &mut Stage) -> bool {
         let (zones, still) = (Zones::new(&shared.screen), shared.still);
@@ -796,13 +788,7 @@ impl Ending {
             }
             self.told = true;
         }
-        self.part += self.rolls(still, stage) * seconds;
-        if self.part >= 1.0 {
-            // By whole degrees: so there are no more pictures than there is to see.
-            let north = stage.away()[1];
-            stage.turn([self.part.floor(), -(north / 8.0).abs().ceil().copysign(north)]);
-            self.part = self.part.fract();
-        }
+        stage.roll(seconds, still, TURNS);
         stage.step(seconds, self.room(&zones), still) || fresh
     }
 
@@ -812,8 +798,7 @@ impl Ending {
         let prints = !self.speaks() && self.ms <= self.paper(&Zones::new(&shared.screen)).ends();
         let speaks = if self.speaks() { self.turns.next(still) } else { None };
         let beat = (!still).then(|| BEAT - self.seconds % BEAT);
-        let rolls = Some(self.rolls(still, stage)).filter(|rolls| *rolls > 0.0);
-        let rolls = rolls.map(|rolls| (1.0 - self.part) / rolls);
+        let rolls = stage.rolls(still);
         let prints = prints.then_some(1.0 / 60.0);
         [stage.next(), prints, speaks, beat, rolls].into_iter().flatten().reduce(f64::min)
     }
@@ -826,6 +811,7 @@ impl Ending {
             self.turns.draw(picture, zones, (&self.says, self.said), still);
             return;
         }
+        stage.draw_marks(picture);
         self.print(picture, zones);
         let last = self.items.len() - 1;
         for (i, (item, place)) in self.items.iter().zip(self.keys(zones)).enumerate() {
@@ -1086,7 +1072,14 @@ impl Shown {
 
 impl Place for Shown {
     fn input(&mut self, shared: &mut Shared, input: Input) {
-        self.end().0.input(shared, input);
+        let (ending, stage) = self.end();
+        if let Ended::Past = ending.input(shared, input) {
+            let zones = Zones::new(&shared.screen);
+            if let Input::Release { id, x, y } = input {
+                crate::near::touch(stage, Input::Move { id, x, y }, &zones);
+            }
+            crate::near::touch(stage, input, &zones);
+        }
     }
 
     fn frame(&mut self, shared: &mut Shared, seconds: f64, picture: &mut Picture) -> Frame {
@@ -1191,6 +1184,14 @@ fn tried(is_won: bool, later: f64) -> Ending {
 }
 
 pub(crate) const SCENES: &[Scene] = &[
+    ("sketch-win", || {
+        Shown::scene(|| {
+            let level = crate::free::sketch_level();
+            let mut state = swapped(idle(&level).state());
+            state.winner = Some(PLAYER);
+            Ending { state, ..quick(&level, None) }
+        })
+    }),
     ("week-won", || Shown::scene(|| tried(true, 0.))),
     ("week-lost", || Shown::scene(|| tried(false, 0.))),
     ("week-over", || Shown::scene(|| tried(true, 7. * 86_400.))),

@@ -5,13 +5,17 @@
 
 use kit::bar;
 use kit::plate::Told;
-use kit::{Picture, Tone};
+use kit::{Picture, Tone, shape};
 use planet::build::marks::Marks;
 use planet::build::moving::Move;
 use planet::build::sphere::{Point3, Tile, acos, cross, dot, lerp, mul, radius, sphere, sub, tile_at, unit};
 use planet::build::world::{Dress, Kind, Look, Pose, Race, Stand, Unit};
+use planet::turn::{self, FOLLOW, NEAR};
 use planet::{Blanket, Camera, Control, Frame, Globe, Vec3, View, between};
 use rules::{Cover, Level, State, TileId, campaign, neighbours};
+
+use std::cell::RefCell;
+use std::sync::atomic::Ordering::Relaxed;
 
 use super::hud::Zones;
 use crate::match_::{Match, PLAYER, Scenery};
@@ -104,6 +108,23 @@ enum Last {
     LeftOut,
 }
 
+/// At the rim: a base that is out of sight.
+#[derive(Clone, Copy)]
+struct Mark {
+    place: usize,
+    side: u8,
+    spot: [f64; 2],
+    /// Right and down.
+    way: [f64; 2],
+}
+
+/// From the middle of a mark to a corner, how far outside of the air it lies, and at least from the edge of the picture.
+const LARGE: f64 = 8.;
+const OUTSIDE: f64 = 7.;
+const INSIDE: f64 = 10.;
+/// Degrees the picture is turned at which the mark of the own base is there though one sees the base.
+const LEANS: f64 = 25.;
+
 pub(crate) struct Stage {
     globe: Globe,
     /// The tile of the planet for each tile of the rules, and back.
@@ -148,6 +169,18 @@ pub(crate) struct Stage {
     last: Last,
     /// The screen shows few pictures, even if none is drawn: nothing is won by leaving one out.
     lazy: bool,
+    /// It turns by itself until the first touch, and the part of a degree it has still to go.
+    rolls: bool,
+    part: f64,
+    /// A match opens near the own base.
+    at_home: bool,
+    /// Where the way to how it opens begins, and how much of it is done.
+    start: Option<(View, f64)>,
+    /// The tiles of the planet with a base, and whose they are.
+    bases: Vec<(usize, u8)>,
+    /// The marks in the last picture, and one that a finger is on, with where it came down.
+    marks: RefCell<Vec<Mark>>,
+    aimed: Option<(u32, [f32; 2], Mark)>,
     /// The shell tells of a pointer without a button: a mouse, more exact than a finger.
     mouse: bool,
     time: f64,
@@ -157,6 +190,13 @@ impl Stage {
     /// All sides are basalt.
     pub fn new(state: &State) -> Self {
         Self::of(state, Scenery::default())
+    }
+
+    /// The planet of a match.
+    pub fn played(state: &State, scenery: Scenery) -> Self {
+        let mut new = Self::of(state, scenery);
+        new.at_home = NEAR.load(Relaxed);
+        new
     }
 
     pub(crate) fn of(state: &State, Scenery { looks, home }: Scenery) -> Self {
@@ -174,7 +214,9 @@ impl Stage {
         let mut ids = vec![0; places.len()];
         places.iter().enumerate().for_each(|(id, place)| ids[*place] = id);
         let stands = ids.iter().map(|id| stand(state, *id)).collect();
-        Self::with(globe(stands), state.n, places, ids, middle)
+        let mut new = Self::with(globe(stands), state.n, places, ids, middle);
+        new.turned(state, &Marks::default());
+        new
     }
 
     /// The look of a level that cannot be played yet.
@@ -212,6 +254,13 @@ impl Stage {
             still: false,
             last: Last::Other,
             lazy: false,
+            rolls: false,
+            part: 0.,
+            at_home: false,
+            start: None,
+            bases: Vec::new(),
+            marks: RefCell::default(),
+            aimed: None,
             mouse: false,
             time: 0.,
         }
@@ -231,7 +280,10 @@ impl Stage {
     }
 
     fn turned(&mut self, state: &State, marks: &Marks) -> (Vec<Stand>, Marks) {
-        let stands = self.ids.iter().map(|id| stand(state, *id)).collect();
+        let stands: Vec<Stand> = self.ids.iter().map(|id| stand(state, *id)).collect();
+        let is_base = |stand: &Stand| stand.kind == Kind::Base && stand.side > 0;
+        let bases = stands.iter().enumerate().filter(|(_, stand)| is_base(stand));
+        self.bases = bases.map(|(at, stand)| (at, stand.side - 1)).collect();
         let runs = |id: &TileId| {
             let tile = &state.tiles[*id];
             tile.cover == Cover::Drill && tile.side == Some(PLAYER)
@@ -302,13 +354,160 @@ impl Stage {
 
     /// Out to the whole planet, wherever it was.
     pub fn out(&mut self) {
-        if self.control.heads().zoom > WHOLE {
-            self.whole();
+        let to = self.control.level(self.control.heads(), 0.);
+        self.taken();
+        self.control.fly_in(to, OUT);
+        (self.rolls, self.part) = (true, 0.);
+    }
+
+    /// It lies as it opens, so many degrees further round, and turns by itself until somebody touches it.
+    pub fn restart(&mut self, east: f64) {
+        let east = (east * 2.).round() / 2.;
+        if !self.untouched || self.aside != (east, 0.) || self.start.is_some() {
+            (self.untouched, self.aside, self.start, self.room) = (true, (east, 0.), None, None);
         }
+        (self.rolls, self.part) = (true, 0.);
+    }
+
+    /// On the way from a view to how it opens.
+    pub fn begin_from(&mut self, view: View, part: f64) {
+        (self.untouched, self.start, self.room) = (true, Some((view, part)), None);
+        (self.aside, self.rolls) = ((0., 0.), false);
+    }
+
+    /// Turns by itself, slowly where its land is. `speed`: degrees a second.
+    pub fn roll(&mut self, seconds: f64, still: bool, speed: f64) {
+        if !self.rolls || still || self.control.moves() || self.room.is_none() {
+            return;
+        }
+        let [east, north] = self.away();
+        self.part += speed * (1. - 0.8 * east.to_radians().cos()) * seconds;
+        if self.part >= 0.5 {
+            let goes = (self.part * 2.).floor() / 2.;
+            self.part -= goes;
+            self.turn([goes, -north.clamp(-1., 1.)]);
+        }
+    }
+
+    /// Seconds until it has turned on.
+    pub fn rolls(&self, still: bool) -> Option<f64> {
+        (self.rolls && !still).then_some(1. / 24.)
+    }
+
+    /// Out to the whole planet, a little with each picture.
+    pub fn calm(&mut self) {
+        let view = self.control.view();
+        if view.zoom > 0. {
+            self.control.jump(View { zoom: if view.zoom < 0.03 { 0. } else { view.zoom * 0.8 }, ..view });
+            self.stale = true;
+        }
+    }
+
+    pub fn view(&self) -> View {
+        self.control.view()
+    }
+
+    /// Nobody has touched it: no mark points anywhere while it turns by itself.
+    fn find_marks(&self, picture: &Picture) -> Vec<Mark> {
+        let (Some(Room { x, y, frame }), Some([a, b, radius])) = (self.room, self.circle()) else {
+            return Vec::new();
+        };
+        if self.rolls {
+            return Vec::new();
+        }
+        let free = (frame.below - frame.above) / 2.;
+        let middle = [frame.width as f64 / 2. + f64::from(x), frame.height as f64 / 2. - free + f64::from(y)];
+        let radius = radius - bar::FAR + OUTSIDE;
+        let low = (f64::from(y) + frame.height as f64 - frame.below + 14.).min(picture.height as f64 - INSIDE);
+        let edges = [
+            [INSIDE, picture.width as f64 - INSIDE],
+            [(f64::from(y) + frame.above - 14.).max(INSIDE), low],
+        ];
+        let mark = |&(place, side): &(usize, u8)| {
+            let up = self.globe.up(place);
+            let leans = side == PLAYER as u8 && turn::is_free() && self.control.tilt().abs() > LEANS;
+            let [right, up] = self.control.points(up).or(leans.then(|| self.control.toward(up)))?;
+            let way = [right, -up];
+            // To the circle around the planet, or to the edge of what is free, whatever comes first.
+            let from = [middle[0] - a, middle[1] - b];
+            let along = from[0] * way[0] + from[1] * way[1];
+            let rest = along * along - from[0] * from[0] - from[1] * from[1] + radius * radius;
+            let mut far = -along + rest.max(0.).sqrt();
+            for i in 0..2 {
+                if way[i].abs() > 1e-6 {
+                    far = far.min((edges[i][usize::from(way[i] > 0.)] - middle[i]) / way[i]);
+                }
+            }
+            Some(Mark { place, side, spot: [0, 1].map(|i| middle[i] + way[i] * far), way })
+        };
+        let mut marks: Vec<Mark> = self.bases.iter().filter_map(mark).collect();
+        // Two never lie on each other.
+        for _ in 0..12 {
+            for i in 0..marks.len() {
+                for k in i + 1..marks.len() {
+                    let [p, q] = [marks[i].spot, marks[k].spot];
+                    let (u, v) = (q[0] - p[0], q[1] - p[1]);
+                    let apart = u.hypot(v);
+                    if apart < 2.2 * LARGE {
+                        let (u, v) = if apart < 0.1 { (1., 0.) } else { (u / apart, v / apart) };
+                        let goes = (2.2 * LARGE - apart) / 2. + 0.1;
+                        marks[i].spot = [p[0] - u * goes, p[1] - v * goes];
+                        marks[k].spot = [q[0] + u * goes, q[1] + v * goes];
+                    }
+                }
+            }
+            for mark in &mut marks {
+                mark.spot = [0, 1].map(|i| mark.spot[i].clamp(edges[i][0], edges[i][1].max(edges[i][0])));
+            }
+        }
+        marks
+    }
+
+    /// Marks at the rim point to the bases that are out of sight, with the cuts of their side.
+    pub fn draw_marks(&self, picture: &mut Picture) {
+        let marks = self.find_marks(picture);
+        for Mark { side, spot, way: [right, down], .. } in &marks {
+            let [x, y] = spot.map(|v| v.round() as i32);
+            let half = LARGE.ceil() as i32 + 1;
+            // Its three corners lie equally far from the middle.
+            let inside = |u: f64, v: f64| {
+                let (along, across) = (u * right + v * down, v * right - u * down);
+                let low = LARGE / 2.;
+                -along <= low && along / 2. + across.abs() * 0.866 <= low
+            };
+            let place = [x - half, y - half, 2 * half, 2 * half];
+            shape::trace(picture, place, inside, [Tone::side(*side), Tone::Night]);
+            let cuts = f64::from(*side);
+            for (i, k) in (0..2 * half).flat_map(|i| (0..2 * half).map(move |k| (i, k))) {
+                let [u, v] = [i, k].map(|at| f64::from(at - half) + 0.5);
+                let along = u * right + v * down;
+                let is_cut = (0..*side).any(|cut| (along - (f64::from(cut) - (cuts - 1.) / 2.) * 3. + 0.3).abs() < 0.5);
+                if is_cut && inside(u, v) {
+                    picture.set(place[0] + i, place[1] + k, Tone::Night);
+                }
+            }
+        }
+        *self.marks.borrow_mut() = marks;
+    }
+
+    fn mark_at(&self, x: f32, y: f32) -> Option<Mark> {
+        let point = self.room?.frame.point;
+        let away = |mark: &Mark| (mark.spot[0] - f64::from(x)).hypot(mark.spot[1] - f64::from(y)) * point;
+        let marks = self.marks.borrow();
+        marks.iter().filter(|mark| away(mark) < FINGER / 2.).min_by(|a, b| away(a).total_cmp(&away(b))).copied()
+    }
+
+    /// To a base: the own one stands upright then.
+    fn go_to(&mut self, mark: Mark) {
+        let (up, zoom) = (self.globe.up(mark.place), self.control.heads().zoom);
+        self.taken();
+        let own = mark.side == PLAYER as u8;
+        self.control.fly(if own { self.control.upright(up, zoom) } else { self.control.facing(up, zoom) });
     }
 
     /// The planet is in the hand of the player: it goes nowhere by itself.
     fn taken(&mut self) {
+        self.rolls = false;
         self.untouched = false;
         self.wanted.clear();
         (self.follows, self.left, self.lost, self.returns) = (None, None, None, None);
@@ -419,7 +618,30 @@ impl Stage {
         let room = self.room?;
         let to = |x: f32, y: f32| (x - room.x as f32, y - room.y as f32);
         match input {
+            Input::Press { id, x, y } if !self.control.held() && self.mark_at(x, y).is_some() => {
+                self.aimed = self.mark_at(x, y).map(|mark| (id, [x, y], mark));
+            }
+            Input::Release { id, .. } if self.aimed.is_some_and(|(finger, ..)| finger == id) => {
+                let (.., mark) = self.aimed.take()?;
+                self.go_to(mark);
+            }
+            Input::Cancel { id } if self.aimed.is_some_and(|(finger, ..)| finger == id) => self.aimed = None,
+            Input::Move { id, x, y } if self.aimed.is_some_and(|(finger, ..)| finger == id) => {
+                let (_, [a, b], _) = self.aimed?;
+                if f64::from((x - a).hypot(y - b)) * room.frame.point > 10. {
+                    self.aimed = None;
+                    self.tap(Input::Press { id, x: a, y: b });
+                    self.aimed = None;
+                    let (a, b) = to(a, b);
+                    self.control.press(id, a, b, !self.mouse);
+                }
+            }
+            Input::Slide { right, down } => {
+                self.taken();
+                self.control.slide(right.into(), down.into());
+            }
             Input::Press { id, x, y } => {
+                self.rolls = false;
                 (self.untouched, self.lazy) = (false, false);
                 // What a tap has stopped is soon over.
                 self.returns = self.returns.map(|(view, _)| (view, OUT));
@@ -485,7 +707,14 @@ impl Stage {
             if self.untouched {
                 let (east, near) = self.aside;
                 let view = self.opens(near);
-                self.control.jump(View { lon: view.lon + east, lat: view.lat + self.north, ..view });
+                let view = View { lon: view.lon + east, lat: view.lat + self.north, ..view };
+                let own = self.bases.iter().find(|(_, side)| *side == PLAYER as u8);
+                let home = own.filter(|_| self.at_home);
+                let view = home.map_or(view, |(at, _)| self.control.upright(self.globe.up(*at), 1.));
+                self.control.jump(match self.start {
+                    Some((from, part)) => turn::part(from, view, part),
+                    None => view,
+                });
             }
         }
         self.go();
@@ -513,6 +742,19 @@ impl Stage {
         self.picture = self.globe.paint(self.seen, room.frame, time, !still, still);
         self.stale = false;
         true
+    }
+
+    /// The planet without its sky, over what is there.
+    pub fn draw_over(&self, picture: &mut Picture) {
+        let Some(Room { x, y, .. }) = self.room else { return };
+        picture.palette = self.picture.palette;
+        let wide = self.picture.width;
+        for (i, tone) in self.picture.tones.iter().enumerate() {
+            let (across, down) = ((i % wide) as i32, (i / wide) as i32);
+            if !self.globe.is_sky(across, down) {
+                picture.set(x + across, y + down, *tone);
+            }
+        }
     }
 
     /// Copies the planet into the picture.
@@ -652,6 +894,9 @@ impl Stage {
 
     /// A rival moves: as near as all tiles of the first list that fits in one picture, in so many seconds.
     pub fn follow(&mut self, lists: &[Vec<TileId>], seconds: f64) {
+        if !FOLLOW.load(Relaxed) {
+            return;
+        }
         let place = |ids: &Vec<TileId>| ids.iter().map(|id| self.places[*id]).collect();
         self.follows = Some((lists.iter().map(place).collect(), seconds));
         self.stale = true;
@@ -659,6 +904,9 @@ impl Stage {
 
     /// The rivals are done: to what they took, the most important first, else back to where the player left it.
     pub fn go_back(&mut self, lost: &[TileId]) {
+        if !FOLLOW.load(Relaxed) {
+            return;
+        }
         self.lost = Some(lost.iter().map(|id| self.places[*id]).collect());
         self.stale = true;
     }
@@ -682,8 +930,7 @@ impl Stage {
         let mut ways: Vec<[i32; 2]> = (-60..=60).flat_map(|i| (-30..=30).map(move |j| [i, j])).collect();
         ways.sort_by_key(|[i, j]| i * i + j * j);
         let view = |[i, j]: [i32; 2]| {
-            let lon = (from.lon + f64::from(i) * 3. + 180.).rem_euclid(360.) - 180.;
-            self.control.bound(View { lon, lat: from.lat + f64::from(j) * 3., ..from })
+            self.control.beside(from, f64::from(i) * 3., f64::from(j) * 3.)
         };
         let seen = ways.into_iter().map(view).filter_map(|view| Some((misses(&view)?, view)));
         let to = seen.min_by_key(|(misses, _)| *misses);
@@ -709,7 +956,7 @@ impl Stage {
 
     /// Where a match opens, from the whole planet, 0, over Near, 1, to the nearest view.
     fn opens(&self, part: f64) -> View {
-        self.control.facing(self.middle, part.min(self.control.most()))
+        self.control.upright(self.middle, part.min(self.control.most()))
     }
 
     /// Comes nearer to a tile that is too small for a finger, from the whole planet and only from there: else the
@@ -1590,25 +1837,5 @@ mod tests {
         let back = stage.control.view();
         // Near, the same ground is seen from 30 degrees south of it.
         assert!((back.lon - opens.lon).abs() < 0.1 && (opens.lat - back.lat - 30.).abs() < 0.5, "{back:?}");
-    }
-}
-
-#[cfg(test)]
-mod sketch {
-    use super::*;
-    #[test]
-    fn far_bases() {
-        let tiles = sphere(5);
-        for planet in 0..400 {
-            let level = rules::Free { size: 5, rivals: 3, sharp: 1, planet }.level();
-            let bases: Vec<_> = (0..tiles.len()).filter(|i| level.first.tiles[*i].cover == Cover::Base).collect();
-            let own = bases.iter().find(|i| level.first.tiles[**i].side == Some(PLAYER)).unwrap();
-            let far = |i: &usize| dot(tiles[*own].ground.up, tiles[*i].ground.up).acos().to_degrees().round();
-            let mut all: Vec<f64> = bases.iter().filter(|i| *i != own).map(far).collect();
-            all.sort_by(f64::total_cmp);
-            if all[2] > 150. && all[0] < 75. && all[1] < 110. {
-                println!("FAR {planet} {all:?}");
-            }
-        }
     }
 }

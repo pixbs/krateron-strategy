@@ -390,6 +390,11 @@ impl Control {
         View { lon: atan2(x, z).to_degrees(), lat, zoom, roll: 0. }
     }
 
+    /// This view so near, with north above.
+    pub fn level(&self, view: View, zoom: f64) -> View {
+        self.upright(rough(turn::sum(self.lines_at(view.zoom)[2], turn::of(view))), zoom)
+    }
+
     /// The same by the shortest turn from a view.
     fn rolled(&self, from: View, ground: Vec3, zoom: f64) -> View {
         // what lies in the middle stays there while it comes nearer
@@ -554,8 +559,9 @@ impl Control {
         let t = ((pole - LETS[1]) / (LETS[0] - LETS[1])).clamp(0., 1.);
         let firm = t * t * (3. - 2. * t);
         // Little is made good at once, much only so fast.
+        let still = self.still;
         let goes = |leans: f64, tight: f64| {
-            if self.still || leans.abs() < 0.05 || firm == 1. && leans.abs() < 6. {
+            if still || leans.abs() < 0.05 || firm == 1. && leans.abs() < 6. {
                 return leans;
             }
             let most = RUSH * seconds;

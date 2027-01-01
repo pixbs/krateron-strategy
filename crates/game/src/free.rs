@@ -9,7 +9,7 @@ use planet::{Frame as Space, Home};
 use rules::{FREE, Free, Level, Random, State as Board, planets};
 
 use crate::match_::{PLAYER, Scenery};
-use crate::near;
+use crate::near::{self, Near};
 use crate::place::{AIR, Frame, Go, Main, Place, Shared, comb, room};
 use crate::play::hud::Zones;
 use crate::play::stage::{Room, Stage};
@@ -29,8 +29,6 @@ const PARTS: [&str; 4] = ["free", "size6", "rivals3", "sharp3"];
 const FIGURES: [&str; 10] = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"];
 /// Milliseconds a key shakes.
 const SHAKEN: f64 = 240.;
-/// Degrees a second: once around in a minute.
-const TURN: f64 = 6.;
 /// Radius of a planet that is seen whole, as a part of the square it lies in.
 pub(crate) const RADIUS: f64 = 0.46;
 /// Milliseconds until the chosen planet lies as the match opens.
@@ -285,9 +283,8 @@ impl Setup {
     fn under(&self, zones: &Zones, spot: (i32, i32)) -> Option<Item> {
         let Laid { main, row, plate } = self.laid(zones);
         let key = main.into_iter().chain(row).find(|(.., place)| inside(*place, spot));
-        let [x, y, size] = self.square(zones);
-        let is_planet = self.typed.is_none() && !inside(plate, spot) && inside([x, y, size, size], spot);
-        key.map(|(item, ..)| item).or(is_planet.then_some(Item::Planet))
+        let _ = plate;
+        key.map(|(item, ..)| item)
     }
 
     /// Left, top and size of the square the planet lies in: in what keys and plate leave free.
@@ -435,11 +432,9 @@ pub(crate) struct FreePlay {
     home: Home,
     /// The match that was left: its number, how it stands and how it looks.
     left: Option<(u32, Board, Scenery)>,
-    /// None: this planet was not painted yet.
-    stage: Option<Stage>,
-    shot: Option<Shot>,
-    /// Pixels it has turned, and how it looks then.
-    turned: Option<(i32, Shot)>,
+    near: Near,
+    /// On the way to the match.
+    leaving: Option<Stage>,
     /// Seconds since this planet is there.
     time: f64,
     finger: Option<Finger>,
@@ -481,9 +476,8 @@ impl FreePlay {
             own: Look::default(),
             home: Home::default(),
             left: None,
-            stage: None,
-            shot: None,
-            turned: None,
+            near: Near::default(),
+            leaving: None,
             time: 0.,
             finger: None,
             leaves: None,
@@ -500,7 +494,8 @@ impl FreePlay {
             Did::Chose => shared.output.sounds.push(Sound::Choose),
             Did::Other => {
                 shared.output.sounds.push(Sound::Choose);
-                (self.stage, self.shot, self.turned, self.time) = (None, None, None, 0.);
+                self.near.forget();
+                self.near.comes(0.);
             }
             Did::Play => {
                 shared.output.sounds.push(Sound::Tap);
@@ -515,7 +510,7 @@ impl FreePlay {
                 // From here on the way out of a match leads to the map again.
                 shared.set_free(None);
                 shared.save.free = free;
-                let east = (self.time * TURN + 180.).rem_euclid(360.) - 180.;
+                let east = self.near.view().map_or(0., |view| view.lon);
                 self.go = Some(Go::Far(east.round() as i32));
             }
         }
@@ -535,48 +530,10 @@ impl FreePlay {
         Stage::of(&level.first, self.scenery(&level))
     }
 
-    fn stage(&mut self) -> &mut Stage {
-        if self.stage.is_none() {
-            self.stage = Some(self.planet());
-        }
-        self.stage.as_mut().expect("it was made")
-    }
-
-    fn take(&mut self, size: i32, east: f64, zones: &Zones) -> Shot {
-        let stage = self.stage();
-        stage.aside(east, 0.);
-        Shot::take(stage, room(size, zones))
-    }
-
-    /// Paints the planet as it lies at first, if there is no such picture. True if it did.
-    fn prepare(&mut self, size: i32, zones: &Zones) -> bool {
-        let there = self.shot.as_ref().is_some_and(|shot| shot.size == size);
-        if !there {
-            self.shot = Some(self.take(size, 0., zones));
-            if self.turned.take().is_some() {
-                self.turn(size, zones);
-            }
-        }
-        !there
-    }
-
-    /// Paints the planet if it has turned by a pixel. True if it has.
-    fn turn(&mut self, size: i32, zones: &Zones) -> bool {
-        let pixels = (self.time * speed(size)) as i32;
-        let turns = pixels != self.turned.as_ref().map_or(0, |(before, _)| *before);
-        if turns {
-            let east = f64::from(pixels) / speed(size) * TURN;
-            self.turned = Some((pixels, self.take(size, east % 360., zones)));
-        }
-        turns
-    }
-
-    fn draw(&self, picture: &mut Picture, zones: &Zones) {
+    fn draw(&mut self, picture: &mut Picture, zones: &Zones, still: bool) {
         draw_stars(picture, &HERE, self.time);
-        if let Some(shot) = self.turned.as_ref().map(|(_, shot)| shot).or(self.shot.as_ref()) {
-            let [x, y, _] = self.setup.square(zones);
-            shot.draw(picture, x, y);
-        }
+        let lands = self.lands(zones);
+        self.near.draw_live(picture, lands, zones, still);
         let held = self.finger.as_ref().filter(|finger| !finger.drags);
         self.setup.draw(picture, zones, held.and_then(|finger| self.setup.under(zones, finger.from)));
     }
@@ -588,8 +545,18 @@ impl Place for FreePlay {
         if self.leaves.is_some() {
             return;
         }
+        let free = match input {
+            Input::Press { x, y, .. } => {
+                let spot = zones.pixel(x, y);
+                self.setup.under(&zones, spot).is_none() && !inside(self.setup.laid(&zones).plate, spot)
+            }
+            _ => false,
+        };
+        // The arrows lead from key to key here.
+        if !matches!(input, Input::Key(_)) && self.near.input(input, &zones, free && self.finger.is_none()) {
+            return;
+        }
         match input {
-            Input::Screen(_) => self.turned = None,
             Input::Press { id, x, y } if self.finger.is_none() => {
                 (self.setup.focus, self.setup.over) = (None, None);
                 self.finger = Some(Finger { id, from: zones.pixel(x, y), drags: false });
@@ -625,34 +592,32 @@ impl Place for FreePlay {
         if let Some(ms) = self.leaves {
             let ms = if still { NEARER } else { ms + seconds * 1000. };
             self.leaves = Some(ms);
-            let east = (self.time * TURN + 180.).rem_euclid(360.) - 180.;
             draw_stars(picture, &HERE, self.time);
-            let [x, y, size] = self.setup.square(&zones);
-            let stage = self.stage();
-            stage.aside(east * (1. - eased(ms)), 0.);
+            let (at, radius) = self.lands(&zones);
+            let view = self.near.view();
+            let mut stage = self.leaving.take().unwrap_or_else(|| self.planet());
             // Day comes from the planet, as on the map.
             let corner = f64::from(zones.width).hypot(zones.height.into());
-            disc(picture, [x + size / 2, y + size / 2], eased(ms) * corner, stage.sky());
-            nearer(stage, picture, &zones, [x, y, size], ms);
+            disc(picture, at, eased(ms) * corner, stage.sky());
+            near::leave(&mut stage, picture, &zones, (at, radius), (view, eased(ms)));
+            self.leaving = Some(stage);
             let level = self.setup.free.number();
             let go = if self.is_left().is_some() { Go::Left } else { Go::Play { level, hard: false } };
             let go = (ms >= NEARER).then_some(go);
             return Frame { fresh: true, next: Some(0.), go };
         }
-        let [.., size] = self.setup.square(&zones);
         let moved = self.setup.step(seconds, still);
-        let painted = self.prepare(size, &zones);
-        let mut fresh = shared.stale || moved || painted;
-        let mut next = fresh.then_some(0.);
-        if !moved && !painted && self.finger.is_none() && !still {
-            self.time += seconds;
-            fresh |= self.turn(size, &zones);
-            let pixel = ((self.time * speed(size)).floor() + 1.) / speed(size);
-            next = Some((pixel - self.time).max(0.001));
+        if !self.near.knows(0) {
+            self.near.add(0, self.planet());
         }
+        self.time += if still { 0. } else { seconds };
+        let lands = self.lands(&zones);
+        let (turned, wants) = self.near.live(0, lands, &zones, seconds, still);
+        let fresh = shared.stale || moved || turned;
         if fresh {
-            self.draw(picture, &zones);
+            self.draw(picture, &zones, still);
         }
+        let next = if moved || shared.stale { Some(0.) } else { wants };
         Frame { fresh, next, go: self.go.take() }
     }
 
@@ -740,11 +705,6 @@ fn sky(picture: &Picture, stage: &Stage) -> Vec<bool> {
     sky
 }
 
-/// Pixels a second that the middle of a planet of this size goes.
-fn speed(size: i32) -> f64 {
-    TURN.to_radians() * RADIUS * f64::from(size)
-}
-
 pub(crate) fn inside([left, top, width, height]: [i32; 4], (x, y): (i32, i32)) -> bool {
     (left..left + width).contains(&x) && (top..top + height).contains(&y)
 }
@@ -795,7 +755,54 @@ pub(crate) fn title(free: Free) -> String {
 /// What the scenes and the tests set up.
 pub(crate) const SHOWN: Free = Free { size: 5, rivals: 2, sharp: 3, planet: 471 };
 
+/// SKETCH: three rivals, one on the far side.
+pub(crate) const SKETCH: Free = Free { size: 5, rivals: 3, sharp: 1, planet: 0 };
+
+/// The same with the last rival on the far side, and a way to him.
+pub(crate) fn sketch_level() -> Level {
+    use planet::build::sphere::{dot, sphere};
+    use rules::{Cover, neighbours};
+    let mut level = SKETCH.level();
+    let first = &mut level.first;
+    let (n, ground) = (first.n, sphere(first.n));
+    let apart = |a: usize, b: usize| dot(ground[a].ground.up, ground[b].ground.up);
+    let base = |first: &Board, side| {
+        let is = |tile: &rules::Tile| tile.cover == Cover::Base && tile.side == Some(side);
+        first.tiles.iter().position(is).expect("each side has a base")
+    };
+    let rival = *first.sides.last().expect("there are sides");
+    let (own, old) = (base(first, PLAYER), base(first, rival));
+    let far = (0..ground.len()).min_by(|a, b| apart(own, *a).total_cmp(&apart(own, *b))).expect("there are tiles");
+    let mut at = old;
+    while at != far {
+        at = *neighbours(n, at).iter().max_by(|a, b| apart(far, **a).total_cmp(&apart(far, **b))).expect("one is nearer");
+        first.tiles[at].land = true;
+    }
+    for near in neighbours(n, far) {
+        first.tiles[*near].land = true;
+        neighbours(n, *near).iter().step_by(2).for_each(|next| first.tiles[*next].land = true);
+    }
+    let left = first.tiles[old].clone();
+    let mut unit = None;
+    for tile in first.tiles.iter_mut().filter(|tile| tile.side == Some(rival)) {
+        unit = unit.or(tile.unit.take());
+        (tile.side, tile.cover, tile.base_born) = (None, Cover::Empty, None);
+    }
+    (first.tiles[far].side, first.tiles[far].cover, first.tiles[far].base_born) =
+        (left.side, left.cover, left.base_born);
+    for near in neighbours(n, far) {
+        first.tiles[*near].side = Some(rival);
+        first.tiles[*near].cover = Cover::Empty;
+    }
+    first.tiles[neighbours(n, far)[0]].unit = unit;
+    if let Some(store) = first.stores.remove(&old) {
+        first.stores.insert(far, store);
+    }
+    level
+}
+
 pub(crate) const SCENES: &[Scene] = &[
+    ("sketch-free", || Box::new(FreePlay::of(Setup::new(SKETCH)))),
     ("free", || Box::new(FreePlay::of(Setup::new(SHOWN)))),
     ("free-bought", || {
         let mut shared = crate::map::bought();

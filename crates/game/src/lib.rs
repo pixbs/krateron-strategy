@@ -87,6 +87,11 @@ pub enum Input {
         y: f32,
         notches: f32,
     },
+    /// Two fingers on a trackpad slide the planet by so many pixels of the screen.
+    Slide {
+        right: f32,
+        down: f32,
+    },
     Key(Key),
     /// The key of [`Key::Accept`] is let go, or the keyboard has left the game.
     KeyUp,
@@ -221,6 +226,21 @@ impl Game {
     /// One screen in one state, as `cargo x look` and `?scene=` show it.
     pub fn scene(name: &str) -> Option<Self> {
         Some(Self { is_scene: true, ..Self::at(Shared::new(None), scenes::open(name)?, true) })
+    }
+
+    /// SKETCH: 0 a free ball, 1 the camera follows a rival.
+    pub fn switch(which: usize, on: bool) {
+        let all = [&planet::turn::FREE, &planet::turn::FOLLOW];
+        all[which].store(on, std::sync::atomic::Ordering::Relaxed);
+    }
+
+    /// SKETCH: the five screens with a planet.
+    pub fn sketch(which: usize) -> Option<Self> {
+        planet::turn::NEAR.store(true, std::sync::atomic::Ordering::Relaxed);
+        match which {
+            0 => Some(Self::level(&free::sketch_level(), false)),
+            _ => Self::scene(["sketch-map", "week", "sketch-free", "sketch-win"].get(which - 1)?),
+        }
     }
 
     /// A match of this level from its start, whether or not the game leads to it.

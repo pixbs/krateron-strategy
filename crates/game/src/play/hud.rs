@@ -72,6 +72,11 @@ impl Zones {
         ((x / self.scale).floor() as i32, ((y + self.above) / self.scale).floor() as i32)
     }
 
+    /// Pixels of the picture for so many of the screen.
+    pub fn length(&self, far: f32) -> f32 {
+        far / self.scale
+    }
+
     /// A picture of this height without a pixel, for what only asks where a part stands.
     pub(super) fn floor(&self) -> Picture {
         Picture::new(0, self.height as usize, Tone::Glacier)

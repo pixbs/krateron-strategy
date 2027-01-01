@@ -101,6 +101,35 @@ pub extern "C" fn start_scene() -> bool {
     true
 }
 
+thread_local! {
+    /// SKETCH: the screens that were left, each as it was.
+    static LEFT: RefCell<[Option<Shell>; 5]> = const { RefCell::new([const { None }; 5]) };
+    static HERE: std::cell::Cell<usize> = const { std::cell::Cell::new(0) };
+}
+
+/// SKETCH: one of the five screens, as it was left or from its start.
+#[unsafe(no_mangle)]
+pub extern "C" fn sketch(which: usize, anew: bool) {
+    let before = SHELL.take();
+    LEFT.with_borrow_mut(|left| {
+        left[HERE.replace(which)] = before;
+        let kept = left[which].take().filter(|_| !anew);
+        let new = || Game::sketch(which).map(|game| Shell { game, output: Output::default(), rgba: Vec::new() });
+        SHELL.set(kept.or_else(new));
+    });
+}
+
+/// SKETCH: 0 a free ball, 1 the camera follows a rival.
+#[unsafe(no_mangle)]
+pub extern "C" fn switch(which: usize, on: bool) {
+    Game::switch(which, on);
+}
+
+#[unsafe(no_mangle)]
+pub extern "C" fn slide(right: f32, down: f32) {
+    input(Input::Slide { right, down });
+}
+
 #[unsafe(no_mangle)]
 pub extern "C" fn screen(
     width: u32,

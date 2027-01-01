@@ -131,6 +131,13 @@ pub fn way(from: Axes, to: Axes) -> Point {
     stays.map(|v| v / far * std::f64::consts::PI)
 }
 
+/// A part of the way from one view to another.
+pub fn part(from: View, to: View, part: f64) -> View {
+    let axes = of(from);
+    let way = way(axes, of(to)).map(|v| v * part);
+    if part == 1. { to } else { view(turned(axes, way), from.zoom + (to.zoom - from.zoom) * part) }
+}
+
 /// The turn around `pivot` after which `north` lies straight above the middle; none if it never does.
 pub fn upright(pivot: Point, north: Point, up: Point) -> Option<f64> {
     let (d, side) = (dot(pivot, north), cross(pivot, north));
