@@ -16,7 +16,7 @@ export ASC_KEY="$(cat AuthKey_....p8)" ASC_KEY_ID=... ASC_ISSUER_ID=...
 6. `games.mjs apple` says that nothing differs: `docs/achievements.md`.
 7. `page.mjs 1.5.1 --review` sends the version, and with it each part of Game Center that no player has yet. If anything differs, it sends nothing.
 
-A new version goes live by itself after Apple's yes. By hand instead: App Store Connect, or `releaseType` `MANUAL`. 1.5.0 is by hand.
+A new version goes live by itself after Apple's yes. By hand instead: App Store Connect, or `releaseType` `MANUAL`.
 
 Tried on 1 January 2027: step 3, against 1.5.0 in the review. The steps that write did the same calls for 1.5.0 from an earlier script, this one has not written yet. Never seen so far: a second version, with its "What is new".
 
