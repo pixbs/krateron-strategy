@@ -18,6 +18,7 @@ mod shadow;
 mod sight;
 mod solid;
 mod steps;
+pub mod turn;
 
 pub use build::Globe;
 pub use camera::{Camera, Detail, Frame, Near, View};

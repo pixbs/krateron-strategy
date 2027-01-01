@@ -1592,3 +1592,23 @@ mod tests {
         assert!((back.lon - opens.lon).abs() < 0.1 && (opens.lat - back.lat - 30.).abs() < 0.5, "{back:?}");
     }
 }
+
+#[cfg(test)]
+mod sketch {
+    use super::*;
+    #[test]
+    fn far_bases() {
+        let tiles = sphere(5);
+        for planet in 0..400 {
+            let level = rules::Free { size: 5, rivals: 3, sharp: 1, planet }.level();
+            let bases: Vec<_> = (0..tiles.len()).filter(|i| level.first.tiles[*i].cover == Cover::Base).collect();
+            let own = bases.iter().find(|i| level.first.tiles[**i].side == Some(PLAYER)).unwrap();
+            let far = |i: &usize| dot(tiles[*own].ground.up, tiles[*i].ground.up).acos().to_degrees().round();
+            let mut all: Vec<f64> = bases.iter().filter(|i| *i != own).map(far).collect();
+            all.sort_by(f64::total_cmp);
+            if all[2] > 150. && all[0] < 75. && all[1] < 110. {
+                println!("FAR {planet} {all:?}");
+            }
+        }
+    }
+}
