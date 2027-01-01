@@ -28,13 +28,14 @@ Once for each clone: `git config core.hooksPath .githooks`.
 
 - One milestone is one version and is called so: number, then name. One that raises only the last number is called by its number alone, such as `1.3.1`. Every issue stands in the version it ships with. "Later" is no version: an issue leaves it before work on it starts. `conventions` enforces it.
 - `main` carries the next version, in `Cargo.toml` only. `ci` is red when that version has a tag. The build number is the count of commits, nobody types it.
-- The middle number goes up for a milestone, and that version gets a name. The last one goes up for a mend of what is released, without a name. The first one only when the owner says so.
+- The middle number goes up for a milestone, and that version gets a name. The last one goes up for every small change after that, a mend or a small feature, without a name: 1.5.1, 1.5.2. The first one only when the owner says so.
+- Two different builds never carry the same number. What was with testers is out: the next change has the next number.
 - Each version has one lead, who takes it from the plan to published without asking: merges, forms and texts at the stores, builds for testers, the tag, the reviews. The owner picks the name, types passwords and codes and accepts terms, nobody else does.
 - A merge goes to https://main-krateron.hey-41c.workers.dev only. The live web, TestFlight, the closed test on Google Play and GitHub get a version together, from one tag: `release.yml`.
 - To release: all issues of the milestone closed, what is new in all languages in `scripts/stores/new.txt`, `main` green, then `git tag v1.2.0 origin/main` and `git push origin v1.2.0`. A published release and its tag cannot be changed any more. A run that got no Mac from GitHub starts again by itself, ten times at most: `again.yml`.
 - Android and iPhone always carry the same version and build number, else `release.yml` stops.
 - After a release a pull request with the next version in `Cargo.toml` follows at once: until then `ci` is red.
-- Testers get a build of `main` in between with `gh workflow run release`: TestFlight only. With `-f testers=true` it goes into the closed test on Google Play too, and `scripts/stores/new.txt` has to tell of that version. The same commit can be released later, it is not uploaded twice.
+- Testers get tagged versions. So the last playtest comes before the tag, on https://main-krateron.hey-41c.workers.dev, and what testers find is the next small version. By hand, `gh workflow run release` only tries the upload itself: TestFlight, and with `-f testers=true` the closed test on Google Play too, where `scripts/stores/new.txt` has to tell of that version. The same commit can be released later, it is not uploaded twice.
 - A mend that cannot wait starts at the tag, not on `main`. On `main` its version would conflict and `ci` would not run, so its pull request goes against a branch made from the tag, such as `1.2`. Is it green and its issue closed by hand, its last commit gets the tag. A second pull request brings the mend to `main`.
 
 ## Decide, do not ask
