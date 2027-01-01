@@ -18,7 +18,7 @@ use super::hud::{Chosen, Press};
 use super::lost;
 use super::rival;
 use crate::controls;
-use crate::match_::{Lost, Match, PLAYER, knows, knows_energy};
+use crate::match_::{Lost, Match, PLAYER, called, knows, knows_energy};
 use crate::place::Still;
 use crate::scenes::Scene;
 use crate::words::{self, Named, named, word};
@@ -189,7 +189,7 @@ fn taken(state: &State, at: TileId, thing: Named) -> String {
 
 /// `Blue`.
 pub(crate) fn side(side: Side) -> Named {
-    match side {
+    match called(side) {
         Side::Red => named!("side.red"),
         Side::Yellow => named!("side.yellow"),
         Side::Green => named!("side.green"),

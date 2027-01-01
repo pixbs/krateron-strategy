@@ -6,7 +6,9 @@ import { show } from './controls.js'
 
 const canvas = document.getElementById('picture'), brush = canvas.getContext('2d', { alpha: false })
 const options = new URLSearchParams(location.search), KEEP = 'krateron'
-const { instance } = await WebAssembly.instantiateStreaming(fetch('krateron.wasm'))
+// As bytes: not every host says that it is wasm.
+const { instance } = await WebAssembly.instantiate(await (await fetch('krateron.wasm')).arrayBuffer())
+const ROW = 40
 const game = instance.exports
 
 const read = (at) => new TextDecoder().decode(new Uint8Array(game.memory.buffer, at, game.text_length()))
@@ -32,14 +34,20 @@ function tell() {
 }
 speak()
 
-write(options.get('scene') ?? '')
-const scene = options.has('scene') && game.start_scene()
-if (!scene) { write(kept()); game.start() }
+const scene = true, rows = document.querySelectorAll('nav button')
+/** One of the versions, or a screen that matters, from its start. */
+function open_scene(name) {
+  write(name)
+  game.start_scene()
+  for (const row of rows) row.ariaPressed = row.dataset.scene === name
+}
+open_scene(options.get('scene') ?? 'table')
+for (const row of rows) row.addEventListener('click', () => { open_scene(row.dataset.scene); slow(); measure(); canvas.focus() })
 tell()
 
 function measure() {
   const box = getComputedStyle(document.body), side = (name) => parseFloat(box.getPropertyValue(`padding-${name}`)) || 0
-  game.screen(Math.round(innerWidth * devicePixelRatio), Math.round(innerHeight * devicePixelRatio), devicePixelRatio, side('top'), side('right'), side('bottom'), side('left'))
+  game.screen(Math.round(innerWidth * devicePixelRatio), Math.round((innerHeight - ROW) * devicePixelRatio), devicePixelRatio, side('top'), side('right'), side('bottom'), side('left'))
   wake()
 }
 

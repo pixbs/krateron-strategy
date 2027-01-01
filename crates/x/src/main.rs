@@ -191,9 +191,36 @@ fn look(scene: &str, rest: &[&str]) -> Outcome {
 fn draw(scene: &str, screen: Screen, enlarge: usize) -> Result<Vec<u8>, String> {
     let mut game =
         Game::scene(scene).ok_or(format!("no such scene: {scene}. Known: {}", scenes().join(", ")))?;
-    game.input(Input::Still(true));
+    // For the sketch: `STEPS="40 130,200 10 60,300>60,400"`, pictures of 50 ms and taps or drags between them.
+    let steps = std::env::var("STEPS").unwrap_or_default();
+    game.input(Input::Still(steps.is_empty()));
     game.input(Input::Screen(screen));
     game.frame(0.0);
+    let scale = screen.scale() as f32;
+    let spot = |text: &str| {
+        let (x, y) = text.split_once(',')?;
+        Some((x.parse::<f32>().ok()? * scale + 1., y.parse::<f32>().ok()? * scale + 1.))
+    };
+    for step in steps.split_whitespace() {
+        if let Ok(count) = step.parse::<u32>() {
+            let now = std::time::Instant::now();
+            (0..count).for_each(|_| drop(game.frame(0.05)));
+            eprintln!("{count} pictures, {:?} each", now.elapsed() / count.max(1));
+            continue;
+        }
+        let (from, to) = step.split_once('>').unwrap_or((step, step));
+        let (Some((x, y)), Some((u, v))) = (spot(from), spot(to)) else { return Err(step.into()) };
+        game.input(Input::Press { id: 1, x, y });
+        for i in 1..=8 {
+            let part = i as f32 / 8.;
+            if from != to {
+                game.input(Input::Move { id: 1, x: x + (u - x) * part, y: y + (v - y) * part });
+                game.frame(0.016);
+            }
+        }
+        game.input(Input::Release { id: 1, x: u, y: v });
+        game.frame(0.016);
+    }
     let picture = game.picture();
     Ok(if enlarge == screen.scale() as usize {
         png::cut(picture, enlarge, screen.width as usize, screen.height as usize)

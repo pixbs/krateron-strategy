@@ -1,0 +1,20 @@
+// The figures at another size, as portraits.mjs does it: node small.mjs <0.75> <folder>
+import fs from 'fs'
+import {execFileSync} from 'child_process'
+import {inflateRawSync} from 'zlib'
+const root=import.meta.dirname+'/../../../'
+const big=+process.argv[2],out=process.argv[3],W=104*big,H=128*big,names=['ring','hood','lid','hat','harp','cap']
+const MOODS=['glad','low','think','surprise','worry','angry','alarm'],NOTHING=4,OPEN=5,STRING=6,SAME=9
+const NUMBER={0:0,2:1,4:2,7:3,15:NOTHING,16:6,18:7,39:8,20:2,23:10}
+fs.mkdirSync(out,{recursive:true})
+if(!fs.existsSync(out+'/poses.json'))execFileSync(process.execPath,['bake.mjs','poses',names.join(','),out+'/poses.json'],{cwd:root+'art/source/characters',env:{...process.env,BIG:String(big)},stdio:'inherit'})
+const inside=(pose,[x,y],name)=>{const keep=[...pose],open=[y*W+x],strings=new Set();while(open.length){const at=open.pop();if(pose[at]===NOTHING)pose[at]=OPEN;else if(pose[at]===STRING&&!strings.has(at))strings.add(at);else continue;if(at%W===0||at%W===W-1||at<W||at>=W*(H-1)){gaps[name]=(gaps[name]||0)+1;return keep}open.push(at-1,at+1,at-W,at+W)}return pose}
+const gaps={},AIR={ring:inside,harp:inside,cap:pose=>pose.map(is=>is===NOTHING?OPEN:is)}
+const pack=(pose,before)=>{const bytes=[];for(let at=0;at<pose.length;){const run=goes=>{let n=0;while(n<271&&at+n<pose.length&&goes(at+n))n++;return n},same=run(i=>pose[i]===before?.[i]),tone=run(i=>pose[i]===pose[at]),[number,length]=same>=tone?[SAME,same]:[pose[at],tone];bytes.push(...(length<16?[number*16+length]:[number*16,length-16]));at+=length}return bytes}
+const all=JSON.parse(fs.readFileSync(out+'/poses.json'))
+for(const name of names){const {z,an,n,at}=all[name],bytes=inflateRawSync(Buffer.from(z,'base64')),odd=new Set()
+const poses=an.map((wave,i)=>{const pose=Array.from(bytes.subarray(i*W*H,(i+1)*W*H),b=>{if(NUMBER[b]===undefined)odd.add(b);return NUMBER[b]??1});return AIR[name]?.(pose,wave,name)??pose})
+if(odd.size)console.log(name,'odd',[...odd])
+const slopes=an.flatMap(([x,y,slope])=>{const k=Math.round(slope*1000)&0xffff;return[x,y,k&255,k>>8]})
+fs.writeFileSync(`${out}/${name}.bin`,Buffer.from([n,...MOODS.flatMap(m=>at[m]),...slopes,...poses.flatMap((p,i)=>pack(p,poses[i-1]))]));console.log(name,n,fs.statSync(`${out}/${name}.bin`).size)}
+console.log('gaps',gaps)

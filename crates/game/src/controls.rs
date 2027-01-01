@@ -136,7 +136,7 @@ fn tile(state: &State, at: TileId) -> String {
 
 /// `blue`, where no sentence starts.
 pub(crate) fn whose(side: Side) -> Named {
-    match side {
+    match crate::match_::called(side) {
         Side::Red => named!("whose.red"),
         Side::Yellow => named!("whose.yellow"),
         Side::Green => named!("whose.green"),

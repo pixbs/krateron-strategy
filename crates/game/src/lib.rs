@@ -27,6 +27,7 @@ mod shown;
 pub mod sound;
 mod space;
 mod store;
+mod table;
 mod story;
 mod title;
 mod trails;

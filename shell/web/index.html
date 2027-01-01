@@ -19,25 +19,27 @@
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <style>
-      html, body { height: 100%; margin: 0; overflow: hidden; overscroll-behavior: none; background: #5f98a8; }
+      html, body { height: 100%; margin: 0; overflow: hidden; overscroll-behavior: none; background: #0c0a1e; }
       body { padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); box-sizing: border-box; }
-      canvas { position: fixed; top: 0; left: 0; display: block; image-rendering: pixelated; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; outline: none; }
+      canvas { position: fixed; top: 40px; left: 0; display: block; image-rendering: pixelated; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; outline: none; }
       /* Until the first picture the canvas would be a black box. */
       html:not([data-ready]) canvas { visibility: hidden; }
       /* The game's controls once more as real buttons, unseen: for screen readers and the keyboard. */
       #controls button { position: fixed; margin: 0; padding: 0; border: 0; opacity: 0; pointer-events: none; }
+      nav { position: fixed; inset: 0 0 auto 0; height: 40px; display: flex; align-items: center; justify-content: center; gap: 4px; background: #0c0a1e; font: 13px system-ui, sans-serif; z-index: 2; }
+      nav button { height: 30px; padding: 0 9px; border: 0; border-radius: 4px; background: none; color: #8fbac4; font: inherit; }
+      nav button[aria-pressed=true] { background: #363a82; color: #eff9f7; }
+      nav i { width: 1px; height: 18px; margin: 0 2px; background: #363a82; }
     </style>
   </head>
   <body>
+    <nav>
+      <button data-scene="table">Table</button><button data-scene="orbit">Orbit</button><button data-scene="machine">Machine</button>
+      <i></i>
+      <button data-scene="table-person">With a friend</button><button data-scene="hand-over">Hand-over</button>
+    </nav>
     <canvas id="picture" tabindex="0" role="application" aria-label="Krateron"></canvas>
     <div id="controls"></div>
     <script type="module" src="shell.js"></script>
-    <script>
-      // A start without a net: the build is kept. On this machine only with `?offline`, so that nobody
-      // looks at an old build. A preview has no sw.js at all.
-      if (!['localhost', '127.0.0.1'].includes(location.hostname) || location.search === '?offline') {
-        navigator.serviceWorker?.register('sw.js').catch(() => {})
-      }
-    </script>
   </body>
 </html>

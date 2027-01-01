@@ -1,6 +1,7 @@
 //! A match on the screen. Each part of it has its own file.
 
 pub(crate) mod ending;
+pub(crate) mod cover;
 mod figure;
 pub(crate) mod hand;
 pub(crate) mod hud;
@@ -29,7 +30,7 @@ use kit::{Picture, Tone};
 use planet::build::marks::Marks;
 use rules::{Command, Event, Purchase, Side, State, TileId, planets};
 
-use crate::match_::{Match, PLAYER, begin, find, played};
+use crate::match_::{Match, PLAYER, begin, called, find, played};
 use crate::place::{self, Frame, Go, Place, Shared};
 use crate::sound::{Ear, Sound};
 use crate::story::Page;
@@ -85,6 +86,8 @@ pub(crate) struct Play {
     ear: Ear,
     /// Somebody has won.
     ending: Option<Ending>,
+    /// The planet is hidden: the device goes to another person.
+    cover: Option<cover::Cover>,
     /// The planet with a thing on it that is not bought yet.
     ghost: Option<(Purchase, Picture)>,
     /// The match or the hand changed since the planet was told.
@@ -156,6 +159,7 @@ impl Play {
             aimed: false,
             ear: Ear::default(),
             ending: None,
+            cover: None,
             ghost: None,
             changed: true,
             moved: false,
@@ -187,8 +191,10 @@ impl Play {
             }
             Some(Begin::Level { level, hard }) => {
                 begin(shared, level, hard, false);
-                self.teach = Teach::of(shared);
-                self.lessons = Lessons::of(shared);
+                if shared.chairs.is_none() {
+                    self.teach = Teach::of(shared);
+                    self.lessons = Lessons::of(shared);
+                }
                 let Some(game) = &shared.save.playing else { return };
                 (game.state().clone(), game.scenery())
             }
@@ -205,14 +211,30 @@ impl Play {
         if let Some(level) = find(&shared.levels, game.level()) {
             self.stage = Some(Stage::of(&played(level, game.is_hard()).first, game.scenery()));
         }
-        self.teach = Teach::of(shared);
-        self.lessons = Lessons::of(shared);
+        if shared.chairs.is_none() {
+            self.teach = Teach::of(shared);
+            self.lessons = Lessons::of(shared);
+        }
         self.talk = Default::default();
         self.ending = None;
         self.watch = None;
         (self.tapped, self.aimed) = (false, false);
         self.fled.clear();
         self.stop();
+    }
+
+    /// The next person has the device: the planet opens at the base of their side.
+    fn sit(&mut self, shared: &mut Shared) {
+        self.cover = None;
+        let Some(game) = &mut shared.save.playing else { return };
+        game.sit();
+        self.stage = Some(Stage::of(game.state(), game.scenery()));
+        (self.ending, self.watch) = (None, None);
+        (self.tapped, self.aimed) = (false, false);
+        self.fled.clear();
+        self.stop();
+        shared.output.sounds.push(Sound::Turn);
+        shared.stale = true;
     }
 
     /// Gives a command of the player. Without one only the hand has changed.
@@ -765,172 +787,8 @@ fn ghost(stage: &mut Stage, now: &State, with: &State, marks: &Marks, room: Room
     picture
 }
 
-impl Place for Play {
-    fn input(&mut self, shared: &mut Shared, input: Input) {
-        self.ready(shared);
-        self.talk.count(input);
-        if matches!(input, Input::Press { .. } | Input::Key(_)) {
-            self.teach.touched();
-        }
-        let zones = Zones::new(&shared.screen);
-        let open = self.pause.is_open();
-        if !open && let Some(ending) = &mut self.ending {
-            match ending.input(shared, input) {
-                Ended::Past => drop(self.turn(&zones, input)),
-                Ended::Held => {}
-                Ended::Begun => self.again(shared),
-                Ended::Go(go) => self.go = Some(go),
-                Ended::Pause => self.pause.open(shared),
-            }
-            return;
-        }
-        if !open && self.tree.is_open() && input == Input::Key(Key::Back) {
-            return self.close();
-        }
-        match self.pause.input(shared, input) {
-            Paused::Past => {}
-            held @ (Paused::Held | Paused::Again) => {
-                if !open {
-                    self.stop();
-                }
-                self.changed = true;
-                let runs = shared.save.playing.as_ref().is_some_and(|game| game.winner().is_none());
-                if self.ending.is_some() && runs {
-                    self.again(shared);
-                }
-                let fresh = shared.save.playing.as_ref().is_some_and(|game| game.kept().is_empty());
-                if held == Paused::Again || fresh && !self.teach.is_fresh() {
-                    self.teach = Teach::of(shared);
-                    self.talk.stop();
-                }
-                return;
-            }
-            Paused::Go(go) => {
-                self.go = Some(go);
-                return;
-            }
-        }
-        if self.talk.speaks() {
-            if self.talk.lifts(input) && hud::is_pause(&zones, input) {
-                self.pause.open(shared);
-                self.stop();
-                shared.output.sounds.push(Sound::Tap);
-                return;
-            }
-            let beside = self.talk.is_beside(&zones, input);
-            // In the middle of a turn a tap on the board is meant for the board.
-            if self.talk.cuts_in
-                && beside
-                && self.talk.lifts(input)
-                && let Some(at) = self.under(shared, &zones, input)
-                && let Some(speech) = self.talk.leave()
-            {
-                self.changed = true;
-                self.heard(shared, speech);
-                if let Some(stage) = &mut self.stage {
-                    self.talk.free(stage);
-                }
-                return self.hand(shared, Some(at));
-            }
-            // He says how the planet is turned: who does it at once has understood.
-            if let Some(press) = self.talk.is_shown(&zones, input)
-                && let Some(speech) = self.talk.leave()
-            {
-                self.changed = true;
-                self.talk.stay();
-                self.heard(shared, speech);
-                self.turn(&zones, press);
-                self.turn(&zones, input);
-                return self.teach.dragged(&mut shared.save.heard);
-            }
-            let said = self.talk.input(shared, &zones, input);
-            if let Some(stage) = &mut self.stage {
-                self.talk.look(stage, &zones);
-            }
-            if let Some(speech) = said {
-                self.changed = true;
-                // A tap on what he speaks of ends his last word and chooses it.
-                let on = |at: &TileId| beside && self.under(shared, &zones, input) == Some(*at);
-                let at = speech.at.last().copied().flatten().filter(on);
-                self.heard(shared, speech);
-                if let Some(stage) = &mut self.stage {
-                    self.talk.free(stage);
-                }
-                if at.is_some() {
-                    self.hand(shared, at);
-                }
-            }
-            return;
-        }
-        let Some(game) = &shared.save.playing else { return };
-        if self.tree.is_open() && !matches!(input, Input::Key(_)) {
-            let touched = self.tree.touch(game, &zones, input);
-            if self.learn(shared, touched) {
-                return;
-            }
-        }
-        if !self.covered()
-            && let Some(stage) = &mut self.stage
-            && input == Input::Key(Key::Whole)
-        {
-            stage.whole();
-            if let Some(watch) = &mut self.watch {
-                watch.touch(stage, input, None);
-            }
-            return;
-        }
-        if let Input::Key(key) = input {
-            return self.key(shared, key);
-        }
-        let Some(game) = &shared.save.playing else { return };
-        // The planet behind a lesson cannot be seen, so nothing there is chosen. It can be turned.
-        let lesson = self.lesson(game, &zones);
-        let is_seen = |[x, y]: [i32; 2]| {
-            lesson.is_none_or(|[left, top, width, height]| {
-                !(left..left + width).contains(&x) || !(top..top + height).contains(&y)
-            })
-        };
-        let touch = self.hud.touch(&self.view(game), &zones, input);
-        let tile = match input {
-            Input::Hover { x, y } | Input::Press { x, y, .. } | Input::Move { x, y, .. }
-                if touch == Touch::Past =>
-            {
-                let (x, y) = zones.pixel(x, y);
-                self.stage.as_ref().filter(|_| is_seen([x, y])).and_then(|stage| stage.under([x, y])?.tile)
-            }
-            _ => None,
-        };
-        let aim = self.hand.aims(game, tile);
-        self.changed |= std::mem::replace(&mut self.hand.aim, aim) != aim;
-        match touch {
-            Touch::Tap(press) => self.press(shared, press),
-            Touch::Held => {
-                if let (Input::Release { .. }, Some(press)) = (input, self.hud.refused()) {
-                    shared.output.sounds.push(Sound::No);
-                    self.teach.wrong(Missed::Key(press));
-                    self.line.answer(line::refused(game, &self.hand, press).map(|words| (words, false)));
-                }
-            }
-            Touch::Past => {
-                let tap = self.turn(&zones, input);
-                if self.stage.as_ref().is_some_and(Stage::is_dragged) {
-                    self.teach.dragged(&mut shared.save.heard);
-                }
-                if let (Some(watch), Some(stage)) = (&mut self.watch, &mut self.stage) {
-                    watch.touch(stage, input, tap);
-                } else if tap.is_some_and(|tap| self.on_bar(tap.spot)) {
-                    // The goal says itself in words.
-                    self.line.answer(shared.save.playing.as_ref().map(|game| (line::goal(game), true)));
-                    shared.output.sounds.push(Sound::Tap);
-                } else if let Some(tap) = tap.filter(|tap| is_seen(tap.spot)) {
-                    self.tap(shared, tap);
-                }
-            }
-        }
-    }
-
-    fn frame(&mut self, shared: &mut Shared, seconds: f64, picture: &mut Picture) -> Frame {
-        self.ready(shared);
+impl Play {
+    fn goes_on(&mut self, shared: &mut Shared, seconds: f64, picture: &mut Picture) -> Frame {
         let still = shared.still;
         let zones = Zones::new(&shared.screen);
         let mut moves = self.pause.step(seconds, still);
@@ -1097,7 +955,7 @@ impl Place for Play {
         Frame { fresh, next, go: self.go.take() }
     }
 
-    fn controls(&self, shared: &Shared) -> Vec<Control> {
+    fn stops(&self, shared: &Shared) -> Vec<Control> {
         let zones = Zones::new(&shared.screen);
         match &shared.save.playing {
             _ if self.pause.is_open() => self.pause.controls(&zones),
@@ -1114,6 +972,203 @@ impl Place for Play {
             }
             None => Vec::new(),
         }
+    }
+}
+
+impl Place for Play {
+    fn input(&mut self, shared: &mut Shared, input: Input) {
+        if shared.save.playing.as_ref().and_then(Match::waits).is_some() && self.begin.is_none() {
+            let held = self.cover.as_mut().is_some_and(|cover| cover.taken(input));
+            if held {
+                self.sit(shared);
+            }
+            return;
+        }
+        self.ready(shared);
+        self.talk.count(input);
+        if matches!(input, Input::Press { .. } | Input::Key(_)) {
+            self.teach.touched();
+        }
+        let zones = Zones::new(&shared.screen);
+        let open = self.pause.is_open();
+        if !open && let Some(ending) = &mut self.ending {
+            match ending.input(shared, input) {
+                Ended::Past => drop(self.turn(&zones, input)),
+                Ended::Held => {}
+                Ended::Begun => self.again(shared),
+                Ended::Go(go) => self.go = Some(go),
+                Ended::Pause => self.pause.open(shared),
+            }
+            return;
+        }
+        if !open && self.tree.is_open() && input == Input::Key(Key::Back) {
+            return self.close();
+        }
+        match self.pause.input(shared, input) {
+            Paused::Past => {}
+            held @ (Paused::Held | Paused::Again) => {
+                if !open {
+                    self.stop();
+                }
+                self.changed = true;
+                let runs = shared.save.playing.as_ref().is_some_and(|game| game.winner().is_none());
+                if self.ending.is_some() && runs {
+                    self.again(shared);
+                }
+                let fresh = shared.save.playing.as_ref().is_some_and(|game| game.kept().is_empty());
+                if held == Paused::Again || fresh && !self.teach.is_fresh() {
+                    self.teach = Teach::of(shared);
+                    self.talk.stop();
+                }
+                return;
+            }
+            Paused::Go(go) => {
+                self.go = Some(go);
+                return;
+            }
+        }
+        if self.talk.speaks() {
+            if self.talk.lifts(input) && hud::is_pause(&zones, input) {
+                self.pause.open(shared);
+                self.stop();
+                shared.output.sounds.push(Sound::Tap);
+                return;
+            }
+            let beside = self.talk.is_beside(&zones, input);
+            // In the middle of a turn a tap on the board is meant for the board.
+            if self.talk.cuts_in
+                && beside
+                && self.talk.lifts(input)
+                && let Some(at) = self.under(shared, &zones, input)
+                && let Some(speech) = self.talk.leave()
+            {
+                self.changed = true;
+                self.heard(shared, speech);
+                if let Some(stage) = &mut self.stage {
+                    self.talk.free(stage);
+                }
+                return self.hand(shared, Some(at));
+            }
+            // He says how the planet is turned: who does it at once has understood.
+            if let Some(press) = self.talk.is_shown(&zones, input)
+                && let Some(speech) = self.talk.leave()
+            {
+                self.changed = true;
+                self.talk.stay();
+                self.heard(shared, speech);
+                self.turn(&zones, press);
+                self.turn(&zones, input);
+                return self.teach.dragged(&mut shared.save.heard);
+            }
+            let said = self.talk.input(shared, &zones, input);
+            if let Some(stage) = &mut self.stage {
+                self.talk.look(stage, &zones);
+            }
+            if let Some(speech) = said {
+                self.changed = true;
+                // A tap on what he speaks of ends his last word and chooses it.
+                let on = |at: &TileId| beside && self.under(shared, &zones, input) == Some(*at);
+                let at = speech.at.last().copied().flatten().filter(on);
+                self.heard(shared, speech);
+                if let Some(stage) = &mut self.stage {
+                    self.talk.free(stage);
+                }
+                if at.is_some() {
+                    self.hand(shared, at);
+                }
+            }
+            return;
+        }
+        let Some(game) = &shared.save.playing else { return };
+        if self.tree.is_open() && !matches!(input, Input::Key(_)) {
+            let touched = self.tree.touch(game, &zones, input);
+            if self.learn(shared, touched) {
+                return;
+            }
+        }
+        if !self.covered()
+            && let Some(stage) = &mut self.stage
+            && input == Input::Key(Key::Whole)
+        {
+            stage.whole();
+            if let Some(watch) = &mut self.watch {
+                watch.touch(stage, input, None);
+            }
+            return;
+        }
+        if let Input::Key(key) = input {
+            return self.key(shared, key);
+        }
+        let Some(game) = &shared.save.playing else { return };
+        // The planet behind a lesson cannot be seen, so nothing there is chosen. It can be turned.
+        let lesson = self.lesson(game, &zones);
+        let is_seen = |[x, y]: [i32; 2]| {
+            lesson.is_none_or(|[left, top, width, height]| {
+                !(left..left + width).contains(&x) || !(top..top + height).contains(&y)
+            })
+        };
+        let touch = self.hud.touch(&self.view(game), &zones, input);
+        let tile = match input {
+            Input::Hover { x, y } | Input::Press { x, y, .. } | Input::Move { x, y, .. }
+                if touch == Touch::Past =>
+            {
+                let (x, y) = zones.pixel(x, y);
+                self.stage.as_ref().filter(|_| is_seen([x, y])).and_then(|stage| stage.under([x, y])?.tile)
+            }
+            _ => None,
+        };
+        let aim = self.hand.aims(game, tile);
+        self.changed |= std::mem::replace(&mut self.hand.aim, aim) != aim;
+        match touch {
+            Touch::Tap(press) => self.press(shared, press),
+            Touch::Held => {
+                if let (Input::Release { .. }, Some(press)) = (input, self.hud.refused()) {
+                    shared.output.sounds.push(Sound::No);
+                    self.teach.wrong(Missed::Key(press));
+                    self.line.answer(line::refused(game, &self.hand, press).map(|words| (words, false)));
+                }
+            }
+            Touch::Past => {
+                let tap = self.turn(&zones, input);
+                if self.stage.as_ref().is_some_and(Stage::is_dragged) {
+                    self.teach.dragged(&mut shared.save.heard);
+                }
+                if let (Some(watch), Some(stage)) = (&mut self.watch, &mut self.stage) {
+                    watch.touch(stage, input, tap);
+                } else if tap.is_some_and(|tap| self.on_bar(tap.spot)) {
+                    // The goal says itself in words.
+                    self.line.answer(shared.save.playing.as_ref().map(|game| (line::goal(game), true)));
+                    shared.output.sounds.push(Sound::Tap);
+                } else if let Some(tap) = tap.filter(|tap| is_seen(tap.spot)) {
+                    self.tap(shared, tap);
+                }
+            }
+        }
+    }
+
+    fn frame(&mut self, shared: &mut Shared, seconds: f64, picture: &mut Picture) -> Frame {
+        self.ready(shared);
+        if let Some((side, look)) = shared.save.playing.as_ref().and_then(Match::waits) {
+            let zones = Zones::new(&shared.screen);
+            self.cover.get_or_insert_with(|| cover::Cover::new(side, look)).draw(picture, &zones, seconds);
+            return Frame { fresh: true, next: Some(0.05), go: None };
+        }
+        let frame = self.goes_on(shared, seconds, picture);
+        if frame.fresh {
+            // Each side keeps its colour, whoever holds the device.
+            let own = Tone::side(called(PLAYER) as u8);
+            for tone in &mut picture.tones {
+                *tone = if *tone == own { Tone::Red } else if *tone == Tone::Red { own } else { *tone };
+            }
+        }
+        frame
+    }
+
+    fn controls(&self, shared: &Shared) -> Vec<Control> {
+        if shared.save.playing.as_ref().and_then(Match::waits).is_some() {
+            return Vec::new();
+        }
+        self.stops(shared)
     }
 
     fn press(&mut self, shared: &mut Shared, control: usize) {

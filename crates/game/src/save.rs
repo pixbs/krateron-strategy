@@ -735,7 +735,7 @@ fn write_list(
 }
 
 fn write_match(f: &mut fmt::Formatter, key: &str, game: &Match) -> fmt::Result {
-    let Terms { hard, easier, found, scenery } = game.terms();
+    let Terms { hard, easier, found, scenery, .. } = game.terms();
     write!(f, "{key} {}", game.level())?;
     write!(f, "{}{}", if *hard { " hard" } else { "" }, if *easier { " easier" } else { "" })?;
     // Without it all are basalt on ice, as in a save from before there were races.

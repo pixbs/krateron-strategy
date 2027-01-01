@@ -750,10 +750,10 @@ pub(crate) fn inside([left, top, width, height]: [i32; 4], (x, y): (i32, i32)) -
 }
 
 /// Among the stars, far from every sun.
-const HERE: Camera = Camera { at: [0.; 2], zoom: 1. };
+pub(crate) const HERE: Camera = Camera { at: [0.; 2], zoom: 1. };
 
 /// Where the ten figures stand: two rows of five, set off by half a one.
-fn digits(zones: &Zones) -> Vec<[i32; 4]> {
+pub(crate) fn digits(zones: &Zones) -> Vec<[i32; 4]> {
     let Zones { width, height, upright, .. } = *zones;
     let low = height - (zones.bottom - 20).max(0);
     // From one to the next, and from row to row: what a finger needs.
@@ -771,7 +771,7 @@ fn digits(zones: &Zones) -> Vec<[i32; 4]> {
 }
 
 /// Whether a planet can have this digit next.
-fn fits(typed: &[u32], digit: u32) -> bool {
+pub(crate) fn fits(typed: &[u32], digit: u32) -> bool {
     typed.len() < LONG && Free::digits(typed).contains(&digit)
 }
 

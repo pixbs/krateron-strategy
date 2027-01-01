@@ -1,13 +1,13 @@
 //! One match: whose turn, undo, rivals, what the screen asks at every moment. Draws nothing.
 
-use std::cell::OnceCell;
+use std::cell::{Cell, OnceCell};
 use std::collections::{BTreeSet, VecDeque};
 
 use planet::Home;
 use planet::build::world::{Look, Looks, Race};
 use rivals::Mind;
 use rules::{
-    Command, Cover, Event, Forecast, Free, Level, Purchase, Rank, Realm, Refusal, Rival, Side, Skill, State,
+    Command, Cover, Event, Forecast, Free, Goal, Level, Logic, Purchase, Rank, Realm, Refusal, Rival, Side, Skill, State,
     Tile, TileId, Unit, Useful, apply, forecast, go_on, is_whole, learnable, living, needs, planets, price,
     range, reach, realms, useful,
 };
@@ -37,9 +37,69 @@ impl Scenery {
     }
 }
 
+thread_local! {
+    /// The side whose person holds the device. What the match calls red is this side.
+    static HOLDS: Cell<Side> = const { Cell::new(Side::Red) };
+}
+
+/// Red and this side change places.
+fn swapped(side: Side, holds: Side) -> Side {
+    match side {
+        _ if side == holds => Side::Red,
+        Side::Red => holds,
+        _ => side,
+    }
+}
+
+/// The side as all people at the table call it.
+pub(crate) fn called(side: Side) -> Side {
+    swapped(side, HOLDS.get())
+}
+
+/// Who sits at a table of free play.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(crate) struct Chair {
+    pub side: Side,
+    /// 1 to 3. None: a person.
+    pub sharp: Option<u32>,
+    pub look: Look,
+}
+
+/// A match that was set up at a table.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub(crate) struct Chairs {
+    pub all: Vec<Chair>,
+    pub home: Home,
+    /// Percent of the land that wins.
+    pub land: u32,
+}
+
+impl Chairs {
+    fn rivals(&self) -> Vec<Rival> {
+        let rival = |chair: &Chair| {
+            let (logic, hostility) =
+                [(Logic::Random, 30), (Logic::Short, 40), (Logic::Greedy, 50)][chair.sharp? as usize - 1];
+            Some(Rival { side: chair.side, hostility, logic })
+        };
+        self.all.iter().filter_map(rival).collect()
+    }
+
+    fn scenery(&self) -> Scenery {
+        let mut looks = Looks::default();
+        self.all.iter().for_each(|chair| looks[chair.side as usize] = chair.look);
+        Scenery { looks, home: self.home }
+    }
+
+    fn people(&self) -> Vec<Side> {
+        self.all.iter().filter(|chair| chair.sharp.is_none()).map(|chair| chair.side).collect()
+    }
+}
+
 /// How a match begins, besides its level.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub(crate) struct Terms {
+    /// Set up at a table.
+    pub chairs: Option<Chairs>,
     pub hard: bool,
     /// With 5 more ore for the player.
     pub easier: bool,
@@ -73,6 +133,10 @@ pub struct Match {
     /// The match that was left for this one, until the first turn is over.
     before: Option<Box<Match>>,
     answers: OnceCell<Answers>,
+    /// The sides that people play, if it is more than one person.
+    people: Vec<Side>,
+    /// The device goes to the person of this side.
+    waits: Option<Side>,
 }
 
 /// What a rival has chosen but not done yet.
@@ -176,7 +240,8 @@ pub(crate) fn begin(shared: &mut Shared, number: u32, hard: bool, easier: bool) 
         Some(_) => shared.save.free_scenery(level),
         None => scenery(played(level, hard)).with(shared.save.look),
     };
-    let game = Match::with(level, Terms { hard, easier, found, scenery });
+    let chairs = shared.chairs.clone().filter(|_| Free::of(number).is_some());
+    let game = Match::with(level, Terms { chairs, hard, easier, found, scenery });
     shared.save.put(game);
     shared.save.told = Some(BTreeSet::new());
     shared.output.save = Some(shared.save.to_string());
@@ -231,9 +296,15 @@ impl Match {
         Match::with(level, Terms { easier: true, scenery: scenery(level), ..Terms::default() })
     }
 
-    pub(crate) fn with(level: &Level, terms: Terms) -> Match {
+    pub(crate) fn with(level: &Level, mut terms: Terms) -> Match {
         let Level { rivals, first, .. } = played(level, terms.hard);
-        let mut state = first.clone();
+        let (mut state, mut rivals, mut people) = (first.clone(), rivals.clone(), Vec::new());
+        HOLDS.set(Side::Red);
+        if let Some(chairs) = &terms.chairs {
+            (rivals, people, terms.scenery) = (chairs.rivals(), chairs.people(), chairs.scenery());
+            people.retain(|_| chairs.people().len() > 1);
+            state.goal = Goal::Land { percent: chairs.land, turns: 3 };
+        }
         if terms.easier {
             let State { tiles, stores, .. } = &mut state;
             let own = stores.iter_mut().filter(|(at, _)| tiles[**at].side == Some(PLAYER));
@@ -246,7 +317,7 @@ impl Match {
             knew: state.learnt[PLAYER as usize].len(),
             level: level.id,
             terms,
-            rivals: rivals.clone(),
+            rivals,
             state,
             commands: Vec::new(),
             passed: Vec::new(),
@@ -260,6 +331,8 @@ impl Match {
             feats: Feats::default(),
             before: None,
             answers: OnceCell::new(),
+            waits: people.first().copied(),
+            people,
         };
         new.begin();
         new
@@ -315,7 +388,8 @@ impl Match {
     pub fn winner(&self) -> Option<Side> {
         let State { winner, sides, tiles, .. } = &self.state;
         let living = living(&self.state);
-        if winner.is_some() || sides.len() < 2 || living.contains(&PLAYER) {
+        let plays = |side: &Side| living.contains(&called(*side));
+        if winner.is_some() || sides.len() < 2 || living.contains(&PLAYER) || self.people.iter().any(plays) {
             return *winner;
         }
         let land = |side: &Side| tiles.iter().filter(|tile| tile.side == Some(*side)).count();
@@ -477,8 +551,46 @@ impl Match {
         self.passed.contains(&command)
     }
 
+    /// The person who is to take the device, and what their side looks like.
+    pub(crate) fn waits(&self) -> Option<(Side, Look)> {
+        let side = self.waits?;
+        Some((side, self.terms.scenery.looks[called(side) as usize]))
+    }
+
+    /// That person has it: their side is the one that is played.
+    pub(crate) fn sit(&mut self) {
+        let Some(side) = self.waits.take() else { return };
+        for holds in [HOLDS.replace(side), side] {
+            self.swap(holds);
+        }
+        self.answers.take();
+        (self.lost, self.before) = (Lost::default(), None);
+    }
+
+    fn swap(&mut self, holds: Side) {
+        let swap = |side: &mut Side| *side = swapped(*side, holds);
+        let State { tiles, side, sides, own_skills, learnt, taken, lost, earned, streak, winner, .. } =
+            &mut self.state;
+        for tile in tiles {
+            tile.side.iter_mut().chain(tile.unit.as_mut().map(|unit| &mut unit.side)).for_each(swap);
+        }
+        sides.iter_mut().chain([side]).chain(winner).for_each(swap);
+        let (own, other) = (PLAYER as usize, holds as usize);
+        own_skills.swap(own, other);
+        learnt.swap(own, other);
+        taken.swap(own, other);
+        lost.swap(own, other);
+        earned.swap(own, other);
+        streak.swap(own, other);
+        self.terms.scenery.looks.swap(own, other);
+    }
+
     /// A turn starts.
     fn begin(&mut self) {
+        let turn = called(self.state.side);
+        if self.state.winner.is_none() && turn != HOLDS.get() && self.people.contains(&turn) {
+            self.waits = Some(turn);
+        }
         self.begun = self.commands.len();
         self.undo.clear();
         let rival = self.rivals.iter().find(|r| r.side == self.state.side && self.state.winner.is_none());

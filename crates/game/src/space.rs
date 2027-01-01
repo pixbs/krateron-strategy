@@ -528,7 +528,7 @@ fn draw_star(picture: &mut Picture, star: Star, [x, y]: [i32; 2], radius: f64, s
 }
 
 /// Bands of light that flow around a disc with two flat rings.
-fn draw_sun(picture: &mut Picture, at: [i32; 2], radius: f64, seconds: f64) {
+pub(crate) fn draw_sun(picture: &mut Picture, at: [i32; 2], radius: f64, seconds: f64) {
     if radius >= 3. {
         let breath = if radius < 8. { 0. } else { (seconds * 1.2).sin().round() };
         disc(picture, at, radius * 1.5 + breath, Tone::Shade);

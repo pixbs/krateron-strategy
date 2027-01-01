@@ -8,7 +8,7 @@ use kit::{Picture, Tone, key, text};
 use planet::Frame as Space;
 use rules::{FREE, Free, Level, Skill, campaign, planets, weekly};
 
-use crate::match_::Match;
+use crate::match_::{Chairs, Match};
 use crate::play::hud::Zones;
 use crate::play::stage::Room;
 use crate::save::Save;
@@ -16,7 +16,7 @@ use crate::week::{self, Tried};
 use crate::words::word;
 use crate::{
     Control, Input, Output, Player, Screen, Service, anew, free, guide, languages, map, play, settings,
-    store, title,
+    store, table, title,
 };
 
 /// One place: it takes touches, draws itself and says where to go next.
@@ -91,6 +91,9 @@ pub(crate) struct Shared {
     pub levels: Vec<Level>,
     /// What stays when the app ends. Whoever changes it puts its text into `output.save`.
     pub save: Save,
+    /// Who sits at the table of free play, and how it is set up.
+    pub chairs: Option<Chairs>,
+    pub version: table::Version,
     /// The level that was played last, since the app was opened.
     pub last: Option<u32>,
 }
@@ -115,6 +118,8 @@ impl Shared {
             came: 0,
             news: None,
             levels,
+            chairs: None,
+            version: table::Version::Table,
             last: save.playing.as_ref().map(Match::level),
             save,
         };
@@ -358,12 +363,12 @@ pub(crate) enum Go {
 pub(crate) fn open(go: Go, shared: &Shared) -> Box<dyn Place> {
     match go {
         Go::Title => Box::new(title::Title::new(shared)),
-        Go::Free => Box::new(free::FreePlay::new(shared)),
+        Go::Free => Box::new(table::Setup::new(shared)),
         // A free match leads back to where it was set up.
         Go::All => Box::new(map::Map::all(shared)),
         Go::Week => Box::new(map::Map::week(shared)),
         Go::Map if shared.last.and_then(week::of).is_some() => Box::new(map::Map::week(shared)),
-        Go::Map if shared.free().is_some() => Box::new(free::FreePlay::new(shared)),
+        Go::Map if shared.free().is_some() => Box::new(table::Setup::new(shared)),
         // Without a place that waits, as in a scene, back leads to the map.
         Go::Map | Go::Back => Box::new(map::Map::new(shared)),
         Go::Near => Box::new(map::Map::near(shared)),
