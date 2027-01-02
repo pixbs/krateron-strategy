@@ -539,8 +539,10 @@ impl Favours {
             self.open.splice(self.page..=self.page, new);
         }
         match item {
+            // Nobody asks for anything more.
+            _ if self.open.is_empty() => self.go = Some(Go::Back),
             Item::Other => {}
-            Item::Next => self.page = (self.page + 1) % self.open.len().max(1),
+            Item::Next => self.page = (self.page + 1) % self.open.len(),
             Item::Back => self.go = Some(Go::Back),
         }
         shared.output.save = Some(shared.save.to_string());
