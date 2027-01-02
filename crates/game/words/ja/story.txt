@@ -1,4 +1,4 @@
-# The story in Japanese: the names of galaxies and planets, the cards and all that is said.
+# The story in Japanese: the names of solar systems and planets, the cards and all that is said.
 # How a line looks and is proven: docs/words.md. The world: docs/story.md. The list of names and words: the top of ja.txt.
 #
 # The level of each figure, how it says I and how its sentences end:
