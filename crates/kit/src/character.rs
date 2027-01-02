@@ -311,7 +311,7 @@ static FIGURES: [Figure; 13] = [
         poses: LazyLock::new(|| Poses::unpack(include_bytes!("../sprites/characters/cage.bin"))),
         rest: 4,
         half: 38,
-        high: 28.0,
+        high: 32.0,
         bend: 10.0,
         seed: 4,
         upright: false,
