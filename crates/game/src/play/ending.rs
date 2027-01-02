@@ -615,7 +615,7 @@ impl Ending {
         // Again is hard already after a hard one.
         items.extend(level.hard.is_some().then_some(Item::Hard { coin: brought.coin }));
         items.extend((level.id >= FREE).then_some(Item::Other));
-        items.push(if win.gives == Some("end") { Item::Title } else { Item::Map });
+        items.push(if win.gives == ["end"] { Item::Title } else { Item::Map });
         let says =
             if brought.tells { story::pages(level, "win", brought.own, Vec::new()) } else { Vec::new() };
         let mut new = Self { hard, items, says, ..Self::new(level, PLAYER, state) };
@@ -640,16 +640,15 @@ impl Ending {
                 page: None,
             });
         }
-        if let Some((word, gift)) = win.gives.and_then(|word| Some((word, gift(word)?))) {
-            new.lines.push(Line::Thing {
-                sign: flat(word),
-                name: gift.name.into(),
-                number: String::new(),
-                words: gift.line.into(),
-                page: word.parse().ok(),
-            });
-        }
-        if win.gives == Some("free") {
+        let thing = |(word, gift): (&str, Gift)| Line::Thing {
+            sign: flat(word),
+            name: gift.name.into(),
+            number: String::new(),
+            words: gift.line.into(),
+            page: word.parse().ok(),
+        };
+        new.lines.extend(win.gives.iter().filter_map(|word| Some((*word, gift(word)?))).map(thing));
+        if win.gives == ["free"] {
             new.lines.push(Line::thing("week", word!("week.name"), word!("week.opens")));
         }
         match &brought.opens[..] {
@@ -665,7 +664,7 @@ impl Ending {
             }
         }
         // The receipt that opens free play is full without it.
-        let tip = more(&win.score, par).filter(|_| win.gives != Some("free"));
+        let tip = more(&win.score, par).filter(|_| win.gives != ["free"]);
         new.lines.extend(tip.map(|words| Line::thing("again", "", &words)));
         new
     }
@@ -1151,7 +1150,7 @@ impl Place for Shown {
 }
 
 /// Detunata, won in 11 turns with two units lost.
-fn detunata(hard: bool, coins: u32, gives: Option<&'static str>, opens: Vec<&'static str>) -> Ending {
+fn detunata(hard: bool, coins: u32, gives: &[&'static str], opens: Vec<&'static str>) -> Ending {
     let level = find(planets(), 40).expect("a planet of the map");
     let good = Level { par: Some(9), ..level.clone() };
     let score = Score::new(good.par, 11, 2, 0);
@@ -1160,8 +1159,8 @@ fn detunata(hard: bool, coins: u32, gives: Option<&'static str>, opens: Vec<&'st
     // As the hard one says it: it has no harder one.
     let good = Level { hard: good.hard.filter(|_| !hard), says: Vec::new(), ..good };
     let brought =
-        Brought { coins: [9, 46], opens, tells: gives.is_some(), coin: !hard, ..Brought::default() };
-    Ending::won(&good, state, Win { score, coins, gives }, hard, brought)
+        Brought { coins: [9, 46], opens, tells: !gives.is_empty(), coin: !hard, ..Brought::default() };
+    Ending::won(&good, state, Win { score, coins, gives: gives.to_vec() }, hard, brought)
 }
 
 /// What Blue has is the player's, and the other way round.
@@ -1201,10 +1200,10 @@ fn idle(level: &Level) -> Match {
 }
 
 /// A win where the match began.
-fn quick(level: &Level, gives: Option<&'static str>) -> Ending {
-    let coins = if gives.is_some() { level.coins } else { 0 };
-    let win = Win { score: Score::new(level.par, 14, 3, 0), coins, gives };
-    let brought = Brought { coins: [40, 46], tells: gives.is_some(), coin: true, ..Brought::default() };
+fn quick(level: &Level, gives: &[&'static str]) -> Ending {
+    let coins = if !gives.is_empty() { level.coins } else { 0 };
+    let win = Win { score: Score::new(level.par, 14, 3, 0), coins, gives: gives.to_vec() };
+    let brought = Brought { coins: [40, 46], tells: !gives.is_empty(), coin: true, ..Brought::default() };
     Ending::won(level, level.first.clone(), win, false, brought)
 }
 
@@ -1253,33 +1252,27 @@ pub(crate) const SCENES: &[Scene] = &[
             Ending { says: Vec::new(), ..Ending::of(&mut shared).expect("it is won") }
         })
     }),
-    ("win", || Shown::scene(|| detunata(false, 1, Some("tower"), Vec::new()))),
+    ("win", || Shown::scene(|| detunata(false, 1, &["tower"], Vec::new()))),
     ("win-all", || {
         Shown::scene(|| {
-            detunata(
-                false,
-                2,
-                Some("high"),
-                vec![story::line("galaxy.obsidian"), story::line("galaxy.galena")],
-            )
+            detunata(false, 2, &["high"], vec![story::line("galaxy.obsidian"), story::line("galaxy.galena")])
         })
     }),
-    ("win-again", || Shown::scene(|| detunata(false, 0, None, Vec::new()))),
-    ("win-hard", || Shown::scene(|| detunata(true, 1, None, Vec::new()))),
-    ("win-free", || {
-        Shown::scene(|| quick(&rules::Free::of(4_110_007).expect("a free planet").level(), None))
-    }),
-    ("win-last", || Shown::scene(|| quick(planets().last().expect("the map has planets"), Some("end")))),
+    ("win-two-skills", || Shown::scene(|| detunata(false, 1, &["salvage", "barter"], Vec::new()))),
+    ("win-again", || Shown::scene(|| detunata(false, 0, &[], Vec::new()))),
+    ("win-hard", || Shown::scene(|| detunata(true, 1, &[], Vec::new()))),
+    ("win-free", || Shown::scene(|| quick(&rules::Free::of(4_110_007).expect("a free planet").level(), &[]))),
+    ("win-last", || Shown::scene(|| quick(planets().last().expect("the map has planets"), &["end"]))),
     ("win-talk", || {
         Shown::scene(|| {
             let ring = (Figure::Ring, Mood::Glad, story::line("planet.31.win.1.ring"));
-            said(detunata(false, 1, Some("tower"), Vec::new()), "win", &[ring])
+            said(detunata(false, 1, &["tower"], Vec::new()), "win", &[ring])
         })
     }),
     ("feats-told", || {
         Shown::scene(|| {
             let says = vec![ring_on(Service::GameCenter)];
-            Ending { says, ..detunata(false, 1, Some("tower"), Vec::new()) }
+            Ending { says, ..detunata(false, 1, &["tower"], Vec::new()) }
         })
     }),
     ("win-bought", || {
@@ -1288,7 +1281,7 @@ pub(crate) const SCENES: &[Scene] = &[
         }
         let make = || {
             let says = story::pages(view(), "win", Race::Keep, Vec::new());
-            Ending { says, said: 4, ..quick(view(), None) }
+            Ending { says, said: 4, ..quick(view(), &[]) }
         };
         Box::new(Shown { make, scenery: scenery(view()).with(Race::Keep.into()), end: None })
     }),
@@ -1415,7 +1408,7 @@ mod tests {
 
     #[test]
     fn it_is_printed_line_by_line_and_never_shrinks() {
-        let ending = detunata(false, 1, Some("tower"), Vec::new());
+        let ending = detunata(false, 1, &["tower"], Vec::new());
         let paper = ending.paper(&Zones::new(&PHONE));
         let mut last = (0, 0);
         for ms in (0..paper.ends() as u32 + 20).step_by(16) {
@@ -1558,7 +1551,7 @@ mod tests {
         // It is still printed for who comes back.
         assert!(ending.ms > ending.paper(&Zones::new(&PHONE)).ends());
         // What belongs to free play has no page.
-        let mut ending = detunata(false, 1, Some("size6"), Vec::new());
+        let mut ending = detunata(false, 1, &["size6"], Vec::new());
         ending.ms = f64::MAX;
         assert_eq!(ending.items(&Zones::new(&PHONE)).len(), 3);
     }
@@ -1597,7 +1590,7 @@ mod tests {
         let screen = |width, height| Screen { width, height, density: 1.0, covered: [0.0; 4] };
         for level in planets() {
             let score = Score::new(level.par, 14, 3, 1);
-            let gives = level.gives.as_deref();
+            let gives: Vec<_> = level.gives.as_deref().into_iter().collect();
             let brought = || Brought {
                 own: Race::Basalt,
                 coins: [40, 46],

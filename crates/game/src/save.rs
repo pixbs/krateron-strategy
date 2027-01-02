@@ -90,8 +90,8 @@ pub struct Win {
     pub score: Score,
     /// Only what was not there before.
     pub coins: u32,
-    /// The word of what was found, if it is new: `Level::gives`.
-    pub gives: Option<&'static str>,
+    /// The words of what was found and is new: `Level::gives`, and the skills that come with it.
+    pub gives: Vec<&'static str>,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -546,7 +546,7 @@ impl Save {
         let (id, par) = (level.id, played(level, game.is_hard()).par);
         let score = Score::of(&game, par);
         if id >= FREE {
-            return Some(Win { score, coins: 0, gives: None });
+            return Some(Win { score, coins: 0, gives: Vec::new() });
         }
         let open = |save: &Save| -> Vec<u32> {
             planets().iter().filter(|planet| save.is_open(planet)).map(|planet| planet.id).collect()
@@ -575,9 +575,16 @@ impl Save {
             *kept = score.points().max(*kept);
         }
         self.opened.extend(open(self).iter().filter(|id| !before.contains(id)));
-        let gives = self.given().into_iter().find(|word| {
+        let gift = self.given().into_iter().find(|word| {
             !given.contains(word) && word.parse().ok().is_none_or(|skill: Skill| !found.contains(&skill))
         });
+        let gives = match gift.map(str::parse::<Skill>) {
+            Some(Ok(_)) => {
+                let new = self.found().into_iter().filter(|skill| !found.contains(skill));
+                new.map(Skill::word).collect()
+            }
+            _ => gift.into_iter().collect(),
+        };
         Some(Win { score, coins: self.coins() - coins, gives })
     }
 }
@@ -1187,7 +1194,7 @@ mod tests {
         for (hard, lost, coins) in [(true, 3, 1), (true, 0, 0), (false, 1, 0), (false, 9, 0)] {
             for planet in planets() {
                 let win = win(&mut save, planet, hard, lost);
-                assert_eq!((win.coins, win.gives), (coins, None));
+                assert_eq!((win.coins, win.gives), (coins, Vec::new()));
             }
         }
         let read = Save::read(&save.to_string(), &[]);
