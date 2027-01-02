@@ -1,0 +1,101 @@
+# White shell, the white period
+galaxy.opal: Opale
+galaxy.opal.loss.1.lady: Ah. Di nuovo bianco. Che riposo.
+
+planet.88: Vernissage
+planet.88.card: Dipinge una casa non sua|e chiede che cosa ne pensi.
+planet.88.start.1.lady: Eccovi. La vostra colonna nera ha fatto di me un'artista. Ora si dipinge. Questa casa è la mia prima opera.
+planet.88.start.2.ring: La casa non è sua. I padroni sono via per un anno, e la gente della Signora ha solo le chiavi.
+planet.88.start.3.lady: Era tutto verde. Abbiamo cominciato a rimediare. Che ne dite?
+planet.88.start.4.hood: Non dice niente. È normale.
+planet.88.start.5.lady: Capisco. Troppo poco bianco. Avete ragione. Faremo anche il vostro lato.
+planet.88.rival.1.ring: I funghi si allargano sulla terra libera e sulla nostra. Dalla Signora non cresce niente: ha l'abilità Diserbo.
+planet.88.rival.2.ring: Una casella coperta di funghi non sfama nessuno. Libera le nostre, o prendi le sue.
+planet.88.midway.1.lady: Il vostro lato. Tutti quei funghi. Faceva male agli occhi, così lo si è fatto pulire.
+planet.88.midway.2.ring: Ha diserbato la nostra terra, che ci sfama di nuovo. Ci fa piacere, ma non serve che lei lo sappia.
+planet.88.win.1.lady: Avete lasciato il verde. Tutto.
+planet.88.win.2.lady: E non una parola in merito. Si lascia parlare l'opera. Capisco.
+planet.88.win.3.ring: Ti crede un genio.
+planet.88.win.4.hood: E ha ragione. Non hai mai detto una parola fuori posto.
+planet.88.again.1.lady: Tornate a vederla. È rimasta uguale. Un'opera finita non si tocca.
+planet.88.hardstart.1.lady: Abbiamo pulito il vostro lato mentre eravate via. Aveva un'aria così stanca.
+planet.88.hardstart.2.ring: In cambio si è tenuta metà della nostra terra. E adesso la sua gente è diventata avida.
+planet.88.visit.1.lady: Ancora verde. Alla gente si|dice che è una provocazione.
+
+planet.89: Più a sinistra
+planet.89.card: La tua base è nel suo quadro.|La vorrebbe spostare.
+planet.89.start.1.lady: Questa casa ha un solo difetto. La vostra base. Sta nel bel mezzo del quadro.
+planet.89.start.2.lady: Basterebbe un po' più a sinistra. Al trasloco pensiamo noi.
+planet.89.start.3.ring: Una base non si sposta. Ma la Signora può prenderla. Allora ne nasce un'altra, più povera, dove c'è posto sulla nostra terra.
+planet.89.start.4.ring: Due unità di grado 2 arrivano da due porte. Un grado 2 non può prenderne un altro. Promuovi le nostre due unità dove sono.
+planet.89.midway.1.lady: Un po' più a sinistra. Ancora. Basta. Ecco, lì.
+planet.89.midway.2.hood: In effetti sta meglio.
+planet.89.midway.3.ring: Cappuccio.
+planet.89.win.1.lady: Ora tutto il quadro è vostro. Lo si chiamerà: Base in verde.
+planet.89.win.2.ring: È una base.
+planet.89.win.3.lady: Un titolo non si spiega.
+planet.89.again.1.lady: La vostra base è sempre lì. Si è preferito girare le sedie.
+planet.89.hardstart.1.lady: Ci si è riflettuto. Meglio un po' più a destra.
+planet.89.hardstart.2.ring: Stavolta sono tre unità di grado 2, da tre porte. Noi ne abbiamo due.
+planet.89.visit.1.lady: Base in verde. È la mia opera|più discussa.
+
+planet.90: Custode
+planet.90.card: Qui lei ha molta gente.|Qualcuno pianta di nascosto.
+planet.90.start.1.lady: Questa è quasi finita. Bianco, dalla porta all'altra riva. Potete guardare.
+planet.90.start.2.ring: I padroni di casa non la riconosceranno. Tienine verde un angolo. Ma qui la Signora ha molta gente, e ben nutrita.
+planet.90.start.3.hood: E allora che si fa?
+planet.90.start.4.ring: Si prende la terra libera finché si può. Questa casa non è vuota come crede lei.
+planet.90.midway.1.lady: Qualcuno ha piantato funghi nel mio angolo bianco. Nottetempo. In fila.
+planet.90.midway.2.ring: Una macchina della casa è ancora in funzione. I giardinieri della Signora strappano ciò che cresce da solo, non ciò che qualcuno pianta.
+planet.90.midway.3.ring: La macchina pianta ogni tre turni. Allora le trivelle della Signora si fermano: niente minerale, niente unità nuove. È il momento.
+planet.90.midway2.1.lady: Di nuovo! A quella macchina si è mandata una lettera. In bella calligrafia.
+planet.90.midway2.2.ring: Non sa leggere.
+planet.90.midway3.1.lady: Adesso ha piantato funghi in terrazza.
+planet.90.midway3.2.hood: A me piace. È l'unica che lavora, qui.
+planet.90.win.1.lady: Verde, dalla porta all'altra riva.
+planet.90.win.2.lady: Quella macchina lavora di notte, non chiede a nessuno e non firma mai. Ci sarebbe da imparare.
+planet.90.win.3.hood: Le piace.
+planet.90.win.4.lady: Questo non si è detto.
+planet.90.again.1.lady: La macchina ha piantato di nuovo. Non le si scrive più.
+planet.90.hardstart.1.lady: Si è trovato l'interruttore. La macchina non pianta più.
+planet.90.hardstart.2.ring: La Signora si sbaglia. Però ora la macchina pianta meno: ogni quattro turni, e solo la metà.
+planet.90.visit.1.lady: La macchina mi ha lasciato un|fungo alla porta. Lo si tiene.
+
+planet.91: Vernice fresca
+planet.91.card: Imbianca la faccia nascosta.|Asciuga in 3 turni.
+planet.91.start.1.lady: Siete in tempo. Oggi tocca alla faccia nascosta. Tutta, in una sola pennellata.
+planet.91.start.2.hood: Tutta?
+planet.91.start.3.lady: Non si dipinge mezzo pianeta. Per cortesia, non toccate niente. Sarà tutto bagnato.
+planet.91.start.4.ring: I padroni di questa casa sono via e non possono dire di no. Quindi la tocchiamo.
+planet.91.midway.1.lady: Ecco. Bianco fino all'altra riva. Asciuga in tre turni. Poi resta.
+planet.91.midway.2.ring: La faccia nascosta è sua, e le basta per vincere tra 3 turni. Lì non c'è ancora nessuna delle sue unità. Riprendi quella terra.
+planet.91.win.1.lady: Impronte. Su tutta la faccia nascosta. Nella vernice fresca.
+planet.91.win.2.hood: Non sono mie.
+planet.91.win.3.lady: Finiscono sotto i vostri piedi.
+planet.91.win.4.hood: Ho camminato all'indietro.
+planet.91.again.1.lady: Ora è asciutto. Ci si può camminare. Si preferirebbe comunque che non lo faceste.
+planet.91.hardstart.1.lady: Una seconda mano. Questa volta non ci cammina nessuno. Si sono messe delle guardie.
+planet.91.hardstart.2.ring: Quattro delle sue unità saranno sulla faccia nascosta quando diventerà bianca. E asciuga in 2 turni.
+planet.91.visit.1.lady: Le impronte restano.|Ora hanno una cornice.
+
+planet.92: Tutto in bianco
+planet.92.card: È tutto bianco. Domani firma.|Una luce è rimasta accesa.
+planet.92.start.1.lady: L'ultima. Bianca da polo a polo. Domani si firma.
+planet.92.start.2.ring: In questa casa c'è ancora una luce accesa. Qualcuno l'ha lasciata così, nel caso tornassero i padroni.
+planet.92.start.3.lady: Le si è dipinto intorno. Non voleva saperne di spegnersi.
+planet.92.start.4.ring: Ancora poche caselle, tenute per 3 turni, e la Signora vince. Riprendi quello che prende. L'anno finisce al turno 6.
+planet.92.midway.1.ring: La luce. Sono tornati a casa.
+planet.92.midway.2.lady: Siete in anticipo. Non è finito. Aspettate fuori, per cortesia.
+planet.92.midway.3.ring: Lei non la vedono nemmeno. Vedono un campo tutto bianco. E allora piantano.
+planet.92.win.1.lady: Verde. Attraverso il mio bianco. Ovunque.
+planet.92.win.2.lady: Verde su bianco. Non si era mai visto.
+planet.92.win.3.lady: È il mio periodo verde. È cominciato oggi. Era tutto previsto.
+planet.92.win.4.ring: Naturalmente.
+planet.92.win.5.lady: I miei giardinieri non lasciavano crescere una sola pianta sulla mia terra. Non servono più. Prendeteli voi.
+planet.92.win.6.ring: Questo è Diserbo: sulla tua terra non cresce più niente di selvatico, né funghi né guglie. Da ora in poi puoi impararlo.
+planet.92.win.7.hood: E io dove mi metto, nel periodo verde?
+planet.92.win.8.lady: Dietro un fungo.
+planet.92.again.1.lady: Siete qui per il periodo verde. È ovunque. Non si può non vederlo.
+planet.92.hardstart.1.lady: Un secondo periodo bianco. I padroni sono ripartiti. Li si è pregati di farlo.
+planet.92.hardstart.2.ring: Stavolta tornano più tardi, al turno 8. E alla Signora manca ancora meno terra.
+planet.92.visit.1.lady: Verde su bianco. Tutti mi|chiedono com'è nata l'idea.
