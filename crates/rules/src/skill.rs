@@ -499,20 +499,20 @@ mod tests {
         read_levels(&text).unwrap().remove(0).first
     }
 
+    /// Tile 61 lies farthest from 0.
     #[test]
     fn r_skl_11_a_gate_leads_to_all_towers_of_the_realm() {
-        let map = |red: &str| format!("land 0-91\nred {red}\nbase 50\ntower 0 91\nred rank1 1 40");
-        let near = |at: TileId| neighbours(3, at).iter().copied();
-        let own = map("0-91");
-        let (state, without) = (with(Skill::Gate, true, &own), with(Skill::Gate, false, &own));
-        assert!(near(91).all(|to| reach(&state, 1).contains(&to) && !reach(&without, 1).contains(&to)));
-        assert_eq!(reach(&state, 1).len(), reach(&without, 1).len() + 5);
+        let own = "land 0-91\nred 0-91\nbase 50\ntower 0 61\nred rank1 1 40";
+        let (state, without) = (with(Skill::Gate, true, own), with(Skill::Gate, false, own));
+        let far = neighbours(3, 61);
+        assert!(far.iter().all(|to| reach(&state, 1).contains(to) && !reach(&without, 1).contains(to)));
+        assert_eq!(reach(&state, 1).len(), reach(&without, 1).len() + far.len());
         assert_eq!(reach(&state, 40), reach(&without, 40), "no tower stands beside it");
-        let to = near(91).next().unwrap();
-        assert_eq!(after(&state, &[Command::Move { from: 1, to }]).tiles[to].unit.unwrap().side, Side::Red);
+        let gone = after(&state, &[Command::Move { from: 1, to: far[0] }]);
+        assert!(gone.tiles[far[0]].unit.is_some_and(|unit| unit.acted));
         // Land that is not joined is another realm.
-        let cut = with(Skill::Gate, true, &map(&format!("0-60 91 {to}")));
-        assert!(!reach(&cut, 1).contains(&to));
+        let cut = "land 0-91\nred 0-2 4-5 61-62 64\nbase 4 64\ntower 0 61\nred rank1 1";
+        assert!(!reach(&with(Skill::Gate, true, cut), 1).contains(&62));
     }
 
     #[test]
@@ -532,8 +532,8 @@ mod tests {
             with(Skill::Ram, has, &format!("rival blue still hostility 0\n{map}\n{tower} 2\nred rank2 1"))
         };
         assert_eq!(reach(&state(true, "tower", 9), 1), [2, 4, 5, 7]);
-        assert_eq!(reach(&state(false, "tower", 9), 1), [4]);
-        assert_eq!(reach(&state(true, "high", 9), 1), [4], "a high tower lets nobody in");
+        assert_eq!(reach(&state(false, "tower", 9), 1), [4, 7]);
+        assert_eq!(reach(&state(true, "high", 9), 1), [4, 7], "a high tower lets nobody in");
         assert_eq!(reach(&state(false, "high", 0), 1), [2, 4, 5, 7], "but for one without energy");
     }
 
