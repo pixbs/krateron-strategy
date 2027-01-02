@@ -5,7 +5,7 @@ use planet::build::world::Race;
 use rules::{Cloud, Cover, Figure, Free, Galaxy, Level, Mood, Say, Side, galaxies};
 
 use crate::free;
-use crate::play::line;
+use crate::play::{figure, line};
 use crate::week;
 use crate::words::{self, Value, word};
 
@@ -73,6 +73,12 @@ pub(crate) fn card(level: &Level, own: Race) -> String {
     words::told(&format!("planet.{}.card", level.id), &[bought(own)]).unwrap_or_default()
 }
 
+/// What the map says of a planet that was won, by who lives there. None: its card stays.
+pub(crate) fn visit(level: &Level, own: Race) -> Option<String> {
+    let page = pages(level, "visit", own, Vec::new()).into_iter().next()?;
+    Some(word!("said.speaks", who = figure::name(page.who), words = page.words.as_str()))
+}
+
 /// What is said on a level at a moment, each with its name in the file.
 fn says<'a>(level: &'a Level, moment: &'a str) -> impl Iterator<Item = (String, &'a Say)> {
     let whole = galaxies().iter().find(|galaxy| galaxy.planets.contains(&level.id));
@@ -99,10 +105,11 @@ pub(crate) fn pages(level: &Level, moment: &str, own: Race, mut given: Vec<(&str
     says(level, moment).map(page).collect()
 }
 
-/// All that is said on a level to a player with these buildings, by moments, as if a rival would win in two turns.
+/// All that is said in a match on a level to a player with these buildings, by moments, as if a rival would win in two
+/// turns.
 pub(crate) fn all(level: &Level, own: Race) -> Vec<Page> {
     let mut moments: Vec<&str> = Vec::new();
-    for say in &level.says {
+    for say in level.says.iter().filter(|say| say.moment != "visit") {
         if !moments.contains(&say.moment.as_str()) {
             moments.push(&say.moment);
         }
@@ -162,9 +169,12 @@ mod tests {
         for (planet, own) in
             planets().iter().flat_map(|planet| [Race::Basalt, Race::Shell].map(|own| (planet, own)))
         {
-            let card = card(planet, own);
-            let rows: Vec<&str> = card.split('|').collect();
-            assert!(rows.len() <= 2 && rows.iter().all(|row| row.chars().count() <= 30), "{rows:?}");
+            let visit = pages(planet, "visit", own, Vec::new());
+            assert!(visit.len() <= 1, "planet {}: who lives there says one line", planet.id);
+            for card in visit.into_iter().map(|page| page.words).chain([card(planet, own)]) {
+                let rows: Vec<&str> = card.split('|').collect();
+                assert!(rows.len() <= 2 && rows.iter().all(|row| row.chars().count() <= 30), "{rows:?}");
+            }
             for Page { words, .. } in all(planet, own) {
                 assert!(words.chars().count() <= 136, "{words}");
             }

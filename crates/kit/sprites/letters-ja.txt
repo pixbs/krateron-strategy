@@ -4468,6 +4468,21 @@ n.n.nn...nn
 nnn..nnnnnn
 ...........
 
+訪 11 13
+...........
+.nn....nn..
+.......nn..
+nnn.nnnnnnn
+......nn...
+nnn...nn...
+......nnnnn
+nnn...nn.nn
+......nn.nn
+nnn..n...nn
+n.n..n...nn
+nnn.n...nn.
+...........
+
 設 11 13
 ...........
 .nn..nnnn..
@@ -4975,21 +4990,6 @@ nnnnn.nn.n.
 nnnnn.nnnnn
 n.n.n.nn.n.
 nnnnn.nn.n.
-n...n.nnnnn
-...........
-
-難 11 13
-...........
-.n.n...n..n
-nnnnn..n.n.
-.n.n..nnnnn
-nnnnnnnn.n.
-n.n.n.nnnnn
-nnnnn.nn.n.
-..n...nn.n.
-nnnnn.nnnnn
-..n...nn.n.
-.n.n..nn.n.
 n...n.nnnnn
 ...........
 

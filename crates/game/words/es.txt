@@ -77,7 +77,7 @@ key.next-line: Seguir
 key.next-planet: Siguiente
 key.again: Repetir
 key.easier: Más fácil +{ore}
-key.hard: Difícil
+key.hard: Segunda visita
 key.language: Idioma
 key.guide: Guía
 key.title: Krateron
@@ -655,7 +655,7 @@ said.off: {what}: no
 said.go-on: Continuar
 said.skip: Saltar
 said.easier: Más fácil, mineral +{ore}
-said.hard-coin: Difícil, moneda +1
+said.hard-coin: Segunda visita, moneda +1
 said.another-planet: Otro planeta
 said.speaks: {who}: {words}
 said.count: {what}: {less}.
@@ -665,7 +665,7 @@ said.points: Puntos {score}
 said.closed: aún no disponible
 said.open: disponible
 said.won: ganado
-said.won-hard: ganado en difícil
+said.won-hard: ganado en la segunda visita
 said.final: final
 said.gives: da {gift}
 said.coins: Monedas, {now}

@@ -60,7 +60,7 @@ key.next-line: Далі
 key.next-planet: Наступна
 key.again: Ще раз
 key.easier: Легше +{ore}
-key.hard: Важко
+key.hard: Другий візит
 key.language: Мова
 key.guide: Довідка
 key.title: Krateron
@@ -692,7 +692,7 @@ said.off: {what}: вимкнено
 said.go-on: Грати далі
 said.skip: Пропустити
 said.easier: Легше, руда +{ore}
-said.hard-coin: Важко, монета +1
+said.hard-coin: Другий візит, монета +1
 said.another-planet: Інша планета
 said.speaks: {who}: {words}
 said.count: {what}: {less}.
@@ -701,7 +701,7 @@ said.points: Рахунок {score}
 said.closed: закрито
 said.open: відкрито
 said.won: здобуто
-said.won-hard: здобуто на важкому рівні
+said.won-hard: здобуто під час другого візиту
 said.final: остання
 said.gives: дає: {gift}
 said.coins: Монети, {now}
