@@ -1,0 +1,89 @@
+# Jet in Korean. What a line means: en/jet.txt.
+# 랜턴 says 합니다 with a soft 지요, 군요, 세요, 저 for I, and no word for "you" but 여러분: an absent old reader.
+# His lamp is 등불. The crew is 일꾼, their small light 부두 가로등: never 랜턴, that is his name. His tea is 마시던 차 or 찻잔: 차 alone is a car too.
+galaxy.jet: 흑옥
+galaxy.jet.loss.1.lamp: 가십니까? 문은 닫아 주세요. 조용히요.
+
+planet.53: 어두운 부두
+planet.53.card: 불빛 없는 등대가 있다.|어둠 속에서 부두를 찾자.
+planet.53.start.1.ring: 이 은하는 온통 어두워요. 지도에는 여기 등대가 있는데, 불빛이 안 보여요.
+planet.53.start.2.lamp: 켜져 있습니다. 안쪽을 비추고 있지요. 책을 읽는 중입니다. 조용히 해 주세요.
+planet.53.start.3.hood: 그럼 배들은?
+planet.53.start.4.lamp: 배는 오지 않습니다. 그러니 불빛이 필요한 분도 없지요. 그러니 저는 책을 읽습니다.
+planet.53.start.5.lamp: 부두의 일꾼들을 조심하세요. 배가 올 자리라며 비워 두고, 나머지는 다 치웁니다.
+planet.53.start.6.ring: 저 등불을 바깥으로 돌려야 해요. 길은 부두에서 올라가요. 우리 땅에서 두 칸까지만 보여요.
+planet.53.claim.1.ring: 어둠은 턴이 끝나면 걷혀요. 아직 못 본 곳에는 아무도 못 들어가요.
+planet.53.claim.2.hood: 드디어. 속삭이는 게 당연한 곳이 있네.
+planet.53.midway.1.lamp: 일꾼들이 부두 가로등을 켰군요. 떠내려온 나무가 움직이면 늘 그럽니다.
+planet.53.midway.2.ring: 저 가로등은 탑이에요. 랭크 1과 2는 그 칸도 옆 칸도 못 지나가요. 빙 돌아서 가세요.
+planet.53.win.1.lamp: 뭔가 도착했습니까? 부두에서 소리가 났습니다.
+planet.53.win.2.ring: 우리가 도착했습니다. 한참 됐습니다.
+planet.53.win.3.lamp: 그럼 첫 배를 놓쳤군요. 괜찮습니다. 책을 보니 배는 아주 크다더군요.
+planet.53.win.4.hood: 배를 책으로 읽네. 우리 배가 자기 부두에 묶여 있는데.
+planet.53.win.5.lamp: 등불 방은 위층입니다. 꼭 오셔야겠다면 올라오세요. 살금살금.
+planet.53.again.1.lamp: 또 오셨군요. 부두는 그 자리에 그대로 있습니다. 조용히 부탁합니다.
+planet.53.hardstart.1.lamp: 일꾼들은 여러분 배 얘기뿐입니다. 다음 배는 놓치지 않겠다고 가로등을 켜 두었지요.
+planet.53.hardstart.2.ring: 그 다음 배도 우리예요. 이번에는 우리가 오는 걸 저쪽에서 다 봐요.
+planet.53.visit.1.lamp: 오늘은 배가 없습니다.|여러분 배는 두 번 안 셉니다.
+
+planet.54: 낮 근무조
+planet.54.card: 날이 밝을 때까지 잔다.|밝은 적이 없다. 살살 걷자.
+planet.54.start.1.lamp: 살살 부탁합니다. 계단으로 가려면 낮 근무조를 지나야 하는데, 지금 자고 있습니다.
+planet.54.start.2.hood: 잔다고? 언제부터?
+planet.54.start.3.lamp: 일은 날이 밝으면 시작합니다. 90년째 기다리고 있지요. 아주 성실합니다.
+planet.54.start.4.lamp: 이 별의 5분의 2를 차지하면 깨어납니다. 전에 한 번 그랬지요. 심기가 불편하더군요.
+planet.54.start.5.ring: 그럼 처음 5분의 2를 잘 골라야 해요. 그다음엔 북쪽에서 우리한테 와요.
+planet.54.midway.1.lamp: 기어이 깨우셨군요. 다들 일어났습니다.
+planet.54.midway.2.hood: 아침이냐고 묻는데. 누가 말 좀 해 줘.
+planet.54.midway.3.ring: 아침은 아니고, 심기는 불편하네요. 차지한 땅을 지키세요.
+planet.54.win.1.lamp: 다시 자러 갔습니다. 90년 만에 최악의 아침이었다고 합니다.
+planet.54.win.2.hood: 아침이 몇 번이나 있었는데?
+planet.54.win.3.lamp: 두 번입니다. 이번이 더 나빴다고 하네요.
+planet.54.again.1.lamp: 살살요. 이제 막 다시 잠들었습니다.
+planet.54.hardstart.1.lamp: 요즘은 잠귀가 밝습니다. 하나는 늘 깨어서 망을 보지요.
+planet.54.hardstart.2.ring: 그럼 이번엔 5분의 2가 아니라 4분의 1만 차지해도 깨요.
+planet.54.visit.1.lamp: 아직도 그 아침 얘기를 합니다.|잠꼬대로요.
+
+planet.55: 계단
+planet.55.card: 계단 사백 개, 엘리베이터 없음.|중간쯤에 랜턴의 찻잔이 있다.
+planet.55.start.1.lamp: 등불 방은 맨 위에 있습니다. 계단이 사백 개지요. 올라가면서 한 번 세어 봤습니다.
+planet.55.start.2.hood: 엘리베이터는 없어?
+planet.55.start.3.lamp: 엘리베이터에 관한 책은 있습니다. 맨 위에요.
+planet.55.start.4.lamp: 위에 사는 일꾼들이 계단에서 나는 발소리를 싫어합니다. 한마디 하러 내려올 겁니다.
+planet.55.start.5.ring: 길은 하나, 너비는 두 칸이에요. 물 건너 위쪽 계단이 보이니, 내려오면 미리 알아요.
+planet.55.midway.1.lamp: 이백 번째 계단이군요. 거기 제가 마시던 차가 있습니다. 3장을 읽을 때 두었지요.
+planet.55.midway.2.hood: 식었어. 완전히 식었어.
+planet.55.midway.3.ring: 전기 6이 들어 있어요. 챙기세요.
+planet.55.win.1.hood: 삼백구십구. 사백. 망토에 감각이 없어.
+planet.55.win.2.lamp: 문 앞에 오셨군요. 마시던 차는 가져오셨습니까?
+planet.55.win.3.ring: 우리가 마셨습니다.
+planet.55.win.4.lamp: 아. 그래도 들어오세요.
+planet.55.again.1.lamp: 또 계단입니까? 여전히 사백 개입니다. 더 놓지 않았습니다.
+planet.55.hardstart.1.lamp: 오늘은 계단을 조심하세요. 일꾼들이 제 새 책을 위로 나르고 있습니다. 많습니다.
+planet.55.hardstart.2.ring: 그럼 저쪽 수도 더 많겠네요. 새 찻잔도 지키고 있어서, 이번엔 마실 차가 없어요.
+planet.55.visit.1.lamp: 이백 번째 계단에 새 찻잔.|만지지 마세요.
+
+planet.56: 등불 방
+planet.56.card: 맨 위에 있는 등불 방.|고개만 들어 주면 된다.
+planet.56.start.1.lamp: 들어오세요. 책 조심하시고요. 저는 한가운데, 불빛이 있는 곳에 있습니다.
+planet.56.start.2.ring: 그 등불은 책 한 쪽을 비춥니다. 바깥으로 돌리면 은하 전체를 비춥니다.
+planet.56.start.3.lamp: 그러면 읽던 데를 놓칩니다. 이 장을 다 읽으면 다시 말씀해 주세요.
+planet.56.start.4.hood: 이 장만 벌써 별 세 개째야.
+planet.56.start.5.ring: 그럼 우리가 가죠. 저쪽 땅 한가운데 드릴이 그 방이에요. 랭크 2면 들어가요.
+planet.56.midway.1.lamp: 또 오셨군요. 계단 사백 개를 오르면서 한마디도 안 하시고.
+planet.56.midway.2.lamp: 여기 오면 누구나 말을 합니다. 그런데 말씀이 없으시군요. 무슨 책을 읽으십니까?
+planet.56.midway.3.ring: 고개를 들었어요. 등불도 함께요. 날이 밝았어요.
+planet.56.midway.4.hood: 내 망토 좀 봐. 이렇게 멋진 걸 잊고 있었네.
+planet.56.midway.5.ring: 이제 일꾼들이 다 보여요. 저쪽에서도 우리가 다 보여요.
+planet.56.win.1.lamp: 저게 항구군요. 책에서는 더 크던데요.
+planet.56.win.2.ring: 은하가 밝아졌습니다. 이제 배들이 여기를 찾아올 겁니다.
+planet.56.win.3.lamp: 배가요? 여기로요? 저는 이제 겨우 9장인데요.
+planet.56.win.4.hood: 90년 동안 배를 기다렸잖아.
+planet.56.win.5.lamp: 90년 동안 배에 관한 책을 읽었습니다. 그게 훨씬 조용하지요.
+planet.56.win.6.ring: 일꾼들이 우리 배를 봤습니다. 손을 흔듭니다. 연습한 솜씨입니다.
+planet.56.win.7.lamp: 어둠은 원하시면 가져가세요. 저는 다 썼습니다.
+planet.56.win.8.lamp: 그리고 배가 오거든, 노크부터 하라고 전해 주세요.
+planet.56.again.1.lamp: 날이 밝은 건 압니다. 요즘은 창가에서 읽습니다.
+planet.56.hardstart.1.lamp: 어두워서 죄송합니다. 2권을 찾았거든요.
+planet.56.hardstart.2.ring: 또 책을 읽어요. 일꾼들은 손님을 막으려고 문 옆에 탑을 세웠어요.
+planet.56.visit.1.lamp: 배가 와서 노크를 했습니다.|한창 재미있는 대목이라서요.

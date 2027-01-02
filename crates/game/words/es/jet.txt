@@ -1,0 +1,89 @@
+# Jet in Spanish. What a line means: en/jet.txt.
+# The crew is `los estibadores`, their small light `la luz del puerto`, never `farol`: that is the name of the keeper.
+# Lamp says `ustedes` to all, `usted` to the player alone once he has looked up. Never `atracar`: that is to rob, too.
+galaxy.jet: Azabache
+galaxy.jet.loss.1.lamp: ¿Se van? Cierren la puerta, por favor. Sin ruido.
+
+planet.53: El muelle oscuro
+planet.53.card: Un faro sin luz. Encuentra|su muelle en la oscuridad.
+planet.53.start.1.ring: Toda esta galaxia está a oscuras. El mapa marca un faro aquí, y no veo ninguna luz.
+planet.53.start.2.lamp: Está encendido. Alumbra hacia dentro. Estoy leyendo. Silencio, por favor.
+planet.53.start.3.hood: ¿Y las naves?
+planet.53.start.4.lamp: Nunca llega ninguna nave. Así que nadie necesita la luz. Así que leo.
+planet.53.start.5.lamp: Cuidado con los estibadores del muelle. Lo mantienen libre para la nave, y quitan todo lo demás.
+planet.53.start.6.ring: Esa lámpara tiene que volver a alumbrar hacia fuera. Se sube desde el muelle. Vemos hasta dos casillas alrededor de nuestro territorio.
+planet.53.claim.1.ring: La oscuridad se retira cuando termina el turno. Y nadie pisa donde todavía no hemos mirado.
+planet.53.claim.2.hood: Por fin. Un lugar donde susurrar es normal.
+planet.53.midway.1.lamp: Los estibadores han encendido la luz del puerto. Lo hacen cuando se mueve algún madero a la deriva.
+planet.53.midway.2.ring: La luz del puerto es una torre. Detiene los rangos 1 y 2 en su casilla y al lado. Rodea el estanque.
+planet.53.win.1.lamp: ¿Ha llegado algo? Me pareció oír el muelle.
+planet.53.win.2.ring: Sí, nosotros. Hace un buen rato.
+planet.53.win.3.lamp: Entonces me perdí mi primera nave. No importa. El libro dice que son muy grandes.
+planet.53.win.4.hood: Lee un libro sobre naves. Y tiene la nuestra amarrada en el muelle.
+planet.53.win.5.lamp: La sala de la lámpara está arriba. Suban, si no hay más remedio. Sin ruido.
+planet.53.again.1.lamp: Otra vez ustedes. El muelle está donde estaba. Sin ruido, por favor.
+planet.53.hardstart.1.lamp: Los estibadores no hablan más que de la nave de ustedes. Dejan la luz del puerto encendida, para no perderse la próxima.
+planet.53.hardstart.2.ring: La próxima somos nosotros otra vez. Ahora nos ven llegar.
+planet.53.visit.1.lamp: Hoy, ninguna nave.|La de ustedes no vale doble.
+
+planet.54: El turno de día
+planet.54.card: Duermen hasta que sea de día.|Nunca lo fue. Pisa sin ruido.
+planet.54.start.1.lamp: Sin ruido, por favor. El camino a mi escalera pasa junto al turno de día, y están durmiendo.
+planet.54.start.2.hood: ¿Durmiendo? ¿Desde cuándo?
+planet.54.start.3.lamp: Empiezan a trabajar cuando se hace de día. Llevan noventa años esperando. Muy leales.
+planet.54.start.4.lamp: Si ustedes toman dos quintos del planeta, ellos se despiertan. Ya pasó una vez. Estaban de muy mal humor.
+planet.54.start.5.ring: Entonces elige bien los dos primeros quintos. Después vendrán por nosotros, desde el norte.
+planet.54.midway.1.lamp: Ya está. Ustedes los han despertado.
+planet.54.midway.2.hood: Preguntan si ya es de mañana. Que alguien les conteste.
+planet.54.midway.3.ring: No lo es, y están de mal humor. Mantén lo que hemos tomado.
+planet.54.win.1.lamp: El turno de día ha vuelto a la cama. Dicen que fue la peor mañana en noventa años.
+planet.54.win.2.hood: ¿Cuántas mañanas ha habido?
+planet.54.win.3.lamp: Dos. Dicen que esta fue peor.
+planet.54.again.1.lamp: Sin ruido. El turno de día acaba de volver a dormirse.
+planet.54.hardstart.1.lamp: El turno de día tiene ahora el sueño ligero. Siempre hay uno de guardia.
+planet.54.hardstart.2.ring: Entonces bastará un cuarto del planeta para despertarlos, no dos quintos.
+planet.54.visit.1.lamp: Todavía hablan de aquella|mañana. Dormidos.
+
+planet.55: La escalera
+planet.55.card: 400 escalones y sin ascensor.|Su té espera a medio camino.
+planet.55.start.1.lamp: La sala de la lámpara está en lo más alto. Cuatrocientos escalones. Los conté una vez, al subir.
+planet.55.start.2.hood: ¿Hay ascensor?
+planet.55.start.3.lamp: Hay un libro sobre ascensores. Está arriba.
+planet.55.start.4.lamp: Los estibadores viven aquí arriba y no les gustan los pies en la escalera. Bajarán a decírselo.
+planet.55.start.5.ring: Un solo camino sube, de dos casillas de ancho. Por encima del hueco se ven los escalones de arriba: así los veremos venir.
+planet.55.midway.1.lamp: Están en el escalón doscientos. Ahí está mi té. Lo dejé en el capítulo tres.
+planet.55.midway.2.hood: Está frío. Está muy frío.
+planet.55.midway.3.ring: Da 6 de energía. Tómalo.
+planet.55.win.1.hood: Trescientos noventa y nueve. Cuatrocientos. Ya no siento la capa.
+planet.55.win.2.lamp: Ya están en la puerta. ¿Han traído el té?
+planet.55.win.3.ring: Nos lo tomamos.
+planet.55.win.4.lamp: Ah. Pasen de todos modos.
+planet.55.again.1.lamp: ¿Otra vez la escalera? Siguen siendo cuatrocientos escalones. No he añadido ninguno.
+planet.55.hardstart.1.lamp: Cuidado hoy en la escalera. Los estibadores están subiendo mis libros nuevos. Son muchos.
+planet.55.hardstart.2.ring: Entonces también habrá más estibadores. Y protegen la taza nueva: esta vez no hay té para nosotros.
+planet.55.visit.1.lamp: Taza nueva en el escalón 200.|No la toquen, por favor.
+
+planet.56: La sala de la lámpara
+planet.56.card: La sala de la lámpara, arriba.|Solo tiene que alzar la vista.
+planet.56.start.1.lamp: Pasen. Cuidado con los libros. Yo estoy en el centro, donde hay luz.
+planet.56.start.2.ring: Su lámpara alumbra una página. Gírela hacia fuera, y alumbrará una galaxia.
+planet.56.start.3.lamp: Entonces perdería la página. Pregúntenme otra vez después de este capítulo.
+planet.56.start.4.hood: Este capítulo ya dura tres planetas.
+planet.56.start.5.ring: Pues vamos nosotros hasta él. Su sala es el taladro en medio del terreno de los estibadores. Un rango 2 puede entrar.
+planet.56.midway.1.lamp: Otra vez usted. Cuatrocientos escalones, y ni una palabra.
+planet.56.midway.2.lamp: Aquí todo el mundo habla. Usted no. ¿Qué está leyendo?
+planet.56.midway.3.ring: Alzó la vista, y la luz con él. Es de día.
+planet.56.midway.4.hood: Mira mi capa. Ya no me acordaba de lo bonita que es.
+planet.56.midway.5.ring: Ahora vemos a todos los estibadores. Y todos los estibadores nos ven.
+planet.56.win.1.lamp: Así que ese es el puerto. En el libro es más grande.
+planet.56.win.2.ring: La galaxia está iluminada. Ahora las naves sabrán llegar hasta usted.
+planet.56.win.3.lamp: ¿Naves? ¿Aquí? Pero si solo voy por el capítulo nueve.
+planet.56.win.4.hood: Llevas noventa años esperando una nave.
+planet.56.win.5.lamp: Llevo noventa años leyendo sobre ellas. Es mucho más tranquilo.
+planet.56.win.6.ring: Sus estibadores han visto nuestra nave. Están saludando. Lo tenían ensayado.
+planet.56.win.7.lamp: Llévese la oscuridad, si quiere. A mí ya no me hace falta.
+planet.56.win.8.lamp: Y si llega una nave, dígale que llame a la puerta.
+planet.56.again.1.lamp: Ya sé que es de día. Ahora leo junto a la ventana.
+planet.56.hardstart.1.lamp: Disculpe la oscuridad. Encontré el tomo dos.
+planet.56.hardstart.2.ring: Ha vuelto a leer. Y los estibadores han puesto una torre junto a la puerta, contra las visitas.
+planet.56.visit.1.lamp: Una nave llamó a la puerta.|Yo iba por una parte buena.

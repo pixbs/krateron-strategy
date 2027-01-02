@@ -1,0 +1,127 @@
+# Jet, the first of Lost things. The keeper of a lighthouse has turned his lamp inwards and reads by it.
+# He never says "I" of the ships he misses, only of his book. docs/systems/jet.md
+galaxy.jet: Jet
+# After a loss. He thinks that his guest goes home, and does not look up. He says the formal "you" to everybody.
+galaxy.jet.loss.1.lamp: Are you leaving? Please close the door. Quietly.
+
+# The pier of a harbour where no ship has ever landed.
+planet.53: The dark pier
+planet.53.card: A lighthouse without a light.|Find its pier in the dark.
+planet.53.start.1.ring: This whole galaxy is dark. The chart shows a lighthouse here, and I see no light.
+# He does not greet. "It": his lamp, the light of the lighthouse. It shines on his book.
+planet.53.start.2.lamp: It is on. It points inwards. I am reading. Quiet, please.
+# Hood asks: what becomes of the ships, if there is no light?
+planet.53.start.3.hood: And the ships?
+# A circle in three short steps, calm as a proof.
+planet.53.start.4.lamp: No ship ever comes. So nobody needs the light. So I read.
+# "The crew": the harbour crew, the rival on all four planets. "The ship": the one that never came.
+planet.53.start.5.lamp: Mind the crew on the pier. They keep it free for the ship, and clear away all else.
+# "Turned round": so that it shines outwards again. "Two tiles": so far one sees in the fog.
+planet.53.start.6.ring: We need that lamp turned round. The way up begins at the pier. We see two tiles around our land.
+# The rule of fog: what lies farther on is seen only after the turn has ended, and no unit goes where nobody has looked.
+planet.53.claim.1.ring: The dark gives way when the turn ends. Nobody steps where we have not looked.
+# Hood always whispers, and nobody has ever asked him to. A place made for him.
+planet.53.claim.2.hood: At last. A place where whispering is normal.
+# "Lantern": a small harbour light of the crew, not his lamp. "Driftwood": that is what he takes the player's units for.
+planet.53.midway.1.lamp: The crew has lit the harbour lantern. They do that when driftwood moves.
+# The rule of a tower. "Go around": around the pond, to the player.
+planet.53.midway.2.ring: Their lantern is a tower. Rank 1 and 2 do not pass it, nor the tiles beside it. Go around.
+# He did not look, he heard steps on the pier.
+planet.53.win.1.lamp: Did something land? I heard the pier.
+planet.53.win.2.ring: We did. A while ago.
+# "My first ship": the one the player came with. "They": ships.
+planet.53.win.3.lamp: Then I have missed my first ship. Never mind. The book says they are very large.
+# To the player, aside. "Ours": our ship.
+planet.53.win.4.hood: He reads about ships. Ours is tied to his pier.
+planet.53.win.5.lamp: The lamp room is upstairs. Come up if you must. Softly.
+planet.53.again.1.lamp: You again. The pier is where it was. Quietly, please.
+planet.53.hardstart.1.lamp: The crew talks of nothing but your ship. They keep the lantern lit, so as not to miss the next.
+# "The next one": the next ship. "They": the crew.
+planet.53.hardstart.2.ring: The next one is us again. This time they see us come.
+# On the card of the won planet, two rows of 30 letters. "Yours": the ship of the player.
+planet.53.visit.1.lamp: No ship today.|Yours does not count twice.
+
+# The workers who start when it is day. It is never day here.
+planet.54: The day shift
+# "Tread softly": walk so that nobody wakes.
+planet.54.card: They sleep until it is day.|It never was. Tread softly.
+planet.54.start.1.lamp: Softly, please. The way to my stairs leads past the day shift, and they are asleep.
+planet.54.start.2.hood: Asleep? Since when?
+planet.54.start.3.lamp: They start work when it is day. They have waited ninety years. Very loyal.
+# "Two fifths": 40 % of the land. "They were cross": in a bad mood, like somebody woken too early.
+planet.54.start.4.lamp: Take two fifths of the planet, and they wake. It happened once. They were cross.
+planet.54.start.5.ring: Then choose the first two fifths well. After that they come for us, from the north.
+# A quiet reproach.
+planet.54.midway.1.lamp: Now you have done it. They are up.
+planet.54.midway.2.hood: They ask if it is morning. Somebody tell them.
+planet.54.midway.3.ring: It is not, and they are cross. Hold what we took.
+planet.54.win.1.lamp: They have gone back to bed. They say it was the worst morning in ninety years.
+planet.54.win.2.hood: How many mornings were there?
+# The joke: in ninety years there were two mornings, the one that happened once and this one.
+planet.54.win.3.lamp: Two. They say this one was worse.
+planet.54.again.1.lamp: Softly. They have only just gone back to sleep.
+planet.54.hardstart.1.lamp: They sleep lightly now. One of them always keeps watch.
+# "A quarter": 25 % of the land.
+planet.54.hardstart.2.ring: Then a quarter of the planet will wake them, not two fifths.
+# Two rows of 30 letters. They talk in their sleep.
+planet.54.visit.1.lamp: They still talk of that|morning. In their sleep.
+
+planet.55: The stairs
+# "Lift": an elevator. "Halfway up": in the middle of the stairs.
+planet.55.card: Four hundred steps, no lift.|His tea stands halfway up.
+planet.55.start.1.lamp: The lamp room is at the top. Four hundred steps. I counted them once, going up.
+planet.55.start.2.hood: Is there a lift?
+# The book that would help is where the lift would lead.
+planet.55.start.3.lamp: There is a book about lifts. It is at the top.
+# "Say so": the crew attacks. He calls it a complaint.
+planet.55.start.4.lamp: The crew lives up here and does not like feet on the stairs. They will come down and say so.
+# The stairs wind once around the top. One sees over one tile of water to the last steps.
+planet.55.start.5.ring: One way up, two tiles wide. We see across the gap to the steps above, so we see them come.
+# "In chapter three": when he was reading that chapter, so long ago.
+planet.55.midway.1.lamp: You are at step two hundred. My tea is there. I put it down in chapter three.
+planet.55.midway.2.hood: It is cold. It is very cold.
+# The tea is energy for the units.
+planet.55.midway.3.ring: It is 6 energy. Take it.
+# He counted the steps aloud, and his hem dragged over each of them. Hood wears a cloak.
+planet.55.win.1.hood: Three hundred and ninety-nine. Four hundred. I cannot feel my cloak.
+planet.55.win.2.lamp: You are at the door. Did you bring the tea?
+planet.55.win.3.ring: We drank it.
+planet.55.win.4.lamp: Ah. Then come in anyway.
+planet.55.again.1.lamp: The stairs again? There are still four hundred. I did not add any.
+planet.55.hardstart.1.lamp: Mind the stairs today. The crew is carrying my new books up. There are many.
+planet.55.hardstart.2.ring: More of them, then. And they guard his new cup: no tea for us this time.
+planet.55.visit.1.lamp: A new cup at step two hundred.|Do not touch it.
+
+planet.56: The lamp room
+planet.56.card: The lamp room, at the top.|He only has to look up.
+planet.56.start.1.lamp: Come in. Mind the books. I sit in the middle, where the light is.
+planet.56.start.2.ring: Your lamp lights one page. Turn it round, and it lights a galaxy.
+planet.56.start.3.lamp: Then I lose my place. Ask me again after this chapter.
+# To the player: on three planets he has said that he only wants to finish this chapter.
+planet.56.start.4.hood: This chapter has lasted three planets.
+# "Rank 2 walks in": a unit of rank 2 can enter a drill.
+planet.56.start.5.ring: Then we go to him. His room is the one drill in the middle of their land. Rank 2 walks in.
+# He looks up for the first time, at the player alone, who never speaks. Still formal, but now to one person.
+planet.56.midway.1.lamp: You again. Four hundred steps, and not one word.
+planet.56.midway.2.lamp: Everybody who comes here talks. You do not. What are you reading?
+# The fog is gone for good, and the sky is bright.
+planet.56.midway.3.ring: He looked up, and his light with him. It is day.
+planet.56.midway.4.hood: Look at my cloak. I had forgotten how good it is.
+planet.56.midway.5.ring: Now we see all of the crew. And all of the crew sees us.
+planet.56.win.1.lamp: So that is the harbour. In the book it is bigger.
+planet.56.win.2.ring: The galaxy is lit. Ships will find you now.
+# "Chapter nine": of the book about ships.
+planet.56.win.3.lamp: Ships? Here? But I am only at chapter nine.
+planet.56.win.4.hood: You waited ninety years for a ship.
+planet.56.win.5.lamp: I read about them for ninety years. That is much quieter.
+planet.56.win.6.ring: Your crew has seen our ship. They are waving. They have practised that.
+# "The dark": the win gives fog in free play.
+planet.56.win.7.lamp: Take the dark with you, if you like. I have finished with it.
+# So softly as he wanted it from everybody.
+planet.56.win.8.lamp: And if a ship comes, tell it to knock.
+planet.56.again.1.lamp: It is day, I know. I read by the window now.
+# "Volume two" of the book about ships. He has turned the lamp to the page again.
+planet.56.hardstart.1.lamp: Forgive the dark. I found volume two.
+planet.56.hardstart.2.ring: He reads again. And the crew has put a tower by his door, against visitors.
+# Two rows of 30 letters. "A good part": of his book, so he did not open.
+planet.56.visit.1.lamp: A ship came by. It knocked.|I was at a good part.

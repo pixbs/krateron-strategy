@@ -422,10 +422,12 @@ gift.free: Livre
 gift.size-6: Tamanho 6
 gift.rivals-3: 3 rivais
 gift.sharp: Astúcia
+gift.fog: Névoa
 gift-text.free: Planetas sem nome.
 gift-text.size-6: Tamanho 6 no jogo livre.
 gift-text.rivals-3: Um terceiro rival no jogo livre.
 gift-text.sharp: Os rivais mais astutos no jogo livre.
+gift-text.fog: Névoa no jogo livre.
 
 end.name: {planet}|ficou com o {side}
 end.name side=red: {planet}|está com você

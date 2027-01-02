@@ -1,0 +1,90 @@
+# Jet in Polish. What a line means: en/jet.txt.
+# Latarnia is she in grammar, he in the story, so no line shows it: no "I" in the past, no pan or pani to him.
+# The lighthouse is always latarnia morska, his light lampa, the light of the crew światło w porcie. The crew: brygada.
+galaxy.jet: Gagat
+galaxy.jet.loss.1.lamp: Państwo już wychodzą? Proszę zamknąć drzwi. Cicho.
+
+planet.53: Ciemny pomost
+planet.53.card: Latarnia morska bez światła.|Znajdź po ciemku jej pomost.
+planet.53.start.1.ring: Cała ta galaktyka jest ciemna. Według mapy stoi tu latarnia morska, ale nie widzę światła.
+planet.53.start.2.lamp: Lampa się świeci. Tylko że do środka. Ja tu czytam. Proszę o ciszę.
+planet.53.start.3.hood: A co ze statkami?
+planet.53.start.4.lamp: Statki tu nie przypływają. Więc nikt nie potrzebuje światła. Więc czytam.
+planet.53.start.5.lamp: Proszę uważać na brygadę na pomoście. Trzyma miejsce dla statku i sprząta wszystko inne.
+planet.53.start.6.ring: Tę lampę trzeba obrócić na zewnątrz. Droga na górę zaczyna się na pomoście. Widzimy na dwa pola wokół naszej ziemi.
+planet.53.claim.1.ring: Ciemność ustępuje na koniec tury. Nikt nie wejdzie tam, gdzie jeszcze nie zajrzeliśmy.
+planet.53.claim.2.hood: Nareszcie. Miejsce, gdzie szept to nic dziwnego.
+planet.53.midway.1.lamp: Brygada zapaliła światło w porcie. Robi tak, kiedy obok przepływa jakaś kłoda.
+planet.53.midway.2.ring: Ich światło stoi na wieży. Wieża zatrzymuje oddziały rangi 1 i 2 na swoim polu i obok. Idź naokoło.
+planet.53.win.1.lamp: Czy coś przybiło do brzegu? Pomost zaskrzypiał.
+planet.53.win.2.ring: To my. Już jakiś czas temu.
+planet.53.win.3.lamp: Czyli umknął mi mój pierwszy statek. Trudno. W książce piszą, że statki są bardzo duże.
+planet.53.win.4.hood: Czyta o statkach. A nasz stoi na dole, przy pomoście.
+planet.53.win.5.lamp: Pokój z lampą jest na górze. Proszę wejść, jeśli trzeba. Tylko po cichu.
+planet.53.again.1.lamp: Znowu Państwo. Pomost jest tam, gdzie był. Proszę o ciszę.
+planet.53.hardstart.1.lamp: Brygada mówi tylko o Państwa statku. Nie gasi już światła, żeby nie przegapić następnego.
+planet.53.hardstart.2.ring: Następny statek to znowu my. Tym razem zobaczą nas z daleka.
+planet.53.visit.1.lamp: Dziś żadnego statku.|Państwa liczy się tylko raz.
+
+planet.54: Dzienna zmiana
+planet.54.card: Śpią, póki nie wstanie dzień.|Nigdy nie wstał. Idź po cichu.
+planet.54.start.1.lamp: Ciszej, proszę. Droga do moich schodów prowadzi obok dziennej zmiany, a ona śpi.
+planet.54.start.2.hood: Śpi? Od kiedy?
+planet.54.start.3.lamp: Zaczynają pracę, kiedy wstaje dzień. Czekają już dziewięćdziesiąt lat. Bardzo sumienni.
+planet.54.start.4.lamp: Gdy zajmą Państwo dwie piąte planety, zmiana się obudzi. Raz tak było. Wstali lewą nogą.
+planet.54.start.5.ring: To wybierz te pierwsze dwie piąte z głową. Potem ruszą na nas, od północy.
+planet.54.midway.1.lamp: No i proszę. Obudzili ich Państwo.
+planet.54.midway.2.hood: Pytają, czy już rano. Niech im ktoś powie.
+planet.54.midway.3.ring: Jeszcze nie, i znowu wstali lewą nogą. Trzymaj to, co mamy.
+planet.54.win.1.lamp: Położyli się z powrotem. Mówią, że to był najgorszy ranek od dziewięćdziesięciu lat.
+planet.54.win.2.hood: A ile było tych ranków?
+planet.54.win.3.lamp: Dwa. Mówią, że ten był gorszy.
+planet.54.again.1.lamp: Ciszej. Dopiero co znowu zasnęli.
+planet.54.hardstart.1.lamp: Mają teraz lekki sen. Ktoś zawsze trzyma wartę.
+planet.54.hardstart.2.ring: W takim razie obudzi ich już ćwierć planety, a nie dwie piąte.
+planet.54.visit.1.lamp: Wciąż wspominają tamten|ranek. Przez sen.
+
+planet.55: Schody
+planet.55.card: Czterysta stopni, bez windy.|W połowie stoi cudza herbata.
+planet.55.start.1.lamp: Pokój z lampą jest na samej górze. Czterysta stopni. Policzone osobiście, po drodze w górę.
+planet.55.start.2.hood: A jest winda?
+planet.55.start.3.lamp: Jest książka o windach. Na górze.
+planet.55.start.4.lamp: Mieszka tu brygada i nie lubi tupania po schodach. Zejdą i sami to Państwu powiedzą.
+planet.55.start.5.ring: Jedna droga w górę, szeroka na dwa pola. Ponad wodą widać stopnie nad nami, więc zobaczymy brygadę zawczasu.
+planet.55.midway.1.lamp: Są Państwo na dwusetnym stopniu. Stoi tam moja herbata. Od trzeciego rozdziału.
+planet.55.midway.2.hood: Jest zimna. Jest bardzo zimna.
+planet.55.midway.3.ring: To 6 energii. Bierz.
+planet.55.win.1.hood: Trzysta dziewięćdziesiąt dziewięć. Czterysta. Nie czuję płaszcza.
+planet.55.win.2.lamp: Są Państwo pod drzwiami. A herbatę Państwo przynieśli?
+planet.55.win.3.ring: Wypiliśmy ją.
+planet.55.win.4.lamp: Ach. To i tak proszę wejść.
+planet.55.again.1.lamp: Znowu schody? Stopni jest wciąż czterysta. Żaden nie przybył.
+planet.55.hardstart.1.lamp: Dziś ostrożnie na schodach. Brygada wnosi moje nowe książki. Jest ich dużo.
+planet.55.hardstart.2.ring: Czyli oddziałów też będzie więcej. A nowego kubka pilnują: tym razem bez herbaty.
+planet.55.visit.1.lamp: Nowy kubek, dwusetny stopień.|Proszę nie ruszać.
+
+planet.56: Pokój z lampą
+planet.56.card: Pokój na samym szczycie.|Wystarczy podnieść wzrok.
+planet.56.start.1.lamp: Proszę wejść. Uwaga na książki. Siedzę pośrodku, tam, gdzie światło.
+planet.56.start.2.ring: Ta lampa oświetla jedną stronę. Proszę ją obrócić, a oświetli galaktykę.
+planet.56.start.3.lamp: Wtedy zgubię miejsce w książce. Proszę spytać jeszcze raz po tym rozdziale.
+planet.56.start.4.hood: Ten rozdział trwa już trzy planety.
+planet.56.start.5.ring: Więc to my tam pójdziemy. Ten pokój to jedyny świder pośrodku ich ziemi. Oddział rangi 2 do niego wejdzie.
+# To the player alone now. Państwo would be many, pan or pani would show a gender: so he says neither.
+planet.56.midway.1.lamp: Znam te kroki. Czterysta stopni i ani jednego słowa.
+planet.56.midway.2.lamp: Każdy, kto tu przychodzi, mówi. Z jednym wyjątkiem. A co się czyta, jeśli wolno spytać?
+planet.56.midway.3.ring: Latarnia podnosi wzrok, a z nim światło. Jest dzień.
+planet.56.midway.4.hood: Spójrz na mój płaszcz. Już zapomniałem, jaki jest piękny.
+planet.56.midway.5.ring: Teraz widzimy całą brygadę. A cała brygada widzi nas.
+planet.56.win.1.lamp: Więc to jest port. W książce jest większy.
+planet.56.win.2.ring: Galaktyka jest oświetlona. Teraz statki tu trafią.
+planet.56.win.3.lamp: Statki? Tutaj? Ale ja jestem dopiero przy dziewiątym rozdziale.
+planet.56.win.4.hood: Od dziewięćdziesięciu lat czekasz na statek.
+planet.56.win.5.lamp: Od dziewięćdziesięciu lat o nich czytam. To znacznie cichsze zajęcie.
+planet.56.win.6.ring: Brygada zobaczyła nasz statek. Machają. Widać, że ćwiczyli.
+planet.56.win.7.lamp: Ciemność proszę wziąć ze sobą, jeśli się przyda. Mnie już nie.
+planet.56.win.8.lamp: A gdyby przypłynął statek, proszę mu powiedzieć, żeby zapukał.
+planet.56.again.1.lamp: Wiem, jest dzień. Czytam teraz przy oknie.
+planet.56.hardstart.1.lamp: Przepraszam za ciemność. Znalazł się drugi tom.
+planet.56.hardstart.2.ring: Znowu czyta. A brygada postawiła przy drzwiach wieżę, przeciwko gościom.
+planet.56.visit.1.lamp: Był tu statek. Zapukał.|Akurat w ciekawym rozdziale.

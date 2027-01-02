@@ -177,6 +177,7 @@ pub(crate) fn gift(word: &str) -> Option<Gift> {
         "size6" => thing(Sheet::Tiles, "plain", word!("gift.size-6"), word!("gift-text.size-6")),
         "rivals3" => thing(Sheet::Tiles, "plain", word!("gift.rivals-3"), word!("gift-text.rivals-3")),
         "sharp3" => thing(Sheet::Units, "unit-3", word!("gift.sharp"), word!("gift-text.sharp")),
+        "fog" => thing(Sheet::Tiles, "plain", word!("gift.fog"), word!("gift-text.fog")),
         _ => None,
     }
 }

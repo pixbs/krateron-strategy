@@ -1,0 +1,89 @@
+# Jet in Turkish. What a line means: en/jet.txt.
+# The lighthouse is always deniz feneri, his light lamba, the small light of the crew liman ışığı. Fener alone is his name.
+# The crew: ekip, not tayfa, that is the troop of Kukuleta.
+galaxy.jet: Oltu taşı
+galaxy.jet.loss.1.lamp: Gidiyor musunuz? Lütfen kapıyı kapatın. Sessizce.
+
+planet.53: Karanlık iskele
+planet.53.card: Işıksız bir deniz feneri.|İskelesini karanlıkta bul.
+planet.53.start.1.ring: Bu galaksi baştan başa karanlık. Haritaya göre burada bir deniz feneri var, ama ışık görmüyorum.
+planet.53.start.2.lamp: Lamba yanıyor. Ama içeriye doğru. Kitap okuyorum. Sessiz olun lütfen.
+planet.53.start.3.hood: Peki ya gemiler?
+planet.53.start.4.lamp: Buraya gemi gelmez. Öyleyse ışık kimseye lazım değil. Öyleyse kitap okurum.
+planet.53.start.5.lamp: İskeledeki ekibe dikkat edin. Yeri gemi için boş tutuyorlar, başka ne varsa kaldırıyorlar.
+planet.53.start.6.ring: O lambayı dışarı çevirmemiz gerek. Yukarı çıkan yol iskeleden başlıyor. Toprağımızdan iki karo öteyi görüyoruz.
+planet.53.claim.1.ring: Karanlık tur bitince çekilir. Görmediğimiz yere kimse adım atamaz.
+planet.53.claim.2.hood: Nihayet. Fısıldamanın normal olduğu bir yer.
+planet.53.midway.1.lamp: Ekip liman ışığını yaktı. Yakından bir kütük geçince hep böyle yaparlar.
+planet.53.midway.2.ring: O ışık bir kulede yanıyor. 1. ve 2. rütbe birimler kulenin karosundan da yanındakilerden de geçemez. Çevresinden dolaş.
+planet.53.win.1.lamp: Bir şey mi yanaştı? İskele gıcırdadı.
+planet.53.win.2.ring: Biz yanaştık. Epey oluyor.
+planet.53.win.3.lamp: Demek ilk gemimi kaçırdım. Olsun. Kitaba göre gemiler çok büyük olurmuş.
+planet.53.win.4.hood: Gemileri kitaptan okuyor. Bizimki onun iskelesinde bağlı.
+planet.53.win.5.lamp: Lamba odası yukarıda. İlle de gerekiyorsa çıkın. Sessizce.
+planet.53.again.1.lamp: Yine siz. İskele hâlâ yerinde. Sessiz olun lütfen.
+planet.53.hardstart.1.lamp: Ekip sizin geminizden başka bir şey konuşmuyor. Sıradakini kaçırmamak için ışığı hiç söndürmüyorlar.
+planet.53.hardstart.2.ring: Sıradaki gemi yine biziz. Bu sefer geldiğimizi görecekler.
+planet.53.visit.1.lamp: Bugün gemi yok.|Sizinki iki kez sayılmaz.
+
+planet.54: Gündüz vardiyası
+planet.54.card: Gün doğana kadar uyuyorlar.|Hiç doğmadı. Sessiz yürü.
+planet.54.start.1.lamp: Sessizce lütfen. Merdivenime giden yol gündüz vardiyasının yanından geçiyor, onlar da uyuyor.
+planet.54.start.2.hood: Uyuyorlar mı? Ne zamandan beri?
+planet.54.start.3.lamp: İşe gün doğunca başlıyorlar. Doksan yıldır bekliyorlar. Çok sadıklar.
+planet.54.start.4.lamp: Gezegenin beşte ikisini alırsanız uyanırlar. Bir kere oldu. Ters taraflarından kalktılar.
+planet.54.start.5.ring: O zaman ilk beşte ikiyi iyi seç. Sonrasında kuzeyden üstümüze gelecekler.
+planet.54.midway.1.lamp: İşte uyandırdınız. Hepsi ayakta.
+planet.54.midway.2.hood: Sabah oldu mu diye soruyorlar. Biri söylesin.
+planet.54.midway.3.ring: Olmadı, üstelik yine ters taraflarından kalktılar. Aldığımızı elde tut.
+planet.54.win.1.lamp: Yataklarına döndüler. Doksan yılın en kötü sabahıymış, öyle diyorlar.
+planet.54.win.2.hood: Kaç sabah oldu ki?
+planet.54.win.3.lamp: İki. Bu daha kötüymüş.
+planet.54.again.1.lamp: Sessizce. Daha yeni uyudular.
+planet.54.hardstart.1.lamp: Artık uykuları hafif. Biri hep nöbet tutuyor.
+planet.54.hardstart.2.ring: Demek bu sefer gezegenin dörtte birinde uyanacaklar, beşte ikisinde değil.
+planet.54.visit.1.lamp: Hâlâ o sabahı anlatıyorlar.|Uykularında.
+
+planet.55: Merdiven
+planet.55.card: Dört yüz basamak, asansör yok.|Çayı yarı yolda duruyor.
+planet.55.start.1.lamp: Lamba odası en tepede. Dört yüz basamak. Bir kere çıkarken saymıştım.
+planet.55.start.2.hood: Asansör var mı?
+planet.55.start.3.lamp: Asansörler üzerine bir kitap var. O da tepede.
+planet.55.start.4.lamp: Ekip burada yaşıyor ve merdivende ayak sesi sevmiyor. İnip bunu size kendileri söyler.
+planet.55.start.5.ring: Yukarı çıkan tek yol var, iki karo genişliğinde. Suyun ötesinde üst basamaklar görünüyor, geldiklerini önceden görürüz.
+planet.55.midway.1.lamp: İki yüzüncü basamaktasınız. Çayım orada. Üçüncü bölümü okurken bırakmıştım.
+planet.55.midway.2.hood: Soğumuş. Hem de çok soğumuş.
+planet.55.midway.3.ring: Bu 6 enerji. Al.
+planet.55.win.1.hood: Üç yüz doksan dokuz. Dört yüz. Pelerinimi hissetmiyorum.
+planet.55.win.2.lamp: Kapıdasınız. Çayı getirdiniz mi?
+planet.55.win.3.ring: İçtik.
+planet.55.win.4.lamp: Ah. Olsun, yine de girin.
+planet.55.again.1.lamp: Yine mi merdiven? Hâlâ dört yüz basamak. Bir tane bile eklemedim.
+planet.55.hardstart.1.lamp: Bugün merdivende dikkatli olun. Ekip yeni kitaplarımı yukarı taşıyor. Epey kitap var.
+planet.55.hardstart.2.ring: Demek birimleri de daha çok olacak. Yeni bardağını da koruyorlar: bu sefer bize çay yok.
+planet.55.visit.1.lamp: 200. basamakta yeni bardak.|Lütfen dokunmayın.
+
+planet.56: Lamba odası
+planet.56.card: En tepedeki oda.|Başını kaldırması yeter.
+planet.56.start.1.lamp: Girin. Kitaplara dikkat. Ben ortada, ışığın olduğu yerde oturuyorum.
+planet.56.start.2.ring: Lambanız tek bir sayfayı aydınlatıyor. Çevirirseniz bir galaksiyi aydınlatır.
+planet.56.start.3.lamp: O zaman kaldığım yeri kaybederim. Bu bölümden sonra bir daha sorun.
+planet.56.start.4.hood: Bu bölüm üç gezegendir sürüyor.
+planet.56.start.5.ring: O zaman biz ona gideriz. Odası, topraklarının ortasındaki tek matkap. 2. rütbe birim oraya girer.
+planet.56.midway.1.lamp: Yine siz. Dört yüz basamak ve tek kelime yok.
+planet.56.midway.2.lamp: Buraya gelen herkes konuşur. Siz konuşmuyorsunuz. Ne okuyorsunuz?
+planet.56.midway.3.ring: Başını kaldırdı, ışığı da onunla kalktı. Gün doğdu.
+planet.56.midway.4.hood: Pelerinime bak. Ne güzel olduğunu unutmuşum.
+planet.56.midway.5.ring: Artık bütün ekibi görüyoruz. Bütün ekip de bizi görüyor.
+planet.56.win.1.lamp: Demek liman bu. Kitapta daha büyük.
+planet.56.win.2.ring: Galaksi aydınlandı. Artık gemiler sizi bulur.
+planet.56.win.3.lamp: Gemiler mi? Buraya mı? Ama ben daha dokuzuncu bölümdeyim.
+planet.56.win.4.hood: Doksan yıl gemi bekledin.
+planet.56.win.5.lamp: Doksan yıl gemiler hakkında okudum. Böylesi çok daha sessiz.
+planet.56.win.6.ring: Ekibiniz gemimizi gördü. El sallıyorlar. Belli ki prova yapmışlar.
+planet.56.win.7.lamp: İsterseniz karanlığı yanınızda götürün. Benim onunla işim bitti.
+planet.56.win.8.lamp: Bir de gemi gelirse söyleyin, kapıyı çalsın.
+planet.56.again.1.lamp: Gün doğdu, biliyorum. Artık pencerenin yanında okuyorum.
+planet.56.hardstart.1.lamp: Karanlık için kusura bakmayın. İkinci cildi buldum.
+planet.56.hardstart.2.ring: Yine okuyor. Ekip de kapısına bir kule dikmiş, ziyaretçilere karşı.
+planet.56.visit.1.lamp: Bir gemi uğradı. Kapıyı çaldı.|Kitabın güzel yerindeydim.

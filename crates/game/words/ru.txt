@@ -469,10 +469,12 @@ gift.free: Свобод~ная игра
 gift.size-6: Размер 6
 gift.rivals-3: 3 соперника
 gift.sharp: Хитрость
+gift.fog: Туман
 gift-text.free: Планеты без имени.
 gift-text.size-6: Размер 6 в свободной игре.
 gift-text.rivals-3: Третий соперник в свободной игре.
 gift-text.sharp: Самые хитрые соперники в свободной игре.
+gift-text.fog: Туман в свободной игре.
 
 # THE END. «Сад за тобой»: the planet is yours, whatever its name is.
 end.name: {planet}:|{side}

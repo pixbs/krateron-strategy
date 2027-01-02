@@ -5968,6 +5968,21 @@ n...nn..n.n
 n..n.nnnn.n
 ...........
 
+雾 11 13
+...........
+.nnnnnnnnn.
+.....n.....
+nnnnnnnnnnn
+n.n..n.n..n
+...nnnnnnn.
+.nn.....n..
+..nnnnnnn..
+nn...n..nnn
+..nnnnnnnn.
+...n....nn.
+.nn....nn..
+...........
+
 面 11 13
 ...........
 nnnnnnnnnnn

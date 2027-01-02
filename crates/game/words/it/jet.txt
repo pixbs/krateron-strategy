@@ -1,0 +1,89 @@
+# Jet in Italian. What a line means: en/jet.txt.
+# The crew is "i portuali", their small light "il fanale", never "lanterna": that is the name of the keeper.
+# The day shift is "squadra", never "turno": that is a turn of the game. Lamp says "voi" to all, "Lei" once he has looked up.
+galaxy.jet: Giaietto
+galaxy.jet.loss.1.lamp: Ve ne andate? Chiudete la porta, per cortesia. Piano.
+
+planet.53: Molo buio
+planet.53.card: Un faro senza luce.|Trova il suo molo nel buio.
+planet.53.start.1.ring: Tutta questa galassia è al buio. La mappa segna un faro qui, e io non vedo nessuna luce.
+planet.53.start.2.lamp: È acceso. Fa luce verso l'interno. Sto leggendo. Silenzio, per cortesia.
+planet.53.start.3.hood: E le navi?
+planet.53.start.4.lamp: Non arriva mai nessuna nave. Quindi la luce non serve a nessuno. Quindi leggo.
+planet.53.start.5.lamp: Attenzione ai portuali sul molo. Lo tengono libero per la nave, e portano via tutto il resto.
+planet.53.start.6.ring: Quella lampada deve tornare a far luce fuori. La salita comincia dal molo. Intorno alla nostra terra vediamo fino a due caselle.
+planet.53.claim.1.ring: Il buio si ritira quando finisce il turno. E nessuno mette piede dove non abbiamo ancora guardato.
+planet.53.claim.2.hood: Finalmente. Un posto dove bisbigliare è normale.
+planet.53.midway.1.lamp: I portuali hanno acceso il fanale del porto. Lo fanno quando si muove del legno alla deriva.
+planet.53.midway.2.ring: Il loro fanale è una torre. Ferma i gradi 1 e 2, sulla sua casella e accanto. Gira intorno allo stagno.
+planet.53.win.1.lamp: È approdato qualcosa? Mi è parso di sentire il molo.
+planet.53.win.2.ring: Sì, noi. Già da un pezzo.
+planet.53.win.3.lamp: Allora ho perso la mia prima nave. Pazienza. Il libro dice che sono molto grandi.
+planet.53.win.4.hood: Legge un libro sulle navi. La nostra è ormeggiata al suo molo.
+planet.53.win.5.lamp: La sala della lampada è di sopra. Salite, se proprio dovete. Piano.
+planet.53.again.1.lamp: Di nuovo voi. Il molo è dov'era. Piano, per cortesia.
+planet.53.hardstart.1.lamp: I portuali non parlano d'altro che della vostra nave. Tengono il fanale acceso, per non perdere la prossima.
+planet.53.hardstart.2.ring: La prossima siamo ancora noi. Stavolta ci vedono arrivare.
+planet.53.visit.1.lamp: Oggi nessuna nave.|La vostra non vale doppio.
+
+planet.54: Squadra di giorno
+planet.54.card: Dorme finché non fa giorno.|Non è mai successo. Fai piano.
+planet.54.start.1.lamp: Piano, per cortesia. Per arrivare alla mia scala si passa davanti alla squadra di giorno, e sta dormendo.
+planet.54.start.2.hood: Dorme? Da quando?
+planet.54.start.3.lamp: Comincia a lavorare quando fa giorno. Aspetta da novant'anni. Molto fedele.
+planet.54.start.4.lamp: Se prendete due quinti del pianeta, si sveglia. È successo una volta. Era di pessimo umore.
+planet.54.start.5.ring: Allora scegli bene i primi due quinti. Dopo verrà a prenderci, da nord.
+planet.54.midway.1.lamp: Ecco. L'avete svegliata.
+planet.54.midway.2.hood: Chiedono se è mattina. Qualcuno glielo dica.
+planet.54.midway.3.ring: Non lo è, e sono di pessimo umore. Tieni quello che abbiamo preso.
+planet.54.win.1.lamp: La squadra è tornata a letto. Dice che è stata la mattina peggiore in novant'anni.
+planet.54.win.2.hood: Quante mattine ci sono state?
+planet.54.win.3.lamp: Due. Dice che questa è stata peggio.
+planet.54.again.1.lamp: Piano. La squadra di giorno si è appena riaddormentata.
+planet.54.hardstart.1.lamp: La squadra di giorno ha il sonno leggero, adesso. Uno di loro resta sempre di guardia.
+planet.54.hardstart.2.ring: Allora per svegliarla basterà un quarto del pianeta, non due quinti.
+planet.54.visit.1.lamp: Parlano ancora di quella|mattina. Nel sonno.
+
+planet.55: Scala a chiocciola
+planet.55.card: 400 gradini, niente ascensore.|Il suo tè è a metà scala.
+planet.55.start.1.lamp: La sala della lampada è in cima. Quattrocento gradini. Li ho contati una volta, salendo.
+planet.55.start.2.hood: C'è un ascensore?
+planet.55.start.3.lamp: C'è un libro sugli ascensori. È in cima.
+planet.55.start.4.lamp: I portuali vivono quassù e non amano i piedi sulla scala. Scenderanno a dirvelo.
+planet.55.start.5.ring: Una sola via sale, larga due caselle. Oltre il vuoto si vedono i gradini più in alto, così vedremo arrivare i portuali.
+planet.55.midway.1.lamp: Siete al gradino duecento. Lì c'è il mio tè. L'ho posato al capitolo tre.
+planet.55.midway.2.hood: È freddo. È molto freddo.
+planet.55.midway.3.ring: Dà 6 di energia. Prendilo.
+planet.55.win.1.hood: Trecentonovantanove. Quattrocento. Non mi sento più il mantello.
+planet.55.win.2.lamp: Siete alla porta. Avete portato il tè?
+planet.55.win.3.ring: L'abbiamo bevuto.
+planet.55.win.4.lamp: Ah. Entrate lo stesso.
+planet.55.again.1.lamp: Ancora la scala? I gradini sono sempre quattrocento. Non ne ho aggiunti.
+planet.55.hardstart.1.lamp: Attenzione sulla scala, oggi. I portuali portano su i miei libri nuovi. Sono molti.
+planet.55.hardstart.2.ring: Quindi saranno di più anche i portuali. E proteggono la sua tazza nuova: stavolta niente tè per noi.
+planet.55.visit.1.lamp: Tazza nuova al gradino 200.|Non toccatela, per cortesia.
+
+planet.56: Sala della lampada
+planet.56.card: Sala della lampada, in cima.|Gli basta alzare lo sguardo.
+planet.56.start.1.lamp: Entrate. Attenzione ai libri. Io sto nel mezzo, dov'è la luce.
+planet.56.start.2.ring: La sua lampada illumina una pagina. La giri verso l'esterno, e illuminerà una galassia.
+planet.56.start.3.lamp: Poi perdo il segno. Chiedetemelo di nuovo dopo questo capitolo.
+planet.56.start.4.hood: Questo capitolo dura da tre pianeti.
+planet.56.start.5.ring: Allora andiamo noi da lui. La sua sala è la trivella in mezzo alla terra dei portuali. Un grado 2 ci entra.
+planet.56.midway.1.lamp: Di nuovo qui. Quattrocento gradini, e neanche una parola.
+planet.56.midway.2.lamp: Chi viene qui parla sempre. Lei no. Che cosa sta leggendo?
+planet.56.midway.3.ring: Ha alzato lo sguardo, e la luce con lui. È giorno.
+planet.56.midway.4.hood: Guarda il mio mantello. Avevo dimenticato quanto è bello.
+planet.56.midway.5.ring: Adesso vediamo tutti i portuali. E tutti i portuali vedono noi.
+planet.56.win.1.lamp: Dunque questo è il porto. Nel libro è più grande.
+planet.56.win.2.ring: La galassia è illuminata. Adesso le navi arriveranno fin qui.
+planet.56.win.3.lamp: Navi? Qui? Ma io sono solo al capitolo nove.
+planet.56.win.4.hood: Hai aspettato una nave per novant'anni.
+planet.56.win.5.lamp: Ho letto di navi per novant'anni. È molto più tranquillo.
+planet.56.win.6.ring: I suoi portuali hanno visto la nostra nave. Stanno salutando. Avevano fatto le prove.
+planet.56.win.7.lamp: Si porti via il buio, se vuole. A me non serve più.
+planet.56.win.8.lamp: E se arriva una nave, le dica di bussare.
+planet.56.again.1.lamp: È giorno, lo so. Adesso leggo vicino alla finestra.
+planet.56.hardstart.1.lamp: Perdoni il buio. Ho trovato il volume due.
+planet.56.hardstart.2.ring: Ha ripreso a leggere. E i portuali hanno messo una torre accanto alla sua porta, contro le visite.
+planet.56.visit.1.lamp: È venuta una nave. Ha bussato.|Ero a un punto troppo bello.
