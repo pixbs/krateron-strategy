@@ -3,7 +3,7 @@ galaxy.flint.loss.1.lady: 啊，風景又回來了。
 
 planet.52: 新鄰居
 planet.52.card: 她先來的。|可是你也看上了這裡。
-planet.52.start.1.ring: 新的星系。看起來沒有人，很適合放我們的基地。
+planet.52.start.1.ring: 新的恆星系。看起來沒有人，很適合放我們的基地。
 planet.52.start.2.lady: 不好意思。那是什麼？
 planet.52.start.3.ring: 我們的基地。我們剛到。
 planet.52.start.4.lady bought=1: 這是您買來的。看得出來。而且擋到我的風景了。

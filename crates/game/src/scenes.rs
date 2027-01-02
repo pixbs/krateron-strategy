@@ -10,12 +10,13 @@ use kit::sprite::{Look, Paint, Sheet, Sprite};
 use kit::store::{Stock, store};
 use kit::{Picture, Tone, motion, text};
 use planet::build::acts::pictures;
+use planet::build::chance::noise3;
 use planet::build::marks::Marks;
 use planet::build::moving::Move;
 use planet::build::run::{Goes, Times};
 use planet::build::sphere::{Point3, sphere, tile_at};
 use planet::build::world::{Kind, Looks, Pose, Race, Stand, Unit};
-use planet::{Globe, Home, View};
+use planet::{Colours, Globe, Ground, Home, View};
 use rules::planets;
 
 use crate::place::{Frame, Place, Shared, Still};
@@ -48,6 +49,7 @@ const PARTS: &[Scene] = &[
     ("squads-races-far", || Box::new(Still(|picture| races(picture, 0., [(3, false), (4, false)])))),
     ("towers-turn", || Box::new(Still(towers_turn))),
     ("home-tether-wind", || Box::new(Still(gusts))),
+    ("colours", || Box::new(Grounds::of(Colours::Ice))),
     ("squads-rim", || Box::new(Squads { east: EAST - 57., ..Squads::new(0., OPEN, rim) })),
     ("squads-run", || Box::new(Still(|picture| ways(picture, &RUNS.map(|way| (Race::Basalt, way)), None)))),
     ("squads-strike", || {
@@ -116,7 +118,11 @@ pub fn scenes() -> Vec<&'static str> {
     all().map(|(name, _)| *name).collect()
 }
 
+/// `colours-moss` is `colours` at the second page or a later one.
 pub(crate) fn open(name: &str) -> Option<Box<dyn Place>> {
+    if let Some(colours) = name.strip_prefix("colours-").and_then(Colours::named) {
+        return Some(Box::new(Grounds::of(colours)));
+    }
     all().find(|(known, _)| *known == name).map(|(_, open)| open())
 }
 
@@ -212,6 +218,89 @@ impl Place for Squads {
         }
         let next = (!shared.still).then(|| (beat(self.time) + 1.) / BEAT - self.time);
         Frame { fresh, next, ..Frame::default() }
+    }
+
+    fn controls(&self, _shared: &Shared) -> Vec<Control> {
+        Vec::new()
+    }
+}
+
+/// A page for each set of colours: all grounds in it, whole and from near, with the four sides on them. A tap turns it.
+struct Grounds {
+    page: usize,
+    globes: Vec<(Ground, Globe)>,
+}
+
+impl Grounds {
+    const N: usize = 4;
+
+    fn of(colours: Colours) -> Self {
+        let tiles = sphere(Self::N);
+        let wild = |up: Point3| match (noise3(up.map(|v| v * 2.1), 7), noise3(up.map(|v| v * 3.3), 12)) {
+            (land, _) if land < 0.47 => Kind::Sea,
+            (_, wood) if wood > 0.58 => Kind::Spires,
+            _ => Kind::Empty,
+        };
+        let mut stands: Vec<Stand> =
+            tiles.iter().map(|t| Stand { kind: wild(t.ground.up), side: 0, unit: None }).collect();
+        // from the west: a side with what it has built, and a squad before it
+        for (side, kind) in (1..).zip([Kind::Base, Kind::Drill, Kind::Panels, Kind::Tower { high: false }]) {
+            for (row, kind) in [kind, Kind::Empty].into_iter().enumerate() {
+                let east = EAST + (f64::from(side) - 2.5) * 16.;
+                let north = -6. - 17. * row as f64 - f64::from(side % 2) * 8.;
+                let [x, y] = [east, north].map(f64::to_radians);
+                let at = tile_at(&tiles, [y.cos() * x.sin(), y.sin(), y.cos() * x.cos()], None).id;
+                let unit = (row == 1).then_some(Unit { rank: 1 + side % 3, pose: Pose::Ready });
+                stands[at] = Stand { kind, side, unit };
+            }
+        }
+        let globe = |(_, ground)| {
+            let own = |race: &Race| Home::of(&[(*race).into()]).ground == ground;
+            let race = Race::ALL.iter().map(|(_, race)| *race).find(own).expect("each race has a home");
+            (ground, Globe::at_home(Home { ground, colours }, Self::N, stands.clone(), [race; 4]))
+        };
+        Self { page: colours as usize, globes: Ground::ALL.into_iter().map(globe).collect() }
+    }
+}
+
+impl Place for Grounds {
+    fn input(&mut self, shared: &mut Shared, input: Input) {
+        if let Input::Release { .. } = input {
+            self.page = (self.page + 1) % Colours::ALL.len();
+            shared.stale = true;
+        }
+    }
+
+    fn frame(&mut self, shared: &mut Shared, _seconds: f64, picture: &mut Picture) -> Frame {
+        if shared.stale {
+            let (_, colours) = Colours::ALL[self.page];
+            let least = |columns: &usize| {
+                (picture.width / columns).min(picture.height / (2 * self.globes.len()).div_ceil(*columns))
+            };
+            let columns = [2, 4, 6].into_iter().max_by_key(least).expect("three ways");
+            let cell = [picture.width / columns, picture.height / (2 * self.globes.len()).div_ceil(columns)];
+            let frame = planet::Frame { width: cell[0], height: cell[1], above: 0., below: 0., point: 1.5 };
+            picture.clear(Tone::Night);
+            picture.palette = colours.palette();
+            for (row, (ground, globe)) in self.globes.iter_mut().enumerate() {
+                let home = Home { ground: *ground, colours };
+                for (near, zoom) in [0., 0.8].into_iter().enumerate() {
+                    let view = View { lon: EAST, lat: SOUTH[near], zoom };
+                    let mut whole = globe.paint(view, frame, 0., false, true);
+                    whole.palette = picture.palette;
+                    if near == 0 {
+                        let [ink, _] = whole.ink();
+                        let name =
+                            if home.is_unread() { format!("{}: no", home.name()) } else { home.name() };
+                        text::line(&mut whole, &name, 3, 2, false, ink);
+                    }
+                    let at = 2 * row + near;
+                    let to = [at % columns * cell[0], at / columns * cell[1]].map(|v| v as i32);
+                    cut(picture, to, cell.map(|v| v as i32), &whole, [0, 0]);
+                }
+            }
+        }
+        Frame { fresh: shared.stale, ..Frame::default() }
     }
 
     fn controls(&self, _shared: &Shared) -> Vec<Control> {
@@ -347,7 +436,7 @@ fn gusts(picture: &mut Picture) {
     let frame =
         planet::Frame { width: cell[0] as usize, height: cell[1] as usize, above: 0., below: 0., point: 1.5 };
     for k in 0..4 {
-        let mut globe = Globe::at_home(Home::Moor, level.first.n, stands.clone(), free::scenery(level).looks);
+        let mut globe = Globe::at_home(Home::MOOR, level.first.n, stands.clone(), free::scenery(level).looks);
         let view = View { lon: 0., lat: 20., zoom: 0.7 };
         let whole = globe.paint(view, frame, k as f32 * 0.9, true, false);
         (picture.palette, picture.sky) = (whole.palette, whole.sky);

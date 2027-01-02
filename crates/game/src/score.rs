@@ -54,19 +54,19 @@ const fn ware(name: &'static str, race: &'static str, skin: Skin, price: u32, af
 pub static WARES: [Ware; 15] = [
     ware("keep-units", "keep", Skin::Units(Dress::Keep), 6, "obsidian"),
     ware("keep-buildings", "keep", Skin::Buildings(Race::Keep), 10, "obsidian"),
-    ware("keep-planet", "keep", Skin::Planet(Home::Lava), 4, "obsidian"),
+    ware("keep-planet", "keep", Skin::Planet(Home::LAVA), 4, "obsidian"),
     ware("saucer-units", "saucer", Skin::Units(Dress::Saucer), 6, "galena"),
     ware("saucer-buildings", "saucer", Skin::Buildings(Race::Saucer), 10, "galena"),
-    ware("saucer-planet", "saucer", Skin::Planet(Home::Moss), 4, "galena"),
+    ware("saucer-planet", "saucer", Skin::Planet(Home::MOSS), 4, "galena"),
     ware("tether-units", "tether", Skin::Units(Dress::Tether), 6, "amber"),
     ware("tether-buildings", "tether", Skin::Buildings(Race::Tether), 10, "amber"),
-    ware("tether-planet", "tether", Skin::Planet(Home::Moor), 4, "amber"),
+    ware("tether-planet", "tether", Skin::Planet(Home::MOOR), 4, "amber"),
     ware("shell-units", "shell", Skin::Units(Dress::Shell), 6, "flint"),
     ware("shell-buildings", "shell", Skin::Buildings(Race::Shell), 10, "flint"),
-    ware("shell-planet", "shell", Skin::Planet(Home::Pearl), 4, "flint"),
+    ware("shell-planet", "shell", Skin::Planet(Home::PEARL), 4, "flint"),
     ware("fortress-units", "fortress", Skin::Units(Dress::Fortress), 6, "granite"),
     ware("fortress-buildings", "fortress", Skin::Buildings(Race::Fortress), 10, "granite"),
-    ware("fortress-planet", "fortress", Skin::Planet(Home::Sand), 4, "granite"),
+    ware("fortress-planet", "fortress", Skin::Planet(Home::SAND), 4, "granite"),
 ];
 
 /// So many of one thing, and what they take from 100.

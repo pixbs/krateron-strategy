@@ -32,6 +32,8 @@ mod story;
 mod test;
 mod title;
 mod trails;
+#[cfg(test)]
+mod unwritten;
 pub mod week;
 mod words;
 
