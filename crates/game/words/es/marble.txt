@@ -1,0 +1,89 @@
+# Marble. The Commander again: page two of ninety, each question a wall. He waits for `basta`.
+# Questions and answers: `usted`, the one who never speaks. Arriving, landing, coming back: `ustedes`, the party.
+galaxy.marble: Mármol
+galaxy.marble.begin.1.commander: Buenos días. Ya están aquí. Levantamos murallas durante cien años, y nadie vino antes que ustedes.
+galaxy.marble.begin.2.commander: Todavía tengo preguntas. Vamos por la página dos de noventa, y usted nunca dice una palabra.
+galaxy.marble.begin.3.commander: Por eso ahora cada pregunta es una muralla en su camino a esta galaxia. Lo que usted haga con ella es su respuesta.
+galaxy.marble.begin.4.hood: Noventa páginas. Y yo que esperaba una visita corta.
+galaxy.marble.loss.1.commander: Eso todavía no es una respuesta. ¿Les parece mañana, misma muralla?
+
+planet.107: La muralla a medias
+planet.107.card: Muralla nueva, con un hueco.|Se cierra en tres turnos.
+planet.107.start.1.commander: Pregunta uno. ¿Podría esperar, por favor? La muralla tiene un hueco. Estará lista en tres turnos.
+planet.107.start.2.hood: Una muralla con hueco. De las que me gustan a mí.
+planet.107.start.3.ring: El hueco se cierra con tu cuarto turno. El terreno que quede aislado detrás funda una base, pero solo en una casilla sin unidad.
+planet.107.midway.1.commander: Ya está. Terminada. Confío en que haya esperado.
+planet.107.midway.2.ring: A la izquierda, la muralla termina en las agujas salvajes. Esas nos dejan pasar.
+planet.107.midway2.1.commander: Ya está usted detrás de la muralla. Tan pronto. Apunte eso, soldado.
+planet.107.win.1.commander: La respuesta uno está apuntada. No le gusta esperar. A mí tampoco, después de cien años.
+planet.107.win.2.commander: Una vez hicimos un ariete para probar nuestras murallas. Aquí nadie quiso empujarlo. Lléveselo, por favor.
+planet.107.win.3.ring: El Ariete. Con él, un rango 2 entra en una torre, igual que un rango 3. Lo tendrás desde el próximo planeta.
+planet.107.win.4.hood: Nos regala el trasto que rompe sus propias murallas.
+planet.107.win.5.commander: Por supuesto. Si no, ¿cómo iba a responder a la pregunta dos?
+planet.107.again.1.commander: Buenos días. El hueco está abierto, como la última vez. No tuve corazón para cerrarlo.
+planet.107.hardstart.1.commander: Leímos las notas. Ahora la muralla estará lista en dos turnos, y hay alguien plantado en el hueco.
+planet.107.visit.1.commander: El hueco sigue abierto.|Lo dejamos así, para ustedes.
+
+planet.108: El ariete
+planet.108.card: Dos murallas, de mar a mar.|Sin hueco. Te dio un ariete.
+planet.108.start.1.commander: Pregunta dos. ¿Delgada o gruesa? La primera muralla tiene una torre de fondo; la segunda, dos.
+planet.108.start.2.commander: Esta vez no hay hueco, ni forma de rodearlas. Lo comprobé yo mismo.
+planet.108.start.3.ring: Aquí ya tienes el Ariete. Un rango 2 entra en una torre, y la torre desaparece.
+planet.108.start.4.hood: Qué falta me hace la puerta de atrás.
+planet.108.midway.1.commander: Usted rompió la primera. La hemos reparado. Está en su territorio, así que ahora la muralla es suya.
+planet.108.midway.2.hood: Ahora construye murallas para nosotros.
+planet.108.win.1.commander: Respuesta dos: delgada o gruesa, usted saca el ariete. Muy claro.
+planet.108.win.2.commander: La pregunta tres es más difícil. Para esa necesito una segunda compañía.
+planet.108.win.3.hood: O sea, que hay más de estos.
+planet.108.again.1.commander: Las dos murallas están en pie otra vez. Mis hombres dicen que reparan más rápido de lo que usted rompe. ¿Lo vemos?
+planet.108.hardstart.1.commander: Nosotros también aprendemos. Ahora las dos murallas son gruesas, y mis hombres tienen un ariete propio.
+planet.108.visit.1.commander: Ya reparamos las dos murallas.|Vengan a romperlas otra vez.
+
+planet.109: Dos compañías
+planet.109.card: Dos compañías, dos murallas.|Las dos quieren tu ataque.
+planet.109.start.1.commander: Pregunta tres. ¿Cuál de mis compañías defiende mejor su muralla? La primera está a la izquierda; la segunda, a la derecha.
+planet.109.start.2.commander: No se llevan bien. Cada una dice que su muralla es la que más le gustó a usted.
+planet.109.start.3.ring: Dos rivales, y también se quitan terreno entre ellos. Esa pelea no va a durar. Aprovéchala.
+planet.109.midway.1.commander: Por fin están de acuerdo en algo. Una muralla entre las dos. Con esa van tres.
+planet.109.midway.2.hood: Y ahora las dos nos miran a nosotros.
+planet.109.win.1.commander: Respuesta tres: la segunda compañía. No, la primera. Usted atravesó las dos. Apunte las dos, soldado.
+planet.109.win.2.hood: Levantaron una muralla la una contra la otra.
+planet.109.win.3.commander: La mejor que tienen. Ninguna lo va a admitir.
+planet.109.again.1.commander: Las compañías ya hicieron las paces. Preguntan a cuál piensa atacar primero.
+planet.109.hardstart.1.commander: Esta vez levantaron la muralla el primer día. Ya no tienen nada que hacer, salvo esperar su ataque.
+planet.109.visit.1.commander: Saludos de las dos compañías.|Cada una asegura enviar más.
+
+planet.110: Diga basta
+planet.110.card: Las murallas se acercan.|Él espera que digas basta.
+planet.110.start.1.commander: Pregunta cuatro. ¿Cuánto puede acercarse una muralla? Esta es la primera. Las siguientes, cada vez más cerca, hasta que diga basta.
+planet.110.start.2.hood: Pero si nosotros nunca decimos nada.
+planet.110.start.3.commander: Exacto. Por eso es tan interesante.
+planet.110.start.4.ring: Llegan murallas con tus turnos 4 y 7, entre las agujas. Donde haya una unidad nuestra, no puede construir.
+planet.110.midway.1.commander: La segunda muralla. ¿Está demasiado cerca? Usted me lo diría, ¿verdad?
+planet.110.midway2.1.hood: Basta. ¡Basta! ¿Por qué nadie apunta eso?
+planet.110.midway2.2.commander: Usted no, por favor. Le pregunto a quien nunca dice nada.
+planet.110.win.1.commander: Respuesta cuatro: ninguna muralla está demasiado cerca. Ya la había cruzado cuando fui a preguntar otra vez.
+planet.110.win.2.hood: Yo dije basta. Dos veces.
+planet.110.win.3.commander: Lo tenemos. Está en la página nueve, en el apartado de ruidos.
+planet.110.again.1.commander: Nos gustaría repetir la pregunta cuatro. Quizá hoy diga basta.
+planet.110.hardstart.1.commander: Mis hombres se han vuelto rápidos, así que las murallas llegan antes. Una palabra suya, y paramos.
+planet.110.visit.1.commander: Las tres murallas siguen ahí.|Nadie ha dicho basta.
+
+planet.111: Todo alrededor
+planet.111.card: Cinco murallas alrededor.|Ha pensado en todo.
+planet.111.start.1.commander: La última pregunta de esta página. ¿Hay una muralla que nadie pueda cruzar? Aquí tiene cinco, todo alrededor.
+planet.111.start.2.commander: Esta vez no hay hueco ni puerta de atrás. Hemos aprendido de ustedes.
+planet.111.start.3.hood: ¿Alrededor de qué?
+planet.111.start.4.ring: De nosotros. Las levantaron mientras aterrizábamos. Estamos dentro; el terreno, fuera. Usa el ariete, muralla a muralla.
+planet.111.midway.1.commander: Ya están medio fuera. El que toma notas tiene ahora un escritorio ahí dentro. No le hagan caso.
+planet.111.win.1.commander: Cinco murallas, cinco respuestas. Y siempre la misma: atravesarla.
+planet.111.win.2.commander: Entonces, no hay muralla que le guste.
+planet.111.win.3.ring: Eran buenas murallas. Pero en cien años no vino nadie. ¿Por dónde se entra?
+planet.111.win.4.commander: ¿Por dónde se entra? Por ningún lado. Esa era la idea.
+planet.111.win.5.hood: Una puerta está bien. La gente llama a la puerta.
+planet.111.win.6.commander: Una puerta. Así la muralla sigue en pie y la gente viene igual. Cien años, y a nadie se le ocurrió. Apunte eso, soldado.
+planet.111.win.7.commander: Página tres, entonces. Ahora trata solo de puertas. Quedan ochenta y ocho páginas.
+planet.111.win.8.hood: No debí decir puerta.
+planet.111.again.1.commander: Las cinco están en pie, cada una con su puerta. ¿Usaría el ariete de todos modos? Por los viejos tiempos.
+planet.111.hardstart.1.commander: Probamos las puertas. Vinieron todos a la vez. Así que las murallas están cerradas otra vez, y mis hombres, dentro con ustedes.
+planet.111.visit.1.commander: Ahora hay una puerta. Pasen.|Cuidado con el escalón.

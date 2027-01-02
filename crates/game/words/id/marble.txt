@@ -1,0 +1,88 @@
+# Marble. The Commander again, at page two of ninety: "saya" and "Anda", "Catat itu" to the one with the notepad. The thing is a "pendobrak", the skill "Dobrak".
+galaxy.marble: Marmer
+galaxy.marble.begin.1.commander: Selamat pagi. Akhirnya Anda datang. Seratus tahun kami membangun tembok, dan Anda tamu pertama.
+galaxy.marble.begin.2.commander: Saya masih punya pertanyaan. Ini halaman dua dari sembilan puluh, dan Anda tidak pernah bicara.
+galaxy.marble.begin.3.commander: Jadi sekarang tiap pertanyaan berupa tembok, tepat di jalan Anda ke galaksi ini. Apa pun yang Anda lakukan padanya, itu jawabannya.
+galaxy.marble.begin.4.hood: Sembilan puluh halaman. Kukira kita cuma mampir sebentar.
+galaxy.marble.loss.1.commander: Itu belum jawaban. Bagaimana kalau besok, di tembok yang sama?
+
+planet.107: Tembok belum jadi
+planet.107.card: Tembok barunya bercelah.|Tiga giliran lagi tertutup.
+planet.107.start.1.commander: Pertanyaan satu. Sudikah Anda menunggu? Temboknya masih bercelah. Tiga giliran lagi selesai.
+planet.107.start.2.hood: Tembok yang ada celahnya. Itu baru tembok kesukaanku.
+planet.107.start.3.ring: Celahnya tertutup pada giliranmu yang keempat. Lahan yang terputus di baliknya mendirikan markas, tapi hanya di petak tanpa unit.
+planet.107.midway.1.commander: Nah, sudah selesai. Semoga Anda tadi menunggu.
+planet.107.midway.2.ring: Di kiri, temboknya berakhir di karang liar. Karang bisa kita lewati.
+planet.107.midway2.1.commander: Anda sudah di balik tembok. Secepat ini. Catat itu.
+planet.107.win.1.commander: Jawaban satu sudah dicatat. Anda tidak suka menunggu. Saya juga tidak, setelah seratus tahun.
+planet.107.win.2.commander: Dulu kami membuat pendobrak untuk menguji tembok sendiri. Tidak ada yang mau mendorongnya. Silakan Anda bawa.
+planet.107.win.3.ring: Dobrak. Dengan itu unit pangkat 2 bisa masuk ke menara, seperti pangkat 3. Mulai planet berikutnya, keahlian itu milikmu.
+planet.107.win.4.hood: Dia malah memberi kita alat perusak temboknya sendiri.
+planet.107.win.5.commander: Tentu saja. Kalau tidak, bagaimana Anda menjawab pertanyaan dua?
+planet.107.again.1.commander: Selamat pagi. Celahnya terbuka, seperti dulu. Saya tidak tega menutupnya.
+planet.107.hardstart.1.commander: Kami sudah membaca catatannya. Sekarang temboknya selesai dalam dua giliran, dan ada yang berdiri di celahnya.
+planet.107.visit.1.commander: Celahnya masih terbuka.|Sengaja, untuk Anda.
+
+planet.108: Pendobrak
+planet.108.card: Dua tembok dari laut ke laut.|Tak ada celah. Ada pendobrak.
+planet.108.start.1.commander: Pertanyaan dua. Tipis atau tebal? Tembok pertama setebal satu menara, yang kedua setebal dua.
+planet.108.start.2.commander: Kali ini tidak ada celah, dan tidak ada jalan memutar. Sudah saya periksa sendiri.
+planet.108.start.3.ring: Di sini kamu sudah punya Dobrak. Unit pangkat 2 masuk ke menara, dan menaranya lenyap.
+planet.108.start.4.hood: Aku rindu pintu belakang.
+planet.108.midway.1.commander: Tembok pertama Anda rusak. Sudah kami perbaiki. Letaknya di lahan Anda, jadi sekarang itu tembok Anda.
+planet.108.midway.2.hood: Sekarang dia membangun tembok untuk kita.
+planet.108.win.1.commander: Jawaban dua: tipis atau tebal, Anda pakai pendobrak. Jelas sekali.
+planet.108.win.2.commander: Pertanyaan tiga lebih sulit. Untuk yang itu saya perlu kompi kedua.
+planet.108.win.3.hood: Ternyata mereka masih ada lagi.
+planet.108.again.1.commander: Kedua tembok sudah berdiri lagi. Kata prajurit saya, mereka memperbaiki lebih cepat daripada Anda merusak. Kita buktikan?
+planet.108.hardstart.1.commander: Kami juga belajar. Sekarang kedua tembok tebal, dan prajurit saya punya pendobrak sendiri.
+planet.108.visit.1.commander: Kedua tembok sudah diperbaiki.|Silakan dirusak lagi.
+
+planet.109: Dua kompi
+planet.109.card: Dua kompi, dua tembok.|Keduanya ingin diserang.
+planet.109.start.1.commander: Pertanyaan tiga. Kompi mana yang lebih pandai menjaga tembok? Kompi satu di kiri, kompi dua di kanan.
+planet.109.start.2.commander: Mereka tidak akur. Masing-masing bilang temboknyalah yang paling Anda sukai.
+planet.109.start.3.ring: Dua lawan, dan mereka juga saling merebut lahan. Pertengkaran itu tak akan lama. Manfaatkan.
+planet.109.midway.1.commander: Akhirnya mereka sepakat soal satu hal. Tembok di antara mereka. Jadi tiga.
+planet.109.midway.2.hood: Dan sekarang dua-duanya melihat ke arah kita.
+planet.109.win.1.commander: Jawaban tiga: kompi dua. Bukan, kompi satu. Anda menembus keduanya. Catat dua-duanya.
+planet.109.win.2.hood: Mereka membangun tembok untuk saling menghalangi.
+planet.109.win.3.commander: Itu tembok terbaik mereka. Keduanya tidak akan mengakuinya.
+planet.109.again.1.commander: Kedua kompi sudah berteman lagi. Mereka bertanya siapa yang akan Anda serang lebih dulu.
+planet.109.hardstart.1.commander: Kali ini mereka membangun temboknya sejak hari pertama. Sekarang kerja mereka tinggal menunggu Anda.
+planet.109.visit.1.commander: Kedua kompi kirim salam.|Masing-masing lebih banyak.
+
+planet.110: Bilang berhenti
+planet.110.card: Temboknya makin dekat.|Dia menunggu kata berhenti.
+planet.110.start.1.commander: Pertanyaan empat. Seberapa dekat tembok boleh berdiri? Ini yang pertama. Berikutnya makin dekat, sampai Anda bilang berhenti.
+planet.110.start.2.hood: Tapi kami tak pernah bilang apa-apa.
+planet.110.start.3.commander: Memang tidak. Justru itu yang menarik.
+planet.110.start.4.ring: Tembok muncul pada giliranmu yang ke-4 dan ke-7, di antara karang. Di tempat unit kita berdiri, dia tak bisa membangun.
+planet.110.midway.1.commander: Tembok kedua. Terlalu dekat? Kalau ya, Anda pasti bilang, bukan?
+planet.110.midway2.1.hood: Berhenti. Berhenti! Kenapa tak ada yang mencatatnya?
+planet.110.midway2.2.commander: Bukan Anda, maaf. Saya bertanya kepada yang pendiam itu.
+planet.110.win.1.commander: Jawaban empat: tidak ada tembok yang terlalu dekat. Anda sudah lewat sebelum saya sempat bertanya lagi.
+planet.110.win.2.hood: Aku sudah bilang berhenti. Dua kali.
+planet.110.win.3.commander: Ada di catatan kami. Halaman sembilan, di bagian suara bising.
+planet.110.again.1.commander: Pertanyaan empat ingin kami coba sekali lagi. Mungkin hari ini Anda bilang berhenti.
+planet.110.hardstart.1.commander: Prajurit saya makin cekatan, jadi temboknya muncul lebih cepat. Satu kata dari Anda, dan kami berhenti.
+planet.110.visit.1.commander: Ketiga tembok masih berdiri.|Tak ada yang bilang berhenti.
+
+planet.111: Melingkar penuh
+planet.111.card: Lima tembok, melingkar penuh.|Semua sudah dia pikirkan.
+planet.111.start.1.commander: Pertanyaan terakhir di halaman ini. Adakah tembok yang tidak bisa ditembus? Ini lima buah, melingkar penuh.
+planet.111.start.2.commander: Kali ini tidak ada celah dan tidak ada pintu belakang. Kami belajar dari Anda.
+planet.111.start.3.hood: Melingkari apa?
+planet.111.start.4.ring: Melingkari kita. Dibangun waktu kita mendarat. Kita di dalam, lahannya di luar. Dobrak temboknya satu per satu.
+planet.111.midway.1.commander: Anda sudah setengah jalan keluar. Pencatat saya sekarang punya meja di dalam. Abaikan saja dia.
+planet.111.win.1.commander: Lima tembok, lima jawaban. Jawabannya selalu sama. Tembus.
+planet.111.win.2.commander: Jadi tidak ada tembok yang Anda suka.
+planet.111.win.3.ring: Temboknya bagus. Tapi seratus tahun tak ada yang datang. Jalan masuknya di mana?
+planet.111.win.4.commander: Jalan masuk? Tidak ada. Memang itu maksudnya.
+planet.111.win.5.hood: Pintu itu bagus. Orang bisa mengetuk pintu.
+planet.111.win.6.commander: Pintu. Temboknya tetap berdiri, dan orang tetap bisa datang. Seratus tahun, tidak ada yang terpikir. Catat itu.
+planet.111.win.7.commander: Kalau begitu, halaman tiga. Sekarang isinya soal pintu semua. Tinggal delapan puluh delapan halaman lagi.
+planet.111.win.8.hood: Seharusnya aku tak bilang pintu.
+planet.111.again.1.commander: Kelimanya berdiri lagi, masing-masing dengan pintu. Maukah Anda tetap memakai pendobrak? Demi kenangan lama.
+planet.111.hardstart.1.commander: Pintunya sudah kami coba. Semua orang datang sekaligus. Jadi temboknya ditutup lagi, dan prajurit saya duduk di dalam bersama Anda.
+planet.111.visit.1.commander: Sekarang ada pintu. Silakan.|Hati-hati, ada anak tangga.

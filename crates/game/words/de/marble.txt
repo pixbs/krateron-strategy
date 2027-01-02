@@ -1,0 +1,88 @@
+# Marble. The Commander again: page two of ninety, each question a wall. He waits for `Stopp`.
+galaxy.marble: Marmor
+galaxy.marble.begin.1.commander: Guten Morgen. Da sind Sie ja. Hundert Jahre haben wir Mauern gebaut, und vor Ihnen ist nie jemand gekommen.
+galaxy.marble.begin.2.commander: Ich habe noch Fragen. Das ist Seite zwei von neunzig, und Sie sagen nie ein Wort.
+galaxy.marble.begin.3.commander: Darum ist jede Frage jetzt eine Mauer auf Ihrem Weg in diese Galaxie. Was Sie mit der Mauer machen, ist Ihre Antwort.
+galaxy.marble.begin.4.hood: Neunzig Seiten. Ich hatte auf einen kurzen Besuch gehofft.
+galaxy.marble.loss.1.commander: Das war noch keine Antwort. Sagen wir morgen, selbe Mauer?
+
+planet.107: Die unfertige Mauer
+planet.107.card: Die neue Mauer hat eine Lücke.|In drei Zügen ist sie zu.
+planet.107.start.1.commander: Frage eins. Würden Sie bitte warten? Die Mauer hat noch eine Lücke. In drei Zügen ist sie fertig.
+planet.107.start.2.hood: Eine Mauer mit Lücke. So mag ich Mauern.
+planet.107.start.3.ring: Mit deinem vierten Zug geht die Lücke zu. Abgeschnittenes Land dahinter gründet eine Basis, aber nur auf einem Feld ohne Einheit.
+planet.107.midway.1.commander: So. Fertig. Ich hoffe, Sie haben gewartet.
+planet.107.midway.2.ring: Links endet seine Mauer in den wilden Felsnadeln. Die lassen uns durch.
+planet.107.midway2.1.commander: Sie sind hinter der Mauer. Jetzt schon. Aufschreiben.
+planet.107.win.1.commander: Antwort eins ist notiert. Sie warten nicht gern. Ich auch nicht, nach hundert Jahren.
+planet.107.win.2.commander: Wir haben einmal eine Ramme gebaut, um die eigenen Mauern zu prüfen. Schieben wollte sie hier niemand. Ich schenke sie Ihnen.
+planet.107.win.3.ring: Die Ramme. Mit ihr nimmt ein Rang 2 auch Türme, so wie ein Rang 3. Du hast sie ab dem nächsten Planeten.
+planet.107.win.4.hood: Er schenkt uns das Ding, das seine Mauern kaputt macht.
+planet.107.win.5.commander: Natürlich. Wie sollten Sie sonst Frage zwei beantworten?
+planet.107.again.1.commander: Guten Morgen. Die Lücke ist offen, wie letztes Mal. Ich habe es nicht übers Herz gebracht, sie zu schließen.
+planet.107.hardstart.1.commander: Wir haben die Notizen gelesen. Die Mauer ist jetzt in zwei Zügen fertig, und in der Lücke steht jemand.
+planet.107.visit.1.commander: Die Lücke ist noch offen.|Wir lassen sie so, für Sie.
+
+planet.108: Die Ramme
+planet.108.card: Zwei Mauern von Meer zu Meer.|Keine Lücke, aber seine Ramme.
+planet.108.start.1.commander: Frage zwei. Dünn oder dick? Die erste Mauer ist einen Turm tief, die zweite zwei.
+planet.108.start.2.commander: Diesmal gibt es keine Lücke und keinen Weg außen herum. Ich habe selbst nachgesehen.
+planet.108.start.3.ring: Hier hast du die Ramme. Ein Rang 2 zieht auf einen Turm, und der Turm ist weg.
+planet.108.start.4.hood: Mir fehlt die Hintertür.
+planet.108.midway.1.commander: Die erste haben Sie durchbrochen. Wir haben sie repariert. Sie steht auf Ihrem Land, also ist es jetzt Ihre Mauer.
+planet.108.midway.2.hood: Er baut Mauern für uns.
+planet.108.win.1.commander: Antwort zwei: Ob dünn oder dick, Sie nehmen die Ramme. Sehr deutlich.
+planet.108.win.2.commander: Frage drei ist schwerer. Dafür brauche ich eine zweite Kompanie.
+planet.108.win.3.hood: Es gibt noch mehr von denen.
+planet.108.again.1.commander: Beide Mauern stehen wieder. Meine Leute sagen, sie reparieren schneller, als Sie rammen. Wollen wir es ausprobieren?
+planet.108.hardstart.1.commander: Wir lernen auch dazu. Beide Mauern sind jetzt dick, und meine Leute haben eine eigene Ramme.
+planet.108.visit.1.commander: Beide Mauern sind wieder heil.|Brechen Sie gern wieder durch.
+
+planet.109: Zwei Kompanien
+planet.109.card: Zwei Kompanien, zwei Mauern.|Jede will, dass du angreifst.
+planet.109.start.1.commander: Frage drei. Welche meiner Kompanien hält ihre Mauer besser? Die erste steht links, die zweite rechts.
+planet.109.start.2.commander: Die beiden vertragen sich nicht. Jede behauptet, ihre Mauer hätte Ihnen am besten gefallen.
+planet.109.start.3.ring: Zwei Gegner, und sie nehmen sich auch gegenseitig Land weg. Der Streit hält nicht ewig. Nutz ihn.
+planet.109.midway.1.commander: Endlich sind sie sich einmal einig: eine Mauer zwischen ihnen. Das macht drei.
+planet.109.midway.2.hood: Und jetzt schauen beide zu uns.
+planet.109.win.1.commander: Antwort drei: die zweite Kompanie. Nein, die erste. Sie sind durch beide hindurch. Beide aufschreiben.
+planet.109.win.2.hood: Die haben eine Mauer gegeneinander gebaut.
+planet.109.win.3.commander: Ihre beste. Zugeben wird das keine von beiden.
+planet.109.again.1.commander: Die Kompanien haben sich versöhnt. Beide wüssten gern, welche Sie zuerst angreifen.
+planet.109.hardstart.1.commander: Diesmal stand ihre Mauer schon am ersten Tag. Jetzt haben sie nichts mehr zu tun, als auf Sie zu warten.
+planet.109.visit.1.commander: Beide Kompanien grüßen Sie.|Jede noch mehr als die andere.
+
+planet.110: Sagen Sie Stopp
+planet.110.card: Die Mauern kommen näher.|Er wartet auf dein Stopp.
+planet.110.start.1.commander: Frage vier. Wie nah darf eine Mauer stehen? Hier ist die erste. Jede neue kommt näher, bis Sie Stopp sagen.
+planet.110.start.2.hood: Aber wir sagen doch nie etwas.
+planet.110.start.3.commander: Eben. Darum ist es ja so spannend.
+planet.110.start.4.ring: Mit deinen Zügen 4 und 7 kommen Mauern, zwischen den Felsnadeln. Wo eine Einheit von uns steht, kann er nicht bauen.
+planet.110.midway.1.commander: Die zweite Mauer. Ist das zu nah? Sie würden es doch sagen, oder?
+planet.110.midway2.1.hood: Stopp. Stopp! Warum schreibt das keiner auf?
+planet.110.midway2.2.commander: Nicht Sie, bitte. Ich frage die stille Person neben Ihnen.
+planet.110.win.1.commander: Antwort vier: Keine Mauer ist zu nah. Sie waren hindurch, bevor ich noch einmal fragen konnte.
+planet.110.win.2.hood: Ich habe Stopp gesagt. Zweimal.
+planet.110.win.3.commander: Das haben wir. Es steht auf Seite neun, unter Geräusche.
+planet.110.again.1.commander: Wir würden Frage vier gern noch einmal versuchen. Vielleicht sagen Sie heute Stopp.
+planet.110.hardstart.1.commander: Meine Leute sind schnell geworden, darum kommen die Mauern früher. Ein Wort von Ihnen, und wir hören auf.
+planet.110.visit.1.commander: Alle drei Mauern stehen noch.|Niemand hat Stopp gesagt.
+
+planet.111: Rundherum
+planet.111.card: Fünf Mauern, rundherum.|Er hat an alles gedacht.
+planet.111.start.1.commander: Die letzte Frage auf dieser Seite. Gibt es eine Mauer, durch die niemand kommt? Hier sind fünf, rundherum.
+planet.111.start.2.commander: Diesmal keine Lücke und keine Hintertür. Wir haben von Ihnen gelernt.
+planet.111.start.3.hood: Rund um was herum?
+planet.111.start.4.ring: Um uns. Sie haben gebaut, während wir gelandet sind. Wir sind drinnen, das Land ist draußen. Nimm die Ramme, Mauer für Mauer.
+planet.111.midway.1.commander: Sie sind schon halb draußen. Der mit dem Notizblock hat jetzt drinnen einen Schreibtisch. Beachten Sie ihn gar nicht.
+planet.111.win.1.commander: Fünf Mauern, fünf Antworten. Und jedes Mal dieselbe: hindurch.
+planet.111.win.2.commander: Dann gibt es wohl keine Mauer, die Ihnen gefällt.
+planet.111.win.3.ring: Es waren gute Mauern. Aber hundert Jahre lang ist niemand gekommen. Wo ist der Eingang?
+planet.111.win.4.commander: Der Eingang? Es gibt keinen. Das war ja der Sinn der Sache.
+planet.111.win.5.hood: Eine Tür wäre nett. An eine Tür klopft man.
+planet.111.win.6.commander: Eine Tür. Dann steht die Mauer, und es kommt trotzdem jemand. Hundert Jahre, und niemand hatte die Idee. Aufschreiben.
+planet.111.win.7.commander: Dann also Seite drei. Da geht es jetzt nur um Türen. Noch achtund~achtzig Seiten.
+planet.111.win.8.hood: Hätte ich bloß nicht Tür gesagt.
+planet.111.again.1.commander: Alle fünf stehen wieder, jede mit einer Tür. Würden Sie trotzdem die Ramme nehmen? Der alten Zeiten wegen.
+planet.111.hardstart.1.commander: Wir haben die Türen ausprobiert. Es kamen alle auf einmal. Nun sind die Mauern wieder zu, und meine Leute sitzen mit Ihnen drinnen.
+planet.111.visit.1.commander: Hier ist jetzt eine Tür.|Herein. Vorsicht, Stufe.

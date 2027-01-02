@@ -1,0 +1,88 @@
+# Marble. The Commander of Granite is at page two of ninety: each question is a wall, what the player does to it is the answer.
+galaxy.marble: Marmur
+galaxy.marble.begin.1.commander: Dzień dobry. A więc są Państwo. Sto lat budowaliśmy mury i nikt przed Państwem nie przyszedł.
+galaxy.marble.begin.2.commander: Nadal mam pytania. To strona druga z dziewięćdziesięciu, a Państwo wciąż nie mówią ani słowa.
+galaxy.marble.begin.3.commander: Dlatego każde pytanie jest teraz murem i stoi Państwu na drodze do tej galaktyki. Co Państwo z nim zrobią, to będzie odpowiedź.
+galaxy.marble.begin.4.hood: Dziewięćdziesiąt stron. A miała być krótka wizyta.
+galaxy.marble.loss.1.commander: To jeszcze nie była odpowiedź. Może jutro, przy tym samym murze?
+
+planet.107: Niedokończony mur
+planet.107.card: Nowy mur ma lukę.|Zamknie się za trzy tury.
+planet.107.start.1.commander: Pytanie pierwsze. Czy mogliby Państwo zaczekać? Mur ma jeszcze lukę. Będzie gotowy za trzy tury.
+planet.107.start.2.hood: Mur z luką. Takie mury lubię.
+planet.107.start.3.ring: Luka zamknie się z początkiem twojej czwartej tury. Ziemia odcięta za murem postawi bazę, ale tylko na polu bez oddziału.
+planet.107.midway.1.commander: No i gotowe. Mam nadzieję, że Państwo zaczekali.
+planet.107.midway.2.ring: Jego mur kończy się po lewej na dzikich iglicach. One nas przepuszczą.
+planet.107.midway2.1.commander: Są Państwo za murem. Już. Zapisać to.
+planet.107.win.1.commander: Odpowiedź pierwsza zapisana. Nie lubią Państwo czekać. Ja też nie, po stu latach.
+planet.107.win.2.commander: Zbudowaliśmy kiedyś taran, żeby wypróbować własne mury. Nikt tu nie chciał go pchać. Proszę go sobie wziąć.
+planet.107.win.3.ring: Taran. Z nim oddział rangi 2 bierze wieżę, tak jak oddział rangi 3. Masz go od następnej planety.
+planet.107.win.4.hood: Daje nam coś, co burzy jego mury.
+planet.107.win.5.commander: Oczywiście. Jak inaczej odpowiedzieliby Państwo na pytanie drugie?
+planet.107.again.1.commander: Dzień dobry. Luka jest otwarta, jak ostatnio. Nie miałem serca jej zamykać.
+planet.107.hardstart.1.commander: Przeczytaliśmy notatki. Mur będzie teraz gotowy za dwie tury, a w luce ktoś stoi.
+planet.107.visit.1.commander: Luka wciąż jest otwarta.|Zostawiamy ją dla Państwa.
+
+planet.108: Taran
+planet.108.card: Dwa mury od morza do morza.|Żadnej luki. Masz jego taran.
+planet.108.start.1.commander: Pytanie drugie. Cienki czy gruby? Pierwszy mur ma grubość jednej wieży, drugi dwóch.
+planet.108.start.2.commander: Tym razem luki nie ma i obejść też się nie da. Sam sprawdzałem.
+planet.108.start.3.ring: Tutaj znasz już Taran. Oddział rangi 2 wchodzi w wieżę i wieży nie ma.
+planet.108.start.4.hood: Brakuje mi tylnych drzwi.
+planet.108.midway.1.commander: Pierwszy mur Państwo zburzyli. Już go naprawiliśmy. Stoi na Państwa ziemi, więc teraz to Państwa mur.
+planet.108.midway.2.hood: On buduje mury dla nas.
+planet.108.win.1.commander: Odpowiedź druga: cienki czy gruby, Państwo biorą taran. Wszystko jasne.
+planet.108.win.2.commander: Pytanie trzecie jest trudniejsze. Do niego potrzebuję drugiej kompanii.
+planet.108.win.3.hood: Czyli jest ich więcej.
+planet.108.again.1.commander: Oba mury znowu stoją. Moi ludzie mówią, że naprawiają szybciej, niż Państwo burzą. Sprawdzimy?
+planet.108.hardstart.1.commander: My też się uczymy. Teraz oba mury są grube, a moi ludzie mają własny taran.
+planet.108.visit.1.commander: Oba mury naprawione.|Proszę zburzyć je jeszcze raz.
+
+planet.109: Dwie kompanie
+planet.109.card: Dwie kompanie, każda ma mur.|Obie proszą o atak.
+planet.109.start.1.commander: Pytanie trzecie. Która z moich kompanii lepiej broni muru? Pierwsza stoi po lewej, druga po prawej.
+planet.109.start.2.commander: Nie przepadają za sobą. Każda twierdzi, że to jej mur podobał się Państwu najbardziej.
+planet.109.start.3.ring: Dwaj rywale. Sobie nawzajem też zabierają ziemię. Ta kłótnia nie potrwa długo. Korzystaj.
+planet.109.midway.1.commander: Wreszcie w czymś się zgadzają: mur między nimi. Razem to już trzy.
+planet.109.midway.2.hood: A teraz obie patrzą na nas.
+planet.109.win.1.commander: Odpowiedź trzecia: druga kompania. Nie, pierwsza. Przeszli Państwo przez obie. Zapisać obie.
+planet.109.win.2.hood: Zbudowały mur przeciwko sobie.
+planet.109.win.3.commander: Najlepszy, jaki mają. Żadna się do tego nie przyzna.
+planet.109.again.1.commander: Kompanie się pogodziły. Pytają, którą zaatakują Państwo najpierw.
+planet.109.hardstart.1.commander: Tym razem mur między sobą zbudowały już pierwszego dnia. Teraz zostało im tylko czekać na Państwa.
+planet.109.visit.1.commander: Obie kompanie pozdrawiają.|Każda serdeczniej niż druga.
+
+planet.110: Powiedz „stop”
+planet.110.card: Mury są coraz bliżej.|On czeka, aż powiesz „stop”.
+planet.110.start.1.commander: Pytanie czwarte. Jak blisko może stać mur? Oto pierwszy. Każdy następny będzie bliżej, aż powiedzą Państwo „stop”.
+planet.110.start.2.hood: Ale my nigdy nic nie mówimy.
+planet.110.start.3.commander: No właśnie. Dlatego to takie ciekawe.
+planet.110.start.4.ring: Mury pojawiają się z początkiem twoich tur 4 i 7, między iglicami. Tam, gdzie stoi nasz oddział, komendant nic nie zbuduje.
+planet.110.midway.1.commander: Drugi mur. Nie za blisko? Powiedzieliby Państwo, prawda?
+planet.110.midway2.1.hood: Stop. Stop! Czemu nikt tego nie zapisuje?
+planet.110.midway2.2.commander: Proszę wybaczyć, nie pana pytam. Pytam tę cichą osobę.
+planet.110.win.1.commander: Odpowiedź czwarta: żaden mur nie stoi za blisko. Przeszli Państwo, zanim zdążyłem zapytać jeszcze raz.
+planet.110.win.2.hood: Mówiłem „stop”. Dwa razy.
+planet.110.win.3.commander: Mamy to. Strona dziewiąta, rubryka „Hałasy”.
+planet.110.again.1.commander: Chcielibyśmy jeszcze raz zadać pytanie czwarte. Może dziś powiedzą Państwo „stop”.
+planet.110.hardstart.1.commander: Moi ludzie nabrali wprawy, więc mury staną wcześniej. Jedno Państwa słowo i przestajemy.
+planet.110.visit.1.commander: Wszystkie trzy mury stoją.|Nikt nie powiedział „stop”.
+
+planet.111: Mury dookoła
+planet.111.card: Pięć murów, i to dookoła.|Pomyślał o wszystkim.
+planet.111.start.1.commander: Ostatnie pytanie na tej stronie. Czy jest mur, przez który nikt nie przejdzie? Oto pięć, i to dookoła.
+planet.111.start.2.commander: Tym razem ani luki, ani tylnych drzwi. Nauczyliśmy się tego od Państwa.
+planet.111.start.3.hood: Dookoła czego?
+planet.111.start.4.ring: Dookoła nas. Zbudowali je podczas naszego lądowania. My jesteśmy w środku, ziemia na zewnątrz. Bierz taran i mur po murze.
+planet.111.midway.1.commander: Są Państwo w połowie drogi na zewnątrz. Ten z notesem ma teraz biurko w środku. Proszę nie zwracać na niego uwagi.
+planet.111.win.1.commander: Pięć murów, pięć odpowiedzi. I za każdym razem ta sama. Na wylot.
+planet.111.win.2.commander: Czyli żaden mur się Państwu nie podoba.
+planet.111.win.3.ring: To były dobre mury. Ale przez sto lat nikt nie przyszedł. Gdzie tu jest wejście?
+planet.111.win.4.commander: Wejście? Nie ma. Przecież o to chodziło.
+planet.111.win.5.hood: Drzwi to miła rzecz. Do drzwi się puka.
+planet.111.win.6.commander: Drzwi. Mur stoi, a ludzie i tak przychodzą. Sto lat i nikt na to nie wpadł. Zapisać to.
+planet.111.win.7.commander: No to strona trzecia. Teraz cała jest o drzwiach. Zostało osiemdziesiąt osiem stron.
+planet.111.win.8.hood: Po co ja mówiłem o drzwiach.
+planet.111.again.1.commander: Cała piątka znowu stoi, a w każdym murze są drzwi. Może mimo to wezmą Państwo taran? Jak za dawnych czasów.
+planet.111.hardstart.1.commander: Wypróbowaliśmy drzwi. Wszyscy przyszli naraz. Więc drzwi zamurowaliśmy, a moi ludzie siedzą w środku razem z Państwem.
+planet.111.visit.1.commander: Są już drzwi. Proszę wejść.|Uwaga na stopień.

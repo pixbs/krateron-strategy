@@ -1,0 +1,88 @@
+# Marble. The Commander again: page two of ninety, each question a wall. He waits for `stop`.
+galaxy.marble: Marbre
+galaxy.marble.begin.1.commander: Bonjour. Vous voilà. Nous avons construit des murs pendant cent ans, et personne n’était venu avant vous.
+galaxy.marble.begin.2.commander: Il me reste des questions. Nous en sommes à la page deux sur quatre-vingt-dix, et vous ne dites jamais un mot.
+galaxy.marble.begin.3.commander: Alors chaque question est devenue un mur, sur votre route vers cette galaxie. Ce que vous faites du mur, c’est votre réponse.
+galaxy.marble.begin.4.hood: Quatre-vingt-dix pages. Moi qui espérais une visite rapide.
+galaxy.marble.loss.1.commander: Ce n’était pas encore une réponse. Disons demain, même mur ?
+
+planet.107: Le mur inachevé
+planet.107.card: Son nouveau mur a une brèche.|Elle ferme dans trois tours.
+planet.107.start.1.commander: Question un. Voudriez-vous attendre, s’il vous plaît ? Le mur a une brèche. Il sera fini dans trois tours.
+planet.107.start.2.hood: Un mur avec une brèche. Ça, c’est un mur comme je les aime.
+planet.107.start.3.ring: La brèche ferme à ton quatrième tour. Derrière, un terrain isolé fonde une base, mais seulement sur une case sans unité.
+planet.107.midway.1.commander: Voilà. Fini. J’espère que vous avez attendu.
+planet.107.midway.2.ring: À gauche, son mur finit dans les aiguilles sauvages. Elles nous laissent passer.
+planet.107.midway2.1.commander: Vous êtes derrière le mur. Déjà. Notez ça, soldat.
+planet.107.win.1.commander: La réponse un est notée. Vous n’aimez pas attendre. Moi non plus, après cent ans.
+planet.107.win.2.commander: Un jour, nous avons construit un bélier pour essayer nos propres murs. Personne ici n’a voulu le pousser. Prenez-le, je vous prie.
+planet.107.win.3.ring: Le Bélier. Avec lui, un rang 2 entre dans un bastion, comme un rang 3. Tu l’auras dès la prochaine planète.
+planet.107.win.4.hood: Il nous offre le machin qui casse ses murs.
+planet.107.win.5.commander: Bien sûr. Sinon, comment répondriez-vous à la question deux ?
+planet.107.again.1.commander: Bonjour. La brèche est ouverte, comme la dernière fois. Je n’ai pas eu le cœur de la fermer.
+planet.107.hardstart.1.commander: Nous avons lu les notes. Cette fois, le mur sera fini en deux tours, et quelqu’un se tient dans la brèche.
+planet.107.visit.1.commander: La brèche est encore ouverte.|Nous la laissons, pour vous.
+
+planet.108: Le bélier
+planet.108.card: Deux murs d’une mer à l’autre.|Aucune brèche, mais un bélier.
+planet.108.start.1.commander: Question deux. Mince ou épais ? Le premier mur fait un bastion d’épaisseur, le second en fait deux.
+planet.108.start.2.commander: Cette fois, pas de brèche, et aucun moyen de faire le tour. J’ai vérifié moi-même.
+planet.108.start.3.ring: Ici, tu as le Bélier. Un rang 2 entre dans un bastion, et le bastion n’est plus là.
+planet.108.start.4.hood: La porte de derrière me manque.
+planet.108.midway.1.commander: Vous avez percé le premier. Nous l’avons réparé. Il est sur votre territoire, c’est donc votre mur, maintenant.
+planet.108.midway.2.hood: Il construit des murs pour nous.
+planet.108.win.1.commander: Réponse deux : mince ou épais, vous prenez le bélier. C’est très clair.
+planet.108.win.2.commander: La question trois est plus difficile. Pour celle-là, il me faut une deuxième compagnie.
+planet.108.win.3.hood: Parce qu’il y en a d’autres ?
+planet.108.again.1.commander: Les deux murs sont debout. Mes hommes disent qu’ils réparent plus vite que vous ne cassez. Voulez-vous vérifier ?
+planet.108.hardstart.1.commander: Nous aussi, nous apprenons. Les deux murs sont épais, maintenant, et mes hommes ont leur propre bélier.
+planet.108.visit.1.commander: Les deux murs sont réparés.|Revenez donc les casser.
+
+planet.109: Deux compagnies
+planet.109.card: Deux compagnies, deux murs.|Chacune espère ton attaque.
+planet.109.start.1.commander: Question trois. Laquelle de mes compagnies tient le mieux son mur ? La première est à gauche, la seconde à droite.
+planet.109.start.2.commander: Elles ne s’entendent pas. Chacune prétend que c’est son mur que vous avez préféré.
+planet.109.start.3.ring: Deux rivaux, et ils se prennent aussi du terrain entre eux. Cette querelle ne durera pas. Profites-en.
+planet.109.midway.1.commander: Elles sont enfin d’accord sur une chose. Un mur entre elles. Cela en fait trois.
+planet.109.midway.2.hood: Et maintenant, les deux nous regardent.
+planet.109.win.1.commander: Réponse trois : la seconde compagnie. Non, la première. Vous avez traversé les deux. Notez les deux, soldat.
+planet.109.win.2.hood: Elles ont construit un mur l’une contre l’autre.
+planet.109.win.3.commander: Leur meilleur. Aucune des deux ne voudra l’admettre.
+planet.109.again.1.commander: Les compagnies se sont réconciliées. Elles demandent laquelle vous attaquerez en premier.
+planet.109.hardstart.1.commander: Cette fois, elles ont construit leur mur dès le premier jour. Elles n’ont plus rien à faire, sauf vous attendre.
+planet.109.visit.1.commander: Les compagnies vous saluent.|Chacune plus que l’autre.
+
+planet.110: Dites stop
+planet.110.card: Les murs se rapprochent.|Il attend que tu dises stop.
+planet.110.start.1.commander: Question quatre. Jusqu’où un mur peut-il venir ? Voici le premier. Les autres viendront plus près, jusqu’à ce que vous disiez stop.
+planet.110.start.2.hood: Mais on ne dit jamais rien, nous.
+planet.110.start.3.commander: Justement. C’est ce qui rend la chose si intéressante.
+planet.110.start.4.ring: Des murs arrivent à tes tours 4 et 7, entre les aiguilles. Là où se tient une de nos unités, il ne peut pas construire.
+planet.110.midway.1.commander: Le deuxième mur. Est-ce trop près ? Vous me le diriez, n’est-ce pas ?
+planet.110.midway2.1.hood: Stop. Stop ! Pourquoi personne ne note ça ?
+planet.110.midway2.2.commander: Pas vous, je vous prie. Je demande à la personne qui ne dit rien.
+planet.110.win.1.commander: Réponse quatre : aucun mur n’est trop près. Vous étiez de l’autre côté avant que je repose la question.
+planet.110.win.2.hood: J’ai dit stop. Deux fois.
+planet.110.win.3.commander: Nous l’avons noté. C’est à la page neuf, parmi les bruits.
+planet.110.again.1.commander: Nous aimerions reprendre la question quatre. Aujourd’hui, peut-être, vous direz stop.
+planet.110.hardstart.1.commander: Mes hommes sont devenus rapides, alors les murs arrivent plus tôt. Un mot de vous, et nous arrêtons.
+planet.110.visit.1.commander: Les trois murs sont debout.|Personne n’a dit stop.
+
+planet.111: Tout autour
+planet.111.card: Cinq murs, tout autour.|Il a pensé à tout.
+planet.111.start.1.commander: La dernière question de cette page. Existe-t-il un mur que personne ne peut passer ? En voici cinq, tout autour.
+planet.111.start.2.commander: Ni brèche ni porte de derrière, cette fois. Nous avons appris de vous.
+planet.111.start.3.hood: Tout autour de quoi ?
+planet.111.start.4.ring: De nous. Ils ont construit pendant qu’on atterrissait. On est dedans, le terrain est dehors. Prends le bélier, mur après mur.
+planet.111.midway.1.commander: Vous êtes à moitié dehors. Celui qui prend des notes a maintenant un bureau à l’intérieur. Ne faites pas attention à lui.
+planet.111.win.1.commander: Cinq murs, cinq réponses. Et chaque fois la même : à travers.
+planet.111.win.2.commander: Alors, aucun mur ne vous plaît.
+planet.111.win.3.ring: C’étaient de bons murs. Mais en cent ans, personne n’est venu. Par où entre-t-on ?
+planet.111.win.4.commander: Par où on entre ? Nulle part. C’était justement l’idée.
+planet.111.win.5.hood: C’est bien, une porte. Les gens y frappent.
+planet.111.win.6.commander: Une porte. Le mur reste debout, et les gens viennent quand même. Cent ans, et personne n’y a pensé. Notez ça, soldat.
+planet.111.win.7.commander: Page trois, alors. Elle ne parle plus que de portes. Encore quatre-vingt-huit pages.
+planet.111.win.8.hood: Je n’aurais jamais dû parler de porte.
+planet.111.again.1.commander: Les cinq sont debout, avec une porte chacun. Prendriez-vous quand même le bélier ? En souvenir du bon vieux temps.
+planet.111.hardstart.1.commander: Nous avons essayé les portes. Tout le monde est venu d’un coup. Les murs sont donc refermés, et mes hommes sont dedans avec vous.
+planet.111.visit.1.commander: Il y a une porte, maintenant.|Entrez. Attention à la marche.
