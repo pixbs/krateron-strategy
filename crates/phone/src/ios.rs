@@ -190,6 +190,11 @@ extern "C" fn game_is_stranger() -> bool {
 }
 
 #[unsafe(no_mangle)]
+extern "C" fn game_tester() {
+    with(|shell| shell.game.tester());
+}
+
+#[unsafe(no_mangle)]
 extern "C" fn game_controls() -> *const u8 {
     hand_over(crate::controls())
 }
