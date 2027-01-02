@@ -1,0 +1,334 @@
+# Die Namen ohne Artikel: Blasebalg (bellows), Käfig (cage), Stöpsel (plug), Wasserwaage (level), Nadel (needle), alle `er`.
+# Blasebalg und Teekessel sagen `du`, die anderen vier `Sie`. Stöpsel gibt weiter, was andere sagen: `Man sagt`.
+sky.begin.1.ring: Hinter der letzten Galaxie geht der Himmel weiter. Niemand hat eine Karte davon. Und zu Hause haben alle einen kleinen Wunsch.
+sky.begin.2.hood: Kleine Wünsche sind die schlimmsten. Dazu kann niemand Nein sagen. Und du sagst es ja sowieso nie.
+
+sky.galaxy.your-attention: Achtung, bitte
+sky.galaxy.quiet-please: Leise, bitte
+sky.galaxy.made-by-hand: Handarbeit
+sky.galaxy.on-duty: Im Dienst
+sky.galaxy.open-house: Offene Tür
+sky.galaxy.once-more: Noch einmal
+sky.galaxy.safe-and-sound: Wohlbehalten
+sky.galaxy.perfectly-calm: Die Ruhe selbst
+
+sky.sun.1: Beryll
+sky.sun.2: Topas
+sky.sun.3: Zirkon
+sky.sun.4: Jade
+sky.sun.5: Rubin
+sky.sun.6: Saphir
+sky.sun.7: Smaragd
+sky.sun.8: Diamant
+sky.sun.9: Türkis
+sky.sun.10: Amethyst
+sky.sun.11: Citrin
+sky.sun.12: Spinell
+sky.sun.13: Peridot
+sky.sun.14: Turmalin
+sky.sun.15: Malachit
+sky.sun.16: Azurit
+sky.sun.17: Hämatit
+sky.sun.18: Magnetit
+sky.sun.19: Gips
+sky.sun.20: Graphit
+sky.sun.21: Speckstein
+sky.sun.22: Feldspat
+sky.sun.23: Olivin
+sky.sun.24: Fluorit
+sky.sun.25: Calcit
+sky.sun.26: Zinnober
+sky.sun.27: Kaolin
+sky.sun.28: Dolomit
+sky.sun.29: Porphyr
+sky.sun.30: Serpentin
+sky.sun.31: Alabaster
+sky.sun.32: Travertin
+
+sky.a-day-off.name.1: Ein freier Tag
+sky.a-day-off.name.2: Keine Fragen
+sky.a-day-off.card: Ein Planet, auf dem niemand|mit dir redet. Ring fand ihn.
+sky.a-day-off.start.1.ring: Zu Hause reden alle mit dir. Du antwortest nie, also reden sie weiter. Die Maschinen hier nicht. Nimm den größten Teil des Planeten.
+sky.a-day-off.win.1.ring: Das meiste gehört dir, und niemand hat ein Wort zu dir gesagt. Ich höre jetzt auch auf. Nach diesem Satz.
+
+sky.said-yes.name.1: Schwarz auf weiß
+sky.said-yes.name.2: Oberste Schublade
+sky.said-yes.card: Laut Kapuze hast du Ja gesagt.|Ring holt alle Kopien zurück.
+sky.said-yes.start.1.ring: Kapuze hat den Beamten hier erzählt, du hättest Ja gesagt. Wozu, weiß er nicht. In jeder Basis liegt eine Kopie davon: Hol sie alle.
+sky.said-yes.win.1.ring: Alle Kopien sind da. Auf jeder steht: Ja. Sonst nichts. Ich kann es nicht einmal eine Lüge nennen.
+
+sky.nothing-to-explain.name.1: Ring sagt nichts
+sky.nothing-to-explain.name.2: Nichts zu erklären
+sky.nothing-to-explain.card: Nebel. Ring sieht nicht mehr|als du und sagt nichts.
+sky.nothing-to-explain.start.1.ring: Nebel. Ich sehe nicht weiter als du, also habe ich nichts zu erklären. Hier sage ich nichts, so wie du. Nimm den größten Teil.
+sky.nothing-to-explain.win.1.ring: Einen ganzen Planeten lang kein Wort. So hört man alles. Jetzt verstehe ich, warum du dabei bleibst.
+
+sky.mostly-mine.name.1: Kapuzes Planet
+sky.mostly-mine.name.2: Eine kleine Lüge
+sky.mostly-mine.card: Kapuzes Planet, sagt Kapuze.|Wer sieht das schon im Nebel?
+sky.mostly-mine.start.1.hood: Zu Hause habe ich gesagt, mir gehört ein Planet. Eine kleine Lüge. Nimm hier das meiste. Bei dem Nebel sieht keiner, was mir fehlt.
+sky.mostly-mine.win.1.hood: Das meiste gehört mir, und den Rest sieht niemand. Also gehört mir alles. So funktioniert Nebel.
+
+sky.not-here.name.1: Kapuze ist nicht da
+sky.not-here.name.2: Der letzte Pilz
+sky.not-here.card: Kapuze steckt in deiner Basis.|Seine alte Truppe sucht ihn.
+sky.not-here.start.1.hood: Meine alte Truppe sucht mich hier unter jedem Pilz, und es gibt viele. Halte die Basis, bis sie durch sind. Ich bin drin.
+sky.not-here.win.1.hood: Sie suchen nicht mehr. So schnell. Ein bisschen länger hätten sie ruhig suchen können.
+
+sky.pay-day.name.1: Zahltag
+sky.pay-day.name.2: Die Quittung
+sky.pay-day.card: Kapuze hat dich eingestellt.|Nun zahlt er. Mit deinem Erz.
+sky.pay-day.start.1.hood: Ich habe dich mal eingestellt, und nun ist Zahltag. Die Beamten wollen es ordentlich. Fördere viel Erz pro Zug, davon bezahle ich dich.
+sky.pay-day.win.1.hood: Alles bezahlt. Es war dein eigenes Erz, aber es ging durch meine Hände. Genau das ist Lohn. Zähl nicht nach: Ich vertraue dir.
+
+sky.hose-rests.name.1: Acker im Nebel
+sky.hose-rests.name.2: Die feuchte Wiese
+sky.hose-rests.card: Nebel gießt diesen Planeten.|Die Maschine will einen Acker.
+sky.hose-rests.start.1.machine: Nebel gefunden: Dieser Planet gießt sich selbst. Befehl: größten Teil nehmen, als Acker. Schlauch wird nicht gebraucht.
+sky.hose-rests.win.1.machine: Acker ist bestellt. Nebel gießt ihn. Schlauch hat nichts zu tun. Schlauch ist aufgerollt. Notiz: Schlauch sieht erholt aus.
+
+sky.lights-at-home.name.1: Die Sonnenseite
+sky.lights-at-home.name.2: Licht für zu Hause
+sky.lights-at-home.card: Zu Hause brennen alle Lichter.|Die Maschine muss sie füttern.
+sky.lights-at-home.start.1.machine: Lichter zu Hause: alle an. Energie: knapp. Sonne hier gefunden: Nur Soldaten stehen darin. Befehl: Solarzellen, viel Energie pro Zug.
+sky.lights-at-home.win.1.machine: Lichter zu Hause: satt. Energie übrig: ein wenig. Befehl: noch ein Licht, draußen vor der Tür. Grund: für den Heimweg.
+
+sky.only-to-look-at.name.1: Nur zum Ansehen
+sky.only-to-look-at.name.2: Das Blumenbeet
+sky.only-to-look-at.card: Die Maschine pflanzt Blumen.|Keine Ernte. Nur zum Ansehen.
+sky.only-to-look-at.start.1.machine: Neuer Befehl: Blumen pflanzen, nichts ernten. Grund: Jemand zu Hause könnte sie ansehen. Größten Teil des Planeten nehmen, als Beet.
+sky.only-to-look-at.win.1.machine: Blumen gepflanzt. Ernte: keine. Nutzen: keiner gefunden. Gäste kamen und sahen sie trotzdem an. Befehl: mehr pflanzen.
+
+sky.waiting-room.name.1: Der Wartesaal
+sky.waiting-room.name.2: Die lange Bank
+sky.waiting-room.card: Krateron hat keinen Wartesaal.|Der Beamte hat einen gefunden.
+sky.waiting-room.start.1.officer: Krateron fehlt ein Wartesaal. Laut Vorschrift ist er größer als das, worauf man wartet. Das meiste, bitte: Auf Eis sitzt niemand lange.
+sky.waiting-room.win.1.officer: Der Wartesaal ist eröffnet. Bitte warten Sie darin. Wir rufen Sie auf, sobald es etwas gibt, worauf Sie warten können.
+
+sky.out-of-numbers.name.1: Nummern sind aus
+sky.out-of-numbers.name.2: Nummer ziehen
+sky.out-of-numbers.card: Am Schalter fehlen Nummern.|Man stanzt sie aus Erz.
+sky.out-of-numbers.start.1.ticket: An diesem Schalter sind die Nummern aus. Man stanzt sie aus Erz: Bitte liefern Sie viel davon, jeden Zug. Bis dahin ist niemand dran.
+sky.out-of-numbers.win.1.ticket: Nummern sind wieder vorrätig. Sie haben die Nummer 1. Bitte warten Sie, bis Ihre Nummer aufgerufen wird.
+
+sky.open-sign.name.1: Wir haben geöffnet
+sky.open-sign.name.2: Das dunkle Schild
+sky.open-sign.card: Das Schild sagt: geöffnet.|Es war vierzig Jahre dunkel.
+sky.open-sign.start.1.officer: Auf unserem Schild steht: geöffnet. Es ist seit vierzig Jahren dunkel. Vielleicht kam darum niemand. Wir benötigen viel Energie pro Zug.
+sky.open-sign.win.1.officer: Das Schild leuchtet. Sofort kam Besuch. Wir haben ihn gebeten zu warten. Er wartet noch immer. Es läuft ausgezeichnet.
+
+sky.out-of-earshot.name.1: Außer Hörweite
+sky.out-of-earshot.name.2: Das Musikzimmer
+sky.out-of-earshot.card: Die Dame übt Harfe.|Noch soll es niemand hören.
+sky.out-of-earshot.start.1.lady: Man übt Harfe, niemals vor anderen. Die Leute hier lauschen aus jedem Versteck. Den größten Teil des Planeten, wenn Sie so gut wären.
+sky.out-of-earshot.win.1.lady: Niemand in Hörweite. Man hat den ganzen Abend gespielt. Der Wind spielte mit, gar nicht schlecht. Man wird es ihm nicht sagen.
+
+sky.they-wave.name.1: Sie winken
+sky.they-wave.name.2: Nette Nachbarn
+sky.they-wave.card: Die Maschinen hier winken.|Die Dame muss zurückwinken.
+sky.they-wave.start.1.lady: Jeden Morgen winken hier die Maschinen, alle, und man muss zurückwinken. Würden Sie sie verabschieden? Bis zur letzten Basis.
+sky.they-wave.win.1.lady: Jetzt winkt niemand mehr. Man stand heute Morgen trotzdem am Fenster. Aus Gewohnheit, verstehen Sie.
+
+sky.as-it-is.name.1: So, wie es ist
+sky.as-it-is.name.2: Nichts auszusetzen
+sky.as-it-is.card: Eine Aussicht, an der die Dame|nichts ändern würde.
+sky.as-it-is.start.1.lady: Schwarze Platten, Flüsse aus Glut, und man würde nichts ändern. Das kommt kaum vor. Nehmen Sie das meiste, damit niemand etwas verrückt.
+sky.as-it-is.win.1.lady: Nichts wurde verrückt. Man hat den ganzen Tag geschaut und keinen Fehler gefunden. Sehr beunruhigend. Man kommt wieder, zur Sicherheit.
+
+sky.a-walk.name.1: Ein Spaziergang
+sky.a-walk.name.2: Der Pilzwald
+sky.a-walk.card: Der Kommandant geht spazieren,|aber nur auf deinem Land.
+sky.a-walk.start.1.commander: Guten Morgen. Ich ginge gern im Pilzwald spazieren, aber ein General auf fremdem Land ist ein Einmarsch. Würden Sie das meiste nehmen?
+sky.a-walk.win.1.commander: Ein schöner Spaziergang. Bei jedem Pilz wollte ein Beamter den Passierschein. Ich hatte keinen. Fast ein Angriff. Ich gehe wieder hin.
+
+sky.their-turn.name.1: Endlich dran
+sky.their-turn.name.2: Gut versteckt
+sky.their-turn.card: Niemand griff sie je an.|Der Kommandant fühlt mit.
+sky.their-turn.start.1.commander: Die Leute hier sind so gut versteckt, dass sie nie jemand angriff. Ich weiß, wie das ist. Würden Sie es tun? Bis zur letzten Basis?
+sky.their-turn.win.1.commander: Bis zur letzten Basis. Sie sind so stolz. Ich habe ihnen meinen Mann mit dem Notizblock geliehen.
+
+sky.stay-a-while.name.1: Bleiben Sie noch
+sky.stay-a-while.name.2: Ein langer Besuch
+sky.stay-a-while.card: Der Kommandant lädt dich ein.|Seine Männer greifen dich an.
+sky.stay-a-while.start.1.commander: Nach dem Angriff gehen alle heim. Würden Sie etwas bleiben? Halten Sie eine Basis. Verzeihung, meine Männer greifen aus Gewohnheit an.
+sky.stay-a-while.win.1.commander: Sie sind noch da. Meine Männer griffen ständig an, und es störte Sie nicht. Nachbarn, nach hundert Jahren. Bleiben Sie zum Nachtangriff.
+
+sky.as-in-the-book.name.1: Wie im Buch
+sky.as-in-the-book.name.2: Der Druckfehler
+sky.as-in-the-book.card: Laternes Buch kennt nur eine|Farbe. Der Planet hat mehr.
+sky.as-in-the-book.start.1.lamp: Im Buch haben die Dünen eine Farbe. Ich sehe mehrere. Das Buch ist gedruckt: Könnten Sie den Planeten berichtigen? Das meiste reicht.
+sky.as-in-the-book.win.1.lamp: Zum größten Teil eine Farbe. Im Buch steht: ganz. Das lese ich als: zum größten Teil. Man muss einem Planeten entgegen~kommen.
+
+sky.one-more-chapter.name.1: Noch ein Kapitel
+sky.one-more-chapter.name.2: Ein guter Sessel
+sky.one-more-chapter.card: Laterne liest in deiner Basis.|Noch ein Kapitel. Leise.
+sky.one-more-chapter.start.1.lamp: Ich lese in Ihrer Basis. Dort ist es still, und der Sessel ist gut. Ein Kapitel fehlt noch. Lassen Sie die Basis bitte so lange stehen.
+sky.one-more-chapter.win.1.lamp: Fertig. Das letzte Kapitel war eine Belagerung. Ich konnte sie beinahe hören. Das nenne ich gut geschrieben.
+
+sky.half-a-book.name.1: Ein halbes Buch
+sky.half-a-book.name.2: Schwaches Licht
+sky.half-a-book.card: Laternes Licht ist schwach.|Er liest jede zweite Seite.
+sky.half-a-book.start.1.lamp: Mein Licht ist schwach: Ich lese nur noch die linken Seiten. Die rechten sind vielleicht besser. Ich bräuchte viel Energie, jeden Zug.
+sky.half-a-book.win.1.lamp: Jetzt beide Seiten. Rechts steht eine ganz andere Geschichte. Ich habe also ein halbes Buch gelesen. Wie schön: Der Rest ist noch neu.
+
+sky.rain-is-coming.name.1: Es kommt Regen
+sky.rain-is-coming.name.2: Trockene Dünen
+sky.rain-is-coming.card: Sirene warnt vor Regen.|Diesmal soll jemand bleiben.
+sky.rain-is-coming.start.1.siren: Achtung. Es kommt Regen in diese Dünen, ich sage es seit einem Jahr. Halten Sie eine Basis, bis er da ist: Eine Warnung braucht Zeugen.
+sky.rain-is-coming.win.1.siren: Achtung. Es hat geregnet. Drei Tropfen. Sie waren hier, und Sie haben sie gesehen. Achtung. Achtung. Ich hatte recht.
+
+sky.they-stayed.name.1: Sie blieben
+sky.they-stayed.name.2: Eine klare Warnung
+sky.they-stayed.card: Sirene hat hier gewarnt.|Niemand ging. Kein Einziger.
+sky.they-stayed.start.1.siren: Achtung. Ich habe die Soldaten hier gewarnt, und keiner ging. Eine Warnung, der keiner folgt, ist nur Lärm: Bitte räumen Sie jede Basis.
+sky.they-stayed.win.1.siren: Achtung. Alle sind fort. Die Warnung war also doch klar. Jetzt dürfen sie zurückkommen. Ich musste es nur wissen.
+
+sky.this-way.name.1: Bitte hier entlang
+sky.this-way.name.2: Das Nebelhorn
+sky.this-way.card: Nebel. Sirene ruft, und alle|gehen ihrer Stimme nach.
+sky.this-way.start.1.siren: Achtung. In diesem Nebel folgt man nur einem Horn, also gehen alle auf mich zu. Nehmen Sie das meiste, dann rufe ich Ihre Leute herüber.
+sky.this-way.win.1.siren: Achtung. Alle Ihre Leute sind da. Sie gingen den ganzen Weg auf meine Stimme zu. Achtung. Achtung. Bitte verlaufen Sie sich bald wieder.
+
+sky.somewhere-below.name.1: Irgendwo da unten
+sky.somewhere-below.name.2: Licht an, bitte
+sky.somewhere-below.card: Der Pilot kreist im Nebel.|Er landet, wo Licht ist.
+sky.somewhere-below.start.1.pilot: Hier spricht Ihr Pilot. Wir sind über Krateron, im Nebel und pünktlich. Ich lande, wo Licht ist, also bei Ihnen: Nehmen Sie das meiste.
+sky.somewhere-below.win.1.pilot: Hier spricht Ihr Pilot. Wir sind im Hellen gelandet, wie geplant. Man sagt mir, das sei nicht Krateron. Es hat Eis. Das genügt.
+
+sky.ballast.name.1: Zu früh
+sky.ballast.name.2: Starker Wind
+sky.ballast.card: Der Pilot fliegt zu leicht.|Er kommt jedes Mal zu früh.
+sky.ballast.start.1.pilot: Hier spricht Ihr Pilot. Der Wind bringt uns jedes Mal zu früh ans Ziel: Wir sind zu leicht. Ich brauche Ballast: eine Menge Erz pro Zug.
+sky.ballast.win.1.pilot: Hier spricht Ihr Pilot. Wir sind jetzt zu schwer zum Starten. Damit sind wir auf die Minute pünktlich: Wir sind schon da.
+
+sky.last-call.name.1: Letzter Aufruf
+sky.last-call.name.2: Bitte einsteigen
+sky.last-call.card: Der Pilot hat Fluggäste.|Keiner ist eingestiegen.
+sky.last-call.start.1.pilot: Hier spricht Ihr Pilot. Alle hier haben ein Ticket, und keiner ist eingestiegen. Holen Sie bitte meine Fluggäste, bis zur letzten Basis.
+sky.last-call.win.1.pilot: Hier spricht Ihr Pilot. Jeder Platz ist besetzt. Man fragt, wohin wir fliegen. Ich habe gesagt: dorthin. Wir starten pünktlich.
+
+sky.after-you.name.1: Nach Ihnen
+sky.after-you.name.2: Der schmale Pfad
+sky.after-you.card: Der Ritter traf auf dem Pfad|jemanden. Keiner weicht.
+sky.after-you.start.1.knight: Halt. Auf dem Pfad traf ich jemanden. Wir schworen beide, nie zu weichen. Nehmen Sie das meiste Land: Ein Gastgeber darf beiseite~treten.
+sky.after-you.win.1.knight: Das meiste Land ist unser. Ich war also der Gastgeber und trat beiseite. Mein Gegenüber auch. Nun stehen wir beide neben dem Pfad.
+
+sky.the-rematch.name.1: Die Revanche
+sky.the-rematch.name.2: Eine Ehrenschuld
+sky.the-rematch.card: Der Ritter schuldet Revanche.|Er ist sich fast sicher, wem.
+sky.the-rematch.start.1.knight: Halt. Ich versprach einem Soldaten hier Revanche. Ich bin mir fast sicher, welchem. Aus Höflichkeit: allen, bis zur letzten Basis.
+sky.the-rematch.win.1.knight: Jeder von ihnen bekam seine Revanche. Keiner weiß noch, dass er darum bat. Ich kam also rechtzeitig: bevor es ihnen einfiel.
+
+sky.on-one-knee.name.1: Auf einem Knie
+sky.on-one-knee.name.2: Platz zum Knien
+sky.on-one-knee.card: Der Ritter will vor dir knien.|Ihm fehlt noch der Ort dafür.
+sky.on-one-knee.start.1.knight: Halt. Ich möchte vor Ihnen knien. Ein Ritter kniet nur auf dem Land, dem er dient: Nehmen Sie das meiste, und ich finde eine Stelle.
+sky.on-one-knee.win.1.knight: Ich kniete, auf Eis, und rutschte ein Stück. Da waren Sie schon hinter mir, ich bin fast sicher. Es war die ganze Strecke gut gemeint.
+
+sky.the-long-table.name.1: Der lange Tisch
+sky.the-long-table.name.2: Weißes Tischtuch
+sky.the-long-table.card: Teekessel deckt einen Tisch,|fast so groß wie der Planet.
+sky.the-long-table.start.1.kettle: Mein Tisch hat elf Plätze, und es kommen immer mehr. Der Planet hier ist weiß und glatt wie ein Tischtuch. Ich brauche das meiste davon.
+sky.the-long-table.win.1.kettle: Alle haben einen Platz. Nur ans Salz kommt jetzt keiner. Setz dich, ich reiche es dir. Es ist ein weiter Weg. Iss so lange.
+
+sky.the-big-pot.name.1: Der große Topf
+sky.the-big-pot.name.2: Hier kocht keiner
+sky.the-big-pot.card: Hier wächst Essen, und keiner|kocht es. Teekessel schon.
+sky.the-big-pot.start.1.kettle: Die Maschinen hier pflanzen und gießen, und keiner kocht. Mein Herd will Hitze, viel, jeden Zug: Bau Solarzellen. Dann essen wir.
+sky.the-big-pot.win.1.kettle: Es kocht. Die Maschinen essen nicht. Sie stehen um den Topf herum und gießen ihn. Das heißt für mich: noch ein bisschen mehr.
+
+sky.she-sits.name.1: Setz dich auch mal
+sky.she-sits.name.2: Ihr eigener Stuhl
+sky.she-sits.card: Teekessel setzt sich und isst.|Jemand anders muss rühren.
+sky.she-sits.start.1.kettle: Ich sitze nie am eigenen Tisch. Heute schon, und jemand anders rührt. Halte die Basis, bis mein Teller leer ist: Ich esse langsam.
+sky.she-sits.win.1.kettle: Ein ganzer Teller Suppe, im Sitzen. Dünn und fast kalt. Die beste, die ich je hatte. So, und jetzt alle aufstehen: Ich koche.
+
+sky.one-bed-short.name.1: Ein Bett zu wenig
+sky.one-bed-short.name.2: Die ebene Platte
+sky.one-bed-short.card: Ein Bett fehlt. Wasserwaage|sucht ebenen Boden dafür.
+sky.one-bed-short.start.1.level: Guten Tag. Zu Hause fehlt ein Bett, und ein Bett muss gerade stehen. Diese Platten sind eben. Ich brauche die meisten, für die ebenste.
+sky.one-bed-short.win.1.level: Ich habe die ebenste Platte gefunden. Zur Prüfung legte ich mich ins Bett. Es steht gerade. Ich schlief ein. Das war nicht vorgesehen.
+
+sky.the-bubble.name.1: Die schwere Seite
+sky.the-bubble.name.2: Das schiefe Haus
+sky.the-bubble.card: Das Haus daheim steht schief.|Wasserwaages Luftblase auch.
+sky.the-bubble.start.1.level: Guten Tag. Daheim sitzen alle auf einer Seite: Das Haus ist schief, meine Luftblase auch. Ich brauche Gegengewicht: viel Erz pro Zug.
+sky.the-bubble.win.1.level: Die Luftblase steht in der Mitte. Moment. Jetzt kommen alle herüber und sehen sie an. Nun ist es nach der anderen Seite schief.
+
+sky.no-remainder.name.1: Ohne Rest
+sky.no-remainder.name.2: Ein gerader Planet
+sky.no-remainder.card: Wasserwaage will es ohne Rest:|ein Planet, eine Farbe.
+sky.no-remainder.start.1.level: Guten Tag. Ein geteilter Planet geht nie auf, ein ganzer immer. Würden Sie ihn ganz nehmen, bis zur letzten Basis?
+sky.no-remainder.win.1.level: Ein Planet, eine Farbe, kein Rest. Gerade. Moment. Die anderen möchten zurückkommen. Dann ist er wieder ungerade. Ich habe Ja gesagt.
+
+sky.until-morning.name.1: Bis zum Morgen
+sky.until-morning.name.2: Leise Schritte
+sky.until-morning.card: Nadel nimmt eine Nacht auf.|Fällt die Basis, springt er.
+sky.until-morning.start.1.needle: Aufnahme eins: eine Nacht auf den schwarzen Platten. Keinen Laut, bitte. Fällt die Basis, springt die Nadel, und ich fange von vorn an.
+sky.until-morning.win.1.needle: Wunderbar. Ich habe die ganze Nacht, und jemanden, der bis zum Morgen um die Basis schleicht. Sehr leise Schritte. Die bleiben drin.
+
+sky.the-chord.name.1: Ein langer Ton
+sky.the-chord.name.2: Das summende Eis
+sky.the-chord.card: Viele Solarzellen summen einen|Akkord. Nadel will ihn haben.
+sky.the-chord.start.1.needle: Leise, bitte. Eine Solarzelle summt nur dünn, viele auf Eis sind ein Akkord. Den möchte ich aufnehmen. Er braucht viel Energie pro Zug.
+sky.the-chord.win.1.needle: Da. Der ganze Planet summt einen Ton. Er ist ein wenig zu tief. Ich würde nichts daran ändern.
+
+sky.silence-on-sand.name.1: Stille auf Sand
+sky.silence-on-sand.name.2: Eine ruhige Düne
+sky.silence-on-sand.card: Nadel hat dein Schweigen auf|Eis. Er will es auf Sand.
+sky.silence-on-sand.start.1.needle: Ihr Schweigen auf Eis ist meine beste Platte. Nun hätte ich es gern auf Sand. Nehmen Sie das meiste, sonst reden die anderen hinein.
+sky.silence-on-sand.win.1.needle: Aufnahme eins. Wunderbar. Auf Sand ist Ihr Schweigen ein wenig wärmer. Das dachte ich mir. Sonst hört den Unterschied niemand.
+
+sky.the-railing.name.1: Das Geländer
+sky.the-railing.name.2: Vorsicht, Glatteis
+sky.the-railing.card: Alles Eis, und alle rutschen.|Blasebalg hat ein Geländer.
+sky.the-railing.start.1.bellows: Alles Eis hier, man rutscht. Mein Geländer für daheim ist zu lang: Es reicht fast um den Planeten. Nimm so viel, und ich stelle es auf.
+sky.the-railing.win.1.bellows: Es steht. Jetzt kann keiner mehr vom Planeten rutschen. Lach nicht. Hat das je einer nachgeprüft?
+
+sky.six-hooks.name.1: Sechs Haken
+sky.six-hooks.name.2: Die heiße Platte
+sky.six-hooks.card: Daheim sechs Haken und viele|Mäntel. Blasebalg macht mehr.
+sky.six-hooks.start.1.bellows: Daheim liegen die Mäntel am Boden: Wir haben sechs Haken. Auf den Platten hier kann man schmieden. Fehlt nur Erz, und zwar viel pro Zug.
+sky.six-hooks.win.1.bellows: Haken für alle. Jeder trägt einen Amboss. Ich habe es probiert. Die Wand kam herunter. Dem Haken fehlt nichts. Sicher.
+
+sky.weighs-nothing.name.1: Federleicht
+sky.weighs-nothing.name.2: Auf und davon
+sky.weighs-nothing.card: Blasebalg macht nur Schweres.|Jetzt will er etwas Leichtes.
+sky.weighs-nothing.start.1.bellows: Ich habe immer nur Schweres gemacht. Jetzt soll es etwas sein, das nichts wiegt. Dafür muss die Esse glühen: sehr viel Energie pro Zug.
+sky.weighs-nothing.win.1.bellows: Es wog nichts. Der Wind hat es mir gleich aus der Hand genommen. Weg. Es hat also geklappt. Und keiner stand darunter. Sicher.
+
+sky.still-water.name.1: Das stille Wasser
+sky.still-water.name.2: Keiner sieht hin
+sky.still-water.card: Käfigs Vogel mag das Wasser.|Niemand soll hinsehen.
+sky.still-water.start.1.cage: Pst. Der Vogel sieht sich gern in diesem stillen Wasser. Sonst darf niemand hinsehen. Das meiste hier, bitte. Und Ihre Leute sehen weg.
+sky.still-water.win.1.cage: Er hat eine Stunde ins Wasser gesehen. Ich hörte, wie er sich zweimal drehte. Dann sang er. Ich glaube, er hat sich gefallen.
+
+sky.it-sleeps.name.1: Nicht hochsehen
+sky.it-sleeps.name.2: Ein warmes Dach
+sky.it-sleeps.card: Der Vogel schläft auf deiner|Basis. Bitte nicht hochsehen.
+sky.it-sleeps.start.1.cage: Pst. Der Vogel schläft auf Ihrer Basis. Das Dach ist dort so warm. Halten Sie die Basis, bis er aufwacht, und sehen Sie nicht hoch.
+sky.it-sleeps.win.1.cage: Er schlief sich aus und flog davon. Niemand sah ihn: Hier sahen alle nur Sie an. Sie halten das so gut aus. Er konnte das nie.
+
+sky.small-bell.name.1: Ein Glöckchen
+sky.small-bell.name.2: Nach Gehör
+sky.small-bell.card: Käfig darf nicht hinsehen. Er|will ein Glöckchen an der Tür.
+sky.small-bell.start.1.cage: Pst. Ich darf nicht hinsehen, wenn der Vogel heimkommt, nur hören: ein Glöckchen an der Tür. Das braucht Versuche und viel Erz pro Zug.
+sky.small-bell.win.1.cage: In der Nacht hat das Glöckchen geklingelt. Einmal. Ich habe nicht hingesehen. Noch nie war ich so froh über ein Geräusch.
+
+sky.never-calls.name.1: Die lange Leitung
+sky.never-calls.name.2: Masten im Wind
+sky.never-calls.card: Deine andere Hälfte ruft nie|an. Stöpsel legt eine Leitung.
+sky.never-calls.start.1.plug: Ihre andere Hälfte hier ruft nie an. Man sagt, es fehlt die Leitung. Ich lege eine, quer über den Planeten: Nehmen Sie das meiste davon.
+sky.never-calls.win.1.plug: Sie sind verbunden. Die Leitung steht. Man sagt, man ruft nächste Woche an. Ich habe gesagt: Sie rufen gerade an. Es klingelt.
+
+sky.new-socket.name.1: Noch ohne Nummer
+sky.new-socket.name.2: Neuer Anschluss
+sky.new-socket.card: Die Leute verstecken sich.|Stöpsel will sie verbinden.
+sky.new-socket.start.1.plug: Hier hat keiner Anschluss. Man sagt, so ist es schön. Man irrt sich. Ein Anschluss braucht Strom: Solarzellen und viel Energie pro Zug.
+sky.new-socket.win.1.plug: Alle sind verbunden. Man sagt: Wer hat Ihnen diese Nummer gegeben? Ich sagte: gern geschehen. Moment. Man hat noch mehr zu sagen.
+
+sky.a-call-for-plug.name.1: Anruf für Stöpsel
+sky.a-call-for-plug.name.2: Bleiben Sie dran
+sky.a-call-for-plug.card: Jemand ruft Stöpsel zurück.|Die Beamten heben zuerst ab.
+sky.a-call-for-plug.start.1.plug: Man sagt, man ruft mich zurück. Mich. Auf ihrem Land heben aber die Beamten ab. Nehmen Sie das meiste, damit es bei mir klingelt.
+sky.a-call-for-plug.win.1.plug: Es klingelte, und es war für mich. Man sagt: verwählt. Wir sprachen eine Stunde. Man ruft bestimmt wieder an: Ich habe die Nummer.

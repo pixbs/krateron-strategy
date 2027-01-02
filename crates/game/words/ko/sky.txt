@@ -1,0 +1,334 @@
+# Names first needed here: Level 수평계, Needle 레코드 바늘, Bellows 풀무, Cage 새장, Plug 교환원. Kettle and Bellows say 반말, Needle 해요,
+# the Knight 하오체: 맹세했소. The others 합니다. First words: Siren 알립니다. Pilot 기장입니다. Knight 멈추시오. Cage 쉿. A hook is 옷걸이: 고리 is Ring.
+sky.begin.1.ring: 마지막 은하 뒤에도 하늘이 있어요. 지도는 없어요. 그리고 집에선 다들 작은 소원이 하나씩 있대요.
+sky.begin.2.hood: 작은 소원이 제일 골치야. 아무도 싫다고 못 하거든. 하긴, 넌 뭐든 싫다고 한 적이 없지.
+
+sky.galaxy.your-attention: 여길 보세요
+sky.galaxy.quiet-please: 조용히 부탁해요
+sky.galaxy.made-by-hand: 손수 만든 것
+sky.galaxy.on-duty: 근무 중
+sky.galaxy.open-house: 누구나 환영
+sky.galaxy.once-more: 한 번 더
+sky.galaxy.safe-and-sound: 모두 무사히
+sky.galaxy.perfectly-calm: 아주 침착함
+
+sky.sun.1: 녹주석
+sky.sun.2: 토파즈
+sky.sun.3: 지르콘
+sky.sun.4: 비취
+sky.sun.5: 루비
+sky.sun.6: 사파이어
+sky.sun.7: 에메랄드
+sky.sun.8: 다이아몬드
+sky.sun.9: 터키석
+sky.sun.10: 자수정
+sky.sun.11: 황수정
+sky.sun.12: 스피넬
+sky.sun.13: 페리도트
+sky.sun.14: 전기석
+sky.sun.15: 공작석
+sky.sun.16: 남동석
+sky.sun.17: 적철석
+sky.sun.18: 자철석
+sky.sun.19: 석고
+sky.sun.20: 흑연
+sky.sun.21: 활석
+sky.sun.22: 장석
+sky.sun.23: 감람석
+sky.sun.24: 형석
+sky.sun.25: 방해석
+sky.sun.26: 진사
+sky.sun.27: 고령토
+sky.sun.28: 백운석
+sky.sun.29: 반암
+sky.sun.30: 사문석
+sky.sun.31: 설화석고
+sky.sun.32: 트래버틴
+
+sky.a-day-off.name.1: 쉬는 날
+sky.a-day-off.name.2: 질문 없음
+sky.a-day-off.card: 고리가 찾아낸 별.|아무도 말을 걸지 않는다.
+sky.a-day-off.start.1.ring: 집에선 다들 말을 걸고, 답이 없으니 안 끝나요. 여기 기계는 조용해요. 별 대부분을 차지하세요.
+sky.a-day-off.win.1.ring: 대부분 우리 거예요. 말을 건 이도 없고요. 나도 그만할게요. 이 문장까지만요.
+
+sky.said-yes.name.1: 서면으로
+sky.said-yes.name.2: 맨 위 서랍
+sky.said-yes.card: 후드가 멋대로 "네" 했다.|고리는 사본을 다 거두려 한다.
+sky.said-yes.start.1.ring: 후드가 그쪽 대신 담당자한테 "네" 했대요. 뭐가 "네"인지는 몰라요. 기지마다 둔 사본을 거두죠.
+sky.said-yes.win.1.ring: 사본을 다 거뒀어요. 장마다 "네" 한 글자뿐이에요. 이래선 거짓말이라고 할 수도 없네요.
+
+sky.nothing-to-explain.name.1: 말 없는 고리
+sky.nothing-to-explain.name.2: 설명 없음
+sky.nothing-to-explain.card: 안개. 고리도 앞이 안 보인다.|그래서 아무 말도 안 한다.
+sky.nothing-to-explain.start.1.ring: 안개예요. 나도 그쪽만큼만 보여요. 설명할 게 없으니 나도 조용히 할게요. 별 대부분을 차지하세요.
+sky.nothing-to-explain.win.1.ring: 별 하나가 끝나도록 한마디도 안 했어요. 그러니 다 들리네요. 그쪽이 왜 말이 없는지 알겠어요.
+
+sky.mostly-mine.name.1: 후드의 별
+sky.mostly-mine.name.2: 작은 거짓말
+sky.mostly-mine.card: 후드는 자기 별이 있단다.|이 안개 속에서 누가 알까?
+sky.mostly-mine.start.1.hood: 집에서 내 별이 있다고 해 버렸어. 여길 거의 다 차지해 줘. 안개라서 나머지는 아무도 못 봐.
+sky.mostly-mine.win.1.hood: 거의 다 내 거야. 나머지는 아무도 못 봐. 그러니까 다 내 거지. 안개란 그런 거야.
+
+sky.not-here.name.1: 후드 없음
+sky.not-here.name.2: 마지막 버섯
+sky.not-here.card: 후드가 기지에 숨었다.|옛 부대가 찾아다닌다.
+sky.not-here.start.1.hood: 옛 부대가 버섯마다 들춰 보며 날 찾고 있어. 다 볼 때까지 기지를 지켜 줘. 나 그 안에 있거든.
+sky.not-here.win.1.hood: 벌써 그만 찾네. 이렇게 빨리. 조금만 더 찾아보지.
+
+sky.pay-day.name.1: 월급날
+sky.pay-day.name.2: 영수증
+sky.pay-day.card: 후드한테 뽑히고 첫 월급날.|월급은 우리 광석으로 나온다.
+sky.pay-day.start.1.hood: 너 오늘 월급날이야. 근데 여기 담당자들이 절차를 따지네. 턴마다 광석을 많이 캐. 거기서 줄게.
+sky.pay-day.win.1.hood: 다 줬다. 네 광석이지만 내 손을 거쳤잖아. 월급이 원래 그래. 세어 보지 마. 난 널 믿어.
+
+sky.hose-rests.name.1: 안개 밭
+sky.hose-rests.name.2: 촉촉한 풀밭
+sky.hose-rests.card: 안개가 이 별에 물을 준다.|기계는 밭을 원한다.
+sky.hose-rests.start.1.machine: 안개 발견. 이 별은 스스로 물 주기 가능. 명령: 대부분을 밭으로 확보. 호스 필요 없음.
+sky.hose-rests.win.1.machine: 밭 심기 완료. 물 주기는 안개 담당. 호스 할 일 없음. 호스 감아 둠. 비고: 호스 안색 좋음.
+
+sky.lights-at-home.name.1: 볕 드는 쪽
+sky.lights-at-home.name.2: 집으로 갈 빛
+sky.lights-at-home.card: 집에 불이 다 켜져 있다.|기계는 전기가 필요하다.
+sky.lights-at-home.start.1.machine: 집 불에 전기 부족. 볕 발견. 병사들은 서 있기만 함. 명령: 패널 다수, 턴마다 전기 다량.
+sky.lights-at-home.win.1.machine: 집 불 전기 확보. 조금 남음. 명령: 불 하나 더. 위치: 문밖. 이유: 들어오는 길이 어두움.
+
+sky.only-to-look-at.name.1: 보기만 하기
+sky.only-to-look-at.name.2: 꽃밭
+sky.only-to-look-at.card: 기계가 꽃을 심는다.|거두지 않는다. 보기만 한다.
+sky.only-to-look-at.start.1.machine: 새 명령: 꽃 심기. 거두기 없음. 이유: 집에서 누가 볼지도 모름. 별 대부분을 꽃밭으로 확보.
+sky.only-to-look-at.win.1.machine: 꽃 심기 완료. 거두기 없음. 쓸모 못 찾음. 그래도 손님들이 와서 봄. 명령: 더 심기.
+
+sky.waiting-room.name.1: 대기실
+sky.waiting-room.name.2: 긴 의자
+sky.waiting-room.card: Krateron엔 대기실이 없다.|담당자가 자리를 찾아냈다.
+sky.waiting-room.start.1.officer: 대기실은 기다리는 대상보다 넓어야 합니다. 별 대부분을 부탁드립니다. 얼음이라 오래 못 앉으십니다.
+sky.waiting-room.win.1.officer: 대기실이 문을 열었습니다. 안에서 기다려 주십시오. 기다리실 것이 생기면 불러 드리겠습니다.
+
+sky.out-of-numbers.name.1: 번호표 없음
+sky.out-of-numbers.name.2: 다음 분
+sky.out-of-numbers.card: 창구에 번호표가 떨어졌다.|광석으로 찍어 낸다.
+sky.out-of-numbers.start.1.ticket: 번호표가 없습니다. 광석으로 찍으니 턴마다 많이 보내 주십시오. 그때까지 "다음 분"은 없습니다.
+sky.out-of-numbers.win.1.ticket: 번호표가 다시 나왔습니다. 고객님은 1번입니다. 번호를 부를 때까지 기다려 주십시오.
+
+sky.open-sign.name.1: 영업 중
+sky.open-sign.name.2: 꺼진 간판
+sky.open-sign.card: 간판은 "영업 중"인데,|40년 동안 꺼져 있었다.
+sky.open-sign.start.1.officer: 간판이 40년째 꺼져 있습니다. 아무도 안 오신 이유입니다. 턴마다 전기를 많이 보내 주십시오.
+sky.open-sign.win.1.officer: 간판을 켜자 한 분이 오셨습니다. 기다려 달라고 했습니다. 아직 기다리십니다. 아주 순조롭습니다.
+
+sky.out-of-earshot.name.1: 안 들리는 곳
+sky.out-of-earshot.name.2: 음악실
+sky.out-of-earshot.card: 귀부인이 하프를 연습한다.|아직 누가 들으면 안 된다.
+sky.out-of-earshot.start.1.lady: 하프 연습은 남 앞에서 안 한답니다. 여긴 숨어서 듣는 이뿐이군요. 별 대부분을 차지해 주시겠어요?
+sky.out-of-earshot.win.1.lady: 듣는 이 없이 저녁 내내 연주했답니다. 바람이 끼어들었는데 제법이더군요. 본인에겐 말 안 하겠어요.
+
+sky.they-wave.name.1: 손 흔드는 별
+sky.they-wave.name.2: 친절한 쪽
+sky.they-wave.card: 여기 기계들은 손을 흔든다.|귀부인도 흔들어 줘야 한다.
+sky.they-wave.start.1.lady: 기계들이 아침마다 손을 흔든답니다. 저도 답을 해야 하고요. 마지막 기지까지 배웅해 주시겠어요?
+sky.they-wave.win.1.lady: 이제 아무도 손을 흔들지 않아요. 오늘 아침에도 창가에 서 있었답니다. 버릇이에요. 그냥 버릇이요.
+
+sky.as-it-is.name.1: 그대로
+sky.as-it-is.name.2: 흠잡을 데 없음
+sky.as-it-is.card: 귀부인이 전망을 찾았다.|고칠 데가 없다고 한다.
+sky.as-it-is.start.1.lady: 검은 바위에 불의 강. 고칠 데가 없군요. 드문 일이죠. 아무도 못 건드리게 대부분 차지해 주세요.
+sky.as-it-is.win.1.lady: 그대로군요. 온종일 봤는데 흠이 없네요. 마음이 안 놓여요. 확인하러 다시 와야겠어요.
+
+sky.a-walk.name.1: 짧은 산책
+sky.a-walk.name.2: 버섯 숲
+sky.a-walk.card: 사령관이 산책을 하고 싶단다.|단, 우리 땅에서만.
+sky.a-walk.start.1.commander: 버섯 숲을 걷고 싶습니다만, 장군이 남의 땅을 걸으면 침략입니다. 대부분 차지해 주시겠습니까?
+sky.a-walk.win.1.commander: 좋은 산책이었습니다. 버섯마다 담당자가 허가증을 달라더군요. 꼭 공격 같았습니다. 또 가겠습니다.
+
+sky.their-turn.name.1: 저쪽 차례
+sky.their-turn.name.2: 꼭꼭 숨은 곳
+sky.their-turn.card: 한 번도 공격받은 적이 없다.|사령관은 그 마음을 안다.
+sky.their-turn.start.1.commander: 잘 숨어서 아무도 공격해 주지 않은 분들입니다. 그 마음을 압니다. 마지막 기지까지 부탁드립니다.
+sky.their-turn.win.1.commander: 마지막 기지까지 해내셨습니다. 다들 아주 뿌듯해합니다. 수첩 든 병사를 빌려주었습니다.
+
+sky.stay-a-while.name.1: 있다 가세요
+sky.stay-a-while.name.2: 긴 방문
+sky.stay-a-while.card: 사령관이 더 있다 가란다.|그래도 병사들은 공격한다.
+sky.stay-a-while.start.1.commander: 공격하신 분은 바로 가십니다. 더 계시겠습니까? 기지만 지켜 주십시오. 병사들 공격은 버릇입니다.
+sky.stay-a-while.win.1.commander: 계셔 주셨군요. 병사들이 내내 공격했는데도요. 백 년 만의 이웃입니다. 야습까지 보고 가십시오.
+
+sky.as-in-the-book.name.1: 책에 나온 대로
+sky.as-in-the-book.name.2: 오타
+sky.as-in-the-book.card: 랜턴의 책에는 색이 하나다.|이 별에는 색이 더 많다.
+sky.as-in-the-book.start.1.lamp: 책에는 이 모래언덕이 한 색입니다. 책은 못 고치니 별을 고쳐 주시겠습니까? 대부분이면 됩니다.
+sky.as-in-the-book.win.1.lamp: 거의 한 색입니다. 책에는 "모두"라고 나옵니다. "거의"로 읽겠습니다. 별에도 양보를 해야지요.
+
+sky.one-more-chapter.name.1: 한 장만 더
+sky.one-more-chapter.name.2: 좋은 의자
+sky.one-more-chapter.card: 랜턴이 기지에서 책을 읽는다.|한 장 남았다. 조용히.
+sky.one-more-chapter.start.1.lamp: 이 기지는 조용하고 의자도 좋습니다. 한 장 남았습니다. 다 읽을 때까지 기지를 지켜 주십시오.
+sky.one-more-chapter.win.1.lamp: 다 읽었습니다. 마지막 장은 성을 공격하는 이야기였습니다. 소리까지 들리는 듯했지요. 명문입니다.
+
+sky.half-a-book.name.1: 책 반 권
+sky.half-a-book.name.2: 흐린 불빛
+sky.half-a-book.card: 랜턴의 불이 흐려졌다.|한 쪽씩 건너뛰며 읽는다.
+sky.half-a-book.start.1.lamp: 불이 흐려 왼쪽 면만 읽습니다. 오른쪽이 재미있을지도 모르지요. 턴마다 전기를 넉넉히 주시겠습니까?
+sky.half-a-book.win.1.lamp: 양쪽 다 보입니다. 오른쪽은 다른 이야기더군요. 반만 읽은 셈입니다. 나머지가 새것이라니 좋군요.
+
+sky.rain-is-coming.name.1: 비가 온다
+sky.rain-is-coming.name.2: 마른 모래언덕
+sky.rain-is-coming.card: 사이렌이 비를 알린다.|이번엔 누가 남아서 봐야 한다.
+sky.rain-is-coming.start.1.siren: 알립니다. 비가 옵니다. 1년 전부터 알렸습니다. 증인이 필요하니 올 때까지 기지를 지켜 주십시오.
+sky.rain-is-coming.win.1.siren: 알립니다. 비가 왔습니다. 세 방울. 여러분이 보셨습니다. 다시 알립니다. 제 말이 맞았습니다.
+
+sky.they-stayed.name.1: 아무도 안 떠남
+sky.they-stayed.name.2: 분명한 경고
+sky.they-stayed.card: 사이렌이 경고했다.|아무도 떠나지 않았다.
+sky.they-stayed.start.1.siren: 알립니다. 경고해도 병사들이 그대로입니다. 안 듣는 경고는 소음입니다. 기지마다 내보내 주십시오.
+sky.they-stayed.win.1.siren: 알립니다. 모두 떠났습니다. 역시 잘 들렸군요. 이제 돌아오셔도 됩니다. 확인만 했습니다.
+
+sky.this-way.name.1: 이쪽입니다
+sky.this-way.name.2: 안개 속 뱃고동
+sky.this-way.card: 안개. 사이렌이 부른다.|다들 소리를 따라 걷는다.
+sky.this-way.start.1.siren: 알립니다. 안개 속엔 소리뿐이라 다들 제 쪽으로 걷습니다. 대부분 차지하시면 일행을 불러 드립니다.
+sky.this-way.win.1.siren: 알립니다. 일행이 다 건너왔습니다. 제 목소리만 따라서요. 다시 알립니다. 또 길을 잃어 주십시오.
+
+sky.somewhere-below.name.1: 저 아래 어디
+sky.somewhere-below.name.2: 불 켜 주세요
+sky.somewhere-below.card: 조종사가 안개 속을 돈다.|불 켜진 곳에 내린다.
+sky.somewhere-below.start.1.pilot: 기장입니다. Krateron 상공, 정시입니다. 안개라 밝은 땅에 내리니 대부분 차지해 주십시오.
+sky.somewhere-below.win.1.pilot: 기장입니다. 예정대로 내렸습니다. Krateron이 아니라는군요. 얼음은 있으니 됐습니다.
+
+sky.ballast.name.1: 너무 일찍
+sky.ballast.name.2: 센 바람
+sky.ballast.card: 조종사의 비행기가 너무 가볍다.|늘 일찍 도착한다.
+sky.ballast.start.1.pilot: 기장입니다. 너무 가벼워서 바람에 매번 일찍 도착합니다. 실을 광석을 턴마다 많이 주십시오.
+sky.ballast.win.1.pilot: 기장입니다. 이제 무거워서 못 뜹니다. 그러니 정시입니다. 이미 도착해 있으니까요.
+
+sky.last-call.name.1: 마지막 안내
+sky.last-call.name.2: 탑승 중
+sky.last-call.card: 조종사에게 승객이 있다.|아직 아무도 안 탔다.
+sky.last-call.start.1.pilot: 기장입니다. 여기 분들은 모두 표가 있는데 아무도 안 타십니다. 마지막 기지까지 모셔 와 주십시오.
+sky.last-call.win.1.pilot: 기장입니다. 만석입니다. 어디로 가느냐고들 물으십니다. "저기"라고 답했습니다. 정시에 떠납니다.
+
+sky.after-you.name.1: 먼저 가시오
+sky.after-you.name.2: 좁은 길
+sky.after-you.card: 기사가 길에서 누굴 만났다.|둘 다 안 비킨다.
+sky.after-you.start.1.knight: 멈추시오. 길에서 누굴 만나 안 비키기로 맹세했소. 땅 주인은 비켜도 되오. 대부분 차지해 주시오.
+sky.after-you.win.1.knight: 땅 주인이 되었으니 내가 비켰소. 저쪽도 비켰소. 이제 둘 다 길옆에 서 있소.
+
+sky.the-rematch.name.1: 재대결
+sky.the-rematch.name.2: 명예의 빚
+sky.the-rematch.card: 기사는 재대결을 약속했다.|누구인지는 거의 확실하다.
+sky.the-rematch.start.1.knight: 멈추시오. 한 병사와 재대결을 약속했소. 누군지 거의 확실하오. 예의상 모두와, 마지막 기지까지요.
+sky.the-rematch.win.1.knight: 모두와 다시 겨뤘소. 청한 기억은 아무도 없다 하오. 그럼 제때 온 거요. 생각나기 전에.
+
+sky.on-one-knee.name.1: 한쪽 무릎
+sky.on-one-knee.name.2: 무릎 꿇을 곳
+sky.on-one-knee.card: 기사가 무릎을 꿇고 싶어 한다.|그럴 자리가 필요하다.
+sky.on-one-knee.start.1.knight: 멈추시오. 무릎을 꿇고 싶소. 섬기는 분의 땅에서만 하는 일이오. 별 대부분을 차지해 주시오.
+sky.on-one-knee.win.1.knight: 얼음에 무릎을 꿇고 한참 미끄러졌소. 그땐 내 뒤에 계셨소, 거의 확실하오. 내내 진심이었소.
+
+sky.the-long-table.name.1: 긴 식탁
+sky.the-long-table.name.2: 하얀 식탁보
+sky.the-long-table.card: 주전자가 상을 차렸다.|별 대부분이 필요하다.
+sky.the-long-table.start.1.kettle: 우리 식탁은 열한 자린데 자꾸 더 앉아. 여긴 식탁보처럼 하얗네. 벌써 차렸어. 대부분이 필요해.
+sky.the-long-table.win.1.kettle: 다들 앉았어. 이젠 소금에 손이 안 닿네. 앉아 있어, 내가 건네줄게. 머니까 먹으면서 기다려.
+
+sky.the-big-pot.name.1: 큰 냄비
+sky.the-big-pot.name.2: 요리사 없음
+sky.the-big-pot.card: 기르기만 하고 요리를 안 한다.|주전자가 나선다.
+sky.the-big-pot.start.1.kettle: 기계들은 기르기만 하지 요리를 안 해. 내 화덕엔 전기가 들어, 턴마다 듬뿍. 패널부터 짓고 먹자.
+sky.the-big-pot.win.1.kettle: 끓는다. 기계들은 안 먹네. 냄비에 둘러서서 물을 줘. 조금 더 달라는 말이지.
+
+sky.she-sits.name.1: 앉아, 주전자
+sky.she-sits.name.2: 자기 의자
+sky.she-sits.card: 주전자가 앉아서 먹는다.|젓는 건 다른 누가 한다.
+sky.she-sits.start.1.kettle: 내 식탁에 앉아 본 적이 없어. 오늘은 앉을래. 그릇 비울 때까지 기지를 지켜 줘. 천천히 먹거든.
+sky.she-sits.win.1.kettle: 앉아서 한 그릇 다 먹었어. 멀겋고 식었는데 최고로 맛있더라. 자, 다들 일어나. 이제 내가 할게.
+
+sky.one-bed-short.name.1: 모자란 침대
+sky.one-bed-short.name.2: 평평한 바위
+sky.one-bed-short.card: 집에 침대가 하나 모자란다.|수평계가 평평한 곳을 찾는다.
+sky.one-bed-short.start.1.level: 안녕하십니까. 침대 1개가 모자랍니다. 가장 평평한 곳에 놓습니다. 찾으려면 대부분이 필요합니다.
+sky.one-bed-short.win.1.level: 가장 평평한 곳입니다. 침대에 누워 확인했습니다. 수평입니다. 잠들었습니다. 계획에 없던 일입니다.
+
+sky.the-bubble.name.1: 무거운 쪽
+sky.the-bubble.name.2: 기운 집
+sky.the-bubble.card: 집이 기울었다.|수평계의 기포도 기울었다.
+sky.the-bubble.start.1.level: 안녕하십니까. 다들 한쪽에 앉아 집도 기포도 기웁니다. 반대쪽에 둘 광석이 턴마다 많이 필요합니다.
+sky.the-bubble.win.1.level: 기포가 가운데 왔습니다. 잠시만요. 다들 구경하러 왔습니다. 이제 반대쪽으로 기웁니다.
+
+sky.no-remainder.name.1: 나머지 없음
+sky.no-remainder.name.2: 나누어떨어짐
+sky.no-remainder.card: 수평계는 딱 떨어지는 별이 좋다.|주인 하나, 나머지 없음.
+sky.no-remainder.start.1.level: 안녕하십니까. 별을 나누면 나머지가 남고, 1로 나누면 안 남습니다. 마지막 기지까지 부탁드립니다.
+sky.no-remainder.win.1.level: 주인 1, 나머지 0. 잠시만요. 다들 돌아오겠답니다. 또 나머지가 남습니다. 그러라고 했습니다.
+
+sky.until-morning.name.1: 아침까지
+sky.until-morning.name.2: 조용한 발소리
+sky.until-morning.card: 레코드 바늘이 밤을 녹음한다.|기지가 무너지면 바늘이 튄다.
+sky.until-morning.start.1.needle: 녹음해요. 검은 바위의 밤, 첫 번째. 조용히요. 기지가 무너지면 바늘이 튀어서 처음부터 다시예요.
+sky.until-morning.win.1.needle: 좋아요. 밤을 통째로 담았어요. 아침까지 누가 살금살금 기지를 돌았네요. 고운 소리라 남겨 둘게요.
+
+sky.the-chord.name.1: 긴 소리 하나
+sky.the-chord.name.2: 노래하는 얼음
+sky.the-chord.card: 패널이 모이면 화음이 된다.|레코드 바늘이 담고 싶어 한다.
+sky.the-chord.start.1.needle: 조용히요. 패널 하나는 소리가 가늘지만, 얼음에 모이면 화음이에요. 턴마다 전기를 많이 주세요.
+sky.the-chord.win.1.needle: 들어 보세요. 별 전체가 한 음으로 울려요. 조금 낮네요. 이대로 둘래요.
+
+sky.silence-on-sand.name.1: 모래 위 침묵
+sky.silence-on-sand.name.2: 고요한 언덕
+sky.silence-on-sand.card: 얼음 위의 침묵은 담았다.|레코드 바늘은 모래도 원한다.
+sky.silence-on-sand.start.1.needle: 얼음 위 그쪽 침묵이 최고 음반이에요. 이번엔 모래예요. 남의 말 안 섞이게 대부분 차지해 주세요.
+sky.silence-on-sand.win.1.needle: 첫 녹음. 좋아요. 모래 위 침묵은 조금 더 따뜻해요. 그럴 줄 알았어요. 남들은 못 느끼겠지만요.
+
+sky.the-railing.name.1: 난간
+sky.the-railing.name.2: 미끄럼 조심
+sky.the-railing.card: 온통 얼음이라 다들 미끄러진다.|풀무에겐 긴 난간이 있다.
+sky.the-railing.start.1.bellows: 집에 달 난간을 만들었는데 너무 길어. 별을 거의 다 둘러. 그만큼 땅을 차지해 줘. 달아 줄게.
+sky.the-railing.win.1.bellows: 달았어. 이제 아무도 별에서 안 떨어져. 웃지 마. 안 떨어진다고 누가 확인해 봤어?
+
+sky.six-hooks.name.1: 옷걸이 여섯
+sky.six-hooks.name.2: 뜨거운 바위
+sky.six-hooks.card: 옷걸이는 여섯, 외투는 많다.|풀무가 더 만든다.
+sky.six-hooks.start.1.bellows: 옷걸이가 여섯뿐이라 외투가 바닥에 있어. 여기 바위는 쇠도 칠 만큼 뜨거워. 턴마다 광석 많이 줘.
+sky.six-hooks.win.1.bellows: 모두 쓸 만큼 만들었어. 모루도 걸려. 걸어 봤어. 벽이 무너졌어. 옷걸이는 멀쩡해. 안전해.
+
+sky.weighs-nothing.name.1: 깃털처럼
+sky.weighs-nothing.name.2: 훨훨
+sky.weighs-nothing.card: 풀무는 무거운 것만 만들었다.|이번엔 가벼운 걸 만든다.
+sky.weighs-nothing.start.1.bellows: 늘 무거운 것만 만들었어. 이번엔 무게가 없는 거야. 불이 뜨거워야 해. 턴마다 전기를 듬뿍 줘.
+sky.weighs-nothing.win.1.bellows: 무게가 없었어. 만들자마자 바람이 가져갔어. 그러니 성공이야. 밑에 아무도 없었고. 안전해.
+
+sky.still-water.name.1: 잔잔한 물
+sky.still-water.name.2: 아무도 안 봄
+sky.still-water.card: 새장의 새는 물을 좋아한다.|남들은 딴 데를 봐야 한다.
+sky.still-water.start.1.cage: 쉿. 새가 물에 비친 제 모습을 좋아합니다. 대부분 차지해 주시고, 다들 딴 데를 봐 주십시오.
+sky.still-water.win.1.cage: 한 시간이나 물을 봤습니다. 두 번 도는 소리가 났고, 노래했습니다. 마음에 들었나 봅니다.
+
+sky.it-sleeps.name.1: 위 보지 말기
+sky.it-sleeps.name.2: 따뜻한 지붕
+sky.it-sleeps.card: 새가 기지 지붕에서 잔다.|새장은 위를 보지 말란다.
+sky.it-sleeps.start.1.cage: 쉿. 지붕이 따뜻해서 새가 거기서 잡니다. 깰 때까지 기지를 지켜 주십시오. 위는 보지 마십시오.
+sky.it-sleeps.win.1.cage: 푹 자고 날아갔습니다. 다들 새 말고 그쪽만 봤습니다. 참 잘 견디십니다. 새는 절대 못 견딥니다.
+
+sky.small-bell.name.1: 작은 종
+sky.small-bell.name.2: 귀로만
+sky.small-bell.card: 새장은 새를 보면 안 된다.|문에 종을 달고 싶다.
+sky.small-bell.start.1.cage: 쉿. 새가 올 때 볼 수 없으니 소리라도 듣고 싶습니다. 문에 달 종에 턴마다 광석이 많이 듭니다.
+sky.small-bell.win.1.cage: 밤에 종이 울렸습니다. 한 번. 보지 않았습니다. 소리가 이렇게 반가운 건 처음입니다.
+
+sky.never-calls.name.1: 긴 전화선
+sky.never-calls.name.2: 바람 속 전봇대
+sky.never-calls.card: 나머지 절반은 전화를 안 한다.|교환원이 선을 놓는다.
+sky.never-calls.start.1.plug: 나머지 절반이 전화를 안 하십니다. 선이 없으시답니다. 제가 놓을 테니 대부분 차지해 주십시오.
+sky.never-calls.win.1.plug: 연결됐습니다. 다음 주에 거시겠답니다. 지금 거신 거라고 말씀드렸습니다. 벨이 울립니다.
+
+sky.new-socket.name.1: 아직 번호 없음
+sky.new-socket.name.2: 새 단자
+sky.new-socket.card: 여기 이들은 숨어 산다.|교환원은 연결하고 싶다.
+sky.new-socket.start.1.plug: 전화 없는 게 좋으시답니다. 그럴 리 없습니다. 새 단자에 쓸 전기를 패널로 턴마다 많이 주십시오.
+sky.new-socket.win.1.plug: 연결됐습니다. 번호를 누가 줬느냐십니다. 천만에요, 했습니다. 잠시만요. 하실 말씀이 더 있답니다.
+
+sky.a-call-for-plug.name.1: 교환원 찾는 전화
+sky.a-call-for-plug.name.2: 끊지 마세요
+sky.a-call-for-plug.card: 누가 교환원에게 전화한단다.|담당자들이 먼저 받는다.
+sky.a-call-for-plug.start.1.plug: 누가 저한테 전화를 주신답니다. 저한테요. 그런데 담당자가 먼저 받습니다. 대부분 차지해 주십시오.
+sky.a-call-for-plug.win.1.plug: 울렸습니다. 저한테요. 잘못 거셨답니다. 한 시간 통화했습니다. 또 하실 겁니다. 번호를 아니까요.

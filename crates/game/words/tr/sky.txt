@@ -1,0 +1,335 @@
+# The open sky in Turkish. Figures without a name in tr.txt so far: Körük (bellows), Kafes (cage), Santral (plug, the old
+# exchange: "Santral'e"), Su Terazisi (level), İğne (needle). Of these only Körük says "sen", as Çaydanlık does.
+
+sky.begin.1.ring: Son galaksinin ardında gökyüzü devam ediyor. Haritasını çıkaran olmamış. Evde de herkesin küçük bir dileği var.
+sky.begin.2.hood: Küçük dilekler en beteri. Kimse hayır diyemez. Gerçi sen zaten hiç demezsin.
+
+sky.galaxy.your-attention: Dikkat lütfen
+sky.galaxy.quiet-please: Sessiz olalım
+sky.galaxy.made-by-hand: El emeği
+sky.galaxy.on-duty: Görev başında
+sky.galaxy.open-house: Kapımız açık
+sky.galaxy.once-more: Bir kez daha
+sky.galaxy.safe-and-sound: Sağ salim
+sky.galaxy.perfectly-calm: Gayet sakin
+
+sky.sun.1: Beril
+sky.sun.2: Topaz
+sky.sun.3: Zirkon
+sky.sun.4: Yeşim
+sky.sun.5: Yakut
+sky.sun.6: Safir
+sky.sun.7: Zümrüt
+sky.sun.8: Elmas
+sky.sun.9: Firuze
+sky.sun.10: Ametist
+sky.sun.11: Sitrin
+sky.sun.12: Spinel
+sky.sun.13: Peridot
+sky.sun.14: Turmalin
+sky.sun.15: Malakit
+sky.sun.16: Azurit
+sky.sun.17: Hematit
+sky.sun.18: Manyetit
+sky.sun.19: Jips
+sky.sun.20: Grafit
+sky.sun.21: Talk
+sky.sun.22: Feldspat
+sky.sun.23: Olivin
+sky.sun.24: Florit
+sky.sun.25: Kalsit
+sky.sun.26: Zincifre
+sky.sun.27: Kaolin
+sky.sun.28: Dolomit
+sky.sun.29: Porfir
+sky.sun.30: Serpantin
+sky.sun.31: Alabaster
+sky.sun.32: Traverten
+
+sky.a-day-off.name.1: İzin günü
+sky.a-day-off.name.2: Soru sormak yok
+sky.a-day-off.card: Çember kimsenin seninle|konuşmadığı bir gezegen buldu.
+sky.a-day-off.start.1.ring: Evde herkes seninle konuşuyor. Sen cevap vermiyorsun, onlar da susmuyor. Buradaki makineler kimseyle konuşmaz. Gezegenin çoğunu al.
+sky.a-day-off.win.1.ring: Çoğu senin, kimse de sana tek kelime etmedi. Ben de susacağım. Bu cümleden sonra.
+
+sky.said-yes.name.1: Yazılı olarak
+sky.said-yes.name.2: En üst çekmece
+sky.said-yes.card: Kukuleta'ya göre evet dedin.|Çember her kopyayı istiyor.
+sky.said-yes.start.1.ring: Kukuleta buradaki memurlara senin evet dediğini söylemiş. Neye, kendisi de bilmiyor. Her üssün dosyasında bir kopya var: hepsini al.
+sky.said-yes.win.1.ring: Bütün kopyalar geri geldi. Her birinde şu yazıyor: evet. Başka bir şey yok. Buna yalan bile diyemiyorum.
+
+sky.nothing-to-explain.name.1: Çember susuyor
+sky.nothing-to-explain.name.2: Açıklama yok
+sky.nothing-to-explain.card: Sis. Çember senden fazlasını|görmüyor, o da susuyor.
+sky.nothing-to-explain.start.1.ring: Sis. Senden uzağını görmüyorum, yani açıklayacak bir şeyim yok. Burada ben de senin gibi susacağım: gezegenin çoğunu al.
+sky.nothing-to-explain.win.1.ring: Koca gezegen boyunca tek kelime yok. Böyle her şey duyuluyormuş. Neden hiç vazgeçmediğini şimdi anladım.
+
+sky.mostly-mine.name.1: Kukuleta'nın yeri
+sky.mostly-mine.name.2: Küçük bir yalan
+sky.mostly-mine.card: Kukuleta'nın gezegeni varmış.|Bu siste kim bilecek?
+sky.mostly-mine.start.1.hood: Evde bir gezegenim var dedim. Küçük bir yalan. Bunun çoğunu al. Bu siste neresinin benim olmadığını kimse söyleyemez.
+sky.mostly-mine.win.1.hood: Çoğu benim, gerisini de gören yok. Demek ki hepsi benim. Sis böyle bir şeydir.
+
+sky.not-here.name.1: Kukuleta yok
+sky.not-here.name.2: Son mantar
+sky.not-here.card: Kukuleta senin üssünde saklı.|Eski tayfası onu arıyor.
+sky.not-here.start.1.hood: Eski tayfam beni her mantarın altında arıyor, burada mantar da çok. Onların işi bitene kadar üssü ayakta tut. İçinde ben varım.
+sky.not-here.win.1.hood: Aramayı bıraktılar. Bu kadar çabuk. Biraz daha arayabilirlerdi.
+
+sky.pay-day.name.1: Maaş günü
+sky.pay-day.name.2: Makbuz
+sky.pay-day.card: Kukuleta seni işe almıştı.|Maaşın hazır: kendi cevherin.
+sky.pay-day.start.1.hood: Seni bir zamanlar işe almıştım, maaş günü geldi. Buradaki memurlar usulüne uygun olsun istiyor. Her tur bol cevher çıkar, ondan öderim.
+sky.pay-day.win.1.hood: Hepsi ödendi. Cevher zaten senindi ama benim elimden geçti. Maaş dediğin budur. Sayma: sana güveniyorum.
+
+sky.hose-rests.name.1: Sis tarlası
+sky.hose-rests.name.2: Nemli çayır
+sky.hose-rests.card: Bu gezegeni sis suluyor.|Makine bir tarla istiyor.
+sky.hose-rests.start.1.machine: Sis bulundu: Gezegen kendini suluyor. Emir: Tarla için çoğunu al. Hortuma gerek yok.
+sky.hose-rests.win.1.machine: Tarla ekildi. Sis suluyor. Hortuma iş yok. Hortum sarıldı. Not: Hortum dinlenmiş görünüyor.
+
+sky.lights-at-home.name.1: Güneşli taraf
+sky.lights-at-home.name.2: Eve ışık
+sky.lights-at-home.card: Evdeki bütün ışıklar açık.|Onları Makine besleyecek.
+sky.lights-at-home.start.1.machine: Evdeki ışıklar: Hepsi açık. Enerji az. Güneş bulundu: Askerler yalnızca güneşleniyor. Emir: Çok panel, her tur çok enerji.
+sky.lights-at-home.win.1.machine: Evdeki ışıklar: Doydu. Artan enerji: Az. Emir: Bir ışık daha, kapının dışına. Sebep: Gelen yolu görsün.
+
+sky.only-to-look-at.name.1: Sadece bakmalık
+sky.only-to-look-at.name.2: Çiçek tarlası
+sky.only-to-look-at.card: Makine çiçek ekiyor. Hasat|yok. Sadece bakmalık.
+sky.only-to-look-at.start.1.machine: Yeni emir: Çiçek ek, hiçbir şey biçme. Sebep: Evde bakmak isteyen olabilir. Tarla için gezegenin çoğunu al.
+sky.only-to-look-at.win.1.machine: Çiçekler ekildi. Hasat: Yok. Fayda: Bulunamadı. Misafirler yine de gelip baktı. Emir: Daha çok ek.
+
+sky.waiting-room.name.1: Bekleme salonu
+sky.waiting-room.name.2: Uzun bank
+sky.waiting-room.card: Evde bekleme salonu yok.|Memur bir tane buldu.
+sky.waiting-room.start.1.officer: Krateron'un bekleme salonu yok. Kural gereği, beklenen şeyden büyük olmalı. Gezegenin çoğu lütfen: burası buz, kimse uzun oturmaz.
+sky.waiting-room.win.1.officer: Bekleme salonu açıldı. Lütfen orada bekleyin. Beklenecek bir şey olduğunda sizi çağıracağız.
+
+sky.out-of-numbers.name.1: Numara kalmadı
+sky.out-of-numbers.name.2: Sıradaki buyursun
+sky.out-of-numbers.card: Gişede sıra numarası kalmadı.|Numara cevherden basılır.
+sky.out-of-numbers.start.1.ticket: Bu gişede sıra numarası kalmadı. Numara cevherden basılır: lütfen her tur bolca cevher getirin. O zamana kadar sıra kimsede değil.
+sky.out-of-numbers.win.1.ticket: Sıra numaralarımız yeniden geldi. Sizinki 1. Lütfen numaranız okunana kadar bekleyin.
+
+sky.open-sign.name.1: Açığız
+sky.open-sign.name.2: Sönük tabela
+sky.open-sign.card: Memurun tabelası: açık.|Kırk yıldır ışığı yanmamış.
+sky.open-sign.start.1.officer: Tabelamızda açık yazıyor. Kırk yıldır sönük, belki de bu yüzden gelen olmadı. Her tur yüklü miktarda enerji gerekmektedir.
+sky.open-sign.win.1.officer: Tabela yandı. Hemen bir ziyaretçi girdi. Beklemesini rica ettik. Hâlâ bekliyor. Her şey çok iyi gidiyor.
+
+sky.out-of-earshot.name.1: Kulaktan uzak
+sky.out-of-earshot.name.2: Müzik odası
+sky.out-of-earshot.card: Hanımefendi arp çalışıyor.|Henüz kimse duymamalı.
+sky.out-of-earshot.start.1.lady: Arp çalışılır, ama asla başkalarının yanında değil. Buradakiler hep bir şeylerin arkasından dinliyor. Gezegenin çoğunu rica edeyim.
+sky.out-of-earshot.win.1.lady: Duyan kimse yoktu. Bütün akşam çalındı. Rüzgâr da eşlik etti, hem de epey güzel. Bunu ona söyleyecek değiliz.
+
+sky.they-wave.name.1: El sallıyorlar
+sky.they-wave.name.2: Güler yüzlü taraf
+sky.they-wave.card: Buradaki makineler el sallar.|Hanımefendi karşılık vermeli.
+sky.they-wave.start.1.lady: Buradaki makineler her sabah el sallıyor, hepsi birden, karşılık vermek de gerekiyor. Onları yolcu eder misiniz? Son üsse kadar.
+sky.they-wave.win.1.lady: Artık kimse el sallamıyor. Bu sabah yine de pencereye çıkıldı. Alışkanlık, anlarsınız.
+
+sky.as-it-is.name.1: Olduğu gibi
+sky.as-it-is.name.2: Kusur yok
+sky.as-it-is.card: Hanımefendi değiştirmeyeceği|bir manzara buldu. İlk kez.
+sky.as-it-is.start.1.lady: Kara levhalar, kor ırmakları, değiştirilecek tek şey yok. Böylesi neredeyse hiç olmaz. Çoğunu alın lütfen, kimse yerinden oynatmasın.
+sky.as-it-is.win.1.lady: Hiçbir şey yerinden oynamadı. Bütün gün bakıldı, kusur bulunamadı. Son derece tedirgin edici. Emin olmak için yine gelinecek.
+
+sky.a-walk.name.1: Kısa bir gezinti
+sky.a-walk.name.2: Mantar ormanı
+sky.a-walk.card: Komutan gezinmek istiyor. Ama|yalnızca senin toprağında.
+sky.a-walk.start.1.commander: Günaydın. Mantar ormanında gezinmek isterdim, ama başkasının toprağında bir general istila sayılır. Çoğunu siz alır mısınız?
+sky.a-walk.win.1.commander: Güzel bir gezintiydi. Her mantarın dibinde bir memur iznimi sordu. Yoktu. Neredeyse saldırı gibiydi. Yine çıkacağım.
+
+sky.their-turn.name.1: Sıra onlarda
+sky.their-turn.name.2: İyi saklanmışlar
+sky.their-turn.card: Onlara hiç saldıran olmamış.|Komutan hâllerinden anlar.
+sky.their-turn.start.1.commander: Buradakiler öyle iyi saklanmış ki hiç saldıran olmamış. Bu duyguyu bilirim. Siz saldırır mısınız, son üsse kadar?
+sky.their-turn.win.1.commander: Son üsse kadar. Öyle gururlular ki. Defterli askerimi onlara ödünç verdim.
+
+sky.stay-a-while.name.1: Biraz kalın
+sky.stay-a-while.name.2: Uzun bir ziyaret
+sky.stay-a-while.card: Komutan kalmanı rica ediyor.|Askerleri ise saldıracak.
+sky.stay-a-while.start.1.commander: Bize saldıran sonra evine gidiyor. Biraz kalır mısınız? Bir üssü ayakta tutun, askerlerimi de mazur görün: alışkanlıktan saldırırlar.
+sky.stay-a-while.win.1.commander: Kaldınız. Askerlerim durmadan saldırdı, aldırmadınız bile. Yüz yıl sonra bir komşumuz oldu. Gece saldırısına da bekleriz.
+
+sky.as-in-the-book.name.1: Kitaptaki gibi
+sky.as-in-the-book.name.2: Baskı hatası
+sky.as-in-the-book.card: Fener'in kitabında tek renk.|Gezegende daha fazlası var.
+sky.as-in-the-book.start.1.lamp: Kitabımda bu kumullar tek renk, ben birkaç renk görüyorum. Kitap mürekkeple basılmış. Gezegeni düzeltebilir misiniz? Çoğu yeter.
+sky.as-in-the-book.win.1.lamp: Çoğu tek renk. Kitapta hepsi yazıyor. Ben onu çoğu diye okuyacağım. Gezegenle orta yolu bulmak gerek.
+
+sky.one-more-chapter.name.1: Bir bölüm daha
+sky.one-more-chapter.name.2: Rahat bir koltuk
+sky.one-more-chapter.card: Fener senin üssünde okuyor.|Bir bölüm kaldı. Sessizlik.
+sky.one-more-chapter.start.1.lamp: Üssünüzde kitap okuyorum, hem sessiz hem de koltuğu rahat. Bir bölüm kaldı. Lütfen ben bitirene kadar üs ayakta kalsın.
+sky.one-more-chapter.win.1.lamp: Bitti. Son bölüm bir kuşatmaydı. Neredeyse sesini duyuyordum. İyi yazmak diye buna derim.
+
+sky.half-a-book.name.1: Yarım kitap
+sky.half-a-book.name.2: Kısık ışık
+sky.half-a-book.card: Fener'in ışığı kısıldı.|Bir sayfa okur, bir atlar.
+sky.half-a-book.start.1.lamp: Işığım kısıldı: artık yalnızca soldaki sayfaları okuyorum. Belki sağdakiler daha güzeldir. Bana her tur epeyce enerji gerek.
+sky.half-a-book.win.1.lamp: Artık iki sayfayı da okuyorum. Sağdakiler bambaşka bir hikâye anlatıyor. Demek yarım kitap okumuşum. Ne hoş: gerisi yepyeni.
+
+sky.rain-is-coming.name.1: Yağmur geliyor
+sky.rain-is-coming.name.2: Kuru kumullar
+sky.rain-is-coming.card: Siren yağmuru haber veriyor.|Bu kez biri kalıp beklemeli.
+sky.rain-is-coming.start.1.siren: Dikkat. Bir yıldır söylediğim gibi, bu kumullara yağmur geliyor. Gelene kadar bir üssü ayakta tutun: uyarıya tanık gerek.
+sky.rain-is-coming.win.1.siren: Dikkat. Yağmur yağdı. Üç damla. Buradaydınız, gördünüz. Dikkat. Dikkat. Haklıydım.
+
+sky.they-stayed.name.1: Kimse gitmedi
+sky.they-stayed.name.2: Açık bir uyarı
+sky.they-stayed.card: Siren burada uyarı yaptı.|Giden olmadı. Bir kişi bile.
+sky.they-stayed.start.1.siren: Dikkat. Buradaki askerleri uyardım, biri bile gitmedi. Uyulmayan uyarı gürültüdür: lütfen onları uğurlayın, üslerin hepsinden.
+sky.they-stayed.win.1.siren: Dikkat. Herkes gitti. Demek ki uyarı açıkmış. Şimdi geri gelebilirler. Yalnızca bilmem gerekiyordu.
+
+sky.this-way.name.1: Bu taraftan lütfen
+sky.this-way.name.2: Sis düdüğü
+sky.this-way.card: Sis. Siren sesleniyor, herkes|onun sesine yürüyor.
+sky.this-way.start.1.siren: Dikkat. Bu siste ancak bir düdük izlenir, o yüzden herkes bana doğru yürür. Gezegenin çoğunu alın, sizinkileri karşıya çağırayım.
+sky.this-way.win.1.siren: Dikkat. Sizinkilerin hepsi karşıda. Yol boyunca sesime doğru geldiler. Dikkat. Dikkat. Lütfen en kısa zamanda yine kaybolun.
+
+sky.somewhere-below.name.1: Aşağıda bir yer
+sky.somewhere-below.name.2: Işıklar, lütfen
+sky.somewhere-below.card: Pilot siste dönüp duruyor.|Işık gördüğü yere inecek.
+sky.somewhere-below.start.1.pilot: Pilotunuz konuşuyor. Krateron'un üzerindeyiz, siste ve tam vaktinde. Aydınlık toprağa inerim. Sizinki aydınlık: lütfen çoğunu alın.
+sky.somewhere-below.win.1.pilot: Pilotunuz konuşuyor. Planlandığı gibi aydınlık kısma indik. Burası Krateron değilmiş. Buzu var. İdare eder.
+
+sky.ballast.name.1: Fazla erken
+sky.ballast.name.2: Sert rüzgâr
+sky.ballast.card: Pilotun uçağı fazla hafif.|Her seferinde erken varıyor.
+sky.ballast.start.1.pilot: Pilotunuz konuşuyor. Buradaki rüzgâr yüzünden hep erken varıyoruz: fazla hafifiz. Bana ağırlık lazım: her tur bol bol cevher.
+sky.ballast.win.1.pilot: Pilotunuz konuşuyor. Artık kalkamayacak kadar ağırız. Yani tam vaktindeyiz: zaten buradayız.
+
+sky.last-call.name.1: Son çağrı
+sky.last-call.name.2: Uçağa buyurun
+sky.last-call.card: Pilotun yolcuları var.|Hiçbiri uçağa binmedi.
+sky.last-call.start.1.pilot: Pilotunuz konuşuyor. Buradakilerin hepsinde bilet var, uçağa binen yok. Lütfen yolcularımı getirin, son üsse kadar.
+sky.last-call.win.1.pilot: Pilotunuz konuşuyor. Bütün koltuklar dolu. Nereye gittiğimizi soruyorlar. Söyledim: oraya. Vaktinde kalkıyoruz.
+
+sky.after-you.name.1: Önce siz
+sky.after-you.name.2: Dar patika
+sky.after-you.card: Şövalye patikada biriyle|karşılaştı. Yol veren yok.
+sky.after-you.start.1.knight: Durun. Bir patikada biriyle karşılaştım, yol vermemeye yeminliyim. O da öyle. Bu toprağın çoğunu alın: ev sahibi kenara çekilebilir.
+sky.after-you.win.1.knight: Toprağın çoğu bizim. Demek ev sahibi benmişim, kenara çekildim. O da çekildi. Şimdi ikimiz de patikanın kenarında duruyoruz.
+
+sky.the-rematch.name.1: Rövanş
+sky.the-rematch.name.2: Namus borcu
+sky.the-rematch.card: Şövalyenin bir rövanş borcu|var. Kime, neredeyse emin.
+sky.the-rematch.start.1.knight: Durun. Buradaki bir askere rövanş sözü verdim, hangisi olduğundan neredeyse eminim. Nezaketen: hepsine, son üsse kadar.
+sky.the-rematch.win.1.knight: Her biri rövanşını aldı. Hiçbiri istediğini hatırlamıyor. Demek tam vaktinde geldim: daha akıllarına gelmeden.
+
+sky.on-one-knee.name.1: Tek diz üstünde
+sky.on-one-knee.name.2: Diz çökecek yer
+sky.on-one-knee.card: Şövalye önünde diz çökecek.|Ona bir yer gerek.
+sky.on-one-knee.start.1.knight: Durun. Önünüzde diz çökmek isterim. Şövalye yalnızca hizmet ettiği kişinin toprağında diz çöker: çoğunu alın, bir yer bulurum.
+sky.on-one-knee.win.1.knight: Diz çöktüm, buzun üstünde, epey de kaydım. O sırada arkamda kalmıştınız, neredeyse eminim. Yol boyunca niyetim iyiydi.
+
+sky.the-long-table.name.1: Uzun sofra
+sky.the-long-table.name.2: Beyaz örtü
+sky.the-long-table.card: Çaydanlık sofra kurdu. Ona|gezegenin çoğu gerekiyor.
+sky.the-long-table.start.1.kettle: Evdeki sofram on bir kişilik, oturan hep daha çok. Bu gezegen örtü gibi beyaz ve düz, sofrayı buraya kurdum. Çoğu bana lazım.
+sky.the-long-table.win.1.kettle: Herkese yer var. Şimdi de tuza kimse uzanamıyor. Sen otur, ben veririm. Yol uzun. Beklerken ye.
+
+sky.the-big-pot.name.1: Koca tencere
+sky.the-big-pot.name.2: Burada pişiren yok
+sky.the-big-pot.card: Burada yemek yetişir, pişiren|yok. Çaydanlık pişirecek.
+sky.the-big-pot.start.1.kettle: Buradaki makineler eker, sular, yetişeni pişiren yok. Ocağım her tur bol bol ısı ister: panel kur. Sonra yeriz.
+sky.the-big-pot.win.1.kettle: Kaynıyor. Makineler yemiyor. Tencerenin başına dizilmiş, onu suluyorlar. Ben bunu şöyle anlıyorum: azıcık daha.
+
+sky.she-sits.name.1: Otur, Çaydanlık
+sky.she-sits.name.2: Kendi sandalyesi
+sky.she-sits.card: Çaydanlık yemeğe oturuyor.|Bu kez başkası karıştıracak.
+sky.she-sits.start.1.kettle: Kendi soframa hiç oturmam. Bugün oturuyorum, başkası karıştırsın. Kâsem boşalana kadar üssü ayakta tut: ben yavaş yerim.
+sky.she-sits.win.1.kettle: Koca bir kâse, hem de oturarak. Sulu ve biraz soğuktu. İçtiğim en güzel çorba. Haydi, kalkın hepiniz: ben pişireceğim.
+
+sky.one-bed-short.name.1: Bir yatak eksik
+sky.one-bed-short.name.2: Düz levha
+sky.one-bed-short.card: Evde bir yatak eksik.|Su Terazisi düz yer arıyor.
+sky.one-bed-short.start.1.level: İyi günler. Evde bir yatak eksik, yatak da düz durmalı. Bu levhalar düz: en düzünü bulmak için çoğu gerekiyor.
+sky.one-bed-short.win.1.level: En düz levhayı buldum. Kontrol için yatağa uzandım. Düz. Uyumuşum. Bu planda yoktu.
+
+sky.the-bubble.name.1: Ağır taraf
+sky.the-bubble.name.2: Yana yatan ev
+sky.the-bubble.card: Ev yana yatıyor, kabarcık da.|Su Terazisi ağırlık arıyor.
+sky.the-bubble.start.1.level: İyi günler. Evde herkes aynı tarafta oturuyor, ev yana yatıyor, kabarcığım da. Öbür tarafa ağırlık lazım: her tur bol cevher.
+sky.the-bubble.win.1.level: Kabarcık tam ortada. Bir dakika. Hepsi bakmaya bu tarafa geldi. Şimdi öbür yana yatıyor.
+
+sky.no-remainder.name.1: Kalansız
+sky.no-remainder.name.2: Küsuratsız gezegen
+sky.no-remainder.card: Su Terazisi küsurat sevmez.|Tek sahip, sıfır kalan.
+sky.no-remainder.start.1.level: İyi günler. Paylaşılan gezegende hesap hiç tam çıkmaz, tek sahiplide hep çıkar. Hepsini alır mısınız, son üsse kadar?
+sky.no-remainder.win.1.level: Tek sahip, sıfır kalan. Hesap tam. Bir dakika. Geri gelebilir miyiz diye soruyorlar. O zaman yine küsurat çıkar. Evet dedim.
+
+sky.until-morning.name.1: Sabaha kadar
+sky.until-morning.name.2: Yumuşak adımlar
+sky.until-morning.card: İğne bütün geceyi kaydediyor.|Üs düşerse iğne atlar.
+sky.until-morning.start.1.needle: Kayıttayız: kara levhalarda bir gece, birinci kayıt. Çıt çıkmasın lütfen. Üs düşerse iğne atlar, ben de baştan başlarım.
+sky.until-morning.win.1.needle: Ne güzel. Bütün gece kayıtta, sabaha kadar üssün çevresinde gezinen biri de. Çok yumuşak adımlar. Onları silmiyorum.
+
+sky.the-chord.name.1: Tek uzun nota
+sky.the-chord.name.2: Mırıldanan buz
+sky.the-chord.card: Bir panel mırıldanır, çok|panel akor olur. İğne ister.
+sky.the-chord.start.1.needle: Yavaşça, lütfen. Bir panel incecik mırıldanır, buzda çok panel akor olur. Onu kaydetmek isterim, akor da her tur bol enerji ister.
+sky.the-chord.win.1.needle: İşte. Bütün gezegen tek bir nota mırıldanıyor. Azıcık pes. Hiç dokunmazdım.
+
+sky.silence-on-sand.name.1: Kumda sessizlik
+sky.silence-on-sand.name.2: Sakin bir kumul
+sky.silence-on-sand.card: İğne'de buzdaki sessizliğin|var. Kumdakini de istiyor.
+sky.silence-on-sand.start.1.needle: Buzdaki sessizliğiniz bende, en iyi plağım o. Şimdi kumdakini isterim. Gezegenin çoğunu alın, yoksa ötekiler kayda konuşur.
+sky.silence-on-sand.win.1.needle: Birinci kayıt. Ne güzel. Kumda sessizliğiniz biraz daha sıcak. Tahmin etmiştim. Aradaki farkı başka kimse duymaz.
+
+sky.the-railing.name.1: Uzun korkuluk
+sky.the-railing.name.2: Dikkat, kaygan
+sky.the-railing.card: Her yer buz, herkes kayıyor.|Körük'te uzun korkuluk var.
+sky.the-railing.start.1.bellows: Burası hep buz, herkes kayıyor. Ev için korkuluk yaptım, fazla uzun oldu: gezegenin çoğunu dolanır. O kadarını al, ben takarım.
+sky.the-railing.win.1.bellows: Takıldı. Artık kimse kayıp gezegenden düşemez. Gülme. Düşülüyor mu diye bakan oldu mu hiç?
+
+sky.six-hooks.name.1: Altı askı
+sky.six-hooks.name.2: Kızgın levha
+sky.six-hooks.card: Evde altı askı var, palto çok.|Körük yenilerini dövüyor.
+sky.six-hooks.start.1.bellows: Evde paltolar yerde: altı askımız var. Bu levhalar üstünde demir dövülecek kadar kızgın. Bana cevher lazım, her tur bolca.
+sky.six-hooks.win.1.bellows: Herkese askı var. Her biri bir örs taşır. Denedim. Duvar yıkıldı. Askıya bir şey olmadı. Güvenli.
+
+sky.weighs-nothing.name.1: Tüy gibi hafif
+sky.weighs-nothing.name.2: Uçtu gitti
+sky.weighs-nothing.card: Körük hep ağır şeyler yaptı.|Şimdi hafif bir şey istiyor.
+sky.weighs-nothing.start.1.bellows: Hep ağır şeyler yaptım. Şimdi hiç ağırlığı olmayan bir şey istiyorum. Ocak bunun için çok kızmalı: her tur bol bol enerji.
+sky.weighs-nothing.win.1.bellows: Hiç ağırlığı yoktu. Buradaki rüzgâr onu hemen elimden aldı. Gitti. Demek ki oldu. Altında da kimse yoktu. Güvenli.
+
+sky.still-water.name.1: Durgun su
+sky.still-water.name.2: Kimse bakmasın
+sky.still-water.card: Kafes'in kuşu suyu seviyor.|Kimse ona bakmamalı.
+sky.still-water.start.1.cage: Hişt. Kuş bu durgun suda kendini seyretmeyi sever, başkası bakmamalı. Gezegenin çoğu lütfen, sizinkiler de başını çevirsin.
+sky.still-water.win.1.cage: Bir saat suya baktı. İki kez döndüğünü duydum. Sonra öttü. Sanırım gördüğünü beğendi.
+
+sky.it-sleeps.name.1: Yukarı bakmayın
+sky.it-sleeps.name.2: Sıcak bir çatı
+sky.it-sleeps.card: Kuş senin üssünde uyuyor.|Kafes'in ricası: yukarı bakma.
+sky.it-sleeps.start.1.cage: Hişt. Üssünüzün çatısında uyuyor, levhalar orada sıcak. O uyanana kadar üssü ayakta tutun, yukarı da bakmayın.
+sky.it-sleeps.win.1.cage: Uykusunu aldı, uçup gitti. Gören olmadı: buradakiler yalnızca size baktı. Siz buna ne güzel dayanıyorsunuz. O hiç dayanamazdı.
+
+sky.small-bell.name.1: Küçük bir zil
+sky.small-bell.name.2: Sesinden tanımak
+sky.small-bell.card: Kafes kuşa bakamaz. Kapıya|bir zil istiyor.
+sky.small-bell.start.1.cage: Hişt. İçeri girerken bakamam, bari duyayım: kapıya küçük bir zil. Çok deneme ister, her tur da bol cevher.
+sky.small-bell.win.1.cage: Gece zil çaldı. Bir kez. Bakmadım. Hiçbir ses beni bu kadar sevindirmemişti.
+
+sky.never-calls.name.1: Uzun kablo
+sky.never-calls.name.2: Rüzgârda direkler
+sky.never-calls.card: Halkının öbür yarısı aramıyor.|Santral onlara hat çekiyor.
+sky.never-calls.start.1.plug: Halkınızın öbür yarısı burada yaşıyor, evi hiç aramıyor. Hat yokmuş. Ben çekiyorum, gezegenin çoğundan geçecek: o kadarını alın.
+sky.never-calls.win.1.plug: Bağlandınız. Hat sağlam. Haftaya ararız diyorlar. Dedim ki: şu anda arıyorsunuz. Çalıyor.
+
+sky.new-socket.name.1: Henüz numarasız
+sky.new-socket.name.2: Yeni hat
+sky.new-socket.card: Buradakiler saklanıyor.|Santral hepsini bağlayacak.
+sky.new-socket.start.1.plug: Buradakilerin hattı yok, böyle iyiymiş. Yanılıyorlar. Yeni hat akım ister: panel, her tur da bol bol enerji.
+sky.new-socket.win.1.plug: Bağlandılar. Bu numarayı size kim verdi diyorlar. Dedim ki: rica ederim. Bir dakika. Diyecekleri bitmemiş.
+
+sky.a-call-for-plug.name.1: Santral'e telefon
+sky.a-call-for-plug.name.2: Hatta kalın
+sky.a-call-for-plug.card: Santral'i biri arayacak. Önce|memurlar açıyor.
+sky.a-call-for-plug.start.1.plug: Biri geri arayacakmış: beni. Buradaki memurlar kendi toprağında çalan her telefonu açıyor. Çoğunu alın da bende çalsın.
+sky.a-call-for-plug.win.1.plug: Çaldı, telefon banaydı. Yanlış numaraymış. Bir saat hatta tuttum. Yine arayacaklar: numaraları bende.

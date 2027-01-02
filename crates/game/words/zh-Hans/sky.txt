@@ -1,0 +1,334 @@
+# Names first needed here: Level 水平尺, Needle 唱针, Bellows 风箱, Cage 鸟笼, Plug 总机. 水壶 and 风箱 say 你, the others 您.
+# First words: Siren 注意。 Pilot 我是机长。 Knight 请留步。 Cage 嘘。 Peridot is 橄榄石 in Chinese and so is olivine: that one is 橄榄岩 here.
+sky.begin.1.ring: 过了最后一个星系，天还没到头。没人画过地图。家里呢，人人都有个小心愿。
+sky.begin.2.hood: 小心愿最要命了。谁都不好意思说不。不过你嘛，从来也没说过不。
+
+sky.galaxy.your-attention: 请注意
+sky.galaxy.quiet-please: 请安静
+sky.galaxy.made-by-hand: 纯手工
+sky.galaxy.on-duty: 值班中
+sky.galaxy.open-house: 大门敞开
+sky.galaxy.once-more: 再来一次
+sky.galaxy.safe-and-sound: 平安无事
+sky.galaxy.perfectly-calm: 十分镇定
+
+sky.sun.1: 绿柱石
+sky.sun.2: 托帕石
+sky.sun.3: 锆石
+sky.sun.4: 翡翠
+sky.sun.5: 红宝石
+sky.sun.6: 蓝宝石
+sky.sun.7: 祖母绿
+sky.sun.8: 钻石
+sky.sun.9: 绿松石
+sky.sun.10: 紫水晶
+sky.sun.11: 黄水晶
+sky.sun.12: 尖晶石
+sky.sun.13: 橄榄石
+sky.sun.14: 电气石
+sky.sun.15: 孔雀石
+sky.sun.16: 蓝铜矿
+sky.sun.17: 赤铁矿
+sky.sun.18: 磁铁矿
+sky.sun.19: 石膏
+sky.sun.20: 石墨
+sky.sun.21: 滑石
+sky.sun.22: 长石
+sky.sun.23: 橄榄岩
+sky.sun.24: 萤石
+sky.sun.25: 方解石
+sky.sun.26: 朱砂
+sky.sun.27: 高岭土
+sky.sun.28: 白云石
+sky.sun.29: 斑岩
+sky.sun.30: 蛇纹石
+sky.sun.31: 雪花石
+sky.sun.32: 洞石
+
+sky.a-day-off.name.1: 放一天假
+sky.a-day-off.name.2: 没人提问
+sky.a-day-off.card: 小环找到一颗星球，|那里没人跟你说话。
+sky.a-day-off.start.1.ring: 在家谁都找你说话，你不答，就说个没完。这里的机器不理人。占下大半颗星球。
+sky.a-day-off.win.1.ring: 大半都是你的了，没人跟你说过一个字。我也不说了。说完这句就不说。
+
+sky.said-yes.name.1: 白纸黑字
+sky.said-yes.name.2: 最上面的抽屉
+sky.said-yes.card: 兜帽说，你答应了。|小环要收回每一份副本。
+sky.said-yes.start.1.ring: 兜帽跟办事员说，你答应了。答应什么，他不知道。每座基地都有存档，全收回来。
+sky.said-yes.win.1.ring: 副本全收回来了。每一份上都只有一个字：行。这连谎话都算不上。
+
+sky.nothing-to-explain.name.1: 小环不说话
+sky.nothing-to-explain.name.2: 无可奉告
+sky.nothing-to-explain.card: 有雾。小环看得不比你远，|所以什么也不说。
+sky.nothing-to-explain.start.1.ring: 有雾。我看得不比你远，没什么可讲的。在这儿我学你，不说话。占下大半颗星球。
+sky.nothing-to-explain.win.1.ring: 整颗星球，一个字没说。这样什么都听得见。难怪你一直不说话。
+
+sky.mostly-mine.name.1: 兜帽的星球
+sky.mostly-mine.name.2: 一个小谎
+sky.mostly-mine.card: 兜帽说他有一颗星球。|雾这么大，谁看得清？
+sky.mostly-mine.start.1.hood: 我在家吹牛，说我有颗星球。帮我占下大半吧。雾这么大，剩下的谁也看不见。
+sky.mostly-mine.win.1.hood: 大半颗是我的，剩下的谁也看不见。那就全是我的。雾就是这么回事。
+
+sky.not-here.name.1: 兜帽不在
+sky.not-here.name.2: 最后一朵蘑菇
+sky.not-here.card: 兜帽躲在你的基地里。|他的老队伍在找他。
+sky.not-here.start.1.hood: 我的老队伍正挨个翻蘑菇找我。他们没翻完，你可得守住基地啊。我就在里面。
+sky.not-here.win.1.hood: 他们不找了。这么快。怎么也不多找一会儿啊。
+
+sky.pay-day.name.1: 今天发工资
+sky.pay-day.name.2: 收据
+sky.pay-day.card: 兜帽早就录用了你。|今天发工资，用你的矿石。
+sky.pay-day.start.1.hood: 我早就录用你了，今天发工资。办事员说得走流程。每回合多挖矿石，我从里头发。
+sky.pay-day.win.1.hood: 结清了。矿石是你的，可从我手里过了一遍，这就叫工资。别数了，我信得过你。
+
+sky.hose-rests.name.1: 一片雾田
+sky.hose-rests.name.2: 湿草地
+sky.hose-rests.card: 雾给这颗星球浇水。|机器想要一块田。
+sky.hose-rests.start.1.machine: 发现雾。本星球自动浇水。命令：占下大半，改为田地。无需水管。
+sky.hose-rests.win.1.machine: 田已种好。雾负责浇水。水管没事可做。水管已卷好。备注：水管气色不错。
+
+sky.lights-at-home.name.1: 向阳的一边
+sky.lights-at-home.name.2: 给家里的灯
+sky.lights-at-home.card: 家里的灯全亮着。|机器得给它们供上能量。
+sky.lights-at-home.start.1.machine: 家里的灯缺能量。此处有阳光。士兵只是站着。命令：建光能板，每回合多产能量。
+sky.lights-at-home.win.1.machine: 家里的灯：能量充足，略有剩余。命令：门外加一盏。原因：照着回家的路。
+
+sky.only-to-look-at.name.1: 只看不收
+sky.only-to-look-at.name.2: 花田
+sky.only-to-look-at.card: 机器种花。|不收割，只是看。
+sky.only-to-look-at.start.1.machine: 新命令：种花，不收割。原因：家里也许有人想看。占下大半颗星球，改为花田。
+sky.only-to-look-at.win.1.machine: 花已种好。收成：无。用途：未找到。仍有客人前来观看。命令：继续种花。
+
+sky.waiting-room.name.1: 等候室
+sky.waiting-room.name.2: 长长的椅子
+sky.waiting-room.card: Krateron没有等候室。|办事员找到了地方。
+sky.waiting-room.start.1.officer: 按规定，等候室要比等的东西更大。请占下大半颗星球。全是冰，没人会久坐。
+sky.waiting-room.win.1.officer: 等候室已开放，请入内等候。等有了可等的，本窗口会通知您。
+
+sky.out-of-numbers.name.1: 没有号了
+sky.out-of-numbers.name.2: 下一位
+sky.out-of-numbers.card: 窗口的号发完了。|号牌得用矿石冲压。
+sky.out-of-numbers.start.1.ticket: 本窗口没有号了。号牌用矿石冲压，请您每回合多送一些。在此之前，没有下一位。
+sky.out-of-numbers.win.1.ticket: 号又有了。您是1号。请耐心等候叫号。
+
+sky.open-sign.name.1: 正在营业
+sky.open-sign.name.2: 不亮的招牌
+sky.open-sign.card: 招牌上写着“正在营业”。|它黑了四十年。
+sky.open-sign.start.1.officer: 本窗口的招牌黑了四十年，难怪无人光顾。需要能量，请您每回合多送一些。
+sky.open-sign.win.1.officer: 招牌一亮，就来了一位。已请其稍候，至今仍在等候。业务十分顺利。
+
+sky.out-of-earshot.name.1: 听不见的地方
+sky.out-of-earshot.name.2: 琴房
+sky.out-of-earshot.card: 夫人在练竖琴。|还不想让人听见。
+sky.out-of-earshot.start.1.lady: 我练竖琴，从不当着别人的面。这里处处有人躲着听。劳您占下大半颗星球。
+sky.out-of-earshot.win.1.lady: 没人听得见，我弹了一整晚。风也来合奏，弹得不错。我是不会告诉它的。
+
+sky.they-wave.name.1: 它们招手
+sky.they-wave.name.2: 热情的一边
+sky.they-wave.card: 这里的机器会招手。|夫人只好也招招手。
+sky.they-wave.start.1.lady: 每天早上，这里的机器一齐招手，我总得回礼。劳您送走它们，一座基地也别剩。
+sky.they-wave.win.1.lady: 没人招手了。今天早上，我还是站到了窗前。习惯而已，您明白的。
+
+sky.as-it-is.name.1: 就这样
+sky.as-it-is.name.2: 无可挑剔
+sky.as-it-is.card: 夫人发现了一处风景，|她什么也不想改。
+sky.as-it-is.start.1.lady: 黑石板，滚烫的河，我一处也不想改。真少见。请占下大半，免得有人乱动。
+sky.as-it-is.win.1.lady: 什么都没动过。我看了一整天，挑不出毛病。真叫人不安。为了确认，我还会再来。
+
+sky.a-walk.name.1: 散散步
+sky.a-walk.name.2: 蘑菇林
+sky.a-walk.card: 指挥官想散散步。|只能走在你的地上。
+sky.a-walk.start.1.commander: 早上好。我想去蘑菇林走走。可将军踏上别人的地，就是入侵。能请您占下大半吗？
+sky.a-walk.win.1.commander: 走得痛快。每朵蘑菇旁都有人查通行证。我没有。简直像被攻打。下次还去。
+
+sky.their-turn.name.1: 轮到他们了
+sky.their-turn.name.2: 藏得真好
+sky.their-turn.card: 从来没有人攻打过他们。|指挥官懂这种滋味。
+sky.their-turn.start.1.commander: 他们藏得太好，从来没人来攻打。这滋味我懂。请您动手吧，打到最后一座基地。
+sky.their-turn.win.1.commander: 打到最后一座了。他们自豪极了。那位做笔记的，我借给他们了。
+
+sky.stay-a-while.name.1: 多坐一会儿
+sky.stay-a-while.name.2: 住上几天
+sky.stay-a-while.card: 指挥官请你多留一会儿。|他的兵照样会进攻。
+sky.stay-a-while.start.1.commander: 来攻打的，打完就走。您多留一会儿吧，守住基地。我的兵会进攻，他们是习惯了。
+sky.stay-a-while.win.1.commander: 您留下了。我的兵一直打您，您也不介意。一百年了，总算有个邻居。夜袭请赏光。
+
+sky.as-in-the-book.name.1: 跟书上一样
+sky.as-in-the-book.name.2: 印错了
+sky.as-in-the-book.card: 提灯的书上只有一种颜色。|星球上却不止。
+sky.as-in-the-book.start.1.lamp: 书上的沙丘只有一种颜色，我看见好几种。书改不了，您能改改星球吗？大半就行。
+sky.as-in-the-book.win.1.lamp: 差不多一种颜色了。书上写着“全部”，我就读成“大半”吧。对星球也得让一步。
+
+sky.one-more-chapter.name.1: 再看一章
+sky.one-more-chapter.name.2: 一把好椅子
+sky.one-more-chapter.card: 提灯在你的基地里看书。|还剩一章。请安静。
+sky.one-more-chapter.start.1.lamp: 您的基地很安静，椅子也好。我还剩一章。请让基地再撑一会儿，等我看完。
+sky.one-more-chapter.win.1.lamp: 看完了。最后一章写的是围城，声音都像在耳边。写得真好。
+
+sky.half-a-book.name.1: 半本书
+sky.half-a-book.name.2: 昏暗的灯
+sky.half-a-book.card: 提灯的灯暗了。|他隔一页看一页。
+sky.half-a-book.start.1.lamp: 我的灯暗了，只看得清左边那页。右边的也许更精彩。请您每回合多给些能量。
+sky.half-a-book.win.1.lamp: 两页都清楚了。右边讲的是另一个故事，原来我只看了半本。真好，剩下全是新的。
+
+sky.rain-is-coming.name.1: 要下雨了
+sky.rain-is-coming.name.2: 干沙丘
+sky.rain-is-coming.card: 警笛预报有雨。|这一次，得有人留下来看。
+sky.rain-is-coming.start.1.siren: 注意。这片沙丘要下雨了，我说了一年。请守住基地，等雨下来：警报需要证人。
+sky.rain-is-coming.win.1.siren: 注意。下雨了。三滴。您在场，您看见了。注意。注意。我说对了。
+
+sky.they-stayed.name.1: 他们没走
+sky.they-stayed.name.2: 警报很清楚
+sky.they-stayed.card: 警笛在这里发过警报。|一个走的也没有。
+sky.they-stayed.start.1.siren: 注意。我发了警报，没有一个士兵走。没人听，就是噪音。请清空每一座基地。
+sky.they-stayed.win.1.siren: 注意。全都走了。看来说得够清楚。现在可以回来了。我只是想确认一下。
+
+sky.this-way.name.1: 请往这边走
+sky.this-way.name.2: 雾里的号角
+sky.this-way.card: 雾。警笛在喊。|大家都朝她的声音走。
+sky.this-way.start.1.siren: 注意。雾里只能听声音走，所以大家都朝我来。请占下大半，我把您的小队喊过来。
+sky.this-way.win.1.siren: 注意。您的小队都过来了，一路跟着我的声音。注意。注意。请尽快再迷一次路。
+
+sky.somewhere-below.name.1: 在下面某处
+sky.somewhere-below.name.2: 请开灯
+sky.somewhere-below.card: 飞行员在雾里盘旋。|哪里亮，他就降在哪里。
+sky.somewhere-below.start.1.pilot: 我是机长。Krateron上空，有雾，准点。哪里亮就降在哪里，请占下大半。
+sky.somewhere-below.win.1.pilot: 我是机长。已按计划在亮处降落。有人说这里不是Krateron。有冰就行。
+
+sky.ballast.name.1: 到早了
+sky.ballast.name.2: 大风
+sky.ballast.card: 飞行员的飞机太轻了。|总是提前到。
+sky.ballast.start.1.pilot: 我是机长。这里的风总让我们早到：飞机太轻。得压一压，请每回合多给些矿石。
+sky.ballast.win.1.pilot: 我是机长。现在太重，飞不起来了。所以我们非常准点：已经到了。
+
+sky.last-call.name.1: 最后一次广播
+sky.last-call.name.2: 正在登机
+sky.last-call.card: 飞行员有乘客了。|可一个也没登机。
+sky.last-call.start.1.pilot: 我是机长。这里各位都有票，却没人登机。请把我的乘客接来，直到最后一座基地。
+sky.last-call.win.1.pilot: 我是机长。满座了。乘客问去哪里，我说：那里。我们准点出发。
+
+sky.after-you.name.1: 您先请
+sky.after-you.name.2: 窄路
+sky.after-you.card: 骑士在路上遇见一位。|谁也不肯让路。
+sky.after-you.start.1.knight: 请留步。路上遇见一位，我们都发誓不让路。占下大半，我就是主人，主人能让客。
+sky.after-you.win.1.knight: 这片地大半归我们了。我是主人，就让了路。对方也让了。现在我们都站在路边。
+
+sky.the-rematch.name.1: 再战一场
+sky.the-rematch.name.2: 荣誉的债
+sky.the-rematch.card: 骑士欠人一场比试。|欠谁的，他几乎能肯定。
+sky.the-rematch.start.1.knight: 请留步。我欠一位士兵一场比试，几乎能肯定是谁。为免失礼，一座基地也不漏。
+sky.the-rematch.win.1.knight: 每一位都比过了。没有谁记得提过。那我来得正好：赶在他们想起来之前。
+
+sky.on-one-knee.name.1: 单膝跪地
+sky.on-one-knee.name.2: 下跪的地方
+sky.on-one-knee.card: 骑士想向你单膝下跪。|他得先有块地方。
+sky.on-one-knee.start.1.knight: 请留步。我想向您下跪。骑士只跪在主君的地上。请占下大半，我来挑个地方。
+sky.on-one-knee.win.1.knight: 我跪在冰上，滑出去好远。那时您已在我身后，我几乎能肯定。一路都是真心的。
+
+sky.the-long-table.name.1: 长桌
+sky.the-long-table.name.2: 白桌布
+sky.the-long-table.card: 水壶摆了一张长桌。|得用上大半颗星球。
+sky.the-long-table.start.1.kettle: 家里坐得下十一个，来的可不止。这儿白得像桌布，我都摆上了。大半颗都得要。
+sky.the-long-table.win.1.kettle: 都坐下了。这下谁也够不着盐。坐好，我给你递。路有点远，你先吃着。
+
+sky.the-big-pot.name.1: 一口大锅
+sky.the-big-pot.name.2: 没人做饭
+sky.the-big-pot.card: 这里长吃的，却没人做。|水壶来做。
+sky.the-big-pot.start.1.kettle: 这儿的机器光种不做。我的灶费能量，每回合要好多。你多建光能板，建好就开饭。
+sky.the-big-pot.win.1.kettle: 开锅了。机器不吃，围着锅给它浇水。我懂，这就是“再来一点”。
+
+sky.she-sits.name.1: 水壶坐下了
+sky.she-sits.name.2: 自己的椅子
+sky.she-sits.card: 水壶要坐下来吃饭。|得有别人来搅锅。
+sky.she-sits.start.1.kettle: 我还没在自家桌边坐过。今天我坐。守好基地，等我吃完这碗。我吃得慢。
+sky.she-sits.win.1.kettle: 坐着吃了整整一碗。有点稀，有点凉，是我喝过最好的汤。好了，都起来，我做饭。
+
+sky.one-bed-short.name.1: 少一张床
+sky.one-bed-short.name.2: 最平的石板
+sky.one-bed-short.card: 家里少一张床。|水平尺在找平的地方。
+sky.one-bed-short.start.1.level: 您好。家里少1张床。床得放平。我需要这里大半的石板，才能找出最平的一块。
+sky.one-bed-short.win.1.level: 最平的石板找到了。我躺到床上检查。是平的。我睡着了。这不在计划内。
+
+sky.the-bubble.name.1: 重的一边
+sky.the-bubble.name.2: 歪房子
+sky.the-bubble.card: 家里的房子歪了。|水平尺的气泡也歪了。
+sky.the-bubble.start.1.level: 您好。家里全坐一边，房子和气泡都歪了。要压住另一边，请每回合多送矿石。
+sky.the-bubble.win.1.level: 气泡到中间了。请稍等。大家都过来看它。现在它往另一边歪了。
+
+sky.no-remainder.name.1: 没有余数
+sky.no-remainder.name.2: 除得尽
+sky.no-remainder.card: 水平尺要一颗除得尽的星球。|一个主人，没有余数。
+sky.no-remainder.start.1.level: 您好。星球一分就有余数，除以1就没有。请您全部拿下，直到最后一座基地。
+sky.no-remainder.win.1.level: 一个主人，没有余数。请稍等。他们问能不能回来。那又除不尽了。我说可以。
+
+sky.until-morning.name.1: 直到天亮
+sky.until-morning.name.2: 轻轻的脚步
+sky.until-morning.card: 唱针要录下一整夜。|基地一倒，针就跳。
+sky.until-morning.start.1.needle: 录音：黑石板之夜，第一遍。请别出声。基地一倒，唱针就跳，我就得从头再录。
+sky.until-morning.win.1.needle: 真好。整夜都录下来了，还有谁绕着基地，轻手轻脚走到天亮。这声音我留着。
+
+sky.the-chord.name.1: 一个长音
+sky.the-chord.name.2: 哼歌的冰
+sky.the-chord.card: 一块光能板哼一个音，|许多块就是和弦。
+sky.the-chord.start.1.needle: 请轻一点。一块光能板声音很细，许多块才是和弦。要录它，每回合得多些能量。
+sky.the-chord.win.1.needle: 您听。整颗星球哼着一个音。稍微低了一点。我不想改它。
+
+sky.silence-on-sand.name.1: 沙上的沉默
+sky.silence-on-sand.name.2: 安静的沙丘
+sky.silence-on-sand.card: 你在冰上的沉默录好了。|唱针还想录沙上的。
+sky.silence-on-sand.start.1.needle: 您在冰上的沉默，是我最好的唱片。我还想录沙上的。请占下大半，免得别人插话。
+sky.silence-on-sand.win.1.needle: 第一遍。真好。沙上的沉默要暖一点。我猜就是这样。别人听不出区别的。
+
+sky.the-railing.name.1: 栏杆
+sky.the-railing.name.2: 小心地滑
+sky.the-railing.card: 全是冰，老有人滑倒。|风箱有一道长栏杆。
+sky.the-railing.start.1.bellows: 我给家里做了栏杆，做长了，能绕大半颗星球。你占下这么多地，我就来装。
+sky.the-railing.win.1.bellows: 装好了。这下谁也滑不出星球了。别笑。有谁真去查过吗？
+
+sky.six-hooks.name.1: 六个挂钩
+sky.six-hooks.name.2: 滚烫的石板
+sky.six-hooks.card: 挂钩六个，大衣一堆。|风箱要再打一些。
+sky.six-hooks.start.1.bellows: 家里六个挂钩，大衣全在地上。这石板够烫，能打铁。缺矿石，每回合多来点。
+sky.six-hooks.win.1.bellows: 挂钩够了。一个能挂一块铁砧。我试过。墙塌了。挂钩没事。安全。
+
+sky.weighs-nothing.name.1: 轻如鸿毛
+sky.weighs-nothing.name.2: 飞走了
+sky.weighs-nothing.card: 风箱一向打重的东西。|这回他想打个轻的。
+sky.weighs-nothing.start.1.bellows: 我一向只打重东西。这回想打一件没有分量的。炉子得非常热，每回合要很多能量。
+sky.weighs-nothing.win.1.bellows: 一点分量都没有。风一下就卷走了，没影了。说明成了。底下也没站着人。安全。
+
+sky.still-water.name.1: 一池静水
+sky.still-water.name.2: 谁也别看
+sky.still-water.card: 鸟笼的鸟喜欢这水。|谁也不许看它。
+sky.still-water.start.1.cage: 嘘。鸟喜欢在静水里照自己，旁人不能看。请占下大半颗星球，并请诸位把头转开。
+sky.still-water.win.1.cage: 它照了一个钟头。我听见它转了两圈，然后唱起歌来。想必它很满意。
+
+sky.it-sleeps.name.1: 别往上看
+sky.it-sleeps.name.2: 暖和的屋顶
+sky.it-sleeps.card: 鸟睡在你的基地上。|鸟笼请你别抬头。
+sky.it-sleeps.start.1.cage: 嘘。它睡在您的基地屋顶上，那儿暖和。请守住基地，等它醒来，千万别抬头。
+sky.it-sleeps.win.1.cage: 它睡足了才飞走。没人看见它：大家都只看着您。您真沉得住气，它可受不了。
+
+sky.small-bell.name.1: 小铃铛
+sky.small-bell.name.2: 只用耳朵
+sky.small-bell.card: 鸟笼不能看自己的鸟。|他想在门上装个铃铛。
+sky.small-bell.start.1.cage: 嘘。我想给门装个铃铛，好听见它回来。得试很多次，每回合要不少矿石。
+sky.small-bell.win.1.cage: 夜里铃铛响了。一声。我没有看。我从来没有因为一点响动这么高兴过。
+
+sky.never-calls.name.1: 长长的电话线
+sky.never-calls.name.2: 风里的电线杆
+sky.never-calls.card: 另一半族人从不来电话。|总机给他们拉条线。
+sky.never-calls.start.1.plug: 您那一半族人从不来电话，说没有线路。我这就拉，得穿过大半颗星球，请占下来。
+sky.never-calls.win.1.plug: 接通了。对方说下周给您打。我说：您现在就在打。您听，又响了。
+
+sky.new-socket.name.1: 还没有号码
+sky.new-socket.name.2: 新插孔
+sky.new-socket.card: 这里的族人都躲着。|总机要给他们接上线。
+sky.new-socket.start.1.plug: 这里没电话，说这样挺好。不对。要加插孔，请多建光能板，每回合多产能量。
+sky.new-socket.win.1.plug: 接通了。对方问：谁给你的号码？我说：不客气。请稍等，对方还有话要说。
+
+sky.a-call-for-plug.name.1: 有电话找总机
+sky.a-call-for-plug.name.2: 请不要挂断
+sky.a-call-for-plug.card: 有人要给总机回电话。|办事员总是抢先接。
+sky.a-call-for-plug.start.1.plug: 有人要给我回电话，找我的。办事员总抢着接。请占下大半，让它响在我这儿。
+sky.a-call-for-plug.win.1.plug: 响了，是找我的。对方说打错了。我聊了一个钟头。还会再打的：号码我记下了。

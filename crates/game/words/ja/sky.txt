@@ -1,0 +1,334 @@
+# Names first needed here: Level 水平器, Needle レコード針, Bellows ふいご (俺, close), Cage 鳥かご, Plug 交換台. Kettle is close, うちの, わよ.
+# First words: Siren お知らせします。 Pilot 機長です。 Knight 止まれ。 Cage しっ。 All these but Kettle and Bellows say です and ます.
+sky.begin.1.ring: 最後の銀河の先にも空は続く。地図はない。そして家には、小さな願いがひとりにひとつ。
+sky.begin.2.hood: 小さな願いが一番やっかいなんだ。誰も断れない。まあ、きみは何だって断らないけど。
+
+sky.galaxy.your-attention: ご注目
+sky.galaxy.quiet-please: お静かに
+sky.galaxy.made-by-hand: 手づくり
+sky.galaxy.on-duty: 勤務中
+sky.galaxy.open-house: 大歓迎
+sky.galaxy.once-more: もう一度
+sky.galaxy.safe-and-sound: 無事が一番
+sky.galaxy.perfectly-calm: いたって冷静
+
+sky.sun.1: 緑柱石
+sky.sun.2: トパーズ
+sky.sun.3: ジルコン
+sky.sun.4: ヒスイ
+sky.sun.5: ルビー
+sky.sun.6: サファイア
+sky.sun.7: エメラルド
+sky.sun.8: ダイヤモンド
+sky.sun.9: トルコ石
+sky.sun.10: 紫水晶
+sky.sun.11: 黄水晶
+sky.sun.12: スピネル
+sky.sun.13: ペリドット
+sky.sun.14: トルマリン
+sky.sun.15: 孔雀石
+sky.sun.16: 藍銅鉱
+sky.sun.17: 赤鉄鉱
+sky.sun.18: 磁鉄鉱
+sky.sun.19: 石膏
+sky.sun.20: 黒鉛
+sky.sun.21: 滑石
+sky.sun.22: 長石
+sky.sun.23: かんらん石
+sky.sun.24: 蛍石
+sky.sun.25: 方解石
+sky.sun.26: 辰砂
+sky.sun.27: カオリン
+sky.sun.28: 苦灰石
+sky.sun.29: 斑岩
+sky.sun.30: 蛇紋岩
+sky.sun.31: 雪花石膏
+sky.sun.32: 石灰華
+
+sky.a-day-off.name.1: お休みの日
+sky.a-day-off.name.2: 質問なし
+sky.a-day-off.card: リングが見つけた星。|誰も話しかけてこない。
+sky.a-day-off.start.1.ring: 家ではみんなが話しかけ、返事がないと終わらない。ここの機械は無口だ。星の大半を取ろう。
+sky.a-day-off.win.1.ring: 星の大半を取った。誰もひと言も話しかけてこない。私も黙ろう。この一文を最後に。
+
+sky.said-yes.name.1: 書面にて
+sky.said-yes.name.2: 一番上の引き出し
+sky.said-yes.card: ずきんが勝手に「はい」と返事。|リングは控えを全部回収したい。
+sky.said-yes.start.1.ring: ずきんが係員に、あなたの「はい」を伝えた。何の話かは不明。控えを全基地から回収しよう。
+sky.said-yes.win.1.ring: 控えは全部戻った。どれも、ただ「はい」とだけある。これでは、うそとも言えない。
+
+sky.nothing-to-explain.name.1: リングは黙る
+sky.nothing-to-explain.name.2: 説明はなし
+sky.nothing-to-explain.card: 霧。リングにも先は見えない。|だから、何も言わない。
+sky.nothing-to-explain.start.1.ring: 霧だ。私にも、あなたと同じ分しか見えない。説明はできない。私も黙る。星の大半を取ろう。
+sky.nothing-to-explain.win.1.ring: 星ひとつ、ひと言も言わずに終えた。黙っていると、全部聞こえる。あなたが黙るわけだ。
+
+sky.mostly-mine.name.1: ずきんの星
+sky.mostly-mine.name.2: 小さなうそ
+sky.mostly-mine.card: ずきんは星を持っているそうだ。|この霧では、誰も確かめられない。
+sky.mostly-mine.start.1.hood: 星を持ってるって、うそついちゃった。ここの大半を取って。霧だから、残りは見えないよ。
+sky.mostly-mine.win.1.hood: 大半はぼくの星。残りは誰にも見えない。だから全部ぼくの星。霧って、そういうものだよ。
+
+sky.not-here.name.1: ずきんはいない
+sky.not-here.name.2: 最後のきのこ
+sky.not-here.card: ずきんが基地に隠れている。|昔の部隊が探しに来る。
+sky.not-here.start.1.hood: 昔の部隊がぼくを探してる。きのこの下を全部。終わるまで基地を守って。ぼくは中にいる。
+sky.not-here.win.1.hood: もう探すの、やめちゃった。早いなあ。もうちょっと探してくれてもいいのに。
+
+sky.pay-day.name.1: 給料日
+sky.pay-day.name.2: 領収書
+sky.pay-day.card: ずきんに採用されて、初の給料日。|出どころは、こちらの鉱石。
+sky.pay-day.start.1.hood: きみの給料日だよ。係員が手続きにうるさくてさ。毎ターン鉱石を多く出して。そこから払う。
+sky.pay-day.win.1.hood: 全額払ったよ。きみの鉱石が、ぼくの手を通った。それが給料。数えないで。信じてるから。
+
+sky.hose-rests.name.1: 霧の畑
+sky.hose-rests.name.2: しめった草地
+sky.hose-rests.card: 霧がこの星に水をやる。|機械は畑がほしい。
+sky.hose-rests.start.1.machine: 霧あり。この星、自分で水をやる。命令：大半を取り、畑にする。ホース、不要。
+sky.hose-rests.win.1.machine: 畑、植えた。水やりは霧。ホース、仕事なし。巻いて、しまう。備考：ホース、顔色よし。
+
+sky.lights-at-home.name.1: 日の当たる側
+sky.lights-at-home.name.2: 家への明かり
+sky.lights-at-home.card: 家の明かりが全部ついている。|機械は電力を送りたい。
+sky.lights-at-home.start.1.machine: 家の明かり、電力不足。日なたあり。兵士、立つのみ。命令：パネル多数、毎ターン電力多数。
+sky.lights-at-home.win.1.machine: 家の明かり、電力あり。余り、少々。命令：明かり、もうひとつ。扉の外。理由：帰りの足元。
+
+sky.only-to-look-at.name.1: 見るだけ
+sky.only-to-look-at.name.2: 花畑
+sky.only-to-look-at.card: 機械が花を植える。|刈り取らない。見るだけ。
+sky.only-to-look-at.start.1.machine: 新しい命令：花を植える。刈り取り、なし。理由：誰かが見るかもしれない。星の大半、花畑。
+sky.only-to-look-at.win.1.machine: 花、植えた。刈り取り、なし。用途、不明。それでも客、見に来る。命令：もっと植える。
+
+sky.waiting-room.name.1: 待合室
+sky.waiting-room.name.2: 長いベンチ
+sky.waiting-room.card: Krateronに待合室がない。|係員が、いい場所を見つけた。
+sky.waiting-room.start.1.officer: 待合室は待つ物より広いのが規則です。星の大半をお願いします。氷なら、長居もされません。
+sky.waiting-room.win.1.officer: 待合室が開きました。中でお待ちください。待つものが見つかりましたら、お呼びいたします。
+
+sky.out-of-numbers.name.1: 番号札切れ
+sky.out-of-numbers.name.2: 次の方どうぞ
+sky.out-of-numbers.card: 窓口の番号札が切れた。|鉱石を打ち抜いて作る。
+sky.out-of-numbers.start.1.ticket: 番号札切れです。材料の鉱石を毎ターン大量に願います。それまで「次の方」はございません。
+sky.out-of-numbers.win.1.ticket: 番号札が入りました。お客様は1番です。番号が呼ばれるまで、お待ちください。
+
+sky.open-sign.name.1: 営業中
+sky.open-sign.name.2: 消えた看板
+sky.open-sign.card: 看板には「営業中」とある。|四十年、消えたままだった。
+sky.open-sign.start.1.officer: 看板が四十年消えております。どなたも来ないわけです。毎ターン大量の電力をお願いします。
+sky.open-sign.win.1.officer: 看板がつき、すぐお客様が見えました。お待ちいただき、今もお待ちです。たいへん順調です。
+
+sky.out-of-earshot.name.1: 聞こえない所
+sky.out-of-earshot.name.2: 音楽室
+sky.out-of-earshot.card: 貴婦人がハープを練習する。|まだ誰にも聞かせたくない。
+sky.out-of-earshot.start.1.lady: ハープの練習は内緒ですの。ここは岩かげに耳ばかり。星の大半を取ってくださいな。
+sky.out-of-earshot.win.1.lady: 誰にも聞かれず、ひと晩弾きましたの。風も加わって、なかなかの腕前。本人には申しません。
+
+sky.they-wave.name.1: 手を振る機械
+sky.they-wave.name.2: 愛想のいい側
+sky.they-wave.card: ここの機械は手を振ってくる。|貴婦人も振り返すしかない。
+sky.they-wave.start.1.lady: 毎朝、機械が皆で手を振りますの。お返しが大変で。最後の基地まで、見送ってくださいな。
+sky.they-wave.win.1.lady: もう誰も手を振りません。今朝も窓辺に立ちましたけれど。習慣ですのよ。ただの習慣。
+
+sky.as-it-is.name.1: そのままで
+sky.as-it-is.name.2: 直す所なし
+sky.as-it-is.card: 貴婦人が眺めを見つけた。|どこも直したくないという。
+sky.as-it-is.start.1.lady: 黒い岩、熱の川。珍しく、直す所がありませんの。誰も触れぬよう、大半を取ってくださいな。
+sky.as-it-is.win.1.lady: 何も動いていません。一日眺めて、文句なし。落ち着きませんわ。念のため、また参ります。
+
+sky.a-walk.name.1: ちょっと散歩
+sky.a-walk.name.2: きのこの森
+sky.a-walk.card: 司令官が散歩をしたいという。|こちらの土地の中だけで。
+sky.a-walk.start.1.commander: きのこの森を歩きたいのですが、よその土地では侵略です。大半を取っていただけますか。
+sky.a-walk.win.1.commander: よい散歩でした。きのこごとに許可証を求められ、まるで攻撃でした。また持たずに参ります。
+
+sky.their-turn.name.1: あちらの番
+sky.their-turn.name.2: かくれ上手
+sky.their-turn.card: 一度も攻められたことがない。|司令官には、気持ちがわかる。
+sky.their-turn.start.1.commander: 隠れ上手で、攻められたことがない方々です。お察しします。最後の基地まで攻めてください。
+sky.their-turn.win.1.commander: 最後の基地まで落ちました。皆さん、たいへん誇らしげです。手帳の者を貸してあります。
+
+sky.stay-a-while.name.1: ごゆっくり
+sky.stay-a-while.name.2: 長い滞在
+sky.stay-a-while.card: 司令官に引き止められた。|でも、兵士たちは攻めてくる。
+sky.stay-a-while.start.1.commander: 攻めた方は、皆お帰りになります。基地を残して、しばらくご滞在を。兵が攻めるのは癖です。
+sky.stay-a-while.win.1.commander: いてくださいましたね。兵は攻め通しでしたのに。百年目に、お隣さんが。ぜひ夜襲まで。
+
+sky.as-in-the-book.name.1: 本のとおり
+sky.as-in-the-book.name.2: 誤植
+sky.as-in-the-book.card: ランタンの本では一色の砂丘。|本物は、もっと色が多い。
+sky.as-in-the-book.start.1.lamp: 本では、砂丘は一色です。本はインクなので、星のほうを直せませんか。大半で結構です。
+sky.as-in-the-book.win.1.lamp: ほぼ一色。本には「すべて」とあります。「ほぼ」と読みましょう。星にも歩み寄らないと。
+
+sky.one-more-chapter.name.1: あと一章
+sky.one-more-chapter.name.2: いい椅子
+sky.one-more-chapter.card: ランタンが基地で読書中。|残り一章。お静かに。
+sky.one-more-chapter.start.1.lamp: この基地は静かで、椅子もいい。残り一章。読み終わるまで、基地を残しておいてください。
+sky.one-more-chapter.win.1.lamp: 読み終えました。最後は城攻めの章でした。音まで聞こえるようで。名文です。
+
+sky.half-a-book.name.1: 本の半分
+sky.half-a-book.name.2: 弱い明かり
+sky.half-a-book.card: ランタンの明かりが弱った。|一ページおきに読んでいる。
+sky.half-a-book.start.1.lamp: 明かりが弱り、左のページしか読めません。右が面白いのかも。毎ターン電力を多めにどうか。
+sky.half-a-book.win.1.lamp: 両方読めます。右は別の話でした。半分しか読んでいなかった。残りは新しい。得しました。
+
+sky.rain-is-coming.name.1: 雨が来る
+sky.rain-is-coming.name.2: 乾いた砂丘
+sky.rain-is-coming.card: サイレンが雨を知らせる。|今回は、逃げずに見てほしい。
+sky.rain-is-coming.start.1.siren: お知らせします。雨が来ます。一年前からです。証人として、降るまで基地を残してください。
+sky.rain-is-coming.win.1.siren: お知らせします。雨が降りました。三滴。皆さまが証人です。繰り返します。当たりました。
+
+sky.they-stayed.name.1: 誰も逃げない
+sky.they-stayed.name.2: はっきり警告
+sky.they-stayed.card: サイレンが警告した。|誰も動かない。ひとりも。
+sky.they-stayed.start.1.siren: お知らせします。警告しても兵が動かず、騒音と同じです。全基地を退去させてください。
+sky.they-stayed.win.1.siren: お知らせします。全員、退去しました。聞こえていたのですね。戻って結構です。確認でした。
+
+sky.this-way.name.1: こちらへどうぞ
+sky.this-way.name.2: 霧笛
+sky.this-way.card: 霧。サイレンが呼ぶ。|みんな、声のほうへ歩く。
+sky.this-way.start.1.siren: お知らせします。霧では声が頼りです。大半を取ってください。お仲間は声で呼び寄せます。
+sky.this-way.win.1.siren: お知らせします。全員、着きました。この声だけを頼りに。近いうちに、また迷ってください。
+
+sky.somewhere-below.name.1: 下のどこか
+sky.somewhere-below.name.2: 明かりをどうぞ
+sky.somewhere-below.card: パイロットが霧の上を回る。|明るい所に降りるという。
+sky.somewhere-below.start.1.pilot: 機長です。Krateron上空、定刻、霧です。明るい所に降ります。大半をお願いします。
+sky.somewhere-below.win.1.pilot: 機長です。予定どおり着陸です。Krateronではないとか。氷はあります。十分です。
+
+sky.ballast.name.1: 早すぎる
+sky.ballast.name.2: 強い風
+sky.ballast.card: パイロットの機体は軽すぎる。|いつも早く着いてしまう。
+sky.ballast.start.1.pilot: 機長です。この風で、毎回早く着きます。軽すぎるのです。重しに、毎ターン鉱石を大量に。
+sky.ballast.win.1.pilot: 機長です。今度は重くて離陸できません。つまり、定刻です。もう着いております。
+
+sky.last-call.name.1: 最終のご案内
+sky.last-call.name.2: 搭乗受付中
+sky.last-call.card: パイロットには乗客がいる。|まだ誰も乗っていない。
+sky.last-call.start.1.pilot: 機長です。全員、切符をお持ちですが、どなたも乗りません。最後の基地まで、お迎えを。
+sky.last-call.win.1.pilot: 機長です。満席です。行き先を聞かれました。「あちら」と答えました。定刻に出ます。
+
+sky.after-you.name.1: お先にどうぞ
+sky.after-you.name.2: 細い道
+sky.after-you.card: 騎士が道で誰かと出会った。|どちらも譲らない。
+sky.after-you.start.1.knight: 止まれ。道で出会い、互いに譲らぬと誓いました。土地の主なら譲れます。大半を頼みます。
+sky.after-you.win.1.knight: 土地の主として、道を譲りました。相手も譲りました。今はどちらも、道の脇に立っています。
+
+sky.the-rematch.name.1: 再試合
+sky.the-rematch.name.2: 名誉の借り
+sky.the-rematch.card: 騎士には再試合の約束がある。|相手は、ほぼ確かだという。
+sky.the-rematch.start.1.knight: 止まれ。兵士に再試合を約束しました。相手は、ほぼ確か。失礼のないよう、全基地の全員と。
+sky.the-rematch.win.1.knight: 全員と再試合をしました。頼んだ覚えは、誰にもないそうです。間に合った。頼まれる前に。
+
+sky.on-one-knee.name.1: 片ひざをつく
+sky.on-one-knee.name.2: ひざまずく所
+sky.on-one-knee.card: 騎士がひざまずきたいという。|ふさわしい場所が要る。
+sky.on-one-knee.start.1.knight: 止まれ。あなたの前にひざまずきたい。主の土地でしかできません。大半をお取りください。
+sky.on-one-knee.win.1.knight: 氷でひざをつき、だいぶ滑りました。あなたは、ほぼ確かに後ろでした。心はこめ続けました。
+
+sky.the-long-table.name.1: 長い食卓
+sky.the-long-table.name.2: 白いクロス
+sky.the-long-table.card: やかんが食卓を用意した。|星の大半が要る長さだ。
+sky.the-long-table.start.1.kettle: うちは十一席なのに、もっと座るのよ。布みたいに白い星ね。もう並べたわ。大半がいるの。
+sky.the-long-table.win.1.kettle: 全員座れたわ。でも、塩に手が届かない。お座り、取ってあげる。遠いのよ。待つ間に食べて。
+
+sky.the-big-pot.name.1: 大きな鍋
+sky.the-big-pot.name.2: 料理人なし
+sky.the-big-pot.card: 育てるのに、誰も料理しない。|やかんが作る。
+sky.the-big-pot.start.1.kettle: 機械は育てるだけで、料理しないの。こんろに電力を、毎ターンたっぷり。パネルを建てて。
+sky.the-big-pot.win.1.kettle: 沸いたわ。機械は食べないの。鍋を囲んで、水をやってる。つまり「もう少し」ね。
+
+sky.she-sits.name.1: やかん、座る
+sky.she-sits.name.2: 自分の椅子
+sky.she-sits.card: やかんが座って食べる。|鍋は、ほかの誰かがまぜる。
+sky.she-sits.start.1.kettle: いつも立ってばかりなの。今日は座るわ。お椀が空くまで基地を守って。ゆっくり食べるの。
+sky.she-sits.win.1.kettle: 座って丸々一杯。薄くて、ぬるくて、最高のスープだったわ。さあ、みんな立って。作るわよ。
+
+sky.one-bed-short.name.1: 足りないベッド
+sky.one-bed-short.name.2: 平らな岩
+sky.one-bed-short.card: 家のベッドがひとつ足りない。|水平器が平らな場所を探す。
+sky.one-bed-short.start.1.level: こんにちは。ベッドが1台足りません。一番水平な所に置きます。探すので、大半が必要です。
+sky.one-bed-short.win.1.level: 一番水平な場所です。ベッドに寝て確かめました。水平です。眠りました。予定外です。
+
+sky.the-bubble.name.1: 重い側
+sky.the-bubble.name.2: 傾いた家
+sky.the-bubble.card: 家が傾いている。|水平器の泡も傾いている。
+sky.the-bubble.start.1.level: こんにちは。皆が片側に座り、家も泡も傾きます。反対の重しに、鉱石を毎ターン大量に。
+sky.the-bubble.win.1.level: 泡は真ん中です。少々お待ちを。皆が見に集まりました。今度は反対に傾いています。
+
+sky.no-remainder.name.1: 余りなし
+sky.no-remainder.name.2: 割り切れる星
+sky.no-remainder.card: 水平器は割り切れる星がいい。|持ち主ひとり、余りなし。
+sky.no-remainder.start.1.level: こんにちは。星は分けると余ります。1で割れば余りません。最後の基地まで、お願いします。
+sky.no-remainder.win.1.level: 持ち主1、余り0。少々お待ちを。戻りたいそうです。また余ります。はい、と答えました。
+
+sky.until-morning.name.1: 朝まで
+sky.until-morning.name.2: 静かな足音
+sky.until-morning.card: レコード針が夜を録音する。|基地が落ちると、針が飛ぶ。
+sky.until-morning.start.1.needle: 録音します。黒い岩の夜、テイク1。お静かに。基地が落ちると針が飛び、最初からです。
+sky.until-morning.win.1.needle: いいですね。夜が全部録れました。朝まで誰かの忍び足が。やわらかい音です。残します。
+
+sky.the-chord.name.1: 長い音ひとつ
+sky.the-chord.name.2: うたう氷
+sky.the-chord.card: パネルが並ぶと和音になる。|レコード針は、それを録りたい。
+sky.the-chord.start.1.needle: お静かに。パネル1枚の音は細い。氷に並べば和音です。録音に、毎ターン電力をたっぷり。
+sky.the-chord.win.1.needle: ほら。星がまるごと、ひとつの音に。少し低い。このままがいいです。
+
+sky.silence-on-sand.name.1: 砂の沈黙
+sky.silence-on-sand.name.2: 静かな砂丘
+sky.silence-on-sand.card: 氷の上の沈黙は、もう録った。|レコード針は砂でも録りたい。
+sky.silence-on-sand.start.1.needle: 氷で録ったあなたの沈黙は最高です。次は砂で。ほかの声が入るので、大半をお願いします。
+sky.silence-on-sand.win.1.needle: テイク1。いいですね。砂の沈黙は少し温かい。思ったとおり。違いは誰にもわかりません。
+
+sky.the-railing.name.1: 手すり
+sky.the-railing.name.2: 足元注意
+sky.the-railing.card: どこも氷で、みんな滑る。|ふいごが長い手すりを作った。
+sky.the-railing.start.1.bellows: 家用に手すりを作ったら、長すぎた。星の大半を囲める。その分を取ってくれ。付けてやる。
+sky.the-railing.win.1.bellows: 付いたぞ。これで誰も星から落ちない。笑うな。落ちないって、誰か確かめたのか。
+
+sky.six-hooks.name.1: 六つのフック
+sky.six-hooks.name.2: 熱い岩
+sky.six-hooks.card: フックは六つ、コートは山ほど。|ふいごがもっと打つ。
+sky.six-hooks.start.1.bellows: フックは六つ、コートは床だ。ここの熱い岩なら打てる。毎ターン鉱石をたっぷり頼む。
+sky.six-hooks.win.1.bellows: 全員分できた。ひとつで金床を支える。試した。壁が落ちた。フックは無事。安全だ。
+
+sky.weighs-nothing.name.1: 羽の軽さ
+sky.weighs-nothing.name.2: 空高く
+sky.weighs-nothing.card: ふいごは重い物ばかり作った。|今度は軽い物を作りたい。
+sky.weighs-nothing.start.1.bellows: 今度は重さのない物を作る。炉をうんと熱くするから、毎ターン電力をたっぷり頼む。
+sky.weighs-nothing.win.1.bellows: 重さはなかった。すぐ風に持っていかれた。つまり成功だ。下に誰もいなかった。安全だ。
+
+sky.still-water.name.1: 静かな水面
+sky.still-water.name.2: 誰も見ない
+sky.still-water.card: 鳥かごの鳥は水がお気に入り。|ほかの者は見てはいけない。
+sky.still-water.start.1.cage: しっ。鳥は水に映る自分が好きです。ほかの目は困ります。大半を取って、皆さま、よそ見を。
+sky.still-water.win.1.cage: 一時間、水を見ていました。くるりと二度回る音。それから歌いました。気に入ったようです。
+
+sky.it-sleeps.name.1: 上を見ないで
+sky.it-sleeps.name.2: 温かい屋根
+sky.it-sleeps.card: 鳥が基地の屋根で寝ている。|鳥かごは、見上げるなと言う。
+sky.it-sleeps.start.1.cage: しっ。鳥が基地の屋根で寝ています。起きるまで、基地を残してください。上は見ずに。
+sky.it-sleeps.win.1.cage: よく寝て、飛んでいきました。皆、あなたを見ていたので。よく平気ですね。鳥には無理です。
+
+sky.small-bell.name.1: 小さな鈴
+sky.small-bell.name.2: 耳だけで
+sky.small-bell.card: 鳥かごは、鳥を見てはいけない。|扉に鈴をつけたい。
+sky.small-bell.start.1.cage: しっ。鳥の帰りを、音で知りたいのです。扉に鈴を。何度も試すので、毎ターン鉱石を多めに。
+sky.small-bell.win.1.cage: 夜、鈴が鳴りました。一度だけ。見ませんでした。音がこんなにうれしいとは。
+
+sky.never-calls.name.1: 長い電話線
+sky.never-calls.name.2: 風の中の電柱
+sky.never-calls.card: もう半分の仲間は電話しない。|交換台が線を引く。
+sky.never-calls.start.1.plug: お仲間の半分が電話してきません。線がないそうです。今引きますので、大半をお願いします。
+sky.never-calls.win.1.plug: つながりました。来週かけるとのこと。もうかかっています、と申しました。鳴っています。
+
+sky.new-socket.name.1: 番号はまだ
+sky.new-socket.name.2: 新しい差込口
+sky.new-socket.card: ここの者たちは隠れている。|交換台は、つなぎたい。
+sky.new-socket.start.1.plug: 電話はいらないとのこと。いけません。差込口を増やします。パネルで毎ターン大量の電力を。
+sky.new-socket.win.1.plug: つながりました。「なぜこの番号を」と。「いえいえ」とお答えしました。まだお話し中です。
+
+sky.a-call-for-plug.name.1: 交換台に電話
+sky.a-call-for-plug.name.2: 少々お待ちを
+sky.a-call-for-plug.card: 誰かが交換台にかけ直すという。|でも、係員が先に出てしまう。
+sky.a-call-for-plug.start.1.plug: 誰かがかけ直してくれます。私にです。係員が先に出てしまうので、大半を取ってください。
+sky.a-call-for-plug.win.1.plug: 鳴りました、私に。番号違いで、一時間お話ししました。次もあります。番号は控えました。
