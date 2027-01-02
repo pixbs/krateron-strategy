@@ -79,7 +79,7 @@ impl Sound {
 
     /// All notes of all voices.
     pub fn voices() -> impl Iterator<Item = Self> {
-        VOICES.into_iter().flat_map(|(who, _, notes)| (0..notes).map(move |note| Self::Voice(who, note)))
+        VOICES.iter().flat_map(|&(who, _, notes)| (0..notes).map(move |note| Self::Voice(who, note)))
     }
 
     /// The name of its file, without the ending.
