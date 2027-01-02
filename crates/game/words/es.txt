@@ -740,6 +740,7 @@ logbook.knight.1: He jurado proteger esto. Estoy casi seguro de qué es.
 logbook.kettle.1: Primero, a la mesa. Quien diga que no, plato pequeño.
 logbook.level.1: Un visitante. Un momento, vuelvo a contar.
 logbook.needle.1: Silencio, por favor. Se oye hasta cómo parpadea.
+logbook.needle.2: Toma dos. Se oye hasta cómo piensa. Precioso.
 logbook.bellows.1: Pesas demasiado poco. Eso tiene arreglo.
 logbook.cage.1: Más bajo, por favor. El pájaro solo ha salido un momento.
 logbook.plug.1: Le paso la llamada. Dicen que es para usted.

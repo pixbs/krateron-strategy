@@ -656,6 +656,7 @@ logbook.knight.1: 我发过誓要守护它。它是什么，我几乎可以肯�
 logbook.kettle.1: 先坐下。谁说不要，就给小碟子。
 logbook.level.1: 访客一位。请稍等，我再数一遍。
 logbook.needle.1: 请轻声。我听得见您眨眼。
+logbook.needle.2: 录音，第二条。我听得见您思考。真好听。
 logbook.bellows.1: 你太轻了。这个有办法。
 logbook.cage.1: 请小声。鸟只是出去一会儿。
 logbook.plug.1: 已为您接通。对方说是找您的。

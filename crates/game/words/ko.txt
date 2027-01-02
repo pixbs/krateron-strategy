@@ -672,6 +672,7 @@ logbook.knight.1: 이것을 지키기로 맹세했습니다. 이것이 무엇인
 logbook.kettle.1: 일단 앉아. 싫다는 사람은 작은 접시야.
 logbook.level.1: 손님 한 분. 잠시만요, 다시 세겠습니다.
 logbook.needle.1: 조용히 해 주십시오. 눈 깜박이는 소리가 들립니다.
+logbook.needle.2: 테이크 2. 생각하시는 소리가 들립니다. 좋네요.
 logbook.bellows.1: 너무 가벼워. 그건 고칠 수 있지.
 logbook.cage.1: 부디 조용히. 새는 잠깐 나갔을 뿐입니다.
 logbook.plug.1: 연결되었습니다. 손님을 찾는 전화랍니다.
