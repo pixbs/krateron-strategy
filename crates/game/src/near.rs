@@ -106,9 +106,9 @@ impl Near {
                 return true;
             }
             Input::Move { id, .. } | Input::Release { id, .. } | Input::Cancel { id } => is_known(&id),
-            Input::Wheel { .. } | Input::Key(Key::Left | Key::Right | Key::Up | Key::Down | Key::Whole) => {
-                true
-            }
+            Input::Wheel { .. }
+            | Input::Slide { .. }
+            | Input::Key(Key::Left | Key::Right | Key::Up | Key::Down | Key::Whole) => true,
             _ => false,
         };
         if let Input::Release { id, .. } | Input::Cancel { id } = input {
@@ -368,6 +368,46 @@ mod tests {
             twist.twist(AT, [100., 0.], [100., 1.5]);
             let view = twist.view();
             assert!(view.zoom < 0.1 && view.roll.abs() > 45., "{scene}, a twist: {view:?}");
+        }
+    }
+
+    #[test]
+    fn a_trackpad_turns_the_planet_and_a_wheel_zooms() {
+        for scene in ALL {
+            let mut hand = Hand::of(scene);
+            let before = hand.view();
+            let middle = |hand: &mut Hand, [right, down]: [i32; 2]| {
+                let stage = hand.place.stands().unwrap();
+                let [x, y, _] = stage.circle().unwrap().map(|at| at as i32);
+                stage.ground((x + right, y + down)).unwrap()
+            };
+            let held = middle(&mut hand, [0, 0]);
+            for _ in 0..10 {
+                hand.place.input(&mut hand.shared, Input::Slide { right: 3., down: 4.5 });
+                hand.wait(0.04);
+            }
+            let view = hand.view();
+            // The ground in the middle goes along: 30 and 45 points, a pixel has one and a half.
+            let off = (middle(&mut hand, [20, 30]) - held).length();
+            assert!(view.zoom == before.zoom && off < 5., "{scene}: {off}, {view:?}");
+            hand.place.input(&mut hand.shared, Input::Wheel { x: AT[0], y: AT[1], notches: 3. });
+            assert!(hand.view().zoom > before.zoom + 0.4, "{scene}");
+        }
+    }
+
+    #[test]
+    fn until_the_first_touch_it_turns_by_itself() {
+        for scene in &ALL[1..] {
+            let mut hand = Hand::of(scene);
+            // The finger that led here lifts, and a phone is turned.
+            hand.place.input(&mut hand.shared, Input::Release { id: 1, x: 390., y: 1400. });
+            hand.place.input(&mut hand.shared, Input::Screen(PHONE));
+            let before = hand.view().lon;
+            assert!((hand.view().lon - before).abs() > 1., "{scene}");
+            hand.press(1, AT);
+            hand.lift(1, AT);
+            let touched = hand.view();
+            assert_eq!(hand.view(), touched, "{scene}");
         }
     }
 
