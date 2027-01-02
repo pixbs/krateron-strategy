@@ -46,7 +46,7 @@ const LADDER: [(u32, u32, u32); 10] = [
     (5, 1, 3),
     (6, 2, 2),
     (6, 1, 3),
-    (5, 2, 3),
+    (5, 3, 2),
     (6, 3, 2),
 ];
 /// Galaxies of the open sky with maps of their own, the maps that are tried for a planet at most, and the matches of a
