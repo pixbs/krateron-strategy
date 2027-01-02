@@ -106,7 +106,7 @@ hard par 4
 level 77
 after 75
 coins 2
-par 10
+par 8
 say start knight glad
 say start hood surprised
 say start knight glad
@@ -145,10 +145,9 @@ panels 17
 red rank1 10 13
 red rank2 9
 blue rank1 20 23
-when round 6 clear 3
+when round 5 clear 3
 hard rival blue short hostility 50
-hard red rank2 9 11
-hard when round 7 clear 3
+hard when round 6 clear 3
 hard par 10
 
 level 78
