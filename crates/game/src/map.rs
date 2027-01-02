@@ -1713,8 +1713,10 @@ impl Map {
         let paint = Paint { ink: Some(ink), ..Paint::default() };
         sign.draw(picture, x - sign.width / 2, y - sign.height / 2 + 1, paint);
         if self.asks == Some(true) {
-            plate::cut(picture, [x - 15, y - 14, 9, 9], Tone::Night, 2);
-            plate::cut(picture, [x - 13, y - 12, 5, 5], Tone::Snow, 1);
+            // On the night, away from the words.
+            let x = if x < picture.width as i32 / 2 { x - 15 } else { x + 6 };
+            plate::cut(picture, [x, y - 14, 9, 9], Tone::Night, 2);
+            plate::cut(picture, [x + 2, y - 12, 5, 5], Tone::Snow, 1);
         }
     }
 
