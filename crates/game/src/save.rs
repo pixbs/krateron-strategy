@@ -1146,7 +1146,10 @@ mod tests {
             gifts.extend(win.gives);
         }
         let all = planets().iter().filter(|planet| planet.gives.is_some()).count();
-        assert_eq!((gifts.len(), save.coins()), (all, planets().iter().map(|planet| planet.coins).sum()));
+        assert_eq!(
+            (gifts.len(), save.coins()),
+            (all, planets().iter().map(|planet| planet.coins).sum::<u32>())
+        );
         save.opened.sort_unstable();
         let mut all: Vec<u32> = planets()[1..].iter().map(|planet| planet.id).collect();
         all.sort_unstable();
@@ -1159,7 +1162,7 @@ mod tests {
             }
         }
         let read = Save::read(&save.to_string(), &[]);
-        assert_eq!(read.coins(), planets().iter().map(|planet| planet.coins + 1).sum());
+        assert_eq!(read.coins(), planets().iter().map(|planet| planet.coins + 1).sum::<u32>());
         for planet in planets() {
             assert_eq!((read.best[&planet.id], read.hard[&planet.id]), (97, 100));
             assert_eq!(read.stands(planet).lost[0], 0, "as the best match left it");
