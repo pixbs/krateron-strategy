@@ -6,7 +6,7 @@ use rules::{
     beside, forecast, learnable, neighbours, price, reach, realm, skill_price,
 };
 
-use crate::value::{self, EVEN, ORE, TILE, closes, threats, value};
+use crate::value::{self, ENERGY, EVEN, ORE, TILE, closes, threats, value};
 
 /// A rival's unit of rank 2 or 3 so near to own land asks for an answer. At 3 tiles the answer came too late:
 /// 4 ore are four turns, and it walks a tile a turn.
@@ -77,7 +77,37 @@ fn worth(state: &State, rival: Rival, base: TileId, skill: Skill) -> i64 {
     let mut next = state.clone();
     next.learnt[side as usize].push(skill);
     let value = |state| value(state, side, rival.hostility);
-    opens(state, rival, base, skill) + value(&next) - value(state) - i64::from(price) * ORE * EVEN
+    let own = opens(state, rival, base, skill) + value(&next) - value(state) - i64::from(price) * ORE * EVEN;
+    // In the three new chains the first is mostly the way to the next ones.
+    let (chain, place) = skill.place();
+    let after = Skill::CHAINS[chain]
+        .get(place + 1)
+        .filter(|after| !Skill::FIRST.contains(&skill) && learnable(state, side).contains(after));
+    own + after.map_or(0, |after| worth(&next, rival, base, *after).max(0))
+}
+
+/// Energy that nobody needs for ore. None while more of it goes than comes, or where a unit would go dark for it.
+pub(crate) fn barter(state: &State, rival: Rival, base: TileId, now: i64) -> Option<i64> {
+    let (next, _) = apply(state, Command::Barter(base)).expect("the command is legal");
+    let energy = |state: &State| state.stores.get(&base).map_or(0, |store| store.energy);
+    if energy(&forecast(state).state) < energy(state) || lacks(&next) {
+        return None;
+    }
+    let spent = i64::from(energy(state) - energy(&next)) * ENERGY;
+    Some(value(&next, state.side, rival.hostility) - now + spent * EVEN)
+}
+
+/// Who knows Call-up buys as many units as before, only for less: what the last one would have cost more is taken
+/// from the store here.
+pub(crate) fn spare(state: &State, command: Command, next: &mut State) {
+    let (Command::Unit(at) | Command::Beyond { base: at, .. }) = command else { return };
+    if !state.learnt[state.side as usize].contains(&Skill::Callup) {
+        return;
+    }
+    let Some(realm) = realm(state, at) else { return };
+    let units = realm.tiles.iter().filter(|at| state.tiles[**at].unit.is_some()).count() as i32;
+    let store = realm.base.and_then(|base| next.stores.get_mut(&base));
+    store.into_iter().for_each(|store| store.ore -= (1 + units - CALLUP).max(0));
 }
 
 /// The best move of a unit that gets its move back, less the energy for it. A walk inside own land is not
@@ -148,13 +178,7 @@ fn opens(state: &State, rival: Rival, base: TileId, skill: Skill) -> i64 {
                 let over = reach(&free, from).into_iter().filter(move |to| !walks.contains(to));
                 over.map(move |to| Command::Move { from, to })
             };
-            match skill {
-                // Who stands far behind is nearer to the front, and each one can do it.
-                Skill::Walk | Skill::Gate => {
-                    units(true).map(|from| best(&free, rival, new(from), now)).sum()
-                }
-                _ => best(&free, rival, units(true).flat_map(new), now),
-            }
+            best(&free, rival, units(true).flat_map(new), now)
         }
         Skill::Again => {
             free = state.clone();

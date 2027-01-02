@@ -110,8 +110,10 @@ pub fn scores(state: &State, rival: Rival) -> Vec<(Command, i64)> {
                 Command::Learn(base, skill) => skill::learn(state, rival, base, skill)?,
                 Command::Again(at) => skill::again(state, rival, at, now),
                 Command::Tower(at) | Command::High(at) => tower(state, rival, command, at, &threats, now)?,
+                Command::Barter(base) => skill::barter(state, rival, base, now)?,
                 _ => {
-                    let (next, _) = apply(state, command).expect("the command is legal");
+                    let (mut next, _) = apply(state, command).expect("the command is legal");
+                    skill::spare(state, command, &mut next);
                     value(&next, state.side, rival.hostility) - now
                 }
             };
