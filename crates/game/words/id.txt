@@ -74,6 +74,7 @@ key.small: Kecil
 key.middle: Sedang
 key.large: Besar
 key.land: Lahan {percent}%
+key.hold-out: Bertahan
 key.ground: Medan
 key.colours: Warna
 seat.sharp: Tangguh {sharp}
@@ -561,6 +562,75 @@ guide.bases: Unit pangkat 2 bisa merebut markas. Lahan tanpa markas mendirikan y
 guide.towers: Menara menjaga petaknya dan petakmu di sebelahnya: unit pangkat 1 dan 2 tak bisa masuk. Menara tinggi menahan semua, 3 energi per giliran. Energi habis, tak ada yang ditahan.
 guide.win: Kuasai lahan sampai garis, biasanya 3 giliran, atau habisi semua markas lawan: lalu menang atau main terus. Kamu kalah kalau lawan lebih dulu melakukannya, atau markasmu habis. Kalau semua buntu, kamu kalah.
 guide.hold-out: Kadang markasmu harus bertahan sampai giliran terakhir selesai. Bilah di sekeliling planet menunjukkan giliran yang lewat. Giliran berikutnya, unit lawan muncul di petak bertanda, kecuali petak itu terisi.
+
+# FAVOURS
+# A favour is a "permintaan". Kettle and Bellows say "kamu" and "-ku".
+# Lamp, Siren, Pilot, Knight, Level, Needle, Cage and Plug say "saya" and "Anda", and win with "menanglah".
+key.favours: Permintaan
+key.other-favour: Ganti
+said.favour-done: satu sudah selesai
+end.favour: Permintaan dari {who}
+end.favours: {favours} permintaan
+favour.cut-off: Dengan sekali jalan, putuskan dua unit lawan dari markasnya. Hemat dua pertarungan.
+favour.cut-off.thanks: Satu petak cukup. Tak ada yang harus bertarung.
+favour.base-first: Rebut satu markas sebelum merebut satu unit pun. Jangan sampai ketahuan.
+favour.base-first.thanks: Masuk, lalu keluar. Aku sendiri hampir tak melihatnya.
+favour.six-drills: Perintah: bangun bor. Ulangi sampai ada enam bor.
+favour.six-drills.thanks: Enam bor ditemukan. Gudang penuh. Buang.
+favour.lose-base: Biarkan satu markasmu direbut, tapi tetap menang. Markas curian ramai pengunjung.
+favour.lose-base.thanks: Dicuri itu kata yang berat. Bilang saja kamu meleng sebentar.
+favour.build-nothing: Pertanyaan 12. Bisakah Anda menang tanpa membangun apa pun? Dari dulu saya ingin mencobanya.
+favour.build-nothing.thanks: Benar, tidak ada yang dibangun. Padahal kami sudah seratus tahun membangun.
+favour.three-bases: Mohon rebut tiga markas dalam satu laga. Kami perlu tiga cap.
+favour.three-bases.thanks: Tiga cap, bagus sekali. Formulirnya kami baca empat puluh tahun lagi.
+favour.one-hunter: Tugas untuk satu unit: rebut tiga unit lawan. Alasan: gulma.
+favour.one-hunter.thanks: Gulma dicabut: tiga. Pekerja: satu. Bagus.
+favour.sweep-land: Menanglah tanpa satu karang pun di lahan Anda. Kami suka pemandangan yang bersih.
+favour.sweep-land.thanks: Tidak ada satu karang pun. Hampir enak dipandang.
+favour.two-units: Menang tanpa pernah punya lebih dari dua unit. Tiap unit perlu makan.
+favour.two-units.thanks: Dua sudah cukup. Jangan bilang ke yang lain.
+favour.three-taken: Pertanyaan 30. Bisakah Anda merebut tiga unit atau gedung lawan dalam satu giliran?
+favour.three-taken.thanks: Tiga dalam satu giliran. Buku catatan kami jadi penuh.
+favour.play-on: Capai tujuan. Jangan menang. Lanjutkan dua giliran lagi. Alasan: tidak ada jawaban.
+favour.play-on.thanks: Jawaban ditemukan. Sudah cukup sejak dua giliran lalu. Bagus.
+favour.no-tower: Menang tanpa menara. Aku mau lihat, bisa atau tidak.
+favour.no-tower.thanks: Ternyata bisa. Dari dulu aku sudah bilang. Jangan tanya siapa-siapa.
+favour.rank-three: Naikkan satu unit ke pangkat 3. Kata buku saya, mereka besar sekali.
+favour.rank-three.thanks: Sudah lewat, ya? Saya terlambat menengok. Tidak apa-apa.
+favour.spare-one: Dua lawan: menanglah tanpa pernah masuk lahan salah satunya. Saya bersumpah damai dengannya.
+favour.spare-one.thanks: Damai terjaga. Dengan yang mana, saya hampir yakin.
+favour.ten-fed: Kumpulkan sepuluh unit sekaligus, jangan ada yang padam. Tak ada yang pulang lapar.
+favour.ten-fed.thanks: Sepuluh, semuanya kenyang. Masih kurus-kurus. Ayo duduk.
+favour.stay-put: Perhatian. Menanglah, tapi satu unit harus tetap di petaknya dari awal sampai akhir.
+favour.stay-put.thanks: Sudah saya suruh pergi, dua kali. Ia tetap di situ. Bagus sekali.
+favour.second-base: Ini pilot Anda. Pemberhentian berikutnya: seberang air. Dirikan markas kedua di sana.
+favour.second-base.thanks: Markas kedua. Sekarang saya menuju keduanya, tepat di jalur.
+favour.equal-build: Menanglah dengan panel sebanyak bor, masing-masing minimal dua. Itu baru rata.
+favour.equal-build.thanks: Panel dan bor, satu banding satu. Akhirnya rata juga.
+favour.take-none: Menang tanpa merebut satu unit lawan pun. Jangan sampai mereka kenapa-kenapa.
+favour.take-none.thanks: Tak ada yang tergores. Itu baru kerja yang aman.
+favour.again-twice: Gunakan Jalan lagi dua kali dalam satu giliran. Langkah yang bagus boleh diputar ulang.
+favour.again-twice.thanks: Dua kali dalam satu giliran. Indah. Rekaman kedua saya simpan.
+favour.late-attack: Sst. Menanglah, tapi jangan masuk lahan lawan sebelum giliran 8. Burungnya tidur.
+favour.late-attack.thanks: Tidak ada yang bangun. Tidak ada yang bertanya. Terima kasih. Sst.
+favour.two-lines: Dalam satu giliran, rebut masing-masing satu unit dari dua lawan. Keduanya saya sambungkan.
+favour.two-lines.thanks: Anda tersambung ke keduanya sekaligus. Kata mereka: salah sambung.
+favour.high-tower: Bangun satu menara tinggi. Buku saya menyebutnya mercusuar.
+favour.high-tower.thanks: Oh, itu rupanya. Di buku lebih besar.
+favour.spare-spires: Perhatian. Menanglah tanpa membersihkan satu karang pun. Mereka sangat berani.
+favour.spare-spires.thanks: Perhatian, karang. Anda semua aman. Sudah saya hitung. Dua kali.
+favour.three-quarters: Menanglah dengan menguasai tiga perempat lahan. Saya suka landasan panjang.
+favour.three-quarters.thanks: Tempatnya luas. Semuanya saya pakai. Sengaja.
+favour.spare-buildings: Menanglah tanpa memasuki panel atau bor lawan. Ksatria tidak mengusik dapur.
+favour.spare-buildings.thanks: Makan malam mereka tetap hangat. Begitulah cara menang. Saya kira.
+favour.three-rivals: Menangkan laga dengan tiga lawan. Mejanya sudah kutata untuk empat orang.
+favour.three-rivals.thanks: Empat orang satu meja. Tiga pulang duluan. Berarti lebih banyak untukmu.
+favour.exact-tiles: Menanglah dengan petak tepat sebanyak yang diminta tujuan. Jangan lebih satu pun.
+favour.exact-tiles.thanks: Sebentar. Saya hitung lagi. Tidak lebih satu pun. Terima kasih.
+favour.idle-turn: Menanglah, tapi lewati satu giliran tanpa melakukan apa pun. Saya merekam heningnya.
+favour.idle-turn.thanks: Indah. Satu giliran penuh tanpa apa-apa. Rekaman terbaik saya.
+favour.all-raised: Menang dengan dua unit atau lebih, tanpa unit pangkat 1. Pangkat 1 terlalu ringan.
+favour.all-raised.thanks: Berat, semuanya. Kutimbang satu-satu. Aman.
 
 # THE LOGBOOK: three rows at most.
 logbook.title: Jurnal

@@ -94,6 +94,7 @@ key.small: Petite
 key.middle: Moyenne
 key.large: Grande
 key.land: But {percent} %
+key.hold-out: Tenir bon
 key.ground: Sol
 key.colours: Couleurs
 seat.sharp: Ruse {sharp}
@@ -646,6 +647,75 @@ guide.bases: Un rang 2 peut prendre une base. Un territoire qui a perdu la sienn
 guide.towers: Un bastion garde sa case et tes cases voisines : les rangs 1 et 2 n’entrent pas. Un haut bastion arrête tout, pour 3 d’énergie par tour. Sans énergie, il n’arrête personne.
 guide.win: Tiens du terrain jusqu’au trait, le plus souvent 3 tours, ou ne laisse aucune base aux rivaux : gagne, ou joue encore. Tu perds si un rival y arrive, ou s’il ne te reste aucune base. Si plus personne n’avance, tu perds.
 guide.hold-out: Parfois, il suffit de tenir une base jusqu’à la fin du dernier tour. La barre autour de la planète montre combien de tours sont passés. Si une case marquée est vide, une unité rivale y arrive au prochain tour.
+
+# FAVOURS. `Petits services`, as `Services` alone is what Apple and Google have.
+key.favours: Petits services
+key.other-favour: Un autre
+said.favour-done: un est rendu
+end.favour: Service rendu : {who}
+end.favours favours=one: {favours} service rendu
+end.favours: {favours} services rendus
+
+favour.cut-off: Prends une case qui isole deux unités rivales de leur base. Ça évite deux combats.
+favour.cut-off.thanks: Une case a suffi. Personne n’a eu à se battre.
+favour.base-first: Prends une base avant de prendre une unité. Personne ne doit rien voir.
+favour.base-first.thanks: Ni vu ni connu. Même moi, j’ai failli ne rien voir.
+favour.six-drills: Ordre : construire foreuse. Répéter jusqu’à avoir six foreuses.
+favour.six-drills.thanks: Six foreuses trouvées. Réserve pleine. Jeter.
+favour.lose-base: Perds une base, et gagne quand même. Une base volée, on vient la voir.
+favour.lose-base.thanks: Volée, c’est un grand mot. Dis que tu as regardé ailleurs.
+favour.build-nothing: Question 12. Pouvez-vous gagner sans construire un seul édifice ? J’en ai toujours rêvé.
+favour.build-nothing.thanks: Pas un seul édifice. Et nous, nous construisons depuis cent ans.
+favour.three-bases: Veuillez prendre trois bases dans la même partie. Il nous faut trois tampons.
+favour.three-bases.thanks: Trois tampons, c’est parfait. Nous lirons le formulaire dans quarante ans.
+favour.one-hunter: Tâche pour une seule unité : prendre trois unités. Motif : mauvaises herbes.
+favour.one-hunter.thanks: Mauvaises herbes arrachées : trois. Jardinier : un. Bien.
+favour.sweep-land: Gagnez sans aucune aiguille de roche sur votre territoire. On aime une vue dégagée.
+favour.sweep-land.thanks: Plus une seule aiguille. On pourrait presque regarder.
+favour.two-units: Gagne sans jamais avoir plus de deux unités. Chacune mange.
+favour.two-units.thanks: Deux ont suffi. Ne le dis pas aux autres.
+favour.three-taken: Question 30. Pouvez-vous prendre trois unités ou édifices en un seul tour ?
+favour.three-taken.thanks: Trois en un seul tour. Le carnet est presque plein.
+favour.play-on: But atteint. Ne pas gagner tout de suite. Continuer deux tours. Motif : pas de réponse.
+favour.play-on.thanks: Réponse trouvée. Cela suffisait déjà il y a deux tours. Bien.
+favour.no-tower: Gagne sans un seul bastion. Je veux voir si c’est possible.
+favour.no-tower.thanks: C’est possible. Je l’ai toujours dit. Ne demande à personne.
+favour.rank-three: Faites passer une unité au rang 3. D’après mon livre, c’est très grand.
+favour.rank-three.thanks: Elle est déjà passée ? J’ai levé les yeux trop tard. Tant pis.
+favour.spare-one: Deux rivaux : gagnez sans jamais entrer sur les terres de l’un d’eux. Je lui ai juré la paix.
+favour.spare-one.thanks: La paix a été tenue. Avec lequel, j’en suis presque sûr.
+favour.ten-fed: Nourris dix unités à la fois, sans qu’une seule s’éteigne. Ici, personne ne part affamé.
+favour.ten-fed.thanks: Dix, et toutes nourries. Encore bien maigres. Assieds-toi.
+favour.stay-put: Attention. Gagnez, et laissez une unité sur sa case du premier au dernier tour.
+favour.stay-put.thanks: Je lui ai dit de partir, deux fois. Elle est restée. Très bien.
+favour.second-base: Ici votre pilote. Prochain arrêt : votre deuxième base, de l’autre côté de l’eau.
+favour.second-base.thanks: Une deuxième base. Je fais maintenant route vers les deux.
+favour.equal-build: Gagnez avec autant de panneaux que de foreuses, deux de chaque au moins. C’est de niveau.
+favour.equal-build.thanks: Autant de panneaux que de foreuses. C’est enfin de niveau.
+favour.take-none: Gagne sans prendre une seule unité rivale. Il ne doit rien leur arriver.
+favour.take-none.thanks: Pas une égratignure. Ça, c’est du travail sûr.
+favour.again-twice: Faites deux fois « Bouger encore » en un seul tour. Un beau passage mérite une reprise.
+favour.again-twice.thanks: Deux fois en un tour. Ravissant. J’ai gardé la deuxième prise.
+favour.late-attack: Psst. Gagnez, mais n’entrez sur aucun terrain rival avant le tour 8. L’oiseau dort.
+favour.late-attack.thanks: Personne ne s’est réveillé. Personne n’a rien demandé. Merci. Tout bas.
+favour.two-lines: En un seul tour, prenez une unité à un rival et une à un autre. Je vous passe les deux.
+favour.two-lines.thanks: Vous les avez tous les deux en ligne. Ils disent : c’est un faux numéro.
+favour.high-tower: Construisez un haut bastion. Dans mon livre, cela s’appelle un phare.
+favour.high-tower.thanks: C’est donc cela. Dans le livre, il est plus grand.
+favour.spare-spires: Attention. Gagnez sans dégager une seule aiguille de roche. Elles sont très courageuses.
+favour.spare-spires.thanks: Attention, aiguilles. Vous êtes toutes en sécurité. J’ai compté. Deux fois.
+favour.three-quarters: Gagnez avec les trois quarts du terrain. J’aime les longues pistes.
+favour.three-quarters.thanks: Il y avait de la place. J’ai tout utilisé. C’était prévu.
+favour.spare-buildings: Gagnez sans prendre ni panneaux ni foreuses aux rivaux. Un chevalier épargne les cuisines.
+favour.spare-buildings.thanks: Leur dîner est resté chaud. C’est ainsi qu’on gagne. Je crois.
+favour.three-rivals: Gagne contre trois rivaux. La table est mise pour quatre.
+favour.three-rivals.thanks: Quatre à table. Trois sont partis tôt. Il en reste plus pour toi.
+favour.exact-tiles: Gagnez avec exactement le nombre de cases que demande le but. Pas une de plus.
+favour.exact-tiles.thanks: Un instant. Je recompte. Pas une de trop. Merci.
+favour.idle-turn: Gagnez, et ne faites rien pendant un tour entier. J’enregistre le silence.
+favour.idle-turn.thanks: Ravissant. Un tour entier de rien. Ma meilleure prise.
+favour.all-raised: Gagne avec au moins deux unités, aucune de rang 1. Le rang 1 est trop léger.
+favour.all-raised.thanks: Toutes bien lourdes. Je les ai pesées une à une. Rien à craindre.
 
 # THE LOGBOOK.
 logbook.title: Carnet
