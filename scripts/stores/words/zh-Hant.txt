@@ -58,8 +58,8 @@ planets21.name: 二十一顆
 planets21.text: 攻下21顆星球
 planets50.name: 五十顆
 planets50.text: 攻下50顆星球
-planets75.name: 七十五顆
-planets75.text: 攻下75顆星球
+planets100.name: 一百顆
+planets100.text: 攻下100顆星球
 hard1.name: 再來一次
 hard1.text: 再次造訪時攻下一顆星球
 hard10.name: 更上一層樓

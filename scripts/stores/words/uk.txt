@@ -58,8 +58,8 @@ planets21.name: Двадцять одна
 planets21.text: Здобудь 21 планету
 planets50.name: П’ятдесят
 planets50.text: Здобудь 50 планет
-planets75.name: Сімдесят п’ять
-planets75.text: Здобудь 75 планет
+planets100.name: Сто
+planets100.text: Здобудь 100 планет
 hard1.name: Ще раз
 hard1.text: Здобудь планету під час другого візиту
 hard10.name: Гостріше

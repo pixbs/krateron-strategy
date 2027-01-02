@@ -58,8 +58,8 @@ planets21.name: 스물하나
 planets21.text: 별 21곳에서 이긴다
 planets50.name: 쉰
 planets50.text: 별 50곳에서 이긴다
-planets75.name: 일흔다섯
-planets75.text: 별 75곳에서 이긴다
+planets100.name: 백
+planets100.text: 별 100곳에서 이긴다
 hard1.name: 한 번 더
 hard1.text: 두 번째 방문 때 별 1곳에서 이긴다
 hard10.name: 더 날카롭게

@@ -58,8 +58,8 @@ planets21.name: 二十一颗
 planets21.text: 赢下21颗星球
 planets50.name: 五十颗
 planets50.text: 赢下50颗星球
-planets75.name: 七十五颗
-planets75.text: 赢下75颗星球
+planets100.name: 一百颗
+planets100.text: 赢下100颗星球
 hard1.name: 再来一次
 hard1.text: 再次造访时赢下一颗星球
 hard10.name: 更上一层楼

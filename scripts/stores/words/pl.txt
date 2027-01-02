@@ -58,8 +58,8 @@ planets21.name: Dwadzieścia jeden
 planets21.text: Zdobądź 21 planet
 planets50.name: Pięćdziesiąt
 planets50.text: Zdobądź 50 planet
-planets75.name: Siedemdziesiąt pięć
-planets75.text: Zdobądź 75 planet
+planets100.name: Sto
+planets100.text: Zdobądź 100 planet
 hard1.name: Jeszcze raz
 hard1.text: Zdobądź planetę przy drugiej wizycie
 hard10.name: Ostrzej

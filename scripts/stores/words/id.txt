@@ -58,8 +58,8 @@ planets21.name: Dua puluh satu
 planets21.text: Menangkan 21 planet
 planets50.name: Lima puluh
 planets50.text: Menangkan 50 planet
-planets75.name: Tujuh puluh lima
-planets75.text: Menangkan 75 planet
+planets100.name: Seratus
+planets100.text: Menangkan 100 planet
 hard1.name: Sekali lagi
 hard1.text: Menangkan satu planet di kunjungan kedua
 hard10.name: Makin tajam
