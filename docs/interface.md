@@ -480,7 +480,7 @@ Everything the game writes. Short, small words, two short sentences at most. One
 | Loss | Blue held 49 of 81 tiles for 3 turns. / Turn 8: rank 2 took your last base. No free tile was left for a new one. |
 | Goal, tapped, in the pause, and by itself in the first turn until the first tap, 5 s where a lesson waits, scene `aim` | Hold 49 of 81 tiles for 3 turns. You hold 27. / Make 12 ore a turn. You make 7. In the pause what you have is a row of its own |
 | The turn begins, or a command brought it | Blue wins in 2 turns. Take more land than they can take back. / You lost. 1 unit, 2 tiles and 1 base. Blue's rank 2 took them. / 1 unit. It had no energy. / 3 units and 2 tiles. Blue's rank 2 took them. 1 had no energy. / 1 unit and 2 tiles. Blue's rank 1 cut them off, with no free tile for a base. / 3 units and 4 tiles. Blue's rank 2 took them. 1 unit was cut off, with no free tile for a base. / Enough land. Hold it for 2 more turns, then you win. / Blue lost a base. Some of their ore is yours. They build a new one as long as one of their tiles is free. / Blue is cut in two. Each part has its own base now. Where energy is short, units go dark. / Blue lost 2 units. Cut off, with no free tile for a base. / Your land is cut. Each part has its own base and store. Join them. / Your drill works again. Each turn it makes 2 ore out of 3 energy. / Your land is one again. One base is enough: the other is gone. Their stores are one too. |
-| A tile where something was lost, tapped | Blue, rank 2. It took your rank 1. Rank 2 takes it. / Blue's rank 2 took your rank 1 and panels. / Your unit had no energy. / Your unit was cut off, with no free tile for a base. / Your base fell. A new one stands here. / It was yours a turn ago. |
+| A tile where something was lost, tapped | Blue, rank 2. It took your rank 1. Rank 2 takes it. / Blue's rank 2 took your rank 1 and panels. / Your unit had no energy. / Your unit had no ore. / Your unit was cut off, with no free tile for a base. / Your base fell. A new one stands here. / It was yours a turn ago. |
 | Pause | Settings, Guide, Again, Map, Play. On the map Settings, Guide, Logbook, Map |
 | Settings | Sound on, Sound off, Music on, Music off, Motion on, Motion off, Speed 1 to Speed 3, Language, Talks once, Talks each visit, Talks anew, All talks come anew when that was done, Start anew, Back. The key Privacy is called Privacy policy, a link. The title and the version are said when it opens |
 | Start anew | the question with what goes, Yes, Hold for 3 seconds, Back. Where nobody can hold a key, a third question in words stands for it |
@@ -511,7 +511,7 @@ Everything the game writes. Short, small words, two short sentences at most. One
 | A key that is held | the thing | what the skill of the same name says below. A rank up: It takes rank 1, drills and bases. Raising is its move. |
 | Barter is held | Barter | 4 energy become 1 ore. |
 | Too dear | Too dear | Costs 4 ore, you have 2. |
-| It would starve somebody | Too little energy | 2 units go dark after this turn, and are gone. |
+| It would starve somebody | Too little energy, or Too little ore | 2 units go dark after this turn, and are gone. |
 | Guarded | Guarded | A tower stands beside it. Needs rank 3. / A high tower stands beside it. Nobody gets in while it has energy. |
 | Out of reach | Too far | A unit walks through your land, then one step out. |
 | Water | Water | Nobody walks here. With Crossing found: Crossing steps over one tile. |

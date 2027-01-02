@@ -373,8 +373,18 @@ impl View<'_> {
             let ore = self.game.state().stores.get(at).filter(|_| many).map(|store| store.ore);
             Stand { form: ore.map_or(stand.form, Form::Holds), ..stand }
         };
-        let land =
-            |at: &TileId| Stand::thing("panels", word!("key.build"), word!("key.build"), Press::Go(*at));
+        // It shows a thing that can be built there.
+        let land = |at: &TileId| {
+            let holding = self.game.answers().holding(*at);
+            let has = |what| holding.is_some_and(|all| all.prices.iter().any(|(known, _)| *known == what));
+            let sign = match () {
+                () if has(Purchase::Panels) => "panels",
+                () if has(Purchase::Drill) => "drill",
+                () if has(Purchase::Tower) => "tower",
+                () => "panels",
+            };
+            Stand::thing(sign, word!("key.build"), word!("key.build"), Press::Go(*at))
+        };
         let mut row: Vec<Stand> = useful.units.iter().map(rank).collect();
         row.extend(useful.bases.iter().map(base));
         row.extend(useful.land.iter().map(land));
