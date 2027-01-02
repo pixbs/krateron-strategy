@@ -268,7 +268,7 @@ ALL = [
     ("krateron", "Promised to everybody", "n", lambda: planets((2, 0, 0)), "base", False),
     ("planets21", "Twenty-one", "n", lambda: planets((2, -7, -4), (3, 7, -4), (1, 0, 7)), None, False),
     ("planets50", "Fifty", "n", lambda: planets((1, -6, -5), (2, 6, 5)), "galaxy", False),
-    ("planets75", "Seventy-five", "n", lambda: planets((3, -7, -4), (2, 7, -4), (1, 0, 7)), "galaxies", False),
+    ("planets100", "One hundred", "n", lambda: planets((3, -7, -4), (2, 7, -4), (1, 0, 7)), "galaxies", False),
     ("hard1", "Once more", "n", lambda: planets((2, 0, 0)), "hard", False),
     ("hard10", "Sharper", "n", lambda: planets((3, -6, -5), (2, 6, 5)), "hard", False),
     ("hard21", "Sharpest", "n", lambda: planets((2, -7, -4), (3, 7, -4), (1, 0, 7)), "hard", False),
