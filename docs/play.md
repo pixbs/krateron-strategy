@@ -458,8 +458,48 @@ Shown when a planet is won: [phone](interface/win-phone.png), [desktop](interfac
 | `coins 1` | for the win. Hard is always 1 more |
 | `was 4` | a level of 1.1. Who has won it has won this planet. The list stands under "The planets" |
 | `race yellow saucer` | how the base, the drills, the panels and the units of a side look: `shell`, `saucer`, `keep`, `fortress`, `tether`. No line: `basalt`. Rules, prices and rivals are the same for all |
-| `hard <line>` | played hard, this line takes the place of the line that starts with the same word, for `stock`, `rival`, `learnt` and `skills` with the same side too |
+| `when round 5 spires 12 14` | something happens midway, below |
+| `wave 4 blue rank1 12 14` | when round 4 begins these units of blue stand on these tiles. Nobody speaks of it |
+| `hard <line>` | played hard, this line takes the place of the line that starts with the same word, for `stock`, `rival`, `learnt` and `skills` with the same side too. One `hard when` takes the place of all lines `when`, so does `hard wave` |
 | `skills blue rank2 rank3` | what one side can learn. Red's list in the file is the least the planet needs, and what red has `learnt` must stand in it. In the game all that was found takes its place |
+
+A planet is a place, not a board: something can happen there between the start and the end. Each `when` happens once in a match.
+
+| When | Means |
+|---|---|
+| `when round 5` | this round begins. 2 or later |
+| `when land 40` | the player has 40 % of the land or more |
+| `when base 31 falls` | somebody takes the base that stands there from the start |
+| `when tile 12 taken` | the player takes this tile |
+
+Behind it stands what happens, one thing in a line. Lines with the same `when` happen at once, in whatever order they stand.
+
+| Then | Means |
+|---|---|
+| `spires 12 14` | spires grow on these tiles, where they are free |
+| `clear 12` | what stands there is gone. Units and bases stay |
+| `tower 12` | a tower, on a free tile |
+| `give blue 14 15` | land, with what stands on it. Far from blue's other land a base is founded on the first of these tiles without a unit |
+| `blue rank1 14` | a unit, and its tile is blue's. Not where something stands |
+| `ore red 5`, `energy red 5` | into the store of the largest realm |
+| `fog off` | the fog is gone |
+| `colours ash` | the whole planet changes its colours |
+| nothing | somebody only speaks |
+
+```
+when round 5 give blue 14 15
+when round 5 blue rank1 14
+when tile 40 taken
+say midway machine alarm
+say midway2 ring thinking
+```
+
+| Moment, `say` | When |
+|---|---|
+| `midway`, `midway2`, `midway3` | with the first, the second and the third `when` of the planet. The planet turns to the place first |
+| `again` | in place of `start` on a planet that was won. None: `start` |
+| `hardstart` | in place of `start` on the second visit, which is hard: why there is trouble again. No `hard` before it. None: `start` |
+| `visit` | in place of the card of a planet that was won: one line by who lives there, two rows of 30 letters |
 
 - New planets have new numbers, 31 to 52. **The 23 levels of 1.1 stay in `campaign.txt`**, so that an old save opens and an old match goes on. Nobody sees them on the map.
 - A match keeps what red had found when it began. So it plays the same again.

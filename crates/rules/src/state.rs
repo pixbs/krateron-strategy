@@ -1,8 +1,10 @@
 //! A match at one moment, and the realms in it.
 
 use std::collections::BTreeMap;
+use std::sync::Arc;
 
 use crate::board::neighbours;
+use crate::midway::Midway;
 use crate::random::Random;
 use crate::skill::Skill;
 
@@ -152,6 +154,8 @@ pub struct State {
     /// Chance in percent that spires spread, per tile and round.
     pub spires: u32,
     pub goal: Goal,
+    /// What the level lets happen between its start and its end, in the order of its file.
+    pub midway: Arc<Vec<Midway>>,
     /// By side: units taken, units lost, ore ever earned, own turns in a row with the share of land.
     pub taken: [u32; 4],
     pub lost: [u32; 4],

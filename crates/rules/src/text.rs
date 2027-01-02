@@ -6,6 +6,7 @@ use std::ops::RangeInclusive;
 use std::str::FromStr;
 
 use crate::board::SIZES;
+use crate::midway::{read_wave, read_when};
 use crate::random::Random;
 use crate::skill::{Skill, learnable};
 use crate::state::{Cover, Goal, Purchase, Rank, Side, State, Store, Tile, TileId, Unit};
@@ -27,7 +28,8 @@ impl std::error::Error for Mistake {}
 
 const SIDES: [(&str, Side); 4] =
     [("red", Side::Red), ("yellow", Side::Yellow), ("green", Side::Green), ("blue", Side::Blue)];
-const RANKS: [(&str, Rank); 3] = [("rank1", Rank::One), ("rank2", Rank::Two), ("rank3", Rank::Three)];
+pub(crate) const RANKS: [(&str, Rank); 3] =
+    [("rank1", Rank::One), ("rank2", Rank::Two), ("rank3", Rank::Three)];
 pub(crate) const COVERS: [(&str, Cover); 6] = [
     ("base", Cover::Base),
     ("panels", Cover::Panels),
@@ -74,6 +76,14 @@ pub(crate) fn named<T: Copy>(names: &[(&str, T)], word: &str) -> Result<T, Strin
 
 pub(crate) fn side(word: &str) -> Result<Side, String> {
     named(&SIDES, word)
+}
+
+pub(crate) fn name_of_side(side: Side) -> &'static str {
+    name(&SIDES, side)
+}
+
+pub(crate) fn name_of_rank(rank: Rank) -> &'static str {
+    name(&RANKS, rank)
 }
 
 pub(crate) fn number<T: FromStr>(word: &str) -> Result<T, String> {
@@ -134,6 +144,7 @@ pub(crate) fn blank() -> State {
         again: Default::default(),
         spires: 10,
         goal: Goal::Land { percent: 60, turns: 3 },
+        midway: Default::default(),
         taken: [0; 4],
         lost: [0; 4],
         earned: [0; 4],
@@ -146,13 +157,13 @@ pub(crate) fn blank() -> State {
 }
 
 /// One word of a list of tiles.
-struct Entry {
-    tiles: RangeInclusive<TileId>,
+pub(crate) struct Entry {
+    pub tiles: RangeInclusive<TileId>,
     born: u32,
     acted: bool,
 }
 
-fn entry(state: &State, word: &str) -> Result<Entry, String> {
+pub(crate) fn entry(state: &State, word: &str) -> Result<Entry, String> {
     let (rest, acted) = word.strip_suffix('!').map_or((word, false), |rest| (rest, true));
     let (ids, born) = rest.split_once('@').unwrap_or((rest, "0"));
     let (first, last) = ids.split_once('-').unwrap_or((ids, ids));
@@ -221,6 +232,8 @@ pub(crate) fn read_line(state: &mut State, words: &[&str]) -> Result<(), String>
                 _ => return Err("a goal is `land 60 turns 3`, `energy 2` or `ore 5`".into()),
             };
         }
+        "when" => read_when(state, rest)?,
+        "wave" => read_wave(state, rest)?,
         "turn" => match rest {
             [turn, word] => (state.turn, state.side) = (number(turn)?, side(word)?),
             _ => return Err("a turn is a number and a side".into()),
@@ -360,6 +373,7 @@ impl fmt::Display for State {
             Goal::Energy(more) => writeln!(f, "goal energy {more}")?,
             Goal::Ore(more) => writeln!(f, "goal ore {more}")?,
         }
+        self.midway.iter().try_for_each(|midway| write!(f, "{midway}"))?;
         writeln!(f, "turn {} {}", self.turn, name(&SIDES, self.side))?;
         writeln!(f, "random {}", self.random.0)?;
         write_list(f, "winner", self.winner.iter().map(|&s| name(&SIDES, s).into()))?;
