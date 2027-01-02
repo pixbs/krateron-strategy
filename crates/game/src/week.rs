@@ -168,8 +168,9 @@ impl Save {
         let game = self.playing.take()?;
         let at = of(game.level())?;
         let score = game.is_won().then(|| {
-            self.note_win(&game);
-            Score::of(&game, weekly(at).par)
+            let level = weekly(at);
+            self.note_win(&game, &level);
+            Score::of(&game, level.par)
         });
         let mut tried = Tried { week: at, score, best: None };
         if week(now) == at {
@@ -183,7 +184,7 @@ impl Save {
 
 #[cfg(test)]
 mod tests {
-    use rules::{Command, FREE, Side, start, weeks};
+    use rules::{Command, FREE, Side, weeks};
 
     use super::*;
     use crate::match_::PLAYER;
@@ -298,7 +299,7 @@ mod tests {
         let mut game = save.playing.unwrap();
         let (free, _) = weeks().nth(week(SUN) as usize % weeks().count()).unwrap();
         let mut other = Match::start(&free.level());
-        assert_eq!(start(&free.level(), game.state().random.0), *game.state(), "the same land");
+        assert!(free.level().first.tiles == game.state().tiles, "the same land");
         for _ in 0..6 {
             for game in [&mut game, &mut other] {
                 game.send(Command::End).unwrap();
@@ -374,7 +375,7 @@ mod tests {
         let mut game = shown(SUN);
         assert!(
             game.said()
-                .starts_with("Weekly planet, open, Today's try is ready\nThe same planet for everybody"),
+                .starts_with("Weekly planet, open, Today's try is ready\nA wanderer, the same for everybody"),
             "{}",
             game.said()
         );
@@ -428,7 +429,7 @@ mod tests {
         tap(&mut game, "Give up");
         assert_eq!((game.asks().as_deref(), game.asks()), (Some("week 0 1805007600"), None));
         assert!(
-            game.said().contains("The same planet for everybody\nNext try in 24 hours. Ends in 7 days."),
+            game.said().contains("A wanderer, the same for everybody\nNext try in 24 hours. Gone in 7 days."),
             "{}",
             game.said()
         );
@@ -493,7 +494,7 @@ mod tests {
     }
 
     #[test]
-    fn the_first_map_after_the_stolen_base_shows_all_galaxies_and_the_second_does_not() {
+    fn the_first_map_after_the_stolen_base_shows_its_galaxy_and_the_second_does_not() {
         speak("en");
         let won: String = [31, 32, 33, 47, 34, 48].map(|id| format!("best {id} 90\n")).concat();
         let mut game = Game::new(Some(&format!("map 2\nmotion off\n{won}")));
@@ -513,7 +514,7 @@ mod tests {
             tap(&mut game, "Map");
             let sees = |name: &str| names(&game).iter().any(|one| one == name);
             assert_eq!(sees("Weekly planet, open, Today's try is ready"), all, "{:?}", names(&game));
-            assert_eq!(sees("Galaxies"), !all);
+            assert_eq!(sees("Galaxy"), !all);
         }
     }
 
@@ -528,7 +529,7 @@ mod tests {
             format!("week {} 104\n", at - 2),
             format!("week {} 104\nweek {at} 0\n", at - 1),
         ] {
-            assert_eq!(first(&text), "The same planet for everybody", "{text}");
+            assert_eq!(first(&text), "A wanderer, the same for everybody", "{text}");
         }
     }
 }

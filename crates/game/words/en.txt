@@ -57,25 +57,44 @@ key.next-planet: Next
 key.easier: Easier +{ore}
 # The same planet once more, after a win: it is harder now, and who lives there knows you. Room: 60 pixels, 2 rows.
 key.hard: Second visit
-# After the last win of all: the name of the game, to its title. Room: 92 pixels.
+# The name of the game, in the settings beside its number. Room: 92 pixels.
 key.title: Krateron
 # On the title and the map: begin. Room: 92 pixels.
 key.play: Play
 # To free play. Room: 66 pixels, 2 rows.
 key.free: Free play
-# To all galaxies, beside the long name of a planet. Room: 60 pixels, 2 rows.
-key.galaxies: Galaxies
+# From one sun out to its galaxy, beside the long name of a planet. A galaxy has six solar systems, each of them three to
+# five planets around a sun. Room: 60 pixels, 2 rows.
+key.galaxy: Galaxy
 # In the guide. Room: 72 pixels, 2 rows.
 key.page-before: Before
 key.next-page: Next
 # In free play: type the number of a planet. Room: 72 pixels, 2 rows.
 key.find: Find
-# How large, how many rivals, how sharp they are, another one by chance: four side by side. Room: 62 pixels, 2 rows.
-# Sharp: how cleverly the rivals play, 1 to 3. Not how strong their units are.
-key.size: Size
-key.rivals: Rivals
-key.sharp: Sharp
+# Another planet by chance. Room: 60 pixels, 2 rows.
 key.new: New
+# How large the planet is: three keys side by side, each with a small, a middle or a large ball. Room: 60 pixels.
+key.small: Small
+key.middle: Middle
+key.large: Large
+# So much of the land wins the match: 40, 60 or 80 percent. `Goal` is as good. Each tap is the next one. Room: 59 pixels.
+key.land: Land {percent}%
+# The goal to hold out: one has won once a base still stands after 20 turns. A prize of a planet. Room: 59 pixels.
+key.hold-out: Hold out
+# What the planet is made of: ice, moss, sand. Each tap is the next one, the planet above shows it. Room: 60 pixels.
+key.ground: Ground
+# The colours of the planet, in the same way. Room: 60 pixels.
+key.colours: Colours
+# Free play has three places against the player. Each has a tab, and under its figure stands who sits there. The same words
+# stand on the keys that choose it.
+# How cleverly a rival plays, 1 to 3. Not how strong its units are. Room: 65 pixels. That is with two figures, as the check
+# counts. There is never more than one.
+seat.sharp: Sharp {sharp}
+# A friend at the same device. Any person, man or woman. Room: 57 pixels.
+seat.person: Person
+# Nobody sits there. And the game itself plays that side: the usual short word for it. Room: 57 pixels.
+seat.none: None
+seat.ai: AI
 # What can be bought, in a hexagon between its sign and its price. Room: 53 pixels, 2 rows.
 key.unit: Unit
 key.panels: Panels
@@ -97,9 +116,10 @@ key.skills: Skills
 key.learn: Learn
 # On the pause, four side by side. To the settings, below a wheel. It is the title of that screen too: one word. Room: 56 pixels.
 key.settings: Settings
-# To the guide, the same planet from the start, to the map. Room: 59 pixels, 2 rows.
+# To the guide, to the pages about all whom the player has met, the same planet from the start, to the map. Room: 59 pixels, 2 rows.
 # Again: this planet from its start. Another word than the skill Again, where a unit moves once more.
 key.guide: Guide
+key.logbook: Logbook
 key.again: Again
 key.map: Map
 # In the pause of a try on the weekly planet, in the place of Again, and beside its star: it is lost then. Room: 59 pixels, 2 rows.
@@ -141,7 +161,7 @@ service.other-text: This progress is not theirs.
 # at most.
 service.ring: {service} can keep your achievements. The key is in the pause of the map.
 # The progress of the same player came from another device of his: planets he won there are won here now. {won} of {all}:
-# planets. On a plate of the map, under the name Galaxies. Room: 172 pixels, 4 rows.
+# planets. On a plate of the map, under the name of a galaxy. Room: 172 pixels, 4 rows.
 progress.map: Your progress from another device is here. {won} of {all} planets are yours.
 # Ring says it in the first match on a new device. The key below leads to the map. 136 letters at most.
 progress.ring: Your progress from another device is here: {won} of {all} planets are yours.
@@ -156,6 +176,10 @@ key.motion: Motion
 key.speed-1: Speed 1
 key.speed-2: Speed 2
 key.speed-3: Speed 3
+# Whether the planet turns to each move of a rival, or stays as the player left it. Room: 62 pixels, 2 rows.
+key.follow: Follow rivals
+# Whether north comes up again after the planet was turned. Off, it stays as it was turned. Room: 59 pixels, 2 rows.
+key.north: North up
 # To the list of languages, below the usual sign, 文A. It is the title of that list too: one word. Room: 59 pixels.
 key.language: Language
 # How often the figures of the story talk, below a speech bubble. One of the two stands there and says how it is set:
@@ -298,7 +322,7 @@ base.gives-both: Gives 1 ore and 1 energy a turn.
 base.gives-ore: Gives 1 ore a turn.
 base.seat: The seat of your land.
 base.units: Units come from here.
-base.new-unit: On your land it can still move. On new land it has moved.
+base.new-unit: A new unit on your land can still move. On new land it has moved.
 # In place of base.new-unit, for who has the skill Landing. "It": the new unit.
 base.lands: On your land and on new land it can still move.
 panels.text: Give {energy} energy a turn.
@@ -321,6 +345,11 @@ guarded.high-tower: A high tower stands beside it.
 guarded.needs: Needs rank {rank}.
 guarded.never: Nobody gets in while it has energy.
 # On a small plate over a tile that no unit can enter.
+# A tile under the clouds of a planet in fog. No unit goes there before the clouds are gone.
+fog.name: Fog
+fog.text: You have not been here yet. No unit goes in before it clears.
+# Behind what is known of a tile that the player has seen before and does not see now: a base, a drill, free land.
+fog.before: As you last saw it. No unit goes there before you see it again.
 # Short for: nobody gets in.
 guarded.nobody: Nobody
 missed.name: Not there
@@ -338,32 +367,42 @@ climbs.name: Prices climb
 climbs.text: The next {thing} costs {price} ore. Each one you have adds 1.
 climbs.text thing=panels: The next {thing} cost {price} ore. Each one you have adds 1.
 starves.name: Too little energy
-starves.text units=one: {units} unit goes dark at the end of this turn.
-starves.text: {units} units go dark at the end of this turn.
+starves.text units=one: {units} unit goes dark after this turn, and is gone.
+starves.text: {units} units go dark after this turn, and are gone.
 wins.name: {side} wins in {turns} turns
 wins.name turns=1: {side} wins next turn
 wins.text: Take more land than they can take back.
 can-win.name: You can win
-can-win.text: Win now, or play on until the whole planet is yours.
+can-win.text: Win now, or play on for the whole planet. More turns cost no points.
 hold.name: Enough land
 hold.text turns=one: Hold it for {turns} more turn, then you win.
 hold.text: Hold it for {turns} more turns, then you win.
 cut.name: Your land is cut
 cut.text: Each part has its own base and store. Join them.
+# The tile the player has just taken joins two parts of his land. One of the two bases gave way to the other.
+joins.name: Your land is one again
+joins.text: One base is enough: the other is gone. Their stores are one too.
+# The same, and an own drill that was cut off has energy again. {ore}, {energy}: what it makes and eats each turn.
+wakes.name: Your drill works again
+wakes.text: Each turn it makes {ore} ore out of {energy} energy.
 # Nobody can take a tile any more, now or later: the player loses after this turn. A plate: its name, its text, and
 # behind it what still helps, if a step back of one of his units lets a rival in.
 stuck.name: Nobody can go on
 stuck.text: You lose after this turn.
 stuck.open: Pull a unit back, and it goes on.
 rival.lost-base: {side} lost a base
-rival.lost-base-text ore=0: They found a new one.
-rival.lost-base-text: Good: some of their ore is yours. They found a new one.
+# "Free": a tile of theirs without a unit. So the way to end it is to leave them none.
+rival.lost-base-text ore=0: They build a new one as long as one of their tiles is free.
+rival.lost-base-text: Some of their ore is yours. They build a new one as long as one of their tiles is free.
+# A planet in fog: you took their base and do not see what came of it.
+rival.lost-base-fog: If they have a new one, it is in the fog.
 rival.cut: {side} is cut in two
-rival.cut-energy: 1 ore more for them. Good if their units starve there.
+# Each part founds a base, which gives 1 ore and 1 energy a turn, and has to feed its own units from now on.
+rival.cut-energy: Each part has its own base now. Where energy is short, units go dark.
 rival.cut-ore: Bad for you: the new base gives them 1 ore more.
 rival.lost-units units=one: {side} lost {units} unit
 rival.lost-units: {side} lost {units} units
-rival.lost-units-text: Cut off, with no room for a base.
+rival.lost-units-text: Cut off, with no free tile for a base.
 
 # What wins: on the plate, and on the pause in two rows.
 goal.name: Goal
@@ -379,6 +418,14 @@ goal.take-all: Take every tile of {side}.
 goal.take-all-others: Take every tile of the others.
 goal.left: {tiles} are left.
 goal.left tiles=1: {tiles} is left.
+# A planet where one wins by holding out: a base of the player has to stand for so many turns.
+goal.hold-out: Keep a base for {turns} turns.
+# So many of them are still to come. It stands right behind `goal.hold-out`. 0: the player can win now.
+goal.turns-left left=0: You have held out.
+goal.turns-left: {left} to go.
+# Under the name "Blue, rank 1": this unit is not there yet, it arrives by itself when the next turn begins. If a unit or
+# a building stands on the tile by then, it stays away.
+wave.text: Comes here next turn. Not if something stands here.
 
 # The plate at the start of a turn, when rivals took something. Under the name first what is gone, then who took it,
 # then what else happened: "1 unit and 2 tiles. Blue's rank 2 took them."
@@ -398,12 +445,12 @@ lost.took: {side}'s rank {rank} took them.
 lost.took-two: {side}'s rank {rank} and {other}'s rank {other_rank} took them.
 lost.took-many: {units} units took them.
 # Who cut off the land your units stood on. It was too small for a base of its own, so they fell.
-lost.cut: {side}'s rank {rank} cut them off, with no room for a base.
-lost.cut-two: {side}'s rank {rank} and {other}'s rank {other_rank} cut them off, with no room for a base.
-lost.cut-many: {units} units cut them off, with no room for a base.
+lost.cut: {side}'s rank {rank} cut them off, with no free tile for a base.
+lost.cut-two: {side}'s rank {rank} and {other}'s rank {other_rank} cut them off, with no free tile for a base.
+lost.cut-many: {units} units cut them off, with no free tile for a base.
 # Only some of the lost units fell that way.
-lost.cut-some units=one: {units} unit was cut off, with no room for a base.
-lost.cut-some: {units} units were cut off, with no room for a base.
+lost.cut-some units=one: {units} unit was cut off, with no free tile for a base.
+lost.cut-some: {units} units were cut off, with no free tile for a base.
 # Your units that had no energy: all that is gone, or some of it.
 lost.dark count=1: It had no energy.
 lost.dark: They had no energy.
@@ -419,7 +466,7 @@ since.it-took-unit: It took your rank {lost}.
 since.it-took-both: It took your rank {lost} and {thing}.
 since.base: Your base fell. A new one stands here.
 since.dark: Your unit had no energy.
-since.cut-off: Your unit was cut off, with no room for a base.
+since.cut-off: Your unit was cut off, with no free tile for a base.
 since.land: It was yours a turn ago.
 
 # LESSONS: a plate with a small scene. A name, and four rows of about 22 letters.
@@ -430,7 +477,7 @@ lesson-name.skills: Skills
 lesson-name.bases: Bases
 lesson.land: A unit takes one tile a turn. Tap it, then a bright tile.
 lesson.unit: Your base sells units for ore. Each one takes a tile a turn.
-lesson.energy: Units eat it, land gives it. Take land, or a unit goes dark.
+lesson.energy: Units eat it, land gives it. Take land, or a unit goes dark and is gone.
 lesson.skills: Pay ore to learn one. It lasts for this planet.
 lesson.bases: Rank 2 walks into a base. A quarter of its ore is yours.
 # Those of the skills have their names, `skill.rank-2`.
@@ -505,16 +552,26 @@ skill.learnt: Learnt.
 skill.you-have: You have {ore}.
 skill.learn-first: Learn {skill} first.
 skill.win-planet: Win {planet} to get it.
+# Which rivals have learnt it: one by the name of its side, before several stand their stones.
+skill.has-it: {side} has it.
+skill.have-it: They have it.
 
 # What a planet gives besides skills: more choice in free play.
 gift.free: Free
 gift.size-6: Size 6
 gift.rivals-3: 3 rivals
 gift.sharp: Sharp
+gift.fog: Fog
+gift.hold: Hold out
+# The last planet of the game: everybody one has met. Units and buildings that mix all peoples, and a shelf of the store.
+gift.end: Everybody
 gift-text.free: Planets without a name.
 gift-text.size-6: Size 6 in free play.
 gift-text.rivals-3: A third rival in free play.
 gift-text.sharp: The sharpest rivals in free play.
+gift-text.fog: Fog in free play.
+gift-text.hold: A new goal in free play.
+gift-text.end: Units and buildings of all peoples, in the store.
 
 # THE END of a match, on a receipt. The first row is big: | is where it breaks if the name is long.
 # {planet} is a name, {side} who has won.
@@ -554,10 +611,12 @@ advice.ore: You kept your ore. In the store it does nothing.
 advice.faster: They were faster. Look at the whole planet and take the empty side first.
 
 # THE MAP. {won} of {all}: planets. On a plate, two rows of about 40 letters.
-map.galaxies: Galaxies
 # On a plate, small on a desktop. Room: 118 pixels, 3 rows.
-map.tap-galaxy: {won} of {all} planets are yours. Tap a galaxy.
+map.tap-system: {won} of {all} planets are yours. Tap a solar system.
 map.tap-planet: {won} of {all} planets are yours. Tap a planet.
+# In place of the first one as long as nobody has swiped: a finger pulls the next galaxy onto the screen. Room: 118
+# pixels, 3 rows.
+map.swipe: {won} of {all} planets are yours. Swipe to other galaxies.
 # How a closed one opens.
 map.closed: Closed
 map.win-first: Win {planets} first.
@@ -569,10 +628,22 @@ map.win: Win {galaxy}
 map.win-of: Win {needs} of {all}
 # Over what a planet gives: it is won, or not yet. Room: 58 pixels.
 map.you-have: You have
-map.you-get: You get
+map.you-get: The prize
+
+# The galaxies, one after the other: on the plate, and on the key that leads from one to the next. Home: where one's own
+# people live, not the home screen. Lost things: everybody there has lost something and does not admit it. Swapped
+# houses: once a year all peoples change houses, and somebody has mixed up the keys. Far out: the farthest away, and a
+# little odd. Room: 100 pixels.
+cloud.home: Home
+cloud.lost: Lost things
+cloud.swapped: Swapped houses
+cloud.far: Far out
+# Behind the last of them: nobody has a map of it, there is always one more sun. Room: 92 pixels.
+cloud.sky: Open sky
 
 # THE WEEKLY PLANET: one planet, the same for everybody, a new one every Sunday. One try a day, the best score of the week
-# counts. Its name, below its sun on the map and big on its screen, as the stores say it: scripts/stores/words, `board.week.name`.
+# counts. It is a wanderer: a planet that belongs to no sun and passes by, until Sunday.
+# Its name, below its sun on the map and big on its screen, as the stores say it: scripts/stores/words, `board.week.name`.
 # Room: 118 pixels.
 week.name: Weekly planet
 # Below its name on the map: so long it can be played. Room: 74 pixels, 2 rows.
@@ -585,12 +656,13 @@ week.is-open: A try is open
 # as long as no try has begun, else what the planet is. Room: 200 pixels, 2 rows.
 week.best: Your best score this week: {score}
 week.last: Your best score last week: {score}
-week.new: The same planet for everybody
+week.new: A wanderer, the same for everybody
 # Below it, one or two of these. A day begins at 07:00 UTC: tomorrow is after that. The best score: of all tries of a
-# week it is the one that counts, on the leaderboards too.
+# week it is the one that counts, on the leaderboards too. `week.ends`: so long the wanderer is still near, then it
+# is gone.
 week.a-day: One try a day. The best score counts.
-week.ends days=one: Ends in {days} day.
-week.ends: Ends in {days} days.
+week.ends days=one: Gone in {days} day.
+week.ends: Gone in {days} days.
 week.next hours=one: Next try in {hours} hour.
 week.next: Next try in {hours} hours.
 # A try that was left before its end: it goes first. {ago}: it began today, 0, or yesterday, 1, or earlier.
@@ -630,12 +702,41 @@ key.store: Store
 store.units: Units
 store.buildings: Buildings
 store.planet: Planet
+# In the store, below the last hexagon and under the star: the colours of his own planet, whatever its ground is. One word.
+# Room: 60 pixels.
+store.colours: Colours
+# The sets of colours a planet can have, each called by a real thing of that colour: ice, mother-of-pearl, moss, lava,
+# desert sand, a wet moor, a deep blue stone, volcanic ash, writing ink, violet, rust on iron, brass, copper, a rose, bone,
+# mint, glowing embers, the dark red of a garnet. Beside what the store says of it. Room: 76 pixels.
+colours.ice: Ice
+colours.pearl: Pearl
+colours.moss: Moss
+colours.lava: Lava
+colours.sand: Sand
+colours.moor: Moor
+colours.deep: Deep blue
+colours.ash: Ash
+colours.ink: Ink
+colours.violet: Violet
+colours.rust: Rust
+colours.brass: Brass
+colours.copper: Copper
+colours.rose: Rose
+colours.bone: Bone
+colours.mint: Mint
+colours.ember: Ember
+colours.garnet: Dark red
+# In the place of the star: these colours do not go with the ground his planet has now. Room: 100 pixels, 2 rows.
+store.unfit: Not on this ground
 # Under the star: pay the coins for it. Then: his side looks so from now on. Room: 60 pixels.
 store.buy: Buy
 store.use: Use
 # On the plate, beside the name of a solar system: his side looks so now, it is his, so many coins are missing.
 # Room: 136 pixels.
 store.in-use: In use
+# The same place, for a planet and for its colours: they are seen in free play and on the weekly planet, never on a planet of
+# the story.
+store.free: For free play
 store.yours: Yours
 store.short coins=one: {coins} coin short
 store.short: {coins} coins short
@@ -643,9 +744,7 @@ store.short: {coins} coins short
 store.price coins=one: {coins} coin
 store.price: {coins} coins
 
-# FREE PLAY: under the number of the planet, and while it is typed.
-free.planet: Planet {number}
-free.number: This number is always this planet.
+# FREE PLAY: while the number of a planet is typed.
 free.size: First its size.
 free.rivals: Then how many rivals.
 free.sharp: Then how sharp they are.
@@ -662,6 +761,7 @@ guide-name.skills: Skills
 guide-name.bases: Bases
 guide-name.towers: Towers
 guide-name.win: Win and lose
+guide-name.hold-out: Hold out
 guide.land: A unit takes one tile a turn, beside your land. On the way it walks up to 4 tiles through your own.
 guide.ore: Your base gives 1 ore a turn, a drill 2. Everything costs more, the more of it you have.
 guide.units: Rank 1, one line, takes empty land, a rival's too. Rank 2, two lines, takes rank 1, drills and bases. Rank 3 takes towers too, and every unit.
@@ -670,6 +770,199 @@ guide.skills: A planet you win gives a skill for good. In a match you pay ore to
 guide.bases: Rank 2 can take a base. Land that lost its base or was cut off founds a new one where no unit stands. Else all of it is lost, units too.
 guide.towers: A tower guards its tile and your tiles beside it: rank 1 and 2 stay out. A high tower stops all, for 3 energy a turn. With no energy left it stops nobody.
 guide.win: Hold land up to the line, mostly for 3 turns, or leave no rival a base: then win or play on. A rival wins the same way. If nobody can go on, you lose.
+guide.hold-out: Sometimes you only hold out: keep a base until the last turn is over. The bar counts the turns. A mark tells where a rival's unit comes next, if the tile is free.
+
+# FAVOURS: small things that somebody the player has met asks of him, for a coin. Three stand open at a time. Nothing is
+# lost by waiting. How each figure talks, and who says which "you": docs/story.md.
+# The title of the screen, in the big letters, and what a screen reader says of its key. Room: 180 pixels.
+key.favours: Favours
+# Under a hexagon: sends this favour away, another one comes in its place. Room: 59 pixels, 2 rows.
+key.other-favour: Another
+# A screen reader says it behind Favours: one of them is done.
+said.favour-done: one is done
+# On the receipt of a match, beside a coin. {who} is the name of a figure, as it is: Ring, Hood.
+end.favour: A favour for {who}
+end.favours: {favours} favours
+
+# For each favour a line: what has to be done, in one match, and why this figure wants it. The player has to know from it
+# alone what to do. 72 letters in English, 95 at most. Then his thanks, 60 letters in English, 80 at most.
+# "Win" stands where it counts only in a match that is won. Else it counts at once. The deed itself: favours.txt.
+
+# Ring, calm and dry. Units are cut off when their land is parted from its base: they are gone without a fight. Two with
+# one and the same move.
+favour.cut-off: Cut off two units with one move. It saves two fights.
+favour.cut-off.thanks: One tile did it. Nobody had to fight.
+# Hood. The first base of a rival is taken before any of his units. He likes to sneak in.
+favour.base-first: Take a base before you take a unit. Nobody must notice.
+favour.base-first.thanks: In and out. I nearly did not see it myself.
+# Machine, orders to itself: no I, no you. Six own drills stand at one time. The thanks: in its garden it harvests, the
+# store is full, so it throws away.
+favour.six-drills: Order: build drill. Repeat until six drills stand.
+favour.six-drills.thanks: Six drills found. Store is full. Throw away.
+# Hood. He once said that his base was stolen. He had looked away: nobody visits a base, a stolen one gets visitors.
+favour.lose-base: Lose a base and still win. A stolen base gets visitors.
+favour.lose-base.thanks: Stolen is a big word. Say you looked away.
+# Commander. He has a notepad of ninety pages with questions about the attack on his walls, and loves to be attacked. No
+# panels, drills or towers are built in the whole match. His own people have done nothing but build, for a hundred years.
+favour.build-nothing: Question 12. Can you win and build only units? I always wanted to.
+favour.build-nothing.thanks: Nothing built at all. And we have built for a hundred years.
+# Officer. Everything needs a stamp and a form, and takes for ever.
+favour.three-bases: Please take three bases in one match. We need three stamps.
+favour.three-bases.thanks: Three stamps, very good. We read the form in forty years.
+# Machine. One and the same unit takes three units of rivals. To a machine in a garden they are weeds.
+favour.one-hunter: Job for one unit: take three units. Reason: weeds.
+favour.one-hunter.thanks: Weeds removed: three. Worker: one. Good.
+# Lady. At the win no spires, wild pointed rock, stand on the own land. One is she herself, and everybody.
+favour.sweep-land: Win with no spires on your land. One likes a clear view.
+favour.sweep-land.thanks: Not one spire. One could almost look at it.
+# Ring. Units eat energy.
+favour.two-units: Win, and never have more than two units. Each one eats.
+favour.two-units.thanks: Two were enough. Do not tell the others.
+# Commander. Units, bases, panels, drills or towers of rivals, three in one turn.
+favour.three-taken: Question 30. Can you take three units or buildings in one turn?
+favour.three-taken.thanks: Three in one turn. The notepad is quite full.
+# Machine. The goal is met, the key Win is there, and one goes on for two more turns. It waits for an answer of its
+# people, who left.
+favour.play-on: Goal met. Do not win. Go on two turns. Reason: no answer.
+favour.play-on.thanks: Answer found. It was enough two turns ago. Good.
+# Hood, vain.
+favour.no-tower: Win without a tower. I want to see if it can be done.
+favour.no-tower.thanks: It can be done. I said so all along. Ask nobody.
+# Lamp, absent and bookish: he looks everything up in his book and misses what goes on.
+favour.rank-three: Raise a unit to rank 3. The book says they are very large.
+favour.rank-three.thanks: Did it pass? I looked up too late. Never mind.
+# Knight, a vow. Of two rivals the land of one is never entered. He is never quite sure of his facts.
+favour.spare-one: Two rivals: win and never enter the land of one. I swore it peace.
+favour.spare-one.thanks: Peace was kept. With which one, I am almost sure.
+# Kettle, a warm and bossy host. Ten own units stand at the end of a turn, and none went dark in it.
+favour.ten-fed: Have ten units at once, and let none go dark. Nobody leaves hungry.
+favour.ten-fed.thanks: Ten, and all fed. They are still thin. Sit down.
+# Siren, in warnings, to everybody at once. One unit never moves, from the first turn to the win.
+favour.stay-put: Attention. Win with one unit that never leaves its tile.
+favour.stay-put.thanks: I told it to leave, twice. It stayed. Very good.
+# Pilot, from the cockpit. With the skill Crossing: a second base of one's own on land behind water.
+favour.second-base: This is your pilot. Next stop: a second base over water.
+favour.second-base.thanks: A second base. Now I am on course for both.
+# Level, exact to the tile. At the win as many panels stand as drills. Level is his name too: a spirit level.
+favour.equal-build: Win with as many panels as drills, two each at least. That is level.
+favour.equal-build.thanks: Panels and drills, one for one. It is level at last.
+# Bellows, a worried smith: safe is his highest praise.
+favour.take-none: Win and take no unit of theirs. Nothing must happen to them.
+favour.take-none.thanks: Not a scratch on them. That is safe work.
+# Needle, the arm of a record player: soft, every try is a take to him. The skill Move again is used twice in one turn.
+favour.again-twice: Move again twice in one turn. A good move may come once more.
+favour.again-twice.thanks: Twice in one turn. Lovely. I kept the second take.
+# Cage, in a whisper. His bird is out, and he does not say so.
+favour.late-attack: Psst. Win, and enter no land of theirs before turn 8. The bird sleeps.
+favour.late-attack.thanks: Nobody woke. Nobody asked. Thank you. Quietly.
+# Plug, a cheerful operator of an old exchange. In one and the same turn a unit of one rival and a unit of another one
+# are taken.
+favour.two-lines: Take units of two rivals in one turn. I put you through to both.
+favour.two-lines.thanks: You are through to both at once. They say: wrong number.
+# Lamp, the lamp of a lighthouse.
+favour.high-tower: Build a high tower. My book calls that a lighthouse.
+favour.high-tower.thanks: So that is one. In the book it is bigger.
+# Siren. No unit ends its move on spires the whole match, so all of them stay.
+favour.spare-spires: Attention. Win and clear no spires. They are very brave.
+favour.spare-spires.thanks: Attention, spires. You are all safe. I counted. Twice.
+# Pilot, who never lands where he wants and says it was the plan.
+favour.three-quarters: Win with three quarters of the land. I like a long runway.
+favour.three-quarters.thanks: Plenty of room. I used all of it. On purpose.
+# Knight. No tile of a rival with panels or a drill is entered. Panels feed units: so they are kitchens.
+favour.spare-buildings: Win and enter no panels or drill of theirs. A knight spares kitchens.
+favour.spare-buildings.thanks: Their dinner stayed warm. That is how one wins. I think.
+# Kettle, at whose table everybody sits down.
+favour.three-rivals: Win against three rivals. The table is laid for four.
+favour.three-rivals.thanks: Four at one table. Three left early. More for you.
+# Level. At the win the own tiles are as many as the goal asks: the plate shows both numbers.
+favour.exact-tiles: Win with exactly as many tiles as the goal asks. Not one more.
+favour.exact-tiles.thanks: One moment. I count again. Not one too many. Thank you.
+# Needle. One own turn is ended without any move, purchase or skill. He records the quiet.
+favour.idle-turn: Win, and do nothing for one whole turn. I am recording the quiet.
+favour.idle-turn.thanks: Lovely. A whole turn of nothing. My best take.
+# Bellows. At the win two own units or more stand, each of rank 2 or 3. He weighs everything.
+favour.all-raised: Win with two units or more, none of rank 1. Rank 1 is too light.
+favour.all-raised.thanks: Heavy, all of them. I weighed each one. Safe.
+
+# THE LOGBOOK, from the pause of the map: a page for each figure that was met and for each people. Nothing in it has to be
+# done. Title in the big letters.
+logbook.title: Logbook
+# In place of a name and a line: the page shows only the dark shape of somebody, or a dark picture.
+logbook.nobody: You have not met yet.
+logbook.nowhere: You have not been there yet.
+# One line of each figure to the player, three rows at most. How each talks: docs/story.md. 1 is said from the first
+# meeting on, the next ones once more of the story is over. No line gives an end away.
+# Ring, calm and dry, a little proud of its counting.
+logbook.ring.1: I keep the count. You keep the planets.
+# The first galaxy is won: the two halves of the people are one again.
+logbook.ring.2: Basalt is one people again. Now we see who else is out there.
+# Hood has joined, and Ring was not asked.
+logbook.ring.3: Hood travels with us now. Nobody asked me.
+# All six peoples were met, and each of them wanted something: a base, a form, a view, an attack.
+logbook.ring.4: All of them wanted something from you. I kept a list.
+# The other Ring, on Garnet, just as dry. The first words are those of logbook.ring.1, and it says it has said them first.
+logbook.other.1: I keep the count. I said so first.
+# After Garnet: the one thing the two agree on is that neither would trade its leader.
+logbook.other.2: Neither of us would trade. I said that first too.
+# His first words on The meeting: he wants to be a secret.
+logbook.hood.1: Do not look at me. Look normal.
+# The player never speaks, so never said that he cannot come.
+logbook.hood.2: You never said no. So here I am.
+# How he tells the story of all that the player did.
+logbook.hood.3: In my version I did most of it.
+# A machine in a loop: short steps, no I and no you.
+logbook.machine.1: Plant. Water. Harvest. Store is full.
+# It was switched off. One light stays on for the people who left.
+logbook.machine.2: One light is on. Somebody may come home.
+logbook.officer.1: Your permit, please.
+# The joke: what is nearly right needs a form of its own.
+logbook.officer.2: Your form is nearly right. Nearly is another form.
+# One is she herself, and everybody. Polite on top, sharp below.
+logbook.lady.1: One would see more without you.
+# She lets the player stay, and moves him a little, as one hangs a picture.
+logbook.lady.2: A little to the left. Yes. One gets used to you.
+# He is proud of his walls and glad that somebody comes at last.
+logbook.commander.1: Have you seen our walls? Please, take your time.
+# He wrote down ninety pages of questions about the attack.
+logbook.commander.2: Page two of ninety. Which tower did you like best?
+# She warns everybody at once, also when one is meant. This time there is nothing to warn of.
+logbook.siren.1: Attention. Everybody is looking well today. This means you.
+# He does not look up from his book, and answers a beat late.
+logbook.lamp.1: Pardon? Ah, yes. I am only finishing the page.
+# He looked up, and the harbour is lit. He waits for a ship and does not say so.
+logbook.lamp.2: I read by the window now. Nobody has knocked yet.
+# The calm voice from the cockpit. He is always wrong about where he is, and never knows it.
+logbook.pilot.1: This is your pilot. We are exactly where I planned.
+# Solemn. He swore to guard something, and has lost sight of what.
+logbook.knight.1: I have sworn to guard this. I am almost sure what it is.
+# A host at her table. No is not an answer there.
+logbook.kettle.1: Sit down first. Whoever says no gets a small plate.
+# He counts everything twice, also one visitor.
+logbook.level.1: One visitor. One moment, I count again.
+# He listens to everything, and wants quiet for his recording.
+logbook.needle.1: Softly, please. I can hear you blink.
+# A smith of heavy armour: what is light is not safe.
+logbook.bellows.1: You weigh too little. Something can be done about that.
+# He whispers. His cage is empty, and he does not admit that the bird is gone.
+logbook.cage.1: Please, quietly. The bird is only out for a moment.
+# A cheerful operator. Whoever is connected, it is right.
+logbook.plug.1: You are through. They say it is for you.
+# After Coral: its line home is free, and nobody has spoken. The player never says a word. Friendly, no reproach.
+logbook.plug.2: I keep your line open. You only have to say something.
+# One sentence about each people, told dry and friendly. Three rows at most.
+# The own people: columns of basalt are raised and made level, never built.
+logbook.basalt: They do not build: they raise the rock and keep it level.
+# Hood's people, who sneak and hide.
+logbook.keep: They hide everything, also what nobody is looking for.
+# Machines whose people left long ago.
+logbook.saucer: Machines that go on with their work, though nobody is home.
+# Officers of a station.
+logbook.tether: They stamp forms, and there is a form for the stamp.
+# White, round houses. All for the view.
+logbook.shell: They keep the view clean, and you stand in it.
+logbook.fortress: They have built walls for a hundred years and hope for a guest.
+# The name of the last page: below it each galaxy with `7 of 21`, and a dot for each planet.
+logbook.planets: Planets
 
 # WHO SPEAKS, over his words.
 # A name is what the figure looks like, or its role: the everyday word of the language for it.
@@ -687,8 +980,18 @@ who.knight: Knight
 who.pilot: Pilot
 # The thing that boils water on a stove, with a spout and a handle. She keeps an inn.
 who.kettle: Kettle
-# The lantern on top of a lighthouse, and its keeper: he looks like a lantern with six panes. He.
+# The lantern on top of a lighthouse, and its keeper: a robot in a sou'wester with the lens of a lighthouse for a face. He.
 who.lamp: Lamp
+# The bellows of a forge, and the smith who owns them, in armour that is much too heavy. One figure. He.
+who.bellows: Bellows
+# The tool of a builder: a bar with a bubble in a glass. Not a level of a game, not a pair of scales. He.
+who.level: Level
+# The needle of a gramophone, not one to sew with. He.
+who.needle: Needle
+# A cage for a bird, with a dome. He keeps the rarest bird, and it is gone.
+who.cage: Cage
+# The plug at the end of a cord, in an old telephone exchange. It.
+who.plug: Plug
 
 # SCREEN READER. Never seen, only heard, for people who play without seeing. Room for as much as is needed.
 # A tile: what stands there, whose it is, what can be done. "unit, rank 1, can move", "base, blue, can be taken".
@@ -729,6 +1032,7 @@ said.goal-land: Goal: {own} of {wanted} land, held {held} of {turns} turns
 said.goal-land turns=1: Goal: {own} of {wanted} land
 said.goal-ore: Goal: {wanted} ore more in one turn
 said.goal-energy: Goal: {wanted} energy more in one turn
+said.goal-hold-out: Goal: keep a base for {turns} turns, {left} to go
 said.can-win: You can win
 # A skill that a rival has learnt.
 said.has-it: {side} has it
@@ -767,9 +1071,6 @@ said.gives: gives {gift}
 said.coins: Coins, {now}
 said.page-before: Page before
 said.next-page: Next page
-said.size: Size {size}
-said.rivals: Rivals {rivals}
-said.sharp: Sharp {sharp}
 said.number: Number {number}
 
 # The web page, for search engines and for screen readers: its name, and what the game is, about 60 letters.

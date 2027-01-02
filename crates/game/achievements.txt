@@ -9,7 +9,27 @@ galena 20
 amber 20
 flint 20
 granite 30
+jet 10
+slate 10
+mica 10
+pyrite 10
+pumice 10
+onyx 20
+salt 10
+chalk 10
+opal 10
+jasper 10
+gneiss 10
+quartz 20
+marble 10
+clay 10
+agate 10
+coral 10
+garnet 10
+krateron 30
 planets21 50 steps 21
+planets50 25 steps 50
+planets75 35 steps 75
 hard1 15
 hard10 30 steps 10
 hard21 50 steps 21
@@ -25,6 +45,9 @@ late 15
 moved 15
 learn5 15
 spires50 20 steps 50
+hold 10
+fog 10
+favour 10
 free1 10
 free10 25 steps 10
 rivals3 20

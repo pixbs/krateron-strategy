@@ -10,7 +10,7 @@
 #   harvest bongkar: stone, not crops      again: ulangi (the planet), jalan lagi (the skill)
 #   eat, feed: makan, memberi makan (units), memasok (drills): the pictures of the game stay
 #
-# Names: Cincin, Tudung, Mesin, Petugas, Nyonya, Komandan, Sirene, Ksatria, Pilot. The galaxies are the rocks: id-story.txt.
+# Names: Cincin, Tudung, Mesin, Petugas, Nyonya, Komandan, Sirene, Ksatria, Pilot. The solar systems are the rocks: id-story.txt.
 #
 # The player is "kamu". Officers, the lady and the commander say "Anda", and are called so.
 # Ring and Hood say "kita" with the player, "kami" to anybody else.
@@ -61,17 +61,26 @@ key.easier: Mudah +{ore}
 key.hard: Kunjungan kedua
 key.language: Bahasa
 key.guide: Panduan
+key.logbook: Jurnal
 key.title: Krateron
 key.play: Main
 key.free: Bebas
-key.galaxies: Galaksi
+key.galaxy: Galaksi
 key.page-before: Sebelumnya
 key.next-page: Lanjut
 key.find: Cari
-key.size: Ukuran
-key.rivals: Lawan
-key.sharp: Tangguh
 key.new: Baru
+key.small: Kecil
+key.middle: Sedang
+key.large: Besar
+key.land: Lahan {percent}%
+key.hold-out: Bertahan
+key.ground: Medan
+key.colours: Warna
+seat.sharp: Tangguh {sharp}
+seat.person: Pemain
+seat.none: Kosong
+seat.ai: AI
 key.unit: Unit
 key.rank-up: Naikkan
 key.panels: Panel
@@ -109,6 +118,8 @@ key.motion: Animasi
 key.speed-1: Tempo 1
 key.speed-2: Tempo 2
 key.speed-3: Tempo 3
+key.follow: Ikuti lawan
+key.north: Utara di atas
 key.talks-once: Dialog sekali
 key.talks-every: Dialog setiap kali
 key.unhear: Dengar lagi
@@ -224,7 +235,7 @@ base.gives-both: Memberi 1 bijih dan 1 energi per giliran.
 base.gives-ore: Memberi 1 bijih per giliran.
 base.seat: Pusat lahanmu.
 base.units: Unit baru muncul di sini.
-base.new-unit: Di lahanmu, unit baru bisa langsung jalan. Di lahan lain tidak.
+base.new-unit: Unit baru di lahanmu masih bisa jalan. Di lahan baru, jatah jalannya sudah terpakai.
 base.lands: Di dalam maupun di luar lahanmu, unit baru bisa langsung jalan.
 panels.text: Memberi {energy} energi per giliran.
 drill.text: Mengubah 3 energi jadi {ore} bijih per giliran.
@@ -243,6 +254,9 @@ guarded.tower: Ada menara di sebelahnya.
 guarded.high-tower: Ada menara tinggi di sebelahnya.
 guarded.needs: Butuh unit pangkat {rank}.
 guarded.never: Tak ada yang bisa masuk selama ia punya energi.
+fog.name: Kabut
+fog.text: Kamu belum pernah ke sini. Unit tak bisa masuk selama ada kabut.
+fog.before: Ini yang terakhir kamu lihat. Unit tak bisa masuk sebelum kamu lihat lagi.
 guarded.nobody: Tutup
 missed.name: Bukan di situ
 missed.text: Tak ada yang dibeli.
@@ -256,27 +270,32 @@ turn.name: Giliran {side}
 climbs.name: Harga naik
 climbs.text: Berikutnya, {thing} seharga {price} bijih. Setiap {thing} milikmu menambah 1.
 starves.name: Energi kurang
-starves.text: {units} unit padam di akhir giliran ini.
+starves.text: {units} unit padam setelah giliran ini, lalu hilang.
 # The name of a plate has room for some 19 letters: what happens then stands in the text.
 wins.name: {side}: {turns} giliran
 wins.text: Lalu mereka menang. Rebut lahan lebih cepat daripada mereka merebutnya kembali.
 can-win.name: Kamu bisa menang
-can-win.text: Menang sekarang, atau main terus sampai seluruh planet milikmu.
+can-win.text: Menang sekarang, atau main terus sampai seluruh planet milikmu. Giliran ekstra tak mengurangi skor.
 hold.name: Lahan cukup
 hold.text: Bertahan {turns} giliran lagi, lalu kamu menang.
 cut.name: Lahanmu terbelah
 cut.text: Tiap bagian punya markas dan gudang sendiri. Satukan lagi.
+joins.name: Lahanmu menyatu lagi
+joins.text: Satu markas cukup: yang lain sudah tak ada. Isi gudangnya juga jadi satu.
+wakes.name: Bormu bekerja lagi
+wakes.text: Mengubah {energy} energi jadi {ore} bijih per giliran.
 stuck.name: Semua buntu
 stuck.text: Setelah giliran ini kamu kalah.
 stuck.open: Tarik mundur satu unit, lalu permainan berlanjut.
 rival.lost-base: {side} kehilangan markas
-rival.lost-base-text ore=0: Mereka mendirikan yang baru.
-rival.lost-base-text: Bagus: sebagian bijihnya jadi milikmu. Mereka mendirikan yang baru.
+rival.lost-base-text ore=0: Selama masih punya petak kosong, mereka mendirikan yang baru.
+rival.lost-base-text: Sebagian bijihnya milikmu. Selama masih punya petak kosong, mereka mendirikan markas baru.
+rival.lost-base-fog: Kalau ada yang baru, letaknya di dalam kabut.
 rival.cut: {side} terbelah
-rival.cut-energy: Mereka dapat tambahan 1 bijih. Bagus kalau unit mereka kelaparan di sana.
+rival.cut-energy: Sekarang tiap bagian punya markas sendiri. Di tempat yang kurang energi, unit padam lalu hilang.
 rival.cut-ore: Buruk bagimu: markas barunya memberi mereka tambahan 1 bijih.
 rival.lost-units: {side} kehilangan {units} unit
-rival.lost-units-text: Terputus, tanpa tempat untuk markas.
+rival.lost-units-text: Lahannya terputus. Tak ada petak kosong untuk markas.
 
 # What wins.
 goal.name: Tujuan
@@ -290,6 +309,10 @@ goal.you-make-energy: Hasilmu {energy}.
 goal.take-all: Rebut semua petak {side}.
 goal.take-all-others: Rebut semua petak lawan.
 goal.left: Tersisa {tiles}.
+goal.hold-out: Pertahankan markasmu selama {turns} giliran.
+goal.turns-left left=0: Kamu berhasil bertahan.
+goal.turns-left: Tersisa {left} giliran.
+wave.text: Muncul di sini giliran berikutnya, kecuali petak ini terisi.
 
 # The plate at the start of a turn, when rivals took something: "1 unit dan 2 petak. Direbut Biru pangkat 2."
 lost.name: Kerugianmu
@@ -300,10 +323,10 @@ lost.bases: {bases} markas
 lost.took: Direbut unit {side} pangkat {rank}.
 lost.took-two: Direbut unit {side} pangkat {rank} dan unit {other} pangkat {other_rank}.
 lost.took-many: Direbut {units} unit.
-lost.cut: Lahannya diputus unit {side} pangkat {rank}. Tak ada tempat untuk markas.
-lost.cut-two: Lahannya diputus unit {side} pangkat {rank} dan unit {other} pangkat {other_rank}. Tak ada tempat untuk markas.
-lost.cut-many: Lahannya diputus {units} unit. Tak ada tempat untuk markas.
-lost.cut-some: {units} unit terputus. Tak ada tempat untuk markas.
+lost.cut: Lahannya diputus unit {side} pangkat {rank}. Tak ada petak kosong untuk markas.
+lost.cut-two: Lahannya diputus unit {side} pangkat {rank} dan {other} pangkat {other_rank}. Tak ada petak kosong untuk markas.
+lost.cut-many: Lahannya diputus {units} unit. Tak ada petak kosong untuk markas.
+lost.cut-some: {units} unit terputus. Tak ada petak kosong untuk markas.
 lost.dark: Energinya habis.
 lost.dark-some: {units} unit kehabisan energi.
 
@@ -316,7 +339,7 @@ since.it-took-unit: Ia mengalahkan unit pangkat {lost} milikmu.
 since.it-took-both: Ia merebut unit pangkat {lost} dan {thing} milikmu.
 since.base: Markasmu jatuh. Di sini berdiri yang baru.
 since.dark: Unitmu kehabisan energi.
-since.cut-off: Unitmu terputus, tanpa tempat untuk markas.
+since.cut-off: Unitmu terputus. Tak ada petak kosong untuk markas.
 since.land: Satu giliran lalu, ini masih milikmu.
 
 # LESSONS: four rows of about 22 letters.
@@ -327,7 +350,7 @@ lesson-name.skills: Keahlian
 lesson-name.bases: Markas
 lesson.land: Satu unit merebut satu petak per giliran. Ketuk unitnya, lalu petak terang.
 lesson.unit: Markasmu menjual unit. Bayarnya bijih. Tiap unit merebut satu petak per giliran.
-lesson.energy: Unit memakannya, lahan memberinya. Rebut lahan, atau satu unit padam.
+lesson.energy: Unit memakannya, lahan memberinya. Rebut lahan, atau unit padam lalu hilang.
 lesson.skills: Pelajari dengan bijih. Berlaku selama di planet ini.
 lesson.bases: Unit pangkat 2 bisa masuk markas. Seperempat bijihnya jadi milikmu.
 lesson.rank-2: Naikkan pangkat satu unit. Ia bisa merebut pangkat 1, bor dan markas.
@@ -387,16 +410,24 @@ skill.learnt: Sudah dipelajari.
 skill.you-have: Kamu punya {ore}.
 skill.learn-first: Pelajari {skill} dulu.
 skill.win-planet: Menangkan {planet} untuk mendapatkannya.
+skill.has-it: {side} sudah punya.
+skill.have-it: Mereka sudah punya.
 
 # What a planet gives besides skills.
 gift.free: Bebas
 gift.size-6: Ukuran 6
 gift.rivals-3: 3 lawan
 gift.sharp: Tangguh
+gift.fog: Kabut
+gift.hold: Bertahan
+gift.end: Semuanya
 gift-text.free: Planet-planet tanpa nama.
 gift-text.size-6: Ukuran 6 di main bebas.
 gift-text.rivals-3: Lawan ketiga di main bebas.
 gift-text.sharp: Lawan paling tangguh di main bebas.
+gift-text.fog: Kabut di main bebas.
+gift-text.hold: Tujuan baru di main bebas.
+gift-text.end: Unit dan gedung dari semua bangsa, di toko.
 
 # THE END of a match
 end.name: {planet}|direbut {side}
@@ -429,8 +460,8 @@ advice.ore: Bijihmu cuma menumpuk di gudang. Pakailah.
 advice.faster: Mereka lebih cepat. Lihat seluruh planet dan ambil sisi yang kosong dulu.
 
 # THE MAP
-map.galaxies: Galaksi
-map.tap-galaxy: {won} dari {all} planet milikmu. Ketuk satu galaksi.
+map.tap-system: {won} dari {all} planet milikmu. Ketuk satu tata surya.
+map.swipe: {won} dari {all} planet milikmu. Geser ke galaksi lain.
 map.tap-planet: {won} dari {all} planet milikmu. Ketuk salah satu.
 map.closed: Terkunci
 map.win-first: Menangkan {planets} dulu.
@@ -440,6 +471,11 @@ map.win: {galaxy} dulu
 map.win-of: Raih {needs}/{all}
 map.you-have: Punyamu
 map.you-get: Hadiah
+cloud.home: Kampung kita
+cloud.lost: Barang hilang
+cloud.swapped: Tukar rumah
+cloud.far: Antah berantah
+cloud.sky: Langit lepas
 
 # THE WEEKLY PLANET
 week.name: Planet pekan ini
@@ -448,9 +484,9 @@ week.ready: Percobaan hari ini siap
 week.is-open: Belum selesai
 week.best: Skor terbaikmu pekan ini: {score}
 week.last: Skor terbaikmu pekan lalu: {score}
-week.new: Planet yang sama untuk semua
+week.new: Planet pengembara, sama untuk semua
 week.a-day: Coba sekali sehari. Skor terbaik yang dihitung.
-week.ends: Berakhir {days} hari lagi.
+week.ends: Pergi dalam {days} hari.
 week.next: Bisa coba lagi dalam {hours} jam.
 week.open ago=0: Percobaan hari ini belum selesai.
 week.open ago=1: Percobaan kemarin belum selesai.
@@ -473,16 +509,35 @@ key.store: Toko
 store.units: Unit
 store.buildings: Gedung
 store.planet: Planet
+store.colours: Warna
+colours.ice: Es
+colours.pearl: Mutiara
+colours.moss: Lumut
+colours.lava: Lava
+colours.sand: Pasir
+colours.moor: Rawa
+colours.deep: Safir
+colours.ash: Abu
+colours.ink: Tinta
+colours.violet: Violet
+colours.rust: Karat
+colours.brass: Kuningan
+colours.copper: Tembaga
+colours.rose: Mawar
+colours.bone: Tulang
+colours.mint: Mint
+colours.ember: Bara
+colours.garnet: Delima
+store.unfit: Tak cocok dengan tanah ini
 store.buy: Beli
 store.use: Pakai
 store.in-use: Dipakai
+store.free: Untuk main bebas
 store.yours: Milikmu
 store.short: Kurang {coins} koin
 store.price: {coins} koin
 
 # FREE PLAY
-free.planet: Planet {number}
-free.number: Nomor ini selalu memberi planet yang sama.
 free.size: Ukurannya dulu.
 free.rivals: Lalu jumlah lawan.
 free.sharp: Lalu seberapa tangguh lawanmu.
@@ -499,6 +554,7 @@ guide-name.skills: Keahlian
 guide-name.bases: Markas
 guide-name.towers: Menara
 guide-name.win: Menang dan kalah
+guide-name.hold-out: Bertahan
 guide.land: Satu unit merebut satu petak per giliran, di sebelah lahanmu. Sebelumnya ia bisa jalan sampai 4 petak di lahanmu sendiri.
 guide.ore: Markasmu memberi 1 bijih per giliran, bor 2. Makin banyak kamu punya, makin mahal yang berikutnya.
 guide.units: Unit pangkat 1, satu garis, merebut lahan kosong, milik lawan juga. Pangkat 2, dua garis, merebut unit pangkat 1, bor dan markas. Pangkat 3 juga merebut menara, dan semua unit.
@@ -507,6 +563,117 @@ guide.skills: Planet yang kamu menangkan memberi keahlian untuk selamanya. Di ti
 guide.bases: Unit pangkat 2 bisa merebut markas. Lahan tanpa markas mendirikan yang baru di petak tanpa unit. Kalau tak ada petak begitu, semuanya hilang, unit juga.
 guide.towers: Menara menjaga petaknya dan petakmu di sebelahnya: unit pangkat 1 dan 2 tak bisa masuk. Menara tinggi menahan semua, 3 energi per giliran. Energi habis, tak ada yang ditahan.
 guide.win: Kuasai lahan sampai garis, biasanya 3 giliran, atau habisi semua markas lawan: lalu menang atau main terus. Kamu kalah kalau lawan lebih dulu melakukannya, atau markasmu habis. Kalau semua buntu, kamu kalah.
+guide.hold-out: Kadang markasmu harus bertahan sampai giliran terakhir selesai. Bilah di sekeliling planet menunjukkan giliran yang lewat. Giliran berikutnya, unit lawan muncul di petak bertanda, kecuali petak itu terisi.
+
+# FAVOURS
+# A favour is a "permintaan". Kettle and Bellows say "kamu" and "-ku".
+# Lamp, Siren, Pilot, Knight, Level, Needle, Cage and Plug say "saya" and "Anda", and win with "menanglah".
+key.favours: Permintaan
+key.other-favour: Ganti
+said.favour-done: satu sudah selesai
+end.favour: Permintaan dari {who}
+end.favours: {favours} permintaan
+favour.cut-off: Dengan sekali jalan, putuskan dua unit lawan dari markasnya. Hemat dua pertarungan.
+favour.cut-off.thanks: Satu petak cukup. Tak ada yang harus bertarung.
+favour.base-first: Rebut satu markas sebelum merebut satu unit pun. Jangan sampai ketahuan.
+favour.base-first.thanks: Masuk, lalu keluar. Aku sendiri hampir tak melihatnya.
+favour.six-drills: Perintah: bangun bor. Ulangi sampai ada enam bor.
+favour.six-drills.thanks: Enam bor ditemukan. Gudang penuh. Buang.
+favour.lose-base: Biarkan satu markasmu direbut, tapi tetap menang. Markas curian ramai pengunjung.
+favour.lose-base.thanks: Dicuri itu kata yang berat. Bilang saja kamu meleng sebentar.
+favour.build-nothing: Pertanyaan 12. Bisakah Anda menang tanpa membangun apa pun? Dari dulu saya ingin mencobanya.
+favour.build-nothing.thanks: Benar, tidak ada yang dibangun. Padahal kami sudah seratus tahun membangun.
+favour.three-bases: Mohon rebut tiga markas dalam satu laga. Kami perlu tiga cap.
+favour.three-bases.thanks: Tiga cap, bagus sekali. Formulirnya kami baca empat puluh tahun lagi.
+favour.one-hunter: Tugas untuk satu unit: rebut tiga unit lawan. Alasan: gulma.
+favour.one-hunter.thanks: Gulma dicabut: tiga. Pekerja: satu. Bagus.
+favour.sweep-land: Menanglah tanpa satu karang pun di lahan Anda. Kami suka pemandangan yang bersih.
+favour.sweep-land.thanks: Tidak ada satu karang pun. Hampir enak dipandang.
+favour.two-units: Menang tanpa pernah punya lebih dari dua unit. Tiap unit perlu makan.
+favour.two-units.thanks: Dua sudah cukup. Jangan bilang ke yang lain.
+favour.three-taken: Pertanyaan 30. Bisakah Anda merebut tiga unit atau gedung lawan dalam satu giliran?
+favour.three-taken.thanks: Tiga dalam satu giliran. Buku catatan kami jadi penuh.
+favour.play-on: Capai tujuan. Jangan menang. Lanjutkan dua giliran lagi. Alasan: tidak ada jawaban.
+favour.play-on.thanks: Jawaban ditemukan. Sudah cukup sejak dua giliran lalu. Bagus.
+favour.no-tower: Menang tanpa menara. Aku mau lihat, bisa atau tidak.
+favour.no-tower.thanks: Ternyata bisa. Dari dulu aku sudah bilang. Jangan tanya siapa-siapa.
+favour.rank-three: Naikkan satu unit ke pangkat 3. Kata buku saya, mereka besar sekali.
+favour.rank-three.thanks: Sudah lewat, ya? Saya terlambat menengok. Tidak apa-apa.
+favour.spare-one: Dua lawan: menanglah tanpa pernah masuk lahan salah satunya. Saya bersumpah damai dengannya.
+favour.spare-one.thanks: Damai terjaga. Dengan yang mana, saya hampir yakin.
+favour.ten-fed: Kumpulkan sepuluh unit sekaligus, jangan ada yang padam. Tak ada yang pulang lapar.
+favour.ten-fed.thanks: Sepuluh, semuanya kenyang. Masih kurus-kurus. Ayo duduk.
+favour.stay-put: Perhatian. Menanglah, tapi satu unit harus tetap di petaknya dari awal sampai akhir.
+favour.stay-put.thanks: Sudah saya suruh pergi, dua kali. Ia tetap di situ. Bagus sekali.
+favour.second-base: Ini pilot Anda. Pemberhentian berikutnya: seberang air. Dirikan markas kedua di sana.
+favour.second-base.thanks: Markas kedua. Sekarang saya menuju keduanya, tepat di jalur.
+favour.equal-build: Menanglah dengan panel sebanyak bor, masing-masing minimal dua. Itu baru rata.
+favour.equal-build.thanks: Panel dan bor, satu banding satu. Akhirnya rata juga.
+favour.take-none: Menang tanpa merebut satu unit lawan pun. Jangan sampai mereka kenapa-kenapa.
+favour.take-none.thanks: Tak ada yang tergores. Itu baru kerja yang aman.
+favour.again-twice: Gunakan Jalan lagi dua kali dalam satu giliran. Langkah yang bagus boleh diputar ulang.
+favour.again-twice.thanks: Dua kali dalam satu giliran. Indah. Rekaman kedua saya simpan.
+favour.late-attack: Sst. Menanglah, tapi jangan masuk lahan lawan sebelum giliran 8. Burungnya tidur.
+favour.late-attack.thanks: Tidak ada yang bangun. Tidak ada yang bertanya. Terima kasih. Sst.
+favour.two-lines: Dalam satu giliran, rebut masing-masing satu unit dari dua lawan. Keduanya saya sambungkan.
+favour.two-lines.thanks: Anda tersambung ke keduanya sekaligus. Kata mereka: salah sambung.
+favour.high-tower: Bangun satu menara tinggi. Buku saya menyebutnya mercusuar.
+favour.high-tower.thanks: Oh, itu rupanya. Di buku lebih besar.
+favour.spare-spires: Perhatian. Menanglah tanpa membersihkan satu karang pun. Mereka sangat berani.
+favour.spare-spires.thanks: Perhatian, karang. Anda semua aman. Sudah saya hitung. Dua kali.
+favour.three-quarters: Menanglah dengan menguasai tiga perempat lahan. Saya suka landasan panjang.
+favour.three-quarters.thanks: Tempatnya luas. Semuanya saya pakai. Sengaja.
+favour.spare-buildings: Menanglah tanpa memasuki panel atau bor lawan. Ksatria tidak mengusik dapur.
+favour.spare-buildings.thanks: Makan malam mereka tetap hangat. Begitulah cara menang. Saya kira.
+favour.three-rivals: Menangkan laga dengan tiga lawan. Mejanya sudah kutata untuk empat orang.
+favour.three-rivals.thanks: Empat orang satu meja. Tiga pulang duluan. Berarti lebih banyak untukmu.
+favour.exact-tiles: Menanglah dengan petak tepat sebanyak yang diminta tujuan. Jangan lebih satu pun.
+favour.exact-tiles.thanks: Sebentar. Saya hitung lagi. Tidak lebih satu pun. Terima kasih.
+favour.idle-turn: Menanglah, tapi lewati satu giliran tanpa melakukan apa pun. Saya merekam heningnya.
+favour.idle-turn.thanks: Indah. Satu giliran penuh tanpa apa-apa. Rekaman terbaik saya.
+favour.all-raised: Menang dengan dua unit atau lebih, tanpa unit pangkat 1. Pangkat 1 terlalu ringan.
+favour.all-raised.thanks: Berat, semuanya. Kutimbang satu-satu. Aman.
+
+# THE LOGBOOK: three rows at most.
+logbook.title: Jurnal
+logbook.nobody: Kalian belum bertemu.
+logbook.nowhere: Kamu belum pernah ke sana.
+logbook.ring.1: Aku pegang hitungannya. Kamu pegang planetnya.
+logbook.ring.2: Kaum basal bersatu lagi. Kita lihat siapa saja yang ada di luar sana.
+logbook.ring.3: Tudung sekarang ikut kita. Aku tidak ditanya.
+logbook.ring.4: Mereka semua mau sesuatu darimu. Aku punya daftarnya.
+logbook.other.1: Aku pegang hitungannya. Aku yang bilang duluan.
+logbook.other.2: Kami berdua tak mau tukar. Itu juga aku yang bilang duluan.
+logbook.hood.1: Jangan lihat aku. Biasa saja.
+logbook.hood.2: Kamu tak pernah menolak. Jadi, aku ikut.
+logbook.hood.3: Di versiku, sebagian besar itu jasaku.
+logbook.machine.1: Tanam. Siram. Panen. Gudang penuh.
+logbook.machine.2: Satu lampu menyala. Mungkin ada yang pulang.
+logbook.officer.1: Tolong surat izinnya.
+logbook.officer.2: Formulir Anda hampir benar. Untuk “hampir”, formulirnya lain.
+logbook.lady.1: Tanpa Anda, lebih banyak yang terlihat.
+logbook.lady.2: Agak ke kiri. Ya. Lama-lama terbiasa juga dengan Anda.
+logbook.commander.1: Sudah melihat tembok kami? Silakan, pelan-pelan saja.
+logbook.commander.2: Halaman dua dari sembilan puluh. Menara mana favorit Anda?
+logbook.siren.1: Perhatian. Hari ini semua orang tampak sehat. Maksudnya Anda.
+logbook.lamp.1: Ya? Oh, baik. Saya hanya menyelesaikan halaman ini.
+logbook.lamp.2: Sekarang saya membaca di dekat jendela. Belum ada yang mengetuk.
+logbook.pilot.1: Ini pilot Anda. Kita berada tepat di tempat yang saya rencanakan.
+logbook.knight.1: Saya telah bersumpah menjaga ini. Saya hampir yakin tahu apa ini.
+logbook.kettle.1: Duduk dulu. Yang menolak dapat piring kecil.
+logbook.level.1: Satu tamu. Sebentar, saya hitung lagi.
+logbook.needle.1: Mohon tenang. Kedipan mata Anda terdengar.
+logbook.bellows.1: Bobotmu kurang. Itu bisa diatur.
+logbook.cage.1: Mohon pelankan suara. Burungnya hanya keluar sebentar.
+logbook.plug.1: Anda sudah tersambung. Katanya ini untuk Anda.
+logbook.plug.2: Saluran Anda tetap saya buka. Anda tinggal bicara.
+logbook.basalt: Mereka tak membangun: batu ditinggikan, lalu diratakan.
+logbook.keep: Semua mereka sembunyikan, juga yang tak dicari siapa pun.
+logbook.saucer: Mesin yang terus bekerja, meski tak ada siapa-siapa di rumah.
+logbook.tether: Mereka mengecap formulir. Untuk capnya ada formulir juga.
+logbook.shell: Mereka mau pemandangan bersih. Kamu ada di tengahnya.
+logbook.fortress: Seratus tahun mereka membangun tembok, sambil menanti tamu.
+logbook.planets: Planet
 
 # WHO SPEAKS
 who.ring: Cincin
@@ -521,6 +688,11 @@ who.knight: Ksatria
 who.pilot: Pilot
 who.kettle: Ceret
 who.lamp: Lentera
+who.bellows: Ububan
+who.level: Waterpas
+who.needle: Jarum
+who.cage: Sangkar
+who.plug: Colokan
 
 # SCREEN READER
 said.unit: unit, pangkat {rank}
@@ -555,6 +727,7 @@ said.goal-land: Tujuan: {own} dari {wanted} lahan, bertahan {held} dari {turns} 
 said.goal-land turns=1: Tujuan: {own} dari {wanted} lahan
 said.goal-ore: Tujuan: {wanted} bijih lagi dalam satu giliran
 said.goal-energy: Tujuan: {wanted} energi lagi dalam satu giliran
+said.goal-hold-out: Tujuan: pertahankan markasmu, tersisa {left} dari {turns} giliran
 said.can-win: Kamu bisa menang
 said.has-it: {side} sudah punya
 said.costs: {ore} bijih
@@ -587,9 +760,6 @@ said.gives: memberi {gift}
 said.coins: Koin, {now}
 said.page-before: Halaman sebelumnya
 said.next-page: Halaman berikutnya
-said.size: Ukuran {size}
-said.rivals: Lawan {rivals}
-said.sharp: Ketangguhan {sharp}
 said.number: Nomor {number}
 
 # The web page

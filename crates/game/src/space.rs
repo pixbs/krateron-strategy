@@ -3,7 +3,7 @@
 use std::f64::consts::TAU;
 
 use kit::{Picture, Tone};
-use rules::{Galaxy, Level, Star, galaxies, planets};
+use rules::{Galaxy, Level, Star, clouds, galaxies, planets};
 
 use crate::play::hud::Zones;
 
@@ -17,6 +17,35 @@ const REACH: f64 = 22.;
 const BELT: usize = 26;
 /// The planet of free play is one of these spots up to this radius.
 pub(crate) const SMALL: f64 = 10.;
+/// So many clouds are made by hand. Behind them lies the open sky.
+const MADE: usize = 4;
+/// Where the suns of a cloud stand, from the first to the last, upright: right and down from its middle, both up to 1.
+/// Lying all of it lies on its side. A ring around nothing. Two arms, each the other one turned round. A way that winds
+/// from side to side. The first cloud has none: it lies as its galaxies open.
+const FORMS: [[[f64; 2]; 6]; 3] = [
+    [[0., 1.], [-0.95, 0.42], [0.95, 0.42], [-0.95, -0.42], [0.95, -0.42], [0., -1.]],
+    [[-0.9, 0.72], [0.45, 1.], [0.75, 0.16], [-0.75, -0.2], [-0.45, -1.], [0.9, -0.76]],
+    [[-0.7, 1.], [0.8, 0.72], [-0.05, 0.14], [-0.95, -0.36], [0.95, -0.42], [0., -1.]],
+];
+/// In the same way the suns of free play and of the weekly planet: they stand in every cloud.
+const OWN: [[[f64; 2]; 2]; 3] =
+    [[[0., 0.36], [0., -0.3]], [[-0.1, 0.46], [0.1, -0.52]], [[-0.9, 0.34], [0.95, 0.14]]];
+
+/// The form of a cloud behind the first one, and whether it is mirrored: so six in a row differ.
+fn form(cloud: usize) -> (usize, f64) {
+    ((cloud - 1) % FORMS.len(), if cloud >= MADE && cloud / FORMS.len() % 2 == 1 { -1. } else { 1. })
+}
+
+/// The lines that make the form of a cloud of so many suns, by their places: both sides of the ring, or from one to the
+/// next.
+fn lines(cloud: usize, count: usize) -> Vec<[usize; 2]> {
+    let steps = |far: usize| (far..count).map(move |to| [to - far, to]);
+    match form(cloud).0 {
+        0 if count > 2 => [[0, 1], [count - 2, count - 1]].into_iter().chain(steps(2)).collect(),
+        _ => steps(1).collect(),
+    }
+}
+
 /// The star of a galaxy, and its radius where there is room for it.
 fn star(galaxy: usize) -> (Star, f64) {
     let (star, radius) = galaxies()[galaxy].star;
@@ -35,7 +64,8 @@ fn reach(star: Star) -> f64 {
 /// The three distances.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(crate) enum At {
-    Galaxies,
+    /// The galaxies of one cloud: what the player calls a galaxy.
+    Cloud(usize),
     Sun(usize),
     Planet(usize),
     /// The planet of free play. There its own screen begins.
@@ -51,19 +81,21 @@ pub(crate) struct Camera {
     pub zoom: f64,
 }
 
-/// A way from where one stands now. `over`: to another galaxy, out until all suns are seen, over, and down.
+/// A way from where one stands now. `over`: out until this is seen, over, and down.
 #[derive(Clone, Copy, Debug)]
 pub(crate) struct Flight {
     pub from: Camera,
     pub to: At,
     pub ms: f64,
-    pub over: bool,
+    pub over: Option<At>,
 }
 
 impl Flight {
     pub fn long(&self) -> f64 {
         match self.to {
-            _ if self.over => 1500.,
+            _ if self.over.is_some() => 1500.,
+            // On from a finger that has let go.
+            At::Cloud(_) if self.from.zoom < 0.5 => 450.,
             At::Planet(_) | At::Free | At::Week => 700.,
             _ => 800.,
         }
@@ -85,11 +117,18 @@ pub(crate) struct Space {
     pub grand: f64,
     small: f64,
     suns: Vec<[f64; 2]>,
-    /// The suns that are no galaxies: free play, and the one of the weekly planet.
-    pub free: [f64; 2],
-    pub week: [f64; 2],
+    /// In each cloud the suns that are no galaxies: free play, and the one of the weekly planet.
+    frees: Vec<[f64; 2]>,
+    weeks: Vec<[f64; 2]>,
+    /// The cloud one is in: from its suns one comes to free play and to the weekly planet.
+    pub here: usize,
+    /// How far each cloud lies from the first one.
+    hubs: Vec<[f64; 2]>,
+    /// The same from one to the next, in pixels: a whole screen.
+    page: f64,
     /// Where the planet of free play stands on its own screen, and its radius there.
     pub lands: ([i32; 2], f64),
+    /// From where the first cloud is seen.
     all: Camera,
     /// The part of the field and of a turn where each planet stands at the start.
     orbits: Vec<[f64; 2]>,
@@ -101,6 +140,11 @@ pub(crate) fn of(planet: usize) -> usize {
     galaxies().iter().position(holds).expect("every planet of the map has a galaxy")
 }
 
+/// The cloud of a galaxy.
+pub(crate) fn cloud_of(galaxy: usize) -> usize {
+    clouds().iter().position(|cloud| cloud.galaxies.contains(&galaxy)).expect("every galaxy has a cloud")
+}
+
 /// The planets of a galaxy, by their place in the list of all.
 pub(crate) fn within(galaxy: usize) -> impl Iterator<Item = usize> {
     let ids = &galaxies()[galaxy].planets;
@@ -108,7 +152,7 @@ pub(crate) fn within(galaxy: usize) -> impl Iterator<Item = usize> {
 }
 
 /// How many have to be won one after the other before each of them.
-fn ranks<T>(all: &[T], opens: impl Fn(&T, &T) -> bool) -> Vec<usize> {
+pub(crate) fn ranks<T>(all: &[T], opens: impl Fn(&T, &T) -> bool) -> Vec<usize> {
     let mut ranks = vec![0; all.len()];
     for _ in all {
         for (i, one) in all.iter().enumerate() {
@@ -129,8 +173,9 @@ fn soft(part: f64) -> f64 {
 }
 
 impl Space {
-    /// `ends`: how far a lying map goes to the right, and where the words begin that stand below an upright one.
-    pub fn new(zones: &Zones, [right, low]: [i32; 2], stands: [i32; 2], grand: f64) -> Self {
+    /// `ends`: how far a lying map goes to the right, and where the words begin that stand below an upright one. `plate`:
+    /// where the plate of a lying one begins, and how far down it reaches.
+    pub fn new(zones: &Zones, [right, low]: [i32; 2], plate: [i32; 2], stands: [i32; 2], grand: f64) -> Self {
         let upright = zones.upright;
         let narrow = upright && !zones.low();
         let window = if upright {
@@ -170,13 +215,17 @@ impl Space {
             grand,
             small: if narrow { 10. } else { 8. },
             suns: Vec::new(),
-            free: [0.; 2],
-            week: [0.; 2],
+            frees: Vec::new(),
+            weeks: Vec::new(),
+            here: 0,
+            hubs: Vec::new(),
+            page: f64::from(if upright { zones.height } else { zones.width }),
             lands: (stands, grand),
             all: Camera { at: [0.; 2], zoom: 0.1 },
             orbits: planets().iter().map(|_| [0.6, 0.]).collect(),
         };
         new.lay_galaxies([width, height]);
+        new.lay_clouds([width, height], plate.map(f64::from));
         for galaxy in 0..galaxies().len() {
             new.lay_planets(galaxy);
         }
@@ -193,9 +242,10 @@ impl Space {
         self
     }
 
-    /// Those opened later lie farther on, those opened at the same time beside each other.
+    /// Those opened later lie farther on, those opened at the same time beside each other. So lies the first cloud.
     fn lay_galaxies(&mut self, [width, height]: [f64; 2]) {
-        let ranks = ranks(galaxies(), |a, b| b.after.contains(&a.id));
+        let first = &galaxies()[clouds()[0].galaxies.clone()];
+        let ranks = ranks(first, |a, b| b.after.contains(&a.id));
         let beside = |rank: usize| ranks.iter().filter(|one| **one == rank).count();
         let steps = |count: usize| count.max(2) as f64 - 1.;
         let most = (0..ranks.len()).map(beside).max().unwrap_or(1);
@@ -223,15 +273,73 @@ impl Space {
         };
         let ([tuff, obsidian, galena], [flint, granite]) =
             (["tuff", "obsidian", "galena"].map(sun), ["flint", "granite"].map(sun));
-        (self.free, self.week) = match () {
+        let (free, week) = match () {
             () if !self.upright => ([obsidian[0], flint[1]], [granite[0], flint[1]]),
             () if self.name < 90 => ([tuff[0], obsidian[1]], [obsidian[0], tuff[1]]),
             () => ([galena[0], tuff[1]], [flint[0], tuff[1]]),
         };
+        (self.frees, self.weeks) = (vec![free], vec![week]);
         // Their names lie below them.
-        let (middle, name) = (count * APART / 2., if self.upright { 19. } else { 14. } / zoom);
+        let (middle, name) = (count * APART / 2., self.name_below() / zoom);
         self.all.at = if self.upright { [0., name - middle] } else { [middle, name] };
         self.all.zoom = zoom;
+    }
+
+    /// So many pixels the names take below the suns.
+    fn name_below(&self) -> f64 {
+        if self.upright { 19. } else { 14. }
+    }
+
+    /// The other clouds, as large as the first one, each one screen behind the one before: upwards, lying to the right.
+    fn lay_clouds(&mut self, [width, height]: [f64; 2], [plate, under]: [f64; 2]) {
+        let (Camera { at: first, zoom }, name) = (self.all, self.name_below());
+        let (upright, middle) = (self.upright, self.middle);
+        let high = if upright { (height - 86.) / 2. } else { ((height - 80.) / 2.).min(92.) };
+        let is_low = upright && high < 85.;
+        // As far as the name of the last sun leaves room.
+        let up = (high - 48.).clamp(0., 6.) / high;
+        for (cloud, one) in clouds().iter().enumerate() {
+            let far = cloud as f64 * self.page / zoom;
+            let hub = if upright { [0., -far] } else { [far, 0.] };
+            self.hubs.push(hub);
+            if cloud == 0 {
+                continue;
+            }
+            let (form, side) = form(cloud);
+            // So many pixels from the middle of what one sees, where there is room as far as this to the right.
+            let pixels = |[x, y]: [f64; 2], right: f64| {
+                let x = x * side;
+                if upright {
+                    [x * ((width - 84.) / 2.).min(100.), y * high - name]
+                } else {
+                    [(right - width) / 2. - y * ((right - 100.) / 2.).min(195.), x * high - name]
+                }
+            };
+            // A sun that would stand at the plate moves all of them to its left.
+            let is_hidden = |spot: &[f64; 2]| {
+                let [x, y] = pixels(*spot, width);
+                !upright && middle[0] + x > plate - 20. && middle[1] + y < under + 14.
+            };
+            let right = if FORMS[form].iter().any(is_hidden) { plate } else { width };
+            let spot = |at: [f64; 2]| {
+                let [x, y] = pixels(at, right);
+                [first[0] + hub[0] + x / zoom, first[1] + hub[1] + y / zoom]
+            };
+            // Fewer suns leave out places between the first and the last one.
+            let (count, last) = (one.galaxies.len(), FORMS[form].len() - 1);
+            let steps = (count - 1).max(1);
+            self.suns.extend((0..count).map(|i| spot(FORMS[form][(i * last + steps / 2) / steps])));
+            let own = match form {
+                // Where a window is low they have no room below each other, or above the second sun.
+                0 if is_low => [[-0.45, -up], [0.45, -up]],
+                1 if is_low => [[-0.1, 0.52], OWN[form][1]],
+                2 if is_low => [[-0.6, 0.], [0.15, 1.]],
+                _ => OWN[form],
+            };
+            let [free, week] = own.map(spot);
+            self.frees.push(free);
+            self.weeks.push(week);
+        }
     }
 
     /// The entrance inside, the final planet outside and across from it, those in any order on one orbit.
@@ -268,11 +376,17 @@ impl Space {
         self.suns[galaxy]
     }
 
+    /// The suns of free play and of the weekly planet in a cloud.
+    pub fn own(&self, cloud: usize) -> [[f64; 2]; 2] {
+        [self.frees[cloud], self.weeks[cloud]]
+    }
+
     /// Where one of the countless planets around the sun of free play stands. The first one is the planet of its screen.
     pub fn belt(&self, i: usize, seconds: f64) -> [f64; 2] {
+        let [x, y] = self.frees[self.here];
         let (far, turn) = ([1., 0.84, 1.12, 0.94][i % 4], i as f64 / BELT as f64 + seconds / ROUND);
         let (sin, cos) = (turn * TAU).sin_cos();
-        [self.free[0] + self.field[0] * far * cos, self.free[1] + self.field[1] * far * sin]
+        [x + self.field[0] * far * cos, y + self.field[1] * far * sin]
     }
 
     /// The radius of a planet beside its sun.
@@ -287,8 +401,34 @@ impl Space {
 
     /// Where the weekly planet stands, alone around its sun.
     pub fn weekly(&self, seconds: f64) -> [f64; 2] {
+        let [x, y] = self.weeks[self.here];
         let (sin, cos) = ((0.88 + seconds / ROUND) * TAU).sin_cos();
-        [self.week[0] + self.field[0] * cos, self.week[1] + self.field[1] * sin]
+        [x + self.field[0] * cos, y + self.field[1] * sin]
+    }
+
+    /// The same camera, pulled so many pixels along the way from cloud to cloud.
+    pub fn pulled(&self, camera: Camera, by: f64) -> Camera {
+        let mut at = camera.at;
+        at[usize::from(self.upright)] -= by / camera.zoom;
+        Camera { at, ..camera }
+    }
+
+    /// Whether a cloud is seen from there, or the way from one to the next.
+    pub fn is_out(&self, camera: &Camera) -> bool {
+        (camera.zoom / self.all.zoom - 1.).abs() < 1e-6
+    }
+
+    /// Whether something of a cloud can be seen from there.
+    pub fn sees(&self, camera: &Camera, cloud: usize) -> bool {
+        let k = usize::from(self.upright);
+        let far = (self.stand(At::Cloud(cloud), 0.).at[k] - camera.at[k]).abs();
+        far < self.page / 2. * (1. / self.all.zoom + 1. / camera.zoom)
+    }
+
+    /// Whether the plate and the keys stand there: what is pulled along goes out of sight behind them.
+    pub fn is_covered(&self, camera: &Camera, spot: [i32; 2]) -> bool {
+        let k = usize::from(self.upright);
+        self.is_out(camera) && spot[k] >= self.window[k] + self.window[k + 2]
     }
 
     /// Where one stands to see it.
@@ -299,7 +439,10 @@ impl Space {
             Camera { at: [at[0] - aside(0), at[1] - aside(1)], zoom }
         };
         match at {
-            At::Galaxies => self.all,
+            At::Cloud(cloud) => {
+                let [x, y] = self.hubs[cloud];
+                Camera { at: [self.all.at[0] + x, self.all.at[1] + y], ..self.all }
+            }
             At::Sun(galaxy) => Camera { at: self.suns[galaxy], zoom: 1. },
             At::Planet(planet) => {
                 near(self.planet(planet, seconds), self.size(planet), (self.stands, self.grand))
@@ -314,14 +457,17 @@ impl Space {
         let (from, to) = (flight.from, self.stand(flight.to, seconds));
         let time = (flight.ms / flight.long()).clamp(0., 1.);
         let way = |k: f64| [0, 1].map(|i| mix(from.at[i], to.at[i], k));
-        if flight.over {
+        if let Some(over) = flight.over.filter(|_| !matches!(flight.to, At::Cloud(_))) {
+            let top = self.stand(over, seconds);
             let out = soft(time.min(1. - time) / 0.36);
             let (over, k) = (way(soft((time - 0.3) / 0.4)), out.powi(6));
             let near = if time < 0.5 { from.zoom } else { to.zoom };
-            let at = [0, 1].map(|i| mix(over[i], self.all.at[i], k));
-            return Camera { at, zoom: near * (self.all.zoom / near).powf(out) };
+            let at = [0, 1].map(|i| mix(over[i], top.at[i], k));
+            return Camera { at, zoom: near * (top.zoom / near).powf(out) };
         }
-        let part = soft(time);
+        // From cloud to cloud it goes on from the finger.
+        let is_pulled = flight.over.is_none() && (from.zoom / to.zoom - 1.).abs() < 1e-6;
+        let part = if is_pulled { 1. - (1. - time).powi(3) } else { soft(time) };
         let zoom = from.zoom * (to.zoom / from.zoom).powf(part);
         // What one flies to goes straight to the middle, however fast it grows.
         let whole = 1. / to.zoom - 1. / from.zoom;
@@ -329,12 +475,26 @@ impl Space {
         Camera { at: way(part), zoom }
     }
 
-    /// The galaxy that is open: nearer than the middle of the flight from all of them to a sun, and no other sun is nearer.
-    pub fn opened(&self, camera: &Camera) -> Option<usize> {
+    /// The galaxy that is open: nearer than the middle of the flight from its cloud to a sun, and no other sun is nearer, nor
+    /// the planet of free play or that of the week.
+    pub fn opened(&self, camera: &Camera, seconds: f64) -> Option<usize> {
         let far = |[x, y]: &[f64; 2]| (x - camera.at[0]).hypot(y - camera.at[1]);
-        let suns = self.suns.iter().chain([&self.free, &self.week]).map(far).enumerate();
+        let near = [self.belt(0, seconds), self.weekly(seconds)];
+        let own = self.frees.iter().chain(&self.weeks).chain(&near);
+        let suns = self.suns.iter().chain(own).map(far).enumerate();
         let (sun, _) = suns.min_by(|a, b| a.1.total_cmp(&b.1))?;
         (camera.zoom > self.all.zoom.sqrt() && sun < self.suns.len()).then_some(sun)
+    }
+
+    /// The planet that is near: nearer than the middle of the flight from its sun, and no other one is nearer.
+    pub fn approached(&self, camera: &Camera, seconds: f64) -> Option<usize> {
+        let stand = |planet: usize| self.stand(At::Planet(planet), seconds);
+        let far = |planet: usize| {
+            let [x, y] = stand(planet).at;
+            (x - camera.at[0]).hypot(y - camera.at[1])
+        };
+        let planet = within(self.opened(camera, seconds)?).min_by(|a, b| far(*a).total_cmp(&far(*b)))?;
+        (camera.zoom > stand(planet).zoom.sqrt()).then_some(planet)
     }
 
     pub fn is_upright(&self) -> bool {
@@ -361,7 +521,8 @@ impl Space {
         self.radius(galaxy, zoom) * reach(star(galaxy).0) + 1.
     }
 
-    /// All but the planets. `sun` tells how each galaxy stands, the last two how free play and the weekly planet do.
+    /// All but the planets, in the clouds that are open. `sun` tells how each galaxy stands, the last two how free play
+    /// and the weekly planet do.
     pub fn draw(
         &self,
         picture: &mut Picture,
@@ -371,15 +532,41 @@ impl Space {
         [free, week]: [Sun; 2],
     ) {
         draw_stars(picture, camera, seconds);
-        let (zoom, all) = (camera.zoom, 0..galaxies().len());
+        let zoom = camera.zoom;
         let at = |galaxy: usize| self.seen(camera, self.suns[galaxy]);
-        for (galaxy, one) in galaxies().iter().enumerate().filter(|_| zoom < 0.8) {
-            for before in all.clone().filter(|i| one.after.contains(&galaxies()[*i].id)) {
-                let (tone, long) = if sun(before).won { (Tone::Glacier, 3) } else { (Tone::Shade, 1) };
-                line(picture, at(before), at(galaxy), tone, long);
+        let start = |cloud: usize| clouds()[cloud].galaxies.start;
+        let open = (0..clouds().len()).filter(|cloud| sun(start(*cloud)).open);
+        let there: Vec<usize> = open.clone().filter(|cloud| self.sees(camera, *cloud)).collect();
+        if zoom < 0.5 {
+            for cloud in there.iter().filter(|cloud| **cloud >= MADE) {
+                self.draw_sky(picture, camera, seconds, *cloud);
             }
         }
-        for galaxy in all {
+        if zoom < 0.8 {
+            let is_end = |cloud: &usize| there.contains(cloud) || there.contains(&(cloud - 1));
+            for cloud in open.filter(|cloud| *cloud > 0).filter(is_end) {
+                self.draw_way(picture, camera, cloud);
+            }
+            for &cloud in &there {
+                let own = clouds()[cloud].galaxies.clone();
+                let all: Vec<[usize; 2]> = match cloud {
+                    0 => {
+                        let opens = |a: usize, b: usize| galaxies()[b].after.contains(&galaxies()[a].id);
+                        let to = |b: usize| own.clone().filter(move |a| opens(*a, b)).map(move |a| [a, b]);
+                        own.clone().flat_map(to).collect()
+                    }
+                    _ => lines(cloud, own.len()).iter().map(|two| two.map(|i| own.start + i)).collect(),
+                };
+                for [before, galaxy] in all {
+                    let (tone, long) = if sun(before).won { (Tone::Glacier, 3) } else { (Tone::Shade, 1) };
+                    line(picture, [at(before), at(galaxy)], tone, long, |spot| self.is_covered(camera, spot));
+                }
+            }
+        }
+        for galaxy in there.iter().flat_map(|cloud| clouds()[*cloud].galaxies.clone()) {
+            if self.is_covered(camera, at(galaxy)) {
+                continue;
+            }
             let ([x, y], Sun { open, aside, .. }) = (at(galaxy), sun(galaxy));
             for planet in within(galaxy) {
                 let radii = self.orbit(planet).map(|far| far * zoom);
@@ -400,8 +587,73 @@ impl Space {
                 draw_star(picture, star(galaxy).0, [x + aside, y], radius, seconds);
             }
         }
-        self.draw_free(picture, camera, seconds, free);
-        self.draw_week(picture, camera, seconds, week);
+        for cloud in there {
+            let [a, b] = self.own(cloud).map(|sun| !self.is_covered(camera, self.seen(camera, sun)));
+            if a {
+                self.draw_free(picture, camera, seconds, free, cloud);
+            }
+            if b {
+                self.draw_week(picture, camera, seconds, week, cloud);
+            }
+        }
+    }
+
+    /// A spot on the way from the last sun of the cloud before to the first one of this one, 0 to 1: a smooth curve that
+    /// leaves and comes the way the clouds lie.
+    fn way(&self, camera: &Camera, cloud: usize, part: f64) -> [f64; 2] {
+        let (k, first) = (usize::from(self.upright), clouds()[cloud].galaxies.start);
+        let [from, to] = [first - 1, first]
+            .map(|sun| [0, 1].map(|i| self.middle[i] + (self.suns[sun][i] - camera.at[i]) * camera.zoom));
+        let (mut a, mut b) = (from, to);
+        (a[k], b[k]) = (mix(from[k], to[k], 0.5), mix(from[k], to[k], 0.5));
+        let rest = 1. - part;
+        [0, 1].map(|i| {
+            rest.powi(3) * from[i] + 3. * rest * part * (rest * a[i] + part * b[i]) + part.powi(3) * to[i]
+        })
+    }
+
+    fn draw_way(&self, picture: &mut Picture, camera: &Camera, cloud: usize) {
+        /// More than it has pixels.
+        const STEPS: i32 = 3000;
+        let (mut last, mut far) = (self.way(camera, cloud, 0.), 0.);
+        for i in 1..=STEPS {
+            let spot = self.way(camera, cloud, f64::from(i) / f64::from(STEPS));
+            far += (spot[0] - last[0]).hypot(spot[1] - last[1]);
+            last = spot;
+            let [x, y] = spot.map(|far| far.round() as i32);
+            if far % 6. < 3. && !self.is_covered(camera, [x, y]) {
+                picture.set(x, y, Tone::Glacier);
+            }
+        }
+    }
+
+    /// Where the way to this cloud from the one before is so many pixels down, lying to the right, for who is at `here`.
+    pub fn way_at(&self, here: usize, cloud: usize, along: i32) -> [i32; 2] {
+        let (k, out) = (usize::from(self.upright), self.stand(At::Cloud(here), 0.));
+        let spot = |part: f64| self.way(&out, cloud, part);
+        let grows = spot(1.)[k] > spot(0.)[k];
+        let (mut low, mut high) = (0., 1.);
+        for _ in 0..16 {
+            let middle = mix(low, high, 0.5);
+            if (spot(middle)[k] < along.into()) == grows { low = middle } else { high = middle }
+        }
+        spot(low).map(|far| far.round() as i32)
+    }
+
+    /// Stars without a form behind a cloud of the open sky: nobody has made a map of them.
+    fn draw_sky(&self, picture: &mut Picture, camera: &Camera, seconds: f64, cloud: usize) {
+        let [x, y] = self.seen(camera, self.stand(At::Cloud(cloud), 0.).at);
+        let size = [picture.width, picture.height].map(|long| long as f64);
+        let mut next = random(77 + cloud as u32);
+        for i in 0..90 {
+            let spot = [x + ((next() - 0.5) * size[0]) as i32, y + ((next() - 0.5) * size[1]) as i32];
+            let blinks = ((seconds * 2.) as usize + i).is_multiple_of(7);
+            match i % 6 {
+                0 if !blinks => draw_spark(picture, spot, i % 24 == 0),
+                1..=3 => picture.set(spot[0], spot[1], Tone::Glacier),
+                _ => picture.set(spot[0], spot[1], Tone::Shade),
+            }
+        }
     }
 
     /// One orbit with one planet.
@@ -411,8 +663,10 @@ impl Space {
         camera: &Camera,
         seconds: f64,
         Sun { open, calls, aside, .. }: Sun,
+        cloud: usize,
     ) {
-        let (zoom, [x, y]) = (camera.zoom, self.seen(camera, self.week));
+        let (sun, here) = (self.weeks[cloud], self.weeks[self.here]);
+        let (zoom, [x, y]) = (camera.zoom, self.seen(camera, sun));
         // From far away it stays clear of its sun.
         let radii = [0, 1].map(|k| (self.field[k] * zoom).max([8., 4.][k]));
         if zoom < 0.5 {
@@ -422,7 +676,7 @@ impl Space {
             circle(picture, [x, y], radii, Tone::Shade, !open);
         }
         let spot = self.weekly(seconds);
-        let at = [0, 1].map(|k| self.week[k] + (spot[k] - self.week[k]) * radii[k] / (self.field[k] * zoom));
+        let at = [0, 1].map(|k| sun[k] + (spot[k] - here[k]) * radii[k] / (self.field[k] * zoom));
         // It grows until it is painted over it.
         let radius = (self.size_free() * zoom).clamp(1.6, SMALL);
         disc(picture, self.seen(camera, at), radius + 1., Tone::Night);
@@ -438,8 +692,16 @@ impl Space {
     }
 
     /// The sun of free play. It has no orbit: from its planets one can choose any.
-    fn draw_free(&self, picture: &mut Picture, camera: &Camera, seconds: f64, Sun { open, aside, .. }: Sun) {
-        let (zoom, [x, y]) = (camera.zoom, self.seen(camera, self.free));
+    fn draw_free(
+        &self,
+        picture: &mut Picture,
+        camera: &Camera,
+        seconds: f64,
+        Sun { open, aside, .. }: Sun,
+        cloud: usize,
+    ) {
+        let (sun, here) = (self.frees[cloud], self.frees[self.here]);
+        let (zoom, [x, y]) = (camera.zoom, self.seen(camera, sun));
         if zoom < 0.5 {
             disc(picture, [x, y], self.field[0].max(self.field[1]) * zoom + 4., Tone::Night);
         }
@@ -447,7 +709,7 @@ impl Space {
         let wide = [0, 1].map(|k| ([8., 4.][k] / (self.field[k] * zoom)).max(1.));
         for i in 0..BELT {
             let spot = self.belt(i, seconds);
-            let at = [0, 1].map(|k| self.free[k] + (spot[k] - self.free[k]) * wide[k]);
+            let at = [0, 1].map(|k| sun[k] + (spot[k] - here[k]) * wide[k]);
             let tone = match i % 3 {
                 _ if !open => Tone::Shade,
                 0 => Tone::Snow,
@@ -475,14 +737,27 @@ pub(crate) struct Sun {
     pub aside: i32,
 }
 
+/// The same numbers every time, 0 to 1.
+fn random(mut seed: u32) -> impl FnMut() -> f64 {
+    move || {
+        seed = seed.wrapping_mul(1_664_525).wrapping_add(1_013_904_223);
+        f64::from(seed >> 12) / f64::from(1 << 20)
+    }
+}
+
+/// A star with four points, a large one with rays.
+fn draw_spark(picture: &mut Picture, [x, y]: [i32; 2], is_large: bool) {
+    disc(picture, [x, y], 2.4, Tone::Night);
+    for far in if is_large { vec![1, 3] } else { vec![1] } {
+        picture.fill(x - far, y, 2 * far + 1, 1, Tone::Glacier);
+        picture.fill(x, y - far, 1, 2 * far + 1, Tone::Glacier);
+    }
+}
+
 /// Night with stars. They lie so far away that they hardly move.
 pub(crate) fn draw_stars(picture: &mut Picture, camera: &Camera, seconds: f64) {
     picture.clear(Tone::Night);
-    let mut seed = 1_u32;
-    let mut next = || {
-        seed = seed.wrapping_mul(1_664_525).wrapping_add(1_013_904_223);
-        f64::from(seed >> 12) / f64::from(1 << 20)
-    };
+    let mut next = random(1);
     for i in 0..150 {
         let (bright, spot) = (i % 7 == 0, [next(), next()]);
         let far = if bright { 0.05 } else { 0.025 };
@@ -620,12 +895,21 @@ pub(crate) fn circle(
     }
 }
 
-/// `long` pixels of six are there.
-fn line(picture: &mut Picture, [x, y]: [i32; 2], to: [i32; 2], tone: Tone, long: i32) {
+/// `long` pixels of six are there, but for those that are covered.
+fn line(
+    picture: &mut Picture,
+    [[x, y], to]: [[i32; 2]; 2],
+    tone: Tone,
+    long: i32,
+    is_covered: impl Fn([i32; 2]) -> bool,
+) {
     let (across, down) = (to[0] - x, to[1] - y);
     let steps = across.abs().max(down.abs());
     for i in (0..=steps).filter(|i| i % 6 < long) {
-        picture.set(x + across * i / steps.max(1), y + down * i / steps.max(1), tone);
+        let spot = [x + across * i / steps.max(1), y + down * i / steps.max(1)];
+        if !is_covered(spot) {
+            picture.set(spot[0], spot[1], tone);
+        }
     }
 }
 
@@ -639,9 +923,11 @@ mod tests {
         for (width, height) in [(780, 1688), (640, 1136), (1640, 2360), (1440, 900), (2796, 1290)] {
             let density = if width == 1440 { 1. } else { 2.5 };
             let zones = Zones::new(&Screen { width, height, density, covered: [0.; 4] });
-            let space = Space::new(&zones, [zones.width - 126, zones.height - 100], [100; 2], 80.);
-            let all = space.stand(At::Galaxies, 0.);
-            let suns = space.suns.iter().chain([&space.free, &space.week]);
+            let space =
+                Space::new(&zones, [zones.width - 126, zones.height - 100], [zones.width, 0], [100; 2], 80.);
+            let all = space.stand(At::Cloud(0), 0.);
+            let suns =
+                space.suns[clouds()[0].galaxies.clone()].iter().chain([&space.frees[0], &space.weeks[0]]);
             let seen: Vec<_> = suns.map(|sun| space.seen(&all, *sun)).collect();
             for (i, [x, y]) in seen.iter().enumerate() {
                 assert!(
@@ -649,7 +935,7 @@ mod tests {
                     "{x}, {y}"
                 );
                 // The two behind the galaxies stand closer in a low window: a finger still tells them apart.
-                let least = if i < galaxies().len() { 50 } else { 40 };
+                let least = if i < clouds()[0].galaxies.len() { 50 } else { 40 };
                 let apart = |[a, b]: &[i32; 2]| (a - x).abs() > least || (b - y).abs() > least;
                 assert!(seen[..i].iter().all(apart), "{seen:?} at {width} x {height}");
             }
@@ -658,9 +944,13 @@ mod tests {
                 let orbits = within(galaxy).flat_map(|planet| space.orbit(planet));
                 assert!(orbits.fold(f64::MAX, f64::min) > rings, "an orbit lies in the rings of {galaxy}");
             }
-            for (to, over) in
-                [(At::Galaxies, false), (At::Planet(5), false), (At::Sun(4), true), (At::Free, false)]
-            {
+            for (to, over) in [
+                (At::Cloud(0), None),
+                (At::Planet(5), None),
+                (At::Planet(5), Some(At::Sun(1))),
+                (At::Sun(4), Some(At::Cloud(0))),
+                (At::Free, None),
+            ] {
                 let from = space.stand(At::Sun(1), 9.);
                 let flight = |ms| space.flies(&Flight { from, to, ms, over }, 9.);
                 for (ms, camera) in [(0., from), (f64::MAX, space.stand(to, 9.))] {
@@ -670,5 +960,48 @@ mod tests {
                 }
             }
         }
+    }
+
+    /// One after the other on one way, a whole screen apart: at rest one sees all of one and nothing of the others.
+    #[test]
+    fn clouds_follow_one_another_and_each_has_a_screen() {
+        crate::unwritten::on_whole_map(|| {
+            for (width, height) in [(780, 1688), (1640, 2360), (585, 745), (1440, 900), (2796, 1290)] {
+                let density = if width == 1440 || width == 585 { 1. } else { 2.5 };
+                let zones = Zones::new(&Screen { width, height, density, covered: [0.; 4] });
+                let space = Space::new(
+                    &zones,
+                    [zones.width - 126, zones.height - 155],
+                    [zones.width, 0],
+                    [100; 2],
+                    80.,
+                );
+                let [left, top, wide, high] = space.window;
+                let inside = |[x, y]: [i32; 2]| {
+                    (left + 20..left + wide - 20).contains(&x) && (top..top + high - 20).contains(&y)
+                };
+                let is_far =
+                    |[x, y]: [i32; 2]| !(-9..zones.width + 9).contains(&x) || y < -9 || y >= top + high;
+                for cloud in 0..clouds().len() {
+                    let out = space.stand(At::Cloud(cloud), 0.);
+                    for other in 0..clouds().len() {
+                        let suns = clouds()[other].galaxies.clone().map(|galaxy| space.sun(galaxy));
+                        for sun in suns.chain(space.own(other)) {
+                            let at = space.seen(&out, sun);
+                            let fits = if other == cloud { inside(at) } else { is_far(at) };
+                            assert!(fits, "{other} from {cloud} at {width} x {height}: {at:?}");
+                        }
+                    }
+                }
+            }
+        });
+    }
+
+    #[test]
+    fn a_form_of_fewer_suns_still_holds_together() {
+        assert_eq!(lines(1, 6), [[0, 1], [4, 5], [0, 2], [1, 3], [2, 4], [3, 5]]);
+        assert_eq!(lines(4, 4), [[0, 1], [2, 3], [0, 2], [1, 3]]);
+        assert_eq!(lines(2, 3), [[0, 1], [1, 2]]);
+        assert!(lines(1, 1).is_empty());
     }
 }

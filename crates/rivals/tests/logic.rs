@@ -50,10 +50,20 @@ fn a_unit_goes_around_towers() {
 
 #[test]
 fn a_match_from_before_the_towers_plays_the_same() {
+    plays_the_same(Skill::Tower);
+}
+
+#[test]
+fn a_match_from_before_the_new_ten_plays_the_same() {
+    plays_the_same(Skill::Gate);
+}
+
+/// A match with the skills before this one, kept as commands, is the same where there are more.
+fn plays_the_same(first: Skill) {
     let level = Free { size: 4, rivals: 1, sharp: 3, planet: 1 }.level();
     let now = start(&level, 1);
     let mut before = now.clone();
-    before.skills.retain(|&skill| skill < Skill::Tower);
+    before.skills.retain(|&skill| skill < first);
     let mut again = now.clone();
     while before.turn < 12 && before.winner.is_none() {
         let mut mind = Mind::new(&before, Rival { side: before.side, ..level.rivals[0] }, 1);
@@ -137,7 +147,10 @@ fn a_rival_in_fog_does_the_same_whatever_it_cannot_see() {
                 *tile = Tile { land, side: unit.map(|_| foe), cover: Cover::Empty, base_born: None, unit };
             }
             other.stores.retain(|at, _| other.tiles[*at].cover == Cover::Base);
-            other.learnt[foe as usize] = Skill::ALL.to_vec();
+            let knows = known(&state, side);
+            if knows.tiles.iter().all(|tile| tile.side != Some(foe)) {
+                other.learnt[foe as usize] = Skill::ALL.to_vec();
+            }
             let think = |state: &State| {
                 let mut mind = Mind::new(state, Rival { side, hostility: 50, logic }, 7);
                 std::iter::repeat_with(|| mind.choose(state)).take(4).collect::<Vec<_>>()

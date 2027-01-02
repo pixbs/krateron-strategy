@@ -19,6 +19,7 @@ mod sight;
 mod solid;
 mod steps;
 mod turn;
+mod veil;
 
 pub use build::Globe;
 pub use camera::{Camera, Detail, Frame, Near, View};
@@ -28,3 +29,4 @@ pub use maths::Vec3;
 pub use painter::{Fresh, Painter};
 pub use scene::*;
 pub use turn::{apart, part};
+pub use veil::Known;

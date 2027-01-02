@@ -2,10 +2,10 @@
 //! and when.
 
 use planet::build::world::Race;
-use rules::{Cover, Figure, Free, Galaxy, Level, Mood, Say, Side, galaxies};
+use rules::{Cloud, Cover, Figure, Free, Galaxy, Level, Mood, Say, Side, galaxies};
 
-use crate::free;
-use crate::play::{figure, line};
+use crate::play::line;
+use crate::tabs;
 use crate::week;
 use crate::words::{self, Value, word};
 
@@ -39,8 +39,14 @@ pub(crate) fn planet(id: u32) -> &'static str {
     words::seen(&format!("planet.{id}")).unwrap_or_default()
 }
 
-pub(crate) fn galaxy(galaxy: &Galaxy) -> &'static str {
-    words::seen(&format!("galaxy.{}", galaxy.id)).unwrap_or_default()
+/// What the player calls a galaxy.
+pub(crate) fn cloud(cloud: &Cloud) -> &'static str {
+    words::seen(&format!("cloud.{}", cloud.id)).unwrap_or_default()
+}
+
+/// What he calls a solar system.
+pub(crate) fn galaxy(galaxy: &'static Galaxy) -> &'static str {
+    words::seen(&format!("galaxy.{}", galaxy.id)).unwrap_or(&galaxy.id)
 }
 
 /// One line by its name in the file, for the scenes.
@@ -51,7 +57,7 @@ pub(crate) fn line(name: &str) -> &'static str {
 /// What a level is called. A free planet has only its number, and that of the week is shown nowhere.
 pub fn name(level: &Level) -> String {
     match (Free::of(level.id), week::of(level.id)) {
-        (Some(free), _) => free::title(free),
+        (Some(free), _) => tabs::name(free),
         (_, Some(_)) => word!("week.name").into(),
         _ => planet(level.id).into(),
     }
@@ -67,10 +73,10 @@ pub(crate) fn card(level: &Level, own: Race) -> String {
     words::told(&format!("planet.{}.card", level.id), &[bought(own)]).unwrap_or_default()
 }
 
-/// What the map says of a planet that was won, by who lives there. None: its card stays.
+/// What the map says of a planet that was won, by who lives there: as long as a card, so no name stands before it.
+/// None: its card stays.
 pub(crate) fn visit(level: &Level, own: Race) -> Option<String> {
-    let page = pages(level, "visit", own, Vec::new()).into_iter().next()?;
-    Some(word!("said.speaks", who = figure::name(page.who), words = page.words.as_str()))
+    Some(pages(level, "visit", own, Vec::new()).into_iter().next()?.words)
 }
 
 /// What is said on a level at a moment, each with its name in the file.

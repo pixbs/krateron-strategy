@@ -138,7 +138,9 @@ impl Row {
     /// The planet as this row plays it.
     fn level(&self, level: &Level) -> Level {
         let mut level = if self.hard { level.hard.as_deref().unwrap_or(level) } else { level }.clone();
-        if let Some(skills) = self.skills {
+        // Where nothing can be bought nothing is learnt either.
+        let closed = level.first.allow.is_empty() && learnable(&level.first, Side::Red).is_empty();
+        if let Some(skills) = self.skills.filter(|_| !closed) {
             level.first.own_skills[Side::Red as usize] = Some(skills.to_vec());
         }
         level
@@ -162,7 +164,13 @@ impl Row {
         if won > most + slack {
             faults.push(format!("wins {} % too many", won - most));
         }
-        if let Some(turns) = middle(&played.won).filter(|&turns| self.bot == Bot::Good && turns > LONG) {
+        // Of few matches, fewer still on a slow machine, one long win proves nothing: three do, and no quick one.
+        let usual = if slack == 0 {
+            middle(&played.won)
+        } else {
+            played.won.first().copied().filter(|_| played.won.len() > 2)
+        };
+        if let Some(turns) = usual.filter(|&turns| self.bot == Bot::Good && turns > LONG) {
             faults.push(format!("{turns} turns, {LONG} at most"));
         }
         faults
@@ -548,7 +556,11 @@ fn look_for(state: &State, buys: bool) -> Command {
 /// The planet of each week, so many times each: the limits of free play, and `par` as on the map.
 fn play_weeks(games: u32) -> Outcome {
     let phone = screen("phone")?;
-    let levels: Vec<Level> = weeks().map(|(free, par)| Level { par: Some(par), ..free.level() }).collect();
+    let level = |(free, par): (Free, u32)| {
+        let level = free.level();
+        Level { par: Some(par), first: State { skills: Skill::FIRST.to_vec(), ..level.first }, ..level }
+    };
+    let levels: Vec<Level> = weeks().map(level).collect();
     let mut ends = shared(levels.len() as u32 * games, None, |job| {
         let level = &levels[(job / games) as usize];
         one_game(level, Bot::Good, seed(level.id, job % games), MOST)
@@ -783,7 +795,7 @@ fn play_towers(planets: u32) {
 
 /// A greedy side that can learn a skill more against two that cannot: `docs/more.md`, "The new ten". All have the first
 /// ten and the skills before it in its chain. Each planet is played twice, the second time nobody can learn it: where the
-/// side did not learn it both are one match.
+/// side did not learn it both are mostly one match.
 fn play_each(planets: u32, named: Option<Skill>) {
     println!(
         "skill     size  learnt, in turn  won with, without  only with, only without  open with, without  turns"
@@ -930,9 +942,10 @@ fn one_game(level: &Level, bot: Bot, seed: u32, most: u32) -> Played {
     played
 }
 
-/// What this side can learn, but for towers.
+/// What this side can learn, but for the chain of towers.
 fn no_towers(state: &State) -> Vec<Skill> {
-    learnable(state, state.side).iter().copied().filter(|&skill| skill < Skill::Tower).collect()
+    let towers = Skill::Tower.place().0;
+    learnable(state, state.side).iter().copied().filter(|skill| skill.place().0 != towers).collect()
 }
 
 /// The greedy rival without a thought of towers. What it leaves goes into a tower that is clearly worth it, or into
@@ -963,10 +976,10 @@ fn good(state: &State, mind: &mut Mind) -> Command {
 }
 
 /// The good bot where ore or energy a turn wins: takes land, keeps few units, saves, and builds all that is missing
-/// in one turn. None where land wins.
+/// in one turn. None where land or time wins.
 fn for_goal(state: &State) -> Option<Command> {
     let (build, skill): (fn(TileId) -> Command, Skill) = match state.goal {
-        Goal::Land { .. } => return None,
+        Goal::Land { .. } | Goal::Hold(_) => return None,
         Goal::Ore(_) => (Command::Drill, Skill::Drill),
         Goal::Energy(_) => (Command::Panels, Skill::Panels),
     };
@@ -1123,6 +1136,19 @@ mod tests {
         assert!(all_faults.is_empty(), "{all_faults:#?}");
     }
 
+    /// The first two wins on planet 41, hard, took 14 and 47 turns. In the middle of 200 matches it is 15.
+    #[test]
+    fn one_long_win_of_few_is_no_fault() {
+        let faults = |won: &[u32], slack| {
+            let played = Played { games: won.len() as u32, won: won.to_vec(), ..Played::default() };
+            let row = Row { who: "good", bot: Bot::Good, hard: true, skills: None, wins: 0..=100 };
+            row.faults(&played, slack)
+        };
+        assert!(faults(&[14, 47], 87).is_empty());
+        assert_eq!(faults(&[14, 47], 0), ["47 turns, 45 at most"]);
+        assert_eq!(faults(&[46, 47, 50], 87), ["46 turns, 45 at most"]);
+    }
+
     /// Two bases on a planet of 42 tiles, all of it land. What fails, for nobody and for the good bot.
     fn faults(more: &str) -> [Vec<String>; 2] {
         let text = format!(
@@ -1147,6 +1173,19 @@ mod tests {
             faults("goal ore 1000\nstock blue 90 90\nblue rank3 37-40\nrival blue greedy hostility 90");
         assert!(nobody.is_empty(), "{nobody:?}");
         assert_eq!(good, ["wins 60 % too few"]);
+    }
+
+    /// Blue is stronger: who does nothing does not last, who plays does.
+    #[test]
+    fn to_hold_out_is_measured_too() {
+        let text = "level 1\nplanet 2\nland 0-41\nallow unit rank2\nred 0-9\nblue 36-41\nbase 0 41
+            red rank1 1 6\nblue rank2 36 38\nstock red 9 20\nstock blue 12 20\ngoal hold 9
+            wave 5 blue rank1 12 22\nrival blue greedy hostility 90";
+        let level = read_levels(text).unwrap().remove(0);
+        let played = measure(&level, &rows("flint", false)[..2], 8, None);
+        assert_eq!(played[0].won.len(), 0, "{:?}", played[0]);
+        assert!(played[1].won.len() > 2, "{:?}", played[1]);
+        assert!(played[1].won.iter().all(|turns| *turns <= 10), "{:?}", played[1]);
     }
 
     /// Blue cannot be beaten there, only the goal wins.

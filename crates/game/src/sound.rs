@@ -25,13 +25,21 @@ const VOICES: &[(Who, &str, u8)] = &[
     (Who::Harp, "harp", HEIGHTS),
     (Who::Kettle, "kettle", HEIGHTS + 1),
     (Who::Lamp, "lamp", HEIGHTS + 1),
+    (Who::Bellows, "bellows", HEIGHTS + 1),
+    (Who::Level, "level", 2 * HEIGHTS),
+    (Who::Needle, "needle", HEIGHTS + 1),
+    (Who::Cage, "cage", HEIGHTS),
+    (Who::Plug, "plug", HEIGHTS + 1),
 ];
-/// How many heights a voice has. The siren has each twice: it glides down, and up. The machine has two tones for
-/// seven of its own.
+/// How many heights a voice has. The siren has each twice: it glides down, and up. So has the level: wood, and glass.
+/// The machine has two tones for seven of its own.
 const HEIGHTS: u8 = 12;
 /// The last note of some, no letter: the key of the radio, the stamp of the officer, the bell of the ticket machine,
-/// the whistle of the kettle, the lens of the lamp as it clicks on.
+/// the whistle of the kettle, the lens of the lamp as it clicks on, the hammer of the smith,
+/// the jump of the record, the click of the plug.
 const MARK: u8 = HEIGHTS;
+/// After so many letters the needle is back where it was.
+const JUMPS: usize = 14;
 /// Which of five notes a letter has, from a to z. Any will do, but always the same.
 const LETTERS: &[u8; 26] = b"00214002412341300222424134";
 
@@ -147,23 +155,30 @@ impl Ear {
     }
 }
 
+/// Whose notes `who` has, and how many heights lower: the other ring speaks with the voice of the ring.
+fn voice(who: Who) -> (Who, i32) {
+    if who == Who::Other { (Who::Ring, 1) } else { (who, 0) }
+}
+
 /// The note `who` gives to the letter at `index` of a text, if that one is heard.
 fn note(who: Who, mood: Mood, text: &str, index: usize) -> Option<Sound> {
+    let (who, lower) = voice(who);
     VOICES.iter().find(|voice| voice.0 == who)?;
     let letter = text.chars().nth(index)?.to_ascii_lowercase();
     let last = index + 1 == text.chars().count();
+    let word = || text.chars().take(index).filter(|is| *is == ' ').count();
     let marks = match who {
-        Who::Pilot => index == 0 || last,
+        Who::Pilot | Who::Plug => index == 0 || last,
         Who::Cap | Who::Kettle | Who::Lamp => ".?!".contains(letter),
-        Who::Ticket => last,
+        Who::Ticket | Who::Bellows => last,
+        Who::Needle => letter == ' ' && word() % 5 == 3,
         _ => false,
     };
     if marks {
         return Some(Sound::Voice(who, MARK));
     }
     if who == Who::Lid {
-        let word = text.chars().take(index).filter(|is| *is == ' ').count();
-        return letter.is_ascii_alphanumeric().then(|| Sound::Voice(who, flat(mood, letter, word)));
+        return letter.is_ascii_alphanumeric().then(|| Sound::Voice(who, flat(mood, letter, word())));
     }
     let own = LETTERS.get((letter as usize).wrapping_sub('a' as usize))? - b'0';
     if !"aeiouy".contains(letter) && !index.is_multiple_of(3) {
@@ -180,25 +195,33 @@ fn note(who: Who, mood: Mood, text: &str, index: usize) -> Option<Sound> {
         Mood::Angry => (1, 0.0),
         Mood::Alarm => (5, 1.0),
     };
-    let far = index as f64 / text.chars().count() as f64;
+    let far = match who {
+        // A record that jumps: the same few notes again and again.
+        Who::Needle => (index % JUMPS) as f64 / JUMPS as f64,
+        _ => index as f64 / text.chars().count() as f64,
+    };
     let moved = match mood {
         // It shakes from letter to letter, and jumps every third.
         Mood::Worried => [0, -1][index % 2],
         Mood::Alarm => [0, 2][index / 3 % 2],
         _ => 0,
     };
-    // The harp runs up or down three notes in every mood, from a lower one, or the runs would end at its highest.
+    // Strings run up or down three notes in every mood, from a lower one, or the runs would end at the highest.
     let (first, run) = match who {
-        Who::Harp if bow > 0.0 => (first * 4 / 7, 3.0 * far),
-        Who::Harp => (first * 4 / 7, 3.0 * (1.0 - far)),
+        Who::Harp | Who::Needle if bow > 0.0 => (first * 4 / 7, 3.0 * far),
+        Who::Harp | Who::Needle => (first * 4 / 7, 3.0 * (1.0 - far)),
         // The kettle comes to the boil in every sentence, and whistles.
         Who::Kettle => (first - 1, 3.0 * through(text, index)),
         _ => (first, bow * far),
     };
-    let note = first + i32::from(own) + run.round() as i32 + moved;
+    let note = first + i32::from(own) + run.round() as i32 + moved - lower;
     let note = note.clamp(0, i32::from(HEIGHTS) - 1) as u8;
-    let rises = who == Who::Siren && !matches!(mood, Mood::Low | Mood::Worried | Mood::Angry);
-    Some(Sound::Voice(who, if rises { note + HEIGHTS } else { note }))
+    let second = match who {
+        Who::Siren => !matches!(mood, Mood::Low | Mood::Worried | Mood::Angry),
+        Who::Level => "aeiouy".contains(letter),
+        _ => false,
+    };
+    Some(Sound::Voice(who, if second { note + HEIGHTS } else { note }))
 }
 
 /// How far the letter at `index` is through its sentence, 0 to 1.
@@ -228,7 +251,7 @@ fn flat(mood: Mood, letter: char, word: usize) -> u8 {
 impl Output {
     /// Somebody is about to speak: a shell loads the notes while they come.
     pub(crate) fn will_speak(&mut self, who: Who) {
-        self.speaker = Some(who);
+        self.speaker = Some(voice(who).0);
     }
 
     /// The letters of `text` from `before` to `now` appear. However many they are, one is heard.
@@ -330,6 +353,15 @@ mod tests {
     }
 
     #[test]
+    fn the_plug_clicks_into_its_socket_and_out_again() {
+        let clicks = |at: &usize| {
+            super::note(Who::Plug, Mood::Calm, "One moment.", *at)
+                == Some(Sound::Voice(Who::Plug, super::MARK))
+        };
+        assert_eq!((0..11).filter(clicks).collect::<Vec<_>>(), [0, 10]);
+    }
+
+    #[test]
     fn the_siren_glides_with_the_mood() {
         let note = |mood| super::note(Who::Siren, mood, "a", 0);
         assert_eq!(note(Mood::Calm), Some(Sound::Voice(Who::Siren, 16)));
@@ -362,7 +394,7 @@ mod tests {
             (0..text.len()).filter(is).collect::<Vec<_>>()
         };
         assert_eq!([Who::Cap, Who::Lamp].map(marks), [[10, 16]; 2]);
-        assert_eq!(marks(Who::Ticket), [16]);
+        assert_eq!([Who::Ticket, Who::Bellows].map(marks), [[16]; 2]);
     }
 
     #[test]
@@ -378,6 +410,32 @@ mod tests {
         let notes = [0, 11, 12, 14, 25, 26].map(|at| super::note(Who::Kettle, Mood::Calm, text, at));
         let sentence = [3, 6, super::MARK].map(|note| Some(Sound::Voice(Who::Kettle, note)));
         assert_eq!((&notes[..3], &notes[3..]), (&sentence[..], &sentence[..]));
+    }
+
+    #[test]
+    fn the_other_ring_is_the_ring_a_step_lower() {
+        let note = |who| super::note(who, Mood::Calm, "a", 0);
+        let notes = [4, 3].map(|note| Some(Sound::Voice(Who::Ring, note)));
+        assert_eq!([note(Who::Ring), note(Who::Other)], notes);
+    }
+
+    #[test]
+    fn the_level_taps_glass_for_a_vowel_and_wood_for_the_rest() {
+        let note = |letter| super::note(Who::Level, Mood::Calm, letter, 0);
+        assert_eq!(note("a"), Some(Sound::Voice(Who::Level, 16)));
+        assert_eq!(note("b"), Some(Sound::Voice(Who::Level, 4)));
+    }
+
+    #[test]
+    fn the_record_jumps_after_four_words_and_plays_the_same_again() {
+        let note = |text: &str, at| super::note(Who::Needle, Mood::Calm, text, at);
+        let text = "One two six ten old";
+        let jumps = |at: &usize| note(text, *at) == Some(Sound::Voice(Who::Needle, super::MARK));
+        assert_eq!((0..text.len()).filter(jumps).collect::<Vec<_>>(), [15]);
+        let same = "a".repeat(3 * super::JUMPS);
+        assert!(
+            note(&same, 0) != note(&same, super::JUMPS - 1) && note(&same, 0) == note(&same, super::JUMPS)
+        );
     }
 
     #[test]

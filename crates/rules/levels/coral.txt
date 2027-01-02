@@ -1,0 +1,247 @@
+# Coral, the exchange that connects everybody with the wrong people. The form of the lines: `map.txt`.
+checked
+star two 15
+
+say begin ring calm
+say begin plug glad
+say loss plug calm
+
+level 121
+coins 1
+say start plug glad
+say start ring calm
+say start plug calm
+say start ring thinking
+say midway plug glad
+say midway ring thinking
+say win plug glad
+say win hood low
+say win plug calm
+say win ring worried
+say again plug glad
+say hardstart plug calm
+say visit plug calm
+planet 5
+goal hold 10
+allow unit
+skills red rank2 panels drill
+skills yellow panels drill
+skills blue rank2 panels drill
+learnt red rank2
+learnt blue rank2
+spread 0
+stock red 10 6
+stock yellow 5 6
+stock blue 5 6
+rival yellow short hostility 40
+rival blue short hostility 60
+race yellow shell
+race blue shell
+ground pearl
+colours pearl
+north
+land 78-80 84 139-140 144 147 156-157 162-164 166-167 169 198 202-205 207-208 210 212-214 216-220 225-227 240-241 243 247 249-250
+red 213-214 216-220
+yellow 80 84 166 169 225-227
+blue 140 204-205 207-208 240 243
+base 217 84 207
+red rank1 220 216
+yellow rank1 80 166
+blue rank1 140 204
+wave 2 yellow rank1 226 225
+wave 4 yellow rank1 226 225
+wave 6 yellow rank1 226 225
+wave 6 blue rank2 243
+wave 6 blue rank3 147
+wave 8 blue rank3 202
+when round 5
+hard when round 2
+hard goal hold 12
+hard wave 2 yellow rank1 226 225
+hard wave 4 yellow rank1 226 225
+hard wave 6 yellow rank1 226 225
+hard wave 8 yellow rank1 226 225
+hard wave 2 blue rank2 243
+hard wave 4 blue rank2 243
+hard wave 6 blue rank3 147
+hard wave 9 blue rank3 202
+
+level 122
+after 121
+coins 1
+par 10
+say start plug glad
+say start hood glad
+say start plug calm
+say start ring thinking
+say midway plug calm
+say midway hood thinking
+say midway2 plug calm
+say win plug glad
+say win ring worried
+say win plug thinking
+say win hood glad
+say again plug calm
+say hardstart plug calm
+say visit plug calm
+planet 5
+goal ore 12
+allow unit
+skills red rank2 panels drill
+skills blue rank2 panels drill
+learnt red rank2
+learnt blue 
+spread 10
+stock red 7 6
+stock blue 6 6
+rival blue short hostility 40
+race blue saucer
+ground moss
+colours moss
+land 77-80 83 140 143-144 147 149 151-152 156-158 162 166-169 184 198 201-206 208 212-214 216-220 225-227 240-241 243 247-250
+red 151 156-157 198 202
+blue 78 147 247-248 250
+base 151 248
+spires 80 140 166-167 205 212-214 216 218-220 227 249
+red rank1 156 198
+blue rank1 247 250
+when round 2 give red 162 166 169 167 227 80
+when round 4 give blue 144 140 205 204 240
+hard goal ore 15
+hard when round 4 give red 162 166 169 167 227 80
+hard when round 2 give blue 144 140 205 204 240
+hard stock red 6 6
+hard par 10
+
+level 123
+after 121
+coins 1
+par 9
+say start plug glad
+say start plug calm
+say start hood glad
+say start ring thinking
+say midway hood glad
+say midway ring thinking
+say midway hood calm
+say midway2 hood glad
+say midway3 hood thinking
+say win plug glad
+say win hood glad
+say win plug calm
+say win hood worried
+say again plug calm
+say hardstart plug calm
+say visit plug calm
+hard say midway plug calm
+planet 6
+allow unit
+skills red rank2 panels drill
+skills yellow rank2 panels drill
+skills green rank2 panels drill
+skills blue rank2 panels drill
+learnt red rank2
+spread 0
+goal land 35 turns 3
+stock red 9 8
+stock yellow 6 8
+stock green 6 8
+stock blue 6 8
+rival yellow short hostility 80
+rival green short hostility 80
+rival blue short hostility 80
+race yellow keep
+race green keep
+race blue keep
+ground lava
+colours lava
+land 107-111 113-116 118-120 122 193-195 197-200 202-204 206-207 209 223-226 228-230 232-236 278-281 283-286 288-290 292 297-311 321 342 352-361
+red 224-226 228-230 232-233
+blue 279-280 283-285 288-289 292
+green 197-199 202-204 206-207
+yellow 108-109 113-115 118-119 122
+base 229 284 203 114
+spires 118-119 198 202 225 230 288-289 308
+red rank1 228 233
+blue rank1 279 285
+green rank1 207 199
+yellow rank1 108 115
+when base 114 falls ore red 5
+when base 284 falls ore red 5
+when base 229 falls ore red 5
+when base 203 falls ore red 5
+hard when base 229 falls ore yellow 5
+hard when base 229 falls ore green 5
+hard when base 229 falls ore blue 5
+hard stock yellow 7 8
+hard stock green 7 8
+hard stock blue 7 8
+hard par 8
+
+level 124
+after 122 123
+coins 2
+par 10
+say start plug worried
+say start ring calm
+say start plug calm
+say start ring thinking
+say midway plug glad
+say midway2 plug glad
+say midway3 plug glad
+say win plug glad
+say win plug calm
+say win ring glad
+say win plug calm
+say win hood low
+say win plug thinking
+say win plug calm
+say win ring low
+say again plug calm
+say hardstart plug worried
+say visit plug calm
+planet 6
+allow unit
+skills red rank2 panels drill
+skills yellow rank2 panels drill
+skills green rank2 panels drill
+skills blue rank2 panels drill
+learnt red rank2
+learnt yellow 
+learnt green 
+learnt blue 
+spread 0
+goal land 50 turns 3
+stock red 8 8
+stock yellow 5 8
+stock green 5 8
+stock blue 5 8
+rival yellow short hostility 40
+rival green short hostility 40
+rival blue short hostility 40
+race yellow shell
+race green saucer
+race blue keep
+ground moor
+colours moor
+land 0-1 3 5-12 14-16 18-21 23 25-28 34-36 39 41 43-44 46 48-49 70 91-96 98 100-101 126-127 133-135 138 140 142-143 145 147-148
+red 9-10 14-16 19-20
+yellow 25-27 92-96 98 100-101 147-148
+green 0-1 7 28 34-36 39 41 43-44 49 70
+blue 5-6 12 48 126-127 133-135 138 140 142-143
+base 15 27 0 6
+red rank1 19 10
+red rank2 9
+yellow rank1 26 92
+green rank1 7 39
+blue rank1 5 138
+when tile 94 taken
+when tile 34 taken
+when tile 133 taken
+hard yellow rank1 26 92 94 145
+hard yellow 25-27 92-96 98 100-101 145 147-148
+hard green rank1 7 39 34 91
+hard green 0-1 7 28 34-36 39 41 43-44 49 70 91
+hard blue rank1 5 138 133 46
+hard blue 5-6 12 46 48 126-127 133-135 138 140 142-143
+hard par 10

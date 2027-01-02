@@ -5,7 +5,7 @@ mod skill;
 mod value;
 
 use rules::{
-    Command, Cover, Logic, Random, Rank, Rival, Skill, State, TileId, apply, guard, known, legal, steps,
+    Command, Cover, Logic, Random, Rank, Rival, Skill, State, TileId, apply, gate, guard, known, legal, steps,
 };
 
 use crate::value::{EVEN, closes, value};
@@ -54,6 +54,15 @@ impl Mind {
             legal(state).into_iter().partition(|&command| attacks(state, command));
         if rest.is_empty() {
             return Command::End;
+        }
+        // Once a turn one of his units goes through a gate: who sees it knows what the towers are for.
+        let through = |command: &Command| match *command {
+            Command::Move { from, to } => gate(state, from, to, state.side).is_some(),
+            _ => false,
+        };
+        let gates: Vec<Command> = rest.iter().copied().filter(through).collect();
+        if !gates.is_empty() && !std::mem::replace(&mut self.moved, true) {
+            return self.random.pick(&gates);
         }
         let attack = !attacks.is_empty() && self.random.chance(self.rival.hostility);
         self.random.pick(if attack { &attacks } else { &rest })
@@ -115,8 +124,10 @@ pub fn scores(state: &State, rival: Rival) -> Vec<(Command, i64)> {
                 Command::Learn(base, skill) => skill::learn(state, rival, base, skill)?,
                 Command::Again(at) => skill::again(state, rival, at, now),
                 Command::Tower(at) | Command::High(at) => tower(state, rival, command, at, &threats, now)?,
+                Command::Barter(base) => skill::barter(state, rival, base, now)?,
                 _ => {
-                    let (next, _) = apply(state, command).expect("the command is legal");
+                    let (mut next, _) = apply(state, command).expect("the command is legal");
+                    skill::spare(state, command, &mut next);
                     value(&next, state.side, rival.hostility) - now
                 }
             };
@@ -256,6 +267,25 @@ mod tests {
     }
 
     #[test]
+    fn who_plays_at_random_goes_through_a_gate_once_a_turn() {
+        let text = "level 1\nplanet 4\nland 0-60 100-101\nallow unit\nskills blue tower high gate\nlearnt blue tower high gate
+            rival blue random hostility 40\nred 100-101\nblue 0-60\nbase 0 100\ntower 4 38\nred rank1 101\nblue rank1 3";
+        let state = apply(&read_levels(text).unwrap().remove(0).first, Command::End).unwrap().0;
+        for seed in 0..20 {
+            let (mut state, mut mind) = (state.clone(), Mind::new(&state, rival(40, Logic::Random), seed));
+            let mut through = 0;
+            while state.side == Side::Blue {
+                let command = mind.choose(&state);
+                if let Command::Move { from, to } = command {
+                    through += u32::from(gate(&state, from, to, Side::Blue).is_some());
+                }
+                state = apply(&state, command).unwrap().0;
+            }
+            assert!(through >= 1, "seed {seed}");
+        }
+    }
+
+    #[test]
     fn a_base_is_ready_for_a_rush() {
         let (mut all, mut fell) = (0, 0);
         for n in [4, 5] {
@@ -321,6 +351,39 @@ mod tests {
         assert!(warlike(50) > 20 && warlike(100) > warlike(50));
         assert_eq!(skill::liked(&state, Skill::Drill, Skill::Deep, 7), 14);
         assert_eq!(skill::liked(&state, Skill::Drill, Skill::Rank2, 7), 7);
+    }
+
+    /// The turn of blue, who knows these skills and has this store.
+    fn blue(skills: &str, more: &str) -> State {
+        let more = format!("skills blue {skills}\nlearnt blue {skills}\n{more}");
+        apply(&level(4, 40, 0, &more), Command::End).unwrap().0
+    }
+
+    #[test]
+    fn a_rival_barters_energy_that_nobody_needs() {
+        let worth = |state: &State| {
+            let scores = scores(state, rival(50, Logic::Greedy));
+            scores.into_iter().find(|(command, _)| *command == Command::Barter(0)).map(|(_, score)| score)
+        };
+        assert!(worth(&blue("salvage barter", "stock blue 0 60")).is_some_and(|score| score > 0));
+        // More is eaten than comes: what is there is needed.
+        let hungry: Vec<String> = neighbours(4, 0)[2..].iter().map(TileId::to_string).collect();
+        let hungry = format!("stock blue 0 60\nblue rank3 {}", hungry.join(" "));
+        assert_eq!(worth(&blue("salvage barter", &hungry)), None);
+    }
+
+    #[test]
+    fn call_up_makes_no_rival_buy_more_units() {
+        let units: Vec<String> = neighbours(4, 0)[2..].iter().map(TileId::to_string).collect();
+        let more = format!("stock blue 9 60\nblue rank1 {}", units.join(" "));
+        let worth = |skills| {
+            let state = blue(skills, &more);
+            let scores = scores(&state, rival(50, Logic::Greedy)).into_iter();
+            scores.filter(|(command, _)| matches!(command, Command::Beyond { .. })).collect::<Vec<_>>()
+        };
+        let (with, without) = (worth("salvage barter callup"), worth("salvage barter"));
+        assert!(!with.is_empty());
+        assert_eq!(with, without);
     }
 
     /// What the rival thinks of each tower that is worth it. Beside its drill stands this unit of red.

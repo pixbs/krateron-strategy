@@ -1,7 +1,7 @@
 //! Who speaks: the figure at the left or at the right edge, behind the sheet with its words.
 
-use kit::Picture;
 use kit::character::{self, Character, Now, Speech, Who};
+use kit::{Picture, Tone};
 use rules::{Figure, Mood};
 
 use super::hud::Zones;
@@ -17,7 +17,7 @@ const WAY: f64 = 96.0;
 const MOVES: f64 = 1.0 / 12.0;
 /// So much of him is seen above the sheet. Upright he stands so far over the side of the screen.
 const ABOVE: i32 = 226;
-const OVER: i32 = 10;
+pub(crate) const OVER: i32 = 10;
 /// So wide is what is drawn of most of them, from the side of the screen.
 const REACH: i32 = 176;
 
@@ -25,6 +25,7 @@ const REACH: i32 = 176;
 fn known(who: Figure) -> (&'static str, Option<Who>) {
     match who {
         Figure::Ring => (word!("who.ring"), Some(Who::Ring)),
+        Figure::Other => (word!("who.ring"), Some(Who::Other)),
         Figure::Hood => (word!("who.hood"), Some(Who::Hood)),
         Figure::Machine => (word!("who.machine"), Some(Who::Lid)),
         Figure::Officer => (word!("who.officer"), Some(Who::Cap)),
@@ -36,11 +37,85 @@ fn known(who: Figure) -> (&'static str, Option<Who>) {
         Figure::Pilot => (word!("who.pilot"), Some(Who::Pilot)),
         Figure::Kettle => (word!("who.kettle"), Some(Who::Kettle)),
         Figure::Lamp => (word!("who.lamp"), Some(Who::Lamp)),
+        Figure::Bellows => (word!("who.bellows"), Some(Who::Bellows)),
+        Figure::Level => (word!("who.level"), Some(Who::Level)),
+        Figure::Needle => (word!("who.needle"), Some(Who::Needle)),
+        Figure::Cage => (word!("who.cage"), Some(Who::Cage)),
+        Figure::Plug => (word!("who.plug"), Some(Who::Plug)),
     }
 }
 
 pub(crate) fn name(who: Figure) -> &'static str {
     known(who).0
+}
+
+/// Somebody who stands there and says nothing just now.
+#[derive(Default)]
+pub(crate) struct Portrait(Option<(Who, Character)>);
+
+impl Portrait {
+    /// With his upper left corner there. Without a mood only his shape. `seconds`: any clock that goes on.
+    pub fn draw(
+        &mut self,
+        picture: &mut Picture,
+        [x, y]: [i32; 2],
+        who: Figure,
+        mood: Option<Mood>,
+        seconds: Option<f64>,
+    ) {
+        let Some(who) = known(who).1 else { return };
+        let (_, figure) = match self.0.take_if(|(is, _)| *is == who) {
+            Some(drawn) => self.0.insert(drawn),
+            None => self.0.insert((who, Character::new(who))),
+        };
+        let now = Now {
+            seconds: seconds.unwrap_or(0.0),
+            mood: drawn(mood.unwrap_or(Mood::Calm)),
+            speech: Speech::default(),
+            still: mood.is_none() || seconds.is_none(),
+        };
+        if mood.is_some() {
+            return figure.draw(picture, [x, y], false, picture.sky, &now);
+        }
+        let (width, height) = (character::WIDTH, character::HEIGHT);
+        let mut shape = Picture::new(width as usize, height as usize, Tone::Glacier);
+        figure.draw(&mut shape, [0; 2], false, Tone::Glacier, &now);
+        close(&mut shape);
+        for (at, _) in (0..).zip(&shape.tones).filter(|(_, tone)| **tone != Tone::Glacier) {
+            picture.set(x + at % width, y + at / width, Tone::Shade);
+        }
+    }
+}
+
+/// A gap in a drawing smaller than this is no part of its shape.
+const GAP: usize = 400;
+
+/// Fills the small gaps through which one sees the sky.
+fn close(shape: &mut Picture) {
+    let (width, height) = (shape.width as i32, shape.height as i32);
+    let mut met = vec![false; shape.tones.len()];
+    for from in 0..met.len() {
+        if met[from] || shape.tones[from] != Tone::Glacier {
+            continue;
+        }
+        let (mut gap, mut next) = (vec![from], 0);
+        met[from] = true;
+        while let Some(&at) = gap.get(next) {
+            next += 1;
+            let (x, y) = (at as i32 % width, at as i32 / width);
+            for (x, y) in [(x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)] {
+                let at = (y * width + x) as usize;
+                let inside = (0..width).contains(&x) && (0..height).contains(&y);
+                if inside && !met[at] && shape.tones[at] == Tone::Glacier {
+                    met[at] = true;
+                    gap.push(at);
+                }
+            }
+        }
+        if gap.len() < GAP {
+            gap.into_iter().for_each(|at| shape.tones[at] = Tone::Shade);
+        }
+    }
 }
 
 /// Whether the one who says the last of these stands at the right. Who comes first stands at the left, who answers at
@@ -54,12 +129,12 @@ pub(super) fn is_right(says: &[Page]) -> bool {
     last == 1
 }
 
-/// The upper left corner of a drawing behind this sheet: the one place that says where it stands. Its head stays below
-/// the pause.
+/// The upper left corner of a drawing behind this sheet: the one place that says where it stands. At the right its head
+/// stays below the pause, at the left just below the edge, or a low window would hide the wave.
 fn stands(zones: &Zones, sheet: &Sheet, right: bool) -> [i32; 2] {
     let over = if zones.upright { OVER } else { 0 };
     let x = if right { zones.width - character::WIDTH + over } else { -over };
-    [x, (sheet.top - ABOVE).max(zones.top + 30)]
+    [x, (sheet.top - ABOVE).max(zones.top + if right { 30 } else { 4 })]
 }
 
 /// From where to where one sees past him.

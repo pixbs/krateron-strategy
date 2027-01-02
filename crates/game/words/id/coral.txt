@@ -1,0 +1,80 @@
+# The telephone exchange and its wrong connections. "Salah sambung" is what one says after a wrong call, here and at the end of 124.
+# The galaxy is "Koral": "karang" are the spires of the game.
+galaxy.coral: Koral
+galaxy.coral.begin.1.ring: Kita sudah jauh sekali. Aku ingin menelepon ke rumah dan bilang semuanya baik-baik saja.
+galaxy.coral.begin.2.plug: Sentral telepon. Siapa saja saya sambungkan dengan siapa saja. Nomor berapa? Sebentar, saya sambungkan.
+galaxy.coral.loss.1.plug: Kata mereka: terima kasih sudah datang. Saya bilang Anda akan mencoba lagi. Sudah tersambung.
+
+planet.121: Patung
+planet.121.card: Mereka memesan patung.|Itu kamu. Jangan bergerak.
+planet.121.start.1.plug: Sudah tersambung. Kata mereka: akhirnya, silakan turun. Patungnya telat dua minggu, dan tamannya sudah penuh tamu.
+planet.121.start.2.ring: Kami bukan patung. Ini salah sambung.
+planet.121.start.3.plug: Tidak ada salah sambung. Yang ada salah orang. Kata mereka: berdiri di tengah dan jangan bergerak.
+planet.121.start.4.ring: Selama telepon ini belum selesai, tak ada sambungan lain. Jadi kita diam. Pertahankan markasmu 10 giliran, biar kedua rombongan bertemu.
+planet.121.midway.1.plug: Telepon untuk patung. Dari para kritikus. Mereka sudah di jalan. Saya bilang Anda sudah tak sabar.
+planet.121.midway.2.ring: Salah satunya unit pangkat 3, ia merebut unit apa pun. Biarkan masuk, lalu tutup jembatan di belakangnya. Yang terputus akan lenyap.
+planet.121.win.1.plug: Kata mereka, ini patung terbaik yang pernah mereka punya. Begitu tenang. Begitu pendiam.
+planet.121.win.2.hood: Tak ada yang melirikku.
+planet.121.win.3.plug: Mereka tanya harganya. Sebentar, saya sambungkan dengan yang tahu.
+planet.121.win.4.ring: Jangan. Ke rumah. Sambungkan kami ke rumah.
+planet.121.again.1.plug: Kata mereka, patungnya kembali. Alasnya sengaja dikosongkan. Saya bilang Anda senang sekali.
+planet.121.hardstart.1.plug: Kata mereka, pamerannya diperpanjang. Tamunya dua kali lipat. Kali ini para kritikus datang duluan.
+planet.121.visit.1.plug: Alasnya masih kosong.|Anda yang paling pandai diam.
+
+planet.122: Dijual cepat
+planet.122.card: Satu planet. Kamu pembelinya.|12 bijih per giliran.
+planet.122.start.1.plug: Sudah tersambung. Kata mereka: dijual, tangan pertama, pemiliknya sudah lama pergi. Anda pembelinya, dan telat datang melihat.
+planet.122.start.2.hood: Kita beli planet?
+planet.122.start.3.plug: Kata mereka, harganya 12 bijih per giliran. Dan ada peminat lain. Selalu ada.
+planet.122.start.4.ring: Lahannya akan ditunjukkan sepotong demi sepotong. Bangun bor di situ, dan panel untuk memasoknya. 12 bijih per giliran.
+planet.122.midway.1.plug: Kata mereka: ini ladangnya, untuk Anda. Silakan dilihat-lihat. Gulmanya harap dimaklumi.
+planet.122.midway.2.hood: Ini gulma semua.
+planet.122.midway2.1.plug: Kata mereka: bengkelnya untuk peminat lain. Gedung utama tidak dijual. Satu lampu menyala, siapa tahu pemiliknya pulang.
+planet.122.win.1.plug: 12 bijih per giliran. Kata mereka: terjual. Planet ini milik Anda. Tanda tangan di sini.
+planet.122.win.2.ring: Kami tidak mau planet. Kami mau menelepon ke rumah.
+planet.122.win.3.plug: Kalau tidak mau beli, jangan lihat-lihat.
+planet.122.win.4.hood: Boleh buat kita saja?
+planet.122.again.1.plug: Kata mereka, pemiliknya kembali. Ada yang bocor. Saya bilang Anda akan memeriksanya.
+planet.122.hardstart.1.plug: Kata mereka, harganya naik. 15 per giliran. Dan kali ini peminat lain boleh melihat duluan.
+planet.122.visit.1.plug: Planet Anda tidak disiram.|Lampunya masih menyala.
+
+planet.123: Tim tamu
+planet.123.card: Kamu dikira tim tamu.|Empat tim. Wasitnya Tudung.
+planet.123.start.1.plug: Sudah tersambung. Kata mereka: tim tamu, akhirnya. Pialanya diperebutkan empat tim, dan yang tiga sudah menunggu.
+planet.123.start.2.plug: Mereka tanya siapa wasitnya.
+planet.123.start.3.hood: Aku.
+planet.123.start.4.ring: Empat tim, sama kuat. Markas awal tiap tim adalah gawang. Kalau jatuh, Tudung memberi golnya ke kita, siapa pun pencetaknya: 5 bijih.
+planet.123.midway.1.hood: Gol. Untuk kita. 5 bijih.
+planet.123.midway.2.ring: Atas dasar apa?
+planet.123.midway.3.hood: Aku tak tahu aturannya.
+planet.123.midway.1.plug: Kata mereka: gol. Wasit mereka sudah baca aturannya. Golnya untuk mereka semua.
+planet.123.midway2.1.hood: Gol. Untuk kita. Aku wasit yang tegas.
+planet.123.midway3.1.hood: Masuk ke gawang kita. Berarti golnya punya kita. 5 bijih.
+planet.123.win.1.plug: Kata mereka, pialanya milik Anda. Piala sungguhan, bisa dipakai minum. Tahun depan diminta kembali.
+planet.123.win.2.hood: Pertandingan yang adil. Aku lihat semuanya.
+planet.123.win.3.plug: Mereka tanya nama wasitnya. Mau kirim surat.
+planet.123.win.4.hood: Bilang saja Cincin.
+planet.123.again.1.plug: Kata mereka, pemegang pialanya kembali. Ada surat untuk wasitnya. Panjang.
+planet.123.hardstart.1.plug: Kata mereka: laga balasan. Kali ini mereka bawa wasit sendiri. Yang ini bisa membaca.
+planet.123.visit.1.plug: Piala digosok. Mereka latihan.|Mereka menanyakan Cincin.
+
+planet.124: Sentral telepon
+planet.124.card: Ini sentralnya. Tiga telepon|tersangkut di salurannya.
+planet.124.start.1.plug: Anda yang akan memperbaiki saya? Kata mereka, saya sering salah sambung. Saya tidak merasa begitu.
+planet.124.start.2.ring: Bukan kami. Tapi akan kami periksa. Setelah itu, sambungkan kami ke rumah.
+planet.124.start.3.plug: Tiga telepon tersangkut di saluran saya. Patung, penjual planet, dan piala. Semuanya sekaligus.
+planet.124.start.4.ring: Tiap telepon: dua soket, disambung satu kabel. Taruh unit di atas kabel: sambungan putus, kedua bagiannya jadi miskin. Putuskan semua.
+planet.124.midway.1.plug: Taman sudah terputus. Kata mereka, patungnya bergerak. Saya bilang itu biasa.
+planet.124.midway2.1.plug: Penjual planet sudah terputus. Kata mereka, harganya baru saja turun.
+planet.124.midway3.1.plug: Piala sudah terputus. Mereka tanya siapa yang menang. Saya bilang ya.
+planet.124.win.1.plug: Semua saluran bebas. Baru kali ini. Sepi sekali di dalam sini.
+planet.124.win.2.plug: Nah. Anda mau menelepon ke rumah. Sebentar, saya sambungkan.
+planet.124.win.3.ring: Akhirnya.
+planet.124.win.4.plug: Sudah tersambung. Nomornya benar, saya periksa dua kali. Silakan bicara. Bukan, bukan Cincin. Telepon ini untuk pemimpinnya.
+planet.124.win.5.hood: Aduh.
+planet.124.win.6.plug: Halo? Halo, ada orang? Tidak ada suara. Tidak ada orang.
+planet.124.win.7.plug: Salah sambung.
+planet.124.win.8.ring: Padahal nomornya benar.
+planet.124.again.1.plug: Semua saluran bebas. Sejak itu tidak ada yang menelepon. Saya menelepon diri sendiri, supaya ada suara.
+planet.124.hardstart.1.plug: Ada yang memasang semuanya lagi. Ketiganya tersambung lagi. Mereka membawa teman.
+planet.124.visit.1.plug: Saluran ke rumah bebas. Tidak|ada suara. Saya dengarkan.

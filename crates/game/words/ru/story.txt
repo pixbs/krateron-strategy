@@ -6,7 +6,7 @@
 #   Hood       Капюшон, he
 #   Machine    Машина, she in grammar       Officer    Чиновник, he, the same at both counters
 #   Lady       Дама, she                    Commander  Комендант, he
-#   Galaxies   the everyday names of the rocks: Туф, Обсидиан, Галенит, Янтарь, Кремень, Гранит
+#   Solar systems   the everyday names of the rocks: Туф, Обсидиан, Галенит, Янтарь, Кремень, Гранит
 #   leader     вожак                        the owners who left the machines: хозяева
 #   you        Кольцо and Капюшон say «ты» to the player and to each other. Капюшон says «ты» to everybody.
 #              Кольцо says «вы» to Чиновник, Дама and Комендант. These three say «вы» to all.

@@ -1,9 +1,10 @@
 //! What a win is worth: the score with its three rows, the coins, and what they buy.
 
-use planet::Home;
 use planet::build::world::{Dress, Race};
+use planet::{Colours, Home};
 use rules::{Level, planets};
 
+use crate::favours;
 use crate::match_::{Match, PLAYER, begin};
 use crate::play::Play;
 use crate::save::Save;
@@ -23,6 +24,7 @@ pub struct Ware {
     /// A race can have several things of a kind.
     pub race: &'static str,
     pub skin: Skin,
+    /// Nothing: it comes with the win.
     pub price: u32,
     /// The galaxy whose win puts it up for sale.
     pub after: &'static str,
@@ -32,7 +34,10 @@ pub struct Ware {
 pub enum Skin {
     Units(Dress),
     Buildings(Race),
+    /// The ground, and the colours that are its own.
     Planet(Home),
+    /// On whatever ground he has chosen.
+    Colours(Colours),
 }
 
 /// How a thing stands for the player.
@@ -50,8 +55,12 @@ const fn ware(name: &'static str, race: &'static str, skin: Skin, price: u32, af
     Ware { name, race, skin, price, after }
 }
 
-/// All there is for sale, race by race.
-pub static WARES: [Ware; 15] = [
+const fn colours(name: &'static str, colours: Colours, price: u32, after: &'static str) -> Ware {
+    ware(name, "", Skin::Colours(colours), price, after)
+}
+
+/// All there is for sale, race by race, then the colours of the other solar systems.
+pub static WARES: [Ware; 29] = [
     ware("keep-units", "keep", Skin::Units(Dress::Keep), 6, "obsidian"),
     ware("keep-buildings", "keep", Skin::Buildings(Race::Keep), 10, "obsidian"),
     ware("keep-planet", "keep", Skin::Planet(Home::LAVA), 4, "obsidian"),
@@ -67,6 +76,20 @@ pub static WARES: [Ware; 15] = [
     ware("fortress-units", "fortress", Skin::Units(Dress::Fortress), 6, "granite"),
     ware("fortress-buildings", "fortress", Skin::Buildings(Race::Fortress), 10, "granite"),
     ware("fortress-planet", "fortress", Skin::Planet(Home::SAND), 4, "granite"),
+    ware("every-units", "every", Skin::Units(Dress::Every), 0, "krateron"),
+    ware("every-buildings", "every", Skin::Buildings(Race::Every), 0, "krateron"),
+    colours("colours-deep", Colours::Deep, 12, "jet"),
+    colours("colours-ash", Colours::Ash, 12, "slate"),
+    colours("colours-ink", Colours::Ink, 12, "mica"),
+    colours("colours-violet", Colours::Violet, 12, "pyrite"),
+    colours("colours-rust", Colours::Rust, 12, "pumice"),
+    colours("colours-brass", Colours::Brass, 12, "onyx"),
+    colours("colours-copper", Colours::Copper, 18, "salt"),
+    colours("colours-rose", Colours::Rose, 18, "chalk"),
+    colours("colours-bone", Colours::Bone, 18, "opal"),
+    colours("colours-mint", Colours::Mint, 18, "gneiss"),
+    colours("colours-ember", Colours::Ember, 24, "clay"),
+    colours("colours-garnet", Colours::Garnet, 24, "garnet"),
 ];
 
 /// So many of one thing, and what they take from 100.
@@ -128,6 +151,7 @@ impl Save {
         planets().iter().filter(first).map(|planet| planet.coins).sum::<u32>()
             + hard as u32
             + self.coins_kept()
+            + self.favour_coins()
     }
 
     /// R-STAT-05. The coins that can be spent.
@@ -135,18 +159,28 @@ impl Save {
         self.coins().saturating_sub(self.bought.values().sum())
     }
 
-    /// As many as there can be: one more for each hard win.
+    /// As many as there can be: one more for each hard win, and one for each favour.
     pub fn all_coins(&self) -> u32 {
-        planets().iter().map(|planet| planet.coins + 1).sum::<u32>() + self.coins_kept()
+        planets().iter().map(|planet| planet.coins + 1).sum::<u32>() + self.coins_kept() + favours::coins()
     }
 }
 
 #[cfg(test)]
 mod tests {
-    use rules::{Command, read_levels};
+    use rules::{Command, galaxies, read_levels};
 
     use super::*;
     use crate::match_::Tally;
+
+    /// Counted from the map: each solar system brings its coins and what it puts up for sale.
+    #[test]
+    fn the_coins_of_all_planets_buy_about_two_thirds_of_what_is_sold_with_them() {
+        let here = |ware: &&Ware| galaxies().iter().any(|galaxy| galaxy.id == ware.after);
+        let earned: u32 = planets().iter().map(|planet| planet.coins + 1).sum();
+        let asked: u32 = WARES.iter().filter(here).map(|ware| ware.price).sum();
+        let share = 100 * earned / asked;
+        assert!((45..=80).contains(&share), "{earned} coins buy {share} % of {asked}");
+    }
 
     /// Blue stands beside the base of red, who cannot feed two units of rank 3.
     const LEVEL: &str = "level 1

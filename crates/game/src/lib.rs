@@ -8,10 +8,12 @@ mod ball;
 mod controls;
 #[cfg(test)]
 mod crowd;
+mod favours;
 mod free;
 mod guide;
 mod join;
 mod languages;
+mod logbook;
 mod map;
 pub mod match_;
 mod music;
@@ -29,10 +31,10 @@ mod space;
 mod speed;
 mod store;
 mod story;
+mod tabs;
 mod test;
 mod title;
 mod trails;
-#[cfg(test)]
 mod unwritten;
 pub mod week;
 mod words;
@@ -46,6 +48,7 @@ pub use score::Score;
 pub use screen::Screen;
 pub use sound::Sound;
 pub use story::name;
+pub use unwritten::take_whole_map;
 pub use words::proof::{Proof, prove};
 pub use words::{about, lacks, languages, pack, speak, speak_long, speak_only};
 
@@ -372,6 +375,8 @@ impl Game {
         let over = matches!(
             go,
             Go::Store
+                | Go::Favours
+                | Go::Logbook
                 | Go::Guide(_)
                 | Go::Settings
                 | Go::Languages
@@ -826,7 +831,7 @@ mod tests {
         // The device has nothing.
         game.input(Input::Service(None));
         settle(&mut game);
-        assert_eq!(names(&game), ["Settings", "Guide", "Map"]);
+        assert_eq!(names(&game), ["Settings", "Guide", "Logbook", "Map"]);
     }
 
     #[test]

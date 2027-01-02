@@ -5,6 +5,7 @@ use std::collections::{HashSet, VecDeque};
 use crate::board::neighbours;
 use crate::level::{LOGICS, Level, Logic, Rival, read_levels};
 use crate::random::Random;
+use crate::skill::Skill;
 use crate::state::{Side, State, TileId};
 use crate::text::name;
 
@@ -25,7 +26,8 @@ const TRIES: usize = 20;
 const SHARP: [(Logic, u32); 3] = [(Logic::Random, 30), (Logic::Short, 40), (Logic::Greedy, 50)];
 
 /// What can be learnt there. No draw hangs on it: a number stays the same planet.
-const SKILLS: &str = "rank2 rank3 panels crossing again drill harvest deep tower high";
+const SKILLS: &str = "rank2 rank3 panels crossing again drill harvest deep tower high gate walk ram landing \
+                      bright ember gardener salvage barter callup";
 
 /// A try on the planet of a week has this and the number of its week for its number: no other level comes near it.
 pub const WEEK: u32 = 9_000_000;
@@ -47,7 +49,9 @@ pub fn weekly(week: u32) -> Level {
     let level = free.level();
     let id = WEEK + week;
     let random = Random(id.wrapping_mul(0x9e37_79b9) as i32);
-    Level { id, par: Some(par), first: State { random, ..level.first }, ..level }
+    // It was measured with these, and all versions of the game play the same one.
+    let skills = Skill::FIRST.to_vec();
+    Level { id, par: Some(par), first: State { random, skills, ..level.first }, ..level }
 }
 
 /// What the seven digits of a number say.
@@ -55,7 +59,7 @@ pub fn weekly(week: u32) -> Level {
 pub struct Free {
     /// 4 to 6.
     pub size: u32,
-    /// 1 to 3, on the smallest planet 1 or 2.
+    /// 1 to 3.
     pub rivals: u32,
     /// 1 to 3.
     pub sharp: u32,
@@ -64,11 +68,10 @@ pub struct Free {
 }
 
 impl Free {
-    /// The digits a number can go on with. Four sides are too close to each other on the smallest planet.
+    /// The digits a number can go on with.
     pub fn digits(typed: &[u32]) -> std::ops::RangeInclusive<u32> {
         match typed {
             [] => 4..=6,
-            [4] => 1..=2,
             [_] | [_, _] => 1..=3,
             _ => 0..=9,
         }
@@ -306,8 +309,12 @@ fn ways(n: usize) -> impl Iterator<Item = Vec<TileId>> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::skill::Skill;
     use crate::state::Rank;
+
+    #[test]
+    fn the_planet_of_a_week_keeps_the_first_ten_skills() {
+        assert!((0..3).all(|week| weekly(week).first.skills == Skill::FIRST));
+    }
 
     #[test]
     fn there_are_120_ways_and_each_keeps_the_neighbours() {
@@ -322,10 +329,10 @@ mod tests {
 
     #[test]
     fn a_number_is_read_as_it_is_written() {
-        for number in [4_110_000, 4_239_999, 5_230_471, 6_330_001] {
+        for number in [4_110_000, 4_239_999, 4_310_000, 5_230_471, 6_330_001] {
             assert_eq!(Free::of(number).unwrap().number(), number);
         }
-        for number in [18, 3_110_000, 4_310_000, 5_010_000, 5_140_000, 7_110_000, u32::MAX] {
+        for number in [18, 3_110_000, 5_010_000, 5_140_000, 7_110_000, u32::MAX] {
             assert_eq!(Free::of(number), None, "{number}");
         }
     }
@@ -352,7 +359,7 @@ mod tests {
                 assert!(bases.all(|base| seen(*base) == one), "{size} {rivals} {planet}");
                 assert_eq!(first.stores.len(), rivals as usize + 1);
                 assert!(first.tiles.iter().filter_map(|tile| tile.unit).all(|unit| unit.rank == Rank::One));
-                assert_eq!(first.skills, Skill::FIRST);
+                assert_eq!(first.skills, Skill::ALL);
             }
         }
     }

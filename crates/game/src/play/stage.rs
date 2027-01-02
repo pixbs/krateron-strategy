@@ -9,11 +9,13 @@ use kit::{Picture, Tone};
 use planet::build::marks::Marks;
 use planet::build::moving::Move;
 use planet::build::sphere::{Point3, Tile, acos, cross, dot, lerp, mul, radius, sphere, sub, tile_at, unit};
-use planet::build::world::{Dress, Kind, Look, Pose, Race, Stand, Unit};
+use planet::build::world::{Dress, Kind, Look, Looks, Pose, Race, Stand, Unit};
 use planet::{Blanket, Camera, Colours, Control, Frame, Globe, Vec3, View, between};
 use rules::{Cover, Level, State, TileId, campaign, neighbours};
 
+use super::fog;
 use super::hud::Zones;
+use crate::ball::{Ball, Spot};
 use crate::free::scenery;
 use crate::match_::{Match, PLAYER, Scenery, colour};
 use crate::place::{self, Place, Shared};
@@ -27,6 +29,8 @@ const REACH: f64 = 50.;
 const HOME: f64 = 30.;
 /// No base lies farther. At the rim it stands up against the sky.
 const RIM: f64 = 68.;
+/// So much higher the planet stands in a low upright window. There its bar fits between the stock and the pause.
+const RISE: i32 = 24;
 /// The view turns no farther north or south for the middle of a level.
 const HIGHEST: f64 = 0.7;
 /// Pictures a second while only light runs.
@@ -71,10 +75,13 @@ impl Room {
         let (above, below) = if zones.upright {
             let row = places(zones, Main::Match(1), Row::Things(1), &Told::default()).row[0][1];
             let (above, below) = (zones.top + 54, height - row);
-            // What a planet as wide as the screen leaves free is for Win and for the plate.
+            // What a planet as wide as the screen leaves free is for Win, and most of it for the plate: the land of the
+            // player begins low.
             let free = (height - above - below - width).max(0);
-            let win = (free * 2 / 5).min(34);
-            (above + win, below + (free - win).min(62))
+            let win = (free / 5).min(20);
+            // A low window has nothing free, and the plate would lie over the land of the player, who begins below.
+            let up = if zones.low() { RISE } else { 0 };
+            (above + win - up, below + (free - win).min(62) + up)
         } else {
             // On a screen nearly as high as wide the arc of the keys would lie over it.
             let far = f64::from(width / 2 + 6).hypot(f64::from(height / 2 + 7));
@@ -172,6 +179,7 @@ impl Stage {
     }
 
     fn shown(globe: impl Fn(Vec<Stand>) -> Globe, state: &State, north: bool) -> Self {
+        let state = &*fog::known(state);
         let tiles = sphere(state.n);
         let Opening { places, middle } = Opening::of(state, &tiles, north);
         let mut ids = vec![0; places.len()];
@@ -231,6 +239,11 @@ impl Stage {
         true
     }
 
+    /// The sides look so from the next state on.
+    pub fn wear(&mut self, looks: Looks) {
+        self.globe.wear(looks);
+    }
+
     /// What is there now. A unit that is chosen out of sight is brought into it, with all its rings if they fit in.
     pub fn show(&mut self, state: &State, marks: &Marks) {
         let (stands, marks) = self.turned(state, marks);
@@ -245,6 +258,10 @@ impl Stage {
     }
 
     fn turned(&mut self, state: &State, marks: &Marks) -> (Vec<Stand>, Marks) {
+        let state = &*fog::known(state);
+        let veil = fog::veil(state);
+        let veil: Vec<_> = self.ids.iter().filter_map(|id| veil.get(*id).copied()).collect();
+        self.globe.veil(&veil);
         let stands = self.ids.iter().map(|id| stand(state, *id)).collect();
         let runs = |id: &TileId| {
             let tile = &state.tiles[*id];
@@ -337,9 +354,20 @@ impl Stage {
         self.control.heads().zoom <= WHOLE
     }
 
+    /// As somebody has turned another one.
+    pub fn lie(&mut self, view: View) {
+        self.untouched = false;
+        self.control.jump(view);
+    }
+
     /// Somebody has moved it.
     pub fn is_taken(&self) -> bool {
         !self.untouched
+    }
+
+    /// Whether north comes up again after somebody has turned it: the setting.
+    pub fn keep_north(&mut self, up: bool) {
+        self.control.north_up = up;
     }
 
     /// It is on its way to where it rests, or a finger is on it.
@@ -363,7 +391,7 @@ impl Stage {
     fn clear(&self, from: View, tiles: &[usize]) -> Option<View> {
         let Room { frame, .. } = self.room?;
         let mut control = Control::new(from, radius(self.n) as f32, frame);
-        control.well = self.control.well;
+        (control.well, control.north_up) = (self.control.well, self.control.north_up);
         self.globe.clear_view(&control, frame, tiles)
     }
 
@@ -646,12 +674,43 @@ impl Stage {
         Some(Tap { spot: [x, y], tile })
     }
 
-    /// The circle on which the bar of land lies, in whole pixels, so that it stands still while the planet turns.
-    pub fn circle(&self) -> Option<[f64; 3]> {
+    /// The air around the planet as it is seen: its middle and its radius.
+    pub fn air(&self) -> Option<[f64; 3]> {
         let Room { x, y, frame } = self.room?;
         let radius = radius(self.n) as f32;
         let [right, below, wide] = Camera::new(self.seen, radius, frame, None).air(radius);
-        Some([right + f64::from(x), below + f64::from(y), wide + bar::FAR].map(f64::round))
+        Some([right + f64::from(x), below + f64::from(y), wide])
+    }
+
+    /// It as a plain ball of this radius, as it lies now.
+    pub fn ball(&self, state: &State, ground: &Ball, size: i32) -> Vec<Spot> {
+        let Some(Room { frame, .. }) = self.room else { return Vec::new() };
+        let Camera { right, up, toward, .. } = Camera::new(self.seen, radius(self.n) as f32, frame, None);
+        // The planet was turned when the match opened.
+        let tiles = self.ids.iter().map(|id| state.tiles[*id]).collect();
+        ground.spots(&State { tiles, ..state.clone() }, [right, up, toward], size)
+    }
+
+    /// This room, moved and made smaller until the air comes out like this.
+    pub fn room_for(&self, [x, y, wide]: [f64; 3], mut room: Room) -> Room {
+        let (view, radius) = (self.control.view(), radius(self.n) as f32);
+        let air = |frame| Camera::new(view, radius, frame, None).air(radius);
+        let height = room.frame.height as f64;
+        // How large it comes out is not even with the room it has, so it is tried out.
+        let mut side = 2.0 * wide;
+        for _ in 0..6 {
+            (room.frame.above, room.frame.below) = ((height - side) / 2.0, (height - side) / 2.0);
+            side = (side * wide / air(room.frame)[2]).clamp(8.0, height);
+        }
+        let [right, below, _] = air(room.frame);
+        (room.x, room.y) = ((x - right).round() as i32, (y - below).round() as i32);
+        room
+    }
+
+    /// The circle on which the bar of land lies, in whole pixels, so that it stands still while the planet turns.
+    pub fn circle(&self) -> Option<[f64; 3]> {
+        let [x, y, wide] = self.air()?;
+        Some([x, y, wide + bar::FAR].map(f64::round))
     }
 
     /// Another sky behind a planet that has the whole picture, as in a match.
@@ -882,7 +941,7 @@ impl Opening {
         let base = |tile: &rules::Tile| tile.cover == Cover::Base;
         let own = all(&|tile| base(tile) && tile.side == Some(PLAYER));
         let rivals = all(&|tile| base(tile) && tile.side != Some(PLAYER));
-        let (bases, land) = (all(&base), all(&|tile| tile.land));
+        let (bases, land) = (all(&base), all(&|tile| fog::is_home(state, tile)));
         // Between all bases. A single one lies low, and all land around the middle, as far as that goes.
         let around = |places: &[Point3]| {
             let places: Vec<Vec3> = places.iter().map(|p| small(*p)).collect();

@@ -1,0 +1,79 @@
+# The exchange. Plug says `vous`, and always the same: `On me dit`, `Ne quittez pas. Je vous passe la communication.`, `Vous êtes en ligne.`
+galaxy.coral: Corail
+galaxy.coral.begin.1.ring: Nous sommes très loin. J’aimerais appeler la maison et dire que tout va bien.
+galaxy.coral.begin.2.plug: Le central, j’écoute. Je relie tout le monde à tout le monde. Quel numéro ? Ne quittez pas. Je vous passe la communication.
+galaxy.coral.loss.1.plug: On me dit : merci de votre visite. J’ai dit que vous alliez réessayer. Vous êtes en ligne.
+
+planet.121: La statue
+planet.121.card: Ils ont commandé une statue.|C’est toi. Ne bouge plus.
+planet.121.start.1.plug: Vous êtes en ligne. On me dit : enfin, descendez donc. La statue a deux semaines de retard, et le jardin est plein d’invités.
+planet.121.start.2.ring: Nous ne sommes pas une statue. C’est un faux numéro.
+planet.121.start.3.plug: Il n’y a pas de faux numéro. Il n’y a que de faux abonnés. On me dit : mettez-vous au milieu et ne bougez plus.
+planet.121.start.4.ring: Fiche ne réessaiera qu’après cet appel. Alors on pose. Tiens une base pendant 10 tours, et laisse les deux foules s’affronter.
+planet.121.midway.1.plug: Un appel pour la statue. Ce sont les critiques d’art. Ils sont en route. J’ai dit que vous aviez hâte.
+planet.121.midway.2.ring: L’un d’eux est de rang 3 et prend n’importe quelle unité. Laisse-le entrer, puis ferme le pont derrière lui. Ce qui est coupé est perdu.
+planet.121.win.1.plug: On me dit que c’est la meilleure statue qu’on ait jamais eue. Si immobile. Si silencieuse.
+planet.121.win.2.hood: Moi, personne ne m’a regardé.
+planet.121.win.3.plug: On me demande combien vous coûtez. Ne quittez pas. Je vous passe quelqu’un qui le sait.
+planet.121.win.4.ring: Non. La maison. Passez-nous la maison.
+planet.121.again.1.plug: On me dit que la statue est de retour. Le socle est resté libre. J’ai dit que vous étiez aux anges.
+planet.121.hardstart.1.plug: On me dit que l’exposition est prolongée. Deux fois plus d’invités. Et cette fois, les critiques arrivent en premier.
+planet.121.visit.1.plug: Votre socle est resté libre.|Personne ne pose mieux.
+
+planet.122: La visite
+planet.122.card: On te vend une planète.|Prix : 12 de minerai par tour.
+planet.122.start.1.plug: Vous êtes en ligne. On me dit : à vendre, première main, vide depuis longtemps. Vous êtes les acheteurs, en retard pour la visite.
+planet.122.start.2.hood: On achète une planète ?
+planet.122.start.3.plug: On me dit que le prix est de 12 de minerai par tour. Et qu’il y a un autre acheteur. Il y en a toujours un autre.
+planet.122.start.4.ring: Ils vont nous montrer le terrain, morceau par morceau. Construis des foreuses, et des panneaux pour les nourrir. 12 de minerai par tour.
+planet.122.midway.1.plug: On me dit : voici le champ. Il est à vous, pour le plaisir des yeux. Ne faites pas attention aux mauvaises herbes.
+planet.122.midway.2.hood: Le champ, c’est les mauvaises herbes.
+planet.122.midway2.1.plug: On me dit : l’atelier va à l’autre acheteur. Le bâtiment principal n’est pas à vendre. C’est allumé, si jamais le propriétaire rentre.
+planet.122.win.1.plug: 12 de minerai par tour. On me dit : vendu. La planète est à vous. Signez ici.
+planet.122.win.2.ring: Nous ne voulons pas de planète. Nous voulons appeler la maison.
+planet.122.win.3.plug: Alors il ne fallait pas venir à la visite.
+planet.122.win.4.hood: On la garde ?
+planet.122.again.1.plug: On me dit : ah, les propriétaires. Il y a une fuite quelque part. J’ai dit que vous alliez jeter un œil.
+planet.122.hardstart.1.plug: On me dit que le prix a monté. 15 par tour. Et cette fois, c’est l’autre acheteur qui visite en premier.
+planet.122.visit.1.plug: Personne n’arrose chez vous.|La lumière est restée allumée.
+
+planet.123: Match à l’extérieur
+planet.123.card: Tu joues à l’extérieur.|Quatre camps. Capuche arbitre.
+planet.123.start.1.plug: Vous êtes en ligne. On me dit : enfin, l’équipe visiteuse. La coupe se joue à quatre, et trois équipes vous attendent.
+planet.123.start.2.plug: On me demande qui est l’arbitre.
+planet.123.start.3.hood: Moi.
+planet.123.start.4.ring: Quatre camps à égalité. Chaque base de départ est un but. Si elle tombe, Capuche nous l’accorde, peu importe qui tire : 5 de minerai.
+planet.123.midway.1.hood: But. Pour nous. 5 de minerai.
+planet.123.midway.2.ring: En quel honneur ?
+planet.123.midway.3.hood: Je ne connais pas les règles.
+planet.123.midway.1.plug: On me dit : but. Leur arbitre a lu les règles. Le but compte pour tous les autres.
+planet.123.midway2.1.hood: But. Pour nous. Je suis très strict.
+planet.123.midway3.1.hood: C’est entré dans notre but. Donc c’est notre but. 5 de minerai.
+planet.123.win.1.plug: On me dit que la coupe est à vous. C’est une coupe à glace. On aimerait la récupérer l’an prochain.
+planet.123.win.2.hood: Un match régulier. J’ai tout vu.
+planet.123.win.3.plug: On me demande le nom de l’arbitre. Pour une lettre.
+planet.123.win.4.hood: Dis que c’était Anneau.
+planet.123.again.1.plug: On me dit que les vainqueurs de la coupe sont de retour. Il y a une lettre pour l’arbitre. Elle est longue.
+planet.123.hardstart.1.plug: On me dit : match retour. Cette fois, ils viennent avec leur arbitre. Il sait lire.
+planet.123.visit.1.plug: La coupe brille, on s’entraîne|et on demande où vit Anneau.
+
+planet.124: Le central
+planet.124.card: Trois appels sont coincés|dans les lignes du central.
+planet.124.start.1.plug: Vous venez pour la réparation ? On me dit que je passe les mauvaises personnes. Première nouvelle.
+planet.124.start.2.ring: Non. Mais nous allons regarder. Ensuite, vous nous passerez la maison.
+planet.124.start.3.plug: Trois appels sont coincés dans mes lignes. La statue, la visite et la coupe. Tous en même temps.
+planet.124.start.4.ring: Chaque appel occupe deux prises, reliées par un cordon d’une case. Mets-y une unité, et chaque moitié s’appauvrit. Coupe les trois.
+planet.124.midway.1.plug: Le jardin n’est plus en ligne. On me dit que la statue a bougé. J’ai dit que ce sont des choses qui arrivent.
+planet.124.midway2.1.plug: La visite n’est plus en ligne. On me dit que le prix vient de baisser.
+planet.124.midway3.1.plug: La coupe n’est plus en ligne. On me demande qui a gagné. J’ai dit oui.
+planet.124.win.1.plug: Toutes les lignes sont libres. C’est la première fois. Quel silence, ici.
+planet.124.win.2.plug: Bien. Vous vouliez appeler la maison. Ne quittez pas. Je vous passe la communication.
+planet.124.win.3.ring: Enfin.
+planet.124.win.4.plug: Vous êtes en ligne. C’est le bon numéro, j’ai vérifié deux fois. Parlez. Non, pas Anneau. C’est pour qui a le dernier mot chez vous.
+planet.124.win.5.hood: Oh non.
+planet.124.win.6.plug: Allô ? Parlez, je vous prie. Je n’entends rien. Abonnés absents.
+planet.124.win.7.plug: Faux numéro.
+planet.124.win.8.ring: C’était le bon.
+planet.124.again.1.plug: Toutes les lignes sont libres. Depuis, plus un appel. Alors je m’appelle moi-même, pour entendre une voix.
+planet.124.hardstart.1.plug: Quelqu’un a tout rebranché. Les trois appels sont de nouveau en ligne. Ils ont amené des amis.
+planet.124.visit.1.plug: La maison est en ligne.|Personne ne parle. J’écoute.

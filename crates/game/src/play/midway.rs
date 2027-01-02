@@ -1,7 +1,8 @@
 //! What happens midway is seen by itself: the planet turns to the place first, then it moves, then somebody speaks.
 
-use rules::{Event, State, Then, TileId, When, seat};
+use rules::{Event, Seen, State, Then, TileId, When, seat};
 
+use super::fog;
 use super::motion::{Motion, finish};
 use super::rival::places;
 
@@ -62,11 +63,13 @@ pub(crate) fn place(state: &State, nth: usize) -> Option<TileId> {
             _ => None,
         })
     };
-    let cause = || match one.when {
+    let cause = |when: When| match when {
         When::Falls(at) | When::Taken(at) => Some(at),
         _ => None,
     };
-    tile.or_else(store).or_else(cause)
+    let at = tile.or_else(store).or_else(|| cause(one.when)).or_else(|| one.or.and_then(cause));
+    // What comes in the fog is not told.
+    at.filter(|at| fog::has(state, *at) != Seen::Never)
 }
 
 /// The first, second or third thing of the level that somebody speaks of, once it has happened: its place in the list.

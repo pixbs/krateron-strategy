@@ -4,14 +4,15 @@
 use std::cell::Cell;
 use std::fmt;
 use std::ops::Range;
+use std::str::FromStr;
 use std::sync::OnceLock;
 
 use crate::ask::needs;
 use crate::fog::Fog;
-use crate::midway::{When, check};
+use crate::midway::{When, check, comes};
 use crate::random::Random;
 use crate::skill::Skill;
-use crate::state::{Cover, Side, State, Store, TileId};
+use crate::state::{Cover, Goal, Side, State, Store, TileId};
 use crate::text::{COVERS, Mistake, blank, lines, named, number, read_line, side, store};
 
 /// How a rival thinks.
@@ -31,7 +32,7 @@ pub(crate) const LOGICS: [(&str, Logic); 4] =
     [("still", Logic::Still), ("random", Logic::Random), ("short", Logic::Short), ("greedy", Logic::Greedy)];
 
 /// What a planet gives that is no skill: parts of free play, and the end of the story.
-pub const GIFTS: [&str; 5] = ["free", "size6", "rivals3", "sharp3", "end"];
+pub const GIFTS: [&str; 7] = ["free", "size6", "rivals3", "sharp3", "hold", "fog", "end"];
 /// When somebody speaks.
 const MOMENTS: [&str; 24] = [
     "begin",
@@ -67,6 +68,8 @@ pub const MIDWAY: [&str; 3] = ["midway", "midway2", "midway3"];
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Figure {
     Ring,
+    /// The ring of the other half of basalt. It calls itself Ring too.
+    Other,
     Hood,
     Machine,
     Officer,
@@ -80,10 +83,17 @@ pub enum Figure {
     Kettle,
     /// The keeper of a lighthouse.
     Lamp,
+    /// The smith.
+    Bellows,
+    Level,
+    Needle,
+    Cage,
+    Plug,
 }
 
 const FIGURES: &[(&str, Figure)] = &[
     ("ring", Figure::Ring),
+    ("other", Figure::Other),
     ("hood", Figure::Hood),
     ("machine", Figure::Machine),
     ("officer", Figure::Officer),
@@ -95,7 +105,20 @@ const FIGURES: &[(&str, Figure)] = &[
     ("pilot", Figure::Pilot),
     ("kettle", Figure::Kettle),
     ("lamp", Figure::Lamp),
+    ("bellows", Figure::Bellows),
+    ("level", Figure::Level),
+    ("needle", Figure::Needle),
+    ("cage", Figure::Cage),
+    ("plug", Figure::Plug),
 ];
+
+impl FromStr for Figure {
+    type Err = String;
+
+    fn from_str(word: &str) -> Result<Self, String> {
+        named(FIGURES, word)
+    }
+}
 
 impl fmt::Display for Figure {
     fn fmt(&self, form: &mut fmt::Formatter) -> fmt::Result {
@@ -230,6 +253,8 @@ pub struct Level {
     pub colours: Option<String>,
     /// It opens with north up and its land in the middle. Else the base of the player lies low.
     pub north: bool,
+    /// Its rivals choose as they do on the planet with this number. None: on its own.
+    pub like: Option<u32>,
     /// The first moment, all but the random generator.
     pub first: State,
     /// What the win gives, by its word: a skill or a part of free play.
@@ -300,8 +325,8 @@ pub fn read_map(files: &[(&str, &str)]) -> Result<Map, String> {
         file.map(|(_, text)| *text).ok_or_else(|| format!("there is no file `{name}.txt`"))
     };
     let mut map = Map::default();
-    // What opens the last cloud.
-    let mut opens = (0, Vec::new());
+    // What opens the last cloud: the last galaxy of the one before.
+    let mut opens = Vec::new();
     for (line, words) in lines(text("map")?) {
         let mistake = |what| format!("map.txt, {}", Mistake { line, what });
         let (head, after) = match words.iter().position(|word| *word == "after") {
@@ -322,16 +347,14 @@ pub fn read_map(files: &[(&str, &str)]) -> Result<Map, String> {
         match (head, map.clouds.last_mut()) {
             (["cloud", id], _) => {
                 opens = match after {
-                    [] => (0, Vec::new()),
-                    [before] if needs.is_some() => {
+                    [] => Vec::new(),
+                    [before] if needs.is_none() => {
                         let cloud = map.clouds.iter().find(|cloud| cloud.id == *before);
-                        let cloud = cloud
-                            .ok_or_else(|| mistake(format!("no cloud `{before}` stands before this one")))?;
-                        enough(
-                            map.galaxies[cloud.galaxies.clone()].iter().map(|one| one.id.clone()).collect(),
-                        )?
+                        let none = || mistake(format!("no cloud `{before}` stands before this one"));
+                        let last = map.galaxies[cloud.ok_or_else(none)?.galaxies.clone()].last();
+                        last.map(|galaxy| galaxy.id.clone()).into_iter().collect()
                     }
-                    _ => return Err(mistake("a cloud opens like this: `after 4 of home`".into())),
+                    _ => return Err(mistake("a cloud opens like this: `after home`".into())),
                 };
                 let begins = map.galaxies.len();
                 map.clouds.push(Cloud { id: id.to_string(), galaxies: begins..begins });
@@ -342,7 +365,7 @@ pub fn read_map(files: &[(&str, &str)]) -> Result<Map, String> {
                     return Err(mistake(format!("no galaxy `{id}` stands before this one")));
                 }
                 let (needs, after) = match (needs, after) {
-                    (None, []) => opens.clone(),
+                    (None, []) => (opens.len(), opens.clone()),
                     _ => enough(after.iter().map(|id| id.to_string()).collect())?,
                 };
                 let (star, levels) =
@@ -356,8 +379,7 @@ pub fn read_map(files: &[(&str, &str)]) -> Result<Map, String> {
                 cloud.galaxies.end = map.galaxies.len();
             }
             _ => {
-                let what =
-                    "first a cloud, `cloud lost after 4 of home`, below it `galaxy flint after obsidian`";
+                let what = "first a cloud, `cloud lost after home`, below it `galaxy flint after obsidian`";
                 return Err(mistake(what.into()));
             }
         }
@@ -461,6 +483,7 @@ fn read_level((head, words): &Line, lines: &[Line], checked: bool) -> Result<Lev
         ground: None,
         colours: None,
         north: false,
+        like: None,
         first: blank(),
         gives: None,
         says: Vec::new(),
@@ -477,6 +500,12 @@ fn read_level((head, words): &Line, lines: &[Line], checked: bool) -> Result<Lev
     }
     fill(&mut level.first, stock).map_err(mistake(*head))?;
     check(&level.first).map_err(mistake(*head))?;
+    if let Goal::Hold(rounds) = level.first.goal
+        && level.par.replace(rounds + 1).is_some()
+    {
+        // Who holds out wins with the turn after the last round, no sooner.
+        return Err(mistake(*head)("`goal hold` has its own `par`: a turn more than its rounds".into()));
+    }
     Ok(level)
 }
 
@@ -523,6 +552,7 @@ fn read_level_line(level: &mut Level, stock: &mut [Store; 4], words: &[&str]) ->
         ["colours", colours] => level.colours = Some(colours.to_string()),
         ["colours", ..] => return Err("colours are `colours sand`".into()),
         ["north"] => level.north = true,
+        ["like", id] => level.like = Some(number(id)?),
         ["rival", ..] => return Err("a rival is `rival yellow greedy hostility 40`".into()),
         _ => read_line(&mut level.first, words)?,
     }
@@ -582,7 +612,7 @@ fn fill(state: &mut State, stock: [Store; 4]) -> Result<(), String> {
         }
     }
     let has_base = |side| state.stores.keys().any(|&at| state.tiles[at].side == Some(side));
-    match state.sides.iter().find(|&&side| !has_base(side)) {
+    match state.sides.iter().find(|&&side| !has_base(side) && !comes(state, side)) {
         Some(side) => return Err(format!("this level has no base for {side:?}")),
         None if state.fog.is_some() => Fog::lay(state),
         None => {}

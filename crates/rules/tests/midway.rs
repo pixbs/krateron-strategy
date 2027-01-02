@@ -71,6 +71,45 @@ fn a_round_brings_land_with_a_base_and_then_a_wave() {
 }
 
 #[test]
+fn a_wave_is_known_a_round_before_and_a_unit_keeps_it_out() {
+    let end = |state: &State| apply(state, Command::End).unwrap().0;
+    let first = place();
+    assert_eq!(coming(&first), []);
+    let next = end(&end(&first));
+    // The base of red on 0 has no room for it.
+    assert_eq!(coming(&next), [(9, BLUE, Rank::Two)]);
+    let mut held = next.clone();
+    held.tiles[9].side = Some(RED);
+    held.tiles[9].unit = held.tiles[5].unit.or(first.tiles[3].unit);
+    assert_eq!(coming(&held), []);
+    assert_eq!(end(&end(&held)).tiles[9].side, Some(RED));
+    assert_eq!(coming(&end(&end(&next))), [], "it stands there");
+}
+
+#[test]
+fn who_still_has_a_base_after_so_many_rounds_wins() {
+    let text = PLACE.replace("goal land 100 turns 9", "goal hold 3");
+    let level = read_levels(&text).unwrap().remove(0);
+    assert_eq!(level.par, Some(4));
+    assert!(read_levels(&format!("{text}par 9\n")).is_err());
+    let end = |state: &State| apply(state, Command::End).unwrap().0;
+    let mut state = level.first;
+    for round in 0..3 {
+        assert_eq!((state.turn, forecast(&state).wins), (round, false));
+        state = end(&end(&state));
+    }
+    assert!(forecast(&state).wins);
+    assert_eq!(go_on(&state).0.winner, None);
+    assert_eq!(end(&state).winner, Some(RED));
+    // A rival wins with the land, as where ore or energy wins.
+    for tile in state.tiles.iter_mut().filter(|tile| tile.land && tile.side.is_none()) {
+        tile.side = Some(BLUE);
+    }
+    let blue = State { side: BLUE, turn: 1, streak: [0, 0, 0, 2], ..state };
+    assert_eq!(end(&blue).winner, Some(BLUE));
+}
+
+#[test]
 fn land_and_a_fallen_base_let_something_happen_too() {
     let mut state = place();
     for at in [6, 7, 8, 9] {
@@ -95,4 +134,21 @@ fn land_and_a_fallen_base_let_something_happen_too() {
     let wins = State { goal: Goal::Land { percent: 50, turns: 1 }, happened: Vec::new(), ..next };
     let (over, events) = midway(&wins, Command::End);
     assert_eq!((over.winner, events), (Some(RED), Vec::new()));
+}
+
+#[test]
+fn a_rival_without_land_comes_midway_and_nobody_has_won_before() {
+    let text = "level 1\nplanet 2\nland 0-15\nspread 0\nallow unit\nred 0-1 3\nbase 0\nred rank1 3\n\
+                rival blue still hostility 0\ngoal land 100 turns 9\nwhen land 50 or round 3 give blue 12 13\n";
+    let mut state = read_levels(text).unwrap().remove(0).first;
+    for turn in 1..3 {
+        state = apply(&state, Command::End).unwrap().0;
+        assert_eq!((state.turn, state.side, state.winner), (turn, RED, None));
+    }
+    assert_eq!(living(&state), [RED, BLUE]);
+    state = apply(&state, Command::End).unwrap().0;
+    assert_eq!((state.side, state.winner), (BLUE, None));
+    // Without that line he has to have a base.
+    let wrong = read_levels(&text.replace("give blue 12 13", "spires 12")).unwrap_err().to_string();
+    assert!(wrong.ends_with("this level has no base for Blue"), "{wrong}");
 }

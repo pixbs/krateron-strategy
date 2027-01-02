@@ -18,15 +18,15 @@ Opens after Obsidian. `galena.txt`. The machines never answer, but for the last 
 | 39 | It breaks what it repairs. Make 12 ore a turn to win. | Here ore wins, 12 a turn. Each drill eats 3 energy, so take land first. |
 | 50 | All orders come from here. Take it, and they will listen. | The panels feed its drills. Take them, and the drills stand still. |
 
-| Planet | Hard, the second time |
-|---|---|
-| 38 | Spires spread twice as fast, and Blue plays greedy. Both start with less ore |
-| 39 | 15 ore a turn. Blue has Rank 2, but starts with 3 ore less |
-| 50 | A tower guards two of the three panels: rank 1 does not get in. Red starts with 4 ore less |
+| Planet | Why there is trouble again | Hard, the second time |
+|---|---|---|
+| 38 | The field was lost, and it reasons: too little field. So it plants twice as fast | Spires spread twice as fast, and Blue plays greedy. Both start with less ore |
+| 39 | It has repaired its parts too well to break them, and sends rank 2 to do it | 15 ore a turn. Blue has Rank 2, but starts with 3 ore less |
+| 50 | The one light must stay on, so it guards the panels that feed it | A tower guards two of the three panels: rank 1 does not get in. Red starts with 4 ore less |
 
 ## The words
 
-Who the figures are and how each of them talks: `docs/story.md`. `before`: when the match opens. `match`: once, at the moment that fits. `after`: at the win. Behind a name stands the mood.
+Who the figures are and how each of them talks: `docs/story.md`. `before`: when the match opens. `match`: once, at the moment that fits. `after`: at the win. `again`: before a planet that was won, in place of `before`. `hardstart`: before the second visit, in place of `before`. `visit`: on its card once it is won, two rows with " / " between them. Behind a name stands the mood.
 
 ### The beginning, on planet 8 or 9
 | When | Who | Words |
@@ -46,6 +46,10 @@ Who the figures are and how each of them talks: `docs/story.md`. `before`: when 
 | after | Machine, low | Field is gone. Go to field. Field is gone. Go to field. |
 | after | Ring, low | It will say that until somebody stops it. |
 | after | Hood, worried | It called me a weed. |
+| again | Machine, calm | Known thing on field 12. It is the weed. Remove weed. |
+| hardstart | Machine, calm | Field was lost. Reason: too little field. New order: plant twice as fast. |
+| hardstart | Ring, thinking | The spires spread twice as fast now. And both of us start with less ore. |
+| visit | Machine | Weed was here. Weed is gone. / Keep place for weed. |
 
 ### 9. The workshop, free
 | When | Who | Words |
@@ -57,6 +61,10 @@ Who the figures are and how each of them talks: `docs/story.md`. `before`: when 
 | after | Machine, low | No part found. Search. No part found. Search. |
 | after | Hood, thinking | My cloak has a hole. |
 | after | Machine, glad | Broken part found. |
+| again | Machine, glad | Known thing found. No broken part on it. Break part. |
+| hardstart | Machine, calm | All parts repaired. Break part. Part is repaired too well. Send rank 2 to break part. |
+| hardstart | Ring, thinking | It has Rank 2 now. And this time we need 15 ore a turn to win. |
+| visit | Machine | Hole in cloak repaired. / No hole found. Make hole. |
 
 ### 10. The main building, final
 | When | Who | Words |
@@ -73,6 +81,11 @@ Who the figures are and how each of them talks: `docs/story.md`. `before`: when 
 | after | Machine, calm | Field off. Workshop off. Lights off. |
 | after | Machine, low | One light stays on. Reason: somebody may come home. |
 | after | Hood, low | There is something in my visor. Do not look at me. |
+| again | Machine, calm | Somebody is at the door. It is known. Report: the light was on the whole time. |
+| hardstart | Machine, calm | One light stays on. Light eats energy. Panels give energy. Order: guard panels. |
+| hardstart | Ring, thinking | It has put a tower by two of its panels. Rank 1 and 2 do not get in there now. |
+| hardstart | Hood, low | A tower, for one small light. There is something in my visor again. |
+| visit | Machine | One light is on. Nobody came. / Light stays on. Reason: same. |
 
 ### After a loss, on every planet
 | When | Who | Words |

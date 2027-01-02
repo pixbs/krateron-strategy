@@ -21,14 +21,19 @@ planet.31.rival.1.ring: Biru juga merebut lahan. Kuasai 9 dari 14 petak sebelum 
 planet.31.warn.1.ring: Lahan mereka hampir cukup. Rebut sebagian, sekarang.
 planet.31.win.1.ring: Planet pertama kembali. Sekarang kamu bisa mempelajari Pangkat 2.
 planet.31.win.2.ring: Tinggal dua. Sekarang mereka tahu kita datang.
+planet.31.again.1.ring: Planet pertama, sekali lagi. Kamu sudah tahu harus ketuk di mana.
+planet.31.hardstart.1.ring: Bagus, kamu sudah bangun. Kali ini, mereka juga.
+planet.31.hardstart.2.ring: Ada yang kembali ikut cahaya biru. Katanya merah tidak cocok untuk mereka.
+planet.31.hardstart.3.ring: Mereka mulai dengan lahan lebih luas dan satu unit lebih banyak. Kita membawa lebih banyak bijih.
+planet.31.visit.1.ring: Semua cahaya merah lagi.|Satu berkedip biru. Kebiasaan.
 
 planet.32: Gerbang tertutup
 planet.32.card: Bor mereka menutup gerbang.|Di bawah es, panel tertidur.
 planet.32.start.1.ring: Bor mereka menutup jalan keluarmu. Unit pangkat 1 tak bisa merebutnya. Pangkat 2 bisa.
 planet.32.start.2.ring: Bayar bijih untuk Pangkat 2, lalu naikkan pangkat satu unit. Hanya di planet ini.
-planet.32.start.3.ring: Unit makan energi, lahan memberinya. Kalau dua unitmu naik pangkat, cahaya salah satunya padam.
+planet.32.start.3.ring: Unit makan energi, lahan memberinya. Kalau dua unitmu naik pangkat, energinya kurang: satu padam lalu hilang.
 planet.32.skill.1.ring: Bijihmu cukup untuk satu keahlian. Buka lewat tombol Keahlian.
-planet.32.energy.1.ring: Lihat tanda petirnya. Giliran depan energinya habis, dan satu unit padam.
+planet.32.energy.1.ring: Lihat tanda petirnya. Giliran depan energinya habis, satu unit padam. Bersihkan karang, batu runcing yang tumbuh liar: jadi lahan baru.
 planet.32.dark.1.ring: Cahaya itu sudah padam. Kurangi unit, atau tambah lahan.
 planet.32.count.1.ring turns=1: {who} menang giliran depan. Rebut lahan lebih cepat daripada mereka merebutnya kembali.
 planet.32.count.1.ring: {turns} giliran lagi {who} menang. Rebut lahan lebih cepat daripada mereka merebutnya kembali.
@@ -37,6 +42,10 @@ planet.32.hold.2.ring: Bertahan {turns} giliran lagi, lalu kamu menang.
 planet.32.founds.1.ring: Markas itu tak dibangun siapa pun. Lahan tanpa markas mendirikannya sendiri. Lahanmu juga.
 planet.32.win.1.ring: Ada panel tidur di bawah es ini. Satu memberi makan dua unit. Bawa saja.
 planet.32.win.2.ring: Ada unit mereka yang pindah ke kita. Mereka sudah lelah hidup begini.
+planet.32.again.1.ring: Gerbang ini lagi. Masih tertutup seperti dulu. Unit pangkat 2 tetap bisa membukanya.
+planet.32.hardstart.1.ring: Unit yang pindah ke kita sudah tidak lelah. Mereka kembali ke Biru, dan bor kita ikut dibawa.
+planet.32.hardstart.2.ring: Jadi gerbangnya tertutup lagi, dan bijih kita hampir tak ada. Tapi Pangkat 2 sudah kamu kuasai sejak awal.
+planet.32.visit.1.ring: Unit yang lelah itu tidur|di bekas tempat tidur panel.
 
 planet.33: Pemimpin lain
 planet.33.card: Markas pemimpin mereka di sini.|Rebut, atau markasmu hilang.
@@ -48,3 +57,8 @@ planet.33.poor.1.ring: Energimu banyak, bijihmu sedikit. Satu bor mengubah 3 ene
 planet.33.win.1.ring: Kaum basal bersatu lagi. Bornya sekarang milikmu.
 planet.33.win.2.ring: Pemimpin mereka minta pekerjaan. Kubilang: hitung karang saja sana.
 planet.33.win.3.ring: Ada pesan. Dari yang namanya Tudung. Katanya mendesak, dan sedih sekali.
+planet.33.again.1.ring: Pemimpin mereka menengok waktu kamu datang, lalu lupa hitungannya. Katanya itu salahmu.
+planet.33.hardstart.1.ring: Pemimpin mereka berhenti menghitung karang. Katanya karang itu tumbuh diam-diam di belakangnya.
+planet.33.hardstart.2.ring: Sekarang dia mau pekerjaan lamanya lagi. Dia sudah menguasai Pangkat 2, dan satu unitnya sudah pangkat 2.
+planet.33.hardstart.3.ring: Kali ini kamu harus mempertahankan lahan yang cukup selama 3 giliran.
+planet.33.visit.1.ring: Pemimpin mereka hitung karang.|Dia kalah cepat dari karang.

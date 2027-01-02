@@ -3,8 +3,8 @@
 use std::collections::VecDeque;
 
 use rules::{
-    Cover, DRILL_EATS, Purchase, Rank, Realm, Side, Skill, State, Store, Tile, TileId, drill_gives, guard,
-    needs, neighbours, price_in, realm, steps, yields,
+    Cover, DRILL_EATS, Goal, Purchase, Rank, Realm, Side, Skill, State, Store, Tile, TileId, drill_gives,
+    guard, needs, neighbours, price_in, realm, steps, yields,
 };
 
 pub(crate) const ORE: i64 = 10;
@@ -12,7 +12,7 @@ pub(crate) const ORE: i64 = 10;
 const RESERVE: i64 = 10;
 /// One ore more a turn: a purchase may take eight turns to pay back.
 const ORE_A_TURN: i64 = 8 * ORE;
-const ENERGY: i64 = 1;
+pub(crate) const ENERGY: i64 = 1;
 const ENERGY_A_TURN: i64 = ORE_A_TURN / 4;
 /// One energy less a turn: the store runs dry later.
 const DRAIN: i64 = ORE_A_TURN;
@@ -24,6 +24,10 @@ const OPEN_BASE: i64 = 15 * ORE;
 /// An own base that a rival can come beside, and nobody can cut him off then.
 const ALONE: i64 = OPEN_BASE / 2;
 const RIVAL_BASE: i64 = 30 * ORE;
+/// How many times as much a base of the player is where he only has to hold out, and what each step of an own unit to the
+/// nearest one takes: 4 steps are as good as a tile.
+const HUNTED: i64 = 3;
+const HUNT: i64 = TILE / 4;
 /// Each step too far from any land to claim.
 const IDLE_STEP: i64 = ORE;
 /// So many steps more than a walk for a unit that finds no land to claim, because all of it is guarded.
@@ -55,7 +59,7 @@ pub(crate) fn value(state: &State, side: Side, hostility: u32) -> i64 {
 fn own(state: &State, side: Side) -> i64 {
     let threats = threats(state, side);
     let tiles = state.tiles.iter().filter(|tile| tile.side == Some(side));
-    let mut points = TILE * tiles.count() as i64 - idle(state, side);
+    let mut points = TILE * tiles.count() as i64 - idle(state, side) - hunt(state, side);
     for (&base, &store) in state.stores.iter().filter(|(at, _)| state.tiles[**at].side == Some(side)) {
         let realm = realm(state, base).expect("a base has a realm");
         points += next_turn(state, &realm, store);
@@ -159,6 +163,33 @@ fn idle(state: &State, side: Side) -> i64 {
     IDLE_STEP * far.sum::<i64>()
 }
 
+/// Whether this side plays against one who only has to hold out: R-VIC-09.
+fn hunts(state: &State, side: Side) -> bool {
+    matches!(state.goal, Goal::Hold(_)) && side != Side::Red
+}
+
+/// What the units lose that stand far from the bases of who holds out.
+fn hunt(state: &State, side: Side) -> i64 {
+    if !hunts(state, side) {
+        return 0;
+    }
+    let mut steps = vec![None; state.tiles.len()];
+    let is_base =
+        |at: &TileId| state.tiles[*at].cover == Cover::Base && state.tiles[*at].side == Some(Side::Red);
+    let mut queue: VecDeque<TileId> = (0..steps.len()).filter(is_base).collect();
+    queue.iter().for_each(|&at| steps[at] = Some(0));
+    while let Some(at) = queue.pop_front() {
+        for &near in neighbours(state.n, at) {
+            if state.tiles[near].land && steps[near].is_none() {
+                steps[near] = steps[at].map(|walked: i64| walked + 1);
+                queue.push_back(near);
+            }
+        }
+    }
+    let own = (0..steps.len()).filter(|&at| state.tiles[at].unit.is_some_and(|unit| unit.side == side));
+    HUNT * own.filter_map(|at| steps[at]).sum::<i64>()
+}
+
 /// The store now and what the end of the turn does to it, without asking who would go dark.
 fn next_turn(state: &State, realm: &Realm, store: Store) -> i64 {
     let mut change = Store::default();
@@ -190,7 +221,9 @@ fn rivals(state: &State, side: Side) -> i64 {
     let mut points = 0;
     for (at, tile) in state.tiles.iter().enumerate() {
         if other(at) {
-            points += TILE + if tile.cover == Cover::Base { RIVAL_BASE } else { 0 };
+            let hunted = hunts(state, side) && tile.side == Some(Side::Red);
+            let base = if hunted { HUNTED * RIVAL_BASE } else { RIVAL_BASE };
+            points += TILE + if tile.cover == Cover::Base { base } else { 0 };
         }
         points += tile.unit.filter(|u| u.side != side).map_or(0, |u| unit(u.rank));
     }

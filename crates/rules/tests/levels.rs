@@ -152,8 +152,14 @@ fn every_planet_is_whole_normal_and_hard() {
             // The way around may be under water when red has Crossing for certain.
             let crosses = level.hard.is_none() && learnable(state, Side::Red).contains(&Skill::Crossing);
             let land = state.tiles.iter().filter(|tile| tile.land).count();
-            assert_eq!(in_reach(state, crosses), land, "{name}: land in reach");
-            let realms = realms(state);
+            // Towers may stand apart from all other land of their side, also as a wall that nobody reaches.
+            let is_tower = |at: &TileId| state.tiles[*at].cover == Cover::Tower;
+            let (apart, realms): (Vec<_>, Vec<_>) = realms(state)
+                .into_iter()
+                .partition(|realm| realm.base.is_none() && realm.tiles.iter().all(is_tower));
+            let wall: usize = apart.iter().map(|realm| realm.tiles.len()).sum();
+            let reached = in_reach(state, crosses);
+            assert!(reached == land || reached + wall == land, "{name}: {reached} of {land} tiles in reach");
             assert!(realms.iter().all(|realm| realm.base.is_some()), "{name}: a realm without a base");
             assert_eq!(realms.len(), state.stores.len(), "{name}: bases in one realm");
             let angle = around_the_middle(state);
@@ -169,7 +175,7 @@ fn what_planets_give_and_say_fits() {
     for skill in ["rank2", "rank3", "panels", "drill", "harvest", "deep", "tower", "high"] {
         assert_eq!(gives.iter().filter(|gift| **gift == skill).count(), 1, "{skill}");
     }
-    for part in ["free", "size6", "rivals3", "sharp3"] {
+    for part in ["free", "size6", "rivals3", "sharp3", "hold"] {
         assert_eq!(gives.iter().filter(|gift| **gift == part).count(), 1, "{part}");
     }
     gives.sort_unstable();
@@ -290,7 +296,7 @@ fn a_level_says_what_happens_midway() {
                  when land 40 colours ash\nsay midway machine calm\nsay midway3 ring alarm\n\
                  say again hood calm\nsay hardstart hood worried\nsay visit hood glad\n";
     let level = read_levels(&format!("{SMALL}{lines}hard when round 3 spires 7\n")).unwrap().remove(0);
-    let one = |when, then: &[Then]| Midway { when, then: then.to_vec() };
+    let one = |when, then: &[Then]| Midway { when, or: None, then: then.to_vec() };
     let land = [
         Then::Clear(vec![9]),
         Then::Tower(vec![8]),
@@ -315,6 +321,13 @@ fn a_level_says_what_happens_midway() {
     // One line of hard takes the place of them all, but not of the waves.
     let hard = level.hard.unwrap().first.midway;
     assert_eq!(*hard, [wave, one(When::Round(3), &[Then::Spires(vec![7])])]);
+    let level = read_levels(&format!("{SMALL}when tile 9 taken or round 4 ore red 5\nhard when never\n"))
+        .unwrap()
+        .remove(0);
+    let either = Midway { or: Some(When::Round(4)), ..one(When::Taken(9), &[Then::Ore(Side::Red, 5)]) };
+    assert_eq!(*level.first.midway, [either]);
+    assert_eq!(level.first.to_string().parse().as_ref(), Ok(&level.first));
+    assert!(level.hard.unwrap().first.midway.is_empty());
 
     let wrong = |line: &str| read_levels(&format!("{SMALL}{line}")).unwrap_err().to_string();
     assert_eq!(
@@ -341,13 +354,13 @@ fn a_level_says_what_happens_midway() {
 #[test]
 fn what_opens_a_cloud_opens_the_galaxies_that_name_none() {
     let map = "cloud home\ngalaxy a\ngalaxy b after a\ngalaxy c after a\n\
-               cloud lost after 2 of home\ngalaxy d\ngalaxy e after d";
+               cloud lost after home\ngalaxy d\ngalaxy e after d";
     let files = ["a", "b", "c", "d", "e"].map(|name| (name, SMALL));
     let map = read_map(&[&[("map", map)], &files[..]].concat()).unwrap();
     let clouds: Vec<_> = map.clouds.iter().map(|cloud| (&*cloud.id, cloud.galaxies.clone())).collect();
     assert_eq!(clouds, [("home", 0..3), ("lost", 3..5)]);
     let opens = map.galaxies.iter().map(|one| format!("{} of {}", one.needs, one.after.concat()));
-    assert!(opens.eq(["0 of ", "1 of a", "1 of a", "2 of abc", "1 of d"]));
+    assert!(opens.eq(["0 of ", "1 of a", "1 of a", "1 of c", "1 of d"]));
 }
 
 #[test]
@@ -357,13 +370,13 @@ fn a_mistake_on_the_map_names_file_and_line() {
     let of = |map: &str, tuff: &str| read(map, tuff).unwrap_err();
     assert!(!read(map, SMALL).unwrap()[0].checked);
     assert!(read(map, &format!("# Tuff\nchecked\n{SMALL}")).unwrap()[0].checked);
-    let first = "map.txt, line 1: first a cloud, `cloud lost after 4 of home`, below it `galaxy flint after obsidian`";
+    let first =
+        "map.txt, line 1: first a cloud, `cloud lost after home`, below it `galaxy flint after obsidian`";
     assert_eq!([of("planet 1", SMALL), of("galaxy tuff", SMALL)], [first; 2]);
     let next = |line: &str| of(&format!("{map}{line}"), SMALL);
     assert_eq!(next("cloud lost"), "map.txt: the cloud `lost` has no galaxy");
-    assert_eq!(next("cloud lost after 1 of hone"), "map.txt, line 3: no cloud `hone` stands before this one");
-    assert_eq!(next("cloud lost after 2 of home"), "map.txt, line 3: 2 of 1 galaxies");
-    assert_eq!(next("cloud lost after home"), "map.txt, line 3: a cloud opens like this: `after 4 of home`");
+    assert_eq!(next("cloud lost after hone"), "map.txt, line 3: no cloud `hone` stands before this one");
+    assert_eq!(next("cloud lost after 1 of home"), "map.txt, line 3: a cloud opens like this: `after home`");
     assert_eq!(of(&map.replace("tuff", "ruff"), SMALL), "map.txt, line 2: there is no file `ruff.txt`");
     assert_eq!(of(map, "checked"), "map.txt, line 2: `tuff.txt` holds no planet");
     assert_eq!(of(map, "star hole"), "tuff.txt, line 1: a star is `star hole 16`");
@@ -388,7 +401,7 @@ fn a_mistake_on_the_map_names_file_and_line() {
     );
     assert_eq!(
         with("gives gold"),
-        "tuff.txt, line 16: a planet gives a skill or one of: free, size6, rivals3, sharp3, end"
+        "tuff.txt, line 16: a planet gives a skill or one of: free, size6, rivals3, sharp3, hold, fog, end"
     );
     assert_eq!(
         with("say never"),

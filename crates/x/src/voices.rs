@@ -8,7 +8,7 @@ use crate::sounds::{RATE, SCALE, fade, hiss, sine, tone};
 /// The note as it sounds, counted from the lowest.
 pub fn score(who: Who, note: u8) -> Vec<f64> {
     match who {
-        Who::Ring => ring(note),
+        Who::Ring | Who::Other => ring(note),
         Who::Hood => hood(note),
         Who::Pilot => pilot(note),
         Who::Siren => siren(note),
@@ -20,6 +20,11 @@ pub fn score(who: Who, note: u8) -> Vec<f64> {
         Who::Harp => harp(note),
         Who::Kettle => kettle(note),
         Who::Lamp => lamp(note),
+        Who::Bellows => bellows(note),
+        Who::Level => level(note),
+        Who::Needle => needle(note),
+        Who::Cage => cage(note),
+        Who::Plug => plug(note),
     }
 }
 
@@ -308,5 +313,147 @@ fn lamp(note: u8) -> Vec<f64> {
         tone(&mut tape, 0.0, LONG, |_| pitch * ratio, |t| share * swell(t));
     }
     hiss(&mut tape, 0.0, LONG, 1.0, |t| 0.08 * swell(t));
+    tape
+}
+
+/// A forge: a stroke of air, and under it a bar of iron that rings low. 82 to 191 Hz, most of it in the tones above, for a
+/// small speaker. The last note is the hammer on the anvil.
+fn bellows(note: u8) -> Vec<f64> {
+    if note == 12 {
+        let mut tape = tape(0.42);
+        for (pitch, share, length) in [(1865.0, 1.0, 0.42), (3010.0, 0.5, 0.25), (4480.0, 0.25, 0.12)] {
+            tone(&mut tape, 0.0, 0.42, |_| pitch, |t| share * (t / 0.001).min(1.0) * fade(t / length * 6.5));
+        }
+        hiss(&mut tape, 0.0, 0.01, -1.0, |t| 0.5 * fade(t / 0.003));
+        return tape;
+    }
+    const AIR: f64 = 0.15;
+    let mut tape = tape(0.27);
+    let higher = (0..note).fold(1.0, |ratio, _| ratio * 1.08);
+    hiss(&mut tape, 0.0, AIR, 0.0, |t| 3.4 * sine(0.5 * t / AIR));
+    band(&mut tape, 560.0 * higher, 1.6);
+    // What sounds above the tone of a bar fits no scale.
+    for (ratio, share, length) in
+        [(1.0, 0.45, 0.6), (2.0, 0.25, 0.4), (2.76, 0.8, 0.6), (5.4, 0.5, 0.4), (8.93, 0.18, 0.2)]
+    {
+        tone(
+            &mut tape,
+            0.02,
+            0.25,
+            |_| 82.0 * higher * ratio,
+            |t| 0.5 * share * (t / 0.003).min(1.0) * fade(t / length * 6.5),
+        );
+    }
+    tape
+}
+
+/// A surveyor taps what he measures: the first twelve notes are wood, the others glass, an octave higher. 294 to 1323
+/// Hz in the one scale, dry, and over at once.
+fn level(note: u8) -> Vec<f64> {
+    let (step, glass) = (usize::from(note % 12), note >= 12);
+    let pitch = 294.0 * f64::from(1 << (step / 5)) * SCALE[step % 5];
+    let mut tape = tape(if glass { 0.1 } else { 0.06 });
+    // A stick that is struck in its middle, and the rim of a small glass.
+    let parts = if glass {
+        [(2.0, 1.0, 0.016), (4.64, 0.4, 0.009), (8.5, 0.12, 0.005)]
+    } else {
+        [(1.0, 1.0, 0.008), (2.76, 0.5, 0.004), (5.4, 0.2, 0.002)]
+    };
+    for (ratio, share, length) in parts.into_iter().filter(|(ratio, ..)| pitch * ratio < HIGHEST) {
+        tone(
+            &mut tape,
+            0.0,
+            length * 7.0,
+            |_| pitch * ratio,
+            |t| share * (t / 0.001).min(1.0) * fade(t / length),
+        );
+    }
+    hiss(&mut tape, 0.0, 0.006, if glass { -1.0 } else { 0.0 }, |t| 0.3 * fade(t / 0.0015));
+    tape
+}
+
+/// An old record: a short string out of a small horn, and dust in the groove. 165 to 742 Hz in the one scale. The last
+/// note is the jump: the needle skids and falls into another groove.
+fn needle(note: u8) -> Vec<f64> {
+    if note == 12 {
+        let mut tape = tape(0.15);
+        hiss(&mut tape, 0.0, 0.08, 0.0, |t| (t / 0.05).min(1.0) * fade((t - 0.05).max(0.0) / 0.01));
+        band(&mut tape, 1_700.0, 1.6);
+        tone(&mut tape, 0.085, 0.06, |t| 150.0 - 700.0 * t, |t| (t / 0.002).min(1.0) * fade(t / 0.06 * 5.0));
+        return tape;
+    }
+    const LONG: f64 = 0.2;
+    let mut tape = tape(LONG);
+    let step = usize::from(note);
+    let pitch = 165.0 * f64::from(1 << (step / 5)) * SCALE[step % 5];
+    for above in (1..=9).map(f64::from).take_while(|above| pitch * above < HIGHEST) {
+        // The higher ones are gone first, as on a string that a finger damps.
+        let length = 0.24 / above.sqrt();
+        let share = through(pitch * above, 950.0, 1.1) / above;
+        tone(
+            &mut tape,
+            0.0,
+            LONG,
+            |_| pitch * above,
+            |t| share * (t / 0.002).min(1.0) * fade(t / length * 6.5),
+        );
+    }
+    hiss(&mut tape, 0.0, 0.008, 0.0, |t| 0.3 * fade(t / 0.006 * 6.0));
+    hiss(&mut tape, 0.0, LONG, 0.0, |_| 0.02);
+    // Two grains of dust, for each note at another place.
+    for grain in [0.05, 0.11] {
+        hiss(&mut tape, grain + 0.011 * f64::from(note % 5), 0.003, 0.0, |t| 0.28 * fade(t / 0.002 * 4.0));
+    }
+    tape
+}
+
+/// Thin wire, touched in a whisper: a breath, a tone that beats, one above it that does not fit, and an echo. 412 to
+/// 1980 Hz in the one scale.
+fn cage(note: u8) -> Vec<f64> {
+    let mut tape = tape(0.34);
+    let step = usize::from(note) + 2;
+    let pitch = 330.0 * f64::from(1 << (step / 5)) * SCALE[step % 5];
+    hiss(&mut tape, 0.0, 0.14, 0.0, |t| 1.6 * (t / 0.02).min(1.0) * fade(t / 0.035));
+    band(&mut tape, 1900.0, 2.5);
+    for (ratio, share, length) in [(1.0, 0.5, 0.07), (2.76, 0.2, 0.035), (1.007, 0.3, 0.09)] {
+        // Above that it would be shrill.
+        if pitch * ratio < 3_600.0 {
+            tone(
+                &mut tape,
+                0.01,
+                0.33,
+                |_| pitch * ratio,
+                |t| share * (t / 0.004).min(1.0) * fade(t / length),
+            );
+        }
+    }
+    echo(&mut tape, 0.13, 0.35, 0.5);
+    tape
+}
+
+/// A call that rings in the receiver: two tones so close that they beat, in short strokes. 262 to 676 Hz. The last note
+/// is the plug that finds its socket.
+fn plug(note: u8) -> Vec<f64> {
+    if note == 12 {
+        let mut tape = tape(0.12);
+        for (at, pitch, strength) in [(0.0, 1900.0, 0.6), (0.045, 620.0, 1.0)] {
+            tone(&mut tape, at, 0.03, |_| pitch, |t| strength * (t / 0.001).min(1.0) * fade(t / 0.006));
+            hiss(&mut tape, at, 0.012, 0.0, |t| 0.8 * strength * fade(t / 0.003));
+        }
+        return tape;
+    }
+    const LONG: f64 = 0.13;
+    let mut tape = tape(LONG);
+    let low = 262.0 * steps(note);
+    for (ratio, share) in [(1.0, 1.0), (1.09, 1.0), (2.0, 0.3), (2.18, 0.3), (3.0, 0.12)] {
+        let strokes = |t: f64| 0.55 + 0.45 * sine(25.0 * t + 0.25);
+        tone(
+            &mut tape,
+            0.0,
+            LONG,
+            |_| low * ratio,
+            |t| share * strokes(t) * (t / 0.003).min(1.0) * fade(t / LONG * 2.5),
+        );
+    }
     tape
 }

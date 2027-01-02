@@ -137,6 +137,65 @@ fn who_only_pinches_does_not_twist() {
     assert!(control.view().zoom > 0.4 && leans(&control).abs() < 1., "{}", leans(&control));
 }
 
+/// With the setting: a drag goes over the pole without a stop, and when the finger has gone north comes up again.
+#[test]
+fn north_comes_up_again_also_behind_a_pole() {
+    for zoom in [0., 1.] {
+        let mut control = new(zoom);
+        control.north_up = true;
+        control.press(1, 60., 150., true);
+        let held = ground(&control, 60., 150.);
+        let mut before = control.view();
+        for i in 1..=60 {
+            let (x, y) = (60. + i as f32 * 0.7, 150. + i as f32 * 2.);
+            control.shift(1, x, y);
+            control.step(STEP);
+            let far = planet::apart(before, control.view());
+            assert!(far < 12., "zoom {zoom}, step {i}: it whirls by {far}");
+            before = control.view();
+            if i > 6 {
+                let off = (ground(&control, x, y) - held).length() * R;
+                assert!(off < 3., "zoom {zoom}, step {i}: the ground goes by {off}");
+            }
+        }
+        control.release(1);
+        wait(&mut control, 3.);
+        assert!(leans(&control).abs() < 0.5 && !control.moves(), "zoom {zoom}: {}", leans(&control));
+    }
+}
+
+#[test]
+fn with_north_up_two_fingers_zoom_and_do_not_twist() {
+    let mut control = new(0.3);
+    control.north_up = true;
+    control.press(1, 80., 200., true);
+    control.press(2, 120., 200., true);
+    for i in 1..=40 {
+        let (far, angle) = (20. + i as f32 * 0.5, i as f32 / 40. * 1.2);
+        let (x, y) = (far * angle.cos(), far * angle.sin());
+        control.shift(1, 100. - x, 200. - y);
+        control.shift(2, 100. + x, 200. + y);
+        control.step(STEP);
+        assert!(leans(&control).abs() < 1., "step {i}: {}", leans(&control));
+    }
+    assert!(control.view().zoom > 0.8, "{}", control.view().zoom);
+}
+
+/// Who turns it on while the planet lies askew sees it come up.
+#[test]
+fn the_setting_rights_what_was_turned() {
+    for still in [false, true] {
+        let mut control = new(0.3);
+        control.jump(View { lon: 30., lat: 20., zoom: 0.3, roll: 130. });
+        control.step(STEP);
+        assert!(!control.moves(), "a free ball stays");
+        (control.north_up, control.still) = (true, still);
+        assert!(control.moves());
+        wait(&mut control, if still { STEP } else { 2. });
+        assert!(leans(&control).abs() < 0.5 && !control.moves(), "{}", leans(&control));
+    }
+}
+
 #[test]
 fn a_finger_stops_the_swing_and_that_is_no_tap() {
     let mut control = new(0.5);

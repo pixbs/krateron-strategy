@@ -6,7 +6,7 @@ use kit::column;
 use kit::key::{ALONE, Form, Key as Cap, State, Touch};
 use kit::plate::{FREE, Told};
 use kit::{Picture, Tone, plate, text};
-use rules::Skill;
+use rules::{Goal, Level, Skill, planets};
 
 use crate::match_::find;
 use crate::place::{Frame, Go, Main, Place, Row, Shared, places};
@@ -21,7 +21,7 @@ use crate::{Control, Input, Key, Sound};
 
 /// Where the thing of a page can be met first, by `Level::id`. In the order of `docs/play.md`, "The guide", of
 /// `Shown::page` and of [`words`].
-const PAGES: [&[u32]; 8] = [
+const PAGES: [&[u32]; 9] = [
     &[31],
     &[31],
     &[31],
@@ -31,14 +31,16 @@ const PAGES: [&[u32]; 8] = [
     // The outer wall, The back door, and free play, which The stolen base opens.
     &[40, 44, 49],
     &[31],
+    // Wherever one has to hold out: [`met`] looks for it.
+    &[],
 ];
 
 /// So many pages there are at most: behind [`PAGES`] one for each skill.
-const ALL: usize = PAGES.len() + Skill::FIRST.len();
+const ALL: usize = PAGES.len() + Skill::ALL.len();
 
 /// The skill a page is about.
 fn skill(page: usize) -> Option<Skill> {
-    page.checked_sub(PAGES.len()).map(|skill| Skill::FIRST[skill])
+    page.checked_sub(PAGES.len()).map(|skill| Skill::ALL[skill])
 }
 
 /// The name of a page and its words.
@@ -52,41 +54,47 @@ fn words(page: usize) -> (&'static str, &'static str) {
         (word!("guide-name.bases"), word!("guide.bases")),
         (word!("guide-name.towers"), word!("guide.towers")),
         (word!("guide-name.win"), word!("guide.win")),
+        (word!("guide-name.hold-out"), word!("guide.hold-out")),
     ];
     skill(page).map_or_else(|| pages[page], |skill| (skills::name(skill).text, skills::line(skill)))
 }
 
+/// Whether the player has played on this planet, or plays there now.
+pub(crate) fn was_on(save: &Save, id: u32) -> bool {
+    id == PAGES[0][0]
+        || save.left().is_some_and(|game| game.level() == id)
+        || [Some(&save.heard), save.unheard.as_ref()]
+            .into_iter()
+            .flatten()
+            .any(|heard| heard.contains(&format!("start{id}")))
+        || find(&[], id).is_some_and(|planet| save.has_won(planet))
+}
+
 /// The pages whose thing was met, and those of the skills that were found. Those of the first planet are always there.
 pub(crate) fn met(save: &Save) -> Vec<usize> {
-    let playing = save.left().map(|game| game.level());
-    let was_on = |id: &u32| {
-        *id == PAGES[0][0]
-            || playing == Some(*id)
-            || [Some(&save.heard), save.unheard.as_ref()]
-                .into_iter()
-                .flatten()
-                .any(|heard| heard.contains(&format!("start{id}")))
-            || find(&[], *id).is_some_and(|planet| save.has_won(planet))
-    };
     let found = save.found();
     let is_there = |page: &usize| match skill(*page) {
         Some(skill) => found.contains(&skill),
-        None => PAGES[*page].iter().any(was_on),
+        None if PAGES[*page].is_empty() => {
+            let asks = |planet: &&Level| matches!(planet.first.goal, Goal::Hold(_));
+            planets().iter().filter(asks).any(|planet| was_on(save, planet.id))
+        }
+        None => PAGES[*page].iter().any(|id| was_on(save, *id)),
     };
     (0..ALL).filter(is_there).collect()
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-enum Item {
+pub(crate) enum Item {
     Before,
     Next,
     Back,
 }
 
 impl Item {
-    const ALL: [Item; 3] = [Item::Before, Item::Next, Item::Back];
+    pub const ALL: [Item; 3] = [Item::Before, Item::Next, Item::Back];
 
-    fn place(self, zones: &Zones) -> column::Place {
+    pub fn place(self, zones: &Zones) -> column::Place {
         places(zones, Main::Outside(3), Row::None, &Told::default()).main[self as usize]
     }
 
@@ -161,15 +169,81 @@ struct Finger {
     on: Option<Item>,
 }
 
+/// The keys and the finger that turn the pages, here and in the logbook.
+#[derive(Default)]
+pub(crate) struct Turning {
+    finger: Option<Finger>,
+    /// The key under the mouse.
+    over: Option<Item>,
+}
+
+impl Turning {
+    /// What was pressed: a key, or a finger that went to the side.
+    pub fn input(&mut self, zones: &Zones, input: Input) -> Option<Item> {
+        match input {
+            Input::Press { id, x, y } if self.finger.is_none() => {
+                let from = zones.pixel(x, y);
+                self.over = None;
+                self.finger = Some(Finger { id, from, on: Item::at(zones, from) });
+            }
+            Input::Move { id, x, y } => {
+                let to = zones.pixel(x, y);
+                let aside = |finger: &mut Finger| {
+                    let (wide, high) = (to.0 - finger.from.0, to.1 - finger.from.1);
+                    let far = wide.abs() as f32 * zones.points >= ASIDE && wide.abs() > high.abs();
+                    (finger.id == id && far).then_some(wide)
+                };
+                let wide = self.finger.as_mut().and_then(aside)?;
+                self.finger = None;
+                return Some(if wide < 0 { Item::Next } else { Item::Before });
+            }
+            Input::Release { id, x, y } => {
+                let on = self.finger.take_if(|finger| finger.id == id)?.on;
+                return on.filter(|_| on == Item::at(zones, zones.pixel(x, y)));
+            }
+            Input::Cancel { id } => {
+                self.finger.take_if(|finger| finger.id == id);
+            }
+            Input::Hover { x, y } => self.over = Item::at(zones, zones.pixel(x, y)),
+            Input::Key(Key::Back) => return Some(Item::Back),
+            Input::Key(Key::Left) => return Some(Item::Before),
+            Input::Key(Key::Right | Key::Accept) => return Some(Item::Next),
+            _ => {}
+        }
+        None
+    }
+
+    /// `ms`: the clock by which the star beats.
+    pub fn draw(&self, picture: &mut Picture, zones: &Zones, ms: f64) {
+        let held = self.finger.as_ref().and_then(|finger| finger.on);
+        for item in Item::ALL {
+            let touch = match () {
+                () if held == Some(item) => Touch::Pressed,
+                () if self.over == Some(item) => Touch::Over,
+                () => Touch::None,
+            };
+            item.draw(picture, zones, touch, ms);
+        }
+    }
+
+    pub fn controls(zones: &Zones) -> Vec<Control> {
+        let name = |item| match item {
+            Item::Back => word!("key.back"),
+            Item::Before => word!("said.page-before"),
+            Item::Next => word!("said.next-page"),
+        };
+        let control = |item: Item| Control { name: name(item).into(), place: item.place(zones), on: true };
+        Item::ALL.map(control).into()
+    }
+}
+
 #[derive(Default)]
 pub(crate) struct Guide {
     /// None: the newest page.
     page: Option<usize>,
     /// The scene of a page, by its number.
     shown: Option<(usize, Shown)>,
-    finger: Option<Finger>,
-    /// The key under the mouse.
-    over: Option<Item>,
+    turning: Turning,
     go: Option<Go>,
     /// Seconds since it was opened, for the star and the night.
     time: f64,
@@ -180,7 +254,7 @@ pub(crate) struct Guide {
 impl Guide {
     /// At the page of this skill, else at the newest one.
     pub fn at(thing: Option<Skill>) -> Self {
-        let page = thing.and_then(|thing| Skill::FIRST.iter().position(|skill| *skill == thing));
+        let page = thing.and_then(|thing| Skill::ALL.iter().position(|skill| *skill == thing));
         Self { page: page.map(|page| PAGES.len() + page), ..Self::default() }
     }
 
@@ -199,7 +273,7 @@ impl Guide {
     fn page(&self, shared: &Shared) -> usize {
         let newest = || {
             let pages = self.pages(shared).into_iter().filter(|page| *page < PAGES.len());
-            pages.min_by_key(|page| Reverse(PAGES[*page][0]))
+            pages.min_by_key(|page| Reverse(PAGES[*page].first()))
         };
         self.page.or_else(newest).unwrap_or(0)
     }
@@ -244,54 +318,14 @@ impl Guide {
         let right = x + width - FREE - text::width(&count, false);
         text::line(picture, &count, right, y + FREE, false, Tone::Shade);
         text::words(picture, words, x + FREE, y + FREE + 14, width - 2 * FREE, Tone::Shade);
-        let held = self.finger.as_ref().and_then(|finger| finger.on);
-        for item in Item::ALL {
-            let touch = match () {
-                () if held == Some(item) => Touch::Pressed,
-                () if self.over == Some(item) => Touch::Over,
-                () => Touch::None,
-            };
-            item.draw(picture, zones, touch, self.time * 1000.);
-        }
+        self.turning.draw(picture, zones, self.time * 1000.);
     }
 }
 
 impl Place for Guide {
     fn input(&mut self, shared: &mut Shared, input: Input) {
-        let zones = Zones::new(&shared.screen);
-        match input {
-            Input::Press { id, x, y } if self.finger.is_none() => {
-                let from = zones.pixel(x, y);
-                self.over = None;
-                self.finger = Some(Finger { id, from, on: Item::at(&zones, from) });
-            }
-            Input::Move { id, x, y } => {
-                let to = zones.pixel(x, y);
-                let aside = |finger: &mut Finger| {
-                    let (wide, high) = (to.0 - finger.from.0, to.1 - finger.from.1);
-                    let far = wide.abs() as f32 * zones.points >= ASIDE && wide.abs() > high.abs();
-                    (finger.id == id && far).then_some(wide)
-                };
-                if let Some(wide) = self.finger.as_mut().and_then(aside) {
-                    self.finger = None;
-                    self.tap(shared, if wide < 0 { Item::Next } else { Item::Before });
-                }
-            }
-            Input::Release { id, x, y } => {
-                let finger = self.finger.take_if(|finger| finger.id == id);
-                let on = finger.and_then(|finger| finger.on);
-                if let Some(item) = on.filter(|_| on == Item::at(&zones, zones.pixel(x, y))) {
-                    self.tap(shared, item);
-                }
-            }
-            Input::Cancel { id } => {
-                self.finger.take_if(|finger| finger.id == id);
-            }
-            Input::Hover { x, y } => self.over = Item::at(&zones, zones.pixel(x, y)),
-            Input::Key(Key::Back) => self.tap(shared, Item::Back),
-            Input::Key(Key::Left) => self.tap(shared, Item::Before),
-            Input::Key(Key::Right | Key::Accept) => self.tap(shared, Item::Next),
-            _ => {}
+        if let Some(item) = self.turning.input(&Zones::new(&shared.screen), input) {
+            self.tap(shared, item);
         }
     }
 
@@ -320,14 +354,7 @@ impl Place for Guide {
     }
 
     fn controls(&self, shared: &Shared) -> Vec<Control> {
-        let zones = Zones::new(&shared.screen);
-        let name = |item| match item {
-            Item::Back => word!("key.back"),
-            Item::Before => word!("said.page-before"),
-            Item::Next => word!("said.next-page"),
-        };
-        let control = |item: Item| Control { name: name(item).into(), place: item.place(&zones), on: true };
-        Item::ALL.map(control).into()
+        Turning::controls(&Zones::new(&shared.screen))
     }
 
     fn goes_back(&self) -> bool {
@@ -343,6 +370,7 @@ impl Place for Guide {
 
 pub(crate) const SCENES: &[Scene] = &[
     ("guide", || Box::new(Guide { all: true, ..Guide::default() })),
+    ("guide-hold-out", || Box::new(Guide { page: Some(PAGES.len() - 1), all: true, ..Guide::default() })),
     ("guide-tower", || Box::new(Guide { all: true, ..Guide::at(Some(Skill::Tower)) })),
 ];
 
