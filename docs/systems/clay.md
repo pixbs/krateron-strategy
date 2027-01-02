@@ -20,23 +20,25 @@ Far out. Planets 112 to 115, `clay.txt`. The voice: `docs/story.md`.
 
 ## The planets
 
-Numbers are a first guess, the bots measure them.
+Measured by the bots, `cargo x play clay`. Each land is a thing of the smithy or stands for one: a horseshoe, a hammer, a parade, a hall.
 
 | Planet | The idea of the match | The map | Who starts with what | Goal | How it is lost | Midway |
 |---|---|---|---|---|---|---|
-| 112 The fitting | The armour has to be earned. His customers are units of rank 3: they take any unit, and Red cannot take them. At 40 % of the land the first armour is ready: a unit of rank 3 for Red. Until then one steps aside and takes the land they leave | n 5, some 50 land. One wide land around the forge: Blue's base and three panels in the middle. Red in the south | Red: three units of rank 1, 6 ore. Blue: two units of rank 3, two of rank 1, a drill that pays for the armour, plays short, hostility 40 | 60 % for 3 turns | Red puts its units in their way. A unit of rank 3 takes one each turn | `when land 40`: a unit of rank 3 of Red on the free tile beside its base |
-| 113 A heavier one | The gift that eats. Over night all units of Red got the heavy armour: three of rank 3 eat 6 energy and 3 ore a turn, on land that feeds one. They take everything, as long as the store lasts. Land first, then panels, before the first of them goes dark | n 5, some 48 land. Red small in the west, five tiles. Yellow wide in the east, with panels and two drills | Red: three units of rank 3, 6 ore, 8 energy. Yellow: six units of rank 1, plays short, hostility 40 | 60 % for 3 turns | All three go dark before the land feeds them. Then Red has a few tiles more and no unit | `when round 3`: 6 energy for Red |
-| 114 The heaviest | They win by standing still. Blue plays still and stands on 62 % of the land, so the count runs from the first turn. Its units of rank 3 cannot be taken, the tiles between them can. Each tile is energy they lack: first their drills stop, then the ore for the armour is gone, and their lights go out | n 6, some 70 land. Blue's wide field in the middle, a unit of rank 3 on every fifth tile, four drills. Red south, Yellow north | Red: three units, one of rank 2, 8 ore. Blue: still, eight units of rank 3. Yellow: three units, plays short, hostility 40 | 50 % for 3 turns | Red takes too little at once, and Blue has 60 % for 3 turns without a step. Or Yellow takes the field first | `when land 30`: `colours ash` |
-| 115 The cold forge (final) | The forge lies in the middle under glass: one tile of spires, ringed by the heaviest of Blue, who stand still with gaps between them. Who takes it lights it. The planet glows again and the three armours nearest to it open: three units of rank 1 for Red. Then the forge needs 14 energy a turn, and Yellow wants the land | n 6, some 80 land, one round plate, spires do not spread. The forge in its middle. Behind it three bare tiles that touch only the forge. Blue's ring around it. Red south, Yellow north | Red: three units, one of rank 2, 8 ore. Blue: still, ten units of rank 3, drills that pay them. Yellow: four units, Rank 2, plays greedy, hostility 40 | 14 energy a turn | Yellow has 60 % for 3 turns | `when tile` the forge `taken`: `colours ember`, 6 energy for Red, a unit of rank 1 of Red on each of the three tiles behind it |
+| 112 The fitting | The armour has to be earned. His customers are units of rank 3: they take any unit, and Red cannot take them. At 40 % of the land the first armour is ready: a unit of rank 3 for Red. Until then one steps aside and takes the land they leave. They live on two drills: who takes those starves them | n 5, 48 land, a horseshoe. The forge, Blue's base, lies in its hollow, a drill at each side of it. Red lands at the toe, the two arms are free | Red: three units of rank 1, 8 ore. Blue: two units of rank 3, one of rank 1, three panels, plays random, hostility 20 | 60 % for 3 turns | Red puts its units in their way | `when land 40`: a unit of rank 3 on the free tile behind Red's base |
+| 113 A heavier one | The gift that eats. Over night all units of Red got the heavy armour: three of rank 3 eat 6 energy and 3 ore a turn, on land that feeds one. They take everything, as long as the store lasts. Land first, and a drill, before the first of them goes dark | n 5, 38 land, a hammer. Red holds the end of its handle, five tiles. Yellow holds the face of its head, with two tiles of panels and two drills | Red: three units of rank 3, 10 ore, 8 energy, Panels and Drill learnt. Yellow: three units of rank 1, no ore, plays short, hostility 20 | 60 % for 3 turns | The three go dark before the land feeds them. Or Yellow has 60 % first | `when round 3`: 6 energy for Red |
+| 114 The heaviest | They win by standing still. Blue plays still and stands on 61 % of the land, so the count runs from the first turn. Its units of rank 3 cannot be taken, the tiles between them can. Each tile is energy they lack: first their drills stop, then the ore for the armour is gone, and their lights go out | n 6, 69 land. Blue's wide field in the middle: two ranks of five units, and between them the base and four drills in a row. A lawn in the south for Red, one in the north for Yellow | Red: three units, one of rank 2, 9 ore. Blue: still, ten units of rank 3. Yellow: three units of rank 1, plays greedy, hostility 20 | 50 % for 3 turns | Red takes too little at once, and Blue has half of the land for 3 turns without a step. Or Yellow takes the field first | `when land 30`: `colours ash` |
+| 115 The cold forge (final) | The forge lies in the middle under glass: one tile of spires in an open hall. Four of the heaviest stand around it, each before his own house. Who takes the forge lights it: the planet glows again, and three units of rank 1 come to Red. Then it needs 24 energy a turn, and Yellow wants the land. A house that rank 2 takes opens the armour before it: the unit has no room for a base and is gone | n 6, 63 land. The hall, a land in the south for Red, one in the north for Yellow, each with one wide gate to the hall. No way around it | Red: three units, one of rank 2, 10 ore. Blue: still, four units of rank 3, a base each. Yellow: three units of rank 1, Rank 2, plays short, hostility 40 | 24 energy a turn | Yellow has 60 % for 3 turns | `when tile` the forge `taken`: `colours ember`, 6 energy for Red, a unit of rank 1 of Red on each of three tiles behind it |
+
+Changed from the script: 115 was one round plate with ten units in a ring. The bots and a player who saw only pictures went around the forge or had won in four turns. Each unit needs a base to stand still for long, so each has his house.
 
 ## The second visit
 
 | Planet | Why there is trouble again | What is other on the map |
 |---|---|---|
-| 112 | The light ones said that theirs is too light | Two more of Blue are of rank 3. Red's armour comes at 50 % |
-| 113 | He made it heavier while you were away | Four units of rank 3, and no heat midway |
+| 112 | The light ones said that theirs is too light | Two more of Blue are of rank 3, and Blue always strikes. Red's armour comes at 50 % |
+| 113 | He made it heavier while you were away | Red has four units of rank 3 and 12 ore, and no heat comes midway. Yellow plays greedy and has a unit more |
 | 114 | More came for the heaviest: nobody ever comes back to complain | Blue stands on 68 %. Yellow has Rank 2 |
-| 115 | They asked for the old armour back, and the forge is cold again | Nobody comes out at the forge. 16 energy a turn. Yellow has two units more |
+| 115 | They asked for the old armour back, and the forge is cold again | 27 energy a turn. Yellow has two units more |
 
 ## The words
 
@@ -55,7 +57,7 @@ Numbers are a first guess, the bots measure them.
 | card | | Hood wants an armour. / First the land to feed it. |
 | start | Bellows, calm | Mind the heat. I make armour. Each one is heavier than the last, and nothing can happen to who wears it. |
 | start | Hood, glad | I want one. A safe one. |
-| start | Bellows, thinking | Armour eats. My customers hold the land here. Show me that you can feed one, and I make you the first. |
+| start | Bellows, thinking | Armour eats. My customers hold the land here. Show me 20 tiles that can feed one, and I make you the first. |
 | start | Ring, thinking | His customers wear rank 3. They take any unit, and we cannot take them. Step aside, and take the land they leave. |
 | midway | Bellows, glad | Your land can carry it now. Here is the first one. It is the lightest I ever made. I am not proud of it. |
 | midway | Hood, worried | And mine? |
@@ -108,8 +110,9 @@ Numbers are a first guess, the bots measure them.
 | start | Bellows, low | The forge is cold. I blow, but nobody can walk over to feed it. They are all much too safe. |
 | start | Hood, worried | Ring. I would like to come out now. Please. |
 | start | Ring, calm | His forge lies in the middle, under spires of glass. Take it, and it is lit. Heat opens the armour. |
-| start | Ring, thinking | Then it needs 14 energy a turn to stay lit. The ones in light armour want the same land. |
+| start | Ring, thinking | Then it needs 24 energy a turn to stay lit. The ones in light armour want the same land. |
 | midway | Bellows, glad | It burns! Do you hear that? The armour opens. Three are out already. They want to help. They are so fast. |
+| midway | Ring, thinking | The others stand at their houses. Take a house with rank 2, and that armour opens too. |
 | win | Bellows, glad | It burns, and it will keep burning. All of them are out. Take the glow with you: ember, for your store. |
 | win | Hood, glad | I can feel my legs. I have missed them both. |
 | win | Bellows, worried | One of them fell over at once. Something has happened to him. After all these years. |
