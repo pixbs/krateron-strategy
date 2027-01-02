@@ -63,7 +63,7 @@ Read from the approved lines. A name stands over the figure's words and is what 
 | Officer, he | a uniform with nobody in it. At a counter a ticket machine in the same uniform: one officer at two desks | polite officialese, never moved. The calm is the joke. "We" for his counter | rude |
 | Lady, she | a harp on a gown | refined, cool, hurt by ugliness. Polite on top, sharp below. Says "one" and "we". Softens at the end and does not admit it | shrill, a villain |
 | Commander, he | a head of stone under a general's hat | a courteous old soldier, glad to be attacked at last, a little lonely. Short and very polite | a brute, a clown |
-| Lamp, he | the lantern of a lighthouse on a seaman's jumper, its light falls inwards on an open book | slow, well read, in no hurry. Glad of a visit and mildly sorry that it is no ship. Speaks of ships as others of the weather. Goes back to his page at the end | sad, wise, a sailor with sea words |
+| Lamp, he | the lantern of a lighthouse on a seaman's jumper: a lens of glass rings, and its light falls inwards on an open book | mild, absent, bookish. Does not look up. Answers a beat late, and holds the world against his book | rude, wise, quoting a real book |
 
 ### Who says which "you"
 
@@ -77,7 +77,7 @@ For a language with two forms.
 | Hood | everybody | close. He has no sense of rank, at a counter too |
 | Officer, Lady | everybody | formal, to the whole party |
 | Commander | his guests | formal. To his soldier with the notepad: a short order |
-| Lamp | his visitors | formal and warm, as in a library |
+| Lamp | everybody | formal, to whoever disturbs him. At the end to the player alone, still formal |
 | Machine | | speaks to nobody |
 | The interface | the player | close, one person |
 

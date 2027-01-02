@@ -343,14 +343,14 @@ mod tests {
     }
 
     #[test]
-    fn a_stamp_falls_at_each_full_stop_and_a_bell_rings_at_the_end() {
+    fn a_stamp_falls_at_each_full_stop_as_the_lens_clicks_and_a_bell_rings_at_the_end() {
         let text = "Two stamps. Next.";
         let marks = |who| {
             let is =
                 |at: &usize| super::note(who, Mood::Calm, text, *at) == Some(Sound::Voice(who, super::MARK));
             (0..text.len()).filter(is).collect::<Vec<_>>()
         };
-        assert_eq!((marks(Who::Cap), marks(Who::Ticket)), (vec![10, 16], vec![16]));
+        assert_eq!([Who::Cap, Who::Lamp, Who::Ticket].map(marks), [vec![10, 16], vec![10, 16], vec![16]]);
     }
 
     #[test]
