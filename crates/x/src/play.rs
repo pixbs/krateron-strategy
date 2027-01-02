@@ -1,5 +1,6 @@
 //! Bots play the planets: check A in `docs/play.md`.
 
+use std::cmp::Reverse;
 use std::ops::RangeInclusive;
 use std::sync::atomic::{AtomicU32, Ordering};
 use std::thread;
@@ -8,9 +9,9 @@ use std::time::{Duration, Instant};
 use game::{Score, first_view};
 use rivals::Mind;
 use rules::{
-    Command, Cover, Event, Fog, Free, Goal, Level, Logic, Purchase, Random, Rival, Seen, Side, Skill, State,
-    Tile, TileId, Useful, apply, forecast, galaxies, known, learnable, legal, neighbours, planets, realm,
-    recruits, seen, start, useful, weeks,
+    Command, Cover, Event, Fog, Free, Goal, Level, Logic, Purchase, Random, Rank, Rival, Seen, Side, Skill,
+    State, Tile, TileId, Useful, apply, clouds, forecast, galaxies, known, learnable, legal, needs,
+    neighbours, planets, reach, realm, recruits, seen, start, useful, weeks,
 };
 
 use crate::{Outcome, planet, screen};
@@ -38,6 +39,8 @@ const WEEK: u32 = 40;
 const GOOD: Rival = Rival { side: Side::Red, hostility: 50, logic: Logic::Greedy };
 /// How much better a tower makes the position before the good bot builds it: 2 ore. With less it won less often.
 const CLEAR: i64 = 1000;
+/// Under this share of wins a rush is no way to win, however quick.
+const RARE: u32 = 10;
 /// Units it keeps where it saves for ore or energy.
 const UNITS: usize = 3;
 /// Who looks for a base finds it in so many turns, or not at all.
@@ -68,6 +71,8 @@ enum Bot {
     Good,
     /// The greedy rival, as all others are.
     Greedy,
+    /// Runs at the nearest base with one unit of rank 2, and does nothing else.
+    Rush,
 }
 
 /// One row of the table in `docs/play.md`.
@@ -92,6 +97,7 @@ fn rows(galaxy: &str, opens: bool) -> Vec<Row> {
             rows.push(row("lights, late", Bot::Late, false, None, 90..=100));
         }
         rows.push(row("good", Bot::Good, false, None, 0..=100));
+        rows.push(row("rush", Bot::Rush, false, None, 0..=100));
     } else {
         // All other gifts lie in galaxies of which one may be left out.
         rows.push(row(
@@ -101,6 +107,7 @@ fn rows(galaxy: &str, opens: bool) -> Vec<Row> {
             Some(&HOME),
             if opens { 60..=100 } else { 60..=95 },
         ));
+        rows.push(row("rush", Bot::Rush, false, Some(&HOME), 0..=100));
         if opens {
             // Who only follows the lights gets into a galaxy too.
             let wins = if galaxy == "obsidian" { 80..=100 } else { 30..=95 };
@@ -109,6 +116,7 @@ fn rows(galaxy: &str, opens: bool) -> Vec<Row> {
     }
     rows.push(row("nobody", Bot::Nobody, true, None, 0..=0));
     rows.push(row("good, 8 skills", Bot::Good, true, Some(&CAMPAIGN), 35..=75));
+    rows.push(row("rush", Bot::Rush, true, Some(&CAMPAIGN), 0..=100));
     rows
 }
 
@@ -181,6 +189,26 @@ impl Row {
         };
         near(*self.wins.start()) || near(*self.wins.end())
     }
+}
+
+/// Where to run at the base is the quickest way to win, though the planet is about something else. `level`: as both
+/// played it. The planets of the first galaxy stay as they are.
+fn rushed(level: &Level, good: &Played, rush: &Played) -> Vec<String> {
+    let old = clouds()[0].galaxies.clone().any(|galaxy| galaxies()[galaxy].planets.contains(&level.id));
+    if old || level.raid {
+        return Vec::new();
+    }
+    let mut faults = Vec::new();
+    let (often, usual) = (rush.percent(&rush.won), good.percent(&good.won));
+    if often > usual {
+        faults.push(format!("wins {} % more often than the good bot", often - usual));
+    }
+    let par = level.par.unwrap_or(0);
+    let least = if matches!(level.first.goal, Goal::Land { .. }) { (par * 2).div_ceil(3) } else { par };
+    if let Some(turns) = middle(&rush.won).filter(|&turns| turns < least && often >= RARE) {
+        faults.push(format!("{turns} turns, {least} at least"));
+    }
+    faults
 }
 
 #[derive(Debug, Default, PartialEq, Eq)]
@@ -353,7 +381,15 @@ fn play_planets(levels: &[&Level], games: Option<u32>, seconds: u64) -> Outcome 
                 turns(middle(&played.points)),
                 turns(played.points.last().copied()),
             );
-            lines.push((line, row.faults(played, 0), row.is_close(played)));
+            let (mut faults, mut close) = (row.faults(played, 0), row.is_close(played));
+            if let Some(good) = (0..rows.len())
+                .find(|&at| row.bot == Bot::Rush && rows[at].bot == Bot::Good && rows[at].hard == row.hard)
+            {
+                faults = rushed(&row.level(level), &all[good], played);
+                let apart = played.percent(&played.won).abs_diff(all[good].percent(&all[good].won));
+                close = apart <= played.chance(2.);
+            }
+            lines.push((line, faults, close));
         }
         let (line, faults) = first_picture(level);
         lines.push((line, faults, false));
@@ -905,6 +941,7 @@ fn one_game(level: &Level, bot: Bot, seed: u32, most: u32) -> Played {
                     })
                 }
                 None if bot == Bot::Nobody || bot == Bot::Late && turns <= LEARNING => Command::End,
+                None if bot == Bot::Rush => rush(&knows),
                 None => follow(&knows, &mut random),
             };
             if let (None, Command::Learn(_, skill), true) = (rival, command, played.first.is_empty()) {
@@ -1023,6 +1060,64 @@ fn for_goal(state: &State) -> Option<Command> {
     Some(command.unwrap_or(Command::End))
 }
 
+/// What somebody new does who wants nothing but a base: rank 2 as soon as it can be paid, then one unit straight at the
+/// nearest one. Another unit only if that one is gone.
+fn rush(state: &State) -> Command {
+    let legal = legal(state);
+    if let Some(learn) = legal.iter().find(|command| matches!(command, Command::Learn(_, Skill::Rank2))) {
+        return *learn;
+    }
+    let theirs = |at: &TileId| {
+        let tile = state.tiles[*at];
+        tile.cover == Cover::Base && tile.side.is_some_and(|side| side != state.side)
+    };
+    let bases: Vec<TileId> = (0..state.tiles.len()).filter(theirs).collect();
+    if bases.is_empty() {
+        return look_for(state, false);
+    }
+    // Around what keeps rank 2 out. Is there no such way, straight on.
+    let open = steps(state, &bases, |at| {
+        state.tiles[at].side == Some(state.side)
+            || needs(state, at, state.side).is_some_and(|rank| rank <= Rank::Two)
+    });
+    let straight = steps(state, &bases, |_| true);
+    let far = |at: TileId| open[at].map_or((1, straight[at].unwrap_or(usize::MAX)), |steps| (0, steps));
+    let own = |at: &TileId| state.tiles[*at].unit.filter(|unit| unit.side == state.side);
+    let runner = (0..state.tiles.len())
+        .filter_map(|at| Some((at, own(&at)?)))
+        .min_by_key(|&(at, unit)| (Reverse(unit.rank.min(Rank::Two)), far(at)));
+    let Some((at, unit)) = runner else {
+        let new = legal.iter().copied().filter_map(|command| match command {
+            Command::Unit(at) | Command::Beyond { at, .. } => Some((far(at), command)),
+            _ => None,
+        });
+        return new.min_by_key(|&(far, _)| far).map_or(Command::End, |(_, command)| command);
+    };
+    if unit.rank == Rank::One && legal.contains(&Command::Rank(at)) {
+        return Command::Rank(at);
+    }
+    let moves = reach(state, at).into_iter().map(|to| (far(to), to)).min();
+    moves.filter(|&(steps, _)| steps < far(at)).map_or(Command::End, |(_, to)| Command::Move { from: at, to })
+}
+
+/// Steps over land from the nearest of these tiles, through what is open.
+fn steps(state: &State, from: &[TileId], open: impl Fn(TileId) -> bool) -> Vec<Option<usize>> {
+    let mut steps = vec![None; state.tiles.len()];
+    from.iter().for_each(|&at| steps[at] = Some(0));
+    let mut met = from.to_vec();
+    let mut next = 0;
+    while let Some(&at) = met.get(next) {
+        next += 1;
+        for &near in neighbours(state.n, at) {
+            if steps[near].is_none() && state.tiles[near].land && open(near) {
+                steps[near] = steps[at].map(|steps| steps + 1);
+                met.push(near);
+            }
+        }
+    }
+    steps
+}
+
 /// Steps to the next tile of another side.
 fn to_rival(state: &State, at: TileId) -> usize {
     let mut seen = vec![at];
@@ -1118,7 +1213,7 @@ mod tests {
         let mut all_faults = Vec::new();
         for level in finished() {
             let mut rows = rows(galaxy_of(level), level.after.is_empty());
-            rows.retain(|row| level.first.n < 5 || row.bot == Bot::Nobody);
+            rows.retain(|row| row.bot != Bot::Rush && (level.first.n < 5 || row.bot == Bot::Nobody));
             let all = measure(level, &rows, if level.first.n < 5 { 8 } else { 1 }, Some(until));
             for (row, played) in rows.iter().zip(&all).filter(|(_, played)| played.games > 0) {
                 let faults = row.faults(played, played.chance(3.));
@@ -1184,6 +1279,27 @@ mod tests {
         assert_eq!(played[0].won.len(), 0, "{:?}", played[0]);
         assert!(played[1].won.len() > 2, "{:?}", played[1]);
         assert!(played[1].won.iter().all(|turns| *turns <= 10), "{:?}", played[1]);
+    }
+
+    /// Who does nothing but run wins where nothing stands in the way, and a tower beside the base is enough.
+    #[test]
+    fn a_rush_is_a_fault_where_it_is_the_quickest_way() {
+        let faults = |more: &str| {
+            let text = format!(
+                "level 1\nplanet 2\nland 0-41\nallow unit\nskills rank2\nred 0-5\nblue 36-41\nbase 0 41
+                red rank1 1\npar 12\nrival blue still hostility 0\n{more}"
+            );
+            let level = read_levels(&text).unwrap().remove(0);
+            let played = |bot| {
+                let row = Row { who: "", bot, hard: false, skills: None, wins: 0..=100 };
+                measure(&level, &[row], 4, None).remove(0)
+            };
+            rushed(&level, &played(Bot::Good), &played(Bot::Rush))
+        };
+        let quick = faults("");
+        assert!(quick.len() == 1 && quick[0].ends_with("turns, 8 at least"), "{quick:?}");
+        assert_eq!(faults("raid"), Vec::<String>::new());
+        assert_eq!(faults("tower 36"), Vec::<String>::new());
     }
 
     /// Blue cannot be beaten there, only the goal wins.
