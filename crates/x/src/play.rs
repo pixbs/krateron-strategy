@@ -370,7 +370,7 @@ fn play_planets(levels: &[&Level], games: Option<u32>, seconds: u64) -> Outcome 
 }
 
 fn first_picture(level: &Level) -> (String, Vec<String>) {
-    let view = first_view(&level.first, &screen("phone").expect("a phone is known"));
+    let view = first_view(level, &screen("phone").expect("a phone is known"));
     let mut faults = Vec::new();
     if !view.seen {
         faults.push("a base is out of sight".into());
@@ -402,13 +402,13 @@ fn play_free(planets: u32) -> Outcome {
         let mut lands = Vec::new();
         let (mut farthest, mut tile) = (0f64, f64::MAX);
         for planet in 0..planets {
-            let first = level(3, planet).first;
-            let (land, all) = in_reach(&first);
+            let level = level(3, planet);
+            let (land, all) = in_reach(&level.first);
             if land != all {
-                return Err(format!("{}: {land} of {all} tiles in reach", level(3, planet).id));
+                return Err(format!("{}: {land} of {all} tiles in reach", level.id));
             }
             lands.push(all);
-            let view = first_view(&first, &phone);
+            let view = first_view(&level, &phone);
             farthest = if view.seen { farthest.max(view.farthest) } else { f64::MAX };
             tile = tile.min(view.tile);
         }
@@ -461,7 +461,7 @@ fn play_weeks(games: u32) -> Outcome {
         let good = Played::of(ends.drain(..games as usize).collect());
         let (won, turns) = (good.percent(&good.won), middle(&good.won).unwrap_or(0));
         let (land, all) = in_reach(&level.first);
-        let view = first_view(&level.first, &phone);
+        let view = first_view(level, &phone);
         let (line, mut faults) = par(level, quarter(&good.won));
         for (is_wrong, fault) in [
             (won < 60, "wins too few"),
