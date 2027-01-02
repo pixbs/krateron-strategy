@@ -194,7 +194,8 @@ impl Globe {
     }
 
     /// What lies over the tiles that are not seen: one entry for each tile, by id.
-    pub fn veil(&mut self, veil: Veil) {
+    pub fn veil(&mut self, mut veil: Veil) {
+        veil.join(&self.world);
         (self.changed, self.scale) = (true, None);
         self.painter.veil = veil;
     }
@@ -281,7 +282,6 @@ impl Globe {
 
     /// The picture of a view. `glow`: whether light runs and the sea sways. `still`: nothing changes little by little.
     pub fn paint(&mut self, view: View, frame: Frame, time: f32, glow: bool, still: bool) -> kit::Picture {
-        self.painter.veil.near = view.zoom as f32;
         let camera = Camera::new(view, self.planet.radius, frame, self.camera.as_ref());
         self.detail.follow(&camera, &self.planet, !still && self.camera.is_some());
         let same = !std::mem::take(&mut self.changed)

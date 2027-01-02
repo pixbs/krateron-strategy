@@ -116,7 +116,7 @@ impl Fog {
             () if self.knows(*at) => Known::Before,
             () => Known::Never,
         };
-        Veil { cloth: self.cloth, tiles: ids.iter().map(known).collect(), near: 0. }
+        Veil::new(self.cloth, ids.iter().map(known).collect())
     }
 
     /// Whether a movement is seen.
@@ -136,7 +136,7 @@ impl Fog {
 /// By number, as the page gives them.
 pub(crate) fn read([cloth, range, home]: [u32; 3]) -> Switches {
     Switches {
-        cloth: [Cloth::Both, Cloth::Cloud, Cloth::Off][cloth as usize % 3],
+        cloth: [Cloth::Cloud, Cloth::Off][cloth as usize % 2],
         range: range.clamp(1, 4) as usize,
         home: [Home::Lava, Home::Ice, Home::Moor][home as usize % 3],
     }
@@ -174,18 +174,12 @@ macro_rules! scenes {
 }
 
 pub(crate) const SCENES: &[Scene] = scenes! {
-    "fog-both-lava" 4120007 2 [0 2 0] false;
-    "fog-both-lava-whole" 5220007 3 [0 2 0] true;
-    "fog-both-ice" 4120007 2 [0 2 1] false;
-    "fog-both-ice-whole" 5220007 3 [0 2 1] true;
-    "fog-both-moor" 4120007 2 [0 2 2] false;
-    "fog-both-moor-whole" 5220007 3 [0 2 2] true;
-    "fog-cloud-lava" 4120007 2 [1 2 0] false;
-    "fog-cloud-lava-whole" 5220007 3 [1 2 0] true;
-    "fog-cloud-ice" 4120007 2 [1 2 1] false;
-    "fog-cloud-ice-whole" 5220007 3 [1 2 1] true;
-    "fog-cloud-moor" 4120007 2 [1 2 2] false;
-    "fog-cloud-moor-whole" 5220007 3 [1 2 2] true;
+    "fog-lava" 4120007 1 [0 2 0] false;
+    "fog-lava-whole" 5220007 3 [0 2 0] true;
+    "fog-ice" 4120007 1 [0 2 1] false;
+    "fog-ice-whole" 5220007 3 [0 2 1] true;
+    "fog-moor" 4120007 1 [0 2 2] false;
+    "fog-moor-whole" 5220007 3 [0 2 2] true;
     "fog-start" 4120007 0 [0 2 0] false;
 };
 

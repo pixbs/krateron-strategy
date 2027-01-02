@@ -9,7 +9,7 @@ fn main() {
     for planet in part * 4..part * 4 + 4 {
         for first in [4_120_000, 5_220_000] {
             let number = first + planet * 157;
-            let mut game = Game::fog(number, [planet % 3, 2, planet % 3]).expect("a planet");
+            let mut game = Game::fog(number, [0, 2, planet % 3]).expect("a planet");
             game.input(Input::Screen(Screen { width: 390, height: 800, density: 1.0, covered: [0.0; 4] }));
             for _ in 0..3 {
                 game.input(Input::Key(Key::End));

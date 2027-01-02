@@ -117,7 +117,7 @@ impl Painter {
         for (y, row) in picture.tones.chunks_exact_mut(picture.width).enumerate() {
             let from = self.looks.at(0, self.looks.height - 1 - y as i32);
             for (at, (tone, look)) in (from..).zip(row.iter_mut().zip(&self.looks.cells[from..])) {
-                if look.is == 0 || self.veil.tiles.get(look.tile()) == Some(&Known::Never) {
+                if look.is == 0 || self.veil.tiles.get(look.tile()) == Some(&Known::Never) || self.veil.covers(at) {
                     continue;
                 }
                 if stood.get(&at).is_some_and(|tile| lit[usize::from(*tile)] && !lit[look.tile()]) {

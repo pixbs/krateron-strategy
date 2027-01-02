@@ -88,7 +88,7 @@ impl Canvas<'_> {
         }
         let i = self.looks.at(x, y);
         let l = self.looks.cells[i];
-        if l.is == 0 || l.is & (RIM | WAY) != 0 || l.high() > 0.1 || (l.high() < -1.) != sea {
+        if self.veil.covers(i) || l.is == 0 || l.is & (RIM | WAY) != 0 || l.high() > 0.1 || (l.high() < -1.) != sea {
             return;
         }
         let tone = self.inked.cells[i] & TONE;
@@ -164,7 +164,9 @@ impl Canvas<'_> {
         }
         let [near, along, sun] = p.values;
         let i = self.near.at(p.x, p.y);
-        if near < self.near.cells[i] || sun < sight.dusk + 0.04 {
+        // what lies on the ground is under the clouds, what stands is not
+        let low = || line.ends.iter().all(|end| end.length() < sight.radius + 1.5);
+        if near < self.near.cells[i] || sun < sight.dusk + 0.04 || self.veil.covers(i) && low() {
             return;
         }
         let scene = sight.scene;
