@@ -62,6 +62,7 @@
 #   fog                               it lies in fog, for the player and for the rivals
 #   race yellow saucer                how a side looks: shell, saucer, keep, fortress or tether. No line: basalt
 #   race yellow saucer keep           the buildings of the first race, the units of the second
+#   race red fortress                 the player lives in that house on this planet. His units stay as they are
 #   ground moss                       what the planet is made of: ice, pearl, moss, lava, sand or moor. No line: the
 #                                     home of the first rival that is not basalt decides
 #   colours sand                      its colours, by the same words, or deep, ash, ink, violet, rust, brass, copper,
