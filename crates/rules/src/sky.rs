@@ -159,7 +159,9 @@ impl Place {
 
     pub fn wish(self) -> &'static Wish {
         let (who, ..) = self.theme().systems[self.system as usize];
-        let mut own = design().wishes.iter().filter(|wish| wish.who == who);
+        // An officer is the same one behind his counter.
+        let is_his = |wish: &&Wish| wish.who == who || (who, wish.who) == ("officer", "ticket");
+        let mut own = design().wishes.iter().filter(is_his);
         own.nth(self.planet as usize).expect("a test counts the wishes of each")
     }
 
@@ -259,18 +261,14 @@ pub fn reach(count: u32) {
     }
     let mut whole = level::map().clone();
     for galaxy in 0..count {
-        let before: Vec<String> = match whole.clouds.last() {
-            Some(cloud) if galaxy > 0 => whole.galaxies[cloud.galaxies.clone()].iter().map(|one| one.id.clone()).collect(),
-            // All that is made by hand.
-            _ => whole.galaxies.iter().map(|one| one.id.clone()).collect(),
-        };
         let begins = whole.galaxies.len();
         let id = |system: u32| format!("sun-{}", galaxy * SYSTEMS + system);
         for system in 0..SYSTEMS {
-            let places = Place::all(galaxy).filter(|place| place.system == system);
+            let places = (0..PLANETS).map(|planet| Place { galaxy, system, planet });
             let (_, _, star) = Place { galaxy, system, planet: 0 }.theme().systems[system as usize];
             let after = match system {
-                0 => before.clone(),
+                // It is on the map only once it is open.
+                0 => Vec::new(),
                 1 | 2 => vec![id(0)],
                 _ => vec![id(1), id(2)],
             };

@@ -444,7 +444,7 @@ impl Save {
 
     /// The map of this player: the open sky begins once all planets made by hand are won, and goes as far as he has come.
     pub(crate) fn reach(&self) {
-        let is_open = self.sky > 0 || galaxies().iter().all(|galaxy| self.has_won_number(galaxy.last()));
+        let is_open = self.sky > 0 || planets().iter().all(|planet| self.has_won(planet));
         sky::reach(if is_open { self.sky + 1 } else { 0 });
     }
 
