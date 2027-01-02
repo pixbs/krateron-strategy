@@ -67,6 +67,8 @@ pub const MIDWAY: [&str; 3] = ["midway", "midway2", "midway3"];
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Figure {
     Ring,
+    /// The ring of the other half of basalt. It calls itself Ring too.
+    Other,
     Hood,
     Machine,
     Officer,
@@ -84,6 +86,7 @@ pub enum Figure {
 
 const FIGURES: &[(&str, Figure)] = &[
     ("ring", Figure::Ring),
+    ("other", Figure::Other),
     ("hood", Figure::Hood),
     ("machine", Figure::Machine),
     ("officer", Figure::Officer),
