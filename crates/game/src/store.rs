@@ -127,7 +127,11 @@ impl Thing {
 
 impl Shelf {
     fn name(&self) -> &'static str {
-        if self.is_colours() { word!("store.colours") } else { galaxy(self.galaxy) }
+        match () {
+            () if self.is_colours() => word!("store.colours"),
+            () if self.race() == Race::Every => word!("gift.end"),
+            () => galaxy(self.galaxy),
+        }
     }
 
     fn is_colours(&self) -> bool {
@@ -189,7 +193,8 @@ fn shelves(wares: &'static [Ware]) -> Vec<Shelf> {
     let things = basalt.map(|skin| Thing { skin, ware: None }).into();
     let mut all = vec![Shelf { galaxy: &galaxies()[0].id, things }];
     let mut races: Vec<&str> = Vec::new();
-    for ware in wares {
+    let is_there = |ware: &&Ware| galaxies().iter().any(|galaxy| galaxy.id == ware.after);
+    for ware in wares.iter().filter(|ware| ware.price > 0 || is_there(ware)) {
         if !matches!(ware.skin, Skin::Colours(_)) && !races.contains(&ware.race) {
             races.push(ware.race);
             let own = wares.iter().filter(|other| other.race == ware.race);
@@ -199,7 +204,7 @@ fn shelves(wares: &'static [Ware]) -> Vec<Shelf> {
         }
     }
     let mut sets = vec![Thing { skin: Skin::Colours(Colours::Ice), ware: None }];
-    for ware in wares.iter().filter(|ware| galaxies().iter().any(|galaxy| galaxy.id == ware.after)) {
+    for ware in wares.iter().filter(is_there) {
         let skin = match ware.skin {
             Skin::Planet(home) => Skin::Colours(home.colours),
             Skin::Colours(_) => ware.skin,
@@ -1210,19 +1215,20 @@ fn full() -> &'static [Ware] {
 
 pub(crate) const SCENES: &[Scene] = &[
     ("store-colours", || {
-        shown(full(), planets().len(), [Some(6), Some(8)], |save| {
+        shown(full(), planets().len(), [Some(7), Some(8)], |save| {
             take(save, full(), &["saucer-planet", "colours-deep", "colours-rust", "colours-mint"]);
         })
     }),
-    ("store-colours-new", || shown(full(), 7, [Some(6), Some(1)], |_| ())),
+    ("store-colours-new", || shown(full(), 7, [Some(7), Some(1)], |_| ())),
     ("store-colours-races", || {
-        shown(full(), 18, [Some(6), None], |save| take(save, full(), &["saucer-planet"]))
+        shown(full(), 18, [Some(7), None], |save| take(save, full(), &["saucer-planet"]))
     }),
     ("store-colours-all", || {
-        shown(full(), planets().len(), [Some(6), Some(16)], |save| {
+        shown(full(), planets().len(), [Some(7), Some(16)], |save| {
             full().iter().for_each(|ware| take(save, full(), &[ware.name]));
         })
     }),
+    ("store-everybody", || shown(full(), planets().len(), [Some(6), Some(0)], |_| ())),
     ("store", || shown(&WARES, 11, [Some(2), Some(1)], |save| take(save, &WARES, &["keep-units"]))),
     ("store-first", || shown(&WARES, 0, [None; 2], |_| ())),
     ("store-races", || shown(&WARES, 11, [Some(2), None], |save| take(save, &WARES, &["keep-units"]))),
