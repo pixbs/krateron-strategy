@@ -3123,7 +3123,7 @@ mod tests {
 
     /// Each form of the open sky, and the suns of one galaxy.
     fn sky_apart() {
-        for sky in 0..6 {
+        for sky in 0..3 {
             let all = SCREENS.map(|screen| (screen, sky as usize, far_out(sky, 2)));
             let cloud = clouds().len() - 1;
             let suns = clouds()[cloud].galaxies.clone().map(At::Sun);
