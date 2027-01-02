@@ -89,6 +89,7 @@ key.small: Klein
 key.middle: Mittel
 key.large: Groß
 key.land: Land {percent} %
+key.hold-out: Halten
 key.ground: Boden
 key.colours: Farben
 seat.sharp: Schläue {sharp}

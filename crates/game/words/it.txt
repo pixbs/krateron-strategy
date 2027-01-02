@@ -91,6 +91,7 @@ key.small: Piccolo
 key.middle: Medio
 key.large: Grande
 key.land: Terra {percent}%
+key.hold-out: Resistere
 key.ground: Suolo
 key.colours: Colori
 seat.sharp: Astuzia {sharp}

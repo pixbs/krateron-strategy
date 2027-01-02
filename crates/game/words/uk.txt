@@ -76,6 +76,7 @@ key.small: Мала
 key.middle: Середня
 key.large: Велика
 key.land: Мета {percent}%
+key.hold-out: Вистояти
 key.ground: Ґрунт
 key.colours: Кольори
 seat.sharp: Хитрий {sharp}

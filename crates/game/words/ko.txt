@@ -90,6 +90,7 @@ key.small: 작음
 key.middle: 중간
 key.large: 큼
 key.land: 땅 {percent}%
+key.hold-out: 버티기
 key.ground: 지형
 key.colours: 색상
 seat.sharp: 똑똑함 {sharp}
