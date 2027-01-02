@@ -1304,8 +1304,9 @@ impl Map {
         cloud: usize,
     ) -> Vec<(Item, Label)> {
         let dots = self.dots(zones, space).into_iter().map(|([x, y], _)| [x - 4, y - 4, 9, 9]);
-        let fixed: Vec<_> =
-            corners(zones, self.coins).into_iter().chain(self.plate(zones)).chain(dots).collect();
+        let favours = self.favours(zones).map(|[x, y]| [x - HANGS, y - HANGS, 2 * HANGS, 2 * HANGS]);
+        let fixed = corners(zones, self.coins).into_iter().chain(self.plate(zones)).chain(favours);
+        let fixed: Vec<_> = fixed.chain(dots).collect();
         let [bright, quiet] = NIGHT;
         let suns = clouds()[cloud].galaxies.clone();
         // Behind the galaxies free play and the weekly planet.
