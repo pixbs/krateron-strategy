@@ -6,9 +6,9 @@ A line has 136 letters at most. A card and a `visit` are two rows of 30 letters 
 
 | | |
 |---|---|
-| Who lives there | Hood's troop, the stealth keep, who drew white houses on the ice in the swap. And Needle, who collects the sound of planets and records a day here |
+| Who lives there | Hood's troop, the stealth keep, who got white houses on the ice in the swap. And Needle, who collects the sound of planets and records a day here |
 | What they want | The troop wants to finish its day and go home. Needle wants one clean take of it |
-| Why one goes | The troop was to be home a week ago. Each day they tell Hood that they come tomorrow, in the same words. They will not leave before the day is done: so you win the day |
+| Why one goes | The troop was to be home a week ago. Each day they tell Hood that they come tomorrow, in the same words. A troop does not go home in the middle of a day: so you end the day, by taking it from them |
 | The story | Needle records a day on the ice, and his record jumps: each time the day is won it begins again, the same to the hour, and only you and Ring notice. Five times you play the same planet, and each time one thing is not the same. The needle falls back where the one who leads the day should say a word in the evening: you say nothing |
 | The joke | The same morning five times, and Hood is surprised by it each time. And the scratch in the record is the silence of the player |
 | The end | Needle turns the record up, and the silence is not nothing: it is somebody thinking what to do next. The evening comes, the troop goes home, and the next take is take two |
@@ -40,7 +40,7 @@ What is the same on all five, and meant to be learnt:
 
 `loss`, on every planet of Quartz: Needle, glad: Lovely. I have all of it. Once more, from the morning?
 
-The words that come back each day are the same to the letter. That is the joke: do not vary them.
+The words that come back each day are the same to the letter, and short. That is the joke: do not vary them, and do not add to them.
 
 ### 102 Today
 
@@ -48,10 +48,10 @@ Card: His troop is late. They say / they come home tomorrow.
 
 | When | Who | Words |
 |---|---|---|
-| start | Hood, worried | My troop drew the white houses on the ice this year. They were to be home a week ago. |
-| start | Hood, low | I called. They say they come home tomorrow. They said that yesterday too. In the same words. |
+| start | Hood, worried | My troop got the white houses on the ice this year. They were to be home a week ago. |
+| start | Hood, low | I called my troop. They say they come home tomorrow. |
 | start | Needle, calm | Quiet, please. I am recording. A day on the ice, take one. |
-| start | Ring, thinking | He collects the sound of planets. Your troop will not leave before this day is done. So we win the day. |
+| start | Ring, thinking | He collects the sound of planets. And a troop does not go home in the middle of a day. So we end the day: take it from them. |
 | start | Ring, calm | They woke on the better shore: three panels stand there. We have land and little else. Go round the lake. |
 | rival | Hood, worried | Careful with them. Those are still my best units. |
 | midway | Needle, glad | Noon. The guard changes on the east shore. Hear the boots? Lovely. |
@@ -72,8 +72,8 @@ Card: The same day. But in the / night the lake froze over.
 
 | When | Who | Words |
 |---|---|---|
-| start | Hood, low | I called my troop. They say they come home tomorrow. They said that yesterday too. In the same words. |
-| start | Ring, calm | So did you. |
+| start | Hood, low | I called my troop. They say they come home tomorrow. |
+| start | Ring, calm | You said that yesterday. In the same words. |
 | start | Needle, calm | Quiet, please. I am recording. A day on the ice, take one. |
 | start | Ring, thinking | It is the same day. One thing is not the same: the middle of the lake froze in the night. That way is short. For them too. |
 | midway | Ring, calm | Noon. Two of them come in on the east shore now. |
@@ -81,7 +81,7 @@ Card: The same day. But in the / night the lake froze over.
 | midway | Ring, calm | I told you. Just now. |
 | win | Needle, glad | A fine day. And somebody walked over the lake. I never had that sound. And now the eve... |
 | win | Needle, calm | Quiet, please. I am recording. A day on the ice, take one. |
-| win | Hood, thinking | Has he said that before? |
+| win | Ring, low | Take one. Again. |
 | again | Needle, calm | Quiet, please. I am recording. A day on the ice, take one. |
 | again | Ring, low | I know. The lake is frozen. |
 | hardstart | Needle, worried | The ice is thin today. I can hear it. |
@@ -94,9 +94,9 @@ Card: The same day. They know it / by heart now, and are faster.
 
 | When | Who | Words |
 |---|---|---|
-| start | Hood, low | I called my troop. They say they come home tomorrow. They said that yesterday too. In the same words. |
-| start | Ring, calm | So did you. In the same words. |
+| start | Hood, low | I called my troop. They say they come home tomorrow. |
 | start | Needle, calm | Quiet, please. I am recording. A day on the ice, take one. |
+| start | Hood, thinking | Has he said that before? |
 | start | Ring, thinking | One thing is not the same. They know this day by heart: a unit of theirs moves, then moves again, for 3 energy. |
 | start | Ring, calm | The energy comes from their three panels. Without them they move once, like us. |
 | midway | Ring, calm | Noon. |
@@ -140,8 +140,8 @@ Card: The same day, and it is late. / In round 6 the needle jumps.
 
 | When | Who | Words |
 |---|---|---|
-| start | Hood, low | I called my troop. They say they come home... |
-| start | Ring, calm | Tomorrow. In the same words. This is take five. I have counted. |
+| start | Hood, low | I called my troop. They say... |
+| start | Ring, calm | Tomorrow. I know. This is take five. I have counted. |
 | start | Needle, calm | Quiet, please. I am recording. A day on the ice, take one. |
 | start | Ring, thinking | One thing is not the same: it is late. In round 6 the needle jumps back, and their morning comes again. |
 | start | Ring, calm | Then their units stand where they woke, unless somebody stands there already. Be there. |
@@ -163,4 +163,4 @@ Card: The same day, and it is late. / In round 6 the needle jumps.
 | again | Needle, glad | Quiet, please. I am recording. A day on the ice, take two. |
 | hardstart | Needle, worried | I dropped the record. There is a new scratch. Only a small one. |
 | hardstart | Ring, low | It jumps in round 5 now. And once more in round 8. |
-| visit | Needle | A day on the ice, take two. / It is the evening now. |
+| visit | Needle | The quietest record I have. / I play it loud. |

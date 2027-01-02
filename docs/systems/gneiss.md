@@ -8,10 +8,10 @@ A line has 136 letters at most. A card and a `visit` are two rows of 30 letters 
 |---|---|
 | Who lives there | The officers of the station, who run the key office of the swap. They live in desert fortresses, each on the wrong ground, each with a valid form |
 | What they want | That every form is in order and every hook of the key board holds a key |
-| Why one goes | The wrong form from the last gate is the right one here. It gets you a key: basalt drew a fortress in the dunes |
-| The story | At the key office your wrong form is right, and you get a key to the house basalt drew. But every key hangs one hook off, so on each planet the fortress stands on the wrong ground and officers sit in it with a form of their own. On the last planet the lock wants the first key, which has been missing all year: Hood has it |
+| Why one goes | The wrong form from the last gate is the right one here. It gets you a key, and the key of basalt is for a fortress in the dunes. To hand a wrong house back one must first be its tenant |
+| The story | At the key office your wrong form is right, and you get the key to the house that is meant for basalt. But every key hangs one hook off, so on each planet the fortress stands on the wrong ground and officers sit in it with a form of their own. On the last planet the lock wants the first key, which has been missing all year: Hood has it |
 | The joke | An office mends a gap by moving everything one to the left. And the rule of the game is a form: 60-3 |
-| The end | One key was missing, an empty hook is not allowed, so they moved every key one hook to the left: that is why all peoples live in the wrong house. Now the house is yours. Until tomorrow at noon, when the swap year ends |
+| The end | One key was missing, an empty hook is not allowed, so they moved every key one hook to the left: that is why every key opened the wrong house this year. Now the house is yours. Until tomorrow at noon, when the swap year ends |
 | The look | Units tether, houses fortress, colours mint. The ground never fits the house: 97 a fortress in the moss, 98 on the ice, 99 in the moor. On 100 the right key is found, and the fortress stands in the dunes |
 | Order | 97 first, then 98 and 99 in any order, 100 last |
 
@@ -46,19 +46,19 @@ Card: The wrong form is right here. / It gets you a key. To what?
 | When | Who | Words |
 |---|---|---|
 | start | Officer, calm | Welcome to the key office. Your form, please. |
-| start | Ring, low | We have only this one. It is the wrong form. You said so yourself, at the last gate. |
+| start | Ring, low | We have only this one. At your last gate you told us it is the wrong form. |
 | start | Officer, glad | For the gate, yes. Here it is the right one. Your key: a fortress in the dunes, for the swap year. |
 | start | Hood, thinking | This is a fortress in the moss. And somebody is in it. |
-| start | Officer, calm | With a valid form. Two forms, one house: then form 60-3 holds. Who has 60 per cent for 3 turns is the tenant. |
+| start | Officer, calm | With a valid form. Then form 60-3 holds: who has 60 per cent for 3 turns is the tenant. Only a tenant may hand a house back. |
 | claim | Ring, calm | A key that fits no door fits something. One tile here has a lock: the mushrooms that stand alone. |
 | rival | Ring, thinking | His towers are gates. A unit of his steps from one of his towers to the other in one move. Watch both. |
 | midway | Officer, surprised | Your key fits. Not the house. The cash box of counter 2. |
 | midway | Hood, glad | Eight ore. |
 | midway | Officer, low | Please do not tell counter 2. |
-| win | Officer, calm | You are the tenant. Of a fortress in the moss. Your form says dunes. |
-| win | Ring, angry | So this is the wrong house. |
-| win | Officer, calm | It is the right house for another key. Please try yours on the next planets. All keys are a little mixed up this year. |
-| again | Officer, calm | Good day. This is still not your house. You are still its tenant. Both are in order. |
+| win | Officer, calm | You are the tenant. Now you may report that it is the wrong house. |
+| win | Ring, angry | It is the wrong house. |
+| win | Officer, calm | Noted. Please try your key on the next planets. All keys are a little mixed up this year. |
+| again | Officer, calm | Good day. You have reported this house as wrong. The report is being read. Please wait in the house. |
 | hardstart | Officer, calm | A third form has turned up for this house. It is ours, and it is older. |
 | hardstart | Ring, low | He starts with more of it, and with a third gate. And counter 2 has emptied the cash box. |
 | visit | Officer | Not your house. But you are / the tenant. Both are in order. |
@@ -78,15 +78,15 @@ Card: One door, and his shutter in / it. Open from round 4 to 6.
 | midway | Hood, glad | I always put a foot in the door. |
 | midway2 | Ticket, calm | Closing time. The shutter comes down, unless something stands in the door. That would be against the rules. |
 | midway2 | Ring, calm | There is no such rule. I have read them all. |
-| midway3 | Ticket, low | The shutter is stuck. It stays up. There is a form for repairs. It takes forty years. |
-| win | Ticket, calm | You hold the counter. So this is your house: a fortress on the ice. |
-| win | Ring, low | The form says dunes. |
-| win | Ticket, calm | Then it is the wrong house. Please take a number for the next key. |
+| midway3 | Ticket, low | The shutter is stuck. It stays up. There is a form for repairs. We have sent for the form. |
+| win | Ticket, calm | You hold the counter. So you are the tenant, of a fortress on the ice. Do you wish to report a wrong house? |
+| win | Ring, low | Yes. |
+| win | Ticket, calm | Then please take a number. We are at number 12. |
 | win | Hood, glad | I have one. 9,215. |
 | again | Ticket, calm | Counter 3. We are closed. You know the hours. |
 | hardstart | Ticket, calm | New opening hours: round 5. Only round 5. We are short of staff. |
 | hardstart | Ring, low | One round. And the staff that is left has learnt Rank 2. |
-| visit | Ticket | Counter 3. We are closed. / The shutter is still stuck. |
+| visit | Ticket | The shutter is still stuck. / The form is on its way. |
 
 ### 99 Please try your key
 
@@ -97,16 +97,16 @@ Card: The door is open. He asks / you to try your key anyway.
 | start | Officer, calm | A fortress in the moor. Perhaps this is the one. You are required to try your key. |
 | start | Ring, thinking | The front door stands open. Why would we need a key? |
 | start | Officer, calm | A door that is open without a key is not in order. The lock is that tile. Please. |
-| start | Ring, calm | I have read the form. Here the key fits two locks, once: it shuts the front door and opens the back. Choose the moment. |
+| start | Ring, calm | I have read the form. Here the key shuts the front door and opens the back, once. His units stand at the front. Choose the moment. |
 | midway | Officer, glad | It fits. The front door is locked, the back door is open. One key, two locks. We save on keys. |
 | midway | Hood, thinking | We were standing at the front. |
 | midway | Officer, calm | Then please walk around. |
-| win | Officer, calm | The house is yours. A fortress in the moor. |
-| win | Ring, low | The form says dunes. |
-| win | Officer, thinking | Moor, dunes. Both are wet at times. |
-| win | Ring, angry | Dunes are never wet. |
-| win | Officer, calm | Then it is the wrong house. Please keep the key. It may fit the next one. |
-| again | Officer, calm | Good day. Front locked, back open. We have left it so. It is in the files now. |
+| win | Officer, calm | You are the tenant. Is it the right house? |
+| win | Ring, low | It stands in a moor. The key says dunes. |
+| win | Officer, thinking | A moor is dunes that were rained on. There is a form that says so. |
+| win | Ring, angry | Who wrote that form? |
+| win | Officer, calm | Counter 2. Please keep the key. It may fit the next house. |
+| again | Officer, calm | Good day. Please use the back door. The front is locked, as you know best. |
 | hardstart | Officer, calm | We have moved the lock. It is inside now, behind the front door. For safety. |
 | hardstart | Ring, low | So nobody opens the back before he is in at the front. And his units stand at both doors. |
 | visit | Officer | Front locked, back open. / It is in the files now. |
@@ -123,19 +123,19 @@ Card: A fortress in the dunes, and / the last key on the board.
 | start | Hood, calm | And? |
 | start | Officer, low | We have not answered yet. |
 | claim | Ring, thinking | Three towers shut his wall, and there is no gap. The lock is the red rock that stands alone. Take that tile. |
-| midway | Officer, surprised | The master lock. It opens only with the first key, and the first key has been missing since the day you arrived. |
+| midway | Officer, surprised | The master lock. It opens only with the first key, and that one has been missing since your first visit to our station. |
 | midway | Hood, worried | Is it this one? It was shiny. I was going to put it back. |
 | midway | Ring, angry | Hood. |
 | win | Officer, thinking | One key was missing. An empty hook is not allowed. So we moved every key one hook to the left. |
-| win | Ring, low | And every people got the house of its neighbour. |
+| win | Ring, low | So every key opened the wrong house. For a whole year. |
 | win | Officer, calm | The board was complete. That was the main thing. |
 | win | Officer, glad | Now the right key is on the right hook. This house is yours, with all its gates, until the swap year ends. |
 | win | Ring, calm | When does it end? |
 | win | Officer, calm | Tomorrow at noon. |
 | win | Hood, worried | Ring. Count to ten. |
-| win | Ring, angry | I have counted to 9,214. |
+| win | Ring, angry | I began at the first counter. I am at 9,214. |
 | win | Officer, calm | You keep the use of the gates: a unit steps from one of your towers to another. That is Gate. No form takes it back. |
-| again | Officer, calm | Good day. The key is on its hook. We look every hour. The one in the cloth waits outside, please. |
+| again | Officer, calm | Good day. Please keep your hands where we can see them. Not you. The one in the cloth. |
 | hardstart | Officer, worried | A key is missing again. Not the first one. The second. |
 | hardstart | Hood, alarm | It was not me. I was with you the whole time. |
 | hardstart | Ring, low | So the wall is shut again. And this time the lock lies deeper in his land. |

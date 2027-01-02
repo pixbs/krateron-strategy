@@ -6,10 +6,10 @@ A line has 136 letters at most. A card and a `visit` are two rows of 30 letters 
 
 | | |
 |---|---|
-| Who lives there | Kettle runs the inn of the station. Her guests this year are basalt: some of ours, who drew the inn in the swap |
+| Who lives there | Kettle runs the inn of the station. Her guests this year are basalt: some of ours, who got the key to the inn in the swap |
 | What she wants | Nobody leaves hungry. So nobody leaves |
 | Why one goes | Ours went in for one meal, nine days ago. You fetch them |
-| The story | Our people drew an inn and sat down for one meal. Kettle cooks for people who wait forty years at the gate, so every guest is too full to get up, and she is glad of each new one, you too. You go through her four rooms and get our people up from the table |
+| The story | Our people got the key to an inn and sat down for one meal. Kettle cooks for people who wait forty years at the gate, so every guest is too full to get up, and she is glad of each new one, you too. You go through her three rooms and get our people up, and then all of them sit down in the hall for her farewell dinner |
 | The joke | The kindest host is the hardest to leave: every no is heard as "a little more" |
 | The end | You sit through her whole menu, the first guests who ever did. She lets all of them go with something warm for the way, and they book the same table for next year |
 | The look | Units basalt, houses tether, one set of colours: copper. Four rooms of one inn, so four grounds: the kitchen on hot black plates, the stove itself. The cellar in ice, cold and dark. The garden in moss. The hall on white skin, one smooth laid table (assumed; ice if that pair fails its test) |
@@ -41,14 +41,14 @@ Card: Our people went in for a meal. / They are still at the table.
 
 | When | Who | Words |
 |---|---|---|
-| start | Ring, calm | Once a year all peoples change houses. This year some of ours drew an inn. They went in for one meal, nine days ago. |
+| start | Ring, calm | Once a year all peoples change houses. This year some of ours got the key to an inn. They went in for one meal, nine days ago. |
 | start | Kettle, glad | Guests! Sit down, sit down. You are thin. All three of you. |
 | start | Ring, calm | I am a ring. |
 | start | Kettle, glad | A thin ring. The soup is coming. |
 | start | Ring, thinking | She feeds her guests from those panels. Rank 1 can take a panel. Take one, and a guest gets up. |
 | claim | Ring, calm | Nine days of soup made them rank 2. You cannot take them, and they are too full to fight. But each eats 2 energy. |
 | midway | Kettle, glad | Your units look thin. I have sent them soup. Do not thank me. |
-| midway | Ring, thinking | 10 energy. We did not order that. |
+| midway | Ring, thinking | She gave us 10 energy. We did not order that. |
 | midway | Hood, glad | I did. |
 | win | Kettle, surprised | They are getting up. Was something wrong with the soup? |
 | win | Ring, calm | Nothing was wrong. They have to go home. |
@@ -68,7 +68,7 @@ Card: The rest went down for a jar. / The cellar has three rooms.
 | start | Kettle, worried | Do not open the jars down there. They are for the guests. |
 | start | Ring, calm | We are the guests. |
 | start | Kettle, glad | Then open them. |
-| start | Ring, thinking | Three store rooms, each with a base. Rank 2 walks into a base. Each one that falls pays us 6 ore from its jars. |
+| start | Ring, thinking | Ours sit in three store rooms, each with a base. Rank 2 walks into a base. Each one that falls pays us 6 ore from its jars. |
 | midway | Kettle, worried | That was the plum jar. Forty years old. Is it still good? |
 | midway | Hood, glad | It is very good. |
 | midway2 | Kettle, surprised | The pickles. Nobody ever finds the pickles. |
@@ -80,7 +80,7 @@ Card: The rest went down for a jar. / The cellar has three rooms.
 | again | Kettle, glad | The shelves are full again. I could not look at them empty. |
 | hardstart | Kettle, worried | I filled the shelves again. This time the guests sit right on the jars. |
 | hardstart | Ring, low | Two units in each room now, one of them rank 2. And the new jars are small: 4 ore. |
-| visit | Kettle | One jar is left. / It has your name on it. |
+| visit | Kettle | I put a jar aside for you. / It has your name on it. |
 
 ### 82 The garden
 
@@ -90,29 +90,29 @@ Card: They went out for some air. / Mushrooms grew around them.
 |---|---|---|
 | start | Kettle, calm | The ones who could still walk went out into the garden. For some air. That was a week ago. |
 | start | Hood, surprised | One of them has a mushroom on his head. |
-| start | Kettle, glad | That is a good one. Do not pick it. It is for the soup. |
+| start | Kettle, glad | That is a good one. Do not pick it. It is not ready. |
 | start | Ring, thinking | Mushrooms spread fast here. A tile under them feeds nobody. A unit that ends its move on them clears them. |
-| start | Ring, calm | So weed our land as you go. Who sits still in this garden is overgrown. |
+| start | Ring, calm | They will not get up while the garden is theirs. Take it, and weed our land as you go: who sits still here is overgrown. |
 | midway | Kettle, glad | Rain. Good for the mushrooms. Now they all come up at once. |
 | midway | Ring, worried | On our land too. Clear the tiles that feed your units first. |
 | win | Kettle, surprised | You weeded the whole garden. Nobody has done that since they sat down. |
-| win | Kettle, glad | And all you picked is in the pot now. So you stay for the soup. |
+| win | Kettle, glad | And all you picked is in the pot now. So you stay for dinner. |
 | win | Ring, calm | We take our people and go. |
-| win | Hood, glad | After the soup. |
-| again | Kettle, calm | It has grown over again. A garden does that when nobody sits in it. |
+| win | Hood, glad | After dinner. |
+| again | Kettle, calm | It has grown over again. A garden does that when nobody weeds it. |
 | hardstart | Kettle, glad | It has rained for a week. You should see the mushrooms. |
 | hardstart | Ring, low | They spread twice as fast now. And it will rain twice. |
 | visit | Kettle | The mushrooms are ready now. / You may pick one. |
 
 ### 83 The hall
 
-Card: Nine courses. Nobody leaves / before the last one.
+Card: Her farewell dinner for all. / Nine courses. Nobody gets up.
 
 | When | Who | Words |
 |---|---|---|
-| start | Kettle, glad | The hall. Here you get the whole menu. Nine courses. Nobody leaves before the last one. |
+| start | Kettle, glad | All of you at one table at last. Nobody goes home without the farewell dinner. Nine courses. |
 | start | Hood, worried | Has anybody ever reached the last one? |
-| start | Kettle, calm | This kitchen cooks for people who wait forty years at the gate. It does not know small meals. |
+| start | Kettle, calm | This is the inn of a station. My guests wait forty years for their gate. I do not know small meals. |
 | start | Ring, thinking | Nobody asks for land here. Keep a base standing for 9 rounds, and all of ours may get up. |
 | start | Ring, calm | Each course comes in through the two doors, and each is larger than the one before. |
 | rival | Ring, thinking | Her waiters have eaten too. Without energy they stay one turn more before they go dark. |

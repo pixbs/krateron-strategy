@@ -6,7 +6,7 @@ A line has 136 letters at most. A card and a `visit` are two rows of 30 letters 
 
 | | |
 |---|---|
-| Who lives there | The Lady and her white shell people. In the swap they drew the homes of the saucer: green moss, mushrooms, and the machines away for the year |
+| Who lives there | The Lady and her white shell people. In the swap her people got the homes of the saucer: green moss, mushrooms, and the machines away for the year. She lives in the fortress of Jasper and comes to paint |
 | What she wants | Since your column became her view she is an artist. She makes these homes beautiful while their people are away: white, and without one plant |
 | Why one goes | She invites you and asks what you think. And the owners come back when the year ends: somebody should keep a corner as it was |
 | The story | The Lady paints the homes of people who are away, and asks the one who never speaks for an opinion. She takes the silence for criticism and paints more, planet by planet, until all is white. Then the owners come home and plant, and green comes up through her white |
@@ -43,8 +43,8 @@ Card: She paints a home that is not / hers, and asks what you think.
 
 | When | Who | Words |
 |---|---|---|
-| start | Lady, glad | There you are. Since your column is my view, one paints. This home is my first. |
-| start | Ring, thinking | It is not her home. Its people are away for the year. She only drew the key. |
+| start | Lady, glad | There you are. Your black column made an artist of me. Now one paints. This home is my first. |
+| start | Ring, thinking | It is not her home. Its people are away for the year. Her people only got the key. |
 | start | Lady, calm | It was green all over. We have begun to mend that. What do you think? |
 | start | Hood, calm | Not a word. That is normal. |
 | start | Lady, low | I see. Too little white. You are right. We shall do your side too. |
@@ -89,11 +89,12 @@ Card: Her people are many here. / Somebody plants behind her.
 | When | Who | Words |
 |---|---|---|
 | start | Lady, glad | This one is nearly done. White from the door to the far shore. You may look. |
-| start | Ring, thinking | Her people are many here, and well fed. Do not meet them yet. |
+| start | Ring, thinking | Its owners will not know their home. Keep a corner of it green. But her people are many here, and well fed. |
 | start | Hood, calm | Then what do we do? |
 | start | Ring, calm | We wait. This house is not as empty as she thinks. |
 | midway | Lady, angry | Somebody has planted my white corner. Overnight. In rows. |
-| midway | Ring, thinking | A machine of the house is still here. It plants every third round, and then her land feeds fewer units. |
+| midway | Ring, thinking | A machine of the house is still here. Gardener stops what spreads by itself, not what is planted. |
+| midway | Ring, calm | It plants every third round. Each time her land feeds fewer units. That is the moment. |
 | midway2 | Lady, alarm | Again! One has written to it. In beautiful handwriting. |
 | midway2 | Ring, calm | It cannot read. |
 | midway3 | Lady, low | Now it has planted the terrace. |
@@ -105,7 +106,7 @@ Card: Her people are many here. / Somebody plants behind her.
 | again | Lady, low | It has planted again. One has stopped writing to it. |
 | hardstart | Lady, glad | One has found its switch. It plants no more. |
 | hardstart | Ring, low | She is wrong. But it plants less now: every fourth round, and half as much. |
-| visit | Lady | It plants. One clears. / It plants. One has given up. |
+| visit | Lady | It left a mushroom at my door. / One has kept it. |
 
 ### 91 Wet paint
 
@@ -122,7 +123,7 @@ Card: She paints the far side white. / It dries in 3 turns.
 | win | Hood, calm | Those are not mine. |
 | win | Lady, angry | They lead to where you stand. |
 | win | Hood, thinking | I walked backwards. |
-| again | Lady, calm | The footprints are still there. One has put a frame around them. |
+| again | Lady, calm | It is dry now. One may walk on it. One would still rather you did not. |
 | hardstart | Lady, calm | A second coat. This time nobody walks on it. One has put guards there. |
 | hardstart | Ring, low | Four of her units stand on the far side when it turns white. And it dries in 2 turns. |
 | visit | Lady | The footprints stay. One has / put a frame around them. |
@@ -145,10 +146,10 @@ Card: All is white. Tomorrow she / signs it. One light is on.
 | win | Lady, glad | It is my green period. It began today. One planned it so. |
 | win | Ring, calm | Of course. |
 | win | Lady, calm | My gardeners kept every plant off my land. One needs them no longer. Take them. |
-| win | Ring, glad | That is Gardener: no spires grow on your land. From now on you can learn it. |
+| win | Ring, glad | That is Gardener: nothing grows wild on your land, no mushroom and no spire. From now on you can learn it. |
 | win | Hood, thinking | And where do I stand in the green period? |
 | win | Lady, calm | Behind a mushroom. |
 | again | Lady, glad | You have come for the green period. It is everywhere. One cannot miss it. |
 | hardstart | Lady, calm | A second white period. The owners are away again. One asked them to go. |
 | hardstart | Ring, low | They come home later this time, in round 8. And she is nearer to her share. |
-| visit | Lady | Green on white. My green / period. One planned it so. |
+| visit | Lady | Green on white. Everybody / asks how one thought of it. |

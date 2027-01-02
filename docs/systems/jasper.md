@@ -15,7 +15,7 @@ A line has 136 letters at most. A card and a `visit` are two rows of 30 letters 
 | The look | One set of colours: rust. 93 and 95 on dunes: the fortress, with her in it, and the Commander asks. 94 on white skin: the shell, with him in it, and the Lady asks. 96 has both houses on one planet, on dunes (assumed) |
 | Order | 93 first, then 94 and 95 in any order, 96 last |
 
-Who asks for an attack is never the one who is attacked, and each of them helps the house they left: that is the same joke on 93, 94 and 95, told from three sides.
+Who asks for an attack is never the one who is attacked, and each of them helps the house they left: that is the same joke on 93, 94 and 95, told from three sides. Nobody answers it twice in the same words.
 
 ## The planets
 
@@ -23,7 +23,7 @@ Who asks for an attack is never the one who is attacked, and each of them helps 
 |---|---|---|---|
 | 93 The open fortress | A fortress without a tower: she had them taken away, they stood in the view. A short way leads in. In round 4 the Commander cannot watch any longer and sends three towers to the short way: be inside before, or go the long way round | 4, 36 | Her fortress: a round land, the base in the middle. Two ways in: a short one, three tiles wide, from your side, and a long one round the back |
 | 94 The parade | Call-up in his hands: a unit never costs him more than 4 ore, so he has fifteen of rank 1 and buys more. Rank 1 takes no unit, so they cannot touch a rank 2. But they walk onto every tile nobody stands on. Few strong against many weak | 4, 38 | His house: one open land without a wall or a narrow place, three panels on it |
-| 95 From outside | You are the fortress for once. His soldiers are homesick and want back in, he does not. A base of yours stands for 10 rounds, with two towers and a high tower that stand on the map and are yours. The high one eats 3 energy a turn | 4, 34 | The fortress in the middle: your land, your base, three towers around it. A camp of his soldiers on two sides |
+| 95 Homesick | You are the fortress for once. His soldiers are homesick and want back in, he does not. A base of yours stands for 10 rounds, with two towers and a high tower that stand on the map and are yours. The high one eats 3 energy a turn | 4, 34 | The fortress in the middle: your land, your base, three towers around it. A camp of his soldiers on two sides |
 | 96 Neighbours, final | Both on one planet, you between them. Each asks you to attack the other and takes it badly when you do: the first base you take makes the other one stronger. Choose which answer you can live with | 5, 58 | Three lands around a dry sea. Hers with two towers and few units, his open and full of soldiers |
 
 | Planet | Sides, and who starts with what | Won by | How it is lost | Midway | Second visit |
@@ -74,18 +74,18 @@ Card: His soldiers stand on her / terrace. In rows. Fifteen.
 | start | Ring, thinking | A unit never costs him more than 4 ore. All are rank 1: they take no unit. But they take every tile nobody stands on. |
 | midway | Lady, thinking | Wait. Three rows. A terrace wants four. It hurts to look at. |
 | midway | Lady, calm | One has asked him for one more row. |
-| midway | Ring, angry | You asked us to remove them. |
-| midway | Lady, calm | Yes. But not crooked. |
-| win | Lady, glad | The terrace is free. One sees nothing again. |
+| midway | Hood, surprised | More of them? We were taking them away. |
+| midway | Lady, calm | One knows. But three rows are worse than four. |
+| win | Lady, glad | The terrace is free. Nothing in the view again. Perfect. |
 | win | Commander, low | They stood so well. Did you see the rows? |
 | win | Lady, thinking | One saw them. They were straight. |
 | win | Commander, glad | Straight. She said straight. Write that down. |
-| again | Commander, glad | Good morning. The rows are full again. She looks at them from her window. I have seen it. |
+| again | Commander, glad | Good morning. You are in time for the parade. Please stand at the side. The rows are just right. |
 | hardstart | Commander, calm | I have called up the reserve. And the reserve of the reserve. |
 | hardstart | Ring, low | Eighteen now, three of them rank 2. And they play greedy. |
 | visit | Commander | The rows are full again. / She looks. I have seen it. |
 
-### 95 From outside
+### 95 Homesick
 
 Card: His homesick soldiers want in. / Hold the fortress 10 rounds.
 
@@ -94,18 +94,18 @@ Card: His homesick soldiers want in. / Hold the fortress 10 rounds.
 | start | Commander, worried | Good morning. My soldiers are homesick. They want back into the fortress. Tonight. |
 | start | Commander, calm | I do not. Would you hold it against them? Ten rounds, then they give up. |
 | start | Hood, surprised | Last time you wanted us to attack it. |
-| start | Commander, glad | Yes. Now I want to see the other half. In a hundred years I never saw it from outside. |
+| start | Commander, glad | Yes. And it fell, with nobody at the walls. Now I want to see it hold. Once in a hundred years. |
 | start | Ring, calm | Keep a base standing for 10 rounds. The towers are ours: two stop rank 1 and 2, the high one stops all while it has energy. |
 | rival | Lady, calm | One is not at home. If they ask: one is not at home. |
-| midway | Commander, glad | So that is how it looks. Magnificent. Why did nobody ever attack this? |
-| midway | Commander, worried | Your high tower flickered. I have sent it energy. I could not watch. |
+| midway | Commander, glad | So that is how it looks when it holds. Magnificent. A hundred years, and nobody came to see this. |
+| midway | Commander, worried | Your high tower flickered. I have sent it energy. One does not let a wall go dark. |
 | midway | Ring, thinking | He helps whoever stands behind his walls. |
 | win | Commander, glad | They have given up. They sit in the sand and sing. |
 | win | Lady, calm | They may come on Sundays. Through the gate, and one at a time. |
 | win | Commander, surprised | You would let them in? |
 | win | Lady, calm | One is not made of stone. |
 | win | Hood, thinking | He is. |
-| again | Lady, calm | They came on Sunday. One at a time. They wiped their feet. |
+| again | Lady, calm | It is not Sunday. But one is at home. For you. |
 | hardstart | Commander, worried | They have written home. Now the reserve has come too. |
 | hardstart | Ring, low | 12 rounds this time, and every wave is larger. |
 | visit | Lady | They come on Sundays. One at / a time. They wipe their feet. |
@@ -122,8 +122,7 @@ Card: Both on one planet, you / between. Each asks for help.
 | start | Lady, calm | One was about to ask the same. About him. |
 | start | Ring, thinking | Both asked, and both will watch. Whatever you do to one, the other will have a word to say about it. |
 | midway | Commander, angry | That was a lady's house. One does not walk into a lady's house. |
-| midway | Ring, calm | You asked us to. |
-| midway | Commander, calm | I asked for something to be done. I have called up six for her. |
+| midway | Commander, calm | I asked for something to be done about her. Not to her. I have called up six for her. |
 | midway2 | Lady, angry | An old soldier waits a hundred years for a visit. And you do not even knock. |
 | midway2 | Lady, calm | One has had two towers put up for him. He will not say so, but he sleeps better. |
 | win | Ring, calm | Both houses stand open. Now will you change back? |
@@ -136,7 +135,7 @@ Card: Both on one planet, you / between. Each asks for help.
 | win | Ring, glad | That is Call-up. From now on you can learn it. |
 | win | Hood, glad | I will come at four. |
 | win | Lady, calm | You were not asked. |
-| again | Commander, glad | Good afternoon. We sit at the window at four. You are in the view. We do not mind. |
+| again | Commander, glad | Good afternoon. You are early. The bench is free until four. Do sit. |
 | hardstart | Lady, calm | We have quarrelled. It is about the height of the bench. |
 | hardstart | Commander, calm | It is a wall. |
 | hardstart | Ring, low | So both have armed again, and both start larger. |

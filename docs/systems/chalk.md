@@ -6,9 +6,9 @@ A line has 136 letters at most. A card and a `visit` are two rows of 30 letters 
 
 | | |
 |---|---|
-| Who lives there | Level, a surveyor, and white shell people who drew our houses in the swap: black, with corners. He likes them |
+| Who lives there | Level, a surveyor, and white shell people who got our houses in the swap: black, with corners. He likes them |
 | What he wants | Each planet has an odd number of tiles. Two sides cannot share it evenly, so one tile is too many. He wants it gone, and nobody knows which one it is |
-| Why one goes | His notice: the newest on the planet hands in a tile. That is you. He begins at once |
+| Why one goes | His people live in our houses this year, and he writes to the owners: your planet is one tile too wide, we have begun to mend it. He takes our planets apart, tile by tile |
 | The story | Level has counted, and each planet here is one tile too wide to be shared evenly. To find that tile he takes tiles away and counts again: always two, one to be safe, so the count stays odd and each planet is smaller than the last. On the last one Ring counts with him and finds the tile he never counted: the one he stands on |
 | The joke | Exactness without sense. Odd less two is odd. And Ring, who is as exact as he is, likes him |
 | The end | With his own tile every planet was even all the time. He puts each tile back, one at a time, and counts aloud |
@@ -39,16 +39,17 @@ His count is always one short: he never counts the tile under his own base. The 
 
 ### 84 The notice
 
-Card: One tile here is too many. / He begins with yours.
+Card: One tile here is too many. / He takes ours to find it.
 
 | When | Who | Words |
 |---|---|---|
-| start | Level, calm | Good day. I am Level. I survey. This planet has 53 tiles, and two sides cannot share 53 evenly. |
+| start | Ring, calm | A letter from the people in our houses on Chalk. "Your planet is one tile too wide. We have begun to mend it." |
+| start | Level, calm | Good day. I am Level. I survey. Your planet has 53 tiles, and two sides cannot share 53 evenly. |
 | start | Ring, thinking | He is right. Half of 53 is not a number of tiles. |
 | start | Hood, worried | Do not help him. |
-| start | Level, calm | So one tile is too many. Nobody knows which. I take them away one by one and count again. I begin with yours. |
-| start | Ring, calm | His people walk 6 tiles through their own land, ours 4. On this band he is at both ends in one move. |
-| rival | Level, calm | We drew your houses this year. Six sides, all equal. I have measured. Good houses. |
+| start | Level, calm | So one tile is too many, and nobody knows which. I take them away one by one and count again. |
+| claim | Ring, calm | His people walk 6 tiles through their own land, ours 4. On this band he is at both ends in one move. |
+| rival | Level, calm | We got your houses this year. Six sides, all equal. I have measured. Good houses. |
 | rival | Ring, glad | Thank you. |
 | rival | Hood, low | Ring. |
 | midway | Level, calm | I take this one. One moment. 53. It was not this one. |
@@ -57,7 +58,7 @@ Card: One tile here is too many. / He begins with yours.
 | win | Level, thinking | You hold most of it now. And together it is still 53. |
 | win | Hood, glad | So the one too many is ours now. |
 | win | Level, calm | That is possible. I will look on the next planets. They are all one tile too wide. |
-| again | Level, calm | Good day. I counted while you were away. 53. |
+| again | Level, calm | Good day. You are back. That makes no tile more. I have checked. |
 | hardstart | Level, calm | I counted again at night. Still 53. So I begin again, with more people, and earlier. |
 | hardstart | Ring, low | More of them, and they play greedy. He takes a tile of ours in round 2 and again in round 5. |
 | visit | Level | 53 tiles. I counted again. / It is still 53. |
@@ -71,7 +72,7 @@ Card: He took every doubtful tile. / The land hangs by threads.
 | start | Level, calm | I have been here before. I took away every tile I was not sure of. |
 | start | Hood, surprised | It is full of holes. |
 | start | Level, low | I was not sure of many. It is 45 now. Still odd. |
-| start | Ring, thinking | The land is threads between holes. Whole parts hang on one tile, his and ours. Guard the tile that joins two parts. |
+| start | Ring, thinking | This is what he leaves of our planet: threads between holes. Whole parts hang on one tile, his and ours. Guard the joints. |
 | midway | Level, calm | Perhaps it is this one. |
 | midway | Ring, surprised | One tile, and our land is two lands. Each has its own base and its own store now. |
 | midway | Ring, thinking | His land hangs on single tiles too. Take one, and what lies behind it is cut off. |
@@ -79,7 +80,7 @@ Card: He took every doubtful tile. / The land hangs by threads.
 | win | Level, glad | I have always said that one tile matters. Nobody listens. |
 | win | Hood, calm | He is proud of you. |
 | again | Level, calm | Good day. I have put nothing back. I am still not sure. |
-| hardstart | Level, calm | I was here again last night. I took two more away. One, and one to be safe. |
+| hardstart | Level, calm | I was here again last night. Two more tiles looked wrong to me. |
 | hardstart | Ring, low | So our land is in two parts from the start. And his people play greedy. |
 | visit | Level | 45 tiles and 19 holes. / I count the holes too now. |
 
@@ -92,13 +93,13 @@ Card: A line cuts the planet in two. / One tile lies on the line.
 | start | Level, calm | I drew a line. 18 tiles for you, 18 for me, and one on the line. That one is too many. |
 | start | Hood, glad | I will take it. |
 | start | Level, calm | I take it away myself. And one more, to be safe. |
-| start | Ring, thinking | You always take two. Odd less two is odd. |
+| start | Ring, thinking | One, and one to be safe. That is two. Odd less two is odd. |
 | start | Level, calm | That is one way to look at it. |
 | claim | Ring, calm | No tile here is free. Who holds more than half for 3 turns wins. One tile more than he has would do. |
 | midway | Level, calm | You have more than I have. That is not level. I take one back. |
 | midway | Ring, angry | He evened it. Be two tiles ahead. Then he can take one. |
 | win | Level, low | You have more. I have less. Nothing here is level. |
-| win | Ring, calm | It never was. There is one planet left. I will count it with you. |
+| win | Ring, calm | It never was. On the last planet I will count with you. |
 | win | Level, surprised | You would? |
 | win | Hood, low | Now there are two of them. |
 | again | Level, calm | Good day. The line is where it was. I drew it again, to be sure. |
@@ -127,7 +128,7 @@ Card: The smallest one. All ways / lead over his own tile.
 | win | Level, glad | My people walk a whole land to measure it: 6 tiles in a move, not 4. Take Long walk. You have far to go. |
 | win | Ring, glad | An exact count. I liked working with him. |
 | win | Hood, low | I know. I was there. |
-| again | Level, glad | Good day. 22. I count it every morning. It is a good number. |
+| again | Level, glad | Good day. Please stand still. I am counting. 22. Thank you. |
 | hardstart | Level, worried | I counted my own tile. Then I thought: and the stand of my instrument? 23. |
 | hardstart | Ring, low | Odd again. So he is at it again, and two of his units are rank 2 now. |
 | visit | Level | 22. I count it every morning. / It is a good number. |
