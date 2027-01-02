@@ -58,7 +58,8 @@ impl Save {
     pub(crate) fn note_win(&mut self, game: &Match) {
         let free = Free::of(game.level());
         // Where each has a level of its own, all of them.
-        let sharpest = |seats: [Seat; 3]| seats.iter().all(|seat| matches!(seat, Seat::Nobody | Seat::Rival(3)));
+        let sharpest =
+            |seats: [Seat; 3]| seats.iter().all(|seat| matches!(seat, Seat::Nobody | Seat::Rival(3)));
         let is_sharp = game.terms().seats.map_or(free.is_some_and(|free| free.sharp == 3), sharpest);
         let done = [
             ("whole", game.state().lost[PLAYER as usize] == 0),

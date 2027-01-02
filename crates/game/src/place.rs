@@ -17,8 +17,8 @@ use crate::table::Tabs;
 use crate::week::{self, Tried};
 use crate::words::word;
 use crate::{
-    Control, Input, Output, Player, Screen, Service, anew, guide, languages, map, play, settings, speed, store,
-    test, title,
+    Control, Input, Output, Player, Screen, Service, anew, guide, languages, map, play, settings, speed,
+    store, test, title,
 };
 
 /// One place: it takes touches, draws itself and says where to go next.
