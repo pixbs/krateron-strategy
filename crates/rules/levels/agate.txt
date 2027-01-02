@@ -96,7 +96,7 @@ north
 land 6 7 14 28 29 32 61 63 157 158 162 168-181 183 184 187 188 191 287 294 339 341 417-421 423 424 427 428 430
 red 174 175 181 287 294 339 341
 blue 6 7 14 61 63 168 169
-base 7 175
+base 6 175
 spires 28 61 157 339
 red rank1 174
 blue rank1 14 168 169
@@ -104,7 +104,7 @@ when land 40
 hard blue 61 6 63 7 14 168 169 170 171 172 178 419 179 418 177 420
 hard blue rank1 179 418 169 171
 hard blue rank2 172
-hard stock blue 2 8
+hard stock blue 1 8
 hard par 11
 
 level 118
