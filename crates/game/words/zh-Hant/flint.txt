@@ -1,0 +1,57 @@
+galaxy.flint: 燧石
+galaxy.flint.loss.1.lady: 啊，風景又回來了。
+
+planet.52: 新鄰居
+planet.52.card: 她先來的。|可是你也看上了這裡。
+planet.52.start.1.ring: 新的星系。看起來沒有人，很適合放我們的基地。
+planet.52.start.2.lady: 不好意思。那是什麼？
+planet.52.start.3.ring: 我們的基地。我們剛到。
+planet.52.start.4.lady bought=1: 這是您買來的。看得出來。而且擋到我的風景了。
+planet.52.start.4.lady: 黑漆漆的，又有稜有角。而且擋到我的風景了。
+planet.52.start.5.lady: 麻煩您搬走。您不搬，我們就替您搬。
+planet.52.start.6.ring: 她的地細細長長，繞了你一圈。從中間切斷，她的每一段都會變窮。
+planet.52.win.1.lady: 它還在。
+planet.52.win.2.hood: 還長大了呢。
+planet.52.win.3.lady: 我們會寫信給您。用很漂亮的字。
+
+planet.42: 花園
+planet.42.card bought=1: 你的基地遮住了她的花園。|她從兩邊來。
+planet.42.card: 你的黑石柱遮住了她的花園。|她從兩邊來。
+planet.42.start.1.lady bought=1: 每天下午四點，您買的那座基地，影子就會落進我的花園。
+planet.42.start.1.lady: 每天下午四點，您那根黑石柱的影子就會落進我的花園。
+planet.42.start.2.hood: 裡面種了什麼？
+planet.42.start.3.lady: 什麼都沒種。植物會破壞線條。
+planet.42.start.4.ring: 兩個對手。讓他們碰上，你去拿空出來的地。
+planet.42.rival.1.lady: 長椅該放哪裡，黃方和綠方談不攏。請別看。
+planet.42.win.1.lady: 您從我的花園走過去了。
+planet.42.win.2.hood: 我有走步道喔。
+planet.42.win.3.lady: 那裡沒有步道。
+planet.42.win.4.hood: 現在有了。
+
+planet.43: 露台
+planet.43.card: 她就喜歡這裡一片空曠。|現在，空曠裡多了個你。
+planet.43.start.1.lady: 以前從這個露台看出去，什麼都沒有。完美。
+planet.43.start.2.lady: 現在，看得到您。
+planet.43.start.3.ring: 您可以把椅子轉過去。
+planet.43.start.4.ring: 他們一開始地盤就比你大。中間的石林擋不住任何人。
+planet.43.win.1.lady bought=1: 在夕陽下，您的基地幾乎……
+planet.43.win.1.lady: 在夕陽下，您的石柱幾乎……
+planet.43.win.2.ring: 幾乎什麼？
+planet.43.win.3.lady: 沒什麼。請回吧。
+
+planet.45: 最美的風景
+planet.45.card: 這裡的風景最美。拿下它，|她就得跟你談。
+planet.45.start.1.ring: 她來信了。「親愛的鄰居：請搬走。敬祝安康。」
+planet.45.start.2.hood: 字真的很漂亮耶。
+planet.45.start.3.ring: 她住在這裡，就是為了這片最美的風景。拿下它，她就得跟我們談。
+planet.45.start.4.ring: 佔住中間，三面都在你手裡。
+planet.45.claim.1.lady: 您擋到我的風景了！
+planet.45.win.1.lady: 現在，最美的風景是您的了。我什麼都沒有了。
+planet.45.win.2.ring: 可以還給您。我們只想有個地方落腳。
+planet.45.win.3.lady: 就這麼簡單？
+planet.45.win.4.lady: 那就留下吧。不過，往左一點。再左一點。停。
+planet.45.win.5.lady bought=1: 您看。您的基地不再擋住風景了。它就是風景。
+planet.45.win.5.lady: 您看。您的石柱不再擋住風景了。它就是風景。
+planet.45.win.6.hood: 那我站哪裡？
+planet.45.win.7.lady bought=1: 基地後面。
+planet.45.win.7.lady: 石柱後面。

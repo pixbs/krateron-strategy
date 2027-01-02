@@ -1,0 +1,50 @@
+# Tether, a station with officers and counters.
+galaxy.amber: Ambra
+galaxy.amber.loss.1.officer: La visita è terminata. Vi preghiamo di lasciare un giudizio sul servizio.
+
+planet.51: Arrivo
+planet.51.card: La strada prosegue da qui.|Una linea di pannelli la sbarra.
+planet.51.start.1.officer: Benvenuti alla stazione. Il permesso, prego.
+planet.51.start.2.ring: Vogliamo solo passare.
+planet.51.start.3.officer: Allora vi serve il permesso di passaggio.
+planet.51.start.4.hood: Io ho la tessera della biblioteca.
+planet.51.start.5.ring: I pannelli sulla linea sfamano le sue trivelle. Prendili, e le sue trivelle si fermano.
+planet.51.claim.1.officer: Si prega di attendere dietro la linea. Dietro la linea!
+planet.51.win.1.officer: Non si può entrare così.
+planet.51.win.2.ring: Siamo appena entrati.
+planet.51.win.3.officer: Allora rivolgetevi a uno sportello, prego. Uno qualsiasi.
+
+planet.36: Sportello 1
+planet.36.card: Un timbro dello sportello 1.|Un impiegato, due sportelli.
+planet.36.start.1.ticket: Questo è lo sportello 1. Timbriamo solo ciò che ha timbrato lo sportello 2.
+planet.36.start.2.ring: E lo sportello 2 che cosa timbra?
+planet.36.start.3.ticket: Solo ciò che abbiamo timbrato noi.
+planet.36.start.4.ring: Ha due basi, e ognuna ha il suo minerale. Chiudi uno sportello, poi l'altro.
+planet.36.win.1.ticket: Ecco il timbro. Per favore, non ditelo allo sportello 2.
+planet.36.win.2.hood: Ho preso una penna.
+planet.36.win.3.ring: Rimettila a posto.
+planet.36.win.4.hood: Tutte e due?
+
+planet.37: Sportello 2
+planet.37.card: Un timbro dello sportello 2.|Ti tocca fare due file.
+planet.37.start.1.ticket: Questo è lo sportello 2. Vi manda lo sportello 1?
+planet.37.start.2.hood: Sì.
+planet.37.start.3.ticket: Lo sportello 1 non ha mai mandato nessuno.
+planet.37.start.4.ring: Due basi danno il doppio del minerale. Non unire le tue due terre, o resta una base sola.
+planet.37.win.1.ticket: Avete preso l'intero sportello. Non c'è un modulo per questo.
+planet.37.win.2.hood: Allora fanne uno.
+planet.37.win.3.ticket: Un modulo nuovo. Lo aspettavo da anni.
+
+planet.35: Ultimo cancello
+planet.35.card: Il cancello verso altri pianeti.|Un grado 3 sbarra la strada.
+planet.35.start.1.officer: Due timbri, molto bene. Il cancello si aprirà per voi tra quarant'anni.
+planet.35.start.2.hood: Io ho tempo.
+planet.35.start.3.ring: Noi no. Il cancello si comanda dalla base principale, qui. Prendila, e aprilo tu.
+planet.35.start.4.ring: Non combattere il grado 3. Mangia 2 di energia e 1 di minerale a turno. Taglia la striscia di terra dietro di lui.
+planet.35.claim.1.officer: Avete il numero 9.214. Si prega di attendere il proprio turno.
+planet.35.win.1.officer: L'avete aperto voi. Allora mi resta solo da controllare il modulo.
+planet.35.win.2.officer: Ahi. Questo è il modulo sbagliato.
+planet.35.win.3.hood: Anello, respira.
+planet.35.win.4.ring: Io non respiro.
+planet.35.win.5.officer: Quello giusto si ritira allo sportello 1.
+planet.35.win.6.ring: Il cancello è aperto. Portaci di là, prima che spunti un altro modulo.

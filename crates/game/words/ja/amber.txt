@@ -1,0 +1,50 @@
+# Tether
+galaxy.amber: 琥珀
+galaxy.amber.loss.1.officer: ご訪問は終了です。よろしければ、アンケートにご協力ください。
+
+planet.51: 到着口
+planet.51.card: 先へ進む道は、ここだけ。|パネルが横一線に並び、ふさぐ。
+planet.51.start.1.officer: ステーションへようこそ。許可証をご提示ください。
+planet.51.start.2.ring: 通り抜けたいだけです。
+planet.51.start.3.officer: では、通り抜け許可証をご提示ください。
+planet.51.start.4.hood: 図書館のカードならあるよ。
+planet.51.start.5.ring: 横一線に並ぶパネルが、係員のドリルを養っている。取れば、ドリルは止まる。
+planet.51.claim.1.officer: 線の内側でお待ちください。線の！内側で！
+planet.51.win.1.officer: 勝手にお入りになっては困ります。
+planet.51.win.2.ring: もう入りました。
+planet.51.win.3.officer: では、窓口へどうぞ。どの窓口でも結構です。
+
+planet.36: 1番窓口
+planet.36.card: 1番窓口で、ハンコをもらう。|机はふたつ、係員はひとり。
+planet.36.start.1.ticket: 1番窓口です。2番窓口のハンコがある書類にだけ、ハンコを押します。
+planet.36.start.2.ring: では、2番窓口は何にハンコを押すんです？
+planet.36.start.3.ticket: 当窓口のハンコがある書類だけです。
+planet.36.start.4.ring: 係員の基地はふたつ、鉱石も別々だ。ひとつ取って閉鎖、次にもうひとつだ。
+planet.36.win.1.ticket: ハンコを押しました。2番窓口には、どうかご内密に。
+planet.36.win.2.hood: ペン、もらってきちゃった。
+planet.36.win.3.ring: 返してこい。
+planet.36.win.4.hood: 2本とも？
+
+planet.37: 2番窓口
+planet.37.card: 2番窓口で、ハンコをもらう。|列には、二度並ぶ。
+planet.37.start.1.ticket: 2番窓口です。1番窓口からのご案内ですか？
+planet.37.start.2.hood: うん。
+planet.37.start.3.ticket: 1番窓口がどなたかをご案内したことは、一度もございません。
+planet.37.start.4.ring: 基地がふたつなら鉱石も倍だ。土地はつながないこと。基地がひとつに減る。
+planet.37.win.1.ticket: 窓口ごとお取りになるとは。そのための用紙はございません。
+planet.37.win.2.hood: じゃあ、作れば？
+planet.37.win.3.ticket: 新しい用紙……。この日を、何年も待っておりました。
+
+planet.35: 最後のゲート
+planet.35.card: 次の星々へのゲート。|ランク3がひとつ、立ちふさがる。
+planet.35.start.1.officer: ハンコがふたつ、確かに。ゲートは四十年後に開きます。
+planet.35.start.2.hood: ぼくは待てるよ。
+planet.35.start.3.ring: 私たちは待てない。ゲートはここの本拠地で動かす。取って、自分で開けよう。
+planet.35.start.4.ring: ランク3と戦うのはよそう。毎ターン電力2と鉱石1を食う。後ろの細い土地を取ろう。
+planet.35.claim.1.officer: お客様は9214番です。番号が呼ばれるまでお待ちください。
+planet.35.win.1.officer: ご自分でお開けになりましたか。では、あとは用紙の確認だけです。
+planet.35.win.2.officer: あ。これは、違う用紙です。
+planet.35.win.3.hood: リング、深呼吸。
+planet.35.win.4.ring: 私は息をしない。
+planet.35.win.5.officer: 正しい用紙は、1番窓口でお渡ししております。
+planet.35.win.6.ring: ゲートは開いている。先頭を頼む。次の用紙が出てくる前に。

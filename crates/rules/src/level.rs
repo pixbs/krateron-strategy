@@ -133,12 +133,20 @@ pub struct Say {
     pub about: Option<Cover>,
 }
 
-/// By name: the map, then the planets of each galaxy.
-macro_rules! files {
-    ($($name:literal)*) => { &[$(($name, include_str!(concat!("../levels/", $name, ".txt")))),*] };
+/// By name: the map, then the planets of each galaxy it names. `build.rs` looks for them.
+const FILES: &[(&str, &str)] = include!(concat!(env!("OUT_DIR"), "/files.rs"));
+
+/// What burns in the middle of a galaxy. The rules never ask for it.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Star {
+    Sun,
+    /// Two suns that circle each other.
+    Two,
+    /// A black hole.
+    Hole,
 }
 
-const FILES: &[(&str, &str)] = files!("map" "tuff" "obsidian" "galena" "amber" "flint" "granite");
+const STARS: [(&str, Star); 3] = [("sun", Star::Sun), ("two", Star::Two), ("hole", Star::Hole)];
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Rival {
@@ -171,6 +179,8 @@ pub struct Galaxy {
     /// So many of these galaxies must be won before it opens, by their ids.
     pub needs: usize,
     pub after: Vec<String>,
+    /// What burns in its middle, and the radius where there is room for it.
+    pub star: (Star, u32),
     /// Their numbers. The last one is the final planet: who has won it has won the galaxy.
     pub planets: Vec<u32>,
 }
@@ -239,59 +249,36 @@ pub fn read_map(files: &[(&str, &str)]) -> Result<(Vec<Galaxy>, Vec<Level>), Str
         let file = files.iter().find(|(file, _)| *file == name);
         file.map(|(_, text)| *text).ok_or_else(|| format!("there is no file `{name}.txt`"))
     };
-    // Each galaxy with its line, and what must be won before each of its planets.
-    let mut read = Vec::<(usize, Galaxy, Vec<Vec<u32>>)>::new();
+    let (mut galaxies, mut planets) = (Vec::<Galaxy>::new(), Vec::new());
     for (line, words) in lines(text("map")?) {
         let mistake = |what| format!("map.txt, {}", Mistake { line, what });
         let (head, after) = match words.iter().position(|word| *word == "after") {
             Some(at) => (&words[..at], &words[at + 1..]),
             None => (&words[..], &[][..]),
         };
-        match (head, read.last_mut()) {
-            (["galaxy", id], _) => {
-                let (needs, after) = match after {
-                    [needs, "of", after @ ..] => (number(needs).map_err(mistake)?, after),
-                    _ => (after.len(), after),
-                };
-                let known = |id: &&&str| read.iter().any(|(_, galaxy, _)| galaxy.id == **id);
-                if let Some(id) = after.iter().find(|id| !known(id)) {
-                    return Err(mistake(format!("no galaxy `{id}` stands before this one")));
-                }
-                if needs > after.len() {
-                    return Err(mistake(format!("{needs} of {} galaxies", after.len())));
-                }
-                let after = after.iter().map(|id| id.to_string()).collect();
-                read.push((
-                    line,
-                    Galaxy { id: id.to_string(), needs, after, planets: Vec::new() },
-                    Vec::new(),
-                ));
-            }
-            (["planet", id], Some((_, galaxy, afters))) => {
-                let ids = after.iter().map(|id| number(id)).collect::<Result<Vec<u32>, _>>();
-                let ids = ids.map_err(mistake)?;
-                if let Some(id) = ids.iter().find(|id| !galaxy.planets.contains(id)) {
-                    return Err(mistake(format!("no planet {id} of this galaxy stands before this one")));
-                }
-                galaxy.planets.push(number(id).map_err(mistake)?);
-                afters.push(ids);
-            }
-            _ => {
-                let what = "a galaxy is `galaxy flint after obsidian`, then `planet 45 after 42 43`";
-                return Err(mistake(what.into()));
-            }
+        let ["galaxy", id] = head else {
+            return Err(mistake("a galaxy is `galaxy flint after obsidian`".into()));
+        };
+        let (needs, after) = match after {
+            [needs, "of", after @ ..] => (number(needs).map_err(mistake)?, after),
+            _ => (after.len(), after),
+        };
+        let known = |id: &&&str| galaxies.iter().any(|galaxy| galaxy.id == **id);
+        if let Some(id) = after.iter().find(|id| !known(id)) {
+            return Err(mistake(format!("no galaxy `{id}` stands before this one")));
         }
-    }
-    let (mut galaxies, mut planets) = (Vec::new(), Vec::new());
-    for (line, galaxy, afters) in read {
-        let mistake = |what| format!("map.txt, {}", Mistake { line, what });
-        let levels = read_levels(text(&galaxy.id).map_err(mistake)?)
-            .map_err(|what| format!("{}.txt, {what}", galaxy.id))?;
-        if levels.is_empty() || !levels.iter().map(|level| level.id).eq(galaxy.planets.iter().copied()) {
-            return Err(mistake(format!("`{}.txt` holds other planets", galaxy.id)));
+        if needs > after.len() {
+            return Err(mistake(format!("{needs} of {} galaxies", after.len())));
         }
-        planets.extend(levels.into_iter().zip(afters).map(|(level, after)| Level { after, ..level }));
-        galaxies.push(galaxy);
+        let (star, levels) =
+            read_galaxy(text(id).map_err(mistake)?).map_err(|what| format!("{id}.txt, {what}"))?;
+        if levels.is_empty() {
+            return Err(mistake(format!("`{id}.txt` holds no planet")));
+        }
+        let (after, own) =
+            (after.iter().map(|id| id.to_string()).collect(), levels.iter().map(|level| level.id).collect());
+        galaxies.push(Galaxy { id: id.to_string(), needs, after, star, planets: own });
+        planets.extend(levels);
     }
     Ok((galaxies, planets))
 }
@@ -301,13 +288,26 @@ type Line<'a> = (usize, Vec<&'a str>);
 
 /// The levels of a text. Its form is told at the top of `levels/campaign.txt` and `levels/map.txt`.
 pub fn read_levels(text: &str) -> Result<Vec<Level>, Mistake> {
-    let mut levels = Vec::new();
+    read_galaxy(text).map(|(_, levels)| levels)
+}
+
+/// The same, with the star of the galaxy.
+fn read_galaxy(text: &str) -> Result<((Star, u32), Vec<Level>), Mistake> {
+    let mut levels = Vec::<Level>::new();
     let mut lines = lines(text).peekable();
-    let (mut checked, mut shared) = (false, Vec::new());
-    while let Some(line) =
-        lines.next_if(|(_, words)| matches!(words[..], ["checked"] | ["say", "begin" | "loss", ..]))
+    let (mut star, mut checked, mut shared) = ((Star::Sun, 17), false, Vec::new());
+    while let Some((line, words)) = lines
+        .next_if(|(_, words)| matches!(words[..], ["checked"] | ["star", ..] | ["say", "begin" | "loss", ..]))
     {
-        if line.1[0] == "checked" { checked = true } else { shared.push(line) }
+        let mistake = |what| Mistake { line, what };
+        match words[..] {
+            ["checked"] => checked = true,
+            ["star", kind, radius] => {
+                star = (named(&STARS, kind).map_err(mistake)?, number(radius).map_err(mistake)?);
+            }
+            ["star", ..] => return Err(mistake("a star is `star hole 16`".into())),
+            _ => shared.push((line, words)),
+        }
     }
     while let Some(head) = lines.next() {
         let (mut plain, mut hard) = (shared.clone(), Vec::new());
@@ -321,6 +321,11 @@ pub fn read_levels(text: &str) -> Result<Vec<Level>, Mistake> {
             }
         }
         let mut level = read_level(&head, &plain, checked)?;
+        if let Some(id) = level.after.iter().find(|id| levels.iter().all(|level| level.id != **id)) {
+            let after = plain.iter().find(|(_, words)| words[0] == "after");
+            let what = format!("no planet {id} of this galaxy stands before this one");
+            return Err(Mistake { line: after.map_or(head.0, |(line, _)| *line), what });
+        }
         // Played hard less may happen: what is said of it is not said then.
         speaks(&level).map_err(|what| Mistake { line: head.0, what })?;
         if !hard.is_empty() {
@@ -333,7 +338,7 @@ pub fn read_levels(text: &str) -> Result<Vec<Level>, Mistake> {
         }
         levels.push(level);
     }
-    Ok(levels)
+    Ok((star, levels))
 }
 
 /// The lines of a level played hard, in an order that can be read.
@@ -399,6 +404,7 @@ fn speaks(level: &Level) -> Result<(), String> {
 
 fn read_level_line(level: &mut Level, stock: &mut [Store; 4], words: &[&str]) -> Result<(), String> {
     match words {
+        ["after", ids @ ..] => level.after = ids.iter().map(|id| number(id)).collect::<Result<_, _>>()?,
         ["idea", rest @ ..] => level.idea = Some(rest.join(" ")),
         ["gives", word] if GIFTS.contains(word) || word.parse::<Skill>().is_ok() => {
             level.gives = Some(word.to_string());

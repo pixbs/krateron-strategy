@@ -1,0 +1,52 @@
+# Stealth keep. You fight Hood's own troop, but nobody says so before the last win.
+galaxy.obsidian: Ossidiana
+galaxy.obsidian.loss.1.hood: Era solo una prova, vero?
+
+planet.47: Incontro
+planet.47.card: Un lago e due strade intorno.|Una base, un rivale.
+planet.47.start.1.hood: Psst. Qui. No, non guardarmi. Fai finta di niente.
+planet.47.start.2.ring: Ti vedono tutti, Cappuccio. L'unico che bisbiglia sei tu.
+planet.47.start.3.hood: Mi serve qualcuno in gamba. Tu sei in gamba? Combatti contro la mia truppa, solo un pochino.
+planet.47.start.4.ring: Due strade girano intorno al lago. Attacca da una e sorveglia l'altra.
+planet.47.rival.1.hood: Piano. Quelle sono le mie unità migliori.
+planet.47.win.1.hood: Sei in gamba. Ti assumo.
+planet.47.win.2.hood: Dei ladri mi hanno rubato la base. La mia bella base. Da allora non chiudo occhio.
+planet.47.win.3.ring: E quando è successo?
+planet.47.win.4.hood: Stamattina.
+
+planet.34: Vedetta
+planet.34.card: Dal centro si vede ogni strada.|E al centro ci sono i Blu.
+planet.34.start.1.hood: Da questo pianeta i ladri sorvegliano la strada per la mia base.
+planet.34.start.2.ring: Ha ragione. Senza questo pianeta sono ciechi. Tocca a te.
+planet.34.start.3.ring: Tutte le strade si incontrano al centro. Il grado 2 caccia via le unità dei Blu.
+planet.34.claim.1.hood: Non è la tua prima volta, vedo.
+planet.34.win.1.ring: Ben fatto. Da questo lato la strada per la sua base è libera.
+planet.34.win.2.hood: Ricordami di non rubarti mai niente.
+
+planet.48: Pianeta silenzioso
+planet.48.card: Qui vince l'energia: 13 a turno,|prima che i Blu abbiano la terra.
+planet.48.start.1.hood: Anche questo pianeta era mio. Quello silenzioso. Ci venivo a pensare.
+planet.48.start.2.ring: E si sono presi anche questo?
+planet.48.start.3.hood: Prima la mia base, poi il mio silenzio. Riprendimelo, per favore.
+planet.48.start.4.ring: Vinci con 13 di energia a turno. Le guglie crescono sulla terra vuota, ma mai sui pannelli.
+planet.48.claim.1.hood: Non così forte. È il pianeta silenzioso.
+planet.48.win.1.hood: Senti. Di nuovo silenzio.
+planet.48.win.2.hood: Avevo dimenticato quanto è noioso.
+planet.48.win.3.ring: Sei un passo più vicino alla sua base.
+
+planet.49: Base rubata
+planet.49.card: Riprendi la base di Cappuccio.|La torre la protegge. La porta no.
+planet.49.start.1.hood: Eccola. La mia base. Vedi com'è triste?
+planet.49.start.2.ring: È ben difesa. Fai con calma, e prendi prima la terra intorno.
+planet.49.start.3.ring: Una torre ferma i gradi 1 e 2, sulla sua casella e accanto. La porta e la base sono scoperte.
+planet.49.falls.1.hood: La porta. Attenzione alla porta, per favore.
+planet.49.win.1.ring: Ce l'hai fatta. Do un'occhiata ai registri. Magari scopriamo chi sono i ladri.
+planet.49.win.2.ring: Strano. Questa base ha avuto un solo padrone, dal primo giorno a oggi.
+planet.49.win.3.ring: Cappuccio. Non l'ha rubata nessuno. Ci hai mandati contro la tua stessa truppa.
+planet.49.win.4.hood: Rubata è una parola grossa. Diciamo che mi sono distratto un attimo.
+planet.49.win.5.ring: Non dirlo a me. Dillo a chi ha combattuto per te.
+planet.49.win.6.hood: Hai ragione. Scusami. Nessuno va a trovare una base. Una base rubata sì.
+planet.49.win.7.hood: E te la cavavi così bene. Mi porti con te?
+planet.49.win.8.ring: Non sta a me dirlo. Sei tu che ci guidi.
+planet.49.win.9.hood: Non dici niente.
+planet.49.win.10.hood: Quindi non è un no. Vado a prendere il mantello.

@@ -1,0 +1,61 @@
+# Stealth keep. You fight Hood's own troop, but nobody says so before the last win.
+galaxy.obsidian: Obsidian
+galaxy.obsidian.loss.1.hood: That was only practice, yes?
+
+planet.47: The meeting
+planet.47.card: A lake, and two ways around.|One base, one rival.
+# Hood to the player, whispering in plain sight.
+planet.47.start.1.hood: Psst. Over here. No, do not look at me. Look normal.
+# Ring to Hood.
+planet.47.start.2.ring: Everybody can see you, Hood. You are the only one who whispers.
+# Hood to the player. "Good": good at fighting. "Just a little": he does not want them hurt.
+planet.47.start.3.hood: I need somebody good. Are you good? Fight my troop, just a little.
+planet.47.start.4.ring: Two ways lead around the lake. Strike on one, and guard the other.
+planet.47.rival.1.hood: Careful. Those are my best units.
+planet.47.win.1.hood: You are good. You are hired.
+planet.47.win.2.hood: Thieves stole my base. My beautiful base. I have not slept since.
+planet.47.win.3.ring: When was that?
+planet.47.win.4.hood: This morning.
+
+planet.34: The lookout
+planet.34.card: Who holds the middle|sees every way. Blue holds it.
+planet.34.start.1.hood: From this planet the thieves watch the way to my base.
+# "He" is Hood, "it" this planet, "they" the thieves. "It is your move" goes to the player, as at a board game.
+planet.34.start.2.ring: He is right. Without it they are blind. It is your move.
+planet.34.start.3.ring: All ways meet in the middle. Rank 2 drives his units out.
+planet.34.claim.1.hood: You have done this before, I see.
+planet.34.win.1.ring: Well done. On this side the way to his base is open.
+planet.34.win.2.hood: Remind me never to steal from you.
+
+planet.48: The quiet planet
+planet.48.card: Here energy wins. 13 a turn,|before Blue has the land.
+planet.48.start.1.hood: This planet was mine too. My quiet one. I came here to think.
+planet.48.start.2.ring: And they took it as well?
+planet.48.start.3.hood: First my base, then my quiet. Please get it back for me.
+planet.48.start.4.ring: Win with 13 energy a turn. Spires grow on empty land, but never on panels.
+planet.48.claim.1.hood: Not so loud. It is the quiet planet.
+planet.48.win.1.hood: Listen. All quiet again.
+planet.48.win.2.hood: I had forgotten how boring that is.
+planet.48.win.3.ring: You are one step closer to his base.
+
+planet.49: The stolen base
+planet.49.card: Get his base back. One tower|guards it, but not the door.
+planet.49.start.1.hood: There it is. My base. Do you see how sad it looks?
+planet.49.start.2.ring: It is well guarded. Take your time, and take the land around it first.
+planet.49.start.3.ring: A tower stops rank 1 and 2 on its tile and beside it. The door and the base lie open.
+# "The door": the one way into his keep. He fears for his house while it is stormed.
+planet.49.falls.1.hood: The door. Please mind the door.
+planet.49.win.1.ring: You did it. I will look through the records. Maybe we find out who the thieves are.
+planet.49.win.2.ring: Strange. This base has had one owner, from the first day until now.
+# Ring to Hood.
+planet.49.win.3.ring: Hood. Nobody stole it. You sent us against your own troop.
+planet.49.win.4.hood: Stolen is a big word. Let us say: I looked away for a moment.
+# Ring to Hood. "The one who fought for you" is the player, one person: all turn to the player.
+planet.49.win.5.ring: Do not tell me. Tell the one who fought for you.
+planet.49.win.6.hood: You are right. I am sorry. Nobody visits a base. A stolen one gets visitors.
+planet.49.win.7.hood: And you were so good at it. Take me with you?
+# The first sentence to Hood, "You lead us" to the player.
+planet.49.win.8.ring: That is not for me to say. You lead us.
+# Hood sees that the player says nothing. It is no order to be quiet.
+planet.49.win.9.hood: Not a word.
+planet.49.win.10.hood: So it is not a no. I will get my cloak.

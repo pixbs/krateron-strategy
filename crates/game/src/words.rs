@@ -1,4 +1,5 @@
-//! All words a player sees or hears: `docs/words.md`. They stand in `words/en.txt`, one file for each language.
+//! All words a player sees or hears: `docs/words.md`. They stand in `words/en.txt`, one file for each language,
+//! and those of the stories in `words/en`, one for each galaxy.
 
 mod long;
 pub mod proof;

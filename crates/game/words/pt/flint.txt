@@ -1,0 +1,58 @@
+# White shell, the new neighbour.
+galaxy.flint: Sílex
+galaxy.flint.loss.1.lady: Ah. A vista.
+
+planet.52: Vizinhos novos
+planet.52.card: Ela chegou aqui primeiro.|Você também gosta daqui.
+planet.52.start.1.ring: Uma galáxia nova. Parece vazia, e aqui é um bom lugar para a nossa base.
+planet.52.start.2.lady: Com licença. O que é isso?
+planet.52.start.3.ring: A nossa base. Acabamos de chegar.
+planet.52.start.4.lady: É preta. Tem quinas. E está tapando a minha vista.
+planet.52.start.4.lady bought=1: Vocês compraram isso. Dá para ver. E está tapando a minha vista.
+planet.52.start.5.lady: Tirem isso daí, por favor. Ou tiramos nós.
+planet.52.start.6.ring: A terra da Senhora cerca você com uma longa faixa. Corte a faixa, e cada parte fica mais pobre.
+planet.52.win.1.lady: Isso continua aí.
+planet.52.win.2.hood: E até cresceu.
+planet.52.win.3.lady: Vocês terão notícias nossas. Em linda caligrafia.
+
+planet.42: Jardim
+planet.42.card: Suas colunas dão sombra ao jardim.|Ela vem por dois lados.
+planet.42.card bought=1: Sua base dá sombra ao jardim.|Ela vem por dois lados.
+planet.42.start.1.lady: Suas colunas fazem sombra no meu jardim. Todo dia, a partir das quatro.
+planet.42.start.1.lady bought=1: A base que vocês compraram faz sombra no meu jardim. Todo dia, a partir das quatro.
+planet.42.start.2.hood: E o que cresce lá?
+planet.42.start.3.lady: Nada. Plantas estragariam as linhas.
+planet.42.start.4.ring: Dois rivais. Deixe os dois se enfrentarem e tome o que ficar livre.
+planet.42.rival.1.lady: O Amarelo e o Verde não se entendem sobre o lugar do banco. Não olhem.
+planet.42.win.1.lady: Vocês pisaram no meu jardim.
+planet.42.win.2.hood: Eu fui só pelo caminho.
+planet.42.win.3.lady: Não há caminho nenhum.
+planet.42.win.4.hood: Agora tem.
+
+planet.43: Terraço
+planet.43.card: Ela gostava de não ver nada.|Agora ela vê você.
+planet.43.start.1.lady: Deste terraço não se via absolutamente nada. Era perfeito.
+planet.43.start.2.lady: Agora o que se vê são vocês.
+planet.43.start.3.ring: A senhora poderia virar as cadeiras.
+planet.43.start.4.ring: Os rivais começam com mais terra que você. As agulhas de rocha no meio não barram ninguém.
+planet.43.win.1.lady: À luz do entardecer, as suas colunas são quase...
+planet.43.win.1.lady bought=1: À luz do entardecer, a base de vocês é quase...
+planet.43.win.2.ring: Quase o quê?
+planet.43.win.3.lady: Nada. Vão embora.
+
+planet.45: Melhor vista
+planet.45.card: Tome a melhor vista de todas,|e a Senhora terá que conversar.
+planet.45.start.1.ring: Uma carta dela. "Prezados vizinhos. Saiam. Cordialmente."
+planet.45.start.2.hood: A caligrafia é linda mesmo.
+planet.45.start.3.ring: Ela mora aqui, por causa da melhor vista de todas. Tome a vista, e ela terá que falar conosco.
+planet.45.start.4.ring: A terra tem três braços. Quem segura o meio segura os três.
+planet.45.claim.1.lady: Vocês estão bem no meio da vista!
+planet.45.win.1.lady: Agora a melhor vista é sua. E eu fiquei sem nenhuma.
+planet.45.win.2.ring: A senhora pode ficar com ela. Só queremos um lugar para ficar.
+planet.45.win.3.lady: Simples assim?
+planet.45.win.4.lady: Então fiquem. Mas um pouco mais para a esquerda. Mais. Aí.
+planet.45.win.5.lady: Vejam. A coluna de vocês não está mais na frente da vista. Ela é a vista.
+planet.45.win.5.lady bought=1: Vejam. A base de vocês não está mais na frente da vista. Ela é a vista.
+planet.45.win.6.hood: E eu, onde fico?
+planet.45.win.7.lady: Atrás da coluna.
+planet.45.win.7.lady bought=1: Atrás da base.

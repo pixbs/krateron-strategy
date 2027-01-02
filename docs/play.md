@@ -4,7 +4,7 @@ Version 1.1 showed a planet from far away and said almost nothing. It was hard t
 
 **The story in one breath.** Half of basalt follows another leader. The player leads the rest: wins the first planet back, makes basalt one people again, then goes on through five more galaxies, with Ring and later Hood beside them. One planet is one match.
 
-The campaign, six short stories, who says what and why a planet is fought for: [story.md](story.md).
+The campaign, six short stories, who says what and why a planet is fought for: [story.md](story.md). Each galaxy has a page: [systems](systems).
 
 ## The loop
 
@@ -103,7 +103,7 @@ Until 2026-12-27 a match was played at Near from 62° above the ground. The appr
 
 ## The map
 
-Six galaxies, 21 planets. Picture: [phone](interface/map-phone.png), [desktop](interface/map-desktop.png). The names of the galaxies are placeholders, their stories stand in `docs/story.md`.
+Six galaxies, 21 planets. Picture: [phone](interface/map-phone.png), [desktop](interface/map-desktop.png). The names of the galaxies are placeholders, their stories stand in `docs/systems`.
 
 - One space, three distances: all galaxies, one sun, one planet. A tap goes nearer, one key goes out, each step is one flight. `docs/interface.md`, "Map".
 - From the title the next planet is near: two taps to its match. After a match the map shows its sun, and after a win that opens a galaxy that one.
@@ -127,7 +127,7 @@ Six galaxies, 21 planets. Picture: [phone](interface/map-phone.png), [desktop](i
 
 ## The planets
 
-A block for each galaxy, and in it all that belongs to its planets. `has`: learnt by the rival at the start. "Turns": the `par` of the score, what a player needs who plays it really well. The bots measure it, hard has its own. `card` stands on the map. The checks below decide.
+Each galaxy has a page, `docs/systems/flint.md`, with all that belongs to its planets: what is new, how they are won, hard, every word. In its tables `has`: learnt by the rival at the start. "Turns": the `par` of the score, what a player needs who plays it really well. The bots measure it, hard has its own. `card` stands on the map. The checks below decide.
 
 - Red starts with what the planet needs: ore for one skill and one unit at least. After Tuff Rank 2 is learnt at the start, so that the new idea is the next step.
 - All land is in reach on foot. Each map is the same seen from every base, and every base lies within 50° of the middle, so that the first picture shows them all. What differs is what a side starts with.
@@ -135,176 +135,9 @@ A block for each galaxy, and in it all that belongs to its planets. `has`: learn
 - Who has won a level of 1.1 has won the planet that took its place, `was`: 31 of 1, 32 of 2, 33 of 3, 34 of 4, 40 of 6, 35 of 9, 42 of 12, 43 of 13, 44 of 14, 45 of 17, 41 of 19, 38 of 20, 39 of 21, 36 of 22, 37 of 23. Such a win has its coin but no score, and its planet looks as it begins.
 - 46 is not on the map. It waits for a later galaxy in `krateron.txt`. Who has won it keeps its coins.
 
-### Tuff, home
-
-Open from the start. One planet after the other. Blue is the other half of basalt. The last win ends with the message of Hood, and that opens Obsidian. `tuff.txt`.
-
-| Planet | New idea | It gives | n, land | Rivals: how they play, hostility, has | Won by | How it is lost | Turns |
-|---|---|---|---|---|---|---|---|
-| 31 First steps | Land, ore, units | Rank 2 | 2, 14 | blue random 0 | 60 % for 1 turn | Blue has 60 % first | 4 |
-| 32 The closed gate | Energy, upkeep, going dark, the first skill: a drill shuts the only way out. A unit of Red stands on an own drill, which gives no energy. Raising a unit eats into the store: in turn 2 the lightning shows who goes dark, unless new land feeds him | Panels | 3, 22 | blue random 20, a drill | 60 % for 2 turns | Without Rank 2 nobody gets out. Too many units: they go dark, and Blue takes the land | 5 |
-| 33 The other leader (final) | Taking a base, a cut. Red has Panels and two drills, but land for two of three units: energy is ore. Blue has no ore and learns Rank 2 late, so who goes for his base at once gets in | Drill | 3, 26 | blue random 80, can learn Rank 2 | 60 % for 2 turns, or no other base left | Rank 2 takes the base | 4 |
-
-| Planet | Card | `start` | `win` |
-|---|---|---|---|
-| 31 | Half your people left. Win the first planet back. | Good, you are awake. I am Ring. I help you lead our people. / Half of them follow another leader now. Look for the blue light. / This is your unit. Tap it. It can go to every bright tile. | The first planet is back. From now on you can learn Rank 2. / Two to go. Now they know that we are coming. |
-| 32 | Their drill shuts the gate. Panels sleep under the ice. | Their drill shuts your only way out. Rank 1 cannot take it. Rank 2 can. / Pay ore to learn Rank 2, then raise a unit. What you learn lasts for this planet. / Units eat energy, land gives it. Raise both, and one goes dark. | Panels slept under this ice. They feed two. Take them with you. / Some of their units came over to us. They are tired of this. |
-| 33 | Their leader has a base here. Take it, or lose yours. | Their leader has the main base here. Rank 2 walks into bases. Theirs into yours too. / Learn it here too, raise a unit, and take their base first. / Your drill turns 3 energy into 2 ore. You know Panels here: each feeds two. | Basalt is one people again. The drill is yours. / Their leader asked for work. I said: count the spires. / A message. Somebody called Hood. He says it is urgent, and very sad. |
-
-| Planet | Hard, the second time |
-|---|---|
-| 31 | Blue starts with a tile, a unit and 1 ore more. Red has 3 ore more |
-| 32 | Red knows Rank 2, but starts with 1 ore and without a drill. Blue starts with a unit and 2 ore more |
-| 33 | Blue plays greedy, has Rank 2 and 7 ore, starts with a unit of rank 2 at the neck, and 60 % has to be held for 3 turns |
-
-The other moments, first heard here:
-
-| Moment | Planet | The ring |
-|---|---|---|
-| `claim` | 31 | That land is yours now. A unit moves once a turn. / Drag the planet to turn it. There is land on the far side too. |
-| `ore` | 31 | This base is yours. It gives 1 ore a turn, and ore buys units. |
-| `rival` | 31 | Blue takes land too. Hold 9 of 14 tiles before they do. |
-| `warn` | 31 | They have almost enough. Take land from them, now. |
-| `skill` | 32 | You have ore for a skill. The key Skills opens them. |
-| `energy` | 32 | Look at the lightning. Next turn it runs out, and a unit goes dark. |
-| `dark` | 32 | That light is gone. Fewer units, or more land. |
-| `count` | 32 | Blue wins in 2 turns. Take more land than they can take back. |
-| `hold` | 32 | That is enough land. Now hold it until you can win. / Hold it for 1 more turn, then you win. |
-| `founds` | 32 | Nobody built that base. Land without one founds it by itself, yours too. |
-| `poor` | 33 | You have energy to spare, and little ore. A drill turns 3 energy into 2 ore each turn. |
-| `base` | 33 | Your base fell. A new one stands, poorer. Guard it. |
-
-### Obsidian, the stealth keep
-
-Opens after Tuff. `obsidian.txt`. Blue has the buildings of the stealth keep. Red has Rank 2, Panels and Drill, no more. The words are those of `docs/story.md`; before a match the ring adds the line below.
-
-| Planet | New idea | It gives | n, land | Rivals: how they play, hostility, has | Won by | How it is lost | Turns |
-|---|---|---|---|---|---|---|---|
-| 47 The meeting | Two ways around a lake: who strikes on one leaves the other open | Nothing | 3, 20 | blue random 40, Rank 2 | 60 % for 3 turns | Blue is faster around the lake | 4 |
-| 34 The lookout | All ways meet in the middle, and Blue has it, with rank 1 | Nothing | 4, 31 | blue short 40, Rank 2 | 60 % for 3 turns | Blue keeps the middle and takes the arms | 8 |
-| 48 The quiet planet | Energy wins. Spires grow on empty land, but not on panels. Blue has rank 1 only and grows fast | Nothing | 4, 31, 25 spires | blue greedy 0, Panels | 13 energy a turn | Blue has 60 % for 3 turns | 5 |
-| 49 The stolen base (final) | Each base lies in a keep with one door. A tower guards half of Blue's keep, not the door and not the base. He has to come out: who stands in the door shuts him in | Free play | 4, 29 | blue short 40, a tower; he can learn Rank 2 | 70 % for 3 turns | Blue learns Rank 2 and walks into the open base of Red | 7 |
-
-| Planet | Card | The line of the ring | In the match |
-|---|---|---|---|
-| 47 | A lake, and two ways around. One base, one rival. | Two ways lead around the lake. Strike on one, and guard the other. | `rival` |
-| 34 | Who holds the middle sees every way. Blue holds it. | All ways meet in the middle. Rank 2 drives his units out. | `claim` |
-| 48 | Here energy wins. 13 a turn, before Blue has the land. | Win with 13 energy a turn. Spires grow on empty land, but never on panels. | `claim` |
-| 49 | Get his base back. One tower guards it, but not the door. | A tower stops rank 1 and 2 on its tile and beside it. The door and the base lie open. | `falls` |
-
-| Planet | Hard, the second time |
-|---|---|
-| 47 | Blue plays greedy. One of his units has rank 2, and he starts with 4 ore more |
-| 34 | A unit of rank 2 stands in the middle, and Blue starts with 1 ore more |
-| 48 | Spires spread twice as fast, and Blue starts with 5 ore more |
-| 49 | Blue has Rank 2 and Rank 3. He starts with 1 ore more, Red with 3 |
-
-### Galena, the saucer
-
-Opens after Obsidian. `galena.txt`. The machines never answer, but for the last question. Each planet has one line of the ring for its new idea, all other words stand in `docs/story.md`.
-
-| Planet | New idea | It gives | n, land | Rivals: how they play, hostility, has | Won by | How it is lost | Turns |
-|---|---|---|---|---|---|---|---|
-| 38 The field | Spires are ore | Harvest | 4, 41, a third spires | blue short 0, Drill, Harvest | 60 % for 3 turns | Blue clears the spires and buys the rest | 6 |
-| 39 The workshop | Ore wins, not land | Nothing | 4, 31 | blue short 0, Drill, Harvest, Deep drill | 12 ore a turn | Blue has 60 % for 3 turns | 5 |
-| 50 The main building (final) | One realm in three parts: the base in the middle, three panels on one side, three drills on the other. The panels feed the drills, and rank 1 can take them | Deep drill | 4, 37, a ring around the middle and four ways in | blue short 20, Rank 2, Drill, Harvest, Deep drill | 60 % for 3 turns | Blue starts with 14 of the 23 tiles it needs, and its drills pay for the rest | 8 |
-
-| Planet | Card | The ring says |
-|---|---|---|
-| 38 | The machines plant and plant. Each day it is more land. | It earns 2 ore for each spire it clears. Clear them first. |
-| 39 | It breaks what it repairs. Make 12 ore a turn to win. | Here ore wins, 12 a turn. Each drill eats 3 energy, so take land first. |
-| 50 | All orders come from here. Take it, and they will listen. | The panels feed its drills. Take them, and the drills stand still. |
-
-| Planet | Hard, the second time |
-|---|---|
-| 38 | Spires spread twice as fast, and Blue plays greedy. Both start with less ore |
-| 39 | 15 ore a turn. Blue has Rank 2, but starts with 3 ore less |
-| 50 | A tower guards two of the three panels: rank 1 does not get in. Red starts with 4 ore less |
-
-### Amber, the tether
-
-Opens after Obsidian. `amber.txt`.
-
-| Planet | New idea | It gives | n, land | Rivals: how they play, hostility, has | Won by | How it is lost | Turns |
-|---|---|---|---|---|---|---|---|
-| 51 The arrival | A line of panels bars the way and feeds the three drills behind it | Nothing | 3, 28 | blue random 40, Panels, Drill; he can learn Rank 2 | 60 % for 2 turns | Who does not cross the line at once stands before a full one | 4 |
-| 36 Counter 1 | One rival with two bases, red between them | Nothing | 4, 33 | blue short 40; he can learn Rank 2, Panels, Drill. Each base has 8 ore | 60 % for 3 turns | Red fights on both sides at once | 7 |
-| 37 Counter 2 | The same turned around: red has two bases, Blue stands between | Nothing | 4, 31 | blue short 40, 12 ore; he can learn Rank 2, Panels, Drill | 60 % for 3 turns | One half falls, then the other | 7 |
-| 35 The last gate (final) | What cannot be beaten can be starved | Rank 3 | 4, 35 | blue short 20, Rank 2, Rank 3 | 60 % for 3 turns | One unit of rank 3 walks through | 9 |
-
-The two counters are one joke told from both sides, so either may come first. A base gives 1 ore a turn, and a unit costs more by the units of its own land: two halves grow faster than one whole. Where they join, one base goes.
-
-| Planet | Card | The ring says of the new idea |
-|---|---|---|
-| 51 | The way on goes through here. A line of panels bars it. | The panels on the line feed his drills. Take them, and his drills stand still. |
-| 36 | A stamp from counter 1. One officer at two desks. | He has two bases, and each has its own ore. Close one, then the other. |
-| 37 | A stamp from counter 2. You stand in line twice. | Two bases give twice the ore. Do not join our land: then only one base stays. |
-| 35 | The gate to the next planets. One rank 3 stands in the way. | Do not fight the rank 3. It eats 2 energy and 1 ore a turn. Cut the rock behind it. |
-
-All other words: `docs/story.md`. At the counters `ticket` speaks, on 51 and 35 `officer`.
-
-| Planet | Hard, the second time |
-|---|---|
-| 51 | Two more units stand on the line, and Blue plays greedy. Red starts with 5 ore more |
-| 36 | Each desk has two units. Red starts with 1 ore more, Blue with 1 |
-| 37 | Blue has Rank 2. Red starts with 2 ore more |
-| 35 | Two units of rank 3, and Blue starts with 2 ore more |
-
-### Flint, the white shell
-
-Opens after Obsidian. `flint.txt`. All other words: `docs/story.md`. Every rival here is white shell, two on a planet in two colours.
-
-| Planet | New idea | It gives | n, land | Rivals: how they play, hostility, has | Won by | How it is lost | Turns |
-|---|---|---|---|---|---|---|---|
-| 52 The new neighbour | Red stands in the middle, her land lies around it in one long line that can be cut | Nothing | 4, 29 | blue random 40; it can learn Rank 2 | 60 % for 3 turns | She closes the line around Red | 5 |
-| 42 The garden | Two rivals, who also fight each other | Size 6 in free play | 5, 81, a ring around a sea | yellow short 40, green greedy 20, Drill each; both can learn Rank 2 | 40 % for 3 turns | One of them eats the other | 8 |
-| 43 The terrace | Spires in the middle, which stop nobody. Red has a unit of rank 2 beside them | A third rival in free play | 5, 72 | yellow short 40, green short 60, Rank 2 and Panels each | 36 % for 3 turns | The other two meet behind the spires first | 7 |
-| 45 The best view (final) | Three arms, one middle | The sharpest rivals in free play | 6, 85 | yellow short 50, Rank 2; green greedy 50, Panels | 55 % for 2 turns | The middle is lost | 20 |
-
-With three sides nobody gets half of the land before another one falls: the share is lower here, so that no match drags.
-
-| Planet | Card | The ring on the idea, last at `start` | Other moments |
-|---|---|---|---|
-| 52 | She was here first. You like it here too. | Her land lies around you in one long line. Cut it, and each part is poorer. | |
-| 42 | Your columns shade her garden. She comes from two sides. | Two rivals. Let them meet, and take what stays open. | `rival`, the lady: Yellow and Green cannot agree where the bench should stand. Look away. |
-| 43 | She liked to see nothing here. Now she sees you. | They start larger than you. The spires in the middle stop nobody. | |
-| 45 | The best view of all. Take it, and she has to talk to you. | Who holds the middle holds all three. | `claim`, the lady: You are standing in the picture! |
-
-| Planet | Hard, the second time |
-|---|---|
-| 52 | Blue plays greedy, has Rank 2, and starts with 1 ore more |
-| 42 | Both start with Rank 2, but without ore. 55 % |
-| 43 | Both start with a unit of rank 2, Red without its own. 50 % |
-| 45 | A third rival in the middle, and Yellow and Green start with more. 60 % for 3 turns |
-
-### Granite, the desert fortress
-
-Opens after any two of Galena, Amber and Flint. `granite.txt`. The commander asks for a real attack. Rank 3 is never needed here, who left out the galaxy that gives it can win all three. Each planet has one line of the ring, all words stand in `docs/story.md`; on The heart that line is about the energy.
-
-| Planet | New idea | It gives | n, land | Rivals: how they play, hostility, has | Won by | How it is lost | Turns |
-|---|---|---|---|---|---|---|---|
-| 40 The outer wall | A tower guards its tile and those beside it. Two towers close the middle and one end, the other end is open | Tower | 4, 36 | blue random 80, 16 ore, two towers | 60 % for 3 turns | Red stands before the wall while Blue comes out through the gap | 10 |
-| 44 The back door | A ring around a sea. Two towers close the wide way, nobody guards the thin one, and it ends at the base | Nothing | 5, 39 | blue short 0, two towers | 60 % for 3 turns | Red holds the wide way only, 15 tiles of the 24 needed | 9 |
-| 41 The heart (final) | A high tower stops every rank, but eats 3 energy. Three of them eat 9. Blue's base, three panels and seven empty tiles give 14, two units eat 2: 3 are left each turn, and he saves them. Without the panels he loses 3 a turn, with three empty tiles more nothing. So who wants the towers out takes both, and they go out when the store is empty | High tower | 4, 34, the base in the middle | blue greedy 40, Rank 2, three high towers | 72 % for 3 turns, one tile more than lies outside | Blue buys Rank 2 and takes the land outside: it feeds the towers without panels too | 16 |
-
-| Planet | Card | The ring says |
-|---|---|---|
-| 40 | Walls all along, one gap. Find it, and you are inside. | A tower guards its tile and those beside it. Look for a gap. |
-| 44 | Walls guard the wide way in. Nobody guards the thin one. | That is why we came. He wants a real attack, and this side is open. |
-| 41 | High towers eat energy. Panels and land feed them. | A high tower stops all ranks while it has energy. Panels and land give it. Take both. |
-
-| Planet | Hard, the second time |
-|---|---|
-| 40 | Blue plays greedy and can learn Rank 2. Red starts with 4 ore more, Blue with 14 less |
-| 44 | Blue plays greedy, has Rank 2. Both start with less ore |
-| 41 | Blue has Rank 2 from the start. Red starts with 9 ore more |
-
-- Blue builds no towers here, only those of the map stand. So no planet can be closed for good: 40 and 44 have more open land than the 60 %, and in The heart the towers go out once Blue has too little land and no panels.
-- All three tiles of panels in The heart lie on the side of Red, at 9, 16 and 17. The ring around the fortress is one tile wide on the far side: nobody has to hold it for the panels. Good bot, 500 matches, before and after they moved: wins 72 and 73 % normal, 38 and 65 % hard, land of Red cut in 414 and 388 matches normal, 440 and 401 hard. Once the panels are gone the towers go out after some ten turns, or not at all where Blue holds the land.
-
 ## Who speaks
 
-The ring, and in the stories of `docs/story.md` two or three figures in turns. Each line has one who says it and a mood. Who begins stands at the left, who answers at the right, and his name stands on the sheet. All of them have an own drawing. Which drawing stands for whom is in one place, `crates/game/src/play/figure.rs`.
+The ring, and in the stories of `docs/systems` two or three figures in turns. Each line has one who says it and a mood. Who begins stands at the left, who answers at the right, and his name stands on the sheet. All of them have an own drawing. Which drawing stands for whom is in one place, `crates/game/src/play/figure.rs`.
 
 The ring is a ring of light on a stand, and its voice is the wave in it. Eight moods, by the moment: `skill` thinking, `energy` worried, `dark` angry, `base` surprised, `warn` and `count` alarm, a win glad, a loss low, all else calm. Picture: [phone](interface/talk-phone.png), [desktop](interface/talk-desktop.png).
 
@@ -445,12 +278,25 @@ Shown when a planet is won: [phone](interface/win-phone.png), [desktop](interfac
 
 ## A level as text
 
-`crates/rules/levels/map.txt` holds the galaxies, `crates/rules/levels/<galaxy>.txt` the levels of one. A new galaxy is a file, its name in `FILES` in `crates/rules/src/level.rs`, and a few lines in `map.txt`. No words stand there: names, cards and all that is said are in `crates/game/words/en-story.txt`, by the number of the planet, the moment, the place in the talk and who speaks. `bought=1` behind that name: these words take the place of the line below when the player's buildings were bought, whatever they are, `docs/story.md`. All lines of 1.1 stay, these are new:
+`crates/rules/levels/map.txt` holds the galaxies, `crates/rules/levels/<galaxy>.txt` the levels of one, in the order of the map. The last one is the final planet. No words stand there: names, cards and all that is said are in `crates/game/words/en/<galaxy>.txt`, by the number of the planet, the moment, the place in the talk and who speaks. `bought=1` behind that name: these words take the place of the line below when the player's buildings were bought, whatever they are, `docs/systems/flint.md`.
+
+A new galaxy brings files of its own and one line, so many can be made side by side:
+
+| What | Where |
+|---|---|
+| its line | `crates/rules/levels/map.txt`, a blank line before and behind it |
+| its planets | `crates/rules/levels/marble.txt` |
+| its words in all languages | `crates/game/words/<language>/marble.txt` |
+| its characters | `crates/kit/sprites/letters-{ja,ko,zh-Hans,zh-Hant}/marble.txt`, made by `art/source/letters/characters.py` |
+| its page | `docs/systems/marble.md` |
+
+All lines of 1.1 stay, these are new:
 
 | Line | Means |
 |---|---|
 | `galaxy flint after obsidian` | in `map.txt`: file, the galaxy that must be won. `after 2 of galena amber flint`: any two of them |
-| `planet 45 after 42 43` | below it: a planet, and those of its galaxy that must be won first. The last one is the final planet |
+| `after 42 43` | in a level: the planets of its galaxy that must be won first. Without it the planet opens with the galaxy |
+| `star hole 16` | at the top of a galaxy's file: what burns in its middle, `sun`, `two` or `hole`, and its radius where there is room. No line: `sun 17` |
 | `checked` | at the top of a galaxy's file: its planets are finished, the bots test them in `cargo x check` |
 | `gives tower` | what the win gives, if anything: a skill, or `free`, `size6`, `rivals3`, `sharp3`, `end` |
 | `say <moment> <who> <mood>` | who: `ring`, `hood`, `machine`, `officer`, `ticket` (the officer behind a counter), `lady`, `commander`. Moods: `calm`, `glad`, `low`, `thinking`, `surprised`, `worried`, `angry`, `alarm`. Without both it is the ring. `ring calm drill`: he speaks of the nearest `base`, `drill`, `panels`, `tower` or `high` of a rival, and the planet shows it. Several of one moment follow each other. `say begin` and `say loss` stand at the top of a galaxy's file |
@@ -478,7 +324,7 @@ Behind it stands what happens, one thing in a line. Lines with the same `when` h
 |---|---|
 | `spires 12 14` | spires grow on these tiles, where they are free |
 | `clear 12` | what stands there is gone. Units and bases stay |
-| `tower 12` | a tower, on a free tile |
+| `tower 12` | a tower, on a free tile that belongs to somebody |
 | `give blue 14 15` | land, with what stands on it. Far from blue's other land a base is founded on the first of these tiles without a unit |
 | `blue rank1 14` | a unit, and its tile is blue's. Not where something stands |
 | `ore red 5`, `energy red 5` | into the store of the largest realm |

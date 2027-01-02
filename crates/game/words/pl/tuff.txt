@@ -1,0 +1,45 @@
+# Home.
+galaxy.tuff: Tuf
+
+planet.31: Pierwsze kroki
+planet.31.card: Połowa ludu odeszła.|Odzyskaj pierwszą planetę.
+planet.31.start.1.ring: O, już nie śpisz. Dobrze. Jestem Pierścień. Pomagam ci prowadzić nasz lud.
+planet.31.start.2.ring: Połowa idzie teraz za innym przywódcą. Wypatruj niebieskiego światła.
+planet.31.start.3.ring: To twój oddział. Dotknij go. Może pójść na każde jasne pole.
+planet.31.claim.1.ring: Ta ziemia jest teraz twoja. Oddział rusza się raz na turę.
+planet.31.claim.2.ring: Przeciągnij planetę, żeby ją obrócić. Po drugiej stronie też jest ziemia.
+planet.31.ore.1.ring: Ta baza jest twoja. Daje 1 rudę na turę, a za rudę kupuje się oddziały.
+planet.31.rival.1.ring: Niebiescy też zajmują ziemię. Utrzymaj 9 z 14 pól, zanim oni to zrobią.
+planet.31.warn.1.ring: Mają już prawie dość ziemi. Odbierz im ją, i to już.
+planet.31.win.1.ring: Pierwsza planeta znów jest nasza. Od teraz możesz odblokować rangę 2.
+planet.31.win.2.ring: Zostały dwie. Teraz już wiedzą, że idziemy.
+
+planet.32: Zamknięta brama
+planet.32.card: Ich świder zamyka bramę.|Pod lodem śpią panele.
+planet.32.start.1.ring: Ich świder zamyka jedyne wyjście. Oddział rangi 1 go nie ruszy. Rangi 2 owszem.
+planet.32.start.2.ring: Zapłać rudą, odblokuj rangę 2 i awansuj oddział. Zdolność działa na tej planecie.
+planet.32.start.3.ring: Oddziały jedzą energię, ziemia ją daje. Awansuj oba, a jednemu zgaśnie światło.
+planet.32.skill.1.ring: Starczy ci rudy na zdolność. Dotknij „Zdolności” i wybieraj.
+planet.32.energy.1.ring: Widzisz błyskawicę? W następnej turze energia się skończy i oddział zgaśnie.
+planet.32.dark.1.ring: To światło zgasło. Trzeba mniej oddziałów albo więcej ziemi.
+planet.32.count.1.ring turns=one: {who} wygrają za {turns} turę. Zajmij więcej ziemi, niż zdołają odbić.
+planet.32.count.1.ring turns=few: {who} wygrają za {turns} tury. Zajmij więcej ziemi, niż zdołają odbić.
+planet.32.count.1.ring: {who} wygrają za {turns} tur. Zajmij więcej ziemi, niż zdołają odbić.
+planet.32.hold.1.ring: Ziemi już wystarczy. Teraz utrzymaj ją aż do wygranej.
+planet.32.hold.2.ring turns=one: Utrzymaj ją jeszcze {turns} turę i wygrywasz.
+planet.32.hold.2.ring turns=few: Utrzymaj ją jeszcze {turns} tury i wygrywasz.
+planet.32.hold.2.ring: Utrzymaj ją jeszcze {turns} tur i wygrywasz.
+planet.32.founds.1.ring: Tej bazy nikt nie budował. Ziemia bez bazy sama stawia sobie nową, twoja też.
+planet.32.win.1.ring: Pod tym lodem spały panele. Wyżywią dwa oddziały. Zabierz panele ze sobą.
+planet.32.win.2.ring: Część ich oddziałów przeszła do nas. Mają już tego wszystkiego dość.
+
+planet.33: Drugi przywódca
+planet.33.card: Tu jest baza ich przywódcy.|Weź ją albo stracisz swoją.
+planet.33.start.1.ring: Tu ich przywódca ma główną bazę. Oddział rangi 2 wchodzi do baz. Ich oddział też.
+planet.33.start.2.ring: Odblokuj ją i tutaj, awansuj oddział i weź ich bazę, zanim oni wezmą twoją.
+planet.33.start.3.ring: Twój świder robi z 3 energii 2 rudy. Panele już znasz: żywią dwa oddziały.
+planet.33.base.1.ring: Twoja baza padła. Stoi nowa, uboższa. Pilnuj jej.
+planet.33.poor.1.ring: Energii masz w nadmiarze, a rudy mało. Świder co turę robi z 3 energii 2 rudy.
+planet.33.win.1.ring: Lud bazaltu znów jest jeden. Świder jest twój.
+planet.33.win.2.ring: Ich przywódca poprosił o pracę. Powiedziałem: licz iglice.
+planet.33.win.3.ring: Wiadomość. Od jakiegoś Kaptura. Pisze, że to pilne i bardzo smutne.
