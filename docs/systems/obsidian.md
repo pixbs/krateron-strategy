@@ -20,16 +20,16 @@ Opens after Tuff. `obsidian.txt`. Blue has the buildings of the stealth keep. Re
 | 48 | Here energy wins. 13 a turn, before Blue has the land. | Win with 13 energy a turn. Spires grow on empty land, but never on panels. | `claim` |
 | 49 | Get his base back. One tower guards it, but not the door. | A tower stops rank 1 and 2 on its tile and beside it. The door and the base lie open. | `falls` |
 
-| Planet | Hard, the second time |
-|---|---|
-| 47 | Blue plays greedy. One of his units has rank 2, and he starts with 4 ore more |
-| 34 | A unit of rank 2 stands in the middle, and Blue starts with 1 ore more |
-| 48 | Spires spread twice as fast, and Blue starts with 5 ore more |
-| 49 | Blue has Rank 2 and Rank 3. He starts with 1 ore more, Red with 3 |
+| Planet | Why there is trouble again | Hard, the second time |
+|---|---|---|
+| 47 | His troop has trained since and wants a second fight | Blue plays greedy. One of his units has rank 2, and he starts with 4 ore more |
+| 34 | He told the story of the win too loudly, and the thieves heard how it was done | A unit of rank 2 stands in the middle, and Blue starts with 1 ore more |
+| 48 | It got so quiet that the spires grow twice as fast, and the thieves came back for the quiet | Spires spread twice as fast, and Blue starts with 5 ore more |
+| 49 | He had his base stolen again, for the visitors, and his troop took it seriously | Blue has Rank 2 and Rank 3. He starts with 1 ore more, Red with 3 |
 
 ## The words
 
-Who the figures are and how each of them talks: `docs/story.md`. `before`: when the match opens. `match`: once, at the moment that fits. `after`: at the win. Behind a name stands the mood.
+Who the figures are and how each of them talks: `docs/story.md`. `before`: when the match opens. `match`: once, at the moment that fits. `after`: at the win. `again`: before a planet that was won, in place of `before`. `hardstart`: before the second visit, in place of `before`. `visit`: on its card once it is won, two rows with " / " between them. Behind a name stands the mood.
 
 ### 4. The meeting, entrance
 | When | Who | Words |
@@ -42,6 +42,10 @@ Who the figures are and how each of them talks: `docs/story.md`. `before`: when 
 | after | Hood, low | Thieves stole my base. My beautiful base. I have not slept since. |
 | after | Ring, thinking | When was that? |
 | after | Hood, calm | This morning. |
+| again | Hood, calm | Psst. You again. Do not wave. We have never met. |
+| hardstart | Hood, worried | Psst. My troop wants a second fight. They have trained every day since the first. |
+| hardstart | Hood, glad | One of them made rank 2. I am so proud. I mean: be careful. |
+| visit | Hood | My troop asks who that was. / I said: a pupil of mine. |
 
 ### 5. The lookout, free
 | When | Who | Words |
@@ -51,6 +55,11 @@ Who the figures are and how each of them talks: `docs/story.md`. `before`: when 
 | match | Hood, glad | You have done this before, I see. |
 | after | Ring, glad | Well done. On this side the way to his base is open. |
 | after | Hood, thinking | Remind me never to steal from you. |
+| again | Hood, glad | Now you really have done this before. I know. I watched. |
+| hardstart | Hood, worried | The thieves are back on the lookout. And they know how you took it. |
+| hardstart | Hood, low | I may have told the story a few times. Loudly. It is a good story. |
+| hardstart | Ring, thinking | A rank 2 stands in the middle this time. Rank 2 does not take rank 2. Take the land that feeds it. |
+| visit | Hood | Nobody sees me up here. / I waved at them to make sure. |
 
 ### 6. The quiet planet, free
 | When | Who | Words |
@@ -62,6 +71,10 @@ Who the figures are and how each of them talks: `docs/story.md`. `before`: when 
 | after | Hood, glad | Listen. All quiet again. |
 | after | Hood, thinking | I had forgotten how boring that is. |
 | after | Ring, calm | You are one step closer to his base. |
+| again | Hood, glad | You are back. Good. The quiet was getting loud. |
+| hardstart | Hood, low | It got so quiet here that you can hear the spires grow. They grow twice as fast now. |
+| hardstart | Hood, angry | And the thieves are back, with more ore. They say they came for the quiet. It is my quiet. |
+| visit | Hood | All quiet. I think here now. / So far: nothing. But quietly. |
 
 ### 7. The stolen base, final
 | When | Who | Words |
@@ -79,6 +92,11 @@ Who the figures are and how each of them talks: `docs/story.md`. `before`: when 
 | after | Ring, calm | That is not for me to say. You lead us. |
 | after | Hood, thinking | Not a word. |
 | after | Hood, glad | So it is not a no. I will get my cloak. |
+| again | Hood, glad | A visitor! The same one as last time. That still counts. Please mind the door. |
+| hardstart | Hood, glad | Good news. My base is stolen again. I asked my troop, and they were glad to help. |
+| hardstart | Ring, angry | You asked them to steal your base. |
+| hardstart | Hood, worried | A stolen base gets visitors. But they took it seriously. They learnt Rank 3. |
+| visit | Hood | Nobody stole it today either. / I left the door open. Nothing. |
 
 ### After a loss, on every planet
 | When | Who | Words |

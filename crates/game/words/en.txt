@@ -156,6 +156,8 @@ key.motion: Motion
 key.speed-1: Speed 1
 key.speed-2: Speed 2
 key.speed-3: Speed 3
+# Whether the planet turns to each move of a rival, or stays as the player left it. Room: 62 pixels, 2 rows.
+key.follow: Follow
 # To the list of languages, below the usual sign, 文A. It is the title of that list too: one word. Room: 59 pixels.
 key.language: Language
 # How often the figures of the story talk, below a speech bubble. One of the two stands there and says how it is set:
@@ -379,6 +381,14 @@ goal.take-all: Take every tile of {side}.
 goal.take-all-others: Take every tile of the others.
 goal.left: {tiles} are left.
 goal.left tiles=1: {tiles} is left.
+# A planet where one wins by holding out: a base of the player has to stand for so many turns.
+goal.hold-out: Keep a base for {turns} turns.
+# So many of them are still to come. It stands right behind `goal.hold-out`. 0: the player can win now.
+goal.turns-left left=0: You have held out.
+goal.turns-left: {left} to go.
+# Under the name "Blue, rank 1": this unit is not there yet, it arrives by itself when the next turn begins. If a unit or
+# a building stands on the tile by then, it stays away.
+wave.text: Comes here next turn. Not if something stands here.
 
 # The plate at the start of a turn, when rivals took something. Under the name first what is gone, then who took it,
 # then what else happened: "1 unit and 2 tiles. Blue's rank 2 took them."
@@ -575,7 +585,8 @@ map.you-have: You have
 map.you-get: You get
 
 # THE WEEKLY PLANET: one planet, the same for everybody, a new one every Sunday. One try a day, the best score of the week
-# counts. Its name, below its sun on the map and big on its screen, as the stores say it: scripts/stores/words, `board.week.name`.
+# counts. It is a wanderer: a planet that belongs to no sun and passes by, until Sunday.
+# Its name, below its sun on the map and big on its screen, as the stores say it: scripts/stores/words, `board.week.name`.
 # Room: 118 pixels.
 week.name: Weekly planet
 # Below its name on the map: so long it can be played. Room: 74 pixels, 2 rows.
@@ -588,12 +599,13 @@ week.is-open: A try is open
 # as long as no try has begun, else what the planet is. Room: 200 pixels, 2 rows.
 week.best: Your best score this week: {score}
 week.last: Your best score last week: {score}
-week.new: The same planet for everybody
+week.new: A wanderer, the same for everybody
 # Below it, one or two of these. A day begins at 07:00 UTC: tomorrow is after that. The best score: of all tries of a
-# week it is the one that counts, on the leaderboards too.
+# week it is the one that counts, on the leaderboards too. `week.ends`: so long the wanderer is still near, then it
+# is gone.
 week.a-day: One try a day. The best score counts.
-week.ends days=one: Ends in {days} day.
-week.ends: Ends in {days} days.
+week.ends days=one: Gone in {days} day.
+week.ends: Gone in {days} days.
 week.next hours=one: Next try in {hours} hour.
 week.next: Next try in {hours} hours.
 # A try that was left before its end: it goes first. {ago}: it began today, 0, or yesterday, 1, or earlier.
@@ -633,6 +645,32 @@ key.store: Store
 store.units: Units
 store.buildings: Buildings
 store.planet: Planet
+# In the store, below the last hexagon and under the star: the colours of his own planet, whatever its ground is. One word.
+# Room: 60 pixels.
+store.colours: Colours
+# The sets of colours a planet can have, each called by a real thing of that colour: ice, mother-of-pearl, moss, lava,
+# desert sand, a wet moor, a deep blue stone, volcanic ash, writing ink, violet, rust on iron, brass, copper, a rose, bone,
+# mint, glowing embers, the dark red of a garnet. Beside what the store says of it. Room: 76 pixels.
+colours.ice: Ice
+colours.pearl: Pearl
+colours.moss: Moss
+colours.lava: Lava
+colours.sand: Sand
+colours.moor: Moor
+colours.deep: Deep blue
+colours.ash: Ash
+colours.ink: Ink
+colours.violet: Violet
+colours.rust: Rust
+colours.brass: Brass
+colours.copper: Copper
+colours.rose: Rose
+colours.bone: Bone
+colours.mint: Mint
+colours.ember: Ember
+colours.garnet: Dark red
+# In the place of the star: these colours do not go with the ground his planet has now. Room: 100 pixels, 2 rows.
+store.unfit: Not on this ground
 # Under the star: pay the coins for it. Then: his side looks so from now on. Room: 60 pixels.
 store.buy: Buy
 store.use: Use
@@ -665,6 +703,7 @@ guide-name.skills: Skills
 guide-name.bases: Bases
 guide-name.towers: Towers
 guide-name.win: Win and lose
+guide-name.hold-out: Hold out
 guide.land: A unit takes one tile a turn, beside your land. On the way it walks up to 4 tiles through your own.
 guide.ore: Your base gives 1 ore a turn, a drill 2. Everything costs more, the more of it you have.
 guide.units: Rank 1, one line, takes empty land, a rival's too. Rank 2, two lines, takes rank 1, drills and bases. Rank 3 takes towers too, and every unit.
@@ -673,6 +712,7 @@ guide.skills: A planet you win gives a skill for good. In a match you pay ore to
 guide.bases: Rank 2 can take a base. Land that lost its base or was cut off founds a new one where no unit stands. Else all of it is lost, units too.
 guide.towers: A tower guards its tile and your tiles beside it: rank 1 and 2 stay out. A high tower stops all, for 3 energy a turn. With no energy left it stops nobody.
 guide.win: Hold land up to the line, mostly for 3 turns, or leave no rival a base: then win or play on. A rival wins the same way. If nobody can go on, you lose.
+guide.hold-out: Sometimes you only hold out: keep a base until the last turn is over. The bar counts the turns. A mark tells where a rival's unit comes next, if the tile is free.
 
 # WHO SPEAKS, over his words.
 # A name is what the figure looks like, or its role: the everyday word of the language for it.
@@ -692,6 +732,8 @@ who.pilot: Pilot
 who.kettle: Kettle
 # The lantern on top of a lighthouse, and its keeper: he looks like a lantern with six panes. He.
 who.lamp: Lamp
+# The bellows of a forge, and the smith who owns them, in armour that is much too heavy. One figure. He.
+who.bellows: Bellows
 
 # SCREEN READER. Never seen, only heard, for people who play without seeing. Room for as much as is needed.
 # A tile: what stands there, whose it is, what can be done. "unit, rank 1, can move", "base, blue, can be taken".
@@ -732,6 +774,7 @@ said.goal-land: Goal: {own} of {wanted} land, held {held} of {turns} turns
 said.goal-land turns=1: Goal: {own} of {wanted} land
 said.goal-ore: Goal: {wanted} ore more in one turn
 said.goal-energy: Goal: {wanted} energy more in one turn
+said.goal-hold-out: Goal: keep a base for {turns} turns, {left} to go
 said.can-win: You can win
 # A skill that a rival has learnt.
 said.has-it: {side} has it

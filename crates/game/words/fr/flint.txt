@@ -14,6 +14,11 @@ planet.52.start.6.ring: Le territoire de Madame est une longue bande qui t’ent
 planet.52.win.1.lady: C’est toujours là.
 planet.52.win.2.hood: Ça a même poussé.
 planet.52.win.3.lady: Vous aurez de nos nouvelles. D’une très belle écriture.
+planet.52.again.1.lady: Pardon. Encore ceci. On commençait tout juste à ne plus le voir.
+planet.52.hardstart.1.lady: Nous vous avons écrit. D’une très belle écriture. Pas de réponse. Pas un mot.
+planet.52.hardstart.2.ring: C’est normal. Nous non plus, nous n’avons jamais eu un mot en réponse.
+planet.52.hardstart.3.lady: Alors nous allons parler plus clairement. Nous avons appris le Rang 2 pour cela.
+planet.52.visit.1.lady: Vous êtes toujours là.|Regarder ailleurs fatigue.
 
 planet.42: Le jardin
 planet.42.card: Tes colonnes lui font de l’ombre.|Elle arrive de deux côtés.
@@ -28,6 +33,11 @@ planet.42.win.1.lady: Vous avez traversé mon jardin.
 planet.42.win.2.hood: Je suis resté dans l’allée.
 planet.42.win.3.lady: Il n’y a pas d’allée.
 planet.42.win.4.hood: Maintenant, si.
+planet.42.again.1.lady: Vous revoilà dans mon jardin. Il est quatre heures. Évidemment.
+planet.42.hardstart.1.lady: Depuis qu’il y a votre allée, les Jaunes et les Verts ne s’accordent pas sur le côté où mettre le banc.
+planet.42.hardstart.2.lady: Tous ont appris le Rang 2 pour cette querelle. Leur minerai y est passé. Détournez encore les yeux, je vous prie.
+planet.42.hardstart.3.ring: Ils connaissent le Rang 2, mais n’ont aucun minerai. Et cette fois, il nous faut plus de terrain.
+planet.42.visit.1.lady: Mon jardin a une allée.|Nous l’avons redressée.
 
 planet.43: La terrasse
 planet.43.card: D’ici, elle aimait ne rien voir.|Maintenant, elle te voit.
@@ -39,6 +49,11 @@ planet.43.win.1.lady: Dans la lumière du soir, vos colonnes sont presque...
 planet.43.win.1.lady bought=1: Dans la lumière du soir, votre base est presque...
 planet.43.win.2.ring: Presque quoi ?
 planet.43.win.3.lady: Rien. Allez-vous-en.
+planet.43.again.1.lady: Tiens, vous. Pendant un court moment, on n’a plus rien vu d’ici. C’était parfait.
+planet.43.hardstart.1.lady: Il paraît qu’on s’assied ici le soir pour regarder de votre côté. C’est faux.
+planet.43.hardstart.2.lady: Pour le prouver, les Jaunes et les Verts envoient chacun un rang 2. Ce soir, vous ne serez plus là.
+planet.43.hardstart.3.ring: Ils commencent chacun avec un rang 2. Nous, on commence sans. Et cette fois, il nous faut la moitié du terrain.
+planet.43.visit.1.lady: Les chaises sont tournées|vers vous. C’était le vent.
 
 planet.45: La plus belle vue
 planet.45.card: La plus belle vue. Prends-la,|et Madame devra te parler.
@@ -56,3 +71,8 @@ planet.45.win.5.lady bought=1: Regardez. Votre base ne gâche plus la vue. La vu
 planet.45.win.6.hood: Et moi, je me mets où ?
 planet.45.win.7.lady: Derrière la colonne.
 planet.45.win.7.lady bought=1: Derrière la base.
+planet.45.again.1.lady: Vous voilà. Un peu plus à gauche, je vous prie. La dernière fois, c’était parfait.
+planet.45.hardstart.1.lady: Nous avons montré la vue à des invités. Les Bleus. Les Bleus vous trouvent trop à gauche.
+planet.45.hardstart.2.lady: Les Jaunes et les Verts sont chacun d’un autre avis. À présent, tous les trois vous déplacent. C’est un désordre affreux.
+planet.45.hardstart.3.ring: Un troisième rival occupe le milieu. Cette fois, il nous faut plus de terrain, et il faut le tenir pendant 3 tours.
+planet.45.visit.1.lady: On vous montre aux invités.|Ne bougez plus, je vous prie.

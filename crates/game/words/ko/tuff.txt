@@ -13,6 +13,11 @@ planet.31.rival.1.ring: 파랑도 땅을 넓히고 있어요. 14칸 중 9칸을 
 planet.31.warn.1.ring: 파랑이 땅을 거의 다 모았어요. 지금 빼앗아야 해요.
 planet.31.win.1.ring: 첫 별을 되찾았어요. 이제부터 랭크 2를 배울 수 있어요.
 planet.31.win.2.ring: 별은 둘 남았어요. 우리가 간다는 걸 저쪽도 이제 알아요.
+planet.31.again.1.ring: 첫 별에 다시 왔네요. 어디를 눌러야 하는지는 이제 알죠.
+planet.31.hardstart.1.ring: 좋아요, 깨어났네요. 이번엔 저쪽도 깨어 있어요.
+planet.31.hardstart.2.ring: 몇몇이 파란 불빛으로 돌아갔어요. 빨강은 안 어울린대요.
+planet.31.hardstart.3.ring: 파랑은 땅이 더 넓고 유닛도 하나 많아요. 우리는 광석을 더 챙겨 왔어요.
+planet.31.visit.1.ring: 불빛은 다시 다 빨개요.|가끔 하나가 파래요. 버릇이죠.
 
 planet.32: 닫힌 문
 planet.32.card: 파랑의 드릴이 문을 막았다.|얼음 밑엔 패널이 잠들어 있다.
@@ -29,6 +34,10 @@ planet.32.hold.2.ring: {turns}턴만 더 지키면 우리가 이겨요.
 planet.32.founds.1.ring: 저 기지는 아무도 안 지었어요. 기지 없는 땅엔 저절로 생겨요. 우리 땅도요.
 planet.32.win.1.ring: 이 얼음 밑에 패널이 잠들어 있었어요. 하나가 유닛 둘을 먹여 살려요. 챙겨 가죠.
 planet.32.win.2.ring: 파랑 유닛 몇이 우리 쪽으로 넘어왔어요. 이제 지쳤대요.
+planet.32.again.1.ring: 또 그 문이에요. 처음처럼 꼭 닫혀 있어요. 여는 건 여전히 랭크 2예요.
+planet.32.hardstart.1.ring: 넘어온 유닛들이 푹 쉬었어요. 그러고는 우리 드릴을 들고 돌아갔어요.
+planet.32.hardstart.2.ring: 문은 또 닫혔고 광석도 거의 없어요. 그래도 랭크 2는 이미 배워 뒀어요.
+planet.32.visit.1.ring: 넘어온 유닛들이 자고 있어요.|패널이 잠들었던 자리에서요.
 
 planet.33: 저쪽 대장
 planet.33.card: 여기 파랑 대장의 기지가 있다.|뺏거나, 뺏기거나.
@@ -40,3 +49,8 @@ planet.33.poor.1.ring: 전기는 남고 광석은 모자라요. 드릴은 턴마
 planet.33.win.1.ring: 우리 현무암은 다시 하나예요. 드릴은 이제 우리 거예요.
 planet.33.win.2.ring: 저쪽 대장이 일거리를 달라네요. 뾰족바위나 세라고 했어요.
 planet.33.win.3.ring: 메시지가 왔어요. 보낸 쪽 이름은 후드래요. 급하고, 아주 슬픈 일이래요.
+planet.33.again.1.ring: 저쪽 대장이 우리를 보다가 몇까지 셌는지 잊었어요. 그쪽이 책임지래요.
+planet.33.hardstart.1.ring: 저쪽 대장이 뾰족바위 세기를 그만뒀어요. 등만 돌리면 몰래 자란대요.
+planet.33.hardstart.2.ring: 다시 대장을 하겠대요. 저쪽은 랭크 2를 배웠고, 유닛 하나는 벌써 랭크 2예요.
+planet.33.hardstart.3.ring: 이번엔 땅을 충분히 차지하고 3턴 동안 지켜야 해요.
+planet.33.visit.1.ring: 저쪽 대장은 뾰족바위를 세요.|세는 것보다 빨리 자라요.

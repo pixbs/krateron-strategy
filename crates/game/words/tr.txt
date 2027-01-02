@@ -109,6 +109,7 @@ key.motion: Animasyon
 key.speed-1: Hız 1
 key.speed-2: Hız 2
 key.speed-3: Hız 3
+key.follow: Takip
 key.talks-once: Diyaloglar bir kez
 key.talks-every: Diyaloglar her sefer
 key.unhear: Baştan dinle
@@ -278,6 +279,10 @@ goal.you-make-energy: Şimdi {energy} üretiyorsun.
 goal.take-all: Bütün {side} karoları al.
 goal.take-all-others: Rakiplerin bütün karolarını al.
 goal.left: {tiles} karo kaldı.
+goal.hold-out: Bir üssünü {turns} tur ayakta tut.
+goal.turns-left left=0: Dayandın.
+goal.turns-left: {left} tur kaldı.
+wave.text: Sonraki tur buraya gelir. Karo doluysa gelmez.
 
 # The plate at the start of a turn, when rivals took something: "1 birim ve 2 karo. Mavi, 2. rütbe birimle aldı."
 lost.name: Kayıpların
@@ -443,10 +448,10 @@ week.ready: Bugünkü deneme hazır
 week.is-open: Bir deneme sürüyor
 week.best: Bu haftaki rekorun: {score}
 week.last: Geçen haftaki rekorun: {score}
-week.new: Herkese aynı gezegen
+week.new: Gezgin bir gezegen, herkese aynı
 week.a-day: Günde tek deneme. En iyi puan geçerli.
-week.ends days=one: {days} gün sonra bitiyor.
-week.ends: {days} gün sonra bitiyor.
+week.ends days=one: {days} gün sonra gidiyor.
+week.ends: {days} gün sonra gidiyor.
 week.next hours=one: Yeni deneme {hours} saat sonra.
 week.next: Yeni deneme {hours} saat sonra.
 week.open ago=0: Bugünkü denemen hâlâ sürüyor.
@@ -472,6 +477,26 @@ key.store: Mağaza
 store.units: Birimler
 store.buildings: Binalar
 store.planet: Gezegen
+store.colours: Renkler
+colours.ice: Buz
+colours.pearl: Sedef
+colours.moss: Yosun
+colours.lava: Lav
+colours.sand: Kum
+colours.moor: Bataklık
+colours.deep: Safir
+colours.ash: Kül
+colours.ink: Mürekkep
+colours.violet: Menekşe
+colours.rust: Pas
+colours.brass: Pirinç
+colours.copper: Bakır
+colours.rose: Gül
+colours.bone: Kemik
+colours.mint: Nane
+colours.ember: Kor
+colours.garnet: Bordo
+store.unfit: Bu zemine uymuyor
 store.buy: Satın al
 store.use: Kullan
 store.in-use: Kullanımda
@@ -498,6 +523,7 @@ guide-name.skills: Beceriler
 guide-name.bases: Üsler
 guide-name.towers: Kuleler
 guide-name.win: Kazanmak, kaybetmek
+guide-name.hold-out: Dayanmak
 guide.land: Bir birim turda bir karo alır, toprağının hemen yanından. Oraya giderken kendi toprağında 4 karoya kadar yürür.
 guide.ore: Üssün turda 1 cevher verir, matkap 2. Bir şeyden ne kadar çok varsa sonraki o kadar pahalıdır.
 guide.units: 1. rütbe birim, tek çizgi, boş toprağı alır, rakibinkini de. 2. rütbe, iki çizgi, 1. rütbe birimi, matkabı ve üssü alır. 3. rütbe kuleyi de alır, her birimi de.
@@ -506,6 +532,7 @@ guide.skills: Kazandığın gezegenin becerisi hep senindir. Maçta onu cevherle
 guide.bases: 2. rütbe birim üs alabilir. Üssünü yitiren ya da bölünen toprak, birimsiz bir karoda yenisini kurar. Öyle karo yoksa hepsi gider, birimler de.
 guide.towers: Kule kendi karosunu ve yanındaki karolarını korur: 1. ve 2. rütbe giremez. Yüksek kule turda 3 enerjiyle herkesi durdurur. Enerjin biterse kimseyi durduramaz.
 guide.win: Toprağın çizgiye ulaşır ve çoğu zaman 3 tur orada kalırsa ya da rakiplerin üssü kalmazsa kazanırsın. İstersen oynamaya devam et. Rakip bunu yaparsa ya da üssün kalmazsa kaybedersin. Kimse ilerleyemezse kaybedersin.
+guide.hold-out: Bazı gezegenlerde dayanman gerekir: son tur bitene kadar bir üssünü ayakta tut. Gezegenin çevresindeki çubuk geçen turları gösterir. İşaretli karoya sonraki tur bir rakip birim gelir. Karo doluysa gelmez.
 
 # WHO SPEAKS
 who.ring: Çember
@@ -520,6 +547,7 @@ who.knight: Şövalye
 who.pilot: Pilot
 who.kettle: Çaydanlık
 who.lamp: Fener
+who.bellows: Körük
 
 # SCREEN READER
 said.unit: birim, {rank}. rütbe
@@ -554,6 +582,7 @@ said.goal-land: Hedef: {wanted} toprak, sende {own}. {turns} tur, tutulan {held}
 said.goal-land turns=1: Hedef: {wanted} toprak, sende {own}
 said.goal-ore: Hedef: bir turda {wanted} cevher daha
 said.goal-energy: Hedef: bir turda {wanted} enerji daha
+said.goal-hold-out: Hedef: bir üssünü {turns} tur ayakta tut, {left} tur kaldı
 said.can-win: Kazanabilirsin
 said.has-it: {side} biliyor
 said.costs: {ore} cevher
