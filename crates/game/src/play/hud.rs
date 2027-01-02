@@ -10,8 +10,8 @@ use kit::sprite::{Paint, Sheet, Sprite};
 use kit::store::{Stock, store};
 use kit::{Picture, Tone, motion, shape, text};
 use rules::{
-    BARTER, Command, Event, Goal, Level, Purchase, Rank, Refusal, State, Store, TileId, apply, campaign,
-    forecast, learnable,
+    BARTER, Command, Event, Goal, Level, Purchase, Rank, Refusal, Skill, State, Store, TileId, apply,
+    campaign, forecast, learnable,
 };
 
 use super::hand::{Hand, sells};
