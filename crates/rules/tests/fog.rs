@@ -75,7 +75,7 @@ fn seen_before_keeps_what_was_built_and_no_unit() {
     assert!(known(&state, Side::Red).tiles[0].cover == Cover::Base);
 
     let door = neighbours(4, out).iter().copied().find(|&at| far[at] == 1).unwrap();
-    let blue = Unit { side: Side::Blue, rank: Rank::Two, born: 0, acted: false };
+    let blue = Unit { side: Side::Blue, rank: Rank::Two, born: 0, acted: false, ember: false };
     state.tiles[door].unit = Some(blue);
     let state = send(&state, &[Command::End, Command::Move { from: door, to: out }]);
     assert_eq!((sees(&state, 0), sees(&state, out)), (Seen::Before, Seen::Before));

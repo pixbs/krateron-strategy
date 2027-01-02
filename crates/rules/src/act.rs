@@ -3,7 +3,7 @@
 use crate::ask::{enter, order, range, touches};
 use crate::base::{root, settle};
 use crate::fog::{look, stop};
-use crate::skill::{HARVEST, Skill, again, knows, learn};
+use crate::skill::{HARVEST, SALVAGE, Skill, again, barter, knows, learn};
 use crate::state::{Cover, Purchase, Rank, Realm, Side, State, Store, TileId, Unit, realm};
 use crate::turn::end;
 
@@ -31,6 +31,8 @@ pub enum Command {
     Learn(TileId, Skill),
     /// The unit on this tile gets its move back.
     Again(TileId),
+    /// Energy of the base on this tile becomes ore.
+    Barter(TileId),
     End,
 }
 
@@ -185,6 +187,7 @@ pub(crate) fn act(state: &State, command: Command) -> Result<(State, Vec<Event>)
         Command::Move { from, to } => walk(state, from, to),
         Command::Learn(base, skill) => learn(state, base, skill),
         Command::Again(at) => again(state, at),
+        Command::Barter(base) => barter(state, base),
         Command::End => Ok(end(state)),
         Command::Unit(at)
         | Command::Rank(at)
@@ -220,10 +223,11 @@ fn buy(state: &State, realm: &Realm, command: Command, at: TileId) -> Result<(St
     let order = order(state, realm, command, at)?;
     let mut state = state.clone();
     let (side, born) = (state.side, state.turn);
+    let lands = knows(&state, side, Skill::Landing);
     state.stores.entry(order.base).or_default().ore -= order.price;
     let tile = &mut state.tiles[at];
     let mut rise = |rank| {
-        tile.unit = Some(Unit { side, rank, born: tile.unit.map_or(born, |u| u.born), acted: true });
+        tile.unit = tile.unit.map(|unit| Unit { rank, acted: true, ..unit });
         Event::Ranked { at, rank, side }
     };
     let mut events = Vec::new();
@@ -237,8 +241,8 @@ fn buy(state: &State, realm: &Realm, command: Command, at: TileId) -> Result<(St
                 Purchase::Tower => tile.cover = Cover::Tower,
                 Purchase::High => tile.cover = Cover::High,
                 _ => {
-                    let acted = tile.side != Some(side);
-                    tile.unit = Some(Unit { side, rank: Rank::One, born, acted });
+                    let acted = tile.side != Some(side) && !lands;
+                    tile.unit = Some(Unit { side, rank: Rank::One, born, acted, ember: false });
                     arrive(&mut state, at, side, &mut events);
                 }
             }
@@ -297,12 +301,14 @@ fn arrive(state: &mut State, to: TileId, side: Side, events: &mut Vec<Event>) {
     if claims {
         settle(state, to, before, events);
     }
-    // R-SKL-09. Only now it is sure which realm the tile belongs to.
-    if cover == Cover::Spires
-        && knows(state, side, Skill::Harvest)
-        && let Some(base) = realm(state, to).and_then(|realm| realm.base)
-    {
-        state.stores.entry(base).or_default().ore += HARVEST;
-        state.earned[side as usize] += HARVEST;
+    // R-SKL-09, R-SKL-18. Only now it is sure which realm the tile belongs to.
+    let brings = match cover {
+        Cover::Spires if knows(state, side, Skill::Harvest) => HARVEST,
+        _ if claims && built && knows(state, side, Skill::Salvage) => SALVAGE,
+        _ => return,
+    };
+    if let Some(base) = realm(state, to).and_then(|realm| realm.base) {
+        state.stores.entry(base).or_default().ore += brings;
+        state.earned[side as usize] += brings;
     }
 }

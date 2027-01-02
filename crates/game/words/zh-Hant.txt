@@ -154,6 +154,7 @@ anew.then: 一切都會回到第一次打開時的樣子。無法復原。
 anew.sure: 確定嗎？
 language.name: 繁體中文
 language.system: 系統語言
+language.no-net: 沒有連線。語言不變。
 
 # The plate above the keys.
 name.unit: 小隊
@@ -378,7 +379,7 @@ end.score: 分數
 end.coins: {coins}枚金幣
 end.of-all: {now}/{all}
 end.opens: {galaxy}開放了。
-end.open-more: {galaxies}個星系開放了
+end.open-more: {galaxies}個恆星系開放了
 end.open-names: {names}。
 end.more-turns: {turns}回合內贏，分數更高。
 end.more-bases: 不失去基地，分數更高。

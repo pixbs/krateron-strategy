@@ -5,7 +5,7 @@ mod skill;
 mod value;
 
 use rules::{
-    Command, Cover, Logic, Random, Rank, Rival, STEPS, Skill, State, TileId, apply, guard, known, legal,
+    Command, Cover, Logic, Random, Rank, Rival, Skill, State, TileId, apply, guard, known, legal, steps,
 };
 
 use crate::value::{EVEN, closes, value};
@@ -130,10 +130,11 @@ pub fn scores(state: &State, rival: Rival) -> Vec<(Command, i64)> {
 fn around(state: &State, rival: Rival, scores: &[(Command, i64)], moved: bool) -> Option<Command> {
     let fronts = [Rank::One, Rank::Two, Rank::Three].map(|rank| value::front(state, rival.side, rank));
     let cut = |state: &State| value::cut(state, rival.side, rival.hostility);
+    let walk = steps(state, rival.side);
     let steps = |&(command, score): &(Command, i64)| {
         let Command::Move { from, to } = command else { return None };
         let front = &fronts[state.tiles[from].unit?.rank as usize - 1];
-        front.shut[from].filter(|&steps| steps <= STEPS)?;
+        front.shut[from].filter(|&steps| steps <= walk)?;
         if state.tiles[to].side != Some(rival.side) {
             if moved {
                 return None;
@@ -142,7 +143,7 @@ fn around(state: &State, rival: Rival, scores: &[(Command, i64)], moved: bool) -
             return (score + (cut(&next) - cut(state)).max(0) >= 0).then_some((0, command));
         }
         let (now, then) = (front.open[from]?, front.open[to]?);
-        (score >= 0 && now > STEPS && then < now).then_some((then + 1, command))
+        (score >= 0 && now > walk && then < now).then_some((then + 1, command))
     };
     scores.iter().filter_map(steps).min_by_key(|&(steps, _)| steps).map(|(_, command)| command)
 }

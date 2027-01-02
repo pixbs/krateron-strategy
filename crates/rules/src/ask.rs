@@ -2,8 +2,8 @@
 
 use crate::act::{Command, Event, Refusal, apply};
 use crate::board::neighbours;
-use crate::skill::{Skill, energy, exists, knows, lessons};
-use crate::state::{Cover, Purchase, Rank, Realm, STEPS, Side, State, Tile, TileId, Unit, realm, realms};
+use crate::skill::{CALLUP, Skill, barters, energy, exists, knows, lessons, steps};
+use crate::state::{Cover, Purchase, Rank, Realm, Side, State, Tile, TileId, Unit, realm, realms};
 
 /// Every command the side to move may give, in the order the golden logs use.
 pub fn legal(state: &State) -> Vec<Command> {
@@ -29,6 +29,7 @@ pub fn legal(state: &State) -> Vec<Command> {
             let wishes = wishes.into_iter().map(|wish| wish(at));
             list.extend(wishes.filter(|&wish| order(state, realm, wish, at).is_ok()));
             list.extend(lessons(state, at).map(|skill| Command::Learn(at, skill)));
+            list.extend(barters(state, at).is_ok().then_some(Command::Barter(at)));
         }
         let mut pay: Vec<TileId> = own
             .iter()
@@ -57,8 +58,9 @@ pub fn reach(state: &State, from: TileId) -> Vec<TileId> {
     tiles
 }
 
-/// R-UNIT-04 and R-SKL-07, whatever stands there. Water at the shore is in it.
+/// R-UNIT-04, R-SKL-07, R-SKL-11 and R-SKL-12, whatever stands there. Water at the shore is in it.
 pub fn range(state: &State, from: TileId, side: Side) -> Vec<TileId> {
+    let steps = steps(state, side);
     let mut seen = vec![false; state.tiles.len()];
     seen[from] = true;
     let mut found = vec![(from, 0)];
@@ -70,7 +72,7 @@ pub fn range(state: &State, from: TileId, side: Side) -> Vec<TileId> {
         }
         for &near in neighbours(state.n, at) {
             let own = state.tiles[near].side == Some(side);
-            if !seen[near] && (!own || walked < STEPS) {
+            if !seen[near] && (!own || walked < steps) {
                 seen[near] = true;
                 found.push((near, walked + 1));
             }
@@ -85,12 +87,31 @@ pub fn range(state: &State, from: TileId, side: Side) -> Vec<TileId> {
             for &far in neighbours(state.n, water) {
                 if !seen[far] && state.tiles[far].land {
                     seen[far] = true;
-                    found.push((far, STEPS + 1));
+                    found.push((far, steps + 1));
                 }
             }
         }
     }
+    if knows(state, side, Skill::Gate) {
+        for at in gates(state, from, side) {
+            if !std::mem::replace(&mut seen[at], true) {
+                found.push((at, steps + 1));
+            }
+        }
+    }
     found.into_iter().skip(1).map(|(at, _)| at).collect()
+}
+
+/// For a unit beside a tower of its realm: the tiles of the realm beside any of its towers.
+fn gates(state: &State, from: TileId, side: Side) -> Vec<TileId> {
+    let realm = realm(state, from).filter(|realm| realm.side == side);
+    let tiles = realm.map_or(Vec::new(), |realm| realm.tiles);
+    let tower = |at: &TileId| matches!(state.tiles[*at].cover, Cover::Tower | Cover::High);
+    let gate = |at: TileId| neighbours(state.n, at).iter().any(|near| tower(near) && tiles.contains(near));
+    if !gate(from) {
+        return Vec::new();
+    }
+    tiles.iter().copied().filter(|&at| gate(at)).collect()
 }
 
 /// Land beside the realm that is not its side's, over one tile of water too for who knows Crossing: R-UNIT-01, R-SKL-07.
@@ -145,7 +166,7 @@ pub fn lit(state: &State, at: TileId) -> bool {
 }
 
 /// The lowest rank with which a unit of this side enters this tile, None where nobody does.
-/// R-UNIT-05 to R-UNIT-07, R-UNIT-11, R-GRD-01.
+/// R-UNIT-05 to R-UNIT-07, R-UNIT-11, R-GRD-01, R-SKL-13.
 pub fn needs(state: &State, at: TileId, side: Side) -> Option<Rank> {
     let tile = state.tiles[at];
     if shut(tile, side) {
@@ -162,8 +183,8 @@ pub fn needs(state: &State, at: TileId, side: Side) -> Option<Rank> {
     let guards = neighbours(state.n, at).iter().chain([&at]).filter_map(|&near| guard(state, near, owner));
     let past = match guards.max() {
         None => Rank::One,
-        Some(Rank::One) => Rank::Two,
-        Some(Rank::Two) => Rank::Three,
+        Some(Rank::Two) if !knows(state, side, Skill::Ram) => Rank::Three,
+        Some(Rank::One | Rank::Two) => Rank::Two,
         Some(Rank::Three) => return None,
     };
     Some(rival.max(past).max(built(tile.cover)))
@@ -182,12 +203,13 @@ pub fn price(state: &State, what: Purchase, at: TileId) -> Option<i32> {
     realm(state, at).map(|realm| price_in(state, &realm, what))
 }
 
-/// R-BLD-01, R-BLD-02, R-BLD-04, R-BLD-05, R-UNIT-01, R-UNIT-08, R-UNIT-09.
-fn price_in(state: &State, realm: &Realm, what: Purchase) -> i32 {
+/// R-BLD-01, R-BLD-02, R-BLD-04, R-BLD-05, R-UNIT-01, R-UNIT-08, R-UNIT-09, R-SKL-20.
+pub fn price_in(state: &State, realm: &Realm, what: Purchase) -> i32 {
     let tiles = || realm.tiles.iter().map(|&t| state.tiles[t]);
     let covers = |cover| tiles().filter(|t| t.cover == cover).count() as i32;
     let units = |rank| tiles().filter_map(|t| t.unit).filter(|u| u.rank >= rank).count() as i32;
     match what {
+        Purchase::Unit if knows(state, realm.side, Skill::Callup) => CALLUP.min(1 + units(Rank::One)),
         Purchase::Unit => 1 + units(Rank::One),
         Purchase::Rank2 => 1 + units(Rank::Two),
         Purchase::Rank3 => 2 + 2 * units(Rank::Three),
@@ -226,11 +248,17 @@ pub(crate) fn order(state: &State, realm: &Realm, command: Command, at: TileId) 
         Command::Unit(_) if shut(tile, realm.side) => return Err(Refusal::NoRoom),
         Command::Unit(_) => Purchase::Unit,
         Command::Beyond { .. } => {
-            let new = Unit { side: realm.side, rank: Rank::One, born: state.turn, acted: false };
+            let new =
+                Unit { side: realm.side, rank: Rank::One, born: state.turn, acted: false, ember: false };
             enter(state, new, at)?;
             Purchase::Unit
         }
-        Command::Rank(_) | Command::Move { .. } | Command::Learn(..) | Command::Again(_) | Command::End => {
+        Command::Rank(_)
+        | Command::Move { .. }
+        | Command::Learn(..)
+        | Command::Again(_)
+        | Command::Barter(_)
+        | Command::End => {
             let unit = tile.unit.filter(|u| u.side == state.side).ok_or(Refusal::NoUnit)?;
             match unit.rank {
                 _ if unit.acted => return Err(Refusal::AlreadyActed),

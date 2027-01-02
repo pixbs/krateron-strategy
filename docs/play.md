@@ -278,13 +278,15 @@ Shown when a planet is won: [phone](interface/win-phone.png), [desktop](interfac
 
 ## A level as text
 
-`crates/rules/levels/map.txt` holds the galaxies, `crates/rules/levels/<galaxy>.txt` the levels of one, in the order of the map. The last one is the final planet. No words stand there: names, cards and all that is said are in `crates/game/words/en/<galaxy>.txt`, by the number of the planet, the moment, the place in the talk and who speaks. `bought=1` behind that name: these words take the place of the line below when the player's buildings were bought, whatever they are, `docs/systems/flint.md`.
+What the player calls a galaxy is a `cloud` in the files and in the code, and what is a `galaxy` there he calls a solar system.
 
-A new galaxy brings files of its own and one line, so many can be made side by side:
+`crates/rules/levels/map.txt` holds both, `crates/rules/levels/<galaxy>.txt` the levels of one solar system, in the order of the map. The last one is the final planet. No words stand there: names, cards and all that is said are in `crates/game/words/en/<galaxy>.txt`, by the number of the planet, the moment, the place in the talk and who speaks. `bought=1` behind that name: these words take the place of the line below when the player's buildings were bought, whatever they are, `docs/systems/flint.md`.
+
+A new solar system brings files of its own and one line, so many can be made side by side:
 
 | What | Where |
 |---|---|
-| its line | `crates/rules/levels/map.txt`, a blank line before and behind it |
+| its line | `crates/rules/levels/map.txt`, below its cloud |
 | its planets | `crates/rules/levels/marble.txt` |
 | its words in all languages | `crates/game/words/<language>/marble.txt` |
 | its characters | `crates/kit/sprites/letters-{ja,ko,zh-Hans,zh-Hant}/marble.txt`, made by `art/source/letters/characters.py` |
@@ -294,7 +296,8 @@ All lines of 1.1 stay, these are new:
 
 | Line | Means |
 |---|---|
-| `galaxy flint after obsidian` | in `map.txt`: file, the galaxy that must be won. `after 2 of galena amber flint`: any two of them |
+| `cloud lost after 4 of home` | in `map.txt`: a galaxy of the player, and how many solar systems of an earlier one open it. Its own stand below it, six at most |
+| `galaxy flint after obsidian` | below it: file, the galaxy that must be won. `after 2 of galena amber flint`: any two of them. No `after`: it opens with its cloud |
 | `after 42 43` | in a level: the planets of its galaxy that must be won first. Without it the planet opens with the galaxy |
 | `star hole 16` | at the top of a galaxy's file: what burns in its middle, `sun`, `two` or `hole`, and its radius where there is room. No line: `sun 17` |
 | `checked` | at the top of a galaxy's file: its planets are finished, the bots test them in `cargo x check` |
@@ -304,6 +307,7 @@ All lines of 1.1 stay, these are new:
 | `coins 1` | for the win. Hard is always 1 more |
 | `was 4` | a level of 1.1. Who has won it has won this planet. The list stands under "The planets" |
 | `race yellow saucer` | how the base, the drills, the panels and the units of a side look: `shell`, `saucer`, `keep`, `fortress`, `tether`. No line: `basalt`. Rules, prices and rivals are the same for all |
+| `ground moss`, `colours sand` | what the planet is made of, and its colours: `ice`, `pearl`, `moss`, `lava`, `sand`, `moor` for both. Each line may stand alone. What is not said is that of the home of the first rival who is not basalt. Pairs on which words or sides are hard to see are refused: `UNREAD` in `crates/planet/src/home.rs`. To see them: `cargo x look colours-sand`, and in the scene `colours` a tap goes on to the next |
 | `fog` | it lies in fog: `docs/rules.md`, "Fog". `fog dark`, `fog dust`, `fog mist`, `fog cloud`: how that looks. Without the word the ground decides |
 | `hard <line>` | played hard, this line takes the place of the line that starts with the same word, for `stock`, `rival`, `learnt` and `skills` with the same side too |
 | `skills blue rank2 rank3` | what one side can learn. Red's list in the file is the least the planet needs, and what red has `learnt` must stand in it. In the game all that was found takes its place |
@@ -345,6 +349,7 @@ Seven songs, one at a time, without an end: `crates/game/src/music.rs`. The game
 - The game speaks the language of the system. The first start leads straight into a match, so the settings with the key Language open from the pause of a match too, and the pause opens while somebody speaks. From any match it is Pause, Settings, Language, never farther.
 - Behind it: all languages, each by its own name in its own letters. Who opened a wrong one finds the way back. First stands that of the system.
 - A tap changes it at once, on this screen too. Back leads to the settings, from there to the pause, and the match goes on as it was.
+- On the web another language is loaded at the tap. Without a net the list says so, and the old one stays.
 - No talk is lost: what is said right then begins again in the new language. So does what was heard or skipped, until a command is given.
 
 ## A new start

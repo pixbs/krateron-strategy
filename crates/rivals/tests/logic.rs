@@ -129,7 +129,7 @@ fn a_rival_in_fog_does_the_same_whatever_it_cannot_see() {
             let mut other = state.clone();
             other.random = Random(99);
             for (at, tile) in other.tiles.iter_mut().enumerate().filter(|(at, _)| sees[*at] != Seen::Now) {
-                let unit = Unit { side: Side::Red, rank: Rank::Three, born: 0, acted: false };
+                let unit = Unit { side: Side::Red, rank: Rank::Three, born: 0, acted: false, ember: false };
                 let (land, unit) = (at % 3 > 0, (at % 7 == 1).then_some(unit));
                 *tile =
                     Tile { land, side: unit.map(|_| Side::Red), cover: Cover::Empty, base_born: None, unit };

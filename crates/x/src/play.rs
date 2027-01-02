@@ -248,6 +248,7 @@ fn middle(turns: &[u32]) -> Option<u32> {
 
 /// A galaxy, a planet by name or number, or nothing: all galaxies that are finished. `free` in place of it:
 /// planets of free play. `fog`: the same planets in fog and without. `weeks`: the planet of each week. `skills`: all of them, on a planet of its own for each match. `towers`: what they bring red.
+/// `each`: what each of the new skills brings, or the one that is named behind the number.
 pub fn run(words: &[&str]) -> Outcome {
     let number = |word: Option<&&str>| {
         word.map(|word| word.parse::<u32>().ok().filter(|&n| n > 0).ok_or(format!("`{word}` is no number")))
@@ -273,6 +274,11 @@ pub fn run(words: &[&str]) -> Outcome {
         "weeks" => play_weeks(games.unwrap_or(WEEK)),
         "towers" => {
             play_towers(games.unwrap_or(FREE));
+            Ok(())
+        }
+        "each" => {
+            let named = rest.get(1).map(|word| word.parse::<Skill>()).transpose()?;
+            play_each(games.unwrap_or(FREE), named);
             Ok(())
         }
         _ => {
@@ -631,8 +637,9 @@ fn print_skills(skills: &[Skill], sides: &[Side], games: u32, level: impl Fn(u32
 
 struct Duel {
     winner: Option<Side>,
-    /// By side, in the order they were learnt.
+    /// By side, in the order they were learnt, and the turns.
     learnt: [Vec<Skill>; 4],
+    when: [Vec<u32>; 4],
     turns: u32,
     /// Ore by side: all that came into its stores.
     earned: [i32; 4],
@@ -640,11 +647,26 @@ struct Duel {
     slowest: Option<(Duration, State, Rival)>,
 }
 
+impl Duel {
+    /// The turn in which this side learnt the skill.
+    fn turn_of(&self, side: Side, skill: Skill) -> Option<u32> {
+        let at = self.learnt[side as usize].iter().position(|learnt| *learnt == skill)?;
+        Some(self.when[side as usize][at] + 1)
+    }
+}
+
 /// A match of greedy sides. One that may not learn plays as if there were no skills: units of rank 1.
 fn duel(level: &Level, game: u32, may_learn: impl Fn(Side) -> bool) -> Duel {
     let seed = seed(level.id, game);
     let mut state = start(level, seed as i32);
-    let mut duel = Duel { winner: None, learnt: Default::default(), turns: 0, earned: [0; 4], slowest: None };
+    let mut duel = Duel {
+        winner: None,
+        learnt: Default::default(),
+        when: Default::default(),
+        turns: 0,
+        earned: [0; 4],
+        slowest: None,
+    };
     let ore = |state: &State, side: Side| {
         let own = state.stores.iter().filter(|(at, _)| state.tiles[**at].side == Some(side));
         own.map(|(_, store)| store.ore).sum::<i32>()
@@ -666,6 +688,7 @@ fn duel(level: &Level, game: u32, may_learn: impl Fn(Side) -> bool) -> Duel {
             }
             if let Command::Learn(_, skill) = command {
                 duel.learnt[side as usize].push(skill);
+                duel.when[side as usize].push(state.turn);
             }
             let next = apply(&state, command).expect("the command is legal").0;
             duel.earned[side as usize] += (ore(&next, side) - ore(&state, side)).max(0);
@@ -760,6 +783,59 @@ fn play_towers(planets: u32) {
             greedy.iter().filter(|played| open(played)).count(),
             greedy.iter().filter(|played| played.high > 0).count(),
         );
+    }
+}
+
+/// A greedy side that can learn a skill more against two that cannot: `docs/more.md`, "The new ten". All have the first
+/// ten and the skills before it in its chain. Each planet is played twice, the second time nobody can learn it: where the
+/// side did not learn it both are one match.
+fn play_each(planets: u32, named: Option<Skill>) {
+    println!(
+        "skill     size  learnt, in turn  won with, without  only with, only without  open with, without  turns"
+    );
+    for skill in Skill::ALL
+        .into_iter()
+        .filter(|skill| named.map_or(!Skill::FIRST.contains(skill), |one| one == *skill))
+    {
+        let (chain, place) = skill.place();
+        let before = [&Skill::FIRST[..], &Skill::CHAINS[chain][..place]].concat();
+        let list =
+            |all: &[Skill]| Skill::ALL.into_iter().filter(|skill| all.contains(skill)).collect::<Vec<_>>();
+        let (without, with) = (list(&before), list(&[&before[..], &[skill]].concat()));
+        for size in Free::digits(&[]) {
+            let pairs = shared(planets, None, |planet| {
+                let mut level = Free { size, rivals: 2, sharp: 3, planet }.level();
+                let own = level.first.sides[planet as usize % level.first.sides.len()];
+                level.first.skills = without.clone();
+                let plain = duel(&level, planet, |_| true);
+                level.first.own_skills[own as usize] = Some(with.clone());
+                (own, duel(&level, planet, |_| true), plain)
+            });
+            let count = |fits: &dyn Fn(Side, &Duel, &Duel) -> bool| {
+                let fitting = pairs.iter().filter(|(own, with, without)| fits(*own, with, without));
+                fitting.count() * 100 / pairs.len()
+            };
+            let won = |own: Side, duel: &Duel| duel.winner == Some(own);
+            let mut turns: Vec<u32> =
+                pairs.iter().filter_map(|(_, with, _)| with.winner.map(|_| with.turns)).collect();
+            turns.sort_unstable();
+            let mut learnt: Vec<u32> =
+                pairs.iter().filter_map(|(own, with, _)| with.turn_of(*own, skill)).collect();
+            learnt.sort_unstable();
+            println!(
+                "{:<9} {size:>4}  {:>4} %, {:>7}  {:>6} %, {:>5} %  {:>7} %, {:>10} %  {:>7} %, {:>5} %  {:>5}",
+                skill.to_string(),
+                learnt.len() * 100 / pairs.len(),
+                middle(&learnt).unwrap_or(0),
+                count(&|own, with, _| won(own, with)),
+                count(&|own, _, without| won(own, without)),
+                count(&|own, with, without| won(own, with) && !won(own, without)),
+                count(&|own, with, without| won(own, without) && !won(own, with)),
+                count(&|_, with, _| with.winner.is_none()),
+                count(&|_, _, without| without.winner.is_none()),
+                middle(&turns).unwrap_or(0),
+            );
+        }
     }
 }
 
