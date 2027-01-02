@@ -160,7 +160,7 @@ fn a_sign_stands_above_the_line_of_the_tether() {
     let (lon, lat) = (f64::from(up.x.atan2(up.z)).to_degrees(), f64::from(up.y.asin()).to_degrees());
     for lower in [0., 25., 45.] {
         let frame = Frame { width: 195, height: 422, above: 60., below: 60., point: 2. };
-        globe.paint(View { lon, lat: lat - lower, zoom: 1. }, frame, 0., false, true);
+        globe.paint(View { lon, lat: lat - lower, zoom: 1., roll: 0. }, frame, 0., false, true);
         let ([_, sign], [_, crown]) = (globe.top(80).unwrap(), globe.at(80, 22.).unwrap());
         assert!(sign < crown, "{lower} degrees further down: {sign}, {crown}");
     }

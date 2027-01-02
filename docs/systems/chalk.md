@@ -99,11 +99,11 @@ Card: A line cuts the planet in two. / One tile lies on the line.
 | start | Level, calm | That is one way to look at it. |
 | claim | Ring, calm | No tile here is free. Who holds more than half for 3 turns wins. One tile more than he has would do. |
 | midway | Level, calm | You have more than I have. That is not level. I take one back. |
-| midway | Ring, angry | He evened it. Be two tiles ahead. Then he can take one. |
+| midway | Ring, thinking | He evened it. Be two tiles ahead. Then he can take one. |
 | win | Level, low | You have more. I have less. Nothing here is level. |
 | win | Ring, calm | It never was. On the last planet I will count with you. |
 | win | Level, surprised | You would? |
-| win | Hood, low | Now there are two of them. |
+| win | Hood, low | I can count too. Nobody asks. |
 | again | Level, calm | Good day. The line is where it was. I drew it again, to be sure. |
 | hardstart | Level, calm | I have drawn the line again. Straighter. It runs a little nearer to your base now. |
 | hardstart | Ring, low | He starts with five tiles more than we have. And he evens it twice. |

@@ -12,9 +12,10 @@ use rules::{Command, FREE, Free, GIFTS, Galaxy, Level, Skill, State, galaxies, p
 use crate::achievements::Feats;
 use crate::free::scenery;
 use crate::languages;
-use crate::match_::{Match, PLAYER, Scenery, Terms, find, played};
+use crate::match_::{Match, PLAYER, Scenery, Seat, Terms, find, played};
 use crate::play::lesson;
 use crate::score::{Offer, Score, Skin, WARES, Ware};
+use crate::test::Tested;
 use crate::week;
 
 pub struct Save {
@@ -69,6 +70,8 @@ pub struct Save {
     /// Seconds played.
     pub played: f64,
     pub later: Later,
+    /// Not in the text: the save of the test menu is never kept.
+    pub tested: Tested,
 }
 
 /// What a later version wrote and this one does not know. A device that is behind takes nothing away from the others.
@@ -154,6 +157,7 @@ impl Default for Save {
             outside: false,
             played: 0.,
             later: Later::default(),
+            tested: Tested::default(),
         }
     }
 }
@@ -504,6 +508,9 @@ impl Save {
 
     /// The skills among it, in the order of the tree.
     pub fn found(&self) -> Vec<Skill> {
+        if let Some(skills) = &self.tested.skills {
+            return skills.clone();
+        }
         let given = self.given().into_iter().filter_map(|word| word.parse().ok());
         given.chain(self.kept.iter().copied()).collect::<BTreeSet<Skill>>().into_iter().collect()
     }
@@ -602,11 +609,24 @@ fn terms(head: &str) -> Option<(u32, Terms)> {
     let mut words = head.split(' ');
     let id = words.next()?.parse().ok()?;
     let mut terms = Terms::default();
-    let Scenery { looks, home } = &mut terms.scenery;
+    let Scenery { looks, home, north } = &mut terms.scenery;
     while let Some(word) = words.next() {
         match word {
             "hard" => terms.hard = true,
             "easier" => terms.easier = true,
+            "seats" => {
+                let seat = |word: &str| match word {
+                    "nobody" => Some(Seat::Nobody),
+                    "person" => Some(Seat::Person),
+                    _ => word.parse().ok().filter(|sharp| (1..=3).contains(sharp)).map(Seat::Rival),
+                };
+                let seats: Vec<Seat> = words.next()?.split('/').map(seat).collect::<Option<_>>()?;
+                let taken = seats.iter().filter(|seat| **seat != Seat::Nobody).count();
+                if taken != Free::of(id)?.rivals as usize {
+                    return None;
+                }
+                terms.seats = Some(seats.try_into().ok()?);
+            }
             // before buildings and units could differ: the planet was that of the first rival
             "races" => {
                 for look in &mut *looks {
@@ -624,6 +644,7 @@ fn terms(head: &str) -> Option<(u32, Terms)> {
                 }
             }
             "planet" => *home = Home::named(words.next()?).unwrap_or_default(),
+            "north" => *north = true,
             "found" => terms.found = Some(words.by_ref().map(str::parse).collect::<Result<_, _>>().ok()?),
             _ => return None,
         }
@@ -772,13 +793,22 @@ fn write_list(
 }
 
 fn write_match(f: &mut fmt::Formatter, key: &str, game: &Match) -> fmt::Result {
-    let Terms { hard, easier, found, scenery } = game.terms();
+    let Terms { seats, hard, easier, found, scenery } = game.terms();
     write!(f, "{key} {}", game.level())?;
     write!(f, "{}{}", if *hard { " hard" } else { "" }, if *easier { " easier" } else { "" })?;
+    if let Some(seats) = seats {
+        let seat = |seat| match seat {
+            Seat::Nobody => "nobody".into(),
+            Seat::Person => "person".into(),
+            Seat::Rival(sharp) => sharp.to_string(),
+        };
+        write!(f, " seats {}", seats.map(seat).join("/"))?;
+    }
     // Without it all are basalt on ice, as in a save from before there were races.
     if *scenery != Scenery::default() {
         let look = |Look { buildings, units }| format!(" {}/{}", buildings.name(), units.name());
         write!(f, " looks{} planet {}", scenery.looks.map(look).concat(), scenery.home.name())?;
+        write!(f, "{}", if scenery.north { " north" } else { "" })?;
     }
     if let Some(found) = found {
         write!(f, " found{}", found.iter().map(|skill| format!(" {skill}")).collect::<String>())?;
@@ -905,17 +935,18 @@ mod tests {
         let [red, yellow, green, blue] =
             [Race::Basalt, Race::Tether, Race::Shell, Race::Keep].map(Look::from);
         let looks = [red, yellow, green, blue];
-        let old = Scenery { looks, home: Home::MOOR };
+        let old = Scenery { looks, home: Home::MOOR, north: false };
         assert_eq!(
             kept(" races basalt tether shell keep"),
             old,
             "from before buildings and units could differ"
         );
         let red = Look { buildings: Race::Saucer, units: Dress::Keep };
-        let mixed = Scenery { looks: [red, yellow, green, blue], home: Home::SAND };
+        let mixed = Scenery { looks: [red, yellow, green, blue], home: Home::SAND, north: false };
         let text = " looks saucer/keep tether/tether shell/shell keep/keep planet sand";
-        let other = Scenery { home: Home { colours: Colours::Moss, ..Home::SAND }, ..mixed };
-        for (text, scenery) in [(text.into(), mixed), (format!("{text}/moss"), other)] {
+        let moss = Home { colours: Colours::Moss, ..Home::SAND };
+        let other = Scenery { home: moss, north: true, ..mixed };
+        for (text, scenery) in [(text.into(), mixed), (format!("{text}/moss north"), other)] {
             assert_eq!(kept(&text), scenery);
             let game = Match::with(&level, Terms { scenery, ..Terms::default() });
             let save = Save { playing: Some(game), ..Save::default() }.to_string();
@@ -1049,7 +1080,7 @@ mod tests {
         let head =
             "match 34 hard looks moon/keep keep/moon basalt/basalt basalt/basalt planet cheese found rank2";
         let game = Save::read(&format!("rules 11\n{head}\nend\n.\n"), &[]).playing.unwrap();
-        let Scenery { looks: [red, yellow, ..], home } = game.scenery();
+        let Scenery { looks: [red, yellow, ..], home, .. } = game.scenery();
         assert_eq!(red, Look { buildings: Race::Basalt, units: Dress::Keep });
         assert_eq!(yellow, Look { buildings: Race::Keep, units: Dress::Basalt });
         assert_eq!((home, game.kept().len()), (Home::ICE, 1));

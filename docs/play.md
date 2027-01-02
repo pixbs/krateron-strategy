@@ -81,7 +81,7 @@ One camera for every planet. Fixed by pictures, not by numbers.
 | | |
 |---|---|
 | The middle | The middle of the whole ball lies in the middle of what the interface leaves free. Coming nearer, the picture goes to a spot 30° above it, and from Near on it stays there: there all that stands is upright. What is chosen and what a rival does come to this spot |
-| Height | Straight above the middle of the ball, from far to near. Nearer only makes the planet larger, nothing tilts. What a finger or the wheel holds stays under it |
+| Height | Straight above the middle of the ball, from far to near. Nearer only makes the planet larger, nothing tilts. What a finger or the wheel holds stays under it. The planet is a ball in the hand: it turns in every direction, over the poles too, without a stop, and nothing pulls it back |
 | Whole | The ball and what stands on it fill 92 % of the free width or height, whichever is less |
 | Near | 3 pixels of the picture to a unit of ground. A tile is about 62 wide: 93 CSS pixels on a phone, 186 on a desktop. At least 1.5 times nearer than the whole planet |
 | The nearest | 9 pixels to a unit, three times nearer than Near. |
@@ -91,12 +91,14 @@ Until 2026-12-27 a match was played at Near from 62° above the ground. The appr
 
 | Moment | The camera |
 |---|---|
-| A match opens | On the whole planet, and it stays there. It is turned to the own base and units: 30° from the middle at most, or as near as every rival's base stays within 68° |
+| A match opens | On the whole planet, and it stays there. It is turned to the own base and units: 30° from the middle at most, or as near as every rival's base stays within 68°. A level with the line `north` opens with north up instead |
 | The own turn | Still. It moves for a drag, for a chosen thing that is out of sight, for the ring as below, and for the count on End. Then only as far as it must, and as near as before. On the whole planet a tap on a tile under 44 points comes nearer first, once, and not if what is chosen can go there |
 | The rival's turn | As near as the player was. It turns to this move and to the next one, if both fit in one picture. What this move takes is never at the rim: its tile is at least half as wide as from right above. It goes out only for a move that does not fit, and comes no nearer until the side is done |
 | The ring names a place | Goes there, so that it lies beside the ring, and back when all is said |
 | Two fingers, the wheel | Free between the whole planet and the nearest |
-| Key M | The whole planet, and back |
+| All gestures of a phone, on every planet | A drag turns it, and it swings on. Two fingers pinch and twist. A double tap comes twice as near to that spot, and with a slide after the second tap as near or far as one wants, down is nearer. A tap of two fingers goes out. The first tap of a double tap does what a tap does, at once, the second one is none |
+| The map, the weekly planet, a win, a loss | The same hand: drag, swing, two fingers, wheel, arrows. The planet turns by itself only until the first touch. Nearer, the words around it make room for it. The wheel never leaves a planet: the way to its sun is Back |
+| Key M | The whole planet as it opens: the own base, north up. Again: back to where it was |
 
 - Near, white tiles have no border between them. Small ticks at their corners show where one ends.
 - A picture must not take longer than in 1.1: `cargo run --release -p planet --example times`. On this camera (as of 2026-12-27, one Mac): size 4 3.0 ms, size 6 4.0 ms, as before.
@@ -306,8 +308,9 @@ All lines of 1.1 stay, these are new:
 | `par 13` | the good number of turns, `hard par 15` where hard has another |
 | `coins 1` | for the win. Hard is always 1 more |
 | `was 4` | a level of 1.1. Who has won it has won this planet. The list stands under "The planets" |
-| `race yellow saucer` | how the base, the drills, the panels and the units of a side look: `shell`, `saucer`, `keep`, `fortress`, `tether`. No line: `basalt`. Rules, prices and rivals are the same for all |
+| `race yellow saucer` | how the base, the drills, the panels and the units of a side look: `shell`, `saucer`, `keep`, `fortress`, `tether`. No line: `basalt`. `race yellow saucer keep`: the buildings of the first, the units of the second. Rules, prices and rivals are the same for all |
 | `ground moss`, `colours sand` | what the planet is made of, and its colours: `ice`, `pearl`, `moss`, `lava`, `sand`, `moor` for both. Each line may stand alone. What is not said is that of the home of the first rival who is not basalt. Pairs on which words or sides are hard to see are refused: `UNREAD` in `crates/planet/src/home.rs`. To see them: `cargo x look colours-sand`, and in the scene `colours` a tap goes on to the next |
+| `north` | it opens with north up and its land in the middle, whoever plays where, so planets with the same land look the same. No line: the player's base lies low |
 | `hard <line>` | played hard, this line takes the place of the line that starts with the same word, for `stock`, `rival`, `learnt` and `skills` with the same side too |
 | `skills blue rank2 rank3` | what one side can learn. Red's list in the file is the least the planet needs, and what red has `learnt` must stand in it. In the game all that was found takes its place |
 
@@ -319,7 +322,7 @@ All lines of 1.1 stay, these are new:
 A race is how the base, the drills, the panels, the towers and the units of a side look. Nothing else: rules, prices, what a unit can do and what a rival does are the same for all.
 
 - Red is basalt until he buys another look. His units and his buildings are chosen apart. A new match shows what is chosen, and so does the near planet on the map. A match that runs keeps its look.
-- A planet's file gives the rivals theirs, free play by its number.
+- A planet's file gives the rivals theirs, units and buildings apart where it says two, free play by its number.
 - The side is told by its colour and the cuts of its border, never by its race. Two sides may have the same one.
 - What is taken gets the look of its new side at once, on the same place. A unit keeps its clothes on any land.
 - The store shows a drill and panels as basalt has them.
@@ -340,7 +343,7 @@ Seven songs, one at a time, without an end: `crates/game/src/music.rs`. The game
 | Against the white shell | Even |
 | Against the desert fortress | Welcome |
 
-- The race of the first rival counts, in free play too. The song stays in the pause, at the end, and in the guide and the settings opened from the match.
+- The units of the first rival count, in free play too. The song stays in the pause, at the end, and in the guide and the settings opened from the match.
 - Music and sound have a key each in the settings: one off leaves the other. Off: nothing of the music is loaded. A save from before the key has the music as its sound.
 
 ## The language
@@ -385,6 +388,25 @@ A player with two devices has two saves. The game makes one of them that has the
 - On the map the plate of the galaxies says once that planets came. In First steps on a new device Ring says it at the start of an own turn, and leads to the map. In any other match nothing is seen.
 - For the shell, in this order: `Game::join` with what lies outside, `Game::progress`, which has something only if that lacks something, then `Game::written` once it lies there.
 
+## The test menu
+
+Nobody can try all planets one after the other. So a game from TestFlight has one key more in both pauses, Test: `crates/game/src/test.rs`. **There is one build.** The same file goes to TestFlight and to the App Store, and the app asks the store where it came from: `shell/ios/Krateron/Tester.swift`. Only a verified `sandbox` calls `Game::tester`. Android, the web and the app from GitHub have no such answer and no menu.
+
+| Key | Does |
+|---|---|
+| Planets | a solar system, a planet: wins all up to this one. One that is won: closes it and all behind it |
+| Talks | a solar system, a planet, a moment: its match begins with this talk |
+| Win, Lose | ends the match that runs, or the one that was left |
+| 50 ore, 50 energy | for each own realm |
+| All skills, No skills | what can be learnt, in this match and in the next ones |
+| All coins, No coins | as many as there can be, or 0 |
+| Speed | the scene `speed`: `docs/engine.md` |
+| My own save | back to the player's own, as it was |
+
+- **It has a save of its own.** The first tap that changes something puts the player's aside. From then on nothing is kept, achieved, ranked, sent or joined: no Game Center, no iCloud, and the key in the pause is called Test save. What comes from outside meanwhile is for the player's own and waits.
+- It lasts until My own save, or until the app ends: then the player's own is there again.
+- Without a tester no key, no scene and no control leads there. `cargo x look test` shows it on a computer.
+
 ## The guide
 
 In the pause, and from the map. One page for each thing: a small real scene that moves, a name, two or three lines. Picture: [phone](interface/guide-phone.png), [desktop](interface/guide-desktop.png). A page is there from the moment its thing was met. Behind them stands one for each skill that was found: its scene, its name and the line of the planet that gives it.
@@ -428,6 +450,19 @@ A planet from a number, `crates/rules/src/make.rs`. Size, rivals and how sharp t
 **In bold: 3 turns over the limit of 45.**
 
 - With two sides whoever begins wins more. 1 ore more for the other turns it around, 38 to 49 % on size 5: so all start the same.
+
+### Several people
+
+Up to four people play on one device, with and without rivals between them. `crates/game/src/play/people.rs`, scenes `people`, `people-next`, `people-won`.
+
+- Red has three places against it, of yellow, green and blue. At each sits a rival as sharp as chosen, each for itself, a person, or nobody: `Seat`. As many as the number of the planet says; who sits where changes only the names of the sides, never the land.
+- **Nothing stands between two turns**: no question, no tap. The turn of the next person begins at once, the land of that side comes into the middle of what the plate leaves of the planet, and the plate says `Green's turn`, below it what the plate would say anyway: what was lost, who wins soon, in the first round the goal. It stays until the first tap. For 0.6 seconds End turn does nothing: a second tap is still one of the person before.
+- Each person sees the game as one alone does: the own side first in the bar, the own skills, the own stores. Each side keeps its name and its colour. In the code whoever has the turn is red: R-TURN-05, `Match::pass`, and `called` and `colour` know name and colour.
+- What was lost since the own turn is told to the one who lost it.
+- No lessons: nobody knows who has done them already.
+- The end is one receipt for all. Nothing of it is kept or sent: no score, no achievement. Again starts the same land with the same seats.
+- The match is kept with its seats and opens at the turn it was in, at the land of whose turn it is.
+- A person without a base has no more turns. Once no person has one, the match is over.
 
 ## The weekly planet
 
