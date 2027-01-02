@@ -443,6 +443,7 @@ A player with two devices has two saves. The game makes one of them that has the
 | Best score of a planet, normal and hard, best of a week | the higher one |
 | A planet as it was won | the one with the better score, else with fewer turns |
 | Heard, found, opened, achieved, the days of the weekly planet | both together |
+| Favours | the one that is farther: asked, done, thanked. What is done on one is done |
 | Bought | both together, each at the lower price. Were the same coins spent twice, both things stay, 0 coins are left, and new coins first pay what is missing |
 | `count` | the higher number, not the sum: joined twice it is the same |
 | `played`, the seconds | the higher number. They alone are no reason to write |
@@ -534,6 +535,38 @@ Up to four people play on one device, with and without rivals between them. `cra
 - The end is one receipt for all. Nothing of it is kept or sent: no score, no achievement. Again starts the same land with the same seats.
 - The match is kept with its seats and opens at the turn it was in, at the land of whose turn it is.
 - A person without a base has no more turns. Once no person has one, the match is over.
+
+## Favours
+
+Small things to do on the way, each asked by a figure the player has met. `crates/game/favours.txt` has the list, `crates/game/src/favours.rs` the rest. No clock, no day, no row of days, and nothing is lost by waiting.
+
+- **Three stand open at a time.** Who asks has spoken on a planet that is won. So the first one comes with The other leader, all three with The meeting, and a figure of a later galaxy asks as soon as its planets are there: nothing has to be added for it. Some wait for what they need: a tower, free play, three rivals.
+- **One line in the voice of the figure**, and it alone tells what to do: `Win without a tower. I want to see if it can be done.` What says win counts at the win. All else counts once the turn in which it was done is over, and a loss takes nothing away.
+- All of it in one match: on any planet, on a second visit, in free play, on the weekly planet. Not where several people play: nobody knows whose deed it is.
+- **Done**: the receipt says it, a coin is paid. The figure says thanks in one line, then the next one takes its place.
+- **Another**: this one goes, another one comes. It comes again when all others were asked. The key is there only if there is another one.
+- What was asked stays, whoever is met meanwhile. Two that follow each other in the list are played in another way.
+- Nothing that fills a number, nothing that takes more than one match, nothing that is done by the way in most matches.
+- A new one: a line in `favours.txt`, its two lines of words in all languages, a case in `each_has_been_done_once`.
+
+| Who | Asks for |
+|---|---|
+| Ring | a unit cut off by one move. Never more than two units |
+| Hood | a base before any unit. A lost base and still a win. No tower |
+| Machine | four drills. One unit that takes three. Two turns more after the goal |
+| Officer | two bases |
+| Lady | no spires on the own land |
+| Commander | an attack by the third turn. Three units or buildings in one turn |
+| Lamp | a unit of rank 3. A high tower |
+| Siren | a unit that never leaves its tile. All spires stay |
+| Pilot | a second base over water. Three quarters of the land |
+| Knight | the land of one of two rivals is never entered. Nor are panels and drills |
+| Kettle | six units, all fed. A win against three rivals |
+| Level | as many panels as drills. Exactly the tiles the goal asks for |
+| Needle | Move again twice in a turn. A turn of nothing |
+| Bellows | no unit taken. No unit of rank 1 at the end |
+| Cage | no land of a rival before turn 5 |
+| Plug | a unit of each rival |
 
 ## The weekly planet
 
