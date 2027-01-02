@@ -29,8 +29,14 @@ const FORMS: [[[f64; 2]; 6]; 3] = [
 ];
 /// In the same way the sun of free play: it stands in every cloud.
 const FREE: [[f64; 2]; 3] = [[0., 0.36], [-0.1, 0.46], [-0.9, 0.34]];
-/// Where the weekly planet stands on its first day and on its last, in the first cloud and in those with a form.
-const WAYS: [[[f64; 2]; 2]; 4] = [[[-1., -1.], [1., 1.]]; 4];
+/// Where the weekly planet stands on its first day and on its last, in the first cloud and in those with a form: where it
+/// keeps clear of their suns and names. Upright, in a low window, lying.
+const WAYS: [[[[f64; 2]; 2]; 3]; 4] = [
+    [[[-1.35, 0.6], [1.35, 1.2]], [[-0.9, -1.05], [0.9, -1.35]], [[-1.35, 0.6], [1.35, 1.2]]],
+    [[[-1.2, 1.2], [0.9, -1.05]], [[-1.2, 1.5], [1.2, 0.]], [[-0.9, 1.2], [1.35, -1.2]]],
+    [[[-1.35, -0.3], [1.35, -0.15]], [[-1.2, -0.9], [0.6, -1.35]], [[-1.35, -0.45], [1.35, -1.2]]],
+    [[[-1.35, -0.9], [0.9, -1.05]], [[-1.2, 0.9], [1.2, 1.5]], [[-1.2, 0.], [0.9, 1.2]]],
+];
 /// So many days a week has.
 const DAYS: u32 = 7;
 
@@ -327,7 +333,8 @@ impl Space {
                 let [x, y] = pixels(at, right);
                 [first[0] + hub[0] + x / zoom, first[1] + hub[1] + y / zoom]
             };
-            self.ways.push(WAYS[form.map_or(0, |form| form + 1)].map(spot));
+            let lies = if upright { usize::from(is_low) } else { 2 };
+            self.ways.push(WAYS[form.map_or(0, |form| form + 1)][lies].map(spot));
             let Some(form) = form else { continue };
             // Fewer suns leave out places between the first and the last one.
             let (count, last) = (one.galaxies.len(), suns.len() - 1);
@@ -1004,6 +1011,40 @@ mod tests {
                             let fits = if other == cloud { inside(at) } else { is_far(at) };
                             assert!(fits, "{other} from {cloud} at {width} x {height}: {at:?}");
                         }
+                    }
+                }
+            }
+        });
+    }
+
+    /// On the first day it stands at one edge, on the last at another, and each day it has come farther.
+    #[test]
+    fn the_weekly_planet_passes_by_in_seven_days() {
+        crate::unwritten::on_whole_map(|| {
+            for (width, height) in [(780, 1688), (1640, 2360), (585, 745), (1440, 900), (2796, 1290)] {
+                let density = if width == 1440 || width == 585 { 1. } else { 2.5 };
+                let zones = Zones::new(&Screen { width, height, density, covered: [0.; 4] });
+                let ends = [zones.width - 126, zones.height - 155];
+                let mut space = Space::new(&zones, ends, [zones.width, 0], [100; 2], 80.);
+                for cloud in 0..clouds().len() {
+                    let out = space.stand(At::Cloud(cloud), 0.);
+                    let days: Vec<[i32; 2]> = (1..=DAYS)
+                        .rev()
+                        .map(|days| {
+                            space.days = days;
+                            space.seen(&out, space.weekly(cloud))
+                        })
+                        .collect();
+                    let far = |[x, y]: [i32; 2], [u, v]: [i32; 2]| f64::from(x - u).hypot(f64::from(y - v));
+                    let place = format!("{cloud} at {width} x {height}: {days:?}");
+                    assert!(
+                        days.windows(3).all(|days| far(days[0], days[1]) < far(days[0], days[2])),
+                        "{place}"
+                    );
+                    let suns = clouds()[cloud].galaxies.clone().map(|galaxy| space.sun(galaxy));
+                    for sun in suns.chain([space.own(cloud)[0]]) {
+                        let sun = space.seen(&out, sun);
+                        assert!(days.iter().all(|day| far(*day, sun) > 14.), "{sun:?} in {place}");
                     }
                 }
             }
