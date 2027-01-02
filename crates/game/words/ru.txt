@@ -470,6 +470,8 @@ skill.learnt: Изучено.
 skill.you-have: У тебя {ore}.
 skill.learn-first: Сначала изучи: {skill}.
 skill.win-planet: Награда за планету «{planet}».
+skill.has-it: {side} уже изучили.
+skill.have-it: Они уже изучили.
 
 gift.free: Свобод~ная игра
 gift.size-6: Размер 6

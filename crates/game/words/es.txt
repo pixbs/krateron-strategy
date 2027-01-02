@@ -462,6 +462,8 @@ skill.learnt: Aprendida.
 skill.you-have: Tienes {ore}.
 skill.learn-first: Aprende antes {skill}.
 skill.win-planet: Para conseguirla, gana: {planet}.
+skill.has-it: {side} ya la tienen.
+skill.have-it: Ya la tienen.
 
 gift.free: Libre
 gift.size-6: Tamaño 6

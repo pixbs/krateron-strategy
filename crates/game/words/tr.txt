@@ -380,6 +380,8 @@ skill.learnt: Öğrenildi.
 skill.you-have: Sende {ore} var.
 skill.learn-first: Önce {skill} becerisini öğren.
 skill.win-planet: {planet} gezegenini kazan, senin olsun.
+skill.has-it: {side} biliyor.
+skill.have-it: Onlar biliyor.
 
 # What a planet gives besides skills.
 gift.free: Serbest

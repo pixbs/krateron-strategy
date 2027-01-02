@@ -385,6 +385,8 @@ skill.learnt: 已学会。
 skill.you-have: 你有{ore}块。
 skill.learn-first: 先学会{skill}。
 skill.win-planet: 赢下“{planet}”就能得到。
+skill.has-it: {side}已学会。
+skill.have-it: 他们已学会。
 
 gift.free: 自由模式
 gift.size-6: 大小6
