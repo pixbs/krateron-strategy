@@ -276,10 +276,10 @@ impl Space {
         let size = ((width / beside / 2. - 4.) / WIDE).min((row - UNDER) / 2. / HIGH).clamp(8., 46.);
         let high = size * HIGH;
         let step = (row - 2. * high - UNDER).clamp(0., row * 0.4);
-        let lowest = height / 2. - UNDER - high;
+        let (upright, lowest) = (self.upright, height / 2. - UNDER - high);
         let spot = |cloud: usize| match (cloud / 2) as f64 {
             _ if clouds().len() == 1 => [0., (SKY - UNDER) / 2.],
-            up if self.upright => {
+            up if upright => {
                 let right = (cloud % 2) as f64;
                 [(right - 0.5) * width / 2., lowest - up * row - right * step]
             }
