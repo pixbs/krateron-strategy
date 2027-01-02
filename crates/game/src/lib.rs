@@ -534,6 +534,14 @@ impl Game {
         self.shared.output.save = Some(self.shared.save.to_string());
     }
 
+    /// A tester plays, not a player: the shell knows that this copy came from TestFlight. No other shell ever says it.
+    pub fn tester(&mut self) {
+        if !self.is_scene {
+            self.shared.tester = true;
+            self.shared.stale = true;
+        }
+    }
+
     /// Seconds the shell needed for the last [`Game::frame`] that gave a picture: the game has no clock.
     pub fn took(&mut self, seconds: f64) {
         self.shared.took = Some(seconds);

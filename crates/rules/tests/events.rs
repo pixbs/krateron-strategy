@@ -7,7 +7,7 @@ fn state(text: &str) -> State {
 }
 
 fn unit(side: Side, rank: Rank, born: u32, acted: bool) -> Unit {
-    Unit { side, rank, born, acted }
+    Unit { side, rank, born, acted, ember: false }
 }
 
 /// Red walks from 1 onto the yellow base on 4. That cuts yellow in two and joins two red realms.
