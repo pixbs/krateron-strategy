@@ -370,6 +370,7 @@ pub(crate) const SCENES: &[Scene] = &[
     ("talk-knight", || new(Figure::Knight)),
     ("talk-pilot", || new(Figure::Pilot)),
     ("talk-lamp", || new(Figure::Lamp)),
+    ("talk-bellows", || new(Figure::Bellows)),
     ("talk-needle", || new(Figure::Needle)),
     ("talk-long", || {
         let says = planets().iter().flat_map(|level| story::all(level, Race::Basalt));

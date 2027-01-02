@@ -555,6 +555,7 @@ who.knight: Cavaleiro
 who.pilot: Piloto
 who.kettle: Chaleira
 who.lamp: Farol
+who.bellows: Fole
 who.needle: Agulha
 
 said.unit: unidade, patente {rank}

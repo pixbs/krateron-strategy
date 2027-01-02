@@ -610,6 +610,7 @@ who.knight: Rycerz
 who.pilot: Pilot
 who.kettle: Czajnik
 who.lamp: Latarnia
+who.bellows: Miech
 who.needle: Igła
 
 # SCREEN READER

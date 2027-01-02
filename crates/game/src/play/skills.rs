@@ -963,9 +963,15 @@ fn ending(skill: Skill, state: State) -> Option<String> {
     if state == State::Learnt { Some(word!("skill.learnt").into()) } else { why(skill, state) }
 }
 
-/// The rivals in the match.
+/// The rivals the player has met: in fog those of whom he has seen land or a unit.
 fn others(game: &Match) -> impl Iterator<Item = Side> {
-    game.state().sides.iter().copied().filter(|side| *side != PLAYER)
+    let (state, known) = (game.state(), rules::known(game.state(), PLAYER));
+    let is_met = move |side: Side| {
+        let is_his =
+            |tile: &rules::Tile| tile.side == Some(side) || tile.unit.is_some_and(|unit| unit.side == side);
+        state.fog.is_none() || known.tiles.iter().any(is_his)
+    };
+    state.sides.iter().copied().filter(move |side| *side != PLAYER && is_met(*side))
 }
 
 fn knows(game: &Match, side: Side, skill: Skill) -> bool {
@@ -1293,6 +1299,17 @@ mod tests {
         assert_eq!(tree.touch(&after, &zones, Input::Release { id: 1, x, y }), Touched::Held);
         assert_eq!(tree.seen(&after, Skill::Drill), State::Learnt);
         assert!(matches!(tree.seen(&after, Skill::Harvest), State::Dear(_)));
+    }
+
+    /// In fog nothing is told of a rival nobody has seen.
+    #[test]
+    fn only_a_rival_one_has_met_shows_what_he_has_learnt() {
+        for (fog, met) in
+            [("", vec![Side::Blue]), ("\nfog", vec![]), ("\nfog\nknown red now 35", vec![Side::Blue])]
+        {
+            let game = table(5, &format!("learnt blue rank2{fog}")).shared.save.playing.unwrap();
+            assert_eq!(rivals(&game, Skill::Rank2), met, "{fog}");
+        }
     }
 
     /// Who taps End turn twice does not learn.

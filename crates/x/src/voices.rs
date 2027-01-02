@@ -20,6 +20,7 @@ pub fn score(who: Who, note: u8) -> Vec<f64> {
         Who::Harp => harp(note),
         Who::Kettle => kettle(note),
         Who::Lamp => lamp(note),
+        Who::Bellows => bellows(note),
         Who::Needle => needle(note),
     }
 }
@@ -309,6 +310,37 @@ fn lamp(note: u8) -> Vec<f64> {
         tone(&mut tape, 0.0, LONG, |_| pitch * ratio, |t| share * swell(t));
     }
     hiss(&mut tape, 0.0, LONG, 1.0, |t| 0.08 * swell(t));
+    tape
+}
+
+/// A forge: a stroke of air, and under it a bar of iron that rings low. 82 to 191 Hz, most of it in the tones above, for a
+/// small speaker. The last note is the hammer on the anvil.
+fn bellows(note: u8) -> Vec<f64> {
+    if note == 12 {
+        let mut tape = tape(0.42);
+        for (pitch, share, length) in [(1865.0, 1.0, 0.42), (3010.0, 0.5, 0.25), (4480.0, 0.25, 0.12)] {
+            tone(&mut tape, 0.0, 0.42, |_| pitch, |t| share * (t / 0.001).min(1.0) * fade(t / length * 6.5));
+        }
+        hiss(&mut tape, 0.0, 0.01, -1.0, |t| 0.5 * fade(t / 0.003));
+        return tape;
+    }
+    const AIR: f64 = 0.15;
+    let mut tape = tape(0.27);
+    let higher = (0..note).fold(1.0, |ratio, _| ratio * 1.08);
+    hiss(&mut tape, 0.0, AIR, 0.0, |t| 3.4 * sine(0.5 * t / AIR));
+    band(&mut tape, 560.0 * higher, 1.6);
+    // What sounds above the tone of a bar fits no scale.
+    for (ratio, share, length) in
+        [(1.0, 0.45, 0.6), (2.0, 0.25, 0.4), (2.76, 0.8, 0.6), (5.4, 0.5, 0.4), (8.93, 0.18, 0.2)]
+    {
+        tone(
+            &mut tape,
+            0.02,
+            0.25,
+            |_| 82.0 * higher * ratio,
+            |t| 0.5 * share * (t / 0.003).min(1.0) * fade(t / length * 6.5),
+        );
+    }
     tape
 }
 

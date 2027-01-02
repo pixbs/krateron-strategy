@@ -694,6 +694,8 @@ who.pilot: Pilot
 who.kettle: Kettle
 # The lantern on top of a lighthouse, and its keeper: he looks like a lantern with six panes. He.
 who.lamp: Lamp
+# The bellows of a forge, and the smith who owns them, in armour that is much too heavy. One figure. He.
+who.bellows: Bellows
 # The needle of a gramophone, not one to sew with. He.
 who.needle: Needle
 

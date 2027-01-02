@@ -108,7 +108,7 @@ Larger planets, three and four sides. Marble is first, Krateron last and the end
 | Kettle | Salt | `kettle`, #901 |
 | Level | Chalk | `level`, #900 |
 | Needle | Quartz | yes, `needle` |
-| Bellows | Clay: a smith of heavy armour | `bellows` |
+| Bellows | Clay: a smith of heavy armour | yes, `bellows` |
 | Cage | Agate: the guard of a bird that is out | `cage` |
 | Plug | Coral: the exchange | `plug` |
 | The other Ring | Garnet: the other half of basalt | yes, `other`: as Ring, its light blue |
@@ -134,7 +134,7 @@ Read from the approved lines. A name stands over the figure's words and is what 
 | Kettle, she | a kettle: a round belly, a handle, a spout | a warm, bossy host, glad of every guest. Hears each no as "a little more". All she says ends at the table: sit, eat, stay | stingy, sly, sweet |
 | Level, he | a spirit level: a long bar, a bubble in a curved glass | exact to the tile, polite, never loud. Numbers, "one moment", "I count again". Takes a joke for a statement | greedy, rude, "about" |
 | Needle, he | the sound box of an old gramophone on its bent arm, over a record | soft and careful, asks for quiet. Tells each thing by its sound. Every day is "take one" to him | loud, hurried |
-| Bellows, he | the bellows of a forge: folds between two boards, a nozzle | a smith, proud and worried. Short, plain, kind. Weighs everything, and "safe" is his highest praise. Sees that nothing ever happens to anybody and calls it the good part | rough, loud, a fool |
+| Bellows, he | the bellows of a forge on shoulders of heavy plate: folds of leather between two boards, a nozzle | a smith, proud and worried. Short, plain, kind. Weighs everything, and "safe" is his highest praise. Sees that nothing ever happens to anybody and calls it the good part | rough, loud, a fool |
 | Cage, he | a bird cage with a dome, its small door open, nobody in it | whispers, in every mood. Formal and anxious: a guard who has lost what he guards and says it is only out. Proud of a bird that nobody has seen twice | loud, sly, hard on the bird |
 | Plug, it | an old exchange: a board of sockets, cords with plugs | a cheerful operator. Passes on what the other end says: "They say". Words of the trade: one moment, I connect, you are through. Never doubts a connection: if it is wrong, the people are | sorry, in doubt, spiteful |
 | The other Ring, it | as Ring. Over its words stands Ring | as Ring, word for word: calm, exact, dry. Counts everything and has said everything first. Never louder than Ring and never less right | a villain, a worse copy, a voice put on |

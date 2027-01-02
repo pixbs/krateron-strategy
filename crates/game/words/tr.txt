@@ -521,6 +521,7 @@ who.knight: Şövalye
 who.pilot: Pilot
 who.kettle: Çaydanlık
 who.lamp: Fener
+who.bellows: Körük
 who.needle: İğne
 
 # SCREEN READER
