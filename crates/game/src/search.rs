@@ -15,9 +15,8 @@ const MORE: [(&str, Screen); 13] = [
     ("open", Screen { width: 2853, height: 2007, density: 3., covered: [0., 84., 34., 0.] }),
 ];
 
-fn search(cloud: usize) {
+fn search(cloud: usize, coarse: bool) {
     crate::unwritten::take_whole_map();
-    let coarse = std::env::var("FREES").is_ok();
     let step = if coarse { 0.2 } else { 0.1 };
     let count = (2.4_f64 / step).round() as i32;
     let ys: Vec<f64> = (0..=count).map(|i| -1.2 + f64::from(i) * step).collect();
@@ -39,7 +38,11 @@ fn search(cloud: usize) {
     }
     let mut scores = vec![[0_f64; MORE.len()]; ways.len()];
     for long in [false, true] {
-        if long { crate::words::speak_long() } else { crate::words::speak("") }
+        if long {
+            crate::words::speak_long()
+        } else {
+            crate::words::speak("")
+        }
         for (nth, (_, screen)) in MORE.into_iter().enumerate() {
             let before = (0..clouds()[cloud].galaxies.start).flat_map(within).count();
             for won in [before.max(7), planets().len()] {
@@ -63,13 +66,17 @@ fn search(cloud: usize) {
                     let labels = map.galaxy_labels((&zones, space, &camera), cloud);
                     labels.iter().map(|(_, label)| (label.rows.len(), label.place)).collect()
                 };
+                let (mut calm, mut last) = (Vec::new(), None);
                 for (score, (free, a, b)) in scores.iter_mut().zip(&ways) {
                     if score[nth] >= 400. {
                         continue;
                     }
                     space.frees[cloud] = free.map_or(own, spot);
-                    let mut suns: Vec<[i32; 2]> =
-                        clouds()[cloud].galaxies.clone().map(|one| space.seen(&camera, space.sun(one))).collect();
+                    let mut suns: Vec<[i32; 2]> = clouds()[cloud]
+                        .galaxies
+                        .clone()
+                        .map(|one| space.seen(&camera, space.sun(one)))
+                        .collect();
                     let gone = space.seen(&camera, space.frees[cloud]);
                     let apart = |[x, y]: [i32; 2], [u, v]: [i32; 2]| f64::from(x - u).hypot(f64::from(y - v));
                     if free.is_some() && suns.iter().any(|sun| apart(*sun, gone) < 46.) {
@@ -102,30 +109,38 @@ fn search(cloud: usize) {
                         stands.push((days, at));
                     }
                     if all < 200. {
-                        space.days = 1;
-                        let real = space.ways[cloud];
                         space.ways[cloud] = [[1e7, 1e7]; 2];
-                        let calm = rows(&space);
-                        space.ways[cloud] = real;
-                        for (days, [x, y]) in stands {
-                            space.days = days;
-                            let now = rows(&space);
-                            let (mine, others) = now.split_last().unwrap();
+                        if calm.is_empty() || last != *free {
+                            last = *free;
+                            calm = rows(&space);
+                        }
+                        let [_, _, w0, h0] = calm[calm.len() - 1].1;
+                        for (_, [x, y]) in stands {
                             let ball = [x - 5, y - 5, 11, 11];
-                            for ((count, place), (then, _)) in others.iter().zip(&calm) {
-                                all += if meets(*place, ball) { 60. } else { 0. };
-                                all += if meets(*place, mine.1) { 60. } else { 0. };
-                                all += if count < then { 6. } else { 0. };
-                            }
-                            let taken = suns.iter().map(|[x, y]| [x - 9, y - 10, 19, 21]);
-                            if taken.chain(fixed.iter().copied()).any(|one| meets(one, mine.1)) {
-                                all += 60.;
-                            }
-                            let [_, _, wide, high] = mine.1;
-                            // Its name alone, without what it says.
-                            all += if high < 30 && mine.0 < 3 && wide < 60 { 5. } else { 0. };
-                            all += if (mine.1[0] + wide / 2 - x).abs() > 14 { 2. } else { 0. };
-                            all += if mine.1[1] < y { 1. } else { 0. };
+                            let others = &calm[..calm.len() - 1];
+                            all +=
+                                60. * others.iter().filter(|(_, place)| meets(*place, ball)).count() as f64;
+                            let is_free = |[a, b, c, d]: [i32; 4]| {
+                                let taken = suns.iter().map(|[x, y]| [x - 9, y - 10, 19, 21]);
+                                let mut taken =
+                                    taken.chain(others.iter().map(|one| one.1)).chain(fixed.iter().copied());
+                                b >= top - 4
+                                    && b + d <= top + high
+                                    && !taken.any(|one| meets(one, [a, b, c, d]))
+                            };
+                            let fits = |w: i32, h: i32| {
+                                [0, -6, 6, -12, 12, -18, 18, -24, 24].iter().any(|by| {
+                                    let a = (x - w / 2).clamp(2, left + wide - w - 2) + by;
+                                    a >= 2 && a + w <= left + wide - 2 && is_free([a, y + 12, w, h])
+                                }) || is_free([(x - w / 2).clamp(2, left + wide - w - 2), y - 12 - h, w, h])
+                            };
+                            let small = w0.min(56);
+                            all += match () {
+                                () if fits(w0, h0) => 0.,
+                                () if fits(small, 50) => 1.,
+                                () if fits(small, 26) => 5.,
+                                () => 40.,
+                            };
                         }
                     }
                     score[nth] += all;
@@ -141,7 +156,11 @@ fn search(cloud: usize) {
             let (free, a, b) = ways[i];
             let each: Vec<String> =
                 range.clone().map(|k| format!("{} {:.0}", MORE[k].0, scores[i][k])).collect();
-            println!("WAY {cloud} {group} {:.0}: {a:.1?} {b:.1?} free {free:?} | {}", sum(i), each.join(", "));
+            println!(
+                "WAY {cloud} {group} {:.0}: {a:.1?} {b:.1?} free {free:?} | {}",
+                sum(i),
+                each.join(", ")
+            );
         }
     }
 }
@@ -149,20 +168,28 @@ fn search(cloud: usize) {
 #[test]
 #[ignore]
 fn search_0() {
-    search(0);
+    search(0, false);
+    println!("WITH FREE");
+    search(0, true);
 }
 #[test]
 #[ignore]
 fn search_1() {
-    search(1);
+    search(1, false);
+    println!("WITH FREE");
+    search(1, true);
 }
 #[test]
 #[ignore]
 fn search_2() {
-    search(2);
+    search(2, false);
+    println!("WITH FREE");
+    search(2, true);
 }
 #[test]
 #[ignore]
 fn search_3() {
-    search(3);
+    search(3, false);
+    println!("WITH FREE");
+    search(3, true);
 }

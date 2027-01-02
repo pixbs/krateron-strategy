@@ -2344,6 +2344,14 @@ fn weeks(at: At, service: Service, change: fn(&mut Save)) -> Box<dyn Place> {
     settings::on(service, Player::Own, settings::once(place, |shared| shared.now = week::SHOWN))
 }
 
+/// A galaxy on a day of the week, the first one is 0.
+fn wanders(cloud: usize, day: u32) -> Box<dyn Place> {
+    let now = week::SHOWN + f64::from(day) * 86_400. - 2. * 86_400.;
+    let won = (0..clouds()[cloud].galaxies.end - 1).flat_map(within).count();
+    let place = rests(At::Cloud(cloud), Shared { now, ..shown(won, 2) });
+    settings::once(place, move |shared| shared.now = now)
+}
+
 /// The best try of the week so far.
 fn best(save: &mut Save) {
     save.weeks.insert(week::week(week::SHOWN), 118);
@@ -2370,6 +2378,8 @@ pub(crate) const SCENES: &[Scene] = &[
         weeks(At::Week, Service::GameCenter, |save| save.weeks.extend([(week::week(week::SHOWN) - 1, 104)]))
     }),
     ("week-map", || weeks(At::Cloud(0), Service::GameCenter, best)),
+    ("week-map-first", || wanders(0, 0)),
+    ("week-map-last", || wanders(0, 6)),
     ("week-map-used", || weeks(At::Cloud(0), Service::GameCenter, used)),
     ("week-closed", || {
         changed(At::Cloud(0), shown(6, 1), |map| {
