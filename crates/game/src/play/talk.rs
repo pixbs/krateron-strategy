@@ -6,8 +6,8 @@ use kit::Picture;
 use planet::View;
 use planet::build::world::Race;
 use rules::{
-    Command, Cover, Figure, Level, MIDWAY, Midway, Mood, Rank, Say, Side, Store, Then, Tile, TileId, Unit,
-    When, neighbours, planets,
+    Command, Cover, Figure, Goal, Level, MIDWAY, Midway, Mood, Rank, Say, Side, Store, Then, Tile, TileId,
+    Unit, When, neighbours, planets,
 };
 
 use super::figure::{self, Turns};
@@ -423,6 +423,19 @@ pub(crate) const SCENES: &[Scene] = &[
         };
         let words = story::line("planet.32.win.2.ring");
         Box::new(tells(after(31, joins, None), &[(Figure::GUIDE, Mood::Glad, words)]))
+    }),
+    // Two units of a wave come with the next round, and nobody speaks.
+    ("hold-out", || {
+        let asks = |level: &mut Level| {
+            (level.first.goal, level.hard) = (Goal::Hold(8), None);
+            let free: Vec<TileId> = (0..level.first.tiles.len())
+                .filter(|at| level.first.tiles[*at].land && level.first.tiles[*at].side.is_none())
+                .collect();
+            let unit = |rank, at: usize| Then::Units(Side::Blue, rank, vec![free[at]]);
+            let then = vec![unit(Rank::One, 0), unit(Rank::Two, free.len() / 2)];
+            level.first.midway = Arc::new(vec![Midway { when: When::Wave(3), then }]);
+        };
+        told(34, asks, None)
     }),
     ("talk-poor", || {
         let rich = |level: &mut Level| {
