@@ -38,7 +38,7 @@ The other moments, first heard here:
 | `count` | 32 | Blue wins in 2 turns. Take more land than they can take back. |
 | `hold` | 32 | That is enough land. Now hold it until you can win. / Hold it for 1 more turn, then you win. |
 | `founds` | 32 | Nobody built that base. Land without one founds it by itself, yours too. |
-| `poor` | 33 | You have energy to spare, and little ore. A drill turns 3 energy into 2 ore each turn. |
+| `poor` | 33 | You have energy to spare, and little ore. A drill turns 3 energy into 2 ore each turn. It is one of the skills. |
 | `base` | 33 | Your base fell. A new one stands, poorer. Guard it. |
 
 ## The words
