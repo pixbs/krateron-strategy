@@ -4,7 +4,7 @@ say loss officer calm
 
 level 97
 coins 1
-par 9
+par 7
 race blue fortress tether
 ground moss
 colours mint
@@ -35,26 +35,27 @@ spread 0
 goal land 60 turns 3
 stock red 6 8
 stock blue 4 8
-rival blue short hostility 40
-land 0-13 15-17 19-25 29 32 35 39 45-46 55 58 60-61 65 68 148
+rival blue random hostility 40
+land 0-13 15-17 19-26 29 32 35-36 39 45-46 55 58 60-61 65 68 148
 red 0 5 15 25 29 35 39 45
 blue 4 11 13 21 23 58 60-61 65 148
 base 39 148
 tower 13 21
 spires 2
 red rank1 5 15
-blue rank1 4 11 23
+blue rank1 11 23 61
 when tile 2 taken ore red 8
-
 hard blue 3-4 8 11 13 21 23-24 58 60-61 65 68 148
 hard tower 3 13 21
+hard stock red 8 8
+hard stock blue 4 8
 hard when tile 2 taken
 hard par 12
 
 level 98
 after 97
 coins 1
-par 12
+par 9
 race blue fortress tether
 ground ice
 colours mint
@@ -79,7 +80,7 @@ say visit ticket calm
 planet 4
 allow unit
 skills red rank2 panels drill
-skills blue rank2
+skills blue
 learnt red rank2
 spread 0
 goal land 60 turns 3
@@ -96,16 +97,20 @@ blue rank1 4 8 24 60
 when round 4 clear 2
 when round 7 tower 2
 when round 10 clear 2
+hard rival blue greedy hostility 60
+hard skills blue rank2
 hard learnt blue rank2
+hard stock red 6 8
+hard stock blue 4 8
 hard when round 5 clear 2
 hard when round 6 tower 2
 hard when round 12 clear 2
-hard par 15
+hard par 13
 
 level 99
 after 97
 coins 1
-par 12
+par 9
 race blue fortress tether
 ground moor
 colours mint
@@ -128,34 +133,40 @@ say visit officer calm
 planet 5
 allow unit
 skills red rank2 panels drill
-skills blue
+skills blue rank2
 learnt red rank2
+learnt blue rank2
 spread 0
 goal land 60 turns 3
 stock red 6 8
 stock blue 4 8
 rival blue short hostility 40
-land 0 5-16 21-24 26-34 36 51-52 66 88 90-91 96
+land 0 5-16 21-24 26-34 36 45 51 66 85 88 90-91
 red 7-8 11-13 15-16
-blue 21-24 26-34 88
+blue 21-24 26-34 45 85 88
 base 16 28
 tower 88
 spires 51
 red rank1 7 11 13
-blue rank1 22 26 27 31
+blue rank2 22 26
+blue rank1 27 30
 when tile 51 taken clear 88
 when tile 51 taken tower 21
+hard rival blue greedy hostility 40
 hard spires 26
-hard blue rank1 22 27 33 34
+hard stock red 8 8
+hard stock blue 6 8
+hard blue rank2 22 33
+hard blue rank1 27 30 34
 hard when tile 26 taken clear 88
 hard when tile 26 taken tower 21
-hard par 15
+hard par 12
 
 level 100
 after 98 99
 gives gate
 coins 2
-par 14
+par 9
 race blue fortress tether
 ground sand
 colours mint
@@ -203,6 +214,337 @@ red rank1 36 41 51
 blue rank1 4 8 26 30
 when tile 1 taken clear 3 16 28
 hard rival blue greedy hostility 40
-hard spires 33
-hard when tile 33 taken clear 3 16 28
-hard par 18
+hard spires 26
+hard blue 1-5 7-10 13 16 21 26 28 30-31 33 35
+hard stock red 10 8
+hard stock blue 4 8
+hard blue rank1 4 8 7 30
+hard when tile 26 taken clear 3 16 28
+hard par 14
+
+level 971
+coins 1
+par 7
+race blue fortress tether
+ground moss
+colours mint
+planet 4
+allow unit
+skills red rank2 panels drill
+skills blue tower high gate
+learnt red rank2
+learnt blue tower high gate
+spread 0
+goal land 60 turns 3
+stock red 6 8
+stock blue 4 8
+rival blue random hostility 70
+land 0-13 15-17 19-26 29 32 35-36 39 45-46 55 58 60-61 65 68 148
+red 0 5 15 25 29 35 39 45
+blue 4 11 13 21 23 58 60-61 65 148
+base 39 148
+tower 13 21
+spires 2
+red rank1 5 15
+blue rank1 11 23 61
+when tile 2 taken ore red 8
+hard rival blue random hostility 60
+hard blue 3-4 8 11 13 21 23-24 58 60-61 65 68 148
+hard tower 3 13 21
+hard stock red 6 8
+hard stock blue 4 8
+hard when tile 2 taken
+hard par 12
+
+level 972
+coins 1
+par 7
+race blue fortress tether
+ground moss
+colours mint
+planet 4
+allow unit
+skills red rank2 panels drill
+skills blue tower high gate
+learnt red rank2
+learnt blue tower high gate
+spread 0
+goal land 60 turns 3
+stock red 6 8
+stock blue 8 8
+rival blue random hostility 40
+land 0-13 15-17 19-26 29 32 35-36 39 45-46 55 58 60-61 65 68 148
+red 0 5 15 25 29 35 39 45
+blue 4 11 13 21 23 58 60-61 65 148
+base 39 148
+tower 13 21
+spires 2
+red rank1 5 15
+blue rank1 11 23 61
+when tile 2 taken ore red 8
+hard blue 3-4 8 11 13 21 23-24 58 60-61 65 68 148
+hard tower 3 13 21
+hard stock red 8 8
+hard stock blue 1 8
+hard when tile 2 taken
+hard par 12
+
+level 973
+coins 1
+par 7
+race blue fortress tether
+ground moss
+colours mint
+planet 4
+allow unit
+skills red rank2 panels drill
+skills blue tower high gate
+learnt red rank2
+learnt blue tower high gate
+spread 0
+goal land 60 turns 3
+stock red 6 8
+stock blue 1 8
+rival blue short hostility 40
+land 0-13 15-17 19-26 29 32 35-36 39 45-46 55 58 60-61 65 68 148
+red 0 5 15 25 29 35 39 45
+blue 4 11 13 21 23 58 60-61 65 148
+base 39 148
+tower 13 21
+spires 2
+red rank1 5 15
+blue rank1 11 23 61
+when tile 2 taken ore red 8
+hard rival blue short hostility 60
+hard blue 3-4 8 11 13 21 23-24 58 60-61 65 68 148
+hard tower 3 13 21
+hard stock red 12 8
+hard stock blue 0 8
+hard when tile 2 taken
+hard par 12
+
+level 981
+after 97
+coins 1
+par 9
+race blue fortress tether
+ground ice
+colours mint
+planet 4
+allow unit
+skills red rank2 panels drill
+skills blue
+learnt red rank2
+spread 0
+goal land 60 turns 3
+stock red 6 8
+stock blue 8 8
+rival blue short hostility 60
+land 0-5 8-9 11 15-16 23-26 29 32 35-36 39-40 42 45-46 55 58-62 65 68 147-149
+red 0 5 15 25-26 29 35-36 39-40 42 45
+blue 2 4 8 24 58-62 65 147-149
+base 39 148
+tower 2
+red rank1 0 5 15
+blue rank1 4 8 24 60
+when round 4 clear 2
+when round 7 tower 2
+when round 10 clear 2
+hard rival blue greedy hostility 60
+hard skills blue rank2
+hard learnt blue rank2
+hard stock red 8 8
+hard stock blue 4 8
+hard when round 5 clear 2
+hard when round 6 tower 2
+hard when round 12 clear 2
+hard par 13
+
+level 982
+after 97
+coins 1
+par 9
+race blue fortress tether
+ground ice
+colours mint
+planet 4
+allow unit
+skills red rank2 panels drill
+skills blue
+learnt red rank2
+spread 0
+goal land 60 turns 3
+stock red 6 8
+stock blue 4 8
+rival blue short hostility 60
+land 0-5 8-9 11 15-16 23-26 29 32 35-36 39-40 42 45-46 55 58-62 65 68 147-149
+red 0 5 15 25-26 29 35-36 39-40 42 45
+blue 2 4 8 24 58-62 65 147-149
+base 39 148
+tower 2
+red rank1 0 5 15
+blue rank1 4 8 24 60 61
+when round 4 clear 2
+when round 7 tower 2
+when round 10 clear 2
+hard rival blue short hostility 60
+hard skills blue rank2
+hard learnt blue rank2
+hard stock red 6 8
+hard stock blue 4 8
+hard when round 5 clear 2
+hard when round 6 tower 2
+hard when round 12 clear 2
+hard par 13
+
+level 991
+after 97
+coins 1
+par 9
+race blue fortress tether
+ground moor
+colours mint
+planet 5
+allow unit
+skills red rank2 panels drill
+skills blue rank2
+learnt red rank2
+learnt blue rank2
+spread 0
+goal land 60 turns 3
+stock red 6 8
+stock blue 8 8
+rival blue short hostility 40
+land 0 5-16 21-24 26-34 36 45 51 66 85 88 90-91
+red 7-8 11-13 15-16
+blue 21-24 26-34 45 85 88
+base 16 28
+tower 88
+spires 51
+red rank1 7 11 13
+blue rank2 22 26
+blue rank1 27 30
+when tile 51 taken clear 88
+when tile 51 taken tower 21
+hard rival blue greedy hostility 40
+hard spires 26
+hard stock red 6 8
+hard stock blue 6 8
+hard blue rank2 22 33
+hard blue rank1 27 30 34
+hard when tile 26 taken clear 88
+hard when tile 26 taken tower 21
+hard par 12
+
+level 992
+after 97
+coins 1
+par 9
+race blue fortress tether
+ground moor
+colours mint
+planet 5
+allow unit
+skills red rank2 panels drill
+skills blue rank2
+learnt red rank2
+learnt blue rank2
+spread 0
+goal land 60 turns 3
+stock red 6 8
+stock blue 4 8
+rival blue short hostility 40
+land 0 5-16 21-24 26-34 36 45 51 66 85 88 90-91
+red 7-8 11-13 15-16
+blue 21-24 26-34 45 85 88
+base 16 28
+tower 88
+spires 51
+red rank1 7 11 13
+blue rank2 22 26
+blue rank1 27
+when tile 51 taken clear 88
+when tile 51 taken tower 21
+hard rival blue short hostility 60
+hard spires 26
+hard stock red 8 8
+hard stock blue 6 8
+hard blue rank2 22 33
+hard blue rank1 27 30 34
+hard when tile 26 taken clear 88
+hard when tile 26 taken tower 21
+hard par 12
+
+level 1001
+after 98 99
+gives gate
+coins 2
+par 9
+race blue fortress tether
+ground sand
+colours mint
+planet 5
+allow unit
+skills red rank2 panels drill
+skills blue tower high gate
+learnt red rank2
+learnt blue tower high gate
+spread 0
+goal land 60 turns 3
+stock red 12 8
+stock blue 4 8
+rival blue short hostility 40
+land 0-17 21-23 26-28 30-37 41-42 51-52 56 66 70 88 90-91 96
+red 36-37 41-42 51-52 56 70
+blue 1-5 8-10 13 16 26 28 30-31 33 35
+base 5 56
+tower 3 16 28
+spires 1
+red rank1 36 41 51
+blue rank1 4 8 26 30
+when tile 1 taken clear 3 16 28
+hard rival blue greedy hostility 40
+hard spires 26
+hard blue 1-5 7-10 13 16 21 26 28 30-31 33 35
+hard stock red 14 8
+hard stock blue 4 8
+hard blue rank1 4 8 7 30
+hard when tile 26 taken clear 3 16 28
+hard par 14
+
+level 1002
+after 98 99
+gives gate
+coins 2
+par 9
+race blue fortress tether
+ground sand
+colours mint
+planet 5
+allow unit
+skills red rank2 panels drill
+skills blue tower high gate
+learnt red rank2
+learnt blue tower high gate
+spread 0
+goal land 60 turns 3
+stock red 8 8
+stock blue 1 8
+rival blue short hostility 40
+land 0-17 21-23 26-28 30-37 41-42 51-52 56 66 70 88 90-91 96
+red 36-37 41-42 51-52 56 70
+blue 1-5 8-10 13 16 26 28 30-31 33 35
+base 5 56
+tower 3 16 28
+spires 1
+red rank1 36 41 51
+blue rank1 4 8 26 30
+when tile 1 taken clear 3 16 28
+hard rival blue short hostility 60
+hard spires 26
+hard blue 1-5 7-10 13 16 21 26 28 30-31 33 35
+hard stock red 10 8
+hard stock blue 2 8
+hard blue rank1 4 8 7 30
+hard when tile 26 taken clear 3 16 28
+hard par 14
