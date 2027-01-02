@@ -92,6 +92,10 @@ void game_stranger(bool is);
 /// Whether that still holds. False again as soon as the game was started anew.
 bool game_is_stranger(void);
 
+/// A tester plays: the app came from TestFlight. After a start, at any moment. Never called in any other case, for then
+/// the game is the one everybody gets. In a scene it does nothing.
+void game_tester(void);
+
 /// What can be pressed, one a line: left, top, width, height in pixels of the picture, 0 off, 1 on or 2 a link,
 /// the language of the name, name.
 const uint8_t *game_controls(void);

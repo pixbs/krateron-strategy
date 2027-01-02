@@ -88,6 +88,8 @@ pub(crate) struct Shared {
     pub took: Option<f64>,
     /// What lies outside belongs to somebody else: `Game::stranger`.
     pub stranger: bool,
+    /// `Game::tester`.
+    pub tester: bool,
     /// How often something came from outside: who keeps what the save says looks again.
     pub came: u32,
     /// It brought planets that nobody was told of yet.
@@ -118,6 +120,7 @@ impl Shared {
             now: 0.0,
             took: None,
             stranger: false,
+            tester: false,
             came: 0,
             news: None,
             levels,
