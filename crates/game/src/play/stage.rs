@@ -10,7 +10,7 @@ use planet::build::marks::Marks;
 use planet::build::moving::Move;
 use planet::build::sphere::{Point3, Tile, acos, cross, dot, lerp, mul, radius, sphere, sub, tile_at, unit};
 use planet::build::world::{Dress, Kind, Look, Pose, Race, Stand, Unit};
-use planet::{Blanket, Camera, Control, Frame, Globe, Vec3, View, between};
+use planet::{Blanket, Camera, Colours, Control, Frame, Globe, Vec3, View, between};
 use rules::{Cover, Level, State, TileId, campaign, neighbours};
 
 use super::fog;
@@ -108,6 +108,7 @@ enum Last {
 
 pub(crate) struct Stage {
     globe: Globe,
+    colours: Colours,
     /// The tile of the planet for each tile of the rules, and back.
     places: Vec<usize>,
     ids: Vec<TileId>,
@@ -162,7 +163,8 @@ impl Stage {
     }
 
     pub(crate) fn of(state: &State, Scenery { looks, home, north }: Scenery) -> Self {
-        Self::shown(|stands| Globe::at_home(home, state.n, stands, looks), state, north)
+        let stage = Self::shown(|stands| Globe::at_home(home, state.n, stands, looks), state, north);
+        Self { colours: home.colours, ..stage }
     }
 
     /// The same where something else than snow covers the planet.
@@ -191,6 +193,7 @@ impl Stage {
         let radius = radius(n) as f32;
         Self {
             globe,
+            colours: Colours::default(),
             places,
             ids,
             n,
@@ -218,6 +221,16 @@ impl Stage {
             mouse: false,
             time: 0.,
         }
+    }
+
+    /// The planet has these colours now. True if they are others than before.
+    pub fn recolour(&mut self, colours: Colours) -> bool {
+        if std::mem::replace(&mut self.colours, colours) == colours {
+            return false;
+        }
+        self.globe.recolour(colours);
+        self.stale = true;
+        true
     }
 
     /// What is there now. A unit that is chosen out of sight is brought into it, with all its rings if they fit in.
@@ -467,6 +480,9 @@ impl Stage {
                 let (x, y) = place(x, y);
                 Input::Wheel { x, y, notches }
             }
+            Input::Slide { right, down } => {
+                Input::Slide { right: right / zones.points, down: down / zones.points }
+            }
             other => other,
         };
         self.tap(input)
@@ -506,6 +522,10 @@ impl Stage {
                 self.taken();
                 let (x, y) = to(x, y);
                 self.control.wheel(x, y, notches);
+            }
+            Input::Slide { right, down } => {
+                self.taken();
+                self.control.slide(right.into(), down.into());
             }
             Input::Key(key) => {
                 self.taken();

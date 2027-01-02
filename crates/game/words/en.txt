@@ -53,9 +53,10 @@ key.go-on: Play
 key.next-line: Next
 # Another planet of free play, after a win. Room: 60 pixels, 2 rows.
 key.next-planet: Next
-# The same planet with {ore} more ore, or with sharper rivals. Room: 60 pixels, 2 rows.
+# The same planet with {ore} more ore, after a loss. Room: 60 pixels, 2 rows.
 key.easier: Easier +{ore}
-key.hard: Hard
+# The same planet once more, after a win: it is harder now, and who lives there knows you. Room: 60 pixels, 2 rows.
+key.hard: Second visit
 # After the last win of all: the name of the game, to its title. Room: 92 pixels.
 key.title: Krateron
 # On the title and the map: begin. Room: 92 pixels.
@@ -322,7 +323,7 @@ guarded.never: Nobody gets in while it has energy.
 # On a small plate over a tile that no unit can enter.
 # A tile under the clouds of a planet in fog. No unit goes there before the clouds are gone.
 fog.name: Fog
-fog.text: Nobody has been here. No unit goes in before it clears.
+fog.text: You have not been here yet. No unit goes in before it clears.
 # Behind what is known of a tile that the player has seen before and does not see now: a base, a drill, free land.
 fog.before: As you last saw it. No unit goes there before you see it again.
 # Short for: nobody gets in.
@@ -754,7 +755,7 @@ said.off: {what} off
 said.go-on: Go on
 said.skip: Skip
 said.easier: Easier, ore +{ore}
-said.hard-coin: Hard, coin +1
+said.hard-coin: Second visit, coin +1
 said.another-planet: Another planet
 # A talk and the receipt.
 said.speaks: {who}: {words}
@@ -765,7 +766,7 @@ said.points: Score {score}
 said.closed: closed
 said.open: open
 said.won: won
-said.won-hard: won hard
+said.won-hard: won on the second visit
 said.final: final
 said.gives: gives {gift}
 said.coins: Coins, {now}

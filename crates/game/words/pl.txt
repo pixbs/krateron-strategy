@@ -12,7 +12,7 @@
 #   side            czerwoni, żółci, zieloni, niebiescy  rival     rywal
 #   raise           awansować (a unit), podwyższyć (a tower)
 #   take            brać, wziąć; land: zająć             cut off   odciąć
-#   planet that is won   zdobyć          hard            trudno
+#   planet that is won   zdobyć          hard            druga wizyta
 #   sharp           spryt                harvest         urobek: stone, not crops
 #   again           od nowa (the planet), drugi ruch (the skill)
 #   eat, feed       je, żywi: the pictures of the game stay
@@ -59,7 +59,7 @@ key.next-line: Dalej
 key.next-planet: Dalej
 key.again: Od nowa
 key.easier: Łatwiej +{ore}
-key.hard: Trudniej
+key.hard: Druga wizyta
 key.language: Język
 key.guide: Poradnik
 key.title: Krateron
@@ -238,6 +238,9 @@ guarded.tower: Obok stoi wieża.
 guarded.high-tower: Obok stoi wysoka wieża.
 guarded.needs: Trzeba oddziału rangi {rank}.
 guarded.never: Nikt nie wejdzie, póki wieża ma energię.
+fog.name: Mgła
+fog.text: Twoich tu nie było. Oddział nie wejdzie, póki mgła nie opadnie.
+fog.before: To ostatnie, co było widać. Oddział nie wejdzie, zanim znów to zobaczysz.
 guarded.nobody: Nikt
 missed.name: Nie tutaj
 missed.text: Nic nie kupiono.
@@ -280,6 +283,7 @@ stuck.open: Cofnij oddział, a gra potoczy się dalej.
 rival.lost-base: {side} stracili bazę
 rival.lost-base-text ore=0: Stawiają nową bazę.
 rival.lost-base-text: Dobrze: część ich rudy jest twoja. Stawiają nową bazę.
+rival.lost-base-fog: Jeśli mają nową, to stoi we mgle.
 rival.cut: {side} rozcięci na dwoje
 rival.cut-energy: Mają o 1 rudę więcej. Dobrze, jeśli ich oddziały tam zgasną.
 rival.cut-ore: Dla ciebie to źle: nowa baza daje im 1 rudę więcej.
@@ -661,7 +665,7 @@ said.off: {what}: wyłączone
 said.go-on: Dalej
 said.skip: Pomiń
 said.easier: Łatwiej, ruda +{ore}
-said.hard-coin: Trudno, moneta +1
+said.hard-coin: Druga wizyta, moneta +1
 said.another-planet: Inna planeta
 said.speaks: {who}: {words}
 said.count: {what}, wynik {less}.
@@ -670,7 +674,7 @@ said.points: Wynik {score}
 said.closed: zamknięta
 said.open: otwarta
 said.won: zdobyta
-said.won-hard: zdobyta na trudno
+said.won-hard: zdobyta przy drugiej wizycie
 said.final: ostatnia
 said.gives: daje: {gift}
 said.coins: Monety, {now}

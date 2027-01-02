@@ -73,13 +73,15 @@ impl Sight {
             }
         }
         self.now = left.into_iter().map(|left| left > 0).collect();
-        self.remember(state);
+        self.remember(state, side);
     }
 
-    /// R-FOG-02, and R-FOG-04: what guards a tile in sight, or did.
-    fn remember(&mut self, state: &State) {
+    /// R-FOG-02, and R-FOG-04: what guards a tile in sight, or did. Own land is in sight, however a side came to it.
+    fn remember(&mut self, state: &State, side: Side) {
+        self.now.iter_mut().zip(&state.tiles).for_each(|(now, tile)| *now |= tile.side == Some(side));
         let guards = |tile: Tile, at: TileId| {
-            matches!(tile.cover, Cover::Tower | Cover::High)
+            tile.side.is_some()
+                && matches!(tile.cover, Cover::Tower | Cover::High)
                 && neighbours(state.n, at)
                     .iter()
                     .any(|&near| self.now[near] && state.tiles[near].side == tile.side)
@@ -192,7 +194,7 @@ pub(crate) fn look(state: &mut State, over: Option<Side>) {
         return;
     }
     for &side in &state.sides {
-        all[side as usize].remember(state);
+        all[side as usize].remember(state, side);
         if over == Some(side) {
             all[side as usize].open(state, side);
         }

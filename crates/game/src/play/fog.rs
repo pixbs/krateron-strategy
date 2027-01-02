@@ -80,7 +80,7 @@ pub(crate) fn shown(before: &State, events: Vec<Event>) -> Vec<Event> {
         | Event::Idle { at, .. }
         | Event::Income { at, .. }
         | Event::Spread { to: at, .. } => sees(&at).then_some(event),
-        Event::Turn { .. } | Event::Won { .. } => Some(event),
+        Event::Turn { .. } | Event::Won { .. } | Event::Midway { .. } => Some(event),
     };
     events.into_iter().filter_map(shown).collect()
 }
@@ -175,7 +175,9 @@ mod tests {
             let before = veil(game.state());
             let command = mind.choose(game.state());
             events.extend(game.send(command).expect("what it knows to be legal is legal"));
-            assert!(command == Command::End || veil(game.state()) == before, "{command:?} lifts the fog");
+            // With the last tile of the planet the match is over.
+            let lifts = veil(game.state()) != before && game.winner().is_none();
+            assert!(command == Command::End || !lifts, "{command:?} lifts the fog");
         }
         events
     }

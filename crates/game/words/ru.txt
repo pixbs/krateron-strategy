@@ -12,7 +12,7 @@
 #   side            красные, жёлтые, зелёные, синие      rival     соперник
 #   raise           повысить (a unit), надстроить (a tower)
 #   take            взять, брать         cut off         отрезать
-#   planet that is won   пройти          hard            сложно
+#   planet that is won   пройти          hard            второй визит
 #   sharp           хитрость             harvest         добыча
 #   again           ещё раз (the planet), ещё ход (the skill)
 #   eat, feed       ест, кормит: the pictures of the game stay
@@ -59,7 +59,7 @@ key.next-line: Дальше
 key.next-planet: Дальше
 key.again: Ещё раз
 key.easier: Легче +{ore}
-key.hard: Сложно
+key.hard: Второй визит
 key.language: Язык
 key.guide: Справка
 key.title: Krateron
@@ -240,6 +240,9 @@ guarded.tower: Рядом стоит башня.
 guarded.high-tower: Рядом стоит высокая башня.
 guarded.needs: Нужен отряд ранга {rank}.
 guarded.never: Никто не войдёт, пока у неё есть энергия.
+fog.name: Туман
+fog.text: Твоих здесь ещё не было. Отряд не войдёт, пока туман не рассеется.
+fog.before: Это последнее, что было видно. Отряд не войдёт, пока снова не станет видно.
 guarded.nobody: Никто
 missed.name: Не сюда
 missed.text: Ничего не куплено.
@@ -283,6 +286,7 @@ stuck.open: Отведи отряд назад, и игра продолжитс
 rival.lost-base: {side} потеряли базу
 rival.lost-base-text ore=0: Они ставят новую базу.
 rival.lost-base-text: Хорошо: часть их руды твоя. Они ставят новую базу.
+rival.lost-base-fog: Если у них есть новая, то она в тумане.
 rival.cut: {side} разрезаны надвое
 rival.cut-energy: У них на 1 руду больше. Хорошо, если их отряды там погаснут.
 rival.cut-ore: Для тебя это плохо: новая база даёт им ещё 1 руду.
@@ -684,7 +688,7 @@ said.off: {what}: выключено
 said.go-on: Дальше
 said.skip: Пропустить
 said.easier: Легче, руда +{ore}
-said.hard-coin: Сложно, монета +1
+said.hard-coin: Второй визит, монета +1
 said.another-planet: Другая планета
 said.speaks: {who}: {words}
 said.count: {what}, счёт {less}.
@@ -693,7 +697,7 @@ said.points: Счёт {score}
 said.closed: закрыта
 said.open: открыта
 said.won: пройдена
-said.won-hard: пройдена на сложном
+said.won-hard: пройдена во второй визит
 said.final: последняя
 said.gives: даёт: {gift}
 said.coins: Монеты, {now}

@@ -74,7 +74,7 @@ key.go-on: 계속
 key.next-line: 다음
 key.next-planet: 다음 별
 key.easier: 쉬움 +{ore}
-key.hard: 어려움
+key.hard: 두 번째 방문
 key.title: Krateron
 key.play: 시작
 key.free: 자유 대전
@@ -246,6 +246,9 @@ guarded.tower: 바로 옆에 탑이 있다.
 guarded.high-tower: 바로 옆에 높은 탑이 있다.
 guarded.needs: 랭크 {rank} 유닛이 필요하다.
 guarded.never: 전기가 있는 동안은 아무도 못 들어간다.
+fog.name: 안개
+fog.text: 아직 가 보지 않은 곳이다. 안개가 걷혀야 유닛이 들어갈 수 있다.
+fog.before: 마지막으로 본 모습이다. 다시 보일 때까지 유닛은 못 들어간다.
 guarded.nobody: 못 들어감
 missed.name: 거기엔 못 짓는다
 missed.text: 아무것도 사지 않았다.
@@ -274,6 +277,7 @@ stuck.open: 유닛 하나를 경계에서 빼면 계속된다.
 rival.lost-base: {side}이 기지를 잃었다
 rival.lost-base-text ore=0: 상대는 새 기지를 세웠다.
 rival.lost-base-text: 잘됐다. 광석 일부를 얻었다. 상대는 새 기지를 세웠다.
+rival.lost-base-fog: 상대가 새 기지를 세웠다면, 안개 속에 있다.
 rival.cut: {side}의 땅이 둘로 끊겼다
 rival.cut-energy: 상대는 광석을 1 더 얻지만, 거기 유닛의 전기가 떨어지면 내게 이득이다.
 rival.cut-ore: 손해다. 새 기지가 상대에게 광석을 1 더 준다.
@@ -578,7 +582,7 @@ said.off: {what} 꺼짐
 said.go-on: 계속
 said.skip: 건너뛰기
 said.easier: 쉬움, 광석 +{ore}
-said.hard-coin: 어려움, 코인 +1
+said.hard-coin: 두 번째 방문, 코인 +1
 said.another-planet: 다른 별
 said.speaks: {who}: {words}
 said.count: {what}: {less}.
@@ -587,7 +591,7 @@ said.points: 점수 {score}
 said.closed: 잠김
 said.open: 열림
 said.won: 이김
-said.won-hard: 어려움으로 이김
+said.won-hard: 두 번째 방문도 이김
 said.final: 마지막 별
 said.gives: 얻는 것: {gift}
 said.coins: 코인 {now}개

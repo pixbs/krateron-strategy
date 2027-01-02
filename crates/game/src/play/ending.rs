@@ -940,7 +940,10 @@ impl Ending {
     pub fn input(&mut self, shared: &mut Shared, input: Input) -> Ended {
         let zones = Zones::new(&shared.screen);
         let ended = self.touch(shared, &zones, input);
-        self.touched |= ended == Ended::Past && !matches!(input, Input::Hover { .. });
+        // The finger of the last move lifts here, and the screen may change: that is no touch.
+        let touches =
+            matches!(input, Input::Press { .. } | Input::Wheel { .. } | Input::Slide { .. } | Input::Key(_));
+        self.touched |= ended == Ended::Past && touches;
         ended
     }
 
@@ -1086,7 +1089,7 @@ impl Item {
         let (sign, word) = match self {
             Item::Again => ("again", word!("key.again")),
             Item::Easier => return ("again", word!("key.easier", ore = EASIER)),
-            Item::Hard { .. } => ("hard", word!("key.hard")),
+            Item::Hard { .. } => ("visit", word!("key.hard")),
             Item::Title => ("play", word!("key.title")),
             Item::Other => ("next", word!("key.next-planet")),
             Item::Map => ("map", word!("key.map")),

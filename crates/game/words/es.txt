@@ -77,7 +77,7 @@ key.next-line: Seguir
 key.next-planet: Siguiente
 key.again: Repetir
 key.easier: Más fácil +{ore}
-key.hard: Difícil
+key.hard: Segunda visita
 key.language: Idioma
 key.guide: Guía
 key.title: Krateron
@@ -287,6 +287,9 @@ guarded.tower: Hay una torre al lado.
 guarded.high-tower: Hay una torre alta al lado.
 guarded.needs: Hace falta un rango {rank}.
 guarded.never: Nadie entra mientras tenga energía.
+fog.name: Niebla
+fog.text: Nadie ha estado aquí. Ninguna unidad entra hasta que se disipe.
+fog.before: Así lo viste la última vez. Nadie entra hasta que vuelvas a verlo.
 guarded.nobody: Nadie
 missed.name: Ahí no
 missed.text: No se compró nada.
@@ -323,6 +326,7 @@ stuck.open: Retira una unidad y la partida sigue.
 rival.lost-base: {side} perdieron una base
 rival.lost-base-text ore=0: Ellos fundan otra.
 rival.lost-base-text: Bien: parte de su mineral es tuyo. Ellos fundan otra.
+rival.lost-base-fog: Si fundaron otra, está en la niebla.
 rival.cut: {side} están partidos en dos
 rival.cut-energy: 1 de mineral más para ellos. Bien, si allí sus unidades se quedan sin energía.
 rival.cut-ore: Malo para ti: la nueva base les da 1 de mineral más.
@@ -651,7 +655,7 @@ said.off: {what}: no
 said.go-on: Continuar
 said.skip: Saltar
 said.easier: Más fácil, mineral +{ore}
-said.hard-coin: Difícil, moneda +1
+said.hard-coin: Segunda visita, moneda +1
 said.another-planet: Otro planeta
 said.speaks: {who}: {words}
 said.count: {what}: {less}.
@@ -661,7 +665,7 @@ said.points: Puntos {score}
 said.closed: aún no disponible
 said.open: disponible
 said.won: ganado
-said.won-hard: ganado en difícil
+said.won-hard: ganado en la segunda visita
 said.final: final
 said.gives: da {gift}
 said.coins: Monedas, {now}

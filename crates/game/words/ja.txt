@@ -75,7 +75,7 @@ key.go-on: つづける
 key.next-line: 次へ
 key.next-planet: 次の星
 key.easier: 簡単 +{ore}
-key.hard: 難しい
+key.hard: 再訪
 key.title: Krateron
 key.play: はじめる
 key.free: 自由対戦
@@ -244,6 +244,9 @@ guarded.tower: 隣に塔がある。
 guarded.high-tower: 隣に高い塔がある。
 guarded.needs: ランク{rank}が必要。
 guarded.never: 電力があるうちは、誰も入れない。
+fog.name: 霧
+fog.text: まだ行ったことのない場所。霧が晴れるまで、ユニットは入れない。
+fog.before: 最後に見たときの様子。もう一度見えるまで、ユニットは入れない。
 guarded.nobody: 入れない
 missed.name: そこには置けない
 missed.text: 何も買っていない。
@@ -272,6 +275,7 @@ stuck.open: ユニットを1体、相手から離せば続く。
 rival.lost-base: {side}が基地を失った
 rival.lost-base-text ore=0: 相手には新しい基地ができた。
 rival.lost-base-text: いい知らせ。相手の鉱石の一部が手に入った。相手には新しい基地ができた。
+rival.lost-base-fog: 相手の新しい基地は、あるとしても霧の中。
 rival.cut: {side}の土地が分断された
 rival.cut-energy: 相手の鉱石が1増える。そこのユニットの電力が切れれば、こちらの得。
 rival.cut-ore: こちらの損。新しい基地が、相手の鉱石を1増やす。
@@ -569,7 +573,7 @@ said.off: {what}オフ
 said.go-on: 続ける
 said.skip: スキップ
 said.easier: 簡単、鉱石+{ore}
-said.hard-coin: 難しい、コイン+1
+said.hard-coin: 再訪、コイン+1
 said.another-planet: 別の星
 said.speaks: {who}：{words}
 said.count: {what}：{less}。
@@ -578,7 +582,7 @@ said.points: スコア{score}
 said.closed: まだ行けない
 said.open: 行ける
 said.won: 勝った
-said.won-hard: 難しいほうで勝った
+said.won-hard: 再訪でも勝った
 said.final: 最後の星
 said.gives: {gift}が手に入る
 said.coins: コイン、{now}枚

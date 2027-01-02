@@ -70,7 +70,7 @@ key.go-on: 继续
 key.next-line: 下一句
 key.next-planet: 下一颗
 key.easier: 简单 +{ore}
-key.hard: 困难
+key.hard: 再次造访
 key.title: Krateron
 key.play: 开始
 key.free: 自由模式
@@ -237,6 +237,9 @@ guarded.tower: 旁边有哨塔。
 guarded.high-tower: 旁边有高塔。
 guarded.needs: 要{rank}级小队才行。
 guarded.never: 它有能量时，谁也进不去。
+fog.name: 迷雾
+fog.text: 你还没到过这里。迷雾散去前，小队进不去。
+fog.before: 这是你上次看到的样子。再次看到这里之前，小队进不去。
 guarded.nobody: 进不去
 missed.name: 这里放不了
 missed.text: 什么也没买。
@@ -268,6 +271,7 @@ stuck.open: 让一支小队远离对手，就能继续。
 rival.lost-base: {side}丢了基地
 rival.lost-base-text ore=0: 他们有了一座新基地。
 rival.lost-base-text: 好事：一部分矿石归你了。他们有了一座新基地。
+rival.lost-base-fog: 就算他们有了新基地，也藏在迷雾里。
 rival.cut: {side}被切成两块
 rival.cut-energy: 他们每回合多1块矿石。但切出去的小队要是能量不足，对你就是好事。
 rival.cut-ore: 对你不利：新基地会多给他们1块矿石。
@@ -562,7 +566,7 @@ said.off: {what}，关
 said.go-on: 继续
 said.skip: 跳过
 said.easier: 简单些，矿石+{ore}
-said.hard-coin: 困难，金币+1
+said.hard-coin: 再次造访，金币+1
 said.another-planet: 换一颗星球
 said.speaks: {who}：{words}
 said.count: {what}：{less}。
@@ -571,7 +575,7 @@ said.points: 得分{score}
 said.closed: 未开放
 said.open: 已开放
 said.won: 已赢下
-said.won-hard: 困难已赢下
+said.won-hard: 再次造访已赢下
 said.final: 最后一关
 said.gives: 给{gift}
 said.coins: 金币，{now}枚
