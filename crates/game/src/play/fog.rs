@@ -5,8 +5,10 @@ use std::borrow::Cow;
 use kit::Picture;
 use planet::{Home, Known};
 use rivals::Mind;
-use rules::{Event, Fog, Free, Logic, Rival, Seen, State, Tile, TileId, seen};
+use rules::{Command, Event, Fog, Free, Logic, Rival, Seen, State, Tile, TileId, seen};
 
+use super::hand::Hand;
+use super::hud::Chosen;
 use super::{Play, motion};
 use crate::free::scenery;
 use crate::match_::{Match, PLAYER, Scenery, Terms};
@@ -91,32 +93,42 @@ pub(crate) fn is_home(state: &State, tile: &Tile) -> bool {
     tile.land && (state.fog.is_none() || tile.side == Some(PLAYER))
 }
 
-/// A free planet in fog, after a bot has played so many turns for red, and what is in hand. `near`: so much nearer than
-/// the whole planet.
-fn scene(number: u32, turns: u32, home: Home, near: f64, tap: bool) -> Box<dyn Place> {
+/// What a scene shows of a planet in fog.
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum Shows {
+    Whole,
+    Near,
+    /// A unit is chosen: what it can reach is bright, as far as one sees.
+    Unit,
+    /// A finger was on the clouds.
+    Tap,
+}
+
+/// A free planet in fog, after a bot has played so many turns for red and red has then done nothing for some more, so that
+/// it lost land it has seen.
+fn scene(number: u32, [plays, rests]: [u32; 2], home: Home, shows: Shows) -> Box<dyn Place> {
     let mut level = Free::of(number).expect("a scene has a planet").level();
     Fog::lay(&mut level.first);
     let scenery = Scenery { home, ..scenery(&level) };
     let mut game = Match::with(&level, Terms { scenery, ..Terms::default() });
-    for turn in 0..turns {
-        let red = Rival { side: PLAYER, hostility: 40, logic: Logic::Short };
+    let red = Rival { side: PLAYER, hostility: 40, logic: Logic::Short };
+    while game.state().turn < plays + rests && game.winner().is_none() {
         let mut mind = Mind::new(game.state(), red, number);
-        while game.state().turn == turn && game.winner().is_none() {
-            let command = if game.state().side == PLAYER { Some(mind.choose(game.state())) } else { None };
-            match command {
-                Some(command) => drop(game.send(command).expect("a bot gives legal commands")),
-                None => drop(game.rival()),
-            }
+        while game.state().side == PLAYER && game.winner().is_none() {
+            let rests = game.state().turn >= plays;
+            let command = if rests { Command::End } else { mind.choose(game.state()) };
+            game.send(command).expect("a bot gives legal commands");
         }
+        while game.rival().is_some() {}
     }
-    Box::new(Clouds { play: Play::scene(game), near, tap })
+    let unit = game.answers().useful.units.first().filter(|_| shows == Shows::Unit);
+    let hand = Hand { chosen: unit.map(|at| Chosen::Unit(*at)), ..Hand::default() };
+    Box::new(Clouds { play: Play::holding(game, hand), shows })
 }
 
-/// Such a match, from nearby or with a finger on what was never seen.
 struct Clouds {
     play: Play,
-    near: f64,
-    tap: bool,
+    shows: Shows,
 }
 
 impl Place for Clouds {
@@ -126,13 +138,14 @@ impl Place for Clouds {
 
     fn frame(&mut self, shared: &mut Shared, seconds: f64, picture: &mut Picture) -> Frame {
         self.play.ready(shared);
-        if let Some(stage) = self.play.stage.as_mut().filter(|_| self.near > 0.0) {
-            stage.aside(0.0, std::mem::take(&mut self.near));
-        }
-        if std::mem::take(&mut self.tap) {
-            let state = shared.save.playing.as_ref().expect("it is played").state();
-            let never = (0..state.tiles.len()).find(|at| has(state, *at) == Seen::Never);
-            self.play.hand(shared, never);
+        match std::mem::replace(&mut self.shows, Shows::Whole) {
+            Shows::Near => self.play.stage.iter_mut().for_each(|stage| stage.aside(0.0, 1.0)),
+            Shows::Tap => {
+                let state = shared.save.playing.as_ref().expect("it is played").state();
+                let never = (0..state.tiles.len()).find(|at| has(state, *at) == Seen::Never);
+                self.play.hand(shared, never);
+            }
+            _ => {}
         }
         self.play.frame(shared, seconds, picture)
     }
@@ -143,18 +156,19 @@ impl Place for Clouds {
 }
 
 pub(crate) const SCENES: &[Scene] = &[
-    ("fog", || scene(4_120_007, 2, Home::ICE, 0.0, false)),
-    ("fog-near", || scene(4_120_007, 2, Home::ICE, 1.0, false)),
-    ("fog-lava", || scene(5_220_007, 4, Home::LAVA, 0.0, false)),
-    ("fog-lava-near", || scene(5_220_007, 4, Home::LAVA, 1.0, false)),
-    ("fog-moor", || scene(5_220_007, 4, Home::MOOR, 0.0, false)),
-    ("fog-moor-near", || scene(5_220_007, 4, Home::MOOR, 1.0, false)),
-    ("fog-tap", || scene(4_120_007, 1, Home::ICE, 0.0, true)),
+    ("fog", || scene(4_120_007, [1, 0], Home::ICE, Shows::Whole)),
+    ("fog-lava", || scene(5_220_007, [3, 0], Home::LAVA, Shows::Whole)),
+    ("fog-lava-near", || scene(5_220_007, [3, 0], Home::LAVA, Shows::Near)),
+    ("fog-moor", || scene(5_220_007, [3, 0], Home::MOOR, Shows::Whole)),
+    ("fog-before", || scene(5_220_007, [6, 8], Home::ICE, Shows::Whole)),
+    ("fog-before-lava", || scene(5_220_007, [6, 8], Home::LAVA, Shows::Whole)),
+    ("fog-unit", || scene(5_220_007, [6, 4], Home::MOOR, Shows::Unit)),
+    ("fog-tap", || scene(4_120_007, [1, 0], Home::ICE, Shows::Tap)),
 ];
 
 #[cfg(test)]
 mod tests {
-    use rules::{Command, Cover};
+    use rules::Cover;
 
     use super::*;
     use crate::Screen;
