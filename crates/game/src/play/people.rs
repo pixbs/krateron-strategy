@@ -19,7 +19,7 @@ impl Play {
     /// The turn of another person has begun: nothing of the one before is left in hand.
     pub(super) fn pass(&mut self, game: &Match) {
         self.stop();
-        (self.tapped, self.passed) = (false, self.time);
+        (self.tapped, self.looks, self.passed) = (false, false, self.time);
         self.fled.clear();
         self.opens(game);
     }

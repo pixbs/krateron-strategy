@@ -2,9 +2,9 @@
 
 Version 1.1 showed a planet from far away and said almost nothing. It was hard to see, and nobody told why one wins or loses. So the game comes near, and it speaks. Numbers marked "bot" were measured with the real rules.
 
-**The story in one breath.** Half of basalt follows another leader. The player leads the rest: wins the first planet back, makes basalt one people again, then goes on through five more solar systems, with Ring and later Hood beside them. One planet is one match.
+**The story in one breath.** Half of basalt follows another leader. The player leads the rest: wins the first planet back, makes basalt one people again, then goes on from solar system to solar system, with Ring and later Hood beside them. One planet is one match.
 
-The campaign, six short stories, who says what and why a planet is fought for: [story.md](story.md). Each solar system has a page: [systems](systems).
+The campaign, a short story for each solar system, who says what and why a planet is fought for: [story.md](story.md). Each solar system has a page: [systems](systems).
 
 ## The loop
 
@@ -47,7 +47,7 @@ How they are drawn: `docs/interface.md`, "Marks on the ground". Picture: [phone]
 | The ring speaks | The planet turns to what it speaks of. Nothing hops | Keys are away. It stands at the left behind a white sheet with its words. A tap shows all letters, the next one goes on, Skip ends it, the pause opens. In the middle of a turn a tap on a tile sends it away and counts for the tile |
 | Nothing chosen | Over what is ready something hops, all else is still | End turn is quiet. A key for each unit that can act and each base that can buy, with its ore where there are several, `Build` if only land can. A tap on one chooses it |
 | A unit chosen | Its lines, where it can go, all else dark, the own base and own towers too | Its name and one line. One key: rank up, with the price |
-| A base chosen | Its lines, where a new unit can stand, on own land and on any other beside it that rank 1 may enter, a rival's too. `target` over his panels. All else dark | Its name and one line: on own land the unit can still move, on new land it has moved. One key: unit, with the price. The tiles are bright at once. A tap on one buys it. The new unit is chosen, but not where it has moved: there it kneels and nothing is chosen. The base and the towers are never among them |
+| A base chosen | Its lines, where a new unit can stand, on own land and on any other beside it that rank 1 may enter, a rival's too. `target` over his panels. All else dark | Its name and one line: on own land the unit can still move, on new land it has moved. One key: unit, with the price. With the skill Barter a second one. The tiles are bright at once. A tap on one buys it. The new unit is chosen, but not where it has moved: there it kneels and nothing is chosen. The base and the towers are never among them |
 | An own empty tile chosen | Its lines. While a key is pressed, its ghost stands on the tile | Its name and one line. Up to three keys: tower, panels, drill, each with picture and price. While one is pressed the plate says what changes a turn |
 | An own tower chosen | Its lines. The tiles it guards are bright, all else dark | Its name and one line. One key: high tower |
 | Too dear | Nothing hops over the base | The key is night and keeps its price. A tap shakes it, and the line says what is missing |
@@ -92,7 +92,7 @@ Until 2026-12-27 a match was played at Near from 62° above the ground. The appr
 | Moment | The camera |
 |---|---|
 | A match opens | On the whole planet, and it stays there. It is turned to the own base and units: 30° from the middle at most, or as near as every rival's base stays within 68°. A level with the line `north` opens with north up instead |
-| The own turn | Still. It moves for a drag, for a chosen thing that is out of sight, for the ring as below, and for the count on End. Then only as far as it must, and as near as before. On the whole planet a tap on a tile under 44 points comes nearer first, once, and not if what is chosen can go there |
+| The own turn | Still. It moves for a drag, for a chosen thing that is out of sight, for the ring as below, and for the count on End. Then only as far as it must, and as near as before. On the whole planet a tap on a tile under 44 points comes nearer too, once, and not if what is chosen can go there. The tap counts. Who misses a unit that is ready by two pixels has met it, but not where what is chosen can go |
 | The rival's turn | As near as the player was. It turns to this move and to the next one, if both fit in one picture. What this move takes is never at the rim: its tile is at least half as wide as from right above. It goes out only for a move that does not fit, and comes no nearer until the side is done. With Follow rivals off in the settings it stays where the player left it, in the turn and after it; lines, flashes and the plate stay, and what was lost is told as ever |
 | The ring names a place | Goes there, so that it lies beside the ring, and back when all is said |
 | Two fingers, the wheel | Free between the whole planet and the nearest |
@@ -122,7 +122,7 @@ A base is found after 4 turns on size 4, 3 in the best tenth, by units that only
 
 ## The map
 
-Four galaxies, each has six solar systems, each of them three to five planets. So far Home is written, with 21 planets. Pictures: [a galaxy](interface/map-galaxies-phone.png), [a sun](interface/map-phone.png). The stories stand in `docs/systems`.
+A galaxy has up to six solar systems, each of them three to five planets. Pictures: [a galaxy](interface/map-galaxies-phone.png), [a sun](interface/map-phone.png). The stories stand in `docs/systems`.
 
 - One space, three distances: one galaxy, one sun, one planet. A tap goes nearer, the key at the left goes out, each step is one flight. `docs/interface.md`, "Map".
 - From the title the next planet is near: two taps to its match. Map after a match shows its sun, and after a win that opens a solar system that one.
@@ -131,7 +131,7 @@ Four galaxies, each has six solar systems, each of them three to five planets. S
   - After a second visit it is the next planet that was won and not visited a second time, in the order of the map, then as after a first win.
   - No planet is left: the star is Map.
 - **The galaxies follow one another**: Home, Lost things, Swapped houses, Far out, and behind them one day the open sky. The next one is not to be seen before this one is complete, that is when its last solar system is won. Then the map moves over to it by itself, and from then on a swipe leads there and back. Each has one solar system that opens with it, four in any order, and a last one that opens after 3 of these 4, so nobody is stuck on one planet. Home is older and opens as said below.
-- Free play and the weekly planet stand in every galaxy at the same place, and are the same everywhere.
+- Free play and the weekly planet stand in every galaxy, and are the same everywhere.
 - **Tuff** first, one planet after the other. It opens Obsidian, and that opens Galena, Amber and Flint, in any order. Any two of these three open Granite.
 - A solar system of Home: an entrance, two planets in any order, a final one. Galena and Granite have no entrance. The final planet has a ring and the outermost orbit. Who has won it has won the solar system.
 - A closed planet says what must be won first.
@@ -143,10 +143,14 @@ Four galaxies, each has six solar systems, each of them three to five planets. S
 | Chain | Tier 1 | Tier 2 | Tier 3 |
 |---|---|---|---|
 | Units | Rank 2, 31 | none | Rank 3, 35 |
-| Energy | Panels, 32 | Crossing, 73 | Again, no planet |
+| Energy | Panels, 32 | Crossing, 73 | Again, 106 |
 | Ore | Drill, 33 | Harvest, 38 | Deep drill, 50 |
-| Towers | Tower, 40 | High tower, 41 | none |
+| Towers | Tower, 40 | High tower, 41 | Gate, 100 |
+| Ways | Long walk, 87 | Ram, 107 | Landing, 116 |
+| Care | Bright panels, 62 | Ember, 83 | Gardener, 92 |
+| Trade | Salvage, 66 | Barter, 78 | Call-up, 96 |
 
+- A skill that is found brings those before it in its chain.
 - On every planet red can learn what it has found, nothing else. Played again later, a planet has more to learn.
 - What was not found does not exist yet: no key, no number. On the screen of the skills it is a dark hexagon with its name and the planet that gives it, if one does.
 
@@ -154,8 +158,8 @@ Four galaxies, each has six solar systems, each of them three to five planets. S
 
 Each solar system has a page, `docs/systems/flint.md`, with all that belongs to its planets: what is new, how they are won, hard, every word. In its tables `has`: learnt by the rival at the start. "Turns": the `par` of the score, what a player needs who plays it really well. The bots measure it, hard has its own. `card` stands on the map. The checks below decide.
 
-- Red starts with what the planet needs: ore for one skill and one unit at least. After Tuff Rank 2 is learnt at the start, so that the new idea is the next step.
-- All land is in reach on foot, but for towers that stand apart as a wall: The joust. Each map is the same seen from every base, and every base lies within 50° of the middle, so that the first picture shows them all. What differs is what a side starts with.
+- Red starts with what the planet needs: on most ore for one skill and one unit. After Tuff Rank 2 is learnt at the start, so that the new idea is the next step.
+- All land is in reach on foot, but for towers that stand apart as a wall: The joust. Every base lies within 50° of the middle, so that the first picture shows them all.
 - **Hard** opens for a planet when it is won. Its key says Second visit: who lives there knows you, and tells why there is trouble again. The same map, every rival one step sharper (random, short, greedy; a greedy one gets hostility +20), and one thing that is new.
 - Who has won a level of 1.1 has won the planet that took its place, `was`: 31 of 1, 32 of 2, 33 of 3, 34 of 4, 40 of 6, 35 of 9, 42 of 12, 43 of 13, 44 of 14, 45 of 17, 41 of 19, 38 of 20, 39 of 21, 36 of 22, 37 of 23. Such a win has its coin but no score, and its planet looks as it begins.
 - 46, Krateron, is the last planet of the game. Who won it on the map of eight systems has won it.
@@ -169,7 +173,7 @@ The ring is a ring of light on a stand, and its voice is the wave in it. Eight m
 - It is dry and short. Two sentences at a time, no exclamation mark, no praise for nothing.
 - They speak at a moment, about what is on the screen just then. Each moment once, never twice in a row, never while something moves.
 - What was heard is kept. On a planet that was won he is silent at the start, or says `again` once, and `hardstart` before the first second visit. A win of 1.1 does not count for that: who comes from there has not met what it teaches now, and the map puts the first such planet in hand.
-- The key Talks in the settings: once, as above and at first, or at every visit. Then each new match on a planet of the campaign tells what stands in its own file again, start, middle, win, on planets that are won too, played hard too. What it takes from another planet is said once. A galaxy begins again only on a planet that is open from its start. A match that is gone on with repeats nothing: the line `told` of the save. It holds from the next match on, Again is one too. The lessons below come once either way. Back to once: what was heard stays heard.
+- The key Talks in the settings: once, as above and at first, or at every visit. Then each new match on a planet of the campaign tells what stands in its own file again, start, middle, win, on planets that are won too, played hard too. What it takes from another planet is said once. A solar system begins again only on a planet that is open from its start. A match that is gone on with repeats nothing: the line `told` of the save. It holds from the next match on, Again is one too. The lessons below come once either way. Back to once: what was heard stays heard.
 - The key Talks anew: after one question everything counts as not heard, the talks of all planets, what the ring explains, the lessons, the end of each solar system, on planets that are won too. Nothing else changes, the guide keeps its pages, and a match that runs goes on: its next moment speaks. Again tells from the first talk. The line `unheard` of the save.
 - What the player did unasked, a skill learnt, a unit bought, he does not explain any more.
 - A tap on what his last word speaks of ends it and chooses that thing.
@@ -179,7 +183,7 @@ The ring is a ring of light on a stand, and its voice is the wave in it. Eight m
 
 | Moment, `say` | When |
 |---|---|
-| `begin` | before `start`, on the planet of a solar system that is opened first, and never again. It stands at the top of the galaxy's file |
+| `begin` | before `start`, on the planet of a solar system that is opened first, and never again. It stands at the top of the file of the solar system |
 | `start` | the flight down has ended. Up to three talks one after the other |
 | `claim` | the first tile was taken. Said once on each planet that has words of its own for it |
 | `ore` | the base can pay for something for the first time |
@@ -197,7 +201,7 @@ The ring is a ring of light on a stand, and its voice is the wave in it. Eight m
 | `poor` | 12 energy or more in the store and 3 more a turn, 5 ore or less, and a drill can be built or learnt. Not where energy wins |
 | `warn` | a rival lacks two tiles or less, where the goal has not to be held, and a unit can take one of his now |
 | `win` | on the screen of the end, at the first win |
-| `loss` | on the screen of the end, one line of the rival, then the advice. It stands at the top of the galaxy's file |
+| `loss` | on the screen of the end, one line of the rival, then the advice. It stands at the top of the file of the solar system |
 
 `warn`, `count` and `hold` are said by the guide only.
 
@@ -219,6 +223,7 @@ A new thing shows itself at work until the player has done it once: a small scen
 - One at a time, in the order below. One that cannot be done in the next turn makes room for one that can.
 - The key that leads there is white, step by step: `Build`, then `Panels`. Win and End turn go first. `Build` is there for a lesson also while a base can buy.
 - Something is chosen, a tap has an answer, or the match can be won: that goes first, then the lesson is back.
+- In a low window the plate lies over the lower part of the planet. Who turns the planet wants to see it: every plate that nobody asked for goes, and is back with the next tap or turn.
 - A save from before the lessons knows what its won planets give or teach.
 - On the planets of the map and in free play. Less motion: the scene stands at its last moment.
 
@@ -239,12 +244,12 @@ A new thing shows itself at work until the player has done it once: a small scen
 Shown when a planet is won: [phone](interface/win-phone.png), [desktop](interface/win-desktop.png). The rules: `docs/rules.md`, R-STAT-03 and 04.
 
 - **Score**: 100, less 3 for each unit lost, 10 for each base lost, and for turns over the good number a part of 50: twice as many take 50. Never below 10. Who meets the goal and plays on pays for no turn after that one, but for each unit and base he still loses. 100 is for a planet played really well, a first win is worth 60 to 90. The three rows are shown, and the ring says of the one that took most: "In 9 turns it is worth more." Or: "With no unit lost", "With no base lost". The best is kept and stands on the card of the map.
-- **Coins**: 1 for a planet, 2 for 42 to 45. **Hard** gives 1 more. 46 in all. A favour gives 1: "Favours". Each is given once.
+- **Coins**: 1 to 3 for a planet, `coins` in its level. **Hard** gives 1 more. A favour gives 1: "Favours". Each is given once.
 - **Easier**, after a loss: the same match with 5 ore more, which its key says. A hard one stays hard. The win counts like any other.
 - **Coins buy a look**, R-STAT-05: 6 for the units of a race, 10 for its buildings, 4 for its planet. The stealth keep is for sale once Obsidian is won, the saucer with Galena, the tether with Amber, the white shell with Flint, the desert fortress with Granite. The list: `WARES` in `crates/game/src/score.rs`, a line for each thing.
 - **Colours**: the twelve sets that are no race's are for sale one by one, each once the solar system is won that shows it first. Those of a race come with its planet. The ground is chosen with the planet of a race, the colours apart, so they mix. Pairs that no level may have are refused here too: "Not on this ground".
 - **The last look, Everybody**, costs nothing: it comes with the win of Krateron, units and buildings apart, and has a shelf of its own. The three of a squad are of three peoples, and each kind of building is that of another one: base stealth keep, panels white shell, drill saucer, tower tether, high tower desert fortress. `Race::Every` and `Dress::Every` in `crates/planet/src/build/world.rs`.
-- **What can be earned and what it costs.** A planet gives 2 coins with its hard win, a few give 3. All of them buy about two thirds of everything, and a test counts that from the map: `the_coins_of_all_planets_buy_about_two_thirds_of_what_is_sold_with_them`.
+- **What can be earned and what it costs.** A planet gives 2 to 4 coins with its hard win. All of them buy about two thirds of everything, and a test counts that from the map: `the_coins_of_all_planets_buy_about_two_thirds_of_what_is_sold_with_them`.
 
 | Solar systems | Coins | Put up for sale | Cost |
 |---|---|---|---|
@@ -253,12 +258,12 @@ Shown when a planet is won: [phone](interface/win-phone.png), [desktop](interfac
 | Salt, Chalk, Opal, Jasper, Gneiss, Quartz | 2 or more a planet | copper, rose, bone and mint: 18 each | 72 |
 | Marble, Clay, Agate, Coral, Garnet, Krateron | 2 or more a planet | ember and dark red: 24 each | 48 |
 
-- The map shows the coins that can be spent, the receipt all that were earned. A tap on the coins of the map leads to the store, and from there back to the map as it was: `docs/interface.md`, "The store". `Save::buy` is the only way to buy: it asks for the coins, the galaxy, and whether it is there already.
+- The map shows the coins that can be spent, the receipt all that were earned. A tap on the coins of the map leads to the store, and from there back to the map as it was: `docs/interface.md`, "The store". `Save::buy` is the only way to buy: it asks for the coins, the solar system, and whether it is there already.
 - The save keeps by name what was bought, what was paid and what is chosen.
 
 ## Achievements
 
-55 of them, the same on every device. The game finds out what was achieved and tells its shell, which hands it to the stores. No screen of the game shows them: two keys in the pause of the map open those of the phone. The list is `crates/game/achievements.txt`: id, points, steps, in the order players see them.
+The same on every device. The game finds out what was achieved and tells its shell, which hands it to the stores. No screen of the game shows them: two keys in the pause of the map open those of the phone. The list is `crates/game/achievements.txt`: id, points, steps, in the order players see them.
 
 | Id | Name | What one does | Points | Steps | From |
 |---|---|---|---|---|---|
@@ -321,7 +326,7 @@ Shown when a planet is won: [phone](interface/win-phone.png), [desktop](interfac
 - **From the save**: counted each time from the wins, the skills, the coins and what was bought. So who comes from an older version has them at once. 46 counts as any other. Coins that were spent count too.
 - **From the match**: noted in the save when the turn or the match ends, for Undo can take a turn back. `done` holds the ids, `count spires 12` and `count free 3` what goes on over many matches. A match that is opened again is played again from its commands, and that notes nothing.
 - A unit that falls with its land counts for `cut` and for `three`. A rival held enough land when one of his turns ended with the share the planet asks for. `whole`, `land`, `late` and `moved` can be won in free play too, and Easier counts like any other win.
-- `hold` and `fog` ask what the planet was at its start. Fog that went away midway counts. Both can be won in free play and in the weekly planet too.
+- `hold` and `fog` ask what the planet was at its start. Fog that went away midway counts. Both can be won in free play too. The weekly planet has neither.
 - `favour` comes from the save: one favour that is done. The name of an achievement carries the joke of its solar system, never its end.
 - `week1` and `week5` count the weeks whose best score is over 0. A win there counts for `free1` and `free10` too.
 - **Told** in `Output::achieved`, once after the start, then when it has changed: all that has begun, one a line with how far it is, `first 1`, `planets21 14`. Then `score 1312`: the best scores of all planets of the map, normal and hard, added. A first start tells nothing.
@@ -364,7 +369,7 @@ All lines of 1.1 stay, these are new:
 | `star hole 16` | at the top of a galaxy's file: what burns in its middle, `sun`, `two` or `hole`, and its radius where there is room. No line: `sun 17` |
 | `checked` | at the top of a galaxy's file: its planets are finished, the bots test them in `cargo x check` |
 | `gives tower` | what the win gives, if anything: a skill, or `free`, `size6`, `rivals3`, `sharp3`, `hold`, `fog`, `end` |
-| `say <moment> <who> <mood>` | who: `ring`, `hood`, `machine`, `officer`, `ticket` (the officer behind a counter), `lady`, `commander`. Moods: `calm`, `glad`, `low`, `thinking`, `surprised`, `worried`, `angry`, `alarm`. Without both it is the ring. `ring calm drill`: he speaks of the nearest `base`, `drill`, `panels`, `tower` or `high` of a rival, and the planet shows it. Several of one moment follow each other. `say begin` and `say loss` stand at the top of a galaxy's file |
+| `say <moment> <who> <mood>` | who: `ring`, `hood`, `machine`, `officer`, `ticket` (the officer behind a counter), `lady`, `commander`, and who came after them: `FIGURES` in `crates/rules/src/level.rs`. Moods: `calm`, `glad`, `low`, `thinking`, `surprised`, `worried`, `angry`, `alarm`. Without both it is the ring. `ring calm drill`: he speaks of the nearest `base`, `drill`, `panels`, `tower` or `high` of a rival, and the planet shows it. Several of one moment follow each other. `say begin` and `say loss` stand at the top of a galaxy's file |
 | `when round 5 spires 12 14` | something happens midway, below |
 | `wave 4 blue rank1 12 14` | when round 4 begins these units of blue stand on these tiles. Nobody speaks of it, but in round 3 a mark in the colour of blue stands there, and a tap says what comes. Who stands there first keeps it out |
 | `goal hold 12` | the player has to hold out: a base of his still stands after 12 rounds. No `par`, it is 13 by itself |
@@ -418,7 +423,7 @@ say midway2 ring thinking
 | `hardstart` | in place of `start` on the second visit, which is hard: why there is trouble again. No `hard` before it. None: `start` |
 | `visit` | in place of the card of a planet that was won: one line by who lives there, two rows of 30 letters. No name stands before it: a row is as long as the room on a lying phone |
 
-- New planets have new numbers, 31 to 52. **The 23 levels of 1.1 stay in `campaign.txt`**, so that an old save opens and an old match goes on. Nobody sees them on the map.
+- The planets have numbers from 31 on. **The 23 levels of 1.1 stay in `campaign.txt`**, so that an old save opens and an old match goes on. Nobody sees them on the map.
 - A match keeps what red had found when it began. So it plays the same again.
 
 ## A race
@@ -532,8 +537,8 @@ In the pause, and from the map. One page for each thing: a small real scene that
 
 In the pause of the map, `crates/game/src/logbook.rs`. It turns its pages as the guide does. Nothing in it can be lost or has to be done.
 
-- **Figures**: a page for each one that speaks on the map, in the order in which one meets them. Met is who speaks on a planet the player has been on. He says one line, and another one once more of the story is over: which galaxy has to be won for it stands beside the line in `lines`. Who was not met is a dark shape without a name.
-- **Peoples**: a page for each, in the order of the store: its base and its units on its own planet, and one sentence. It is there once the player was on a planet of its galaxy.
+- **Figures**: a page for each one that speaks on the map, in the order in which one meets them. Met is who speaks on a planet the player has been on. He says one line, and another one once more of the story is over: which solar system has to be won for it stands beside the line in `lines`. Who was not met is a dark shape without a name.
+- **Peoples**: a page for each, in the order of the store: its base and its units on its own planet, and one sentence. It is there once the player was on a planet of its solar system.
 - **Planets**: the last page. Each galaxy the map shows, with how many of its planets are won and a dot for each planet, red once it is won, apart by solar system. Ring stands behind it: it keeps the count. A new galaxy is there by itself.
 - All figures have their first line already, also those whose planets are not on the map yet: a figure is there by itself as soon as a level lets it speak. A new `Figure` does not build without its line, `logbook.<figure>.1` in all languages and its place in `lines`. More lines once more of its story is over. A new people comes with its things in the store.
 
@@ -637,9 +642,9 @@ They cost little and find what is confusing, dead, too long or unfair. No bot pr
 |---|---|---|
 | Nobody: red only ends its turns | every planet | loses, in 40 turns at most. So each can be lost |
 | Follows the lights: only what is ready, in random order, learns as soon as it can pay | Tuff | wins 95 % or more, on First steps 90 % also after two turns in which it did nothing |
-| The same, with the three skills of Tuff | every planet that opens with its galaxy, after Tuff | wins 30 to 95 %, The meeting 80 % or more |
-| The good bot with the three skills of Tuff | every planet after Tuff: of the galaxies that give more one can be left out | wins 60 to 95 %, 60 % or more on those that open with their galaxy |
-| The good bot with the eight skills of the campaign | every planet, hard | wins 35 to 75 % |
+| The same, with the three skills of Tuff | every planet that opens with its solar system, after Tuff | wins 30 to 95 %, The meeting 80 % or more |
+| The good bot with the three skills of Tuff | every planet after Tuff: of the solar systems that give more one can be left out | wins 60 to 95 %, 60 % or more on those that open with their solar system |
+| The good bot with the eight skills of Home | every planet, hard | wins 35 to 75 % |
 | The good bot | everywhere | 45 turns at most. `par` is the turn in which the fastest quarter of its wins ends, normal and hard. On The closed gate it never learns Rank 2: there `par` is a turn less than the lights need |
 | The good bot, `cargo x play weeks`, each planet of `weeks.txt`, 40 matches | the weekly planet | wins 60 % or more, 45 turns at most, and `par` as on the map |
 | The good bot, `cargo x play free`, 200 planets of each kind | free play | wins 60 % or more against sharp 1 and 2, 45 turns at most |

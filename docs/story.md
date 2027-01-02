@@ -10,7 +10,7 @@ For everybody who writes words, in any language. What each language decides firs
 - The game speaks in pictures of food and light: units eat, panels feed, a unit goes dark. They are meant.
 - All who speak are robots with a sound wave for a face: no eyes, no mouth, no breath. "The people" who left the machines are their owners of old.
 - The player has no name and no gender. The others notice the silence and joke about it.
-- Six short comedies. No war, no villain: each rival is a neighbour with a quirk. A solar system is named after a kind of rock.
+- Short comedies, one for each solar system. No war, no villain: each rival is a neighbour with a quirk. A solar system is named after a kind of rock.
 - Short, warm, dry. Small words, whole sentences, no slang. English never shortens "do not". Figures differ by what they say, not by slang or broken grammar.
 
 ## Rules of the story
@@ -19,23 +19,25 @@ For everybody who writes words, in any language. What each language decides firs
 - The player leads basalt, is the main character and says nothing. Ring and Hood talk to the player, and the player decides.
 - What is said before a match gives a clear reason to take this planet.
 - No hint gives the end of a story away.
-- What is said on a planet that was won, `again`, `hardstart` and `visit`, knows only that this planet was won. It holds before the end of its galaxy and after it.
+- What is said on a planet that was won, `again`, `hardstart` and `visit`, knows only that this planet was won. It holds before the end of its solar system and after it.
 - A second visit has a reason out of the planet's own story, and that reason is what is harder on the map.
 - The machines of the saucer are half mindless and stuck in a loop.
 - No humans.
 
 ## Solar systems
 
-| Solar system | Entrance | Free, in any order | Final | Rival |
-|---|---|---|---|---|
-| Home, fixed order | First steps | The closed gate | The other leader | the other half of basalt |
-| Stealth keep | The meeting | The lookout, The quiet planet | The stolen base | the troop of Hood |
-| Saucer | none | The field, The workshop | The main building | the machines |
-| Tether | The arrival | Counter 1, Counter 2 | The last gate | the officers of the station |
-| White shell | The new neighbour | The garden, The terrace | The best view | the white shell |
-| Desert fortress | none | The outer wall, The back door | The heart | its defenders |
+### Home, the first galaxy
 
-- Home opens the stealth keep. That opens saucer, tether and white shell, in any order. Any two of these three open the desert fortress.
+| System | Entrance | Free, in any order | Final | Rival |
+|---|---|---|---|---|
+| [Tuff](systems/tuff.md), fixed order | First steps | The closed gate | The other leader | the other half of basalt |
+| [Obsidian](systems/obsidian.md) | The meeting | The lookout, The quiet planet | The stolen base | the troop of Hood, stealth keep |
+| [Galena](systems/galena.md) | none | The field, The workshop | The main building | the machines of the saucer |
+| [Amber](systems/amber.md) | The arrival | Counter 1, Counter 2 | The last gate | the officers of the tether |
+| [Flint](systems/flint.md) | The new neighbour | The garden, The terrace | The best view | the white shell |
+| [Granite](systems/granite.md) | none | The outer wall, The back door | The heart | the defenders of the desert fortress |
+
+- Tuff opens Obsidian. That opens Galena, Amber and Flint, in any order. Any two of these three open Granite.
 - The entrance opens the two free planets, both of them open the final one.
 - Hood joins after The stolen base and speaks in all later solar systems.
 
@@ -71,7 +73,7 @@ Once a year all peoples change houses. This year the keys were mixed up, so unit
 How to read a page of `docs/systems`:
 
 - The first table is the system: who lives there, the story, its joke and its end, the sides and the look.
-- "The planets": one row a planet. Sizes, stores and rounds are first guesses, the bots measure them: `cargo x play`. Midway is an event of #892, holding out and its waves #891, fog #893.
+- "The planets": one row a planet. Sizes, stores and rounds are those of its level file, measured by the bots: `cargo x play`. Midway, holding out, waves and fog: `docs/rules.md`.
 - "The words": every line in English, by planet and moment, with who says it and the mood. A `visit` is two rows of a card with " / " between them, as the cards are.
 - Moments as in `docs/play.md`, "Who speaks", and four more: `midway` with its event, `again` before a planet that was won, in place of `start`, `hardstart` before a second visit, `visit` on the card of a planet that was won. `loss` is one line for the whole system.
 - Ring explains only what is new on that planet. A word in code marks behind his mood: the planet shows that thing of the rival.
@@ -100,7 +102,7 @@ Larger planets, three and four sides. Marble is first, Krateron last and the end
 | Ring | the player's side, the guide | yes |
 | Hood | stealth keep, then the player's side. The comic relief | yes |
 | Machine | saucer | yes, `lid` |
-| Officer | tether | yes, `cap`. At Counter 1 and Counter 2 `ticket` |
+| Officer | tether | yes, `cap`. Behind a counter `ticket` |
 | Lady | white shell | yes, `harp` |
 | Commander | desert fortress | yes, `hat` |
 | Lamp | Jet | yes, `lamp` |
@@ -115,7 +117,7 @@ Larger planets, three and four sides. Marble is first, Krateron last and the end
 | Plug | Coral: the exchange | yes, `plug` |
 | The other Ring | Garnet: the other half of basalt | yes, `other`: as Ring, its light blue |
 
-The four names are working names. The drawings: `art/source/characters`.
+The drawings: `art/source/characters`.
 
 ### How each talks
 
@@ -176,6 +178,6 @@ For a language with two forms.
 
 # The words
 
-What is said on each planet, by whom and how: `docs/systems`, a page for each solar system, with what its planets are and how they are won. The game reads the words from `crates/game/words/en`, a file for each galaxy.
+What is said on each planet, by whom and how: `docs/systems`, a page for each solar system, with what its planets are and how they are won. The game reads the words from `crates/game/words/en`, a file for each solar system.
 
 After a loss the rival says one line, then comes the advice of Ring. That line is the same on every planet of a solar system.

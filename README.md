@@ -9,7 +9,7 @@ Turn-based strategy on a small planet of ice and basalt. Claim land, lay panels 
 A unit is a squad of three.
 
 1. Tap what a light hops over: it can do something now.
-2. Tap a raised tile: your unit goes there, and the tile is yours.
+2. Tap a bright tile: your unit goes there, and the tile is yours.
 3. Tap your base to buy a unit, or an empty tile of yours to build.
 4. Tap End turn: the rivals move.
 
@@ -18,9 +18,9 @@ A unit is a squad of three.
 - The bar at the top shows whose the land is, and how much of it wins.
 - Undo takes back everything in your turn, as often as you like.
 
-Six galaxies with 21 planets. Most are won by holding land, some by making ore or energy. A planet you win can give a skill for good. You lead basalt, against its other half and then five more races. Ring guides you. Hood, a machine, officers, a lady and a commander have their say.
+A galaxy has solar systems, and each of them is a short story on three to five planets. Most planets are won by holding land, some by making ore or energy, some by holding out. Some lie in fog. A planet you win can give a skill for good. You lead basalt, against its other half and then five more races. Ring guides you, later Hood comes along, and whoever lives there has a say.
 
-After The stolen base free play opens: size, rivals and how sharp they are make a new planet, and its number gives a friend the same one. Drag turns the planet. Keys: arrows, M, Tab, Enter, Space ends the turn, Backspace undoes, Esc pauses.
+After The stolen base free play opens: size, rivals and how sharp they are make a new planet, and its number gives a friend the same one. Up to four people can play it on one device. The weekly planet opens with it: one planet for everybody, one try a day. Drag turns the planet. Keys: arrows, M, Tab, Enter, Space ends the turn, Backspace undoes, Esc pauses.
 
 The Android app is on the [releases](https://github.com/pixbs/krateron-strategy/releases). For an iPhone it has to be built with Xcode for now.
 
