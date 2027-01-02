@@ -27,6 +27,8 @@ pub(crate) const EASIER: i32 = 5;
 pub(crate) struct Scenery {
     pub looks: Looks,
     pub home: Home,
+    /// It opens with north up, whoever plays where.
+    pub north: bool,
 }
 
 impl Scenery {

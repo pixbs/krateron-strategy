@@ -91,7 +91,7 @@ Until 2026-12-27 a match was played at Near from 62° above the ground. The appr
 
 | Moment | The camera |
 |---|---|
-| A match opens | On the whole planet, and it stays there. It is turned to the own base and units: 30° from the middle at most, or as near as every rival's base stays within 68° |
+| A match opens | On the whole planet, and it stays there. It is turned to the own base and units: 30° from the middle at most, or as near as every rival's base stays within 68°. A level with the line `north` opens with north up instead |
 | The own turn | Still. It moves for a drag, for a chosen thing that is out of sight, for the ring as below, and for the count on End. Then only as far as it must, and as near as before. On the whole planet a tap on a tile under 44 points comes nearer first, once, and not if what is chosen can go there |
 | The rival's turn | As near as the player was. It turns to this move and to the next one, if both fit in one picture. What this move takes is never at the rim: its tile is at least half as wide as from right above. It goes out only for a move that does not fit, and comes no nearer until the side is done |
 | The ring names a place | Goes there, so that it lies beside the ring, and back when all is said |
@@ -308,6 +308,7 @@ All lines of 1.1 stay, these are new:
 | `was 4` | a level of 1.1. Who has won it has won this planet. The list stands under "The planets" |
 | `race yellow saucer` | how the base, the drills, the panels and the units of a side look: `shell`, `saucer`, `keep`, `fortress`, `tether`. No line: `basalt`. `race yellow saucer keep`: the buildings of the first, the units of the second. Rules, prices and rivals are the same for all |
 | `ground moss`, `colours sand` | what the planet is made of, and its colours: `ice`, `pearl`, `moss`, `lava`, `sand`, `moor` for both. Each line may stand alone. What is not said is that of the home of the first rival who is not basalt. Pairs on which words or sides are hard to see are refused: `UNREAD` in `crates/planet/src/home.rs`. To see them: `cargo x look colours-sand`, and in the scene `colours` a tap goes on to the next |
+| `north` | it opens with north up and its land in the middle, whoever plays where, so planets with the same land look the same. No line: the player's base lies low |
 | `hard <line>` | played hard, this line takes the place of the line that starts with the same word, for `stock`, `rival`, `learnt` and `skills` with the same side too |
 | `skills blue rank2 rank3` | what one side can learn. Red's list in the file is the least the planet needs, and what red has `learnt` must stand in it. In the game all that was found takes its place |
 

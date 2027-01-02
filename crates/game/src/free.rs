@@ -85,11 +85,12 @@ pub(crate) fn scenery(level: &Level) -> Scenery {
             left.retain(|other| *other != race);
             looks[rival.side as usize] = race.into();
         }
-        return Scenery { looks, home: Home::ICE };
+        return Scenery { looks, ..Scenery::default() };
     }
     let home = Home::of(&looks[PLAYER as usize + 1..]);
     let home = home.told(level.ground.as_deref(), level.colours.as_deref());
-    Scenery { looks, home: home.unwrap_or_else(|why| panic!("planet {}: {why}", level.id)) }
+    let home = home.unwrap_or_else(|why| panic!("planet {}: {why}", level.id));
+    Scenery { looks, home, north: level.north }
 }
 
 pub(crate) struct Setup {

@@ -190,6 +190,8 @@ pub struct Level {
     /// What the planet is made of and which colours it has, by its words too. None: the races of the rivals decide.
     pub ground: Option<String>,
     pub colours: Option<String>,
+    /// It opens with north up and its land in the middle. Else the base of the player lies low.
+    pub north: bool,
     /// The first moment, all but the random generator.
     pub first: State,
     /// What the win gives, by its word: a skill or a part of free play.
@@ -418,6 +420,7 @@ fn read_level((head, words): &Line, lines: &[Line], checked: bool) -> Result<Lev
         races: Vec::new(),
         ground: None,
         colours: None,
+        north: false,
         first: blank(),
         gives: None,
         says: Vec::new(),
@@ -468,6 +471,7 @@ fn read_level_line(level: &mut Level, stock: &mut [Store; 4], words: &[&str]) ->
         ["ground", ..] => return Err("a ground is `ground moss`".into()),
         ["colours", colours] => level.colours = Some(colours.to_string()),
         ["colours", ..] => return Err("colours are `colours sand`".into()),
+        ["north"] => level.north = true,
         ["rival", ..] => return Err("a rival is `rival yellow greedy hostility 40`".into()),
         _ => read_line(&mut level.first, words)?,
     }
