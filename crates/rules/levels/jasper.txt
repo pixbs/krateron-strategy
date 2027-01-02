@@ -57,7 +57,7 @@ hard par 11
 level 94
 after 93
 coins 2
-par 8
+par 7
 say start ring calm
 say start commander calm
 say start hood thinking
@@ -86,9 +86,9 @@ ground pearl
 colours rust
 spread 5
 goal land 60 turns 3
-stock red 9 10
+stock red 10 10
 stock blue 1 2
-rival blue short hostility 60
+rival blue short hostility 20
 land 0-4 5-8 61 15 19 22 24 60 45 9-11 65 46 12 13 68 66 29 16 20 23 58 17 18 21 32 34 51 55 100
 red 17 18 21 32 34 51 55 100
 blue 0-4 5-8 61 15 19 22 24 60 9-11
@@ -163,7 +163,8 @@ wave 9 blue rank2 5 15 8 24
 wave 9 blue rank3 46 32 4
 when round 6 energy red 9
 hard goal hold 12
-hard stock red 9 8
+hard stock red 8 7
+hard stock blue 6 8
 hard wave 3 blue rank1 9 16 46 32 4 68
 hard wave 5 blue rank1 5 15 4 46 32
 hard wave 5 blue rank2 10 20
