@@ -202,9 +202,29 @@ mod tests {
         let cut = Command::Move { from: 39, to: 66 };
         let events = apply(game.state(), cut).unwrap().1;
         game.send(cut).unwrap();
-        let words = line::Words::new("Blue lost 1 unit", "Cut off, with no room for a base.");
+        let words = line::Words::new("Blue lost 1 unit", "Cut off, with no free tile for a base.");
         assert_eq!(line::brought(&game, cut, &events), Some(words));
         assert_eq!(game.state().tiles[63].unit, None);
+    }
+
+    #[test]
+    fn who_joins_his_land_hears_why_ore_and_energy_change() {
+        for (there, name) in [
+            ("drill 38\nbase 40 68\nstore 40 5 7", "Your drill works again"),
+            ("base 38 40 68\nstore 38 1 1\nstore 40 5 7", "Your land is one again"),
+            ("panels 38\nbase 40 68\nstore 40 5 7", ""),
+        ] {
+            let first = format!(
+                "planet 3\nland 38-41 63 66 68\nsides red blue\nred 38 40 41\nblue 63 66 68\n{there}\nred rank1 41"
+            );
+            let first = first.parse().expect("a state that can be read");
+            let mut game = Match::start(&Level { first, ..campaign().swap_remove(10) });
+            let join = Command::Move { from: 41, to: 39 };
+            let events = apply(game.state(), join).unwrap().1;
+            game.send(join).unwrap();
+            let words = line::brought(&game, join, &events).map(|words| words.name);
+            assert_eq!(words.unwrap_or_default(), name);
+        }
     }
 
     fn told_by(game: &Game, words: &str) -> bool {
