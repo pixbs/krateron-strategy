@@ -350,6 +350,7 @@ impl Place for Guide {
 
 pub(crate) const SCENES: &[Scene] = &[
     ("guide", || Box::new(Guide { all: true, ..Guide::default() })),
+    ("guide-hold-out", || Box::new(Guide { page: Some(PAGES.len() - 1), all: true, ..Guide::default() })),
     ("guide-tower", || Box::new(Guide { all: true, ..Guide::at(Some(Skill::Tower)) })),
 ];
 
