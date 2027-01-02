@@ -1,0 +1,154 @@
+# Opal: the white period
+
+Planets 88 to 92 of the third galaxy, "Swapped houses". The Lady speaks. It gives Gardener. It goes on from Flint.
+
+A line has 136 letters at most. A card and a `visit` are two rows of 30 letters at most, ` / ` between them. Numbers are first guesses for the bots to measure.
+
+| | |
+|---|---|
+| Who lives there | The Lady and her white shell people. In the swap they drew the homes of the saucer: green moss, mushrooms, and the machines away for the year |
+| What she wants | Since your column became her view she is an artist. She makes these homes beautiful while their people are away: white, and without one plant |
+| Why one goes | She invites you and asks what you think. And the owners come back when the year ends: somebody should keep a corner as it was |
+| The story | The Lady paints the homes of people who are away, and asks the one who never speaks for an opinion. She takes the silence for criticism and paints more, planet by planet, until all is white. Then the owners come home and plant, and green comes up through her white |
+| The joke | An artist hears criticism in silence. And nothing is as stubborn as a plant |
+| The end | She looks at green on white, calls it her green period and says she planned it so. She gives her gardeners away: she needs them no longer |
+| The look | Units shell, houses saucer, ground moss. From green to white, as far as she has got: 88, 89 and 90 in the green of moss. 91 turns bone white in round 3. 92 is bone white and turns green again in round 6, when the owners are home |
+| Order | 88 first, then 89, 90 and 91 in any order, 92 last |
+
+## The planets
+
+| Planet | Idea of its own | n, land | The map in words |
+|---|---|---|---|
+| 88 The invitation | Gardener in her hands: mushrooms spread over free land and over yours, never over hers. Your land feeds less each turn, hers all of it. Clear yours, or take hers | 4, 40 | Two halves. Hers is bare. Yours and the free middle are a third mushrooms |
+| 89 A little to the left | Your base stands in her picture, and two of rank 2 come to move it. Rank 2 cannot take rank 2: raise your two units where they stand, in the two doors, and nobody gets through | 4, 34 | Your land lies round in the middle, hers all around it. Two door tiles join them |
+| 90 The caretaker | She is stronger than you, and her bare land feeds her units just so. But a machine of the house still plants: every third round mushrooms stand on six of her tiles, and some of her units go dark. Strike right after | 4, 38 | Two lands and a wide free middle. Hers bare and full of units |
+| 91 Wet paint | In round 3 she paints the far side in one stroke: it is hers, she holds 60 % at once, and it dries in 3 turns. Nobody stands on it: take it back tile by tile, before the count is up | 4, 40 | Your land and hers face each other. Behind both lies the far side: 16 free tiles in one piece, nearer to you |
+| 92 The white home, final | She needs a few tiles for her share, and you are the smaller one. Keep her from it for 6 rounds. Then the owners are home: a third side gets land of hers, mushrooms stand on more of it, and the match turns | 5, 54 | Three lands around a sea. On the far shore one tile with a base: the light that was left on |
+
+| Planet | Sides, and who starts with what | Won by | How it is lost | Midway | Second visit |
+|---|---|---|---|---|---|
+| 88 | Blue: short, 40, has Bright panels, Ember and Gardener. 10 tiles, three units. Red: 8 tiles, three of them under mushrooms, two units, 6 ore. Spires spread at 20 % | 60 % for 3 turns | Your land grows over and feeds nobody, hers feeds all | Round 4: the mushrooms on Red's first land are cleared. She could not look at them | She cleaned your side while you were away, and kept half of it: Red 5 tiles, Blue 13, greedy |
+| 89 | Blue: greedy, 100, has Rank 2. Two units of rank 2, two tiles from each door, and four of rank 1. Red: the base in the middle, a unit of rank 1 in each door and one more, Rank 2 learnt, 6 ore | 60 % for 3 turns | The base is taken again and again, until your land has no room for a new one | Red's first base falls: only words. A new one stands, a little to the left | A little to the right, after all: three doors, three of rank 2, and you have two units |
+| 90 | Blue: greedy, 60, has Gardener and Rank 2. 14 tiles, six units. Red: 8 tiles, three units, 6 ore | 60 % for 3 turns | You meet her while she is fed | Rounds 3, 6 and 9: mushrooms on six tiles of her first land, other ones each time | She thinks she found its switch: it plants in rounds 4 and 8 only, three tiles each |
+| 91 | Blue: short, 40. 8 tiles, three units. Red: 7 tiles, four units, 8 ore | 60 % for 3 turns | She keeps her 60 % for 3 turns: the paint is dry | Round 3: the 16 tiles of the far side are hers, and the planet turns bone white | A second coat with guards: four of her units stand on the far side when it turns, and it dries in 2 turns |
+| 92 | Blue, the Lady: greedy, 40, has Gardener. 24 tiles, six units. Yellow, the owners, saucer units in saucer houses: random, 0, one tile with a base, no unit, no ore. Red: 8 tiles, three units, 6 ore | 50 % for 3 turns | She gets her few tiles and holds 50 % for 3 turns before round 6 | Round 6: twelve tiles of hers and four units on them are Yellow's. Mushrooms on six more of hers. The planet turns green | A second white period: the owners come in round 8, and she starts with 26 tiles |
+
+## What is said
+
+`loss`, on every planet of Opal: Lady, glad: Ah. White again. How restful.
+
+### 88 The invitation
+
+Card: She paints a home that is not / hers, and asks what you think.
+
+| When | Who | Words |
+|---|---|---|
+| start | Lady, glad | There you are. Since your column is my view, one paints. This home is my first. |
+| start | Ring, thinking | It is not her home. Its people are away for the year. She only drew the key. |
+| start | Lady, calm | It was green all over. We have begun to mend that. What do you think? |
+| start | Hood, calm | Not a word. That is normal. |
+| start | Lady, low | I see. Too little white. You are right. We shall do your side too. |
+| rival | Ring, thinking | Mushrooms spread over free land and over ours. On hers nothing grows: she knows Gardener. |
+| rival | Ring, calm | A tile under mushrooms feeds nobody. Clear ours, or take hers. |
+| midway | Lady, worried | Your side. All those mushrooms. It hurt to look at, so one had it cleaned. |
+| midway | Ring, thinking | She weeded our land. It feeds us again. Do not tell her that we are glad. |
+| win | Lady, surprised | You have left the green in. All of it. |
+| win | Lady, thinking | And not a word about it. One lets the work speak. I understand. |
+| win | Ring, worried | She thinks you are an artist. |
+| win | Hood, glad | You are. You have not said one wrong word. |
+| again | Lady, calm | You have come to look again. It has not changed. One does not touch a finished work. |
+| hardstart | Lady, calm | We cleaned your side while you were away. It looked so tired. |
+| hardstart | Ring, low | She kept half of our land for it. And her people play greedy now. |
+| visit | Lady | Still green. One tells people / it is a statement. |
+
+### 89 A little to the left
+
+Card: Your base stands in her / picture. She wants it moved.
+
+| When | Who | Words |
+|---|---|---|
+| start | Lady, calm | This home has one fault. Your base. It stands in the middle of the picture. |
+| start | Lady, thinking | A little to the left would do. We shall move it for you. |
+| start | Ring, calm | Nobody moves a base. She can take it. Then a new one stands where our land has room, and it is poorer. |
+| start | Ring, thinking | Two of rank 2 come for it, through two doors. Rank 2 cannot take rank 2. Raise our two units where they stand. |
+| midway | Lady, glad | A little to the left. More. Stop. There. |
+| midway | Hood, thinking | It does look better. |
+| midway | Ring, angry | Hood. |
+| win | Lady, thinking | Now the whole picture is yours. One will call it: Base, in green. |
+| win | Ring, calm | It is a base. |
+| win | Lady, calm | One does not explain a title. |
+| again | Lady, calm | Your base is where it was. One has hung a curtain in front of it. |
+| hardstart | Lady, thinking | One has thought about it. A little to the right, after all. |
+| hardstart | Ring, low | Three of rank 2 this time, through three doors. We have two units. |
+| visit | Lady | Base, in green. It is my / most talked-about work. |
+
+### 90 The caretaker
+
+Card: Her people are many here. / But somebody plants behind her.
+
+| When | Who | Words |
+|---|---|---|
+| start | Lady, glad | This one is nearly done. White from the door to the far shore. You may look. |
+| start | Ring, thinking | Her people are many here, and well fed. Do not meet them yet. |
+| start | Hood, calm | Then what do we do? |
+| start | Ring, calm | We wait. This house is not as empty as she thinks. |
+| midway | Lady, angry | Somebody has planted my white corner. Overnight. In rows. |
+| midway | Ring, thinking | A machine of the house is still here. It plants every third round, and then her land feeds fewer units. |
+| midway2 | Lady, alarm | Again! One has written to it. In beautiful handwriting. |
+| midway2 | Ring, calm | It cannot read. |
+| midway3 | Lady, low | Now it has planted the terrace. |
+| midway3 | Hood, glad | I like it. It is the only one here who works. |
+| win | Lady, low | Green. From the door to the far shore. |
+| win | Lady, thinking | It works at night, it asks nobody, and it never signs. One could learn from it. |
+| win | Hood, glad | She likes it. |
+| win | Lady, calm | One did not say that. |
+| again | Lady, low | It has planted again. One has stopped writing to it. |
+| hardstart | Lady, glad | One has found its switch. It plants no more. |
+| hardstart | Ring, low | She is wrong. But it plants less now: every fourth round, and half as much. |
+| visit | Lady | It plants. One clears. / It plants. One has given up. |
+
+### 91 Wet paint
+
+Card: She paints the far side white. / It dries in 3 turns.
+
+| When | Who | Words |
+|---|---|---|
+| start | Lady, glad | You are in time. Today the far side gets its coat. All of it, in one stroke. |
+| start | Hood, worried | All of it? |
+| start | Lady, calm | One does not paint half a planet. Please touch nothing. It will be wet. |
+| midway | Lady, glad | There. White to the far shore. It dries in three turns. Then it stays. |
+| midway | Ring, alarm | The far side is hers, and that is enough land to win, in 3 turns. Nobody stands on it. Take it back. |
+| win | Lady, alarm | Footprints. Across the whole far side. While it was wet. |
+| win | Hood, calm | Those are not mine. |
+| win | Lady, angry | They lead to where you stand. |
+| win | Hood, thinking | I walked backwards. |
+| again | Lady, calm | The footprints are still there. One has put a frame around them. |
+| hardstart | Lady, calm | A second coat. This time nobody walks on it. One has put guards there. |
+| hardstart | Ring, low | Four of her units stand on the far side when it turns white. And it dries in 2 turns. |
+| visit | Lady | The footprints stay. One has / put a frame around them. |
+
+### 92 The white home
+
+Card: All is white. Tomorrow she / signs it. One light is on.
+
+| When | Who | Words |
+|---|---|---|
+| start | Lady, glad | The last one. White from pole to pole. Tomorrow one signs it. |
+| start | Ring, thinking | One light is still on in this house. Somebody left it on, in case they come home. |
+| start | Lady, calm | One has painted around it. It would not go out. |
+| start | Ring, calm | She needs a few tiles more, and then 3 turns. Take back what she takes. The year ends in 6 rounds. |
+| midway | Ring, glad | The light. They are home. |
+| midway | Lady, alarm | They are early. It is not finished. Please wait outside. |
+| midway | Ring, calm | They do not see her. They see a field that is white. So they plant. |
+| win | Lady, low | Green. Through my white. Everywhere. |
+| win | Lady, thinking | Green on white. One has never seen that. |
+| win | Lady, glad | It is my green period. It began today. One planned it so. |
+| win | Ring, calm | Of course. |
+| win | Lady, calm | My gardeners kept every plant off my land. One needs them no longer. Take them. |
+| win | Ring, glad | That is Gardener: no spires grow on your land. From now on you can learn it. |
+| win | Hood, thinking | And where do I stand in the green period? |
+| win | Lady, calm | Behind a mushroom. |
+| again | Lady, glad | You have come for the green period. It is everywhere. One cannot miss it. |
+| hardstart | Lady, calm | A second white period. The owners are away again. One asked them to go. |
+| hardstart | Ring, low | They come home later this time, in round 8. And she is nearer to her share. |
+| visit | Lady | Green on white. My green / period. One planned it so. |
