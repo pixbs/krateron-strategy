@@ -1143,7 +1143,8 @@ mod tests {
             assert!(save.is_open(planet), "{} is open in its turn", planet.id);
             let win = win(&mut save, planet, false, 2);
             assert_eq!((win.score.points(), win.coins), (94, planet.coins));
-            gifts.extend(win.gives);
+            // The end of all comes with the last planet, whatever that one gives.
+            gifts.extend(win.gives.filter(|gift| *gift != "end"));
         }
         let all = planets().iter().filter(|planet| planet.gives.is_some()).count();
         assert_eq!(
