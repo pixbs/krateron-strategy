@@ -1,0 +1,333 @@
+# The story in Korean: the names of galaxies and planets, the cards and all that is said.
+# How a line looks and is proven: docs/words.md. The world: docs/story.md. The list of names and words: the top of ko.txt.
+#
+# The level of each figure:
+#   ring       나, never 저. To the player 해요, an order with 세요, a move for both with 죠. Level and close.
+#              What is the player's is 우리: Ring is of the same side. 그쪽, the level word for "you", only where the player is meant as
+#              the one who leads or is asked. Never 대장 for the player.
+#              To Hood 반말, curt: 다 보여, 후드. To the officer, the lady and the commander 합니다 with 우리, never 저희: cool
+#   hood       나, 너, 반말 to everybody, at a counter too: 했어, 하잖아
+#   machine    no I, no you. Notes, nouns only: 고장 부품 발견. 수리.
+#   officer    하십시오, 저희 for "we": announcements, 고객님
+#   lady       저, 저희 for "we". 하답니다, 하군요, 댁의 for "your"
+#   commander  저희, 합니다 and 합니까: the short speech of a soldier, very polite. To his soldier 해라: 받아 적어라.
+#
+# The four sides all end in a consonant, 빨강 노랑 초록 파랑: {who}이 is right for each.
+# About 36 letters at most in what is said, so that three rows of large letters do on a desktop.
+
+# Home
+galaxy.tuff: 응회암
+
+planet.31: 첫걸음
+planet.31.card: 우리 중 절반이 떠났다.|첫 별부터 되찾자.
+planet.31.start.1.ring: 좋아요, 깨어났네요. 나는 고리예요. 우리를 이끄는 건 그쪽이고, 나는 도와요.
+planet.31.start.2.ring: 우리 중 절반은 이제 다른 대장을 따라요. 파란 불빛을 찾아보세요.
+planet.31.start.3.ring: 이게 우리 유닛이에요. 눌러 보세요. 밝은 칸이면 어디든 갈 수 있어요.
+planet.31.claim.1.ring: 이제 그 땅은 우리 거예요. 유닛은 한 턴에 한 번 움직여요.
+planet.31.claim.2.ring: 손가락으로 별을 돌려 보세요. 뒤쪽에도 땅이 있어요.
+planet.31.ore.1.ring: 이 기지는 우리 거예요. 턴마다 광석 1을 줘요. 광석으로 유닛을 사세요.
+planet.31.rival.1.ring: 파랑도 땅을 넓히고 있어요. 14칸 중 9칸을 먼저 차지하세요.
+planet.31.warn.1.ring: 파랑이 땅을 거의 다 모았어요. 지금 빼앗아야 해요.
+planet.31.win.1.ring: 첫 별을 되찾았어요. 이제부터 랭크 2를 배울 수 있어요.
+planet.31.win.2.ring: 별은 둘 남았어요. 우리가 간다는 걸 저쪽도 이제 알아요.
+
+planet.32: 닫힌 문
+planet.32.card: 파랑의 드릴이 문을 막았다.|얼음 밑엔 패널이 잠들어 있다.
+planet.32.start.1.ring: 파랑의 드릴이 하나뿐인 출구를 막았어요. 랭크 1로는 못 뺏지만, 랭크 2로는 뺏어요.
+planet.32.start.2.ring: 광석으로 랭크 2를 배우고 유닛의 랭크를 올리세요. 배운 건 이 별에 있는 동안 남아요.
+planet.32.start.3.ring: 유닛은 전기를 먹고, 땅은 전기를 줘요. 유닛 둘 다 올리면 하나는 불이 꺼져요.
+planet.32.skill.1.ring: 기술을 배울 만큼 광석이 모였어요. "기술"을 누르면 열려요.
+planet.32.energy.1.ring: 번개를 보세요. 다음 턴에 전기가 떨어지고, 유닛 하나의 불이 꺼져요.
+planet.32.dark.1.ring: 불빛 하나가 꺼졌어요. 그 유닛은 이제 없어요. 유닛을 줄이거나, 땅을 늘려야 해요.
+planet.32.count.1.ring turns=1: 다음 턴에 {who}이 이겨요. {who}이 다 되찾지 못할 만큼 땅을 빼앗으세요.
+planet.32.count.1.ring: {turns}턴 뒤에 {who}이 이겨요. {who}이 다 되찾지 못할 만큼 땅을 빼앗으세요.
+planet.32.hold.1.ring: 땅은 이만하면 충분해요. 이제 이길 수 있을 때까지 지키세요.
+planet.32.hold.2.ring: {turns}턴만 더 지키면 우리가 이겨요.
+planet.32.founds.1.ring: 저 기지는 아무도 안 지었어요. 기지 없는 땅엔 저절로 생겨요. 우리 땅도요.
+planet.32.win.1.ring: 이 얼음 밑에 패널이 잠들어 있었어요. 하나가 유닛 둘을 먹여 살려요. 챙겨 가죠.
+planet.32.win.2.ring: 파랑 유닛 몇이 우리 쪽으로 넘어왔어요. 이제 지쳤대요.
+
+planet.33: 저쪽 대장
+planet.33.card: 여기 파랑 대장의 기지가 있다.|뺏거나, 뺏기거나.
+planet.33.start.1.ring: 파랑 대장의 본거지가 여기예요. 랭크 2는 기지까지 쳐들어가요. 저쪽 랭크 2도요.
+planet.33.start.2.ring: 여기서도 랭크 2를 배우고 유닛의 랭크를 올려서, 저쪽 기지를 먼저 차지하세요.
+planet.33.start.3.ring: 드릴은 전기 3을 광석 2로 바꿔요. 패널은 이미 배웠죠. 하나가 유닛 둘을 먹여 살려요.
+planet.33.base.1.ring: 우리 기지가 무너졌어요. 새 기지가 섰지만 광석은 줄었어요. 이번엔 꼭 지켜요.
+planet.33.poor.1.ring: 전기는 남고 광석은 모자라요. 드릴은 턴마다 전기 3을 광석 2로 바꿔요.
+planet.33.win.1.ring: 우리 현무암은 다시 하나예요. 드릴은 이제 우리 거예요.
+planet.33.win.2.ring: 저쪽 대장이 일거리를 달라네요. 뾰족바위나 세라고 했어요.
+planet.33.win.3.ring: 메시지가 왔어요. 보낸 쪽 이름은 후드래요. 급하고, 아주 슬픈 일이래요.
+
+# Stealth keep. Before the last win nobody says that the thieves are Hood's own troop.
+galaxy.obsidian: 흑요석
+galaxy.obsidian.loss.1.hood: 방금 건 연습이지?
+
+planet.47: 접선
+planet.47.card: 호수 하나, 길은 둘.|기지 하나, 상대도 하나.
+planet.47.start.1.hood: 쉿. 여기야. 아니, 나 보지 마. 자연스럽게 굴어.
+planet.47.start.2.ring: 다 보여, 후드. 속삭이는 것도 너뿐이야.
+planet.47.start.3.hood: 싸움 잘하는 친구가 필요해. 너 좀 해? 내 부대랑 싸워 줘. 아주 살짝만.
+planet.47.start.4.ring: 호수를 도는 길은 둘이에요. 한쪽으로 치고, 다른 쪽은 지키세요.
+planet.47.rival.1.hood: 살살 해. 내 부대에서 제일 잘하는 애들이란 말이야.
+planet.47.win.1.hood: 잘하네. 너, 합격.
+planet.47.win.2.hood: 도둑들이 내 기지를 훔쳐 갔어. 내 예쁜 기지를. 그 뒤로 한숨도 못 잤어.
+planet.47.win.3.ring: 그게 언젠데?
+planet.47.win.4.hood: 오늘 아침.
+
+planet.34: 망루
+planet.34.card: 한가운데선 길이 다 보인다.|지금은 파랑이 차지했다.
+planet.34.start.1.hood: 도둑들이 이 별에서 내 기지로 가는 길을 지켜보고 있어.
+planet.34.start.2.ring: 후드 말이 맞아요. 이 별을 빼앗으면 도둑들은 길을 못 봐요. 이제 나설 차례예요.
+planet.34.start.3.ring: 길은 모두 한가운데서 만나요. 랭크 2로 파랑 유닛을 몰아내세요.
+planet.34.claim.1.hood: 너, 한두 번 해 본 솜씨가 아닌데?
+planet.34.win.1.ring: 잘했어요. 이제 이쪽에서 후드의 기지로 가는 길이 열렸어요.
+planet.34.win.2.hood: 네 물건은 절대 훔치지 말아야겠다.
+
+planet.48: 조용한 별
+planet.48.card: 여기선 전기로 이긴다. 턴마다 13.|파랑이 땅을 다 잡기 전에.
+planet.48.start.1.hood: 이 별도 내 거였어. 내 조용한 별. 생각할 게 있으면 여기 왔지.
+planet.48.start.2.ring: 여기도 가져갔어?
+planet.48.start.3.hood: 기지도 모자라서, 조용한 시간까지 가져갔어. 제발 되찾아 줘.
+planet.48.start.4.ring: 턴마다 전기 13이면 이겨요. 뾰족바위는 빈 땅에 자라지만, 패널 위엔 못 자라요.
+planet.48.claim.1.hood: 쉿, 너무 시끄러워. 여긴 조용한 별이라고.
+planet.48.win.1.hood: 들어 봐. 다시 조용해졌어.
+planet.48.win.2.hood: 조용한 게 이렇게 심심한 거였나.
+planet.48.win.3.ring: 후드의 기지에 한 걸음 더 다가섰어요.
+
+planet.49: 도둑맞은 기지
+planet.49.card: 기지를 되찾자. 탑 하나가|지키지만, 문까진 못 지킨다.
+planet.49.start.1.hood: 저기야. 내 기지. 얼마나 슬퍼 보이는지 알겠지?
+planet.49.start.2.ring: 단단히 지키고 있어요. 서두르지 말고, 둘레 땅부터 차지하세요.
+planet.49.start.3.ring: 탑은 제 칸과 옆 칸에서 랭크 1과 2를 막아요. 문과 기지는 못 지켜요.
+planet.49.falls.1.hood: 문! 제발 문 좀 조심해 줘.
+planet.49.win.1.ring: 해냈어요. 기록을 뒤져 볼게요. 도둑이 누군지 나올지도 몰라요.
+planet.49.win.2.ring: 이상하네요. 이 기지의 주인은 첫날부터 지금까지 하나뿐이에요.
+planet.49.win.3.ring: 후드. 아무도 안 훔쳤잖아. 우리를 네 부대랑 싸우게 했어.
+planet.49.win.4.hood: 훔쳤다는 말은 좀 거창했나. 내가 잠깐 한눈팔았다고 하자.
+planet.49.win.5.ring: 나한테 말하지 마. 너 대신 싸워 준 분한테 말해.
+planet.49.win.6.hood: 맞아. 미안해. 그냥 기지엔 아무도 안 와. 도둑맞은 기지엔 손님이 와.
+planet.49.win.7.hood: 그리고 너 진짜 잘하더라. 나도 데려가 주면 안 돼?
+planet.49.win.8.ring: 그건 내가 정할 일이 아니야, 후드. 우리를 이끄는 건 그쪽이에요.
+planet.49.win.9.hood: 말이 없네.
+planet.49.win.10.hood: 그럼 싫다는 건 아니네. 망토 가져올게.
+
+# Saucer
+galaxy.galena: 방연석
+galaxy.galena.begin.1.ring: 옛날엔 여기 주민이 살았어요. 다들 떠났는데, 기계한테는 아무도 말을 안 했어요.
+galaxy.galena.begin.2.hood: 집에 아무도 없어? 마음에 안 들어. 너무 깔끔해.
+galaxy.galena.begin.3.ring: 기계들이 날마다 땅을 넓혀요. 누군가 꺼 줘야 해요.
+galaxy.galena.loss.1.machine: 재방문 환영. 자리 보관 중.
+
+planet.38: 밭
+planet.38.card: 기계들은 심고 또 심는다.|날마다 밭이 넓어진다.
+planet.38.start.1.machine: 심기. 물 주기. 거두기. 창고 가득 참. 버리기. 심기.
+planet.38.start.2.hood: 저기요?
+planet.38.start.3.machine: 12번 밭에 미확인 물체. 잡초로 판정. 잡초 제거.
+planet.38.start.4.ring: 기계는 네가 누군지 몰라. 시킨 순서대로만 해. 끝나면 처음부터 또 하고.
+planet.38.start.5.ring: 기계는 뾰족바위를 치울 때마다 광석 2를 벌어요. 우리가 먼저 치우죠.
+planet.38.claim.1.machine: 심기. 물 주기. 잡초 발견. 잡초 다수 발견.
+planet.38.win.1.machine: 밭 없음. 밭으로 이동. 밭 없음. 밭으로 이동.
+planet.38.win.2.ring: 누가 멈춰 줄 때까지 저 말만 할 거예요.
+planet.38.win.3.hood: 나보고 잡초래.
+
+planet.39: 정비소
+planet.39.card: 고치려고 부순다.|턴마다 광석 12면 이긴다.
+planet.39.start.1.machine: 고장 부품 발견. 수리. 고장 부품 없음. 부품 부수기.
+planet.39.start.2.hood: 방금 자기가 부순 거 아냐?
+planet.39.start.3.ring: 고치는 게 일이에요. 그러니 고장 난 게 있어야 해요. 몇 년째 저래요.
+planet.39.start.4.ring: 여기선 광석으로 이겨요. 턴마다 12. 드릴 하나가 전기 3을 먹으니, 땅부터예요.
+planet.39.claim.1.machine: 고장 부품 발견. 고장 부품 발견. 고장 부품 발견.
+planet.39.win.1.machine: 고장 부품 없음. 찾기. 고장 부품 없음. 찾기.
+planet.39.win.2.hood: 내 망토에 구멍이 났어.
+planet.39.win.3.machine: 고장 부품 발견.
+
+planet.50: 본관
+planet.50.card: 모든 명령은 여기서 나온다.|차지하면 기계들이 듣는다.
+planet.50.start.1.machine: 주민에게 질문. 이제 그만해도 되는가. 응답 없음. 계속.
+planet.50.start.2.ring: 그래서였군요. 누가 그만하라고 할 때까지 계속하라고 시킨 거예요.
+planet.50.start.3.hood: 그만!
+planet.50.start.4.machine: 본관에서 온 목소리 아님. 계속.
+planet.50.start.5.ring: 본관 주인의 말만 들어요. 그 주인이 그쪽이어야 해요.
+planet.50.start.6.ring: 패널이 기계의 드릴을 먹여 살려요. 패널을 차지하면 드릴이 멈춰요.
+planet.50.claim.1.machine: 문 앞에 미확인 물체. 주민인가. 응답 없음. 계속.
+planet.50.win.1.machine: 주민에게 질문. 이제 그만해도 되는가.
+planet.50.win.2.ring: 지금 본관의 주인은 그쪽이에요. 그쪽한테 묻는 거예요.
+planet.50.win.3.machine: 응답 확인. 이제 그만함.
+planet.50.win.4.machine: 밭 끔. 정비소 끔. 불 끔.
+planet.50.win.5.machine: 불 하나는 켜 둠. 이유: 누가 집에 돌아올지도 모름.
+planet.50.win.6.hood: 바이저에 뭐가 들어갔어. 나 보지 마.
+
+# Tether
+galaxy.amber: 호박석
+galaxy.amber.loss.1.officer: 방문이 종료되었습니다. 만족도 조사에 참여해 주시기 바랍니다.
+
+planet.51: 입국장
+planet.51.card: 더 가려면 여길 지나야 한다.|패널로 된 선이 가로막는다.
+planet.51.start.1.officer: 우주 정거장에 오신 것을 환영합니다. 허가증을 보여 주십시오.
+planet.51.start.2.ring: 그냥 지나가는 길입니다.
+planet.51.start.3.officer: 그러시면 통과 허가증이 필요합니다.
+planet.51.start.4.hood: 도서관 회원증은 있어.
+planet.51.start.5.ring: 선 위의 패널이 담당자의 드릴을 먹여 살려요. 차지하면 드릴이 멈춰요.
+planet.51.claim.1.officer: 선 뒤에서 기다려 주십시오. 선 뒤에서!
+planet.51.win.1.officer: 이렇게 그냥 들어오시면 안 됩니다.
+planet.51.win.2.ring: 벌써 들어왔습니다.
+planet.51.win.3.officer: 그러시면 창구로 가 주십시오. 아무 창구나 괜찮습니다.
+
+planet.36: 1번 창구
+planet.36.card: 1번 창구에서 도장 받기.|책상은 둘, 담당자는 하나.
+planet.36.start.1.ticket: 1번 창구입니다. 저희는 2번 창구 도장을 받아 오신 서류에만 도장을 찍습니다.
+planet.36.start.2.ring: 그러면 2번 창구는 어디에 도장을 찍습니까?
+planet.36.start.3.ticket: 저희 도장을 받아 오신 서류에만 찍습니다.
+planet.36.start.4.ring: 담당자의 기지는 둘, 광석도 따로예요. 하나를 빼앗아 문 닫게 하고, 그다음 나머지예요.
+planet.36.win.1.ticket: 도장 찍어 드렸습니다. 2번 창구에는 말씀하지 말아 주십시오.
+planet.36.win.2.hood: 나 펜 하나 가져왔어.
+planet.36.win.3.ring: 도로 갖다 놔.
+planet.36.win.4.hood: 두 자루 다?
+
+planet.37: 2번 창구
+planet.37.card: 2번 창구에서 도장 받기.|줄을 두 번 선다.
+planet.37.start.1.ticket: 2번 창구입니다. 1번 창구에서 보내서 오셨습니까?
+planet.37.start.2.hood: 응.
+planet.37.start.3.ticket: 1번 창구는 지금껏 아무도 보낸 적이 없습니다.
+planet.37.start.4.ring: 기지가 둘이면 광석도 두 배예요. 우리 땅은 잇지 마세요. 이으면 기지가 하나만 남아요.
+planet.37.win.1.ticket: 창구를 통째로 가져가셨습니다. 그런 경우의 양식은 없습니다.
+planet.37.win.2.hood: 그럼 만들어.
+planet.37.win.3.ticket: 새 양식이라니. 이날을 몇 년이나 기다렸습니다.
+
+planet.35: 마지막 관문
+planet.35.card: 다음 별들로 가는 관문.|랭크 3 하나가 막고 있다.
+planet.35.start.1.officer: 도장 두 개, 아주 좋습니다. 관문은 40년 뒤에 열립니다.
+planet.35.start.2.hood: 난 시간 많아.
+planet.35.start.3.ring: 우린 없어, 후드. 관문은 여기 본거지에서 여닫아요. 차지해서 직접 열죠.
+planet.35.start.4.ring: 랭크 3과 싸우지 마세요. 턴마다 전기 2, 광석 1을 먹어요. 뒤를 끊으면 불이 꺼져요.
+planet.35.claim.1.officer: 고객님은 9214번입니다. 번호를 부를 때까지 기다려 주십시오.
+planet.35.win.1.officer: 직접 여셨군요. 그러면 양식만 확인하면 됩니다.
+planet.35.win.2.officer: 아. 이건 잘못된 양식입니다.
+planet.35.win.3.hood: 고리, 숨 쉬어.
+planet.35.win.4.ring: 나는 숨 안 쉬어.
+planet.35.win.5.officer: 맞는 양식은 1번 창구에서 드립니다.
+planet.35.win.6.ring: 관문이 열렸어요. 앞장서 주세요. 다른 양식이 또 나오기 전에요.
+
+# White shell
+galaxy.flint: 부싯돌
+galaxy.flint.loss.1.lady: 아, 이제야 전망이 트이는군요.
+
+planet.52: 새 이웃
+planet.52.card: 저쪽이 먼저 살고 있었다.|그래도 여기가 마음에 든다.
+planet.52.start.1.ring: 새 은하예요. 비어 있는 것 같고, 기지를 두기 좋은 자리예요.
+planet.52.start.2.lady: 실례지만, 저게 뭐죠?
+planet.52.start.3.ring: 우리 기지입니다. 방금 도착했습니다.
+planet.52.start.4.lady: 까맣고, 각지고. 게다가 제 전망 한가운데 서 있군요.
+planet.52.start.4.lady bought=1: 돈 주고 들이신 거군요. 티가 나네요. 게다가 제 전망 한가운데 서 있군요.
+planet.52.start.5.lady: 치워 주세요. 아니면 저희가 치우겠어요.
+planet.52.start.6.ring: 귀부인의 땅은 길게 한 줄로 우리를 둘러싸요. 끊으면 조각마다 벌이가 줄어요.
+planet.52.win.1.lady: 아직도 있군요.
+planet.52.win.2.hood: 오히려 더 커졌는데.
+planet.52.win.3.lady: 곧 편지를 받으실 거예요. 아름다운 글씨로요.
+
+planet.42: 정원
+planet.42.card: 검은 기둥이 정원에 그늘을 드리운다.|상대는 양쪽에서 온다.
+planet.42.card bought=1: 기지가 정원에 그늘을 드리운다.|상대는 양쪽에서 온다.
+planet.42.start.1.lady: 댁의 검은 기둥이 제 정원에 그늘을 드리운답니다. 날마다 네 시부터요.
+planet.42.start.1.lady bought=1: 돈 주고 들이신 그 기지가 제 정원에 그늘을 드리운답니다. 날마다 네 시부터요.
+planet.42.start.2.hood: 거기 뭐가 자라는데?
+planet.42.start.3.lady: 아무것도요. 풀이 자라면 정원의 선이 흐트러지잖아요.
+planet.42.start.4.ring: 상대가 둘이에요. 둘이 싸우게 두고, 그 틈에 빈 땅을 차지하세요.
+planet.42.rival.1.lady: 노랑과 초록이 벤치 놓을 자리로 다투는 중이랍니다. 보지 마세요.
+planet.42.win.1.lady: 제 정원을 밟고 지나가셨군요.
+planet.42.win.2.hood: 난 길로만 다녔어.
+planet.42.win.3.lady: 길 같은 건 없어요.
+planet.42.win.4.hood: 이젠 있어.
+
+planet.43: 테라스
+planet.43.card: 아무것도 안 보여서 좋던 곳.|이제 우리가 보인다.
+planet.43.start.1.lady: 이 테라스에서는 아무것도 보이지 않았어요. 완벽했지요.
+planet.43.start.2.lady: 이제는 여러분이 보이는군요.
+planet.43.start.3.ring: 의자를 돌려놓으시면 됩니다.
+planet.43.start.4.ring: 저쪽 땅이 처음부터 우리보다 넓어요. 가운데 뾰족바위는 아무도 못 막아요.
+planet.43.win.1.lady: 저녁 빛을 받으니, 댁의 기둥도 거의...
+planet.43.win.1.lady bought=1: 저녁 빛을 받으니, 댁의 기지도 거의...
+planet.43.win.2.ring: 거의... 뭡니까?
+planet.43.win.3.lady: 아무것도 아니에요. 그만 가 보세요.
+
+planet.45: 최고의 전망
+planet.45.card: 최고의 전망. 차지하면|저쪽도 얘기할 수밖에 없다.
+planet.45.start.1.ring: 귀부인의 편지예요. "이웃 여러분께. 떠나 주십시오. 늘 평안하시기를."
+planet.45.start.2.hood: 글씨는 정말 예쁘네.
+planet.45.start.3.ring: 귀부인은 최고의 전망 때문에 여기 살아요. 차지하면 우리와 얘기할 수밖에 없어요.
+planet.45.start.4.ring: 가운데를 잡으면 세 갈래를 다 잡아요.
+planet.45.claim.1.lady: 전망 한가운데 서 계시잖아요!
+planet.45.win.1.lady: 이제 최고의 전망은 여러분 거군요. 저한테는 이제 남은 게 없네요.
+planet.45.win.2.ring: 돌려드리겠습니다. 우리는 머물 곳만 있으면 됩니다.
+planet.45.win.3.lady: 이렇게 선뜻요?
+planet.45.win.4.lady: 그럼 머무세요. 다만 조금만 왼쪽으로. 더. 거기요.
+planet.45.win.5.lady: 보세요. 댁의 기둥이 이제 전망을 가리지 않아요. 기둥이 전망이 됐네요.
+planet.45.win.5.lady bought=1: 보세요. 댁의 기지가 이제 전망을 가리지 않아요. 기지가 전망이 됐네요.
+planet.45.win.6.hood: 그럼 난 어디 서?
+planet.45.win.7.lady: 기둥 뒤에요.
+planet.45.win.7.lady bought=1: 기지 뒤에요.
+
+# Desert fortress
+galaxy.granite: 화강암
+galaxy.granite.begin.1.commander: 좋은 아침입니다. 저희는 백 년 동안 성벽을 쌓았습니다.
+galaxy.granite.begin.2.commander: 아무도 오지 않았습니다.
+galaxy.granite.begin.3.commander: 부디 저희를 공격해 주시겠습니까. 봐주지 마시고, 전력으로 부탁드립니다.
+galaxy.granite.begin.4.hood: 난 이 양반 마음에 들어.
+galaxy.granite.loss.1.commander: 벌써 가십니까? 내일 또 와 주십시오.
+
+planet.40: 외벽
+planet.40.card: 어디나 성벽, 틈은 하나.|찾으면 바로 안쪽이다.
+planet.40.start.1.commander: 여기가 외벽입니다. 수첩 든 병사는 신경 쓰지 마십시오.
+planet.40.start.2.ring: 탑은 제 칸과 옆 칸을 지켜요. 빈틈을 찾아보세요.
+planet.40.claim.1.commander: 훌륭합니다. 받아 적어라.
+planet.40.win.1.commander: 첫 장이 다 찼습니다. 한 번 더 해 주시겠습니까? 이번엔 천천히.
+planet.40.win.2.ring: 사양합니다.
+
+planet.44: 뒷문
+planet.44.card: 넓은 길은 성벽이 지킨다.|좁은 길은 아무도 안 지킨다.
+planet.44.start.1.commander: 잠깐만요. 성벽은 반대쪽입니다. 여기는 공격할 것이 없습니다.
+planet.44.start.2.ring: 그래서 온 거예요. 사령관은 진짜 공격을 바라고, 이쪽은 뚫려 있어요.
+planet.44.start.3.hood: 난 언제나 뒷문으로 다녀.
+planet.44.falls.1.commander: 그래도 되는 겁니까?
+planet.44.win.1.commander: 백 년 쌓은 성벽입니다. 그런데 전부 앞쪽에 있습니다.
+planet.44.win.2.ring: 다음 성벽은 어디에 쌓으셔야 할지 아시겠지요.
+planet.44.win.3.commander: 백 년 치 일이 또 생겼습니다. 감사합니다.
+
+planet.41: 심장부
+planet.41.card: 높은 탑은 전기를 먹는다.|패널과 땅이 먹여 살린다.
+planet.41.start.1.commander: 요새의 심장부입니다. 아직 아무도 저 안에 선 적이 없습니다.
+planet.41.start.2.commander: 푹 쉬셨습니까? 잠은 잘 주무셨습니까? 공정하게 겨루고 싶습니다.
+planet.41.start.3.ring: 그쪽한테 묻는 거예요. 내가 보기엔 준비된 것 같아요.
+planet.41.start.4.ring: 높은 탑은 전기가 있는 동안 모든 랭크를 막아요. 전기는 패널과 땅에서 나와요. 둘 다 차지하세요.
+planet.41.win.1.commander: 들어오셨군요. 백 년 만에 가장 좋은 날입니다.
+planet.41.win.2.commander: 몇 가지 여쭙겠습니다. 전부 아흔 장인데, 이게 첫 장입니다.
+planet.41.win.3.hood: 도망가자.
+planet.41.win.4.ring: 질문은 하나만 받겠습니다. 성벽을 뚫은 분께 하십시오.
+planet.41.win.5.commander: 어느 성벽이 가장 마음에 드셨습니까?
+planet.41.win.6.hood: 말이 없지. 원래 그래.
+planet.41.win.7.commander: 할 말을 잃음. 받아 적어라.
+
+# Real places with columns of rock.
+planet.1: 슈톨펜
+planet.2: 가르니
+planet.3: 핑갈
+planet.4: 히르트슈타인
+planet.5: 호프소스
+planet.6: 데투나타
+planet.7: 펑후
+planet.8: 겐부도
+planet.9: 코즈웨이
+planet.10: 보야바트
+planet.11: 우아스카
+planet.12: 스바르티포스
+planet.13: 포스트파일
+planet.14: 알데이야르
+planet.15: 시프이터
+planet.16: 포스트파일
+planet.17: 주상절리
+planet.18: 판스카
+planet.19: 도진보
+planet.20: 스투들라길
+planet.21: 다카치호
+planet.22: 알칸타라
+planet.23: 레이니스피아라

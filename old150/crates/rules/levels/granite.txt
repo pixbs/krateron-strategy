@@ -1,0 +1,118 @@
+# Granite, the desert fortress. The form of the lines: `map.txt`.
+# 40: a wall of two towers with a gap at one end. 44: a ring around a sea, walls on the wide way, none on the thin one.
+# 41: three high towers eat 9 energy a turn. Without the panels the base and all 7 empty tiles give 8. Each tile of
+# Red's that Blue takes is 1 more, and what he has saved lasts too: who wants them out takes panels and land.
+checked
+say begin commander calm
+say begin commander low
+say begin commander worried
+say begin hood glad
+say loss commander surprised
+
+level 40
+gives tower
+coins 1
+par 10
+was 6
+race blue fortress
+say start commander glad
+say start ring thinking tower
+say claim commander glad
+say win commander glad
+say win ring calm
+planet 4
+allow unit
+skills red rank2 panels drill
+learnt red rank2
+spread 0
+goal land 60 turns 3
+stock red 4 8
+stock blue 16 8
+rival blue random hostility 80
+land 0-13 15-16 19-20 22-26 29 35-36 39 45 55 58-62 65 148
+red 25-26 35-36 39
+blue 2-4 7-8 10-11 13 22 24 61
+base 4 39
+tower 2 10
+red rank1 25 35
+blue rank1 3
+hard skills blue rank2
+hard stock red 8 8
+hard stock blue 2 8
+hard rival blue greedy hostility 40
+hard par 11
+
+level 44
+coins 2
+par 9
+was 14
+race blue fortress
+say start commander worried
+say start ring thinking
+say start hood glad
+say falls commander surprised
+say win commander low
+say win ring calm
+say win commander glad
+planet 5
+allow unit
+skills red rank2 panels drill
+learnt red rank2
+spread 0
+goal land 60 turns 3
+stock red 16 8
+stock blue 4 8
+rival blue short hostility 0
+land 0-1 4-5 10 14 17-19 21-23 26-28 30-36 41 45 51 66-68 85 88 90-92 96-97 100-101 103 224
+red 0-1 21 36 51
+blue 4-5 10 14 33-35 88 90-92 96-97 100
+base 0 96
+tower 35 88
+red rank1 21 51
+blue rank1 90
+hard skills blue rank2
+hard learnt blue rank2
+hard stock red 10 8
+hard stock blue 2 8
+hard rival blue greedy hostility 60
+hard par 14
+
+level 41
+gives high
+coins 1
+par 16
+was 19
+race blue fortress
+say start commander calm
+say start commander worried
+say start ring calm
+say start ring thinking high
+say win commander glad
+say win commander calm
+say win hood alarm
+say win ring calm
+say win commander thinking
+say win hood calm
+say win commander glad
+planet 4
+allow unit
+skills red rank2 panels drill
+skills blue rank2
+learnt red rank2
+spread 0
+goal land 72 turns 3
+stock red 10 8
+stock blue 1 3
+rival blue greedy hostility 40
+land 1-2 4-5 7-10 12-13 15-17 20-22 24-26 29 32 35-36 39-40 42 45-46 55 58 60-61 65 68
+red 25 35 39-40 42
+blue 1-2 4-5 7-10 15-17 20 22 24
+base 2 39
+panels 9 16-17
+high 1 7 22
+red rank1 25 35 42
+blue rank1 20 8
+hard learnt blue rank2
+hard stock red 19 8
+hard stock blue 0 3
+hard par 12

@@ -1,0 +1,555 @@
+# All words of the game in traditional Chinese, for Taiwan. How a line looks and is proven: docs/words.md.
+# The world: docs/story.md.
+#
+# THE LIST. Decided first, and all of both files follows it. The names are those of zh-Hans.txt in the characters
+# of Taiwan. A word differs only where Taiwan says another one: 櫃檯 for a counter, 說明 for the guide.
+#
+# Figures: what one sees, or the role.
+#   Ring 小環            a small ring. Not 圓環: that is a roundabout there
+#   Hood 兜帽            the hood of a coat      Machine 機器
+#   Officer 辦事員, at a counter too             Lady 夫人             Commander 指揮官
+# Galaxies: the six rocks by their Chinese names.
+#   Tuff 凝灰岩          Obsidian 黑曜石            Galena 方鉛礦
+#   Amber 琥珀            Flint 燧石                  Granite 花崗岩
+# Things: one word each, with the word that counts it.
+#   base 基地 座          panels 光能板 片            drill 鑽機 台         tower 哨塔 座, high tower 高塔 座
+#   spires 石林 片        pointed rock that grows in bundles: 長. A single one 一根. Never plain 石頭 or 岩石
+#   columns 石柱          the player's basalt, as the lady sees it: the same 石 as 石林
+#   unit 小隊 支          a squad of three         rank 級: 2級小隊     raise 升級
+#   ore 礦石 塊           energy 能量 點              store 倉庫            skill 技能, learn 學
+#   tile 格               land 土地, 地, empty 空地. No second word for the land of a side
+#   turn 回合             side 紅方 藍方              rival 對手            leader 首領
+#   planet 星球 顆        galaxy 星系                 free play 自由模式
+#   people 族人           the people who left the machines 主人: owners, not 人, there are no humans
+#   troop 隊伍: only Hood's      counter 櫃檯          stamp 章              form 表格
+#   the line of panels and of the waiting room (51) 線, 等候線
+#   take 拿下            win a planet 攻下        cut off 切斷
+# The pictures of the game: one choice each.
+#   eat 吃               feed 養                  give 產出, in a talk 給
+#   no second picture for a unit without energy: 能量不足, and its light goes out
+#   go dark 熄滅         its light goes out. The machine's lamp is 燈
+# Words that are two:
+#   key.again 重來       the planet once more       skill.again 再行動   a unit moves once more
+#   sharp 智力, 聰明對手  how cleverly the rivals play. Never 強度 or 強敵
+#   Crossing 涉水        Harvest 採石: quarrying, not crops          Deep drill 深層鑽機
+# Who says which "you": the top of zh-Hant-story.txt. The game says 你.
+#
+# Full width for 。，：？！、 and 「 」, no blank beside a number. Large, a row of a talk holds 12 characters.
+
+list.commas: {text}、{next}
+list.last: {list}和{last}
+list.sentences: {text}{next}
+list.rows: {text}{next}
+list.said: {text}。{next}
+
+side.red: 紅方
+side.yellow: 黃方
+side.green: 綠方
+side.blue: 藍方
+whose.red: 紅方
+whose.yellow: 黃方
+whose.green: 綠方
+whose.blue: 藍方
+
+thing.land: 土地
+thing.spires: 石林
+thing.base: 基地
+thing.panels: 光能板
+thing.drill: 鑽機
+thing.tower: 哨塔
+thing.high-tower: 高塔
+thing.unit: 小隊
+
+# Keys.
+key.end: 結束回合
+key.faster: 加速
+key.win: 獲勝
+key.close: 關閉
+key.undo: 復原
+key.back: 返回
+key.go-on: 繼續
+key.next-line: 下一句
+key.next-planet: 下一顆
+key.easier: 簡單 +{ore}
+key.hard: 困難
+key.title: Krateron
+key.play: 開始
+key.free: 自由模式
+key.galaxies: 星系
+key.page-before: 上一頁
+key.next-page: 下一頁
+key.find: 搜尋
+key.size: 大小
+key.rivals: 對手
+key.sharp: 智力
+key.new: 換一顆
+key.unit: 小隊
+key.panels: 光能板
+key.drill: 鑽機
+key.tower: 哨塔
+key.high-tower: 高塔
+key.rank: {rank}級
+key.move-again: 再行動
+key.rank-up: 升級
+key.base: 基地
+key.build: 建造
+key.skills: 技能
+key.learn: 學習
+key.achievements: 成就
+key.leaderboards: 排行榜
+key.game-center: Game Center
+key.play-games: Play Games
+service.new: 尚未連結
+service.tap: 點一下成就或排行榜就會連結。
+service.apple: Apple會知道你何時遊玩，以及你的成就和分數。
+service.google: Google會知道你何時遊玩，以及你的成就和分數，並保存一份進度副本。
+service.seen: 別人能看到你的名稱、頭像和分數。
+service.ends: 可在設定中關閉。
+service.ask: 連結{service}？
+key.connect: 連結
+service.other: 登入的是別人
+service.other-text: 這份進度不屬於對方。
+service.ring: {service}可以保存你的成就。按鈕在地圖的暫停畫面裡。
+progress.map: 你在另一台裝置上的進度到了。已攻下{won}/{all}顆。
+progress.ring: 你在另一台裝置上的進度到了：{all}顆星球裡，你已攻下{won}顆。
+progress.line: 已攻下{won}/{all}顆星球
+key.sound: 音效
+key.music: 音樂
+key.language: 語言
+key.guide: 說明
+key.again: 重來
+key.map: 地圖
+key.give-up: 放棄
+key.motion: 動畫
+key.speed-1: 速度1
+key.speed-2: 速度2
+key.speed-3: 速度3
+key.talks-once: 對話 只一次
+key.talks-every: 對話 每次
+key.unhear: 重聽對話
+said.unheard: 全部對話都會重來
+talks.name: 重聽全部對話？
+talks.then: 所有對話都會重來，攻下的星球上也一樣。星球、金幣和技能都保留。
+key.privacy: 隱私權
+pause.privacy: 隱私權政策
+key.settings: 設定
+settings.picture: 聲音與畫面
+settings.words: 文字
+settings.about: 關於
+settings.game: 遊戲
+key.anew: 從頭開始
+key.yes: 是
+key.hold: 按住
+anew.name: 從頭開始遊戲？
+anew.gone: 將永遠失去：{all}。
+anew.planets: {planets}顆星球
+anew.coins: {coins}枚金幣
+anew.skills: {skills}項技能
+anew.bought: {things}件商店物品
+anew.match: {planet}上的這一局
+anew.all: 所有裝置都會如此。成就會保留。
+anew.only: 只在這台裝置上。
+anew.hold: 按住3秒
+anew.then: 一切都會回到第一次打開時的樣子。無法復原。
+anew.sure: 確定嗎？
+language.name: 繁體中文
+language.system: 系統語言
+
+# The plate above the keys.
+name.unit: 小隊
+name.rank: {rank}級小隊
+name.their-rank: {side}{rank}級小隊
+name.base: 基地
+name.panels: 光能板
+name.drill: 鑽機
+name.tower: 哨塔
+name.high-tower: 高塔
+name.free: 無主的{thing}
+name.theirs: {side}的{thing}
+
+takes.land: 土地
+takes.spires: 石林
+takes.panels: 光能板
+takes.rank-1: 1級小隊
+takes.drills: 鑽機
+takes.bases: 基地
+takes.all: 所有東西
+takes.all-but-high: 高塔以外的所有東西
+
+unit.takes: 可以拿下{what}。
+unit.tower-stops: 哨塔擋得住它。
+unit.eats: 吃2點能量和1塊礦石。
+unit.raising: 升級會用掉這回合的行動。
+unit.raised: 這回合用來升級了，下回合才能再行動。
+unit.done: 這回合行動過了。
+
+buy.rank-2: 升級後可以拿下{what}。
+buy.rank-3: 可以拿下{what}，每回合吃1塊礦石。
+buy.panels: 鋪設光能板，每回合產出2點能量。
+buy.drill: 建造鑽機，把3點能量變成{ore}塊礦石。
+buy.tower: 擋住1級和2級小隊，守護這一格和相鄰的格子。
+buy.high-tower: 把哨塔升級成高塔。只要有能量，任何小隊都進不來。
+
+taken.any: 任何小隊都能拿下。
+taken.any thing=base: 任何小隊都能拿下，還能搶到四分之一的礦石。
+taken.rank: 要{rank}級小隊才能拿下。
+taken.rank thing=base: 要{rank}級小隊才能拿下，還能搶到四分之一的礦石。
+taken.only: 只有{rank}級小隊能拿下。
+taken.only thing=base: 只有{rank}級小隊能拿下，拿下後可搶走四分之一的礦石。
+taken.none-here: 只有{rank}級小隊能拿下。你在這顆星球還沒有。
+taken.never: 高塔有能量的時候，誰都拿不下。
+yours.done: 你的小隊這回合都行動過了。
+yours.done units=1: 你的小隊這回合已經行動過了。
+yours.far: 你的小隊都太遠了。
+yours.far units=1: 你的小隊太遠了。
+
+water.name: 水面
+water.text: 誰都走不過去。
+water.crossing: 學會涉水，就能跨過一格。
+spires.name: 石林
+spires.text: 什麼都不給，還會一直長。走進去就能清掉。
+land.name: 空地
+land.gives: 每回合產出1點能量。
+land.walk: 你的小隊可以在這裡走。
+land.tower: 哨塔會守護相鄰的土地。
+
+base.gives-both: 每回合產出1塊礦石和1點能量。
+base.gives-ore: 每回合產出1塊礦石。
+base.seat: 這片土地的中心。
+base.units: 小隊從這裡出發。
+base.new-unit: 新小隊放在己方土地，當回合可行動；放在外面則不行。
+panels.text: 每回合產出2點能量。
+drill.text: 每回合把3點能量變成{ore}塊礦石。
+tower.text: 擋住1級和2級小隊，守護這一格和相鄰的格子。
+high-tower.text: 任何小隊都進不來，守護這一格和相鄰的格子。每回合需要{energy}點能量。
+again.name: 再行動
+again.text: 花{energy}點能量，讓一支小隊再行動一次。
+
+far.name: 太遠了
+far.text: 小隊先穿過你的土地，再往外走一步。
+guarded.name: 有塔守護
+guarded.tower: 旁邊有哨塔。
+guarded.high-tower: 旁邊有高塔。
+guarded.needs: 需要{rank}級小隊。
+guarded.never: 它有能量的時候，誰都進不去。
+guarded.nobody: 進不去
+missed.name: 不能放這裡
+missed.text: 什麼都沒買。
+dear.name: 太貴了
+dear.ore: 要{price}塊礦石，你有{ore}塊。
+dear.energy: 要{price}點能量，你有{energy}點。
+
+turn.theirs: 對手行動中。
+climbs.name: 漲價了
+climbs.text: 下一座{thing}要{price}塊礦石。每多一座，就貴1塊。
+climbs.text thing=unit: 下一支{thing}要{price}塊礦石。每多一支，就貴1塊。
+climbs.text thing=panels: 下一片{thing}要{price}塊礦石。每多一片，就貴1塊。
+climbs.text thing=drill: 下一台{thing}要{price}塊礦石。每多一台，就貴1塊。
+starves.name: 能量不足
+starves.text: 這回合結束時，會有{units}支小隊熄滅。
+wins.name: {side}{turns}回合後獲勝
+wins.name turns=1: {side}下回合獲勝
+wins.text: 快去搶地，別讓他們佔夠。
+can-win.name: 你可以獲勝了
+can-win.text: 可以立刻獲勝，也可以繼續，直到佔領整顆星球。
+hold.name: 土地夠了
+hold.text: 再守{turns}回合，你就贏了。
+cut.name: 土地被切斷
+cut.text: 每一塊都有自己的基地和礦石，連起來才能一起用。
+stuck.name: 誰也無法前進
+stuck.text: 本回合結束後你就輸了。
+stuck.open: 讓一支小隊遠離對手，就能繼續。
+rival.lost-base: {side}失去基地
+rival.lost-base-text ore=0: 他們有了一座新基地。
+rival.lost-base-text: 很好，一部分礦石是你的了。他們有了一座新基地。
+rival.cut: {side}被切成兩塊
+rival.cut-energy: 他們每回合多1塊礦石。但切出去的小隊要是能量不足，對你就是好事。
+rival.cut-ore: 對你不利：新基地會多給他們1塊礦石。
+rival.lost-units: {side}損失{units}支小隊
+rival.lost-units-text: 被切斷了退路，也沒有空地可建基地。
+
+goal.name: 目標
+goal.hold: 佔領{wanted}/{land}格，守住{turns}回合就贏。
+goal.hold turns=1: 佔領{wanted}/{land}格就贏。
+goal.you-hold: 目前{own}格。
+goal.ore: 每回合產出{wanted}塊礦石就贏。
+goal.you-make-ore: 現在{ore}塊。
+goal.energy: 每回合產出{wanted}點能量就贏。
+goal.you-make-energy: 現在{energy}點。
+goal.take-all: 拿下{side}的每一格土地。
+goal.take-all-others: 拿下對手的每一格土地。
+goal.left: 還剩{tiles}格。
+
+# What rivals took since the last turn.
+lost.name: 你的損失
+lost.all: {list}，
+lost.units: {units}支小隊
+lost.tiles: {tiles}格土地
+lost.bases: {bases}座基地
+lost.took: 被{side}{rank}級小隊拿下。
+lost.took-two: 被{side}{rank}級小隊和{other}{other_rank}級小隊拿下。
+lost.took-many: 被{units}支小隊拿下。
+lost.cut: 被{side}{rank}級小隊切斷退路，也沒有空地可建基地。
+lost.cut-two: 被{side}{rank}級小隊和{other}{other_rank}級小隊切斷退路，也沒有空地可建基地。
+lost.cut-many: 被{units}支小隊切斷退路，也沒有空地可建基地。
+lost.cut-some: 有{units}支小隊被切斷退路，也沒有空地可建基地。
+lost.dark: 因能量不足而熄滅。
+lost.dark-some: 有{units}支因能量不足而熄滅。
+
+since.took: {side}{rank}級小隊拿下了你的{thing}。
+since.took-unit: {side}{rank}級小隊拿下了你的{lost}級小隊。
+since.took-both: {side}{rank}級小隊拿下了你的{lost}級小隊和{thing}。
+since.it-took: 它拿下了你的{thing}。
+since.it-took-unit: 它拿下了你的{lost}級小隊。
+since.it-took-both: 它拿下了你的{lost}級小隊和{thing}。
+since.base: 你的基地沒了。這裡出現了一座新的。
+since.dark: 你的小隊沒有能量，熄滅了。
+since.cut-off: 你的小隊被切斷退路，也沒有空地可建基地。
+since.land: 上回合還是你的。
+
+# Lessons.
+lesson-name.land: 土地
+lesson-name.unit: 小隊
+lesson-name.energy: 能量
+lesson-name.skills: 技能
+lesson-name.bases: 基地
+lesson.land: 小隊每回合可以拿下一格。先點小隊，再點發亮的格子。
+lesson.unit: 在基地用礦石買小隊。每支小隊每回合可以拿下一格。
+lesson.energy: 小隊吃能量，土地給能量。多佔一點地，不然小隊會熄滅。
+lesson.skills: 花礦石學一個技能。只在這顆星球有效，下一顆要重學。
+lesson.bases: 2級小隊可以走進基地。四分之一的礦石歸你。
+lesson.rank-2: 升級一支小隊。它可以拿下1級小隊、鑽機和基地。
+lesson.rank-3: 升級一支2級小隊。它什麼都能拿下，每回合吃1塊礦石。
+lesson.panels: 每回合產出2點能量。在空地上鋪一片。
+lesson.drill: 每回合把3點能量變成2塊礦石。在空地上蓋一台。
+lesson.tower: 不讓1級和2級小隊進來，守護這一格和相鄰的格子。
+lesson.high-tower: 把哨塔升級成高塔。任何小隊都進不來，每回合要3點能量。
+lesson.harvest: 清掉石林可以得到2塊礦石。派一支小隊過去。
+lesson.crossing: 小隊可以跨過一格水面。去對岸試試看。
+lesson.again: 行動過的小隊，花3點能量就能再行動一次。
+lesson.deep-drill: 你的鑽機現在給3塊礦石，不再是2塊。結束回合吧。
+
+# Skills.
+skills.title: 技能
+skill.rank-2: 2級小隊
+skill.rank-3: 3級小隊
+skill.panels: 光能板
+skill.crossing: 涉水
+skill.again: 再行動
+skill.drill: 鑽機
+skill.harvest: 採石
+skill.deep-drill: 深層鑽機
+skill.tower: 哨塔
+skill.high-tower: 高塔
+skill-text.rank-2: 升級一支小隊，它就能拿下1級小隊、鑽機和基地。
+skill-text.rank-3: 什麼都能拿下，每回合吃1塊礦石。
+skill-text.panels: 鋪設光能板，每回合產出2點能量。
+skill-text.crossing: 小隊可以跨過一格寬的水面。
+skill-text.again: 花3點能量，讓一支小隊再行動一次。
+skill-text.drill: 建造鑽機，把3點能量變成2塊礦石。
+skill-text.harvest: 清掉石林，可以得到2塊礦石。
+skill-text.deep-drill: 每台鑽機給3塊礦石，不再是2塊。
+skill-text.tower: 擋住1級和2級小隊，守護這一格和相鄰的格子。
+skill-text.high-tower: 把哨塔升級成高塔。只要有能量，任何小隊都進不來。
+skill.learnt: 學會了。
+skill.you-have: 你有{ore}塊。
+skill.learn-first: 要先學會{skill}。
+skill.win-planet: 攻下「{planet}」就能得到。
+
+gift.free: 自由模式
+gift.size-6: 大小6
+gift.rivals-3: 3個對手
+gift.sharp: 聰明對手
+gift-text.free: 沒有名字的星球。
+gift-text.size-6: 自由模式裡有大小6的星球。
+gift-text.rivals-3: 自由模式裡可以有第三個對手。
+gift-text.sharp: 自由模式裡有最聰明的對手。
+
+# The end of a match.
+end.name: {planet}|是{side}的了
+end.name side=red: {planet}|是你的了
+end.turns: 回合
+end.units-lost: 損失小隊
+end.bases-lost: 損失基地
+end.turns-of: 用了{turns}回合（目標{par}）
+end.units-lost-of: 損失小隊：{units}支
+end.bases-lost-of: 損失基地：{bases}座
+end.score: 分數
+end.coins: {coins}枚金幣
+end.of-all: {now}/{all}
+end.opens: {galaxy}開放了。
+end.open-more: {galaxies}個星系開放了
+end.open-names: {names}。
+end.more-turns: {turns}回合內贏，分數更高。
+end.more-bases: 不失去基地，分數更高。
+end.more-units: 不損失小隊，分數更高。
+end.held: {side}佔領{wanted}/{land}格，守住{turns}回合。
+end.held turns=1: {side}佔領了{wanted}/{land}格。
+end.last-base: 第{turn}回合：{rank}級小隊拿下你最後一座基地。|沒有空地可建新基地了。
+end.stuck: 誰也佔不了新的格子了。所以你輸了。
+advice.starved: 小隊能量不足，熄滅了。買小隊前先算好能量。
+advice.base: 他們越過了你的1級小隊。在基地旁邊留一支2級小隊，或是先下手為強。
+advice.units: 他們的小隊比較多。每支每回合都能拿下一格。
+advice.ore: 礦石放著不花，一點用都沒有。
+advice.faster: 他們比較快。先看看整顆星球，從沒人的那邊開始佔。
+
+# The map.
+map.galaxies: 星系
+map.tap-galaxy: 已攻下{won}/{all}顆。請選擇星系。
+map.tap-planet: 已攻下{won}/{all}顆。請選擇星球。
+map.closed: 尚未開放
+map.win-first: 先攻下{planets}。
+map.win-some: 攻下{names}其中{needs}個即可開放。|目前{won}個。
+map.of-all: {now}/{all}
+map.win: 攻下{galaxy}
+map.win-of: {all}個中攻下{needs}個
+map.you-have: 已獲得
+map.you-get: 獎勵
+
+# THE WEEKLY PLANET
+week.name: 每週星球
+week.left: 還剩{days}天
+week.ready: 今天的機會還在
+week.is-open: 有一局沒打完
+week.best: 你本週的最高分：{score}
+week.last: 你上週的最高分：{score}
+week.new: 大家同玩一顆星球
+week.a-day: 每天一次機會。取最高分數。
+week.ends: {days}天後結束。
+week.next: {hours}小時後可再試一次。
+week.open ago=0: 今天的這局還沒打完。
+week.open ago=1: 昨天的那局還沒打完。
+week.open: 上一局還沒打完。
+week.waits: 打完這局沒有損失，今天的機會還在。
+week.pause ago=1: 這是昨天的那局。今天的機會還在。
+week.pause: 這是之前的一局。今天的機會還在。
+week.give-up: 放棄這一局？
+week.give-up-text hours=0: 算你輸。現在就可以再試一次。
+week.give-up-text: 算你輸。{hours}小時後可再試一次。
+week.lost: {planet}|沒攻下來
+week.best-of: 本週最高分
+week.again hours=0: 現在就可以再試一次。
+week.again: {hours}小時後可再試一次。
+week.over: 還沒打完，這一週就過去了。這局不算數。
+week.opens: 每個星期日換新，大家同玩。
+
+# THE STORE. Coins buy another look for his own side: units, buildings, planet.
+key.store: 商店
+store.units: 小隊
+store.buildings: 建築
+store.planet: 星球
+store.buy: 購買
+store.use: 使用
+store.in-use: 使用中
+store.yours: 已擁有
+store.short: 還差{coins}枚金幣
+store.price: {coins}枚金幣
+
+# Free play.
+free.planet: 星球{number}
+free.number: 同一個編號，永遠是同一顆星球。
+free.size: 先選星球大小。
+free.rivals: 再選幾個對手。
+free.sharp: 再選對手的智力。
+free.digits: 最後隨便輸入四個數字。
+
+# The guide.
+guide.title: 說明
+guide.page: {page}/{all}
+guide-name.land: 土地
+guide-name.ore: 礦石
+guide-name.units: 小隊
+guide-name.energy: 能量
+guide-name.skills: 技能
+guide-name.bases: 基地
+guide-name.towers: 塔
+guide-name.win: 輸贏
+guide.land: 小隊每回合可以拿下一格，只能拿緊鄰自己土地的格子。在自己的土地上，一次最多走4格。
+guide.ore: 基地每回合產出1塊礦石，鑽機給2塊。同樣的東西，你有越多，下一個就越貴。
+guide.units: 1級，一條線：可以拿下空著的土地，對手的也行。2級，兩條線：可以拿下1級小隊、鑽機和基地。3級還能拿下哨塔和所有小隊。
+guide.energy: 一格空地給1點，光能板給2點。小隊吃1點或2點，鑽機吃3點。能量不足，小隊就會熄滅。
+guide.skills: 攻下一顆星球，就解鎖它的技能。每一局還是要花礦石學，學得越多，下一個越貴。
+guide.bases: 2級小隊可以拿下基地。失去基地或被切斷的土地，會在沒有小隊的格子上冒出一座。沒地方冒，就全部失去，小隊也一樣。
+guide.towers: 哨塔守護它那一格，還有旁邊屬於你的格子，1級和2級小隊進不來。高塔讓任何小隊都進不來，每回合要3點能量。能量用完，就什麼都擋不了。
+guide.win: 土地佔到目標線，通常要守3回合，就能獲勝。讓對手一座基地都不剩，也算贏。獲勝後可以繼續玩。對手先做到，或是你一座基地都沒了，你就輸了。誰也無法前進時，你就輸了。
+
+who.ring: 小環
+who.hood: 兜帽
+who.machine: 機器
+who.officer: 辦事員
+who.ticket: 辦事員
+who.lady: 夫人
+who.commander: 指揮官
+
+# Screen reader.
+said.unit: {rank}級小隊
+said.free: 無主
+said.yours: 你的
+said.chosen: 已選取
+said.can-move: 可以行動
+said.can-build: 可以建造
+said.goes-dark: 即將熄滅
+said.can-be-taken: 可以拿下
+said.lost: 已失去
+said.no-energy: 沒有能量
+said.takes-energy: 佔用1點能量
+said.joins: 會連上你的土地
+said.guarded: 有塔守護
+said.guarded-rank-2: 有塔守護，需要2級小隊
+said.guarded-rank-3: 有塔守護，需要3級小隊
+said.guarded-never: 有塔守護，誰都進不去
+said.needs-rank-2: 需要2級小隊
+said.needs-rank-3: 需要3級小隊
+said.price: {thing}，{ore}塊礦石
+said.choose: 請選一格
+said.choose-for: {thing}：請選一格
+said.turn: 第{turn}回合
+said.turn-of: 輪到{side}
+said.rival: {side}：{land}格土地，{units}支小隊
+said.lost-units: 損失{units}支小隊
+said.lost-land: 失去{land}格土地
+said.lost-bases: 失去{bases}座基地
+said.goal-last: 目標：拿下對手最後的{land}格土地
+said.goal-land: 目標：{wanted}格土地，目前有{own}格。要守{turns}回合，已守{held}回合
+said.goal-land turns=1: 目標：{wanted}格土地，目前有{own}格
+said.goal-ore: 目標：一回合多賺{wanted}塊礦石
+said.goal-energy: 目標：一回合多賺{wanted}點能量
+said.can-win: 你可以獲勝了
+said.has-it: {side}已學會
+said.costs: {ore}塊礦石
+said.learnt: 已學會
+said.can-learn: 可以學
+said.too-dear: 太貴了
+said.needs-before: 要先學會前一個技能
+said.not-found: 尚未得到
+said.stock: {what}{now}，{next}
+stock.ore: 礦石
+stock.energy: 能量
+said.pause: 暫停
+said.on: {what}，開啟
+said.off: {what}，關閉
+said.go-on: 繼續
+said.skip: 略過
+said.easier: 簡單點，礦石+{ore}
+said.hard-coin: 困難，金幣+1
+said.another-planet: 換一顆星球
+said.speaks: {who}：{words}
+said.count: {what}：{less}。
+said.score: 分數{score}。
+said.points: 分數{score}
+said.closed: 尚未開放
+said.open: 已開放
+said.won: 已攻下
+said.won-hard: 困難已攻下
+said.final: 最後一關
+said.gives: 給{gift}
+said.coins: 金幣，{now}枚
+said.page-before: 上一頁
+said.next-page: 下一頁
+said.size: 大小{size}
+said.rivals: {rivals}個對手
+said.sharp: 智力{sharp}
+said.number: 編號{number}
+
+page.name: Krateron
+page.text: 冰與玄武岩小星球上的回合制策略遊戲。

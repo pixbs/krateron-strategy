@@ -1,0 +1,294 @@
+sound on
+motion system
+rival 1
+free 4110001
+won 1
+planet 2
+sides red
+allow nothing
+spread 0
+goal land 100 turns 1
+turn 4 red
+random 0
+winner red
+taken 0 0 0 0
+lost 0 0 0 0
+earned 4 0 0 0
+streak 1 0 0 0
+land 0-5
+red 0-5
+base 2@0
+red rank1 1@0!
+store 2 4 17
+.
+won 2
+planet 2
+sides red
+allow unit
+spread 0
+goal land 100 turns 1
+turn 2 red
+random 0
+winner red
+taken 0 0 0 0
+lost 0 0 0 0
+earned 2 0 0 0
+streak 1 0 0 0
+land 0 2-4 6 8
+red 0 2-4 6 8
+base 2@0
+red rank1 0@0! 3@1! 6@0!
+store 2 1 9
+.
+won 3
+planet 3
+sides red blue
+allow unit
+spread 0
+goal land 100 turns 1
+turn 3 red
+random 0
+winner red
+taken 0 0 0 0
+lost 0 0 0 0
+earned 3 0 0 2
+streak 1 0 0 0
+land 1-2 4-5 8-9 40 42
+red 1-2 4-5 8-9 40 42
+base 42@0
+red rank1 2@0 5@2 42@1
+red rank2 4@0!
+store 42 1 14
+.
+won 4
+planet 3
+sides red blue
+allow unit rank2
+spread 0
+goal land 100 turns 1
+turn 4 red
+random 0
+winner red
+taken 2 0 0 0
+lost 0 0 0 2
+earned 4 0 0 3
+streak 1 0 0 0
+land 0-1 4 7-9 22 28-29
+red 0-1 4 7-9 22 28-29
+base 8@0
+red rank1 29@3
+red rank2 0@0! 1@0!
+store 8 2 17
+.
+won 5
+planet 2
+sides red
+allow panels
+spread 0
+goal energy 4
+turn 2 red
+random 0
+winner red
+taken 0 0 0 0
+lost 0 0 0 0
+earned 2 0 0 0
+streak 0 0 0 0
+land 0-1 3-4 19-21
+red 0-1 3-4 19-21
+base 19@0
+panels 4 20-21
+red rank2 0@0! 1@0 3@0
+store 19 2 9
+.
+won 6
+planet 3
+sides red
+allow unit panels drill
+spread 0
+goal ore 5
+turn 7 red
+random 0
+winner red
+taken 0 0 0 0
+lost 0 0 0 0
+earned 13 0 0 0
+streak 0 0 0 0
+land 0-9 13 28 40
+red 0-9 13 28 40
+base 8@0
+panels 5 9
+drill 1 4
+red rank1 1@0 2@0 13@0
+store 8 5 63
+.
+won 7
+planet 3
+sides red
+allow unit
+spread 30
+goal land 100 turns 1
+turn 4 red
+random 1135788946
+winner red
+taken 0 0 0 0
+lost 0 0 0 0
+earned 4 0 0 0
+streak 1 0 0 0
+land 0-8 37-38 40
+red 0-8 37-38 40
+base 7@0
+spires 5
+red rank1 0@0! 1@0 37@3!
+store 7 1 29
+.
+won 8
+planet 3
+sides red blue
+allow unit rank2 rank3 panels drill
+spread 0
+goal land 100 turns 1
+turn 5 red
+random 0
+winner red
+taken 2 0 0 0
+lost 0 0 0 2
+earned 5 0 0 4
+streak 1 0 0 0
+land 0-9
+red 0-9
+base 9@0
+panels 3 7
+red rank1 3@0
+red rank3 4@0!
+store 9 0 36
+.
+won 9
+planet 4
+sides red blue
+allow unit rank2 rank3 panels drill
+spread 0
+goal land 100 turns 1
+turn 7 red
+random -631835670
+winner red
+taken 1 0 0 0
+lost 0 0 0 1
+earned 31 0 0 12
+streak 1 0 0 0
+land 1-5 8-9 15-16 24 29 35 45 60-61 148
+red 1-5 8-9 15-16 24 29 35 45 60-61 148
+base 60@0
+panels 2-3 148
+drill 1 8 24
+red rank1 8@4 24@2 29@0
+red rank2 148@1!
+red rank3 35@0!
+store 60 7 30
+.
+won 10
+planet 4
+sides red blue
+allow unit rank2 rank3 panels drill
+spread 0
+goal land 100 turns 1
+turn 5 red
+random 0
+winner red
+taken 0 0 0 0
+lost 0 0 0 0
+earned 17 0 0 4
+streak 0 0 0 0
+land 0 4-5 8-11 15-16 20 23-24
+red 0 4-5 8-11 15-16 20
+base 8@0
+panels 10
+drill 9 11
+red rank2 0@0! 16@1!
+red rank3 20@0!
+store 8 2 0
+.
+won 11
+planet 4
+sides red blue
+allow unit rank2 rank3 panels drill
+spread 10
+goal land 60 turns 3
+turn 5 red
+random 440012079
+winner red
+taken 1 0 0 0
+lost 0 0 0 1
+earned 38 0 0 7
+streak 3 0 0 0
+land 0-13 15-17 19-20 22-25 29 35 45 58 60-61 65
+red 0-2 4-13 15-17 19-20 22-24 29 45 58 60-61 65
+blue 3 25 35
+base 3@3 35@0 60@0
+panels 4 19 58
+drill 5-6 10 61
+spires 22
+red rank1 0@0! 17@4! 29@2!
+red rank2 11@1! 24@0!
+blue rank2 35@3!
+store 3 1 5
+store 35 2 25
+store 60 9 37
+.
+match 12 easier
+rank 4
+unit 61
+move 61 3
+unit 61
+move 61 65
+panels 148
+end
+end
+move 3 58
+move 4 55
+move 65 59
+end
+unit 39
+rank 39
+end
+drill 59
+move 55 24
+move 59 21
+move 58 8
+end
+move 39 1
+panels 39
+end
+drill 21
+move 24 2
+move 21 62
+move 8 23
+end
+move 1 15
+end
+move 2 1
+drill 24
+move 23 0
+move 62 60
+end
+rank 15
+end
+move 1 8
+move 0 35
+move 60 5
+drill 1
+end
+move 15 35
+end
+move 5 9
+unit 60
+rank 8
+move 60 15
+unit 1
+move 1 12
+end
+move 35 36
+end
+move 15 46
+rank 12
+rank 9
+.

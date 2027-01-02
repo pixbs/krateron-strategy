@@ -1,0 +1,333 @@
+# The story in Polish. What each line is for: en-story.txt. The words for things: the top of pl.txt.
+# The world, how each figure talks, who says which "you": docs/story.md.
+#
+# Decided for this language:
+#   Ring       Pierścień, he in grammar. Called: Pierścieniu     Hood       Kaptur, he. Called: Kapturze
+#   Machine    Maszyna, she in grammar      Officer    Urzędnik, he, the same at both counters
+#   Lady       Dama, she                    Commander  Komendant, he
+#   Galaxies   the everyday names of the rocks: Tuf, Obsydian, Galena, Bursztyn, Krzemień, Granit
+#   leader     przywódca                    the owners who left the machines: gospodarze
+#   you        Pierścień and Kaptur say «ty» to the player and to each other. Kaptur says «ty» to everybody.
+#              Pierścień says «pan», «pani» to Urzędnik, Dama and Komendant. These three say «Państwo»: all who came.
+#              Komendant gives his soldier with the notepad an order in the infinitive: «Zapisać to.»
+# No past tense and no adjective tells whether the player is a man or a woman.
+
+# Home.
+galaxy.tuff: Tuf
+
+planet.31: Pierwsze kroki
+planet.31.card: Połowa ludu odeszła.|Odzyskaj pierwszą planetę.
+planet.31.start.1.ring: O, już nie śpisz. Dobrze. Jestem Pierścień. Pomagam ci prowadzić nasz lud.
+planet.31.start.2.ring: Połowa idzie teraz za innym przywódcą. Wypatruj niebieskiego światła.
+planet.31.start.3.ring: To twój oddział. Dotknij go. Może pójść na każde jasne pole.
+planet.31.claim.1.ring: Ta ziemia jest teraz twoja. Oddział rusza się raz na turę.
+planet.31.claim.2.ring: Przeciągnij planetę, żeby ją obrócić. Po drugiej stronie też jest ziemia.
+planet.31.ore.1.ring: Ta baza jest twoja. Daje 1 rudę na turę, a za rudę kupuje się oddziały.
+planet.31.rival.1.ring: Niebiescy też zajmują ziemię. Utrzymaj 9 z 14 pól, zanim oni to zrobią.
+planet.31.warn.1.ring: Mają już prawie dość ziemi. Odbierz im ją, i to już.
+planet.31.win.1.ring: Pierwsza planeta znów jest nasza. Od teraz możesz odblokować rangę 2.
+planet.31.win.2.ring: Zostały dwie. Teraz już wiedzą, że idziemy.
+
+planet.32: Zamknięta brama
+planet.32.card: Ich świder zamyka bramę.|Pod lodem śpią panele.
+planet.32.start.1.ring: Ich świder zamyka jedyne wyjście. Oddział rangi 1 go nie ruszy. Rangi 2 owszem.
+planet.32.start.2.ring: Zapłać rudą, odblokuj rangę 2 i awansuj oddział. Zdolność działa na tej planecie.
+planet.32.start.3.ring: Oddziały jedzą energię, ziemia ją daje. Awansuj oba, a jednemu zgaśnie światło.
+planet.32.skill.1.ring: Starczy ci rudy na zdolność. Dotknij „Zdolności” i wybieraj.
+planet.32.energy.1.ring: Widzisz błyskawicę? W następnej turze energia się skończy i oddział zgaśnie.
+planet.32.dark.1.ring: To światło zgasło. Trzeba mniej oddziałów albo więcej ziemi.
+planet.32.count.1.ring turns=one: {who} wygrają za {turns} turę. Zajmij więcej ziemi, niż zdołają odbić.
+planet.32.count.1.ring turns=few: {who} wygrają za {turns} tury. Zajmij więcej ziemi, niż zdołają odbić.
+planet.32.count.1.ring: {who} wygrają za {turns} tur. Zajmij więcej ziemi, niż zdołają odbić.
+planet.32.hold.1.ring: Ziemi już wystarczy. Teraz utrzymaj ją aż do wygranej.
+planet.32.hold.2.ring turns=one: Utrzymaj ją jeszcze {turns} turę i wygrywasz.
+planet.32.hold.2.ring turns=few: Utrzymaj ją jeszcze {turns} tury i wygrywasz.
+planet.32.hold.2.ring: Utrzymaj ją jeszcze {turns} tur i wygrywasz.
+planet.32.founds.1.ring: Tej bazy nikt nie budował. Ziemia bez bazy sama stawia sobie nową, twoja też.
+planet.32.win.1.ring: Pod tym lodem spały panele. Wyżywią dwa oddziały. Zabierz panele ze sobą.
+planet.32.win.2.ring: Część ich oddziałów przeszła do nas. Mają już tego wszystkiego dość.
+
+planet.33: Drugi przywódca
+planet.33.card: Tu jest baza ich przywódcy.|Weź ją albo stracisz swoją.
+planet.33.start.1.ring: Tu ich przywódca ma główną bazę. Oddział rangi 2 wchodzi do baz. Ich oddział też.
+planet.33.start.2.ring: Odblokuj ją i tutaj, awansuj oddział i weź ich bazę, zanim oni wezmą twoją.
+planet.33.start.3.ring: Twój świder robi z 3 energii 2 rudy. Panele już znasz: żywią dwa oddziały.
+planet.33.base.1.ring: Twoja baza padła. Stoi nowa, uboższa. Pilnuj jej.
+planet.33.poor.1.ring: Energii masz w nadmiarze, a rudy mało. Świder co turę robi z 3 energii 2 rudy.
+planet.33.win.1.ring: Lud bazaltu znów jest jeden. Świder jest twój.
+planet.33.win.2.ring: Ich przywódca poprosił o pracę. Powiedziałem: licz iglice.
+planet.33.win.3.ring: Wiadomość. Od jakiegoś Kaptura. Pisze, że to pilne i bardzo smutne.
+
+# Stealth keep.
+galaxy.obsidian: Obsydian
+galaxy.obsidian.loss.1.hood: To była tylko rozgrzewka, tak?
+
+planet.47: Spotkanie
+planet.47.card: Jezioro i dwie drogi wokół.|Jedna baza, jeden rywal.
+planet.47.start.1.hood: Psst. Tutaj. Nie, nie patrz na mnie. Zachowuj się normalnie.
+planet.47.start.2.ring: Kapturze, wszyscy cię widzą. Tylko ty tu szepczesz.
+planet.47.start.3.hood: Szukam kogoś, kto umie walczyć. Umiesz? Powalcz z moimi, tylko troszeczkę.
+planet.47.start.4.ring: Wokół jeziora są dwie drogi. Jedną uderz, drugiej pilnuj.
+planet.47.rival.1.hood: Ostrożnie. To moje najlepsze oddziały.
+planet.47.win.1.hood: Umiesz. Masz tę robotę.
+planet.47.win.2.hood: Złodzieje ukradli mi bazę. Moją piękną bazę. Od tamtej pory nie śpię.
+planet.47.win.3.ring: A kiedy to było?
+planet.47.win.4.hood: Dziś rano.
+
+planet.34: Czatownia
+planet.34.card: Ze środka widać każdą drogę.|W środku są niebiescy.
+planet.34.start.1.hood: Z tej planety złodzieje pilnują drogi do mojej bazy.
+planet.34.start.2.ring: Ma rację. Bez niej są ślepi. Twój ruch.
+planet.34.start.3.ring: Wszystkie drogi schodzą się w środku. Oddział rangi 2 wygoni ich stamtąd.
+planet.34.claim.1.hood: Widzę, że to nie twój pierwszy raz.
+planet.34.win.1.ring: Świetnie. Z tej strony droga do jego bazy stoi otworem.
+planet.34.win.2.hood: Przypomnij mi, żebym nigdy cię nie okradał.
+
+planet.48: Cicha planeta
+planet.48.card: Tu liczy się energia: 13 na turę,|zanim niebiescy wezmą ziemię.
+planet.48.start.1.hood: Ta planeta też była moja. Moja cicha planeta. Przylatywałem tu pomyśleć.
+planet.48.start.2.ring: I ją też ukradli?
+planet.48.start.3.hood: Najpierw bazę, potem ciszę. Odzyskaj mi ją, proszę.
+planet.48.start.4.ring: Wygrasz, gdy dojdziesz do 13 energii na turę. Iglice rosną na pustej ziemi, ale nie na panelach.
+planet.48.claim.1.hood: Nie tak głośno. To cicha planeta.
+planet.48.win.1.hood: Słyszysz? Znowu cisza.
+planet.48.win.2.hood: Już zapomniałem, jakie to nudne.
+planet.48.win.3.ring: Jesteśmy o krok bliżej jego bazy.
+
+planet.49: Skradziona baza
+planet.49.card: Odzyskaj jego bazę. Wieża|pilnuje jej, ale nie drzwi.
+planet.49.start.1.hood: Oto ona. Moja baza. Widzisz, jaka jest smutna?
+planet.49.start.2.ring: Dobrze jej pilnują. Nie spiesz się, najpierw zajmij ziemię wokół.
+planet.49.start.3.ring: Wieża zatrzymuje oddziały rangi 1 i 2 na swoim polu i obok. Drzwi i baza stoją otworem.
+planet.49.falls.1.hood: Drzwi. Proszę, uważaj na drzwi.
+planet.49.win.1.ring: Udało się! Zajrzę do zapisków. Może się dowiemy, kim są złodzieje.
+planet.49.win.2.ring: Dziwne. Ta baza miała zawsze jednego właściciela, od pierwszego dnia do dziś.
+planet.49.win.3.ring: Kapturze. Nikt jej nie ukradł. Napuściłeś nas na swoich.
+planet.49.win.4.hood: „Skradziona” to za dużo powiedziane. Powiedzmy, że na chwilę odwróciłem wzrok.
+planet.49.win.5.ring: Nie mów tego mnie. Powiedz temu, kto za ciebie walczył.
+planet.49.win.6.hood: Masz rację. Przepraszam. Zwykłej bazy nikt nie odwiedza. Do skradzionej od razu ktoś przyleci.
+planet.49.win.7.hood: A tobie tak dobrze szło. Weźmiesz mnie ze sobą?
+planet.49.win.8.ring: Nie ja o tym decyduję. To ty nas prowadzisz.
+planet.49.win.9.hood: Milczysz.
+planet.49.win.10.hood: Czyli to nie jest „nie”. Idę po płaszcz.
+
+# Saucer. The people who left are «gospodarze». The machine speaks in commands and reports.
+galaxy.galena: Galena
+galaxy.galena.begin.1.ring: Kiedyś mieszkali tu gospodarze. Odeszli, a maszynom nikt nic nie powiedział.
+galaxy.galena.begin.2.hood: Nikogo nie ma w domu? Nie podoba mi się to. Za czysto tu.
+galaxy.galena.begin.3.ring: Co dzień zajmują więcej ziemi. Ktoś musi je wyłączyć.
+galaxy.galena.loss.1.machine: Zapraszamy ponownie. Miejsce pozostaje zarezerwowane.
+
+planet.38: Pole
+planet.38.card: Maszyny sadzą i sadzą.|Co dzień mają więcej ziemi.
+planet.38.start.1.machine: Posadzić. Podlać. Zebrać. Magazyn pełny. Wyrzucić. Posadzić.
+planet.38.start.2.hood: Halo?
+planet.38.start.3.machine: Nieznany obiekt na polu 12. To chwast. Usunąć chwast.
+planet.38.start.4.ring: Kapturze, ona cię nie widzi. Robi krok, potem następny, potem wszystko od nowa.
+planet.38.start.5.ring: Za każdą skruszoną iglicę dostaje 2 rudy. Krusz je, zanim ona to zrobi.
+planet.38.claim.1.machine: Posadzić. Podlać. Znaleziono chwast. Znaleziono dużo chwastów.
+planet.38.win.1.machine: Brak pola. Iść na pole. Brak pola. Iść na pole.
+planet.38.win.2.ring: Będzie to powtarzać, póki ktoś jej nie zatrzyma.
+planet.38.win.3.hood: Nazwała mnie chwastem.
+
+planet.39: Warsztat
+planet.39.card: Psuje to, co naprawia.|Zdobądź 12 rudy na turę.
+planet.39.start.1.machine: Znaleziono zepsutą część. Naprawić. Brak zepsutych części. Zepsuć część.
+planet.39.start.2.hood: Czy ona to właśnie sama zepsuła?
+planet.39.start.3.ring: Musi naprawiać. Więc potrzebuje czegoś zepsutego. Robi tak od lat.
+planet.39.start.4.ring: Tu liczy się ruda: 12 na turę. Każdy świder je 3 energii. Zacznij od ziemi.
+planet.39.claim.1.machine: Znaleziono zepsutą część. Znaleziono zepsutą część. Znaleziono zepsutą część.
+planet.39.win.1.machine: Brak części. Szukać. Brak części. Szukać.
+planet.39.win.2.hood: Mam dziurę w płaszczu.
+planet.39.win.3.machine: Znaleziono zepsutą część.
+
+planet.50: Główny budynek
+planet.50.card: Stąd idą wszystkie rozkazy.|Weź go, a będą cię słuchać.
+planet.50.start.1.machine: Pytanie do gospodarzy: czy wystarczy? Brak odpowiedzi. Kontynuować.
+planet.50.start.2.ring: Więc to dlatego. Kazano im kontynuować, aż ktoś powie „stop”.
+planet.50.start.3.hood: Stop!
+planet.50.start.4.machine: Głos spoza głównego budynku. Kontynuować.
+planet.50.start.5.ring: Słucha tylko tego, czyj jest budynek. Więc musi być twój.
+planet.50.start.6.ring: Jej świdry żyją z paneli. Weź panele, a świdry staną.
+planet.50.claim.1.machine: Nieznany obiekt przy drzwiach. Czy to gospodarze? Brak odpowiedzi. Kontynuować.
+planet.50.win.1.machine: Pytanie do gospodarzy: czy wystarczy?
+planet.50.win.2.ring: Budynek jest twój. Ona pyta ciebie.
+planet.50.win.3.machine: Znaleziono odpowiedź. Wystarczy.
+planet.50.win.4.machine: Pole wyłączone. Warsztat wyłączony. Światła wyłączone.
+planet.50.win.5.machine: Jedno światło zostaje. Powód: ktoś może wrócić do domu.
+planet.50.win.6.hood: Coś mi wpadło do wizjera. Nie patrz na mnie.
+
+# Tether. A counter is an «okienko».
+galaxy.amber: Bursztyn
+galaxy.amber.loss.1.officer: Wizyta dobiegła końca. Uprzejmie prosimy o ocenę obsługi.
+
+planet.51: Przybycie
+planet.51.card: Dalsza droga wiedzie tędy.|Zamyka ją rząd paneli.
+planet.51.start.1.officer: Witamy na stacji. Poproszę przepustkę.
+planet.51.start.2.ring: Chcemy tylko przejść.
+planet.51.start.3.officer: W takim razie potrzebna jest przepustka na przejście.
+planet.51.start.4.hood: Mam kartę biblioteczną.
+planet.51.start.5.ring: Panele na linii żywią jego świdry. Weź je, a świdry staną.
+planet.51.claim.1.officer: Proszę czekać za linią. Za linią!
+planet.51.win.1.officer: Tu nie można tak po prostu wejść.
+planet.51.win.2.ring: Właśnie weszliśmy.
+planet.51.win.3.officer: To proszę podejść do okienka. Obojętnie którego.
+
+planet.36: Okienko 1
+planet.36.card: Pieczątka z okienka 1.|Jeden urzędnik, dwa biurka.
+planet.36.start.1.ticket: Tu okienko 1. Stemplujemy tylko to, co ostemplowało okienko 2.
+planet.36.start.2.ring: A co stempluje okienko 2?
+planet.36.start.3.ticket: Tylko to, co ostemplowaliśmy my.
+planet.36.start.4.ring: Ma dwie bazy, a każda ma własną rudę. Weź jedną, potem drugą.
+planet.36.win.1.ticket: Oto pieczątka. Tylko proszę nie mówić okienku 2.
+planet.36.win.2.hood: Wziąłem długopis.
+planet.36.win.3.ring: Odłóż go.
+planet.36.win.4.hood: Oba?
+
+planet.37: Okienko 2
+planet.37.card: Pieczątka z okienka 2.|W kolejce stoisz dwa razy.
+planet.37.start.1.ticket: Tu okienko 2. Czy przysyła Państwa okienko 1?
+planet.37.start.2.hood: Tak.
+planet.37.start.3.ticket: Okienko 1 nigdy nikogo nie przysłało.
+planet.37.start.4.ring: Dwie bazy dają dwa razy więcej rudy. Nie łącz ziem, bo zostanie jedna baza.
+planet.37.win.1.ticket: Zajęli Państwo całe okienko. Na to nie ma formularza.
+planet.37.win.2.hood: To go zrób.
+planet.37.win.3.ticket: Nowy formularz. Czekałem na to latami.
+
+planet.35: Ostatnia brama
+planet.35.card: Brama do dalszych planet.|Drogę zamyka oddział rangi 3.
+planet.35.start.1.officer: Dwie pieczątki, bardzo dobrze. Brama otworzy się przed Państwem za czterdzieści lat.
+planet.35.start.2.hood: Mam czas.
+planet.35.start.3.ring: A my nie. Bramą steruje główna baza. Weź ją i otwórz bramę bez niego.
+planet.35.start.4.ring: Nie walcz z oddziałem rangi 3. Je 2 energii i 1 rudę na turę. Przetnij pasek ziemi za nim.
+planet.35.claim.1.officer: Mają Państwo numer 9214. Proszę czekać na swoją kolej.
+planet.35.win.1.officer: Otworzyli Państwo sami. To zostaje mi tylko sprawdzić formularz.
+planet.35.win.2.officer: Oj. To nie ten formularz.
+planet.35.win.3.hood: Pierścieniu, oddychaj.
+planet.35.win.4.ring: Ja nie oddycham.
+planet.35.win.5.officer: Właściwy wydaje okienko 1.
+planet.35.win.6.ring: Brama otwarta. Prowadź nas, zanim znajdzie się następny formularz.
+
+# White shell.
+galaxy.flint: Krzemień
+galaxy.flint.loss.1.lady: Ach. Ten widok.
+
+planet.52: Nowi sąsiedzi
+planet.52.card: Ona była tu pierwsza.|Tobie też się tu podoba.
+planet.52.start.1.ring: Nowa galaktyka. Wygląda na pustą, a miejsce na bazę jest dobre.
+planet.52.start.2.lady: Przepraszam. Co to jest?
+planet.52.start.3.ring: Nasza baza. Właśnie przybyliśmy.
+planet.52.start.4.lady bought=1: Państwo ją kupili. To widać. A do tego zasłania mi widok.
+planet.52.start.4.lady: Jest czarna. Ma kanty. I zasłania mi widok.
+planet.52.start.5.lady: Proszę ją zabrać. Albo my to zrobimy.
+planet.52.start.6.ring: Jej ziemia otacza cię długą wstęgą. Przetnij ją, a każda część zbiednieje.
+planet.52.win.1.lady: Wciąż tu stoi.
+planet.52.win.2.hood: Nawet urosła.
+planet.52.win.3.lady: Odezwiemy się do Państwa. Pięknym pismem.
+
+planet.42: Ogród
+planet.42.card bought=1: Twoja baza zacienia jej ogród.|Dama nadchodzi z dwóch stron.
+planet.42.card: Jej ogród jest w twoim cieniu.|Nadchodzi z dwóch stron.
+planet.42.start.1.lady bought=1: Baza, którą Państwo kupili, rzuca cień na mój ogród. Codziennie od czwartej.
+planet.42.start.1.lady: Państwa kolumny rzucają cień na mój ogród. Codziennie od czwartej.
+planet.42.start.2.hood: A co tam rośnie?
+planet.42.start.3.lady: Nic. Rośliny popsułyby linie.
+planet.42.start.4.ring: Rywali jest dwóch. Niech się zetrą, a ty bierz to, co zostanie bez straży.
+planet.42.rival.1.lady: Żółci i zieloni nie mogą uzgodnić, gdzie ma stać ławka. Proszę nie patrzeć.
+planet.42.win.1.lady: Przeszli Państwo przez mój ogród.
+planet.42.win.2.hood: Szedłem ścieżką.
+planet.42.win.3.lady: Tam nie ma ścieżki.
+planet.42.win.4.hood: Teraz jest.
+
+planet.43: Taras
+planet.43.card: Lubiła widok na nic.|Teraz ma widok na ciebie.
+planet.43.start.1.lady: Z tego tarasu nie było widać zupełnie nic. Ideał.
+planet.43.start.2.lady: A teraz widać Państwa.
+planet.43.start.3.ring: Można obrócić krzesła.
+planet.43.start.4.ring: Na początku mają więcej ziemi niż ty. Iglice pośrodku nikogo nie zatrzymają.
+planet.43.win.1.lady bought=1: W wieczornym świetle Państwa baza jest prawie...
+planet.43.win.1.lady: W wieczornym świetle Państwa kolumny są prawie...
+planet.43.win.2.ring: Prawie co?
+planet.43.win.3.lady: Nic. Proszę odejść.
+
+planet.45: Najlepszy widok
+planet.45.card: Najlepszy widok ze wszystkich.|Weź go, a ona z tobą pomówi.
+planet.45.start.1.ring: List od niej. „Szanowni Sąsiedzi. Proszę się wynieść. Z wyrazami szacunku”.
+planet.45.start.2.hood: Pismo naprawdę jest piękne.
+planet.45.start.3.ring: Mieszka tu dla tego widoku. Weź go, a będzie musiała z nami porozmawiać.
+planet.45.start.4.ring: Kto trzyma środek, trzyma wszystkie trzy ramiona.
+planet.45.claim.1.lady: Stoją Państwo w samym środku obrazu!
+planet.45.win.1.lady: Teraz to Państwo mają najlepszy widok. A ja żadnego.
+planet.45.win.2.ring: Może go pani wziąć z powrotem. Chcemy tylko miejsca dla siebie.
+planet.45.win.3.lady: Tak po prostu?
+planet.45.win.4.lady: W takim razie proszę zostać. Ale trochę w lewo. Jeszcze. Stop.
+planet.45.win.5.lady bought=1: Proszę spojrzeć. Państwa baza już nie zasłania widoku. Sama jest widokiem.
+planet.45.win.5.lady: Proszę spojrzeć. Państwa kolumna już nie zasłania widoku. Sama jest widokiem.
+planet.45.win.6.hood: A gdzie ja mam stanąć?
+planet.45.win.7.lady bought=1: Za bazą.
+planet.45.win.7.lady: Za kolumną.
+
+# Desert fortress.
+galaxy.granite: Granit
+galaxy.granite.begin.1.commander: Dzień dobry. Od stu lat budujemy mury.
+galaxy.granite.begin.2.commander: Nikt nigdy nie przyszedł.
+galaxy.granite.begin.3.commander: Czy mogliby Państwo na nas napaść? Tak na serio, z całych sił.
+galaxy.granite.begin.4.hood: Lubię go.
+galaxy.granite.loss.1.commander: Już? Proszę wrócić jutro.
+
+planet.40: Mur zewnętrzny
+planet.40.card: Wszędzie mury i jedna luka.|Znajdź ją i jesteś w środku.
+planet.40.start.1.commander: Mur zewnętrzny. Na tego z notesem proszę nie zwracać uwagi.
+planet.40.start.2.ring: Wieża strzeże swojego pola i sąsiednich. Szukaj luki.
+planet.40.claim.1.commander: Cudownie. Zapisać to.
+planet.40.win.1.commander: Pierwsza strona pełna. Czy można prosić jeszcze raz, tylko wolniej?
+planet.40.win.2.ring: Nie.
+
+planet.44: Tylne drzwi
+planet.44.card: Szerokie wejście ma mury.|Wąskiego nie pilnuje nikt.
+planet.44.start.1.commander: Chwileczkę. Mury są z drugiej strony. Tu nie ma na co napadać.
+planet.44.start.2.ring: Dlatego tu jesteśmy. Chce prawdziwego ataku, a ta strona jest otwarta.
+planet.44.start.3.hood: Ja zawsze wchodzę tylnymi drzwiami.
+planet.44.falls.1.commander: A tak wolno?
+planet.44.win.1.commander: Sto lat murów. I wszystkie z przodu.
+planet.44.win.2.ring: Teraz już pan wie, gdzie postawić następny.
+planet.44.win.3.commander: Pracy na kolejne sto lat. Dziękuję.
+
+planet.41: Serce
+planet.41.card: Wysokie wieże jedzą energię.|Żywią je panele i ziemia.
+planet.41.start.1.commander: Serce twierdzy. Nikt nigdy tu nie wszedł.
+planet.41.start.2.commander: Są Państwo wypoczęci? Dobrze się spało? Chcę, żeby było uczciwie.
+planet.41.start.3.ring: To do ciebie. Moim zdaniem dasz radę.
+planet.41.start.4.ring: Wysoka wieża zatrzymuje oddziały wszystkich rang, póki ma energię. Dają ją panele i ziemia. Zajmij jedno i drugie.
+planet.41.win.1.commander: Są Państwo w środku. To najlepszy dzień od stu lat.
+planet.41.win.2.commander: Mam kilka pytań. To strona pierwsza z dziewięćdziesięciu.
+planet.41.win.3.hood: W nogi.
+planet.41.win.4.ring: Jedno pytanie. Do tego, kto zdobył pana mury.
+planet.41.win.5.commander: Który mur podobał się najbardziej?
+planet.41.win.6.hood: Milczy. To normalne.
+planet.41.win.7.commander: Brak słów. Zapisać to.
+
+# Real places with columns of rock.
+planet.1: Stolpen
+planet.2: Garni
+planet.3: Fingal
+planet.4: Hirtstein
+planet.5: Hofsos
+planet.6: Detunata
+planet.7: Penghu
+planet.8: Genbudo
+planet.9: Causeway
+planet.10: Boyabat
+planet.11: Huasca
+planet.12: Svartifoss
+planet.13: Postpile
+planet.14: Aldeyjar
+planet.15: Sheepeater
+planet.16: Postpile
+planet.17: Jusangjeolli
+planet.18: Panska
+planet.19: Tojinbo
+planet.20: Studlagil
+planet.21: Takachiho
+planet.22: Alcantara
+planet.23: Reynisfjara
