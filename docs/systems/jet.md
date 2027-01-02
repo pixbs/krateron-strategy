@@ -83,8 +83,8 @@ Red has Rank 2 at the start on all four. No planet needs more than Rank 2, Panel
 | midway | Hood, worried | They ask if it is morning. Somebody tell them. |
 | midway | Ring, calm | It is not, and they are cross. Hold what we took. |
 | win | Lamp, calm | They have gone back to bed. They say it was the worst morning in ninety years. |
-| win | Hood, glad | It was the only one. |
-| win | Lamp, calm | That is what I told them. It did not help. |
+| win | Hood, thinking | How many mornings were there? |
+| win | Lamp, calm | Two. They say this one was worse. |
 | again | Lamp, calm | Softly. They have only just gone back to sleep. |
 | hardstart | Lamp, calm | They sleep lightly now. One of them always keeps watch. |
 | hardstart | Ring, thinking | Then a quarter of the planet will wake them, not two fifths. |
@@ -107,7 +107,7 @@ Red has Rank 2 at the start on all four. No planet needs more than Rank 2, Panel
 | win | Lamp, low | Ah. Then come in anyway. |
 | again | Lamp, calm | The stairs again? There are still four hundred. I did not add any. |
 | hardstart | Lamp, calm | Mind the stairs today. The crew is carrying my new books up. There are many. |
-| hardstart | Ring, thinking | More of them, then. And the tea is drunk: nothing waits halfway. |
+| hardstart | Ring, thinking | More of them, then. And they guard his new cup: no tea for us this time. |
 | visit | Lamp | A new cup at step two hundred. / Do not touch it. |
 
 ### 56. The lamp room
@@ -127,9 +127,9 @@ Red has Rank 2 at the start on all four. No planet needs more than Rank 2, Panel
 | win | Ring, calm | The galaxy is lit. Ships will find you now. |
 | win | Lamp, worried | Ships? Here? But I am only at chapter nine. |
 | win | Hood, surprised | You waited ninety years for a ship. |
-| win | Lamp, calm | I read about them for ninety years. That is not the same. |
+| win | Lamp, calm | I read about them for ninety years. That is much quieter. |
 | win | Ring, glad | Your crew has seen our ship. They are waving. They have practised that. |
-| win | Lamp, calm | Take the fog with you. I have finished with it. |
+| win | Lamp, calm | Take the dark with you, if you like. I have finished with it. |
 | win | Lamp, glad | And if a ship comes, tell it to knock. |
 | again | Lamp, calm | It is day, I know. I read by the window now. |
 | hardstart | Lamp, calm | Forgive the dark. I found volume two. |

@@ -57,14 +57,14 @@ Red has Rank 2 at the start on all four. No planet needs more than Rank 2, Panel
 | start | Siren, alarm | Attention. Attention. A great danger is coming. Leave this planet at once. |
 | start | Hood, worried | What kind of danger? |
 | start | Siren, calm | A great one. It roars. Everybody has left, as I asked. It was a very clear warning. |
-| start | Ring, thinking | Houses, and nobody in them. I would like to see this danger. We stay. |
-| start | Siren, worried | Then the helpers will come. They carry everybody to safety. You are somebody. |
+| start | Ring, thinking | Four planets full of houses, and nobody in them. We came to see why. We stay. |
+| start | Siren, worried | Then the helpers will come. Machines. They carry everybody to safety, and you are somebody. |
 | start | Ring, calm | So here we win by staying. A base of ours must still stand after 8 rounds. |
 | midway | Siren, alarm | There. Did you hear it roar? It is closer than yesterday. |
 | midway | Hood, worried | I heard it. I do not want to be somebody any more. |
 | win | Ring, calm | Eight rounds. We are still here, and no danger came. |
 | win | Siren, thinking | It must have turned. It does that. |
-| win | Siren, calm | It roars from deeper in now. I must go and warn them there. |
+| win | Siren, calm | It roars over the next planet now. I must go and warn them there. |
 | win | Hood, thinking | Warn whom? You said everybody has left. |
 | win | Siren, alarm | Attention. Attention. |
 | again | Siren, alarm | Attention. You are still here. That is against the warning. |
@@ -80,7 +80,7 @@ Red has Rank 2 at the start on all four. No planet needs more than Rank 2, Panel
 | start | Siren, low | My warning said: leave at once. It did not say: wait in the shelter. They listened very well. |
 | start | Hood, glad | A whole shelter for us. I take the room with the view. |
 | start | Siren, calm | There is no view. It is a shelter. |
-| start | Ring, calm | The helpers come here too. Both towers are ours: rank 1 and 2 do not pass. The back way has none. |
+| start | Ring, calm | We wait for her danger here, 10 rounds. Both towers are ours: rank 1 and 2 do not pass. The back way has none. |
 | midway | Siren, alarm | Attention, guards of the west gate. A great danger is coming. Leave at once. |
 | midway | Ring, surprised | They left. She has warned our own tower away. |
 | midway | Siren, calm | They are safe now. |
@@ -95,17 +95,17 @@ Red has Rank 2 at the start on all four. No planet needs more than Rank 2, Panel
 ### 60. The empty street
 | When | Who | Words |
 |---|---|---|
-| start | Siren, calm | One house still stands here. There were forty. Fewer houses, fewer people in danger. |
-| start | Ring, thinking | Nobody tends this land. The spires take a street a year. |
+| start | Siren, calm | It roared from here, I am sure. One house still stands, of forty. Fewer houses, fewer people in danger. |
+| start | Ring, thinking | Few helpers come this far. Nobody tends this land, and the spires take a street a year. |
 | start | Siren, alarm | Attention, spires. A great danger is coming. Leave at once. |
 | start | Hood, thinking | Do they ever listen? |
 | start | Siren, low | No. They are very brave. |
-| start | Ring, calm | Spires give no energy, and here they spread fast. Walk our land clear, or our units go dark. |
+| start | Ring, calm | Spires give no energy, and here they spread fast. Walk our land clear for 10 rounds, or our units go dark. |
 | midway | Ring, alarm | Spires, right beside our base. They came up through the street. |
 | midway | Siren, glad | You see? They are afraid of nothing. |
 | win | Siren, thinking | Ten rounds. No danger. Only spires. |
 | win | Hood, low | I swept a whole street. With a cloak. |
-| win | Siren, calm | It roared again, from deeper in. From my old post. I must go back there. |
+| win | Siren, calm | It roared again. From my old post, this time. I must go back there. |
 | again | Siren, alarm | Attention, spires. This is the last warning. So was the first. |
 | hardstart | Siren, low | The last house is gone too. The spires have it. |
 | hardstart | Ring, thinking | They spread faster than before. Sweep from the first turn. |
@@ -128,7 +128,7 @@ Red has Rank 2 at the start on all four. No planet needs more than Rank 2, Panel
 | win | Siren, glad | Everybody is back. I counted. Twice. |
 | win | Hood, thinking | You sent them all away from your own voice. |
 | win | Siren, calm | I did not lose anybody. I warned them, and they were safe. They were only not here. |
-| win | Ring, calm | The helpers have stopped. And from now on free play can ask you to hold out. |
+| win | Ring, calm | The helpers have stopped. Nobody is left to carry off. |
 | win | Siren, thinking | It is quiet without a danger. Is it always so quiet? |
 | win | Hood, calm | It is a nice day. Sun, no wind. |
 | win | Siren, alarm | Attention. Attention. It is sunny. |

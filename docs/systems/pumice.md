@@ -22,7 +22,7 @@ Lost things. Planets 71 to 73, `pumice.txt`. 71 first, then 72, then 73. How to 
 | Planet | Idea of its own | n, land | Red starts with | Blue: how it plays, hostility, has, starts with | Won by | How it is lost | Midway |
 |---|---|---|---|---|---|---|---|
 | 71 On course | They cross one tile of water, Red does not. A river one tile wide parts the planet: for Red a wall with one bridge, for them a door everywhere. He needs 60 % for 3 turns: a runway, and three tries | 4, 36 | base on the west bank, 5 tiles, 2 units, 8 ore | short 40, Rank 2, Panels, Crossing; base on the east bank, 7 tiles, two of them panels at the river, 2 units | 60 % for 3 turns | They step over the river behind Red's units, and rank 2 walks into the base | `when land 40`: `clear` their two tiles of panels: the plane rolled through |
-| 72 A short stop | Energy wins: 14 a turn, for the tank. They come over the ponds for Red's panels, but a crossing ends on the shore: what stands one tile inland is safe for a turn. One builds inland and guards the shore | 4, 34 | base in the south-west, 6 tiles, 2 units, 8 ore | short 60, Rank 2, Panels, Crossing; base in the north-east, 7 tiles, 3 units | `goal energy 14` | Blue holds 60 % for 3 turns, or takes the panels at the ponds faster than Red builds | `when round 5`: `energy red 6`, a can from the hold |
+| 72 A short stop | Energy wins: 14 a turn, for the tank. They come over the ponds for Red's panels, but a crossing ends on the shore: what stands one tile inland is safe for a turn. One builds inland and guards the shore | 4, 34 | base in the south-west, 6 tiles, 2 units, 8 ore | short 60, Rank 2, Panels, Crossing; base in the north-east, 7 tiles, 3 units | `goal energy 14` | Blue holds 60 % for 3 turns, or takes the panels at the ponds faster than Red builds | `when round 5`: `energy red 6`, the spare can |
 | 73 Nearly there, last | A planet without water: every tile is land. No shore, no way around, no back: the front runs once around the ball. Midway they come from the far side too | 3, 92: all of it | base, 6 tiles, 3 units, one of rank 2, 10 ore | greedy 60, Rank 2, Panels; base a quarter of the planet away, 8 tiles, 3 units | 50 % for 3 turns | One guards one front, and they walk round the planet to the other | `when land 30`: `give blue` four tiles on the far side of Red with three units, one of rank 2 |
 
 Red has Rank 2 at the start on all three. No planet needs more than Rank 2, Panels and Drill. Crossing in Blue's list needs Panels before it, its chain.
@@ -36,7 +36,7 @@ Red has Rank 2 at the start on all three. No planet needs more than Rank 2, Pane
 | Planet | Second visit: why there is trouble again | What is other |
 |---|---|---|
 | 71 | He left his cap in their field. It lies under the new greenhouse | Four tiles of panels stand on the runway, and a tower on the bridge. Two units more. Who has Crossing by now steps over the river too |
-| 72 | The tank has a small leak. He planned for it | 18 energy a turn. No can in the hold. Two units more |
+| 72 | The tank has a small leak. He planned for it | 18 energy a turn. The spare can is empty. Two units more |
 | 73 | A second parcel, this time for the people here. They do not believe him | They come from the far side in round 2. 55 % |
 
 ## The words
@@ -52,12 +52,12 @@ Red has Rank 2 at the start on all three. No planet needs more than Rank 2, Pane
 | When | Who | Words |
 |---|---|---|
 | start | Pilot, calm | This is your pilot speaking. We have landed exactly where I planned. Please stay calm. |
-| start | Ring, thinking | You are standing in a field. The people here want your plane gone. |
+| start | Ring, thinking | Your plane came down right on our way. And the people of this field want it gone. |
 | start | Pilot, calm | A short landing. I carry one parcel, and it arrives today. I am on course. |
 | start | Hood, thinking | Then take off. |
 | start | Pilot, calm | I need a runway. 60 % of this planet, for 3 turns. I like to have three tries. |
 | start | Ring, calm | A parcel should arrive. But mind the river: they cross one tile of water. We do not. |
-| midway | Pilot, calm | First try. I have tested the brakes. They work. They were behind the greenhouse. |
+| midway | Pilot, calm | First try. I have tested the brakes. They work. We stopped just behind the greenhouse. |
 | midway | Ring, low | Their panels are gone. He rolled through them. |
 | midway | Pilot, calm | The greenhouse was not on my chart. So it was not there. |
 | win | Pilot, glad | Third try. We are in the air. On time, as always. |
@@ -79,9 +79,9 @@ Red has Rank 2 at the start on all three. No planet needs more than Rank 2, Pane
 | start | Hood, thinking | Ask the people here where you are. |
 | start | Pilot, calm | I do not ask. I know where I am. I am here. |
 | start | Ring, calm | They come over the ponds for our panels. A crossing ends on the shore: build one tile inland. |
-| midway | Pilot, glad | Good news. I have found a full can in the hold. 6 energy. |
-| midway | Ring, thinking | There is a name on it. It is a delivery for somebody. |
-| midway | Pilot, calm | He will understand. He is on my route. Somewhere. |
+| midway | Pilot, glad | Good news. I have found the spare can. 6 energy. It was under my seat. |
+| midway | Ring, thinking | You sat on it for two planets. |
+| midway | Pilot, calm | A pilot keeps his reserves close. |
 | win | Pilot, glad | The tank is full. We leave on time. |
 | win | Hood, thinking | On time for what? You do not know where you are. |
 | win | Pilot, calm | I am early. That is not the same as lost. |
@@ -89,8 +89,8 @@ Red has Rank 2 at the start on all three. No planet needs more than Rank 2, Pane
 | win | Pilot, calm | No need. I will know the planet when I see it. It has ice. |
 | again | Pilot, calm | This is your pilot. Another short stop. The same one. |
 | hardstart | Pilot, calm | A short stop, again. The tank has a small leak. I planned for it. |
-| hardstart | Ring, low | So it needs 18 energy a turn now. And the hold is empty: no can this time. |
-| visit | Pilot | They ask after the can. / I said it is on its way. |
+| hardstart | Ring, low | So it needs 18 energy a turn now. And the spare can is empty. |
+| visit | Pilot | The tank is full. I checked. / I check it every day now. |
 
 ### 73. Nearly there
 | When | Who | Words |
@@ -104,8 +104,8 @@ Red has Rank 2 at the start on all three. No planet needs more than Rank 2, Pane
 | midway | Pilot, glad | I have told the whole planet that the parcel is here. They are all coming to look. |
 | midway | Ring, alarm | They are. From the far side as well. This planet has no back. |
 | win | Pilot, angry | They still will not sign. It says here, quite clearly. I will read it to them. |
-| win | Pilot, calm | To: First steps. |
-| win | Ring, surprised | This is not First steps. First steps is our planet. It is where we woke up. |
+| win | Pilot, calm | Address: the planet First steps. |
+| win | Ring, surprised | This is not First steps. First steps is our planet, far from here. It is where we began. |
 | win | Pilot, thinking | Then you are the ones. I have looked for you all over this galaxy. |
 | win | Ring, calm | We stood beside you the whole time. |
 | win | Pilot, low | You could have said something. |

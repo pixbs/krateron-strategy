@@ -59,10 +59,10 @@ The Machine reports to itself: no "I", no "you". On 63 and 64 each `midway` belo
 | start | Hood, calm | Then stop the order. |
 | start | Machine, calm | To stop order: use switch. Switch is not lost. Place of switch: not known. |
 | start | Machine, calm | New light found. Colour: red. Order: lights off. Crew is sent. |
-| start | Ring, thinking `panels` | The red light is us. Their panels are bright, 3 energy each. In 5 rounds its own order puts them out. |
+| start | Ring, thinking `panels` | We came to keep that light on. To its crew we are one more. Their panels are bright: 3 energy each, for 5 rounds. |
 | midway | Machine, calm | Lights off. Order carried out. Good. |
 | midway | Machine, worried | Units report hunger. Reason: lights are off. Order was: lights off. Good. |
-| midway | Ring, calm | Their panels are gone, and their units go dark. Now take the hill. |
+| midway | Ring, calm | Their panels are gone, and their units go dark. Now take their land. |
 | win | Machine, low | Light is off. Somebody may come home and see nothing. |
 | win | Ring, calm | More lights are on, on the next planets. Not for long. We help it look for its switch. |
 | win | Machine, calm | Thing found under dark panels: bright panels. They give 3. Take them. Reason: light is needed. |
@@ -77,7 +77,7 @@ The Machine reports to itself: no "I", no "you". On 63 and 64 each `midway` belo
 ### 63. The search
 | When | Who | Words |
 |---|---|---|
-| start | Machine, calm | Search for switch. Search list: shed, well, box. Order: any. |
+| start | Machine, calm | Search for switch. Search list: shed, well, box. Sequence: any. |
 | start | Machine, calm | Search rule: look at 60 % of a planet, 3 turns long. Then a thing counts as not there. |
 | start | Hood, glad | I am good at finding things. Things find me. |
 | start | Machine, calm | Cloak searched. Found: two pens. They are not the switch. |
