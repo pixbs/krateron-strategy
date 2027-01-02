@@ -498,10 +498,11 @@ fn harp_moves(play: &mut Play, now: &Now) -> usize {
     }
 }
 
-/// Steam: round bubbles that rise, large ones among small ones.
+/// Steam: round puffs that rise, large ones among small ones, thin at the spout and where it ends.
 fn kettle_wave(q: f64, t: f64) -> f64 {
-    let bubbles = q * 0.5 + t * 8.0;
-    bubbles.sin().abs().powf(0.7) * (0.35 + 0.65 * chance((bubbles / std::f64::consts::PI).floor()))
+    let puffs = q * 0.5 + t * 8.0;
+    let ends = ((22.5 - (q - 5.0).abs()) / 6.0).clamp(0.0, 1.0).sqrt();
+    ends * puffs.sin().abs().powf(0.7) * (0.35 + 0.65 * chance((puffs / std::f64::consts::PI).floor()))
 }
 
 /// The lid hops while it speaks, and once in a while when it is silent: closed and hopping × five turns.

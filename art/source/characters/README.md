@@ -84,7 +84,7 @@ For column `i` from `-half` to `half`: `e = 1 - |i|/(half + 1)`, `q = i + seed`,
 | Ticket, upright, night on snow | 30 | 10 | 6 | 6 | on paper | printed, it runs down with the paper: `k = q - floor(16t)`, `.25 + .75 hash(1.7k)`, every seventh line .1 of it |
 | Harp | 18 | 20 | 9 | 7 | on the strings and between them | three columns are a string, the middle one full, .3 beside it: `u = 2.6t + hash(7.3k)`, `(1 - part of u after the point)^1.6 · (.45 + .55 hash(k + 3.7 floor(u)))` |
 | Hat | 17 | 9 | 5 | 3 | on glass | thick, it mumbles, every second line .62: `.4 + .6 abs(sin(.45q + 1.6 sin(5t))) · abs(sin(8t + .07q))` |
-| Kettle, upright | 22 | 11 | 5 | 5 | in the open, straight up from the spout however she stands | bubbles that rise, large and small: `b = .5q + 8t`, `abs(sin(b))^.7 · (.35 + .65 hash(floor(b / π)))` |
+| Kettle, upright | 22 | 11 | 5 | 5 | in the open, straight up from the spout however she stands | puffs that rise, large and small: `b = .5q + 8t`, `abs(sin(b))^.7 · (.35 + .65 hash(floor(b / π)))`, its last 12 lines at both ends thinner |
 
 `hash(k)` is the part after the point of `sin(12.9898k) · 43758.5453`.
 
