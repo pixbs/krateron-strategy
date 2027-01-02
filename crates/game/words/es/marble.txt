@@ -59,6 +59,7 @@ planet.110.start.1.commander: Pregunta cuatro. ¿Cuánto puede acercarse una mur
 planet.110.start.2.hood: Pero si nosotros nunca decimos nada.
 planet.110.start.3.commander: Exacto. Por eso es tan interesante.
 planet.110.start.4.ring: Llegan murallas al empezar tus turnos 4 y 7, entre las agujas. Donde haya una unidad nuestra, no puede construir.
+planet.110.start.5.ring: Aquí ya tienes Ariete y Paso largo. Un rango 2 entra en las torres, y todas las unidades recorren 6 casillas por nuestro territorio.
 planet.110.midway.1.commander: La segunda muralla. ¿Está demasiado cerca? Usted me lo diría, ¿verdad?
 planet.110.midway2.1.hood: Basta. ¡Basta! ¿Por qué nadie apunta eso?
 planet.110.midway2.2.commander: Usted no, por favor. Le pregunto a quien nunca dice nada.

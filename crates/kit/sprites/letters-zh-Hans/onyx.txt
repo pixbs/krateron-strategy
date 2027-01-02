@@ -4633,6 +4633,21 @@ nn.n.n.n.n.
 .nn.....nn.
 ...........
 
+高 11 13
+...........
+.....n.....
+nnnnnnnnnnn
+..n.....n..
+..nnnnnnn..
+...........
+nnnnnnnnnnn
+nn........n
+nn.nnnnn..n
+nn.n...n..n
+nn.nnnnn..n
+nn.......nn
+...........
+
 黄 11 13
 ...........
 ...nn..nn..

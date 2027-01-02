@@ -117,6 +117,7 @@ Measured by the bots, `cargo x play marble`. Blue is the Commander everywhere, o
 | start | Hood, surprised | But we never say anything. |
 | start | Commander, glad | No. That makes it so interesting. |
 | start | Ring, thinking | Walls come as your turns 4 and 7 begin, between the spires. Where one of us stands, he cannot build. |
+| start | Ring, calm | Ram and Long walk are learnt already. Our rank 2 walks into towers, and all units walk 6 tiles through our land. |
 | midway | Commander, glad | The second wall. Is that too near? You would say so, would you not? |
 | midway2 | Hood, worried | Stop. Stop! Why does nobody write that down? |
 | midway2 | Commander, calm | Not you, please. I am asking the quiet one. |

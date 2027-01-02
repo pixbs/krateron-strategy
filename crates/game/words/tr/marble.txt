@@ -58,6 +58,7 @@ planet.110.start.1.commander: Dördüncü soru. Bir duvar ne kadar yakın durabi
 planet.110.start.2.hood: Ama biz hiçbir şey demeyiz ki.
 planet.110.start.3.commander: Evet, demezsiniz. İlginç olan da bu.
 planet.110.start.4.ring: Senin dördüncü ve yedinci turunun başında Komutan sivri kayaların arasına birer duvar örer. Birimimizin durduğu yere öremez.
+planet.110.start.5.ring: Burada Koçbaşı ve Uzun yürüyüş becerilerini biliyorsun. 2. rütbe birim kuleye girer, bütün birimler toprağımızda 6 karo yürür.
 planet.110.midway.1.commander: İkinci duvar. Çok mu yakın? Öyle olsa söylerdiniz, değil mi?
 planet.110.midway2.1.hood: Dur. Dur! Bunu neden kimse yazmıyor?
 planet.110.midway2.2.commander: Siz değil, lütfen. Ben sessiz olana soruyorum.

@@ -7,6 +7,7 @@ say loss knight glad
 level 75
 coins 2
 par 7
+raid
 say start knight calm
 say start ring thinking
 say start knight thinking

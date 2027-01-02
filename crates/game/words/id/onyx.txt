@@ -4,14 +4,14 @@ galaxy.onyx: Oniks
 galaxy.onyx.loss.1.knight: Bertahan juga. Sedikit. Silakan coba lagi.
 
 planet.75: Sumpah ksatria
-planet.75.card: Empat pos kecil, empat menara.|Semuanya dijaga sedikit.
+planet.75.card: Empat markas tinggi di depan|menara kecil. Dijaga seadanya.
 planet.75.start.1.knight: Berhenti. Planet ini dalam penjagaan saya. Saya bersumpah menjaga satu planet dengan sepenuh hati.
 planet.75.start.2.ring: Planet yang ini?
 planet.75.start.3.knight: Saya hampir yakin. Bentuknya bulat. Jadi semuanya saya jaga. Sedikit-sedikit.
 planet.75.start.4.hood: Kamu lupa yang mana.
 planet.75.start.5.knight: Saya tidak lupa. Saya hanya teliti.
 planet.75.start.6.ring: Kalau planet dalam sumpahnya jatuh, seorang ksatria merasakannya di dada. Izinkan kami merebut yang ini. Nanti Anda akan tahu.
-planet.75.start.7.ring: Empat pos kecil, masing-masing punya markas. Dan dia menukar 4 energi jadi 1 bijih. Rebut satu per satu.
+planet.75.start.7.ring: Empat bangunan tinggi itu markasnya, menara kecil ada di belakangnya. Dia menukar 4 energi jadi 1 bijih. Rebut pos satu per satu.
 planet.75.claim.1.knight: Sungguh tidak sopan. Silakan diteruskan.
 planet.75.midway.1.knight: Saya kekurangan bijih. Jadi panas dapur saya tukar dengan bijih. Malam ini makanannya dingin.
 planet.75.midway.2.ring: Dia mengubah energi jadi bijih. Sebentar lagi ada unit baru di pos-posnya.

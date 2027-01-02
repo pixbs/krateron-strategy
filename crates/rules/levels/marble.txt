@@ -172,6 +172,7 @@ say start commander calm
 say start hood surprised
 say start commander glad
 say start ring thinking
+say start ring calm
 say midway commander glad
 say midway2 hood worried
 say midway2 commander calm

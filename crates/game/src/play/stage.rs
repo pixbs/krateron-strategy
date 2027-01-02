@@ -121,6 +121,10 @@ pub(crate) struct Stage {
     n: usize,
     /// What lies in the middle when a match opens.
     middle: Vec3,
+    /// Tiles of the planet with a base or a unit of the player when a match opens.
+    own: Vec<usize>,
+    /// The room of the match, and so many degrees farther south it opens there: see `clears`.
+    south: Option<(Room, f64)>,
     control: Control,
     room: Option<Room>,
     picture: Picture,
@@ -182,10 +186,16 @@ impl Stage {
         let state = &*fog::known(state);
         let tiles = sphere(state.n);
         let Opening { places, middle } = Opening::of(state, &tiles, north);
+        let is_own = |id: &TileId| {
+            let tile = &state.tiles[*id];
+            tile.side == Some(PLAYER) && (tile.cover == Cover::Base || tile.unit.is_some())
+        };
+        let own = (0..places.len()).filter(is_own).map(|id| places[id]).collect();
         let mut ids = vec![0; places.len()];
         places.iter().enumerate().for_each(|(id, place)| ids[*place] = id);
         let stands = ids.iter().map(|id| stand(state, *id)).collect();
         let mut stage = Self::with(globe(stands), state.n, places, ids, middle);
+        stage.own = own;
         stage.veil(state);
         stage
     }
@@ -206,6 +216,8 @@ impl Stage {
             ids,
             n,
             middle,
+            own: Vec::new(),
+            south: None,
             control: Control::new(View::default(), radius, frame),
             room: None,
             picture: Picture::new(0, 0, Tone::Glacier),
@@ -351,7 +363,7 @@ impl Stage {
 
     /// Out to the whole planet with north up, and around to its land if nothing may move.
     pub fn home(&mut self) {
-        let opens = self.opens(0.);
+        let opens = self.control.upright(self.middle, 0.);
         let lon = if self.still { opens.lon } else { self.control.level(self.control.heads(), 0.).lon };
         self.taken();
         self.control.fly(View { lon, ..opens });
@@ -883,7 +895,24 @@ impl Stage {
 
     /// Where a match opens, from the whole planet, 0, over Near, 1, to the nearest view.
     fn opens(&self, part: f64) -> View {
-        self.control.upright(self.middle, part.min(self.control.most()))
+        let view = self.control.upright(self.middle, part.min(self.control.most()));
+        View { lat: view.lat - self.south.map_or(0., |(_, south)| south), ..view }
+    }
+
+    /// In this room a match opens as little farther south as it takes until the own bases and units stand above what lies
+    /// over the planet there. `plate`: its upper edge, if something does. Before the first step.
+    pub fn clears(&mut self, room: Room, plate: impl FnOnce() -> Option<i32>) {
+        if self.south.is_none_or(|(known, _)| known != room) {
+            self.south = Some((room, plate().map_or(0., |plate| self.farther(room, plate))));
+        }
+    }
+
+    fn farther(&self, room: Room, plate: i32) -> f64 {
+        let opens = Control::new(View::default(), radius(self.n) as f32, room.frame).upright(self.middle, 0.);
+        // Not over the pole. Where nothing helps it lies as on a phone.
+        let most = (opens.lat + 89.).max(0.) as i32;
+        let views = (0..=most).map(|south| View { lat: opens.lat - f64::from(south), ..opens });
+        self.globe.above(views, room.frame, &self.own, plate).map_or(0., |view| opens.lat - view.lat)
     }
 
     /// Comes nearer to a tile that is too small for a finger, from the whole planet and only from there: else the
@@ -955,6 +984,7 @@ impl Opening {
             between(&places).map_or([0., 0., 1.], |m| unit([m.x.into(), m.y.into(), m.z.into()]))
         };
         if north {
+            let land = if fog::is_told(state) { all(&|tile| tile.land) } else { land };
             return Self { places: (0..tiles.len()).collect(), middle: small(around(&land)) };
         }
         let mut middle = around(if bases.len() > 1 { &bases } else { &land });
@@ -1290,9 +1320,13 @@ pub(crate) const SCENES: &[Scene] = &[
 
 #[cfg(test)]
 mod tests {
+    use std::cell::{Cell, RefCell};
+
     use rules::{Free, Random, Side, Tile as Ground, start};
 
     use super::*;
+    use crate::play::table::Table;
+    use crate::play::{Play, covers};
 
     const HAND: Screen = Screen { width: 780, height: 1688, density: 2., covered: [47., 0., 34., 0.] };
 
@@ -1555,6 +1589,61 @@ mod tests {
             stage.middle
         };
         assert_eq!(opens("54", "94"), opens("94", "54"));
+    }
+
+    #[test]
+    fn in_a_low_window_the_own_land_stands_above_the_goal_as_a_match_opens() {
+        let window = Screen { width: 585, height: 745, density: 1., covered: [0.; 4] };
+        let (zones, room) = (Zones::new(&window), Room::of(&Zones::new(&window)));
+        let south =
+            |screen| Table::on(screen, None, Play::start(80, false)).play.stage.unwrap().south.unwrap().1;
+        assert!(south(window) > 0. && south(HAND) == 0.);
+        for level in rules::planets() {
+            let game = Match::start(level);
+            let stage = RefCell::new(Stage::of(&level.first, game.scenery()));
+            let long = Cell::new(0);
+            crate::words::in_widest(|| {
+                let (stage, plate) = (&mut *stage.borrow_mut(), covers(&game, &zones).unwrap());
+                (stage.south, stage.room) = (None, None);
+                stage.clears(room, || Some(plate));
+                stage.control.fit(room.frame);
+                let opens = std::iter::once(stage.opens(0.));
+                let above = stage.globe.above(opens, room.frame, &stage.own, plate);
+                let case = format!("planet {}, the plate at {plate}, {:?}", level.id, stage.south);
+                assert!(!stage.own.is_empty() && above.is_some(), "{case}");
+                long.set(plate);
+            });
+            // Those turn farthest, and the picture says the same.
+            let mut stage = stage.into_inner();
+            if level.north {
+                stage.step(0., room, true);
+                for id in stage.own.iter().map(|place| stage.ids[*place]) {
+                    let spots = stage.spots(id);
+                    let above = spots.iter().all(|[_, y]| *y < long.get());
+                    assert!(!spots.is_empty() && above, "{id} on planet {}", level.id);
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn a_planet_in_fog_opens_as_the_others_with_its_land_and_tells_of_no_rival() {
+        let opens = |state: &State, north| {
+            let Opening { places, middle } = Opening::of(&fog::known(state), &sphere(state.n), north);
+            (places, middle)
+        };
+        let planet = |id: u32| rules::planets().iter().find(|level| level.id == id).unwrap();
+        let [first, second, last] = [66, 67, 68].map(|id| opens(&planet(id).first, planet(id).north));
+        assert!(first == second && second == last);
+        for level in rules::planets().iter().filter(|level| level.first.fog.is_some()) {
+            let mut alone = level.first.clone();
+            for tile in alone.tiles.iter_mut().filter(|tile| tile.side != Some(PLAYER)) {
+                // The land of this one is known from the two before it.
+                let land = tile.land && level.id == 68;
+                *tile = Ground { land, side: None, cover: Cover::Empty, base_born: None, unit: None };
+            }
+            assert_eq!(opens(&alone, level.north), opens(&level.first, level.north), "planet {}", level.id);
+        }
     }
 
     #[test]

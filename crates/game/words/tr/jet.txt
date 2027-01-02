@@ -32,7 +32,7 @@ planet.54.start.1.lamp: Sessizce lütfen. Merdivenime giden yol gündüz vardiya
 planet.54.start.2.hood: Uyuyorlar mı? Ne zamandan beri?
 planet.54.start.3.lamp: İşe gün doğunca başlıyorlar. Doksan yıldır bekliyorlar. Çok sadıklar.
 planet.54.start.4.lamp: Gezegenin beşte ikisini alırsanız uyanırlar. Fazla oyalanırsanız da uyanırlar. Bir kere oldu. Ters taraflarından kalktılar.
-planet.54.start.5.ring: Beşte ikisi 14 karo eder. Onları iyi seç. Sonrasında aynı anda üç yerden üstümüze gelecekler.
+planet.54.start.5.ring: Beşte ikisi 14 karo eder. 12. turun başında nasılsa uyanırlar, o yüzden bekleme. Sonra aynı anda üç yerden üstümüze gelecekler.
 planet.54.midway.1.lamp: İşte uyandırdınız. Hepsi ayakta.
 planet.54.midway.2.hood: Sabah oldu mu diye soruyorlar. Biri söylesin.
 planet.54.midway.3.ring: Olmadı, üstelik yine ters taraflarından kalktılar. Aldığımızı elde tut.
@@ -41,7 +41,7 @@ planet.54.win.2.hood: Kaç sabah oldu ki?
 planet.54.win.3.lamp: İki. Bu daha kötüymüş.
 planet.54.again.1.lamp: Sessizce. Daha yeni uyudular.
 planet.54.hardstart.1.lamp: Artık uykuları hafif. Biri hep nöbet tutuyor.
-planet.54.hardstart.2.ring: Demek bu sefer gezegenin dörtte biri onları uyandıracak: 14 değil, 9 karo. Fazla oyalanırsak da geçen seferkinden erken uyanırlar.
+planet.54.hardstart.2.ring: Demek bu sefer gezegenin dörtte biri onları uyandıracak: 14 değil, 9 karo. 10. turun başında da nasılsa uyanırlar.
 planet.54.visit.1.lamp: Hâlâ o sabahı anlatıyorlar.|Uykularında.
 
 planet.55: Merdiven

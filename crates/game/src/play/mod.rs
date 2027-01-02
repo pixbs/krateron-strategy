@@ -778,6 +778,14 @@ fn fled(command: Command, events: &[Event]) -> Vec<(Side, [TileId; 2])> {
     events.iter().filter_map(way).filter(|(side, _)| *side != PLAYER).collect()
 }
 
+/// Where the plate of the goal begins if it lies over the planet as a match opens: in a low window. Where several people
+/// play, the first turn shows everybody instead.
+fn covers(game: &Match, zones: &Zones) -> Option<i32> {
+    let words = line::goal(game);
+    let told = Told { name: &words.name, words: &words.text, ..Told::default() };
+    (zones.low() && !game.is_shared()).then(|| Hand::default().view(game).plate(zones, &told)[1])
+}
+
 /// Hands the text to keep to the shell.
 /// The tile a tap means: that of the ready unit or the sign seen there, else the ground.
 fn means(game: &Match, stage: &Stage, hand: &Hand, teach: &Teach, tap: Tap) -> Option<TileId> {
@@ -1029,6 +1037,9 @@ impl Place for Play {
         self.time += seconds;
         let flies = !paused && self.tree.fly(seconds, still);
         let near = self.pause.room(&zones);
+        if let Some(stage) = &mut self.stage {
+            stage.clears(Room::of(&zones), || covers(game, &zones));
+        }
         // Far away it lies as it lay in the match, so that has to be known first.
         if self.tree.is_far() && self.stage.as_ref().is_some_and(|stage| stage.air().is_none()) {
             self.planet(game, 0.0, near, still);

@@ -49,7 +49,7 @@ wave 3 blue rank1 16 10
 wave 5 blue rank1 3 37
 wave 6 blue rank2 10
 wave 7 blue rank1 13 16
-when round 5
+when round 5 ore blue 6
 hard goal hold 10
 hard stock blue 2 6
 hard blue rank1 12 14 17
