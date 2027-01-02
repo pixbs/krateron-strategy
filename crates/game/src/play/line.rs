@@ -478,7 +478,7 @@ fn joins(game: &Match, events: &[Event]) -> Option<Words> {
     let mut met = vec![realm.base?];
     let mut next = 0;
     while next < met.len() {
-        let near = neighbours(state.n, met[next]).into_iter();
+        let near = neighbours(state.n, met[next]).iter().copied();
         let fresh: Vec<TileId> =
             near.filter(|id| *id != at && realm.tiles.contains(id) && !met.contains(id)).collect();
         met.extend(fresh);
