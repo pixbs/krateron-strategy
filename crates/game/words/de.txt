@@ -124,6 +124,7 @@ key.motion: Bewegt
 key.speed-1: Tempo 1
 key.speed-2: Tempo 2
 key.speed-3: Tempo 3
+key.follow: Folgen
 key.talks-once: Dialoge einmal
 key.talks-every: Dialoge jedes Mal
 key.unhear: Nochmal hören

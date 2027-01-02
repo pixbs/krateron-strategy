@@ -124,6 +124,7 @@ key.motion: 动画
 key.speed-1: 速度1
 key.speed-2: 速度2
 key.speed-3: 速度3
+key.follow: 镜头跟随
 key.talks-once: 对话 只一次
 key.talks-every: 对话 每次
 key.unhear: 重听对话
