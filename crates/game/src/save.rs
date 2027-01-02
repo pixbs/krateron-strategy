@@ -504,13 +504,16 @@ impl Save {
         u32::from(best || hard) * coins + u32::from(hard)
     }
 
-    /// The skills among it, in the order of the tree.
+    /// The skills among it, in the order of the tree. Each brings those before it in its chain: the galaxy that gives
+    /// them may have been left out.
     pub fn found(&self) -> Vec<Skill> {
         if let Some(skills) = &self.tested.skills {
             return skills.clone();
         }
         let given = self.given().into_iter().filter_map(|word| word.parse().ok());
-        given.chain(self.kept.iter().copied()).collect::<BTreeSet<Skill>>().into_iter().collect()
+        let whole = |skill| std::iter::successors(Some(skill), |skill: &Skill| skill.before());
+        let found: BTreeSet<Skill> = given.chain(self.kept.iter().copied()).flat_map(whole).collect();
+        found.into_iter().collect()
     }
 
     /// Ends the match on this level, if the player has won it, and keeps all it brought.
@@ -1165,7 +1168,7 @@ mod tests {
 
     #[test]
     fn nobody_loses_a_skill_whose_planet_gives_another_now() {
-        use Skill::{Panels, Rank2};
+        use Skill::{Landing, Panels, Ram, Rank2, Walk};
         let found = |text: &str| Save::read(text, &campaign()).found();
         let state = &planets()[0].first;
         for won in ["best 31 90\n", "hard 31 90\n", &format!("won 1\n{state}.\n")] {
@@ -1174,6 +1177,7 @@ mod tests {
         }
         assert_eq!(found("best 31 90\nbest 32 90\n"), [Rank2, Panels]);
         assert_eq!(found(""), []);
+        assert_eq!(found("found landing\n"), [Walk, Ram, Landing], "with all before it in its chain");
         let new = Save { best: [(31, 90)].into(), ..Save::default() };
         assert_eq!(found(&new.to_string()), [Rank2], "who begins now finds the panels on Garni");
     }
