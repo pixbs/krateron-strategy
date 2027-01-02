@@ -77,16 +77,16 @@ Numbers are a first guess, the bots measure them. 46 is built and measured: only
 | When | Who, mood | Words |
 |---|---|---|
 | card | | Fog. Your people are in it, / in three places. Find them. |
-| start | Pilot, calm | Krateron? Straight ahead. I am not lost. We camp here for now. I asked if I may land there, and nobody said no. |
-| start | Siren, alarm | Danger! Somebody is in the fog! In three places! |
+| start | Pilot, calm | This is your pilot. Krateron is straight ahead, and we are on time. We camp here for now. I said that we land there. Nobody said no. |
+| start | Siren, alarm | Attention. Attention. Somebody is in the fog. In three places. |
 | start | Ring, calm | That is us. Our people came to meet us and lost each other in the fog: three places, three bases. Find the other two. |
 | midway | Lamp, calm | Is it dark? I brought a book for the wait. One moment. There. Now I have lost my place. |
-| win | Knight, calm | Halt. I swore to guard one planet. I asked if it was yours. Nobody said no. So I guard it now. |
+| win | Knight, calm | Halt. I have sworn to guard one planet. I am almost sure it is yours. I asked, and nobody said no. So I guard it. |
 | win | Ring, calm | From whom? |
 | win | Knight, thinking | I did not ask that. |
-| win | Siren, worried | I called: is anybody there? Nobody answered. So it is empty, and I may have it. |
+| win | Siren, worried | Attention. I called: is anybody there? Nobody answered. So it is empty, and I may have it. |
 | win | Hood, low | We were all there. We are only quiet. |
-| again | Pilot, calm | Back again? I never left. Krateron is straight ahead. It was straight ahead yesterday too. |
+| again | Pilot, calm | This is your pilot. We never left. Krateron is straight ahead, as it was yesterday. We are on time. |
 | hardstart | Lamp, calm | Forgive the dark. I found another book. You know the way by now, I think. |
 | visit | Lamp | The light is on for you. / I read by the other one. |
 

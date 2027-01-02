@@ -9,7 +9,7 @@ use crate::camera::{AIRS, thick};
 use crate::look::{self, DARK, HOT, JOINTS, LIT, LOOSE, Look, NEAR, OPEN, RIM, SHINES, TOP, WALL, WAY};
 use crate::maths::{mix, sin};
 use crate::sight::Sight;
-use crate::{Colour, Home, Style, Vec3};
+use crate::{Colour, Ground, Home, Style, Vec3};
 
 pub const NIGHT: u8 = Colour::Night as u8;
 pub const SHADE: u8 = Colour::Shade as u8;
@@ -345,7 +345,7 @@ fn straighten(looks: &Field<Look>, inked: &Field<u8>, i: usize, ground: u8) -> u
 /// The sky behind the planet with cloud and dust: hard shapes that lie still in the picture, so they are found only once.
 #[derive(Default)]
 pub struct Sky {
-    of: Option<(Home, usize, usize)>,
+    of: Option<(Ground, usize, usize)>,
     /// From the upper left.
     clear: Vec<Tone>,
     /// The same with what falls right now. Empty where nothing falls.
@@ -356,7 +356,7 @@ impl Sky {
     fn fit(&mut self, home: Home, width: usize, height: usize, time: f32) {
         self.still(home, width, height);
         self.now.clear();
-        if home == Home::Moor {
+        if home.ground == Ground::Moor {
             self.now.extend_from_slice(&self.clear);
             self.rain(width as i32, height as i32, time);
         }
@@ -399,21 +399,21 @@ impl Sky {
     }
 
     fn still(&mut self, home: Home, width: usize, height: usize) {
-        if self.of == Some((home, width, height)) {
+        if self.of == Some((home.ground, width, height)) {
             return;
         }
-        self.of = Some((home, width, height));
+        self.of = Some((home.ground, width, height));
         let style = home.style();
         let cloud = |x: usize, y: usize, [wide, high]: [f64; 2], seed: i32| {
             let at = |k: f64| [x as f64 / wide * k, y as f64 / high * k, 0.5];
             noise3(at(1.), seed) * 0.68 + noise3(at(3.4), seed + 1) * 0.32
         };
         let tone = |x: usize, y: usize| {
-            let drifts = match home {
+            let drifts = match home.ground {
                 // streaks of dust that catch the last light
-                Home::Sand => cloud(x, y, [84., 7.], 141) > 0.64,
+                Ground::Sand => cloud(x, y, [84., 7.], 141) > 0.64,
                 // torn cloud
-                Home::Moor => cloud(x, y, [64., 13.], 145) > 0.56,
+                Ground::Moor => cloud(x, y, [64., 13.], 145) > 0.56,
                 _ => false,
             };
             crate::steps::tone(if drifts { style.drift } else { style.sky } as u8)

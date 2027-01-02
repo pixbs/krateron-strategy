@@ -22,7 +22,7 @@ mod steps;
 pub use build::Globe;
 pub use camera::{Camera, Detail, Frame, Near, View};
 pub use control::{Control, between};
-pub use home::{Home, Style};
+pub use home::{Colours, Ground, Home, Style};
 pub use maths::Vec3;
 pub use painter::{Fresh, Painter};
 pub use scene::*;
