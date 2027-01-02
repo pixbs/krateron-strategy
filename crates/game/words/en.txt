@@ -83,12 +83,12 @@ key.ground: Ground
 # The colours of the planet, in the same way. Room: 62 pixels.
 key.colours: Colours
 # Free play has three places against the player. Each has a tab, and under its figure stands who sits there. The same words
-# stand on the keys that choose it. Room: 57 pixels.
-# How cleverly a rival plays, 1 to 3. Not how strong its units are.
+# stand on the keys that choose it.
+# How cleverly a rival plays, 1 to 3. Not how strong its units are. Room: 57 pixels.
 seat.sharp: Sharp {sharp}
-# A friend at the same device. Any person, man or woman.
+# A friend at the same device. Any person, man or woman. Room: 57 pixels.
 seat.person: Person
-# Nobody sits there. And the game itself plays that side: the usual short word for it.
+# Nobody sits there. And the game itself plays that side: the usual short word for it. Room: 57 pixels.
 seat.none: None
 seat.ai: AI
 # What can be bought, in a hexagon between its sign and its price. Room: 53 pixels, 2 rows.
