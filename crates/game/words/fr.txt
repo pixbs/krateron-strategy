@@ -163,6 +163,7 @@ anew.then: Tout redevient comme au premier lancement. C’est irréversible.
 anew.sure: Vraiment ?
 language.name: Français
 language.system: Langue du système
+language.no-net: Pas de réseau. La langue reste.
 
 # PLATE above the keys.
 name.unit: Unité
@@ -479,8 +480,8 @@ end.score: Score
 end.coins: {coins} pièces
 end.coins coins=1: Pièce
 end.of-all: {now} sur {all}
-end.opens: {galaxy} est ouverte.
-end.open-more: {galaxies} galaxies sont ouvertes
+end.opens: {galaxy} s’ouvre.
+end.open-more: {galaxies} systèmes sont ouverts
 end.open-names: {names}.
 end.more-turns: En {turns} tours, le score monte.
 end.more-bases: Sans perdre de base, le score monte.
@@ -503,7 +504,7 @@ map.tap-planet: {won} planètes sur {all} sont à toi. Touche une planète.
 map.tap-planet won=one: {won} planète sur {all} est à toi. Touche une planète.
 map.closed: Fermée
 map.win-first: Gagne d’abord : {planets}.
-map.win-some: Gagne {needs} de ces galaxies : {names}.|Gagnées : {won}.
+map.win-some: Gagne {needs} de ces systèmes : {names}.|Gagnés : {won}.
 map.of-all: {now} sur {all}
 map.win: Gagne {galaxy}
 map.win-of: Gagnes-en {needs} sur {all}

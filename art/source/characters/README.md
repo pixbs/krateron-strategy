@@ -26,6 +26,7 @@ The figures of the stories:
 | `moods.mjs` | The calm poses, `CALM`, and those of each mood, `MOODS`: one step on the way in, then the loop |
 | `template.html` | The page. In it the texts (`SAY`, `TEXT`), the waves (`BOTS`, `WAVE`), how fast the poses play (`PLAY`) and the voices (`say`, `story`) |
 | `poses.json` | Made: every pose of every character |
+| `figures/` | Every figure after the first ten, each with files of its own: `figures/README.md` |
 | `look/` | Made: `calm.png`; `moods.png`, a row for each mood in the order of the table below; `sides.png`, four sides. The same with `-story` |
 
 Node is all it needs. Run in this folder:
@@ -130,8 +131,8 @@ In the game a voice is notes in `shell/sounds`, at most 100 KB: a block in `crat
 
 1. Where does the wave live? It is a part of the body, never stuck on. The best ones have no usual head.
 2. Look at a real thing: a helm, a mask, a horn. Nothing made up.
-3. Add it to `story.mjs`: `yaw`, `pit`, `K` pixels to a unit, `CX`, `CY` the middle, `waves`, and `f(x, y, z, st)`, the solid. One unit is about half a head. Materials: 1 white shell, 2 glass, 3 dark cloth, 4 grey plate, 7 black, 8 lamp.
+3. Give it a file, `figures/<name>.mjs`: `yaw`, `pit`, `K` pixels to a unit, `CX`, `CY` the middle, `waves`, and `f(x, y, z, st)`, the solid. One unit is about half a head. Materials: 1 white shell, 2 glass, 3 dark cloth, 4 grey plate, 7 black, 8 lamp.
 4. Look at it at the size of a phone, beside the city. No movement before the look is approved.
-5. Then the poses in `moods.mjs`, its wave and voice in `template.html`.
+5. Then its poses in the same file, its wave in `crates/kit/src/character.rs`, its voice in `crates/x/src/voices.rs`. The scene `character-<name>` shows and plays all eight moods.
 
 Night, shade, glacier and snow only. No colour of a side, no human face, no eyes.
