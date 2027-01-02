@@ -18,7 +18,7 @@ planet.121.win.2.hood: Bana bakan olmadı.
 planet.121.win.3.plug: Fiyatını soruyorlar. Ayrılmayın, bilen birine bağlıyorum.
 planet.121.win.4.ring: Hayır. Eve. Bizi eve bağlayın.
 planet.121.again.1.plug: Diyorlar ki: Heykel geri geldi. Kaidesini boş tuttuk. Çok sevindiğinizi söyledim.
-planet.121.hardstart.1.plug: Diyorlar ki: Sergi uzatıldı. Misafir iki katı. Bu sefer önce eleştirmenler geliyor.
+planet.121.hardstart.1.plug: Diyorlar ki: Sergi uzatıldı. Misafir daha da çok. Bu sefer eleştirmenler hemen geliyor.
 planet.121.visit.1.plug: Kaidenizi boş tuttular.|Sizin gibi duran yok.
 
 planet.122: Satılık

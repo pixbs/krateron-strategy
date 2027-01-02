@@ -123,7 +123,7 @@ Measured by the bots, `cargo x play garnet`. Turns: `par`, and of the second vis
 | start | Other, calm | Take it first. |
 | midway | Other, calm | The middle has grown again. That is 4,213 once more. They had just agreed on a number. |
 | win | Other, calm | The middle is counted: 4,212. The third half says: about four thousand, as we said. So all are right, and they have stopped. |
-| win | Other, calm | The colours of our ice are in the store now. Garnet red. Eight tones. I counted. |
+| win | Other, calm | The colours of our ice are in the store now. Dark red. Eight tones. I counted. |
 | win | Ring, calm | That was my plan. |
 | win | Other, calm | That was my plan. |
 | win | Hood, thinking | There was a plan? |

@@ -448,6 +448,21 @@ n...n....nn
 .........nn
 ...........
 
+끔 11 13
+...........
+.nnnn.nnnnn
+...nn....nn
+...nn....nn
+...nn....nn
+...........
+nnnnnnnnnnn
+...........
+.nnnnnnnnnn
+.nn......nn
+.nn......nn
+.nnnnnnnnnn
+...........
+
 끝 11 13
 ...........
 .nnnn.nnnn.

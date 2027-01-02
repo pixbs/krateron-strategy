@@ -27,7 +27,7 @@ planet.89.card: Twoja baza psuje jej obraz.|Dama chce ją przesunąć.
 planet.89.start.1.lady: Ten dom ma jedną wadę. Państwa bazę. Stoi w samym środku obrazu.
 planet.89.start.2.lady: Wystarczy trochę w lewo. Proszę się nie trudzić, sami ją przesuniemy.
 planet.89.start.3.ring: Bazy nikt nie przesunie. Można ją tylko wziąć. Nowa stanie wtedy tam, gdzie mamy miejsce, i będzie uboższa.
-planet.89.start.4.ring: Idą po nią dwa oddziały rangi 2, przez dwoje drzwi. Równych rangą nie wezmą. Awansuj oba nasze tam, gdzie stoją.
+planet.89.start.4.ring: Idą po nią dwa oddziały rangi 2, przez dwoje drzwi. Równych rangą nie wezmą. Awansuj te dwa nasze, które stoją w drzwiach.
 planet.89.midway.1.lady: Trochę w lewo. Jeszcze. Stop. Właśnie tu.
 planet.89.midway.2.hood: Faktycznie, tak jest ładniej.
 planet.89.midway.3.ring: Kapturze.
@@ -41,11 +41,11 @@ planet.89.visit.1.lady: Baza w zieleni. O żadnym|moim dziele tyle nie mówią.
 
 planet.90: Dozorca
 planet.90.card: Jej malarzy jest tu mnóstwo.|Ktoś sadzi za jej plecami.
-planet.90.start.1.lady: Ten dom jest prawie gotowy. Biel od drzwi aż po drugi brzeg. Wolno popatrzeć.
+planet.90.start.1.lady: Ten dom jest prawie gotowy. Pustka od drzwi aż po drugi brzeg. Wolno popatrzeć.
 planet.90.start.2.ring: Gospodarze nie poznają własnego domu. Ocal choć zielony kąt. Ale jej malarzy jest tu wielu i wszyscy są syci.
 planet.90.start.3.hood: To co robimy?
 planet.90.start.4.ring: Bierzemy wolną ziemię, póki można. Ten dom nie jest tak pusty, jak jej się wydaje.
-planet.90.midway.1.lady: Ktoś obsadził mój biały kąt. W jedną noc. Równymi rządkami.
+planet.90.midway.1.lady: Ktoś obsadził mój pusty kąt. W jedną noc. Równymi rządkami.
 planet.90.midway.2.ring: W domu została maszyna. Ogrodnicy Damy powstrzymują to, co rośnie dziko, a nie to, co ktoś posadzi.
 planet.90.midway.3.ring: Sadzi co trzecią turę. Wtedy świdry Damy stają: nie ma rudy, nie ma nowych oddziałów. Wtedy uderzaj.
 planet.90.midway2.1.lady: Znowu! A przecież napisano do tej maszyny list. Pięknym pismem.

@@ -41,11 +41,11 @@ planet.89.visit.1.lady: “绿色中的基地”。我的作品里，|谈论它�
 
 planet.90: 看家的
 planet.90.card: 她在这里有很多小队。|有谁在她背后种东西。
-planet.90.start.1.lady: 这里快完工了。从门口到对岸，一片白。您可以看看。
+planet.90.start.1.lady: 这里快完工了。从门口到对岸，寸草不留。您可以看看。
 planet.90.start.2.ring: 主人会认不出自己家的。给他们留一角绿色。不过她在这里小队多，养得也足。
 planet.90.start.3.hood: 那怎么办？
 planet.90.start.4.ring: 趁现在，先把空地占下来。这房子没有她想的那么空。
-planet.90.midway.1.lady: 有谁在我的白色角落里种了东西。一夜之间。还排得整整齐齐。
+planet.90.midway.1.lady: 有谁在我那寸草不留的角落里种了东西。一夜之间。还排得整整齐齐。
 planet.90.midway.2.ring: 这家还有一台机器在。她的园丁管得住自己长出来的，管不住别人种下去的。
 planet.90.midway.3.ring: 它每3回合种一次。每次种完，她的钻机就停了：没有矿石，也没有新小队。趁那时候动手。
 planet.90.midway2.1.lady: 又来了！我给它写过信的。字很漂亮。

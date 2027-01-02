@@ -18,7 +18,7 @@ planet.121.win.2.hood: Na mnie nikt nie spojrzał.
 planet.121.win.3.plug: Pytają, ile kosztuje. Chwileczkę. Łączę z kimś, kto wie.
 planet.121.win.4.ring: Nie. Z domem. Proszę nas połączyć z domem.
 planet.121.again.1.plug: Mówią, że posąg wrócił. Cokół czekał pusty. Odpowiadam, że są Państwo zachwyceni.
-planet.121.hardstart.1.plug: Mówią, że wystawę przedłużono. Gości dwa razy więcej. Tym razem krytycy przychodzą pierwsi.
+planet.121.hardstart.1.plug: Mówią, że wystawę przedłużono. Gości jest więcej. Tym razem krytycy przychodzą od razu.
 planet.121.visit.1.plug: Cokół czeka na Państwa.|Nikt inny tak nie stoi.
 
 planet.122: Oględziny

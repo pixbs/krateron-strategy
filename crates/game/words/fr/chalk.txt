@@ -32,7 +32,7 @@ planet.85.start.2.hood: Il n’y a plus que des trous.
 planet.85.start.3.level: J’ai eu beaucoup de doutes. Il reste 45 cases. C’est toujours impair.
 planet.85.start.4.ring: Voilà ce qu’il nous laisse : des fils entre des trous. Des pans entiers tiennent à une case, chez lui et chez nous. Garde ces cases.
 planet.85.midway.1.level: C’est peut-être celle-ci.
-planet.85.midway.2.ring: Une case, et notre territoire est coupé en deux. Chaque partie a maintenant sa base et sa réserve.
+planet.85.midway.2.ring: Il vise une case dont tout dépend. Si personne ne l’occupe, notre territoire est coupé en deux : chaque partie a sa base et sa réserve.
 planet.85.midway.3.ring: Son territoire aussi tient à des cases isolées. Prends-en une, et tout ce qui est derrière est coupé du reste.
 planet.85.win.1.level: Vous avez coupé mon territoire avec une case. Une seule case.
 planet.85.win.2.level: J’ai toujours dit qu’une case, cela compte. Personne n’écoute.
@@ -49,7 +49,7 @@ planet.86.start.2.hood: Si elle est de trop, je la prends.
 planet.86.start.3.level: Je l’enlève moi-même. Et encore une, par précaution.
 planet.86.start.4.ring: Une, et une par précaution. Cela fait deux. Impair moins deux, c’est impair.
 planet.86.start.5.level: C’est une façon de voir.
-planet.86.claim.1.ring: Ici, aucune case n’est libre. Pour gagner, prends plus de la moitié et garde-la. Une case de plus que lui suffit.
+planet.86.claim.1.ring: Ici, aucune case n’est libre. Pour gagner, prends plus de la moitié et garde-la. Une case de plus que la moitié suffit.
 planet.86.midway.1.level: Vous en avez plus que moi. Ce n’est pas de niveau. J’en reprends une.
 planet.86.midway.2.ring: Il a égalisé. Prends deux cases d’avance. Comme ça, il pourra en prendre une.
 planet.86.win.1.level: Vous en avez plus. J’en ai moins. Rien n’est de niveau, ici.

@@ -5,11 +5,11 @@ galaxy.mica.loss.1.machine: 赤い明かり、発見。明かり、消す。命�
 planet.62: 窓
 planet.62.card: 誰かの帰りを待つ明かりが、ひとつ。|それも、もう長くない。
 planet.62.start.1.machine: 明かり、ひとつ残してある。理由：誰か、帰ってくるかもしれない。
-planet.62.start.2.machine: 命令、発見：明かり、消す。実行する。この明かり、残り5ターン。
+planet.62.start.2.machine: 命令、発見：明かり、消す。実行する。この明かり、残り4ターン。
 planet.62.start.3.hood: じゃあ、その命令を止めてよ。
 planet.62.start.4.machine: 命令を止める方法：スイッチ。スイッチ、なくしていない。場所、不明。
 planet.62.start.5.machine: 新しい明かり、発見。色：赤。命令：明かり、消す。作業班、出動。
-planet.62.start.6.ring: 守りたい明かりが、高い塔2つを養っている。5ターンは誰も丘に近づけない。
+planet.62.start.6.ring: 守りたい明かりが、高い塔2つを養っている。4ターンは誰も丘に近づけない。
 planet.62.midway.1.machine: 明かり、消す。命令、完了。よし。
 planet.62.midway.2.machine: 塔から報告：明かりなし。理由：消したため。命令：明かり、消す。よし。
 planet.62.midway.3.ring: 相手のパネルはなくなり、塔も止まった。今のうちに丘を取ろう。
@@ -20,8 +20,8 @@ planet.62.win.4.hood: プレゼントだよ。ぼくたち、好かれてるね�
 planet.62.win.5.machine: 不明物体、発見。形：マント。スイッチではない。
 planet.62.again.1.machine: 明かり、ついていた。明かり、消えた。来客、前と同じ。
 planet.62.hardstart.1.machine: 明かり、直した。明かり、ついた。
-planet.62.hardstart.2.machine: 命令、実行中：明かり、消す。残り8ターン。
-planet.62.hardstart.3.ring: 明かりは直したのに、命令はそのままか。今度は8ターン、丘に入れない。
+planet.62.hardstart.2.machine: 命令、実行中：明かり、消す。残り7ターン。
+planet.62.hardstart.3.ring: 明かりは直したのに、命令はそのままか。今度は7ターン、丘に入れない。
 planet.62.visit.1.machine: 明かり：なし。来客：あり。|メモ：扉は開けておくこと。
 
 planet.63: 探し物

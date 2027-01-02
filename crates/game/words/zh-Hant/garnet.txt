@@ -39,7 +39,7 @@ planet.126.win.2.ring: 我早就說過了。
 planet.126.win.3.other: 你很會帶隊。換成我的首領，現在還在解釋要怎麼帶。
 planet.126.win.4.hood: 我已經分不出它們誰是誰了。以後它們兩個都沒說的，我才做。
 planet.126.again.1.other: 這顆數過了。不然就是另一顆。坐吧。保險起見，兩顆都重數一遍。
-planet.126.hardstart.1.other: 上次數錯了一片。我的族人說，是在你那邊錯的。石林帶已經有一半鋪上了光能板。
+planet.126.hardstart.1.other: 上次數錯了一片。我的族人說，是在你那邊錯的。他們已經開始在石林帶鋪光能板了。
 planet.126.visit.1.other: 數完了。除非數的是另一顆。|來幫個忙吧。
 
 planet.127: 左和右
@@ -54,7 +54,7 @@ planet.127.win.2.hood: 雙胞胎嘛。
 planet.127.win.3.ring: 你從兩邊拿的一樣多。誰也不能說我們偏心。
 planet.127.win.4.other: 我正要這麼說。
 planet.127.again.1.other: 左邊和右邊還在比誰數得多。他們請你再站到中間去。一碗水要端平。
-planet.127.hardstart.1.other: 他們和好了。現在兩邊都從左邊開始數。朝著你數過來。
+planet.127.hardstart.1.other: 他們和好了。兩邊都學會了「2級小隊」。都說是自己先學會的。
 planet.127.visit.1.other: 左邊2106片。右邊2106片。|他們還是不說話。
 
 planet.128: 多出來的一半
@@ -66,7 +66,7 @@ planet.128.start.4.ring: 採石在這裡也能用。走進正中間那一格，�
 planet.128.start.5.other: 最先拿它。
 planet.128.midway.1.other: 中間又長出來了。又是4213片。他們剛剛才談好一個數字。
 planet.128.win.1.other: 中間數完了：4212片。第三個一半說：大概四千，早就說過了。所以大家都對，也就不數了。
-planet.128.win.2.other: 把我們冰的顏色帶走吧，商店裡用得到。石榴石紅。一共八種顏色。我數過。
+planet.128.win.2.other: 我們冰的顏色，商店裡買得到了。石榴紅。一共八種顏色。我數過。
 planet.128.win.3.ring: 這是我的計畫。
 planet.128.win.4.other: 這是我的計畫。
 planet.128.win.5.hood: 原來有計畫喔？

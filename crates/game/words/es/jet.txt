@@ -5,7 +5,7 @@ galaxy.jet: Azabache
 galaxy.jet.loss.1.lamp: ¿Se van? Cierren la puerta, por favor. Sin ruido.
 
 planet.53: El muelle oscuro
-planet.53.card: Un faro sin luz. Encuentra|su muelle en la oscuridad.
+planet.53.card: Un faro sin luz.|Toma su terreno a oscuras.
 planet.53.start.1.ring: Toda esta galaxia está a oscuras. El mapa marca un faro aquí, y no veo ninguna luz.
 planet.53.start.2.lamp: Está encendido. Alumbra hacia dentro. Estoy leyendo. Silencio, por favor.
 planet.53.start.3.hood: ¿Y las naves?
@@ -31,8 +31,8 @@ planet.54.card: Duermen hasta que sea de día.|Nunca lo fue. Pisa sin ruido.
 planet.54.start.1.lamp: Sin ruido, por favor. El camino a mi escalera pasa junto al turno de día, y están durmiendo.
 planet.54.start.2.hood: ¿Durmiendo? ¿Desde cuándo?
 planet.54.start.3.lamp: Empiezan a trabajar cuando se hace de día. Llevan noventa años esperando. Muy leales.
-planet.54.start.4.lamp: Si ustedes toman dos quintos del planeta, ellos se despiertan. Ya pasó una vez. Estaban de muy mal humor.
-planet.54.start.5.ring: Entonces elige bien los dos primeros quintos. Después vendrán por nosotros, desde tres sitios a la vez.
+planet.54.start.4.lamp: Se despiertan si ustedes toman dos quintos del planeta o si se quedan demasiado tiempo. Ya pasó una vez. Estaban de muy mal humor.
+planet.54.start.5.ring: Dos quintos son 14 casillas. Elígelas bien. Después vendrán por nosotros, desde tres sitios a la vez.
 planet.54.midway.1.lamp: Ya está. Ustedes los han despertado.
 planet.54.midway.2.hood: Preguntan si ya es de mañana. Que alguien les conteste.
 planet.54.midway.3.ring: No lo es, y están de mal humor. Mantén lo que hemos tomado.
@@ -41,7 +41,7 @@ planet.54.win.2.hood: ¿Cuántas mañanas ha habido?
 planet.54.win.3.lamp: Dos. Dicen que esta fue peor.
 planet.54.again.1.lamp: Sin ruido. El turno de día acaba de volver a dormirse.
 planet.54.hardstart.1.lamp: El turno de día tiene ahora el sueño ligero. Siempre hay uno de guardia.
-planet.54.hardstart.2.ring: Entonces bastará un cuarto del planeta para despertarlos, no dos quintos.
+planet.54.hardstart.2.ring: Entonces bastará un cuarto del planeta para despertarlos: 9 casillas, no 14. Y si nos quedamos demasiado, esta vez despertarán antes.
 planet.54.visit.1.lamp: Hablan de aquella mañana.|Todavía. Dormidos.
 
 planet.55: La escalera

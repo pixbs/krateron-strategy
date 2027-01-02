@@ -1,6 +1,6 @@
 # Quartz in Italian. What a line means: en/quartz.txt.
 # The same to the letter on all five planets: "Si registra. ... primo ciak.", "Ho chiamato la mia truppa. ...",
-# "Altri dei miei. Nessuno mi dice mai niente.", "È cambiata una cosa sola", "E adesso la ser..." (la sera)
+# "Altri dei miei. Nessuno mi dice mai niente.", "Qualcosa è cambiato", "E adesso la ser..." (la sera)
 # Puntina is "lei" and says "voi" to the party, the player too. The troop is "la truppa", its units are "loro".
 galaxy.quartz: Quarzo
 galaxy.quartz.loss.1.needle: Che meraviglia. Ho tutto. Ancora una volta, dalla mattina?
@@ -31,7 +31,7 @@ planet.103.card: Lo stesso giorno. Ma stanotte|il lago è gelato.
 planet.103.start.1.hood: Ho chiamato la mia truppa. Dice che torna a casa domani.
 planet.103.start.2.ring: L'hai detto anche ieri. Con le stesse parole.
 planet.103.start.3.needle: Si registra. Silenzio, per favore. Una giornata sul ghiaccio, primo ciak.
-planet.103.start.4.ring: È lo stesso giorno. È cambiata una cosa sola: stanotte il centro del lago è gelato. Da lì la strada è corta. Anche per loro.
+planet.103.start.4.ring: È lo stesso giorno. Qualcosa è cambiato: stanotte il centro del lago è gelato. Da lì la strada è corta. Anche per loro.
 planet.103.midway.1.ring: Mezzogiorno. Adesso due di loro arrivano sulla riva est, a meno che lì non ci sia già qualcuno.
 planet.103.midway.2.hood: Altri dei miei. Nessuno mi dice mai niente.
 planet.103.midway.3.ring: Te l'ho detto io. Un attimo fa.
@@ -49,7 +49,7 @@ planet.104.card: Lo stesso giorno. La truppa lo|sa a memoria ed è più veloce.
 planet.104.start.1.hood: Ho chiamato la mia truppa. Dice che torna a casa domani.
 planet.104.start.2.needle: Si registra. Silenzio, per favore. Una giornata sul ghiaccio, primo ciak.
 planet.104.start.3.hood: Puntina non l'ha già detto?
-planet.104.start.4.ring: È cambiata una cosa sola. Sanno questo giorno a memoria: una loro unità si muove, e per 3 di energia si muove ancora.
+planet.104.start.4.ring: Qualcosa è cambiato. Sanno questo giorno a memoria: una loro unità si muove, e per 3 di energia si muove ancora.
 planet.104.start.5.ring: L'energia viene dalla loro terra, e soprattutto dai tre pannelli. Prendi prima quelli.
 planet.104.midway.1.ring: Mezzogiorno.
 planet.104.midway.2.hood: Adesso arrivano altri dei miei sulla riva est.
@@ -66,7 +66,7 @@ planet.104.visit.1.needle: Un giorno molto veloce. Quasi|mi perdevo il mezzogior
 planet.105: Oggi, da capo
 planet.105.card: Lo stesso giorno. Ma ti svegli|a casa della truppa.
 planet.105.start.1.hood: Ho chiamato la mia truppa. Dice che torna a casa dom... Perché siamo a casa sua?
-planet.105.start.2.ring: È cambiata una cosa sola. Oggi ci svegliamo noi sulla loro riva, e loro sulla nostra.
+planet.105.start.2.ring: Qualcosa è cambiato. Oggi ci svegliamo noi sulla loro riva, e loro sulla nostra.
 planet.105.start.3.needle: Si registra. Silenzio, per favore. Una giornata sul ghiaccio, primo ciak.
 planet.105.start.4.hood: Tre pannelli. Vista sul lago. La mia truppa vive bene. Dovrei venire a trovarla più spesso.
 planet.105.midway.1.needle: Mezzogiorno. Cambio della guardia sulla riva est.
@@ -87,7 +87,7 @@ planet.106.card: Lo stesso giorno, ma è tardi.|Al turno 6 la puntina salta.
 planet.106.start.1.hood: Ho chiamato la mia truppa. Dice che...
 planet.106.start.2.ring: Domani. Lo so. Questo è il quinto ciak. Li ho contati.
 planet.106.start.3.needle: Si registra. Silenzio, per favore. Una giornata sul ghiaccio, primo ciak.
-planet.106.start.4.ring: È cambiata una cosa sola: è tardi. Al turno 6 la puntina salta indietro, e per loro torna la mattina.
+planet.106.start.4.ring: Qualcosa è cambiato: è tardi. Al turno 6 la puntina salta indietro, e per loro torna la mattina.
 planet.106.start.5.ring: Allora le loro unità tornano dove si sono svegliate, a meno che lì non ci sia già qualcuno. Fatti trovare lì.
 planet.106.midway.1.hood: Mezzogiorno. Altri dei miei sulla riva est.
 planet.106.midway.2.ring: Te lo ricordi.

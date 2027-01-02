@@ -5,11 +5,11 @@ galaxy.mica.loss.1.machine: Luz encontrada, cor vermelha. Luzes desligadas. Orde
 planet.62: Janela
 planet.62.card: Ainda há uma luz acesa, caso|alguém volte. Por enquanto.
 planet.62.start.1.machine: Uma luz está acesa. Motivo: alguém pode voltar para casa.
-planet.62.start.2.machine: Ordem encontrada: desligar as luzes. Ordem em curso. Tempo restante desta luz: 5 turnos.
+planet.62.start.2.machine: Ordem encontrada: desligar as luzes. Ordem em curso. Tempo restante desta luz: 4 turnos.
 planet.62.start.3.hood: Então cancela a ordem.
 planet.62.start.4.machine: Para cancelar ordem: usar interruptor. Interruptor não está perdido. Local do interruptor: desconhecido.
 planet.62.start.5.machine: Nova luz encontrada. Cor: vermelha. Ordem: desligar as luzes. Equipe enviada.
-planet.62.start.6.ring: Aquela luz tem que ficar acesa, mas alimenta dois torreões: por 5 turnos ninguém chega à colina. E, para a equipe, somos mais uma luz.
+planet.62.start.6.ring: Aquela luz tem que ficar acesa, mas alimenta dois torreões: por 4 turnos ninguém chega à colina. E, para a equipe, somos mais uma luz.
 planet.62.midway.1.machine: Luzes desligadas. Ordem cumprida. Bom.
 planet.62.midway.2.machine: Torreões informam: sem luz. Motivo: luzes desligadas. Ordem era: desligar as luzes. Bom.
 planet.62.midway.3.ring: Ela ficou sem painéis, e nenhum torreão nos barra mais. Agora tome a colina.
@@ -20,8 +20,8 @@ planet.62.win.4.hood: Ela nos deu um presente. Acho que ela gosta da gente.
 planet.62.win.5.machine: Coisa desconhecida encontrada. Forma: capa. Não é o interruptor.
 planet.62.again.1.machine: Luz estava acesa. Luz está desligada. Visitas são as mesmas.
 planet.62.hardstart.1.machine: Luz consertada. Luz acesa.
-planet.62.hardstart.2.machine: Ordem em curso: desligar as luzes. Tempo restante: 8 turnos.
-planet.62.hardstart.3.ring: Ela consertou a luz e manteve a ordem. Desta vez a colina fica fechada por 8 turnos.
+planet.62.hardstart.2.machine: Ordem em curso: desligar as luzes. Tempo restante: 7 turnos.
+planet.62.hardstart.3.ring: Ela consertou a luz e manteve a ordem. Desta vez a colina fica fechada por 7 turnos.
 planet.62.visit.1.machine: Luz: desligada. Visitas: houve.|Bilhete: deixar porta aberta.
 
 planet.63: Busca

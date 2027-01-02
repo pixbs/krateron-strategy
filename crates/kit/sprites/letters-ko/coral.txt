@@ -1768,21 +1768,6 @@ nnnnnn...nn
 .........nn
 ...........
 
-먼 11 13
-...........
-nnnnnn...nn
-nn..nn...nn
-nn..nn...nn
-nn..nn.nnnn
-nn..nn...nn
-nnnnnn...nn
-.........nn
-.nn......nn
-.nn........
-.nn........
-.nnnnnnnnn.
-...........
-
 멀 11 13
 ...........
 nnnnnn...nn
@@ -1993,6 +1978,21 @@ nnnnnnnn.nn
 ...nn....nn
 ...........
 
+바 11 13
+...........
+nn....nn.n.
+nn....nn.n.
+nn....nn.n.
+nn....nn.n.
+nnnnnnnn.n.
+nn....nn.nn
+nn....nn.n.
+nn....nn.n.
+nn....nn.n.
+nnnnnnnn.n.
+.........n.
+...........
+
 받 11 13
 ...........
 nn...nn.nn.
@@ -2036,21 +2036,6 @@ nnnnnnn.nn.
 .nnnnnnnnn.
 .n.........
 .nnnnnnnnn.
-...........
-
-배 11 13
-...........
-nn..nn.n.nn
-nn..nn.n.nn
-nn..nn.n.nn
-nn..nn.n.nn
-nnnnnn.n.nn
-nn..nn.nnnn
-nn..nn.n.nn
-nn..nn.n.nn
-nn..nn.n.nn
-nnnnnn.n.nn
-.......n.nn
 ...........
 
 번 11 13

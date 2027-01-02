@@ -92,8 +92,8 @@ planet.128.start.4.ring: You know Harvest here too. Walk into the very middle, a
 planet.128.start.5.other: Take it first.
 planet.128.midway.1.other: The middle has grown again. That is 4,213 once more. They had just agreed on a number.
 planet.128.win.1.other: The middle is counted: 4,212. The third half says: about four thousand, as we said. So all are right, and they have stopped.
-# A set of colours for the own planets. From now on the store sells it, it is no gift. Garnet red is its name there.
-planet.128.win.2.other: The colours of our ice are in the store now. Garnet red. Eight tones. I counted.
+# A set of colours for the own planets. From now on the store sells it, it is no gift. "Dark red" is its name there: colours.garnet.
+planet.128.win.2.other: The colours of our ice are in the store now. Dark red. Eight tones. I counted.
 # The same four words twice, one after the other.
 planet.128.win.3.ring: That was my plan.
 planet.128.win.4.other: That was my plan.

@@ -1,6 +1,6 @@
 # Quartz in German. What a line means: en/quartz.txt.
 # The same to the letter on all five planets: `Aufnahme läuft. ... die Erste.`, `Ich habe meine Truppe angerufen. ...`,
-# `Noch mehr von meinen. ...`, `Nur eines ist anders`, `Und jetzt der Abe...` `Die Erste, die Fünfte, die Zweite`: take one, five, two.
+# `Noch mehr von meinen. ...`, `Etwas ist anders`, `Und jetzt der Abe...` `Die Erste, die Fünfte, die Zweite`: take one, five, two.
 # Nadel is `sie` and says `Sie` to everybody. The troop is `die Truppe, sie`, its units `sie` and `ihnen`.
 galaxy.quartz: Quarz
 galaxy.quartz.loss.1.needle: Herrlich. Ich habe alles. Noch einmal, vom Morgen an?
@@ -31,7 +31,7 @@ planet.103.card: Derselbe Tag. Aber über Nacht|ist der See zugefroren.
 planet.103.start.1.hood: Ich habe meine Truppe angerufen. Sie sagt, sie kommt morgen nach Hause.
 planet.103.start.2.ring: Das hast du gestern schon gesagt. Mit denselben Worten.
 planet.103.start.3.needle: Aufnahme läuft. Bitte keinen Laut. Ein Tag auf dem Eis, die Erste.
-planet.103.start.4.ring: Es ist derselbe Tag. Nur eines ist anders: Der See ist über Nacht in der Mitte zugefroren. Der Weg dort ist kurz. Auch für die Truppe.
+planet.103.start.4.ring: Es ist derselbe Tag. Etwas ist anders: Der See ist über Nacht in der Mitte zugefroren. Der Weg dort ist kurz. Auch für die Truppe.
 planet.103.midway.1.ring: Mittag. Jetzt kommen am Ostufer zwei von der Truppe dazu, es sei denn, dort steht schon jemand.
 planet.103.midway.2.hood: Noch mehr von meinen. Mir sagt ja keiner was.
 planet.103.midway.3.ring: Doch. Ich. Gerade eben.
@@ -49,7 +49,7 @@ planet.104.card: Derselbe Tag. Die Truppe kann|ihn auswendig und ist schnell.
 planet.104.start.1.hood: Ich habe meine Truppe angerufen. Sie sagt, sie kommt morgen nach Hause.
 planet.104.start.2.needle: Aufnahme läuft. Bitte keinen Laut. Ein Tag auf dem Eis, die Erste.
 planet.104.start.3.hood: Hat Nadel das nicht schon mal gesagt?
-planet.104.start.4.ring: Nur eines ist anders. Die Truppe kann diesen Tag auswendig: Eine ihrer Einheiten zieht, und für 3 Energie zieht sie gleich noch einmal.
+planet.104.start.4.ring: Etwas ist anders. Die Truppe kann diesen Tag auswendig: Eine ihrer Einheiten zieht, und für 3 Energie zieht sie gleich noch einmal.
 planet.104.start.5.ring: Die Energie kommt aus ihrem Land, und am meisten von den drei Solarzellen. Nimm die zuerst.
 planet.104.midway.1.ring: Mittag.
 planet.104.midway.2.hood: Jetzt kommen am Ostufer noch mehr von meinen dazu.
@@ -66,7 +66,7 @@ planet.104.visit.1.needle: Sehr schnell, dieser Tag. Fast|hätte ich den Mittag 
 planet.105: Heute, noch einmal
 planet.105.card: Derselbe Tag. Aber du wachst|im Haus der Truppe auf.
 planet.105.start.1.hood: Ich habe meine Truppe angerufen. Sie sagt, sie kommt mor... Warum sind wir in ihrem Haus?
-planet.105.start.2.ring: Nur eines ist anders. Heute sind wir an ihrem Ufer aufgewacht, und sie an unserem.
+planet.105.start.2.ring: Etwas ist anders. Heute sind wir an ihrem Ufer aufgewacht, und sie an unserem.
 planet.105.start.3.needle: Aufnahme läuft. Bitte keinen Laut. Ein Tag auf dem Eis, die Erste.
 planet.105.start.4.hood: Drei Solarzellen. Blick auf den See. Meine Truppe hat es schön hier. Ich sollte öfter zu Besuch kommen.
 planet.105.midway.1.needle: Mittag. Am Ostufer wechselt die Wache.
@@ -87,7 +87,7 @@ planet.106.card: Derselbe Tag, und es ist spät.|In Zug 6 springt die Nadel.
 planet.106.start.1.hood: Ich habe meine Truppe angerufen. Sie sagt ...
 planet.106.start.2.ring: Morgen. Ich weiß. Das ist schon die Fünfte. Ich habe mitgezählt.
 planet.106.start.3.needle: Aufnahme läuft. Bitte keinen Laut. Ein Tag auf dem Eis, die Erste.
-planet.106.start.4.ring: Nur eines ist anders: Es ist spät. In Zug 6 springt die Nadel zurück, und für die Truppe ist wieder Morgen.
+planet.106.start.4.ring: Etwas ist anders: Es ist spät. In Zug 6 springt die Nadel zurück, und für die Truppe ist wieder Morgen.
 planet.106.start.5.ring: Dann stehen ihre Einheiten wieder da, wo sie aufgewacht sind, es sei denn, dort steht schon jemand. Sei vorher da.
 planet.106.midway.1.hood: Mittag. Noch mehr von meinen am Ostufer.
 planet.106.midway.2.ring: Du erinnerst dich.

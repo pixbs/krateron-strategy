@@ -27,7 +27,7 @@ planet.89.card: Deine Basis steht ihr im Bild.|Die soll ein Stück rüber.
 planet.89.start.1.lady: Dieses Haus hat einen einzigen Fehler. Ihre Basis. Sie steht mitten im Bild.
 planet.89.start.2.lady: Etwas weiter links würde genügen. Wir verrücken sie Ihnen gern.
 planet.89.start.3.ring: Eine Basis lässt sich nicht verrücken, nur nehmen. Dann entsteht eine neue, ärmere, wo auf unserem Land noch Platz ist.
-planet.89.start.4.ring: Zwei Einheiten mit Rang 2 kommen durch zwei Türen. Rang 2 kann Rang 2 nicht nehmen. Befördere unsere zwei, wo sie stehen.
+planet.89.start.4.ring: Zwei Einheiten mit Rang 2 kommen durch zwei Türen. Rang 2 kann Rang 2 nicht nehmen. Befördere die zwei von uns, die in den Türen stehen.
 planet.89.midway.1.lady: Etwas weiter links. Noch ein Stück. Halt. Da.
 planet.89.midway.2.hood: Sieht wirklich besser aus.
 planet.89.midway.3.ring: Kapuze.
@@ -41,11 +41,11 @@ planet.89.visit.1.lady: Basis in Grün. Über kein Werk|von mir spricht man so v
 
 planet.90: Der Hausmeister
 planet.90.card: Sie hat hier viele Leute.|Hinter ihr pflanzt jemand.
-planet.90.start.1.lady: Dieses Haus ist beinahe fertig. Weiß. Von der Tür bis ans andere Ufer. Sie dürfen schauen.
+planet.90.start.1.lady: Dieses Haus ist beinahe fertig. Kahl. Von der Tür bis ans andere Ufer. Sie dürfen schauen.
 planet.90.start.2.ring: Die Bewohner werden ihr Haus nicht wiedererkennen. Halte eine Ecke grün. Aber die Dame hat hier viele Leute, und alle sind satt.
 planet.90.start.3.hood: Und was machen wir jetzt?
 planet.90.start.4.ring: Wir nehmen das freie Land, solange es geht. Dieses Haus ist nicht so leer, wie sie denkt.
-planet.90.midway.1.lady: Jemand hat meine weiße Ecke bepflanzt. Über Nacht. In Reihen.
+planet.90.midway.1.lady: Jemand hat meine kahle Ecke bepflanzt. Über Nacht. In Reihen.
 planet.90.midway.2.ring: Eine Maschine des Hauses ist noch da. Die Gärtner der Dame jäten, was wild wächst, nicht, was jemand pflanzt.
 planet.90.midway.3.ring: Die Maschine pflanzt alle drei Züge. Dann stehen die Bohrer der Dame still: kein Erz, keine neuen Einheiten. Das ist der Moment.
 planet.90.midway2.1.lady: Schon wieder! Man hat dieser Maschine geschrieben. In Schönschrift.

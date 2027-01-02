@@ -95,7 +95,7 @@ planet.115.start.4.ring: Then it needs 24 energy a turn to stay lit. The ones in
 planet.115.midway.1.bellows: It burns! Do you hear that? The armour opens. Three are out already. They want to help. They are so fast.
 # To the player. Each of the others stands before his own house, shut in. "House": a base of the rival, rank 2 takes it. "Opens": he is out and no longer in the way.
 planet.115.midway.2.ring: The others stand at their houses. Take a house with rank 2, and that armour opens too.
-# To the player. "The glow", "ember": a set of colours for the own planets. From now on the store sells it, it is no gift. Ember is its name there: colours-ember.
+# To the player. "The glow", "ember": a set of colours for the own planets. From now on the store sells it, it is no gift. "Ember" is its name there: colours.ember.
 planet.115.win.1.bellows: It burns, and it will keep burning. All of them are out. The colours of the glow are in the store now: ember.
 planet.115.win.2.hood: I can feel my legs. I have missed them both.
 # "Them": his customers. "Something has happened to him" is the contrary of all he ever wanted.

@@ -373,6 +373,21 @@ nnnnnnnnnnn
 .nnnnnnn.n.
 ...........
 
+伸 11 13
+...........
+..n....nn..
+..n....nn..
+.nn.nnnnnnn
+.nn.nn.nn.n
+nnn.nn.nn.n
+.nn.nnnnnnn
+.nn.nn.nn.n
+.nn.nn.nn.n
+.nn.nnnnnnn
+.nn....nn..
+.nn....nn..
+...........
+
 住 11 13
 ...........
 ..n...n....

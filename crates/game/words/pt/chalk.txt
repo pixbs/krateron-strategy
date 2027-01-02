@@ -32,7 +32,7 @@ planet.85.start.2.hood: Isso aqui é só buraco.
 planet.85.start.3.level: De muitas eu não tinha certeza. Agora são 45. Continua ímpar.
 planet.85.start.4.ring: É isto que ele nos deixa: fios entre buracos. Partes inteiras dependem de uma casa só, as dele e as nossas. Proteja essas casas.
 planet.85.midway.1.level: Talvez seja esta.
-planet.85.midway.2.ring: Uma casa, e a nossa terra virou duas. Agora cada uma tem a própria base e o próprio estoque.
+planet.85.midway.2.ring: Ele avança sobre uma casa que nos une. Se não há ninguém nela, a nossa terra agora são duas, cada uma com a sua base e o seu estoque.
 planet.85.midway.3.ring: A terra dele também depende de casas isoladas. Tome uma, e o que fica atrás dela se separa do resto.
 planet.85.win.1.level: Vocês cortaram a minha terra com uma casa. Uma única casa.
 planet.85.win.2.level: Eu sempre disse que cada casa conta. Ninguém escuta.
@@ -49,7 +49,7 @@ planet.86.start.2.hood: Se está sobrando, eu fico com ela.
 planet.86.start.3.level: Eu mesmo vou tirar. E mais uma, por segurança.
 planet.86.start.4.ring: Uma, e mais uma por segurança. São duas. E ímpar menos dois é ímpar.
 planet.86.start.5.level: É uma maneira de ver.
-planet.86.claim.1.ring: Aqui não há casa livre. Vence quem tiver mais da metade e segurar. Basta uma casa a mais que ele.
+planet.86.claim.1.ring: Aqui não há casa livre. Vence quem tiver mais da metade do planeta e segurar. Basta uma casa além da metade.
 planet.86.midway.1.level: Vocês têm mais do que eu. Isso não está nivelado. Vou pegar uma de volta.
 planet.86.midway.2.ring: Ele igualou. Abra duas casas de vantagem. Aí ele pode levar uma.
 planet.86.win.1.level: Vocês têm mais. Eu tenho menos. Aqui nada está nivelado.

@@ -17,7 +17,7 @@ planet.121.win.2.hood: Ninguém olhou para mim.
 planet.121.win.3.plug: Eles perguntam quanto custa. Um momento. Vou transferir para alguém que sabe.
 planet.121.win.4.ring: Não. Para casa. Transfira para casa.
 planet.121.again.1.plug: Eles dizem que a estátua voltou. Guardaram o pedestal. Eu disse que vocês adoraram.
-planet.121.hardstart.1.plug: Eles dizem que a exposição foi prorrogada. O dobro de convidados. Desta vez os críticos chegam primeiro.
+planet.121.hardstart.1.plug: Eles dizem que a exposição foi prorrogada. Mais convidados. Desta vez os críticos chegam logo no começo.
 planet.121.visit.1.plug: Guardaram o pedestal de vocês.|Nada mais fica tão parado.
 
 planet.122: Visita ao imóvel

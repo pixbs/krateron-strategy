@@ -343,6 +343,21 @@ nn..nnnnnn.
 .n.nnnnnnnn
 ...........
 
+但 11 13
+...........
+..n.nnnnnnn
+..n.nn...nn
+.n..nn...nn
+.n..nn...nn
+nn..nnnnnnn
+.n..nn...nn
+.n..nn...nn
+.n..nn...nn
+.n..nnnnnnn
+.n.........
+.n.nnnnnnnn
+...........
+
 位 11 13
 ...........
 ..n...n....

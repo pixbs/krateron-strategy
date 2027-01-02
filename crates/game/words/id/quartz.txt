@@ -31,7 +31,7 @@ planet.103.card: Hari yang sama. Tapi semalam|danaunya membeku.
 planet.103.start.1.hood: Aku menelepon pasukanku. Katanya mereka pulang besok.
 planet.103.start.2.ring: Kemarin kamu juga bilang begitu. Kata demi kata.
 planet.103.start.3.needle: Sedang merekam. Mohon jangan bersuara. Sehari di atas es, take satu.
-planet.103.start.4.ring: Ini hari yang sama. Ada satu hal yang berbeda: bagian tengah danau membeku semalam. Lewat situ lebih dekat. Bagi mereka juga.
+planet.103.start.4.ring: Ini hari yang sama. Ada yang berbeda: bagian tengah danau membeku semalam. Lewat situ lebih dekat. Bagi mereka juga.
 planet.103.midway.1.ring: Tengah hari. Sekarang dua unit mereka masuk dari tepi timur, kecuali kalau ada yang berdiri di sana.
 planet.103.midway.2.hood: Unitku bertambah. Tak ada yang bilang ke aku.
 planet.103.midway.3.ring: Aku sudah bilang. Barusan.
@@ -49,7 +49,7 @@ planet.104.card: Hari yang sama. Mereka sudah|hafal, jadi lebih cepat.
 planet.104.start.1.hood: Aku menelepon pasukanku. Katanya mereka pulang besok.
 planet.104.start.2.needle: Sedang merekam. Mohon jangan bersuara. Sehari di atas es, take satu.
 planet.104.start.3.hood: Dia sudah pernah bilang begitu, ya?
-planet.104.start.4.ring: Ada satu hal yang berbeda. Mereka sudah hafal hari ini: satu unit mereka jalan, lalu jalan lagi, dengan 3 energi.
+planet.104.start.4.ring: Ada yang berbeda. Mereka sudah hafal hari ini: satu unit mereka jalan, lalu jalan lagi, dengan 3 energi.
 planet.104.start.5.ring: Energinya dari lahan mereka, terutama dari tiga panel itu. Rebut panelnya dulu.
 planet.104.midway.1.ring: Tengah hari.
 planet.104.midway.2.hood: Sekarang unitku bertambah di tepi timur.
@@ -66,7 +66,7 @@ planet.104.visit.1.needle: Cepat sekali hari itu. Tengah|harinya nyaris terlewat
 planet.105: Hari ini, sekali lagi
 planet.105.card: Hari yang sama. Tapi kamu|bangun di rumah mereka.
 planet.105.start.1.hood: Aku menelepon pasukanku. Katanya mereka pulang bes... Kenapa kita ada di rumah mereka?
-planet.105.start.2.ring: Ada satu hal yang berbeda. Hari ini kita bangun di tepi mereka, dan mereka di tepi kita.
+planet.105.start.2.ring: Ada yang berbeda. Hari ini kita bangun di tepi mereka, dan mereka di tepi kita.
 planet.105.start.3.needle: Sedang merekam. Mohon jangan bersuara. Sehari di atas es, take satu.
 planet.105.start.4.hood: Tiga panel. Pemandangan danau. Enak juga hidup pasukanku. Aku harus lebih sering mampir.
 planet.105.midway.1.needle: Tengah hari. Pergantian jaga di tepi timur.
@@ -87,7 +87,7 @@ planet.106.card: Hari yang sama, sudah larut.|Giliran 6, jarumnya meloncat.
 planet.106.start.1.hood: Aku menelepon pasukanku. Katanya...
 planet.106.start.2.ring: Besok. Aku tahu. Ini take lima. Sudah kuhitung.
 planet.106.start.3.needle: Sedang merekam. Mohon jangan bersuara. Sehari di atas es, take satu.
-planet.106.start.4.ring: Ada satu hal yang berbeda: sudah larut. Di giliran 6 jarumnya meloncat mundur, dan pagi mereka datang lagi.
+planet.106.start.4.ring: Ada yang berbeda: sudah larut. Di giliran 6 jarumnya meloncat mundur, dan pagi mereka datang lagi.
 planet.106.start.5.ring: Lalu unit mereka berdiri lagi di tempat mereka bangun, kecuali kalau sudah ada yang di sana. Pastikan kamu di sana.
 planet.106.midway.1.hood: Tengah hari. Unitku bertambah di tepi timur.
 planet.106.midway.2.ring: Kamu ingat.

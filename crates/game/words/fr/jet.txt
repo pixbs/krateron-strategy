@@ -5,7 +5,7 @@ galaxy.jet: Jais
 galaxy.jet.loss.1.lamp: Vous partez ? Fermez la porte, je vous prie. Sans bruit.
 
 planet.53: Le quai sombre
-planet.53.card: Un phare sans lumière.|Trouve son quai dans le noir.
+planet.53.card: Un phare sans lumière.|Gagne du terrain dans le noir.
 planet.53.start.1.ring: Toute cette galaxie est dans le noir. La carte indique un phare ici, et je ne vois aucune lumière.
 planet.53.start.2.lamp: Il est allumé. Il éclaire vers l’intérieur. Je lis. Un peu de silence, je vous prie.
 planet.53.start.3.hood: Et les vaisseaux ?
@@ -31,8 +31,8 @@ planet.54.card: Elle dort jusqu’au jour.|Il n’est jamais venu. Chut.
 planet.54.start.1.lamp: Doucement, je vous prie. Pour aller à mon escalier, on passe devant l’équipe de jour, et elle dort.
 planet.54.start.2.hood: Elle dort ? Depuis quand ?
 planet.54.start.3.lamp: Elle commence quand il fait jour. Elle attend depuis quatre-vingt-dix ans. Très fidèle.
-planet.54.start.4.lamp: Prenez deux cinquièmes de la planète, et elle se réveille. C’est arrivé une fois. Elle était de mauvaise humeur.
-planet.54.start.5.ring: Alors choisis bien les deux premiers cinquièmes. Ensuite, elle nous attaquera, de trois endroits à la fois.
+planet.54.start.4.lamp: Elle se réveille si l’on prend deux cinquièmes de la planète ou si l’on s’attarde. C’est arrivé une fois. Elle était de mauvaise humeur.
+planet.54.start.5.ring: Deux cinquièmes, c’est 14 cases. Choisis-les bien. Ensuite, elle nous attaquera, de trois endroits à la fois.
 planet.54.midway.1.lamp: Et voilà. Vous l’avez réveillée.
 planet.54.midway.2.hood: Ils demandent si c’est le matin. Que quelqu’un leur réponde.
 planet.54.midway.3.ring: Ce n’est pas le matin, et ils sont de mauvaise humeur. Défends ce qu’on a pris.
@@ -41,7 +41,7 @@ planet.54.win.2.hood: Il y en a eu combien, des matins ?
 planet.54.win.3.lamp: Deux. Elle dit que celui-ci était pire.
 planet.54.again.1.lamp: Doucement. L’équipe de jour vient à peine de se rendormir.
 planet.54.hardstart.1.lamp: L’équipe de jour a le sommeil léger, maintenant. Il y en a toujours un qui veille.
-planet.54.hardstart.2.ring: Alors un quart de la planète suffira à la réveiller, et non deux cinquièmes.
+planet.54.hardstart.2.ring: Alors un quart de la planète suffira à la réveiller : 9 cases, et non 14. Et si on s’attarde, elle se réveillera plus tôt qu’avant.
 planet.54.visit.1.lamp: Ils parlent de ce matin-là.|Encore. En dormant.
 
 planet.55: L’escalier

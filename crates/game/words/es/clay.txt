@@ -9,7 +9,7 @@ planet.112.card: Capucha quiere una armadura.|Y eso come. Toma más terreno.
 planet.112.start.1.bellows: Cuidado, que quema. Hago armaduras. Cada una pesa más que la anterior, y a quien la lleva no le puede pasar nada.
 planet.112.start.2.hood: Quiero una. Una segura.
 planet.112.start.3.bellows: Una armadura come. Este terreno es de mis clientes. Muéstrame 20 casillas que puedan alimentar una, y te hago la primera.
-planet.112.start.4.ring: Los clientes de Fuelle llevan el rango 3. Toman cualquier unidad, y a ellos no los podemos tomar. Apártate, y toma el terreno que dejan.
+planet.112.start.4.ring: Los clientes de Fuelle llevan el rango 3. Toman cualquier unidad, y solo los toma un rango 3. Apártate, y toma el terreno que dejan.
 planet.112.midway.1.bellows: Tu terreno ya alcanza. Aquí está la primera. Nunca hice una más ligera. De esta no estoy orgulloso.
 planet.112.midway.2.hood: ¿Y la mía?
 planet.112.midway.3.bellows: La tuya tarda más. La querías segura.
@@ -37,7 +37,7 @@ planet.114: La más pesada
 planet.114.card: Aquí nadie puede moverse.|Ganan por quedarse quietos.
 planet.114.start.1.bellows: Mi mejor trabajo. Ahí dentro no hay quien se mueva. Así que no les puede pasar nada. Nada de nada.
 planet.114.start.2.hood: Yo estoy dentro de una. Quise decir que no. Él fue más rápido que yo.
-planet.114.start.3.ring: Tienen casi todo el planeta. En 3 turnos ganan, y Capucha se queda ahí dentro. Nadie toma un rango 3: toma las casillas de en medio.
+planet.114.start.3.ring: Tienen casi todo el planeta. En 3 turnos ganan, y Capucha se queda dentro. Solo un rango 3 toma a otro: toma las casillas de en medio.
 planet.114.midway.1.bellows: Escucha. Ni un martillazo. La fragua se apaga. Yo no puedo dejarla, y ninguno de ellos puede venir.
 planet.114.win.1.bellows: Tienen las luces apagadas. Es la armadura, que ahorra energía. Ahí dentro están bien. Creo.
 planet.114.win.2.hood: La mía está encendida. Yo no la veo. Lo dice Fuelle.
@@ -55,7 +55,7 @@ planet.115.start.3.ring: La fragua está en el centro, bajo agujas de cristal. T
 planet.115.start.4.ring: Luego necesita 24 de energía por turno para seguir encendida. Los de armadura ligera quieren el mismo terreno.
 planet.115.midway.1.bellows: ¡Arde! ¿Oyes eso? Las armaduras se abren. Ya salieron tres. Quieren ayudar. Qué rápidos son.
 planet.115.midway.2.ring: Los demás están delante de sus casas. Toma una casa con un rango 2, y esa armadura también se abre.
-planet.115.win.1.bellows: Arde, y seguirá ardiendo. Ya salieron todos. Llévate unas brasas, para tu tienda.
+planet.115.win.1.bellows: Arde, y seguirá ardiendo. Ya salieron todos. Los colores del fuego están ahora en la tienda: brasas.
 planet.115.win.2.hood: Siento las piernas. Las eché de menos a las dos.
 planet.115.win.3.bellows: Uno se cayó enseguida. Le ha pasado algo. Después de tantos años.
 planet.115.win.4.ring: Se está riendo.
