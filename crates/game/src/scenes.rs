@@ -201,7 +201,7 @@ impl Place for Squads {
             let point = Zones::new(&shared.screen).points.into();
             let (width, height) = (picture.width, picture.height);
             let frame = planet::Frame { width, height, above: 0., below: 0., point };
-            let view = View { lon: self.east, lat: SOUTH[self.zoom as usize], zoom: self.zoom };
+            let view = View { lon: self.east, lat: SOUTH[self.zoom as usize], zoom: self.zoom, roll: 0. };
             let time = (beat(self.time) / BEAT) as f32;
             *picture = self.globe.paint(view, frame, time, !shared.still, shared.still);
         }
@@ -233,7 +233,7 @@ fn strips(picture: &mut Picture, all: &[Strip]) {
     const WHOLE: i32 = 236;
     let size = WHOLE as usize;
     let frame = planet::Frame { width: size, height: size, above: 0., below: 0., point: 1.5 };
-    let view = View { lon: EAST, lat: SOUTH[0], zoom: 1. };
+    let view = View { lon: EAST, lat: SOUTH[0], zoom: 1., roll: 0. };
     let tiles = sphere(N);
     let [east, north] = [EAST, 14_f64].map(f64::to_radians);
     let at = tile_at(&tiles, [north.cos() * east.sin(), north.sin(), north.cos() * east.cos()], None).id;
@@ -274,7 +274,7 @@ fn races(picture: &mut Picture, zoom: f64, looks: [(u8, bool); 2]) {
     const CELL: [i32; 2] = [48, 60];
     const WHOLE: usize = 236;
     let frame = planet::Frame { width: WHOLE, height: WHOLE, above: 0., below: 0., point: 1.5 };
-    let view = View { lon: EAST, lat: SOUTH[0], zoom };
+    let view = View { lon: EAST, lat: SOUTH[0], zoom, roll: 0. };
     let tiles = sphere(N);
     let [x, y] = [EAST, 14_f64].map(f64::to_radians);
     let at = tile_at(&tiles, [y.cos() * x.sin(), y.sin(), y.cos() * x.cos()], None).id;
@@ -320,7 +320,8 @@ fn towers_turn(picture: &mut Picture) {
         stands[at] = Stand { kind: Kind::Tower { high }, side: 1, unit: None };
         let mut globe = Globe::of(N, stands, [Race::ALL[race].1; 4]);
         let [x, y, z] = turned;
-        let view = View { lon: x.atan2(z).to_degrees(), lat: y.asin().to_degrees() - 20., zoom: 0.8 };
+        let view =
+            View { lon: x.atan2(z).to_degrees(), lat: y.asin().to_degrees() - 20., zoom: 0.8, roll: 0. };
         // three pictures are the most a tower goes on by at once
         for beat in (0..4 * APART).step_by(3) {
             let whole = globe.paint(view, frame, beat as f32 / 12., false, false);
@@ -343,7 +344,7 @@ fn gusts(picture: &mut Picture) {
         planet::Frame { width: cell[0] as usize, height: cell[1] as usize, above: 0., below: 0., point: 1.5 };
     for k in 0..4 {
         let mut globe = Globe::at_home(Home::Moor, level.first.n, stands.clone(), free::scenery(level).looks);
-        let view = View { lon: 0., lat: 20., zoom: 0.7 };
+        let view = View { lon: 0., lat: 20., zoom: 0.7, roll: 0. };
         let whole = globe.paint(view, frame, k as f32 * 0.9, true, false);
         (picture.palette, picture.sky) = (whole.palette, whole.sky);
         cut(picture, [k % 2 * cell[0], k / 2 * cell[1]], cell, &whole, [0, 0]);
@@ -758,7 +759,7 @@ fn wind(picture: &mut Picture) {
     const CELL: [i32; 2] = [64, 68];
     const WHOLE: usize = 236;
     let frame = planet::Frame { width: WHOLE, height: WHOLE, above: 0., below: 0., point: 1.5 };
-    let view = View { lon: EAST, lat: SOUTH[0], zoom: 1. };
+    let view = View { lon: EAST, lat: SOUTH[0], zoom: 1., roll: 0. };
     let tiles = sphere(N);
     let [x, y] = [EAST, 14_f64].map(f64::to_radians);
     let at = tile_at(&tiles, [y.cos() * x.sin(), y.sin(), y.cos() * x.cos()], None).id;
@@ -799,7 +800,7 @@ fn ways(picture: &mut Picture, all: &[(Race, Way)], first: Option<u32>) {
     // all five have room
     let high = if first.is_some() { CELL[1].min(picture.height as i32 / all.len() as i32) } else { CELL[1] };
     let frame = planet::Frame { width: WHOLE, height: WHOLE, above: 0., below: 0., point: 1.5 };
-    let view = View { lon: EAST, lat: SOUTH[0], zoom: 1. };
+    let view = View { lon: EAST, lat: SOUTH[0], zoom: 1., roll: 0. };
     let tiles = sphere(N);
     let [east, north] = [EAST, 10_f64].map(f64::to_radians);
     let middle = tile_at(&tiles, [north.cos() * east.sin(), north.sin(), north.cos() * east.cos()], None).id;

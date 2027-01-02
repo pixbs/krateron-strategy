@@ -1,7 +1,7 @@
 //! Where the viewer stands, and which tiles are drawn for near.
 
 use crate::maths::{cos, hash, mix, power, sin};
-use crate::{Head, Planet, Vec3};
+use crate::{Head, Planet, Vec3, turn};
 
 /// Tangent of half the angle of the lens, which is 25 degrees.
 const HALF_LENS: f64 = 0.221_694_662_642_939_88;
@@ -84,6 +84,8 @@ pub struct View {
     pub lon: f64,
     pub lat: f64,
     pub zoom: f64,
+    /// Degrees by which the picture is turned to the left. 0: north is up.
+    pub roll: f64,
 }
 
 /// Pixels of the picture, and how many of them the interface covers above and below.
@@ -110,8 +112,8 @@ impl Frame {
 
 #[derive(Clone, Debug, PartialEq)]
 pub struct Camera {
-    /// Longitude and latitude after snapping: the ground in the middle moves by whole pixels, so nothing crawls.
-    pub at: [f64; 2],
+    /// How the planet lies after snapping: the ground in the middle moves by whole pixels, so nothing crawls.
+    axes: turn::Axes,
     pub right: Vec3,
     pub up: Vec3,
     pub toward: Vec3,
@@ -166,18 +168,27 @@ impl Camera {
         let stride = [focal / away, focal * (away * wide - high * high) / (away * away * r)];
 
         // it moves only when it is well past half a pixel, so nothing trembles
-        let snap = |v: f64, old: f64, step: f64| {
-            if (v - old).abs() < 0.75 * step { old } else { old + ((v - old) / step + 0.5).floor() * step }
+        let snap =
+            |v: f64, step: f64| if v.abs() < 0.75 * step { 0. } else { (v / step + 0.5).floor() * step };
+        let [east, north] = stride.map(|stride| 1. / (stride * r));
+        let axes = match last {
+            None => {
+                let lat = snap(view.lat, north.to_degrees() / s);
+                let lon = snap(view.lon, east.to_degrees() / cos((lat + rises).to_radians()).max(0.05));
+                turn::of(View { lon, lat, ..view })
+            }
+            Some(last) => {
+                // around the lines to the right, up and towards the viewer where the spot is
+                let (sr, cr) = (sin(rises.to_radians()), cos(rises.to_radians()));
+                let lines = [[1., 0., 0.], [0., cr, -sr], [0., sr, cr]];
+                let edge = 1. / (scale * r).min(frame.width.max(frame.height) as f64);
+                let way = turn::parts(turn::way(last.axes, turn::of(view)), lines);
+                let steps = [north / s, east, edge];
+                let way = std::array::from_fn(|i| snap(way[i], steps[i]));
+                turn::turned(last.axes, turn::sum(way, lines))
+            }
         };
-        let old = last.map_or([0.; 2], |c| c.at);
-        let [east, north] = stride.map(|stride| (1. / (stride * r)).to_degrees());
-        let lat = snap(view.lat, old[1], north / s);
-        let lon = snap(view.lon, old[0], east / cos((lat + rises).to_radians()).max(0.05));
-
-        let (a, b) = (lon.to_radians(), lat.to_radians());
-        let c = Vec3::new((cos(b) * sin(a)) as f32, sin(b) as f32, (cos(b) * cos(a)) as f32);
-        let right = Vec3::new(cos(a) as f32, 0., -sin(a) as f32);
-        let north = c.cross(right);
+        let [right, north, c] = axes.map(turn::rough);
         let toward = c * s as f32 - north * q as f32;
         let up = north * s as f32 + c * q as f32;
         let eye = c * (r * down) as f32 + toward * (r * (1. - down)) as f32 + toward * (focal / scale) as f32;
@@ -189,7 +200,7 @@ impl Camera {
         let gone = if from < fine[0] { ((scale - from) / (fine[0] - from)).clamp(0., 1.) } else { 1. };
         let light = HIGH + (SUN - HIGH) * k as f32;
         Self {
-            at: [lon, lat],
+            axes,
             right,
             up,
             toward,

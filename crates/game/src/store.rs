@@ -364,7 +364,7 @@ impl Scenery {
         [width, height]: [i32; 2],
         time: Option<f64>,
     ) -> Picture {
-        let view = View { lon: self.at[0] + east, lat: self.at[1] + north, zoom };
+        let view = View { lon: self.at[0] + east, lat: self.at[1] + north, zoom, roll: 0. };
         let frame =
             Space { width: width as usize, height: height as usize, above: 0., below: 0., point: 1.5 };
         self.globe.paint(view, frame, time.unwrap_or(0.) as f32, time.is_some(), time.is_none())

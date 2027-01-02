@@ -46,7 +46,8 @@ fn globe(n: usize) -> (World, Vec<Stand>, Globe) {
 
 fn above(globe: &Globe, id: usize) -> View {
     let up = globe.up(id);
-    View { lon: f64::from(up.x.atan2(up.z)).to_degrees(), lat: f64::from(up.y.asin()).to_degrees(), zoom: 1. }
+    let [lon, lat] = [up.x.atan2(up.z), up.y.asin()].map(|angle| f64::from(angle).to_degrees());
+    View { lon, lat, zoom: 1., roll: 0. }
 }
 
 /// The picture with these marks, and which tile each of its pixels shows.

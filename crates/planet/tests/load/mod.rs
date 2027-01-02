@@ -233,7 +233,7 @@ pub fn shot(file: &[u8]) -> Shot {
         tones.extend(std::iter::repeat_n(run & 7, usize::from(run >> 3) + 1));
     }
     let frame = Frame { width, height, above: 0., below: 0., point: 2. };
-    Shot { view: View { lon, lat, zoom }, frame, time, glow, near, tones }
+    Shot { view: View { lon, lat, zoom, roll: 0. }, frame, time, glow, near, tones }
 }
 
 /// The near view of the first planet: 2.667 pixels to a unit, more where the planet is small, from 35.264 degrees.

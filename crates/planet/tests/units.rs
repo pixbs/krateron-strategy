@@ -50,7 +50,7 @@ fn the_figures_of_a_squad_keep_their_shape_while_the_planet_turns() {
     let mut globe = Globe::of(4, stands, Looks::default());
     // its pixels, counted from the middle of its tile, which lies far from the middle of the picture
     let mut shape = |step: i32| {
-        let view = View { lon: f64::from(step) * 0.1 - 18.8, lat: -48., zoom: 1. };
+        let view = View { lon: f64::from(step) * 0.1 - 18.8, lat: -48., zoom: 1., roll: 0. };
         globe.paint(view, FRAME, 0., false, true);
         let [x, y] = globe.at(front, 0.).unwrap();
         let around = (-60..60).flat_map(|down| (-60..60).map(move |right| [right, down]));
@@ -88,7 +88,7 @@ fn the_heads_of_a_squad_are_whole_on_every_camera() {
         // none of the three stands before another here
         for (lon, lat) in [(0., 0.), (-25., 0.), (25., 0.), (0., -25.), (0., 20.)] {
             for zoom in [0., 0.5, 1.] {
-                let view = View { lon, lat, zoom };
+                let view = View { lon, lat, zoom, roll: 0. };
                 let [ready, fallen] =
                     globes.each_mut().map(|globe| globe.paint(view, FRAME, 0., false, true));
                 // nothing but the heads differs, and no pixel of a fallen one has a tone of the other
@@ -152,7 +152,7 @@ fn cloth_flies_in_one_wind_and_covers_no_head() {
     });
     for picture in 0..12 {
         let time = picture as f32 / 4.;
-        let view = View { lon: 0., lat: 0., zoom: 1. };
+        let view = View { zoom: 1., ..View::default() };
         let [ready, fallen] = globes.each_mut().map(|globe| globe.paint(view, FRAME, time, false, false));
         let heads = ready.tones.iter().zip(&fallen.tones).filter(|(a, b)| a != b).count();
         assert!(heads >= 3 * 112, "{heads} pixels of the heads are seen in picture {picture}");
@@ -433,7 +433,7 @@ fn every_head_is_seen_from_above_and_from_the_south() {
 #[test]
 fn a_squad_moves_over_ground_that_is_not_drawn_again() {
     const FRAME: Frame = Frame { width: 260, height: 563, above: 0., below: 0., point: 2. };
-    const VIEW: View = View { lon: 0., lat: -20., zoom: 1. };
+    const VIEW: View = View { lon: 0., lat: -20., zoom: 1., roll: 0. };
     let state = open(4);
     let front = state.tiles.iter().max_by(|a, b| a.ground.up[2].total_cmp(&b.ground.up[2])).unwrap().id;
     let with = |pose| -> Vec<Stand> {
@@ -478,7 +478,7 @@ fn a_head_is_seen_on_land_that_is_just_taken() {
     stands[front] = Stand { kind: Kind::Empty, side: 1, unit: Some(Unit { rank: 1, pose: Pose::Ready }) };
     let mut globe = Globe::of(4, stands.clone(), Looks::default());
     globe.play(stands, Default::default(), vec![Move::Claim { at: front, share: 1. }]);
-    let view = View { lon: 0., lat: 0., zoom: 1. };
+    let view = View { zoom: 1., ..View::default() };
     let picture = globe.paint(view, FRAME, 0., false, true);
     let [x, y] = globe.top(front).unwrap();
     // the topmost head, over which there is nothing but red
@@ -497,7 +497,7 @@ fn the_wind_stops_with_still_and_goes_on_from_there() {
     };
     let stands = (0..sphere(4).len()).map(sea).collect();
     let mut globe = Globe::at_home(Home::Moor, 4, stands, [Race::Tether; 4]);
-    let view = View { lon: 0., lat: 0., zoom: 0. };
+    let view = View::default();
     let frame = Frame { width: 200, height: 200, above: 0., below: 0., point: 2. };
     let mut paint = |time: f32, still: bool| globe.paint(view, frame, time, !still, still).tones;
     let blows = [0., 0.1, 0.2].map(|time| paint(time, false));
