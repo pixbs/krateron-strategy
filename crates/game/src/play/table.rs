@@ -388,7 +388,7 @@ impl Table {
             self.tile(base);
         }
         if self.control(name).is_none() {
-            return self.tap(130, 100);
+            return self.tap(130, 76);
         }
         let alone = self.play.hand.marks(self.game()).reach.is_empty();
         if alone {
@@ -401,7 +401,7 @@ impl Table {
         // A unit bought onto the last tile of the rival wins.
         let Some(game) = &self.shared.save.playing else { return };
         assert!(game.state().tiles[ring].unit.is_some());
-        self.tap(130, 100);
+        self.tap(130, 76);
         assert_eq!(self.play.hand.chosen, None);
         if *bought == 1 {
             let after = self.game().state().clone();
@@ -413,7 +413,7 @@ impl Table {
             }
             self.tile(ring);
             assert_eq!(*self.game().state(), after);
-            self.tap(130, 100);
+            self.tap(130, 76);
         }
     }
 }
