@@ -8,7 +8,7 @@ say loss kettle glad
 
 level 80
 coins 1
-par 7
+par 6
 race blue tether basalt
 ground lava
 colours copper
@@ -61,7 +61,7 @@ hard goal land 60 turns 3
 hard rival blue random hostility 30
 hard wave 5 blue rank1 11 59
 hard stock red 4 2
-hard par 9
+hard par 8
 
 level 81
 after 80
