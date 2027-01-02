@@ -974,6 +974,9 @@ impl Place for Play {
 
     fn frame(&mut self, shared: &mut Shared, seconds: f64, picture: &mut Picture) -> Frame {
         self.ready(shared);
+        if let Some(stage) = &mut self.stage {
+            stage.keep_north(shared.save.settings.north);
+        }
         let still = shared.still;
         let zones = Zones::new(&shared.screen);
         let mut moves = self.pause.step(seconds, still);
