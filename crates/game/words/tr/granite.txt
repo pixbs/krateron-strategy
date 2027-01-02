@@ -1,0 +1,39 @@
+# Desert fortress
+galaxy.granite: Granit
+galaxy.granite.begin.1.commander: Günaydın. Yüz yıldır duvar örüyoruz.
+galaxy.granite.begin.2.commander: Gelen giden olmadı.
+galaxy.granite.begin.3.commander: Bize saldırır mısınız, lütfen? Gerçek bir saldırı, elinizde ne varsa.
+galaxy.granite.begin.4.hood: Sevdim bunu.
+galaxy.granite.loss.1.commander: Bitti mi hemen? Yarın yine buyurun, lütfen.
+
+planet.40: Dış duvar
+planet.40.card: Boydan boya duvar, tek gedik.|Onu bul, içeridesin.
+planet.40.start.1.commander: Dış duvar. Elinde defter olana aldırmayın.
+planet.40.start.2.ring: Kule, kendi karosunu ve yanındakileri korur. Bir gedik ara.
+planet.40.claim.1.commander: Harika. Yaz bunu.
+planet.40.win.1.commander: Birinci sayfa doldu. Bir daha yapar mısınız, ama daha yavaş?
+planet.40.win.2.ring: Hayır.
+
+planet.44: Arka kapı
+planet.44.card: Geniş girişi duvarlar koruyor.|Dar olanı koruyan yok.
+planet.44.start.1.commander: Durun. Duvarlar öbür tarafta. Burada saldıracak bir şey yok.
+planet.44.start.2.ring: Biz de bunun için geldik. Gerçek bir saldırı istiyor, bu taraf da açık.
+planet.44.start.3.hood: Ben hep arka kapıdan girerim.
+planet.44.falls.1.commander: Buna izin var mı?
+planet.44.win.1.commander: Yüz yıllık duvar. Hepsi de ön tarafta.
+planet.44.win.2.ring: Sıradakini nereye öreceğinizi artık biliyorsunuz.
+planet.44.win.3.commander: Yüz yıllık iş daha çıktı. Teşekkür ederim.
+
+planet.41: Kalenin kalbi
+planet.41.card: Yüksek kuleler enerji yer.|Onları panel ve toprak besler.
+planet.41.start.1.commander: Kalenin kalbi. Buraya hiç kimse ayak basmadı.
+planet.41.start.2.commander: Dinlendiniz mi? İyi uyudunuz mu? Adil bir dövüş olsun istiyorum.
+planet.41.start.3.ring: Sana soruyor. Bence hazırsın.
+planet.41.start.4.ring: Yüksek kule, enerjisi varken bütün rütbeleri durdurur. Enerjiyi panel ve toprak verir. İkisini de al.
+planet.41.win.1.commander: İçeridesiniz. Bu, yüz yılın en güzel günü.
+planet.41.win.2.commander: Birkaç sorum var. Bu, doksan sayfanın ilki.
+planet.41.win.3.hood: Kaçalım.
+planet.41.win.4.ring: Tek soru hakkınız var. Onu da duvarlarınızı alana sorun.
+planet.41.win.5.commander: En çok hangi duvarı beğendiniz?
+planet.41.win.6.hood: Tek kelime etmiyor. Normaldir.
+planet.41.win.7.commander: Nutku tutuldu. Yaz bunu.

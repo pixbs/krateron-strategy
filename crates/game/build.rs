@@ -2,32 +2,52 @@
 //! so that code that asks for a word that is not there does not build either.
 
 use std::collections::{BTreeMap, BTreeSet};
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::{env, fs, process};
 
 #[path = "src/words/read.rs"]
 mod read;
 
+/// What lies in a folder, each with its name and without the ending.
+fn inside(folder: &Path) -> Vec<(String, PathBuf)> {
+    let entries = fs::read_dir(folder).expect("the words are there");
+    let paths = entries.map(|entry| entry.expect("a file can be read").path());
+    let name = |path: &Path| path.file_stem().expect("a file has a name").to_string_lossy().into_owned();
+    paths.map(|path| (name(&path), path)).collect()
+}
+
 fn main() {
     println!("cargo::rerun-if-changed=words");
     let folder = env::current_dir().expect("the build has a folder").join("words");
-    let entries = fs::read_dir(&folder).expect("the words are there");
-    let file = |path: PathBuf| {
-        let name = path.file_stem().expect("a file has a name").to_string_lossy().into_owned();
-        (name, fs::read_to_string(path).expect("words are text"))
-    };
-    let mut files: Vec<_> = entries.map(|entry| file(entry.expect("a file can be read").path())).collect();
+    let mut files = Vec::new();
+    for (name, path) in inside(&folder) {
+        if path.is_dir() {
+            let stories = inside(&path).into_iter();
+            files.extend(stories.map(|(story, path)| (format!("{name}/{story}"), path)));
+        } else {
+            files.push((name, path));
+        }
+    }
+    let text = |(name, path)| (name, fs::read_to_string(path).expect("words are text"));
+    let mut files: Vec<(String, String)> = files.into_iter().map(text).collect();
     files.sort();
     let wrong = |file: &str, (line, why): (usize, String)| -> ! {
         println!("cargo::error=crates/game/words/{file}.txt:{line}: {why}");
         process::exit(1)
     };
-    // `en-story` is English too.
-    let language = |file: &str| file.strip_suffix("-story").unwrap_or(file).to_owned();
+    // `en/flint` is English too.
+    let language = |file: &str| file.split('/').next().unwrap_or(file).to_owned();
+    // A page has only English inside and no comments. It loads the language it speaks: `pack`.
+    let is_web = env::var("CARGO_CFG_TARGET_ARCH").is_ok_and(|arch| arch == "wasm32");
     let mut texts: BTreeMap<String, String> = BTreeMap::new();
-    for (file, _) in &files {
-        let path = folder.join(format!("{file}.txt"));
-        *texts.entry(language(file)).or_default() += &format!("({file:?}, include_str!({path:?})), ");
+    for (file, text) in &files {
+        let texts = texts.entry(language(file)).or_default();
+        if !is_web {
+            let path = folder.join(format!("{file}.txt"));
+            *texts += &format!("({file:?}, include_str!({path:?})), ");
+        } else if language(file) == "en" {
+            *texts += &format!("({file:?}, {:?}), ", read::bare(text));
+        }
     }
     let read = files.iter().map(|(file, text)| {
         let lines = read::read(text).unwrap_or_else(|why| wrong(file, why));

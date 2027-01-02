@@ -1,0 +1,50 @@
+# Tether
+galaxy.amber: Ambar
+galaxy.amber.loss.1.officer: Kunjungan Anda selesai. Mohon beri penilaian atas layanan kami.
+
+planet.51: Kedatangan
+planet.51.card: Jalan ke depan lewat sini.|Sederet panel menghadang.
+planet.51.start.1.officer: Selamat datang di stasiun. Tolong surat izinnya.
+planet.51.start.2.ring: Kami cuma mau lewat.
+planet.51.start.3.officer: Kalau begitu, Anda perlu surat izin lewat.
+planet.51.start.4.hood: Aku punya kartu perpustakaan.
+planet.51.start.5.ring: Panel di garis itu memasok energi ke bornya. Rebut, dan bornya berhenti.
+planet.51.claim.1.officer: Mohon tunggu di belakang garis. Di belakang garis!
+planet.51.win.1.officer: Anda tidak bisa masuk begitu saja.
+planet.51.win.2.ring: Barusan bisa.
+planet.51.win.3.officer: Kalau begitu, silakan ke loket. Loket mana saja.
+
+planet.36: Loket 1
+planet.36.card: Satu cap dari loket 1.|Satu petugas, dua meja.
+planet.36.start.1.ticket: Ini loket 1. Kami hanya mengecap yang sudah dicap loket 2.
+planet.36.start.2.ring: Lalu loket 2 mengecap apa?
+planet.36.start.3.ticket: Hanya yang sudah kami cap.
+planet.36.start.4.ring: Dia punya dua markas, bijihnya masing-masing. Rebut satu, lalu yang lain.
+planet.36.win.1.ticket: Ini cap Anda. Tolong jangan bilang ke loket 2.
+planet.36.win.2.hood: Aku ambil satu pulpen.
+planet.36.win.3.ring: Kembalikan.
+planet.36.win.4.hood: Dua-duanya?
+
+planet.37: Loket 2
+planet.37.card: Satu cap dari loket 2.|Kamu mengantre di dua tempat.
+planet.37.start.1.ticket: Ini loket 2. Apakah Anda dikirim loket 1?
+planet.37.start.2.hood: Iya.
+planet.37.start.3.ticket: Loket 1 belum pernah mengirim siapa pun.
+planet.37.start.4.ring: Dua markas, dua kali bijih. Jangan satukan lahan kita: nanti markasnya tinggal satu.
+planet.37.win.1.ticket: Anda merebut seluruh loket. Untuk itu belum ada formulirnya.
+planet.37.win.2.hood: Ya, buat saja.
+planet.37.win.3.ticket: Formulir baru. Sudah bertahun-tahun saya menunggu ini.
+
+planet.35: Gerbang terakhir
+planet.35.card: Gerbang ke planet berikutnya.|Satu unit pangkat 3 menghadang.
+planet.35.start.1.officer: Dua cap, bagus sekali. Gerbang akan dibuka empat puluh tahun lagi.
+planet.35.start.2.hood: Aku tak buru-buru.
+planet.35.start.3.ring: Kita buru-buru. Gerbangnya diatur dari markas besar di sini. Rebut, lalu buka sendiri.
+planet.35.start.4.ring: Jangan lawan unit pangkat 3. Potong jalur sempit di belakangnya: ia kelaparan.
+planet.35.claim.1.officer: Anda nomor 9.214. Mohon tunggu sampai nomor Anda dipanggil.
+planet.35.win.1.officer: Anda membukanya sendiri. Kalau begitu, saya tinggal memeriksa formulirnya.
+planet.35.win.2.officer: Oh. Formulirnya salah.
+planet.35.win.3.hood: Cincin, tarik napas.
+planet.35.win.4.ring: Aku tidak bernapas.
+planet.35.win.5.officer: Yang benar bisa Anda ambil di loket 1.
+planet.35.win.6.ring: Gerbangnya terbuka. Ayo jalan, sebelum ada formulir lagi.

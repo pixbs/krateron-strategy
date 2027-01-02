@@ -6,6 +6,7 @@ mod android;
 mod ios;
 
 use std::cell::RefCell;
+use std::time::Instant;
 
 use game::{Game, Input, Output, Player, Service};
 
@@ -75,9 +76,11 @@ fn pointer(kind: i32, id: u32, x: f32, y: f32) {
 /// Goes on by some seconds. True if there is a new picture.
 fn frame(seconds: f64) -> bool {
     with(|shell| {
+        let start = Instant::now();
         shell.output = shell.game.frame(seconds);
         if shell.output.fresh {
             shell.game.picture().rgba(&mut shell.rgba);
+            shell.game.took(start.elapsed().as_secs_f64());
         }
         shell.output.fresh
     })

@@ -1,0 +1,39 @@
+# Desert fortress.
+galaxy.granite: Granit
+galaxy.granite.begin.1.commander: Bonjour. Nous construisons des murs depuis cent ans.
+galaxy.granite.begin.2.commander: Personne n’est jamais venu.
+galaxy.granite.begin.3.commander: Voudriez-vous nous attaquer, s’il vous plaît ? Une vraie attaque, avec tout ce que vous avez.
+galaxy.granite.begin.4.hood: Lui, je l’aime bien.
+galaxy.granite.loss.1.commander: Déjà ? Revenez demain, je vous en prie.
+
+planet.40: Le mur d’enceinte
+planet.40.card: Des murs partout, une brèche.|Trouve-la, et tu es à l’intérieur.
+planet.40.start.1.commander: Le mur d’enceinte. Ne faites pas attention à celui qui prend des notes.
+planet.40.start.2.ring: Un bastion garde sa case et celles d’à côté. Cherche une brèche.
+planet.40.claim.1.commander: Magnifique. Notez ça, soldat.
+planet.40.win.1.commander: La première page est pleine. Pourriez-vous recommencer, mais plus lentement ?
+planet.40.win.2.ring: Non.
+
+planet.44: La porte de derrière
+planet.44.card: Des murs gardent la grande entrée.|Personne ne garde la petite.
+planet.44.start.1.commander: Attendez. Les murs sont de l’autre côté. Ici, il n’y a rien à attaquer.
+planet.44.start.2.ring: C’est bien pour ça qu’on est là. Il veut une vraie attaque, et ce côté est ouvert.
+planet.44.start.3.hood: Moi, j’entre toujours par la porte de derrière.
+planet.44.falls.1.commander: On a le droit ?
+planet.44.win.1.commander: Cent ans de murs. Et tous devant.
+planet.44.win.2.ring: Maintenant, vous savez où mettre le prochain.
+planet.44.win.3.commander: Du travail pour cent ans de plus. Merci.
+
+planet.41: Le cœur
+planet.41.card: Les hauts bastions ont faim.|Panneaux et terrain les nourrissent.
+planet.41.start.1.commander: Le cœur de la forteresse. Personne n’y a jamais mis les pieds.
+planet.41.start.2.commander: Vous êtes en forme ? Vous avez bien dormi ? Je tiens à ce que ce soit équitable.
+planet.41.start.3.ring: C’est à toi qu’il parle. Je pense que tu es à la hauteur.
+planet.41.start.4.ring: Un haut bastion arrête tous les rangs tant qu’il a de l’énergie. Panneaux et terrain en donnent. Prends les deux.
+planet.41.win.1.commander: Vous y êtes. En cent ans, c’est mon plus beau jour.
+planet.41.win.2.commander: J’ai quelques questions. Voici la page un sur quatre-vingt-dix.
+planet.41.win.3.hood: Cours.
+planet.41.win.4.ring: Une seule question. Posez-la à la personne qui a pris vos murs.
+planet.41.win.5.commander: Quel mur avez-vous préféré ?
+planet.41.win.6.hood: Jamais un mot. C’est normal.
+planet.41.win.7.commander: Sans voix. Notez ça.

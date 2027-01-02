@@ -155,6 +155,7 @@ anew.then: 一切都會回到第一次打開時的樣子。無法復原。
 anew.sure: 確定嗎？
 language.name: 繁體中文
 language.system: 系統語言
+language.no-net: 沒有連線。語言不變。
 
 # The plate above the keys.
 name.unit: 小隊

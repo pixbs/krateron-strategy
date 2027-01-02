@@ -159,6 +159,7 @@ anew.then: Tudo volta a ser como na primeira vez. Não dá para desfazer.
 anew.sure: Tem certeza?
 language.name: Português
 language.system: Idioma do sistema
+language.no-net: Sem rede. O idioma não muda.
 
 name.unit: Unidade
 name.rank: Patente {rank}

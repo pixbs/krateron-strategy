@@ -1,0 +1,50 @@
+# Decided for this language:
+#   Ring       Cincin                       Hood       Tudung, he, as in "Si Tudung Merah"
+#   Machine    Mesin: "ia"                  Officer    Petugas, the same at both counters
+#   Lady       Nyonya                       Commander  Komandan
+#   Galaxies   the everyday names of the rocks: Tuf, Obsidian, Galena, Ambar, Batu api, Granit
+#   rank       pangkat: "naik pangkat"      leader     pemimpin
+#   the owners who left the machines: penghuni
+#
+# Home
+galaxy.tuff: Tuf
+
+planet.31: Langkah pertama
+planet.31.card: Separuh kaummu pergi.|Rebut lagi planet pertama.
+planet.31.start.1.ring: Bagus, kamu sudah bangun. Aku Cincin. Kubantu kamu memimpin kaum kita.
+planet.31.start.2.ring: Separuh dari mereka sekarang ikut pemimpin lain. Cari cahaya biru.
+planet.31.start.3.ring: Ini unitmu. Ketuk unit itu. Ia bisa pergi ke semua petak yang terang.
+planet.31.claim.1.ring: Lahan itu sekarang milikmu. Tiap unit jalan sekali per giliran.
+planet.31.claim.2.ring: Geser planetnya untuk memutarnya. Di sisi sana juga ada lahan.
+planet.31.ore.1.ring: Markas ini milikmu. Tiap giliran kamu dapat 1 bijih, untuk membeli unit.
+planet.31.rival.1.ring: Biru juga merebut lahan. Kuasai 9 dari 14 petak sebelum mereka.
+planet.31.warn.1.ring: Lahan mereka hampir cukup. Rebut sebagian, sekarang.
+planet.31.win.1.ring: Planet pertama kembali. Sekarang kamu bisa mempelajari Pangkat 2.
+planet.31.win.2.ring: Tinggal dua. Sekarang mereka tahu kita datang.
+
+planet.32: Gerbang tertutup
+planet.32.card: Bor mereka menutup gerbang.|Di bawah es, panel tertidur.
+planet.32.start.1.ring: Bor mereka menutup jalan keluarmu. Unit pangkat 1 tak bisa merebutnya. Pangkat 2 bisa.
+planet.32.start.2.ring: Bayar bijih untuk Pangkat 2, lalu naikkan pangkat satu unit. Hanya di planet ini.
+planet.32.start.3.ring: Unit makan energi, lahan memberinya. Kalau dua unitmu naik pangkat, cahaya salah satunya padam.
+planet.32.skill.1.ring: Bijihmu cukup untuk satu keahlian. Buka lewat tombol Keahlian.
+planet.32.energy.1.ring: Lihat tanda petirnya. Giliran depan energinya habis, dan satu unit padam.
+planet.32.dark.1.ring: Cahaya itu sudah padam. Kurangi unit, atau tambah lahan.
+planet.32.count.1.ring turns=1: {who} menang giliran depan. Rebut lahan lebih cepat daripada mereka merebutnya kembali.
+planet.32.count.1.ring: {turns} giliran lagi {who} menang. Rebut lahan lebih cepat daripada mereka merebutnya kembali.
+planet.32.hold.1.ring: Lahannya sudah cukup. Sekarang pertahankan sampai kamu bisa menang.
+planet.32.hold.2.ring: Bertahan {turns} giliran lagi, lalu kamu menang.
+planet.32.founds.1.ring: Markas itu tak dibangun siapa pun. Lahan tanpa markas mendirikannya sendiri. Lahanmu juga.
+planet.32.win.1.ring: Ada panel tidur di bawah es ini. Satu memberi makan dua unit. Bawa saja.
+planet.32.win.2.ring: Ada unit mereka yang pindah ke kita. Mereka sudah lelah hidup begini.
+
+planet.33: Pemimpin lain
+planet.33.card: Markas pemimpin mereka di sini.|Rebut, atau markasmu hilang.
+planet.33.start.1.ring: Ini markas besar mereka. Unit pangkat 2 bisa masuk markas. Punya mereka juga.
+planet.33.start.2.ring: Pelajari lagi di sini, naikkan satu unit, dan rebut markas mereka duluan.
+planet.33.start.3.ring: Bormu: 3 energi jadi 2 bijih. Kamu punya Panel: satu untuk dua unit.
+planet.33.base.1.ring: Markasmu jatuh. Yang baru sudah berdiri, tapi lebih miskin. Jaga baik-baik.
+planet.33.poor.1.ring: Energimu banyak, bijihmu sedikit. Satu bor mengubah 3 energi jadi 2 bijih.
+planet.33.win.1.ring: Kaum basal bersatu lagi. Bornya sekarang milikmu.
+planet.33.win.2.ring: Pemimpin mereka minta pekerjaan. Kubilang: hitung karang saja sana.
+planet.33.win.3.ring: Ada pesan. Dari yang namanya Tudung. Katanya mendesak, dan sedih sekali.

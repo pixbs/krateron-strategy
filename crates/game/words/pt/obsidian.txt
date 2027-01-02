@@ -1,0 +1,52 @@
+# Stealth keep. You fight Hood's own troop, but nobody says so before the last win.
+galaxy.obsidian: Obsidiana
+galaxy.obsidian.loss.1.hood: Foi só um treino, né?
+
+planet.47: Encontro
+planet.47.card: Um lago e dois caminhos.|Uma base, um rival.
+planet.47.start.1.hood: Psiu. Aqui. Não, não olha para mim. Disfarça.
+planet.47.start.2.ring: Todo mundo está vendo você, Capuz. Só você está cochichando.
+planet.47.start.3.hood: Preciso de alguém que saiba lutar. Você sabe? Luta contra a minha tropa, só um pouquinho.
+planet.47.start.4.ring: Dois caminhos dão a volta no lago. Ataque por um e vigie o outro.
+planet.47.rival.1.hood: Cuidado. Essas são as minhas melhores unidades.
+planet.47.win.1.hood: Você sabe mesmo. A vaga é sua.
+planet.47.win.2.hood: Ladrões roubaram a minha base. A minha linda base. Nunca mais dormi.
+planet.47.win.3.ring: E quando foi isso?
+planet.47.win.4.hood: Hoje de manhã.
+
+planet.34: Mirante
+planet.34.card: Do meio se veem todos os caminhos.|E no meio está o Azul.
+planet.34.start.1.hood: Deste planeta, os ladrões vigiam o caminho até a minha base.
+planet.34.start.2.ring: Ele tem razão. Sem este planeta, ficam cegos. A jogada é sua.
+planet.34.start.3.ring: Todos os caminhos se cruzam no meio. A patente 2 expulsa as unidades do Azul.
+planet.34.claim.1.hood: Não é a sua primeira vez, pelo visto.
+planet.34.win.1.ring: Muito bem. Deste lado, o caminho até a base dele está livre.
+planet.34.win.2.hood: Me lembra de nunca roubar nada de você.
+
+planet.48: Planeta sossegado
+planet.48.card: Aqui se vence com energia: 13|por turno, antes que o Azul domine.
+planet.48.start.1.hood: Este planeta também era meu. O meu sossego. Eu vinha aqui pensar.
+planet.48.start.2.ring: E tomaram este também?
+planet.48.start.3.hood: Primeiro a minha base, depois o meu sossego. Traz de volta, por favor.
+planet.48.start.4.ring: Vença com 13 de energia por turno. Agulhas crescem em terra vazia, mas nunca em painéis.
+planet.48.claim.1.hood: Mais baixo. É o planeta sossegado.
+planet.48.win.1.hood: Escuta. Que sossego.
+planet.48.win.2.hood: Eu tinha esquecido como isso é chato.
+planet.48.win.3.ring: Você está um passo mais perto da base dele.
+
+planet.49: Base roubada
+planet.49.card: Retome a base dele. A torre|protege a base, não a porta.
+planet.49.start.1.hood: Lá está ela. A minha base. Viu como está tristinha?
+planet.49.start.2.ring: Está bem guardada. Vá com calma, e tome primeiro a terra em volta.
+planet.49.start.3.ring: Uma torre barra patentes 1 e 2 na própria casa e ao lado. A porta e a base estão abertas.
+planet.49.falls.1.hood: A porta. Cuidado com a porta, por favor.
+planet.49.win.1.ring: Você conseguiu. Vou olhar os registros. Talvez digam quem são os ladrões.
+planet.49.win.2.ring: Estranho. Esta base só teve um dono, do primeiro dia até hoje.
+planet.49.win.3.ring: Capuz. Ninguém roubou a base. Você nos mandou contra a sua própria tropa.
+planet.49.win.4.hood: Roubada é uma palavra forte. Digamos que eu olhei para o outro lado um instante.
+planet.49.win.5.ring: Não diga isso a mim. Diga a quem lutou por você.
+planet.49.win.6.hood: Tem razão. Desculpe. Ninguém visita uma base. Uma base roubada, sim.
+planet.49.win.7.hood: E você se saiu tão bem. Me leva junto?
+planet.49.win.8.ring: Isso não sou eu que decido. Quem nos guia é você.
+planet.49.win.9.hood: Você não diz nada.
+planet.49.win.10.hood: Então não é um não. Vou buscar a minha capa.

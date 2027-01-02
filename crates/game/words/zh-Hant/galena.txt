@@ -1,0 +1,44 @@
+galaxy.galena: 方鉛礦
+galaxy.galena.begin.1.ring: 這裡以前有主人。後來他們走了，沒有人告訴機器。
+galaxy.galena.begin.2.hood: 沒人在家？我不喜歡。這也太整齊了。
+galaxy.galena.begin.3.ring: 它們佔的地一天比一天多。總要有人去關掉它們。
+galaxy.galena.loss.1.machine: 謝謝光臨。位置已保留。
+
+planet.38: 田地
+planet.38.card: 機器種了又種，|田地一天比一天大。
+planet.38.start.1.machine: 播種。澆水。收成。倉庫已滿。丟棄。播種。
+planet.38.start.2.hood: 哈囉？
+planet.38.start.3.machine: 12號田偵測到不明物體。判定：雜草。清除雜草。
+planet.38.start.4.ring: 它認不出你，兜帽。它做完一步做下一步，做完了又從頭來。
+planet.38.start.5.ring: 它每清掉一片石林，就賺2塊礦石。要搶在它前面清掉。
+planet.38.claim.1.machine: 播種。澆水。偵測到雜草。偵測到大量雜草。
+planet.38.win.1.machine: 田地遺失。前往田地。田地遺失。前往田地。
+planet.38.win.2.ring: 它會一直這樣說，直到有人叫它停。
+planet.38.win.3.hood: 它說我是雜草。
+
+planet.39: 維修廠
+planet.39.card: 沒東西可修，它就自己弄壞。|每回合賺12塊礦石就贏。
+planet.39.start.1.machine: 偵測到故障零件。維修。查無故障零件。破壞零件。
+planet.39.start.2.hood: 剛剛那個，是它自己弄壞的吧？
+planet.39.start.3.ring: 它一定要修東西，所以得有東西壞掉。這麼多年來，它都這樣。
+planet.39.start.4.ring: 這裡比的是礦石，每回合12塊。每台鑽機吃3點能量，所以先佔地。
+planet.39.claim.1.machine: 偵測到故障零件。偵測到故障零件。偵測到故障零件。
+planet.39.win.1.machine: 查無零件。搜尋。查無零件。搜尋。
+planet.39.win.2.hood: 我的斗篷破了一個洞。
+planet.39.win.3.machine: 偵測到故障零件。
+
+planet.50: 主樓
+planet.50.card: 命令都從這裡發出。|拿下它，機器就會聽話。
+planet.50.start.1.machine: 詢問主人：夠了嗎？無人回應。繼續。
+planet.50.start.2.ring: 原來是這樣。有人叫它們一直做，做到有人喊停。
+planet.50.start.3.hood: 停！
+planet.50.start.4.machine: 聲音並非來自主樓。繼續。
+planet.50.start.5.ring: 誰佔住主樓，它就只聽誰的。所以得由你來佔。
+planet.50.start.6.ring: 光能板養著它的鑽機。拿下光能板，鑽機就停了。
+planet.50.claim.1.machine: 門口偵測到不明物體。是主人嗎？無人回應。繼續。
+planet.50.win.1.machine: 詢問主人：夠了嗎？
+planet.50.win.2.ring: 主樓是你的了。它在問你。
+planet.50.win.3.machine: 收到回應。夠了。
+planet.50.win.4.machine: 田地，關閉。維修廠，關閉。燈，關閉。
+planet.50.win.5.machine: 保留一盞燈。原因：可能有人回家。
+planet.50.win.6.hood: 我的面罩進沙子了。不要看我。

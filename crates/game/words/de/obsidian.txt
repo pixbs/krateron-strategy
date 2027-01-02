@@ -1,0 +1,52 @@
+# Stealth keep
+galaxy.obsidian: Obsidian
+galaxy.obsidian.loss.1.hood: Das war nur zum Üben, ja?
+
+planet.47: Das Treffen
+planet.47.card: Ein See, zwei Wege drum herum.|Eine Basis, ein Gegner.
+planet.47.start.1.hood: Pst. Hier drüben. Nein, sieh mich nicht an. Tu ganz normal.
+planet.47.start.2.ring: Dich sehen alle, Kapuze. Du bist der Einzige, der flüstert.
+planet.47.start.3.hood: Ich brauche jemanden, der gut ist. Bist du gut? Kämpf gegen meine Truppe. Nur ein bisschen.
+planet.47.start.4.ring: Um den See führen zwei Wege. Greif auf dem einen an und bewache den anderen.
+planet.47.rival.1.hood: Vorsicht. Das sind meine besten Einheiten.
+planet.47.win.1.hood: Du bist gut. Du bist eingestellt.
+planet.47.win.2.hood: Diebe haben meine Basis gestohlen. Meine schöne Basis. Seitdem schlafe ich nicht mehr.
+planet.47.win.3.ring: Wann war das?
+planet.47.win.4.hood: Heute Morgen.
+
+planet.34: Der Ausguck
+planet.34.card: Wer die Mitte hat, sieht jeden|Weg. Noch hat sie Blau.
+planet.34.start.1.hood: Von diesem Planeten aus beobachten die Diebe den Weg zu meiner Basis.
+planet.34.start.2.ring: Er hat recht. Ohne diesen Planeten sind sie blind. Du bist am Zug.
+planet.34.start.3.ring: Alle Wege treffen sich in der Mitte. Rang 2 vertreibt dort die Einheiten von Blau.
+planet.34.claim.1.hood: Du machst das nicht zum ersten Mal, wie ich sehe.
+planet.34.win.1.ring: Gut gemacht. Auf dieser Seite ist der Weg zu seiner Basis frei.
+planet.34.win.2.hood: Erinnere mich daran, dich nie zu bestehlen.
+
+planet.48: Der stille Planet
+planet.48.card: Hier zählt Energie: 13 pro Zug,|bevor Blau das Land hat.
+planet.48.start.1.hood: Dieser Planet war auch meiner. Mein stiller. Hierher kam ich zum Nachdenken.
+planet.48.start.2.ring: Und den haben sie auch genommen?
+planet.48.start.3.hood: Erst meine Basis, dann meine Ruhe. Bitte hol sie mir zurück.
+planet.48.start.4.ring: Gewinne mit 13 Energie pro Zug. Felsnadeln wachsen auf leerem Land, aber nie auf Solarzellen.
+planet.48.claim.1.hood: Nicht so laut. Das ist der stille Planet.
+planet.48.win.1.hood: Hör mal. Alles wieder still.
+planet.48.win.2.hood: Ich hatte vergessen, wie langweilig das ist.
+planet.48.win.3.ring: Du bist seiner Basis einen Schritt näher.
+
+planet.49: Die gestohlene Basis
+planet.49.card: Hol seine Basis zurück. Ein Turm|bewacht sie, aber nicht die Tür.
+planet.49.start.1.hood: Da ist sie. Meine Basis. Siehst du, wie traurig sie aussieht?
+planet.49.start.2.ring: Sie ist gut bewacht. Lass dir Zeit, und nimm zuerst das Land ringsum.
+planet.49.start.3.ring: Ein Turm hält Rang 1 und 2 auf, auf seinem Feld und daneben. Die Tür und die Basis liegen offen.
+planet.49.falls.1.hood: Die Tür. Bitte pass auf die Tür auf.
+planet.49.win.1.ring: Geschafft. Ich sehe die Akten durch. Vielleicht erfahren wir, wer die Diebe sind.
+planet.49.win.2.ring: Seltsam. Diese Basis hatte nur einen Besitzer, vom ersten Tag bis heute.
+planet.49.win.3.ring: Kapuze. Niemand hat sie gestohlen. Du hast uns gegen deine eigene Truppe geschickt.
+planet.49.win.4.hood: Gestohlen ist ein großes Wort. Sagen wir: Ich habe kurz weggesehen.
+planet.49.win.5.ring: Sag das nicht mir. Für dich gekämpft hat jemand anders.
+planet.49.win.6.hood: Du hast recht. Es tut mir leid. Eine Basis besucht niemand. Eine gestohlene bekommt Besuch.
+planet.49.win.7.hood: Und du warst so gut darin. Nimmst du mich mit?
+planet.49.win.8.ring: Das entscheide nicht ich. Du führst uns.
+planet.49.win.9.hood: Du sagst nichts.
+planet.49.win.10.hood: Also kein Nein. Ich hole meinen Umhang.

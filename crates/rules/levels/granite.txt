@@ -3,6 +3,7 @@
 # 41: three high towers eat 9 energy a turn. Without the panels the base and all 7 empty tiles give 8. Each tile of
 # Red's that Blue takes is 1 more, and what he has saved lasts too: who wants them out takes panels and land.
 checked
+star sun 21
 say begin commander calm
 say begin commander low
 say begin commander worried
@@ -78,6 +79,7 @@ hard rival blue greedy hostility 60
 hard par 14
 
 level 41
+after 40 44
 gives high
 coins 1
 par 16
