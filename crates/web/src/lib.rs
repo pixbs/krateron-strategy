@@ -110,6 +110,7 @@ thread_local! {
 /// SKETCH: one of the five screens, as it was left or from its start.
 #[unsafe(no_mangle)]
 pub extern "C" fn sketch(which: usize, anew: bool) {
+    Game::switch(2, which == 0);
     let before = SHELL.take();
     LEFT.with_borrow_mut(|left| {
         left[HERE.replace(which)] = before;

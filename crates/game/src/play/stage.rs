@@ -118,10 +118,12 @@ struct Mark {
     way: [f64; 2],
 }
 
-/// From the middle of a mark to a corner, how far outside of the air it lies, and at least from the edge of the picture.
-const LARGE: f64 = 8.;
+/// From the middle of a mark to its point, back to its flat side, and half of how wide that is: longer than wide, else
+/// nobody sees which corner points. How far outside of the air it lies, and at least from the edge of the picture.
+const LONG: [f64; 3] = [11., 7., 7.5];
+const LARGE: f64 = 9.;
 const OUTSIDE: f64 = 7.;
-const INSIDE: f64 = 10.;
+const INSIDE: f64 = 11.;
 /// Degrees the picture is turned at which the mark of the own base is there though one sees the base.
 const LEANS: f64 = 25.;
 
@@ -174,6 +176,7 @@ pub(crate) struct Stage {
     part: f64,
     /// A match opens near the own base.
     at_home: bool,
+    in_match: bool,
     /// Where the way to how it opens begins, and how much of it is done.
     start: Option<(View, f64)>,
     /// The tiles of the planet with a base, and whose they are.
@@ -196,6 +199,7 @@ impl Stage {
     pub fn played(state: &State, scenery: Scenery) -> Self {
         let mut new = Self::of(state, scenery);
         new.at_home = NEAR.load(Relaxed);
+        new.in_match = true;
         new
     }
 
@@ -257,6 +261,7 @@ impl Stage {
             rolls: false,
             part: 0.,
             at_home: false,
+            in_match: false,
             start: None,
             bases: Vec::new(),
             marks: RefCell::default(),
@@ -418,7 +423,7 @@ impl Stage {
         let free = (frame.below - frame.above) / 2.;
         let middle = [frame.width as f64 / 2. + f64::from(x), frame.height as f64 / 2. - free + f64::from(y)];
         let radius = radius - bar::FAR + OUTSIDE;
-        let low = (f64::from(y) + frame.height as f64 - frame.below + 14.).min(picture.height as f64 - INSIDE);
+        let low = (f64::from(y) + frame.height as f64 - frame.below + if self.in_match { -8. } else { 14. }).min(picture.height as f64 - INSIDE);
         let edges = [
             [INSIDE, picture.width as f64 - INSIDE],
             [(f64::from(y) + frame.above - 14.).max(INSIDE), low],
@@ -468,12 +473,13 @@ impl Stage {
         let marks = self.find_marks(picture);
         for Mark { side, spot, way: [right, down], .. } in &marks {
             let [x, y] = spot.map(|v| v.round() as i32);
-            let half = LARGE.ceil() as i32 + 1;
-            // Its three corners lie equally far from the middle.
+            let [point, back, wide] = LONG;
+            let half = point as i32 + 1;
             let inside = |u: f64, v: f64| {
                 let (along, across) = (u * right + v * down, v * right - u * down);
-                let low = LARGE / 2.;
-                -along <= low && along / 2. + across.abs() * 0.866 <= low
+                // A notch in the flat side makes an arrow of it.
+                let notch = (1. - across.abs() / wide) * 3.;
+                along >= notch - back && across.abs() * (point + back) <= wide * (point - along)
             };
             let place = [x - half, y - half, 2 * half, 2 * half];
             shape::trace(picture, place, inside, [Tone::side(*side), Tone::Night]);
@@ -481,7 +487,7 @@ impl Stage {
             for (i, k) in (0..2 * half).flat_map(|i| (0..2 * half).map(move |k| (i, k))) {
                 let [u, v] = [i, k].map(|at| f64::from(at - half) + 0.5);
                 let along = u * right + v * down;
-                let is_cut = (0..*side).any(|cut| (along - (f64::from(cut) - (cuts - 1.) / 2.) * 3. + 0.3).abs() < 0.5);
+                let is_cut = (0..*side).any(|cut| (along - (f64::from(cut) - cuts / 2.) * 3. + 0.3).abs() < 0.5);
                 if is_cut && inside(u, v) {
                     picture.set(place[0] + i, place[1] + k, Tone::Night);
                 }

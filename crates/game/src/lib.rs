@@ -228,15 +228,16 @@ impl Game {
         Some(Self { is_scene: true, ..Self::at(Shared::new(None), scenes::open(name)?, true) })
     }
 
-    /// SKETCH: 0 a free ball, 1 the camera follows a rival.
+    /// SKETCH: 0 a free ball, 1 the camera follows a rival, 2 a match opens near.
     pub fn switch(which: usize, on: bool) {
-        let all = [&planet::turn::FREE, &planet::turn::FOLLOW];
+        let all = [&planet::turn::FREE, &planet::turn::FOLLOW, &planet::turn::NEAR];
         all[which].store(on, std::sync::atomic::Ordering::Relaxed);
     }
 
     /// SKETCH: the five screens with a planet.
     pub fn sketch(which: usize) -> Option<Self> {
-        planet::turn::NEAR.store(true, std::sync::atomic::Ordering::Relaxed);
+        planet::turn::QUIET.store(true, std::sync::atomic::Ordering::Relaxed);
+        Self::switch(2, which == 0);
         match which {
             0 => Some(Self::level(&free::sketch_level(), false)),
             _ => Self::scene(["sketch-map", "week", "sketch-free", "sketch-win"].get(which - 1)?),

@@ -57,6 +57,7 @@ fn main() -> ExitCode {
             "towers_on_free_planets",
         ]),
         ["look", scene, ref rest @ ..] => look(scene, rest),
+        ["sketch", which, size, way, ref rest @ ..] => sketch(which, size, way, rest),
         ["words"] => {
             languages().for_each(|language| println!("{language}: {}", state(&game::prove(language))));
             Ok(())
@@ -183,6 +184,56 @@ fn look(scene: &str, rest: &[&str]) -> Outcome {
         let file = folder.join(format!("{scene}-{ending}.png"));
         fs::write(&file, bytes).map_err(|why| why.to_string())?;
         println!(".look/{scene}-{ending}.png");
+    }
+    Ok(())
+}
+
+/// SKETCH: one of the five screens after some touches, `drag:50,50,20,80`, `tap:50,50`, `zoom:3`, `wait:2`, in hundredths
+/// of the screen; `shot` writes a picture.
+fn sketch(which: &str, size: &str, way: &str, rest: &[&str]) -> Outcome {
+    let screen = screen(size)?;
+    Game::switch(0, way == "b");
+    let mut game = Game::sketch(which.parse().map_err(|_| "no number")?).ok_or("no such screen")?;
+    game.input(Input::Screen(screen));
+    let wait = |game: &mut Game, seconds: f64| (0..(seconds * 60.) as usize).for_each(|_| drop(game.frame(1. / 60.)));
+    wait(&mut game, 1.);
+    let (w, h) = (screen.width as f32 / 100., screen.height as f32 / 100.);
+    let mut count = 0;
+    for word in rest {
+        let (what, numbers) = word.split_once(':').unwrap_or((word, ""));
+        let n: Vec<f32> = numbers.split(',').filter_map(|n| n.parse().ok()).collect();
+        match what {
+            "drag" => {
+                let at = |t: f32| ((n[0] + (n[2] - n[0]) * t) * w, (n[1] + (n[3] - n[1]) * t) * h);
+                let (x, y) = at(0.);
+                game.input(Input::Press { id: 1, x, y });
+                for i in 1..=30 {
+                    let (x, y) = at(i as f32 / 30.);
+                    game.input(Input::Move { id: 1, x, y });
+                    game.frame(1. / 60.);
+                }
+                wait(&mut game, 0.3);
+                let (x, y) = at(1.);
+                game.input(Input::Release { id: 1, x, y });
+            }
+            "tap" => {
+                let (x, y) = (n[0] * w, n[1] * h);
+                game.input(Input::Press { id: 1, x, y });
+                wait(&mut game, 0.1);
+                game.input(Input::Release { id: 1, x, y });
+            }
+            "zoom" => game.input(Input::Wheel { x: 50. * w, y: 45. * h, notches: n[0] }),
+            "wait" => wait(&mut game, n[0].into()),
+            "follow" => Game::switch(1, n[0] > 0.),
+            "way" => Game::switch(0, n[0] > 0.),
+            "screen" => wait(&mut game, 0.),
+            _ => {
+                count += 1;
+                let file = root().join(".look").join(format!("s{which}-{size}-{way}-{count}.png"));
+                fs::create_dir_all(root().join(".look")).map_err(|why| why.to_string())?;
+                fs::write(&file, png::write(game.picture(), 2)).map_err(|why| why.to_string())?;
+            }
+        }
     }
     Ok(())
 }

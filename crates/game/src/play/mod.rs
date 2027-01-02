@@ -1072,7 +1072,11 @@ impl Place for Play {
                 }
                 if taught.is_some() {
                     self.lessons.draw(picture, &zones, low);
-                } else if !self.covered() {
+                } else if !self.covered()
+                    && !(planet::turn::QUIET.load(std::sync::atomic::Ordering::Relaxed)
+                        && game.kept().is_empty()
+                        && self.hand.chosen.is_none())
+                {
                     self.line.draw(picture, |told| view.plate(&zones, told));
                 }
                 self.hud.draw_keys(picture, &view, &zones);

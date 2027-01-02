@@ -10,6 +10,8 @@ use crate::{Vec3, View};
 pub static FREE: AtomicBool = AtomicBool::new(false);
 /// The camera goes where a rival moves.
 pub static FOLLOW: AtomicBool = AtomicBool::new(true);
+/// No tips stand before the planet.
+pub static QUIET: AtomicBool = AtomicBool::new(false);
 /// A match opens near the own base.
 pub static NEAR: AtomicBool = AtomicBool::new(false);
 

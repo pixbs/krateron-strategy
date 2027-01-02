@@ -295,6 +295,9 @@ impl Teach {
 
     /// Whether lessons come here: where somebody speaks, and in free play.
     pub fn has_lessons(shared: &Shared) -> bool {
+        if planet::turn::QUIET.load(std::sync::atomic::Ordering::Relaxed) {
+            return false;
+        }
         let level = shared.save.playing.as_ref().map(Match::level);
         level.is_some_and(|id| {
             id >= FREE || find(&shared.levels, id).is_some_and(|level| level.hard.is_some())
