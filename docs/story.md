@@ -10,21 +10,21 @@ For everybody who writes words, in any language. What each language decides firs
 - The game speaks in pictures of food and light: units eat, panels feed, a unit goes dark. They are meant.
 - All who speak are robots with a sound wave for a face: no eyes, no mouth, no breath. "The people" who left the machines are their owners of old.
 - The player has no name and no gender. The others notice the silence and joke about it.
-- Six short comedies. No war, no villain: each rival is a neighbour with a quirk. A galaxy is named after a kind of rock.
+- Six short comedies. No war, no villain: each rival is a neighbour with a quirk. A solar system is named after a kind of rock.
 - Short, warm, dry. Small words, whole sentences, no slang. English never shortens "do not". Figures differ by what they say, not by slang or broken grammar.
 
 ## Rules of the story
 
-- One story is one galaxy, one chapter is one planet, one planet is one match. The rules of a match stay.
+- One story is one solar system, one chapter is one planet, one planet is one match. The rules of a match stay.
 - The player leads basalt, is the main character and says nothing. Ring and Hood talk to the player, and the player decides.
 - What is said before a match gives a clear reason to take this planet.
 - No hint gives the end of a story away.
 - The machines of the saucer are half mindless and stuck in a loop.
 - No humans.
 
-## Galaxies
+## Solar systems
 
-| Galaxy | Entrance | Free, in any order | Final | Rival |
+| Solar system | Entrance | Free, in any order | Final | Rival |
 |---|---|---|---|---|
 | Home, fixed order | First steps | The closed gate | The other leader | the other half of basalt |
 | Stealth keep | The meeting | The lookout, The quiet planet | The stolen base | the troop of Hood |
@@ -35,7 +35,7 @@ For everybody who writes words, in any language. What each language decides firs
 
 - Home opens the stealth keep. That opens saucer, tether and white shell, in any order. Any two of these three open the desert fortress.
 - The entrance opens the two free planets, both of them open the final one.
-- Hood joins after The stolen base and speaks in all later galaxies.
+- Hood joins after The stolen base and speaks in all later solar systems.
 
 ### Lost things, the second galaxy
 
@@ -146,6 +146,6 @@ For a language with two forms.
 
 # The words
 
-What is said on each planet, by whom and how: `docs/systems`, a page for each galaxy, with what its planets are and how they are won. The game reads the words from `crates/game/words/en`, a file for each galaxy.
+What is said on each planet, by whom and how: `docs/systems`, a page for each solar system, with what its planets are and how they are won. The game reads the words from `crates/game/words/en`, a file for each galaxy.
 
-After a loss the rival says one line, then comes the advice of Ring. That line is the same on every planet of a galaxy.
+After a loss the rival says one line, then comes the advice of Ring. That line is the same on every planet of a solar system.

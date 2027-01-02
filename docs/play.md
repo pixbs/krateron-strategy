@@ -2,9 +2,9 @@
 
 Version 1.1 showed a planet from far away and said almost nothing. It was hard to see, and nobody told why one wins or loses. So the game comes near, and it speaks. Numbers marked "bot" were measured with the real rules.
 
-**The story in one breath.** Half of basalt follows another leader. The player leads the rest: wins the first planet back, makes basalt one people again, then goes on through five more galaxies, with Ring and later Hood beside them. One planet is one match.
+**The story in one breath.** Half of basalt follows another leader. The player leads the rest: wins the first planet back, makes basalt one people again, then goes on through five more solar systems, with Ring and later Hood beside them. One planet is one match.
 
-The campaign, six short stories, who says what and why a planet is fought for: [story.md](story.md). Each galaxy has a page: [systems](systems).
+The campaign, six short stories, who says what and why a planet is fought for: [story.md](story.md). Each solar system has a page: [systems](systems).
 
 ## The loop
 
@@ -104,13 +104,16 @@ Until 2026-12-27 a match was played at Near from 62° above the ground. The appr
 
 ## The map
 
-Six galaxies, 21 planets. Picture: [phone](interface/map-phone.png), [desktop](interface/map-desktop.png). The names of the galaxies are placeholders, their stories stand in `docs/systems`.
+Four galaxies, each has six solar systems, each of them three to five planets: 102 in all. So far Home is written, with 21. Pictures: [all galaxies](interface/clouds-phone.png), [Home](interface/map-galaxies-phone.png), [one sun](interface/map-phone.png). The stories stand in `docs/systems`.
 
-- One space, three distances: all galaxies, one sun, one planet. A tap goes nearer, one key goes out, each step is one flight. `docs/interface.md`, "Map".
-- From the title the next planet is near: two taps to its match. After a match the map shows its sun, and after a win that opens a galaxy that one.
+- One space, four distances: all galaxies, one galaxy, one sun, one planet. A tap goes nearer, the key at the left goes out, each step is one flight. `docs/interface.md`, "Map".
+- From the title the next planet is near: two taps to its match. After a match the map shows its sun, and after a win that opens a solar system that one.
+- **Home**, then Lost things, Swapped houses, Far out. A galaxy opens when 4 of the 6 solar systems of the one before are won, so nobody is stuck on one planet. Each has one that opens with it, four in any order, and a last one that opens after 3 of these 4. Home is older and opens as said below.
+- **The open sky** lies behind all galaxies. It opens when all planets are won.
 - **Tuff** first, one planet after the other. It opens Obsidian, and that opens Galena, Amber and Flint, in any order. Any two of these three open Granite.
-- A galaxy: an entrance, two planets in any order, a final one. Galena and Granite have no entrance. The final planet has a ring and the outermost orbit. Who has won it has won the galaxy.
+- A solar system of Home: an entrance, two planets in any order, a final one. Galena and Granite have no entrance. The final planet has a ring and the outermost orbit. Who has won it has won the solar system.
 - A closed planet says what must be won first.
+- **Four lights** at each planet, R-STAT-07: won, in good time, no unit lost, a second visit. Once it is won it says what the next one needs. Nothing opens by them.
 - A planet that gives something shows it before it is played, and that it was given after. The others show only their coins, once they are near.
 - A save from the map of eight systems keeps all that was found, open or earned.
 
@@ -128,13 +131,13 @@ Six galaxies, 21 planets. Picture: [phone](interface/map-phone.png), [desktop](i
 
 ## The planets
 
-Each galaxy has a page, `docs/systems/flint.md`, with all that belongs to its planets: what is new, how they are won, hard, every word. In its tables `has`: learnt by the rival at the start. "Turns": the `par` of the score, what a player needs who plays it really well. The bots measure it, hard has its own. `card` stands on the map. The checks below decide.
+Each solar system has a page, `docs/systems/flint.md`, with all that belongs to its planets: what is new, how they are won, hard, every word. In its tables `has`: learnt by the rival at the start. "Turns": the `par` of the score, what a player needs who plays it really well. The bots measure it, hard has its own. `card` stands on the map. The checks below decide.
 
 - Red starts with what the planet needs: ore for one skill and one unit at least. After Tuff Rank 2 is learnt at the start, so that the new idea is the next step.
 - All land is in reach on foot. Each map is the same seen from every base, and every base lies within 50° of the middle, so that the first picture shows them all. What differs is what a side starts with.
 - **Hard** opens for a planet when it is won. The same map, every rival one step sharper (random, short, greedy; a greedy one gets hostility +20), and one thing that is new.
 - Who has won a level of 1.1 has won the planet that took its place, `was`: 31 of 1, 32 of 2, 33 of 3, 34 of 4, 40 of 6, 35 of 9, 42 of 12, 43 of 13, 44 of 14, 45 of 17, 41 of 19, 38 of 20, 39 of 21, 36 of 22, 37 of 23. Such a win has its coin but no score, and its planet looks as it begins.
-- 46 is not on the map. It waits for a later galaxy in `krateron.txt`. Who has won it keeps its coins.
+- 46 is not on the map. It waits for a later solar system in `krateron.txt`. Who has won it keeps its coins.
 
 ## Who speaks
 
@@ -146,7 +149,7 @@ The ring is a ring of light on a stand, and its voice is the wave in it. Eight m
 - They speak at a moment, about what is on the screen just then. Each moment once, never twice in a row, never while something moves.
 - What was heard is kept. On a planet that was won he is silent at the start. A win of 1.1 does not count for that: who comes from there has not met what it teaches now, and the map puts the first such planet in hand.
 - The key Talks in the settings: once, as above and at first, or at every visit. Then each new match on a planet of the campaign tells what stands in its own file again, start, middle, win, on planets that are won too, played hard too. What it takes from another planet is said once. A galaxy begins again only on a planet that is open from its start. A match that is gone on with repeats nothing: the line `told` of the save. It holds from the next match on, Again is one too. The lessons below come once either way. Back to once: what was heard stays heard.
-- The key Talks anew: after one question everything counts as not heard, the talks of all planets, what the ring explains, the lessons, the end of each galaxy, on planets that are won too. Nothing else changes, the guide keeps its pages, and a match that runs goes on: its next moment speaks. Again tells from the first talk. The line `unheard` of the save.
+- The key Talks anew: after one question everything counts as not heard, the talks of all planets, what the ring explains, the lessons, the end of each solar system, on planets that are won too. Nothing else changes, the guide keeps its pages, and a match that runs goes on: its next moment speaks. Again tells from the first talk. The line `unheard` of the save.
 - What the player did unasked, a skill learnt, a unit bought, he does not explain any more.
 - A tap on what his last word speaks of ends it and chooses that thing.
 - A planet without words for a moment takes those of the first planet that has them. Not for `begin`, `rival`, `falls` and `holds`: they belong to their planet.
@@ -155,7 +158,7 @@ The ring is a ring of light on a stand, and its voice is the wave in it. Eight m
 
 | Moment, `say` | When |
 |---|---|
-| `begin` | before `start`, on the planet of a galaxy that is opened first, and never again. It stands at the top of the galaxy's file |
+| `begin` | before `start`, on the planet of a solar system that is opened first, and never again. It stands at the top of the galaxy's file |
 | `start` | the flight down has ended. Up to three talks one after the other |
 | `claim` | the first tile was taken. Said once on each planet that has words of its own for it |
 | `ore` | the base can pay for something for the first time |
@@ -438,7 +441,7 @@ One planet for everybody, from Sunday to Sunday, 07:00 UTC. Then the weekly lead
 - **One try a day**, a day begins at 07:00 UTC too. The same commands bring the same end, so without a limit the list would go to whoever repeats most.
 - The number is shown nowhere, and what the rivals do and where spires grow is not as in free play: else one could practise there.
 - A try begins with its match and ends with it. It has a place of its own beside the other match, neither costs the other. No Again, no Easier, no Hard.
-- **It calls.** The first way to the map after The stolen base shows all galaxies, once. There its name is brighter as long as a try is ready.
+- **It calls.** The first way to the map after The stolen base shows Home with its suns, once. There its name is brighter as long as a try is ready.
 - An open try goes first, and it takes nothing from today's: that one waits. Given up, it is lost. With its week it ends by itself.
 - Its score: `docs/rules.md`, R-STAT-06. A try that ends after its week does not count.
 - **In the save**: `days 20884 20885`, the days on which a try began, only these are closed. `week 2983 114`, the best of each week, 0 if all its tries were lost. The match that has the screen stands under `match`, the one that waits beside it under `left`. The level of a try is 9000000 and the number of its week.

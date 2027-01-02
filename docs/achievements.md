@@ -53,7 +53,7 @@ cargo x pictures
 5. Google: the Play Games project is published, two hours before the app at least.
 6. The app.
 
-## A new galaxy
+## A new solar system
 
 1. A line in `achievements.txt`, where players shall see it, and what brings it in the game.
 2. Its name and its text in all fifteen files of `scripts/stores/words`: 30 and 80 letters at most, no comma, no quote. No name twice.
@@ -61,7 +61,7 @@ cargo x pictures
 4. 200 more for each new planet in the limit of `score`, in `games.mjs`. It is sent before the version ships: Apple deletes a score above the limit. At Google it is typed in.
 5. `apple --send`, then the review. `google <id>`, then the import. At Google the numbers of the list behind it are moved by hand.
 
-No achievement says "all planets": the next galaxy would move the goal.
+No achievement says "all planets": the next solar system would move the goal.
 
 **Points**: 650 of 1,000 are given, 350 are left (1.5.0). Apple allows 100 for one and 100 achievements, Google wants steps of 5.
 
