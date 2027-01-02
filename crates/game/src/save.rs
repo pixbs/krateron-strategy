@@ -233,7 +233,10 @@ impl Save {
                 // A device that is behind hands on each of these lines it was sent.
                 ("swift", _) => save.swift.extend(value.split(' ').filter_map(|id| id.parse::<u32>().ok())),
                 ("intact", _) => save.intact.extend(value.split(' ').filter_map(|id| id.parse::<u32>().ok())),
-                ("sky", _) => save.sky = value.parse().ok().filter(|done| *done < 1_000).unwrap_or(0),
+                ("sky", _) => {
+                    let done = value.parse().ok().filter(|done| *done < 1_000);
+                    save.sky = done.unwrap_or(0).max(save.sky);
+                }
                 ("table", _) => table = value,
                 ("found", _) => found = Some(value),
                 ("heard", _) => save.heard = value.split_whitespace().map(String::from).collect(),
@@ -271,6 +274,8 @@ impl Save {
         save.home.colours = mixed.filter(|one| save.has_colours(*one)).unwrap_or(save.home.colours);
         let words = || found.iter().flat_map(|words| words.split_whitespace());
         save.parts = GIFTS.into_iter().filter(|part| words().any(|word| word == *part)).collect();
+        // Before 2.0 that was the last planet of the first galaxy. Who has won the last one has it by that.
+        save.parts.remove("end");
         let is_known =
             |word: &&str| GIFTS.contains(word) || word.parse::<Skill>().is_ok() || *word == "guard";
         save.later.found = words().filter(|word| !is_known(word)).map(String::from).collect();
@@ -1011,6 +1016,21 @@ mod tests {
         level.first.winner = Some(PLAYER);
         save.playing = Some(Match::with(&level, Terms::default()));
         save.win(&level).unwrap()
+    }
+
+    /// There it was the last planet of Home, and who has won that one has it in the save.
+    #[test]
+    fn the_end_of_1_5_does_not_take_the_end_away() {
+        let last = planets().iter().find(|planet| planet.gives.as_deref() == Some("end")).unwrap();
+        let others = planets().iter().filter(|planet| planet.id != last.id);
+        let won: String = others.map(|planet| format!("best {} 90\n", planet.id)).collect();
+        let mut save = Save::read(&format!("map 2\nfound rank2 free end\n{won}"), &[]);
+        assert!(save.given().contains(&"free") && !save.given().contains(&"end"));
+        let mut level = last.clone();
+        level.first.winner = Some(PLAYER);
+        save.playing = Some(Match::with(&level, Terms::default()));
+        assert_eq!(save.win(last).unwrap().gives, Some("end"));
+        assert!(Save::read(&save.to_string(), &[]).given().contains(&"end"));
     }
 
     #[test]
