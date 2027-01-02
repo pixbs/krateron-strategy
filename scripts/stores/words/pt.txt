@@ -18,14 +18,54 @@ flint.name: Boa vizinhança
 flint.text: Vença Sílex
 granite.name: Muralhas testadas
 granite.text: Vença Granito
+jet.name: Luz de cabeceira
+jet.text: Vença Azeviche
+slate.name: Quem avisa amigo é
+slate.text: Vença Ardósia
+mica.name: Perdido não está
+mica.text: Vença Mica
+pyrite.name: Clientes satisfeitos
+pyrite.text: Vença Pirita
+pumice.name: Na rota certa
+pumice.text: Vença Pomes
+onyx.name: Quase certeza
+onyx.text: Vença Ônix
+salt.name: Só mais um pouquinho
+salt.text: Vença Sal
+chalk.name: Uma a mais
+chalk.text: Vença Giz
+opal.name: Sem comentários
+opal.text: Vença Opala
+jasper.name: Não tenho do que reclamar
+jasper.text: Vença Jaspe
+gneiss.name: Tudo nos conformes
+gneiss.text: Vença Gnaisse
+quartz.name: Bom dia de novo
+quartz.text: Vença Quartzo
+marble.name: Página dois de noventa
+marble.text: Vença Mármore
+clay.name: Não tem perigo
+clay.text: Vença Argila
+agate.name: Nem um pio
+agate.text: Vença Ágata
+coral.name: Aguarde na linha
+coral.text: Vença Coral
+garnet.name: O verdadeiro
+garnet.text: Vença Granada
+krateron.name: Prometido a todo mundo
+krateron.text: Vença Krateron
 planets21.name: Vinte e um
 planets21.text: Vença 21 planetas
+planets50.name: Cinquenta
+planets50.text: Vença 50 planetas
+planets75.name: Setenta e cinco
+planets75.text: Vença 75 planetas
 hard1.name: Mais uma vez
-hard1.text: Vença um planeta no difícil
+hard1.text: Vença um planeta na segunda visita
 hard10.name: Mais puxado
-hard10.text: Vença 10 planetas no difícil
+hard10.text: Vença 10 planetas na segunda visita
 hard21.name: Puxadíssimo
-hard21.text: Vença 21 planetas no difícil
+hard21.text: Vença 21 planetas na segunda visita
 full1.name: Nada a acrescentar
 full1.text: Faça 100 pontos em um planeta
 full10.name: Direto ao ponto
@@ -50,6 +90,12 @@ learn5.name: Pega tudo no ar
 learn5.text: Aprenda 5 técnicas em uma partida
 spires50.name: Conte as agulhas
 spires50.text: Limpe 50 agulhas
+hold.name: Firme e forte
+hold.text: Vença um planeta aguentando até o fim
+fog.name: Saindo das nuvens
+fog.text: Vença um planeta com névoa
+favour.name: Quanta gentileza
+favour.text: Faça um favor a alguém
 free1.name: Terra nova
 free1.text: Vença um planeta no jogo livre
 free10.name: Longe de casa
@@ -64,7 +110,7 @@ week5.name: Já é de casa
 week5.text: Vença o planeta semanal em 5 semanas diferentes
 
 board.score.name: Pontos
-board.score.text: Os melhores pontos de todos os planetas, normal e difícil, somados
+board.score.text: Os melhores pontos de todos os planetas, primeira e segunda visita, somados
 board.week.name: Planeta semanal
 board.week.text: Sua melhor tentativa da semana. Menos turnos e menos perdas valem mais pontos
 challenge.week.name: Planeta semanal

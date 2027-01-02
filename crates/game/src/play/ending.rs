@@ -20,6 +20,7 @@ use super::hud::Zones;
 use super::stage::{Room, Stage};
 use super::{line, lost, people, sheet, skills};
 use crate::ball;
+use crate::favours::{self, Favour};
 use crate::free::scenery;
 use crate::match_::{EASIER, Match, PLAYER, Scenery, Terms, begin, begin_with, called, find, played};
 use crate::place::{Frame, Go, Joined, Main, Place, Row, Shared, make_room, places};
@@ -185,6 +186,7 @@ pub(crate) fn gift(word: &str) -> Option<Gift> {
         "size6" => thing(Sheet::Tiles, "plain", word!("gift.size-6"), word!("gift-text.size-6")),
         "rivals3" => thing(Sheet::Tiles, "plain", word!("gift.rivals-3"), word!("gift-text.rivals-3")),
         "sharp3" => thing(Sheet::Units, "unit-3", word!("gift.sharp"), word!("gift-text.sharp")),
+        "fog" => thing(Sheet::Tiles, "plain", word!("gift.fog"), word!("gift-text.fog")),
         "hold" => thing(Sheet::Tiles, "base", word!("gift.hold"), word!("gift-text.hold")),
         "end" => thing(Sheet::Units, "unit-1", word!("gift.end"), word!("gift-text.end")),
         _ => None,
@@ -543,6 +545,29 @@ impl Ending {
 
     /// The end of the match that is played, None as long as nobody has won. A win is saved here.
     pub fn of(shared: &mut Shared) -> Option<Self> {
+        let mut new = Self::ended(shared)?;
+        let done = shared.save.tell_favours();
+        if !done.is_empty() {
+            new.pays(&done);
+            shared.output.save = Some(shared.save.to_string());
+        }
+        Some(new)
+    }
+
+    /// A row for the favours that the match has done, behind the coins of the planet.
+    fn pays(&mut self, done: &[&Favour]) {
+        let name = match done {
+            [one] => word!("end.favour", who = figure::name(one.who)),
+            more => word!("end.favours", favours = more.len()),
+        };
+        let number = format!("+{}", done.len());
+        let line = Line::Thing { sign: "coin-flat", name, number, words: String::new(), page: None };
+        let coins = |line: &Line| matches!(line, Line::Score(_) | Line::Thing { sign: "coin-flat", .. });
+        let at = self.lines.iter().rposition(coins).map_or(self.lines.len(), |at| at + 1);
+        self.lines.insert(at, line);
+    }
+
+    fn ended(shared: &mut Shared) -> Option<Self> {
         let game = shared.save.playing.as_ref()?;
         let (winner, hard) = (game.winner()?, game.is_hard());
         let level = find(&shared.levels, game.level())?.clone();
@@ -1363,6 +1388,13 @@ pub(crate) const SCENES: &[Scene] = &[
             )
         })
     }),
+    ("win-favour", || {
+        Shown::scene(|| {
+            let mut ending = detunata(false, 1, Some("tower"), Vec::new());
+            ending.pays(&[&favours::all()[1]]);
+            ending
+        })
+    }),
     ("win-again", || Shown::scene(|| detunata(false, 0, None, Vec::new()))),
     ("win-hard", || Shown::scene(|| detunata(true, 1, None, Vec::new()))),
     ("win-free", || {
@@ -1476,7 +1508,7 @@ mod tests {
         // The next planet is open from the first win on, and none was won that could be visited again.
         let items = |more| vec![Item::Map, more, Item::Next { level: 32, hard: false }];
         let more = Item::Hard { coin: true };
-        let all: u32 = planets().iter().map(|planet| planet.coins + 1).sum();
+        let all = planets().iter().map(|planet| planet.coins + 1).sum::<u32>() + favours::coins();
         let coin = |count: u32| format!("Coin {count} of {all}");
         assert_eq!(end(false), (vec![coin(1), "Rank 2 ".into()], items(more)));
         assert_eq!(end(false), (vec![], items(more)));

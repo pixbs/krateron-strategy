@@ -1,0 +1,80 @@
+# The telephone exchange and its wrong connections. «Pomyłka» is what one says after a wrong call, here and at the end of 124.
+# What Plug has said to the others stands in the present, «Odpowiadam, że»: the past would tell a man from a woman.
+galaxy.coral: Koral
+galaxy.coral.begin.1.ring: Jesteśmy bardzo daleko. Chciałbym zadzwonić do domu i powiedzieć, że wszystko w porządku.
+galaxy.coral.begin.2.plug: Centrala, słucham. Łączę wszystkich ze wszystkimi. Jaki numer? Chwileczkę. Łączę.
+galaxy.coral.loss.1.plug: Mówią: dziękujemy za wizytę. Odpowiadam, że spróbują Państwo jeszcze raz. Jest połączenie.
+
+planet.121: Posąg
+planet.121.card: Zamówili posąg.|To ty. Stój i ani drgnij.
+planet.121.start.1.plug: Jest połączenie. Mówią: nareszcie, proszę zejść. Posąg ma dwa tygodnie spóźnienia, a w ogrodzie pełno gości.
+planet.121.start.2.ring: Nie jesteśmy posągiem. To pomyłka.
+planet.121.start.3.plug: Pomyłek nie ma. Są tylko niewłaściwi ludzie. Mówią: proszę stanąć na środku i się nie ruszać.
+planet.121.start.4.ring: Dopóki trwa ta rozmowa, innej nie będzie. Więc stoimy. Utrzymaj bazę przez 10 tur, a oba tłumy niech się zetrą ze sobą.
+planet.121.midway.1.plug: Telefon do posągu. Dzwonią krytycy. Już idą. Odpowiadam, że nie mogą się Państwo doczekać.
+planet.121.midway.2.ring: Jeden z nich ma rangę 3 i bierze każdy oddział. Wpuść go, a potem zamknij za nim most. Co odcięte, to przepada.
+planet.121.win.1.plug: Mówią, że lepszego posągu nie mieli. Taki nieruchomy. Taki milczący.
+planet.121.win.2.hood: Na mnie nikt nie spojrzał.
+planet.121.win.3.plug: Pytają, ile kosztuje. Chwileczkę. Łączę z kimś, kto wie.
+planet.121.win.4.ring: Nie. Z domem. Proszę nas połączyć z domem.
+planet.121.again.1.plug: Mówią, że posąg wrócił. Cokół czekał pusty. Odpowiadam, że są Państwo zachwyceni.
+planet.121.hardstart.1.plug: Mówią, że wystawę przedłużono. Gości dwa razy więcej. Tym razem krytycy przychodzą pierwsi.
+planet.121.visit.1.plug: Cokół czeka na Państwa.|Nikt inny tak nie stoi.
+
+planet.122: Oględziny
+planet.122.card: Planeta na sprzedaż.|Kupujesz ty. 12 rudy na turę.
+planet.122.start.1.plug: Jest połączenie. Mówią: sprzedam, jeden właściciel, dawno wyjechał. Kupują Państwo. Na oględziny już się Państwo spóźnili.
+planet.122.start.2.hood: Kupujemy planetę?
+planet.122.start.3.plug: Mówią, że cena to 12 rudy na turę. I że jest drugi chętny. Zawsze jest.
+planet.122.start.4.ring: Będą nam pokazywać ziemię po kawałku. Stawiaj na niej świdry i panele, które je wyżywią. 12 rudy na turę.
+planet.122.midway.1.plug: Mówią: oto pole. Jest Państwa, do oglądania. Proszę nie zwracać uwagi na chwasty.
+planet.122.midway.2.hood: To pole to same chwasty.
+planet.122.midway2.1.plug: Mówią: warsztat dostaje drugi chętny. Główny budynek nie jest na sprzedaż. Pali się tam światło, bo może właściciel wróci.
+planet.122.win.1.plug: 12 rudy na turę. Mówią: sprzedane. Planeta jest Państwa. Proszę tu podpisać.
+planet.122.win.2.ring: Nie chcemy planety. Chcemy zadzwonić do domu.
+planet.122.win.3.plug: To nie trzeba było przychodzić na oględziny.
+planet.122.win.4.hood: Zatrzymamy ją?
+planet.122.again.1.plug: Mówią, że właściciele wrócili. Podobno coś przecieka. Odpowiadam, że rzucą Państwo okiem.
+planet.122.hardstart.1.plug: Mówią, że cena wzrosła. 15 na turę. I tym razem drugi chętny ogląda pierwszy.
+planet.122.visit.1.plug: Planeta Państwa. Nikt jej nie|podlewa. Światło się pali.
+
+planet.123: Drużyna gości
+planet.123.card: Biorą cię za drużynę gości.|Cztery strony, sędzia Kaptur.
+planet.123.start.1.plug: Jest połączenie. Mówią: drużyna gości, nareszcie. O puchar grają cztery drużyny, trzy już czekają.
+planet.123.start.2.plug: Pytają, kto sędziuje.
+planet.123.start.3.hood: Ja.
+planet.123.start.4.ring: Cztery równe strony. Baza, z którą każda zaczyna, to bramka. Gdy padnie, Kaptur zalicza gola nam, obojętnie kto strzelił: 5 rudy.
+planet.123.midway.1.hood: Gol. Dla nas. 5 rudy.
+planet.123.midway.2.ring: Za co?
+planet.123.midway.3.hood: Nie znam przepisów.
+planet.123.midway.1.plug: Mówią: gol. Ich sędzia przeczytał przepisy. Liczy się dla nich wszystkich.
+planet.123.midway2.1.hood: Gol. Dla nas. Jestem bardzo surowy.
+planet.123.midway3.1.hood: Wpadło do naszej bramki. Czyli bramka jest nasza. 5 rudy.
+planet.123.win.1.plug: Mówią, że puchar jest Państwa. Prawdziwy puchar, można z niego pić. Za rok chcą go z powrotem.
+planet.123.win.2.hood: Uczciwy mecz. Wszystko widziałem.
+planet.123.win.3.plug: Pytają o nazwisko sędziego. Chcą napisać list.
+planet.123.win.4.hood: Powiedz, że to był Pierścień.
+planet.123.again.1.plug: Mówią, że zdobywcy pucharu wrócili. Jest list do sędziego. Długi.
+planet.123.hardstart.1.plug: Mówią: rewanż. Tym razem przywożą własnego sędziego. Umie czytać.
+planet.123.visit.1.plug: Polerują puchar. Trenują.|Pytają o Pierścienia.
+
+planet.124: Centrala
+planet.124.card: Sama centrala. Trzy rozmowy|utknęły na jej liniach.
+planet.124.start.1.plug: To Państwo mają mnie naprawić? Mówią, że źle łączę. Ja tego nie widzę.
+planet.124.start.2.ring: Nie my. Ale zajrzymy. A potem proszę nas połączyć z domem.
+planet.124.start.3.plug: Na moich liniach utknęły trzy rozmowy. Posąg, oględziny i puchar. Wszystkie naraz.
+planet.124.start.4.ring: Każda rozmowa to dwa gniazda połączone kablem. Postaw na kablu oddział: przetnie go, a obie części zbiednieją. Przetnij wszystkie trzy.
+planet.124.midway.1.plug: Ogród się rozłączył. Mówią, że posąg się poruszył. Odpowiadam, że to się zdarza.
+planet.124.midway2.1.plug: Oględziny się rozłączyły. Mówią, że cena właśnie spadła.
+planet.124.midway3.1.plug: Puchar się rozłączył. Pytają, kto wygrał. Odpowiadam, że tak.
+planet.124.win.1.plug: Wszystkie linie wolne. Pierwszy raz. Ależ tu cicho.
+planet.124.win.2.plug: No właśnie. Chcieli Państwo zadzwonić do domu. Chwileczkę. Łączę.
+planet.124.win.3.ring: Nareszcie.
+planet.124.win.4.plug: Jest połączenie. To właściwy numer, sprawdzony dwa razy. Proszę mówić. Nie, nie Pierścień. Telefon jest do osoby, która tu dowodzi.
+planet.124.win.5.hood: O nie.
+planet.124.win.6.plug: Halo? Halo, jest tam kto? Nic nie słyszę. Nikogo nie ma.
+planet.124.win.7.plug: Pomyłka.
+planet.124.win.8.ring: To nie była pomyłka.
+planet.124.again.1.plug: Wszystkie linie wolne. Od tamtej pory nikt nie dzwoni. Łączę się ze sobą, żeby usłyszeć jakiś głos.
+planet.124.hardstart.1.plug: Ktoś wetknął wszystko z powrotem. Cała trójka znów na linii. Przyprowadzili znajomych.
+planet.124.visit.1.plug: Linia do domu jest wolna.|Nikt nic nie mówi. Słucham.
