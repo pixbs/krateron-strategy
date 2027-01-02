@@ -37,8 +37,10 @@ const FLIES: f64 = 480.0;
 const RETURNS: f64 = 400.0;
 /// When the first trail begins on that way, when each next one does, and how long it takes: parts of the way.
 const RISES: [f64; 3] = [0.3, 0.05, 0.4];
+/// When its first skill is there, when each next one is, and how long it takes to flap over: parts of a trail.
+const COMES: [f64; 3] = [0.1, 0.25, 0.4];
 /// The one in hand is so much larger, and has a line around it.
-const LARGER: i32 = 3;
+const LARGER: i32 = 2;
 /// From the edge of the plate to the small scene.
 const FRAME: i32 = 5;
 /// Capitals and figures.
@@ -398,8 +400,8 @@ impl Tree {
         let way = seconds * 1000.0 / if self.is_open() { FLIES } else { RETURNS };
         let flies = self.flight != to;
         self.flight = match () {
-            () if still => to,
-            () if to > self.flight => (self.flight + way).min(1.0),
+            () if still || !flies => to,
+            () if self.is_open() => (self.flight + way).min(1.0),
             () => (self.flight - way).max(0.0),
         };
         flies
@@ -738,7 +740,7 @@ impl Tree {
     /// Its hexagon. It is there once its trail has come to it.
     fn draw_skill(&self, picture: &mut Picture, game: &Match, sky: &Sky, skill: Skill) {
         let (chain, tier) = skill.place();
-        let comes = self.risen(chain) - 0.25 - 0.3 * tier as f64;
+        let comes = (self.risen(chain) - COMES[0] - COMES[1] * tier as f64) / COMES[2];
         if comes < 0.0 {
             return;
         }
@@ -762,7 +764,7 @@ impl Tree {
             let tone = if since < 200.0 { Tone::Snow } else { Tone::Glacier };
             star::ring(picture, [x, y], radius + 2 + (since / 30.0) as i32, tone);
         }
-        let ms = if comes < 0.4 { since.min(comes / 0.4 * motion::FLAP) } else { since };
+        let ms = if comes < 1.0 { since.min(comes * motion::FLAP) } else { since };
         motion::flap(picture, [x - radius, y - radius, 2 * radius, 2 * radius], ms, |picture| {
             if chosen {
                 shape::hexagon(picture, [x, y], radius + 2, [Tone::Night, Tone::Snow]);
@@ -776,7 +778,7 @@ impl Tree {
             sign.draw(picture, x - sign.width / 2, y - sign.height / 2, paint);
         });
         // What is missing is ore.
-        if matches!(state, State::Dear(_)) && comes >= 0.4 {
+        if matches!(state, State::Dear(_)) && comes >= 1.0 {
             let paint = Paint { look: Look::Off, ..Paint::default() };
             sprite(Sheet::Signs, "ore").draw(picture, x + radius / 2 - 2, y + radius / 2 - 3, paint);
         }
@@ -1099,11 +1101,9 @@ mod tests {
                     for other in &Skill::ALL[..i] {
                         let [u, v] = sky.spot(*other);
                         let [across, down] = [(x - u).abs(), (y - v).abs()].map(f64::from);
-                        let apart = across * 0.866 + down * 0.5 >= f64::from(2 * radius) * 0.866 + 1.0;
-                        assert!(
-                            apart || across > f64::from(2 * radius) * 0.866,
-                            "{case}: {skill} on {other}"
-                        );
+                        let both = f64::from(2 * radius) * 0.866;
+                        let apart = across > both || across * 0.5 + down * 0.866 > both;
+                        assert!(apart, "{case}: {skill} on {other}");
                     }
                     for state in [State::Open, State::Dear(99), State::Missing, State::Learnt] {
                         let [[x, y, wide, high], _] = plan.plate(skill, state);

@@ -114,7 +114,7 @@ All numbers here are pixels of the picture, unless they say otherwise. Names in 
 | Not found | night | `guide`, the question mark, shade | shade |
 
 - **Nothing large moves and nothing turns**: it makes people sick. Only the star that falls and the light on its trail move.
-- The one in hand is 3 larger, with a line of snow around it. Its name stands on the plate, the others have none.
+- The one in hand is 2 larger, with a line of snow around it. Its name stands on the plate, the others have none.
 - A trail is dots of shade, that of the one in hand a whole line of glacier. Learnt: a line of snow, 3 wide, from below up to it. The night behind has the short trails of 170 other stars, shade.
 - Hexagons have radius 10 to 15, small signs. The middle skills stand at the height of the planet, the first and the last ones as far below and above it as there is room. The planet has radius 24 to 44.
 - **Opening**: the planet goes out to the distance, from where it stands in the match, and night spreads from it. The trails come up around it, the inner one first, and each skill is there as its trail comes to it. One movement, 480 ms, then head, plate and keys. Back: the same way round, 400 ms. A tap ends it. Less motion: at once.
