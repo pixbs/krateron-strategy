@@ -488,12 +488,14 @@ gift.free: Libre
 gift.size-6: Tamaño 6
 gift.rivals-3: 3 rivales
 gift.sharp: Astucia 3
+gift.fog: Niebla
 gift.hold: Aguantar
 gift.end: Todos
 gift-text.free: Planetas sin nombre.
 gift-text.size-6: Tamaño 6 en juego libre.
 gift-text.rivals-3: Un tercer rival en juego libre.
 gift-text.sharp: Los rivales más astutos en juego libre.
+gift-text.fog: Niebla en juego libre.
 gift-text.hold: Un nuevo objetivo en juego libre.
 gift-text.end: Unidades y edificios de todos los pueblos, en la tienda.
 
@@ -730,6 +732,7 @@ logbook.commander.1: ¿Han visto nuestras murallas? Tómense su tiempo, por favo
 logbook.commander.2: Página dos de noventa. ¿Qué torre le gustó más?
 logbook.siren.1: Atención. Hoy todos tienen muy buen aspecto. Hablo de ustedes.
 logbook.lamp.1: ¿Cómo? Ah, sí. Solo termino esta página.
+logbook.lamp.2: Ahora leo junto a la ventana. Aún no ha llamado nadie.
 logbook.pilot.1: Les habla su piloto. Estamos justo donde yo había previsto.
 logbook.knight.1: He jurado proteger esto. Estoy casi seguro de qué es.
 logbook.kettle.1: Primero, a la mesa. Quien diga que no, plato pequeño.

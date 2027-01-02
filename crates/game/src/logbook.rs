@@ -80,7 +80,7 @@ fn lines(who: Figure) -> Vec<(&'static str, &'static str)> {
             vec![("", word!("logbook.commander.1")), ("granite", word!("logbook.commander.2"))]
         }
         Figure::Siren => vec![("", word!("logbook.siren.1"))],
-        Figure::Lamp => vec![("", word!("logbook.lamp.1"))],
+        Figure::Lamp => vec![("", word!("logbook.lamp.1")), ("jet", word!("logbook.lamp.2"))],
         Figure::Pilot => vec![("", word!("logbook.pilot.1"))],
         Figure::Knight => vec![("", word!("logbook.knight.1"))],
         Figure::Kettle => vec![("", word!("logbook.kettle.1"))],

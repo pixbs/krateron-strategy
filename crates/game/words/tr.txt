@@ -407,12 +407,14 @@ gift.free: Serbest
 gift.size-6: Boyut 6
 gift.rivals-3: 3 rakip
 gift.sharp: Kurnaz
+gift.fog: Sis
 gift.hold: Dayanmak
 gift.end: Herkes
 gift-text.free: Adı olmayan gezegenler.
 gift-text.size-6: Serbest oyunda boyut 6.
 gift-text.rivals-3: Serbest oyunda üçüncü bir rakip.
 gift-text.sharp: Serbest oyunda en kurnaz rakipler.
+gift-text.fog: Serbest oyunda sis.
 gift-text.hold: Serbest oyunda yeni bir hedef.
 gift-text.end: Mağazada bütün halkların birimleri ve binaları.
 
@@ -651,6 +653,7 @@ logbook.commander.1: Duvarlarımızı gördünüz mü? Buyurun, acele etmeyin.
 logbook.commander.2: Doksan sayfanın ikincisi. En çok hangi kuleyi beğendiniz?
 logbook.siren.1: Dikkat. Bugün herkes çok iyi görünüyor. Yani siz.
 logbook.lamp.1: Efendim? Ah, evet. Yalnızca sayfayı bitiriyorum.
+logbook.lamp.2: Artık pencerenin yanında okuyorum. Kapıyı çalan olmadı henüz.
 logbook.pilot.1: Pilotunuz konuşuyor. Tam planladığım yerdeyiz.
 logbook.knight.1: Bunu korumaya yemin ettim. Ne olduğundan neredeyse eminim.
 logbook.kettle.1: Önce bir otur. Hayır diyene küçük tabak.

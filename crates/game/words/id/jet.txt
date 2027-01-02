@@ -1,0 +1,89 @@
+# Jet in Indonesian. What a line means: en/jet.txt.
+# The lighthouse is mercusuar, his light lampu, the small light of the crew lampu pelabuhan. Lentera is only his name.
+# He says saya and Anda, and tidak, never tak. The crew: kru.
+galaxy.jet: Batu jet
+galaxy.jet.loss.1.lamp: Anda mau pulang? Tolong tutup pintunya. Pelan-pelan.
+
+planet.53: Dermaga gelap
+planet.53.card: Mercusuar tanpa cahaya.|Cari dermaganya dalam gelap.
+planet.53.start.1.ring: Seluruh galaksi ini gelap. Menurut peta ada mercusuar di sini, tapi aku tak melihat cahaya.
+planet.53.start.2.lamp: Lampunya menyala. Hanya saja ke arah dalam. Saya sedang membaca. Mohon tenang.
+planet.53.start.3.hood: Lalu kapal-kapalnya bagaimana?
+planet.53.start.4.lamp: Tidak pernah ada kapal yang datang. Jadi tidak ada yang perlu cahaya. Jadi saya membaca.
+planet.53.start.5.lamp: Hati-hati dengan kru di dermaga. Tempat itu mereka kosongkan untuk kapal, dan yang lain mereka singkirkan.
+planet.53.start.6.ring: Lampu itu harus kita putar ke luar. Jalan ke atas mulai dari dermaga. Kita bisa melihat dua petak di sekitar lahan kita.
+planet.53.claim.1.ring: Gelapnya mundur saat giliran berakhir. Tak ada yang bisa melangkah ke tempat yang belum kita lihat.
+planet.53.claim.2.hood: Akhirnya. Tempat di mana berbisik itu wajar.
+planet.53.midway.1.lamp: Kru menyalakan lampu pelabuhan. Biasanya begitu kalau ada kayu hanyut lewat.
+planet.53.midway.2.ring: Lampu pelabuhan itu ada di menara. Unit pangkat 1 dan 2 tak bisa lewat di situ, juga di sebelahnya. Ambil jalan memutar.
+planet.53.win.1.lamp: Apa ada yang merapat? Tadi dermaganya berderit.
+planet.53.win.2.ring: Kami. Sudah dari tadi.
+planet.53.win.3.lamp: Berarti kapal pertama saya terlewat. Tidak apa-apa. Menurut buku ini, kapal itu besar sekali.
+planet.53.win.4.hood: Dia membaca tentang kapal. Kapal kita tertambat di dermaganya.
+planet.53.win.5.lamp: Ruang lampu ada di atas. Naiklah kalau memang perlu. Pelan-pelan.
+planet.53.again.1.lamp: Anda lagi. Dermaganya masih di tempat yang sama. Mohon tenang.
+planet.53.hardstart.1.lamp: Kru terus membicarakan kapal Anda. Lampu pelabuhan tidak pernah dipadamkan, supaya kapal berikutnya tidak terlewat.
+planet.53.hardstart.2.ring: Kapal berikutnya kita lagi. Kali ini mereka melihat kita datang.
+planet.53.visit.1.lamp: Hari ini tidak ada kapal.|Kapal Anda sudah dihitung.
+
+planet.54: Sif siang
+planet.54.card: Mereka tidur sampai terang.|Tak pernah terang. Pelan.
+planet.54.start.1.lamp: Tolong pelan-pelan. Jalan ke tangga saya melewati sif siang, dan mereka sedang tidur.
+planet.54.start.2.hood: Tidur? Sejak kapan?
+planet.54.start.3.lamp: Mereka mulai bekerja kalau hari sudah terang. Sudah sembilan puluh tahun mereka menunggu. Setia sekali.
+planet.54.start.4.lamp: Kalau dua perlima planet ini Anda rebut, mereka bangun. Dulu pernah sekali. Waktu itu mereka jengkel.
+planet.54.start.5.ring: Kalau begitu, pilih dua perlima pertama baik-baik. Setelah itu mereka menyerang kita dari tiga tempat sekaligus.
+planet.54.midway.1.lamp: Nah, mereka jadi bangun gara-gara Anda.
+planet.54.midway.2.hood: Mereka bertanya apa ini sudah pagi. Ada yang mau menjawab?
+planet.54.midway.3.ring: Belum, dan mereka jengkel. Pertahankan yang sudah kita rebut.
+planet.54.win.1.lamp: Mereka sudah tidur lagi. Kata mereka, itu pagi terburuk dalam sembilan puluh tahun.
+planet.54.win.2.hood: Memangnya ada berapa pagi?
+planet.54.win.3.lamp: Dua. Kata mereka, yang ini lebih buruk.
+planet.54.again.1.lamp: Pelan-pelan. Mereka baru saja tidur lagi.
+planet.54.hardstart.1.lamp: Sekarang mereka mudah terbangun. Selalu ada satu yang berjaga.
+planet.54.hardstart.2.ring: Berarti seperempat planet saja sudah membangunkan mereka, bukan lagi dua perlima.
+planet.54.visit.1.lamp: Mereka masih membicarakan|pagi itu. Sambil tidur.
+
+planet.55: Tangga
+planet.55.card: 400 anak tangga, tanpa lift.|Tehnya menunggu di tengah.
+planet.55.start.1.lamp: Ruang lampu ada di puncak. Empat ratus anak tangga. Pernah saya hitung sekali, waktu naik.
+planet.55.start.2.hood: Ada lift?
+planet.55.start.3.lamp: Ada buku tentang lift. Di puncak.
+planet.55.start.4.lamp: Kru tinggal di atas sini dan tidak suka suara kaki di tangga. Mereka akan turun dan menyampaikannya sendiri.
+planet.55.start.5.ring: Jalan naik cuma satu, lebarnya dua petak. Di seberang air terlihat anak tangga di atas kita, jadi kita melihat mereka datang.
+planet.55.midway.1.lamp: Anda di anak tangga ke-200. Teh saya ada di situ. Saya taruh waktu membaca bab tiga.
+planet.55.midway.2.hood: Dingin. Dingin sekali.
+planet.55.midway.3.ring: Itu 6 energi. Ambil saja.
+planet.55.win.1.hood: Tiga ratus sembilan puluh sembilan. Empat ratus. Jubahku sampai mati rasa.
+planet.55.win.2.lamp: Anda sudah di depan pintu. Tehnya dibawa?
+planet.55.win.3.ring: Sudah kami minum.
+planet.55.win.4.lamp: Oh. Ya sudah, silakan masuk.
+planet.55.again.1.lamp: Tangga lagi? Masih empat ratus. Tidak saya tambah.
+planet.55.hardstart.1.lamp: Hati-hati di tangga hari ini. Kru sedang membawa naik buku-buku baru saya. Banyak.
+planet.55.hardstart.2.ring: Berarti unit mereka juga lebih banyak. Cangkir barunya dijaga: kali ini tak ada teh untuk kita.
+planet.55.visit.1.lamp: Cangkir baru, anak tangga 200.|Mohon jangan disentuh.
+
+planet.56: Ruang lampu
+planet.56.card: Ruang lampu, di puncak.|Dia cukup mengangkat kepala.
+planet.56.start.1.lamp: Silakan masuk. Awas buku-bukunya. Saya duduk di tengah, di tempat yang terang.
+planet.56.start.2.ring: Lampu Anda menerangi satu halaman. Kalau diputar, satu galaksi jadi terang.
+planet.56.start.3.lamp: Nanti saya lupa sampai di mana. Tanyakan lagi setelah bab ini.
+planet.56.start.4.hood: Bab ini sudah tiga planet lamanya.
+planet.56.start.5.ring: Kalau begitu, kita yang ke sana. Ruangannya adalah satu-satunya bor di tengah lahan kru. Unit pangkat 2 bisa masuk.
+planet.56.midway.1.lamp: Anda lagi. Empat ratus anak tangga, dan tidak sepatah kata pun.
+planet.56.midway.2.lamp: Semua yang datang ke sini bicara. Anda tidak. Anda sedang membaca apa?
+planet.56.midway.3.ring: Dia mendongak, dan cahayanya ikut. Hari sudah terang.
+planet.56.midway.4.hood: Lihat jubahku. Aku sampai lupa betapa bagusnya.
+planet.56.midway.5.ring: Sekarang kita bisa melihat semua kru. Dan semua kru bisa melihat kita.
+planet.56.win.1.lamp: Jadi itu pelabuhannya. Di buku lebih besar.
+planet.56.win.2.ring: Galaksi ini sudah terang. Sekarang kapal-kapal akan menemukan Anda.
+planet.56.win.3.lamp: Kapal? Ke sini? Tapi saya baru sampai bab sembilan.
+planet.56.win.4.hood: Kamu menunggu kapal sembilan puluh tahun.
+planet.56.win.5.lamp: Saya membaca tentang kapal sembilan puluh tahun. Itu jauh lebih tenang.
+planet.56.win.6.ring: Kru Anda sudah melihat kapal kami. Mereka melambai. Kelihatannya sudah lama berlatih.
+planet.56.win.7.lamp: Bawa saja gelapnya kalau Anda mau. Saya sudah tidak memerlukannya.
+planet.56.win.8.lamp: Dan kalau ada kapal datang, minta dia mengetuk pintu dulu.
+planet.56.again.1.lamp: Saya tahu, hari sudah terang. Sekarang saya membaca di dekat jendela.
+planet.56.hardstart.1.lamp: Maaf, jadi gelap lagi. Saya menemukan jilid dua.
+planet.56.hardstart.2.ring: Dia membaca lagi. Dan kru memasang menara di dekat pintunya, untuk menghalau tamu.
+planet.56.visit.1.lamp: Tadi ada kapal. Mengetuk.|Saya sedang di bagian seru.

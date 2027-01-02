@@ -411,12 +411,14 @@ gift.free: 自由模式
 gift.size-6: 大小6
 gift.rivals-3: 3个对手
 gift.sharp: 聪明对手
+gift.fog: 雾
 gift.hold: 坚守
 gift.end: 大家
 gift-text.free: 没有名字的星球。
 gift-text.size-6: 自由模式里有大小6的星球。
 gift-text.rivals-3: 自由模式里可以有第三个对手。
 gift-text.sharp: 自由模式里有最聪明的对手。
+gift-text.fog: 自由模式里可以有雾。
 gift-text.hold: 自由模式里有新的目标。
 gift-text.end: 商店里有大家的小队和建筑。
 
@@ -646,6 +648,7 @@ logbook.commander.1: 我们的城墙，您看过了吗？请慢慢看。
 logbook.commander.2: 第二页，一共九十页。您最喜欢哪一座哨塔？
 logbook.siren.1: 请大家注意。今天大家气色都很好。说的就是您。
 logbook.lamp.1: 嗯？哦，是。让我把这一页看完。
+logbook.lamp.2: 现在我坐在窗边看书。还没有人敲过门。
 logbook.pilot.1: 我是您的机长。我们正好在我计划的位置。
 logbook.knight.1: 我发过誓要守护它。它是什么，我几乎可以肯定。
 logbook.kettle.1: 先坐下。谁说不要，就给小碟子。
