@@ -139,7 +139,7 @@ fn a_wood_of_any_size_is_drawn() {
             let frame = Frame { width: 260, height: 260, above: 0., below: 0., point: 2. };
             let up = world.tiles[row[0]].ground.up;
             let (lon, lat) = (up[0].atan2(up[2]).to_degrees(), up[1].asin().to_degrees());
-            let camera = Camera::new(View { lon, lat, zoom }, ours.radius, frame, None);
+            let camera = Camera::new(View { lon, lat, zoom, roll: 0. }, ours.radius, frame, None);
             let mut detail = Detail::new(92);
             detail.follow(&camera, &ours, false);
             let layers = [&mesh, &empty, &empty];
@@ -167,7 +167,7 @@ fn no_wood_is_empty_from_above() {
                 let radius = planet::build::sphere::radius(3) as f32;
                 let rises = Camera::new(View { zoom, ..View::default() }, radius, frame, None).rises;
                 let lat = (f64::from(up.y.asin()).to_degrees() + north - rises).clamp(-80., 80.);
-                let picture = globe.paint(View { lon, lat, zoom }, frame, 0., false, true);
+                let picture = globe.paint(View { lon, lat, zoom, roll: 0. }, frame, 0., false, true);
                 let own = |i: &usize| globe.pick((i % 260) as i32, (i / 260) as i32) == Some(id);
                 let black =
                     (0..260 * 260).filter(|i| picture.tones[*i] == kit::Tone::Night).filter(own).count();

@@ -1,5 +1,5 @@
-//! The skills: each chain is the trail of a star around the planet of the match, which has gone out to the distance. A
-//! plate shows what the one in hand does.
+//! The skills: each chain is the trail of a star around the planet of the match, which has gone out to the distance. There
+//! only the colours of its lands are left of it. A plate shows what the one in hand does.
 
 mod sky;
 mod star;
@@ -17,7 +17,8 @@ use super::hand::{self, Hand, RED};
 use super::hud::{Zones, sprite};
 use super::line;
 use super::stage::{Room, Stage};
-use crate::match_::{Match, PLAYER};
+use crate::ball::{self, Ball};
+use crate::match_::{Match, PLAYER, colour};
 use crate::place::{Main, Row, places};
 use crate::scenes::Scene;
 use crate::shown::Shown;
@@ -38,6 +39,9 @@ const ENDS: f64 = 1700.0;
 const FLIES: f64 = 650.0;
 const STANDS: f64 = 1200.0;
 const RETURNS: f64 = 700.0;
+/// From so many times its last size on the planet is a plain ball, and how far the air lies above a ball.
+const BALL: f64 = 1.5;
+const AIR: f64 = 3.0;
 /// When the first trail runs out from the planet, when each next one does, and how long it takes.
 const RUNS: [f64; 3] = [400.0, 60.0, 440.0];
 /// When its first skill is there, when each next one is, and how long it takes to flap over: parts of a trail.
@@ -283,7 +287,8 @@ impl Plan {
             let most = |skill: Skill| {
                 let all = [State::Dear(99), State::Missing, State::Learnt].into_iter();
                 let all = all.chain(skill.before().map(State::Closed));
-                all.map(|state| plan.plate(skill, state, &[Side::Blue; 3])[0][3]).max().unwrap_or(0)
+                let theirs = Some((3, word!("skill.have-it")));
+                all.map(|state| plan.plate(skill, state, theirs)[0][3]).max().unwrap_or(0)
             };
             let most = Skill::ALL.into_iter().map(most).max().unwrap_or(0);
             // What is left on a high screen stands above the sky and below the plate.
@@ -312,13 +317,12 @@ impl Plan {
     }
 
     /// The plate of a skill, and the scene that plays in it.
-    /// The last row says which of the rivals have it.
-    fn plate(&self, skill: Skill, state: State, theirs: &[Side]) -> [column::Place; 2] {
+    /// `theirs`: how many rivals have it, and the words for it in the last row.
+    fn plate(&self, skill: Skill, state: State, theirs: Option<(usize, &str)>) -> [column::Place; 2] {
         let ending = ending(skill, state);
         let ends = ending.as_ref().map_or(0, |words| text::rows(words, self.room()));
         let price = i32::from(has_price(state) && !self.has_one_row(ending.as_deref()));
-        let has = text::rows(&have_it(theirs), self.room() - STONE * theirs.len() as i32);
-        let has = if theirs.is_empty() { 0 } else { has };
+        let has = theirs.map_or(0, |(many, words)| text::rows(words, self.room() - beside(many)));
         let high = self.tall(text::rows(line(skill), self.room()) + ends + price + has);
         let ([x, y, wide], [scene, tall]) = (self.plate, self.scene);
         let y = y.min(self.floor - high);
@@ -344,6 +348,19 @@ struct Moment {
 /// The finger that is down, what it touched, and whether it is still there.
 type Held = (u32, Part, bool);
 
+/// Where the planet is on its way.
+#[derive(Default)]
+struct Way {
+    /// Its circle in the match, and its circle now.
+    near: Option<[f64; 3]>,
+    now: [f64; 3],
+    /// The last room in which it was painted.
+    room: Option<Room>,
+    /// It as a plain ball, if it is one now: of this radius.
+    ball: Option<(i32, Vec<ball::Spot>)>,
+    ground: Option<Ball>,
+}
+
 /// The tree as it moves, and the finger on it. The default is not on the screen.
 #[derive(Default)]
 pub(crate) struct Tree {
@@ -364,8 +381,7 @@ pub(crate) struct Tree {
     shown: Option<(Skill, Shown)>,
     /// How much of the opening has gone by, in milliseconds: 0 as in the match.
     flight: f64,
-    /// Its circle in the match.
-    near: Option<[f64; 3]>,
+    way: Way,
     /// To be heard now.
     pub sounds: Vec<Sound>,
     moves: bool,
@@ -385,7 +401,7 @@ impl Tree {
 
     /// The planet comes back.
     pub fn close(&mut self) {
-        *self = Self { flight: self.flight, near: self.near, ..Self::default() };
+        *self = Self { flight: self.flight, way: std::mem::take(&mut self.way), ..Self::default() };
     }
 
     /// It answers, and the screen is its own.
@@ -415,20 +431,36 @@ impl Tree {
         flies
     }
 
-    /// The room of the planet on its way: it grows smaller evenly to the eye.
-    pub fn room(&mut self, room: Room, stage: Option<&Stage>, zones: &Zones) -> Room {
+    /// The room of the planet on its way: it grows smaller evenly to the eye. Once it is a ball nothing is painted anew.
+    pub fn room(&mut self, game: &Match, stage: Option<&Stage>, zones: &Zones, room: Room) -> Room {
         let Some(stage) = stage.filter(|_| self.is_far()) else {
-            self.near = None;
+            self.way = Way::default();
             return room;
         };
         let sky = Sky::new(Plan::new(zones).field);
-        let to = [sky.planet[0], sky.planet[1], sky.ground].map(f64::from);
-        let from = *self.near.get_or_insert_with(|| stage.air().unwrap_or(to));
-        let wide = from[2].powf(1.0 - self.gone()) * to[2].powf(self.gone());
+        let to = [sky.planet[0].into(), sky.planet[1].into(), f64::from(sky.ground) + AIR];
+        self.way.near = self.way.near.or_else(|| stage.air());
+        let (from, part) = (self.way.near.unwrap_or(to), self.gone());
+        let wide = from[2].powf(1.0 - part) * to[2].powf(part);
         // The middle goes as far as the size has changed: one movement, as if one went away from it.
         let gone = if from[2] == to[2] { 1.0 } else { (from[2] - wide) / (from[2] - to[2]) };
         let [x, y] = [0, 1].map(|k| from[k] + (to[k] - from[k]) * gone);
-        stage.room_for([x, y, wide], room)
+        self.way.now = [x, y, wide];
+        if wide > to[2] * BALL {
+            self.way.ball = None;
+            return *self.way.room.insert(stage.room_for([x, y, wide], room));
+        }
+        let radius = (wide - AIR).round() as i32;
+        if self.way.ball.as_ref().is_none_or(|(known, _)| *known != radius) {
+            let ground = self.way.ground.get_or_insert_with(|| Ball::new(game.state().n));
+            self.way.ball = Some((radius, stage.ball(game.state(), ground, radius)));
+        }
+        self.way.room.unwrap_or(room)
+    }
+
+    /// Nothing but the colours of its lands is left of the planet.
+    pub fn is_ball(&self) -> bool {
+        self.way.ball.is_some()
     }
 
     /// How far the planet is on its way, slow at both ends.
@@ -485,7 +517,9 @@ impl Tree {
             self.shown = Some((skill, Shown::skill(skill)));
         }
         let plan = Plan::new(zones);
-        let [_, place] = plan.plate(skill, seen, &rivals(game, skill));
+        let theirs = theirs(game, skill);
+        let [_, place] =
+            plan.plate(skill, seen, theirs.as_ref().map(|(sides, words)| (sides.len(), &**words)));
         let shown = self
             .shown
             .as_mut()
@@ -666,7 +700,7 @@ impl Tree {
 
     /// Night spreads from the planet, with the trails of all stars in it.
     pub fn draw_night(&self, picture: &mut Picture, stage: &Stage, zones: &Zones) {
-        let Some([x, y, wide]) = stage.air() else { return };
+        let ([x, y, wide], ball) = (self.way.now, &self.way.ball);
         let mut night = Picture::new(picture.width, picture.height, Tone::Night);
         let plan = Plan::new(zones);
         Sky::new(plan.field).night(&mut night);
@@ -680,12 +714,15 @@ impl Tree {
         for (i, tone) in picture.tones.iter_mut().enumerate() {
             let at = [i % night.width, i / night.width];
             let far = (at[0] as f64 - x).hypot(at[1] as f64 - y);
-            if far <= dusk && stage.is_sky(at.map(|at| at as i32)) {
+            if far <= dusk && (ball.is_some() || stage.is_sky(at.map(|at| at as i32))) {
                 *tone = night.tones[i];
             }
         }
         if part > 0.5 {
             picture.sky = Tone::Night;
+        }
+        if let Some((_, spots)) = ball {
+            ball::draw(picture, spots, [x, y].map(|at| at.round() as i32));
         }
     }
 
@@ -712,7 +749,11 @@ impl Tree {
                 // Outside the line around the one in hand.
                 let more = if self.hand == Some(skill) { LARGER + 2 } else { 0 };
                 let [x, y] = sky.spot(skill);
-                bar::stone(picture, [x + sky.radius - 3 + more, y - 10 + 10 * row, 7, 9], Some(side as u8));
+                bar::stone(
+                    picture,
+                    [x + sky.radius - 3 + more, y - 10 + 10 * row, 7, 9],
+                    Some(colour(game.state(), side)),
+                );
             }
         }
         if let Some(moment) = &self.moment {
@@ -755,7 +796,7 @@ impl Tree {
         for (row, side) in (0..).zip(others(game)) {
             let Some(last) = skills.iter().rfind(|skill| knows(game, side, **skill)) else { continue };
             let [first, wide, next] = BESIDE;
-            let line = |_: i32| Some((wide, Tone::side(side as u8)));
+            let line = |_: i32| Some((wide, Tone::side(colour(game.state(), side))));
             sky.arc(picture, chain, [start, sky.down(*last).max(risen)], first + next * row, line);
         }
         let mut from = start;
@@ -845,8 +886,9 @@ impl Tree {
     /// The plate of the one in hand: a scene, its name, what it does, its price, and why it cannot be learnt now.
     fn draw_plate(&self, picture: &mut Picture, game: &Match, plan: &Plan, skill: Skill) {
         let state = self.seen(game, skill);
-        let theirs = rivals(game, skill);
-        let [place, [left, top, wide, high]] = plan.plate(skill, state, &theirs);
+        let theirs = theirs(game, skill);
+        let [place, [left, top, wide, high]] =
+            plan.plate(skill, state, theirs.as_ref().map(|(sides, words)| (sides.len(), &**words)));
         plate::bare(picture, place);
         let (x, mut y) = match plan.upright {
             true if wide > 0 => (left + wide + plate::FREE, place[1] + plate::FREE),
@@ -877,22 +919,30 @@ impl Tree {
         } else if has_price(state) {
             y += row;
         }
-        if !theirs.is_empty() {
-            for (at, side) in (0..).zip(&theirs) {
-                bar::stone(picture, [x + STONE * at, y, 7, 9], Some(*side as u8));
+        if let Some((sides, words)) = theirs {
+            for (at, side) in (0..).zip(&sides) {
+                bar::stone(picture, [x + STONE * at, y, 7, 9], Some(colour(game.state(), *side)));
             }
-            let beside = STONE * theirs.len() as i32 + 3;
-            text::words(picture, &have_it(&theirs), x + beside, y, plan.room() - beside, Tone::Night);
+            let beside = beside(sides.len());
+            text::words(picture, &words, x + beside, y, plan.room() - beside, Tone::Night);
         }
     }
 }
 
-/// Who of the rivals has learnt it. Of several the stones before it say who.
-fn have_it(sides: &[Side]) -> String {
-    match sides {
-        [side] => word!("skill.has-it", side = line::side(*side)),
+/// From the first of so many stones to the words behind them.
+fn beside(many: usize) -> i32 {
+    STONE * many as i32 + 3
+}
+
+/// The rivals that have learnt it, if any, and the words for it. Of several the stones before them say who.
+fn theirs(game: &Match, skill: Skill) -> Option<(Vec<Side>, String)> {
+    let sides = rivals(game, skill);
+    let words = match sides[..] {
+        [] => return None,
+        [side] => word!("skill.has-it", side = line::side(game.state(), side)),
         _ => word!("skill.have-it").into(),
-    }
+    };
+    Some((sides, words))
 }
 
 /// The plate says the price where ore is all that is asked for.
@@ -935,7 +985,9 @@ fn said(game: &Match, skill: Skill) -> String {
     }
     words.push(what.into());
     words.extend(
-        rivals(game, skill).into_iter().map(|side| word!("said.has-it", side = controls::whose(side))),
+        rivals(game, skill)
+            .into_iter()
+            .map(|side| word!("said.has-it", side = controls::whose(game.state(), side))),
     );
     words::commas(&words)
 }
@@ -1172,7 +1224,8 @@ mod tests {
                         assert!(apart, "{case}: {skill} on {other}");
                     }
                     for state in [State::Open, State::Dear(99), State::Missing, State::Learnt] {
-                        let [[x, y, wide, high], _] = plan.plate(skill, state, &[Side::Blue; 3]);
+                        let theirs = Some((3, word!("skill.have-it")));
+                        let [[x, y, wide, high], _] = plan.plate(skill, state, theirs);
                         let apart = |[left, top, ..]: column::Place| y + high < top || x + wide < left;
                         assert!([plan.back, plan.learn].into_iter().all(apart), "{case}: {skill}");
                         assert!(y >= if zones.upright { plan.plate[1] } else { 0 }, "{case}: {skill}");
@@ -1183,32 +1236,35 @@ mod tests {
         });
     }
 
-    /// The planet goes out in 650 ms and comes back as it was. A tap ends the way.
+    /// The planet goes out in 650 ms, is a ball there, and comes back as it was. A tap ends the way.
     #[test]
     fn the_planet_goes_out_and_comes_back() {
         let game = table(5, "").shared.save.playing.unwrap();
         let (mut tree, zones) = (Tree::default(), Zones::new(&PHONE));
-        let mut stage = Stage::new(game.state());
-        let near = Room::of(&zones);
+        let (mut stage, near) = (Stage::new(game.state()), Room::of(&zones));
         stage.step(0.0, near, true);
         let begins = stage.air().unwrap();
         tree.open(&game);
         let mut sizes = vec![begins[2]];
         for _ in 0..40 {
             tree.fly(1.0 / 60.0, false);
-            stage.step(1.0 / 60.0, tree.room(near, Some(&stage), &zones), true);
-            sizes.push(stage.air().unwrap()[2]);
+            stage.step(1.0 / 60.0, tree.room(&game, Some(&stage), &zones, near), true);
+            if !tree.is_ball() {
+                let off = stage.air().unwrap()[2] - tree.way.now[2];
+                assert!(off.abs() <= 1.5, "painted {off} too large");
+            }
+            sizes.push(tree.way.now[2]);
         }
         assert!(sizes.is_sorted_by(|a, b| a >= b), "{sizes:?}");
         let sky = Sky::new(Plan::new(&zones).field);
-        let [x, y, wide] = stage.air().unwrap();
-        let off = [x - f64::from(sky.planet[0]), y - f64::from(sky.planet[1]), wide - f64::from(sky.ground)];
-        assert!(off.iter().all(|off| off.abs() <= 1.5), "{off:?}");
+        let there = [sky.planet[0], sky.planet[1], sky.ground + AIR as i32].map(f64::from);
+        assert_eq!(tree.way.now.map(f64::round), there);
+        assert!(tree.is_ball());
         tree.close();
         assert!(!tree.is_open() && tree.is_far());
         tree.hurry();
-        assert!(!tree.is_far());
-        stage.step(0.0, tree.room(near, Some(&stage), &zones), true);
+        stage.step(0.0, tree.room(&game, Some(&stage), &zones, near), true);
+        assert!(!tree.is_far() && !tree.is_ball());
         assert_eq!(stage.air().unwrap(), begins);
     }
 

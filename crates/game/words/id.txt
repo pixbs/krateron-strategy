@@ -10,7 +10,7 @@
 #   harvest bongkar: stone, not crops      again: ulangi (the planet), jalan lagi (the skill)
 #   eat, feed: makan, memberi makan (units), memasok (drills): the pictures of the game stay
 #
-# Names: Cincin, Tudung, Mesin, Petugas, Nyonya, Komandan. The galaxies are the rocks: id-story.txt.
+# Names: Cincin, Tudung, Mesin, Petugas, Nyonya, Komandan, Sirene, Ksatria, Pilot. The galaxies are the rocks: id-story.txt.
 #
 # The player is "kamu". Officers, the lady and the commander say "Anda", and are called so.
 # Ring and Hood say "kita" with the player, "kami" to anybody else.
@@ -252,6 +252,7 @@ dear.energy: Harganya {price} energi, kamu punya {energy}.
 
 # News of the match.
 turn.theirs: Sekarang giliran mereka.
+turn.name: Giliran {side}
 climbs.name: Harga naik
 climbs.text: Berikutnya, {thing} seharga {price} bijih. Setiap {thing} milikmu menambah 1.
 starves.name: Energi kurang
@@ -402,6 +403,7 @@ gift-text.sharp: Lawan paling tangguh di main bebas.
 # THE END of a match
 end.name: {planet}|direbut {side}
 end.name side=red: {planet}|kini milikmu
+end.won: {side}|menang
 end.turns: Giliran
 end.units-lost: Unit hilang
 end.bases-lost: Markas hilang
@@ -516,6 +518,9 @@ who.officer: Petugas
 who.ticket: Petugas
 who.lady: Nyonya
 who.commander: Komandan
+who.siren: Sirene
+who.knight: Ksatria
+who.pilot: Pilot
 
 # SCREEN READER
 said.unit: unit, pangkat {rank}

@@ -28,6 +28,8 @@ pub(super) struct Sky {
     apart: f64,
     /// Half the height of the field.
     half: i32,
+    /// So far up every second trail has its skills, and the others as far down: no straight rows.
+    aside: i32,
 }
 
 impl Sky {
@@ -45,6 +47,7 @@ impl Sky {
             first: first.into(),
             apart,
             half: height / 2,
+            aside: (radius * 3 / 4).min(height / 2 - 3 * radius - 10).max(0),
         }
     }
 
@@ -53,11 +56,14 @@ impl Sky {
         self.first + self.apart * chain as f64
     }
 
-    /// So far below the middle of the planet a skill stands: the first of each chain is the lowest.
+    /// So far below the middle of the planet a skill stands: the first of each chain is the lowest, and from trail to
+    /// trail they go up and down.
     pub fn down(&self, skill: Skill) -> i32 {
         let (chain, tier) = skill.place();
-        let most = (self.far(chain) * 0.84).min(f64::from(self.half - self.radius - 4));
+        let most =
+            (self.far(chain) * 0.84).min(f64::from(self.half - self.radius - 4)) - f64::from(self.aside);
         (most * (1.0 - tier as f64)).round() as i32
+            + if chain.is_multiple_of(2) { -self.aside } else { self.aside }
     }
 
     /// Where the trail of a chain begins, below its first skill.

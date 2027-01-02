@@ -18,6 +18,7 @@ use crate::place::{AIR, Go, Joined, LEAST, Main, Place, Row, SIDE, Shared, comb,
 use crate::scenes::Scene;
 use crate::settings;
 use crate::story;
+use crate::test;
 use crate::week;
 use crate::words::{self, word};
 use crate::{Control, Input, Key, Service, Sound};
@@ -33,6 +34,8 @@ enum Item {
     /// In its place in a try on the weekly planet.
     GiveUp,
     Map,
+    /// The test menu. Only a tester has it.
+    Test,
     /// Out to the privacy policy, beside the star. Only before the first tap on one of the first two.
     Privacy,
     /// Goes on: with the match, or on the map.
@@ -41,7 +44,7 @@ enum Item {
 
 impl Item {
     /// As they stand and as Tab goes through them, the star last.
-    const ALL: [Item; 9] = [
+    const ALL: [Item; 10] = [
         Item::Achievements,
         Item::Leaderboards,
         Item::Settings,
@@ -49,6 +52,7 @@ impl Item {
         Item::Again,
         Item::GiveUp,
         Item::Map,
+        Item::Test,
         Item::Privacy,
         Item::Play,
     ];
@@ -107,6 +111,8 @@ pub(crate) struct Pause {
     store: bool,
     /// The match is a try on the weekly planet.
     tries: bool,
+    /// The word of the key to the test menu, if there is one.
+    test: Option<&'static str>,
     /// What `Shared::joined` says, on the map.
     joined: Option<(Service, Joined)>,
     /// The words before the first tap have no room here: a question says them.
@@ -156,6 +162,7 @@ impl Pause {
     pub fn know(&mut self, shared: &Shared) {
         self.joined = shared.joined().filter(|_| self.map && !self.store);
         self.tries = !self.map && shared.save.playing.as_ref().is_some_and(Match::is_try);
+        self.test = test::word(shared).filter(|_| !self.store);
         self.fit(&Zones::new(&shared.screen));
     }
 
@@ -169,12 +176,13 @@ impl Pause {
 
     /// What has a key, as Tab goes through them.
     fn items(&self) -> impl Iterator<Item = Item> + use<> {
-        let (map, tries, asks) = (self.map, self.tries, self.asks);
+        let (map, tries, asks, tests) = (self.map, self.tries, self.asks, self.test.is_some());
         let joined = self.joined.map(|(_, joined)| joined);
         Item::ALL.into_iter().filter(move |item| match item {
             Item::Map => !map,
             Item::Again => !map && !tries,
             Item::GiveUp => tries,
+            Item::Test => tests,
             Item::Achievements | Item::Leaderboards => joined.is_some(),
             Item::Privacy => joined == Some(Joined::No) && !asks,
             _ => true,
@@ -190,6 +198,7 @@ impl Pause {
             Item::Again => ("again", word!("key.again")),
             Item::GiveUp => ("close", word!("key.give-up")),
             Item::Guide => ("guide", word!("key.guide")),
+            Item::Test => ("lamp", self.test.unwrap_or_default()),
             Item::Settings => ("settings", word!("key.settings")),
             Item::Achievements => ("trophy", word!("key.achievements")),
             Item::Leaderboards => ("podium", word!("key.leaderboards")),
@@ -414,6 +423,7 @@ impl Pause {
             Item::GiveUp => return Paused::Go(Go::GiveUp),
             Item::Settings => return Paused::Go(Go::Settings),
             Item::Guide => return Paused::Go(Go::Guide(None)),
+            Item::Test => return Paused::Go(Go::Test),
             Item::Achievements | Item::Leaderboards => {
                 let what = if item == Item::Achievements { "achievements" } else { "leaderboards" };
                 if self.asks {
@@ -591,7 +601,8 @@ mod tests {
             [Joined::No, Joined::Yes, Joined::Other].map(|joined| Some((service, joined)))
         });
         let on_map = [None].into_iter().chain(joined).map(|joined| Pause { joined, ..Pause::rests(true) });
-        [Pause::rests(false)].into_iter().chain(on_map)
+        let tested = [false, true].map(|map| Pause { test: Some("Test save"), ..Pause::rests(map) });
+        [Pause::rests(false)].into_iter().chain(on_map).chain(tested)
     }
 
     #[test]

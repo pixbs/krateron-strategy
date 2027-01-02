@@ -69,7 +69,7 @@ Numbers are a first guess, the bots measure them.
 | win | Cage, calm | Take this. How to land on strange ground and go on at once. I wrote it down for the bird. It never read it. |
 | win | Ring, glad | Landing. A unit bought onto strange land still moves. You have it from the next planet on. |
 | win | Cage, worried | It may be on the next planet. Or on the one after. It likes to travel, I am told. |
-| again | Cage, low | You again. Good. Quietly. It is still out, and they still think it sleeps. |
+| again | Cage, low | Psst. You are back. Quietly. It is still out, and they still think it sleeps. |
 | hardstart | Cage, worried | Somebody talked. The ones behind the boardwalk sleep with one eye open now. |
 | visit | Cage | Still out. Tell nobody. / Walk softly when you come. |
 
@@ -99,7 +99,7 @@ Numbers are a first guess, the bots measure them.
 | start | Ring, calm | Fog. You see two tiles around your land and your units. A long thin line sees more than a round one. |
 | midway | Cage, worried | There is a second search party in here. They follow our rustle. We follow theirs. |
 | midway2 | Cage, low | Listen. It sings. That is it. Only here, where nobody sees it. Do not look. |
-| midway2 | Hood, low | I cannot see my own cloak. |
+| midway2 | Hood, low | I have not seen a thing since we landed. |
 | win | Cage, low | Now we have looked at all of it, and it is silent. It sang only while nobody could see. |
 | win | Ring, thinking | So it was here. |
 | win | Cage, worried | And now it is not. I do not understand it. Looking is how one finds things. |
