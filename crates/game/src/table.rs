@@ -1,8 +1,6 @@
 //! Free play, alone or together: a planet, and three places around it that never move. In each sits an AI, a person or
 //! nobody. Three ways to choose it, none of which hides what can be chosen.
 
-use std::f64::consts::TAU;
-
 use kit::character::{Character, MIDDLE, Mood, Now, SMALL, Speech, Who as Figure};
 use kit::column::Place as Area;
 use kit::key::{ALONE, BELOW, Form, Key as Cap, State, Touch};
@@ -19,7 +17,7 @@ use crate::play::hud::Zones;
 use crate::play::stage::Stage;
 use crate::scenes::Scene;
 use crate::space::{disc, draw_stars};
-use crate::store::{house, looks_out, people, troop};
+use crate::store::{looks_out, near};
 use crate::words::word;
 use crate::{Control, Input, Key, Sound};
 
@@ -36,12 +34,14 @@ pub(crate) enum Version {
 
 /// Degrees a second a planet turns by itself, until the first touch.
 const TURN: f64 = 6.;
-/// Milliseconds the old planet flies away, and the next one comes.
-const AWAY: f64 = 420.;
-const COMES: f64 = 900.;
+/// Milliseconds from one planet to the next.
+const COMES: f64 = 650.;
 /// Milliseconds a figure is stirred by a tap, and a key shakes that does nothing.
 const STIRRED: f64 = 1100.;
 const SHAKEN: f64 = 240.;
+/// How a unit and a base are seen in their hexagons: degrees from above, how near, and where the ground lies.
+const UNIT: ([f64; 2], i32) = ([50., 2.8], 46);
+const BASE: ([f64; 2], i32) = ([42., 1.], 42);
 /// Percent of the land that wins.
 const LANDS: [u32; 3] = [60, 80, 40];
 /// The places, in the order of the turns. Each keeps its colour.
@@ -79,8 +79,6 @@ enum Bar {
     People(usize),
     Who(usize),
     Sharp(usize),
-    Units(usize),
-    Buildings(usize),
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -153,10 +151,6 @@ pub(crate) struct Setup {
     thrown: Option<(Option<Shot>, f64)>,
     houses: Vec<(Race, Picture)>,
     troops: Vec<(Dress, Picture)>,
-    /// What was painted last for the window.
-    people: Option<((Look, Home, bool, [i32; 2]), Picture)>,
-    /// The window shows the base: it goes to what was changed last.
-    sees_base: bool,
     random: Random,
     finger: Option<(Finger, Option<Item>, bool, (i32, i32))>,
     over: Option<Item>,
@@ -217,8 +211,6 @@ struct Plan {
     /// The cells of the tabs and the edge below all that belongs to them.
     tabs: Vec<Area>,
     low: i32,
-    /// Where the people of the open place are seen.
-    window: Option<Area>,
 }
 
 /// What a key looks like.
@@ -280,8 +272,6 @@ impl Setup {
             thrown: None,
             houses: Vec::new(),
             troops: Vec::new(),
-            people: None,
-            sees_base: false,
             random,
             finger: None,
             over: None,
@@ -332,13 +322,9 @@ impl Setup {
         Chairs { all: [own].into_iter().chain(sits.map(chair)).collect(), home: self.home, land: self.land }
     }
 
-    /// The planet knows how many play. Three rivals have no room on a small one: then it is the next larger.
+    /// The planet knows how many play.
     fn seated(&mut self) {
-        let count = self.count().max(1);
-        if count > *Free::digits(&[self.free.size]).end() {
-            self.resize(5);
-        }
-        self.free.rivals = count;
+        self.free.rivals = self.count().max(1);
     }
 
     fn resize(&mut self, size: u32) {
@@ -346,10 +332,6 @@ impl Setup {
             self.throw();
             self.free.size = size;
         }
-    }
-
-    fn can_be(&self, size: u32) -> bool {
-        self.count() <= *Free::digits(&[size]).end()
     }
 
     fn plan(&self, zones: &Zones) -> Plan {
@@ -427,7 +409,7 @@ impl Setup {
                 let cell = (field[1] - 8) / 4;
                 let wide = zones.width >= 380 && upright;
                 let (radius, step) = match () {
-                    () if beside => (19, 70),
+                    () if beside => (19, 62),
                     () if zones.low() => (19, 55),
                     () => (23, 66),
                 };
@@ -458,25 +440,17 @@ impl Setup {
                             Item::Who(seat, Who::None),
                             Item::Who(seat, Who::Person),
                             Item::Who(seat, Who::Ai),
+                            Item::Units(seat),
                             Item::Sharp(seat, 1),
                             Item::Sharp(seat, 2),
                             Item::Sharp(seat, 3),
+                            Item::Buildings(seat),
                         ]
                     }
                 };
                 let total = 4 * cell;
-                // At the right his people, large enough to see what they are.
-                let wide = if self.tab == 0 { 0 } else { (total * 37 / 100).clamp(94, 130) };
-                let count = if self.tab == 0 { 4 } else { 3 };
-                let across = ((total - wide - if wide > 0 { 6 } else { 0 }) / count).min(74);
-                let first = left + (total - if wide > 0 { wide + 6 } else { 0 } - count * across) / 2;
-                if wide > 0 {
-                    let (x, y, seat) = (left + total - wide - 5, above + tall + 7, self.tab - 1);
-                    let high = 2 * step - 56;
-                    plan.window = Some([x, y, wide, high]);
-                    plan.bars.push((Bar::Units(seat), [x, y + high + 3, wide, 22]));
-                    plan.bars.push((Bar::Buildings(seat), [x, y + high + 27, wide, 22]));
-                }
+                let (count, across) = (4, (total / 4).min(74));
+                let first = left + (total - count * across) / 2;
                 for (i, item) in (0..).zip(items) {
                     let x = first + (i % count) * across + across / 2;
                     let y = above + tall + 8 + (i / count) * step;
@@ -581,9 +555,8 @@ impl Setup {
     fn is_on(&self, item: Item) -> bool {
         let sits = |seat: usize| self.seats[seat].who != Who::None;
         match item {
-            Item::Size(size) => self.can_be(size),
             Item::Sharp(seat, _) | Item::Step(Bar::Sharp(seat), _) => self.seats[seat].who == Who::Ai,
-            Item::Units(seat) | Item::Buildings(seat) | Item::Step(Bar::People(seat) | Bar::Units(seat) | Bar::Buildings(seat), _) => {
+            Item::Units(seat) | Item::Buildings(seat) | Item::Step(Bar::People(seat), _) => {
                 sits(seat)
             }
             Item::Digit(digit) => matches!(&self.page, Page::Find(typed) if fits(typed, digit)),
@@ -699,8 +672,6 @@ impl Setup {
             Bar::People(seat) => figure(self.seats[seat].look.buildings).1,
             Bar::Who(seat) => self.seats[seat].who.word(),
             Bar::Sharp(seat) => SHARPS[self.seats[seat].sharp as usize - 1],
-            Bar::Units(_) => word!("store.units"),
-            Bar::Buildings(_) => word!("store.buildings"),
         }
     }
 
@@ -756,7 +727,7 @@ impl Setup {
                 self.home = self.ground.unwrap_or_else(|| self.random.pick(&Home::ALL).1);
             }
             Item::Size(size) => self.resize(size),
-            Item::Tab(tab) => (self.tab, self.sees_base) = (tab, false),
+            Item::Tab(tab) => self.tab = tab,
             Item::Who(seat, who) => {
                 (self.seats[seat].who, self.seats[seat].since) = (who, now);
                 self.seated();
@@ -774,27 +745,12 @@ impl Setup {
                 let way = |at: usize, count: usize| if on { (at + 1) % count } else { (at + count - 1) % count };
                 match bar {
                     Bar::Size => {
-                        let mut at = way(self.free.size as usize - 4, 3);
-                        if !self.can_be(at as u32 + 4) {
-                            at = way(at, 3);
-                        }
+                        let at = way(self.free.size as usize - 4, 3);
                         self.resize(at as u32 + 4);
                     }
                     Bar::People(seat) => {
                         let race = Race::ALL[way(self.seats[seat].look.buildings as usize, 6)].1;
                         (self.seats[seat].look, self.seats[seat].since) = (race.into(), now);
-                    }
-                    Bar::Units(seat) => {
-                        self.sees_base = false;
-                        let units = &mut self.seats[seat].look.units;
-                        let at = Dress::ALL.iter().position(|(_, one)| one == units).unwrap_or(0);
-                        *units = Dress::ALL[way(at, 6)].1;
-                    }
-                    Bar::Buildings(seat) => {
-                        self.sees_base = true;
-                        let seat = &mut self.seats[seat];
-                        seat.look.buildings = Race::ALL[way(seat.look.buildings as usize, 6)].1;
-                        seat.since = now;
                     }
                     Bar::Who(seat) => {
                         let who = Who::ALL[way(self.seats[seat].who as usize, 3)].0;
@@ -899,25 +855,20 @@ impl Setup {
             let stage = self.globe.stage.as_mut().expect("it was made");
             self.globe.shot = Some((size, way, Shot::take(stage, room(size, zones))));
         }
-        if let Some([.., wide, high]) = plan.window {
-            let shows = (self.seats[self.tab - 1].look, self.home, self.sees_base, [wide - 2, high - 2]);
-            if self.people.as_ref().is_none_or(|(shown, _)| *shown != shows) {
-                self.people = Some((shows, people(shows.0, shows.1, shows.2, shows.3)));
-            }
-        }
         for (item, _) in &plan.grid {
             match *item {
                 Item::Units(seat) => {
                     let units = self.seats[seat].look.units;
                     if !self.troops.iter().any(|(dress, _)| *dress == units) {
-                        self.troops.push((units, troop(units)));
+                        let look = Look { units, ..Look::default() };
+                        self.troops.push((units, near(look, false, UNIT.0, UNIT.1)));
                         return true;
                     }
                 }
                 Item::Buildings(seat) => {
                     let race = self.seats[seat].look.buildings;
                     if !self.houses.iter().any(|(one, _)| *one == race) {
-                        self.houses.push((race, house(race)));
+                        self.houses.push((race, near(race.into(), true, BASE.0, BASE.1)));
                         return true;
                     }
                 }
@@ -1062,9 +1013,7 @@ impl Setup {
             shape::hexagon(picture, [x, y], if chosen { plan.rung } else { plan.rung - 3 }, tones);
         }
         for (word, [x, y]) in &plan.labels {
-            let small = self.version == Version::Ladder && *word == SIZES[0] && !self.can_be(4);
-            let ink = if small { picture.quiet(Tone::Night) } else { Tone::Snow };
-            text::line(picture, word, *x, y - 5, false, ink);
+            text::line(picture, word, *x, y - 5, false, Tone::Snow);
         }
     }
 
@@ -1083,16 +1032,6 @@ impl Setup {
         picture.fill(left, line, 1, plan.low - line, ink);
         picture.fill(right - 1, line, 1, plan.low - line, ink);
         picture.fill(left, plan.low, right - left, 1, ink);
-        if let (Some([x, y, wide, high]), Some((_, people))) = (plan.window, &self.people) {
-            let sits = self.seats[self.tab - 1].who != Who::None;
-            let border = if sits { picture.quiet(Tone::Night) } else { Tone::Shade };
-            kit::plate::framed(picture, [x, y, wide, high], Tone::Night, border);
-            let side = Tone::side(SIDES[self.tab - 1] as u8);
-            for (at, tone) in people.tones.iter().enumerate().filter(|_| sits) {
-                let (across, down) = ((at % people.width) as i32, (at / people.width) as i32);
-                picture.set(x + 1 + across, y + 1 + down, if *tone == Tone::Red { side } else { *tone });
-            }
-        }
         // A planet as its tab, as large as it is chosen.
         let radius = [11, 15, 19][self.free.size as usize - 4];
         let at = [left + cell / 2, above + plan.figure[1] / 2 + 6];
@@ -1147,21 +1086,18 @@ impl Setup {
     }
 
     fn draw_planet(&self, picture: &mut Picture, zones: &Zones, plan: &Plan) {
-        let [x, y, size] = plan.planet;
+        let [x, y, _] = plan.planet;
         let (wide, new) = (f64::from(zones.width), self.globe.shot.as_ref().map(|(.., shot)| shot));
         let Some((old, ms)) = &self.thrown else {
             return new.into_iter().for_each(|shot| shot.draw(picture, x, y));
         };
-        // Up in an arc and out at the right, the next one from the left.
-        let part = (ms / AWAY).min(1.);
-        if let Some(old) = old.as_ref().filter(|_| part < 1.) {
-            let up = (part * 2.6).sin() * f64::from(size) * 0.5;
-            old.draw(picture, x + (part * part * wide) as i32, y - up as i32);
+        // Out at the right while the next one comes from the left, as if one went on to it. It comes to rest softly.
+        let part = (ms / COMES).min(1.);
+        let way = part * part * part * (part * (part * 6. - 15.) + 10.) * wide;
+        if let Some(old) = old {
+            old.draw(picture, x + way.round() as i32, y);
         }
-        let part = ((ms - AWAY * 0.6) / (COMES - AWAY * 0.6)).clamp(0., 1.);
-        let left = (1. - part).powi(3) * wide;
-        let bounce = (part * TAU / 2.).sin() * (1. - part) * f64::from(size) * 0.3;
-        new.into_iter().for_each(|shot| shot.draw(picture, x - left as i32, y - bounce as i32));
+        new.into_iter().for_each(|shot| shot.draw(picture, x + (way - wide).round() as i32, y));
     }
 }
 
@@ -1342,6 +1278,12 @@ pub(crate) const SCENES: &[Scene] = &[
     ("ladder-friend", || Box::new(Setup::of(Version::Ladder, 5).with_friend())),
     ("tabs-planet", || Box::new(Setup { tab: 0, ..Setup::of(Version::Tabs, 5) })),
     ("arrows-more", || Box::new(Setup { page: Page::More, ..Setup::of(Version::Arrows, 5) })),
+    ("tabs-small", || {
+        let mut setup = Setup::of(Version::Tabs, 5);
+        setup.seats.iter_mut().for_each(|seat| seat.who = Who::Ai);
+        setup.free = Free { size: 4, rivals: 3, ..setup.free };
+        Box::new(setup)
+    }),
     ("friends", || Box::new(Starts(Setup::of(Version::Arrows, 5).with_friend(), false))),
 ];
 
