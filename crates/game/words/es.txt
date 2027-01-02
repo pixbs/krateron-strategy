@@ -279,7 +279,7 @@ base.gives-both: Da 1 de mineral y 1 de energía por turno.
 base.gives-ore: Da 1 de mineral por turno.
 base.seat: El corazón de tu territorio.
 base.units: De aquí salen tus unidades.
-base.new-unit: Si la unidad sale en tu territorio, aún puede moverse. Si sale fuera, ya no.
+base.new-unit: Una unidad nueva en tu territorio aún puede moverse. En terreno nuevo, espera al próximo turno.
 base.lands: Una unidad nueva aún puede moverse, dentro o fuera de tu territorio.
 panels.text: Dan {energy} de energía por turno.
 drill.text: Convierte 3 de energía en {ore} de mineral por turno.
@@ -318,31 +318,35 @@ climbs.text: La próxima {thing} cuesta {price} de mineral. Cada una que tienes 
 climbs.text thing=drill: El próximo {thing} cuesta {price} de mineral. Cada uno que tienes suma 1.
 climbs.text thing=panels: Los próximos {thing} cuestan {price} de mineral. Cada uno que tienes suma 1.
 starves.name: Falta energía
-starves.text units=one: {units} unidad se apaga al final de este turno.
-starves.text: {units} unidades se apagan al final de este turno.
+starves.text units=one: {units} unidad se apaga al final de este turno y la pierdes.
+starves.text: {units} unidades se apagan al final de este turno y las pierdes.
 wins.name: {side} ganan en {turns} turnos
 wins.name turns=1: {side} ganan el próximo turno
 wins.text: Toma más terreno del que puedan recuperar.
 can-win.name: Puedes ganar
-can-win.text: Gana ahora, o sigue hasta que todo el planeta sea tuyo.
+can-win.text: Gana ahora, o sigue hasta que todo el planeta sea tuyo. Más turnos no cuestan puntos.
 hold.name: Terreno suficiente
 hold.text turns=one: Mantenlo {turns} turno más y ganas.
 hold.text: Mantenlo {turns} turnos más y ganas.
 cut.name: Tu territorio está cortado
 cut.text: Cada parte tiene su base y su reserva. Únelas.
+joins.name: Tu territorio está unido
+joins.text: Con una base basta: la otra ya no está. Las reservas también se unen.
+wakes.name: Tu taladro funciona de nuevo
+wakes.text: Convierte {energy} de energía en {ore} de mineral por turno.
 stuck.name: Nadie puede avanzar
 stuck.text: Tras este turno habrás perdido.
 stuck.open: Retira una unidad y la partida sigue.
 rival.lost-base: {side} perdieron una base
-rival.lost-base-text ore=0: Ellos fundan otra.
-rival.lost-base-text: Bien: parte de su mineral es tuyo. Ellos fundan otra.
+rival.lost-base-text ore=0: Construyen otra base mientras les quede una casilla libre.
+rival.lost-base-text: Parte de su mineral es tuyo. Construyen otra base mientras les quede una casilla libre.
 rival.lost-base-fog: Si fundaron otra, está en la niebla.
 rival.cut: {side} están partidos en dos
-rival.cut-energy: 1 de mineral más para ellos. Bien, si allí sus unidades se quedan sin energía.
+rival.cut-energy: Ahora cada parte tiene su base. Donde falte energía, perderán unidades.
 rival.cut-ore: Malo para ti: la nueva base les da 1 de mineral más.
 rival.lost-units units=one: {side} perdieron {units} unidad
 rival.lost-units: {side} perdieron {units} unidades
-rival.lost-units-text: Aisladas, sin lugar para una base.
+rival.lost-units-text: Terreno aislado. No había casillas libres para una base.
 
 goal.name: Objetivo
 goal.hold: Mantén {wanted} de {land} casillas durante {turns} turnos.
@@ -379,15 +383,15 @@ lost.took-two other=green: {side} (rango {rank}) y los verdes (rango {other_rank
 lost.took-two other=blue: {side} (rango {rank}) y los azules (rango {other_rank}) las tomaron.
 lost.took-two: Las tomaron dos. {side}: rango {rank}. {other}: rango {other_rank}.
 lost.took-many: {units} unidades las tomaron.
-lost.cut: {side} las aislaron con un rango {rank} y no cabía otra base.
-lost.cut-two other=red: {side} (rango {rank}) y los rojos (rango {other_rank}) las aislaron y no cabía otra base.
-lost.cut-two other=yellow: {side} (rango {rank}) y los amarillos (rango {other_rank}) las aislaron y no cabía otra base.
-lost.cut-two other=green: {side} (rango {rank}) y los verdes (rango {other_rank}) las aislaron y no cabía otra base.
-lost.cut-two other=blue: {side} (rango {rank}) y los azules (rango {other_rank}) las aislaron y no cabía otra base.
-lost.cut-two: Dos las aislaron y no cabía otra base. {side}: rango {rank}. {other}: rango {other_rank}.
-lost.cut-many: {units} unidades las aislaron y no cabía otra base.
-lost.cut-some units=one: {units} unidad quedó aislada y no cabía otra base.
-lost.cut-some: {units} unidades quedaron aisladas y no cabía otra base.
+lost.cut: {side} las aislaron con un rango {rank}. No había casillas libres para una base.
+lost.cut-two other=red: {side} (rango {rank}) y los rojos (rango {other_rank}) las aislaron. No había casillas libres para una base.
+lost.cut-two other=yellow: {side} (rango {rank}) y los amarillos (rango {other_rank}) las aislaron. No había casillas libres para una base.
+lost.cut-two other=green: {side} (rango {rank}) y los verdes (rango {other_rank}) las aislaron. No había casillas libres para una base.
+lost.cut-two other=blue: {side} (rango {rank}) y los azules (rango {other_rank}) las aislaron. No había casillas libres para una base.
+lost.cut-two: Dos las aislaron. No había casillas libres para una base. {side}: rango {rank}. {other}: rango {other_rank}.
+lost.cut-many: {units} unidades las aislaron. No había casillas libres para una base.
+lost.cut-some units=one: {units} unidad quedó aislada. No había casillas libres para una base.
+lost.cut-some: {units} unidades quedaron aisladas. No había casillas libres para una base.
 lost.dark count=1: No tenía energía.
 lost.dark: No tenían energía.
 lost.dark-some units=one: {units} no tenía energía.
@@ -405,7 +409,7 @@ since.it-took-both: Tomó tu rango {lost} y tu {thing}.
 since.it-took-both thing=panels: Tomó tu rango {lost} y tus {thing}.
 since.base: Tu base cayó. Aquí se levanta una nueva.
 since.dark: Tu unidad no tenía energía.
-since.cut-off: Tu unidad quedó aislada y no cabía otra base.
+since.cut-off: Tu unidad quedó aislada. No había casillas libres para una base.
 since.land: Era tuyo hace un turno.
 
 # LESSONS: four rows of about 22 letters.
@@ -416,7 +420,7 @@ lesson-name.skills: Habilidades
 lesson-name.bases: Bases
 lesson.land: Una unidad toma una casilla por turno. Toca la unidad, y luego una casilla clara.
 lesson.unit: Tu base vende unidades por mineral. Cada una toma una casilla por turno.
-lesson.energy: Las unidades la comen, el terreno la da. Toma terreno, o una se apaga.
+lesson.energy: Las unidades la comen, el terreno la da. Toma terreno, o una se apaga y la pierdes.
 lesson.skills: Paga con mineral para aprender una. Solo vale en este planeta.
 lesson.bases: Un rango 2 entra en una base. Un cuarto de su mineral es tuyo.
 lesson.rank-2: Asciende una unidad al rango 2. Puede tomar rango 1, taladros y bases.
@@ -535,7 +539,7 @@ map.of-all: {now} de {all}
 map.win: Gana {galaxy}
 map.win-of: Gana {needs} de {all}
 map.you-have: Tienes
-map.you-get: Consigues
+map.you-get: Premio
 cloud.home: Hogar
 cloud.lost: Cosas perdidas
 cloud.swapped: Casas trocadas
@@ -602,6 +606,7 @@ store.unfit: No combina con este suelo
 store.buy: Comprar
 store.use: Usar
 store.in-use: En uso
+store.free: Para el juego libre
 store.yours: Ya lo tienes
 store.short coins=one: Falta {coins} moneda
 store.short: Faltan {coins} monedas

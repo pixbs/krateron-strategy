@@ -222,7 +222,7 @@ base.gives-both: Her tur 1 cevher ve 1 enerji verir.
 base.gives-ore: Her tur 1 cevher verir.
 base.seat: Toprağının merkezi.
 base.units: Birimler buradan çıkar.
-base.new-unit: Yeni birim kendi toprağında hemen yürür. Dışarı çıkarsa hamlesi biter.
+base.new-unit: Yeni birim kendi toprağında yürüyebilir. Yeni toprağa koyarsan hamlesini yapmış olur.
 base.lands: Yeni birim kendi toprağında da dışarıda da hemen yürür.
 panels.text: Her tur {energy} enerji verir.
 drill.text: Her tur 3 enerjiyi {ore} cevhere çevirir.
@@ -257,28 +257,32 @@ turn.name: Sıra: {side}
 climbs.name: Fiyat artıyor
 climbs.text: Sonraki {thing} {price} cevher. Sendeki her {thing} 1 ekler.
 starves.name: Enerji yetmiyor
-starves.text: Bu turun sonunda {units} birim söner.
+starves.text: {units} birim bu turdan sonra söner ve yok olur.
 # The name of a plate has room for some 19 letters: what happens then stands in the text.
 wins.name: {side}: {turns} tur kaldı
 wins.text: Sonra kazanırlar. Öyle çok toprak al ki hepsini geri alamasınlar.
 can-win.name: Kazanabilirsin
-can-win.text: Şimdi kazan ya da bütün gezegen senin olana dek oyna.
+can-win.text: Şimdi kazan ya da bütün gezegen senin olana dek oyna. Fazla turlar puanını düşürmez.
 hold.name: Toprak yeter
 hold.text: {turns} tur daha tut, sonra kazanırsın.
 cut.name: Toprağın bölündü
 cut.text: Her parçanın kendi üssü ve deposu var. Onları birleştir.
+joins.name: Toprağın birleşti
+joins.text: Tek üs yeter: öbürü artık yok. Depoları da birleşti.
+wakes.name: Matkabın yine çalışıyor
+wakes.text: Her tur {energy} enerjiyi {ore} cevhere çevirir.
 stuck.name: Kimse ilerleyemiyor
 stuck.text: Bu turdan sonra kaybedersin.
 stuck.open: Bir birimi geri çek, oyun devam etsin.
 rival.lost-base: {side} bir üs yitirdi
-rival.lost-base-text ore=0: Yeni bir üs kurdular.
-rival.lost-base-text: Güzel: onların cevherinden bir kısmı senin. Yeni bir üs kurdular.
+rival.lost-base-text ore=0: Tek bir boş karoları bile varsa yenisini kurarlar.
+rival.lost-base-text: Cevherlerinin bir kısmı senin. Tek bir boş karoları bile varsa yeni bir üs kurarlar.
 rival.lost-base-fog: Yeni bir üs kurdularsa sisin içindedir.
 rival.cut: {side} ikiye bölündü
-rival.cut-energy: Yeni üs onlara fazladan 1 cevher verir. Ama oradaki birimleri aç kalırsa işine gelir.
+rival.cut-energy: Artık her parçanın kendi üssü var. Enerjinin yetmediği yerde birimler söner ve yok olur.
 rival.cut-ore: Senin için kötü: yeni üs onlara fazladan 1 cevher verir.
 rival.lost-units: {side} {units} birim yitirdi
-rival.lost-units-text: Bağlantıları kesildi, üs için yer yoktu.
+rival.lost-units-text: Bağlantıları kesildi, üs için boş karo kalmadı.
 
 # What wins.
 goal.name: Hedef
@@ -306,10 +310,10 @@ lost.bases: {bases} üs
 lost.took: {side}, {rank}. rütbe birimle aldı.
 lost.took-two: {side} {rank}., {other} {other_rank}. rütbe birimle aldı.
 lost.took-many: {units} birim birden aldı.
-lost.cut: {side}, {rank}. rütbe birimle bağlantını kesti. Üsse yer kalmadı.
-lost.cut-two: {side} {rank}., {other} {other_rank}. rütbe birimle bağlantını kesti. Üsse yer kalmadı.
-lost.cut-many: {units} birim bağlantını kesti. Üsse yer kalmadı.
-lost.cut-some: {units} birimin bağlantısı kesildi. Üsse yer kalmadı.
+lost.cut: {side}, {rank}. rütbe birimle bağlantını kesti. Üs için boş karo kalmadı.
+lost.cut-two: {side} {rank}., {other} {other_rank}. rütbe birimle bağlantını kesti. Üs için boş karo kalmadı.
+lost.cut-many: {units} birim bağlantını kesti. Üs için boş karo kalmadı.
+lost.cut-some: {units} birimin bağlantısı kesildi. Üs için boş karo kalmadı.
 lost.dark: Enerjileri yoktu.
 lost.dark count=1: Enerjisi yoktu.
 lost.dark-some: {units} birimin enerjisi yoktu.
@@ -323,7 +327,7 @@ since.it-took-unit: Senin {lost}. rütbeden bir birimini aldı.
 since.it-took-both: Senden aldı: {lost}. rütbeden bir birim ve {thing}.
 since.base: Üssün düştü. Burada yenisi duruyor.
 since.dark: Biriminin enerjisi yoktu.
-since.cut-off: Biriminin bağlantısı kesildi, üs için yer yoktu.
+since.cut-off: Biriminin bağlantısı kesildi, üs için boş karo kalmadı.
 since.land: Bir tur önce senindi.
 
 # LESSONS: four rows of about 22 letters.
@@ -334,7 +338,7 @@ lesson-name.skills: Beceriler
 lesson-name.bases: Üsler
 lesson.land: Birim turda bir karo alır. Ona dokun, sonra parlak bir karoya.
 lesson.unit: Üssün cevherle birim satar. Her biri turda bir karo alır.
-lesson.energy: Birimler enerji yer, toprak enerji verir. Toprak al, yoksa bir birim söner.
+lesson.energy: Birimler onu yer, toprak verir. Toprak al, yoksa bir birim söner ve yok olur.
 lesson.skills: Cevherle bir beceri öğren. Bu gezegen bitene dek kalır.
 lesson.bases: 2. rütbe birim üsse girer. Cevherinin dörtte biri senin olur.
 lesson.rank-2: Bir birimi yükselt. 2. rütbe olur: 1. rütbe birimi, matkabı ve üssü alır.
@@ -525,6 +529,7 @@ store.unfit: Bu zemine uymuyor
 store.buy: Satın al
 store.use: Kullan
 store.in-use: Kullanımda
+store.free: Serbest oyun için
 store.yours: Sende var
 store.short: {coins} jeton eksik
 store.price: {coins} jeton
