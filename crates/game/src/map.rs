@@ -525,9 +525,6 @@ impl Map {
                 }
             }
             At::Galaxy(one) => {
-                if one > 0 {
-                    keys.push((Item::Page(one - 1), "back", called(one - 1), 0));
-                }
                 // From a complete galaxy the way goes on.
                 if self.is_there(one + 1) {
                     keys.push((Item::Page(one + 1), "", called(one + 1), STAR));
@@ -751,6 +748,7 @@ impl Map {
                 self.around(item, &space, &space.stand(self.at, self.time))
             }
             Item::Thing => self.thing(zones).map_or([0; 4], |(_, place)| place),
+            Item::Page(one) if At::Galaxy(one + 1) == self.at => seats(zones)[0],
             Item::Coins => corners(zones, self.coins)[0],
             Item::Pause => corners(zones, self.coins)[1],
             _ => {
@@ -809,6 +807,12 @@ impl Map {
     /// Its suns, and that of free play and of the weekly planet: they stand in every galaxy.
     fn things_of(one: usize) -> impl Iterator<Item = Item> {
         Self::systems(one).map(Item::Galaxy).chain([Item::Free, Item::Week])
+    }
+
+    /// The same, and the way back to the galaxy before: it has no key, one swipes. Who listens needs it all the same.
+    fn spoken(&self) -> Vec<Item> {
+        let before = if let At::Galaxy(one) = self.at { one.checked_sub(1).map(Item::Page) } else { None };
+        self.items().into_iter().chain(before).collect()
     }
 
     fn items(&self) -> Vec<Item> {
@@ -967,6 +971,17 @@ impl Map {
                 let now = self.over.filter(|over| matches!(over, Item::Free | Item::Week)).unwrap_or(now);
                 let now = things.iter().position(|item| *item == now);
                 let count = things.len() as i32;
+                // By the keys one goes on from the last sun to the next galaxy, and back from the first one.
+                if let (At::Galaxy(one), Some(now)) = (self.at, now) {
+                    let to = match step {
+                        1 if now as i32 + 1 == count && self.is_there(one + 1) => Some(one + 1),
+                        -1 if now == 0 => one.checked_sub(1),
+                        _ => None,
+                    };
+                    if let Some(to) = to {
+                        return self.tap(Item::Page(to), zones, shared);
+                    }
+                }
                 let to = now.map_or(if step > 0 { 0 } else { count - 1 }, |now| now as i32 + step);
                 let to = things[to.rem_euclid(count) as usize];
                 self.flight = None;
@@ -1555,16 +1570,38 @@ impl Map {
                 space::disc(picture, spot, 2., Tone::Glacier);
             }
         }
-        let goes = (self.time * 2.5) as i32 % 4;
-        let [before, mut next] = space.doors(here);
-        if zones.upright {
-            // Between the coins and the pause, or below them where the way runs there.
-            let [coins, pause] = corners(zones, self.coins);
-            let is_free = next[0] > coins[0] + coins[2] + 8 && next[0] < pause[0] - 8;
-            next[1] = zones.top + if is_free { 4 } else { 30 };
+        if self.pull != 0. || self.flight.is_some() {
+            // On the way the line runs on without them.
+            return;
         }
-        let doors = [(before, 1, here > 0), (next, -1, here + 1 < count)];
-        for (spot, inwards, _) in doors.into_iter().filter(|(.., is_there)| *is_there) {
+        let goes = (self.time * 2.5) as i32 % 4;
+        let end = {
+            let k = usize::from(zones.upright);
+            space.window[k] + space.window[k + 2]
+        };
+        let mut doors = Vec::new();
+        if here > 0 {
+            let along = if zones.upright { end - 8 } else { 8 };
+            let mut spot = space.way_at(here, here, along);
+            spot[usize::from(zones.upright)] = if zones.upright { end } else { 0 };
+            doors.push((spot, 1));
+        }
+        if here + 1 < count {
+            let mut spot = space.way_at(here, here + 1, if zones.upright { zones.top + 12 } else { end - 8 });
+            if zones.upright {
+                // Between the coins and the pause, or below them where the way runs there.
+                let [coins, pause] = corners(zones, self.coins);
+                let is_free = spot[0] > coins[0] + coins[2] + 8 && spot[0] < pause[0] - 8;
+                if !is_free {
+                    spot = space.way_at(here, here + 1, zones.top + 38);
+                }
+                spot[1] = zones.top + if is_free { 4 } else { 30 };
+            } else {
+                spot[0] = end;
+            }
+            doors.push((spot, -1));
+        }
+        for (spot, inwards) in doors {
             // Its tip lies near the edge, and it steps towards it.
             let step = if zones.upright { -inwards } else { inwards };
             let (k, mut tip) = (usize::from(zones.upright), spot);
@@ -1754,6 +1791,7 @@ impl Map {
                 words::commas(&[word!("said.coins", now = self.coins).as_str(), word!("key.store")])
             }
             Item::Pause => word!("said.pause").into(),
+            Item::Page(one) => called(one).into(),
             _ => named(item).unwrap_or_default(),
         }
     }
@@ -1967,7 +2005,7 @@ impl Place for Map {
         }
         let control =
             |item| Control { name: self.name(item), place: self.place(item, &zones), on: self.is_on(item) };
-        self.items().into_iter().map(control).collect()
+        self.spoken().into_iter().map(control).collect()
     }
 
     fn press(&mut self, shared: &mut Shared, control: usize) {
@@ -1975,7 +2013,7 @@ impl Place for Map {
             return crate::place::touch(self, shared, control);
         }
         // Not by its place: the planets go on.
-        let item = self.items().get(control).copied();
+        let item = self.spoken().get(control).copied();
         if let Some(item) = item.filter(|_| self.leaves.is_none()) {
             self.tap(item, &Zones::new(&shared.screen), shared);
         }

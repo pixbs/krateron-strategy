@@ -586,35 +586,47 @@ impl Space {
         is_page && spot[k] >= self.window[k] + self.window[k + 2]
     }
 
-    /// The way from the last sun of a galaxy to the first one of the next: off the one screen, and on from the edge of
-    /// the other one.
+    /// A spot on the way from the last sun of the galaxy before to the first one of this one, 0 to 1. It is one smooth
+    /// curve that leaves and arrives in the direction in which the galaxies lie.
+    fn way(&self, camera: &Camera, one: usize, part: f64) -> [f64; 2] {
+        let k = usize::from(self.upright);
+        let [from, to] = [one * EACH - 1, one * EACH]
+            .map(|sun| [0, 1].map(|i| self.middle[i] + (self.suns[sun][i] - camera.at[i]) * camera.zoom));
+        let half = mix(from[k], to[k], 0.5);
+        let (mut a, mut b) = (from, to);
+        (a[k], b[k]) = (half, half);
+        let rest = 1. - part;
+        [0, 1].map(|i| {
+            rest.powi(3) * from[i] + 3. * rest * part * (rest * a[i] + part * b[i]) + part.powi(3) * to[i]
+        })
+    }
+
     fn draw_way(&self, picture: &mut Picture, camera: &Camera, one: usize) {
-        let (k, out) = (usize::from(self.upright), &self.outs[one]);
-        let edge = match self.upright {
-            true => out.at[1] + (self.page - self.middle[1]) / out.zoom,
-            false => out.at[0] - self.middle[0] / out.zoom,
-        };
-        let at_edge = |mut sun: [f64; 2]| {
-            sun[k] = edge;
-            sun
-        };
-        let (from, to) = (self.suns[one * EACH - 1], self.suns[one * EACH]);
-        let way = [from, at_edge(from), at_edge(to), to].map(|spot| self.seen(camera, spot));
-        for two in way.windows(2) {
-            line(picture, two[0], two[1], Tone::Glacier, 3, |spot| {
-                // Where one galaxy is at rest the edge itself is not seen.
-                two[0][k] == two[1][k] && spot[k] <= 0 || self.is_covered(camera, spot)
-            });
+        const STEPS: i32 = 900;
+        let (mut last, mut far) = (self.way(camera, one, 0.), 0.);
+        for i in 1..=STEPS {
+            let spot = self.way(camera, one, f64::from(i) / f64::from(STEPS));
+            far += (spot[0] - last[0]).hypot(spot[1] - last[1]);
+            last = spot;
+            let [x, y] = spot.map(|far| far.round() as i32);
+            if far % 6. < 3. && !self.is_covered(camera, [x, y]) {
+                picture.set(x, y, Tone::Glacier);
+            }
         }
     }
 
-    /// Where the way comes in, and where it goes out: lying at the left and the right edge, upright above the plate and
-    /// at the top.
-    pub fn doors(&self, one: usize) -> [[i32; 2]; 2] {
-        let sun = |place: usize| self.seen(&self.outs[one], self.suns[one * EACH + place]);
-        let ([x, y], [u, v]) = (sun(0), sun(EACH - 1));
-        let [left, top, wide, high] = self.window;
-        if self.upright { [[x, top + high], [u, 0]] } else { [[0, y], [left + wide, v]] }
+    /// Where the way to this galaxy from the one before is so many pixels down, lying to the right, while one is at
+    /// `here`.
+    pub fn way_at(&self, here: usize, one: usize, along: i32) -> [i32; 2] {
+        let k = usize::from(self.upright);
+        let spot = |part: f64| self.way(&self.outs[here], one, part);
+        let grows = spot(1.)[k] > spot(0.)[k];
+        let (mut low, mut high) = (0., 1.);
+        for _ in 0..16 {
+            let middle = mix(low, high, 0.5);
+            if (spot(middle)[k] < along.into()) == grows { low = middle } else { high = middle }
+        }
+        spot(low).map(|far| far.round() as i32)
     }
 
     /// Stars without a form: nobody has made a map of them, and they have no end.
