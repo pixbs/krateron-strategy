@@ -16,6 +16,10 @@ planet.38.claim.1.machine: Piantare. Annaffiare. Erbaccia trovata. Molte erbacce
 planet.38.win.1.machine: Campo sparito. Andare al campo. Campo sparito. Andare al campo.
 planet.38.win.2.ring: Lo ripeterà finché qualcuno non la ferma.
 planet.38.win.3.hood: Mi ha dato dell'erbaccia.
+planet.38.again.1.machine: Oggetto conosciuto in campo 12. È l'erbaccia. Togliere erbaccia.
+planet.38.hardstart.1.machine: Campo perso. Motivo: troppo poco campo. Nuovo ordine: piantare al doppio della velocità.
+planet.38.hardstart.2.ring: Adesso le sue guglie si diffondono al doppio della velocità. E da entrambe le parti si comincia con meno minerale.
+planet.38.visit.1.machine: Erbaccia era qui. Andata via.|Riservare posto a erbaccia.
 
 planet.39: Officina
 planet.39.card: La macchina rompe ciò che ripara.|Vinci con 12 di minerale a turno.
@@ -27,6 +31,10 @@ planet.39.claim.1.machine: Pezzo rotto trovato. Pezzo rotto trovato. Pezzo rotto
 planet.39.win.1.machine: Nessun pezzo trovato. Cercare. Nessun pezzo trovato. Cercare.
 planet.39.win.2.hood: Il mio mantello ha un buco.
 planet.39.win.3.machine: Pezzo rotto trovato.
+planet.39.again.1.machine: Oggetto conosciuto trovato. Nessun pezzo rotto. Rompere pezzo.
+planet.39.hardstart.1.machine: Tutti i pezzi riparati. Rompere pezzo. Pezzo riparato troppo bene. Mandare grado 2 a rompere pezzo.
+planet.39.hardstart.2.ring: Adesso conosce il Grado 2. E stavolta per vincere ci servono 15 di minerale a turno.
+planet.39.visit.1.machine: Buco nel mantello riparato.|Nessun buco. Fare buco.
 
 planet.50: Sede centrale
 planet.50.card: Gli ordini partono da qui.|Prendila, e le macchine ti ascoltano.
@@ -43,3 +51,8 @@ planet.50.win.3.machine: Risposta trovata. Basta così.
 planet.50.win.4.machine: Campo spento. Officina spenta. Luci spente.
 planet.50.win.5.machine: Una luce resta accesa. Motivo: qualcuno potrebbe tornare a casa.
 planet.50.win.6.hood: Mi è entrato qualcosa nella visiera. Non guardarmi.
+planet.50.again.1.machine: Qualcuno alla porta. Qualcuno di conosciuto. Rapporto: luce rimasta accesa tutto il tempo.
+planet.50.hardstart.1.machine: Una luce resta accesa. Luce mangia energia. Pannelli danno energia. Ordine: proteggere pannelli.
+planet.50.hardstart.2.ring: Ha messo una torre accanto a due dei suoi pannelli. Lì un grado 1 non entra più.
+planet.50.hardstart.3.hood: Una torre, per una lucina sola. Mi è entrato di nuovo qualcosa nella visiera.
+planet.50.visit.1.machine: Luce accesa. Nessuno venuto.|Resta accesa. Stesso motivo.

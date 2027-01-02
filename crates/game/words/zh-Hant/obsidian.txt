@@ -12,6 +12,10 @@ planet.47.win.1.hood: 你很厲害耶。錄取了。
 planet.47.win.2.hood: 我的基地被小偷偷了。我漂亮的基地。從那之後，我就沒睡過覺。
 planet.47.win.3.ring: 什麼時候的事？
 planet.47.win.4.hood: 今天早上。
+planet.47.again.1.hood: 噓。又是你。不要揮手啦。我們從來沒見過喔。
+planet.47.hardstart.1.hood: 噓。我的隊伍想再跟你打一次。上次打完，他們每天都在練。
+planet.47.hardstart.2.hood: 有一支練到2級了耶。我好驕傲。不是啦，我是說，你要小心。
+planet.47.visit.1.hood: 隊伍問我，那是誰啊。|我說：我徒弟啦。
 
 planet.34: 瞭望台
 planet.34.card: 佔住中間，每條路都看得到。|現在藍方佔著。
@@ -21,6 +25,11 @@ planet.34.start.3.ring: 所有的路都在中間交會。用2級小隊把藍方�
 planet.34.claim.1.hood: 看得出來，你是老手喔。
 planet.34.win.1.ring: 做得好。這一邊，去兜帽基地的路通了。
 planet.34.win.2.hood: 以後要偷，也絕對不偷你的。
+planet.34.again.1.hood: 這下你真的是老手了。我知道。我都有在看喔。
+planet.34.hardstart.1.hood: 那群小偷又回到瞭望台了。而且他們知道你上次是怎麼拿下的。
+planet.34.hardstart.2.hood: 這件事我可能講過幾次啦。有點大聲。可是真的很精彩嘛。
+planet.34.hardstart.3.ring: 這次中間是一支2級小隊，2級拿不下2級。去拿下養著它的地。
+planet.34.visit.1.hood: 我在這上面，沒人看得到。|我還揮了揮手，確認過了。
 
 planet.48: 安靜的星球
 planet.48.card: 每回合產出13點能量就贏，|要比藍方佔夠地更快。
@@ -32,6 +41,10 @@ planet.48.claim.1.hood: 小聲一點啦。這是安靜的星球耶。
 planet.48.win.1.hood: 你聽。又安靜了。
 planet.48.win.2.hood: 我都忘了，安靜有多無聊。
 planet.48.win.3.ring: 離兜帽的基地又近了一步。
+planet.48.again.1.hood: 你回來了，太好了。這裡安靜到有點吵。
+planet.48.hardstart.1.hood: 這裡安靜到聽得見石林在長。現在它們長得比以前快一倍喔。
+planet.48.hardstart.2.hood: 那群小偷也回來了，礦石還更多。他們說是來享受清靜的。那是我的清靜耶。
+planet.48.visit.1.hood: 好安靜。我現在都在這裡想事情。|還沒想到什麼。但想得很安靜。
 
 planet.49: 被偷的基地
 planet.49.card: 幫他奪回基地。有一座哨塔|守著，但門它守不到。
@@ -49,3 +62,8 @@ planet.49.win.7.hood: 而且你打得那麼好。帶我一起走好不好？
 planet.49.win.8.ring: 這不是我能決定的，兜帽。帶頭的另有其人。你說呢？
 planet.49.win.9.hood: 你一句話都沒說。
 planet.49.win.10.hood: 那就是沒說不行。我去拿斗篷。
+planet.49.again.1.hood: 有客人！跟上次同一位。這樣也算啦。拜託小心那扇門。
+planet.49.hardstart.1.hood: 好消息。我的基地又被偷了。我去拜託我的隊伍，他們很樂意幫忙喔。
+planet.49.hardstart.2.ring: 你拜託他們來偷你的基地。
+planet.49.hardstart.3.hood: 被偷了，才有人來嘛。可是他們當真了，連「3級小隊」都學會了。
+planet.49.visit.1.hood: 今天也沒有人來偷。|我門都開著耶。還是沒有。

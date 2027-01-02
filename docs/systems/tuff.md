@@ -18,11 +18,11 @@ Open from the start. One planet after the other. Blue is the other half of basal
 | 32 | Their drill shuts the gate. Panels sleep under the ice. | Their drill shuts your only way out. Rank 1 cannot take it. Rank 2 can. / Pay ore to learn Rank 2, then raise a unit. What you learn lasts for this planet. / Units eat energy, land gives it. Raise both, and one goes dark. | Panels slept under this ice. They feed two. Take them with you. / Some of their units came over to us. They are tired of this. |
 | 33 | Their leader has a base here. Take it, or lose yours. | Their leader has the main base here. Rank 2 walks into bases. Theirs into yours too. / Learn it here too, raise a unit, and take their base first. / Your drill turns 3 energy into 2 ore. You know Panels here: each feeds two. | Basalt is one people again. The drill is yours. / Their leader asked for work. I said: count the spires. / A message. Somebody called Hood. He says it is urgent, and very sad. |
 
-| Planet | Hard, the second time |
-|---|---|
-| 31 | Blue starts with a tile, a unit and 1 ore more. Red has 3 ore more |
-| 32 | Red knows Rank 2, but starts with 1 ore and without a drill. Blue starts with a unit and 2 ore more |
-| 33 | Blue plays greedy, has Rank 2 and 7 ore, starts with a unit of rank 2 at the neck, and 60 % has to be held for 3 turns |
+| Planet | Why there is trouble again | Hard, the second time |
+|---|---|---|
+| 31 | Some went back to the blue light: red did not suit them | Blue starts with a tile, a unit and 1 ore more. Red has 3 ore more |
+| 32 | The units that came over have rested. They went back and took the drill along | Red knows Rank 2, but starts with 1 ore and without a drill. Blue starts with a unit and 2 ore more |
+| 33 | Their leader gave up counting the spires and wants his old work back | Blue plays greedy, has Rank 2 and 7 ore, starts with a unit of rank 2 at the neck, and 60 % has to be held for 3 turns |
 
 The other moments, first heard here:
 
@@ -43,7 +43,7 @@ The other moments, first heard here:
 
 ## The words
 
-Who the figures are and how each of them talks: `docs/story.md`. `before`: when the match opens. `match`: once, at the moment that fits. `after`: at the win. Behind a name stands the mood.
+Who the figures are and how each of them talks: `docs/story.md`. `before`: when the match opens. `match`: once, at the moment that fits. `after`: at the win. `again`: before a planet that was won, in place of `before`. `hardstart`: before the second visit, in place of `before`. `visit`: on its card once it is won, two rows with " / " between them. Behind a name stands the mood.
 
 ### 1. First steps
 | When | Who | Words |
@@ -57,6 +57,11 @@ Who the figures are and how each of them talks: `docs/story.md`. `before`: when 
 | match | Ring, alarm | They have almost enough. Take land from them, now. |
 | after | Ring, glad | The first planet is back. From now on you can learn Rank 2. |
 | after | Ring, calm | Two to go. Now they know that we are coming. |
+| again | Ring, calm | The first planet, once more. You know where to tap. |
+| hardstart | Ring, calm | Good, you are awake. This time, so are they. |
+| hardstart | Ring, low | Some here went back to the blue light. They say red did not suit them. |
+| hardstart | Ring, thinking | They start with more land and one unit more. We brought more ore. |
+| visit | Ring | All lights here are red again. / One blinks blue. Out of habit. |
 
 ### 2. The closed gate
 | When | Who | Words |
@@ -68,6 +73,10 @@ Who the figures are and how each of them talks: `docs/story.md`. `before`: when 
 | match | Ring, calm | That is enough land. Now hold it until you can win. |
 | after | Ring, glad | Panels slept under this ice. They feed two. Take them with you. |
 | after | Ring, thinking | Some of their units came over to us. They are tired of this. |
+| again | Ring, calm | The gate again. It is as closed as the first time. Rank 2 still opens it. |
+| hardstart | Ring, low | The units that came over to us have rested. They went back, and took our drill along. |
+| hardstart | Ring, calm | So the gate is shut again, and we have hardly any ore. But you know Rank 2 from the start. |
+| visit | Ring | Those who came over sleep / where the panels slept. |
 
 ### 3. The other leader, final
 | When | Who | Words |
@@ -79,3 +88,8 @@ Who the figures are and how each of them talks: `docs/story.md`. `before`: when 
 | after | Ring, glad | Basalt is one people again. The drill is yours. |
 | after | Ring, calm | Their leader asked for work. I said: count the spires. |
 | after | Ring, surprised | A message. Somebody called Hood. He says it is urgent, and very sad. |
+| again | Ring, calm | Their leader looked up when you came, and lost count. He says that is your fault. |
+| hardstart | Ring, worried | Their leader gave up counting the spires. He says they grow behind his back. |
+| hardstart | Ring, thinking | Now he wants his old work back. He knows Rank 2, and one of his units has rank 2 already. |
+| hardstart | Ring, calm | This time the land has to be held for 3 turns. |
+| visit | Ring | Their leader counts spires. / They grow faster than he can. |

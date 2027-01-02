@@ -14,6 +14,11 @@ planet.52.start.6.ring: Onun toprağı çevrende tek bir uzun hat. Böl onu, her
 planet.52.win.1.lady: Hâlâ orada.
 planet.52.win.2.hood: Büyüdü bile.
 planet.52.win.3.lady: Bizden haber alacaksınız. Pek güzel bir el yazısıyla.
+planet.52.again.1.lady: Affedersiniz. Yine o. Oysa tam gözümüz alışmıştı.
+planet.52.hardstart.1.lady: Size yazdık. Kendi elimizle. Cevap gelmedi. Tek kelime bile.
+planet.52.hardstart.2.ring: Normaldir. Mektup yazdığınız kişi bugüne kadar tek kelime etmedi.
+planet.52.hardstart.3.lady: O hâlde daha açık olacağız. Bunun için 2. rütbeyi öğrendik.
+planet.52.visit.1.lady: Hâlâ oradasınız. Biz öbür yana|bakıyoruz. Yorucu oluyor.
 
 planet.42: Bahçe
 planet.42.card bought=1: Üssün onun bahçesini gölgeliyor.|Hanımefendi iki yandan geliyor.
@@ -28,6 +33,11 @@ planet.42.win.1.lady: Bahçemin içinden geçtiniz.
 planet.42.win.2.hood: Yoldan hiç çıkmadım.
 planet.42.win.3.lady: Orada yol yok.
 planet.42.win.4.hood: Artık var.
+planet.42.again.1.lady: Yine bahçemdesiniz. Saat de dört. Tabii ki dört.
+planet.42.hardstart.1.lady: Yolunuz açılalı beri Sarı ile Yeşil, bankın yolun hangi yanında duracağı konusunda anlaşamıyor.
+planet.42.hardstart.2.lady: Bu tartışma için ikisi de 2. rütbeyi öğrendi. Bütün cevherleri gitti. Siz yine bakmayın, lütfen.
+planet.42.hardstart.3.ring: 2. rütbeyi biliyorlar ama cevherleri yok. Bu sefer bize daha çok toprak gerek.
+planet.42.visit.1.lady: Bahçemde bir yol var.|Onu düzelttik.
 
 planet.43: Teras
 planet.43.card: Burada hiçliği seyrederdi.|Şimdi seni görüyor.
@@ -39,6 +49,11 @@ planet.43.win.1.lady bought=1: Akşam ışığında üssünüz neredeyse...
 planet.43.win.1.lady: Akşam ışığında sütunlarınız neredeyse...
 planet.43.win.2.ring: Neredeyse ne?
 planet.43.win.3.lady: Hiç. Gidin buradan.
+planet.43.again.1.lady: Yine siz. Bir süre buradan hiçbir şey görünmedi. Pek hoştu.
+planet.43.hardstart.1.lady: Güya akşamları burada oturulup sizden yana bakılıyormuş. Doğru değil.
+planet.43.hardstart.2.lady: Kanıt olarak Sarı da Yeşil de 2. rütbe birer birim gönderiyor. Akşama kalmadan gitmiş olursunuz.
+planet.43.hardstart.3.ring: İkisi de 2. rütbe bir birimle başlıyor. Bizimki yanımızda değil. Bu sefer de toprağın yarısı gerek.
+planet.43.visit.1.lady: Sandalyeler size dönmüş.|Rüzgâr yapmıştır.
 
 planet.45: En güzel manzara
 planet.45.card: En güzel manzara. Onu al,|seninle konuşmak zorunda.
@@ -56,3 +71,8 @@ planet.45.win.5.lady: Bakın. Sütununuz artık manzarayı bozmuyor. Manzaranın
 planet.45.win.6.hood: Peki ben nerede durayım?
 planet.45.win.7.lady bought=1: Üssün arkasında.
 planet.45.win.7.lady: Sütunun arkasında.
+planet.45.again.1.lady: Geldiniz demek. Biraz sola, lütfen. Geçen sefer tam yerindeydiniz.
+planet.45.hardstart.1.lady: Manzarayı bir konuğa gösterdik. Mavi'ye. Ona göre siz fazla solda duruyorsunuz.
+planet.45.hardstart.2.lady: Sarı başka diyor, Yeşil bambaşka. Şimdi üçü birden yerinizi değiştiriyor. Ne dağınıklık.
+planet.45.hardstart.3.ring: Ortada üçüncü bir rakip var. Bu sefer bize daha çok toprak gerek, onu da 3 tur elde tutmalıyız.
+planet.45.visit.1.lady: Sizi konuklara gösteriyoruz.|Lütfen kımıldamayın.

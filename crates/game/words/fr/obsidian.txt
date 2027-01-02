@@ -13,6 +13,10 @@ planet.47.win.1.hood: Tu as le niveau. Je t’engage.
 planet.47.win.2.hood: Des voleurs ont pris ma base. Ma belle base. Je n’en dors plus.
 planet.47.win.3.ring: C’était quand ?
 planet.47.win.4.hood: Ce matin.
+planet.47.again.1.hood: Psst. Encore toi. Ne me fais pas signe. On ne se connaît pas.
+planet.47.hardstart.1.hood: Psst. Ma troupe veut sa revanche. Depuis la première fois, elle s’entraîne tous les jours.
+planet.47.hardstart.2.hood: Une de mes unités est passée au rang 2. Je suis si fier. Je veux dire : méfie-toi.
+planet.47.visit.1.hood: Ma troupe demande qui c’était.|J’ai dit : c’est mon élève.
 
 planet.34: Le poste de guet
 planet.34.card: Qui tient le milieu voit tout.|Ce sont les Bleus qui le tiennent.
@@ -22,6 +26,11 @@ planet.34.start.3.ring: Tous les chemins se croisent au milieu. Un rang 2 en cha
 planet.34.claim.1.hood: Toi, tu n’en es pas à ton coup d’essai.
 planet.34.win.1.ring: Bien joué. De ce côté, la route de sa base est libre.
 planet.34.win.2.hood: Rappelle-moi de ne jamais rien te voler.
+planet.34.again.1.hood: Cette fois, c’est sûr, tu n’en es pas à ton coup d’essai. Je le sais. J’ai regardé.
+planet.34.hardstart.1.hood: Les voleurs sont revenus au poste de guet. Et ils savent comment tu l’as pris.
+planet.34.hardstart.2.hood: J’ai peut-être raconté l’histoire deux ou trois fois. Bien fort. C’est une bonne histoire.
+planet.34.hardstart.3.ring: Cette fois, un rang 2 tient le milieu. Un rang 2 ne prend pas un rang 2. Prends le terrain qui le nourrit.
+planet.34.visit.1.hood: Ici, personne ne me voit.|J’ai fait coucou, pour voir.
 
 planet.48: La planète calme
 planet.48.card: Ici, il faut 13 d’énergie par tour,|avant que tout soit bleu.
@@ -33,6 +42,10 @@ planet.48.claim.1.hood: Moins fort. C’est la planète calme.
 planet.48.win.1.hood: Écoute. Plus un bruit.
 planet.48.win.2.hood: J’avais oublié à quel point c’est ennuyeux.
 planet.48.win.3.ring: Sa base n’est plus très loin.
+planet.48.again.1.hood: Te revoilà. Bien. Le calme devenait bruyant.
+planet.48.hardstart.1.hood: C’est si calme ici qu’on entend pousser les aiguilles de roche. Elles poussent deux fois plus vite, maintenant.
+planet.48.hardstart.2.hood: Et les voleurs sont revenus, avec plus de minerai. Ils disent qu’ils viennent pour le calme. C’est mon calme à moi.
+planet.48.visit.1.hood: Plus un bruit. Je réfléchis.|Rien encore. Mais sans bruit.
 
 planet.49: La base volée
 planet.49.card: Reprends sa base. Un bastion|la garde, mais pas la porte.
@@ -50,3 +63,8 @@ planet.49.win.7.hood: Et tu t’y prenais si bien. Tu m’emmènes ?
 planet.49.win.8.ring: Ce n’est pas à moi de décider. C’est toi qui nous mènes.
 planet.49.win.9.hood: Tu ne dis rien.
 planet.49.win.10.hood: Donc, ce n’est pas un non. Je vais chercher ma cape.
+planet.49.again.1.hood: De la visite ! La même que la dernière fois. Ça compte quand même. Attention à la porte, s’il te plaît.
+planet.49.hardstart.1.hood: Bonne nouvelle. Ma base est de nouveau volée. J’ai demandé à ma troupe, et elle a été ravie de m’aider.
+planet.49.hardstart.2.ring: Tu as demandé à ta troupe de voler ta base.
+planet.49.hardstart.3.hood: Une base volée, on vient la voir. Mais la troupe a pris ça au sérieux. Elle a appris le Rang 3.
+planet.49.visit.1.hood: Encore un jour sans voleur.|J’avais ouvert la porte. Rien.

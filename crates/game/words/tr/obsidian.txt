@@ -13,6 +13,10 @@ planet.47.win.1.hood: İşini biliyorsun. İşe alındın.
 planet.47.win.2.hood: Hırsızlar üssümü çaldı. Güzelim üssümü. O gün bugündür uyumadım.
 planet.47.win.3.ring: Ne zaman oldu bu?
 planet.47.win.4.hood: Bu sabah.
+planet.47.again.1.hood: Hişt. Yine sen. El sallama. Biz hiç tanışmadık.
+planet.47.hardstart.1.hood: Hişt. Tayfam bir dövüş daha istiyor. İlkinden beri her gün antrenman yapıyorlar.
+planet.47.hardstart.2.hood: Biri 2. rütbe oldu bile. Öyle gurur duydum ki. Yani: dikkat et.
+planet.47.visit.1.hood: Tayfam sordu: Kimdi o?|Benim öğrencim, dedim.
 
 planet.34: Gözcü noktası
 planet.34.card: Ortayı tutan her yolu görür.|Orası şimdi Mavi'nin elinde.
@@ -22,6 +26,11 @@ planet.34.start.3.ring: Bütün yollar ortada buluşuyor. 2. rütbe birim onlar�
 planet.34.claim.1.hood: Bakıyorum da ilk seferin değil.
 planet.34.win.1.ring: İyi iş çıkardın. Bu yandan onun üssüne giden yol açık.
 planet.34.win.2.hood: Hatırlat da senden asla bir şey çalmayayım.
+planet.34.again.1.hood: Bu sefer gerçekten ilk seferin değil. Biliyorum. İzledim.
+planet.34.hardstart.1.hood: Hırsızlar gözcü noktasına geri döndü. Orayı nasıl aldığını da biliyorlar.
+planet.34.hardstart.2.hood: Hikâyeyi birkaç kez anlatmış olabilirim. Yüksek sesle. Ama güzel hikâye.
+planet.34.hardstart.3.ring: Bu sefer ortada 2. rütbe bir birim var. 2. rütbe birimler birbirini alamaz. Onu doyuran toprağı al.
+planet.34.visit.1.hood: Yukarıda beni kimse görmüyor.|Emin olmak için el salladım.
 
 planet.48: Sessiz gezegen
 planet.48.card: Turda 13 enerjiye ulaşan|kazanır. Mavi'den önce ulaş.
@@ -33,6 +42,10 @@ planet.48.claim.1.hood: Yavaş, gürültü etme. Burası sessiz gezegen.
 planet.48.win.1.hood: Dinle. Yine çıt yok.
 planet.48.win.2.hood: Ne kadar sıkıcı olduğunu unutmuşum.
 planet.48.win.3.ring: Onun üssüne bir adım daha yaklaştın.
+planet.48.again.1.hood: Geri geldin. İyi oldu. Sessizlik gürültü yapmaya başlamıştı.
+planet.48.hardstart.1.hood: Burası öyle sessizleşti ki sivri kayaların büyüdüğü duyuluyor. Artık iki kat hızlı büyüyorlar.
+planet.48.hardstart.2.hood: Hırsızlar da döndü, hem de daha çok cevherle. Sessizlik için gelmişler. O sessizlik benim.
+planet.48.visit.1.hood: Çıt yok. Artık düşünüyorum.|Şimdilik hiç. Ama sessizce.
 
 planet.49: Çalınan üs
 planet.49.card: Onun üssünü geri al. Tek kule|onu korur, ama kapıyı değil.
@@ -50,3 +63,8 @@ planet.49.win.7.hood: Hem sen bu işte çok iyiydin. Beni de yanına alır mıs�
 planet.49.win.8.ring: Ona ben karar veremem. Liderimiz sensin.
 planet.49.win.9.hood: Tek kelime etmiyorsun.
 planet.49.win.10.hood: Demek ki hayır değil. Pelerinimi alıp geliyorum.
+planet.49.again.1.hood: Bir ziyaretçi! Geçen seferkinin aynısı. Olsun, o da sayılır. Lütfen kapıya dikkat.
+planet.49.hardstart.1.hood: Haberler iyi. Üssüm yine çalındı. Tayfamdan rica ettim, seve seve yardım ettiler.
+planet.49.hardstart.2.ring: Kendi üssünü çalmalarını rica ettin.
+planet.49.hardstart.3.hood: Çalınmış üssü görmeye herkes gelir. Ama işi ciddiye aldılar. 3. rütbeyi öğrendiler.
+planet.49.visit.1.hood: Bugün de çalan olmadı. Kapıyı|açık bıraktım. Gelen yok.

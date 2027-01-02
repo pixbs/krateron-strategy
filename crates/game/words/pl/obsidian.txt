@@ -13,6 +13,10 @@ planet.47.win.1.hood: Umiesz. Masz tę robotę.
 planet.47.win.2.hood: Złodzieje ukradli mi bazę. Moją piękną bazę. Od tamtej pory nie śpię.
 planet.47.win.3.ring: A kiedy to było?
 planet.47.win.4.hood: Dziś rano.
+planet.47.again.1.hood: Psst. To znowu ty. Nie machaj. My się nie znamy.
+planet.47.hardstart.1.hood: Psst. Moi chcą rewanżu. Trenują codziennie od pierwszej walki.
+planet.47.hardstart.2.hood: Jeden oddział ma już rangę 2. Jestem taki dumny. To znaczy: uważaj.
+planet.47.visit.1.hood: Moi pytają, kto to był.|Mówię: ktoś z moich uczniów.
 
 planet.34: Czatownia
 planet.34.card: Ze środka widać każdą drogę.|W środku są niebiescy.
@@ -22,6 +26,11 @@ planet.34.start.3.ring: Wszystkie drogi schodzą się w środku. Oddział rangi 
 planet.34.claim.1.hood: Widzę, że to nie twój pierwszy raz.
 planet.34.win.1.ring: Świetnie. Z tej strony droga do jego bazy stoi otworem.
 planet.34.win.2.hood: Przypomnij mi, żebym nigdy cię nie okradał.
+planet.34.again.1.hood: Teraz to już naprawdę nie twój pierwszy raz. Wiem, bo patrzyłem.
+planet.34.hardstart.1.hood: Złodzieje wrócili na czatownię. I wiedzą, jak udało ci się ją zdobyć.
+planet.34.hardstart.2.hood: Może parę razy o tym opowiadałem. Głośno. To dobra historia.
+planet.34.hardstart.3.ring: Tym razem w środku stoi oddział rangi 2. Twój oddział rangi 2 go nie ruszy. Zajmij ziemię, która go żywi.
+planet.34.visit.1.hood: Nikt mnie tu nie widzi.|Machałem im, żeby sprawdzić.
 
 planet.48: Cicha planeta
 planet.48.card: Tu liczy się energia: 13 na turę,|zanim niebiescy wezmą ziemię.
@@ -33,6 +42,10 @@ planet.48.claim.1.hood: Nie tak głośno. To cicha planeta.
 planet.48.win.1.hood: Słyszysz? Znowu cisza.
 planet.48.win.2.hood: Już zapomniałem, jakie to nudne.
 planet.48.win.3.ring: Jesteśmy o krok bliżej jego bazy.
+planet.48.again.1.hood: O, jesteś. Dobrze. Ta cisza robiła się już głośna.
+planet.48.hardstart.1.hood: Zrobiło się tu tak cicho, że słychać, jak rosną iglice. Rosną teraz dwa razy szybciej.
+planet.48.hardstart.2.hood: A złodzieje wrócili i mają więcej rudy. Mówią, że przylecieli dla ciszy. To moja cisza.
+planet.48.visit.1.hood: Cisza. Teraz tu myślę.|Na razie nic. Ale po cichu.
 
 planet.49: Skradziona baza
 planet.49.card: Odzyskaj jego bazę. Wieża|pilnuje jej, ale nie drzwi.
@@ -50,3 +63,8 @@ planet.49.win.7.hood: A tobie tak dobrze szło. Weźmiesz mnie ze sobą?
 planet.49.win.8.ring: Nie ja o tym decyduję. To ty nas prowadzisz.
 planet.49.win.9.hood: Milczysz.
 planet.49.win.10.hood: Czyli to nie jest „nie”. Idę po płaszcz.
+planet.49.again.1.hood: Gość! Ten sam co ostatnio. To też się liczy. Proszę, uważaj na drzwi.
+planet.49.hardstart.1.hood: Dobra wiadomość. Moja baza znów jest skradziona. Poprosiłem swoich, a oni chętnie pomogli.
+planet.49.hardstart.2.ring: Poprosiłeś ich, żeby ukradli ci bazę.
+planet.49.hardstart.3.hood: Do skradzionej od razu ktoś przyleci. Ale oni wzięli to na serio. Odblokowali rangę 3.
+planet.49.visit.1.hood: Dziś też nikt jej nie ukradł.|Drzwi zostawiłem otwarte. Nic.

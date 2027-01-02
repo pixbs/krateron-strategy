@@ -427,9 +427,9 @@ week.ready: 오늘의 도전 준비 완료
 week.is-open: 진행 중인 도전 있음
 week.best: 내 이번 주 최고 점수: {score}
 week.last: 내 지난주 최고 점수: {score}
-week.new: 모두에게 같은 별
+week.new: 모두에게 같은 떠돌이별
 week.a-day: 도전은 하루 한 번. 가장 높은 점수만 남는다.
-week.ends: {days}일 뒤에 끝난다.
+week.ends: {days}일 뒤면 멀리 떠난다.
 week.next: 다음 도전은 {hours}시간 뒤.
 week.open ago=0: 오늘의 도전이 아직 안 끝났다.
 week.open ago=1: 어제의 도전이 아직 안 끝났다.

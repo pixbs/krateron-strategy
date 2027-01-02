@@ -12,6 +12,10 @@ planet.40.start.2.ring: 哨塔守護這一格和相鄰的格子。找找看缺�
 planet.40.claim.1.commander: 太精彩了。記下來。
 planet.40.win.1.commander: 第一頁寫滿了。可以再來一次嗎？慢一點。
 planet.40.win.2.ring: 不行。
+planet.40.again.1.commander: 再來一次？太精彩了。這次請慢一點。他換了新的一頁。
+planet.40.hardstart.1.commander: 您回來了。請照上次那樣來。拿筆記本的那位練過了，現在寫得快一倍。
+planet.40.hardstart.2.ring: 他們不只練寫字。指揮官更聰明了，還能學「2級小隊」。礦石都買了筆記本。
+planet.40.visit.1.commander: 我們每天晚上都讀第一頁。|我最喜歡缺口那一段。
 
 planet.44: 後門
 planet.44.card: 寬的路口有牆守著。|窄的路口沒人守。
@@ -22,6 +26,11 @@ planet.44.falls.1.commander: 原來還可以這樣？
 planet.44.win.1.commander: 一百年的城牆。全部蓋在正面。
 planet.44.win.2.ring: 現在您知道下一道該蓋在哪裡了。
 planet.44.win.3.commander: 又有一百年的工作了。謝謝您。
+planet.44.again.1.commander: 又是後門。後來我去問過了。原來真的可以這樣。好可惜。
+planet.44.hardstart.1.commander: 請不要再走後門了。那邊的新牆才一塊石頭高。還要再蓋九十九年。
+planet.44.hardstart.2.commander: 牆蓋好之前，由我們最好的小隊親自站在門口。都是2級。請您不要推擠。
+planet.44.hardstart.3.ring: 一道會走路的牆，還是2級。而且這次，雙方的礦石都變少了。
+planet.44.visit.1.commander: 後面的牆動工了。|一塊石頭。不急。
 
 planet.41: 要塞之心
 planet.41.card: 高塔會吃能量。|光能板和土地養著它們。
@@ -36,3 +45,8 @@ planet.41.win.4.ring: 只能問一題。要問，就問拿下您城牆的那位�
 planet.41.win.5.commander: 您最喜歡哪一道牆？
 planet.41.win.6.hood: 一句話都沒說。正常，一向這樣。
 planet.41.win.7.commander: 感動到說不出話。記下來。
+planet.41.again.1.commander: 又到要塞的心臟了。您睡得好嗎？我沒睡好。太期待今天了。
+planet.41.hardstart.1.commander: 您回來了。問題還剩八十九頁。還是說，您比較想再攻打一次？
+planet.41.hardstart.2.hood: 一句話都沒說。那就是要打啦。
+planet.41.hardstart.3.commander: 太好了。我們學會「2級小隊」了，所以在您門口放了一些礦石。這樣才公平。
+planet.41.visit.1.commander: 您的回答，我們裱框掛起來了。|非常乾淨的一頁。

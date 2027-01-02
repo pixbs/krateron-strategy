@@ -12,6 +12,11 @@ planet.31.rival.1.ring: O Azul também toma terra. Segure 9 das 14 casas antes q
 planet.31.warn.1.ring: Falta pouco para o Azul vencer. Tome terra dele, já.
 planet.31.win.1.ring: O primeiro planeta voltou. A partir de agora, você pode aprender a Patente 2.
 planet.31.win.2.ring: Faltam dois. Agora eles sabem que estamos chegando.
+planet.31.again.1.ring: O primeiro planeta, mais uma vez. Você já sabe onde tocar.
+planet.31.hardstart.1.ring: Que bom, você acordou. Desta vez, o Azul também.
+planet.31.hardstart.2.ring: Alguns daqui voltaram para a luz azul. Dizem que vermelho não combina com eles.
+planet.31.hardstart.3.ring: O Azul começa com mais terra e uma unidade a mais. Nós trouxemos mais minério.
+planet.31.visit.1.ring: As luzes voltaram ao vermelho.|Uma pisca azul. Velho hábito.
 
 planet.32: Portão fechado
 planet.32.card: A broca do Azul tranca o portão.|Sob o gelo dormem painéis solares.
@@ -29,6 +34,10 @@ planet.32.hold.2.ring: Segure por mais {turns} turnos e você vence.
 planet.32.founds.1.ring: Ninguém construiu aquela base. Terra sem base cria uma base sozinha. A sua também.
 planet.32.win.1.ring: Painéis solares dormiam sob este gelo. Cada um alimenta duas unidades. Leve os painéis com você.
 planet.32.win.2.ring: Algumas unidades do Azul passaram para o nosso lado. Cansaram dessa briga.
+planet.32.again.1.ring: O portão de novo. Fechado como da primeira vez. Uma patente 2 ainda abre.
+planet.32.hardstart.1.ring: As unidades que passaram para o nosso lado já descansaram. Voltaram para o Azul e levaram a nossa broca.
+planet.32.hardstart.2.ring: Então o portão trancou de novo, e quase não temos minério. Mas a Patente 2 você já tem desde o início.
+planet.32.visit.1.ring: As unidades cansadas dormem|onde os painéis dormiam.
 
 planet.33: O outro líder
 planet.33.card: O líder azul está aqui.|Cai a base dele, ou cai a sua.
@@ -40,3 +49,8 @@ planet.33.poor.1.ring: Sobra energia, falta minério. Uma broca troca 3 de energ
 planet.33.win.1.ring: O basalto voltou a ser um povo só. A broca é sua.
 planet.33.win.2.ring: O líder azul pediu emprego. Eu disse: "Conte as agulhas de rocha."
 planet.33.win.3.ring: Uma mensagem. De um tal de Capuz. Diz que é urgente, e muito triste.
+planet.33.again.1.ring: O líder azul parou para ver você chegar e perdeu a conta. Ele diz que a culpa é sua.
+planet.33.hardstart.1.ring: O líder azul desistiu de contar as agulhas. Diz que elas crescem pelas costas dele.
+planet.33.hardstart.2.ring: Agora ele quer o antigo emprego de volta. Já sabe a Patente 2, e uma das unidades dele já é uma patente 2.
+planet.33.hardstart.3.ring: Desta vez, é preciso segurar a terra por 3 turnos.
+planet.33.visit.1.ring: O líder azul conta agulhas.|Crescem, e ele não dá conta.

@@ -14,6 +14,11 @@ planet.52.start.6.ring: 貴婦人の土地が細長くこちらを囲む。切�
 planet.52.win.1.lady: まだ、立っていますわね。
 planet.52.win.2.hood: むしろ、大きくなったよ。
 planet.52.win.3.lady: 後ほどお手紙を差し上げますわ。とびきり美しい字で。
+planet.52.again.1.lady: あの、失礼。また、それですのね。やっと目に入らなくなりましたのに。
+planet.52.hardstart.1.lady: お手紙を差し上げましたわ。手書きで。お返事はございません。ひと言も。
+planet.52.hardstart.2.ring: それが普通です。お手紙のお相手は、まだひと言も話したことがありません。
+planet.52.hardstart.3.lady: では、もっとはっきり申し上げますわ。そのためにランク2を習得しましたの。
+planet.52.visit.1.lady: まだいらっしゃいますのね。|目をそらすのも、疲れますのよ。
 
 planet.42: 庭園
 planet.42.card: 黒い柱の影が、庭園に落ちる。|相手は二方向から来る。
@@ -28,6 +33,11 @@ planet.42.win.1.lady: わたくしの庭をお通りになりましたわね。
 planet.42.win.2.hood: ちゃんと道を歩いたよ。
 planet.42.win.3.lady: 道などございません。
 planet.42.win.4.hood: 今は、あるよ。
+planet.42.again.1.lady: また、わたくしの庭に。四時ですわ。ええ、もちろん四時ですとも。
+planet.42.hardstart.1.lady: 道ができて以来、黄色と緑が、ベンチをどちら側に置くかでもめておりますの。
+planet.42.hardstart.2.lady: 争うためにランク2を習得し、鉱石は空ですの。今度も見ないでくださいな。
+planet.42.hardstart.3.ring: 黄色も緑もランク2を習得し、鉱石はない。今回は、もっと土地が必要だ。
+planet.42.visit.1.lady: 庭に道ができてしまいましたの。|まっすぐに直しておきましたわ。
 
 planet.43: テラス
 planet.43.card: 何も見えないのが自慢だった。|今は、こちらが見える。
@@ -39,6 +49,11 @@ planet.43.win.1.lady: 夕方の光の中では、お宅の柱も、ほとんど�
 planet.43.win.1.lady bought=1: 夕方の光の中では、お宅の基地も、ほとんど……
 planet.43.win.2.ring: ほとんど、何です？
 planet.43.win.3.lady: 何でもございません。お帰りになって。
+planet.43.again.1.lady: また、あなた方。しばらくは、何も見えませんでしたのに。すてきでしたわ。
+planet.43.hardstart.1.lady: わたくしが夕方、お宅を眺めているという噂がありますの。でたらめですわ。
+planet.43.hardstart.2.lady: その証拠に、黄色と緑がランク2をひとつずつ送ります。夕方にはお帰りを。
+planet.43.hardstart.3.ring: どちらもランク2が1体いる。こちらにはいない。今回は土地の半分が必要だ。
+planet.43.visit.1.lady: 椅子はそちらを向いていますわ。|風のせいです。
 
 planet.45: 最高の眺め
 planet.45.card: ここより良い眺めはない。|取れば、向こうも話に応じる。
@@ -56,3 +71,8 @@ planet.45.win.5.lady bought=1: ごらんなさい。基地はもう、眺めの�
 planet.45.win.6.hood: で、ぼくはどこに立てば？
 planet.45.win.7.lady: 柱のうしろに。
 planet.45.win.7.lady bought=1: 基地のうしろに。
+planet.45.again.1.lady: いらっしゃい。もう少し左へお願いしますわ。前回は、ちょうどよかったのに。
+planet.45.hardstart.1.lady: 青を招いて眺めを見せましたの。青が言うには、お宅は左に寄りすぎですって。
+planet.45.hardstart.2.lady: 黄色も緑も別の意見ですの。三方がばらばらにお宅を動かして、見苦しいこと。
+planet.45.hardstart.3.ring: 3人目の相手が真ん中にいる。今回はもっと土地を取り、3ターン守ろう。
+planet.45.visit.1.lady: お宅を、お客様にお見せしますの。|どうか、動かないでくださいな。

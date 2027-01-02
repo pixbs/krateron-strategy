@@ -13,6 +13,10 @@ planet.40.start.2.ring: Una torre protegge la sua casella e quelle accanto. Cerc
 planet.40.claim.1.commander: Magnifico. Prendi nota, soldato.
 planet.40.win.1.commander: La pagina uno è piena. Potreste rifarlo, ma più piano?
 planet.40.win.2.ring: No.
+planet.40.again.1.commander: Di nuovo? Magnifico. Più piano stavolta, per favore. Quello col taccuino ha una pagina nuova.
+planet.40.hardstart.1.commander: Siete tornati. Come l'altra volta, per favore. Quello col taccuino si è allenato. Adesso scrive al doppio della velocità.
+planet.40.hardstart.2.ring: Non hanno allenato solo la scrittura. Il Comandante è più astuto e può imparare il Grado 2. Ma il suo minerale è finito in taccuini.
+planet.40.visit.1.commander: La sera leggiamo pagina uno.|Adoro la parte del varco.
 
 planet.44: Porta sul retro
 planet.44.card: L'ingresso largo ha le mura.|Quello stretto non ha nessuno.
@@ -23,6 +27,11 @@ planet.44.falls.1.commander: Ma si può?
 planet.44.win.1.commander: Cent'anni di mura. E tutte davanti.
 planet.44.win.2.ring: Adesso sa dove va il prossimo muro, Comandante.
 planet.44.win.3.commander: Lavoro per altri cent'anni. Grazie.
+planet.44.again.1.commander: Di nuovo la porta sul retro. Nel frattempo mi sono informato. Si può. Peccato.
+planet.44.hardstart.1.commander: Non di nuovo la porta sul retro. Il muro nuovo, lì, è alto una pietra. Ci servono ancora novantanove anni.
+planet.44.hardstart.2.commander: Nel frattempo sulla porta ci stanno i nostri migliori soldati. Hanno il Grado 2. Non spingete, per favore.
+planet.44.hardstart.3.ring: Un muro che cammina, e con il Grado 2. E qui c'è meno minerale, per loro e per noi.
+planet.44.visit.1.commander: Il muro sul retro è iniziato.|Una pietra. Non c'è fretta.
 
 planet.41: Cuore
 planet.41.card: I torrioni mangiano energia.|Pannelli e terra li sfamano.
@@ -37,3 +46,8 @@ planet.41.win.4.ring: Una domanda sola. La rivolga a chi ha preso le sue mura.
 planet.41.win.5.commander: Quale muro vi è piaciuto di più?
 planet.41.win.6.hood: Non dice niente. È normale.
 planet.41.win.7.commander: Senza parole. Soldato, prendi nota.
+planet.41.again.1.commander: Il cuore, ancora una volta. Avete dormito bene? Io no. Non vedevo l'ora.
+planet.41.hardstart.1.commander: Siete tornati. Restano ottantanove pagine di domande. O preferite attaccare di nuovo?
+planet.41.hardstart.2.hood: Non dice niente. Vuol dire: attacco.
+planet.41.hardstart.3.commander: Splendido. Ora conosciamo il Grado 2, perciò ho lasciato del minerale alla vostra porta. Ci tengo che sia uno scontro leale.
+planet.41.visit.1.commander: La vostra risposta è in una|cornice. Pagina pulitissima.

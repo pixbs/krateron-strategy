@@ -514,11 +514,11 @@ week.ready: Есть новая попытка
 week.is-open: Попытка ещё идёт
 week.best: Твой рекорд этой недели: {score}
 week.last: Твой рекорд прошлой недели: {score}
-week.new: Одна планета для всех
+week.new: Странница, одна для всех
 week.a-day: Одна попытка в день. В зачёт идёт лучшая.
-week.ends days=one: Конец через {days} день.
-week.ends days=few: Конец через {days} дня.
-week.ends: Конец через {days} дней.
+week.ends days=one: Улетит через {days} день.
+week.ends days=few: Улетит через {days} дня.
+week.ends: Улетит через {days} дней.
 week.next hours=one: Новая попытка через {hours} час.
 week.next hours=few: Новая попытка через {hours} часа.
 week.next: Новая попытка через {hours} часов.

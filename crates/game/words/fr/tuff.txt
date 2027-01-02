@@ -12,6 +12,11 @@ planet.31.rival.1.ring: Les Bleus prennent du terrain aussi. Tiens 9 cases sur 1
 planet.31.warn.1.ring: Ils en ont presque assez. Prends-leur du terrain, maintenant.
 planet.31.win.1.ring: La première planète est de nouveau à nous. Désormais, tu peux apprendre la technique Rang 2.
 planet.31.win.2.ring: Encore deux. Et maintenant, ils savent qu’on arrive.
+planet.31.again.1.ring: La première planète, encore une fois. Tu sais où toucher.
+planet.31.hardstart.1.ring: Bien, tu te réveilles. Cette fois, eux aussi.
+planet.31.hardstart.2.ring: Certains, ici, sont retournés à la lumière bleue. Ils disent que le rouge ne leur allait pas.
+planet.31.hardstart.3.ring: Ils commencent avec plus de terrain et une unité de plus. Nous, on a apporté plus de minerai.
+planet.31.visit.1.ring: Tout est redevenu rouge ici.|Une lueur bleue, par habitude.
 
 planet.32: La porte close
 planet.32.card: Leur foreuse bloque la porte.|Sous la glace, des panneaux solaires.
@@ -29,6 +34,10 @@ planet.32.hold.2.ring: Tiens-le encore {turns} tours, et tu gagnes.
 planet.32.founds.1.ring: Cette base, personne ne l’a construite. Sans base, un territoire s’en donne une tout seul. Le tien aussi.
 planet.32.win.1.ring: Des panneaux solaires dormaient sous cette glace. Ils nourrissent deux unités. Emporte-les.
 planet.32.win.2.ring: Quelques-unes de leurs unités sont passées chez nous. Elles en ont assez, de tout ça.
+planet.32.again.1.ring: Encore la porte. Elle est aussi close que la première fois. Le Rang 2 l’ouvre toujours.
+planet.32.hardstart.1.ring: Les unités passées chez nous se sont reposées. Elles sont reparties, et notre foreuse avec.
+planet.32.hardstart.2.ring: La porte est donc de nouveau close, et on n’a presque pas de minerai. Mais tu connais le Rang 2 dès le départ.
+planet.32.visit.1.ring: Les anciens Bleus dorment là|où dormaient les panneaux.
 
 planet.33: L’autre chef
 planet.33.card: Leur chef a une base ici.|Prends-la, ou perds la tienne.
@@ -40,3 +49,8 @@ planet.33.poor.1.ring: Tu as de l’énergie en trop, et peu de minerai. Une for
 planet.33.win.1.ring: Le basalte ne fait plus qu’un seul peuple. La foreuse est à toi.
 planet.33.win.2.ring: Leur chef a demandé du travail. J’ai dit : compte les aiguilles de roche.
 planet.33.win.3.ring: Un message. D’un certain Capuche. Il dit que c’est urgent, et très triste.
+planet.33.again.1.ring: À ton arrivée, leur chef a levé la tête, et il a perdu le compte. Il dit que c’est ta faute.
+planet.33.hardstart.1.ring: Leur chef ne compte plus les aiguilles de roche. Il dit qu’elles poussent dans son dos.
+planet.33.hardstart.2.ring: Maintenant, il veut reprendre son ancien travail. Il connaît le Rang 2, et une de ses unités est déjà au rang 2.
+planet.33.hardstart.3.ring: Cette fois, il faut tenir le terrain pendant 3 tours.
+planet.33.visit.1.ring: Leur chef compte encore.|Les aiguilles vont plus vite.

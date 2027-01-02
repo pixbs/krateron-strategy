@@ -14,6 +14,11 @@ planet.52.start.6.ring: El territorio de la Señora te rodea en una sola franja 
 planet.52.win.1.lady: Sigue ahí.
 planet.52.win.2.hood: Y hasta ha crecido.
 planet.52.win.3.lady: Tendrán noticias nuestras. Con una letra preciosa.
+planet.52.again.1.lady: Disculpen. Otra vez eso. Una ya había dejado de verlo.
+planet.52.hardstart.1.lady: Les escribimos. A mano. No llegó respuesta. Ni una palabra.
+planet.52.hardstart.2.ring: Es normal. Quien recibió su carta nunca ha dicho una palabra.
+planet.52.hardstart.3.lady: Entonces seremos más claros. Para eso hemos aprendido el Rango 2.
+planet.52.visit.1.lady: Siguen ahí. Nosotros miramos|hacia otro lado. Cansa.
 
 planet.42: El jardín
 planet.42.card: Tus columnas le quitan el sol.|Ella viene por dos lados.
@@ -28,6 +33,11 @@ planet.42.win.1.lady: Han pasado por mi jardín.
 planet.42.win.2.hood: Yo no me salí del camino.
 planet.42.win.3.lady: No hay camino.
 planet.42.win.4.hood: Ahora sí.
+planet.42.again.1.lady: Han vuelto a mi jardín. Son las cuatro. Cómo no.
+planet.42.hardstart.1.lady: Desde que hay camino, los amarillos y los verdes no se ponen de acuerdo sobre a qué lado va el banco.
+planet.42.hardstart.2.lady: Los dos han aprendido el Rango 2 para discutir. Les costó todo el mineral. Una vez más, por favor: no miren.
+planet.42.hardstart.3.ring: Tienen el Rango 2 y nada de mineral. Y esta vez nos hace falta más terreno.
+planet.42.visit.1.lady: Hay un camino en mi jardín.|Lo hemos enderezado.
 
 planet.43: La terraza
 planet.43.card: Le gustaba no ver nada aquí.|Ahora te ve a ti.
@@ -39,6 +49,11 @@ planet.43.win.1.lady: Con la luz de la tarde, sus columnas son casi...
 planet.43.win.1.lady bought=1: Con la luz de la tarde, su base es casi...
 planet.43.win.2.ring: ¿Casi qué?
 planet.43.win.3.lady: Nada. Váyanse.
+planet.43.again.1.lady: Otra vez ustedes. Por un tiempo no se vio absolutamente nada. Fue precioso.
+planet.43.hardstart.1.lady: Alguien dice que una se sienta aquí por la tarde a mirar hacia ustedes. No es cierto.
+planet.43.hardstart.2.lady: Para demostrarlo, los amarillos y los verdes envían un rango 2 cada uno. Por la tarde ustedes ya no estarán.
+planet.43.hardstart.3.ring: Cada rival empieza con un rango 2. El nuestro no vino. Y esta vez nos hace falta la mitad del terreno.
+planet.43.visit.1.lady: Ahora las sillas los miran.|Fue cosa del viento.
 
 planet.45: La mejor vista
 planet.45.card: La mejor vista de todas. Tómala,|y tendrá que hablar contigo.
@@ -56,3 +71,8 @@ planet.45.win.5.lady bought=1: Miren. Su base ya no me tapa la vista. Es la vist
 planet.45.win.6.hood: ¿Y yo dónde me pongo?
 planet.45.win.7.lady: Detrás de la columna.
 planet.45.win.7.lady bought=1: Detrás de la base.
+planet.45.again.1.lady: Ya están aquí. Un poco más a la izquierda, por favor. La otra vez estaban justo ahí.
+planet.45.hardstart.1.lady: Una enseñó la vista a unos invitados. Los azules. Opinan que ustedes están demasiado a la izquierda.
+planet.45.hardstart.2.lady: Los amarillos y los verdes opinan otra cosa, y cada cual la suya. Ahora los tres los mueven a ustedes. Qué desorden.
+planet.45.hardstart.3.ring: Hay un tercer rival en el centro. Esta vez nos hace falta más terreno, y hay que mantenerlo 3 turnos.
+planet.45.visit.1.lady: Una los muestra a las visitas.|No se muevan, por favor.

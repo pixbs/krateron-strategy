@@ -13,6 +13,10 @@ planet.40.start.2.ring: Ein Turm bewacht sein Feld und die Felder daneben. Such 
 planet.40.claim.1.commander: Wunderbar. Aufschreiben.
 planet.40.win.1.commander: Seite eins ist voll. Könnten Sie es noch einmal machen, nur langsamer?
 planet.40.win.2.ring: Nein.
+planet.40.again.1.commander: Noch einmal? Wunderbar. Diesmal langsamer, bitte. Der mit dem Notizblock hat eine neue Seite.
+planet.40.hardstart.1.commander: Sie sind wieder da. Bitte genau wie letztes Mal. Der mit dem Notizblock hat geübt. Er schreibt jetzt doppelt so schnell.
+planet.40.hardstart.2.ring: Geübt haben sie nicht nur das Schreiben. Der Kommandant spielt schlauer und kann Rang 2 lernen. Aber sein Erz steckt in Notizblöcken.
+planet.40.visit.1.commander: Abends lesen wir Seite eins.|Am liebsten mag ich die Lücke.
 
 planet.44: Die Hintertür
 planet.44.card: Mauern sichern den breiten Weg.|Den schmalen bewacht niemand.
@@ -23,6 +27,11 @@ planet.44.falls.1.commander: Ist das erlaubt?
 planet.44.win.1.commander: Hundert Jahre Mauern. Und alle vorn.
 planet.44.win.2.ring: Jetzt wissen Sie, wohin die nächste gehört.
 planet.44.win.3.commander: Arbeit für weitere hundert Jahre. Ich danke Ihnen.
+planet.44.again.1.commander: Wieder die Hintertür. Ich habe mich inzwischen erkundigt. Es ist erlaubt. Wie schade.
+planet.44.hardstart.1.commander: Nicht wieder die Hintertür. Die neue Mauer dort ist erst einen Stein hoch. Wir brauchen noch neunund~neunzig Jahre.
+planet.44.hardstart.2.commander: Bis dahin stehen unsere Besten selbst in der Tür. Sie haben Rang 2. Bitte nicht drängeln.
+planet.44.hardstart.3.ring: Eine Mauer, die laufen kann, mit Rang 2. Und hier gibt es weniger Erz, für beide Seiten.
+planet.44.visit.1.commander: Hinten wird jetzt gemauert.|Ein Stein. Es eilt nicht.
 
 planet.41: Das Herz
 planet.41.card: Hochtürme fressen Energie.|Solarzellen und Land geben sie.
@@ -37,3 +46,8 @@ planet.41.win.4.ring: Eine Frage. Und fragen Sie nicht mich. Ihre Mauern hat jem
 planet.41.win.5.commander: Welche Mauer hat Ihnen am besten gefallen?
 planet.41.win.6.hood: Kein Wort. Das ist normal.
 planet.41.win.7.commander: Sprachlos. Aufschreiben.
+planet.41.again.1.commander: Noch einmal das Herz. Haben Sie gut geschlafen? Ich nicht. Ich hatte mich zu sehr darauf gefreut.
+planet.41.hardstart.1.commander: Sie sind wieder da. Es sind noch neunund~achtzig Seiten Fragen übrig. Oder möchten Sie lieber noch einmal angreifen?
+planet.41.hardstart.2.hood: Kein Wort. Das heißt: angreifen.
+planet.41.hardstart.3.commander: Ausgezeichnet. Wir können jetzt Rang 2, darum liegt etwas Erz vor Ihrer Tür. Es soll gerecht zugehen.
+planet.41.visit.1.commander: Ihre Antwort hängt im Rahmen.|Ein sehr sauberes Blatt.

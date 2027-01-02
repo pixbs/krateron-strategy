@@ -16,6 +16,10 @@ planet.38.claim.1.machine: Planter. Arroser. Mauvaise herbe trouvée. Beaucoup d
 planet.38.win.1.machine: Champ disparu. Aller au champ. Champ disparu. Aller au champ.
 planet.38.win.2.ring: Elle dira ça jusqu’à ce que quelqu’un l’arrête.
 planet.38.win.3.hood: Elle m’a traité de mauvaise herbe.
+planet.38.again.1.machine: Objet connu dans le champ 12. C’est la mauvaise herbe. Arracher mauvaise herbe.
+planet.38.hardstart.1.machine: Champ perdu. Motif : pas assez de champ. Nouvel ordre : planter deux fois plus vite.
+planet.38.hardstart.2.ring: Ses aiguilles de roche s’étendent maintenant deux fois plus vite. Et chaque camp commence avec moins de minerai.
+planet.38.visit.1.machine: Mauvaise herbe repartie.|Garder sa place réservée.
 
 planet.39: L’atelier
 planet.39.card: La machine casse ce qu’elle répare.|Produis 12 de minerai par tour.
@@ -27,6 +31,10 @@ planet.39.claim.1.machine: Pièce cassée trouvée. Pièce cassée trouvée. Pi�
 planet.39.win.1.machine: Aucune pièce trouvée. Chercher. Aucune pièce trouvée. Chercher.
 planet.39.win.2.hood: Ma cape a un trou.
 planet.39.win.3.machine: Pièce cassée trouvée.
+planet.39.again.1.machine: Objet connu trouvé. Aucune pièce cassée dessus. Casser pièce.
+planet.39.hardstart.1.machine: Toutes les pièces réparées. Casser pièce. Pièce trop bien réparée. Envoyer un rang 2 casser pièce.
+planet.39.hardstart.2.ring: Elle connaît le Rang 2, maintenant. Et cette fois, il nous faut 15 de minerai par tour pour gagner.
+planet.39.visit.1.machine: Trou de la cape réparé.|Aucun trou trouvé. Faire trou.
 
 planet.50: Le bâtiment principal
 planet.50.card: Tous les ordres partent d’ici.|Prends-le, et les machines t’écoutent.
@@ -43,3 +51,8 @@ planet.50.win.3.machine: Réponse trouvée. Cela suffit.
 planet.50.win.4.machine: Champ éteint. Atelier éteint. Lumières éteintes.
 planet.50.win.5.machine: Une lumière reste allumée. Motif : quelqu’un pourrait rentrer.
 planet.50.win.6.hood: J’ai une poussière dans la visière. Ne me regarde pas.
+planet.50.again.1.machine: Quelqu’un à la porte. Quelqu’un de connu. Rapport : la lumière est restée allumée tout le temps.
+planet.50.hardstart.1.machine: Une lumière reste allumée. Lumière mange énergie. Panneaux donnent énergie. Ordre : garder les panneaux.
+planet.50.hardstart.2.ring: Elle a mis un bastion à côté de deux de ses panneaux. Un rang 1 n’y entre plus.
+planet.50.hardstart.3.hood: Un bastion, pour une si petite lumière. J’ai encore une poussière dans la visière.
+planet.50.visit.1.machine: Personne venu. Une lumière|reste allumée. Même motif.

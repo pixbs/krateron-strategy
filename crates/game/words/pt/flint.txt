@@ -14,6 +14,11 @@ planet.52.start.6.ring: A terra da Senhora cerca você com uma longa faixa. Cort
 planet.52.win.1.lady: Isso continua aí.
 planet.52.win.2.hood: E até cresceu.
 planet.52.win.3.lady: Vocês terão notícias nossas. Em linda caligrafia.
+planet.52.again.1.lady: Com licença. É isso de novo. Já nem se reparava mais.
+planet.52.hardstart.1.lady: Nós escrevemos a vocês. À mão. Não veio resposta. Nem uma palavra.
+planet.52.hardstart.2.ring: É normal. Quem recebeu a carta da senhora nunca disse uma palavra.
+planet.52.hardstart.3.lady: Então seremos mais claros. Para isso aprendemos a Patente 2.
+planet.52.visit.1.lady: Vocês continuam aí. Olhamos|para o outro lado. Cansa.
 
 planet.42: Jardim
 planet.42.card: Suas colunas dão sombra ao jardim.|Ela vem por dois lados.
@@ -28,6 +33,11 @@ planet.42.win.1.lady: Vocês pisaram no meu jardim.
 planet.42.win.2.hood: Eu fui só pelo caminho.
 planet.42.win.3.lady: Não há caminho nenhum.
 planet.42.win.4.hood: Agora tem.
+planet.42.again.1.lady: Vocês de novo no meu jardim. São quatro horas. Claro que são.
+planet.42.hardstart.1.lady: Desde que existe o caminho, o Amarelo e o Verde não se entendem sobre de que lado dele fica o banco.
+planet.42.hardstart.2.lady: Os dois aprenderam a Patente 2 só para discutir. Gastaram todo o minério. Mais uma vez, por favor: não olhem.
+planet.42.hardstart.3.ring: Eles têm a Patente 2 e nenhum minério. E desta vez precisamos de mais terra.
+planet.42.visit.1.lady: Há um caminho no meu jardim.|Mandamos endireitar.
 
 planet.43: Terraço
 planet.43.card: Ela gostava de não ver nada.|Agora ela vê você.
@@ -39,6 +49,11 @@ planet.43.win.1.lady: À luz do entardecer, as suas colunas são quase...
 planet.43.win.1.lady bought=1: À luz do entardecer, a base de vocês é quase...
 planet.43.win.2.ring: Quase o quê?
 planet.43.win.3.lady: Nada. Vão embora.
+planet.43.again.1.lady: Vocês de novo. Por um tempo não se viu absolutamente nada daqui. Foi adorável.
+planet.43.hardstart.1.lady: Dizem por aí que alguém se senta aqui ao entardecer e olha para vocês. Não é verdade.
+planet.43.hardstart.2.lady: Para provar, o Amarelo e o Verde mandam uma patente 2 cada um. Ao entardecer, vocês já terão ido embora.
+planet.43.hardstart.3.ring: Cada um deles começa com uma patente 2. A nossa não veio. E desta vez precisamos de metade da terra.
+planet.43.visit.1.lady: As cadeiras viraram para aí.|Foi o vento.
 
 planet.45: Melhor vista
 planet.45.card: Tome a melhor vista de todas,|e a Senhora terá que conversar.
@@ -56,3 +71,8 @@ planet.45.win.5.lady bought=1: Vejam. A base de vocês não está mais na frente
 planet.45.win.6.hood: E eu, onde fico?
 planet.45.win.7.lady: Atrás da coluna.
 planet.45.win.7.lady bought=1: Atrás da base.
+planet.45.again.1.lady: Aí estão vocês. Um pouco mais para a esquerda, por favor. Da última vez estava certo.
+planet.45.hardstart.1.lady: Mostramos a vista a um convidado. O Azul. Ele acha que vocês estão à esquerda demais.
+planet.45.hardstart.2.lady: O Amarelo e o Verde discordam dele, e um do outro. Agora os três ficam mudando vocês de lugar. Uma desordem.
+planet.45.hardstart.3.ring: Há um terceiro rival no meio. Desta vez precisamos de mais terra, e é preciso segurar por 3 turnos.
+planet.45.visit.1.lady: Agora mostro vocês às visitas.|Não se mexam, por favor.

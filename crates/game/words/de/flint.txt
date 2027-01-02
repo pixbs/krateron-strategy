@@ -14,6 +14,11 @@ planet.52.start.6.ring: Das Land der Dame liegt wie ein langes Band um dich heru
 planet.52.win.1.lady: Sie steht ja immer noch da.
 planet.52.win.2.hood: Sie ist sogar gewachsen.
 planet.52.win.3.lady: Sie hören von uns. In Schönschrift.
+planet.52.again.1.lady: Verzeihung. Das da schon wieder. Man hatte gerade aufgehört, es zu sehen.
+planet.52.hardstart.1.lady: Wir haben Ihnen geschrieben. Mit der Hand. Es kam keine Antwort. Kein Wort.
+planet.52.hardstart.2.ring: Das ist normal. Von dort haben auch wir noch nie ein Wort gehört.
+planet.52.hardstart.3.lady: Dann werden wir deutlicher. Wir haben eigens dafür Rang 2 gelernt.
+planet.52.visit.1.lady: Immer noch da. Wir sehen weg.|Es ist anstrengend.
 
 planet.42: Der Garten
 planet.42.card: Deine Säulen werfen Schatten.|Sie kommt von zwei Seiten.
@@ -28,6 +33,11 @@ planet.42.win.1.lady: Sie sind durch meinen Garten gelaufen.
 planet.42.win.2.hood: Ich bin auf dem Weg geblieben.
 planet.42.win.3.lady: Da ist kein Weg.
 planet.42.win.4.hood: Jetzt schon.
+planet.42.again.1.lady: Sie sind wieder in meinem Garten. Es ist vier Uhr. Natürlich ist es vier Uhr.
+planet.42.hardstart.1.lady: Seit es Ihren Weg gibt, können Gelb und Grün sich nicht einigen, auf welche Seite davon die Bank gehört.
+planet.42.hardstart.2.lady: Beide haben für den Streit Rang 2 gelernt. Das hat sie ihr ganzes Erz gekostet. Sehen Sie bitte wieder weg.
+planet.42.hardstart.3.ring: Beide können Rang 2 und haben kein Erz. Und wir brauchen diesmal mehr Land.
+planet.42.visit.1.lady: In meinem Garten ist ein Weg.|Wir haben ihn begradigt.
 
 planet.43: Die Terrasse
 planet.43.card: Hier sah sie so gern nichts.|Jetzt sieht sie dich.
@@ -39,6 +49,11 @@ planet.43.win.1.lady: Im Abendlicht sind Ihre Säulen beinahe ...
 planet.43.win.1.lady bought=1: Im Abendlicht ist Ihre Basis beinahe ...
 planet.43.win.2.ring: Beinahe was?
 planet.43.win.3.lady: Nichts. Gehen Sie.
+planet.43.again.1.lady: Ach, Sie. Eine kleine Weile sah man von hier aus gar nichts. Es war herrlich.
+planet.43.hardstart.1.lady: Jemand behauptet, man sitze abends hier und sehe zu Ihnen hinüber. Das ist nicht wahr.
+planet.43.hardstart.2.lady: Zum Beweis schicken Gelb und Grün je einen Rang 2. Bis zum Abend sind Sie fort.
+planet.43.hardstart.3.ring: Gelb und Grün beginnen mit je einem Rang 2. Unserer ist nicht dabei. Und wir brauchen diesmal die Hälfte des Landes.
+planet.43.visit.1.lady: Die Stühle sind umgedreht.|Das war der Wind.
 
 planet.45: Beste Aussicht
 planet.45.card: Die beste Aussicht. Nimm sie,|dann muss sie mit dir reden.
@@ -56,3 +71,8 @@ planet.45.win.5.lady bought=1: Sehen Sie. Ihre Basis steht nicht mehr in der Aus
 planet.45.win.6.hood: Und wo stehe ich?
 planet.45.win.7.lady: Hinter der Säule.
 planet.45.win.7.lady bought=1: Hinter der Basis.
+planet.45.again.1.lady: Da sind Sie ja. Ein wenig weiter links, bitte. Letztes Mal standen Sie richtig.
+planet.45.hardstart.1.lady: Man hat einem Gast die Aussicht gezeigt. Blau. Blau findet, Sie stehen zu weit links.
+planet.45.hardstart.2.lady: Gelb und Grün sehen das anders, jeder auf seine Art. Jetzt schieben alle drei an Ihnen herum. Es ist höchst unordentlich.
+planet.45.hardstart.3.ring: In der Mitte sitzt ein dritter Gegner. Wir brauchen diesmal mehr Land und müssen es 3 Züge lang halten.
+planet.45.visit.1.lady: Man zeigt Sie jetzt Gästen.|Bitte stehen Sie still.

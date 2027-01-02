@@ -13,6 +13,10 @@ planet.47.win.1.hood: Sei in gamba. Ti assumo.
 planet.47.win.2.hood: Dei ladri mi hanno rubato la base. La mia bella base. Da allora non chiudo occhio.
 planet.47.win.3.ring: E quando è successo?
 planet.47.win.4.hood: Stamattina.
+planet.47.again.1.hood: Psst. Ancora tu. Non salutare. Noi due non ci conosciamo.
+planet.47.hardstart.1.hood: Psst. La mia truppa vuole la rivincita. Dalla prima volta si allena tutti i giorni.
+planet.47.hardstart.2.hood: Una mia unità è arrivata al grado 2. Sono così fiero. Cioè, volevo dire: attenzione.
+planet.47.visit.1.hood: La mia truppa chiede chi era.|Ho detto: tutta scuola mia.
 
 planet.34: Vedetta
 planet.34.card: Dal centro si vede ogni strada.|E al centro ci sono i Blu.
@@ -22,6 +26,11 @@ planet.34.start.3.ring: Tutte le strade si incontrano al centro. Il grado 2 cacc
 planet.34.claim.1.hood: Non è la tua prima volta, vedo.
 planet.34.win.1.ring: Ben fatto. Da questo lato la strada per la sua base è libera.
 planet.34.win.2.hood: Ricordami di non rubarti mai niente.
+planet.34.again.1.hood: Adesso non è davvero la tua prima volta. Lo so. Ho guardato.
+planet.34.hardstart.1.hood: I ladri sono tornati alla vedetta. E sanno come l'hai presa.
+planet.34.hardstart.2.hood: Forse ho raccontato la storia un paio di volte. Ad alta voce. È una bella storia.
+planet.34.hardstart.3.ring: Stavolta al centro c'è un grado 2. Un grado 2 non prende un grado 2. Prendi la terra che lo sfama.
+planet.34.visit.1.hood: Quassù non mi vede nessuno.|Ho salutato, per sicurezza.
 
 planet.48: Pianeta silenzioso
 planet.48.card: Qui vince l'energia: 13 a turno,|prima che i Blu abbiano la terra.
@@ -33,6 +42,10 @@ planet.48.claim.1.hood: Non così forte. È il pianeta silenzioso.
 planet.48.win.1.hood: Senti. Di nuovo silenzio.
 planet.48.win.2.hood: Avevo dimenticato quanto è noioso.
 planet.48.win.3.ring: Sei un passo più vicino alla sua base.
+planet.48.again.1.hood: Rieccoti. Bene. Il silenzio cominciava a farsi sentire.
+planet.48.hardstart.1.hood: C'è un tale silenzio che si sentono crescere le guglie. Adesso crescono al doppio della velocità.
+planet.48.hardstart.2.hood: E i ladri sono tornati, con più minerale. Dicono che sono qui per il silenzio. Ma il silenzio è mio.
+planet.48.visit.1.hood: Silenzio. Sto pensando.|Finora niente. Ma sottovoce.
 
 planet.49: Base rubata
 planet.49.card: Riprendi la base di Cappuccio.|La torre la protegge. La porta no.
@@ -50,3 +63,8 @@ planet.49.win.7.hood: E te la cavavi così bene. Mi porti con te?
 planet.49.win.8.ring: Non sta a me dirlo. Sei tu che ci guidi.
 planet.49.win.9.hood: Non dici niente.
 planet.49.win.10.hood: Quindi non è un no. Vado a prendere il mantello.
+planet.49.again.1.hood: Una visita! La stessa dell'altra volta. Vale comunque. Attenzione alla porta, per favore.
+planet.49.hardstart.1.hood: Buone notizie. La mia base è di nuovo rubata. L'ho chiesto alla mia truppa, e mi ha aiutato volentieri.
+planet.49.hardstart.2.ring: Hai chiesto alla tua truppa di rubarti la base.
+planet.49.hardstart.3.hood: Una base rubata la vanno a trovare. Ma la truppa ha preso la cosa sul serio. Ha imparato il Grado 3.
+planet.49.visit.1.hood: Anche oggi nessun furto.|Avevo aperto la porta. Niente.

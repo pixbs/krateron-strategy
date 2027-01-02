@@ -16,6 +16,10 @@ planet.38.claim.1.machine: 심기. 물 주기. 잡초 발견. 잡초 다수 발�
 planet.38.win.1.machine: 밭 없음. 밭으로 이동. 밭 없음. 밭으로 이동.
 planet.38.win.2.ring: 누가 멈춰 줄 때까지 저 말만 할 거예요.
 planet.38.win.3.hood: 나보고 잡초래.
+planet.38.again.1.machine: 12번 밭에 확인된 물체. 그 잡초로 판정. 잡초 제거.
+planet.38.hardstart.1.machine: 밭 잃음. 이유: 밭 부족. 새 명령: 두 배 빠르게 심기.
+planet.38.hardstart.2.ring: 기계의 뾰족바위가 이제 두 배 빨리 퍼져요. 시작 광석은 양쪽 다 줄었어요.
+planet.38.visit.1.machine: 잡초 왔다 감. 지금은 없음.|잡초 자리 보관 중.
 
 planet.39: 정비소
 planet.39.card: 고치려고 부순다.|턴마다 광석 12면 이긴다.
@@ -27,6 +31,10 @@ planet.39.claim.1.machine: 고장 부품 발견. 고장 부품 발견. 고장 �
 planet.39.win.1.machine: 고장 부품 없음. 찾기. 고장 부품 없음. 찾기.
 planet.39.win.2.hood: 내 망토에 구멍이 났어.
 planet.39.win.3.machine: 고장 부품 발견.
+planet.39.again.1.machine: 확인된 물체 발견. 고장 부품 없음. 부품 부수기.
+planet.39.hardstart.1.machine: 부품 모두 수리됨. 부수기. 너무 잘 고쳐서 안 부서짐. 랭크 2 보내기.
+planet.39.hardstart.2.ring: 기계가 랭크 2를 배웠어요. 이번엔 턴마다 광석 15를 벌어야 이겨요.
+planet.39.visit.1.machine: 망토 구멍 수리 완료.|구멍 없음. 구멍 내기.
 
 planet.50: 본관
 planet.50.card: 모든 명령은 여기서 나온다.|차지하면 기계들이 듣는다.
@@ -43,3 +51,8 @@ planet.50.win.3.machine: 응답 확인. 이제 그만함.
 planet.50.win.4.machine: 밭 끔. 정비소 끔. 불 끔.
 planet.50.win.5.machine: 불 하나는 켜 둠. 이유: 누가 집에 돌아올지도 모름.
 planet.50.win.6.hood: 바이저에 뭐가 들어갔어. 나 보지 마.
+planet.50.again.1.machine: 문 앞에 누군가 있음. 신원 확인됨. 보고: 불은 내내 켜져 있었음.
+planet.50.hardstart.1.machine: 불 하나는 켜 둠. 불은 전기 먹음. 전기는 패널이 줌. 명령: 패널 지키기.
+planet.50.hardstart.2.ring: 기계가 패널 두 개 옆에 탑을 세웠어요. 랭크 1은 이제 못 들어가요.
+planet.50.hardstart.3.hood: 작은 불 하나 지키려고 탑까지. 바이저에 또 뭐가 들어갔어.
+planet.50.visit.1.machine: 불 하나 켜짐. 아무도 안 옴.|불은 켜 둠. 이유: 같음.

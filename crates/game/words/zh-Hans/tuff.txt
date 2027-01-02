@@ -12,6 +12,11 @@ planet.31.rival.1.ring: 蓝方也在占地。抢在他们前面，14格里占住
 planet.31.warn.1.ring: 他们快占够了。快，从他们手里抢地。
 planet.31.win.1.ring: 第一颗星球夺回来了。从现在起，你可以学“2级小队”了。
 planet.31.win.2.ring: 还有两颗。这下他们知道我们要来了。
+planet.31.again.1.ring: 又回到第一颗星球了。该点哪里，你都知道。
+planet.31.hardstart.1.ring: 你醒了，太好了。这回，他们也醒了。
+planet.31.hardstart.2.ring: 这里有些族人又跟蓝色的光走了。说红色跟自己不搭。
+planet.31.hardstart.3.ring: 他们一开始地就多，还多一支小队。我们多带了些矿石。
+planet.31.visit.1.ring: 这里的灯又都是红的了。|有一盏偶尔闪蓝光。老习惯了。
 
 planet.32: 紧闭的大门
 planet.32.card: 他们的钻机堵住了大门。|光能板在冰下沉睡。
@@ -28,6 +33,10 @@ planet.32.hold.2.ring: 再守{turns}回合，你就赢了。
 planet.32.founds.1.ring: 那座基地没人建，是自己冒出来的。哪片地没了基地，都会再冒一座，你的也一样。
 planet.32.win.1.ring: 光能板在这冰下沉睡。一块能养两支小队。带上它们。
 planet.32.win.2.ring: 他们有几支小队投奔了我们。他们也厌倦了。
+planet.32.again.1.ring: 又是这道大门。跟上次一样紧闭。能打开它的，还是2级小队。
+planet.32.hardstart.1.ring: 投奔我们的那几支小队歇够了。他们回去了，还顺走了我们的钻机。
+planet.32.hardstart.2.ring: 大门又堵上了，矿石也没剩几块。好在“2级小队”你一开始就会。
+planet.32.visit.1.ring: 投奔来的小队在这里睡下了，|就睡在光能板睡过的地方。
 
 planet.33: 另一个首领
 planet.33.card: 他们首领的基地在这里。|拿下它，不然丢的是你的。
@@ -39,3 +48,8 @@ planet.33.poor.1.ring: 你能量有余，矿石不足。钻机每回合把3点�
 planet.33.win.1.ring: 玄武岩的族人又是一家了。钻机归你了。
 planet.33.win.2.ring: 他们的首领来讨活儿干。我说：去数石林吧，一根一根数。
 planet.33.win.3.ring: 来了条消息。有个叫兜帽的，说事情很急，还非常伤心。
+planet.33.again.1.ring: 你一来，他们的首领抬头一看，数到哪儿全忘了。他说这得怪你。
+planet.33.hardstart.1.ring: 他们的首领不数石林了。他说，一转身，它们就偷偷长。
+planet.33.hardstart.2.ring: 他想干回老本行，当首领。他学会了“2级小队”，手下已经有一支了。
+planet.33.hardstart.3.ring: 这次占够了地，还得守住3回合。
+planet.33.visit.1.ring: 他们的首领在数石林。|他数得没有它们长得快。

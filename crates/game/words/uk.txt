@@ -521,11 +521,11 @@ week.ready: Сьогоднішня спроба чекає
 week.is-open: Спроба ще триває
 week.best: Твій рекорд цього тижня: {score}
 week.last: Твій рекорд минулого тижня: {score}
-week.new: Одна планета для всіх
+week.new: Мандрівниця, одна для всіх
 week.a-day: Одна спроба на день. Зараховується найкраща.
-week.ends days=one: Кінець через {days} день.
-week.ends days=few: Кінець через {days} дні.
-week.ends: Кінець через {days} днів.
+week.ends days=one: Відлетить через {days} день.
+week.ends days=few: Відлетить через {days} дні.
+week.ends: Відлетить через {days} днів.
 week.next hours=one: Наступна спроба через {hours} годину.
 week.next hours=few: Наступна спроба через {hours} години.
 week.next: Наступна спроба через {hours} годин.
