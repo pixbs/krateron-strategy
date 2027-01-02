@@ -158,6 +158,7 @@ anew.then: Tudo volta a ser como na primeira vez. Não dá para desfazer.
 anew.sure: Tem certeza?
 language.name: Português
 language.system: Idioma do sistema
+language.no-net: Sem rede. O idioma não muda.
 
 name.unit: Unidade
 name.rank: Patente {rank}
@@ -411,8 +412,8 @@ end.score: Pontos
 end.coins: {coins} moedas
 end.coins coins=1: Moeda
 end.of-all: {now} de {all}
-end.opens: {galaxy} está aberta.
-end.open-more: {galaxies} galáxias abertas
+end.opens: {galaxy} se abriu.
+end.open-more: {galaxies} sistemas abertos
 end.open-names: {names}.
 end.more-turns: Em {turns} turnos você faz mais pontos.
 end.more-bases: Sem perder base você faz mais pontos.
@@ -432,7 +433,7 @@ map.tap-galaxy: Seus planetas: {won} de {all}. Toque numa galáxia.
 map.tap-planet: Seus planetas: {won} de {all}. Toque num planeta.
 map.closed: Bloqueado
 map.win-first: Vença {planets} primeiro.
-map.win-some: Vença {needs} destas galáxias: {names}.|Você venceu {won}.
+map.win-some: Vença {needs} destes sistemas: {names}.|Você venceu {won}.
 map.of-all: {now} de {all}
 map.win: Vença {galaxy}
 map.win-of: Vença {needs} de {all}

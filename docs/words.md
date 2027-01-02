@@ -148,6 +148,8 @@ How one finds out that a language sounds right. For a whole language, or after m
 | iPhone | Settings, the app, Language: among those of `CFBundleLocalizations` in `shell/ios/project.yml` |
 | Android | from 13 on Settings, the app, Language: among those of `shell/android/src/main/res/xml/languages.xml`. Before that the language of the phone |
 
+The apps have all languages inside. The web game has only English inside and loads the one it speaks, `words/uk.txt`: `cargo x web` makes it of all files of that language and its characters, `words::pack`. If it does not come, the game speaks English at the start, and in the list it says so and the language before stays. `shell/web/sw.js` keeps what was spoken, for a start without a net.
+
 The region does not count: `es-MX` is `es`, `pt-PT` is `pt`. But Chinese has two files: `zh-Hant` for Taiwan, Hong Kong and Macau, `zh-Hans` for all else.
 
 When it changes, by the player or by the system, every place stays as it is and takes new words: `Place::reword`. A match keeps its state, its planet and its open pause. **A talk is never lost by it**: one that stands there begins again at its first page. One that was heard or skipped is said once more, as long as no command was given after it: the line `said` of the save holds its language and its words in `Save::heard`. A lost end begins again too, a won one leads to the map.

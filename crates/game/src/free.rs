@@ -84,9 +84,11 @@ pub(crate) fn scenery(level: &Level) -> Scenery {
             left.retain(|other| *other != race);
             looks[rival.side as usize] = race.into();
         }
-        return Scenery { looks, home: Home::Ice };
+        return Scenery { looks, home: Home::ICE };
     }
-    Scenery { looks, home: Home::of(&looks[PLAYER as usize + 1..]) }
+    let home = Home::of(&looks[PLAYER as usize + 1..]);
+    let home = home.told(level.ground.as_deref(), level.colours.as_deref());
+    Scenery { looks, home: home.unwrap_or_else(|why| panic!("planet {}: {why}", level.id)) }
 }
 
 pub(crate) struct Setup {
@@ -799,7 +801,7 @@ pub(crate) const SCENES: &[Scene] = &[
     ("free", || Box::new(FreePlay::of(Setup::new(SHOWN)))),
     ("free-bought", || {
         let mut shared = crate::map::bought();
-        shared.save.choose(crate::score::Skin::Planet(Home::Moss));
+        shared.save.choose(crate::score::Skin::Planet(Home::MOSS));
         Box::new(FreePlay { setup: Setup::new(SHOWN), ..FreePlay::new(&shared) })
     }),
     ("free-number", || Box::new(FreePlay::of(Setup::typing(SHOWN, &[5, 2])))),
@@ -861,7 +863,10 @@ mod tests {
             (blue(&level), blue(level.hard.as_ref().unwrap())),
             (Race::Saucer.into(), Race::Keep.into())
         );
-        assert_eq!(scenery(&level).home, Home::Moss, "never the planet of red");
+        assert_eq!(scenery(&level).home, Home::MOSS, "never the planet of red");
+        let level = rules::read_levels(&format!("{text}\nground sand\nhard colours ice")).unwrap().remove(0);
+        let [home, hard] = [&level, level.hard.as_ref().unwrap()].map(|level| scenery(level).home.name());
+        assert_eq!((home.as_str(), hard.as_str()), ("sand/moss", "sand/ice"));
         planets().iter().flat_map(|level| [Some(level), level.hard.as_deref()]).flatten().for_each(|level| {
             scenery(level);
         });

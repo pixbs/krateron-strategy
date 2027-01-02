@@ -1,6 +1,6 @@
 // movement and all-round views. node bake.mjs poses | node bake.mjs turn <robot>
 import {Worker,isMainThread,workerData,parentPort} from 'worker_threads';import fs from 'fs';import zlib from 'zlib';import os from 'os';
-import {render,W,H} from './carve.mjs';import {MOODS,NAMES,CALM} from './moods.mjs';
+import {render,W,H,VIEW} from './carve.mjs';import {FIGURES} from './figures.mjs';import {MOODS,NAMES,CALM} from './moods.mjs';
 if(!isMainThread){parentPort.on('message',j=>{const o=render(j.n,j.o);parentPort.postMessage(j.o.bake?o:{r:o.map(v=>v===255?15:v)})})}
 else{
  const run=async(J,n)=>{const out=[];let q=0;await Promise.all([...Array(n)].map(()=>new Promise((ok,no)=>{const w=new Worker(new URL(import.meta.url));let i;const next=()=>{if(q>=J.length){w.terminate();return ok()}i=q++;w.postMessage(J[i])};w.on('message',m=>{out[i]=m;next()});w.on('error',no);next()})));return out};
@@ -8,10 +8,10 @@ else{
  if(process.argv[2]==='poses'){
   const P=Object.fromEntries(Object.entries(CALM).map(([n,l])=>[n,[...l]]));
   const at={};for(const n in P){at[n]={};for(const m of NAMES){const M=MOODS[n][m],k=P[n].length;P[n].push(M.in,...M.loop);at[n][m]=[k,M.loop.length]}}
-  const only=process.argv[3]?.split(',');if(only)for(const n in P)if(!only.includes(n))delete P[n];const J=Object.entries(P).flatMap(([n,l])=>l.map(st=>({n,o:{st,bake:true}}))),R=await run(J,only?.length===1?3:cpu(8)),out={};let i=0;
-  for(const[n,l]of Object.entries(P)){const r=R.slice(i,i+l.length);i+=l.length;out[n]={z:pack(r),an:r.map(q=>q.an[0]),n:l.length,at:at[n]}}
-  fs.writeFileSync(process.argv[4]||(only?'poses-'+only+'.json':'poses.json'),JSON.stringify(out));console.log(Object.entries(out).map(([k,v])=>k+' '+v.n+' '+v.z.length).join(', '))}
- else{const n=process.argv[3],m=n==='hood'?'hood3':n,base={ring:[.36,.05],siren:[.62,.02],knight:[.44,.05],pilot:[.5,.05],hood:[.46,.05],lid:[.40,.05],cap:[.42,.07],ticket:[.46,.05],harp:[.26,.05],hat:[.36,.03]}[n],CX=n==='siren'?50:52,CY={siren:60}[n];
+  const only=process.argv[3]?.split(',');for(const n in P)if(only?!only.includes(n):n in FIGURES)delete P[n];const J=Object.entries(P).flatMap(([n,l])=>l.map(st=>({n,o:{st,bake:true}}))),R=await run(J,only?.length===1?3:cpu(8)),out={};let i=0;
+  for(const[n,l]of Object.entries(P)){const r=R.slice(i,i+l.length);i+=l.length;out[n]={z:pack(r),an:r.map(q=>q.an[0]),n:l.length,at:at[n],air:FIGURES[n]?.air}}
+  if(only?.every(n=>n in FIGURES))for(const n in out)fs.writeFileSync('figures/'+n+'.json',JSON.stringify(out[n]));else fs.writeFileSync(process.argv[4]||(only?'poses-'+only+'.json':'poses.json'),JSON.stringify(out));console.log(Object.entries(out).map(([k,v])=>k+' '+v.n+' '+v.z.length).join(', '))}
+ else{const n=process.argv[3],m=n==='hood'?'hood3':n,base={ring:[.36,.05],siren:[.62,.02],knight:[.44,.05],pilot:[.5,.05],hood:[.46,.05],lid:[.40,.05],cap:[.42,.07],ticket:[.46,.05],harp:[.26,.05],hat:[.36,.03]}[n]??[VIEW[n].yaw,.05],CX=n==='siren'?50:52,CY={siren:60}[n];
   const J=[];for(const p of[-.17,0,.35])for(let k=0;k<48;k++)J.push({n:m,o:{turn:true,yaw:base[0]+k*Math.PI/24,pit:base[1]+p,view:{CX,...(CY?{CY}:{})}}});
   const R=await run(J,cpu(6));fs.mkdirSync('turn',{recursive:true});fs.writeFileSync('turn/'+n+'.json',JSON.stringify({W,H,yaws:48,pits:3,z:pack(R)}));console.log(n,fs.statSync('turn/'+n+'.json').size)}
 }

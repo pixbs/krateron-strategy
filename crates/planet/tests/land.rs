@@ -154,7 +154,7 @@ fn a_planet_of_one_kind_can_be_drawn() {
 #[test]
 fn lava_runs_and_with_less_motion_it_stands_still() {
     let stands = vec![Stand { kind: Kind::Sea, side: 0, unit: None }; 162];
-    let mut globe = Globe::at_home(Home::Lava, 4, stands, [Race::Keep; 4]);
+    let mut globe = Globe::at_home(Home::LAVA, 4, stands, [Race::Keep; 4]);
     let frame = Frame { width: 260, height: 300, above: 0., below: 0., point: 2. };
     let mut at = |time: f32, moves: bool| {
         globe.paint(View { lon: 0., lat: 0., zoom: 1. }, frame, time, moves, !moves).tones.clone()

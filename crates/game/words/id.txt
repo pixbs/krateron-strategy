@@ -139,6 +139,7 @@ anew.then: Semuanya kembali seperti saat pertama dibuka. Ini tidak bisa dibatalk
 anew.sure: Kamu yakin?
 language.name: Bahasa Indonesia
 language.system: Bahasa sistem
+language.no-net: Tidak ada jaringan. Bahasa tetap.
 
 # PLATE above the keys
 name.unit: Unit
@@ -385,7 +386,7 @@ end.coins: {coins} koin
 end.coins coins=1: Koin
 end.of-all: {now}/{all}
 end.opens: {galaxy} terbuka.
-end.open-more: {galaxies} galaksi terbuka
+end.open-more: {galaxies} tata surya terbuka
 end.open-names: {names}.
 end.more-turns: Menang dalam {turns} giliran, skor naik.
 end.more-bases: Tanpa kehilangan markas, skor naik.

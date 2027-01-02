@@ -2683,6 +2683,21 @@ n.n...nn.n.
 ..nn.....nn
 ...........
 
+恒 11 13
+...........
+..n.nnnnnnn
+..n........
+n.n..nnnnnn
+n.nn.nn..nn
+n.n..nn..nn
+n.n..nnnnnn
+..n..nn..nn
+..n..nn..nn
+..n..nnnnnn
+..n........
+..n.nnnnnnn
+...........
+
 戏 11 13
 ...........
 ......n.n..

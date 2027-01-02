@@ -160,6 +160,7 @@ anew.then: 모든 것이 처음 켰을 때로 돌아간다. 되돌릴 수 없다
 anew.sure: 정말 새로 시작할까?
 language.name: 한국어
 language.system: 시스템 언어
+language.no-net: 연결 없음. 언어는 그대로.
 
 # PLATE
 name.unit: 유닛
@@ -390,8 +391,8 @@ end.score: 점수
 end.coins: 코인 {coins}개
 end.coins coins=1: 코인
 end.of-all: {now}/{all}
-end.opens: {galaxy} 은하가 열렸다.
-end.open-more: 은하 {galaxies}곳이 열렸다
+end.opens: {galaxy} 행성계가 열렸다.
+end.open-more: 행성계 {galaxies}곳이 열렸다
 end.open-names: {names}.
 end.more-turns: {turns}턴 안에 이기면 점수가 오른다.
 end.more-bases: 기지를 잃지 않으면 점수가 오른다.
