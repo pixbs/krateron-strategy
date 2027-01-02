@@ -94,11 +94,7 @@ fn faults(line: &Line, english: &[&Line]) -> Vec<String> {
     for place in needed.into_iter().filter(|place| !has(line, place)) {
         wrong.push(format!("does not say `{{{place}}}`, and no case does"));
     }
-    // What the game puts into a place is not known here: as much as two figures.
-    let text: String = (0..)
-        .zip(line.text.split(['{', '}']))
-        .map(|(i, part)| if i % 2 == 0 { part } else { "00" })
-        .collect();
+    let text = Line::filled(line.text);
     let mut strange: Vec<char> =
         text.chars().filter(|letter| !['|', text::BREAK].contains(letter) && !text::has(*letter)).collect();
     strange.sort_unstable();
@@ -140,17 +136,22 @@ fn faults(line: &Line, english: &[&Line]) -> Vec<String> {
 
 #[cfg(test)]
 mod tests {
+    use rules::Free;
+
     use super::*;
     use crate::store::INVENTED;
     use crate::words::word;
-    use crate::{Game, Input, Screen, languages, scenes, speak};
+    use crate::{Game, Input, Screen, languages, scenes, speak, tabs};
 
     /// A Japanese word has no Latin letters, so all that has some was not translated, but for the name of the game,
-    /// of Game Center and Play Games and whose they are, and the races that a scene of the store makes up.
+    /// of Game Center and Play Games and whose they are, the races that a scene of the store makes up, the planets
+    /// without a name, and the letters for a side that the game plays.
     #[test]
     fn no_scene_says_anything_in_english() {
         speak("ja");
         let mut faults = Vec::new();
+        let free = |size, planet| tabs::name(Free { size, rivals: 1, sharp: 1, planet });
+        let free: Vec<_> = (4..=6).flat_map(|size| [1, 2, 471].map(|planet| free(size, planet))).collect();
         // The test menu speaks English only.
         for scene in scenes().into_iter().filter(|scene| !scene.starts_with("test")) {
             let mut game = Game::scene(scene).unwrap();
@@ -160,6 +161,8 @@ mod tests {
             for said in named.map(|control| control.name).chain([game.said()]) {
                 let is_word = |word: &str| {
                     word != word!("key.title")
+                        && word != word!("seat.ai")
+                        && !free.iter().any(|name| name == word)
                         && !["Apple", "Google", word!("key.game-center"), word!("key.play-games")]
                             .iter()
                             .any(|name| name.contains(word))

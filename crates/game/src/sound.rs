@@ -28,13 +28,15 @@ const VOICES: &[(Who, &str, u8)] = &[
     (Who::Bellows, "bellows", HEIGHTS + 1),
     (Who::Level, "level", 2 * HEIGHTS),
     (Who::Needle, "needle", HEIGHTS + 1),
+    (Who::Cage, "cage", HEIGHTS),
+    (Who::Plug, "plug", HEIGHTS + 1),
 ];
 /// How many heights a voice has. The siren has each twice: it glides down, and up. So has the level: wood, and glass.
 /// The machine has two tones for seven of its own.
 const HEIGHTS: u8 = 12;
 /// The last note of some, no letter: the key of the radio, the stamp of the officer, the bell of the ticket machine,
 /// the whistle of the kettle, the lens of the lamp as it clicks on, the hammer of the smith,
-/// the jump of the record.
+/// the jump of the record, the click of the plug.
 const MARK: u8 = HEIGHTS;
 /// After so many letters the needle is back where it was.
 const JUMPS: usize = 14;
@@ -166,7 +168,7 @@ fn note(who: Who, mood: Mood, text: &str, index: usize) -> Option<Sound> {
     let last = index + 1 == text.chars().count();
     let word = || text.chars().take(index).filter(|is| *is == ' ').count();
     let marks = match who {
-        Who::Pilot => index == 0 || last,
+        Who::Pilot | Who::Plug => index == 0 || last,
         Who::Cap | Who::Kettle | Who::Lamp => ".?!".contains(letter),
         Who::Ticket | Who::Bellows => last,
         Who::Needle => letter == ' ' && word() % 5 == 3,
@@ -348,6 +350,15 @@ mod tests {
         let click = Some(Sound::Voice(Who::Pilot, super::MARK));
         let clicks = |at: &usize| super::note(Who::Pilot, Mood::Glad, text, *at) == click;
         assert_eq!((0..text.len()).filter(clicks).collect::<Vec<_>>(), [0, text.len() - 1]);
+    }
+
+    #[test]
+    fn the_plug_clicks_into_its_socket_and_out_again() {
+        let clicks = |at: &usize| {
+            super::note(Who::Plug, Mood::Calm, "One moment.", *at)
+                == Some(Sound::Voice(Who::Plug, super::MARK))
+        };
+        assert_eq!((0..11).filter(clicks).collect::<Vec<_>>(), [0, 10]);
     }
 
     #[test]
