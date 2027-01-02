@@ -272,15 +272,13 @@ impl Save {
 
     /// What the best wins prove. Before 2.0 nothing else told of it.
     fn light(&mut self) {
-        for planet in planets().iter().filter(|planet| self.has_played(planet)) {
-            let Some(state) = self.won.get(&planet.id) else { continue };
+        for planet in planets() {
+            let Some(state) = self.won.get(&planet.id).filter(|_| self.has_played(planet)) else { continue };
             // Nothing tells whether it was the hard one: the lower number holds for both.
             let par = [Some(planet), planet.hard.as_deref()].into_iter().flatten().filter_map(|one| one.par);
-            if par.min().is_some_and(|par| state.turn < par) {
-                self.swift.insert(planet.id);
-            }
-            if state.lost[PLAYER as usize] == 0 {
-                self.intact.insert(planet.id);
+            let proven = [par.min().is_some_and(|par| state.turn < par), state.lost[PLAYER as usize] == 0];
+            for (list, _) in [&mut self.swift, &mut self.intact].into_iter().zip(proven).filter(|one| one.1) {
+                list.insert(planet.id);
             }
         }
     }
