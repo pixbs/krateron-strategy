@@ -7,6 +7,7 @@ use kit::{Picture, Tone};
 use planet::build::marks::Marks;
 use rules::{
     Command, Event, Goal, Level, Logic, RIVAL_WINS, Rank, Rival, Side, Skill, State, TileId, Unit, campaign,
+    gate,
 };
 
 use super::hand;
@@ -44,7 +45,7 @@ struct Step {
     motion: Motion,
     /// Commands of the rival it stands for.
     count: usize,
-    /// From where to where a unit goes.
+    /// From where to where a unit goes, through a gate from tower to tower.
     way: Option<[TileId; 2]>,
     /// What he learnt.
     learnt: Option<Skill>,
@@ -208,7 +209,9 @@ impl Watch {
         let steps = if quiet.len() as f64 * slot > left { groups } else { quiet.len() };
         let slot = slot.min(left / steps as f64).max(0.02);
         let (first, last) = (&game.ahead()[0], &game.ahead()[count - 1]);
+        let side = game.state().side;
         let way = moved(first).filter(|_| count == 1);
+        let way = way.map(|[from, to]| gate(game.state(), from, to, side).unwrap_or([from, to]));
         let learnt = match first.command {
             Command::Learn(_, skill) if count == 1 => Some(skill),
             _ => None,

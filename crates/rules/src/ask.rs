@@ -62,6 +62,32 @@ pub fn reach(state: &State, from: TileId) -> Vec<TileId> {
 
 /// R-UNIT-04, R-SKL-07, R-SKL-11 and R-SKL-12, whatever stands there. Water at the shore is in it.
 pub fn range(state: &State, from: TileId, side: Side) -> Vec<TileId> {
+    let mut found = walk(state, from, side);
+    if knows(state, side, Skill::Gate) {
+        for at in gates(state, from, side) {
+            if !found.contains(&at) {
+                found.push(at);
+            }
+        }
+    }
+    found.retain(|&at| at != from);
+    found
+}
+
+/// The two towers through which a unit of this side gets from one tile to another, None where it can walk: R-SKL-11.
+pub fn gate(state: &State, from: TileId, to: TileId, side: Side) -> Option<[TileId; 2]> {
+    let through = knows(state, side, Skill::Gate)
+        && !walk(state, from, side).contains(&to)
+        && gates(state, from, side).contains(&to);
+    let tower = |at: TileId| {
+        let own = |near: &TileId| state.tiles[*near].side == Some(side);
+        neighbours(state.n, at).iter().copied().find(|near| own(near) && is_tower(state, *near))
+    };
+    through.then(|| Some([tower(from)?, tower(to)?]))?
+}
+
+/// The same as `range` without a gate, and the tile itself.
+fn walk(state: &State, from: TileId, side: Side) -> Vec<TileId> {
     let steps = steps(state, side);
     let mut seen = vec![false; state.tiles.len()];
     seen[from] = true;
@@ -94,22 +120,20 @@ pub fn range(state: &State, from: TileId, side: Side) -> Vec<TileId> {
             }
         }
     }
-    if knows(state, side, Skill::Gate) {
-        for at in gates(state, from, side) {
-            if !std::mem::replace(&mut seen[at], true) {
-                found.push((at, steps + 1));
-            }
-        }
-    }
-    found.into_iter().skip(1).map(|(at, _)| at).collect()
+    found.into_iter().map(|(at, _)| at).collect()
+}
+
+fn is_tower(state: &State, at: TileId) -> bool {
+    matches!(state.tiles[at].cover, Cover::Tower | Cover::High)
 }
 
 /// For a unit beside a tower of its realm: the tiles of the realm beside any of its towers.
 fn gates(state: &State, from: TileId, side: Side) -> Vec<TileId> {
     let realm = realm(state, from).filter(|realm| realm.side == side);
     let tiles = realm.map_or(Vec::new(), |realm| realm.tiles);
-    let tower = |at: &TileId| matches!(state.tiles[*at].cover, Cover::Tower | Cover::High);
-    let gate = |at: TileId| neighbours(state.n, at).iter().any(|near| tower(near) && tiles.contains(near));
+    let gate = |at: TileId| {
+        neighbours(state.n, at).iter().any(|near| is_tower(state, *near) && tiles.contains(near))
+    };
     if !gate(from) {
         return Vec::new();
     }
