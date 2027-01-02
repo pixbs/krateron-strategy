@@ -202,7 +202,7 @@ impl Plan {
     fn of(zones: &Zones, service: Option<(Service, Player)>) -> Self {
         let plan = Self::laid(zones, service, false);
         // Lying, long words get the free place between the groups.
-        let is_tight = service.is_some() && !zones.upright && plan.is_tight;
+        let is_tight = !zones.upright && plan.is_tight;
         if is_tight { Self::laid(zones, service, true) } else { plan }
     }
 
