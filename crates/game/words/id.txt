@@ -581,6 +581,17 @@ logbook.lady.1: Tanpa Anda, lebih banyak yang terlihat.
 logbook.lady.2: Agak ke kiri. Ya. Lama-lama terbiasa juga dengan Anda.
 logbook.commander.1: Sudah melihat tembok kami? Silakan, pelan-pelan saja.
 logbook.commander.2: Halaman dua dari sembilan puluh. Menara mana favorit Anda?
+logbook.siren.1: Perhatian. Hari ini semua orang tampak sehat. Maksudnya Anda.
+logbook.lamp.1: Ya? Oh, baik. Saya hanya menyelesaikan halaman ini.
+logbook.pilot.1: Ini pilot Anda. Kita berada tepat di tempat yang saya rencanakan.
+logbook.knight.1: Saya telah bersumpah menjaga ini. Saya hampir yakin tahu apa ini.
+logbook.kettle.1: Duduk dulu. Yang menolak dapat piring kecil.
+logbook.level.1: Satu tamu. Sebentar, saya hitung lagi.
+logbook.needle.1: Mohon tenang. Kedipan mata Anda terdengar.
+logbook.bellows.1: Bobotmu kurang. Itu bisa diatur.
+logbook.cage.1: Mohon pelankan suara. Burungnya hanya keluar sebentar.
+logbook.plug.1: Anda sudah tersambung. Katanya ini untuk Anda.
+logbook.other.1: Aku pegang hitungannya. Aku yang bilang duluan.
 logbook.basalt: Mereka tak membangun: batu ditinggikan, lalu diratakan.
 logbook.keep: Semua mereka sembunyikan, juga yang tak dicari siapa pun.
 logbook.saucer: Mesin yang terus bekerja, meski tak ada siapa-siapa di rumah.
