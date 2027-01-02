@@ -377,14 +377,14 @@ skill.tower: Turm
 skill.high-tower: Hoher Turm
 skill.gate: Tor
 skill.long-walk: Eilmarsch
-skill.ram: Rammbock
+skill.ram: Ramme
 skill.landing: Landung
 skill.bright-panels: Volle Sonne
 skill.ember: Glut
 skill.gardener: Jäten
 skill.salvage: Bergung
 skill.barter: Tausch
-skill.call-up: Nachschub
+skill.call-up: Rekruten
 skill-text.rank-2: Befördere eine Einheit. Sie nimmt Rang 1, Bohrer und Basen.
 skill-text.rank-3: Nimmt alles und frisst 1 Erz pro Zug.
 skill-text.panels: Bau Solarzellen. Sie geben 2 Energie pro Zug.

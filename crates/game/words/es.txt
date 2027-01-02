@@ -426,7 +426,7 @@ skill.ember: Rescoldo
 skill.gardener: Sin maleza
 skill.salvage: Chatarra
 skill.barter: Trueque
-skill.call-up: Refuerzos
+skill.call-up: Reclutas
 skill-text.rank-2: Asciende una unidad al rango 2. Puede tomar rango 1, taladros y bases.
 skill-text.rank-3: Puede tomarlo todo, y come 1 de mineral por turno.
 skill-text.panels: Construye paneles. Dan 2 de energía por turno.
