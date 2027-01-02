@@ -628,6 +628,7 @@ who.commander: Комендант
 who.siren: Сирена
 who.knight: Рыцарь
 who.pilot: Пилот
+who.kettle: Чайник
 
 # SCREEN READER
 said.unit: отряд, ранг {rank}

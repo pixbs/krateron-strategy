@@ -40,7 +40,8 @@
 #   race yellow saucer keep           the buildings of the first race, the units of the second
 #   ground moss                       what the planet is made of: ice, pearl, moss, lava, sand or moor. No line: the
 #                                     home of the first rival that is not basalt decides
-#   colours sand                      its colours, by the same words. No line: the same
+#   colours sand                      its colours, by the same words, or deep, ash, ink, violet, rust, brass, copper,
+#                                     rose, bone, mint, ember, garnet. No line: the same
 #   north                             it opens with north up and its land in the middle, so planets with the same land
 #                                     look the same. No line: the base of the player lies low
 #   hard goal land 60 turns 5         played hard, this line takes the place of the line that starts with the same

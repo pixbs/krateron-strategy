@@ -510,6 +510,7 @@ who.commander: 指挥官
 who.siren: 警笛
 who.knight: 骑士
 who.pilot: 飞行员
+who.kettle: 水壶
 
 # Screen reader.
 said.unit: {rank}级小队
