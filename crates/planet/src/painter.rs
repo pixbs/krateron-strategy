@@ -1,4 +1,4 @@
-use std::collections::{HashMap, HashSet};
+use std::collections::HashSet;
 
 use kit::{Picture, Tone};
 
@@ -111,16 +111,21 @@ impl Painter {
         let [land, reach] = [style.land, style.reach].map(|colour| steps::tone(colour as u8));
         // behind a head lies the ground, but its line of night is no ground
         let heads: HashSet<usize> = self.stood.iter().map(|(at, _)| *at).filter(|_| land != reach).collect();
-        // a head that is seen stays bright before a tile that is not
-        let stood: HashMap<usize, u16> =
-            self.stood.iter().copied().filter(|_| !self.veil.tiles.is_empty()).collect();
+        // in fog a head that is seen stays bright before a tile that is not
+        let stood = self.stood.iter().filter(|_| !self.veil.tiles.is_empty());
+        let before =
+            stood.filter(|(at, _)| self.looks.cells[*at].is != 0 && !lit[self.looks.cells[*at].tile()]);
+        let heads_before: Vec<(usize, Tone, bool)> = before
+            .map(|&(at, tile)| {
+                let (x, y) = self.looks.pixel(at);
+                let at = (self.looks.height - 1 - y) as usize * picture.width + x as usize;
+                (at, picture.tones[at], lit[usize::from(tile)])
+            })
+            .collect();
         for (y, row) in picture.tones.chunks_exact_mut(picture.width).enumerate() {
             let from = self.looks.at(0, self.looks.height - 1 - y as i32);
             for (at, (tone, look)) in (from..).zip(row.iter_mut().zip(&self.looks.cells[from..])) {
                 if look.is == 0 || self.veil.covers(at) {
-                    continue;
-                }
-                if stood.get(&at).is_some_and(|tile| lit[usize::from(*tile)] && !lit[look.tile()]) {
                     continue;
                 }
                 if lit[look.tile()] {
@@ -131,15 +136,12 @@ impl Painter {
                         *tone = land;
                     }
                 } else {
-                    *tone = match *tone {
-                        Tone::Snow | Tone::Frost => Tone::Steel,
-                        Tone::Pale | Tone::Glacier | Tone::Steel => Tone::Shade,
-                        Tone::Shade => Tone::Dusk,
-                        Tone::Dusk => Tone::Night,
-                        other => other,
-                    };
+                    *tone = dim(*tone);
                 }
             }
+        }
+        for (at, tone, lit) in heads_before {
+            picture.tones[at] = if lit { tone } else { dim(tone) };
         }
     }
 
@@ -224,6 +226,17 @@ impl Painter {
             return Some(look.tile() as u16);
         }
         self.stood.iter().rev().find(|(stood, _)| *stood == at).map(|(_, tile)| *tile)
+    }
+}
+
+/// One step darker. The colours of the sides stay.
+fn dim(tone: Tone) -> Tone {
+    match tone {
+        Tone::Snow | Tone::Frost => Tone::Steel,
+        Tone::Pale | Tone::Glacier | Tone::Steel => Tone::Shade,
+        Tone::Shade => Tone::Dusk,
+        Tone::Dusk => Tone::Night,
+        other => other,
     }
 }
 

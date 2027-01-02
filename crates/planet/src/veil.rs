@@ -44,18 +44,10 @@ struct Around {
     tiles: Vec<(Vec3, usize, bool)>,
 }
 
-/// A corner of the net on which the clouds are found.
-#[derive(Clone, Copy, Default)]
-struct Knot {
-    /// How deep it lies in a cloud, below 0 outside, here and a little towards the sun.
-    here: f32,
-    there: f32,
-    /// How high the cloud is, and by how much higher than a little towards the sun.
-    high: f32,
-    rises: f32,
-    /// How high the sun stands.
-    sun: f32,
-}
+/// What is known at a corner of the net on which the clouds are found: how deep it lies in a cloud, below 0 outside, here
+/// and a little towards the sun, how high the cloud is, by how much higher than a little towards the sun, and how high the
+/// sun stands.
+type Knot = [f32; 5];
 
 /// Units above the ground where they float: what stands higher looks out of them.
 const HIGH: f32 = 3.;
@@ -79,43 +71,47 @@ const NET: [i32; 2] = [2, 4];
 
 /// Cells of the noise along each side; after the last one the first comes again.
 const SIDE: usize = 64;
+type Noise = [f32; SIDE * SIDE * SIDE];
 
 /// Smooth noise in a cube, 0 to 1, made once: for each knot it is only looked up.
-fn noise() -> &'static [f32] {
-    static NOISE: OnceLock<Vec<f32>> = OnceLock::new();
+fn noise() -> &'static Noise {
+    static NOISE: OnceLock<Box<Noise>> = OnceLock::new();
     NOISE.get_or_init(|| {
-        let layer = |p: [usize; 3], step: usize| {
-            let count = (SIDE / step) as i32;
-            let [(i, x), (j, y), (k, z)] = p.map(|v| {
-                let t = (v % step) as f64 / step as f64;
-                ((v / step) as i32, t * t * (3. - 2. * t))
-            });
-            let at = |a: i32, b: i32, c: i32| {
-                hash([(i + a) % count, (j + b) % count, (k + c) % count, step as i32])
-            };
-            let mix = |a: f64, b: f64, t: f64| a + (b - a) * t;
-            let row = |b, c| mix(at(0, b, c), at(1, b, c), x);
-            let flat = |c| mix(row(0, c), row(1, c), y);
-            mix(flat(0), flat(1), z)
-        };
-        let cell = |i: usize| {
-            let p = [i % SIDE, i / SIDE % SIDE, i / SIDE / SIDE];
-            (0.5 * layer(p, 16) + 0.33 * layer(p, 8) + 0.17 * layer(p, 4)) as f32
-        };
-        (0..SIDE * SIDE * SIDE).map(cell).collect()
+        let mut noise = vec![0.; SIDE * SIDE * SIDE];
+        for (step, part) in [(16, 0.5), (8, 0.33), (4, 0.17)] {
+            let count = SIDE / step;
+            let knot = |i: usize| [i % count, i / count % count, i / count / count, step].map(|v| v as i32);
+            let knots: Vec<f32> = (0..count * count * count).map(|i| hash(knot(i)) as f32).collect();
+            for (i, cell) in noise.iter_mut().enumerate() {
+                let parts = [i % SIDE, i / SIDE % SIDE, i / SIDE / SIDE].map(|v| {
+                    let t = (v % step) as f32 / step as f32;
+                    (v / step, t * t * (3. - 2. * t))
+                });
+                let at = |a: usize, b: usize, c: usize| {
+                    let [i, j, k] = [(parts[0].0 + a), (parts[1].0 + b), (parts[2].0 + c)].map(|v| v % count);
+                    knots[(k * count + j) * count + i]
+                };
+                *cell += part * between(at, parts.map(|(_, t)| t));
+            }
+        }
+        noise.into_boxed_slice().try_into().expect("it has as many cells")
     })
 }
 
-fn at(noise: &[f32], p: [f32; 3]) -> f32 {
+/// A value between those at the eight corners of a cell.
+fn between(corner: impl Fn(usize, usize, usize) -> f32, [x, y, z]: [f32; 3]) -> f32 {
+    let row = |b, c| mix(corner(0, b, c), corner(1, b, c), x);
+    mix(mix(row(0, 0), row(1, 0), y), mix(row(0, 1), row(1, 1), y), z)
+}
+
+fn at(noise: &Noise, p: [f32; 3]) -> f32 {
     let whole = p.map(f32::floor);
-    let [x, y, z] = [p[0] - whole[0], p[1] - whole[1], p[2] - whole[2]];
-    let [i, j, k] = whole.map(|v| v as i32 as usize & (SIDE - 1));
-    let cell = |a: usize, b: usize, c: usize| {
-        let [i, j, k] = [(i + a) & (SIDE - 1), (j + b) & (SIDE - 1), (k + c) & (SIDE - 1)];
+    let [i, j, k] = whole.map(|v| v as i32 as usize);
+    let corner = |a: usize, b: usize, c: usize| {
+        let [i, j, k] = [i.wrapping_add(a), j.wrapping_add(b), k.wrapping_add(c)].map(|v| v & (SIDE - 1));
         noise[(k * SIDE + j) * SIDE + i]
     };
-    let row = |b, c| mix(cell(0, b, c), cell(1, b, c), x);
-    mix(mix(row(0, 0), row(1, 0), y), mix(row(0, 1), row(1, 1), y), z)
+    between(corner, [p[0] - whole[0], p[1] - whole[1], p[2] - whole[2]])
 }
 
 /// From dark to light: where clouds are thin, their body, what the light catches. None is the tone of the sky, or a hole
@@ -133,7 +129,7 @@ fn tones(ground: Ground) -> [Colour; 3] {
 /// A place among the clouds of this moment.
 struct Clouds<'a> {
     veil: &'a Veil,
-    noise: &'static [f32],
+    noise: &'static Noise,
     time: f32,
     /// Of the planet.
     radius: f32,
@@ -229,48 +225,66 @@ impl Veil {
         };
         // Clouds are large: they are found on a net of a few pixels, and only where one is wanted.
         let step = NET[usize::from(camera.near)];
-        let wide = looks.width / step + 2;
-        let mut net: Vec<Option<Knot>> = vec![None; (wide * (looks.height / step + 2)) as usize];
-        let mut knot = |x: i32, y: i32, tile: usize| {
-            *net[(y * wide + x) as usize].get_or_insert_with(|| {
-                let up = up(x * step, y * step);
-                let [here, high] = clouds.at(up, tile);
-                let [there, before] =
-                    clouds.at((up * (sight.radius + HIGH) + camera.sun * SLOPE).unit(), tile);
-                Knot { here, there, high, rises: high - before, sun: up.dot(camera.sun) }
-            })
+        let wide = (looks.width / step + 2) as usize;
+        let mut net: [Vec<Option<Knot>>; 2] = [vec![None; wide], vec![None; wide]];
+        let knot = |x: usize, y: i32, tile: usize| -> Knot {
+            let up = up(x as i32 * step, y * step);
+            let [here, high] = clouds.at(up, tile);
+            let [there, before] = clouds.at((up * (sight.radius + HIGH) + camera.sun * SLOPE).unit(), tile);
+            [here, there, high, high - before, up.dot(camera.sun)]
         };
         for y in 0..looks.height {
+            let (row, v) = (y / step, (y % step) as f32 / step as f32);
+            if y > 0 && y % step == 0 {
+                net.swap(0, 1);
+                net[1].fill(None);
+            }
             let from = looks.at(0, y);
+            // the left end of this piece of the row, and what each pixel adds to it
+            let mut piece: Option<[Knot; 2]> = None;
             for x in 0..looks.width {
-                let i = from + x as usize;
+                let (i, u) = (from + x as usize, x % step);
+                if u == 0 {
+                    piece = None;
+                }
                 let look = looks.cells[i];
-                let own = look.is != 0 && self.hides(look.tile());
-                // what stands on a seen tile looks out of the clouds
-                let low = || self.around[look.tile()].edge && !look.is_figure() && look.high() < HIGH;
-                let hazy = || hazes && self.tiles[look.tile()] == Known::Before && out.cells[i] == NIGHT;
-                if look.is != 0 && !own && hazy() && look.high().abs() < GROUND {
+                if look.is == 0 {
+                    continue;
+                }
+                let (tile, high) = (look.tile(), look.high());
+                let own = self.hides(tile);
+                if hazes
+                    && !own
+                    && out.cells[i] == NIGHT
+                    && high.abs() < GROUND
+                    && self.tiles[tile] == Known::Before
+                {
                     let p = up(x, y) * (sight.radius + HIGH);
                     if at(clouds.noise, [p.x * 0.35 + clouds.time * 0.9, p.y * 2.1, p.z * 0.35]) > HAZE {
                         out.cells[i] = Colour::Steel as u8;
                     }
                 }
-                if look.is == 0 || !own && !low() {
+                // what stands on a seen tile looks out of the clouds
+                if !own && (!self.around[tile].edge || look.is_figure() || high >= HIGH) {
                     continue;
                 }
-                let (column, row) = (x / step, y / step);
-                let [u, v] = [x % step, y % step].map(|part| part as f32 / step as f32);
-                let knots =
-                    [(0, 0), (1, 0), (0, 1), (1, 1)].map(|(a, b)| knot(column + a, row + b, look.tile()));
-                let between = |of: fn(&Knot) -> f32| {
-                    let [a, b, c, d] = [0, 1, 2, 3].map(|k| of(&knots[k]));
-                    mix(mix(a, b, u), mix(c, d, u), v)
-                };
-                let here = between(|knot| knot.here);
+                let [left, more] = *piece.get_or_insert_with(|| {
+                    let column = (x / step) as usize;
+                    let mut ends: [Knot; 2] = [0, 1].map(|a| {
+                        let [low, high] = [0, 1].map(|b| {
+                            *net[b][column + a].get_or_insert_with(|| knot(column + a, row + b as i32, tile))
+                        });
+                        std::array::from_fn(|k| mix(low[k], high[k], v))
+                    });
+                    ends[1] = std::array::from_fn(|k| (ends[1][k] - ends[0][k]) / step as f32);
+                    ends
+                });
+                let value = |k: usize| left[k] + more[k] * u as f32;
+                let here = value(0);
                 if own || here > 0. {
-                    out.cells[i] = if here > 0.5 && between(|knot| knot.high) < THIN {
+                    out.cells[i] = if here > 0.5 && value(2) < THIN {
                         thin
-                    } else if between(|knot| knot.sun) > sight.dusk && between(|knot| knot.rises) > 0.012 {
+                    } else if value(3) > 0.012 && value(4) > sight.dusk {
                         bright
                     } else {
                         body
@@ -278,8 +292,8 @@ impl Veil {
                     covered[i] = true;
                 } else if out.cells[i] == style.land as u8
                     && look.way() == 0
-                    && look.high().abs() < GROUND
-                    && between(|knot| knot.there) > 0.
+                    && high.abs() < GROUND
+                    && value(1) > 0.
                 {
                     out.cells[i] = style.shade as u8;
                 }
