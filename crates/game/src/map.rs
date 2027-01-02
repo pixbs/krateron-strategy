@@ -39,6 +39,8 @@ const NARROW: i32 = 60;
 const LEAST: i32 = 40;
 /// Without room for more than its name: in one row, and with none at all in two.
 const ALONE: i32 = 1;
+/// The weekly planet stands there without a name: a tap shows it.
+const BARE: i32 = -1;
 
 /// Where a name stands beside its sun, and so many pixels to the right.
 #[derive(Clone, Copy, Debug)]
@@ -1354,7 +1356,7 @@ impl Map {
             };
             let calls = i == week && self.free_gate.is_none() && self.week.is_ready();
             let tone = if calls || self.over == Some(item(i)) { bright } else { quiet };
-            let name: Vec<_> = rows(own(item(i)), whole, tone);
+            let name = if room == BARE { Vec::new() } else { rows(own(item(i)), whole, tone) };
             let says = says.map_or(Vec::new(), |says| rows(&says, room, quiet));
             let rows = [name, says].concat();
             let step = if rows.len() > 2 { ROW - 2 } else { ROW };
@@ -1425,7 +1427,7 @@ impl Map {
                     one
                 };
                 let rooms = match galaxy {
-                    _ if galaxy == week => &[LEAST, NARROW, SAYS, ALONE, 0][..],
+                    _ if galaxy == week => &[LEAST, NARROW, SAYS, ALONE, 0, BARE][..],
                     _ if galaxy == free => &[LEAST, NARROW, SAYS, 0],
                     _ => &[SAYS, NARROW, 0],
                 };
@@ -1435,14 +1437,17 @@ impl Map {
                 // A planet has no orbit there, so its name can stand on the same line.
                 let line = [Beside::Right, Beside::Left].into_iter().filter(|_| galaxy == week);
                 let places = steps.chain(line);
-                let others = rooms.iter().filter(|room| **room > ALONE || turn == 2 || galaxy == week);
+                let others = rooms
+                    .iter()
+                    .filter(|room| **room > ALONE || turn == 2 || galaxy == week && **room > BARE);
                 let others = others.flat_map(|&room| places.clone().map(move |beside| (room, beside)));
                 if let Some(other) = others.map(aside).find(|one| is_free(&labels, one)) {
                     labels[galaxy] = other;
                 }
             }
         }
-        labels.into_iter().enumerate().map(|(i, label)| (item(i), label)).collect()
+        let named = labels.into_iter().enumerate().filter(|(_, label)| !label.rows.is_empty());
+        named.map(|(i, label)| (item(i), label)).collect()
     }
 
     /// The names beside a sun, or below all suns.
@@ -3032,6 +3037,18 @@ mod tests {
                 let camera = space.stand(at, map.time);
                 let plate = map.plate(&zones).unwrap();
                 let labels = map.labels(&zones, &space, &camera);
+                if turn < 21 && matches!(at, At::Cloud(_)) {
+                    let week = labels.iter().find(|(item, _)| *item == Item::Week);
+                    let rows = week.map_or(0, |(_, label)| label.rows.len());
+                    if rows < 1 {
+                        println!(
+                            "BARE {} {at:?} {} days {} won {won}",
+                            word!("week.name"),
+                            screen.width,
+                            map.week.days
+                        );
+                    }
+                }
                 let around = |item| map.around(item, &space, &camera);
                 let mut taken: Vec<[i32; 4]> = map.things().map(around).collect();
                 let mut fault = |what: String| {
