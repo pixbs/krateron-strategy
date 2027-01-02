@@ -116,6 +116,7 @@ impl Save {
             "coins30" => self.coins(),
             "skills8" => self.found().len() as u32,
             "look" => self.bought.len() as u32,
+            "favour" => self.favour_coins(),
             "spires50" => counted("spires"),
             "free1" | "free10" => counted("free"),
             "week1" | "week5" => self.weeks.values().filter(|best| **best > 0).count() as u32,
@@ -226,6 +227,7 @@ mod tests {
             ("coins30", all("best", 21, 90) + &all("hard", 4, 90), all("best", 21, 90) + &all("hard", 5, 90)),
             ("skills8", format!("{found}\n"), format!("{found} deep\n")),
             ("look", all("best", 21, 90), "bought keep-units 6\n".into()),
+            ("favour", "favour cut-off 0\n".into(), "favour cut-off done\n".into()),
         ] {
             let steps = LIST.lines().find_map(|line| line.strip_prefix(&format!("{id} "))).unwrap();
             let steps = steps.split_once("steps ").map_or(1, |(_, steps)| steps.parse().unwrap());
