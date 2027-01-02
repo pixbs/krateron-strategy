@@ -171,7 +171,7 @@ hard wave 5 blue rank2 10 20
 hard wave 7 blue rank2 9 16 4 8 24
 hard wave 7 blue rank3 46 32
 hard wave 9 blue rank2 5 15 10 20 8
-hard wave 9 blue rank3 46 32
+hard wave 9 blue rank3 46 32 4
 hard wave 11 blue rank3 9 16
 hard wave 11 blue rank2 46 32 4
 
