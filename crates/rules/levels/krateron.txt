@@ -68,7 +68,7 @@ hard stock red 8 8
 hard rival green greedy hostility 60
 hard stock green 12 10
 hard stock blue 12 10
-hard par 17
+hard par 11
 
 level 130
 after 129
