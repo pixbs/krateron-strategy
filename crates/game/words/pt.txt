@@ -78,6 +78,7 @@ key.easier: Mais fácil +{ore}
 key.hard: Segunda visita
 key.language: Idioma
 key.guide: Guia
+key.logbook: Diário
 key.title: Krateron
 key.play: Jogar
 key.free: Jogo livre
@@ -442,11 +443,13 @@ gift.free: Livre
 gift.size-6: Tamanho 6
 gift.rivals-3: 3 rivais
 gift.sharp: Astúcia
+gift.hold: Aguentar
 gift.end: Todo mundo
 gift-text.free: Planetas sem nome.
 gift-text.size-6: Tamanho 6 no jogo livre.
 gift-text.rivals-3: Um terceiro rival no jogo livre.
 gift-text.sharp: Os rivais mais astutos no jogo livre.
+gift-text.hold: Um novo objetivo no jogo livre.
 gift-text.end: Unidades e edifícios de todos os povos, na loja.
 
 end.name: {planet}|ficou com o {side}
@@ -586,6 +589,32 @@ guide.bases: A patente 2 toma bases. Terra que perdeu a base ou ficou isolada fu
 guide.towers: Uma torre protege a própria casa e as suas casas ao lado: patentes 1 e 2 não entram. Um torreão barra todas as patentes, por 3 de energia por turno. Sem energia, não barra ninguém.
 guide.win: Segure terra até a marca, quase sempre por 3 turnos, ou deixe os rivais sem base: então vença ou siga jogando. Você perde se um rival fizer isso, ou se você ficar sem base. Se ninguém avançar mais, você perde.
 guide.hold-out: Às vezes basta manter uma base de pé até o fim do último turno. A barra em volta do planeta mostra quantos já passaram. Se uma casa marcada estiver vazia, uma unidade rival chega ali no próximo turno.
+
+logbook.title: Diário
+logbook.nobody: Vocês ainda não se conhecem.
+logbook.nowhere: Você ainda não esteve lá.
+logbook.ring.1: Eu fico com a contagem. Você, com os planetas.
+logbook.ring.2: O basalto voltou a ser um povo só. Agora vamos ver quem mais há lá fora.
+logbook.ring.3: Agora Capuz viaja conosco. Ninguém me perguntou.
+logbook.ring.4: Todos queriam algo de você. Fiz uma lista.
+logbook.hood.1: Não olha para mim. Disfarça.
+logbook.hood.2: Você nunca disse não. Então aqui estou.
+logbook.hood.3: Na minha versão, eu fiz quase tudo.
+logbook.machine.1: Plantar. Regar. Colher. Estoque cheio.
+logbook.machine.2: Uma luz acesa. Alguém pode voltar para casa.
+logbook.officer.1: Sua autorização, por favor.
+logbook.officer.2: Seu formulário está quase certo. Para "quase", é outro.
+logbook.lady.1: Sem vocês se veria melhor.
+logbook.lady.2: Um pouco à esquerda. Isso. Acaba-se acostumando com vocês.
+logbook.commander.1: Já viram as nossas muralhas? Olhem sem pressa, por favor.
+logbook.commander.2: Página dois de noventa. De qual torre você mais gostou?
+logbook.basalt: Não constroem: erguem a rocha e a mantêm nivelada.
+logbook.keep: Escondem tudo, até o que ninguém procura.
+logbook.saucer: As máquinas seguem trabalhando, mesmo sem ninguém em casa.
+logbook.tether: Carimbam formulários, e há um formulário para o carimbo.
+logbook.shell: Mantêm a vista limpa, e você está bem no meio dela.
+logbook.fortress: Há cem anos constroem muralhas e torcem por uma visita.
+logbook.planets: Planetas
 
 who.ring: Anel
 who.hood: Capuz

@@ -20,7 +20,7 @@
 #   checked                           at the top of a galaxy's file: its planets are finished, the bots test them
 #   star hole 16                      there too: what burns in its middle, sun, two or hole, and its radius
 #   after 42 43                       the planets of its galaxy that must be won first. None: it opens with the galaxy
-#   gives tower                       what the win gives, if anything: a skill, or free, size6, rivals3, sharp3, end
+#   gives tower                       what the win gives, if anything: a skill, or free, size6, rivals3, sharp3, hold, end
 #   coins 1                           for the win; hard is always 1 more
 #   par 13                            the good number of turns
 #   was 4                             a level of 1.1: who has won it has won this planet
@@ -93,4 +93,7 @@ galaxy flint after obsidian
 galaxy granite after 2 of galena amber flint
 
 cloud lost after home
+
+galaxy slate
+
 galaxy mica

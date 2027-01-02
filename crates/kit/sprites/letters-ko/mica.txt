@@ -1258,21 +1258,6 @@ nnnnnn.n.nn
 .nnnnnnnnnn
 ...........
 
-러 11 13
-...........
-nnnnnn...nn
-....nn...nn
-....nn...nn
-....nn...nn
-nnnnnn.nnnn
-nn.......nn
-nn.......nn
-nn.......nn
-nn.......nn
-nnnnnnn..nn
-.........nn
-...........
-
 럼 11 13
 ...........
 nnnnnn...nn
@@ -2773,21 +2758,6 @@ nnnnnnnnnnn
 ...........
 ...........
 
-온 11 13
-...........
-..nnnnnnn..
-.n.......n.
-.n.......n.
-..nnnnnnn..
-.....n.....
-nnnnnnnnnnn
-...........
-.nn........
-.nn........
-.nn........
-.nnnnnnnnn.
-...........
-
 올 11 13
 ...........
 ..nnnnnnn..
@@ -3778,19 +3748,19 @@ nn.......nn
 .........nn
 ...........
 
-키 11 13
+킬 11 13
 ...........
-nnnnnnn..nn
-.....nn..nn
-.....nn..nn
-.....nn..nn
-nnnnnnn..nn
-...nn....nn
-...nn....nn
+nnnnnn...nn
+.....n...nn
+nnnnnn...nn
+....n....nn
 ...n.....nn
-..n......nn
-nn.......nn
+nnn......nn
+.nnnnnnnnnn
 .........nn
+.nnnnnnnnnn
+.n.........
+.nnnnnnnnn.
 ...........
 
 탑 11 13

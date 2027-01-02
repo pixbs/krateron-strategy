@@ -2578,21 +2578,6 @@ n...nn....n
 n..n.....nn
 ...........
 
-深 11 13
-...........
-n..nnnnnnnn
-.n.n......n
-......n.nn.
-n....n..nn.
-.n.nn...nnn
-.......n...
-...nnnnnnnn
-.n.....n...
-.n....nnn..
-n....n.n.n.
-n..nn..n..n
-...........
-
 清 11 13
 ...........
 .n.....nn..
@@ -3041,6 +3026,21 @@ n.n......n.
 ..nnnnnnnn.
 ..n......n.
 ..nnnnnnnn.
+...........
+
+眼 11 13
+...........
+nnn.nnnnnnn
+n.n.n....nn
+n.n.nnnnnnn
+nnn.n....nn
+n.n.n....nn
+n.n.nnnnnnn
+nnn.n.nn..n
+n.n.n.nn.n.
+n.n.n...n..
+nnn.n.n..n.
+....nn....n
 ...........
 
 知 11 13
