@@ -6,7 +6,7 @@
 #   Ring リング          a ring, as of a planet     Hood ずきん       the cloth hood. Not フード: that is food first
 #   Machine 機械          Officer 係員, at a counter too             Lady 貴婦人       Commander 司令官
 #   Siren サイレン        the one that warns     Knight 騎士         Pilot パイロット
-# Galaxies: the six rocks by their Japanese names, all in kanji.
+# Solar systems: the six rocks by their Japanese names, all in kanji.
 #   Tuff 凝灰岩          Obsidian 黒曜石            Galena 方鉛鉱
 #   Amber 琥珀            Flint 火打石                Granite 花崗岩
 # Things: one word each.
@@ -19,7 +19,7 @@
 #   tile マス             land 土地, empty 空き地. No second word for the land of a side
 #   turn ターン          rival 相手, counted ひとり. Not 敵: a rival is a neighbour  leader リーダー
 #   a price climbs 値が上がる. Never 高くなる: 高い is the height of the tower
-#   planet 星             galaxy 銀河                 free play 自由対戦
+#   planet 星             galaxy 銀河, solar system 星系                 free play 自由対戦
 #   people 仲間, once 玄武岩の民     the people who left the machines 住人
 #   troop 部隊: only Hood's      counter 窓口          stamp ハンコ          form 用紙
 #   the line of panels and of the waiting room (51) 線         the two gates: 門 at home, ゲート at the station
@@ -79,17 +79,24 @@ key.hard: 再訪
 key.title: Krateron
 key.play: はじめる
 key.free: 自由対戦
-key.galaxies: 銀河
+key.galaxy: 銀河
 key.page-before: 前へ
 key.next-page: 次へ
 key.find: 探す
-key.size: サイズ
 # How many.
-key.rivals: 相手の数
 # How cleverly they play.
-key.sharp: 賢さ
 # Another planet.
 key.new: 別の星
+key.small: 小
+key.middle: 中
+key.large: 大
+key.land: 土地{percent}%
+key.ground: 地表
+key.colours: 星の色
+seat.sharp: 賢さ{sharp}
+seat.person: 人間
+seat.none: なし
+seat.ai: CPU
 key.unit: ユニット
 key.panels: パネル
 key.drill: ドリル
@@ -125,6 +132,7 @@ key.sound: 効果音
 key.music: 音楽
 key.language: 言語
 key.guide: 遊び方
+key.logbook: 日誌
 key.again: やり直す
 key.map: マップ
 key.give-up: 降参
@@ -132,7 +140,8 @@ key.motion: 動き
 key.speed-1: 速さ1
 key.speed-2: 速さ2
 key.speed-3: 速さ3
-key.follow: カメラ 追従
+key.follow: 相手を 追う
+key.north: 北を上に
 key.talks-once: 会話 1回だけ
 key.talks-every: 会話 毎回
 key.unhear: 聞き直す
@@ -245,6 +254,9 @@ guarded.tower: 隣に塔がある。
 guarded.high-tower: 隣に高い塔がある。
 guarded.needs: ランク{rank}が必要。
 guarded.never: 電力があるうちは、誰も入れない。
+fog.name: 霧
+fog.text: まだ行ったことのない場所。霧が晴れるまで、ユニットは入れない。
+fog.before: 最後に見たときの様子。もう一度見えるまで、ユニットは入れない。
 guarded.nobody: 入れない
 missed.name: そこには置けない
 missed.text: 何も買っていない。
@@ -273,6 +285,7 @@ stuck.open: ユニットを1体、相手から離せば続く。
 rival.lost-base: {side}が基地を失った
 rival.lost-base-text ore=0: 相手には新しい基地ができた。
 rival.lost-base-text: いい知らせ。相手の鉱石の一部が手に入った。相手には新しい基地ができた。
+rival.lost-base-fog: 相手の新しい基地は、あるとしても霧の中。
 rival.cut: {side}の土地が分断された
 rival.cut-energy: 相手の鉱石が1増える。そこのユニットの電力が切れれば、こちらの得。
 rival.cut-ore: こちらの損。新しい基地が、相手の鉱石を1増やす。
@@ -398,10 +411,14 @@ gift.free: 自由対戦
 gift.size-6: サイズ6
 gift.rivals-3: 相手3人
 gift.sharp: 賢い相手
+gift.hold: 守りきる
+gift.end: みんな
 gift-text.free: 名前のない星で遊べる。
 gift-text.size-6: 自由対戦でサイズ6が選べる。
 gift-text.rivals-3: 自由対戦で3人目の相手が選べる。
 gift-text.sharp: 自由対戦でいちばん賢い相手が選べる。
+gift-text.hold: 自由対戦で新しい目標が選べる。
+gift-text.end: ストアでみんなのユニットと建物が選べる。
 
 # THE END
 end.name: {planet}は|{side}の手に
@@ -434,8 +451,8 @@ advice.ore: 鉱石を使わずにいた。倉庫の中では、何も生まな�
 advice.faster: 相手のほうが速かった。星全体を見て、空いている側から取ろう。
 
 # THE MAP
-map.galaxies: 銀河
-map.tap-galaxy: 獲得した星 {won}/{all}。銀河をタップ。
+map.tap-system: 獲得した星 {won}/{all}。星系をタップ。
+map.swipe: 獲得した星 {won}/{all}。スワイプでほかの銀河へ。
 map.tap-planet: 獲得した星 {won}/{all}。星をタップ。
 map.closed: まだ行けない
 map.win-first: 先に{planets}で勝とう。
@@ -445,6 +462,11 @@ map.win: {galaxy}で勝つ
 map.win-of: {all}つのうち{needs}つ
 map.you-have: 獲得済み
 map.you-get: 報酬
+cloud.home: ふるさと
+cloud.lost: なくし物
+cloud.swapped: 入れ替わった家
+cloud.far: やけに遠い所
+cloud.sky: 果てしない空
 
 # THE WEEKLY PLANET
 week.name: 日曜の星
@@ -506,8 +528,6 @@ store.short: コイン{coins}枚不足
 store.price: コイン{coins}枚
 
 # FREE PLAY
-free.planet: 星{number}
-free.number: この番号なら、いつも同じ星になる。
 free.size: まず星のサイズを入力。
 free.rivals: 次は相手の数を入力。
 free.sharp: 次は相手の賢さを入力。
@@ -535,6 +555,33 @@ guide.towers: 塔は、そのマスと隣の自分のマスを守る。ランク
 guide.win: 土地を目印の線まで増やして守りきる。たいてい3ターンだ。または、相手の基地をすべてなくす。そこで勝つか、続けるかを選べる。相手に同じことをされるか、自分の基地がなくなると負け。もう誰も進めないときは負け。
 guide.hold-out: 守りきれば勝ちの星もある。最後のターンが終わるまで、基地をひとつでも残そう。何ターン終わったかは、星のまわりのバーでわかる。印のあるマスには、次のターンに相手のユニットが来る。先に何か置けば来られない。
 
+# THE LOGBOOK
+logbook.title: 日誌
+logbook.nobody: まだ会っていない。
+logbook.nowhere: まだ行っていない。
+logbook.ring.1: 数えるのは私の仕事。星を取るのは、あなただ。
+logbook.ring.2: 玄武岩の民は、またひとつになった。次は、外に誰がいるのか見に行こう。
+logbook.ring.3: 今は、ずきんもついて来る。私には、誰も聞かなかった。
+logbook.ring.4: 誰もが、あなたに何かを望んでいた。全部、リストにしてある。
+logbook.hood.1: こっち見ないで。自然にしてて。
+logbook.hood.2: だめとは言わなかったよね。だから、来ちゃった。
+logbook.hood.3: ぼくの話だと、ほとんどぼくがやったことになってるよ。
+logbook.machine.1: 植える。水をやる。刈り取る。倉庫、満杯。
+logbook.machine.2: 明かり、ひとつ残してある。誰か、帰ってくるかもしれない。
+logbook.officer.1: 許可証をご提示ください。
+logbook.officer.2: 用紙は、ほぼ正しいです。「ほぼ」の場合は、別の用紙がございます。
+logbook.lady.1: あなた方がいらっしゃらなければ、もっとよく見えますのに。
+logbook.lady.2: もう少し左へ。ええ、そこ。慣れるものですわね、あなた方にも。
+logbook.commander.1: 我々の壁は、もうごらんになりましたか。どうぞ、ごゆっくり。
+logbook.commander.2: 90ページのうち、2ページ目です。どの塔が、いちばんお気に召しましたか。
+logbook.basalt: 玄武岩の民は、建てない。岩を持ち上げて、平らにしておく。
+logbook.keep: 何でも隠す民。誰も探していない物まで隠す。
+logbook.saucer: もう誰もいないのに、機械は仕事を続けている。
+logbook.tether: 係員は用紙にハンコを押す。ハンコを押すための用紙もある。
+logbook.shell: 眺めをきれいに保つ民。その真ん中に、こちらが立っている。
+logbook.fortress: 百年、壁を築いてきた民。客が来るのを、ずっと待っている。
+logbook.planets: 星
+
 # WHO SPEAKS
 who.ring: リング
 who.hood: ずきん
@@ -550,6 +597,9 @@ who.kettle: やかん
 who.lamp: ランタン
 who.bellows: ふいご
 who.level: 水準器
+who.needle: 針
+who.cage: 鳥かご
+who.plug: プラグ
 
 # SCREEN READER
 said.unit: ユニット、ランク{rank}
@@ -617,9 +667,6 @@ said.gives: {gift}が手に入る
 said.coins: コイン、{now}枚
 said.page-before: 前のページ
 said.next-page: 次のページ
-said.size: サイズ{size}
-said.rivals: 相手の数{rivals}
-said.sharp: 賢さ{sharp}
 said.number: 番号{number}
 
 # The web page

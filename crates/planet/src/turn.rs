@@ -1,7 +1,7 @@
 //! How the planet lies in the hand: three axes, so no direction and no pole is another one than the rest.
 
 use crate::View;
-use crate::build::sphere::{Point3, atan2, cross, dot, length, mul, unit};
+use crate::build::sphere::{Point3, acos, atan2, cross, dot, length, mul, unit};
 use crate::maths::{Vec3, cos, sin};
 
 /// Right, up and towards the viewer, each a direction on the planet.
@@ -83,6 +83,25 @@ pub(crate) fn way(from: Axes, to: Axes) -> Point3 {
     let most = (0..3).max_by(|a, b| turn[*a][*a].total_cmp(&turn[*b][*b])).unwrap_or(0);
     let stays = std::array::from_fn(|i| turn[most][i] + f64::from(i == most));
     mul(unit(stays), std::f64::consts::PI)
+}
+
+/// The shorter turn around `pivot` after which `north` stands straight above the middle, where `up` leads. None if it
+/// never does.
+pub(crate) fn righting(pivot: Point3, north: Point3, up: Point3) -> Option<f64> {
+    // how far it stands to the right: a for the cosine of the turn, b for its sine, and c that stays
+    let (d, side) = (dot(pivot, north), cross(pivot, north));
+    let (a, b, c) = (north[0] - pivot[0] * d, side[0], pivot[0] * d);
+    let far = a.hypot(b);
+    if far < 1e-6 || far < c.abs() {
+        return None;
+    }
+    let (from, off) = (atan2(b, a), acos(-c / far));
+    let stands = |angle: &f64| {
+        let turn = turned([[1., 0., 0.], [0., 1., 0.], [0., 0., 1.]], mul(pivot, *angle));
+        dot(parts(north, turn), up) > 0.
+    };
+    let angles = [from + off, from - off].map(|angle| atan2(sin(angle), cos(angle)));
+    angles.into_iter().filter(stands).min_by(|a, b| a.abs().total_cmp(&b.abs()))
 }
 
 /// Degrees that the planet has to turn from one view to another.

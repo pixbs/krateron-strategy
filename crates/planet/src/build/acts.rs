@@ -58,7 +58,7 @@ impl Act {
             Pose::Growing(_) => Self::Ranked,
             Pose::Breaking { done, .. } => Self::Lost { low: done },
             Pose::Out { done, .. } => Self::Dark { low: done },
-            Pose::Ready => Self::Ready,
+            Pose::Ready | Pose::Alone => Self::Ready,
         }
     }
 
@@ -82,7 +82,7 @@ impl Act {
         match pose {
             Pose::Rising(i) | Pose::Growing(i) => Some(i),
             Pose::Breaking { picture, .. } | Pose::Out { picture, .. } => Some(picture),
-            Pose::Ready | Pose::Done => None,
+            Pose::Ready | Pose::Done | Pose::Alone => None,
         }
         .map(|i| (f64::from(i) + 1.) / BEAT)
     }
@@ -115,6 +115,8 @@ pub struct Stance {
     low: f64,
     /// Nothing of him is there.
     pub(super) away: bool,
+    /// He has no head: [`Pose::Alone`].
+    pub(super) bare: bool,
     /// His head is out.
     out: bool,
     /// He is all in the colour of his side.
@@ -519,6 +521,8 @@ impl Acts {
             let since = Act::since(unit.pose).or_else(began);
             let part = since.map_or(1., |since| ((since - later * figure as f64) / seconds).clamp(0., 1.));
             let mut now = stance(part);
+            now.bare = unit.pose == Pose::Alone;
+            now.away |= now.bare && figure > 0;
             if let (Some(time), Some((away, Some(since)))) = (time, self.came.get(&id)) {
                 // the first picture is one after the last of the run
                 let gone = f64::from(time - since) + 1. / 12.;
@@ -532,7 +536,7 @@ impl Acts {
                 Act::Done => self.since.get(&id).map(|since| time.min(f64::from(*since) + KNEELS)),
                 _ => Some(time),
             };
-            if windy && world.sites[id].dress.outfit().flies {
+            if windy && world.sites[id].dress.of(unit.rank, figure).outfit().flies {
                 now.breeze = blows.map_or_else(Breeze::default, |time| Breeze::at(time, squad, figure));
             }
             now.alive(time, squad, figure, unit.rank)

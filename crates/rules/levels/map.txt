@@ -1,8 +1,9 @@
 # The map, in its order. What the player calls a galaxy is a cloud here, and what is a galaxy here he calls a solar
 # system. A new one of these is a file and one line here.
 #
-#   cloud lost after 4 of home        its name, and how many galaxies of an earlier cloud open it. No `after`: it is open
-#                                     from the start. Its galaxies stand below it, six at most
+#   cloud lost after home             its name, and the cloud before: it opens, and is not to be seen before, once the last
+#                                     galaxy of that one is won. No `after`: from the start. Its galaxies stand below it,
+#                                     six at most
 #   galaxy flint after obsidian       its file, and the galaxy that opens it once it is won
 #   galaxy flint after 2 of a b c     any two of these three. No `after`: it opens with its cloud
 #
@@ -19,7 +20,7 @@
 #   checked                           at the top of a galaxy's file: its planets are finished, the bots test them
 #   star hole 16                      there too: what burns in its middle, sun, two or hole, and its radius
 #   after 42 43                       the planets of its galaxy that must be won first. None: it opens with the galaxy
-#   gives tower                       what the win gives, if anything: a skill, or free, size6, rivals3, sharp3, end
+#   gives tower                       what the win gives, if anything: a skill, or free, size6, rivals3, sharp3, hold, end
 #   coins 1                           for the win; hard is always 1 more
 #   par 13                            the good number of turns
 #   was 4                             a level of 1.1: who has won it has won this planet
@@ -72,6 +73,8 @@
 #                                     rose, bone, mint, ember, garnet. No line: the same
 #   north                             it opens with north up and its land in the middle, so planets with the same land
 #                                     look the same. No line: the base of the player lies low
+#   like 102                          its rivals choose as they do on planet 102: who plays the same there and here sees
+#                                     the same. No line: as no other planet
 #   hard goal land 60 turns 5         played hard, this line takes the place of the line that starts with the same
 #                                     word. Where a side, a rank or a moment comes next, that is the same too:
 #                                     `hard blue rank1 4` leaves the tiles of blue and its other units as they are.
@@ -89,6 +92,8 @@ galaxy amber after obsidian
 galaxy flint after obsidian
 galaxy granite after 2 of galena amber flint
 
-cloud lost after 4 of home
+cloud lost after home
 
-galaxy onyx
+galaxy slate
+
+galaxy onyx after slate

@@ -44,25 +44,34 @@ const CLOUDS: [(&str, [System; 6]); 3] = [
     ),
 ];
 
-/// This thread has the whole map of 2.0 from now on.
+/// This thread has the whole map of 2.0 from now on: what is written as it is, the rest made up.
 pub fn take_whole_map() {
-    let mut map = Map { clouds: clouds().into(), galaxies: galaxies().into(), planets: planets().into() };
+    let home = clouds()[0].galaxies.clone();
+    let count = galaxies()[home.clone()].iter().map(|galaxy| galaxy.planets.len()).sum();
+    let mut map = Map {
+        clouds: vec![clouds()[0].clone()],
+        galaxies: galaxies()[home].into(),
+        planets: planets()[..count].into(),
+    };
     let drawn = map.galaxies.clone();
     for (cloud, systems) in CLOUDS {
-        if map.clouds.iter().any(|one| one.id == cloud) {
-            continue;
-        }
-        let before = map.clouds.last().map_or(0..0, |one| one.galaxies.clone());
         let begins = map.galaxies.len();
         for (place, (id, star, radius, count)) in systems.into_iter().enumerate() {
             let own =
                 |from: usize, to: usize| map.galaxies[from..to].iter().map(|one| one.id.clone()).collect();
             let (needs, after) = match place {
-                0 => (4, own(before.start, before.end)),
+                0 => (1, own(begins - 1, begins)),
                 5 => (3, own(begins + 1, begins + 5)),
                 _ => (1, own(begins, begins + 1)),
             };
-            let first = map.planets.iter().map(|planet| planet.id).max().unwrap_or(0) + 1;
+            if let Some(written) = galaxies().iter().find(|galaxy| galaxy.id == id) {
+                map.galaxies.push(Galaxy { needs, after, ..written.clone() });
+                let is_own = |planet: &&Level| written.planets.contains(&planet.id);
+                map.planets.extend(planets().iter().filter(is_own).cloned());
+                continue;
+            }
+            // Behind all numbers that are given.
+            let first = 900 + map.planets.len() as u32;
             let ids: Vec<u32> = (first..first + count).collect();
             let like = &drawn[map.galaxies.len() % drawn.len()].planets;
             for (i, &id) in ids.iter().enumerate() {
@@ -89,4 +98,14 @@ pub fn take_whole_map() {
         map.clouds.push(Cloud { id: cloud.into(), galaxies: begins..map.galaxies.len() });
     }
     rules::take_map(map);
+}
+
+/// On a thread of its own: no other test gets this map.
+#[cfg(test)]
+pub(crate) fn on_whole_map(test: fn()) {
+    let run = move || {
+        take_whole_map();
+        test();
+    };
+    std::thread::spawn(run).join().expect("the test holds");
 }

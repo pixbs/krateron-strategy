@@ -1,0 +1,87 @@
+# Siren: `Achtung.`, the form of an announcement, `Bitte verlassen Sie umgehend`, `Sie` to all at once. Somebody: `jemand`, `noch jemand da`.
+# The danger `brüllt`, `das Brüllen`. The helpers: `die Helfer`. Her post: `Posten`. The shelter: `Schutzraum`.
+galaxy.slate: Schiefer
+galaxy.slate.loss.1.siren: Danke, dass Sie den Planeten verlassen haben. Sie sind jetzt in Sicherheit.
+
+planet.58: Die Warnung
+planet.58.card: Sie warnt vor großer Gefahr.|Bleib 8 Züge und sieh selbst.
+planet.58.start.1.siren: Achtung. Achtung. Eine große Gefahr nähert sich. Bitte verlassen Sie umgehend diesen Planeten.
+planet.58.start.2.hood: Was für eine Gefahr?
+planet.58.start.3.siren: Eine große. Sie brüllt. Alle haben den Planeten verlassen, wie erbeten. Es war eine sehr deutliche Warnung.
+planet.58.start.4.ring: Vier Planeten voller Häuser, und niemand darin. Wir wollten wissen, warum. Wir bleiben.
+planet.58.start.5.siren: Dann kommen die Helfer. Das sind Maschinen. Ist noch jemand da, tragen sie ihn in Sicherheit, und Sie sind jemand.
+planet.58.start.6.ring: Hier gewinnen wir also, indem wir bleiben. Nach 8 Zügen muss noch eine Basis von uns stehen.
+planet.58.midway.1.siren: Da. Haben Sie das Brüllen gehört? Es ist näher als gestern.
+planet.58.midway.2.hood: Ich habe es gehört. Ich will nicht mehr jemand sein.
+planet.58.win.1.ring: Acht Züge. Wir sind noch da, und es kam keine Gefahr.
+planet.58.win.2.siren: Dann ist sie wohl umgekehrt. Das macht sie öfter.
+planet.58.win.3.siren: Jetzt brüllt sie auf dem nächsten Planeten. Ich muss hin und die Leute dort warnen.
+planet.58.win.4.hood: Welche Leute? Du hast gesagt, es sind alle weg.
+planet.58.win.5.siren: Achtung. Achtung.
+planet.58.again.1.siren: Achtung. Sie sind noch hier. Das verstößt gegen die Warnung.
+planet.58.hardstart.1.siren: Die Helfer führen eine Liste mit allen, die nicht gehen wollten. Es steht nur ein Name darauf. Ihrer.
+planet.58.hardstart.2.ring: Dann kommen sie diesmal früher, und gleich mit Rang 2.
+planet.58.visit.1.siren: Achtung. Hier ist es sicher.|Ich kann nicht sagen, warum.
+
+planet.59: Der Schutzraum
+planet.59.card: Zwei Tore, beide bewacht.|Niemand hat hier gewartet.
+planet.59.start.1.siren: Das ist der Schutzraum. Dicke Mauern, zwei Tore, an jedem ein Turm. Platz für alle.
+planet.59.start.2.hood: Er ist leer.
+planet.59.start.3.siren: In meiner Warnung hieß es: umgehend verlassen. Es hieß nicht: im Schutzraum warten. Alle haben sehr gut zugehört.
+planet.59.start.4.hood: Ein ganzer Schutzraum für uns. Ich nehme das Zimmer mit Aussicht.
+planet.59.start.5.siren: Hier gibt es keine Aussicht. Das ist ein Schutzraum.
+planet.59.start.6.ring: Hier warten wir 10 Züge, ob ihre Gefahr kommt. Beide Türme gehören uns: Rang 1 und 2 kommen nicht durch. Hinten steht kein Turm.
+planet.59.start.7.ring: Aber bleib nicht nur drinnen. Halten sie 3 Züge lang das meiste Land, gewinnen sie.
+planet.59.midway.1.siren: Achtung, Wachen am Westtor. Eine große Gefahr nähert sich. Bitte verlassen Sie umgehend Ihren Turm.
+planet.59.midway.2.ring: Die sind weg. Sie hat unseren eigenen Turm leer gewarnt.
+planet.59.midway.3.siren: Die Wachen sind jetzt in Sicherheit.
+planet.59.win.1.siren: Zehn Züge im Schutzraum, und nichts ist gekommen. Es ist ein sehr guter Schutzraum.
+planet.59.win.2.ring: Auf dem Planeten ohne Schutzraum kam auch nichts.
+planet.59.win.3.siren: Das beweist nichts. Er hatte ja keinen Schutzraum.
+planet.59.again.1.siren: Achtung. Der Schutzraum ist geöffnet. Bitte kommen Sie nicht alle auf einmal.
+planet.59.hardstart.1.siren: Ich habe auch mit den Wachen am Osttor gesprochen. Man war sehr einsichtig.
+planet.59.hardstart.2.ring: Ein Turm ist also weg, bevor wir anfangen. Der andere hört auch bald von ihr.
+planet.59.visit.1.siren: Der Schutzraum ist noch leer.|So sicher war er noch nie.
+
+planet.60: Die leere Straße
+planet.60.card: Alle fort, und niemand fegt.|Den Felsnadeln gefällt das.
+planet.60.start.1.siren: Das Brüllen kam von hier, ganz sicher. Von vierzig Häusern steht noch eins. Weniger Häuser, weniger Leute in Gefahr.
+planet.60.start.2.ring: So weit kommen nur wenige Helfer. Um das Land kümmert sich niemand, und die Felsnadeln holen sich jedes Jahr eine Straße.
+planet.60.start.3.siren: Achtung, Felsnadeln. Eine große Gefahr nähert sich. Bitte verlassen Sie umgehend die Straße.
+planet.60.start.4.hood: Hören die denn auf dich?
+planet.60.start.5.siren: Nein. So tapfer ist sonst niemand.
+planet.60.start.6.ring: Felsnadeln geben keine Energie, und hier wuchern sie schnell. Räum sie 10 Züge lang von unserem Land, sonst erlöschen Einheiten.
+planet.60.midway.1.ring: Felsnadeln, direkt neben unserer Basis. Sie sind mitten durch das Pflaster gewachsen.
+planet.60.midway.2.siren: Sehen Sie? Die haben vor nichts Angst.
+planet.60.win.1.siren: Zehn Züge. Keine Gefahr. Nur Felsnadeln.
+planet.60.win.2.hood: Ich habe eine ganze Straße gefegt. Mit einem Umhang.
+planet.60.win.3.siren: Es hat wieder gebrüllt. Diesmal bei meinem alten Posten. Früher oder später muss ich dorthin zurück.
+planet.60.again.1.siren: Achtung, Felsnadeln. Dies ist die letzte Warnung. Die erste war es auch schon.
+planet.60.hardstart.1.siren: Das letzte Haus steht auch nicht mehr. Die Felsnadeln haben es.
+planet.60.hardstart.2.ring: Sie wuchern schneller als beim letzten Mal. Räum sie vom ersten Zug an.
+planet.60.visit.1.siren: Die Straße ist gefegt.|Niemand da. Sehr sicher.
+
+planet.61: Der letzte Posten
+planet.61.card: Hier brüllt es am lautesten.|Es ist ihr Posten. Sie bleibt.
+planet.61.start.1.siren: Das ist mein Posten. Hier habe ich die erste Warnung durchgegeben. Hier brüllt es am lautesten.
+planet.61.start.2.siren: Die Helfer kommen, weil noch jemand da ist. Das bin ich.
+planet.61.start.3.hood: Dann geh. Das sagst du doch allen.
+planet.61.start.4.siren: Ich bin die Warnung. Die Warnung bleibt.
+planet.61.start.5.ring: Dann halten wir ihren Posten für sie. 12 Züge. Die Helfer kommen von beiden Enden des Tals.
+planet.61.midway.1.ring: Es brüllt vier Sekunden nach Ihnen. Jedes Mal. Sagen Sie etwas anderes. Irgendetwas.
+planet.61.midway.2.hood: Sag: Kapuze sieht sehr gut aus.
+planet.61.midway.3.siren: Achtung. Kapuze sieht sehr gut aus.
+planet.61.midway.4.hood: Habt ihr gehört? Das findet die Gefahr auch.
+planet.61.midway.5.ring: Das ist Ihr Echo. Das war es immer. Rufen Sie alle nach Hause. Laut genug sind Sie.
+planet.61.midway.6.siren: Achtung. Achtung. Bitte kommen Sie nach Hause. Es ist sicher. Dies ist keine Warnung.
+planet.61.win.1.siren: Alle sind wieder da. Ich habe gezählt. Zweimal.
+planet.61.win.2.hood: Du hast sie alle vor deiner eigenen Stimme gewarnt.
+planet.61.win.3.siren: Ich habe niemanden verloren. Ich habe gewarnt, und alle waren in Sicherheit. Sie waren nur nicht hier.
+planet.61.win.4.ring: Die Helfer haben aufgehört. Es gibt niemanden mehr zu retten.
+planet.61.win.5.siren: Es ist still ohne Gefahr. Ist es immer so still?
+planet.61.win.6.hood: Schöner Tag heute. Sonne, kein Wind.
+planet.61.win.7.siren: Achtung. Achtung. Die Sonne scheint.
+planet.61.again.1.siren: Achtung. Alle sind zu Hause. Bitte bleiben Sie, wo Sie sind.
+planet.61.hardstart.1.siren: Ich muss in Übung bleiben. Also habe ich eine kleine Warnung durchgegeben. Nur eine ganz kleine.
+planet.61.hardstart.2.ring: Die Helfer haben ihr geglaubt, und alle sind wieder weg. Diesmal kommt niemand heim, bevor es vorbei ist.
+planet.61.visit.1.siren: Achtung. Keine Vorkommnisse.|Ich melde das jede Stunde.

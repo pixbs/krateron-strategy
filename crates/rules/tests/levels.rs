@@ -175,7 +175,7 @@ fn what_planets_give_and_say_fits() {
     for skill in ["rank2", "rank3", "panels", "drill", "harvest", "deep", "tower", "high"] {
         assert_eq!(gives.iter().filter(|gift| **gift == skill).count(), 1, "{skill}");
     }
-    for part in ["free", "size6", "rivals3", "sharp3"] {
+    for part in ["free", "size6", "rivals3", "sharp3", "hold"] {
         assert_eq!(gives.iter().filter(|gift| **gift == part).count(), 1, "{part}");
     }
     gives.sort_unstable();
@@ -354,13 +354,13 @@ fn a_level_says_what_happens_midway() {
 #[test]
 fn what_opens_a_cloud_opens_the_galaxies_that_name_none() {
     let map = "cloud home\ngalaxy a\ngalaxy b after a\ngalaxy c after a\n\
-               cloud lost after 2 of home\ngalaxy d\ngalaxy e after d";
+               cloud lost after home\ngalaxy d\ngalaxy e after d";
     let files = ["a", "b", "c", "d", "e"].map(|name| (name, SMALL));
     let map = read_map(&[&[("map", map)], &files[..]].concat()).unwrap();
     let clouds: Vec<_> = map.clouds.iter().map(|cloud| (&*cloud.id, cloud.galaxies.clone())).collect();
     assert_eq!(clouds, [("home", 0..3), ("lost", 3..5)]);
     let opens = map.galaxies.iter().map(|one| format!("{} of {}", one.needs, one.after.concat()));
-    assert!(opens.eq(["0 of ", "1 of a", "1 of a", "2 of abc", "1 of d"]));
+    assert!(opens.eq(["0 of ", "1 of a", "1 of a", "1 of c", "1 of d"]));
 }
 
 #[test]
@@ -370,13 +370,13 @@ fn a_mistake_on_the_map_names_file_and_line() {
     let of = |map: &str, tuff: &str| read(map, tuff).unwrap_err();
     assert!(!read(map, SMALL).unwrap()[0].checked);
     assert!(read(map, &format!("# Tuff\nchecked\n{SMALL}")).unwrap()[0].checked);
-    let first = "map.txt, line 1: first a cloud, `cloud lost after 4 of home`, below it `galaxy flint after obsidian`";
+    let first =
+        "map.txt, line 1: first a cloud, `cloud lost after home`, below it `galaxy flint after obsidian`";
     assert_eq!([of("planet 1", SMALL), of("galaxy tuff", SMALL)], [first; 2]);
     let next = |line: &str| of(&format!("{map}{line}"), SMALL);
     assert_eq!(next("cloud lost"), "map.txt: the cloud `lost` has no galaxy");
-    assert_eq!(next("cloud lost after 1 of hone"), "map.txt, line 3: no cloud `hone` stands before this one");
-    assert_eq!(next("cloud lost after 2 of home"), "map.txt, line 3: 2 of 1 galaxies");
-    assert_eq!(next("cloud lost after home"), "map.txt, line 3: a cloud opens like this: `after 4 of home`");
+    assert_eq!(next("cloud lost after hone"), "map.txt, line 3: no cloud `hone` stands before this one");
+    assert_eq!(next("cloud lost after 1 of home"), "map.txt, line 3: a cloud opens like this: `after home`");
     assert_eq!(of(&map.replace("tuff", "ruff"), SMALL), "map.txt, line 2: there is no file `ruff.txt`");
     assert_eq!(of(map, "checked"), "map.txt, line 2: `tuff.txt` holds no planet");
     assert_eq!(of(map, "star hole"), "tuff.txt, line 1: a star is `star hole 16`");
@@ -401,7 +401,7 @@ fn a_mistake_on_the_map_names_file_and_line() {
     );
     assert_eq!(
         with("gives gold"),
-        "tuff.txt, line 16: a planet gives a skill or one of: free, size6, rivals3, sharp3, end"
+        "tuff.txt, line 16: a planet gives a skill or one of: free, size6, rivals3, sharp3, hold, end"
     );
     assert_eq!(
         with("say never"),

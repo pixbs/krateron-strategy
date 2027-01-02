@@ -41,7 +41,7 @@ Red has Rank 2 at the start on 75, 77 and 78. No planet needs more than Rank 2, 
 | 75 | To be safe he has sworn a second oath, for this planet alone. Now he has to mean it | short 50. At each post a tile, a unit and 3 ore more. Red has 2 ore more |
 | 76 | He has read the rules again. The home side has five | 55 %. Blue has five units, one of them of rank 2. Red has two of rank 2 |
 | 77 | He has written on each tower what it is for | short 50. The tower goes in round 7. Red has two units of rank 2 |
-| 78 | He guards it entirely now, and has overdone it | A tower from the start, and his unit has rank 2. 60 % |
+| 78 | He guards it entirely now, and has overdone it | A tower from the start, and his unit has rank 2. 60 %. Two more towers at two fifths |
 
 ## The words
 
@@ -54,7 +54,7 @@ Red has Rank 2 at the start on 75, 77 and 78. No planet needs more than Rank 2, 
 | start | Hood, glad | You forgot which. |
 | start | Knight, calm | I have not forgotten. I am being thorough. |
 | start | Ring, calm | A sworn knight feels it in his chest when his planet falls. We take this one from you. Then you will know. |
-| start | Ring, thinking `tower` | Four small posts, each with a base of its own. And he trades 4 energy for 1 ore. One post at a time. |
+| start | Ring, thinking `base` | Four small posts, each with a base of its own. And he trades 4 energy for 1 ore. One post at a time. |
 | claim | Knight, calm | Most improper. Do go on. |
 | midway | Knight, calm | I am short of ore. I have traded the heat of my kitchens for it. Dinner is cold tonight. |
 | midway | Ring, thinking | He has turned energy into ore. Expect new units at his posts. |

@@ -102,16 +102,9 @@ pub(crate) fn number<T: FromStr>(word: &str) -> Result<T, String> {
     word.parse().map_err(|_| format!("`{word}` is not a number that fits here"))
 }
 
-impl Skill {
-    /// Its word in a level, a save and the game.
-    pub fn word(self) -> &'static str {
-        name(&SKILLS, self)
-    }
-}
-
 impl fmt::Display for Skill {
     fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        f.write_str(self.word())
+        f.write_str(name(&SKILLS, *self))
     }
 }
 

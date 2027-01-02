@@ -13,7 +13,7 @@ say start knight thinking
 say start hood glad
 say start knight calm
 say start ring calm
-say start ring thinking tower
+say start ring thinking base
 say claim knight calm
 say midway knight calm
 say midway ring thinking
@@ -53,7 +53,7 @@ hard blue rank1 30 48 56 66
 hard stock blue 3 8
 hard rival blue short hostility 50
 hard stock red 10 8
-hard par 10
+hard par 9
 
 level 76
 after 75
@@ -206,5 +206,5 @@ hard blue rank1 16
 hard blue rank2 11
 hard rival blue greedy hostility 60
 hard colours brass
-hard when land 40 tower 1 4
-hard par 6
+hard when land 40 tower 2 4
+hard par 5

@@ -9,7 +9,7 @@
 #   Hood 兜帽            the hood of a coat      Machine 機器
 #   Officer 辦事員, at a counter too             Lady 夫人             Commander 指揮官
 #   Siren 警笛            the one that warns, not the one of the sea     Knight 騎士           Pilot 飛行員
-# Galaxies: the six rocks by their Chinese names.
+# Solar systems: the six rocks by their Chinese names.
 #   Tuff 凝灰岩          Obsidian 黑曜石            Galena 方鉛礦
 #   Amber 琥珀            Flint 燧石                  Granite 花崗岩
 # Things: one word each, with the word that counts it.
@@ -20,7 +20,7 @@
 #   ore 礦石 塊           energy 能量 點              store 倉庫            skill 技能, learn 學
 #   tile 格               land 土地, 地, empty 空地. No second word for the land of a side
 #   turn 回合             side 紅方 藍方              rival 對手            leader 首領
-#   planet 星球 顆        galaxy 星系                 free play 自由模式
+#   planet 星球 顆        galaxy 銀河, solar system 恆星系                 free play 自由模式
 #   people 族人           the people who left the machines 主人: owners, not 人, there are no humans
 #   troop 隊伍: only Hood's      counter 櫃檯          stamp 章              form 表格
 #   the line of panels and of the waiting room (51) 線, 等候線
@@ -76,14 +76,21 @@ key.hard: 再次造訪
 key.title: Krateron
 key.play: 開始
 key.free: 自由模式
-key.galaxies: 星系
+key.galaxy: 銀河
 key.page-before: 上一頁
 key.next-page: 下一頁
 key.find: 搜尋
-key.size: 大小
-key.rivals: 對手
-key.sharp: 智力
 key.new: 換一顆
+key.small: 小
+key.middle: 中
+key.large: 大
+key.land: 佔地{percent}%
+key.ground: 地表
+key.colours: 顏色
+seat.sharp: 智力{sharp}
+seat.person: 玩家
+seat.none: 無
+seat.ai: AI
 key.unit: 小隊
 key.panels: 光能板
 key.drill: 鑽機
@@ -119,6 +126,7 @@ key.sound: 音效
 key.music: 音樂
 key.language: 語言
 key.guide: 說明
+key.logbook: 日誌
 key.again: 重來
 key.map: 地圖
 key.give-up: 放棄
@@ -126,7 +134,8 @@ key.motion: 動畫
 key.speed-1: 速度1
 key.speed-2: 速度2
 key.speed-3: 速度3
-key.follow: 鏡頭跟隨
+key.follow: 跟隨對手
+key.north: 北方朝上
 key.talks-once: 對話 只一次
 key.talks-every: 對話 每次
 key.unhear: 重聽對話
@@ -240,6 +249,9 @@ guarded.tower: 旁邊有哨塔。
 guarded.high-tower: 旁邊有高塔。
 guarded.needs: 需要{rank}級小隊。
 guarded.never: 它有能量的時候，誰都進不去。
+fog.name: 迷霧
+fog.text: 你還沒到過這裡。迷霧散去前，小隊進不去。
+fog.before: 這是你上次看到的樣子。再次看到這裡之前，小隊進不去。
 guarded.nobody: 進不去
 missed.name: 不能放這裡
 missed.text: 什麼都沒買。
@@ -271,6 +283,7 @@ stuck.open: 讓一支小隊遠離對手，就能繼續。
 rival.lost-base: {side}失去基地
 rival.lost-base-text ore=0: 他們有了一座新基地。
 rival.lost-base-text: 很好，一部分礦石是你的了。他們有了一座新基地。
+rival.lost-base-fog: 就算他們有了新基地，也藏在迷霧裡。
 rival.cut: {side}被切成兩塊
 rival.cut-energy: 他們每回合多1塊礦石。但切出去的小隊要是能量不足，對你就是好事。
 rival.cut-ore: 對你不利：新基地會多給他們1塊礦石。
@@ -395,10 +408,14 @@ gift.free: 自由模式
 gift.size-6: 大小6
 gift.rivals-3: 3個對手
 gift.sharp: 聰明對手
+gift.hold: 堅守
+gift.end: 大家
 gift-text.free: 沒有名字的星球。
 gift-text.size-6: 自由模式裡有大小6的星球。
 gift-text.rivals-3: 自由模式裡可以有第三個對手。
 gift-text.sharp: 自由模式裡有最聰明的對手。
+gift-text.hold: 自由模式裡有新的目標。
+gift-text.end: 商店裡有大家的小隊和建築。
 
 # The end of a match.
 end.name: {planet}|是{side}的了
@@ -430,8 +447,8 @@ advice.ore: 礦石放著不花，一點用都沒有。
 advice.faster: 他們比較快。先看看整顆星球，從沒人的那邊開始佔。
 
 # The map.
-map.galaxies: 星系
-map.tap-galaxy: 已攻下{won}/{all}顆。請選擇星系。
+map.tap-system: 已攻下{won}/{all}顆。請選擇恆星系。
+map.swipe: 已攻下{won}/{all}顆。滑動可前往其他銀河。
 map.tap-planet: 已攻下{won}/{all}顆。請選擇星球。
 map.closed: 尚未開放
 map.win-first: 先攻下{planets}。
@@ -441,6 +458,11 @@ map.win: 攻下{galaxy}
 map.win-of: {all}個中攻下{needs}個
 map.you-have: 已獲得
 map.you-get: 獎勵
+cloud.home: 家鄉
+cloud.lost: 弄丟的東西
+cloud.swapped: 換來換去的家
+cloud.far: 遠得離譜
+cloud.sky: 無盡的星空
 
 # THE WEEKLY PLANET
 week.name: 每週星球
@@ -502,8 +524,6 @@ store.short: 還差{coins}枚金幣
 store.price: {coins}枚金幣
 
 # Free play.
-free.planet: 星球{number}
-free.number: 同一個編號，永遠是同一顆星球。
 free.size: 先選星球大小。
 free.rivals: 再選幾個對手。
 free.sharp: 再選對手的智力。
@@ -531,6 +551,33 @@ guide.towers: 哨塔守護它那一格，還有旁邊屬於你的格子，1級�
 guide.win: 土地佔到目標線，通常要守3回合，就能獲勝。讓對手一座基地都不剩，也算贏。獲勝後可以繼續玩。對手先做到，或是你一座基地都沒了，你就輸了。誰也無法前進時，你就輸了。
 guide.hold-out: 有的星球，守得住就贏：到最後一回合結束，還剩一座基地就行。守了幾回合，看星球周圍的進度條。有標記的格子，下回合對手的小隊會過來。那裡先有小隊或建築，它就來不了。
 
+# The logbook.
+logbook.title: 日誌
+logbook.nobody: 你們還沒見過面。
+logbook.nowhere: 你還沒去過那裡。
+logbook.ring.1: 數數交給我，星球交給你。
+logbook.ring.2: 玄武岩的族人又是一家人了。現在去看看，外面還有誰。
+logbook.ring.3: 兜帽現在跟著我們了。沒有人問過我。
+logbook.ring.4: 他們每個都有事找你。我列了一張清單。
+logbook.hood.1: 不要看我。自然一點。
+logbook.hood.2: 你又沒說不行。所以我就來啦。
+logbook.hood.3: 在我講的故事裡，大部分都是我做的喔。
+logbook.machine.1: 播種。澆水。收成。倉庫已滿。
+logbook.machine.2: 一盞燈，亮著。可能有人回家。
+logbook.officer.1: 請出示通行證。
+logbook.officer.2: 您的表格幾乎正確。「幾乎正確」，請另填一張表格。
+logbook.lady.1: 您要是不在，能看到的會更多。
+logbook.lady.2: 往左一點。對。看著看著，也就習慣您了。
+logbook.commander.1: 我們的城牆，您看過了嗎？請慢慢看。
+logbook.commander.2: 第二頁，一共九十頁。您最喜歡哪一座哨塔？
+logbook.basalt: 他們不蓋房子，只讓岩石升起來，再弄得平平整整。
+logbook.keep: 他們什麼都藏，連沒人要找的東西也藏。
+logbook.saucer: 主人早就不在了，機器還在繼續工作。
+logbook.tether: 他們在表格上蓋章，蓋章也要填表格。
+logbook.shell: 他們把風景打理得整整齊齊，而你就站在正中間。
+logbook.fortress: 他們蓋了一百年的城牆，一直希望有客人來。
+logbook.planets: 星球
+
 who.ring: 小環
 who.hood: 兜帽
 who.machine: 機器
@@ -545,6 +592,9 @@ who.kettle: 水壺
 who.lamp: 提燈
 who.bellows: 風箱
 who.level: 水平尺
+who.needle: 唱針
+who.cage: 鳥籠
+who.plug: 插頭
 
 # Screen reader.
 said.unit: {rank}級小隊
@@ -612,9 +662,6 @@ said.gives: 給{gift}
 said.coins: 金幣，{now}枚
 said.page-before: 上一頁
 said.next-page: 下一頁
-said.size: 大小{size}
-said.rivals: {rivals}個對手
-said.sharp: 智力{sharp}
 said.number: 編號{number}
 
 page.name: Krateron

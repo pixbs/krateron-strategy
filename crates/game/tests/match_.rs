@@ -108,6 +108,7 @@ fn a_save_of_1_1_with_free_play_opens() {
             motion: Some(false),
             rival: 3,
             follow: true,
+            north: false,
             language: None,
             retold: false,
             service: None
@@ -155,7 +156,7 @@ fn a_match_of_1_1_still_wins_the_planet_that_took_its_place() {
     game.win().expect("the goal is met");
     save.playing = Some(game);
     let win = save.win(&levels[11]).unwrap();
-    assert_eq!((win.coins, win.gives), (2, vec!["size6"]));
+    assert_eq!((win.coins, win.gives), (2, Some("size6")));
     assert!(save.playing.is_none() && save.won.contains_key(&12) && save.has_won(planet(42)));
     assert_eq!(save.opened, [42], "the final planet still waits for The terrace");
     assert_eq!(save.coins(), 8);
@@ -172,6 +173,7 @@ fn a_broken_text_costs_only_itself() {
         motion: Some(false),
         rival: 3,
         follow: false,
+        north: true,
         language: Some("uk"),
         retold: true,
         service: Some(false),

@@ -8,7 +8,7 @@
 #   Lady       Signora                Commander  Comandante
 #   Siren      Sirena, "lei"          Knight     Cavaliere          Pilot  Pilota, he
 #
-# The galaxies, by the everyday name of the rock:
+# The solar systems, by the everyday name of the rock:
 #   Tufo, Ossidiana, Galena, Ambra, Selce (flint), Granito
 #
 # The words for things, one word for one thing:
@@ -78,17 +78,25 @@ key.easier: Più facile +{ore}
 key.hard: Seconda visita
 key.language: Lingua
 key.guide: Guida
+key.logbook: Diario
 key.title: Krateron
 key.play: Gioca
 key.free: Gioco libero
-key.galaxies: Galassie
+key.galaxy: Galassia
 key.page-before: Prima
 key.next-page: Dopo
 key.find: Cerca
-key.size: Misura
-key.rivals: Rivali
-key.sharp: Astuzia
 key.new: A caso
+key.small: Piccolo
+key.middle: Medio
+key.large: Grande
+key.land: Terra {percent}%
+key.ground: Suolo
+key.colours: Colori
+seat.sharp: Astuzia {sharp}
+seat.person: Persona
+seat.none: Nessuno
+seat.ai: IA
 key.unit: Unità
 key.rank-up: Promuovi
 key.panels: Pannelli
@@ -127,7 +135,8 @@ key.motion: Effetti
 key.speed-1: Ritmo 1
 key.speed-2: Ritmo 2
 key.speed-3: Ritmo 3
-key.follow: Segui
+key.follow: Segui i rivali
+key.north: Nord in alto
 key.talks-once: Dialoghi una volta
 key.talks-every: Dialoghi ogni volta
 key.unhear: Riascolta
@@ -259,6 +268,9 @@ guarded.tower: Accanto c'è una torre.
 guarded.high-tower: Accanto c'è un torrione.
 guarded.needs: Serve il grado {rank}.
 guarded.never: Finché ha energia, non entra nessuno.
+fog.name: Nebbia
+fog.text: Nessuno è mai stato qui. Nessuna unità entra finché non si dirada.
+fog.before: Era così l'ultima volta. Nessuno entra finché non rivedi la casella.
 guarded.nobody: Nessuno
 missed.name: Lì no
 missed.text: Non hai comprato nulla.
@@ -290,6 +302,7 @@ stuck.open: Ritira un'unità e si continua.
 rival.lost-base: I {side} hanno perso una base
 rival.lost-base-text ore=0: Ne fondano un'altra.
 rival.lost-base-text: Bene: parte del minerale è tua. Ne fondano un'altra.
+rival.lost-base-fog: Se ne hanno una nuova, è nella nebbia.
 rival.cut: I {side} sono divisi in due
 rival.cut-energy: 1 di minerale in più per loro. Bene se lì le loro unità restano senza energia.
 rival.cut-ore: Male per te: la nuova base dà loro 1 di minerale in più.
@@ -429,10 +442,14 @@ gift.free: Libero
 gift.size-6: Misura 6
 gift.rivals-3: 3 rivali
 gift.sharp: Astuzia
+gift.hold: Resistere
+gift.end: Tutti
 gift-text.free: Pianeti senza nome.
 gift-text.size-6: Misura 6 nel gioco libero.
 gift-text.rivals-3: Un terzo rivale nel gioco libero.
 gift-text.sharp: I rivali più astuti nel gioco libero.
+gift-text.hold: Un nuovo obiettivo nel gioco libero.
+gift-text.end: Unità ed edifici di tutti i popoli, nel negozio.
 
 end.name: {planet}|è in mano ai {side}
 end.name side=red: {planet}|è in mano tua
@@ -463,8 +480,8 @@ advice.units: Avevano più unità. Ognuna prende una casella a turno.
 advice.ore: Hai tenuto da parte il minerale. Fermo nelle scorte non serve a niente.
 advice.faster: Sono stati più veloci. Guarda tutto il pianeta e prendi prima il lato vuoto.
 
-map.galaxies: Galassie
-map.tap-galaxy: Pianeti tuoi: {won} su {all}. Tocca una galassia.
+map.tap-system: Pianeti tuoi: {won} su {all}. Tocca un sistema solare.
+map.swipe: Pianeti tuoi: {won} su {all}. Scorri verso altre galassie.
 map.tap-planet: Pianeti tuoi: {won} su {all}. Tocca un pianeta.
 map.closed: Bloccato
 map.win-first: Prima vinci {planets}.
@@ -474,6 +491,11 @@ map.win: Vinci {galaxy}
 map.win-of: Vinci {needs} su {all}
 map.you-have: Hai
 map.you-get: Premio
+cloud.home: Casa
+cloud.lost: Oggetti smarriti
+cloud.swapped: Case scambiate
+cloud.far: Lontano lontano
+cloud.sky: Cielo aperto
 
 # THE WEEKLY PLANET
 week.name: Pianeta settimanale
@@ -541,8 +563,6 @@ store.short: Mancano {coins} monete
 store.price coins=one: {coins} moneta
 store.price: {coins} monete
 
-free.planet: Pianeta {number}
-free.number: Con questo numero ritrovi sempre lo stesso pianeta.
 free.size: Prima la misura.
 free.rivals: Poi quanti rivali.
 free.sharp: Poi la loro astuzia.
@@ -569,6 +589,32 @@ guide.towers: Una torre protegge la sua casella e le tue accanto: i gradi 1 e 2 
 guide.win: Tieni terra fino al segno, di solito per 3 turni, o lascia i rivali senza base: poi vinci o continua. Perdi se ci riesce un rivale, o se resti senza base. Se nessuno avanza più, perdi.
 guide.hold-out: A volte basta tenere in piedi una base fino all'ultimo turno. La barra attorno al pianeta conta i turni. Se una casella segnata è vuota, al prossimo turno arriva un'unità rivale.
 
+logbook.title: Diario
+logbook.nobody: Non vi conoscete ancora.
+logbook.nowhere: Non ci hai ancora messo piede.
+logbook.ring.1: Io tengo il conto. Tu tieni i pianeti.
+logbook.ring.2: Il basalto è di nuovo un popolo solo. Ora vediamo chi altro c'è là fuori.
+logbook.ring.3: Cappuccio viene con noi. Nessuno mi ha chiesto niente.
+logbook.ring.4: Tutti volevano qualcosa da te. Ho tenuto una lista.
+logbook.hood.1: Non guardarmi. Fai finta di niente.
+logbook.hood.2: Non hai mai detto di no. Ed eccomi qui.
+logbook.hood.3: Nella mia versione ho fatto quasi tutto io.
+logbook.machine.1: Piantare. Annaffiare. Raccogliere. Scorte piene.
+logbook.machine.2: Una luce accesa. Qualcuno potrebbe tornare a casa.
+logbook.officer.1: Il permesso, prego.
+logbook.officer.2: Il modulo è quasi giusto. Per «quasi» c'è un altro modulo.
+logbook.lady.1: Senza di voi si vedrebbe meglio.
+logbook.lady.2: Un po' più a sinistra. Ecco. Ci si abitua a voi.
+logbook.commander.1: Avete visto le nostre mura? Fate pure con calma, prego.
+logbook.commander.2: Pagina due di novanta. Quale torre vi è piaciuta di più?
+logbook.basalt: Non costruiscono: alzano la roccia e la tengono in piano.
+logbook.keep: Nascondono tutto, anche quello che nessuno cerca.
+logbook.saucer: Le macchine continuano a lavorare, anche se in casa non c'è nessuno.
+logbook.tether: Timbrano moduli, e c'è un modulo per il timbro.
+logbook.shell: Tengono la vista sgombra, e tu ci stai in mezzo.
+logbook.fortress: Costruiscono mura da cent'anni e sperano in un ospite.
+logbook.planets: Pianeti
+
 who.ring: Anello
 who.hood: Cappuccio
 who.machine: Macchina
@@ -583,6 +629,9 @@ who.kettle: Bollitore
 who.lamp: Lanterna
 who.bellows: Mantice
 who.level: Livella
+who.needle: Puntina
+who.cage: Gabbia
+who.plug: Spinotto
 
 said.unit: unità, grado {rank}
 said.free: libera
@@ -653,9 +702,6 @@ said.gives: dà {gift}
 said.coins: Monete, {now}
 said.page-before: Pagina precedente
 said.next-page: Pagina successiva
-said.size: Misura {size}
-said.rivals: Rivali {rivals}
-said.sharp: Astuzia {sharp}
 said.number: Numero {number}
 
 page.name: Krateron
