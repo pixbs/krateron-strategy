@@ -261,13 +261,13 @@ fn harp(note: u8) -> Vec<f64> {
 /// last note is the whistle.
 fn kettle(note: u8) -> Vec<f64> {
     if note == 12 {
-        let mut tape = tape(0.5);
-        hiss(&mut tape, 0.0, 0.5, 0.0, |t| 0.9 * (t / 0.06).min(1.0) * fade(t / 0.2));
+        let mut tape = tape(0.36);
+        hiss(&mut tape, 0.0, 0.36, 0.0, |t| 0.9 * (t / 0.06).min(1.0) * fade(t / 0.2));
         band(&mut tape, 1700.0, 5.0);
         let pitch = |t: f64| 1180.0 + 620.0 * (1.0 - fade(t / 0.07)) + 14.0 * sine(13.0 * t);
-        let strength = |t: f64| (t / 0.05).min(1.0) * (1.0 - t / 0.5) * (1.0 - t / 0.5);
-        tone(&mut tape, 0.0, 0.5, pitch, |t| 0.5 * strength(t));
-        tone(&mut tape, 0.0, 0.5, |t| 2.0 * pitch(t), |t| 0.05 * strength(t));
+        let strength = |t: f64| (t / 0.05).min(1.0) * (1.0 - t / 0.36) * (1.0 - t / 0.36);
+        tone(&mut tape, 0.0, 0.36, pitch, |t| 0.5 * strength(t));
+        tone(&mut tape, 0.0, 0.36, |t| 2.0 * pitch(t), |t| 0.05 * strength(t));
         return tape;
     }
     let mut tape = tape(0.17);
