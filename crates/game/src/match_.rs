@@ -520,8 +520,13 @@ impl Match {
         if self.state.learnt[PLAYER as usize].len() >= self.knew + 5 {
             self.feats.done.push("learn5");
         }
+        self.feats.favours = self.favours();
+    }
+
+    /// The favours that it has done by now, by their ids, whether they stand open or not.
+    pub(crate) fn favours(&self) -> Vec<&'static str> {
         let done = favours::all().iter().filter(|favour| favour.is_done(&self.deeds, &self.state));
-        self.feats.favours = done.map(|favour| favour.id).collect();
+        done.map(|favour| favour.id).collect()
     }
 
     /// The rival whose turn it is chooses one more command, after those he has chosen. False: his turn has its end.

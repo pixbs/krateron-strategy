@@ -662,3 +662,258 @@ fn shown(won: usize, done: usize) -> Box<dyn Place> {
 }
 
 pub(crate) const SCENES: &[Scene] = &[("favours", || shown(7, 0)), ("favours-done", || shown(7, 1))];
+
+#[cfg(test)]
+mod tests {
+    use std::collections::BTreeSet;
+
+    use rules::{Level, read_levels};
+
+    use super::*;
+    use crate::{Game, Screen};
+
+    /// Red, and up to three rivals who do nothing by themselves. Red wins with the 6 tiles he has.
+    const LAND: [&str; 5] = [
+        "level 900
+planet 2
+spread 0
+skills rank2 rank3 panels crossing again drill tower high
+learnt red rank2 rank3 panels crossing again drill tower high
+allow unit
+stock red 99 99
+stock blue 99 99
+red 0 1 3 4 6 9
+blue 2 19 20 21 34
+red rank2 4
+blue rank1 2",
+        "",
+        "sides red blue
+goal land 40 turns 1
+land 0-6 8 9 12 19-21 34
+base 0 21",
+        "sides red yellow blue
+goal land 30 turns 1
+land 0-6 8 9 12 15 19-24 34
+base 0 15 21
+yellow 15 22-24",
+        "sides red yellow green blue
+goal land 27 turns 1
+land 0-6 8-10 12 15 19-24 27 28 34
+base 0 15 21 28
+yellow 15 22-24
+green 10 27 28",
+    ];
+
+    /// How many sides, the lines that take the place of others, what does it, and what just does not.
+    type Case = (&'static str, usize, &'static str, &'static str, &'static str);
+
+    const CASES: [Case; 30] = [
+        ("cut-off", 2, "", "move 4 19", "move 4 21"),
+        ("base-first", 2, "red rank2 3 4", "move 4 21, move 3 2", "move 3 2, move 4 21"),
+        ("four-drills", 2, "", "drill 1, drill 3, drill 6, drill 9", "drill 1, drill 3, drill 6"),
+        (
+            "lose-base",
+            2,
+            "base 4 21|red rank2 3|blue rank2 2",
+            "on, move 2 4, end, move 3 5, end",
+            "on, end, move 3 5, end",
+        ),
+        ("early-attack", 2, "", "on, end, on, end, move 4 19", "on, end, on, end, on, end, move 4 19"),
+        ("two-bases", 3, "red rank2 3 4", "move 4 21, move 3 15", "move 4 21"),
+        (
+            "one-hunter",
+            2,
+            "red rank2 3 4|blue rank1 2 19 20",
+            "move 4 2, again 2, move 2 19, again 19, move 19 20",
+            "move 4 2, again 2, move 2 19, move 3 20",
+        ),
+        ("sweep-land", 2, "spires 6", "move 4 6, end", "end"),
+        ("two-units", 2, "", "unit 3, end", "unit 3, unit 6, end"),
+        (
+            "three-taken",
+            2,
+            "red rank2 3 4 6|panels 19",
+            "move 4 2, move 3 19, move 6 21",
+            "move 4 2, move 3 19, on, end, move 6 21",
+        ),
+        ("play-on", 2, "", "on, end, on, end, end", "on, end, end"),
+        ("no-tower", 2, "", "end", "tower 3, end"),
+        ("rank-three", 2, "", "rank 4", "unit 3, on, end, rank 3"),
+        ("spare-one", 3, "red rank2 3 4", "move 4 19, end", "move 4 19, move 3 15, end"),
+        (
+            "six-fed",
+            2,
+            "",
+            "unit 1, unit 3, unit 6, unit 9, unit 5 0, end",
+            "unit 1, unit 3, unit 6, unit 9, end",
+        ),
+        ("stay-put", 2, "", "end", "move 4 3, on, end, move 3 4, end"),
+        ("second-base", 2, "land 0-6 8 9 12 19-21 27 28 34", "move 4 27, unit 28 0", "move 4 27, unit 5 0"),
+        (
+            "equal-build",
+            2,
+            "",
+            "panels 1, panels 3, drill 6, drill 9, end",
+            "panels 1, panels 3, drill 6, end",
+        ),
+        ("take-none", 2, "", "move 4 19, end", "move 4 2, end"),
+        ("again-twice", 2, "", "move 4 3, again 3, move 3 6, again 6", "move 4 3, again 3, move 3 6"),
+        ("late-attack", 2, "", "on, end, on, end, on, end, on, end, move 4 19, end", "move 4 19, end"),
+        ("every-rival", 3, "base 0 21 23|red rank2 3 4|yellow rank1 15", "move 4 2, move 3 15", "move 4 2"),
+        ("high-tower", 2, "", "tower 3, high 3", "tower 3"),
+        ("spare-spires", 2, "spires 5", "move 4 19, end", "move 4 5, end"),
+        (
+            "three-quarters",
+            2,
+            "red 0-6 8 9 12|blue 20 21 34|blue rank1 20",
+            "move 4 19, end",
+            "end",
+        ),
+        ("spare-buildings", 2, "panels 19", "move 4 2, end", "move 4 19, end"),
+        ("three-rivals", 4, "", "end", "drill 1"),
+        ("exact-tiles", 2, "", "end", "move 4 5, end"),
+        ("idle-turn", 2, "", "end", "drill 1, end"),
+        ("all-raised", 2, "red rank2 3 4", "end", "unit 1, end"),
+    ];
+
+    fn level(sides: usize, changes: &str) -> Level {
+        // A unit does not take the place of land.
+        let key = |line: &str| {
+            let mut words = line.split(' ');
+            (words.next().map(String::from), words.next().is_some_and(|word| word.starts_with("rank")))
+        };
+        let changes: Vec<&str> = changes.split('|').filter(|line| !line.is_empty()).collect();
+        let base = [LAND[sides], LAND[0]].into_iter().flat_map(str::lines);
+        let stays = base.filter(|line| changes.iter().all(|change| key(change) != key(line)));
+        // First what makes the land, then what stands there.
+        let mut lines: Vec<&str> = stays.chain(changes.iter().copied()).collect();
+        lines.sort_by_key(|line| match key(line) {
+            (Some(word), false) if ["level", "planet"].contains(&&*word) => 0,
+            (Some(word), false) if ["sides", "land"].contains(&&*word) => 1,
+            (Some(word), false) if ["base", "panels", "spires"].contains(&&*word) => 3,
+            (_, is_unit) => 2 + 2 * u8::from(is_unit),
+        });
+        read_levels(&lines.join("\n")).unwrap().remove(0)
+    }
+
+    /// The match after these commands, written as in a save, by a player to whom all favours are open.
+    fn played(level: &Level, commands: &str) -> Save {
+        let commands = commands.replace(", ", "\n");
+        Save::read(&format!("map 2\nrules 13\nmatch 900\n{commands}\n.\n"), std::slice::from_ref(level))
+    }
+
+    #[test]
+    fn each_has_been_done_once() {
+        let known: BTreeSet<_> = all().iter().map(|favour| favour.id).collect();
+        for (id, sides, changes, does, not) in CASES {
+            if !known.contains(id) {
+                continue;
+            }
+            let level = level(sides, changes);
+            for (commands, is_done) in [(does, true), (not, false)] {
+                let save = played(&level, commands);
+                let game = save.playing.expect("the match is there");
+                assert_eq!(game.kept().len(), commands.split(", ").count(), "{id}: {commands}");
+                assert_eq!(game.favours().contains(&id), is_done, "{id}: {commands}");
+            }
+        }
+        for favour in all() {
+            assert!(CASES.iter().any(|case| case.0 == favour.id), "{} was never done", favour.id);
+            assert!(!favour.line().is_empty() && !favour.thanks().is_empty());
+        }
+    }
+
+    /// So many planets are won.
+    fn after(won: usize) -> Save {
+        crate::map::shown(won, 0).save
+    }
+
+    fn ids(save: &Save) -> Vec<&'static str> {
+        save.favours().iter().map(|favour| favour.id).collect()
+    }
+
+    #[test]
+    fn three_stand_open_and_nobody_met_later_takes_a_place() {
+        assert!(ids(&after(0)).is_empty());
+        let mut save = after(4);
+        assert_eq!(ids(&save), ["cut-off", "base-first", "lose-base"]);
+        assert!(!save.has_other_favour(), "nobody else was met");
+        save.ask_favours();
+        let met = after(8);
+        (save.best, save.won) = (met.best, met.won);
+        assert_eq!(ids(&save), ["cut-off", "base-first", "lose-base"], "the machine waits");
+        assert!(save.has_other_favour());
+        save.send_favour(save.favours()[1]);
+        assert_eq!(ids(&save), ["cut-off", "lose-base", "four-drills"]);
+        // Once all others were asked it comes again.
+        for _ in 0..all().len() {
+            if ids(&save).contains(&"base-first") {
+                return;
+            }
+            save.send_favour(save.favours()[2]);
+        }
+        panic!("it never came again");
+    }
+
+    #[test]
+    fn what_was_done_stays_until_its_thanks_were_read() {
+        let level = level(2, "");
+        let mut save = after(4);
+        let coins = save.coins();
+        save.playing = played(&level, "").playing;
+        let game = save.playing.as_mut().unwrap();
+        game.send(Command::Move { from: 4, to: 19 }).unwrap();
+        save.note();
+        assert_eq!(save.coins(), coins, "it can still be taken back");
+        save.playing.as_mut().unwrap().send(Command::End).unwrap();
+        save.note();
+        assert_eq!(save.coins(), coins + 1, "a loss takes nothing away");
+        let cut = save.favours()[0];
+        assert!(cut.id == "cut-off" && save.is_favour_done(cut));
+        let mut save = Save::read(&save.to_string(), &[level]);
+        assert_eq!(save.tell_favours().len(), 1);
+        assert!(save.tell_favours().is_empty(), "one receipt says it");
+        assert_eq!(ids(&save)[0], "cut-off");
+        save.thank_favour(cut);
+        assert_eq!(ids(&save), ["base-first", "lose-base"]);
+        assert_eq!(save.coins(), coins + 1);
+    }
+
+    #[test]
+    fn every_text_fits_its_plate_and_the_plate_its_screen() {
+        let screen = |width, height, density, covered| Screen { width, height, density, covered };
+        words::in_each(|| {
+            for screen in [
+                screen(780, 1688, 2., [47., 0., 34., 0.]),
+                screen(1688, 780, 2., [0., 47., 21., 47.]),
+                screen(585, 745, 1., [0.; 4]),
+                screen(520, 740, 2., [0.; 4]),
+                screen(1640, 2360, 2., [24., 0., 20., 0.]),
+                screen(1440, 900, 1., [0.; 4]),
+            ] {
+                let zones = Zones::new(&screen);
+                let Plan { plate: [x, y, wide, high], .. } = Plan::of(&zones);
+                assert!(x >= 0 && y >= zones.top + 90 && x + wide <= zones.width, "{screen:?}: {y}");
+                for [left, top, ..] in places(&zones, Main::Outside(3), Row::None, &Told::default()).main {
+                    assert!(y + high <= top || x + wide <= left, "{screen:?}");
+                }
+            }
+        });
+    }
+
+    /// A tap on Next says thanks for what was done, and the next one has its place when the page comes round.
+    #[test]
+    fn who_said_thanks_gives_way_to_the_next() {
+        let mut game = Game::scene("favours-done").unwrap();
+        game.input(Input::Still(true));
+        game.frame(0.);
+        assert!(game.said().starts_with("Favours\nRing, 1 of 3\nOne tile did it."), "{}", game.said());
+        assert!(!game.controls().iter().any(|control| control.name == "Another"));
+        for name in ["Next", "Next", "Next"] {
+            let at = game.controls().iter().position(|control| control.name.starts_with(name));
+            game.input(Input::Control(at.expect("it has a key")));
+            game.frame(0.);
+        }
+        assert!(game.said().starts_with("Favours\nMachine, 1 of 3\nOrder: build drill."), "{}", game.said());
+    }
+}

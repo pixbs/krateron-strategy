@@ -4,6 +4,7 @@
 use std::cell::Cell;
 use std::fmt;
 use std::ops::Range;
+use std::str::FromStr;
 use std::sync::OnceLock;
 
 use crate::ask::needs;
@@ -102,6 +103,14 @@ const FIGURES: &[(&str, Figure)] = &[
     ("lamp", Figure::Lamp),
     ("bellows", Figure::Bellows),
 ];
+
+impl FromStr for Figure {
+    type Err = String;
+
+    fn from_str(word: &str) -> Result<Self, String> {
+        named(FIGURES, word)
+    }
+}
 
 impl fmt::Display for Figure {
     fn fmt(&self, form: &mut fmt::Formatter) -> fmt::Result {

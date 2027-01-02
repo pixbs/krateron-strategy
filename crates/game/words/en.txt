@@ -718,6 +718,8 @@ guide.hold-out: Sometimes you only hold out: keep a base until the last turn is 
 key.favours: Favours
 # Under a hexagon: sends this favour away, another one comes in its place. Room: 59 pixels, 2 rows.
 key.other-favour: Another
+# A screen reader says it behind Favours: one of them is done.
+said.favour-done: one is done
 # On the receipt of a match, beside a coin. {who} is the name of a figure, as it is: Ring, Hood.
 end.favour: A favour for {who}
 end.favours: {favours} favours
