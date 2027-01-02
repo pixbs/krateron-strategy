@@ -320,7 +320,7 @@ impl Space {
             self.suns.extend((0..count).map(|i| spot(FORMS[form][(i * last + steps / 2) / steps])));
             let own = match form {
                 // Where a window is low they have no room below each other, or above the second sun.
-                0 if is_low => [[-0.38, 0.], [0.38, 0.]],
+                0 if is_low => [[-0.38, -0.08], [0.38, -0.08]],
                 2 if is_low => [OWN[form][0], [0.15, 1.]],
                 _ => OWN[form],
             };
