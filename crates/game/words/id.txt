@@ -295,6 +295,10 @@ goal.you-make-energy: Hasilmu {energy}.
 goal.take-all: Rebut semua petak {side}.
 goal.take-all-others: Rebut semua petak lawan.
 goal.left: Tersisa {tiles}.
+goal.hold-out: Pertahankan markasmu selama {turns} giliran.
+goal.turns-left left=0: Kamu berhasil bertahan.
+goal.turns-left: Tersisa {left} giliran.
+wave.text: Muncul di sini giliran berikutnya, kecuali petak ini terisi.
 
 # The plate at the start of a turn, when rivals took something: "1 unit dan 2 petak. Direbut Biru pangkat 2."
 lost.name: Kerugianmu
@@ -480,6 +484,26 @@ key.store: Toko
 store.units: Unit
 store.buildings: Gedung
 store.planet: Planet
+store.colours: Warna
+colours.ice: Es
+colours.pearl: Mutiara
+colours.moss: Lumut
+colours.lava: Lava
+colours.sand: Pasir
+colours.moor: Rawa
+colours.deep: Safir
+colours.ash: Abu
+colours.ink: Tinta
+colours.violet: Violet
+colours.rust: Karat
+colours.brass: Kuningan
+colours.copper: Tembaga
+colours.rose: Mawar
+colours.bone: Tulang
+colours.mint: Mint
+colours.ember: Bara
+colours.garnet: Delima
+store.unfit: Tak cocok dengan tanah ini
 store.buy: Beli
 store.use: Pakai
 store.in-use: Dipakai
@@ -506,6 +530,7 @@ guide-name.skills: Keahlian
 guide-name.bases: Markas
 guide-name.towers: Menara
 guide-name.win: Menang dan kalah
+guide-name.hold-out: Bertahan
 guide.land: Satu unit merebut satu petak per giliran, di sebelah lahanmu. Sebelumnya ia bisa jalan sampai 4 petak di lahanmu sendiri.
 guide.ore: Markasmu memberi 1 bijih per giliran, bor 2. Makin banyak kamu punya, makin mahal yang berikutnya.
 guide.units: Unit pangkat 1, satu garis, merebut lahan kosong, milik lawan juga. Pangkat 2, dua garis, merebut unit pangkat 1, bor dan markas. Pangkat 3 juga merebut menara, dan semua unit.
@@ -514,6 +539,7 @@ guide.skills: Planet yang kamu menangkan memberi keahlian untuk selamanya. Di ti
 guide.bases: Unit pangkat 2 bisa merebut markas. Lahan tanpa markas mendirikan yang baru di petak tanpa unit. Kalau tak ada petak begitu, semuanya hilang, unit juga.
 guide.towers: Menara menjaga petaknya dan petakmu di sebelahnya: unit pangkat 1 dan 2 tak bisa masuk. Menara tinggi menahan semua, 3 energi per giliran. Energi habis, tak ada yang ditahan.
 guide.win: Kuasai lahan sampai garis, biasanya 3 giliran, atau habisi semua markas lawan: lalu menang atau main terus. Kamu kalah kalau lawan lebih dulu melakukannya, atau markasmu habis. Kalau semua buntu, kamu kalah.
+guide.hold-out: Kadang markasmu harus bertahan sampai giliran terakhir selesai. Bilah di sekeliling planet menunjukkan giliran yang lewat. Giliran berikutnya, unit lawan muncul di petak bertanda, kecuali petak itu terisi.
 
 # WHO SPEAKS
 who.ring: Cincin
@@ -528,6 +554,7 @@ who.knight: Ksatria
 who.pilot: Pilot
 who.kettle: Ceret
 who.lamp: Lentera
+who.bellows: Ububan
 
 # SCREEN READER
 said.unit: unit, pangkat {rank}
@@ -562,6 +589,7 @@ said.goal-land: Tujuan: {own} dari {wanted} lahan, bertahan {held} dari {turns} 
 said.goal-land turns=1: Tujuan: {own} dari {wanted} lahan
 said.goal-ore: Tujuan: {wanted} bijih lagi dalam satu giliran
 said.goal-energy: Tujuan: {wanted} energi lagi dalam satu giliran
+said.goal-hold-out: Tujuan: pertahankan markasmu, tersisa {left} dari {turns} giliran
 said.can-win: Kamu bisa menang
 said.has-it: {side} sudah punya
 said.costs: {ore} bijih

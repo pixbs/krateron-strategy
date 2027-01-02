@@ -37,6 +37,7 @@ fn known(who: Figure) -> (&'static str, Option<Who>) {
         Figure::Pilot => (word!("who.pilot"), Some(Who::Pilot)),
         Figure::Kettle => (word!("who.kettle"), Some(Who::Kettle)),
         Figure::Lamp => (word!("who.lamp"), Some(Who::Lamp)),
+        Figure::Bellows => (word!("who.bellows"), Some(Who::Bellows)),
     }
 }
 
@@ -55,12 +56,12 @@ pub(super) fn is_right(says: &[Page]) -> bool {
     last == 1
 }
 
-/// The upper left corner of a drawing behind this sheet: the one place that says where it stands. Its head stays below
-/// the pause.
+/// The upper left corner of a drawing behind this sheet: the one place that says where it stands. At the right its head
+/// stays below the pause, at the left just below the edge, or a low window would hide the wave.
 fn stands(zones: &Zones, sheet: &Sheet, right: bool) -> [i32; 2] {
     let over = if zones.upright { OVER } else { 0 };
     let x = if right { zones.width - character::WIDTH + over } else { -over };
-    [x, (sheet.top - ABOVE).max(zones.top + 30)]
+    [x, (sheet.top - ABOVE).max(zones.top + if right { 30 } else { 4 })]
 }
 
 /// From where to where one sees past him.

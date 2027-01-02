@@ -5,7 +5,7 @@ use std::borrow::Cow;
 use kit::Picture;
 use planet::{Home, Known};
 use rivals::Mind;
-use rules::{Command, Event, Fog, Free, Logic, Rival, Seen, State, Tile, TileId, seen};
+use rules::{Command, Event, Fog, Free, Logic, Rank, Rival, Seen, Side, State, Tile, TileId, seen};
 
 use super::hand::Hand;
 use super::hud::Chosen;
@@ -47,6 +47,11 @@ pub(crate) fn veil(state: &State) -> Vec<Known> {
 /// What the player has of a tile.
 pub(crate) fn has(state: &State, at: TileId) -> Seen {
     if state.fog.is_none() { Seen::Now } else { seen(state, PLAYER)[at] }
+}
+
+/// The units of the next wave, where the player sees: R-MID-09.
+pub(crate) fn coming(state: &State) -> Vec<(TileId, Side, Rank)> {
+    rules::coming(state).into_iter().filter(|(at, ..)| has(state, *at) == Seen::Now).collect()
 }
 
 /// What the player sees of all that happens from this state on.

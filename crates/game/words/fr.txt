@@ -341,6 +341,10 @@ goal.take-all side=blue: Prends toutes les cases des Bleus.
 goal.take-all: Prends tout ce qui est {side}.
 goal.take-all-others: Prends toutes les cases des autres.
 goal.left: Il en reste {tiles}.
+goal.hold-out: Tiens une base pendant {turns} tours.
+goal.turns-left left=0: Tu as tenu bon.
+goal.turns-left: Il en reste {left}.
+wave.text: Arrive ici au prochain tour, sauf s’il y a déjà quelque chose sur la case.
 
 # What is lost is always feminine: une unité, une case, une base.
 lost.name: Tes pertes
@@ -562,6 +566,26 @@ key.store: Boutique
 store.units: Unités
 store.buildings: Édifices
 store.planet: Planète
+store.colours: Couleurs
+colours.ice: Glace
+colours.pearl: Nacre
+colours.moss: Mousse
+colours.lava: Lave
+colours.sand: Sable
+colours.moor: Tourbière
+colours.deep: Bleu profond
+colours.ash: Cendre
+colours.ink: Encre
+colours.violet: Violet
+colours.rust: Rouille
+colours.brass: Laiton
+colours.copper: Cuivre
+colours.rose: Rose
+colours.bone: Os
+colours.mint: Menthe
+colours.ember: Braise
+colours.garnet: Grenat foncé
+store.unfit: Ne convient pas à ce sol
 store.buy: Acheter
 store.use: Utiliser
 store.in-use: En usage
@@ -590,6 +614,7 @@ guide-name.skills: Techniques
 guide-name.bases: Bases
 guide-name.towers: Bastions
 guide-name.win: Gagner et perdre
+guide-name.hold-out: Tenir bon
 guide.land: Une unité prend une case par tour, à côté de ton territoire. En chemin, elle y traverse jusqu’à 4 cases.
 guide.ore: Ta base donne 1 de minerai par tour, une foreuse 2. Plus tu as d’une chose, plus la prochaine coûte cher.
 guide.units: Rang 1, un trait : prend le terrain vide, même à un rival. Rang 2, deux traits : prend le rang 1, les foreuses et les bases. Rang 3 : prend aussi les bastions, et toutes les unités.
@@ -598,6 +623,7 @@ guide.skills: Une planète gagnée donne une technique pour de bon. En partie, t
 guide.bases: Un rang 2 peut prendre une base. Un territoire qui a perdu la sienne ou s’est fait couper en fonde une sur une case sans unité. S’il n’y en a pas, tout est perdu, les unités aussi.
 guide.towers: Un bastion garde sa case et tes cases voisines : les rangs 1 et 2 n’entrent pas. Un haut bastion arrête tout, pour 3 d’énergie par tour. Sans énergie, il n’arrête personne.
 guide.win: Tiens du terrain jusqu’au trait, le plus souvent 3 tours, ou ne laisse aucune base aux rivaux : gagne, ou joue encore. Tu perds si un rival y arrive, ou s’il ne te reste aucune base. Si plus personne n’avance, tu perds.
+guide.hold-out: Parfois, il suffit de tenir une base jusqu’à la fin du dernier tour. La barre autour de la planète montre combien de tours sont passés. Si une case marquée est vide, une unité rivale y arrive au prochain tour.
 
 # WHO SPEAKS. Ring and Hood are names, the others are what they are.
 who.ring: Anneau
@@ -612,6 +638,7 @@ who.knight: Chevalier
 who.pilot: Pilote
 who.kettle: Bouilloire
 who.lamp: Lanterne
+who.bellows: Soufflet
 
 # SCREEN READER. What stands behind a thing fits all of them, he, she and many: `base, sous garde`, `panneaux, à prendre`.
 said.unit: unité, rang {rank}
@@ -654,6 +681,7 @@ said.goal-land: But : {own} cases sur {wanted}, tenues {held} tours sur {turns}
 said.goal-land turns=1: But : {own} cases sur {wanted}
 said.goal-ore: But : {wanted} de minerai de plus en un tour
 said.goal-energy: But : {wanted} d’énergie de plus en un tour
+said.goal-hold-out: But : tiens une base pendant {turns} tours, encore {left}
 said.can-win: Tu peux gagner
 said.has-it side=yellow: les Jaunes l’ont
 said.has-it side=green: les Verts l’ont

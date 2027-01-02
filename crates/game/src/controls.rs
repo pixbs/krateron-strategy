@@ -242,6 +242,9 @@ fn goal(game: &Match) -> String {
         }
         Goal::Ore(wanted) => word!("said.goal-ore", wanted = wanted),
         Goal::Energy(wanted) => word!("said.goal-energy", wanted = wanted),
+        Goal::Hold(turns) => {
+            word!("said.goal-hold-out", turns = turns, left = turns.saturating_sub(state.turn))
+        }
     };
     let can_win = if answers.forecast.wins { word!("said.can-win") } else { "" };
     words::said(&[goal, can_win.into()])

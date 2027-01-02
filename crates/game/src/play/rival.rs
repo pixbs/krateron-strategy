@@ -357,7 +357,7 @@ pub(super) fn trail(picture: &mut Picture, stage: &Stage, state: &State, side: S
     }
 }
 
-fn stone(picture: &mut Picture, [x, y]: [i32; 2], side: Side) {
+pub(super) fn stone(picture: &mut Picture, [x, y]: [i32; 2], side: Side) {
     picture.fill(x - 2, y - 2, 5, 5, Tone::Night);
     picture.fill(x - 1, y - 1, 3, 3, Tone::side(side as u8));
 }

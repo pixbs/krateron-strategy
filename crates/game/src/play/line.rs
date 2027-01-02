@@ -397,6 +397,12 @@ pub(crate) fn left(game: &Match) -> Option<u32> {
     turns.checked_sub(held).filter(|left| held > 0 && *left > 0)
 }
 
+/// So many rounds are still to come where the player has to hold out.
+pub(crate) fn rounds(game: &Match) -> Option<u32> {
+    let Goal::Hold(rounds) = game.state().goal else { return None };
+    Some(rounds.saturating_sub(game.state().turn))
+}
+
 /// The player has enough land, and it has to be held.
 fn holds(game: &Match) -> Option<Words> {
     left(game).map(|turns| Words::new(word!("hold.name"), word!("hold.text", turns = turns)))
@@ -518,8 +524,10 @@ fn took(state: &State, stood: &Tile, unit: &Unit, there: bool) -> String {
 
 /// These words about a tile, after what the player lost there.
 fn since(game: &Match, at: TileId, words: Words) -> Words {
-    let Some(lost) = lost::open(game) else { return words };
     let state = game.state();
+    let comes = fog::coming(state).into_iter().find(|(tile, ..)| *tile == at);
+    let words = comes.map_or(words, |(_, side, rank)| wave(state, side, rank));
+    let Some(lost) = lost::open(game) else { return words };
     let text = if let Some((_, stood, unit)) = lost.taken.iter().find(|(tile, ..)| *tile == at) {
         took(state, stood, unit, state.tiles[at].unit.is_some_and(|now| now.side == unit.side))
     } else if lost.bases.iter().any(|(_, to)| *to == at) {
@@ -536,6 +544,12 @@ fn since(game: &Match, at: TileId, words: Words) -> Words {
     // On own land the keys say the rest.
     let more = if state.tiles[at].side == Some(PLAYER) { "" } else { &words.text };
     Words::new(words.name, words::sentences([&text, more]))
+}
+
+/// A unit of a wave comes here when the next round begins.
+fn wave(state: &State, side: Side, rank: Rank) -> Words {
+    let name = word!("name.their-rank", side = self::side(state, side), rank = rank as u8);
+    Words::new(name, word!("wave.text"))
 }
 
 fn starves(units: usize) -> Words {
@@ -714,6 +728,10 @@ pub(crate) fn wins(game: &Match) -> [String; 2] {
         Goal::Energy(wanted) => {
             [word!("goal.energy", wanted = wanted), word!("goal.you-make-energy", energy = comes().energy)]
         }
+        Goal::Hold(turns) => {
+            let left = turns.saturating_sub(state.turn);
+            [word!("goal.hold-out", turns = turns), word!("goal.turns-left", left = left)]
+        }
     }
 }
 
@@ -828,7 +846,9 @@ fn all() -> Vec<Words> {
         Goal::Land { percent: 100, turns: 1 },
         Goal::Ore(12),
         Goal::Energy(12),
+        Goal::Hold(12),
     ];
+    all.push(wave(&state, Side::Yellow, Rank::Two));
     all.extend(goals.map(|goal| {
         let first = State { goal, ..state.clone() };
         self::goal(&Match::start(&Level { first, ..campaign().swap_remove(10) }))

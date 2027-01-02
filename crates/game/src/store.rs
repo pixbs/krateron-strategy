@@ -11,7 +11,7 @@ use kit::sprite::{Paint, Sheet};
 use kit::{Picture, Tone, motion, shape, text};
 use planet::build::sphere::sphere;
 use planet::build::world::{Dress, Kind, Look, Pose, Race, Stand, Unit};
-use planet::{Frame as Space, Globe, Home, View};
+use planet::{Colours, Frame as Space, Globe, Ground, Home, View};
 use rules::{galaxies, planets};
 
 use crate::map::{corners, draw_head};
@@ -40,6 +40,12 @@ const THING: i32 = 34;
 const NEXT: [i32; 2] = [63, 56];
 /// How much larger the one that is chosen is.
 const MORE: i32 = 4;
+/// The hexagon of a set of colours, from the middle of one to the next, and the small planet in it.
+const SET: i32 = 19;
+const APART: [i32; 2] = [41, 37];
+const BALL: usize = 32;
+/// The planet in the window is never smaller than in a picture so high: a lower window cuts it.
+const LEAST: i32 = 130;
 /// So wide a word in a hexagon may be.
 const ROOM: i32 = 53;
 /// Around the picture in the window, and below it with the row of words.
@@ -47,18 +53,19 @@ const EDGE: i32 = 12;
 const FOOT: i32 = 45;
 /// The picture of a race is cut out so large.
 const HOUSE: [i32; 2] = [52, 60];
-/// The planet of the window, by its number: its base has room on all sides.
+/// The planet of the window, by its number: its base has room on all sides. And that of the colours.
 const GROUND: u32 = 38;
+const SMALLEST: u32 = 31;
 
-/// Something of a race. Without a ware it is there for nothing: basalt.
+/// Something of a race, or a set of colours. Without a ware it is there for nothing: basalt, and the colours of ice.
 struct Thing {
     skin: Skin,
     ware: Option<&'static Ware>,
 }
 
-/// A race and all it has: units, then buildings, then planets.
+/// A race and all it has: units, then buildings, then planets. The last shelf has the colours of all planets.
 struct Shelf {
-    /// The race is called by its galaxy: `Galaxy::id`.
+    /// The race is called by its galaxy: `Galaxy::id`. Nothing: the colours.
     galaxy: &'static str,
     things: Vec<Thing>,
 }
@@ -72,27 +79,39 @@ enum State {
     /// So many coins are missing.
     Short(u32),
     Closed,
+    /// Colours that do not go with the ground that is chosen: `Home::is_refused`.
+    Unfit,
 }
 
 impl Skin {
-    /// Units, buildings, planet.
+    /// Units, buildings, planet, colours.
     fn kind(self) -> usize {
         match self {
             Skin::Units(_) => 0,
             Skin::Buildings(_) => 1,
             Skin::Planet(_) => 2,
+            Skin::Colours(_) => 3,
         }
     }
 
     fn word(self) -> &'static str {
-        [word!("store.units"), word!("store.buildings"), word!("store.planet")][self.kind()]
+        match self {
+            Skin::Units(_) => word!("store.units"),
+            Skin::Buildings(_) => word!("store.buildings"),
+            Skin::Planet(_) => word!("store.planet"),
+            Skin::Colours(colours) => name(colours),
+        }
     }
 }
 
 impl Thing {
     fn state(&self, save: &Save) -> State {
         let offer = self.ware.map_or(Offer::Bought, |ware| save.offer(ware));
+        let fits = |colours| !Home { colours, ..save.home }.is_refused();
         match offer {
+            Offer::Bought | Offer::Short(_) | Offer::Open if matches!(self.skin, Skin::Colours(colours) if !fits(colours)) => {
+                State::Unfit
+            }
             Offer::Bought if save.uses(self.skin) => State::Used,
             Offer::Bought => State::Own,
             Offer::Open => State::Open,
@@ -108,11 +127,25 @@ impl Thing {
 
 impl Shelf {
     fn name(&self) -> &'static str {
-        galaxy(self.galaxy)
+        if self.is_colours() { word!("store.colours") } else { galaxy(self.galaxy) }
     }
 
+    fn is_colours(&self) -> bool {
+        self.galaxy.is_empty()
+    }
+
+    /// The places of what is shown: of the colours those that can be had, and the next one that cannot.
+    fn shown(&self, save: &Save) -> Vec<usize> {
+        let is_closed = |i: &usize| self.is_colours() && self.things[*i].state(save) == State::Closed;
+        let all = 0..self.things.len();
+        let next = all.clone().find(is_closed);
+        all.filter(|i| !is_closed(i)).chain(next).collect()
+    }
+
+    /// The colours are open once there are more than those of ice.
     fn is_open(&self, save: &Save) -> bool {
-        self.things.iter().any(|thing| thing.state(save) != State::Closed)
+        let free = usize::from(self.is_colours());
+        self.things.iter().skip(free).any(|thing| thing.state(save) != State::Closed)
     }
 
     fn is_used(&self, save: &Save) -> bool {
@@ -127,8 +160,12 @@ impl Shelf {
 
     /// The sign of a thing, another one for each of its kind.
     fn sign(&self, thing: usize) -> &'static str {
-        const SIGNS: [&[&str]; 3] =
-            [&["key-rank-1", "key-rank-2", "key-rank-3"], &["base", "tower", "high-tower"], &["free"]];
+        const SIGNS: [&[&str]; 4] = [
+            &["key-rank-1", "key-rank-2", "key-rank-3"],
+            &["base", "tower", "high-tower"],
+            &["free"],
+            &["free"],
+        ];
         let signs = SIGNS[self.things[thing].skin.kind()];
         signs[(self.number(thing) - 1) % signs.len()]
     }
@@ -140,14 +177,20 @@ impl Shelf {
     }
 }
 
-/// Basalt, then all races in the order of the list.
+/// What a set of colours is called.
+fn name(colours: Colours) -> &'static str {
+    words::seen(&format!("colours.{}", colours.name())).expect("each set has a name")
+}
+
+/// Basalt, then all races in the order of the list, then the colours: of ice, of the planets of the races, of the other
+/// solar systems. What belongs to a system that is not on the map is not there.
 fn shelves(wares: &'static [Ware]) -> Vec<Shelf> {
     let basalt = [Skin::Units(Dress::Basalt), Skin::Buildings(Race::Basalt), Skin::Planet(Home::ICE)];
     let things = basalt.map(|skin| Thing { skin, ware: None }).into();
     let mut all = vec![Shelf { galaxy: &galaxies()[0].id, things }];
     let mut races: Vec<&str> = Vec::new();
     for ware in wares {
-        if !races.contains(&ware.race) {
+        if !matches!(ware.skin, Skin::Colours(_)) && !races.contains(&ware.race) {
             races.push(ware.race);
             let own = wares.iter().filter(|other| other.race == ware.race);
             let mut things: Vec<_> = own.map(|ware| Thing { skin: ware.skin, ware: Some(ware) }).collect();
@@ -155,6 +198,18 @@ fn shelves(wares: &'static [Ware]) -> Vec<Shelf> {
             all.push(Shelf { galaxy: ware.after, things });
         }
     }
+    let mut sets = vec![Thing { skin: Skin::Colours(Colours::Ice), ware: None }];
+    for ware in wares.iter().filter(|ware| galaxies().iter().any(|galaxy| galaxy.id == ware.after)) {
+        let skin = match ware.skin {
+            Skin::Planet(home) => Skin::Colours(home.colours),
+            Skin::Colours(_) => ware.skin,
+            _ => continue,
+        };
+        if sets.iter().all(|thing| thing.skin != skin) {
+            sets.push(Thing { skin, ware: Some(ware) });
+        }
+    }
+    all.push(Shelf { galaxy: "", things: sets });
     all
 }
 
@@ -194,6 +249,8 @@ struct Plan {
     comb: Vec<(usize, [i32; 2])>,
     /// Some word of a thing has two rows.
     tall: bool,
+    /// So much room a finger has for a hexagon.
+    cell: [i32; 2],
     back: Area,
     star: Area,
 }
@@ -227,6 +284,11 @@ impl Plan {
             (64, zones.height - zones.bottom - 64 - 40)
         };
         let shown = seen(&rows, chosen, room + step, step);
+        let title = [middle, if zones.upright { zones.top + if low { 12 } else { 40 } } else { 10 }];
+        // A third row would reach under the keys at the right edge.
+        let keys = main[0][0].min(main[1][0]);
+        let middle =
+            if zones.upright || shown.len() < 3 { middle } else { middle.min(keys - 4 - across * wide / 2) };
         let top = match () {
             () if zones.upright && !low && rows.len() < 3 => top + 34,
             () if zones.upright => top,
@@ -241,13 +303,12 @@ impl Plan {
                 (race, [middle + (2 * i - count + 1) * wide / 2 + aside, top + line * step])
             }));
         }
-        let title = [middle, if zones.upright { zones.top + if low { 12 } else { 40 } } else { 10 }];
-        Self { title, window: None, comb, tall: false, back: main[0], star: main[1] }
+        Self { title, window: None, comb, tall: false, cell: [54, 60], back: main[0], star: main[1] }
     }
 
     fn things(zones: &Zones, count: usize, chosen: usize) -> Self {
         let main = places(zones, Main::Outside(2), Row::None, &Told::default()).main;
-        let (star, width) = (main[1], zones.width);
+        let width = zones.width;
         let kinds = [word!("store.units"), word!("store.buildings"), word!("store.planet")];
         let tall = kinds.iter().any(|word| text::whole(word, ROOM).1.is_some());
         let step = NEXT[1] + if tall { SECOND } else { 0 };
@@ -256,18 +317,47 @@ impl Plan {
             () if width < 520 => 3,
             () => 4,
         };
+        let cell = [NEXT[0], if tall { 2 * THING - 4 } else { NEXT[1] }];
+        Self {
+            tall,
+            ..Self::under_window(zones, main, (count, chosen), (THING, [NEXT[0], step], across), cell)
+        }
+    }
+
+    /// The small planets with their colours: as few rows as there is width for, and these as even as they can be.
+    fn colours(zones: &Zones, count: usize, chosen: usize) -> Self {
+        let main = places(zones, Main::Outside(2), Row::None, &Told::default()).main;
+        let most = match () {
+            () if zones.upright => (zones.width - 4) / APART[0],
+            () if zones.width < 520 => 4,
+            () => 5,
+        };
+        let long = |across: &i32| rows(count, *across as usize, *across as usize - 1).len();
+        let across = (4..=most.max(4)).min_by_key(long).unwrap_or(4);
+        Self::under_window(zones, main, (count, chosen), (SET, APART, across), APART)
+    }
+
+    /// The window, and below it or beside it a comb. `radius`: of one hexagon, `next`: to the one beside it and below it.
+    fn under_window(
+        zones: &Zones,
+        main: Vec<Area>,
+        (count, chosen): (usize, usize),
+        (radius, next, across): (i32, [i32; 2], i32),
+        cell: [i32; 2],
+    ) -> Self {
+        let (star, width, step) = (main[1], zones.width, next[1]);
         let rows = rows(count, across as usize, across as usize - 1);
         // How high a comb of so many rows is.
-        let high = |rows: i32| 2 * THING + (rows - 1) * step;
+        let high = |rows: i32| 2 * radius + (rows - 1) * step;
         let (window, shown, top) = if zones.upright {
             let y = zones.top + if zones.low() { 34 } else { 40 };
             let room = star[1] + 2 - y - FOOT - EDGE;
-            let shown = seen(&rows, chosen, room - 60 - 2 * THING + step, step);
+            let shown = seen(&rows, chosen, room - 60 - 2 * radius + step, step);
             let tall = (room - high(shown.len() as i32)).clamp(60, 220);
             ([14 + EDGE, y + EDGE, width - 28 - 2 * EDGE, tall], shown, y + tall + FOOT + EDGE)
         } else {
-            let shown = seen(&rows, chosen, star[1] - 16 - 2 * THING + step, step);
-            let comb = 14 + across * NEXT[0] - 4;
+            let shown = seen(&rows, chosen, star[1] - 16 - 2 * radius + step, step);
+            let comb = 14 + across * next[0] - 4;
             let low = zones.height - zones.bottom.max(12);
             ([14 + EDGE, 28 + EDGE, width - comb - 38 - EDGE, low - 28 - FOOT], shown, 16)
         };
@@ -275,15 +365,15 @@ impl Plan {
         for (line, row) in (0..).zip(&rows[shown.clone()]) {
             let count = row.len() as i32;
             let first = if zones.upright {
-                width / 2 - (count - 1) * NEXT[0] / 2
+                width / 2 - (count - 1) * next[0] / 2
             } else {
                 let odd = (shown.start as i32 + line) % 2;
-                width - 14 - across * NEXT[0] + 4 + NEXT[0] / 2 + odd * NEXT[0] / 2
+                width - 14 - across * next[0] + 4 + next[0] / 2 + odd * next[0] / 2
             };
             comb.extend(
                 (0..)
                     .zip(row.clone())
-                    .map(|(i, thing)| (thing, [first + i * NEXT[0], top + THING + line * step])),
+                    .map(|(i, thing)| (thing, [first + i * next[0], top + radius + line * step])),
             );
         }
         // Lying, the comb has the height above the star.
@@ -293,17 +383,13 @@ impl Plan {
         } else {
             ([x - 56, y + 56, wide, high], [star[0] + 18, star[1], star[2] - 36, star[3]])
         };
-        Self { title: [0; 2], window: Some(window), comb, tall, back, star }
+        Self { title: [0; 2], window: Some(window), comb, tall: false, cell, back, star }
     }
 
     /// Where a finger hits a hexagon of the comb: these places never meet.
     fn cell(&self, [x, y]: [i32; 2]) -> Area {
-        if self.window.is_some() {
-            let high = if self.tall { 2 * THING - 4 } else { NEXT[1] };
-            [x - NEXT[0] / 2, y - high / 2, NEXT[0], high]
-        } else {
-            [x - 27, y - RACE - MORE, 54, 60]
-        }
+        let [wide, high] = self.cell;
+        [x - wide / 2, y - if self.window.is_some() { high / 2 } else { RACE + MORE }, wide, high]
     }
 }
 
@@ -372,11 +458,11 @@ impl Scenery {
 
     /// Units from near, buildings, or the whole planet, in the middle of a window of this size.
     fn draw(&mut self, picture: &mut Picture, window: Area, kind: usize, time: Option<f64>) {
-        let [x, y, width, height] = window;
+        let ([x, y, width, height], kind) = (window, kind.min(2));
         // Nothing grows little by little from the view before.
         let time = time.filter(|_| self.seen == Some((kind, [width, height])));
         self.seen = Some((kind, [width, height]));
-        let size = if kind == 2 { [width, height] } else { [width.max(320), height.max(224)] };
+        let size = if kind == 2 { [width, height.max(LEAST)] } else { [width.max(320), height.max(224)] };
         let view = [[5., -30., 2.2], [0., -22., 1.5], [0., -14., 0.]][kind];
         let whole = self.paint(view, size, time);
         let spot = |id| self.globe.at(id, 0.).unwrap_or(size.map(|long| long / 2));
@@ -397,8 +483,34 @@ impl Scenery {
                 picture.set(x + across, y + down, tone);
             }
         }
-        picture.window = Some((window, whole.palette));
+        picture.open(window, self.home.colours.palette(), |_, _| true);
     }
+}
+
+/// The planet that stands for a set of colours: a small one on this ground, in the middle of as much sky as the picture of
+/// a house has room, and a little higher.
+fn ball(ground: Ground) -> Picture {
+    let level = find(&[], SMALLEST).expect("a planet of the map");
+    let stands = (0..level.first.tiles.len()).map(|id| stand(&level.first, id));
+    let stands = stands.map(|one| Stand {
+        side: 0,
+        unit: None,
+        kind: if one.kind == Kind::Base { Kind::Empty } else { one.kind },
+    });
+    let mut globe = Globe::at_home(ground.home(), level.first.n, stands.collect(), [Look::default(); 4]);
+    let space = Space { width: BALL, height: BALL, above: 0., below: 0., point: 1.5 };
+    let whole = globe.paint(View { lat: -14., ..View::default() }, space, 0., false, true);
+    let [width, height] = HOUSE;
+    let mut ball = Picture::new(width as usize, height as usize, whole.sky);
+    let (ball_, far) = (BALL as i32, 2);
+    for (x, y) in (0..ball_).flat_map(|y| (0..ball_).map(move |x| (x, y))) {
+        ball.set(
+            (width - ball_) / 2 + x,
+            (height - ball_) / 2 - far + y,
+            whole.at(x, y).unwrap_or(whole.sky),
+        );
+    }
+    Picture { sky: whole.sky, ..ball }
 }
 
 /// The base of a race as it looks out of its hexagon.
@@ -432,6 +544,8 @@ pub(crate) struct Store {
     /// The races that were painted.
     houses: Vec<(Race, Picture)>,
     scenery: Option<Scenery>,
+    /// What stands for a set of colours, on the ground that is chosen.
+    ball: Option<(Ground, Picture)>,
     pause: Pause,
     /// Seconds since it was opened.
     time: f64,
@@ -457,6 +571,7 @@ impl Store {
             shaken: None,
             houses: Vec::new(),
             scenery: None,
+            ball: None,
             pause: Pause::default(),
             time: 0.,
             go: None,
@@ -471,9 +586,13 @@ impl Store {
         &self.shelf().things[self.thing]
     }
 
-    fn plan(&self, zones: &Zones) -> Plan {
+    fn plan(&self, zones: &Zones, save: &Save) -> Plan {
         if self.inside {
-            Plan::things(zones, self.shelf().things.len(), self.thing)
+            let shown = self.shelf().shown(save);
+            let chosen = shown.iter().position(|i| *i == self.thing).unwrap_or(0);
+            let plan = if self.shelf().is_colours() { Plan::colours } else { Plan::things };
+            let plan = plan(zones, shown.len(), chosen);
+            Plan { comb: plan.comb.into_iter().map(|(i, at)| (shown[i], at)).collect(), ..plan }
         } else {
             let name = self.shelves.iter().map(|shelf| text::width(shelf.name(), false)).max();
             Plan::races(zones, self.shelves.len(), self.race, name.unwrap_or(0))
@@ -501,15 +620,19 @@ impl Store {
         }
     }
 
-    /// Which galaxy has to be won for what is chosen.
+    /// Which galaxy has to be won for what is chosen, or why it cannot be had.
     fn gate(&self, save: &Save) -> Option<String> {
         let things = &self.shelf().things;
+        if self.inside && things[self.thing].state(save) == State::Unfit {
+            return Some(word!("store.unfit").into());
+        }
         let is_closed = if self.inside {
             things[self.thing].state(save) == State::Closed
         } else {
             !self.shelf().is_open(save)
         };
-        let ware = if self.inside { things[self.thing].ware } else { things[0].ware };
+        let ware =
+            if self.inside { things[self.thing].ware } else { things.iter().find_map(|thing| thing.ware) };
         ware.filter(|_| is_closed).map(|ware| word!("map.win", galaxy = galaxy(ware.after)))
     }
 
@@ -519,13 +642,13 @@ impl Store {
             State::Used => word!("store.in-use").into(),
             State::Own => word!("store.yours").into(),
             State::Short(coins) => word!("store.short", coins = coins),
-            State::Open | State::Closed => String::new(),
+            State::Open | State::Closed | State::Unfit => String::new(),
         }
     }
 
     /// All that can be tapped, with its place.
     fn items(&self, zones: &Zones, save: &Save) -> Vec<(Item, Area)> {
-        let plan = self.plan(zones);
+        let plan = self.plan(zones, save);
         let comb = plan.comb.iter().map(|(i, at)| (self.comb(*i), plan.cell(*at)));
         let star = self.star(save).map(|_| (Item::Star, plan.star));
         let keys = [(Item::Back, plan.back)].into_iter().chain(star);
@@ -617,12 +740,13 @@ impl Store {
             }
             _ => return,
         };
-        let (at, count) = if self.inside {
-            (&mut self.thing, self.shelves[self.race].things.len())
+        let (at, all) = if self.inside {
+            (&mut self.thing, self.shelves[self.race].shown(&shared.save))
         } else {
-            (&mut self.race, self.shelves.len())
+            (&mut self.race, (0..self.shelves.len()).collect())
         };
-        *at = (*at as i32 + step).rem_euclid(count as i32) as usize;
+        let now = all.iter().position(|i| i == at).unwrap_or(0) as i32;
+        *at = all[(now + step).rem_euclid(all.len() as i32) as usize];
         (self.over, self.shaken) = (None, None);
         shared.output.sounds.push(Sound::Choose);
     }
@@ -639,7 +763,11 @@ impl Store {
         if self.pause.is_open() {
             return self.pause.draw(picture, shared, zones);
         }
-        let (save, plan) = (&shared.save, self.plan(zones));
+        let (save, plan) = (&shared.save, self.plan(zones, &shared.save));
+        let ground = save.home.ground;
+        if self.ball.as_ref().is_none_or(|(one, _)| *one != ground) {
+            self.ball = Some((ground, ball(ground)));
+        }
         if let Some(window) = plan.window {
             self.draw_window(picture, save, window, (!shared.still).then_some(self.time));
         } else {
@@ -649,10 +777,10 @@ impl Store {
         // The one that is chosen lies over those beside it.
         for is_chosen in [false, true] {
             for (i, at) in plan.comb.iter().filter(|(i, _)| (self.comb(*i) == self.mark()) == is_chosen) {
-                if self.inside {
-                    self.draw_thing(picture, save, *i, *at, plan.tall);
-                } else {
-                    self.draw_race(picture, save, *i, *at);
+                match self.inside {
+                    true if self.shelf().is_colours() => self.draw_colours(picture, save, *i, *at),
+                    true => self.draw_thing(picture, save, *i, *at, plan.tall),
+                    false => self.draw_race(picture, save, *i, *at),
                 }
             }
         }
@@ -693,9 +821,22 @@ impl Store {
         let is_chosen = self.race == race;
         let (is_held, aside) = self.moved(Item::Race(race));
         let (x, radius) = (x + aside, RACE + if is_chosen { MORE } else { 0 } - if is_held { 2 } else { 0 });
-        let ink = if shelf.is_open(save) {
+        let border = if is_chosen { Tone::Snow } else { Tone::Glacier };
+        let ink = if shelf.is_open(save) && shelf.is_colours() {
+            let ball = self.ball.as_ref().map(|(_, ball)| ball);
+            looks_out(picture, [x, y], radius, ball, border);
+            // One planet in three colours.
+            let third = (2 * radius + 2) / 3;
+            for (i, colours) in (0..).zip([Colours::Lava, Colours::Sand, Colours::Moss]) {
+                let part = [x - third * 3 / 2 + i * third, y - radius, third, 2 * radius];
+                picture.open(part, colours.palette(), |across, down| {
+                    within([part[0] + across - x, down - radius], radius - 1)
+                });
+            }
+            Tone::Snow
+        } else if shelf.is_open(save) {
             let house = self.houses.iter().find(|(race, _)| *race == shelf.race()).map(|(_, house)| house);
-            looks_out(picture, [x, y], radius, house, if is_chosen { Tone::Snow } else { Tone::Glacier });
+            looks_out(picture, [x, y], radius, house, border);
             Tone::Snow
         } else {
             shape::hexagon(
@@ -710,6 +851,40 @@ impl Store {
         text::centred(picture, shelf.name(), x, y + radius + 6, false, ink);
         if shelf.is_used(save) {
             picture.fill(x - 1, y - radius - 6, 3, 3, Tone::Snow);
+        }
+    }
+
+    /// A small planet in these colours, with a coin below it as long as it is not bought.
+    fn draw_colours(&self, picture: &mut Picture, save: &Save, i: usize, [x, y]: [i32; 2]) {
+        let thing = &self.shelf().things[i];
+        let (state, is_chosen) = (thing.state(save), self.thing == i);
+        let (is_held, aside) = self.moved(Item::Thing(i));
+        let (x, radius) = (x + aside, SET + if is_chosen { MORE } else { 0 } - if is_held { 2 } else { 0 });
+        if state == State::Closed {
+            let border = if is_chosen { Tone::Snow } else { Tone::Shade };
+            shape::hexagon(picture, [x, y], radius, [Tone::Night, border]);
+            return mark(picture, "guide", [x, y], Tone::Glacier);
+        }
+        let Skin::Colours(colours) = thing.skin else { return };
+        let border = if is_chosen || state == State::Used { Tone::Snow } else { Tone::Glacier };
+        let Some((_, ball)) = &self.ball else { return };
+        looks_out(picture, [x, y], radius, Some(ball), border);
+        let place = [x - radius, y - radius, 2 * radius, 2 * radius];
+        picture.open(place, colours.palette(), |across, down| {
+            within([across - radius, down - radius], radius - 1)
+        });
+        // Read on this sky in these colours.
+        let [ink, _] =
+            Picture { palette: colours.palette(), sky: ball.sky, ..Picture::new(1, 1, ball.sky) }.ink();
+        if thing.ware.is_some_and(|ware| !save.bought.contains_key(ware.name)) {
+            let at = [x, y + radius - 9];
+            for [aside, down] in [[-1, 0], [1, 0], [0, -1], [0, 1]] {
+                mark(picture, "coin-flat", [at[0] + aside, at[1] + down], Tone::Night);
+            }
+            mark(picture, "coin-flat", at, Tone::Snow);
+        }
+        if state == State::Used {
+            picture.fill(x - 1, y - radius + 4, 3, 3, ink);
         }
     }
 
@@ -737,12 +912,7 @@ impl Store {
         text::centred(picture, second.unwrap_or_default(), x, y - 4 + up, false, ink);
         if !matches!(state, State::Used | State::Own) {
             let ink = if state == State::Open { Tone::Snow } else { Tone::Glacier };
-            let (price, coin) = (thing.price().to_string(), Sheet::Signs.sprite("coin-flat"));
-            let coin = coin.expect("the file has it");
-            let wide = text::width(&price, false) + 3;
-            let (left, top) = (x - (wide + coin.width) / 2, y + 11 + more);
-            text::line(picture, &price, left, top, false, ink);
-            coin.draw(picture, left + wide, top - 1, Paint { ink: Some(ink), ..Paint::default() });
+            price(picture, thing.price(), [x, y + 11 + more], ink);
         }
     }
 
@@ -753,18 +923,26 @@ impl Store {
         plate::cut(picture, [left - 1, top - 1, wide + 2, high + 2], Tone::Night, 3);
         plate::cut(picture, [left, top, wide, high], Tone::Snow, 3);
         let low = y + height + EDGE;
-        text::line(picture, self.shelf().name(), x, low, false, Tone::Night);
+        let name = if self.shelf().is_colours() { self.chosen().skin.word() } else { self.shelf().name() };
+        text::line(picture, name, x, low, false, Tone::Night);
         let told = self.told(save);
         text::line(picture, &told, x + width - text::width(&told, false), low, false, Tone::Shade);
+        if self.shelf().is_colours() && self.chosen().state(save) == State::Open {
+            price(picture, self.chosen().price(), [x + width - 12, low], Tone::Shade);
+        }
         let skin = self.chosen().skin;
         let (mut look, mut home) = (save.look, save.home);
         match skin {
             Skin::Units(units) => look.units = units,
             Skin::Buildings(buildings) => look.buildings = buildings,
             Skin::Planet(planet) => home = planet,
+            Skin::Colours(colours) => home.colours = colours,
         }
-        let mut scenery = self.scenery.take().filter(|one| (one.look, one.home) == (look, home));
+        // Other colours change nothing that is built.
+        let mut scenery =
+            self.scenery.take().filter(|one| (one.look, one.home.ground) == (look, home.ground));
         let scenery = self.scenery.insert(scenery.take().unwrap_or_else(|| Scenery::new(look, home, false)));
+        scenery.home = home;
         scenery.draw(picture, window, skin.kind(), time);
     }
 
@@ -799,6 +977,7 @@ impl Store {
                     State::Open => price(),
                     State::Short(coins) => words::commas(&[price(), word!("store.short", coins = coins)]),
                     State::Closed => words::commas(&[&price(), word!("said.closed")]),
+                    State::Unfit => word!("store.unfit").into(),
                 };
                 words::commas(&[thing.skin.word(), &number, stands.as_str()])
             }
@@ -808,6 +987,21 @@ impl Store {
             Item::Pause => word!("said.pause").into(),
         }
     }
+}
+
+/// Whether this place, counted from the middle of a hexagon, lies in it.
+fn within([x, y]: [i32; 2], radius: i32) -> bool {
+    let [x, y] = [x, y].map(|far| (f64::from(far) + 0.5).abs());
+    x <= f64::from(radius) * 0.866 && y + x * 0.5774 <= f64::from(radius)
+}
+
+/// So many coins, around this middle and from this height on.
+fn price(picture: &mut Picture, coins: u32, [x, top]: [i32; 2], ink: Tone) {
+    let (coins, coin) = (coins.to_string(), Sheet::Signs.sprite("coin-flat").expect("the file has it"));
+    let wide = text::width(&coins, false) + 3;
+    let left = x - (wide + coin.width) / 2;
+    text::line(picture, &coins, left, top, false, ink);
+    coin.draw(picture, left + wide, top - 1, Paint { ink: Some(ink), ..Paint::default() });
 }
 
 /// A small sign with its middle there.
@@ -922,7 +1116,8 @@ fn shown(
 ) -> Box<dyn Place> {
     let race = race.unwrap_or(0);
     let mut store = Store { race, inside: thing.is_some(), thing: thing.unwrap_or(0), ..Store::of(wares) };
-    for (shelf, name) in store.shelves.iter_mut().skip(galaxies().len()).zip(INVENTED) {
+    let races = store.shelves.iter_mut().filter(|shelf| !shelf.is_colours());
+    for (shelf, name) in races.skip(galaxies().len()).zip(INVENTED) {
         shelf.galaxy = name;
     }
     with(Box::new(store), move |save| {
@@ -957,7 +1152,32 @@ fn many() -> &'static [Ware] {
     MANY.get_or_init(|| (0..12 * 7).map(ware).collect())
 }
 
+/// All wares, and those of solar systems that are not on the map yet can be had with others.
+fn full() -> &'static [Ware] {
+    static FULL: OnceLock<Vec<Ware>> = OnceLock::new();
+    let here = |ware: &Ware| galaxies().iter().position(|galaxy| galaxy.id == ware.after);
+    let ware = |(i, ware): (usize, &Ware)| {
+        let after = &galaxies()[here(ware).unwrap_or(1 + i % 5)].id;
+        Ware { name: ware.name, race: ware.race, skin: ware.skin, price: ware.price, after }
+    };
+    FULL.get_or_init(|| WARES.iter().enumerate().map(ware).collect())
+}
+
 pub(crate) const SCENES: &[Scene] = &[
+    ("store-colours", || {
+        shown(full(), planets().len(), [Some(6), Some(8)], |save| {
+            take(save, full(), &["saucer-planet", "colours-deep", "colours-rust", "colours-mint"]);
+        })
+    }),
+    ("store-colours-new", || shown(full(), 7, [Some(6), Some(1)], |_| ())),
+    ("store-colours-races", || {
+        shown(full(), 18, [Some(6), None], |save| take(save, full(), &["saucer-planet"]))
+    }),
+    ("store-colours-all", || {
+        shown(full(), planets().len(), [Some(6), Some(16)], |save| {
+            full().iter().for_each(|ware| take(save, full(), &[ware.name]));
+        })
+    }),
     ("store", || shown(&WARES, 11, [Some(2), Some(1)], |save| take(save, &WARES, &["keep-units"]))),
     ("store-first", || shown(&WARES, 0, [None; 2], |_| ())),
     ("store-races", || shown(&WARES, 11, [Some(2), None], |save| take(save, &WARES, &["keep-units"]))),
@@ -1019,7 +1239,7 @@ mod tests {
     fn reach(store: &mut Store, shared: &mut Shared, i: usize) {
         for _ in 0..40 {
             let zones = Zones::new(&shared.screen);
-            let all: Vec<usize> = store.plan(&zones).comb.iter().map(|(i, _)| *i).collect();
+            let all: Vec<usize> = store.plan(&zones, &shared.save).comb.iter().map(|(i, _)| *i).collect();
             let near = *all.iter().min_by_key(|one| one.abs_diff(i)).unwrap();
             let item = store.comb(near);
             if item != store.mark() {
@@ -1029,7 +1249,7 @@ mod tests {
                 return;
             }
         }
-        panic!("{i} is out of reach: {:?}", store.plan(&Zones::new(&shared.screen)).comb);
+        panic!("{i} is out of reach: {:?}", store.plan(&Zones::new(&shared.screen), &shared.save).comb);
     }
 
     #[test]
@@ -1040,8 +1260,13 @@ mod tests {
                 let mut shared = rich(screen);
                 for race in 0..store.shelves.len() {
                     for thing in 0..store.shelves[race].things.len() {
-                        // Each thing costs all there is anew.
+                        // Each thing costs all there is anew, and a set of colours is tried on a ground that suits it.
                         shared.save.bought.clear();
+                        if let Skin::Colours(colours) = store.shelves[race].things[thing].skin {
+                            let mut homes = Ground::ALL.iter().map(|(_, ground)| ground.home());
+                            let fits = |home: &Home| !Home { colours, ..*home }.is_refused();
+                            shared.save.home = homes.find(fits).unwrap();
+                        }
                         if keys {
                             while store.race != race {
                                 store.key(Key::Right, &mut shared);
@@ -1096,6 +1321,31 @@ mod tests {
     }
 
     #[test]
+    fn colours_mix_with_the_ground_and_those_that_do_not_suit_it_are_told() {
+        let mut shared = rich(screens().next().unwrap());
+        let mut store = Store { inside: true, ..Store::of(full()) };
+        store.race = store.shelves.len() - 1;
+        let at = |store: &Store, colours| {
+            store.shelf().things.iter().position(|thing| thing.skin == Skin::Colours(colours)).unwrap()
+        };
+        shared.save.home = Home::MOSS;
+        for (colours, gate) in [(Colours::Ember, Some("Not on this ground")), (Colours::Deep, None)] {
+            store.thing = at(&store, colours);
+            assert_eq!(store.gate(&shared.save).as_deref(), gate);
+            store.key(Key::Accept, &mut shared);
+            store.key(Key::Accept, &mut shared);
+        }
+        assert_eq!(shared.save.home, Home { colours: Colours::Deep, ..Home::MOSS });
+        assert_eq!(shared.save.bought.keys().collect::<Vec<_>>(), ["colours-deep"]);
+        // Before any solar system is won but the first two: what can be had, then the next that cannot.
+        let start = crate::map::shown(7, 0).save;
+        let states = store.shelf().shown(&start).into_iter().map(|i| store.shelf().things[i].state(&start));
+        let states: Vec<_> = states.collect();
+        assert_eq!(states.iter().filter(|state| **state == State::Closed).count(), 1, "{states:?}");
+        assert_eq!(states.last(), Some(&State::Closed));
+    }
+
+    #[test]
     fn from_the_coins_of_the_map_and_back_to_it_as_it_was() {
         let mut game = Game::new(Some(&crate::map::shown(7, 7).save.to_string()));
         game.input(Input::Still(true));
@@ -1135,7 +1385,8 @@ mod tests {
                 for race in 0..Store::of(wares).shelves.len() {
                     for inside in [false, true] {
                         let store = Store { race, inside, ..Store::of(wares) };
-                        let (items, plan) = (store.items(&zones, &shared.save), store.plan(&zones));
+                        let (items, plan) =
+                            (store.items(&zones, &shared.save), store.plan(&zones, &shared.save));
                         let lowest = zones.height - zones.bottom;
                         for (i, (item, place)) in items.iter().enumerate() {
                             let [x, y, wide, high] = *place;
@@ -1172,8 +1423,14 @@ mod tests {
                                 word!("store.in-use").into(),
                             ];
                             let told = told.iter().map(|told| text::width(told, false)).max().unwrap();
-                            let all = text::width(store.shelf().name(), false) + told;
-                            assert!(all + 8 <= width, "{} {all} of {width}, {name}", store.shelf().name());
+                            let of_colours = Colours::ALL.iter().map(|(_, colours)| super::name(*colours));
+                            let is_colours = store.shelf().is_colours();
+                            for title in
+                                [store.shelf().name()].into_iter().chain(of_colours.filter(|_| is_colours))
+                            {
+                                let all = text::width(title, false) + told;
+                                assert!(all + 8 <= width, "{title} {all} of {width}, {name}");
+                            }
                         }
                     }
                 }
