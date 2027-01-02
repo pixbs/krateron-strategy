@@ -168,11 +168,9 @@ impl Plan {
         let is_figure = !matches!(page, Page::People(_));
         // As high as the longest words need, so nothing jumps from page to page.
         let high = |wide| all().into_iter().map(|words| plate::height(words, wide)).max().unwrap_or(0);
-        let x = match page {
-            _ if upright || !is_figure => 12,
-            // Ring is narrower than the others, and a name of a galaxy is long.
-            Page::Planets => character::WIDTH - 32,
-            _ => character::WIDTH - 20,
+        let x = match is_figure && !upright {
+            true => character::WIDTH - 20,
+            false => 12,
         };
         let wide = if upright { width - 2 * x } else { left - 8 - x };
         let (first, last) = if upright { (top + 34, above - 8) } else { (12, height - 12.max(zones.bottom)) };
@@ -324,10 +322,14 @@ impl Logbook {
     }
 }
 
+/// So many of so many, without a word: beside the longest name there is no room for one.
+fn part([won, all]: [usize; 2]) -> String {
+    format!("{won}/{all}")
+}
+
 /// The name of a galaxy, how many of its planets are won, and a dot for each, apart by solar system.
 fn draw_galaxy(picture: &mut Picture, name: &str, systems: &[Vec<bool>], [left, y]: [i32; 2], room: i32) {
-    let [won, all] = count(systems);
-    let told = word!("guide.page", page = won, all = all);
+    let told = part(count(systems));
     text::line(picture, name, left, y, false, Tone::Night);
     text::line(picture, &told, left + room - text::width(&told, false), y, false, Tone::Shade);
     let (step, mut x) = (step(systems, room), left);
@@ -474,8 +476,7 @@ mod tests {
                         assert!(plan.picture[3] >= 90, "{screen:?}: {:?}", plan.picture);
                     }
                     for (galaxy, systems) in won(&crate::map::shown(planets().len(), 0).save) {
-                        let ([won, all], room) = (count(&systems), wide - 2 * FREE);
-                        let told = word!("guide.page", page = won, all = all);
+                        let (told, room) = (part(count(&systems)), wide - 2 * FREE);
                         let long = text::width(galaxy, false) + text::width(&told, false);
                         assert!(long + 8 <= room && step(&systems, room) >= 4, "{screen:?}: {galaxy}");
                     }
