@@ -640,6 +640,7 @@ who.knight: Лицар
 who.pilot: Пілот
 who.kettle: Чайник
 who.lamp: Ліхтар
+who.bellows: Міх
 
 # SCREEN READER
 said.unit: загін, ранг {rank}
