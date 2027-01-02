@@ -20,11 +20,17 @@ const git = (...words) => {
   const { ok, out, why } = call('git', words);
   return ok ? out : stop(why);
 };
+// Too many questions in this hour: a minute later there may be new ones.
+const full = (why) => /rate limit/i.test(why) && sleep(60_000, true);
 // A hiccup of the network does not end the wait.
 const gh = async (...words) => {
   for (let left = 4; ; left--) {
     const { ok, out, why } = call('gh', words);
     if (ok) return out;
+    if (await full(why)) {
+      left++;
+      continue;
+    }
     if (!left) stop(why);
     await sleep(5000);
   }
@@ -62,7 +68,7 @@ for (let tag = '', missed = 0; ; await sleep(15_000)) {
     state = JSON.parse(body);
     missed = 0;
     if (state.status === 'completed') break;
-  } else if (!/^HTTP\S* 304/.test(head) && ++missed > 8) stop(why);
+  } else if (!/^HTTP\S* 304/.test(head) && !(await full(why)) && ++missed > 8) stop(why);
 }
 
 // The summary cannot be asked for, but the log has the same text between the same marks.
