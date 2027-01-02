@@ -1,7 +1,6 @@
 //! A match on the screen. Each part of it has its own file.
 
 pub(crate) mod ending;
-pub(crate) mod cover;
 mod figure;
 pub(crate) mod hand;
 pub(crate) mod hud;
@@ -86,8 +85,6 @@ pub(crate) struct Play {
     ear: Ear,
     /// Somebody has won.
     ending: Option<Ending>,
-    /// The planet is hidden: the device goes to another person.
-    cover: Option<cover::Cover>,
     /// The planet with a thing on it that is not bought yet.
     ghost: Option<(Purchase, Picture)>,
     /// The match or the hand changed since the planet was told.
@@ -159,7 +156,6 @@ impl Play {
             aimed: false,
             ear: Ear::default(),
             ending: None,
-            cover: None,
             ghost: None,
             changed: true,
             moved: false,
@@ -209,7 +205,9 @@ impl Play {
     fn again(&mut self, shared: &Shared) {
         let Some(game) = &shared.save.playing else { return };
         if let Some(level) = find(&shared.levels, game.level()) {
-            self.stage = Some(Stage::of(&played(level, game.is_hard()).first, game.scenery()));
+            let first = &played(level, game.is_hard()).first;
+            let first = if shared.chairs.is_some() { game.state() } else { first };
+            self.stage = Some(Stage::of(first, game.scenery()));
         }
         if shared.chairs.is_none() {
             self.teach = Teach::of(shared);
@@ -225,14 +223,17 @@ impl Play {
 
     /// The next person has the device: the planet opens at the base of their side.
     fn sit(&mut self, shared: &mut Shared) {
-        self.cover = None;
         let Some(game) = &mut shared.save.playing else { return };
         game.sit();
         self.stage = Some(Stage::of(game.state(), game.scenery()));
+        // The goal stands there in everybody's first turn.
+        let goal = if game.state().turn == 0 { line::goal(game).text } else { String::new() };
+        let words = Words::new(format!("{}'s turn", line::side(PLAYER).text), goal);
         (self.ending, self.watch) = (None, None);
-        (self.tapped, self.aimed) = (false, false);
+        (self.tapped, self.aimed) = (false, true);
         self.fled.clear();
         self.stop();
+        self.line.goal(words);
         shared.output.sounds.push(Sound::Turn);
         shared.stale = true;
     }
@@ -978,10 +979,6 @@ impl Play {
 impl Place for Play {
     fn input(&mut self, shared: &mut Shared, input: Input) {
         if shared.save.playing.as_ref().and_then(Match::waits).is_some() && self.begin.is_none() {
-            let held = self.cover.as_mut().is_some_and(|cover| cover.taken(input));
-            if held {
-                self.sit(shared);
-            }
             return;
         }
         self.ready(shared);
@@ -1148,10 +1145,8 @@ impl Place for Play {
 
     fn frame(&mut self, shared: &mut Shared, seconds: f64, picture: &mut Picture) -> Frame {
         self.ready(shared);
-        if let Some((side, look)) = shared.save.playing.as_ref().and_then(Match::waits) {
-            let zones = Zones::new(&shared.screen);
-            self.cover.get_or_insert_with(|| cover::Cover::new(side, look)).draw(picture, &zones, seconds);
-            return Frame { fresh: true, next: Some(0.05), go: None };
+        if self.moving.is_none() && shared.save.playing.as_ref().and_then(Match::waits).is_some() {
+            self.sit(shared);
         }
         let frame = self.goes_on(shared, seconds, picture);
         if frame.fresh {

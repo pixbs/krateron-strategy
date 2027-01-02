@@ -84,10 +84,29 @@ impl Chairs {
         self.all.iter().filter_map(rival).collect()
     }
 
-    fn scenery(&self) -> Scenery {
+    pub fn looks(&self) -> Looks {
         let mut looks = Looks::default();
         self.all.iter().for_each(|chair| looks[chair.side as usize] = chair.look);
-        Scenery { looks, home: self.home }
+        looks
+    }
+
+    fn scenery(&self) -> Scenery {
+        Scenery { looks: self.looks(), home: self.home }
+    }
+
+    /// Each place keeps its colour, however many play: the sides of a level become those of the table.
+    pub fn seat(&self, state: &mut State) {
+        let from = state.sides.clone();
+        let to: Vec<Side> = self.all.iter().map(|chair| chair.side).collect();
+        let seat = |side: &mut Side| {
+            if let Some(to) = from.iter().position(|one| one == side).and_then(|at| to.get(at)) {
+                *side = *to;
+            }
+        };
+        for tile in &mut state.tiles {
+            tile.side.iter_mut().chain(tile.unit.as_mut().map(|unit| &mut unit.side)).for_each(seat);
+        }
+        state.sides.iter_mut().for_each(seat);
     }
 
     fn people(&self) -> Vec<Side> {
@@ -303,6 +322,7 @@ impl Match {
         if let Some(chairs) = &terms.chairs {
             (rivals, people, terms.scenery) = (chairs.rivals(), chairs.people(), chairs.scenery());
             people.retain(|_| chairs.people().len() > 1);
+            chairs.seat(&mut state);
             state.goal = Goal::Land { percent: chairs.land, turns: 3 };
         }
         if terms.easier {
@@ -551,10 +571,9 @@ impl Match {
         self.passed.contains(&command)
     }
 
-    /// The person who is to take the device, and what their side looks like.
-    pub(crate) fn waits(&self) -> Option<(Side, Look)> {
-        let side = self.waits?;
-        Some((side, self.terms.scenery.looks[called(side) as usize]))
+    /// The side whose person plays next, until they do.
+    pub(crate) fn waits(&self) -> Option<Side> {
+        self.waits
     }
 
     /// That person has it: their side is the one that is played.
