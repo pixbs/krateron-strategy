@@ -9,7 +9,7 @@ say begin hood worried
 say loss other calm
 
 level 125
-coins 2
+coins 1
 par 8
 say start other calm
 say start ring thinking
@@ -30,7 +30,7 @@ planet 5
 allow unit
 skills red rank2 panels drill
 skills blue drill harvest
-learnt red rank2
+learnt red rank2 panels
 learnt blue drill harvest
 spread 20
 goal land 60 turns 3
@@ -60,7 +60,7 @@ hard par 10
 
 level 126
 after 125
-coins 2
+coins 1
 par 7
 say start other calm
 say start ring calm
@@ -106,7 +106,7 @@ hard par 9
 
 level 127
 after 125
-coins 2
+coins 1
 par 7
 say start other calm
 say start ring calm

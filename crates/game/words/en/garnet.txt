@@ -2,7 +2,7 @@
 # same voice, calm and dry, and each has said it first. What repeats in English word for word repeats in every language.
 galaxy.garnet: Garnet
 # Ring to the player. The other leader and the count: the end of Tuff. "He": that leader.
-galaxy.garnet.begin.1.ring: Half of our people once followed another leader. Then he asked me for work. I said: count the spires. Let us see how far he is.
+galaxy.garnet.begin.1.ring: Half of our people once followed another leader. That leader asked me for work. I said: count the spires. Let us see how far he is.
 # `other` is the other Ring, and "him" its leader. Nearly word for word what Ring said at the very first, planet.31.start.1:
 # take the same words.
 galaxy.garnet.begin.2.other: Good, you are awake. I am Ring. I help him lead our people. We count spires.
