@@ -1423,6 +1423,21 @@ nnnnnn.n.nn
 .......n.nn
 ...........
 
+떠 11 13
+...........
+nnnnnnnn.nn
+nn.nn....nn
+nn.nn....nn
+nn.nn....nn
+nn.nn.nnnnn
+nn.nn....nn
+nn.nn....nn
+nn.nn....nn
+nn.nn....nn
+nnnnnnnn.nn
+.........nn
+...........
+
 떨 11 13
 ...........
 nnnnnnn..nn

@@ -12,6 +12,11 @@ planet.51.claim.1.officer: 請在等候線後方排隊。請退到線後！
 planet.51.win.1.officer: 您不能就這樣走進來。
 planet.51.win.2.ring: 我們已經走進來了。
 planet.51.win.3.officer: 那麼，請到櫃檯辦理。哪個櫃檯都可以。
+planet.51.again.1.officer: 歡迎再次蒞臨。請出示通行證。「已經走進來了」不能當作通行證。
+planet.51.hardstart.1.officer: 歡迎再次蒞臨。自您上次抵達後，等候線有了規定，並增派兩名警衛。
+planet.51.hardstart.2.ring: 請問是什麼規定？
+planet.51.hardstart.3.officer: 請在等候線後方排隊。規定一直都是這樣，現在有書面公告了。
+planet.51.visit.1.officer: 您的抵達已歸檔。|類別：未依規定等候。
 
 planet.36: 1號櫃檯
 planet.36.card: 要去1號櫃檯蓋一個章。|一位辦事員，兩張桌子。
@@ -23,6 +28,11 @@ planet.36.win.1.ticket: 您的章蓋好了。請不要告訴2號櫃檯。
 planet.36.win.2.hood: 我拿了一支筆。
 planet.36.win.3.ring: 放回去。
 planet.36.win.4.hood: 兩支都要喔？
+planet.36.again.1.ticket: 這裡是1號櫃檯。您的章限用一次。這次是第二次來訪。
+planet.36.hardstart.1.ticket: 這裡是1號櫃檯。您上次來過之後，少了兩支筆。現在每張桌子有兩位辦事員。
+planet.36.hardstart.2.ticket: 一位負責蓋章，一位負責顧筆。
+planet.36.hardstart.3.hood: 那兩支筆真的很好寫嘛。
+planet.36.visit.1.ticket: 1號櫃檯短少兩支筆。|遺失申報表，請用筆填寫。
 
 planet.37: 2號櫃檯
 planet.37.card: 還要去2號櫃檯蓋一個章。|你得排兩次隊。
@@ -33,6 +43,11 @@ planet.37.start.4.ring: 我們有兩座基地，礦石就有兩份。兩塊地�
 planet.37.win.1.ticket: 您把整個櫃檯都拿下了。這種情況沒有表格可以填。
 planet.37.win.2.hood: 那就做一張嘛。
 planet.37.win.3.ticket: 一張新表格。這一天，我等了好多年。
+planet.37.again.1.ticket: 這裡是2號櫃檯。又是您。這次是1號櫃檯請您過來的嗎？
+planet.37.hardstart.1.ticket: 這裡是2號櫃檯。現在要拿下櫃檯，須填寫新表格。表格請在本櫃領取。
+planet.37.hardstart.2.hood: 所以我們要拿下櫃檯，才能領到拿下櫃檯的表格喔。
+planet.37.hardstart.3.ticket: 沒錯。製作表格的幾位辦事員都升職了。他們現在學會「2級小隊」了。
+planet.37.visit.1.ticket: 新表格：櫃檯遭拿下。|目前使用一次。謝謝您。
 
 planet.35: 最後一道門
 planet.35.card: 門後是別的星球。|一支3級小隊擋在路上。
@@ -47,3 +62,7 @@ planet.35.win.3.hood: 小環，深呼吸。
 planet.35.win.4.ring: 我不呼吸。
 planet.35.win.5.officer: 正確的表格，請到1號櫃檯領取。
 planet.35.win.6.ring: 門開了。快帶我們過去，免得又多出一張表格。
+planet.35.again.1.officer: 又是最後一道門。您現在是9215號。請耐心等候叫號。
+planet.35.hardstart.1.officer: 關門沒有表格可以填。所以由兩位3級辦事員站在門口。這樣幾乎算關了。
+planet.35.hardstart.2.ring: 兩支3級小隊，他的礦石也變多了。每支每回合一樣吃2點能量和1塊礦石。
+planet.35.visit.1.officer: 大門一直開著。|關門沒有表格可以填。

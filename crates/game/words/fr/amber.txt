@@ -13,6 +13,11 @@ planet.51.claim.1.officer: Veuillez attendre derrière la ligne. Derrière la li
 planet.51.win.1.officer: On n’entre pas ici comme ça.
 planet.51.win.2.ring: Apparemment, si.
 planet.51.win.3.officer: Alors veuillez vous présenter à un guichet. N’importe lequel.
+planet.51.again.1.officer: Vous revoilà à la station. Votre laissez-passer, je vous prie. Entrer comme ça, ce n’en était pas un.
+planet.51.hardstart.1.officer: Vous revoilà. Depuis votre arrivée, la ligne a un règlement. Et deux gardes de plus.
+planet.51.hardstart.2.ring: Et que dit ce règlement ?
+planet.51.hardstart.3.officer: Veuillez attendre derrière la ligne. Cela a toujours été le règlement. À présent, c’est écrit.
+planet.51.visit.1.officer: Votre arrivée est enregistrée.|Rubrique : n’a pas attendu.
 
 planet.36: Le guichet 1
 planet.36.card: Un tampon du guichet 1.|Un seul agent, deux guichets.
@@ -24,6 +29,11 @@ planet.36.win.1.ticket: Voici votre tampon. N’en dites rien au guichet 2, je v
 planet.36.win.2.hood: J’ai pris un stylo.
 planet.36.win.3.ring: Repose-le.
 planet.36.win.4.hood: Les deux ?
+planet.36.again.1.ticket: Ici le guichet 1. Votre tampon est valable pour une visite. Ceci est une deuxième visite.
+planet.36.hardstart.1.ticket: Ici le guichet 1. Depuis votre visite, il manque deux stylos. Chaque guichet a désormais deux agents.
+planet.36.hardstart.2.ticket: L’un tamponne. L’autre surveille le stylo.
+planet.36.hardstart.3.hood: C’était un très bon stylo.
+planet.36.visit.1.ticket: Il manque deux stylos ici.|La déclaration exige un stylo.
 
 planet.37: Le guichet 2
 planet.37.card: Un tampon du guichet 2.|Tu fais la queue deux fois.
@@ -34,6 +44,11 @@ planet.37.start.4.ring: Deux bases donnent deux fois plus de minerai. Ne relie p
 planet.37.win.1.ticket: Vous avez pris le guichet tout entier. Il n’y a pas de formulaire pour ça.
 planet.37.win.2.hood: Alors fais-en un.
 planet.37.win.3.ticket: Un nouveau formulaire. J’attends ce jour depuis des années.
+planet.37.again.1.ticket: Ici le guichet 2. Encore vous. C’est le guichet 1 qui vous envoie, cette fois ?
+planet.37.hardstart.1.ticket: Ici le guichet 2. Pour prendre un guichet, il faut désormais le nouveau formulaire. Il se retire à ce guichet.
+planet.37.hardstart.2.hood: Donc on prend le guichet pour avoir le formulaire pour prendre le guichet.
+planet.37.hardstart.3.ticket: C’est exact. Les agents qui l’ont rédigé ont été promus. Ils ont maintenant le Rang 2.
+planet.37.visit.1.ticket: Formulaire Prise de guichet :|déjà utilisé une fois. Merci.
 
 planet.35: La dernière porte
 planet.35.card: La porte vers d’autres planètes.|Un rang 3 barre le passage.
@@ -48,3 +63,7 @@ planet.35.win.3.hood: Anneau, respire.
 planet.35.win.4.ring: Je ne respire pas.
 planet.35.win.5.officer: Le bon se retire au guichet 1.
 planet.35.win.6.ring: La porte est ouverte. Fais-nous passer, avant qu’il y ait un autre formulaire.
+planet.35.again.1.officer: Encore la dernière porte. Vous avez maintenant le numéro 9 215. Veuillez attendre votre tour.
+planet.35.hardstart.1.officer: Il n’y a pas de formulaire pour fermer une porte. Deux agents de rang 3 se tiennent donc au milieu. C’est presque fermé.
+planet.35.hardstart.2.ring: Deux rangs 3, et il a davantage de minerai pour les nourrir. Chacun mange toujours 2 d’énergie et 1 de minerai par tour.
+planet.35.visit.1.officer: La porte reste ouverte.|Aucun formulaire pour fermer.

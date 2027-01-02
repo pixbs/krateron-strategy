@@ -13,6 +13,10 @@ planet.47.win.1.hood: Du bist gut. Du bist eingestellt.
 planet.47.win.2.hood: Diebe haben meine Basis gestohlen. Meine schöne Basis. Seitdem schlafe ich nicht mehr.
 planet.47.win.3.ring: Wann war das?
 planet.47.win.4.hood: Heute Morgen.
+planet.47.again.1.hood: Pst. Du schon wieder. Nicht winken. Wir kennen uns nicht.
+planet.47.hardstart.1.hood: Pst. Meine Truppe will noch einen Kampf. Seit dem ersten hat sie jeden Tag geübt.
+planet.47.hardstart.2.hood: Eine Einheit hat es auf Rang 2 geschafft. Ich bin so stolz. Ich meine: Vorsicht.
+planet.47.visit.1.hood: Die Truppe fragt, wer das war.|Ich sage: mein Schützling.
 
 planet.34: Der Ausguck
 planet.34.card: Wer die Mitte hat, sieht jeden|Weg. Noch hat sie Blau.
@@ -22,6 +26,11 @@ planet.34.start.3.ring: Alle Wege treffen sich in der Mitte. Rang 2 vertreibt do
 planet.34.claim.1.hood: Du machst das nicht zum ersten Mal, wie ich sehe.
 planet.34.win.1.ring: Gut gemacht. Auf dieser Seite ist der Weg zu seiner Basis frei.
 planet.34.win.2.hood: Erinnere mich daran, dich nie zu bestehlen.
+planet.34.again.1.hood: Jetzt machst du das wirklich nicht zum ersten Mal. Ich weiß es. Ich habe zugesehen.
+planet.34.hardstart.1.hood: Die Diebe sind wieder auf dem Ausguck. Und sie wissen, wie du ihn genommen hast.
+planet.34.hardstart.2.hood: Kann sein, dass ich davon erzählt habe. Ein paarmal. Laut. Es ist eine gute Geschichte.
+planet.34.hardstart.3.ring: Diesmal steht in der Mitte ein Rang 2. Rang 2 nimmt keinen Rang 2. Nimm das Land, das ihn satt macht.
+planet.34.visit.1.hood: Hier oben sieht mich niemand.|Ich habe zur Probe gewinkt.
 
 planet.48: Der stille Planet
 planet.48.card: Hier zählt Energie: 13 pro Zug,|bevor Blau das Land hat.
@@ -33,6 +42,10 @@ planet.48.claim.1.hood: Nicht so laut. Das ist der stille Planet.
 planet.48.win.1.hood: Hör mal. Alles wieder still.
 planet.48.win.2.hood: Ich hatte vergessen, wie langweilig das ist.
 planet.48.win.3.ring: Du bist seiner Basis einen Schritt näher.
+planet.48.again.1.hood: Da bist du ja wieder. Gut. Die Stille wurde langsam laut.
+planet.48.hardstart.1.hood: Hier ist es so still, dass man die Felsnadeln wachsen hört. Sie wachsen jetzt doppelt so schnell.
+planet.48.hardstart.2.hood: Und die Diebe sind zurück, mit mehr Erz. Sie wollen hier nur ihre Ruhe, sagen sie. Es ist aber meine Ruhe.
+planet.48.visit.1.hood: Alles still. Ich denke nach.|Bisher: nichts. Aber leise.
 
 planet.49: Die gestohlene Basis
 planet.49.card: Hol seine Basis zurück. Ein Turm|bewacht sie, aber nicht die Tür.
@@ -50,3 +63,8 @@ planet.49.win.7.hood: Und du warst so gut darin. Nimmst du mich mit?
 planet.49.win.8.ring: Das entscheide nicht ich. Du führst uns.
 planet.49.win.9.hood: Du sagst nichts.
 planet.49.win.10.hood: Also kein Nein. Ich hole meinen Umhang.
+planet.49.again.1.hood: Besuch! Derselbe wie letztes Mal. Das zählt trotzdem. Bitte pass auf die Tür auf.
+planet.49.hardstart.1.hood: Gute Nachricht. Meine Basis ist wieder gestohlen. Ich habe meine Truppe darum gebeten, und sie hat gern geholfen.
+planet.49.hardstart.2.ring: Du hast sie gebeten, deine Basis zu stehlen.
+planet.49.hardstart.3.hood: Eine gestohlene Basis bekommt Besuch. Aber die Truppe hat es ernst genommen. Sie hat Rang 3 gelernt.
+planet.49.visit.1.hood: Auch heute nicht gestohlen.|Ich ließ die Tür auf. Nichts.

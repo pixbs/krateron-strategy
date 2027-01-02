@@ -13,6 +13,10 @@ planet.40.start.2.ring: Un bastion garde sa case et celles d’à côté. Cherch
 planet.40.claim.1.commander: Magnifique. Notez ça, soldat.
 planet.40.win.1.commander: La première page est pleine. Pourriez-vous recommencer, mais plus lentement ?
 planet.40.win.2.ring: Non.
+planet.40.again.1.commander: Encore ? Magnifique. Plus lentement cette fois, je vous prie. Celui qui prend des notes a une nouvelle page.
+planet.40.hardstart.1.commander: Vous revoilà. Comme la dernière fois, je vous prie. Celui qui prend des notes s’est entraîné. Il écrit deux fois plus vite.
+planet.40.hardstart.2.ring: Ils n’ont pas travaillé que l’écriture. Le Commandant est plus rusé et peut apprendre le Rang 2. Mais son minerai est parti en carnets.
+planet.40.visit.1.commander: Le soir, on relit la page un.|Passage préféré : la brèche.
 
 planet.44: La porte de derrière
 planet.44.card: Des murs gardent la grande entrée.|Personne ne garde la petite.
@@ -23,6 +27,11 @@ planet.44.falls.1.commander: On a le droit ?
 planet.44.win.1.commander: Cent ans de murs. Et tous devant.
 planet.44.win.2.ring: Maintenant, vous savez où mettre le prochain.
 planet.44.win.3.commander: Du travail pour cent ans de plus. Merci.
+planet.44.again.1.commander: Encore la porte de derrière. Je me suis renseigné entre-temps. On a le droit. Quel dommage.
+planet.44.hardstart.1.commander: Oh non, pas la porte de derrière. Le nouveau mur ne fait qu’une pierre de haut. Il nous faut encore quatre-vingt-dix-neuf ans.
+planet.44.hardstart.2.commander: En attendant, nos meilleurs soldats bouchent la porte eux-mêmes. Ils ont le Rang 2. Ne poussez pas, je vous prie.
+planet.44.hardstart.3.ring: Un mur qui marche, et qui connaît le Rang 2. Et il y a moins de minerai ici, pour eux comme pour nous.
+planet.44.visit.1.commander: Le mur de derrière avance.|Une pierre. Rien ne presse.
 
 planet.41: Le cœur
 planet.41.card: Les hauts bastions ont faim.|Panneaux et terrain les nourrissent.
@@ -37,3 +46,8 @@ planet.41.win.4.ring: Une seule question. Posez-la à la personne qui a pris vos
 planet.41.win.5.commander: Quel mur avez-vous préféré ?
 planet.41.win.6.hood: Jamais un mot. C’est normal.
 planet.41.win.7.commander: Sans voix. Notez ça.
+planet.41.again.1.commander: Le cœur, encore une fois. Vous avez bien dormi ? Moi, non. J’attendais ce jour avec trop d’impatience.
+planet.41.hardstart.1.commander: Vous revoilà. Il reste quatre-vingt-neuf pages de questions. Ou préférez-vous attaquer encore une fois ?
+planet.41.hardstart.2.hood: Pas un mot. Ça veut dire : attaquer.
+planet.41.hardstart.3.commander: Splendide. Nous avons le Rang 2, maintenant. J’ai donc laissé du minerai à votre porte. Je tiens à ce que ce soit équitable.
+planet.41.visit.1.commander: Votre réponse est encadrée.|C’est une page très propre.
