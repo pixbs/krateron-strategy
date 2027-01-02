@@ -1303,6 +1303,21 @@ nnn.nn...nn
 .....nnnnnn
 ...........
 
+周 11 13
+...........
+.nnnnnnnnnn
+.nn...n...n
+.nnnnnnnnnn
+.nn...n...n
+.nnnnnnnnnn
+.nn.......n
+.nn.nnnnn.n
+.nn.n...n.n
+.n..nnnnn.n
+.n........n
+n.......nnn
+...........
+
 和 11 13
 ...........
 ....nn.....
@@ -1483,6 +1498,21 @@ n.........n
 nnnnnnnnnnn
 ...........
 
+圍 11 13
+...........
+nnnnnnnnnnn
+n....n....n
+n..nnnnn..n
+n...n..n..n
+n.nnnnnnn.n
+n..n...n..n
+n.nnnnnnn.n
+n..n..n...n
+n..nnnnnn.n
+n.....n...n
+nnnnnnnnnnn
+...........
+
 園 11 13
 ...........
 nnnnnnnnnnn
@@ -1586,6 +1616,21 @@ nnnnnnnnnnn
 n.nnnnnnn.n
 .....nn....
 .nnnnnnnnn.
+...........
+
+堅 11 13
+...........
+nnnnn.nnnnn
+n.n......nn
+nnnnn..n.nn
+n...n..n.n.
+nnnnn...n..
+n.n....nn..
+nnnnnnn..nn
+.....n.....
+..nnnnnnn..
+.....n.....
+nnnnnnnnnnn
 ...........
 
 塊 11 13
@@ -5006,6 +5051,21 @@ nnnnnnnnnnn
 .nnnnnnnnn.
 .n.......n.
 .nnnnnnnnn.
+...........
+
+記 11 13
+...........
+n...nnnnnnn
+.n.......nn
+nnn......nn
+.........nn
+nnn......nn
+....nnnnnnn
+nnn.nn.....
+....nn.....
+nnn.nn...nn
+n.n.nn...nn
+nnn..nnnnnn
 ...........
 
 訪 11 13
