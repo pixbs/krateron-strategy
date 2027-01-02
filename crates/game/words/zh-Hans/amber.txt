@@ -12,6 +12,11 @@ planet.51.claim.1.officer: 请在一米线外等候。线外！
 planet.51.win.1.officer: 您不能就这么走进来。
 planet.51.win.2.ring: 我们已经走进来了。
 planet.51.win.3.officer: 那么，请到窗口办理。哪个窗口都行。
+planet.51.again.1.officer: 欢迎再次光临。请出示通行证。“已经走进来了”不算通行证。
+planet.51.hardstart.1.officer: 欢迎再次光临。自您上次抵达后，一米线有了规定，另增两名警卫。
+planet.51.hardstart.2.ring: 请问是什么规定？
+planet.51.hardstart.3.officer: 请在一米线外等候。规定一直是这条，现在有了书面版。
+planet.51.visit.1.officer: 您的抵达已登记归档。|类别：未按规定等候。
 
 planet.36: 1号窗口
 planet.36.card: 得去1号窗口盖个章。|一个办事员，两张桌子。
@@ -23,6 +28,11 @@ planet.36.win.1.ticket: 您的章盖好了。请不要告诉2号窗口。
 planet.36.win.2.hood: 我拿了支笔。
 planet.36.win.3.ring: 放回去。
 planet.36.win.4.hood: 两支都放？
+planet.36.again.1.ticket: 这里是1号窗口。您的章仅限一次来访使用。这是第二次。
+planet.36.hardstart.1.ticket: 这里是1号窗口。您上次来过后，少了两支笔。现在每张桌子配两名办事员。
+planet.36.hardstart.2.ticket: 一名负责盖章，一名负责看笔。
+planet.36.hardstart.3.hood: 那两支笔是真好用啊。
+planet.36.visit.1.ticket: 1号窗口缺两支笔。|报失表格，请用笔填写。
 
 planet.37: 2号窗口
 planet.37.card: 还得去2号窗口盖个章。|你得排两次队。
@@ -33,6 +43,11 @@ planet.37.start.4.ring: 我们有两座基地，矿石就有两份。两块地�
 planet.37.win.1.ticket: 您把整个窗口都拿下了。这种情况，没有对应的表格。
 planet.37.win.2.hood: 那就做一张呗。
 planet.37.win.3.ticket: 一张新表格。我等这一天，等了很多年。
+planet.37.again.1.ticket: 这里是2号窗口。又是您。这次是1号窗口让您来的吗？
+planet.37.hardstart.1.ticket: 这里是2号窗口。拿下窗口，现在须填写新表格。表格请在本窗口领取。
+planet.37.hardstart.2.hood: 就是说，要拿下窗口，得先领表格；要领表格，得先拿下窗口。
+planet.37.hardstart.3.ticket: 正确。制表的几位办事员都升职了。他们现在学会了“2级小队”。
+planet.37.visit.1.ticket: 新表格：窗口被拿下。|目前用过一次。谢谢您。
 
 planet.35: 最后一道门
 planet.35.card: 门后是别的星球。|一支3级小队拦在路上。
@@ -47,3 +62,7 @@ planet.35.win.3.hood: 小环，深呼吸。
 planet.35.win.4.ring: 我不呼吸。
 planet.35.win.5.officer: 正确的表格，请到1号窗口领取。
 planet.35.win.6.ring: 门开了。快带我们过去，免得又冒出一张表。
+planet.35.again.1.officer: 又是最后一道门。您现在是9215号。请等候叫号。
+planet.35.hardstart.1.officer: 关门没有对应的表格。所以派了两名3级办事员站在门里。约等于关上了。
+planet.35.hardstart.2.ring: 两支3级小队，他的矿石也更多了。每支每回合照样吃2点能量和1块矿石。
+planet.35.visit.1.officer: 大门一直开着。|没有关门用的表格。

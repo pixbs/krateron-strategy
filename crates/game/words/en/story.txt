@@ -1,4 +1,4 @@
-# The story in English: the names of galaxies and planets, the cards and all that is said.
+# The story in English: the names of solar systems and planets, the cards and all that is said.
 # The form of a line: docs/words.md. Who the figures are and how each of them talks: docs/story.md.
 #
 #   galaxy.tuff                  the name of a galaxy, one word
@@ -20,6 +20,9 @@
 #   warn     a rival has almost enough land        holds   he has enough, right before `count`
 #   count    he wins in so many turns              hold    you have enough and must hold it
 #   poor     much energy, little ore               win     you won, for the first time
+#   again    before a match on a planet that was won, in place of `start`: who lives there sees you come back
+#   hardstart  before the second visit, which is harder, in place of `start`: why there is trouble again
+#   visit    on the map once the planet is won, in place of its card: what has happened since, by who lives there
 #   loss     you lost, on any planet of the galaxy
 #            the rival says it, polite and pleased, to the player who just lost
 

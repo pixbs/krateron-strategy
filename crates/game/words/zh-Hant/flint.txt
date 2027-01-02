@@ -13,6 +13,11 @@ planet.52.start.6.ring: 她的地細細長長，繞了你一圈。從中間切�
 planet.52.win.1.lady: 它還在。
 planet.52.win.2.hood: 還長大了呢。
 planet.52.win.3.lady: 我們會寫信給您。用很漂亮的字。
+planet.52.again.1.lady: 不好意思。又是那個。我好不容易才看不見它。
+planet.52.hardstart.1.lady: 我們寫了信給您，親手寫的。沒有回音，一個字都沒有。
+planet.52.hardstart.2.ring: 這很正常。收您信的那位，從來沒說過一個字。
+planet.52.hardstart.3.lady: 那我們就說得更清楚一點。為了這個，我們學會了「2級小隊」。
+planet.52.visit.1.lady: 您還在。我們一直|看著別的地方。很累的。
 
 planet.42: 花園
 planet.42.card bought=1: 你的基地遮住了她的花園。|她從兩邊來。
@@ -27,6 +32,11 @@ planet.42.win.1.lady: 您從我的花園走過去了。
 planet.42.win.2.hood: 我有走步道喔。
 planet.42.win.3.lady: 那裡沒有步道。
 planet.42.win.4.hood: 現在有了。
+planet.42.again.1.lady: 您又來我的花園了。現在是下午四點。當然是四點。
+planet.42.hardstart.1.lady: 自從有了您那條步道，長椅該放在哪一側，黃方和綠方又談不攏了。
+planet.42.hardstart.2.lady: 為了爭這個，兩邊都學會了「2級小隊」，礦石全花光了。這次也請別看。
+planet.42.hardstart.3.ring: 他們有2級小隊，沒有礦石。這次我們要佔住更多的土地。
+planet.42.visit.1.lady: 我的花園裡有了一條步道。|我們把它修直了。
 
 planet.43: 露台
 planet.43.card: 她就喜歡這裡一片空曠。|現在，空曠裡多了個你。
@@ -38,6 +48,11 @@ planet.43.win.1.lady bought=1: 在夕陽下，您的基地幾乎……
 planet.43.win.1.lady: 在夕陽下，您的石柱幾乎……
 planet.43.win.2.ring: 幾乎什麼？
 planet.43.win.3.lady: 沒什麼。請回吧。
+planet.43.again.1.lady: 又是您。前陣子從這裡看出去，什麼都沒有。真好。
+planet.43.hardstart.1.lady: 有人說，我每到傍晚就坐在這裡，往您那邊看。沒有這回事。
+planet.43.hardstart.2.lady: 為了證明清白，黃方和綠方各派一支2級小隊。到了傍晚，您就搬走了。
+planet.43.hardstart.3.ring: 他們一開始各有一支2級小隊，我們一支都沒有。這次要佔住一半的土地。
+planet.43.visit.1.lady: 椅子現在朝著您那邊。|是風吹的。
 
 planet.45: 最美的風景
 planet.45.card: 這裡的風景最美。拿下它，|她就得跟你談。
@@ -55,3 +70,8 @@ planet.45.win.5.lady: 您看。您的石柱不再擋住風景了。它就是風�
 planet.45.win.6.hood: 那我站哪裡？
 planet.45.win.7.lady bought=1: 基地後面。
 planet.45.win.7.lady: 石柱後面。
+planet.45.again.1.lady: 您來了。麻煩往左一點。上次您站得剛剛好。
+planet.45.hardstart.1.lady: 我請了一位客人來看風景。是藍方。藍方覺得，您站得太左邊了。
+planet.45.hardstart.2.lady: 黃方和綠方各有各的看法。現在三方把您往三個方向挪。實在太不整齊了。
+planet.45.hardstart.3.ring: 第三個對手就在中間。這次要佔住更多的土地，還要守住3回合。
+planet.45.visit.1.lady: 現在有客人來，我都請他們看您。|請不要動。

@@ -10,7 +10,7 @@
 #   harvest bongkar: stone, not crops      again: ulangi (the planet), jalan lagi (the skill)
 #   eat, feed: makan, memberi makan (units), memasok (drills): the pictures of the game stay
 #
-# Names: Cincin, Tudung, Mesin, Petugas, Nyonya, Komandan, Sirene, Ksatria, Pilot. The galaxies are the rocks: id-story.txt.
+# Names: Cincin, Tudung, Mesin, Petugas, Nyonya, Komandan, Sirene, Ksatria, Pilot. The solar systems are the rocks: id-story.txt.
 #
 # The player is "kamu". Officers, the lady and the commander say "Anda", and are called so.
 # Ring and Hood say "kita" with the player, "kami" to anybody else.
@@ -64,7 +64,7 @@ key.guide: Panduan
 key.title: Krateron
 key.play: Main
 key.free: Bebas
-key.galaxies: Galaksi
+key.galaxy: Galaksi
 key.page-before: Sebelumnya
 key.next-page: Lanjut
 key.find: Cari
@@ -244,6 +244,9 @@ guarded.tower: Ada menara di sebelahnya.
 guarded.high-tower: Ada menara tinggi di sebelahnya.
 guarded.needs: Butuh unit pangkat {rank}.
 guarded.never: Tak ada yang bisa masuk selama ia punya energi.
+fog.name: Kabut
+fog.text: Kamu belum pernah ke sini. Unit tak bisa masuk selama ada kabut.
+fog.before: Ini yang terakhir kamu lihat. Unit tak bisa masuk sebelum kamu lihat lagi.
 guarded.nobody: Tutup
 missed.name: Bukan di situ
 missed.text: Tak ada yang dibeli.
@@ -273,6 +276,7 @@ stuck.open: Tarik mundur satu unit, lalu permainan berlanjut.
 rival.lost-base: {side} kehilangan markas
 rival.lost-base-text ore=0: Mereka mendirikan yang baru.
 rival.lost-base-text: Bagus: sebagian bijihnya jadi milikmu. Mereka mendirikan yang baru.
+rival.lost-base-fog: Kalau ada yang baru, letaknya di dalam kabut.
 rival.cut: {side} terbelah
 rival.cut-energy: Mereka dapat tambahan 1 bijih. Bagus kalau unit mereka kelaparan di sana.
 rival.cut-ore: Buruk bagimu: markas barunya memberi mereka tambahan 1 bijih.
@@ -436,8 +440,8 @@ advice.ore: Bijihmu cuma menumpuk di gudang. Pakailah.
 advice.faster: Mereka lebih cepat. Lihat seluruh planet dan ambil sisi yang kosong dulu.
 
 # THE MAP
-map.galaxies: Galaksi
-map.tap-galaxy: {won} dari {all} planet milikmu. Ketuk satu galaksi.
+map.tap-system: {won} dari {all} planet milikmu. Ketuk satu tata surya.
+map.swipe: {won} dari {all} planet milikmu. Geser ke galaksi lain.
 map.tap-planet: {won} dari {all} planet milikmu. Ketuk salah satu.
 map.closed: Terkunci
 map.win-first: Menangkan {planets} dulu.
@@ -447,6 +451,11 @@ map.win: {galaxy} dulu
 map.win-of: Raih {needs}/{all}
 map.you-have: Punyamu
 map.you-get: Hadiah
+cloud.home: Kampung kita
+cloud.lost: Barang hilang
+cloud.swapped: Tukar rumah
+cloud.far: Antah berantah
+cloud.sky: Langit lepas
 
 # THE WEEKLY PLANET
 week.name: Planet pekan ini
@@ -455,9 +464,9 @@ week.ready: Percobaan hari ini siap
 week.is-open: Belum selesai
 week.best: Skor terbaikmu pekan ini: {score}
 week.last: Skor terbaikmu pekan lalu: {score}
-week.new: Planet yang sama untuk semua
+week.new: Planet pengembara, sama untuk semua
 week.a-day: Coba sekali sehari. Skor terbaik yang dihitung.
-week.ends: Berakhir {days} hari lagi.
+week.ends: Pergi dalam {days} hari.
 week.next: Bisa coba lagi dalam {hours} jam.
 week.open ago=0: Percobaan hari ini belum selesai.
 week.open ago=1: Percobaan kemarin belum selesai.
@@ -551,6 +560,8 @@ who.pilot: Pilot
 who.kettle: Ceret
 who.lamp: Lentera
 who.bellows: Ububan
+who.level: Waterpas
+who.needle: Jarum
 
 # SCREEN READER
 said.unit: unit, pangkat {rank}

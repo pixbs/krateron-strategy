@@ -17,6 +17,17 @@ planet.52.start.6.ring: Her land lies around you in one long line. Cut it, and e
 planet.52.win.1.lady: It is still there.
 planet.52.win.2.hood: It has even grown.
 planet.52.win.3.lady: You will hear from us. In beautiful handwriting.
+# None of the lines below names the columns: they hold for bought buildings too.
+# Her first words here were: "Excuse me. What is that?" "That": the player's base. She had got used to it.
+planet.52.again.1.lady: Excuse me. It is that again. One had just stopped seeing it.
+# The letter she promised after the first win, "in beautiful handwriting". The player never says a word.
+planet.52.hardstart.1.lady: We wrote to you. By hand. No answer came. Not a word.
+# Ring to the Lady, formal. "The one you wrote to": the player.
+planet.52.hardstart.2.ring: That is normal. The one you wrote to has never said a word.
+# Polite on top, sharp below.
+planet.52.hardstart.3.lady: Then we will be clearer. We have learnt Rank 2 for it.
+# "We": she and her people. To look away all day is hard work.
+planet.52.visit.1.lady: You are still there. We look|the other way. It is tiring.
 
 planet.42: The garden
 planet.42.card bought=1: Your base shades her garden.|She comes from two sides.
@@ -32,6 +43,17 @@ planet.42.win.1.lady: You walked through my garden.
 planet.42.win.2.hood: I stayed on the path.
 planet.42.win.3.lady: There is no path.
 planet.42.win.4.hood: There is now.
+# Her complaint at the first visit: the shadow on her garden, "every day from four o'clock".
+planet.42.again.1.lady: You are back in my garden. It is four o'clock. Of course it is.
+# Hood walked through her garden and left a path. Yellow and Green are both hers, fought over where a bench should
+# stand, and she is ashamed of it.
+planet.42.hardstart.1.lady: Since your path, Yellow and Green cannot agree on which side of it the bench belongs.
+# "Look away": what she asked at the first visit.
+planet.42.hardstart.2.lady: Both have learnt Rank 2 for the argument. It cost them all their ore. Please look away again.
+# The goal stands on the plate: no number here.
+planet.42.hardstart.3.ring: They have Rank 2 and no ore. And we need more of the land this time.
+# Plants would spoil the lines of her garden, she said. A crooked path does too.
+planet.42.visit.1.lady: There is a path in my garden.|We have made it straight.
 
 planet.43: The terrace
 # {bought}, where a language names the columns.
@@ -47,6 +69,16 @@ planet.43.win.1.lady: In the evening light, your columns are almost...
 planet.43.win.2.ring: Almost what?
 # "Nothing": I said nothing. She takes it back. {bought}, as above.
 planet.43.win.3.lady: Nothing. Go away.
+# From her terrace one could see nothing at all, "it was perfect", until the player came.
+planet.43.again.1.lady: You again. For a short while one saw nothing from here. It was lovely.
+# After the first win she almost said that the player's buildings are beautiful in the evening light. "One": she.
+planet.43.hardstart.1.lady: Somebody says that one sits here in the evening and looks your way. It is not true.
+planet.43.hardstart.2.lady: To prove it, Yellow and Green each send a rank 2. You will be gone by the evening.
+# The player had a unit of rank 2 here the first time, and has none now.
+planet.43.hardstart.3.ring: They each start with a rank 2. We start without one. And we need half of the land this time.
+# Ring's advice was to turn the chairs around, away from the player. Now they face the player: she likes to look,
+# and blames the wind.
+planet.43.visit.1.lady: The chairs face your way now.|That was the wind.
 
 planet.45: The best view
 planet.45.card: The best view of all. Take it,|and she has to talk to you.
@@ -67,3 +99,13 @@ planet.45.win.5.lady: Look. Your column is not in the view any more. It is the v
 planet.45.win.6.hood: And where do I stand?
 planet.45.win.7.lady bought=1: Behind the base.
 planet.45.win.7.lady: Behind the column.
+# At the end of the first visit she let the player stay: "But a little to the left. More. Stop."
+planet.45.again.1.lady: There you are. A little to the left, please. You had it right last time.
+# "Blue": a third side of her people, new here.
+planet.45.hardstart.1.lady: One showed the view to a guest. Blue. Blue finds that you stand too far to the left.
+# Yellow and Green do not agree with Blue, nor with each other: three of hers push the player about, each another
+# way. What hurts her is the disorder.
+planet.45.hardstart.2.lady: Yellow and Green find otherwise. Now all three are moving you. It is most untidy.
+planet.45.hardstart.3.ring: A third rival sits in the middle. We need more land this time, and have to hold it for 3 turns.
+# Her last word at the first visit: the player's base is not in the view any more, it is the view.
+planet.45.visit.1.lady: One shows you to visitors now.|Please do not move.

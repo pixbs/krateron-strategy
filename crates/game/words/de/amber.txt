@@ -13,6 +13,11 @@ planet.51.claim.1.officer: Bitte warten Sie hinter der Linie. Hinter der Linie!
 planet.51.win.1.officer: Sie können hier nicht einfach herein~spazieren.
 planet.51.win.2.ring: Das haben wir gerade getan.
 planet.51.win.3.officer: Dann gehen Sie bitte an einen Schalter. An irgendeinen.
+planet.51.again.1.officer: Willkommen zurück auf der Station. Ihren Passierschein, bitte. Das Herein~spazieren vom letzten Mal war keiner.
+planet.51.hardstart.1.officer: Willkommen zurück. Seit Ihrer Ankunft gibt es für die Linie eine Vorschrift. Und zwei Wachen mehr.
+planet.51.hardstart.2.ring: Wie lautet die Vorschrift?
+planet.51.hardstart.3.officer: Bitte warten Sie hinter der Linie. Das war schon immer Vorschrift. Jetzt gibt es sie auch schriftlich.
+planet.51.visit.1.officer: Ihre Ankunft ist aktenkundig.|Unter: hat nicht gewartet.
 
 planet.36: Schalter 1
 planet.36.card: Ein Stempel von Schalter 1.|Ein Beamter an zwei Schaltern.
@@ -24,6 +29,11 @@ planet.36.win.1.ticket: Hier ist Ihr Stempel. Bitte sagen Sie Schalter 2 nichts 
 planet.36.win.2.hood: Ich habe einen Stift mitgenommen.
 planet.36.win.3.ring: Leg ihn zurück.
 planet.36.win.4.hood: Beide Stifte?
+planet.36.again.1.ticket: Hier ist Schalter 1. Ihr Stempel gilt für einen Besuch. Das hier ist ein zweiter Besuch.
+planet.36.hardstart.1.ticket: Hier ist Schalter 1. Seit Ihrem Besuch fehlen zwei Stifte. An jedem Schalter sitzen jetzt zwei Beamte.
+planet.36.hardstart.2.ticket: Einer stempelt. Einer bewacht den Stift.
+planet.36.hardstart.3.hood: Es war ein sehr guter Stift.
+planet.36.visit.1.ticket: An Schalter 1 fehlen 2 Stifte.|Zum Melden braucht man einen.
 
 planet.37: Schalter 2
 planet.37.card: Ein Stempel von Schalter 2.|Du stehst zweimal an.
@@ -34,6 +44,11 @@ planet.37.start.4.ring: Zwei Basen geben doppelt so viel Erz. Verbinde unser Lan
 planet.37.win.1.ticket: Sie haben den ganzen Schalter mitgenommen. Dafür gibt es kein Formular.
 planet.37.win.2.hood: Dann mach eins.
 planet.37.win.3.ticket: Ein neues Formular. Darauf warte ich seit Jahren.
+planet.37.again.1.ticket: Hier ist Schalter 2. Sie schon wieder. Hat Schalter 1 Sie diesmal geschickt?
+planet.37.hardstart.1.ticket: Hier ist Schalter 2. Wer einen Schalter mitnehmen will, braucht jetzt das neue Formular. Sie bekommen es an diesem Schalter.
+planet.37.hardstart.2.hood: Wir nehmen also den Schalter mit, um das Formular zu bekommen, mit dem man den Schalter mitnehmen darf.
+planet.37.hardstart.3.ticket: Richtig. Die Beamten, die es verfasst haben, wurden befördert. Sie haben jetzt Rang 2.
+planet.37.visit.1.ticket: Formular Schaltermitnahme:|bisher einmal benutzt. Danke.
 
 planet.35: Das letzte Tor
 planet.35.card: Das Tor zu den nächsten Planeten.|Ein Rang 3 steht im Weg.
@@ -48,3 +63,7 @@ planet.35.win.3.hood: Ring. Tief durchatmen.
 planet.35.win.4.ring: Ich atme nicht.
 planet.35.win.5.officer: Das richtige bekommen Sie an Schalter 1.
 planet.35.win.6.ring: Das Tor ist offen. Führ uns hindurch, bevor es noch ein Formular gibt.
+planet.35.again.1.officer: Wieder das letzte Tor. Sie haben jetzt die Nummer 9.215. Bitte warten Sie, bis Ihre Nummer aufgerufen wird.
+planet.35.hardstart.1.officer: Für das Schließen eines Tores gibt es kein Formular. Also stehen zwei Beamte von Rang 3 darin. Das ist fast geschlossen.
+planet.35.hardstart.2.ring: Zweimal Rang 3, und er hat mehr Erz, um sie satt zu machen. Jeder frisst noch immer 2 Energie und 1 Erz pro Zug.
+planet.35.visit.1.officer: Das Tor bleibt offen.|Es gibt kein Schließformular.

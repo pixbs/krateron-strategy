@@ -45,7 +45,7 @@ function helm(s,x,y,z,open){const X=abs(x);
   if(!open)add(s,hose(x,y,z,[[-.52,-.72,.70],[-.74,-1.02,.74],[-.82,-1.45,.66],[-.66,-2.0,.62]],.10,7),7)}
 const TOOLS={sm,el,cap,box,cylX,cylY,rot,add,hose,suit,helm},DESIGN={};export const VIEW={};for(const[k,v]of Object.entries({...ROBOTS(TOOLS),...STORY(TOOLS),...Object.fromEntries(Object.entries(FIGURES).map(([n,own])=>[n,own.solid(TOOLS)]))}))DESIGN[k]=v.f,VIEW[k]=v;
 const norm=a=>{const l=hypot(...a);return a.map(v=>v/l)},dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
-const RAMP={16:[[9,7]],12:[[.20,0],[.60,2],[.78,4],[9,7]],13:[[.30,0],[.86,2],[9,7]],14:[[9,7]],15:[[.14,0],[.36,2],[.52,4],[9,7]],9:[[.17,0],[.50,2],[.62,4],[9,7]],1:[[.17,2],[.27,4],[9,7]],3:[[.36,0],[.985,2],[9,7]],4:[[.18,0],[.72,2],[9,4]],5:[[.045,0],[.36,2],[.43,4],[9,7]],6:[[.40,0],[.74,2],[9,7]],7:[[.62,0],[9,2]],8:[[9,7]],10:[[9,0]]};
+const RAMP={17:[[.34,2],[.93,4],[9,7]],16:[[9,7]],12:[[.20,0],[.60,2],[.78,4],[9,7]],13:[[.30,0],[.86,2],[9,7]],14:[[9,7]],15:[[.14,0],[.36,2],[.52,4],[9,7]],9:[[.17,0],[.50,2],[.62,4],[9,7]],1:[[.17,2],[.27,4],[9,7]],3:[[.36,0],[.985,2],[9,7]],4:[[.18,0],[.72,2],[9,4]],5:[[.045,0],[.36,2],[.43,4],[9,7]],6:[[.40,0],[.74,2],[9,7]],7:[[.62,0],[9,2]],8:[[9,7]],10:[[9,0]]};
 const brush=(o,mat,dep,dx=0,warp=null)=>{const put=(t,x,y)=>{x=round(x+dx);y=round(y);if(x>=0&&y>=0&&x<W&&y<H){o[y*W+x]=t;mat[y*W+x]=3}};
   let put2=put;
   // a soft curve through points; "!" after a point keeps it sharp
@@ -70,7 +70,7 @@ export function render(name,opt={}){const st=opt.st;const at={...VIEW[name],...o
     return{p,m,t,n,l:(dif*sh*.92+.08+max(0,n[1])*.08)*(.45+.55*ao)+max(0,dot(n,RIM))*.22*ao}};
   const N=W*H,out=new Uint8Array(N).fill(255),dep=new Float32Array(N).fill(99),mat=new Uint8Array(N);
   for(let y=0;y<H;y++)for(let x=0;x<W;x++){const c=shoot((x+.5-CX)/K,(CY-y-.5)/K);if(!c)continue;const i=y*W+x;dep[i]=c.t;mat[i]=c.m;
-    if(c.m===2&&vw.f){out[i]=(vw.glint?vw.glint(c.p):0)?2:0;if(opt.turn&&(vw.w3||(p=>w3(name,p)))(c.p))out[i]=7;continue}
+    if(c.m===2&&vw.f){out[i]=(vw.glint?vw.glint(c.p,st):0)?2:0;if(opt.turn&&(vw.w3||(p=>w3(name,p)))(c.p))out[i]=7;continue}
     if(c.m===14&&opt.turn&&vw.w3?.(c.p)){out[i]=0;continue}
     if(c.m===2){ // glass: night, a blue sweep, and the wave
       const th=atan2(c.p[0],c.p[2]+.1),q=name==='pilot'?.17:name==='hood'?.10:.06,dy=abs(c.p[1]-q)*K,e=max(0,1-abs(th-.12)/1.05),a=(name==='pilot'?9.5:5.2)*Math.pow(e,.8)*abs(sin(x*.9+1.3)*sin(x*.31+.4))*1.25+.55;

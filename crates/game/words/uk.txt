@@ -17,7 +17,7 @@
 #   again        ще раз (the planet), ще хід (the skill)
 #   eat, feed    їсть, годує (units), живить (drills): the pictures of the game stay
 #
-# Names: Кільце, Каптур, Машина, Чиновник, Пані, Комендант. The galaxies are the rocks: uk-story.txt.
+# Names: Кільце, Каптур, Машина, Чиновник, Пані, Комендант. The solar systems are the rocks: uk-story.txt.
 #
 # The player is ти and has no gender: no verb in the past, no `сам`. The sides are teams: Сині, Жовті, Зелені.
 # The apostrophe is ’, quotes are « ». Between "рангом" and its number stands a blank that never breaks.
@@ -66,7 +66,7 @@ key.guide: Довідка
 key.title: Krateron
 key.play: Грати
 key.free: Вільна гра
-key.galaxies: Галактики
+key.galaxy: Галактика
 key.page-before: Раніше
 key.next-page: Далі
 key.find: Знайти
@@ -245,6 +245,9 @@ guarded.tower: Поруч стоїть вежа.
 guarded.high-tower: Поруч стоїть висока вежа.
 guarded.needs: Потрібен загін рангу {rank}.
 guarded.never: Поки є енергія, ніхто не зайде.
+fog.name: Туман
+fog.text: Твоїх тут ще не було. Загін не зайде, поки туман не розвіється.
+fog.before: Це останнє, що було видно. Загін не зайде, поки знову не побачиш це місце.
 guarded.nobody: Ніхто
 missed.name: Не туди
 missed.text: Нічого не куплено.
@@ -287,6 +290,7 @@ stuck.open: Відведи загін назад, і гра триватиме.
 rival.lost-base: {side} втратили базу
 rival.lost-base-text ore=0: Вони заснували нову базу.
 rival.lost-base-text: Чудово: частина їхньої руди твоя. Вони заснували нову базу.
+rival.lost-base-fog: Якщо вони заснували нову, то вона в тумані.
 rival.cut: {side} розрізані надвоє
 rival.cut-energy: Їм це дає ще 1 руду. Зате їхнім загонам там може забракнути енергії.
 rival.cut-ore: Кепсько: нова база дає їм ще 1 руду.
@@ -540,8 +544,8 @@ advice.ore: Твоя руда лежала без діла. Витрачай ї�
 advice.faster: Вони були швидші. Оглянь усю планету й почни з порожнього боку.
 
 # THE MAP
-map.galaxies: Галактики
-map.tap-galaxy: Твої планети: {won} з {all}. Торкнись галактики.
+map.tap-system: Твої планети: {won} з {all}. Торкнись сонячної системи.
+map.swipe: Твої планети: {won} з {all}. Гортай до інших галактик.
 map.tap-planet: Твої планети: {won} з {all}. Торкнись планети.
 map.closed: Закрито
 map.win-first: Спершу здобудь: {planets}.
@@ -551,6 +555,11 @@ map.win: Здобудь: {galaxy}
 map.win-of: Здобудь {needs} з {all}
 map.you-have: Маєш
 map.you-get: Приз
+cloud.home: Домівка
+cloud.lost: Загублені речі
+cloud.swapped: Обмін домами
+cloud.far: На відшибі
+cloud.sky: Безкрає небо
 
 # THE WEEKLY PLANET
 week.name: Планета тижня
@@ -561,11 +570,11 @@ week.ready: Сьогоднішня спроба чекає
 week.is-open: Спроба ще триває
 week.best: Твій рекорд цього тижня: {score}
 week.last: Твій рекорд минулого тижня: {score}
-week.new: Одна планета для всіх
+week.new: Мандрівна планета, одна на всіх
 week.a-day: Одна спроба на день. Зараховується найкраща.
-week.ends days=one: Кінець через {days} день.
-week.ends days=few: Кінець через {days} дні.
-week.ends: Кінець через {days} днів.
+week.ends days=one: Зникне через {days} день.
+week.ends days=few: Зникне через {days} дні.
+week.ends: Зникне через {days} днів.
 week.next hours=one: Наступна спроба через {hours} годину.
 week.next hours=few: Наступна спроба через {hours} години.
 week.next: Наступна спроба через {hours} годин.
@@ -669,6 +678,8 @@ who.pilot: Пілот
 who.kettle: Чайник
 who.lamp: Ліхтар
 who.bellows: Міх
+who.level: Ватерпас
+who.needle: Голка
 
 # SCREEN READER
 said.unit: загін, ранг {rank}

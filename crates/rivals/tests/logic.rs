@@ -147,7 +147,10 @@ fn a_rival_in_fog_does_the_same_whatever_it_cannot_see() {
                 *tile = Tile { land, side: unit.map(|_| foe), cover: Cover::Empty, base_born: None, unit };
             }
             other.stores.retain(|at, _| other.tiles[*at].cover == Cover::Base);
-            other.learnt[foe as usize] = Skill::ALL.to_vec();
+            let knows = known(&state, side);
+            if knows.tiles.iter().all(|tile| tile.side != Some(foe)) {
+                other.learnt[foe as usize] = Skill::ALL.to_vec();
+            }
             let think = |state: &State| {
                 let mut mind = Mind::new(state, Rival { side, hostility: 50, logic }, 7);
                 std::iter::repeat_with(|| mind.choose(state)).take(4).collect::<Vec<_>>()
