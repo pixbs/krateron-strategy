@@ -375,6 +375,11 @@ impl Stage {
         self.control.moves()
     }
 
+    /// A finger turns it just now.
+    pub fn is_dragged(&self) -> bool {
+        self.control.dragged()
+    }
+
     /// The planet is in the hand of the player: it goes nowhere by itself.
     fn taken(&mut self) {
         self.untouched = false;

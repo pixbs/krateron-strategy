@@ -219,6 +219,7 @@ A new thing shows itself at work until the player has done it once: a small scen
 - One at a time, in the order below. One that cannot be done in the next turn makes room for one that can.
 - The key that leads there is white, step by step: `Build`, then `Panels`. Win and End turn go first. `Build` is there for a lesson also while a base can buy.
 - Something is chosen, a tap has an answer, or the match can be won: that goes first, then the lesson is back.
+- In a low window the plate lies over the lower part of the planet. Who turns the planet wants to see it: every plate that nobody asked for goes, and is back with the next tap or turn.
 - A save from before the lessons knows what its won planets give or teach.
 - On the planets of the map and in free play. Less motion: the scene stands at its last moment.
 
