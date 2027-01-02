@@ -66,6 +66,7 @@ planet.67.win.5.hood: In my print shop. On the wall. It is very exact.
 # The line is gone, and now he sees lines where there are none.
 planet.67.again.1.hood: Is the line back? No. I see lines everywhere now.
 planet.67.hardstart.1.hood: They drew the line again. And now somebody stands on it, so that it stays.
+# "Rank 2 first": first a unit of rank 2 of your own, rank 1 takes none of them.
 planet.67.hardstart.2.ring: A unit on every second building. Rank 2 first, then the line.
 # "A start": a beginning. They walk, and that is how one draws a map.
 planet.67.visit.1.hood: No line any more. They walk|in circles now. It is a start.
@@ -88,7 +89,7 @@ planet.68.midway.3.hood: It is not empty. It is exact. I drew it here, at this w
 planet.68.midway.4.ring: You drew the fog. And what is this box under the window?
 # "The till": the box for the money of a shop. "Where safe is", "put it somewhere": the words of A fair price.
 planet.68.midway.5.hood: The till. So that is where safe is. 8 ore. I knew I had put it somewhere.
-# The land the player took is lit red. To Hood.
+# To the player. The land the player took is lit red. "His": Hood's.
 planet.68.win.1.ring: Look at the planet. One red line through the fog, from the landing to his door.
 # To the player.
 planet.68.win.2.hood: That is a map. You drew a map. On my planet.

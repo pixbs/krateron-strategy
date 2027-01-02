@@ -1,0 +1,69 @@
+# Pyrite in Polish. What a line means: en/pyrite.txt.
+galaxy.pyrite: Piryt
+galaxy.pyrite.loss.1.hood: Za tę walkę też chcą zwrotu rudy.
+
+planet.66: Uczciwa cena
+planet.66.card: Bagno, jezioro, przesmyk.|Klienci chcą zwrotu rudy.
+planet.66.start.1.hood: Drobna sprawa, i tak po drodze. Mieszkają tu moi klienci. Nie odwracaj się. Już mnie widzieli.
+planet.66.start.2.ring: Klienci? Co im sprzedałeś?
+planet.66.start.3.hood: Mapę do mojej bazy. Nikt mnie nie odwiedza. Więc postanowiłem wskazać drogę.
+planet.66.start.4.ring: Ta mapa jest pusta, Kapturze. Oni chcą zwrotu rudy.
+planet.66.start.5.hood: Jest pusta, żeby każdy narysował ją po swojemu. A ruda jest schowana. W bezpiecznym miejscu.
+planet.66.start.6.ring: Więc odbiorą ją sobie sami: każdy nasz świder i każde pole paneli, które wezmą, to dla nich 2 rudy.
+planet.66.midway.1.hood: O, następni klienci. To łódź z południa. Sporo tych map sprzedałem.
+planet.66.midway.2.ring: Ile?
+planet.66.midway.3.hood: Czterysta. To ciągle ta sama mapa. Oszczędziłem sobie mnóstwo rysowania.
+planet.66.win.1.hood: Uspokoili się. Obiecałem im drugą mapę. Będzie na niej więcej miejsca do rysowania.
+planet.66.win.2.ring: Oddasz im rudę.
+planet.66.win.3.hood: Jak tylko się dowiem, gdzie jest to bezpieczne miejsce. Ale patrz, co zostawili. Świdry, panele. Nikt tego nie chce.
+planet.66.win.4.hood: Nazywam to Odzysk. 2 rudy od sztuki. Weź to sobie. Dla mnie tylko drobna prowizja.
+planet.66.win.5.ring: Żadnej prowizji. Odzysk jest twój: 2 rudy za każdy świder, każdą wieżę i każde pole paneli, które weźmiesz.
+planet.66.again.1.hood: Znowu oni. Powiedz im, że to nie ja. Mało to kapturów na świecie?
+planet.66.hardstart.1.hood: Szukali na mapie drobnego druku. Nie ma go tam. Teraz są podwójnie źli.
+planet.66.hardstart.2.ring: Tym razem wcześnie przypłynie jeszcze jedna łódź. I odłożyli na tę walkę trochę rudy.
+planet.66.visit.1.hood: Moi najlepsi klienci.|Drugą mapę też kupili.
+
+planet.67: Prosta linia
+planet.67.card: Bagno, jezioro, przesmyk.|Ktoś narysował prostą linię.
+planet.67.start.1.hood: Nowa planeta. Zupełnie inna. Patrz, tutaj jezioro jest po lewej.
+planet.67.start.2.ring: Jest taka sama jak poprzednia. Bagno, jezioro, przesmyk. Przy tym słońcu wszystkie planety są takie.
+planet.67.start.3.hood: Dlatego na wszystkie wystarczy jedna mapa. Nie lubię marnotrawstwa.
+planet.67.start.4.hood: Ci klienci narysowali na swojej mapie prostą linię i ją zbudowali. Każą sobie płacić za przejście, i to do mojej bazy.
+planet.67.start.5.ring: Sześć budynków w rzędzie przez bagno, świdry i panele. Linia wchodzi prosto w jezioro.
+planet.67.start.6.ring: Masz już Odzysk: każdy wzięty budynek to 2 rudy. Rozbierz tę linię. Sama na siebie zarobi.
+planet.67.midway.1.ring: Tu linia urywa się przy wodzie. Na drugim brzegu biegnie dalej.
+planet.67.midway.2.hood: Czekają, aż jezioro wyschnie. Patrz, zostawili utarg za przejście. 4 rudy.
+planet.67.win.1.hood: Linii już nie ma. Teraz nikt nie pomyśli, że moja baza leży w jeziorze.
+planet.67.win.2.ring: Sami narysowali tę linię i przeszli ją do końca. Byli z niej dumni.
+planet.67.win.3.hood: To była dobra linia. Bardzo prosta. Ja bym takiej nie narysował.
+planet.67.win.4.ring: Ty w ogóle nic nie narysowałeś, Kapturze. Gdzie jest mapa, z której robiono te kopie?
+planet.67.win.5.hood: W mojej drukarni. Na ścianie. Jest bardzo dokładna.
+planet.67.again.1.hood: Czy linia wróciła? Nie. Już wszędzie widzę linie.
+planet.67.hardstart.1.hood: Narysowali linię od nowa. A teraz ktoś na niej stoi, żeby nie uciekła.
+planet.67.hardstart.2.ring: Na co drugim budynku stoi oddział. Najpierw awansuj swój do rangi 2, potem zajmij się linią.
+planet.67.visit.1.hood: Linii już nie ma. Teraz chodzą|w kółko. Na początek nieźle.
+
+planet.68: Drukarnia
+planet.68.card: Bagno, jezioro, przesmyk.|We mgle. Drogę już znasz.
+planet.68.start.1.hood: Moja baza jest teraz tutaj. Przeprowadziłem się. W piwnicy jest drukarnia, a na ścianie wisi tam pierwsza mapa.
+planet.68.start.2.ring: Chcę zobaczyć tę mapę. Ale nic nie widzę. Mgła jest od ziemi aż po niebo.
+planet.68.start.3.hood: Tu zawsze tak jest. Moi dawni podwładni drukują prosto we mgle. Pomyślą, że przyszliśmy z reklamacją.
+planet.68.start.4.ring: To samo bagno, to samo jezioro, ten sam przesmyk. Dwa razy zajęliśmy już tę ziemię. Znasz drogę i bez mapy.
+planet.68.start.5.hood: Ani słowa. Czyli tak.
+planet.68.midway.1.hood: Moja drukarnia. A tam, na ścianie: pierwsza mapa. Z niej są wszystkie kopie.
+planet.68.midway.2.ring: Ona też jest pusta.
+planet.68.midway.3.hood: Nie jest pusta. Jest dokładna. Rysowałem ją tutaj, przy tym oknie. Właśnie to widziałem.
+planet.68.midway.4.ring: Narysowałeś mgłę. A co to za skrzynka pod oknem?
+planet.68.midway.5.hood: Kasa. Czyli to tu jest to bezpieczne miejsce. 8 rudy. Wiedziałem, że gdzieś ją schowałem.
+planet.68.win.1.ring: Spójrz na planetę. Jedna czerwona linia przez mgłę, od brzegu aż po drzwi drukarni.
+planet.68.win.2.hood: Przecież to mapa. Twoja mapa. Na mojej planecie.
+planet.68.win.3.ring: Ty sprzedawałeś papier. A drogę narysował ten, kto za ciebie walczy.
+planet.68.win.4.hood: Czyli teraz do mnie trafią. Wszyscy. Czterystu. A ja mam jedno krzesło.
+planet.68.win.5.ring: A ich ruda się znalazła. Oddaj im ją.
+planet.68.win.6.hood: Całą?
+planet.68.win.7.ring: Całą.
+planet.68.win.8.hood: W takim razie zwiedzanie jest za darmo. Krzesło kosztuje 1 rudę.
+planet.68.again.1.hood: Znasz drogę. Ja idę za tobą. Jak zawsze.
+planet.68.hardstart.1.hood: Moi przestawili maszyny drukarskie. Mówią, że tam jest lepsze światło. Tam jest mgła.
+planet.68.hardstart.2.ring: Ziemię znasz. Ale gdzie oni teraz siedzą, tego nie wie nikt.
+planet.68.visit.1.hood: Codziennie goście. Krzesło|zajęte. Ja stoję.

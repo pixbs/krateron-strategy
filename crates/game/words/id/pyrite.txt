@@ -1,0 +1,69 @@
+# Pyrite in Indonesian. What a line means: en/pyrite.txt.
+galaxy.pyrite: Pirit
+galaxy.pyrite.loss.1.hood: Untuk pertarungan ini pun mereka minta bijihnya kembali.
+
+planet.66: Harga pantas
+planet.66.card: Rawa, danau, jalur sempit.|Pembeli mau bijihnya kembali.
+planet.66.start.1.hood: Ada urusan kecil, kebetulan searah. Beberapa pelangganku tinggal di sini. Jangan menoleh. Mereka sudah melihatku.
+planet.66.start.2.ring: Pelanggan? Kamu jual apa ke mereka?
+planet.66.start.3.hood: Peta ke markasku. Tak ada yang mampir. Jadi kubuat supaya gampang dicari.
+planet.66.start.4.ring: Peta ini kosong, Tudung. Mereka minta bijihnya kembali.
+planet.66.start.5.hood: Memang kosong, supaya bisa digambar sendiri. Dan bijihnya sudah kusimpan. Di tempat aman.
+planet.66.start.6.ring: Jadi mereka ambil sendiri: dari tiap bor dan tiap petak panel kita yang direbut, mereka dapat 2 bijih.
+planet.66.midway.1.hood: Mereka tambah banyak. Itu perahu dari selatan. Petaku memang laku keras.
+planet.66.midway.2.ring: Laku berapa?
+planet.66.midway.3.hood: Empat ratus. Petanya sama semua. Jadi menggambarnya tak makan waktu.
+planet.66.win.1.hood: Mereka sudah tenang. Kujanjikan peta kedua. Tempat menggambarnya lebih luas.
+planet.66.win.2.ring: Bijih mereka harus kamu kembalikan.
+planet.66.win.3.hood: Begitu aku ingat di mana tempat aman itu. Tapi lihat yang mereka tinggalkan. Bor, panel. Tak ada yang mau.
+planet.66.win.4.hood: Kunamai ini Jarahan. Satunya 2 bijih. Buat kamu saja. Aku cuma minta bagian sedikit.
+planet.66.win.5.ring: Dia tak dapat bagian. Jarahan ini milikmu: 2 bijih untuk tiap bor, petak panel atau menara yang kamu rebut.
+planet.66.again.1.hood: Mereka lagi. Bilang saja aku bukan yang itu. Yang pakai tudung kan banyak.
+planet.66.hardstart.1.hood: Mereka mencari tulisan kecil di petanya. Ternyata tak ada. Sekarang marahnya dua kali lipat.
+planet.66.hardstart.2.ring: Perahu kedua merapat lebih awal. Dan mereka sudah menabung bijih untuk ini.
+planet.66.visit.1.hood: Pelanggan terbaikku. Peta|kedua pun mereka beli.
+
+planet.67: Garis lurus
+planet.67.card: Rawa, danau, jalur sempit.|Mereka menarik garis lurus.
+planet.67.start.1.hood: Planet baru. Benar-benar berbeda. Lihat, di sini danaunya di kiri.
+planet.67.start.2.ring: Persis sama dengan yang tadi. Rawa, danau, jalur sempit. Semua planet di tata surya ini begitu.
+planet.67.start.3.hood: Makanya satu peta cukup untuk semuanya. Aku ini hemat.
+planet.67.start.4.hood: Pembeli di sini menarik garis lurus di petanya, lalu membangunnya. Yang lewat harus bayar tol, katanya ini jalan ke markasku.
+planet.67.start.5.ring: Enam bangunan berderet melintasi rawa, bor dan panel. Garisnya lurus masuk ke danau.
+planet.67.start.6.ring: Kamu sudah punya Jarahan: tiap bangunan yang kamu rebut memberi 2 bijih. Rebut garis itu, petak demi petak. Pasti balik modal.
+planet.67.midway.1.ring: Di sini garisnya berhenti di tepi air. Lanjutannya ada di seberang.
+planet.67.midway.2.hood: Mereka menunggu danaunya kering. Lihat, kotak tolnya ditinggal. 4 bijih.
+planet.67.win.1.hood: Garisnya hilang. Sekarang tak ada lagi yang mengira markasku di dalam danau.
+planet.67.win.2.ring: Garis itu mereka tarik sendiri, lalu mereka ikuti sampai ujung. Mereka bangga sekali.
+planet.67.win.3.hood: Garisnya bagus. Lurus sekali. Aku tak akan bisa menggambarnya.
+planet.67.win.4.ring: Kamu memang tak menggambar apa-apa, Tudung. Semua peta ini disalin dari mana?
+planet.67.win.5.hood: Dari peta pertama. Ada di dinding percetakanku. Persis seperti aslinya.
+planet.67.again.1.hood: Garisnya muncul lagi? Tidak. Sekarang di mana-mana aku melihat garis.
+planet.67.hardstart.1.hood: Garisnya mereka tarik lagi. Kali ini ada yang berdiri di atasnya, supaya tak terhapus.
+planet.67.hardstart.2.ring: Di tiap dua bangunan ada satu unit yang berjaga. Naikkan dulu satu unit ke pangkat 2, baru rebut garisnya.
+planet.67.visit.1.hood: Garisnya hilang. Mereka kini|berputar-putar. Ada kemajuan.
+
+planet.68: Percetakan
+planet.68.card: Rawa, danau, jalur sempit.|Berkabut. Kamu tahu jalannya.
+planet.68.start.1.hood: Markasku sekarang di sini. Aku pindah. Percetakannya di ruang bawah tanah, peta pertama ada di dindingnya.
+planet.68.start.2.ring: Aku mau lihat peta itu. Tapi tak kelihatan apa-apa. Kabut, dari tanah sampai langit.
+planet.68.start.3.hood: Di sini memang selalu begini. Pasukan lamaku mencetak di dalam kabut. Nanti dikiranya kita datang mau protes.
+planet.68.start.4.ring: Rawanya sama, danaunya sama, jalurnya sama. Lahan ini sudah dua kali kita rebut. Tanpa peta pun kamu tahu jalannya.
+planet.68.start.5.hood: Diam saja. Berarti setuju.
+planet.68.midway.1.hood: Percetakanku. Dan itu, di dinding: peta pertama. Semua salinan dibuat dari situ.
+planet.68.midway.2.ring: Yang ini juga kosong.
+planet.68.midway.3.hood: Itu bukan kosong. Itu persis seperti aslinya. Kugambar di sini, di jendela ini. Memang begitu yang kulihat.
+planet.68.midway.4.ring: Kamu menggambar kabut. Lalu kotak di bawah jendela ini apa?
+planet.68.midway.5.hood: Kotak kasir. Jadi di sini tempat aman itu. 8 bijih. Benar, kan, kusimpan di suatu tempat.
+planet.68.win.1.ring: Lihat planetnya. Satu garis merah menembus kabut, dari tempat kita mendarat sampai ke pintumu.
+planet.68.win.2.hood: Itu peta. Kamu menggambar peta. Di planetku.
+planet.68.win.3.ring: Kamu cuma menjual kertas. Jalannya digambar oleh yang bertarung untukmu.
+planet.68.win.4.hood: Berarti sekarang mereka bisa menemukanku. Empat ratus pembeli. Kursiku cuma satu.
+planet.68.win.5.ring: Dan bijih mereka sudah ketemu. Kembalikan.
+planet.68.win.6.hood: Semuanya?
+planet.68.win.7.ring: Semuanya.
+planet.68.win.8.hood: Kalau begitu, turnya gratis. Pakai kursi, 1 bijih.
+planet.68.again.1.hood: Kamu sudah tahu jalannya. Aku di belakangmu. Seperti biasa.
+planet.68.hardstart.1.hood: Mesin cetaknya mereka pindahkan. Katanya di sana lebih terang. Padahal di sana juga kabut.
+planet.68.hardstart.2.ring: Lahannya masih seperti yang kamu kenal. Tapi di mana mereka sekarang, tak ada yang tahu.
+planet.68.visit.1.hood: Tiap hari ada tamu. Kursinya|terisi. Aku berdiri.

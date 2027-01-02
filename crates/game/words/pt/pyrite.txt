@@ -1,0 +1,69 @@
+# Pyrite in Portuguese. What a line means: en/pyrite.txt.
+galaxy.pyrite: Pirita
+galaxy.pyrite.loss.1.hood: Por esta luta eles também querem o minério de volta.
+
+planet.66: Preço justo
+planet.66.card: Um brejo, um lago, um istmo.|Os clientes querem reembolso.
+planet.66.start.1.hood: Uma coisinha, já que é caminho. Uns clientes meus moram aqui. Não olha para trás. Eles já me viram.
+planet.66.start.2.ring: Clientes? O que você vendeu a eles?
+planet.66.start.3.hood: Um mapa até a minha base. Ninguém me visita. Aí eu resolvi mostrar o caminho.
+planet.66.start.4.ring: Este mapa está em branco, Capuz. Eles querem o minério de volta.
+planet.66.start.5.hood: Está em branco para cada um desenhar do seu jeito. E o minério está guardado. Num lugar seguro.
+planet.66.start.6.ring: Então eles se servem: cada broca nossa e cada casa de painéis que tomarem rende 2 de minério a eles.
+planet.66.midway.1.hood: Lá vêm mais clientes. É o barco do sul. Eu vendi um monte de mapas.
+planet.66.midway.2.ring: Quantos?
+planet.66.midway.3.hood: Quatrocentos. É sempre o mesmo mapa. Quase nem precisei desenhar.
+planet.66.win.1.hood: Eles se acalmaram. Prometi um segundo mapa. Com mais espaço para desenhar.
+planet.66.win.2.ring: Você vai devolver o minério deles.
+planet.66.win.3.hood: Assim que eu descobrir onde fica esse lugar seguro. Mas olha o que eles largaram. Brocas, painéis. Ninguém quer isso.
+planet.66.win.4.hood: Eu chamo isso de Sucata. 2 de minério por peça. Pode ficar para você. Eu só quero uma comissãozinha.
+planet.66.win.5.ring: Nada de comissão. A Sucata é sua: 2 de minério por broca, torre ou casa de painéis que você tomar.
+planet.66.again.1.hood: Eles de novo. Diz que não sou eu. Capuz é o que não falta por aí.
+planet.66.hardstart.1.hood: Procuraram as letras miúdas no mapa. Não tem nenhuma. Agora a raiva é em dobro.
+planet.66.hardstart.2.ring: Desta vez, mais um barco chega, e chega cedo. E eles juntaram minério para esta luta.
+planet.66.visit.1.hood: Os meus melhores clientes.|Já compraram o segundo mapa.
+
+planet.67: Linha reta
+planet.67.card: Um brejo, um lago, um istmo.|Alguém traçou uma linha reta.
+planet.67.start.1.hood: Um planeta novo. Completamente diferente. Olha, aqui o lago fica à esquerda.
+planet.67.start.2.ring: Ele é igual ao último. Brejo, lago, istmo. Todo planeta deste sol é assim.
+planet.67.start.3.hood: Por isso o mesmo mapa serve para todos. Eu detesto desperdício.
+planet.67.start.4.hood: Estes clientes traçaram uma linha reta no mapa deles e a construíram. E cobram pedágio, pelo caminho até a minha base.
+planet.67.start.5.ring: Seis edifícios em fila pelo brejo, brocas e painéis. A linha entra direto no lago.
+planet.67.start.6.ring: Você já tem a Sucata: cada edifício que tomar rende 2 de minério. Desmonte essa linha. Ela se paga sozinha.
+planet.67.midway.1.ring: Aqui a linha para na água. E continua na outra margem.
+planet.67.midway.2.hood: Estão esperando o lago secar. Olha, deixaram a caixinha do pedágio. 4 de minério.
+planet.67.win.1.hood: A linha sumiu. Agora ninguém mais pensa que a minha base fica dentro de um lago.
+planet.67.win.2.ring: Eles mesmos traçaram essa linha e andaram por ela até o fim. Tinham orgulho dela.
+planet.67.win.3.hood: Era uma boa linha. Bem reta. Eu não saberia desenhar uma assim.
+planet.67.win.4.ring: Você não desenhou nada, Capuz. Onde está o original dessas cópias?
+planet.67.win.5.hood: Na minha gráfica. Na parede. Ele é muito exato.
+planet.67.again.1.hood: A linha voltou? Não. Agora eu vejo linhas em todo lugar.
+planet.67.hardstart.1.hood: Traçaram a linha de novo. E agora tem alguém em cima dela, para ela não fugir.
+planet.67.hardstart.2.ring: Edifício sim, edifício não, há uma unidade em cima. Primeiro promova uma das nossas à patente 2, depois cuide da linha.
+planet.67.visit.1.hood: Acabou a linha. Agora andam|em círculos. Já é um começo.
+
+planet.68: Gráfica
+planet.68.card: Um brejo, um lago, um istmo.|Na névoa. Você sabe o caminho.
+planet.68.start.1.hood: A minha base agora fica aqui. Eu me mudei. A gráfica é no porão, com o primeiro mapa na parede.
+planet.68.start.2.ring: Quero ver esse mapa. Mas não vejo nada. É névoa do chão até o céu.
+planet.68.start.3.hood: Aqui é sempre assim. A minha antiga tropa imprime no meio da névoa. Ela vai pensar que viemos reclamar.
+planet.68.start.4.ring: O mesmo brejo, o mesmo lago, o mesmo istmo. Já tomamos esta terra duas vezes. Você sabe o caminho sem mapa.
+planet.68.start.5.hood: Nem uma palavra. Então é um sim.
+planet.68.midway.1.hood: A minha gráfica. E ali, na parede: o primeiro mapa. Todas as cópias saem dele.
+planet.68.midway.2.ring: Ele também está em branco.
+planet.68.midway.3.hood: Não está em branco. É exato. Desenhei aqui, nesta janela. Foi isso que eu vi.
+planet.68.midway.4.ring: Você desenhou a névoa. E que caixa é esta embaixo da janela?
+planet.68.midway.5.hood: O caixa da loja. Então é aqui que fica o lugar seguro. 8 de minério. Eu sabia que tinha guardado em algum canto.
+planet.68.win.1.ring: Olhe o planeta. Uma linha vermelha no meio da névoa, da praia até a porta da gráfica.
+planet.68.win.2.hood: Isso é um mapa. Você desenhou um mapa. No meu planeta.
+planet.68.win.3.ring: Você vendeu papel. Quem luta por você desenhou o caminho.
+planet.68.win.4.hood: Então agora eles vão me achar. Todos os quatrocentos. E eu tenho uma cadeira só.
+planet.68.win.5.ring: E o minério deles apareceu. Devolva.
+planet.68.win.6.hood: Tudo?
+planet.68.win.7.ring: Tudo.
+planet.68.win.8.hood: Então a visita guiada é de graça. A cadeira custa 1 de minério.
+planet.68.again.1.hood: Você sabe o caminho. Eu vou atrás. Como sempre.
+planet.68.hardstart.1.hood: A tropa mudou as impressoras de lugar. Diz que lá a luz é melhor. Lá só tem névoa.
+planet.68.hardstart.2.ring: A terra é a mesma que você conhece. Onde eles estão agora, ninguém sabe.
+planet.68.visit.1.hood: Visitas todo dia. A cadeira|está ocupada. Eu fico em pé.

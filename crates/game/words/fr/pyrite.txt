@@ -1,0 +1,69 @@
+# Pyrite in French: Hood and the buyers of his empty maps. What a line means: en/pyrite.txt. Empty is `blanche`, for `carte blanche`.
+galaxy.pyrite: Pyrite
+galaxy.pyrite.loss.1.hood: Maintenant, ils veulent aussi être remboursés pour ce combat.
+
+planet.66: Le juste prix
+planet.66.card: Une lande, un lac, un isthme.|Des clients à rembourser.
+planet.66.start.1.hood: Une petite affaire, c’est sur notre route. J’ai des clients qui habitent ici. Ne te retourne pas. Ils m’ont vu.
+planet.66.start.2.ring: Des clients ? Qu’est-ce que tu leur as vendu ?
+planet.66.start.3.hood: Une carte qui mène à ma base. Personne ne vient la voir. Alors j’ai voulu aider les gens à la trouver.
+planet.66.start.4.ring: Cette carte est toute blanche, Capuche. Ils veulent qu’on leur rende leur minerai.
+planet.66.start.5.hood: Je laisse carte blanche à mes clients : chacun dessine la sienne. Et le minerai est bien rangé. En lieu sûr.
+planet.66.start.6.ring: Alors ils se servent : chaque foreuse et chaque case de panneaux qu’ils nous prennent leur rapporte 2 de minerai.
+planet.66.midway.1.hood: En voilà d’autres. Ça, c’est le bateau du sud. J’ai vendu beaucoup, beaucoup de cartes.
+planet.66.midway.2.ring: Combien ?
+planet.66.midway.3.hood: Quatre cents. C’est toujours la même carte. Ça fait beaucoup de dessin en moins.
+planet.66.win.1.hood: Ils se sont calmés. Je leur ai promis une deuxième carte. Avec plus de place pour dessiner.
+planet.66.win.2.ring: Tu vas les rembourser.
+planet.66.win.3.hood: Dès que je saurai où est ce lieu sûr. Mais regarde ce qu’ils ont laissé. Des foreuses, des panneaux. Personne n’en veut.
+planet.66.win.4.hood: J’appelle ça la Ferraille. 2 de minerai pièce. Je te la laisse. Je ne prends qu’une petite part.
+planet.66.win.5.ring: Il ne prend aucune part. La Ferraille est à toi : 2 de minerai pour chaque foreuse, bastion ou case de panneaux que tu prends.
+planet.66.again.1.hood: Encore eux. Dis-leur que ce n’est pas moi. Des capuches, il y en a beaucoup.
+planet.66.hardstart.1.hood: Ils ont cherché les petits caractères sur la carte. Il n’y en a pas. Les voilà deux fois plus fâchés.
+planet.66.hardstart.2.ring: Un deuxième bateau arrive très tôt. Et ils ont mis du minerai de côté pour l’occasion.
+planet.66.visit.1.hood: Mes meilleurs clients. Ils ont|aussi pris la deuxième carte.
+
+planet.67: La ligne droite
+planet.67.card: Une lande, un lac, un isthme.|Et une ligne bien droite.
+planet.67.start.1.hood: Une nouvelle planète. Rien à voir avec l’autre. Regarde, ici, le lac est à gauche.
+planet.67.start.2.ring: Elle est exactement comme l’autre. Lande, lac, isthme. Toutes les planètes de ce soleil sont pareilles.
+planet.67.start.3.hood: C’est pour ça qu’une seule carte suffit. Je ne gaspille pas, moi.
+planet.67.start.4.hood: Ces clients ont tracé une ligne droite sur leur carte, et ils l’ont construite. Ils ont mis un péage. Sur la route de ma base !
+planet.67.start.5.ring: Six édifices à la file à travers la lande, des foreuses et des panneaux. La ligne va tout droit dans le lac.
+planet.67.start.6.ring: Tu as la Ferraille, maintenant : chaque édifice que tu prends rapporte 2 de minerai. Démonte la ligne. Ça se paie tout seul.
+planet.67.midway.1.ring: Ici, la ligne s’arrête au bord de l’eau. Elle reprend sur l’autre rive.
+planet.67.midway.2.hood: Ils attendent que le lac s’assèche. Regarde, ils ont laissé la caisse du péage. 4 de minerai.
+planet.67.win.1.hood: La ligne a disparu. Maintenant, personne ne croira plus que ma base est au fond d’un lac.
+planet.67.win.2.ring: Cette ligne, ils l’ont tracée eux-mêmes, et ils l’ont suivie jusqu’au bout. Ils en étaient fiers.
+planet.67.win.3.hood: C’était une belle ligne. Bien droite. Moi, je n’aurais pas su la tracer.
+planet.67.win.4.ring: Toi, tu n’as rien dessiné du tout, Capuche. Où est la carte qui a servi de modèle aux autres ?
+planet.67.win.5.hood: Dans mon imprimerie. Au mur. Elle est très exacte.
+planet.67.again.1.hood: La ligne est revenue ? Non. Je vois des lignes partout, maintenant.
+planet.67.hardstart.1.hood: Ils ont retracé la ligne. Et maintenant, il y a quelqu’un dessus, pour qu’elle reste.
+planet.67.hardstart.2.ring: Un édifice sur deux est gardé par une unité. D’abord un rang 2, ensuite la ligne.
+planet.67.visit.1.hood: Plus de ligne. Ils tournent|en rond. C’est un début.
+
+planet.68: L’imprimerie
+planet.68.card: Une lande, un lac, un isthme.|Par cœur, dans le brouillard.
+planet.68.start.1.hood: Ma base est ici, maintenant. J’ai déménagé. L’imprimerie est à la cave, avec la toute première carte au mur.
+planet.68.start.2.ring: Cette carte, je veux la voir. Mais je ne vois rien. C’est du brouillard, du sol jusqu’au ciel.
+planet.68.start.3.hood: C’est toujours comme ça. Mon ancienne troupe imprime là-dedans. Elle va croire qu’on vient se plaindre.
+planet.68.start.4.ring: La même lande, le même lac, le même isthme. On a déjà pris ce terrain deux fois. Tu connais le chemin sans carte.
+planet.68.start.5.hood: Pas un mot. Ça veut dire oui.
+planet.68.midway.1.hood: Mon imprimerie. Et là, au mur : la première carte. Toutes les autres sont des copies.
+planet.68.midway.2.ring: Elle aussi est toute blanche.
+planet.68.midway.3.hood: Elle n’est pas blanche. Elle est exacte. Je l’ai dessinée ici, à cette fenêtre. C’est ce que j’ai vu.
+planet.68.midway.4.ring: Tu as dessiné le brouillard. Et cette boîte sous la fenêtre, c’est quoi ?
+planet.68.midway.5.hood: La caisse. C’était donc ça, le lieu sûr. 8 de minerai. Je savais bien que je l’avais mis quelque part.
+planet.68.win.1.ring: Regarde la planète. Une seule ligne rouge à travers le brouillard, du rivage à l’imprimerie.
+planet.68.win.2.hood: C’est une carte. Tu as dessiné une carte. Sur ma planète.
+planet.68.win.3.ring: Toi, tu leur as vendu du papier. Le chemin, c’est la personne qui se bat pour toi qui l’a tracé.
+planet.68.win.4.hood: Alors maintenant, ils peuvent me trouver. Tous les quatre cents. Et je n’ai qu’une chaise.
+planet.68.win.5.ring: Et tu as retrouvé leur minerai. Rends-le.
+planet.68.win.6.hood: Tout ?
+planet.68.win.7.ring: Tout.
+planet.68.win.8.hood: Alors la visite guidée est gratuite. La chaise, c’est 1 de minerai.
+planet.68.again.1.hood: Tu connais le chemin. Je marche derrière toi. Comme toujours.
+planet.68.hardstart.1.hood: Ma troupe a déplacé les presses. Elle dit que la lumière est meilleure là-bas. C’est du brouillard.
+planet.68.hardstart.2.ring: Le terrain, tu le connais. Où ils sont maintenant, personne ne le sait.
+planet.68.visit.1.hood: Du monde tous les jours. Ma|chaise est prise. J’attends.
