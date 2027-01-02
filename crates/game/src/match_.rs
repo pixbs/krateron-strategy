@@ -4,7 +4,7 @@ use std::cell::OnceCell;
 use std::collections::{BTreeSet, VecDeque};
 
 use planet::Home;
-use planet::build::world::{Look, Looks, Race};
+use planet::build::world::{Dress, Look, Looks};
 use rivals::Mind;
 use rules::{
     Command, Cover, Event, Forecast, Free, Level, Purchase, Rank, Realm, Refusal, Rival, Side, Skill, State,
@@ -28,6 +28,8 @@ pub(crate) const EASIER: i32 = 5;
 pub(crate) struct Scenery {
     pub looks: Looks,
     pub home: Home,
+    /// It opens with north up, whoever plays where.
+    pub north: bool,
 }
 
 impl Scenery {
@@ -350,11 +352,11 @@ impl Match {
         self.terms.scenery
     }
 
-    /// The race of the first rival, or of the second person. Without one the planet is all basalt.
-    pub(crate) fn opponent(&self) -> Race {
+    /// The units of the first rival, or of the second person. Without one the planet is all basalt.
+    pub(crate) fn opponent(&self) -> Dress {
         let second = || self.state.people.get(1).map(|side| called(&self.state, *side));
         let side = self.rivals.first().map(|rival| rival.side).or_else(second);
-        side.map_or(Race::Basalt, |side| self.terms.scenery.looks[side as usize].buildings)
+        side.map_or(Dress::Basalt, |side| self.terms.scenery.looks[side as usize].units)
     }
 
     /// Whether several people play it on this device.
