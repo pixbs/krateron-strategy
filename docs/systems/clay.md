@@ -90,7 +90,7 @@ Numbers are a first guess, the bots measure them.
 | card | | Nobody here can move. / They win by standing still. |
 | start | Bellows, glad | My best work. Nobody in it can move at all. So nothing, nothing can happen to them. |
 | start | Hood, worried | I am in one. I wanted to say no. He was faster than I was. |
-| start | Ring, thinking | They stand on most of this planet, and in 3 turns that wins. Nobody takes a rank 3. Take the tiles between them. |
+| start | Ring, thinking | They stand on most of this planet. In 3 turns it is theirs, and Hood stays in there. Nobody takes a rank 3: take the tiles between them. |
 | midway | Bellows, low | Listen. No hammer. The forge is going out. I cannot leave it, and none of them can come to it. |
 | win | Bellows, low | Their lights are out. That is the armour, it saves energy. They are fine in there. I think. |
 | win | Hood, low | Mine is on. I cannot see it. Bellows says so. |

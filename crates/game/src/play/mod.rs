@@ -9,6 +9,7 @@ pub(crate) mod line;
 pub(crate) mod lost;
 pub(crate) mod motion;
 pub(crate) mod pause;
+pub(crate) mod people;
 pub(crate) mod rival;
 mod sheet;
 pub(crate) mod signs;
@@ -29,7 +30,7 @@ use kit::{Picture, Tone};
 use planet::build::marks::Marks;
 use rules::{Command, Event, Purchase, Side, State, TileId, planets};
 
-use crate::match_::{Match, PLAYER, begin, find, played};
+use crate::match_::{Match, PLAYER, begin, called, colour, find, played};
 use crate::place::{self, Frame, Go, Place, Shared};
 use crate::sound::{Ear, Sound};
 use crate::story::Page;
@@ -92,6 +93,10 @@ pub(crate) struct Play {
     /// Something moved in the last picture, so its end has to be drawn too.
     moved: bool,
     time: f64,
+    /// When the turn of the last person began, by that clock.
+    passed: f64,
+    /// The planet has still to go to the land of this person.
+    lands: bool,
     /// Which of the things for the keys has the focus.
     focus: Option<usize>,
     go: Option<Go>,
@@ -160,6 +165,8 @@ impl Play {
             changed: true,
             moved: false,
             time: 0.0,
+            passed: f64::NEG_INFINITY,
+            lands: false,
             focus: None,
             go: None,
         }
@@ -206,6 +213,7 @@ impl Play {
         if let Some(level) = find(&shared.levels, game.level()) {
             self.stage = Some(Stage::of(&played(level, game.is_hard()).first, game.scenery()));
         }
+        self.opens(game);
         self.teach = Teach::of(shared);
         self.lessons = Lessons::of(shared);
         self.talk = Default::default();
@@ -264,6 +272,9 @@ impl Play {
         self.moving = Some(Motion::new(&before, game.state(), &events, shared.still));
         if command == Command::End && game.state().side == PLAYER && game.state().winner.is_none() {
             sounds.push(Sound::Turn);
+            if game.is_shared() {
+                self.pass(game);
+            }
         }
         shared.output.sounds.append(&mut sounds);
         shared.save.note();
@@ -271,6 +282,9 @@ impl Play {
     }
 
     fn press(&mut self, shared: &mut Shared, press: Press) {
+        if press == Press::End && self.is_late() {
+            return;
+        }
         let Some(game) = &mut shared.save.playing else { return };
         self.hand.focus = None;
         self.tapped = true;
@@ -332,7 +346,12 @@ impl Play {
             self.changed = true;
         }
         if let (Some(before), Some(game)) = (back, &shared.save.playing) {
-            self.moving = Some(Motion::undo(&before, game.state(), shared.still));
+            // Back from a new start it can be the turn of another person.
+            if called(&before, PLAYER) != called(game.state(), PLAYER) {
+                self.pass(game);
+            } else {
+                self.moving = Some(Motion::undo(&before, game.state(), shared.still));
+            }
         }
         if shared.output.sounds.is_empty() {
             shared.output.sounds.push(if chosen { Sound::Choose } else { Sound::Tap });
@@ -432,6 +451,7 @@ impl Play {
         let help = || self.teach.says(self.hand.chosen.is_some()).map(Words::help);
         let first = || !self.tapped && game.kept().is_empty();
         let goal = || first().then(|| line::goal(game));
+        let turn = || (!self.tapped && game.is_shared()).then(|| line::turn(game));
         let chosen = || match self.hand.chosen {
             Some(chosen) => Some(line::chosen(game, chosen)),
             None => line::lost(game).or_else(|| line::dark(game)),
@@ -439,6 +459,7 @@ impl Play {
         self.line
             .note()
             .or_else(pressed)
+            .or_else(turn)
             .or_else(offer)
             .or_else(lesson)
             .or_else(help)
@@ -687,6 +708,9 @@ impl Play {
             shared.output.sounds.push(Sound::Turn);
         }
         self.line.answer(line::news(game).map(|words| (words, true)));
+        if game.is_shared() && game.winner().is_none() {
+            self.pass(game);
+        }
         keep(shared);
         false
     }
@@ -777,6 +801,10 @@ impl Place for Play {
                 if held == Paused::Again || fresh && !self.teach.is_fresh() {
                     self.teach = Teach::of(shared);
                     self.talk.stop();
+                }
+                let shares = shared.save.playing.as_ref().filter(|game| game.is_shared());
+                if let Some(game) = shares.filter(|_| held == Paused::Again) {
+                    self.pass(game);
                 }
                 return;
             }
@@ -938,6 +966,10 @@ impl Place for Play {
         if !paused && !watches && self.talks(shared) {
             fresh |= self.planet(game, 0.0, room, still);
         }
+        if !paused && std::mem::take(&mut self.lands) {
+            self.land(game, &zones);
+            fresh |= self.planet(game, 0.0, room, still);
+        }
         fresh |= self.talk.step(&mut shared.output, seconds, still);
         fresh |= shared.stale || self.changed || self.moved || (!still && beat(self.time) != before);
         if self.changed {
@@ -948,7 +980,11 @@ impl Place for Play {
         if calm && game.state().side == PLAYER {
             fresh |= self.lessons.look(game, &shared.save);
             // The goal comes first, the lesson after it.
-            if !self.tapped && game.kept().is_empty() && !std::mem::replace(&mut self.aimed, true) {
+            if !self.tapped
+                && !game.is_shared()
+                && game.kept().is_empty()
+                && !std::mem::replace(&mut self.aimed, true)
+            {
                 self.line.goal(line::goal(game));
             }
             // Only before the first tap of a turn: later it would turn under his fingers.
@@ -1011,17 +1047,18 @@ impl Place for Play {
                 signs.retain(|sign| {
                     hops.is_empty() || sign.name != "ore" && !hops.iter().any(|(at, _)| *at == sign.at)
                 });
-                signs.extend(hops.into_iter().map(|(at, up)| Sign::ore(at, up)));
+                let own = colour(game.state(), PLAYER);
+                signs.extend(hops.into_iter().map(|(at, up)| Sign::ore(at, up, own)));
                 // The base itself flies there first.
                 for &(side, ends) in self.fled.iter().filter(|_| self.moving.is_none()) {
-                    rival::way(picture, stage, side, ends, rival::STONES);
+                    rival::way(picture, stage, called(game.state(), side), ends, rival::STONES);
                 }
                 if let (Some(to), Some((from, side, _))) = (self.hand.aim, self.hand.unit(game)) {
                     rival::trail(
                         picture,
                         stage,
                         game.state(),
-                        side,
+                        called(game.state(), side),
                         &motion::way(game.state(), from, to, side),
                     );
                 }

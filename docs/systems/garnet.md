@@ -9,7 +9,7 @@ Far out. Planets 125 to 128, `garnet.txt`. It goes on from Tuff. The voice: `doc
 | Why one goes there | Ring wants to see how far they are |
 | The story | The other half of basalt has a ring too. It says the same things in the same voice, and each of the two says it is the real one. Their count never ends, because they count a spire by walking into it. The two rings agree on one thing only: neither would trade its leader |
 | The joke | Two of the same, equally dry, and each has said it first |
-| The end | The odd spire is gone and the count divides. "Mine talks all day. Yours never says a word. Would you trade?" "No." "No. Neither would I" |
+| The end | The count and the guess meet: 4,212 is about four thousand. "Mine talks all day. Yours never says a word. Would you trade?" "No." "No. Neither would I" |
 | Who speaks | Ring. The other Ring (`other`): in the tables Other, over its words stands Ring, and its light is blue. Hood |
 | Sides | All of them basalt, like Red. Blue is the other half. Yellow and Green are halves of that half |
 | The look | Units basalt, buildings stealth keep, ice in garnet red |
@@ -36,7 +36,7 @@ Numbers are a first guess, the bots measure them.
 | 125 | They learnt from you: they build on what they have counted | Blue has Panels and 6 ore more. Spires spread at 30 % |
 | 126 | The count was wrong by one, and they say it was on your side | Blue's panels stand on half of the belt from the start |
 | 127 | The two halves have made up | Both have Rank 2 and hostility 70 |
-| 128 | One spire has grown, and it does not divide any more | The three have Rank 2. 45 % is asked for |
+| 128 | One spire has grown, and the two that count say the guess is wrong now | The three have Rank 2. 45 % is asked for |
 
 ## The words
 
@@ -61,7 +61,7 @@ Numbers are a first guess, the bots measure them.
 | start | Other, calm | 4,212 spires so far. Each one we walk into is 2 ore. Please do not touch any. They are counted. |
 | start | Ring, thinking | They count a spire by walking into it. Then it is gone. So the number is never right. |
 | start | Other, calm | It is right each time. For a moment. |
-| start | Ring, calm | Clear the belt before they count it, and build panels on the tiles. Nothing grows where something is tended. |
+| start | Ring, calm | I gave them this work, so we end it. Clear the belt before they count it, and build panels. Nothing grows where something is tended. |
 | midway | Other, calm | 4,260. The belt has grown again. We start again at the front. We do not mind. It is work. |
 | win | Other, calm | You built on our count. 31 spires are missing. I have written down who. |
 | win | Ring, calm | What is tended grows no spires. It is the oldest thing we know. |
@@ -87,7 +87,7 @@ Numbers are a first guess, the bots measure them.
 | midway | Ring, calm | Spend it on units. |
 | win | Other, calm | Done. 4,212, the same as the other one. So they are twins. I said so. |
 | win | Ring, calm | I said so. |
-| win | Other, thinking | You lead well, for somebody who says nothing. Mine never stops. |
+| win | Other, thinking | You lead well. Mine would still be explaining how. |
 | win | Hood, low | I cannot tell them apart any more. I will do what neither of them says. |
 | again | Other, calm | This one is counted. Or the other one. Sit down. We do both again, to be sure. |
 | hardstart | Other, calm | The count was wrong by one. My people say it was on your side. They have paved half the belt already. |
@@ -115,14 +115,14 @@ Numbers are a first guess, the bots measure them.
 
 | When | Who, mood | Words |
 |---|---|---|
-| card | | Three halves, one middle. / One spire too many. |
+| card | | Three halves, one middle. / The third one only guesses. |
 | start | Other, calm | A third half has left. They do not count, they guess. About four thousand, they say. |
 | start | Ring, calm | There is no third half. |
-| start | Other, calm | Tell them that. All three want the middle. One spire too many stands there, and it cannot be shared. |
+| start | Other, calm | Tell them that. All three want the middle. The last spires stand there, and who counts them names the number. |
 | start | Ring, thinking | Who holds the middle has three neighbours. Take it last. |
 | start | Other, calm | Take it first. |
 | midway | Other, calm | The middle has grown again. That is 4,213 once more. They had just agreed on a number. |
-| win | Other, calm | Somebody walked into the odd one. 4,212. It divides by four now. They have stopped. |
+| win | Other, calm | The middle is counted: 4,212. The third half says: about four thousand, as we said. So all are right, and they have stopped. |
 | win | Other, calm | Take the colours of our ice with you, for your store. Garnet red. Eight tones. I counted. |
 | win | Ring, calm | That was my plan. |
 | win | Other, calm | That was my plan. |
@@ -131,6 +131,6 @@ Numbers are a first guess, the bots measure them.
 | win | Ring, calm | No. |
 | win | Other, calm | No. Neither would I. |
 | win | Hood, worried | Now they agree. That is worse. |
-| again | Other, calm | It still divides by four. They are bored. They ask if you could bring one more spire. |
-| hardstart | Other, calm | One spire has grown. 4,213. It does not divide. Each of them says it stands on its side. |
-| visit | Other | 4,212. It divides by four. / For now. Plant nothing. |
+| again | Other, calm | Still 4,212, and all are right. They are bored. They ask if you could bring one more spire. |
+| hardstart | Other, calm | One spire has grown. 4,213. The third half says that is still about four thousand. The other two do not. |
+| visit | Other | About four thousand. All are / right. Plant nothing. |
