@@ -21,7 +21,7 @@ function body(s,x,y,z){const X=abs(x),r=hypot(x,z*1.05),a=atan2(x,z);
   for(const k of[2,1,0]){const u=p-.05*k,v=q+.17*k,A=.44+.07*k,C=.50+.06*k,e=el(u,v,w,A,.30+.02*k,C),f=atan2(u/A,w/C);add(s,max(e,-v)*.85,1);add(s,max(e-.03,abs(v+.005)-.026)*.85,7);add(s,max(hypot(mark(f,12,A),v-.085,e)*.9-.030,-.72*A-u),7)}}
 // how wide the boards are at u, from the nozzle to the round end
 const wide=u=>{const t=(HINGE-max(BACK-.04,u))/(HINGE-BACK);return .17+.50*sin(min(1,t*1.02)*PI*.56)*sqrt(max(0,1-max(0,(t-.72)/.30)**2))};
-return{yaw:.34,pit:.16,K:33,CX:45,CY:58,waves:[{half:26,amp:13,seed:4,on:'glass'}],
+return{yaw:.34,pit:.16,K:33,CX:45,CY:53,waves:[{half:26,amp:13,seed:4,on:'glass'}],
  mid:st=>{const o=st?.open??OPEN;return[F(Q(-.62,0,.55,o),st),F(Q(.06,0,.45,o),st)]},
  w3:p=>{const i=(O(...p,OPEN)[0]+.28)*33;return abs(i)<27&&O(...p,OPEN)[2]>0&&abs(O(...p,OPEN)[1]*33)<=13*(1-abs(i)/27)**.7*abs(sin((Math.round(i)+4)*.9+1.3))*1.3+.6},
  glint:p=>{const o=now?.open??OPEN,[u,v]=O(...J(...p,now),o);return saw(atan2(v,HINGE+.12-u)/o+1,.5)<.34},
@@ -48,10 +48,10 @@ const five=(k,o)=>[-2,-1,0,1,2].map(y=>({yaw:y*k,...o})),m=(i,loop)=>({in:i,loop
 export const calm=[.40,.46,.52].flatMap(open=>five(.07,{open}));
 // roll above 0 lifts the nozzle
 export const moods={
- glad:m({roll:.06,open:.52},[.10,.14,.18,.22,.26].map((roll,i)=>({roll,nod:-.04,yaw:-.08+i*.04,open:.50+i*.035}))),
+ glad:m({roll:.06,open:.52},[.08,.11,.14,.17,.20].map((roll,i)=>({roll,nod:-.04,yaw:-.08+i*.04,open:.48+i*.025}))),
  low:m({roll:-.08,open:.36},[{roll:-.22,nod:.08,open:.24,yaw:-.04},{roll:-.24,nod:.10,open:.27},{roll:-.22,nod:.08,open:.30,yaw:.04}]),
  think:m({nod:.06},[{nod:.16,yaw:-.14,roll:.05,open:.40},{nod:.14,yaw:-.11,roll:.07,open:.43},{nod:.16,yaw:-.08,roll:.05,open:.46}]),
- surprise:m({roll:.10,open:.58},[{roll:.24,nod:-.08,open:.74},{roll:.20,nod:-.07,open:.68}]),
+ surprise:m({roll:.08,open:.54},[{roll:.17,nod:-.08,open:.66},{roll:.14,nod:-.07,open:.60}]),
  worry:m({roll:-.03,open:.40},[{roll:-.09,nod:.05,yaw:-.12,open:.32},{roll:-.07,nod:.05,yaw:-.09,open:.36}]),
  angry:m({roll:-.06,open:.50},[{roll:-.16,yaw:.10,open:.54},{roll:-.20,yaw:.16,open:.44},{roll:-.16,yaw:.22,open:.34}]),
- alarm:m({open:.54},[-2,-1,0,1,2].map((y,i)=>({yaw:y*.11,roll:.05,open:i%2?.62:.38})))};
+ alarm:m({open:.54},[-2,-1,0,1,2].map((y,i)=>({yaw:y*.11,roll:.02,open:i%2?.56:.36})))};

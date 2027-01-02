@@ -351,8 +351,8 @@ mod tests {
                 |at: &usize| super::note(who, Mood::Calm, text, *at) == Some(Sound::Voice(who, super::MARK));
             (0..text.len()).filter(is).collect::<Vec<_>>()
         };
-        assert_eq!([Who::Cap, Who::Lamp].map(marks), [vec![10, 16]; 2]);
-        assert_eq!([Who::Ticket, Who::Bellows].map(marks), [vec![16]; 2]);
+        assert_eq!([Who::Cap, Who::Lamp].map(marks), [[10, 16]; 2]);
+        assert_eq!([Who::Ticket, Who::Bellows].map(marks), [[16]; 2]);
     }
 
     #[test]
