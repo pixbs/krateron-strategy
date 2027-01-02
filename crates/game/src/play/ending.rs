@@ -819,6 +819,7 @@ impl Ending {
     /// Goes on by some seconds. True if there is a new picture.
     pub fn step(&mut self, seconds: f64, shared: &mut Shared, stage: &mut Stage) -> bool {
         let (zones, still) = (Zones::new(&shared.screen), shared.still);
+        stage.keep_north(shared.save.settings.north);
         let beat = |seconds: f64| (seconds / BEAT) as u64;
         let before = beat(self.seconds);
         self.seconds += seconds;

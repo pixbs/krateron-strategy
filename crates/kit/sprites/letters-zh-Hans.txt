@@ -1303,6 +1303,21 @@ n.n..nn...n
 .n..nn..nn.
 ...........
 
+北 11 13
+...........
+...nn.nn...
+...nn.nn...
+...nn.nn..n
+nnnnn.nn.n.
+...nn.nnn..
+...nn.nn...
+...nn.nn...
+..nnn.nn...
+nn.nn.nn.nn
+...nn.nn.nn
+...nn..nnnn
+...........
+
 十 11 13
 ...........
 .....nn....
@@ -4196,6 +4211,21 @@ n.nnnnnnnn.
 ..nnnnnnnn.
 ..nn.....n.
 ..nn...nnn.
+...........
+
+朝 11 13
+...........
+..nn..nnnnn
+nnnnn.nn..n
+..nn..nn..n
+nnnnn.nnnnn
+n...n.nn..n
+nnnnn.nn..n
+n...n.nnnnn
+nnnnn.nn..n
+..nn..nn..n
+nnnnn.nn..n
+..nn.n...nn
 ...........
 
 期 11 13
@@ -7316,21 +7346,6 @@ nnn..n.n.n.
 .n..nnnnnnn
 .nn....n...
 .n...nnnnn.
-...........
-
-镜 11 13
-...........
-.n.....n...
-.nn.nnnnnn.
-n....n..n..
-nnnnnnnnnnn
-.n..n....n.
-.n..nnnnnn.
-nnn.n....n.
-.n..nnnnnn.
-.n...n.nn..
-.nn.n..nn.n
-.n.n...nnnn
 ...........
 
 长 11 13

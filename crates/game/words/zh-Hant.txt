@@ -134,7 +134,8 @@ key.motion: 動畫
 key.speed-1: 速度1
 key.speed-2: 速度2
 key.speed-3: 速度3
-key.follow: 鏡頭跟隨
+key.follow: 跟隨對手
+key.north: 北方朝上
 key.talks-once: 對話 只一次
 key.talks-every: 對話 每次
 key.unhear: 重聽對話
