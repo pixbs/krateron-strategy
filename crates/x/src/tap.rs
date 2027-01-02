@@ -48,13 +48,15 @@ struct Hand {
 }
 
 impl Hand {
-    /// A planet of the map, a level of 1.1, a free planet or that of a week: 9000000 and its number.
+    /// A planet of the map, a level of 1.1, a free planet, one of the open sky, from 100000 on, or that of a week: 9000000
+    /// and its number.
     fn new(word: &str, hard: bool) -> Result<Self, String> {
         let number = word.parse().ok();
         let old = || rules::campaign().into_iter().find(|level| Some(level.id) == number);
         let free = || rules::Free::of(number?).map(rules::Free::level);
+        let sky = || rules::sky::Place::of(number?).map(rules::sky::Place::level);
         let week = number.and_then(|number: u32| number.checked_sub(rules::WEEK));
-        let level = planet(word).cloned().or_else(old).or_else(free).or_else(|| week.map(rules::weekly));
+        let level = planet(word).cloned().or_else(old).or_else(free).or_else(sky).or_else(|| week.map(rules::weekly));
         let mut level = level.ok_or(format!("no such planet: {word}"))?;
         if hard {
             level = *level.hard.ok_or(format!("{word} is not played hard"))?;
