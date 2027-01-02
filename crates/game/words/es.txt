@@ -6,6 +6,7 @@
 #   Hood       Capucha, he: `un tal Capucha`. His cloak is `capa`
 #   Machine    Máquina, `ella`       Officer    Funcionario, at a counter too
 #   Lady       Señora                Commander  Comandante
+#   Siren      Sirena, `ella`        Knight     Caballero          Pilot  Piloto
 #
 # The galaxies, by the everyday name of the rock:
 #   Toba (tuff), Obsidiana, Galena, Ámbar, Pedernal (flint), Granito
@@ -294,6 +295,11 @@ dear.ore: Cuesta {price} de mineral, tienes {ore}.
 dear.energy: Cuesta {price} de energía, tienes {energy}.
 
 turn.theirs: Es su turno.
+turn.name side=red: Turno de los rojos
+turn.name side=yellow: Turno de los amarillos
+turn.name side=green: Turno de los verdes
+turn.name side=blue: Turno de los azules
+turn.name: {side} juegan
 climbs.name: Suben los precios
 climbs.text: La próxima {thing} cuesta {price} de mineral. Cada una que tienes suma 1.
 climbs.text thing=drill: El próximo {thing} cuesta {price} de mineral. Cada uno que tienes suma 1.
@@ -464,6 +470,7 @@ gift-text.sharp: Los rivales más astutos en juego libre.
 # THE END of a match, on a receipt. `te pertenece`, as the names of planets are he and she.
 end.name: {planet}|es {side}
 end.name side=red: {planet}|te pertenece
+end.won: {side}|han ganado
 end.turns: Turnos
 end.units-lost: Unidades perdidas
 end.bases-lost: Bases perdidas
@@ -585,6 +592,9 @@ who.officer: Funcionario
 who.ticket: Funcionario
 who.lady: Señora
 who.commander: Comandante
+who.siren: Sirena
+who.knight: Caballero
+who.pilot: Piloto
 who.kettle: Tetera
 
 # SCREEN READER. What stands behind a thing fits all of them, he, she and many: `base, con defensa`, `paneles, con defensa`.

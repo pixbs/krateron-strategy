@@ -253,6 +253,11 @@ dear.ore price=1: Коштує {price} руду, а в тебе {ore}.
 dear.energy: Коштує {price} енергії, а в тебе {energy}.
 
 turn.theirs: Їхній хід.
+turn.name side=red: Ходять червоні
+turn.name side=yellow: Ходять жовті
+turn.name side=green: Ходять зелені
+turn.name side=blue: Ходять сині
+turn.name: {side} ходять
 climbs.name: Ціни ростуть
 climbs.text: Наступний {thing} коштує {price} руди. Кожен твій додає 1.
 climbs.text thing=panels: Наступні {thing} коштують {price} руди. Кожні твої додають 1.
@@ -482,6 +487,7 @@ gift-text.sharp: Найхитріші суперники у вільній гр�
 # THE END
 end.name: {planet}:|виграли {side}
 end.name side=red: {planet}:|перемога!
+end.won: {side}|виграли
 end.turns: Ходів
 end.units-lost: Втрачено загонів
 end.bases-lost: Втрачено баз
@@ -618,7 +624,7 @@ guide.bases: Загін рангу 2 бере бази. Земля, що втр�
 guide.towers: Вежа стереже свою клітинку й твої поруч: загони рангів 1 і 2 не зайдуть. Висока спиняє всіх за 3 енергії на хід. Без енергії не спинить нікого.
 guide.win: Набери землі до позначки й утримай її, зазвичай 3 ходи, або забери в суперників усі бази. Тоді вигравай або грай далі. Суперник виграє так само. Якщо далі нікому не пройти, ти програєш.
 
-# WHO SPEAKS. Обруч, Каптур, the officer and the commander are he, the machine and the lady she.
+# WHO SPEAKS. Обруч, Каптур, the officer, the commander, Лицар and Пілот are he, the machine, the lady and Сирена she.
 who.ring: Кільце
 who.hood: Каптур
 who.machine: Машина
@@ -626,6 +632,9 @@ who.officer: Чиновник
 who.ticket: Чиновник
 who.lady: Пані
 who.commander: Комендант
+who.siren: Сирена
+who.knight: Лицар
+who.pilot: Пілот
 who.kettle: Чайник
 
 # SCREEN READER

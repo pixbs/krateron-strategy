@@ -20,11 +20,17 @@ const git = (...words) => {
   const { ok, out, why } = call('git', words);
   return ok ? out : stop(why);
 };
+// Too many questions in this hour: a minute later there may be new ones.
+const full = (why) => /rate limit/i.test(why) && sleep(60_000, true);
 // A hiccup of the network does not end the wait.
 const gh = async (...words) => {
   for (let left = 4; ; left--) {
     const { ok, out, why } = call('gh', words);
     if (ok) return out;
+    if (await full(why)) {
+      left++;
+      continue;
+    }
     if (!left) stop(why);
     await sleep(5000);
   }
@@ -51,11 +57,19 @@ const { workflow_run_id: id, html_url: page } = JSON.parse(start.out);
 console.error(page);
 
 const at = `repos/{owner}/{repo}/actions/runs/${id}`;
-let state;
-do {
-  await sleep(4000);
-  state = JSON.parse(await gh('api', at, '--jq', '{status, conclusion}'));
-} while (state.status !== 'completed');
+let state = {};
+// GitHub answers 5,000 questions in an hour. Nothing new, 304, is an answer that does not count.
+await sleep(35_000);
+for (let tag = '', missed = 0; ; await sleep(15_000)) {
+  const { ok, out, why } = call('gh', ['api', '--include', '-H', `If-None-Match: ${tag}`, at]);
+  const [head, body] = out.split(/\r?\n\r?\n/);
+  if (ok) {
+    tag = head.match(/^etag: *(.+?)\r?$/im)?.[1] ?? '';
+    state = JSON.parse(body);
+    missed = 0;
+    if (state.status === 'completed') break;
+  } else if (!/^HTTP\S* 304/.test(head) && !(await full(why)) && ++missed > 8) stop(why);
+}
 
 // The summary cannot be asked for, but the log has the same text between the same marks.
 const job = await gh('api', `${at}/jobs`, '--jq', '.jobs[0].id');

@@ -123,8 +123,8 @@ mod tests {
         }
     }
 
-    /// Hiragana and katakana that every font draws alike.
-    const ALIKE: &str = "へヘべベぺペ";
+    /// Hiragana and katakana that every font draws alike, and the mouth that looks like a ro.
+    const ALIKE: &str = "へヘべベぺペロ口";
 
     #[test]
     fn no_two_characters_of_a_language_are_the_same_drawing() {

@@ -5,6 +5,7 @@
 # Figures: what one sees, or the role.
 #   Ring リング          a ring, as of a planet     Hood ずきん       the cloth hood. Not フード: that is food first
 #   Machine 機械          Officer 係員, at a counter too             Lady 貴婦人       Commander 司令官
+#   Siren サイレン        the one that warns     Knight 騎士         Pilot パイロット
 # Galaxies: the six rocks by their Japanese names, all in kanji.
 #   Tuff 凝灰岩          Obsidian 黒曜石            Galena 方鉛鉱
 #   Amber 琥珀            Flint 火打石                Granite 花崗岩
@@ -251,6 +252,7 @@ dear.ore: 鉱石が{price}必要。今は{ore}。
 dear.energy: 電力が{price}必要。今は{energy}。
 
 turn.theirs: 相手のターン。
+turn.name: {side}の番
 climbs.name: 値上がり
 climbs.text: 次の{thing}は鉱石{price}。多く持つほど値が上がる。
 starves.name: 電力不足
@@ -397,6 +399,7 @@ gift-text.sharp: 自由対戦でいちばん賢い相手が選べる。
 # THE END
 end.name: {planet}は|{side}の手に
 end.name side=red: {planet}を|手に入れた
+end.won: {side}の|勝ち
 end.turns: ターン
 end.units-lost: ユニット損失
 end.bases-lost: 基地損失
@@ -511,6 +514,9 @@ who.officer: 係員
 who.ticket: 係員
 who.lady: 貴婦人
 who.commander: 司令官
+who.siren: サイレン
+who.knight: 騎士
+who.pilot: パイロット
 who.kettle: やかん
 
 # SCREEN READER

@@ -8,7 +8,7 @@
 #   harvest taş kırma: stone, not crops     again: tekrar (the planet), ek hamle (the skill)
 #   eat, feed: yer, doyurur (units), besler (drills): the pictures of the game stay
 #
-# Names: Çember, Kukuleta, Makine, Memur, Hanımefendi, Komutan. The galaxies are the rocks: tr-story.txt.
+# Names: Çember, Kukuleta, Makine, Memur, Hanımefendi, Komutan, Siren, Şövalye, Pilot. The galaxies are the rocks: tr-story.txt.
 #
 # The player is "sen". Officers, the lady and the commander say "siz", and are called so.
 # A rank is written as a number with a full stop: the ending then follows "rütbe", never the number.
@@ -240,6 +240,7 @@ dear.energy: {price} enerji ister, sende {energy} var.
 
 # News of the match.
 turn.theirs: Sıra rakipte.
+turn.name: Sıra: {side}
 climbs.name: Fiyat artıyor
 climbs.text: Sonraki {thing} {price} cevher. Sendeki her {thing} 1 ekler.
 starves.name: Enerji yetmiyor
@@ -389,6 +390,7 @@ gift-text.sharp: Serbest oyunda en kurnaz rakipler.
 # THE END of a match
 end.name: {planet}:|{side} kazandı
 end.name side=red: {planet}|senin oldu
+end.won: {side}|kazandı
 end.turns: Tur
 end.units-lost: Birim kaybı
 end.bases-lost: Üs kaybı
@@ -511,6 +513,9 @@ who.officer: Memur
 who.ticket: Memur
 who.lady: Hanımefendi
 who.commander: Komutan
+who.siren: Siren
+who.knight: Şövalye
+who.pilot: Pilot
 who.kettle: Çaydanlık
 
 # SCREEN READER
