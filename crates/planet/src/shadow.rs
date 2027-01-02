@@ -34,6 +34,8 @@ pub struct ShadowMap {
     scale: f32,
     /// The lower left cell, counted from the middle of the planet.
     from: [f32; 2],
+    /// Of the face that is thrown right now.
+    corners: Vec<Corner>,
     right: Vec3,
     up: Vec3,
     sun: Vec3,
@@ -63,29 +65,40 @@ impl Window {
         (0..2).all(|i| self.from[i] <= other.from[i] && other.to[i] <= self.to[i])
     }
 
-    /// The place of a cell of the grid among those that are kept, of the nearest one for a cell beside them.
-    fn at(&self, x: i32, y: i32) -> usize {
-        let (x, y) = (x.clamp(self.from[0], self.to[0] - 1), y.clamp(self.from[1], self.to[1] - 1));
+    /// The nearest cell that is kept, with so many of them side by side.
+    fn near(&self, x: i32, y: i32, wide: i32) -> (i32, i32) {
+        (x.clamp(self.from[0], self.to[0] - wide), y.clamp(self.from[1], self.to[1] - wide))
+    }
+
+    /// The place of a cell of the grid among those that are kept.
+    fn place(&self, x: i32, y: i32) -> usize {
         (y - self.from[1]) as usize * self.width() + (x - self.from[0]) as usize
     }
 
-    /// Fills a row of the grid as far as it is kept.
-    fn fill(self, cells: &mut [f32]) -> impl FnMut(i32, i32, f32, f32, usize) {
+    /// Fills a row of the grid, as far as it is kept if not all of it may be.
+    fn fill(self, all: bool, cells: &mut [f32]) -> impl FnMut(i32, i32, f32, f32, usize) {
         move |y, x, start, step, count| {
-            let (first, last) = ((self.from[0] - x).max(0), (self.to[0] - x).min(count as i32));
-            if first >= last || y < self.from[1] || y >= self.to[1] {
-                return;
+            let (mut first, mut last) = (0, count as i32);
+            if !all {
+                (first, last) = (first.max(self.from[0] - x), last.min(self.to[0] - x));
+                if first >= last || y < self.from[1] || y >= self.to[1] {
+                    return;
+                }
             }
-            let from = self.at(x + first, y);
+            let from = self.place(x + first, y);
             let count = (last - first) as usize;
             let (blocks, _) = cells[from..from + count.next_multiple_of(BLOCK)].as_chunks_mut::<BLOCK>();
-            let mut at: [f32; BLOCK] = std::array::from_fn(|k| (first + k as i32) as f32);
+            let (mut at, last) = (first as f32, last as f32);
+            let high = |at: f32, k: usize| start + step * (at + k as f32);
+            let [blocks @ .., end] = blocks else { return };
             for block in blocks {
-                for (cell, at) in block.iter_mut().zip(&mut at) {
-                    let high = start + step * *at;
-                    *cell = if (*at < last as f32) & (high > *cell) { high } else { *cell };
-                    *at += BLOCK as f32;
+                for (k, cell) in block.iter_mut().enumerate() {
+                    *cell = if high(at, k) > *cell { high(at, k) } else { *cell };
                 }
+                at += BLOCK as f32;
+            }
+            for (k, cell) in end.iter_mut().enumerate() {
+                *cell = if (at + (k as f32) < last) & (high(at, k) > *cell) { high(at, k) } else { *cell };
             }
         }
     }
@@ -141,14 +154,26 @@ impl ShadowMap {
     /// The cells where `look` may ask for the light of these faces.
     fn asked(&self, sight: &Sight, drawn: &[Drawn]) -> Window {
         let (mut low, mut high) = ([f32::MAX; 2], [f32::MIN; 2]);
-        let mut add = |p: Vec3, reach: f32| {
+        let around = |p: Vec3, reach: f32| {
             let (spot, reach) = (self.place(p), reach * self.scale + 1.5);
-            for (i, v) in [spot.x, spot.y].into_iter().enumerate() {
-                low[i] = low[i].min(v - reach);
-                high[i] = high[i].max(v + reach);
-            }
+            [[spot.x - reach, spot.y - reach], [spot.x + reach, spot.y + reach]]
         };
+        // most tiles lie in the middle of what is known already, with all that they carry
+        let (mut last, mut known) = (u16::MAX, false);
         for drawn in drawn {
+            if drawn.tile != last {
+                let tile = &sight.tiles[usize::from(drawn.tile)];
+                let [from, to] = around(tile.mid, tile.reach + ASKED_ABOVE);
+                last = drawn.tile;
+                known = (0..2).all(|i| low[i] <= from[i] && to[i] <= high[i]);
+            }
+            if known {
+                continue;
+            }
+            let mut add = |p: Vec3, reach: f32| {
+                let [from, to] = around(p, reach);
+                (low, high) = ([0, 1].map(|i| low[i].min(from[i])), [0, 1].map(|i| high[i].max(to[i])));
+            };
             let mesh = sight.scene.layers[usize::from(drawn.layer)];
             let face = &mesh.faces[drawn.face as usize];
             let material = &sight.scene.planet.materials[usize::from(face.material)];
@@ -200,17 +225,29 @@ impl ShadowMap {
             }
             let points = &mesh.points[face.first as usize..][..usize::from(face.count)];
             let place = |p: &Point| if figure { sight.grown(p.at, face.mid) } else { p.at };
-            if let (true, [a, b, c, d]) = (figure || face.shut, points) {
-                let corners = [a, b, c, d].map(|p| self.corner(place(p)));
-                quad(self.width, self.height, corners, self.window.fill(&mut self.cells));
-                continue;
+            let mut corners = std::mem::take(&mut self.corners);
+            corners.clear();
+            corners.extend(points.iter().map(|p| self.corner(place(p))));
+            let (mut low, mut high) = ([f32::MAX; 2], [f32::MIN; 2]);
+            for corner in &corners {
+                for (i, v) in [corner.x, corner.y].into_iter().enumerate() {
+                    low[i] = if v < low[i] { v } else { low[i] };
+                    high[i] = if v > high[i] { v } else { high[i] };
+                }
             }
-            let (first, mut last) = (self.corner(place(&points[0])), self.corner(place(&points[1])));
-            for point in &points[2..] {
-                let next = self.corner(place(point));
-                triangle(self.width, self.height, [first, last, next], self.window.fill(&mut self.cells));
-                last = next;
+            // a cell of room, for a corner lies on a finer grid than a number
+            if (0..2).all(|i| high[i] > from[i] - 1. && low[i] < to[i] + 1.) {
+                let all = (0..2).all(|i| low[i] > from[i] + 1. && high[i] < to[i] - 1.);
+                if let (true, &[a, b, c, d]) = (figure || face.shut, &corners[..]) {
+                    quad(self.width, self.height, [a, b, c, d], self.window.fill(all, &mut self.cells));
+                } else {
+                    for next in corners[1..].windows(2) {
+                        let three = [corners[0], next[0], next[1]];
+                        triangle(self.width, self.height, three, self.window.fill(all, &mut self.cells));
+                    }
+                }
             }
+            self.corners = corners;
         }
         for head in mesh.heads.iter().filter(|head| moves && throws[usize::from(head.tile)]) {
             self.round(sight, head);
@@ -223,7 +260,7 @@ impl ShadowMap {
         let up = sight.tiles[usize::from(head.tile)].up;
         let at = self.place(sight.grown(head.neck, head.feet) + up * radius * (1. - 2. * head.sunk));
         let reach = radius * self.scale;
-        let mut row = self.window.fill(&mut self.cells);
+        let mut row = self.window.fill(false, &mut self.cells);
         for y in floor(at.y - reach + 0.5).max(0)..floor(at.y + reach + 0.5).min(self.height) {
             let half = (reach * reach - (y as f32 + 0.5 - at.y).powi(2)).max(0.).sqrt();
             let from = floor(at.x - half + 0.5).max(0);
@@ -258,15 +295,15 @@ impl ShadowMap {
 
     fn light(&self, cells: &[f32], p: Vec3) -> bool {
         let at = self.place(p);
-        cells[self.window.at(at.x as i32, at.y as i32)] <= at.high
+        let (x, y) = self.window.near(at.x as i32, at.y as i32, 1);
+        cells[self.window.place(x, y)] <= at.high
     }
 
     /// Whether more than half of the light arrives, between the four cells around the place.
     pub fn mostly_lit(&self, at: Sunspot) -> bool {
         let (x, y) = (at.x - 0.5, at.y - 0.5);
-        let Window { from, to } = self.window;
-        let (i, j) = (floor(x).clamp(from[0], to[0] - 2), floor(y).clamp(from[1], to[1] - 2));
-        let below = self.window.at(i, j);
+        let (i, j) = self.window.near(floor(x), floor(y), 2);
+        let below = self.window.place(i, j);
         let above = below + self.window.width();
         let rows = [&self.cells[below..below + 2], &self.cells[above..above + 2]];
         let lit = [rows[0][0], rows[0][1], rows[1][0], rows[1][1]].map(|cell| cell <= at.high);

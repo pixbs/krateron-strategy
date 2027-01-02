@@ -119,32 +119,29 @@ fn convex<const N: usize, const M: usize>(
 
     // A row starts at the edges that go down and ends at those that go up; one of the two sides may have all but one. There
     // are many short rows and no two are alike, so the way through them has no branches.
-    let none = Side { here: 0, above: 0, share: 0. };
-    let (mut starts, mut ends) = ([none; M], [Side { here: 1, share: FAR, ..none }; M]);
+    let none = Side { here: 0., above: 0., share: 0. };
+    let (mut starts, mut ends) = ([none; M], [Side { here: 1., share: FAR, ..none }; M]);
     let (mut first, mut second) = (0, 0);
     for (here, along, above) in edges {
         if along > 0 {
-            starts[first] = Side { here: along - 1 - here, above: -above, share: share(along) };
+            starts[first] = Side { here: (along - 1 - here) as f64, above: -above as f64, share: share(along) };
             first += 1;
         } else {
             // a level edge ends a row before it starts or far behind the picture
             let share = if along == 0 { FAR } else { share(-along) };
-            ends[second] = Side { here: here + (-along).max(1), above, share };
+            ends[second] = Side { here: (here + (-along).max(1)) as f64, above: above as f64, share };
             second += 1;
         }
     }
     for y in y0..=y1 {
-        let n = i64::from(y - y0);
-        let from = starts.iter().fold(0, |from, side| side.at(n).max(from));
-        let to = ends.iter().fold(i64::from(x1 - x0) + 1, |to, side| side.at(n).min(to)) - 1;
-        if from <= to {
-            row(
-                y,
-                x0 + from as i32,
-                start + up * n as f32 + right * from as f32,
-                right,
-                (to - from + 1) as usize,
-            );
+        let n = f64::from(y - y0);
+        let from = starts.iter().map(|side| side.at(n)).fold(0., |from, at| if at > from { at } else { from });
+        let end = f64::from(x1 - x0 + 1);
+        let to = ends.iter().map(|side| side.at(n)).fold(end, |to, at| if at < to { at } else { to });
+        // only now cut to whole pixels, for that takes the longest
+        let (from, to) = (from as i32, to as i32);
+        if from < to {
+            row(y, x0 + from, start + up * n as f32 + right * from as f32, right, (to - from) as usize);
         }
     }
 }
@@ -152,11 +149,11 @@ fn convex<const N: usize, const M: usize>(
 /// So many pixels wide is a small triangle at most.
 const FEW: i32 = 4;
 
-/// One side of a triangle: divided by the step to the right it is a number of pixels.
+/// One side of a triangle: divided by the step to the right it is a number of pixels. All but `share` are whole numbers.
 #[derive(Clone, Copy)]
 struct Side {
-    here: i64,
-    above: i64,
+    here: f64,
+    above: f64,
     share: f64,
 }
 
@@ -164,8 +161,8 @@ struct Side {
 const FAR: f64 = 1e6;
 
 impl Side {
-    fn at(&self, row: i64) -> i64 {
-        ((self.here + self.above * row) as f64 * self.share) as i64
+    fn at(&self, row: f64) -> f64 {
+        (self.here + self.above * row) * self.share
     }
 }
 

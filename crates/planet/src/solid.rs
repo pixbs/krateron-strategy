@@ -16,6 +16,7 @@ pub const SMALL: f32 = 2.3;
 pub struct Drawn {
     pub corners: [Corner; 3],
     pub layer: u8,
+    pub tile: u16,
     pub face: u32,
     /// The second point of the triangle in its face; the first one is point 0, the third one follows.
     pub second: u8,
@@ -87,7 +88,7 @@ impl Solids {
                 // the parts of figures, fields and waves are small: with two triangles in one there are half as many short rows
                 let step = 1 + usize::from(small || face.shut);
                 for k in (1..last).step_by(step) {
-                    self.fill(layer, i, k, step == 2 && k + 1 < last);
+                    self.fill((layer, face.tile, i), k, step == 2 && k + 1 < last);
                 }
             }
         }
@@ -144,7 +145,7 @@ impl Solids {
         true
     }
 
-    fn fill(&mut self, layer: usize, face: usize, second: usize, four: bool) {
+    fn fill(&mut self, (layer, tile, face): (usize, u16, usize), second: usize, four: bool) {
         let corners = [self.corners[0], self.corners[second], self.corners[second + 1]];
         let id = self.drawn.len() as u32 + 1;
         let mut there = false;
@@ -169,7 +170,7 @@ impl Solids {
             triangle(width, height, corners, row);
         }
         if there {
-            self.drawn.push(Drawn { corners, layer: layer as u8, face: face as u32, second: second as u8 });
+            self.drawn.push(Drawn { corners, layer: layer as u8, tile, face: face as u32, second: second as u8 });
         }
     }
 }
