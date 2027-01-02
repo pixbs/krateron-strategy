@@ -60,7 +60,7 @@ Measured by the bots, `cargo x play marble`. Blue is the Commander everywhere, o
 | card | | His new wall has a gap. / It shuts in three turns. |
 | start | Commander, worried | Question one. Would you wait, please? The wall has a gap. It is finished in three turns. |
 | start | Hood, glad | A wall with a gap. That is my kind of wall. |
-| start | Ring, thinking | The gap shuts with your fourth turn. Land cut off behind it founds a base, but only on a tile without a unit. |
+| start | Ring, thinking | The gap shuts when your fourth turn begins. Land cut off behind it founds a base, but only on a tile without a unit. |
 | midway | Commander, glad | There. Finished. I hope you waited. |
 | midway | Ring, thinking | His wall ends in the wild spires on the left. They let us through. |
 | midway2 | Commander, surprised | You are behind the wall. Already. Write that down. |
@@ -116,7 +116,7 @@ Measured by the bots, `cargo x play marble`. Blue is the Commander everywhere, o
 | start | Commander, calm | Question four. How near may a wall stand? Here is the first. Each new one comes nearer, until you say stop. |
 | start | Hood, surprised | But we never say anything. |
 | start | Commander, glad | No. That makes it so interesting. |
-| start | Ring, thinking | Walls come with your turns 4 and 7, between the spires. Where one of us stands, he cannot build. |
+| start | Ring, thinking | Walls come as your turns 4 and 7 begin, between the spires. Where one of us stands, he cannot build. |
 | midway | Commander, glad | The second wall. Is that too near? You would say so, would you not? |
 | midway2 | Hood, worried | Stop. Stop! Why does nobody write that down? |
 | midway2 | Commander, calm | Not you, please. I am asking the quiet one. |

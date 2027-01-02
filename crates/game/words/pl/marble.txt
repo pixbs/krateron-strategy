@@ -73,7 +73,7 @@ planet.111.card: Pięć murów, i to dookoła.|Pomyślał o wszystkim.
 planet.111.start.1.commander: Ostatnie pytanie na tej stronie. Czy jest mur, przez który nikt nie przejdzie? Oto pięć, i to dookoła.
 planet.111.start.2.commander: Tym razem ani luki, ani tylnych drzwi. Nauczyliśmy się tego od Państwa.
 planet.111.start.3.hood: Dookoła czego?
-planet.111.start.4.ring: Dookoła nas. Zbudowali je podczas naszego lądowania. My jesteśmy w środku, ziemia na zewnątrz. Bierz taran i mur po murze.
+planet.111.start.4.ring: Dookoła nas. Zbudowali je podczas naszego lądowania. My jesteśmy w środku, ziemia na zewnątrz. Bierz taran i burz mur po murze.
 planet.111.midway.1.commander: Są Państwo w połowie drogi na zewnątrz. Ten z notesem ma teraz biurko w środku. Proszę nie zwracać na niego uwagi.
 planet.111.win.1.commander: Pięć murów, pięć odpowiedzi. I za każdym razem ta sama. Na wylot.
 planet.111.win.2.commander: Czyli żaden mur się Państwu nie podoba.

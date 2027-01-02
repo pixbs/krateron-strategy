@@ -8,9 +8,9 @@ galaxy.marble.loss.1.commander: Questa non era ancora una risposta. Facciamo dom
 
 planet.107: Muro incompiuto
 planet.107.card: Il suo nuovo muro ha un varco.|Si chiude fra tre turni.
-planet.107.start.1.commander: Domanda uno. Aspettereste, per favore? Il muro ha un varco. Fra tre turni è finito.
+planet.107.start.1.commander: Domanda uno. Potreste aspettare, per favore? Il muro ha un varco. Fra tre turni è finito.
 planet.107.start.2.hood: Un muro con un varco. Ecco un muro che fa per me.
-planet.107.start.3.ring: Il varco si chiude al tuo quarto turno. Di là, la terra tagliata fuori fonda una base, ma solo su una casella senza unità.
+planet.107.start.3.ring: Il varco si chiude all'inizio del tuo quarto turno. Di là, la terra tagliata fuori fonda una base, ma solo su una casella senza unità.
 planet.107.midway.1.commander: Ecco. Finito. Spero che abbiate aspettato.
 planet.107.midway.2.ring: A sinistra il suo muro finisce tra le guglie selvatiche. Quelle ci lasciano passare.
 planet.107.midway2.1.commander: Siete oltre il muro. Di già. Soldato, prendi nota.
@@ -49,7 +49,7 @@ planet.109.win.1.commander: Risposta tre: la seconda compagnia. No, la prima. Le
 planet.109.win.2.hood: Hanno costruito un muro l'una contro l'altra.
 planet.109.win.3.commander: Il loro migliore. Nessuna delle due lo ammetterà mai.
 planet.109.again.1.commander: Le compagnie hanno fatto pace. Chiedono quale delle due attaccherete per prima.
-planet.109.hardstart.1.commander: Stavolta il loro muro l'hanno costruito il primo giorno. Adesso non hanno altro da fare che aspettarvi.
+planet.109.hardstart.1.commander: Stavolta hanno costruito il muro fra loro due già il primo giorno. Adesso non hanno altro da fare che aspettarvi.
 planet.109.visit.1.commander: Saluti dalle due compagnie.|Ognuna ne manda di più.
 
 planet.110: Dite basta
@@ -57,11 +57,11 @@ planet.110.card: I muri si avvicinano.|Lui aspetta che tu dica basta.
 planet.110.start.1.commander: Domanda quattro. Quanto può avvicinarsi un muro? Ecco il primo. Ogni muro nuovo sarà più vicino, finché non dite basta.
 planet.110.start.2.hood: Ma noi non diciamo mai niente.
 planet.110.start.3.commander: Appunto. È questo il bello.
-planet.110.start.4.ring: Arrivano muri ai tuoi turni 4 e 7, fra le guglie. Dove sta una nostra unità, lui non può costruire.
+planet.110.start.4.ring: Arrivano muri all'inizio dei tuoi turni 4 e 7, fra le guglie. Dove sta una nostra unità, lui non può costruire.
 planet.110.midway.1.commander: Il secondo muro. È troppo vicino? Me lo direste, vero?
 planet.110.midway2.1.hood: Basta. Basta! Perché nessuno prende nota?
 planet.110.midway2.2.commander: Non Lei, per favore. Lo chiedo a chi non parla mai.
-planet.110.win.1.commander: Risposta quattro: nessun muro è troppo vicino. Eravate già dall'altra parte prima che potessi richiederlo.
+planet.110.win.1.commander: Risposta quattro: nessun muro è troppo vicino. Eravate già dall'altra parte prima che potessi chiederlo di nuovo.
 planet.110.win.2.hood: Io ho detto basta. Due volte.
 planet.110.win.3.commander: L'abbiamo scritto. È a pagina nove, alla voce rumori.
 planet.110.again.1.commander: Vorremmo riprovare la domanda quattro. Forse oggi direte basta.
@@ -79,7 +79,7 @@ planet.111.win.1.commander: Cinque muri, cinque risposte. Ed è sempre la stessa
 planet.111.win.2.commander: Quindi non c'è un muro che vi piaccia.
 planet.111.win.3.ring: Erano buoni muri. Ma per cent'anni non è venuto nessuno. Da dove si entra?
 planet.111.win.4.commander: Da dove si entra? Da nessuna parte. L'idea era proprio quella.
-planet.111.win.5.hood: Una porta è carina. Alla porta la gente bussa.
+planet.111.win.5.hood: Ci vorrebbe una porta. Alla porta la gente bussa.
 planet.111.win.6.commander: Una porta. Così il muro resta in piedi, e la gente viene lo stesso. Cent'anni, e nessuno ci ha pensato. Soldato, prendi nota.
 planet.111.win.7.commander: Pagina tre, allora. Adesso parla solo di porte. Mancano ottantotto pagine.
 planet.111.win.8.hood: Non dovevo dire porta.

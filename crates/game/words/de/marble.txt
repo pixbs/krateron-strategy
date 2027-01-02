@@ -10,7 +10,7 @@ planet.107: Die unfertige Mauer
 planet.107.card: Die neue Mauer hat eine Lücke.|In drei Zügen ist sie zu.
 planet.107.start.1.commander: Frage eins. Würden Sie bitte warten? Die Mauer hat noch eine Lücke. In drei Zügen ist sie fertig.
 planet.107.start.2.hood: Eine Mauer mit Lücke. So mag ich Mauern.
-planet.107.start.3.ring: Mit deinem vierten Zug geht die Lücke zu. Abgeschnittenes Land dahinter gründet eine Basis, aber nur auf einem Feld ohne Einheit.
+planet.107.start.3.ring: Beginnt dein vierter Zug, geht die Lücke zu. Abgeschnittenes Land dahinter gründet eine Basis, aber nur auf einem Feld ohne Einheit.
 planet.107.midway.1.commander: So. Fertig. Ich hoffe, Sie haben gewartet.
 planet.107.midway.2.ring: Links endet seine Mauer in den wilden Felsnadeln. Die lassen uns durch.
 planet.107.midway2.1.commander: Sie sind hinter der Mauer. Jetzt schon. Aufschreiben.
@@ -47,9 +47,9 @@ planet.109.midway.1.commander: Endlich sind sie sich einmal einig: eine Mauer zw
 planet.109.midway.2.hood: Und jetzt schauen beide zu uns.
 planet.109.win.1.commander: Antwort drei: die zweite Kompanie. Nein, die erste. Sie sind durch beide hindurch. Beide aufschreiben.
 planet.109.win.2.hood: Die haben eine Mauer gegeneinander gebaut.
-planet.109.win.3.commander: Ihre beste. Zugeben wird das keine von beiden.
+planet.109.win.3.commander: Die beste, die sie haben. Zugeben wird das keine von beiden.
 planet.109.again.1.commander: Die Kompanien haben sich versöhnt. Beide wüssten gern, welche Sie zuerst angreifen.
-planet.109.hardstart.1.commander: Diesmal stand ihre Mauer schon am ersten Tag. Jetzt haben sie nichts mehr zu tun, als auf Sie zu warten.
+planet.109.hardstart.1.commander: Diesmal stand die Mauer zwischen ihnen schon am ersten Tag. Jetzt haben sie nichts mehr zu tun, als auf Sie zu warten.
 planet.109.visit.1.commander: Beide Kompanien grüßen Sie.|Jede noch mehr als die andere.
 
 planet.110: Sagen Sie Stopp
@@ -57,7 +57,7 @@ planet.110.card: Die Mauern kommen näher.|Er wartet auf dein Stopp.
 planet.110.start.1.commander: Frage vier. Wie nah darf eine Mauer stehen? Hier ist die erste. Jede neue kommt näher, bis Sie Stopp sagen.
 planet.110.start.2.hood: Aber wir sagen doch nie etwas.
 planet.110.start.3.commander: Eben. Darum ist es ja so spannend.
-planet.110.start.4.ring: Mit deinen Zügen 4 und 7 kommen Mauern, zwischen den Felsnadeln. Wo eine Einheit von uns steht, kann er nicht bauen.
+planet.110.start.4.ring: Zu Beginn deiner Züge 4 und 7 kommen Mauern, zwischen den Felsnadeln. Wo eine Einheit von uns steht, kann er nicht bauen.
 planet.110.midway.1.commander: Die zweite Mauer. Ist das zu nah? Sie würden es doch sagen, oder?
 planet.110.midway2.1.hood: Stopp. Stopp! Warum schreibt das keiner auf?
 planet.110.midway2.2.commander: Nicht Sie, bitte. Ich frage die stille Person neben Ihnen.
@@ -74,7 +74,7 @@ planet.111.start.1.commander: Die letzte Frage auf dieser Seite. Gibt es eine Ma
 planet.111.start.2.commander: Diesmal keine Lücke und keine Hintertür. Wir haben von Ihnen gelernt.
 planet.111.start.3.hood: Rund um was herum?
 planet.111.start.4.ring: Um uns. Sie haben gebaut, während wir gelandet sind. Wir sind drinnen, das Land ist draußen. Nimm die Ramme, Mauer für Mauer.
-planet.111.midway.1.commander: Sie sind schon halb draußen. Der mit dem Notizblock hat jetzt drinnen einen Schreibtisch. Beachten Sie ihn gar nicht.
+planet.111.midway.1.commander: Sie sind schon halb draußen. Der mit dem Notizblock hat jetzt drinnen einen Schreibtisch. Beachten Sie ihn einfach nicht.
 planet.111.win.1.commander: Fünf Mauern, fünf Antworten. Und jedes Mal dieselbe: hindurch.
 planet.111.win.2.commander: Dann gibt es wohl keine Mauer, die Ihnen gefällt.
 planet.111.win.3.ring: Es waren gute Mauern. Aber hundert Jahre lang ist niemand gekommen. Wo ist der Eingang?

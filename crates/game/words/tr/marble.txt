@@ -10,7 +10,7 @@ planet.107: Bitmemiş duvar
 planet.107.card: Yeni duvarda bir gedik var.|Üç tur sonra kapanıyor.
 planet.107.start.1.commander: Birinci soru. Biraz bekler misiniz, lütfen? Duvarda bir gedik kaldı. Üç tura bitmiş olur.
 planet.107.start.2.hood: Gediği olan bir duvar. Tam bana göre.
-planet.107.start.3.ring: Gedik senin dördüncü turunda kapanıyor. Arkasında bağlantısı kesilen toprak bir üs kurar, ama yalnızca birimsiz bir karoda.
+planet.107.start.3.ring: Gedik senin dördüncü turunun başında kapanıyor. Arkasında bağlantısı kesilen toprak bir üs kurar, ama yalnızca birimsiz bir karoda.
 planet.107.midway.1.commander: İşte. Bitti. Umarım beklemişsinizdir.
 planet.107.midway.2.ring: Komutanın duvarı solda sivri kayalarda bitiyor. Onların içinden geçebiliriz.
 planet.107.midway2.1.commander: Duvarın arkasındasınız. Hem de şimdiden. Yaz bunu.
@@ -39,7 +39,7 @@ planet.108.hardstart.1.commander: Biz de öğreniyoruz. Artık iki duvar da kal�
 planet.108.visit.1.commander: İki duvar da onarıldı.|Buyurun, yine yıkın.
 
 planet.109: İki bölük
-planet.109.card: İki bölük, iki duvar.|İkisi de saldırı istiyor.
+planet.109.card: İki bölük, iki duvar.|İkisi de saldırını bekliyor.
 planet.109.start.1.commander: Üçüncü soru. Hangi bölüğüm duvarını daha iyi savunuyor? Birinci bölük solda, ikincisi sağda.
 planet.109.start.2.commander: Araları iyi değil. İkisi de en çok kendi duvarını beğendiğinizi söylüyor.
 planet.109.start.3.ring: İki rakip var, birbirlerinden de toprak alıyorlar. Bu kavga uzun sürmez. Bundan yararlan.
@@ -57,7 +57,7 @@ planet.110.card: Duvarlar yaklaşıyor.|Komutan dur demeni bekliyor.
 planet.110.start.1.commander: Dördüncü soru. Bir duvar ne kadar yakın durabilir? Bu birincisi. Siz dur diyene kadar her yenisi daha yakına gelir.
 planet.110.start.2.hood: Ama biz hiçbir şey demeyiz ki.
 planet.110.start.3.commander: Evet, demezsiniz. İlginç olan da bu.
-planet.110.start.4.ring: Senin dördüncü ve yedinci turunda sivri kayaların arasına birer duvar örüyor. Bir birimimizin durduğu yere öremez.
+planet.110.start.4.ring: Senin dördüncü ve yedinci turunun başında Komutan sivri kayaların arasına birer duvar örer. Birimimizin durduğu yere öremez.
 planet.110.midway.1.commander: İkinci duvar. Çok mu yakın? Öyle olsa söylerdiniz, değil mi?
 planet.110.midway2.1.hood: Dur. Dur! Bunu neden kimse yazmıyor?
 planet.110.midway2.2.commander: Siz değil, lütfen. Ben sessiz olana soruyorum.

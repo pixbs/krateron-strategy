@@ -10,7 +10,7 @@ planet.107: Muralha inacabada
 planet.107.card: A muralha nova tem uma brecha.|Ela fecha em três turnos.
 planet.107.start.1.commander: Pergunta um. Poderiam esperar, por favor? A muralha ainda tem uma brecha. Fica pronta em três turnos.
 planet.107.start.2.hood: Uma muralha com brecha. Dessas eu gosto.
-planet.107.start.3.ring: A brecha fecha no começo do seu quarto turno. Terra isolada atrás dela funda uma base, mas só em uma casa sem unidade.
+planet.107.start.3.ring: A brecha fecha no começo do seu quarto turno. Terra isolada atrás da muralha funda uma base, mas só em uma casa sem unidade.
 planet.107.midway.1.commander: Pronto. Terminamos. Tomara que tenham esperado.
 planet.107.midway.2.ring: À esquerda, a muralha dele termina em agulhas de rocha. Elas nos deixam passar.
 planet.107.midway2.1.commander: Vocês estão atrás da muralha. Já. Anote isso, soldado.

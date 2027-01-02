@@ -7,10 +7,10 @@ galaxy.marble.begin.4.hood: Quatre-vingt-dix pages. Moi qui espérais une visite
 galaxy.marble.loss.1.commander: Ce n’était pas encore une réponse. Disons demain, même mur ?
 
 planet.107: Le mur inachevé
-planet.107.card: Son nouveau mur a une brèche.|Elle ferme dans trois tours.
+planet.107.card: Son nouveau mur a une brèche.|Dans 3 tours, elle se ferme.
 planet.107.start.1.commander: Question un. Voudriez-vous attendre, s’il vous plaît ? Le mur a une brèche. Il sera fini dans trois tours.
 planet.107.start.2.hood: Un mur avec une brèche. Ça, c’est un mur comme je les aime.
-planet.107.start.3.ring: La brèche ferme à ton quatrième tour. Derrière, un terrain isolé fonde une base, mais seulement sur une case sans unité.
+planet.107.start.3.ring: La brèche se referme au début de ton quatrième tour. Derrière, un terrain isolé fonde une base, mais seulement sur une case sans unité.
 planet.107.midway.1.commander: Voilà. Fini. J’espère que vous avez attendu.
 planet.107.midway.2.ring: À gauche, son mur finit dans les aiguilles sauvages. Elles nous laissent passer.
 planet.107.midway2.1.commander: Vous êtes derrière le mur. Déjà. Notez ça, soldat.
@@ -49,7 +49,7 @@ planet.109.win.1.commander: Réponse trois : la seconde compagnie. Non, la prem
 planet.109.win.2.hood: Elles ont construit un mur l’une contre l’autre.
 planet.109.win.3.commander: Leur meilleur. Aucune des deux ne voudra l’admettre.
 planet.109.again.1.commander: Les compagnies se sont réconciliées. Elles demandent laquelle vous attaquerez en premier.
-planet.109.hardstart.1.commander: Cette fois, elles ont construit leur mur dès le premier jour. Elles n’ont plus rien à faire, sauf vous attendre.
+planet.109.hardstart.1.commander: Cette fois, elles ont bâti le mur entre elles dès le premier jour. Elles n’ont plus rien à faire, sauf vous attendre.
 planet.109.visit.1.commander: Les compagnies vous saluent.|Chacune plus que l’autre.
 
 planet.110: Dites stop
@@ -57,7 +57,7 @@ planet.110.card: Les murs se rapprochent.|Il attend que tu dises stop.
 planet.110.start.1.commander: Question quatre. Jusqu’où un mur peut-il venir ? Voici le premier. Les autres viendront plus près, jusqu’à ce que vous disiez stop.
 planet.110.start.2.hood: Mais on ne dit jamais rien, nous.
 planet.110.start.3.commander: Justement. C’est ce qui rend la chose si intéressante.
-planet.110.start.4.ring: Des murs arrivent à tes tours 4 et 7, entre les aiguilles. Là où se tient une de nos unités, il ne peut pas construire.
+planet.110.start.4.ring: Des murs arrivent au début de tes tours 4 et 7, entre les aiguilles. Là où se tient une de nos unités, il ne peut pas construire.
 planet.110.midway.1.commander: Le deuxième mur. Est-ce trop près ? Vous me le diriez, n’est-ce pas ?
 planet.110.midway2.1.hood: Stop. Stop ! Pourquoi personne ne note ça ?
 planet.110.midway2.2.commander: Pas vous, je vous prie. Je demande à la personne qui ne dit rien.
@@ -75,7 +75,7 @@ planet.111.start.2.commander: Ni brèche ni porte de derrière, cette fois. Nous
 planet.111.start.3.hood: Tout autour de quoi ?
 planet.111.start.4.ring: De nous. Ils ont construit pendant qu’on atterrissait. On est dedans, le terrain est dehors. Prends le bélier, mur après mur.
 planet.111.midway.1.commander: Vous êtes à moitié dehors. Celui qui prend des notes a maintenant un bureau à l’intérieur. Ne faites pas attention à lui.
-planet.111.win.1.commander: Cinq murs, cinq réponses. Et chaque fois la même : à travers.
+planet.111.win.1.commander: Cinq murs, cinq réponses. Et chaque fois la même : vous passez à travers.
 planet.111.win.2.commander: Alors, aucun mur ne vous plaît.
 planet.111.win.3.ring: C’étaient de bons murs. Mais en cent ans, personne n’est venu. Par où entre-t-on ?
 planet.111.win.4.commander: Par où on entre ? Nulle part. C’était justement l’idée.

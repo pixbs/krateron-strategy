@@ -10,13 +10,13 @@ planet.107: Tembok belum jadi
 planet.107.card: Tembok barunya bercelah.|Tiga giliran lagi tertutup.
 planet.107.start.1.commander: Pertanyaan satu. Sudikah Anda menunggu? Temboknya masih bercelah. Tiga giliran lagi selesai.
 planet.107.start.2.hood: Tembok yang ada celahnya. Itu baru tembok kesukaanku.
-planet.107.start.3.ring: Celahnya tertutup pada giliranmu yang keempat. Lahan yang terputus di baliknya mendirikan markas, tapi hanya di petak tanpa unit.
+planet.107.start.3.ring: Celahnya tertutup di awal giliranmu yang keempat. Lahan yang terputus di baliknya mendirikan markas, tapi hanya di petak tanpa unit.
 planet.107.midway.1.commander: Nah, sudah selesai. Semoga Anda tadi menunggu.
 planet.107.midway.2.ring: Di kiri, temboknya berakhir di karang liar. Karang bisa kita lewati.
 planet.107.midway2.1.commander: Anda sudah di balik tembok. Secepat ini. Catat itu.
 planet.107.win.1.commander: Jawaban satu sudah dicatat. Anda tidak suka menunggu. Saya juga tidak, setelah seratus tahun.
 planet.107.win.2.commander: Dulu kami membuat pendobrak untuk menguji tembok sendiri. Tidak ada yang mau mendorongnya. Silakan Anda bawa.
-planet.107.win.3.ring: Dobrak. Dengan itu unit pangkat 2 bisa masuk ke menara, seperti pangkat 3. Mulai planet berikutnya, keahlian itu milikmu.
+planet.107.win.3.ring: Ini keahlian Dobrak. Dengan itu unit pangkat 2 bisa masuk ke menara, seperti pangkat 3. Milikmu mulai planet berikutnya.
 planet.107.win.4.hood: Dia malah memberi kita alat perusak temboknya sendiri.
 planet.107.win.5.commander: Tentu saja. Kalau tidak, bagaimana Anda menjawab pertanyaan dua?
 planet.107.again.1.commander: Selamat pagi. Celahnya terbuka, seperti dulu. Saya tidak tega menutupnya.
@@ -49,15 +49,15 @@ planet.109.win.1.commander: Jawaban tiga: kompi dua. Bukan, kompi satu. Anda men
 planet.109.win.2.hood: Mereka membangun tembok untuk saling menghalangi.
 planet.109.win.3.commander: Itu tembok terbaik mereka. Keduanya tidak akan mengakuinya.
 planet.109.again.1.commander: Kedua kompi sudah berteman lagi. Mereka bertanya siapa yang akan Anda serang lebih dulu.
-planet.109.hardstart.1.commander: Kali ini mereka membangun temboknya sejak hari pertama. Sekarang kerja mereka tinggal menunggu Anda.
-planet.109.visit.1.commander: Kedua kompi kirim salam.|Masing-masing lebih banyak.
+planet.109.hardstart.1.commander: Kali ini tembok di antara mereka sudah berdiri sejak hari pertama. Sekarang kerja mereka tinggal menunggu Anda.
+planet.109.visit.1.commander: Kedua kompi kirim salam.|Dua-duanya mengaku terbanyak.
 
 planet.110: Bilang berhenti
 planet.110.card: Temboknya makin dekat.|Dia menunggu kata berhenti.
 planet.110.start.1.commander: Pertanyaan empat. Seberapa dekat tembok boleh berdiri? Ini yang pertama. Berikutnya makin dekat, sampai Anda bilang berhenti.
 planet.110.start.2.hood: Tapi kami tak pernah bilang apa-apa.
 planet.110.start.3.commander: Memang tidak. Justru itu yang menarik.
-planet.110.start.4.ring: Tembok muncul pada giliranmu yang ke-4 dan ke-7, di antara karang. Di tempat unit kita berdiri, dia tak bisa membangun.
+planet.110.start.4.ring: Tembok muncul di awal giliranmu yang ke-4 dan ke-7, di antara karang. Di tempat unit kita berdiri, dia tak bisa membangun.
 planet.110.midway.1.commander: Tembok kedua. Terlalu dekat? Kalau ya, Anda pasti bilang, bukan?
 planet.110.midway2.1.hood: Berhenti. Berhenti! Kenapa tak ada yang mencatatnya?
 planet.110.midway2.2.commander: Bukan Anda, maaf. Saya bertanya kepada yang pendiam itu.

@@ -10,7 +10,7 @@ planet.107: 没修完的墙
 planet.107.card: 他的新墙有个缺口。|再过3回合就堵上。
 planet.107.start.1.commander: 第一题。您能等等吗？墙上还有个缺口，再过3回合就修好。
 planet.107.start.2.hood: 带缺口的墙。我就爱这种。
-planet.107.start.3.ring: 第4回合，缺口就堵上。墙后被切断的土地会新建基地，但只能在没有小队的格子上。
+planet.107.start.3.ring: 第4回合一开始，缺口就堵上。墙后被切断的土地会新建基地，但只能在没有小队的格子上。
 planet.107.midway.1.commander: 好了，修完了。但愿您真的等了。
 planet.107.midway.2.ring: 他的墙，左边到石林为止。石林拦不住我们。
 planet.107.midway2.1.commander: 您到墙后面了。这么快。记下来。
@@ -52,12 +52,12 @@ planet.109.again.1.commander: 两个连队和好了。他们想知道，您先�
 planet.109.hardstart.1.commander: 这次，中间那道墙第一天就修好了。他们现在没事可做，专等您来。
 planet.109.visit.1.commander: 两个连队都向您问好。|一个比一个热情。
 
-planet.110: 说停就停
+planet.110: 请喊停
 planet.110.card: 墙越来越近。|他就等你说一声“停”。
 planet.110.start.1.commander: 第四题。墙可以修到多近？这是第一道。往后一道比一道近，直到您说“停”。
 planet.110.start.2.hood: 可我们从来不说话啊。
 planet.110.start.3.commander: 是啊。有意思就在这儿。
-planet.110.start.4.ring: 第4和第7回合，他会在石林之间修墙。我们有小队站着的格子，他修不了。
+planet.110.start.4.ring: 第4和第7回合一开始，他会在石林之间修墙。我们有小队站着的格子，他修不了。
 planet.110.midway.1.commander: 第二道墙。是不是太近了？太近的话，您会说的吧？
 planet.110.midway2.1.hood: 停。停！怎么没人记下来？
 planet.110.midway2.2.commander: 不是问您。我们问的是安静的那位。

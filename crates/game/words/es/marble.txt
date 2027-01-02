@@ -11,7 +11,7 @@ planet.107: La muralla a medias
 planet.107.card: Muralla nueva, con un hueco.|Se cierra en tres turnos.
 planet.107.start.1.commander: Pregunta uno. ¿Podría esperar, por favor? La muralla tiene un hueco. Estará lista en tres turnos.
 planet.107.start.2.hood: Una muralla con hueco. De las que me gustan a mí.
-planet.107.start.3.ring: El hueco se cierra con tu cuarto turno. El terreno que quede aislado detrás funda una base, pero solo en una casilla sin unidad.
+planet.107.start.3.ring: El hueco se cierra al empezar tu cuarto turno. El terreno que quede aislado detrás funda una base, pero solo en una casilla sin unidad.
 planet.107.midway.1.commander: Ya está. Terminada. Confío en que haya esperado.
 planet.107.midway.2.ring: A la izquierda, la muralla termina en las agujas salvajes. Esas nos dejan pasar.
 planet.107.midway2.1.commander: Ya está usted detrás de la muralla. Tan pronto. Apunte eso, soldado.
@@ -26,7 +26,7 @@ planet.107.visit.1.commander: El hueco sigue abierto.|Lo dejamos así, para uste
 
 planet.108: El ariete
 planet.108.card: Dos murallas, de mar a mar.|Sin hueco. Te dio un ariete.
-planet.108.start.1.commander: Pregunta dos. ¿Delgada o gruesa? La primera muralla tiene una torre de fondo; la segunda, dos.
+planet.108.start.1.commander: Pregunta dos. ¿Delgada o gruesa? La primera muralla tiene una torre de grosor; la segunda, dos.
 planet.108.start.2.commander: Esta vez no hay hueco, ni forma de rodearlas. Lo comprobé yo mismo.
 planet.108.start.3.ring: Aquí ya tienes el Ariete. Un rango 2 entra en una torre, y la torre desaparece.
 planet.108.start.4.hood: Qué falta me hace la puerta de atrás.
@@ -49,8 +49,8 @@ planet.109.midway.2.hood: Y ahora las dos nos miran a nosotros.
 planet.109.win.1.commander: Respuesta tres: la segunda compañía. No, la primera. Usted atravesó las dos. Apunte las dos, soldado.
 planet.109.win.2.hood: Levantaron una muralla la una contra la otra.
 planet.109.win.3.commander: La mejor que tienen. Ninguna lo va a admitir.
-planet.109.again.1.commander: Las compañías ya hicieron las paces. Preguntan a cuál piensa atacar primero.
-planet.109.hardstart.1.commander: Esta vez levantaron la muralla el primer día. Ya no tienen nada que hacer, salvo esperar su ataque.
+planet.109.again.1.commander: Las compañías ya hicieron las paces. Preguntan a cuál de las dos atacará usted primero.
+planet.109.hardstart.1.commander: Esta vez levantaron la muralla entre las dos el primer día. Ya no tienen nada que hacer, salvo esperar su ataque.
 planet.109.visit.1.commander: Saludos de las dos compañías.|Cada una asegura enviar más.
 
 planet.110: Diga basta
@@ -58,11 +58,11 @@ planet.110.card: Las murallas se acercan.|Él espera que digas basta.
 planet.110.start.1.commander: Pregunta cuatro. ¿Cuánto puede acercarse una muralla? Esta es la primera. Las siguientes, cada vez más cerca, hasta que diga basta.
 planet.110.start.2.hood: Pero si nosotros nunca decimos nada.
 planet.110.start.3.commander: Exacto. Por eso es tan interesante.
-planet.110.start.4.ring: Llegan murallas con tus turnos 4 y 7, entre las agujas. Donde haya una unidad nuestra, no puede construir.
+planet.110.start.4.ring: Llegan murallas al empezar tus turnos 4 y 7, entre las agujas. Donde haya una unidad nuestra, no puede construir.
 planet.110.midway.1.commander: La segunda muralla. ¿Está demasiado cerca? Usted me lo diría, ¿verdad?
 planet.110.midway2.1.hood: Basta. ¡Basta! ¿Por qué nadie apunta eso?
 planet.110.midway2.2.commander: Usted no, por favor. Le pregunto a quien nunca dice nada.
-planet.110.win.1.commander: Respuesta cuatro: ninguna muralla está demasiado cerca. Ya la había cruzado cuando fui a preguntar otra vez.
+planet.110.win.1.commander: Respuesta cuatro: ninguna muralla está demasiado cerca. Cuando quise preguntar otra vez, usted ya estaba al otro lado.
 planet.110.win.2.hood: Yo dije basta. Dos veces.
 planet.110.win.3.commander: Lo tenemos. Está en la página nueve, en el apartado de ruidos.
 planet.110.again.1.commander: Nos gustaría repetir la pregunta cuatro. Quizá hoy diga basta.

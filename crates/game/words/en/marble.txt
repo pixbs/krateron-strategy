@@ -15,7 +15,7 @@ planet.107.card: His new wall has a gap.|It shuts in three turns.
 planet.107.start.1.commander: Question one. Would you wait, please? The wall has a gap. It is finished in three turns.
 planet.107.start.2.hood: A wall with a gap. That is my kind of wall.
 # Ring to the player. A rule and a warning: land without a base founds one, but never where a unit stands. Full of units it is lost.
-planet.107.start.3.ring: The gap shuts with your fourth turn. Land cut off behind it founds a base, but only on a tile without a unit.
+planet.107.start.3.ring: The gap shuts when your fourth turn begins. Land cut off behind it founds a base, but only on a tile without a unit.
 # The gap is shut now. Perhaps the player waited, perhaps not.
 planet.107.midway.1.commander: There. Finished. I hope you waited.
 # Ring to the player: there is still a way. "Spires": the wild rock, a unit can walk into it. "They": the spires.
@@ -81,7 +81,7 @@ planet.110.start.2.hood: But we never say anything.
 # He answers Hood.
 planet.110.start.3.commander: No. That makes it so interesting.
 # Ring to the player. "He": the Commander.
-planet.110.start.4.ring: Walls come with your turns 4 and 7, between the spires. Where one of us stands, he cannot build.
+planet.110.start.4.ring: Walls come as your turns 4 and 7 begin, between the spires. Where one of us stands, he cannot build.
 planet.110.midway.1.commander: The second wall. Is that too near? You would say so, would you not?
 # Hood shouts it at the Commander. Nobody has asked him.
 planet.110.midway2.1.hood: Stop. Stop! Why does nobody write that down?
