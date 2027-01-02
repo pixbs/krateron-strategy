@@ -565,6 +565,8 @@ logbook.ring.1: Aku pegang hitungannya. Kamu pegang planetnya.
 logbook.ring.2: Kaum basal bersatu lagi. Kita lihat siapa saja yang ada di luar sana.
 logbook.ring.3: Tudung sekarang ikut kita. Aku tidak ditanya.
 logbook.ring.4: Mereka semua mau sesuatu darimu. Aku punya daftarnya.
+logbook.other.1: Aku pegang hitungannya. Aku yang bilang duluan.
+logbook.other.2: Kami berdua tak mau tukar. Itu juga aku yang bilang duluan.
 logbook.hood.1: Jangan lihat aku. Biasa saja.
 logbook.hood.2: Kamu tak pernah menolak. Jadi, aku ikut.
 logbook.hood.3: Di versiku, sebagian besar itu jasaku.

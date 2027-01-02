@@ -596,6 +596,8 @@ logbook.ring.1: Ich führe Buch. Du führst uns.
 logbook.ring.2: Basalt ist wieder ein einziges Volk. Mal sehen, wer noch da draußen ist.
 logbook.ring.3: Kapuze reist jetzt mit. Mich hat niemand gefragt.
 logbook.ring.4: Alle wollten etwas von dir. Ich habe eine Liste geführt.
+logbook.other.1: Ich führe Buch. Das habe ich zuerst gesagt.
+logbook.other.2: Keiner von uns würde tauschen. Auch das habe ich zuerst gesagt.
 logbook.hood.1: Sieh mich nicht an. Tu ganz normal.
 logbook.hood.2: Du hast nie Nein gesagt. Da bin ich.
 logbook.hood.3: In meiner Version mache ich das meiste.

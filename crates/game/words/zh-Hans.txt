@@ -557,6 +557,8 @@ logbook.ring.1: 数数归我，星球归你。
 logbook.ring.2: 玄武岩的族人又是一家了。现在去看看，外面还有谁。
 logbook.ring.3: 兜帽现在跟着我们了。没人问过我。
 logbook.ring.4: 他们个个都有事求你。我列了张单子。
+logbook.other.1: 数数归我。这话是我先说的。
+logbook.other.2: 我们两个都不换。这话也是我先说的。
 logbook.hood.1: 别看我。装得自然点。
 logbook.hood.2: 你又没说不行。所以我就来了。
 logbook.hood.3: 按我的说法，这些事大半是我干的。

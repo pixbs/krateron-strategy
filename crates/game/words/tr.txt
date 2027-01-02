@@ -563,6 +563,8 @@ logbook.ring.1: Hesabı ben tutarım, gezegenleri sen.
 logbook.ring.2: Bazalt halkı yeniden bir. Bakalım dışarıda başka kimler var.
 logbook.ring.3: Kukuleta artık bizimle geliyor. Bana soran olmadı.
 logbook.ring.4: Hepsi senden bir şey istedi. Listesini tuttum.
+logbook.other.1: Hesabı ben tutarım. Bunu ilk ben söyledim.
+logbook.other.2: İkimiz de takas etmezdik. Bunu da ilk ben söyledim.
 logbook.hood.1: Bana bakma. Normal davran.
 logbook.hood.2: Hiç hayır demedin. Ben de geldim işte.
 logbook.hood.3: Benim hikâyemde işin çoğunu ben yaptım.
