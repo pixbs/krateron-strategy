@@ -283,21 +283,6 @@ nn.......nn
 .........nn
 ...........
 
-격 11 13
-...........
-nnnnnn...nn
-....nn.nnnn
-....nn...nn
-....n..nnnn
-...n.....nn
-nnn......nn
-...........
-.nnnnnnnnnn
-.........nn
-.........nn
-.........nn
-...........
-
 결 11 13
 ...........
 nnnnnn...nn
@@ -386,21 +371,6 @@ nnnnnnnnnnn
 .....n.....
 ...nn.nn...
 .nn.....nn.
-...........
-
-공 11 13
-...........
-.nnnnnnnnnn
-.........nn
-.....nn..nn
-.....nn..nn
-.....nn....
-nnnnnnnnnnn
-...........
-..nnnnnnn..
-.n.......n.
-.n.......n.
-..nnnnnnn..
 ...........
 
 과 11 13
@@ -1556,21 +1526,6 @@ nnnnnnnnnnn
 .n.......n.
 .n.......n.
 ..nnnnnnn..
-...........
-
-돼 11 13
-...........
-nnnnnn.n.nn
-nn.....n.nn
-nn.....n.nn
-nn.....n.nn
-nn.....n.nn
-nnnnnn.nnnn
-...nn..n.nn
-...nn..n.nn
-...nn..n.nn
-nnnnnn.n.nn
-.......n.nn
 ...........
 
 됐 11 13
@@ -2998,6 +2953,21 @@ nnnnnn.n.nn
 .......n.nn
 ...........
 
+백 11 13
+...........
+nn..nn.n.nn
+nn..nn.n.nn
+nnnnnn.nnnn
+nn..nn.n.nn
+nn..nn.n.nn
+nnnnnn.n.nn
+...........
+.nnnnnnnnnn
+.........nn
+.........nn
+.........nn
+...........
+
 버 11 13
 ...........
 nn....nn.nn
@@ -3506,21 +3476,6 @@ n.....n..nn
 .nnnnnnnnn.
 .n.........
 .nnnnnnnnn.
-...........
-
-섯 11 13
-...........
-...nn....nn
-...nn....nn
-...nn..nnnn
-..n.n....nn
-.n...n...nn
-n.....n..nn
-.........nn
-.....n...nn
-.....n.....
-...nn.nn...
-.nn.....nn.
 ...........
 
 섰 11 13
@@ -6731,6 +6686,21 @@ nnnnnnnnnnn
 .nn......nn
 .nn......nn
 .nnnnnnnnnn
+...........
+
+희 11 13
+...........
+..nnnn...nn
+.........nn
+nnnnnnnn.nn
+.........nn
+..nnnn...nn
+.n....n..nn
+.n....n..nn
+..nnnn...nn
+.........nn
+nnnnnnnn.nn
+.........nn
 ...........
 
 히 11 13

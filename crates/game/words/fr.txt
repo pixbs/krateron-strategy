@@ -644,18 +644,18 @@ end.favour: Service rendu : {who}
 end.favours favours=one: {favours} service rendu
 end.favours: {favours} services rendus
 
-favour.cut-off: Prends une case qui isole une unité rivale de sa base. Ça évite un combat.
+favour.cut-off: Prends une case qui isole deux unités rivales de leur base. Ça évite deux combats.
 favour.cut-off.thanks: Une case a suffi. Personne n’a eu à se battre.
 favour.base-first: Prends une base avant de prendre une unité. Personne ne doit rien voir.
 favour.base-first.thanks: Ni vu ni connu. Même moi, j’ai failli ne rien voir.
-favour.four-drills: Ordre : construire foreuse. Répéter jusqu’à avoir quatre foreuses.
-favour.four-drills.thanks: Quatre foreuses trouvées. Réserve pleine. Jeter.
+favour.six-drills: Ordre : construire foreuse. Répéter jusqu’à avoir six foreuses.
+favour.six-drills.thanks: Six foreuses trouvées. Réserve pleine. Jeter.
 favour.lose-base: Perds une base, et gagne quand même. Une base volée, on vient la voir.
 favour.lose-base.thanks: Volée, c’est un grand mot. Dis que tu as regardé ailleurs.
-favour.early-attack: Question 12. Pouvez-vous attaquer avant la fin de votre troisième tour ?
-favour.early-attack.thanks: Déjà ! Magnifique. Notez ça, soldat.
-favour.two-bases: Veuillez prendre deux bases dans la même partie. Il nous faut deux tampons.
-favour.two-bases.thanks: Deux tampons, c’est parfait. Nous lirons le formulaire dans quarante ans.
+favour.build-nothing: Question 12. Pouvez-vous gagner sans construire un seul édifice ? J’en ai toujours rêvé.
+favour.build-nothing.thanks: Pas un seul édifice. Et nous, nous construisons depuis cent ans.
+favour.three-bases: Veuillez prendre trois bases dans la même partie. Il nous faut trois tampons.
+favour.three-bases.thanks: Trois tampons, c’est parfait. Nous lirons le formulaire dans quarante ans.
 favour.one-hunter: Tâche pour une seule unité : prendre trois unités. Motif : mauvaises herbes.
 favour.one-hunter.thanks: Mauvaises herbes arrachées : trois. Jardinier : un. Bien.
 favour.sweep-land: Gagnez sans aucune aiguille de roche sur votre territoire. On aime une vue dégagée.
@@ -672,8 +672,8 @@ favour.rank-three: Faites passer une unité au rang 3. D’après mon livre, c�
 favour.rank-three.thanks: Elle est déjà passée ? J’ai levé les yeux trop tard. Tant pis.
 favour.spare-one: Deux rivaux : gagnez sans jamais entrer sur les terres de l’un d’eux. Je lui ai juré la paix.
 favour.spare-one.thanks: La paix a été tenue. Avec lequel, j’en suis presque sûr.
-favour.six-fed: Nourris six unités à la fois, sans qu’une seule s’éteigne. Ici, personne ne part affamé.
-favour.six-fed.thanks: Six, et toutes nourries. Encore bien maigres. Assieds-toi.
+favour.ten-fed: Nourris dix unités à la fois, sans qu’une seule s’éteigne. Ici, personne ne part affamé.
+favour.ten-fed.thanks: Dix, et toutes nourries. Encore bien maigres. Assieds-toi.
 favour.stay-put: Attention. Gagnez, et laissez une unité sur sa case du premier au dernier tour.
 favour.stay-put.thanks: Je lui ai dit de partir, deux fois. Elle est restée. Très bien.
 favour.second-base: Ici votre pilote. Prochain arrêt : votre deuxième base, de l’autre côté de l’eau.
@@ -684,10 +684,10 @@ favour.take-none: Gagne sans prendre une seule unité rivale. Il ne doit rien le
 favour.take-none.thanks: Pas une égratignure. Ça, c’est du travail sûr.
 favour.again-twice: Faites deux fois « Bouger encore » en un seul tour. Un beau passage mérite une reprise.
 favour.again-twice.thanks: Deux fois en un tour. Ravissant. J’ai gardé la deuxième prise.
-favour.late-attack: Psst. Gagnez, mais n’entrez sur aucun terrain rival avant le tour 5. L’oiseau dort.
+favour.late-attack: Psst. Gagnez, mais n’entrez sur aucun terrain rival avant le tour 8. L’oiseau dort.
 favour.late-attack.thanks: Personne ne s’est réveillé. Personne n’a rien demandé. Merci. Tout bas.
-favour.every-rival: Deux rivaux ou plus : prenez une unité à chacun. Je vous passe tout le monde.
-favour.every-rival.thanks: Vous les avez tous en ligne. Ils disent : c’est un faux numéro.
+favour.two-lines: En un seul tour, prenez une unité à un rival et une à un autre. Je vous passe les deux.
+favour.two-lines.thanks: Vous les avez tous les deux en ligne. Ils disent : c’est un faux numéro.
 favour.high-tower: Construisez un haut bastion. Dans mon livre, cela s’appelle un phare.
 favour.high-tower.thanks: C’est donc cela. Dans le livre, il est plus grand.
 favour.spare-spires: Attention. Gagnez sans dégager une seule aiguille de roche. Elles sont très courageuses.

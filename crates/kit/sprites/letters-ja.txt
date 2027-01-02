@@ -3973,6 +3973,21 @@ nn....n.n.n
 n...nn...nn
 ...........
 
+我 11 13
+...........
+...nn.nn.n.
+nnnn..nn..n
+..nn..nn...
+nnnnnnnnnnn
+..nn..nn...
+..nn..nn.n.
+..nnn.nn.n.
+nnnn....n..
+..nn....n.n
+..nn...n.nn
+.nnn..n...n
+...........
+
 戦 11 13
 ...........
 n.n...n.n.n
@@ -4888,6 +4903,21 @@ n...nn..nn.
 n..n....nn.
 ...........
 
+減 11 13
+...........
+.n......n.n
+..n.....n.n
+...nnnnnnnn
+n..nn...n..
+.n.nnnn.n.n
+...nn...n.n
+...nnnn.n.n
+.n.nn.n..n.
+.n.nnnn..n.
+n..nn...n.n
+n..n..nn..n
+...........
+
 渡 11 13
 ...........
 n......n...
@@ -5231,6 +5261,21 @@ nnnnnnnnnnn
 .nnnnnnnnn.
 .n...n...n.
 .nnnnnnnnn.
+...........
+
+百 11 13
+...........
+nnnnnnnnnnn
+.....n.....
+....n......
+.nnnnnnnnnn
+.nn......nn
+.nn......nn
+.nnnnnnnnnn
+.nn......nn
+.nn......nn
+.nn......nn
+.nnnnnnnnnn
 ...........
 
 的 11 13

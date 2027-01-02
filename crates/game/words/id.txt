@@ -559,18 +559,18 @@ key.other-favour: Ganti
 said.favour-done: satu sudah selesai
 end.favour: Permintaan dari {who}
 end.favours: {favours} permintaan
-favour.cut-off: Dengan sekali jalan, putuskan satu unit lawan dari markasnya. Tak perlu bertarung.
+favour.cut-off: Dengan sekali jalan, putuskan dua unit lawan dari markasnya. Hemat dua pertarungan.
 favour.cut-off.thanks: Satu petak cukup. Tak ada yang harus bertarung.
 favour.base-first: Rebut satu markas sebelum merebut satu unit pun. Jangan sampai ketahuan.
 favour.base-first.thanks: Masuk, lalu keluar. Aku sendiri hampir tak melihatnya.
-favour.four-drills: Perintah: bangun bor. Ulangi sampai ada empat bor.
-favour.four-drills.thanks: Empat bor ditemukan. Gudang penuh. Buang.
+favour.six-drills: Perintah: bangun bor. Ulangi sampai ada enam bor.
+favour.six-drills.thanks: Enam bor ditemukan. Gudang penuh. Buang.
 favour.lose-base: Biarkan satu markasmu direbut, tapi tetap menang. Markas curian ramai pengunjung.
 favour.lose-base.thanks: Dicuri itu kata yang berat. Bilang saja kamu meleng sebentar.
-favour.early-attack: Pertanyaan 12. Bisakah Anda menyerang paling lambat di giliran ketiga?
-favour.early-attack.thanks: Belum lewat giliran ketiga. Luar biasa. Catat itu.
-favour.two-bases: Mohon rebut dua markas dalam satu laga. Kami perlu dua cap.
-favour.two-bases.thanks: Dua cap, bagus sekali. Formulirnya kami baca empat puluh tahun lagi.
+favour.build-nothing: Pertanyaan 12. Bisakah Anda menang tanpa membangun apa pun? Dari dulu saya ingin mencobanya.
+favour.build-nothing.thanks: Benar, tidak ada yang dibangun. Padahal kami sudah seratus tahun membangun.
+favour.three-bases: Mohon rebut tiga markas dalam satu laga. Kami perlu tiga cap.
+favour.three-bases.thanks: Tiga cap, bagus sekali. Formulirnya kami baca empat puluh tahun lagi.
 favour.one-hunter: Tugas untuk satu unit: rebut tiga unit lawan. Alasan: gulma.
 favour.one-hunter.thanks: Gulma dicabut: tiga. Pekerja: satu. Bagus.
 favour.sweep-land: Menanglah tanpa satu karang pun di lahan Anda. Kami suka pemandangan yang bersih.
@@ -587,8 +587,8 @@ favour.rank-three: Naikkan satu unit ke pangkat 3. Kata buku saya, mereka besar 
 favour.rank-three.thanks: Sudah lewat, ya? Saya terlambat menengok. Tidak apa-apa.
 favour.spare-one: Dua lawan: menanglah tanpa pernah masuk lahan salah satunya. Saya bersumpah damai dengannya.
 favour.spare-one.thanks: Damai terjaga. Dengan yang mana, saya hampir yakin.
-favour.six-fed: Kumpulkan enam unit sekaligus, jangan ada yang padam. Tak ada yang pulang lapar.
-favour.six-fed.thanks: Enam, semuanya kenyang. Masih kurus-kurus. Ayo duduk.
+favour.ten-fed: Kumpulkan sepuluh unit sekaligus, jangan ada yang padam. Tak ada yang pulang lapar.
+favour.ten-fed.thanks: Sepuluh, semuanya kenyang. Masih kurus-kurus. Ayo duduk.
 favour.stay-put: Perhatian. Menanglah, tapi satu unit harus tetap di petaknya dari awal sampai akhir.
 favour.stay-put.thanks: Sudah saya suruh pergi, dua kali. Ia tetap di situ. Bagus sekali.
 favour.second-base: Ini pilot Anda. Pemberhentian berikutnya: seberang air. Dirikan markas kedua di sana.
@@ -599,10 +599,10 @@ favour.take-none: Menang tanpa merebut satu unit lawan pun. Jangan sampai mereka
 favour.take-none.thanks: Tak ada yang tergores. Itu baru kerja yang aman.
 favour.again-twice: Gunakan Jalan lagi dua kali dalam satu giliran. Langkah yang bagus boleh diputar ulang.
 favour.again-twice.thanks: Dua kali dalam satu giliran. Indah. Rekaman kedua saya simpan.
-favour.late-attack: Sst. Menanglah, tapi jangan masuk lahan lawan sebelum giliran 5. Burungnya tidur.
+favour.late-attack: Sst. Menanglah, tapi jangan masuk lahan lawan sebelum giliran 8. Burungnya tidur.
 favour.late-attack.thanks: Tidak ada yang bangun. Tidak ada yang bertanya. Terima kasih. Sst.
-favour.every-rival: Dua lawan atau lebih: rebut satu unit dari tiap lawan. Semua saya sambungkan.
-favour.every-rival.thanks: Anda sudah tersambung ke semuanya. Kata mereka: salah sambung.
+favour.two-lines: Dalam satu giliran, rebut masing-masing satu unit dari dua lawan. Keduanya saya sambungkan.
+favour.two-lines.thanks: Anda tersambung ke keduanya sekaligus. Kata mereka: salah sambung.
 favour.high-tower: Bangun satu menara tinggi. Buku saya menyebutnya mercusuar.
 favour.high-tower.thanks: Oh, itu rupanya. Di buku lebih besar.
 favour.spare-spires: Perhatian. Menanglah tanpa membersihkan satu karang pun. Mereka sangat berani.

@@ -590,18 +590,18 @@ end.favour: Bitte erfüllt: {who}
 end.favours favours=one: {favours} Bitte erfüllt
 end.favours: {favours} Bitten erfüllt
 
-favour.cut-off: Nimm ein Feld und schneide damit eine Einheit der Gegner ab. Das spart einen Kampf.
+favour.cut-off: Nimm ein Feld und schneide damit zwei Einheiten der Gegner ab. Das spart zwei Kämpfe.
 favour.cut-off.thanks: Ein Feld hat gereicht. Niemand musste kämpfen.
 favour.base-first: Nimm eine Basis, bevor du eine Einheit nimmst. Es darf niemand merken.
 favour.base-first.thanks: Rein und raus. Ich hätte es fast selbst nicht gemerkt.
-favour.four-drills: Befehl: Bohrer bauen. Wiederholen, bis vier Bohrer stehen.
-favour.four-drills.thanks: Vier Bohrer gefunden. Lager ist voll. Wegwerfen.
+favour.six-drills: Befehl: Bohrer bauen. Wiederholen, bis sechs Bohrer stehen.
+favour.six-drills.thanks: Sechs Bohrer gefunden. Lager ist voll. Wegwerfen.
 favour.lose-base: Verlier eine Basis und gewinne trotzdem. Eine gestohlene Basis bekommt Besuch.
 favour.lose-base.thanks: Gestohlen ist ein großes Wort. Sag einfach, du hast kurz weggesehen.
-favour.early-attack: Frage 12. Können Sie spätestens in Ihrem dritten Zug angreifen?
-favour.early-attack.thanks: So früh schon. Wunderbar. Aufschreiben.
-favour.two-bases: Bitte nehmen Sie in einer Partie zwei Basen. Wir brauchen zwei Stempel.
-favour.two-bases.thanks: Zwei Stempel, sehr gut. Wir lesen das Formular in vierzig Jahren.
+favour.build-nothing: Frage 12. Können Sie gewinnen, ohne ein Gebäude zu bauen? Das wollte ich schon immer.
+favour.build-nothing.thanks: Kein einziges Gebäude. Und wir bauen seit hundert Jahren.
+favour.three-bases: Bitte nehmen Sie in einer Partie drei Basen. Wir brauchen drei Stempel.
+favour.three-bases.thanks: Drei Stempel, sehr gut. Wir lesen das Formular in vierzig Jahren.
 favour.one-hunter: Auftrag für eine einzige Einheit: drei Einheiten nehmen. Grund: Unkraut.
 favour.one-hunter.thanks: Unkraut entfernt: drei. Arbeiter: einer. Gut.
 favour.sweep-land: Gewinnen Sie ohne Felsnadeln auf Ihrem Land. Man hat gern freie Sicht.
@@ -618,8 +618,8 @@ favour.rank-three: Befördern Sie eine Einheit auf Rang 3. Laut Buch sind die se
 favour.rank-three.thanks: Ist sie schon vorbei? Ich habe zu spät aufgesehen. Macht nichts.
 favour.spare-one: Zwei Gegner: Gewinnen Sie, ohne je das Land des einen zu betreten. Ich schwor ihm Frieden.
 favour.spare-one.thanks: Der Friede hielt. Mit wem, da bin ich mir fast sicher.
-favour.six-fed: Mach sechs Einheiten auf einmal satt, und keine darf erlöschen. Hier geht niemand hungrig weg.
-favour.six-fed.thanks: Sechs, und alle satt. Dünn sind sie immer noch. Setz dich.
+favour.ten-fed: Mach zehn Einheiten auf einmal satt, und keine darf erlöschen. Hier geht niemand hungrig weg.
+favour.ten-fed.thanks: Zehn, und alle satt. Dünn sind sie immer noch. Setz dich.
 favour.stay-put: Achtung. Gewinnen Sie, und lassen Sie eine Einheit von Anfang bis Ende auf ihrem Feld.
 favour.stay-put.thanks: Ich habe sie zweimal zum Gehen aufgefordert. Sie blieb. Sehr gut.
 favour.second-base: Hier spricht Ihr Pilot. Nächster Halt: Ihre zweite Basis, jenseits des Wassers.
@@ -630,10 +630,10 @@ favour.take-none: Gewinne, ohne eine Einheit der Gegner zu nehmen. Es darf ihnen
 favour.take-none.thanks: Kein Kratzer an ihnen. Das ist sichere Arbeit.
 favour.again-twice: Zweimal „Nochmal ziehen“ in einem Zug, bitte. Was gut klingt, darf wiederkommen.
 favour.again-twice.thanks: Zweimal in einem Zug. Wie schön. Ich habe die zweite Aufnahme behalten.
-favour.late-attack: Pst. Gewinnen Sie, aber betreten Sie vor Zug 5 kein Land der Gegner. Der Vogel schläft.
+favour.late-attack: Pst. Gewinnen Sie, aber betreten Sie vor Zug 8 kein Land der Gegner. Der Vogel schläft.
 favour.late-attack.thanks: Niemand ist aufgewacht. Niemand hat gefragt. Danke. Ganz leise.
-favour.every-rival: Ab zwei Gegnern: Nehmen Sie jedem eine Einheit ab. Ich verbinde Sie mit allen.
-favour.every-rival.thanks: Sie sind mit allen verbunden. Alle sagen: falsch verbunden.
+favour.two-lines: Nehmen Sie zwei Gegnern im selben Zug je eine Einheit ab. Ich verbinde Sie mit beiden.
+favour.two-lines.thanks: Sie sind mit beiden zugleich verbunden. Beide sagen: falsch verbunden.
 favour.high-tower: Bauen Sie einen Hochturm. In meinem Buch heißt das Leuchtturm.
 favour.high-tower.thanks: So sieht das also aus. Im Buch ist er größer.
 favour.spare-spires: Achtung. Gewinnen Sie, ohne eine Felsnadel zu räumen. Jede ist sehr tapfer.

@@ -636,18 +636,18 @@ end.favour: Favor hecho: {who}
 end.favours favours=one: {favours} favor hecho
 end.favours: {favours} favores hechos
 
-favour.cut-off: Toma una casilla que aísle una unidad rival de su base. Así te ahorras una pelea.
+favour.cut-off: Toma una casilla que aísle dos unidades rivales de su base. Así te ahorras dos peleas.
 favour.cut-off.thanks: Bastó una casilla. Nadie tuvo que pelear.
 favour.base-first: Toma una base antes de tomar ninguna unidad. Que nadie se entere.
 favour.base-first.thanks: Entrar y salir. Casi ni yo me entero.
-favour.four-drills: Orden: construir taladro. Repetir hasta tener cuatro taladros.
-favour.four-drills.thanks: Cuatro taladros encontrados. Almacén lleno. Tirar.
+favour.six-drills: Orden: construir taladro. Repetir hasta tener seis taladros.
+favour.six-drills.thanks: Seis taladros encontrados. Almacén lleno. Tirar.
 favour.lose-base: Pierde una base y gana de todos modos. A una base robada sí la visitan.
 favour.lose-base.thanks: Robada es mucho decir. Di que miraste para otro lado.
-favour.early-attack: Pregunta 12. ¿Puede usted atacar en su tercer turno, o antes?
-favour.early-attack.thanks: ¿Tan pronto? Maravilloso. Apunte eso, soldado.
-favour.two-bases: Tomen dos bases en una misma partida, por favor. Nos hacen falta dos sellos.
-favour.two-bases.thanks: Dos sellos, muy bien. Leeremos el formulario dentro de cuarenta años.
+favour.build-nothing: Pregunta 12. ¿Puede usted ganar sin construir ningún edificio? Siempre quise hacerlo.
+favour.build-nothing.thanks: Ni un solo edificio. Y nosotros llevamos cien años construyendo.
+favour.three-bases: Tomen tres bases en una misma partida, por favor. Nos hacen falta tres sellos.
+favour.three-bases.thanks: Tres sellos, muy bien. Leeremos el formulario dentro de cuarenta años.
 favour.one-hunter: Tarea para una sola unidad: tomar tres unidades. Motivo: mala hierba.
 favour.one-hunter.thanks: Malas hierbas arrancadas: tres. Jardineros: uno. Bien.
 favour.sweep-land: Ganen sin una sola aguja de roca en su territorio. A una le gusta la vista despejada.
@@ -664,8 +664,8 @@ favour.rank-three: Ascienda una unidad al rango 3. Según el libro, son muy gran
 favour.rank-three.thanks: ¿Ya pasó? Levanté la vista tarde. No importa.
 favour.spare-one: Con dos rivales, gane sin pisar nunca el territorio de uno de ellos. Le juré la paz.
 favour.spare-one.thanks: La paz se mantuvo. Con cuál de ellos, de eso estoy casi seguro.
-favour.six-fed: Ten seis unidades a la vez, y que no se apague ninguna. De aquí nadie se va con hambre.
-favour.six-fed.thanks: Seis, y todas bien comidas. Siguen flacas. Siéntate.
+favour.ten-fed: Ten diez unidades a la vez, y que no se apague ninguna. De aquí nadie se va con hambre.
+favour.ten-fed.thanks: Diez, y todas bien comidas. Siguen flacas. Siéntate.
 favour.stay-put: Atención. Ganen, y dejen una unidad en su casilla de principio a fin.
 favour.stay-put.thanks: Le dije dos veces que se fuera. Se quedó. Muy bien.
 favour.second-base: Les habla su piloto. Próxima parada: una segunda base propia, al otro lado del agua.
@@ -676,10 +676,10 @@ favour.take-none: Gana sin tomar ninguna unidad rival. Que no les pase nada.
 favour.take-none.thanks: Ni un rasguño. Eso es un trabajo seguro.
 favour.again-twice: Use «Mover otra vez» dos veces en un turno. Lo bueno merece repetirse.
 favour.again-twice.thanks: Dos veces en un turno. Precioso. Me quedé con la segunda toma.
-favour.late-attack: Psst. Gane, pero no pise terreno rival antes del turno 5. El pájaro duerme.
+favour.late-attack: Psst. Gane, pero no pise terreno rival antes del turno 8. El pájaro duerme.
 favour.late-attack.thanks: No se despertó nadie. No preguntó nadie. Gracias. Bajito.
-favour.every-rival: Con dos rivales o más: tome una unidad de cada uno. Le paso con todos.
-favour.every-rival.thanks: Ya tiene a todos en línea. Dicen: número equivocado.
+favour.two-lines: En un mismo turno, tome unidades de dos rivales distintos. Le paso con los dos.
+favour.two-lines.thanks: Ya tiene a los dos en línea a la vez. Dicen: número equivocado.
 favour.high-tower: Construya una torre alta. Mi libro la llama faro.
 favour.high-tower.thanks: Así que es esto. En el libro es más grande.
 favour.spare-spires: Atención. Ganen sin despejar ni una aguja de roca. Todas son muy valientes.

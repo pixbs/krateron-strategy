@@ -591,18 +591,18 @@ said.favour-done: um já está feito
 end.favour: Favor: {who}
 end.favours favours=one: {favours} favor
 end.favours: {favours} favores
-favour.cut-off: Isole uma unidade rival com uma só jogada. Assim se evita a luta.
+favour.cut-off: Isole duas unidades rivais com uma só jogada. Assim se evitam duas lutas.
 favour.cut-off.thanks: Bastou uma casa. Ninguém precisou lutar.
 favour.base-first: Toma primeiro uma base, só depois as unidades. Ninguém pode perceber.
 favour.base-first.thanks: Foi entrar e sair. Até eu quase não vi.
-favour.four-drills: Ordem: construir broca. Repetir até haver quatro brocas.
-favour.four-drills.thanks: Quatro brocas encontradas. Estoque cheio. Jogar fora.
+favour.six-drills: Ordem: construir broca. Repetir até haver seis brocas.
+favour.six-drills.thanks: Seis brocas encontradas. Estoque cheio. Jogar fora.
 favour.lose-base: Deixa tomarem uma base sua e vence mesmo assim. Base roubada recebe visita.
 favour.lose-base.thanks: Roubada é uma palavra forte. Diz que você olhou para o outro lado.
-favour.early-attack: Pergunta 12. Poderiam atacar um rival até o terceiro turno?
-favour.early-attack.thanks: Até o terceiro turno. Maravilha. Anote isso, soldado.
-favour.two-bases: Tomem duas bases na mesma partida, por favor. Precisamos de dois carimbos.
-favour.two-bases.thanks: Dois carimbos, muito bem. Lemos o formulário daqui a quarenta anos.
+favour.build-nothing: Pergunta 12. Poderiam vencer sem construir nenhum edifício? Eu sempre quis fazer isso.
+favour.build-nothing.thanks: Nenhum edifício. E nós estamos construindo há cem anos.
+favour.three-bases: Tomem três bases na mesma partida, por favor. Precisamos de três carimbos.
+favour.three-bases.thanks: Três carimbos, muito bem. Lemos o formulário daqui a quarenta anos.
 favour.one-hunter: Tarefa para uma unidade: tomar três unidades rivais. Motivo: erva daninha.
 favour.one-hunter.thanks: Ervas daninhas removidas: três. Unidades usadas: uma. Bom.
 favour.sweep-land: Vençam sem nenhuma agulha na sua terra. Aprecia-se uma vista limpa.
@@ -619,8 +619,8 @@ favour.rank-three: Promovam uma unidade à patente 3. O livro diz que elas são 
 favour.rank-three.thanks: Já passou? Levantei os olhos tarde demais. Não faz mal.
 favour.spare-one: Vençam dois rivais sem nunca entrar na terra de um deles. A esse eu jurei paz.
 favour.spare-one.thanks: A paz foi mantida. Com qual deles, tenho quase certeza.
-favour.six-fed: Tenha seis unidades ao mesmo tempo, sem que nenhuma se apague. Ninguém sai com fome.
-favour.six-fed.thanks: Seis, e todas bem alimentadas. Ainda estão magras. Sente-se.
+favour.ten-fed: Tenha dez unidades ao mesmo tempo, sem que nenhuma se apague. Ninguém sai com fome.
+favour.ten-fed.thanks: Dez, e todas bem alimentadas. Ainda estão magras. Sente-se.
 favour.stay-put: Atenção. Vençam com uma unidade que fique na mesma casa a partida inteira.
 favour.stay-put.thanks: Mandei que ela saísse, duas vezes. Ela ficou. Muito bem.
 favour.second-base: Aqui quem fala é o seu piloto. Próxima parada: uma segunda base, do outro lado da água.
@@ -631,10 +631,10 @@ favour.take-none: Vença sem tomar nenhuma unidade rival. Nada pode acontecer co
 favour.take-none.thanks: Nem um arranhão nelas. Isso é trabalho seguro.
 favour.again-twice: Usem "Jogar de novo" duas vezes no mesmo turno. Uma boa jogada merece bis.
 favour.again-twice.thanks: Duas vezes no mesmo turno. Que beleza. Guardei a segunda gravação.
-favour.late-attack: Psiu. Vençam, mas só entrem na terra dos rivais a partir do turno 5. O pássaro dorme.
+favour.late-attack: Psiu. Vençam, mas só entrem na terra dos rivais a partir do turno 8. O pássaro dorme.
 favour.late-attack.thanks: Ninguém acordou. Ninguém perguntou. Agradeço. Baixinho.
-favour.every-rival: Com dois rivais ou mais, tomem uma unidade de cada um. Eu conecto todo mundo.
-favour.every-rival.thanks: Ligação completada com todos. Eles dizem: foi engano.
+favour.two-lines: No mesmo turno, tomem unidades de dois rivais diferentes. Eu conecto vocês com os dois.
+favour.two-lines.thanks: Ligação completada com os dois ao mesmo tempo. Eles dizem: foi engano.
 favour.high-tower: Construam um torreão. O meu livro chama isso de farol.
 favour.high-tower.thanks: Então é assim um farol. No livro é maior.
 favour.spare-spires: Atenção. Vençam sem limpar nenhuma agulha. Elas são muito corajosas.

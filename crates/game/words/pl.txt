@@ -647,18 +647,18 @@ end.favour: Przysługa: {who}
 end.favours: {favours} przysług
 end.favours favours=one: {favours} przysługa
 end.favours favours=few: {favours} przysługi
-favour.cut-off: Jednym ruchem odetnij oddział rywala. Obejdzie się bez walki.
+favour.cut-off: Jednym ruchem odetnij dwa oddziały rywali. To dwie walki mniej.
 favour.cut-off.thanks: Starczyło jedno pole. Nikt nie musiał walczyć.
 favour.base-first: Najpierw weź cudzą bazę, a oddziały dopiero potem. I żeby nikt nie zauważył.
 favour.base-first.thanks: Raz, dwa i po wszystkim. Nawet ja prawie nic nie widziałem.
-favour.four-drills: Rozkaz: zbudować świder. Powtarzać, aż będą cztery świdry.
-favour.four-drills.thanks: Znaleziono cztery świdry. Magazyn pełny. Wyrzucić.
+favour.six-drills: Rozkaz: zbudować świder. Powtarzać, aż będzie sześć świdrów.
+favour.six-drills.thanks: Znaleziono sześć świdrów. Magazyn pełny. Wyrzucić.
 favour.lose-base: Strać bazę i mimo to wygraj. Do skradzionej od razu ktoś przyleci.
 favour.lose-base.thanks: „Skradziona” to za dużo powiedziane. Mów, że to była chwila nieuwagi.
-favour.early-attack: Pytanie 12. Czy mogliby Państwo napaść na rywala najpóźniej w trzeciej turze?
-favour.early-attack.thanks: Zdążyli Państwo do trzeciej tury. Cudownie. Zapisać to.
-favour.two-bases: Proszę wziąć dwie bazy w jednej rozgrywce. Potrzebne są dwie pieczątki.
-favour.two-bases.thanks: Dwie pieczątki, bardzo dobrze. Formularz przeczytamy za czterdzieści lat.
+favour.build-nothing: Pytanie 12. Czy mogliby Państwo wygrać, nie stawiając ani jednego budynku? Marzę o tym od lat.
+favour.build-nothing.thanks: Ani jednego budynku. A my od stu lat tylko budujemy.
+favour.three-bases: Proszę wziąć trzy bazy w jednej rozgrywce. Potrzebne są trzy pieczątki.
+favour.three-bases.thanks: Trzy pieczątki, bardzo dobrze. Formularz przeczytamy za czterdzieści lat.
 favour.one-hunter: Zadanie dla jednego oddziału: wziąć trzy oddziały rywali. Powód: chwasty.
 favour.one-hunter.thanks: Usunięte chwasty: trzy. Pracownicy: jeden. Dobrze.
 favour.sweep-land: Proszę wygrać bez ani jednej iglicy na swojej ziemi. Miło mieć czysty widok.
@@ -675,8 +675,8 @@ favour.rank-three: Proszę awansować oddział do rangi 3. Według książki tak
 favour.rank-three.thanks: Już przeszedł? Podnoszę wzrok, a tu nikogo. Nic nie szkodzi.
 favour.spare-one: Proszę wygrać z dwoma rywalami, ale na ziemię jednego nie wchodzić. Przysiągłem mu pokój.
 favour.spare-one.thanks: Pokój utrzymany. Z którym z nich, tego jestem prawie pewien.
-favour.six-fed: Miej naraz sześć oddziałów i niech żaden nie zgaśnie. Nikt nie wychodzi głodny.
-favour.six-fed.thanks: Sześć i wszystkie najedzone. Dalej są chude. Siadaj.
+favour.ten-fed: Miej naraz dziesięć oddziałów i niech żaden nie zgaśnie. Nikt nie wychodzi głodny.
+favour.ten-fed.thanks: Dziesięć i wszystkie najedzone. Dalej są chude. Siadaj.
 favour.stay-put: Uwaga. Proszę wygrać tak, żeby jeden oddział ani razu nie opuścił swojego pola.
 favour.stay-put.thanks: Kazałam mu odejść. Dwa razy. Został. Bardzo dobrze.
 favour.second-base: Mówi Państwa pilot. Następny przystanek: druga własna baza, za wodą.
@@ -687,10 +687,10 @@ favour.take-none: Wygraj, nie biorąc ani jednego oddziału rywali. Nic im się 
 favour.take-none.thanks: Ani draśnięcia. To jest bezpieczna robota.
 favour.again-twice: Poproszę „Drugi ruch” dwa razy w jednej turze. Dobry ruch warto powtórzyć.
 favour.again-twice.thanks: Dwa razy w jednej turze. Pięknie. Zostawiam drugie nagranie.
-favour.late-attack: Psst. Proszę wygrać, a na ziemię rywali wejść najwcześniej w turze 5. Ptak śpi.
+favour.late-attack: Psst. Proszę wygrać, a na ziemię rywali wejść najwcześniej w turze 8. Ptak śpi.
 favour.late-attack.thanks: Nikt się nie obudził. Nikt nie pytał. Dziękuję. Szeptem.
-favour.every-rival: Jeśli rywali jest dwóch lub więcej, proszę wziąć oddział każdego z nich. Łączę wszystkich.
-favour.every-rival.thanks: Mają Państwo połączenie ze wszystkimi. Mówią, że to pomyłka.
+favour.two-lines: Proszę w tej samej turze wziąć oddziały dwóch różnych rywali. Łączę Państwa z oboma.
+favour.two-lines.thanks: Mają Państwo połączenie z oboma naraz. Mówią, że to pomyłka.
 favour.high-tower: Proszę zbudować wysoką wieżę. Moja książka nazywa to latarnią morską.
 favour.high-tower.thanks: A więc tak wygląda. W książce jest większa.
 favour.spare-spires: Uwaga. Proszę wygrać i nie skruszyć ani jednej iglicy. Są bardzo dzielne.
