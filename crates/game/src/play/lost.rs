@@ -167,10 +167,11 @@ mod tests {
 
     #[test]
     fn who_can_win_reads_that_before_what_was_lost() {
-        let state = STATE.replace("store", "goal hold 2\nstore");
+        let state = STATE.replace("store", "goal hold 1\nstore");
         let mut table = Table::on(PHONE, None, Play::scene(rival::attack(&state)));
         table.wait();
-        assert!(open(table.game()).is_some() && table.game().answers().forecast.wins);
+        assert!(open(table.game()).is_some());
+        assert!(table.game().answers().forecast.wins);
         assert_eq!(table.play.says(table.game()), Some(line::offer()));
     }
 

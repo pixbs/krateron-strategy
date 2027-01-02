@@ -311,13 +311,13 @@ mod tests {
 
     use super::*;
     use crate::Screen;
-    use crate::play::Play;
     use crate::play::hud::Zones;
     use crate::play::stage::Room;
     use crate::play::table::{PHONE, Table};
+    use crate::play::{Play, means};
 
     #[test]
-    fn a_tap_on_a_unit_that_comes_down_says_what_comes() {
+    fn a_tap_on_a_unit_that_comes_down_means_its_tile() {
         let mut table = Table::on(PHONE, None, Play::start(58, false));
         while fog::coming(table.game().state()).is_empty() {
             table.end();
@@ -325,10 +325,11 @@ mod tests {
         let (at, ..) = fog::coming(table.game().state())[0];
         table.play.stage.as_mut().unwrap().turn_to(at);
         table.wait();
-        let [x, top] = table.play.stage.as_ref().unwrap().top(at).unwrap();
-        table.tap(x, top - ABOVE - STONES as i32 * APART - 4);
-        let says = format!("{:?}", table.play.says(table.game()));
-        assert!(says.contains("Comes here next turn."), "{says}");
+        let stage = table.play.stage.as_ref().unwrap();
+        let [x, top] = stage.top(at).unwrap();
+        let tap = stage.under([x, top - ABOVE - STONES as i32 * APART - 4]).unwrap();
+        assert_ne!(tap.tile, Some(at), "the sign hangs before other land");
+        assert_eq!(means(table.game(), stage, &Hand::default(), &table.play.teach, tap), Some(at));
     }
 
     #[test]
