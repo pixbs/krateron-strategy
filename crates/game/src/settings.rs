@@ -499,6 +499,11 @@ impl Place for Shown {
     fn said(&self, shared: &Shared) -> Vec<String> {
         self.place.said(shared)
     }
+
+    #[cfg(test)]
+    fn stands(&mut self) -> Option<&mut crate::play::stage::Stage> {
+        self.place.stands()
+    }
 }
 
 /// For a scene.
