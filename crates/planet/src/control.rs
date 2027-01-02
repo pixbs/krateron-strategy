@@ -19,6 +19,15 @@ const HALT: f64 = 12.;
 /// Seconds before the end of a drag that give the swing its speed; so long after two fingers there is none.
 const TRAIL: f64 = 0.1;
 const PINCHED: f64 = 0.2;
+/// Seconds between both taps of a double tap at most, and how long two fingers lie there for a tap of two.
+const TWICE: f64 = 0.3;
+/// Points between both taps at most: less than half a tile, so two quick taps on two tiles stay two taps.
+const SAME: f64 = 22.;
+/// So many times larger a double tap makes the planet, and a slide after one for so many points.
+const DOUBLE: f64 = 2.;
+const SLIDE: f64 = 100.;
+/// Degrees two fingers twist before the planet goes along: who pinches does not mean it.
+const TWIST: f64 = 7.;
 /// Zoom of one step by keys and of one notch of a wheel.
 const STEP: f64 = 1. / 3.;
 const NOTCH: f64 = 1. / 6.;
@@ -35,6 +44,8 @@ const WELL: f32 = 0.5;
 
 struct Finger {
     id: u32,
+    /// Where it came down, and where it is.
+    from: [f64; 2],
     at: [f64; 2],
 }
 
@@ -50,6 +61,8 @@ struct Press {
     slop: f64,
     /// It only stopped the turning planet.
     stops: bool,
+    /// It follows a tap at the same place: no tap of its own, but nearer, and with a slide as near as that goes.
+    second: bool,
 }
 
 struct Flight {
@@ -78,6 +91,14 @@ pub struct Control {
     trail: Vec<(f64, Axes)>,
     clock: f64,
     pinched: f64,
+    /// Degrees that two fingers have twisted.
+    twist: f64,
+    /// When and where the last tap was.
+    tapped: Option<(f64, [f64; 2])>,
+    /// Where the slide after a tap began, and the zoom there.
+    slides: Option<(f64, f64)>,
+    /// Since when two fingers lie there and have not moved, and the middle of them.
+    two: Option<(f64, [f64; 2])>,
     /// What is left to turn around each of the [`Control::lines`].
     swing: Point3,
     goal: f64,
@@ -102,6 +123,10 @@ impl Control {
             trail: Vec::new(),
             clock: 0.,
             pinched: f64::NEG_INFINITY,
+            twist: 0.,
+            tapped: None,
+            slides: None,
+            two: None,
             swing: [0.; 3],
             goal: view.zoom,
             rush: 0.,
@@ -137,6 +162,7 @@ impl Control {
     /// Whether [`Control::step`] has to be called for the next picture.
     pub fn moves(&self) -> bool {
         !self.fingers.is_empty()
+            || self.tapped.is_some()
             || self.flight.is_some()
             || self.swing != [0.; 3]
             || self.view.zoom != self.goal
@@ -152,9 +178,13 @@ impl Control {
         self.swing = [0.; 3];
         self.stay();
         self.fingers.retain(|f| f.id != id);
-        self.fingers.push(Finger { id, at });
+        self.fingers.push(Finger { id, from: at, at });
         let slop = if finger { TAP } else { CLICK };
-        self.press = (self.fingers.len() == 1).then_some(Press { at, slop, stops });
+        let before = self.tapped.take().filter(|(when, _)| self.clock - when <= TWICE);
+        let second = before.is_some_and(|(_, place)| far(at, place) * self.frame.point <= SAME);
+        self.press = (self.fingers.len() == 1).then_some(Press { at, slop, stops, second });
+        (self.slides, self.twist) = (None, 0.);
+        self.two = (self.fingers.len() == 2).then(|| (self.clock, self.middle()));
         // Nothing turns away under a finger that is about to tap.
         self.flight = None;
         self.trail.clear();
@@ -162,16 +192,28 @@ impl Control {
     }
 
     pub fn shift(&mut self, id: u32, x: f32, y: f32) {
-        let spread = self.spread();
+        let (spread, slant) = (self.spread(), self.slant());
         let Some(finger) = self.fingers.iter_mut().find(|f| f.id == id) else { return };
         finger.at = [x.into(), y.into()];
         let at = finger.at;
+        if far(at, finger.from) * self.frame.point > TAP {
+            self.two = None;
+        }
         if let Some(press) = &self.press {
             if far(at, press.at) * self.frame.point < press.slop {
                 return;
             }
+            if press.second {
+                self.slides = Some((at[1], self.view.zoom));
+            }
             self.press = None;
             self.stay();
+        }
+        if let Some((from, zoom)) = self.slides {
+            // Down is nearer, as on every map. The ground that was tapped stays.
+            let by = (at[1] - from) * self.frame.point / SLIDE * self.double();
+            self.goal = (zoom + by).clamp(0., self.most());
+            return self.carry(self.grip.as_ref().map_or(at, |grip| grip.at), self.goal);
         }
         let wider = self.spread() / spread;
         let mut zoom = self.view.zoom;
@@ -180,16 +222,47 @@ impl Control {
             self.goal = zoom;
         }
         self.carry(self.middle(), zoom);
+        if let Some((before, now)) = slant.zip(self.slant()) {
+            let more = atan2(sin(now - before), cos(now - before));
+            self.twist += more.to_degrees();
+            if self.twist.abs() > TWIST {
+                // Around the ground between the fingers.
+                let around = self.grip.as_ref().and_then(|grip| self.spot(grip.at));
+                self.by(mul(around.unwrap_or(self.lines()[2]), more));
+            }
+        }
+    }
+
+    /// The angle of the line from one of two fingers to the other.
+    fn slant(&self) -> Option<f64> {
+        let [a, b] = &self.fingers[..] else { return None };
+        Some(atan2(a.at[1] - b.at[1], b.at[0] - a.at[0]))
     }
 
     /// Where the tap was, if it was one: [`crate::Painter::pick`] knows the tile.
     pub fn release(&mut self, id: u32) -> Option<[i32; 2]> {
-        let press = self.press.take();
+        let (press, slides) = (self.press.take(), self.slides.take());
         if !self.lift(id) || !self.fingers.is_empty() {
             return None;
         }
+        if let Some((when, middle)) = self.two.take() {
+            if self.clock - when <= TWICE {
+                self.nearer(Some(middle), -self.double());
+            }
+            return None;
+        }
         if let Some(press) = press {
-            return (!press.stops).then(|| press.at.map(|v| v.floor() as i32));
+            if press.second {
+                self.nearer(Some(press.at), self.double());
+            }
+            if press.second || press.stops {
+                return None;
+            }
+            self.tapped = Some((self.clock, press.at));
+            return Some(press.at.map(|v| v.floor() as i32));
+        }
+        if slides.is_some() {
+            return None;
         }
         if self.clock - self.pinched > PINCHED && !self.still {
             self.fling();
@@ -199,7 +272,7 @@ impl Control {
 
     /// The system took the finger away.
     pub fn cancel(&mut self, id: u32) {
-        self.press = None;
+        (self.press, self.slides, self.two, self.tapped) = (None, None, None, None);
         self.lift(id);
     }
 
@@ -248,6 +321,11 @@ impl Control {
     }
 
     // ------------------------------------------------------------ wheel and keys
+
+    /// The zoom that makes the planet so many times larger as a double tap does.
+    fn double(&self) -> f64 {
+        DOUBLE.ln() / self.range()
+    }
 
     /// Up is nearer. The ground under the pointer stays.
     pub fn wheel(&mut self, x: f32, y: f32, notches: f32) {
@@ -304,8 +382,7 @@ impl Control {
     /// Flies the shortest way to this view, the longer the farther it is.
     pub fn fly(&mut self, to: View) {
         let from = self.view;
-        let turn = length(turn::way(turn::of(from), turn::of(to))).to_degrees();
-        let way = (turn / 90.).hypot((to.zoom - from.zoom) * 0.8);
+        let way = (turn::apart(from, to) / 90.).hypot((to.zoom - from.zoom) * 0.8);
         self.fly_in(to, 0.7 + 0.5 * way.min(1.));
     }
 
@@ -494,6 +571,7 @@ impl Control {
     /// Call it before each picture with the seconds since the last one. True if the view is another one.
     pub fn step(&mut self, seconds: f64) -> bool {
         self.clock += seconds;
+        self.tapped = self.tapped.filter(|(when, _)| self.clock - when <= TWICE);
         let seconds = seconds.clamp(0., 0.1); // after a pause a flight starts where it stands
         if let Some(mut flight) = self.flight.take() {
             flight.done = (flight.done + seconds / flight.seconds).min(1.);

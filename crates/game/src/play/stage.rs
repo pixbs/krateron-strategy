@@ -289,17 +289,17 @@ impl Stage {
         (self.untouched, self.room) = (true, None);
     }
 
-    /// Out to the whole planet, and from there back to where it was before.
+    /// Out to the whole planet as it opens, with the own base and north up, and from there back to where it was before.
     pub fn whole(&mut self) {
-        let view = self.control.heads();
-        let to = if view.zoom > WHOLE {
-            self.near = Some(view);
-            View { zoom: 0., ..view }
+        let (view, home) = (self.control.heads(), self.opens(0.));
+        let to = if view == home {
+            self.near.take().unwrap_or(View { zoom: 1., ..home })
         } else {
-            self.near.take().unwrap_or(View { zoom: 1., ..view })
+            self.near = Some(view);
+            home
         };
         self.taken();
-        self.control.fly_in(to, OUT);
+        self.control.fly_in(to, OUT + planet::apart(view, to) / 360.);
     }
 
     /// Out to the whole planet, wherever it was.
@@ -501,6 +501,7 @@ impl Stage {
             Input::Key(key) => {
                 self.taken();
                 match key {
+                    Key::Whole => self.whole(),
                     Key::Left => self.control.turn(-1., 0.),
                     Key::Right => self.control.turn(1., 0.),
                     Key::Up => self.control.turn(0., 1.),
