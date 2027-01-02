@@ -1,0 +1,79 @@
+# Garnet in Spanish. What a line means: en/garnet.txt.
+# The belt is `franja`, tended is `cuidado`, to walk into a spire is `pisar`. `líder` is he or she, `el tuyo` would be he.
+galaxy.garnet: Granate
+galaxy.garnet.begin.1.ring: La mitad del pueblo siguió una vez a otro líder. Luego él me pidió trabajo. Le dije: «Cuenta las agujas de roca». Veamos cuántas lleva.
+galaxy.garnet.begin.2.other: Bien, ya despertaste. Soy Anillo. Lo ayudo a guiar a nuestro pueblo. Contamos agujas.
+galaxy.garnet.begin.3.ring: Soy Anillo.
+galaxy.garnet.begin.4.other: Eso dije yo.
+galaxy.garnet.begin.5.hood: Hay dos. ¿Por qué hay dos?
+galaxy.garnet.loss.1.other: Con esta va una derrota. Ya la apunté. Vuelve, y seguimos contando.
+
+planet.125: El recuento
+planet.125.card: La otra mitad cuenta agujas.|Otro anillo dice ser Anillo.
+planet.125.start.1.other: 4212 agujas hasta ahora. Cada una que pisamos da 2 de mineral. No toques ninguna, por favor. Están contadas.
+planet.125.start.2.ring: Cuentan una aguja pisándola. Después ya no está. Así que el número nunca es correcto.
+planet.125.start.3.other: Es correcto todas las veces. Por un momento.
+planet.125.start.4.ring: Fue idea mía, así que lo terminamos. Despeja la franja de agujas antes que ellos y pon paneles. En terreno cuidado no crece nada.
+planet.125.midway.1.other: 4260. La franja volvió a crecer. Empezamos otra vez desde el principio. No nos molesta. Es trabajo.
+planet.125.win.1.other: Construiste encima de nuestro recuento. Faltan 31 agujas. Ya apunté quién fue.
+planet.125.win.2.ring: En terreno cuidado no crecen agujas. Es lo más antiguo que sabemos.
+planet.125.win.3.other: Lo sé. Te lo enseñé yo.
+planet.125.win.4.hood: Di algo que solo diría nuestro Anillo.
+planet.125.win.5.ring: Capucha. Lo que te hayas llevado, devuélvelo.
+planet.125.win.6.other: Capucha. Lo que te hayas llevado, devuélvelo.
+planet.125.win.7.hood: Los dos bolígrafos, entonces.
+planet.125.again.1.other: Volviste. 4212. Bien. Acabamos de empezar otra vez.
+planet.125.hardstart.1.other: Aprendimos de ti. Ahora construimos en cada casilla que ya contamos. Queda ordenado, y tomarlo lleva tiempo.
+planet.125.visit.1.other: 4212. O 4213. Ven a verlo.|No toques nada.
+
+planet.126: Otro recuento
+planet.126.card: El gemelo de El recuento.|Esta vez cuentas tú.
+planet.126.start.1.other: Es el mismo planeta otra vez.
+planet.126.start.2.ring: Es el gemelo. Nadie sabe distinguirlos. Así que nadie sabe cuál de los dos contaron ustedes.
+planet.126.start.3.other: Entonces contamos este también. Mi gente dice que tu lado parecía más fácil. Así que ahora ellos construyen allí, y tú cuentas.
+planet.126.start.4.ring: De acuerdo. Aquí ya tienes la habilidad Cantera: cada aguja que pisas da 2 de mineral. Písalas antes de que las tapen con paneles.
+planet.126.midway.1.other: Cuentas bien. Aquí tienes la paga, como todos los nuestros. No la gastes en unidades.
+planet.126.midway.2.ring: Gástala en unidades.
+planet.126.win.1.other: Listo. 4212, igual que el otro. Entonces son gemelos. Ya lo dije yo.
+planet.126.win.2.ring: Ya lo dije yo.
+planet.126.win.3.other: Sabes guiar. Mi líder todavía estaría explicando cómo se hace.
+planet.126.win.4.hood: Ya no los distingo. Voy a hacer lo que no diga ninguno de los dos.
+planet.126.again.1.other: Este ya está contado. O era el otro. Siéntate. Repetimos los dos, por si acaso.
+planet.126.hardstart.1.other: El recuento falló por una aguja. Mi gente dice que fue en tu lado. Media franja ya está llena de paneles.
+planet.126.visit.1.other: Contado. O quizá era el otro.|Ven a ayudar.
+
+planet.127: Izquierda y derecha
+planet.127.card: La otra mitad se dividió.|Gemelos. Mantenlos iguales.
+planet.127.start.1.other: La mitad del pueblo sigue ahora a otro líder.
+planet.127.start.2.ring: Esa frase ya la dije yo una vez.
+planet.127.start.3.other: No se pusieron de acuerdo en por dónde empezar. Así que una mitad cuenta desde la izquierda, y la otra desde la derecha.
+planet.127.start.4.ring: Gemelos. Si uno cae, el otro se queda con todo y es el doble de grande. Mantenlos iguales: quítale terreno al que vaya por delante.
+planet.127.midway.1.other: Se encontraron en el norte salvaje, y los dos perdieron la cuenta. Ya volvió a crecer todo. Cada uno le echa la culpa al otro.
+planet.127.win.1.other: Izquierda: 2106. Derecha: 2106. Cada una dice que la otra copió.
+planet.127.win.2.hood: Gemelos.
+planet.127.win.3.ring: Les quitaste lo mismo a los dos. Nadie puede decir que tomamos partido.
+planet.127.win.4.other: Eso iba a decir yo.
+planet.127.again.1.other: Izquierda y derecha siguen contando una contra la otra. Te piden que vuelvas a ponerte en medio. Justo en medio.
+planet.127.hardstart.1.other: Hicieron las paces. Ahora las dos mitades cuentan desde la izquierda. Hacia ti.
+planet.127.visit.1.other: Izquierda 2106. Derecha 2106.|Siguen sin hablarse.
+
+planet.128: La que sobra
+planet.128.card: Tres mitades, un solo centro.|La tercera calcula a ojo.
+planet.128.start.1.other: Se fue una tercera mitad. No cuenta, calcula a ojo. Unas cuatro mil, dice.
+planet.128.start.2.ring: No existe una tercera mitad.
+planet.128.start.3.other: Díselo a ella. Las tres quieren el centro. Allí están las últimas agujas, y quien las cuente decide el número.
+planet.128.start.4.ring: Aquí también tienes la habilidad Cantera. Si pisas justo el centro, vuelven a crecer todas las agujas, para todos. Tómalo al final.
+planet.128.start.5.other: Tómalo al principio.
+planet.128.midway.1.other: El centro volvió a crecer. Otra vez son 4213. Acababan de ponerse de acuerdo en un número.
+planet.128.win.1.other: El centro está contado: 4212. La tercera mitad dice: unas cuatro mil, ya lo dijimos. Todos tienen razón, así que dejaron de contar.
+planet.128.win.2.other: Llévate los colores de nuestro hielo para tu tienda. Rojo granate. Ocho tonos. Los conté.
+planet.128.win.3.ring: Ese era mi plan.
+planet.128.win.4.other: Ese era mi plan.
+planet.128.win.5.hood: ¿Había un plan?
+planet.128.win.6.other: Mi líder habla todo el día. Tu líder nunca dice una palabra. ¿Harías el cambio?
+planet.128.win.7.ring: No.
+planet.128.win.8.other: No. Yo tampoco.
+planet.128.win.9.hood: Ahora están de acuerdo. Eso es peor.
+planet.128.again.1.other: Siguen siendo 4212, y todos tienen razón. Se aburren. Preguntan si podrías traer una aguja más.
+planet.128.hardstart.1.other: Creció una aguja. 4213. La tercera mitad dice que siguen siendo unas cuatro mil. Las otras dos dicen que no.
+planet.128.visit.1.other: Unas cuatro mil. Todos tienen|razón. No plantes nada.

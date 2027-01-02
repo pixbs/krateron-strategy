@@ -1,0 +1,86 @@
+# Onyx. The Knight says "voi" to everybody, to one person too. Ring says "Lei" to him, Hood "tu". His vow: "L'ho giurato."
+# He guards, "proteggere", "un po'", and is "quasi certo" in the first talk and the last.
+galaxy.onyx: Onyx
+galaxy.onyx.loss.1.knight: Ha retto. Un po'. Riprovate, vi prego.
+
+planet.75: Giuramento
+planet.75.card: Quattro avamposti con torre.|Lui protegge tutto, un po'.
+planet.75.start.1.knight: Alt. Questo pianeta è sotto la mia protezione. Ho giurato di proteggere un pianeta, con tutto il cuore.
+planet.75.start.2.ring: Questo?
+planet.75.start.3.knight: Ne sono quasi certo. Era rotondo. Così li proteggo tutti. Un po'.
+planet.75.start.4.hood: Hai dimenticato quale.
+planet.75.start.5.knight: Non ho dimenticato nulla. Sono scrupoloso.
+planet.75.start.6.ring: Un cavaliere che ha giurato lo sente nel petto, quando il suo pianeta cade. Le prendiamo questo, così lo saprà.
+planet.75.start.7.ring: Quattro piccoli avamposti, ognuno con la sua base. E lui scambia 4 di energia con 1 di minerale. Prendili uno alla volta.
+planet.75.claim.1.knight: Che modi. Continuate pure.
+planet.75.midway.1.knight: Mi mancava il minerale. L'ho pagato con il calore delle mie cucine. Stasera si mangia freddo.
+planet.75.midway.2.ring: Ha trasformato energia in minerale. Aspettati nuove unità nei suoi avamposti.
+planet.75.win.1.ring: Il pianeta è nostro. Sente qualcosa?
+planet.75.win.2.knight: Un momento. No. Niente. Un po' di fame.
+planet.75.win.3.hood: Allora non era questo.
+planet.75.win.4.knight: Questo no. Che sollievo. Lo proteggevo così male.
+planet.75.win.5.knight: Ne restano due. Li proteggerò con tutto quello che mi resta. Ogni volta me ne resta un po' meno.
+planet.75.again.1.knight: Alt. Ah. Siete voi. Questo non mi ha fatto male. Potete passare. Un po'.
+planet.75.hardstart.1.knight: Per sicurezza ho fatto un secondo giuramento, solo per questo pianeta. Adesso mi tocca mantenerlo.
+planet.75.hardstart.2.ring: Stavolta c'è più minerale in ogni avamposto, e lui lo spende meglio.
+planet.75.visit.1.knight: Non ha fatto male. Lo proteggo|lo stesso, ogni tanto.
+
+planet.76: Torneo
+planet.76.card: Quattro contro quattro, niente|acquisti. Sono le regole.
+planet.76.start.1.knight: Questo pianeta lo difendo secondo le vecchie regole. Un torneo. Quattro unità mie, quattro vostre.
+planet.76.start.2.hood: E se ne portiamo cinque?
+planet.76.start.3.knight: Nessuno ne porta cinque. Non sarebbe leale. Ho giurato anche questo, credo.
+planet.76.start.4.ring: Qui nessuno può comprare o promuovere unità, né lui né noi. Non perderne nessuna. Le sue tre torri stanno tra le due corsie.
+planet.76.midway.1.knight: Alt. È l'intervallo. Per usanza mangiano tutte e due le parti. 4 di energia ciascuna.
+planet.76.midway.2.hood: Mi piace questa usanza. Ce ne sono altre?
+planet.76.midway.3.knight: Ce n'è una sui cappucci. Adesso mi sfugge. Buon per voi.
+planet.76.win.1.ring: Il campo è nostro. Sente qualcosa?
+planet.76.win.2.knight: Una fitta. No. È solo ruggine. Niente.
+planet.76.win.3.knight: Un bel torneo, e non era nemmeno il mio pianeta. Così mi piacciono.
+planet.76.win.4.hood: E allora di chi è?
+planet.76.win.5.knight: Lo proteggerò finché qualcuno non lo reclama.
+planet.76.again.1.knight: La partita di ritorno? Le regole non sono cambiate. Ho controllato.
+planet.76.hardstart.1.knight: Ho riletto le regole. Chi gioca in casa ha cinque unità. Mi dispiace. C'è scritto così.
+planet.76.hardstart.2.ring: Cinque contro quattro, dunque. Ma due delle nostre sono di grado 2.
+planet.76.visit.1.knight: Nessuno l'ha ancora reclamato.|Intanto taglio l'erba.
+
+planet.77: Lunga guardia
+planet.77.card: Due torri chiudono il nord.|Ma lui è smemorato. Aspetta.
+planet.77.start.1.knight: Di qui non si passa. Due torri, nessun varco. Ho pensato a tutto.
+planet.77.start.2.hood: Due torri? Allora dev'essere questo.
+planet.77.start.3.knight: L'ho appena pensato anch'io. Può essere solo questo.
+planet.77.start.4.ring: Una torre ferma i gradi 1 e 2. Quindi teniamo il sud e aspettiamo. Lui protegge tanti pianeti con una memoria sola.
+planet.77.midway.1.knight: A che serve quella torre? Non la conosco. Guardie, portatela via.
+planet.77.midway.2.ring: Ha fatto togliere la sua stessa torre. La strada a nord è libera.
+planet.77.midway.3.hood: A ogni pianeta mi sta più simpatico.
+planet.77.win.1.ring: Il pianeta è nostro. Sente qualcosa?
+planet.77.win.2.knight: Niente. Eppure lo proteggevo così bene. C'erano due torri.
+planet.77.win.3.hood: Una. L'altra l'hai fatta portare via.
+planet.77.win.4.knight: Ah sì? Allora era giusto così. Io non sbaglio mai. L'ho giurato.
+planet.77.again.1.knight: Di nuovo due torri. Le ho contate. Ogni tanto ricontatele voi per me.
+planet.77.hardstart.1.knight: Ho scritto su ogni torre a che cosa serve. Adesso non mi sfugge più niente.
+planet.77.hardstart.2.ring: Con il gesso. Dura più della sua memoria, ma non per sempre.
+planet.77.visit.1.knight: Una torre c'è ancora. A cosa|serve, c'è scritto sopra.
+
+planet.78: Una luna
+planet.78.card: Solo una luna. Nessuna torre.|Prendila di passaggio.
+planet.78.start.1.knight: Quello era l'ultimo, e nessuno dei miei pianeti mi ha fatto male. Forse ho giurato di proteggere un ponte.
+planet.78.start.2.hood: E non sapresti quale.
+planet.78.start.3.ring: Qui resta solo questa luna. La prendiamo strada facendo, e poi cerchiamo il ponte.
+planet.78.start.4.knight: Quella? Prego. Lassù non ho nessuna torre. Due guardie, per la quiete.
+planet.78.midway.1.knight: Oh. Ecco. Nel petto. Fa male. Ma questa è una luna.
+planet.78.midway.2.ring: La polvere cade, e sotto c'è ottone, come su tutti i suoi pianeti. È uno di loro. Uno piccolo.
+planet.78.midway.3.knight: Il mio pianeta. L'ho trovato. Guardie! Tutte le mie torri, qui, con tutto il cuore!
+planet.78.midway.4.ring: Non ha guardato su quale terra le mette. Una torre protegge chi possiede la sua casella.
+planet.78.win.1.knight: È caduto. Il pianeta del mio giuramento. E io ero di guardia.
+planet.78.win.2.ring: Non è caduto. Ha nuovi vicini. A noi resta la terra. A Lei resta la guardia.
+planet.78.win.3.knight: Un pianeta solo? Da proteggere tutto intero? Non un po'?
+planet.78.win.4.ring: Tutto intero.
+planet.78.win.5.knight: Che sollievo. Gli altri davano tanto da fare.
+planet.78.win.6.knight: Un cavaliere paga i suoi debiti, e non ho minerale. Prendete il Baratto: 4 di energia diventano 1 di minerale.
+planet.78.win.7.hood: Quale pianeta era, scusa?
+planet.78.win.8.knight: Questo. Ne sono quasi certo.
+planet.78.again.1.knight: Alt. Questo pianeta è sotto la mia protezione. Questo qui. Me lo sono scritto.
+planet.78.hardstart.1.knight: Adesso lo proteggo tutto intero, come d'accordo. Forse ho esagerato. Vorreste verificare?
+planet.78.hardstart.2.ring: Una torre fin dall'inizio, e accanto la sua unità migliore. Non ha mai protetto niente così bene.
+planet.78.visit.1.knight: Un pianeta, tutto intero. Ne|faccio il giro ogni giorno.

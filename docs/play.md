@@ -155,7 +155,7 @@ Four galaxies, each has six solar systems, each of them three to five planets. S
 Each solar system has a page, `docs/systems/flint.md`, with all that belongs to its planets: what is new, how they are won, hard, every word. In its tables `has`: learnt by the rival at the start. "Turns": the `par` of the score, what a player needs who plays it really well. The bots measure it, hard has its own. `card` stands on the map. The checks below decide.
 
 - Red starts with what the planet needs: ore for one skill and one unit at least. After Tuff Rank 2 is learnt at the start, so that the new idea is the next step.
-- All land is in reach on foot. Each map is the same seen from every base, and every base lies within 50° of the middle, so that the first picture shows them all. What differs is what a side starts with.
+- All land is in reach on foot, but for towers that stand apart as a wall: The joust. Each map is the same seen from every base, and every base lies within 50° of the middle, so that the first picture shows them all. What differs is what a side starts with.
 - **Hard** opens for a planet when it is won. Its key says Second visit: who lives there knows you, and tells why there is trouble again. The same map, every rival one step sharper (random, short, greedy; a greedy one gets hostility +20), and one thing that is new.
 - Who has won a level of 1.1 has won the planet that took its place, `was`: 31 of 1, 32 of 2, 33 of 3, 34 of 4, 40 of 6, 35 of 9, 42 of 12, 43 of 13, 44 of 14, 45 of 17, 41 of 19, 38 of 20, 39 of 21, 36 of 22, 37 of 23. Such a win has its coin but no score, and its planet looks as it begins.
 - 46 is not on the map. It waits for a later solar system in `krateron.txt`. Who has won it keeps its coins.
@@ -310,7 +310,7 @@ Shown when a planet is won: [phone](interface/win-phone.png), [desktop](interfac
 | `spires50` | Count the spires | Clear 50 spires | 20 | 50 | match |
 | `hold` | Still here | Win a planet by holding out | 10 | | match |
 | `fog` | Out of the clouds | Win a planet in fog | 10 | | match |
-| `favour` | Much obliged | Do somebody a favour | 10 | | match |
+| `favour` | Much obliged | Do somebody a favour | 10 | | save |
 | `free1` | New ground | Win a planet in free play | 10 | | match |
 | `free10` | Far from home | Win 10 planets in free play | 25 | 10 | match |
 | `rivals3` | Three against one | Win in free play against three rivals | 20 | | match |
@@ -322,7 +322,7 @@ Shown when a planet is won: [phone](interface/win-phone.png), [desktop](interfac
 - **From the match**: noted in the save when the turn or the match ends, for Undo can take a turn back. `done` holds the ids, `count spires 12` and `count free 3` what goes on over many matches. A match that is opened again is played again from its commands, and that notes nothing.
 - A unit that falls with its land counts for `cut` and for `three`. A rival held enough land when one of his turns ended with the share the planet asks for. `whole`, `land`, `late` and `moved` can be won in free play too, and Easier counts like any other win.
 - `hold` and `fog` ask what the planet was at its start. Fog that went away midway counts. Both can be won in free play and in the weekly planet too.
-- `favour` is noted in `done` when a favour is done. The name of an achievement carries the joke of its solar system, never its end.
+- `favour` comes from the save: one favour that is done. The name of an achievement carries the joke of its solar system, never its end.
 - `week1` and `week5` count the weeks whose best score is over 0. A win there counts for `free1` and `free10` too.
 - **Told** in `Output::achieved`, once after the start, then when it has changed: all that has begun, one a line with how far it is, `first 1`, `planets21 14`. Then `score 1312`: the best scores of all planets of the map, normal and hard, added. A first start tells nothing.
 - Each line says how far it is and not how much came, so a store can get it twice and counts it once. After a new start the game counts from nothing: what is told then is lower than what a store has, and changes nothing there.

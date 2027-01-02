@@ -1,0 +1,92 @@
+# Tether, a key office.
+galaxy.gneiss: Gneiss
+galaxy.gneiss.loss.1.officer: La maison revient à l’autre formulaire. Vous avez quarante ans pour faire appel.
+
+planet.97: Le bureau des clés
+planet.97.card: Ici, le mauvais formulaire est|le bon. Et la clé ouvre quoi ?
+planet.97.start.1.officer: Bienvenue au bureau des clés. Votre formulaire, je vous prie.
+planet.97.start.2.ring: Nous n’avons que celui-ci. À votre dernière porte, vous avez dit que ce n’était pas le bon.
+planet.97.start.3.officer: Pour la porte, en effet. Ici, c’est le bon. Votre clé : une forteresse dans les dunes, pour l’année de l’échange.
+planet.97.start.4.hood: Ça, c’est une forteresse dans la mousse. Et il y a quelqu’un dedans.
+planet.97.start.5.officer: En règle, lui aussi. Donc, formulaire 60-3 : qui tient 60 pour cent pendant 3 tours est locataire. Seul un locataire rend sa maison.
+planet.97.start.6.ring: Une clé qui n’ouvre aucune porte ouvre forcément autre chose. Ici, une case a une serrure : les champignons isolés.
+planet.97.rival.1.ring: Ses bastions sont des portails. Une de ses unités passe de l’un à l’autre en un seul coup. Surveille les deux.
+planet.97.midway.1.officer: Votre clé fonctionne. Pas pour la maison. Pour la caisse du guichet 2.
+planet.97.midway.2.hood: Huit de minerai.
+planet.97.midway.3.officer: N’en dites rien au guichet 2, je vous prie.
+planet.97.midway.1.hood: La caisse est vide. Il y a un reçu dedans.
+planet.97.win.1.officer: Vous voilà locataires. Vous pouvez donc signaler que ce n’est pas la bonne maison.
+planet.97.win.2.ring: Ce n’est pas la bonne maison.
+planet.97.win.3.officer: C’est noté. Veuillez essayer votre clé sur les prochaines planètes. Cette année, les clés sont un peu mélangées.
+planet.97.again.1.officer: Bonjour. Vous avez signalé une erreur de maison. Votre dossier est en cours d’examen. Veuillez patienter à l’intérieur.
+planet.97.hardstart.1.officer: Un troisième formulaire est apparu pour cette maison. C’est le nôtre, et il est plus ancien.
+planet.97.hardstart.2.ring: L’adversaire commence avec plus de terrain et un troisième portail. Et le guichet 2 a vidé la caisse.
+planet.97.visit.1.officer: Ce n’est pas votre maison.|Votre bail, lui, est en règle.
+
+planet.98: Heures d’ouverture
+planet.98.card: Une seule porte, et son rideau|de fer. Ouvert du tour 4 au 6.
+planet.98.start.1.ticket: Guichet 3, clés et maisons. Nous sommes fermés. Le guichet ouvre du tour 4 au tour 6.
+planet.98.start.2.hood: Mais tu es là, devant nous.
+planet.98.start.3.ticket: Nous sommes fermés. Le personnel peut passer le rideau. Les visiteurs attendent devant.
+planet.98.start.4.ring: Son bastion bloque la seule porte. Ses unités la traversent, pas les nôtres. Défends notre moitié jusqu’au tour 4.
+planet.98.midway.1.ticket: Le guichet 3 est ouvert. Le numéro 1, je vous prie.
+planet.98.midway.2.ring: Le rideau est levé. Au tour 7, il redescend, si la case est libre.
+planet.98.midway.3.hood: Moi, je mets toujours un pied dans la porte.
+planet.98.midway.2.hood: Un seul tour. J’ai déjà un pied dans la porte.
+planet.98.midway2.1.ticket: Nous fermons. Le rideau descend, sauf si quelque chose bloque la porte. Ce serait contraire au règlement.
+planet.98.midway2.2.ring: Ce n’est écrit nulle part. J’ai lu tout le règlement.
+planet.98.midway3.1.ticket: Le rideau est coincé. Il reste levé. Pour les réparations, il existe un formulaire. Nous avons demandé le formulaire.
+planet.98.win.1.ticket: Le guichet est à vous. Vous voilà locataires d’une forteresse sur la glace. Souhaitez-vous signaler une erreur de maison ?
+planet.98.win.2.ring: Oui.
+planet.98.win.3.ticket: Alors veuillez prendre un numéro. Nous en sommes au 12.
+planet.98.win.4.hood: J’en ai déjà un. De votre dernière porte. Il est un peu plus élevé.
+planet.98.again.1.ticket: Guichet 3. Nous sommes fermés. Vous connaissez les horaires.
+planet.98.hardstart.1.ticket: Nouveaux horaires : tour 5. Uniquement le tour 5. Nous manquons de personnel.
+planet.98.hardstart.2.ring: Un seul tour. Et le personnel qui reste a appris le rang 2.
+planet.98.visit.1.ticket: Le rideau est toujours coincé.|Le formulaire est en route.
+
+planet.99: Essayez votre clé
+planet.99.card: La porte est ouverte. Il faut|quand même essayer la clé.
+planet.99.start.1.officer: Une forteresse dans la tourbière. C’est peut-être la bonne. L’essai de la clé est obligatoire.
+planet.99.start.2.ring: La porte d’entrée est ouverte. Pourquoi nous faudrait-il une clé ?
+planet.99.start.3.officer: Une porte ouverte sans clé n’est pas en règle. La serrure est là, près des panneaux. Je vous en prie.
+planet.99.start.4.ring: La clé nous ferme l’entrée et ouvre l’arrière, une seule fois. Ses unités sont devant. Envoie d’abord une des nôtres derrière.
+planet.99.midway.1.officer: Elle fonctionne. L’entrée est fermée, l’arrière est ouvert. Une clé, deux serrures. Nous économisons sur les clés.
+planet.99.midway.2.hood: On était devant.
+planet.99.midway.3.officer: Alors veuillez faire le tour. Le personnel, lui, peut encore passer par l’entrée.
+planet.99.win.1.officer: Vous voilà locataires. Est-ce la bonne maison ?
+planet.99.win.2.ring: Elle est dans une tourbière. Sur la clé, il est écrit « dunes ».
+planet.99.win.3.officer: Une tourbière, ce sont des dunes sur lesquelles il a plu. Un formulaire l’atteste.
+planet.99.win.4.ring: Et qui a rédigé ce formulaire ?
+planet.99.win.5.officer: Le guichet 2. Veuillez garder la clé. Elle ouvrira peut-être la prochaine maison.
+planet.99.again.1.officer: Bonjour. Veuillez passer par l’arrière. L’entrée est fermée, vous le savez mieux que personne.
+planet.99.hardstart.1.officer: Nous avons déplacé la serrure. Elle est maintenant à l’intérieur, derrière la porte d’entrée. Par sécurité.
+planet.99.hardstart.2.ring: Donc, pour ouvrir à l’arrière, il faut d’abord entrer par l’avant. Et ses unités sont aux deux portes.
+planet.99.visit.1.officer: Fermé devant, ouvert derrière.|C’est inscrit au dossier.
+
+planet.100: La bonne clé
+planet.100.card: Une forteresse dans les dunes,|et la dernière clé au tableau.
+planet.100.start.1.officer: La dernière clé du tableau. Si ce n’est pas la bonne, nous n’en avons plus. Il existe un formulaire pour cela.
+planet.100.start.2.ring: Une forteresse dans les dunes. Pour une fois, le sol va avec la maison.
+planet.100.start.3.officer: C’est aussi le guichet 1. Cette maison nous a été attribuée, à nous. Nous nous sommes envoyé un avis d’expulsion.
+planet.100.start.4.hood: Et alors ?
+planet.100.start.5.officer: Nous n’avons pas encore répondu.
+planet.100.start.6.ring: Trois bastions ferment son mur, sans une brèche. La serrure est aux panneaux, juste devant. Prends cette case, et le mur s’ouvre.
+planet.100.midway.1.officer: La serrure principale. Seule la première clé l’ouvre, et elle manque depuis votre première visite à notre station.
+planet.100.midway.2.hood: C’est celle-ci ? Elle brillait. J’allais la remettre à sa place.
+planet.100.midway.3.ring: Capuche.
+planet.100.win.1.officer: Il manquait une clé. Un crochet vide n’est pas autorisé. Nous avons donc décalé toutes les clés d’un crochet vers la gauche.
+planet.100.win.2.ring: Donc chaque clé ouvrait la mauvaise maison. Pendant un an.
+planet.100.win.3.officer: Le tableau était complet. C’était l’essentiel.
+planet.100.win.4.officer: La bonne clé est enfin au bon crochet. Cette maison est à vous, avec tous ses portails, jusqu’à la fin de l’année de l’échange.
+planet.100.win.5.ring: Et quand finit-elle ?
+planet.100.win.6.officer: Demain à midi.
+planet.100.win.7.hood: Anneau. Compte jusqu’à dix.
+planet.100.win.8.ring: J’ai commencé au premier guichet. J’en suis à 9 214.
+planet.100.win.9.officer: Vous gardez les portails : une unité passe d’un de vos bastions à un autre. Cela s’appelle Portail. Aucun formulaire ne vous l’enlèvera.
+planet.100.again.1.officer: Bonjour. Veuillez garder les mains bien en vue. Pas vous. Le monsieur à la cape.
+planet.100.hardstart.1.officer: Il manque encore une clé. Pas la première. La deuxième.
+planet.100.hardstart.2.hood: Ce n’est pas moi. J’étais avec vous tout le temps.
+planet.100.hardstart.3.ring: Le mur est donc refermé. Et cette fois, la serrure est plus loin dans son territoire.
+planet.100.visit.1.officer: La clé est à son crochet.|Nous vérifions chaque heure.
+
