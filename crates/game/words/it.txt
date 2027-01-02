@@ -6,6 +6,7 @@
 #   Hood       Cappuccio, he. His cloak is "mantello"
 #   Machine    Macchina, "lei"        Officer    Impiegato, at a counter too
 #   Lady       Signora                Commander  Comandante
+#   Siren      Sirena, "lei"          Knight     Cavaliere          Pilot  Pilota, he
 #
 # The galaxies, by the everyday name of the rock:
 #   Tufo, Ossidiana, Galena, Ambra, Selce (flint), Granito
@@ -543,6 +544,9 @@ who.officer: Impiegato
 who.ticket: Impiegato
 who.lady: Signora
 who.commander: Comandante
+who.siren: Sirena
+who.knight: Cavaliere
+who.pilot: Pilota
 who.lamp: Lanterna
 
 said.unit: unità, grado {rank}

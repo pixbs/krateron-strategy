@@ -5,6 +5,7 @@
 #   Hood       Kapuze, he: `jemand namens Kapuze`, `er`. His cloak is `Umhang`
 #   Machine    Maschine, `sie`       Officer    Beamter, at a counter too
 #   Lady       Dame                  Commander  Kommandant
+#   Siren      Sirene, `sie`         Knight     Ritter             Pilot  Pilot
 #
 # The galaxies, by the everyday name of the rock:
 #   Tuff, Obsidian, Bleiglanz (galena), Bernstein (amber), Feuerstein (flint), Granit
@@ -544,6 +545,9 @@ who.officer: Beamter
 who.ticket: Beamter
 who.lady: Dame
 who.commander: Kommandant
+who.siren: Sirene
+who.knight: Ritter
+who.pilot: Pilot
 who.lamp: Laterne
 
 # SCREEN READER

@@ -88,6 +88,9 @@ Larger planets, three and four sides. Marble is first, Krateron last and the end
 | [Garnet](systems/garnet.md) | The count | The recount, Left and right, in any order | The odd one | the other Ring | the other half of basalt, and its halves | two of the same, and each has said it first |
 | [Krateron](systems/krateron.md) | none | The line, Three lights, Moving day, The presents, in any order | Krateron | everybody | everybody | the one who never says a word has promised one planet to all |
 
+- "So it is not a no" is said when Hood joins, and as the last line of the game. Nowhere between.
+- The light: Galena leaves one on for somebody who may come home, Mica keeps it on for somebody who came, Krateron switches all on for everybody.
+
 ## Figures
 
 | Name | Speaks for | Drawn |

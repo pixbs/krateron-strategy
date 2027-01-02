@@ -675,6 +675,10 @@ who.officer: Officer
 who.ticket: Officer
 who.lady: Lady
 who.commander: Commander
+# A loudspeaker that warns, a great helm, a helmet with a mask.
+who.siren: Siren
+who.knight: Knight
+who.pilot: Pilot
 # The lantern on top of a lighthouse, and its keeper: he looks like a lantern with six panes. He.
 who.lamp: Lamp
 

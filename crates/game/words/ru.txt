@@ -17,7 +17,7 @@
 #   again           ещё раз (the planet), ещё ход (the skill)
 #   eat, feed       ест, кормит: the pictures of the game stay
 #
-# Names: Кольцо, Капюшон, Машина, Чиновник, Дама, Комендант. The galaxies are the rocks: ru-story.txt.
+# Names: Кольцо, Капюшон, Машина, Чиновник, Дама, Комендант, Сирена, Рыцарь, Пилот. The galaxies are the rocks: ru-story.txt.
 #
 # The player is «ты» and has no past tense that tells a man from a woman. Keys are infinitives.
 
@@ -619,6 +619,9 @@ who.officer: Чиновник
 who.ticket: Чиновник
 who.lady: Дама
 who.commander: Комендант
+who.siren: Сирена
+who.knight: Рыцарь
+who.pilot: Пилот
 who.lamp: Фонарь
 
 # SCREEN READER

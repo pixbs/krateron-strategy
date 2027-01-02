@@ -47,6 +47,9 @@ pub enum Figure {
     Ticket,
     Lady,
     Commander,
+    Siren,
+    Knight,
+    Pilot,
     /// The keeper of a lighthouse.
     Lamp,
 }
@@ -59,6 +62,9 @@ const FIGURES: &[(&str, Figure)] = &[
     ("ticket", Figure::Ticket),
     ("lady", Figure::Lady),
     ("commander", Figure::Commander),
+    ("siren", Figure::Siren),
+    ("knight", Figure::Knight),
+    ("pilot", Figure::Pilot),
     ("lamp", Figure::Lamp),
 ];
 
